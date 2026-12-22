@@ -15,6 +15,7 @@ contract SmokeSignalsRewardsAdapter420 {
     function submit(bytes32 source) external returns(bytes32 contribution,bytes32 reward){
         if(address(contributions.originalWork())!=address(verifier.admission()))revert InvalidBinding();
         OriginalWorkAdmission420.Review memory v=verifier.verify(source,address(this));
+        if(!verifier.admission().authorization().canReviewOriginalWork(msg.sender,v.app))revert InvalidBinding();
         contribution=contributions.publishOriginal(v.app,v.kind,v.beneficiary,v.evidence,v.source);
         reward=distributor.accrue(v.campaign,contribution);
         emit OriginalRewardSubmitted(source,contribution,reward);

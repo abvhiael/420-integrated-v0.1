@@ -26,6 +26,10 @@ contract OriginalWorkAdmission420 is SystemAccess, IOriginalWorkAdmission420, IR
     uint256 public immutable maxAccount;
     uint256 public immutable maxBudget;
     uint256 public immutable maxRollingMonth;
+    mapping(bytes32=>address) public publisherForApp;
+    struct Consent {bool enabled; uint64 revision;}
+    mapping(bytes32=>mapping(address=>Consent)) public consent;
+    mapping(bytes32=>uint64) public reviewedConsent;
     mapping(bytes32=>uint256) public fixedRate;
     mapping(bytes32=>ApprovedCampaign) public approvedCampaign;
     mapping(bytes32=>Review) private reviews;
@@ -66,15 +70,26 @@ contract OriginalWorkAdmission420 is SystemAccess, IOriginalWorkAdmission420, IR
         if(ready || keys.length==0 || keys.length>256)revert InvalidAdmission();
         for(uint256 i;i<keys.length;i++){if(keys[i]==0)revert InvalidAdmission();spentFingerprint[keys[i]]=true;emit HistoricalWorkImported(keys[i]);}
     }
+    function setPublisher(bytes32 app,address publisher) external onlyGovernance {
+        if((app!=OriginalWorkIds420.SS&&app!=OriginalWorkIds420.BG&&app!=OriginalWorkIds420.TOWN)||
+           publisher.code.length==0||!authorization.canPublish(publisher,app))revert InvalidAdmission();
+        publisherForApp[app]=publisher;
+    }
+    function setConsent(bytes32 app,bool enabled) external {
+        if(app!=OriginalWorkIds420.SS&&app!=OriginalWorkIds420.BG&&app!=OriginalWorkIds420.TOWN)revert InvalidAdmission();
+        Consent storage c=consent[app][msg.sender];c.enabled=enabled;c.revision++;
+        emit CreatorConsent(app,msg.sender,enabled,c.revision);
+    }
+    event CreatorConsent(bytes32 indexed app,address indexed account,bool enabled,uint64 revision);
     function sealHistory(bytes32 manifest) external onlyGovernance {
-        if(ready||manifest==0)revert InvalidAdmission();
+        if(ready||manifest==0||publisherForApp[OriginalWorkIds420.SS]==address(0)||publisherForApp[OriginalWorkIds420.BG]==address(0)||publisherForApp[OriginalWorkIds420.TOWN]==address(0))revert InvalidAdmission();
         historyManifest=manifest;ready=true;emit HistorySealed(manifest);
     }
     function setPaused(bool value) external onlyGovernance {paused=value;}
     function approveCampaign(bytes32 id,uint256 rate) external onlyGovernance {
         RewardCampaignRegistry420.Campaign memory c=RewardDistributor420(distributor).campaigns().campaign(id);
         if(!ready||approvedCampaign[id].approved||!c.exists||c.active||!OriginalWorkIds420.supported(c.appId,c.contributionType)||
-           c.scorer!=address(this)||c.policy!=address(this)||rate==0||rate>maxContribution||
+           RewardDistributor420(distributor).campaigns().originalAdmission(id)!=address(this)||c.scorer!=address(this)||c.policy!=address(this)||rate==0||rate>maxContribution||
            (c.appId==OriginalWorkIds420.SS&&rate!=fixedRate[c.contributionType])||
            c.maxRewardPerContribution<rate||c.maxRewardPerContribution>maxContribution||
            c.maxRewardPerAccount<c.maxRewardPerContribution||c.maxRewardPerAccount>maxAccount||
@@ -82,11 +97,19 @@ contract OriginalWorkAdmission420 is SystemAccess, IOriginalWorkAdmission420, IR
             revert InvalidAdmission();
         approvedCampaign[id]=ApprovedCampaign(rate,c.contributionType,c.appId,true);emit CampaignApproved(id,rate);
     }
+    function canActivate(bytes32 id) external view returns(bool){
+        RewardDistributor420 d=RewardDistributor420(distributor);
+        RewardCampaignRegistry420.Campaign memory c=d.campaigns().campaign(id);
+        uint256 accrued=d.accruedByCampaign(id);uint256 reserved=d.pool().reserved(id);
+        return ready&&!paused&&address(ContributionRegistry420(registry).originalWork())==address(this)&&
+            approvedCampaign[id].approved&&c.exists&&block.timestamp<c.endsAt&&reserved<=accrued&&
+            d.pool().funded(id)+accrued-reserved==c.totalBudget;
+    }
     function key(bytes32 app,bytes32 source) public pure returns(bytes32){return keccak256(abi.encode("420/ORIGINAL_WORK/SOURCE/V1",app,source));}
     function review(bytes32 app,bytes32 source) external view returns(Review memory){return reviews[key(app,source)];}
     function recordReview(Review calldata v,bytes32[] calldata fingerprints) external {
         if(!ready||paused||!authorization.canReviewOriginalWork(msg.sender,v.app)||
-           !authorization.canPublish(v.publisher,v.app)||v.source==0||v.subjectKey==0||v.beneficiary==address(0)||v.evidence==0||
+           v.publisher!=publisherForApp[v.app]||msg.sender==v.publisher||!authorization.canPublish(v.publisher,v.app)||!consent[v.app][v.beneficiary].enabled||v.source==0||v.subjectKey==0||v.beneficiary==address(0)||v.evidence==0||
            v.expiresAt<=block.timestamp||v.expiresAt>block.timestamp+120 seconds||
            v.accountCreatedAt>block.timestamp||block.timestamp-v.accountCreatedAt<7 days||
            v.publishedAt>block.timestamp||block.timestamp-v.publishedAt<1 days||block.timestamp-v.publishedAt>7 days||
@@ -99,7 +122,7 @@ contract OriginalWorkAdmission420 is SystemAccess, IOriginalWorkAdmission420, IR
             bytes32 fp=fingerprints[i];if(fp==0||spentFingerprint[fp]||(i>0&&fp<=fingerprints[i-1]))revert DuplicateWork();
             reviewFingerprints[k].push(fp);
         }
-        reviews[k]=v;reviewAuthority[k]=msg.sender;revoked[k]=false;emit Reviewed(k,v.campaign,v.evidence);
+        reviews[k]=v;reviewAuthority[k]=msg.sender;reviewedConsent[k]=consent[v.app][v.beneficiary].revision;revoked[k]=false;emit Reviewed(k,v.campaign,v.evidence);
     }
     function revoke(bytes32 app,bytes32 source) external {
         if(msg.sender!=governanceTimelock&&!authorization.canReviewOriginalWork(msg.sender,app))revert InvalidAdmission();
@@ -110,7 +133,7 @@ contract OriginalWorkAdmission420 is SystemAccess, IOriginalWorkAdmission420, IR
         bytes32 k=key(app,source);Review memory v=reviews[k];
         if(spentSource[k])revert DuplicateWork();
         if(revoked[k]||v.app!=app||v.kind!=kind||v.publisher!=publisher||v.beneficiary!=beneficiary||v.evidence!=evidence||
-           v.expiresAt<=block.timestamp||!authorization.canReviewOriginalWork(reviewAuthority[k],app))revert InvalidAdmission();
+           v.expiresAt<=block.timestamp||publisher!=publisherForApp[app]||!consent[app][beneficiary].enabled||consent[app][beneficiary].revision!=reviewedConsent[k]||!authorization.canReviewOriginalWork(reviewAuthority[k],app))revert InvalidAdmission();
         bytes32[] storage keys=reviewFingerprints[k];if(keys.length==0)revert InvalidAdmission();
         spentSource[k]=true;for(uint256 i;i<keys.length;i++){if(spentFingerprint[keys[i]])revert DuplicateWork();spentFingerprint[keys[i]]=true;}
         admissions[id]=Admission(k,v.campaign,beneficiary,false);emit OriginalAdmitted(id,k,v.campaign);
@@ -127,7 +150,7 @@ contract OriginalWorkAdmission420 is SystemAccess, IOriginalWorkAdmission420, IR
         Admission memory a=admissions[id];Review memory v=reviews[a.reviewKey];ApprovedCampaign memory p=approvedCampaign[campaign];
         if(!ready||paused||a.reviewKey==0||a.accrued||a.campaign!=campaign||a.beneficiary!=beneficiary||revoked[a.reviewKey]||
            v.expiresAt<=block.timestamp||!authorization.canReviewOriginalWork(reviewAuthority[a.reviewKey],v.app)||
-           !authorization.canPublish(v.publisher,v.app)||!p.approved||amount!=p.rate||amount==0)return false;
+           v.publisher!=publisherForApp[v.app]||!consent[v.app][beneficiary].enabled||consent[v.app][beneficiary].revision!=reviewedConsent[a.reviewKey]||!authorization.canPublish(v.publisher,v.app)||!p.approved||amount!=p.rate||amount==0)return false;
         RewardDistributor420 d=RewardDistributor420(distributor);
         RewardCampaignRegistry420.Campaign memory c=d.campaigns().campaign(campaign);
         if(!c.active||block.timestamp<c.startsAt||block.timestamp>=c.endsAt||v.publishedAt<c.startsAt||

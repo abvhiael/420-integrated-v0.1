@@ -1,0 +1,8 @@
+{
+  "source": "5117c11fe52c16bd22ce9f807ff9fc704f690f6e",
+  "run": 51165209140,
+  "job": 158020562587,
+  "passed": "TestSS04RestrictedRuntimeGrants and backend build",
+  "failed": "Actual EVM fixture genesis output parsing; no full HTTP acceptance asserted",
+  "passLine": "2026-12-22T20:45:36.1155860Z --- PASS: TestSS04RestrictedRuntimeGrants (0.36s)"
+}

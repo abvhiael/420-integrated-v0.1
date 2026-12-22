@@ -165,14 +165,14 @@ func(h *Handler) serveSponsored(w http.ResponseWriter,r *http.Request,path strin
 // No caller-supplied wallet, amount, timestamp or evidence is accepted.
 func(h *Handler) serveSponsoredProof(w http.ResponseWriter,r *http.Request){
  c:=h.sponsored;if c==nil||r.Method!="POST"||r.URL.RawQuery!=""||r.Header.Get("Origin")!=""||r.Header.Get("Cookie")!=""||len(r.Header.Values("Authorization"))!=1||!hmac.Equal([]byte(r.Header.Get("Authorization")),[]byte("Bearer "+c.SourceCredential)){deny(w,403);return}
- var in struct{Engagement string};if !strict(r,&in)||!rewardHash.MatchString(in.Engagement){deny(w,400);return}
+ var in struct{Engagement,ReviewCommitment string;Reviewed bool};if !strict(r,&in)||!in.Reviewed||!rewardHash.MatchString(in.Engagement)||!rewardHash.MatchString(in.ReviewCommitment){deny(w,400);return}
  ctx:=r.Context();var subject,id,wallet,record string;var observed time.Time
  e:=h.db.QueryRowContext(ctx,`SELECT subject,campaign,wallet,revisions,finished_at FROM smoke_signals.sponsored_observations WHERE engagement=$1 AND finished_at IS NOT NULL AND finished_at>clock_timestamp()-interval '15 minutes'`,in.Engagement).Scan(&subject,&id,&wallet,&record,&observed);if e!=nil{deny(w,403);return}
  current,e:=c.wallet(ctx,subject);if e!=nil||wallet!=current{deny(w,403);return};b,e:=c.snapshot(ctx,false);if e!=nil{deny(w,503);return}
  v,e:=c.view(ctx,b,id);if e!=nil||!v.Approved||v.State!="2"||v.Closed||v.Funded!=v.Budget{deny(w,403);return};rev,e:=h.sponsoredEligibility(ctx,b,subject,id,wallet);if e!=nil||revisionString(rev)!=record{deny(w,403);return}
  // Opaque keyed commitment; no private telemetry on-chain. The operator must
  // independently accept the observation before submitting this Wallet intent.
- mac:=hmac.New(sha256.New,c.EngagementKey);mac.Write([]byte("420/ATTENTION/EVIDENCE/V1\x00"+in.Engagement+record+sponsoredDigest(v.Creative)));evidence:="0x"+hex.EncodeToString(mac.Sum(nil))
+ mac:=hmac.New(sha256.New,c.EngagementKey);mac.Write([]byte("420/ATTENTION/EVIDENCE/V1\x00"+in.Engagement+record+sponsoredDigest(v.Creative)+in.ReviewCommitment));evidence:="0x"+hex.EncodeToString(mac.Sum(nil))
  args:=[]string{id,sponsoredWord(wallet),rev.Audience,sponsoredNum(observed.Unix()),in.Engagement,evidence,rev.Key,rev.App,rev.Global};data:="0xe29cfa87";for _,a:=range args{data+=a[2:]}
  if c.chain.unchanged(ctx,b)!=nil{deny(w,503);return};reply(w,200,map[string]any{"chainId":c.ChainID,"to":c.Verifier,"data":data,"value":"0x0","requiresIndependentReview":true})
 }

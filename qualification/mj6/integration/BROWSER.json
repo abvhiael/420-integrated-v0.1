@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scenarios": [
+    "lost accepted response retried with identical request ID",
+    "browser refresh restores private rack",
+    "temporary connection loss and reconnect",
+    "authenticated outsider denied"
+  ],
+  "externalRequests": 0,
+  "errors": [],
+  "requests": [
+    {
+      "requestId": "8f20efbc-b7cd-4c5f-911a-117de2349f04",
+      "expectedRevision": 1,
+      "handNumber": 1,
+      "action": "move",
+      "command": {
+        "type": "discard",
+        "seat": 1,
+        "rev": 0,
+        "id": "circle-8#3"
+      }
+    },
+    {
+      "requestId": "8f20efbc-b7cd-4c5f-911a-117de2349f04",
+      "expectedRevision": 1,
+      "handNumber": 1,
+      "action": "move",
+      "command": {
+        "type": "discard",
+        "seat": 1,
+        "rev": 0,
+        "id": "circle-8#3"
+      }
+    }
+  ],
+  "revision": 2
+}

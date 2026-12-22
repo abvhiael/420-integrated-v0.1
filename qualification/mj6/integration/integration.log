@@ -1,0 +1,69 @@
+=== RUN   TestMJ6AuthenticatedBrowser
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:38892: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:38906: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:38910: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:38960: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:38976: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:38944: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:38930: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:38990: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:39026: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:39002: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:39010: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:39032: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:39048: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:39046: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:39074: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:39064: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:39094: remote error: tls: unknown certificate
+2026/12/22 06:03:22 http: TLS handshake error from 127.0.0.1:39088: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39142: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39152: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39168: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39164: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39192: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39176: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39206: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39248: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39234: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39264: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39218: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39256: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39266: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39290: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39282: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39306: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39316: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39332: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39322: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39358: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39334: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39348: remote error: tls: unknown certificate
+2026/12/22 06:03:26 http: TLS handshake error from 127.0.0.1:39360: remote error: tls: unknown certificate
+    mj6_browser_integration_test.go:31: MJ6 BROWSER PASS scenarios=4
+--- PASS: TestMJ6AuthenticatedBrowser (5.60s)
+=== RUN   TestMJ6AuthenticatedMatrix
+=== RUN   TestMJ6AuthenticatedMatrix/4human
+    mj6_integration_test.go:93: MJ6 MATRIX PASS humans=4 bots=0 humanCommands=36 computerCommands=0 claimWindows=21
+=== RUN   TestMJ6AuthenticatedMatrix/3human
+    mj6_integration_test.go:93: MJ6 MATRIX PASS humans=3 bots=1 humanCommands=27 computerCommands=9 claimWindows=21
+=== RUN   TestMJ6AuthenticatedMatrix/2human
+    mj6_integration_test.go:93: MJ6 MATRIX PASS humans=2 bots=2 humanCommands=19 computerCommands=17 claimWindows=22
+=== RUN   TestMJ6AuthenticatedMatrix/1human
+    mj6_integration_test.go:93: MJ6 MATRIX PASS humans=1 bots=3 humanCommands=9 computerCommands=27 claimWindows=21
+--- PASS: TestMJ6AuthenticatedMatrix (1.58s)
+    --- PASS: TestMJ6AuthenticatedMatrix/4human (0.43s)
+    --- PASS: TestMJ6AuthenticatedMatrix/3human (0.41s)
+    --- PASS: TestMJ6AuthenticatedMatrix/2human (0.36s)
+    --- PASS: TestMJ6AuthenticatedMatrix/1human (0.36s)
+=== RUN   TestMJ6ColdRecovery
+    mj6_integration_test.go:121: MJ6 COLD RECOVERY PASS database restart, separate backend process, interrupted claim, replay
+--- PASS: TestMJ6ColdRecovery (0.61s)
+=== RUN   TestMJ6SettlementAndComputerRecovery
+    mj6_integration_test.go:146: MJ6 SETTLEMENT PASS settled=24 computerMoves=5097 rotations=16 revisions=6818
+--- PASS: TestMJ6SettlementAndComputerRecovery (72.79s)
+=== RUN   TestMJ6RestrictedGrants
+    mj6_integration_test.go:170: MJ6 GRANTS PASS
+--- PASS: TestMJ6RestrictedGrants (0.04s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	80.632s

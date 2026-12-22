@@ -1,0 +1,5 @@
+=== RUN   TestMJ6RestoreAndProjection
+    multiplayer_test.go:33: MJ6 RESTORE PASS states=310 projections=1240
+--- PASS: TestMJ6RestoreAndProjection (2.49s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social/mahjongwall	2.495s

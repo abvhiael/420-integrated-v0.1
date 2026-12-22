@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "candidate": "7314397fb463b4445e1e86122d2fbf5f36f109e1",
+  "baseline": "dbdd3d8b1072870b5aaa04b28cdb14dc50140e9b",
+  "rulesetBlob": "d93a159a74e08ced2f2595b3838f1f449df022a3",
+  "run": "50985736402",
+  "restoredStates": 310,
+  "privateProjections": 1240,
+  "seatConfigurations": 4,
+  "fullMatchRotations": 16,
+  "browser": {
+    "status": "PASS",
+    "scenarios": [
+      "lost accepted response retried with identical request ID",
+      "browser refresh restores private rack",
+      "temporary connection loss and reconnect",
+      "authenticated outsider denied"
+    ],
+    "externalRequests": 0,
+    "errors": [],
+    "requests": [
+      {
+        "requestId": "8f20efbc-b7cd-4c5f-911a-117de2349f04",
+        "expectedRevision": 1,
+        "handNumber": 1,
+        "action": "move",
+        "command": {
+          "type": "discard",
+          "seat": 1,
+          "rev": 0,
+          "id": "circle-8#3"
+        }
+      },
+      {
+        "requestId": "8f20efbc-b7cd-4c5f-911a-117de2349f04",
+        "expectedRevision": 1,
+        "handNumber": 1,
+        "action": "move",
+        "command": {
+          "type": "discard",
+          "seat": 1,
+          "rev": 0,
+          "id": "circle-8#3"
+        }
+      }
+    ],
+    "revision": 2
+  },
+  "coldRestart": "PASS",
+  "leastPrivilege": "PASS",
+  "publication": "PASS"
+}

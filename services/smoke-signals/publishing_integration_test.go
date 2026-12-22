@@ -147,6 +147,9 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
   "GRANT SELECT,INSERT,DELETE ON smoke_signals.rich_content,smoke_signals.rich_uploads,smoke_signals.poll_votes TO ",
   "GRANT UPDATE(title,article,warning,poll_options,poll_seconds) ON smoke_signals.rich_content TO ",
   "GRANT UPDATE(received,content,thumbnail,content_sha,thumbnail_sha) ON smoke_signals.rich_uploads TO ",
+  "GRANT SELECT,INSERT ON smoke_signals.reward_consent,smoke_signals.reward_requests,smoke_signals.reward_notice_reads TO ",
+  "GRANT UPDATE(enabled,revision,changed_at) ON smoke_signals.reward_consent TO ",
+  "GRANT UPDATE(requested_at) ON smoke_signals.reward_requests TO ",
   "GRANT SELECT,INSERT ON smoke_signals.dm_preferences,smoke_signals.dm_contexts,smoke_signals.dm_rate TO ",
   "GRANT UPDATE(mode) ON smoke_signals.dm_preferences TO ",
   "GRANT UPDATE(state) ON smoke_signals.dm_contexts TO ",
@@ -171,6 +174,7 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
  if e=SocialReady(ctx,runtime);e!=nil{t.Fatal("social grants",e)}
  if e=FeedReady(ctx,runtime);e!=nil{t.Fatal("feed grants",e)}
  if e=RichReady(ctx,runtime);e!=nil{t.Fatal("rich grants",e)}
+ if e=RewardsReady(ctx,runtime);e!=nil{t.Fatal("reward grants",e)}
  if e=MessengerReady(ctx,runtime);e!=nil{t.Fatal("messenger grants",e)}
  if e=NotificationsReady(ctx,runtime);e!=nil{t.Fatal("notification grants",e)}
  s:=ss04Publish(t,runtime,author,ss04Draft(t,runtime,author,"public","under least privilege"))

@@ -251,3 +251,29 @@ Initial 3/3 canonical, 2/2 Go and 3/3 Wallet cases passed: [verified evidence](h
 | Operational activation | Disabled; mandatory SS-19/SS-20 real-network and legal approval gates remain open. |
 
 No further repository test execution required for the qualified scope. SS-12 — Creator Studio and commercial monetization is next.
+
+## SS-12 — Creator Studio and commercial monetization
+
+**Status: implemented on feature/smoke-signals-ss12; focused repository qualification passed, not merged or formally closed.** Four successful original archives independently checked (ZIP SHA-256, CRC, 13 internal member checksums, source binding and repository readback): [evidence manifest](ss12-evidence/manifest.json).
+
+| Acceptance requirement | Repository disposition |
+| --- | --- |
+| Creator activity dashboard | Implemented; local dashboard and browser qualification passed. |
+| Publication performance analytics | Implemented; owner-scoped PostgreSQL analytics passed. |
+| Aggregate audience and engagement statistics | Implemented; small cohorts withheld and private activity excluded. |
+| Scheduled publication management | Implemented; revision-bound scheduling and unauthorized mutation rejection qualified. |
+| Contribution eligibility history | Implemented via contribution history projection; existing SS-10 authority retained. |
+| Reward campaign participation | Implemented via existing canonical reward integration; no new funding authorization. |
+| Earnings and payout summaries | Implemented using canonical readback and integer reward arithmetic; not settlement authority. |
+| Direct creator tips through 420Pay | Actual disposable-chain commerce HTTP qualification passed. |
+| Optional paid creator subscriptions | Actual paid entitlement lifecycle passed; renewal requires fresh explicit purchase. |
+| Sponsor and creator campaign collaboration | Canonical campaign sponsor verification implemented. Focused local invitation response authorization, blocking, withdrawal and inactive sponsor rejection passed; positive combined canonical campaign invitation path not separately exercised. |
+| Clearly disclosed premium content | Browser disclosure and separate premium body qualified. |
+| Advertiser and business account management | Implemented using verified merchant identity; no legal advertiser approval implied. |
+| Commercial transaction history | Canonical commerce HTTP lifecycle passed. |
+| Cancellation, expiration and authorized refunds | Actual disposable-chain lifecycle passed; paid access continues until expiration or canonical refund. |
+| Prevent unauthorized premium-content access | Unpaid/outsider/expired/refunded access rejection and outage isolation qualified. |
+| Prevent analytics or local balances from becoming settlement authority | Canonical 420Pay contract lifecycle passed; local terms are not payment authority. |
+| Privacy-safe analytics exports | Owner scope, small-cohort suppression and private data exclusion qualified; browser and HTTP export paths exercised. |
+
+Runs: [application 51178303227](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51178303227), [actual Pay 51178303300](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51178303300), [browser 51178494115](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51178494115), [collaboration 51180094849](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51180094849). Application and Pay source c34f3ef16c6dcd789dcb4e6cfafc2036ce10eb15; browser source b12626886eff94a99f1fff0c90feefa532ee8d9b; collaboration correction source 568c6698f7abc5d5cee0e3805ff4b6fa5dcb69e2. The collaboration correction is limited to response authorization; unaffected passing qualification retained. No ResourceProtocol, Resource 8A8 or Runtime Slice run initiated for this correction. No actual live-network payments, financial activation or deployment claimed. Existing SS-19/SS-20 operational gates remain mandatory. Merge and formal closure remain pending.

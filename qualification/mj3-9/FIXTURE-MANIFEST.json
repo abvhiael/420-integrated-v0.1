@@ -1,0 +1,60 @@
+{
+  "schema": "bonggoggles-mahjong-parity-fixtures-v1",
+  "baseline": "4b0b5db2009b444594c6b756d8091f469d27d76e",
+  "dependencies": {
+    "docs/games/classics/mahjong/hong-kong-mahjong-bonggoggles-v1.json": "d93a159a74e08ced2f2595b3838f1f449df022a3",
+    "bong-goggles/web/core/mahjong-wall.js": "1ef023d086fcb4bc07a0ce03a738d4b80cb6bcc2",
+    "services/bong-goggles-account-social/mahjongwall/wall.go": "98d9e94ed705dc8b05e5ce388ae5ea88855a3042",
+    "bong-goggles/web/core/mahjong-hand.js": "33b089f0e7e04896e8378802bbe608bb640a003c",
+    "services/bong-goggles-account-social/mahjongwall/hand.go": "917b5e22f34bfcde68e78a9180224469dbea9de5",
+    "bong-goggles/web/core/mahjong-score.js": "76c28e74df27ad1c27f7aa3d440fe30427b1e36f",
+    "services/bong-goggles-account-social/mahjongwall/score.go": "5b3cbc86351ba4fc10f24272c9f657854496f810",
+    "bong-goggles/web/core/mahjong-match.js": "4fe229e354a75ad31b8a7c7dce8096706e41ece2",
+    "services/bong-goggles-account-social/mahjongwall/match.go": "be4f4295af4cc37966d1d2761e3c9c38e76ad322",
+    "go.mod": "e25640c23d70ab0ec75fda818b64cd799b26f8db",
+    "go.sum": "a3b1f24572f080c37de0d51cc5950e575dd82c8e"
+  },
+  "archives": {
+    "qualification/mj3-2/FINAL-ACCEPTANCE.json": "1684060fa110123833f20adadaf1d2191108b747",
+    "qualification/mj3-2/SHA256SUMS": "84f2c3b51bf874baf1e36d9e2ea161c09b1d2b47",
+    "qualification/mj3-7/FINAL-ACCEPTANCE.json": "94b59b7b72d9275bf8239739a9b2fae5e2deffc3",
+    "qualification/mj3-7/SHA256SUMS": "534a4568e3e392da3f2e32bdcb883e136de24e4b",
+    "qualification/mj3-8/FINAL-ACCEPTANCE.json": "0aaeb469699f82bcb4c9d7f809c7afab3ceee547",
+    "qualification/mj3-8/SHA256SUMS": "f9ecc68d86072295c1cbd4a49c8afb532ffe0480"
+  },
+  "fixtures": {
+    "qualification/mj3-2/go-traces.json.gz": "569f6e04ea69abcc24039099656bdffcae7ac1c2",
+    "qualification/mj3-7/hand-traces.json.gz": "16a7b8c18877e407846a517d144e494374d1236c",
+    "qualification/mj3-7/special-hand-traces.json.gz": "5a15210c702b3a72b57bba5b372c1aaf47aef24d",
+    "qualification/mj3-7/cannabis-traces.json.gz": "b283e0c9a3f415b9f40013d2bb3b332ca78ac2aa",
+    "qualification/mj3-7/goddess-hand-traces.json.gz": "15d8eb73471966d8e55faf47b0f7a94c149908a7",
+    "qualification/mj3-7/score-traces.json.gz": "93eece4f82fa2e6fc90d06bed39338bb1b4ae16d",
+    "qualification/mj3-7/special-traces.json.gz": "5cc3bbd796501643e17a2f628152b5433f97e821",
+    "qualification/mj3-7/goddess-score-traces.json.gz": "6ad9f83809c963c1582b016e8184d3afe35e803f",
+    "qualification/mj3-8/match-traces.json.gz": "b3af404bacb628cf5ccba605ef130dd617653239",
+    "qualification/mj3-8/payment-traces.json.gz": "0785c47d061234855b67b6a7c96858aefb421aff"
+  },
+  "reports": {
+    "qualification/mj3-2/PARITY.json": "a11f5efc296da72a51d4b513cc3a648f188e6e49",
+    "qualification/mj3-7/CONVENTIONAL-PARITY.json": "5375d6dc05dd73a5ee625cf45eef874e68a48bcf",
+    "qualification/mj3-7/SPECIAL-PARITY.json": "2c84c499bb06ae990c2c5ed3b62a2a21708ec410",
+    "qualification/mj3-7/PARITY.json": "c98e0ef2c68695a7d012bb9539bde3d928d64a93",
+    "qualification/mj3-8/PAYMENT-PARITY.json": "d16a68fd928f90960b0fddaa98f8c55397a24de3"
+  },
+  "expected": {
+    "wallStates": 1260,
+    "handStates": 1148,
+    "matchStates": 310,
+    "canonicalStates": 2718,
+    "legalActionStateSets": 1458,
+    "handScenarios": 30,
+    "matchScenarios": 4,
+    "matchingRejections": 48,
+    "conventionalCases": 304,
+    "oracleComparisons": 294,
+    "specialCases": 101,
+    "specialCatalogue": 18,
+    "greenGoddessCases": 309,
+    "payments": 176
+  }
+}

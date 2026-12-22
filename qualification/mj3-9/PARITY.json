@@ -1,0 +1,28 @@
+{
+  "actionKinds": {
+    "added-kong": true,
+    "claim": true,
+    "concealed-kong": true,
+    "discard": true,
+    "draw": true,
+    "mahjong": true
+  },
+  "canonicalStates": 2718,
+  "handPhases": {
+    "called-discard": true,
+    "claims": true,
+    "discard": true,
+    "draw": true,
+    "rob-claims": true,
+    "terminal": true
+  },
+  "handScenarios": 30,
+  "handStates": 1148,
+  "legalActionStateSets": 1458,
+  "matchScenarios": 4,
+  "matchStates": 310,
+  "matchingRejections": 48,
+  "status": "PASS",
+  "verifiedCommands": 8802,
+  "wallStates": 1260
+}

@@ -1,0 +1,224 @@
+{
+  "status": "CLOSED",
+  "milestone": "MJ-3",
+  "date": "2026-12-21",
+  "timezone": "America/Regina",
+  "ruleset": {
+    "id": "hong-kong-mahjong-bonggoggles-v1",
+    "revision": "1.0.0",
+    "blob": "d93a159a74e08ced2f2595b3838f1f449df022a3",
+    "referenceException": "OWNER_AUTHORIZED_REFERENCE_EXCEPTION",
+    "selectedReferenceStatus": "UNAVAILABLE_NOT_RECONCILED"
+  },
+  "submilestones": [
+    {
+      "milestone": "MJ-3.1",
+      "name": "Canonical ruleset freeze",
+      "status": "CLOSED",
+      "record": "qualification/mj3-1/FINAL-FREEZE.json",
+      "sha": "abf7a4fe4c531e13fe9482b458e9cb2b7b3a09f5"
+    },
+    {
+      "milestone": "MJ-3.2",
+      "name": "Physical inventory and wall engine",
+      "status": "CLOSED",
+      "record": "qualification/mj3-2/FINAL-ACCEPTANCE.json",
+      "sha": "1684060fa110123833f20adadaf1d2191108b747"
+    },
+    {
+      "milestone": "MJ-3.3",
+      "name": "Turn and claim engine",
+      "status": "CLOSED",
+      "record": "qualification/mj3-3/FINAL-ACCEPTANCE.json",
+      "sha": "63334c6f629cdd9dd77827647292b5a6fd254183"
+    },
+    {
+      "milestone": "MJ-3.4",
+      "name": "Conventional winning-hand recognition",
+      "status": "CLOSED",
+      "record": "qualification/mj3-4/FINAL-ACCEPTANCE.json",
+      "sha": "f8dc46dacc591fdcd34b2691566aeb6790c382a8"
+    },
+    {
+      "milestone": "MJ-3.5",
+      "name": "Traditional special hands",
+      "status": "CLOSED",
+      "record": "qualification/mj3-5/FINAL-ACCEPTANCE.json",
+      "sha": "401ffad5e824f0c700edc9d8d851fa7aca75cfda"
+    },
+    {
+      "milestone": "MJ-3.6",
+      "name": "Exclusive cannabis tile mechanics",
+      "status": "CLOSED",
+      "record": "qualification/mj3-6/FINAL-ACCEPTANCE.json",
+      "sha": "12388543ef326db6ed877da08f9ab2bde08da5c9"
+    },
+    {
+      "milestone": "MJ-3.7",
+      "name": "Green Goddess",
+      "status": "CLOSED",
+      "record": "qualification/mj3-7/FINAL-ACCEPTANCE.json",
+      "sha": "94b59b7b72d9275bf8239739a9b2fae5e2deffc3"
+    },
+    {
+      "milestone": "MJ-3.8",
+      "name": "Scoring and settlement",
+      "status": "CLOSED",
+      "record": "qualification/mj3-8/FINAL-ACCEPTANCE.json",
+      "sha": "0aaeb469699f82bcb4c9d7f809c7afab3ceee547"
+    },
+    {
+      "milestone": "MJ-3.9",
+      "name": "Cross-language engine parity",
+      "status": "CLOSED",
+      "record": "qualification/mj3-9/FINAL-ACCEPTANCE.json",
+      "candidate": "9957fea680b2b3a0ecb411163081fa1f1e06b014",
+      "archive": "0f78e87708eabc58f1b8879f1227fe3d10f671a5",
+      "run": 50956628490
+    }
+  ],
+  "closedCount": 9,
+  "finalGate": {
+    "parity": {
+      "actionKinds": {
+        "added-kong": true,
+        "claim": true,
+        "concealed-kong": true,
+        "discard": true,
+        "draw": true,
+        "mahjong": true
+      },
+      "canonicalStates": 2718,
+      "handPhases": {
+        "called-discard": true,
+        "claims": true,
+        "discard": true,
+        "draw": true,
+        "rob-claims": true,
+        "terminal": true
+      },
+      "handScenarios": 30,
+      "handStates": 1148,
+      "legalActionStateSets": 1458,
+      "matchScenarios": 4,
+      "matchStates": 310,
+      "matchingRejections": 48,
+      "status": "PASS",
+      "verifiedCommands": 8802,
+      "wallStates": 1260
+    },
+    "retained": {
+      "status": "PASS",
+      "retained": [
+        {
+          "milestone": "MJ-3.2",
+          "candidate": "a290020000ee3c79c6229a9c72dba9c3fa73efad",
+          "archive": "f9a95c984454b5934ce340c6748df364c53fa818",
+          "checksums": 6,
+          "status": "CLOSED"
+        },
+        {
+          "milestone": "MJ-3.7",
+          "candidate": "23f028ff8a332daec5e02509585a495b637d9cbf",
+          "archive": "d226e79899963ecfe340aed750294e3f54e40b95",
+          "checksums": 26,
+          "status": "CLOSED"
+        },
+        {
+          "milestone": "MJ-3.8",
+          "candidate": "6b6361c037fe942a2ccc8a5bb00faca9d69f1013",
+          "archive": "252fc6b2f568dd8cf6e04548e9eb995b30e89ffe",
+          "checksums": 8,
+          "status": "CLOSED"
+        }
+      ],
+      "verifiedChecksums": 40,
+      "sourcePins": 11,
+      "fixturePins": 10,
+      "conventional": {
+        "fixedCases": 48,
+        "generatedCases": 256,
+        "identicalScoringCases": 304,
+        "oracleComparedCases": 294,
+        "status": "PASS"
+      },
+      "special": {
+        "cases": 101,
+        "catalogue": 18,
+        "identicalRecognitionCases": 101,
+        "status": "PASS"
+      },
+      "greenGoddess": {
+        "cases": 309,
+        "identicalScores": 309,
+        "qualified": 277,
+        "status": "PASS"
+      },
+      "payment": {
+        "identicalPayments": 176,
+        "status": "PASS"
+      },
+      "wall": {
+        "ruleset": "hong-kong-mahjong-bonggoggles-v1",
+        "revision": "1.0.0",
+        "seeds": [
+          0,
+          1,
+          2,
+          42,
+          4294967295
+        ],
+        "identicalStates": 1260,
+        "status": "PASS"
+      }
+    },
+    "archiveChecksums": 8,
+    "qualificationRun": 50956628490
+  },
+  "engineDependencies": {
+    "docs/games/classics/mahjong/hong-kong-mahjong-bonggoggles-v1.json": "d93a159a74e08ced2f2595b3838f1f449df022a3",
+    "bong-goggles/web/core/mahjong-wall.js": "1ef023d086fcb4bc07a0ce03a738d4b80cb6bcc2",
+    "services/bong-goggles-account-social/mahjongwall/wall.go": "98d9e94ed705dc8b05e5ce388ae5ea88855a3042",
+    "bong-goggles/web/core/mahjong-hand.js": "33b089f0e7e04896e8378802bbe608bb640a003c",
+    "services/bong-goggles-account-social/mahjongwall/hand.go": "917b5e22f34bfcde68e78a9180224469dbea9de5",
+    "bong-goggles/web/core/mahjong-score.js": "76c28e74df27ad1c27f7aa3d440fe30427b1e36f",
+    "services/bong-goggles-account-social/mahjongwall/score.go": "5b3cbc86351ba4fc10f24272c9f657854496f810",
+    "bong-goggles/web/core/mahjong-match.js": "4fe229e354a75ad31b8a7c7dce8096706e41ece2",
+    "services/bong-goggles-account-social/mahjongwall/match.go": "be4f4295af4cc37966d1d2761e3c9c38e76ad322",
+    "go.mod": "e25640c23d70ab0ec75fda818b64cd799b26f8db",
+    "go.sum": "a3b1f24572f080c37de0d51cc5950e575dd82c8e"
+  },
+  "newParitySources": [
+    {
+      "path": "bong-goggles/web/core/mahjong-parity.js",
+      "sha": "35cf0adf7eca485ae854e19d2bb8533899897b9c"
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-mj39-evidence.mjs",
+      "sha": "25d0205ccbb6795c738b9727ce3aa472375f4f73"
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-web.mjs",
+      "sha": "8d5194715faae197c0268017d355d342243e1a81"
+    },
+    {
+      "path": "bong-goggles/web/test/mahjong-parity.test.js",
+      "sha": "2995bae5915f977df5638ba65521802f58afcf34"
+    },
+    {
+      "path": "services/bong-goggles-account-social/mahjongwall/parity.go",
+      "sha": "cc47a31ef025ad4da47832f873d781f703f24b4e"
+    },
+    {
+      "path": "services/bong-goggles-account-social/mahjongwall/parity_test.go",
+      "sha": "7311b428f36d4aa5edab867c4e91af72e5e7b3cd"
+    },
+    {
+      "path": "qualification/mj3-9/FIXTURE-MANIFEST.json",
+      "sha": "91cd15da8afa61adc778ff19dce9097d3b6673c8"
+    }
+  ],
+  "scope": "MJ-3.1 through MJ-3.9 rules-engine qualification; no claim of local gameplay UI integration, AI, authenticated multiplayer, persistence, client projection, browser acceptance, or production deployment",
+  "next": "MJ-4",
+  "ci": "closure merge [skip ci]; retained evidence reused; no new qualification requested"
+}

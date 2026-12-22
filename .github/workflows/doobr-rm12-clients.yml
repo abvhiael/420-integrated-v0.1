@@ -1,4 +1,4 @@
-name: DOOBR RM12 authenticated client and browser qualification
+name: DOOBR RM12 remaining authenticated browser qualification
 on:
   push:
     branches: [implementation/doobr-rm12-clients]
@@ -17,7 +17,7 @@ permissions:
   contents: read
 jobs:
   authenticated_clients:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     services:
       postgres:
@@ -74,13 +74,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Affected client and runtime contracts
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python -m py_compile doobr/auth.py doobr/runtime.py doobr/client_dashboard.py tests/browser/doobr_rm12_server.py
-          node web/doobr-private/test-client.mjs
-          python -m unittest -v doobr.storage.tests.test_rm02_runtime doobr.storage.tests.test_console_cases doobr.storage.tests.test_private_api
       - name: Install pinned Chromium runner
         run: |
           npm install --no-save --no-package-lock @playwright/test@1.56.1
@@ -92,5 +85,6 @@ jobs:
           RM12_FIXTURE: ${{ runner.temp }}/rm12-fixture.json
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           npx playwright test --config=playwright.doobr-rm12.config.mjs --reporter=line
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"

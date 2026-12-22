@@ -1,0 +1,63 @@
+name: SS-12 focused Creator Studio application and publication
+on:
+  push:
+    branches: ['feature/smoke-signals-ss12']
+    paths:
+      - '.github/workflows/ss12-studio.yml'
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qualify only Studio PostgreSQL and changed grants
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss12-studio"; mkdir -p "$d"
+          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^(TestSS12(StudioAnalyticsAndSchedule|PremiumIsolationAndImmutableTerms|ExactCommercialAmounts)|TestSS04RestrictedRuntimeGrants)$' | tee "$d/postgres.txt"
+          test "$(grep -c -- '--- PASS:' "$d/postgres.txt")" -eq 4
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+      - name: Verify only affected Studio module and publication
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss12-studio"
+          node --test smoke-signals/web/core/studio.test.mjs | tee "$d/wallet.txt"
+          node --check smoke-signals/web/core/shell.mjs
+          python -m pip install Pillow==11.3.0
+          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss12-dist" > "$d/publication.json"
+          test -f "$RUNNER_TEMP/ss12-dist/core/studio.mjs"
+          test ! -f "$RUNNER_TEMP/ss12-dist/core/studio.test.mjs"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum postgres.txt wallet.txt publication.json source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss12-studio-evidence
+          path: ${{ runner.temp }}/ss12-studio
+          if-no-files-found: error

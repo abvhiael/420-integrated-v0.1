@@ -19,6 +19,8 @@ import(
  "net/url"
  "strings"
  "testing"
+ "time"
+ "strconv"
 
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
  ss "github.com/420integrated/420-integrated/services/smoke-signals"
@@ -118,9 +120,19 @@ func TestSS11ActualSponsoredHTTPAndSettlement(t *testing.T){
  var begun struct{Engagement string;MinimumSeconds int};if e=json.Unmarshal(send("POST",path+"/start",a,body,200).Body.Bytes(),&begun);e!=nil||len(begun.Engagement)!=66||begun.MinimumSeconds!=15{t.Fatal("engagement",e)}
  finish:=`{"campaign":"`+id+`","engagement":"`+begun.Engagement+`"}`
  send("POST",path+"/start",a,body,403);send("POST",path+"/finish",a,finish,403)
- // Time acceleration is confined to the disposable test DB.
- if _,e=db.Exec("UPDATE smoke_signals.sponsored_observations SET started_at=clock_timestamp()-interval '20 seconds' WHERE engagement=$1",begun.Engagement);e!=nil{t.Fatal(e)}
+ // Exercise the real minimum duration. Finality mining can advance the local
+ // chain clock, so synchronize the disposable chain and observation clocks.
+ time.Sleep(16*time.Second)
  send("POST",path+"/finish",b,finish,403);send("POST",path+"/finish",a,finish,200);send("POST",path+"/finish",a,finish,403)
+ // Align the disposable block timestamp with the actual recorded finish.
+ // This changes no production timestamp and does not bypass any verifier check.
+ var observed int64
+ if e=db.QueryRow("SELECT floor(extract(epoch FROM finished_at))::bigint FROM smoke_signals.sponsored_observations WHERE engagement=$1",begun.Engagement).Scan(&observed);e!=nil{t.Fatal(e)}
+ var latest struct{Timestamp string}
+ if e=json.Unmarshal([]byte(cast("rpc","--rpc-url",rpcURL,"eth_getBlockByNumber","latest","false")),&latest);e!=nil{t.Fatal(e)}
+ chainTime,e:=strconv.ParseInt(strings.TrimPrefix(latest.Timestamp,"0x"),16,64);if e!=nil{t.Fatal(e)}
+ t.Logf("SS11 observation time=%d chain time=%d",observed,chainTime)
+ if observed>=chainTime{cast("rpc","--rpc-url",rpcURL,"evm_setNextBlockTimestamp",strconv.FormatInt(observed+1,10));cast("rpc","--rpc-url",rpcURL,"evm_mine")}
  planBody:=`{"engagement":"`+begun.Engagement+`","reviewCommitment":"0x`+strings.Repeat("b",64)+`","reviewed":true}`
  proof:=func(credential,payload string,want int)*httptest.ResponseRecorder{
   t.Helper();q:=httptest.NewRequest("POST",ss.Origin+"/api/v1/internal/sponsored-proof",strings.NewReader(payload));q.Header.Set("Content-Type","application/json");q.Header.Set("Authorization","Bearer "+credential);w:=httptest.NewRecorder();h.ServeHTTP(w,q);if w.Code!=want{t.Fatal("operator boundary",w.Code,want,w.Body.String())};return w

@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/420integrated/420-integrated/search/discovery"
+	"github.com/420integrated/420-integrated/location/doobrpresence"
 	"github.com/420integrated/420-integrated/search/httpapi"
 	"github.com/420integrated/420-integrated/search/indexerclient"
 	"github.com/420integrated/420-integrated/search/qualification"
@@ -173,6 +174,8 @@ func newHTTPServer(cfg config) (*http.Server, error) {
 	}
 	indexerIdentity := qualification.IndexerIdentity(cfg.IndexerURL)
 	mux := http.NewServeMux()
+	regional, _ := doobrpresence.FromEnv(os.Getenv) // missing or invalid configuration fails closed on the regional route
+	mux.Handle("/v1/discovery/doobr/", discovery.NewDOOBrIndex(regional))
 	mux.Handle("/v1/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if qualification.IsDigest(releaseSHA, 20) {
 			w.Header().Set(qualification.ReleaseHeader, releaseSHA)

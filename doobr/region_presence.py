@@ -45,12 +45,12 @@ def project_region(*, tenant_id: str, region_id: str, region_code: str,
     """Output only coarse region and enum, never counts, identities or geometry."""
     at=at or datetime.now(timezone.utc)
     if (at.tzinfo is None or not tenant_id or not region_id or not region_code
-        or not isinstance(presence,list) or not 1<=freshness_seconds<=300
+        or not isinstance(presence,list) or type(freshness_seconds) is not int or type(ttl_seconds) is not int or not 1<=freshness_seconds<=300
         or not 1<=ttl_seconds<=60):
         raise Denied("invalid regional projection context")
     try:
         p=policy_authority.verify(tenant_id=tenant_id,region_id=region_id,at=at)
-        if (not isinstance(p,RegionPolicy) or not p.approved
+        if (not isinstance(p,RegionPolicy) or p.approved is not True
             or p.region_id!=region_id or not p.version or p.expires_at.tzinfo is None
             or p.expires_at<=at or p.anonymity_floor<3 or p.limited_capacity_floor<1):
             raise Denied("unapproved compliance policy")
@@ -60,7 +60,7 @@ def project_region(*, tenant_id: str, region_id: str, region_code: str,
             if (not isinstance(entry,Presence) or entry.tenant_id!=tenant_id
                 or entry.region_id!=region_id or not entry.courier_id
                 or entry.courier_id in unique or entry.updated_at.tzinfo is None
-                or entry.updated_at>at or entry.capacity<0):
+                or entry.updated_at>at or type(entry.capacity) is not int or not 0<=entry.capacity<=100 or type(entry.eligible) is not bool):
                 raise Denied("invalid or duplicate private presence")
             unique.add(entry.courier_id)
             if entry.eligible and at-entry.updated_at<=timedelta(seconds=freshness_seconds):
@@ -76,6 +76,9 @@ def project_region(*, tenant_id: str, region_id: str, region_code: str,
         else:
             state="AVAILABLE"
         expiry=min(p.expires_at,at+timedelta(seconds=ttl_seconds))
+        if state!="UNKNOWN":
+            expiry=min(expiry,*(e.updated_at+timedelta(seconds=freshness_seconds) for e in valid))
+            if expiry<=at:state="UNKNOWN";expiry=min(p.expires_at,at+timedelta(seconds=ttl_seconds))
         return PublicRegion(region_code,state,expiry.isoformat(),p.version)
     except Denied:
         raise

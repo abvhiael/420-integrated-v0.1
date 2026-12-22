@@ -69,6 +69,11 @@ def runtime_dependencies(config):
     store=BoundSessionStore(connect,comp.wallet)
     deps=Dependencies(connect=connect,issuer=comp.identity,
                       readiness=lambda **_:comp.keys.ready(datetime.now(timezone.utc)),session_store=store)
+    if config.component=="api":
+        from .public_discovery import configured_publisher
+        path=os.environ.get("DOOBR_DISCOVERY_CONFIGURATION")
+        if path:
+            deps.discovery_publisher=configured_publisher(path,connect,config.tenant_id)
     if config.component=="private":
         # Preserve existing externally authenticated origin/CSRF/device/MFA
         # transport boundary. Never trust client-supplied verification flags.

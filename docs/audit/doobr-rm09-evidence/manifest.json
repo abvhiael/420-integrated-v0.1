@@ -1,0 +1,123 @@
+{
+  "schema": "doobr-rm09-qualification/v1",
+  "status": "REPOSITORY_QUALIFIED_SYNTHETIC_PENDING_MERGE",
+  "candidate": "d3c45103ce3b49d8cb5ff2c1306c52cd93fa979c",
+  "primary_candidate": "80fc5de52d828e477855af128f15ea91e34b036c",
+  "baseline": "27a39fc65d0e5f00383eba3382bc72b92b847719",
+  "python_tests": 28,
+  "go_top_level": 7,
+  "go_nested_cases": 9,
+  "notifications_binary_build": "PASS",
+  "runs": [
+    {
+      "run": 50944498926,
+      "job": 157268496977,
+      "sha": "80fc5de52d828e477855af128f15ea91e34b036c",
+      "python_tests": 27,
+      "go_top_level": 6,
+      "conclusion": "success",
+      "path": "docs/audit/doobr-rm09-evidence/primary-job-157268496977.txt",
+      "blob": "d31c6ccdd88a0cd4d92ed5ece542995e5a3b985f",
+      "original_log_line_range": [
+        376,
+        577
+      ]
+    },
+    {
+      "run": 50944973885,
+      "job": 157270094331,
+      "sha": "d3c45103ce3b49d8cb5ff2c1306c52cd93fa979c",
+      "python_tests": 1,
+      "go_top_level": 1,
+      "go_nested_cases": 9,
+      "conclusion": "success",
+      "path": "docs/audit/doobr-rm09-evidence/security-job-157270094331.txt",
+      "blob": "cd6fa02507881314e1f3ea036a1ce5bfe7c126a4",
+      "original_log_line_range": [
+        374,
+        546
+      ]
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "doobr/auth.py",
+      "blob_sha": "45ae7c073c5942f4717a4cf1de931faeaf35b56c"
+    },
+    {
+      "path": "doobr/outbox.py",
+      "blob_sha": "d958a2b3df218ffbb08c006b8908b47d3bd3d65d"
+    },
+    {
+      "path": "doobr/runtime.py",
+      "blob_sha": "573555fc00c118d0149060964cd358ffedb5da66"
+    },
+    {
+      "path": "doobr/canonical_composition.py",
+      "blob_sha": "4dfe9a249deedcdbf96475f88ba9bb5d9fcdf1df"
+    },
+    {
+      "path": "doobr/notifications_adapter.py",
+      "blob_sha": "eee16235ab1c5115c7f5f630f272d91956f0b3f0"
+    },
+    {
+      "path": "doobr/runtime_contract.py",
+      "blob_sha": "d1c1abe1077061a5f4c15dca8214c5577e02ef98"
+    },
+    {
+      "path": "doobr/storage/grants.sql",
+      "blob_sha": "cb1af5ab06da54ea308e6ee939fa49a414345bd0"
+    },
+    {
+      "path": "doobr/storage/migrations/0010_outbox.up.sql",
+      "blob_sha": "469ffe4445d6d754f6729bf27b63d2687570eac7"
+    },
+    {
+      "path": "notifications/runtime/doobr.go",
+      "blob_sha": "e9f73c7df55c8496c6f4ccb028c8ddde68592c88"
+    },
+    {
+      "path": "notifications/runtime/service.go",
+      "blob_sha": "98efe5abdcfea423401d3de4f7f1cfb731dff330"
+    },
+    {
+      "path": "notifications/cmd/notifications420/main.go",
+      "blob_sha": "f6c0f7c37a848891cdeb89c096b0e9dbea9e8824"
+    },
+    {
+      "path": "notifications/runtime/liftd.go",
+      "blob_sha": "57b5b9e50912556a8a304e558dc87846efedf7c9"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm09_notifications.py",
+      "blob_sha": "0b55046d651d188704e7b89a73164c86822328f0"
+    },
+    {
+      "path": "notifications/runtime/doobr_test.go",
+      "blob_sha": "85556e1827994a314de652589f8e2f188e8d06b2"
+    },
+    {
+      "path": ".github/workflows/doobr-rm09-notifications.yml",
+      "blob_sha": "f30f70e3a8968de64f18abb865ad9593570cdfc8"
+    },
+    {
+      "path": "doobr/storage/tests/test_rm09_stale.py",
+      "blob_sha": "05337086a5e685e989909ec4fabf03bde5ab1efc"
+    },
+    {
+      "path": "notifications/runtime/rm09_security_test.go",
+      "blob_sha": "c8a9859fc08ce9ff4360a935918a4779d7d92348"
+    },
+    {
+      "path": ".github/workflows/doobr-rm09-security.yml",
+      "blob_sha": "260ea1ff09abf0e8ef5769e8711147f1f29bd7d6"
+    }
+  ],
+  "scope": "Real restricted PostgreSQL with complete 18 migrations, verify-full TLS/SCRAM, actual canonical Go Notifications HTTP handler, actual signed provider acknowledgement and Python verification over controlled TLS. Provider and independent consent/recipient authorities are controlled fixtures; operational credentials, managed signing keys, approved external authority/provider with durable idempotency lookup and actual deployment remain existing R06/AUDIT-9/10 dependencies. No live notification or regulated activation.",
+  "ci": {
+    "focused_runs": 2,
+    "unrelated_workflows_observed": 0,
+    "primary_restarts": 0,
+    "security_supplement": "test-only, primary source and test blobs unchanged"
+  }
+}

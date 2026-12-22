@@ -1,10 +1,10 @@
 {
   "schema": "doobr-rm14-qualification/v1",
-  "status": "SECURITY_AND_DEPENDENCY_AUDITS_PASS_PATCHED_ALPINE_QUALIFICATION_PENDING",
+  "status": "ALL_QUALIFICATIONS_PASS_BINARY_ARCHIVAL_PENDING",
   "baseline": "dbdd3d8b1072870b5aaa04b28cdb14dc50140e9b",
   "security_candidate": "f7cc286815993d27bfc0148f1dc2a21813be21b1",
   "mobile_audit_candidate": "dbaeb74ac47b2ad3816455d017e1a9f9dca40453",
-  "package_candidate": "e5f87b9a3bae738b818e28d8903eacd58b30a189",
+  "package_candidate": "103af5e1dfed03631a37dd0629fc4df3347b8f7e",
   "source_pins": [
     {
       "path": ".github/workflows/doobr-rm14-mobile-audit.yml",
@@ -12,7 +12,7 @@
     },
     {
       "path": ".github/workflows/doobr-rm14-package.yml",
-      "blob_sha": "8c87f825f30c71a9512a810c122a1b63ba4a5dc6"
+      "blob_sha": "bbf13b7d5f1c889a81f82cdfb32115dd74c7863b"
     },
     {
       "path": ".github/workflows/doobr-rm14-security.yml",
@@ -71,16 +71,16 @@
       "blob_sha": "34b47da9727a85ff24de90811887fe8617cc56d0"
     },
     {
+      "path": "doobr/courier.py",
+      "blob_sha": "b5e56adce1d9b146404a7ccd22da63de75aced50"
+    },
+    {
       "path": "doobr/courier_journey.py",
       "blob_sha": "878d685ef7ccb5bd5442d0d39e8113497829fe73"
     },
     {
       "path": "doobr/courier_view.py",
       "blob_sha": "b9f79efffe09645f212918dc67f7dac2d8eff281"
-    },
-    {
-      "path": "doobr/courier.py",
-      "blob_sha": "b5e56adce1d9b146404a7ccd22da63de75aced50"
     },
     {
       "path": "doobr/custody.py",
@@ -159,6 +159,10 @@
       "blob_sha": "645a0b107d615d08a4e79add430737e1ffa3675d"
     },
     {
+      "path": "doobr/ops/Dockerfile",
+      "blob_sha": "cd8acb9744390eb1b2952585469c6aaf21dd1ac3"
+    },
+    {
       "path": "doobr/ops/alerts.yml",
       "blob_sha": "3433b81ab034fb1d5420b3ac64a77472245e7ec1"
     },
@@ -168,7 +172,7 @@
     },
     {
       "path": "doobr/ops/base-image.lock",
-      "blob_sha": "a8e3fc117ed1875694a63837e272bae570128c86"
+      "blob_sha": "3c7ef05710acae470d209954febd183e61fefb83"
     },
     {
       "path": "doobr/ops/collect_metrics.sh",
@@ -179,12 +183,8 @@
       "blob_sha": "2f7b3b3debe4781271d1b5a3ebfb81b0c58feaae"
     },
     {
-      "path": "doobr/ops/Dockerfile",
-      "blob_sha": "cd8acb9744390eb1b2952585469c6aaf21dd1ac3"
-    },
-    {
       "path": "doobr/ops/package_context.py",
-      "blob_sha": "a9193c34155bcf71308847e60780a2fb2a83113f"
+      "blob_sha": "f3d223c71aa3c6aea58240289f4f7b163cb6b94c"
     },
     {
       "path": "doobr/ops/requirements.lock",
@@ -259,12 +259,12 @@
       "blob_sha": "a1fb0d658ebe989c12b1754dadf43e246b3ace17"
     },
     {
-      "path": "doobr/retailer_queue.py",
-      "blob_sha": "101ab5e1d38ba93d47e86d7cdd31dea1996aeb9e"
-    },
-    {
       "path": "doobr/retailer.py",
       "blob_sha": "a8a8a7843a1413a177da23efd51adad5e7e9b845"
+    },
+    {
+      "path": "doobr/retailer_queue.py",
+      "blob_sha": "101ab5e1d38ba93d47e86d7cdd31dea1996aeb9e"
     },
     {
       "path": "doobr/returns.py",
@@ -283,12 +283,12 @@
       "blob_sha": "6c43b8fec992aa99ea193948fdbbd9517db9eeb9"
     },
     {
-      "path": "doobr/runtime_contract.py",
-      "blob_sha": "3b967c32856ee08a8042eb433f3b6995bf25138d"
-    },
-    {
       "path": "doobr/runtime.py",
       "blob_sha": "7f04f362766cbafd11b8b1b9174f029c182aeb6b"
+    },
+    {
+      "path": "doobr/runtime_contract.py",
+      "blob_sha": "3b967c32856ee08a8042eb433f3b6995bf25138d"
     },
     {
       "path": "doobr/session_lifecycle.py",
@@ -475,16 +475,16 @@
       "blob_sha": "9a06ee119504d4405bdcaf6aa3173b960f59b6ca"
     },
     {
+      "path": "doobr/storage/tests/test_courier.py",
+      "blob_sha": "80d2947773c806f4d6fb9b8fa50a45ca697b2a1a"
+    },
+    {
       "path": "doobr/storage/tests/test_courier_journey.py",
       "blob_sha": "d6c3473e14528f34cd513a82119c958f51288759"
     },
     {
       "path": "doobr/storage/tests/test_courier_view.py",
       "blob_sha": "20a435017b026a3a07010a5fd63fab9e2325bac9"
-    },
-    {
-      "path": "doobr/storage/tests/test_courier.py",
-      "blob_sha": "80d2947773c806f4d6fb9b8fa50a45ca697b2a1a"
     },
     {
       "path": "doobr/storage/tests/test_crypto.py",
@@ -623,12 +623,12 @@
       "blob_sha": "1d4189b85b425f59ff87be3d67cc41dcfa86f067"
     },
     {
-      "path": "doobr/storage/tests/test_retailer_queue.py",
-      "blob_sha": "1ddac8f73db804e7cc099ac812eaa2dbc508efcd"
-    },
-    {
       "path": "doobr/storage/tests/test_retailer.py",
       "blob_sha": "acd8082081fe7e1e7244c9f28d9e7b69a83ec780"
+    },
+    {
+      "path": "doobr/storage/tests/test_retailer_queue.py",
+      "blob_sha": "1ddac8f73db804e7cc099ac812eaa2dbc508efcd"
     },
     {
       "path": "doobr/storage/tests/test_returns.py",
@@ -900,6 +900,58 @@
           366
         ]
       ]
+    },
+    {
+      "run": 50984580081,
+      "job": 157400442793,
+      "candidate": "103af5e1dfed03631a37dd0629fc4df3347b8f7e",
+      "conclusion": "success",
+      "path": "docs/audit/doobr-rm14-evidence/patched-alpine-success-157400442793.txt",
+      "blob": "72032de535b299a63cc5fbabd96efab84e764a7c",
+      "original_log_line_ranges": [
+        [
+          310,
+          313
+        ],
+        [
+          540,
+          547
+        ],
+        [
+          590,
+          593
+        ],
+        [
+          750,
+          752
+        ],
+        [
+          822,
+          824
+        ],
+        [
+          871,
+          875
+        ],
+        [
+          944,
+          945
+        ]
+      ]
+    },
+    {
+      "run": 50984179489,
+      "job": 157399140289,
+      "candidate": "e5f87b9a3bae738b818e28d8903eacd58b30a189",
+      "conclusion": "failure",
+      "path": "docs/audit/doobr-rm14-evidence/historical-fixed-revision-unavailable-157399140289.txt",
+      "blob": "7c41af25ca82a436779aeadc824b0baf399c8e33",
+      "original_log_line_ranges": [
+        [
+          288,
+          295
+        ]
+      ]
     }
   ],
   "retained_evidence": {
@@ -911,13 +963,7 @@
     "android_maven_modules": 55,
     "android_maven_vulnerable_modules": 0
   },
-  "pending": [
-    {
-      "run": 50984179489,
-      "job": 157399140289,
-      "scope": "Exact fixed Alpine APK inputs, package reproducibility, final-image OS security and actual container/TLS smoke"
-    }
-  ],
+  "pending": [],
   "rejected_image": {
     "artifact_id": 17514837815,
     "archive_sha256": "eba4eab1a93b991ff14c83ec3e2a306b4df71912fc8891d584dac29e10c2c565",
@@ -928,7 +974,8 @@
     "high": 77,
     "critical": 2,
     "distinct_advisories": 30,
-    "disposition": "Rejected; no fixed versions in reported Debian 12 packages"
+    "disposition": "Rejected; no fixed versions in reported Debian 12 packages",
+    "preservation": "Original ZIP independently downloaded; preserve audit and evidence files excluding rejected runtime image binary, whose SHA-256 remains in original checksum manifest."
   },
   "rejected_base_screening": {
     "run": 50983271852,
@@ -943,5 +990,80 @@
       "ssl_client=1.38.0-r12",
       "sqlite-libs=3.54.1-r1"
     ]
-  }
+  },
+  "final_qualification": {
+    "security_tests": 32,
+    "python_known_vulnerabilities": 0,
+    "android_modules": 55,
+    "android_known_vulnerabilities": 0,
+    "os_high_critical": 0,
+    "os_inventory_packages": 38,
+    "application_dependency_payload_files": 1186,
+    "application_dependency_payload_sha256": "ead4cc492583dde9a6b9c9cb830296d59230a4c23992df32ff4dc8631a75832d",
+    "image_id": "sha256:0124a5ed4fa7ce4eeb02f1314dbbfb2dcfb11ba8a10df9e13414df531e59bd57",
+    "second_image_id": "sha256:16df8786c7c6c82bfd49628bbb73cd32fb9c49aa76c6c7a9f6d95842d203c13a",
+    "image_archive_sha256": "d3f010148e6c9a341484b7e4f1c43728218a84a7d318e1df33aaab24617309e5",
+    "image_layers": 13,
+    "alerts": 4,
+    "base": "python@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc",
+    "resolved_apks": [
+      "busybox=1.38.0-r13",
+      "busybox-binsh=1.38.0-r13",
+      "ssl_client=1.38.0-r13",
+      "sqlite-libs=3.54.1-r1"
+    ],
+    "reproducibility": "Identical OS package inventories and application/dependency payload; full image IDs differ; deploy exact archived first image only."
+  },
+  "pending_archives": [
+    {
+      "id": 17516730504,
+      "name": "qualified-deployment",
+      "size": 43487120,
+      "sha256": "eb44b12b49dc9e46a6613bf786b02732be8f7f048916221576c85c5b4b7c94d4",
+      "blob": "417456ceb357359c26f644a354ce316ce57631cd",
+      "commit": "103af5e1dfed03631a37dd0629fc4df3347b8f7e",
+      "checks": 21,
+      "path": "docs/audit/doobr-rm14-evidence/qualified-deployment-17516730504.zip"
+    },
+    {
+      "id": 17513814995,
+      "name": "python-dependency-audit",
+      "size": 453,
+      "sha256": "6947975b8e140e17eb9f20d90751facd48690afb962511937c20cc282a8a3427",
+      "blob": "89c019129964841892cc1f1ddd764640ac5cd3bd",
+      "commit": "f7cc286815993d27bfc0148f1dc2a21813be21b1",
+      "checks": 0,
+      "path": "docs/audit/doobr-rm14-evidence/python-dependency-audit-17513814995.zip"
+    },
+    {
+      "id": 17515501106,
+      "name": "android-dependency-audit",
+      "size": 2285,
+      "sha256": "0334fa0f268c118ecdd55f28094797d96190b6142f3cea145251a221cac50a49",
+      "blob": "a9e56f467fda81d6519c12c602ec2a303624f640",
+      "commit": "dbaeb74ac47b2ad3816455d017e1a9f9dca40453",
+      "checks": 3,
+      "path": "docs/audit/doobr-rm14-evidence/android-dependency-audit-17515501106.zip"
+    },
+    {
+      "id": 17514773938,
+      "name": "rejected-base-screening",
+      "size": 67304,
+      "sha256": "d124269fc9721b21810870b80783b09aaca6fe9eacdc655e5c3eedeeeb088808",
+      "blob": "64ba87b6a1c1233d22100354426e68000843016f",
+      "commit": "ccc0fc459b83836aada3ea9f00698654e361843d",
+      "checks": 5,
+      "path": "docs/audit/doobr-rm14-evidence/rejected-base-screening-17514773938.zip"
+    },
+    {
+      "id": 17514794712,
+      "name": "unavailable-historical-revision",
+      "size": 887,
+      "sha256": "4c78e52e5ed0cb7f6efea88c214b9f340b339eb57fbb6891282ab6d827851e00",
+      "blob": "4b91054db7f58e2633293c52463f417e76923f82",
+      "commit": "e5f87b9a3bae738b818e28d8903eacd58b30a189",
+      "checks": 3,
+      "path": "docs/audit/doobr-rm14-evidence/unavailable-historical-revision-17514794712.zip"
+    }
+  ]
 }

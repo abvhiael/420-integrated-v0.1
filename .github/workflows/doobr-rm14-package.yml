@@ -33,6 +33,17 @@ jobs:
           echo "DOOBR_BASE=$base" >> "$GITHUB_ENV"
           docker run --rm --entrypoint apk -v "$RUNNER_TEMP/doobr-apks:/apks" "$base" fetch --no-cache --output /apks "${pins[@]:1}"
           (cd "$RUNNER_TEMP/doobr-apks" && sha256sum *.apk) | tee rm14-package-evidence/apk-SHA256SUMS
+          (cd "$RUNNER_TEMP/doobr-apks" && printf '%s\n' *.apk | sort) > rm14-package-evidence/resolved-apks.txt
+          docker run --rm --entrypoint sh -v "$RUNNER_TEMP/doobr-apks:/apks:ro" "$base" -ec '
+            for pin do
+              name=${pin%%>=*}; minimum=${pin#*>=}
+              set -- /apks/"$name"-[0-9]*.apk
+              test "$#" = 1 && test -f "$1"
+              version=${1##*/}; version=${version#"$name"-}; version=${version%.apk}
+              test "$(apk version -t "$version" "$minimum")" != "<"
+              printf "%s=%s\n" "$name" "$version"
+            done
+          ' sh "${pins[@]:1}" | tee rm14-package-evidence/resolved-apk-lock.txt
           docker run --rm --entrypoint python -v "$PWD/doobr/ops/requirements.lock:/requirements.lock:ro" -v "$RUNNER_TEMP/doobr-wheels:/wheels" "$base" -m pip download --only-binary=:all: -r /requirements.lock -d /wheels
           (cd "$RUNNER_TEMP/doobr-wheels" && sha256sum *.whl) | tee rm14-package-evidence/wheel-SHA256SUMS
           python doobr/ops/package_context.py "$RUNNER_TEMP/doobr-context" "$RUNNER_TEMP/doobr-wheels" "$RUNNER_TEMP/doobr-apks"
@@ -42,9 +53,9 @@ jobs:
           for n in 1 2; do
             docker buildx build --load --no-cache --provenance=false --platform linux/amd64 --build-arg PYTHON_BASE="$DOOBR_BASE" --build-arg SOURCE_DATE_EPOCH=0 -t "doobr-rm14:$n" "$RUNNER_TEMP/doobr-context"
             docker run --rm --entrypoint apk "doobr-rm14:$n" info -v | sort > "rm14-package-evidence/os-packages-$n.txt"
-            for pin in "$(sed -n '2p' doobr/ops/base-image.lock)" "$(sed -n '3p' doobr/ops/base-image.lock)" "$(sed -n '4p' doobr/ops/base-image.lock)" "$(sed -n '5p' doobr/ops/base-image.lock)"; do
+            while IFS= read -r pin; do
               grep -Fx "${pin/=/\-}" "rm14-package-evidence/os-packages-$n.txt"
-            done
+            done < rm14-package-evidence/resolved-apk-lock.txt
             docker image inspect "doobr-rm14:$n" --format '{{.Id}}' > "rm14-package-evidence/image-$n.txt"
             docker run --rm --read-only --cap-drop ALL --entrypoint python "doobr-rm14:$n" -c 'import hashlib,pathlib,json,site,os; roots=[pathlib.Path("/app")]+[pathlib.Path(p) for p in site.getsitepackages()]; print(json.dumps({str(f):hashlib.sha256(f.read_bytes()).hexdigest() for root in roots for f in sorted(root.rglob("*")) if f.is_file() and not f.is_symlink()},sort_keys=True)); assert os.getuid()==10001' > "rm14-package-evidence/payload-$n.json"
           done

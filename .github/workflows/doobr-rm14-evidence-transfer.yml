@@ -1,0 +1,108 @@
+name: DOOBR RM14 exact evidence transfer only
+on:
+  push:
+    branches: [implementation/doobr-rm14-evidence]
+    paths: ['.github/workflows/doobr-rm14-evidence-transfer.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify and archive exact original qualification evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import pathlib, subprocess, json, zipfile, hashlib, io, tarfile
+          root=pathlib.Path("docs/audit/doobr-rm14-evidence")
+          mp=root/"manifest.json"
+          m=json.loads(mp.read_text())
+          assert m["status"]=="ALL_QUALIFICATIONS_PASS_BINARY_ARCHIVAL_PENDING"
+          assert m["package_candidate"]=="103af5e1dfed03631a37dd0629fc4df3347b8f7e"
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          def download(id):
+              return subprocess.check_output(["gh","api","repos/abvhiael/420-integrated-v0.1/actions/artifacts/"+str(id)+"/zip"])
+          def verify(z,count,commit):
+              assert z.testzip() is None and z.read("commit.txt").decode().strip()==commit
+              if count==0:
+                  assert set(z.namelist())=={"commit.txt","pip-audit.json"}
+                  return
+              names=set()
+              for line in z.read("SHA256SUMS").decode().splitlines():
+                  digest,name=line.split(maxsplit=1)
+                  name=name.lstrip("*").removeprefix("./")
+                  assert name not in names and sha(z.read(name))==digest
+                  names.add(name)
+              assert len(names)==count and set(z.namelist())==names|{"SHA256SUMS"}
+          for p in m["source_pins"]:
+              assert subprocess.check_output(["git","hash-object",p["path"]],text=True).strip()==p["blob_sha"],p
+          for p in m["runs"]:
+              assert subprocess.check_output(["git","hash-object",p["path"]],text=True).strip()==p["blob"],p
+          assert len(m["source_pins"])==197 and len(m["runs"])==8
+          q=m["final_qualification"]
+          for a in m["pending_archives"]:
+              p=pathlib.Path(a["path"]);assert p.parent==root
+              raw=download(a["id"])
+              assert len(raw)==a["size"] and sha(raw)==a["sha256"] and blob(raw)==a["blob"],a
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  verify(z,a["checks"],a["commit"])
+                  if a["id"]==17516730504:
+                      assert z.read("payload-1.json")==z.read("payload-2.json") and sha(z.read("payload-1.json"))==q["application_dependency_payload_sha256"]
+                      assert len(json.loads(z.read("payload-1.json")))==1186
+                      assert z.read("os-packages-1.txt")==z.read("os-packages-2.txt") and len(z.read("os-packages-1.txt").splitlines())==38
+                      assert z.read("resolved-apk-lock.txt").decode().splitlines()==q["resolved_apks"]
+                      scan=json.loads(z.read("container-os-audit.json"))
+                      assert scan["Results"] and all(not r.get("Vulnerabilities") for r in scan["Results"])
+                      image=z.read("doobr-runtime-image.tar.gz");assert sha(image)==q["image_archive_sha256"]
+                      with tarfile.open(fileobj=io.BytesIO(image),mode="r:gz") as t:
+                          manifest=json.load(t.extractfile("manifest.json"));assert len(manifest)==1
+                          config=t.extractfile(manifest[0]["Config"]).read()
+                          assert "sha256:"+sha(config)==q["image_id"] and json.loads(config)["config"]["User"]=="10001:10001"
+                          layers=manifest[0]["Layers"];assert len(layers)==13
+                          for layer in layers:
+                              assert layer.startswith("blobs/sha256/") and sha(t.extractfile(layer).read())==layer.split("/")[-1]
+                  elif a["id"]==17513814995:
+                      report=json.loads(z.read("pip-audit.json"));assert report["dependencies"] and all(not x["vulns"] for x in report["dependencies"])
+                  elif a["id"]==17515501106:
+                      report=json.loads(z.read("osv-report.json"));assert report["resolved_modules"]==55 and report["vulnerable_modules"]==0
+              p.write_bytes(raw)
+              assert subprocess.check_output(["git","hash-object",str(p)],text=True).strip()==a["blob"]
+              print("VERIFIED ORIGINAL",a["id"],a["sha256"],a["blob"],a["checks"])
+          # Preserve the rejected Debian evidence without storing a rejected image.
+          rejected=m["rejected_image"]
+          raw=download(rejected["artifact_id"])
+          assert len(raw)==rejected["bytes"] and sha(raw)==rejected["archive_sha256"]
+          dest=root/"rejected-debian12-evidence"
+          dest.mkdir()
+          archived=[]
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              verify(z,14,rejected["source_commit"])
+              assert sha(z.read("container-os-audit.json"))==rejected["report_sha256"]
+              for n in sorted(z.namelist()):
+                  assert pathlib.Path(n).name==n
+                  if n=="doobr-runtime-image.tar.gz":continue
+                  p=dest/n;data=z.read(n);p.write_bytes(data)
+                  archived.append({"path":str(p),"sha256":sha(data),"blob":blob(data)})
+          rejected["archived_files"]=archived
+          rejected["original_archive_verified"]=True
+          rejected["omitted_binary"]="doobr-runtime-image.tar.gz (rejected, not deployment candidate)"
+          m["artifacts"]=m.pop("pending_archives")
+          m["archive_verification"]={"original_archives":5,"internal_checksums":32,"rejected_debian_internal_checksums":14,"image_layers":13,"source_pins":len(m["source_pins"]),"logs":len(m["runs"]),"qualification_reruns":0}
+          m["status"]="REPOSITORY_QUALIFIED_SYNTHETIC_PENDING_MERGE"
+          mp.write_text(json.dumps(m,indent=2)+"\n")
+          print("VERIFIED REJECTED EVIDENCE",len(archived))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/audit/doobr-rm14-evidence/
+          git commit -m 'DOOBR RM14 preserve exact qualified deployment artifact and audit evidence [skip ci]'
+          git push origin HEAD:refs/heads/implementation/doobr-rm14-evidence

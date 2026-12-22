@@ -1,0 +1,29 @@
+2026-12-22T05:51:13.1722778Z busybox=1.38.0-r13
+2026-12-22T05:51:13.1765786Z busybox-binsh=1.38.0-r13
+2026-12-22T05:51:13.1808658Z ssl_client=1.38.0-r13
+2026-12-22T05:51:13.1852305Z sqlite-libs=3.54.1-r1
+2026-12-22T05:51:33.0400943Z [0m - InvalidDefaultArgInFrom: Default value for ARG ${PYTHON_BASE} results in empty or invalid base image name (line 2)
+2026-12-22T05:51:33.5674021Z busybox-1.38.0-r13
+2026-12-22T05:51:33.5687680Z busybox-binsh-1.38.0-r13
+2026-12-22T05:51:33.5701901Z ssl_client-1.38.0-r13
+2026-12-22T05:51:33.5716324Z sqlite-libs-3.54.1-r1
+2026-12-22T05:51:34.1235171Z DOOBR independent clean image application/dependency payloads identical
+2026-12-22T05:51:35.6662101Z WARNING: The directory '/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+2026-12-22T05:51:35.7551387Z No broken requirements found.
+2026-12-22T05:51:38.6147336Z 910995ca2ec318fc2e84e82f5148b95bbb3cb3c28ec2e97b3b0a42feba4001b9
+2026-12-22T05:51:38.7030842Z curl: (7) Failed to connect to 127.0.0.1 port 18768 after 0 ms: Couldn't connect to server
+2026-12-22T05:51:40.3427915Z doobr-rm14-smoke
+2026-12-22T05:51:40.3448945Z DOOBR actual container liveness and fail-closed readiness PASS
+2026-12-22T05:51:49.4682794Z (1 row)
+2026-12-22T05:51:49.4683186Z 
+2026-12-22T05:51:53.1196919Z DOOBr packaged Python/crypto/PostgreSQL verify-full SCRAM and migration smoke PASS
+2026-12-22T05:51:56.1136122Z Checking /alerts.yml
+2026-12-22T05:51:56.1147553Z   SUCCESS: 4 rules found
+2026-12-22T05:51:56.1147853Z 
+2026-12-22T05:52:09.5368897Z   - Version 0.77.0 of Trivy is now available, current version is 0.67.2
+2026-12-22T05:52:09.5369508Z 
+2026-12-22T05:52:09.5370096Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+2026-12-22T05:52:09.5370653Z 
+2026-12-22T05:52:09.6393446Z DOOBr final image HIGH/CRITICAL OS vulnerabilities: 0
+2026-12-22T05:52:12.1604273Z Artifact doobr-rm14-deployment-package.zip successfully finalized. Artifact ID 17516730504
+2026-12-22T05:52:12.1605396Z Artifact doobr-rm14-deployment-package has been successfully uploaded! Final size is 43487120 bytes. Artifact ID is 17516730504

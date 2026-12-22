@@ -1,0 +1,74 @@
+name: SS-07 retain canonical adapter qualification (no tests)
+on:
+  push:
+    branches: ['qualification/ss07-retain-canonical-adapter']
+    paths: ['.github/workflows/ss07-retain-canonical-adapter.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QUALIFIED: 9c16f7a23e73693ff0c5b3a39218d29c27449991
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retain original evidence and verify remote readback
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          git worktree add --detach "$RUNNER_TEMP/ss07-canonical-archive" FETCH_HEAD
+          export ARCHIVE="$RUNNER_TEMP/ss07-canonical-archive/qualification/$QUALIFIED/canonical-adapter-evidence"
+          python - <<'PY'
+          import hashlib,io,json,os,pathlib,subprocess,zipfile
+          root=pathlib.Path(os.environ["ARCHIVE"]);root.mkdir(parents=True,exist_ok=False)
+          repo=os.environ["GITHUB_REPOSITORY"];qualified=os.environ["QUALIFIED"]
+          def get(ep):return subprocess.check_output(["gh","api","repos/"+repo+"/"+ep])
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def save(name,b):
+              with (root/name).open("xb") as f:f.write(b)
+              return b
+          for rid,source,job,conclusion,test in [(50972483745,"3196346d118522b20c0e7883b9adf869475f45b5",157361015777,"failure","TestSS07CanonicalProviderTransport"),(50972856025,qualified,157362218905,"success","TestSS07CanonicalVideoRequiresVerifiedMediaActor")]:
+              receipt=json.loads(save(f"run-{rid}.json",get(f"actions/runs/{rid}")))
+              assert receipt["head_sha"]==source and receipt["status"]=="completed" and receipt["conclusion"]==conclusion
+              jobs=json.loads(save(f"jobs-{rid}.json",get(f"actions/runs/{rid}/attempts/1/jobs?per_page=100")))
+              assert {(j["id"],j["conclusion"]) for j in jobs["jobs"]}=={(job,conclusion)}
+              log=save(f"job-{job}.log",get(f"actions/jobs/{job}/logs"))
+              assert ("--- PASS: "+test).encode() in log
+          rid=50972856025;aid=17511541062
+          artifacts=json.loads(save(f"artifacts-{rid}.json",get(f"actions/runs/{rid}/artifacts?per_page=100")))
+          a=next(x for x in artifacts["artifacts"] if x["id"]==aid)
+          assert a["workflow_run"]["head_sha"]==qualified and not a["expired"]
+          data=save(f"artifact-{aid}.zip",get(f"actions/artifacts/{aid}/zip"))
+          digest=sha(data)
+          assert digest=="e96b8f99b6b6a018c2d19ded40976e57c84c0f465c485e06b3d87b9d335fc198" and len(data)==11005699 and a["digest"]=="sha256:"+digest
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              names=z.namelist()
+              assert len(names)==len(set(names))==513 and z.testzip() is None
+              checks={}
+              for line in z.read("SHA256SUMS").decode().splitlines():
+                  d,n=line.split(maxsplit=1)
+                  assert n in {"media.txt","source.txt"} and n not in checks and sha(z.read(n))==d
+                  checks[n]=d
+                  save(n,z.read(n))
+              assert set(checks)=={"media.txt","source.txt"} and z.read("source.txt").decode().strip()==qualified
+              assert b"--- PASS: TestSS07CanonicalVideoRequiresVerifiedMediaActor" in z.read("media.txt")
+              save("original-inner-SHA256SUMS",z.read("SHA256SUMS"))
+          save("verification.json",(json.dumps({"qualified_head":qualified,"provider_source":"3196346d118522b20c0e7883b9adf869475f45b5","provider_job":157361015777,"media_job":157362218905,"artifact_id":aid,"sha256":digest,"declared_inner_checksums":2,"original_zip_entries":513,"packaging_exception":"510 unrelated repository evidence entries included by existing evidence directory; not qualification results; original ZIP preserved unchanged; only declared test/source extracted","status":"PARTIAL","scope":"Actual TLS provider and file store, ABI RPC fixtures, Media unauthenticated rejection. No operational chain, 420ID binding or full SmokeSignals lifecycle claim."},indent=2)+"\n").encode())
+          (root/"SHA256SUMS").write_text("".join(sha(p.read_bytes())+"  "+p.name+"\n" for p in sorted(root.iterdir())))
+          PY
+          cd "$RUNNER_TEMP/ss07-canonical-archive"
+          (cd "qualification/$QUALIFIED/canonical-adapter-evidence" && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "qualification/$QUALIFIED/canonical-adapter-evidence"
+          git commit -m "Retain SS-07 canonical adapter original evidence and scoped verification"
+          git push origin HEAD:refs/heads/qualification-evidence
+          archived="$(git rev-parse HEAD)"
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          git worktree add --detach "$RUNNER_TEMP/ss07-canonical-readback" FETCH_HEAD
+          (cd "$RUNNER_TEMP/ss07-canonical-readback/qualification/$QUALIFIED/canonical-adapter-evidence" && sha256sum -c SHA256SUMS)
+          printf 'Verified archive: https://github.com/%s/tree/%s/qualification/%s/canonical-adapter-evidence\n' "$GITHUB_REPOSITORY" "$archived" "$QUALIFIED" >> "$GITHUB_STEP_SUMMARY"

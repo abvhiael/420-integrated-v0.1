@@ -85,6 +85,7 @@ class Dependencies:
     replay_transport: object = None
     replay_identity: object = None
     session_store: object = None
+    discovery_publisher: object = None
 
     def validate(self, component):
         if not callable(self.connect) or not callable(self.readiness):
@@ -176,6 +177,7 @@ def route(method, path, component):
         if path == "/v1/orders":
             return ("disabled", {}, "POST")
         for pattern, name in [
+            (rf"/v2/public/regions/({REGION_PATTERN})/presence", "signed_presence"),
             (rf"/v1/public/regions/({REGION_PATTERN})/presence", "presence"),
             (rf"/v1/orders/({UUID_PATTERN})", "consumer"),
             (rf"/v1/orders/({UUID_PATTERN})/view", "consumer_view"),
@@ -234,6 +236,14 @@ def make_app(config, deps, *, clock=now, draining=None):
             if name == "disabled" or name == "case" and args["action"] in {"approve", "execute"}:
                 bearer(env)
                 raise RequestError(403, "OPERATION_DISABLED")
+            if name == "signed_presence":
+                from .public_discovery import Publisher
+                if type(deps.discovery_publisher) is not Publisher:
+                    raise RequestError(503, "UNAVAILABLE")
+                try:
+                    return response(start, 200, deps.discovery_publisher.read(args["ids"][0]))
+                except Denied:
+                    raise RequestError(503, "UNAVAILABLE")
             if name == "presence":
                 # No commercial availability claim before separately approved projection wiring.
                 observed = clock()

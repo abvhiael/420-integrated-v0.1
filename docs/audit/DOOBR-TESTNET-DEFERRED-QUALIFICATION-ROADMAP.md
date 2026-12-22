@@ -134,3 +134,8 @@ Full Solidity Contracts run [38349910984](https://github.com/abvhiael/420-integr
 Resume from this consolidated queue with repository truth, current main and original R01–R06 owners. The detailed prior acceptance registers remain authoritative and are not replaced or renumbered by these summary items. No remaining local implementation gap may be excused as requiring testnet merely because it is scheduled here.
 
 **R05.10: DEFERRED CLOSEOUT / NOT CERTIFIED. DOOBR-AUDIT-9/10 and R06: NOT COMPLETE. DOOBr: NON-OPERATIONAL / NO-GO.** Checkout, regulated ordering/dispatch/settlement, private case execution lacking independent authority, and all seven frozen Genesis Travel transaction methods remain disabled. No merge, deployment activation or release approval follows from this transfer.
+
+
+## RM08 — repository qualification and retained operational acceptance (2026-12-21)
+
+Repository regional discovery, privacy-safe read-only Location/Search/Travel/Maps coverage and packaging are CLOSED upon integration into main; see `docs/audit/DOOBR-RM01-BASELINE.md` and `docs/audit/DOOBR-RM08-DISCOVERY.md`. The existing R02.5/R03.10/R04.7 and R06/DOOBR-AUDIT-9/10 identifiers and all external acceptance requirements are retained. The independently approved regional mapping, managed signer/trust, current policy, approved public Location record, actual provider credentials/endpoints and live external coverage handoff publication remain NOT COMPLETE under existing operational gates. No live delivery eligibility or transaction activation is granted. RM09 is next in the repository register.

@@ -1453,6 +1453,40 @@
           }
         }
       }
+    },
+    "/v2/public/regions/{region_id}/presence": {
+      "get": {
+        "operationId": "signedPresence",
+        "security": [],
+        "parameters": [
+          {
+            "name": "region_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ca-bc-vancouver"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Signed informational coarse regional projection, not legal authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedRegionPresence"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No current verified projection"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1858,7 +1892,12 @@
             "minimum": 0
           },
           "receipt_status": {
-            "enum": ["NOT_VERIFIED", "SETTLED", "PARTIALLY_REFUNDED", "REFUNDED"]
+            "enum": [
+              "NOT_VERIFIED",
+              "SETTLED",
+              "PARTIALLY_REFUNDED",
+              "REFUNDED"
+            ]
           },
           "wallet_consent_active": {
             "type": "boolean"
@@ -1882,6 +1921,25 @@
           },
           "compliance_decision_ref": {
             "type": "string"
+          }
+        }
+      },
+      "SignedRegionPresence": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "payload",
+          "signature"
+        ],
+        "properties": {
+          "payload": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "maxLength": 2048
+          },
+          "signature": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{86}$"
           }
         }
       }

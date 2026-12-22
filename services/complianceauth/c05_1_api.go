@@ -49,7 +49,7 @@ type C051Backend interface {
 }
 type C051Authenticator interface { AuthorizeEvaluation(context.Context,string,string)(context.Context,error) }
 type C076ServingGate interface { CanServe(context.Context,string,uint64)(bool,error) }
-type C051API struct{ Backend C051Backend; Auth C051Authenticator; RecoveryGate C076ServingGate; RecoveryScope string; RecoveryGeneration uint64; DOOBr *RM06API }
+type C051API struct{ Backend C051Backend; Auth C051Authenticator; RecoveryGate C076ServingGate; RecoveryScope string; RecoveryGeneration uint64; DOOBr *RM06API; DOOBrRegional *RM08API }
 func c051JSON(w http.ResponseWriter,code int,v any) {
  w.Header().Set("Content-Type","application/json")
  w.Header().Set("Cache-Control","no-store")
@@ -72,6 +72,10 @@ func c051Scope(s string)bool {
  return true
 }
 func (api C051API) ServeHTTP(w http.ResponseWriter,r *http.Request){
+ if r!=nil&&r.URL.Path=="/api/v1/doobr/regional-approval"{
+  if api.DOOBrRegional==nil{c051Fail(w,503);return}
+  api.DOOBrRegional.serve(w,r,api.Auth,api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration);return
+ }
  if r!=nil&&r.URL.Path=="/api/v1/doobr/decision"{
   if api.DOOBr==nil{c051Fail(w,503);return}
   api.DOOBr.serve(w,r,api.Auth,api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration);return

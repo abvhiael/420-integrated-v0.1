@@ -34,7 +34,7 @@ def ingest_presence(*, connect, identity_issuer, session_store, signed_token, te
             vehicle_ref=vehicle_ref,credentials=credentials,
             authority=credential_authority,policy=courier_policy,at=at)
         p=region_policy_authority.verify(tenant_id=tenant_id,region_id=region_id,at=at)
-        if (not p.approved or p.region_id!=region_id or p.expires_at.tzinfo is None
+        if (p.approved is not True or p.region_id!=region_id or p.expires_at.tzinfo is None
             or p.expires_at<=at or not p.version or p.anonymity_floor<3):
             raise Denied("420Compliance region not approved")
         with connect() as db:
@@ -65,7 +65,7 @@ def ingest_presence(*, connect, identity_issuer, session_store, signed_token, te
                                   region_id=EXCLUDED.region_id,capacity=EXCLUDED.capacity,
                                   eligibility_verified_at=EXCLUDED.eligibility_verified_at,
                                   updated_at=EXCLUDED.updated_at,expires_at=EXCLUDED.expires_at
-                                  WHERE doobr_private.courier_region_presence.updated_at<=EXCLUDED.updated_at""",
+                                  WHERE doobr_private.courier_region_presence.updated_at<EXCLUDED.updated_at""",
                               (tenant_id,courier_id,region_id,capacity,at,at,
                                min(at+timedelta(seconds=lifetime_seconds),p.expires_at)))
                     if c.rowcount!=1:

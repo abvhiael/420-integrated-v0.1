@@ -1,0 +1,11 @@
+41950e3ba093f656051602d3f44acde5b594bbdf30afc10f5e2f2d5fd7ff3be3  ./CANDIDATE.json
+b29a84a14cbef616e16e3a00b8cf7b295acfc4b27bd0f04345fb0b6c532197db  ./CONVENTIONAL-FIXTURES.json
+280b407012e8725a26675414c16579ba41c43d59c98629c803c191eb33f7f738  ./HAND-PARITY.json
+de2cade3b9185358c998359a8c026742a71cd2fadb2aadc51ba4e53782a1c51d  ./PARITY.json
+9033b5cc4a7e96c4eb3c40d1aabdd6f2d3ea4be239dc885a29f1275b6f56d144  ./TOOLCHAIN.txt
+5bb82be59ff5134825d2f0e2b7d29a657c3fe37c5e4c1cca8d150172effe96b0  ./go-tests.txt
+5639c245e11dcf79e34bed1289c13c416f4514c500f3552d551027131b2db1f4  ./hand-go-tests.txt
+13a39f0bd35f6df201a4d6c48040c4fe0dd99731ab7d49a5c6aaf56dbc675fe5  ./hand-javascript.tap
+f9b41b67eac142cc0ce54398e3c5d44c5e58be3c7f4fedc0a98b52790b5850be  ./hand-traces.json.gz
+223580c44b1c4a724616ead5dc7436c9c852ded31b302f6222a6ea5baa91c784  ./javascript.tap
+49d6fc6981b6e432aee46b55f823694cbd39d35aeed94d6ed7fdb1c58ef89e71  ./score-traces.json.gz

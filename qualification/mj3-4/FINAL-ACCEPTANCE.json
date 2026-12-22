@@ -1,0 +1,116 @@
+{
+  "status": "CLOSED",
+  "date": "2026-12-21",
+  "timezone": "America/Regina",
+  "candidate": "fec06222525d916b780ccd8105e4cd8aa5b7042b",
+  "archive": "7a2cb8416dd677940c9953af2a2cad4b74b532bd",
+  "mainBaseline": "788c8437aba02585a8179b997b5cc5a08b0f5765",
+  "interveningCommits": 9,
+  "overlap": [],
+  "ruleset": "d93a159a74e08ced2f2595b3838f1f449df022a3",
+  "run": 50939880574,
+  "jobs": {
+    "scoring": 157253032462,
+    "archive": 157253605007
+  },
+  "results": {
+    "javascript": "50/50 PASS",
+    "goTopLevel": 3,
+    "goPassEntries": 355,
+    "parity": {
+      "fixedCases": 48,
+      "generatedCases": 256,
+      "identicalScoringCases": 304,
+      "oracleComparedCases": 294,
+      "status": "PASS"
+    },
+    "dependentHand": {
+      "javascript": "13/13 PASS",
+      "goTopLevel": 3,
+      "goPassEntries": 19,
+      "parity": {
+        "identicalStates": 842,
+        "matchingRejections": 11,
+        "scenarios": 16,
+        "status": "PASS"
+      }
+    },
+    "archive": "PASS",
+    "independentChecksums": "11/11 before and after archival"
+  },
+  "sourceBlobs": [
+    {
+      "path": "bong-goggles/web/core/mahjong-score.js",
+      "sha": "9de8b600f58903764a1adf4e57366992cfce8abb"
+    },
+    {
+      "path": "bong-goggles/web/test/mahjong-conventional.test.js",
+      "sha": "bc92087483a0639e248e52cf60d6d316923daaf2"
+    },
+    {
+      "path": "qualification/mj3-4/CONVENTIONAL-FIXTURES.json",
+      "sha": "47b062a8364d444efea7854846d7b03e60542cda"
+    },
+    {
+      "path": "services/bong-goggles-account-social/mahjongwall/conventional_test.go",
+      "sha": "6221032b67bc19e753c5693d722f9f9ba4ba8e9b"
+    },
+    {
+      "path": "services/bong-goggles-account-social/mahjongwall/score.go",
+      "sha": "570d684ad4aded9fd171a16b72d1e80e1de8866f"
+    }
+  ],
+  "archiveBlobs": [
+    {
+      "path": "qualification/mj3-4/CANDIDATE.json",
+      "sha": "a1a46f9e3ac1fefd2addf80af2c3afe30e6c3c1f"
+    },
+    {
+      "path": "qualification/mj3-4/CONVENTIONAL-FIXTURES.json",
+      "sha": "47b062a8364d444efea7854846d7b03e60542cda"
+    },
+    {
+      "path": "qualification/mj3-4/HAND-PARITY.json",
+      "sha": "16f2e76afbba3a29022ea288bb07ee70659784cb"
+    },
+    {
+      "path": "qualification/mj3-4/PARITY.json",
+      "sha": "5375d6dc05dd73a5ee625cf45eef874e68a48bcf"
+    },
+    {
+      "path": "qualification/mj3-4/SHA256SUMS",
+      "sha": "63241c682dadaca7ed9f48ac8c1de9f056bf7c29"
+    },
+    {
+      "path": "qualification/mj3-4/TOOLCHAIN.txt",
+      "sha": "f9095e4745c5b9d9dc6edcf661d4bfc71e1f54e7"
+    },
+    {
+      "path": "qualification/mj3-4/go-tests.txt",
+      "sha": "95e8ddafcf60c922eb02af89cac300098450e4ac"
+    },
+    {
+      "path": "qualification/mj3-4/hand-go-tests.txt",
+      "sha": "30d4e9fae5efd59e016db2a70a80f3a083b6dad5"
+    },
+    {
+      "path": "qualification/mj3-4/hand-javascript.tap",
+      "sha": "bce446b120df242f8ab39131d1442a03284b72d2"
+    },
+    {
+      "path": "qualification/mj3-4/hand-traces.json.gz",
+      "sha": "16a7b8c18877e407846a517d144e494374d1236c"
+    },
+    {
+      "path": "qualification/mj3-4/javascript.tap",
+      "sha": "4a42cfcc01321514522ed55f68cb58534f1ee52c"
+    },
+    {
+      "path": "qualification/mj3-4/score-traces.json.gz",
+      "sha": "93eece4f82fa2e6fc90d06bed39338bb1b4ae16d"
+    }
+  ],
+  "scope": "conventional scoring and decomposition, including directly affected hand regression; expanded special-hand catalogue and live integration not claimed",
+  "publication": "existing source budget PASS; full integration build at applicable milestone",
+  "ci": "closure merge [skip ci]; no new qualification requested"
+}

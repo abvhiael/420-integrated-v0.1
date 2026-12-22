@@ -1,0 +1,128 @@
+name: SS-07 database correction and browser only
+on:
+  push:
+    branches: ['qualification/ss07-database-correction']
+    paths:
+      - 'services/smoke-signals/**'
+      - 'cmd/smoke-signals/**'
+      - 'services/420id/ss07_rich_integration_test.go'
+      - 'services/420id/ss07_browser_integration_test.go'
+      - 'smoke-signals/web/**'
+      - 'smoke-signals/qualification/qualify_artwork.py'
+      - 'smoke-signals/qualification/qualify_ss07.py'
+      - '.github/workflows/ss07-database-correction.yml'
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Provision required SS-07 media processors and deterministic scanner fixture
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
+          command -v ffmpeg
+          command -v ffprobe
+          command -v clamscan
+          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ss07-encoders.txt"
+          grep -w libx264 "$RUNNER_TEMP/ss07-encoders.txt"
+          python3 -c 'from pathlib import Path; import os; Path(os.environ["RUNNER_TEMP"],"ss07-test.ndb").write_text("SmokeSignals.Qualification.Reject:0:*:"+"SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".encode().hex()+"\n")'
+          echo "SS_MEDIA_SCAN_DB=$RUNNER_TEMP/ss07-test.ndb" >> "$GITHUB_ENV"
+          ffmpeg -version | head -n 1
+          clamscan --version
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Focused rich publishing and directly affected read boundaries
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss07-engine"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          go test -race -tags ss04_integration -count=1 -v -timeout 5m ./services/smoke-signals -run  '^(TestSS06FeedsAndCursor|TestSS06DiscoverTrendsAndPreferences|TestSS04PostgreSQLPublicationsAndVisibility|TestSS04SchedulingConcurrencyAndLifecycle|TestSS04RestrictedRuntimeGrants|TestSS07RichLifecycle|TestSS07IntegrityAndRetention|TestSS05SocialGraph|TestSS05EngagementVisibilityAndReplay)$' | tee "$d/engine.txt"
+          go test -race -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run  '^(TestSS07ActualRichHTTP|TestSS06ActualFeedHTTP|TestSS05ActualSocialHTTP|TestSS04ActualPublishingHTTP)$' | tee "$d/http.txt"
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum engine.txt http.txt source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss07-engine-evidence
+          path: ${{ runner.temp }}/ss07-engine/
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Provision required SS-07 media processors and deterministic scanner fixture
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
+          command -v ffmpeg
+          command -v ffprobe
+          command -v clamscan
+          ffmpeg -hide_banner -encoders > "$RUNNER_TEMP/ss07-encoders.txt"
+          grep -w libx264 "$RUNNER_TEMP/ss07-encoders.txt"
+          python3 -c 'from pathlib import Path; import os; Path(os.environ["RUNNER_TEMP"],"ss07-test.ndb").write_text("SmokeSignals.Qualification.Reject:0:*:"+"SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".encode().hex()+"\n")'
+          echo "SS_MEDIA_SCAN_DB=$RUNNER_TEMP/ss07-test.ndb" >> "$GITHUB_ENV"
+          ffmpeg -version | head -n 1
+          clamscan --version
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0 playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Actual rich publishing, playback and poll qualification
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          export SS07_BROWSER_DIST="$RUNNER_TEMP/ss07-dist"
+          export SS07_BROWSER_EVIDENCE="$RUNNER_TEMP/ss07-browser"
+          mkdir -p "$SS07_BROWSER_EVIDENCE"
+          python smoke-signals/qualification/qualify_artwork.py --build "$SS07_BROWSER_DIST" > "$SS07_BROWSER_EVIDENCE/publication.json"
+          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run  '^TestSS07ChromiumRich$' | tee "$SS07_BROWSER_EVIDENCE/browser-test.txt"
+          git rev-parse HEAD > "$SS07_BROWSER_EVIDENCE/source.txt"
+          (cd "$SS07_BROWSER_EVIDENCE" && sha256sum browser.json browser-test.txt publication.json source.txt ss07-*.png > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss07-browser-evidence
+          path: ${{ runner.temp }}/ss07-browser/
+          if-no-files-found: error

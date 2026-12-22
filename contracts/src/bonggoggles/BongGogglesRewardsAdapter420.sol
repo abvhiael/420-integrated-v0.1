@@ -2,6 +2,7 @@
 pragma solidity ^0.8.24;
 
 import "./BongGogglesContributionVerifier420.sol";
+import "../rewards/OriginalWorkAdmission420.sol";
 
 interface IContributionRegistryForBongGoggles420 {
     function publish(
@@ -11,6 +12,10 @@ interface IContributionRegistryForBongGoggles420 {
         bytes32 contentHash,
         bytes32 nonce
     ) external returns (bytes32 contributionId);
+}
+
+interface IOriginalBGRegistry420 {
+    function publishOriginal(bytes32 appId,bytes32 contributionType,address beneficiary,bytes32 evidence,bytes32 source) external returns(bytes32);
 }
 
 contract BongGogglesRewardsAdapter420 {
@@ -39,6 +44,22 @@ contract BongGogglesRewardsAdapter420 {
 
     function submitSocialObject(bytes32 objectId) external returns (bytes32 contributionId) {
         return _submit(verifier.verifySocialObject(objectId));
+    }
+
+    // New guarded path, using the existing canonical social-object verifier.
+    // Legacy method is unchanged before shared admission activation; after
+    // activation the shared registry rejects unguarded original publications.
+    function submitOriginalSocialObject(bytes32 objectId) external returns(bytes32 contributionId) {
+        BongGogglesContributionVerifier420.VerifiedContribution memory v=verifier.verifySocialObject(objectId);
+        OriginalWorkAdmission420 a=OriginalWorkAdmission420(address(ContributionRegistry420(address(contributions)).originalWork()));
+        OriginalWorkAdmission420.Review memory approval=a.review(verifier.APP_ID_BONG_GOGGLES(),v.sourceKey);
+        if(!a.authorization().canReviewOriginalWork(msg.sender,approval.app))revert Replay();
+        if(sourceSubmitted[v.sourceKey])revert Replay();
+        sourceSubmitted[v.sourceKey]=true;
+        contributionId=IOriginalBGRegistry420(address(contributions)).publishOriginal(
+            verifier.APP_ID_BONG_GOGGLES(),v.contributionType,v.beneficiary,v.evidenceHash,v.sourceKey);
+        RewardDistributor420(a.distributor()).accrue(approval.campaign,contributionId);
+        emit RewardContributionSubmitted(contributionId,v.sourceKey,v.contributionType,v.beneficiary,v.evidenceHash,msg.sender);
     }
 
     function submitDiscovery(bytes32 subjectId) external returns (bytes32 contributionId) {

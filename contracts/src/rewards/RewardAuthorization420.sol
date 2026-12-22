@@ -46,6 +46,14 @@ contract RewardAuthorization420 {
         );
     }
 
+    function canBindOriginalWork(address principal) external view returns (bool) {
+        return capabilityRegistry.isAuthorized(principal, RewardIds420.COMPONENT_REWARDS,
+            RewardIds420.ACTION_BIND_ORIGINAL_WORK, globalScope(), 0);
+    }
+    function canReviewOriginalWork(address principal, bytes32 appId) external view returns (bool) {
+        return capabilityRegistry.isAuthorized(principal, RewardIds420.COMPONENT_REWARDS,
+            RewardIds420.ACTION_REVIEW_ORIGINAL_WORK, scopeForApp(appId), 0);
+    }
     function canBindDistributor(address principal) external view returns (bool) {
         return capabilityRegistry.isAuthorized(
             principal,

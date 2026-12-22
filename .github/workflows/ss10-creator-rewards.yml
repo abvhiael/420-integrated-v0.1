@@ -1,0 +1,56 @@
+name: SS-10 original-work and direct reward dependencies
+on:
+  push:
+    branches: ['feature/smoke-signals-ss10']
+    paths:
+      - 'contracts/src/rewards/**'
+      - 'contracts/src/smoke-signals/**'
+      - 'contracts/src/bonggoggles/BongGogglesRewardsAdapter420.sol'
+      - 'contracts/src/town/TownRewardsAdapter420.sol'
+      - 'contracts/test/SmokeSignalsCreatorRewards420.t.sol'
+      - '.github/workflows/ss10-creator-rewards.yml'
+permissions:
+  contents: read
+jobs:
+  canonical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Compile only actual reward dependency closure and qualify
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss10"; mkdir -p "$d"
+          export SS10_ROOT="$RUNNER_TEMP/ss10-contracts"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path("contracts").resolve()
+          dst=pathlib.Path(os.environ["SS10_ROOT"]);dst.mkdir()
+          queue=[src/"test"/name for name in ("SmokeSignalsCreatorRewards420.t.sol","RewardsCore420.t.sol","RewardsHardening420.t.sol","RewardsCrossDappHardening420.t.sol","BongGogglesRewardsIntegration420.t.sol","TownRewardsIntegration420.t.sol")]
+          seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              rel=p.relative_to(src)
+              out=dst/rel;out.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          print("Dependency source files:",len(seen))
+          PY
+          forge test --root "$SS10_ROOT" --match-test '^(testSponsorFullFundingAndActivation|testHistoricalSourceRemainsSpentAfterEdit|testFundingRequiresApprovalAndUnexpiredUnpausedCampaign|testCanonicalLifecycleAndClaimAfterPause|testFundedReservedAvailableInvariantAcrossAccrualAndClaim|testUnderfundedReserveRevertsAtomicallyAndCanRetryAfterTopUp)' -vv | tee "$d/contracts.txt"
+          test "$(grep -c '\[PASS\] test' "$d/contracts.txt")" -eq 6
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum contracts.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss10-canonical-evidence
+          path: ${{ runner.temp }}/ss10
+          if-no-files-found: error

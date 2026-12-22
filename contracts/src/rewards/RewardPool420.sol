@@ -3,6 +3,10 @@ pragma solidity ^0.8.24;
 
 import "../interfaces/I420System.sol";
 import "./RewardAuthorization420.sol";
+import "./RewardCampaignRegistry420.sol";
+interface IOriginalFunding420 {function canFund(bytes32 id,address sponsor,uint256 amount) external view returns(bool);}
+interface IRewardFundingDistributor420 {function campaigns() external view returns(RewardCampaignRegistry420);}
+
 
 contract RewardPool420 is I420System {
     RewardAuthorization420 public immutable authorization;
@@ -40,6 +44,14 @@ contract RewardPool420 is I420System {
 
     function fund(bytes32 campaignId) external payable {
         if (campaignId == bytes32(0) || msg.value == 0) revert InvalidInput();
+        if(distributor.code.length!=0){
+            RewardCampaignRegistry420 campaigns=IRewardFundingDistributor420(distributor).campaigns();
+            if(campaigns.originalAdmission(campaignId)!=address(0)){
+                RewardCampaignRegistry420.Campaign memory c=campaigns.campaign(campaignId);
+                if(msg.sender!=c.sponsor||c.active||funded[campaignId]!=0||msg.value!=c.totalBudget||
+                   !IOriginalFunding420(campaigns.originalAdmission(campaignId)).canFund(campaignId,msg.sender,msg.value))revert InvalidInput();
+            }
+        }
         funded[campaignId] += msg.value;
         emit CampaignFunded(campaignId, msg.sender, msg.value);
     }

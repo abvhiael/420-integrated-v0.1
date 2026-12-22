@@ -3,6 +3,7 @@ pragma solidity ^0.8.24;
 
 import "../interfaces/I420System.sol";
 import "../rewards/ContributionRegistry420.sol";
+import "../rewards/OriginalWorkAdmission420.sol";
 import "./ITownContributionVerifier420.sol";
 import "./TownRewardTypes420.sol";
 
@@ -53,6 +54,15 @@ contract TownRewardsAdapter420 is I420System {
         ));
         bytes32 nonce = keccak256(abi.encode("420/TOWN/REWARD_SOURCE/V1", contributionType, sourceId));
 
+        if(contributionType==TownRewardTypes420.POST&&address(contributionRegistry.originalWork())!=address(0)){
+            OriginalWorkAdmission420 a=OriginalWorkAdmission420(address(contributionRegistry.originalWork()));
+            OriginalWorkAdmission420.Review memory approval=a.review(TownRewardTypes420.APP_ID,nonce);
+            if(!a.authorization().canReviewOriginalWork(msg.sender,TownRewardTypes420.APP_ID))revert UnverifiedContribution();
+            contributionId=contributionRegistry.publishOriginal(TownRewardTypes420.APP_ID,contributionType,beneficiary,contentHash,nonce);
+            RewardDistributor420(a.distributor()).accrue(approval.campaign,contributionId);
+            emit TownContributionForwarded(contributionId,contributionType,sourceId,beneficiary,evidenceHash);
+            return contributionId;
+        }
         contributionId = contributionRegistry.publish(
             TownRewardTypes420.APP_ID,
             contributionType,

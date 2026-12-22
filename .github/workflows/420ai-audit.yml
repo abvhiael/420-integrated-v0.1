@@ -11,6 +11,8 @@ on:
       - 'docs/apps/ai/developer/api.md'
       - 'scripts/verify-420ai-read-api.py'
       - '420-indexer/src/ai-*.ts'
+      - '420-indexer/src/api-contract.ts'
+      - '420-indexer/src/http-transport.ts'
       - '420-indexer/test/ai-*.test.ts'
       - 'ai/web/**'
       - 'scripts/verify-420ai-client.py'

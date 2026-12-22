@@ -134,5 +134,6 @@
     "420Indexer AI descriptor/reorg/replay health",
     "provider runtime health and private-payload redaction",
     "AI web read API/network configuration"
-  ]
+  ],
+  "launchScope": "420ai-testnet-single-inference-v1"
 }

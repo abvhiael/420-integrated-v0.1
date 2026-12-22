@@ -9,6 +9,8 @@ ORDER_STATES = frozenset({
     "CANCELLED", "EXPIRED", "DISPUTED"})
 CASE_FIELDS = {
     "propose": {"case_id", "event_id", "purpose", "proposal_ref", "evidence_ref"},
+    "approve": {"case_id", "event_id", "expected_revision"},
+    "execute": {"case_id", "event_id"},
     "reject": {"case_id", "event_id", "expected_revision"},
     "expire": {"case_id", "event_id", "expected_revision"},
 }

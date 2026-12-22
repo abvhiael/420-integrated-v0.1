@@ -1162,8 +1162,27 @@
             "BearerAuth": []
           }
         ],
-        "x-operation-disabled": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseReview"
+              }
+            }
+          }
+        },
         "responses": {
+          "200": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResult"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Versioned JSON response",
             "content": {
@@ -1256,8 +1275,27 @@
             "BearerAuth": []
           }
         ],
-        "x-operation-disabled": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseExecution"
+              }
+            }
+          }
+        },
         "responses": {
+          "200": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResult"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Versioned JSON response",
             "content": {
@@ -1484,6 +1522,165 @@
           },
           "503": {
             "description": "No current verified projection"
+          }
+        }
+      }
+    },
+    "/private/v1/arbitration/observe": {
+      "post": {
+        "x-private-listener": true,
+        "operationId": "arbitration_observe",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArbitrationObservationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verified canonical observation; never financial authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "state",
+                    "round",
+                    "outcome_code",
+                    "ruling_hash",
+                    "remedy_commitment",
+                    "financial_authority",
+                    "replayed"
+                  ],
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "OPEN",
+                        "RULED",
+                        "FINALIZED"
+                      ]
+                    },
+                    "round": {
+                      "type": "integer"
+                    },
+                    "outcome_code": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "ruling_hash": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "remedy_commitment": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "financial_authority": {
+                      "const": false
+                    },
+                    "replayed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Versioned JSON response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -1940,6 +2137,69 @@
           "signature": {
             "type": "string",
             "pattern": "^[A-Za-z0-9_-]{86}$"
+          }
+        }
+      },
+      "CaseReview": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "event_id",
+          "expected_revision"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expected_revision": {
+            "const": 1
+          }
+        }
+      },
+      "CaseExecution": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "event_id"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "ArbitrationObservationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "order_id",
+          "arbitration_case_id"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "arbitration_case_id": {
+            "type": "string",
+            "pattern": "^0x[a-f0-9]{64}$"
           }
         }
       }

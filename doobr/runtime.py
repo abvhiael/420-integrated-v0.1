@@ -87,6 +87,9 @@ class Dependencies:
     session_store: object = None
     discovery_publisher: object = None
     notifications: object = None
+    case_authority: object = None
+    arbitration_evidence: object = None
+    arbitration_chain: object = None
 
     def validate(self, component):
         if not callable(self.connect) or not callable(self.readiness):
@@ -192,6 +195,8 @@ def route(method, path, component):
             return ("operations", {}, "GET")
         if path == "/private/v1/mobile/replay":
             return ("replay", {}, "POST")
+        if path == "/private/v1/arbitration/observe":
+            return ("arbitration", {}, "POST")
         match = re.fullmatch(r"/private/v1/cases/(propose|approve|execute|reject|expire)", path)
         if match:
             return ("case", {"action": match[1]}, "POST")
@@ -234,7 +239,9 @@ def make_app(config, deps, *, clock=now, draining=None):
                 return response(start, 200 if ok else 503, {"status": "READY" if ok else "NOT_READY"})
             if draining.is_set():
                 raise RequestError(503, "UNAVAILABLE")
-            if name == "disabled" or name == "case" and args["action"] in {"approve", "execute"}:
+            from .rm10_authority import CaseAuthority, Evidence, digest
+            from .rm10_arbitration import ArbitrationChain, observe
+            if name == "disabled" or name == "case" and args["action"] in {"approve", "execute"} and type(deps.case_authority) is not CaseAuthority:
                 bearer(env)
                 raise RequestError(403, "OPERATION_DISABLED")
             if name == "signed_presence":
@@ -277,13 +284,23 @@ def make_app(config, deps, *, clock=now, draining=None):
                 # Only bounded aggregate readiness, no queue/tenant details on HTTP.
                 result = {"ready": snapshot(connect=deps.connect, tenant_id=tenant, at=at)["ready"] is True}
             elif name == "case":
-                claims = trusted_claims(deps.private_transport, env, token, tenant)
                 data = read_json(env)
+                env["doobr.private_body_digest"] = digest(data)
+                claims = trusted_claims(deps.private_transport, env, token, tenant)
                 if set(data) != CASE_FIELDS[args["action"]]:
                     raise RequestError(400, "INVALID_REQUEST")
                 result = handle_private_request(request=PrivateRequest("POST", path, token, tenant, data,
                     claims["origin_ok"], claims["csrf_ok"], claims["mfa_ok"]),
-                    connect=deps.connect, issuer=deps.issuer, store=store, authority=UnconnectedCaseAuthority())
+                    connect=deps.connect, issuer=deps.issuer, store=store, authority=deps.case_authority if type(deps.case_authority) is CaseAuthority else UnconnectedCaseAuthority())
+            elif name == "arbitration":
+                if type(deps.arbitration_evidence) is not Evidence or type(deps.arbitration_chain) is not ArbitrationChain:
+                    raise Denied("canonical Arbitration not configured")
+                data=read_json(env)
+                env["doobr.private_body_digest"]=digest(data)
+                trusted_claims(deps.private_transport,env,token,tenant)
+                if set(data)!={"case_id","order_id","arbitration_case_id"}:
+                    raise RequestError(400,"INVALID_REQUEST")
+                result=observe(connect=deps.connect,tenant=tenant,case=data["case_id"],order=data["order_id"],case_ref=data["arbitration_case_id"],token=token,issuer=deps.issuer,store=store,evidence=deps.arbitration_evidence,chain=deps.arbitration_chain)
             elif name == "replay":
                 claims = trusted_claims(deps.replay_transport, env, token, tenant, replay=True)
                 data = read_json(env)

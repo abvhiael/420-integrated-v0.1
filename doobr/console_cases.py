@@ -7,6 +7,7 @@ from datetime import datetime, timezone, timedelta
 from hashlib import sha256
 from uuid import UUID
 from .auth import Denied, Permission, authorize
+from .rm10_authority import CaseAuthority
 
 PURPOSES={
     "SAFETY_HOLD":("SAFETY","REVIEW_SAFETY"),
@@ -80,7 +81,12 @@ def approve_case(*,connect,issuer,store,token,tenant_id,case_id,event_id,
                     if (actor==str(requester) or s.subject==subject
                         or sha256((s.issuer+"|"+s.token_id).encode()).digest()==bytes(token_digest)):
                         raise Denied("independent approver required")
-                    if authority.verify_review(tenant_id=tenant_id,case_id=case_id,purpose=purpose,
+                    if type(authority) is CaseAuthority:
+                        authority.review(c,tenant=tenant_id,case=case_id,event=event_id,actor=actor,purpose=purpose,
+                                         requester=str(requester),evidence=evidence)
+                        fresh=_session(issuer,store,token,tenant_id,case_id,role,action,datetime.now(timezone.utc))
+                        if fresh.actor_id!=s.actor_id or fresh.subject!=s.subject:raise Denied("reviewer changed")
+                    elif authority.verify_review(tenant_id=tenant_id,case_id=case_id,purpose=purpose,
                         requester_id=str(requester),approver_id=actor,evidence_ref=evidence,at=at) is not True:
                         raise Denied("independent authority denied")
                     c.execute("""UPDATE doobr_private.console_cases SET state='APPROVED',revision=2,
@@ -122,7 +128,12 @@ def execute_case(*,connect,issuer,store,token,tenant_id,case_id,event_id,
                     purpose,evidence=case[0],case[1]
                     # This may only affirm durable, independently executed work (not perform
                     # external side effects inside a transaction liable to rollback).
-                    if authority.verify_executed(tenant_id=tenant_id,case_id=case_id,purpose=purpose,
+                    if type(authority) is CaseAuthority:
+                        authority.executed(c,tenant=tenant_id,case=case_id,event=event_id,actor=actor,
+                                           purpose=purpose,evidence=evidence,store=store)
+                        fresh=_session(issuer,store,token,tenant_id,case_id,"OPERATOR","ESCALATE_INCIDENT",datetime.now(timezone.utc))
+                        if fresh.actor_id!=s.actor_id or fresh.subject!=s.subject:raise Denied("executor changed")
+                    elif authority.verify_executed(tenant_id=tenant_id,case_id=case_id,purpose=purpose,
                         evidence_ref=evidence,at=at) is not True:raise Denied("canonical execution absent")
                     c.execute("""UPDATE doobr_private.console_cases SET state='EXECUTED',revision=3,
                       executed_at=%s WHERE tenant_id=%s AND case_id=%s AND state='APPROVED'

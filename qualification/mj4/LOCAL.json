@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "javascriptTests": 17,
+  "matchScenarios": 4,
+  "cannabisScenarios": 6,
+  "fullMatchHands": 31,
+  "dealerRotations": 16,
+  "controlledHumanSeats": 4,
+  "backendRequests": 0,
+  "publication": "PASS",
+  "browser": {
+    "status": "PASS",
+    "scenarios": [
+      "actual four-seat handoff, discard, claims, draw, self-draw win, score ledger, reload recovery, next hand, restart, illustrated dialog and printable route",
+      "mobile local route and manual claim handoff"
+    ],
+    "externalRequests": 0,
+    "configRequests": 0,
+    "errors": []
+  }
+}

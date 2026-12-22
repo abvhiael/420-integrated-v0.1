@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "scenarios": [
+    "actual four-seat handoff, discard, claims, draw, self-draw win, score ledger, reload recovery, next hand, restart, illustrated dialog and printable route",
+    "mobile local route and manual claim handoff"
+  ],
+  "externalRequests": 0,
+  "configRequests": 0,
+  "errors": []
+}

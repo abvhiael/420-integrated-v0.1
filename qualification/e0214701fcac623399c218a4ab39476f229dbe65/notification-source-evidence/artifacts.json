@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 17518531955,
+      "node_id": "MDg6QXJ0aWZhY3QxNzUxODUzMTk1NQ==",
+      "name": "ss08-notification-evidence",
+      "size_in_bytes": 747,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17518531955",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17518531955/zip",
+      "expired": false,
+      "digest": "sha256:36e17dc5c7a11b4da1c2fe66737015da9829ab85879aa4be10b2ebf3f3bbe0f4",
+      "created_at": "2026-12-22T06:24:22Z",
+      "updated_at": "2026-12-22T06:24:22Z",
+      "expires_at": "2026-12-29T06:22:27Z",
+      "workflow_run": {
+        "id": 50989607395,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feature/smoke-signals-ss08",
+        "head_sha": "e0214701fcac623399c218a4ab39476f229dbe65"
+      }
+    }
+  ]
+}

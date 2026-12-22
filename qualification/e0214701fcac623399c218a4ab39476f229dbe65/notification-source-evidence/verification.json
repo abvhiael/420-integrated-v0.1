@@ -1,0 +1,11 @@
+{
+  "qualified_source": "e0214701fcac623399c218a4ab39476f229dbe65",
+  "run": 50989607395,
+  "job": 157416760547,
+  "artifact": 17518531955,
+  "sha256": "36e17dc5c7a11b4da1c2fe66737015da9829ab85879aa4be10b2ebf3f3bbe0f4",
+  "bytes": 747,
+  "inner_checksums_verified": 2,
+  "zip_crc_pass": true,
+  "scope": "Notification journal, five focused PostgreSQL tests, SmokeSignals build and JS syntax. External delivery and Messenger not qualified by this artifact."
+}

@@ -55,7 +55,7 @@ const pairAllowed=`EXISTS(SELECT 1 FROM smoke_signals.profiles a JOIN smoke_sign
  WHERE a.subject=$1 AND a.status='active' AND b.status='active'
  AND NOT smoke_signals.is_blocked(a.subject,b.subject)
  AND smoke_signals.can_view_profile(b.subject,a.subject)
- AND (p.mode='public' OR (p.mode='followers' AND EXISTS(SELECT 1 FROM smoke_signals.accepted_followers f WHERE f.follower=a.subject AND f.followed=b.subject))))`
+ AND (p.mode='public' OR (p.mode='followers' AND EXISTS(SELECT 1 FROM smoke_signals.accepted_followers f WHERE f.follower=a.subject AND f.author=b.subject))))`
 func messageAllowed(ctx context.Context,db *sql.DB,q messageApproval)(bool,error){
  s:=q.Scope
  if !subjectRE.MatchString(s.Actor)||!subjectRE.MatchString(s.Peer){return false,nil}

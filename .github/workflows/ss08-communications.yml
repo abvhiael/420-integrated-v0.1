@@ -1,8 +1,11 @@
-name: SS-08 authenticated notification delivery only
+name: SS-08 canonical Messenger and affected boundary only
 on:
   push:
     branches: ['feature/smoke-signals-ss08']
     paths:
+      - 'services/420bnb/messenger_*.py'
+      - 'services/420bnb/tests/ss08_messenger_evm.py'
+      - 'smoke-signals/web/core/messages*.mjs'
       - 'services/smoke-signals/**'
       - 'cmd/smoke-signals/**'
       - 'notifications/runtime/ss08*.go'
@@ -15,9 +18,9 @@ on:
 permissions:
   contents: read
 jobs:
-  notification:
+  messenger:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:16
@@ -39,18 +42,31 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - name: Qualify new provider delivery, fanout and authenticated HTTP
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify Messenger app policy, runtime grants and build
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/ss08"; mkdir -p "$d"
-          go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^TestSS08Notification(Delivery|FanoutAndLifecycle)$' | tee "$d/delivery.txt"
-          go test -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^TestSS08ActualNotificationHTTP$' | tee "$d/http.txt"
+          go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^TestSS08MessengerPrivacy$|^TestSS04RestrictedRuntimeGrants$' | tee "$d/privacy.txt"
           go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
-          go build -o "$RUNNER_TEMP/notifications420" ./notifications/cmd/notifications420
+          node --test smoke-signals/web/core/messages.test.mjs | tee "$d/crypto.txt"
+      - name: Qualify actual canonical owner and directly affected BnB transport regression
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss08"
+          python -m pip install -r services/420bnb/requirements-messenger.txt 'eth-tester[py-evm]==0.14.0b1'
+          npm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24
+          NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
+          PYTHONPATH=services/420bnb:services/420bnb/tests python -u services/420bnb/tests/ss08_messenger_evm.py "$RUNNER_TEMP/bytecode" | tee "$d/messenger.txt"
           git rev-parse HEAD > "$d/source.txt"
-          (cd "$d" && sha256sum delivery.txt http.txt source.txt > SHA256SUMS)
+          (cd "$d" && sha256sum privacy.txt crypto.txt messenger.txt source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: ss08-notification-delivery-evidence
+          name: ss08-messenger-evidence
           path: ${{ runner.temp }}/ss08
           if-no-files-found: error

@@ -1,0 +1,72 @@
+2026-12-22T01:53:23.4336001Z ##[group]Run set -euo pipefail
+2026-12-22T01:53:23.4336184Z [36;1mset -euo pipefail[0m
+2026-12-22T01:53:23.4336341Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T01:53:23.4336555Z [36;1mexport RM10_TEST_CERT="$RUNNER_TEMP/rm05-tls/server.crt"[0m
+2026-12-22T01:53:23.4336777Z [36;1mexport RM10_TEST_KEY="$RUNNER_TEMP/rm05-tls/server.key"[0m
+2026-12-22T01:53:23.4337123Z [36;1mpython -m py_compile doobr/{rm10_authority,rm10_arbitration,console_cases,runtime,runtime_contract,canonical_composition}.py[0m
+2026-12-22T01:53:23.4338019Z [36;1mpython -m unittest -v doobr.storage.tests.test_rm10_authority.Database.test_rm10_dual_control_and_restart doobr.storage.tests.test_rm10_authority.Database.test_rm10_compliance_expiry_and_revocation doobr.storage.tests.test_rm10_authority.Database.test_rm10_chain_binding_finality_and_recovery doobr.storage.tests.test_rm10_authority.Database.test_rm10_ingress_replay_and_public_denial[0m
+2026-12-22T01:53:23.4369381Z shell: /usr/bin/bash -e {0}
+2026-12-22T01:53:23.4369592Z env:
+2026-12-22T01:53:23.4369813Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:53:23.4370181Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T01:53:23.4370548Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:53:23.4370855Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:53:23.4371060Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:53:23.4371266Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T01:53:23.4371854Z   RM05_ADMIN_DSN: host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10 sslmode=verify-full sslrootcert=/home/runner/work/_temp/rm05-tls/server.crt channel_binding=require
+2026-12-22T01:53:23.4372248Z ##[endgroup]
+2026-12-22T01:53:25.4657788Z test_rm10_dual_control_and_restart (doobr.storage.tests.test_rm10_authority.Database.test_rm10_dual_control_and_restart) ... ok
+2026-12-22T01:53:26.7635760Z test_rm10_compliance_expiry_and_revocation (doobr.storage.tests.test_rm10_authority.Database.test_rm10_compliance_expiry_and_revocation) ... ok
+2026-12-22T01:53:28.6201529Z test_rm10_chain_binding_finality_and_recovery (doobr.storage.tests.test_rm10_authority.Database.test_rm10_chain_binding_finality_and_recovery) ... ok
+2026-12-22T01:53:29.5370125Z test_rm10_ingress_replay_and_public_denial (doobr.storage.tests.test_rm10_authority.Database.test_rm10_ingress_replay_and_public_denial) ... ok
+2026-12-22T01:53:29.5370474Z 
+2026-12-22T01:53:29.5370570Z ----------------------------------------------------------------------
+2026-12-22T01:53:29.5370793Z Ran 4 tests in 5.809s
+2026-12-22T01:53:29.5370869Z 
+2026-12-22T01:53:29.5370922Z OK
+2026-12-22T01:53:29.5662929Z ##[group]Run python -m unittest -v doobr.storage.tests.test_console_cases doobr.storage.tests.test_private_api doobr.storage.tests.test_canonical_routing doobr.storage.tests.test_rm02_runtime
+2026-12-22T01:53:29.5664090Z [36;1mpython -m unittest -v doobr.storage.tests.test_console_cases doobr.storage.tests.test_private_api doobr.storage.tests.test_canonical_routing doobr.storage.tests.test_rm02_runtime[0m
+2026-12-22T01:53:29.5665062Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T01:53:29.5705632Z shell: /usr/bin/bash -e {0}
+2026-12-22T01:53:29.5705851Z env:
+2026-12-22T01:53:29.5706082Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:53:29.5706461Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T01:53:29.5706824Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:53:29.5707148Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:53:29.5707522Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T01:53:29.5707842Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T01:53:29.5708769Z   RM05_ADMIN_DSN: host=localhost port=5432 dbname=doobr_rm05 user=postgres *** connect_timeout=10 sslmode=verify-full sslrootcert=/home/runner/work/_temp/rm05-tls/server.crt channel_binding=require
+2026-12-22T01:53:29.5709450Z ##[endgroup]
+2026-12-22T01:53:29.6748512Z test_approval_rejects_same_person_and_stale (doobr.storage.tests.test_console_cases.TestCaseLedger.test_approval_rejects_same_person_and_stale) ... ok
+2026-12-22T01:53:29.6749546Z test_approval_role_and_separation (doobr.storage.tests.test_console_cases.TestCaseLedger.test_approval_role_and_separation) ... ok
+2026-12-22T01:53:29.6751306Z test_execution_requires_external_attestation (doobr.storage.tests.test_console_cases.TestCaseLedger.test_execution_requires_external_attestation) ... ok
+2026-12-22T01:53:29.6752658Z test_independent_authority_denied (doobr.storage.tests.test_console_cases.TestCaseLedger.test_independent_authority_denied) ... ok
+2026-12-22T01:53:29.6754245Z test_no_replayed_execution (doobr.storage.tests.test_console_cases.TestCaseLedger.test_no_replayed_execution) ... ok
+2026-12-22T01:53:29.6756363Z test_propose_durable (doobr.storage.tests.test_console_cases.TestCaseLedger.test_propose_durable) ... ok
+2026-12-22T01:53:29.6758122Z test_reject_or_expire_with_audit (doobr.storage.tests.test_console_cases.TestCaseLedger.test_reject_or_expire_with_audit) ... ok
+2026-12-22T01:53:29.6758950Z test_roles_separated (doobr.storage.tests.test_console_cases.TestCaseLedger.test_roles_separated) ... ok
+2026-12-22T01:53:29.6759849Z test_authenticated_dispatch (doobr.storage.tests.test_private_api.Tests.test_authenticated_dispatch) ... ok
+2026-12-22T01:53:29.6760566Z test_default_authority_denial (doobr.storage.tests.test_private_api.Tests.test_default_authority_denial) ... ok
+2026-12-22T01:53:29.6761270Z test_strict_private_ingress (doobr.storage.tests.test_private_api.Tests.test_strict_private_ingress) ... ok
+2026-12-22T01:53:29.6762011Z test_verifier_requires_explicit_approval (doobr.storage.tests.test_private_api.Tests.test_verifier_requires_explicit_approval) ... ok
+2026-12-22T01:53:29.6763739Z test_notifications_and_arbitration (doobr.storage.tests.test_canonical_routing.CanonicalRoutingTests.test_notifications_and_arbitration) ... ok
+2026-12-22T01:53:29.6764779Z test_outage_fail_closed (doobr.storage.tests.test_canonical_routing.CanonicalRoutingTests.test_outage_fail_closed) ... ok
+2026-12-22T01:53:29.6769578Z test_reject_authority_spoof_and_cross_tenant (doobr.storage.tests.test_canonical_routing.CanonicalRoutingTests.test_reject_authority_spoof_and_cross_tenant) ... ok
+2026-12-22T01:53:29.6770649Z test_sensitive_content_and_unknown_category_denied (doobr.storage.tests.test_canonical_routing.CanonicalRoutingTests.test_sensitive_content_and_unknown_category_denied) ... ok
+2026-12-22T01:53:29.6791792Z test_actual_consumer_auth_session_and_database_projection (doobr.storage.tests.test_rm02_runtime.Tests.test_actual_consumer_auth_session_and_database_projection) ... ok
+2026-12-22T01:53:29.6795458Z test_configuration_and_draining (doobr.storage.tests.test_rm02_runtime.Tests.test_configuration_and_draining) ... ok
+2026-12-22T01:53:29.6800795Z test_consumer_handler_denial_and_tenant_pinning (doobr.storage.tests.test_rm02_runtime.Tests.test_consumer_handler_denial_and_tenant_pinning) ... ok
+2026-12-22T01:53:29.6805716Z test_disabled_and_private_isolation (doobr.storage.tests.test_rm02_runtime.Tests.test_disabled_and_private_isolation) ... ok
+2026-12-22T01:53:29.6808766Z test_event_contract (doobr.storage.tests.test_rm02_runtime.Tests.test_event_contract) ... ok
+2026-12-22T01:53:29.6812408Z test_liveness_and_readiness (doobr.storage.tests.test_rm02_runtime.Tests.test_liveness_and_readiness) ... ok
+2026-12-22T01:53:29.6815068Z test_missing_bearer_and_unknown_route (doobr.storage.tests.test_rm02_runtime.Tests.test_missing_bearer_and_unknown_route) ... ok
+2026-12-22T01:53:29.6826352Z test_openapi_routes (doobr.storage.tests.test_rm02_runtime.Tests.test_openapi_routes) ... ok
+2026-12-22T01:53:29.6830980Z test_private_transport_denial_and_json_validation (doobr.storage.tests.test_rm02_runtime.Tests.test_private_transport_denial_and_json_validation) ... ok
+2026-12-22T01:53:29.6833304Z test_public_no_claim_or_identity (doobr.storage.tests.test_rm02_runtime.Tests.test_public_no_claim_or_identity) ... ok
+2026-12-22T01:53:29.6836964Z test_replay_uses_real_handler_and_denies_revocation (doobr.storage.tests.test_rm02_runtime.Tests.test_replay_uses_real_handler_and_denies_revocation) ... ok
+2026-12-22T01:53:29.6840202Z test_worker_maintenance_only (doobr.storage.tests.test_rm02_runtime.Tests.test_worker_maintenance_only) ... ok
+2026-12-22T01:53:29.6840568Z 
+2026-12-22T01:53:29.6840712Z ----------------------------------------------------------------------
+2026-12-22T01:53:29.6841008Z Ran 28 tests in 0.010s
+2026-12-22T01:53:29.6841133Z 
+2026-12-22T01:53:29.6841205Z OK

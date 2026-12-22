@@ -12,7 +12,7 @@ async function request(path,signal,body){
 }
 function card(item){
  const s=item.signal,a=el("article","post-card live-signal");a.dataset.signalId=s.id;
- if(item.kind!=="organic")return el("p","muted","Unapproved placement withheld.");
+ if(item.kind!=="organic"||s.sponsored===true)return el("p","muted","Unapproved placement withheld.");
  if(item.repostedBy)a.append(el("p","post-meta","Reposted by @"+item.repostedBy));
  const head=el("div","post-head"),who=el("div","post-who");who.append(link(s.displayName,"#/explore?q="+encodeURIComponent("@"+s.handle)),el("span","post-meta","@"+s.handle+" · "+new Date(s.publishedAt).toLocaleString()));head.append(el("span","avatar",(s.displayName||s.handle).slice(0,1).toUpperCase()),who,link("Open","signals.html#/signal/"+s.id,"post-open"));a.append(head);
  const body=el("div","post-body");for(const p of s.parts){body.append(el("p","live-text",p.text));const tags=el("div","post-tags");for(const t of p.hashtags||[])tags.append(link("#"+t,explore("#"+t),"inline-tag"));body.append(tags);}
@@ -30,7 +30,7 @@ export function mountFeed(root,route,rail,status){
   const q=route.query||"";if(q.startsWith("#")&&q.length>1){mode="topic";query=q.slice(1);}else if(q.startsWith("@")&&q.length>1){mode="profile";query=q.slice(1);}else if(q){mode="search";query=q;}else mode="latest";
   const tabs=el("div","feed-tabs");tabs.append(button("Signals",()=>{accountMode=false;pages=1;void refresh();}),button("Accounts",()=>{accountMode=true;pages=1;void refresh();}));controls.append(tabs,el("p","muted",q?"Results for "+q:"Explore public signals and accounts"));
  }
- controls.append(button("Refresh feed",()=>void refresh()),link("Write a signal","signals.html#/new","primary-link"));view.append(controls,prefs,info,results,more,extra);root.append(view);
+ controls.append(button("Refresh feed",()=>void refresh()),link("Write a signal","signals.html#/new","primary-link"));view.append(controls,prefs,info,results,more,extra);root.append(view);rail.replaceChildren();
  function clear(){results.replaceChildren();extra.replaceChildren();rail.replaceChildren();more.hidden=true;last="";}
  function current(){return !dead&&!document.hidden&&navigator.onLine&&root.contains(view);}
  async function refresh(increment=false){

@@ -67,6 +67,7 @@ type Signal struct {
  PublishedAt *time.Time `json:"publishedAt,omitempty"`
  URL string `json:"url"`
  Mine bool `json:"mine"`
+ Sponsored bool `json:"sponsored"`
 }
 type SignalVersion struct {
  Revision int64 `json:"revision"`
@@ -81,11 +82,11 @@ type signalRow struct {
  depth int
  raw []string
 }
-const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at"
+const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at,EXISTS(SELECT 1 FROM smoke_signals.sponsored_publications sp WHERE sp.publication_id=p.id)"
 const signalFrom=" FROM smoke_signals.publications p JOIN smoke_signals.profiles a ON a.subject=p.author "
 func readSignal(row scanner, viewer string)(signalRow,error){
  var s signalRow
- e:=row.Scan(&s.ID,&s.author,&s.Handle,&s.DisplayName,&s.ParentID,&s.ParentPart,&s.QuoteID,&s.depth,pq.Array(&s.raw),&s.Audience,&s.State,&s.Revision,&s.CreatedAt,&s.UpdatedAt,&s.ScheduledAt,&s.PublishedAt)
+ e:=row.Scan(&s.ID,&s.author,&s.Handle,&s.DisplayName,&s.ParentID,&s.ParentPart,&s.QuoteID,&s.depth,pq.Array(&s.raw),&s.Audience,&s.State,&s.Revision,&s.CreatedAt,&s.UpdatedAt,&s.ScheduledAt,&s.PublishedAt,&s.Sponsored)
  if e!=nil{return s,e}
  s.Mine=s.author==viewer
  s.URL="signals.html#/signal/"+s.ID

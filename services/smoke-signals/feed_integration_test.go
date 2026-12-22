@@ -15,6 +15,7 @@ func TestSS06FeedsAndCursor(t *testing.T){
  draft:=ss04Draft(t,db,b,"public","draft #"+tag)
  sponsored:=ss06Post(t,db,b,"public","sponsored #"+tag)
  if _,e:=db.Exec("INSERT INTO smoke_signals.sponsored_publications(publication_id) VALUES($1)",sponsored.ID);e!=nil{t.Fatal(e)}
+ marked,e:=h.Signal(ctx,c,sponsored.ID);if e!=nil||!marked.Sponsored{t.Fatal("sponsored classification missing",e)}
  p:=ss06Feed(t,h,c,"topic",tag,"",2)
  if len(p.Items)!=2||p.Items[0].Signal.ID!=third.ID||p.Items[1].Signal.ID!=second.ID||p.Next==""{t.Fatal("topic ordering/cursor",p)}
  newer:=ss06Post(t,db,a,"public","new after cursor #"+tag)

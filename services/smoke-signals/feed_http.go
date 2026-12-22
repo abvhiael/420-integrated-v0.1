@@ -10,7 +10,7 @@ func(h *Handler) serveFeed(w http.ResponseWriter,r *http.Request,path string){
  p,e:=h.preferences(ctx,viewer);if e!=nil{signalError(w,e);return};reply(w,200,p);return
  }
  if r.Method!="GET"{deny(w,405);return}
- q,e:=url.ParseQuery(r.URL.RawQuery);if e!=nil{deny(w,400);return};for k,v:=range q{if len(v)!=1||!strings.Contains("|q|cursor|limit|window|","|"+k+"|"){deny(w,400);return}}
+ q,e:=url.ParseQuery(r.URL.RawQuery);if e!=nil{deny(w,400);return};for k,v:=range q{if len(v)!=1||(k!="q"&&k!="cursor"&&k!="limit"&&k!="window"){deny(w,400);return}}
  limit:=20;if q.Has("limit"){limit,e=strconv.Atoi(q.Get("limit"));if e!=nil||limit<1||limit>50{deny(w,400);return}}
  mode:=strings.TrimPrefix(path,"feed/")
  var out any

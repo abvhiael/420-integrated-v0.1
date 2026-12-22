@@ -174,4 +174,6 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
  if e=PublishingReady(ctx,runtime);!errors.Is(e,ErrSignalForbidden){t.Fatal("overprivileged role accepted",e)}
  if _,e=admin.Exec("GRANT UPDATE ON smoke_signals.engagement TO "+quoted);e!=nil{t.Fatal(e)}
  if e=SocialReady(ctx,runtime);!errors.Is(e,ErrSignalForbidden){t.Fatal("overprivileged social role accepted",e)}
+ if _,e=admin.Exec("GRANT INSERT ON smoke_signals.sponsored_publications TO "+quoted);e!=nil{t.Fatal(e)}
+ if e=FeedReady(ctx,runtime);!errors.Is(e,ErrSignalForbidden){t.Fatal("runtime sponsored classification authority accepted",e)}
 }

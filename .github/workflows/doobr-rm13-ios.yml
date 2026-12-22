@@ -1,0 +1,90 @@
+name: DOOBR RM13 iOS native builds and simulator
+on:
+  push:
+    branches: [implementation/doobr-rm13-ios]
+    paths: ['mobile/doobr/ios/**','.github/workflows/doobr-rm13-ios.yml']
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Pin Xcode and exact source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          mkdir -p rm13-ios-evidence
+          git rev-parse HEAD > rm13-ios-evidence/commit.txt
+          xcodebuild -version | tee rm13-ios-evidence/xcode.txt
+      - name: Build debug simulator and reproducible unsigned device release
+        run: |
+          set -euo pipefail
+          P=mobile/doobr/ios/DOOBr.xcodeproj
+          xcodebuild -project "$P" -scheme DOOBr -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/doobr-sim" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build > rm13-ios-evidence/simulator-build.log 2>&1 || { tail -n 100 rm13-ios-evidence/simulator-build.log; exit 1; }
+          # Use an identical absolute build root for independent clean builds.
+          # Debug metadata and linker AST-path emission are disabled for release
+          # packaging; no executable bytes are normalized or excluded.
+          derived="$RUNNER_TEMP/doobr-release-repro"
+          for n in 1 2; do
+            rm -rf "$derived"
+            test ! -e "$derived"
+            SWIFT_DETERMINISTIC_HASHING=1 xcodebuild -project "$P" -scheme DOOBr -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$derived" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO SWIFT_COMPILATION_MODE=wholemodule SWIFT_SERIALIZE_DEBUGGING_OPTIONS=NO build > "rm13-ios-evidence/release-$n.log" 2>&1 || { tail -n 100 "rm13-ios-evidence/release-$n.log"; exit 1; }
+            mkdir -p "$RUNNER_TEMP/doobr-release-$n/Build/Products/Release-iphoneos"
+            ditto "$derived/Build/Products/Release-iphoneos/DOOBr.app" "$RUNNER_TEMP/doobr-release-$n/Build/Products/Release-iphoneos/DOOBr.app"
+            dwarfdump --uuid "$RUNNER_TEMP/doobr-release-$n/Build/Products/Release-iphoneos/DOOBr.app/DOOBr" | tee "rm13-ios-evidence/uuid-$n.txt"
+          done
+          python3 - <<'PY'
+          import os,pathlib,hashlib,plistlib,json
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          a=root/"doobr-release-1/Build/Products/Release-iphoneos/DOOBr.app";b=root/"doobr-release-2/Build/Products/Release-iphoneos/DOOBr.app"
+          def files(p):return {str(f.relative_to(p)):hashlib.sha256(f.read_bytes()).hexdigest() for f in p.rglob("*") if f.is_file()}
+          first,second=files(a),files(b)
+          # Compare all app payload bytes; no signed provisioning artifact claimed.
+          report={"payload_identical":first==second,"first":first,"second":second}
+          pathlib.Path("rm13-ios-evidence/reproducibility.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report,sort_keys=True));print("Unsigned iOS release payload identical:",first==second);assert first==second
+          p=plistlib.loads((a/"Info.plist").read_bytes());assert not p.get("UIBackgroundModes") and "NSAppTransportSecurity" not in p and "NSLocationAlwaysAndWhenInUseUsageDescription" not in p
+          PY
+          ditto -c -k --keepParent "$RUNNER_TEMP/doobr-release-1/Build/Products/Release-iphoneos/DOOBr.app" rm13-ios-evidence/DOOBr-device-unsigned.zip
+          app="$RUNNER_TEMP/doobr-sim/Build/Products/Debug-iphonesimulator/DOOBr.app"
+          codesign --verify --deep --strict "$app"
+          codesign -d --entitlements :- "$app" >rm13-ios-evidence/simulator-entitlements.plist
+          ditto -c -k --keepParent "$app" rm13-ios-evidence/DOOBr-simulator.zip
+      - name: Real simulator installation, launch, keychain and process recovery
+        run: |
+          set -euo pipefail
+          id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k,v in d.items() if "iOS" in k for x in v if "iPhone" in x["name"]))')
+          xcrun simctl boot "$id" || true
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" "$RUNNER_TEMP/doobr-sim/Build/Products/Debug-iphonesimulator/DOOBr.app"
+          bundle=org.integrated420.doobr
+          for phase in initial recovery; do
+            xcrun simctl launch "$id" "$bundle" --rm13-simulator-qualification "$phase" | tee "rm13-ios-evidence/launch-$phase.txt"
+            data=$(xcrun simctl get_app_container "$id" "$bundle" data)
+            for i in $(seq 1 60); do
+              if python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["phase"]==sys.argv[2] and p["result"]=="PASS"' "$data/Documents/rm13-result.json" "$phase" 2>/dev/null; then break; fi
+              sleep 1
+            done
+            cp "$data/Documents/rm13-result.json" "rm13-ios-evidence/$phase.json"
+            python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); print(p); assert p["phase"]==sys.argv[2] and p["result"]=="PASS"' "rm13-ios-evidence/$phase.json" "$phase"
+            xcrun simctl terminate "$id" "$bundle"
+          done
+          xcrun simctl launch "$id" "$bundle" | tee rm13-ios-evidence/workspace-launch.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - if: always()
+        run: |
+          mkdir -p rm13-ios-evidence
+          (cd rm13-ios-evidence && find . -type f ! -name SHA256SUMS -print0 | xargs -0 shasum -a 256 > SHA256SUMS)
+          cat rm13-ios-evidence/SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doobr-rm13-ios
+          path: rm13-ios-evidence/
+          if-no-files-found: error

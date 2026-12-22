@@ -95,6 +95,7 @@ class Dependencies:
     case_authority: object = None
     arbitration_evidence: object = None
     arbitration_chain: object = None
+    mobile_notifications: object = None
 
     def validate(self, component):
         if not callable(self.connect) or not callable(self.readiness):
@@ -182,6 +183,7 @@ def read_json(env):
         raw = env["wsgi.input"].read(size)
         if len(raw) != size:
             raise ValueError("truncated JSON")
+        env["doobr.raw_body_digest"]=hashlib.sha256(raw).hexdigest()
         data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs,
                           parse_constant=invalid_constant)
     except (ValueError, TypeError, KeyError, RecursionError) as exc:
@@ -213,6 +215,8 @@ def route(method, path, component):
             return ("client_dashboard", {}, "POST")
         if path == "/private/v1/operations":
             return ("operations", {}, "GET")
+        if path == "/private/v1/mobile/native":
+            return ("native_mobile", {}, "POST")
         if path == "/private/v1/mobile/replay":
             return ("replay", {}, "POST")
         if path == "/private/v1/cases/status":
@@ -349,6 +353,13 @@ def make_app(config, deps, *, clock=now, draining=None):
                 if set(data)!={"case_id","order_id","arbitration_case_id"}:
                     raise RequestError(400,"INVALID_REQUEST")
                 result=observe(connect=deps.connect,tenant=tenant,case=data["case_id"],order=data["order_id"],case_ref=data["arbitration_case_id"],token=token,issuer=deps.issuer,store=store,evidence=deps.arbitration_evidence,chain=deps.arbitration_chain)
+            elif name == "native_mobile":
+                from .mobile_native import handle_native
+                data=read_json(env)
+                env["doobr.private_body_digest"]=private_body_digest(data)
+                claims=trusted_claims(deps.replay_transport,env,token,tenant,replay=True)
+                result=handle_native(data=data,env=env,token=token,tenant=tenant,claims=claims,issuer=deps.issuer,store=store,
+                    identity=deps.replay_identity,ledger=ledger,notifications=deps.mobile_notifications,at=at)
             elif name == "replay":
                 claims = trusted_claims(deps.replay_transport, env, token, tenant, replay=True)
                 data = read_json(env)

@@ -1,0 +1,56 @@
+2026-12-22T04:33:52.6066567Z [36;1mset -euo pipefail[0m
+2026-12-22T04:33:52.6066792Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T04:33:52.6067597Z [36;1mpython -m unittest -v doobr.storage.tests.test_rm13_native.Native.test_native_device_proof_replay_and_revocation doobr.storage.tests.test_rm13_native.Native.test_native_provider_receipt_and_denial[0m
+2026-12-22T04:33:52.6068672Z [36;1mpython -m unittest -v doobr.storage.tests.test_rm02_runtime doobr.storage.tests.test_mobile_replay_api doobr.storage.tests.test_mobile_offline doobr.storage.tests.test_mobile_push doobr.storage.tests.test_mobile_security[0m
+2026-12-22T04:33:52.6069374Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-22T04:33:52.6109767Z shell: /usr/bin/bash -e {0}
+2026-12-22T04:33:52.6109977Z env:
+2026-12-22T04:33:52.6110200Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T04:33:52.6110596Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-22T04:33:52.6110935Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T04:33:52.6111232Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T04:33:52.6111529Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-22T04:33:52.6111829Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-22T04:33:52.6112709Z   RM04_ADMIN_DSN: host=localhost port=5432 dbname=doobr_rm04 user=postgres *** connect_timeout=10 sslmode=verify-full sslrootcert=/home/runner/work/_temp/rm05-tls/server.crt channel_binding=require
+2026-12-22T04:33:52.6113296Z ##[endgroup]
+2026-12-22T04:33:55.2528948Z test_native_device_proof_replay_and_revocation (doobr.storage.tests.test_rm13_native.Native.test_native_device_proof_replay_and_revocation) ... ok
+2026-12-22T04:33:55.9252300Z test_native_provider_receipt_and_denial (doobr.storage.tests.test_rm13_native.Native.test_native_provider_receipt_and_denial) ... ok
+2026-12-22T04:33:55.9253118Z 
+2026-12-22T04:33:55.9253451Z ----------------------------------------------------------------------
+2026-12-22T04:33:55.9253914Z Ran 2 tests in 2.648s
+2026-12-22T04:33:55.9254117Z 
+2026-12-22T04:33:55.9254262Z OK
+2026-12-22T04:33:56.0888854Z test_actual_consumer_auth_session_and_database_projection (doobr.storage.tests.test_rm02_runtime.Tests.test_actual_consumer_auth_session_and_database_projection) ... ok
+2026-12-22T04:33:56.0895557Z test_configuration_and_draining (doobr.storage.tests.test_rm02_runtime.Tests.test_configuration_and_draining) ... ok
+2026-12-22T04:33:56.0903391Z test_consumer_handler_denial_and_tenant_pinning (doobr.storage.tests.test_rm02_runtime.Tests.test_consumer_handler_denial_and_tenant_pinning) ... ok
+2026-12-22T04:33:56.0910238Z test_disabled_and_private_isolation (doobr.storage.tests.test_rm02_runtime.Tests.test_disabled_and_private_isolation) ... ok
+2026-12-22T04:33:56.0914271Z test_event_contract (doobr.storage.tests.test_rm02_runtime.Tests.test_event_contract) ... ok
+2026-12-22T04:33:56.0919718Z test_liveness_and_readiness (doobr.storage.tests.test_rm02_runtime.Tests.test_liveness_and_readiness) ... ok
+2026-12-22T04:33:56.0923177Z test_missing_bearer_and_unknown_route (doobr.storage.tests.test_rm02_runtime.Tests.test_missing_bearer_and_unknown_route) ... ok
+2026-12-22T04:33:56.0933224Z test_openapi_routes (doobr.storage.tests.test_rm02_runtime.Tests.test_openapi_routes) ... ok
+2026-12-22T04:33:56.0939734Z test_private_transport_denial_and_json_validation (doobr.storage.tests.test_rm02_runtime.Tests.test_private_transport_denial_and_json_validation) ... ok
+2026-12-22T04:33:56.0942169Z test_public_no_claim_or_identity (doobr.storage.tests.test_rm02_runtime.Tests.test_public_no_claim_or_identity) ... ok
+2026-12-22T04:33:56.0947195Z test_replay_uses_real_handler_and_denies_revocation (doobr.storage.tests.test_rm02_runtime.Tests.test_replay_uses_real_handler_and_denies_revocation) ... ok
+2026-12-22T04:33:56.0951894Z test_worker_maintenance_only (doobr.storage.tests.test_rm02_runtime.Tests.test_worker_maintenance_only) ... ok
+2026-12-22T04:33:56.0953171Z test_expiry_and_extra_data_denied (doobr.storage.tests.test_mobile_replay_api.ReplayTests.test_expiry_and_extra_data_denied) ... ok
+2026-12-22T04:33:56.0954485Z test_location_and_regulated_commands_rejected (doobr.storage.tests.test_mobile_replay_api.ReplayTests.test_location_and_regulated_commands_rejected) ... ok
+2026-12-22T04:33:56.0955577Z test_reconnect_idempotency (doobr.storage.tests.test_mobile_replay_api.ReplayTests.test_reconnect_idempotency) ... ok
+2026-12-22T04:33:56.0957069Z test_revocation_denies (doobr.storage.tests.test_mobile_replay_api.ReplayTests.test_revocation_denies) ... ok
+2026-12-22T04:33:56.0958058Z test_untrusted_transport_denied (doobr.storage.tests.test_mobile_replay_api.ReplayTests.test_untrusted_transport_denied) ... ok
+2026-12-22T04:33:56.0961012Z test_bound_and_future_timestamp (doobr.storage.tests.test_mobile_offline.OfflineTests.test_bound_and_future_timestamp) ... ok
+2026-12-22T04:33:56.0962170Z test_offline_authentication_failure_discards (doobr.storage.tests.test_mobile_offline.OfflineTests.test_offline_authentication_failure_discards) ... ok
+2026-12-22T04:33:56.0963270Z test_reconnect_ignores_stale (doobr.storage.tests.test_mobile_offline.OfflineTests.test_reconnect_ignores_stale) ... ok
+2026-12-22T04:33:56.0964359Z test_replay_and_sensitive_commands_denied (doobr.storage.tests.test_mobile_offline.OfflineTests.test_replay_and_sensitive_commands_denied) ... ok
+2026-12-22T04:33:56.0965113Z test_revocation_and_location_denial_erase (doobr.storage.tests.test_mobile_offline.OfflineTests.test_revocation_and_location_denial_erase) ... ok
+2026-12-22T04:33:56.0966005Z test_authorized_device (doobr.storage.tests.test_mobile_push.MobilePushTests.test_authorized_device) ... ok
+2026-12-22T04:33:56.0969991Z test_no_attestation_or_revoked_identity (doobr.storage.tests.test_mobile_push.MobilePushTests.test_no_attestation_or_revoked_identity) ... ok
+2026-12-22T04:33:56.0971102Z test_push_expiry_and_privacy (doobr.storage.tests.test_mobile_push.MobilePushTests.test_push_expiry_and_privacy) ... ok
+2026-12-22T04:33:56.0972313Z test_eligible_foreground_and_explicit_background (doobr.storage.tests.test_mobile_security.MobileSecurityTests.test_eligible_foreground_and_explicit_background) ... ok
+2026-12-22T04:33:56.0973593Z test_no_tracking_without_all_gates (doobr.storage.tests.test_mobile_security.MobileSecurityTests.test_no_tracking_without_all_gates) ... ok
+2026-12-22T04:33:56.0974571Z test_push_data_minimal (doobr.storage.tests.test_mobile_security.MobileSecurityTests.test_push_data_minimal) ... ok
+2026-12-22T04:33:56.0975341Z test_untrusted_devices_denied (doobr.storage.tests.test_mobile_security.MobileSecurityTests.test_untrusted_devices_denied) ... ok
+2026-12-22T04:33:56.0975936Z 
+2026-12-22T04:33:56.0976092Z ----------------------------------------------------------------------
+2026-12-22T04:33:56.0976363Z Ran 29 tests in 0.011s
+2026-12-22T04:33:56.0976479Z 
+2026-12-22T04:33:56.0976550Z OK

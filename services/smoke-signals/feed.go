@@ -103,8 +103,9 @@ type TopicPage struct{Topics []FeedTopic `json:"topics"`;Window string `json:"wi
 // Aggregate only universally public, current visible organic publications.
 // One vote per author/tag; identical normalized copy clusters (>=3 authors)
 // are excluded entirely. Report only aggregate eligible topic names/counts.
-func(h *Handler) topics(ctx context.Context,viewer,window,query string)(TopicPage,error){
+func(h *Handler) topics(ctx context.Context,viewer,window,query string,minimum ...int)(TopicPage,error){
  out:=TopicPage{Topics:[]FeedTopic{},Window:window}
+ min:=2;if len(minimum)==1&&minimum[0]==1{min=1}
  if window!="24h"&&window!="7d"{return out,ErrSignalInput}
  if query!=""{var ok bool;query,ok=normalizeTerm(query,"hashtag");if !ok{return out,ErrSignalInput}}
  rows,e:=h.db.QueryContext(ctx,`WITH sample AS MATERIALIZED(
@@ -113,8 +114,8 @@ func(h *Handler) topics(ctx context.Context,viewer,window,query string)(TopicPag
  AND smoke_signals.feed_visible(p.id,'') ORDER BY p.published_at DESC,p.id DESC LIMIT 5001
  ), copies AS (SELECT fingerprint FROM sample GROUP BY fingerprint HAVING count(DISTINCT author)>=3),
  eligible AS (SELECT s.* FROM sample s WHERE NOT EXISTS(SELECT 1 FROM copies c WHERE c.fingerprint=s.fingerprint) AND smoke_signals.feed_visible(s.id,$1)),
- tags AS (SELECT t.tag,count(DISTINCT e.author)::int AS n FROM eligible e CROSS JOIN LATERAL unnest(smoke_signals.feed_tags(e.parts)) t(tag) WHERE left(t.tag,length($3))=$3 GROUP BY t.tag HAVING count(DISTINCT e.author)>=2)
- SELECT tag,n,(SELECT count(*)>5000 FROM sample) FROM tags ORDER BY n DESC,tag LIMIT 30`,viewer,window,query)
+ tags AS (SELECT t.tag,count(DISTINCT e.author)::int AS n FROM eligible e CROSS JOIN LATERAL unnest(smoke_signals.feed_tags(e.parts)) t(tag) WHERE left(t.tag,length($3))=$3 GROUP BY t.tag HAVING count(DISTINCT e.author)>=$4)
+ SELECT tag,n,(SELECT count(*)>5000 FROM sample) FROM tags ORDER BY n DESC,tag LIMIT 30`,viewer,window,query,min)
  if e!=nil{return out,e};defer rows.Close();for rows.Next(){var t FeedTopic;if e=rows.Scan(&t.Tag,&t.Authors,&out.Limited);e!=nil{return out,e};out.Topics=append(out.Topics,t)};return out,rows.Err()
 }
 type AccountPage struct{Accounts []SocialMember `json:"accounts"`;Next string `json:"next,omitempty"`}

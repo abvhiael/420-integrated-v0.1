@@ -24,7 +24,7 @@ function render(focus=false){
  navigation(doc,doc.getElementById("desktop-nav"),route.page);navigation(doc,doc.getElementById("mobile-nav"),route.page,true);
  const h=el(doc,"h1","route-title",PAGES[route.page]);h.tabIndex=-1;routeRoot.replaceChildren(h);
  if(liveFeedOrigin()&&(route.page==="home"||route.page==="explore")){
-  status.textContent="Connecting to authoritative feeds";if(route.page==="home")feedTabs(routeRoot);disposeFeed=mountFeed(routeRoot,route,doc.getElementById("trending"),status);if(focus)h.focus({preventScroll:true});return;
+  select.closest(".side-panel").hidden=true;doc.querySelector(".footer span:last-child").textContent="Restricted acceptance interface";status.textContent="Connecting to authoritative feeds";if(route.page==="home")feedTabs(routeRoot);disposeFeed=mountFeed(routeRoot,route,doc.getElementById("trending"),status);if(focus)h.focus({preventScroll:true});return;
  }
  if(route.page==="home"){const real=el(doc,"a","primary-link","Open signal publishing");real.href="signals.html#/new";routeRoot.append(real);feedTabs(routeRoot);addComposer(routeRoot);const posts=route.feed==="latest"?[...examples].reverse():route.feed==="discover"?[examples[1],examples[0],examples[2]]:examples;addFeed(routeRoot,posts);}
  else if(route.page==="explore"){const accounts=el(doc,"a","back-link","Discover public accounts");accounts.href="account.html#/discover";routeRoot.append(accounts);const mobileTrend=el(doc,"div","compact-trends");trending(doc,mobileTrend,tags);routeRoot.append(mobileTrend);routeRoot.append(el(doc,"p","muted",route.query?"Example results for "+route.query:"Explore example conversations"));addFeed(routeRoot,filterPosts(examples,route.query));}

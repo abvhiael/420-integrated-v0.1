@@ -16,7 +16,7 @@ func(h *Handler) serveFeed(w http.ResponseWriter,r *http.Request,path string){
  var out any
  switch mode{
  case "trending","hashtags":
- if q.Has("cursor")||q.Has("limit")||mode=="trending"&&q.Has("q"){deny(w,400);return};window:=q.Get("window");if window==""{window="24h"};out,e=h.topics(ctx,viewer,window,q.Get("q"))
+ if q.Has("cursor")||q.Has("limit")||mode=="trending"&&q.Has("q"){deny(w,400);return};window:=q.Get("window");if window==""{window="24h"};min:=2;if mode=="hashtags"{min=1};out,e=h.topics(ctx,viewer,window,q.Get("q"),min)
  case "accounts","suggested":
  if q.Has("window")||mode=="suggested"&&q.Has("q"){deny(w,400);return};out,e=h.feedAccounts(ctx,viewer,q.Get("q"),q.Get("cursor"),mode=="suggested",limit)
  case "latest","following","discover","profile","topic","search":

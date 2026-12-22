@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 17584049849,
+      "node_id": "MDg6QXJ0aWZhY3QxNzU4NDA0OTg0OQ==",
+      "name": "ss10-application-evidence",
+      "size_in_bytes": 2040,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17584049849",
+      "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17584049849/zip",
+      "expired": false,
+      "digest": "sha256:62155e3afc7a274c4e45c80542534e5a71a078173098ff0d760e086867ac29c4",
+      "created_at": "2026-12-22T19:17:36Z",
+      "updated_at": "2026-12-22T19:17:36Z",
+      "expires_at": "2026-12-29T19:15:37Z",
+      "workflow_run": {
+        "id": 51146479547,
+        "repository_id": 1345598861,
+        "head_repository_id": 1345598861,
+        "head_branch": "feature/smoke-signals-ss10",
+        "head_sha": "63417bea9c1cdb2c8cf4cba9df702dcce75ebcd3"
+      }
+    }
+  ]
+}

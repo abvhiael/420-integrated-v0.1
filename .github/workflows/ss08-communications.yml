@@ -1,4 +1,4 @@
-name: SS-08 notification source and communications only
+name: SS-08 authenticated notification delivery only
 on:
   push:
     branches: ['feature/smoke-signals-ss08']
@@ -6,6 +6,9 @@ on:
       - 'services/smoke-signals/**'
       - 'cmd/smoke-signals/**'
       - 'notifications/runtime/ss08*.go'
+      - 'notifications/runtime/service.go'
+      - 'notifications/cmd/notifications420/main.go'
+      - 'services/420id/ss08_notifications_integration_test.go'
       - 'smoke-signals/web/core/notifications.mjs'
       - 'smoke-signals/web/core/shell.mjs'
       - '.github/workflows/ss08-communications.yml'
@@ -36,18 +39,18 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - name: Qualify notification journal and impacted publication and social mutations
+      - name: Qualify new provider delivery, fanout and authenticated HTTP
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/ss08"; mkdir -p "$d"
-          go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^(TestSS08NotificationJournal|TestSS04RestrictedRuntimeGrants|TestSS04PostgreSQLPublicationsAndVisibility|TestSS05SocialGraph|TestSS05EngagementVisibilityAndReplay)$' | tee "$d/engine.txt"
+          go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^TestSS08Notification(Delivery|FanoutAndLifecycle)$' | tee "$d/delivery.txt"
+          go test -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^TestSS08ActualNotificationHTTP$' | tee "$d/http.txt"
           go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
-          node --check smoke-signals/web/core/notifications.mjs
-          node --check smoke-signals/web/core/shell.mjs
+          go build -o "$RUNNER_TEMP/notifications420" ./notifications/cmd/notifications420
           git rev-parse HEAD > "$d/source.txt"
-          (cd "$d" && sha256sum engine.txt source.txt > SHA256SUMS)
+          (cd "$d" && sha256sum delivery.txt http.txt source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: ss08-notification-evidence
+          name: ss08-notification-delivery-evidence
           path: ${{ runner.temp }}/ss08
           if-no-files-found: error

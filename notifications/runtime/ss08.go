@@ -13,7 +13,6 @@ import(
  "net/http"
  "net/url"
  "regexp"
- "strings"
  "time"
  "github.com/420integrated/420-integrated/notifications/delivery"
 )
@@ -75,6 +74,6 @@ func NewSmokeNoticeClient(endpoint,credential string,key []byte,client *http.Cli
 }
 func(c *SmokeNoticeClient)Deliver(ctx context.Context,q SmokeNoticeRequest)(string,error){
  if c==nil||!q.Valid(){return "",ErrSmokeNotice};var out SmokeNoticeReceipt
- if smokePost(ctx,c.client,c.endpoint,c.credential,q,&out,"")!=nil||out.Request!=q||!strings.Contains("|delivered|suppressed|","|"+out.Status+"|")||!ed25519.Verify(c.key,smokeSigned(q,out.Status),out.Signature){return "",ErrSmokeNotice}
+ if smokePost(ctx,c.client,c.endpoint,c.credential,q,&out,"")!=nil||out.Request!=q||(out.Status!="delivered"&&out.Status!="suppressed")||!ed25519.Verify(c.key,smokeSigned(q,out.Status),out.Signature){return "",ErrSmokeNotice}
  return out.Status,nil
 }

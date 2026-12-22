@@ -41,6 +41,7 @@ type doobrNoticeRequest struct {
  Schema string `json:"schema"`
  Nonce string `json:"nonce"`
  Event json.RawMessage `json:"event"`
+ ReconcileOnly *bool `json:"reconcile_only"`
 }
 var doobrUUID=regexp.MustCompile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 var doobrStates=map[string]string{
@@ -94,7 +95,7 @@ func NewDOOBrNoticeHandler(cfg DOOBrNoticeConfig,client *http.Client)(http.Handl
   if r.Method!="POST"||r.Header.Get("Origin")!=""||r.Header.Get("Cookie")!=""||!liftdSecret(r.Header.Get("Authorization"),"Bearer "+cfg.Credential){writeJSON(w,403,map[string]string{"error":"denied"});return}
   if r.Header.Get("Content-Type")!="application/json"{deny();return}
   raw,e:=io.ReadAll(io.LimitReader(r.Body,8193));var q doobrNoticeRequest;var event doobrNoticeEvent
-  if e!=nil||len(raw)>8192||doobrDecode(raw,&q)!=nil||q.Schema!="doobr-notifications-request/v1"||!liftdHex.MatchString(q.Nonce)||doobrDecode(q.Event,&event)!=nil{deny();return}
+  if e!=nil||len(raw)>8192||doobrDecode(raw,&q)!=nil||q.Schema!="doobr-notifications-request/v1"||q.ReconcileOnly==nil||!liftdHex.MatchString(q.Nonce)||doobrDecode(q.Event,&event)!=nil{deny();return}
   p:=event.Payload
   if event.Schema!="doobr-outbox/v1"||event.Tenant!=cfg.Tenant||!doobrUUID.MatchString(event.ID)||!doobrUUID.MatchString(p.OrderID)||!doobrUUID.MatchString(p.CommandID)||p.Revision<1||doobrStates[event.Type]==""||doobrStates[event.Type]!=p.State{deny();return}
   // Normalize raw event to canonical sorted JSON for the cross-language binding.
@@ -102,33 +103,47 @@ func NewDOOBrNoticeHandler(cfg DOOBrNoticeConfig,client *http.Client)(http.Handl
   dec:=json.NewDecoder(bytes.NewReader(q.Event));dec.UseNumber();if dec.Decode(&obj)!=nil{deny();return}
   canonical,e:=json.Marshal(obj);if e!=nil{deny();return}
   digest:=liftdHash(canonical);key:=liftdHash([]byte("doobr-notifications/v1:"+event.Tenant+":"+event.ID))
-  type approval struct { EventDigest string `json:"event_digest"`; Nonce string `json:"nonce"`; Approved bool `json:"approved"`; Destination string `json:"destination"`; ExpiresAt int64 `json:"expires_at"` }
+  type approval struct { EventDigest string `json:"event_digest"`; Nonce string `json:"nonce"`; Approved *bool `json:"approved"`; Destination string `json:"destination"`; ExpiresAt int64 `json:"expires_at"` }
   check:=func()(approval,error){
    var a approval
    body,_:=json.Marshal(map[string]any{"schema":"doobr-notifications-authority/v1","nonce":q.Nonce,"event_digest":digest,"event":json.RawMessage(canonical)})
    b,_,e:=call(r.Context(),cfg.AuthorityURL,cfg.AuthorityCredential,body,"")
    n:=time.Now().Unix()
-   if e!=nil||doobrDecode(b,&a)!=nil||a.Nonce!=q.Nonce||a.EventDigest!=digest||a.ExpiresAt<=n||a.ExpiresAt>n+30||a.Approved&&(len(a.Destination)<1||len(a.Destination)>320)||!a.Approved&&a.Destination!=""{return a,errors.New("authority unavailable")}
+   if e!=nil||doobrDecode(b,&a)!=nil||a.Nonce!=q.Nonce||a.EventDigest!=digest||a.ExpiresAt<=n||a.ExpiresAt>n+30||a.Approved==nil||*a.Approved&&(len(a.Destination)<1||len(a.Destination)>320)||!*a.Approved&&a.Destination!=""{return a,errors.New("authority unavailable")}
    return a,nil
   }
-  a,e:=check();if e!=nil{deny();return}
+  // The provider lookup is authenticated, idempotent and privacy-minimized.
+  // A previously delivered effect is reconciled even after consent withdrawal;
+  // no new destination resolution or provider send occurs on that path.
+  type providerAck struct{ID string `json:"id"`; RequestDigest string `json:"request_digest"`; Status string `json:"status"`; DeliveryID string `json:"delivery_id"`}
+  provider:=func(operation,destination string)(providerAck,error){
+   var ack providerAck
+   data:=map[string]string{"operation":operation,"id":key,"event_digest":digest}
+   if operation=="deliver"{data["destination"]=destination;data["template"]="private_update"}
+   body,_:=json.Marshal(data)
+   b,h,e:=call(r.Context(),cfg.ProviderURL,cfg.ProviderCredential,body,key)
+   sig,se:=base64.RawURLEncoding.DecodeString(h.Get("X-Delivery-Signature"))
+   if e!=nil||se!=nil||!ed25519.Verify(ed25519.PublicKey(cfg.ProviderReceiptKey),b,sig)||doobrDecode(b,&ack)!=nil||ack.ID!=key||ack.RequestDigest!=liftdHash(body){return ack,errors.New("unverified provider receipt")}
+   switch ack.Status{
+   case "not_found":if operation!="lookup"||ack.DeliveryID!=""{return ack,errors.New("invalid missing receipt")}
+   case "delivered","pending","permanent_failure":if !liftdID.MatchString(ack.DeliveryID){return ack,errors.New("invalid delivery reference")}
+   default:return ack,errors.New("invalid provider status")
+   }
+   return ack,nil
+  }
+  ack,e:=provider("lookup","");if e!=nil{deny();return}
   status,ref:="SUPPRESSED",key
-  if a.Approved{
-   // The authority must verify current order revision, active canonical consumer,
-   // recipient ownership and consent, not simply accept a tenant credential.
-   again,e:=check();if e!=nil||again.Approved&&again.Destination!=a.Destination{deny();return}
-   if again.Approved{
-    body,_:=json.Marshal(map[string]string{"id":key,"destination":again.Destination,"template":"private_update"})
-    b,h,e:=call(r.Context(),cfg.ProviderURL,cfg.ProviderCredential,body,key)
-    var ack struct{ID string `json:"id"`; RequestDigest string `json:"request_digest"`; Status string `json:"status"`; DeliveryID string `json:"delivery_id"`}
-    sig,se:=base64.RawURLEncoding.DecodeString(h.Get("X-Delivery-Signature"))
-    if e!=nil||se!=nil||!ed25519.Verify(ed25519.PublicKey(cfg.ProviderReceiptKey),b,sig)||doobrDecode(b,&ack)!=nil||ack.ID!=key||ack.RequestDigest!=liftdHash(body)||!liftdID.MatchString(ack.DeliveryID){deny();return}
-    switch ack.Status{case "delivered":status="DELIVERED";case "pending":status="PENDING";case "permanent_failure":status="PERMANENT_FAILURE";default:deny();return}
-    ref=ack.DeliveryID
+  if ack.Status=="not_found"&&!*q.ReconcileOnly{
+   a,e:=check();if e!=nil{deny();return}
+   if *a.Approved{
+    // Revalidate independent authority immediately before delivery.
+    again,e:=check();if e!=nil||*again.Approved&&again.Destination!=a.Destination{deny();return}
+    if *again.Approved{ack,e=provider("deliver",again.Destination);if e!=nil{deny();return}}
    }
   }
+  switch ack.Status{case "delivered":status="DELIVERED";ref=ack.DeliveryID;case "pending":status="PENDING";ref=ack.DeliveryID;case "permanent_failure":status="PERMANENT_FAILURE";ref=ack.DeliveryID;case "not_found":default:deny();return}
   n:=time.Now().Unix()
-  proof,_:=json.Marshal(map[string]any{"schema":"doobr-notifications-receipt/v1","nonce":q.Nonce,"event_digest":digest,"status":status,"receipt_ref":ref,"issued_at":n,"expires_at":n+30})
+  proof,_:=json.Marshal(map[string]any{"schema":"doobr-notifications-receipt/v1","nonce":q.Nonce,"event_digest":digest,"reconcile_only":*q.ReconcileOnly,"status":status,"receipt_ref":ref,"issued_at":n,"expires_at":n+30})
   writeJSON(w,200,map[string]string{"payload":base64.RawURLEncoding.EncodeToString(proof),"signature":base64.RawURLEncoding.EncodeToString(ed25519.Sign(priv,proof))})
  }),nil
 }

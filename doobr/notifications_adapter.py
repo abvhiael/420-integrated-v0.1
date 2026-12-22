@@ -26,19 +26,19 @@ class NotificationAdapter:
         require(len(raw)==32 and hashlib.sha256(raw).hexdigest()==self.key_sha256,
                 "Notifications receipt key unavailable")
         return Ed25519PublicKey.from_public_bytes(raw)
-    def send(self,item):
+    def send(self,item,*,reconcile_only=False):
         event=validate_event(item["event_type"],item["payload"])
         event=dict(event,tenant_id=self.tenant,event_id=uid(item["event_id"]))
         nonce=secrets.token_hex(32)
         binding=hashlib.sha256(canonical(event)).hexdigest()
-        result=self.transport.request({"schema":"doobr-notifications-request/v1","nonce":nonce,"event":event})
+        result=self.transport.request({"schema":"doobr-notifications-request/v1","nonce":nonce,"event":event,"reconcile_only":reconcile_only})
         require(set(result)=={"payload","signature"})
         raw,sig=b64(result["payload"]),b64(result["signature"])
         self.key().verify(sig,raw)
         proof=parse(raw)
-        require(set(proof)=={"schema","nonce","event_digest","status","receipt_ref","issued_at","expires_at"})
+        require(set(proof)=={"schema","nonce","event_digest","reconcile_only","status","receipt_ref","issued_at","expires_at"})
         require(proof["schema"]=="doobr-notifications-receipt/v1" and proof["nonce"]==nonce
-                and proof["event_digest"]==binding)
+                and proof["event_digest"]==binding and proof["reconcile_only"] is reconcile_only)
         now=self.now().timestamp()
         i,e=proof["issued_at"],proof["expires_at"]
         require(type(i) is int and type(e) is int and i<=now<e and e-i<=60 and now-i<=60)
@@ -79,13 +79,10 @@ def current_event(connect,tenant,item,at):
             and row[0]==row[5] and row[2]==row[6] and payload["state"]==row[7]
             and row[3]=="ORDER_"+row[8],"immutable event mismatch")
     require(row[4]<=at,"future event")
-    # Do not send obsolete status, revoked recipient or suspended-tenant notices.
-    if row[9]!=row[2] or row[10]!=row[7] or row[11]!="ACTIVE" or row[12] is not False:
-        return False
     # Synthetic tenants cannot publish from operational connectors.
     require(row[13]=="VERIFIED" or (row[13]=="SYNTHETIC" and not getattr(connect,"operational_connector",False)),
             "notification tenant not authorized")
-    return True
+    return row[9]==row[2] and row[10]==row[7] and row[11]=="ACTIVE" and row[12] is False
 
 def dispatch_canonical_once(*,connect,tenant,adapter,now=clock):
     require(type(adapter) is NotificationAdapter and adapter.tenant==tenant)
@@ -94,10 +91,10 @@ def dispatch_canonical_once(*,connect,tenant,adapter,now=clock):
     if item is None:return None
     args=dict(connect=connect,tenant_id=tenant,worker_id=worker,event_id=item["event_id"],attempt=item["attempt"])
     try:
-        if not current_event(connect,tenant,item,now()):
-            outcome,receipt="SUPPRESSED",None
-        else:
-            outcome,receipt=adapter.send(item)
+        current=current_event(connect,tenant,item,now())
+        # On an obsolete or revoked event, only reconcile a previously accepted
+        # effect; never create a new external notification.
+        outcome,receipt=adapter.send(item,reconcile_only=not current)
     except Exception:
         outcome,receipt="PENDING",None
     # Settlement uses fresh trusted time after network I/O; lost leases are never

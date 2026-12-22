@@ -331,7 +331,11 @@ def worker_once(config, deps, instance_id, started_at):
               role="OUTBOX" if deps.notifications is not None else "MAINTENANCE", started_at=started_at)
     if deps.notifications is not None:
         from .notifications_adapter import dispatch_canonical_once
-        return dispatch_canonical_once(connect=deps.connect,tenant=config.tenant_id,adapter=deps.notifications)
+        try:
+            return dispatch_canonical_once(connect=deps.connect,tenant=config.tenant_id,adapter=deps.notifications)
+        except Denied:
+            # A fenced lease or temporary database outage must not fabricate a receipt.
+            return None
 
 def run(config, deps, stop=None):
     config.validate()

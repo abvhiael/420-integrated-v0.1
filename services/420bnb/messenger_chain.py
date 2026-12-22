@@ -146,7 +146,7 @@ class Chain:
         fingerprint = "0x"+row["digest"]
         mid, = self.read("envelopes","canonicalId(bytes32,address,uint64,bytes32)",
                          conversation,sender,sequence,fingerprint)
-        ref = hashlib.sha256(encode(["bnb-storage/v1",row["context"],row["actor"],row["client_id"]])).hexdigest()
+        ref = hashlib.sha256(encode([getattr(self,"storage_domain","bnb-storage/v1"),row["context"],row["actor"],row["client_id"]])).hexdigest()
         fields = self.read("envelopes","envelope(bytes32)",mid)
         need(fields[:5] == [conversation,int(sender,16),sequence,int(fingerprint,16),int(ref,16)]
              and len(fields)==7 and fields[5]>0 and fields[6]==1)

@@ -139,7 +139,7 @@ class Journal:
             if changed.rowcount!=1:
                 raise Conflict("pending envelope changed")
 
-    def finalize(self, context, actor, client_id, verify):
+    def finalize(self, context, actor, client_id, verify, *, notify=True):
         """verify must read the approved canonical registry at finalized state.
 
         It receives the exact journal record and returns a canonical ID and
@@ -162,8 +162,9 @@ class Journal:
             if not isinstance(cid,str) or not re.fullmatch(r"0x[0-9a-f]{64}",cid) or not isinstance(checkpoint,str) or not re.fullmatch(r"0x[0-9a-f]{64}",checkpoint) or commitment["digest"]!=row["digest"] or commitment["sequence"]!=row["sequence"]:
                 raise Conflict("commitment mismatch")
             db.execute("UPDATE envelope SET canonical_id=?,checkpoint=? WHERE context=? AND actor=? AND client_id=?",(cid,checkpoint,context,actor,client_id))
-            for channel in ("notifications","mail"):
-                db.execute("INSERT INTO notice(event_id,channel,recipient,next_attempt) VALUES(?,?,?,?)",(cid,channel,row["peer"],int(time.time())))
+            if notify:
+                for channel in ("notifications","mail"):
+                    db.execute("INSERT INTO notice(event_id,channel,recipient,next_attempt) VALUES(?,?,?,?)",(cid,channel,row["peer"],int(time.time())))
             return {"status":"accepted","sequence":row["sequence"],"digest":row["digest"],"canonical_id":cid}
 
     def inbox(self, context, recipient, device, authorize, limit=100):

@@ -1,0 +1,56 @@
+{
+  "qualified_head": "5da920b000f1f0100f5001830015d8d446dcedfc",
+  "runs": [
+    {
+      "run_id": 50922401587,
+      "job_id": 157194118049,
+      "artifact_id": 17489094007,
+      "head": "eb9d11158d2104be2205bb28b07058975d325dd6",
+      "sha256": "0dbec20f495fbe8f07b2eab662b04196e8920ed6212e35518f6959228faad7ee",
+      "internal_checksums": 3,
+      "job_status": "PASS",
+      "workflow_conclusion": "failure",
+      "scope": "engine"
+    },
+    {
+      "run_id": 50939384753,
+      "job_id": 157251374085,
+      "artifact_id": 17495539849,
+      "head": "5da920b000f1f0100f5001830015d8d446dcedfc",
+      "sha256": "5e721de5b46633a52717bc4b8164c253b5f53319a6a4bc0577e776993571cb7b",
+      "internal_checksums": 10,
+      "job_status": "PASS",
+      "workflow_conclusion": "success",
+      "scope": "browser"
+    }
+  ],
+  "backend_tests": 6,
+  "browser_viewports": [
+    [
+      320,
+      740
+    ],
+    [
+      360,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "status": "PASS",
+  "scope": "SS-04 local actual 420ID HTTP, PostgreSQL and Chromium publishing; no live deployment"
+}

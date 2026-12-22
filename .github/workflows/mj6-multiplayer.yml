@@ -1,0 +1,137 @@
+name: MJ-6 authoritative multiplayer qualification
+on:
+  push:
+    branches: [feat/mahjong-mj6-multiplayer]
+    paths: ['.github/workflows/mj6-multiplayer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Restore canonical snapshots and private projections
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/mj6-engine
+          git rev-parse HEAD > qualification/mj6-engine/head.txt
+          go test -race -count=1 -v ./services/bong-goggles-account-social/mahjongwall -run '^TestMJ6RestoreAndProjection$' | tee qualification/mj6-engine/engine.log
+          grep -F 'MJ6 RESTORE PASS' qualification/mj6-engine/engine.log
+      - name: Seal evidence
+        if: always()
+        run: |
+          cd qualification/mj6-engine
+          sha256sum head.txt engine.log > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj6-engine-evidence
+          path: qualification/mj6-engine/
+          if-no-files-found: error
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mj6
+          POSTGRES_PASSWORD: mj6_ci
+          POSTGRES_DB: account420_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U mj6 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      ACCOUNT420_TEST_DSN: postgres://mj6:mj6_ci@localhost:5432/account420_test?sslmode=disable
+      MJ6_PG_CONTAINER: ${{ job.services.postgres.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Dedicated authenticated multiplayer, settlement, grants and cold restart
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/mj6-postgres
+          git rev-parse HEAD > qualification/mj6-postgres/head.txt
+          go test -race -tags account420_integration -count=1 -timeout=50m -v ./services/bong-goggles-account-social -run '^TestMJ6(AuthenticatedMatrix|ColdRecovery|SettlementAndComputerRecovery|RestrictedGrants)$' | tee qualification/mj6-postgres/postgres.log
+          test "$(grep -c 'MJ6 MATRIX PASS' qualification/mj6-postgres/postgres.log)" = 4
+          for marker in 'MJ6 COLD RECOVERY PASS' 'MJ6 SETTLEMENT PASS' 'MJ6 GRANTS PASS'; do grep -F "$marker" qualification/mj6-postgres/postgres.log; done
+      - name: Seal evidence
+        if: always()
+        run: |
+          cd qualification/mj6-postgres
+          sha256sum head.txt postgres.log > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj6-postgres-evidence
+          path: qualification/mj6-postgres/
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mj6
+          POSTGRES_PASSWORD: mj6_ci
+          POSTGRES_DB: account420_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U mj6 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      ACCOUNT420_TEST_DSN: postgres://mj6:mj6_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare evidence directory
+        run: |
+          mkdir -p qualification/mj6
+          git rev-parse HEAD > qualification/mj6/head.txt
+      - name: Build browser and test affected Mahjong frontend
+        working-directory: bong-goggles/web
+        env:
+          BG_ACCOUNT_SOCIAL_ACTIVATION: 'true'
+          BG_CLASSIC_ROOMS_ACTIVATION: 'true'
+          BG_CLASSIC_COMMUNICATIONS_ACTIVATION: 'true'
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+          node --test test/mahjong-tabletop.test.js test/mahjong-local.test.js | tee ../../qualification/mj6/frontend.log
+          npm run build | tee ../../qualification/mj6/build.log
+          npx playwright install --with-deps chromium
+      - name: Authenticated Chromium recovery
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=10m -v ./services/bong-goggles-account-social -run '^TestMJ6AuthenticatedBrowser$' | tee qualification/mj6/browser.log
+          grep -F 'MJ6 BROWSER PASS' qualification/mj6/browser.log
+      - name: Seal evidence
+        if: always()
+        run: |
+          cd qualification/mj6
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj6-browser-evidence
+          path: qualification/mj6/
+          if-no-files-found: error

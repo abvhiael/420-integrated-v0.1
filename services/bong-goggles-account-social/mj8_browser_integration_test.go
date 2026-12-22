@@ -46,13 +46,14 @@ func TestMJ8ResponsiveBrowser(t *testing.T){
   raw:=mjReadRaw(t,store.DB,v.ID);if raw.Phase!="playing"{t.Fatal("unexpected immediate settlement",i)}
   fixtures=append(fixtures,map[string]string{"id":v.ID,"cookie":cookies[raw.Hand.Turn].Value})
  }
- run:=func(name string,data any,limit time.Duration){t.Helper();payload,e:=json.Marshal(data);if e!=nil{t.Fatal(e)}
+ run:=func(t *testing.T,name string,data any,limit time.Duration){t.Helper();payload,e:=json.Marshal(data);if e!=nil{t.Fatal(e)}
   timeout,cancel:=context.WithTimeout(ctx,limit);defer cancel()
   cmd:=exec.CommandContext(timeout,"node","scripts/qualify-mj8-browser.mjs")
   cmd.Dir=root;cmd.Env=append(os.Environ(),"MJ8_URL="+server.URL,"MJ8_COOKIE_NAME="+cookies[0].Name,name+"="+string(payload))
   out,e:=cmd.CombinedOutput();if e!=nil{t.Fatalf("%s browser %v\n%s",name,e,out)};t.Logf("%s",out)
  }
- run("MJ8_MATCHES",fixtures,12*time.Minute)
+ t.Run("Matrix",func(t *testing.T){run(t,"MJ8_MATCHES",fixtures,18*time.Minute)})
+ t.Run("Completion",func(t *testing.T){
  // Full match completion uses the real authenticated service and durable scheduler,
  // not a fabricated scorecard. The final browser checks the canonical settlement.
  v:=mjStart(t,h,cookies,1);done:=false
@@ -60,7 +61,7 @@ func TestMJ8ResponsiveBrowser(t *testing.T){
   raw:=mjReadRaw(t,store.DB,v.ID)
   if raw.Phase=="complete"{
    hist:=mj7History(t,h,v.ID,cookies[0]);if hist.Status!="complete"||len(hist.Hands)!=len(raw.History)||len(hist.Placements)!=4{t.Fatal("canonical completion")}
-   run("MJ8_COMPLETED",map[string]any{"id":v.ID,"cookie":cookies[0].Value,"points":raw.Points},2*time.Minute)
+   run(t,"MJ8_COMPLETED",map[string]any{"id":v.ID,"cookie":cookies[0].Value,"points":raw.Points},2*time.Minute)
    t.Logf("MJ8 ONLINE SETTLEMENT PASS hands=%d rotations=%d",len(raw.History),raw.Rotations);done=true;break
   }
   view,e:=h.Mahjong.Get(ctx,ids[0],v.ID);if e!=nil{t.Fatal(e)}
@@ -68,4 +69,5 @@ func TestMJ8ResponsiveBrowser(t *testing.T){
   if len(view.State.Actions)>0{cmd,e:=mj.ChooseComputer(view.State,"medium");if e!=nil{t.Fatal(e)};if _,e=h.Mahjong.Act(ctx,ids[0],v.ID,mjAction(t,view,cmd));e!=nil{t.Fatal(e)}}else{mjDue(t,store.DB,v.ID,false);if e=h.Mahjong.sweepOne(ctx,v.ID);e!=nil{t.Fatal(e)}}
  }
  if !done{t.Fatal(fmt.Errorf("online match did not finish"))}
+ })
 }

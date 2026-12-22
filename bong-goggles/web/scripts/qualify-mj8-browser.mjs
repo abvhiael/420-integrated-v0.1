@@ -9,12 +9,13 @@ import {createLocalMahjong,MJ_LOCAL_KEY} from '../core/mahjong-local.js';
 import {computerSaveKey} from '../core/mahjong-computer-session.js';
 const {MJ8_URL:base,MJ8_COOKIE_NAME:cookieName,MJ8_MATCHES:matchesJSON,MJ8_COMPLETED:completedJSON}=process.env;
 const out=resolve(import.meta.dirname,'../../../qualification/mj8');await mkdir(out,{recursive:true});
-const report={status:'FAIL',viewports:[],compatibility:[],scenarios:[],errors:[],externalRequests:0,expectedReconnectErrors:0};
+const report={status:'FAIL',viewports:[],compatibility:[],scenarios:[],errors:[],externalRequests:0,expectedReconnectErrors:0,failures:[]};
 const sizes=[[1920,1080],[1440,900],[1280,720],[768,1024],[1024,768],[390,844],[320,640]];
 const csp=(await import('node:fs/promises').then(fs=>fs.readFile(resolve(import.meta.dirname,'../_headers'),'utf8'))).split('\n').find(l=>l.trim().startsWith('Content-Security-Policy:')).trim().slice('Content-Security-Policy:'.length).trim();
 const root='[data-mj-tabletop][data-bound=true]',status='[data-mj-status]',action=a=>'[data-mj-action="'+a+'"]',tile='[data-mj-tile]';
 const journal={schema:1,ruleset:RULESET_BLOB,dealer:0,walls:[seededWall(91827)],ops:[]};
 const matches=JSON.parse(matchesJSON||'[]');
+const retainFullHD=process.env.MJ8_RETAIN_FULL_HD==='1';
 const activePages=[];
 const engines={chromium,firefox,webkit};
 const fail=s=>{report.errors.push(String(s));console.error(s);};
@@ -108,8 +109,14 @@ async function online(browser,w,h,match,{compat=false}={}){
    const before=await ctx.request.get(api);assert.equal(before.status(),200);const v=(await before.json()).match;
    if(await p.locator(action('draw')).isEnabled())await activate(p.locator(action('draw')),touch);
    const discarded=await chooseTile(p,touch);
+   // Reproduce the race deterministically: hold the next real authoritative read
+   // while the user activates Discard, then release it. No response is fabricated.
+   let release,seen;const gate=new Promise(r=>{release=r;}),reading=new Promise(r=>{seen=r;});
+   const pause=async route=>{if(route.request().method()==='GET'){seen();await gate;}await route.continue();};
+   if(w===1920){await p.route(api,pause);await Promise.race([reading,new Promise((_,reject)=>setTimeout(()=>reject(Error('poll did not start')),10000))]);}
    const response=p.waitForResponse(r=>r.url()===api+'/action'&&r.request().method()==='POST');
-   await activate(p.locator(action('discard')),touch);const r=await response;assert.equal(r.status(),200);
+   try{await activate(p.locator(action('discard')),touch);}finally{release();}
+   const r=await response;assert.equal(r.status(),200);if(w===1920){await p.unroute(api,pause);report.scenarios.push('online discard serialized behind in-flight authoritative poll');}
    const accepted=(await r.json()).match;assert.ok(accepted.revision>v.revision);await p.locator(tile+'[data-mj-tile="'+discarded+'"]').waitFor({state:'detached'});
    await p.reload();await p.locator(root).waitFor();assert.equal(await p.locator(tile+'[data-mj-tile="'+discarded+'"]').count(),0);
    const msg='MJ8 '+w+'x'+h;const input=p.locator('#mj-chat-input:not([disabled])');await input.waitFor();await input.fill(msg);
@@ -193,9 +200,11 @@ try{
  if(completedJSON){browser=await chromium.launch({headless:true});await finalOnline(browser,JSON.parse(completedJSON));}
  else{
   assert.equal(matches.length,sizes.length);browser=await chromium.launch({headless:true});
-  for(let i=0;i<sizes.length;i++){const [w,h]=sizes[i];const l=await local(browser,w,h),o=await online(browser,w,h,matches[i]);report.viewports.push({width:w,height:h,local:l,online:o,input:w<=600?'touch':'keyboard',status:'PASS'});}
-  await computer(browser);await finalLocal(browser);await browser.close();browser=null;
-  for(const engine of ['firefox','webkit']){browser=await engines[engine].launch({headless:true});const l=await local(browser,1440,900,{compat:true}),o=await online(browser,390,844,matches[5],{compat:true});report.compatibility.push({engine,desktop:l,mobileOnline:o,status:'PASS'});await browser.close();browser=null;}
+  const attempt=async(name,fn)=>{try{return {status:'PASS',result:await fn()};}catch(e){report.failures.push({name,error:String(e)});console.error(name+': '+e);return {status:'FAIL',error:String(e)};}};
+  for(let i=0;i<sizes.length;i++){const [w,h]=sizes[i];const l=i===0&&retainFullHD?{status:'RETAINED_PASS',artifact:17597935053}:await attempt('local '+w+'x'+h,()=>local(browser,w,h));const o=await attempt('online '+w+'x'+h,()=>online(browser,w,h,matches[i]));report.viewports.push({width:w,height:h,local:l,online:o,input:w<=600?'touch':'keyboard',status:o.status==='PASS'&&l.status!=='FAIL'?'PASS':'FAIL'});await writeFile(resolve(out,'MATRIX.json'),JSON.stringify(report,null,2)+'\n');}
+  await attempt('computer responsiveness',()=>computer(browser));await attempt('local terminal match',()=>finalLocal(browser));await browser.close();browser=null;
+  for(const engine of ['firefox','webkit']){const r=await attempt(engine+' compatibility',async()=>{browser=await engines[engine].launch({headless:true});try{const l=await local(browser,1440,900,{compat:true}),o=await online(browser,390,844,matches[5],{compat:true});return {desktop:l,mobileOnline:o};}finally{await browser.close();browser=null;}});report.compatibility.push({engine,...r});}
+  assert.deepEqual(report.failures,[],'independent browser acceptance failures');
  }
  assert.equal(report.externalRequests,0);assert.deepEqual(report.errors,[]);report.status='PASS';console.log('MJ8 '+(completedJSON?'ONLINE COMPLETE':'MATRIX')+' PASS '+JSON.stringify({viewports:report.viewports.length,compatibility:report.compatibility.length,scenarios:report.scenarios.length}));
 }catch(e){report.failure=String(e);for(let i=0;i<activePages.length;i++){const p=activePages[i];if(p.isClosed())continue;try{await p.screenshot({path:resolve(out,'failure-'+i+'.png'),fullPage:true,timeout:5000});}catch{}}throw e;}

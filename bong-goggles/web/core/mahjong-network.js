@@ -10,7 +10,7 @@ export function onlineMahjongView(m,social=null,chat=[],chatEnabled=false){
  return {online:true,local:false,preview:false,roomName:'Online Mahjong',roundWind:s.roundWind,roundNumber:s.rotations%4+1,dealer:wind(s.dealer),turn:wind(s.turn),localWind:wind(s.seat),players,hand:s.hand.map(id=>({id,face:id.split('#')[0]})),drawnId:s.drawnId,wall:Object.fromEntries(s.players.map(p=>[p.wind,s.wallCounts[p.seat]])),lastDiscard:last?{wind:wind(last.seat),index:players[last.seat].discards.length-1}:null,legalActions:social?.status==='abandoned'?[]:legalActions,history:social?historyText(social):s.history.map(x=>({text:'Hand '+x.handNumber+' · '+x.explanation.summary})),chat,chatEnabled,status:social?.status==='abandoned'?'Match abandoned by unanimous consent.':status,phase:social?.status==='abandoned'?'abandoned':s.phase,handNumber:s.handNumber,seatName:'You · '+wind(s.seat),notice:social?.status==='abandoned'?'No winner assigned.':m.claimDeadline?'Claim responses close at '+new Date(m.claimDeadline).toLocaleTimeString(): '',result:r?{winner:r.winner===null?'Draw':names[r.winner],winningTiles:[],melds:[],bonuses:[],explanation:r.explanation,balances:r.points.map((points,i)=>({name:names[i],points,delta:r.explanation.deltas[i]})),placements:s.placements.map(p=>({name:names[p.seat],place:p.place,points:p.points}))}:null};
 }
 export function mountMahjongOnline(root,w,params){
- let alive=true,busy=false,timer=null,current=null,binding=null,pending=null,controller=null;
+ let alive=true,mutating=false,pollWork=null,timer=null,current=null,binding=null,pending=null,controller=null;
  const id=params.get('match');let lobbyDispose=null,social=null,chat=[],chatEnabled=false,chatAfter=0,chatRequest=null,socialAt=0,socialBusy=false,socialKey='';
  const route='/games/mahjong/play?mode=online';
  const main=()=>root.querySelector('[data-mj-local-route]');
@@ -26,15 +26,19 @@ export function mountMahjongOnline(root,w,params){
  function accept(m){if(!alive||!main())return;if(m.id!==id||current&&m.revision<current.revision)return;const actorChanged=current&&current.state.seat!==m.state.seat;if(actorChanged){social=null;chat=[];chatAfter=0;chatEnabled=false;chatRequest=null;socialAt=0;socialKey='';main()?.querySelector('[data-mj-social-panel]')?.remove();}const changed=!current||actorChanged||current.revision!==m.revision;current=m;const v=decorated();
   if(!binding){main().innerHTML=renderMahjongTabletop();binding=bindMahjongTabletop(root,{initialView:v,onAction:choice=>mutate(choice),onChat:sendChat,onAvatar:async avatar=>{await mjRequest(w,'/v1/mahjong-matches/rooms/'+current.roomId+'/people',{avatar});socialAt=0;await syncSocial();},onNext:n=>mutate({number:n,expectedRevision:current.revision,next:true}),onLeave:()=>{dispose();w.location.assign('/games/mahjong/play?mode=online');}});}else if(changed)binding.update(v);else message(v.status);
  }
- async function mutate(choice){if(busy||pending||!current)throw Error('Please wait for synchronization.');busy=true;try{
+ async function mutate(choice){if(mutating||pending||!current||!alive)throw Error('Please wait for synchronization.');mutating=true;try{
+  // Reserve the user action before awaiting an already-running read. Polling cannot
+  // discard a valid click or start a competing action; the server checks its revision.
+  if(pollWork)await pollWork;
+  if(!alive||!current)throw Error('Match unavailable.');
   const c=choice.action==='discard'?choice.commands.find(x=>x.id===choice.tileId):choice.command;if(!choice.next&&!c)throw Error('Invalid command.');
   const a={requestId:w.crypto.randomUUID(),expectedRevision:choice.expectedRevision,handNumber:choice.number,action:choice.next?'next':'move',...(c?{command:c}:{})};pending=a;
-  const m=(await api('/'+id+'/action',a)).match;pending=null;accept(m);return decorated();
- }catch(e){if(e.status){pending=null;lose(e);}throw e;}finally{busy=false;}}
- async function poll(){if(!alive||!main())return;if(!busy){busy=true;try{
+  const m=(await api('/'+id+'/action',a)).match;pending=null;accept(m);if(!alive||!current)throw Error('Match unavailable.');return decorated();
+ }catch(e){if(e.status){pending=null;lose(e);}throw e;}finally{mutating=false;}}
+ async function poll(){if(!alive||!main())return;if(!mutating&&!pollWork){pollWork=(async()=>{try{
   if(pending){try{accept((await api('/'+id+'/action',pending)).match);pending=null;}catch(e){if(!e.status)throw e;pending=null;if(e.status!==409)throw e;}}
   accept((await api('/'+id)).match);await syncSocial();
- }catch(e){lose(e);}finally{busy=false;}}if(alive)timer=w.setTimeout(poll,1000);}
+ }catch(e){lose(e);}})();try{await pollWork;}finally{pollWork=null;}}if(alive)timer=w.setTimeout(poll,1000);}
  function socialPanel(){
   if(!current||!social||!main())return;let panel=main().querySelector('[data-mj-social-panel]');const doc=root.ownerDocument;
   if(!panel){panel=doc.createElement('section');panel.dataset.mjSocialPanel='';panel.className='mj-panel';const table=main().querySelector('[data-mj-tabletop]');(table||main()).append(panel);}

@@ -91,8 +91,12 @@ func replayImmutableRuntime(chain evidence.DeploymentEvidence, b compiler.BuildE
 		}
 	}
 	got, ok, reason := pureCreationDiagnostic(raw, (len(creation)-2)/2)
-	if !ok { return false, reason }
-	if !bytes.Equal(got, expected) { return false, "replayed runtime differs" }
+	if !ok {
+		return false, reason
+	}
+	if !bytes.Equal(got, expected) {
+		return false, "replayed runtime differs"
+	}
 	return true, ""
 }
 func pureCreation(code []byte, programLen int) ([]byte, bool) {
@@ -343,9 +347,15 @@ func pureCreationDiagnostic(code []byte, programLen int) ([]byte, bool, string) 
 				// EVM signed comparison uses two's-complement 256-bit operands.
 				cmp := a.Cmp(b)
 				if a.Bit(255) != b.Bit(255) {
-					if a.Bit(255) == 1 { cmp = -1 } else { cmp = 1 }
+					if a.Bit(255) == 1 {
+						cmp = -1
+					} else {
+						cmp = 1
+					}
 				}
-				if (op == 0x12 && cmp < 0) || (op == 0x13 && cmp > 0) { v.SetInt64(1) }
+				if (op == 0x12 && cmp < 0) || (op == 0x13 && cmp > 0) {
+					v.SetInt64(1)
+				}
 			case 0x14:
 				if a.Cmp(b) == 0 {
 					v.SetInt64(1)

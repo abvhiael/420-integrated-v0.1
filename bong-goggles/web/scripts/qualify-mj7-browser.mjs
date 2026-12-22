@@ -16,7 +16,7 @@ try{
  await a.reload();await a.getByRole('button',{name:'Set computer'}).first().click();await a.getByRole('button',{name:'Clear computer'}).first().waitFor();
  await a.getByRole('button',{name:'Set computer'}).last().click();await a.getByRole('button',{name:'Start Mahjong',exact:true}).waitFor();
  report.scenarios.push('public discovery, admission, computer seats and readiness');
- await p.getByRole('button',{name:'Save avatar'}).waitFor();await p.locator('select').filter({has:p.locator('option', {hasText:'Avatar 12'})}).selectOption('12');await p.getByRole('button',{name:'Save avatar'}).click();await p.getByText('Avatar 12',{exact:false}).first().waitFor();
+ await p.getByRole('button',{name:'Save avatar'}).waitFor();await p.locator('select').filter({has:p.locator('option', {hasText:'Avatar 12'})}).selectOption('12');await p.getByRole('button',{name:'Save avatar'}).click();await p.getByRole('img',{name:'Avatar 12',exact:true}).waitFor({state:'visible'});await p.reload();await p.getByRole('img',{name:'Avatar 12',exact:true}).waitFor({state:'visible'});await a.getByRole('img',{name:'Avatar 12',exact:true}).waitFor({state:'visible'});
  await p.getByRole('textbox',{name:'Room message'}).fill('MJ7 browser room message');await p.getByRole('button',{name:'Send',exact:true}).click();
  await a.getByText('MJ7 browser room message',{exact:false}).waitFor();await a.reload();await a.getByText('MJ7 browser room message',{exact:false}).waitFor();
  report.scenarios.push('avatar selection and persistent room chat');

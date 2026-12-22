@@ -96,10 +96,11 @@ class Unified(rm06.RM06,rm09.Database):
         self.assertEqual(self.state(delivered),("CLOSED",11))
         # Distinct failed handoff and safety recovery path. No resumed sale.
         returned=self.transit()
+        deadline=rm05.now()+timedelta(hours=1)
         def ret(action,role,rev):
             return transition_return(**self.common(returned,role),command_id=rm05.uid(),event_id=rm05.uid(),
                 action=action,expected_revision=rev,reason="NO_SHOW",policy_ref="synthetic",
-                deadline_at=rm05.now()+timedelta(hours=1),proof_ref="synthetic",authority=self.good,encrypt=rm05.encrypt)
+                deadline_at=deadline,proof_ref="synthetic",authority=self.good,encrypt=rm05.encrypt)
         control.write_text("outage")
         with self.assertRaises(Denied):ret("FAIL_DELIVERY","COURIER",9)
         self.assertEqual(self.state(returned),("HANDOFF_PENDING",9))

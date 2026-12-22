@@ -37,7 +37,9 @@ func(h *Handler) serveNotificationSource(w http.ResponseWriter,r *http.Request){
  cfg:=h.noticeDelivery
  if cfg==nil||r.Method!="POST"||r.URL.RawQuery!=""||r.Header.Get("Origin")!=""||r.Header.Get("Cookie")!=""||len(r.Header.Values("Authorization"))!=1||subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")),[]byte("Bearer "+cfg.SourceCredential))!=1{deny(w,403);return}
  var q notify.SmokeNoticeRequest;if !strict(r,&q)||!q.Valid(){deny(w,400);return}
- a,e:=noticeApproval(r.Context(),h.db,q);if e!=nil{deny(w,503);return};reply(w,200,a)
+ a,e:=noticeApproval(r.Context(),h.db,q);if e!=nil{deny(w,503);return}
+ if !a.Approved&&h.rewards!=nil{a,e=h.rewardNoticeApproval(r.Context(),q);if e!=nil{deny(w,503);return}}
+ reply(w,200,a)
 }
 // One bounded claim per tick. Row lock excludes concurrent dispatch across
 // processes; provider's deterministic idempotency key survives lost receipts.

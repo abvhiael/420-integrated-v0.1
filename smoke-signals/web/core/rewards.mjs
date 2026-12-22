@@ -56,6 +56,8 @@ export function mountRewards(root){
   for(const enabled of [true,false])content.append(button(doc,enabled?"Opt in using 420Wallet":"Revoke on-chain consent",async()=>{if(!enabled)await api("/consent","PUT",{enabled:false});const w=await walletFor(data);await confirmTx(data,w,planConsent(data,enabled));},err));
   const id=input(doc,content,"Original publication UUID");id.maxLength=36;
   content.append(button(doc,"Request independent creator review",async()=>{const v=await api("/request","POST",{publication:id.value.trim()});status.textContent="Review requested ("+v.kind+"). No reward has accrued.";},err));
+  content.append(el(doc,"h2","","Reward notification preferences"));
+  for(const channel of ["email","push"]){const enabled=data.noticePreferences?.[channel]===true;content.append(button(doc,(enabled?"Disable ":"Enable ")+channel+" reward notices",async()=>{await api("/notice-preferences","PUT",{channel,enabled:!enabled});await load();},err));}
   content.append(el(doc,"h2","","Finalized rewards"));
   for(const v of data.history||[]){const item=el(doc,"article","post-card");item.append(el(doc,"p","",show420(v.amountKief)+" · "+v.state),txLink(doc,data,v.accrualTx,"Accrual transaction"));if(v.paymentTx)item.append(txLink(doc,data,v.paymentTx,"Paid transaction"));
    if(v.state==="reserved")item.append(button(doc,"Claim using 420Wallet",async()=>{const fresh=await api("");const reward=fresh.history.find(x=>x.rewardId===v.rewardId);need(reward);const w=await walletFor(fresh);await confirmTx(fresh,w,planClaim(fresh,reward,w.account));},err));content.append(item);

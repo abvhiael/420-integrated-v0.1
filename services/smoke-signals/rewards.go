@@ -18,13 +18,13 @@ import(
 //go:embed rewards.sql
 var rewardSchema string
 func RewardsReady(ctx context.Context,db *sql.DB)error{
- for _,table:=range []string{"reward_consent","reward_requests","reward_notice_reads"}{
+ for _,table:=range []string{"reward_consent","reward_requests","reward_notice_reads","reward_notice_preferences","reward_notice_events","reward_notice_delivery","reward_notice_scan"}{
   var read,ins,del,trunc bool
   e:=db.QueryRowContext(ctx,"SELECT has_table_privilege(current_user,$1,'SELECT'),has_table_privilege(current_user,$1,'INSERT'),has_table_privilege(current_user,$1,'DELETE'),has_table_privilege(current_user,$1,'TRUNCATE')","smoke_signals."+table).Scan(&read,&ins,&del,&trunc)
-  if e!=nil{return e};if !read||!ins||del||trunc{return ErrSignalForbidden}
+  if e!=nil{return e};if !read||!ins||del!=(table=="reward_notice_preferences")||trunc{return ErrSignalForbidden}
  }
- for table,cols:=range map[string][]string{"reward_consent":{"subject","enabled","revision","changed_at"},"reward_requests":{"publication_id","subject","source_key","requested_at"},"reward_notice_reads":{"subject","reward_id","state"}}{
-  for _,col:=range cols{var ok bool;e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,$2,'UPDATE')","smoke_signals."+table,col).Scan(&ok);if e!=nil{return e};if ok!=(col=="enabled"||col=="revision"||col=="changed_at"||col=="requested_at"){return ErrSignalForbidden}}
+ for table,cols:=range map[string][]string{"reward_consent":{"subject","enabled","revision","changed_at"},"reward_requests":{"publication_id","subject","source_key","requested_at"},"reward_notice_reads":{"subject","reward_id","state"},"reward_notice_preferences":{"subject","channel"},"reward_notice_events":{"id","subject","reward_id","state","tx_hash","created_at"},"reward_notice_delivery":{"event_id","channel","status","attempts","next_attempt"},"reward_notice_scan":{"subject","last_checked"}}{
+  for _,col:=range cols{var ok bool;e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,$2,'UPDATE')","smoke_signals."+table,col).Scan(&ok);if e!=nil{return e};if ok!=(col=="enabled"||col=="revision"||col=="changed_at"||col=="requested_at"||col=="status"||col=="attempts"||col=="next_attempt"||col=="last_checked"){return ErrSignalForbidden}}
  };return nil
 }
 type RewardSource struct{
@@ -92,7 +92,9 @@ func(h *Handler) serveRewards(w http.ResponseWriter,r *http.Request,path string)
   if e!=nil&&!errors.Is(e,sql.ErrNoRows){deny(w,503);return}
   cfg:=h.rewards;if cfg==nil{reply(w,200,map[string]any{"available":false,"consent":enabled});return}
   snapshot,e:=h.rewardHistory(ctx,subject);if e!=nil{deny(w,503);return}
-  reply(w,200,map[string]any{"available":true,"consent":enabled,"chainId":cfg.ChainID,"admission":cfg.Admission,"distributor":cfg.Distributor,"campaignRegistry":cfg.Campaigns,"pool":cfg.Pool,"explorer":cfg.Explorer,"history":snapshot});return
+  prefs,e:=rewardNoticePreferences(ctx,h.db,subject);if e!=nil{deny(w,503);return}
+  if e=h.captureRewardNotices(ctx,subject,snapshot);e!=nil{deny(w,503);return}
+  reply(w,200,map[string]any{"available":true,"consent":enabled,"noticePreferences":prefs,"chainId":cfg.ChainID,"admission":cfg.Admission,"distributor":cfg.Distributor,"campaignRegistry":cfg.Campaigns,"pool":cfg.Pool,"explorer":cfg.Explorer,"history":snapshot});return
  case path=="rewards/consent"&&r.Method=="PUT":
   var in struct{Enabled *bool};if !strict(r,&in)||in.Enabled==nil{deny(w,400);return}
   if *in.Enabled&&h.rewards==nil{deny(w,503);return}
@@ -101,6 +103,10 @@ func(h *Handler) serveRewards(w http.ResponseWriter,r *http.Request,path string)
   if h.rewards==nil{deny(w,503);return};var in struct{Publication string};if !strict(r,&in){deny(w,400);return}
   v,e:=prepareReward(ctx,h.db,subject,in.Publication,h.rewards.EvidenceKey);if e!=nil{deny(w,403);return}
   reply(w,200,map[string]any{"source":v.Source,"kind":v.Kind,"status":"review-required"});return
+ case path=="rewards/notice-preferences"&&r.Method=="PUT":
+  var in struct{Channel string;Enabled *bool};if !strict(r,&in)||in.Enabled==nil||(in.Channel!="email"&&in.Channel!="push"){deny(w,400);return}
+  if h.rewards==nil||h.noticeDelivery==nil{deny(w,503);return}
+  if e=setRewardNoticePreference(ctx,h.db,subject,in.Channel,*in.Enabled);e!=nil{deny(w,503);return};reply(w,200,map[string]bool{"updated":true});return
  case path=="rewards/notice-read"&&r.Method=="POST":
   if h.rewards==nil{deny(w,503);return};var in struct{RewardID,State string};if !strict(r,&in)||!rewardHash.MatchString(in.RewardID)||(in.State!="reserved"&&in.State!="paid"){deny(w,400);return}
   history,e:=h.rewardHistory(ctx,subject);if e!=nil{deny(w,503);return};allowed:=false

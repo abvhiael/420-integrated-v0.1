@@ -47,7 +47,7 @@ func main(){
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe notification config")}
   raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("notification config unavailable")};var cfg ss.NoticeDeliveryConfig
   if json.Unmarshal(raw,&cfg)!=nil||h.ConfigureNoticeDelivery(cfg)!=nil{log.Fatal("notification configuration rejected")}
-  go func(){for range time.NewTicker(10*time.Second).C{c,done:=context.WithTimeout(context.Background(),20*time.Second);if err:=h.RunNoticeDelivery(c);err!=nil{log.Print("notification delivery unavailable")};done()}}()
+  go func(){for range time.NewTicker(10*time.Second).C{c,done:=context.WithTimeout(context.Background(),20*time.Second);if err:=h.RunNoticeDelivery(c);err!=nil{log.Print("notification delivery unavailable")};done();c,done=context.WithTimeout(context.Background(),50*time.Second);if err:=h.RunRewardNoticeDelivery(c);err!=nil{log.Print("reward notification delivery unavailable")};done()}}()
  }
  dist:=require("SS_DIST");for _,name:=range []string{"account.html","signals.html","social.html"}{if f,e:=os.Stat(filepath.Join(dist,name));e!=nil||!f.Mode().IsRegular(){log.Fatal("qualified publication missing")}}
  fs:=http.FileServer(http.Dir(dist))

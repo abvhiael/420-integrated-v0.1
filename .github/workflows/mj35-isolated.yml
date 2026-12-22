@@ -1,5 +1,10 @@
 name: MJ-3.5 isolated special-hand catalogue qualification
 on:
+  push:
+    branches:
+      - 'qualification/mj35-isolated-20261222'
+    paths:
+      - '.github/workflows/mj35-isolated.yml'
   workflow_dispatch:
 permissions:
   contents: read

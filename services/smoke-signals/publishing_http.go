@@ -22,7 +22,8 @@ func signalError(w http.ResponseWriter,e error){
  default:dbError(w,e)
  }
 }
-func strictSignal(r *http.Request,out *SignalCommand)bool{
+func strictSignal(r *http.Request,out *SignalCommand)bool{return strictRich(r,out)}
+func strictRich(r *http.Request,out any)bool{
  if r.Header.Get("Content-Type")!="application/json"||r.Header.Get("Content-Encoding")!=""{return false}
  const max=320*1024
  b,e:=io.ReadAll(io.LimitReader(r.Body,max+1));if e!=nil||len(b)>max||!utf8.Valid(b){return false}

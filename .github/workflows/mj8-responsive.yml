@@ -1,0 +1,78 @@
+name: MJ-8 Mahjong responsive browser qualification
+on:
+  push:
+    branches: [feat/mahjong-mj8-responsive]
+    paths: ['.github/workflows/mj8-responsive.yml']
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mj8
+          POSTGRES_PASSWORD: mj8_ci
+          POSTGRES_DB: account420_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U mj8 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      ACCOUNT420_TEST_DSN: postgres://mj8:mj8_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare evidence and preflight only affected source
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/mj8
+          git rev-parse HEAD > qualification/mj8/head.txt
+          node --check bong-goggles/web/core/mahjong-tabletop.js
+          node --check bong-goggles/web/core/mahjong-network.js
+          node --check bong-goggles/web/scripts/qualify-mj8-browser.mjs
+          go test -race -tags account420_integration -c -o "$RUNNER_TEMP/mj8.test" ./services/bong-goggles-account-social 2>&1 | tee qualification/mj8/compile.log
+          echo 'MJ8 COMPILE PASS' | tee -a qualification/mj8/compile.log
+      - name: Affected tabletop regression and existing module budgets
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          node --test test/mahjong-tabletop.test.js | tee ../../qualification/mj8/tabletop.log
+          node --input-type=module -e 'import {statSync} from "node:fs";for(const [f,n] of Object.entries({"core/mahjong.css":18*1024,"core/mahjong-tabletop.js":24*1024,"core/mahjong-network.js":12*1024})){const s=statSync(f).size;if(s>n)throw Error(f+" "+s+" > "+n);console.log(f,s,n)}' | tee ../../qualification/mj8/budgets.log
+      - name: Package actual browser application
+        working-directory: bong-goggles/web
+        env:
+          BG_ACCOUNT_SOCIAL_ACTIVATION: 'true'
+          BG_CLASSIC_ROOMS_ACTIVATION: 'true'
+          BG_CLASSIC_COMMUNICATIONS_ACTIVATION: 'true'
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
+          npm run build | tee ../../qualification/mj8/build.log
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Execute only MJ-8 responsive browser acceptance
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=35m -v ./services/bong-goggles-account-social -run '^TestMJ8ResponsiveBrowser$' | tee qualification/mj8/browser.log
+          grep -F 'MJ8 MATRIX PASS' qualification/mj8/browser.log
+          grep -F 'MJ8 ONLINE COMPLETE PASS' qualification/mj8/browser.log
+          grep -F 'MJ8 ONLINE SETTLEMENT PASS' qualification/mj8/browser.log
+          python3 -c 'import json; m=json.load(open("qualification/mj8/MATRIX.json")); o=json.load(open("qualification/mj8/ONLINE-COMPLETE.json")); assert m["status"]==o["status"]=="PASS" and len(m["viewports"])==7 and len(m["compatibility"])==2 and not m["errors"] and not o["errors"] and m["externalRequests"]==o["externalRequests"]==0'
+      - name: Seal evidence
+        if: always()
+        run: |
+          cd qualification/mj8
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj8-responsive-evidence
+          path: qualification/mj8/

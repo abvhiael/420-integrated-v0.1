@@ -1,6 +1,6 @@
 {
   "schema": "doobr-rm14-qualification/v1",
-  "status": "ALL_QUALIFICATIONS_PASS_BINARY_ARCHIVAL_PENDING",
+  "status": "REPOSITORY_QUALIFIED_SYNTHETIC_PENDING_MERGE",
   "baseline": "dbdd3d8b1072870b5aaa04b28cdb14dc50140e9b",
   "security_candidate": "f7cc286815993d27bfc0148f1dc2a21813be21b1",
   "mobile_audit_candidate": "dbaeb74ac47b2ad3816455d017e1a9f9dca40453",
@@ -975,7 +975,81 @@
     "critical": 2,
     "distinct_advisories": 30,
     "disposition": "Rejected; no fixed versions in reported Debian 12 packages",
-    "preservation": "Original ZIP independently downloaded; preserve audit and evidence files excluding rejected runtime image binary, whose SHA-256 remains in original checksum manifest."
+    "preservation": "Original ZIP independently downloaded; preserve audit and evidence files excluding rejected runtime image binary, whose SHA-256 remains in original checksum manifest.",
+    "archived_files": [
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/SHA256SUMS",
+        "sha256": "ed2ad3f09d40a180d934936a1e01210e6216a0f4396b5d1666224fbab6d45e79",
+        "blob": "2bb18aa63a630d81fcdc1e8c4c5a850ccdd74b87"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/base-image.txt",
+        "sha256": "cbfbbe2c974d5d70ff47f9208b0d4afad1b48d26ae9e084bb2305ab7b6203d13",
+        "blob": "8145a186afa276b8bf266c4ba049b6ac2892a47c"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/commit.txt",
+        "sha256": "e124a014d91dee8601ba6ce3e7e546efad13be06c39fe6760b939a4035828704",
+        "blob": "340beb302659833060f721c3a1a86149ef70e916"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/container-os-audit.json",
+        "sha256": "8ec2a952b18c945e5df8c96e9f9fc3456e3fcff92e0a3981ef8fa85abc640755",
+        "blob": "67963f85eadc77aba5d21203d019b4c5bdc45669"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/fail-closed.log",
+        "sha256": "1f90ef6533baa3b68e41ab1ff91d7927a838abb20b259ba3a30113dcb6775f3e",
+        "blob": "4c3f67d73fdd37e58eacbe3f66bca5095748fce5"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/image-1.txt",
+        "sha256": "aa69982190eafb22ee88bc0df52a6f4fb03fb8e636a04772d8b51d80116ed1f5",
+        "blob": "65e5daabb20960908fe7121178afb9b5d2b65922"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/image-2.txt",
+        "sha256": "124b74b02e0a84250a70de25566339572a76ae465fc6e70c342cc033df0e0e4c",
+        "blob": "1f12a226bc92f5bf81240daab08f4f7989a255a5"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/live.json",
+        "sha256": "63678ba60ab2fdc5438f36175f97a28d47cd64da3b2f88b144b792662b8e577d",
+        "blob": "1aa3d5a5c83bc6246e9d6dace3fa004f60c2c9b8"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/metrics.txt",
+        "sha256": "4bc90dd3a2c6a1805b9ff8b0c7abe817e8f40b4d8e4cd22e81db688bc2f6aa2b",
+        "blob": "3d49ef0941967e79aacc4cf5e2e78d915921eb86"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/payload-1.json",
+        "sha256": "9514759222914f2953fa7a24f9937a8788daa98fa591007c080489f9aa5c05e2",
+        "blob": "7d26995c1abfda71b9370870d50143968dee73bf"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/payload-2.json",
+        "sha256": "9514759222914f2953fa7a24f9937a8788daa98fa591007c080489f9aa5c05e2",
+        "blob": "7d26995c1abfda71b9370870d50143968dee73bf"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/ready.json",
+        "sha256": "f480a69813a518ba338c225bdaf004acbed40361c6d2a6dcb4a070e17627edd1",
+        "blob": "ead8a75a87f472ee26a719415018827aa3b16be8"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/redacted.log",
+        "sha256": "e5ff6e4941b8ce0ce19a31701ccf755065aba82b07b3cd60ada54114a439cf71",
+        "blob": "a5b72975e3012d97ee7ad97a633cfba9257a06dc"
+      },
+      {
+        "path": "docs/audit/doobr-rm14-evidence/rejected-debian12-evidence/wheel-SHA256SUMS",
+        "sha256": "5fc2099296d23c5e3ec51c722d775b3dc016b513e98e0b78723a0de7bee90097",
+        "blob": "8406c8312869e3df5675d6d3f84d50b55059c89f"
+      }
+    ],
+    "original_archive_verified": true,
+    "omitted_binary": "doobr-runtime-image.tar.gz (rejected, not deployment candidate)"
   },
   "rejected_base_screening": {
     "run": 50983271852,
@@ -1014,7 +1088,7 @@
     ],
     "reproducibility": "Identical OS package inventories and application/dependency payload; full image IDs differ; deploy exact archived first image only."
   },
-  "pending_archives": [
+  "artifacts": [
     {
       "id": 17516730504,
       "name": "qualified-deployment",
@@ -1065,5 +1139,14 @@
       "checks": 3,
       "path": "docs/audit/doobr-rm14-evidence/unavailable-historical-revision-17514794712.zip"
     }
-  ]
+  ],
+  "archive_verification": {
+    "original_archives": 5,
+    "internal_checksums": 32,
+    "rejected_debian_internal_checksums": 14,
+    "image_layers": 13,
+    "source_pins": 197,
+    "logs": 8,
+    "qualification_reruns": 0
+  }
 }

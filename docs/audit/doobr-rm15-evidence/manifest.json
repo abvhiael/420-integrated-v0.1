@@ -1,0 +1,72 @@
+{
+  "milestone": "DOOBR-RM15",
+  "status": "PARTIAL_LOCAL_QUALIFICATION_CHAIN_RETRY_PENDING",
+  "baseline": "7088a3fb2a7272916e9de1f5db0c1ef54373e8e6",
+  "candidate": "266f7d535f71fbc9775b348a56e3138431b0ed51",
+  "initial": "a375239054830f6683c6f4ae82f712d033946d0a",
+  "account": "0240ba0d945fb0faee31c6a2b8d77da5b202c158",
+  "journeys": "695591cb49196047f62defcf2e58b3ff0c21fbab",
+  "records": [
+    {
+      "job": 157426254786,
+      "path": "docs/audit/doobr-rm15-evidence/job-157426254786.txt",
+      "lines": [
+        545,
+        576
+      ],
+      "status": "PASS"
+    },
+    {
+      "job": 157426255235,
+      "path": "docs/audit/doobr-rm15-evidence/job-157426255235.txt",
+      "lines": [
+        292,
+        316
+      ],
+      "status": "PASS"
+    },
+    {
+      "job": 157427938077,
+      "path": "docs/audit/doobr-rm15-evidence/job-157427938077.txt",
+      "lines": [
+        547,
+        555
+      ],
+      "status": "PASS"
+    },
+    {
+      "job": 157430487778,
+      "path": "docs/audit/doobr-rm15-evidence/job-157430487778.txt",
+      "lines": [
+        548,
+        563
+      ],
+      "status": "PASS"
+    },
+    {
+      "job": 157431949032,
+      "path": "docs/audit/doobr-rm15-evidence/job-157431949032.txt",
+      "lines": [
+        1254,
+        1290
+      ],
+      "status": "FAIL_REMEDIATED_RECEIPT_POLL_PENDING"
+    }
+  ],
+  "interfaceArtifact": {
+    "id": 17519182401,
+    "sha256": "bc6f1a7ea9c294e04e034a2dab24e81266af2e7fee2d764318d9950fa889337f",
+    "independentlyDownloaded": true,
+    "permanentZipArchived": false
+  },
+  "historicalUnavailableRuns": [
+    38349910984,
+    38349768536,
+    38349628761,
+    38348284748,
+    38348251961,
+    38348252647
+  ],
+  "freeze": "PENDING_CHAIN_AND_ARCHIVE",
+  "liveDeployment": false
+}

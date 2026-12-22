@@ -1,0 +1,37 @@
+2026-12-22T06:52:41.7861873Z test_arbitration_observation (doobr.storage.tests.test_rm15_chain.ActualContracts.test_arbitration_observation) ... ERROR
+2026-12-22T06:52:41.7888214Z test_pay_registry_vault_observation (doobr.storage.tests.test_rm15_chain.ActualContracts.test_pay_registry_vault_observation) ... ERROR
+2026-12-22T06:52:41.7888952Z 
+2026-12-22T06:52:41.7889134Z ======================================================================
+2026-12-22T06:52:41.7889752Z ERROR: test_arbitration_observation (doobr.storage.tests.test_rm15_chain.ActualContracts.test_arbitration_observation)
+2026-12-22T06:52:41.7890261Z ----------------------------------------------------------------------
+2026-12-22T06:52:41.7890627Z Traceback (most recent call last):
+2026-12-22T06:52:41.7896157Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm15_chain.py", line 99, in test_arbitration_observation
+2026-12-22T06:52:41.7896834Z     policies=c.deploy("ArbitrationPolicyRegistry420",gov)
+2026-12-22T06:52:41.7897361Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-22T06:52:41.7897887Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm15_chain.py", line 36, in deploy
+2026-12-22T06:52:41.7898468Z     return self.send(self.gov,None,code+"".join(w(a).hex() for a in args))["contractAddress"]
+2026-12-22T06:52:41.7898866Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-22T06:52:41.7899403Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm15_chain.py", line 30, in send
+2026-12-22T06:52:41.7899869Z     assert int(receipt["status"],16)==int(ok),receipt
+2026-12-22T06:52:41.7900172Z                ~~~~~~~^^^^^^^^^^
+2026-12-22T06:52:41.7900443Z TypeError: 'NoneType' object is not subscriptable
+2026-12-22T06:52:41.7900752Z 
+2026-12-22T06:52:41.7900850Z ======================================================================
+2026-12-22T06:52:41.7901372Z ERROR: test_pay_registry_vault_observation (doobr.storage.tests.test_rm15_chain.ActualContracts.test_pay_registry_vault_observation)
+2026-12-22T06:52:41.7901912Z ----------------------------------------------------------------------
+2026-12-22T06:52:41.7902495Z Traceback (most recent call last):
+2026-12-22T06:52:41.7903054Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm15_chain.py", line 59, in test_pay_registry_vault_observation
+2026-12-22T06:52:41.7903649Z     env=c.deploy("GenesisMockEnvironment420")
+2026-12-22T06:52:41.7903951Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-22T06:52:41.7904429Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm15_chain.py", line 36, in deploy
+2026-12-22T06:52:41.7905014Z     return self.send(self.gov,None,code+"".join(w(a).hex() for a in args))["contractAddress"]
+2026-12-22T06:52:41.7905426Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-22T06:52:41.7905914Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm15_chain.py", line 30, in send
+2026-12-22T06:52:41.7906405Z     assert int(receipt["status"],16)==int(ok),receipt
+2026-12-22T06:52:41.7906680Z                ~~~~~~~^^^^^^^^^^
+2026-12-22T06:52:41.7907152Z TypeError: 'NoneType' object is not subscriptable
+2026-12-22T06:52:41.7907336Z 
+2026-12-22T06:52:41.7907497Z ----------------------------------------------------------------------
+2026-12-22T06:52:41.7907788Z Ran 2 tests in 0.021s
+2026-12-22T06:52:41.7907923Z 
+2026-12-22T06:52:41.7908043Z FAILED (errors=2)

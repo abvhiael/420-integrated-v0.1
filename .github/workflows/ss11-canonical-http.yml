@@ -64,7 +64,7 @@ jobs:
           metadata=$(POLICY="$policy" python3 -c 'import hashlib,json,os;print("0x"+hashlib.sha256(json.dumps(["420/SMOKE_SIGNALS/SPONSORED/V1","Sponsored","Approved fixture creative","Static reviewed text only","Local sponsor",os.environ["POLICY"]],separators=(",",":")).encode()).hexdigest())')
           forge create --root "$SS11_ROOT" --rpc-url "$SS11_ANVIL_RPC" --unlocked --from "$operator" --broadcast --json --value 0.1ether smoke-signals/integrations/economics/SS11ProjectionFixture.sol:SS11ProjectionFixture --constructor-args "$metadata" "$policy" "$operator" > "$d/deployment.json"
           export SS11_FIXTURE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"].lower())' "$d/deployment.json")
-          cast rpc --rpc-url "$SS11_ANVIL_RPC" anvil_mine 0x45
+          cast rpc --rpc-url "$SS11_ANVIL_RPC" anvil_mine 0x45 0x0
           # Qualify actual elapsed observation and synchronized local block time.
           go test -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSS11ActualSponsoredHTTPAndSettlement$' | tee "$d/http.txt"
           test "$(grep -c -- '--- PASS: TestSS11ActualSponsoredHTTPAndSettlement' "$d/http.txt")" -eq 1

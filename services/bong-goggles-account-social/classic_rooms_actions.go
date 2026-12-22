@@ -152,6 +152,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
   if e!=nil{return empty,e}
  default:return empty,ErrInvalid
  }
+ if mjRematch&&x.Action=="decline"{if _,e=tx.ExecContext(ctx,"UPDATE bg_account_social.classic_room_invites SET status='cancelled',updated_at=clock_timestamp() WHERE room_id=$1 AND status='pending'",id);e!=nil{return empty,e}}
  status:="open"
  if x.Action=="cancel-room"||(goRematch||mjRematch)&&x.Action=="decline"{status="cancelled"}else{
   var ready int

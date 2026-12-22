@@ -25,3 +25,5 @@ Do not start an operational service before independent approval. On approved Lin
 ## Qualification
 
 Focused real TLS PostgreSQL 15/PostGIS concurrency, signed identity/native nonce denial, interrupted command and worker recovery, transactional migration abort and isolated encrypted restore. Bounded socket and request tests, scoped runtime/API regressions, dependency vulnerability assessment and immutable container build qualification. Earlier mobile/browser assets and unrelated applications are excluded. External provider/physical device, multi-node infrastructure, real operational PITR/DR and independent acceptance remain existing gates.
+
+Android release runtime Maven dependency graph is separately resolved (no APK assembly or emulator rerun) and checked against OSV; iOS has no third-party package manager dependencies in the existing native project, and platform/SDK security is retained under existing operating-system acceptance obligations. This audit does not change qualified native application sources.

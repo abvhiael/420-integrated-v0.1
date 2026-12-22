@@ -33,6 +33,8 @@ function open(s,part){location.hash=pathFor(s,part);}
 function card(s,detail=false,selected=0){
  const a=node("article",undefined,"signal-card");
  a.append(node("h2",s.displayName+" · @"+s.handle),node("p",[s.state,s.audience,"revision "+s.revision,s.publishedAt?formatTime(s.publishedAt):"Saved "+formatTime(s.updatedAt),s.scheduledAt?"Scheduled "+formatTime(s.scheduledAt):""].filter(Boolean).join(" · "),"signal-meta"));
+ a.append(link("Social profile","social.html#/member/"+s.handle));
+ if(s.quoteId&&ID.test(s.quoteId))a.append(link("Quoted signal","#/signal/"+s.quoteId));
  if(s.parentId&&ID.test(s.parentId))a.append(link("Parent signal","#/signal/"+s.parentId+"/"+s.parentPart));
  for(const part of s.parts){const section=node("section",undefined,"signal-part");section.id="part-"+part.number;
   if(selected===part.number)section.setAttribute("aria-current","true");
@@ -50,7 +52,7 @@ async function perform(fn,viewEpoch=epoch,viewHash=location.hash){
  busy=true;syncBusy();
  try{await fn(viewEpoch);}catch(e){if(currentView(viewEpoch,viewHash))message(e.message+" · Refresh to recover the server state before retrying.");}finally{busy=false;syncBusy();}
 }
-function editor(s,parentId="",parentPart=0){
+function editor(s,parentId="",parentPart=0,quoteId=""){
  const viewEpoch=epoch,viewHash=location.hash;
  const f=node("form",undefined,"signal-editor"),heading=node("h2",s?"Edit signal":"Compose signal");f.append(heading);
  const fields=node("div"),areas=[];let seq=0;
@@ -65,9 +67,9 @@ function editor(s,parentId="",parentPart=0){
  if(!s||s.state!=="published")f.append(button("Add thread part",()=>{if(areas.length<12)part("");else message("A thread can contain up to 12 signals.");}));
  const label=node("label","Audience");label.htmlFor="audience";const audience=node("select");audience.id="audience";
  for(const [value,text] of [["public","Public"],["followers","Accepted followers"],["private","Only me"]]){const opt=node("option",text);opt.value=value;audience.append(opt);}
- audience.value=s?.audience||"private";f.append(label,audience,node("p","Public signals require a public active profile. Replies also inherit all ancestor visibility restrictions. Follower-only signals require an accepted relationship.","signal-meta"));
+ audience.value=s?.audience||"private";f.append(label,audience,node("p","Public signals follow profile privacy. Accepted followers can see public signals from a private profile. Replies also inherit all ancestor visibility restrictions. Follower-only signals require an accepted relationship.","signal-meta"));
  const save=node("button",s?"Save changes":"Save draft");save.type="submit";f.append(save);
- const saveCommand=()=>({action:s?"edit":"create",...(s?{id:s.id,revision:s.revision}:parentId?{parentId,parentPart}:{}),parts:areas.map(x=>x.ta.value),audience:audience.value});
+ const saveCommand=()=>({action:s?"edit":"create",...(s?{id:s.id,revision:s.revision}:parentId?{parentId,parentPart}:quoteId?{quoteId}:{}),parts:areas.map(x=>x.ta.value),audience:audience.value});
  f.addEventListener("submit",e=>{
   e.preventDefault();
   // Snapshot the actual mounted form before any asynchronous work. A route
@@ -104,6 +106,17 @@ function actions(s){
  box.append(button("Show edit history",()=>void perform(async ticket=>{const versions=await api("signals/"+s.id+"/history");if(!currentView(ticket,viewHash))return;const old=root.querySelector(".signal-history");if(old)old.remove();const section=node("section",undefined,"signal-history");section.append(node("h2","Edit history"));for(const v of versions){const a=node("article");a.append(node("h3","Revision "+v.revision+" · "+v.state+" · "+formatTime(v.recordedAt)));for(const p of v.parts||[])a.append(node("p",p,"signal-text"));section.append(a);}root.append(section);},viewEpoch,viewHash)));
  root.append(box);syncBusy();
 }
+async function socialActions(s,ticket,viewHash){
+ try{
+  const e=await api("social/engagement/"+s.id);if(!currentView(ticket,viewHash))return;
+  const box=node("section",undefined,"signal-actions");box.append(node("p",e.likes+" likes · "+e.reposts+" reposts · "+e.quotes+" quotes · "+e.replies+" replies","signal-meta"));
+  if(owner){
+   const toggle=(label,act)=>button(label,()=>void perform(async()=>{const v=await api("social/commands","POST",{action:act,signalId:s.id,commandId:crypto.randomUUID()});if(v.applied!==true)throw Error("Interaction not confirmed");if(currentView(ticket,viewHash))await render();},ticket,viewHash));
+   box.append(toggle(e.liked?"Unlike":"Like",e.liked?"unlike":"like"),toggle(e.reposted?"Undo repost":"Repost",e.reposted?"unrepost":"repost"),toggle(e.bookmarked?"Remove bookmark":"Bookmark",e.bookmarked?"unbookmark":"bookmark"),link("Quote signal","#/quote/"+s.id));
+   if(s.mine)box.append(toggle(e.pinned?"Unpin":"Pin to profile",e.pinned?"unpin":"pin"));
+  }root.append(box);syncBusy();
+ }catch(e){if(currentView(ticket,viewHash))root.append(node("p","Engagement unavailable."));}
+}
 async function render(){
  const ticket=++epoch,viewHash=location.hash;root.replaceChildren();owner=false;
  if(location.origin!==ORIGIN){message("Publication services are not activated on this preview origin.");return;}
@@ -116,19 +129,24 @@ async function render(){
  }catch{if(!currentView(ticket,viewHash))return;message("420ID unavailable. Private drafts are hidden.");owner=false;return;}
  try{
   const [kind,id,part]=route();
-  if(kind==="new"||kind==="reply"){
+  if(kind==="new"||kind==="reply"||kind==="quote"){
    if(!owner){root.append(link("Open 420ID account","account.html#/me"));return;}
    if(kind==="reply"){
     if(!ID.test(id||"")||!/^(?:[1-9]|1[0-2])$/.test(part||""))throw Error("Invalid reply link");
     const parent=await api("signals/"+id);if(!currentView(ticket,viewHash))return;if(parent.state!=="published"||!parent.parts.some(x=>x.number===Number(part)))throw Error("Parent signal unavailable");
     root.append(node("p","Replying to @"+parent.handle+" · part "+part));
-   }editor(null,kind==="reply"?id:"",kind==="reply"?Number(part):0);return;
+   }else if(kind==="quote"){
+    if(!ID.test(id||"")||part)throw Error("Invalid quote link");
+    const quoted=await api("signals/"+id);if(!currentView(ticket,viewHash))return;if(quoted.state!=="published")throw Error("Quoted signal unavailable");
+    root.append(node("p","Quoting @"+quoted.handle));
+   }editor(null,kind==="reply"?id:"",kind==="reply"?Number(part):0,kind==="quote"?id:"");return;
   }
   if(kind==="signal"){
    if(!ID.test(id||"")||part&&!/^(?:[1-9]|1[0-2])$/.test(part))throw Error("Invalid signal link");
    const s=await api("signals/"+id);if(!currentView(ticket,viewHash))return;if(part&&!s.parts.some(x=>x.number===Number(part)))throw Error("Signal part unavailable");
    root.append(card(s,true,Number(part||0)));
    if(s.mine&&owner){editor(s);actions(s);}
+   if(s.state==="published")await socialActions(s,ticket,viewHash);if(!currentView(ticket,viewHash))return;
    if(s.state==="published"){
     try{const replies=await api("signals/"+id+"/replies?limit=30");if(!currentView(ticket,viewHash))return;const sec=node("section");sec.append(node("h2","Replies"));for(const r of replies)sec.append(card(r));if(!replies.length)sec.append(node("p","No visible replies yet."));root.append(sec);}
     catch{if(currentView(ticket,viewHash))root.append(node("p","Conversation unavailable."));}

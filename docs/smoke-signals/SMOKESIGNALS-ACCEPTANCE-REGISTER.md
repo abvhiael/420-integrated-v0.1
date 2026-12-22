@@ -94,4 +94,27 @@
 
 **CI:** one initial dedicated workflow, three browser-only corrective runs across SS-04, one successful archive-only run. No original passing backend test rerun. ResourceProtocol Audit and Resource 8A8 were not deliberately launched. External Cloudflare builds appeared on some source pushes (including three checks on the final correction); connector has no cancellation authority. No shared workflow protections changed. Intervening main changes through `fc022b3c50a31fc0a0c2bf511f1dd39e69d1d4a9` are Mahjong and DOOBr, outside SS-04 inputs. Final reconciliation is documentation only and uses no additional application qualification.
 
-**Scope:** repository-level local actual 420ID HTTP and PostgreSQL; restricted acceptance runtime only. No live service/domain/registry activation or reward authority. Follow management and block semantics remain SS-05, feed/discovery SS-06, media SS-07 and downstream integration in their assigned phases. SS-05–SS-20 pending.
+**Scope:** repository-level local actual 420ID HTTP and PostgreSQL; restricted acceptance runtime only. No live service/domain/registry activation or reward authority. Follow management and block semantics remain SS-05, feed/discovery SS-06, media SS-07 and downstream integration in their assigned phases. SS-06–SS-20 pending; SS-05 acceptance follows.
+
+## SS-05 — CLOSED upon authorized merge (repository social graph and engagement scope)
+
+| Acceptance item | Verified result |
+| --- | --- |
+| Follow/unfollow, requests, acceptance/rejection and relationship lists | PASS; private follow approval and cancellation, accepted-follower visibility, durable command receipts |
+| Likes, reposts, bookmarks and pinning | PASS; unique authoritative engagement rows, private bookmarks, one owned pin, undo and replay rejection |
+| Quotes and threaded replies | PASS; immutable quote references and bounded lineage, current ancestor authorization, no copied private content |
+| Blocks and mutes | PASS; bidirectional block checks, removal of follow/request and direct engagement edges, no restoration on unblock; user/keyword/hashtag mute and filtered delivery |
+| Authoritative counters, concurrency and permissions | PASS; concurrent likes converge to one record; actor and counts cannot be supplied by client; restricted runtime grants and immutable receipts |
+| Actual identity and publishing integration | PASS; actual 420ID HTTP, affected SS-03 profile and SS-04 publishing regressions, PostgreSQL lifecycle and privacy |
+| Browser social workspace | PASS; two independently authenticated accounts, follow approval, engagement counts, bookmarks, repost, quote, pin, muted terms, block and unblock; six responsive viewports |
+| Publication integrity | PASS; 67 source PNGs verified, 64 published |
+| Original evidence and independent readback | PASS; 2 original ZIP digests, 13 internal checksums, 7 archive-level checksums |
+| Formal closure | Effective upon authorized merge; no live activation |
+
+**Qualification provenance:** exact source `1b11e03a931fd64193c9d6185160039c24594d67`; [successful run 50943057597](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50943057597), engine job [157263671088](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50943057597/job/157263671088), browser job [157263671607](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50943057597/job/157263671607). Eight engine tests and three actual HTTP tests passed, including directly affected SS-03/04 regressions; backend build succeeded. Chromium passed at 320×740, 360×800, 390×844, 768×1024, 1024×768 and 1440×900. No corrective reruns. Qualification uses disposable local actual HTTP, PostgreSQL and Chromium; no assertion of live deployment or capacity qualification.
+
+**Permanent evidence:** [commit-addressed archive](https://github.com/abvhiael/420-integrated-v0.1/tree/bdd03d44b1ba86e2a2a726cc107326f6e94b2e93/qualification/1b11e03a931fd64193c9d6185160039c24594d67); [successful archival workflow 50943662076](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/50943662076). Engine artifact 17499635217 SHA-256 `c182f32218bccb17cdfab4965f089e9642ff34ce05f2bccd1167361abbaec387`; browser artifact 17499705456 SHA-256 `87a17f081a64d108c697b4f7df3ceabd24fc59db2753ab797857cbdecf5bc712`. Original receipts/logs and both ZIPs retained, independent remote readback verified seven archive checksums. Separate downloaded artifact verification matched all 13 internal digests and six PNGs. Administrative protection of the evidence branch has not been independently established.
+
+**CI and integration:** one dedicated qualification workflow, two successful jobs, one evidence-only archival workflow, no corrective reruns. No ResourceProtocol Audit or Resource 8A8 deliberately launched. Four unrelated external Cloudflare checks failed on the qualified commit; connector lacks authority to cancel or configure these checks. No shared protections modified. Intervening 21 commits on main through `1edfe4cdf3590ddb85214684e6875a5e8c0ea313` concern Mahjong and DOOBr including its Travel/Search/Notifications/compliance adapters; no changes to qualified SmokeSignals, identity gateway, root module or publishing inputs. Closure commit changes only documentation and preserves passing evidence.
+
+**Scope:** SS-05 is repository-level social graph authority, not live notification delivery, feed ranking, media service or economic activation. The existing 420ID gateway and app-scoped relationship isolation are retained. Downstream consumers must recheck current visibility and block/mute authorization. Actual feed/search/recommendation implementation remains SS-06; media SS-07; messaging/notification integration SS-08. SS-06–SS-20 pending.

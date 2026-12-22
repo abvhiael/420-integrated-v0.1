@@ -139,7 +139,8 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
   "GRANT USAGE ON SCHEMA smoke_signals TO ",
   "GRANT SELECT,INSERT ON smoke_signals.profiles TO ",
   "GRANT UPDATE(handle,display_name,bio,website,public,status,avatar,banner,updated_at) ON smoke_signals.profiles TO ",
-  "GRANT SELECT ON smoke_signals.accepted_followers TO ",
+  "GRANT SELECT,INSERT,DELETE ON smoke_signals.accepted_followers,smoke_signals.follow_requests,smoke_signals.blocks,smoke_signals.mutes,smoke_signals.muted_terms,smoke_signals.engagement TO ",
+  "GRANT SELECT,INSERT ON smoke_signals.social_commands TO ",
   "GRANT SELECT,INSERT ON smoke_signals.publications,smoke_signals.publication_versions,smoke_signals.publication_commands,smoke_signals.publication_events,smoke_signals.publication_outbox TO ",
   "GRANT UPDATE(parts,audience,state,revision,updated_at,scheduled_at,published_at) ON smoke_signals.publications TO ",
   "GRANT UPDATE(parts) ON smoke_signals.publication_versions TO ",
@@ -150,17 +151,23 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
  if _,e=runtime.Exec("SET ROLE "+quoted);e!=nil{t.Fatal(e)}
  if e=Ready(ctx,runtime);e!=nil{t.Fatal("profile grants",e)}
  if e=PublishingReady(ctx,runtime);e!=nil{t.Fatal("publication grants",e)}
+ if e=SocialReady(ctx,runtime);e!=nil{t.Fatal("social grants",e)}
  s:=ss04Publish(t,runtime,author,ss04Draft(t,runtime,author,"public","under least privilege"))
  for _,q:=range []string{
   "UPDATE smoke_signals.publications SET author=author",
   "UPDATE smoke_signals.publication_events SET kind=kind",
   "DELETE FROM smoke_signals.publication_commands",
   "DELETE FROM smoke_signals.publication_outbox",
-  "DELETE FROM smoke_signals.accepted_followers",
+  "UPDATE smoke_signals.accepted_followers SET author=author",
+  "UPDATE smoke_signals.publications SET quote_id=quote_id",
+  "DELETE FROM smoke_signals.social_commands",
+  "UPDATE smoke_signals.engagement SET kind=kind",
   "CREATE TABLE smoke_signals.forbidden(id int)",
  }{if _,e=runtime.Exec(q);e==nil{t.Fatal("runtime exceeded grants",q)}}
  if _,e=runtime.Exec("UPDATE smoke_signals.profiles SET status='deleted',display_name='',public=false WHERE subject=$1",author);e!=nil{t.Fatal("runtime lifecycle trigger",e)}
  ss04Visible(t,&Handler{db:runtime},"",s.ID,false)
  if _,e=admin.Exec("GRANT UPDATE ON smoke_signals.publication_events TO "+quoted);e!=nil{t.Fatal(e)}
  if e=PublishingReady(ctx,runtime);!errors.Is(e,ErrSignalForbidden){t.Fatal("overprivileged role accepted",e)}
+ if _,e=admin.Exec("GRANT UPDATE ON smoke_signals.engagement TO "+quoted);e!=nil{t.Fatal(e)}
+ if e=SocialReady(ctx,runtime);!errors.Is(e,ErrSignalForbidden){t.Fatal("overprivileged social role accepted",e)}
 }

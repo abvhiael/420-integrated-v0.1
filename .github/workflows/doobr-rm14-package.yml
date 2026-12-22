@@ -1,0 +1,126 @@
+name: DOOBR RM14 dependency and deployment package qualification
+on:
+  push:
+    branches: [implementation/doobr-rm14-package]
+    paths: ['doobr/**','web/doobr-private/**','.github/workflows/doobr-rm14-package.yml']
+permissions:
+  contents: read
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit exact application dependency closure
+        run: |
+          set -euo pipefail
+          mkdir -p rm14-audit-evidence
+          git rev-parse HEAD > rm14-audit-evidence/commit.txt
+          python -m venv "$RUNNER_TEMP/doobr-audit"
+          "$RUNNER_TEMP/doobr-audit/bin/pip" install pip-audit==2.9.0
+          "$RUNNER_TEMP/doobr-audit/bin/pip-audit" --strict --no-deps --disable-pip --format json --output rm14-audit-evidence/pip-audit.json -r doobr/ops/requirements.lock || { cat rm14-audit-evidence/pip-audit.json; exit 1; }
+          cat rm14-audit-evidence/pip-audit.json
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doobr-rm14-dependency-audit
+          path: rm14-audit-evidence/
+          if-no-files-found: error
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Freeze exact base and wheel input
+        run: |
+          set -euo pipefail
+          mkdir -p rm14-package-evidence "$RUNNER_TEMP/doobr-wheels"
+          git rev-parse HEAD > rm14-package-evidence/commit.txt
+          docker pull --platform linux/amd64 python:3.12-slim-bookworm
+          base=$(docker image inspect python:3.12-slim-bookworm --format '{{index .RepoDigests 0}}')
+          test -n "$base"
+          echo "$base" | tee rm14-package-evidence/base-image.txt
+          echo "DOOBR_BASE=$base" >> "$GITHUB_ENV"
+          python -m pip download --only-binary=:all: -r doobr/ops/requirements.lock -d "$RUNNER_TEMP/doobr-wheels"
+          (cd "$RUNNER_TEMP/doobr-wheels" && sha256sum *.whl) | tee rm14-package-evidence/wheel-SHA256SUMS
+          python doobr/ops/package_context.py "$RUNNER_TEMP/doobr-context" "$RUNNER_TEMP/doobr-wheels"
+      - name: Independent clean container builds and payload reproducibility
+        run: |
+          set -euo pipefail
+          for n in 1 2; do
+            docker buildx build --load --no-cache --provenance=false --platform linux/amd64 --build-arg PYTHON_BASE="$DOOBR_BASE" --build-arg SOURCE_DATE_EPOCH=0 -t "doobr-rm14:$n" "$RUNNER_TEMP/doobr-context"
+            docker image inspect "doobr-rm14:$n" --format '{{.Id}}' > "rm14-package-evidence/image-$n.txt"
+            docker run --rm --read-only --cap-drop ALL --entrypoint python "doobr-rm14:$n" -c 'import hashlib,pathlib,json,site,os; roots=[pathlib.Path("/app")]+[pathlib.Path(p) for p in site.getsitepackages()]; print(json.dumps({str(f):hashlib.sha256(f.read_bytes()).hexdigest() for root in roots for f in sorted(root.rglob("*")) if f.is_file() and not f.is_symlink()},sort_keys=True)); assert os.getuid()==10001' > "rm14-package-evidence/payload-$n.json"
+          done
+          cmp rm14-package-evidence/payload-1.json rm14-package-evidence/payload-2.json
+          echo 'DOOBR independent clean image application/dependency payloads identical'
+          docker run --rm --entrypoint python doobr-rm14:1 -m pip check
+          docker run --rm --entrypoint python doobr-rm14:1 -c 'import doobr.runtime,doobr.canonical_composition,doobr.storage.persistence; assert len(doobr.storage.persistence.migration_plan())==21'
+          if docker run --rm doobr-rm14:1 >rm14-package-evidence/fail-closed.log 2>&1; then exit 1; fi
+          grep -q 'DOOBr configuration unavailable' rm14-package-evidence/fail-closed.log
+      - name: Actual container startup and dependency-outage readiness
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/rm14_smoke_factory.py"
+          cat > "$fixture" <<'PY'
+          from doobr.runtime import Dependencies
+          from doobr.auth import Denied
+          class Identity:
+              def verify(self,*args):raise Denied("unavailable")
+              def is_revoked(self,*args):return True
+          def factory(config):
+              def down():raise OSError("synthetic private marker")
+              return Dependencies(down,Identity(),lambda **_:False)
+          PY
+          chmod 0644 "$fixture"
+          docker run -d --name doobr-rm14-smoke --network host --read-only --cap-drop ALL --security-opt no-new-privileges --memory 512m --pids-limit 64 --cpus 1 --tmpfs /run/doobr:rw,noexec,nosuid,nodev,uid=10001,gid=10001,mode=0700 -v "$fixture:/app/rm14_smoke_factory.py:ro" -e DOOBR_TENANT_ID=00000000-0000-4000-8000-000000000101 -e DOOBR_COMPONENT=api -e DOOBR_BIND=127.0.0.1 -e DOOBR_PORT=18768 -e DOOBR_FACTORY=rm14_smoke_factory:factory -e DOOBR_POLL_SECONDS=1 doobr-rm14:1
+          trap 'docker rm -f doobr-rm14-smoke >/dev/null 2>&1 || true' EXIT
+          for n in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18768/health/live >rm14-package-evidence/live.json; then break; fi
+            sleep 1
+          done
+          test "$(curl -sS -o rm14-package-evidence/ready.json -w '%{http_code}' http://127.0.0.1:18768/health/ready)" = 503
+          docker exec doobr-rm14-smoke python -m doobr.healthcheck metrics >rm14-package-evidence/metrics.txt
+          grep -q 'doobr_runtime_ready{component="api"} 0' rm14-package-evidence/metrics.txt
+          docker logs doobr-rm14-smoke >rm14-package-evidence/redacted.log 2>&1
+          ! grep -q 'synthetic private marker' rm14-package-evidence/redacted.log
+          docker stop -t 15 doobr-rm14-smoke
+          echo 'DOOBR actual container liveness and fail-closed readiness PASS'
+      - name: Validate deployment and monitoring configuration
+        run: |
+          set -euo pipefail
+          bash -n doobr/ops/collect_metrics.sh doobr/ops/backup_encrypted.sh doobr/ops/restore_isolated.sh
+          for component in api private worker; do touch "$RUNNER_TEMP/$component.env"; done
+          export DOOBR_IMAGE="$(cat rm14-package-evidence/image-1.txt)" DOOBR_CONFIG_ROOT="$RUNNER_TEMP" DOOBR_API_ENV="$RUNNER_TEMP/api.env" DOOBR_PRIVATE_ENV="$RUNNER_TEMP/private.env" DOOBR_WORKER_ENV="$RUNNER_TEMP/worker.env"
+          docker compose -f doobr/ops/compose.yml config --quiet
+          docker run --rm -v "$PWD/doobr/ops/alerts.yml:/alerts.yml:ro" --entrypoint /bin/promtool prom/prometheus:v3.5.0 check rules /alerts.yml
+          docker image save doobr-rm14:1 | gzip -n >rm14-package-evidence/doobr-runtime-image.tar.gz
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Focused container OS vulnerability assessment
+        run: |
+          set -euo pipefail
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/rm14-package-evidence:/evidence" aquasec/trivy:0.67.2 image --scanners vuln --pkg-types os --format json --output /evidence/container-os-audit.json --exit-code 1 --severity HIGH,CRITICAL doobr-rm14:1
+      - if: always()
+        run: |
+          mkdir -p rm14-package-evidence
+          (cd rm14-package-evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          cat rm14-package-evidence/SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: doobr-rm14-deployment-package
+          path: rm14-package-evidence/
+          if-no-files-found: error

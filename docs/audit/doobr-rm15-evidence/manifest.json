@@ -1,6 +1,6 @@
 {
   "milestone": "DOOBR-RM15",
-  "status": "PARTIAL_LOCAL_QUALIFICATION_CHAIN_RETRY_PENDING",
+  "status": "ALL_LOCAL_LANES_PASS_ARCHIVE_PENDING",
   "baseline": "7088a3fb2a7272916e9de1f5db0c1ef54373e8e6",
   "candidate": "266f7d535f71fbc9775b348a56e3138431b0ed51",
   "initial": "a375239054830f6683c6f4ae82f712d033946d0a",
@@ -14,7 +14,8 @@
         545,
         576
       ],
-      "status": "PASS"
+      "status": "PASS",
+      "blob": "50f6ab45444b04aa125e3234f7417d2a4e3d4ab4"
     },
     {
       "job": 157426255235,
@@ -23,7 +24,8 @@
         292,
         316
       ],
-      "status": "PASS"
+      "status": "PASS",
+      "blob": "d36893c982e2fe1ba17cde45301f9ac73bb153ea"
     },
     {
       "job": 157427938077,
@@ -32,7 +34,8 @@
         547,
         555
       ],
-      "status": "PASS"
+      "status": "PASS",
+      "blob": "2eb71effc7f4965757a59fb6cbad48c982266c2e"
     },
     {
       "job": 157430487778,
@@ -41,7 +44,8 @@
         548,
         563
       ],
-      "status": "PASS"
+      "status": "PASS",
+      "blob": "fdfa8a8a0d6c386c18fad15fcf3e0d03da3d109b"
     },
     {
       "job": 157431949032,
@@ -50,7 +54,18 @@
         1254,
         1290
       ],
-      "status": "FAIL_REMEDIATED_RECEIPT_POLL_PENDING"
+      "status": "FAIL_REMEDIATED_RECEIPT_POLL_PENDING",
+      "blob": "4e4ef8ac06c7ea07376e1e13bd955a2d2b2d012c"
+    },
+    {
+      "job": 157432979985,
+      "path": "docs/audit/doobr-rm15-evidence/job-157432979985.txt",
+      "blob": "52be0b115c99dc464b2fbd990391efbbcd6b178d",
+      "lines": [
+        1254,
+        1277
+      ],
+      "status": "PASS"
     }
   ],
   "interfaceArtifact": {
@@ -67,6 +82,47 @@
     38348251961,
     38348252647
   ],
-  "freeze": "PENDING_CHAIN_AND_ARCHIVE",
-  "liveDeployment": false
+  "freeze": "PENDING_INDEPENDENT_ARCHIVE_READBACK",
+  "liveDeployment": false,
+  "pendingArchives": [
+    {
+      "id": 17519182401,
+      "sha256": "bc6f1a7ea9c294e04e034a2dab24e81266af2e7fee2d764318d9950fa889337f",
+      "blob": "55c539edb7a57a60c4b05911869c5cb30420f1fc",
+      "size": 16130,
+      "checks": 2,
+      "commit": "a375239054830f6683c6f4ae82f712d033946d0a",
+      "path": "interface-original.zip"
+    },
+    {
+      "id": 17519593569,
+      "sha256": "cb0756422eec546bb49cd6344beef02980a596afa0435dd4858882b12896c399",
+      "blob": "fa99b2c8022ecbb08c96f75cb9fad77af3b1bbe0",
+      "size": 9479,
+      "checks": 4,
+      "commit": "266f7d535f71fbc9775b348a56e3138431b0ed51",
+      "path": "canonical-chain-success-original.zip"
+    },
+    {
+      "id": 17520201460,
+      "sha256": "059a3464cdd51aa0ff2bf2ff56b1bc6ce649599316f17cdf94d15b7740e2f776",
+      "blob": "cad37b3a95d5087c21cfcb8c6effc91bae664ccd",
+      "size": 9848,
+      "checks": 4,
+      "commit": "dd87a27a78b7d890680bd7cdc1fabc2e712eb80f",
+      "path": "canonical-chain-first-failure-original.zip"
+    }
+  ],
+  "lanes": {
+    "discovery": "PASS",
+    "account": "PASS",
+    "journeys": "PASS",
+    "inventory": "PASS",
+    "localChain": "PASS"
+  },
+  "retainedQualification": {
+    "RM14": "unchanged executable DOOBr code; retained previous package, dependency and security evidence",
+    "R05010": "historical RM01-E01 unavailable archives exception retained; no independent historical Level 3 certification",
+    "live": "NO_GO"
+  }
 }

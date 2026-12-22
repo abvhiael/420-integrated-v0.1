@@ -4,7 +4,7 @@ export function el(doc,tag,cls="",text){const n=doc.createElement(tag);if(cls)n.
 export function image(doc,path,{alt="",width=24,height=24,lazy=false}={}){const n=el(doc,"img");n.src="assets/"+path;n.alt=alt;n.width=width;n.height=height;n.decoding="async";if(lazy)n.loading="lazy";return n;}
 export function link(doc,page,label,options={}){const a=el(doc,"a",options.cls||"",label);a.href=href(page,options);return a;}
 export function navigation(doc,root,page,mobile=false){
- const active=page==="detail"?"home":page;const items=mobile?TABS:[...TABS,"messages","bookmarks","communities","rewards","settings"];
+ const active=page==="detail"?"home":page;const items=mobile?TABS:[...TABS,"messages","bookmarks","communities","rewards","studio","settings"];
  root.replaceChildren(...items.map(key=>{const a=link(doc,key,PAGES[key],{cls:"nav-link"+(active===key?" current":"")});if(active===key)a.setAttribute("aria-current","page");if(TABS.includes(key))a.prepend(image(doc,navigationAsset(key,active===key).replace(/^assets\//,""),{width:26,height:26}));return a;}));
 }
 export function avatar(doc,initial){const a=el(doc,"span","avatar",initial);a.setAttribute("aria-hidden","true");return a;}

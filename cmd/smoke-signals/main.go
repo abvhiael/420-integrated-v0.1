@@ -33,6 +33,15 @@ func sponsoredConfig(ctx context.Context,h *ss.Handler,d *sql.DB,path string)*sq
  identity,e:=sql.Open("postgres",dsn);if e!=nil{return nil};identity.SetMaxOpenConns(4);identity.SetMaxIdleConns(2)
  cfg.Identity=identity;if ss.SponsoredReady(ctx,d)!=nil||h.ConfigureSponsored(cfg)!=nil{identity.Close();return nil};return identity
 }
+func commerceConfig(ctx context.Context,h *ss.Handler,d *sql.DB,path string)*sql.DB{
+ st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{return nil}
+ raw,e:=os.ReadFile(path);var cfg ss.CommerceConfig;if e!=nil||json.Unmarshal(raw,&cfg)!=nil{return nil}
+ dsn:=os.Getenv("SS_COMMERCE_IDENTITY_DATABASE_URL");u,e:=url.Parse(dsn)
+ if e!=nil||u.User==nil||u.Hostname()==""||u.Fragment!=""||(u.Scheme!="postgres"&&u.Scheme!="postgresql")||u.Query().Get("sslmode")!="verify-full"||len(u.Query()["sslmode"])!=1{return nil}
+ for k,v:=range u.Query(){if len(v)!=1||(k!="sslmode"&&k!="sslrootcert"&&k!="connect_timeout"&&k!="application_name"){return nil}}
+ identity,e:=sql.Open("postgres",dsn);if e!=nil{return nil};identity.SetMaxOpenConns(4);identity.SetMaxIdleConns(2)
+ cfg.Identity=identity;if ss.StudioReady(ctx,d)!=nil||h.ConfigureCommerce(cfg)!=nil{identity.Close();return nil};return identity
+}
 func secret(k string)[]byte{v,e:=base64.RawURLEncoding.Strict().DecodeString(require(k));if e!=nil||len(v)!=32{log.Fatal("invalid "+k)};return v}
 func main(){
  ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
@@ -41,8 +50,11 @@ func main(){
  if len(os.Args)!=1||require("SS_MODE")!="restricted-acceptance"||require("SS_ORIGIN")!=ss.Origin{log.Fatal("explicit app activation required")}
  d:=db("SS_DATABASE_URL");defer d.Close()
  g,e:=gateway.New(gateway.Config{AppID:ss.AppID,DB:d,ClientSecret:secret("SS_CLIENT_SECRET"),SessionKey:secret("SS_SESSION_KEY"),TrustedTLSProxy:true})
- if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.NotificationsReady(ctx,d)!=nil||ss.MessengerReady(ctx,d)!=nil||ss.RewardsReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
+ if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.NotificationsReady(ctx,d)!=nil||ss.MessengerReady(ctx,d)!=nil||ss.RewardsReady(ctx,d)!=nil||ss.StudioReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
  h,e:=ss.New(d,g);if e!=nil{log.Fatal("profile handler configuration failed")}
+ if path:=os.Getenv("SS_COMMERCE_CONFIG");path!=""{
+  if identity:=commerceConfig(ctx,h,d,path);identity!=nil{defer identity.Close()}else{log.Print("commerce configuration rejected; paid features disabled")}
+ }
  if path:=os.Getenv("SS_SPONSORED_CONFIG");path!=""{
   if identity:=sponsoredConfig(ctx,h,d,path);identity!=nil{defer identity.Close()}else{log.Print("sponsored configuration rejected; advertising disabled")}
  }

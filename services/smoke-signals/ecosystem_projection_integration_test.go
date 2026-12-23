@@ -64,3 +64,22 @@ func TestSS15ScopedProjectionRecovery(t *testing.T){
  a,e=analytics.Aggregate(ctx);if e!=nil||a.Authors==nil||*a.Authors!=5{t.Fatal("aggregate restart",a,e)}
  w:=httptest.NewRecorder();req:=httptest.NewRequest("GET","https://search.example/v1/discovery/smoke-signals?q="+ "abc",nil);search.Handler().ServeHTTP(w,req);if w.Code!=200||strings.Contains(w.Body.String(),searchKey){t.Fatal("consumer boundary",w.Code)}
 }
+
+func TestSS15ProjectionScopeIndependence(t *testing.T){
+ ctx:=context.Background();db:=ss04DB(t);key:=strings.Repeat("S",43);analytics:=strings.Repeat("A",43)
+ h:=&Handler{db:db};if e:=h.ConfigureEcosystemProjection(EcosystemProjectionConfig{SearchCredential:key});e!=nil{t.Fatal(e)}
+ marker:="ss15 isolated "+ss04ID(t);owner:=ss04Profile(t,db,true);post:=ss04Publish(t,db,owner,ss04Draft(t,db,owner,"public",marker))
+ call:=func(h *Handler,path,credential string)int{t.Helper();r:=httptest.NewRequest("GET",Origin+"/api/v1/internal/ecosystem/"+path,nil);r.Header.Set("Authorization","Bearer "+credential);w:=httptest.NewRecorder();h.ServeHTTP(w,r);return w.Code}
+ if v,e:=h.ecosystemSearch(ctx,marker);e!=nil||len(v.Items)!=1||v.Items[0].ID!=post.ID{t.Fatal("independent search",v,e)}
+ if status:=call(h,"analytics",key);status!=503{t.Fatal("missing analytics must fail closed",status)}
+ a:=&Handler{db:db};if e:=a.ConfigureEcosystemProjection(EcosystemProjectionConfig{AnalyticsCredential:analytics});e!=nil{t.Fatal(e)}
+ if status:=call(a,"analytics",analytics);status!=200{t.Fatal("independent analytics",status)}
+ if status:=call(a,"search?q=abc",analytics);status!=503{t.Fatal("missing search must fail closed",status)}
+ if e:=(&Handler{}).ConfigureEcosystemProjection(EcosystemProjectionConfig{SearchCredential:key,AnalyticsCredential:key});e==nil{t.Fatal("same credential accepted")}
+ if e:=(&Handler{}).ConfigureEcosystemProjection(EcosystemProjectionConfig{SearchCredential:"bad",AnalyticsCredential:analytics});e==nil{t.Fatal("invalid credential accepted")}
+ // A public quote remains an ordinary social post but is not exported by
+ // the narrowly scoped top-level, independent-text discovery projection.
+ q,e:=applySignal(ctx,db,owner,SignalCommand{CommandID:ss04ID(t),Action:"create",Audience:"public",Parts:[]string{marker+" quote"},QuoteID:post.ID});if e!=nil{t.Fatal(e)}
+ if _,e=applySignal(ctx,db,owner,SignalCommand{CommandID:ss04ID(t),Action:"publish",ID:q.ID,Revision:q.Revision});e!=nil{t.Fatal(e)}
+ v,e:=h.ecosystemSearch(ctx,marker);if e!=nil||len(v.Items)!=1||v.Items[0].ID!=post.ID{t.Fatal("quote exported",v,e)}
+}

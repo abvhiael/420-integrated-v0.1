@@ -57,8 +57,13 @@ if chain=="420":
     cast("rpc","anvil_setCode",canonical,code(registry))
     registry=canonical
 application=deploy(paths[1]+":SmokeSignalsApplication420",manifest)
-send(registry,"approveServiceId(bytes32,bytes32)",sid,manifest)
-receipt=send(registry,"publishRegisteredService(bytes32,address,bytes32,uint32,bool,uint8,bytes32,bytes32,bytes32)",sid,application,metadata,"1","true","2",manifest,dependency,interface)
+prepare_only=os.environ.get("SS15_PREPARE_ONLY")=="1"
+if prepare_only:
+    assert not pay and chain=="31337"
+    receipt={"transactionHash":""}
+else:
+    send(registry,"approveServiceId(bytes32,bytes32)",sid,manifest)
+    receipt=send(registry,"publishRegisteredService(bytes32,address,bytes32,uint32,bool,uint8,bytes32,bytes32,bytes32)",sid,application,metadata,"1","true","2",manifest,dependency,interface)
 cast("rpc","anvil_mine","0x45","0x0")
 genesis=json.loads(cast("rpc","eth_getBlockByNumber","0x0","false"))["hash"].lower()
 pin=dict(ServiceID=sid,Implementation=application,CodeHash=keccak(code(application)),CodeSHA256=sha(code(application)),MetadataHash=metadata,ManifestHash=manifest,DependencyRoot=dependency,InterfaceHash=interface,Version=1,ComponentType=2)

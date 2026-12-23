@@ -1,0 +1,50 @@
+{
+  "milestone": "SB-05",
+  "disposition": "qualified restricted repository implementation",
+  "runs": [
+    {
+      "id": 51454137281,
+      "head": "7b977e7845f9387030c42d5a19564e670d8722fb",
+      "conclusion": "failure",
+      "artifact": 17714400494,
+      "scope": "unit/build/syntax passed; restriction assertion failed",
+      "archive": "ca897798dc306ac70014575873ca6a4a7fa2ff68"
+    },
+    {
+      "id": 51454856467,
+      "head": "0d53061c93a3a0995af60cf4f14430177f9b1484",
+      "conclusion": "failure",
+      "scope": "publishing integration and SB-04 regression passed; Chromium mobile overflow failed",
+      "artifacts": [
+        {
+          "id": 17715110109,
+          "sha256": "502de6f935f5f44f9a1501149163bdef3cd981f4c2c416aac45168108c0bee2f",
+          "verified_member_checksums": 4
+        },
+        {
+          "id": 17714466350,
+          "sha256": "9f2c197269f61fa0ae557aaafb88bbddace421c9f3eb7a38119c14664d131cb4"
+        }
+      ],
+      "archive": "533d93f46e2539cf70c34dc04c0fb39c86d7bc64"
+    },
+    {
+      "id": 51456380883,
+      "head": "533551a7c73702aacbdaefb68d78788ac41e0300",
+      "conclusion": "success",
+      "artifact": 17714662191,
+      "sha256": "e86a722a6edf2d930dea8a458a77225a7d404b9d3ceb0f79bfa1b99fe84a2865",
+      "verified_member_checksums": 5,
+      "archive": "c3b75849427b1d5e203e47a158dcfe1d8b05b685",
+      "backend_unchanged": "0d53061c93a3a0995af60cf4f14430177f9b1484",
+      "widths": [
+        390,
+        320,
+        768,
+        1440
+      ]
+    }
+  ],
+  "verification": "Original downloaded ZIP digests and CRC, successful-run member SHA-256 checksums, exact qualified heads and independently retrieved original ZIP/extracted Git blob identities matched. Original browser failure retained in ZIP.",
+  "scope": "Restricted service, disposable PostgreSQL, actual scoped sessions, loopback fixture TLS; not live production."
+}

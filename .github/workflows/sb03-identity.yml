@@ -1,0 +1,75 @@
+name: SB-03 ShutterBud canonical identity and account lifecycle
+on:
+  push:
+    branches: ['feature/shutterbud-sb03']
+    paths:
+      - 'services/shutterbud/**'
+      - 'cmd/shutterbud/**'
+      - 'services/420id/sb03_shutterbud_integration_test.go'
+      - 'services/420id/sso.go'
+      - 'services/420id/sso-ui.mjs'
+      - 'services/420id/sso.html'
+      - 'services/420id/migrations/010_smokesignals_wallet_consent.sql'
+      - 'services/420id/app-gateway/gateway.go'
+      - 'services/420id/app-gateway/catalogue.json'
+      - '.github/workflows/sb03-identity.yml'
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated disposable identity and app databases
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          mkdir -p "$RUNNER_TEMP/sb03-evidence"
+      - name: Scoped validation and shared gateway regression
+        run: |
+          set -euo pipefail
+          go test -count=1 -v ./services/shutterbud ./services/420id/app-gateway -run 'TestSB03|TestAUTH13PinnedCatalogueAndAppSeparation|TestAUTH13AuthenticatedEncryptionIsApplicationBound|TestAUTH13BrowserBoundaryNoBearerOrFinancialAuthority' | tee "$RUNNER_TEMP/sb03-evidence/unit.txt"
+          node --check services/shutterbud/account.mjs
+          node --check services/420id/sso-ui.mjs
+          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
+          if env -u SB_MODE "$RUNNER_TEMP/shutterbud"; then exit 1; fi
+      - name: Real central SSO, profile, consent and recovery qualification
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -v ./services/420id -run '^(TestSB03ActualCanonicalAccountLifecycle|TestSS03Actual420IDProfileLifecycle|TestSSOClientAndRequestValidation)$' | tee "$RUNNER_TEMP/sb03-evidence/integration.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/sb03-evidence/HEAD"
+          (cd "$RUNNER_TEMP/sb03-evidence" && sha256sum HEAD unit.txt integration.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb03-identity-${{ github.sha }}
+          path: ${{ runner.temp }}/sb03-evidence
+          if-no-files-found: error

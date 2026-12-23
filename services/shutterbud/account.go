@@ -1,0 +1,140 @@
+// Package shutterbud owns only application-local profiles. 420ID owns all authentication.
+package shutterbud
+
+import (
+ "context"
+ "database/sql"
+ "embed"
+ "encoding/json"
+ "errors"
+ "io"
+ "mime"
+ "net/http"
+ "regexp"
+ "strings"
+ "time"
+ "unicode"
+ "unicode/utf8"
+
+ gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
+ "github.com/lib/pq"
+)
+const AppID="shutterbud"
+const Origin="https://shutterbud.420integrated.org"
+const databaseName="shutterbud"
+var ErrInvalid=errors.New("invalid ShutterBud identity configuration")
+var handleRE=regexp.MustCompile("^[a-z0-9_]{3,30}$")
+var subjectRE=regexp.MustCompile("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
+//go:embed schema.sql account.html account.mjs account.css
+var assets embed.FS
+type Input struct {
+ Handle string `json:"handle"`
+ DisplayName string `json:"displayName"`
+ Bio string `json:"bio"`
+ Classification string `json:"classification"`
+ Public bool `json:"public"`
+ Discoverable bool `json:"discoverable"`
+}
+type Profile struct {Input; Status string `json:"status"`}
+func textOK(s string,n int,newlines bool)bool{
+ if !utf8.ValidString(s)||utf8.RuneCountInString(s)>n{return false}
+ for _,r:=range s{if (unicode.IsControl(r)&&!(newlines&&r=='\n'))||unicode.Is(unicode.Cf,r){return false}}
+ return true
+}
+func normalize(v Input)(Input,error){
+ v.Handle=strings.ToLower(strings.TrimSpace(v.Handle));v.DisplayName=strings.TrimSpace(v.DisplayName)
+ if !handleRE.MatchString(v.Handle)||v.DisplayName==""||!textOK(v.DisplayName,80,false)||!textOK(v.Bio,500,true)||v.Discoverable&&!v.Public{return v,ErrInvalid}
+ switch v.Handle{case "admin","moderator","support","shutterbud","shutterbud_admin","shutterbud_support","420id","420wallet","420pay":return v,ErrInvalid}
+ switch v.Classification{case "personal","creator","business":default:return v,ErrInvalid}
+ return v,nil
+}
+func ownDB(ctx context.Context,db *sql.DB)error{
+ if db==nil{return ErrInvalid};var name string
+ if e:=db.QueryRowContext(ctx,"SELECT current_database()").Scan(&name);e!=nil{return e};if name!=databaseName{return ErrInvalid};return nil
+}
+func Migrate(ctx context.Context,db *sql.DB)error{
+ if e:=ownDB(ctx,db);e!=nil{return e}
+ if e:=gateway.Migrate(ctx,db);e!=nil{return e}
+ b,e:=assets.ReadFile("schema.sql");if e!=nil{return e}
+ tx,e:=db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
+ if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(420004003)");e!=nil{return e}
+ if _,e=tx.ExecContext(ctx,string(b));e!=nil{return e};return tx.Commit()
+}
+func Ready(ctx context.Context,db *sql.DB)error{
+ if e:=ownDB(ctx,db);e!=nil{return e};var ok bool
+ e:=db.QueryRowContext(ctx,`SELECT has_schema_privilege(current_user,'shutterbud','USAGE')
+ AND NOT has_schema_privilege(current_user,'shutterbud','CREATE')
+ AND has_table_privilege(current_user,'shutterbud.profiles','SELECT')
+ AND has_table_privilege(current_user,'shutterbud.profiles','INSERT')
+ AND has_column_privilege(current_user,'shutterbud.profiles','handle','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.profiles','display_name','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.profiles','bio','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.profiles','classification','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.profiles','public','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.profiles','discoverable','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.profiles','status','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.profiles','updated_at','UPDATE')
+ AND NOT has_column_privilege(current_user,'shutterbud.profiles','subject','UPDATE')
+ AND NOT has_table_privilege(current_user,'shutterbud.profiles','DELETE')
+ AND NOT has_table_privilege(current_user,'shutterbud.profiles','TRUNCATE')
+ AND NOT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname='account420')`).Scan(&ok)
+ if e!=nil{return e};if !ok{return ErrInvalid};return nil
+}
+type Handler struct{db *sql.DB;auth *gateway.Gateway}
+func New(ctx context.Context,db *sql.DB,auth *gateway.Gateway)(*Handler,error){
+ if auth==nil||auth.App.ID!=AppID||auth.App.Origin!=Origin{return nil,ErrInvalid}
+ if e:=Ready(ctx,db);e!=nil{return nil,e};if e:=auth.Ready(ctx);e!=nil{return nil,e};return &Handler{db,auth},nil
+}
+func reply(w http.ResponseWriter,n int,v any){w.Header().Set("Content-Type","application/json; charset=utf-8");w.WriteHeader(n);_ =json.NewEncoder(w).Encode(v)}
+func deny(w http.ResponseWriter,n int){reply(w,n,map[string]string{"error":http.StatusText(n)})}
+func dbError(w http.ResponseWriter,e error){var p *pq.Error;if errors.Is(e,sql.ErrNoRows){deny(w,404)}else if errors.As(e,&p)&&p.Code=="23505"{deny(w,409)}else{deny(w,503)}}
+func strict(w http.ResponseWriter,r *http.Request,v any)bool{
+ t,params,e:=mime.ParseMediaType(r.Header.Get("Content-Type"))
+ if e!=nil||t!="application/json"||(len(params)!=0&&(len(params)!=1||!strings.EqualFold(params["charset"],"utf-8")))||r.Header.Get("Content-Encoding")!=""{return false}
+ r.Body=http.MaxBytesReader(w,r.Body,8192);d:=json.NewDecoder(r.Body);d.DisallowUnknownFields();return d.Decode(v)==nil&&d.Decode(&struct{}{})==io.EOF
+}
+const projection="handle,display_name,bio,classification,public,discoverable,status"
+func scan(s interface{Scan(...any)error})(Profile,error){var p Profile;e:=s.Scan(&p.Handle,&p.DisplayName,&p.Bio,&p.Classification,&p.Public,&p.Discoverable,&p.Status);return p,e}
+func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
+ w.Header().Set("Cache-Control","no-store");w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Referrer-Policy","no-referrer");w.Header().Set("X-Frame-Options","DENY");w.Header().Set("X-Robots-Tag","noindex,nofollow");w.Header().Set("Permissions-Policy","camera=(), microphone=(), geolocation=(), payment=()")
+ w.Header().Set("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+ if r.Host!="shutterbud.420integrated.org"||(r.TLS==nil&&(len(r.Header.Values("X-Forwarded-Proto"))!=1||r.Header.Get("X-Forwarded-Proto")!="https"))||r.URL.RawPath!=""||r.URL.ForceQuery{deny(w,403);return}
+ if strings.HasPrefix(r.URL.Path,gateway.APIPath){h.auth.ServeHTTP(w,r);return}
+ if r.URL.RawQuery!=""{deny(w,400);return}
+ if r.Method=="GET"||r.Method=="HEAD"{
+  var file,typ string
+  switch r.URL.Path{case "/","/account","/account.html":file="account.html";typ="text/html; charset=utf-8";case "/account.mjs":file="account.mjs";typ="text/javascript; charset=utf-8";case "/account.css":file="account.css";typ="text/css; charset=utf-8"}
+  if file!=""{b,e:=assets.ReadFile(file);if e!=nil{deny(w,503);return};w.Header().Set("Content-Type",typ);if r.Method=="GET"{_,_=w.Write(b)};return}
+ }
+ if r.URL.Path!="/api/v1/me"&&r.URL.Path!="/api/v1/me/lifecycle"&&!strings.HasPrefix(r.URL.Path,"/api/v1/profiles/"){deny(w,404);return}
+ ctx,cancel:=context.WithTimeout(r.Context(),12*time.Second);defer cancel()
+ subject,e:=h.auth.Current(ctx,r)
+ if errors.Is(e,gateway.ErrNotAuthenticated){deny(w,401);return};if e!=nil||!subjectRE.MatchString(subject){deny(w,503);return}
+ switch{
+ case r.URL.Path=="/api/v1/me"&&r.Method=="GET":
+  p,e:=scan(h.db.QueryRowContext(ctx,"SELECT "+projection+" FROM shutterbud.profiles WHERE subject=$1",subject))
+  if errors.Is(e,sql.ErrNoRows){reply(w,200,map[string]any{"profile":nil,"walletRequired":false});return};if e!=nil{dbError(w,e);return}
+  if p.Status=="deleted"{deny(w,403);return};reply(w,200,map[string]any{"profile":p,"walletRequired":false})
+ case r.URL.Path=="/api/v1/me"&&r.Method=="PUT":
+  var v Input;if !strict(w,r,&v){deny(w,400);return};v,e=normalize(v);if e!=nil{deny(w,400);return}
+  p,e:=scan(h.db.QueryRowContext(ctx,`INSERT INTO shutterbud.profiles(subject,handle,display_name,bio,classification,public,discoverable) VALUES($1,$2,$3,$4,$5,$6,$7)
+ ON CONFLICT(subject) DO UPDATE SET handle=EXCLUDED.handle,display_name=EXCLUDED.display_name,bio=EXCLUDED.bio,classification=EXCLUDED.classification,public=EXCLUDED.public,discoverable=EXCLUDED.discoverable,updated_at=clock_timestamp()
+ WHERE shutterbud.profiles.status='active' RETURNING `+projection,subject,v.Handle,v.DisplayName,v.Bio,v.Classification,v.Public,v.Discoverable))
+  if errors.Is(e,sql.ErrNoRows){deny(w,403);return};if e!=nil{dbError(w,e);return};reply(w,200,p)
+ case r.URL.Path=="/api/v1/me/lifecycle"&&r.Method=="POST":
+  var v struct{Action string `json:"action"`};if !strict(w,r,&v){deny(w,400);return}
+  var query string
+  switch v.Action{
+  case "deactivate":query="UPDATE shutterbud.profiles SET status='deactivated',public=false,discoverable=false,updated_at=clock_timestamp() WHERE subject=$1 AND status='active'"
+  case "reactivate":query="UPDATE shutterbud.profiles SET status='active',public=false,discoverable=false,updated_at=clock_timestamp() WHERE subject=$1 AND status='deactivated'"
+  case "delete":query="UPDATE shutterbud.profiles SET status='deleted',public=false,discoverable=false,display_name='',bio='',classification='personal',updated_at=clock_timestamp() WHERE subject=$1 AND status IN ('active','deactivated')"
+  default:deny(w,400);return}
+  result,e:=h.db.ExecContext(ctx,query,subject);if e!=nil{dbError(w,e);return};n,e:=result.RowsAffected();if e!=nil{deny(w,503);return};if n!=1{deny(w,403);return};reply(w,200,map[string]bool{"updated":true})
+ case strings.HasPrefix(r.URL.Path,"/api/v1/profiles/")&&r.Method=="GET":
+  handle:=strings.TrimPrefix(r.URL.Path,"/api/v1/profiles/");if !handleRE.MatchString(handle){deny(w,404);return}
+  // Public preference is scoped to authenticated app viewers during SB-03. Discovery is not yet enabled.
+  p,e:=scan(h.db.QueryRowContext(ctx,"SELECT "+projection+" FROM shutterbud.profiles WHERE handle=$1 AND status='active' AND (subject=$2 OR public)",handle,subject));if e!=nil{dbError(w,e);return}
+  reply(w,200,struct{Handle string `json:"handle"`;DisplayName string `json:"displayName"`;Bio string `json:"bio"`;Classification string `json:"classification"`}{p.Handle,p.DisplayName,p.Bio,p.Classification})
+ default:deny(w,404)
+ }
+}

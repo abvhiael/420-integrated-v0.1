@@ -56,6 +56,12 @@
       "name": "SmokeSignals",
       "origin": "https://smokesignals.420integrated.org",
       "capability": "account-only"
+    },
+    {
+      "id": "shutterbud",
+      "name": "ShutterBud",
+      "origin": "https://shutterbud.420integrated.org",
+      "capability": "account-only"
     }
   ]
 }

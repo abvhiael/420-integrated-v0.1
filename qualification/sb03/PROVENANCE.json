@@ -1,0 +1,28 @@
+{
+  "qualified_commit": "75131dae987a10c755025d0f86a4fcc8e89b6e6b",
+  "workflow_run": 51444259801,
+  "job": 158969271739,
+  "conclusion": "success",
+  "artifact": {
+    "id": 17709057455,
+    "bytes": 1101,
+    "sha256": "4164f2b6d3a9c60f756cf0d0c6b57206bea8a2afe5845b18a53304c92140caa6",
+    "members": 4,
+    "member_checksums": 3
+  },
+  "tests": {
+    "unit": 4,
+    "integration": 3,
+    "passed": 7
+  },
+  "qualification": "Restricted local account service, disposable central and app PostgreSQL databases; no live deployment",
+  "verification": "PASS: independent repository retrieval returned original ZIP and extracted members; locally recomputed SHA-256, ZIP CRC, exact qualified HEAD, and Git blob identities matched the original downloaded artifact.",
+  "archive_commit": "03c28fe9f06b666d625ce15f4f2654781c0d3fb5",
+  "readback": {
+    "zip": "2c5cdc93cb109cf5f615cfe28a85fcc72d81ea28",
+    "head": "1b70c6be07c243820a5a015e90ac296cae191ce6",
+    "unit": "1b6a42ad5ae3d6bd5f4638a90026cd0eeee27482",
+    "integration": "903b4a4a349f60ddfb468638e918c16957755c3c",
+    "checksums": "ddb62ffc2de4234eb45e958b18f6823157c76051"
+  }
+}

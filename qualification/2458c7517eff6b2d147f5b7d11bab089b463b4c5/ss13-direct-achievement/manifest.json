@@ -1,0 +1,16 @@
+{
+  "source": "2458c7517eff6b2d147f5b7d11bab089b463b4c5",
+  "runId": 51223029488,
+  "artifactId": 17617655898,
+  "decodedSHA256": "931a73df87a4d1eee07ee96a31872ea551242751da5fabd814c0d66c608bd64c",
+  "decodedBytes": 1388,
+  "internalChecksums": 4,
+  "encoding": "base64 of original ZIP",
+  "verified": [
+    "GitHub digest",
+    "ZIP CRC",
+    "internal SHA256",
+    "source.txt"
+  ],
+  "scope": "Actual authenticated BongGoggles to SmokeSignals application composition, four other source HTTP integrations and achievement consent UI."
+}

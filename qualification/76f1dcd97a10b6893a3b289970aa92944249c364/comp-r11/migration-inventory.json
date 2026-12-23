@@ -1,0 +1,66 @@
+{
+  "LegacyStandalone": {
+    "0001_publication_fences.sql": "320ba6c334b4eb8f4c040ef528bd6331cb5c2426e3a3e854b2fc7b9d0ae6b509",
+    "0002_author_drafts.sql": "5172965d43df52b1558e14846258f7e90b37583a2e9d509785a3458e58a9db96",
+    "0003_independent_reviews.sql": "379b3b8bb92f8500feb37b3f634d7c4e71454232e76f2fecb8d6536f93250b12",
+    "0004_auditor_access.sql": "4780cad20ba3270a9c15ed4d8dc8b9b3996398aaa5b568cfce02a06a2d59b5e5"
+  },
+  "RuntimeLedger": [
+    {
+      "Version": 1,
+      "Name": "publication",
+      "Checksum": "f06082fd485a920e44d0cec945bcc130cc216daeb25685f6b218f90224c22f33"
+    },
+    {
+      "Version": 2,
+      "Name": "author",
+      "Checksum": "5172965d43df52b1558e14846258f7e90b37583a2e9d509785a3458e58a9db96"
+    },
+    {
+      "Version": 3,
+      "Name": "review",
+      "Checksum": "379b3b8bb92f8500feb37b3f634d7c4e71454232e76f2fecb8d6536f93250b12"
+    },
+    {
+      "Version": 4,
+      "Name": "audit",
+      "Checksum": "4780cad20ba3270a9c15ed4d8dc8b9b3996398aaa5b568cfce02a06a2d59b5e5"
+    },
+    {
+      "Version": 5,
+      "Name": "protected-storage",
+      "Checksum": "35f72050c486756bafb0534f5618398e278b9b4ab867d6acc8d0370460af4ef4"
+    },
+    {
+      "Version": 6,
+      "Name": "durable-activation",
+      "Checksum": "44d8e634db8a8fce0c24be609bf3a7ae9655f3dbfcfd2eb9813b3cf91e1052ec"
+    },
+    {
+      "Version": 7,
+      "Name": "capacity",
+      "Checksum": "191ba2bce241685baf13c558956eee2daffca196cf65058c4b596d5a6d13557a"
+    },
+    {
+      "Version": 8,
+      "Name": "privacy",
+      "Checksum": "f7841664758009c855a808b055bee6cb30893aa3824b10b7458254a34e576b05"
+    },
+    {
+      "Version": 9,
+      "Name": "telemetry",
+      "Checksum": "644afb95f30f3fed8041a7fcfc63dc28661e269d670c409e0beee49c0219509d"
+    },
+    {
+      "Version": 10,
+      "Name": "receipt-challenges",
+      "Checksum": "9cc480ffbcd1507b7eceb5e56a62fe1e6a944d7492e074085083dffb6a1fa675"
+    },
+    {
+      "Version": 11,
+      "Name": "recovery",
+      "Checksum": "ce7c5d28e348b0913babccdb99a58da63c452262d8e3f3b9f642e910913ee655"
+    }
+  ],
+  "ExternalRecoverySchemaSHA256": "334645f5581ecb4eb3240a8725a506bdc653953ac1d0e9d36c681a6037626ef1"
+}

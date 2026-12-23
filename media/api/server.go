@@ -35,6 +35,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /v1/status", s.handleStatus)
 	mux.HandleFunc("GET /v1/capabilities", s.handleCapabilities)
 	mux.HandleFunc("GET /v1/compatibility", s.handleCompatibility)
+	mux.HandleFunc("GET /v1/ecosystem-shares/{id}", s.handleEcosystemShare)
 	mux.HandleFunc("GET /v1/assets", s.handleListAssets)
 	mux.HandleFunc("GET /v1/assets/{id}", s.handleGetAsset)
 	mux.HandleFunc("POST /v1/uploads/prepare", s.handlePrepareUpload)

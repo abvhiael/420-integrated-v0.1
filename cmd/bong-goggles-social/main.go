@@ -244,6 +244,7 @@ func main(){
  // GO-10: the readiness gate is explicit and checks the same runtime DB,
  // canonical rules registry and bounded Go worker used by production matches.
  var goWorkerHealthy atomic.Int64
+ if os.Getenv("SOCIAL420_ECOSYSTEM_SHARES")=="enabled"{ctx,cancel:=context.WithTimeout(context.Background(),8*time.Second);e:=handler.EnableEcosystemShares(ctx);cancel();if e!=nil{log.Fatal("ecosystem shares grants unavailable")}}
  goProduction:=os.Getenv("SOCIAL420_GO_MODE")=="production"
  if goProduction{
   ctx,done:=context.WithTimeout(context.Background(),10*time.Second)

@@ -46,10 +46,11 @@ func filterPlaces(ctx context.Context,places []model.Place,tenant string,policy 
    q.Places=append(q.Places,complianceauth.R10Place{ID:p.ID,Region:p.Region,Country:p.Country,Category:string(p.Category),Precision:string(p.Precision),Version:p.Version,PublicDigest:complianceauth.Digest(raw)})
   }
   result,e:=policy.ReadDiscovery(ctx,q)
-  if e!=nil||result.TransactionAuthorized||!time.Now().Before(result.ExpiresAt){return nil,errors.New("current discovery policy unavailable")}
+  if e!=nil||result.TransactionAuthorized||!time.Now().Before(result.ExpiresAt)||!complianceauth.ValidPublicationFence(result.Fence,time.Now().UTC()){return nil,errors.New("current discovery policy unavailable")}
   if fence.Scope!=""&&(fence.Scope!=result.Fence.Scope||fence.Sequence!=result.Fence.Sequence||fence.RevocationEpoch!=result.Fence.RevocationEpoch||fence.PolicyDigest!=result.Fence.PolicyDigest||fence.DependencyDigest!=result.Fence.DependencyDigest){return nil,errors.New("discovery publication changed")}
   fence=result.Fence;if expiry.IsZero()||result.ExpiresAt.Before(expiry){expiry=result.ExpiresAt}
-  visible:=map[string]bool{};for _,id:=range result.VisibleIDs{visible[id]=true}
+  allowed:=map[string]bool{};for _,p:=range batch{allowed[p.ID]=true}
+  visible:=map[string]bool{};for _,id:=range result.VisibleIDs{if !allowed[id]||visible[id]{return nil,errors.New("invalid discovery response")};visible[id]=true}
   for _,p:=range batch{if visible[p.ID]{out=append(out,p)}}
  }
  if !expiry.IsZero()&&!time.Now().Before(expiry)||ctx.Err()!=nil{return nil,errors.New("discovery policy expired")}

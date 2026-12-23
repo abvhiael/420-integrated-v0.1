@@ -1,7 +1,7 @@
 package complianceauth
 import ("testing";"time")
 func r10FixtureRequest(tenant,consumer string)R10DiscoveryRequest{
- return R10DiscoveryRequest{Tenant:tenant,Consumer:consumer,Challenge:Digest([]byte("challenge")),Places:[]R10Place{{ID:"place-1",Region:"BC",Country:"CA",Category:"venue",Precision:"APPROXIMATE_AREA",PublicDigest:Digest([]byte("public")),Version:1}}}
+ return R10DiscoveryRequest{Tenant:tenant,Consumer:consumer,Challenge:Digest([]byte("challenge")),Places:[]R10Place{{ID:"place-1",Region:"BC",Country:"CA",Category:"VENUE",Precision:"APPROXIMATE_AREA",PublicDigest:Digest([]byte("public")),Version:1}}}
 }
 func r10FixtureEvidence(r R10DiscoveryRequest,f PublicationFence,jurisdiction string,now time.Time)R10DiscoveryEvidence{
  e:=R10DiscoveryEvidence{Binding:r08Digest(r),Tenant:r.Tenant,Consumer:r.Consumer,Fence:f,ObservedAt:now}

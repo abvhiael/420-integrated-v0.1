@@ -54,4 +54,24 @@ contract SmokeSignalsAttention420Test is AttentionGenesis420Test {
         gate.setExcluded(id,USER,false);vm.prank(USER);gate.setAppConsent(false);
         _submit(id,keccak256("one"),true);
     }
+    function testSS17RelayAndBeneficiarySubstitution() public {
+        _gate();bytes32 id=_new();vm.warp(NOW+1);
+        (,bytes32 key,)=consent.effectiveConsent(USER,id);
+        (,uint64 ar,)=gate.appConsent(USER);
+        AttentionConsentRegistry420.Consent memory g=consent.globalConsent(USER);
+        bytes32 engagement=keccak256("ss17 engagement");
+        bytes32 evidence=keccak256("ss17 evidence");
+        vm.expectRevert(SmokeSignalsAttentionVerifier420.Denied.selector);
+        vm.prank(SPONSOR);gate.commit(id,USER,SUBJECT,uint64(block.timestamp),engagement,evidence,key,ar,g.revision);
+        vm.expectRevert(SmokeSignalsAttentionVerifier420.Denied.selector);
+        vm.prank(VERIFIER);gate.commit(id,USER,keccak256("substituted subject"),uint64(block.timestamp),engagement,evidence,key,ar,g.revision);
+        vm.expectRevert(SmokeSignalsAttentionVerifier420.Denied.selector);
+        vm.prank(VERIFIER);gate.commit(id,SPONSOR,SUBJECT,uint64(block.timestamp),engagement,evidence,key,ar,g.revision);
+        require(!gate.usedEngagement(engagement));
+        require(treasury.campaignFunds(id).reserved==0);
+        bytes32 proof=_submit(id,engagement,false);
+        require(proofs.proof(proof).account==USER);
+        require(treasury.campaignFunds(id).reserved==0.01 ether);
+        require(gate.usedEngagement(engagement));
+    }
 }

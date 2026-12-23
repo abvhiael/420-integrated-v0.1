@@ -1,0 +1,139 @@
+name: SS-17 affected security and economic integrity
+on:
+  push:
+    branches: ['feature/smoke-signals-ss17']
+    paths: ['.github/workflows/ss17-security.yml']
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Provision bounded media processors and deterministic signature database
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
+          python3 -c 'from pathlib import Path; import os; Path(os.environ["RUNNER_TEMP"],"ss17-test.ndb").write_text("SmokeSignals.Qualification.Reject:0:*:"+"SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".encode().hex()+"\n")'
+          echo "SS_MEDIA_SCAN_DB=$RUNNER_TEMP/ss17-test.ndb" >> "$GITHUB_ENV"
+      - name: Actual PostgreSQL security, isolation, concurrency and consent
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss17-app"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          go test -race -tags ss04_integration -count=1 -v -timeout 6m ./services/smoke-signals -run '^(TestSS17(StrictRequestBoundary|SearchAndMediaBoundary|ConcurrentRewardAndConsent)|TestSS04(PostgreSQLPublicationsAndVisibility|SchedulingConcurrencyAndLifecycle|RestrictedRuntimeGrants)|TestSS05EngagementVisibilityAndReplay|TestSS07(ScannerGate|MediaSanitization|RichLifecycle)|TestSS10RewardSource|TestSS11PrivateObservationJournal|TestSS12PremiumIsolationAndImmutableTerms|TestSS14(CommunityAndAbuseReview|EngagementChurnRate))$' | tee "$d/application.txt"
+          test "$(grep -c '^--- PASS: TestSS' "$d/application.txt")" -eq 15
+          go test -race -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^(TestSS03Actual420IDProfileLifecycle|TestSS04ActualPublishingHTTP|TestSS05ActualSocialHTTP|TestSS07ActualRichHTTP|TestSS16ActualNativeSessionAndRecovery)$' | tee "$d/identity.txt"
+          test "$(grep -c '^--- PASS: TestSS' "$d/identity.txt")" -eq 5
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss17-app"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss17-application
+          path: ${{ runner.temp }}/ss17-app
+          if-no-files-found: error
+  economics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Actual canonical contract dependency closure only
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss17-economics"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          export SS17_ROOT="$RUNNER_TEMP/ss17-contracts"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path("contracts").resolve()
+          dst=pathlib.Path(os.environ["SS17_ROOT"]);dst.mkdir()
+          queue=[src/"test"/n for n in ("SmokeSignalsAttention420.t.sol","SmokeSignalsCreatorRewards420.t.sol")]
+          seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          PY
+          forge test --root "$SS17_ROOT" --match-contract '^SmokeSignalsAttention420Test$' --match-test '^testSS(11|17)' -vv | tee "$d/attention.txt"
+          test "$(grep -c '\[PASS\] testSS' "$d/attention.txt")" -eq 4
+          forge test --root "$SS17_ROOT" --match-test '^(testCanonicalLifecycleAndClaimAfterPause|testSponsorFullFundingAndActivation|testBypassDuplicateCrossCampaignAndExpired|testHistoricalSourceRemainsSpentAfterEdit|testFundingRequiresApprovalAndUnexpiredUnpausedCampaign|testConsentRevocationAndCooldown|testCrossAppActualAdapters)$' -vv | tee "$d/rewards.txt"
+          test "$(grep -c '\[PASS\] test' "$d/rewards.txt")" -eq 7
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss17-economics"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss17-economics
+          path: ${{ runner.temp }}/ss17-economics
+          if-no-files-found: error
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Audit actual SmokeSignals executable dependency reachability
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss17-dependencies"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          go version > "$d/go-version.txt"
+          go list -deps -json ./cmd/smoke-signals > "$d/dependencies.json"
+          go mod verify | tee "$d/module-integrity.txt"
+          go vet ./cmd/smoke-signals ./services/smoke-signals | tee "$d/vet.txt"
+          GOBIN="$RUNNER_TEMP/ss17-tools" go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          "$RUNNER_TEMP/ss17-tools/govulncheck" ./cmd/smoke-signals | tee "$d/vulnerabilities.txt"
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss17-dependencies"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss17-dependencies
+          path: ${{ runner.temp }}/ss17-dependencies
+          if-no-files-found: error

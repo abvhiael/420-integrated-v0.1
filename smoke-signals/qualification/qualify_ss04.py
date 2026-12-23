@@ -44,10 +44,18 @@ def main():
         try:
             context=browser.new_context(ignore_https_errors=True,viewport={"width":1440,"height":900},device_scale_factor=1,reduced_motion="reduce")
             page=context.new_page();page.on("pageerror",lambda e:errors.append(str(e)))
+            dialogs=[]
+            if os.environ.get("SS17_BROWSER_SECURITY_ONLY")=="1":
+                page.on("dialog",lambda d:(dialogs.append(d.message),d.dismiss()))
             sign_in(page)
             # Actual shell link into the real publishing workspace.
-            page.goto(ORIGIN+"/index.html#/home")
-            page.get_by_role("link",name="Open signal publishing").click()
+            if os.environ.get("SS17_BROWSER_SECURITY_ONLY")=="1":
+                # The current home feed no longer carries the SS04 promotional link.
+                # Exercise the actual published compose route, not the obsolete link.
+                page.goto(ORIGIN+"/signals.html#/new")
+            else:
+                page.goto(ORIGIN+"/index.html#/home")
+                page.get_by_role("link",name="Open signal publishing").click()
             expect(page.get_by_role("heading",name="Compose signal")).to_be_visible()
             first="Hello #日本語 @friend_1 🌿 https://example.org/path <img src=x onerror=alert(1)>"
             field(page).fill("🌿"*421)
@@ -75,6 +83,18 @@ def main():
             expect(card(page).get_by_text("#日本語",exact=True)).to_be_visible()
             expect(card(page).get_by_role("link",name="@friend_1")).to_have_attribute("href","account.html#/profile/friend_1")
             expect(card(page).get_by_role("link",name="Signal 2 of 2")).to_be_visible()
+            if os.environ.get("SS17_BROWSER_SECURITY_ONLY")=="1":
+                guest=browser.new_context(ignore_https_errors=True);gpage=guest.new_page()
+                gpage.on("dialog",lambda d:(dialogs.append(d.message),d.dismiss()))
+                response=gpage.goto(saved)
+                assert response is not None and "script-src 'self'" in response.headers.get("content-security-policy","")
+                expect(card(gpage).locator(".signal-text").first).to_have_text(first)
+                expect(card(gpage).locator("img,script")).to_have_count(0)
+                expect(gpage.get_by_role("heading",name="Edit signal")).to_have_count(0)
+                assert not dialogs and not errors,(dialogs,errors)
+                guest.close();context.close()
+                (OUT/"browser.json").write_text(json.dumps({"actual_http":True,"stored_xss_text_only":True,"csp":True,"guest_no_owner_editor":True,"dialogs":0},indent=2)+"\n")
+                return
             field(page).fill("Edited "+first);button(page,"Save changes").click()
             expect(card(page).locator(".signal-text").first).to_have_text("Edited "+first)
             button(page,"Show edit history").click()

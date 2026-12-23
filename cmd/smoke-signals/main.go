@@ -3,13 +3,12 @@ import(
  "context"
  "database/sql"
  "encoding/base64"
- "encoding/json"
  "log"
  "net"
  "net/http"
- "net/url"
  "os"
  "path/filepath"
+ "runtime"
  "strings"
  "time"
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
@@ -19,32 +18,25 @@ import(
 )
 func require(k string)string{v:=os.Getenv(k);if v==""{log.Fatal("missing "+k)};return v}
 func db(name string)*sql.DB{
- raw:=require(name);u,e:=url.Parse(raw)
- if e!=nil||u.User==nil||u.Hostname()==""||u.Fragment!=""||(u.Scheme!="postgres"&&u.Scheme!="postgresql")||u.Query().Get("sslmode")!="verify-full"||len(u.Query()["sslmode"])!=1{log.Fatal("unsafe database configuration")}
- for k,v:=range u.Query(){if len(v)!=1||(k!="sslmode"&&k!="sslrootcert"&&k!="connect_timeout"&&k!="application_name"){log.Fatal("unsafe database option")}}
+ raw:=require(name);if !validDatabaseDSN(raw){log.Fatal("unsafe database configuration")}
  d,e:=sql.Open("postgres",raw);if e!=nil{log.Fatal("database open failed")};d.SetMaxOpenConns(12);d.SetMaxIdleConns(4);d.SetConnMaxLifetime(10*time.Minute);return d
 }
 // Optional advertising configuration must never take ordinary social access down.
 func sponsoredConfig(ctx context.Context,h *ss.Handler,d *sql.DB,path string)*sql.DB{
- st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{return nil}
- raw,e:=os.ReadFile(path);var cfg ss.SponsoredConfig;if e!=nil||json.Unmarshal(raw,&cfg)!=nil{return nil}
- dsn:=os.Getenv("SS_SPONSORED_IDENTITY_DATABASE_URL");u,e:=url.Parse(dsn)
- if e!=nil||u.User==nil||u.Hostname()==""||u.Fragment!=""||(u.Scheme!="postgres"&&u.Scheme!="postgresql")||u.Query().Get("sslmode")!="verify-full"||len(u.Query()["sslmode"])!=1{return nil}
- for k,v:=range u.Query(){if len(v)!=1||(k!="sslmode"&&k!="sslrootcert"&&k!="connect_timeout"&&k!="application_name"){return nil}}
+ var cfg ss.SponsoredConfig;if !readPrivateConfig(path,&cfg){return nil}
+ dsn:=os.Getenv("SS_SPONSORED_IDENTITY_DATABASE_URL");if !validDatabaseDSN(dsn){return nil}
  identity,e:=sql.Open("postgres",dsn);if e!=nil{return nil};identity.SetMaxOpenConns(4);identity.SetMaxIdleConns(2)
  cfg.Identity=identity;if ss.SponsoredReady(ctx,d)!=nil||h.ConfigureSponsored(cfg)!=nil{identity.Close();return nil};return identity
 }
 func commerceConfig(ctx context.Context,h *ss.Handler,d *sql.DB,path string)*sql.DB{
- st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{return nil}
- raw,e:=os.ReadFile(path);var cfg ss.CommerceConfig;if e!=nil||json.Unmarshal(raw,&cfg)!=nil{return nil}
- dsn:=os.Getenv("SS_COMMERCE_IDENTITY_DATABASE_URL");u,e:=url.Parse(dsn)
- if e!=nil||u.User==nil||u.Hostname()==""||u.Fragment!=""||(u.Scheme!="postgres"&&u.Scheme!="postgresql")||u.Query().Get("sslmode")!="verify-full"||len(u.Query()["sslmode"])!=1{return nil}
- for k,v:=range u.Query(){if len(v)!=1||(k!="sslmode"&&k!="sslrootcert"&&k!="connect_timeout"&&k!="application_name"){return nil}}
+ var cfg ss.CommerceConfig;if !readPrivateConfig(path,&cfg){return nil}
+ dsn:=os.Getenv("SS_COMMERCE_IDENTITY_DATABASE_URL");if !validDatabaseDSN(dsn){return nil}
  identity,e:=sql.Open("postgres",dsn);if e!=nil{return nil};identity.SetMaxOpenConns(4);identity.SetMaxIdleConns(2)
  cfg.Identity=identity;if ss.StudioReady(ctx,d)!=nil||h.ConfigureCommerce(cfg)!=nil{identity.Close();return nil};return identity
 }
 func secret(k string)[]byte{v,e:=base64.RawURLEncoding.Strict().DecodeString(require(k));if e!=nil||len(v)!=32{log.Fatal("invalid "+k)};return v}
 func main(){
+ if !validSecurityToolchain(runtime.Version()){log.Fatal("SmokeSignals requires a qualified Go toolchain (go1.26.12 or later)")}
  ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
  if len(os.Args)==2&&os.Args[1]=="migrate"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if gateway.Migrate(ctx,d)!=nil||ss.Migrate(ctx,d)!=nil{log.Fatal("migration failed")};return}
  if len(os.Args)==2&&os.Args[1]=="purge-safety-evidence"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if _,e:=ss.PurgeSafetyEvidence(ctx,d);e!=nil{log.Fatal("safety retention purge failed")};return}
@@ -55,9 +47,9 @@ func main(){
  if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.NotificationsReady(ctx,d)!=nil||ss.MessengerReady(ctx,d)!=nil||ss.RewardsReady(ctx,d)!=nil||ss.StudioReady(ctx,d)!=nil||ss.CommunitiesReady(ctx,d)!=nil||ss.SafetyReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
  h,e:=ss.New(d,g);if e!=nil{log.Fatal("profile handler configuration failed")}
  if a,b:=os.Getenv("SS_SEARCH_PROJECTION_CREDENTIAL"),os.Getenv("SS_ANALYTICS_PROJECTION_CREDENTIAL");a!=""||b!=""{if h.ConfigureEcosystemProjection(ss.EcosystemProjectionConfig{SearchCredential:a,AnalyticsCredential:b})!=nil{log.Print("ecosystem projection disabled: invalid scoped credentials")}}
- if path:=os.Getenv("SS_ECOSYSTEM_REGISTRY_CONFIG");path!=""{st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Print("ecosystem registry disabled: invalid config")}else{raw,e:=os.ReadFile(path);var cfg ss.EcosystemRegistryConfig;if e!=nil||json.Unmarshal(raw,&cfg)!=nil||h.ConfigureEcosystemRegistry(cfg)!=nil{log.Print("ecosystem registry disabled: invalid binding")}}}
- if path:=os.Getenv("SS_SAFETY_AUTHORITY_CONFIG");path!=""{st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe safety authority config")};raw,e:=os.ReadFile(path);var cfg smokesafety.Config;if e!=nil||json.Unmarshal(raw,&cfg)!=nil{log.Fatal("invalid safety authority config")};identity:=db("SS_SAFETY_IDENTITY_DATABASE_URL");defer identity.Close();cfg.IdentityDB=identity;authority,e:=smokesafety.New(cfg,nil);if e!=nil||authority.Ready(ctx)!=nil||h.ConfigureSafetyAuthority(authority)!=nil{log.Fatal("invalid safety authority binding")}}
- if path:=os.Getenv("SS_COMMUNITY_SOURCES_CONFIG");path!=""{raw,e:=os.ReadFile(path);var sources map[string]ss.CommunitySource;if e!=nil||json.Unmarshal(raw,&sources)!=nil||h.ConfigureCommunitySources(sources)!=nil{log.Fatal("community source configuration rejected")}}
+ if path:=os.Getenv("SS_ECOSYSTEM_REGISTRY_CONFIG");path!=""{var cfg ss.EcosystemRegistryConfig;if !readPrivateConfig(path,&cfg)||h.ConfigureEcosystemRegistry(cfg)!=nil{log.Print("ecosystem registry disabled: invalid binding")}}
+ if path:=os.Getenv("SS_SAFETY_AUTHORITY_CONFIG");path!=""{var cfg smokesafety.Config;if !readPrivateConfig(path,&cfg){log.Fatal("invalid safety authority config")};identity:=db("SS_SAFETY_IDENTITY_DATABASE_URL");defer identity.Close();cfg.IdentityDB=identity;authority,e:=smokesafety.New(cfg,nil);if e!=nil||authority.Ready(ctx)!=nil||h.ConfigureSafetyAuthority(authority)!=nil{log.Fatal("invalid safety authority binding")}}
+ if path:=os.Getenv("SS_COMMUNITY_SOURCES_CONFIG");path!=""{var sources map[string]ss.CommunitySource;if !readPrivateConfig(path,&sources)||h.ConfigureCommunitySources(sources)!=nil{log.Fatal("community source configuration rejected")}}
  if path:=os.Getenv("SS_COMMERCE_CONFIG");path!=""{
   if identity:=commerceConfig(ctx,h,d,path);identity!=nil{defer identity.Close()}else{log.Print("commerce configuration rejected; paid features disabled")}
  }
@@ -65,24 +57,20 @@ func main(){
   if identity:=sponsoredConfig(ctx,h,d,path);identity!=nil{defer identity.Close()}else{log.Print("sponsored configuration rejected; advertising disabled")}
  }
  if path:=os.Getenv("SS_REWARDS_CONFIG");path!=""{
-  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe reward config")}
-  raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("reward config unavailable")};var cfg ss.RewardConfig
-  if json.Unmarshal(raw,&cfg)!=nil||h.ConfigureRewards(cfg)!=nil{log.Fatal("reward configuration rejected")}
+  var cfg ss.RewardConfig
+  if !readPrivateConfig(path,&cfg)||h.ConfigureRewards(cfg)!=nil{log.Fatal("reward configuration rejected")}
  }
  if path:=os.Getenv("SS_MESSENGER_CONFIG");path!=""{
-  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe Messenger config")}
-  raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("Messenger config unavailable")};var cfg ss.MessengerConfig
-  if json.Unmarshal(raw,&cfg)!=nil||h.ConfigureMessenger(cfg)!=nil{log.Fatal("Messenger configuration rejected")}
+  var cfg ss.MessengerConfig
+  if !readPrivateConfig(path,&cfg)||h.ConfigureMessenger(cfg)!=nil{log.Fatal("Messenger configuration rejected")}
  }
  if path:=os.Getenv("SS_MOBILE_PUSH_CONFIG");path!=""{
-  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe mobile push config")}
-  raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("mobile push config unavailable")};var cfg ss.MobilePushConfig
-  if json.Unmarshal(raw,&cfg)!=nil||h.ConfigureMobilePush(cfg)!=nil{log.Fatal("mobile push configuration rejected")}
+  var cfg ss.MobilePushConfig
+  if !readPrivateConfig(path,&cfg)||h.ConfigureMobilePush(cfg)!=nil{log.Fatal("mobile push configuration rejected")}
  }
  if path:=os.Getenv("SS_NOTICE_CONFIG");path!=""{
-  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe notification config")}
-  raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("notification config unavailable")};var cfg ss.NoticeDeliveryConfig
-  if json.Unmarshal(raw,&cfg)!=nil||h.ConfigureNoticeDelivery(cfg)!=nil{log.Fatal("notification configuration rejected")}
+  var cfg ss.NoticeDeliveryConfig
+  if !readPrivateConfig(path,&cfg)||h.ConfigureNoticeDelivery(cfg)!=nil{log.Fatal("notification configuration rejected")}
   go func(){for range time.NewTicker(10*time.Second).C{c,done:=context.WithTimeout(context.Background(),20*time.Second);if err:=h.RunNoticeDelivery(c);err!=nil{log.Print("notification delivery unavailable")};done();c,done=context.WithTimeout(context.Background(),50*time.Second);if err:=h.RunRewardNoticeDelivery(c);err!=nil{log.Print("reward notification delivery unavailable")};done()}}()
  }
  dist:=require("SS_DIST");for _,name:=range []string{"account.html","signals.html","social.html"}{if f,e:=os.Stat(filepath.Join(dist,name));e!=nil||!f.Mode().IsRegular(){log.Fatal("qualified publication missing")}}

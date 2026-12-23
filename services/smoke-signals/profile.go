@@ -82,14 +82,7 @@ func scan(s scanner)(Profile,error){var p Profile;e:=s.Scan(&p.Handle,&p.Display
 func reply(w http.ResponseWriter,n int,v any){w.Header().Set("Content-Type","application/json; charset=utf-8");w.WriteHeader(n);_ =json.NewEncoder(w).Encode(v)}
 func deny(w http.ResponseWriter,n int){reply(w,n,map[string]string{"error":http.StatusText(n)})}
 func dbError(w http.ResponseWriter,e error){var p *pq.Error;if errors.Is(e,sql.ErrNoRows){deny(w,404)}else if errors.As(e,&p)&&p.Code=="23505"{deny(w,409)}else{deny(w,503)}}
-func strict(r *http.Request,out any)bool{
- if r.Header.Get("Content-Type")!="application/json"||r.Header.Get("Content-Encoding")!=""{return false}
- b,e:=io.ReadAll(io.LimitReader(r.Body,8193));if e!=nil||len(b)>8192{return false}
- d:=json.NewDecoder(bytes.NewReader(b));first,e:=d.Token();if e!=nil||first!=json.Delim('{'){return false}
- keys:=map[string]bool{};for d.More(){k,e:=d.Token();s,ok:=k.(string);if e!=nil||!ok{return false};s=strings.ToLower(s);if keys[s]{return false};keys[s]=true;var v json.RawMessage;if d.Decode(&v)!=nil{return false}}
- last,e:=d.Token();if e!=nil||last!=json.Delim('}')||d.Decode(new(any))!=io.EOF{return false}
- d=json.NewDecoder(bytes.NewReader(b));d.DisallowUnknownFields();return d.Decode(out)==nil&&d.Decode(new(any))==io.EOF
-}
+func strict(r *http.Request,out any)bool{return strictJSON(r,out,8192)}
 func normalizeMedia(r *http.Request)([]byte,error){
  typ:=r.Header.Get("Content-Type");if (typ!="image/png"&&typ!="image/jpeg")||r.Header.Get("Content-Encoding")!=""{return nil,ErrInvalid}
  raw,e:=io.ReadAll(io.LimitReader(r.Body,maxMedia+1));if e!=nil||len(raw)>maxMedia{return nil,ErrInvalid}
@@ -110,7 +103,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if path=="safety"||strings.HasPrefix(path,"safety/"){h.serveSafety(w,r,path);return}
  // Restrictions are checked before any authenticated application mutation.
  // Identity logout and account deletion remain independently available.
- if r.Method!="GET"&&r.Method!="HEAD"&&!strings.HasPrefix(path,"internal/")&&path!="me/lifecycle"&&path!="studio/cancel"&&path!="studio/disable-offer"&&path!="studio/withdraw-premium"&&path!="studio/disable-business"&&path!="sponsored/consent"&&path!="signals"&&path!="social/commands"{
+ if r.Method!="GET"&&r.Method!="HEAD"&&!strings.HasPrefix(path,"internal/")&&path!="me/lifecycle"&&path!="studio/cancel"&&path!="studio/disable-offer"&&path!="studio/withdraw-premium"&&path!="studio/disable-business"&&path!="sponsored/consent"&&path!="rewards/consent"&&path!="signals"&&path!="social/commands"{
   actor,e:=h.viewer(r);if e!=nil{deny(w,503);return}
   if actor!=""{var blocked bool;if e=h.db.QueryRowContext(ctx,"SELECT smoke_signals.safety_restricted($1)",actor).Scan(&blocked);e!=nil{deny(w,503);return};if blocked{deny(w,403);return}}
  }
@@ -130,7 +123,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if strings.HasPrefix(path,"social/"){h.serveSocial(w,r,path);return}
  if path=="signals"||strings.HasPrefix(path,"signals/")||path=="me/signals"{h.serveSignals(w,r,path);return}
  if r.Method=="GET"&&path=="profiles"{
-  q:=strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")));if len(q)>30||q!=""&&!regexp.MustCompile("^[a-z0-9_]+$").MatchString(q)||len(r.URL.Query())>1||len(r.URL.Query()["q"])>1{deny(w,400);return}
+  q,e:=profileSearchQuery(r.URL.RawQuery);if e!=nil{deny(w,400);return}
   viewer,e:=h.viewer(r);if e!=nil{deny(w,503);return}
   rows,e:=h.db.QueryContext(ctx,"SELECT "+projection+" FROM smoke_signals.profiles WHERE public AND status='active' AND smoke_signals.safety_visible('account',subject,$2) AND left(handle,length($1))=$1 AND NOT smoke_signals.is_blocked(subject,$2) AND NOT EXISTS(SELECT 1 FROM smoke_signals.mutes m WHERE m.actor=$2 AND m.target=subject) ORDER BY handle LIMIT 50",q,viewer);if e!=nil{dbError(w,e);return};defer rows.Close()
   result:=[]Profile{};for rows.Next(){p,e:=scan(rows);if e!=nil{dbError(w,e);return};result=append(result,p)};if rows.Err()!=nil{deny(w,503);return};reply(w,200,result);return

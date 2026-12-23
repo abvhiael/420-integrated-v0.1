@@ -1,0 +1,112 @@
+{
+  "schema": "420compliance-comp-r02-history/v1",
+  "baseline": "fc129f5960a6f9eaae2e893fc8e8d690f5adc15f",
+  "original_branch": "audit/420compliance-c01-1-inventory-20261009",
+  "original_branch_head": "c190dd6daa1b04c276dcfbd295bea201c98c3aec",
+  "original_pr": 602,
+  "original_pr_state": "CLOSED_UNMERGED",
+  "archive_examined": "4cf2fc1dafe24e4263159c3b637bbea4f5cdb98c",
+  "archive_result": "No matching original standalone artifact paths found in committed qualification namespace",
+  "original_branch_actions_result": "zero runs returned by branch listing",
+  "additional_known_c076_run": {
+    "implementation_sha": "f40e97c3a994554a91aef39f92ef3b1bd57a83f8",
+    "run_id": 38479150215,
+    "source": "https://github.com/abvhiael/420-integrated-v0.1/pull/602#issuecomment-6156723018",
+    "original_report": "PENDING",
+    "current_api": "HTTP_404",
+    "scope": "checkpoint only, not complete disaster recovery"
+  },
+  "records": [
+    {
+      "step": "C06.5",
+      "original_candidate_sha": "d95a740af08f64ac14aed737ee7377b27ce64ebc",
+      "workflow_path": ".github/workflows/420compliance-c01-level1.yml",
+      "workflow_git_blob": "d7618c161632d8b71906faf4e3f11c9924e61371",
+      "original_run_search": "NO_RETAINED_PUSH_RUN_RETURNED_FOR_CANDIDATE_SHA",
+      "original_artifact": "NOT_RECOVERED",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "canonical_scope": "Independent review, signatures, conflict queue, scope, revision and concurrent PostgreSQL writes",
+      "source_document": "docs/compliance/C06.5-INDEPENDENT-REVIEW.md",
+      "original_certificate_limit": "Original workflow definition is not proof of success",
+      "retained_level2": {
+        "step": "C06.9",
+        "run_id": 38339670328,
+        "job_id": 115107589314,
+        "disposition": "INTEGRATION_ONLY_NOT_STANDALONE"
+      }
+    },
+    {
+      "step": "C06.6",
+      "original_candidate_sha": "2e1a274141b989293ebc88781de1960e778bd56d",
+      "workflow_path": ".github/workflows/420compliance-c01-level1.yml",
+      "workflow_git_blob": "acbddea938231e2d5665c640c94f4a33ddb07e74",
+      "original_run_search": "NO_RETAINED_PUSH_RUN_RETURNED_FOR_CANDIDATE_SHA",
+      "original_artifact": "NOT_RECOVERED",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "canonical_scope": "Scoped status, scheduled publication, halt, key and source/affected-app status",
+      "source_document": "docs/compliance/C06.6-PUBLISHER-OPERATOR-CONTROLS.md",
+      "original_certificate_limit": "Original workflow definition is not proof of success",
+      "retained_level2": {
+        "step": "C06.9",
+        "run_id": 38339670328,
+        "job_id": 115107589314,
+        "disposition": "INTEGRATION_ONLY_NOT_STANDALONE"
+      }
+    },
+    {
+      "step": "C06.7",
+      "original_candidate_sha": "9a682afe0afed5acb4ad42c8a8add3f804c9ab96",
+      "workflow_path": ".github/workflows/420compliance-c01-level1.yml",
+      "workflow_git_blob": "b15ddfe9546b1c509aa3bc50a1d40638c55bc1a4",
+      "original_run_search": "NO_RETAINED_PUSH_RUN_RETURNED_FOR_CANDIDATE_SHA",
+      "original_artifact": "NOT_RECOVERED",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "canonical_scope": "Redacted export, case/role authorization, independent durable audit logging",
+      "source_document": "docs/compliance/C06.7-AUDITOR-EXPORT.md",
+      "original_certificate_limit": "Original workflow definition is not proof of success",
+      "retained_level2": {
+        "step": "C06.9",
+        "run_id": 38339670328,
+        "job_id": 115107589314,
+        "disposition": "INTEGRATION_ONLY_NOT_STANDALONE"
+      }
+    },
+    {
+      "step": "C06.8",
+      "original_candidate_sha": "8759e8af9238f6eba4b82abf86b35e8aab75568a",
+      "workflow_path": ".github/workflows/420compliance-c01-level1.yml",
+      "workflow_git_blob": "b01f8821ed94042df6a4572b4efc8bad7e0a92ec",
+      "original_run_search": "NO_RETAINED_PUSH_RUN_RETURNED_FOR_CANDIDATE_SHA",
+      "original_artifact": "NOT_RECOVERED",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "canonical_scope": "Device/gateway revocation, browser accessibility and responsive keyboard controls",
+      "source_document": "docs/compliance/C06.8-MOBILE-ACCESSIBILITY.md",
+      "original_certificate_limit": "Original workflow definition is not proof of success",
+      "retained_level2": {
+        "step": "C06.9",
+        "run_id": 38339670328,
+        "job_id": 115107589314,
+        "disposition": "INTEGRATION_ONLY_NOT_STANDALONE"
+      }
+    },
+    {
+      "step": "C07.6",
+      "original_candidate_sha": "553e54cb3c93eb89d369616b7f6d88def339b225",
+      "workflow_path": ".github/workflows/420compliance-c01-level1.yml",
+      "workflow_git_blob": "368f693313654ce5b567b8d52f42b62636c13748",
+      "original_run_search": "NO_RETAINED_PUSH_RUN_RETURNED_FOR_CANDIDATE_SHA",
+      "original_artifact": "NOT_RECOVERED",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "canonical_scope": "Signed checkpoint, stale generation, independent authority, restore and privacy replay",
+      "source_document": "docs/compliance/C07.6-DISASTER-RECOVERY.md",
+      "original_certificate_limit": "CHECKPOINT_ONLY_NOT_STEP_CERTIFIED",
+      "retained_level2": {
+        "step": "C07.10",
+        "run_id": 38509769151,
+        "job_id": 115675566991,
+        "disposition": "INTEGRATION_ONLY_NOT_STANDALONE"
+      }
+    }
+  ],
+  "policy": "Preserve original NOT_VERIFIED disposition. Replacement evidence is separately identified at new exact implementation SHA; never relabel Level 2 or historical missing results."
+}

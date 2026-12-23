@@ -1,0 +1,51 @@
+{
+  "consolidated": {
+    "failures": 0,
+    "skips": 0,
+    "subtests": 169,
+    "tests": 31
+  },
+  "external_gates": "C09/C10 OPEN",
+  "final": {
+    "artifact": 17704052057,
+    "job": 158921058957,
+    "run": 51430265801,
+    "subtests": 165,
+    "tests": 18
+  },
+  "inherited_scope": "unchanged legacy review/private-session, general broker certificate/encryption, and rule-binding paths; final reruns changed signing inventory, actual role composition, durable correction and directly affected regressions",
+  "inherited_subtests": [
+    "TestC067AuditorHTTPAuthorizationAndCSRF/anonymous",
+    "TestC067AuditorHTTPAuthorizationAndCSRF/cross_origin",
+    "TestC067AuditorHTTPAuthorizationAndCSRF/noTLS",
+    "TestC067AuditorHTTPAuthorizationAndCSRF/wrong_csrf"
+  ],
+  "inherited_tests": [
+    "TestC038IndependentSignatureAuthorization",
+    "TestC038PublicationAcrossInstances",
+    "TestC042AuthorizedLifecycleIntegration",
+    "TestC042ReviewerQualificationDelegationMFAAndInvalidation",
+    "TestC064AuthorSessionAndFailureGates",
+    "TestC064AuthorWorkspaceSecurityAndEditing",
+    "TestC065IndependentReviewNegativeBoundary",
+    "TestC065ReviewConsoleFailsClosed",
+    "TestC066HTTPUnconfiguredAndAnonymousDenied",
+    "TestC067AuditorHTTPAuthorizationAndCSRF",
+    "TestC073CertificateRotationAndTimeout",
+    "TestC073ManagedEncryptionRotation",
+    "TestR05RuntimeRuleBindingAndExpiry"
+  ],
+  "initial": {
+    "artifact": 17704326478,
+    "job": 158917189569,
+    "run": 51429147147,
+    "sha": "2efaf5e055b354cd9be27359c19ab81d0c0ba82e",
+    "subtests": 167,
+    "tests": 26
+  },
+  "initial_workflow_validation_failure": 51429076241,
+  "production_release": false,
+  "qualified_sha": "386d88b425628d90b0d202472aec2a0e16e55e61",
+  "schema": "420compliance-comp-r07-retention/v1",
+  "scope": "CONTROLLED_REPOSITORY_IDENTITY_SIGNING_CORRECTION"
+}

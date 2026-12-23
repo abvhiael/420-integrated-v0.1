@@ -1,0 +1,59 @@
+test_actual_go_regional_receipt_and_challenge (doobr.storage.tests.test_r06_compliance_transport.RegionalVector.test_actual_go_regional_receipt_and_challenge) ... ok
+test_redirect_response_limits_and_timeout (doobr.storage.tests.test_r06_compliance_transport.Transport.test_redirect_response_limits_and_timeout) ... ok
+test_regional_credential_scope (doobr.storage.tests.test_r06_compliance_transport.Transport.test_regional_credential_scope) ... ok
+test_rotation_and_tls_boundary (doobr.storage.tests.test_r06_compliance_transport.Transport.test_rotation_and_tls_boundary) ... ok
+test_current_key_revocation_and_manifest_pin (doobr.storage.tests.test_rm06_compliance.Crypto.test_current_key_revocation_and_manifest_pin) ... ok
+test_denial_matrix (doobr.storage.tests.test_rm06_compliance.Crypto.test_denial_matrix) ... ok
+test_fresh_signed_decision_and_challenge (doobr.storage.tests.test_rm06_compliance.Crypto.test_fresh_signed_decision_and_challenge) ... ok
+test_go_signed_wire_vector (doobr.storage.tests.test_rm06_compliance.Crypto.test_go_signed_wire_vector) ... ok
+test_07_verified_full_lifecycle_and_exact_receipts (doobr.storage.tests.test_rm06_compliance.RM06.test_07_verified_full_lifecycle_and_exact_receipts) ... ERROR
+test_08_boolean_authority_cannot_bypass_and_suspension (doobr.storage.tests.test_rm06_compliance.RM06.test_08_boolean_authority_cannot_bypass_and_suspension) ... ok
+test_09_publication_conflict_and_rollback_across_orders (doobr.storage.tests.test_rm06_compliance.RM06.test_09_publication_conflict_and_rollback_across_orders) ... ok
+test_10_recovery_separate_authority_never_resumes_sale (doobr.storage.tests.test_rm06_compliance.RM06.test_10_recovery_separate_authority_never_resumes_sale) ... ERROR
+test_11_stage_skip_and_dispatch_denial (doobr.storage.tests.test_rm06_compliance.RM06.test_11_stage_skip_and_dispatch_denial) ... ok
+setUpClass (doobr.storage.tests.test_rm08_discovery.Database) ... ERROR
+
+======================================================================
+ERROR: test_07_verified_full_lifecycle_and_exact_receipts (doobr.storage.tests.test_rm06_compliance.RM06.test_07_verified_full_lifecycle_and_exact_receipts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm06_compliance.py", line 179, in test_07_verified_full_lifecycle_and_exact_receipts
+    self.assertEqual(record_location(**self.common(o,"COURIER"),permission_id=p,sequence=1,observed_at=now(),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/tracking.py", line 104, in record_location
+    if type(keys) is not KMS:raise Denied("approved tracking KMS required")
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+doobr.auth.Denied: approved tracking KMS required
+
+======================================================================
+ERROR: test_10_recovery_separate_authority_never_resumes_sale (doobr.storage.tests.test_rm06_compliance.RM06.test_10_recovery_separate_authority_never_resumes_sale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm06_compliance.py", line 232, in test_10_recovery_separate_authority_never_resumes_sale
+    o=self.transit();deadline=now()+timedelta(hours=1)
+      ^^^^^^^^^^^^^^
+  File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm06_compliance.py", line 166, in transit
+    o=self.verified_assigned();self.pickup(o,rev=6);self.command(o,"START_TRANSIT","COURIER",7)
+                               ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm05_lifecycle.py", line 89, in pickup
+    return apply_custody(**self.common(o,role),command_id=cmd or uid(),evidence_id=evidence or uid(),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/custody.py", line 75, in apply_custody
+    if type(keys) is not KMS:raise Denied("approved custody KMS required")
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+doobr.auth.Denied: approved custody KMS required
+
+======================================================================
+ERROR: setUpClass (doobr.storage.tests.test_rm08_discovery.Database)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/doobr/storage/tests/test_rm05_lifecycle.py", line 49, in setUpClass
+    c.execute("CREATE ROLE doobr_ci_rm05 LOGIN PASSWORD 'ci-only-password' NOINHERIT NOSUPERUSER NOBYPASSRLS")
+  File "/tmp/r06-venv/lib/python3.12/site-packages/psycopg/cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.DuplicateObject: role "doobr_ci_rm05" already exists
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.064s
+
+FAILED (errors=3)

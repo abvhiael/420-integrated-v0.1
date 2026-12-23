@@ -1,0 +1,11 @@
+test_07_verified_full_lifecycle_and_exact_receipts (doobr.storage.tests.test_rm06_compliance.RM06.test_07_verified_full_lifecycle_and_exact_receipts) ... ok
+test_10_recovery_separate_authority_never_resumes_sale (doobr.storage.tests.test_rm06_compliance.RM06.test_10_recovery_separate_authority_never_resumes_sale) ... ok
+test_12_signed_coarse_projection_and_real_expiry (doobr.storage.tests.test_rm08_discovery.Database.test_12_signed_coarse_projection_and_real_expiry) ... ok
+test_13_small_cohort_revoked_actor_and_stale_eligibility (doobr.storage.tests.test_rm08_discovery.Database.test_13_small_cohort_revoked_actor_and_stale_eligibility) ... ok
+test_14_independent_signed_policy_denials (doobr.storage.tests.test_rm08_discovery.Database.test_14_independent_signed_policy_denials) ... ok
+test_15_actual_wsgi_boundary_and_cross_language_vector (doobr.storage.tests.test_rm08_discovery.Database.test_15_actual_wsgi_boundary_and_cross_language_vector) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.596s
+
+OK

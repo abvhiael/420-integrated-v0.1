@@ -94,7 +94,7 @@ Exit: implement and qualify the listed scope, reconcile the acceptance register 
 
 Native packaging, secure sessions, media permissions, sharing, deep links, push, recovery, Android emulator and iOS simulator.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+Implementation and release preparation: [SS-16 native mobile runbook](SS-16-NATIVE-MOBILE.md). Exit: qualify the listed scope, reconcile the acceptance register and retain evidence. Status: open — implementation committed, scoped qualification pending.
 
 ## SS-17 — Security, economic integrity and adversarial qualification
 

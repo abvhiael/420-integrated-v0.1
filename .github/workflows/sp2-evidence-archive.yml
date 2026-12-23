@@ -1,0 +1,45 @@
+name: SP-2 permanent browser evidence archival and independent readback
+on:
+  push:
+    branches: [feat/spades-sp2-tabletop]
+    paths: ['.github/workflows/sp2-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download original successful artifact ZIP and verify exact members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git diff --exit-code 38d6e00d1820a985b651e5516abbce48f6d23782 HEAD -- bong-goggles/web
+          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17705170074/zip" -o qualification/sp2/sp2-tabletop-qualification.zip
+          python3 qualification/sp2/verify-browser-archive.py extract
+          (cd qualification/sp2 && sha256sum -c SHA256SUMS)
+          test "$(git hash-object qualification/sp2/sp2-tabletop-qualification.zip)" = 922103416545824f8ff0e87094f23400dc89f1ce
+      - name: Permanently commit original qualification archive and members
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sp2
+          git commit -m 'SP-2 retain original browser evidence and checksums [skip ci]'
+          git push origin HEAD:refs/heads/feat/spades-sp2-tabletop
+      - name: Independently verify permanent remote readback
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/feat/spades-sp2-tabletop
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git worktree add --detach "$RUNNER_TEMP/sp2-readback" FETCH_HEAD
+          cd "$RUNNER_TEMP/sp2-readback"
+          python3 qualification/sp2/verify-browser-archive.py
+          (cd qualification/sp2 && sha256sum -c SHA256SUMS)
+          git diff --exit-code 38d6e00d1820a985b651e5516abbce48f6d23782 HEAD -- bong-goggles/web
+          echo "SP-2 permanent evidence readback PASS at $(git rev-parse HEAD)"

@@ -1,0 +1,35 @@
+{
+  "sourceCommit": "f4ae003cfadd71a19b3f4d2e189e9a002e6915f1",
+  "browserCommit": "38d6e00d1820a985b651e5516abbce48f6d23782",
+  "runId": 51430072496,
+  "jobId": 158920391448,
+  "artifactId": 17705170074,
+  "originalZip": {
+    "name": "sp2-tabletop-qualification.zip",
+    "bytes": 9062698,
+    "sha256": "6ff4aa3faa625b57564080656b34754a6dbddc6a231a42af76f2d4c8d972af81",
+    "gitBlob": "922103416545824f8ff0e87094f23400dc89f1ce"
+  },
+  "members": {
+    "1024x768-table.png": "32c277c693706d23cf6cf5401a9f9270cd0585a65ee01e4b41a30113fd537c31",
+    "1280x720-table.png": "1095a8debcc76ab2d6fd0261a002cfbc192ae6aaa872ae5ba896aba32fd71fd7",
+    "1440x900-table.png": "12f2251691cfd3dc9bf35708cff4cf5676d6852f0e09c94fe2988288cc6a9edc",
+    "1920x1080-table.png": "713f7c89a0fe4453cb9193a3b1cf713bfecad1804f77cfb60c0b8ef4ae45f315",
+    "320x640-table.png": "cf73a10aae47b73abfcafe7f49589ec1b41a55fcd04633282c1a860a0f012082",
+    "390x844-table.png": "b47eccdc2e01f56acc725d892204234716a71a6a32e11ed2b36a726d8b57df31",
+    "768x1024-table.png": "e9233800919102154b5a5ddfdfe5af58f23e5cd65bb736849788c2ab283e4b33",
+    "INITIAL-QUALIFICATION.json": "a1fc20a5cb60da719731a2af4b8c4e6a0e69fa0a4d2f60818598647cdd7e5507",
+    "report.json": "24e757ebfc50c8051b9e1c0faa4ac11da2a2c5040663dbc0fdb0abdfae026036",
+    "51421070583-158889528419.log": "a68ffcb6cd55b4268a0f0b5a67d2fed2d12abf37338d73c7cec5c5d5029ab9cb",
+    "SHA256SUMS": "3b575295c62e0b2eb9e8e4b4aee2075e1175fdb223ce24c634f29bab313d2d7b"
+  },
+  "verifiedLocally": "Original ZIP digest matched GitHub metadata, CRC intact and nine original manifest entries independently checked.",
+  "chromium": "141.0.7390.37",
+  "results": {
+    "viewports": 7,
+    "adapter": 1,
+    "projectionTests": 6,
+    "secretScan": "PASS",
+    "publication": "PASS on initial unchanged source"
+  }
+}

@@ -106,6 +106,16 @@
       "blob": "147256c748bbf48f8e7ccdc9b7153fb435dc6745",
       "size": 5375,
       "reason": "exact DNS zone ID unavailable or inaccessible; no DNS or Pages association changed"
+    },
+    {
+      "run": 51222261780,
+      "head": "0abe0948899aaf271840d8db5f44c574774c3488",
+      "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
+      "path": "publication-51222261780.json",
+      "sha256": "ac98324601985826af69ff74bb2de5176978436f014cd2840b1af840597f479a",
+      "blob": "8df3da0edb553ee4d3300acd94bca74581a963b0",
+      "size": 4344,
+      "reason": "conflicting canonical DNS record; no record changed"
     }
   ],
   "finalFreeze": {
@@ -118,14 +128,14 @@
   "historicalEvidenceException": "RM01-E01 retained; historical R05.10 Level 3 not certified",
   "operationalGate": "NO_GO",
   "publicationEvidence": {
-    "run": 51220990642,
-    "head": "1ca8abbd5eb0844c6ae57717612a9ac007e8dda2",
+    "run": 51222261780,
+    "head": "0abe0948899aaf271840d8db5f44c574774c3488",
     "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
-    "path": "publication-51220990642.json",
-    "sha256": "6e2e832de4f72ce81e1eec43e78ea3dd13f268e1f20a5312175622ebd6b0f47d",
-    "blob": "147256c748bbf48f8e7ccdc9b7153fb435dc6745",
-    "size": 5375,
-    "reason": "exact DNS zone ID unavailable or inaccessible; no DNS or Pages association changed"
+    "path": "publication-51222261780.json",
+    "sha256": "ac98324601985826af69ff74bb2de5176978436f014cd2840b1af840597f479a",
+    "blob": "8df3da0edb553ee4d3300acd94bca74581a963b0",
+    "size": 4344,
+    "reason": "conflicting canonical DNS record; no record changed"
   },
   "productionAcceptance": {
     "run": 51189179513,

@@ -67,7 +67,6 @@ if pay:
     services={}
     for label,service,impl in [("pay","0x8022a5ff6f504ce53f03289567dc832e338cbb1860789511320c33ede2265ecf",pay["Router"]),("arbitration","0x3c925caa77f1fdd3fe292edc38e20abca108462e3ca9511bd358efbe10eaf126",router)]:
         desc=keccak("SS15 disposable service "+label)
-        send(registry,"approveServiceId(bytes32,bytes32)",service,desc)
         send(registry,"publishRegisteredService(bytes32,address,bytes32,uint32,bool,uint8,bytes32,bytes32,bytes32)",service,impl,metadata,"1","true","1",desc,dependency,interface)
         services[label]=dict(ServiceID=service,Implementation=impl,CodeHash=keccak(code(impl)),CodeSHA256=sha(code(impl)),MetadataHash=metadata,ManifestHash=desc,DependencyRoot=dependency,InterfaceHash=interface,Version=1,ComponentType=1)
     cast("rpc","anvil_mine","0x45","0x0")

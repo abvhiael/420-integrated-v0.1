@@ -260,12 +260,14 @@
   },
   "repository_consumer_policy": {
     "milestone": "COMP-R10",
-    "status": "QUALIFIED_CONTROLLED_REPOSITORY_SCOPE_AWAITING_MERGE",
+    "status": "CLOSED_CONTROLLED_REPOSITORY_CONSUMER_POLICY_SCOPE",
     "acceptance_register": "docs/compliance/qualification/COMP-R10-acceptance.json",
     "qualified_sha": "f62ed30913e5efccd9967ea82f05992d1125b9ac",
     "archive_commit": "1f1af802cd0c0fd0db9fc72b0d10515b5bd356d1",
     "external_authority_acceptance": "OPEN",
     "release_permission": false,
-    "disposition": "AWAITING_REVIEW_AND_MERGE"
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
+    "merged_sha": "a9f17a9451494bfe3c5de07ebb7b7f9f77e52379",
+    "pr": 1765
   }
 }

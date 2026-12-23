@@ -1,7 +1,7 @@
 {
   "schema": "420compliance-comp-r10-acceptance/v1",
   "milestone": "COMP-R10",
-  "status": "QUALIFIED_CONTROLLED_REPOSITORY_SCOPE_AWAITING_MERGE",
+  "status": "CLOSED_CONTROLLED_REPOSITORY_CONSUMER_POLICY_SCOPE",
   "scope": "CONTROLLED_REPOSITORY_CONSUMER_POLICY",
   "qualified_sha": "f62ed30913e5efccd9967ea82f05992d1125b9ac",
   "criteria": [
@@ -154,7 +154,12 @@
     "external_workers_builds": "Unrelated reeferreview, doobtube, 420-integrated-explorer and 420-integrated-status Workers Builds skipped on implementation-only pushes; failed on qualification candidate pushes. No Cloudflare cancellation capability available; no cancellation claimed."
   },
   "closeout": {
-    "disposition": "AWAITING_REVIEW_AND_MERGE",
+    "pr": 1765,
+    "merged_sha": "a9f17a9451494bfe3c5de07ebb7b7f9f77e52379",
+    "reviewed_head_sha": "28f536ab9739f29c36d7c6f7b2e43c9a702026c5",
+    "verified_pr_files": 46,
+    "all_pr_files_preserved_in_merge": true,
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
     "next_milestone": "COMP-R11",
     "production_release": false
   }

@@ -1,0 +1,101 @@
+name: 420Compliance COMP-R07 evidence retention only
+on:
+  push:
+    branches: ['qualification-evidence']
+    paths: ['.github/workflows/retain-comp-r07.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: qualification-evidence
+  cancel-in-progress: false
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INITIAL: 2efaf5e055b354cd9be27359c19ab81d0c0ba82e
+      QUALIFIED: 386d88b425628d90b0d202472aec2a0e16e55e61
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Preserve exact original artifacts and inheritance records
+        run: |
+          set -euo pipefail
+          root=/tmp/r07-retain
+          mkdir -p "$root"
+          retain() {
+            local label="$1" run="$2" job="$3" artifact="$4" digest="$5" sha="$6"
+            local p="$root/$label"
+            mkdir -p "$p/members"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$p/run.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$p/job.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$p/artifact.json"
+            jq -e --arg sha "$sha" '.head_sha==$sha and .status=="completed" and .conclusion=="success"' "$p/run.json" >/dev/null
+            jq -e --argjson run "$run" '.run_id==$run and .conclusion=="success"' "$p/job.json" >/dev/null
+            jq -e --arg sha "$sha" --arg digest "sha256:$digest" '.workflow_run.head_sha==$sha and .digest==$digest and .expired==false' "$p/artifact.json" >/dev/null
+            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$p/job.log"
+            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$p/original.zip"
+            printf '%s  %s\n' "$digest" "$p/original.zip" | sha256sum -c -
+            unzip -q "$p/original.zip" -d "$p/members"
+            (cd "$p/members" && sha256sum -c SHA256SUMS)
+            test "$(head -n1 "$p/members/checkout.txt")" = "$sha"
+          }
+          retain initial 51429147147 158917189569 17704326478 4dc2bdce7acb3d1c1707772810f0924e756e986f2f2fbfd7f1016bb2271494ad "$INITIAL"
+          retain final 51430265801 158921058957 17704052057 38373c8537a9e64aa2d1ca0fba4cd9b5cb2c585d516be627a373c820ecba74c3 "$QUALIFIED"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/51429076241" > "$root/initial-workflow-validation-failure.json"
+          jq -e '.conclusion=="failure"' "$root/initial-workflow-validation-failure.json" >/dev/null
+          gh api "/repos/$GITHUB_REPOSITORY/compare/$INITIAL...$QUALIFIED" > "$root/candidate-diff.json"
+          python3 - <<'PY'
+          import json,pathlib,os
+          p=pathlib.Path('/tmp/r07-retain')
+          diff=json.loads((p/'candidate-diff.json').read_text())
+          expected={'.github/workflows/420compliance-comp-r07.yml','docs/compliance/COMP-R07-IDENTITY-SIGNING.md','services/complianceauth/c07_2_durable.go','services/complianceauth/c07_3_managed_authority.go','services/complianceauth/r03_runtime_test.go','services/complianceauth/r07_correction.go','services/complianceauth/r07_correction_test.go','services/complianceauth/r07_identity.go'}
+          assert {x['filename'] for x in diff['files']}==expected
+          def read(label,sha,nt,ns):
+              d=p/label/'members'
+              r=json.loads((d/'go-summary.json').read_text())
+              assert r['implementation_sha']==sha and r['skipped']==0 and len(r['top_level'])==nt and len(r['subtests'])==ns
+              events=[json.loads(x) for x in (d/'test-results.jsonl').read_text().splitlines()]
+              assert not any(x.get('Action') in {'fail','skip'} for x in events)
+              passed={x['Test'] for x in events if x.get('Action')=='pass' and 'Test' in x}
+              assert passed==set(r['top_level']+r['subtests'])
+              assert any(x.get('Action')=='pass' and 'Test' not in x for x in events)
+              return set(r['top_level']),set(r['subtests'])
+          it,isub=read('initial',os.environ['INITIAL'],26,167)
+          ft,fsub=read('final',os.environ['QUALIFIED'],18,165)
+          inherited=it-ft
+          inherited_expected={'TestC042ReviewerQualificationDelegationMFAAndInvalidation','TestC042AuthorizedLifecycleIntegration','TestC038IndependentSignatureAuthorization','TestC038PublicationAcrossInstances','TestC065IndependentReviewNegativeBoundary','TestC064AuthorWorkspaceSecurityAndEditing','TestC064AuthorSessionAndFailureGates','TestC065ReviewConsoleFailsClosed','TestC066HTTPUnconfiguredAndAnonymousDenied','TestC067AuditorHTTPAuthorizationAndCSRF','TestC073CertificateRotationAndTimeout','TestC073ManagedEncryptionRotation','TestR05RuntimeRuleBindingAndExpiry'}
+          assert inherited==inherited_expected
+          inherited_sub={s for s in isub if s.split('/')[0] in inherited}
+          assert len(inherited_sub)==4 and len(it|ft)==31 and len(fsub|inherited_sub)==169
+          manifest={'schema':'420compliance-comp-r07-retention/v1','qualified_sha':os.environ['QUALIFIED'],'initial':{'sha':os.environ['INITIAL'],'run':51429147147,'job':158917189569,'artifact':17704326478,'tests':26,'subtests':167},'final':{'run':51430265801,'job':158921058957,'artifact':17704052057,'tests':18,'subtests':165},'initial_workflow_validation_failure':51429076241,'inherited_tests':sorted(inherited),'inherited_subtests':sorted(inherited_sub),'inherited_scope':'unchanged legacy review/private-session, general broker certificate/encryption, and rule-binding paths; final reruns changed signing inventory, actual role composition, durable correction and directly affected regressions','consolidated':{'tests':31,'subtests':169,'failures':0,'skips':0},'scope':'CONTROLLED_REPOSITORY_IDENTITY_SIGNING_CORRECTION','production_release':False,'external_gates':'C09/C10 OPEN'}
+          (p/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+          PY
+          (cd "$root" && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Publish append-only evidence and independently verify repository readback
+        run: |
+          set -euo pipefail
+          dest="qualification/$QUALIFIED/comp-r07"
+          test ! -e "$dest"
+          mkdir -p "$(dirname "$dest")"
+          cp -a /tmp/r07-retain "$dest"
+          git add -f -- "$dest"
+          while read -r digest name; do
+            name="${name#./}"
+            test "$(git show ":$dest/$name" | sha256sum | cut -d' ' -f1)" = "$digest"
+          done < "$dest/SHA256SUMS"
+          git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "evidence(compliance): retain COMP-R07 original and supplemental qualification [skip ci]"
+          archive="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor "$archive" FETCH_HEAD
+          mkdir -p /tmp/r07-readback
+          git archive "$archive" "$dest" | tar -x -C /tmp/r07-readback
+          cd "/tmp/r07-readback/$dest"
+          sha256sum -c SHA256SUMS
+          printf '%s  %s\n' 4dc2bdce7acb3d1c1707772810f0924e756e986f2f2fbfd7f1016bb2271494ad initial/original.zip 38373c8537a9e64aa2d1ca0fba4cd9b5cb2c585d516be627a373c820ecba74c3 final/original.zip | sha256sum -c -
+          echo "ARCHIVE_COMMIT=$archive"

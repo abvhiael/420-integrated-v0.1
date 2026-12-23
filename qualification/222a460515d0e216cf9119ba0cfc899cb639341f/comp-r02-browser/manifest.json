@@ -1,0 +1,20 @@
+{
+  "schema": "420compliance-comp-r02-browser-retention/v1",
+  "step": "C06.8",
+  "qualification_level": 1,
+  "source_implementation": "222a460515d0e216cf9119ba0cfc899cb639341f",
+  "run": 51256310757,
+  "job": 158327476102,
+  "job_conclusion": "success",
+  "original_artifact_id": 17631230211,
+  "zip_bytes": 1707,
+  "zip_sha256": "2aa0829549715b6f6adc921f2e4d5eea6f6585964375d4666a5030e5deff6397",
+  "members_verified": 4,
+  "browser_cases": 24,
+  "manual_screen_reader": "NOT_RUN",
+  "deployed_identity_consumer": "NOT_CERTIFIED",
+  "original_certificate": "NOT_VERIFIED",
+  "status": "PASS_CURRENT_CANDIDATE_BROWSER_SCOPE_ONLY",
+  "zip_blob": "b2956bf0424687245c6f44cace3e1aa3ef7ddae2",
+  "job_log_blob": "1a22e16399caec0ba2918fb07749395eb233b665"
+}

@@ -226,6 +226,9 @@ func TestMJ9Concurrency(t *testing.T){
  if race[1]!=nil{t.Fatal("computer worker",race[1])}
  if race[0]!=nil{if !errors.Is(race[0],ErrConflict){t.Fatal(race[0])};cur:=mj9View(t,h,ids[1],mixed.ID);human.ExpectedRevision=cur.Revision;mj9Act(t,h,ids[1],mixed.ID,human)}
  state:=mjReadRaw(t,store.DB,mixed.ID);if state.Hand.Window==nil||state.Hand.Window.Responses[1]==nil{t.Fatal("human response lost")}
+ // A human-first race can schedule the computer for the next tick.
+ if state.Hand.Window.Responses[2]==nil{mjDue(t,store.DB,mixed.ID,false);if e:=h.Mahjong.sweepOne(ctx,mixed.ID);e!=nil{t.Fatal(e)}}
+ state=mjReadRaw(t,store.DB,mixed.ID);if state.Hand.Window==nil||state.Hand.Window.Responses[2]==nil{t.Fatal("computer response lost")}
  mjDue(t,store.DB,mixed.ID,true);if e:=h.Mahjong.sweepOne(ctx,mixed.ID);e!=nil{t.Fatal(e)}
  mv:=mj9View(t,h,ids[0],mixed.ID);if mv.State.Claim!=nil{t.Fatal("mixed recovery")}
  mj9AssertLedger(t,store.DB,mixed.ID,mv.Revision)

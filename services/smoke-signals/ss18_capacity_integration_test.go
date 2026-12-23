@@ -60,15 +60,18 @@ func TestSS18ConcurrentCapacity(t *testing.T){
    cursor=p.Next;if cursor==""{break}
   };if len(seen)!=96||cursor!=""{t.Fatal("incomplete keyset pagination",mode,len(seen),cursor)}
  }
- literal:=ss06Post(t,db,actors[1],"public","literal %_ needle "+tag);_=ss06Post(t,db,actors[2],"public","literal ab needle "+tag)
+ literal:=ss06Post(t,db,actors[1],"public","literal %_ needle #uniquess18index "+tag);_=ss06Post(t,db,actors[2],"public","literal ab needle "+tag)
  p,e:=h.feed(ctx,actors[0],FeedRequest{Mode:"search",Query:"%_",Limit:50});if e!=nil||!containsFeed(p,literal.ID){t.Fatal("literal search",e)}
  for _,v:=range p.Items{if !strings.Contains(v.Signal.Parts[0].Text,"%_"){t.Fatal("wildcard interpreted as syntax")}}
+ // Flush GIN pending lists and refresh statistics before testing selective
+ // index paths. A planner may legitimately avoid GIN for a common tag.
+ if _,e=db.ExecContext(ctx,"VACUUM (ANALYZE) smoke_signals.publications");e!=nil{t.Fatal(e)}
  // The index access paths must be usable; privacy is still checked by the
  // original visibility predicate in the real feed queries above.
  tx,e=db.BeginTx(ctx,nil);if e!=nil{t.Fatal(e)};defer tx.Rollback();if _,e=tx.ExecContext(ctx,"SET LOCAL enable_seqscan=off");e!=nil{t.Fatal(e)}
  for _,v:=range []struct{query,index string}{
-  {`EXPLAIN (FORMAT JSON) SELECT id FROM smoke_signals.publications WHERE state='published' AND smoke_signals.feed_search_text(parts) LIKE '%capacity live%'`,"ss_feed_search_trgm"},
-  {`EXPLAIN (FORMAT JSON) SELECT id FROM smoke_signals.publications WHERE state='published' AND smoke_signals.feed_tags(parts) @> ARRAY['archive']::text[]`,"ss_feed_tags_gin"},
+  {`EXPLAIN (FORMAT JSON) SELECT id FROM smoke_signals.publications WHERE state='published' AND smoke_signals.feed_search_text(parts) LIKE '%uniquess18index%'`,"ss_feed_search_trgm"},
+  {`EXPLAIN (FORMAT JSON) SELECT id FROM smoke_signals.publications WHERE state='published' AND smoke_signals.feed_tags(parts) @> ARRAY['uniquess18index']::text[]`,"ss_feed_tags_gin"},
  }{var plan string;if e=tx.QueryRowContext(ctx,v.query).Scan(&plan);e!=nil||!strings.Contains(plan,v.index){t.Fatal("index access path",v.index,plan,e)};t.Logf("SS18_INDEX %s available",v.index)}
 }
 

@@ -1,0 +1,209 @@
+{
+  "status": "FAIL",
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "local": {
+        "status": "RETAINED_PASS",
+        "artifact": 17597935053
+      },
+      "online": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 1469,
+          "rackHeight": 105,
+          "chatPlacement": "right"
+        }
+      },
+      "input": "keyboard",
+      "status": "PASS"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "local": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 1096,
+          "rackHeight": 101,
+          "chatPlacement": "right"
+        }
+      },
+      "online": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 1096,
+          "rackHeight": 101,
+          "chatPlacement": "right"
+        }
+      },
+      "input": "keyboard",
+      "status": "PASS"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "local": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 974,
+          "rackHeight": 92,
+          "chatPlacement": "right"
+        }
+      },
+      "online": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 974,
+          "rackHeight": 92,
+          "chatPlacement": "right"
+        }
+      },
+      "input": "keyboard",
+      "status": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "local": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 750,
+          "rackHeight": 75,
+          "chatPlacement": "below"
+        }
+      },
+      "online": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 750,
+          "rackHeight": 75,
+          "chatPlacement": "below"
+        }
+      },
+      "input": "keyboard",
+      "status": "PASS"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "local": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 999,
+          "rackHeight": 95,
+          "chatPlacement": "below"
+        }
+      },
+      "online": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 999,
+          "rackHeight": 95,
+          "chatPlacement": "below"
+        }
+      },
+      "input": "keyboard",
+      "status": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "local": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 380,
+          "rackHeight": 142,
+          "chatPlacement": "below"
+        }
+      },
+      "online": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 380,
+          "rackHeight": 142,
+          "chatPlacement": "below"
+        }
+      },
+      "input": "touch",
+      "status": "PASS"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "local": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 312,
+          "rackHeight": 199,
+          "chatPlacement": "below"
+        }
+      },
+      "online": {
+        "status": "PASS",
+        "result": {
+          "boardWidth": 312,
+          "rackHeight": 199,
+          "chatPlacement": "below"
+        }
+      },
+      "input": "touch",
+      "status": "PASS"
+    }
+  ],
+  "compatibility": [
+    {
+      "engine": "firefox",
+      "status": "PASS",
+      "result": {
+        "desktop": {
+          "boardWidth": 1096,
+          "rackHeight": 101,
+          "chatPlacement": "right"
+        },
+        "mobileOnline": {
+          "boardWidth": 380,
+          "rackHeight": 142,
+          "chatPlacement": "below"
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "status": "PASS",
+      "result": {
+        "desktop": {
+          "boardWidth": 1096,
+          "rackHeight": 101,
+          "chatPlacement": "right"
+        },
+        "mobileOnline": {
+          "boardWidth": 380,
+          "rackHeight": 142,
+          "chatPlacement": "below"
+        }
+      }
+    }
+  ],
+  "scenarios": [
+    "online discard serialized behind in-flight authoritative poll",
+    "mobile online connection loss and recovery",
+    "mobile computer worker responsiveness and recovery"
+  ],
+  "errors": [
+    "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.",
+    "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.",
+    "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.",
+    "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+  ],
+  "externalRequests": 0,
+  "expectedReconnectErrors": 1,
+  "failures": [
+    {
+      "name": "local terminal match",
+      "error": "AssertionError [ERR_ASSERTION]: terminal command must be replayable by browser"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: independent browser acceptance failures\n+ actual - expected\n\n+ [\n+   {\n+     error: 'AssertionError [ERR_ASSERTION]: terminal command must be replayable by browser',\n+     name: 'local terminal match'\n+   }\n+ ]\n- []\n"
+}

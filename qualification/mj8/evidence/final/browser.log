@@ -1,0 +1,8 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestMJ8ResponsiveBrowser
+=== RUN   TestMJ8ResponsiveBrowser/Console
+    mj8_browser_integration_test.go:56: MJ8 CONSOLE PASS {"viewports":0,"compatibility":1,"scenarios":1}
+--- PASS: TestMJ8ResponsiveBrowser (21.88s)
+    --- PASS: TestMJ8ResponsiveBrowser/Console (21.70s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	22.897s

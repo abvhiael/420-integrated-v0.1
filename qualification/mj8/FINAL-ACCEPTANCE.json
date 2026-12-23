@@ -1,0 +1,70 @@
+{
+  "status": "QUALIFIED_ARCHIVED_PENDING_MERGE",
+  "candidate": "208c55870809a27acc159793d8d9eb130cf0887c",
+  "artifacts": [
+    {
+      "label": "initial",
+      "artifact_id": 17597935053,
+      "run": 51174739603,
+      "head": "e46948d2803c80f04e96e4df5b9478920ec0533e",
+      "bytes": 1482497,
+      "sha256": "7d82bba078c3b95a91c46684d3a5a33225c2b90fa220a58db1ba0b6e4fad20cb",
+      "manifest_sha256": "fa676a88b1561037e051d05c1d0ba218e38957c4436708ffc3247319f789fc12",
+      "checks": 8
+    },
+    {
+      "label": "corrected",
+      "artifact_id": 17600136115,
+      "run": 51179857403,
+      "head": "3198429e00e083f66c8d16c8093e612cab0a346b",
+      "bytes": 14921914,
+      "sha256": "8fef0ea400a41f14555ed228617ed3cafd9f9115748162205c29093e677dc23e",
+      "manifest_sha256": "2459fe7814d2b55bfbdf2986545d73a34759ecc4f72b90197a932b823178c83b",
+      "checks": 24
+    },
+    {
+      "label": "terminal-retained",
+      "artifact_id": 17604025452,
+      "run": 51188837736,
+      "head": "b2bafda4a406db3ce16439fc35ef146226680bf1",
+      "bytes": 579588,
+      "sha256": "0b6b79a2162ce6d17353f1b2903888c41a616ee769735117c2ff81c5b3b60e16",
+      "manifest_sha256": "77611c03e3990021e4fdcc38d7cd7a9bb4354fc71120d9864304375b5f84ba59",
+      "checks": 5
+    },
+    {
+      "label": "console-retained",
+      "artifact_id": 17615875514,
+      "run": 51218198711,
+      "head": "987a010436e6323abc4fe990b63c65659a53ec08",
+      "bytes": 3567,
+      "sha256": "774365c558a9873f2f6f08fc5da52211723944e551e16c47c054f578f5b93751",
+      "manifest_sha256": "5c1a75f5bf9bb83935f125c56f6fa308b3c3aa0331d300e77d8782e248663891",
+      "checks": 4
+    },
+    {
+      "label": "final",
+      "artifact_id": 17616592533,
+      "run": 51221079617,
+      "head": "208c55870809a27acc159793d8d9eb130cf0887c",
+      "bytes": 3115,
+      "sha256": "ede7b0d962d16b888d16aa318c6bda415e12ac45ce856f7997621f6806dea4a2",
+      "manifest_sha256": "bfed9be872f08c5b24ff46e910ec9cab8eedb7b1285c6bf68e73952debfbe131",
+      "checks": 4
+    }
+  ],
+  "internal_checksums": 45,
+  "source_pins": {
+    ".github/workflows/mj8-responsive.yml": "816fa8f9a0919c990cabb7a8fc7497694c03d724",
+    "bong-goggles/web/core/mahjong-network.js": "087fc4a4a75c69a7ab2cc09a559d9254051f2d3d",
+    "bong-goggles/web/core/mahjong-social.js": "227b6ae2446ae8e4175877a188f4495a26955645",
+    "bong-goggles/web/core/mahjong-tabletop.js": "1195e5fcf38fa413e0a1fabbe3969d066063b8e1",
+    "bong-goggles/web/core/mahjong.css": "17120bbd3d8137d903715b6efae2d75e835ac8c3",
+    "bong-goggles/web/scripts/qualify-mj8-browser.mjs": "9759bec9c9855cf8900f687eebbb567af185a03c",
+    "qualification/mj8/verify.py": "bb15dde1980564e35a64776c55ceb6cb45b2480a",
+    "services/bong-goggles-account-social/mj8_browser_integration_test.go": "b4714020f57a759931a3327d2b17d680c9177c80"
+  },
+  "production_activation": false,
+  "original_archive_format": "Original artifact members; exact SHA-256 ZIP and member checksums pinned",
+  "archive_run": 51221079617
+}

@@ -1,0 +1,1 @@
+Retained run 51174739603, artifact 17597935053, SHA-256 7d82bba078c3b95a91c46684d3a5a33225c2b90fa220a58db1ba0b6e4fad20cb: eight passing tabletop tests, unchanged local Full-HD gameplay and full-screen checks, prior module budgets and compilation.

@@ -1,0 +1,54 @@
+{
+  "status": "FAIL",
+  "viewports": [],
+  "compatibility": [
+    {
+      "engine": "chromium",
+      "mode": "local",
+      "status": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "mode": "online",
+      "status": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "mode": "local",
+      "status": "PASS"
+    },
+    {
+      "engine": "firefox",
+      "mode": "online",
+      "status": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "mode": "local",
+      "status": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "mode": "online",
+      "status": "PASS"
+    }
+  ],
+  "scenarios": [
+    "canonical 31-hand local journal and actual sixteenth-rotation browser win, exact scores, persisted state and reload",
+    "strict CSP on all three engines across local/online navigation, rules, chat and reload; no injected screenshot styles"
+  ],
+  "errors": [
+    "/127.0.0.1:38311/social-api/v1/mahjong-matches/fb815923-dff8-459d-92fe-3f0ebb03dfde due to access control checks."
+  ],
+  "externalRequests": 0,
+  "expectedReconnectErrors": 0,
+  "failures": [],
+  "cspControl": {
+    "engine": "webkit",
+    "source": "Playwright 1.56.1 screenshotter.ts inPagePrepareForScreenshots; wkPage.ts shouldToggleStyleSheetToSyncAnimations",
+    "messages": [
+      "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    ]
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   '/127.0.0.1:38311/social-api/v1/mahjong-matches/fb815923-dff8-459d-92fe-3f0ebb03dfde due to access control checks.'\n+ ]\n- []\n"
+}

@@ -19,6 +19,12 @@ func(h *Handler) earnedAchievement(ctx context.Context,subject,achievement strin
 }
 func(h *Handler) achievementShareCommand(ctx context.Context,w http.ResponseWriter,r *http.Request,viewer string){
  if !h.EcosystemSharesEnabled{deny(w,404);return}
+ if r.Method=="GET"{
+  rows,e:=h.Store.DB.QueryContext(ctx,"SELECT id::text,achievement,expires_at FROM bg_account_social.ecosystem_shares WHERE subject=$1 AND NOT revoked AND expires_at>clock_timestamp() ORDER BY expires_at DESC,id LIMIT 100",viewer);if e!=nil{deny(w,503);return};defer rows.Close()
+  type item struct{ID,Achievement string; ExpiresAt time.Time};items:=[]item{}
+  for rows.Next(){var v item;if e=rows.Scan(&v.ID,&v.Achievement,&v.ExpiresAt);e!=nil{deny(w,503);return};items=append(items,v)}
+  if rows.Err()!=nil{deny(w,503);return};writeJSON(w,200,map[string]any{"shares":items});return
+ }
  if r.Method!="POST"{deny(w,405);return}
  var in struct{Action,Achievement,ID string}
  if strictJSON(r,&in)!=nil{deny(w,400);return}

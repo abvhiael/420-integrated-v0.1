@@ -2,6 +2,8 @@ package smokesignals
 
 import (
  "context"
+ "crypto/tls"
+ "crypto/x509"
  "database/sql"
  _ "embed"
  "encoding/json"
@@ -28,10 +30,15 @@ func communityHTTPS(raw string,origin bool)bool{
 }
 // Operator supplies approved public projection endpoints and app origins.
 // No source URL, headers, identity token or arbitrary link comes from a user.
-func(h *Handler) ConfigureCommunitySources(s map[string]CommunitySource)error{
+func(h *Handler) ConfigureCommunitySources(s map[string]CommunitySource)error{return h.ConfigureCommunitySourcesWithRoots(s,nil)}
+// Private service CA roots may be explicitly provided by trusted composition;
+// default configuration uses system trust. TLS verification is never disabled.
+func(h *Handler) ConfigureCommunitySourcesWithRoots(s map[string]CommunitySource,roots *x509.CertPool)error{
  copyMap:=map[string]CommunitySource{}
  for app,c:=range s{if communityKinds[app]==""||!communityHTTPS(c.Endpoint,false)||!communityHTTPS(c.Origin,true){return ErrInvalid};copyMap[app]=c}
- h.communitySources=copyMap;h.communityClient=&http.Client{Timeout:3*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}};return nil
+ var transport http.RoundTripper
+ if roots!=nil{t:=http.DefaultTransport.(*http.Transport).Clone();t.TLSClientConfig=&tls.Config{RootCAs:roots.Clone(),MinVersion:tls.VersionTLS12};transport=t}
+ h.communitySources=copyMap;h.communityClient=&http.Client{Transport:transport,Timeout:3*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}};return nil
 }
 func(h *Handler) communityPreview(ctx context.Context,app,id string)(CommunityPreview,error){
  var v CommunityPreview;c,ok:=h.communitySources[app];if !ok||h.communityClient==nil||!communityID.MatchString(id){return v,ErrSignalForbidden}

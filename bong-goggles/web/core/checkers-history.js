@@ -50,6 +50,20 @@ export async function showCheckersHistory(panel,c,doc,win=window){
   const policy=doc.createElement('p');policy.textContent='Ranked multiplayer and public leaderboards are not enabled.';account.append(policy);
   const stats=doc.createElement('p');stats.textContent='Recent matches: '+h.stats.completed+' completed · '+h.stats.wins+' wins · '+h.stats.losses+' losses · '+h.stats.draws+' draws';account.append(stats);
   const button=(p,label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',async()=>{if(b.disabled||!live())return;const group=p.querySelectorAll('button');for(const x of group)x.disabled=true;try{if((await c.principal())?.subject!==me.subject||!live())throw Error('Account changed');await fn();}catch{if(live()){const n=doc.createElement('span');n.textContent=' Request not confirmed. Refresh My Games before retrying.';p.append(n);}}finally{for(const x of group)x.disabled=false;}});p.append(b);};
+  // Only server-verified account achievements can be explicitly shared.
+  // The source token expires with the issuing session and can be revoked.
+  const sharing=doc.createElement('section');account.append(sharing);heading(sharing,'Share achievements to SmokeSignals');
+  const info=doc.createElement('p');info.textContent='Sharing publishes only the badge name, not your identity or match history. It expires after 24 hours or when you sign out.';sharing.append(info);
+  const listShares=async()=>{const r=await c.client.request('/v1/ecosystem-shares');if((await c.principal())?.subject!==me.subject||!live())throw Error('Account changed');if(r.status!==200||!Array.isArray(r.data?.shares)||r.data.shares.length>100)throw Error('Sharing unavailable');return r.data.shares.filter(x=>isSubjectID(x.ID)&&achievementIDs([x.Achievement]).length===1&&Number.isFinite(Date.parse(x.ExpiresAt)));};
+  try{
+   const shares=await listShares();if(!live())return;
+   for(const id of achievementIDs(h.achievements)){const p=doc.createElement('p');p.textContent=id.replaceAll('-',' ');sharing.append(p);button(p,'Create public share ID',async()=>{const r=await c.client.request('/v1/ecosystem-shares',{method:'POST',body:{Action:'create',Achievement:id}});if(r.status!==201||!isSubjectID(r.data?.id)||(await c.principal())?.subject!==me.subject||!live())throw Error('Share not confirmed');await showCheckersHistory(panel,c,doc,win);});}
+   for(const share of shares){const p=doc.createElement('p');const label=doc.createElement('span');label.textContent=share.Achievement+' · source ID '+share.ID+' · expires '+new Date(share.ExpiresAt).toLocaleString();p.append(label);sharing.append(p);
+    button(p,'Copy share ID',async()=>{if(!win.navigator.clipboard)throw Error('Clipboard unavailable');await win.navigator.clipboard.writeText(share.ID);});
+    button(p,'Revoke share',async()=>{const r=await c.client.request('/v1/ecosystem-shares',{method:'POST',body:{Action:'revoke',ID:share.ID}});if(r.status!==200||r.data?.revoked!==true||(await c.principal())?.subject!==me.subject||!live())throw Error('Revocation not confirmed');await showCheckersHistory(panel,c,doc,win);});
+   }
+   const link=doc.createElement('a');link.href='https://smokesignals.420integrated.org/#/communities';link.textContent='Open SmokeSignals Communities';sharing.append(link);
+  }catch{if(live()){sharing.replaceChildren();const p=doc.createElement('p');p.textContent='Achievement sharing is currently unavailable.';sharing.append(p);}}
   heading(account,'Pending invitations');
   for(const i of h.invitations){
    const p=link(account,'/games/rooms/'+i.roomId,i.sourceSessionId?'Checkers rematch invitation':'Checkers invitation');

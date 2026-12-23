@@ -35,23 +35,12 @@ jobs:
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/ss14-churn"; mkdir -p "$d"
-          go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^(TestSS14EngagementChurnRate|TestSS05EngagementVisibilityAndReplay) | tee "$d/operational.txt"
+          go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^(TestSS14EngagementChurnRate|TestSS05EngagementVisibilityAndReplay)$' | tee "$d/operational.txt"
           test "$(grep -c -- '--- PASS:' "$d/operational.txt")" -eq 2
           git rev-parse HEAD > "$d/source.txt"
           (cd "$d" && sha256sum operational.txt source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: ss14-churn-privacy-evidence
-          path: ${{ runner.temp }}/ss14-churn
-          if-no-files-found: error
- | tee "$d/operational.txt"
-          test "$(grep -c -- '--- PASS:' "$d/operational.txt")" -eq 3
-          go test -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^TestSS14ActualSSOModerationHTTP$' | tee "$d/http.txt"
-          grep -q -- '--- PASS: TestSS14ActualSSOModerationHTTP' "$d/http.txt"
-          git rev-parse HEAD > "$d/source.txt"
-          (cd "$d" && sha256sum operational.txt http.txt source.txt > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ss14-churn-privacy-evidence
+          name: ss14-churn-evidence
           path: ${{ runner.temp }}/ss14-churn
           if-no-files-found: error

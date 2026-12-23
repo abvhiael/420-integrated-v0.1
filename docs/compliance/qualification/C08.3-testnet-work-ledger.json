@@ -95,27 +95,42 @@
     {
       "step": "C06.5",
       "status": "NOT_VERIFIED",
-      "record": "docs/compliance/qualification/C06.5-reconciliation.json"
+      "record": "docs/compliance/qualification/C06.5-reconciliation.json",
+      "replacement_record": "docs/compliance/qualification/COMP-R02-replacement-acceptance.json",
+      "replacement_scope_result": "PASS_CURRENT_CANDIDATE_COMPONENT_ONLY",
+      "full_canonical_exit": "NOT_CERTIFIED"
     },
     {
       "step": "C06.6",
       "status": "NOT_VERIFIED",
-      "record": "docs/compliance/qualification/C06.6-reconciliation.json"
+      "record": "docs/compliance/qualification/C06.6-reconciliation.json",
+      "replacement_record": "docs/compliance/qualification/COMP-R02-replacement-acceptance.json",
+      "replacement_scope_result": "PASS_CURRENT_CANDIDATE_COMPONENT_ONLY",
+      "full_canonical_exit": "NOT_CERTIFIED"
     },
     {
       "step": "C06.7",
       "status": "NOT_VERIFIED",
-      "record": "docs/compliance/qualification/C06.7-reconciliation.json"
+      "record": "docs/compliance/qualification/C06.7-reconciliation.json",
+      "replacement_record": "docs/compliance/qualification/COMP-R02-replacement-acceptance.json",
+      "replacement_scope_result": "PASS_CURRENT_CANDIDATE_COMPONENT_ONLY",
+      "full_canonical_exit": "NOT_CERTIFIED"
     },
     {
       "step": "C06.8",
       "status": "NOT_VERIFIED",
-      "record": "docs/compliance/qualification/C06.8-reconciliation.json"
+      "record": "docs/compliance/qualification/C06.8-reconciliation.json",
+      "replacement_record": "docs/compliance/qualification/COMP-R02-replacement-acceptance.json",
+      "replacement_scope_result": "PASS_CURRENT_CANDIDATE_COMPONENT_ONLY",
+      "full_canonical_exit": "NOT_CERTIFIED"
     },
     {
       "step": "C07.6",
       "status": "NOT_VERIFIED",
-      "record": "docs/compliance/qualification/C07.6-reconciliation.json"
+      "record": "docs/compliance/qualification/C07.6-reconciliation.json",
+      "replacement_record": "docs/compliance/qualification/COMP-R02-replacement-acceptance.json",
+      "replacement_scope_result": "PASS_CURRENT_CANDIDATE_COMPONENT_ONLY",
+      "full_canonical_exit": "NOT_CERTIFIED"
     }
   ],
   "consolidated_testnet_roadmap": "docs/compliance/420COMPLIANCE-TESTNET-WORK-ROADMAP.md",
@@ -156,5 +171,15 @@
     ],
     "release_permission": false
   },
-  "historical_evidence_recovery_ownership": "REPOSITORY_EVIDENCE_RECONCILIATION_NOT_TESTNET_DEPENDENT"
+  "historical_evidence_recovery_ownership": "REPOSITORY_EVIDENCE_RECONCILIATION_NOT_TESTNET_DEPENDENT",
+  "historical_evidence_recovery": {
+    "milestone": "COMP-R02",
+    "status": "HISTORICAL_RECOVERY_SCOPE_RECONCILED",
+    "replacement_register": "docs/compliance/qualification/COMP-R02-replacement-acceptance.json",
+    "go_archive_commit": "c9b1602592b7c8eea013335e589d3a168f841862",
+    "original_certificates": "NOT_VERIFIED",
+    "retained_level2": "INTEGRATION_ONLY",
+    "full_canonical_exit": "NOT_CERTIFIED",
+    "release_permission": false
+  }
 }

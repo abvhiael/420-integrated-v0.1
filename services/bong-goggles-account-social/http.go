@@ -24,6 +24,7 @@ type Handler struct{
  Rooms *ClassicRooms
  Sessions *ClassicSessions
  Mahjong *MahjongMatches
+ EcosystemSharesEnabled bool
  ClassicCommunicationsEnabled bool
  classicMatchSocialEnabled bool
  classicLabyrinthMatchEnabled bool
@@ -227,6 +228,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
   setCookie(w,sessionCookieName,cookie,7*24*3600)
   http.Redirect(w,r,"/social",http.StatusSeeOther);return
  }
+ if r.Method=="GET"&&strings.HasPrefix(r.URL.Path,"/v1/ecosystem-shares/"){h.publicAchievementShare(w,r);return}
  if strings.HasPrefix(r.URL.Path,"/auth/")&&r.URL.Path!="/auth/logout"{deny(w,404);return}
  // Exact same-origin API: no CORS, no authorization cookies from another
  // origin, and no state changes through a GET or form submission.
@@ -266,6 +268,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
 }
 func (h *Handler) api(ctx context.Context,w http.ResponseWriter,r *http.Request,viewer string){
  path:=r.URL.Path
+ if path=="/v1/ecosystem-shares"{h.achievementShareCommand(ctx,w,r,viewer);return}
  if path=="/v1/mahjong-matches"||strings.HasPrefix(path,"/v1/mahjong-matches/"){h.mahjongHTTP(ctx,w,r,viewer);return}
  if path=="/v1/classic-sessions"||strings.HasPrefix(path,"/v1/classic-sessions/"){
   h.classicSessionsHTTP(ctx,w,r,viewer);return

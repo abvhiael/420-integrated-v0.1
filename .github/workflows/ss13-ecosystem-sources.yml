@@ -1,0 +1,57 @@
+name: SS-13 actual ecosystem source composition
+on:
+  push:
+    branches: ['feature/smoke-signals-ss13']
+    paths:
+      - '.github/workflows/ss13-ecosystem-sources.yml'
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Preflight source syntax and compile changed executables
+        run: |
+          set -euo pipefail
+          gofmt -e internal/ecosystemshare/*.go services/bong-goggles-account-social/ecosystem_share*.go services/smoke-signals/ecosystem_sources_integration_test.go media/api/ecosystem_share.go events/service/ecosystem_share.go reefer-review/ecosystem_share.go cmd/ecosystem-announcements/main.go > /dev/null
+          go build ./cmd/smoke-signals ./cmd/bong-goggles-social ./cmd/reefer-review ./cmd/ecosystem-announcements
+      - name: Qualify actual source HTTP composition and reward isolation
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss13-sources"; mkdir -p "$d"
+          go test -tags ss04_integration -v -count=1 -timeout 4m ./services/smoke-signals -run '^TestSS13ActualSourceHTTPAndRewardIsolation$' | tee "$d/source-http.txt"
+          grep -q -- '--- PASS: TestSS13ActualSourceHTTPAndRewardIsolation' "$d/source-http.txt"
+      - name: Qualify authoritative BongGoggles achievement consent
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss13-sources"
+          go test -tags account420_integration -v -count=1 -timeout 5m ./services/bong-goggles-account-social -run '^TestSS13AchievementConsent$' | tee "$d/achievement.txt"
+          grep -q -- '--- PASS: TestSS13AchievementConsent' "$d/achievement.txt"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum source-http.txt achievement.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss13-source-evidence
+          path: ${{ runner.temp }}/ss13-sources
+          if-no-files-found: error

@@ -50,8 +50,9 @@ func main(){
  if len(os.Args)!=1||require("SS_MODE")!="restricted-acceptance"||require("SS_ORIGIN")!=ss.Origin{log.Fatal("explicit app activation required")}
  d:=db("SS_DATABASE_URL");defer d.Close()
  g,e:=gateway.New(gateway.Config{AppID:ss.AppID,DB:d,ClientSecret:secret("SS_CLIENT_SECRET"),SessionKey:secret("SS_SESSION_KEY"),TrustedTLSProxy:true})
- if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.NotificationsReady(ctx,d)!=nil||ss.MessengerReady(ctx,d)!=nil||ss.RewardsReady(ctx,d)!=nil||ss.StudioReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
+ if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.NotificationsReady(ctx,d)!=nil||ss.MessengerReady(ctx,d)!=nil||ss.RewardsReady(ctx,d)!=nil||ss.StudioReady(ctx,d)!=nil||ss.CommunitiesReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
  h,e:=ss.New(d,g);if e!=nil{log.Fatal("profile handler configuration failed")}
+ if path:=os.Getenv("SS_COMMUNITY_SOURCES_CONFIG");path!=""{raw,e:=os.ReadFile(path);var sources map[string]ss.CommunitySource;if e!=nil||json.Unmarshal(raw,&sources)!=nil||h.ConfigureCommunitySources(sources)!=nil{log.Fatal("community source configuration rejected")}}
  if path:=os.Getenv("SS_COMMERCE_CONFIG");path!=""{
   if identity:=commerceConfig(ctx,h,d,path);identity!=nil{defer identity.Close()}else{log.Print("commerce configuration rejected; paid features disabled")}
  }

@@ -27,7 +27,7 @@ func BindPaymentWorkflowReference(ctx context.Context,receipt BoundDecisionRecei
  var zero PaymentWorkflowReference
  if ctx==nil||ctx.Err()!=nil||authority==nil||now.IsZero()||!c051Scope(tenant)||!c051Scope(operation)||!c051Scope(audience)||!c051Scope(workflow)||!c051Scope(stage)||!digestValid(factsDigest){return zero,ErrPaymentReferenceDenied}
  // Restrict actions to explicitly reviewed Pay/Wallet external workflow calls.
- if workflow!="PAY_PREAUTH"&&workflow!="PAY_CAPTURE"&&workflow!="WALLET_PRESENT"{return zero,ErrPaymentReferenceDenied}
+ if (workflow=="PAY_PREAUTH"||workflow=="PAY_CAPTURE")&&audience!="Pay"||workflow=="WALLET_PRESENT"&&audience!="Wallet"||workflow!="PAY_PREAUTH"&&workflow!="PAY_CAPTURE"&&workflow!="WALLET_PRESENT"{return zero,ErrPaymentReferenceDenied}
  if receipt.TenantID!=tenant||receipt.OperationRef!=operation||receipt.Audience!=audience||receipt.Stage!=stage||receipt.FactsDigest!=factsDigest||!digestValid(receipt.PolicyDigest)||!c051Scope(receipt.ReceiptID)||receipt.ReceiptID==""||now.Before(receipt.IssuedAt)||!now.Before(receipt.ExpiresAt){return zero,ErrPaymentReferenceDenied}
  // One receipt cannot switch purposes or become an independent refund permit.
  expectedAction:=map[string]string{"PAY_PREAUTH":"PAY_PREAUTH","PAY_CAPTURE":"PAY_CAPTURE","WALLET_PRESENT":"WALLET_PRESENT"}[workflow]

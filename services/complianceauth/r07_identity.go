@@ -48,7 +48,7 @@ func r07ProofValid(p r07IdentityProof,q r07IdentityRequest,scope C064AuthorScope
 func(b *r03Broker) r07Identity(ctx context.Context,q r07IdentityRequest)(r07IdentityProof,error){
  if b==nil||b.client==nil||ctx==nil||ctx.Err()!=nil{return r07IdentityProof{},ErrUnauthorized}
  p,e:=r03Call[r07IdentityProof](ctx,b,"identity-assurance",q)
- if e!=nil||!r07ProofValid(p,q,b.scope,b.client.config.Environment,time.Now().UTC())||ctx.Err()!=nil{return r07IdentityProof{},ErrUnauthorized}
+ if e!=nil||!r07ProofValid(p,q,b.scope,b.client.config.Environment,time.Now().UTC())||b.r08Authorize(ctx,"human-identity",q,p)!=nil||ctx.Err()!=nil||!r07ProofValid(p,q,b.scope,b.client.config.Environment,time.Now().UTC()){return r07IdentityProof{},ErrUnauthorized}
  return p,nil
 }
 func(b *r03Broker) r07Session(ctx context.Context,token,subject,session,role string,expires time.Time) error{

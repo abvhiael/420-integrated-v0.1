@@ -85,6 +85,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  u,_:=url.Parse(os.Getenv("COMPLIANCE_POSTGRES_TEST_DSN"));u.Path="/"+db;u.User=url.UserPassword(role,"c072-disposable-fixture")
  managed:=c073Setup(t)
  managed.mu.Lock();managed.dsn=u.String();managed.config.ManifestAudience="doobr";k:=managed.signing["managed-1"];k.Audience="doobr";managed.signing["managed-1"]=k;managed.mu.Unlock()
+ serviceTrust,serviceKeys:=r08Fixture(t)
  receiptPub,receiptKey,_:=ed25519.GenerateKey(rand.Reader)
  reviewerPub,reviewerKey,_:=ed25519.GenerateKey(rand.Reader)
  recoveryPub,recoveryKey,_:=ed25519.GenerateKey(rand.Reader)
@@ -142,6 +143,12 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
    var v struct{Key string;Payload []byte};if json.Unmarshal(req.Input,&v)!=nil||v.Key!="receipt-1"{deny();return};out=struct{Signature []byte}{ed25519.Sign(receiptKey,v.Payload)}
   case "verify-approval":out=verified
   case "verify-evidence":out=facts
+  case "canonical-service-evidence":
+   var v r08Request;if json.Unmarshal(req.Input,&v)!=nil||v.Scope!=pg.scope||v.Environment!="production"||mode.Load()==14{deny();return}
+   b:=r08SignedFixture(v,serviceTrust,serviceKeys,time.Now().UTC())
+   if mode.Load()==15&&len(b.Proofs)>0{b.Proofs[0].Revoked=true;b.Proofs[0].Signature=ed25519.Sign(serviceKeys[v.Services[0]],r08ServiceBytes(b.Proofs[0]))}
+   if mode.Load()==16&&len(b.Registry.Resolutions)>0{b.Registry.Resolutions[0].Version++;b.Registry.Signature=ed25519.Sign(serviceKeys["Registry"],r08RegistryBytes(b.Registry))}
+   out=b
   case "resolve-evaluation":
    var v struct{Token string;Request C051DecisionRequest};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token{deny();return};p:=v.Request
    var a *R05Resolved
@@ -207,7 +214,11 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
   case "collection-plan":out=struct{AlreadyCommitted bool;ETag,LastModified string}{}
   case "commit-source-snapshot":
    var v struct{JobID string;Lease uint64;Snapshot Snapshot};if json.Unmarshal(req.Input,&v)!=nil||v.Lease==0||v.JobID==""||v.Snapshot.Digest!=Digest(v.Snapshot.Body)||!v.Snapshot.Archived{deny();return};snapshots.Add(1);out=verified
-  case "deliver-invalidation":notifications.Add(1);out=verified
+  case "deliver-invalidation":
+   var v r08Request;if json.Unmarshal(req.Input,&v)!=nil||v.Purpose!="invalidation-delivery"{deny();return}
+   var input struct{Subscriber string;Event ComplianceImpactEvent}
+   if json.Unmarshal(v.Input,&input)!=nil||input.Subscriber!="doobr"||!VerifyComplianceImpact(input.Event,receiptPub){deny();return}
+   notifications.Add(1);out=r08SignedFixture(v,serviceTrust,serviceKeys,time.Now().UTC())
   default:deny();return
   }
   data,_:=json.Marshal(out);response:=r03Response{Nonce:req.Nonce,Operation:req.Operation,Issuer:"r03-authority",Audience:req.Audience,Environment:req.Environment,Workload:req.Workload,Scope:req.Scope,InputDigest:Digest(req.Input),Generation:1,ExpiresAt:time.Now().UTC().Add(10*time.Second),Output:data}
@@ -217,7 +228,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  provider.TLS=&tls.Config{MinVersion:tls.VersionTLS13,Certificates:[]tls.Certificate{managed.cert(t,authorityServerID,false)},ClientAuth:tls.RequireAndVerifyClientCert,ClientCAs:managed.roots};provider.StartTLS();defer provider.Close()
  listener,e:=net.Listen("tcp","127.0.0.1:0");if e!=nil{t.Fatal(e)};defer listener.Close()
  cfg:=r03PublicConfig(t);cfg.Mode="operational";cfg.TLSCertificate=scp;cfg.TLSKey=skp;cfg.Origin="https://"+listener.Addr().String()
- cfg.Operational=&R03OperationalConfig{Scope:pg.scope,Managed:R03Provider{Origin:managed.server.URL,Issuer:managed.config.Issuer,Audience:managed.config.Audience,ClientIdentity:managed.config.ClientIdentity,ServerIdentity:managed.config.ServerIdentity,CAFile:caPath,CertificateFile:mcp,KeyFile:mkp,MinimumGeneration:1},
+ cfg.Operational=&R03OperationalConfig{Scope:pg.scope,CanonicalServices:serviceTrust,Managed:R03Provider{Origin:managed.server.URL,Issuer:managed.config.Issuer,Audience:managed.config.Audience,ClientIdentity:managed.config.ClientIdentity,ServerIdentity:managed.config.ServerIdentity,CAFile:caPath,CertificateFile:mcp,KeyFile:mkp,MinimumGeneration:1},
  Authority:R03Provider{Origin:provider.URL,Issuer:"r03-authority",Audience:"r03-runtime",ClientIdentity:authorityClientID,ServerIdentity:authorityServerID,CAFile:caPath,CertificateFile:acp,KeyFile:akp,MinimumGeneration:1},
  DatabaseHost:u.Hostname(),ManifestAudience:"doobr",PolicyKeyID:"managed-1",PolicyPublicKey:k.PublicKey,ReviewerKeyID:"reviewer-1",ReviewerPublicKey:reviewerPub,ReceiptIssuer:"420Compliance",ReceiptKeyID:"receipt-1",ReceiptPublicKey:receiptPub,RecoveryDSNFile:dsnPath,RecoveryIssuer:"recovery-fixture",RecoveryPublicKey:recoveryPub,RecoveryGeneration:2,PublicGuidanceHost:"compliance.example",PollSeconds:2,Sources:[]SourcePolicy{{ID:"fixture-source",URL:"https://example.invalid/official",Host:"example.invalid",MaxBytes:1024,MinInterval:time.Minute,AllowArchive:true}}}
  if policyMode{history:=filepath.Join(dir,"policy-history");if e=os.Mkdir(history,0700);e!=nil{t.Fatal(e)};cfg.Operational.PolicyPreparation=&R05RuntimeConfig{FactsIssuer:"facts-r05",FactsPublicKey:factPub,HistoryDirectory:history}}
@@ -284,6 +295,8 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  decision:=C051DecisionRequest{TenantID:pg.scope.Tenant,OperationRef:"order-a",Stage:"ACCEPT",Action:"APPROVE_ELIGIBILITY",PolicyDigest:fence.PolicyDigest,FactsDigest:Digest(fb)}
  resp:=invoke("POST","/api/v1/evaluate","",token,decision);want(resp,200);var d C051Decision;if json.Unmarshal(resp.Body.Bytes(),&d)!=nil||d.Outcome!="ALLOW"{t.Fatal("no real evaluator result",resp.Body.String())}
  wrong:=decision;wrong.TenantID="other";want(invoke("POST","/api/v1/evaluate","",token,wrong),403)
+ for _,m:=range []int32{14,15,16}{mode.Store(m);v:=invoke("POST","/api/v1/evaluate","",token,decision);if v.Code==200{t.Fatal("unavailable, revoked or stale canonical authority accepted",m,v.Body.String())}}
+ mode.Store(0)
  if policyMode{
   if retained.Load()!=1{t.Fatal("R05 history not witnessed")}
   _,_,_,_,order:=rm06Fixture(t);order.TenantID=pg.scope.Tenant;want(invoke("POST","/api/v1/doobr/decision","",token,order),403) // no signed R05 assessment supplied for this ordinary action

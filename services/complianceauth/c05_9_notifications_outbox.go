@@ -51,12 +51,12 @@ func impactBytes(e ComplianceImpactEvent) ([]byte,error) {
  return json.Marshal(e)
 }
 func SignComplianceImpact(e ComplianceImpactEvent,secret ed25519.PrivateKey)(ComplianceImpactEvent,error){
- if len(secret)!=ed25519.PrivateKeySize||!c051Scope(e.Scope)||!c051Scope(e.EventID)||!c051Scope(e.KeyID)||!digestValid(e.PolicyDigest)||e.Sequence==0||e.IssuedAt.IsZero()||(e.Kind!="POLICY_CHANGED"&&e.Kind!="POLICY_REVOKED"){return ComplianceImpactEvent{},ErrImpactUnavailable}
+ if len(secret)!=ed25519.PrivateKeySize||!c051Scope(e.Scope)||!c051Scope(e.EventID)||!c051Scope(e.KeyID)||!digestValid(e.PolicyDigest)||e.Sequence==0||e.RevocationEpoch==0||e.IssuedAt.IsZero()||(e.Kind!="POLICY_CHANGED"&&e.Kind!="POLICY_REVOKED"){return ComplianceImpactEvent{},ErrImpactUnavailable}
  b,err:=impactBytes(e);if err!=nil{return ComplianceImpactEvent{},ErrImpactUnavailable}
  e.Signature=ed25519.Sign(secret,b);return e,nil
 }
 func VerifyComplianceImpact(e ComplianceImpactEvent,public ed25519.PublicKey)bool{
- if len(public)!=ed25519.PublicKeySize||len(e.Signature)!=ed25519.SignatureSize||!c051Scope(e.Scope)||!c051Scope(e.EventID)||!c051Scope(e.KeyID)||!digestValid(e.PolicyDigest)||e.Sequence==0||e.IssuedAt.IsZero()||(e.Kind!="POLICY_CHANGED"&&e.Kind!="POLICY_REVOKED"){return false}
+ if len(public)!=ed25519.PublicKeySize||len(e.Signature)!=ed25519.SignatureSize||!c051Scope(e.Scope)||!c051Scope(e.EventID)||!c051Scope(e.KeyID)||!digestValid(e.PolicyDigest)||e.Sequence==0||e.RevocationEpoch==0||e.IssuedAt.IsZero()||(e.Kind!="POLICY_CHANGED"&&e.Kind!="POLICY_REVOKED"){return false}
  b,err:=impactBytes(e);return err==nil&&ed25519.Verify(public,b,e.Signature)
 }
 func PublishComplianceImpact(ctx context.Context,store ComplianceOutboxStore,e ComplianceImpactEvent,subscribers []string,public ed25519.PublicKey)error{
@@ -71,7 +71,7 @@ func PublishComplianceImpact(ctx context.Context,store ComplianceOutboxStore,e C
 func ConsumeComplianceImpact(ctx context.Context,e ComplianceImpactEvent,pub ed25519.PublicKey,reader CompliancePolicyRereader)error{
  if ctx==nil||ctx.Err()!=nil||reader==nil||!VerifyComplianceImpact(e,pub){return ErrImpactUnavailable}
  current,err:=reader.ReadCurrentPolicy(ctx,e.Scope)
- if err!=nil||ctx.Err()!=nil||current.Sequence<e.Sequence||current.RevocationEpoch<e.RevocationEpoch||current.PolicyDigest!=e.PolicyDigest{return ErrImpactUnavailable}
+ if err!=nil||ctx.Err()!=nil||current.Scope!=e.Scope||current.Sequence<e.Sequence||current.RevocationEpoch<e.RevocationEpoch||current.PolicyDigest!=e.PolicyDigest{return ErrImpactUnavailable}
  return nil
 }
 func DeliverComplianceImpact(ctx context.Context,store ComplianceOutboxStore,sender ComplianceImpactSender,now time.Time,maxAttempts uint32)error{

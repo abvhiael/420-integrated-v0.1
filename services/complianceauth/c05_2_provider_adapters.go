@@ -6,8 +6,6 @@ import (
  "crypto/subtle"
  "crypto/tls"
  "encoding/hex"
- "encoding/json"
- "errors"
  "io"
  "net/http"
  "net/url"
@@ -50,20 +48,18 @@ func(p CredentialProviderHTTP) Fetch(ctx context.Context,tenant,subject string,n
  if p.Client.Transport==nil {return zero,ErrUnavailable}
  tr,ok:=p.Client.Transport.(*http.Transport)
  if !ok||tr.TLSClientConfig==nil||tr.TLSClientConfig.InsecureSkipVerify||tr.Proxy!=nil||tr.DialContext!=nil||tr.DialTLSContext!=nil||tr.TLSClientConfig.MinVersion<tls.VersionTLS12{return zero,ErrUnavailable}
- token,e:=p.Tokens.Token(ctx,c.Audience);if e!=nil||len(token)<8||len(token)>4096{return zero,ErrUnavailable}
+ token,e:=p.Tokens.Token(ctx,c.Audience);if e!=nil||!c073Token([]byte(token)){return zero,ErrUnavailable}
  requestCtx,cancel:=context.WithTimeout(ctx,c.Timeout);defer cancel()
  endpoint:=u.String()+"/v1/credentials?tenant="+url.QueryEscape(tenant)+"&subject="+url.QueryEscape(subject)
  req,e:=http.NewRequestWithContext(requestCtx,http.MethodGet,endpoint,nil);if e!=nil{return zero,ErrUnavailable}
  req.Header.Set("Authorization","Bearer "+token);req.Header.Set("Accept","application/json")
  client:=*p.Client
+ client.Jar=nil
  client.CheckRedirect=func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}
  response,e:=client.Do(req);if e!=nil{return zero,ErrUnavailable};defer response.Body.Close()
  if response.StatusCode!=http.StatusOK||!strings.HasPrefix(response.Header.Get("Content-Type"),"application/json"){return zero,ErrUnavailable}
- d:=json.NewDecoder(io.LimitReader(response.Body,16<<10));d.DisallowUnknownFields()
- var record CredentialAuthorityRecord
- if e:=d.Decode(&record);e!=nil{return zero,ErrUnavailable}
- var extra any
- if e:=d.Decode(&extra);!errors.Is(e,io.EOF){return zero,ErrUnavailable}
+ raw,e:=io.ReadAll(io.LimitReader(response.Body,(16<<10)+1));var record CredentialAuthorityRecord
+ if e!=nil||len(raw)>16<<10||r06JSON(raw,&record,true)!=nil||ctx.Err()!=nil{return zero,ErrUnavailable}
  if record.Issuer!=c.ExpectedIssuer||record.Audience!=c.Audience||record.TenantID!=tenant||record.Subject!=subject||!record.Active||record.Revoked||!now.Before(record.ExpiresAt)||!digestValid(record.EvidenceDigest)||!c051Scope(record.EvidenceReference)||len(record.EvidenceReference)>128{return zero,ErrUnauthorized}
  return record,nil
 }
@@ -72,7 +68,8 @@ type CredentialTripletResult struct{ PrivateReferences [3]string; EvidenceDigest
 func(t CredentialTriplet) Verify(ctx context.Context,tenant,subject string,now time.Time)(CredentialTripletResult,error){
  var zero CredentialTripletResult
  providers:=[]CredentialProviderHTTP{t.Identity,t.VerifyProvider,t.Registry}
- for i,n:=range []string{"Identity","Verify","Registry"} {if providers[i].Config.Name!=n{return zero,ErrUnavailable}}
+ origins:=map[string]bool{};issuers:=map[string]bool{}
+ for i,n:=range []string{"Identity","Verify","Registry"} {p:=providers[i].Config;if p.Name!=n||origins[p.BaseURL]||issuers[p.ExpectedIssuer]{return zero,ErrUnavailable};origins[p.BaseURL]=true;issuers[p.ExpectedIssuer]=true}
  var results [3]CredentialAuthorityRecord
  for i,p:=range providers{
   r,e:=p.Fetch(ctx,tenant,subject,now);if e!=nil{return zero,e}

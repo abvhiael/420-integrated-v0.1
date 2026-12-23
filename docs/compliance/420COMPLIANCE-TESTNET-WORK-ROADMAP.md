@@ -67,3 +67,5 @@ The source preparation pipeline is qualified against controlled fixtures only. S
 ## COMP-R05 controlled policy-engine handoff
 
 [Acceptance register](qualification/COMP-R05-acceptance.json) and [policy engine contract](COMP-R05-POLICY-ENGINE.md) record deterministic repository qualification of the configured R05 policy path, including publication races, exact signed fact binding and encrypted historical replay. Actual official legal source review, independently appointed issuers and reviewers, carrier/retailer/payment approval, deployed runtime/profile and externally witnessed immutable retention remain C09/C10 requirements. All external gates remain OPEN; no production release is inferred. Remaining repository remediation COMP-R06 through COMP-R16 stays in its respective workstreams.
+
+COMP-R05 was merged in PR #1759 (`609e542ea3a1773b6d2226a9ebfac04eacecd73b`) and formally closed for controlled repository scope. The operational and production acceptance gates above remain unchanged.

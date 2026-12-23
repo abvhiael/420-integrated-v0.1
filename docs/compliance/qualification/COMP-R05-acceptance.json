@@ -1,7 +1,7 @@
 {
   "schema": "420compliance-comp-r05-acceptance/v1",
   "milestone": "COMP-R05",
-  "status": "QUALIFIED_CONTROLLED_POLICY_ENGINE_READY_FOR_MERGE",
+  "status": "CLOSED_CONTROLLED_POLICY_ENGINE_AND_CONFIGURED_RUNTIME_SCOPE",
   "scope": "DETERMINISTIC_POLICY_ENGINE_AND_CONFIGURED_RUNTIME",
   "qualified_sha": "1ba275fcf1e862dafd0ab0191bb2a2089e5386ee",
   "criteria": [
@@ -143,5 +143,14 @@
     "manual_dispatches": 0,
     "shared_results_reused": true,
     "unrelated_github_actions": "NONE_OBSERVED_ON_IMPLEMENTATION_BRANCH"
+  },
+  "closeout": {
+    "pr": 1759,
+    "merged_sha": "609e542ea3a1773b6d2226a9ebfac04eacecd73b",
+    "reviewed_head_sha": "830f8c7a683d9ab92b5521ac2fee956e26f0afe0",
+    "verified_pr_files": 23,
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
+    "next_milestone": "COMP-R06",
+    "production_release": false
   }
 }

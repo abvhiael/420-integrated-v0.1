@@ -38,19 +38,7 @@ jobs:
                   queue.append(p.parent/imp)
           (dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
           PY
-          forge test --root "$SS17_ROOT" --match-contract '^SmokeSignalsCreatorRewards420Test -vv | tee "$d/rewards.txt"
-          test "$(grep -c '\[PASS\] test' "$d/rewards.txt")" -eq 7
-      - if: always()
-        run: |
-          d="$RUNNER_TEMP/ss17-creator-rewards"; mkdir -p "$d"
-          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ss17-creator-rewards
-          path: ${{ runner.temp }}/ss17-creator-rewards
-          if-no-files-found: error
- --match-test '^test' -vv | tee "$d/rewards.txt"
+          forge test --root "$SS17_ROOT" --match-contract '^SmokeSignalsCreatorRewards420Test$' --match-test '^test' -vv | tee "$d/rewards.txt"
           test "$(grep -c '\[PASS\] test' "$d/rewards.txt")" -eq 7
       - if: always()
         run: |
@@ -101,7 +89,9 @@ jobs:
           test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
           go test -race -count=1 -v ./cmd/smoke-signals -run '^TestSS17' | tee "$d/configuration.txt"
           test "$(grep -c '^--- PASS: TestSS17' "$d/configuration.txt")" -eq 3
-          go test -race -tags ss04_integration -count=1 -v -timeout 6m ./services/smoke-signals -run '^(TestSS17(StrictRequestBoundary|SearchAndMediaBoundary|RestrictedRewardRevocation|MalformedCanonicalRPC)|TestSS07(ScannerGate|MediaSanitization|RichLifecycle))          go test -race -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^(TestSS03Actual420IDProfileLifecycle|TestSS04ActualPublishingHTTP|TestSS05ActualSocialHTTP|TestSS07ActualRichHTTP|TestSS16ActualNativeSessionAndRecovery)$' | tee "$d/identity.txt"
+          go test -race -tags ss04_integration -count=1 -v -timeout 6m ./services/smoke-signals -run '^(TestSS17(StrictRequestBoundary|SearchAndMediaBoundary|RestrictedRewardRevocation|MalformedCanonicalRPC)|TestSS07(ScannerGate|MediaSanitization|RichLifecycle))$' | tee "$d/application.txt"
+          test "$(grep -c '^--- PASS: TestSS' "$d/application.txt")" -eq 7
+          go test -race -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^(TestSS03Actual420IDProfileLifecycle|TestSS04ActualPublishingHTTP|TestSS05ActualSocialHTTP|TestSS07ActualRichHTTP|TestSS16ActualNativeSessionAndRecovery)$' | tee "$d/identity.txt"
           test "$(grep -c '^--- PASS: TestSS' "$d/identity.txt")" -eq 5
           bash smoke-signals/qualification/build_backend.sh "$RUNNER_TEMP/smoke-signals" | tee "$d/build.txt"
       - if: always()
@@ -111,22 +101,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ss17-patched-runtimelication
-          path: ${{ runner.temp }}/ss17-patched-runtime
-          if-no-files-found: error
- | tee "$d/application.txt"
-          test "$(grep -c '^--- PASS: TestSS' "$d/application.txt")" -eq 7
-          go test -race -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^(TestSS03Actual420IDProfileLifecycle|TestSS04ActualPublishingHTTP|TestSS05ActualSocialHTTP|TestSS07ActualRichHTTP|TestSS16ActualNativeSessionAndRecovery)$' | tee "$d/identity.txt"
-          test "$(grep -c '^--- PASS: TestSS' "$d/identity.txt")" -eq 5
-          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
-      - if: always()
-        run: |
-          d="$RUNNER_TEMP/ss17-patched-runtime"; mkdir -p "$d"
-          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ss17-patched-runtimelication
+          name: ss17-patched-runtime
           path: ${{ runner.temp }}/ss17-patched-runtime
           if-no-files-found: error
   dependencies:

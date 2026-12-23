@@ -109,6 +109,11 @@ def test_compliance_revision_scope_replay_and_independent_revocation(fixture_pro
         "decision":"allowed","revision":2,"license_reference":"fixture-license-2",
         "minimum_guest_age":18,"identity_required":True,
         "property_version":1,"controller_subject":"verified-host","place_id":"fixture-place","nbf":now-1,"exp":now+180}
+    import os,psycopg
+    with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as c:
+        policy=c.execute("SELECT revision,proof_jti FROM bnb_travel_jurisdiction_policy WHERE jurisdiction_id='FIXTURE_ONLY'").fetchone()
+        place=c.execute("SELECT proof_jti FROM bnb_travel_place_binding WHERE property_id=%s",(property_id,)).fetchone()
+    claims.update(jurisdiction_policy_revision=policy[0],jurisdiction_policy_jti=policy[1],location_proof_jti=place[0])
     monkeypatch.setattr(api,"verify_authority",lambda token,prefix,purpose:dict(claims))
     url="/v1/bnb/compliance/eligibility"
     body={"proof":"synthetic-proof-token"*3}

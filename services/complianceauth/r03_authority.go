@@ -100,7 +100,12 @@ func(b *r03Broker) PrivacyRef(ctx context.Context,s C064AuthorScope,source,id st
 func(b *r03Broker) RevalidateCase(ctx context.Context,a C067AuditorSession,source,id,purpose string)error{
  if a.Scope!=b.scope{return ErrUnauthorized};return b.verify(ctx,"case-revalidate",struct{Session C067AuditorSession;Source,ID,Purpose string}{a,source,id,purpose})
 }
-func(b *r03Broker) CurrentTravelPolicy(ctx context.Context,region,domain string)(TravelPolicyPublication,error){return r03Call[TravelPolicyPublication](ctx,b,"travel-policy",struct{Region,Domain string}{region,domain})}
+func(b *r03Broker) CurrentTravelPolicy(ctx context.Context,region,domain string)(TravelPolicyPublication,error){
+ q:=struct{Region,Domain string}{region,domain}
+ v,e:=r03Call[TravelPolicyPublication](ctx,b,"travel-policy",q)
+ if e!=nil||v.Region!=region||v.Domain!=domain||b.r08Authorize(ctx,"regional-discovery",q,v)!=nil{return TravelPolicyPublication{},ErrUnavailable}
+ return v,nil
+}
 func(b *r03Broker) ResolveDOOBr(ctx context.Context,r RM06Request,now time.Time)(RM06Resolved,error){
  token,_:=ctx.Value(r03TokenKey{}).(string);if token==""||r.TenantID!=b.scope.Tenant{return RM06Resolved{},ErrUnauthorized}
  return r03Call[RM06Resolved](ctx,b,"resolve-doobr",struct{Token string;Request RM06Request;Now time.Time}{token,r,now})

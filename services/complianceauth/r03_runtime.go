@@ -161,8 +161,15 @@ func(b r03Backend)Evaluate(ctx context.Context,r C051DecisionRequest)(C051Decisi
  return C051Decision{Outcome:result.Outcome,Reason:reason,PolicyDigest:result.PolicyDigest},nil
 }
 func(b r03Backend)Guidance(ctx context.Context,region string,limit,offset int)(C051ListPage[C051Guidance],error){
- v,e:=b.travel.Read(ctx,region,"TRANSPORT",time.Now().UTC());if e!=nil{return C051ListPage[C051Guidance]{},e}
- items:=[]C051Guidance{};if offset==0{items=append(items,C051Guidance{Region:region,Message:v.Summary,PolicyDigest:v.PolicyDigest})};return C051ListPage[C051Guidance]{Items:items},nil
+ empty:=C051ListPage[C051Guidance]{Items:[]C051Guidance{}}
+ if b.gate==nil||b.runtime==nil||!r06Gate(ctx,b.gate,b.gate.scope,b.gate.generation){return empty,ErrUnavailable}
+ f,e:=b.runtime.Durable.Load(ctx,b.gate.scope);if e!=nil||!ValidPublicationFence(f,time.Now().UTC()){return empty,ErrUnavailable}
+ v,e:=b.travel.Read(ctx,region,"TRANSPORT",time.Now().UTC());if e!=nil{return empty,e}
+ if v.CoverageStatus!="REVIEWED"{return empty,nil}
+ if v.LegalAuthorization||v.PolicyDigest!=f.PolicyDigest{return empty,ErrUnavailable}
+ final,e:=b.runtime.Durable.Load(ctx,b.gate.scope)
+ if e!=nil||!r03SameFence(f,final)||!ValidPublicationFence(final,time.Now().UTC())||!r06Gate(ctx,b.gate,b.gate.scope,b.gate.generation){return empty,ErrUnavailable}
+ if offset==0{empty.Items=append(empty.Items,C051Guidance{Region:region,Message:v.Summary,PolicyDigest:v.PolicyDigest})};return empty,nil
 }
 func(b r03Backend)PolicyStatuses(ctx context.Context,scope string,limit,offset int)(C051ListPage[C051PolicyStatus],error){
  if scope!=b.gate.scope{return C051ListPage[C051PolicyStatus]{},ErrUnavailable}
@@ -230,6 +237,7 @@ func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
   if backend.preparation.Archive.dir()!=nil{return nil,ErrR03Config}
  }
  r.api=C051API{Backend:backend,Auth:r.broker,RecoveryGate:r.gate,RecoveryScope:r.gate.scope,RecoveryGeneration:o.RecoveryGeneration,
+ Discovery:&R10DiscoveryAPI{Source:r.broker,Publications:r.rt.Durable,Scope:o.Scope,PublicationScope:r.gate.scope},
  DOOBr:&RM06API{Challenges:r.rt.Durable,Resolver:r.broker,Evaluator:evaluator,Publications:r.rt.Durable,Operational:r.broker,Lifecycle:r.broker,Stages:r.broker,Safety:r.broker,Signer:r.broker,Issuer:o.ReceiptIssuer,KeyID:o.ReceiptKeyID,PublicationScope:r.gate.scope,ReceiptKey:ed25519.PublicKey(o.ReceiptPublicKey)},
  DOOBrRegional:&RM08API{Challenges:r.rt.Durable,Publications:r.rt.Durable,Environment:"production",Domain:o.Scope.Domain,Jurisdiction:o.Scope.Jurisdiction,PublicationScope:r.gate.scope,Guidance:travel,Regions:r.broker,Signer:r.broker,Issuer:o.ReceiptIssuer,KeyID:o.ReceiptKeyID,ReceiptKey:ed25519.PublicKey(o.ReceiptPublicKey)}}
  if backend.preparation!=nil{r.api.DOOBr.Preparation=r05DOOBrPreparation{backend.preparation,r.broker,r.rt.Durable}}

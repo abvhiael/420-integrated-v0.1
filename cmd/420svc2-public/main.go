@@ -14,7 +14,9 @@ import (
 func main(){
  address:=strings.TrimSpace(os.Getenv("SVC2_LISTEN_ADDR"))
  if address=="" {log.Fatal("SVC2_LISTEN_ADDR is required (for Railway, use 0.0.0.0:8080)")}
+ policy,tenant,err:=deployment.CompliancePolicyFromEnv(os.Getenv);if err!=nil{log.Fatal(err)}
  handler,err:=deployment.NewHandler(deployment.Config{
+  CompliancePolicy:policy,ComplianceTenant:tenant,
   PlacesPath:os.Getenv("SVC2_PLACES_SNAPSHOT"),
   EventsPath:os.Getenv("SVC2_EVENTS_SNAPSHOT"),
   SourceID:os.Getenv("SVC2_PUBLICATION_SOURCE"),

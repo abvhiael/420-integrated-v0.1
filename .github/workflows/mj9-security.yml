@@ -1,4 +1,4 @@
-name: MJ-9 Mahjong repository security qualification
+name: MJ-9 Mahjong final patched Go and concurrent gameplay qualification
 on:
   push:
     branches: [feat/mahjong-mj9-security]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  security:
+  go-concurrency:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     services:
@@ -20,37 +20,7 @@ jobs:
         options: --health-cmd "pg_isready -U mj9 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       ACCOUNT420_TEST_DSN: postgres://mj9:mj9_ci@localhost:5432/account420_test?sslmode=disable
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.x'
-      - name: Isolated authenticated security, PostgreSQL concurrency and recovery
-        run: |
-          set -euo pipefail
-          mkdir -p qualification/mj9-security-results
-          git rev-parse HEAD > qualification/mj9-security-results/head.txt
-          go version > qualification/mj9-security-results/toolchain.txt
-          go test -race -tags account420_integration -count=1 -timeout=12m -v ./services/bong-goggles-account-social -run '^TestMJ9(AuthenticatedSecurity|Concurrency|InterruptedRecoveryAndGrants)$' 2>&1 | tee qualification/mj9-security-results/postgres.log
-          for marker in 'MJ9 SECURITY PASS' 'MJ9 CONCURRENCY PASS' 'MJ9 RECOVERY PASS'; do grep -F "$marker" qualification/mj9-security-results/postgres.log; done
-          test "$(grep -c 'MJ9 CLAIM RACE PASS' qualification/mj9-security-results/postgres.log)" = 3
-      - name: Seal security evidence
-        if: always()
-        run: |
-          cd qualification/mj9-security-results
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-          sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: mj9-security-evidence
-          path: qualification/mj9-security-results/
-          if-no-files-found: error
-  release:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+      GOTOOLCHAIN: go1.26.12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,128 +28,49 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.26.x'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Verify retained rules, parity and qualification evidence
+          go-version: '1.26.12'
+      - name: Verify patched toolchain and retained qualification applicability
         run: |
           set -euo pipefail
-          mkdir -p qualification/mj9-release-results
-          git rev-parse HEAD > qualification/mj9-release-results/head.txt
-          { go version; node --version; npm --version; } > qualification/mj9-release-results/toolchain.txt
-          python3 qualification/mj9/verify.py retained | tee qualification/mj9-release-results/retained.log
-      - name: Focused frontend security regression and production packaging
-        working-directory: bong-goggles/web
+          mkdir -p qualification/mj9-final-results
+          git rev-parse HEAD > qualification/mj9-final-results/head.txt
+          test "$(go env GOVERSION)" = go1.26.12
+          go version > qualification/mj9-final-results/toolchain.txt
+          git merge-base --is-ancestor 12b5e88b0d83c4c26d2d248cecfd998352d09176 HEAD
+          git diff --exit-code e048e9715d7ecf959a2713680a78a3a335d75426 HEAD -- bong-goggles/web/core/mahjong-network.js bong-goggles/web/core/mahjong-social.js bong-goggles/web/test/mahjong-mj9-security.test.js services/bong-goggles-account-social/mahjong_matches.go services/bong-goggles-account-social/classic_rooms_actions.go services/bong-goggles-account-social/mj9_security_integration_test.go
+          python3 qualification/mj9/verify.py retained | tee qualification/mj9-final-results/retained.log
+      - name: Independent concurrent authenticated gameplay on reconciled PostgreSQL service
         run: |
           set -euo pipefail
-          npm ci --no-audit --no-fund
-          node --check core/mahjong-network.js
-          node --check core/mahjong-social.js
-          test "$(wc -c < core/mahjong-network.js)" -le 12288
-          test "$(wc -c < core/mahjong-social.js)" -le 12288
-          node --test test/mahjong-mj9-security.test.js | tee ../../qualification/mj9-release-results/frontend.log
-          npm run build | tee ../../qualification/mj9-release-results/build.log
-          node --input-type=module -e 'import {verifyPublishedMahjongArt} from "./scripts/mahjong-art-publish.mjs"; import {writeFile} from "node:fs/promises"; const r=await verifyPublishedMahjongArt("dist"); if(r.count!==218)throw Error("artwork inventory");await writeFile("../../qualification/mj9-release-results/ARTWORK.json",JSON.stringify(r,null,2)+"\n");'
-          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > ../../qualification/mj9-release-results/frontend-dist.sha256
-          echo 'MJ9 PRODUCTION BUILD PASS' | tee -a ../../qualification/mj9-release-results/build.log
-      - name: Affected frontend production dependency audit
-        if: always()
-        working-directory: bong-goggles/web
-        run: |
-          set -euo pipefail
-          npm audit --omit=dev --audit-level=low --json > ../../qualification/mj9-release-results/npm-audit.json
-          node -e 'const r=require("../../qualification/mj9-release-results/npm-audit.json");if(r.metadata.vulnerabilities.total!==0)process.exit(1)'
-      - name: Build affected service and scan Go dependencies
+          go test -race -tags account420_integration -count=1 -timeout=5m -v ./services/bong-goggles-account-social -run '^TestMJ9IndependentConcurrentGameplay$' 2>&1 | tee qualification/mj9-final-results/postgres.log
+          grep -F 'MJ9 INDEPENDENT GAMEPLAY PASS matches=4 actions=96' qualification/mj9-final-results/postgres.log
+      - name: Build patched affected service
         if: always()
         run: |
           set -euo pipefail
-          go build -trimpath -o "$RUNNER_TEMP/bong-goggles-social" ./cmd/bong-goggles-social
-          sha256sum "$RUNNER_TEMP/bong-goggles-social" > qualification/mj9-release-results/service-binary.sha256
+          mkdir -p qualification/mj9-final-results
+          bash cmd/bong-goggles-social/build.sh "$RUNNER_TEMP/bong-goggles-social" 2>&1 | tee qualification/mj9-final-results/build.log
+          go version -m "$RUNNER_TEMP/bong-goggles-social" | tee -a qualification/mj9-final-results/build.log
+          grep -F 'go1.26.12' qualification/mj9-final-results/build.log
+          sha256sum "$RUNNER_TEMP/bong-goggles-social" > qualification/mj9-final-results/service-binary.sha256
+          echo 'MJ9 PATCHED SERVICE BUILD PASS' | tee -a qualification/mj9-final-results/build.log
+      - name: Rescan only affected Go dependencies
+        if: always()
+        run: |
+          set -euo pipefail
           go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
-          "$(go env GOPATH)/bin/govulncheck" -version | tee qualification/mj9-release-results/govuln.log
-          "$(go env GOPATH)/bin/govulncheck" ./cmd/bong-goggles-social ./services/bong-goggles-account-social/... 2>&1 | tee -a qualification/mj9-release-results/govuln.log
-          echo 'MJ9 GO VULNERABILITY SCAN PASS' | tee -a qualification/mj9-release-results/govuln.log
-      - name: Seal release evidence
+          "$(go env GOPATH)/bin/govulncheck" -version | tee qualification/mj9-final-results/govuln.log
+          "$(go env GOPATH)/bin/govulncheck" ./cmd/bong-goggles-social ./services/bong-goggles-account-social/... 2>&1 | tee -a qualification/mj9-final-results/govuln.log
+          echo 'MJ9 GO VULNERABILITY SCAN PASS' | tee -a qualification/mj9-final-results/govuln.log
+      - name: Seal final evidence
         if: always()
         run: |
-          cd qualification/mj9-release-results
+          cd qualification/mj9-final-results
           find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mj9-release-evidence
-          path: qualification/mj9-release-results/
+          name: mj9-go-concurrency-evidence
+          path: qualification/mj9-final-results/
           if-no-files-found: error
-  archive-and-close:
-    needs: [security, release]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    permissions:
-      actions: read
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@v4
-        with:
-          name: mj9-security-evidence
-          path: qualification/mj9/evidence/security
-      - uses: actions/download-artifact@v4
-        with:
-          name: mj9-release-evidence
-          path: qualification/mj9/evidence/release
-      - name: Verify original artifacts and source correspondence
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          for label in security release; do
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq ".artifacts[] | select(.name==\"mj9-$label-evidence\")" > "$RUNNER_TEMP/mj9-$label.json"
-            aid="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$RUNNER_TEMP/mj9-$label.json")"
-            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/mj9-$label.zip"
-          done
-          python3 qualification/mj9/verify.py prepare
-      - name: Permanent evidence archive
-        run: |
-          set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f qualification/mj9
-          git commit -m 'MJ-9 archive qualified release and security evidence [skip ci]'
-          git push origin HEAD:refs/heads/feat/mahjong-mj9-security
-      - name: Independently verify repository readback
-        run: |
-          set -euo pipefail
-          git fetch origin refs/heads/feat/mahjong-mj9-security
-          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
-          git worktree add --detach "$RUNNER_TEMP/mj9-readback" FETCH_HEAD
-          cd "$RUNNER_TEMP/mj9-readback"
-          python3 qualification/mj9/verify.py verify
-      - name: Reconcile and merge after successful readback
-        run: |
-          set -euo pipefail
-          export MJ9_ARCHIVE_HEAD="$(git rev-parse HEAD)"
-          git fetch origin main
-          main="$(git rev-parse origin/main)"
-          base="$(git merge-base "$main" "$MJ9_ARCHIVE_HEAD")"
-          git diff --name-only "$base" "$main" | sort > "$RUNNER_TEMP/mj9-main-changes"
-          git diff --name-only "$base" "$MJ9_ARCHIVE_HEAD" | sort > "$RUNNER_TEMP/mj9-branch-changes"
-          comm -12 "$RUNNER_TEMP/mj9-main-changes" "$RUNNER_TEMP/mj9-branch-changes" > "$RUNNER_TEMP/mj9-overlap"
-          if test -s "$RUNNER_TEMP/mj9-overlap"; then cat "$RUNNER_TEMP/mj9-overlap"; echo 'Concurrent edits require reconciliation; no merge attempted'; exit 1; fi
-          git switch -c mj9-qualified-merge "$main"
-          git merge --no-ff --no-commit "$MJ9_ARCHIVE_HEAD"
-          python3 qualification/mj9/verify.py close
-          git add docs/games/classics/MJ-9-SECURITY.md docs/BONG-GOGGLES-CLASSICS-ROADMAP.md qualification/mj9/FINAL-ACCEPTANCE.json
-          git commit -m 'Merge qualified MJ-9 Mahjong repository readiness; formally close [skip ci]'
-          python3 qualification/mj9/verify.py verify
-          git push origin HEAD:refs/heads/main
-          git fetch origin main
-          git merge-base --is-ancestor HEAD origin/main
-          git worktree add --detach "$RUNNER_TEMP/mj9-main-readback" origin/main
-          cd "$RUNNER_TEMP/mj9-main-readback"
-          python3 qualification/mj9/verify.py verify
-          grep -F 'CLOSED — repository-qualified' docs/games/classics/MJ-9-SECURITY.md
-          echo 'MJ9 MERGED AND CLOSED'

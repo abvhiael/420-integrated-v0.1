@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "viewports": [],
+  "compatibility": [],
+  "scenarios": [
+    "Chromium full-screen entry and exit"
+  ],
+  "errors": [],
+  "externalRequests": 0,
+  "expectedReconnectErrors": 0,
+  "failure": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+}

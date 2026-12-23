@@ -1,0 +1,48 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestMJ8ResponsiveBrowser
+=== RUN   TestMJ8ResponsiveBrowser/Console
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48838: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48906: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48888: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48868: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48878: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48892: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48914: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48952: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48942: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48940: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48956: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48930: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48980: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48968: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:48986: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:49024: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:49038: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:49050: remote error: tls: unknown certificate
+2026/12/23 01:32:59 http: TLS handshake error from 127.0.0.1:49052: remote error: tls: unknown certificate
+    mj8_browser_integration_test.go:53: MJ8_MATCHES browser exit status 1
+        webkit reload API request failed GET /social-api/v1/mahjong-matches/3bfb2500-a0f7-4b42-8e20-18687f688333/history Load request cancelled
+        node:internal/modules/run_main:123
+            triggerUncaughtException(
+            ^
+        
+        AssertionError [ERR_ASSERTION]: no browser console or request errors for webkit
+        
+        1 !== 0
+        
+            at onlineConsoleGate (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-mj8-browser.mjs:289:11)
+            at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-mj8-browser.mjs:297:49 {
+          generatedMessage: false,
+          code: 'ERR_ASSERTION',
+          actual: 1,
+          expected: 0,
+          operator: 'strictEqual',
+          diff: 'simple'
+        }
+        
+        Node.js v22.23.5
+--- FAIL: TestMJ8ResponsiveBrowser (16.99s)
+    --- FAIL: TestMJ8ResponsiveBrowser/Console (16.85s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	17.004s
+FAIL

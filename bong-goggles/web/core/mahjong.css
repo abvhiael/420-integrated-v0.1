@@ -17,3 +17,29 @@ body:has(.mj-fullscreen){margin:0}.mj-tabletop [hidden]{display:none!important}
 /* MJ-4 local score ledger and printable illustrated rules. */
 .mj-local-panel .mj-rule-tiles{display:flex;flex-wrap:wrap;gap:2px}.mj-local-panel .mj-rule-tiles img{width:clamp(22px,2.5vw,38px)}.mj-local-panel ul,.mj-local-panel ol{padding-left:1.25rem}.mj-local-panel button{margin:4px}.mj-rule-content table{border-collapse:collapse;width:100%;font-size:.9rem}.mj-rule-content td,.mj-rule-content th{border:1px solid #9c825f;padding:5px;text-align:left}.mj-fullscreen>.mj-rule-content{padding:16px}.mj-fullscreen>nav{padding:12px}.mj-fullscreen a{color:#f9dfaa}.mj-rule-content .mj-rule-tiles{display:flex;flex-wrap:wrap;gap:4px}.mj-rule-content .mj-rule-tiles img{width:48px;max-width:10vw}.mj-rule-content [data-mj-print]{margin:8px 0}
 @media print{body:has([data-mj-rulebook]) *{visibility:hidden!important}body:has([data-mj-rulebook]) [data-mj-rulebook],body:has([data-mj-rulebook]) [data-mj-rulebook] *{visibility:visible!important;color:#000!important;background:none!important}body:has([data-mj-rulebook]) [data-mj-rulebook]{position:absolute;left:0;top:0;max-width:none;width:100%;margin:0}body:has([data-mj-rulebook]) .mj-dialog[open]{position:absolute;inset:0;margin:0;padding:0;width:100%;max-width:none;height:auto;max-height:none;overflow:visible;border:0}body:has([data-mj-rulebook]) [data-mj-print]{display:none}body:has([data-mj-rulebook]) tr{break-inside:avoid}}
+
+/* MJ-8: the playing surface owns the available width; secondary content follows it. */
+.mj-layout{max-width:none;grid-template-columns:minmax(0,1fr) minmax(238px,21%);gap:clamp(8px,1vw,16px)}
+.mj-fullscreen{overflow-x:clip}.mj-tabletop{overflow-wrap:anywhere;min-width:0}
+.mj-board{min-height:clamp(420px,60dvh,760px)}
+.mj-header .mj-logo{height:clamp(58px,8vh,96px)}
+.mj-preview-bar{max-width:none}.mj-stage-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:6px 0}
+.mj-stage-controls:empty{display:none}.mj-stage-controls button{min-height:44px}
+.mj-rack{min-height:44px}.mj-sidebar .mj-chat{order:-1}
+.mj-chat-entry input{min-width:0;min-height:44px}.mj-chat-entry button{min-height:44px}
+.mj-tabletop .mj-action{min-height:44px}.mj-panel a{overflow-wrap:anywhere}
+.mj-tabletop:fullscreen{height:100%;width:100%;max-width:none;overflow:auto}
+.mj-dialog{max-width:calc(100% - 16px);overscroll-behavior:contain}
+.mj-rule-content table{table-layout:fixed;overflow-wrap:anywhere}
+@media(max-width:1100px){.mj-layout{grid-template-columns:minmax(0,1fr)}.mj-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.mj-sidebar .mj-chat{grid-column:1/-1}.mj-board{min-height:0}}
+@media(max-width:600px){
+ .mj-header nav button{min-height:40px}.mj-header .mj-logo{height:58px;width:180px}
+ .mj-board{grid-template-columns:minmax(44px,1fr) minmax(0,3.2fr) minmax(44px,1fr);min-height:0}
+ .mj-rack{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:5px 2px}
+ .mj-tabletop .mj-hand-tile{min-height:44px;display:grid;place-items:center;touch-action:manipulation}
+ .mj-tabletop .mj-action{min-height:44px;white-space:normal;touch-action:manipulation}
+ .mj-sidebar{grid-template-columns:minmax(0,1fr)}.mj-chat-log{height:140px}
+ .mj-dialog{padding:10px}.mj-rule-content{min-width:0}
+ .mj-local-panel .mj-rule-tiles img{width:24px}.mj-scores li{grid-template-columns:24px minmax(0,1fr) auto auto}
+}
+@media(max-width:360px){.mj-tabletop{padding:4px}.mj-board{padding:3px;border-width:4px;gap:2px}.mj-rack{grid-template-columns:repeat(6,minmax(0,1fr))}.mj-felt{grid-template-columns:10px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 10px}.mj-tabletop .mj-action{font-size:.72rem}.mj-player-text{font-size:.59rem}}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "viewports": [],
+  "compatibility": [],
+  "scenarios": [
+    "actual authenticated service full match terminal scorecard and browser recovery"
+  ],
+  "errors": [],
+  "externalRequests": 0,
+  "expectedReconnectErrors": 0,
+  "failures": []
+}

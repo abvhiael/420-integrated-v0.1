@@ -1,0 +1,325 @@
+=== RUN   TestMJ8ResponsiveBrowser
+=== RUN   TestMJ8ResponsiveBrowser/Matrix
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54022: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54032: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54068: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54048: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54062: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54044: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54090: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54074: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54106: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54096: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54166: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54138: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54154: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54150: remote error: tls: unknown certificate
+2026/12/22 22:01:12 http: TLS handshake error from 127.0.0.1:54182: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54256: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54280: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54294: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54310: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54312: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54300: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54320: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54328: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54330: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54332: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54342: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54354: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54358: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54404: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54390: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54374: remote error: tls: unknown certificate
+2026/12/22 22:01:16 http: TLS handshake error from 127.0.0.1:54360: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54440: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54458: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54470: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54506: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54484: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54510: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54520: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54558: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54544: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54536: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54572: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54584: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54610: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54594: remote error: tls: unknown certificate
+2026/12/22 22:01:19 http: TLS handshake error from 127.0.0.1:54614: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40004: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40032: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40042: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40038: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40082: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40056: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40122: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40148: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40094: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40132: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40174: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40154: remote error: tls: unknown certificate
+2026/12/22 22:01:22 http: TLS handshake error from 127.0.0.1:40168: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40206: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40234: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40246: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40272: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40282: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40242: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40256: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40274: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40284: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40298: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40300: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40316: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40330: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40290: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40354: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40342: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40376: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40334: remote error: tls: unknown certificate
+2026/12/22 22:01:25 http: TLS handshake error from 127.0.0.1:40364: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40422: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40440: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40458: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40468: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40448: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40476: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40474: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40486: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40488: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40518: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40500: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40534: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40508: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40556: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40536: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40550: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40542: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40560: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40568: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40580: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40638: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40640: remote error: tls: unknown certificate
+2026/12/22 22:01:29 http: TLS handshake error from 127.0.0.1:40642: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44542: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44570: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44606: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44590: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44622: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44636: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44626: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44650: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44648: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44672: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44656: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44688: remote error: tls: unknown certificate
+2026/12/22 22:01:32 http: TLS handshake error from 127.0.0.1:44694: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44730: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44740: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44772: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44756: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44750: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44788: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44820: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44806: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44822: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44818: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44836: remote error: tls: unknown certificate
+2026/12/22 22:01:34 http: TLS handshake error from 127.0.0.1:44852: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44864: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44882: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44884: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44926: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44918: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44938: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44912: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44942: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44944: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44958: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44984: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44972: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:45012: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:45004: remote error: tls: unknown certificate
+2026/12/22 22:01:37 http: TLS handshake error from 127.0.0.1:44992: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45050: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45064: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45070: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45084: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45086: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45096: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45104: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45114: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45128: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45144: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45156: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45166: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45174: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45186: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45196: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45208: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45216: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45222: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45224: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45234: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45236: remote error: tls: unknown certificate
+2026/12/22 22:01:39 http: TLS handshake error from 127.0.0.1:45238: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45250: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45278: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45318: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45310: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45294: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45298: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45336: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45324: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45344: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45352: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45386: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45396: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45366: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45414: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45372: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45426: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45450: remote error: tls: unknown certificate
+2026/12/22 22:01:40 http: TLS handshake error from 127.0.0.1:45436: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60862: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60884: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60934: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60918: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60894: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60906: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60948: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60952: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60990: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60970: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:60976: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:32780: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:32784: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:32786: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:32772: remote error: tls: unknown certificate
+2026/12/22 22:01:43 http: TLS handshake error from 127.0.0.1:32792: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32840: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32864: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32892: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32880: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32912: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32928: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32938: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32958: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32968: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32946: remote error: tls: unknown certificate
+2026/12/22 22:01:47 http: TLS handshake error from 127.0.0.1:32972: remote error: tls: unknown certificate
+2026/12/22 22:01:48 http: TLS handshake error from 127.0.0.1:32984: remote error: tls: unknown certificate
+2026/12/22 22:01:48 http: TLS handshake error from 127.0.0.1:32974: remote error: tls: unknown certificate
+2026/12/22 22:01:48 http: TLS handshake error from 127.0.0.1:32990: remote error: tls: unknown certificate
+2026/12/22 22:01:48 http: TLS handshake error from 127.0.0.1:33004: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33044: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33066: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33070: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33098: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33082: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33072: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33074: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33106: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33140: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33122: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33136: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33128: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33156: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33164: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33174: remote error: tls: unknown certificate
+2026/12/22 22:01:50 http: TLS handshake error from 127.0.0.1:33188: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:32916: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:32926: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:32970: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:32942: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:32984: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:32986: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:32954: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:33000: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:33012: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:33040: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:33032: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:33042: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:33050: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:33048: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:33052: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:33058: remote error: tls: unknown certificate
+2026/12/22 22:01:53 http: TLS handshake error from 127.0.0.1:33062: remote error: tls: unknown certificate
+    mj8_browser_integration_test.go:55: MJ8_MATCHES browser exit status 1
+        local terminal match: AssertionError [ERR_ASSERTION]: terminal command must be replayable by browser
+        console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+        console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+        console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+        console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+        node:internal/modules/run_main:123
+            triggerUncaughtException(
+            ^
+        
+        AssertionError [ERR_ASSERTION]: independent browser acceptance failures
+        + actual - expected
+        
+        + [
+        +   {
+        +     error: 'AssertionError [ERR_ASSERTION]: terminal command must be replayable by browser',
+        +     name: 'local terminal match'
+        +   }
+        + ]
+        - []
+        
+            at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-mj8-browser.mjs:207:10 {
+          generatedMessage: false,
+          code: 'ERR_ASSERTION',
+          actual: [
+            {
+              name: 'local terminal match',
+              error: 'AssertionError [ERR_ASSERTION]: terminal command must be replayable by browser'
+            }
+          ],
+          expected: [],
+          operator: 'deepStrictEqual',
+          diff: 'simple'
+        }
+        
+        Node.js v22.23.5
+=== RUN   TestMJ8ResponsiveBrowser/Completion
+2026/12/22 22:09:54 http: TLS handshake error from 127.0.0.1:44226: remote error: tls: unknown certificate
+2026/12/22 22:09:54 http: TLS handshake error from 127.0.0.1:44232: remote error: tls: unknown certificate
+2026/12/22 22:09:54 http: TLS handshake error from 127.0.0.1:44246: remote error: tls: unknown certificate
+2026/12/22 22:09:54 http: TLS handshake error from 127.0.0.1:44252: remote error: tls: unknown certificate
+2026/12/22 22:09:54 http: TLS handshake error from 127.0.0.1:44266: remote error: tls: unknown certificate
+2026/12/22 22:09:54 http: TLS handshake error from 127.0.0.1:44296: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44280: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44314: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44300: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44302: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44342: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44320: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44326: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44344: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44370: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44382: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44394: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44404: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44416: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44430: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44442: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44444: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44460: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44462: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44470: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44486: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44494: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44508: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44510: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44526: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44538: remote error: tls: unknown certificate
+2026/12/22 22:09:55 http: TLS handshake error from 127.0.0.1:44542: remote error: tls: unknown certificate
+    mj8_browser_integration_test.go:64: MJ8 ONLINE COMPLETE PASS {"viewports":0,"compatibility":0,"scenarios":1}
+    mj8_browser_integration_test.go:65: MJ8 ONLINE SETTLEMENT PASS hands=30 rotations=16
+--- FAIL: TestMJ8ResponsiveBrowser (527.17s)
+    --- FAIL: TestMJ8ResponsiveBrowser/Matrix (87.84s)
+    --- PASS: TestMJ8ResponsiveBrowser/Completion (438.93s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	527.183s
+FAIL

@@ -1,0 +1,84 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestMJ8ResponsiveBrowser
+=== RUN   TestMJ8ResponsiveBrowser/FinalGates
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:40938: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:40944: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:40998: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:40974: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:40958: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:40982: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41004: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41016: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41044: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41032: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41060: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41070: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41074: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41062: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41020: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41078: remote error: tls: unknown certificate
+2026/12/22 22:49:09 http: TLS handshake error from 127.0.0.1:41084: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:37976: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:37992: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38008: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38034: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38020: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38078: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38040: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38048: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38062: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38086: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38106: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38118: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38094: remote error: tls: unknown certificate
+2026/12/22 22:49:19 http: TLS handshake error from 127.0.0.1:38102: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38162: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38190: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38212: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38202: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38226: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38196: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38194: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38234: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38244: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38228: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38236: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38282: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38256: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38266: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38306: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38294: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38310: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38320: remote error: tls: unknown certificate
+2026/12/22 22:49:21 http: TLS handshake error from 127.0.0.1:38312: remote error: tls: unknown certificate
+    mj8_browser_integration_test.go:53: MJ8_MATCHES browser exit status 1
+        /127.0.0.1:38311/social-api/v1/mahjong-matches/fb815923-dff8-459d-92fe-3f0ebb03dfde due to access control checks.
+        node:internal/modules/run_main:123
+            triggerUncaughtException(
+            ^
+        
+        AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+        + actual - expected
+        
+        + [
+        +   '/127.0.0.1:38311/social-api/v1/mahjong-matches/fb815923-dff8-459d-92fe-3f0ebb03dfde due to access control checks.'
+        + ]
+        - []
+        
+            at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-mj8-browser.mjs:258:49 {
+          generatedMessage: true,
+          code: 'ERR_ASSERTION',
+          actual: [
+            '/127.0.0.1:38311/social-api/v1/mahjong-matches/fb815923-dff8-459d-92fe-3f0ebb03dfde due to access control checks.'
+          ],
+          expected: [],
+          operator: 'deepStrictEqual',
+          diff: 'simple'
+        }
+        
+        Node.js v22.23.5
+--- FAIL: TestMJ8ResponsiveBrowser (59.85s)
+    --- FAIL: TestMJ8ResponsiveBrowser/FinalGates (59.68s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	59.868s
+FAIL

@@ -1,0 +1,67 @@
+=== RUN   TestMJ8ResponsiveBrowser
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39750: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39778: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39780: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39786: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39828: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39820: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39846: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39832: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39808: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39868: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39854: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39874: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39892: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39880: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39926: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39934: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39936: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39942: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39946: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39950: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39956: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39962: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39964: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39980: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:39994: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:40010: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:40024: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:40030: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:40040: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:40046: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:40056: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:40070: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:40076: remote error: tls: unknown certificate
+2026/12/22 21:36:40 http: TLS handshake error from 127.0.0.1:40080: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40104: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40124: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40132: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40154: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40180: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40164: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40190: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40206: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40140: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40222: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40210: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40234: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40260: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40228: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40268: remote error: tls: unknown certificate
+2026/12/22 21:36:46 http: TLS handshake error from 127.0.0.1:40248: remote error: tls: unknown certificate
+    mj8_browser_integration_test.go:55: MJ8_MATCHES browser exit status 1
+        node:internal/modules/run_main:123
+            triggerUncaughtException(
+            ^
+        
+        page.waitForResponse: Timeout 30000ms exceeded while waiting for event "response"
+            at online (/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-mj8-browser.mjs:111:21)
+            at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-mj8-browser.mjs:196:91 {
+          name: 'TimeoutError'
+        }
+        
+        Node.js v22.23.5
+--- FAIL: TestMJ8ResponsiveBrowser (40.11s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	40.127s
+FAIL

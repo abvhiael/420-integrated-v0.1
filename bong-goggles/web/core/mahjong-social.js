@@ -2,8 +2,8 @@
 // client-supplied participant identity. Text is rendered through textContent.
 const uid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const mj='/v1/mahjong-matches',rooms='/v1/classic-rooms',route='/games/mahjong/play?mode=online';
-export async function mjRequest(w,path,data){
- const r=await w.fetch('/social-api'+path,{credentials:'same-origin',cache:'no-store',...(data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})});
+export async function mjRequest(w,path,data,signal){
+ const r=await w.fetch('/social-api'+path,{credentials:'same-origin',cache:'no-store',signal,...(data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})});
  if(!r.ok){const e=Error(r.status===401?'Sign in with 420ID.':r.status===404?'Room unavailable or not authorized.':r.status===409?'Room changed; refresh and try again.':r.status===403?'Action not authorized.':r.status===429?'Rate limit reached.':'Connection unavailable.');e.status=r.status;throw e;}return r.json();
 }
 export function historyText(h){

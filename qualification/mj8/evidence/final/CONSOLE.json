@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "viewports": [],
+  "compatibility": [
+    {
+      "engine": "webkit",
+      "mode": "online",
+      "status": "PASS",
+      "authoritativeReads": 10,
+      "authenticatedHistoryRecovery": true
+    }
+  ],
+  "scenarios": [
+    "WebKit deliberate navigation during authenticated history GET; exact navigation cancellation recorded; fresh authorized history, unchanged participant and score data, chat and strict CSP verified"
+  ],
+  "errors": [],
+  "externalRequests": 0,
+  "expectedReconnectErrors": 0,
+  "failures": [],
+  "navigationCancellations": [
+    {
+      "phase": "reload",
+      "method": "GET",
+      "path": "/social-api/v1/mahjong-matches/157f8ffa-1aa3-4fec-abee-4c9bd64be629/history",
+      "error": "Load request cancelled"
+    }
+  ]
+}

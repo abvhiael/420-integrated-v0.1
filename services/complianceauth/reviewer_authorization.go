@@ -71,7 +71,7 @@ func AuthorizeReview(ctx context.Context,source ReviewerAuthority,r ReviewAuthor
  if grant.Revoked||session.Revoked||grant.SubjectID!=r.ReviewerID||session.SubjectID!=r.ReviewerID||
  grant.Role!=r.Role||grant.Domain!=r.Domain||grant.Jurisdiction!=r.Jurisdiction||
  !digestValid(grant.PolicyDigest)||subtle.ConstantTimeCompare([]byte(grant.PolicyDigest),[]byte(r.PolicyDigest))!=1||
- grant.DelegatedBy==r.ReviewerID||grant.DelegatedBy==r.AuthorID||grant.DelegatedBy==r.PublisherID||
+ grant.DelegatedBy==""||grant.DelegatedBy==r.ReviewerID||grant.DelegatedBy==r.AuthorID||grant.DelegatedBy==r.PublisherID||grant.DelegatedBy==r.ApproverID||
  session.SessionID!=r.SessionID||session.Audience!="420compliance-review"||
  grant.IssuedAt.IsZero()||grant.IssuedAt.After(r.Now)||grant.ExpiresAt.IsZero()||!r.Now.Before(grant.ExpiresAt)||
  grant.QualificationExpiresAt.IsZero()||!r.Now.Before(grant.QualificationExpiresAt)||
@@ -79,10 +79,14 @@ func AuthorizeReview(ctx context.Context,source ReviewerAuthority,r ReviewAuthor
  session.ExpiresAt.Sub(session.IssuedAt)>15*time.Minute||
  session.AuthenticatedAt.IsZero()||session.AuthenticatedAt.After(r.Now)||
  session.MFAAuthenticatedAt.IsZero()||session.MFAAuthenticatedAt.After(r.Now)||
- r.Now.Sub(session.MFAAuthenticatedAt)>5*time.Minute||r.Now.Sub(session.AuthenticatedAt)>15*time.Minute {return fail()}
+ session.MFAAuthenticatedAt.Before(session.AuthenticatedAt)||r.Now.Sub(session.MFAAuthenticatedAt)>=5*time.Minute||r.Now.Sub(session.AuthenticatedAt)>=15*time.Minute {return fail()}
  until:=grant.ExpiresAt
  for _,expiry:=range []time.Time{grant.QualificationExpiresAt,session.ExpiresAt,session.MFAAuthenticatedAt.Add(5*time.Minute)}{
   if expiry.Before(until){until=expiry}
  }
+ if assurance,ok:=source.(interface{VerifyReviewAssurance(context.Context,ReviewAuthorizationRequest,ReviewerGrant)(time.Time,error)});ok{
+  expiry,e:=assurance.VerifyReviewAssurance(ctx,r,grant);if e!=nil||!r.Now.Before(expiry){return fail()};if expiry.Before(until){until=expiry}
+ }
+ if ctx.Err()!=nil{return fail()}
  return VerifiedReviewerAuthorization{ReviewerID:r.ReviewerID,PolicyDigest:r.PolicyDigest,Role:r.Role,ValidUntil:until},nil
 }

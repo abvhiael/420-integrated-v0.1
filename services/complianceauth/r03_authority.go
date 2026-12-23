@@ -42,16 +42,19 @@ func(b *r03Broker) AuthorizeService(ctx context.Context,token string,s R06Servic
  id,e:=r03Call[R06ServiceIdentity](ctx,b,"authorize-service",struct{Token string;Scope R06ServiceScope}{token,s});if e!=nil||!r06IdentityValid(id,s,time.Now().UTC()){return nil,R06ServiceIdentity{},ErrUnauthorized}
  return context.WithValue(ctx,r03TokenKey{},token),id,nil
 }
-func(b *r03Broker) Approval(ctx context.Context,old,next PublicationFence)(PublicationApproval,error){return r03Call[PublicationApproval](ctx,b,"publication-approval",struct{Before,After PublicationFence}{old,next})}
+func(b *r03Broker) Approval(ctx context.Context,old,next PublicationFence)(PublicationApproval,error){
+ a,e:=r03Call[PublicationApproval](ctx,b,"publication-approval",struct{Before,After PublicationFence}{old,next})
+ if e!=nil||a.Before!=old||a.After!=next||b.r07Publication(ctx,a)!=nil{return PublicationApproval{},ErrUnauthorized};return a,nil
+}
 func(b *r03Broker) VerifyAuthorSession(ctx context.Context,token string)(C064AuthorSession,error){
- v,e:=r03Call[C064AuthorSession](ctx,b,"author-session",token);if e!=nil||v.Scope!=b.scope{return C064AuthorSession{},ErrUnauthorized};return v,nil
+ v,e:=r03Call[C064AuthorSession](ctx,b,"author-session",token);if e!=nil||v.Scope!=b.scope||v.Role!="author"||v.Revoked||b.r07Session(ctx,token,v.SubjectID,v.SessionID,"author",v.ExpiresAt)!=nil{return C064AuthorSession{},ErrUnauthorized};return v,nil
 }
 func(b *r03Broker) EndAuthorSession(ctx context.Context,token string)error{return b.verify(ctx,"author-logout",token)}
 func(b *r03Broker) Citation(ctx context.Context,s C064AuthorScope,r C064CitationRef)(C064CitedText,error){
  if s!=b.scope{return C064CitedText{},ErrUnauthorized};return r03Call[C064CitedText](ctx,b,"citation",r)
 }
 func(b *r03Broker) VerifyReviewConsoleSession(ctx context.Context,token string)(C065Session,error){
- v,e:=r03Call[C065Session](ctx,b,"review-console-session",token);if e!=nil||v.Scope!=b.scope{return C065Session{},ErrUnauthorized};return v,nil
+ v,e:=r03Call[C065Session](ctx,b,"review-console-session",token);if e!=nil||v.Scope!=b.scope||v.Revoked||(v.Role!="reviewer"&&v.Role!="approver")||b.r07Session(ctx,token,v.ReviewerID,v.SessionID,v.Role,v.ExpiresAt)!=nil{return C065Session{},ErrUnauthorized};return v,nil
 }
 func(b *r03Broker) EndReviewConsoleSession(ctx context.Context,token string)error{return b.verify(ctx,"review-logout",token)}
 func(b *r03Broker) VerifyReviewerGrant(ctx context.Context,id,domain,jurisdiction string)(ReviewerGrant,error){
@@ -64,10 +67,10 @@ func(b *r03Broker) VerifyReviewImpact(ctx context.Context,d C064DraftVersion,i I
  if d.Scope!=b.scope{return ErrUnauthorized};return b.verify(ctx,"review-impact",struct{Draft C064DraftVersion;Impact ImpactReport}{d,i})
 }
 func(b *r03Broker) VerifyOperator(ctx context.Context,token string)(C066OperatorSession,error){
- v,e:=r03Call[C066OperatorSession](ctx,b,"operator-session",token);if e!=nil||v.Scope!=b.scope{return C066OperatorSession{},ErrUnauthorized};return v,nil
+ v,e:=r03Call[C066OperatorSession](ctx,b,"operator-session",token);if e!=nil||v.Scope!=b.scope||v.Role!="publisher_operator"||v.Revoked||b.r07Session(ctx,token,v.SubjectID,v.SessionID,"operator",v.ExpiresAt)!=nil{return C066OperatorSession{},ErrUnauthorized};return v,nil
 }
 func(b *r03Broker) VerifyOperatorWebSession(ctx context.Context,token string)(C066HTTPSession,error){
- v,e:=r03Call[C066HTTPSession](ctx,b,"operator-web-session",token);if e!=nil||v.Scope!=b.scope{return C066HTTPSession{},ErrUnauthorized};return v,nil
+ v,e:=r03Call[C066HTTPSession](ctx,b,"operator-web-session",token);if e!=nil||v.Scope!=b.scope||v.Role!="publisher_operator"||v.Revoked||b.r07Session(ctx,token,v.SubjectID,v.SessionID,"operator",v.ExpiresAt)!=nil{return C066HTTPSession{},ErrUnauthorized};return v,nil
 }
 func(b *r03Broker) SourceStatus(ctx context.Context,s C064AuthorScope,now time.Time)([]SourceHealthDecision,error){
  if s!=b.scope{return nil,ErrUnauthorized};return r03Call[[]SourceHealthDecision](ctx,b,"source-status",now)
@@ -79,9 +82,12 @@ func(b *r03Broker) KeyStatus(ctx context.Context,s C064AuthorScope,now time.Time
  if s!=b.scope{return nil,ErrUnauthorized};k,_,e:=b.managed.PublicationKey(ctx,b.policyKey);if e!=nil{return nil,e};return []PublicationKeyState{k},nil
 }
 func(b *r03Broker) VerifyAuditor(ctx context.Context,token string)(C067AuditorSession,error){
- v,e:=r03Call[C067AuditorSession](ctx,b,"auditor-session",token);if e!=nil||v.Scope!=b.scope{return C067AuditorSession{},ErrUnauthorized};return v,nil
+ v,e:=r03Call[C067AuditorSession](ctx,b,"auditor-session",token);if e!=nil||v.Scope!=b.scope||v.Role!="auditor"||v.Revoked||b.r07Session(ctx,token,v.SubjectID,v.SessionID,"auditor",v.ExpiresAt)!=nil{return C067AuditorSession{},ErrUnauthorized};return v,nil
 }
-func(b *r03Broker) VerifyAuditorWebSession(ctx context.Context,token string)(C067HTTPSession,error){return r03Call[C067HTTPSession](ctx,b,"auditor-web-session",token)}
+func(b *r03Broker) VerifyAuditorWebSession(ctx context.Context,token string)(C067HTTPSession,error){
+ v,e:=r03Call[C067HTTPSession](ctx,b,"auditor-web-session",token);if e!=nil||v.Revoked||v.Token!=token{return C067HTTPSession{},ErrUnauthorized}
+ a,e:=b.VerifyAuditor(ctx,token);if e!=nil||v.ExpiresAt.After(a.ExpiresAt)||!time.Now().Before(v.ExpiresAt){return C067HTTPSession{},ErrUnauthorized};return v,nil
+}
 // Protected audit storage requires case-specific evidence, never the legacy
 // scope-only inspection path.
 func(b *r03Broker) Inspect(context.Context,C064AuthorScope,string,string)(C067EvidenceItem,error){return C067EvidenceItem{},ErrUnauthorized}

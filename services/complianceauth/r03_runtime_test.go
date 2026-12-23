@@ -165,6 +165,15 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
    }
    out=RM06Resolved{Policy:policy,Evaluation:EvaluationRequest{TenantID:p.TenantID,Audience:"doobr",OperationRef:p.OrderID,Stage:p.Stage,Action:p.Action,Domain:pg.scope.Domain,Jurisdiction:pg.scope.Jurisdiction,FactsDigest:Digest(fb)},Fence:fence,RequestBinding:rm06Binding(p),StageState:DOOBrStageState{TenantID:p.TenantID,OrderID:p.OrderID,Revision:p.ExpectedRevision},Assessment:a}
   case "verify-doobr-operation","verify-stage","verify-safety":out=verified
+  case "identity-assurance":
+   var v r07IdentityRequest;if json.Unmarshal(req.Input,&v)!=nil||!digestValid(v.Binding){deny();return}
+   at:=time.Now().UTC()
+   sessions:=map[string]struct{subject,session,token string}{"author":{"author-a","author-session",authorToken},"reviewer":{"reviewer-a","review-session",reviewToken},"operator":{"operator-a","operator-session",operatorToken},"auditor":{"auditor-a","audit-session",auditToken}}
+   session:=v.SessionID
+   if v.Purpose=="private-session"{x,ok:=sessions[v.Role];if !ok||v.SubjectID!=x.subject||v.SessionID!=x.session||v.CredentialDigest!=Digest([]byte(x.token)){deny();return}}else if v.Purpose=="publication-approval"{
+    if (v.Role!="reviewer"||v.SubjectID!="reviewer-a")&&(v.Role!="publisher"||v.SubjectID!="publisher-a"){deny();return};session=v.SubjectID+"-publication"
+   }else{deny();return}
+   out=r07IdentityProof{Scope:pg.scope,Environment:"production",SubjectID:v.SubjectID,SessionID:session,Role:v.Role,Purpose:v.Purpose,PolicyDigest:v.PolicyDigest,AuthorID:"author-a",Binding:v.Binding,DelegatedBy:"legal-mandate-a",DeviceID:"device-a",Roles:[]string{v.Role},IssuedAt:at,ExpiresAt:at.Add(20*time.Second),SessionIssuedAt:now.Add(-time.Minute),SessionExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAt:now.Add(-time.Minute),DeviceVerifiedAt:at,MandateExpiresAt:expires,DeviceTrusted:true}
   case "author-session":
    if !isToken(authorToken){deny();return}
    out=C064AuthorSession{Scope:pg.scope,SubjectID:"author-a",SessionID:"author-session",Role:"author",Audience:"420compliance-author",CSRFToken:csrf,IssuedAt:now.Add(-time.Minute),ExpiresAt:expires,GrantExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAt:now.Add(-time.Minute)}
@@ -186,7 +195,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
   case "case-revalidate":out=verified
   case "authorize-scheduler":out=verified
   case "publication-approval":
-   var v struct{Before,After PublicationFence};if json.Unmarshal(req.Input,&v)!=nil{deny();return};a:=PublicationApproval{KeyID:"reviewer-1",ReviewerID:"reviewer-a",PublisherID:"operator-a",Before:v.Before,After:v.After,ValidUntil:time.Now().UTC().Add(time.Minute)};b,_:=publicationApprovalBytes(a);a.Signature=ed25519.Sign(reviewerKey,b);out=a
+   var v struct{Before,After PublicationFence};if json.Unmarshal(req.Input,&v)!=nil{deny();return};a:=PublicationApproval{KeyID:"reviewer-1",ReviewerID:"reviewer-a",PublisherID:"publisher-a",Before:v.Before,After:v.After,ValidUntil:time.Now().UTC().Add(time.Minute)};b,_:=publicationApprovalBytes(a);a.Signature=ed25519.Sign(reviewerKey,b);out=a
   case "collection-plan":out=struct{AlreadyCommitted bool;ETag,LastModified string}{}
   case "commit-source-snapshot":
    var v struct{JobID string;Lease uint64;Snapshot Snapshot};if json.Unmarshal(req.Input,&v)!=nil||v.Lease==0||v.JobID==""||v.Snapshot.Digest!=Digest(v.Snapshot.Body)||!v.Snapshot.Archived{deny();return};snapshots.Add(1);out=verified

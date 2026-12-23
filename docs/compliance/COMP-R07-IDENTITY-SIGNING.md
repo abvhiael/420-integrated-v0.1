@@ -1,0 +1,7 @@
+# COMP-R07 — Identity, independent reviewer authorization and managed signing
+
+Repository candidate: R03 operational private sessions now require independently authenticated, scope/role/session/credential-bound identity assurance. No fallback on missing proof, provider outage, stale MFA, untrusted device, revoked session, expired mandate or conflicting roles. Publisher and reviewer attest separately to the exact signed publication approval, policy digest and author identity; the operator can request scheduling or restrictive halt but cannot authorize publication. The reviewed policy grant is revalidated immediately before review persistence. Existing independent signed publication verification and durable CAS remain required.
+
+Managed signer key inventory rejects aliases of the same public key, tracks nondecreasing revocation epoch within the broker client and rechecks exact key metadata and expiry after signing. Actual testnet/production issuer and device trust provisioning, durable external key inventory/epoch witness, externally controlled correction/recovery from durable halt, legal mandate, and operational security review remain external acceptance requirements. No production activation or override is authorized.
+
+Qualification: dedicated COMP-R07 workflow, only affected identity, reviewer, managed signing, publication, runtime and durable PostgreSQL boundaries; pending execution.

@@ -63,11 +63,14 @@ func(c *PublicationControl)state(id string)(PublicationKeyState,uint64,bool){
  if c.ExternalKeys!=nil{ctx,cancel:=context.WithTimeout(context.Background(),5*time.Second);defer cancel();k,epoch,e:=c.ExternalKeys.PublicationKey(ctx,id);return k,epoch,e==nil}
  c.mu.RLock();defer c.mu.RUnlock();k,ok:=c.keys[id];return k,c.epoch,ok
 }
+func r07SamePublicationKey(a,b PublicationKeyState)bool{
+ return a.KeyID==b.KeyID&&a.Environment==b.Environment&&a.Domain==b.Domain&&a.Jurisdiction==b.Jurisdiction&&a.Audience==b.Audience&&a.NotBefore.Equal(b.NotBefore)&&a.NotAfter.Equal(b.NotAfter)&&a.Compromised==b.Compromised&&a.PublicKey.Equal(b.PublicKey)
+}
 func(c *PublicationControl) AllowManifest(m Manifest,now time.Time)error{
  if c==nil||now.IsZero(){return ErrUnauthorized}
  k,minimum,ok:=c.state(m.KeyID)
  c.mu.RLock();defer c.mu.RUnlock()
- if !ok||k.Compromised||c.halted[controlScope(m.Environment,m.Domain,m.Jurisdiction)]||
+ if !ok||k.KeyID!=m.KeyID||len(k.PublicKey)!=ed25519.PublicKeySize||minimum==0||k.Compromised||c.halted[controlScope(m.Environment,m.Domain,m.Jurisdiction)]||
  k.Environment!=m.Environment||k.Domain!=m.Domain||k.Jurisdiction!=m.Jurisdiction||k.Audience!=m.Audience||
  now.Before(k.NotBefore)||!now.Before(k.NotAfter)||m.RevocationEpoch<c.epoch||m.RevocationEpoch<minimum||
  m.EffectiveFrom.IsZero()||now.Before(m.EffectiveFrom)||!now.Before(m.EffectiveUntil)||!now.Before(m.ReviewExpiresAt){return ErrUnauthorized}
@@ -78,13 +81,14 @@ func(c *PublicationControl) AllowManifest(m Manifest,now time.Time)error{
 func(c *PublicationControl) SignScheduledManifest(ctx context.Context,signer ManagedManifestSigner,m Manifest,now time.Time)(SignedManifest,error){
  if ctx==nil||ctx.Err()!=nil||signer==nil||m.Schema!="420compliance-policy/v1"||!digestValid(m.PolicyDigest)||!digestValid(m.ReviewDigest)||m.Sequence==0{return SignedManifest{},ErrUnauthorized}
  if err:=c.AllowManifest(m,now);err!=nil{return SignedManifest{},err}
+ before,_,ok:=c.state(m.KeyID);if !ok||before.Compromised{return SignedManifest{},ErrUnauthorized}
  bytes,err:=canonical(m);if err!=nil{return SignedManifest{},err}
  sig,err:=signer.SignManifest(ctx,m.KeyID,bytes)
  if err!=nil{return SignedManifest{},errors.Join(ErrUnavailable,err)}
  if len(sig)!=ed25519.SignatureSize{return SignedManifest{},ErrUnauthorized}
  k,minimum,ok:=c.state(m.KeyID)
  c.mu.RLock()
- valid:=ok&&!k.Compromised&&!c.halted[controlScope(m.Environment,m.Domain,m.Jurisdiction)]&&m.RevocationEpoch>=c.epoch&&m.RevocationEpoch>=minimum&&now.Before(k.NotAfter)&&ed25519.Verify(k.PublicKey,bytes,sig)
+ valid:=ok&&r07SamePublicationKey(before,k)&&k.KeyID==m.KeyID&&k.Environment==m.Environment&&k.Domain==m.Domain&&k.Jurisdiction==m.Jurisdiction&&k.Audience==m.Audience&&!now.Before(k.NotBefore)&&!k.Compromised&&!c.halted[controlScope(m.Environment,m.Domain,m.Jurisdiction)]&&m.RevocationEpoch>=c.epoch&&m.RevocationEpoch>=minimum&&now.Before(k.NotAfter)&&ed25519.Verify(k.PublicKey,bytes,sig)
  c.mu.RUnlock()
  if !valid||ctx.Err()!=nil{return SignedManifest{},ErrUnauthorized}
  return SignedManifest{Manifest:m,Signature:sig},nil

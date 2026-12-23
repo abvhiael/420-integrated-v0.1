@@ -151,6 +151,13 @@ func (s C065ReviewService) Review(ctx context.Context,req C065ReviewInput)(C065R
   record.Proof=req.Signature
  }else if req.Signature.SignerID!=""||req.Signature.KeyID!=""||len(req.Signature.Signature)!=0{return fail()}
  if ctx.Err()!=nil||!func() bool { check:=time.Now().UTC(); if s.Now!=nil {check=s.Now().UTC()}; return check.Before(authorized.ValidUntil) }(){return fail()}
+ // Re-introspect independent authority immediately before persistence. A
+ // signature operation or impact verification cannot extend a revoked mandate.
+ if _,ok:=s.Authority.(interface{VerifyReviewAssurance(context.Context,ReviewAuthorizationRequest,ReviewerGrant)(time.Time,error)});ok{
+  check:=time.Now().UTC();if s.Now!=nil{check=s.Now().UTC()}
+  fresh,e:=AuthorizeReview(ctx,s.Authority,ReviewAuthorizationRequest{ReviewerID:req.ReviewerID,AuthorID:current.AuthorID,SessionID:req.SessionID,Domain:current.Scope.Domain,Jurisdiction:current.Scope.Jurisdiction,PolicyDigest:current.DocumentDigest,Role:req.ReviewerRole,Now:check})
+  if e!=nil||!check.Before(fresh.ValidUntil){return fail()}
+ }
  // Persistence adapter must enforce both CAS comparisons in one transaction.
  saved,err:=s.Reviews.AppendIfCurrent(ctx,record,req.Draft.Revision,req.ExpectedReviewRevision)
  if err!=nil {if errors.Is(err,ErrC065Conflict){return C065ReviewRecord{},ErrC065Conflict};return fail()}

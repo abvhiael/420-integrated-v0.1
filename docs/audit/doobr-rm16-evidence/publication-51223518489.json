@@ -1,0 +1,179 @@
+{
+  "candidate": "7d7c37d429f38c81b2cbf626fa9b9d25335e886e",
+  "domain": "doobr.420integrated.org",
+  "status": "PAGES_HOST_PASS_CANONICAL_PENDING",
+  "privateRoutesDenied": true,
+  "dnsTokenVerification": {
+    "separateCredential": true,
+    "attempts": [
+      {
+        "kind": "user",
+        "status": "active",
+        "active": true
+      }
+    ],
+    "active": true
+  },
+  "zoneDiscovery": {
+    "separateDnsCredential": true,
+    "directIdConfigured": false,
+    "attempts": [
+      {
+        "kind": "dns-token",
+        "exactActiveMatches": 1
+      },
+      {
+        "kind": "direct-id",
+        "source": "dns-token",
+        "exactActiveZone": true
+      }
+    ],
+    "directIdVerified": true,
+    "dnsRecordInventoryAvailable": true
+  },
+  "canonicalDnsInventory": [
+    {
+      "type": "AAAA",
+      "proxied": true,
+      "matchesQualifiedTarget": false
+    }
+  ],
+  "project": "doobr",
+  "pagesHost": "doobr.pages.dev",
+  "projectCreated": false,
+  "projectValidation": {
+    "productionBranch": "main",
+    "projectUsesFunctions": false,
+    "canonicalUsesFunctions": false,
+    "canonicalEnvironment": "production",
+    "canonicalCommit": "7d7c37d429f38c81b2cbf626fa9b9d25335e886e",
+    "gitIntegration": false,
+    "automaticProductionDeployments": null,
+    "canonicalDomainListed": false
+  },
+  "initialFunctionsMetadata": {
+    "project": false,
+    "canonical": false
+  },
+  "canonicalProjectDeployment": {
+    "id": "7e9eb9a3-3bde-41db-ac4e-57116fec2b3d",
+    "metadataBranch": "main",
+    "topLevelBranch": null,
+    "environment": "production",
+    "usesFunctions": false,
+    "commit": "7d7c37d429f38c81b2cbf626fa9b9d25335e886e",
+    "commitMessage": "DOOBR RM16 isolated informational artifact",
+    "stage": "deploy",
+    "stageStatus": "success",
+    "createdOn": "2026-12-22T22:35:45.083272Z",
+    "productionAliasPresent": false
+  },
+  "individualDeployment": {
+    "id": "7e9eb9a3-3bde-41db-ac4e-57116fec2b3d",
+    "metadataBranch": "main",
+    "topLevelBranch": null,
+    "environment": "production",
+    "usesFunctions": false,
+    "commit": "7d7c37d429f38c81b2cbf626fa9b9d25335e886e",
+    "commitMessage": "DOOBR RM16 isolated informational artifact",
+    "stage": "deploy",
+    "stageStatus": "success",
+    "createdOn": "2026-12-22T22:35:45.083272Z",
+    "productionAliasPresent": false
+  },
+  "postDeploymentAssertions": {
+    "deploymentIdMatches": true,
+    "projectProductionBranch": true,
+    "deploymentBranch": true,
+    "productionEnvironment": true,
+    "qualifiedCommit": true,
+    "noFunctions": true,
+    "successfulDeployment": true
+  },
+  "pagesLiveVerification": {
+    "passed": true,
+    "problem": null,
+    "paths": [
+      "/",
+      "/coverage",
+      "/consumer",
+      "/courier",
+      "/retailer",
+      "/operations",
+      "/assets/doobr-icon-64.png",
+      "/assets/doobr-logo-480.png",
+      "/assets/doobr-official-logo.png",
+      "/assets/readme.md",
+      "/assets/route-illustration.svg",
+      "/consumer.mjs",
+      "/courier.mjs",
+      "/coverage-ui.mjs",
+      "/coverage.mjs",
+      "/journey.mjs",
+      "/retailer.mjs",
+      "/status-ui.mjs",
+      "/styles.css"
+    ],
+    "deniedPaths": [
+      "/private/",
+      "/private/client.mjs",
+      "/private/v1/client",
+      "/checkout",
+      "/orders",
+      "/payment",
+      "/travel/api/v1/events",
+      "/travel/api/v1/places",
+      "/travel/_travel-public.js"
+    ],
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "headers": [
+      "x-content-type-options",
+      "x-frame-options",
+      "referrer-policy",
+      "permissions-policy",
+      "strict-transport-security",
+      "cache-control",
+      "content-security-policy"
+    ],
+    "retainedFromRun": 51189179513
+  },
+  "staticProduction": {
+    "id": "7e9eb9a3-3bde-41db-ac4e-57116fec2b3d",
+    "metadataBranch": "main",
+    "topLevelBranch": null,
+    "environment": "production",
+    "usesFunctions": false,
+    "commit": "7d7c37d429f38c81b2cbf626fa9b9d25335e886e",
+    "commitMessage": "DOOBR RM16 isolated informational artifact",
+    "stage": "deploy",
+    "stageStatus": "success",
+    "createdOn": "2026-12-22T22:35:45.083272Z",
+    "productionAliasPresent": false
+  },
+  "reusedExistingDeployment": true,
+  "pagesHostVerified": true,
+  "domainStatus": "ABSENT",
+  "placeholderQualification": {
+    "passed": false,
+    "addressClass": "IPv6 discard prefix 100::/64",
+    "proxy": true,
+    "exactName": "doobr.420integrated.org",
+    "fingerprint": "1b9d5e05ed8e483894b8454d01192d26c9a9d1b2e2e33d6db02a27f19acfc2ea"
+  },
+  "existingHostnamePreflight": [
+    {
+      "scheme": "https",
+      "status": 200,
+      "safeOriginFailure": false
+    },
+    {
+      "scheme": "http",
+      "status": 200,
+      "safeOriginFailure": false
+    }
+  ],
+  "blocker": "existing canonical hostname may serve an existing service; no record changed"
+}

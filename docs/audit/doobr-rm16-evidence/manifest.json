@@ -116,6 +116,16 @@
       "blob": "8df3da0edb553ee4d3300acd94bca74581a963b0",
       "size": 4344,
       "reason": "conflicting canonical DNS record; no record changed"
+    },
+    {
+      "run": 51223518489,
+      "head": "dc705e54be62b120ca4fd5d7fc475d375a74199a",
+      "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
+      "path": "publication-51223518489.json",
+      "sha256": "34b38724c137b91f14ff90e67dafc26d0d7aae61ac6ccaf03f9a7f3d797a1165",
+      "blob": "e9088b8f50319b04c8129f15dadcbb0c7d40b526",
+      "size": 4848,
+      "reason": "existing canonical hostname may serve an existing service; no record changed"
     }
   ],
   "finalFreeze": {
@@ -128,14 +138,14 @@
   "historicalEvidenceException": "RM01-E01 retained; historical R05.10 Level 3 not certified",
   "operationalGate": "NO_GO",
   "publicationEvidence": {
-    "run": 51222261780,
-    "head": "0abe0948899aaf271840d8db5f44c574774c3488",
+    "run": 51223518489,
+    "head": "dc705e54be62b120ca4fd5d7fc475d375a74199a",
     "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
-    "path": "publication-51222261780.json",
-    "sha256": "ac98324601985826af69ff74bb2de5176978436f014cd2840b1af840597f479a",
-    "blob": "8df3da0edb553ee4d3300acd94bca74581a963b0",
-    "size": 4344,
-    "reason": "conflicting canonical DNS record; no record changed"
+    "path": "publication-51223518489.json",
+    "sha256": "34b38724c137b91f14ff90e67dafc26d0d7aae61ac6ccaf03f9a7f3d797a1165",
+    "blob": "e9088b8f50319b04c8129f15dadcbb0c7d40b526",
+    "size": 4848,
+    "reason": "existing canonical hostname may serve an existing service; no record changed"
   },
   "productionAcceptance": {
     "run": 51189179513,

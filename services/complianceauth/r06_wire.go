@@ -18,9 +18,10 @@ import (
 // accepts case-insensitive field aliases and null scalars. Check the actual
 // schema before decoding, in addition to the duplicate/trailing/depth guard.
 func r06JSON(raw []byte,dst any,required bool)error{
- if len(raw)==0||!utf8.Valid(raw)||c064JSON(raw,dst)!=nil{return ErrUnauthorized}
- t:=reflect.TypeOf(dst);if t==nil||t.Kind()!=reflect.Pointer{return ErrUnauthorized}
- if !r06Shape(raw,t.Elem(),required,0){return ErrUnauthorized};return nil
+ if c064JSON(raw,dst)!=nil||!r06ExactShape(raw,dst,required){return ErrUnauthorized};return nil
+}
+func r06ExactShape(raw []byte,dst any,required bool)bool{
+ if len(raw)==0||!utf8.Valid(raw)||bytes.Equal(bytes.TrimSpace(raw),[]byte("null")){return false};t:=reflect.TypeOf(dst);return t!=nil&&t.Kind()==reflect.Pointer&&r06Shape(raw,t.Elem(),required,0)
 }
 var r06Unmarshaler=reflect.TypeOf((*json.Unmarshaler)(nil)).Elem()
 func r06Fields(t reflect.Type)map[string]reflect.StructField{
@@ -34,20 +35,20 @@ func r06Fields(t reflect.Type)map[string]reflect.StructField{
 func r06Shape(raw []byte,t reflect.Type,required bool,depth int)bool{
  if depth>32{return false}
  raw=bytes.TrimSpace(raw)
- if bytes.Equal(raw,[]byte("null")){return !required&&(t.Kind()==reflect.Pointer||t.Kind()==reflect.Map||t.Kind()==reflect.Slice||t.Kind()==reflect.Interface)}
+ if bytes.Equal(raw,[]byte("null")){return t.Kind()==reflect.Pointer||t.Kind()==reflect.Map||t.Kind()==reflect.Slice||t.Kind()==reflect.Interface}
  for t.Kind()==reflect.Pointer{t=t.Elem()}
  if reflect.PointerTo(t).Implements(r06Unmarshaler){return true}
  switch t.Kind(){
  case reflect.Struct:
   var m map[string]json.RawMessage;if json.Unmarshal(raw,&m)!=nil||m==nil{return false}
   fields:=r06Fields(t)
-  for k,v:=range m{f,ok:=fields[k];if !ok||!r06Shape(v,f.Type,false,depth+1){return false}}
-  if required{for k,f:=range fields{if strings.Contains(f.Tag.Get("json"),",omitempty"){continue};v,ok:=m[k];if !ok||bytes.Equal(bytes.TrimSpace(v),[]byte("null")){return false}}}
+  for k,v:=range m{f,ok:=fields[k];if !ok||!r06Shape(v,f.Type,required,depth+1){return false}}
+  if required{for k,f:=range fields{if strings.Contains(f.Tag.Get("json"),",omitempty"){continue};_,ok:=m[k];if !ok{return false}}}
  case reflect.Map:
-  var m map[string]json.RawMessage;if json.Unmarshal(raw,&m)!=nil||m==nil{return false};for _,v:=range m{if !r06Shape(v,t.Elem(),false,depth+1){return false}}
+  var m map[string]json.RawMessage;if json.Unmarshal(raw,&m)!=nil||m==nil{return false};for _,v:=range m{if !r06Shape(v,t.Elem(),required,depth+1){return false}}
  case reflect.Slice,reflect.Array:
   if t.Elem().Kind()==reflect.Uint8{return true}
-  var a []json.RawMessage;if json.Unmarshal(raw,&a)!=nil||a==nil{return false};for _,v:=range a{if !r06Shape(v,t.Elem(),false,depth+1){return false}}
+  var a []json.RawMessage;if json.Unmarshal(raw,&a)!=nil||a==nil{return false};for _,v:=range a{if !r06Shape(v,t.Elem(),required,depth+1){return false}}
  };return true
 }
 func r06Bearer(r *http.Request)(string,bool){

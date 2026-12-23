@@ -23,7 +23,7 @@ func r03Call[T any](ctx context.Context,b *r03Broker,op string,input any)(T,erro
  if b.client.exchange(ctx,"/v1/compliance/runtime",request,&response,nil)!=nil{return zero,ErrUnavailable}
  now:=time.Now().UTC()
  if response.Nonce!=nonce||response.Operation!=op||response.Scope!=b.scope||response.Issuer!=cfg.Issuer||response.Audience!=cfg.Audience||response.Environment!=cfg.Environment||response.Workload!=cfg.ClientIdentity||response.InputDigest!=Digest(raw)||!now.Before(response.ExpiresAt)||response.ExpiresAt.After(now.Add(30*time.Second)){return zero,ErrUnavailable}
- if len(response.Output)==0||string(response.Output)=="null"||r06JSON(response.Output,&zero,false)!=nil||!b.client.acceptGeneration("runtime",response.Generation){return zero,ErrUnavailable}
+ if len(response.Output)==0||string(response.Output)=="null"||r06JSON(response.Output,&zero,true)!=nil||!b.client.acceptGeneration("runtime",response.Generation){return zero,ErrUnavailable}
  return zero,nil
 }
 func(b *r03Broker) verify(ctx context.Context,op string,input any)error{

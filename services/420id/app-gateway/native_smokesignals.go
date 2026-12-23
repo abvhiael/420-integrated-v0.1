@@ -4,6 +4,9 @@ import (
  "context"
  "crypto/sha256"
  "encoding/json"
+ "encoding/hex"
+ "errors"
+ "database/sql"
  "io"
  "net/http"
  "net/url"
@@ -61,4 +64,27 @@ func(g *Gateway) nativeRedeem(ctx context.Context,w http.ResponseWriter,r *http.
  cookieRaw,e:=rand32();if e!=nil{deny(w,503);return};cipher,e:=g.seal([]byte(p[1]));if e!=nil{deny(w,503);return};dh:=digest(cookieRaw)
  if _,e=tx.ExecContext(ctx,`INSERT INTO app420_sso.sessions(cookie_digest,subject_id,token_cipher,expires_at) VALUES($1,$2,$3,$4)`,dh[:],p[2],cipher,expiry);e!=nil||tx.Commit()!=nil{deny(w,503);return}
  age:=int(time.Until(expiry).Seconds());if age<1{deny(w,401);return};setCookie(w,CookieSession,encode(cookieRaw),age);jsonReply(w,200,map[string]bool{"authenticated":true})
+}
+
+// NativeSessionBinding is a private source-side binding. The opaque cookie
+// never reaches 420Notifications. Only a digest of a validated session does.
+func(g *Gateway) NativeSessionBinding(ctx context.Context,r *http.Request)(string,string,error){
+ if g.App.ID!="smoke-signals"{return "","",ErrNotAuthenticated}
+ subject,e:=g.Current(ctx,r);if e!=nil{return "","",e}
+ raw,e:=decode(cookie(r,CookieSession));if e!=nil{return "","",ErrNotAuthenticated};d:=digest(raw)
+ return subject,hex.EncodeToString(d[:]),nil
+}
+func(g *Gateway) NativeSessionActive(ctx context.Context,subject,binding string)(bool,error){
+ if g.App.ID!="smoke-signals"||!subjectPattern.MatchString(subject)||len(binding)!=64{return false,ErrInvalid}
+ raw,e:=hex.DecodeString(binding);if e!=nil||hex.EncodeToString(raw)!=binding||len(raw)!=32{return false,ErrInvalid}
+ var d [32]byte;copy(d[:],raw)
+ tx,e:=g.db.BeginTx(ctx,nil);if e!=nil{return false,e};defer tx.Rollback()
+ if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock_shared($1)",sessionLockKey(d));e!=nil{return false,e}
+ var sealed []byte
+ e=tx.QueryRowContext(ctx,"SELECT token_cipher FROM app420_sso.sessions WHERE cookie_digest=$1 AND subject_id=$2 AND expires_at>clock_timestamp()",d[:],subject).Scan(&sealed)
+ if errors.Is(e,sql.ErrNoRows){return false,nil};if e!=nil{return false,e}
+ plain,e:=g.open(sealed);if e!=nil{return false,e};var v introspection
+ if e=g.upstream(ctx,"/v1/sso/introspect",map[string]string{"token":string(plain)},&v);e!=nil{return false,e}
+ if !v.Active||v.Subject==nil||v.Subject.App!=g.App.ID||v.Subject.Sub!=subject||v.Method!="sso"||!v.ExpiresAt.After(time.Now())||!v.IdleUntil.After(time.Now()){return false,nil}
+ return true,tx.Commit()
 }

@@ -39,7 +39,8 @@ func smokePost(ctx context.Context,c *http.Client,endpoint,secret string,in,out 
  if resp.StatusCode!=200||resp.TLS==nil{return ErrSmokeNotice};raw,e:=io.ReadAll(io.LimitReader(resp.Body,8193));if e!=nil||len(raw)>8192||doobrDecode(raw,out)!=nil{return ErrSmokeNotice};return nil
 }
 func smokeSigned(v any,status string)[]byte{raw,_:=json.Marshal(v);return append(raw,[]byte("\n"+status)...)}
-func NewSmokeNoticeHandler(cfg SmokeNoticeConfig,client *http.Client)(http.Handler,error){
+func NewSmokeNoticeHandler(cfg SmokeNoticeConfig,client *http.Client)(http.Handler,error){return NewSmokeNoticeHandlerWithDevices(cfg,client,nil)}
+func NewSmokeNoticeHandlerWithDevices(cfg SmokeNoticeConfig,client *http.Client,devices *SmokeDevices)(http.Handler,error){
  if !smokeURL(cfg.SourceURL)||!smokeURL(cfg.ProviderURL)||len(cfg.SigningSeed)!=32||len(cfg.ProviderReceiptKey)!=32{return nil,ErrSmokeNotice}
  seen:=map[string]bool{};for _,s:=range []string{cfg.Credential,cfg.SourceCredential,cfg.ProviderCredential}{if !smokeSecret(s)||seen[s]{return nil,ErrSmokeNotice};seen[s]=true}
  key:=ed25519.NewKeyFromSeed(cfg.SigningSeed);if bytes.Equal(key.Public().(ed25519.PublicKey),cfg.ProviderReceiptKey){return nil,ErrSmokeNotice}
@@ -53,7 +54,7 @@ func NewSmokeNoticeHandler(cfg SmokeNoticeConfig,client *http.Client)(http.Handl
  var a SmokeNoticeApproval
  if smokePost(r.Context(),c,cfg.SourceURL,cfg.SourceCredential,q,&a,"")!=nil||a.Request!=q||a.Approved&&!smokeUUID.MatchString(a.Recipient)||!a.Approved&&a.Recipient!=""{w.WriteHeader(503);return}
  status:="suppressed"
- if a.Approved{
+ if a.Approved&&q.Channel=="push"&&devices!=nil{var e error;status,e=devices.Deliver(r.Context(),a.Recipient,q.EventID);if e!=nil{w.WriteHeader(503);return}}else if a.Approved{
   // The established Notifications deterministic key binds the event,
   // channel and private recipient. Only the approved provider resolves
   // the actual email or push endpoint; no content or author is forwarded.

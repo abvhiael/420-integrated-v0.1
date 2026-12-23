@@ -15,6 +15,7 @@ import(
  "net/url"
  "regexp"
  "strings"
+ "sync"
  "time"
  "unicode/utf8"
 )
@@ -65,10 +66,13 @@ func(c *Client) Aggregate(ctx context.Context)(Aggregate,error){
 // Public service wrappers expose only the bounded projection. Source credentials
 // are never passed to the browser, other services or arbitrary URL destinations.
 func(c *Client) Handler()http.Handler{
+ var mu sync.Mutex;var started time.Time;used:=0;slots:=make(chan struct{},4)
  return http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   w.Header().Set("Cache-Control","no-store");w.Header().Set("X-Content-Type-Options","nosniff")
   if r.Method!="GET"||r.URL.RawPath!=""||r.URL.ForceQuery{http.Error(w,"Invalid request",400);return}
   if c==nil{http.Error(w,"Source unavailable",503);return}
+  mu.Lock();now:=time.Now();if started.IsZero()||now.Sub(started)>=time.Minute{started=now;used=0};used++;allowed:=used<=120;mu.Unlock();if !allowed{w.Header().Set("Retry-After","60");http.Error(w,"Rate limit",429);return}
+  select{case slots<-struct{}{}:defer func(){<-slots}();default:http.Error(w,"Source busy",503);return}
   var out any;var e error
   switch c.scope{
   case ScopeSearch:

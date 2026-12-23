@@ -23,7 +23,7 @@ func(h *Handler) ecosystemSearch(ctx context.Context,q string)(smokeprojection.S
 }
 func(h *Handler) ecosystemAggregate(ctx context.Context)(smokeprojection.Aggregate,error){
  out:=smokeprojection.Aggregate{Source:"SmokeSignals"};var day time.Time;var publications,authors int
- e:=h.db.QueryRowContext(ctx,`WITH window AS (SELECT (statement_timestamp() AT TIME ZONE 'UTC')::date-1 AS day), counts AS (SELECT count(*) AS publications,count(DISTINCT p.author) AS authors FROM smoke_signals.publications p JOIN smoke_signals.profiles a ON a.subject=p.author CROSS JOIN window w WHERE `+ecosystemPublic+` AND p.published_at>=w.day::timestamp AT TIME ZONE 'UTC' AND p.published_at<(w.day+1)::timestamp AT TIME ZONE 'UTC') SELECT w.day,c.publications,c.authors FROM window w CROSS JOIN counts c`).Scan(&day,&publications,&authors)
+ e:=h.db.QueryRowContext(ctx,`WITH period AS (SELECT (statement_timestamp() AT TIME ZONE 'UTC')::date-1 AS day), counts AS (SELECT count(*) AS publications,count(DISTINCT p.author) AS authors FROM smoke_signals.publications p JOIN smoke_signals.profiles a ON a.subject=p.author CROSS JOIN period w WHERE `+ecosystemPublic+` AND p.published_at>=w.day::timestamp AT TIME ZONE 'UTC' AND p.published_at<(w.day+1)::timestamp AT TIME ZONE 'UTC') SELECT w.day,c.publications,c.authors FROM period w CROSS JOIN counts c`).Scan(&day,&publications,&authors)
  if e!=nil{return out,e};out.Day=day.Format("2006-01-02");if authors>=5{publications=publications/5*5;authors=authors/5*5;out.Publications=&publications;out.Authors=&authors};return out,nil
 }
 func(h *Handler) serveEcosystemProjection(w http.ResponseWriter,r *http.Request,path string){

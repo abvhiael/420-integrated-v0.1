@@ -1,0 +1,826 @@
+{
+  "schema": "420compliance-comp-r01-chain-authority/v1",
+  "baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "records": [
+    {
+      "path": "config/genesis-applications.json",
+      "blob": "73a24bfe46787f3c2af043adc1de12eea1f456ab",
+      "matching_records": [],
+      "compliance_literal": false
+    },
+    {
+      "path": "config/genesis-consumer-services.json",
+      "blob": "c7a2041908e8acf11ea63f80169ae44aef50b45b",
+      "matching_records": [
+        {
+          "path": "/services/3/name",
+          "value": "420Travel"
+        },
+        {
+          "path": "/services/6/name",
+          "value": "420Location"
+        }
+      ],
+      "compliance_literal": false
+    },
+    {
+      "path": "config/system-addresses.json",
+      "blob": "b3db3f81bd2464b1f3892de293c8da7c64b564c0",
+      "matching_records": [
+        {
+          "path": "/assignments/9/name",
+          "value": "GovernanceTimelock"
+        },
+        {
+          "path": "/assignments/20/name",
+          "value": "ProtocolRegistry"
+        },
+        {
+          "path": "/assignments/22/name",
+          "value": "Identity420"
+        }
+      ],
+      "compliance_literal": false
+    },
+    {
+      "path": "contracts/config/genesis-canonical-addresses.json",
+      "blob": "d3cd528d62ac2ccd02ec5effc65fa225d8b82c58",
+      "matching_records": [],
+      "compliance_literal": false
+    },
+    {
+      "path": "contracts/config/genesis-dapp-contract-map.json",
+      "blob": "0374253669513e4817209cf332285fceaa395f91",
+      "matching_records": [],
+      "compliance_literal": false
+    },
+    {
+      "path": "docs/compliance/C05.11-ONCHAIN-ATTESTATION-SUITABILITY.md",
+      "blob": "d85d050fae184d3f19ef4b014dbf3020ba0660e8",
+      "matching_records": [
+        {
+          "text": "# C05.11 — On-chain publication and attestation suitability decision\n\n**Canonical roadmap:** Optional on-chain publication/attestation adapter only after demonstrated need; reuse Registry/Verify/governance capabilities before considering new contracts.\n\n**Disposition: REVIEW COMPLETE — NO NEW ON-CHAIN ADAPTER OR CONTRACT JUSTIFIED AT C05.11.**\n\n## Existing authority and gaps\n\n- **Compliance** C02–C04 tracks official sources, independent legal interpretation, authorized reviewed publication, effective windows, supersession/revocation, bound receipts and tenant-scoped decisions. Publication is off-chain and its authorization is not conferred by the chain.\n- **420Registry** presents canonical `ProtocolRegistry` service/version discovery and historical registration commitments. Registering a service does not certify a statute, an operational licence or a Compliance ALLOW decision.\n- **420Verify** compares deployed source/build with bytecode and preserves verification evidence. Bytecode verification neither approves legal interpretations nor certifies real-world authority.\n- **420Governance / 420 Civic** owns its own canonical protocol decisions and Timelock-governed actions, not provincial/municipal legal review, licence validity, or the ability to override a stale/denied Compliance evaluation.\n- **420Notifications** carries signed invalidation impact events, and consumers must re-read canonical policy. An event digest or chain attestation cannot restart an expired grant.\n- **420Oracle** C05.8 concluded that ordinary regulatory source monitoring does not warrant an Oracle feed. Neither Oracle reporting nor on-chain attestations create legal publication authority.\n\n| Candidate purpose | Decision | Existing fit / constraint |\n| --- | --- | --- |\n| Read-only discovery of a deployed Compliance service/version | Reuse Registry **only if deployed and needed** | Registry version discovery is not policy approval |\n| Source/build provenance for a future deployed adapter | Reuse Verify **only if deployed** | Verifies code correspondence, not legal correctness |\n| Protocol configuration requiring chain-authorized action | Use canonical Governance/Timelock | Never authorize legal interpretations from protocol votes |\n| Timestamp/hash of a public, independently approved policy | **Defer pending demonstrable external requirement** | Off-chain signed publication and source provenance already preserve the required audit trail; a hash alone cannot prove text is lawful/current |\n| Raw regulation updates, licence revocation, private evidence or customer data | **Do not put on chain** | Privacy, correction, expiry and independent issuer authority must remain off-chain |\n| Smart-contract gating that cannot use the existing interfaces | **Not demonstrated** | Would require explicit consumer, threat model, on-chain necessity, retention/privacy analysis, new audit, governance approval and integration evidence |\n\nNo canonical C05.1–C05.10 consumer currently demonstrates a missing chain-enforced operation. Accordingly C05.11 introduces **no Solidity contract, interface, ABI change, fixed Genesis address, namespace reservation, Registry registration, on-chain legal claim, deploy script, or optional adapter stub**. This is an affirmative architecture/security decision, not omitted functionality.\n\n## Required safeguards for any later adapter\n\nA future separately authorized integration must establish a concrete on-chain consumer and necessity; reuse current `ProtocolRegistry`/Verify/Governance rather than duplicate authority; bind domain-separated policy digest, publication sequence, chain/network, issuer and expiry; prevent replay and stale attestations; omit non-public text, credentials, addresses and identifiable order data; and preserve independently reviewed publication/revocation off-chain as the legal source of truth. Neither attestation nor verification may change DENY/REVIEW_REQUIRED into ALLOW. An expired, revoked, absent or contradictory publication must fail closed.\n\nAny approved future implementation requires its own new executable SHA and targeted/affected contract tests, ABI/address checks, adversarial tests, documented source authority, testnet deployment/config proof and external legal release acceptance. Its gate is C09.2 and C09.5/C09.9, with C10 release approval. This review alone authorizes no deployment.\n\n## Level 1 verification and subsequent milestones\n\n`scripts/verify-compliance-c05-11.py` validates that the documented negative decision, canonical authority separation, relevant existing app documentation and roadmap are present. The exact-SHA Compliance fast workflow owns this step; no redundant Solidity/Genesis/Docs global suite is warranted without changed executable dependencies.\n\nLevel 2 integration milestone: **C05.12**. Full Level 3 exact-candidate reconciliation: **C08.5**. Next canonical step: **C05.12 — Integration Level 2 milestone: authenticated app flows, protocol outages, policy revocation mid-order, stale Travel presence and cross-tenant adversarial tests.**\n"
+        }
+      ],
+      "compliance_literal": false
+    },
+    {
+      "path": "docs/compliance/C05.8-ORACLE-SUITABILITY.md",
+      "blob": "6b0fd6d5729ef68ef33931d175387aa94764fa64",
+      "matching_records": [
+        {
+          "text": "# C05.8 — 420Oracle suitability decision and reporting-only integration boundary\n\n## Canonical disposition: REVIEW COMPLETE — NO ORACLE ADAPTER REQUIRED\n\nCanonical roadmap: **C05.8 — Oracle integration suitability review and narrowly scoped adapter where required; preserve canonical runtime ABI and reporting-only authority. Off-chain source monitoring need not become an oracle feed.**\n\nReviewed repository authorities: `docs/apps/oracle/index.md`, `contracts/src/interfaces/IOracle420.sol`, `contracts/src/interfaces/IOracleSourceAdapter420.sol`, `contracts/src/interfaces/genesis/IOracle420.sol`, `docs/compliance/420COMPLIANCE-ROADMAP.md`, existing Compliance policy source/change, independent legal-review and publication boundaries, and the current C05.1–C05.7 consumers.\n\n### Suitability matrix\n\n| Proposed input/use | Oracle feed? | Authoritative path and reason |\n| --- | --- | --- |\n| Regulatory website updates, official enactment and amendments | **No** | C02 signed/reviewed source monitoring and change queue. New text requires legal interpretation, provenance and approved policy publication rather than oracle consensus |\n| Human legal interpretation and publisher consent | **Never** | Independent legal reviewer/qualified publication authority; reporting providers cannot confer legal status |\n| Retailer/courier/recipient credentials and revocations | **No, currently** | C05.2 separately authenticated Identity/Verify/Registry providers and expiry/revocation. Oracle observations are no substitute for an issuer's permission |\n| Location/property authority or venue/municipal jurisdiction | **No, currently** | C05.3 privately authorized Location/Maps provider, reviewed geospatial boundaries and scoped source references |\n| Travel coverage and courier supply | **No, currently** | C05.6–C05.7 read-only off-chain current policy publication and privacy-threshold-qualified provider source |\n| Public market or external quantitative feed required by a future protocol contract | **Potentially** | Only with demonstrated on-chain need, governance-approved feed, reporting-only provider, fresh/quorate/confident canonical router read, and a separate roadmap/audit decision |\n\n### API, ABI and security invariant\n\nThe canonical **runtime** interface is `contracts/src/interfaces/IOracle420.sol`, whose read methods are `readNumeric(bytes32)` and `readResult(bytes32)`. The frozen Genesis `contracts/src/interfaces/genesis/IOracle420.sol` has a different older `price/isFresh/isSafe` ABI and **must not be silently substituted**. Runtime router discovery uses Registry service `420/service/oracle/v1`; no fixed Genesis Oracle address may be invented.\n\nNo Compliance-specific source adapter, feed registry entry, Solidity contract, immutable chain publication or service call is justified by the currently implemented C05 requirements. Adding one now would create a redundant authority channel and could incorrectly elevate an unreviewed observation to a legal eligibility decision. Existing `IOracleSourceAdapter420` is read-only; Oracle operators have **reporting-only authority**—never consent, publishing, custody, payments, role grants, revocation overrides or legal approval.\n\nIf a later documented requirement proves an on-chain oracle feed necessary, independently qualify that limited adapter, its input authorization, freshness/quorum/epoch/risk policy, runtime ABI, Registry identity, outage/replay cases and reporting-only authorization without changing Compliance's legal approval model. Such work requires explicit new evidence and the live deployment/partner testnet boundary at C09.5; it is **not** implicitly approved by C05.8.\n\n### Level 1 exit criteria and verification\n\n1. Canonical Oracle runtime/frozen ABI and their incompatibility inventoried.\n2. Each current Compliance source/consumer use case routed to the existing off-chain or independent provider authority; no unsupported Oracle addition.\n3. Reviewed negative decision explicitly bars oracle observations from legal approvals and identity/credential revocations.\n4. A narrowly scoped static verifier checks the canonical interface method inventory, interface separation, service ID, and this recorded determination against the exact implementation SHA; existing app-specific Compliance qualification continues to run.\n\nNo Level 2 milestone is due until C05.12. Full Solidity, Genesis/address and global qualification remain C08.5. Live optional integration and independently authenticated evidence remain C09/C10 dependencies.\n"
+        }
+      ],
+      "compliance_literal": true
+    }
+  ],
+  "contracts": [
+    {
+      "path": "contracts/src/ai/AIModelDeploymentRegistry420.sol",
+      "blob": "d27a24121055790d6fcd2ae6d74b797f33090f25"
+    },
+    {
+      "path": "contracts/src/ai/AIPolicyRegistry420.sol",
+      "blob": "7b36c4893c778c57237d287a78a2c6a61cf2ba88"
+    },
+    {
+      "path": "contracts/src/ai/AIRequestRegistry420.sol",
+      "blob": "2b380899ae28c41a5cff1ac2fcfc9a209b5a62e8"
+    },
+    {
+      "path": "contracts/src/ai/AIResultRegistry420.sol",
+      "blob": "0d621c5f8a318fb4ff41bf21633ceda5d672314b"
+    },
+    {
+      "path": "contracts/src/apps/Identity420.sol",
+      "blob": "9d6bbfecf6cbb406312138acc735c5390513cd5a"
+    },
+    {
+      "path": "contracts/src/apps/ProtocolRegistry.sol",
+      "blob": "9ab3d53a68b6533978f41e0202e5268f1d615c19"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationCaseRegistry420.sol",
+      "blob": "d585159f3ad3238c06e7d0f80cc7407194c4aa31"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationPolicyRegistry420.sol",
+      "blob": "8ab2c1836b50031b8a11ca7d7632015a8f7966f7"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationRulingRegistry420.sol",
+      "blob": "bfc05578e222952cf485505826d59f2f15a887a5"
+    },
+    {
+      "path": "contracts/src/attention/AttentionConsentRegistry420.sol",
+      "blob": "6da3a34da590dfc15ccfd3cd5a3bd2bd7ebaa108"
+    },
+    {
+      "path": "contracts/src/attention/AttentionProofRegistry420.sol",
+      "blob": "3e2094f5622b96ee8ea3b400d969d35a71a145bd"
+    },
+    {
+      "path": "contracts/src/attention/AttentionRewardRegistry420.sol",
+      "blob": "043c49c3868174fa0dd054970c8a740024fcc6ea"
+    },
+    {
+      "path": "contracts/src/bet/BetGameRegistry420.sol",
+      "blob": "0e19d419008e50f2a8fa453b3d27153cd41a93a4"
+    },
+    {
+      "path": "contracts/src/bet/BetModuleRegistry420.sol",
+      "blob": "02e87d2e044bf1a56434c3fe9f2a3ae97ea869f2"
+    },
+    {
+      "path": "contracts/src/bet/BetOperatorRegistry420.sol",
+      "blob": "12ac79ea95c1fa64acc374bd9d70466c09a31f39"
+    },
+    {
+      "path": "contracts/src/bet/BetProfileRegistry420.sol",
+      "blob": "09edc8ef6900332fbdfce2f730ce45f44db19dc8"
+    },
+    {
+      "path": "contracts/src/bet/BetRegistry420.sol",
+      "blob": "ee649a22f147e6a5b88e4eb2b64f536b21b7738d"
+    },
+    {
+      "path": "contracts/src/bet/BetSlotArtifactRegistry420.sol",
+      "blob": "ff8c79b2ced2a781839a445b0a413be299fa62e6"
+    },
+    {
+      "path": "contracts/src/bet/PokerTableRegistry420.sol",
+      "blob": "36d1751e4ef03eb4dc119ba1d2bea3237e7f781c"
+    },
+    {
+      "path": "contracts/src/bet/sports/SportsCompetitionRegistry420.sol",
+      "blob": "e62160fc6d5bbbed0f0402ac5d53248edeb543c1"
+    },
+    {
+      "path": "contracts/src/bet/sports/SportsEventRegistry420.sol",
+      "blob": "3a5f3b5e9d6fd83da398ea14df67556f937b3f54"
+    },
+    {
+      "path": "contracts/src/bet/sports/SportsMarketRegistry420.sol",
+      "blob": "0813de25fee21f90f15ed365e03342ec77bcb561"
+    },
+    {
+      "path": "contracts/src/bet/tournament/PokerTournamentPolicyRegistry420.sol",
+      "blob": "0347d5d214235016a3bcc76867848620dec3df6e"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesCommunityRegistry420.sol",
+      "blob": "4f042949c76cdb0ef2a1a7b3bb54652f2eea288f"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesDiscoveryRegistry420.sol",
+      "blob": "7fab29a0fe0d6205793141c853d657cca9ddc2c9"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesGameSessionRegistry420.sol",
+      "blob": "6717803d1bab7a738d8af29e478808b437ba690c"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesMediaRegistry420.sol",
+      "blob": "48ebf502d8fe04e162f19a122659a214c2018395"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesProfileRegistry420.sol",
+      "blob": "d85881c5f6821d665f26a6a9c36b2bbb8b17af8a"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesReactionRegistry420.sol",
+      "blob": "64d5bf11c09779a512412362aa4f6b9808cfc33d"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesSafetyRegistry420.sol",
+      "blob": "7d0fdd187f0356d4c356b73e2f8e8309ad472739"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesSocialObjectRegistry420.sol",
+      "blob": "9ef293ebe1d2d0e1bd8afbcc432be9d87472f5b1"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesTagRegistry420.sol",
+      "blob": "df54659aa443a4d31bf00832bfbb21cf5f893bcd"
+    },
+    {
+      "path": "contracts/src/bridge/BridgeChainRegistry420.sol",
+      "blob": "1b2baaa1e2319eea8bd0328e0cb85870fa4ff4e9"
+    },
+    {
+      "path": "contracts/src/bridge/BridgeVerifierRegistry420.sol",
+      "blob": "b3725df1b615c7bd21524bc1c0c74ab471a856c9"
+    },
+    {
+      "path": "contracts/src/commons/CommonsChannelRegistry420.sol",
+      "blob": "3bd6497bc5c80ce855dc1efd0d05a4c6c3867a1e"
+    },
+    {
+      "path": "contracts/src/commons/CommonsInviteRegistry420.sol",
+      "blob": "91ffc792312bdfa969ed406913f98138f677291b"
+    },
+    {
+      "path": "contracts/src/commons/CommonsMembershipRegistry420.sol",
+      "blob": "69aebf3ad110d71f7706354897de372bfb0651d7"
+    },
+    {
+      "path": "contracts/src/commons/CommonsPolicyRegistry420.sol",
+      "blob": "a53a9e62f7a350d11a351792a46010f290521034"
+    },
+    {
+      "path": "contracts/src/commons/CommonsRoleRegistry420.sol",
+      "blob": "2f32a8cfc1edf7c521c13f536e1f806c25d45260"
+    },
+    {
+      "path": "contracts/src/commons/CommonsSpaceRegistry420.sol",
+      "blob": "326df6a8168bc6e3c83ab2e7f6732557f73636b0"
+    },
+    {
+      "path": "contracts/src/compute/ComputeDatasetManifestRegistry420.sol",
+      "blob": "8d6cae5e4b86e4ecfcf689eb4bd1438d2c559c66"
+    },
+    {
+      "path": "contracts/src/compute/ComputeDeterministicAdapterRegistry420.sol",
+      "blob": "8f35dc3a9e16c60b1296de76a1da37a3230528e8"
+    },
+    {
+      "path": "contracts/src/compute/ComputeExecutionEnvironmentRegistry420.sol",
+      "blob": "eb664df0f18ed5edaa055e77ee2a3429b1b8a28b"
+    },
+    {
+      "path": "contracts/src/compute/ComputeJobRegistry420.sol",
+      "blob": "9b2327f1a5980910e97149a0f11df264603ed81b"
+    },
+    {
+      "path": "contracts/src/compute/ComputeNodeRegistry420.sol",
+      "blob": "d0a3fe4529751721c9f5110ffcae2955c61fb25e"
+    },
+    {
+      "path": "contracts/src/compute/ComputeOfferRegistry420.sol",
+      "blob": "dc018c096a1befc4a069da13262a801f94b29dce"
+    },
+    {
+      "path": "contracts/src/compute/ComputePolicyRegistry420.sol",
+      "blob": "74c226aee603b47cc87d0df09e4e93cfdb455237"
+    },
+    {
+      "path": "contracts/src/compute/ComputeProviderRegistry420.sol",
+      "blob": "d2e6f657a32b74e36aae1b5ffda7bfe974eefce5"
+    },
+    {
+      "path": "contracts/src/compute/ComputeRequestRegistry420.sol",
+      "blob": "8cf9a2df9520e7eb3275027319611eab493dd91b"
+    },
+    {
+      "path": "contracts/src/compute/ComputeResearchIdentity420.sol",
+      "blob": "29769ae9e81c440846d4dbee76b3e027bfca640c"
+    },
+    {
+      "path": "contracts/src/compute/ComputeResearchProjectRegistry420.sol",
+      "blob": "543326ad5d477db89c53958b641cdfef8e87081f"
+    },
+    {
+      "path": "contracts/src/compute/ComputeResourceRegistry420.sol",
+      "blob": "263a16b934da45883de491bfda6cf04318e19e1f"
+    },
+    {
+      "path": "contracts/src/compute/ComputeScientificAdapterRegistry420.sol",
+      "blob": "21a2f4e69ebcded6bdb97ef9fa1e50c4f2d8b0e1"
+    },
+    {
+      "path": "contracts/src/compute/ComputeVerifierCapabilityRegistry420.sol",
+      "blob": "b7d944d8bc1bfe85de1516faf1bfa7f2e2fbd0af"
+    },
+    {
+      "path": "contracts/src/compute/ComputeVerifierRegistry420.sol",
+      "blob": "42e8e0b1d52846008225f1cf847ba7614eb38bf1"
+    },
+    {
+      "path": "contracts/src/compute/ComputeWorkerRegistry420.sol",
+      "blob": "0d52349f261192ab47d939d517f840087b388b26"
+    },
+    {
+      "path": "contracts/src/creative/catalog/CatalogMetadataRegistry420.sol",
+      "blob": "041a1503825b60f16809c07df8b9f8b070a20562"
+    },
+    {
+      "path": "contracts/src/creative/catalog/CatalogRegistry420.sol",
+      "blob": "9e62470a58c6dde97c28521be882eae1a6e87791"
+    },
+    {
+      "path": "contracts/src/creative/core/CreativeProtocolRegistry420.sol",
+      "blob": "b9ba22fb3b0adf06437b2f0bbc0c2e4893e98728"
+    },
+    {
+      "path": "contracts/src/creative/core/CreatorProfileRegistry420.sol",
+      "blob": "f2c61138bd8b91f5fdddf69b30995745b0b73285"
+    },
+    {
+      "path": "contracts/src/creative/economics/RoyaltyScheduleRegistry420.sol",
+      "blob": "d8f0cf6cdca0006e8b8a86f9b4c410cbb412d977"
+    },
+    {
+      "path": "contracts/src/creative/media/MediaManifestRegistry420.sol",
+      "blob": "29792efd9fb9b940c3a241d138c8a9682ef1c5b7"
+    },
+    {
+      "path": "contracts/src/creative/media/StorageSourceRegistry420.sol",
+      "blob": "a35dbb2fd581b59370951b6ea64f11dc103f020d"
+    },
+    {
+      "path": "contracts/src/creative/music/RecordingRegistry420.sol",
+      "blob": "c2eef48d997fb804e6b64c87308e06b42fa83398"
+    },
+    {
+      "path": "contracts/src/creative/music/WorkRegistry420.sol",
+      "blob": "fdd5651b09cef41c4c7d6fea0c9574cb859b644d"
+    },
+    {
+      "path": "contracts/src/creative/rights/AuthorizationRegistry420.sol",
+      "blob": "0714fc73fc3ec97aed32acc006ec08f067a56e94"
+    },
+    {
+      "path": "contracts/src/creative/rights/ContributorRegistry420.sol",
+      "blob": "4b52d620d5ac8abcb16d45567d52383eaa9342d5"
+    },
+    {
+      "path": "contracts/src/creative/rights/LicenseRegistry420.sol",
+      "blob": "543250f6636a37a0717d944bbadf790f3fc70481"
+    },
+    {
+      "path": "contracts/src/creative/rights/RightsRegistry420.sol",
+      "blob": "c5425f0dfa28fae25f9de08a694c34e864b4a9b1"
+    },
+    {
+      "path": "contracts/src/exchange/ExchangeAssetRegistry420.sol",
+      "blob": "a1e33301b9e0bd6245e7a582c9f0fd7518aeb95f"
+    },
+    {
+      "path": "contracts/src/exchange/ExchangeMarketRegistry420.sol",
+      "blob": "ebea7f3f7af1304fd8a4262fef49f16c3bb6200c"
+    },
+    {
+      "path": "contracts/src/exchange/ExchangeRouteRegistry420.sol",
+      "blob": "f0f35c836f171228fa0d67e259387696f496dc0b"
+    },
+    {
+      "path": "contracts/src/gaming/CrossGameRegistry420.sol",
+      "blob": "f8fceef2c8c5d0c0d21555763d3fb361db1c0bdf"
+    },
+    {
+      "path": "contracts/src/gaming/GameIdentity420.sol",
+      "blob": "4a5684ae7ec28a33aa5770fe00b5c32358afc074"
+    },
+    {
+      "path": "contracts/src/gaming/GameRegistry420.sol",
+      "blob": "bee2d4e5941caef399846cb22cc2839d05b13ae1"
+    },
+    {
+      "path": "contracts/src/governance/CivicElectorateRegistry420.sol",
+      "blob": "3113d8cf485cac82e72a5cb564a848d6b67a8d69"
+    },
+    {
+      "path": "contracts/src/governance/CivicProposalRegistry420.sol",
+      "blob": "369a345246a1bdd41f22657bf4b65e17188068ae"
+    },
+    {
+      "path": "contracts/src/governance/GovernanceTimelock.sol",
+      "blob": "e972f80fc023baa2e48d2a1a938c0edba11e4437"
+    },
+    {
+      "path": "contracts/src/grants/GrantApplicationRegistry420.sol",
+      "blob": "12f7803e21d8133cc31a39efe9019719fc51920c"
+    },
+    {
+      "path": "contracts/src/grants/GrantAwardRegistry420.sol",
+      "blob": "5acff1eb76f16b0037d1fc8d0076e1d39f36c89e"
+    },
+    {
+      "path": "contracts/src/grants/GrantMilestoneRegistry420.sol",
+      "blob": "ca11eab858998ed13090a580dc15194797b65ebb"
+    },
+    {
+      "path": "contracts/src/grants/GrantProgramRegistry420.sol",
+      "blob": "816cbc4c204bf466e62381cdf7a37f0e9723ed9c"
+    },
+    {
+      "path": "contracts/src/interfaces/IInvoiceRegistry420.sol",
+      "blob": "d844766058bee74a361ef4a29e03d4fa32846b96"
+    },
+    {
+      "path": "contracts/src/interfaces/IOracleSourceAdapter420.sol",
+      "blob": "0cb52c8e8bfe2986b4ee5e065ac078407a65b929"
+    },
+    {
+      "path": "contracts/src/interfaces/IPaymentRegistry420.sol",
+      "blob": "910eff4b1d122d1410b470a78db0beabb3c1d7a8"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ICanonicalAssetRegistry420.sol",
+      "blob": "eb479b0a34f8e3123b5534efbf92558e805a941f"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/ICapabilityRegistry420.sol",
+      "blob": "266f4003c86fafb74e7bcbc869bed1df39f28cfb"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IExternalDependencyRegistry420.sol",
+      "blob": "9a552b84d260ad8224ccf03adf6ca4d66d6fbe6a"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IHealthRegistry420.sol",
+      "blob": "e8f37c32c51196dcda526537b1336c42f032b299"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IPauseRegistry420.sol",
+      "blob": "7c04463e4a524b54bf2f835804afc88b030eb828"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IProtocolRegistry420.sol",
+      "blob": "0bf0a597fa2c6956b48acb0891beb4d0f57d25db"
+    },
+    {
+      "path": "contracts/src/interop/InteropCheckpointRegistry420.sol",
+      "blob": "9cc41b042882d4a6b0acb3c93b95b0dfb2d39bbc"
+    },
+    {
+      "path": "contracts/src/interop/InteropNamespaceRegistry420.sol",
+      "blob": "7c8f49576b901164d8ab057a098c5ff918681b85"
+    },
+    {
+      "path": "contracts/src/interop/InteropProviderRegistry420.sol",
+      "blob": "702e7062c43a5b137c096e85d4731f08132b0620"
+    },
+    {
+      "path": "contracts/src/launchpad/LaunchpadAllocationRegistry420.sol",
+      "blob": "8ac32a6cf65747165b420baeed64b2bffa661e1b"
+    },
+    {
+      "path": "contracts/src/launchpad/LaunchpadProjectRegistry420.sol",
+      "blob": "33316e7673c21b3c08ce1fb2e3d6014b46fcdbae"
+    },
+    {
+      "path": "contracts/src/launchpad/LaunchpadSaleRegistry420.sol",
+      "blob": "6527202ce88a57ef1ec6d4309a41b542394f0649"
+    },
+    {
+      "path": "contracts/src/market/ListingRegistry420.sol",
+      "blob": "69192ad9d0bd83952602c48f15d26c6975aca0fb"
+    },
+    {
+      "path": "contracts/src/market/MarketPolicyRegistry420.sol",
+      "blob": "8f522b3f48620dace6a1a2f7c02497355a940e1e"
+    },
+    {
+      "path": "contracts/src/market/OrderRegistry420.sol",
+      "blob": "e41b017e87032d8e890c9631c1f7b33d907c29f7"
+    },
+    {
+      "path": "contracts/src/media/MediaCapabilityRegistry420.sol",
+      "blob": "570cadb243c5b72265e97d0d61f4c5a331e4365a"
+    },
+    {
+      "path": "contracts/src/media/MediaOperatorRegistry420.sol",
+      "blob": "6ed12811e670951d7535ffb4727bab49a9ebfcd4"
+    },
+    {
+      "path": "contracts/src/media/MediaStreamRegistry420.sol",
+      "blob": "1ddf9f9bf2fbf703dacdf91996d13c6809fa1745"
+    },
+    {
+      "path": "contracts/src/messenger/MessengerBlockRegistry420.sol",
+      "blob": "76a3788dee181498b0e4b0c8ebc006b466c92dfb"
+    },
+    {
+      "path": "contracts/src/messenger/MessengerConversationRegistry420.sol",
+      "blob": "a8152241fd05b65057aa8d428ff20d26fce60465"
+    },
+    {
+      "path": "contracts/src/messenger/MessengerEndpointRegistry420.sol",
+      "blob": "f83b30f80f1098850460f4f9ca2e0037354b8629"
+    },
+    {
+      "path": "contracts/src/messenger/MessengerEnvelopeRegistry420.sol",
+      "blob": "1d4240135fee4f07054a0a8a6f4e4a0b798455de"
+    },
+    {
+      "path": "contracts/src/messenger/MessengerReceiptRegistry420.sol",
+      "blob": "f30f69f0e86d1b213579fb7dbfee2dd58221a067"
+    },
+    {
+      "path": "contracts/src/oracle/OracleFeedRegistry420.sol",
+      "blob": "00866fc323baaaf0dde2a77206986a7efaa62e9b"
+    },
+    {
+      "path": "contracts/src/oracle/OracleProviderRegistry420.sol",
+      "blob": "c28771585b580af9165a231a71faf5bb7352a78a"
+    },
+    {
+      "path": "contracts/src/oracle/TWAPOracleSourceAdapter420.sol",
+      "blob": "c6341ee54559590d93bb8fb83ee26d59b9fe8fd3"
+    },
+    {
+      "path": "contracts/src/pay/InvoiceRegistry420.sol",
+      "blob": "62b8254e3b93b8455f6ee45da709029d7da2c590"
+    },
+    {
+      "path": "contracts/src/pay/MerchantRegistry420.sol",
+      "blob": "2a060d3f164de076470a1765a3a81a511b92626d"
+    },
+    {
+      "path": "contracts/src/pay/PaymentRegistry420.sol",
+      "blob": "140827e89e6a622ac8995c5e9c1ebacd937de7e8"
+    },
+    {
+      "path": "contracts/src/pulse/PulseInteractionRegistry420.sol",
+      "blob": "640aed9854b6e000e760e2814862dd24fa83eb44"
+    },
+    {
+      "path": "contracts/src/pulse/PulsePolicyRegistry420.sol",
+      "blob": "86cf1aeaea1c313e071d2546e04b1d3bd351c8d9"
+    },
+    {
+      "path": "contracts/src/pulse/PulseProfileRegistry420.sol",
+      "blob": "be18f96446bf789fa758bdeb05451e950bf170d7"
+    },
+    {
+      "path": "contracts/src/pulse/PulsePublicationRegistry420.sol",
+      "blob": "455257afd38cd04364fc4901756b7fdf0844bd8b"
+    },
+    {
+      "path": "contracts/src/pulse/PulseTopicRegistry420.sol",
+      "blob": "40b92a45e0f48d372169e4b047850b2996d2f119"
+    },
+    {
+      "path": "contracts/src/randomness/RandomnessProfileRegistry420.sol",
+      "blob": "2fcea947b0987df22f9c455a5ac57c83f2aefbf9"
+    },
+    {
+      "path": "contracts/src/randomness/RandomnessRouteRegistry420.sol",
+      "blob": "93c60bc92d79f79bd6752302ab741c46bb7636c3"
+    },
+    {
+      "path": "contracts/src/resource/ResourceNodeRegistry420.sol",
+      "blob": "e2c838597bd05c944ee358edd65d84fdda02b788"
+    },
+    {
+      "path": "contracts/src/resource/ResourceOfferRegistry420.sol",
+      "blob": "db2e499874d97d3c945e4c6cdbbed4f5d0fe9d60"
+    },
+    {
+      "path": "contracts/src/resource/ResourcePolicyRegistry420.sol",
+      "blob": "0d58e596bf95fd54918c5cfb47648571a91c37d7"
+    },
+    {
+      "path": "contracts/src/resource/ResourceProviderRegistry420.sol",
+      "blob": "abe2cc37c186c328e346b6febefe6415a6998345"
+    },
+    {
+      "path": "contracts/src/resource/ResourceReceiptRegistry420.sol",
+      "blob": "34f704a13cb4a452d12bcf6f7baac312f273244d"
+    },
+    {
+      "path": "contracts/src/resource/ResourceSessionRegistry420.sol",
+      "blob": "e967e19a5fc370a974c88974da68bf735edbc3e0"
+    },
+    {
+      "path": "contracts/src/resource/StorageAgreementRegistry420.sol",
+      "blob": "ccd9bccaa4c2962b413d76453c33334c7e32fa40"
+    },
+    {
+      "path": "contracts/src/resource/StorageCapacityRegistry420.sol",
+      "blob": "90c5649ade2801c4ec7d02cdf8c7cb15dbc9520f"
+    },
+    {
+      "path": "contracts/src/resource/StorageCommitmentRegistry420.sol",
+      "blob": "eb266d0183facd004aa5c2581b7a36c0fdf63b44"
+    },
+    {
+      "path": "contracts/src/resource/StorageObjectManifestRegistry420.sol",
+      "blob": "2ec88fab3c2d59fa94c04dbeceb89a26803bd4d8"
+    },
+    {
+      "path": "contracts/src/resource/StorageProofChallengeRegistry420.sol",
+      "blob": "f68a3efb413da77134cc415fd17b5c17e8ce79d2"
+    },
+    {
+      "path": "contracts/src/resource/StorageProofRegistry420.sol",
+      "blob": "2e10f0a0e2d70b0553902e890be57ab091cdfba0"
+    },
+    {
+      "path": "contracts/src/resource/StorageProofSchemeRegistry420.sol",
+      "blob": "63b67ac28e6ade63b70a86de1e928793f0ad57fc"
+    },
+    {
+      "path": "contracts/src/resource/StorageSettlementRegistry420.sol",
+      "blob": "9bfd66b939fcdb83ce13a55480cb568159e28fb3"
+    },
+    {
+      "path": "contracts/src/revenue/ApplicationRevenueRegistry420.sol",
+      "blob": "a98df7028809e9fff6a33ccd833ce3d843f9f77d"
+    },
+    {
+      "path": "contracts/src/rewards/ContributionRegistry420.sol",
+      "blob": "ea74b4ccf6730caaa8aaf58ed0795237aaed63c0"
+    },
+    {
+      "path": "contracts/src/rewards/RewardCampaignRegistry420.sol",
+      "blob": "2923f60aaa30a0fa41418aef68e80ab386a22440"
+    },
+    {
+      "path": "contracts/src/rights/RightsAssetRegistry420.sol",
+      "blob": "b843463743197c6e1f0ab03a3483b84471a684fe"
+    },
+    {
+      "path": "contracts/src/rights/RightsClaimRegistry420.sol",
+      "blob": "2f0f6d5b1b6cc8576e034b6434c4a3d2fc1d0d8d"
+    },
+    {
+      "path": "contracts/src/rights/RightsLicenseRegistry420.sol",
+      "blob": "8142e6eaff25c1bedc4629653ec8023d9b503f2c"
+    },
+    {
+      "path": "contracts/src/rights/RightsPolicyRegistry420.sol",
+      "blob": "2b9aa99020f3646b76e85250d23f691365fa9892"
+    },
+    {
+      "path": "contracts/src/system/CapabilityRegistry420.sol",
+      "blob": "130b5cf5f94a96cd9646f6ab32d6fbe9c49333b1"
+    },
+    {
+      "path": "contracts/src/token/TokenTemplateRegistry420.sol",
+      "blob": "595629cd42629d72b2a518ab1c8733305b8dce9e"
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryBudgetRegistry420.sol",
+      "blob": "1eb74ad9a98054ae25e0771cd32097d0db0b922d"
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryDisbursementRegistry420.sol",
+      "blob": "d54e53b3bd6409d241030208c5045c60d537762e"
+    },
+    {
+      "path": "contracts/src/treasury/TreasuryPolicyRegistry420.sol",
+      "blob": "38eb327216765523bf4b5462cc8182138924f22f"
+    },
+    {
+      "path": "contracts/src/trust/TrustIssuerRegistry420.sol",
+      "blob": "335a3a84c46475488529ba5579bfc51b9d9aa814"
+    },
+    {
+      "path": "contracts/src/trust/TrustPolicyRegistry420.sol",
+      "blob": "2c10420d04fdfe4007c7c98b12fb3d876238afb9"
+    },
+    {
+      "path": "contracts/src/trust/TrustSignalRegistry420.sol",
+      "blob": "dc60cd00b22bf7c105699f716f21aabb91681f0f"
+    },
+    {
+      "path": "contracts/src/vault/VaultPolicyRegistry420.sol",
+      "blob": "b3316826fbd09fcf1da37dc4c845e02ecdf4ad4d"
+    },
+    {
+      "path": "contracts/src/vault/VaultRegistry420.sol",
+      "blob": "f483023a4876930a7dc3f5506809fcb3f6411ca8"
+    },
+    {
+      "path": "contracts/src/vpn/VPNNodeRegistry420.sol",
+      "blob": "782a42afe979935a0793025337e61fbb8960ead0"
+    },
+    {
+      "path": "contracts/src/vpn/VPNPolicyRegistry420.sol",
+      "blob": "28a6f9bf25b9ffd4b3a7caf7cef33a7b793a0f15"
+    },
+    {
+      "path": "contracts/src/vpn/VPNProviderRegistry420.sol",
+      "blob": "204f0978adad00763580f490851a60a060306487"
+    },
+    {
+      "path": "contracts/test/ApplicationRevenueRegistry420.t.sol",
+      "blob": "60813e3ee1c87f2b44c6551b73883d277e50a996"
+    },
+    {
+      "path": "contracts/test/BetSlotArtifactRegistry420.t.sol",
+      "blob": "559f8839fb6f001e576a52d6fcce468616d5f02e"
+    },
+    {
+      "path": "contracts/test/BongGogglesCommunityRegistry420.t.sol",
+      "blob": "6e4d4886db822360c02658cf6548071193dd2609"
+    },
+    {
+      "path": "contracts/test/BridgeChainRegistry420.t.sol",
+      "blob": "835f08df1b2402d0b906e51fd076a1db65095803"
+    },
+    {
+      "path": "contracts/test/BridgeRouteChainIdentity420.t.sol",
+      "blob": "1c70e5e14ededd4403781c1ba55e8b1e093e511c"
+    },
+    {
+      "path": "contracts/test/BridgeVerifierIdentity420.t.sol",
+      "blob": "8d86dfc0a637f41a4169df2432e82134eda7401d"
+    },
+    {
+      "path": "contracts/test/BridgeVerifierRouteIdentity420.t.sol",
+      "blob": "eb6a62c9aee542f3c45ae659c255d4245303f909"
+    },
+    {
+      "path": "contracts/test/CapabilityRegistry420.t.sol",
+      "blob": "32084782ebeab9909aadb8948f41c25431c71e90"
+    },
+    {
+      "path": "contracts/test/CatalogMetadataRegistry420.t.sol",
+      "blob": "9cb3338fc45ec60a667c288cd06c6a0a53893fc6"
+    },
+    {
+      "path": "contracts/test/CatalogRegistry420.t.sol",
+      "blob": "bf2d378cf72dad63818536108c3785fa0ea051c7"
+    },
+    {
+      "path": "contracts/test/CivicElectorateRegistry420.t.sol",
+      "blob": "c2517bc81ef54c906a05d13d8ca1746e06f27a76"
+    },
+    {
+      "path": "contracts/test/ComputeDatasetManifestRegistry420.t.sol",
+      "blob": "e645c971ddb949f289c92ec9065015e374668c9d"
+    },
+    {
+      "path": "contracts/test/ComputeExecutionEnvironmentRegistry420.t.sol",
+      "blob": "26a5943c3552b641aad137544ca73ffb2d79d290"
+    },
+    {
+      "path": "contracts/test/ComputeJobRegistry420.t.sol",
+      "blob": "b58a40e28a2a66a66eac1c536effc2f5b65bc5ac"
+    },
+    {
+      "path": "contracts/test/ComputePolicyRegistry420.t.sol",
+      "blob": "e9fac41f6ee853998f5930e3872d34b2060b8d56"
+    },
+    {
+      "path": "contracts/test/ComputeResearchIdentity420.t.sol",
+      "blob": "7cc2579c1d6fd2fa6c100d5c0ac5e01a450599b2"
+    },
+    {
+      "path": "contracts/test/ComputeResearchProjectRegistry420.t.sol",
+      "blob": "e89c7da7295779716af31ee58d88211932bc83f7"
+    },
+    {
+      "path": "contracts/test/ComputeVerifierCapabilityRegistry420.t.sol",
+      "blob": "54cf1236d7151e3368bc98aed8b2f7ee21514147"
+    },
+    {
+      "path": "contracts/test/ComputeVerifierRegistry420.t.sol",
+      "blob": "10436e9a09481ef789e0f89ab67909f4dbcd384d"
+    },
+    {
+      "path": "contracts/test/ComputeWorkerRegistry420.t.sol",
+      "blob": "b9c23a4b3830b856c62e0b318ea4e154e66068bc"
+    },
+    {
+      "path": "contracts/test/Identity420Audit.t.sol",
+      "blob": "627749b7dfc586c0594fc6717abfa2aafd8a8d41"
+    },
+    {
+      "path": "contracts/test/Identity420Compatibility.t.sol",
+      "blob": "4bf5efc959d51d41d6c7d4acb5a21e18c2f90d8f"
+    },
+    {
+      "path": "contracts/test/InvoiceRegistry420Fuzz.t.sol",
+      "blob": "b2b615523c9d35334f680f2ac7b973956bbab373"
+    },
+    {
+      "path": "contracts/test/MediaManifestRegistry420.t.sol",
+      "blob": "2f63127b7cc4932ef41c57c6952721c5a44297e2"
+    },
+    {
+      "path": "contracts/test/StorageAgreementRegistry420.t.sol",
+      "blob": "a72c9e1efdebfc6e8f00f36873fde48d1cf4b556"
+    },
+    {
+      "path": "contracts/test/StorageCapacityRegistry420.t.sol",
+      "blob": "4bac538d29fa9b27758ec1e42686725efdf477bf"
+    },
+    {
+      "path": "contracts/test/StorageObjectManifestRegistry420.t.sol",
+      "blob": "f0e2abb5d8cd935feee654b3b042497c4eee1cb4"
+    },
+    {
+      "path": "contracts/test/StorageSettlementRegistry420.t.sol",
+      "blob": "822643eac9cea04688965b3024c273f5268a263a"
+    },
+    {
+      "path": "contracts/test/StorageSourceRegistry420.t.sol",
+      "blob": "d5d56fe15b24ae070cace8f410b0ecbf03a1e66c"
+    },
+    {
+      "path": "contracts/test/TokenCompliance420.t.sol",
+      "blob": "8e9be2d74ef638eaa94b3f6a018dc13cebef973f"
+    },
+    {
+      "path": "contracts/test/sports-5d2/SportsRegistry420.t.sol",
+      "blob": "876e6f26169626f883702f569ec71d9fe3897fe3"
+    }
+  ],
+  "tree_truncated": false,
+  "disposition": "No dedicated Compliance Solidity or frozen Genesis allocation authorized. Names/manifest records are inventory, not evidence of deployed bytecode or complete interface review."
+}

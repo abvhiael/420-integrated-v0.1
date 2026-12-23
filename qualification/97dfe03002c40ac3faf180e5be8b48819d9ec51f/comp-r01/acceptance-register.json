@@ -1,0 +1,440 @@
+{
+  "schema": "420compliance-comp-r01-acceptance-register/v1",
+  "step": "COMP-R01",
+  "audit_baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "baseline_tree": "e8dabaa73c233ddd2cf9e7ae054d5e1f2462480e",
+  "prior": {
+    "implementation": "3f12c3b95db160b36f4bafb1491adea8dbd23ef1",
+    "evidence": "0874417839503be961843ee06516a5372709fb02",
+    "merge": "612ada971b57084b8e7df8fb39f49384aa24d95c",
+    "pr": 660,
+    "merge_ancestry": {
+      "status": "ahead",
+      "ahead": 10667,
+      "behind": 0,
+      "merge_base": "612ada971b57084b8e7df8fb39f49384aa24d95c",
+      "compare_file_list_limit": 300
+    },
+    "obsolete_pr": {
+      "number": 602,
+      "state": "closed",
+      "merged": false,
+      "head": "c190dd6daa1b04c276dcfbd295bea201c98c3aec",
+      "branch": "audit/420compliance-c01-1-inventory-20261009"
+    },
+    "retained_runs": [
+      38670854849,
+      38670888434,
+      38670921684,
+      38670947295,
+      38683935347
+    ],
+    "standalone_unverified": [
+      "C06.5",
+      "C06.6",
+      "C06.7",
+      "C06.8",
+      "C07.6"
+    ]
+  },
+  "disposition": "BASELINE_INVENTORIED_WITH_EXPLICIT_OPEN_COMPLETENESS_FINDINGS",
+  "release_enabled": false,
+  "legal_approval": false,
+  "production_authorization": false,
+  "chain_decision": "No new contract, namespace, Genesis application or address. C01.7/C05.8/C05.11 remain authoritative.",
+  "pin_summary": {
+    "total": 561,
+    "unchanged": 477,
+    "changed": 84,
+    "removed": 0,
+    "added_owned_files": 8,
+    "method": "Immutable Git blob identity at historical evidence and current baseline; no independent rehash of 561 raw source files."
+  },
+  "inventory": {
+    "owned_files": 190,
+    "production_go_files": 76,
+    "test_go_files": 82,
+    "lexical_function_method_declarations": 274,
+    "lexical_type_declarations": 302,
+    "physical_sql_migrations": 4,
+    "limitations": [
+      "Production Go declarations indexed lexically, not AST validated; test source declarations not enumerated, test paths included.",
+      "SQL constants and migration files need complete schema/worker entrypoint review.",
+      "GitHub default-branch indexed search capped at 100; exhaustive direct/transitive dependency closure not established.",
+      "No local checkout: container git ls-remote failed DNS resolution. No operational deployment or current executable CI asserted."
+    ]
+  },
+  "new_executable_paths": [
+    "services/complianceauth/rm06_doobr_decision.go",
+    "services/complianceauth/rm08_doobr_regional.go"
+  ],
+  "changed_executable_paths": [
+    "services/complianceauth/c05_1_api.go"
+  ],
+  "new_tests": [
+    "services/complianceauth/rm06_doobr_decision_test.go",
+    "services/complianceauth/rm08_doobr_regional_test.go",
+    "services/complianceauth/rm15_unified_test.go"
+  ],
+  "authority_interfaces": [
+    {
+      "path": "contracts/src/apps/ProtocolRegistry.sol",
+      "blob": "9ab3d53a68b6533978f41e0202e5268f1d615c19",
+      "functions": [
+        "approveServiceId",
+        "publishService",
+        "setService",
+        "publishRegisteredService",
+        "deprecateService",
+        "registerComponent",
+        "setComponentLifecycle",
+        "getService",
+        "getServiceVersion",
+        "getRegistrationProfile",
+        "currentVersion",
+        "isServiceActive",
+        "resolveActive",
+        "component",
+        "isActive",
+        "resolve",
+        "runtimeCodeHash",
+        "supportsVersion",
+        "currentComponentRevision",
+        "getComponentRevision"
+      ],
+      "anchor": "0x0000000000000000000000000000000000000434",
+      "authority": "discovery only"
+    },
+    {
+      "path": "contracts/src/interfaces/genesis/IProtocolRegistry420.sol",
+      "blob": "0bf0a597fa2c6956b48acb0891beb4d0f57d25db",
+      "functions": [
+        "component",
+        "isActive",
+        "resolve",
+        "runtimeCodeHash",
+        "supportsVersion"
+      ]
+    },
+    {
+      "path": "contracts/src/apps/Identity420.sol",
+      "blob": "9d6bbfecf6cbb406312138acc735c5390513cd5a",
+      "functions": [
+        "createProfile",
+        "updateProfile",
+        "setIssuer",
+        "setIssuerTrust",
+        "issueCredential",
+        "revokeCredential",
+        "rejectCredential",
+        "credentialValid",
+        "credentialMeetsTrust",
+        "credential",
+        "hasValidCredential"
+      ],
+      "anchor": "0x0000000000000000000000000000000000000436",
+      "authority": "identity credential authority, not legal approval"
+    },
+    {
+      "path": "contracts/src/interfaces/IOracleSourceAdapter420.sol",
+      "blob": "0cb52c8e8bfe2986b4ee5e065ac078407a65b929",
+      "functions": [
+        "sourceKind",
+        "readNumeric",
+        "readResult"
+      ],
+      "authority": "not required per C05.8"
+    }
+  ],
+  "manifests": [
+    {
+      "path": "config/genesis-applications.json",
+      "blob": "73a24bfe46787f3c2af043adc1de12eea1f456ab",
+      "compliance_present": false
+    },
+    {
+      "path": "config/genesis-consumer-services.json",
+      "blob": "c7a2041908e8acf11ea63f80169ae44aef50b45b",
+      "compliance_present": false
+    },
+    {
+      "path": "contracts/config/genesis-canonical-addresses.json",
+      "blob": "d3cd528d62ac2ccd02ec5effc65fa225d8b82c58",
+      "compliance_present": false
+    },
+    {
+      "path": "contracts/config/genesis-dapp-contract-map.json",
+      "blob": "0374253669513e4817209cf332285fceaa395f91",
+      "compliance_present": false
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "420Identity/Verify/Registry",
+      "direction": "upstream",
+      "scope": "credential triplet, reviewer authority, service identity",
+      "proof": "c05_2_provider_adapters.go; C05.2",
+      "status": "repository adapters; live unverified"
+    },
+    {
+      "name": "420Location",
+      "direction": "upstream and downstream",
+      "scope": "jurisdiction and coarse projections",
+      "proof": "c05_3_location_adapter.go; rm08_doobr_regional.go",
+      "status": "repository interface; actual binding open"
+    },
+    {
+      "name": "420Notifications",
+      "direction": "downstream",
+      "scope": "signed invalidation outbox and ACK",
+      "proof": "c05_9_notifications_outbox.go; rm15_unified_test.go",
+      "status": "retained synthetic local qualification"
+    },
+    {
+      "name": "DOOBr",
+      "direction": "direct consumer",
+      "scope": "signed stage decisions, recovery, regional approval",
+      "proof": "doobr/compliance_policy.py; doobr/canonical_composition.py; doobr/public_discovery.py; RM06/RM15",
+      "status": "repository-qualified controlled inputs; operational open"
+    },
+    {
+      "name": "420BnB",
+      "direction": "direct consumer",
+      "scope": "signed eligibility and withdrawal, property/host/jurisdiction binding",
+      "proof": "services/420bnb/api.py; services/420bnb/discovery_sync.py; migrations/020_compliance_eligibility.sql; BNB-3.5",
+      "status": "local evidence retained; current end-to-end closure open"
+    },
+    {
+      "name": "420Travel/Maps/420Search",
+      "direction": "direct informational and transitive projection consumers",
+      "scope": "dated guidance and coarse DOOBr public discovery through Location",
+      "proof": "c05_6_travel_guidance.go; c05_7_travel_presence.go; DOOBr RM15",
+      "status": "retained repository evidence; deployed acceptance open"
+    },
+    {
+      "name": "420Wallet/420Pay",
+      "direction": "separate authority/dependency",
+      "scope": "no Compliance payment execution or consent override",
+      "proof": "c05_10_pay_wallet_boundary.go; DOOBr RM15",
+      "status": "boundary retained; live bindings open"
+    },
+    {
+      "name": "420Governance/Timelock",
+      "direction": "architecture boundary",
+      "scope": "protocol configuration cannot authorize legal policy",
+      "proof": "C05.11",
+      "status": "no new integration presumed"
+    },
+    {
+      "name": "420Oracle",
+      "direction": "optional upstream",
+      "scope": "not justified",
+      "proof": "C05.8",
+      "status": "not applicable unless independently demonstrated"
+    },
+    {
+      "name": "AI proposal tooling",
+      "direction": "upstream preparation",
+      "scope": "no autonomous policy activation",
+      "proof": "ai_proposal.go",
+      "status": "repository review boundary"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R01.1",
+      "scope": "freeze current baseline and ancestry",
+      "status": "PASS_OBSERVED"
+    },
+    {
+      "id": "R01.2",
+      "scope": "compare all 561 pins",
+      "status": "PASS_GIT_BLOB_IDENTITY_COMPARISON"
+    },
+    {
+      "id": "R01.3",
+      "scope": "owned source and assets",
+      "status": "PASS_FILE_INVENTORY"
+    },
+    {
+      "id": "R01.4",
+      "scope": "complete Go functions/interfaces/routes/schema/worker/SDK inventory",
+      "status": "PARTIAL_LEXICAL_PRODUCTION_INVENTORY",
+      "remaining": "AST/interface-method and full schema/worker/runtime registration review; test symbols not enumerated"
+    },
+    {
+      "id": "R01.5",
+      "scope": "new and modified Compliance code",
+      "status": "PASS_FILE_DELTA; SYMBOL_DIFF_NOT_EXHAUSTIVE"
+    },
+    {
+      "id": "R01.6",
+      "scope": "Genesis and relevant contract interfaces",
+      "status": "PARTIAL_CORE_INTERFACE_REVIEW",
+      "remaining": "complete applicable interface closure and binding review under COMP-R08; no new chain allocation"
+    },
+    {
+      "id": "R01.7",
+      "scope": "every direct and transitive consumer",
+      "status": "PARTIAL_INDEXED_DISCOVERY",
+      "remaining": "full repository source/manifest reverse dependency closure"
+    },
+    {
+      "id": "R01.8",
+      "scope": "historical branches/readiness record reconciliation",
+      "status": "PASS_PR_DISPOSITION; ORIGINAL_RECORDS_RETAINED",
+      "remaining": "historical standalone certificates COMP-R02"
+    },
+    {
+      "id": "R01.9",
+      "scope": "machine-readable register",
+      "status": "PREPARED_FOR_ARCHIVE"
+    },
+    {
+      "id": "R01.10",
+      "scope": "no-new-contract decision",
+      "status": "PASS_PRESERVED"
+    }
+  ],
+  "findings": [
+    {
+      "id": "COMP-01",
+      "severity": "critical",
+      "finding": "Deployable runtime composition not demonstrated",
+      "owner": "COMP-R03",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-02",
+      "severity": "critical",
+      "finding": "Independent legal policy approval outstanding",
+      "owner": "C09.3/C09.9/C10",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-03",
+      "severity": "critical",
+      "finding": "Managed operational signing unverified",
+      "owner": "COMP-R07/C09.4",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-04",
+      "severity": "critical",
+      "finding": "Independent recovery authority not commissioned",
+      "owner": "COMP-R11/C09.7",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-05",
+      "severity": "high",
+      "finding": "General evaluate endpoint optional recovery configuration",
+      "owner": "COMP-R06",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-06",
+      "severity": "high",
+      "finding": "General SDK transport and strict schema discrepancy",
+      "owner": "COMP-R06",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-07",
+      "severity": "high",
+      "finding": "December DOOBr handlers after original qualification",
+      "owner": "COMP-R09",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-08",
+      "severity": "high",
+      "finding": "Regional receipt environment/audience/epoch binding review",
+      "owner": "COMP-R06",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-09",
+      "severity": "high",
+      "finding": "Canonical credential-provider integration",
+      "owner": "COMP-R08",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-10",
+      "severity": "high",
+      "finding": "Independent external security assessment",
+      "owner": "C09.9",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-11",
+      "severity": "high",
+      "finding": "420BnB consumer reconciliation",
+      "owner": "COMP-R10",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-12",
+      "severity": "high",
+      "finding": "Database driver/channel-binding compatibility",
+      "owner": "COMP-R11",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-13",
+      "severity": "medium",
+      "finding": "Five historical standalone evidence exceptions",
+      "owner": "COMP-R02",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-14",
+      "severity": "medium",
+      "finding": "Superseded readiness records",
+      "owner": "COMP-R01/R16",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-15",
+      "severity": "medium",
+      "finding": "Current vulnerability qualification not verified",
+      "owner": "COMP-R13",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-16",
+      "severity": "medium",
+      "finding": "Public and private client deployment not verified",
+      "owner": "COMP-R12/R14",
+      "status": "OPEN"
+    },
+    {
+      "id": "COMP-R01-CLOSURE",
+      "severity": "high",
+      "finding": "Exhaustive source and reverse dependency proof incomplete",
+      "owner": "COMP-R01",
+      "status": "OPEN"
+    }
+  ],
+  "canonical_workstreams": {
+    "C01": "architecture retained",
+    "C02": "source preparation R04",
+    "C03": "engine/persistence R05/R11",
+    "C04": "review/publication R05/R07",
+    "C05": "integration R06/R08/R09/R10",
+    "C06": "client and role R12",
+    "C07": "operations R11/R13/R14",
+    "C08": "historical qualification retained; reconcile R16",
+    "C09": "all deployed qualification gates OPEN",
+    "C10": "all independent production gates OPEN"
+  },
+  "ci": {
+    "manual_dispatch": [],
+    "implementation_change": false,
+    "archive_only": true,
+    "branch": "qualification-evidence",
+    "commit_message_skip_ci": true,
+    "preflight": "Archive branch workflow inspection: ResourceProtocol PR path filters only; Resource 8A8 workflow absent at archive parent; Compliance Level1 audit branch/path filters; Level3, integrated and universal guard dispatch only; docs PR path filters. No PR or production change. No claim all 835 main workflows individually inspected."
+  }
+}

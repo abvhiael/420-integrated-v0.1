@@ -1,0 +1,2320 @@
+{
+  "schema": "420compliance-comp-r01-production-source-symbols/v1",
+  "baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "method": "Lexical top-level Go function/method and type declaration extraction from every production .go file; literal route and CREATE TABLE/SCHEMA discovery. Not Go AST or runtime registration proof; tests separately inventoried by file.",
+  "counts": {
+    "files": 76,
+    "unique": 76,
+    "functions": 274,
+    "types": 302
+  },
+  "rows": [
+    {
+      "path": "services/complianceauth/activation_impact.go",
+      "blob": "4bd54cbdae8faf264ea1fb6776642f896e258a25",
+      "functions": [
+        "AssessActivationImpact"
+      ],
+      "types": [
+        {
+          "name": "ActivationOrder",
+          "kind": "struct"
+        },
+        {
+          "name": "ActivationImpact",
+          "kind": "struct"
+        },
+        {
+          "name": "ActivationImpactReport",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/ai_proposal.go",
+      "blob": "b2db37b49d5741a8c22af40b46893103fd5bea5c",
+      "functions": [
+        "(v AIProposalValidator) Extract"
+      ],
+      "types": [
+        {
+          "name": "CitedSpan",
+          "kind": "struct"
+        },
+        {
+          "name": "AIExtractionProposal",
+          "kind": "struct"
+        },
+        {
+          "name": "ProposalResult",
+          "kind": "struct"
+        },
+        {
+          "name": "AITextProposer",
+          "kind": "interface"
+        },
+        {
+          "name": "AIProposalValidator",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/auth.go",
+      "blob": "6d16df0c4759caad7b5837e5e7ebd43ef4581e08",
+      "functions": [
+        "(d Directory) Resolve",
+        "digestValid",
+        "canonical",
+        "Publish",
+        "(t Trust)Verify",
+        "(g PolicyGate)Authorize",
+        "Digest"
+      ],
+      "types": [
+        {
+          "name": "Endpoint",
+          "kind": "struct"
+        },
+        {
+          "name": "Directory",
+          "kind": "struct"
+        },
+        {
+          "name": "Manifest",
+          "kind": "struct"
+        },
+        {
+          "name": "SignedManifest",
+          "kind": "struct"
+        },
+        {
+          "name": "Approval",
+          "kind": "struct"
+        },
+        {
+          "name": "Key",
+          "kind": "struct"
+        },
+        {
+          "name": "Trust",
+          "kind": "struct"
+        },
+        {
+          "name": "PolicyGate",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/author_workspace.go",
+      "blob": "72a2983b0654aaf55b5367ce61dc1336c873040a",
+      "functions": [
+        "(a C064ArchiveCitations) Citation",
+        "(a C064AuthorWorkspace) now",
+        "(a C064AuthorWorkspace) authorize",
+        "c064Headers",
+        "c064Fail",
+        "c064Write",
+        "c064JSON",
+        "c064Resolve",
+        "c064SchemaValid",
+        "c064Comparison",
+        "c064Revision",
+        "(a C064AuthorWorkspace) ServeHTTP"
+      ],
+      "types": [
+        {
+          "name": "C064AuthorScope",
+          "kind": "struct"
+        },
+        {
+          "name": "C064AuthorSession",
+          "kind": "struct"
+        },
+        {
+          "name": "C064AuthorAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C064CitationRef",
+          "kind": "struct"
+        },
+        {
+          "name": "C064CitedText",
+          "kind": "struct"
+        },
+        {
+          "name": "C064CitationSource",
+          "kind": "interface"
+        },
+        {
+          "name": "C064ArchiveCitations",
+          "kind": "struct"
+        },
+        {
+          "name": "C064DraftVersion",
+          "kind": "struct"
+        },
+        {
+          "name": "C064DraftStore",
+          "kind": "interface"
+        },
+        {
+          "name": "C064SaveRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "C064FieldChange",
+          "kind": "struct"
+        },
+        {
+          "name": "C064Comparison",
+          "kind": "struct"
+        },
+        {
+          "name": "C064AuthorWorkspace",
+          "kind": "struct"
+        }
+      ],
+      "routes": [
+        "\"/private/author\"",
+        "\"/private/author/workspace.html\"",
+        "\"/private/author/editor.js\"",
+        "\"/private/author/style.css\"",
+        "\"/api/v1/author/session\"",
+        "\"/api/v1/author/logout\"",
+        "\"/api/v1/author/citations\"",
+        "\"/api/v1/author/drafts/\""
+      ],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/author_workspace_postgres.go",
+      "blob": "1e629a935ce1097dd8c36574f312c016174c6fe4",
+      "functions": [
+        "(s C064PostgreSQLDrafts) Migrate",
+        "c064DocumentDigest",
+        "(s C064PostgreSQLDrafts) Save",
+        "(s C064PostgreSQLDrafts) Load"
+      ],
+      "types": [
+        {
+          "name": "C064PostgreSQLDrafts",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/authority_graph.go",
+      "blob": "c6ce3d53c3e5dbef2d20c3bfdb264ad53b2292f5",
+      "functions": [
+        "ResolveAuthority"
+      ],
+      "types": [
+        {
+          "name": "BoundaryConfidence",
+          "kind": "string"
+        },
+        {
+          "name": "AuthorityNode",
+          "kind": "struct"
+        },
+        {
+          "name": "AuthorityGraph",
+          "kind": "struct"
+        },
+        {
+          "name": "AuthorityLocation",
+          "kind": "struct"
+        },
+        {
+          "name": "AuthorityResolution",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/bc_delivery_journey.go",
+      "blob": "55b312c8c5813a36d172fd32cb7b230c4d404cdf",
+      "functions": [
+        "EvaluateBCDeliveryJourney"
+      ],
+      "types": [
+        {
+          "name": "BCDeliveryJourney",
+          "kind": "struct"
+        },
+        {
+          "name": "BCJourneyResult",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/bc_delivery_matrix.go",
+      "blob": "80e20f16394a87cd331850fe6be4031b351210b4",
+      "functions": [
+        "EvaluateBCDeliveryMatrix"
+      ],
+      "types": [
+        {
+          "name": "BCDeliveryClass",
+          "kind": "string"
+        },
+        {
+          "name": "BCDeliveryEvidence",
+          "kind": "struct"
+        },
+        {
+          "name": "BCDeliveryRuleResult",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c05_10_pay_wallet_boundary.go",
+      "blob": "5f73bca1d62ac95aaecd59173aad32395b6fa15d",
+      "functions": [
+        "BindPaymentWorkflowReference"
+      ],
+      "types": [
+        {
+          "name": "PaymentWorkflowReference",
+          "kind": "struct"
+        },
+        {
+          "name": "PaymentReferenceAuthority",
+          "kind": "interface"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c05_1_api.go",
+      "blob": "a6a80822701c4f58901705279cfb0f42787e8f4e",
+      "functions": [
+        "c051JSON",
+        "c051Fail",
+        "c051Page",
+        "c051Scope",
+        "(api C051API) ServeHTTP",
+        "(c C051Client) GetGuidance",
+        "(c C051Client) Evaluate",
+        "(c C051Client) PolicyStatus"
+      ],
+      "types": [
+        {
+          "name": "C051DecisionRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "C051Decision",
+          "kind": "struct"
+        },
+        {
+          "name": "C051Guidance",
+          "kind": "struct"
+        },
+        {
+          "name": "C051PolicyStatus",
+          "kind": "struct"
+        },
+        {
+          "name": "C051ListPage",
+          "kind": "struct"
+        },
+        {
+          "name": "C051Backend",
+          "kind": "interface"
+        },
+        {
+          "name": "C051Authenticator",
+          "kind": "interface"
+        },
+        {
+          "name": "C076ServingGate",
+          "kind": "interface"
+        },
+        {
+          "name": "C051API",
+          "kind": "struct"
+        },
+        {
+          "name": "C051Client",
+          "kind": "struct"
+        }
+      ],
+      "routes": [
+        "\"/api/v1/doobr/regional-approval\"",
+        "\"/api/v1/doobr/decision\"",
+        "\"/api/v1/evaluate\"",
+        "\"/api/v1/guidance\"",
+        "\"/api/v1/policies/status\"",
+        "\"/api/v1/guidance?region=\"",
+        "\"/api/v1/policies/status?scope=\""
+      ],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c05_2_provider_adapters.go",
+      "blob": "44324f7add0aa5a5b94728b08f0a631d6548dfd7",
+      "functions": [
+        "(p CredentialProviderHTTP) Fetch",
+        "(t CredentialTriplet) Verify"
+      ],
+      "types": [
+        {
+          "name": "CredentialProviderConfig",
+          "kind": "struct"
+        },
+        {
+          "name": "CredentialAuthorityRecord",
+          "kind": "struct"
+        },
+        {
+          "name": "CredentialProviderToken",
+          "kind": "interface"
+        },
+        {
+          "name": "CredentialProviderHTTP",
+          "kind": "struct"
+        },
+        {
+          "name": "CredentialTriplet",
+          "kind": "struct"
+        },
+        {
+          "name": "CredentialTripletResult",
+          "kind": "struct"
+        }
+      ],
+      "routes": [
+        "\"/v1/credentials?tenant=\""
+      ],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c05_3_location_adapter.go",
+      "blob": "f18b7051475d23424718c4f2d04b176180a0a2d2",
+      "functions": [
+        "(a LocationApplicabilityAdapter) Evaluate"
+      ],
+      "types": [
+        {
+          "name": "LocationApplicabilityEvidence",
+          "kind": "struct"
+        },
+        {
+          "name": "TrustedLocationResolver",
+          "kind": "interface"
+        },
+        {
+          "name": "LocationApplicability",
+          "kind": "struct"
+        },
+        {
+          "name": "LocationApplicabilityAdapter",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c05_4_doobr_stage_gate.go",
+      "blob": "2f77b3037c79c3f74860cbc1d538931fc7533fad",
+      "functions": [
+        "doobrStep",
+        "AdvanceDOOBrStage",
+        "doobrKey",
+        "(s *MemoryDOOBrStageStore)LoadStage",
+        "(s *MemoryDOOBrStageStore)CompareAndSwapStage"
+      ],
+      "types": [
+        {
+          "name": "DOOBrStage",
+          "kind": "string"
+        },
+        {
+          "name": "DOOBrEntry",
+          "kind": "string"
+        },
+        {
+          "name": "DOOBrStageRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "DOOBrStageState",
+          "kind": "struct"
+        },
+        {
+          "name": "DOOBrStageAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "DOOBrStageStore",
+          "kind": "interface"
+        },
+        {
+          "name": "MemoryDOOBrStageStore",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c05_5_doobr_recovery.go",
+      "blob": "b3b45e12070197c17440020f3e20d95e3ee14562",
+      "functions": [
+        "RecoverDOOBrOrder"
+      ],
+      "types": [
+        {
+          "name": "DOOBrRecoveryAction",
+          "kind": "string"
+        },
+        {
+          "name": "DOOBrRecoveryRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "DOOBrRecoveryState",
+          "kind": "struct"
+        },
+        {
+          "name": "DOOBrRecoveryAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "DOOBrRecoveryStore",
+          "kind": "interface"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c05_6_travel_guidance.go",
+      "blob": "504063d1b258931a1e4142e6da8d4114afcf9bad",
+      "functions": [
+        "(a TravelGuidanceAdapter) Read"
+      ],
+      "types": [
+        {
+          "name": "TravelGuidanceSource",
+          "kind": "interface"
+        },
+        {
+          "name": "TravelPolicyPublication",
+          "kind": "struct"
+        },
+        {
+          "name": "TravelPublicGuidance",
+          "kind": "struct"
+        },
+        {
+          "name": "TravelGuidanceAdapter",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c05_7_travel_presence.go",
+      "blob": "46e0529a32cfe10169c55386d04b678e56581b69",
+      "functions": [
+        "(a TravelPresenceAdapter) Read"
+      ],
+      "types": [
+        {
+          "name": "CourierSupplyEvidence",
+          "kind": "struct"
+        },
+        {
+          "name": "CourierSupplySource",
+          "kind": "interface"
+        },
+        {
+          "name": "TravelPresence",
+          "kind": "struct"
+        },
+        {
+          "name": "TravelPresenceAdapter",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c05_9_notifications_outbox.go",
+      "blob": "8835036d1b2d7c36bd9aa0f8b4225ba0b1fe0bf4",
+      "functions": [
+        "impactBytes",
+        "SignComplianceImpact",
+        "VerifyComplianceImpact",
+        "PublishComplianceImpact",
+        "ConsumeComplianceImpact",
+        "DeliverComplianceImpact",
+        "ComplianceImpactFingerprint"
+      ],
+      "types": [
+        {
+          "name": "ComplianceImpactEvent",
+          "kind": "struct"
+        },
+        {
+          "name": "ComplianceOutboxItem",
+          "kind": "struct"
+        },
+        {
+          "name": "ComplianceOutboxStore",
+          "kind": "interface"
+        },
+        {
+          "name": "ComplianceImpactSender",
+          "kind": "interface"
+        },
+        {
+          "name": "CompliancePolicyRereader",
+          "kind": "interface"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_5_adapters.go",
+      "blob": "3e6d207abe0473c5d370410a9b21a12d6409a33e",
+      "functions": [
+        "(k C065TrustedReviewKeys) VerifyReviewSignature",
+        "(a C065VerifiedImpactAdapter)VerifyReviewImpact",
+        "(s C065PostgreSQLLookup)Lookup"
+      ],
+      "types": [
+        {
+          "name": "C065TrustedReviewKeys",
+          "kind": "struct"
+        },
+        {
+          "name": "C065VerifiedImpactAdapter",
+          "kind": "struct"
+        },
+        {
+          "name": "C065PostgreSQLLookup",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_5_review.go",
+      "blob": "20b6b0290711a537d6ed9b802ee1c13cf1fccebe",
+      "functions": [
+        "c065Digest",
+        "c065FindingsValid",
+        "(s C065ReviewService) Review"
+      ],
+      "types": [
+        {
+          "name": "C065Finding",
+          "kind": "struct"
+        },
+        {
+          "name": "C065ApprovalProof",
+          "kind": "struct"
+        },
+        {
+          "name": "C065ReviewRecord",
+          "kind": "struct"
+        },
+        {
+          "name": "C065ReviewStore",
+          "kind": "interface"
+        },
+        {
+          "name": "C065SignatureAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C065ImpactAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C065ReviewService",
+          "kind": "struct"
+        },
+        {
+          "name": "C065ReviewInput",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_5_review_http.go",
+      "blob": "49df4803efc101fb11281a2753e5b96dbfa08d59",
+      "functions": [
+        "(h C065ReviewConsole) ServeHTTP"
+      ],
+      "types": [
+        {
+          "name": "C065Session",
+          "kind": "struct"
+        },
+        {
+          "name": "C065SessionAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C065ReviewLookup",
+          "kind": "interface"
+        },
+        {
+          "name": "C065ReviewConsole",
+          "kind": "struct"
+        }
+      ],
+      "routes": [
+        "\"/private/review\"",
+        "\"/private/review/console.js\"",
+        "\"/api/v1/review/session\"",
+        "\"/api/v1/review/logout\"",
+        "\"/api/v1/review/drafts/\"",
+        "\"/api/v1/review/drafts\""
+      ],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_5_review_postgres.go",
+      "blob": "6c8bcd1fe6d6d2751b4e2d1c6599bf3ec63952fd",
+      "functions": [
+        "(s C065PostgreSQLReviews) Migrate",
+        "(s C065PostgreSQLReviews) AppendIfCurrent"
+      ],
+      "types": [
+        {
+          "name": "C065PostgreSQLReviews",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_6_operator.go",
+      "blob": "6c034182ea5b9be36666033af9a520853392889c",
+      "functions": [
+        "(o C066Operations)now",
+        "(o C066Operations)authorize",
+        "(o C066Operations)Dashboard",
+        "(o C066Operations)Halt",
+        "(o C066Operations)PublishScheduled"
+      ],
+      "types": [
+        {
+          "name": "C066OperatorSession",
+          "kind": "struct"
+        },
+        {
+          "name": "C066OperatorAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C066SourceStatus",
+          "kind": "interface"
+        },
+        {
+          "name": "C066AffectedApp",
+          "kind": "struct"
+        },
+        {
+          "name": "C066AppStatus",
+          "kind": "interface"
+        },
+        {
+          "name": "C066KeyStatus",
+          "kind": "interface"
+        },
+        {
+          "name": "C066OperatorDashboard",
+          "kind": "struct"
+        },
+        {
+          "name": "C066KeySummary",
+          "kind": "struct"
+        },
+        {
+          "name": "C066Operations",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_6_operator_http.go",
+      "blob": "6d4d0556af56f2f506f2bc4502a68a4d3bbda73e",
+      "functions": [
+        "(h C066OperatorHTTP)ServeHTTP"
+      ],
+      "types": [
+        {
+          "name": "C066HTTPSession",
+          "kind": "struct"
+        },
+        {
+          "name": "C066HTTPSessionAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C066OperatorHTTP",
+          "kind": "struct"
+        }
+      ],
+      "routes": [
+        "\"/private/operator\"",
+        "\"/private/operator/dashboard.js\"",
+        "\"/api/v1/operator/dashboard\"",
+        "\"/api/v1/operator/halt\"",
+        "\"/api/v1/operator/release\""
+      ],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_7_auditor.go",
+      "blob": "be0ef9b236d8cf7b826f7f7faa3ae4865947e78a",
+      "functions": [
+        "(s C067AuditorService)now",
+        "(s C067AuditorService)Export"
+      ],
+      "types": [
+        {
+          "name": "C067AuditorSession",
+          "kind": "struct"
+        },
+        {
+          "name": "C067AuditorAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C067EvidenceRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "C067EvidenceItem",
+          "kind": "struct"
+        },
+        {
+          "name": "C067EvidenceRepository",
+          "kind": "interface"
+        },
+        {
+          "name": "C067AuditAccess",
+          "kind": "struct"
+        },
+        {
+          "name": "C067AccessLog",
+          "kind": "interface"
+        },
+        {
+          "name": "C067AuditorExport",
+          "kind": "struct"
+        },
+        {
+          "name": "C075CaseEvidenceRepository",
+          "kind": "interface"
+        },
+        {
+          "name": "C067AuditorService",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_7_auditor_archive.go",
+      "blob": "0deceb01c995abdc02fa6f8505db1913206af00e",
+      "functions": [
+        "(a C067ArchiveEvidence)Inspect"
+      ],
+      "types": [
+        {
+          "name": "C067ArchiveEvidence",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_7_auditor_http.go",
+      "blob": "1f1f0e260562883d2fa0739620830886d6bf39ce",
+      "functions": [
+        "(h C067AuditorHTTP)ServeHTTP"
+      ],
+      "types": [
+        {
+          "name": "C067HTTPSession",
+          "kind": "struct"
+        },
+        {
+          "name": "C067HTTPSessionAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C067AuditorHTTP",
+          "kind": "struct"
+        }
+      ],
+      "routes": [
+        "\"/api/v1/auditor/evidence\""
+      ],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_7_auditor_postgres.go",
+      "blob": "8c2a78363aae5917198718446b95269fbbb637ac",
+      "functions": [
+        "(s C067PostgreSQLAccessLog)Migrate",
+        "(s C067PostgreSQLAccessLog)AppendDurable",
+        "(s C067PostgreSQLAccessLog)RequiresPrivacyGate"
+      ],
+      "types": [
+        {
+          "name": "C067PostgreSQLAccessLog",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_8_consumer_gateway.go",
+      "blob": "f255cd6dbaac519a4ae8032974efbc3990754806",
+      "functions": [
+        "(g C068ConsumerGateway)Check"
+      ],
+      "types": [
+        {
+          "name": "C068ConsumerDecision",
+          "kind": "struct"
+        },
+        {
+          "name": "C068ConsumerEvaluator",
+          "kind": "interface"
+        },
+        {
+          "name": "C068ConsumerGateway",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_8_device.go",
+      "blob": "7c92ee76ef08ed82a4653f25b0df15bea74c556f",
+      "functions": [
+        "(g C068DeviceGate)Verify",
+        "(g C068DeviceGate)RevalidateSession"
+      ],
+      "types": [
+        {
+          "name": "C068DeviceSession",
+          "kind": "struct"
+        },
+        {
+          "name": "C068DeviceAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C068DeviceGate",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c06_8_remote_identity.go",
+      "blob": "f5d73de6ddd589ae1bcf42a486eda539d5a7810a",
+      "functions": [
+        "(a C068ExternalDeviceAuthority)VerifyDeviceSession"
+      ],
+      "types": [
+        {
+          "name": "C068RemoteIdentityProvider",
+          "kind": "interface"
+        },
+        {
+          "name": "C068ExternalDeviceAuthority",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_1_migrations.go",
+      "blob": "8f3c0bca8f7a89984356f3e6c87e161f41c22d9a",
+      "functions": [
+        "MigrateC071Database",
+        "c071EncryptExisting",
+        "BindC071RuntimeRole"
+      ],
+      "types": [],
+      "routes": [],
+      "sql": [
+        "CREATE TABLE public.compliance_database_bindings",
+        "CREATE TABLE public.compliance_storage_usage",
+        "CREATE TABLE IF NOT EXISTS public.compliance_schema_migrations"
+      ]
+    },
+    {
+      "path": "services/complianceauth/c07_1_storage.go",
+      "blob": "0e6242c02941bdd319378ba45fb2be575d41bca8",
+      "functions": [
+        "(c *C071Cipher)usable",
+        "NewC071Cipher",
+        "c071AAD",
+        "(c *C071Cipher) seal",
+        "(c *C071Cipher)sealContext",
+        "(c *C071Cipher) open",
+        "(c *C071Cipher)openContext",
+        "c071Encode",
+        "c071EncodeContext",
+        "c071Decode",
+        "c071DecodeContext",
+        "c071RuntimeBinding",
+        "OpenC071ProductionStores",
+        "(s *C071ProductionStores)Close"
+      ],
+      "types": [
+        {
+          "name": "C071EncryptionKeys",
+          "kind": "interface"
+        },
+        {
+          "name": "C071Cipher",
+          "kind": "struct"
+        },
+        {
+          "name": "c071Envelope",
+          "kind": "struct"
+        },
+        {
+          "name": "C071ProductionStores",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_2_durable.go",
+      "blob": "e1fa2d656de7a8bc8cb1cca0f34911706242f886",
+      "functions": [
+        "c072Duration",
+        "(s *C072Store)ready",
+        "(s *C072Store)begin",
+        "(s *C072Store)AcquireLeader",
+        "(s *C072Store)leader",
+        "(s *C072Store)RenewLeader",
+        "(s *C072Store)Enqueue",
+        "(s *C072Store)Claim",
+        "(s *C072Store)job",
+        "(s *C072Store)RenewJob",
+        "(s *C072Store)FinishJob",
+        "(s *C072Store)Load",
+        "(s *C072Store)Halt",
+        "(s *C072Store)Activate",
+        "(o C072Outbox)PublishImpact",
+        "(o C072Outbox)LeaseImpact",
+        "(o C072Outbox)FinishImpact",
+        "c072JSON",
+        "OpenC072ProductionRuntime",
+        "(s *C072Store)RunCollection",
+        "(o C066Operations)QueueActivation"
+      ],
+      "types": [
+        {
+          "name": "C072ServiceIdentity",
+          "kind": "interface"
+        },
+        {
+          "name": "C072Store",
+          "kind": "struct"
+        },
+        {
+          "name": "C072Leader",
+          "kind": "struct"
+        },
+        {
+          "name": "C072Job",
+          "kind": "struct"
+        },
+        {
+          "name": "C072Activation",
+          "kind": "struct"
+        },
+        {
+          "name": "C072Outbox",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": [
+        "CREATE TABLE public.compliance_job_leaders",
+        "CREATE TABLE public.compliance_durable_jobs",
+        "CREATE TABLE public.compliance_durable_halts",
+        "CREATE TABLE public.compliance_activations",
+        "CREATE TABLE public.compliance_impact_outbox"
+      ]
+    },
+    {
+      "path": "services/complianceauth/c07_3_managed_authority.go",
+      "blob": "e92d77ef14ffc13024dba537c29abbc65ff4d006",
+      "functions": [
+        "c073Identity",
+        "c073Certificate",
+        "NewC073Client",
+        "(p *C073Client)Close",
+        "c073Nonce",
+        "(p *C073Client)exchange",
+        "(p *C073Client)acceptGeneration",
+        "c073Token",
+        "(p *C073Client)read",
+        "(p *C073Client)Token",
+        "(p *C073Client)LoadEncryptionKeys",
+        "NewC073ManagedCipher",
+        "(p *C073Client)PublicationKey",
+        "(p *C073Client)SignManifest",
+        "(p *C073Client)VerifyServiceIdentity",
+        "OpenC073ProductionRuntime"
+      ],
+      "types": [
+        {
+          "name": "C073CertificateSource",
+          "kind": "interface"
+        },
+        {
+          "name": "C073Config",
+          "kind": "struct"
+        },
+        {
+          "name": "C073SecretRecord",
+          "kind": "struct"
+        },
+        {
+          "name": "C073Client",
+          "kind": "struct"
+        }
+      ],
+      "routes": [
+        "\"/v1/secrets\"",
+        "\"/v1/sign\""
+      ],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_4_capacity.go",
+      "blob": "7e494b2cf62d28cd52506319c3f039a6ce577a00",
+      "functions": [
+        "(s C074RateStore) Admit",
+        "(s C074RateStore)Acquire",
+        "NewC074HTTP",
+        "c074Recovery",
+        "(b *c074Buffer)Header",
+        "(b *c074Buffer)WriteHeader",
+        "(b *c074Buffer)Write",
+        "(h *C074HTTP)ServeHTTP",
+        "NewC074Server",
+        "OpenC074Production",
+        "(p *C074Production)Close",
+        "c074Queue"
+      ],
+      "types": [
+        {
+          "name": "C074RateStore",
+          "kind": "struct"
+        },
+        {
+          "name": "C074Admission",
+          "kind": "interface"
+        },
+        {
+          "name": "C074HTTP",
+          "kind": "struct"
+        },
+        {
+          "name": "c074Buffer",
+          "kind": "struct"
+        },
+        {
+          "name": "C074Production",
+          "kind": "struct"
+        }
+      ],
+      "routes": [
+        "\"/api/v1/operator/halt\"",
+        "\"/api/v1/review/logout\"",
+        "\"/api/v1/author/logout\""
+      ],
+      "sql": [
+        "CREATE TABLE public.compliance_capacity"
+      ]
+    },
+    {
+      "path": "services/complianceauth/c07_5_privacy.go",
+      "blob": "9c640a68977beefc5b70af82f32282ec1611ce47",
+      "functions": [
+        "c075Ref",
+        "c075PolicyBytes",
+        "(a C075SignedPolicies)VerifyRetentionPolicy",
+        "InstallC075RetentionPolicy",
+        "BindC075PrivacyRole",
+        "(s *C075Store)authorize",
+        "(s *C075Store)execute",
+        "(s *C075Store)Purge",
+        "(s *C075Store)Hold",
+        "(s *C075Store)Release",
+        "(s *C075Store)Retire",
+        "(s *C075Store)Due",
+        "(s *C075Store)RunRetention",
+        "OpenC075ManagedPrivacy",
+        "(r C075AuditorRepository)Inspect",
+        "(r C075AuditorRepository)CheckCase",
+        "(r C075AuditorRepository)InspectForCase",
+        "(r C075AuditorRepository)RevalidateCase",
+        "NewC075AuditorService"
+      ],
+      "types": [
+        {
+          "name": "C075Ref",
+          "kind": "struct"
+        },
+        {
+          "name": "C075Policy",
+          "kind": "struct"
+        },
+        {
+          "name": "C075PolicyAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C075SignedPolicies",
+          "kind": "struct"
+        },
+        {
+          "name": "C075Grant",
+          "kind": "struct"
+        },
+        {
+          "name": "C075GrantAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C075Store",
+          "kind": "struct"
+        },
+        {
+          "name": "C075RecordGrantTokens",
+          "kind": "interface"
+        },
+        {
+          "name": "C075EvidenceMapping",
+          "kind": "interface"
+        },
+        {
+          "name": "C075AuditorRepository",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_5_privacy_sql.go",
+      "blob": "86e60f8985146eff747041c0dd94ec2100bc0767",
+      "functions": [],
+      "types": [],
+      "routes": [],
+      "sql": [
+        "CREATE TABLE public.compliance_privacy_roles",
+        "CREATE TABLE public.compliance_retention_policies",
+        "CREATE TABLE public.compliance_legal_holds",
+        "CREATE TABLE public.compliance_privacy_retired",
+        "CREATE TABLE public.compliance_privacy_receipts",
+        "CREATE TABLE public.compliance_privacy_terminal"
+      ]
+    },
+    {
+      "path": "services/complianceauth/c07_6_authority.go",
+      "blob": "23a26a692945196e4cdc871404a1b56ec378450d",
+      "functions": [
+        "c076SignedBytes",
+        "VerifyC076SignedCheckpoint",
+        "(a *C076AuthenticatedAuthority) LatestCheckpoint",
+        "(a *C076AuthenticatedAuthority) RecoverWitness",
+        "(a *C076AuthenticatedAuthority) ReleaseIfCurrent"
+      ],
+      "types": [
+        {
+          "name": "C076SignedCheckpoint",
+          "kind": "struct"
+        },
+        {
+          "name": "C076MonotonicBackend",
+          "kind": "interface"
+        },
+        {
+          "name": "C076AuthenticatedAuthority",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_6_external_postgres.go",
+      "blob": "7d6291a7f67275a3447057364f3b7ccba7bb0f24",
+      "functions": [
+        "(b *C076ExternalPostgres) ReadSigned",
+        "(b *C076ExternalPostgres) WithCurrent",
+        "(b *C076ExternalPostgres) AdvanceSignedCheckpoint",
+        "(b *C076ExternalPostgres) ReadWitness",
+        "decodeC076Checkpoint",
+        "encodeC076Checkpoint",
+        "(b *C076ExternalPostgres) CanServe"
+      ],
+      "types": [
+        {
+          "name": "C076ExternalPostgres",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": [
+        "CREATE TABLE IF NOT EXISTS public.c076_authority",
+        "CREATE TABLE IF NOT EXISTS public.c076_deletion_journal",
+        "CREATE TABLE IF NOT EXISTS public.c076_release_permits"
+      ]
+    },
+    {
+      "path": "services/complianceauth/c07_6_orchestrator.go",
+      "blob": "86f7443a5bb781f81f3d02d4bc58872d55ec01d1",
+      "functions": [
+        "C076Restore"
+      ],
+      "types": [
+        {
+          "name": "C076RestorePlan",
+          "kind": "struct"
+        },
+        {
+          "name": "C076Deletion",
+          "kind": "struct"
+        },
+        {
+          "name": "C076Witness",
+          "kind": "struct"
+        },
+        {
+          "name": "C076WitnessAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C076RecoveryPlatform",
+          "kind": "interface"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_6_recovery.go",
+      "blob": "be5694df5ceb2dd812ee4e149638a9ac123ce719",
+      "functions": [
+        "VerifyC076Restore"
+      ],
+      "types": [
+        {
+          "name": "C076Checkpoint",
+          "kind": "struct"
+        },
+        {
+          "name": "C076IndependentAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "C076RestoredState",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_7_alerts.go",
+      "blob": "92e745fd1b9cb70ee8862839c5b3d8c64238a275",
+      "functions": [
+        "C077Run"
+      ],
+      "types": [
+        {
+          "name": "C077AlertSink",
+          "kind": "interface"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_7_evaluator.go",
+      "blob": "937973a62f01d3b6c53fc1504a027600eb41c4b4",
+      "functions": [
+        "(e C077InstrumentedEvaluator)Evaluate",
+        "(e C077InstrumentedEvaluator)Guidance",
+        "(e C077InstrumentedEvaluator)PolicyStatuses"
+      ],
+      "types": [
+        {
+          "name": "C077Recorder",
+          "kind": "interface"
+        },
+        {
+          "name": "C077InstrumentedEvaluator",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_7_inventory.go",
+      "blob": "33333fa57eabf1c0256de6ad9ee84451d50077f1",
+      "functions": [
+        "(c C077InventoryCollector) Sample"
+      ],
+      "types": [
+        {
+          "name": "C077CoverageSnapshot",
+          "kind": "struct"
+        },
+        {
+          "name": "C077ComplianceInventory",
+          "kind": "interface"
+        },
+        {
+          "name": "C077InventoryCollector",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_7_monitor.go",
+      "blob": "83d4624dd457cde3fd012665578f17ead9962224",
+      "functions": [
+        "c077Finite",
+        "(m C077Monitor) EvaluateC077"
+      ],
+      "types": [
+        {
+          "name": "C077Metric",
+          "kind": "string"
+        },
+        {
+          "name": "C077Observation",
+          "kind": "struct"
+        },
+        {
+          "name": "C077Threshold",
+          "kind": "struct"
+        },
+        {
+          "name": "C077Reading",
+          "kind": "struct"
+        },
+        {
+          "name": "C077Snapshot",
+          "kind": "struct"
+        },
+        {
+          "name": "C077Source",
+          "kind": "interface"
+        },
+        {
+          "name": "C077Monitor",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_7_operational.go",
+      "blob": "e3a31ab13a4b781fa100e1806ae0ebbed022a943",
+      "functions": [
+        "(c C077OperationalCollector) Sample"
+      ],
+      "types": [
+        {
+          "name": "C077OperationalCollector",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/c07_7_sql.go",
+      "blob": "b74bf75ae30a3bfe03b66d1ecb88ebe31edc4ccf",
+      "functions": [
+        "(s C077SQLStore)RecordC077",
+        "c077Known",
+        "(s C077SQLStore)ReadC077"
+      ],
+      "types": [
+        {
+          "name": "C077SQLStore",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": [
+        "CREATE TABLE public.compliance_monitoring"
+      ]
+    },
+    {
+      "path": "services/complianceauth/change_intake.go",
+      "blob": "ff9beeba795d99c3de7b7fec80072370bdf4dd8d",
+      "functions": [
+        "validSeverity",
+        "validateAffected",
+        "(q *ChangeIntakeQueue) Enqueue",
+        "(q *ChangeIntakeQueue) Acknowledge",
+        "(q *ChangeIntakeQueue) PendingFor"
+      ],
+      "types": [
+        {
+          "name": "ChangeSeverity",
+          "kind": "string"
+        },
+        {
+          "name": "ChangeIntake",
+          "kind": "struct"
+        },
+        {
+          "name": "ChangeIntakeQueue",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/credential_reference.go",
+      "blob": "c6f7780d43aabc72fefb4690ccb368378749fd3c",
+      "functions": [
+        "validCredentialReference",
+        "AssessCredential"
+      ],
+      "types": [
+        {
+          "name": "CredentialReference",
+          "kind": "struct"
+        },
+        {
+          "name": "CredentialVerification",
+          "kind": "struct"
+        },
+        {
+          "name": "CredentialVerifier",
+          "kind": "interface"
+        },
+        {
+          "name": "CredentialAssessment",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/decision_receipt.go",
+      "blob": "3c024c89a1962bd0b067a74d2153ac0229510584",
+      "functions": [
+        "(l *ReceiptLedger) Issue",
+        "(l *ReceiptLedger) ConsumeAndReevaluate"
+      ],
+      "types": [
+        {
+          "name": "BoundDecisionReceipt",
+          "kind": "struct"
+        },
+        {
+          "name": "ReceiptLedger",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/evaluator.go",
+      "blob": "66af66eae1731ee006f7acd83aa935bbb0325ba9",
+      "functions": [
+        "(p ManagedPublisher) Publish",
+        "deny",
+        "(service EvaluationService) Evaluate"
+      ],
+      "types": [
+        {
+          "name": "Signer",
+          "kind": "interface"
+        },
+        {
+          "name": "ManagedPublisher",
+          "kind": "struct"
+        },
+        {
+          "name": "Evidence",
+          "kind": "struct"
+        },
+        {
+          "name": "EvaluationRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "Requirement",
+          "kind": "struct"
+        },
+        {
+          "name": "ReviewedPolicy",
+          "kind": "struct"
+        },
+        {
+          "name": "Decision",
+          "kind": "struct"
+        },
+        {
+          "name": "ApprovalAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "CredentialAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "EvaluationService",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/evidence_export.go",
+      "blob": "800916725c1b74f081c34f5ba6938636150f8b80",
+      "functions": [
+        "ExportSnapshot"
+      ],
+      "types": [
+        {
+          "name": "RetentionTerms",
+          "kind": "struct"
+        },
+        {
+          "name": "ExportRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "EvidenceExport",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/federal_product_candidate.go",
+      "blob": "fc1099e3523721d4aa1731204de9ba302895fac5",
+      "functions": [
+        "AssessFederalProduct"
+      ],
+      "types": [
+        {
+          "name": "FederalProductPolicy",
+          "kind": "struct"
+        },
+        {
+          "name": "PolicyEquivalency",
+          "kind": "struct"
+        },
+        {
+          "name": "FederalProductFacts",
+          "kind": "struct"
+        },
+        {
+          "name": "FederalProductAssessment",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/ingest.go",
+      "blob": "12deba88356933ac76c5f83d80535d4f2a59b9d0",
+      "functions": [
+        "publicAddress",
+        "validateSource",
+        "NewSourceClient",
+        "(f *SourceFetcher) Fetch"
+      ],
+      "types": [
+        {
+          "name": "SourcePolicy",
+          "kind": "struct"
+        },
+        {
+          "name": "Snapshot",
+          "kind": "struct"
+        },
+        {
+          "name": "SourceFetcher",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/policy_compiler.go",
+      "blob": "c129b9ed2b3fff765e9c4745dd58881cfc5b3c62",
+      "functions": [
+        "exactUnsignedDecimal",
+        "CompileBoundedPolicy",
+        "EvaluateBoundedPolicy"
+      ],
+      "types": [
+        {
+          "name": "PolicyLimit",
+          "kind": "struct"
+        },
+        {
+          "name": "CompiledPolicy",
+          "kind": "struct"
+        },
+        {
+          "name": "PolicyQuantity",
+          "kind": "struct"
+        },
+        {
+          "name": "PolicyEvalInput",
+          "kind": "struct"
+        },
+        {
+          "name": "PolicyEvalResult",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/policy_composition.go",
+      "blob": "f35bda562f4d3581c499b821a7d8cbd03999bafa",
+      "functions": [
+        "ComposeReviewedPolicy"
+      ],
+      "types": [
+        {
+          "name": "ComposedRequirement",
+          "kind": "struct"
+        },
+        {
+          "name": "CompositionRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "CompositionDecision",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/policy_correction.go",
+      "blob": "1f2183986ce0f021633de3fdc5fdc4980a953de9",
+      "functions": [
+        "PlanCorrection",
+        "ApplyCorrection"
+      ],
+      "types": [
+        {
+          "name": "CorrectionCandidate",
+          "kind": "struct"
+        },
+        {
+          "name": "CorrectionHistory",
+          "kind": "struct"
+        },
+        {
+          "name": "CorrectionPlan",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/policy_impact.go",
+      "blob": "cd199c02985e514dc3e22ff7b9a1c55de3f7b039",
+      "functions": [
+        "impactOutcome",
+        "SimulatePolicyImpact",
+        "SimulateReviewedPolicyImpact"
+      ],
+      "types": [
+        {
+          "name": "SimulationFlow",
+          "kind": "struct"
+        },
+        {
+          "name": "ImpactItem",
+          "kind": "struct"
+        },
+        {
+          "name": "ImpactReport",
+          "kind": "struct"
+        },
+        {
+          "name": "ImpactEvaluationCase",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/policy_lifecycle.go",
+      "blob": "185a4407d571869ba5b2540b75ff343ecdd38878",
+      "functions": [
+        "NewPolicyLifecycle",
+        "(l *PolicyLifecycle) Snapshot",
+        "(l *PolicyLifecycle) Transition"
+      ],
+      "types": [
+        {
+          "name": "LifecycleState",
+          "kind": "string"
+        },
+        {
+          "name": "LifecycleRecord",
+          "kind": "struct"
+        },
+        {
+          "name": "LifecycleEvent",
+          "kind": "struct"
+        },
+        {
+          "name": "PolicyLifecycle",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/policy_schema.go",
+      "blob": "d2b23e41b672b9a3ebc18e0158a6b6fa8ae45e53",
+      "functions": [
+        "validNames",
+        "validClock",
+        "ValidatePolicySchema"
+      ],
+      "types": [
+        {
+          "name": "PolicyActor",
+          "kind": "struct"
+        },
+        {
+          "name": "PolicyProduct",
+          "kind": "struct"
+        },
+        {
+          "name": "PolicyStage",
+          "kind": "struct"
+        },
+        {
+          "name": "PolicyHours",
+          "kind": "struct"
+        },
+        {
+          "name": "CompliancePolicySchema",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/provision.go",
+      "blob": "570579c70cb7a0074d83ea7b0be750defafbe627",
+      "functions": [
+        "NormalizeProvisions",
+        "legalStatusValid"
+      ],
+      "types": [
+        {
+          "name": "LegalStatus",
+          "kind": "string"
+        },
+        {
+          "name": "ProvisionSource",
+          "kind": "struct"
+        },
+        {
+          "name": "AmendmentSource",
+          "kind": "struct"
+        },
+        {
+          "name": "NormalizedProvision",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/publication_fence.go",
+      "blob": "d97838134c903feaa374db00026f71ae293cc49c",
+      "functions": [
+        "ValidPublicationFence",
+        "AdvancePublication",
+        "(c *PublicationCache) ReadCurrent",
+        "(c *PublicationCache) Invalidate",
+        "(s *MemoryPublicationStore) Load",
+        "(s *MemoryPublicationStore) CompareAndSwap"
+      ],
+      "types": [
+        {
+          "name": "PublicationFence",
+          "kind": "struct"
+        },
+        {
+          "name": "PublicationStore",
+          "kind": "interface"
+        },
+        {
+          "name": "PublicationCache",
+          "kind": "struct"
+        },
+        {
+          "name": "MemoryPublicationStore",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/publication_independent_authority.go",
+      "blob": "0cdaedd7dfe67a4e700cce54d30a144751c3463e",
+      "functions": [
+        "publicationApprovalBytes",
+        "(a SignedIndependentPublicationAuthority) VerifyPublication"
+      ],
+      "types": [
+        {
+          "name": "PublicationApproval",
+          "kind": "struct"
+        },
+        {
+          "name": "PublicationApprovalProvider",
+          "kind": "interface"
+        },
+        {
+          "name": "SignedIndependentPublicationAuthority",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/publication_postgres.go",
+      "blob": "76bcfe019d599f5d5ece6c75f4fd446f1e6e7be5",
+      "functions": [
+        "OpenPostgreSQLPublicationStore",
+        "(s *PostgreSQLPublicationStore) Migrate",
+        "(s *PostgreSQLPublicationStore) Load",
+        "(s *PostgreSQLPublicationStore) CompareAndSwap",
+        "(s *PostgreSQLPublicationStore) Bootstrap"
+      ],
+      "types": [
+        {
+          "name": "PostgreSQLPublicationStore",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": [
+        "CREATE TABLE IF NOT EXISTS compliance_publication_fences"
+      ]
+    },
+    {
+      "path": "services/complianceauth/publication_runtime.go",
+      "blob": "1940241c1dafffd647ebc72756c719a6a9f9cc05",
+      "functions": [
+        "ValidProductionDSN",
+        "OpenProductionPublicationRuntime",
+        "(rt *ProductionPublicationRuntime) Close",
+        "(rt *ProductionPublicationRuntime) Current",
+        "(rt *ProductionPublicationRuntime) Publish"
+      ],
+      "types": [
+        {
+          "name": "ProductionPublicationRuntime",
+          "kind": "struct"
+        },
+        {
+          "name": "IndependentPublicationAuthority",
+          "kind": "interface"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/reviewer_authorization.go",
+      "blob": "aa672b9e3a1d515e77c1afb3ce9e3cce258a833a",
+      "functions": [
+        "AuthorizeReview"
+      ],
+      "types": [
+        {
+          "name": "ReviewerGrant",
+          "kind": "struct"
+        },
+        {
+          "name": "ReviewerSession",
+          "kind": "struct"
+        },
+        {
+          "name": "ReviewerAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "ReviewAuthorizationRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "VerifiedReviewerAuthorization",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/reviewer_lifecycle_integration.go",
+      "blob": "b186aebb0d27a85191b803f3d09c2f0ae37e142a",
+      "functions": [
+        "(s AuthorizedReviewTransition) Apply"
+      ],
+      "types": [
+        {
+          "name": "AuthorizedReviewTransition",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/rm06_doobr_decision.go",
+      "blob": "436242b7ba67f53bc3137d4d963ecace8739eab3",
+      "functions": [
+        "rm06RequestValid",
+        "rm06Binding",
+        "(a RM06API) issue",
+        "(a RM06API) serve"
+      ],
+      "types": [
+        {
+          "name": "RM06Request",
+          "kind": "struct"
+        },
+        {
+          "name": "RM06Resolved",
+          "kind": "struct"
+        },
+        {
+          "name": "RM06Resolver",
+          "kind": "interface"
+        },
+        {
+          "name": "RM06OperationalGate",
+          "kind": "interface"
+        },
+        {
+          "name": "RM06Receipt",
+          "kind": "struct"
+        },
+        {
+          "name": "RM06Envelope",
+          "kind": "struct"
+        },
+        {
+          "name": "RM06API",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/rm08_doobr_regional.go",
+      "blob": "81d286ea947973e0b1e8c7f3c67067b80ef1873b",
+      "functions": [
+        "rm08Valid",
+        "rm08Binding",
+        "(a RM08API) issue",
+        "(a RM08API)serve"
+      ],
+      "types": [
+        {
+          "name": "RM08RegionRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "RM08RegionEvidence",
+          "kind": "struct"
+        },
+        {
+          "name": "RM08RegionalAuthority",
+          "kind": "interface"
+        },
+        {
+          "name": "RM08API",
+          "kind": "struct"
+        },
+        {
+          "name": "rm08Approval",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/scheduled_signing_controls.go",
+      "blob": "5ddaff87816f05abea06a0940f7ced33a3d47a8a",
+      "functions": [
+        "controlScope",
+        "NewPublicationControl",
+        "(c *PublicationControl) RegisterKey",
+        "(c *PublicationControl) EmergencyHalt",
+        "(c *PublicationControl) CompromiseKey",
+        "(c *PublicationControl)state",
+        "(c *PublicationControl) AllowManifest",
+        "(c *PublicationControl) SignScheduledManifest",
+        "(c *PublicationControl) VerifyScheduledManifest"
+      ],
+      "types": [
+        {
+          "name": "ManagedManifestSigner",
+          "kind": "interface"
+        },
+        {
+          "name": "PublicationKeyState",
+          "kind": "struct"
+        },
+        {
+          "name": "C073PublicationKeys",
+          "kind": "interface"
+        },
+        {
+          "name": "PublicationControl",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/snapshot.go",
+      "blob": "94d94c12bb5e00d1081a30cfdb4220fe11ad72ca",
+      "functions": [
+        "(a SnapshotArchive) Ingest",
+        "(a SnapshotArchive) History"
+      ],
+      "types": [
+        {
+          "name": "CitationAnchor",
+          "kind": "struct"
+        },
+        {
+          "name": "ParseResult",
+          "kind": "struct"
+        },
+        {
+          "name": "DocumentParser",
+          "kind": "interface"
+        },
+        {
+          "name": "SnapshotRecord",
+          "kind": "struct"
+        },
+        {
+          "name": "SnapshotArchive",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/source_change.go",
+      "blob": "136d5d1ab7887e96eff6ffe669c6a92673af12d1",
+      "functions": [
+        "semanticText",
+        "textDigest",
+        "compareSections",
+        "DetectSourceChanges"
+      ],
+      "types": [
+        {
+          "name": "SourceSection",
+          "kind": "struct"
+        },
+        {
+          "name": "SourceDocument",
+          "kind": "struct"
+        },
+        {
+          "name": "SourceChange",
+          "kind": "struct"
+        },
+        {
+          "name": "ChangeReview",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/source_health.go",
+      "blob": "75e3d286761af9e3a3dc30dbb5c1edf869660a29",
+      "functions": [
+        "AssessSourceHealth"
+      ],
+      "types": [
+        {
+          "name": "SourceHealthInput",
+          "kind": "struct"
+        },
+        {
+          "name": "SourceHealthDecision",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/temporal_policy.go",
+      "blob": "1d40b9210dc8d0da6d804d0edc9e48a6ebe55584",
+      "functions": [
+        "clockMinutes",
+        "EvaluateTemporalApplicability"
+      ],
+      "types": [
+        {
+          "name": "TemporalVersion",
+          "kind": "struct"
+        },
+        {
+          "name": "TemporalRequest",
+          "kind": "struct"
+        },
+        {
+          "name": "TemporalDecision",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/travel_policy_pack.go",
+      "blob": "46f5bc28c11bc291bc27e267f884b494bc078222",
+      "functions": [
+        "EvaluateTravelGuidance"
+      ],
+      "types": [
+        {
+          "name": "TravelContext",
+          "kind": "struct"
+        },
+        {
+          "name": "TravelPolicyPack",
+          "kind": "struct"
+        },
+        {
+          "name": "TravelAdvice",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    },
+    {
+      "path": "services/complianceauth/vancouver_business_matrix.go",
+      "blob": "86d6d8b4cda383fe3572d0e0f3dedc17038e6f51",
+      "functions": [
+        "EvaluateVancouverBusiness"
+      ],
+      "types": [
+        {
+          "name": "VancouverBusinessEvidence",
+          "kind": "struct"
+        },
+        {
+          "name": "VancouverBusinessResult",
+          "kind": "struct"
+        }
+      ],
+      "routes": [],
+      "sql": []
+    }
+  ]
+}

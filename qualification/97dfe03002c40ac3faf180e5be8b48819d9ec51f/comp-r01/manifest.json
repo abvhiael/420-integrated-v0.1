@@ -1,0 +1,34 @@
+{
+  "schema": "420compliance-comp-r01-archive/v1",
+  "audit_baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "disposition": "PARTIAL_SCOPE_NOT_FORMALLY_CLOSED",
+  "records": [
+    {
+      "path": "pin-reconciliation.json",
+      "git_blob": "c1f0422396e8e054e9c37c8a2b086fd8a19f0221",
+      "sha256": "5277c0d2c59122d162a9fac2956b58cb211003f7fe267630fc4a9ad1e43f93fb"
+    },
+    {
+      "path": "production-source-symbols.json",
+      "git_blob": "62cd08237a8b9da16a49695a361a8c17f58a2b5f",
+      "sha256": "89a74e3bffc6c8e7f3d13755205784d4fb382dd0432f0a90857940fa1e5fbdbd"
+    },
+    {
+      "path": "chain-authority-inventory.json",
+      "git_blob": "7fd1b4bf63c4fdaedf2e17f63c136bf80bf187c7",
+      "sha256": "2f05f5f28dcb87d639a8651dc010b3cd3e0e1e1302451be58ddf97742cddfeb8"
+    },
+    {
+      "path": "reverse-dependency-search.json",
+      "git_blob": "31478cd8cb520b96187f8238b16fd188e9a07317",
+      "sha256": "55079b5469dcce8539dbae7c932cd971f9be4b39b0d642c871cb9ec081e60f51"
+    },
+    {
+      "path": "acceptance-register.json",
+      "git_blob": "1ba2106a4ac5fbef5e1fa8f864e0c24adf79ba64",
+      "sha256": "f6da16154d88806b0e9c37bf5b33767c2cc5f337b468f0005e8faf68b0ebdfc3"
+    }
+  ],
+  "qualification": "Read-only audit; no executable CI run or testnet authorization.",
+  "integrity_method": "SHA-256 of exact fetched UTF-8 JSON blob content; manifest self-excluded."
+}

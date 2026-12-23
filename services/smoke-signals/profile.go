@@ -106,7 +106,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if path=="safety"||strings.HasPrefix(path,"safety/"){h.serveSafety(w,r,path);return}
  // Restrictions are checked before any authenticated application mutation.
  // Identity logout and account deletion remain independently available.
- if r.Method!="GET"&&r.Method!="HEAD"&&!strings.HasPrefix(path,"internal/")&&path!="me/lifecycle"{
+ if r.Method!="GET"&&r.Method!="HEAD"&&!strings.HasPrefix(path,"internal/")&&path!="me/lifecycle"&&path!="studio/cancel"&&path!="studio/disable-offer"&&path!="studio/withdraw-premium"&&path!="studio/disable-business"&&path!="sponsored/consent"{
   actor,e:=h.viewer(r);if e!=nil{deny(w,503);return}
   if actor!=""{var blocked bool;if e=h.db.QueryRowContext(ctx,"SELECT smoke_signals.safety_restricted($1)",actor).Scan(&blocked);e!=nil{deny(w,503);return};if blocked{deny(w,403);return}}
  }

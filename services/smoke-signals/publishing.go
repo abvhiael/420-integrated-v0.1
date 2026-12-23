@@ -84,7 +84,7 @@ type signalRow struct {
  depth int
  raw []string
 }
-const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at,EXISTS(SELECT 1 FROM smoke_signals.sponsored_publications sp WHERE sp.publication_id=p.id), (EXISTS(SELECT 1 FROM smoke_signals.rich_content rc WHERE rc.publication_id=p.id) OR EXISTS(SELECT 1 FROM smoke_signals.rich_uploads ru WHERE ru.publication_id=p.id AND ru.content IS NOT NULL)),COALESCE((SELECT warning FROM smoke_signals.rich_content rc WHERE rc.publication_id=p.id),'')"
+const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at,EXISTS(SELECT 1 FROM smoke_signals.sponsored_publications sp WHERE sp.publication_id=p.id), (EXISTS(SELECT 1 FROM smoke_signals.rich_content rc WHERE rc.publication_id=p.id) OR EXISTS(SELECT 1 FROM smoke_signals.rich_uploads ru WHERE ru.publication_id=p.id AND ru.content IS NOT NULL)),COALESCE(NULLIF(smoke_signals.safety_warning(p.id),''),(SELECT warning FROM smoke_signals.rich_content rc WHERE rc.publication_id=p.id),'')"
 const signalFrom=" FROM smoke_signals.publications p JOIN smoke_signals.profiles a ON a.subject=p.author "
 func readSignal(row scanner, viewer string)(signalRow,error){
  var s signalRow
@@ -199,6 +199,7 @@ func applySignal(ctx context.Context,db *sql.DB,author string,c SignalCommand)(S
  if seen{return Signal{},ErrSignalConflict}
  id:=c.ID;kind:=""
  if c.Action=="create"{
+  var recent int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM smoke_signals.publications WHERE author=$1 AND created_at>clock_timestamp()-interval '1 minute'",author).Scan(&recent);e!=nil{return Signal{},e};if recent>=20{return Signal{},ErrSignalForbidden}
   depth,e:=parentVisible(ctx,tx,c.ParentID,c.ParentPart,author);if e!=nil{return Signal{},e}
   if e=quoteVisible(ctx,tx,c.QuoteID,author);e!=nil{return Signal{},e}
   id,e=newSignalID();if e!=nil{return Signal{},e}

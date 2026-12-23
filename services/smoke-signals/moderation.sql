@@ -78,3 +78,19 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,
 $$;
 -- Operator retains staff/adult authority; runtime must never INSERT/UPDATE/DELETE those tables.
 -- Case/evidence/audit records are separate from rewards, payments and identity.
+
+CREATE TABLE IF NOT EXISTS smoke_signals.safety_ad_policy(
+ campaign text PRIMARY KEY CHECK(campaign ~ '^0x[0-9a-f]{64}$'),
+ approval_digest text NOT NULL CHECK(approval_digest ~ '^[0-9a-f]{64}$'),
+ expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ss_safety_engagement_window ON smoke_signals.engagement(created_at,publication_id);
+CREATE OR REPLACE FUNCTION smoke_signals.safety_ad_allowed(s text,c text)
+RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,smoke_signals AS $$
+ SELECT NOT smoke_signals.safety_restricted(s) AND EXISTS(SELECT 1 FROM smoke_signals.safety_adults a WHERE a.subject=s AND a.expires_at>statement_timestamp())
+ AND EXISTS(SELECT 1 FROM smoke_signals.safety_ad_policy p WHERE p.campaign=c AND p.expires_at>statement_timestamp())
+$$;
+CREATE OR REPLACE FUNCTION smoke_signals.safety_warning(t uuid)
+RETURNS text LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,smoke_signals AS $$
+ SELECT CASE WHEN EXISTS(SELECT 1 FROM smoke_signals.safety_actions a WHERE a.target_kind='publication' AND a.target_id=t::text AND NOT a.lifted AND (a.expires_at IS NULL OR a.expires_at>statement_timestamp()) AND a.kind IN ('warn','adult')) THEN 'Moderation advisory: sensitive content' ELSE '' END
+$$;

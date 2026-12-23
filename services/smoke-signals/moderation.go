@@ -83,7 +83,7 @@ func(h *Handler) applySafety(ctx context.Context,actor string,in SafetyCommand)(
   default:return "",ErrSignalInput
   }
   if in.Decision!="dismiss"{
-   if in.Hours>0{expiry=time.Now().UTC().Add(time.Duration(in.Hours)*time.Hour)}
+   if in.Hours>0{var until time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()+make_interval(hours=>$1)",in.Hours).Scan(&until);e!=nil{return "",e};expiry=until}
    _,e=tx.ExecContext(ctx,`INSERT INTO smoke_signals.safety_actions(case_id,kind,target_kind,target_id,expires_at) VALUES($1,$2,$3,$4,$5)`,in.Case,in.Decision,k,t,expiry);if e!=nil{return "",e}
   }
   _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.safety_cases SET state='decided',decision=$2,decision_by=$3,changed_at=clock_timestamp() WHERE id=$1",in.Case,in.Decision,actor)
@@ -117,6 +117,8 @@ func(h *Handler) serveSafety(w http.ResponseWriter,r *http.Request,path string){
  if r.URL.RawQuery!=""{deny(w,400);return}
  ctx,cancel:=context.WithTimeout(r.Context(),8*time.Second);defer cancel()
  actor,e:=h.auth.Current(ctx,r);if e!=nil||!subjectRE.MatchString(actor){deny(w,401);return}
+ if r.Method=="GET"&&path=="safety/export"{v,e:=h.safetyExport(ctx,actor);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
+ if r.Method=="GET"&&path=="safety/abuse"{v,e:=h.safetyAbuse(ctx,actor);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  if r.Method=="GET"&&path=="safety"{v,e:=h.safetyCases(ctx,actor);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  if r.Method=="GET"&&strings.HasPrefix(path,"safety/evidence/"){id:=strings.TrimPrefix(path,"safety/evidence/");if !uuidRE.MatchString(id){deny(w,404);return};v,e:=h.safetyReadEvidence(ctx,actor,id);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  if r.Method!="POST"||path!="safety"||r.Header.Get("Origin")!=Origin{deny(w,405);return}

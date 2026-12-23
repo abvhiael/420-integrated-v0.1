@@ -116,7 +116,7 @@ func(c *SponsoredConfig) wallet(ctx context.Context,subject string)(string,error
 type sponsoredRevision struct{Local,Specific int64; App,Global,Key,Audience string}
 func(h *Handler) sponsoredEligibility(ctx context.Context,b rewardBlock,subject,id,wallet string)(sponsoredRevision,error){
  c:=h.sponsored;r:=c.chain;var v sponsoredRevision
- e:=h.db.QueryRowContext(ctx,`SELECT a.audience_key,g.revision,s.revision FROM smoke_signals.sponsored_admissions a JOIN smoke_signals.profiles p ON p.subject=a.subject JOIN smoke_signals.sponsored_opt_in g ON g.subject=a.subject AND g.scope='all' JOIN smoke_signals.sponsored_opt_in s ON s.subject=a.subject AND s.scope=a.campaign WHERE a.subject=$1 AND a.campaign=$2 AND a.wallet=$3 AND a.approved_until>clock_timestamp() AND p.status='active' AND g.enabled AND s.enabled`,subject,id,wallet).Scan(&v.Audience,&v.Local,&v.Specific)
+ e:=h.db.QueryRowContext(ctx,`SELECT a.audience_key,g.revision,s.revision FROM smoke_signals.sponsored_admissions a JOIN smoke_signals.profiles p ON p.subject=a.subject JOIN smoke_signals.sponsored_opt_in g ON g.subject=a.subject AND g.scope='all' JOIN smoke_signals.sponsored_opt_in s ON s.subject=a.subject AND s.scope=a.campaign WHERE a.subject=$1 AND a.campaign=$2 AND a.wallet=$3 AND a.approved_until>clock_timestamp() AND p.status='active' AND smoke_signals.safety_ad_allowed(a.subject,a.campaign) AND g.enabled AND s.enabled`,subject,id,wallet).Scan(&v.Audience,&v.Local,&v.Specific)
  if e!=nil{return v,e};current,key,e:=c.identity(ctx,subject);if e!=nil||current!=wallet||key!=v.Audience{return v,ErrInvalid};aw:=sponsoredWord(wallet)
  allowed,e:=r.one(ctx,b,c.Verifier,"cd03e43d",id,aw);if e!=nil||!sponsoredTrue(allowed){return v,ErrInvalid}
  a,e:=r.words(ctx,b,c.Verifier,"c639f7e2",aw);if e!=nil||len(a)!=3||!sponsoredTrue(a[0]){return v,ErrInvalid};v.App=a[1]
@@ -159,7 +159,7 @@ func(h *Handler) serveSponsored(w http.ResponseWriter,r *http.Request,path strin
   list:=[]SponsoredView{};for _,creative:=range c.Creative{v,e:=c.view(ctx,b,creative.ID);if e!=nil||!v.Approved{continue};var admitted bool;_ = h.db.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.sponsored_admissions WHERE subject=$1 AND campaign=$2 AND wallet=$3 AND approved_until>clock_timestamp())",subject,creative.ID,wallet).Scan(&admitted)
    // Only independently admitted viewers or the sponsor can discover metadata.
    // Creative is withheld until both app scopes and canonical consent are current.
-   if !admitted&&v.Sponsor!=wallet{continue};_,e=h.sponsoredEligibility(ctx,b,subject,creative.ID,wallet);v.Eligible=e==nil
+   var safe bool;if e=h.db.QueryRowContext(ctx,"SELECT smoke_signals.safety_ad_allowed($1,$2)",subject,creative.ID).Scan(&safe);e!=nil||!safe{continue};if !admitted&&v.Sponsor!=wallet{continue};_,e=h.sponsoredEligibility(ctx,b,subject,creative.ID,wallet);v.Eligible=e==nil
    _ = h.db.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.sponsored_opt_in WHERE subject=$1 AND scope=$2 AND enabled)",subject,creative.ID).Scan(&v.OptedIn)
    if v.Eligible {v.CanObserve=c.canObserve(ctx,b,v,wallet)}
    if (!v.Eligible||!v.CanObserve)&&v.Sponsor!=wallet{v.Creative.Title="";v.Creative.Body="";v.Creative.SponsorLabel=""}

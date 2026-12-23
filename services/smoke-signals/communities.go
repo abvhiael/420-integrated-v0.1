@@ -97,7 +97,7 @@ func(h *Handler) applyCommunity(ctx context.Context,subject string,in CommunityC
  if in.Action=="share"||in.Action=="event"{if in.Action=="event"&&in.App!="events"{return "",ErrSignalInput};if _,e:=h.communityPreview(ctx,in.App,in.Source);e!=nil{return "",ErrSignalForbidden}}
  tx,e:=h.db.BeginTx(ctx,nil);if e!=nil{return "",e};defer tx.Rollback()
  if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(420013013)");e!=nil{return "",e}
- var active bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.profiles WHERE subject=$1 AND status='active')",subject).Scan(&active);e!=nil{return "",e};if !active{return "",ErrSignalForbidden}
+ var active bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.profiles WHERE subject=$1 AND status='active' AND NOT smoke_signals.safety_restricted(subject))",subject).Scan(&active);e!=nil{return "",e};if !active{return "",ErrSignalForbidden}
  exec:=func(q string,args ...any)error{res,e:=tx.ExecContext(ctx,q,args...);if e!=nil{return e};n,e:=res.RowsAffected();if e!=nil{return e};if n!=1{return ErrSignalForbidden};return nil}
  id:=in.Community
  if in.Action=="create"{

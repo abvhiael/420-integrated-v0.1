@@ -101,6 +101,13 @@ func TestSS11ActualSponsoredHTTPAndSettlement(t *testing.T){
  // not a campaign-supplied or browser-supplied identity.
  transact(operator,fixture,"admit(address,bytes32)",viewer,key)
  if _,e=db.Exec("INSERT INTO smoke_signals.sponsored_admissions(subject,campaign,wallet,audience_key,approved_until) VALUES($1,$2,$3,$4,clock_timestamp()+interval '1 day')",subjectA,id,viewer,key);e!=nil{t.Fatal(e)}
+ if v:=state(a);len(v.Items)!=0{t.Fatal("unverified adult or unapproved creative disclosed",v)}
+ creative:=cfg.Creative[0];rawCreative,_:=json.Marshal([]string{"420/SMOKE_SIGNALS/SPONSORED/V1","Sponsored",creative.Title,creative.Body,creative.SponsorLabel,creative.Policy});creativeDigest:=sha256.Sum256(rawCreative)
+ if _,e=db.Exec("INSERT INTO smoke_signals.safety_adults(subject,expires_at,assertion_digest) VALUES($1,clock_timestamp()+interval '1 day',$2)",subjectA,strings.Repeat("a",64));e!=nil{t.Fatal(e)}
+ if v:=state(a);len(v.Items)!=0{t.Fatal("unapproved creative disclosed",v)}
+ if _,e=db.Exec("INSERT INTO smoke_signals.safety_ad_policy(campaign,approval_digest,expires_at,creative_digest) VALUES($1,$2,clock_timestamp()+interval '1 day',$3)",id,strings.Repeat("b",64),"0x"+strings.Repeat("e",64));e!=nil{t.Fatal(e)}
+ if v:=state(a);len(v.Items)!=0{t.Fatal("wrong creative digest accepted",v)}
+ if _,e=db.Exec("UPDATE smoke_signals.safety_ad_policy SET creative_digest=$2 WHERE campaign=$1",id,"0x"+hex.EncodeToString(creativeDigest[:]));e!=nil{t.Fatal(e)}
  v:=state(a);if len(v.Items)!=1||v.Items[0].Creative.Title!=""||v.Items[0].Eligible{t.Fatal("default opt-out leaked creative",v)}
  if v:=state(b);len(v.Items)!=0{t.Fatal("foreign audience access",v)}
  if r:=call("PUT",path+"/consent",a,`{"scope":"all","enabled":true}`,"https://evil.example.org");r.Code!=401{t.Fatal("cross-site consent mutation",r.Code)}
@@ -116,6 +123,9 @@ func TestSS11ActualSponsoredHTTPAndSettlement(t *testing.T){
  q:=httptest.NewRequest("GET",ss.Origin+path,nil);q.AddCookie(a);w:=httptest.NewRecorder();badHandler.ServeHTTP(w,q)
  if w.Code!=200||strings.Contains(w.Body.String(),"Tampered creative")||strings.Contains(w.Body.String(),cfg.Creative[0].Title){t.Fatal("creative commitment bypass",w.Code,w.Body.String())}
  body:=`{"campaign":"`+id+`"}`
+ if _,e=db.Exec("UPDATE smoke_signals.safety_adults SET expires_at=clock_timestamp()-interval '1 second' WHERE subject=$1",subjectA);e!=nil{t.Fatal(e)}
+ if v:=state(a);len(v.Items)!=0{t.Fatal("expired adult approval disclosed",v)};send("POST",path+"/start",a,body,403)
+ if _,e=db.Exec("UPDATE smoke_signals.safety_adults SET expires_at=clock_timestamp()+interval '1 day' WHERE subject=$1",subjectA);e!=nil{t.Fatal(e)}
  send("POST",path+"/start",b,body,403)
  var begun struct{Engagement string;MinimumSeconds int};if e=json.Unmarshal(send("POST",path+"/start",a,body,200).Body.Bytes(),&begun);e!=nil||len(begun.Engagement)!=66||begun.MinimumSeconds!=15{t.Fatal("engagement",e)}
  finish:=`{"campaign":"`+id+`","engagement":"`+begun.Engagement+`"}`

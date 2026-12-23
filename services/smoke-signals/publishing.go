@@ -157,7 +157,7 @@ func lockAuthor(ctx context.Context,tx *sql.Tx,author string)(string,error){
  // Serialize commands and profile lifecycle; do not hold a publication lock
  // while waiting for the profile row. Scheduler uses the same lock order.
  var status string
- e:=tx.QueryRowContext(ctx,"SELECT status FROM smoke_signals.profiles WHERE subject=$1 FOR SHARE",author).Scan(&status)
+ e:=tx.QueryRowContext(ctx,"SELECT CASE WHEN smoke_signals.safety_restricted(subject) THEN 'restricted' ELSE status END FROM smoke_signals.profiles WHERE subject=$1 FOR SHARE",author).Scan(&status)
  if errors.Is(e,sql.ErrNoRows){return "",ErrSignalForbidden};if e!=nil{return "",e}
  if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(hashtextextended($1,420004))",author);e!=nil{return "",e}
  return status,nil

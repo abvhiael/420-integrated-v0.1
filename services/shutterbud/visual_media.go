@@ -24,10 +24,10 @@ const visualChunk=512*1024
 func VideoToolsReady()error{for _,name:=range []string{"ffmpeg","ffprobe"}{if _,e:=exec.LookPath(name);e!=nil{return e}};return nil}
 var cueTime=regexp.MustCompile(`^(\d{2}):(\d{2})\.(\d{3}) --> (\d{2}):(\d{2})\.(\d{3})$`)
 func validateCaptions(v string,duration int)bool{
- if !textOK(v,6000,true)||!strings.HasPrefix(v,"WEBVTT\n\n")||strings.ContainsAny(v,"<>\r"){return false}
+ if !textOK(v,6000,true)||!strings.HasPrefix(v,"WEBVTT\n\n")||strings.ContainsRune(v,'\r'){return false}
  blocks:=strings.Split(strings.TrimSpace(strings.TrimPrefix(v,"WEBVTT\n\n")),"\n\n");if len(blocks)>100{return false}
  previous:=0
- for _,b:=range blocks{lines:=strings.Split(b,"\n");if len(lines)<2||len(lines)>4||strings.TrimSpace(strings.Join(lines[1:],""))==""{return false};m:=cueTime.FindStringSubmatch(lines[0]);if m==nil{return false}
+ for _,b:=range blocks{lines:=strings.Split(b,"\n");if len(lines)<2||len(lines)>4||strings.TrimSpace(strings.Join(lines[1:],""))==""||strings.ContainsAny(strings.Join(lines[1:],"\n"),"<>"){return false};m:=cueTime.FindStringSubmatch(lines[0]);if m==nil{return false}
   n:=make([]int,6);for i:=range n{n[i],_=strconv.Atoi(m[i+1])};if n[1]>=60||n[4]>=60{return false}
   start:=60000*n[0]+1000*n[1]+n[2];end:=60000*n[3]+1000*n[4]+n[5]
   if start<previous||end<=start||end>duration{return false};previous=end

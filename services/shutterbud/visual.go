@@ -138,7 +138,7 @@ func RunVisualRetention(ctx context.Context,db *sql.DB)error{
 type uploadState struct{ID string `json:"id"`; Visual string `json:"visual"`; Slot int `json:"slot"`; MIME string `json:"mime"`; Total int `json:"total"`; Digest string `json:"sha256"`; Alt string `json:"alt"`; Captions string `json:"captions"`; Received int `json:"received"`; State string `json:"state"`; kind,visualState string}
 const uploadProjection="u.id::text,u.visual_id::text,u.slot,u.mime,u.total,u.digest,u.alt,u.captions,u.received,u.state,v.kind,v.state"
 func scanUpload(s interface{Scan(...any)error})(uploadState,error){var u uploadState;e:=s.Scan(&u.ID,&u.Visual,&u.Slot,&u.MIME,&u.Total,&u.Digest,&u.Alt,&u.Captions,&u.Received,&u.State,&u.kind,&u.visualState);if errors.Is(e,sql.ErrNoRows){e=errMissing};return u,e}
-const uploadJoin=" FROM shutterbud.visual_uploads u JOIN shutterbud.visuals v ON v.id=u.visual_id WHERE u.id=$1 AND v.owner=$2 AND v.state='draft'"
+const uploadJoin=" FROM shutterbud.visual_uploads u JOIN shutterbud.visuals v ON v.id=u.visual_id WHERE u.id=$1 AND v.owner=$2 AND v.state='draft' AND (u.state='complete' OR u.updated_at>clock_timestamp()-interval '24 hours')"
 func loadUpload(ctx context.Context,db interface{QueryRowContext(context.Context,string,...any)*sql.Row},id,actor string)(uploadState,error){return scanUpload(db.QueryRowContext(ctx,"SELECT "+uploadProjection+uploadJoin,id,actor))}
 func (h *Handler) putVisualChunk(w http.ResponseWriter,r *http.Request,ctx context.Context,actor,id string){
  off,e:=strconv.Atoi(r.Header.Get("Upload-Offset"));if e!=nil||off<0||strconv.Itoa(off)!=r.Header.Get("Upload-Offset")||r.Header.Get("Content-Type")!="application/octet-stream"||r.Header.Get("Content-Encoding")!=""{deny(w,400);return}
@@ -166,7 +166,9 @@ func (h *Handler) finishVisual(w http.ResponseWriter,r *http.Request,ctx context
  latest,e:=loadUpload(ctx,tx,id,actor);if e!=nil{pubError(w,e);return};if latest.State=="complete"{reply(w,200,latest);return}
  if latest!=u{deny(w,409);return}
  var used int64;e=tx.QueryRowContext(ctx,`SELECT COALESCE((SELECT sum(u.total) FROM shutterbud.visual_uploads u JOIN shutterbud.visuals v ON v.id=u.visual_id WHERE v.owner=$1 AND u.state='pending' AND u.id<>$2),0)+COALESCE((SELECT sum(octet_length(f.content)+COALESCE(octet_length(f.preview),0)) FROM shutterbud.visual_frames f JOIN shutterbud.visuals v ON v.id=f.visual_id WHERE v.owner=$1),0)`,actor,id).Scan(&used);if e!=nil{dbError(w,e);return};if used+int64(len(normalized.content)+len(normalized.preview))>visualQuota{deny(w,403);return}
- if e=visualExec(ctx,tx,"INSERT INTO shutterbud.visual_frames(visual_id,slot,mime,content,alt,captions,duration_ms,preview) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",u.Visual,u.Slot,normalized.mime,normalized.content,u.Alt,u.Captions,normalized.duration,normalized.preview);e!=nil{dbError(w,e);return}
+ var preview any
+ if len(normalized.preview)>0{preview=normalized.preview}
+ if e=visualExec(ctx,tx,"INSERT INTO shutterbud.visual_frames(visual_id,slot,mime,content,alt,captions,duration_ms,preview) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",u.Visual,u.Slot,normalized.mime,normalized.content,u.Alt,u.Captions,normalized.duration,preview);e!=nil{dbError(w,e);return}
  if e=visualExec(ctx,tx,"UPDATE shutterbud.visual_uploads SET state='complete',data=''::bytea,updated_at=clock_timestamp() WHERE id=$1",id);e!=nil{dbError(w,e);return}
  if e=tx.Commit();e!=nil{dbError(w,e);return};u.State="complete";reply(w,200,u)
 }

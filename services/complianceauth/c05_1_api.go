@@ -54,7 +54,7 @@ func c051JSON(w http.ResponseWriter,code int,v any) {
  w.Header().Set("Content-Type","application/json")
  w.Header().Set("Cache-Control","no-store")
  w.Header().Set("X-Content-Type-Options","nosniff")
- raw,e:=json.Marshal(v);if e!=nil||len(raw)>maxC051Body{code=503;raw=[]byte(`{"error":"request_unavailable"}`)}
+ raw,e:=json.Marshal(v);if e!=nil||len(raw)>=maxC051Body{code=503;raw=[]byte(`{"error":"request_unavailable"}`)}
  w.WriteHeader(code)
  _,_=w.Write(append(raw,'\n'))
 }
@@ -87,7 +87,7 @@ func (api C051API) ServeHTTP(w http.ResponseWriter,r *http.Request){
  switch r.URL.Path {
  case "/api/v1/evaluate":
   if r.Method!=http.MethodPost {w.Header().Set("Allow","POST");c051Fail(w,http.StatusMethodNotAllowed);return}
-  if api.Auth==nil||api.RecoveryGate==nil||!c051Scope(api.RecoveryScope)||api.RecoveryGeneration==0 {c051Fail(w,503);return}
+  if !r06Gate(r.Context(),api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration)||api.Auth==nil {c051Fail(w,503);return}
   if r.URL.RawQuery!=""{c051Fail(w,400);return}
   auth,ok:=r06Bearer(r);if !ok{c051Fail(w,401);return}
   if ct:=r.Header.Get("Content-Type");ct!="application/json" {c051Fail(w,http.StatusUnsupportedMediaType);return}
@@ -95,12 +95,12 @@ func (api C051API) ServeHTTP(w http.ResponseWriter,r *http.Request){
   var request C051DecisionRequest
   if e!=nil||r06JSON(raw,&request,true)!=nil {c051Fail(w,http.StatusBadRequest);return}
   if !c051Scope(request.TenantID)||!c051Scope(request.OperationRef)||!c051Scope(request.Stage)||!c051Scope(request.Action)||!digestValid(request.PolicyDigest)||!digestValid(request.FactsDigest) {c051Fail(w,http.StatusBadRequest);return}
-  ctx,e:=api.Auth.AuthorizeEvaluation(r.Context(),auth,request.TenantID)
+  ctx,e:=r06Authorize(r.Context(),api.Auth,auth,R06ServiceScope{request.TenantID,"420compliance-evaluate","evaluate",r05GenericBinding(request)})
   if e!=nil||ctx==nil||ctx.Err()!=nil {c051Fail(w,http.StatusForbidden);return}
   if !r06Gate(ctx,api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration){c051Fail(w,503);return}
   result,e:=api.Backend.Evaluate(ctx,request)
   if e!=nil||!r06DecisionValid(result,request.PolicyDigest) {c051Fail(w,http.StatusServiceUnavailable);return}
-  if !r06Gate(ctx,api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration){c051Fail(w,503);return}
+  if !r06Recheck(ctx)||!r06Gate(ctx,api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration){c051Fail(w,503);return}
   c051JSON(w,http.StatusOK,result)
  case "/api/v1/guidance","/api/v1/policies/status":
   if r.Method!=http.MethodGet {w.Header().Set("Allow","GET");c051Fail(w,http.StatusMethodNotAllowed);return}

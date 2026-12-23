@@ -240,7 +240,10 @@ func TestR03OperationalCompositionAndIndependentRecovery(t *testing.T){
  want(invoke("GET","/health/live","","",nil),200);want(invoke("GET","/health/ready","","",nil),503);want(invoke("GET","/private/author","Author",authorToken,nil),503)
  liveCtx,stopLive:=context.WithCancel(ctx);defer stopLive();done:=make(chan error,1);go func(){done<-r.serve(liveCtx,listener)}()
  httpClient:=&http.Client{Transport:&http.Transport{TLSClientConfig:&tls.Config{MinVersion:tls.VersionTLS13,RootCAs:managed.roots}},Timeout:5*time.Second}
- for _,v:=range []struct{path string;code int}{{"/health/live",200},{"/health/ready",503},{"/private/author",503}}{response,e:=httpClient.Get(cfg.Origin+v.path);if e!=nil{t.Fatal("actual TLS server",e)};response.Body.Close();if response.StatusCode!=v.code{t.Fatal("actual TLS route",v.path,response.StatusCode)}}
+ for _,v:=range []struct{path string;code int}{{"/health/live",200},{"/health/ready",503},{"/private/author",503}}{response,e:=httpClient.Get(cfg.Origin+v.path);if e!=nil{t.Fatal("actual TLS server",e)};_,_=io.Copy(io.Discard,response.Body);response.Body.Close();if response.StatusCode!=v.code{t.Fatal("actual TLS route",v.path,response.StatusCode)}}
+ // Deliberately retain an incomplete TLS handshake and an idle keep-alive.
+ half,e:=net.Dial("tcp",listener.Addr().String());if e!=nil{t.Fatal(e)};defer half.Close()
  stopLive();select{case e=<-done:if e!=nil{t.Fatal("operational shutdown",e)};case <-time.After(6*time.Second):t.Fatal("operational shutdown deadline")}
+ _=half.SetReadDeadline(time.Now().Add(time.Second));var scratch [1]byte;if _,e=half.Read(scratch[:]);e==nil{t.Fatal("incomplete handshake not closed")};httpClient.CloseIdleConnections()
  t.Log("PASS: protected PostgreSQL, independent cluster and release, authenticated mTLS authority, real evaluator and remote signature, private routes, encrypted author/audit, durable collection/activation/outbox, cold restart, revoked permit")
 }

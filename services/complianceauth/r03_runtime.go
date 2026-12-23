@@ -283,19 +283,37 @@ func(r *R03Runtime) Run(ctx context.Context)error{
  listener,e:=net.Listen("tcp",r.cfg.Listen);if e!=nil{return e};defer listener.Close()
  return r.serve(ctx,listener)
 }
+// Shutdown must not wait for the HTTP server's implicit five-second StateNew
+// heuristic: incomplete TLS handshakes are not in-flight application work.
+type r03ConnectionDrain struct{ mu sync.Mutex; connections map[net.Conn]http.ConnState; stopping bool }
+func(d *r03ConnectionDrain)state(c net.Conn,s http.ConnState){
+ d.mu.Lock()
+ if s==http.StateClosed||s==http.StateHijacked{delete(d.connections,c)}else{d.connections[c]=s}
+ closeNow:=d.stopping&&(s==http.StateNew||s==http.StateIdle)
+ d.mu.Unlock()
+ if closeNow{_ = c.Close()}
+}
+func(d *r03ConnectionDrain)stop(){
+ d.mu.Lock();d.stopping=true
+ var closeNow []net.Conn
+ for c,s:=range d.connections{if s==http.StateNew||s==http.StateIdle{closeNow=append(closeNow,c)}}
+ d.mu.Unlock()
+ for _,c:=range closeNow{_ = c.Close()}
+}
 func(r *R03Runtime)serve(ctx context.Context,listener net.Listener)error{
  workerCtx,cancel:=context.WithCancel(ctx);defer cancel()
  var wg sync.WaitGroup
  if r.workers!=nil{r.workers.start(workerCtx,&wg)}
- srv:=&http.Server{Handler:r,ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:40*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16<<10,TLSConfig:&tls.Config{MinVersion:tls.VersionTLS13},BaseContext:func(net.Listener)context.Context{return workerCtx}}
+ drain:=&r03ConnectionDrain{connections:map[net.Conn]http.ConnState{}}
+ srv:=&http.Server{Handler:r,ConnState:drain.state,ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:40*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16<<10,TLSConfig:&tls.Config{MinVersion:tls.VersionTLS13},BaseContext:func(net.Listener)context.Context{return workerCtx}}
  done:=make(chan error,1)
  go func(){if r.cfg.TLSCertificate!=""{done<-srv.ServeTLS(listener,r.cfg.TLSCertificate,r.cfg.TLSKey)}else{done<-srv.Serve(listener)}}()
  var result error
- select{case <-ctx.Done():case result=<-done:}
- r.closing.Store(true);cancel()
+ select{case <-ctx.Done():case result=<-done:if errors.Is(result,http.ErrServerClosed){result=nil}}
+ r.closing.Store(true);cancel();srv.SetKeepAlivesEnabled(false);drain.stop()
  shutdown,stop:=context.WithTimeout(context.Background(),time.Duration(r.cfg.ShutdownSeconds)*time.Second);defer stop()
  if e:=srv.Shutdown(shutdown);e!=nil{_ = srv.Close();result=errors.Join(result,e)}
  workersDone:=make(chan struct{});go func(){wg.Wait();close(workersDone)}()
  select{case <-workersDone:case <-shutdown.Done():result=errors.Join(result,shutdown.Err())}
- if errors.Is(result,http.ErrServerClosed){return nil};return result
+ return result
 }

@@ -1,0 +1,16 @@
+{
+  "source": "64086de4a694ff006c2546145c3d48d4f8db060b",
+  "run": 51247228737,
+  "artifact": 17627345657,
+  "sha256": "83ec64831bd7697a8d14f4bdaa92afa299b243c7541faa82d976be36bf859b8d",
+  "bytes": 1627,
+  "checks": 3,
+  "encoding": "original ZIP base64",
+  "verified": [
+    "API digest",
+    "CRC",
+    "SHA256SUMS",
+    "source.txt",
+    "Git blob hash"
+  ]
+}

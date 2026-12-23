@@ -1,13 +1,16 @@
 {
-  "run": 51241312271,
-  "job": 158278182884,
-  "artifact": 17624019582,
   "source": "933ab4898a0d18981faed2040a411f1da10e0e99",
-  "bytes": 2405,
+  "run": 51241312271,
+  "artifact": 17624019582,
   "sha256": "f2f3ca07ee349a1cb6160fb6a250bf2b7873ba7be3d352df454ccb46de65f4b9",
-  "gitBlob": "1e0f8ce30cacb148b86c3dda4ee7a3eed8ee3b90",
-  "internalChecksums": 5,
-  "crcVerified": true,
-  "qualification": "passed",
-  "supersedes": "51240444856 (fixture chainId omission)"
+  "bytes": 2405,
+  "checks": 5,
+  "encoding": "original ZIP base64",
+  "verified": [
+    "API digest",
+    "CRC",
+    "SHA256SUMS",
+    "source.txt",
+    "Git blob hash"
+  ]
 }

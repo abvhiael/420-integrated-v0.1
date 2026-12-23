@@ -72,6 +72,7 @@ func NormalizeProvisions(src ProvisionSource,amendments []AmendmentSource,at tim
    if a.EffectiveFrom.IsZero()||at.Before(a.EffectiveFrom)||(!a.EffectiveUntil.IsZero()&&!at.Before(a.EffectiveUntil)){return NormalizedProvision{},ErrUnverifiedLegalStatus}
    if active||src.Status!=StatusInForce{return NormalizedProvision{},ErrUnverifiedLegalStatus};active=true
    out.NormalizedText=strings.Join(strings.Fields(a.OriginalText)," ")
+   if a.EffectiveFrom.After(out.EffectiveFrom){out.EffectiveFrom=a.EffectiveFrom};if !a.EffectiveUntil.IsZero()&&(out.EffectiveUntil.IsZero()||a.EffectiveUntil.Before(out.EffectiveUntil)){out.EffectiveUntil=a.EffectiveUntil}
   } else if a.Status==StatusUnknown {out.EligibleForPolicy=false}
  }
  return out,nil

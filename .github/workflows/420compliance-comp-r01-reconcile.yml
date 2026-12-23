@@ -1,0 +1,124 @@
+name: 420Compliance COMP-R01 reconciliation
+on:
+  push:
+    branches: ['implementation/comp-r01-exact-inventory']
+    paths:
+      - 'tools/compliance-reconcile/**'
+      - '.github/workflows/420compliance-comp-r01-reconcile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: comp-r01-reconcile-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BASELINE: 97dfe03002c40ac3faf180e5be8b48819d9ec51f
+      ORIGINAL: dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+      GH_TOKEN: ${{ github.token }}
+      GOTOOLCHAIN: local
+      GO111MODULE: 'off'
+      GOPROXY: 'off'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 5
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - name: Preserve original qualification and verify exact source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$ORIGINAL" HEAD
+          git merge-base --is-ancestor "$BASELINE" "$ORIGINAL"
+          git diff --exit-code "$ORIGINAL" HEAD -- tools/compliance-inventory .github/workflows/420compliance-comp-r01-inventory.yml
+          mkdir -p /tmp/comp-r01-reconciliation
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/51245533502" > /tmp/comp-r01-reconciliation/original-run.json
+          jq -e --arg sha "$ORIGINAL" '.head_sha == $sha and .conclusion == "success"' /tmp/comp-r01-reconciliation/original-run.json
+          gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/158292085704/logs" > /tmp/comp-r01-reconciliation/original-job.log
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/17625768171/zip" > /tmp/comp-r01-reconciliation/original-inventory.zip
+          echo '226692b0673f8702ed48c5f41cac042aa181c642abe553113a8434c605e3a06f  /tmp/comp-r01-reconciliation/original-inventory.zip' | sha256sum -c -
+      - name: Build unchanged Go reader and supplemental DDL reader
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/comp-r01-venv
+          /tmp/comp-r01-venv/bin/pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r tools/compliance-inventory/requirements.txt
+          go build -trimpath -o /tmp/comp-r01-ast tools/compliance-inventory/ast.go
+          go build -trimpath -o /tmp/comp-r01-ddl tools/compliance-reconcile/dynamic.go
+      - name: Reconcile original SQL fragments and dependency candidates
+        run: |
+          set -euo pipefail
+          /tmp/comp-r01-venv/bin/python tools/compliance-reconcile/reconcile.py --zip /tmp/comp-r01-reconciliation/original-inventory.zip --ast /tmp/comp-r01-ast --ddl /tmp/comp-r01-ddl --out /tmp/comp-r01-reconciliation/reconciliation.json | tee /tmp/comp-r01-reconciliation/summary.json
+          printf '%s\n' "$GITHUB_SHA" > /tmp/comp-r01-reconciliation/reconciliation-sha.txt
+      - name: Hash retained original and supplemental evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd /tmp/comp-r01-reconciliation
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r01-reconciliation-${{ github.sha }}
+          path: /tmp/comp-r01-reconciliation/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: reconcile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ORIGINAL: dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+          persist-credentials: true
+          lfs: false
+          submodules: false
+      - name: Download successful evidence and verify before archive
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/comp-r01-retain
+          gh run download "$GITHUB_RUN_ID" --name "comp-r01-reconciliation-$GITHUB_SHA" --dir /tmp/comp-r01-retain
+          (cd /tmp/comp-r01-retain && sha256sum -c SHA256SUMS)
+          test "$(cat /tmp/comp-r01-retain/reconciliation-sha.txt)" = "$GITHUB_SHA"
+          jq -e '.acceptance.dependency_candidates=="RECONCILED" and .acceptance.original_dynamic_fragments=="PASS_COMPLETE_EXPRESSION_GRAMMAR"' /tmp/comp-r01-retain/reconciliation.json
+      - name: Append original and supplemental evidence; verify remote readback
+        run: |
+          set -euo pipefail
+          original="qualification/$ORIGINAL/comp-r01-exact-inventory"
+          supplemental="qualification/$GITHUB_SHA/comp-r01-reconciliation"
+          test ! -e "$original"
+          test ! -e "$supplemental"
+          mkdir -p "$original" "$supplemental"
+          cp /tmp/comp-r01-retain/original-* "$original/"
+          cp /tmp/comp-r01-retain/reconciliation.json /tmp/comp-r01-retain/summary.json /tmp/comp-r01-retain/reconciliation-sha.txt /tmp/comp-r01-retain/SHA256SUMS "$supplemental/"
+          git add -- "$original" "$supplemental"
+          git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "Retain COMP-R01 exact inventory and reconciliation [skip ci]"
+          archive="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor "$archive" FETCH_HEAD
+          while read -r digest name; do
+            name="${name#./}"
+            case "$name" in original-*) path="$original/$name";; *) path="$supplemental/$name";; esac
+            actual="$(git show "$archive:$path" | sha256sum | cut -d' ' -f1)"
+            test "$actual" = "$digest"
+            printf '%s  %s\n' "$actual" "$path"
+          done < /tmp/comp-r01-retain/SHA256SUMS
+          test "$(git show "$archive:$supplemental/SHA256SUMS" | sha256sum | cut -d' ' -f1)" = "$(sha256sum /tmp/comp-r01-retain/SHA256SUMS | cut -d' ' -f1)"
+          printf 'ARCHIVE_COMMIT=%s\n' "$archive"

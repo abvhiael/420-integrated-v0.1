@@ -44,7 +44,7 @@ func TestSS15ScopedProjectionRecovery(t *testing.T){
  check:=func(want bool){t.Helper();v,e:=search.Search(ctx,marker);if e!=nil{t.Fatal(e)};if want&&(len(v.Items)!=1||v.Items[0].ID!=public.ID)||!want&&len(v.Items)!=0{t.Fatalf("visibility: %+v",v)};for _,i:=range v.Items{for _,x:=range []string{private.ID,followers.ID,warned.ID,sponsored.ID,hidden.ID,nonpublic.ID,owner}{if strings.Contains(i.Excerpt,x)||i.ID==x{t.Fatal("private metadata leak")}}}}
  check(true)
  // Aggregate uses a complete UTC day, exact minimum five and coarse buckets.
- for i:=0;i<4;i++{s:=makePost(ss04Profile(t,db,true),"public","aggregate fixture");if _,e=db.Exec("UPDATE smoke_signals.publications SET published_at=(statement_timestamp() AT TIME ZONE 'UTC')::date::timestamp AT TIME ZONE 'UTC'-interval '12 hours' WHERE id=$1",s.ID);e!=nil{t.Fatal(e)}}
+ for i:=0;i<4;i++{s:=makePost(ss04Profile(t,db,true),"public","aggregate fixture");if _,e=db.Exec("UPDATE smoke_signals.publications SET published_at=((statement_timestamp() AT TIME ZONE 'UTC')::date::timestamp AT TIME ZONE 'UTC')-interval '12 hours' WHERE id=$1",s.ID);e!=nil{t.Fatal(e)}}
  a,e:=analytics.Aggregate(ctx);if e!=nil||a.Authors!=nil||a.Publications!=nil{t.Fatal("small cohort not suppressed",a,e)}
  fifth:=makePost(ss04Profile(t,db,true),"public","aggregate fixture")
  if _,e=db.Exec("UPDATE smoke_signals.publications SET published_at=((statement_timestamp() AT TIME ZONE 'UTC')::date::timestamp AT TIME ZONE 'UTC')-interval '12 hours' WHERE id=$1",fifth.ID);e!=nil{t.Fatal(e)}

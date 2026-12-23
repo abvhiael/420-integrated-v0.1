@@ -80,8 +80,9 @@ func r09Stable(a,b R09LifecycleEvidence)bool{
  return a==b
 }
 func(b *r03Broker) CurrentDOOBrLifecycle(ctx context.Context,r RM06Request,f PublicationFence,now time.Time)(R09LifecycleEvidence,error){
+ if ctx==nil||ctx.Err()!=nil||b==nil{return R09LifecycleEvidence{},ErrUnauthorized}
  token,_:=ctx.Value(r03TokenKey{}).(string)
- if b==nil||token==""||r.TenantID!=b.scope.Tenant{return R09LifecycleEvidence{},ErrUnauthorized}
+ if token==""||r.TenantID!=b.scope.Tenant{return R09LifecycleEvidence{},ErrUnauthorized}
  q:=struct{Token string;Request RM06Request;Fence PublicationFence;Now time.Time}{token,r,f,now}
  v,e:=r03Call[R09LifecycleEvidence](ctx,b,"doobr-lifecycle-evidence",q)
  if e!=nil||!r09LifecycleValid(r,f,v,time.Now().UTC()){return R09LifecycleEvidence{},ErrUnauthorized}

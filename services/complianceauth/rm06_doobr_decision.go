@@ -229,7 +229,7 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
  currentKey,keyErr:=a.Signer.PublicKey(ctx,a.KeyID);if keyErr!=nil||!a.ReceiptKey.Equal(currentKey)||check(final)!=nil{return zero,ErrUnavailable}
  if lifecycleRequired{
   fresh,e:=a.Lifecycle.CurrentDOOBrLifecycle(ctx,r,x.Fence,clock())
-  if e!=nil||!r09LifecycleValid(r,x.Fence,fresh,clock())||!r09Stable(lifecycle,fresh)||fresh.ExpiresAt.Before(expiry){return zero,ErrUnauthorized}
+  if e!=nil||!r09LifecycleValid(r,x.Fence,fresh,clock())||!r09Stable(lifecycle,fresh)||fresh.ExpiresAt.Before(expiry)||!r06Recheck(ctx)||!r06Serving(ctx){return zero,ErrUnauthorized}
  }
  after:=clock();if after.Before(final)||!after.Before(expiry)||ctx.Err()!=nil||a.Evaluator.Trust.Verify(x.Policy.Manifest,after)!=nil{return zero,ErrUnavailable}
  current,ferr:=a.Publications.Load(ctx,a.PublicationScope);if ferr!=nil||!r03SameFence(current,x.Fence)||!clock().Before(expiry)||ctx.Err()!=nil{return zero,ErrUnavailable}

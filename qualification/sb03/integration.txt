@@ -1,0 +1,8 @@
+=== RUN   TestSB03ActualCanonicalAccountLifecycle
+--- PASS: TestSB03ActualCanonicalAccountLifecycle (0.65s)
+=== RUN   TestSS03Actual420IDProfileLifecycle
+--- PASS: TestSS03Actual420IDProfileLifecycle (0.59s)
+=== RUN   TestSSOClientAndRequestValidation
+--- PASS: TestSSOClientAndRequestValidation (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/420id	2.271s

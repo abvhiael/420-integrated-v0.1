@@ -1,0 +1,161 @@
+{
+  "schema": "420compliance-comp-r10-acceptance/v1",
+  "milestone": "COMP-R10",
+  "status": "QUALIFIED_CONTROLLED_REPOSITORY_SCOPE_AWAITING_MERGE",
+  "scope": "CONTROLLED_REPOSITORY_CONSUMER_POLICY",
+  "qualified_sha": "f62ed30913e5efccd9967ea82f05992d1125b9ac",
+  "criteria": [
+    {
+      "id": "R10-Q01",
+      "criterion": "420Travel reviewed informational guidance",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC056TravelSourcedPublicGuidance; TestC057TravelPresencePrivacyExpiryAndSeparation; TestR10TravelGuidance. Current policy, effective period and reviewed-only content; expired or unknown guidance suppressed."
+    },
+    {
+      "id": "R10-Q02",
+      "criterion": "Maps geographic applicability and privacy",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR10PolicyFilteredHTTP; TestPrivatePlaceNeverSerialized; TestLocationRepositoryToSDK. Shared public projection suppresses withheld, approximate private coordinates and withdrawn places."
+    },
+    {
+      "id": "R10-Q03",
+      "criterion": "420Location independent place, region and jurisdiction binding",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR10ConsumerPolicy and R03 runtime: signed provider evidence; exact tenant/consumer/challenge/place/version/geography/mapping and fence validation."
+    },
+    {
+      "id": "R10-Q04",
+      "criterion": "420Search prohibited/revoked discovery withdrawal",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR10ConsumerPolicy; BnB R14 signed Search/Location consumer revision withdrawal, restart, rotation and revoked discovery handoff tests."
+    },
+    {
+      "id": "R10-Q05",
+      "criterion": "420BnB property eligibility, licence, host and guest authority",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "PostgreSQL BnB R10 policy fence, BNB-2.12 independent licence/guest claim and revoked booking denial, R7 controller and location/proof-expiry tests. Booking request, acceptance, invoice and finality now recheck the stored authority fence."
+    },
+    {
+      "id": "R10-Q06",
+      "criterion": "Withdrawal and version changes",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R10 exact version/fence and disposition rejection; BnB policy revision withdrawal/reissue and place-proof replacement."
+    },
+    {
+      "id": "R10-Q07",
+      "criterion": "Geographic mismatch and cross-tenant isolation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R10 per-consumer wrong-geography, wrong-tenant, wrong-consumer, mapping and binding rejection; actual R03 route authorization."
+    },
+    {
+      "id": "R10-Q08",
+      "criterion": "Cache invalidation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Fresh no-store public reads; BnB transactional projection retraction on changed policy, current eligibility and signed revision checks."
+    },
+    {
+      "id": "R10-Q09",
+      "criterion": "Expiry and downstream outage",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R10 expiry/staleness, Travel and public HTTP outage, BnB expiry/withdrawal tests and bounded database outage response."
+    },
+    {
+      "id": "R10-Q10",
+      "criterion": "Informational content is nontransactional",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Travel transaction_authorized=false, shared public projection and BnB discovery booking_enabled=false. Separate BnB authority remains mandatory; no purchase, cannabis delivery or regulated transaction executed."
+    }
+  ],
+  "qualification": {
+    "distinct_top_level": 11,
+    "subtests": 46,
+    "bnb_tests": 44,
+    "required_failed": 0,
+    "required_skipped": 0,
+    "initial": {
+      "sha": "7d927339405bd117d613cea54565ade6259a65a5",
+      "run": 51449362283,
+      "job": 158986624181,
+      "artifact": 17712332451,
+      "conclusion": "failure",
+      "passed_top_level": 10,
+      "passed_subtests": 46,
+      "failed_test": "TestR03OperationalCompositionAndIndependentRecovery",
+      "bnb_step": "skipped",
+      "zip_sha256": "e2e7b3e75aa7680d5e1d782afd0ae218b7d0344ce81128e992d642b64a8c2c70"
+    },
+    "final": {
+      "sha": "f62ed30913e5efccd9967ea82f05992d1125b9ac",
+      "run": 51450233711,
+      "job": 158989548293,
+      "artifact": 17711759394,
+      "conclusion": "success",
+      "top_level": 1,
+      "subtests": 0,
+      "bnb_tests": 44,
+      "bnb_warnings": 1,
+      "zip_sha256": "c6afda6ecc0b1c7848c5ab2a0daf14127045ed4551c13ec0ef146e9d91739c74"
+    },
+    "inherited": {
+      "from_run": 51449362283,
+      "top_level": 10,
+      "subtests": 46,
+      "tests": [
+        "TestC056TravelSourcedPublicGuidance",
+        "TestC057TravelPresencePrivacyExpiryAndSeparation",
+        "TestLocationRepositoryToSDK",
+        "TestPrivatePlaceNeverSerialized",
+        "TestPublicEndpointsAndReadiness",
+        "TestR10ConsumerPolicy",
+        "TestR10PolicyFilteredHTTP",
+        "TestR10TravelGuidance",
+        "TestRM08RegionalApprovalWireAndDenials",
+        "TestVersionedPublicRoutesAndValidation"
+      ],
+      "scope": "Candidate diff changes only R03 scoped route allowlist and its runtime test, BnB test files and workflow selection; standalone public/consumer implementation unchanged."
+    },
+    "workflow_validation_failure": {
+      "run": 51450119383,
+      "sha": "354015a1013252a75100a21074867fb106452adc",
+      "jobs": 0,
+      "conclusion": "failure",
+      "correction": "Malformed workflow selector corrected at final candidate."
+    },
+    "archive": {
+      "commit": "1f1af802cd0c0fd0db9fc72b0d10515b5bd356d1",
+      "path": "qualification/f62ed30913e5efccd9967ea82f05992d1125b9ac/comp-r10",
+      "retention_run": 51451226481,
+      "retention_job": 158992896988,
+      "internal_checksums": 17,
+      "outer_checksums": 2,
+      "independent_zip_readback": "BOTH_SHA256_MATCH; independently downloaded original ZIPs and verified internal member checksums and test results; archive workflow also verified repository readback",
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "boundaries": {
+    "external_c09_c10": "OPEN",
+    "full_disaster_recovery": "OPEN",
+    "legal_review": "INDEPENDENT_HUMAN_REVIEW_REQUIRED",
+    "provider_implementation": "Real independent broker must implement consumer-discovery-policy; approved provider endpoints, credentials, tenant scopes and current legal sources required. Live BnB migration and review/reissue of historical approvals remain open.",
+    "qualification_limit": "Controlled local signed runtime and HTTP consumer fixtures; PostgreSQL-backed BnB policy and discovery tests, no live transaction. Guest-fence unit/integration and existing booking-denial tests are not a complete production booking/payment journey. Search qualification covers Compliance discovery interface and the existing BnB Search/Location signed consumer, not every generic Search domain. Unmanaged historical nonproduction compatibility preserved.",
+    "policy_activation": false,
+    "production_enabled": false,
+    "regulated_goods": false
+  },
+  "ci": {
+    "qualification_runs": [
+      51449362283,
+      51450233711
+    ],
+    "workflow_validation_failure_run": 51450119383,
+    "archive_only_run": 51451226481,
+    "manual_dispatches": 0,
+    "unaffected_results_reused": true,
+    "external_workers_builds": "Unrelated reeferreview, doobtube, 420-integrated-explorer and 420-integrated-status Workers Builds skipped on implementation-only pushes; failed on qualification candidate pushes. No Cloudflare cancellation capability available; no cancellation claimed."
+  },
+  "closeout": {
+    "disposition": "AWAITING_REVIEW_AND_MERGE",
+    "next_milestone": "COMP-R11",
+    "production_release": false
+  }
+}

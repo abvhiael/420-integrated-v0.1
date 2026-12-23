@@ -23,7 +23,7 @@ func TestSafeOfficialIngestion(t *testing.T){
  }
  for _,tc:=range cases{t.Run(tc.name,func(t *testing.T){x:=&SourceFetcher{Client:&http.Client{Transport:good(tc.body,tc.status,tc.typ)}};_,err:=x.Fetch(context.Background(),p,"","",now);if !errors.Is(err,tc.want){t.Fatalf("got %v want %v",err,tc.want)}})}
  notModified:=&SourceFetcher{Client:&http.Client{Transport:good("",304,"")}}
- result,err:=notModified.Fetch(context.Background(),p,"","",now)
+ result,err:=notModified.Fetch(context.Background(),p,"v1","",now)
  if err!=nil||!result.NotModified||len(result.Body)!=0{t.Fatal("bad conditional response",err)}
  pdf:=&SourceFetcher{Client:&http.Client{Transport:good("%PDF-1.7\n",200,"application/pdf")}}
  result,err=pdf.Fetch(context.Background(),p,"","",now);if err!=nil||!bytes.HasPrefix(result.Body,[]byte("%PDF-")){t.Fatal("valid PDF rejected",err)}

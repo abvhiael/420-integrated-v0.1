@@ -3,6 +3,7 @@ package complianceauth
 import (
  "crypto/sha256"
  "encoding/hex"
+ "encoding/json"
  "errors"
  "sort"
  "strings"
@@ -56,6 +57,7 @@ func validateAffected(xs []string) bool {
  for _,x:=range xs {if strings.TrimSpace(x)!=x || x=="" || len(x)>128 || seen[x] {return false};seen[x]=true}
  return true
 }
+func cloneIntake(i ChangeIntake)ChangeIntake{i.Apps=append([]string(nil),i.Apps...);i.Regions=append([]string(nil),i.Regions...);i.Rules=append([]string(nil),i.Rules...);return i}
 func (q *ChangeIntakeQueue) Enqueue(item ChangeIntake) (ChangeIntake,error) {
  if q==nil || item.SourceID=="" || !digestValid(item.SnapshotDigest) || item.ChangeType=="" || !validSeverity(item.Severity) ||
  !validateAffected(item.Apps) || !validateAffected(item.Regions) || !validateAffected(item.Rules) ||
@@ -63,15 +65,16 @@ func (q *ChangeIntakeQueue) Enqueue(item ChangeIntake) (ChangeIntake,error) {
  len(item.OwnerID)>128 || item.State!="" || item.AcknowledgedBy!="" || !item.AcknowledgedAt.IsZero() ||
  item.PolicyAuthorized {return ChangeIntake{},ErrInvalidIntake}
  // The exact normalized key is stable for replay suppression; no arbitrary caller-chosen ID.
- identity:=strings.Join([]string{item.SourceID,item.SnapshotDigest,item.ChangeType,string(item.Severity),strings.Join(item.Apps,","),strings.Join(item.Regions,","),strings.Join(item.Rules,","),item.EffectiveAt.UTC().Format(time.RFC3339Nano)},"\x00")
+ item=cloneIntake(item);sort.Strings(item.Apps);sort.Strings(item.Regions);sort.Strings(item.Rules)
+ identity,_:=json.Marshal(struct{Source,Snapshot,Type,Severity string;Apps,Regions,Rules []string;Effective string}{item.SourceID,item.SnapshotDigest,item.ChangeType,string(item.Severity),item.Apps,item.Regions,item.Rules,item.EffectiveAt.UTC().Format(time.RFC3339Nano)})
  sum:=sha256.Sum256([]byte(identity))
  item.ID=hex.EncodeToString(sum[:])
  item.State="PENDING_REVIEW"
  q.mu.Lock();defer q.mu.Unlock()
  if q.items==nil {q.items=map[string]ChangeIntake{}}
- if old,ok:=q.items[item.ID];ok{return old,nil}
+ if old,ok:=q.items[item.ID];ok{if old.OwnerID!=item.OwnerID{return ChangeIntake{},ErrIntakeConflict};return cloneIntake(old),nil}
  q.items[item.ID]=item
- return item,nil
+ return cloneIntake(item),nil
 }
 func (q *ChangeIntakeQueue) Acknowledge(id,actor string,at time.Time)(ChangeIntake,error){
  if q==nil || id=="" || actor=="" || at.IsZero(){return ChangeIntake{},ErrInvalidIntake}
@@ -85,13 +88,13 @@ func (q *ChangeIntakeQueue) Acknowledge(id,actor string,at time.Time)(ChangeInta
  item.AcknowledgedAt=at
  item.PolicyAuthorized=false
  q.items[id]=item
- return item,nil
+ return cloneIntake(item),nil
 }
 func (q *ChangeIntakeQueue) PendingFor(owner string) []ChangeIntake{
  if q==nil||owner=="" {return nil}
  q.mu.Lock();defer q.mu.Unlock()
  out:=[]ChangeIntake{}
- for _,i:=range q.items {if i.OwnerID==owner && i.State=="PENDING_REVIEW"{out=append(out,i)}}
+ for _,i:=range q.items {if i.OwnerID==owner && i.State=="PENDING_REVIEW"{out=append(out,cloneIntake(i))}}
  sort.Slice(out,func(a,b int)bool{return out[a].ID<out[b].ID})
  return out
 }

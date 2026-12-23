@@ -56,19 +56,23 @@ type NormalizedProvision struct {
 // amendment or source document. Status and effective dates must come from reviewed evidence.
 func NormalizeProvisions(src ProvisionSource,amendments []AmendmentSource,at time.Time)(NormalizedProvision,error){
  if src.SourceID==""||src.Locator==""||src.InstrumentID==""||src.StatusAuthorityRef==""||!digestValid(src.SourceDigest)||strings.TrimSpace(src.OriginalText)==""||at.IsZero(){return NormalizedProvision{},ErrUnverifiedLegalStatus}
+ if len(amendments)>128||(!src.EffectiveUntil.IsZero()&&(src.EffectiveFrom.IsZero()||!src.EffectiveFrom.Before(src.EffectiveUntil))){return NormalizedProvision{},ErrUnverifiedLegalStatus}
  if !legalStatusValid(src.Status){return NormalizedProvision{},ErrUnverifiedLegalStatus}
  if src.Status==StatusInForce && (src.EffectiveFrom.IsZero()||at.Before(src.EffectiveFrom)||(!src.EffectiveUntil.IsZero()&&!at.Before(src.EffectiveUntil))){return NormalizedProvision{},ErrUnverifiedLegalStatus}
  out:=NormalizedProvision{SourceID:src.SourceID,SourceDigest:src.SourceDigest,Locator:src.Locator,InstrumentID:src.InstrumentID,OriginalText:src.OriginalText,NormalizedText:strings.Join(strings.Fields(src.OriginalText)," "),Status:src.Status,StatusAuthorityRef:src.StatusAuthorityRef,EffectiveFrom:src.EffectiveFrom,EffectiveUntil:src.EffectiveUntil,EligibleForPolicy:src.Status==StatusInForce}
- seen:=make(map[string]bool)
+ seen:=make(map[string]bool);active:=false
  for _,a:=range amendments{
   if a.AmendmentID==""||a.ReplacesLocator!=src.Locator||a.StatusAuthorityRef==""||strings.TrimSpace(a.OriginalText)==""||!digestValid(a.SourceDigest)||!legalStatusValid(a.Status)||seen[a.AmendmentID]{return NormalizedProvision{},fmt.Errorf("%w: invalid amendment",ErrUnverifiedLegalStatus)}
+  if !a.EffectiveUntil.IsZero()&&(a.EffectiveFrom.IsZero()||!a.EffectiveFrom.Before(a.EffectiveUntil)){return NormalizedProvision{},ErrUnverifiedLegalStatus}
   seen[a.AmendmentID]=true
   out.Amendments=append(out.Amendments,a)
   // An amendment can only supersede prior policy after separately evidenced
   // in-force activation; pending amendments cannot modify normalized source text.
   if a.Status==StatusInForce {
    if a.EffectiveFrom.IsZero()||at.Before(a.EffectiveFrom)||(!a.EffectiveUntil.IsZero()&&!at.Before(a.EffectiveUntil)){return NormalizedProvision{},ErrUnverifiedLegalStatus}
+   if active||src.Status!=StatusInForce{return NormalizedProvision{},ErrUnverifiedLegalStatus};active=true
    out.NormalizedText=strings.Join(strings.Fields(a.OriginalText)," ")
+   if a.EffectiveFrom.After(out.EffectiveFrom){out.EffectiveFrom=a.EffectiveFrom};if !a.EffectiveUntil.IsZero()&&(out.EffectiveUntil.IsZero()||a.EffectiveUntil.Before(out.EffectiveUntil)){out.EffectiveUntil=a.EffectiveUntil}
   } else if a.Status==StatusUnknown {out.EligibleForPolicy=false}
  }
  return out,nil

@@ -57,3 +57,8 @@ Start **C09.1** from the canonical roadmap when approved infrastructure accounts
 ## COMP-R03 repository runtime handoff
 
 The canonical executable and local deployment package now exist and passed their repository qualification. See [COMP-R03 acceptance](qualification/COMP-R03-acceptance.json) and [operational configuration contract](COMP-R03-RUNTIME.md). C09/C10 remain open: independently operated authority broker, managed signing and reviewer grants, real source/archive and notification providers, separate protected recovery infrastructure, deployed consumer acceptance and regulatory approvals must be provided and qualified. The disposable local providers and PostgreSQL clusters certify software composition only, not those external authorities. Remaining repository remediation, including COMP-R04 through COMP-R16, is not moved into testnet solely because this runtime exists.
+
+
+## COMP-R04 controlled source lifecycle handoff
+
+The source preparation pipeline is qualified against controlled fixtures only. See [COMP-R04 acceptance](qualification/COMP-R04-acceptance.json) and [source lifecycle contract](COMP-R04-SOURCE-LIFECYCLE.md). C09.3 remains OPEN for real federal/BC/Vancouver, applicable Indigenous and venue-specific current-law sources; independently appointed and scoped evidence authorities, approved publisher terms, source-specific parser qualification for live formats, externally retained head witness and deployed immutable archive are not supplied by local fixtures. No AI or automated source collection can authorize policy; all C09/C10 approval and production gates remain OPEN.

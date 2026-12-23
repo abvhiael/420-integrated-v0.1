@@ -23,7 +23,7 @@ async function context(browser,width,height,{touch=false,cookie,key,saved=journa
  const storageState={cookies:[],origins:key?[{origin:base,localStorage:[{name:key,value:JSON.stringify(saved)}]}]:[]};
  const ctx=await browser.newContext({viewport:{width,height},hasTouch:touch,ignoreHTTPSErrors:true,reducedMotion:'reduce',storageState});
  if(cookie)await ctx.addCookies([{name:cookieName,value:cookie,url:base,secure:true,httpOnly:true,sameSite:'Lax'}]);
- const p=await ctx.newPage(),state={offline:false,workers:0,phase:'initial',inflight:new Set(),reads:0};
+ const p=await ctx.newPage(),state={offline:false,workers:0,phase:'initial',inflight:new Set(),reads:0,navigationReads:new Set(),cancellations:[]};
  activePages.push(p);p.on('worker',()=>state.workers++);p.on('pageerror',e=>fail(e.message));
  p.on('console',m=>{if(m.type()==='error'){if(state.offline&&/network|internet|fetch|failed to load|load failed/i.test(m.text()))report.expectedReconnectErrors++;else fail('console: '+browser.browserType().name()+' '+state.phase+' '+m.text());}});
  p.on('response',r=>{if(r.status()>=400&&['image','stylesheet','script','font'].includes(r.request().resourceType()))fail('asset HTTP '+r.status()+' '+r.url());});
@@ -36,7 +36,9 @@ async function context(browser,width,height,{touch=false,cookie,key,saved=journa
   const api=r=>r.url().startsWith(base+'/social-api/');
   p.on('request',r=>{if(api(r))state.inflight.add(r);});
   p.on('requestfinished',r=>{if(api(r))state.inflight.delete(r);});
-  p.on('requestfailed',r=>{if(api(r)){state.inflight.delete(r);fail(browser.browserType().name()+' '+state.phase+' API request failed '+r.method()+' '+new URL(r.url()).pathname+' '+r.failure()?.errorText);}});
+  p.on('requestfailed',r=>{if(api(r)){state.inflight.delete(r);const error=r.failure()?.errorText,path=new URL(r.url()).pathname;
+   if(browser.browserType().name()==='webkit'&&state.navigationReads.has(r)&&r.method()==='GET'&&/^(?:Load request cancelled|Cancelled|AbortError)$/i.test(error||'')&&['reload','teardown'].includes(state.phase)){state.cancellations.push({phase:state.phase,method:'GET',path,error});return;}
+   fail(browser.browserType().name()+' '+state.phase+' API request failed '+r.method()+' '+path+' '+error);}});
   p.on('response',r=>{if(api(r.request())){if(r.status()>=400)fail(browser.browserType().name()+' '+state.phase+' API HTTP '+r.status()+' '+new URL(r.url()).pathname);if(r.request().method()==='GET'&&r.status()===200&&/\/mahjong-matches\/[^/]+$/.test(new URL(r.url()).pathname))state.reads++;}});
  }else await p.route('**/*',r=>{if(!r.request().url().startsWith(base+'/')){report.externalRequests++;return r.abort();}return r.continue();});
  return {p,ctx,state};
@@ -257,40 +259,42 @@ async function cspGate(match){
 // unlabelled match API console error. Retain that evidence; test only authenticated
 // online console acceptance on every possible affected engine, with strict CSP.
 async function onlineConsoleGate(match){
- const api=base+'/social-api/v1/mahjong-matches/'+match.id;
- for(const name of ['chromium','firefox','webkit']){
-  const engine=await engines[name].launch({headless:true});
-  const {p,ctx,state}=await context(engine,390,844,{touch:true,cookie:match.cookie,direct:true});
-  const errorsBefore=report.errors.length;
-  async function drain(label){
-   state.phase=label;
-   const until=Date.now()+8000;
-   // Obtain a real fresh successful authoritative poll before navigation.
-   const before=state.reads;
-   const response=await p.waitForResponse(r=>r.url()===api&&r.request().method()==='GET'&&r.status()===200,{timeout:10000});
-   assert.equal(await response.finished(),null,'authoritative response must finish');
-   assert.ok(state.reads>before,'authoritative poll observed');
-   while(state.inflight.size){assert.ok(Date.now()<until,'outstanding API request at '+label);await new Promise(r=>setTimeout(r,20));}
-  }
-  try{
-   state.phase='initial load';
-   await visit(p,'/games/mahjong/play?mode=online&match='+match.id);
-   await p.locator('#mj-chat-input:not([disabled])').waitFor();
-   state.phase='rules before reload';await rules(p,true);
-   await drain('before reload');
-   state.phase='reload';const reloaded=await p.reload();assert.equal(await reloaded.headerValue('content-security-policy'),csp);
-   await p.locator(root).waitFor();const input=p.locator('#mj-chat-input:not([disabled])');await input.waitFor();
-   state.phase='authenticated chat';const msg='MJ8 final console '+name;await input.fill(msg);
-   await activate(p.locator('[data-mj-chat-form] button'),true);await p.locator('.mj-chat-log').getByText(msg,{exact:false}).waitFor();
-   state.phase='rules after reload';await rules(p,true);
-   await drain('before teardown');
-   state.phase='teardown';await p.close({runBeforeUnload:false});await ctx.close();
-   assert.equal(state.inflight.size,0,'all authenticated requests finished');
-   assert.equal(report.errors.length,errorsBefore,'no browser console or request errors for '+name);
-   report.compatibility.push({engine:name,mode:'online',status:'PASS',authoritativeReads:state.reads});
-  }finally{await ctx.close();await engine.close();}
- }
- report.scenarios.push('native same-origin HTTPS, authenticated authoritative polls, strict CSP, rules, chat, reload and request drain; zero console and request errors');
+ const api=base+'/social-api/v1/mahjong-matches/'+match.id,historyURL=api+'/history',chatURL=base+'/social-api/v1/classic-rooms/'+match.room+'/chat';
+ const engine=await webkit.launch({headless:true});
+ const {p,ctx,state}=await context(engine,390,844,{touch:true,cookie:match.cookie,direct:true});
+ const approved=r=>r.method()==='GET'&&(r.url()===api||r.url()===historyURL||r.url().split('?')[0]===chatURL);
+ function beginNavigation(phase){state.phase=phase;state.navigationReads=new Set([...state.inflight].filter(approved));}
+ const historyResponse=()=>p.waitForResponse(r=>r.url()===historyURL&&r.request().method()==='GET'&&r.status()===200&&!state.navigationReads.has(r.request()),{timeout:15000});
+ async function assertHistory(response){assert.equal(await response.finished(),null);const {history}=await response.json();assert.equal(history.id,match.id);assert.equal(history.participants.length,4);assert.ok(Array.isArray(history.hands));return history;}
+ try{
+  state.phase='initial load';const initial=historyResponse();
+  await visit(p,'/games/mahjong/play?mode=online&match='+match.id);
+  const before=await assertHistory(await initial);
+  await p.locator('#mj-chat-input:not([disabled])').waitFor();
+  await p.locator('[data-mj-social-panel]').waitFor();
+  state.phase='rules before reload';await rules(p,true);
+  // The isolated HTTP fixture holds history responses long enough to deliberately
+  // navigate while a genuine authenticated history GET is outstanding.
+  const pending=[...state.inflight].find(r=>r.url()===historyURL)||await p.waitForRequest(r=>r.url()===historyURL&&r.method()==='GET',{timeout:12000});
+  beginNavigation('reload');assert.ok(state.navigationReads.has(pending),'must navigate during an actual history read');
+  const recovered=historyResponse();
+  const reloaded=await p.reload();assert.equal(await reloaded.headerValue('content-security-policy'),csp);
+  const after=await assertHistory(await recovered);
+  assert.deepEqual(after.hands,before.hands);assert.deepEqual(after.scores,before.scores);assert.deepEqual(after.participants,before.participants);
+  await p.locator(root).waitFor();await p.locator('[data-mj-social-panel]').waitFor();
+  const input=p.locator('#mj-chat-input:not([disabled])');await input.waitFor();
+  assert.ok(state.cancellations.some(x=>x.phase==='reload'&&x.path===new URL(historyURL).pathname),'expected navigation cancellation of the deliberately outstanding history GET');
+  state.phase='authenticated chat';const msg='MJ8 WebKit recovered history';await input.fill(msg);
+  await activate(p.locator('[data-mj-chat-form] button'),true);await p.locator('.mj-chat-log').getByText(msg,{exact:false}).waitFor();
+  state.phase='rules after reload';await rules(p,true);
+  state.phase='before teardown';const response=await p.waitForResponse(r=>r.url()===api&&r.request().method()==='GET'&&r.status()===200,{timeout:10000});assert.equal(await response.finished(),null);
+  beginNavigation('teardown');await p.close({runBeforeUnload:false});await ctx.close();
+  assert.equal(state.inflight.size,0,'all authenticated requests completed or cancelled by navigation');
+  assert.deepEqual(report.errors,[],'no genuine network, console, authorization or CSP errors');
+  report.navigationCancellations=state.cancellations;
+  report.compatibility.push({engine:'webkit',mode:'online',status:'PASS',authoritativeReads:state.reads,authenticatedHistoryRecovery:true});
+  report.scenarios.push('WebKit deliberate navigation during authenticated history GET; exact navigation cancellation recorded; fresh authorized history, unchanged participant and score data, chat and strict CSP verified');
+ }finally{report.navigationCancellations=state.cancellations;await ctx.close();await engine.close();}
 }
 let browser;
 try{

@@ -33,6 +33,9 @@ func TestMJ8ResponsiveBrowser(t *testing.T){
   w.Header().Set("Content-Security-Policy",csp)
   w.Header().Set("X-Content-Type-Options","nosniff")
   if strings.HasPrefix(r.URL.Path,"/social-api/"){
+   if os.Getenv("MJ8_CONSOLE_ONLY")=="1"&&r.Method=="GET"&&strings.HasPrefix(r.URL.Path,"/social-api/v1/mahjong-matches/")&&strings.HasSuffix(r.URL.Path,"/history"){
+    select{case <-r.Context().Done():return;case <-time.After(1500*time.Millisecond):}
+   }
    r.URL.Path=strings.TrimPrefix(r.URL.Path,"/social-api");r.Host="bonggoggles.420integrated.org";r.Header.Set("X-Forwarded-Proto","https")
    if r.Method!="GET"{r.Header.Set("Origin","https://bonggoggles.420integrated.org")}
    h.ServeHTTP(w,r);return
@@ -50,7 +53,7 @@ func TestMJ8ResponsiveBrowser(t *testing.T){
   t.Run("Console",func(t *testing.T){
    v:=mjStart(t,h,cookies,4)
    raw:=mjReadRaw(t,store.DB,v.ID);if raw.Phase!="playing"{t.Fatal("unexpected immediate settlement")}
-   run(t,"MJ8_MATCHES",[]map[string]string{{"id":v.ID,"cookie":cookies[raw.Hand.Turn].Value}},5*time.Minute)
+   run(t,"MJ8_MATCHES",[]map[string]string{{"id":v.ID,"room":v.RoomID,"cookie":cookies[raw.Hand.Turn].Value}},5*time.Minute)
   })
   return
  }

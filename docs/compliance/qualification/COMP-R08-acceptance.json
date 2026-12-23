@@ -1,7 +1,7 @@
 {
   "schema": "420compliance-comp-r08-acceptance/v1",
   "milestone": "COMP-R08",
-  "status": "QUALIFIED_CONTROLLED_CANONICAL_SERVICE_BOUNDARY",
+  "status": "CLOSED_CONTROLLED_CANONICAL_SERVICE_BOUNDARY",
   "scope": "CONTROLLED_REPOSITORY_CANONICAL_SERVICE_BOUNDARY",
   "qualified_sha": "f99528217823715217d2bb11bd09f419250ab0e4",
   "criteria": [
@@ -166,7 +166,12 @@
     "external_workers_builds": "Final candidate reports four unrelated failed external Cloudflare checks: 420-integrated-explorer, doobtube, 420-integrated-status, reeferreview. No connected Cloudflare controls; no cancellation claimed."
   },
   "closeout": {
-    "disposition": "QUALIFIED_REPOSITORY_SCOPE_PENDING_MERGE",
+    "pr": 1763,
+    "merged_sha": "5d35fa52164f770f14e959fb13825e2825628b5c",
+    "reviewed_head_sha": "35cd69eaae671b3bd42994398c892f50ec0e8d37",
+    "verified_pr_files": 21,
+    "all_pr_files_preserved_in_merge": true,
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
     "next_milestone": "COMP-R09",
     "production_release": false
   }

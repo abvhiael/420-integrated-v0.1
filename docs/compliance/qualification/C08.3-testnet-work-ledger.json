@@ -236,11 +236,14 @@
   },
   "repository_canonical_integration": {
     "milestone": "COMP-R08",
-    "status": "QUALIFIED_CONTROLLED_CANONICAL_SERVICE_BOUNDARY",
+    "status": "CLOSED_CONTROLLED_CANONICAL_SERVICE_BOUNDARY",
     "acceptance_register": "docs/compliance/qualification/COMP-R08-acceptance.json",
     "qualified_sha": "f99528217823715217d2bb11bd09f419250ab0e4",
     "archive_commit": "96b90ee4e3be33a9635afc118684c6c5bbfba2e2",
     "external_authority_acceptance": "OPEN",
-    "release_permission": false
+    "release_permission": false,
+    "merged_sha": "5d35fa52164f770f14e959fb13825e2825628b5c",
+    "pr": 1763,
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY"
   }
 }

@@ -15,7 +15,8 @@ from doobr.compliance_policy import ComplianceTrust
 from doobr.public_discovery import Publisher,RegionalApproval,REGION,HANDOFF,enc,request_digest
 from doobr.runtime import Config,Dependencies,make_app
 from doobr.signed_authority import canonical,b64
-from doobr.storage.persistence import connect_checked
+from doobr.storage.persistence import connect_checked,provision,migrate,runtime_connector
+from psycopg.conninfo import make_conninfo
 from doobr.storage.tests import test_rm05_lifecycle as rm05
 
 def rawpub(k):return k.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)
@@ -69,6 +70,17 @@ class Authority:
         return self.last
 
 class Database(rm05.RM05):
+    @classmethod
+    def setUpClass(cls):
+        # Separate least-privilege fixture login when RM06 and RM08 run together.
+        cls.name="doobr_rm05";cls.dsn=os.environ["RM05_ADMIN_DSN"]
+        with connect_checked(cls.dsn,cls.name) as db:
+            provision(db)
+            with db.cursor() as c:
+                c.execute("CREATE ROLE doobr_ci_rm08 LOGIN PASSWORD 'ci-only-password' NOINHERIT NOSUPERUSER NOBYPASSRLS")
+                c.execute("GRANT doobr_runtime TO doobr_ci_rm08")
+            migrate(db)
+        cls.connect=staticmethod(runtime_connector(make_conninfo(cls.dsn,user="doobr_ci_rm08"),cls.name))
     def setUp(self):
         super().setUp()
         self.at=datetime.fromtimestamp((int(time.time())//30)*30+5,timezone.utc)

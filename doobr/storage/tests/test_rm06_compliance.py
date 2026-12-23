@@ -24,6 +24,7 @@ from doobr.tracking import permission_change,record_location
 from doobr.returns import transition_return
 from doobr.navigation import navigate
 from doobr.storage.crypto import encrypt_field
+from doobr.rm11_privacy import KMS
 from doobr.storage.persistence import connect_checked
 from doobr.storage.tests import test_rm05_lifecycle as rm05
 from doobr.storage.tests.financial_fixture import Fixture as FinancialFixture
@@ -126,6 +127,15 @@ class Paid:
     def verify_prepaid(self,*,seller_ref,order_ref,at):
         return PrepaidProof(seller_ref,order_ref,"synthetic-"+order_ref,100,"CAD",True,False,at)
 
+class FixtureKMSWire:
+    """Synthetic scoped key authority; the real KMS validates bindings and encrypts."""
+    def request(self,request):
+        assert set(request)=={"schema","scope","version","challenge"}
+        assert request["schema"]=="doobr-kms-key/v1" and len(request["challenge"])==64
+        version=request["version"] or "r06-fixture-v1"
+        key=hashlib.sha256(canonical([request["scope"],version,"CI-ONLY"])).digest()
+        return dict(request=dict(request),version=version,key=base64.b64encode(key).decode(),active=True,revoked=False)
+
 class RM06(rm05.RM05):
     """Inherit six affected RM05 tests; verified-mode cases below add real receipts."""
     def verified(self,entry="API"):
@@ -135,6 +145,7 @@ class RM06(rm05.RM05):
         self.connect=bind_connector(self.connect,self.gate)
         self.finance=FinancialFixture();self.addCleanup(self.finance.close)
         self.connect.financial_authority=self.finance.authority
+        self.connect.privacy_keys=KMS(FixtureKMSWire())
         self.mode("VERIFIED")
     def mode(self,value,suspended=False):
         with connect_checked(self.dsn,self.name) as db,db.cursor() as c:

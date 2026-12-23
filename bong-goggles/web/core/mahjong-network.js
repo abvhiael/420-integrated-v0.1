@@ -1,6 +1,7 @@
 import {renderMahjongTabletop,bindMahjongTabletop} from './mahjong-tabletop.js';
 import {mountMahjongLobby,mjRequest,historyText} from './mahjong-social.js';
 const base='/social-api/v1/mahjong-matches',uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+export function acceptsMahjongRevision(current,next,id){return next?.id===id&&Number.isSafeInteger(next.revision)&&next.revision>0&&(!current||next.revision>=current.revision);}
 export function onlineMahjongView(m,social=null,chat=[],chatEnabled=false){
  const s=m.state,names=m.seats.map(x=>x.seat===s.seat?'You':x.difficulty?'Computer '+(x.seat+1)+' · '+x.difficulty:social?.participants?.find(p=>p.seat===x.seat)?.name||'Player '+(x.seat+1)),wind=i=>s.players[i].wind;
  const legalActions=s.actions.filter(x=>x.kind!=='discard').map(x=>({action:x.kind.includes('kong')?'kong':x.kind,label:[x.kind,...x.faces].join(' '),command:x.command,number:s.handNumber,expectedRevision:m.revision}));
@@ -24,7 +25,7 @@ export function mountMahjongOnline(root,w,params){
  w.addEventListener('pagehide',hide);w.addEventListener('pageshow',resume);
  function lose(e){if(!alive||controller?.signal.aborted)return;if(e.status===401||e.status===403||e.status===404){current=null;pending=null;binding=null;root.innerHTML='<main class="mj-fullscreen" data-mj-local-route><section class="mj-rule-content"><p data-mj-network-status role="status"></p><a href="/social-api/auth/start">Sign in</a> · <a href="/games/mahjong">Local Mahjong</a></section></main>';message(e.message);dispose();return;}message(e.message);}
  function decorated(){return onlineMahjongView(current,social,chat,chatEnabled);}
- function accept(m){if(!alive||!main())return;if(m.id!==id||current&&m.revision<current.revision)return;const actorChanged=current&&current.state.seat!==m.state.seat;if(actorChanged){socialRead?.abort();socialRead=null;social=null;chat=[];chatAfter=0;chatEnabled=false;chatRequest=null;socialAt=0;socialKey='';main()?.querySelector('[data-mj-social-panel]')?.remove();}const changed=!current||actorChanged||current.revision!==m.revision;current=m;const v=decorated();
+ function accept(m){if(!alive||!main())return;if(!acceptsMahjongRevision(current,m,id))return;const actorChanged=current&&current.state.seat!==m.state.seat;if(actorChanged){socialRead?.abort();socialRead=null;social=null;chat=[];chatAfter=0;chatEnabled=false;chatRequest=null;socialAt=0;socialKey='';main()?.querySelector('[data-mj-social-panel]')?.remove();}const changed=!current||actorChanged||current.revision!==m.revision;current=m;const v=decorated();
   if(!binding){main().innerHTML=renderMahjongTabletop();binding=bindMahjongTabletop(root,{initialView:v,onAction:choice=>mutate(choice),onChat:sendChat,onAvatar:async avatar=>{await mjRequest(w,'/v1/mahjong-matches/rooms/'+current.roomId+'/people',{avatar});socialAt=0;await syncSocial();},onNext:n=>mutate({number:n,expectedRevision:current.revision,next:true}),onLeave:()=>{dispose();w.location.assign('/games/mahjong/play?mode=online');}});}else if(changed)binding.update(v);else message(v.status);
  }
  async function mutate(choice){if(mutating||pending||!current||!alive)throw Error('Please wait for synchronization.');mutating=true;try{

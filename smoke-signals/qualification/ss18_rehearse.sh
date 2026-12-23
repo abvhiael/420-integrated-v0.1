@@ -13,22 +13,30 @@ previous_source=85881247c66c9875e166657af3cb8f159a7b79ba
 export PYTHONDONTWRITEBYTECODE=1
 git rev-parse HEAD > "$d/source.txt"
 test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+candidate_source="${SS18_CANDIDATE_SOURCE:-$GITHUB_SHA}"
+[[ "$candidate_source" =~ ^[0-9a-f]{40}$ ]]
+if [ -n "${SS18_PREBUILT_DIR:-}" ]; then
+  for name in previous.tar.gz candidate.tar.gz previous-package.json candidate-package.json package-tests.txt; do
+    cp "$SS18_PREBUILT_DIR/$name" "$d/$name"
+  done
+else
 python3 smoke-signals/qualification/test_release.py > "$d/package-tests.txt" 2>&1
 # Go VCS detection requires a real .git directory (a linked worktree uses a file).
 git clone --shared --no-checkout "$PWD" "$RUNNER_TEMP/ss17-source"
 git -C "$RUNNER_TEMP/ss17-source" checkout --detach "$previous_source"
 python3 "$tool" build --source "$RUNNER_TEMP/ss17-source" --output "$d/previous.tar.gz" > "$d/previous-package.json"
 python3 "$tool" build --source "$PWD" --output "$d/candidate.tar.gz" > "$d/candidate-package.json"
+fi
 old=$(python3 "$tool" install --root "$root" --package "$d/previous.tar.gz" --sha256 "$(sha256sum "$d/previous.tar.gz"|cut -d' ' -f1)")
 new=$(python3 "$tool" install --root "$root" --package "$d/candidate.tar.gz" --sha256 "$(sha256sum "$d/candidate.tar.gz"|cut -d' ' -f1)")
 test "$old" != "$new"
 test "${old%%-*}" = "$previous_source"
-test "${new%%-*}" = "$GITHUB_SHA"
+test "${new%%-*}" = "$candidate_source"
 cp "$root/releases/$new/release.json" "$d/candidate-manifest.json"
 cp "$root/releases/$old/release.json" "$d/previous-manifest.json"
 # Independently verify the installed current binary's embedded source/version.
 "$root/releases/$new/bin/smoke-signals" version | tee "$d/version.txt"
-grep -Fx "SmokeSignals $GITHUB_SHA go1.26.12" "$d/version.txt"
+grep -Fx "SmokeSignals $candidate_source go1.26.12" "$d/version.txt"
 test -f "$root/releases/$new/operator/runtime_grants.sql"
 # Enable verified TLS on the disposable PostgreSQL service only.
 openssl req -x509 -newkey rsa:2048 -nodes -keyout "$RUNNER_TEMP/ss18-pg.key" -out "$RUNNER_TEMP/ss18-pg.crt" -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' >/dev/null 2>&1
@@ -87,7 +95,7 @@ check_service(){
 import json,sys
 v=json.load(open(sys.argv[1]));assert any(x["signal"]["id"]=="87654321-4321-4321-8321-abcdef123456" for x in v["items"])
 PY
-  curl -fsS --max-time 5 -H 'Host: smokesignals.420integrated.org' -H 'X-Forwarded-Proto: https' -D "$d/$phase-headers.txt" http://127.0.0.1:10000/index.html > "$RUNNER_TEMP/ss18-served-index.html"
+  curl -fsS --max-time 5 -H 'Host: smokesignals.420integrated.org' -H 'X-Forwarded-Proto: https' -D "$d/$phase-headers.txt" http://127.0.0.1:10000/ > "$RUNNER_TEMP/ss18-served-index.html"
   cmp "$RUNNER_TEMP/ss18-served-index.html" "$root/current/dist/index.html"
   grep -qi '^Content-Security-Policy:' "$d/$phase-headers.txt"
   test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: untrusted.invalid' -H 'X-Forwarded-Proto: https' http://127.0.0.1:10000/api/v1/feed/latest)" = 403

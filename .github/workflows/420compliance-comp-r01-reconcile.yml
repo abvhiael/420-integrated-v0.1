@@ -102,15 +102,33 @@ jobs:
           set -euo pipefail
           original="qualification/$ORIGINAL/comp-r01-exact-inventory"
           supplemental="qualification/$GITHUB_SHA/comp-r01-reconciliation"
-          test ! -e "$original"
-          test ! -e "$supplemental"
           mkdir -p "$original" "$supplemental"
-          cp /tmp/comp-r01-retain/original-* "$original/"
-          cp /tmp/comp-r01-retain/reconciliation.json /tmp/comp-r01-retain/summary.json /tmp/comp-r01-retain/reconciliation-sha.txt /tmp/comp-r01-retain/SHA256SUMS "$supplemental/"
-          git add -- "$original" "$supplemental"
-          git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "Retain COMP-R01 exact inventory and reconciliation [skip ci]"
+          retain() {
+            local src="$1" dst="$2"
+            if test -e "$dst"; then
+              cmp -s -- "$src" "$dst" || { echo "Conflicting existing evidence: $dst" >&2; return 1; }
+            else
+              cp -- "$src" "$dst"
+            fi
+            git add -f -- "$dst"
+          }
+          for name in original-inventory.zip original-job.log original-run.json; do
+            retain "/tmp/comp-r01-retain/$name" "$original/$name"
+          done
+          for name in reconciliation.json summary.json reconciliation-sha.txt SHA256SUMS; do
+            retain "/tmp/comp-r01-retain/$name" "$supplemental/$name"
+          done
+          while read -r digest name; do
+            name="${name#./}"
+            case "$name" in original-*) path="$original/$name";; *) path="$supplemental/$name";; esac
+            actual="$(git show ":$path" | sha256sum | cut -d' ' -f1)"
+            test "$actual" = "$digest"
+          done < /tmp/comp-r01-retain/SHA256SUMS
+          if ! git diff --cached --quiet; then
+            git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "Retain COMP-R01 exact inventory and reconciliation [skip ci]"
+            git push origin HEAD:refs/heads/qualification-evidence
+          fi
           archive="$(git rev-parse HEAD)"
-          git push origin HEAD:refs/heads/qualification-evidence
           git fetch origin refs/heads/qualification-evidence
           git merge-base --is-ancestor "$archive" FETCH_HEAD
           while read -r digest name; do

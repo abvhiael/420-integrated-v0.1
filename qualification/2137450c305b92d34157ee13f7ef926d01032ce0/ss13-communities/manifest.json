@@ -1,0 +1,15 @@
+{
+  "source": "2137450c305b92d34157ee13f7ef926d01032ce0",
+  "runId": 51220520024,
+  "artifactId": 17615172544,
+  "decodedSHA256": "f5525115fd76617847b8c4835ffaf196bda4c86d20ceb1071ad81b4a7d06942f",
+  "decodedBytes": 1350,
+  "internalChecksums": 4,
+  "encoding": "base64 of original ZIP",
+  "verified": [
+    "GitHub digest",
+    "ZIP CRC",
+    "internal SHA256",
+    "source.txt"
+  ]
+}

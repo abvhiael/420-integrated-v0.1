@@ -26,7 +26,7 @@ func TestSS15UnsignedRegistrationProposal(t *testing.T){
  h:=configure(cfg);pin:=cfg.Application
  proposal,e:=h.PrepareEcosystemRegistration(ctx,pin.ManifestHash)
  if e!=nil||proposal.ServiceID!=SmokeSignalsServiceID||proposal.Version!=1||proposal.To!=cfg.Registry||proposal.ApproveData==""||proposal.PublishData==""||proposal.RequiredAuthority!="ProtocolRegistry governance"{t.Fatal("unsigned proposal",proposal,e)}
- cast:=func(args ...string)string{t.Helper();args=append(args,"--rpc-url",rpc);out,e:=exec.Command("cast",args...).CombinedOutput();if e!=nil{t.Fatalf("fixture chain command: %v %s",e,out)};return strings.TrimSpace(string(out))}
+ cast:=func(args ...string)string{t.Helper();if args[0]!="calldata"{args=append(args,"--rpc-url",rpc)};out,e:=exec.Command("cast",args...).CombinedOutput();if e!=nil{t.Fatalf("fixture chain command: %v %s",e,out)};return strings.TrimSpace(string(out))}
  if got:=cast("calldata","approveServiceId(bytes32,bytes32)",pin.ServiceID,pin.ManifestHash);got!=proposal.ApproveData{t.Fatal("approval calldata mismatch")}
  if got:=cast("calldata","publishRegisteredService(bytes32,address,bytes32,uint32,bool,uint8,bytes32,bytes32,bytes32)",pin.ServiceID,pin.Implementation,pin.MetadataHash,"1","true","2",pin.ManifestHash,pin.DependencyRoot,pin.InterfaceHash);got!=proposal.PublishData{t.Fatal("publication calldata mismatch")}
  // The proposal builder cannot mutate the Registry; only the authorized

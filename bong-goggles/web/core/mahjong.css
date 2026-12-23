@@ -43,3 +43,5 @@ body:has(.mj-fullscreen){margin:0}.mj-tabletop [hidden]{display:none!important}
  .mj-local-panel .mj-rule-tiles img{width:24px}.mj-scores li{grid-template-columns:24px minmax(0,1fr) auto auto}
 }
 @media(max-width:360px){.mj-tabletop{padding:4px}.mj-board{padding:3px;border-width:4px;gap:2px}.mj-rack{grid-template-columns:repeat(6,minmax(0,1fr))}.mj-felt{grid-template-columns:10px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 10px}.mj-tabletop .mj-action{font-size:.72rem}.mj-player-text{font-size:.59rem}}
+
+.mj-rack-tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin:5px 0}.mj-rack-tools button{min-height:44px;padding:4px 10px}.mj-rack-tools small{font-size:.75rem}.mj-hand-tile[draggable=true]{cursor:grab}.mj-hand-tile.mj-drag-over{outline:3px solid #f8e39d;outline-offset:-3px}

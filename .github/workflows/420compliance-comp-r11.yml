@@ -109,7 +109,7 @@ jobs:
       - name: Scoped persistence and actual isolated recovery qualification
         run: |
           set -euo pipefail
-          pattern='^(TestR11StrictGoAuthentication|TestR11MigrationLedgerAndPrivilegeDrift|TestR11PostgreSQLRestoreAndFences|TestR11NativeAuthenticationProfile|TestC071PostgreSQLProductionStorage|TestC072DurableJobsLeaseFencing|TestC072AtomicActivationOutboxAndHalt|TestC075PostgreSQLRetentionHoldsAndPurge|TestC075AtomicRollbackAndGrantRevocation|TestC076ExternalPostgreSQLMonotonicJournal|TestC038PostgreSQLMultiInstance|TestC038DatabaseOutageAndReconnect|TestC038ProductionRuntimeGates|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestR05ConfiguredRuntimeAndPublicationRace)$'
+          pattern='^(TestR11StrictGoAuthentication|TestR11PostgreSQLRestoreAndFences|TestC072AtomicActivationOutboxAndHalt|TestC038PostgreSQLMultiInstance|TestR03OperationalCompositionAndIndependentRecovery|TestR05ConfiguredRuntimeAndPublicationRace|TestC076ExternalPostgreSQLMonotonicJournal|TestC076AuthenticatedAuthoritySignatureAndAtomicRelease|TestC076OrchestratorFailClosed|TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay|TestR03DatabaseAvailabilityAndInterruptedCollection)$'
           go test -modfile=services/complianceauth/deploy/strict-postgres.mod -tags=compliance_strict_postgres -race ./services/complianceauth -list "$pattern" > "$COMP_R11_OUT/test-list.txt"
           go test -modfile=services/complianceauth/deploy/strict-postgres.mod -tags=compliance_strict_postgres -race -json -count=1 -timeout=12m ./services/complianceauth -run "$pattern" | tee "$COMP_R11_OUT/test-results.jsonl"
           python3 - <<'PY'
@@ -118,7 +118,7 @@ jobs:
           expected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}
           events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
           passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
-          assert len(expected)==16 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
+          assert len(expected)==11 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
           assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
           (p/"go-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
           print("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")

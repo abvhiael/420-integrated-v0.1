@@ -25,7 +25,7 @@ func c076SignedBytes(v C076SignedCheckpoint)[]byte{
 func VerifyC076SignedCheckpoint(ctx context.Context,v C076SignedCheckpoint,keys map[string]ed25519.PublicKey)error{
  if ctx==nil||ctx.Err()!=nil||v.Issuer==""||v.Checkpoint.Generation==0||
   v.Checkpoint.Scope==""||v.Checkpoint.Scope!=v.Checkpoint.Fence.Scope||
-  !digestValid(v.Checkpoint.PrivacyReceiptsDigest)||v.Checkpoint.PrivacyReceiptsCount>100000||v.Checkpoint.ChallengeCount>100000||(v.Checkpoint.RecoveryTarget!=""&&(!digestValid(v.Checkpoint.RecoveryTarget)||!digestValid(v.Checkpoint.ChallengeDigest)))||(v.Checkpoint.RecoveryTarget==""&&(v.Checkpoint.ChallengeDigest!=""||v.Checkpoint.ChallengeCount!=0)){return ErrC076UnsafeRestore}
+  !digestValid(v.Checkpoint.PrivacyReceiptsDigest)||v.Checkpoint.PrivacyReceiptsCount>100000||v.Checkpoint.ChallengeCount>100000||(v.Checkpoint.RecoveryTarget!=""&&(!digestValid(v.Checkpoint.RecoveryTarget)||!digestValid(v.Checkpoint.BackupSHA256)||!digestValid(v.Checkpoint.ChallengeDigest)))||(v.Checkpoint.RecoveryTarget==""&&(v.Checkpoint.BackupSHA256!=""||v.Checkpoint.ChallengeDigest!=""||v.Checkpoint.ChallengeCount!=0)){return ErrC076UnsafeRestore}
  key,ok:=keys[v.Issuer]
  if !ok||len(key)!=ed25519.PublicKeySize||!ed25519.Verify(key,c076SignedBytes(v),v.Signature){return ErrC076UnsafeRestore}
  return nil

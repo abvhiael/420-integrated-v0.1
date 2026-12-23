@@ -3,12 +3,15 @@
 package complianceauth
 
 import (
+ "context"
  "database/sql"
+ "time"
  "net/url"
  "strings"
 
  "github.com/jackc/pgx/v5"
  "github.com/jackc/pgx/v5/stdlib"
+ "github.com/jackc/pgx/v5/pgtype"
 )
 
 const R11StrictPostgres = true
@@ -25,5 +28,10 @@ func OpenR11PostgresSQL(dsn string)(*sql.DB,error){
  if e!=nil||c.Config.ChannelBinding!="require"||c.Config.RequireAuth!="scram-sha-256"||c.Config.TLSConfig==nil||c.Config.TLSConfig.InsecureSkipVerify||len(c.Config.Fallbacks)!=0||c.Config.Host!=u.Hostname()||c.Config.User!=u.User.Username()||c.Config.Database!=strings.TrimPrefix(u.Path,"/"){return nil,ErrPublicationStale}
  // Do not permit PGOPTIONS or service-file settings to change session policy.
  for k:=range c.Config.RuntimeParams{if k!="application_name"{return nil,ErrPublicationStale}}
- return stdlib.OpenDB(*c),nil
+ // Signed policy fences and receipts compare canonical UTC instants. Keep
+ // the same representation on every pooled connection, including reconnects.
+ return stdlib.OpenDB(*c,stdlib.OptionAfterConnect(func(_ context.Context,conn *pgx.Conn)error{
+  conn.TypeMap().RegisterType(&pgtype.Type{Name:"timestamptz",OID:pgtype.TimestamptzOID,Codec:&pgtype.TimestamptzCodec{ScanLocation:time.UTC}})
+  return nil
+ })),nil
 }

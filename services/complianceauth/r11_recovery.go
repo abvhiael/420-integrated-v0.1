@@ -53,13 +53,14 @@ func r11MatchDeletions(local map[C076Deletion]bool,w C076Witness)bool{
 }
 func r11CheckServing(ctx context.Context,db *sql.DB,authority *C076ExternalPostgres,cp C076Checkpoint,g uint64)error{
  if db==nil||authority==nil||g!=cp.Generation+1{return ErrC076UnsafeRestore}
+ f,err:=(&PostgreSQLPublicationStore{DB:db}).Load(ctx,cp.Scope);if err!=nil||!r03SameFence(f,cp.Fence)||!ValidPublicationFence(f,time.Now().UTC()){return ErrC076UnsafeRestore}
  var target,digest string;var generation,count uint64
  e:=db.QueryRowContext(ctx,`SELECT target_digest,generation,challenge_digest,challenge_count FROM public.compliance_recovery_state WHERE scope=$1`,cp.Scope).Scan(&target,&generation,&digest,&count)
  if cp.RecoveryTarget==""{
   if e!=sql.ErrNoRows{return ErrC076UnsafeRestore}
  }else{
   actual,err:=R11TargetDigest(ctx,db)
-  if e!=nil||err!=nil||actual!=cp.RecoveryTarget||target!=actual||generation!=g||digest!=cp.ChallengeDigest||count!=cp.ChallengeCount{return ErrC076UnsafeRestore}
+  if e!=nil||err!=nil||actual!=cp.RecoveryTarget||target!=actual||generation<2||generation>g||digest!=cp.ChallengeDigest||count!=cp.ChallengeCount{return ErrC076UnsafeRestore}
  }
  witness,e:=authority.ReadWitness(ctx,cp.Scope)
  if e!=nil||witness.Checkpoint!=cp{return ErrC076UnsafeRestore}
@@ -103,7 +104,7 @@ func(p *R11PostgresRecovery)Quiesce(ctx context.Context,scope string)error{
  p.target=target;p.quiesced=true;return nil
 }
 func(p *R11PostgresRecovery)BindRecoveryCheckpoint(ctx context.Context,cp C076Checkpoint)error{
- if p==nil||!p.quiesced||p.restored||ctx.Err()!=nil||cp.Scope!=p.PublicationScope||cp.RecoveryTarget!=p.target||!digestValid(cp.ChallengeDigest)||cp.Generation>=9223372036854775806||uint64(len(p.Challenges))!=cp.ChallengeCount{return ErrC076UnsafeRestore}
+ if p==nil||!p.quiesced||p.restored||ctx.Err()!=nil||cp.Scope!=p.PublicationScope||cp.RecoveryTarget!=p.target||!digestValid(cp.BackupSHA256)||!digestValid(cp.ChallengeDigest)||cp.Generation>=9223372036854775806||uint64(len(p.Challenges))!=cp.ChallengeCount{return ErrC076UnsafeRestore}
  h,e:=R11ChallengeCommitment(p.Challenges);if e!=nil||h!=cp.ChallengeDigest{return ErrC076UnsafeRestore}
  p.checkpoint=cp;return nil
 }
@@ -117,7 +118,7 @@ func r11NativeEnv(dsn string)([]string,error){
  if cert:=u.Query().Get("sslcert");cert!=""{env=append(env,"PGSSLCERT="+cert,"PGSSLKEY="+u.Query().Get("sslkey"))};return env,nil
 }
 func(p *R11PostgresRecovery)RestoreVerifiedBackup(ctx context.Context,plan C076RestorePlan)error{
- if p==nil||!p.quiesced||p.restored||ctx.Err()!=nil||plan.Scope!=p.PublicationScope||p.checkpoint.Generation!=plan.CheckpointGeneration||!digestValid(plan.BackupSHA256){return ErrC076UnsafeRestore}
+ if p==nil||!p.quiesced||p.restored||ctx.Err()!=nil||plan.Scope!=p.PublicationScope||p.checkpoint.Generation!=plan.CheckpointGeneration||!digestValid(plan.BackupSHA256)||plan.BackupSHA256!=p.checkpoint.BackupSHA256{return ErrC076UnsafeRestore}
  f,e:=os.Open(p.BackupFile);if e!=nil{return ErrC076UnsafeRestore};defer f.Close()
  st,e:=f.Stat();if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()<5||st.Size()>256<<20{return ErrC076UnsafeRestore}
  data,e:=io.ReadAll(io.LimitReader(f,(256<<20)+1));if e!=nil||int64(len(data))!=st.Size()||Digest(data)!=plan.BackupSHA256||!bytes.HasPrefix(data,[]byte("PGDMP")){return ErrC076UnsafeRestore}

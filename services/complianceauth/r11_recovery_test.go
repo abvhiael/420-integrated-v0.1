@@ -122,7 +122,7 @@ func TestR11PostgreSQLRestoreAndFences(t *testing.T){
  raw,_:=json.Marshal(first);if _,e=extDB.ExecContext(ctx,"INSERT INTO c076_authority(scope,generation,sequence,revocation_epoch,receipt_count,signed_checkpoint) VALUES($1,1,1,1,0,$2)",scope,string(raw));e!=nil{t.Fatal(e)}
  ext:=&C076ExternalPostgres{DB:extDB,IssuerKeys:map[string]ed25519.PublicKey{"recovery-fixture":pub}}
  if e=ext.WithCurrent(ctx,first.Checkpoint,func(context.Context)error{return nil});e!=nil{t.Fatal(e)}
- cp:=C076Checkpoint{Scope:scope,Generation:2,Fence:current,PrivacyReceiptsDigest:r11DeletionDigest(deletions),PrivacyReceiptsCount:3,RecoveryTarget:targetID,ChallengeDigest:commitment,ChallengeCount:2}
+ cp:=C076Checkpoint{Scope:scope,Generation:2,Fence:current,PrivacyReceiptsDigest:r11DeletionDigest(deletions),PrivacyReceiptsCount:3,RecoveryTarget:targetID,BackupSHA256:Digest(dump),ChallengeDigest:commitment,ChallengeCount:2}
  second:=sign(cp)
  if e=ext.AdvanceSignedCheckpoint(ctx,first,second,deletions);e!=nil{t.Fatal(e)}
  if ok,_:=ext.CanServe(ctx,scope,2);ok{t.Fatal("old generation revived")}
@@ -134,6 +134,10 @@ func TestR11PostgreSQLRestoreAndFences(t *testing.T){
  rejected:=&R11PostgresRecovery{DB:wrong,DSN:wd,BackupFile:backup,RuntimeRole:role,Scope:base.scope,PublicationScope:scope,Cipher:s.Cipher,Challenges:challenges}
  if C076Restore(ctx,plan,auth,rejected,time.Now().UTC())==nil{t.Fatal("wrong target accepted")}
  if ok,_:=ext.CanServe(ctx,scope,3);ok{t.Fatal("failed recovery permitted")}
+ rejectedBackup:=&R11PostgresRecovery{DB:target,DSN:td,BackupFile:backup,RuntimeRole:role,Scope:base.scope,PublicationScope:scope,Cipher:s.Cipher,Challenges:challenges}
+ alteredPlan:=plan;alteredPlan.BackupSHA256=Digest([]byte("not independently approved"))
+ if C076Restore(ctx,alteredPlan,auth,rejectedBackup,time.Now().UTC())==nil{t.Fatal("unsigned backup selection accepted")}
+ if ok,_:=ext.CanServe(ctx,scope,3);ok{t.Fatal("altered backup released")}
  platform:=&R11PostgresRecovery{DB:target,DSN:td,BackupFile:backup,RuntimeRole:role,Scope:base.scope,PublicationScope:scope,Cipher:s.Cipher,Challenges:challenges}
  if e=C076Restore(ctx,plan,auth,platform,time.Now().UTC());e!=nil{t.Fatal("actual isolated restore/tombstone replay failed",e)}
  if ok,e:=ext.CanServe(ctx,scope,3);e!=nil||!ok{t.Fatal("independent restored release",e)}
@@ -157,12 +161,23 @@ func TestR11PostgreSQLRestoreAndFences(t *testing.T){
  // Advance the independent generation without modifying the restored DB.
  // Every instance must deny even if it retained a previously valid fence.
  thirdCP:=cp;thirdCP.Generation=3;thirdCP.Fence.Sequence++;thirdCP.Fence.RevocationEpoch++;thirdCP.Fence.PolicyDigest=Digest([]byte("further withdrawal"))
+ invalidCP:=thirdCP;invalidCP.BackupSHA256=Digest([]byte("changed restore anchor"));if ext.AdvanceSignedCheckpoint(ctx,second,sign(invalidCP),nil)==nil{t.Fatal("same-target anchor substitution")}
  third:=sign(thirdCP);if e=ext.AdvanceSignedCheckpoint(ctx,second,third,nil);e!=nil{t.Fatal(e)}
  var wg sync.WaitGroup;var accepted atomic.Int32
  for i:=0;i<12;i++{wg.Add(1);go func(i int){defer wg.Done();r:=rt;if i%2==1{r=rt2};if r.Durable.ReserveChallenge(ctx,base.scope.Tenant,"DOOBR",Digest([]byte(strconv.Itoa(i))),Digest(nil))==nil{accepted.Add(1)}}(i)};wg.Wait()
  if accepted.Load()!=0{t.Fatal("superseded instance wrote after checkpoint advance")}
+ // A legitimately reviewed subsequent publication on the same restored
+ // target must not require another disaster restore. It needs the exact
+ // newer fence and a newly committed independent serving permit.
+ if e=ext.WithCurrent(ctx,thirdCP,func(context.Context)error{return nil});e!=nil{t.Fatal(e)}
+ if e=r11CheckServing(ctx,rt.Store.DB,ext,thirdCP,4);e==nil{t.Fatal("new permit admitted stale local publication")}
+ if _,e=target.ExecContext(ctx,"UPDATE compliance_publication_fences SET sequence=$2,revocation_epoch=$3,policy_digest=$4 WHERE scope=$1",scope,thirdCP.Fence.Sequence,thirdCP.Fence.RevocationEpoch,thirdCP.Fence.PolicyDigest);e!=nil{t.Fatal(e)}
+ if ok,e:=ext.CanServe(ctx,scope,4);e!=nil||!ok{t.Fatal("new independently released generation",e)}
+ if e=r11CheckServing(ctx,rt.Store.DB,ext,thirdCP,4);e!=nil{t.Fatal("legitimate subsequent generation denied",e)}
+ if e=guard(ctx);e==nil{t.Fatal("old generation revived after new release")}
  outage,e:=OpenR11PostgresSQL(recoveryDSN);if e!=nil{t.Fatal(e)};outage.Close();ext.DB=outage
- if e=guard(ctx);e==nil{t.Fatal("permissive recovery outage")}
+ if ok,e:=ext.CanServe(ctx,scope,4);e==nil||ok{t.Fatal("permissive recovery outage")}
+ if e=r11CheckServing(ctx,rt.Store.DB,ext,thirdCP,4);e==nil{t.Fatal("permissive witness outage")}
  t.Log("PASS: native TLS/SCRAM-bound backup, separate recovery primary, actual source privacy purge, isolated restore, 3 tombstones, exact challenge replay, encrypted retained evidence, stale leases, 12 concurrent stale generation denials, outage denial")
 }
 func TestR11NativeAuthenticationProfile(t *testing.T){

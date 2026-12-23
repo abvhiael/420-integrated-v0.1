@@ -18,7 +18,8 @@ func TestR11StrictGoAuthentication(t *testing.T){
  for _,strict:=range []bool{false,true}{
   v:=*u;if strict{q:=v.Query();q.Set("channel_binding","require");q.Set("require_auth","scram-sha-256");v.RawQuery=q.Encode()}
   db,e:=OpenR11PostgresSQL(v.String());if e!=nil{t.Fatal("strict connection unavailable",e)};var ok bool
-  e=db.QueryRowContext(ctx,"SELECT ssl AND NOT pg_is_in_recovery() FROM pg_stat_ssl WHERE pid=pg_backend_pid()").Scan(&ok);db.Close();if e!=nil||!ok{t.Fatal("strict authenticated TLS not established",e)}
+  var ts time.Time
+  e=db.QueryRowContext(ctx,"SELECT ssl AND NOT pg_is_in_recovery(), TIMESTAMPTZ '2026-12-23 12:34:56.123456+00' FROM pg_stat_ssl WHERE pid=pg_backend_pid()").Scan(&ok,&ts);db.Close();if e!=nil||!ok||ts!=time.Date(2026,12,23,12,34,56,123456000,time.UTC){t.Fatal("strict authenticated TLS or canonical timestamp not established",e)}
  }
  deny:=func(label string,v url.URL){t.Helper();db,e:=OpenR11PostgresSQL(v.String());if e==nil{defer db.Close();e=db.PingContext(ctx)};if e==nil{t.Fatalf("%s accepted",label)}}
  for _,pair:=range [][2]string{{"channel_binding","disable"},{"channel_binding","prefer"},{"require_auth","none"},{"sslmode","disable"},{"sslrootcert","/missing-r11-ca"}}{v:=*u;q:=v.Query();q.Set(pair[0],pair[1]);v.RawQuery=q.Encode();deny(pair[0]+"="+pair[1],v)}

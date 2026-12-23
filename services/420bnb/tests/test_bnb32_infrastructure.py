@@ -226,7 +226,7 @@ def database(tmp_path):
     migrator = dict(values, user="bnb_migrator", password="CI-only-migrator", channel_binding="require")
     runtime = dict(values, user="bnb_runtime", password="CI-only-runtime", channel_binding="require")
     with psycopg.connect(**migrator) as connection:
-        assert p.controlled_migration(connection) == 33
+        assert p.controlled_migration(connection) == 34
     yield values, migrator, runtime
     with psycopg.connect(**values, autocommit=True) as connection:
         connection.execute("SELECT 1")
@@ -249,7 +249,7 @@ def test_verified_tls_runtime_dml_and_denied_ddl_ledger(database):
 def test_controlled_migration_repeatability_and_runtime_role_rejection(database):
     _, migrator, runtime = database
     with psycopg.connect(**migrator) as connection:
-        assert p.controlled_migration(connection) == 33
+        assert p.controlled_migration(connection) == 34
     with psycopg.connect(**runtime) as connection:
         with pytest.raises(p.ConfigurationError, match="DATABASE_ROLE_ELEVATED"):
             p.controlled_migration(connection)
@@ -302,7 +302,7 @@ def test_concurrent_controlled_migrations(database):
         with psycopg.connect(**migrator) as connection:
             return p.controlled_migration(connection)
     with ThreadPoolExecutor(max_workers=2) as pool:
-        assert list(pool.map(run, range(2))) == [33, 33]
+        assert list(pool.map(run, range(2))) == [34, 34]
 
 
 @pytest.mark.parametrize("table,privilege", [
@@ -386,7 +386,7 @@ def test_controller_view_read_only_and_reconciled_on_existing_schema(database):
         with pytest.raises(p.ConfigurationError,match="DATABASE_CONTROLLER_VIEW_PRIVILEGE_INVALID"):
             p.verify_database(c)
     with psycopg.connect(**migrator) as c:
-        assert p.controlled_migration(c)==33
+        assert p.controlled_migration(c)==34
     with psycopg.connect(**runtime) as c:
         p.verify_database(c)
         assert c.execute("SELECT bnb_current_legal_authority(gen_random_uuid())").fetchone()==(False,)
@@ -396,7 +396,7 @@ def test_controller_view_read_only_and_reconciled_on_existing_schema(database):
         with pytest.raises(p.ConfigurationError,match="DATABASE_CONTROLLER_VIEW_PRIVILEGE_INVALID"):
             p.verify_database(c)
     with psycopg.connect(**migrator) as c:
-        assert p.controlled_migration(c)==33
+        assert p.controlled_migration(c)==34
     with psycopg.connect(**runtime) as c:
         p.verify_database(c)
         assert not c.execute("SELECT has_table_privilege(current_user,'public.bnb_current_property_controller','UPDATE')").fetchone()[0]

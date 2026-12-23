@@ -23,6 +23,8 @@ type Config struct {
  PlacesPath string
  EventsPath string
  SourceID string
+ ComplianceTenant string
+ CompliancePolicy DiscoveryPolicy
 }
 
 func existingSnapshot(path string) (string, error) {
@@ -60,6 +62,8 @@ func NewHandler(config Config)(http.Handler,error){
    w.Header().Set("Content-Type","text/plain; charset=utf-8")
    _,_=w.Write([]byte("canonical snapshots readable; publication provenance requires independent verification\n"));return
   }
+  filtered,err:=filterPlaces(r.Context(),places.ListAll(),config.ComplianceTenant,config.CompliancePolicy)
+  if err!=nil{http.Error(w,"current discovery policy unavailable",503);return}
   index:=discovery.New()
   if r.URL.Path=="/v1/events"&&r.Method==http.MethodGet {
    from,errFrom:=time.Parse(time.RFC3339,r.URL.Query().Get("from"))
@@ -69,12 +73,12 @@ func NewHandler(config Config)(http.Handler,error){
      // Invalid windows are rejected by the existing API. Any failure on an
      // otherwise valid window must not silently return an empty 200 response.
      if from.IsZero()||to.IsZero()||to.Before(from)||to.Sub(from)>discovery.MaxWindow {
-      httpapi.Server{Places:places,Events:events,Discovery:index}.Handler().ServeHTTP(w,r);return
+      httpapi.Server{Places:filtered,Events:events,Discovery:index}.Handler().ServeHTTP(w,r);return
      }
      http.Error(w,"public event discovery unavailable",http.StatusServiceUnavailable);return
     }
    }
   }
-  httpapi.Server{Places:places,Events:events,Discovery:index}.Handler().ServeHTTP(w,r)
+  httpapi.Server{Places:filtered,Events:events,Discovery:index}.Handler().ServeHTTP(w,r)
  }),nil
 }

@@ -38,7 +38,7 @@ func(b *r03Broker) AuthorizeEvaluation(ctx context.Context,token,tenant string)(
 // Broker responses are mTLS-authenticated and nonce/input-bound by r03Call.
 func(b *r03Broker) AuthorizeService(ctx context.Context,token string,s R06ServiceScope)(context.Context,R06ServiceIdentity,error){
  if b==nil||s.Tenant!=b.scope.Tenant||!c073Token([]byte(token))||!digestValid(s.Binding){return nil,R06ServiceIdentity{},ErrUnauthorized}
- if (s.Route=="evaluate"&&s.Audience!="420compliance-evaluate")||(s.Route=="doobr-decision"&&s.Audience!="doobr")||(s.Route=="doobr-regional"&&s.Audience!="doobr-regional")||(s.Route!="evaluate"&&s.Route!="doobr-decision"&&s.Route!="doobr-regional"){return nil,R06ServiceIdentity{},ErrUnauthorized}
+ if (s.Route=="evaluate"&&s.Audience!="420compliance-evaluate")||(s.Route=="doobr-decision"&&s.Audience!="doobr")||(s.Route=="doobr-regional"&&s.Audience!="doobr-regional")||(s.Route=="consumer-discovery"&&!r10Consumer(s.Audience))||(s.Route!="evaluate"&&s.Route!="doobr-decision"&&s.Route!="doobr-regional"&&s.Route!="consumer-discovery"){return nil,R06ServiceIdentity{},ErrUnauthorized}
  id,e:=r03Call[R06ServiceIdentity](ctx,b,"authorize-service",struct{Token string;Scope R06ServiceScope}{token,s});if e!=nil||!r06IdentityValid(id,s,time.Now().UTC())||b.r08Authorize(ctx,"service-identity",struct{CredentialDigest string;Scope R06ServiceScope}{Digest([]byte(token)),s},id)!=nil{return nil,R06ServiceIdentity{},ErrUnauthorized}
  return context.WithValue(ctx,r03TokenKey{},token),id,nil
 }
@@ -100,7 +100,12 @@ func(b *r03Broker) PrivacyRef(ctx context.Context,s C064AuthorScope,source,id st
 func(b *r03Broker) RevalidateCase(ctx context.Context,a C067AuditorSession,source,id,purpose string)error{
  if a.Scope!=b.scope{return ErrUnauthorized};return b.verify(ctx,"case-revalidate",struct{Session C067AuditorSession;Source,ID,Purpose string}{a,source,id,purpose})
 }
-func(b *r03Broker) CurrentTravelPolicy(ctx context.Context,region,domain string)(TravelPolicyPublication,error){return r03Call[TravelPolicyPublication](ctx,b,"travel-policy",struct{Region,Domain string}{region,domain})}
+func(b *r03Broker) CurrentTravelPolicy(ctx context.Context,region,domain string)(TravelPolicyPublication,error){
+ q:=struct{Region,Domain string}{region,domain}
+ v,e:=r03Call[TravelPolicyPublication](ctx,b,"travel-policy",q)
+ if e!=nil||v.Region!=region||v.Domain!=domain||b.r08Authorize(ctx,"regional-discovery",q,v)!=nil{return TravelPolicyPublication{},ErrUnavailable}
+ return v,nil
+}
 func(b *r03Broker) ResolveDOOBr(ctx context.Context,r RM06Request,now time.Time)(RM06Resolved,error){
  token,_:=ctx.Value(r03TokenKey{}).(string);if token==""||r.TenantID!=b.scope.Tenant{return RM06Resolved{},ErrUnauthorized}
  return r03Call[RM06Resolved](ctx,b,"resolve-doobr",struct{Token string;Request RM06Request;Now time.Time}{token,r,now})

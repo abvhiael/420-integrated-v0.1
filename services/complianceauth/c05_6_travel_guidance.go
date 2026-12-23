@@ -37,6 +37,7 @@ type TravelPublicGuidance struct {
  Summary string `json:"summary"`
  DeepLink string `json:"deep_link,omitempty"`
  LegalAuthorization bool `json:"legal_authorization"`
+ EffectiveUntil time.Time `json:"-"`
 }
 type TravelGuidanceAdapter struct{ Source TravelGuidanceSource; AllowedPublicHost string }
 var ErrTravelGuidanceUnavailable=errors.New("travel guidance source unavailable")
@@ -50,7 +51,7 @@ func (a TravelGuidanceAdapter) Read(ctx context.Context,region,domain string,now
  if p.Coverage!="REVIEWED"&&p.Coverage!="PARTIAL"&&p.Coverage!="UNKNOWN"{return zero,ErrTravelGuidanceUnavailable}
  // If the publication expires or is not effective, never show REVIEWED.
  coverage:=p.Coverage
- if now.Before(p.EffectiveFrom)||!now.Before(p.EffectiveUntil){coverage="UNKNOWN"}
+ if now.Before(p.EffectiveFrom)||!now.Before(p.EffectiveUntil)||coverage=="UNKNOWN"{return zero,nil}
  // Source-provided public message codes are allowlisted. Never render source
  // prose directly: forbidden field names cannot reliably detect private data.
  messages:=map[string]string{
@@ -60,7 +61,8 @@ func (a TravelGuidanceAdapter) Read(ctx context.Context,region,domain string,now
  }
  summary,ok:=messages[p.PublicSummary]
  if !ok{return zero,ErrTravelGuidanceUnavailable}
+ if coverage=="PARTIAL"{summary=messages["PARTIAL_COVERAGE"]}
  u,e:=url.Parse(p.PublicDeepLink)
  if e!=nil||u.Scheme!="https"||u.Host!=a.AllowedPublicHost||u.User!=nil||u.RawQuery!=""||u.Fragment!=""||!strings.HasPrefix(u.Path,"/travel/policy/")||strings.Contains(u.Path,"..")||len(u.Path)>200{return zero,ErrTravelGuidanceUnavailable}
- return TravelPublicGuidance{Region:region,Domain:domain,CoverageStatus:coverage,LastReviewedAt:p.LastReviewedAt.UTC().Format("2006-01-02"),PolicyVersion:p.PolicyVersion,PolicyDigest:p.PolicyDigest,Summary:summary,DeepLink:u.String(),LegalAuthorization:false},nil
+ return TravelPublicGuidance{Region:region,Domain:domain,CoverageStatus:coverage,LastReviewedAt:p.LastReviewedAt.UTC().Format("2006-01-02"),PolicyVersion:p.PolicyVersion,PolicyDigest:p.PolicyDigest,Summary:summary,DeepLink:u.String(),LegalAuthorization:false,EffectiveUntil:p.EffectiveUntil},nil
 }

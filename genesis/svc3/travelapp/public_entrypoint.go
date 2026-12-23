@@ -7,6 +7,7 @@ import (
  "time"
 
  "github.com/420integrated/420-integrated/genesis/svc2/sdk"
+ "github.com/420integrated/420-integrated/services/complianceauth"
  "github.com/420integrated/420-integrated/location/doobrpresence"
 )
 
@@ -16,6 +17,9 @@ import (
 func PublicTravelHandler() http.Handler {
  base:=strings.TrimSpace(os.Getenv("TRAVEL_PUBLIC_SERVICE_URL"))
  regional,_:=doobrpresence.FromEnv(os.Getenv)
- if base=="" {return WithDOOBrCoverage(HandlerWithNearbyMap(nil),regional)}
- return WithDOOBrCoverage(HandlerWithNearbyMap(sdk.Client{BaseURL:base,HTTP:&http.Client{Timeout:4*time.Second}}),regional)
+ var next http.Handler
+ if base=="" {next=WithDOOBrCoverage(HandlerWithNearbyMap(nil),regional)}else{next=WithDOOBrCoverage(HandlerWithNearbyMap(sdk.Client{BaseURL:base,HTTP:&http.Client{Timeout:4*time.Second}}),regional)}
+ origin:=strings.TrimSpace(os.Getenv("TRAVEL_COMPLIANCE_ORIGIN"))
+ if origin==""{return WithReviewedGuidance(next,nil)}
+ return WithReviewedGuidance(next,complianceauth.C051Client{BaseURL:origin,ApprovedOrigin:origin,HTTP:&http.Client{Timeout:5*time.Second}})
 }

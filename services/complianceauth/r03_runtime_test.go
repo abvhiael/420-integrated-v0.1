@@ -136,13 +136,20 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
    var v struct{Token,Tenant string};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||v.Tenant!=pg.scope.Tenant{deny();return};out=verified
   case "authorize-service":
    var v struct{Token string;Scope R06ServiceScope};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||v.Scope.Tenant!=pg.scope.Tenant||!digestValid(v.Scope.Binding){deny();return}
-   if (v.Scope.Route=="evaluate"&&v.Scope.Audience!="420compliance-evaluate")||(v.Scope.Route=="doobr-decision"&&v.Scope.Audience!="doobr")||(v.Scope.Route=="doobr-regional"&&v.Scope.Audience!="doobr-regional"){deny();return}
+   if (v.Scope.Route=="evaluate"&&v.Scope.Audience!="420compliance-evaluate")||(v.Scope.Route=="doobr-decision"&&v.Scope.Audience!="doobr")||(v.Scope.Route=="doobr-regional"&&v.Scope.Audience!="doobr-regional")||(v.Scope.Route=="consumer-discovery"&&!r10Consumer(v.Scope.Audience)){deny();return}
    out=R06ServiceIdentity{ServiceID:"fixture-app",Scope:v.Scope,ExpiresAt:time.Now().UTC().Add(time.Minute)}
   case "receipt-public-key":if !isToken("receipt-1"){deny();return};out=struct{PublicKey []byte}{receiptPub}
   case "sign-receipt":
    var v struct{Key string;Payload []byte};if json.Unmarshal(req.Input,&v)!=nil||v.Key!="receipt-1"{deny();return};out=struct{Signature []byte}{ed25519.Sign(receiptKey,v.Payload)}
   case "verify-approval":out=verified
   case "verify-evidence":out=facts
+  case "travel-policy":
+   var v struct{Region,Domain string};if json.Unmarshal(req.Input,&v)!=nil{deny();return};at:=time.Now().UTC()
+   p:=TravelPolicyPublication{Region:v.Region,Domain:v.Domain,PolicyVersion:"v1",PolicyDigest:fence.PolicyDigest,SourceDigest:Digest([]byte("source")),ReviewDigest:Digest([]byte("review")),LastReviewedAt:at.Add(-time.Minute),EffectiveFrom:at.Add(-time.Minute),EffectiveUntil:at.Add(time.Hour),Coverage:"REVIEWED",PublicSummary:"REVIEW_RULES",PublicDeepLink:"https://compliance.example/travel/policy/current"}
+   if mode.Load()==22{p.EffectiveUntil=at.Add(-time.Second)};if mode.Load()==23{p.PolicyDigest=Digest([]byte("stale"))};out=p
+  case "consumer-discovery-policy":
+   var v struct{Token string;Request R10DiscoveryRequest;Fence PublicationFence};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||!r03SameFence(v.Fence,fence){deny();return}
+   a:=r10FixtureEvidence(v.Request,v.Fence,pg.scope.Jurisdiction,time.Now().UTC());if mode.Load()==22{a.Assessments[0].Disposition="WITHDRAWN"};if mode.Load()==23{a.Assessments[0].Jurisdiction="WRONG"};out=a
   case "canonical-service-evidence":
    var v r08Request;if json.Unmarshal(req.Input,&v)!=nil||v.Scope!=pg.scope||v.Environment!="production"||mode.Load()==14{deny();return}
    b:=r08SignedFixture(v,serviceTrust,serviceKeys,time.Now().UTC())
@@ -260,6 +267,17 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  }
  want:=func(w *httptest.ResponseRecorder,code int){t.Helper();if w.Code!=code{t.Fatalf("HTTP %d want %d: %s",w.Code,code,w.Body.String())}}
  want(invoke("GET","/health/ready","","",nil),200)
+ if !supplement&&!policyMode{
+  q:=r10FixtureRequest(pg.scope.Tenant,"420location")
+  w:=invoke("POST","/api/v1/consumer-discovery","",token,q);want(w,200)
+  var result R10DiscoveryResult;if json.Unmarshal(w.Body.Bytes(),&result)!=nil||len(result.VisibleIDs)!=1||result.TransactionAuthorized{t.Fatalf("consumer discovery %+v",result)}
+  w=invoke("GET","/api/v1/guidance?region=BC","","",nil);want(w,200);if !strings.Contains(w.Body.String(),"REVIEWED"){t.Fatal(w.Body.String())}
+  mode.Store(22);w=invoke("POST","/api/v1/consumer-discovery","",token,q);want(w,200);if json.Unmarshal(w.Body.Bytes(),&result)!=nil||len(result.VisibleIDs)!=0{t.Fatal("withdrawn result visible")}
+  w=invoke("GET","/api/v1/guidance?region=BC","","",nil);want(w,200);if strings.Contains(w.Body.String(),"REVIEWED"){t.Fatal("expired guidance visible")}
+  mode.Store(23);want(invoke("POST","/api/v1/consumer-discovery","",token,q),503);want(invoke("GET","/api/v1/guidance?region=BC","","",nil),503)
+  mode.Store(18);want(invoke("POST","/api/v1/consumer-discovery","",token,q),503);want(invoke("GET","/api/v1/guidance?region=BC","","",nil),503)
+  mode.Store(0);q.Tenant="other-tenant";want(invoke("POST","/api/v1/consumer-discovery","",token,q),403)
+ }
  if supplement {
   // The actual PostgreSQL primary rejects new connections after its existing
   // role-bound sessions are terminated. Neither database uses a mock.

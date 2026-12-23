@@ -57,7 +57,7 @@ func(a TravelPresenceAdapter) Read(ctx context.Context,region string,now time.Ti
  // Public presence cannot outlive independently sourced policy visibility.
  expires:=supply.ActiveUntil
  publication,err:=a.Guidance.Source.CurrentTravelPolicy(ctx,region,"TRANSPORT")
- if err!=nil||publication.PolicyDigest!=advice.PolicyDigest||!now.Before(publication.EffectiveUntil) {return TravelPresence{Region:region,PolicyCoverage:"UNKNOWN",LegalEligibility:"UNVERIFIED",CourierSupply:"UNKNOWN"},ErrPresenceUnavailable}
+ if err!=nil||publication.Region!=region||publication.Domain!="TRANSPORT"||publication.Coverage!="REVIEWED"||publication.PolicyVersion!=advice.PolicyVersion||publication.PolicyDigest!=advice.PolicyDigest||!digestValid(publication.SourceDigest)||!digestValid(publication.ReviewDigest)||publication.LastReviewedAt.After(now)||now.Before(publication.EffectiveFrom)||!now.Before(publication.EffectiveUntil)||ctx.Err()!=nil {return TravelPresence{Region:region,PolicyCoverage:"UNKNOWN",LegalEligibility:"UNVERIFIED",CourierSupply:"UNKNOWN"},ErrPresenceUnavailable}
  if publication.EffectiveUntil.Before(expires){expires=publication.EffectiveUntil}
  out.ExpiresAt=expires.UTC().Format(time.RFC3339)
  return out,nil

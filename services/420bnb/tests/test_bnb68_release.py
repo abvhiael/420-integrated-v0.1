@@ -8,7 +8,7 @@ m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
 def valid():
  return {"schema":"420.bnb.release.v1","release_sha":"a"*40,
   "images":{k:f"example/{k}@sha256:"+"b"*64 for k in ("api","web","ingress","worker")},
-  "migration_version":33,"flags":{"booking_enabled":False,"financial_execution":False,"travel_bnb_booking":False},
+  "migration_version":34,"flags":{"booking_enabled":False,"financial_execution":False,"travel_bnb_booking":False},
   "rollback_policy":{"automatic_database_down_migration":False,"restore_requires_verified_backup":True,
   "previous_binary_requires_compatibility_proof":True},
   "approval":{"independent_operator_verified":False,"live_accepted":False}}

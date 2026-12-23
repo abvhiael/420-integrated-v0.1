@@ -21,7 +21,8 @@ def _eligible(conn, property_id):
          AND b.revoked_at IS NULL AND b.property_version=p.version AND b.proof_expires_at>now()
          AND e.decision='allowed' AND e.revoked_at IS NULL AND e.property_version=p.version
          AND e.effective_at<=now() AND e.expires_at>now()
-         AND j.decision='allowed' AND j.revoked_at IS NULL
+          AND (e.jurisdiction_policy_revision IS NULL OR (e.jurisdiction_policy_revision=j.revision AND e.jurisdiction_policy_jti=j.proof_jti AND e.location_proof_jti=b.proof_jti AND e.approved_place_id=b.place_id))
+                AND j.decision='allowed' AND j.revoked_at IS NULL
          AND j.effective_at<=now() AND j.expires_at>now()
        LIMIT 1""",(UUID(str(property_id)),)).fetchone()
 

@@ -42,8 +42,8 @@ def approved_inputs(release):
 def test_signed_exact_release_and_tamper(approved_inputs):
     contract, root = approved_inputs
     manifest = r.build(contract, root)
-    assert len(manifest["migrations"]) == 33
-    assert manifest["migrations"][-1]["version"] == 33
+    assert len(manifest["migrations"]) == 34
+    assert manifest["migrations"][-1]["version"] == 34
     assert manifest["activation"] == {"booking_enabled":False,
         "travel_bnb_booking":False,"financial_execution":False}
     key = Ed25519PrivateKey.generate()
@@ -84,15 +84,15 @@ def test_release_rejects_key_substitution(approved_inputs):
 def test_equal_length_ledger_tamper_and_restart(database):
     admin,_,runtime = database
     with psycopg.connect(**admin) as c:
-        original=c.execute("SELECT sha256 FROM bnb_schema_migration WHERE version=33").fetchone()[0]
-        c.execute("UPDATE bnb_schema_migration SET sha256=%s WHERE version=33",("0"*64,))
+        original=c.execute("SELECT sha256 FROM bnb_schema_migration WHERE version=34").fetchone()[0]
+        c.execute("UPDATE bnb_schema_migration SET sha256=%s WHERE version=34",("0"*64,))
     try:
         with psycopg.connect(**runtime) as c:
             with pytest.raises(p.ConfigurationError,match="DATABASE_SCHEMA_VERSION_INVALID"):
                 p.verify_database(c)
     finally:
         with psycopg.connect(**admin) as c:
-            c.execute("UPDATE bnb_schema_migration SET sha256=%s WHERE version=33",(original,))
+            c.execute("UPDATE bnb_schema_migration SET sha256=%s WHERE version=34",(original,))
     with psycopg.connect(**runtime) as c:
         p.verify_database(c)
 

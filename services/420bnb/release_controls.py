@@ -18,7 +18,7 @@ def evaluate(manifest, *, approved=False, ledger_verified=False, backup_restored
     images=manifest["images"]
     require(type(images) is dict and set(images)=={"api","web","ingress","worker"} and
             all(type(v) is str and IMAGE.fullmatch(v) for v in images.values()),"IMMUTABLE_IMAGES_REQUIRED")
-    require(type(manifest["migration_version"]) is int and manifest["migration_version"]==33,"SCHEMA_VERSION_INVALID")
+    require(type(manifest["migration_version"]) is int and manifest["migration_version"]==34,"SCHEMA_VERSION_INVALID")
     require(manifest["flags"]=={"booking_enabled":False,"financial_execution":False,
             "travel_bnb_booking":False},"ACTIVATION_FORBIDDEN")
     require(manifest["rollback_policy"]=={"automatic_database_down_migration":False,

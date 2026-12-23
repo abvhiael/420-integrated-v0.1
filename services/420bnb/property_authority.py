@@ -84,3 +84,33 @@ def apply(c,claims,action):
     c.execute("INSERT INTO bnb_audit(id,subject,action,resource_id) VALUES(gen_random_uuid(),%s,%s,%s)",
         (controller,"bnb.property.controller_"+action,pid))
     return {"accepted":True,"revision":revision,"property_version":version,"published":False}
+
+def guest_fence(c,pid,guest,proof_expiry):
+    """Bind the independently verified guest decision to current legal sources.
+    Persist commitments and expiry only, never raw identity proof or age."""
+    from datetime import datetime,timezone
+    row=c.execute("""SELECT p.version,a.revision,e.revision,j.revision,j.proof_jti,b.proof_jti,
+          e.proof_jti,a.proof_jti,
+          extract(epoch FROM least(a.expires_at,b.proof_expires_at,e.expires_at,j.expires_at))
+        FROM bnb_property p
+        JOIN bnb_current_property_controller a ON a.property_id=p.id
+        JOIN bnb_compliance_eligibility e ON e.property_id=p.id
+        JOIN bnb_travel_place_binding b ON b.property_id=p.id
+        JOIN bnb_travel_jurisdiction_policy j ON j.jurisdiction_id=b.jurisdiction_id
+        WHERE p.id=%s AND bnb_current_legal_authority(p.id)""",(pid,)).fetchone()
+    if not row:raise HTTPException(403,"PROPERTY_AUTHORITY_NOT_CURRENT")
+    expiry=float(row[8])
+    if proof_expiry is not None:expiry=min(expiry,proof_expiry)
+    if expiry<=datetime.now(timezone.utc).timestamp():raise HTTPException(403,"GUEST_ELIGIBILITY_EXPIRED")
+    return {"property_id":str(pid),"guest":guest,"authority":list(row[:8]),"expires_at":expiry}
+
+def require_guest_fence(c,pid,request_id,guest):
+    if not required(c,pid):return
+    from datetime import datetime,timezone
+    row=c.execute("""SELECT guest_eligibility_fence FROM bnb_booking_request
+        WHERE id=%s AND property_id=%s AND guest_subject=%s""",(request_id,pid,guest)).fetchone()
+    old=row[0] if row else None
+    if not isinstance(old,dict) or type(old.get("expires_at")) not in (int,float) or old["expires_at"]<=datetime.now(timezone.utc).timestamp():
+        raise HTTPException(403,"GUEST_ELIGIBILITY_EXPIRED")
+    if guest_fence(c,pid,guest,old["expires_at"])!=old:
+        raise HTTPException(403,"GUEST_ELIGIBILITY_REVISION_MISMATCH")

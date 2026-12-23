@@ -23,14 +23,14 @@ func(h *Handler) studioBusiness(ctx context.Context,subject string)(StudioBusine
 func(h *Handler) studioOffers(ctx context.Context,subject string)([]StudioOffer,error){
  rows,e:=h.db.QueryContext(ctx,`SELECT o.id::text,p.handle,o.title,o.kind,o.price::text,o.days,o.enabled,o.creator=$1
  FROM smoke_signals.studio_offers o JOIN smoke_signals.profiles p ON p.subject=o.creator JOIN smoke_signals.studio_business b ON b.subject=o.creator
- WHERE o.creator=$1 OR (o.enabled AND b.enabled AND p.public AND p.status='active' AND NOT smoke_signals.is_blocked(o.creator,$1))
+ WHERE o.creator=$1 OR (o.enabled AND b.enabled AND p.public AND p.status='active' AND smoke_signals.safety_visible('account',o.creator,$1) AND NOT smoke_signals.is_blocked(o.creator,$1))
  ORDER BY (o.creator=$1) DESC,o.id LIMIT 100`,subject);if e!=nil{return nil,e};defer rows.Close()
  out:=[]StudioOffer{};for rows.Next(){var o StudioOffer;if e=rows.Scan(&o.ID,&o.Creator,&o.Title,&o.Kind,&o.Price,&o.Days,&o.Enabled,&o.Own);e!=nil{return nil,e};out=append(out,o)};return out,rows.Err()
 }
 func(h *Handler) studioPremiumCatalog(ctx context.Context,subject string)([]StudioPremium,error){
  rows,e:=h.db.QueryContext(ctx,`SELECT x.id::text,x.offer_id::text,x.title,x.enabled,o.creator=$1
  FROM smoke_signals.studio_premium x JOIN smoke_signals.studio_offers o ON o.id=x.offer_id JOIN smoke_signals.profiles p ON p.subject=o.creator
- WHERE o.creator=$1 OR (x.enabled AND p.public AND p.status='active' AND NOT smoke_signals.is_blocked(o.creator,$1))
+ WHERE o.creator=$1 OR (x.enabled AND p.public AND p.status='active' AND smoke_signals.safety_visible('account',o.creator,$1) AND NOT smoke_signals.is_blocked(o.creator,$1))
  ORDER BY (o.creator=$1) DESC,x.created_at DESC,x.id LIMIT 100`,subject);if e!=nil{return nil,e};defer rows.Close()
  out:=[]StudioPremium{};for rows.Next(){var x StudioPremium;if e=rows.Scan(&x.ID,&x.Offer,&x.Title,&x.Enabled,&x.Own);e!=nil{return nil,e};out=append(out,x)};return out,rows.Err()
 }
@@ -49,7 +49,7 @@ func(h *Handler) studioHistory(ctx context.Context,subject string,b commerceBloc
 func(h *Handler) createStudioOrder(ctx context.Context,subject,offer string)(StudioOrder,error){
  c:=h.commerce;var o StudioOrder;o.Buyer=subject;o.Offer=offer
  b,e:=c.snapshot(ctx,"latest");if e!=nil{return o,e}
- var enabled bool;e=h.db.QueryRowContext(ctx,`SELECT o.creator,o.price::text,o.days,b.merchant,o.enabled AND b.enabled AND p.public AND p.status='active' AND NOT smoke_signals.is_blocked(o.creator,$2)
+ var enabled bool;e=h.db.QueryRowContext(ctx,`SELECT o.creator,o.price::text,o.days,b.merchant,o.enabled AND b.enabled AND p.public AND p.status='active' AND smoke_signals.safety_visible('account',o.creator,$2) AND NOT smoke_signals.is_blocked(o.creator,$2)
  FROM smoke_signals.studio_offers o JOIN smoke_signals.studio_business b ON b.subject=o.creator JOIN smoke_signals.profiles p ON p.subject=o.creator WHERE o.id=$1`,offer,subject).Scan(&o.Seller,&o.Amount,&o.Days,&o.Merchant,&enabled)
  if e!=nil||!enabled||o.Seller==subject{return o,ErrSignalForbidden}
  o.Payer,e=c.wallet(ctx,subject);if e!=nil{return o,e};o.Payee,e=c.wallet(ctx,o.Seller);if e!=nil||o.Payer==o.Payee{return o,ErrSignalForbidden}
@@ -60,7 +60,7 @@ func(h *Handler) createStudioOrder(ctx context.Context,subject,offer string)(Stu
  if e=socialLock(ctx,tx);e!=nil{return o,e};status,e:=lockAuthor(ctx,tx,subject);if e!=nil||status!="active"{return o,ErrSignalForbidden}
  var n int;e=tx.QueryRowContext(ctx,"SELECT count(*) FROM smoke_signals.studio_orders WHERE buyer=$1 AND created_at>clock_timestamp()-interval '24 hours'",subject).Scan(&n);if e!=nil||n>=5{return o,ErrSignalForbidden}
  e=tx.QueryRowContext(ctx,`SELECT count(*) FROM smoke_signals.studio_orders WHERE buyer=$1 AND offer_id=$2 AND expires_at>$3 AND NOT cancelled`,subject,offer,b.Time).Scan(&n);if e!=nil||n>0{return o,ErrSignalConflict}
- var current bool;e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM smoke_signals.studio_offers o JOIN smoke_signals.studio_business b ON b.subject=o.creator JOIN smoke_signals.profiles p ON p.subject=o.creator WHERE o.id=$1 AND o.creator=$2 AND o.price=$3 AND o.days=$4 AND b.merchant=$5 AND o.enabled AND b.enabled AND p.public AND p.status='active' AND NOT smoke_signals.is_blocked(o.creator,$6))`,o.Offer,o.Seller,o.Amount,o.Days,o.Merchant,subject).Scan(&current);if e!=nil||!current{return o,ErrSignalForbidden}
+ var current bool;e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM smoke_signals.studio_offers o JOIN smoke_signals.studio_business b ON b.subject=o.creator JOIN smoke_signals.profiles p ON p.subject=o.creator WHERE o.id=$1 AND o.creator=$2 AND o.price=$3 AND o.days=$4 AND b.merchant=$5 AND o.enabled AND b.enabled AND p.public AND p.status='active' AND smoke_signals.safety_visible('account',o.creator,$6) AND NOT smoke_signals.safety_restricted(o.creator) AND NOT smoke_signals.is_blocked(o.creator,$6))`,o.Offer,o.Seller,o.Amount,o.Days,o.Merchant,subject).Scan(&current);if e!=nil||!current{return o,ErrSignalForbidden}
  e=tx.QueryRowContext(ctx,`INSERT INTO smoke_signals.studio_orders(id,offer_id,buyer,seller,payer,payee,merchant,amount,term_days,expires_at,refund_until) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING created_at`,o.ID,o.Offer,o.Buyer,o.Seller,o.Payer,o.Payee,o.Merchant,o.Amount,o.Days,o.Expires,o.RefundUntil).Scan(&o.Created);if e!=nil{return o,e}
  if e=c.chain.unchanged(ctx,b.rewardBlock);e!=nil{return o,e};return o,tx.Commit()
 }
@@ -68,7 +68,7 @@ func(h *Handler) createStudioOrder(ctx context.Context,subject,offer string)(Stu
 // and current refund/identity state must agree; no cached entitlement grants.
 func(h *Handler) premiumBody(ctx context.Context,subject,id string)(string,error){
  var owner,offer,body string;var allowed bool
- e:=h.db.QueryRowContext(ctx,`SELECT o.creator,o.id::text,x.body,x.enabled AND p.status='active' AND p.public AND NOT smoke_signals.is_blocked(o.creator,$2)
+ e:=h.db.QueryRowContext(ctx,`SELECT o.creator,o.id::text,x.body,x.enabled AND p.status='active' AND p.public AND smoke_signals.safety_visible('account',o.creator,$2) AND NOT smoke_signals.is_blocked(o.creator,$2)
  FROM smoke_signals.studio_premium x JOIN smoke_signals.studio_offers o ON o.id=x.offer_id JOIN smoke_signals.profiles p ON p.subject=o.creator WHERE x.id=$1`,id,subject).Scan(&owner,&offer,&body,&allowed)
  if e!=nil{return "",ErrSignalForbidden};if subject==owner{return body,nil};if !allowed||h.commerce==nil{return "",ErrSignalForbidden}
  c:=h.commerce;wallet,e:=c.wallet(ctx,subject);if e!=nil{return "",ErrSignalForbidden}
@@ -80,7 +80,7 @@ func(h *Handler) premiumBody(ctx context.Context,subject,id string)(string,error
   current,e:=c.state(ctx,latest,o);if e!=nil{continue};if current.State!="paid"||current.Payment!=v.Payment||current.AccessUntil!=v.AccessUntil{continue}
   if c.chain.unchanged(ctx,final.rewardBlock)!=nil||c.chain.unchanged(ctx,latest.rewardBlock)!=nil{return "",ErrInvalid}
   // Recheck current app visibility and current linked Wallet after RPC work.
-  var nowAllowed bool;e=h.db.QueryRowContext(ctx,`SELECT x.enabled AND p.status='active' AND p.public AND NOT smoke_signals.is_blocked(o.creator,$2) FROM smoke_signals.studio_premium x JOIN smoke_signals.studio_offers o ON o.id=x.offer_id JOIN smoke_signals.profiles p ON p.subject=o.creator WHERE x.id=$1`,id,subject).Scan(&nowAllowed);if e!=nil||!nowAllowed{return "",ErrSignalForbidden}
+  var nowAllowed bool;e=h.db.QueryRowContext(ctx,`SELECT x.enabled AND p.status='active' AND p.public AND smoke_signals.safety_visible('account',o.creator,$2) AND NOT smoke_signals.is_blocked(o.creator,$2) FROM smoke_signals.studio_premium x JOIN smoke_signals.studio_offers o ON o.id=x.offer_id JOIN smoke_signals.profiles p ON p.subject=o.creator WHERE x.id=$1`,id,subject).Scan(&nowAllowed);if e!=nil||!nowAllowed{return "",ErrSignalForbidden}
   w,e:=c.wallet(ctx,subject);if e!=nil||w!=wallet||activeNoticeSubject(ctx,h.db,subject)!=nil{return "",ErrSignalForbidden}
   return body,nil
  };return "",ErrSignalForbidden
@@ -167,7 +167,7 @@ func(h *Handler) serveCommerce(w http.ResponseWriter,r *http.Request,path,subjec
    if subject!=o.Seller||wallet!=o.Payee{deny(w,403);return};v,e=c.invoiceIntent(ctx,b,o)
   case "checkout":
    if subject!=o.Buyer||wallet!=o.Payer{deny(w,403);return};seller,e2:=c.wallet(ctx,o.Seller);if e2!=nil||seller!=o.Payee{deny(w,403);return};var open bool
-   if h.db.QueryRowContext(ctx,`SELECT p.status='active' AND NOT smoke_signals.is_blocked($1,$2) FROM smoke_signals.profiles p WHERE p.subject=$1`,o.Seller,o.Buyer).Scan(&open)!=nil||!open{deny(w,403);return};v,e=c.checkoutIntent(ctx,b,o)
+   if h.db.QueryRowContext(ctx,`SELECT p.status='active' AND NOT smoke_signals.safety_restricted($1) AND NOT smoke_signals.safety_restricted($2) AND NOT smoke_signals.is_blocked($1,$2) FROM smoke_signals.profiles p WHERE p.subject=$1`,o.Seller,o.Buyer).Scan(&open)!=nil||!open{deny(w,403);return};v,e=c.checkoutIntent(ctx,b,o)
   case "close":
    if subject!=o.Seller||wallet!=o.Payee{deny(w,403);return};exists,e2:=c.invoice(ctx,b,o);if e2!=nil||!exists{deny(w,403);return};v=c.intent(wallet,c.Invoice,"39c79e0c",big.NewInt(0),0,o.ID)
   case "refund":

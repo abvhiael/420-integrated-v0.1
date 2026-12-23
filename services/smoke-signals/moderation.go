@@ -121,6 +121,7 @@ func(h *Handler) serveSafety(w http.ResponseWriter,r *http.Request,path string){
  if r.URL.RawQuery!=""{deny(w,400);return}
  ctx,cancel:=context.WithTimeout(r.Context(),8*time.Second);defer cancel()
  actor,e:=h.auth.Current(ctx,r);if e!=nil||!subjectRE.MatchString(actor){deny(w,401);return}
+ if r.Method=="GET"&&strings.HasPrefix(path,"safety/context/"){id:=strings.TrimPrefix(path,"safety/context/");if !uuidRE.MatchString(id){deny(w,404);return};v,e:=h.safetyAuthorityContext(ctx,actor,id);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  if r.Method=="GET"&&path=="safety/export"{v,e:=h.safetyExport(ctx,actor);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  if r.Method=="GET"&&path=="safety/metrics"{v,e:=h.safetyMetrics(ctx,actor);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  if r.Method=="GET"&&path=="safety/abuse"{v,e:=h.safetyAbuse(ctx,actor);if e!=nil{signalError(w,e);return};reply(w,200,v);return}

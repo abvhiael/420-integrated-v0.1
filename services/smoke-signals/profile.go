@@ -72,7 +72,7 @@ func Suspend(ctx context.Context,operator *sql.DB,handle string)error{
  r,e:=operator.ExecContext(ctx,"UPDATE smoke_signals.profiles SET status='suspended',public=false,updated_at=clock_timestamp() WHERE handle=$1 AND status IN ('active','deactivated')",handle)
  if e!=nil{return e};n,e:=r.RowsAffected();if e!=nil{return e};if n!=1{return sql.ErrNoRows};return nil
 }
-type Handler struct{ db *sql.DB; auth *gateway.Gateway; canonical *CanonicalMediaConfig; noticeDelivery *NoticeDeliveryConfig; messenger *MessengerConfig; rewards *RewardConfig; sponsored *SponsoredConfig; commerce *CommerceConfig; communitySources map[string]CommunitySource; communityClient *http.Client }
+type Handler struct{ db *sql.DB; auth *gateway.Gateway; canonical *CanonicalMediaConfig; noticeDelivery *NoticeDeliveryConfig; messenger *MessengerConfig; rewards *RewardConfig; sponsored *SponsoredConfig; commerce *CommerceConfig; communitySources map[string]CommunitySource; communityClient *http.Client; safetyAuthority SafetyAuthorityReader }
 func New(db *sql.DB,auth *gateway.Gateway)(*Handler,error){
  if db==nil||auth==nil||auth.App.ID!=AppID||auth.App.Origin!=Origin{return nil,ErrInvalid};return &Handler{db:db,auth:auth},nil
 }

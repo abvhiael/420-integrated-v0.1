@@ -41,7 +41,7 @@ CREATE INDEX IF NOT EXISTS ss_safety_action_target ON smoke_signals.safety_actio
 CREATE TABLE IF NOT EXISTS smoke_signals.safety_audit(
  id uuid PRIMARY KEY, case_id uuid NOT NULL REFERENCES smoke_signals.safety_cases(id),
  actor text NOT NULL REFERENCES smoke_signals.profiles(subject),
- action text NOT NULL CHECK(action IN ('report','assign','decide','emergency','appeal','resolve','evidence-read')),
+ action text NOT NULL CHECK(action IN ('report','assign','decide','emergency','appeal','resolve','evidence-read','context-read')),
  occurred_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE OR REPLACE FUNCTION smoke_signals.safety_visible(k text,t text,v text)
@@ -93,4 +93,12 @@ $$;
 CREATE OR REPLACE FUNCTION smoke_signals.safety_warning(t uuid)
 RETURNS text LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,smoke_signals AS $$
  SELECT CASE WHEN EXISTS(SELECT 1 FROM smoke_signals.safety_actions a WHERE a.target_kind='publication' AND a.target_id=t::text AND NOT a.lifted AND (a.expires_at IS NULL OR a.expires_at>statement_timestamp()) AND a.kind IN ('warn','adult')) THEN 'Moderation advisory: sensitive content' ELSE '' END
+$$;
+
+-- The precise independently approved sponsored creative is bound to its
+-- existing canonical digest. Neither local staff nor an ad account can approve it.
+ALTER TABLE smoke_signals.safety_ad_policy ADD COLUMN IF NOT EXISTS creative_digest text CHECK(creative_digest ~ '^0x[0-9a-f]{64}$');
+CREATE OR REPLACE FUNCTION smoke_signals.safety_creative_allowed(s text,c text,d text)
+RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,smoke_signals AS $$
+ SELECT smoke_signals.safety_ad_allowed(s,c) AND EXISTS(SELECT 1 FROM smoke_signals.safety_ad_policy a WHERE a.campaign=c AND a.creative_digest=d AND a.expires_at>statement_timestamp())
 $$;

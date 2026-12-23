@@ -1,0 +1,102 @@
+name: SS-18 archive original qualification evidence only
+on:
+  push:
+    branches: ['archive/ss18-evidence']
+    paths: ['.github/workflows/ss18-evidence.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ss18-evidence
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Preserve original artifact ZIPs, API digests and internal member checksums
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, re, subprocess, tarfile, zipfile
+          repo=os.environ["REPO"]
+          root=pathlib.Path("qualification/ss18-pretestnet")
+          root.mkdir(parents=True,exist_ok=True)
+          specs=[[51408736439,"67276e553b074ab956488291844bf218e460b935",17694584272,"ss18-capacity",1539,"1c8252964a50c736dfd22c384f691b7eb90db13410bcbbff5fbf78bd84d092c3","partial: admission, feed and media pass; EXPLAIN failed"],[51408736439,"67276e553b074ab956488291844bf218e460b935",17695821092,"ss18-reward-reconciliation",1318,"511977062c72e1372251ea535013a395ca333010fa8f22f47242c29b9f062bd4","pass"],[51408736439,"67276e553b074ab956488291844bf218e460b935",17693354555,"ss18-browser",1522012,"12622f492f9370b77248f7dd22a7ca9e14e8aabc5952d6d4f1de1385bc525973","pass"],[51409438154,"ffb15eedb30d0791cc30103ffe72dfa737a1ff29",17694843888,"ss18-capacity-correction",1172,"03731ca97865965b44ca5d0cac9b551cf872edf93c27cf39b69bb968e4cf2917","pass"],[51410816589,"8bad6dda131362314a5f2c6d2f4b357241b6721c",17694154818,"ss18-package",860,"8ce7cee2e5c3f4484da7623ae8e9dc681f58049a2e4b64d22cd5bc13cceb09f0","failed: previous release VCS binding before rollback"],[51411040460,"884abc338989423c696f89e5b8578a6617920140",17694298968,"ss18-media",748,"842d230f85e698859ed78f9cf2fb91691cf275fca1e027e7adb24827d3924a17","pass"]]
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          manifest_path=root/"manifest.json"
+          records=json.loads(manifest_path.read_text())["artifacts"] if manifest_path.exists() else []
+          existing={r["id"]:r for r in records}
+          for run,source,aid,name,size,digest,disposition in specs:
+              ep=f"repos/{repo}/actions/artifacts/{aid}"
+              m=json.loads(subprocess.check_output(["gh","api",ep]))
+              assert m["id"]==aid and m["name"]==name and m["size_in_bytes"]==size and m["digest"]=="sha256:"+digest
+              assert m["workflow_run"]["id"]==run and m["workflow_run"]["head_sha"]==source
+              raw=subprocess.check_output(["gh","api",ep+"/zip"])
+              assert len(raw)==size and sha(raw)==digest
+              p=root/f"{aid}-{name}.zip"
+              if p.exists(): assert p.read_bytes()==raw
+              else: p.write_bytes(raw)
+              checked=[]
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None
+                  assert z.read("source.txt").decode().strip()==source
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      h,n=line.split(maxsplit=1);n=n.lstrip("*").removeprefix("./")
+                      assert re.fullmatch(r"[0-9a-f]{64}",h) and sha(z.read(n))==h
+                      checked.append({"path":n,"sha256":h})
+                  assert checked
+                  if name=="ss18-package" and disposition=="pass":
+                      candidate=json.loads(z.read("candidate-package.json"));package=z.read("candidate.tar.gz")
+                      assert candidate["source"]==source and sha(package)==candidate["sha256"] and len(package)==candidate["bytes"]
+                      rm=z.read("candidate-manifest.json")
+                      assert candidate["release"]==source+"-"+sha(rm)
+                      with tarfile.open(fileobj=io.BytesIO(package),mode="r:gz") as t:
+                          assert t.extractfile("release.json").read()==rm
+                          declared=json.loads(rm)["files"]
+                          assert set(t.getnames())==set(declared)|{"release.json"}
+                          for n,s in declared.items():assert sha(t.extractfile(n).read())==s["sha256"]
+                      recovery=json.loads(z.read("rollback.json"))
+                      assert recovery["actual_service_processes"]==4 and recovery["rollback"] and recovery["forward_recovery"] and recovery["graceful_candidate_shutdown"]
+                      (root/"release-candidate.json").write_text(json.dumps({"source":source,"package":candidate,"archive_artifact_id":aid,"artifact_sha256":digest,"rollback":recovery},indent=2)+"\n")
+              record={"id":aid,"run":run,"source":source,"name":name,"bytes":size,"sha256":digest,"disposition":disposition,"path":p.name,"members":checked}
+              if aid in existing:assert existing[aid]==record
+              else:records.append(record)
+          manifest_path.write_text(json.dumps({"schema":"ss18-original-evidence-v1","artifacts":records},indent=2)+"\n")
+          print(f"Archived {len(records)} original ZIPs; {sum(len(r['members']) for r in records)} member checksums")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qualification/ss18-pretestnet
+          git diff --cached --quiet || git commit -m "Archive SS-18 original qualification evidence [skip ci]"
+          git pull --rebase origin qualification-evidence
+          git push origin HEAD:qualification-evidence
+      - name: Independently read original bytes from remote Git objects
+        run: |
+          set -euo pipefail
+          git fetch origin qualification-evidence
+          python3 - <<'PY'
+          import hashlib, io, json, subprocess, zipfile
+          root="qualification/ss18-pretestnet/"
+          read=lambda p:subprocess.check_output(["git","show","origin/qualification-evidence:"+root+p])
+          manifest=json.loads(read("manifest.json"))
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          for r in manifest["artifacts"]:
+              raw=read(r["path"])
+              assert len(raw)==r["bytes"] and sha(raw)==r["sha256"]
+              remote_blob=subprocess.check_output(["git","rev-parse","origin/qualification-evidence:"+root+r["path"]]).decode().strip()
+              actual_blob=subprocess.check_output(["git","hash-object","--stdin"],input=raw).decode().strip()
+              assert remote_blob==actual_blob
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and z.read("source.txt").decode().strip()==r["source"]
+                  for m in r["members"]:assert sha(z.read(m["path"]))==m["sha256"]
+          print(f"Verified remote Git objects: {len(manifest['artifacts'])} original ZIPs; {sum(len(r['members']) for r in manifest['artifacts'])} member checksums")
+          PY
+          git rev-parse origin/qualification-evidence

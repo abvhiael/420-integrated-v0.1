@@ -49,14 +49,14 @@ jobs:
           npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
           npm run build | tee ../../qualification/mj8/build.log
           npx playwright install --with-deps chromium firefox webkit
-      - name: Execute only local terminal and strict CSP gates
+      - name: Execute only authenticated online console acceptance
         env:
-          MJ8_FINAL_ONLY: '1'
+          MJ8_CONSOLE_ONLY: '1'
         run: |
           set -euo pipefail
-          go test -race -tags account420_integration -count=1 -timeout=8m -v ./services/bong-goggles-account-social -run '^TestMJ8ResponsiveBrowser$/^FinalGates$' 2>&1 | tee qualification/mj8/browser.log
-          grep -F 'MJ8 FINAL GATES PASS' qualification/mj8/browser.log
-          python3 -c 'import json; r=json.load(open("qualification/mj8/FINAL-GATES.json")); assert r["status"]=="PASS" and len(r["compatibility"])==6 and not r["errors"] and not r["failures"] and r["externalRequests"]==0'
+          go test -race -tags account420_integration -count=1 -timeout=8m -v ./services/bong-goggles-account-social -run '^TestMJ8ResponsiveBrowser$/^Console$' 2>&1 | tee qualification/mj8/browser.log
+          grep -F 'MJ8 CONSOLE PASS' qualification/mj8/browser.log
+          python3 -c 'import json; r=json.load(open("qualification/mj8/CONSOLE.json")); assert r["status"]=="PASS" and len(r["compatibility"])==3 and all(x["authoritativeReads"]>=2 for x in r["compatibility"]) and not r["errors"] and not r["failures"] and r["externalRequests"]==0'
       - name: Seal evidence
         if: always()
         run: |
@@ -66,7 +66,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mj8-final-gates-evidence
+          name: mj8-console-evidence
           path: |
             qualification/mj8/*.json
             qualification/mj8/*.log
@@ -100,14 +100,21 @@ jobs:
           merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
-          name: mj8-final-gates-evidence
+          github-token: ${{ github.token }}
+          run-id: 51188837736
+          artifact-ids: 17604025452
+          path: qualification/mj8/evidence/terminal-retained
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj8-console-evidence
           path: qualification/mj8/evidence/final
       - name: Verify original artifact metadata and ZIP integrity
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name=="mj8-final-gates-evidence")' > "$RUNNER_TEMP/mj8-final-metadata.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name=="mj8-console-evidence")' > "$RUNNER_TEMP/mj8-final-metadata.json"
           aid="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$RUNNER_TEMP/mj8-final-metadata.json")"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/mj8-final-original.zip"
           python3 qualification/mj8/verify.py prepare
@@ -117,7 +124,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f qualification/mj8
-          git commit -m 'MJ-8 archive three verified original qualification member sets [skip ci]'
+          git commit -m 'MJ-8 archive four verified original qualification member sets [skip ci]'
           git push origin HEAD:refs/heads/feat/mahjong-mj8-responsive
       - name: Independently verify repository readback
         run: |

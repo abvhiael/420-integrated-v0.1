@@ -11,7 +11,8 @@ def cast(*args):
     return cmd("cast", *args, "--rpc-url", rpc)
 def keccak(value):
     return cmd("cast", "keccak", value).lower()
-assert cast("chain-id") == "31337"
+chain=os.environ.get("SS15_FIXTURE_CHAIN","31337")
+assert chain in ("31337","420") and cast("chain-id") == chain
 operator = json.loads(cast("rpc", "eth_accounts"))[0]
 paths = ["contracts/src/apps/ProtocolRegistry.sol","contracts/src/smoke-signals/SmokeSignalsApplication420.sol"]
 pay_path=os.environ.get("SS12_DEPLOYMENT")
@@ -48,13 +49,20 @@ dependency=keccak("SS15 disposable approved dependency inventory")
 interface=keccak("SS15 immutable release descriptor interface")
 pay=json.loads(pathlib.Path(pay_path).read_text()) if pay_path else None
 registry=pay["Registry"] if pay else deploy(paths[0]+":ProtocolRegistry",operator)
+if chain=="420":
+    assert not pay
+    # Disposable Anvil only: reproduce the frozen Registry address with real runtime.
+    canonical="0x0000000000000000000000000000000000000434"
+    assert code(canonical)=="0x"
+    cast("rpc","anvil_setCode",canonical,code(registry))
+    registry=canonical
 application=deploy(paths[1]+":SmokeSignalsApplication420",manifest)
 send(registry,"approveServiceId(bytes32,bytes32)",sid,manifest)
 receipt=send(registry,"publishRegisteredService(bytes32,address,bytes32,uint32,bool,uint8,bytes32,bytes32,bytes32)",sid,application,metadata,"1","true","2",manifest,dependency,interface)
 cast("rpc","anvil_mine","0x45","0x0")
 genesis=json.loads(cast("rpc","eth_getBlockByNumber","0x0","false"))["hash"].lower()
 pin=dict(ServiceID=sid,Implementation=application,CodeHash=keccak(code(application)),CodeSHA256=sha(code(application)),MetadataHash=metadata,ManifestHash=manifest,DependencyRoot=dependency,InterfaceHash=interface,Version=1,ComponentType=2)
-result=dict(Registry=registry,RegistryCodeSHA256=sha(code(registry)),GenesisHash=genesis,ChainID="0x7a69",Application=pin,Operator=operator,RegistryRuntimeHash=keccak(code(registry)),RegistrationTx=receipt["transactionHash"],Topics=[keccak("ServiceVersionPublished(bytes32,uint32,address,bytes32,bytes32,bool)"),keccak("ServiceRegistrationProfilePublished(bytes32,uint32,uint8,bytes32,bytes32,bytes32)"),keccak("ServiceDeprecated(bytes32,uint32)")])
+result=dict(Registry=registry,RegistryCodeSHA256=sha(code(registry)),GenesisHash=genesis,ChainID=hex(int(chain)),Application=pin,Operator=operator,RegistryRuntimeHash=keccak(code(registry)),RegistrationTx=receipt["transactionHash"],Topics=[keccak("ServiceVersionPublished(bytes32,uint32,address,bytes32,bytes32,bool)"),keccak("ServiceRegistrationProfilePublished(bytes32,uint32,uint8,bytes32,bytes32,bytes32)"),keccak("ServiceDeprecated(bytes32,uint32)")])
 
 if pay:
     policy=deploy(paths[2]+":ArbitrationPolicyRegistry420",operator)

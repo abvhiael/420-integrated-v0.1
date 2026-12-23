@@ -106,7 +106,7 @@ Exit: implement and qualify the listed scope, reconcile the acceptance register 
 
 Bounded performance, persistence, migrations, backup/restore, restart, browser acceptance, packaging/rollback, archive, reconcile and freeze.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+**Status: IMPLEMENTED; partial qualification verified.** Admission, capacity, authenticated HTTP, indexed pagination/search, responsive live feed/notifications, concurrent multi-chunk media, and actual canonical reward reconciliation passed. Six original artifacts and 25 member hashes archived and independently read back at `82dc1bc5c78dd3677e31e4996ec83fc8f96f9c3f`. Recovery-only retry after runner mirror timeout and package-only retry after linked-worktree VCS metadata failure remain executing; no final freeze claimed until these pass. See [SS-18 runbook](SS-18-PRETESTNET.md) and [testnet roadmap](SMOKESIGNALS-TESTNET-ROADMAP.md). SS-17 remains qualified/unmerged and is inherited by this branch.
 
 ## SS-19 — Testnet deployment and operational qualification
 

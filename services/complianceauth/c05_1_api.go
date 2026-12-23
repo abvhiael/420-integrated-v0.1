@@ -24,6 +24,7 @@ type C051DecisionRequest struct {
  FactsDigest string `json:"facts_digest"`
 }
 type C051Decision struct {
+ ExecutionAuthorized bool `json:"execution_authorized"` // unsigned assessment never authorizes execution
  Outcome string `json:"outcome"`
  Reason string `json:"reason"`
  PolicyDigest string `json:"policy_digest,omitempty"`

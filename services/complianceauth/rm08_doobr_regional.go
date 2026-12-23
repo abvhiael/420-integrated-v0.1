@@ -1,7 +1,6 @@
 package complianceauth
 
 import (
- "bytes"
  "context"
  "crypto/ed25519"
  "encoding/base64"
@@ -40,7 +39,9 @@ type RM08API struct{
  Guidance TravelGuidanceAdapter
  Regions RM08RegionalAuthority
  Signer Signer
- Issuer,KeyID string
+ Challenges R06ChallengeStore
+ Publications R05PublicationReader
+ Issuer,KeyID,Environment,Domain,Jurisdiction,PublicationScope string
  ReceiptKey ed25519.PublicKey
  Clock func()time.Time
 }
@@ -48,6 +49,17 @@ type rm08Approval struct{
  Schema string `json:"schema"`
  Issuer string `json:"issuer"`
  KeyID string `json:"key_id"`
+ Audience string `json:"audience"`
+ Environment string `json:"environment"`
+ Domain string `json:"domain"`
+ Jurisdiction string `json:"jurisdiction"`
+ PublicationScope string `json:"publication_scope"`
+ Sequence uint64 `json:"sequence"`
+ RevocationEpoch uint64 `json:"revocation_epoch"`
+ DependencyDigest string `json:"dependency_digest"`
+ ReviewDigest string `json:"review_digest"`
+ FactsDigest string `json:"facts_digest"`
+ RequestDigest string `json:"request_digest"`
  Request RM08RegionRequest `json:"request"`
  Outcome string `json:"outcome"`
  Revoked bool `json:"revoked"`
@@ -60,60 +72,59 @@ type rm08Approval struct{
 }
 func rm08Valid(r RM08RegionRequest)bool{
  return rm08UUID.MatchString(r.TenantID)&&rm08UUID.MatchString(r.PrivateRegionID)&&r.RegionID==rm08Region&&
-  rm08ID.MatchString(r.LocationPlaceID)&&r.Operation=="public-regional-presence-v2"&&digestValid(r.Challenge)
+  rm08ID.MatchString(r.LocationPlaceID)&&r.Operation=="public-regional-presence-v2"&&digestValid(r.Challenge)&&r.Challenge!=strings.Repeat("0",64)
 }
 func rm08Binding(r RM08RegionRequest)string{b,_:=json.Marshal(r);return Digest(b)}
 func(a RM08API) issue(ctx context.Context,r RM08RegionRequest)(RM06Envelope,error){
  var zero RM06Envelope
- if ctx==nil||ctx.Err()!=nil||!rm08Valid(r)||a.Regions==nil||a.Signer==nil||a.Guidance.Source==nil||
+ if ctx==nil||ctx.Err()!=nil||!rm08Valid(r)||a.Regions==nil||a.Signer==nil||a.Guidance.Source==nil||a.Publications==nil||a.Challenges==nil||!c051Scope(a.Environment)||!c051Scope(a.Domain)||!c051Scope(a.Jurisdiction)||!c051Scope(a.PublicationScope)||
   len(a.ReceiptKey)!=ed25519.PublicKeySize||!c051Scope(a.Issuer)||!rm08ID.MatchString(a.KeyID){return zero,ErrUnauthorized}
  clock:=a.Clock;if clock==nil{clock=time.Now}
  start:=clock()
+ fence,e:=a.Publications.Load(ctx,a.PublicationScope);if e!=nil||!ValidPublicationFence(fence,start)||fence.Scope!=a.PublicationScope{return zero,ErrUnavailable}
  check:=func(at time.Time)(TravelPolicyPublication,RM08RegionEvidence,error){
   advice,e:=a.Guidance.Read(ctx,r.RegionID,"TRANSPORT",at)
   if e!=nil||advice.CoverageStatus!="REVIEWED"||advice.LegalAuthorization{return TravelPolicyPublication{},RM08RegionEvidence{},ErrUnavailable}
   p,e:=a.Guidance.Source.CurrentTravelPolicy(ctx,r.RegionID,"TRANSPORT")
   if e!=nil||p.Region!=r.RegionID||p.Domain!="TRANSPORT"||p.Coverage!="REVIEWED"||p.PolicyDigest!=advice.PolicyDigest||
-   p.PolicyVersion!=advice.PolicyVersion||!digestValid(p.SourceDigest)||!digestValid(p.ReviewDigest)||p.LastReviewedAt.IsZero()||
+   p.PolicyVersion!=advice.PolicyVersion||p.PolicyDigest!=fence.PolicyDigest||!digestValid(p.SourceDigest)||!digestValid(p.ReviewDigest)||p.LastReviewedAt.IsZero()||
    p.LastReviewedAt.After(at)||p.EffectiveFrom.IsZero()||p.EffectiveFrom.After(at)||!at.Before(p.EffectiveUntil){return p,RM08RegionEvidence{},ErrUnavailable}
   evidence,e:=a.Regions.VerifyRegionalDiscovery(ctx,r,p.PolicyDigest,at)
   if e!=nil||evidence.RequestBinding!=rm08Binding(r)||evidence.PolicyDigest!=p.PolicyDigest||!evidence.PublicDiscovery||
    evidence.Revoked||evidence.Precision!="APPROXIMATE_AREA"||evidence.AnonymityFloor<5||evidence.AnonymityFloor>1000||
    !at.Before(evidence.ExpiresAt){return p,evidence,ErrUnauthorized}
+  if !r06Recheck(ctx)||!r06Serving(ctx){return p,evidence,ErrUnauthorized}
+  current,e:=a.Publications.Load(ctx,a.PublicationScope);if e!=nil||!r03SameFence(current,fence)||!ValidPublicationFence(current,at)||ctx.Err()!=nil{return p,evidence,ErrUnavailable}
   return p,evidence,nil
  }
  p,x,e:=check(start);if e!=nil{return zero,e}
  end:=clock();if end.Before(start)||end.Sub(start)>5*time.Second{return zero,ErrUnavailable}
  current,y,e:=check(end);if e!=nil||current!=p||x!=y{return zero,ErrUnavailable}
  expiry:=end.Add(15*time.Second)
- for _,t:=range []time.Time{p.EffectiveUntil,x.ExpiresAt}{if t.Before(expiry){expiry=t}}
- if expiry.Unix()<=end.Unix(){return zero,ErrUnavailable}
- receipt:=rm08Approval{Schema:"420compliance-doobr-regional-approval/v1",Issuer:a.Issuer,KeyID:a.KeyID,Request:r,Outcome:"ALLOW",
+ for _,t:=range []time.Time{p.EffectiveUntil,x.ExpiresAt,fence.ExpiresAt}{if t.Before(expiry){expiry=t}}
+ expiry=r06ReceiptExpiry(ctx,expiry);if !end.Before(expiry)||a.Challenges.ReserveChallenge(ctx,r.TenantID,"REGIONAL",r.Challenge,rm08Binding(r))!=nil{return zero,ErrUnauthorized}
+ receipt:=rm08Approval{Schema:"420compliance-doobr-regional-approval/v2",Issuer:a.Issuer,KeyID:a.KeyID,Audience:"doobr-regional",Environment:a.Environment,Domain:a.Domain,Jurisdiction:a.Jurisdiction,PublicationScope:fence.Scope,Sequence:fence.Sequence,RevocationEpoch:fence.RevocationEpoch,DependencyDigest:fence.DependencyDigest,ReviewDigest:p.ReviewDigest,FactsDigest:r04Digest(x),RequestDigest:rm08Binding(r),Request:r,Outcome:"ALLOW",
   PublicDiscovery:true,LocationPrecision:"APPROXIMATE_AREA",PolicyDigest:p.PolicyDigest,AnonymityFloor:x.AnonymityFloor,IssuedAt:end.Unix(),ExpiresAt:expiry.Unix()}
  payload,e:=json.Marshal(receipt);if e!=nil{return zero,ErrUnavailable}
  pub,e:=a.Signer.PublicKey(ctx,a.KeyID);if e!=nil||!a.ReceiptKey.Equal(pub){return zero,ErrUnauthorized}
  sig,e:=a.Signer.Sign(ctx,a.KeyID,payload)
  final:=clock();if e!=nil||!ed25519.Verify(a.ReceiptKey,payload,sig)||final.Before(end)||!final.Before(expiry)||ctx.Err()!=nil{return zero,ErrUnavailable}
+ currentKey,keyErr:=a.Signer.PublicKey(ctx,a.KeyID);if keyErr!=nil||!a.ReceiptKey.Equal(currentKey){return zero,ErrUnauthorized}
  current,y,e=check(final);if e!=nil||current!=p||x!=y{return zero,ErrUnavailable}
+ after:=clock();if after.Before(final)||!after.Before(expiry)||ctx.Err()!=nil{return zero,ErrUnavailable}
  return RM06Envelope{Payload:base64.RawURLEncoding.EncodeToString(payload),Signature:base64.RawURLEncoding.EncodeToString(sig)},nil
 }
 func(a RM08API)serve(w http.ResponseWriter,r *http.Request,auth C051Authenticator,gate C076ServingGate,scope string,generation uint64){
  if r.Method!="POST"{w.Header().Set("Allow","POST");c051Fail(w,405);return}
- if auth==nil||gate==nil||!c051Scope(scope)||generation==0{c051Fail(w,503);return}
+ if auth==nil||gate==nil||scope!=a.PublicationScope||generation==0{c051Fail(w,503);return}
  if r.URL.RawQuery!=""||r.Header.Get("Content-Type")!="application/json"{c051Fail(w,400);return}
- token:=r.Header.Get("Authorization");if !strings.HasPrefix(token,"Bearer ")||len(token)<=7||len(token)>4096{c051Fail(w,401);return}
- raw,e:=io.ReadAll(http.MaxBytesReader(w,r.Body,maxC051Body));if e!=nil{c051Fail(w,400);return}
- d:=json.NewDecoder(bytes.NewReader(raw))
- start,e:=d.Token();if e!=nil||start!=json.Delim('{'){c051Fail(w,400);return}
- seen:=map[string]bool{}
- for d.More(){k,e:=d.Token();key,ok:=k.(string);if e!=nil||!ok||seen[key]{c051Fail(w,400);return};seen[key]=true;var v json.RawMessage;if d.Decode(&v)!=nil{c051Fail(w,400);return}}
- if end,e:=d.Token();e!=nil||end!=json.Delim('}')||len(seen)!=6{c051Fail(w,400);return}
- var extra any;if d.Decode(&extra)!=io.EOF{c051Fail(w,400);return}
- decoder:=json.NewDecoder(bytes.NewReader(raw));decoder.DisallowUnknownFields()
- var request RM08RegionRequest;if decoder.Decode(&request)!=nil||!rm08Valid(request){c051Fail(w,400);return}
- ctx,e:=auth.AuthorizeEvaluation(r.Context(),token[7:],request.TenantID);if e!=nil||ctx==nil||ctx.Err()!=nil{c051Fail(w,403);return}
- ok,e:=gate.CanServe(ctx,scope,generation);if e!=nil||!ok{c051Fail(w,503);return}
- response,e:=a.issue(ctx,request);if e!=nil{c051Fail(w,403);return}
- ok,e=gate.CanServe(ctx,scope,generation);if e!=nil||!ok{c051Fail(w,503);return}
+ token,valid:=r06Bearer(r);if !valid{c051Fail(w,401);return}
+ raw,e:=io.ReadAll(http.MaxBytesReader(w,r.Body,maxC051Body));var request RM08RegionRequest
+ if e!=nil||r06JSON(raw,&request,true)!=nil||!rm08Valid(request){c051Fail(w,400);return}
+ ctx,e:=r06Authorize(r.Context(),auth,token,R06ServiceScope{request.TenantID,"doobr-regional","doobr-regional",rm08Binding(request)})
+ if e!=nil{c051Fail(w,403);return}
+ if !r06Gate(ctx,gate,scope,generation){c051Fail(w,503);return}
+ response,e:=a.issue(r06WithServing(ctx,gate,scope,generation),request);if e!=nil{c051Fail(w,403);return}
+ if ctx.Err()!=nil{c051Fail(w,503);return}
  c051JSON(w,200,response)
 }

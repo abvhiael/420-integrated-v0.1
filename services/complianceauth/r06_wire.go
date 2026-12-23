@@ -58,7 +58,7 @@ func r06Gate(ctx context.Context,g C076ServingGate,scope string,generation uint6
  if ctx==nil||ctx.Err()!=nil||g==nil||!c051Scope(scope)||generation==0{return false};ok,e:=g.CanServe(ctx,scope,generation);return e==nil&&ok&&ctx.Err()==nil
 }
 func r06DecisionValid(v C051Decision,p string)bool{
- return (v.Outcome=="DENY"||v.Outcome=="REVIEW_REQUIRED"||v.Outcome=="ALLOW")&&len(v.Reason)>0&&len(v.Reason)<=512&&(v.PolicyDigest==""||v.PolicyDigest==p)&& (v.Outcome!="ALLOW"||v.PolicyDigest==p)
+ return !v.ExecutionAuthorized&&(v.Outcome=="DENY"||v.Outcome=="REVIEW_REQUIRED"||v.Outcome=="ALLOW")&&len(v.Reason)>0&&len(v.Reason)<=512&&(v.PolicyDigest==""||v.PolicyDigest==p)&& (v.Outcome!="ALLOW"||v.PolicyDigest==p)
 }
 func r06PageValid[T any](p C051ListPage[T],limit,offset int)bool{return p.Items!=nil&&len(p.Items)<=limit&&(p.NextOffset==0||p.NextOffset>offset&&p.NextOffset<=100000)}
 func r06GuidanceValid(p C051ListPage[C051Guidance],region string,limit,offset int)bool{

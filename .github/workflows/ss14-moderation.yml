@@ -56,8 +56,8 @@ jobs:
           node --check smoke-signals/web/core/shell.mjs
           python -m pip install Pillow==11.3.0
           python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss14-dist" > "$d/publication.json"
-          test -f "$RUNNER_TEMP/ss13-dist/core/safety.mjs"
-          test ! -f "$RUNNER_TEMP/ss13-dist/core/communities.test.mjs"
+          test -f "$RUNNER_TEMP/ss14-dist/core/safety.mjs"
+          test ! -f "$RUNNER_TEMP/ss14-dist/core/safety.test.mjs"
           git rev-parse HEAD > "$d/source.txt"
           (cd "$d" && sha256sum postgres.txt wallet.txt publication.json source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4

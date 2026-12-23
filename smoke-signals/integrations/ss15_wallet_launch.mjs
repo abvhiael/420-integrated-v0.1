@@ -11,7 +11,7 @@ let id=0;
 async function rpc(method,params){const res=await fetch(rpcURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:++id,method,params})});assert.equal(res.ok,true);const v=await res.json();assert.ok(!v.error,JSON.stringify(v.error));return v.result;}
 const app=deployment.Application,checkpoint=await rpc('eth_getBlockByNumber',['finalized',false]);
 const release={serviceId:app.ServiceID,version:1,origin:'https://smokesignals.420integrated.org',url:'https://smokesignals.420integrated.org/'};
-const config={network:{chainId:420},appstoreLaunch:{schema:'420-appstore-launch-v1',registryAddress:deployment.Registry,genesisHash:deployment.GenesisHash,registryRuntimeHash:deployment.RegistryRuntimeHash,releases:[release]}};
+const config={network:{chainId:420},appstoreLaunch:{schema:'420-appstore-launch-v1',chainId:420,registryAddress:deployment.Registry,genesisHash:deployment.GenesisHash,registryRuntimeHash:deployment.RegistryRuntimeHash,releases:[release]}};
 const fragment='#'+new URLSearchParams({chainId:'420',serviceId:release.serviceId,version:'1',destination:release.url,checkpoint:BigInt(checkpoint.number).toString(),blockHash:checkpoint.hash});
 const context=parseAppStoreLaunch(fragment);
 assert.deepEqual(await resolveAppStoreLaunch(context,config,rpc),{url:release.url,origin:release.origin,version:1});

@@ -1,8 +1,8 @@
-name: SS-16 Android native packages and emulator
+name: SS-16 Android Kotlin foreground correction
 on:
   push:
     branches: [feature/smoke-signals-ss16]
-    paths: ['.github/workflows/ss16-android.yml']
+    paths: ['.github/workflows/ss16-android.yml','smoke-signals/mobile/android/app/src/main/java/org/integrated420/smokesignals/MainActivity.kt']
 permissions:
   contents: read
 jobs:

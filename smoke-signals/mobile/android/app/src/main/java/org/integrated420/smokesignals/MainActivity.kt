@@ -33,7 +33,7 @@ class MainActivity:Activity(){
  private lateinit var chrome:LinearLayout
  private val executor=Executors.newSingleThreadExecutor()
  private var epoch=0
- private var foreground=false
+ private var appForeground=false
  private var verifiedForDisplay=false
  private var lastPushRenew=0L
  private var started=false
@@ -86,7 +86,7 @@ class MainActivity:Activity(){
      if(req.hasGesture()&&raw.startsWith("https://"))external(raw)
      return true
     }
-    override fun onPageFinished(v:WebView,url:String){if(foreground&&verifiedForDisplay&&appPage(url)&&!opening){destination=url;web.visibility=View.VISIBLE}}
+    override fun onPageFinished(v:WebView,url:String){if(appForeground&&verifiedForDisplay&&appPage(url)&&!opening){destination=url;web.visibility=View.VISIBLE}}
     override fun onReceivedError(v:WebView,req:WebResourceRequest,error:WebResourceError){if(req.isForMainFrame){web.visibility=View.INVISIBLE;status.text="Offline or unavailable — reconnect to recover"}}
     override fun onReceivedSslError(v:WebView,h:SslErrorHandler,e:android.net.http.SslError){h.cancel();web.visibility=View.INVISIBLE;status.text="Secure connection unavailable"}
     override fun onReceivedHttpError(v:WebView,req:WebResourceRequest,error:WebResourceResponse){if(req.isForMainFrame){web.visibility=View.INVISIBLE;status.text="Service unavailable — retry"}}
@@ -94,7 +94,7 @@ class MainActivity:Activity(){
    webChromeClient=object:WebChromeClient(){
     override fun onPermissionRequest(request:PermissionRequest){request.deny()}
     override fun onShowFileChooser(view:WebView,callback:ValueCallback<Array<Uri>>,params:FileChooserParams):Boolean{
-     if(!foreground||subject==null||!appPage(view.url?:"")){callback.onReceiveValue(null);return true}
+     if(!appForeground||subject==null||!appPage(view.url?:"")){callback.onReceiveValue(null);return true}
      chooser?.onReceiveValue(null);chooser=callback
      AlertDialog.Builder(this@MainActivity).setTitle("Attach media").setItems(arrayOf("Choose image or video","Take photo")){_,which->if(which==0)chooseFile() else takePhoto()}.setOnCancelListener{finishChoice(null)}.show();return true
     }
@@ -120,7 +120,7 @@ class MainActivity:Activity(){
    receive(intent?.dataString)
   }
  }
- private fun navigate(raw:String){if(!appPage(raw))return;destination=raw;if(foreground&&verifiedForDisplay&&!opening)web.loadUrl(raw)}
+ private fun navigate(raw:String){if(!appPage(raw))return;destination=raw;if(appForeground&&verifiedForDisplay&&!opening)web.loadUrl(raw)}
  private fun external(raw:String){
   val u=runCatching{java.net.URI(raw)}.getOrNull()?:return
   if(u.scheme!="https"||u.host.isNullOrEmpty()||u.rawUserInfo!=null)return
@@ -152,7 +152,7 @@ class MainActivity:Activity(){
  override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);if(started)receive(intent.dataString)}
  private fun cookie():String?=CookieManager.getInstance().getCookie(ORIGIN)?.split(";")?.map{it.trim()}?.singleOrNull{it.startsWith("$COOKIE=")}?.substringAfter("=")?.takeIf{token.matches(it)}
  private fun revalidate(){
-  if(!foreground||!started||opening||authBusy)return
+  if(!appForeground||!started||opening||authBusy)return
   val ticket=++epoch;verifiedForDisplay=false;web.visibility=View.INVISIBLE;subject=null
   val c=cookie()
   if(c==null){activeCookie=null;vault.remove("session");vault.remove("pending");vault.remove("draft");vault.remove("push");status.text="Guest browsing · wallet optional";verifiedForDisplay=true;web.loadUrl(destination);return}
@@ -160,7 +160,7 @@ class MainActivity:Activity(){
   executor.execute{
    val checked=runCatching{NativeHTTP.subject(c)}
    runOnUiThread{
-    if(!foreground||ticket!=epoch)return@runOnUiThread
+    if(!appForeground||ticket!=epoch)return@runOnUiThread
     checked.onSuccess{s->
      if(s==null){eraseLocal();status.text="Session expired · sign in";verifiedForDisplay=true;web.loadUrl("$ORIGIN/account.html#/me")}
      else {activeCookie=c;subject=s;vault.put("session",c);status.text="Signed in · wallet optional";verifiedForDisplay=true;web.loadUrl(destination);renewPush(c)}
@@ -173,7 +173,7 @@ class MainActivity:Activity(){
   CookieManager.getInstance().setCookie(ORIGIN,"$COOKIE=; Path=/; Secure; HttpOnly; Max-Age=0");CookieManager.getInstance().flush()
  }
  private fun bridge(j:JSONObject):JSONObject{
-  require(foreground&&!opening&&j.keys().asSequence().toSet() in setOf(setOf("id","op"),setOf("id","op","value")))
+  require(appForeground&&!opening&&j.keys().asSequence().toSet() in setOf(setOf("id","op"),setOf("id","op","value")))
   val id=j.getString("id");require(uuid.matches(id));val op=j.getString("op")
   val current=subject?:error("session not verified");require(cookie()==activeCookie&&activeCookie!=null)
   val out=JSONObject().put("id",id).put("ok",true)
@@ -189,7 +189,7 @@ class MainActivity:Activity(){
   val raw=web.url?:return
   val id=shareID(raw)
   if(id==null){if(raw=="$ORIGIN/"||raw=="$ORIGIN/index.html#/home")shareText("$ORIGIN/") else status.text="Only public signal links can be shared";return}
-  val ticket=epoch;executor.execute{val ok=runCatching{NativeHTTP.publiclyShareable(id)}.getOrDefault(false);runOnUiThread{if(foreground&&ticket==epoch){if(ok)shareText("$ORIGIN/signals.html#/signal/$id") else status.text="Public sharing could not be verified"}}}
+  val ticket=epoch;executor.execute{val ok=runCatching{NativeHTTP.publiclyShareable(id)}.getOrDefault(false);runOnUiThread{if(appForeground&&ticket==epoch){if(ok)shareText("$ORIGIN/signals.html#/signal/$id") else status.text="Public sharing could not be verified"}}}
  }
  private fun shareText(value:String){startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,value),"Share SmokeSignals"))}
  private fun more(){AlertDialog.Builder(this).setTitle("SmokeSignals").setItems(arrayOf("Reconnect","Enable push notifications","Disable push notifications","Sign out")){_,i->when(i){0->revalidate();1->enablePush();2->disablePush();3->signOut()}}.show()}
@@ -213,7 +213,7 @@ class MainActivity:Activity(){
   if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS),501);return}
   if(!runCatching{PushProvider.configured(this)}.getOrDefault(false)){status.text="Notification provider not configured";return}
   val c=cookie()?:return;val ticket=epoch
-  FirebaseMessaging.getInstance().token.addOnSuccessListener{t->executor.execute{val ok=runCatching{register(c,"register",t)}.getOrDefault(false);runOnUiThread{if(ticket==epoch&&foreground){if(ok)vault.put("push",t);status.text=if(ok)"Push registered" else "Push registration unavailable"}}}}.addOnFailureListener{status.text="Push provider unavailable"}
+  FirebaseMessaging.getInstance().token.addOnSuccessListener{t->executor.execute{val ok=runCatching{register(c,"register",t)}.getOrDefault(false);runOnUiThread{if(ticket==epoch&&appForeground){if(ok)vault.put("push",t);status.text=if(ok)"Push registered" else "Push registration unavailable"}}}}.addOnFailureListener{status.text="Push provider unavailable"}
  }
  private fun disablePush(){
   val c=cookie();val t=vault.get("push");vault.remove("push");getSystemService(android.app.NotificationManager::class.java).cancelAll()
@@ -224,8 +224,8 @@ class MainActivity:Activity(){
  private fun takePhoto(){try{val dir=File(cacheDir,"capture");dir.mkdirs();val f=File.createTempFile("photo-",".jpg",dir);captureFile=f;val u=FileProvider.getUriForFile(this,"$SCHEME.capture",f);capture=u;val i=Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT,u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION);i.clipData=android.content.ClipData.newRawUri("capture",u);startActivityForResult(i,503)}catch(_:Exception){finishChoice(null)}}
  private fun finishChoice(uri:Uri?){val valid=uri?.takeIf{it.scheme=="content"&&runCatching{val type=contentResolver.getType(it);val length=contentResolver.openAssetFileDescriptor(it,"r")?.use{f->f.length}?:-1;type in setOf("image/png","image/jpeg","image/gif","video/mp4")&&length in 1..12582912}.getOrDefault(false)};chooser?.onReceiveValue(valid?.let{arrayOf(it)});chooser=null;capture?.let{revokeUriPermission(it,Intent.FLAG_GRANT_WRITE_URI_PERMISSION)};capture=null}
  @Deprecated("Platform callback") override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?){super.onActivityResult(requestCode,resultCode,data);if(requestCode==502||requestCode==503)finishChoice(if(resultCode==RESULT_OK){if(requestCode==503)capture else data?.data}else null)}
- override fun onResume(){super.onResume();foreground=true;if(::web.isInitialized){web.onResume();revalidate()}}
- override fun onPause(){foreground=false;verifiedForDisplay=false;++epoch;subject=null;if(::web.isInitialized){web.visibility=View.INVISIBLE;web.onPause()};super.onPause()}
+ override fun onResume(){super.onResume();appForeground=true;if(::web.isInitialized){web.onResume();revalidate()}}
+ override fun onPause(){appForeground=false;verifiedForDisplay=false;++epoch;subject=null;if(::web.isInitialized){web.visibility=View.INVISIBLE;web.onPause()};super.onPause()}
  override fun onDestroy(){finishChoice(null);executor.shutdownNow();web.destroy();super.onDestroy()}
  @Deprecated("Platform callback") override fun onBackPressed(){if(web.canGoBack())web.goBack() else super.onBackPressed()}
 }

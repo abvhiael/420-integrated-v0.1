@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {webcrypto} from "node:crypto";
 import {parsePending,nativeAvailable,savePending,pendingCommand,clearPending,storeComposer,loadComposer} from "./native-recovery.mjs";
-globalThis.crypto=webcrypto;
+if(!globalThis.crypto)Object.defineProperty(globalThis,'crypto',{value:webcrypto});
 test("native command journal preserves exact command and refuses foreign origin",async()=>{
  const data=new Map();globalThis.location={origin:"https://smokesignals.420integrated.org"};
  globalThis.window={webkit:{messageHandlers:{smokeNative:{postMessage:async p=>{const [key,op]=p.op.split("-");if(op==="set")data.set(key,p.value);if(op==="clear")data.delete(key);return {id:p.id,ok:true,value:data.get(key)};}}}}};

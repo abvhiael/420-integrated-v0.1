@@ -96,6 +96,16 @@
       "blob": "b56780021208617132028c9876596c3efd8ae938",
       "size": 4260,
       "reason": "DNS zone not visible and public DNS is not unambiguously absent or pointing to qualified Pages target; no association changed"
+    },
+    {
+      "run": 51220990642,
+      "head": "1ca8abbd5eb0844c6ae57717612a9ac007e8dda2",
+      "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
+      "path": "publication-51220990642.json",
+      "sha256": "6e2e832de4f72ce81e1eec43e78ea3dd13f268e1f20a5312175622ebd6b0f47d",
+      "blob": "147256c748bbf48f8e7ccdc9b7153fb435dc6745",
+      "size": 5375,
+      "reason": "exact DNS zone ID unavailable or inaccessible; no DNS or Pages association changed"
     }
   ],
   "finalFreeze": {
@@ -108,14 +118,14 @@
   "historicalEvidenceException": "RM01-E01 retained; historical R05.10 Level 3 not certified",
   "operationalGate": "NO_GO",
   "publicationEvidence": {
-    "run": 51220408712,
-    "head": "861d670b20f86927ac6910158a75b0cc8e8c1af8",
+    "run": 51220990642,
+    "head": "1ca8abbd5eb0844c6ae57717612a9ac007e8dda2",
     "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
-    "path": "publication-51220408712.json",
-    "sha256": "7ae8bf266be69147252a0b534efe8b4698b1e76edaa97f6c6edb9f5ec54a087d",
-    "blob": "b56780021208617132028c9876596c3efd8ae938",
-    "size": 4260,
-    "reason": "DNS zone not visible and public DNS is not unambiguously absent or pointing to qualified Pages target; no association changed"
+    "path": "publication-51220990642.json",
+    "sha256": "6e2e832de4f72ce81e1eec43e78ea3dd13f268e1f20a5312175622ebd6b0f47d",
+    "blob": "147256c748bbf48f8e7ccdc9b7153fb435dc6745",
+    "size": 5375,
+    "reason": "exact DNS zone ID unavailable or inaccessible; no DNS or Pages association changed"
   },
   "productionAcceptance": {
     "run": 51189179513,

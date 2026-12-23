@@ -1,0 +1,33 @@
+{
+  "artifact_id": 17682403663,
+  "deployed_external_authorities": "NOT_CERTIFIED",
+  "implementation_sha": "aeebcdf9b96160d6d257b675fe1b5d102a8d6e89",
+  "job": 158752614935,
+  "original_members": {
+    "checkout.txt": "8eec3e3668c1cce98b2d33f0cf9fd229da1e8bd50c3c1bb585bd4b265f648ca9",
+    "cluster-identifiers.txt": "61dffdc72b2735559ed213d0b6616d2f8e33cd8e3526e085351ec55004ebfece",
+    "go-version.txt": "ed4307d760c597256afdc696a61d47d13e832615d7741ead11c64966a440b376",
+    "inherited-evidence.txt": "79b7bdcb1c95fa26866d54b6b92f2cef5b52664662e4fbf21413a81d4715122c",
+    "module-verification.txt": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+    "source-tree.txt": "f88257823d6a4cc3c04b70f6e9b88faae91a1828c5df30ffbce22b01d44a5487",
+    "test-list.txt": "c16d42d686cb753e8a20a0eb977b5a41b498685426e0fc0890fca4d28548efd9",
+    "test-results.jsonl": "840220362a696c84000066bcda6551dbfaf1a7060a327f25f8c9db8e50f7fdce",
+    "test-summary.json": "d27f43054c0e8f6bb74697e0deb070a4afb22ed0b57cdd99df01a3bfeac0223d"
+  },
+  "original_zip_sha256": "4b86986d9835fc0335630c5e9f72a4ef5c9d98cf418be574200edac081d46d88",
+  "previous_archive_commit": "7c9b4d47cdc243f8cfed21783ee14a76a8dcbe71",
+  "release_permission": false,
+  "result": "PASS",
+  "run": 51381626780,
+  "runtime_package_inherited_from": "d8765540ca08380e06313c355ce8816f0cef4e6f",
+  "schema": "420compliance-comp-r03-supplement-retention/v1",
+  "test": {
+    "implementation_sha": "aeebcdf9b96160d6d257b675fe1b5d102a8d6e89",
+    "scope": "COMP-R03 and directly modified authorization and managed-authority boundaries",
+    "skipped": 0,
+    "subtests": [],
+    "top_level": [
+      "TestR03DatabaseAvailabilityAndInterruptedCollection"
+    ]
+  }
+}

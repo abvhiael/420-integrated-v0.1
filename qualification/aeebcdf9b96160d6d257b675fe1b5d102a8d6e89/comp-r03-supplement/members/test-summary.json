@@ -1,0 +1,9 @@
+{
+  "top_level": [
+    "TestR03DatabaseAvailabilityAndInterruptedCollection"
+  ],
+  "subtests": [],
+  "skipped": 0,
+  "scope": "COMP-R03 and directly modified authorization and managed-authority boundaries",
+  "implementation_sha": "aeebcdf9b96160d6d257b675fe1b5d102a8d6e89"
+}

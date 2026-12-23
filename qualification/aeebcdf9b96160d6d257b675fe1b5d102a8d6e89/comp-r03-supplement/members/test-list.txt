@@ -1,0 +1,2 @@
+TestR03DatabaseAvailabilityAndInterruptedCollection
+ok  	github.com/420integrated/420-integrated/services/complianceauth	1.012s

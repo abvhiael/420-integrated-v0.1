@@ -438,13 +438,13 @@ def ready():
             if current is None:
                 raise HTTPException(503,"SCHEMA_NOT_MIGRATED")
             records=c.execute("SELECT version FROM bnb_schema_migration ORDER BY version").fetchall()
-            if [row[0] for row in records]!=list(range(1,34)):
+            if [row[0] for row in records]!=list(range(1,35)):
                 raise HTTPException(503,"SCHEMA_VERSION_MISMATCH")
     except psycopg.Error:
         # A database outage or connection exhaustion is not a ready API.
         # Never leak DSNs, SQL statements, hostnames or credentials to probes.
         raise HTTPException(503,"DATABASE_UNAVAILABLE") from None
-    return {"status":"ready","transactions_enabled":False,"schema_version":33}
+    return {"status":"ready","transactions_enabled":False,"schema_version":34}
 
 
 class GuestMessageInput(BaseModel):
@@ -472,6 +472,7 @@ def guest_search(region:str="",q:str="",min_capacity:int=1,limit:int=20,offset:i
                 AND e.property_version=p.version AND e.effective_at<=now()
                 AND e.expires_at>now() AND b.revoked_at IS NULL
                 AND b.property_version=p.version AND b.proof_expires_at>now()
+                 AND (e.jurisdiction_policy_revision IS NULL OR (e.jurisdiction_policy_revision=j.revision AND e.jurisdiction_policy_jti=j.proof_jti AND e.location_proof_jti=b.proof_jti AND e.approved_place_id=b.place_id))
                 AND j.decision='allowed' AND j.revoked_at IS NULL
                 AND j.effective_at<=now() AND j.expires_at>now()) AND capacity>=%s
             AND (%s='' OR public_region ILIKE %s ESCAPE '\\')
@@ -793,7 +794,8 @@ def travel_authorized_listings(place_id:str,response:Response,limit:int=20,x_dis
             AND b.region=%s AND b.country=%s
             AND b.property_version=p.version AND b.revoked_at IS NULL
             AND b.proof_expires_at>now()
-            AND j.decision='allowed' AND j.revoked_at IS NULL
+             AND (e.jurisdiction_policy_revision IS NULL OR (e.jurisdiction_policy_revision=j.revision AND e.jurisdiction_policy_jti=j.proof_jti AND e.location_proof_jti=b.proof_jti AND e.approved_place_id=b.place_id))
+                AND j.decision='allowed' AND j.revoked_at IS NULL
             AND j.effective_at<=now() AND j.expires_at>now()
             AND e.decision='allowed' AND e.revoked_at IS NULL
             AND e.property_version=p.version
@@ -863,7 +865,8 @@ def public_verified_stay_reputation(property_id:UUID,response:Response):
             AND e.decision='allowed' AND e.revoked_at IS NULL AND e.property_version=p.version
             AND e.effective_at<=now() AND e.expires_at>now()
             AND b.revoked_at IS NULL AND b.property_version=p.version AND b.proof_expires_at>now()
-            AND j.decision='allowed' AND j.revoked_at IS NULL
+             AND (e.jurisdiction_policy_revision IS NULL OR (e.jurisdiction_policy_revision=j.revision AND e.jurisdiction_policy_jti=j.proof_jti AND e.location_proof_jti=b.proof_jti AND e.approved_place_id=b.place_id))
+                AND j.decision='allowed' AND j.revoked_at IS NULL
             AND j.effective_at<=now() AND j.expires_at>now()""",(property_id,)).fetchone()
         if not prop:raise HTTPException(404,"NOT_FOUND")
         rows=c.execute("""SELECT r.id,r.rating,r.created_at FROM bnb_guest_review r
@@ -892,6 +895,7 @@ def guest_listing_detail(property_id:UUID):
                 AND e.property_version=p.version AND e.effective_at<=now()
                 AND e.expires_at>now() AND b.revoked_at IS NULL
                 AND b.property_version=p.version AND b.proof_expires_at>now()
+                 AND (e.jurisdiction_policy_revision IS NULL OR (e.jurisdiction_policy_revision=j.revision AND e.jurisdiction_policy_jti=j.proof_jti AND e.location_proof_jti=b.proof_jti AND e.approved_place_id=b.place_id))
                 AND j.decision='allowed' AND j.revoked_at IS NULL
                 AND j.effective_at<=now() AND j.expires_at>now())""",(property_id,)).fetchone()
         if not row:raise HTTPException(404,"NOT_FOUND")
@@ -1613,6 +1617,7 @@ def listings():
                 AND e.property_version=p.version AND e.effective_at<=now()
                 AND e.expires_at>now() AND b.revoked_at IS NULL
                 AND b.property_version=p.version AND b.proof_expires_at>now()
+                 AND (e.jurisdiction_policy_revision IS NULL OR (e.jurisdiction_policy_revision=j.revision AND e.jurisdiction_policy_jti=j.proof_jti AND e.location_proof_jti=b.proof_jti AND e.approved_place_id=b.place_id))
                 AND j.decision='allowed' AND j.revoked_at IS NULL
                 AND j.effective_at<=now() AND j.expires_at>now()) ORDER BY id LIMIT 50""").fetchall()
     return [{"id":str(x[0]),"title":x[1],"public_region":x[2],"capacity":x[3],
@@ -2519,7 +2524,8 @@ def require_guest_accommodation_eligibility(c,property_id,guest,age_identity_pro
         AND e.property_version=p.version AND e.effective_at<=now() AND e.expires_at>now()
         AND b.revoked_at IS NULL AND b.proof_expires_at>now()
         AND b.property_version=p.version
-        AND j.decision='allowed' AND j.revoked_at IS NULL
+         AND (e.jurisdiction_policy_revision IS NULL OR (e.jurisdiction_policy_revision=j.revision AND e.jurisdiction_policy_jti=j.proof_jti AND e.location_proof_jti=b.proof_jti AND e.approved_place_id=b.place_id))
+                AND j.decision='allowed' AND j.revoked_at IS NULL
         AND j.effective_at<=now() AND j.expires_at>now()""",
         (property_id,)).fetchone()
     if not row:raise HTTPException(403,"ACCOMMODATION_NOT_AUTHORIZED")
@@ -3085,6 +3091,14 @@ def ingest_pay_finality(payload:PayFinalityInput,x_pay_authority_proof:str|None=
             viable=(property_authority.eligible(c,ref[0]) and capability_allowed("booking_confirmation") and ((replacement and record[13]=="confirmed") or (record[11]=="payment_pending" and record[13]=="held" and
                     record[14]>now and record[8]>now and
                     (record[9] is None or record[9]>now))))
+            if viable and not replacement and property_authority.required(c,ref[0]):
+                booking=c.execute("SELECT booking_request_id,guest_subject FROM bnb_reservation WHERE id=%s",(payload.reservation_id,)).fetchone()
+                try:
+                    property_authority.require_guest_fence(c,ref[0],booking[0],booking[1])
+                except HTTPException as error:
+                    if error.status_code!=403:raise
+                    # Preserve independently observed money; do not authorize the stay.
+                    viable=False
             if viable:
                 quote_id=c.execute("SELECT quote_id FROM bnb_reservation WHERE id=%s",(payload.reservation_id,)).fetchone()[0]
                 terms,sha=economic_quote.terms_for(c,quote_id)

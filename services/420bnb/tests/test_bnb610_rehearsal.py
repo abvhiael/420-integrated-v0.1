@@ -10,7 +10,7 @@ m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
 def observation(**updates):
  d={"scenario":"multi_instance_failure","elapsed_ms":1000,"lost_committed_events":0,
  "unresolved_deliveries":0,"healthy_instances":2,"required_instances":2,
- "restored_schema":33,"manually_authorized":True}
+ "restored_schema":34,"manually_authorized":True}
  return m.Observation(**(d|updates))
 @pytest.mark.parametrize("scenario",sorted(m.SCENARIOS))
 def test_each_rehearsal_class_is_measured_but_never_authorizes_production(scenario):
@@ -39,7 +39,7 @@ def test_independent_postgres_connections_validate_recovered_ledger():
  if not dsn:pytest.skip("Postgres fixture needed")
  with psycopg.connect(dsn) as first:
   original=first.execute("SELECT version,filename,sha256 FROM bnb_schema_migration ORDER BY version").fetchall()
-  assert len(original)==33
+  assert len(original)==34
  with psycopg.connect(dsn) as second:
   recovered=second.execute("SELECT version,filename,sha256 FROM bnb_schema_migration ORDER BY version").fetchall()
   assert recovered==original

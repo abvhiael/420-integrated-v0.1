@@ -1,0 +1,3067 @@
+{
+  "acceptance": {
+    "dependency_candidates": "RECONCILED",
+    "exact_repository_scan": "PASS",
+    "historical_pins": "PASS",
+    "new_contract_authorized": false,
+    "original_dynamic_fragments": "PASS_COMPLETE_EXPRESSION_GRAMMAR",
+    "owned_go_ast": "PASS",
+    "physical_sql_ast": "PASS",
+    "release_authorized": false
+  },
+  "baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "coverage": {
+    "binary": 4299,
+    "blobs": 20588,
+    "bytes": 2145991229,
+    "embedded_sql_unparsed": 20,
+    "functions": 500,
+    "historical_pins": {
+      "CHANGED": 84,
+      "UNCHANGED": 477
+    },
+    "interfaces": 67,
+    "owned_go": 158,
+    "owned_production_go": 76,
+    "owned_test_go": 82,
+    "physical_migrations": 4,
+    "structs": 297,
+    "text": 16289,
+    "tracked_entries": 20588,
+    "types": 374
+  },
+  "dependency_reconciliation": {
+    "candidate_count": 79,
+    "candidates": [
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "420-indexer",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 6,
+        "path": "420-indexer/scripts/qualify-identity-testnet.mjs",
+        "source_line_sha256": "dcc41721382d89d933946a9abc594b0a9f34d08738136a7decbf7a9da176f055"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "420-indexer",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 8,
+        "path": "420-indexer/scripts/qualify-names-testnet.mjs",
+        "source_line_sha256": "a47f2086802d538789cc1c84f12897589794d74bc3fee09d68d6d4b39ea26854"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "420-indexer",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "420-indexer/scripts/qualify-identity-testnet.mjs",
+        "source_line_sha256": "1b47304f140066cbb53c9cebebed74152a6df60784350d16765f02572c405579"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "420-indexer",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 7,
+        "path": "420-indexer/scripts/qualify-names-testnet.mjs",
+        "source_line_sha256": "1b47304f140066cbb53c9cebebed74152a6df60784350d16765f02572c405579"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "420BnB",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 235,
+        "path": "services/420bnb/api.py",
+        "source_line_sha256": "ae31c2476592be98cbbd4f0d300a5724cac722649aed8e774fdf9d2c21af41dd"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "420BnB",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 85,
+        "path": "services/420bnb/deployment.template.json",
+        "source_line_sha256": "94a8641f62cd26f5e684ff9e8f085276572f2af39ef5a66fd0b216378244c57f"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "420BnB",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 20,
+        "path": "services/420bnb/production.py",
+        "source_line_sha256": "ecd59940671ff77a136ec78ed3b976c7456825b56627d39370f6fdb6db31e815"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "420BnB",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 10,
+        "path": "services/420bnb/provider_adapters.py",
+        "source_line_sha256": "79c7e40f73762b1c9b5f8f724cd466007acdbb02b42c2d5e05b07f4d705c062a"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "420BnB",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 41,
+        "path": "services/420bnb/providers.template.v1.json",
+        "source_line_sha256": "ba0ffb4734530bc62b9bbcffbe4c10757fff17bd9ecd725d79b294d386b15935"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "420Pay",
+        "dependency": "420-indexer",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 1,
+        "path": "pay/web/accounting.js",
+        "source_line_sha256": "bf1fb576d975c6092cd6af95cbaf3aea214d24ecd2228ed0c7bdc685784cfa9c"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "420Pay",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 1,
+        "path": "pay/web/payments.js",
+        "source_line_sha256": "f18a9514a652f25d61ce91e47a3fab9fe9511d21dcf878b4e58ca2e41d7fa06c"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "420Pay",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 1,
+        "path": "pay/web/pos.js",
+        "source_line_sha256": "f18a9514a652f25d61ce91e47a3fab9fe9511d21dcf878b4e58ca2e41d7fa06c"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "420Travel",
+        "dependency": "functions",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 2,
+        "path": "web/travel/test-public-route.mjs",
+        "source_line_sha256": "c8d1ac7d6d16f75b2943c66fc3549536dd0d0e16a12130d45bb0823ee9e833a5"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "420Wallet",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "wallet/web/scripts/generate-runtime-config.mjs",
+        "source_line_sha256": "0e3ea173c0c4c1a6ae5da26100ad466a952f0677c86b719b923d7214252fa6ce"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "420Wallet",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "wallet/web/scripts/qualify-live-testnet.mjs",
+        "source_line_sha256": "0e3ea173c0c4c1a6ae5da26100ad466a952f0677c86b719b923d7214252fa6ce"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 60,
+        "path": "doobr/canonical_composition.py",
+        "source_line_sha256": "260b6ab654f682272b613725bd1a42dc48e882bcd9e819383c52c08f1c0ebc66"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 1,
+        "path": "doobr/compliance_discovery_adapter.py",
+        "source_line_sha256": "9a340b65d8375c2ae533ce6bdd00e00bc5e508761453e00abd306f3118d7375f"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 3,
+        "path": "doobr/compliance_policy.py",
+        "source_line_sha256": "a9100fd2707a1c795470cdecce123ca1a80440958e9ee7c763ff223e78e4acda"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 3,
+        "path": "doobr/courier.py",
+        "source_line_sha256": "3741fcf8ae3b6afe5fae41c33d903950f86a3933dfa1f6f7634ca896598a75ed"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 20,
+        "path": "doobr/dispatch.py",
+        "source_line_sha256": "1237fa9d6711faa41124aed976e805898ef7ec6bb1d2b69c8ceef1a7374b4bfc"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 19,
+        "path": "doobr/ops/rm15_freeze.py",
+        "source_line_sha256": "871b107040d32b39d7f92dd1a6e4174b7121468ef6a7ca29a33c204168361abb"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 4,
+        "path": "doobr/order_commands.py",
+        "source_line_sha256": "35a4d2a5a8d472ab3b5b01c84eaa6e6f2dab0c3e7c430b34154843e29d29f76b"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 39,
+        "path": "doobr/presence_service.py",
+        "source_line_sha256": "47fa589a6fecbde807628e453bb97c6675692e893d3b824a2153d496e4ddec8f"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 3,
+        "path": "doobr/private_console.py",
+        "source_line_sha256": "864d9b89886aae77f505cfc5fcdf0a4d6e0316d7061eb7a45308a3478e623fe0"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 43,
+        "path": "doobr/public_discovery.py",
+        "source_line_sha256": "8a015c10365b8280f04cac802d6f2b0f2d41ce0ae90d6c84919bc03f9d8e532f"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 4,
+        "path": "doobr/region_presence.py",
+        "source_line_sha256": "7ddbbbf1cfc15de96a81e9d1f5efcc337b91161bf3e31588b6560648b996e1be"
+      },
+      {
+        "basis": "canonical literal reference; review runtime binding",
+        "consumer": "DOOBr",
+        "dependency": "420Compliance",
+        "disposition": "SUPPORTING_REFERENCE_TO_CONFIRMED_COMPONENT",
+        "grade": "candidate",
+        "line": 25,
+        "path": "web/doobr/index.html",
+        "source_line_sha256": "13e8e8eb180ec8acd8e9e1dcda94315efd73eb0968c1d8a8934021a765f73848"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "appstore",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 4,
+        "path": "appstore/qualification/browser/launch.mjs",
+        "source_line_sha256": "bc37426da15e59f81fa5ce19ce1627e28814f6e061e507fde36d81d99641f968"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "clients/highcountry-access-v1",
+        "dependency": "packages/420-gaming-sdk",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 7,
+        "path": "clients/highcountry-access-v1/src/access-state.js",
+        "source_line_sha256": "5d0d5fe125881cda8e22c6423a0100561c1cadb930256eb290d5910c37402545"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "exchange",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 1,
+        "path": "exchange/web/core/canonical-bridge.js",
+        "source_line_sha256": "384963bc318a37e142eca642abffbcf9558d5b073d096f3fcdad805abe901545"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "packages/420-cli/bin/420-auth.mjs",
+        "source_line_sha256": "3d28017894b3ed37bd04e7bdac4d265ed5b81391a1e337bb72a2edc2a0f54abc"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 6,
+        "path": "packages/420-cli/bin/420-auth.mjs",
+        "source_line_sha256": "c176a0b4f07789e60fa0540f2f8abeb17b654d25fa78a44d44591fa4dabb7a68"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 7,
+        "path": "packages/420-cli/bin/420-auth.mjs",
+        "source_line_sha256": "79cbfea8efe3f40f48c034d99e819448e8f12fe9559a0d14cff765397b8ec437"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "packages/420-cli/bin/420-launch.mjs",
+        "source_line_sha256": "d097c6b4ead6a8407cd8aa1c5823e36d9b559f4991b2848a99dfb10651eb95a1"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "packages/420-cli/bin/420-qualify.mjs",
+        "source_line_sha256": "200c14e8bde11d03da3805193e95b32cc18c1d578cb7e0799223b413ed5ed457"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 6,
+        "path": "packages/420-cli/bin/420-qualify.mjs",
+        "source_line_sha256": "1d5b16c355e745de48469924bad94ccb26e0876e4ca56a97c945df33ba1b3ce8"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 7,
+        "path": "packages/420-cli/bin/420-qualify.mjs",
+        "source_line_sha256": "6778864a355802b6a6ac67a90b244751b3d582597639aefe9fe36b0dafbaa46a"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "packages/420-cli/bin/420-status.mjs",
+        "source_line_sha256": "200c14e8bde11d03da3805193e95b32cc18c1d578cb7e0799223b413ed5ed457"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 6,
+        "path": "packages/420-cli/bin/420-status.mjs",
+        "source_line_sha256": "d7b34218ffa5c0389a0e0007d96602ed08d8ebbe8d7ba3783247bccd101a0b7f"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 7,
+        "path": "packages/420-cli/bin/420-status.mjs",
+        "source_line_sha256": "01fa1dd3adbd951ff7ac5fabd05ac4524c0c62d25cf4a4924c908a85f46561c9"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 6,
+        "path": "packages/420-cli/bin/420.mjs",
+        "source_line_sha256": "200c14e8bde11d03da3805193e95b32cc18c1d578cb7e0799223b413ed5ed457"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 7,
+        "path": "packages/420-cli/bin/420.mjs",
+        "source_line_sha256": "3b75da4441ac949e31031d53a283eaafb31cfb1d1467c215df3c77f202c9eaf6"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 8,
+        "path": "packages/420-cli/bin/420.mjs",
+        "source_line_sha256": "16b5e38b5d07592ff4c005e60b2208b733329531a6aec57b2b250c1759b18816"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 9,
+        "path": "packages/420-cli/bin/420.mjs",
+        "source_line_sha256": "1869cd9caba35bffc3d667bdb861b7d2b5da1bbb315545a1884121ca59b59c78"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 10,
+        "path": "packages/420-cli/bin/420.mjs",
+        "source_line_sha256": "5b53fc4b9eea604d86662a4a75b92ec611fa514b7aa15188b23b2c76614a8d93"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 11,
+        "path": "packages/420-cli/bin/420.mjs",
+        "source_line_sha256": "f092065585a12e005145dd5a0247175e539834ba6b8d093ddbda228f4444ce35"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 12,
+        "path": "packages/420-cli/bin/420.mjs",
+        "source_line_sha256": "1cafb6193a9c7a8ac7ebd85527712f58fc2a5f9c652f1a66ad4ff1564e205b12"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 13,
+        "path": "packages/420-cli/bin/420.mjs",
+        "source_line_sha256": "dae335ba08d48e9d4439191f4b97be9982c90c906dcd0513769a3a1e579b6a75"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "packages/420-cli",
+        "dependency": "developer-hub",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 14,
+        "path": "packages/420-cli/bin/420.mjs",
+        "source_line_sha256": "05b0519080a9b3e8f9825a186185df9377252b40c29952549cdcf23bcf3f741d"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "rideshare",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 3,
+        "path": "rideshare/scripts/r03-abi-inventory.mjs",
+        "source_line_sha256": "001dff600b2747c5bf9622bd54dc0495550548dd7b890e4e0b5fc61a2411db43"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "rideshare",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 4,
+        "path": "rideshare/src/canonical-arbitration-witness.mjs",
+        "source_line_sha256": "001dff600b2747c5bf9622bd54dc0495550548dd7b890e4e0b5fc61a2411db43"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "rideshare",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 7,
+        "path": "rideshare/src/canonical-financial-owner.mjs",
+        "source_line_sha256": "001dff600b2747c5bf9622bd54dc0495550548dd7b890e4e0b5fc61a2411db43"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "rideshare",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 4,
+        "path": "rideshare/src/canonical-messenger-witness.mjs",
+        "source_line_sha256": "001dff600b2747c5bf9622bd54dc0495550548dd7b890e4e0b5fc61a2411db43"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "rideshare",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 2,
+        "path": "rideshare/src/contract-discovery.mjs",
+        "source_line_sha256": "001dff600b2747c5bf9622bd54dc0495550548dd7b890e4e0b5fc61a2411db43"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "rideshare",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 2,
+        "path": "rideshare/src/development-contribution.mjs",
+        "source_line_sha256": "001dff600b2747c5bf9622bd54dc0495550548dd7b890e4e0b5fc61a2411db43"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "rideshare",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "rideshare/src/payment-protocol.mjs",
+        "source_line_sha256": "001dff600b2747c5bf9622bd54dc0495550548dd7b890e4e0b5fc61a2411db43"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "rideshare",
+        "dependency": "420Wallet",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 2,
+        "path": "rideshare/src/registry-authority.mjs",
+        "source_line_sha256": "001dff600b2747c5bf9622bd54dc0495550548dd7b890e4e0b5fc61a2411db43"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/420-gaming-player-profile",
+        "dependency": "packages/420-gaming-sdk",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 1,
+        "path": "services/420-gaming-player-profile/src/highcountry-cup-rpc.js",
+        "source_line_sha256": "1b4b5fb53167861eef4e336ff300592d45fd8f859d168568bbcc1c7a12782c85"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/420-gaming-player-profile",
+        "dependency": "services/highcountry-economy",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "services/420-gaming-player-profile/src/canonical-gaming-finality.js",
+        "source_line_sha256": "d73db783db292b0562538c0da053651c33502485f25262db44d192bf2b31693c"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/420-gaming-player-profile",
+        "dependency": "services/highcountry-economy",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 41,
+        "path": "services/420-gaming-player-profile/src/canonical-gaming-finality.js",
+        "source_line_sha256": "1a8f31a777238ec2d2d93cc09e4410027456b007c8ae79ee9ff5c4595eea07ff"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/420-gaming-player-profile",
+        "dependency": "services/highcountry-economy",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 126,
+        "path": "services/420-gaming-player-profile/src/canonical-gaming-finality.js",
+        "source_line_sha256": "1a8f31a777238ec2d2d93cc09e4410027456b007c8ae79ee9ff5c4595eea07ff"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/420-gaming-player-profile",
+        "dependency": "services/highcountry-economy",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 3,
+        "path": "services/420-gaming-player-profile/src/gaming-event-abi.js",
+        "source_line_sha256": "d574857e19bffafabda093f16d688118922f797bee48ce7f8743e6c54294283b"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/420-gaming-player-profile",
+        "dependency": "services/highcountry-economy",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 3,
+        "path": "services/420-gaming-player-profile/src/pinned-gaming-event-rpc.js",
+        "source_line_sha256": "d574857e19bffafabda093f16d688118922f797bee48ce7f8743e6c54294283b"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/420ai-provider",
+        "dependency": "ai",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 1,
+        "path": "services/420ai-provider/src/private-approval.js",
+        "source_line_sha256": "3931550f747dda62a876978577da44343ade1e4aa732f7380844345545e3fcb8"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/420ai-provider",
+        "dependency": "ai",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 2,
+        "path": "services/420ai-provider/src/private-execution.js",
+        "source_line_sha256": "c159a9a2044cccf7ac625e2e90d1870fcfd6ff66b7e707b07b5f283f4f0a92be"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/420ai-provider",
+        "dependency": "ai",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 3,
+        "path": "services/420ai-provider/src/private-execution.js",
+        "source_line_sha256": "64f3a4c52064421a3aac14b5449f369030d5b930fc5a55a6ad78edf191ce69aa"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/bong-goggles-chaos",
+        "dependency": "bong-goggles",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "services/bong-goggles-chaos/room.mjs",
+        "source_line_sha256": "be033a9ce284512bd7a99a2fa3a23daa73e32520f66900bb22aecde1a14f7a2c"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/bong-goggles-chaos",
+        "dependency": "bong-goggles",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 6,
+        "path": "services/bong-goggles-chaos/room.mjs",
+        "source_line_sha256": "c3560bb17bc0edc46c33d363053f4a8e642b2a7219c36285f27dd09440879de7"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/bong-goggles-chaos",
+        "dependency": "bong-goggles",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 7,
+        "path": "services/bong-goggles-chaos/room.mjs",
+        "source_line_sha256": "59b4d6b48b5d738a99cc54bc82e9ce729ef7ab9f55d845e7b060f112c88457ba"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "services/highcountry-economy",
+        "dependency": "services/highcountry-archive",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 3,
+        "path": "services/highcountry-economy/src/discovery-integration.js",
+        "source_line_sha256": "edec5daeee9f74dd6a9a415c31c3a9cc43243143c2f2483562bd09905589a70a"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "smoke-signals",
+        "dependency": "contracts",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 3,
+        "path": "smoke-signals/integrations/economics/SS10ProjectionFixture.sol",
+        "source_line_sha256": "8058dcc24f6a09a1c67e5d8938f56eddca778987d16afd2624b3f82c6e77d8d6"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "smoke-signals",
+        "dependency": "contracts",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 4,
+        "path": "smoke-signals/integrations/economics/SS10ProjectionFixture.sol",
+        "source_line_sha256": "572ed41cb76820655c6979f55ce6f77aaa66dfcf38459f64c1179045c56b3f67"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "smoke-signals",
+        "dependency": "contracts",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "smoke-signals/integrations/economics/SS10ProjectionFixture.sol",
+        "source_line_sha256": "2a981f83ddf1be54347963609cb4f6adebd9f31772c865193f1f076efcac612a"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "smoke-signals",
+        "dependency": "contracts",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 3,
+        "path": "smoke-signals/integrations/economics/SS11ProjectionFixture.sol",
+        "source_line_sha256": "572ed41cb76820655c6979f55ce6f77aaa66dfcf38459f64c1179045c56b3f67"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "smoke-signals",
+        "dependency": "contracts",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 4,
+        "path": "smoke-signals/integrations/economics/SS11ProjectionFixture.sol",
+        "source_line_sha256": "302d5f061ec1f4b85bbfdef31fafaa06407f00a517b321409f5fdcb9507eda5a"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "smoke-signals",
+        "dependency": "contracts",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "smoke-signals/integrations/economics/SS11ProjectionFixture.sol",
+        "source_line_sha256": "44a84988c6016f17a7852bb8ea0c88c65b1f704bced624e84ae64d044de21cbb"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "smoke-signals",
+        "dependency": "contracts",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 3,
+        "path": "smoke-signals/integrations/economics/SS12SponsorFixture.sol",
+        "source_line_sha256": "572ed41cb76820655c6979f55ce6f77aaa66dfcf38459f64c1179045c56b3f67"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "smoke-signals",
+        "dependency": "contracts",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 4,
+        "path": "smoke-signals/integrations/economics/SS12SponsorFixture.sol",
+        "source_line_sha256": "302d5f061ec1f4b85bbfdef31fafaa06407f00a517b321409f5fdcb9507eda5a"
+      },
+      {
+        "basis": "literal module import; not language-AST verified",
+        "consumer": "smoke-signals",
+        "dependency": "contracts",
+        "disposition": "OUTSIDE_REVERSE_REACHABLE_COMPONENT_GRAPH",
+        "grade": "candidate",
+        "line": 5,
+        "path": "smoke-signals/integrations/economics/SS12SponsorFixture.sol",
+        "source_line_sha256": "44a84988c6016f17a7852bb8ea0c88c65b1f704bced624e84ae64d044de21cbb"
+      }
+    ],
+    "conservative_component_impact": [
+      {
+        "component": "420BnB",
+        "distance": 1,
+        "via": "420Compliance"
+      },
+      {
+        "component": "DOOBr",
+        "distance": 1,
+        "via": "420Compliance"
+      },
+      {
+        "component": "420Location",
+        "distance": 2,
+        "via": "DOOBr"
+      },
+      {
+        "component": "420Search",
+        "distance": 3,
+        "via": "420Location"
+      },
+      {
+        "component": "420Travel",
+        "distance": 3,
+        "via": "420Location"
+      },
+      {
+        "component": "cmd/liftd-location",
+        "distance": 3,
+        "via": "420Location"
+      },
+      {
+        "component": "events",
+        "distance": 3,
+        "via": "420Location"
+      },
+      {
+        "component": "genesis/svc2",
+        "distance": 3,
+        "via": "420Location"
+      },
+      {
+        "component": "grow",
+        "distance": 3,
+        "via": "420Location"
+      },
+      {
+        "component": "rideshare",
+        "distance": 3,
+        "via": "420Location"
+      },
+      {
+        "component": "cmd/420svc2-public",
+        "distance": 4,
+        "via": "genesis/svc2"
+      },
+      {
+        "component": "media",
+        "distance": 4,
+        "via": "420Search"
+      },
+      {
+        "component": "reefer-review",
+        "distance": 4,
+        "via": "420Search"
+      },
+      {
+        "component": "town",
+        "distance": 4,
+        "via": "420Search"
+      },
+      {
+        "component": "cmd/420media-node",
+        "distance": 5,
+        "via": "media"
+      },
+      {
+        "component": "cmd/reefer-backup",
+        "distance": 5,
+        "via": "reefer-review"
+      },
+      {
+        "component": "cmd/reefer-news-sync",
+        "distance": 5,
+        "via": "reefer-review"
+      },
+      {
+        "component": "cmd/reefer-review",
+        "distance": 5,
+        "via": "reefer-review"
+      },
+      {
+        "component": "sdk/media420",
+        "distance": 5,
+        "via": "media"
+      },
+      {
+        "component": "sdk/town420",
+        "distance": 5,
+        "via": "town"
+      },
+      {
+        "component": "services/smoke-signals",
+        "distance": 5,
+        "via": "media"
+      },
+      {
+        "component": "cmd/smoke-signals",
+        "distance": 6,
+        "via": "services/smoke-signals"
+      },
+      {
+        "component": "internal",
+        "distance": 6,
+        "via": "services/smoke-signals"
+      },
+      {
+        "component": "420Notifications",
+        "distance": 7,
+        "via": "internal"
+      },
+      {
+        "component": "cmd/ecosystem-announcements",
+        "distance": 7,
+        "via": "internal"
+      },
+      {
+        "component": "mail",
+        "distance": 7,
+        "via": "internal"
+      },
+      {
+        "component": "services/bong-goggles-account-social",
+        "distance": 7,
+        "via": "internal"
+      },
+      {
+        "component": "cmd/bong-goggles-social",
+        "distance": 8,
+        "via": "services/bong-goggles-account-social"
+      },
+      {
+        "component": "consensus",
+        "distance": 8,
+        "via": "420Notifications"
+      },
+      {
+        "component": "indexer",
+        "distance": 9,
+        "via": "consensus"
+      },
+      {
+        "component": "integration",
+        "distance": 9,
+        "via": "consensus"
+      },
+      {
+        "component": "release",
+        "distance": 9,
+        "via": "consensus"
+      },
+      {
+        "component": "simulations",
+        "distance": 9,
+        "via": "consensus"
+      },
+      {
+        "component": "analytics",
+        "distance": 10,
+        "via": "indexer"
+      },
+      {
+        "component": "appstore",
+        "distance": 10,
+        "via": "indexer"
+      },
+      {
+        "component": "explorer",
+        "distance": 10,
+        "via": "indexer"
+      }
+    ],
+    "decision_2": {
+      "entries": [
+        {
+          "authority": "420Location / 420Compliance",
+          "classification": "DECLARED_RELEASE_GATED_REQUIREMENT_NOT_RUNTIME_VERIFIED",
+          "name": "420Grow",
+          "readiness": "release_gated",
+          "release_enabled": false
+        },
+        {
+          "authority": "420Travel / 420Pay / 420Compliance",
+          "classification": "CONFIGURED_REPOSITORY_BOUNDARY",
+          "name": "420BnB",
+          "readiness": "release_gated",
+          "release_enabled": false
+        },
+        {
+          "authority": "420Compliance / 420Pay / 420Location",
+          "classification": "CONFIGURED_REPOSITORY_BOUNDARY",
+          "name": "DOOBr",
+          "readiness": "regulated",
+          "release_enabled": false
+        },
+        {
+          "authority": "420Compliance / 420Location / 420Pay",
+          "classification": "DECLARED_RELEASE_GATED_REQUIREMENT_NOT_RUNTIME_VERIFIED",
+          "name": "LIFTd",
+          "readiness": "regulated",
+          "release_enabled": false
+        },
+        {
+          "authority": "420Randomness / 420Pay / 420Compliance",
+          "classification": "DECLARED_RELEASE_GATED_REQUIREMENT_NOT_RUNTIME_VERIFIED",
+          "name": "420Bet",
+          "readiness": "regulated",
+          "release_enabled": false
+        }
+      ],
+      "path": "config/genesis-application-decision-2.json",
+      "status": "CATALOG_INCLUSION_AUTHORIZED_RELEASE_GATED"
+    },
+    "generic_runtime_hits": [
+      {
+        "classification": "source-or-config",
+        "component": null,
+        "direct_markers": 5,
+        "disposition": "OWNER_AUTHORIZED_RELEASE_GATED_DECLARATIONS",
+        "first_direct_line": 147,
+        "first_generic_line": 147,
+        "generic_markers": 5,
+        "path": "config/genesis-application-decision-2.json"
+      },
+      {
+        "classification": "source-or-config",
+        "component": "420Travel",
+        "direct_markers": 0,
+        "disposition": "INFORMATIONAL_DISCLAIMER_NOT_POLICY_AUTHORITY",
+        "first_direct_line": null,
+        "first_generic_line": 40,
+        "generic_markers": 1,
+        "path": "genesis/svc3/travelapp/handler.go"
+      },
+      {
+        "classification": "source-or-config",
+        "component": "hz",
+        "direct_markers": 0,
+        "disposition": "GENERIC_INJECTED_ELIGIBILITY_NO_CANONICAL_BINDING",
+        "first_direct_line": null,
+        "first_generic_line": 7,
+        "generic_markers": 4,
+        "path": "hz/generate/src/award-prizes.js"
+      },
+      {
+        "classification": "source-or-config",
+        "component": "reefer-review",
+        "direct_markers": 0,
+        "disposition": "EDITORIAL_CONTENT_NOT_SERVICE_BINDING",
+        "first_direct_line": null,
+        "first_generic_line": 20,
+        "generic_markers": 1,
+        "path": "reefer-review/web/cannabis-policy-update.html"
+      },
+      {
+        "classification": "source-or-config",
+        "component": "rideshare",
+        "direct_markers": 0,
+        "disposition": "FOUNDATION_VERIFICATION_REFERENCE_NOT_RUNTIME_BINDING",
+        "first_direct_line": null,
+        "first_generic_line": 6,
+        "generic_markers": 1,
+        "path": "rideshare/scripts/verify-foundation.mjs"
+      }
+    ],
+    "nonowned_parse_issues": [
+      {
+        "disposition": "HISTORICAL_RELEASE_SCRIPT_OUTSIDE_COMPLIANCE_SOURCE; TEXT_SCAN_COMPLETE; NO_GO_PACKAGE_EDGE_INFERRED",
+        "error": "closing parenthesis ')' does not match opening parenthesis '{' (readiness.py, line 6)",
+        "language": "python",
+        "path": "release/rc/0.1.0-rc1/scripts/readiness.py"
+      }
+    ],
+    "package_import_files": 1014,
+    "refined_reachable_edges": [
+      {
+        "basis": "Go AST import",
+        "line": 13,
+        "path": "cmd/420travel/main.go",
+        "source": "cmd/420travel",
+        "target": "genesis/svc3/travelapp"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 14,
+        "path": "cmd/420travel/main.go",
+        "source": "cmd/420travel",
+        "target": "location/doobrpresence"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 14,
+        "path": "genesis/svc3/travelapp/deployment_readiness.go",
+        "source": "genesis/svc3/travelapp",
+        "target": "location/doobrpresence"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 7,
+        "path": "genesis/svc3/travelapp/doobr_coverage.go",
+        "source": "genesis/svc3/travelapp",
+        "target": "location/doobrpresence"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 10,
+        "path": "genesis/svc3/travelapp/public_entrypoint.go",
+        "source": "genesis/svc3/travelapp",
+        "target": "location/doobrpresence"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 13,
+        "path": "search/closeout/closeout.go",
+        "source": "search/closeout",
+        "target": "search/runtime"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 16,
+        "path": "search/cmd/search420/main.go",
+        "source": "search/cmd/search420",
+        "target": "search/discovery"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 17,
+        "path": "search/cmd/search420/main.go",
+        "source": "search/cmd/search420",
+        "target": "location/doobrpresence"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 21,
+        "path": "search/cmd/search420/main.go",
+        "source": "search/cmd/search420",
+        "target": "search/runtime"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 21,
+        "path": "search/cmd/searchlivevalidate/main.go",
+        "source": "search/cmd/searchlivevalidate",
+        "target": "search/runtime"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 10,
+        "path": "search/discovery/doobr_region.go",
+        "source": "search/discovery",
+        "target": "location/doobrpresence"
+      },
+      {
+        "basis": "Go AST import",
+        "line": 11,
+        "path": "search/runtime/service.go",
+        "source": "search/runtime",
+        "target": "search/discovery"
+      },
+      {
+        "basis": "explicit service boundary",
+        "line": 60,
+        "path": "doobr/canonical_composition.py",
+        "source": "doobr",
+        "target": "420Compliance"
+      },
+      {
+        "basis": "explicit service boundary",
+        "line": 10,
+        "path": "services/420bnb/provider_adapters.py",
+        "source": "services/420bnb",
+        "target": "420Compliance"
+      },
+      {
+        "basis": "explicit service boundary",
+        "line": 29,
+        "path": "location/doobrpresence/reader.go",
+        "source": "location/doobrpresence",
+        "target": "doobr"
+      }
+    ],
+    "refined_reverse_closure": [
+      {
+        "distance": 0,
+        "node": "420Compliance",
+        "via": null
+      },
+      {
+        "distance": 1,
+        "node": "doobr",
+        "via": "420Compliance"
+      },
+      {
+        "distance": 1,
+        "node": "services/420bnb",
+        "via": "420Compliance"
+      },
+      {
+        "distance": 1,
+        "node": "services/complianceauth",
+        "via": "420Compliance"
+      },
+      {
+        "distance": 2,
+        "node": "location/doobrpresence",
+        "via": "doobr"
+      },
+      {
+        "distance": 3,
+        "node": "cmd/420travel",
+        "via": "location/doobrpresence"
+      },
+      {
+        "distance": 3,
+        "node": "genesis/svc3/travelapp",
+        "via": "location/doobrpresence"
+      },
+      {
+        "distance": 3,
+        "node": "search/cmd/search420",
+        "via": "location/doobrpresence"
+      },
+      {
+        "distance": 3,
+        "node": "search/discovery",
+        "via": "location/doobrpresence"
+      },
+      {
+        "distance": 4,
+        "node": "search/runtime",
+        "via": "search/discovery"
+      },
+      {
+        "distance": 5,
+        "node": "search/closeout",
+        "via": "search/runtime"
+      },
+      {
+        "distance": 5,
+        "node": "search/cmd/searchlivevalidate",
+        "via": "search/runtime"
+      }
+    ],
+    "scope": "Exact static package reachability plus explicitly configured service boundaries; coarse component graph retained as conservative impact only. Runtime deployment bindings and release-gated catalogue integrations require their own acceptance."
+  },
+  "historical_evidence": "Retain C08.6 and COMP-R02 exceptions; no production or legal authority is certified.",
+  "original_member_checksums": {
+    "baseline-tree.txt": "ea15266296ee86776d9101939376de6ec391e1e616d03f2a45adab5dadf35218",
+    "fixture-tests.log": "624783f1b6b00139a7bd3c1b226f4dcbe334b432d7524a70ed7ffe2349385548",
+    "go-version.txt": "3008ffc50874cac169bf0446997798346d244c5c1ff94af771a02191f465a4b1",
+    "inventory.json": "fb14459f0240cd45d871d6b04f8612b296ec173e115411a4762883130b5180ad",
+    "postgresql-parser-version.txt": "2a850362de281eef1a67ebd0e6d5e8bd12cdfeb253ea30aff1553a987eb6200e",
+    "python-version.txt": "5b3e43dc38ca01e3f5a7854ba50d4330864b0c1e0f646650b2c78cf072acc366",
+    "summary.json": "34a99d7e01492d9d016a6d3bc1766043b89c8f97518889f32188831e6ba0b8a9",
+    "tool-sha.txt": "049f6c03ec26ac117b9224ac78d2ec69b518bf2d79c0f61d8ae93ec29468afa5"
+  },
+  "original_qualified_tool": "dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa",
+  "original_zip_sha256": "226692b0673f8702ed48c5f41cac042aa181c642abe553113a8434c605e3a06f",
+  "schema": "420compliance-comp-r01-reconciliation/v1",
+  "sql_reconciliation": {
+    "complete_expressions": [
+      {
+        "fragment_hashes": [
+          "1f4e9a8c8377be0ec6e242eaa22a8e291a463a0d47df681df4215177d782377b",
+          "9eabb06b65e7e81795d40171a984a54cf830f0270fabf0581c47be1709588e99"
+        ],
+        "function": "MigrateC071Database",
+        "line": 93,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "ALTER TABLE public."
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          },
+          {
+            "Kind": "literal",
+            "Value": " ENABLE ROW LEVEL SECURITY"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "c02f7591abcd6de59c7773bca726b5b88ae8997161e9f4e075cef3ade3a30f28",
+            "substitutions": {
+              "q": "\"compliance_author_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "dd08861e22776810a74678f8f13a44f65839050d120fca75ac1ad72690f0435f",
+            "substitutions": {
+              "q": "\"compliance_author_versions\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "68fa042662dcec95bdf87671f4fc9a753d991dfdc89f172d2a47713d55395ade",
+            "substitutions": {
+              "q": "\"compliance_review_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "917b494adf022ad2a4c3714e9581163e2655f7cf729bcf9f366219e2d1ccbf41",
+            "substitutions": {
+              "q": "\"compliance_review_versions\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "87b6dd2bea2cfbaf8315ca183c4762c48ccbb05ea543e01d3879e5bbade2d38e",
+            "substitutions": {
+              "q": "\"compliance_auditor_access\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "9eabb06b65e7e81795d40171a984a54cf830f0270fabf0581c47be1709588e99",
+          "cf917e0fa26dfd34acbe8ae06731216f013a58935860ae479fa892ef984a6ff0"
+        ],
+        "function": "MigrateC071Database",
+        "line": 93,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "ALTER TABLE public."
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          },
+          {
+            "Kind": "literal",
+            "Value": " FORCE ROW LEVEL SECURITY"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "9cd23510546bdddcc4e5a1efb8d189c4e3d567c3cd9ae875af8dc59803095f64",
+            "substitutions": {
+              "q": "\"compliance_author_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "ff11b5d29a1457aee11dc536e2b0a44aba8c9cab79708e71cf7b6860af8ebf10",
+            "substitutions": {
+              "q": "\"compliance_author_versions\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "ebdb456a2076fc9483d4acac3f09c852ee34e5de234fc8ebb49076a656228ba7",
+            "substitutions": {
+              "q": "\"compliance_review_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "928dcea2bc36c504aa0909eb14b371ea5e5d368ee4f462437f0e4047f5ba5fba",
+            "substitutions": {
+              "q": "\"compliance_review_versions\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "6a901a6ac1fba710ceed14973fe9b2f511b8768d7065e28092d565da301ee047",
+            "substitutions": {
+              "q": "\"compliance_auditor_access\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "074c07e4da69115b9d77ccfbb281e5a845c678c684e23a923c49a931f3fdca24",
+          "1910e17174d5e5327848ad9ea0eaf2a256fe4a31ab4d3d6b799ac1972f05dd41",
+          "364c44e9131517ad8a65e7df7e729a2d62aca7faaa3e1c5a42bbe19bdddcb790",
+          "37eb641ce5bf89d29e3dcc9dbd20462a0496c3959649f2898f0a0c96e62131cf",
+          "c4b9f73342642150d042c049e158bd50740a4d5f548b304e249f3c9ffbb23788",
+          "f080ef24c73f2b9a52135dcd1c46ec2fd1303b88aba7bcc1523a3f4e08379ab0"
+        ],
+        "function": "MigrateC071Database",
+        "line": 94,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "CREATE POLICY c071_bound_scope ON public."
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          },
+          {
+            "Kind": "literal",
+            "Value": " USING (EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.tenant="
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          },
+          {
+            "Kind": "literal",
+            "Value": ".tenant AND b.domain="
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          },
+          {
+            "Kind": "literal",
+            "Value": ".domain AND b.jurisdiction="
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          },
+          {
+            "Kind": "literal",
+            "Value": ".jurisdiction)) WITH CHECK(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.tenant="
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          },
+          {
+            "Kind": "literal",
+            "Value": ".tenant AND b.domain="
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          },
+          {
+            "Kind": "literal",
+            "Value": ".domain AND b.jurisdiction="
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          },
+          {
+            "Kind": "literal",
+            "Value": ".jurisdiction))"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "CreatePolicyStmt"
+            ],
+            "sql_sha256": "25deec82c832809a5b83c415c6c8cd7fe776dc427aece071dc7204844b3c01b1",
+            "substitutions": {
+              "q": "\"compliance_author_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "CreatePolicyStmt"
+            ],
+            "sql_sha256": "edf969b6c6e9c78b5303e0d44ed4828e798de7eb0243adb7ea67a516fe95da39",
+            "substitutions": {
+              "q": "\"compliance_author_versions\""
+            }
+          },
+          {
+            "node_types": [
+              "CreatePolicyStmt"
+            ],
+            "sql_sha256": "cb1f3a1a6fa5bdeae46464d5b088f9f8c3a4d25dcd474771a9f9bc1984249178",
+            "substitutions": {
+              "q": "\"compliance_review_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "CreatePolicyStmt"
+            ],
+            "sql_sha256": "febae5ca6c5ea25f8bde4970869364154719459ea4191054e714c938eec3ea8d",
+            "substitutions": {
+              "q": "\"compliance_review_versions\""
+            }
+          },
+          {
+            "node_types": [
+              "CreatePolicyStmt"
+            ],
+            "sql_sha256": "c39668f3873a9591db30c054788f9fe254773fb0eaa04b7d839128aef58b9bca",
+            "substitutions": {
+              "q": "\"compliance_auditor_access\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "0f4200f5e239137694f2e44b246cdd45fa3a411f871e7770e487c910ead281f9",
+          "9eabb06b65e7e81795d40171a984a54cf830f0270fabf0581c47be1709588e99"
+        ],
+        "function": "MigrateC071Database",
+        "line": 95,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "ALTER TABLE public."
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          },
+          {
+            "Kind": "literal",
+            "Value": " ADD CONSTRAINT c071_scope_limits CHECK(char_length(tenant) BETWEEN 1 AND 128 AND char_length(domain) BETWEEN 1 AND 128 AND char_length(jurisdiction) BETWEEN 1 AND 128)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "e1e78a97019abaf01e98f8e9b9b1b791fb556e21768f786315231412782d64ee",
+            "substitutions": {
+              "q": "\"compliance_author_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "e33917d1998a6c19223cc3fc473f0547166eda17ca98d96c883c012bdc77cfea",
+            "substitutions": {
+              "q": "\"compliance_author_versions\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "8d817e186a148a12666ecc6dfa138b64ea4bda7875a8546cb40b23c7997f704d",
+            "substitutions": {
+              "q": "\"compliance_review_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "a21d3144f3b669ada58c28ca096f023238b5b7b6591b11ba2a9155e2c697a641",
+            "substitutions": {
+              "q": "\"compliance_review_versions\""
+            }
+          },
+          {
+            "node_types": [
+              "AlterTableStmt"
+            ],
+            "sql_sha256": "697283748fd9aa4ed61de1cdcf415e19779a33fda893b1c64ebdb828f637feeb",
+            "substitutions": {
+              "q": "\"compliance_auditor_access\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "54927dda8c60e7a1ed3260696f2c9a7041c83679a0159ef07a75d803e6bb8bc1",
+          "84105953412d00a7b5c07ea78c25aa66abd68b4b9356e3b2bb953e8538e2cff3"
+        ],
+        "function": "MigrateC071Database",
+        "line": 99,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "CREATE TRIGGER c071_quota AFTER INSERT ON public."
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(table)"
+          },
+          {
+            "Kind": "literal",
+            "Value": " FOR EACH ROW EXECUTE FUNCTION public.c071_account_storage()"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "CreateTrigStmt"
+            ],
+            "sql_sha256": "9d432faa4d00a361d6145a90aa8c9ea825233e0bf75f06f7526116bbba48e5aa",
+            "substitutions": {
+              "pq.QuoteIdentifier(table)": "\"compliance_author_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "CreateTrigStmt"
+            ],
+            "sql_sha256": "77e27e23bfae7564b62804c3580add36db8040c726e4203a74d55a6e53f9c1ec",
+            "substitutions": {
+              "pq.QuoteIdentifier(table)": "\"compliance_author_versions\""
+            }
+          },
+          {
+            "node_types": [
+              "CreateTrigStmt"
+            ],
+            "sql_sha256": "f1c9881575bd824506283abd82bcdfbce3df6445e7ee8f8353f00cf13d2c72df",
+            "substitutions": {
+              "pq.QuoteIdentifier(table)": "\"compliance_review_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "CreateTrigStmt"
+            ],
+            "sql_sha256": "6de2d7527d8795f216554d86140d59f7fcf9469200e8f0f5d03d1ae0113a8f03",
+            "substitutions": {
+              "pq.QuoteIdentifier(table)": "\"compliance_review_versions\""
+            }
+          },
+          {
+            "node_types": [
+              "CreateTrigStmt"
+            ],
+            "sql_sha256": "a76ce59da5763ad758ea8b535ca8f739266567fac529ff64ff033877a689363c",
+            "substitutions": {
+              "pq.QuoteIdentifier(table)": "\"compliance_auditor_access\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "54927dda8c60e7a1ed3260696f2c9a7041c83679a0159ef07a75d803e6bb8bc1",
+          "c59152b8ab3ef7ecea39c63cf69df7d983fd835d431178b114e26f6f72a89205"
+        ],
+        "function": "MigrateC071Database",
+        "line": 102,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "CREATE TRIGGER c071_head_quota AFTER UPDATE ON public."
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(table)"
+          },
+          {
+            "Kind": "literal",
+            "Value": " FOR EACH ROW EXECUTE FUNCTION public.c071_account_storage()"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "CreateTrigStmt"
+            ],
+            "sql_sha256": "84092e075204c8b33934200c2112839ddf888b460ce7cacb2382f1168097c7ee",
+            "substitutions": {
+              "pq.QuoteIdentifier(table)": "\"compliance_author_heads\""
+            }
+          },
+          {
+            "node_types": [
+              "CreateTrigStmt"
+            ],
+            "sql_sha256": "7603c40de7237a19f97d9d228a251cb0e3ef873af3061cfb6eb8839352cff313",
+            "substitutions": {
+              "pq.QuoteIdentifier(table)": "\"compliance_review_heads\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "12a95dc8d73042397debbfab4bfe76c8c7d0ac61b5a19efd73b007843318673c"
+        ],
+        "function": "BindC071RuntimeRole",
+        "line": 164,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT USAGE ON SCHEMA public TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "b05fe807b584661d8a445ff722533f30e516bec67f908138adab0017ee19e6b7",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "3cd9718b13804c24fbbd9a80dda8677e26d4022e3b25340bbd91a70341e5352d",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "12ba99be358e9184bd8999a37ee1e1d480e14ef0162209049a5b6b81003c5205"
+        ],
+        "function": "BindC071RuntimeRole",
+        "line": 165,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT SELECT ON public.compliance_retention_policies,public.compliance_legal_holds,public.compliance_privacy_retired,public.compliance_privacy_receipts,public.compliance_privacy_terminal TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "98ad493ffcd6e3a2ae20b9774a5b805cef23429accf1be9f27c23ab91b0c144c",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "ca49c83221180732924c8ab1b1c8be25c4c47f0de311f21c2320a17ea7bd4f92",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "0d890497130f60fb2056ac141c67add14ac0898b2d68e76aca00f181bda2892d"
+        ],
+        "function": "BindC071RuntimeRole",
+        "line": 166,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT SELECT,UPDATE ON public.compliance_capacity TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "e312003de7812cbbfdd6df5b5f60ec9e247297b22cfcffa72638bc4c925fb23f",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "f920ce710f15ebd4a790d39a521faa64e0955d6c33df1d919b23508dee50723e",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "ffe5fd8837751bbdb2f7fc9ba48fe1c2b4487e7bfa3b4e186ca5e47eda217f97"
+        ],
+        "function": "BindC071RuntimeRole",
+        "line": 167,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT SELECT ON public.compliance_database_bindings,public.compliance_schema_migrations TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "50ca8c872f376d258ffadd777b95457db529a34decc8752489b85bd71f1aef7f",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "c70304d3bc80467f4b00e3680b15f4bac1184a22b555bcd9c69d9a48993f28cb",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "f77abc9bc07f24000125c6fe7e8f63d2f2c4105d9ac65cc1cc5a0b22d6fc8d57"
+        ],
+        "function": "BindC071RuntimeRole",
+        "line": 168,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT SELECT,INSERT,UPDATE ON public.compliance_author_heads,public.compliance_review_heads,public.compliance_publication_fences TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "e239b035885a6587ea96a84a79b5e0ead1e00ea1804a569758ffe652616aabd0",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "c88e65193f3d6e802d46ab79bc926e4ba1a22ab6123e58e5b15a72890c2bc9fc",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "31867276cb21dd61bec7d8a6646295b6e856d4725c2722751758e406b2b967b1"
+        ],
+        "function": "BindC071RuntimeRole",
+        "line": 169,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT SELECT,INSERT ON public.compliance_author_versions,public.compliance_review_versions,public.compliance_auditor_access TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "fdddc52edfe381b0020946317cc39eb66feee660a25746eab203b1850db4fa9c",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "0658eea3da530acc1d707fbd919899e9f6ff8a613ea535fdb8eb51c9a70f90d5",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "54f08c77dd248cc5f4613221c4f2341ef9df3566dee020a35272d3b181160969"
+        ],
+        "function": "BindC071RuntimeRole",
+        "line": 170,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT SELECT,INSERT,UPDATE ON public.compliance_job_leaders,public.compliance_durable_jobs,public.compliance_impact_outbox TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "50d4322513c47468d54d04b9d80ec94f85e797624271014f4900424d0d218062",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "7950900bb96d21bf9cce4208e8a583487921dab0b6a45478620f10b613c1f333",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "a2b9126be48aa6bf666b7c0c5f959bdf962dc4514bf243931a051d72736f6e7f"
+        ],
+        "function": "BindC071RuntimeRole",
+        "line": 171,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT SELECT,INSERT ON public.compliance_durable_halts,public.compliance_activations TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "dfcf36c4c735c3212cfd963ee0097df3261c2a2f172118bf78c75a2f872473bd",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "8dcd1b74fbbd47efbee7b4da03a31cd546b06f79caba40fea8f69a6146db8f9b",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "c6d8b6a2a4fffa433ced5892350016da8844c13d6617772c1e1ac7aacde31520"
+        ],
+        "function": "BindC071RuntimeRole",
+        "line": 172,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT USAGE ON SEQUENCE public.compliance_auditor_access_id_seq TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "3485a57b7f1cd19437eed0abe94e0d546b833191710956883b60db223c84dcfa",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "ec3406749a46674ac0fac0485a26117770fcd4523d8879c6e51070bf6493ddc8",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "798b7f989c964d0705839d376d603cbde5e235c77085c313a4b456f58dde336e"
+        ],
+        "function": "TestC071PostgreSQLProductionStorage",
+        "line": 39,
+        "path": "services/complianceauth/c07_1_storage_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "CREATE DATABASE "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(dbName)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "CreatedbStmt"
+            ],
+            "sql_sha256": "2b552ad73c910891a747df2c3ce793f9e5f533f758e072a1efc8de1e0d460303",
+            "substitutions": {
+              "pq.QuoteIdentifier(dbName)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "CreatedbStmt"
+            ],
+            "sql_sha256": "6657d4e48baaf68860e37d0aa9b4c2d24739db61bbd8f9b677ae1c05107cf777",
+            "substitutions": {
+              "pq.QuoteIdentifier(dbName)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "1b182b7491bae739432eb297a582d9ed7a23a10791c8ddcef1f013025de7cf34",
+          "a093823146a328ed57654ddcdb124e1efd009fe6ea582ddd1d497e53c94ba2d9"
+        ],
+        "function": "TestC071PostgreSQLProductionStorage",
+        "line": 40,
+        "path": "services/complianceauth/c07_1_storage_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "DROP DATABASE "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(dbName)"
+          },
+          {
+            "Kind": "literal",
+            "Value": " WITH (FORCE)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "DropdbStmt"
+            ],
+            "sql_sha256": "a504f28d48a6caee616ebb972649e6e178655163b269739768c6835545082da4",
+            "substitutions": {
+              "pq.QuoteIdentifier(dbName)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "DropdbStmt"
+            ],
+            "sql_sha256": "ff906e2d1c69ffed844688fe6103eee4b5a32cf7d0dc369d0c87dc3ab49eda1a",
+            "substitutions": {
+              "pq.QuoteIdentifier(dbName)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "9ac5638a322c5f014a291ff2ace2dc27bcbb2529e9b099e7978c0e31c3930241"
+        ],
+        "function": "TestC071PostgreSQLProductionStorage",
+        "line": 40,
+        "path": "services/complianceauth/c07_1_storage_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "DROP ROLE IF EXISTS "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(roleA)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "DropRoleStmt"
+            ],
+            "sql_sha256": "15020d5d91844566a09101efdcb23b25880ed7704054736a0d805f478f8fbb00",
+            "substitutions": {
+              "pq.QuoteIdentifier(roleA)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "DropRoleStmt"
+            ],
+            "sql_sha256": "4f2b326a1478af1094eb91f49e390edbbe1925c1ad83e7d785011d8da8af30fb",
+            "substitutions": {
+              "pq.QuoteIdentifier(roleA)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "9ac5638a322c5f014a291ff2ace2dc27bcbb2529e9b099e7978c0e31c3930241"
+        ],
+        "function": "TestC071PostgreSQLProductionStorage",
+        "line": 40,
+        "path": "services/complianceauth/c07_1_storage_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "DROP ROLE IF EXISTS "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(roleB)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "DropRoleStmt"
+            ],
+            "sql_sha256": "15020d5d91844566a09101efdcb23b25880ed7704054736a0d805f478f8fbb00",
+            "substitutions": {
+              "pq.QuoteIdentifier(roleB)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "DropRoleStmt"
+            ],
+            "sql_sha256": "4f2b326a1478af1094eb91f49e390edbbe1925c1ad83e7d785011d8da8af30fb",
+            "substitutions": {
+              "pq.QuoteIdentifier(roleB)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "125cd182c026d6f6a6bb35c667bd9d58f25228ca06802f8fc4e9a46e6bee5eaa",
+          "9fbe1f0e3720f8c78f3deb09d5975fbc434490c68e9a05962336dfd72b9b3a54"
+        ],
+        "function": "TestC071PostgreSQLProductionStorage",
+        "line": 69,
+        "path": "services/complianceauth/c07_1_storage_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "CREATE ROLE "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(role)"
+          },
+          {
+            "Kind": "literal",
+            "Value": " LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE PASSWORD 'c071-isolated-test-only'"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "CreateRoleStmt"
+            ],
+            "sql_sha256": "907a94bc7288c1280ab37304925b900fb878895b6c797be3a3f34d77bf037b4a",
+            "substitutions": {
+              "pq.QuoteIdentifier(role)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "CreateRoleStmt"
+            ],
+            "sql_sha256": "f893f5fb1d58e74349df189cb5f5ec38e18c42fba92ecbea7829852c0a1acd14",
+            "substitutions": {
+              "pq.QuoteIdentifier(role)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "798b7f989c964d0705839d376d603cbde5e235c77085c313a4b456f58dde336e"
+        ],
+        "function": "c072Setup",
+        "line": 13,
+        "path": "services/complianceauth/c07_2_durable_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "CREATE DATABASE "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(dbname)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "CreatedbStmt"
+            ],
+            "sql_sha256": "2b552ad73c910891a747df2c3ce793f9e5f533f758e072a1efc8de1e0d460303",
+            "substitutions": {
+              "pq.QuoteIdentifier(dbname)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "CreatedbStmt"
+            ],
+            "sql_sha256": "6657d4e48baaf68860e37d0aa9b4c2d24739db61bbd8f9b677ae1c05107cf777",
+            "substitutions": {
+              "pq.QuoteIdentifier(dbname)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "1b182b7491bae739432eb297a582d9ed7a23a10791c8ddcef1f013025de7cf34",
+          "a093823146a328ed57654ddcdb124e1efd009fe6ea582ddd1d497e53c94ba2d9"
+        ],
+        "function": "c072Setup",
+        "line": 14,
+        "path": "services/complianceauth/c07_2_durable_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "DROP DATABASE "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(dbname)"
+          },
+          {
+            "Kind": "literal",
+            "Value": " WITH (FORCE)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "DropdbStmt"
+            ],
+            "sql_sha256": "a504f28d48a6caee616ebb972649e6e178655163b269739768c6835545082da4",
+            "substitutions": {
+              "pq.QuoteIdentifier(dbname)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "DropdbStmt"
+            ],
+            "sql_sha256": "ff906e2d1c69ffed844688fe6103eee4b5a32cf7d0dc369d0c87dc3ab49eda1a",
+            "substitutions": {
+              "pq.QuoteIdentifier(dbname)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "9ac5638a322c5f014a291ff2ace2dc27bcbb2529e9b099e7978c0e31c3930241"
+        ],
+        "function": "c072Setup",
+        "line": 14,
+        "path": "services/complianceauth/c07_2_durable_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "DROP ROLE IF EXISTS "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(ra)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "DropRoleStmt"
+            ],
+            "sql_sha256": "15020d5d91844566a09101efdcb23b25880ed7704054736a0d805f478f8fbb00",
+            "substitutions": {
+              "pq.QuoteIdentifier(ra)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "DropRoleStmt"
+            ],
+            "sql_sha256": "4f2b326a1478af1094eb91f49e390edbbe1925c1ad83e7d785011d8da8af30fb",
+            "substitutions": {
+              "pq.QuoteIdentifier(ra)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "9ac5638a322c5f014a291ff2ace2dc27bcbb2529e9b099e7978c0e31c3930241"
+        ],
+        "function": "c072Setup",
+        "line": 14,
+        "path": "services/complianceauth/c07_2_durable_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "DROP ROLE IF EXISTS "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(rb)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "DropRoleStmt"
+            ],
+            "sql_sha256": "15020d5d91844566a09101efdcb23b25880ed7704054736a0d805f478f8fbb00",
+            "substitutions": {
+              "pq.QuoteIdentifier(rb)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "DropRoleStmt"
+            ],
+            "sql_sha256": "4f2b326a1478af1094eb91f49e390edbbe1925c1ad83e7d785011d8da8af30fb",
+            "substitutions": {
+              "pq.QuoteIdentifier(rb)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "125cd182c026d6f6a6bb35c667bd9d58f25228ca06802f8fc4e9a46e6bee5eaa",
+          "e7f2ea901d6c791469e6c0ed82419b8bec310e4198c0e52247d870c405b6e3a4"
+        ],
+        "function": "c072Setup",
+        "line": 19,
+        "path": "services/complianceauth/c07_2_durable_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "CREATE ROLE "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(r)"
+          },
+          {
+            "Kind": "literal",
+            "Value": " LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE PASSWORD 'c072-disposable-fixture'"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "CreateRoleStmt"
+            ],
+            "sql_sha256": "13ec62aef3e505a86f0710cae6194cea7d3ad5d2389dd2795e1207252dafba1a",
+            "substitutions": {
+              "pq.QuoteIdentifier(r)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "CreateRoleStmt"
+            ],
+            "sql_sha256": "4b60429d5a9b660af0dd2883aa8e95046a9f926d65e7ff36546267559f52787c",
+            "substitutions": {
+              "pq.QuoteIdentifier(r)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "12a95dc8d73042397debbfab4bfe76c8c7d0ac61b5a19efd73b007843318673c"
+        ],
+        "function": "BindC075PrivacyRole",
+        "line": 75,
+        "path": "services/complianceauth/c07_5_privacy.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT USAGE ON SCHEMA public TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "b05fe807b584661d8a445ff722533f30e516bec67f908138adab0017ee19e6b7",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "3cd9718b13804c24fbbd9a80dda8677e26d4022e3b25340bbd91a70341e5352d",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "6b6350ebe43b7ce6717a8381be9dcc8397a50e85242839b5265a8d8c94acdcc4"
+        ],
+        "function": "BindC075PrivacyRole",
+        "line": 75,
+        "path": "services/complianceauth/c07_5_privacy.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT SELECT ON public.compliance_schema_migrations TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "df607f37599accc9f03b960f957440927726c70bad3f154d03348f2a0cb198ea",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "cc9c90135edd052412456688ef6d237ecde510af1319996dfd5299b37e50f10c",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "08abe62c9794855a0f479325a616f23ce7b0d612dbb96958d9e3c06dcdf13129"
+        ],
+        "function": "BindC075PrivacyRole",
+        "line": 75,
+        "path": "services/complianceauth/c07_5_privacy.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT EXECUTE ON FUNCTION public.c075_identity() TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "c2998c27c2e98ba26d8738ee2adc59b755e4533504a15e543f1e130246e9c07b",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "2613fda1b774e84568550777c17d2b75635ddb248c837b3559944cde5383c363",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "72486b6d70c06a206535eddcfe1518d2ed4241d55c8b9ee671be407fb31880e6",
+          "7736ca9fde6753bca5f4e1315ddc6b223614d967e92c5c312976f53acb307eaa"
+        ],
+        "function": "BindC075PrivacyRole",
+        "line": 75,
+        "path": "services/complianceauth/c07_5_privacy.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT EXECUTE ON FUNCTION public."
+          },
+          {
+            "Kind": "expression",
+            "Value": "fn"
+          },
+          {
+            "Kind": "literal",
+            "Value": " TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "6a9944dd8e961d607579f3f72877e5347360d25cab48a26793ae229efc3b8d8b",
+            "substitutions": {
+              "fn": "c075_purge(text,text,text)",
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "4a3d87bd4ca2e9d74b7ce69191162a7e426bd4e4a6b0f15b1ba19b30608905f6",
+            "substitutions": {
+              "fn": "c075_purge(text,text,text)",
+              "q": "\"inventory\"\"quoted\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "da1f56720b2c791dca424977a2dab2b6ccd1eb14187cebd19339fa2a3b069e66",
+            "substitutions": {
+              "fn": "c075_hold(text,text,text,text,bigint,boolean)",
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "67c5316b07ae9fb3bd70ae0a1e62fb925af80ac6bbe566b7be934d829f01e2e1",
+            "substitutions": {
+              "fn": "c075_hold(text,text,text,text,bigint,boolean)",
+              "q": "\"inventory\"\"quoted\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "0b7c840adcae2f3466c25e2d48032f3aa4ecdcc77afc3b7b18c3837a0239cba0",
+            "substitutions": {
+              "fn": "c075_retire(text,text,bigint)",
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "5e61cdee76b83b091a1780f281cc2f53a2e915f5229e289df960d6eec87521cf",
+            "substitutions": {
+              "fn": "c075_retire(text,text,bigint)",
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "d8fbc74cac859aad6cbd0fb72f0be77a117973c16df4bef7e6fa6dcd6610c4af"
+        ],
+        "function": "BindC075PrivacyRole",
+        "line": 76,
+        "path": "services/complianceauth/c07_5_privacy.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "GRANT EXECUTE ON FUNCTION public.c075_due(text,integer) TO "
+          },
+          {
+            "Kind": "expression",
+            "Value": "q"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "09bee5b16ff88d6ee1d317e4a2836c2a643b7f1a905304e50adff945d16169e2",
+            "substitutions": {
+              "q": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "GrantStmt"
+            ],
+            "sql_sha256": "f2c005c38916ceb89eff0f89e82af5fa0d5250cd8cb73702e9e9598ca98fb622",
+            "substitutions": {
+              "q": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "125cd182c026d6f6a6bb35c667bd9d58f25228ca06802f8fc4e9a46e6bee5eaa",
+          "59c9a314815f0af5e72f2cf9f02558fd1d2f8a34147e4cee206287c58575dc5c"
+        ],
+        "function": "c075Setup",
+        "line": 28,
+        "path": "services/complianceauth/c07_5_privacy_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "CREATE ROLE "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(role)"
+          },
+          {
+            "Kind": "literal",
+            "Value": " LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE PASSWORD 'c075-disposable-fixture'"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "CreateRoleStmt"
+            ],
+            "sql_sha256": "93ff3ee6767e695a44ac1cf1a231210f911716ee7f7cf934b32e670c331c3501",
+            "substitutions": {
+              "pq.QuoteIdentifier(role)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "CreateRoleStmt"
+            ],
+            "sql_sha256": "f8cf66641f59a15c02f03166603f31e26f3662cabd789c14db71cfdca48c619a",
+            "substitutions": {
+              "pq.QuoteIdentifier(role)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "db23d0e25350d1748116e00d7272aa115f06d782de23f7ef9b9933076e975fa8"
+        ],
+        "function": "c075Setup",
+        "line": 29,
+        "path": "services/complianceauth/c07_5_privacy_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "DROP OWNED BY "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(role)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "DropOwnedStmt"
+            ],
+            "sql_sha256": "1cd76c7aef573cbe3bd9e35ae45ddbd49e78eedb59def766067018c55811ef98",
+            "substitutions": {
+              "pq.QuoteIdentifier(role)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "DropOwnedStmt"
+            ],
+            "sql_sha256": "9b76e04c825d5426534d2f4c718c5b50de5dca3565c49d512c588dddaf67fddb",
+            "substitutions": {
+              "pq.QuoteIdentifier(role)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      },
+      {
+        "fragment_hashes": [
+          "9ac5638a322c5f014a291ff2ace2dc27bcbb2529e9b099e7978c0e31c3930241"
+        ],
+        "function": "c075Setup",
+        "line": 29,
+        "path": "services/complianceauth/c07_5_privacy_test.go",
+        "status": "GRAMMAR_PARSED_COMPLETE_EXPRESSION",
+        "template": [
+          {
+            "Kind": "literal",
+            "Value": "DROP ROLE IF EXISTS "
+          },
+          {
+            "Kind": "expression",
+            "Value": "pq.QuoteIdentifier(role)"
+          }
+        ],
+        "variants": [
+          {
+            "node_types": [
+              "DropRoleStmt"
+            ],
+            "sql_sha256": "15020d5d91844566a09101efdcb23b25880ed7704054736a0d805f478f8fbb00",
+            "substitutions": {
+              "pq.QuoteIdentifier(role)": "\"inventory_role\""
+            }
+          },
+          {
+            "node_types": [
+              "DropRoleStmt"
+            ],
+            "sql_sha256": "4f2b326a1478af1094eb91f49e390edbbe1925c1ad83e7d785011d8da8af30fb",
+            "substitutions": {
+              "pq.QuoteIdentifier(role)": "\"inventory\"\"quoted\""
+            }
+          }
+        ]
+      }
+    ],
+    "original_fragments": [
+      {
+        "expression_indices": [
+          0,
+          1
+        ],
+        "line": 93,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "source_sha256": "9eabb06b65e7e81795d40171a984a54cf830f0270fabf0581c47be1709588e99",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          2
+        ],
+        "line": 94,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "source_sha256": "364c44e9131517ad8a65e7df7e729a2d62aca7faaa3e1c5a42bbe19bdddcb790",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          3
+        ],
+        "line": 95,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "source_sha256": "9eabb06b65e7e81795d40171a984a54cf830f0270fabf0581c47be1709588e99",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          4
+        ],
+        "line": 99,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "source_sha256": "84105953412d00a7b5c07ea78c25aa66abd68b4b9356e3b2bb953e8538e2cff3",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          5
+        ],
+        "line": 102,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "source_sha256": "c59152b8ab3ef7ecea39c63cf69df7d983fd835d431178b114e26f6f72a89205",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          6
+        ],
+        "line": 164,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "source_sha256": "12a95dc8d73042397debbfab4bfe76c8c7d0ac61b5a19efd73b007843318673c",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          7
+        ],
+        "line": 165,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "source_sha256": "12ba99be358e9184bd8999a37ee1e1d480e14ef0162209049a5b6b81003c5205",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          9
+        ],
+        "line": 167,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "source_sha256": "ffe5fd8837751bbdb2f7fc9ba48fe1c2b4487e7bfa3b4e186ca5e47eda217f97",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          14
+        ],
+        "line": 172,
+        "path": "services/complianceauth/c07_1_migrations.go",
+        "source_sha256": "c6d8b6a2a4fffa433ced5892350016da8844c13d6617772c1e1ac7aacde31520",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          17,
+          18
+        ],
+        "line": 40,
+        "path": "services/complianceauth/c07_1_storage_test.go",
+        "source_sha256": "9ac5638a322c5f014a291ff2ace2dc27bcbb2529e9b099e7978c0e31c3930241",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          19
+        ],
+        "line": 69,
+        "path": "services/complianceauth/c07_1_storage_test.go",
+        "source_sha256": "125cd182c026d6f6a6bb35c667bd9d58f25228ca06802f8fc4e9a46e6bee5eaa",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          22,
+          23
+        ],
+        "line": 14,
+        "path": "services/complianceauth/c07_2_durable_test.go",
+        "source_sha256": "9ac5638a322c5f014a291ff2ace2dc27bcbb2529e9b099e7978c0e31c3930241",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          24
+        ],
+        "line": 19,
+        "path": "services/complianceauth/c07_2_durable_test.go",
+        "source_sha256": "125cd182c026d6f6a6bb35c667bd9d58f25228ca06802f8fc4e9a46e6bee5eaa",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          25
+        ],
+        "line": 75,
+        "path": "services/complianceauth/c07_5_privacy.go",
+        "source_sha256": "12a95dc8d73042397debbfab4bfe76c8c7d0ac61b5a19efd73b007843318673c",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          26
+        ],
+        "line": 75,
+        "path": "services/complianceauth/c07_5_privacy.go",
+        "source_sha256": "6b6350ebe43b7ce6717a8381be9dcc8397a50e85242839b5265a8d8c94acdcc4",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          27
+        ],
+        "line": 75,
+        "path": "services/complianceauth/c07_5_privacy.go",
+        "source_sha256": "08abe62c9794855a0f479325a616f23ce7b0d612dbb96958d9e3c06dcdf13129",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          28
+        ],
+        "line": 75,
+        "path": "services/complianceauth/c07_5_privacy.go",
+        "source_sha256": "72486b6d70c06a206535eddcfe1518d2ed4241d55c8b9ee671be407fb31880e6",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          29
+        ],
+        "line": 76,
+        "path": "services/complianceauth/c07_5_privacy.go",
+        "source_sha256": "d8fbc74cac859aad6cbd0fb72f0be77a117973c16df4bef7e6fa6dcd6610c4af",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          30
+        ],
+        "line": 28,
+        "path": "services/complianceauth/c07_5_privacy_test.go",
+        "source_sha256": "125cd182c026d6f6a6bb35c667bd9d58f25228ca06802f8fc4e9a46e6bee5eaa",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      },
+      {
+        "expression_indices": [
+          32
+        ],
+        "line": 29,
+        "path": "services/complianceauth/c07_5_privacy_test.go",
+        "source_sha256": "9ac5638a322c5f014a291ff2ace2dc27bcbb2529e9b099e7978c0e31c3930241",
+        "status": "RESOLVED_BY_COMPLETE_EXPRESSION_GRAMMAR_PARSE"
+      }
+    ],
+    "scope": "PostgreSQL grammar, not execution or catalog semantic validation; runtime role values represented by quoted identifiers, enumerated source-defined table/function variants.",
+    "variant_count": 85
+  }
+}

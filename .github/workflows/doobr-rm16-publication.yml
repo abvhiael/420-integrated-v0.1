@@ -10,6 +10,7 @@ jobs:
   publish:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # Owner rotated the invalid DNS credential; recheck only canonical publication.
     steps:
       - uses: actions/checkout@v4
         with:

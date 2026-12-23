@@ -1,4 +1,4 @@
-name: SS-18 exact release package and actual rollback rehearsal
+name: SS-18 explicit VCS-bound release package and actual rollback rehearsal
 on:
   push:
     branches: ['feature/smoke-signals-ss18']

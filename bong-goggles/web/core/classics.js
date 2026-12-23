@@ -31,7 +31,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('backgammon','Backgammon','2','registry','Standard two-player Backgammon; dedicated foundation, gameplay not released.'),
   item('dominoes','Dominoes','2–4','registry','Canonical two-player session registry only.'),
   item('go','Go','2','playable','Traditional 19×19 Japanese Go; wallet-free computer play, authenticated online play when enabled.'),
-  item('mahjong','Four-Player Mahjong','4','planned','Three computer opponents (Easy, Medium, Hard) or four human seats; no wallet or account required.')
+  item('mahjong','Four-Player Mahjong','4','playable','Three computer opponents (Easy, Medium, Hard) or four human seats; no wallet or account required.')
  ])}),
  Object.freeze({id:'dice',title:'Dice Games',games:Object.freeze([
   item('rollin-stoned','Rollin’ Stoned','2–4','planned','Five-dice scoring: 1, 2, 3 or 6 rows.'),

@@ -1,0 +1,315 @@
+{
+  "schema": "420compliance-comp-r11-acceptance/v1",
+  "milestone": "COMP-R11",
+  "status": "QUALIFIED_CONTROLLED_REPOSITORY_SCOPE_AWAITING_MERGE",
+  "scope": "CONTROLLED_REPOSITORY_POSTGRES_RECOVERY",
+  "qualified_sha": "76f1dcd97a10b6893a3b289970aa92944249c364",
+  "criteria": [
+    {
+      "id": "R11-Q01",
+      "criterion": "Migration and checksum reconciliation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR11MigrationLedgerAndPrivilegeDrift; archived inventory of 11 contiguous runtime migrations, four standalone historical scripts and separate authority schema."
+    },
+    {
+      "id": "R11-Q02",
+      "criterion": "Protected schema and tenant privileges",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR11MigrationLedgerAndPrivilegeDrift; TestC071PostgreSQLProductionStorage; 22 FORCE RLS tables, restricted runtime roles and drift rejection."
+    },
+    {
+      "id": "R11-Q03",
+      "criterion": "Encrypted evidence and credential rotation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC071AuthenticatedEncryptionBoundaries; TestC071PostgreSQLProductionStorage; TestR03OperationalCompositionAndIndependentRecovery; retained encrypted draft and credential change detection."
+    },
+    {
+      "id": "R11-Q04",
+      "criterion": "Database certificate and authentication requirements",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR11NativeAuthenticationProfile; TestR11StrictGoAuthentication; real verified TLS, SCRAM and required channel binding, negative CA/password/trust cases."
+    },
+    {
+      "id": "R11-Q05",
+      "criterion": "Driver/channel-binding compatibility",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR11StrictGoAuthentication and strict-profile integration; isolated pinned pgx module, canonical UTC scans; strict service and recovery builds; no root-module changes."
+    },
+    {
+      "id": "R11-Q06",
+      "criterion": "Publication compare-and-swap concurrency",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC072AtomicActivationOutboxAndHalt; TestC038PostgreSQLMultiInstance; TestR05ConfiguredRuntimeAndPublicationRace."
+    },
+    {
+      "id": "R11-Q07",
+      "criterion": "Independent publication and recovery authority",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC076AuthenticatedAuthoritySignatureAndAtomicRelease; TestC076ExternalPostgreSQLMonotonicJournal; TestR11PostgreSQLRestoreAndFences; exact signed target/backup/fence/anchor and durable independently committed permit."
+    },
+    {
+      "id": "R11-Q08",
+      "criterion": "Duplicate queue and interrupted transactions",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC072DurableJobsLeaseFencing; TestC072AtomicActivationOutboxAndHalt; TestR03DatabaseAvailabilityAndInterruptedCollection; TestR06ExactWireRecoveryAndScope."
+    },
+    {
+      "id": "R11-Q09",
+      "criterion": "Actual backup restore and deletion-tombstone replay",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR11PostgreSQLRestoreAndFences; real custom-format backup and isolated restore, three tombstones, retained encrypted draft, consumed challenge history and job/outbox quarantine."
+    },
+    {
+      "id": "R11-Q10",
+      "criterion": "No restored revoked policies",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay; TestR11PostgreSQLRestoreAndFences; exact current publication and tombstone journal; substituted anchor and old permit rejection."
+    },
+    {
+      "id": "R11-Q11",
+      "criterion": "Generation fencing across instances",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR11PostgreSQLRestoreAndFences; 12 concurrent stale-generation writes rejected, legitimate subsequent generation accepted only with new independent permit and exact current fence."
+    },
+    {
+      "id": "R11-Q12",
+      "criterion": "No permissive recovery-outage fallback",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC076OrchestratorFailClosed; TestC038DatabaseOutageAndReconnect; TestR03OperationalCompositionAndIndependentRecovery; TestR03DatabaseAvailabilityAndInterruptedCollection; TestR11PostgreSQLRestoreAndFences."
+    }
+  ],
+  "qualification": {
+    "distinct_top_level": 21,
+    "subtests": 39,
+    "required_failed": 0,
+    "required_skipped": 0,
+    "race_enabled": true,
+    "stages": [
+      {
+        "stage": "initial",
+        "sha": "88a2c7f51101fdc0ddfefa1cab96b50724d416cf",
+        "run": 51457065230,
+        "job": 159012681397,
+        "artifact": 17713584929,
+        "digest": "0d7d62732bdf94c8042e45b2a65673845e85cba30ee33125c2fac6ebe0c63e3e",
+        "pass": 20,
+        "sub": 39,
+        "fail": []
+      },
+      {
+        "stage": "strict-initial",
+        "sha": "5a20d7b803521938134b32495e90cb6c7b04a030",
+        "run": 51458333366,
+        "job": 159016982684,
+        "artifact": 17716645017,
+        "digest": "a559f99cbf53d1f0205cebb7f528536ec04423e36b3096c6d383d224a5d478fd",
+        "pass": 12,
+        "sub": 7,
+        "fail": [
+          "TestC072AtomicActivationOutboxAndHalt",
+          "TestC038PostgreSQLMultiInstance",
+          "TestR03OperationalCompositionAndIndependentRecovery",
+          "TestR05ConfiguredRuntimeAndPublicationRace"
+        ]
+      },
+      {
+        "stage": "final",
+        "sha": "76f1dcd97a10b6893a3b289970aa92944249c364",
+        "run": 51459026692,
+        "job": 159019340573,
+        "artifact": 17716715962,
+        "digest": "b91ac1cd4257e2f1fd24a5aefd22710e88bb553630199568f4ad1ef84878e79f",
+        "pass": 11,
+        "sub": 18,
+        "fail": []
+      }
+    ],
+    "workflow_validation_failure": {
+      "run": 51458234922,
+      "sha": "757e1cf08edff9138c238116856d10630f9f74de",
+      "jobs": 0
+    },
+    "inherited": {
+      "initial": [
+        "TestC071AuthenticatedEncryptionBoundaries",
+        "TestR06ExactWireRecoveryAndScope"
+      ],
+      "strict_intermediate": [
+        "TestC071PostgreSQLProductionStorage",
+        "TestC072DurableJobsLeaseFencing",
+        "TestC075PostgreSQLRetentionHoldsAndPurge",
+        "TestC075AtomicRollbackAndGrantRevocation",
+        "TestC038DatabaseOutageAndReconnect",
+        "TestC038ProductionRuntimeGates",
+        "TestR11MigrationLedgerAndPrivilegeDrift",
+        "TestR11NativeAuthenticationProfile"
+      ],
+      "scope": "Two unaffected pure tests reused from initial qualification; eight passing strict-profile tests reused from intermediate qualification; final correction requalified affected paths. All database/strict-profile relevant tests passed strict profile."
+    },
+    "reconciled_tests": [
+      "TestC038DatabaseOutageAndReconnect",
+      "TestC038PostgreSQLMultiInstance",
+      "TestC038ProductionRuntimeGates",
+      "TestC071AuthenticatedEncryptionBoundaries",
+      "TestC071PostgreSQLProductionStorage",
+      "TestC072AtomicActivationOutboxAndHalt",
+      "TestC072DurableJobsLeaseFencing",
+      "TestC075AtomicRollbackAndGrantRevocation",
+      "TestC075PostgreSQLRetentionHoldsAndPurge",
+      "TestC076AuthenticatedAuthoritySignatureAndAtomicRelease",
+      "TestC076ExternalPostgreSQLMonotonicJournal",
+      "TestC076OrchestratorFailClosed",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay",
+      "TestR03DatabaseAvailabilityAndInterruptedCollection",
+      "TestR03OperationalCompositionAndIndependentRecovery",
+      "TestR05ConfiguredRuntimeAndPublicationRace",
+      "TestR06ExactWireRecoveryAndScope",
+      "TestR11MigrationLedgerAndPrivilegeDrift",
+      "TestR11NativeAuthenticationProfile",
+      "TestR11PostgreSQLRestoreAndFences",
+      "TestR11StrictGoAuthentication"
+    ],
+    "reconciled_subtests": [
+      "TestC076OrchestratorFailClosed/backup",
+      "TestC076OrchestratorFailClosed/fence",
+      "TestC076OrchestratorFailClosed/leases",
+      "TestC076OrchestratorFailClosed/quiesce",
+      "TestC076OrchestratorFailClosed/release",
+      "TestC076OrchestratorFailClosed/replay",
+      "TestC076OrchestratorFailClosed/revocation_between_read_and_release",
+      "TestC076OrchestratorFailClosed/snapshot",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/authority_unavailable",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/exact_checkpoint",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/expired_publication",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/external_generation_advanced",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/missing_privacy_tombstone",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/missing_purge_receipt",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/older_restore_generation",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/prior_publication",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/prior_revocation",
+      "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/revoked_policy",
+      "TestR06ExactWireRecoveryAndScope/case_alias",
+      "TestR06ExactWireRecoveryAndScope/changed",
+      "TestR06ExactWireRecoveryAndScope/duplicate",
+      "TestR06ExactWireRecoveryAndScope/duplicated_header",
+      "TestR06ExactWireRecoveryAndScope/escaped_duplicate",
+      "TestR06ExactWireRecoveryAndScope/expired",
+      "TestR06ExactWireRecoveryAndScope/null",
+      "TestR06ExactWireRecoveryAndScope/query",
+      "TestR06ExactWireRecoveryAndScope/revoked",
+      "TestR06ExactWireRecoveryAndScope/trailing",
+      "TestR06ExactWireRecoveryAndScope/unexpected",
+      "TestR06ExactWireRecoveryAndScope/wrong-audience",
+      "TestR06ExactWireRecoveryAndScope/wrong-binding",
+      "TestR06ExactWireRecoveryAndScope/wrong-route",
+      "TestR11MigrationLedgerAndPrivilegeDrift/compliance_recovery_state",
+      "TestR11MigrationLedgerAndPrivilegeDrift/compliance_recovery_tombstones",
+      "TestR11MigrationLedgerAndPrivilegeDrift/compliance_storage_usage",
+      "TestR11MigrationLedgerAndPrivilegeDrift/future",
+      "TestR11MigrationLedgerAndPrivilegeDrift/missing-middle",
+      "TestR11MigrationLedgerAndPrivilegeDrift/negative",
+      "TestR11MigrationLedgerAndPrivilegeDrift/tampered"
+    ],
+    "migration_inventory": {
+      "LegacyStandalone": {
+        "0001_publication_fences.sql": "320ba6c334b4eb8f4c040ef528bd6331cb5c2426e3a3e854b2fc7b9d0ae6b509",
+        "0002_author_drafts.sql": "5172965d43df52b1558e14846258f7e90b37583a2e9d509785a3458e58a9db96",
+        "0003_independent_reviews.sql": "379b3b8bb92f8500feb37b3f634d7c4e71454232e76f2fecb8d6536f93250b12",
+        "0004_auditor_access.sql": "4780cad20ba3270a9c15ed4d8dc8b9b3996398aaa5b568cfce02a06a2d59b5e5"
+      },
+      "RuntimeLedger": [
+        {
+          "Version": 1,
+          "Name": "publication",
+          "Checksum": "f06082fd485a920e44d0cec945bcc130cc216daeb25685f6b218f90224c22f33"
+        },
+        {
+          "Version": 2,
+          "Name": "author",
+          "Checksum": "5172965d43df52b1558e14846258f7e90b37583a2e9d509785a3458e58a9db96"
+        },
+        {
+          "Version": 3,
+          "Name": "review",
+          "Checksum": "379b3b8bb92f8500feb37b3f634d7c4e71454232e76f2fecb8d6536f93250b12"
+        },
+        {
+          "Version": 4,
+          "Name": "audit",
+          "Checksum": "4780cad20ba3270a9c15ed4d8dc8b9b3996398aaa5b568cfce02a06a2d59b5e5"
+        },
+        {
+          "Version": 5,
+          "Name": "protected-storage",
+          "Checksum": "35f72050c486756bafb0534f5618398e278b9b4ab867d6acc8d0370460af4ef4"
+        },
+        {
+          "Version": 6,
+          "Name": "durable-activation",
+          "Checksum": "44d8e634db8a8fce0c24be609bf3a7ae9655f3dbfcfd2eb9813b3cf91e1052ec"
+        },
+        {
+          "Version": 7,
+          "Name": "capacity",
+          "Checksum": "191ba2bce241685baf13c558956eee2daffca196cf65058c4b596d5a6d13557a"
+        },
+        {
+          "Version": 8,
+          "Name": "privacy",
+          "Checksum": "f7841664758009c855a808b055bee6cb30893aa3824b10b7458254a34e576b05"
+        },
+        {
+          "Version": 9,
+          "Name": "telemetry",
+          "Checksum": "644afb95f30f3fed8041a7fcfc63dc28661e269d670c409e0beee49c0219509d"
+        },
+        {
+          "Version": 10,
+          "Name": "receipt-challenges",
+          "Checksum": "9cc480ffbcd1507b7eceb5e56a62fe1e6a944d7492e074085083dffb6a1fa675"
+        },
+        {
+          "Version": 11,
+          "Name": "recovery",
+          "Checksum": "ce7c5d28e348b0913babccdb99a58da63c452262d8e3f3b9f642e910913ee655"
+        }
+      ],
+      "ExternalRecoverySchemaSHA256": "334645f5581ecb4eb3240a8725a506bdc653953ac1d0e9d36c681a6037626ef1"
+    },
+    "archive": {
+      "commit": "8a41d9d712c95d13cd097a930993da3657e59248",
+      "path": "qualification/76f1dcd97a10b6893a3b289970aa92944249c364/comp-r11",
+      "retention_run": 51459633012,
+      "retention_job": 159021385824,
+      "internal_checksums": 30,
+      "outer_checksums": 3,
+      "independent_zip_readback": "ALL_THREE_SHA256_MATCH; independently retrieved base64 original ZIPs at pinned archive commit and computed SHA-256; archive workflow also independently verified remote git readback",
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "boundaries": {
+    "external_c09_c10": "OPEN",
+    "full_disaster_recovery": "OPEN",
+    "qualification_limit": "Two disposable actual TLS PostgreSQL clusters and logical backup/restore. External permits serialize independent release; no distributed atomic commit across databases is claimed. Live failover, WAL/PITR, independently operated nonrollbackable storage, sustained external challenge/journal retention and quota, managed whole-archive encryption, production credential/key/CA rotation and witnessed recovery exercise remain open.",
+    "legal_review": "INDEPENDENT_HUMAN_REVIEW_REQUIRED",
+    "policy_activation": false,
+    "production_enabled": false
+  },
+  "ci": {
+    "qualification_runs": [
+      51457065230,
+      51458333366,
+      51459026692
+    ],
+    "workflow_validation_failure_run": 51458234922,
+    "archive_only_run": 51459633012,
+    "manual_dispatches": 0,
+    "unaffected_results_reused": true,
+    "external_workers_builds": "Unrelated Workers Builds skipped on implementation-only [skip ci] pushes; qualification pushes triggered unrelated external Workers checks. No Cloudflare cancellation capability; no cancellation claimed."
+  },
+  "closeout": {
+    "disposition": "AWAITING_REVIEW_AND_MERGE",
+    "next_milestone": "COMP-R12",
+    "production_release": false
+  }
+}

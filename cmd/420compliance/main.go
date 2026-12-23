@@ -19,6 +19,7 @@ func run()int{
  flag.Parse()
  if *config==""||flag.NArg()!=0{fmt.Fprintln(os.Stderr,"420Compliance: configuration path required");return 2}
  cfg,e:=c.LoadR03Config(*config);if e!=nil{fmt.Fprintln(os.Stderr,"420Compliance: invalid configuration");return 2}
+ if cfg.Mode=="operational"&&!c.R11StrictPostgres{fmt.Fprintln(os.Stderr,"420Compliance: operational mode requires the strict PostgreSQL build");return 1}
  ctx,stop:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer stop()
  startup,cancel:=context.WithTimeout(ctx,45*time.Second)
  runtime,e:=c.OpenR03Runtime(startup,cfg);cancel()

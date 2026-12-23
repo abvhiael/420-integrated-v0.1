@@ -26,7 +26,7 @@ func(s *C072Store)ReserveChallenge(ctx context.Context,tenant,kind,challenge,bin
  if s==nil||tenant!=s.Scope.Tenant||!c051Scope(tenant)||(kind!="DOOBR"&&kind!="REGIONAL")||!digestValid(challenge)||challenge==Digest(nil)||challenge=="0000000000000000000000000000000000000000000000000000000000000000"||!digestValid(binding){return ErrUnauthorized}
  tx,e:=s.begin(ctx);if e!=nil{return e};defer tx.Rollback()
  r,e:=tx.ExecContext(ctx,"INSERT INTO public.compliance_receipt_challenges(scope,challenge_digest,request_digest,kind) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING",s.PublicationScope,Digest([]byte(tenant+"\x00"+challenge)),binding,kind)
- if e!=nil{return ErrUnauthorized};n,e:=r.RowsAffected();if e!=nil||n!=1||ctx.Err()!=nil||tx.Commit()!=nil{return ErrUnauthorized};return nil
+ if e!=nil{return ErrUnauthorized};n,e:=r.RowsAffected();if e!=nil||n!=1||ctx.Err()!=nil||s.commit(ctx,tx)!=nil{return ErrUnauthorized};return nil
 }
 func r06ReceiptExpiry(ctx context.Context,expiry time.Time)time.Time{
  if x:=r06GrantExpiry(ctx);!x.IsZero()&&x.Before(expiry){expiry=x};return time.Unix(expiry.Unix(),0).UTC()

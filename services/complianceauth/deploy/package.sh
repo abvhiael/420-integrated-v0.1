@@ -7,8 +7,9 @@ test "$(go env GOVERSION)" = go1.27.2
 mkdir -p "$out/public"
 export GOTOOLCHAIN=local GOFLAGS=-mod=readonly CGO_ENABLED=0
 export GOOS=linux GOARCH=amd64
-go mod verify
-go build -trimpath -buildvcs=false -ldflags=-buildid= -o "$out/420compliance" ./cmd/420compliance
+profile=services/complianceauth/deploy/strict-postgres.mod
+go mod verify -modfile="$profile"
+go build -modfile="$profile" -tags=compliance_strict_postgres -trimpath -buildvcs=false -ldflags=-buildid= -o "$out/420compliance" ./cmd/420compliance
 for name in index.html browser.html scenarios.html jurisdiction-british-columbia.html jurisdiction-federal.html jurisdiction-vancouver.html rule-bc-delivery.html rule-bc-travel.html rule-federal-product.html rule-vancouver-business.html topic-business.html topic-delivery.html topic-product.html topic-travel.html logo-mark.svg logo-wordmark.svg scenarios-ui.js scenarios.js styles.css; do
   install -m 0444 "compliance/web/$name" "$out/public/$name"
 done

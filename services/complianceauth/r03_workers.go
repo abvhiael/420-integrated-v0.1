@@ -85,6 +85,7 @@ func(w *r03Workers)collect(ctx context.Context,j C072Job)error{
  snap,e:=w.fetcher.Fetch(ctx,p,plan.ETag,plan.LastModified,time.Now().UTC());if e!=nil{return e}
  // Provider must durably and idempotently retain the snapshot before ACK.
  // Neither fetching nor archive acknowledgement approves a policy.
+ if ok,e:=w.r.gate.CanServe(ctx,w.r.gate.scope,w.r.gate.generation);e!=nil||!ok{return ErrR03Dependency}
  return w.r.broker.verify(ctx,"commit-source-snapshot",struct{JobID string;Lease uint64;Snapshot Snapshot}{j.ID,j.Token,snap})
 }
 func(w *r03Workers)activation(ctx context.Context,l C072Leader){

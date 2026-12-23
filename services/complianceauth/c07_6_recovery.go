@@ -19,6 +19,11 @@ type C076Checkpoint struct {
  Fence PublicationFence
  PrivacyReceiptsDigest string
  PrivacyReceiptsCount uint64
+ // Added only on target-bound recovery checkpoints; historical signatures remain valid.
+ RecoveryTarget string `json:",omitempty"`
+ BackupSHA256 string `json:",omitempty"`
+ ChallengeDigest string `json:",omitempty"`
+ ChallengeCount uint64 `json:",omitempty"`
 }
 type C076IndependentAuthority interface {
  LatestCheckpoint(context.Context,string)(C076Checkpoint,error)

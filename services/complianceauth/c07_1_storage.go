@@ -81,7 +81,7 @@ type C071ProductionStores struct {
 func c071RuntimeBinding(ctx context.Context,db *sql.DB,s C064AuthorScope,publicationScope string)error{
  if ctx==nil||ctx.Err()!=nil||db==nil||!c051Scope(s.Tenant)||!c051Scope(s.Domain)||!c051Scope(s.Jurisdiction)||publicationScope=="" {return ErrC071Storage}
  var unsafe bool
- err:=db.QueryRowContext(ctx,`SELECT r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb OR pg_is_in_recovery()
+ err:=db.QueryRowContext(ctx,`SELECT r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb OR r.rolreplication OR NOT r.rolcanlogin OR EXISTS(SELECT 1 FROM pg_auth_members WHERE member=r.oid) OR pg_is_in_recovery()
  OR EXISTS (SELECT 1 FROM pg_class t WHERE t.relname LIKE 'compliance_%' AND t.relnamespace='public'::regnamespace AND t.relowner=r.oid)
  FROM pg_roles r WHERE r.rolname=current_user`).Scan(&unsafe)
  if err!=nil||unsafe{return ErrC071Storage}
@@ -90,20 +90,15 @@ func c071RuntimeBinding(ctx context.Context,db *sql.DB,s C064AuthorScope,publica
  AND tenant=$1 AND domain=$2 AND jurisdiction=$3 AND publication_scope=$4`,s.Tenant,s.Domain,s.Jurisdiction,publicationScope).Scan(&n)
  if err!=nil||n!=1{return ErrC071Storage}
  err=db.QueryRowContext(ctx,`SELECT count(*) FROM pg_class WHERE relnamespace='public'::regnamespace AND relname IN
- ('compliance_author_heads','compliance_author_versions','compliance_review_heads','compliance_review_versions','compliance_auditor_access','compliance_publication_fences','compliance_job_leaders','compliance_durable_jobs','compliance_durable_halts','compliance_activations','compliance_impact_outbox','compliance_capacity','compliance_privacy_roles','compliance_retention_policies','compliance_legal_holds','compliance_privacy_retired','compliance_privacy_receipts','compliance_privacy_terminal','compliance_receipt_challenges')
+ ('compliance_author_heads','compliance_author_versions','compliance_review_heads','compliance_review_versions','compliance_auditor_access','compliance_publication_fences','compliance_job_leaders','compliance_durable_jobs','compliance_durable_halts','compliance_activations','compliance_impact_outbox','compliance_capacity','compliance_privacy_roles','compliance_retention_policies','compliance_legal_holds','compliance_privacy_retired','compliance_privacy_receipts','compliance_privacy_terminal','compliance_receipt_challenges','compliance_recovery_tombstones','compliance_recovery_state','compliance_database_bindings')
  AND relrowsecurity AND relforcerowsecurity`).Scan(&n)
- if err!=nil||n!=19{return ErrC071Storage}
+ if err!=nil||n!=22{return ErrC071Storage}
  if db.QueryRowContext(ctx,"SELECT has_schema_privilege(current_user,'public','CREATE') OR has_table_privilege(current_user,'public.compliance_database_bindings','INSERT,UPDATE,DELETE') OR has_table_privilege(current_user,'public.compliance_schema_migrations','INSERT,UPDATE,DELETE')").Scan(&unsafe)!=nil||unsafe{return ErrC071Storage}
- scripts:=[]string{PublicationSchemaSQL,C064AuthorSchemaSQL,C065ReviewSchemaSQL,C067AuditSchemaSQL,c071HardeningSQL,c072DurableSQL,c074CapacitySQL,c075PrivacySQL,C077TelemetrySQL,r06ChallengeSQL}
- for i,script:=range scripts{
-  var checksum string
-  if db.QueryRowContext(ctx,"SELECT checksum FROM public.compliance_schema_migrations WHERE version=$1",i+1).Scan(&checksum)!=nil||checksum!=Digest([]byte(script)){return ErrC071Storage}
- }
- var version int
- if db.QueryRowContext(ctx,"SELECT max(version) FROM public.compliance_schema_migrations").Scan(&version)!=nil||version!=10{return ErrC071Storage}
- for _,table:=range []string{"compliance_author_versions","compliance_review_versions","compliance_auditor_access","compliance_durable_halts","compliance_activations","compliance_receipt_challenges"}{
+ if r11VerifyMigrationPrefix(ctx,db,true)!=nil{return ErrC071Storage}
+ for _,table:=range []string{"compliance_author_versions","compliance_review_versions","compliance_auditor_access","compliance_durable_halts","compliance_activations","compliance_receipt_challenges","compliance_recovery_tombstones","compliance_recovery_state"}{
   if db.QueryRowContext(ctx,"SELECT has_table_privilege(current_user,$1,'UPDATE') OR has_table_privilege(current_user,$1,'DELETE') OR has_table_privilege(current_user,$1,'TRUNCATE')", "public."+table).Scan(&unsafe)!=nil||unsafe{return ErrC071Storage}
  }
+ for _,table:=range []string{"compliance_recovery_tombstones","compliance_recovery_state","compliance_storage_usage","compliance_privacy_roles"}{if db.QueryRowContext(ctx,"SELECT has_table_privilege(current_user,$1,'INSERT,UPDATE,DELETE,TRUNCATE')","public."+table).Scan(&unsafe)!=nil||unsafe{return ErrC071Storage}}
  var insertAllowed bool;if db.QueryRowContext(ctx,"SELECT has_table_privilege(current_user,'public.compliance_receipt_challenges','INSERT')").Scan(&insertAllowed)!=nil||!insertAllowed{return ErrC071Storage}
  for _,fn:=range []string{"public.c075_purge(text,text,text)","public.c075_hold(text,text,text,text,bigint,boolean)","public.c075_retire(text,text,bigint)","public.c075_due(text,integer)"}{
   if db.QueryRowContext(ctx,"SELECT has_function_privilege(current_user,$1,'EXECUTE')",fn).Scan(&unsafe)!=nil||unsafe{return ErrC071Storage}

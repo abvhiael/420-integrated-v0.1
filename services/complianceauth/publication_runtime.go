@@ -31,7 +31,10 @@ func ValidProductionDSN(raw string)error{
  if u.User.Username()==""||len(raw)>8192||len(password)>4096||strings.ContainsAny(password,"\x00\r\n")||strings.ContainsAny(u.Hostname(),",%\\"){return ErrPublicationStale}
  query,err:=url.ParseQuery(u.RawQuery);if err!=nil{return ErrPublicationStale}
  allowed:=map[string]bool{"sslmode":true,"sslrootcert":true,"connect_timeout":true,"application_name":true,"sslcert":true,"sslkey":true,"target_session_attrs":true}
+ if R11StrictPostgres{allowed["channel_binding"]=true;allowed["require_auth"]=true}
  for key,values:=range query{if !allowed[key]||len(values)!=1{return ErrPublicationStale}}
+ if mode:=query.Get("channel_binding");mode!=""&&mode!="require"{return ErrPublicationStale}
+ if auth:=query.Get("require_auth");auth!=""&&auth!="scram-sha-256"{return ErrPublicationStale}
  seconds,err:=strconv.Atoi(query.Get("connect_timeout"));if err!=nil||seconds<1||seconds>10{return ErrPublicationStale}
  if mode:=query.Get("target_session_attrs");mode!=""&&mode!="read-write"{return ErrPublicationStale}
  if name:=query.Get("application_name");name!=""&&!c051Scope(name){return ErrPublicationStale}

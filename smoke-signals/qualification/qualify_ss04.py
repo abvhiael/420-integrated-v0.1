@@ -49,8 +49,13 @@ def main():
                 page.on("dialog",lambda d:(dialogs.append(d.message),d.dismiss()))
             sign_in(page)
             # Actual shell link into the real publishing workspace.
-            page.goto(ORIGIN+"/index.html#/home")
-            page.get_by_role("link",name="Open signal publishing").click()
+            if os.environ.get("SS17_BROWSER_SECURITY_ONLY")=="1":
+                # The current home feed no longer carries the SS04 promotional link.
+                # Exercise the actual published compose route, not the obsolete link.
+                page.goto(ORIGIN+"/signals.html#/new")
+            else:
+                page.goto(ORIGIN+"/index.html#/home")
+                page.get_by_role("link",name="Open signal publishing").click()
             expect(page.get_by_role("heading",name="Compose signal")).to_be_visible()
             first="Hello #日本語 @friend_1 🌿 https://example.org/path <img src=x onerror=alert(1)>"
             field(page).fill("🌿"*421)

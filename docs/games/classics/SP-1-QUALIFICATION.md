@@ -1,6 +1,6 @@
 # SP-1 — Spades artwork integrity and publication
 
-Status: implementation candidate; exact-checkout qualification pending.
+Status: QUALIFIED — exact-checkout qualification passed; archival and integration closure recorded below.
 
 Source inventory: 248e57b9ea1382a3572442dfc87c3d61b9fcf20c. All 166 PNGs: 52 faces, one back, logo, wallpaper, 111 UI assets. No gameplay or catalogue activation is authorized.
 
@@ -10,4 +10,23 @@ Local visual review: all four suits represented A through K; 12 visually disting
 
 Independent limits: 16 MiB compressed, 48 MiB decoded RGBA; exact totals 13,064,852 and 36,641,176 bytes. Manifest ≤48 KiB; runtime references ≤2 KiB. Existing budgets unchanged.
 
-Qualification: npm run build; node scripts/qualify-web.mjs; node scripts/qualify-spades-art.mjs; sha256sum -c qualification/sp1/SHA256SUMS from repository root. Permanent evidence readback and formal acceptance remain pending.
+Qualification: npm run build; node scripts/qualify-web.mjs; node scripts/qualify-spades-art.mjs; sha256sum -c qualification/sp1/SHA256SUMS from repository root. Exact-checkout qualification PASS at `5e91fd9741b8a03b7a6f46145b47ca823081518e` ([run 51406541586](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51406541586)). Both original evidence members have been transferred to Git with exact original Git blob identities; independent repository readback is required before integration closure.
+
+## Final acceptance
+
+| Requirement | Result |
+|---|---|
+| Exact 166-file inventory; 52 unique faces and back | PASS |
+| 250 × 350 cards, transparent exterior; wallpaper opaque | PASS |
+| Rank and suit review; 36 numerical pip counts | PASS |
+| Twelve distinct cannabis-themed courts | PASS; single-ended uploaded illustrations retained |
+| Logo, wallpaper, frames, controls, decorative UI | PASS |
+| Exclusive burgundy table mat; blank dynamic player panel | PASS |
+| SHA-256 pins and manifest; 166 published checksums | PASS |
+| Actual frontend build and independent static publication gates | PASS |
+| Compressed and decoded scoped budgets | PASS |
+| Three negative artwork integrity checks | PASS |
+| Go verifier correction, four positive and seven negative cases | PASS |
+| Evidence archive integrity | Original ZIP verified; original extracted members pinned; full successful job log retained |
+
+Permanent evidence: repository directory `qualification/sp1/`, including original `ARTWORK-QUALIFICATION.json`, original `SHA256SUMS`, successful job log and artifact provenance. No gameplay, catalogue activation or live deployment is claimed. SP-2 through SP-10 remain separate milestones.

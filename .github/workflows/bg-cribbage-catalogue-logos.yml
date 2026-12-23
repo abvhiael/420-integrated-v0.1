@@ -1,0 +1,29 @@
+name: BongGoggles Cribbage catalogue logo qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/assets/games/cribbage/cribbage-logo.png'
+      - 'bong-goggles/web/assets/games/labyrinth-cribbage/labyrinth-cribbage-logo.png'
+      - 'bong-goggles/web/scripts/cribbage-logo-publish.mjs'
+      - 'bong-goggles/web/test/cribbage-logos.test.js'
+      - 'bong-goggles/web/core/games-ui.js'
+      - 'bong-goggles/web/test/classics-menu.test.js'
+      - '.github/workflows/bg-cribbage-catalogue-logos.yml'
+permissions:
+  contents: read
+jobs:
+  catalogue-logos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: node --test test/cribbage-logos.test.js
+      - run: node --test --test-name-pattern='Main Classics use their own approved catalogue artwork' test/classics-menu.test.js
+      - run: node --check scripts/build.mjs && node --check scripts/qualify-web.mjs

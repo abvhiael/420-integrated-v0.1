@@ -148,6 +148,8 @@ test('BC-2.1 canonical Labyrinth title, URL and legacy deep links',()=>{
 // The catalogue must use each approved, published game logo, never a source sheet.
 test('Main Classics use their own approved catalogue artwork without changing links or availability',()=>{
  const expected={
+  "cribbage": "cribbage/cribbage-logo.png",
+  "labyrinth-cribbage": "labyrinth-cribbage/labyrinth-cribbage-logo.png",
   "chess": "chess/chess-logo.webp",
   "scrabble": "word-salad/logo/word-salad-logo.png",
   "checkers": "checkers/ui/checkers-header-logo.webp",

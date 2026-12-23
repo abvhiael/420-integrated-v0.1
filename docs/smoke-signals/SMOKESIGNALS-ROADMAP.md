@@ -84,7 +84,7 @@ Public/restricted communities, membership, scoped moderation, events and authori
 
 Reports, cases, appeals, emergency hides, spam, harassment, age/advertising policies, retention, audit, privacy and separation of duties.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: implemented on `feature/smoke-signals-ss14`; targeted qualification and evidence retained; final rate-limit regression pending. See [moderation policy](SS-14-MODERATION.md) and the acceptance register. Not merged.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: repository implementation and focused qualification complete on `feature/smoke-signals-ss14`; all eight original artifacts independently verified and retained; acceptance register reconciled. Awaiting authorized merge. See [moderation policy](SS-14-MODERATION.md).
 
 ## SS-15 — Ecosystem integrations and 420AppStore
 

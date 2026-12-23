@@ -303,14 +303,14 @@ CI accountability: three necessary scoped qualification runs; the broad CCC acco
 
 ## SS-14 — Moderation, trust, safety and privacy
 
-**State: implementation committed; final rate-limit regression pending; no merge or live activation.**
+**State: repository implementation and focused qualification complete; acceptance evidence reconciled; awaiting authorized merge. No live activation.**
 
 | Boundary | Repository acceptance |
 | --- | --- |
 | Reports, case assignment, evidence commitments and independent appeals | PostgreSQL lifecycle and actual 420ID app-session HTTP passed. |
 | Temporary restriction, suspension, warnings, age access, emergency hide | Visibility, expiry, reversal and operational suspension/defensive-action tests passed. |
 | 420Identity, Trust and Reputation | Actual read adapters, pinned identity/code verification, Trust scope and public Reputation HTTP projection qualified with disposable authorities. No live network claim or automated penalty. |
-| Spam, impersonation, harassment, engagement abuse | Reserved handles, reporting, defensive social actions, burst/cohort review and rate controls. Immutable engagement command-rate correction requires final churn-only regression. |
+| Spam, impersonation, harassment, engagement abuse | Reserved handles, reporting, defensive social actions, burst/cohort review and rate controls. Immutable engagement command-rate correction and affected engagement regression passed. |
 | Copyright and unlawful content | Report reasons, evidence, authorized case decisions and emergency restriction supported; no automated finding of legal liability. |
 | Cannabis advertising and commercial boundaries | Actual local canonical sponsored settlement, adult and precise creative approval gates, Pay commerce and sponsor invitation passed. Independent operational review remains mandatory. |
 | Audit, retention, legal holds, privacy export and telemetry | Commitments, audit records, 30-day appeals, 90-day evidence purge with holds, bounded owner export, aggregate metrics and private log inspection passed. |
@@ -320,6 +320,8 @@ Initial run [51225704505](https://github.com/abvhiael/420-integrated-v0.1/action
 Updated [safety, authority and publication run 51227912931](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51227912931) passed all three jobs; [original artifacts](https://github.com/abvhiael/420-integrated-v0.1/commit/286840c9b8804a26fa384b9cc22583a9eb38605c).
 [Canonical advertising, commerce and invitation run 51228157018](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51228157018) passed all three jobs; [original artifacts](https://github.com/abvhiael/420-integrated-v0.1/commit/1a21f5faec05146ee6582dadc34be8563df989d3).
 [Operational privacy run 51229613506](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51229613506) passed three PostgreSQL tests and one actual SSO/log-redaction test; [original artifact](https://github.com/abvhiael/420-integrated-v0.1/commit/6544cef638c8cbcd1d2cbd78521b5a89586820b7).
-Engagement churn correction `5e715eb8a1e6152be80355c3073bb46fdadc791f` prevents add/remove rate evasion; initial churn workflow definition failed before test execution (51229929665), corrected [run 51230072937](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51230072937) pending.
+Engagement churn correction `5e715eb8a1e6152be80355c3073bb46fdadc791f` prevents add/remove rate evasion; initial churn workflow definition failed before test execution (51229929665), corrected [run 51230072937](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51230072937) passed both tests; [original verified artifact](https://github.com/abvhiael/420-integrated-v0.1/commit/3349d8a9e5d6b03d40a7191ba600ecad1c04a19c).
 
-Seven original ZIP artifacts independently checked against GitHub SHA-256 digests, ZIP CRC, each internal SHA256SUMS, exact source commit and repository readback. Initial failed run preserved as log evidence, not represented as a successful artifact. Operational source approval, verified adult-assertion issuer, jurisdiction-specific cannabis advertising review and production telemetry remain live activation conditions. No other application workflows were initiated.
+Eight original ZIP artifacts independently checked against GitHub SHA-256 digests, ZIP CRC, each internal SHA256SUMS, exact source commit and repository readback. Initial failed run preserved as log evidence, not represented as a successful artifact. Operational source approval, verified adult-assertion issuer, jurisdiction-specific cannabis advertising review and production telemetry remain live activation conditions. No other application workflows were initiated.
+
+Qualified runtime source: `4ab166b75999ebf05dbc4aaaca02e5b0dbc24b58`; final record changes are documentation-only. Four successful scoped workflows, eight jobs, no outstanding failed qualification. The two failed attempts were isolated publication-path and workflow-definition errors and were superseded by passing affected qualification. The later churn correction changes only engagement-rate enforcement and its schema index; all unaffected earlier evidence remains applicable. No unrelated application, ResourceProtocol Audit, Resource 8A8 or Runtime Slice run was initiated. Merge not requested in the SS-14 assignment.

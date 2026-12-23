@@ -19,10 +19,10 @@ func TestC0512IntegrationLevel2Adversarial(t *testing.T) {
  now:=time.Date(2026,10,12,17,0,0,0,time.UTC)
  policyDigest:=Digest([]byte("phase-policy"))
  facts:=Digest([]byte("order-facts"))
- api:=C051API{Backend:c051Backend{},Auth:c051Auth{}}
+ api:=C051API{Backend:c051Backend{},Auth:c051Auth{},RecoveryGate:rm06RecoveryGate{},RecoveryScope:"test-bc",RecoveryGeneration:1}
  body:=`{"tenant_id":"tenant","operation_ref":"order","stage":"dispatch","action":"review","policy_digest":"`+policyDigest+`","facts_digest":"`+facts+`"}`
  post:=func(token,requestBody string,backend C051Backend)int{
-  handler:=C051API{Backend:backend,Auth:api.Auth}
+  handler:=C051API{Backend:backend,Auth:api.Auth,RecoveryGate:api.RecoveryGate,RecoveryScope:api.RecoveryScope,RecoveryGeneration:api.RecoveryGeneration}
   req:=httptest.NewRequest(http.MethodPost,"/api/v1/evaluate",strings.NewReader(requestBody))
   req.Header.Set("Content-Type","application/json")
   if token!=""{req.Header.Set("Authorization","Bearer "+token)}

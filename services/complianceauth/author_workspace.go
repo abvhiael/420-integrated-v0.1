@@ -201,7 +201,7 @@ func c064JSON(data []byte, dst any) error {
 	if _, err := d.Token(); !errors.Is(err, io.EOF) { return ErrAuthorInvalid }
 	typed := json.NewDecoder(bytes.NewReader(data))
 	typed.DisallowUnknownFields()
-	return typed.Decode(dst)
+	if err:=typed.Decode(dst);err!=nil{return err};if !r06ExactShape(data,dst,false){return ErrAuthorInvalid};return nil
 }
 func c064Resolve(ctx context.Context, source C064CitationSource, scope C064AuthorScope, refs []C064CitationRef, now time.Time) ([]C064CitedText, string, error) {
 	if source == nil || len(refs) == 0 || len(refs) > 32 { return nil, "", ErrAuthorInvalid }

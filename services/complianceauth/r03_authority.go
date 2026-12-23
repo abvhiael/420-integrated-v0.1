@@ -23,7 +23,7 @@ func r03Call[T any](ctx context.Context,b *r03Broker,op string,input any)(T,erro
  if b.client.exchange(ctx,"/v1/compliance/runtime",request,&response,nil)!=nil{return zero,ErrUnavailable}
  now:=time.Now().UTC()
  if response.Nonce!=nonce||response.Operation!=op||response.Scope!=b.scope||response.Issuer!=cfg.Issuer||response.Audience!=cfg.Audience||response.Environment!=cfg.Environment||response.Workload!=cfg.ClientIdentity||response.InputDigest!=Digest(raw)||!now.Before(response.ExpiresAt)||response.ExpiresAt.After(now.Add(30*time.Second)){return zero,ErrUnavailable}
- if len(response.Output)==0||string(response.Output)=="null"||c064JSON(response.Output,&zero)!=nil||!b.client.acceptGeneration("runtime",response.Generation){return zero,ErrUnavailable}
+ if len(response.Output)==0||string(response.Output)=="null"||r06JSON(response.Output,&zero,true)!=nil||!b.client.acceptGeneration("runtime",response.Generation){return zero,ErrUnavailable}
  return zero,nil
 }
 func(b *r03Broker) verify(ctx context.Context,op string,input any)error{
@@ -34,6 +34,13 @@ func(b *r03Broker) AuthorizeEvaluation(ctx context.Context,token,tenant string)(
  if tenant!=b.scope.Tenant||!c073Token([]byte(token)){return nil,ErrUnauthorized}
  if e:=b.verify(ctx,"authorize-evaluation",struct{Token,Tenant string}{token,tenant});e!=nil{return nil,e}
  return context.WithValue(ctx,r03TokenKey{},token),nil
+}
+// Broker responses are mTLS-authenticated and nonce/input-bound by r03Call.
+func(b *r03Broker) AuthorizeService(ctx context.Context,token string,s R06ServiceScope)(context.Context,R06ServiceIdentity,error){
+ if b==nil||s.Tenant!=b.scope.Tenant||!c073Token([]byte(token))||!digestValid(s.Binding){return nil,R06ServiceIdentity{},ErrUnauthorized}
+ if (s.Route=="evaluate"&&s.Audience!="420compliance-evaluate")||(s.Route=="doobr-decision"&&s.Audience!="doobr")||(s.Route=="doobr-regional"&&s.Audience!="doobr-regional")||(s.Route!="evaluate"&&s.Route!="doobr-decision"&&s.Route!="doobr-regional"){return nil,R06ServiceIdentity{},ErrUnauthorized}
+ id,e:=r03Call[R06ServiceIdentity](ctx,b,"authorize-service",struct{Token string;Scope R06ServiceScope}{token,s});if e!=nil||!r06IdentityValid(id,s,time.Now().UTC()){return nil,R06ServiceIdentity{},ErrUnauthorized}
+ return context.WithValue(ctx,r03TokenKey{},token),id,nil
 }
 func(b *r03Broker) Approval(ctx context.Context,old,next PublicationFence)(PublicationApproval,error){return r03Call[PublicationApproval](ctx,b,"publication-approval",struct{Before,After PublicationFence}{old,next})}
 func(b *r03Broker) VerifyAuthorSession(ctx context.Context,token string)(C064AuthorSession,error){

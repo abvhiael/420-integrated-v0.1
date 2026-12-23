@@ -54,8 +54,8 @@ func c073Certificate(cert tls.Certificate,identity string,now time.Time)bool{
 }
 func NewC073Client(c C073Config,roots *x509.CertPool,certificates C073CertificateSource)(*C073Client,error){
  u,e:=url.Parse(c.Origin)
- if e!=nil||u.Scheme!="https"||u.Hostname()==""||u.User!=nil||u.Path!=""||u.RawQuery!=""||u.Fragment!=""||roots==nil||certificates==nil||!c073Identity(c.ClientIdentity)||!c073Identity(c.ServerIdentity)||c.ClientIdentity==c.ServerIdentity||!c051Scope(c.Issuer)||!c051Scope(c.Audience)||!c051Scope(c.Scope.Tenant)||!c051Scope(c.Scope.Domain)||!c051Scope(c.Scope.Jurisdiction)||!c051Scope(c.ManifestAudience)||(c.Environment!="production"&&c.Environment!="testnet")||c.MinimumGeneration==0||c.MinimumGeneration>9223372036854775807||c.Timeout<time.Millisecond||c.Timeout>5*time.Second{return nil,ErrC073Unavailable}
- tr:=&http.Transport{Proxy:nil,DisableKeepAlives:true,TLSHandshakeTimeout:c.Timeout,ResponseHeaderTimeout:c.Timeout,TLSClientConfig:&tls.Config{MinVersion:tls.VersionTLS13,RootCAs:roots.Clone(),ServerName:u.Hostname()}}
+ if e!=nil||!r06Origin(c.Origin)||u.Scheme!="https"||u.Hostname()==""||u.User!=nil||u.Path!=""||u.RawQuery!=""||u.Fragment!=""||roots==nil||certificates==nil||!c073Identity(c.ClientIdentity)||!c073Identity(c.ServerIdentity)||c.ClientIdentity==c.ServerIdentity||!c051Scope(c.Issuer)||!c051Scope(c.Audience)||!c051Scope(c.Scope.Tenant)||!c051Scope(c.Scope.Domain)||!c051Scope(c.Scope.Jurisdiction)||!c051Scope(c.ManifestAudience)||(c.Environment!="production"&&c.Environment!="testnet")||c.MinimumGeneration==0||c.MinimumGeneration>9223372036854775807||c.Timeout<time.Millisecond||c.Timeout>5*time.Second{return nil,ErrC073Unavailable}
+ tr:=&http.Transport{Proxy:nil,DisableCompression:true,MaxResponseHeaderBytes:32<<10,DisableKeepAlives:true,TLSHandshakeTimeout:c.Timeout,ResponseHeaderTimeout:c.Timeout,TLSClientConfig:&tls.Config{MinVersion:tls.VersionTLS13,RootCAs:roots.Clone(),ServerName:u.Hostname()}}
  tr.TLSClientConfig.GetClientCertificate=func(request *tls.CertificateRequestInfo)(*tls.Certificate,error){ctx,cancel:=context.WithTimeout(request.Context(),c.Timeout);defer cancel();cert,e:=certificates.Certificate(ctx);if e!=nil||ctx.Err()!=nil||!c073Certificate(cert,c.ClientIdentity,time.Now().UTC()){return nil,ErrC073Unavailable};return &cert,nil}
  tr.TLSClientConfig.VerifyConnection=func(state tls.ConnectionState)error{if len(state.VerifiedChains)==0||len(state.PeerCertificates)==0||len(state.PeerCertificates[0].URIs)!=1||state.PeerCertificates[0].URIs[0].String()!=c.ServerIdentity{return ErrC073Unavailable};return nil}
  client:=&http.Client{Transport:tr,Timeout:c.Timeout,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}
@@ -64,14 +64,14 @@ func NewC073Client(c C073Config,roots *x509.CertPool,certificates C073Certificat
 func(p *C073Client)Close(){if p!=nil&&p.client!=nil{p.client.CloseIdleConnections()}}
 func c073Nonce()string{v:=make([]byte,32);if _,e:=rand.Read(v);e!=nil{return ""};return hex.EncodeToString(v)}
 func(p *C073Client)exchange(ctx context.Context,path string,input,output any,token []byte)error{
- if p==nil||p.client==nil||ctx==nil||ctx.Err()!=nil{return ErrC073Unavailable}
+ if p==nil||p.client==nil||ctx==nil||ctx.Err()!=nil||(path!="/v1/secrets"&&path!="/v1/sign"&&path!="/v1/compliance/runtime"){return ErrC073Unavailable}
  raw,e:=json.Marshal(input);if e!=nil||len(raw)>C071MaxPrivateBytes{return ErrC073Unavailable}
  bounded,cancel:=context.WithTimeout(ctx,p.config.Timeout);defer cancel();request,e:=http.NewRequestWithContext(bounded,http.MethodPost,p.config.Origin+path,bytes.NewReader(raw));if e!=nil{return ErrC073Unavailable}
- request.Header.Set("Content-Type","application/json");request.Header.Set("Accept","application/json");if len(token)>0{request.Header.Set("Authorization","Bearer "+string(token))}
+ request.Header.Set("Content-Type","application/json");request.Header.Set("Accept","application/json");request.Header.Set("Accept-Encoding","identity");if len(token)>0{request.Header.Set("Authorization","Bearer "+string(token))}
  response,e:=p.client.Do(request);if e!=nil{return ErrC073Unavailable};defer response.Body.Close()
- if response.StatusCode!=http.StatusOK||response.Header.Get("Content-Type")!="application/json"{return ErrC073Unavailable}
+ if response.StatusCode!=http.StatusOK||response.Header.Get("Content-Type")!="application/json"||response.Header.Get("Content-Encoding")!=""{return ErrC073Unavailable}
  body,e:=io.ReadAll(io.LimitReader(response.Body,C071MaxPrivateBytes+1));if e!=nil||len(body)>C071MaxPrivateBytes{return ErrC073Unavailable}
- if c064JSON(body,output)!=nil||bounded.Err()!=nil{return ErrC073Unavailable};return nil
+ if r06JSON(body,output,true)!=nil||bounded.Err()!=nil{return ErrC073Unavailable};return nil
 }
 func(p *C073Client)acceptGeneration(purpose string,g uint64)bool{
  p.mu.Lock();defer p.mu.Unlock();if g<p.config.MinimumGeneration||g<p.generation[purpose]||g>9223372036854775807{return false};p.generation[purpose]=g;return true

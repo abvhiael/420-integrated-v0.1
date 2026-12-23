@@ -6,13 +6,14 @@ Existing licensing, custody, geofence, identity, Wallet and payment checks
 remain independent; a Compliance receipt never replaces them.
 """
 import hashlib
+import base64
 import re
 import secrets
 from datetime import datetime,timezone
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from .auth import Denied
 from .signed_authority import require,parse,canonical,b64,load_small
-from .canonical_identity_clients import HTTPSJSON,approved_url
+from .compliance_transport import ComplianceHTTP,ScopedCredentialFile
 
 ACTIONS={"ADMIT":"PRE_ACCEPT","APPROVE_ELIGIBILITY":"ACCEPT","READY_PICKUP":"PRE_PICKUP",
     "OFFER":"PRE_PICKUP","ASSIGN":"PRE_PICKUP","DECLINE":"PRE_PICKUP","RELEASE":"PRE_PICKUP",
@@ -26,6 +27,7 @@ FIELDS={"schema","issuer","key_id","audience","environment","domain","jurisdicti
         "policy_digest","review_digest","publication_scope","sequence","revocation_epoch","dependency_digest",
         "facts_digest","request_digest","issued_at","expires_at","sale_halted"}
 ZERO="0"*64
+REQUEST_FIELDS={"tenant_id","order_id","actor_id","municipality","region_id","stage","action","entry","state","expected_revision","idempotency_key","context_digest","prior_receipt_digest","challenge"}
 def digest(value):return hashlib.sha256(canonical(value)).hexdigest()
 def hex64(value):return isinstance(value,str) and re.fullmatch("[0-9a-f]{64}",value) is not None
 def scope(value):return isinstance(value,str) and re.fullmatch("[A-Za-z0-9_./-]{1,128}",value) is not None
@@ -78,6 +80,11 @@ class ComplianceGate:
         self.entry,self.minimum_sequence,self.minimum_epoch,self.clock=entry,minimum_sequence,minimum_epoch,clock
     def verify(self,envelope,request,at):
         try:
+            require(isinstance(request,dict) and set(request)==REQUEST_FIELDS and
+                    type(request["expected_revision"]) is int and 0<request["expected_revision"]<=2**63-1 and
+                    all(scope(request[k]) for k in REQUEST_FIELDS-{"expected_revision","context_digest","prior_receipt_digest","challenge"}) and
+                    all(hex64(request[k]) for k in ("context_digest","prior_receipt_digest","challenge")) and request["challenge"]!=ZERO and
+                    ACTIONS.get(request["action"])==request["stage"] and request["entry"]==self.entry)
             require(isinstance(envelope,dict) and set(envelope)=={"payload","signature"})
             raw=b64(envelope["payload"]);signature=b64(envelope["signature"])
             require(len(raw)<=16384 and len(signature)==64)
@@ -86,7 +93,7 @@ class ComplianceGate:
                     p["issuer"]==self.issuer and scope(p["key_id"]) and p["audience"]=="doobr" and
                     p["environment"]==self.environment and p["domain"]==self.domain and
                     p["jurisdiction"]==self.jurisdiction and p["publication_scope"]==self.publication_scope and
-                    p["request"]==request and p["outcome"]=="ALLOW" and
+                    canonical(p["request"])==canonical(request) and p["outcome"]=="ALLOW" and
                     p["sale_halted"] is (request["stage"]=="RECOVERY"))
             for field in ("policy_digest","review_digest","dependency_digest","facts_digest","request_digest"):
                 require(hex64(p[field]))
@@ -111,19 +118,19 @@ class ComplianceGate:
             compare=FIELDS-{"request","issued_at","expires_at"}
             require(all(x[0][k]==y[0][k] for k in compare) and self.clock().timestamp()<min(x[0]["expires_at"],y[0]["expires_at"]),
                     "Compliance decision changed during execution")
+            # Reload both current key inventories after both independent evaluations.
+            self.verify({"payload":base64.urlsafe_b64encode(y[1]).rstrip(b"=").decode(),"signature":base64.urlsafe_b64encode(y[2]).rstrip(b"=").decode()},second,self.clock())
             return y
         except Denied:raise
         except Exception as exc:raise Denied("current Compliance unavailable") from exc
 
 def configured_gate(path,entry):
     settings=parse(load_small(path,65536))
-    require(set(settings)=={"schema","endpoint","credential_file","trust","issuer","environment",
+    require(set(settings)=={"schema","endpoint","approved_origin","credential_file","trust","issuer","environment",
             "domain","jurisdiction","publication_scope","minimum_sequence","minimum_epoch"} and
-            settings["schema"]=="doobr-compliance-configuration/v1")
-    require(approved_url(settings["endpoint"]).endswith("/api/v1/doobr/decision"))
-    token=load_small(settings["credential_file"],4096).decode("ascii").strip()
-    require(re.fullmatch("[!-~]{16,4096}",token) is not None)
-    transport=HTTPSJSON(settings["endpoint"],authorization="Bearer "+token,limit=32768)
+            settings["schema"]=="doobr-compliance-configuration/v2")
+    credentials=ScopedCredentialFile(settings["credential_file"],settings["approved_origin"],"doobr")
+    transport=ComplianceHTTP(settings["endpoint"],approved_origin=settings["approved_origin"],audience="doobr",credentials=credentials)
     trust=ComplianceTrust(**settings["trust"])
     return ComplianceGate(trust=trust,transport=transport,entry=entry,
         **{k:settings[k] for k in ("issuer","environment","domain","jurisdiction","publication_scope","minimum_sequence","minimum_epoch")})
@@ -194,6 +201,10 @@ def require_policy(c,connect,tenant,order,actor,action,operation_id,context,*,mu
         if action in {"APPROVE_ELIGIBILITY","READY_PICKUP","OFFER","ASSIGN","MATCH","PICKUP","START_TRANSIT","START_HANDOFF","DELIVER"}:
             from .financial_authority import require_current_settlement
             require_current_settlement(c,connect,tenant,order)
+        # Pay and transaction-local checks may consume the receipt lifetime.
+        current_key,retire=gate.trust.key(proof["issuer"],proof["key_id"],gate.clock())
+        require(gate.clock().timestamp()<proof["expires_at"]<=retire,"Compliance receipt expired before persistence")
+        current_key.verify(sig,raw)
         receipt=hashlib.sha256(raw+sig).hexdigest()
         c.execute("""INSERT INTO doobr_private.compliance_receipts
              (tenant_id,order_id,actor_id,receipt_digest,operation_id,expected_revision,prior_state,stage,action,entry,

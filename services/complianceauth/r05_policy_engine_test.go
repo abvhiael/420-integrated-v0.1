@@ -192,6 +192,6 @@ func TestR05RuntimeRuleBindingAndExpiry(t *testing.T){
  envelope,e:=a.issue(context.Background(),request);if e!=nil{t.Fatal("bounded receipt",e)}
  body,_:=base64.RawURLEncoding.DecodeString(envelope.Payload);var receipt RM06Receipt
  if json.Unmarshal(body,&receipt)!=nil||receipt.ExpiresAt!=now.Add(2*time.Second).Unix(){t.Fatal("receipt extended past signed assessment",receipt.ExpiresAt)}
- calls=0;a.Clock=func()time.Time{calls++;if calls>=5{return now.Add(2*time.Second)};return now}
+ request.Challenge=c073Nonce();calls=0;a.Clock=func()time.Time{calls++;if calls>=5{return now.Add(2*time.Second)};return now}
  if _,e=a.issue(context.Background(),request);e==nil{t.Fatal("receipt issued after final independent check expired")}
 }

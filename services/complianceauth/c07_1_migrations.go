@@ -79,7 +79,7 @@ func MigrateC071Database(ctx context.Context,db *sql.DB,c *C071Cipher)error{
  tx,err:=db.BeginTx(ctx,&sql.TxOptions{Isolation:sql.LevelReadCommitted});if err!=nil{return ErrC071Storage};defer tx.Rollback()
  if _,err=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(420071)");err!=nil{return ErrC071Storage}
  if _,err=tx.ExecContext(ctx,`CREATE TABLE IF NOT EXISTS public.compliance_schema_migrations(version INTEGER PRIMARY KEY, checksum TEXT NOT NULL CHECK(char_length(checksum)=64), applied_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp())`);err!=nil{return ErrC071Storage}
- scripts:=[]string{PublicationSchemaSQL,C064AuthorSchemaSQL,C065ReviewSchemaSQL,C067AuditSchemaSQL,c071HardeningSQL,c072DurableSQL,c074CapacitySQL,c075PrivacySQL,C077TelemetrySQL}
+ scripts:=[]string{PublicationSchemaSQL,C064AuthorSchemaSQL,C065ReviewSchemaSQL,C067AuditSchemaSQL,c071HardeningSQL,c072DurableSQL,c074CapacitySQL,c075PrivacySQL,C077TelemetrySQL,r06ChallengeSQL}
  var max int;if tx.QueryRowContext(ctx,"SELECT coalesce(max(version),0) FROM public.compliance_schema_migrations").Scan(&max)!=nil||max>len(scripts){return ErrC071Storage}
  for i,script:=range scripts{
   hash:=sha256.Sum256([]byte(script));digest:=hex.EncodeToString(hash[:]);var saved string
@@ -168,7 +168,7 @@ func BindC071RuntimeRole(ctx context.Context,db *sql.DB,role string,s C064Author
   "GRANT SELECT,INSERT,UPDATE ON public.compliance_author_heads,public.compliance_review_heads,public.compliance_publication_fences TO "+q,
   "GRANT SELECT,INSERT ON public.compliance_author_versions,public.compliance_review_versions,public.compliance_auditor_access TO "+q,
   "GRANT SELECT,INSERT,UPDATE ON public.compliance_job_leaders,public.compliance_durable_jobs,public.compliance_impact_outbox TO "+q,
-  "GRANT SELECT,INSERT ON public.compliance_durable_halts,public.compliance_activations TO "+q,
+  "GRANT SELECT,INSERT ON public.compliance_durable_halts,public.compliance_activations,public.compliance_receipt_challenges TO "+q,
   "GRANT USAGE ON SEQUENCE public.compliance_auditor_access_id_seq TO "+q,
  }{if _,err=tx.ExecContext(ctx,stmt);err!=nil{return ErrC071Storage}}
  if err=tx.Commit();err!=nil{return ErrC071Storage};return nil

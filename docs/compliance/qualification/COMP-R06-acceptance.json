@@ -1,0 +1,136 @@
+{
+  "schema": "420compliance-comp-r06-acceptance/v1",
+  "milestone": "COMP-R06",
+  "status": "QUALIFIED_CONTROLLED_INTERFACE_SDK_RECEIPT_AND_CONSUMER_READY_FOR_MERGE",
+  "scope": "CONTROLLED_INTERFACE_SDK_RECEIPT_AND_CONSUMER_QUALIFICATION",
+  "qualified_sha": "5b1d75057283b468cc4160de2c80667b5bc7f980",
+  "production_source_sha": "29714c2166e8c82a5e91226d169c39c8e3a8da1c",
+  "criteria": [
+    {
+      "id": "R06-Q01",
+      "criterion": "Mandatory recovery gate",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R06ExactWireRecoveryAndScope; C076DecisionGatewayRecoveryGate; R03 runtime recovery and database availability. Missing, partial and all-zero configuration deny operational evaluation."
+    },
+    {
+      "id": "R06-Q02",
+      "criterion": "Authenticated scoped service identity",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R06ExactWireRecoveryAndScope; C051VersionedAPIAndSDKSecurity; C073 managed production and TLS tests; R03 actual protected PostgreSQL runtime with independent fixture authorize-service broker."
+    },
+    {
+      "id": "R06-Q03",
+      "criterion": "Duplicate and ambiguous JSON members",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R06ExactWireRecoveryAndScope, C0512 adversarial, C064/C065/C066/C067; reject duplicates, case aliases, trailing JSON, unknown members and null scalars."
+    },
+    {
+      "id": "R06-Q04",
+      "criterion": "Exact request and response schemas",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R06ExactWireRecoveryAndScope, C051, C073, RM06 and RM08 wire tests; both Go-to-Python signed receipt vectors pass."
+    },
+    {
+      "id": "R06-Q05",
+      "criterion": "Bounded response sizes and timeouts",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R06SDKBoundedTransportAndCredentialProvider, C073CertificateRotationAndTimeout; Python TLS transport response limit and timeout tests."
+    },
+    {
+      "id": "R06-Q06",
+      "criterion": "Redirect and service destination controls",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R06SDKBoundedTransportAndCredentialProvider; Python redirect, TLS and scoped-origin tests; C073 managed transport."
+    },
+    {
+      "id": "R06-Q07",
+      "criterion": "Scoped credential provider and rotation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R06SDKBoundedTransportAndCredentialProvider; Python protected credential-file reread, rotation and regional scope tests; no cached static SDK token."
+    },
+    {
+      "id": "R06-Q08",
+      "criterion": "Informational versus signed execution",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C051/R06 exact wire tests; explicit execution_authorized=false; RM06 verified transaction and recovery separation; RM08 signed coarse projection without commercial authorization."
+    },
+    {
+      "id": "R06-Q09",
+      "criterion": "RM06/RM08 authority reconciliation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "RM06SignedDecisionAndWire, RM08RegionalApprovalWireAndDenials; actual signed Go vectors verified by Python; regional v2 audience, domain, environment, publication, policy and evidence bindings."
+    },
+    {
+      "id": "R06-Q10",
+      "criterion": "Challenge binding, replay and receipt expiration",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R06PostgreSQLChallengeCrossInstanceAndPrivilege, RM06/RM08 denial tests, R05RuntimeRuleBindingAndExpiry and Python consumer lifecycle; hash-only insert-only unique challenge claims across both endpoints, scoped by tenant; stale/replayed receipts deny."
+    },
+    {
+      "id": "R06-Q11",
+      "criterion": "Final policy, recovery, revocation and key authority",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R06FinalIssuanceRechecks, R05ConfiguredRuntimeAndPublicationRace, R03 runtime, C073ManagedSignerRotationAndRevocation, RM06/RM08 current publication and Python denial tests."
+    }
+  ],
+  "qualification": {
+    "go_top_level": 33,
+    "go_subtests": 86,
+    "python_tests": 17,
+    "required_failed": 0,
+    "required_skipped": 0,
+    "original": {
+      "run": 51418437853,
+      "job": 158880448898,
+      "artifact": 17699905853,
+      "conclusion": "failure",
+      "go_top_level_passed": 33,
+      "go_subtests_passed": 86,
+      "python_passed": 11,
+      "python_failed": 2,
+      "python_setup_errors": 1,
+      "zip_sha256": "9a58923befa0ae3595618891ae1dfb1b18c8022f16b006e0284ac41517688a7d"
+    },
+    "final": {
+      "run": 51419491829,
+      "job": 158884104465,
+      "artifact": 17697669058,
+      "conclusion": "success",
+      "python_passed": 6,
+      "zip_sha256": "9d7d2fe8e54b770b1da0dfd6cd9c48ea8db9b4f9b31e728b5e1f9974be7f2c5c"
+    },
+    "inheritance": "Exact production inputs unchanged; final retry modifies only RM06 KMS fixture, RM08 restricted login fixture and retry workflow. Retain all 119 Go and 11 unaffected Python passes; verify original ZIP and signed vector bytes.",
+    "archive": {
+      "commit": "0e25f523141bfa030e6bcd6f64ff7225579b317e",
+      "path": "qualification/5b1d75057283b468cc4160de2c80667b5bc7f980/comp-r06",
+      "retention_run": 51420026402,
+      "retention_job": 158885937178,
+      "original_internal_checksums": 18,
+      "outer_checksums": 29,
+      "independent_zip_readback": "BOTH_SHA256_MATCH",
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "boundaries": {
+    "runtime": "Controlled TLS fixture broker, separate PostgreSQL primaries, real TLS SDK and DOOBr consumer database; actual external issuer/managed signer not certified.",
+    "migration": "Additive migration 10; runtime privileges require rebind. No deployment executed.",
+    "replay_recovery": "Cross-instance concurrent reservation and restricted-role denial qualified. Sustained capacity, external recovery fencing, replay history restoration and full physical DR require COMP-R11/C09.8; no unbounded retention claim.",
+    "legal_review": "INDEPENDENT_HUMAN_REVIEW_REQUIRED",
+    "actual_current_law_collection": "C09.3_OPEN",
+    "policy_activation": false,
+    "production_enabled": false,
+    "external_c09_c10": "OPEN",
+    "full_disaster_recovery": "OPEN"
+  },
+  "ci": {
+    "qualification_runs": [
+      51418437853,
+      51419491829
+    ],
+    "archive_only_run": 51420026402,
+    "manual_dispatches": 0,
+    "unaffected_results_reused": true,
+    "unrelated_github_actions": "NONE_OBSERVED_ON_IMPLEMENTATION_BRANCH",
+    "external_workers_builds": "Four unrelated external Workers Builds checks failed on original implementation commit; no connected controls for those builds."
+  }
+}

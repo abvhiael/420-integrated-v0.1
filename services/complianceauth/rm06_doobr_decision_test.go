@@ -10,10 +10,17 @@ import (
  "net/http/httptest"
  "os"
  "strings"
+ "sync"
  "testing"
  "time"
 )
 
+// Fixture only; deployed issuance uses the role-bound PostgreSQL store.
+type r06FixtureChallenges struct{mu sync.Mutex;used map[string]bool}
+func(s *r06FixtureChallenges)ReserveChallenge(ctx context.Context,tenant,kind,challenge,binding string)error{
+ s.mu.Lock();defer s.mu.Unlock();if ctx.Err()!=nil||!digestValid(challenge)||!digestValid(binding){return ErrUnauthorized};key:=tenant+"/"+challenge
+ if s.used==nil{s.used=map[string]bool{}};if s.used[key]{return ErrUnauthorized};s.used[key]=true;return nil
+}
 type rm06Signer struct{private ed25519.PrivateKey}
 func(s rm06Signer)Sign(_ context.Context,_ string,b []byte)([]byte,error){return ed25519.Sign(s.private,b),nil}
 func(s rm06Signer)PublicKey(_ context.Context,_ string)(ed25519.PublicKey,error){return s.private.Public().(ed25519.PublicKey),nil}
@@ -60,7 +67,7 @@ func rm06Fixture(t *testing.T)(RM06API,*rm06Source,*MemoryPublicationStore,*rm06
   Evaluation:EvaluationRequest{Audience:"doobr",Domain:"delivery",Jurisdiction:"BC",FactsDigest:Digest(fb)},Fence:fence}}
  store:=&MemoryPublicationStore{entries:map[string]PublicationFence{fence.Scope:fence}}
  op:=&rm06Operation{}
- a:=RM06API{Resolver:src,Evaluator:EvaluationService{Trust:trust,Approvals:stubApproval{true},Credentials:stubEvidence{true,facts}},
+ a:=RM06API{Challenges:&r06FixtureChallenges{},Resolver:src,Evaluator:EvaluationService{Trust:trust,Approvals:stubApproval{true},Credentials:stubEvidence{true,facts}},
   Publications:store,Operational:op,Stages:rm06StageAuthority{},Safety:rm06SafetyAuthority{},Signer:rm06Signer{receiptPriv},
   Issuer:"420Compliance",KeyID:"receipt-key",PublicationScope:fence.Scope,ReceiptKey:receiptPub,Clock:func()time.Time{return now}}
  r:=RM06Request{TenantID:"tenant",OrderID:"order",ActorID:"actor",Municipality:"Vancouver",RegionID:"region",
@@ -128,15 +135,15 @@ func TestRM06StagesAndIndependentSafety(t *testing.T){
   {"APPROVE_ELIGIBILITY","ACCEPT","","API"},{"PICKUP","PICKUP",DOOBrAccept,"OPERATOR"},
   {"START_TRANSIT","DISPATCH",DOOBrPickup,"ALTERNATE_ENDPOINT"},{"DELIVER","HANDOVER",DOOBrDispatch,"API"},
  }{
-  r.Action,r.Stage,r.Entry=x.action,x.stage,x.entry;s.priorStage=x.prior;r.ExpectedRevision=uint64(i+2)
+  r.Action,r.Stage,r.Entry=x.action,x.stage,x.entry;s.priorStage=x.prior;r.ExpectedRevision=uint64(i+2);r.Challenge=c073Nonce()
   if _,e:=a.issue(context.Background(),r);e!=nil{t.Fatalf("%s %v",x.action,e)}
  }
- r.Action,r.Stage,r.Entry="FAIL_DELIVERY","RECOVERY","OPERATOR";s.phase="AT_DOOR";r.PriorReceiptDigest=strings.Repeat("a",64)
+ r.Action,r.Stage,r.Entry="FAIL_DELIVERY","RECOVERY","OPERATOR";s.phase="AT_DOOR";r.PriorReceiptDigest=strings.Repeat("a",64);r.Challenge=c073Nonce()
  if _,e:=a.issue(context.Background(),r);e!=nil{t.Fatal(e)}
  a.Safety=rm06SafetyAuthority{true}
  if _,e:=a.issue(context.Background(),r);e==nil{t.Fatal("independent safety denial bypassed")}
  a.Safety=rm06SafetyAuthority{};r.Action="RETURN";s.phase="AT_DOOR";s.halted=true
  if _,e:=a.issue(context.Background(),r);e==nil{t.Fatal("return before refusal/secure accepted")}
- s.phase="SECURED"
+ s.phase="SECURED";r.Challenge=c073Nonce()
  if _,e:=a.issue(context.Background(),r);e!=nil{t.Fatal(e)}
 }

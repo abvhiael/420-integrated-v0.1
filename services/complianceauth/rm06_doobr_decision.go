@@ -2,11 +2,9 @@ package complianceauth
 
 import (
  "context"
- "bytes"
  "crypto/ed25519"
  "encoding/base64"
  "encoding/json"
- "errors"
  "io"
  "net/http"
  "strings"
@@ -88,6 +86,7 @@ type RM06API struct {
  Stages DOOBrStageAuthority
  Safety DOOBrRecoveryAuthority
  Signer Signer
+ Challenges R06ChallengeStore
  Issuer,KeyID,PublicationScope string
  ReceiptKey ed25519.PublicKey
  Clock func()time.Time // server-owned; test clock only when explicitly injected
@@ -108,7 +107,7 @@ var rm06Milestones=map[string]DOOBrStage{
 func rm06RequestValid(r RM06Request)bool {
  if rm06ActionStages[r.Action]!=r.Stage||r.Stage==""||r.ExpectedRevision==0||
   r.ExpectedRevision>9223372036854775807||!digestValid(r.ContextDigest)||
-  !digestValid(r.PriorReceiptDigest)||!digestValid(r.Challenge){return false}
+  !digestValid(r.PriorReceiptDigest)||!digestValid(r.Challenge)||r.Challenge==strings.Repeat("0",64){return false}
  for _,v:=range []string{r.TenantID,r.OrderID,r.ActorID,r.Municipality,r.RegionID,r.Stage,r.Action,r.State,r.IdempotencyKey}{
   if !c051Scope(v){return false}
  }
@@ -120,7 +119,7 @@ func rm06Binding(r RM06Request)string{b,_:=json.Marshal(r);return Digest(b)}
 func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
  var zero RM06Envelope
  if ctx==nil||ctx.Err()!=nil||!rm06RequestValid(r)||a.Resolver==nil||a.Publications==nil||
-  a.Operational==nil||a.Stages==nil||a.Safety==nil||a.Signer==nil||
+  a.Operational==nil||a.Stages==nil||a.Safety==nil||a.Signer==nil||a.Challenges==nil||
   !c051Scope(a.Issuer)||!c051Scope(a.KeyID)||!c051Scope(a.PublicationScope)||
   len(a.ReceiptKey)!=ed25519.PublicKeySize{return zero,ErrUnauthorized}
  clock:=a.Clock;if clock==nil{clock=func()time.Time{return time.Now().UTC()}}
@@ -140,6 +139,7 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
   if err!=nil||current!=x.Fence||!ValidPublicationFence(current,at)||
    a.Operational.VerifyDOOBrOperation(ctx,r,current,at)!=nil{return ErrPublicationStale}
   // The authority call may block while another instance publishes.
+  if !r06Recheck(ctx)||!r06Serving(ctx){return ErrPublicationStale}
   after,e:=a.Publications.Load(ctx,a.PublicationScope);if e!=nil||!r03SameFence(after,x.Fence)||ctx.Err()!=nil{return ErrPublicationStale}
   return nil
  }
@@ -149,35 +149,39 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
  // separately scoped and must pass the existing independent safety gate.
  var assessmentExpiry time.Time
  if a.Preparation!=nil&&r.Stage!="RECOVERY"{assessmentExpiry,err=a.Preparation.PrepareDOOBr(ctx,r,x);if err!=nil||assessmentExpiry.IsZero()||!clock().Before(assessmentExpiry){return zero,ErrUnauthorized}}else if a.Preparation==nil&&x.Assessment!=nil{return zero,ErrUnauthorized}
+ halted:=r.Stage=="RECOVERY"
+ verifyAction:=func(at time.Time)error{
  if stage,ok:=rm06Milestones[r.Action];ok{
   old:=x.StageState
   if old.TenantID!=r.TenantID||old.OrderID!=r.OrderID||old.Revision!=r.ExpectedRevision||
    doobrStep(stage)!=doobrStep(old.Stage)+1||old.LastIdempotencyKey==r.IdempotencyKey{
-    return zero,ErrDOOBrStageDenied
+    return ErrDOOBrStageDenied
   }
   if a.Stages.VerifyStage(ctx,DOOBrStageRequest{TenantID:r.TenantID,OrderID:r.OrderID,
     ActorID:r.ActorID,Stage:stage,Entry:DOOBrEntry(r.Entry),ExpectedRevision:r.ExpectedRevision,
-    IdempotencyKey:r.IdempotencyKey,FactsDigest:e.FactsDigest},now)!=nil{return zero,ErrDOOBrStageDenied}
+    IdempotencyKey:r.IdempotencyKey,FactsDigest:e.FactsDigest},at)!=nil{return ErrDOOBrStageDenied}
  }
- halted:=r.Stage=="RECOVERY"
  if halted{
   old:=x.RecoveryState
   if old.TenantID!=r.TenantID||old.OrderID!=r.OrderID||old.Revision!=r.ExpectedRevision||
    old.LastIdempotencyKey==r.IdempotencyKey||old.PriorReceiptDigest!=r.PriorReceiptDigest||
-   old.NewPolicyDigest!=m.PolicyDigest||r.PriorReceiptDigest==strings.Repeat("0",64){return zero,ErrRecoveryDenied}
+   old.NewPolicyDigest!=m.PolicyDigest||r.PriorReceiptDigest==strings.Repeat("0",64){return ErrRecoveryDenied}
   var action DOOBrRecoveryAction
   switch r.Action{
-  case "FAIL_DELIVERY":action=RecoveryRefuse;if old.Phase!="IN_TRANSIT"&&old.Phase!="AT_DOOR"{return zero,ErrRecoveryDenied}
-  case "REQUIRE_RETURN":action=RecoverySecure;if !old.SaleHalted||old.Phase!="REFUSED"{return zero,ErrRecoveryDenied}
-  case "RETURN":action=RecoveryReturn;if !old.SaleHalted||(old.Phase!="REFUSED"&&old.Phase!="SECURED"){return zero,ErrRecoveryDenied}
-  case "RECONCILE":action=RecoveryReturn;if !old.SaleHalted||old.Phase!="RETURNED"{return zero,ErrRecoveryDenied}
-  default:return zero,ErrRecoveryDenied
+  case "FAIL_DELIVERY":action=RecoveryRefuse;if old.Phase!="IN_TRANSIT"&&old.Phase!="AT_DOOR"{return ErrRecoveryDenied}
+  case "REQUIRE_RETURN":action=RecoverySecure;if !old.SaleHalted||old.Phase!="REFUSED"{return ErrRecoveryDenied}
+  case "RETURN":action=RecoveryReturn;if !old.SaleHalted||(old.Phase!="REFUSED"&&old.Phase!="SECURED"){return ErrRecoveryDenied}
+  case "RECONCILE":action=RecoveryReturn;if !old.SaleHalted||old.Phase!="RETURNED"{return ErrRecoveryDenied}
+  default:return ErrRecoveryDenied
   }
   if a.Safety.VerifySafetyAction(ctx,DOOBrRecoveryRequest{TenantID:r.TenantID,OrderID:r.OrderID,
    ActorID:r.ActorID,IdempotencyKey:r.IdempotencyKey,FactsDigest:e.FactsDigest,
    PriorReceiptDigest:r.PriorReceiptDigest,NewPolicyDigest:m.PolicyDigest,Action:action,
-   ExpectedRevision:r.ExpectedRevision,PolicyChange:old.SaleHalted},old,now)!=nil{return zero,ErrRecoveryDenied}
+   ExpectedRevision:r.ExpectedRevision,PolicyChange:old.SaleHalted},old,at)!=nil{return ErrRecoveryDenied}
  }
+ return nil
+ }
+ if e:=verifyAction(now);e!=nil{return zero,e}
  // The existing evaluator checks signed reviewed manifest, current legal
  // approval, independently verified evidence, partner and revocation facts.
  decision:=a.Evaluator.EvaluateContext(ctx,x.Policy,e,now)
@@ -190,7 +194,8 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
  for _,v:=range []time.Time{decision.ExpiresAt,x.Fence.ExpiresAt,m.ReviewExpiresAt,m.EffectiveUntil}{
   if v.Before(expiry){expiry=v}
  }
- if expiry.Unix()<=end.Unix(){return zero,ErrUnavailable}
+ expiry=r06ReceiptExpiry(ctx,expiry)
+ if !end.Before(expiry)||a.Challenges.ReserveChallenge(ctx,r.TenantID,"DOOBR",r.Challenge,rm06Binding(r))!=nil{return zero,ErrUnauthorized}
  receipt:=RM06Receipt{Schema:"420compliance-doobr-decision/v1",Issuer:a.Issuer,KeyID:a.KeyID,
   Audience:e.Audience,Environment:m.Environment,Domain:e.Domain,Jurisdiction:e.Jurisdiction,
   Request:r,Outcome:"ALLOW",PolicyDigest:m.PolicyDigest,ReviewDigest:m.ReviewDigest,
@@ -202,44 +207,32 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
  if err!=nil||!a.ReceiptKey.Equal(pub){return zero,ErrUnauthorized}
  sig,err:=a.Signer.Sign(ctx,a.KeyID,payload)
  final:=clock()
- if err!=nil||!ed25519.Verify(a.ReceiptKey,payload,sig)||final.Before(end)||
-  !final.Before(expiry)||check(final)!=nil||ctx.Err()!=nil{
+ if err!=nil||!ed25519.Verify(a.ReceiptKey,payload,sig)||final.Before(end)||!final.Before(expiry)||ctx.Err()!=nil{
   return zero,ErrUnavailable
  }
- // The final independent operation check itself may have consumed time.
- after:=clock();if after.Before(final)||!after.Before(expiry)||ctx.Err()!=nil{return zero,ErrUnavailable}
+ // Revalidate current independent approval, credentials, revocation, action
+ // authority and signer after signature creation. No stale success survives
+ // a blocking provider call, including the final recovery and service check.
+ decision2:=a.Evaluator.EvaluateContext(ctx,x.Policy,e,final)
+ if decision2.Outcome!="ALLOW"||decision2.PolicyDigest!=decision.PolicyDigest||decision2.RequestDigest!=decision.RequestDigest||decision2.ExpiresAt.Before(expiry)||verifyAction(final)!=nil{return zero,ErrUnauthorized}
+ currentKey,keyErr:=a.Signer.PublicKey(ctx,a.KeyID);if keyErr!=nil||!a.ReceiptKey.Equal(currentKey)||check(final)!=nil{return zero,ErrUnavailable}
+ after:=clock();if after.Before(final)||!after.Before(expiry)||ctx.Err()!=nil||a.Evaluator.Trust.Verify(x.Policy.Manifest,after)!=nil{return zero,ErrUnavailable}
+ current,ferr:=a.Publications.Load(ctx,a.PublicationScope);if ferr!=nil||!r03SameFence(current,x.Fence)||!clock().Before(expiry)||ctx.Err()!=nil{return zero,ErrUnavailable}
  return RM06Envelope{base64.RawURLEncoding.EncodeToString(payload),base64.RawURLEncoding.EncodeToString(sig)},nil
 }
 func(a RM06API) serve(w http.ResponseWriter,r *http.Request,auth C051Authenticator,gate C076ServingGate,scope string,generation uint64){
  if r.Method!="POST"{w.Header().Set("Allow","POST");c051Fail(w,405);return}
  if auth==nil||gate==nil||scope!=a.PublicationScope||generation==0{c051Fail(w,503);return}
+ if r.URL.RawQuery!=""{c051Fail(w,400);return}
  if r.Header.Get("Content-Type")!="application/json"{c051Fail(w,415);return}
- token:=r.Header.Get("Authorization")
- if !strings.HasPrefix(token,"Bearer ")||len(token)<=7||len(token)>4096{c051Fail(w,401);return}
- raw,err:=io.ReadAll(http.MaxBytesReader(w,r.Body,maxC051Body))
- if err!=nil{c051Fail(w,400);return}
- // The request is flat: reject duplicate members, unknown fields and trailing JSON.
- members:=json.NewDecoder(bytes.NewReader(raw))
- open,err:=members.Token();if err!=nil||open!=json.Delim('{'){c051Fail(w,400);return}
- seen:=map[string]bool{}
- for members.More(){
-  k,e:=members.Token();key,ok:=k.(string)
-  if e!=nil||!ok||seen[key]{c051Fail(w,400);return};seen[key]=true
-  var v json.RawMessage;if members.Decode(&v)!=nil{c051Fail(w,400);return}
- }
- if end,e:=members.Token();e!=nil||end!=json.Delim('}')||len(seen)!=14{c051Fail(w,400);return}
- var extra any
- if !errors.Is(members.Decode(&extra),io.EOF){c051Fail(w,400);return}
- decoder:=json.NewDecoder(bytes.NewReader(raw));decoder.DisallowUnknownFields()
- var request RM06Request
- if decoder.Decode(&request)!=nil||!rm06RequestValid(request){c051Fail(w,400);return}
- ctx,err:=auth.AuthorizeEvaluation(r.Context(),token[7:],request.TenantID)
- if err!=nil||ctx==nil||ctx.Err()!=nil{c051Fail(w,403);return}
- ok,err:=gate.CanServe(ctx,scope,generation)
- if err!=nil||!ok{c051Fail(w,503);return}
- response,err:=a.issue(ctx,request)
+ token,valid:=r06Bearer(r);if !valid{c051Fail(w,401);return}
+ raw,err:=io.ReadAll(http.MaxBytesReader(w,r.Body,maxC051Body));var request RM06Request
+ if err!=nil||r06JSON(raw,&request,true)!=nil||!rm06RequestValid(request){c051Fail(w,400);return}
+ ctx,err:=r06Authorize(r.Context(),auth,token,R06ServiceScope{request.TenantID,"doobr","doobr-decision",rm06Binding(request)})
  if err!=nil{c051Fail(w,403);return}
- ok,err=gate.CanServe(ctx,scope,generation)
- if err!=nil||!ok{c051Fail(w,503);return}
+ if !r06Gate(ctx,gate,scope,generation){c051Fail(w,503);return}
+ response,err:=a.issue(r06WithServing(ctx,gate,scope,generation),request)
+ if err!=nil{c051Fail(w,403);return}
+ if ctx.Err()!=nil{c051Fail(w,503);return}
  c051JSON(w,200,response)
 }

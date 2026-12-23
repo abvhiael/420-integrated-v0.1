@@ -12,16 +12,17 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from doobr.auth import Denied
 from doobr.compliance_policy import ComplianceTrust
-from doobr.public_discovery import Publisher,RegionalApproval,REGION,HANDOFF,enc
+from doobr.public_discovery import Publisher,RegionalApproval,REGION,HANDOFF,enc,request_digest
 from doobr.runtime import Config,Dependencies,make_app
 from doobr.signed_authority import canonical,b64
-from doobr.storage.persistence import connect_checked
+from doobr.storage.persistence import connect_checked,provision,migrate,runtime_connector
+from psycopg.conninfo import make_conninfo
 from doobr.storage.tests import test_rm05_lifecycle as rm05
 
 def rawpub(k):return k.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)
 class Authority:
     def __init__(self,at):
-        self.at=at;self.mode="ok";self.last=None
+        self.at=at;self.mode="ok";self.last=None;self.calls=0
         self.tmp=tempfile.TemporaryDirectory();self.path=Path(self.tmp.name)
         self.root=Ed25519PrivateKey.generate();self.key=Ed25519PrivateKey.generate()
         root=rawpub(self.root);(self.path/"root").write_bytes(root)
@@ -37,10 +38,13 @@ class Authority:
         (self.path/"keys").write_bytes(canonical(dict(manifest=m,signature=enc(self.root.sign(raw)))))
         (self.path/"pin").write_bytes(canonical(dict(revision=m["revision"],sha256=hashlib.sha256(raw).hexdigest())))
     def request(self,r):
+        self.calls+=1
         if self.mode=="outage":raise TimeoutError("fixture outage")
         if self.mode=="replay" and self.last:return self.last
         n=int(self.at.timestamp())
-        p=dict(schema="420compliance-doobr-regional-approval/v1",issuer="420Compliance",key_id="regional-key",
+        p=dict(schema="420compliance-doobr-regional-approval/v2",issuer="420Compliance",key_id="regional-key",
+            audience="doobr-regional",environment="test",domain="delivery",jurisdiction="BC",publication_scope="test-bc",sequence=7,revocation_epoch=3,
+            dependency_digest="b"*64,review_digest="c"*64,facts_digest="d"*64,request_digest=request_digest(r),
             request=dict(r),outcome="ALLOW",revoked=False,public_discovery=True,location_precision="APPROXIMATE_AREA",
             policy_digest="a"*64,anonymity_floor=5,issued_at=n,expires_at=n+15)
         if self.mode=="scope":p["request"]["location_place_id"]="wrong"
@@ -51,6 +55,14 @@ class Authority:
         if self.mode=="exact":p["location_precision"]="EXACT_PUBLIC_PLACE"
         if self.mode=="denied":p["outcome"]="DENY"
         if self.mode=="revoked":p["revoked"]=True
+        if self.mode=="old-schema":p["schema"]="420compliance-doobr-regional-approval/v1"
+        if self.mode=="wrong-audience":p["audience"]="doobr"
+        if self.mode=="wrong-environment":p["environment"]="production"
+        if self.mode=="wrong-scope":p["publication_scope"]="other"
+        if self.mode=="rollback":p["sequence"]=6
+        if self.mode=="epoch":p["revocation_epoch"]=2
+        if self.mode=="wrong-binding":p["request_digest"]="f"*64
+        if self.mode=="changed" and self.calls%2==0:p["dependency_digest"]="f"*64
         if self.mode=="private":p["address"]="private address"
         if self.mode=="unsigned":return {"outcome":"ALLOW"}
         raw=canonical(p);k=Ed25519PrivateKey.generate() if self.mode=="forged" else self.key
@@ -58,12 +70,23 @@ class Authority:
         return self.last
 
 class Database(rm05.RM05):
+    @classmethod
+    def setUpClass(cls):
+        # Separate least-privilege fixture login when RM06 and RM08 run together.
+        cls.name="doobr_rm05";cls.dsn=os.environ["RM05_ADMIN_DSN"]
+        with connect_checked(cls.dsn,cls.name) as db:
+            provision(db)
+            with db.cursor() as c:
+                c.execute("CREATE ROLE doobr_ci_rm08 LOGIN PASSWORD 'ci-only-password' NOINHERIT NOSUPERUSER NOBYPASSRLS")
+                c.execute("GRANT doobr_runtime TO doobr_ci_rm08")
+            migrate(db)
+        cls.connect=staticmethod(runtime_connector(make_conninfo(cls.dsn,user="doobr_ci_rm08"),cls.name))
     def setUp(self):
         super().setUp()
         self.at=datetime.fromtimestamp((int(time.time())//30)*30+5,timezone.utc)
         self.authority=Authority(self.at);self.addCleanup(self.authority.tmp.cleanup)
         self.signer=Ed25519PrivateKey.generate()
-        self.approval=RegionalApproval(self.authority.trust,self.authority,"420Compliance",clock=lambda:self.at)
+        self.approval=RegionalApproval(self.authority.trust,self.authority,"420Compliance",environment="test",domain="delivery",jurisdiction="BC",publication_scope="test-bc",minimum_sequence=7,minimum_epoch=3,clock=lambda:self.at)
         self.publisher=Publisher(connect=self.connect,tenant=self.t,private_region=self.r,place="public-vancouver-area",
             approval=self.approval,signer=self.signer,clock=lambda:self.at)
         self.couriers=[rm05.uid() for _ in range(5)]
@@ -113,7 +136,7 @@ class Database(rm05.RM05):
             c.execute("UPDATE doobr_private.lifecycle_control SET suspended=false,compliance_mode='SYNTHETIC' WHERE tenant_id=%s",(self.t,))
         with self.assertRaises(Denied):self.publisher.read(REGION)
     def test_14_independent_signed_policy_denials(self):
-        for mode in ("outage","scope","tenant","expired","future","threshold","exact","denied","revoked","private","unsigned","forged","replay"):
+        for mode in ("outage","scope","tenant","expired","future","threshold","exact","denied","revoked","private","unsigned","forged","replay","old-schema","wrong-audience","wrong-environment","wrong-scope","rollback","epoch","wrong-binding","changed"):
             self.authority.mode="ok";self.publisher.read(REGION)
             self.authority.mode=mode
             with self.subTest(mode=mode),self.assertRaises(Denied):self.publisher.read(REGION)

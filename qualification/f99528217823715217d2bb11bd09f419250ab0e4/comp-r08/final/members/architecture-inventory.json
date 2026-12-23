@@ -1,0 +1,392 @@
+{
+  "artifacts": {
+    "Governance420": {
+      "address": "0x0000000000000000000000000000000000000437",
+      "artifact": "contracts/artifacts/Governance420.json",
+      "artifact_sha256": "6d3751931417ff910d2d6fceeabacf29e313327b817f7d64c0033e4c1b2d8399",
+      "current_source_blob": "e7f3f4e822f9addf8373aade670f02edf5670072",
+      "manifest_runtime_hash": "0xa24c01291937a88fbb95466a97b82def07f30d4a9d405a9ad337cb701a42ff04",
+      "recorded_source_blob": "e7f3f4e822f9addf8373aade670f02edf5670072"
+    },
+    "GovernanceTimelock": {
+      "address": "0x0000000000000000000000000000000000000429",
+      "artifact": "contracts/artifacts/GovernanceTimelock.json",
+      "artifact_sha256": "a805cd33d2aa6e1ce9543419d44b5ac23867ea9c97ee05319e621496f7713885",
+      "current_source_blob": "e972f80fc023baa2e48d2a1a938c0edba11e4437",
+      "manifest_runtime_hash": "0x9f3b61e71f625ee8bc36d62ccfd261aa7d6998bd073e784c1141cb619f777ed4",
+      "recorded_source_blob": "e972f80fc023baa2e48d2a1a938c0edba11e4437"
+    },
+    "Identity420": {
+      "address": "0x0000000000000000000000000000000000000436",
+      "artifact": "contracts/artifacts/Identity420.json",
+      "artifact_sha256": "667123f35965867bc31be2c9603bb123aa99df659351ff28f85e293ee2a002c9",
+      "current_source_blob": "9d6bbfecf6cbb406312138acc735c5390513cd5a",
+      "manifest_runtime_hash": "0xda0fcd565d7aea6590b3e0ec468f7b99af50138b62527e770ca367a57e6cfd86",
+      "recorded_source_blob": "9d6bbfecf6cbb406312138acc735c5390513cd5a"
+    },
+    "ProtocolRegistry": {
+      "address": "0x0000000000000000000000000000000000000434",
+      "artifact": "contracts/artifacts/ProtocolRegistry.json",
+      "artifact_sha256": "82cdf81cbd1caa4699a021d33cda6450ce883a02375bb8e04bf7bb71386e334d",
+      "current_source_blob": "9ab3d53a68b6533978f41e0202e5268f1d615c19",
+      "manifest_runtime_hash": "0x9f9e5f794296cf9faf5f8c8d17cd815f3c19c004a158c15cb61b5a29eaacb330",
+      "recorded_source_blob": "9ab3d53a68b6533978f41e0202e5268f1d615c19"
+    }
+  },
+  "authority_inputs": {
+    "contracts/config/420notifications-genesis.json": "248c73e9e4506d5a13e0c87cf6c3f2b786c9bd8d1d1e3ff6cb80d3a629fb44a2",
+    "contracts/config/420pay-genesis-wiring.json": "f945b04302afd3a781f50116bb00607e26274b4557c08572b53cf2d83a95562d",
+    "contracts/config/420registry-genesis.json": "136b79051e2ddd843764d645be6f43c0c2254954cac61648daf5295f43ea5bf5",
+    "contracts/config/420verify-genesis.json": "b51f1ab53aa4352d350b2e6e584adf6577392af4a71f2a530309968417ba35de",
+    "contracts/config/420wallet-genesis.json": "41700b320a199ee7be1ef26208d7bf0782923343bd0425d11dfb26ca2173003f",
+    "contracts/config/deployment-manifest.json": "3aabd0318f35af82172bf07ee5dc0912c1a547513d4aeead7062ff54aa0f2de4",
+    "contracts/config/genesis-canonical-addresses.json": "36a00ed34a62f85df57370b6d44c5a020b2120b39d871b1f7d19726a4144f31e",
+    "contracts/config/genesis-dapp-contract-map.json": "48e1a5d75878450a1a28e4c8b4589944266a3d2f00c18622b801b09711728815",
+    "contracts/config/pay/pay-audit-6-deployment-package.json": "2bd0fce1981cd396ade167703b22f9342c78163cca99efb5841e3bc426592ee7",
+    "contracts/config/system-addresses.json": "e4b09c0a381f3398aab9f40be143eb897037016002e007b46f8b42accffcf205",
+    "docs/compliance/C05.11-ONCHAIN-ATTESTATION-SUITABILITY.md": "28821cb38224b15707cccc2ea55c12a11c8c6638771d1a5c6bb373c86d3f521b",
+    "doobr/provenance_adapter.py": "f5d89ead45cec49dfc6998874e47d6fdd51142332411fbd16c20ed3028290d8c",
+    "location/model/model.go": "1ee660b210767a4aebb7f934f79d4bdab51ef3d2e2afe729ad7c1e815e3a1697",
+    "location/service/service.go": "c500d26f19016ae0ac09428fdd9059e87c855f9e08bbac060b9b6f1db62f2405",
+    "notifications/runtime/DELIVERY-API.md": "ba4c49dc3a8a6861675c01b3e29607cd49f7334982fe08cbb34eb2a5c0cdbde7",
+    "notifications/runtime/doobr.go": "2c7fd3f5a3f262aee467a2348a73346d1811349d3e94d87401c45cbecbc4c506",
+    "verify/evidence/rpc.go": "2e4e366a5c44eefbc2b88acae5ea5a984cd5b016a707d12542ce096e4e7cb599",
+    "verify/store/store.go": "0d240e4739d888e7d34e9adae4a95f4989b3e8bddbcea83d9695aa7534c49bfe",
+    "wallet/deployment-inventory.json": "70f50a1f5ce535646bf5d7b5d76e56457418e2de76e8171e18bae08889bcabe0"
+  },
+  "commit": "f99528217823715217d2bb11bd09f419250ab0e4",
+  "direct_compliance_chain_interaction": false,
+  "live_chain_verified": false,
+  "local_chain_test": "NOT_APPLICABLE_NO_COMPLIANCE_CHAIN_CALL",
+  "pay_registry_resolved": [
+    {
+      "abi_sha256": "34666f25a54937202df00c6ebbbfd7c86668535647ccd4ba0dee08a29b90288e",
+      "contract": "MerchantRegistry420",
+      "current_source_blob": "2a060d3f164de076470a1765a3a81a511b92626d",
+      "deployment_address": null,
+      "recorded_source_blob": "292333164b2958b6fb60291b9c4c9a20b515b34b",
+      "runtime_code_hash": "0xc55ef7e196ef75c86dde86ac7bb67a5f296a0b7b595ffccf1a8456bad43c4a88",
+      "source": "contracts/src/pay/MerchantRegistry420.sol"
+    },
+    {
+      "abi_sha256": "f856c3d8cdac4dec2decb3075c365da5de0ca2e0eb80a4af5bc8ee47d3302d93",
+      "contract": "InvoiceRegistry420",
+      "current_source_blob": "62b8254e3b93b8455f6ee45da709029d7da2c590",
+      "deployment_address": null,
+      "recorded_source_blob": "98061a3fed76b4caae040dec1f26ae3de698ecee",
+      "runtime_code_hash": "0x5c488ba201ea6102e8fbc5f03436c02be8278befd7d72a2e9fbf24ca05821fdd",
+      "source": "contracts/src/pay/InvoiceRegistry420.sol"
+    },
+    {
+      "abi_sha256": "3d20bb12d9b52047774e2bb149b47c759edc63f93466a4a5d35d85602363fca3",
+      "contract": "PaymentRegistry420",
+      "current_source_blob": "140827e89e6a622ac8995c5e9c1ebacd937de7e8",
+      "deployment_address": null,
+      "recorded_source_blob": "2c57d344e36995d17154a1553fc7aac24dc0d7d3",
+      "runtime_code_hash": "0x129d518fd497c68d7cb1e46408a7e5e31a152fe4d6e58e94f4569edcdbea002a",
+      "source": "contracts/src/pay/PaymentRegistry420.sol"
+    },
+    {
+      "abi_sha256": "75444366b00047f0edf3d1a3a56fa42fd6fda15970d2ae489bd89797ced2d21c",
+      "contract": "PaymentRouter420",
+      "current_source_blob": "567f3b915e880ced1dd866825f8027fee2178a48",
+      "deployment_address": null,
+      "recorded_source_blob": "3341fa734911cc128791f24766718601829196db",
+      "runtime_code_hash": "0x67a400fbfd4bf603bc27dc53d2a9f74330e98dd4067cb10228a6559c1a1d7c70",
+      "source": "contracts/src/pay/PaymentRouter420.sol"
+    },
+    {
+      "abi_sha256": "0a0e6ec0ec183305b03725e053555c2ce0a140af1e7f09d83acd1b23aa3069fe",
+      "contract": "SettlementRouter420",
+      "current_source_blob": "97f22ac57508fc508be1b3c780a89e972a094c8e",
+      "deployment_address": null,
+      "recorded_source_blob": "97f22ac57508fc508be1b3c780a89e972a094c8e",
+      "runtime_code_hash": "0xe22a82949a201eb06713478b0668fd8ed1e5c491e13967ccd7a256a054323ecc",
+      "source": "contracts/src/pay/SettlementRouter420.sol"
+    },
+    {
+      "abi_sha256": "b07bfbdbe2a509a7aa6041bce1d17d69f795533719f8d886d4e64ec8745cead2",
+      "contract": "RefundManager420",
+      "current_source_blob": "c511d1bf7ee3a647a81181268799cb0ecedb59fc",
+      "deployment_address": null,
+      "recorded_source_blob": "432705e375bef5c4f1a6b3d336a46e48ec1903f8",
+      "runtime_code_hash": "0x84157701949c5c65b9b9d49e756b951a0a09e1aa4025fc94d245685aa6e89af8",
+      "source": "contracts/src/pay/RefundManager420.sol"
+    },
+    {
+      "abi_sha256": "f010a327dd9788478e65dcd9409ebdb7f50817358784b8d6255dfaeadbd293ff",
+      "contract": "GasSponsor420",
+      "current_source_blob": "4b6eaee1987bd8d689efcc9607247b19025797f0",
+      "deployment_address": null,
+      "recorded_source_blob": "4b6eaee1987bd8d689efcc9607247b19025797f0",
+      "runtime_code_hash": "0x319db77eb69fa85ad0ac11396d5872d9e87020a8dd08b4752fbba0c0ac78ed39",
+      "source": "contracts/src/pay/GasSponsor420.sol"
+    },
+    {
+      "abi_sha256": "93950aaf423d9d7453a93127900bd300ecba7110f037c2e2d2bed8cfa0bc4160",
+      "contract": "CanonicalSettlementAdapter420",
+      "current_source_blob": "5fd478f4a44481b0ffc0064c46c877edda6ac5e0",
+      "deployment_address": null,
+      "recorded_source_blob": "5fd478f4a44481b0ffc0064c46c877edda6ac5e0",
+      "runtime_code_hash": "0x9795e67412781a347bc8b0ec327784aaddd4eb5550480530e860acec9af54f9e",
+      "source": "contracts/src/pay/adapters/CanonicalSettlementAdapter420.sol"
+    },
+    {
+      "abi_sha256": "cea4d183c614b99a01db852ddccd196bcd6d6d2473c393662da8abb71b8aebaa",
+      "contract": "CanonicalSwapHealthAdapter420",
+      "current_source_blob": "0526054526289bc32c23082f2823dbf4932be3ed",
+      "deployment_address": null,
+      "recorded_source_blob": "0526054526289bc32c23082f2823dbf4932be3ed",
+      "runtime_code_hash": "0xe626a9564ef0cef9365e6a35f1776c38496616ce78b2b7edd34dd734a7d44b52",
+      "source": "contracts/src/pay/adapters/CanonicalSwapHealthAdapter420.sol"
+    }
+  ],
+  "release_permission": false,
+  "schema": "420compliance-r08-architecture-inventory/v1",
+  "source_closure": {
+    "contracts/src/accounts/ECDSA420.sol": {
+      "blob": "56cbe9b51d86db0483b3bae9fbb8fc4f8b9962f7",
+      "sha256": "0f7f033fb31378377958bc77aadbb9343c4befb5ed4814dbe2f87c7d56362f69"
+    },
+    "contracts/src/accounts/IEntryPoint420.sol": {
+      "blob": "d7401e624c73bf69b4500da05d7e9790a2e648d9",
+      "sha256": "554a594d7569edaec1d59c71092df93ae367b9ed459056f6149647eed6352e27"
+    },
+    "contracts/src/accounts/IPasskeyVerifier420.sol": {
+      "blob": "6651f0f719ac518595bcf1283b8fa5b4fd922dc3",
+      "sha256": "8a31e5ea65761e5faffce0d37825c1613a9dba7f2944a37a4b562817145a42d2"
+    },
+    "contracts/src/accounts/SmartAccount420.sol": {
+      "blob": "ebc6bb1135af5ddc17253c0c48a721a030afb169",
+      "sha256": "6bf3c44d193351a57ead5359981d6f7b039633a39c184ac31dce6e5bc4531007"
+    },
+    "contracts/src/accounts/SmartAccountFactory420.sol": {
+      "blob": "da4c4eadda5b8d62b61e6a1de0ed469829dfba0c",
+      "sha256": "0af67f460b00b3c15e65cd6504a08ce8ce4ee3fcb6c013b070d162185856f84c"
+    },
+    "contracts/src/accounts/SmartAccountScopes420.sol": {
+      "blob": "bd43c3784a37af44c69569a7efb3cba34bbc8266",
+      "sha256": "62b2afca781b3b528657b40f919f74853ea260ee756a5f7a540402e69bee723f"
+    },
+    "contracts/src/apps/Identity420.sol": {
+      "blob": "9d6bbfecf6cbb406312138acc735c5390513cd5a",
+      "sha256": "f47526bce8b55d10c64fb3d8d320fc1e4dc6d43945db064e86d373adec7e0152"
+    },
+    "contracts/src/apps/ProtocolRegistry.sol": {
+      "blob": "9ab3d53a68b6533978f41e0202e5268f1d615c19",
+      "sha256": "22eef7a584eb2054adcbfbd625b50560a9f3ca31b50c30b43ecdee9aa993b7fb"
+    },
+    "contracts/src/governance/CivicConstitution420.sol": {
+      "blob": "198c88d8c3bf58e20daf6b9ed73aa89817cb0942",
+      "sha256": "ca6503cbf3f6bbc8cd1776ea103eb1259690fef52cec2afe0dae3e5bc26912f2"
+    },
+    "contracts/src/governance/CivicElectorateRegistry420.sol": {
+      "blob": "3113d8cf485cac82e72a5cb564a848d6b67a8d69",
+      "sha256": "92af14dc0f1eab82dd6ef363dd0faa320e59b5f0dccac2cb9a5d000fe9b3e693"
+    },
+    "contracts/src/governance/CivicGovernor420.sol": {
+      "blob": "41cb61e4f7935129bff105c833e9c45f753a8981",
+      "sha256": "89c706185c90ae4ca1b7bd8251da2a785b5a081c6d2cc63477e3b60971ba305f"
+    },
+    "contracts/src/governance/CivicIds420.sol": {
+      "blob": "c1007e4fdf0ec587660f645e2eefcd9c20edb263",
+      "sha256": "3dbd9967c3c27729877e4dabfbca6484b6dc52547d1c6f7ebc5b1f13315368ab"
+    },
+    "contracts/src/governance/CivicInitialElectorateEnrollment420.sol": {
+      "blob": "e88c3ee93a717acffc613d337408fc07e26e46a5",
+      "sha256": "5cb13c489ea27a3c4db72e1f5ba7ae57f0c6ff1628f2cc8588a28955a0d6d665"
+    },
+    "contracts/src/governance/CivicMerkleElectorateSource420.sol": {
+      "blob": "5f466b3b12561258cba16ece56f22de44181f055",
+      "sha256": "fa8ac37c7a51aa7b0910be50c5d0ca9c3c345aa3a45c026748034a542af49508"
+    },
+    "contracts/src/governance/CivicProposalRegistry420.sol": {
+      "blob": "369a345246a1bdd41f22657bf4b65e17188068ae",
+      "sha256": "18b2273865646a4aab675c1037113d67ea44dbc8e3efc04433b7ffa2bea92033"
+    },
+    "contracts/src/governance/CivicVoting420.sol": {
+      "blob": "68e463fde4e4dff058f18e7435cdcf32cf6e1965",
+      "sha256": "caa456e4961e8b139708682b898c47c3422b336fbf3b09aae6d1183ec0c953db"
+    },
+    "contracts/src/governance/Governance420.sol": {
+      "blob": "e7f3f4e822f9addf8373aade670f02edf5670072",
+      "sha256": "aa96c3e92861620575bc7835194ec1d514cacf1f3a67573126f7701fcdde40e2"
+    },
+    "contracts/src/governance/GovernanceTimelock.sol": {
+      "blob": "e972f80fc023baa2e48d2a1a938c0edba11e4437",
+      "sha256": "f95d816b23a5b4e1a30916cdd52b3fbc67ae5b2217485f8774d75a34b7cc7c85"
+    },
+    "contracts/src/governance/ICivicElectorateSource420.sol": {
+      "blob": "e6676f965abab77fd5e8a4624b2cd96da25f1bb2",
+      "sha256": "db0730a11084ce05ff1a9e5e8b8fbce86f406230834ce58b0cd3b0f78b189da7"
+    },
+    "contracts/src/interfaces/I420System.sol": {
+      "blob": "5a2edcdc707a3736db47ae8207292bbc32798d48",
+      "sha256": "02e1ef2bec417289bc13c53c3c7453b132442be6932162683099c301f624ed02"
+    },
+    "contracts/src/interfaces/ICanonicalMarketHealth420.sol": {
+      "blob": "0b2229c5e9c9945a8dd2f96de56a632be344d92b",
+      "sha256": "b05b7b0b849bdeacb3fcbbb4d5da971e06ca8a9258160aecd4c6c1e177ca7578"
+    },
+    "contracts/src/interfaces/ICanonicalSettlement420.sol": {
+      "blob": "ecd1f1eedaa2e8df555c42d11fa76d1a385ea697",
+      "sha256": "8be91afa3a93d112b16eb3b371f08603f1d901ba82743f08e0e50d7556ca9438"
+    },
+    "contracts/src/interfaces/genesis/Errors420.sol": {
+      "blob": "6eea3a73baa8455e82060e1d242d6e3dd8096a75",
+      "sha256": "479835a682c6c1e024289859a34382921dba25720cd3a6a262046aaa250015fc"
+    },
+    "contracts/src/interfaces/genesis/IAssetCapabilities420.sol": {
+      "blob": "672c4ed914a97615f7ef2eea1e3204a033cb78f2",
+      "sha256": "508757a667c314a764d76867c6efb22c301c723fabc6c1017d27bc6dcc4ef45b"
+    },
+    "contracts/src/interfaces/genesis/ICanonicalAssetRegistry420.sol": {
+      "blob": "eb479b0a34f8e3123b5534efbf92558e805a941f",
+      "sha256": "ff02d22d74d84fe77afcdc3c74a1b6cb4bdab7db0fb80e35d81cc2e7dcf05b8f"
+    },
+    "contracts/src/interfaces/genesis/ICapabilityRegistry420.sol": {
+      "blob": "266f4003c86fafb74e7bcbc869bed1df39f28cfb",
+      "sha256": "0731b19a560a63242e2afeb177eb3c8e1f2ace8abd3612abc0b0eb50a6910431"
+    },
+    "contracts/src/interfaces/genesis/ICapabilityRegistryExtended420.sol": {
+      "blob": "5b00a3c274d043d17c1af23d7be2016c23f8fb2c",
+      "sha256": "2ab13853023a734c75adc0c19bdd7483d77d7aaf75fe8daa079f7258771fdf85"
+    },
+    "contracts/src/interfaces/genesis/IChainContext420.sol": {
+      "blob": "6957b819f3044b210ebfb1d2996a1a3cbaadd62d",
+      "sha256": "f71689bcae6f910e8a667b469eccff0dbe45edde389b190bfc00e61f30bf5b91"
+    },
+    "contracts/src/interfaces/genesis/IFeeQuote420.sol": {
+      "blob": "354f04d279afe496ee39e154789e13aa3ee3803f",
+      "sha256": "5724d3ff0a6acd3a7ecb62f924c7a945af87b0025efb115abfaebf5762796bc9"
+    },
+    "contracts/src/interfaces/genesis/IGenesisInitializable420.sol": {
+      "blob": "ab78f42c30fa13eab7b68f3e6fbea07b2220299b",
+      "sha256": "b493ed9ecc50098c84f079e92ca76f2094ea60f9218abfeefcbb311b9c15f054"
+    },
+    "contracts/src/interfaces/genesis/IGenesisResident420.sol": {
+      "blob": "4b16d2915d2f183e39a1de56dfb39600c752e212",
+      "sha256": "49a6c8d727616245a634d3e8eaba15fb50a08bfefb26f8fd2070d57db935de1b"
+    },
+    "contracts/src/interfaces/genesis/IGovernanceAuthority420.sol": {
+      "blob": "baa8cf11b2a670281e99699c12bf483a9b24f727",
+      "sha256": "fb8b0c98dca9baac75134667df594578b419362a2981aaba9572fa69d909337c"
+    },
+    "contracts/src/interfaces/genesis/IIdentityCredential420.sol": {
+      "blob": "a7ce3526f15a70727800ab3f43dda7f0160ea37d",
+      "sha256": "74f96b43758ee97d3124e112d669e9ba9bccf9ce63be1e6c7dee8e1948f4f978"
+    },
+    "contracts/src/interfaces/genesis/IMetadataCommitment420.sol": {
+      "blob": "934f30843426a09d2986899741f8dc2fc2e18621",
+      "sha256": "26b9e62ec5c5883ad00bf31ba7665dec384226709b1084930886924a0a02edd5"
+    },
+    "contracts/src/interfaces/genesis/IPauseRegistry420.sol": {
+      "blob": "7c04463e4a524b54bf2f835804afc88b030eb828",
+      "sha256": "07550b8e7f023c22243afd3dec40e53809129732068641fdfe1167071d6302e4"
+    },
+    "contracts/src/interfaces/genesis/IProtocolRegistry420.sol": {
+      "blob": "0bf0a597fa2c6956b48acb0891beb4d0f57d25db",
+      "sha256": "ba08070073f1237ebae0daf7a22dafcd0b9b9f2da68e63bb52cb58301f564224"
+    },
+    "contracts/src/interfaces/genesis/IReplayConsumer420.sol": {
+      "blob": "1dee1850bb0d9fffd65b9f02efc48602691e1b7f",
+      "sha256": "9877ffaf326f154e42d0d20a2f0c68cfd8bca2bd1253eb4d04356f0b7d1bc039"
+    },
+    "contracts/src/interfaces/genesis/IReplayProtection420.sol": {
+      "blob": "a6337df8b89117e4ee629d4b72bfcc349e51d395",
+      "sha256": "abf217f10727a13f6e146376cae7148e26aaff4e11b1085cf6107ca5026c5553"
+    },
+    "contracts/src/interfaces/genesis/ISettlementHealth420.sol": {
+      "blob": "a0d561a85663918b05389f0fb8eafab2985592e5",
+      "sha256": "3325cadd0c2ed2a3693e745c2797b2b00dd83e6bec927f2e3e34ec71b7eade32"
+    },
+    "contracts/src/interfaces/genesis/ISystemSafety420.sol": {
+      "blob": "6e05c25a8c702b94484c3e66cc2ee0dc19d7763a",
+      "sha256": "024b381723c4dea1a0497faad8582e59df23e76d54670d346dc8d3ebee28b0dc"
+    },
+    "contracts/src/interfaces/genesis/Types420.sol": {
+      "blob": "b9c4578b0fd0029c913dcd890b8d498c4ee357db",
+      "sha256": "bee557da20b6ab622fc2e9cb779c27bb9efecfb9f7bc5d73f646446bab17f5ff"
+    },
+    "contracts/src/libraries/AppDependencyIds420.sol": {
+      "blob": "5e3b665ce25427b23ef5d9cf6dfc2d24a35bed0e",
+      "sha256": "46121c1765eff2189adbdc68686cd2d2c83cc7a43f0accd42a80dd83d517b453"
+    },
+    "contracts/src/libraries/CapabilityIds420.sol": {
+      "blob": "b5ddac414ba768f6e694aa4f7c29971867a58677",
+      "sha256": "42ef26d1fc57e2cc4a71eaa50da6333fc08e4d08ae0085ae493a70b18a1690e8"
+    },
+    "contracts/src/libraries/GenesisInterfaceIds420.sol": {
+      "blob": "4ce94439faaf6a66aa72772b5caa415f85150e4e",
+      "sha256": "5852c9dad4cba27257c54bcc02325d2833b853953027e55c1bbc4cb5207d4263"
+    },
+    "contracts/src/libraries/ServiceIds420.sol": {
+      "blob": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd",
+      "sha256": "7f53fb5effa3c3b4371cec1f3cd331e584c6564fd1cbf66a858950b4937890b0"
+    },
+    "contracts/src/pay/CanonicalPayQuote420.sol": {
+      "blob": "5490378c525281808d35d079a2afbc4d08a1fc1b",
+      "sha256": "7569e7930e793458b23a8565fb5d40c256b58b82788342e16b5edd3e21ac4523"
+    },
+    "contracts/src/pay/GasSponsor420.sol": {
+      "blob": "4b6eaee1987bd8d689efcc9607247b19025797f0",
+      "sha256": "11969bcf3e39e956768a9d43cc373bd3900e7c9c1da1b76919d75da1461f1946"
+    },
+    "contracts/src/pay/InvoiceRegistry420.sol": {
+      "blob": "62b8254e3b93b8455f6ee45da709029d7da2c590",
+      "sha256": "9ffdc432b67a56407a4c3a5b2bfcdcf0c102d242260c19622f89e3fb069baaa7"
+    },
+    "contracts/src/pay/MerchantRegistry420.sol": {
+      "blob": "2a060d3f164de076470a1765a3a81a511b92626d",
+      "sha256": "27bebe12c562f9aaacca13905b7a17e0bd6013f8292a481667506f28f6b97dd0"
+    },
+    "contracts/src/pay/PayIds420.sol": {
+      "blob": "e2f57982cbfddf9cf39ad2be38e5e5262791ddf9",
+      "sha256": "dcacc3fcb0affbc4daeb7d193a4d48fea28f975fe6a528e66cf20c4685075cdd"
+    },
+    "contracts/src/pay/PaymentRegistry420.sol": {
+      "blob": "140827e89e6a622ac8995c5e9c1ebacd937de7e8",
+      "sha256": "1f8dc26f75d61f92921db88417f2874dd042451b50958b56a8f2a3277680a134"
+    },
+    "contracts/src/pay/PaymentRouter420.sol": {
+      "blob": "567f3b915e880ced1dd866825f8027fee2178a48",
+      "sha256": "aa5a7fc6b10da9226bf96a9f798232811d9a012e03822fdad978f7c504b8a3ab"
+    },
+    "contracts/src/pay/RefundManager420.sol": {
+      "blob": "c511d1bf7ee3a647a81181268799cb0ecedb59fc",
+      "sha256": "fe96887416374ac11068eb0f48866f0c39e0823f507ad630963918203f16e7c6"
+    },
+    "contracts/src/pay/ReplayDomainIds420.sol": {
+      "blob": "0f65b4bf07f1f405d4c72e5e2af2c90f4abca3bb",
+      "sha256": "9f53be01c8ee953ea67cad269a09dc14b5497f97a90e5317604f0ac147c55294"
+    },
+    "contracts/src/pay/SettlementRouter420.sol": {
+      "blob": "97f22ac57508fc508be1b3c780a89e972a094c8e",
+      "sha256": "8d6cb38647bb555c0d585f293adbd0d6256da359d8fb00ee9e8c1a697c9bba6e"
+    },
+    "contracts/src/pay/adapters/CanonicalSettlementAdapter420.sol": {
+      "blob": "5fd478f4a44481b0ffc0064c46c877edda6ac5e0",
+      "sha256": "bd913b14cc3775631240a8168581835702a51c26763e6d146c5d53e0acafaac9"
+    },
+    "contracts/src/pay/adapters/CanonicalSwapHealthAdapter420.sol": {
+      "blob": "0526054526289bc32c23082f2823dbf4932be3ed",
+      "sha256": "075179e78864f8bed3bb9e23b5088e528197e250eda7941590bab5f6709f41eb"
+    },
+    "contracts/src/swap/SwapIds420.sol": {
+      "blob": "db6ad7ca72a83dcf0f87f47772010849dbe918c0",
+      "sha256": "8505aff61c0adefcf71bcaa19efacf85a7a0c582ea3599463a2badfc0f7f2a71"
+    },
+    "contracts/src/system/CapabilityRegistry420.sol": {
+      "blob": "130b5cf5f94a96cd9646f6ab32d6fbe9c49333b1",
+      "sha256": "eec70c83ff91b2c7a5fd3fc10728db06d402642be0f8e0c48c4530ac96e7b7ef"
+    },
+    "contracts/src/system/GenesisResidentAccess420.sol": {
+      "blob": "82013ad0e8d08ad310b02e569e5c4bc5a367da7c",
+      "sha256": "d89d47b0235e04204421241252fd94821c2e4583abf64239a4ce0dab1848de01"
+    },
+    "contracts/src/system/SystemAccess.sol": {
+      "blob": "7d9224b629d5d7049810966743eed43df675f64d",
+      "sha256": "22cbbfabb8ecef4cae12d5617968996a00ae223988f1a55f1265886f1aa56223"
+    }
+  }
+}

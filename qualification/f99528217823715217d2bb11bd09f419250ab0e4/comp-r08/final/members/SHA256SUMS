@@ -1,0 +1,9 @@
+5c4103c4829dfb7cb6e67564c83412bd27aed791bb4aa973ded5c926deec01de  ./architecture-inventory.json
+5f5f0c4913dd41b66ca138f00876831ce53fdf174ab4ac573ac0f19c8ed78bb5  ./checkout.txt
+818a57f42edddc2e02bb236bda15058d53b4f253b5aae59a4b8b945f73342683  ./cluster-identifiers.txt
+d2fc8b647c323b568aa25e5069be1c8716a37040f6f5e1ea5cbbaf6a1b93ab36  ./go-summary.json
+ed4307d760c597256afdc696a61d47d13e832615d7741ead11c64966a440b376  ./go-version.txt
+b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd  ./module-verification.txt
+f940ede89b40acef1ca9739ebf5cf9e31f7e567893953f130193164b5bd512aa  ./source-tree.txt
+1864858ce5fafb9ed3e01b547c7ff8da24588f3e0ce0f966e7b0b3cc169186f3  ./test-list.txt
+560822ba4b15d5766c047d2c239f4ac6a687f868c5093d5455a5cbdd7051e9f0  ./test-results.jsonl

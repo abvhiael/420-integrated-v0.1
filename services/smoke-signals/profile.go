@@ -72,7 +72,7 @@ func Suspend(ctx context.Context,operator *sql.DB,handle string)error{
  r,e:=operator.ExecContext(ctx,"UPDATE smoke_signals.profiles SET status='suspended',public=false,updated_at=clock_timestamp() WHERE handle=$1 AND status IN ('active','deactivated')",handle)
  if e!=nil{return e};n,e:=r.RowsAffected();if e!=nil{return e};if n!=1{return sql.ErrNoRows};return nil
 }
-type Handler struct{ db *sql.DB; auth *gateway.Gateway; canonical *CanonicalMediaConfig; noticeDelivery *NoticeDeliveryConfig; messenger *MessengerConfig; rewards *RewardConfig; sponsored *SponsoredConfig; commerce *CommerceConfig; communitySources map[string]CommunitySource; communityClient *http.Client; safetyAuthority SafetyAuthorityReader; ecosystemProjection *EcosystemProjectionConfig; ecosystemRegistry *EcosystemRegistryConfig }
+type Handler struct{ db *sql.DB; auth *gateway.Gateway; canonical *CanonicalMediaConfig; noticeDelivery *NoticeDeliveryConfig; mobilePush *MobilePushConfig; messenger *MessengerConfig; rewards *RewardConfig; sponsored *SponsoredConfig; commerce *CommerceConfig; communitySources map[string]CommunitySource; communityClient *http.Client; safetyAuthority SafetyAuthorityReader; ecosystemProjection *EcosystemProjectionConfig; ecosystemRegistry *EcosystemRegistryConfig }
 func New(db *sql.DB,auth *gateway.Gateway)(*Handler,error){
  if db==nil||auth==nil||auth.App.ID!=AppID||auth.App.Origin!=Origin{return nil,ErrInvalid};return &Handler{db:db,auth:auth},nil
 }
@@ -105,6 +105,8 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if path==r.URL.Path{deny(w,404);return}
  if strings.HasPrefix(path,"internal/ecosystem/"){h.serveEcosystemProjection(w,r,path);return}
  if path=="ecosystem"||strings.HasPrefix(path,"ecosystem/"){h.serveEcosystem(w,r,path);return}
+ if path=="mobile/push"{h.serveMobilePush(w,r);return}
+ if path=="internal/mobile/push-authority"{h.serveMobilePushAuthority(w,r);return}
  if path=="safety"||strings.HasPrefix(path,"safety/"){h.serveSafety(w,r,path);return}
  // Restrictions are checked before any authenticated application mutation.
  // Identity logout and account deletion remain independently available.

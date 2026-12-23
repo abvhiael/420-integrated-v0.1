@@ -74,6 +74,11 @@ func main(){
   raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("Messenger config unavailable")};var cfg ss.MessengerConfig
   if json.Unmarshal(raw,&cfg)!=nil||h.ConfigureMessenger(cfg)!=nil{log.Fatal("Messenger configuration rejected")}
  }
+ if path:=os.Getenv("SS_MOBILE_PUSH_CONFIG");path!=""{
+  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe mobile push config")}
+  raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("mobile push config unavailable")};var cfg ss.MobilePushConfig
+  if json.Unmarshal(raw,&cfg)!=nil||h.ConfigureMobilePush(cfg)!=nil{log.Fatal("mobile push configuration rejected")}
+ }
  if path:=os.Getenv("SS_NOTICE_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe notification config")}
   raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("notification config unavailable")};var cfg ss.NoticeDeliveryConfig

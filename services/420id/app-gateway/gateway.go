@@ -298,12 +298,16 @@ func (g *Gateway) current(ctx context.Context,r *http.Request)(string,*bool,erro
 }
 
 func (g *Gateway) start(ctx context.Context,w http.ResponseWriter,r *http.Request){
- if r.URL.RawQuery!=""||!g.allow(ctx,"login",r.RemoteAddr,30){deny(w,429);return}
+ if r.URL.RawQuery!=""{deny(w,429);return};g.startFlow(ctx,w,r,"","")
+}
+func (g *Gateway) startFlow(ctx context.Context,w http.ResponseWriter,r *http.Request,nativeChallenge,nativeState string){
+ if !g.allow(ctx,"login",r.RemoteAddr,30){deny(w,429);return}
  flow,e:=rand32();if e!=nil{deny(w,503);return}
  state,e:=rand32();if e!=nil{deny(w,503);return}
  verifier,e:=rand32();if e!=nil{deny(w,503);return}
  rawVerifier:=encode(verifier)
- sealed,e:=g.seal([]byte(rawVerifier));if e!=nil{deny(w,503);return}
+ material:=rawVerifier;if nativeChallenge!=""{material="N1:"+rawVerifier+":"+nativeChallenge+":"+nativeState}
+ sealed,e:=g.seal([]byte(material));if e!=nil{deny(w,503);return}
  fd,sd:=digest(flow),digest(state)
  _,e=g.db.ExecContext(ctx,`INSERT INTO app420_sso.login_flows
  (flow_digest,state_digest,verifier_cipher,expires_at)
@@ -334,6 +338,9 @@ func (g *Gateway) callback(ctx context.Context,w http.ResponseWriter,r *http.Req
  RETURNING verifier_cipher`,fd[:],sd[:]).Scan(&sealed)
  if e!=nil{deny(w,401);return}
  verifier,e:=g.open(sealed);if e!=nil{deny(w,503);return}
+ nativeChallenge,nativeState:="",""
+ if strings.HasPrefix(string(verifier),"N1:"){parts:=strings.Split(string(verifier),":");if g.App.ID!="smoke-signals"||len(parts)!=4||!tokenPattern.MatchString(parts[1])||!tokenPattern.MatchString(parts[2])||!tokenPattern.MatchString(parts[3]){deny(w,401);return};verifier=[]byte(parts[1]);nativeChallenge,nativeState=parts[2],parts[3]}
+ if !tokenPattern.MatchString(string(verifier)){deny(w,401);return}
  var grant exchangeResponse
  e=g.upstream(ctx,"/v1/sso/token",map[string]string{
   "code":values.Get("code"),"codeVerifier":string(verifier),
@@ -343,6 +350,7 @@ func (g *Gateway) callback(ctx context.Context,w http.ResponseWriter,r *http.Req
   !g.validSession(grant.Session){deny(w,401);return}
  expire:=grant.Session.ExpiresAt
  if grant.Session.IdleUntil.Before(expire){expire=grant.Session.IdleUntil}
+ if nativeChallenge!=""{g.finishNative(ctx,w,r,grant,expire,nativeChallenge,nativeState);return}
  cookieRaw,e:=rand32();if e!=nil{deny(w,503);return}
  encrypted,e:=g.seal([]byte(grant.AccessToken));if e!=nil{deny(w,503);return}
  dh:=digest(cookieRaw)
@@ -399,6 +407,8 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter,r *http.Request){
  ctx,cancel:=context.WithTimeout(r.Context(),8*time.Second);defer cancel()
  switch{
  case r.Method=="GET"&&r.URL.Path==APIPath+"healthz":jsonReply(w,200,map[string]bool{"ready":true})
+ case r.Method=="GET"&&r.URL.Path==APIPath+"native/start"&&g.App.ID=="smoke-signals":g.nativeStart(ctx,w,r)
+ case r.Method=="POST"&&r.URL.Path==APIPath+"native/redeem"&&g.App.ID=="smoke-signals":g.nativeRedeem(ctx,w,r)
  case r.Method=="GET"&&r.URL.Path==APIPath+"auth/start":g.start(ctx,w,r)
  case r.Method=="GET"&&r.URL.Path==APIPath+"auth/callback":g.callback(ctx,w,r)
  case r.Method=="GET"&&r.URL.Path==APIPath+"auth/session":

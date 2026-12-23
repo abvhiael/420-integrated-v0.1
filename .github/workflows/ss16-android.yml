@@ -1,0 +1,99 @@
+name: SS-16 Android Kotlin foreground correction
+on:
+  push:
+    branches: [feature/smoke-signals-ss16]
+    paths: ['.github/workflows/ss16-android.yml','smoke-signals/mobile/android/app/src/main/java/org/integrated420/smokesignals/MainActivity.kt']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Pinned SDK and exact source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$SDK" && test -d "$SDK"
+          manager="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$manager" ]; then
+            manager=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)
+          fi
+          test -n "$manager" && test -x "$manager"
+          echo "Resolved sdkmanager: $manager"
+          "$manager" --sdk_root="$SDK" --install 'platforms;android-35' 'build-tools;35.0.0'
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$(dirname "$manager")" >> "$GITHUB_PATH"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          mkdir -p ss16-android-evidence
+          git rev-parse HEAD > ss16-android-evidence/commit.txt
+          java -version 2>ss16-android-evidence/java.txt
+          gradle --version >ss16-android-evidence/gradle.txt
+      - name: Build native APKs and repeat clean unsigned release
+        run: |
+          set -euo pipefail
+          gradle -p smoke-signals/mobile/android :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease --no-daemon
+          cp smoke-signals/mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk ss16-android-evidence/SmokeSignals-release-unsigned.apk
+          cp smoke-signals/mobile/android/app/build/outputs/bundle/release/app-release.aab ss16-android-evidence/SmokeSignals-release.aab
+          cp smoke-signals/mobile/android/app/build/outputs/apk/debug/app-debug.apk ss16-android-evidence/SmokeSignals-debug.apk
+          cp smoke-signals/mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk ss16-android-evidence/SmokeSignals-test.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree ss16-android-evidence/SmokeSignals-release-unsigned.apk AndroidManifest.xml >ss16-android-evidence/manifest.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path("ss16-android-evidence/manifest.txt").read_text()
+          import re
+          for attr in ("usesCleartextTraffic","allowBackup"):
+              assert re.search(r"android:"+attr+r"[^\n]*\(type 0x12\)0x0(?:\s|$)",s),attr
+          assert "ACCESS_BACKGROUND_LOCATION" not in s and "FOREGROUND_SERVICE_LOCATION" not in s
+          PY
+      - name: Enable KVM
+        run: |
+          test -e /dev/kvm
+          sudo chown "$(id -u):$(id -g)" /dev/kvm
+          sudo chmod 0600 /dev/kvm
+      - name: Android emulator integration
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -no-metrics -cores 2 -memory 3072
+          disable-animations: false
+          script: |
+            set -eu
+            adb wait-for-device
+            adb install -r ss16-android-evidence/SmokeSignals-debug.apk
+            adb install -r ss16-android-evidence/SmokeSignals-test.apk
+            adb shell am instrument -w -r org.integrated420.smokesignals.test/androidx.test.runner.AndroidJUnitRunner > ss16-android-evidence/instrumentation.txt
+            cat ss16-android-evidence/instrumentation.txt
+            grep -q 'OK (3 tests)' ss16-android-evidence/instrumentation.txt
+            ! grep -q 'FAILURES!!!' ss16-android-evidence/instrumentation.txt
+            adb shell am force-stop org.integrated420.smokesignals
+            adb shell am start -W -n org.integrated420.smokesignals/.MainActivity > ss16-android-evidence/launch.txt
+            grep -q 'Status: ok' ss16-android-evidence/launch.txt
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - if: always()
+        run: |
+          mkdir -p ss16-android-evidence
+          (cd ss16-android-evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          cat ss16-android-evidence/SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss16-android
+          path: ss16-android-evidence/
+          if-no-files-found: error

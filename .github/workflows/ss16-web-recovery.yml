@@ -1,0 +1,37 @@
+name: SS-16 remaining web recovery and publication qualification
+on:
+  push:
+    branches: ['feature/smoke-signals-ss16']
+    paths: ['.github/workflows/ss16-web-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  web-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qualify corrected native recovery and publication
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss16-web"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          node --test smoke-signals/web/core/native-recovery.test.mjs | tee "$d/recovery.txt"
+          node --check smoke-signals/web/core/signals.mjs
+          python -m pip install Pillow==11.3.0
+          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss16-dist" > "$d/publication.json"
+          (cd "$d" && sha256sum *.txt publication.json > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss16-web-recovery
+          path: ${{ runner.temp }}/ss16-web/
+          if-no-files-found: error

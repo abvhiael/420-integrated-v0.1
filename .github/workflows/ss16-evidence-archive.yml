@@ -1,0 +1,86 @@
+name: SS-16 historical qualification evidence archival only
+on:
+  push:
+    branches: ['feature/smoke-signals-ss16']
+    paths: ['.github/workflows/ss16-evidence-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Retain exact original Android, web and backend partial evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, subprocess, zipfile
+          root=pathlib.Path('qualification/ss16-native-mobile')
+          root.mkdir(parents=True,exist_ok=True)
+          repo=os.environ['REPO']
+          def get(path):
+              return subprocess.check_output(['gh','api','repos/'+repo+'/'+path])
+          specs=[
+              (51259741826,17632336469,'ss16-android','02d926b44b72a6aa5a10f51c9e88f7ddb1d1efda','success','commit.txt'),
+              (51259742058,17632585382,'ss16-web-recovery','02d926b44b72a6aa5a10f51c9e88f7ddb1d1efda','success','source.txt'),
+              (51259304474,17631721660,'ss16-backend','bd1bb1c1cf451a2325c5c8c019729aec76b208be','failure','source.txt'),
+              (51376439243,17681023342,'ss16-notifications','b07940b9b41909ead84d5f11486733e8dada8266','success','source.txt'),
+          ]
+          records=[]
+          for run,aid,name,head,conclusion,sourcefile in specs:
+              runmeta=json.loads(get(f'actions/runs/{run}'))
+              assert runmeta['head_sha']==head and runmeta['conclusion']==conclusion
+              meta=json.loads(get(f'actions/artifacts/{aid}'))
+              assert meta['name']==name and meta['workflow_run']['id']==run and meta['workflow_run']['head_sha']==head and not meta['expired']
+              raw=get(f'actions/artifacts/{aid}/zip')
+              digest=hashlib.sha256(raw).hexdigest()
+              assert len(raw)==meta['size_in_bytes'] and meta['digest']=='sha256:'+digest
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and z.read(sourcefile).decode().strip()==head
+                  checks=0
+                  if 'SHA256SUMS' in z.namelist():
+                      for line in z.read('SHA256SUMS').decode().splitlines():
+                          h,p=line.split(maxsplit=1); p=p.lstrip('*').removeprefix('./')
+                          assert hashlib.sha256(z.read(p)).hexdigest()==h,p
+                          checks+=1
+                  assert checks>0 or conclusion=='failure'
+                  if name=='ss16-android':
+                      assert 'OK (3 tests)' in z.read('instrumentation.txt').decode()
+                  if name=='ss16-backend':
+                      assert 'PASS: TestSS16ActualNativeSessionAndRecovery' in z.read('identity.txt').decode()
+                      assert 'PASS: TestAUTH13' in z.read('gateway.txt').decode()
+                      assert 'no tests to run' in z.read('notifications.txt').decode()
+              p=root/(name+'.zip'); p.write_bytes(raw)
+              records.append(dict(run=run,artifact=aid,path=p.name,source=head,workflow_conclusion=conclusion,sha256=digest,bytes=len(raw),internal_checksums=checks,git_blob=subprocess.check_output(['git','hash-object',str(p)],text=True).strip()))
+          log=(root/'backend-partial-job.decoded.log').read_bytes()
+          assert b'TestSS16ActualNativeSessionAndRecovery' in log and b'Cannot set property crypto' in log and b'no tests to run' in log
+          assert b'PASS: TestSS16ActualNativeSessionAndRecovery' in log
+          (root/'historical-manifest.json').write_text(json.dumps(dict(scope='SS-16 retained Android, web, dedicated device regression and partial backend evidence; historical backend run failed after Go acceptance; decoded log preserved with terminal controls removed',artifacts=records,backend_log_sha256=hashlib.sha256(log).hexdigest()),indent=2)+'\n')
+          print(json.dumps(records,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/ss16-native-mobile
+          git commit -m 'evidence(smokesignals): retain SS-16 historical original artifacts and partial backend log [skip ci]'
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin qualification-evidence
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path('qualification/ss16-native-mobile')
+          manifest=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/'historical-manifest.json')]))
+          for a in manifest['artifacts']:
+              raw=subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/a['path'])])
+              assert len(raw)==a['bytes'] and hashlib.sha256(raw).hexdigest()==a['sha256']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\x00'+raw).hexdigest()==a['git_blob']
+          assert hashlib.sha256(subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/'backend-partial-job.decoded.log')])).hexdigest()==manifest['backend_log_sha256']
+          print('All original archive and log Git readbacks verified')
+          PY

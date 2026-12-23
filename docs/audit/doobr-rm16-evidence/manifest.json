@@ -1,6 +1,6 @@
 {
   "milestone": "DOOBR-RM16",
-  "status": "LOCAL_QUALIFICATION_PASS_ARCHIVED_PUBLICATION_PENDING",
+  "status": "STATIC_PRODUCTION_PASS_CANONICAL_DNS_BLOCKED",
   "candidate": "7d7c37d429f38c81b2cbf626fa9b9d25335e886e",
   "run": 51166065833,
   "jobs": [
@@ -51,7 +51,11 @@
     },
     {
       "run": 51167757890,
-      "result": "PENDING"
+      "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
+      "job": 158029390987,
+      "reason": "Original deployment used repository-root Wrangler working directory and included unrelated Travel Functions; superseded by isolated deployment and verified static production in run 51189179513",
+      "artifact": 17593791592,
+      "artifactSHA256": "9dc0129de77c44385aa5dadec94bafc99bd7a3d6e7168880517cbb5528bd37ad"
     },
     {
       "run": 51179483576,
@@ -102,5 +106,34 @@
     "blob": "27588365ebb61c51e3b245c0a9f6e5dab3deaaac",
     "size": 4248,
     "reason": "DNS zone not visible and public DNS is not unambiguously absent or pointing to qualified Pages target; no association changed"
+  },
+  "productionAcceptance": {
+    "run": 51189179513,
+    "job": 158103503318,
+    "host": "doobr.pages.dev",
+    "deployment": "7e9eb9a3-3bde-41db-ac4e-57116fec2b3d",
+    "metadataAssertions": 7,
+    "publicResources": 19,
+    "prohibitedRouteMethodChecks": 18,
+    "usesFunctions": false,
+    "canonicalHostnameVerified": false
+  },
+  "independentReadback": {
+    "ref": "8e314674722e22c886aee85de99cf578ba0358ff",
+    "tree": "2fc2facdca46210026682d20d81e69ab29293fe6",
+    "candidateTree": "38d3619cd0cfa827b94693651142067fe98404f0",
+    "uniqueSourcePins": 604,
+    "mismatches": 0,
+    "originalZIPs": 2,
+    "publicationRecords": 3,
+    "freezeBlobVerified": true,
+    "interveningMainPaths": 98,
+    "overlap": 0
+  },
+  "closureGate": {
+    "state": "OPEN",
+    "blockedBy": "Canonical DNS zone not visible to authorized token; existing A and AAAA responses, no visible CNAME, no Pages custom domain association",
+    "required": "Authorized Zone:Zone:Read and Zone:DNS:Edit for 420integrated.org via CLOUDFLARE_DNS_API_TOKEN, or DNS owner associates and verifies intended target using dashboard. Reuse exact existing static production; verify domain and archive before merge. Never replace unknown DNS records.",
+    "testnetDeferralAuthorized": false
   }
 }

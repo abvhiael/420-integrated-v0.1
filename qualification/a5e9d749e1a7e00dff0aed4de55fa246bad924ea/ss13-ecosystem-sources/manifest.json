@@ -1,0 +1,16 @@
+{
+  "source": "a5e9d749e1a7e00dff0aed4de55fa246bad924ea",
+  "runId": 51221892477,
+  "artifactId": 17616970660,
+  "decodedSHA256": "45a252ab57b251b48d8637b0a54adcb3f3fb85e2f40c56b1be367182d65259db",
+  "decodedBytes": 1023,
+  "internalChecksums": 3,
+  "encoding": "base64 of original ZIP",
+  "verified": [
+    "GitHub digest",
+    "ZIP CRC",
+    "internal SHA256",
+    "source.txt"
+  ],
+  "scope": "Actual source HTTP handlers for four categories with disposable authorities; BongGoggles earned achievement consent HTTP and PostgreSQL qualified separately."
+}

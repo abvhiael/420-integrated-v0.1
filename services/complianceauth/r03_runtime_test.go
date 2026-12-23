@@ -66,7 +66,9 @@ func r03WriteCertificate(t *testing.T,dir,name string,cert tls.Certificate)(stri
 type r03TestTransport func(*http.Request)(*http.Response,error)
 func(f r03TestTransport)RoundTrip(q *http.Request)(*http.Response,error){return f(q)}
 
-func TestR03OperationalCompositionAndIndependentRecovery(t *testing.T){
+func TestR03OperationalCompositionAndIndependentRecovery(t *testing.T){r03OperationalQualification(t,false)}
+func TestR03DatabaseAvailabilityAndInterruptedCollection(t *testing.T){r03OperationalQualification(t,true)}
+func r03OperationalQualification(t *testing.T,supplement bool){
  pg:=c072Setup(t);ctx:=pg.ctx
  recoveryDSN:=os.Getenv("COMP_R03_RECOVERY_POSTGRES_DSN");if recoveryDSN==""{t.Fatal("separate TLS recovery PostgreSQL required")}
  recAdmin,e:=OpenPostgreSQLPublicationStore(recoveryDSN);if e!=nil{t.Fatal(e)};defer recAdmin.DB.Close()
@@ -183,6 +185,52 @@ func TestR03OperationalCompositionAndIndependentRecovery(t *testing.T){
  }
  want:=func(w *httptest.ResponseRecorder,code int){t.Helper();if w.Code!=code{t.Fatalf("HTTP %d want %d: %s",w.Code,code,w.Body.String())}}
  want(invoke("GET","/health/ready","","",nil),200)
+ if supplement {
+  // The actual PostgreSQL primary rejects new connections after its existing
+  // role-bound sessions are terminated. Neither database uses a mock.
+  for _,target:=range []struct{role string;admin *PostgreSQLPublicationStore}{
+   {role,&PostgreSQLPublicationStore{DB:pg.admin}},{recRole,recAdmin},
+  }{
+   if _,e=target.admin.DB.ExecContext(ctx,"ALTER ROLE "+pq.QuoteIdentifier(target.role)+" NOLOGIN");e!=nil{t.Fatal(e)}
+   // Always restore this disposable role, even if the denial assertion fails.
+   func(){
+    defer func(){if _,e:=target.admin.DB.Exec("ALTER ROLE "+pq.QuoteIdentifier(target.role)+" LOGIN");e!=nil{t.Errorf("restore fixture login: %v",e)}}()
+    if _,e=target.admin.DB.ExecContext(ctx,"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE usename=$1 AND pid<>pg_backend_pid()",target.role);e!=nil{t.Fatal(e)}
+    want(invoke("GET","/health/live","","",nil),200)
+    want(invoke("GET","/health/ready","","",nil),503)
+    want(invoke("GET","/private/author","Author",authorToken,nil),503)
+   }()
+   want(invoke("GET","/health/ready","","",nil),200)
+  }
+  // A privileged recovery reader must never construct an operational runtime.
+  bad:=cfg;copyOp:=*cfg.Operational;bad.Operational=&copyOp
+  elevated:=filepath.Join(dir,"elevated-recovery.dsn")
+  if e=os.WriteFile(elevated,[]byte(recoveryDSN),0600);e!=nil{t.Fatal(e)}
+  bad.Operational.RecoveryDSNFile=elevated
+  if opened,e:=OpenR03Runtime(ctx,bad);e==nil{opened.Close();t.Fatal("privileged recovery connection accepted")}
+  // A worker really holds a durable lease when its network request is cancelled.
+  entered:=make(chan struct{});workCtx,cancelWork:=context.WithCancel(ctx);defer cancelWork()
+  r.workers.fetcher.Client=&http.Client{Transport:r03TestTransport(func(q *http.Request)(*http.Response,error){close(entered);<-q.Context().Done();return nil,q.Context().Err()})}
+  oldLeader,e:=r.rt.Durable.AcquireLeader(ctx,"COLLECTION",r.workers.owner,time.Minute);if e!=nil{t.Fatal(e)}
+  r.workers.schedule(ctx)
+  done:=make(chan struct{});go func(){r.workers.collection(workCtx,oldLeader);close(done)}()
+  select{case <-entered:case <-time.After(5*time.Second):t.Fatal("collection never entered source fetch")}
+  cancelWork();select{case <-done:case <-time.After(5*time.Second):t.Fatal("cancelled collection did not stop")}
+  var id,state string;var tokenBefore,attemptBefore uint64
+  if e=pg.admin.QueryRowContext(ctx,"SELECT id,state,token,attempts FROM public.compliance_durable_jobs WHERE kind='COLLECTION'").Scan(&id,&state,&tokenBefore,&attemptBefore);e!=nil||state!="LEASED"||attemptBefore!=1||tokenBefore==0||snapshots.Load()!=0{t.Fatal("interrupted job not retained as a recoverable lease",e,state)}
+  // Advance only disposable test clock state, avoiding a one-minute sleep.
+  if _,e=pg.admin.ExecContext(ctx,"UPDATE public.compliance_job_leaders SET expires_at=clock_timestamp()-interval '1 second' WHERE name='COLLECTION'");e!=nil{t.Fatal(e)}
+  if _,e=pg.admin.ExecContext(ctx,"UPDATE public.compliance_durable_jobs SET lease_until=clock_timestamp()-interval '1 second' WHERE id=$1",id);e!=nil{t.Fatal(e)}
+  replacement,e:=newR03Workers(r);if e!=nil{t.Fatal(e)}
+  replacement.fetcher.Client=&http.Client{Transport:r03TestTransport(func(q *http.Request)(*http.Response,error){return &http.Response{StatusCode:200,Header:http.Header{"Content-Type":[]string{"text/html"}},Body:io.NopCloser(strings.NewReader("<p>recovered fixture source</p>")),Request:q},nil})}
+  freshLeader,e:=r.rt.Durable.AcquireLeader(ctx,"COLLECTION",replacement.owner,time.Minute);if e!=nil||freshLeader.Token<=oldLeader.Token{t.Fatal("new leader not fenced",e)}
+  replacement.collection(ctx,freshLeader)
+  var tokenAfter,attemptAfter uint64
+  if e=pg.admin.QueryRowContext(ctx,"SELECT state,token,attempts FROM public.compliance_durable_jobs WHERE id=$1",id).Scan(&state,&tokenAfter,&attemptAfter);e!=nil||state!="COMPLETE"||tokenAfter<=tokenBefore||attemptAfter!=2||snapshots.Load()!=1{t.Fatal("interrupted job not recovered",e,state)}
+  if r.rt.Durable.FinishJob(ctx,oldLeader,C072Job{ID:id,Kind:"COLLECTION",Owner:oldLeader.Owner,Token:tokenBefore,Attempts:1},true)==nil{t.Fatal("stale worker finished recovered job")}
+  t.Log("PASS: application and independent recovery PostgreSQL login outages deny readiness/private access; availability recovers; privileged recovery reader denied; actual cancelled durable source collection is reclaimed by a fenced replacement")
+  return
+ }
  decision:=C051DecisionRequest{TenantID:pg.scope.Tenant,OperationRef:"order-a",Stage:"ACCEPT",Action:"APPROVE_ELIGIBILITY",PolicyDigest:fence.PolicyDigest,FactsDigest:Digest(fb)}
  resp:=invoke("POST","/api/v1/evaluate","",token,decision);want(resp,200);var d C051Decision;if json.Unmarshal(resp.Body.Bytes(),&d)!=nil||d.Outcome!="ALLOW"{t.Fatal("no real evaluator result",resp.Body.String())}
  wrong:=decision;wrong.TenantID="other";want(invoke("POST","/api/v1/evaluate","",token,wrong),403)

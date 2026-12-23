@@ -1,0 +1,132 @@
+import {SPADES_ART_ROOT as ART,SPADES_SUITS as SUITS,SPADES_RANKS as RANKS,SPADES_LOGO,SPADES_BACK,spadesCardPath} from './spades-art.js';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=v=>Array.isArray(v)?v:[];
+const n=(v,max=13)=>Number.isInteger(v)&&v>=0&&v<=max?v:0;
+const score=v=>Number.isSafeInteger(v)?v:0;
+const seat=v=>Number.isInteger(v)&&v>=0&&v<4?v:0;
+const avatars=['player-default','greenbuddy','cannaqueen','dankdoc'];
+const avatar=a=>avatars.includes(a)?a:avatars[0];
+const art=(f,cls='',alt='')=>'<img class="'+cls+'" src="'+ART+'ui/'+f+'.png" alt="'+esc(alt)+'" draggable="false">';
+const face=c=>SUITS.includes(c?.suit)&&RANKS.includes(c?.rank);
+const label=c=>face(c)?({a:'Ace',j:'Jack',q:'Queen',k:'King'}[c.rank]??c.rank)+' of '+c.suit:'Concealed card';
+const card=c=>'<img class="sp-card" src="'+(face(c)?spadesCardPath(c.suit,c.rank):SPADES_BACK)+'" alt="'+esc(label(c))+'" draggable="false">';
+const hand=v=>arr(v.hand).filter(c=>face(c)&&typeof c.id==='string').slice(0,13);
+const player=(v,i)=>arr(v.players).find(p=>p.seat===i)??{};
+const pname=(v,i)=>player(v,i).name??'Seat '+(i+1);
+const phases=['bidding','playing','hand-complete','match-complete'];
+export function spadesPreviewView(step=0){
+ step=((step%5)+5)%5;
+ const deck=SUITS.flatMap(suit=>RANKS.map(rank=>({id:suit+'-'+rank,suit,rank})));
+ const h=['clubs-a','clubs-3','clubs-8','diamonds-2','diamonds-6','diamonds-q','hearts-5','hearts-9','hearts-k','spades-3','spades-7','spades-j','spades-a'].map(id=>deck.find(c=>c.id===id));
+ const played=[{seat:1,card:deck.find(c=>c.id==='clubs-2')},{seat:2,card:deck.find(c=>c.id==='clubs-k')},{seat:3,card:deck.find(c=>c.id==='spades-2')},{seat:0,card:h[0]}];
+ return {preview:true,phase:step===0?'bidding':step===4?'hand-complete':'playing',roomName:'Vintage Lounge',localSeat:0,turn:step<2?0:3,dealer:1,handNumber:2,target:500,trumpBroken:step>=1,event:['deal','place','winner','collect','settle'][step],players:[
+ {seat:0,name:'You',avatar:'player-default',status:'online',bid:step===0?null:4,tricks:step===4?3:0,count:step===4?0:step>=2?12:13},
+ {seat:1,name:'DankDoc',avatar:'dankdoc',status:'computer',bid:3,tricks:step===4?4:0,count:step===4?0:step===0?13:12},
+ {seat:2,name:'GreenBuddy',avatar:'greenbuddy',status:'online',bid:0,tricks:step===4?1:0,count:step===4?0:step===0?13:12},
+ {seat:3,name:'CannaQueen',avatar:'cannaqueen',status:'disconnected',bid:3,tricks:step===4?5:step===3?1:0,count:step===4?0:step===0?13:12}],
+ hand:step===4?[]:step>=2?h.slice(1):h,trick:step===1?played.slice(0,3):step===2?played:[],winner:step===2?3:null,
+ teams:[{score:step===4?0:120,bags:step===4?3:2},{score:step===4?202:140,bags:step===4?4:1}],history:step>=3?[{text:'CannaQueen collected the example trick.'}]:[],chat:[],legalCards:step===1?h.filter(c=>c.suit==='clubs').map(c=>c.id):[],legalBids:[],capabilities:[]};
+}
+export function spadesActionAllowed(v,c,authority=false){
+ if(!authority||v.preview||!phases.includes(v.phase))return false;
+ const mine=seat(v.localSeat)===v.turn;
+ if(c?.type==='bid')return mine&&v.phase==='bidding'&&Number.isInteger(c.bid)&&c.bid>=0&&c.bid<=13&&arr(v.legalBids).includes(c.bid);
+ if(c?.type==='play')return mine&&v.phase==='playing'&&hand(v).some(x=>x.id===c.cardId)&&arr(v.legalCards).includes(c.cardId);
+ if(c?.type==='rematch')return v.phase==='match-complete'&&arr(v.capabilities).includes('rematch');
+ if(c?.type==='invite')return typeof c.username==='string'&&c.username.trim().length>0&&c.username.length<=80&&arr(v.capabilities).includes('invite');
+ return c?.type==='chat'&&typeof c.text==='string'&&c.text.trim().length>0&&c.text.length<=500&&arr(v.capabilities).includes('chat');
+}
+export function sortSpadesHand(h,mode='suit'){
+ const rank=c=>c.rank==='a'?14:RANKS.indexOf(c.rank)+1;
+ return [...h].sort((a,b)=>mode==='rank'?rank(a)-rank(b)||SUITS.indexOf(a.suit)-SUITS.indexOf(b.suit):SUITS.indexOf(a.suit)-SUITS.indexOf(b.suit)||rank(a)-rank(b));
+}
+const btn=(a,t,skin='blank',disabled=false)=>'<button type="button" class="sp-button sp-skin-'+skin+'" data-sp-action="'+a+'"'+(disabled?' disabled':'')+'>'+esc(t)+'</button>';
+function renderSeat(v,i,pos,localAvatar){
+ const p=player(v,i),local=i===seat(v.localSeat),partner=i===(seat(v.localSeat)+2)%4;
+ const status=['online','disconnected','computer','away'].includes(p.status)?p.status:'unknown';
+ const frame=v.turn===i?'active-green':status==='disconnected'?'offline-silver':local||partner?'gold':'opponent-red';
+ const tags=[local?'You':partner?'Partner':'Opponent',status,v.dealer===i?'Dealer':'',p.bid===0?'Nil':''].filter(Boolean);
+ return '<section class="sp-seat sp-seat-'+pos+(v.turn===i?' sp-active':'')+'" data-sp-seat="'+i+'"><div class="sp-player"><span class="sp-portrait">'+art('avatar-'+avatar(local?localAvatar??p.avatar:p.avatar),'sp-avatar')+art('avatar-frame-'+frame,'sp-frame')+'</span><div class="sp-player-data"><strong>'+esc(pname(v,i))+'</strong><span>Bid: '+(p.bid==null?'—':n(p.bid))+' · Tricks: '+n(p.tricks)+'</span><small>'+esc(tags.join(' · '))+'</small></div></div>'+(!local?'<div class="sp-backs" aria-label="'+n(p.count)+' concealed cards">'+Array.from({length:n(p.count)},()=>card(null)).join('')+'</div>':'')+'</section>';
+}
+export function renderSpadesBoard(v,{selected=null,localAvatar=null,order=null,authority=false,pending=false,animation='',collection=null}={}){
+ const map=['bottom','left','top','right'].map((p,j)=>[(seat(v.localSeat)+j)%4,p]);
+ const can=c=>!pending&&spadesActionAllowed(v,c,authority);
+ const trick=map.map(([i,pos])=>{const t=arr(v.trick).find(t=>t.seat===i);return '<div class="sp-trick sp-trick-'+pos+(t&&v.winner===i?' sp-winner':'')+'" data-sp-trick="'+i+'" aria-label="'+esc(pname(v,i)+(t&&v.winner===i?' winning card':''))+'">'+(t&&face(t.card)?card(t.card):'<span>♠</span>')+'</div>';}).join('');
+ const collecting=animation==='collect'&&collection&&arr(collection.trick).length?'<div class="sp-collection sp-collector-'+(map.find(([i])=>i===collection.winner)?.[1]??'top')+'" aria-hidden="true">'+map.map(([i,pos])=>{const t=arr(collection.trick).find(x=>x.seat===i);return t&&face(t.card)?'<div class="sp-collect-card sp-trick-'+pos+'">'+card(t.card)+'</div>':'';}).join('')+'</div>':'';
+ const h=order??hand(v),event=['deal','place','winner','collect','settle'].includes(animation)?animation:'none';
+ return '<div class="sp-board" data-sp-animation="'+event+'" aria-label="Four-player Spades table"><div class="sp-mat" aria-hidden="true"></div>'+map.map(([i,p])=>renderSeat(v,i,p,localAvatar)).join('')+'<div class="sp-center" aria-label="Current trick">'+trick+collecting+'<div class="sp-trump">'+art('icon-spade')+'<span>Spades '+(v.trumpBroken?'broken':'unbroken')+'</span></div></div><div class="sp-hand" aria-label="Your hand">'+h.map(c=>'<button type="button" class="sp-hand-card'+(arr(v.legalCards).includes(c.id)?' sp-legal':'')+'" data-sp-card="'+esc(c.id)+'" aria-label="'+esc(label(c))+'" aria-pressed="'+(selected===c.id)+'"'+(pending?' disabled':'')+'>'+card(c)+'</button>').join('')+'</div></div><div class="sp-actions">'+btn('bid','Bid','bid',!v.preview&&(pending||!arr(v.legalBids).some(b=>can({type:'bid',bid:b}))))+btn('play','Play card','play',!can({type:'play',cardId:selected}))+btn('sort','Sort hand')+btn('hint','Hint','hint')+btn('history','Trick history','history')+btn('invite','Invite','invite')+btn('rematch','Rematch','rematch')+'</div>';
+}
+const panel=(title,skin,body)=>'<section class="sp-panel sp-panel-'+skin+'"><h2>'+title+'</h2>'+body+'</section>';
+const history=v=>arr(v.history).slice(-100).map(m=>'<li>'+esc(m.text)+'</li>').join('')||'<li>No completed tricks.</li>';
+export function renderSpadesSidebar(v,authority=false,pending=false){
+ const mine=seat(v.localSeat)%2,teams=arr(v.teams),indices=[mine,1-mine];
+ const rows=indices.map((i,j)=>'<tr><th scope="row">'+(j?'Opponents':'Your team')+'</th><td>'+score(teams[i]?.score)+'</td><td>'+n(teams[i]?.bags,999)+'</td></tr>').join('');
+ const bids=indices.map(i=>arr(v.players).filter(p=>p.seat%2===i).map(p=>p.bid==null?'—':n(p.bid)).join(' + '));
+ const tricks=indices.map(i=>arr(v.players).filter(p=>p.seat%2===i).reduce((a,p)=>a+n(p.tricks),0));
+ const chat=authority&&!v.preview&&!pending&&arr(v.capabilities).includes('chat');
+ return panel('Scoreboard','scoreboard','<table><thead><tr><th>Team</th><th>Score</th><th>Bags</th></tr></thead><tbody>'+rows+'</tbody></table>')+panel('Current hand','current-hand','<dl><dt>Our bids</dt><dd>'+bids[0]+'</dd><dt>Their bids</dt><dd>'+bids[1]+'</dd><dt>Our tricks</dt><dd>'+tricks[0]+'</dd><dt>Their tricks</dt><dd>'+tricks[1]+'</dd></dl>')+panel('Game details','game-details','<dl><dt>Room</dt><dd>'+esc(v.roomName)+'</dd><dt>Hand</dt><dd>'+n(v.handNumber,9999)+'</dd><dt>Target</dt><dd>'+n(v.target,9999)+'</dd><dt>Dealer</dt><dd>'+esc(pname(v,seat(v.dealer)))+'</dd><dt>Turn</dt><dd>'+esc(pname(v,seat(v.turn)))+'</dd></dl>')+panel('Trick history','history','<ol class="sp-history">'+history(v)+'</ol>')+panel('Room chat','chat','<div class="sp-chat-log" role="log">'+(arr(v.chat).slice(-100).map(m=>'<p><strong>'+esc(m.name)+'</strong>: '+esc(m.text)+'</p>').join('')||'<p>No room messages.</p>')+'</div><form data-sp-chat><label for="sp-message">Message the room</label><div class="sp-chat-entry"><input id="sp-message" name="message" maxlength="500" '+(chat?'':'disabled')+'><button aria-label="Send message" '+(chat?'':'disabled')+'>Send</button></div></form>'+(chat?'':'<small>Chat requires a qualified room connection.</small>'));
+}
+export function renderSpadesRules(){return '<section class="sp-rules"><h3>Partnership Spades — proposed launch rules</h3><p>Four players form opposite-seat partnerships. Deal 13 cards each; spades are trump. Bid expected tricks, or zero (Nil). Follow the lead suit if possible; otherwise discard or trump. Spades cannot be led until broken unless only spades remain.</p><p>Proposed scoring: successful bid × 10; overtricks add one point and one bag; failed contract loses 10 per bid trick. Ten bags incur −100. Nil is ±100. Target 500. No Blind Nil or card passing. Final edge cases are subject to SP-3.</p>'+btn('print','Print rules')+'</section>';}
+export function renderSpadesTabletop(v=spadesPreviewView()){
+ return '<section class="sp-tabletop" data-sp-tabletop data-game-screen="table"><header class="sp-header"><img class="sp-logo" src="'+SPADES_LOGO+'" alt="BongGoggles Spades"><nav aria-label="Table controls">'+btn('rules','Rules','rules')+btn('settings','Settings','settings')+btn('fullscreen','Full screen')+btn('leave','Leave table','leave-table')+'</nav></header><div class="sp-mode" data-sp-mode>'+(v.preview?'Tabletop preview — not a live match. Rules engine pending.':'Match view')+'</div><div class="sp-preview-tools" data-sp-preview-tools '+(v.preview?'':'hidden')+'>'+btn('next-example','Next display example')+'<span>Explore deal, trick, winner and collection states.</span></div><p class="sp-status" role="status" data-sp-status>'+esc(pname(v,seat(v.turn)))+' · '+esc(v.phase)+'</p><div class="sp-layout"><div data-sp-stage class="sp-stage">'+renderSpadesBoard(v,{animation:v.event})+'</div><aside data-sp-sidebar class="sp-sidebar" aria-label="Room information">'+renderSpadesSidebar(v)+'</aside></div><dialog class="sp-dialog" data-sp-dialog aria-labelledby="sp-dialog-title"><h2 id="sp-dialog-title"></h2><div data-sp-dialog-body></div><form method="dialog"><button type="submit" class="sp-button sp-skin-blank">Close</button></form></dialog></section>';
+}
+export function bindSpadesTabletop(root,{initialView=null,onCommand=null,onAvatar=null,onLeave=null}={}){
+ const host=root.querySelector('[data-sp-tabletop]');if(!host||host.dataset.bound)return null;host.dataset.bound='true';
+ let v=initialView??spadesPreviewView(),selected=null,localAvatar=null,mode='original',step=0,pending=false,epoch=0,alive=true,bid=null,kind='';
+ const auth=typeof onCommand==='function',doc=host.ownerDocument,w=doc.defaultView;
+ const stage=host.querySelector('[data-sp-stage]'),side=host.querySelector('[data-sp-sidebar]'),status=host.querySelector('[data-sp-status]'),dialog=host.querySelector('[data-sp-dialog]'),body=host.querySelector('[data-sp-dialog-body]');
+ const say=s=>{status.textContent=s;},can=c=>!pending&&spadesActionAllowed(v,c,auth);
+ function refresh(animation='',collection=null){
+  const h=hand(v);if(!h.some(c=>c.id===selected))selected=null;
+  const focus=doc.activeElement?.dataset?.spCard,draft=side.querySelector('input')?.value;
+  stage.innerHTML=renderSpadesBoard(v,{selected,localAvatar,order:mode==='original'?h:sortSpadesHand(h,mode),authority:auth,pending,animation,collection});
+  side.innerHTML=renderSpadesSidebar(v,auth,pending);
+  if(draft!==undefined)side.querySelector('input').value=draft;
+  if(focus)Array.from(stage.querySelectorAll('[data-sp-card]')).find(b=>b.dataset.spCard===focus)?.focus();
+  host.querySelector('[data-sp-mode]').textContent=v.preview?'Tabletop preview — not a live match. Rules engine pending.':'Match view';
+  host.querySelector('[data-sp-preview-tools]').hidden=!v.preview;
+ }
+ function update(next){if(!alive||!next||!phases.includes(next.phase))return false;const previous=v;epoch++;pending=false;v=next;refresh(v.event,previous);say(pname(v,seat(v.turn))+' · '+v.phase);return true;}
+ function show(k,t,h){kind=k;dialog.querySelector('h2').textContent=t;body.innerHTML=h;if(!dialog.open)dialog.showModal();}
+ async function send(c){if(!can(c))return false;const rev=++epoch;pending=true;refresh();say('Submitting '+c.type+'…');try{const next=await onCommand(c);if(!alive||rev!==epoch)return false;if(next&&phases.includes(next.phase))update(next);else{pending=false;refresh();say('Command submitted; awaiting match update.');}return true;}catch{if(alive&&rev===epoch){pending=false;refresh();say('Command not confirmed. Try again.');}return false;}}
+ function settings(){show('settings','Table settings','<p>Choose your avatar.</p><div class="sp-avatar-choices">'+avatars.map(a=>'<button type="button" data-sp-avatar="'+a+'" aria-label="'+a+'" aria-pressed="'+(avatar(localAvatar??player(v,seat(v.localSeat)).avatar)===a)+'">'+art('avatar-'+a)+'</button>').join('')+'</div><label><input type="checkbox" data-sp-motion '+(host.classList.contains('sp-reduced')?'checked':'')+'> Reduce motion</label>');}
+ function bidding(){bid=null;show('bid','Choose your bid','<p>'+(v.preview?'Preview only — bids are not submitted.':'Select an authorized bid.')+'</p><div class="sp-bid-grid">'+Array.from({length:14},(_,b)=>'<button type="button" data-sp-bid="'+b+'" aria-label="'+(b===0?'Nil bid':'Bid '+b)+'" '+(!v.preview&&!can({type:'bid',bid:b})?'disabled':'')+'>'+art('button-bid-'+b)+'<span>'+(b===0?'Nil':b)+'</span></button>').join('')+'</div><p data-sp-bid-choice role="status"></p>'+btn('confirm-bid','Confirm bid','blank',true));}
+ const click=async e=>{const b=e.target.closest('button');if(!b||b.disabled||!host.contains(b))return;
+  if(b.dataset.spCard!==undefined){selected=b.dataset.spCard;refresh();say(label(hand(v).find(c=>c.id===selected))+' selected');return;}
+  if(b.dataset.spAvatar!==undefined){localAvatar=avatar(b.dataset.spAvatar);try{onAvatar?.(localAvatar);}catch{say('Avatar preference not saved.');}refresh();settings();return;}
+  if(b.dataset.spBid!==undefined){bid=Number(b.dataset.spBid);body.querySelector('[data-sp-bid-choice]').textContent=bid===0?'Nil selected':'Bid '+bid+' selected';for(const x of body.querySelectorAll('[data-sp-bid]'))x.setAttribute('aria-pressed',String(x===b));body.querySelector('[data-sp-action=confirm-bid]').disabled=false;return;}
+  switch(b.dataset.spAction){
+   case 'next-example':if(v.preview){step=(step+1)%5;update(spadesPreviewView(step));}break;
+   case 'sort':mode=mode==='suit'?'rank':'suit';refresh();say('Hand sorted by '+mode);break;
+   case 'bid':bidding();break;
+   case 'confirm-bid':if(kind==='bid'&&bid!==null){if(v.preview){dialog.close();say('Preview bid '+bid+' selected; no game state changed.');}else if(can({type:'bid',bid})){dialog.close();await send({type:'bid',bid});}}break;
+   case 'play':await send({type:'play',cardId:selected});break;
+   case 'hint':{const legal=hand(v).filter(c=>arr(v.legalCards).includes(c.id));show('hint','Hint','<p>'+esc(v.hint??(legal.length?'Highlighted legal cards: '+legal.map(label).join(', '):'No authorized hint is available in this state.'))+'</p>');break;}
+   case 'settings':settings();break;
+   case 'rules':show('rules','Spades rules',renderSpadesRules());break;
+   case 'print':w.print();break;
+   case 'history':show('history','Trick history','<ol>'+history(v)+'</ol>');break;
+   case 'invite':show('invite','Invite a player',auth&&!v.preview&&arr(v.capabilities).includes('invite')?'<form data-sp-invite><label>Username <input name="username" maxlength="80" required></label><button class="sp-button sp-skin-blank">Send invitation</button></form>':'<p>Invitations require an authenticated multiplayer room.</p>');break;
+   case 'rematch':show('rematch','Rematch',can({type:'rematch'})?'<p>Request another match?</p>'+btn('confirm-rematch','Request rematch','blank'):'<p>Rematch becomes available after a qualified match has finished.</p>');break;
+   case 'confirm-rematch':dialog.close();await send({type:'rematch'});break;
+   case 'fullscreen':try{if(doc.fullscreenElement)await doc.exitFullscreen();else if(host.requestFullscreen)await host.requestFullscreen();else say('Full screen is not supported.');}catch{say('Full screen was not available.');}break;
+   case 'leave':show('leave','Leave the table?','<p>Return to the Spades overview.</p>'+btn('confirm-leave','Leave table','leave-table'));break;
+   case 'confirm-leave':dialog.close();if(onLeave)onLeave();else w.location.assign('/games/spades');break;
+  }
+ };
+ const submit=async e=>{const f=e.target;if(f.matches('[data-sp-chat],[data-sp-invite]')){e.preventDefault();const d=new w.FormData(f),chat=f.matches('[data-sp-chat]');if(await send(chat?{type:'chat',text:String(d.get('message')??'').trim()}:{type:'invite',username:String(d.get('username')??'').trim()})){if(chat)side.querySelector('input').value='';else dialog.close();}}};
+ const change=e=>{if(e.target.matches('[data-sp-motion]'))host.classList.toggle('sp-reduced',e.target.checked);};
+ host.addEventListener('click',click);host.addEventListener('submit',submit);host.addEventListener('change',change);refresh(v.event);
+ return {update,dispose(){alive=false;epoch++;host.removeEventListener('click',click);host.removeEventListener('submit',submit);host.removeEventListener('change',change);delete host.dataset.bound;}};
+}
+const mountedRoutes=new WeakMap();
+export function renderSpadesRoute(root,w){
+ const path=w.location.pathname.replace(/\/+$/,'');
+ const old=mountedRoutes.get(root);if(old&&old.path!==path){old.binding?.dispose();mountedRoutes.delete(root);delete root.dataset.spRoute;}
+ if(!/^\/games\/spades(?:\/(?:table|rules|play))?$/.test(path))return false;
+ if(root.dataset.spRoute===path&&root.querySelector('[data-sp-route]'))return true;
+ root.dataset.spRoute=path;root.dataset.state='ready';
+ if(path.endsWith('/table')){root.innerHTML='<main id="main-content" class="sp-fullscreen" data-sp-route>'+renderSpadesTabletop()+'</main>';mountedRoutes.set(root,{path,binding:bindSpadesTabletop(root)});}
+ else{mountedRoutes.set(root,{path,binding:null});root.innerHTML='<main id="main-content" class="sp-fullscreen sp-landing" data-sp-route><img class="sp-logo" src="'+SPADES_LOGO+'" alt="BongGoggles Spades"><h1>Four-player partnership Spades</h1><nav><a href="/games">All games</a> · <a href="/games/spades">Overview</a> · <a href="/games/spades/table">Tabletop preview</a> · <a href="/games/spades/rules">Rules</a></nav>'+(path.endsWith('/rules')?renderSpadesRules():'<p>Vintage cannabis lounge tabletop preview. No account or wallet required. Gameplay is not yet released; authoritative rules and local play are subsequent milestones.</p>')+'</main>';root.querySelector('[data-sp-action=print]')?.addEventListener('click',()=>w.print());}
+ return true;
+}

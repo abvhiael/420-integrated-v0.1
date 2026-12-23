@@ -1,0 +1,89 @@
+/* SP-2: scoped tabletop and original approved artwork. */
+.sp-fullscreen,.sp-tabletop{min-height:100dvh;color:#fff1d6;background:#25140f;font-family:Georgia,serif}
+.sp-fullscreen *,.sp-tabletop *{box-sizing:border-box}
+.sp-tabletop{padding:clamp(8px,1.2vw,18px);background:linear-gradient(#150b0655,#150b0677),url('/assets/games/spades/spades-wallpaper.png') center/cover fixed;--card:clamp(42px,6.5vw,94px)}
+.sp-tabletop button,.sp-tabletop input,.sp-landing button{font:inherit;color:inherit;min-width:0}
+.sp-tabletop button,.sp-landing button{border:1px solid #c59a50;border-radius:6px;background:#302016;color:#fff1d6;padding:7px 10px;cursor:pointer}
+.sp-tabletop button:disabled{opacity:.55;cursor:not-allowed}
+.sp-tabletop button:focus-visible,.sp-tabletop input:focus-visible,.sp-landing a:focus-visible{outline:3px solid #ffdf84;outline-offset:2px}
+.sp-header{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.sp-logo{width:clamp(150px,23vw,330px);height:clamp(65px,10vh,100px);object-fit:contain;filter:drop-shadow(0 3px 5px #000)}
+.sp-header nav,.sp-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.sp-tabletop .sp-button{background-color:#3a2119;background-size:100% 100%;background-repeat:no-repeat;min-height:40px;font-weight:bold;text-shadow:0 1px 3px #000;padding:8px 12px}
+.sp-tabletop .sp-skin-blank{background-image:url('/assets/games/spades/ui/button-skin-green.png')}
+.sp-tabletop .sp-skin-bid{background-image:url('/assets/games/spades/ui/button-bid-normal.png')}
+.sp-tabletop .sp-skin-play{background-image:url('/assets/games/spades/ui/button-play-normal.png')}
+.sp-tabletop .sp-skin-bid:hover:not(:disabled){background-image:url('/assets/games/spades/ui/button-bid-hover.png')}
+.sp-tabletop .sp-skin-bid:active:not(:disabled){background-image:url('/assets/games/spades/ui/button-bid-pressed.png')}
+.sp-tabletop .sp-skin-bid:disabled{background-image:url('/assets/games/spades/ui/button-bid-disabled.png')}
+.sp-tabletop .sp-skin-play:hover:not(:disabled){background-image:url('/assets/games/spades/ui/button-play-hover.png')}
+.sp-tabletop .sp-skin-play:active:not(:disabled){background-image:url('/assets/games/spades/ui/button-play-pressed.png')}
+.sp-tabletop .sp-skin-play:disabled{background-image:url('/assets/games/spades/ui/button-play-disabled.png')}
+.sp-tabletop .sp-skin-hint{background-image:url('/assets/games/spades/ui/button-hint.png')}
+.sp-tabletop .sp-skin-history{background-image:url('/assets/games/spades/ui/button-history.png')}
+.sp-tabletop .sp-skin-invite{background-image:url('/assets/games/spades/ui/button-invite.png')}
+.sp-tabletop .sp-skin-rematch{background-image:url('/assets/games/spades/ui/button-rematch.png')}
+.sp-tabletop .sp-skin-rules{background-image:url('/assets/games/spades/ui/button-rules.png')}
+.sp-tabletop .sp-skin-settings{background-image:url('/assets/games/spades/ui/button-settings.png')}
+.sp-tabletop .sp-skin-leave-table{background-image:url('/assets/games/spades/ui/button-leave-table.png')}
+.sp-tabletop :is(.sp-skin-bid,.sp-skin-play,.sp-skin-hint,.sp-skin-history,.sp-skin-invite,.sp-skin-rematch,.sp-skin-rules,.sp-skin-settings,.sp-skin-leave-table){color:transparent;text-shadow:none;min-width:90px}
+.sp-tabletop .sp-skin-leave-table{min-width:110px}
+.sp-mode,.sp-status,.sp-preview-tools{max-width:1700px;margin:4px auto;text-align:center;background:#1e140eea;border:1px solid #9a7947;border-radius:6px;padding:6px;font-size:.9rem}
+.sp-preview-tools{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}.sp-preview-tools[hidden]{display:none}
+.sp-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,24%);gap:12px;max-width:1800px;margin:auto;align-items:start}
+.sp-stage,.sp-sidebar{min-width:0}
+.sp-board{isolation:isolate;position:relative;display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2.7fr) minmax(100px,1fr);grid-template-areas:'. north .' 'west center east' 'south south south' 'hand hand hand';grid-template-rows:auto minmax(200px,1fr) auto auto;gap:8px;min-height:clamp(420px,65vh,740px);padding:clamp(8px,1vw,16px)}
+.sp-mat{position:absolute;z-index:-1;inset:8% 0 8%;border-radius:45%;background:url('/assets/games/spades/ui/table-mat-red.png') center/100% 100% no-repeat;opacity:.73;pointer-events:none}
+.sp-seat{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:4px}
+.sp-seat-top{grid-area:north}.sp-seat-bottom{grid-area:south}.sp-seat-left{grid-area:west}.sp-seat-right{grid-area:east}
+.sp-player{max-width:100%;width:clamp(132px,15vw,230px);min-height:64px;display:flex;align-items:center;gap:5px;padding:7px;background:#241711ed url('/assets/games/spades/ui/player-panel-dynamic.png') center/100% 100% no-repeat;border:1px solid #ac884f;border-radius:9px;box-shadow:0 3px 6px #0009}
+.sp-active .sp-player{outline:2px solid #d7ed79;box-shadow:0 0 12px #bbeb6d80}
+.sp-portrait{width:clamp(34px,4vw,60px);aspect-ratio:1;position:relative;flex-shrink:0}
+.sp-avatar,.sp-frame{width:100%;height:100%;object-fit:contain}.sp-frame{position:absolute;inset:0}
+.sp-player-data{min-width:0;display:grid;gap:2px;font-size:clamp(.65rem,1vw,.9rem);color:#fff2d7;text-shadow:0 1px 3px #000;overflow-wrap:anywhere}
+.sp-player-data small{font-size:.72em;color:#f4d898}.sp-player-data strong{font-size:1.05em}
+.sp-backs{display:flex;justify-content:center;max-width:100%;min-width:0;padding:0 3px}
+.sp-backs .sp-card{width:clamp(15px,2.5vw,36px);flex:0 1 auto;margin-left:-9px;min-width:0}.sp-backs .sp-card:first-child{margin-left:0}
+.sp-seat-left .sp-backs,.sp-seat-right .sp-backs{flex-wrap:wrap}
+.sp-card{display:block;aspect-ratio:5/7;object-fit:contain;user-select:none;max-width:100%;height:auto;width:100%}
+.sp-center{grid-area:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));justify-items:center;align-items:center;min-width:0;gap:2px;min-height:clamp(200px,32vh,370px)}
+.sp-trick{width:min(100%,var(--card));aspect-ratio:5/7;border:1px dashed #dbb56e;border-radius:5px;background:#290c1566;display:grid;place-items:center;color:#f7d78a}
+.sp-trick-top{grid-column:2;grid-row:1}.sp-trick-bottom{grid-column:2;grid-row:3}.sp-trick-left{grid-column:1;grid-row:2}.sp-trick-right{grid-column:3;grid-row:2}
+.sp-winner{outline:3px solid #eed87b;box-shadow:0 0 15px #ffdf86;background-image:url('/assets/games/spades/ui/trick-highlight-turn-gold.png');background-size:100% 100%}
+.sp-trump{grid-column:2;grid-row:2;text-align:center;display:grid;justify-items:center;font-size:clamp(.62rem,1.2vw,.95rem);font-weight:bold;color:#ffe5a7;background:#1c1210d9;border-radius:8px;padding:4px}
+.sp-trump img{width:24px}
+.sp-hand{grid-area:hand;min-width:0;display:flex;justify-content:center;align-items:end;padding:7px 0;min-height:90px}
+.sp-tabletop .sp-hand-card{flex:0 1 var(--card);width:var(--card);max-width:var(--card);padding:0;background:none;border:0;border-radius:6px;transition:transform .15s;position:relative;transform-origin:bottom center}
+.sp-hand-card+.sp-hand-card{margin-left:clamp(-27px,-1.8vw,-10px)}
+.sp-hand-card:nth-child(-n+4){transform:rotate(-3deg)}.sp-hand-card:nth-last-child(-n+4){transform:rotate(3deg)}
+.sp-hand-card[aria-pressed=true]{transform:translateY(-9px);z-index:2;outline:2px solid #ffda75}
+.sp-hand-card.sp-legal{outline:2px solid #bce77b;outline-offset:-2px}.sp-hand-card[aria-pressed=true].sp-legal{outline:3px solid #e4f98c;outline-offset:1px}
+.sp-actions{padding:8px;background:#21130de8;border:1px solid #b08c51;border-radius:10px}
+.sp-sidebar{display:grid;gap:6px}.sp-panel{background:#211711f5;border:1px solid #a38350;border-radius:9px;padding:10px;min-width:0;overflow-wrap:anywhere}
+.sp-panel-scoreboard{background-image:url('/assets/games/spades/ui/background-scoreboard.png')}.sp-panel-current-hand{background-image:url('/assets/games/spades/ui/background-current-hand.png')}.sp-panel-game-details{background-image:url('/assets/games/spades/ui/background-game-details.png')}.sp-panel-history{background-image:url('/assets/games/spades/ui/background-history.png')}.sp-panel-chat{background-image:url('/assets/games/spades/ui/background-chat.png')}
+.sp-panel{background-size:100% 100%;background-repeat:no-repeat}
+.sp-panel h2{font-size:1rem;margin:0 0 6px;color:#f9d994}.sp-panel table{width:100%;border-collapse:collapse;font-size:.85rem}
+.sp-panel th,.sp-panel td{text-align:left;padding:3px;color:#fff0cb}.sp-panel dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px;margin:0;font-size:.83rem}.sp-panel dd{margin:0;text-align:right}
+.sp-history,.sp-chat-log{max-height:105px;overflow-y:auto;font-size:.84rem;margin:4px 0}.sp-history{padding-left:20px}.sp-chat-log p{margin:3px 0}
+.sp-chat-entry{display:flex;gap:3px}.sp-chat-entry input{width:100%;background:#1b130e;border:1px solid #c39c5f;border-radius:5px;padding:6px}.sp-chat-entry button{background:#325023 url('/assets/games/spades/ui/button-skin-green.png') center/100% 100%}
+.sp-panel label,.sp-panel small{font-size:.78rem}
+.sp-dialog{background:#261711 url('/assets/games/spades/ui/background-dialog.png') center/100% 100%;color:#fff0cf;border:2px solid #d4b16b;border-radius:12px;padding:20px;max-width:min(94vw,600px);max-height:85dvh;overflow:auto}
+.sp-dialog::backdrop{background:#000b}.sp-dialog h2{margin-top:0;color:#f5d798}.sp-dialog form{margin-top:12px}.sp-dialog input:not([type=checkbox]){background:#24180f;color:#fff1d6;border:1px solid #c39c5f;padding:8px}
+.sp-avatar-choices,.sp-bid-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}.sp-avatar-choices img{width:100%;max-width:64px}.sp-bid-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.sp-bid-grid img{width:100%;max-width:40px}.sp-bid-grid button{padding:4px}.sp-bid-grid span{display:block;font-size:.7rem}.sp-dialog button[aria-pressed=true]{outline:2px solid #dded7f}
+.sp-landing{padding:24px;background:linear-gradient(#20150bd9,#20150bd9),url('/assets/games/spades/spades-wallpaper.png') center/cover fixed}.sp-landing a{color:#ffe1a0}.sp-rules{max-width:70ch;line-height:1.5}
+.sp-board[data-sp-animation=deal] .sp-hand-card{animation:sp-deal .42s ease-out}.sp-board[data-sp-animation=place] .sp-trick .sp-card{animation:sp-deal .28s ease-out}.sp-board[data-sp-animation=collect] .sp-center{animation:sp-collect .35s ease-in-out}.sp-board[data-sp-animation=winner] .sp-winner{animation:sp-glow .6s ease-out}
+@keyframes sp-deal{from{opacity:.15;translate:0 -14px}to{opacity:1;translate:0 0}}@keyframes sp-collect{0%{scale:1;opacity:.55}50%{scale:.93}100%{scale:1;opacity:1}}@keyframes sp-glow{from{filter:brightness(1.6)}to{filter:brightness(1)}}
+.sp-reduced *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.sp-tabletop *{animation:none!important;transition:none!important}}
+@media(max-width:1000px){.sp-layout{grid-template-columns:minmax(0,1fr)}.sp-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-panel-chat{grid-column:1/-1}}
+@media(max-width:600px){.sp-tabletop{--card:clamp(34px,11vw,62px);padding:6px}.sp-board{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(165px,1fr) auto auto;gap:4px;min-height:0;padding:4px}.sp-player{width:100%;padding:4px;gap:2px;flex-direction:column;text-align:center;min-height:84px}.sp-seat-top .sp-player,.sp-seat-bottom .sp-player{width:min(100%,180px);flex-direction:row;min-height:50px}.sp-portrait{width:28px}.sp-player-data{font-size:.67rem}.sp-backs .sp-card{width:15px;margin-left:-7px}.sp-center{min-height:165px}.sp-hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;justify-items:center;align-items:center;padding:5px 0}.sp-tabletop .sp-hand-card{width:100%;max-width:54px;margin:0;transform:none}.sp-hand-card[aria-pressed=true]{transform:translateY(-4px)}.sp-sidebar{grid-template-columns:1fr}.sp-panel-chat{grid-column:auto}.sp-bid-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sp-mat{inset:9% 0 19%}.sp-header nav{gap:3px}.sp-tabletop .sp-button{min-height:44px}}
+@media print{.sp-tabletop:has(.sp-dialog[open] .sp-rules) :is(.sp-header,.sp-mode,.sp-preview-tools,.sp-status,.sp-layout){display:none}.sp-dialog[open]:has(.sp-rules){position:static;color:#000;background:#fff;max-width:none;max-height:none;border:0}.sp-dialog[open]:has(.sp-rules) button,.sp-landing button,.sp-landing nav{display:none}.sp-landing{background:#fff;color:#000}}
+
+/* Collect the previous public trick toward its winning seat, without retaining private state. */
+.sp-center{position:relative}
+.sp-collection{position:absolute;inset:0;z-index:3;pointer-events:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));justify-items:center;align-items:center;--dx:0px;--dy:0px}
+.sp-collector-top{--dy:-90px}.sp-collector-bottom{--dy:90px}.sp-collector-left{--dx:-100px}.sp-collector-right{--dx:100px}
+.sp-collect-card{width:min(100%,var(--card));animation:sp-card-collect .42s ease-in forwards}
+@keyframes sp-card-collect{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15);visibility:hidden}}
+.sp-reduced .sp-collection{display:none}
+@media(prefers-reduced-motion:reduce){.sp-collection{display:none}}

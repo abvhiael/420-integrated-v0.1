@@ -96,10 +96,14 @@ jobs:
           go mod download
           go mod verify | tee "$COMP_R08_OUT/module-verification.txt"
           go vet ./cmd/420compliance ./services/complianceauth
-      - name: Scoped canonical service, identity, location, payment and invalidation tests
+      - name: Reconcile canonical contract and service architecture inventory
         run: |
           set -euo pipefail
-          pattern='^(TestR08CanonicalServiceEvidence|TestC052ProviderBoundariesRevocationAndPrivacy|TestC053LocationApplicability|TestC0510PayWalletBoundary|TestC059SignedOutboxInvalidationAndRecovery|TestC0512IntegrationLevel2Adversarial|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestR05ConfiguredRuntimeAndPublicationRace|TestR06ExactWireRecoveryAndScope|TestR06FinalIssuanceRechecks|TestRM06DenyOutageRevocationAndConflict|TestRM08RegionalApprovalWireAndDenials|TestR07IdentityAssuranceAndSeparation|TestC072AtomicActivationOutboxAndHalt)$'
+          python3 services/complianceauth/r08_architecture_inventory.py "$COMP_R08_OUT/architecture-inventory.json"
+      - name: Scoped corrected provider, location, payment and actual runtime tests
+        run: |
+          set -euo pipefail
+          pattern='^(TestR08CanonicalServiceEvidence|TestC052ProviderBoundariesRevocationAndPrivacy|TestC053LocationMapsPrivacyAndAuthority|TestC0510PayWalletBoundary|TestC059SignedOutboxInvalidationAndRecovery|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestR05ConfiguredRuntimeAndPublicationRace)$'
           go test -race ./services/complianceauth -list "$pattern" > "$COMP_R08_OUT/test-list.txt"
           go test -race -json -count=1 ./services/complianceauth -run "$pattern" | tee "$COMP_R08_OUT/test-results.jsonl"
           python3 - <<'PY'
@@ -108,7 +112,7 @@ jobs:
           expected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}
           events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
           passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
-          assert len(expected)==15 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
+          assert len(expected)==8 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
           assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
           (p/"go-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
           print("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")

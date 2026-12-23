@@ -145,8 +145,10 @@ func(a r03EvalAuthority) VerifyApprovalContext(ctx context.Context,policy,review
 func(a r03EvalAuthority) VerifyEvidenceContext(ctx context.Context,r EvaluationRequest,now time.Time)(Evidence,error){
  token,_:=ctx.Value(r03TokenKey{}).(string)
  if token==""||r.TenantID!=a.b.scope.Tenant{return Evidence{},ErrUnauthorized}
+ binding,ok:=ctx.Value(r06IdentityKey{}).(r06IdentityState)
+ if !ok||binding.identity.Scope.Tenant!=r.TenantID||!digestValid(binding.identity.Scope.Binding)||!time.Now().UTC().Before(binding.identity.ExpiresAt){return Evidence{},ErrUnauthorized}
  v,e:=r03Call[Evidence](ctx,a.b,"verify-evidence",struct{Token string;Request EvaluationRequest;Now time.Time}{token,r,now})
- if e!=nil||r08Digest(v)!=r.FactsDigest||a.b.r08Authorize(ctx,r08EvidencePurpose(r.Action),struct{CredentialDigest string;Request EvaluationRequest}{Digest([]byte(token)),r},v)!=nil{return Evidence{},ErrUnauthorized};return v,nil
+ if e!=nil||r08Digest(v)!=r.FactsDigest||a.b.r08Authorize(ctx,r08EvidencePurpose(r.Action),struct{CredentialDigest string;Service R06ServiceIdentity;Request EvaluationRequest}{Digest([]byte(token)),binding.identity,r},v)!=nil{return Evidence{},ErrUnauthorized};return v,nil
 }
 
 // Compose the canonical local retention/tombstone/hold gate with the independently

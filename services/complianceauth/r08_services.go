@@ -5,6 +5,7 @@ import (
  "crypto/ed25519"
  "encoding/json"
  "time"
+ locationmodel "github.com/420integrated/420-integrated/location/model"
 )
 
 // R08 adds independent provider signatures to the existing authenticated
@@ -19,7 +20,7 @@ type R08ServiceTrust struct {
 type R08ServiceConfig map[string]R08ServiceTrust
 var r08ServiceIDs=map[string]string{
  "Identity":"420/service/identity/v1","Verify":"420/service/verify/v1",
- "Registry":"420/service/protocol-registry/v1","Location":"420Location",
+ "Registry":"420/service/protocol-registry/v1","Location":locationmodel.ServiceID,
  "Wallet":"420/service/wallet/v1","Pay":"420/service/pay/v1",
  "Notifications":"420/service/notifications/v1",
 }
@@ -69,7 +70,8 @@ func r08RegistryBytes(p r08RegistryProof)[]byte{p.Signature=nil;v,_:=json.Marsha
 func r08ServiceBytes(p r08ServiceProof)[]byte{p.Signature=nil;v,_:=json.Marshal(struct{Domain string;Proof r08ServiceProof}{"420compliance/r08/service-evidence/v1",p});return v}
 func r08Services(purpose string)[]string{
  switch purpose{
- case "service-identity","human-identity","operation-identity":return []string{"Identity"}
+ case "service-identity","human-identity":return []string{"Identity"}
+ case "operation-identity":return []string{"Identity","Verify","Location"}
  case "evaluation":return []string{"Identity","Verify","Location"}
  case "payment-reference":return []string{"Identity","Verify","Location","Wallet","Pay"}
  case "regional-discovery":return []string{"Verify","Location"}

@@ -1,0 +1,66 @@
+{
+  "schema": "420compliance-comp-r05-closeout/v1",
+  "milestone": "COMP-R05",
+  "status": "CLOSED_CONTROLLED_POLICY_ENGINE_AND_CONFIGURED_RUNTIME_SCOPE",
+  "pr": 1759,
+  "qualified_sha": "1ba275fcf1e862dafd0ab0191bb2a2089e5386ee",
+  "reviewed_head_sha": "830f8c7a683d9ab92b5521ac2fee956e26f0afe0",
+  "merge_sha": "609e542ea3a1773b6d2226a9ebfac04eacecd73b",
+  "closeout_main_sha": "538cf88cf1632e1d8c24a086a1b345d10dd2af12",
+  "verified_pr_files": 23,
+  "closeout_docs_only": true,
+  "qualification": {
+    "distinct_top_level": 26,
+    "subtests": 135,
+    "required_skipped": 0,
+    "required_failed": 0,
+    "original": {
+      "implementation_sha": "c7d0a8743b9f22ae43d6538e374bf5d0f1788d14",
+      "run": 51404778256,
+      "job": 158833196433,
+      "artifact": 17694026312,
+      "top_level": 25,
+      "subtests": 135,
+      "zip_sha256": "87697f6b71bcfa08330b36668a376a2d2b0bd3b348cf59569dc8edd6f2ad82b9"
+    },
+    "final": {
+      "run": 51406139342,
+      "job": 158837945069,
+      "artifact": 17692828424,
+      "top_level": 14,
+      "subtests": 87,
+      "zip_sha256": "9ea20fd5813bb35ba771c7d758c9cc3dd6c7f0468b26dd1edd89835a5e573eac"
+    },
+    "inherited": {
+      "top_level": 12,
+      "subtests": 48,
+      "from_run": 51404778256,
+      "inheritance": "Final targeted retry explicitly scoped to affected evaluator, runtime and receipt paths; unchanged policy component tests retained."
+    },
+    "archive": {
+      "commit": "8a0026056b1a8f1f0044f9f33d8a304975efe677",
+      "path": "qualification/1ba275fcf1e862dafd0ab0191bb2a2089e5386ee/comp-r05",
+      "retention_run": 51407029425,
+      "retention_job": 158841047396,
+      "original_internal_checksums": 17,
+      "outer_checksums": 28,
+      "independent_zip_readback": "BOTH_SHA256_MATCH",
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "acceptance_register_blob": "97b0a8816a887706c98497ad57fe4cb6b5fba07d",
+  "ledger_blob": "3829b214321bb239e6eb66e9fa77740b2b8ed081",
+  "external_gates": {
+    "runtime": "Explicit Operational.PolicyPreparation profile; existing legacy boolean-only signed path unchanged; separately authorized safety recovery unchanged.",
+    "actual_current_law_collection": "C09.3_OPEN",
+    "legal_review": "INDEPENDENT_HUMAN_REVIEW_REQUIRED",
+    "payment_partner_acceptance": "OPEN",
+    "archive_scope": "Encrypted append-only local storage and independent witness protocol; deployed immutable retention and managed key lifecycle remain open.",
+    "policy_activation": false,
+    "production_enabled": false,
+    "external_c09_c10": "OPEN",
+    "full_disaster_recovery": "OPEN"
+  },
+  "next": "COMP-R06",
+  "production_release": false
+}

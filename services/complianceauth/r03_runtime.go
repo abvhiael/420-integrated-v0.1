@@ -122,7 +122,7 @@ func(g *r03RecoveryGate) CanServe(ctx context.Context,scope string,generation ui
  if e:=(r03BoundIdentity{g.managed,g.dsnDigest}).VerifyServiceIdentity(ctx);e!=nil{return false,ErrR03Dependency}
  ok,e:=g.external.CanServe(ctx,scope,generation);if e!=nil||!ok{return false,ErrR03Dependency}
  signed,e:=g.external.ReadSigned(ctx,scope);if e!=nil||signed.Checkpoint.Generation+1!=generation{return false,ErrR03Dependency}
- f,e:=g.durable.Load(ctx,scope);if e!=nil||!ValidPublicationFence(f,time.Now().UTC())||!r03SameFence(f,signed.Checkpoint.Fence){return false,ErrR03Dependency}
+ f,e:=g.durable.Load(ctx,scope);if e!=nil||!ValidPublicationFence(f,time.Now().UTC())||!r03SameFence(f,signed.Checkpoint.Fence)||r11CheckServing(ctx,g.durable.DB,g.external,signed.Checkpoint,generation)!=nil{return false,ErrR03Dependency}
  ok,e=g.external.CanServe(ctx,scope,generation);if e!=nil||!ok||ctx.Err()!=nil{return false,ErrR03Dependency};return true,nil
 }
 func r03SameFence(a,b PublicationFence)bool{a.ExpiresAt=a.ExpiresAt.UTC();b.ExpiresAt=b.ExpiresAt.UTC();return a==b}

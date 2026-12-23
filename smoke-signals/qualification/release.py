@@ -3,7 +3,7 @@
 Operator owns the release root; secrets and DB backups are never packaged.
 The caller stops/starts the supervised process around a pointer change.
 """
-import argparse, gzip, hashlib, json, os, pathlib, re, shutil, subprocess, tarfile, tempfile
+import argparse, gzip, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tarfile, tempfile
 
 MAX_PACKAGE=128*1024*1024
 SOURCE=re.compile(r"[0-9a-f]{40}")
@@ -16,7 +16,7 @@ def file_hash(path):
     with path.open("rb") as stream:return hashlib.file_digest(stream,"sha256").hexdigest()
 def run(*cmd,cwd=None):return subprocess.check_output(cmd,cwd=cwd,text=True).strip()
 def valid_path(name):
-    return (name in {"bin/smoke-signals","publication.json","release.json"} or
+    return (name in {"bin/smoke-signals","publication.json","release.json","operator/runtime_grants.sql"} or
         name.startswith("dist/") and all(re.fullmatch(r"[A-Za-z0-9_.-]+",part) and part not in {".",".."} for part in name.split("/")))
 def required(condition,message):
     if not condition:raise ValueError(message)
@@ -49,11 +49,14 @@ def build(source,output):
     with tempfile.TemporaryDirectory(prefix="ss18-build-") as tmp:
         root=pathlib.Path(tmp);(root/"bin").mkdir()
         binary=root/"bin/smoke-signals"
-        subprocess.check_call(["bash",str(source/"smoke-signals/qualification/build_backend.sh"),str(binary)],cwd=source)
+        subprocess.check_call(["bash",str(source/"smoke-signals/qualification/build_backend.sh"),str(binary)],cwd=source,stdout=sys.stderr)
         meta=run("go","version","-m",str(binary))
         required("go1.26.12" in meta and "vcs.revision="+sha in meta and "vcs.modified=false" in meta,"binary build binding mismatch")
         result=run("python3",str(source/"smoke-signals/qualification/qualify_artwork.py"),"--build",str(root/"dist"),cwd=source)
         (root/"publication.json").write_text(json.dumps(json.loads(result),sort_keys=True)+"\n")
+        grants=source/"smoke-signals/qualification/runtime_grants.sql"
+        if grants.is_file():
+            (root/"operator").mkdir();shutil.copyfile(grants,root/"operator/runtime_grants.sql")
         files={}
         for p in sorted(root.rglob("*")):
             if not p.is_file():continue
@@ -89,6 +92,7 @@ def install(root,package,expected):
                 path.chmod(0o555 if name=="bin/smoke-signals" else 0o444)
         _,rid=verify_tree(stage)
         target=releases/rid
+        required(not target.is_symlink(),"release target symlink")
         if target.exists():
             _,existing=verify_tree(target);required(existing==rid,"existing release mismatch")
         else:os.rename(stage,target)

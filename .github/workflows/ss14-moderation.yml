@@ -1,0 +1,67 @@
+name: SS-14 focused moderation, privacy and safety qualification
+on:
+  push:
+    branches: ['feature/smoke-signals-ss14']
+    paths:
+      - '.github/workflows/ss14-moderation.yml'
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preflight changed Go source syntax
+        run: |
+          set -euo pipefail
+          gofmt -e services/smoke-signals/moderation*.go services/smoke-signals/profile.go services/smoke-signals/publishing.go services/smoke-signals/communities.go services/smoke-signals/social.go services/smoke-signals/rewards.go services/smoke-signals/sponsored.go cmd/smoke-signals/main.go > /dev/null
+      - name: Qualify moderation, affected visibility and least privilege
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss14-moderation"; mkdir -p "$d"
+          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^(TestSS14(CaseLifecycleAndPrivacy|CommunityAndAbuseReview)|TestSS04(RestrictedRuntimeGrants|PostgreSQLPublicationsAndVisibility)|TestSS13CommunityLifecycle|TestSS10RewardSource)$' | tee "$d/postgres.txt"
+          test "$(grep -c -- '--- PASS:' "$d/postgres.txt")" -eq 6
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+      - name: Verify affected safety module and publication
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss14-moderation"
+          node --test smoke-signals/web/core/safety.test.mjs | tee "$d/wallet.txt"
+          node --check smoke-signals/web/core/shell.mjs
+          python -m pip install Pillow==11.3.0
+          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss14-dist" > "$d/publication.json"
+          test -f "$RUNNER_TEMP/ss13-dist/core/safety.mjs"
+          test ! -f "$RUNNER_TEMP/ss13-dist/core/communities.test.mjs"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum postgres.txt wallet.txt publication.json source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss14-moderation-evidence
+          path: ${{ runner.temp }}/ss14-moderation
+          if-no-files-found: error

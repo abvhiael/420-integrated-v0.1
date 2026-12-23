@@ -1,0 +1,87 @@
+name: 420Compliance COMP-R06 evidence retention
+on:
+  push:
+    branches: ['qualification-evidence']
+    paths: ['.github/workflows/retain-comp-r06.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: qualification-evidence
+  cancel-in-progress: false
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QUALIFIED: 5b1d75057283b468cc4160de2c80667b5bc7f980
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Preserve original artifacts and execution records
+        run: |
+          set -euo pipefail
+          root=/tmp/r06-retain
+          mkdir -p "$root"
+          retain() {
+            local label="$1" run="$2" job="$3" artifact="$4" digest="$5" sha="$6" conclusion="$7"
+            local p="$root/$label"
+            mkdir -p "$p/members"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$p/run.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$p/job.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$p/artifact.json"
+            jq -e --arg sha "$sha" --arg conclusion "$conclusion" '.head_sha==$sha and .status=="completed" and .conclusion==$conclusion' "$p/run.json" >/dev/null
+            jq -e --argjson run "$run" --arg conclusion "$conclusion" '.run_id==$run and .conclusion==$conclusion' "$p/job.json" >/dev/null
+            jq -e --arg sha "$sha" --arg digest "sha256:$digest" '.workflow_run.head_sha==$sha and .digest==$digest and .expired==false' "$p/artifact.json" >/dev/null
+            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$p/job.log"
+            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$p/original.zip"
+            printf '%s  %s\n' "$digest" "$p/original.zip" | sha256sum -c -
+            unzip -q "$p/original.zip" -d "$p/members"
+            (cd "$p/members" && sha256sum -c SHA256SUMS)
+            test "$(head -n1 "$p/members/checkout.txt")" = "$sha"
+          }
+          retain original 51418437853 158880448898 17699905853 9a58923befa0ae3595618891ae1dfb1b18c8022f16b006e0284ac41517688a7d 29714c2166e8c82a5e91226d169c39c8e3a8da1c failure
+          retain corrective 51419491829 158884104465 17697669058 9d7d2fe8e54b770b1da0dfd6cd9c48ea8db9b4f9b31e728b5e1f9974be7f2c5c "$QUALIFIED" success
+          python3 - <<'PY'
+          import json,pathlib,re,os
+          p=pathlib.Path('/tmp/r06-retain')
+          orig=p/'original'/'members'; final=p/'corrective'/'members'
+          go=json.loads((orig/'go-summary.json').read_text())
+          py=json.loads((final/'python-summary.json').read_text())
+          assert len(go['top_level'])==33 and len(go['subtests'])==86 and go['skipped']==0
+          assert py['tests']==6 and py['skipped']==0 and py['implementation_sha']==os.environ['QUALIFIED']
+          old=(orig/'python-results.txt').read_text(); new=(final/'python-results.txt').read_text()
+          passed=lambda s: re.findall(r'^(.+?) \.\.\. ok$',s,re.M)
+          assert len(passed(old))==11 and len(passed(new))==6 and not set(passed(old))&set(passed(new))
+          assert 'FAILED (errors=3)' in old and new.rstrip().endswith('OK')
+          assert (orig/'rm06-vector.json').read_bytes()==(final/'rm06-vector.json').read_bytes()
+          assert (orig/'rm08-vector.json').read_bytes()==(final/'rm08-vector.json').read_bytes()
+          assert 'exact production source unchanged' in (final/'inherited-evidence.txt').read_text().lower()
+          manifest={'schema':'420compliance-comp-r06-retention/v1','qualified_sha':os.environ['QUALIFIED'],'original':{'run':51418437853,'job':158880448898,'artifact':17699905853,'conclusion':'failure','go_tests':33,'go_subtests':86,'python_passed':11,'python_fixture_errors':3},'corrective':{'run':51419491829,'job':158884104465,'artifact':17697669058,'conclusion':'success','python_passed':6,'go_evidence':'inherited unchanged production source'},'consolidated':{'go_tests':33,'go_subtests':86,'python_tests':17,'unresolved_test_failures':0},'scope':'REPOSITORY_INTERFACE_AND_RECEIPT_HARDENING','production_release':False,'operational_gates':'C09/C10 and COMP-R11 remain open'}
+          (p/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+          PY
+          (cd "$root" && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Publish append-only evidence and verify repository readback
+        run: |
+          set -euo pipefail
+          dest="qualification/$QUALIFIED/comp-r06"
+          test ! -e "$dest"
+          mkdir -p "$(dirname "$dest")"
+          cp -a /tmp/r06-retain "$dest"
+          git add -- "$dest"
+          git config user.name qualification-evidence
+          git config user.email qualification-evidence@users.noreply.github.com
+          git commit -m "evidence(compliance): retain COMP-R06 original and corrective qualification [skip ci]"
+          archive="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor "$archive" FETCH_HEAD
+          mkdir -p /tmp/r06-readback
+          git archive "$archive" "$dest" | tar -x -C /tmp/r06-readback
+          cd "/tmp/r06-readback/$dest"
+          sha256sum -c SHA256SUMS
+          printf '%s  %s\n' 9a58923befa0ae3595618891ae1dfb1b18c8022f16b006e0284ac41517688a7d original/original.zip 9d7d2fe8e54b770b1da0dfd6cd9c48ea8db9b4f9b31e728b5e1f9974be7f2c5c corrective/original.zip | sha256sum -c -
+          echo "ARCHIVE_COMMIT=$archive"

@@ -1,0 +1,21 @@
+{
+  "two_actual_scoped_sessions": true,
+  "profile_ui": true,
+  "draft": true,
+  "carousel_upload": 2,
+  "carousel_navigation": true,
+  "image_alt": true,
+  "publish": true,
+  "second_account_read": true,
+  "like": true,
+  "save": true,
+  "comment": true,
+  "mobile_no_horizontal_overflow": true,
+  "layout_widths": [
+    390,
+    320,
+    768,
+    1440
+  ],
+  "page_errors": 0
+}

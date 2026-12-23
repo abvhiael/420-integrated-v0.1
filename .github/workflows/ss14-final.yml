@@ -1,0 +1,116 @@
+name: SS-14 final targeted qualification
+on:
+  push:
+    branches: ['feature/smoke-signals-ss14']
+    paths:
+      - '.github/workflows/ss14-final.yml'
+permissions:
+  contents: read
+jobs:
+  safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Changed backend safety and privacy boundaries
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss14-safety"; mkdir -p "$d"
+          go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^(TestSS14(CaseLifecycleAndPrivacy|CommunityAndAbuseReview)|TestSS04RestrictedRuntimeGrants|TestSS13CommunityLifecycle|TestSS08MessengerPrivacy|TestSS12PremiumIsolationAndImmutableTerms)$' | tee "$d/backend.txt"
+          test "$(grep -c -- '--- PASS:' "$d/backend.txt")" -eq 6
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum backend.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss14-safety-final
+          path: ${{ runner.temp }}/ss14-safety
+          if-no-files-found: error
+  authority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Canonical authority composition and actual SSO moderation
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss14-authority"; mkdir -p "$d"
+          go test -tags ss14_authority -count=1 -v -timeout 3m ./internal/smokesafety -run '^TestSS14CanonicalAuthorityReadComposition$' | tee "$d/authority.txt"
+          grep -q -- '--- PASS: TestSS14CanonicalAuthorityReadComposition' "$d/authority.txt"
+          go test -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^TestSS14ActualSSOModerationHTTP$' | tee "$d/http.txt"
+          grep -q -- '--- PASS: TestSS14ActualSSOModerationHTTP' "$d/http.txt"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum authority.txt http.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss14-authority-final
+          path: ${{ runner.temp }}/ss14-authority
+          if-no-files-found: error
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Safety UI and corrected publication output
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss14-publication"; mkdir -p "$d"
+          node --test smoke-signals/web/core/safety.test.mjs | tee "$d/ui.txt"
+          node --check smoke-signals/web/core/shell.mjs
+          python -m pip install Pillow==11.3.0
+          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss14-dist" > "$d/publication.json"
+          test -f "$RUNNER_TEMP/ss14-dist/core/safety.mjs"
+          test ! -f "$RUNNER_TEMP/ss14-dist/core/safety.test.mjs"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum ui.txt publication.json source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss14-publication-final
+          path: ${{ runner.temp }}/ss14-publication
+          if-no-files-found: error

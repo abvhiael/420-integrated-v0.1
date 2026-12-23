@@ -1,0 +1,56 @@
+name: SmokeSignals
+options:
+  deploymentTarget:
+    iOS: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CURRENT_PROJECT_VERSION: '1'
+    MARKETING_VERSION: '0.1.0'
+targets:
+  SmokeSignals:
+    type: application
+    platform: iOS
+    sources: [SmokeSignals]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.integrated420.smokesignals
+        INFOPLIST_FILE: SmokeSignals/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: SmokeSignals/SmokeSignals.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: SmokeSignals/Simulator.entitlements
+  SmokeSignalsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [SmokeSignalsTests]
+    dependencies:
+      - target: SmokeSignals
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.integrated420.smokesignals.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/SmokeSignals.app/SmokeSignals
+        BUNDLE_LOADER: $(TEST_HOST)
+  SmokeSignalsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [SmokeSignalsUITests]
+    dependencies:
+      - target: SmokeSignals
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.integrated420.smokesignals.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: SmokeSignals
+schemes:
+  SmokeSignals:
+    build:
+      targets:
+        SmokeSignals: all
+    test:
+      targets:
+        - SmokeSignalsTests
+        - SmokeSignalsUITests

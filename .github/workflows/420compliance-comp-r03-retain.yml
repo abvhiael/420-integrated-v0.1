@@ -1,4 +1,4 @@
-name: 420Compliance COMP-R03 evidence retention only
+name: 420Compliance COMP-R03 supplemental evidence retention only
 on:
   push:
     branches: ['implementation/comp-r03-runtime']
@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
-      QUALIFIED: d8765540ca08380e06313c355ce8816f0cef4e6f
+      QUALIFIED: aeebcdf9b96160d6d257b675fe1b5d102a8d6e89
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -24,81 +24,56 @@ jobs:
           persist-credentials: true
           lfs: false
           submodules: false
-      - name: Retain exact original runtime and inherited boundary evidence
+      - name: Retain exact successful supplemental artifact
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p /tmp/r03-retain
-          while read -r label sha run job artifact digest status; do
-            p="/tmp/r03-retain/$label"
-            mkdir -p "$p"
-            gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$p/run.json"
-            jq -e --arg sha "$sha" --arg status "$status" '.head_sha==$sha and .conclusion==$status' "$p/run.json"
-            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$p/job.json"
-            jq -e --arg status "$status" '.conclusion==$status' "$p/job.json"
-            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$p/job.log"
-            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$p/original.zip"
-            printf '%s  %s\n' "$digest" "$p/original.zip" | sha256sum -c -
-          done <<'RECORDS'
-          first-static-failure 355639c09165c38fe0d9ac7e884e4774c5960f57 51378964737 158743376305 17682880592 e0897ee7fccfe5e5fb35a4e7f71fdd91a2c5b88f580087b0fcd032418910e497 failure
-          inherited-boundaries b69e52cf29bd57496a5620958e99c2a9fb02101c 51379623670 158745650568 17680998803 a10ad8e550dfe1b4c68f0bdd0eebd95c63db45b7d364ba684f112d91b0a2332a failure
-          final-runtime d8765540ca08380e06313c355ce8816f0cef4e6f 51380313563 158748032749 17683341139 17c84afa1f35a34b1556a932f508c1af7349b24fbbe47954e64ad98bef9d22c1 success
-          RECORDS
+          p=/tmp/r03-supplement
+          mkdir -p "$p"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/51381626780" > "$p/run.json"
+          jq -e --arg sha "$QUALIFIED" '.head_sha==$sha and .conclusion=="success"' "$p/run.json"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/158752614935" > "$p/job.json"
+          jq -e '.conclusion=="success"' "$p/job.json"
+          gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/158752614935/logs" > "$p/job.log"
+          gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/artifacts/17682403663/zip" > "$p/original.zip"
+          printf '%s  %s\n' '4b86986d9835fc0335630c5e9f72a4ef5c9d98cf418be574200edac081d46d88' "$p/original.zip" | sha256sum -c -
           python3 - <<'PY'
           import hashlib,json,pathlib,zipfile,os
-          p=pathlib.Path('/tmp/r03-retain')
-          records={}
-          for label in ['first-static-failure','inherited-boundaries','final-runtime']:
-              d=p/label
-              with zipfile.ZipFile(d/'original.zip') as z:
-                  names=z.namelist()
-                  assert len(names)==len(set(names))
-                  assert all('/' not in n and n not in {'.','..'} for n in names)
-                  checks={}
-                  for line in z.read('SHA256SUMS').decode().splitlines():
-                      h,n=line.split();n=n.removeprefix('./')
-                      assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h,n
-                      checks[n]=h
-                  assert set(checks)==set(names)-{'SHA256SUMS'}
-                  run=json.loads((d/'run.json').read_text())
-                  assert z.read('checkout.txt').decode().splitlines()[0]==run['head_sha']
-                  r={'implementation_sha':run['head_sha'],'run':run['id'],'run_conclusion':run['conclusion'],'original_zip_sha256':hashlib.sha256((d/'original.zip').read_bytes()).hexdigest(),'original_members':checks}
-                  if 'test-results.jsonl' in names:
-                      events=[json.loads(x) for x in z.read('test-results.jsonl').splitlines()]
-                      r['passing_top_level']=[x['Test'] for x in events if x.get('Action')=='pass' and 'Test' in x and '/' not in x['Test']]
-                      r['passing_subtests']=[x['Test'] for x in events if x.get('Action')=='pass' and '/' in x.get('Test','')]
-                      r['failed_tests']=[x['Test'] for x in events if x.get('Action')=='fail' and 'Test' in x]
-                      r['skipped_tests']=[x.get('Test','package') for x in events if x.get('Action')=='skip']
-                      assert not r['skipped_tests']
-                  if label=='inherited-boundaries':
-                      assert len(r['passing_top_level'])==16 and len(r['passing_subtests'])==64 and r['failed_tests']==['TestR03OperationalCompositionAndIndependentRecovery']
-                  if label=='final-runtime':
-                      assert len(checks)==14 and set(r['passing_top_level'])=={'TestR03OperationalCompositionAndIndependentRecovery','TestR03PublicOnlyConfigurationAndLifecycle'} and not r['failed_tests']
-                      assert b'PASS static binary, identical staging hashes' in z.read('package-result.txt')
-                      assert b'51379623670 / 158745650568' in z.read('inherited-evidence.txt')
-                      assert json.loads(z.read('container-health.json'))['Operational'] is False
-                  z.extractall(d/'members')
-              records[label]=r
-          inherited=[x for x in records['inherited-boundaries']['passing_top_level'] if not x.startswith('TestR03')]
-          assert len(inherited)==15
-          manifest={'schema':'420compliance-comp-r03-retention/v1','qualified_sha':os.environ['QUALIFIED'],'records':records,'inherited_shared_top_level':inherited,'inherited_shared_subtests':64,'final_runtime_top_level':2,'total_distinct_passing_top_level':17,'scope':'REPOSITORY_RUNTIME_COMPOSITION_ONLY','deployed_external_authorities':'NOT_CERTIFIED','production_release':'NOT_GRANTED'}
+          p=pathlib.Path('/tmp/r03-supplement')
+          with zipfile.ZipFile(p/'original.zip') as z:
+              names=z.namelist()
+              assert len(names)==len(set(names))==10
+              assert all('/' not in n and n not in {'.','..'} for n in names)
+              checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split();n=n.removeprefix('./')
+                  assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h,n
+                  checks[n]=h
+              assert len(checks)==9 and set(checks)==set(names)-{'SHA256SUMS'}
+              assert z.read('checkout.txt').decode().splitlines()[0]==os.environ['QUALIFIED']
+              report=json.loads(z.read('test-summary.json'))
+              assert report['top_level']==['TestR03DatabaseAvailabilityAndInterruptedCollection'] and report['skipped']==0
+              assert b'PASS: application and independent recovery PostgreSQL login outages' in z.read('test-results.jsonl')
+              assert b'd8765540ca08380e06313c355ce8816f0cef4e6f' in z.read('inherited-evidence.txt')
+              z.extractall(p/'members')
+          manifest={'schema':'420compliance-comp-r03-supplement-retention/v1','implementation_sha':os.environ['QUALIFIED'],'run':51381626780,'job':158752614935,'artifact_id':17682403663,'original_zip_sha256':hashlib.sha256((p/'original.zip').read_bytes()).hexdigest(),'original_members':checks,'result':'PASS','test':report,'runtime_package_inherited_from':'d8765540ca08380e06313c355ce8816f0cef4e6f','previous_archive_commit':'7c9b4d47cdc243f8cfed21783ee14a76a8dcbe71','deployed_external_authorities':'NOT_CERTIFIED','release_permission':False}
           (p/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
           PY
-          (cd /tmp/r03-retain && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
-      - name: Append and independently read back permanent archive
+          (cd "$p" && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Append archive and verify remote committed bytes
         shell: bash
         run: |
           set -euo pipefail
-          dest="qualification/$QUALIFIED/comp-r03"
+          dest="qualification/$QUALIFIED/comp-r03-supplement"
           test ! -e "$dest"
           mkdir -p "$dest"
-          cp -a /tmp/r03-retain/. "$dest/"
+          cp -a /tmp/r03-supplement/. "$dest/"
           git add -f -- "$dest"
           while read -r digest name; do
             name="${name#./}"
             test "$(git show ":$dest/$name" | sha256sum | cut -d' ' -f1)" = "$digest"
           done < "$dest/SHA256SUMS"
-          git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "evidence(compliance): retain COMP-R03 original runtime and inherited boundary evidence [skip ci]"
+          git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "evidence(compliance): retain COMP-R03 supplemental database and worker qualification [skip ci]"
           archive="$(git rev-parse HEAD)"
           git push origin HEAD:refs/heads/qualification-evidence
           git fetch origin refs/heads/qualification-evidence
@@ -107,6 +82,6 @@ jobs:
             name="${name#./}"
             test "$(git show "$archive:$dest/$name" | sha256sum | cut -d' ' -f1)" = "$digest"
             printf 'VERIFIED %s %s\n' "$digest" "$name"
-          done < /tmp/r03-retain/SHA256SUMS
-          test "$(git show "$archive:$dest/SHA256SUMS" | sha256sum | cut -d' ' -f1)" = "$(sha256sum /tmp/r03-retain/SHA256SUMS | cut -d' ' -f1)"
+          done < /tmp/r03-supplement/SHA256SUMS
+          test "$(git show "$archive:$dest/SHA256SUMS" | sha256sum | cut -d' ' -f1)" = "$(sha256sum /tmp/r03-supplement/SHA256SUMS | cut -d' ' -f1)"
           printf 'ARCHIVE_COMMIT=%s\n' "$archive"

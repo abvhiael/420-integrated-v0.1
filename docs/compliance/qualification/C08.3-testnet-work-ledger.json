@@ -224,11 +224,14 @@
   },
   "repository_identity_signing": {
     "milestone": "COMP-R07",
-    "status": "QUALIFIED_CONTROLLED_IDENTITY_SIGNING_CORRECTION_READY_FOR_MERGE",
+    "status": "CLOSED_CONTROLLED_IDENTITY_SIGNING_CORRECTION_SCOPE",
     "acceptance_register": "docs/compliance/qualification/COMP-R07-acceptance.json",
     "qualified_sha": "386d88b425628d90b0d202472aec2a0e16e55e61",
     "archive_commit": "b91e009ec68b9db7d6f558b9ff32afe1fd578080",
     "external_authority_acceptance": "OPEN",
-    "release_permission": false
+    "release_permission": false,
+    "merged_sha": "f199f16508cc25e7de540fc92dd027032c1a6a5b",
+    "pr": 1762,
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY"
   }
 }

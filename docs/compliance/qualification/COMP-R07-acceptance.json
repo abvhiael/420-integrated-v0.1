@@ -1,7 +1,7 @@
 {
   "schema": "420compliance-comp-r07-acceptance/v1",
   "milestone": "COMP-R07",
-  "status": "QUALIFIED_CONTROLLED_IDENTITY_SIGNING_CORRECTION_READY_FOR_MERGE",
+  "status": "CLOSED_CONTROLLED_IDENTITY_SIGNING_CORRECTION_SCOPE",
   "scope": "CONTROLLED_REPOSITORY_IDENTITY_SIGNING_CORRECTION",
   "qualified_sha": "386d88b425628d90b0d202472aec2a0e16e55e61",
   "criteria": [
@@ -141,7 +141,12 @@
     "external_workers_builds": "Final qualified commit reports four unrelated failed external Cloudflare Workers Builds checks: 420-integrated-explorer, 420-integrated-status, doobtube, reeferreview. No connected Cloudflare controls; no cancellation claimed."
   },
   "closeout": {
-    "disposition": "QUALIFIED_REPOSITORY_SCOPE_ONLY_PENDING_MERGE",
+    "pr": 1762,
+    "merged_sha": "f199f16508cc25e7de540fc92dd027032c1a6a5b",
+    "reviewed_head_sha": "a29721c55a87c2aa8f682cd72f90cda3fc5b3b64",
+    "verified_pr_files": 17,
+    "merge_tree_matches_reviewed_head": true,
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
     "next_milestone": "COMP-R08",
     "production_release": false
   }

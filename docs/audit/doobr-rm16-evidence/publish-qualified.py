@@ -1,5 +1,5 @@
 """Publish only the already-qualified RM16 static distribution; no runtime activation; exact owner-authorized placeholder DNS migration only."""
-import os,json,urllib.request,urllib.error,urllib.parse,pathlib,hashlib,time,re,ipaddress
+import os,json,urllib.request,urllib.error,urllib.parse,pathlib,hashlib,time,re,ipaddress,subprocess,fnmatch
 ROOT=pathlib.Path("web/doobr/dist")
 CANDIDATE="7d7c37d429f38c81b2cbf626fa9b9d25335e886e"
 DOMAIN="doobr.420integrated.org"
@@ -128,6 +128,7 @@ for label,identifier in candidates:
         if not exact:
             dns_issue="direct zone ID does not identify the exact active 420integrated.org zone";break
         zone=identifier
+        zone_account=(details.get("account") or {}).get("id") or account
         records=list_all(f"/zones/{zone}/dns_records?"+urllib.parse.urlencode({"name":DOMAIN}))
         records=[r for r in records if r.get("name")==DOMAIN]
         out["canonicalDnsInventory"]=[{"type":r.get("type"),"proxied":r.get("proxied"),"matchesQualifiedTarget":r.get("type")=="CNAME" and r.get("content","").rstrip(".").lower()=="doobr.pages.dev"} for r in records]
@@ -322,6 +323,100 @@ def exact_placeholder(r):
             and address in ipaddress.IPv6Network("100::/64")
             and not any(meta.get(k) for k in ("auto_added","managed_by_apps","managed_by_argo_tunnel"))
             and not r.get("locked") and bool(re.fullmatch(r"[0-9a-fA-F]{32}",str(r.get("id","")))))
+# Identify the retained legacy DOOBr public build and its exact Worker binding.
+LEGACY="70ec12d2dd2c64cd84ace9c7b5bacd8d3212441c"
+worker_domains_path=f"/accounts/{zone_account}/workers/domains"
+worker_routes_path=f"/zones/{zone}/workers/routes"
+worker_domain=None
+worker_routes=[]
+detached_domain=False
+detached_routes=[]
+domain_credential=None
+route_credential=None
+def legacy_identity():
+    checks=[]
+    for public_path,file in (("/","index.html"),("/styles.css","styles.css"),("/coverage-ui.mjs","coverage-ui.mjs")):
+        historical=subprocess.check_output(["git","show",LEGACY+":web/doobr/"+file])
+        wanted=hashlib.sha256(historical).hexdigest()
+        try:
+            raw,headers=request(DOMAIN,public_path)
+            got=hashlib.sha256(raw).hexdigest()
+            checks.append({"path":public_path,"legacySha256":wanted,"observedSha256":got,"matched":got==wanted})
+        except (ValueError,urllib.error.URLError,TimeoutError,OSError) as err:
+            checks.append({"path":public_path,"matched":False,"error":type(err).__name__})
+    out["legacySiteIdentification"]={"commit":LEGACY,"checks":checks,"matched":all(x["matched"] for x in checks)}
+    record()
+    print("RM16_LEGACY_SITE_IDENTITY",json.dumps(out["legacySiteIdentification"]))
+    return out["legacySiteIdentification"]["matched"]
+def read_with_credentials(path,operation,order):
+    for credential in order:
+        try:return api(path,credential=credential,operation=operation),credential
+        except CFError:continue
+    return None,None
+def inspect_routing():
+    global worker_domain,worker_routes,domain_credential,route_credential
+    out["routingInspection"]={}
+    report=out["routingInspection"]
+    j,domain_credential=read_with_credentials(worker_domains_path+"?"+urllib.parse.urlencode({"hostname":DOMAIN,"zone_id":zone}),"inspect exact Worker custom domain",(token,DNS_TOKEN))
+    domains=None if j is None else [x for x in j["result"] if x.get("hostname")==DOMAIN and x.get("zone_id")==zone]
+    report["workerCustomDomains"]={"read":domains is not None,"bindings":[{k:x.get(k) for k in ("hostname","service","environment","enabled","previews_enabled")} for x in (domains or [])]}
+    j,route_credential=read_with_credentials(worker_routes_path,"inspect zone Worker routes",(DNS_TOKEN,token))
+    def applies(r):
+        pattern=r.get("pattern","").lower().split("://",1)[-1].split("/",1)[0]
+        return fnmatch.fnmatchcase(DOMAIN,pattern)
+    applicable=None if j is None else [r for r in j["result"] if applies(r)]
+    report["workerRoutes"]={"read":applicable is not None,"matching":[{k:r.get(k) for k in ("pattern","script")} for r in (applicable or [])]}
+    rules=[]
+    for phase in ("http_request_origin","http_request_redirect","http_request_dynamic_redirect","http_request_transform","http_request_late_transform","http_config_settings"):
+        rulepath=f"/zones/{zone}/rulesets/phases/{phase}/entrypoint"
+        j,used=read_with_credentials(rulepath,"inspect routing rules "+phase,(DNS_TOKEN,token))
+        if j is None:
+            rules.append({"phase":phase,"read":False});continue
+        items=(j.get("result") or {}).get("rules",[])
+        relevant=[]
+        for rule in items:
+            expr=str(rule.get("expression","")).lower()
+            if rule.get("enabled",True) and (DOMAIN in expr or ("http.host" not in expr and "http.request.full_uri" not in expr)):
+                relevant.append({"action":rule.get("action"),"exactHostnameMentioned":DOMAIN in expr,"expressionSha256":hashlib.sha256(expr.encode()).hexdigest()})
+        rules.append({"phase":phase,"read":True,"potentiallyRelevant":relevant})
+    report["routingRules"]=rules
+    record()
+    print("RM16_ROUTING_INSPECTION",json.dumps(report))
+    if domains is None or applicable is None:fail("Worker routing inventory unavailable; exact binding must be inspected before migration")
+    if len(domains)>1:fail("ambiguous Worker custom domain binding")
+    def dedicated(name):
+        return isinstance(name,str) and bool(re.fullmatch(r"(?:420[-_])?doobr(?:[-_](?:web|public|site|production|prod|static|frontend|website|info|informational|app|worker))*",name.lower()))
+    if domains:
+        binding=domains[0]
+        if not dedicated(binding.get("service")) or binding.get("previews_enabled") is True or binding.get("enabled") is False:
+            fail("custom domain is not an unambiguous dedicated DOOBr production binding")
+        worker_domain=binding
+    for r in applicable:
+        if r.get("script") is None:continue
+        if r.get("pattern","").lower() not in (DOMAIN+"/*","https://"+DOMAIN+"/*","http://"+DOMAIN+"/*") or not dedicated(r.get("script")):
+            fail("shared or non-DOOBr Worker route matches canonical hostname; no routing changed")
+        worker_routes.append(r)
+    if not worker_domain and not worker_routes:fail("legacy site confirmed but no dedicated Worker binding identified")
+    if any(r.get("exactHostnameMentioned") for phase in rules for r in phase.get("potentiallyRelevant",[]) if r.get("action") in ("route","rewrite","redirect","execute")):
+        fail("explicit hostname routing rule needs separate inspection; no routing changed")
+def exact_domain_binding():
+    if not worker_domain:return None
+    return api(worker_domains_path+"/"+worker_domain["id"],credential=domain_credential,operation="recheck exact legacy Worker custom domain")["result"]
+def restore_legacy_routing():
+    if detached_domain:
+        existing=api(worker_domains_path+"?"+urllib.parse.urlencode({"hostname":DOMAIN,"zone_id":zone}),credential=domain_credential,operation="inspect rollback custom domain")["result"]
+        if any(x.get("hostname")==DOMAIN for x in existing):raise ValueError("concurrent custom domain; rollback refused")
+        payload={k:worker_domain[k] for k in ("hostname","service","zone_id","environment") if worker_domain.get(k) is not None}
+        payload.update(enabled=worker_domain.get("enabled",True),previews_enabled=worker_domain.get("previews_enabled",False))
+        api(worker_domains_path,"PUT",payload,credential=domain_credential,operation="restore exact legacy Worker custom domain")
+    if detached_routes:
+        existing=api(worker_routes_path,credential=route_credential,operation="inspect rollback Worker routes")["result"]
+        for r in detached_routes:
+            if any(x.get("pattern")==r["pattern"] for x in existing):raise ValueError("concurrent Worker route; rollback refused")
+            api(worker_routes_path,"POST",{"pattern":r["pattern"],"script":r["script"]},credential=route_credential,operation="restore exact legacy Worker route")
+    if detached_domain or detached_routes:
+        out["rollback"]["legacyRoutingRestored"]=True
+        record()
 if records and not matching(records):
     if len(records)!=1 or not exact_placeholder(records[0]):
         out["placeholderQualification"]={"passed":False,"reason":"not one unmanaged proxied AAAA discard-prefix placeholder"};record()
@@ -330,7 +425,10 @@ if records and not matching(records):
     out["placeholderQualification"]={"passed":False,"addressClass":"IPv6 discard prefix 100::/64","proxy":True,"exactName":DOMAIN,"fingerprint":fingerprint(original)}
     record()
     if not current_public_status():
-        fail("existing canonical hostname may serve an existing service; no record changed")
+        identified=legacy_identity()
+        inspect_routing()
+        if not identified:fail("existing hostname does not exactly match retained legacy DOOBr build; no record changed")
+        out["placeholderQualification"]["legacyPublicSiteIdentified"]=True
     # Preserve the exact non-routable placeholder body, including metadata
     # required to restore it. Never archive a real origin, API credentials or IDs.
     old_body=body_for(original)
@@ -342,7 +440,7 @@ if records and not matching(records):
 def rollback():
     # Only reverse a change made by this invocation and only if the expected
     # target is still present. Do not overwrite concurrent changes.
-    if not (created_association or changed_dns):return
+    if not (created_association or changed_dns or detached_domain or detached_routes):return
     out["rollback"]={"attempted":True};record()
     try:
         current=inventory()
@@ -354,17 +452,30 @@ def rollback():
             if attached:
                 api(domain_path+"/"+urllib.parse.quote(DOMAIN,safe=""),"DELETE",operation="rollback exact Pages association")
         current=inventory()
-        if original:
+        if detached_domain:
             if matching(current):
-                api(dns_path+"/batch","POST",{"deletes":[{"id":current[0]["id"]}],"posts":[old_body]},operation="rollback exact AAAA placeholder")
-            elif not current:
-                api(dns_path,"POST",old_body,operation="restore exact AAAA placeholder")
-            elif len(current)!=1 or body_for(current[0])!=old_body:
+                api(dns_path+"/"+current[0]["id"],"DELETE",operation="remove exact migration CNAME before restoring Worker custom domain")
+            elif current and (not original or len(current)!=1 or body_for(current[0])!=old_body):
                 raise ValueError("concurrent DNS change; rollback refused")
+            restore_legacy_routing()
             restored=inventory()
-            if len(restored)!=1 or body_for(restored[0])!=old_body:raise ValueError("restored placeholder readback mismatch")
-        elif changed_dns and matching(current):
-            api(dns_path+"/"+current[0]["id"],"DELETE",operation="rollback exact newly created CNAME")
+            if not restored and original:
+                api(dns_path,"POST",old_body,operation="restore exact AAAA placeholder")
+            restored=inventory()
+            if len(restored)!=1 or not exact_placeholder(restored[0]):raise ValueError("restored Worker placeholder readback mismatch")
+        else:
+            if original:
+                if matching(current):
+                    api(dns_path+"/batch","POST",{"deletes":[{"id":current[0]["id"]}],"posts":[old_body]},operation="rollback exact AAAA placeholder")
+                elif not current:
+                    api(dns_path,"POST",old_body,operation="restore exact AAAA placeholder")
+                elif len(current)!=1 or body_for(current[0])!=old_body:
+                    raise ValueError("concurrent DNS change; rollback refused")
+                restored=inventory()
+                if len(restored)!=1 or body_for(restored[0])!=old_body:raise ValueError("restored placeholder readback mismatch")
+            elif changed_dns and matching(current):
+                api(dns_path+"/"+current[0]["id"],"DELETE",operation="rollback exact newly created CNAME")
+            restore_legacy_routing()
         out["rollback"]["passed"]=True
     except (CFError,ValueError,urllib.error.URLError,TimeoutError,OSError) as err:
         out["rollback"]["passed"]=False
@@ -375,6 +486,23 @@ try:
     current=inventory()
     if sorted(map(fingerprint,current))!=sorted(map(fingerprint,records)):
         fail("canonical DNS changed since inspection; no record changed")
+    # Recheck exact binding snapshots before changing any routing.
+    if worker_domain:
+        if exact_domain_binding()!=worker_domain:fail("legacy Worker custom domain changed concurrently")
+    if worker_routes:
+        latest=api(worker_routes_path,credential=route_credential,operation="recheck exact legacy Worker routes")["result"]
+        if any(r not in latest for r in worker_routes):fail("legacy Worker route changed concurrently")
+    if worker_domain:
+        api(worker_domains_path+"/"+worker_domain["id"],"DELETE",credential=domain_credential,operation="detach exact legacy DOOBr Worker custom domain")
+        detached_domain=True
+        out["legacyWorkerDomainDetached"]=True;record()
+    for r in worker_routes:
+        api(worker_routes_path+"/"+r["id"],"DELETE",credential=route_credential,operation="detach exact legacy DOOBr Worker route")
+        detached_routes.append(r)
+        out["legacyWorkerRoutesDetached"]=len(detached_routes);record()
+    current=inventory()
+    if current and not matching(current) and not (original and len(current)==1 and body_for(current[0])==old_body):
+        fail("unexpected DNS inventory after legacy routing detach")
     if domain is None:
         # Associate first as required by Pages. The API may also create DNS.
         api(domain_path,"POST",{"name":DOMAIN},operation="Pages custom domain association")
@@ -385,7 +513,7 @@ try:
     if matching(current):
         if original:changed_dns=True
         out["dnsCreated"]=False
-    elif original and len(current)==1 and fingerprint(current[0])==fingerprint(original):
+    elif original and len(current)==1 and body_for(current[0])==old_body and current[0].get("id")==original.get("id"):
         # Cloudflare batch writes execute in a single database transaction.
         # Delete only the inspected record and create only the canonical CNAME.
         # Preserve the original DNS metadata for a compensating rollback.
@@ -393,7 +521,7 @@ try:
         changed_dns=True
         out["dnsReplaced"]=True
         out["dnsCreated"]=True
-    elif not current and not original:
+    elif not current and (not original or detached_domain or detached_routes):
         api(dns_path,"POST",target,operation="create exact canonical CNAME")
         changed_dns=True
         out["dnsCreated"]=True
@@ -417,6 +545,12 @@ try:
     problem=poll(DOMAIN,24)
     if problem:fail("canonical domain not independently verified: "+problem)
     if not matching(inventory()):fail("canonical CNAME changed during HTTPS qualification")
+    if detached_domain:
+        remaining=api(worker_domains_path+"?"+urllib.parse.urlencode({"hostname":DOMAIN,"zone_id":zone}),credential=domain_credential,operation="verify no legacy Worker domain after cutover")["result"]
+        if any(x.get("hostname")==DOMAIN for x in remaining):fail("legacy Worker custom domain still present")
+    if detached_routes:
+        remaining=api(worker_routes_path,credential=route_credential,operation="verify no detached legacy Worker routes")["result"]
+        if any(x.get("pattern")==r["pattern"] for x in remaining for r in detached_routes):fail("legacy Worker route still present")
     final_project=api(PAGES+"/doobr")["result"]
     if (final_project.get("canonical_deployment") or {}).get("id")!=actual["id"]:
         fail("qualified Pages production deployment changed during canonical qualification")

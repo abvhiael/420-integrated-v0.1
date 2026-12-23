@@ -10,12 +10,12 @@ jobs:
   publish:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    # Owner authorized exact verified placeholder replacement and canonical publication.
+    # Inspect legacy DOOBr content and migrate only exact qualified routing bindings.
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 32
+          fetch-depth: 64
           persist-credentials: true
       - name: Retain qualified source and successful browser job
         env:

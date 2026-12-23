@@ -37,7 +37,7 @@ jobs:
           d="$RUNNER_TEMP/ss15-projection-isolation"; mkdir -p "$d"
           go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^(TestSS15ScopedProjectionRecovery|TestSS15ProjectionScopeIndependence)$' | tee "$d/projection.txt"
           test "$(grep -c -- '--- PASS:' "$d/projection.txt")" -eq 2
-          go build ./cmd/smoke-signals
+          go build -o "$RUNNER_TEMP/ss15-smoke-signals" ./cmd/smoke-signals
           git rev-parse HEAD > "$d/source.txt"
           (cd "$d" && sha256sum projection.txt source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4

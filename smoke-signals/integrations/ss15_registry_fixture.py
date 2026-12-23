@@ -14,6 +14,9 @@ def keccak(value):
 assert cast("chain-id") == "31337"
 operator = json.loads(cast("rpc", "eth_accounts"))[0]
 paths = ["contracts/src/apps/ProtocolRegistry.sol","contracts/src/smoke-signals/SmokeSignalsApplication420.sol"]
+pay_path=os.environ.get("SS12_DEPLOYMENT")
+if pay_path:
+    paths += ["contracts/src/arbitration/"+x+".sol" for x in ["ArbitrationPolicyRegistry420","ArbitrationCaseRegistry420","ArbitrationRulingRegistry420","ArbitrationRouter420"]]
 queue = [src/p for p in paths]
 seen = set()
 while queue:
@@ -43,11 +46,30 @@ manifest=keccak("SS15 disposable qualified release manifest")
 metadata=keccak("SS15 disposable public curation")
 dependency=keccak("SS15 disposable approved dependency inventory")
 interface=keccak("SS15 immutable release descriptor interface")
-registry=deploy(paths[0]+":ProtocolRegistry",operator)
+pay=json.loads(pathlib.Path(pay_path).read_text()) if pay_path else None
+registry=pay["Registry"] if pay else deploy(paths[0]+":ProtocolRegistry",operator)
 application=deploy(paths[1]+":SmokeSignalsApplication420",manifest)
 send(registry,"approveServiceId(bytes32,bytes32)",sid,manifest)
 receipt=send(registry,"publishRegisteredService(bytes32,address,bytes32,uint32,bool,uint8,bytes32,bytes32,bytes32)",sid,application,metadata,"1","true","2",manifest,dependency,interface)
 cast("rpc","anvil_mine","0x45","0x0")
 genesis=json.loads(cast("rpc","eth_getBlockByNumber","0x0","false"))["hash"].lower()
 pin=dict(ServiceID=sid,Implementation=application,CodeHash=keccak(code(application)),CodeSHA256=sha(code(application)),MetadataHash=metadata,ManifestHash=manifest,DependencyRoot=dependency,InterfaceHash=interface,Version=1,ComponentType=2)
-print(json.dumps(dict(Registry=registry,RegistryCodeSHA256=sha(code(registry)),GenesisHash=genesis,ChainID="0x7a69",Application=pin,Operator=operator,RegistryRuntimeHash=keccak(code(registry)),RegistrationTx=receipt["transactionHash"],Topics=[keccak("ServiceVersionPublished(bytes32,uint32,address,bytes32,bytes32,bool)"),keccak("ServiceRegistrationProfilePublished(bytes32,uint32,uint8,bytes32,bytes32,bytes32)"),keccak("ServiceDeprecated(bytes32,uint32)")]),indent=2))
+result=dict(Registry=registry,RegistryCodeSHA256=sha(code(registry)),GenesisHash=genesis,ChainID="0x7a69",Application=pin,Operator=operator,RegistryRuntimeHash=keccak(code(registry)),RegistrationTx=receipt["transactionHash"],Topics=[keccak("ServiceVersionPublished(bytes32,uint32,address,bytes32,bytes32,bool)"),keccak("ServiceRegistrationProfilePublished(bytes32,uint32,uint8,bytes32,bytes32,bytes32)"),keccak("ServiceDeprecated(bytes32,uint32)")])
+
+if pay:
+    policy=deploy(paths[2]+":ArbitrationPolicyRegistry420",operator)
+    cases=deploy(paths[3]+":ArbitrationCaseRegistry420",operator,policy)
+    rulings=deploy(paths[4]+":ArbitrationRulingRegistry420",cases)
+    send(cases,"bindRulingRegistry(address)",rulings)
+    router=deploy(paths[5]+":ArbitrationRouter420",policy,cases,rulings)
+    domain=keccak("SS15 disposable authorized Pay dispute domain")
+    send(policy,"setPolicy(bytes32,address,address,uint64,uint64,uint8,bool)",domain,operator,operator,"3600","3600","1","true")
+    services={}
+    for label,service,impl in [("pay","0x8022a5ff6f504ce53f03289567dc832e338cbb1860789511320c33ede2265ecf",pay["Router"]),("arbitration","0x3c925caa77f1fdd3fe292edc38e20abca108462e3ca9511bd358efbe10eaf126",router)]:
+        desc=keccak("SS15 disposable service "+label)
+        send(registry,"approveServiceId(bytes32,bytes32)",service,desc)
+        send(registry,"publishRegisteredService(bytes32,address,bytes32,uint32,bool,uint8,bytes32,bytes32,bytes32)",service,impl,metadata,"1","true","1",desc,dependency,interface)
+        services[label]=dict(ServiceID=service,Implementation=impl,CodeHash=keccak(code(impl)),CodeSHA256=sha(code(impl)),MetadataHash=metadata,ManifestHash=desc,DependencyRoot=dependency,InterfaceHash=interface,Version=1,ComponentType=1)
+    cast("rpc","anvil_mine","0x45","0x0")
+    result.update(Services=services,ArbitrationCaseRegistry=cases,ArbitrationCaseCodeSHA256=sha(code(cases)),PayDisputeDomain=domain,Policy=policy,Rulings=rulings)
+print(json.dumps(result,indent=2))

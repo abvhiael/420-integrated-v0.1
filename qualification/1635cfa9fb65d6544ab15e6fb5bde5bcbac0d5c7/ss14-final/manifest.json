@@ -1,0 +1,28 @@
+{
+  "source": "1635cfa9fb65d6544ab15e6fb5bde5bcbac0d5c7",
+  "run": 51227912931,
+  "artifacts": [
+    {
+      "id": "17619221057",
+      "name": "ss14-safety-final",
+      "sha256": "13c94c559e0b7f1268b9ae18d876b4c56dd5296d3a0c7061c74eb9784e539352"
+    },
+    {
+      "id": "17617693685",
+      "name": "ss14-authority-final",
+      "sha256": "a10d707107b65c5b8245b52ab570968b04416c070ff6eb381d6d79f5350bd849"
+    },
+    {
+      "id": "17617139579",
+      "name": "ss14-publication-final",
+      "sha256": "2a1c9a1c7ff433f50fcda750315b8c2aafb9cd3c18f59ef484951e7087c9e9e2"
+    }
+  ],
+  "encoding": "base64 original ZIP bytes",
+  "verified": [
+    "API artifact SHA-256",
+    "ZIP CRC",
+    "internal SHA256SUMS",
+    "source binding"
+  ]
+}

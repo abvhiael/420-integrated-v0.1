@@ -1,0 +1,148 @@
+{
+  "schema": "420compliance-comp-r07-acceptance/v1",
+  "milestone": "COMP-R07",
+  "status": "QUALIFIED_CONTROLLED_IDENTITY_SIGNING_CORRECTION_READY_FOR_MERGE",
+  "scope": "CONTROLLED_REPOSITORY_IDENTITY_SIGNING_CORRECTION",
+  "qualified_sha": "386d88b425628d90b0d202472aec2a0e16e55e61",
+  "criteria": [
+    {
+      "id": "R07-Q01",
+      "criterion": "Author, reviewer, approver, publisher, operator and auditor role enforcement",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R07IdentityAssuranceAndSeparation; actual R03 mTLS private author, reviewer, operator, auditor and independent reviewer/publisher publication paths; affected C064-C067 tests."
+    },
+    {
+      "id": "R07-Q02",
+      "criterion": "Separation of duties and conflicting roles",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R07 exact single role and independent subject/session/author bindings; reject cross-role, Wallet, administrator, AI and governance substitution; R03 independently signed publication and correction."
+    },
+    {
+      "id": "R07-Q03",
+      "criterion": "Reviewer mandate and delegation scope",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C042 reviewer/lifecycle, C065 review, actual R03 reviewer mandate; exact draft digest, scope, independent delegator, mandate/qualification expiry, fresh revalidation before persistence."
+    },
+    {
+      "id": "R07-Q04",
+      "criterion": "MFA and device assurance",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R07 identity matrix and real R03 broker denial with untrusted device; fresh MFA and device proof, no role-only fallback."
+    },
+    {
+      "id": "R07-Q05",
+      "criterion": "Session expiration and revocation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R07 identity matrix, C042, C064/C067 and R03; reject revoked, expired, stale or conflicting session."
+    },
+    {
+      "id": "R07-Q06",
+      "criterion": "Managed Ed25519 signing",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C048 and C073 actual mTLS managed signature verification; no raw private key in service; recheck current key after signing."
+    },
+    {
+      "id": "R07-Q07",
+      "criterion": "Environment-specific key inventory",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C048 testnet/prod scope rejection and C073 scoped inventory; R07 inventory alias/rollback; actual externally provisioned environment inventories remain unverified."
+    },
+    {
+      "id": "R07-Q08",
+      "criterion": "Rotation and compromised key rejection",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C073 managed rotation and revocation, R07 managed inventory rollback/alias; bounded process-local key fingerprints and compromise tombstones, no observed compromised-key resurrection."
+    },
+    {
+      "id": "R07-Q09",
+      "criterion": "Monotonic publication sequence and revocation epoch",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C038, C072 durable activation, R05 correction and R07 inventory; actual PostgreSQL CAS/lease fencing, rollback and key epoch rejection."
+    },
+    {
+      "id": "R07-Q10",
+      "criterion": "Emergency suspension and independently authorized correction",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C048, C072 and R07DurableIndependentCorrection; actual R03 mTLS correction approval; signed exact intent, encrypted retained historic error, final lock recheck, halt remains restrictive; no operator unhalt."
+    },
+    {
+      "id": "R07-Q11",
+      "criterion": "Managed-secret and independent broker outages",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C073 TLS, certificate/rotation, outage and production composition; C078 incident drills and R03 availability, RM06/RM08 denial and final issuance rechecks; no cached authorization fallback."
+    }
+  ],
+  "qualification": {
+    "distinct_top_level": 31,
+    "subtests": 169,
+    "required_failed": 0,
+    "required_skipped": 0,
+    "initial": {
+      "sha": "2efaf5e055b354cd9be27359c19ab81d0c0ba82e",
+      "run": 51429147147,
+      "job": 158917189569,
+      "artifact": 17704326478,
+      "conclusion": "success",
+      "top_level": 26,
+      "subtests": 167,
+      "zip_sha256": "4dc2bdce7acb3d1c1707772810f0924e756e986f2f2fbfd7f1016bb2271494ad"
+    },
+    "final": {
+      "run": 51430265801,
+      "job": 158921058957,
+      "artifact": 17704052057,
+      "conclusion": "success",
+      "top_level": 18,
+      "subtests": 165,
+      "zip_sha256": "38373c8537a9e64aa2d1ca0fba4cd9b5cb2c585d516be627a373c820ecba74c3"
+    },
+    "inherited": {
+      "from_run": 51429147147,
+      "top_level": 13,
+      "subtests": 4,
+      "scope": "Only unchanged review/private-session, general broker certificate/encryption, and rule-binding paths retained; changed signing inventory, actual role composition, durable correction and affected regressions requalified. Exact candidate-diff and named inherited results archived."
+    },
+    "archive": {
+      "commit": "b91e009ec68b9db7d6f558b9ff32afe1fd578080",
+      "path": "qualification/386d88b425628d90b0d202472aec2a0e16e55e61/comp-r07",
+      "retention_run": 51430974536,
+      "retention_job": 158923546311,
+      "internal_checksums": 16,
+      "outer_checksums": 31,
+      "independent_zip_readback": "BOTH_SHA256_MATCH",
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "boundaries": {
+    "identity": "R03 independently operated mTLS broker supplies the exact human identity, mandate and trusted-device assertions; controlled fixture proof only, no real appointment or device issuer provisioning.",
+    "signing": "Non-exportable managed signer interface, environment-specific public key inventory and bounded process-local monotonic/key-compromise guards. Persistent external key/revocation inventory witness across cold starts and actual signer provisioning remain C09.4/C09.5.",
+    "correction": "Exact encrypted durable correction intent and separate approval; monotonic publication, no halt override or retroactive rewriting. External recovery checkpoint/permit and full disaster recovery remain OPEN.",
+    "legal_review": "INDEPENDENT_HUMAN_REVIEW_REQUIRED",
+    "external_c09_c10": "OPEN",
+    "full_disaster_recovery": "OPEN",
+    "policy_activation": false,
+    "production_enabled": false
+  },
+  "ci": {
+    "workflow_validation_failure": {
+      "run": 51429076241,
+      "conclusion": "failure",
+      "jobs_started": 0,
+      "disposition": "Malformed initial workflow corrected; no application tests executed."
+    },
+    "qualification_runs": [
+      51429147147,
+      51430265801
+    ],
+    "archive_only_run": 51430974536,
+    "manual_dispatches": 0,
+    "unaffected_results_reused": true,
+    "unrelated_github_actions": "NONE_OBSERVED_ON_IMPLEMENTATION_BRANCH",
+    "external_workers_builds": "Final qualified commit reports four unrelated failed external Cloudflare Workers Builds checks: 420-integrated-explorer, 420-integrated-status, doobtube, reeferreview. No connected Cloudflare controls; no cancellation claimed."
+  },
+  "closeout": {
+    "disposition": "QUALIFIED_REPOSITORY_SCOPE_ONLY_PENDING_MERGE",
+    "next_milestone": "COMP-R08",
+    "production_release": false
+  }
+}

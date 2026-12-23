@@ -203,7 +203,14 @@ func TestMJ9Concurrency(t *testing.T){
   actions:=make([]MahjongAction,3);for i,kind:=range tc.kinds{view:=mj9View(t,h,ids[i+1],v.ID);actions[i]=mjAction(t,view,mj9Command(t,view,kind))}
   results:=mj9Race(3,func(i int)error{_,e:=h.Mahjong.Act(ctx,ids[i+1],v.ID,actions[i]);return e});mj9CAS(t,results,1)
   // Reconnect, reload current revision and retry only the rejected commands.
-  for i,e:=range results{if e!=nil{view:=mj9View(t,h,ids[i+1],v.ID);actions[i].ExpectedRevision=view.Revision;mj9Act(t,h,ids[i+1],v.ID,actions[i])}}
+  retry:=[]int{};for i,e:=range results{if e!=nil{retry=append(retry,i)}}
+  for j,i:=range retry{view:=mj9View(t,h,ids[i+1],v.ID);actions[i].ExpectedRevision=view.Revision
+   if j==len(retry)-1{
+    alternate:=actions[i];alternate.RequestID=bc06ActionID(t);candidates:=[]MahjongAction{actions[i],alternate}
+    finalRace:=mj9Race(2,func(k int)error{_,e:=h.Mahjong.Act(ctx,ids[i+1],v.ID,candidates[k]);return e});mj9CAS(t,finalRace,1)
+    if finalRace[1]==nil{actions[i]=alternate}
+   }else{mj9Act(t,h,ids[i+1],v.ID,actions[i])}
+  }
   final:=mjReadRaw(t,store.DB,v.ID);if final.Hand.Window!=nil{t.Fatal("unresolved claim")}
   if tc.meld==""{if final.Phase!="between-hands"||len(final.History)!=1||final.Hand.Result.Winner==nil||*final.Hand.Result.Winner!=tc.winner{t.Fatal("Mahjong did not win priority")}}else{
    melds:=final.Hand.Players[tc.winner].Melds;if final.Hand.Turn!=tc.winner||len(melds)!=1||melds[0].Kind!=tc.meld||len(final.History)!=0{t.Fatal("meld priority")}

@@ -1,0 +1,159 @@
+name: 420Compliance COMP-R02 standalone replacement
+on:
+  push:
+    branches: ['implementation/comp-r02-historical-evidence']
+    paths:
+      - 'tools/comp-r02/**'
+      - '.github/workflows/420compliance-comp-r02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: comp-r02-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  focused-go:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R02_OUT: /tmp/comp-r02-go
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+      COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/c076-ca.crt&connect_timeout=5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Verify immutable candidate and source fingerprints
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git merge-base --is-ancestor fc129f5960a6f9eaae2e893fc8e8d690f5adc15f HEAD
+          git diff --exit-code 222a460515d0e216cf9119ba0cfc899cb639341f HEAD -- tools/comp-r02/browser.cjs scripts/verify-compliance-c06-8.py compliance/web services/complianceauth/authorweb services/complianceauth/reviewerweb services/complianceauth/operatorweb
+          mkdir -p "$COMP_R02_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R02_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth compliance/web tools/comp-r02 .github/workflows/420compliance-comp-r02.yml go.mod go.sum > "$COMP_R02_OUT/source-tree.txt"
+          cp tools/comp-r02/historical-recovery.json "$COMP_R02_OUT/"
+      - name: Install previously approved checksummed Go toolchain
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.2.linux-amd64.tar.gz --output /tmp/r02-go.tar.gz
+          printf '%s  %s\n' 'ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5' '/tmp/r02-go.tar.gz' | sha256sum -c -
+          mkdir /tmp/r02-toolchain
+          tar -xzf /tmp/r02-go.tar.gz -C /tmp/r02-toolchain
+          echo /tmp/r02-toolchain/go/bin >> "$GITHUB_PATH"
+      - name: Require verified TLS on disposable PostgreSQL primary
+        env:
+          PG_SERVICE: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/c076-server.key -out /tmp/c076-server.crt -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+          cp /tmp/c076-server.crt /tmp/c076-ca.crt
+          docker cp /tmp/c076-server.key "$PG_SERVICE:/var/lib/postgresql/data/server.key"
+          docker cp /tmp/c076-server.crt "$PG_SERVICE:/var/lib/postgresql/data/server.crt"
+          docker exec --user root "$PG_SERVICE" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+          docker exec --user root "$PG_SERVICE" chmod 600 /var/lib/postgresql/data/server.key
+          docker exec --user postgres "$PG_SERVICE" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
+          docker exec --user postgres "$PG_SERVICE" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
+          for attempt in 1 2 3 4 5; do
+            if docker exec "$PG_SERVICE" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Module integrity and affected package vet
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.27.2
+          go version > "$COMP_R02_OUT/go-version.txt"
+          go mod download
+          go mod verify | tee "$COMP_R02_OUT/module-verification.txt"
+          go vet ./services/complianceauth
+          node --check services/complianceauth/reviewerweb/console.js
+          node --check services/complianceauth/operatorweb/dashboard.js
+      - name: Standalone focused Go race qualification for five original exceptions
+        run: python3 tools/comp-r02/qualify.py
+      - name: Actual disposable logical backup restore against non-restored signed authority
+        if: success()
+        env:
+          PG_SERVICE: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          go test -race -tags comp_r02_recovery ./tools/comp-r02 -run '^TestCOMP_R02LogicalRestoreRejectsRevocation$' -count=1 -v 2>&1 | tee "$COMP_R02_OUT/C07-6-logical-restore.txt"
+          grep -q -- '--- PASS: TestCOMP_R02LogicalRestoreRejectsRevocation ' "$COMP_R02_OUT/C07-6-logical-restore.txt"
+      - name: Seal Go evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R02_OUT"
+          cd "$COMP_R02_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r02-go-${{ github.sha }}
+          path: /tmp/comp-r02-go/
+          if-no-files-found: error
+          retention-days: 30
+  focused-browser:
+    # One-shot inheritance for the exact previous successful browser candidate.
+    # The Go job verifies unchanged browser inputs on this narrow correction.
+    if: >-
+      github.event_name != 'push' || github.event.before != 'c4db23629528e986533af88fbb1f23a5a67e1d4e' || github.event.head_commit.message != 'fix(ci) validate scoped Go-only retry expression'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R02_OUT: /tmp/comp-r02-browser
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact candidate and original C06.8 static acceptance
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R02_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R02_OUT/checkout.txt"
+          python3 scripts/verify-compliance-c06-8.py | tee "$COMP_R02_OUT/static.txt"
+          node --check tools/comp-r02/browser.cjs
+      - name: Install original pinned Chromium harness
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Standalone C06.8 browser and private denial verification
+        run: |
+          set -euo pipefail
+          node tools/comp-r02/browser.cjs | tee "$COMP_R02_OUT/browser-log.txt"
+      - name: Seal browser evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R02_OUT"
+          cd "$COMP_R02_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r02-browser-${{ github.sha }}
+          path: /tmp/comp-r02-browser/
+          if-no-files-found: error
+          retention-days: 30

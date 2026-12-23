@@ -1,5 +1,5 @@
 {
-  "status": "QUALIFIED_ARCHIVED_PENDING_MERGE",
+  "status": "CLOSED_REPOSITORY_QUALIFIED",
   "base": "a92f375ae908ca724516845f63be97cbf1cb05a2",
   "candidate": "ae235989ff4f907e58e2b73d0a8f2231f70f6320",
   "ruleset": "hong-kong-mahjong-bonggoggles-v1",
@@ -1084,5 +1084,6 @@
   },
   "archive_run": 51236573145,
   "production_activation": false,
-  "original_zip_verification": "All three original ZIP SHA-256 digests and 20 internal members verified independently before archival; exact original members preserved."
+  "original_zip_verification": "All three original ZIP SHA-256 digests and 20 internal members verified independently before archival; exact original members preserved.",
+  "archive_readback_commit": "2f2b7d9ca9b3d05c2677ff6964d73f36a174aeac"
 }

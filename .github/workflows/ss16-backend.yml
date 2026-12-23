@@ -1,0 +1,60 @@
+name: SS-16 backend and recovery qualification
+on:
+  push:
+    branches: ['feature/smoke-signals-ss16']
+    paths: ['.github/workflows/ss16-backend.yml']
+permissions:
+  contents: read
+jobs:
+  native-identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native identity, existing gateway regression, recovery and publication
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss16-backend"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          go test -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^(TestSS16ActualNativeSessionAndRecovery|TestSS03Actual420IDProfileLifecycle)$' | tee "$d/identity.txt"
+          go test -tags account420_integration -count=1 -v ./services/420id/app-gateway -run '^TestAUTH13' | tee "$d/gateway.txt"
+          go test -count=1 -v ./notifications/runtime -run '^TestSS08' | tee "$d/notifications.txt"
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+          go build -o "$RUNNER_TEMP/notifications420" ./notifications/cmd/notifications420
+          node --test smoke-signals/web/core/native-recovery.test.mjs | tee "$d/recovery.txt"
+          node --check smoke-signals/web/core/signals.mjs
+          python -m pip install Pillow==11.3.0
+          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss16-dist" > "$d/publication.json"
+          (cd "$d" && sha256sum *.txt publication.json > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss16-backend
+          path: ${{ runner.temp }}/ss16-backend/
+          if-no-files-found: error

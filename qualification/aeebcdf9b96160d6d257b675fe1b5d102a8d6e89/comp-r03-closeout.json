@@ -1,0 +1,68 @@
+{
+  "schema": "420compliance-comp-r03-closeout/v1",
+  "milestone": "COMP-R03",
+  "status": "CLOSED_REPOSITORY_EXECUTABLE_RUNTIME_COMPOSITION",
+  "production_source_sha": "d8765540ca08380e06313c355ce8816f0cef4e6f",
+  "supplement_qualified_sha": "aeebcdf9b96160d6d257b675fe1b5d102a8d6e89",
+  "final_pr_head": "6a21c5e4d74478a7c2564d333b76b823a88f9e8f",
+  "pull_request": 1755,
+  "merge_commit": "d8cf4ebe36e18f60b87617de35aa47c917588c06",
+  "merged": true,
+  "main_readback": {
+    "files_verified": 18,
+    "all_match": true
+  },
+  "acceptance_register": "docs/compliance/qualification/COMP-R03-acceptance.json",
+  "acceptance_register_blob": "fbcfb1773c1ba879f7f3f59152437c53b0b48ded",
+  "repository_criteria_passed": 20,
+  "distinct_top_level": 18,
+  "subtests": 64,
+  "required_skipped": 0,
+  "final_runtime_run": 51380313563,
+  "supplement_run": 51381626780,
+  "inherited_shared_boundary_run": 51379623670,
+  "failed_attempts_retained": [
+    51378964737,
+    51379623670
+  ],
+  "supplement_configuration_rejection": 51381492280,
+  "qualification_archives": [
+    {
+      "commit": "7c9b4d47cdc243f8cfed21783ee14a76a8dcbe71",
+      "path": "qualification/d8765540ca08380e06313c355ce8816f0cef4e6f/comp-r03",
+      "checksums": 42,
+      "original_zip_digests": [
+        "17c84afa1f35a34b1556a932f508c1af7349b24fbbe47954e64ad98bef9d22c1",
+        "a10ad8e550dfe1b4c68f0bdd0eebd95c63db45b7d364ba684f112d91b0a2332a",
+        "e0897ee7fccfe5e5fb35a4e7f71fdd91a2c5b88f580087b0fcd032418910e497"
+      ],
+      "independent_zip_readback": "MATCH"
+    },
+    {
+      "commit": "1e32ff649aba5564264a855e08d15ba3e0593273",
+      "path": "qualification/aeebcdf9b96160d6d257b675fe1b5d102a8d6e89/comp-r03-supplement",
+      "checksums": 15,
+      "original_zip_digest": "4b86986d9835fc0335630c5e9f72a4ef5c9d98cf418be574200edac081d46d88",
+      "independent_readback": "ALL_15_MATCH"
+    }
+  ],
+  "package": "PASS_REPRODUCIBLE_STATIC_SCRATCH_NONROOT_PUBLIC_ONLY_REHEARSAL",
+  "deployment": "NOT_DEPLOYED",
+  "operational_authorities": "NOT_CERTIFIED",
+  "production_enabled": false,
+  "full_disaster_recovery": "OPEN",
+  "external_gates": "C09/C10 OPEN",
+  "next_repository_milestone": "COMP-R04",
+  "ci": {
+    "archive_only_runs": [
+      51381093294,
+      51382344934
+    ],
+    "pr_workflows": 0,
+    "merge_push_workflows": 0,
+    "temporary_archive_workflow_removed": true,
+    "external_cloudflare_builds": "Auto-started on branch pushes; no authorized cancellation connector",
+    "initial_scope_note": "C051 prefix also matched C0510 Pay/Wallet test; not repeated."
+  },
+  "archive_branch_administratively_immutable": false
+}

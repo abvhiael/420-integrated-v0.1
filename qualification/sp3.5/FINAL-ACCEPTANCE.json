@@ -1,0 +1,60 @@
+{
+  "status": "CLOSED",
+  "date": "2026-12-23",
+  "qualifiedCommit": "0225c1cfbf961a6853447d9a2bfc3be41079356a",
+  "archiveCommit": "77f1b36451295e9a7147c96753d3ee0c690afd4e",
+  "mainBefore": "2838768c9d56935898772fc318cd9940b1509348",
+  "run": 51455377895,
+  "job": 159006981819,
+  "artifact": 17716075160,
+  "jsPassed": 6,
+  "goPassed": 6,
+  "failed": 0,
+  "referenceVectors": {
+    "frozenScoring": 12,
+    "explicitExamples": 7,
+    "ordinaryCombinationsPerEngine": 177450,
+    "ordinaryCombinationsTotal": 354900,
+    "consecutiveSettlementsPerEngine": 12
+  },
+  "publication": "PASS",
+  "secretScan": "PASS",
+  "archiveReadback": {
+    "result": "PASS",
+    "method": "Independent base64 retrieval and SHA-256 recomputation against original locally verified artifact and five extracted members; Git blob identities verified.",
+    "members": [
+      {
+        "name": "sp35-score-qualification.zip",
+        "gitBlob": "46c772620cb69a2073850335ee61b82f4283ac02",
+        "sha256": "3f41cf4041e81252c42afa933c1dd95b8d9786a2f4697a4a110027c174640f09"
+      },
+      {
+        "name": "SOURCE-SHA256SUMS",
+        "gitBlob": "71cf7e0adfdc6c8872592d6be9d57eeff36e7a79",
+        "sha256": "5995515ea4c40665d2086654f759ab9652980d3c474cbc07f2e356a932e5930f"
+      },
+      {
+        "name": "go-score.log",
+        "gitBlob": "59764d747d1acc9b99f190eb5689335b5474d72a",
+        "sha256": "47ff2ae21918046a3669b076ed9d0f72538cd875ac8a6f7c995d58ac99a4d40e"
+      },
+      {
+        "name": "SHA256SUMS",
+        "gitBlob": "0da53199fa9cb9441367c35197d11084ced49096",
+        "sha256": "c930220b15b7232f669e22ea2d7066214484dc139c3ab515d9f986fc66f375a0"
+      },
+      {
+        "name": "js-score.log",
+        "gitBlob": "a7d7cb2784e132b28511014a8162747ec1bad3a4",
+        "sha256": "ecfaa03b3fe29120b04961434575f8d39d2d5d235eede41848450f3bbbcfe99d"
+      },
+      {
+        "name": "source-sha.txt",
+        "gitBlob": "396950b608b8e4ae7d6bad5e21160ac02a4eb2ae",
+        "sha256": "b720e8be757c0265923350e52ebc602249ab2b9f60faa43c1d0f12d84533bb01"
+      }
+    ]
+  },
+  "remaining": "SP-3.6 onward",
+  "liveRelease": false
+}

@@ -1,4 +1,4 @@
-name: SS-15 targeted Wallet launch and participant UI
+name: SS-15 corrected Wallet launch and participant UI
 on:
   push:
     branches: ['feature/smoke-signals-ss15']

@@ -1,0 +1,99 @@
+name: Mahjong rack arrangement targeted release
+on:
+  push:
+    branches: [feat/mahjong-rack-arrangement]
+    paths: ['.github/workflows/mahjong-rack-arrangement.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  rack-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin previous publication and check affected source
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/mj10-rack qualification/mj10-live
+          git rev-parse HEAD > qualification/mj10-rack/head.txt
+          git diff --exit-code 97dfe03002c40ac3faf180e5be8b48819d9ec51f HEAD -- services/bong-goggles-account-social cmd/bong-goggles-social bong-goggles/web/assets/games/mahjong bong-goggles/web/core/mahjong-wall.js bong-goggles/web/core/mahjong-hand.js bong-goggles/web/core/mahjong-match.js bong-goggles/web/core/mahjong-score.js bong-goggles/web/core/mahjong-network.js qualification/mj9
+      - name: Read existing production Pages configuration
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/mj10-pages.mjs prepare
+      - name: Focused rack tests and changed package build
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          test "$(wc -c < core/mahjong-tabletop.js)" -le 24576
+          test "$(wc -c < core/mahjong.css)" -le 18432
+          test "$(wc -c < core/mahjong-rack.js)" -le 6144
+          node --test test/mahjong-rack.test.js test/mahjong-tabletop.test.js | tee ../../qualification/mj10-rack/tests.log
+          npm run build | tee ../../qualification/mj10-rack/build.log
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const p=JSON.parse(await readFile("../../qualification/mj10-live/previous-runtime.json")),n=JSON.parse(await readFile("dist/runtime-config.json"));assert.deepEqual(n,p);'
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > ../../qualification/mj10-rack/package.sha256
+      - name: Desktop and mobile rack interactions under strict CSP
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node test/mahjong-rack-browser.mjs | tee ../../qualification/mj10-rack/local.log
+      - name: Merge only qualified rack changes
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git switch -c mj10-rack-merge origin/main
+          git merge --no-ff --no-commit "$GITHUB_SHA"
+          git diff --cached --exit-code "$GITHUB_SHA" -- bong-goggles/web
+          git commit -m '[skip ci] [CF-Pages-Skip] Merge qualified Mahjong rack arrangement'
+          git push origin HEAD:refs/heads/main
+          echo "MJ10_DEPLOY_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git rev-parse HEAD > qualification/mj10-rack/production-source.txt
+      - name: Publish qualified package with unchanged production settings
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c ../../../qualification/mj10-rack/package.sha256) >/dev/null
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 pages deploy ./dist --project-name=bonggoggles --branch=main --commit-hash="$MJ10_DEPLOY_SHA" --commit-message="Mahjong rack arrangement" | tee ../../qualification/mj10-rack/deploy.log
+      - name: Verify live deployment and rack interaction
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do if node scripts/mj10-pages.mjs verify; then break; fi; test "$i" -lt 12; sleep 10; done
+          MJ_RACK_LIVE=1 node test/mahjong-rack-browser.mjs | tee ../../qualification/mj10-rack/live.log
+      - name: Seal rack evidence
+        if: always()
+        run: |
+          mkdir -p qualification/mj10-rack
+          cp qualification/mj10-live/pages-*.json qualification/mj10-rack/ 2>/dev/null || true
+          cd qualification/mj10-rack
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj10-rack-arrangement-evidence
+          path: qualification/mj10-rack/

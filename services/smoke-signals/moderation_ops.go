@@ -23,7 +23,7 @@ func(h *Handler) safetyExport(ctx context.Context,actor string)(SafetyExport,err
 // Operator-only purge: closed evidence expires after 90 days. Case and
 // audit metadata retained; unresolved and appealed cases are never purged.
 func PurgeSafetyEvidence(ctx context.Context,operator *sql.DB)(int64,error){
- r,e:=operator.ExecContext(ctx,`DELETE FROM smoke_signals.safety_evidence e USING smoke_signals.safety_cases c WHERE e.case_id=c.id AND c.state IN ('decided','resolved') AND c.changed_at<clock_timestamp()-interval '90 days'`);if e!=nil{return 0,e};return r.RowsAffected()
+ r,e:=operator.ExecContext(ctx,`UPDATE smoke_signals.safety_evidence e SET body='' FROM smoke_signals.safety_cases c WHERE e.case_id=c.id AND e.body<>'' AND c.state IN ('decided','resolved') AND c.changed_at<clock_timestamp()-interval '90 days'`);if e!=nil{return 0,e};return r.RowsAffected()
 }
 func SafetyReady(ctx context.Context,db *sql.DB)error{
  updates:=map[string]map[string]bool{"safety_cases":{"state":true,"assigned":true,"decision_by":true,"decision":true,"appeal_by":true,"appeal_result":true,"changed_at":true},"safety_actions":{"lifted":true}}
@@ -35,4 +35,12 @@ func SafetyReady(ctx context.Context,db *sql.DB)error{
   for rows.Next(){var col string;var allowed bool;if e=rows.Scan(&col,&allowed);e!=nil{rows.Close();return e};if allowed!=updates[name][col]{rows.Close();return ErrSignalForbidden};n++}
   e=rows.Err();rows.Close();if e!=nil{return e};if n==0{return ErrSignalForbidden}
  };return nil
+}
+
+type SafetyMetric struct{State string; Count int}
+func(h *Handler) safetyMetrics(ctx context.Context,actor string)([]SafetyMetric,error){
+ tx,e:=h.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true});if e!=nil{return nil,e};defer tx.Rollback()
+ role,e:=safetyRole(ctx,tx,actor);if e!=nil||role==""{return nil,ErrSignalForbidden}
+ rows,e:=tx.QueryContext(ctx,"SELECT state,count(*) FROM smoke_signals.safety_cases GROUP BY state HAVING count(*)>=5 ORDER BY state");if e!=nil{return nil,e};defer rows.Close()
+ out:=[]SafetyMetric{};for rows.Next(){var v SafetyMetric;if e=rows.Scan(&v.State,&v.Count);e!=nil{return nil,e};out=append(out,v)};return out,rows.Err()
 }

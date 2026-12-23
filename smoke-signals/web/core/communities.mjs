@@ -29,7 +29,7 @@ export function mountCommunities(root){
    }
    const v=list.find(x=>x.ID===selected&&(x.Visibility==="public"||x.State==="active"));if(!v){selected=null;return;}
    const p=permissions(v),feed=await api("/"+v.ID,undefined,signal);if(!current()||gen!==epoch)return;
-   const group=section(v.Name);group.append(el(d,"p","",v.Rules||"No rules published."));
+   const group=section(v.Name);group.append(el(d,"p","",v.Rules||"No rules published."));const report=el(d,"a","","Report community");report.href="#/safety?kind=community&target="+encodeURIComponent(v.ID);group.append(report);
    if(p.owner){const rules=field(group,"Edit rules","textarea");rules.value=v.Rules;button(group,"Save rules",()=>mutate({Action:"rules",Community:v.ID,Rules:rules.value}));}
    if(p.moderator){const members=await api("/"+v.ID+"/members",undefined,signal);if(!current()||gen!==epoch)return;const admin=el(d,"section","state-panel");admin.append(el(d,"h3","","Membership management"));group.append(admin);
     for(const m of members)admin.append(el(d,"p","",m.Handle+" · "+m.Role+" · "+m.State));

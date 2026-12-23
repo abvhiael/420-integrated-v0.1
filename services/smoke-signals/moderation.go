@@ -75,6 +75,8 @@ func(h *Handler) applySafety(ctx context.Context,actor string,in SafetyCommand)(
  case "decide","emergency":
   emergency:=in.Action=="emergency"
   if !staff||(!emergency&&(role!="moderator"||assigned!=actor||state!="review"))||(emergency&&(role!="emergency"||state!="open"&&state!="review"||in.Decision!="hide"||in.Hours<1||in.Hours>24)){return "",ErrSignalForbidden}
+  if strings.TrimSpace(in.Statement)==""{return "",ErrSignalInput}
+  if e=putSafetyEvidence(ctx,tx,in.Case,"decision",in.Statement,"");e!=nil{return "",e}
   k,t:=kind,target;var expiry any
   switch in.Decision{
   case "dismiss":if in.Hours!=0{return "",ErrSignalInput}
@@ -93,6 +95,8 @@ func(h *Handler) applySafety(ctx context.Context,actor string,in SafetyCommand)(
   _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.safety_cases SET state='appealed',appeal_by=$2,changed_at=clock_timestamp() WHERE id=$1",in.Case,actor)
  case "resolve":
   if role!="appeal"||!staff||actor==decider||actor==assigned||state!="appealed"||in.Hours!=0||(in.Decision!="uphold"&&in.Decision!="reverse"){return "",ErrSignalForbidden}
+  if strings.TrimSpace(in.Statement)==""{return "",ErrSignalInput}
+  if e=putSafetyEvidence(ctx,tx,in.Case,"resolution",in.Statement,"");e!=nil{return "",e}
   if in.Decision=="reverse"{if _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.safety_actions SET lifted=true WHERE case_id=$1",in.Case);e!=nil{return "",e}}
   _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.safety_cases SET state='resolved',appeal_result=$2,changed_at=clock_timestamp() WHERE id=$1",in.Case,in.Decision)
  default:return "",ErrSignalInput
@@ -109,7 +113,7 @@ func(h *Handler) safetyReadEvidence(ctx context.Context,actor,id string)([]safet
  tx,e:=h.db.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback()
  role,e:=safetyRole(ctx,tx,actor);if e!=nil{return nil,e}
  var ok bool;e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM smoke_signals.safety_cases WHERE id=$1 AND reporter<>$2 AND target_subject<>$2 AND (($3='moderator' AND assigned=$2 AND state IN ('review','decided')) OR ($3='emergency' AND state IN ('open','review')) OR ($3='appeal' AND state='appealed' AND decision_by<>$2 AND COALESCE(assigned,'')<>$2)))`,id,actor,role).Scan(&ok);if e!=nil||!ok{return nil,ErrSignalForbidden}
- rows,e:=tx.QueryContext(ctx,"SELECT kind,digest,body FROM smoke_signals.safety_evidence WHERE case_id=$1 ORDER BY kind",id);if e!=nil{return nil,e};out:=[]safetyEvidence{}
+ rows,e:=tx.QueryContext(ctx,"SELECT kind,digest,body FROM smoke_signals.safety_evidence WHERE case_id=$1 AND body<>'' ORDER BY kind",id);if e!=nil{return nil,e};out:=[]safetyEvidence{}
  for rows.Next(){var x safetyEvidence;if e=rows.Scan(&x.Kind,&x.Digest,&x.Body);e!=nil{rows.Close();return nil,e};sum:=sha256.Sum256([]byte(x.Body));if hex.EncodeToString(sum[:])!=x.Digest{rows.Close();return nil,ErrSignalForbidden};out=append(out,x)}
  e=rows.Err();rows.Close();if e!=nil{return nil,e};if e=recordSafetyAudit(ctx,tx,id,actor,"evidence-read");e!=nil{return nil,e};return out,tx.Commit()
 }
@@ -118,6 +122,7 @@ func(h *Handler) serveSafety(w http.ResponseWriter,r *http.Request,path string){
  ctx,cancel:=context.WithTimeout(r.Context(),8*time.Second);defer cancel()
  actor,e:=h.auth.Current(ctx,r);if e!=nil||!subjectRE.MatchString(actor){deny(w,401);return}
  if r.Method=="GET"&&path=="safety/export"{v,e:=h.safetyExport(ctx,actor);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
+ if r.Method=="GET"&&path=="safety/metrics"{v,e:=h.safetyMetrics(ctx,actor);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  if r.Method=="GET"&&path=="safety/abuse"{v,e:=h.safetyAbuse(ctx,actor);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  if r.Method=="GET"&&path=="safety"{v,e:=h.safetyCases(ctx,actor);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  if r.Method=="GET"&&strings.HasPrefix(path,"safety/evidence/"){id:=strings.TrimPrefix(path,"safety/evidence/");if !uuidRE.MatchString(id){deny(w,404);return};v,e:=h.safetyReadEvidence(ctx,actor,id);if e!=nil{signalError(w,e);return};reply(w,200,v);return}

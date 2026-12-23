@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS smoke_signals.safety_cases(
 CREATE INDEX IF NOT EXISTS ss_safety_case_queue ON smoke_signals.safety_cases(state,created_at);
 CREATE TABLE IF NOT EXISTS smoke_signals.safety_evidence(
  case_id uuid NOT NULL REFERENCES smoke_signals.safety_cases(id),
- kind text NOT NULL CHECK(kind IN ('report','appeal')),
+ kind text NOT NULL CHECK(kind IN ('report','appeal','decision','resolution')),
  digest text NOT NULL CHECK(digest ~ '^[0-9a-f]{64}$'),
  body text NOT NULL CHECK(octet_length(body)<=32768),
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),

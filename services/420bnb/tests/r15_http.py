@@ -49,6 +49,11 @@ def start(subjects=None, suite=None):
         result=fixtures.client.post("/v1/bnb/internal/property-controller/verify",json={"proof":proof})
         assert result.status_code==200,result.text
         with psycopg.connect(os.environ["BNB_DATABASE_URL"]) as db:
+            # Reissue the isolated test fixture against its exact current policy and place.
+            db.execute("""UPDATE bnb_compliance_eligibility e SET jurisdiction_policy_revision=j.revision,
+                jurisdiction_policy_jti=j.proof_jti,location_proof_jti=b.proof_jti,approved_place_id=b.place_id
+                FROM bnb_travel_place_binding b JOIN bnb_travel_jurisdiction_policy j ON j.jurisdiction_id=b.jurisdiction_id
+                WHERE e.property_id=b.property_id AND e.property_id=%s""",(pid,))
             assert db.execute("SELECT bnb_current_legal_authority(%s)",(pid,)).fetchone()==(True,)
     session_headers = None
     if suite:

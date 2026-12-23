@@ -7,6 +7,7 @@ import (
  "database/sql"
  "encoding/json"
  "errors"
+ "sort"
  "time"
  mj "github.com/420integrated/420-integrated/services/bong-goggles-account-social/mahjongwall"
 )
@@ -103,7 +104,9 @@ func (s *MahjongMatches) Start(ctx context.Context,viewer,roomID string)(Mahjong
  r:=mahjongRecord{room:roomID,rule:mj.RulesetBlob,rev:1}
  for rows.Next(){var seat MahjongSeat;var controller string;var sub,diff sql.NullString;if e=rows.Scan(&seat.Seat,&controller,&sub,&diff);e!=nil{rows.Close();return empty,e};seat.Subject=sub.String;seat.Difficulty=diff.String;if controller!="human"&&controller!="bot"{rows.Close();return empty,ErrConflict};if (controller=="human")!=(seat.Subject!=""){rows.Close();return empty,ErrConflict};r.seats=append(r.seats,seat)}
  e=rows.Err();rows.Close();if e!=nil{return empty,e};if !mjSeatsValid(r.seats)||mjSeat(r,viewer)<0{return empty,ErrConflict}
- for i,a:=range r.seats{if a.Subject==""{continue};for j:=0;j<i;j++{b:=r.seats[j];if b.Subject==""{continue};if e=lockPeerPair(ctx,tx,a.Subject,b.Subject);e!=nil{return empty,e};blocked,e:=blockedBetween(ctx,tx,a.Subject,b.Subject);if e!=nil{return empty,e};if blocked{return empty,ErrForbidden}}}
+ // Take every participant-pair lock in globally consistent subject order, not seat order.
+ peers:=[]string{};for _,seat:=range r.seats{if seat.Subject!=""{peers=append(peers,seat.Subject)}};sort.Strings(peers)
+ for i,a:=range peers{for _,b:=range peers[i+1:]{if e=lockPeerPair(ctx,tx,a,b);e!=nil{return empty,e};blocked,e:=blockedBetween(ctx,tx,a,b);if e!=nil{return empty,e};if blocked{return empty,ErrForbidden}}}
  m,e:=mj.NewSecureMatch();if e!=nil{return empty,e};r.state,e=m.Snapshot();if e!=nil{return empty,e};r.phase=r.state.Phase;r.id,e=newID();if e!=nil{return empty,e}
  data,digest,e:=mjEncode(r.state);if e!=nil{return empty,e};r.digest=digest
  var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return empty,e};mjSchedule(&r,mj.MatchSnapshot{},now)

@@ -1,0 +1,21 @@
+{
+  "run": 51376308663,
+  "attempt": 2,
+  "job": 158750786709,
+  "artifact": 17683079155,
+  "path": "ss16-ios.zip",
+  "source": "2f1313441b3e634cffabf0d33b8005438f71e7e9",
+  "workflow_conclusion": "success",
+  "sha256": "bf8a1a168b946aa0dd367925f0e8257d9bd2e317ba04aefa8972b3502e3deba4",
+  "bytes": 11788881,
+  "internal_checksums": 7,
+  "git_blob": "66c0b597764d632d1ed2b361fbd3c34a7ad1172c",
+  "decoded_job_log_sha256": "d95325f21a9af28eaa292ee793d0d8853ccd55a591452ac27b67bb0c0ae67d73",
+  "release": "PASS",
+  "simulator": "PASS",
+  "tests": [
+    "testLinksAndProof",
+    "testKeychainPersistence",
+    "testNativeNavigationAndLifecycle"
+  ]
+}

@@ -9,10 +9,10 @@ let ssCookie="__Host-app420_session"
 enum NativeFailure:Error {case invalid,unavailable,denied}
 func validToken(_ v:String)->Bool {v.range(of:"^[A-Za-z0-9_-]{43}$",options:.regularExpression) != nil && v.utf8.count==43}
 func validID(_ v:String)->Bool {v.range(of:"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",options:.regularExpression) != nil && v.utf8.count==36}
-func encode(_ d:Data)->String {d.base64EncodedString().replacingOccurrences(of:"+",with:"-").replacingOccurrences(of:"/",with:"_").replacingOccurrences(of:"=",with:"")}
+func base64URLToken(_ d:Data)->String {d.base64EncodedString().replacingOccurrences(of:"+",with:"-").replacingOccurrences(of:"/",with:"_").replacingOccurrences(of:"=",with:"")}
 func randomToken()throws->String {
  var data=Data(count:32);let status=data.withUnsafeMutableBytes{SecRandomCopyBytes(kSecRandomDefault,32,$0.baseAddress!)}
- guard status==errSecSuccess else{throw NativeFailure.unavailable};return encode(data)
+ guard status==errSecSuccess else{throw NativeFailure.unavailable};return base64URLToken(data)
 }
 func canonical(_ url:URL)->Bool {
  guard let c=URLComponents(url:url,resolvingAgainstBaseURL:false) else{return false}
@@ -34,7 +34,7 @@ struct LoginFlow:Codable{
  init()throws{verifier=try randomToken();state=try randomToken();issued=Date()}
  var valid:Bool {validToken(verifier)&&validToken(state)&&Date()>=issued&&Date().timeIntervalSince(issued)<300}
  var url:URL?{
-  guard valid else{return nil};let challenge=encode(Data(SHA256.hash(data:Data(verifier.utf8))))
+  guard valid else{return nil};let challenge=base64URLToken(Data(SHA256.hash(data:Data(verifier.utf8))))
   var c=URLComponents(string:ssOrigin+"/420id-api/native/start")!;c.queryItems=[URLQueryItem(name:"challenge",value:challenge),URLQueryItem(name:"state",value:state)];return c.url
  }
  func code(_ url:URL)->String?{

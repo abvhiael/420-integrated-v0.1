@@ -1,0 +1,64 @@
+name: MJ-9 permanent evidence archival and readback
+on:
+  push:
+    branches: [feat/mahjong-mj9-security]
+    paths: ['.github/workflows/mj9-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51225446541
+          artifact-ids: 17617557943
+          path: qualification/mj9/evidence/security
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51225446541
+          artifact-ids: 17618651454
+          path: qualification/mj9/evidence/release
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51232688086
+          artifact-ids: 17621212344
+          path: qualification/mj9/evidence/go-concurrency
+          merge-multiple: true
+      - name: Verify original member checksums and prepare acceptance manifest
+        run: python3 qualification/mj9/archive.py
+      - name: Permanently archive all three evidence sets
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/mj9
+          git commit -m 'MJ-9 permanently archive verified security and release evidence [skip ci]'
+          git push origin HEAD:refs/heads/feat/mahjong-mj9-security
+      - name: Independently verify permanent repository readback
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/feat/mahjong-mj9-security
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git worktree add --detach "$RUNNER_TEMP/mj9-readback" FETCH_HEAD
+          cd "$RUNNER_TEMP/mj9-readback"
+          python3 qualification/mj9/verify.py verify
+      - name: Reconcile closure register and roadmap
+        run: |
+          set -euo pipefail
+          export MJ9_ARCHIVE_HEAD="$(git rev-parse HEAD)"
+          python3 qualification/mj9/verify.py close
+          git add docs/games/classics/MJ-9-SECURITY.md docs/BONG-GOGGLES-CLASSICS-ROADMAP.md qualification/mj9/FINAL-ACCEPTANCE.json
+          git commit -m 'MJ-9 reconcile verified qualification and closure records [skip ci]'
+          python3 qualification/mj9/verify.py verify
+          git push origin HEAD:refs/heads/feat/mahjong-mj9-security

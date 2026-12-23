@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "qualifiedCommit": "5e91fd9741b8a03b7a6f46145b47ca823081518e",
+  "runId": 51406541586,
+  "jobId": 158839346535,
+  "workflowConclusion": "success",
+  "originalArtifact": {
+    "id": 17694771089,
+    "name": "sp1-artwork-qualification",
+    "bytes": 21773,
+    "sha256": "f2d6e548724ca513fcf8194c09258065f26bf8ca73abb4dd5f83b1caa3a87b3a",
+    "zipIntegrity": "verified against GitHub published digest; ZIP CRC test passed",
+    "retention": "both original extracted files permanently retained, ZIP envelope not stored"
+  },
+  "files": {
+    "ARTWORK-QUALIFICATION.json": {
+      "bytes": 58753,
+      "sha256": "f20a3b6d747c57409b179553a3ec7b6b5f8a3bf7245b590c6c8c91d40d4fdf4f",
+      "gitBlob": "23055e46a8f6381310eff3205455081067340ec8"
+    },
+    "SHA256SUMS": {
+      "bytes": 21580,
+      "sha256": "53a99a4d574a69c3f8e19ab4eb7b448b3ac1f1821c5874c663dbd8d8626ac9d3",
+      "gitBlob": "3e91c63d30f114bcca81a5670eb604c14f6b0b38"
+    }
+  },
+  "results": {
+    "assets": 166,
+    "numberCards": 36,
+    "courtCards": 12,
+    "compressed": 13064852,
+    "decoded": 36641176,
+    "negativeIntegrityChecks": 3,
+    "runtimeVerifierPositive": 4,
+    "runtimeVerifierNegative": 7
+  },
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Classify exact SP-1 publication change",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install web build dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "Static web checks",
+      "conclusion": "success"
+    },
+    {
+      "name": "Web unit tests",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Public social feed HTTP route regression tests",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "SP-1 runtime verifier regression",
+      "conclusion": "success"
+    },
+    {
+      "name": "Default web build keeps account features disabled",
+      "conclusion": "success"
+    },
+    {
+      "name": "Explicit Cloudflare account-social activation build",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Main-branch Pages production activation build (dashboard variables absent)",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "BG-19.13 static asset and accessibility qualification",
+      "conclusion": "success"
+    },
+    {
+      "name": "SP-1 exact source and build publication qualification",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Frontend secret scan",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "priorFailure": {
+    "run": 51403050749,
+    "cause": "Inherited verifier omitted goProduction; corrected at qualified commit; original failed run remains historical."
+  }
+}

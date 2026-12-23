@@ -43,6 +43,7 @@ func EvaluateBCDeliveryJourney(j BCDeliveryJourney, now time.Time) BCJourneyResu
  if now.IsZero()||j.OrderID==""||j.OriginStoreID==""||j.ManifestStoreID==""||j.OriginStoreID!=j.ManifestStoreID||!j.Carrier.RetailStoreAuthorized||!j.Carrier.OrderFromOriginStore||!j.Carrier.PreparedInsideStore {
   return fail("ORIGIN","ORIGIN_AND_ORDER_EVIDENCE_REQUIRED","BC CLR s.5(2.1); CRS Handbook 4.5")
  }
+ if j.Carrier.Class!=BCLicenseeEmployee&&j.Carrier.Class!=BCDeliveryPerson&&j.Carrier.Class!=BCCommonCarrier{return fail("CLASSIFICATION","UNKNOWN_CARRIER_CLASS","BC CLR s.1,5(2.1),5.1")}
  if !j.Carrier.PaidBeforeDispatch||!j.PaymentCapturedBeforeDispatch||j.DispatchAt.IsZero()||j.DispatchAt.After(now) {
   return fail("PAYMENT","PREPAID_DISPATCH_PROOF_REQUIRED","BC CLR s.5(2.1); CRS Handbook 4.5")
  }
@@ -62,6 +63,7 @@ func EvaluateBCDeliveryJourney(j BCDeliveryJourney, now time.Time) BCJourneyResu
   }
   return fail("RETURN","FAILED_DELIVERY_CANNOT_COMPLETE","CRS Handbook 4.5")
  }
+ if j.GoodsReturnedToOrigin||j.ReturnCustodyRecorded||!j.ReturnAt.IsZero()||j.RecordRefusal||j.RecordReturn{return fail("RETURN","CONTRADICTORY_COMPLETION_AND_RETURN","CRS Handbook 4.5")}
  if !j.RecipientIdentityVerified||!j.RecipientAgeVerified||!j.Carrier.RecipientAdultVerified||!j.RecordRecipient {
   return fail("RECIPIENT","ELIGIBLE_RECIPIENT_UNVERIFIED","BC CLR s.5(2.1)(d)")
  }

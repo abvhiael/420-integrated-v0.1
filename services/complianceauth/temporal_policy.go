@@ -40,19 +40,20 @@ func clockMinutes(s string)(int,error){
 // Ambiguous/missing version history and invalid time windows remain review-required.
 func EvaluateTemporalApplicability(q TemporalRequest)(TemporalDecision,error){
  out:=TemporalDecision{State:"REVIEW_REQUIRED"}
- if q.At.IsZero()||q.KnowledgeAt.IsZero()||q.Timezone==""||len(q.Versions)==0{return out,ErrTemporalUncertain}
+ if q.At.IsZero()||q.KnowledgeAt.IsZero()||q.Timezone==""||len(q.Versions)==0||len(q.Versions)>256||q.Timezone=="Local"{return out,ErrTemporalUncertain}
  loc,err:=time.LoadLocation(q.Timezone);if err!=nil{return out,ErrTemporalUncertain}
  start,err:=clockMinutes(q.StartLocal);if err!=nil{return out,err}
  end,err:=clockMinutes(q.EndLocal);if err!=nil||start==end||(start>end&&!q.Overnight)||(start<end&&q.Overnight){return out,ErrTemporalUncertain}
  versions:=append([]TemporalVersion(nil),q.Versions...)
  sort.Slice(versions,func(i,j int)bool{return versions[i].RecordedAt.Before(versions[j].RecordedAt)})
- var chosen *TemporalVersion
+ var chosen *TemporalVersion;ids:=map[string]bool{}
  for i:=range versions{
   v:=&versions[i]
-  if v.EvidenceID==""||!digestValid(v.SourceDigest)||v.RecordedAt.IsZero()||v.EffectiveFrom.IsZero()||
+  if !c051Scope(v.EvidenceID)||ids[v.EvidenceID]||!digestValid(v.SourceDigest)||v.RecordedAt.IsZero()||v.EffectiveFrom.IsZero()||
     (!v.EffectiveUntil.IsZero()&&!v.EffectiveFrom.Before(v.EffectiveUntil))||
     (!v.RepealedAt.IsZero()&&v.RepealedAt.Before(v.EffectiveFrom))||
     (i>0&&!versions[i-1].RecordedAt.Before(v.RecordedAt)){return out,ErrTemporalUncertain}
+  ids[v.EvidenceID]=true
   if !v.RecordedAt.After(q.KnowledgeAt){chosen=v}
  }
  if chosen==nil{return out,ErrTemporalUncertain}

@@ -199,5 +199,16 @@
     "archive_commit": "839712b2185c06920d2fb91097ddf2d53400184e",
     "actual_current_law_collection": "C09.3_OPEN",
     "release_permission": false
+  },
+  "repository_policy_engine": {
+    "milestone": "COMP-R05",
+    "status": "CLOSED_CONTROLLED_POLICY_ENGINE_AND_CONFIGURED_RUNTIME_SCOPE",
+    "acceptance_register": "docs/compliance/qualification/COMP-R05-acceptance.json",
+    "qualified_sha": "1ba275fcf1e862dafd0ab0191bb2a2089e5386ee",
+    "archive_commit": "8a0026056b1a8f1f0044f9f33d8a304975efe677",
+    "actual_current_law_collection": "C09.3_OPEN",
+    "release_permission": false,
+    "merge_sha": "609e542ea3a1773b6d2226a9ebfac04eacecd73b",
+    "pr": 1759
   }
 }

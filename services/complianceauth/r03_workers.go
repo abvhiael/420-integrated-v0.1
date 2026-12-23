@@ -36,6 +36,8 @@ func(w *r03Workers)loop(ctx context.Context,kind string){
  for{
   if ctx.Err()!=nil{return}
   work,cancel:=context.WithTimeout(ctx,35*time.Second)
+  allowed,e:=w.r.gate.CanServe(work,w.r.gate.scope,w.r.gate.generation)
+  if e!=nil||!allowed{cancel();select{case <-ctx.Done():return;case <-ticker.C:continue}}
   if kind=="OUTBOX"{
    _=DeliverComplianceImpact(work,C072Outbox{Store:w.r.rt.Durable,Owner:w.owner},w.r.broker,time.Now().UTC(),10)
   }else{
@@ -78,12 +80,12 @@ func(w *r03Workers)collect(ctx context.Context,j C072Job)error{
  p,ok:=w.sources[v.SourceID];if !ok||v.Slot<=0||v.Slot>time.Now().Unix(){return ErrUnauthorized}
  // Source URL, host, byte limit and minimum interval come only from the
  // startup allowlist, never from a queued payload or caller.
- plan,e:=r03Call[struct{AlreadyCommitted bool;ETag,LastModified string}](ctx,w.r.broker,"collection-plan",struct{JobID string;Source SourcePolicy;Slot int64}{j.ID,p,v.Slot})
+ plan,e:=r03Call[struct{AlreadyCommitted bool;ETag,LastModified string}](ctx,w.r.broker,"collection-plan",struct{JobID string;Source SourcePolicy;Slot int64;Lease uint64}{j.ID,p,v.Slot,j.Token})
  if e!=nil{return e};if plan.AlreadyCommitted{return nil}
  snap,e:=w.fetcher.Fetch(ctx,p,plan.ETag,plan.LastModified,time.Now().UTC());if e!=nil{return e}
  // Provider must durably and idempotently retain the snapshot before ACK.
  // Neither fetching nor archive acknowledgement approves a policy.
- return w.r.broker.verify(ctx,"commit-source-snapshot",struct{JobID string;Snapshot Snapshot}{j.ID,snap})
+ return w.r.broker.verify(ctx,"commit-source-snapshot",struct{JobID string;Lease uint64;Snapshot Snapshot}{j.ID,j.Token,snap})
 }
 func(w *r03Workers)activation(ctx context.Context,l C072Leader){
  s:=w.r.rt.Durable
@@ -95,7 +97,7 @@ func(w *r03Workers)activation(ctx context.Context,l C072Leader){
  }
  // The current receipt/impact signer is independently checked again.
  pub,e:=w.r.broker.PublicKey(ctx,a.Event.KeyID)
- if e==nil{e=s.Activate(ctx,l,j,a,w.r.broker,w.r.control,pub)}
+ if e==nil{e=s.Activate(ctx,l,j,a,w.r.rt.Publisher,w.r.control,pub)}
  // Successful Activate commits publication, job completion and impact fanout
  // atomically. A failed attempt is fenced and retried under the durable lease.
  if e!=nil&&ctx.Err()==nil{_=s.FinishJob(ctx,l,j,false)}

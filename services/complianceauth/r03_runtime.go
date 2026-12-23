@@ -5,7 +5,6 @@ import (
  "crypto/ed25519"
  "crypto/tls"
  "crypto/x509"
- "encoding/json"
  "errors"
  "io"
  "net"
@@ -45,6 +44,8 @@ type R03OperationalConfig struct{
  ManifestAudience string
  PolicyKeyID string
  PolicyPublicKey []byte
+ ReviewerKeyID string
+ ReviewerPublicKey []byte
  ReceiptIssuer,ReceiptKeyID string
  ReceiptPublicKey []byte
  RecoveryDSNFile,RecoveryIssuer string
@@ -70,7 +71,7 @@ func(c R03Config) Validate()error{
  if c.Mode=="public-only"{if c.Operational!=nil{return ErrR03Config};return nil}
  if c.Mode!="operational"||c.Operational==nil||!r03Origin(c.Origin)||c.TLSCertificate==""{return ErrR03Config}
  o:=c.Operational
- if !c051Scope(o.Scope.Tenant)||!c051Scope(o.Scope.Domain)||!c051Scope(o.Scope.Jurisdiction)||!r03ProviderValid(o.Managed)||!r03ProviderValid(o.Authority)||o.Managed.Origin==o.Authority.Origin||o.Managed.ServerIdentity==o.Authority.ServerIdentity||o.DatabaseHost==""||strings.ContainsAny(o.DatabaseHost,",/\\ \n\r")||o.ManifestAudience!="doobr"||!c051Scope(o.PolicyKeyID)||!c051Scope(o.ReceiptIssuer)||!c051Scope(o.ReceiptKeyID)||o.PolicyKeyID==o.ReceiptKeyID||!r03PublicKey(o.PolicyPublicKey)||!r03PublicKey(o.ReceiptPublicKey)||!r03PublicKey(o.RecoveryPublicKey)||ed25519.PublicKey(o.PolicyPublicKey).Equal(ed25519.PublicKey(o.ReceiptPublicKey))||ed25519.PublicKey(o.PolicyPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||ed25519.PublicKey(o.ReceiptPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||!c051Scope(o.RecoveryIssuer)||o.RecoveryGeneration<2||o.RecoveryGeneration>9223372036854775807||!r03Regular(o.RecoveryDSNFile,true)||!r03Origin("https://"+o.PublicGuidanceHost)||o.PollSeconds<2||o.PollSeconds>60||len(o.Sources)==0||len(o.Sources)>32{return ErrR03Config}
+ if !c051Scope(o.Scope.Tenant)||!c051Scope(o.Scope.Domain)||!c051Scope(o.Scope.Jurisdiction)||!r03ProviderValid(o.Managed)||!r03ProviderValid(o.Authority)||o.Managed.Origin==o.Authority.Origin||o.Managed.ServerIdentity==o.Authority.ServerIdentity||o.DatabaseHost==""||strings.ContainsAny(o.DatabaseHost,",/\\ \n\r")||o.ManifestAudience!="doobr"||!c051Scope(o.PolicyKeyID)||!c051Scope(o.ReceiptIssuer)||!c051Scope(o.ReceiptKeyID)||o.PolicyKeyID==o.ReceiptKeyID||!r03PublicKey(o.PolicyPublicKey)||!c051Scope(o.ReviewerKeyID)||o.ReviewerKeyID==o.PolicyKeyID||o.ReviewerKeyID==o.ReceiptKeyID||!r03PublicKey(o.ReviewerPublicKey)||ed25519.PublicKey(o.ReviewerPublicKey).Equal(ed25519.PublicKey(o.PolicyPublicKey))||ed25519.PublicKey(o.ReviewerPublicKey).Equal(ed25519.PublicKey(o.ReceiptPublicKey))||ed25519.PublicKey(o.ReviewerPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||!r03PublicKey(o.ReceiptPublicKey)||!r03PublicKey(o.RecoveryPublicKey)||ed25519.PublicKey(o.PolicyPublicKey).Equal(ed25519.PublicKey(o.ReceiptPublicKey))||ed25519.PublicKey(o.PolicyPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||ed25519.PublicKey(o.ReceiptPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||!c051Scope(o.RecoveryIssuer)||o.RecoveryGeneration<2||o.RecoveryGeneration>9223372036854775807||!r03Regular(o.RecoveryDSNFile,true)||!r03Origin("https://"+o.PublicGuidanceHost)||o.PollSeconds<2||o.PollSeconds>60||len(o.Sources)==0||len(o.Sources)>32{return ErrR03Config}
  seen:=map[string]bool{}
  for _,p:=range o.Sources{
   // Archive payload is transported as bounded JSON through the authority.
@@ -111,9 +112,11 @@ func r03Assets(dir string)(map[string]r03Asset,error){
  assets["/"]=assets["/index.html"];return assets,nil
 }
 type r03RecoveryGate struct{managed *C073Client; durable *C072Store; external *C076ExternalPostgres; dsnDigest string; scope string; generation uint64}
+type r03BoundIdentity struct{ managed *C073Client; digest string }
+func(i r03BoundIdentity)VerifyServiceIdentity(ctx context.Context)error{v,e:=i.managed.read(ctx,"database-credential");if e!=nil||Digest([]byte(v.DatabaseDSN))!=i.digest{return ErrR03Dependency};return nil}
 func(g *r03RecoveryGate) CanServe(ctx context.Context,scope string,generation uint64)(bool,error){
  if g==nil||scope!=g.scope||generation!=g.generation{return false,ErrR03Dependency}
- credentials,e:=g.managed.read(ctx,"database-credential");if e!=nil||Digest([]byte(credentials.DatabaseDSN))!=g.dsnDigest{return false,ErrR03Dependency}
+ if e:=(r03BoundIdentity{g.managed,g.dsnDigest}).VerifyServiceIdentity(ctx);e!=nil{return false,ErrR03Dependency}
  ok,e:=g.external.CanServe(ctx,scope,generation);if e!=nil||!ok{return false,ErrR03Dependency}
  signed,e:=g.external.ReadSigned(ctx,scope);if e!=nil||signed.Checkpoint.Generation+1!=generation{return false,ErrR03Dependency}
  f,e:=g.durable.Load(ctx,scope);if e!=nil||!ValidPublicationFence(f,time.Now().UTC())||!r03SameFence(f,signed.Checkpoint.Fence){return false,ErrR03Dependency}
@@ -139,7 +142,8 @@ func(b r03Backend)Evaluate(ctx context.Context,r C051DecisionRequest)(C051Decisi
  check:=func()bool{ok,e:=b.gate.CanServe(ctx,b.gate.scope,b.gate.generation);if e!=nil||!ok{return false};p,e:=b.runtime.Durable.Load(ctx,b.gate.scope);return e==nil&&r03SameFence(p,x.Fence)}
  if !check(){return deny,ErrUnavailable}
  result:=b.evaluator.EvaluateContext(ctx,x.Policy,v,time.Now().UTC())
- if !check(){return deny,ErrUnavailable}
+ if !check()||b.b.verify(ctx,"authorize-evaluation",struct{Token,Tenant string}{token,r.TenantID})!=nil{return deny,ErrUnavailable}
+ if result.Outcome=="ALLOW"&&(!time.Now().Before(result.ExpiresAt)||b.evaluator.Trust.Verify(x.Policy.Manifest,time.Now().UTC())!=nil){return deny,ErrUnavailable}
  if result.Outcome=="UNKNOWN"{return deny,nil}
  reason:="policy_review_required";if len(result.ReasonCodes)>0{reason=result.ReasonCodes[0]}
  return C051Decision{Outcome:result.Outcome,Reason:reason,PolicyDigest:result.PolicyDigest},nil
@@ -150,6 +154,7 @@ func(b r03Backend)Guidance(ctx context.Context,region string,limit,offset int)(C
 }
 func(b r03Backend)PolicyStatuses(ctx context.Context,scope string,limit,offset int)(C051ListPage[C051PolicyStatus],error){
  if scope!=b.gate.scope{return C051ListPage[C051PolicyStatus]{},ErrUnavailable}
+ if ok,e:=b.gate.CanServe(ctx,scope,b.gate.generation);e!=nil||!ok{return C051ListPage[C051PolicyStatus]{},ErrUnavailable}
  f,e:=b.runtime.Durable.Load(ctx,scope);if e!=nil||!ValidPublicationFence(f,time.Now().UTC()){return C051ListPage[C051PolicyStatus]{},ErrUnavailable}
  items:=[]C051PolicyStatus{};if offset==0{items=append(items,C051PolicyStatus{Scope:scope,Status:"CURRENT_INFORMATIONAL",PolicyDigest:f.PolicyDigest})};return C051ListPage[C051PolicyStatus]{Items:items},nil
 }
@@ -166,12 +171,14 @@ type R03Runtime struct{
  operations C066Operations
  workers *r03Workers
  closing atomic.Bool
+ slots chan struct{}
  closeOnce sync.Once
 }
 func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
  if ctx==nil||ctx.Err()!=nil||c.Validate()!=nil{return nil,ErrR03Config}
  assets,e:=r03Assets(c.PublicDirectory);if e!=nil{return nil,e}
- r:=&R03Runtime{cfg:c,assets:assets}
+ r:=&R03Runtime{cfg:c,assets:assets,slots:make(chan struct{},32)}
+ if c.TLSCertificate!=""{cert,e:=tls.LoadX509KeyPair(c.TLSCertificate,c.TLSKey);if e!=nil||len(cert.Certificate)==0{return nil,ErrR03Config};leaf,e:=x509.ParseCertificate(cert.Certificate[0]);if e!=nil||time.Now().Before(leaf.NotBefore)||!time.Now().Before(leaf.NotAfter){return nil,ErrR03Config};if c.Mode=="operational"{u,_:=url.Parse(c.Origin);if leaf.VerifyHostname(u.Hostname())!=nil{return nil,ErrR03Config}}}
  if c.Mode=="public-only"{return r,nil}
  defer func(){if err!=nil{r.Close()}}()
  o:=c.Operational
@@ -180,7 +187,11 @@ func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
  r.broker=&r03Broker{client:r.authority,scope:o.Scope,managed:r.managed,policyKey:o.PolicyKeyID,receiptKey:o.ReceiptKeyID,receiptPublic:ed25519.PublicKey(o.ReceiptPublicKey)}
  if r.broker.verify(ctx,"runtime-readiness",struct{Version string}{"COMP-R03/v1"})!=nil{return nil,ErrR03Dependency}
  credentials,e:=r.managed.read(ctx,"database-credential");if e!=nil{return nil,ErrR03Dependency}
- r.rt,r.control,e=OpenC073ProductionRuntime(ctx,r.managed,r.broker);if e!=nil{return nil,ErrR03Dependency}
+ cipher,e:=NewC073ManagedCipher(ctx,r.managed);if e!=nil{return nil,ErrR03Dependency}
+ publisher:=SignedIndependentPublicationAuthority{TrustedReviewerKeys:map[string]ed25519.PublicKey{o.ReviewerKeyID:ed25519.PublicKey(o.ReviewerPublicKey)},Provider:r.broker,Clock:func()time.Time{return time.Now().UTC()}}
+ r.rt,e=OpenC072ProductionRuntime(ctx,credentials.DatabaseDSN,o.Scope,controlScope("production",o.Scope.Domain,o.Scope.Jurisdiction),cipher,publisher);if e!=nil{return nil,ErrR03Dependency}
+ r.rt.Durable.Identity=r03BoundIdentity{r.managed,Digest([]byte(credentials.DatabaseDSN))};r.broker.durable=r.rt.Durable
+ r.control=NewPublicationControl();r.control.ExternalKeys=r.managed
  // Never silently switch to an unencrypted or unbound store.
  if r.rt.Durable==nil||r.rt.Durable.Cipher==nil||r.rt.Durable.Identity==nil{return nil,ErrR03Dependency}
  raw,e:=os.ReadFile(o.RecoveryDSNFile);if e!=nil||len(raw)>8192{return nil,ErrR03Config}
@@ -190,8 +201,11 @@ func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
  var safe bool
  // The recovery connection is read-only and must not be the independently
  // privileged checkpoint writer. Refuse superuser, schema ownership or writes.
- e=ext.DB.QueryRowContext(ctx,"SELECT NOT pg_is_in_recovery() AND (SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()) AND NOT (SELECT rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb FROM pg_roles WHERE rolname=current_user) AND NOT has_schema_privilege(current_user,'public','CREATE') AND NOT has_table_privilege(current_user,'public.c076_authority','INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege(current_user,'public.c076_release_permits','INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege(current_user,'public.c076_deletion_journal','INSERT,UPDATE,DELETE,TRUNCATE')").Scan(&safe)
+ e=ext.DB.QueryRowContext(ctx,"SELECT NOT pg_is_in_recovery() AND (SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()) AND NOT (SELECT rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb FROM pg_roles WHERE rolname=current_user) AND NOT EXISTS (SELECT 1 FROM pg_auth_members WHERE member=(SELECT oid FROM pg_roles WHERE rolname=current_user)) AND NOT EXISTS (SELECT 1 FROM pg_class WHERE relnamespace='public'::regnamespace AND relname IN ('c076_authority','c076_release_permits','c076_deletion_journal') AND relowner=(SELECT oid FROM pg_roles WHERE rolname=current_user)) AND NOT has_schema_privilege(current_user,'public','CREATE') AND NOT has_table_privilege(current_user,'public.c076_authority','INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege(current_user,'public.c076_release_permits','INSERT,UPDATE,DELETE,TRUNCATE') AND NOT has_table_privilege(current_user,'public.c076_deletion_journal','INSERT,UPDATE,DELETE,TRUNCATE')").Scan(&safe)
  if e!=nil||!safe{return nil,ErrR03Dependency}
+ // DNS aliases are not independent failure domains. Require distinct actual PostgreSQL cluster identities.
+ var primaryID,recoveryID string
+ if r.rt.Store.DB.QueryRowContext(ctx,"SELECT system_identifier::text FROM pg_control_system()").Scan(&primaryID)!=nil||ext.DB.QueryRowContext(ctx,"SELECT system_identifier::text FROM pg_control_system()").Scan(&recoveryID)!=nil||primaryID==""||recoveryID==""||primaryID==recoveryID{return nil,ErrR03Dependency}
  if _,e=r.gate.external.ReadSigned(ctx,r.gate.scope);e!=nil{return nil,ErrR03Dependency}
  key,epoch,e:=r.managed.PublicationKey(ctx,o.PolicyKeyID);if e!=nil||key.Compromised||!ed25519.PublicKey(o.PolicyPublicKey).Equal(key.PublicKey)||time.Now().Before(key.NotBefore)||!time.Now().Before(key.NotAfter){return nil,ErrR03Dependency}
  if _,e=r.broker.PublicKey(ctx,o.ReceiptKeyID);e!=nil{return nil,ErrR03Dependency}
@@ -235,6 +249,12 @@ func(r *R03Runtime) ServeHTTP(w http.ResponseWriter,q *http.Request){
  if !strings.HasPrefix(q.URL.Path,"/api/v1/")&&!strings.HasPrefix(q.URL.Path,"/private/"){c051Fail(w,404);return}
  if r.cfg.Mode!="operational"||r.closing.Load(){c051Fail(w,503);return}
  if q.TLS==nil{c051Fail(w,403);return}
+ origin,_:=url.Parse(r.cfg.Origin);if q.Host!=origin.Host{c051Fail(w,403);return}
+ select{case r.slots<-struct{}{}:defer func(){<-r.slots}();default:c051Fail(w,503);return}
+ ctx,cancel:=context.WithTimeout(q.Context(),35*time.Second);defer cancel();q=q.WithContext(ctx)
+ // Do not allow private writes or reads from a restored, unreleased database.
+ // The existing API also rechecks the gate at its authorization boundary.
+ if strings.HasPrefix(q.URL.Path,"/private/")||strings.HasPrefix(q.URL.Path,"/api/v1/author/")||strings.HasPrefix(q.URL.Path,"/api/v1/review/")||strings.HasPrefix(q.URL.Path,"/api/v1/operator/")||strings.HasPrefix(q.URL.Path,"/api/v1/auditor/")||q.URL.Path=="/api/v1/publisher/activation"{ok,e:=r.gate.CanServe(ctx,r.gate.scope,r.gate.generation);if e!=nil||!ok{c051Fail(w,503);return}}
  // Private handlers retain their own origin, cookie, CSRF and role checks.
  p:=q.URL.Path
  switch {

@@ -1,0 +1,229 @@
+package complianceauth
+
+import (
+ "bytes"
+ "context"
+ "crypto/ed25519"
+ "crypto/rand"
+ "crypto/tls"
+ "crypto/x509"
+ "encoding/base64"
+ "encoding/json"
+ "encoding/pem"
+ "io"
+ "net"
+ "net/http"
+ "net/http/httptest"
+ "net/url"
+ "os"
+ "path/filepath"
+ "strconv"
+ "strings"
+ "sync/atomic"
+ "testing"
+ "time"
+
+ "github.com/lib/pq"
+)
+
+func r03PublicConfig(t *testing.T)R03Config{
+ t.Helper();dir,e:=filepath.Abs("../../compliance/web");if e!=nil{t.Fatal(e)}
+ return R03Config{Mode:"public-only",Listen:"127.0.0.1:0",PublicDirectory:dir,ShutdownSeconds:5}
+}
+func TestR03PublicOnlyConfigurationAndLifecycle(t *testing.T){
+ c:=r03PublicConfig(t);ctx,cancel:=context.WithCancel(context.Background());defer cancel()
+ r,e:=OpenR03Runtime(ctx,c);if e!=nil{t.Fatal(e)};defer r.Close()
+ for _,tc:=range []struct{path string;code int}{{"/",200},{"/health/live",200},{"/health/ready",200},{"/styles.css",200},{"/private/author",503},{"/private/review",503},{"/private/operator",503},{"/api/v1/auditor/evidence",503},{"/api/v1/evaluate",503},{"/api/v1/doobr/decision",503},{"/api/v1/publisher/activation",503},{"/not-found",404}}{
+  w:=httptest.NewRecorder();r.ServeHTTP(w,httptest.NewRequest("GET","http://localhost"+tc.path,nil));if w.Code!=tc.code{t.Fatalf("%s got %d want %d",tc.path,w.Code,tc.code)}
+  if tc.path=="/health/ready"&&!strings.Contains(w.Body.String(),`"Operational":false`){t.Fatal("public-only implies operational")}
+ }
+ for _,bad:=range []R03Config{
+  {Mode:""}, {Mode:"operational",Listen:c.Listen,PublicDirectory:c.PublicDirectory,ShutdownSeconds:5},
+  {Mode:"public-only",Listen:c.Listen,PublicDirectory:c.PublicDirectory,ShutdownSeconds:5,Operational:&R03OperationalConfig{}},
+  {Mode:"public-only",Listen:"invalid",PublicDirectory:c.PublicDirectory,ShutdownSeconds:5},
+  {Mode:"public-only",Listen:c.Listen,PublicDirectory:c.PublicDirectory,ShutdownSeconds:0},
+ }{if _,e:=OpenR03Runtime(ctx,bad);e==nil{t.Fatal("invalid configuration accepted")}}
+ path:=filepath.Join(t.TempDir(),"config.json")
+ raw,_:=json.Marshal(c)
+ for _,v:=range [][]byte{append(append([]byte{},raw[:len(raw)-1]...),[]byte(","Mode":"public-only"}")...),append(append([]byte{},raw[:len(raw)-1]...),[]byte(","Bogus":true}")...),append(raw,[]byte("{}")...)}{
+  if e=os.WriteFile(path,v,0600);e!=nil{t.Fatal(e)};if _,e=LoadR03Config(path);e==nil{t.Fatal("ambiguous config accepted")}
+ }
+ listener,e:=net.Listen("tcp","127.0.0.1:0");if e!=nil{t.Fatal(e)}
+ done:=make(chan error,1);go func(){done<-r.serve(ctx,listener)}()
+ client:=&http.Client{Timeout:2*time.Second}
+ response,e:=client.Get("http://"+listener.Addr().String()+"/health/ready");if e!=nil||response.StatusCode!=200{t.Fatal("listener unavailable",e)};response.Body.Close()
+ cancel()
+ select{case e=<-done:if e!=nil{t.Fatal(e)};case <-time.After(6*time.Second):t.Fatal("shutdown deadline exceeded")}
+ w:=httptest.NewRecorder();r.ServeHTTP(w,httptest.NewRequest("GET","http://localhost/health/ready",nil));if w.Code!=503{t.Fatal("ready during shutdown")}
+}
+func r03WriteCertificate(t *testing.T,dir,name string,cert tls.Certificate)(string,string){
+ t.Helper();cp,kp:=filepath.Join(dir,name+".crt"),filepath.Join(dir,name+".key")
+ key,e:=x509.MarshalPKCS8PrivateKey(cert.PrivateKey);if e!=nil{t.Fatal(e)}
+ if e=os.WriteFile(cp,pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE",Bytes:cert.Certificate[0]}),0644);e!=nil{t.Fatal(e)}
+ if e=os.WriteFile(kp,pem.EncodeToMemory(&pem.Block{Type:"PRIVATE KEY",Bytes:key}),0600);e!=nil{t.Fatal(e)}
+ return cp,kp
+}
+type r03TestTransport func(*http.Request)(*http.Response,error)
+func(f r03TestTransport)RoundTrip(q *http.Request)(*http.Response,error){return f(q)}
+
+func TestR03OperationalCompositionAndIndependentRecovery(t *testing.T){
+ pg:=c072Setup(t);ctx:=pg.ctx
+ recoveryDSN:=os.Getenv("COMP_R03_RECOVERY_POSTGRES_DSN");if recoveryDSN==""{t.Fatal("separate TLS recovery PostgreSQL required")}
+ recAdmin,e:=OpenPostgreSQLPublicationStore(recoveryDSN);if e!=nil{t.Fatal(e)};defer recAdmin.DB.Close()
+ suffix:=strconv.FormatInt(time.Now().UnixNano(),10)
+ recRole:="r03_reader_"+suffix
+ if _,e=recAdmin.DB.ExecContext(ctx,C076ExternalAuthoritySQL);e!=nil{t.Fatal(e)}
+ if _,e=recAdmin.DB.ExecContext(ctx,"CREATE ROLE "+pq.QuoteIdentifier(recRole)+" LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE PASSWORD 'r03-disposable-recovery'");e!=nil{t.Fatal(e)}
+ defer func(){recAdmin.DB.Exec("DROP OWNED BY "+pq.QuoteIdentifier(recRole));recAdmin.DB.Exec("DROP ROLE "+pq.QuoteIdentifier(recRole))}()
+ if _,e=recAdmin.DB.ExecContext(ctx,"GRANT SELECT ON public.c076_authority,public.c076_release_permits,public.c076_deletion_journal TO "+pq.QuoteIdentifier(recRole)+"; GRANT EXECUTE ON FUNCTION pg_catalog.pg_control_system() TO "+pq.QuoteIdentifier(recRole));e!=nil{t.Fatal(e)}
+ var role,db string
+ if e=pg.a.Store.DB.QueryRowContext(ctx,"SELECT current_user,current_database()").Scan(&role,&db);e!=nil{t.Fatal(e)}
+ if _,e=pg.admin.ExecContext(ctx,"GRANT EXECUTE ON FUNCTION pg_catalog.pg_control_system() TO "+pq.QuoteIdentifier(role));e!=nil{t.Fatal(e)}
+ u,_:=url.Parse(os.Getenv("COMPLIANCE_POSTGRES_TEST_DSN"));u.Path="/"+db;u.User=url.UserPassword(role,"c072-disposable-fixture")
+ managed:=c073Setup(t)
+ managed.mu.Lock();managed.dsn=u.String();managed.config.ManifestAudience="doobr";k:=managed.signing["managed-1"];k.Audience="doobr";managed.signing["managed-1"]=k;managed.mu.Unlock()
+ receiptPub,receiptKey,_:=ed25519.GenerateKey(rand.Reader)
+ reviewerPub,reviewerKey,_:=ed25519.GenerateKey(rand.Reader)
+ recoveryPub,recoveryKey,_:=ed25519.GenerateKey(rand.Reader)
+ facts:=Evidence{SourceVerified:true,CredentialsVerified:true,GeographyVerified:true,CurrentRevocation:true,PartnerVerified:true,RequiredFacts:map[string]bool{"verified":true}}
+ rules:=[]Requirement{{ID:"r1",Fact:"verified",Mandatory:true}}
+ rb,_:=json.Marshal(rules);fb,_:=json.Marshal(facts)
+ now:=time.Now().UTC().Truncate(time.Microsecond)
+ fence:=pg.initial;fence.PolicyDigest=Digest(rb)
+ if _,e=pg.admin.ExecContext(ctx,"UPDATE public.compliance_publication_fences SET policy_digest=$1 WHERE scope=$2",fence.PolicyDigest,fence.Scope);e!=nil{t.Fatal(e)}
+ manifest:=Manifest{Schema:"420compliance-policy/v1",PolicyDigest:fence.PolicyDigest,ReviewDigest:Digest([]byte("r03-reviewed-fixture")),Domain:pg.scope.Domain,Jurisdiction:pg.scope.Jurisdiction,Audience:"doobr",Environment:"production",KeyID:"managed-1",Sequence:fence.Sequence,RevocationEpoch:fence.RevocationEpoch,EffectiveFrom:now.Add(-time.Minute),EffectiveUntil:now.Add(time.Hour),ReviewExpiresAt:now.Add(time.Hour)}
+ rawManifest,_:=canonical(manifest);policy:=ReviewedPolicy{Manifest:SignedManifest{manifest,ed25519.Sign(managed.private["managed-1"],rawManifest)},ReviewID:"review",ApprovalToken:"independent-approval-fixture",Rules:rules}
+ makeCheckpoint:=func(g uint64,p PublicationFence)C076SignedCheckpoint{v:=C076SignedCheckpoint{Checkpoint:C076Checkpoint{Scope:p.Scope,Generation:g,Fence:p,PrivacyReceiptsDigest:Digest(nil)},Issuer:"recovery-fixture"};v.Signature=ed25519.Sign(recoveryKey,c076SignedBytes(v));return v}
+ first:=makeCheckpoint(1,fence);raw,_:=json.Marshal(first)
+ if _,e=recAdmin.DB.ExecContext(ctx,"INSERT INTO public.c076_authority(scope,generation,sequence,revocation_epoch,receipt_count,signed_checkpoint) VALUES($1,1,$2,$3,0,$4)",fence.Scope,fence.Sequence,fence.RevocationEpoch,string(raw));e!=nil{t.Fatal(e)}
+ defer func(){recAdmin.DB.Exec("DELETE FROM public.c076_release_permits WHERE scope=$1",fence.Scope);recAdmin.DB.Exec("DELETE FROM public.c076_deletion_journal WHERE scope=$1",fence.Scope);recAdmin.DB.Exec("DELETE FROM public.c076_authority WHERE scope=$1",fence.Scope)}()
+ ext:=&C076ExternalPostgres{DB:recAdmin.DB,IssuerKeys:map[string]ed25519.PublicKey{"recovery-fixture":recoveryPub}}
+ if e=ext.WithCurrent(ctx,first.Checkpoint,func(context.Context)error{return nil});e!=nil{t.Fatal(e)}
+ ru,_:=url.Parse(recoveryDSN);ru.User=url.UserPassword(recRole,"r03-disposable-recovery")
+ dir:=t.TempDir();dsnPath:=filepath.Join(dir,"recovery.dsn");if e=os.WriteFile(dsnPath,[]byte(ru.String()),0600);e!=nil{t.Fatal(e)}
+ caPath:=filepath.Join(dir,"ca.pem");if e=os.WriteFile(caPath,pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE",Bytes:managed.ca.Raw}),0644);e!=nil{t.Fatal(e)}
+ mcp,mkp:=r03WriteCertificate(t,dir,"managed-client",managed.source.cert)
+ authorityClientID:="spiffe://compliance.fixture/production/r03-authority-client"
+ authorityServerID:="spiffe://compliance.fixture/production/r03-authority"
+ acp,akp:=r03WriteCertificate(t,dir,"authority-client",managed.cert(t,authorityClientID,true))
+ scp,skp:=r03WriteCertificate(t,dir,"server",managed.cert(t,"spiffe://compliance.fixture/production/r03-runtime",false))
+ var mode atomic.Int32;var snapshots,notifications atomic.Int32
+ token:="independent-r03-evaluation-token";authorToken:="independent-r03-author-token";reviewToken:="independent-r03-review-token";operatorToken:="independent-r03-operator-token";auditToken:="independent-r03-audit-token"
+ csrf:=strings.Repeat("C",64);expires:=now.Add(10*time.Minute)
+ provider:=httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter,q *http.Request){
+  if q.TLS==nil||len(q.TLS.PeerCertificates)!=1||len(q.TLS.PeerCertificates[0].URIs)!=1||q.TLS.PeerCertificates[0].URIs[0].String()!=authorityClientID||q.URL.Path!="/v1/compliance/runtime"||mode.Load()==1{w.WriteHeader(503);return}
+  var req r03Request;if json.NewDecoder(q.Body).Decode(&req)!=nil||req.Scope!=pg.scope||req.Audience!="r03-runtime"||req.Environment!="production"||req.Workload!=authorityClientID{w.WriteHeader(403);return}
+  var out any;verified:=struct{Verified bool}{true};deny:=func(){w.WriteHeader(403)}
+  isToken:=func(v string)bool{var x string;return json.Unmarshal(req.Input,&x)==nil&&x==v}
+  switch req.Operation{
+  case "runtime-readiness":out=verified
+  case "authorize-evaluation":
+   var v struct{Token,Tenant string};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||v.Tenant!=pg.scope.Tenant{deny();return};out=verified
+  case "receipt-public-key":if !isToken("receipt-1"){deny();return};out=struct{PublicKey []byte}{receiptPub}
+  case "sign-receipt":
+   var v struct{Key string;Payload []byte};if json.Unmarshal(req.Input,&v)!=nil||v.Key!="receipt-1"{deny();return};out=struct{Signature []byte}{ed25519.Sign(receiptKey,v.Payload)}
+  case "verify-approval":out=verified
+  case "verify-evidence":out=facts
+  case "resolve-evaluation":
+   var v struct{Token string;Request C051DecisionRequest};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token{deny();return};p:=v.Request
+   out=struct{Policy ReviewedPolicy;Evaluation EvaluationRequest;Fence PublicationFence}{policy,EvaluationRequest{TenantID:p.TenantID,Audience:"doobr",OperationRef:p.OperationRef,Stage:p.Stage,Action:p.Action,Domain:pg.scope.Domain,Jurisdiction:pg.scope.Jurisdiction,FactsDigest:p.FactsDigest},fence}
+  case "resolve-doobr":
+   var v struct{Token string;Request RM06Request;Now time.Time};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token{deny();return};p:=v.Request
+   out=RM06Resolved{Policy:policy,Evaluation:EvaluationRequest{TenantID:p.TenantID,Audience:"doobr",OperationRef:p.OrderID,Stage:p.Stage,Action:p.Action,Domain:pg.scope.Domain,Jurisdiction:pg.scope.Jurisdiction,FactsDigest:Digest(fb)},Fence:fence,RequestBinding:rm06Binding(p),StageState:DOOBrStageState{TenantID:p.TenantID,OrderID:p.OrderID,Revision:p.ExpectedRevision}}
+  case "verify-doobr-operation","verify-stage","verify-safety":out=verified
+  case "author-session":
+   if !isToken(authorToken){deny();return}
+   out=C064AuthorSession{Scope:pg.scope,SubjectID:"author-a",SessionID:"author-session",Role:"author",Audience:"420compliance-author",CSRFToken:csrf,IssuedAt:now.Add(-time.Minute),ExpiresAt:expires,GrantExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAt:now.Add(-time.Minute)}
+  case "citation":
+   var ref C064CitationRef;if json.Unmarshal(req.Input,&ref)!=nil{deny();return};out=C064CitedText{C064CitationRef:ref,Excerpt:"fixture citation",RetrievedAt:now.Add(-time.Minute),Status:"PARSED_PENDING_REVIEW"}
+  case "review-console-session":
+   if !isToken(reviewToken){deny();return};out=C065Session{Scope:pg.scope,ReviewerID:"reviewer-a",SessionID:"review-session",Role:"reviewer",CSRFToken:csrf,ExpiresAt:expires}
+  case "operator-session","operator-web-session":
+   if !isToken(operatorToken){deny();return};session:=C066OperatorSession{SubjectID:"operator-a",Role:"publisher_operator",Scope:pg.scope,SessionID:"operator-session",ExpiresAt:expires}
+   if req.Operation=="operator-session"{out=session}else{out=C066HTTPSession{C066OperatorSession:session,CSRFToken:csrf}}
+  case "source-status":out=[]SourceHealthDecision{}
+  case "affected-apps":out=[]C066AffectedApp{}
+  case "auditor-web-session":
+   if !isToken(auditToken){deny();return};out=C067HTTPSession{Token:auditToken,CSRFToken:csrf,ExpiresAt:expires}
+  case "auditor-session":
+   if !isToken(auditToken){deny();return};out=C067AuditorSession{SubjectID:"auditor-a",SessionID:"audit-session",Scope:pg.scope,CaseID:"case-a",Role:"auditor",ExpiresAt:expires}
+  case "case-evidence":out=C067EvidenceItem{SourceID:"source-a",EvidenceID:"evidence-a",Digest:Digest([]byte("fixture")),Status:"PARSED_PENDING_REVIEW",ObservedAt:now,PublicCitation:"fixture citation"}
+  case "case-revalidate":out=verified
+  case "authorize-scheduler":out=verified
+  case "publication-approval":
+   var v struct{Before,After PublicationFence};if json.Unmarshal(req.Input,&v)!=nil{deny();return};a:=PublicationApproval{KeyID:"reviewer-1",ReviewerID:"reviewer-a",PublisherID:"operator-a",Before:v.Before,After:v.After,ValidUntil:time.Now().UTC().Add(time.Minute)};b,_:=publicationApprovalBytes(a);a.Signature=ed25519.Sign(reviewerKey,b);out=a
+  case "collection-plan":out=struct{AlreadyCommitted bool;ETag,LastModified string}{}
+  case "commit-source-snapshot":
+   var v struct{JobID string;Lease uint64;Snapshot Snapshot};if json.Unmarshal(req.Input,&v)!=nil||v.Lease==0||v.JobID==""||v.Snapshot.Digest!=Digest(v.Snapshot.Body)||!v.Snapshot.Archived{deny();return};snapshots.Add(1);out=verified
+  case "deliver-invalidation":notifications.Add(1);out=verified
+  default:deny();return
+  }
+  data,_:=json.Marshal(out);response:=r03Response{Nonce:req.Nonce,Operation:req.Operation,Issuer:"r03-authority",Audience:req.Audience,Environment:req.Environment,Workload:req.Workload,Scope:req.Scope,InputDigest:Digest(req.Input),Generation:1,ExpiresAt:time.Now().UTC().Add(10*time.Second),Output:data}
+  switch mode.Load(){case 2:response.Nonce="replay";case 3:response.Scope.Tenant="other";case 4:response.InputDigest=Digest(nil);case 5:response.Generation=0;case 6:response.ExpiresAt=time.Now().Add(-time.Second)}
+  w.Header().Set("Content-Type","application/json");json.NewEncoder(w).Encode(response)
+ }))
+ provider.TLS=&tls.Config{MinVersion:tls.VersionTLS13,Certificates:[]tls.Certificate{managed.cert(t,authorityServerID,false)},ClientAuth:tls.RequireAndVerifyClientCert,ClientCAs:managed.roots};provider.StartTLS();defer provider.Close()
+ cfg:=r03PublicConfig(t);cfg.Mode="operational";cfg.TLSCertificate=scp;cfg.TLSKey=skp;cfg.Origin="https://127.0.0.1"
+ cfg.Operational=&R03OperationalConfig{Scope:pg.scope,Managed:R03Provider{Origin:managed.server.URL,Issuer:managed.config.Issuer,Audience:managed.config.Audience,ClientIdentity:managed.config.ClientIdentity,ServerIdentity:managed.config.ServerIdentity,CAFile:caPath,CertificateFile:mcp,KeyFile:mkp,MinimumGeneration:1},
+ Authority:R03Provider{Origin:provider.URL,Issuer:"r03-authority",Audience:"r03-runtime",ClientIdentity:authorityClientID,ServerIdentity:authorityServerID,CAFile:caPath,CertificateFile:acp,KeyFile:akp,MinimumGeneration:1},
+ DatabaseHost:u.Hostname(),ManifestAudience:"doobr",PolicyKeyID:"managed-1",PolicyPublicKey:k.PublicKey,ReviewerKeyID:"reviewer-1",ReviewerPublicKey:reviewerPub,ReceiptIssuer:"420Compliance",ReceiptKeyID:"receipt-1",ReceiptPublicKey:receiptPub,RecoveryDSNFile:dsnPath,RecoveryIssuer:"recovery-fixture",RecoveryPublicKey:recoveryPub,RecoveryGeneration:2,PublicGuidanceHost:"compliance.example",PollSeconds:2,Sources:[]SourcePolicy{{ID:"fixture-source",URL:"https://example.invalid/official",Host:"example.invalid",MaxBytes:1024,MinInterval:time.Minute,AllowArchive:true}}}
+ r,e:=OpenR03Runtime(ctx,cfg);if e!=nil{t.Fatal("operational composition",e)};defer r.Close()
+ invoke:=func(method,path,cookie,credential string,body any)*httptest.ResponseRecorder{
+  var data []byte;if body!=nil{data,_=json.Marshal(body)}
+  q:=httptest.NewRequest(method,cfg.Origin+path,bytes.NewReader(data));q.Header.Set("Content-Type","application/json");q.Header.Set("Origin",cfg.Origin);q.Header.Set("X-CSRF-Token",csrf)
+  if cookie!=""{q.AddCookie(&http.Cookie{Name:"__Host-420Compliance"+cookie,Value:credential})}else if credential!=""{q.Header.Set("Authorization","Bearer "+credential)}
+  w:=httptest.NewRecorder();r.ServeHTTP(w,q);return w
+ }
+ want:=func(w *httptest.ResponseRecorder,code int){t.Helper();if w.Code!=code{t.Fatalf("HTTP %d want %d: %s",w.Code,code,w.Body.String())}}
+ want(invoke("GET","/health/ready","","",nil),200)
+ decision:=C051DecisionRequest{TenantID:pg.scope.Tenant,OperationRef:"order-a",Stage:"ACCEPT",Action:"APPROVE_ELIGIBILITY",PolicyDigest:fence.PolicyDigest,FactsDigest:Digest(fb)}
+ resp:=invoke("POST","/api/v1/evaluate","",token,decision);want(resp,200);var d C051Decision;if json.Unmarshal(resp.Body.Bytes(),&d)!=nil||d.Outcome!="ALLOW"{t.Fatal("no real evaluator result",resp.Body.String())}
+ wrong:=decision;wrong.TenantID="other";want(invoke("POST","/api/v1/evaluate","",token,wrong),403)
+ _,_,_,_,order:=rm06Fixture(t);order.TenantID=pg.scope.Tenant
+ resp=invoke("POST","/api/v1/doobr/decision","",token,order);want(resp,200);var envelope RM06Envelope;if json.Unmarshal(resp.Body.Bytes(),&envelope)!=nil{t.Fatal("signed envelope")};payload,_:=base64.RawURLEncoding.DecodeString(envelope.Payload);sig,_:=base64.RawURLEncoding.DecodeString(envelope.Signature);if !ed25519.Verify(receiptPub,payload,sig){t.Fatal("forged receipt")}
+ for _,route:=range []string{"/private/author","/private/review","/private/operator"}{want(invoke("GET",route,"","",nil),401)}
+ draft:=c064FixtureRequest();draft.Schema.LegalJurisdictionID=pg.scope.Jurisdiction
+ want(invoke("PUT","/api/v1/author/drafts/draft1","Author",authorToken,draft),200)
+ want(invoke("GET","/api/v1/review/drafts/draft1","Reviewer",reviewToken,nil),200)
+ want(invoke("GET","/api/v1/operator/dashboard","Operator",operatorToken,nil),200)
+ want(invoke("POST","/api/v1/operator/release","Operator",operatorToken,nil),403)
+ want(invoke("POST","/api/v1/auditor/evidence","Auditor",auditToken,map[string]any{"items":[]C067EvidenceRequest{{SourceID:"source-a",EvidenceID:"evidence-a",Purpose:"LEGAL_AUDIT"}}}),200)
+ var stored string;if e=pg.admin.QueryRowContext(ctx,"SELECT document::text FROM compliance_author_versions WHERE draft_id='draft1'").Scan(&stored);e!=nil||strings.Contains(stored,"fixture citation")||!strings.Contains(stored,"ciphertext"){t.Fatal("unprotected private draft",e)}
+ if e=pg.admin.QueryRowContext(ctx,"SELECT purpose FROM compliance_auditor_access WHERE evidence_id='evidence-a'").Scan(&stored);e!=nil||strings.Contains(stored,"LEGAL_AUDIT"){t.Fatal("unprotected audit log",e)}
+ for _,m:=range []int32{1,2,3,4,5,6}{mode.Store(m);want(invoke("GET","/health/ready","","",nil),503)}
+ mode.Store(0);want(invoke("GET","/health/ready","","",nil),200)
+ // Credential rotation invalidates the bound runtime until explicitly restarted.
+ managed.mu.Lock();originalDSN:=managed.dsn;managed.dsn=strings.Replace(originalDSN,"c072-disposable-fixture","rotated-fixture",1);managed.mu.Unlock()
+ want(invoke("GET","/health/ready","","",nil),503)
+ managed.mu.Lock();managed.dsn=originalDSN;managed.mu.Unlock()
+ // Real durable lease and worker processing; only network source response is a test fixture.
+ r.workers.fetcher.Client=&http.Client{Transport:r03TestTransport(func(q *http.Request)(*http.Response,error){return &http.Response{StatusCode:200,Header:http.Header{"Content-Type":[]string{"text/html"}},Body:io.NopCloser(strings.NewReader("<p>fixture official source</p>")),Request:q},nil})}
+ collection,e:=r.rt.Durable.AcquireLeader(ctx,"COLLECTION",r.workers.owner,time.Minute);if e!=nil{t.Fatal(e)}
+ r.workers.schedule(ctx);r.workers.collection(ctx,collection)
+ if snapshots.Load()!=1{t.Fatal("durable collection did not commit")}
+ var state string;if e=pg.admin.QueryRowContext(ctx,"SELECT state FROM compliance_durable_jobs WHERE kind='COLLECTION'").Scan(&state);e!=nil||state!="COMPLETE"{t.Fatal("collection not completed",e,state)}
+ // Queue through authenticated publisher route, sign remotely, then execute the
+ // existing atomic activation/outbox transaction using the independent reviewer.
+ next:=fence;next.Sequence++;next.PolicyDigest=Digest([]byte("next-reviewed-policy"))
+ nm:=manifest;nm.Sequence=next.Sequence;nm.PolicyDigest=next.PolicyDigest
+ signed,e:=r.control.SignScheduledManifest(ctx,r.managed,nm,time.Now().UTC());if e!=nil{t.Fatal("managed signer",e)}
+ event,e:=SignComplianceImpact(ComplianceImpactEvent{EventID:"event-r03",Scope:next.Scope,Sequence:next.Sequence,PolicyDigest:next.PolicyDigest,RevocationEpoch:next.RevocationEpoch,Kind:"POLICY_CHANGED",IssuedAt:now,KeyID:"receipt-1"},receiptKey);if e!=nil{t.Fatal(e)}
+ activation:=C072Activation{Before:fence,After:next,Signed:signed,ScheduledAt:now.Add(-time.Second),Event:event,Subscribers:[]string{"doobr"}}
+ want(invoke("POST","/api/v1/publisher/activation","",operatorToken,struct{ID string;Activation C072Activation}{"activate-r03",activation}),202)
+ leader,e:=r.rt.Durable.AcquireLeader(ctx,"ACTIVATION",r.workers.owner,time.Minute);if e!=nil{t.Fatal(e)};r.workers.activation(ctx,leader)
+ if e=pg.admin.QueryRowContext(ctx,"SELECT state FROM compliance_durable_jobs WHERE id='activate-r03'").Scan(&state);e!=nil||state!="COMPLETE"{t.Fatal("activation not complete",e,state)}
+ want(invoke("GET","/health/ready","","",nil),503)
+ // Only separate authority advances the signed checkpoint and reissues release.
+ second:=makeCheckpoint(2,next);if e=ext.AdvanceSignedCheckpoint(ctx,first,second,nil);e!=nil{t.Fatal("advance independent checkpoint",e)}
+ if e=ext.WithCurrent(ctx,second.Checkpoint,func(context.Context)error{return nil});e!=nil{t.Fatal(e)}
+ want(invoke("GET","/health/ready","","",nil),503)
+ r.Close();cfg.Operational.RecoveryGeneration=3
+ r,e=OpenR03Runtime(ctx,cfg);if e!=nil{t.Fatal("cold restart",e)};defer r.Close()
+ want(invoke("GET","/health/ready","","",nil),200)
+ if e=DeliverComplianceImpact(ctx,C072Outbox{Store:r.rt.Durable,Owner:r.workers.owner},r.broker,time.Now().UTC(),10);e!=nil||notifications.Load()!=1{t.Fatal("outbox delivery",e)}
+ var ack bool;if e=pg.admin.QueryRowContext(ctx,"SELECT acknowledged FROM compliance_impact_outbox WHERE event_id='event-r03'").Scan(&ack);e!=nil||!ack{t.Fatal("missing outbox acknowledgement",e)}
+ // Revoked release, despite a live process and intact application database.
+ if _,e=recAdmin.DB.ExecContext(ctx,"DELETE FROM public.c076_release_permits WHERE scope=$1",fence.Scope);e!=nil{t.Fatal(e)}
+ want(invoke("GET","/health/live","","",nil),200);want(invoke("GET","/health/ready","","",nil),503);want(invoke("GET","/private/author","Author",authorToken,nil),503)
+ t.Log("PASS: protected PostgreSQL, independent cluster and release, authenticated mTLS authority, real evaluator and remote signature, private routes, encrypted author/audit, durable collection/activation/outbox, cold restart, revoked permit")
+}

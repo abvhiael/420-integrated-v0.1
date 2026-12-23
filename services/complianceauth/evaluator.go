@@ -96,6 +96,6 @@ func (service EvaluationService) EvaluateContext(ctx context.Context,p ReviewedP
  hash:=sha256.Sum256(bytes)
  expires:=p.Manifest.Manifest.EffectiveUntil
  if p.Manifest.Manifest.ReviewExpiresAt.Before(expires){expires=p.Manifest.Manifest.ReviewExpiresAt}
- if !now.Before(expires){return deny("UNKNOWN","EXPIRED")}
+ if !now.Before(expires)||ctx.Err()!=nil{return deny("UNKNOWN","EXPIRED")}
  return Decision{Outcome:"ALLOW",ReasonCodes:[]string{"REVIEWED_REQUIREMENTS_MET"},PolicyDigest:p.Manifest.Manifest.PolicyDigest,RequestDigest:hex.EncodeToString(hash[:]),ExpiresAt:expires}
 }

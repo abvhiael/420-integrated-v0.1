@@ -1,0 +1,6 @@
+{
+  "Mode": "public-only",
+  "Listen": "0.0.0.0:8080",
+  "PublicDirectory": "/public",
+  "ShutdownSeconds": 10
+}

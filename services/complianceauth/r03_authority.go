@@ -9,20 +9,21 @@ import (
  "time"
 )
 
-type r03Broker struct{ client *C073Client; scope C064AuthorScope; managed *C073Client; policyKey,receiptKey string; receiptPublic ed25519.PublicKey }
-type r03Request struct { Nonce string; Operation string; Scope C064AuthorScope; Input json.RawMessage }
-type r03Response struct { Nonce string; Operation string; Scope C064AuthorScope; InputDigest string; ExpiresAt time.Time; Output json.RawMessage }
+type r03Broker struct{ client *C073Client; scope C064AuthorScope; managed *C073Client; durable *C072Store; policyKey,receiptKey string; receiptPublic ed25519.PublicKey }
+type r03Request struct { Nonce,Operation,Audience,Environment,Workload string; Scope C064AuthorScope; Input json.RawMessage }
+type r03Response struct { Nonce,Operation,Issuer,Audience,Environment,Workload string; Scope C064AuthorScope; InputDigest string; Generation uint64; ExpiresAt time.Time; Output json.RawMessage }
 func r03Call[T any](ctx context.Context,b *r03Broker,op string,input any)(T,error){
  var zero T
  if b==nil||b.client==nil||ctx==nil||ctx.Err()!=nil{return zero,ErrUnavailable}
  raw,e:=json.Marshal(input);if e!=nil{return zero,ErrUnavailable}
  nonce:=c073Nonce();if nonce==""{return zero,ErrUnavailable}
- request:=r03Request{nonce,op,b.scope,raw}
+ cfg:=b.client.config
+ request:=r03Request{nonce,op,cfg.Audience,cfg.Environment,cfg.ClientIdentity,b.scope,raw}
  var response r03Response
  if b.client.exchange(ctx,"/v1/compliance/runtime",request,&response,nil)!=nil{return zero,ErrUnavailable}
  now:=time.Now().UTC()
- if response.Nonce!=nonce||response.Operation!=op||response.Scope!=b.scope||response.InputDigest!=Digest(raw)||!now.Before(response.ExpiresAt)||response.ExpiresAt.After(now.Add(30*time.Second)){return zero,ErrUnavailable}
- if len(response.Output)==0||string(response.Output)=="null"||c064JSON(response.Output,&zero)!=nil{return zero,ErrUnavailable}
+ if response.Nonce!=nonce||response.Operation!=op||response.Scope!=b.scope||response.Issuer!=cfg.Issuer||response.Audience!=cfg.Audience||response.Environment!=cfg.Environment||response.Workload!=cfg.ClientIdentity||response.InputDigest!=Digest(raw)||!now.Before(response.ExpiresAt)||response.ExpiresAt.After(now.Add(30*time.Second)){return zero,ErrUnavailable}
+ if len(response.Output)==0||string(response.Output)=="null"||c064JSON(response.Output,&zero)!=nil||!b.client.acceptGeneration("runtime",response.Generation){return zero,ErrUnavailable}
  return zero,nil
 }
 func(b *r03Broker) verify(ctx context.Context,op string,input any)error{
@@ -34,7 +35,7 @@ func(b *r03Broker) AuthorizeEvaluation(ctx context.Context,token,tenant string)(
  if e:=b.verify(ctx,"authorize-evaluation",struct{Token,Tenant string}{token,tenant});e!=nil{return nil,e}
  return context.WithValue(ctx,r03TokenKey{},token),nil
 }
-func(b *r03Broker) VerifyPublication(ctx context.Context,old,next PublicationFence)error{return b.verify(ctx,"verify-publication",struct{Before,After PublicationFence}{old,next})}
+func(b *r03Broker) Approval(ctx context.Context,old,next PublicationFence)(PublicationApproval,error){return r03Call[PublicationApproval](ctx,b,"publication-approval",struct{Before,After PublicationFence}{old,next})}
 func(b *r03Broker) VerifyAuthorSession(ctx context.Context,token string)(C064AuthorSession,error){
  v,e:=r03Call[C064AuthorSession](ctx,b,"author-session",token);if e!=nil||v.Scope!=b.scope{return C064AuthorSession{},ErrUnauthorized};return v,nil
 }
@@ -96,6 +97,7 @@ func(b *r03Broker) VerifyStage(ctx context.Context,r DOOBrStageRequest,now time.
 func(b *r03Broker) VerifySafetyAction(ctx context.Context,r DOOBrRecoveryRequest,state DOOBrRecoveryState,now time.Time)error{return b.verify(ctx,"verify-safety",struct{Request DOOBrRecoveryRequest;State DOOBrRecoveryState;Now time.Time}{r,state,now})}
 func(b *r03Broker) VerifyRegionalDiscovery(ctx context.Context,r RM08RegionRequest,digest string,now time.Time)(RM08RegionEvidence,error){
  token,_:=ctx.Value(r03TokenKey{}).(string);if token==""||r.TenantID!=b.scope.Tenant{return RM08RegionEvidence{},ErrUnauthorized}
+ if b.durable==nil{return RM08RegionEvidence{},ErrUnavailable};f,e:=b.durable.Load(ctx,b.durable.PublicationScope);if e!=nil||f.PolicyDigest!=digest||!ValidPublicationFence(f,now){return RM08RegionEvidence{},ErrUnavailable}
  return r03Call[RM08RegionEvidence](ctx,b,"verify-regional-discovery",struct{Token string;Request RM08RegionRequest;Digest string;Now time.Time}{token,r,digest,now})
 }
 func(b *r03Broker) PublicKey(ctx context.Context,key string)(ed25519.PublicKey,error){
@@ -105,7 +107,7 @@ func(b *r03Broker) PublicKey(ctx context.Context,key string)(ed25519.PublicKey,e
 func(b *r03Broker) Sign(ctx context.Context,key string,payload []byte)([]byte,error){
  if key!=b.receiptKey||len(payload)==0||len(payload)>16384{return nil,ErrUnauthorized}
  v,e:=r03Call[struct{Signature []byte}](ctx,b,"sign-receipt",struct{Key string;Payload []byte}{key,payload})
- if e!=nil||!ed25519.Verify(b.receiptPublic,payload,v.Signature){return nil,ErrUnauthorized};return v.Signature,nil
+ if e!=nil||!ed25519.Verify(b.receiptPublic,payload,v.Signature){return nil,ErrUnauthorized};if _,e=b.PublicKey(ctx,key);e!=nil{return nil,e};return v.Signature,nil
 }
 func(b *r03Broker) SendInvalidation(ctx context.Context,subscriber string,event ComplianceImpactEvent)error{return b.verify(ctx,"deliver-invalidation",struct{Subscriber string;Event ComplianceImpactEvent}{subscriber,event})}
 type r03EvalAuthority struct{b *r03Broker; trust Trust}

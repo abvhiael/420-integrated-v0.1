@@ -47,14 +47,21 @@ type AuthorityResolution struct {
 // impersonate a legal jurisdiction; unknown/border/multiple jurisdictions fail closed.
 func ResolveAuthority(g AuthorityGraph,loc AuthorityLocation)(AuthorityResolution,error){
  out:=AuthorityResolution{GraphVersion:g.Version,OperatingZoneID:loc.OperatingZoneID,State:"REVIEW_REQUIRED",PolicyAuthorized:false}
- if strings.TrimSpace(g.Version)==""||g.AsOf.IsZero()||len(g.Nodes)==0||strings.TrimSpace(loc.OperatingZoneID)==""{return out,ErrAuthorityUncertain}
- nodes:=make(map[string]AuthorityNode,len(g.Nodes))
+ if strings.TrimSpace(g.Version)==""||g.AsOf.IsZero()||len(g.Nodes)==0||len(g.Nodes)>256||strings.TrimSpace(loc.OperatingZoneID)==""{return out,ErrAuthorityUncertain}
+ nodes:=make(map[string]AuthorityNode,len(g.Nodes));legal:=map[string]bool{}
  for _,n:=range g.Nodes{
-  if n.ID==""||n.LegalJurisdictionID==""||n.SourceDigest==""||!digestValid(n.SourceDigest)||n.EffectiveFrom.IsZero()||n.EffectiveFrom.After(g.AsOf)||(!n.EffectiveUntil.IsZero()&&!g.AsOf.Before(n.EffectiveUntil))||nodes[n.ID].ID!=""{return out,ErrAuthorityUncertain}
+  if n.ID==""||n.LegalJurisdictionID==""||n.SourceDigest==""||!digestValid(n.SourceDigest)||n.EffectiveFrom.IsZero()||n.EffectiveFrom.After(g.AsOf)||(!n.EffectiveUntil.IsZero()&&!g.AsOf.Before(n.EffectiveUntil))||nodes[n.ID].ID!=""||legal[n.LegalJurisdictionID]||!c051Scope(n.ID)||!c051Scope(n.LegalJurisdictionID){return out,ErrAuthorityUncertain}
   switch n.Kind{case "FEDERAL","PROVINCE","MUNICIPALITY","LOCAL_AUTHORITY":default:return out,ErrAuthorityUncertain}
-  nodes[n.ID]=n
+  legal[n.LegalJurisdictionID]=true;nodes[n.ID]=n
  }
  for _,n:=range g.Nodes{
+  parent:=nodes[n.ParentID]
+  switch n.Kind{
+  case "FEDERAL":if n.ParentID!=""{return out,ErrAuthorityUncertain}
+  case "PROVINCE":if parent.Kind!="FEDERAL"{return out,ErrAuthorityUncertain}
+  case "MUNICIPALITY":if parent.Kind!="PROVINCE"{return out,ErrAuthorityUncertain}
+  case "LOCAL_AUTHORITY":if n.ParentID==""{return out,ErrAuthorityUncertain}
+  }
   visited:=map[string]bool{n.ID:true}
   p:=n.ParentID
   for p!=""{

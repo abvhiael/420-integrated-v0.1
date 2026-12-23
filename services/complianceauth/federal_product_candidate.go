@@ -22,6 +22,7 @@ type FederalProductPolicy struct {
  PackagingRequired bool
  PromotionProhibited bool
  PaymentRouteReviewed bool
+ ReviewedPaymentRoutes map[string]bool
 }
 type PolicyEquivalency struct {
  Unit string
@@ -67,7 +68,7 @@ func AssessFederalProduct(p FederalProductPolicy, f FederalProductFacts,now time
  result.EquivalentDenominator=den.String()
  if !p.PackagingRequired||!f.PackageVerified{return fail("PACKAGING_UNVERIFIED")}
  if !p.PromotionProhibited||f.PromotionPresent{return fail("PROMOTION_REVIEW_OR_PROHIBITION")}
- if f.PaymentRoute==""||!p.PaymentRouteReviewed{return fail("PAYMENT_ROUTE_LEGAL_REVIEW_REQUIRED")}
+ if !c051Scope(f.PaymentRoute)||!p.PaymentRouteReviewed||len(p.ReviewedPaymentRoutes)==0||len(p.ReviewedPaymentRoutes)>64||!p.ReviewedPaymentRoutes[f.PaymentRoute]{return fail("PAYMENT_ROUTE_LEGAL_REVIEW_REQUIRED")}
  result.State="CANDIDATE_REVIEW_REQUIRED"
  result.Reasons=[]string{"INDEPENDENT_LEGAL_AND_OPERATIONAL_AUTHORITY_REQUIRED"}
  return result

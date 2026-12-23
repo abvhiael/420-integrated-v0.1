@@ -143,7 +143,7 @@ func(b r03Backend)Evaluate(ctx context.Context,r C051DecisionRequest)(C051Decisi
  if !check(){return deny,ErrUnavailable}
  result:=b.evaluator.EvaluateContext(ctx,x.Policy,v,time.Now().UTC())
  if !check()||b.b.verify(ctx,"authorize-evaluation",struct{Token,Tenant string}{token,r.TenantID})!=nil{return deny,ErrUnavailable}
- if result.Outcome=="ALLOW"&&(!time.Now().Before(result.ExpiresAt)||b.evaluator.Trust.Verify(x.Policy.Manifest,time.Now().UTC())!=nil){return deny,ErrUnavailable}
+ if result.Outcome=="ALLOW"&&(!check()||!time.Now().Before(result.ExpiresAt)||b.evaluator.Trust.Verify(x.Policy.Manifest,time.Now().UTC())!=nil){return deny,ErrUnavailable}
  if result.Outcome=="UNKNOWN"{return deny,nil}
  reason:="policy_review_required";if len(result.ReasonCodes)>0{reason=result.ReasonCodes[0]}
  return C051Decision{Outcome:result.Outcome,Reason:reason,PolicyDigest:result.PolicyDigest},nil

@@ -29,6 +29,9 @@ type CorrectionHistory struct {
  HistoricErrorDigest string
  Reason string
  PreviousApprovalDigest string
+ SourceDigest string
+ ReviewDigest string
+ LegalApprovalExpiresAt time.Time
  At time.Time
 }
 type CorrectionPlan struct{
@@ -53,7 +56,7 @@ func PlanCorrection(old PublicationFence,target CorrectionCandidate,errorEvidenc
  h:=sha256.Sum256(payload)
  return CorrectionPlan{
   Next:target.Target,
-  History:CorrectionHistory{From:old,To:target.Target,HistoricErrorDigest:hex.EncodeToString(h[:]),Reason:target.Reason,PreviousApprovalDigest:old.PolicyDigest,At:now},
+  History:CorrectionHistory{From:old,To:target.Target,HistoricErrorDigest:hex.EncodeToString(h[:]),Reason:target.Reason,PreviousApprovalDigest:old.PolicyDigest,SourceDigest:target.SourceDigest,ReviewDigest:target.ReviewDigest,LegalApprovalExpiresAt:target.LegalApprovalExpiresAt,At:now},
   RequiresIndependentPublication:true,
  },nil
 }
@@ -63,7 +66,7 @@ func PlanCorrection(old PublicationFence,target CorrectionCandidate,errorEvidenc
 func ApplyCorrection(ctx context.Context,store PublicationStore,authority IndependentPublicationAuthority,plan CorrectionPlan,now time.Time)error{
  if ctx==nil||ctx.Err()!=nil||store==nil||authority==nil||!plan.RequiresIndependentPublication||plan.Authorized||
  plan.History.From.Scope!=plan.Next.Scope||plan.History.To!=plan.Next||plan.History.From.Sequence>=plan.Next.Sequence||
- !digestValid(plan.History.HistoricErrorDigest)||!ValidPublicationFence(plan.History.From,now)||!ValidPublicationFence(plan.Next,now){return ErrUnauthorized}
+ !digestValid(plan.History.HistoricErrorDigest)||!digestValid(plan.History.SourceDigest)||!digestValid(plan.History.ReviewDigest)||plan.History.PreviousApprovalDigest!=plan.History.From.PolicyDigest||plan.History.At.IsZero()||plan.History.At.After(now)||!now.Before(plan.History.LegalApprovalExpiresAt)||plan.History.Reason==""||len(plan.History.Reason)>1024||!ValidPublicationFence(plan.History.From,now)||!ValidPublicationFence(plan.Next,now){return ErrUnauthorized}
  if err:=authority.VerifyPublication(ctx,plan.History.From,plan.Next);err!=nil{return ErrUnauthorized}
  return AdvancePublication(ctx,store,plan.History.From,plan.Next,now)
 }

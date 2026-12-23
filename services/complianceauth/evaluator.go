@@ -80,18 +80,22 @@ func (service EvaluationService) EvaluateContext(ctx context.Context,p ReviewedP
  if a,ok:=service.Credentials.(ContextCredentialAuthority);ok{checked,err=a.VerifyEvidenceContext(ctx,r,now)}else{checked,err=service.Credentials.VerifyEvidence(r,now)}
  if err!=nil||ctx.Err()!=nil{return deny("UNKNOWN","EVIDENCE_UNVERIFIED")}
  if err:=t.Verify(p.Manifest,now);err!=nil{return deny("UNKNOWN","POLICY_UNAVAILABLE")}
- if p.ReviewID=="" || len(p.Rules)==0{return deny("UNKNOWN","REVIEW_OR_POLICY_MISSING")}
+ if p.ReviewID=="" || len(p.Rules)==0||len(p.Rules)>maxPolicyInstructions{return deny("UNKNOWN","REVIEW_OR_POLICY_MISSING")}
  encodedRules,err:=json.Marshal(p.Rules);if err!=nil||Digest(encodedRules)!=p.Manifest.Manifest.PolicyDigest{return deny("UNKNOWN","UNBOUND_POLICY_RULES")}
  if r.TenantID==""||r.OperationRef==""||r.Action==""||r.Stage==""||r.FactsDigest==""||!digestValid(r.FactsDigest)||r.Audience!=t.Audience||r.Domain!=t.Domain||r.Jurisdiction!=t.Jurisdiction{return deny("REVIEW_REQUIRED","CONTEXT_INCOMPLETE")}
  e:=checked
  encodedEvidence,err:=json.Marshal(e);if err!=nil||Digest(encodedEvidence)!=r.FactsDigest{return deny("UNKNOWN","UNBOUND_VERIFIED_EVIDENCE")}
  if !e.SourceVerified||!e.CredentialsVerified||!e.GeographyVerified||!e.CurrentRevocation||!e.PartnerVerified{return deny("UNKNOWN","MANDATORY_EVIDENCE_UNAVAILABLE")}
+ if len(e.RequiredFacts)>maxPolicyFacts{return deny("UNKNOWN","FACT_BUDGET_EXCEEDED")}
+ seen:=map[string]bool{};missing,failed:=false,false
  for _,rule:=range p.Rules {
-   if rule.ID==""||rule.Fact=="" {return deny("UNKNOWN","INVALID_RULE")}
+   if !c051Scope(rule.ID)||!c051Scope(rule.Fact)||seen[rule.ID] {return deny("UNKNOWN","INVALID_RULE")};seen[rule.ID]=true
    ok,exists:=e.RequiredFacts[rule.Fact]
-   if !exists {return deny("REVIEW_REQUIRED","FACT_MISSING")}
-   if rule.Mandatory && !ok{return deny("DENY","REQUIREMENT_FAILED")}
+   if !exists {missing=true;continue}
+   if rule.Mandatory && !ok{failed=true}
  }
+ if failed{return deny("DENY","REQUIREMENT_FAILED")}
+ if missing{return deny("REVIEW_REQUIRED","FACT_MISSING")}
  bytes,err:=json.Marshal(r);if err!=nil{return deny("UNKNOWN","INPUT_ERROR")}
  hash:=sha256.Sum256(bytes)
  expires:=p.Manifest.Manifest.EffectiveUntil

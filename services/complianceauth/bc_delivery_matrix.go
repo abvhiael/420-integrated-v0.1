@@ -43,7 +43,9 @@ func EvaluateBCDeliveryMatrix(e BCDeliveryEvidence,now time.Time) BCDeliveryRule
  if e.Class!=BCLicenseeEmployee&&e.Class!=BCDeliveryPerson&&e.Class!=BCCommonCarrier{return fail("UNKNOWN_CARRIER_CLASS","BC CLR s.1,5(2.1)(a)")}
  if !e.RetailStoreAuthorized||!e.OrderFromOriginStore||!e.PreparedInsideStore||!e.PaidBeforeDispatch{return fail("RETAILER_OR_ORIGIN_UNVERIFIED","BC CLR s.5(2.1); CRS Handbook 4.5")}
  if !e.DeliveryInBC||!e.SecureTransport||!e.NoMinorsInVehicle{return fail("TRANSPORT_SCOPE_UNVERIFIED","BC CLR s.5(2.1); CRS Handbook 4.5")}
- if !e.RecipientAdultVerified||!e.RecipientNameAndSignature{return fail("RECIPIENT_OR_RECEIPT_UNVERIFIED","BC CLR s.5(2.1)(d)-(e)")}
+ if e.ToPurchasedAddress&&e.CurbsideImmediatelyOutsideStore{return fail("CONTRADICTORY_DELIVERY_LOCATION","BC CLR s.5(2.1)")}
+ if !e.FailedDelivery&&(!e.RecipientAdultVerified||!e.RecipientNameAndSignature){return fail("RECIPIENT_OR_RECEIPT_UNVERIFIED","BC CLR s.5(2.1)(d)-(e)")}
+ if !e.FailedDelivery&&e.ReturnedToOriginStore{return fail("CONTRADICTORY_RETURN_STATE","CRS Handbook 4.5")}
  if e.FailedDelivery {
   if !e.ReturnedToOriginStore{return fail("RETURN_UNVERIFIED","CRS Handbook 4.5")}
   if e.Class!=BCCommonCarrier&&!e.SameDayReturn{return fail("NONCARRIER_SAME_DAY_RETURN_REQUIRED","CRS Handbook 4.5")}

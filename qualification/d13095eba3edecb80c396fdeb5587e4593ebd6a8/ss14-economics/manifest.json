@@ -1,0 +1,28 @@
+{
+  "source": "d13095eba3edecb80c396fdeb5587e4593ebd6a8",
+  "run": 51228157018,
+  "artifacts": [
+    {
+      "id": "17619610241",
+      "name": "ss14-canonical-http-evidence",
+      "sha256": "00f1bffe4755590d0bd6812d110a58d4f4bd374da415dde6f80ed7a112b5de13"
+    },
+    {
+      "id": "17619287385",
+      "name": "ss14-sponsor-invitation-evidence",
+      "sha256": "537bc90245f0b65473930237d121c107bed46de096023784adcc4e4900a18fd2"
+    },
+    {
+      "id": "17619022082",
+      "name": "ss14-commerce-http-evidence",
+      "sha256": "0c88f6c92966805d6b425c89135da3f1820538534f0274c36d6003ca538aa9e7"
+    }
+  ],
+  "encoding": "base64 original ZIP bytes",
+  "verified": [
+    "API artifact SHA-256",
+    "ZIP CRC",
+    "internal SHA256SUMS",
+    "source binding"
+  ]
+}

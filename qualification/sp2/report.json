@@ -1,0 +1,52 @@
+{
+  "commit": "38d6e00d1820a985b651e5516abbce48f6d23782",
+  "chromium": "141.0.7390.37",
+  "results": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "published preview",
+      "status": "PASS"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "published preview",
+      "status": "PASS"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "published preview",
+      "status": "PASS"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": "published preview",
+      "status": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "published preview",
+      "status": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "published preview",
+      "status": "PASS"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": "published preview",
+      "status": "PASS"
+    },
+    {
+      "adapter": "bid/play/chat/invite/rematch",
+      "status": "PASS"
+    }
+  ]
+}

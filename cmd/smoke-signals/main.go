@@ -3,6 +3,7 @@ import(
  "context"
  "database/sql"
  "errors"
+ "fmt"
  "encoding/base64"
  "log"
  "net"
@@ -41,6 +42,7 @@ func commerceConfig(ctx context.Context,h *ss.Handler,d *sql.DB,path string)*sql
 func secret(k string)[]byte{v,e:=base64.RawURLEncoding.Strict().DecodeString(require(k));if e!=nil||len(v)!=32{log.Fatal("invalid "+k)};return v}
 func main(){
  if !validSecurityToolchain(runtime.Version()){log.Fatal("SmokeSignals requires a qualified Go toolchain (go1.26.12 or later)")}
+ if len(os.Args)==2&&os.Args[1]=="version"{fmt.Println("SmokeSignals",releaseCommit,runtime.Version());return}
  ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
  life,stop:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer stop()
  var workers sync.WaitGroup
@@ -95,9 +97,11 @@ func main(){
  startWorker(life,&workers,10*time.Second,true,func(parent context.Context){c,done:=context.WithTimeout(parent,15*time.Second);defer done();if _,err:=ss.RunScheduled(c,d,50);err!=nil&&parent.Err()==nil{log.Print("publication scheduler unavailable")}})
  server:=&http.Server{Handler:boundedHTTP(handler),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:60*time.Second,IdleTimeout:45*time.Second,MaxHeaderBytes:16384}
  served:=make(chan error,1);go func(){served<-server.Serve(l)}()
- select{case e=<-served:if !errors.Is(e,http.ErrServerClosed){log.Print("HTTP service stopped unexpectedly")};stop()
+ var serveErr error
+ select{case serveErr=<-served:stop()
  case <-life.Done():}
  drain,done:=context.WithTimeout(context.Background(),60*time.Second);defer done()
  if e=server.Shutdown(drain);e!=nil{_ =server.Close();log.Print("HTTP drain timed out")}
  stop();workers.Wait()
+ if serveErr!=nil&&!errors.Is(serveErr,http.ErrServerClosed){log.Fatal("HTTP service stopped unexpectedly")}
 }

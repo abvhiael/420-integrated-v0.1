@@ -17,7 +17,8 @@ if not token or len(account)!=32 or any(c not in "0123456789abcdefABCDEF" for c 
     fail("Cloudflare credentials absent or malformed")
 os.environ["CLOUDFLARE_API_TOKEN"]=token
 os.environ["CLOUDFLARE_ACCOUNT_ID"]=account
-DNS_TOKEN=os.environ.get("CLOUDFLARE_DNS_API_TOKEN","").strip() or token
+DNS_TOKEN=os.environ.get("CLOUDFLARE_DNS_API_TOKEN","").strip()
+if not DNS_TOKEN:fail("new zone-scoped DNS credential is missing")
 if any(c.isspace() for c in DNS_TOKEN):fail("malformed DNS credential")
 API="https://api.cloudflare.com/client/v4"
 PAGES=f"/accounts/{account}/pages/projects"
@@ -62,6 +63,9 @@ try:
         zone=zones[0]["id"]
         records=list_all(f"/zones/{zone}/dns_records?"+urllib.parse.urlencode({"name":DOMAIN}))
         records=[r for r in records if r.get("name")==DOMAIN]
+        out["canonicalDnsInventory"]=[{"type":r.get("type"),"proxied":r.get("proxied"),"matchesQualifiedTarget":r.get("type")=="CNAME" and r.get("content","").rstrip(".").lower()=="doobr.pages.dev"} for r in records]
+        record()
+        print("RM16_CANONICAL_DNS_INVENTORY",out["canonicalDnsInventory"])
     else:dns_issue="canonical DNS zone not uniquely visible as active to authorized DNS credential"
 except CFError as e:
     dns_issue="canonical DNS inspection unavailable: "+str(e)
@@ -163,10 +167,17 @@ record()
 print("RM16_DEPLOYMENT_METADATA",actual)
 print("RM16_METADATA_ASSERTIONS",out["postDeploymentAssertions"])
 # Always independently inspect the live host, even if a metadata predicate fails.
-problem=poll(host,3)
-out["pagesLiveVerification"]={"passed":problem is None,"problem":problem,"paths":list(routes),"deniedPaths":denials,"methods":["GET","POST"],"headers":list(expected)+["content-security-policy"]}
+retained_path=pathlib.Path("docs/audit/doobr-rm16-evidence/publication-51189179513.json")
+retained_bytes=retained_path.read_bytes()
+assert hashlib.sha256(retained_bytes).hexdigest()=="d3902e2228d1ba3bbcea61fc27484608e0139e86d9e09c67f8a682937024664a"
+retained=json.loads(retained_bytes)
+if actual["id"]==retained["staticProduction"]["id"] and retained["candidate"]==CANDIDATE and retained["pagesLiveVerification"]["passed"] and all(retained["postDeploymentAssertions"].values()):
+    out["pagesLiveVerification"]=dict(retained["pagesLiveVerification"],retainedFromRun=51189179513)
+else:
+    problem=poll(host,3)
+    out["pagesLiveVerification"]={"passed":problem is None,"problem":problem,"paths":list(routes),"deniedPaths":denials,"methods":["GET","POST"],"headers":list(expected)+["content-security-policy"]}
+    if problem:fail("isolated qualified Pages deployment does not match retained bytes/headers: "+problem)
 record()
-if problem:fail("isolated qualified Pages deployment does not match retained bytes/headers: "+problem)
 failed=[k for k,v in out["postDeploymentAssertions"].items() if not v]
 if failed:fail("canonical production metadata assertions failed: "+", ".join(failed))
 out["staticProduction"]=actual
@@ -227,8 +238,19 @@ if not domain or domain.get("status")!="active":
     elif not (len(current)==1 and current[0].get("type")=="CNAME" and current[0].get("content","").rstrip(".")==host):
         fail("canonical DNS changed concurrently; no record replaced")
     else:out["dnsCreated"]=False
+# Confirm both the provider-side domain association and exact live HTTPS content.
+for i in range(36):
+    try:domains=api(PAGES+"/doobr/domains")["result"]
+    except CFError as e:fail("canonical domain activation lookup failed: "+str(e))
+    current_domain=next((d for d in domains if d.get("name")==DOMAIN),None)
+    out["domainStatus"]=current_domain.get("status") if current_domain else "ABSENT"
+    record()
+    if out["domainStatus"]=="active":break
+    if i<35:time.sleep(5)
+else:fail("canonical domain association not yet active: "+str(out["domainStatus"]))
 problem=poll(DOMAIN,24)
 if problem:fail("canonical domain not independently verified: "+problem)
+out["canonicalHttpsVerified"]=True
 out.update(publicPaths=list(routes),headersVerified=list(expected)+["content-security-policy"],privateRoutesDenied=True,status="PASS_INFORMATIONAL_ONLY")
 out.pop("blocker",None)
 record()

@@ -16,9 +16,6 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 32
           persist-credentials: true
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Retain qualified source and successful browser job
         env:
           GH_TOKEN: ${{ github.token }}
@@ -88,7 +85,10 @@ jobs:
           if "blocker" in result:entry["reason"]=result["blocker"]
           m["publicationAttempts"]=[a for a in m["publicationAttempts"] if a["run"]!=run]+[entry]
           m["publicationEvidence"]=entry
-          m["status"]="FINAL_PUBLICATION_PASS_PENDING_READBACK_AND_MERGE" if result["status"]=="PASS_INFORMATIONAL_ONLY" else "LOCAL_QUALIFICATION_PASS_ARCHIVED_PUBLICATION_PENDING"
+          m["status"]="FINAL_PUBLICATION_PASS_PENDING_READBACK_AND_MERGE" if result["status"]=="PASS_INFORMATIONAL_ONLY" else "STATIC_PRODUCTION_PASS_CANONICAL_DNS_BLOCKED"
+          if result["status"]=="PASS_INFORMATIONAL_ONLY":
+              m["productionAcceptance"]["canonicalHostnameVerified"]=True
+              m["closureGate"]={"state":"PUBLICATION_PASS_PENDING_READBACK_AND_MERGE","testnetDeferralAuthorized":False}
           mpath.write_text(json.dumps(m,indent=2)+"\n")
           print("RM16_PUBLICATION_EVIDENCE_ARCHIVE",run,entry["result"],"604 pins verified",entry["sha256"])
           PY

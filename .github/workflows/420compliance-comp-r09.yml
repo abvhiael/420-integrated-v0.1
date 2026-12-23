@@ -1,0 +1,127 @@
+name: 420Compliance COMP-R09 DOOBr lifecycle qualification
+on:
+  push:
+    branches: ['implementation/comp-r09-doobr-lifecycle']
+    paths:
+      - 'services/complianceauth/**'
+      - '.github/workflows/420compliance-comp-r09.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: comp-r09-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  interfaces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      doobr:
+        image: postgis/postgis:15-3.4
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: doobr_rm05
+        ports: ['5434:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R09_OUT: /tmp/comp-r09
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact candidate and checksummed toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R09_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R09_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth cmd/420compliance doobr go.mod go.sum .github/workflows/420compliance-comp-r09.yml > "$COMP_R09_OUT/source-tree.txt"
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.2.linux-amd64.tar.gz -o /tmp/r03-go.tar.gz
+          printf '%s  %s\n' 'ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5' /tmp/r03-go.tar.gz | sha256sum -c -
+          mkdir /tmp/r03-toolchain
+          tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
+          echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
+      - name: Module integrity and focused static checks
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.27.2
+          go version > "$COMP_R09_OUT/go-version.txt"
+          go mod download
+          go mod verify | tee "$COMP_R09_OUT/module-verification.txt"
+          go vet ./cmd/420compliance ./services/complianceauth
+      - name: Isolated DOOBr dependencies and certificate-verified SCRAM database
+        env:
+          PG_DOOBR: ${{ job.services.doobr.id }}
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/r09-python"
+          "$RUNNER_TEMP/r09-python/bin/python3" -m pip install -r doobr/ops/requirements.lock
+          echo "$RUNNER_TEMP/r09-python/bin" >> "$GITHUB_PATH"
+          mkdir -m 700 "$RUNNER_TEMP/r09-tls"
+          cert="$RUNNER_TEMP/r09-tls/server.crt"
+          key="$RUNNER_TEMP/r09-tls/server.key"
+          openssl req -new -newkey rsa:2048 -nodes -x509 -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -addext 'basicConstraints=critical,CA:TRUE' -keyout "$key" -out "$cert"
+          chmod 600 "$key"
+          docker cp "$cert" "$PG_DOOBR:/var/lib/postgresql/data/server.crt"
+          docker cp "$key" "$PG_DOOBR:/var/lib/postgresql/data/server.key"
+          docker exec -u root "$PG_DOOBR" chown postgres:postgres /var/lib/postgresql/data/server.crt /var/lib/postgresql/data/server.key
+          docker exec -u root "$PG_DOOBR" chmod 600 /var/lib/postgresql/data/server.key
+          docker exec "$PG_DOOBR" psql -U postgres -d doobr_rm05 -c "ALTER SYSTEM SET ssl = 'on'"
+          docker exec "$PG_DOOBR" psql -U postgres -d doobr_rm05 -c "SELECT pg_reload_conf()"
+          "$RUNNER_TEMP/r09-python/bin/python3" - <<'PY'
+          import os,time,psycopg
+          cert=os.environ["RUNNER_TEMP"]+"/r09-tls/server.crt"
+          dsn="host=localhost port=5434 dbname=doobr_rm05 user=postgres password=ci-only-password connect_timeout=10 sslmode=verify-full sslrootcert="+cert
+          for i in range(20):
+              try:
+                  with psycopg.connect(dsn+" channel_binding=require") as db:
+                      assert db.execute("SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()").fetchone()==(True,)
+                  break
+              except psycopg.OperationalError:
+                  if i==19:raise
+                  time.sleep(1)
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("RM05_ADMIN_DSN="+dsn+" channel_binding=require\n")
+              f.write("COMP_R09_DOOBR_READ_DSN="+dsn+"\n")
+          PY
+      - name: Only new cold-process DOOBr recovery qualification
+        run: |
+          set -euo pipefail
+          pattern='^TestR09DOOBrColdRestartRecovery$'
+          go test -race ./services/complianceauth -list "$pattern" > "$COMP_R09_OUT/test-list.txt"
+          go test -race -json -count=1 -timeout=8m ./services/complianceauth -run "$pattern" | tee "$COMP_R09_OUT/test-results.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib,re
+          p=pathlib.Path(os.environ["COMP_R09_OUT"])
+          expected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}
+          events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
+          passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
+          assert len(expected)==1 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
+          assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
+          (p/"go-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
+          print("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")
+          PY
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R09_OUT"
+          cd "$COMP_R09_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r09-doobr-lifecycle-${{ github.sha }}
+          path: /tmp/comp-r09/
+          if-no-files-found: error
+          retention-days: 30

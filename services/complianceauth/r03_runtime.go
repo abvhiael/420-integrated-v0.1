@@ -230,7 +230,7 @@ func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
   if backend.preparation.Archive.dir()!=nil{return nil,ErrR03Config}
  }
  r.api=C051API{Backend:backend,Auth:r.broker,RecoveryGate:r.gate,RecoveryScope:r.gate.scope,RecoveryGeneration:o.RecoveryGeneration,
- DOOBr:&RM06API{Challenges:r.rt.Durable,Resolver:r.broker,Evaluator:evaluator,Publications:r.rt.Durable,Operational:r.broker,Stages:r.broker,Safety:r.broker,Signer:r.broker,Issuer:o.ReceiptIssuer,KeyID:o.ReceiptKeyID,PublicationScope:r.gate.scope,ReceiptKey:ed25519.PublicKey(o.ReceiptPublicKey)},
+ DOOBr:&RM06API{Challenges:r.rt.Durable,Resolver:r.broker,Evaluator:evaluator,Publications:r.rt.Durable,Operational:r.broker,Lifecycle:r.broker,Stages:r.broker,Safety:r.broker,Signer:r.broker,Issuer:o.ReceiptIssuer,KeyID:o.ReceiptKeyID,PublicationScope:r.gate.scope,ReceiptKey:ed25519.PublicKey(o.ReceiptPublicKey)},
  DOOBrRegional:&RM08API{Challenges:r.rt.Durable,Publications:r.rt.Durable,Environment:"production",Domain:o.Scope.Domain,Jurisdiction:o.Scope.Jurisdiction,PublicationScope:r.gate.scope,Guidance:travel,Regions:r.broker,Signer:r.broker,Issuer:o.ReceiptIssuer,KeyID:o.ReceiptKeyID,ReceiptKey:ed25519.PublicKey(o.ReceiptPublicKey)}}
  if backend.preparation!=nil{r.api.DOOBr.Preparation=r05DOOBrPreparation{backend.preparation,r.broker,r.rt.Durable}}
  drafts:=C064PostgreSQLDrafts{DB:r.rt.Store.DB,Cipher:r.rt.Durable.Cipher}

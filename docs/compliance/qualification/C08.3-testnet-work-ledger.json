@@ -245,5 +245,14 @@
     "merged_sha": "5d35fa52164f770f14e959fb13825e2825628b5c",
     "pr": 1763,
     "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY"
+  },
+  "repository_doobr_lifecycle": {
+    "milestone": "COMP-R09",
+    "status": "QUALIFIED_CONTROLLED_DOOBR_LIFECYCLE_SCOPE",
+    "acceptance_register": "docs/compliance/qualification/COMP-R09-acceptance.json",
+    "qualified_sha": "bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d",
+    "archive_commit": "4f5334d19e3fb3109213c3137f3b07ba9646fec8",
+    "external_authority_acceptance": "OPEN",
+    "release_permission": false
   }
 }

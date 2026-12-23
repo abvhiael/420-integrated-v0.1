@@ -1,0 +1,201 @@
+{
+  "artifact_id": 17631515033,
+  "full_canonical_disaster_recovery": "NOT_CERTIFIED",
+  "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+  "job": 158329385661,
+  "logical_restore": "PASS_DISPOSABLE_LOGICAL_RESTORE_ONLY",
+  "original_historical_certificates": "NOT_VERIFIED",
+  "original_members": {
+    "C06-5-go-result.json": "45209750a6a8eeb8bdc0ec4c88005d7d07aec02abde84873a20a00074579a45e",
+    "C06-5.jsonl": "11a905b33aec159dd15d79754dfd92ceb6674be30e5dcb9be6d0ce5180f1a9e8",
+    "C06-6-go-result.json": "46bd823f575d7a46cf47f75cd77a8813028f0a792f1fb42663e4bfcde509ac6b",
+    "C06-6.jsonl": "c8d17f4e3f1de00a76e700b7db9f4d3b7af8ce415f16fe75fae318d3240b723b",
+    "C06-7-go-result.json": "b0c6e5baae9aff9aa6612fba9508dfa8afbb62f60c0fec8416b28d02da2d573a",
+    "C06-7.jsonl": "8eda67baaed7a2c4e3fba781580c510b610f7695207e4da632752752a703f07b",
+    "C06-8-go-result.json": "8dbf0e9f8a0a8cadd5c099a9ef145740bb6d28681b20bed4bf02ef8c17d88930",
+    "C06-8.jsonl": "699c81f1cd0747ff88400a42ffecb89b12ec178ff25b47c1057d8213a9e1f0c9",
+    "C07-6-go-result.json": "a067eead82674b234e94858154a8685eea147feda50c18419e5c84f303cd73bc",
+    "C07-6-logical-restore.txt": "a29d6bd45dcc0d6cda1e4be416df95cf8b7858f42d89bbc4ce169ef3f620dad2",
+    "C07-6.jsonl": "5988faa54da0da292903bb8cba5a96e2d5b64be8b4e1f9dc39a45668374f154e",
+    "checkout.txt": "365a3bf28fcc2839f52261cac158f8516c4405c3ef21684941499f97f115a2a0",
+    "go-results.json": "7cb786eb8c778c18f7f92912ecc676483a9a859d99a06dbddeb556c8cc3aaba7",
+    "go-version.txt": "ed4307d760c597256afdc696a61d47d13e832615d7741ead11c64966a440b376",
+    "historical-recovery.json": "066bae729d55b9b4b0fcd926cf2a5bf44ebe143dac17fc9a4c4700da1b4f0cf7",
+    "module-verification.txt": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+    "source-tree.txt": "5eeb15dda7e6a5af0a67f241dea4f4616fb7e4f0454fc76d3572cd14e2d9456d",
+    "test-list.txt": "1c087162dc004e6ddbe9f04f8adf58008355dca4f8267494614cde19d70385ce"
+  },
+  "original_zip_sha256": "1f93724de0118382310b04703e248acb2b299537ae0dc2994d5ab5b7f35b2fe0",
+  "production_operational_acceptance": "NOT_CLAIMED",
+  "repository_component_results": [
+    {
+      "evidence_type": "CURRENT_CANDIDATE_REPLACEMENT_COMPONENT_QUALIFICATION",
+      "expected_top_level": [
+        "TestC065Ed25519AndImpactProviderDeny",
+        "TestC065IndependentReviewNegativeBoundary",
+        "TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing",
+        "TestC065PostgreSQLReviewFailsClosedWithoutConnection",
+        "TestC065ReviewConsoleFailsClosed"
+      ],
+      "full_canonical_exit": "NOT_CERTIFIED_BY_THIS_GO_JOB",
+      "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "passed_subtests": [],
+      "passed_top_level": [
+        "TestC065Ed25519AndImpactProviderDeny",
+        "TestC065IndependentReviewNegativeBoundary",
+        "TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing",
+        "TestC065PostgreSQLReviewFailsClosedWithoutConnection",
+        "TestC065ReviewConsoleFailsClosed"
+      ],
+      "production_operational_acceptance": "NOT_CLAIMED",
+      "qualification_level": 1,
+      "repository_go_scope": "PASS",
+      "return_code": 0,
+      "run_attempt": "1",
+      "run_id": "51256888308",
+      "skipped": [],
+      "step": "C06.5"
+    },
+    {
+      "evidence_type": "CURRENT_CANDIDATE_REPLACEMENT_COMPONENT_QUALIFICATION",
+      "expected_top_level": [
+        "TestC066HTTPUnconfiguredAndAnonymousDenied",
+        "TestC066OperatorDashboardHaltAndFailClosed"
+      ],
+      "full_canonical_exit": "NOT_CERTIFIED_BY_THIS_GO_JOB",
+      "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "passed_subtests": [],
+      "passed_top_level": [
+        "TestC066HTTPUnconfiguredAndAnonymousDenied",
+        "TestC066OperatorDashboardHaltAndFailClosed"
+      ],
+      "production_operational_acceptance": "NOT_CLAIMED",
+      "qualification_level": 1,
+      "repository_go_scope": "PASS",
+      "return_code": 0,
+      "run_attempt": "1",
+      "run_id": "51256888308",
+      "skipped": [],
+      "step": "C06.6"
+    },
+    {
+      "evidence_type": "CURRENT_CANDIDATE_REPLACEMENT_COMPONENT_QUALIFICATION",
+      "expected_top_level": [
+        "TestC067ArchiveEvidenceFailClosed",
+        "TestC067AuditorBoundedRedactedAccess",
+        "TestC067AuditorHTTPAuthorizationAndCSRF",
+        "TestC067PostgreSQLDurableAuditAccess"
+      ],
+      "full_canonical_exit": "NOT_CERTIFIED_BY_THIS_GO_JOB",
+      "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "passed_subtests": [
+        "TestC067AuditorHTTPAuthorizationAndCSRF/anonymous",
+        "TestC067AuditorHTTPAuthorizationAndCSRF/cross_origin",
+        "TestC067AuditorHTTPAuthorizationAndCSRF/noTLS",
+        "TestC067AuditorHTTPAuthorizationAndCSRF/wrong_csrf"
+      ],
+      "passed_top_level": [
+        "TestC067ArchiveEvidenceFailClosed",
+        "TestC067AuditorBoundedRedactedAccess",
+        "TestC067AuditorHTTPAuthorizationAndCSRF",
+        "TestC067PostgreSQLDurableAuditAccess"
+      ],
+      "production_operational_acceptance": "NOT_CLAIMED",
+      "qualification_level": 1,
+      "repository_go_scope": "PASS",
+      "return_code": 0,
+      "run_attempt": "1",
+      "run_id": "51256888308",
+      "skipped": [],
+      "step": "C06.7"
+    },
+    {
+      "evidence_type": "CURRENT_CANDIDATE_REPLACEMENT_COMPONENT_QUALIFICATION",
+      "expected_top_level": [
+        "TestC068DOOBrTravelConsumerFailClosed",
+        "TestC068ExternalRevocationAndConsumption",
+        "TestC068MobileDeviceSessionRevocationAndBoundary"
+      ],
+      "full_canonical_exit": "NOT_CERTIFIED_BY_THIS_GO_JOB",
+      "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "passed_subtests": [
+        "TestC068DOOBrTravelConsumerFailClosed/420Travel",
+        "TestC068DOOBrTravelConsumerFailClosed/DOOBr"
+      ],
+      "passed_top_level": [
+        "TestC068DOOBrTravelConsumerFailClosed",
+        "TestC068ExternalRevocationAndConsumption",
+        "TestC068MobileDeviceSessionRevocationAndBoundary"
+      ],
+      "production_operational_acceptance": "NOT_CLAIMED",
+      "qualification_level": 1,
+      "repository_go_scope": "PASS",
+      "return_code": 0,
+      "run_attempt": "1",
+      "run_id": "51256888308",
+      "skipped": [],
+      "step": "C06.8"
+    },
+    {
+      "evidence_type": "CURRENT_CANDIDATE_REPLACEMENT_COMPONENT_QUALIFICATION",
+      "expected_top_level": [
+        "TestC076AuthenticatedAuthoritySignatureAndAtomicRelease",
+        "TestC076DecisionGatewayRecoveryGate",
+        "TestC076ExternalAuthoritySchemaAndFailClosed",
+        "TestC076ExternalPostgreSQLMonotonicJournal",
+        "TestC076OrchestratorFailClosed",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay"
+      ],
+      "full_canonical_exit": "NOT_CERTIFIED_BY_THIS_GO_JOB",
+      "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "passed_subtests": [
+        "TestC076DecisionGatewayRecoveryGate/authority-open-but-unauthenticated",
+        "TestC076DecisionGatewayRecoveryGate/authority-outage",
+        "TestC076DecisionGatewayRecoveryGate/blocked",
+        "TestC076DecisionGatewayRecoveryGate/missing-gate",
+        "TestC076DecisionGatewayRecoveryGate/no-generation",
+        "TestC076OrchestratorFailClosed/backup",
+        "TestC076OrchestratorFailClosed/fence",
+        "TestC076OrchestratorFailClosed/leases",
+        "TestC076OrchestratorFailClosed/quiesce",
+        "TestC076OrchestratorFailClosed/release",
+        "TestC076OrchestratorFailClosed/replay",
+        "TestC076OrchestratorFailClosed/revocation_between_read_and_release",
+        "TestC076OrchestratorFailClosed/snapshot",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/authority_unavailable",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/exact_checkpoint",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/expired_publication",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/external_generation_advanced",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/missing_privacy_tombstone",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/missing_purge_receipt",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/older_restore_generation",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/prior_publication",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/prior_revocation",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay/revoked_policy"
+      ],
+      "passed_top_level": [
+        "TestC076AuthenticatedAuthoritySignatureAndAtomicRelease",
+        "TestC076DecisionGatewayRecoveryGate",
+        "TestC076ExternalAuthoritySchemaAndFailClosed",
+        "TestC076ExternalPostgreSQLMonotonicJournal",
+        "TestC076OrchestratorFailClosed",
+        "TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay"
+      ],
+      "production_operational_acceptance": "NOT_CLAIMED",
+      "qualification_level": 1,
+      "repository_go_scope": "PASS",
+      "return_code": 0,
+      "run_attempt": "1",
+      "run_id": "51256888308",
+      "skipped": [],
+      "step": "C07.6"
+    }
+  ],
+  "run": 51256888308,
+  "schema": "420compliance-comp-r02-go-retention/v1"
+}

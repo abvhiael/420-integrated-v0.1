@@ -1,0 +1,6 @@
+=== RUN   TestCOMP_R02LogicalRestoreRejectsRevocation
+    restore_test.go:63: logical backup digest=107f711216bfbdf7e764e1fcdf7bea74b89f9fadd9f1e5f68213a628ec270e78 bytes=2741
+    restore_test.go:79: actual logical restore rejected stale fence, retained external tombstone, and invalidated old permit; physical PITR and independent operational acceptance not established
+--- PASS: TestCOMP_R02LogicalRestoreRejectsRevocation (0.91s)
+PASS
+ok  	github.com/420integrated/420-integrated/tools/comp-r02	1.927s

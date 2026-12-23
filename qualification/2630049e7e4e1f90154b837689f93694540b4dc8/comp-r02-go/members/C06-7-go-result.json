@@ -1,0 +1,32 @@
+{
+  "evidence_type": "CURRENT_CANDIDATE_REPLACEMENT_COMPONENT_QUALIFICATION",
+  "expected_top_level": [
+    "TestC067ArchiveEvidenceFailClosed",
+    "TestC067AuditorBoundedRedactedAccess",
+    "TestC067AuditorHTTPAuthorizationAndCSRF",
+    "TestC067PostgreSQLDurableAuditAccess"
+  ],
+  "full_canonical_exit": "NOT_CERTIFIED_BY_THIS_GO_JOB",
+  "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+  "original_standalone_certificate": "NOT_VERIFIED",
+  "passed_subtests": [
+    "TestC067AuditorHTTPAuthorizationAndCSRF/anonymous",
+    "TestC067AuditorHTTPAuthorizationAndCSRF/cross_origin",
+    "TestC067AuditorHTTPAuthorizationAndCSRF/noTLS",
+    "TestC067AuditorHTTPAuthorizationAndCSRF/wrong_csrf"
+  ],
+  "passed_top_level": [
+    "TestC067ArchiveEvidenceFailClosed",
+    "TestC067AuditorBoundedRedactedAccess",
+    "TestC067AuditorHTTPAuthorizationAndCSRF",
+    "TestC067PostgreSQLDurableAuditAccess"
+  ],
+  "production_operational_acceptance": "NOT_CLAIMED",
+  "qualification_level": 1,
+  "repository_go_scope": "PASS",
+  "return_code": 0,
+  "run_attempt": "1",
+  "run_id": "51256888308",
+  "skipped": [],
+  "step": "C06.7"
+}

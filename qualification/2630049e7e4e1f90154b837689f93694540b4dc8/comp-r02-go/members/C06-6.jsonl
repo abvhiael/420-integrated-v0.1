@@ -1,0 +1,12 @@
+{"Time":"2026-12-23T05:32:48.041236697Z","Action":"start","Package":"github.com/420integrated/420-integrated/services/complianceauth"}
+{"Time":"2026-12-23T05:32:48.053753162Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC066HTTPUnconfiguredAndAnonymousDenied"}
+{"Time":"2026-12-23T05:32:48.05380531Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC066HTTPUnconfiguredAndAnonymousDenied","Output":"=== RUN   TestC066HTTPUnconfiguredAndAnonymousDenied\n","OutputType":"frame"}
+{"Time":"2026-12-23T05:32:48.054050019Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC066HTTPUnconfiguredAndAnonymousDenied","Output":"--- PASS: TestC066HTTPUnconfiguredAndAnonymousDenied (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-23T05:32:48.05405713Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC066HTTPUnconfiguredAndAnonymousDenied","Elapsed":0}
+{"Time":"2026-12-23T05:32:48.054067826Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC066OperatorDashboardHaltAndFailClosed"}
+{"Time":"2026-12-23T05:32:48.05407065Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC066OperatorDashboardHaltAndFailClosed","Output":"=== RUN   TestC066OperatorDashboardHaltAndFailClosed\n","OutputType":"frame"}
+{"Time":"2026-12-23T05:32:48.054208678Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC066OperatorDashboardHaltAndFailClosed","Output":"--- PASS: TestC066OperatorDashboardHaltAndFailClosed (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-23T05:32:48.054233666Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC066OperatorDashboardHaltAndFailClosed","Elapsed":0}
+{"Time":"2026-12-23T05:32:48.05436901Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-23T05:32:49.057127726Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Output":"ok  \tgithub.com/420integrated/420-integrated/services/complianceauth\t1.016s\n"}
+{"Time":"2026-12-23T05:32:49.057178352Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Elapsed":1.016}

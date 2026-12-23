@@ -78,7 +78,7 @@ Exit: implement and qualify the listed scope, reconcile the acceptance register 
 
 Public/restricted communities, membership, scoped moderation, events and authorized ecosystem shares without duplicate rewards.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+**Status: CLOSED upon authorized merge (2026-12-22).** Three focused qualification workflows passed, original evidence retained and independently verified. Actual source handlers and direct authenticated BongGoggles achievement sharing qualified with disposable infrastructure. See [acceptance register](SMOKESIGNALS-ACCEPTANCE-REGISTER.md#ss-13--closed-upon-authorized-merge-communities-and-ecosystem-social-integration-2026-12-22), [runbook](SS-13-COMMUNITIES.md), and [final archive](https://github.com/abvhiael/420-integrated-v0.1/tree/dd522aa2e67b3cc0b2de4a9b453affcaa3d19a5d/qualification/2458c7517eff6b2d147f5b7d11bab089b463b4c5/ss13-direct-achievement). Existing SS-15/SS-19/SS-20 operational binding and launch gates remain; no live activation claimed. Next: SS-14.
 
 ## SS-14 — Moderation, trust, safety and privacy
 

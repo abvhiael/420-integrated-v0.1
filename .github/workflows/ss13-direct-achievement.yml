@@ -1,0 +1,58 @@
+name: SS-13 direct authenticated achievement sharing and consent controls
+on:
+  push:
+    branches: ['feature/smoke-signals-ss13']
+    paths:
+      - '.github/workflows/ss13-direct-achievement.yml'
+permissions:
+  contents: read
+jobs:
+  achievement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify actual cross-app achievement and affected public-source TLS path
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss13-direct"; mkdir -p "$d"
+          gofmt -e services/smoke-signals/communities.go services/bong-goggles-account-social/ecosystem_share*.go > /dev/null
+          go test -tags account420_integration -v -count=1 -timeout 5m ./services/bong-goggles-account-social -run '^TestSS13AchievementConsent$' | tee "$d/achievement.txt"
+          grep -q -- '--- PASS: TestSS13AchievementConsent' "$d/achievement.txt"
+          go test -tags ss04_integration -v -count=1 -timeout 3m ./services/smoke-signals -run '^TestSS13ActualSourceHTTPAndRewardIsolation$' | tee "$d/source-http.txt"
+          grep -q -- '--- PASS: TestSS13ActualSourceHTTPAndRewardIsolation' "$d/source-http.txt"
+      - name: Verify changed achievement consent frontend
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss13-direct"
+          node --check bong-goggles/web/core/checkers-history.js
+          node --test bong-goggles/web/test/ss13-achievement-sharing.test.js | tee "$d/frontend.txt"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum achievement.txt source-http.txt frontend.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss13-direct-achievement-evidence
+          path: ${{ runner.temp }}/ss13-direct
+          if-no-files-found: error

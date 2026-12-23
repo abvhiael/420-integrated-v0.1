@@ -157,6 +157,10 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
   "GRANT UPDATE(last_checked) ON smoke_signals.reward_notice_scan TO ",
   "GRANT UPDATE(enabled,revision,changed_at) ON smoke_signals.reward_consent TO ",
   "GRANT UPDATE(requested_at) ON smoke_signals.reward_requests TO ",
+  "GRANT SELECT,INSERT ON smoke_signals.communities,smoke_signals.community_members,smoke_signals.community_entries TO ",
+  "GRANT UPDATE(name,rules) ON smoke_signals.communities TO ",
+  "GRANT UPDATE(role,state) ON smoke_signals.community_members TO ",
+  "GRANT UPDATE(body,pinned,hidden) ON smoke_signals.community_entries TO ",
   "GRANT SELECT,INSERT ON smoke_signals.studio_business,smoke_signals.studio_offers,smoke_signals.studio_premium,smoke_signals.studio_orders,smoke_signals.studio_collaborations TO ",
   "GRANT UPDATE(label,enabled) ON smoke_signals.studio_business TO ",
   "GRANT UPDATE(title,enabled) ON smoke_signals.studio_offers TO ",
@@ -189,6 +193,7 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
  if e=RichReady(ctx,runtime);e!=nil{t.Fatal("rich grants",e)}
  if e=RewardsReady(ctx,runtime);e!=nil{t.Fatal("reward grants",e)}
  if e=SponsoredReady(ctx,runtime);e!=nil{t.Fatal("sponsored grants",e)}
+ if e=CommunitiesReady(ctx,runtime);e!=nil{t.Fatal("community grants",e)}
  if e=StudioReady(ctx,runtime);e!=nil{t.Fatal("studio grants",e)}
  if e=MessengerReady(ctx,runtime);e!=nil{t.Fatal("messenger grants",e)}
  if e=NotificationsReady(ctx,runtime);e!=nil{t.Fatal("notification grants",e)}

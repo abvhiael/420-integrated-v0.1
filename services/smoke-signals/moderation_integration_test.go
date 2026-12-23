@@ -86,3 +86,11 @@ func TestSS14OperationalSafety(t *testing.T){
  if _,e=db.Exec("UPDATE smoke_signals.safety_staff SET expires_at=clock_timestamp()-interval '1 second' WHERE subject=$1",moderator);e!=nil{t.Fatal(e)}
  if _,e=h.safetyMetrics(ctx,moderator);!errors.Is(e,ErrSignalForbidden){t.Fatal("expired staff telemetry",e)}
 }
+
+func TestSS14EngagementChurnRate(t *testing.T){
+ ctx:=context.Background();db:=ss04DB(t);owner,actor:=ss04Profile(t,db,true),ss04Profile(t,db,true)
+ signal:=ss04Publish(t,db,owner,ss04Draft(t,db,owner,"public","churn fixture"))
+ for i:=0;i<60;i++{action:="like";if i%2==1{action="unlike"};if e:=applySocial(ctx,db,actor,SocialCommand{CommandID:ss04ID(t),Action:action,SignalID:signal.ID});e!=nil{t.Fatal(i,e)}}
+ if e:=applySocial(ctx,db,actor,SocialCommand{CommandID:ss04ID(t),Action:"like",SignalID:signal.ID});!errors.Is(e,ErrSignalForbidden){t.Fatal("churn circumvented rate limit",e)}
+ if e:=applySocial(ctx,db,actor,SocialCommand{CommandID:ss04ID(t),Action:"unlike",SignalID:signal.ID});e!=nil{t.Fatal("withdrawal must remain available",e)}
+}

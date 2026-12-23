@@ -71,7 +71,7 @@ func applySocial(ctx context.Context,db *sql.DB,actor string,c SocialCommand)err
  var visible bool;var author,audience string
  e=tx.QueryRowContext(ctx,"SELECT smoke_signals.can_view_published(id,$2),author,audience FROM smoke_signals.publications WHERE id=$1",c.SignalID,actor).Scan(&visible,&author,&audience)
  if errors.Is(e,sql.ErrNoRows){return ErrSignalForbidden};if e!=nil{return e}
- var recent int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM smoke_signals.engagement WHERE actor=$1 AND created_at>clock_timestamp()-interval '1 minute'",actor).Scan(&recent);e!=nil{return e};if recent>=60{return ErrSignalForbidden}
+ var recent int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM smoke_signals.social_commands WHERE actor=$1 AND recorded_at>clock_timestamp()-interval '1 minute'",actor).Scan(&recent);e!=nil{return e};if recent>60{return ErrSignalForbidden}
  if !visible||k=="pin"&&author!=actor||k=="repost"&&audience=="private"{return ErrSignalForbidden}
  if k=="pin"{if e=exec("DELETE FROM smoke_signals.engagement WHERE actor=$1 AND kind='pin' AND publication_id<>$2",actor,c.SignalID);e!=nil{return e}}
  e=exec("INSERT INTO smoke_signals.engagement(actor,publication_id,kind) VALUES($1,$2,$3) ON CONFLICT DO NOTHING",actor,c.SignalID,k)

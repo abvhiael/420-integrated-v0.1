@@ -126,6 +126,16 @@
       "blob": "e9088b8f50319b04c8129f15dadcbb0c7d40b526",
       "size": 4848,
       "reason": "existing canonical hostname may serve an existing service; no record changed"
+    },
+    {
+      "run": 51232629707,
+      "head": "e624cacd70dd9dad2ce66ca897bfeb382a638b49",
+      "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
+      "path": "publication-51232629707.json",
+      "sha256": "c2385958b43ff5310863be188ead467f6de34dca61bd2010cd9c4e3607041130",
+      "blob": "203184682ce08834eb67e75ec222125203cfeb02",
+      "size": 9990,
+      "reason": "Worker routing inventory unavailable; exact binding must be inspected before migration"
     }
   ],
   "finalFreeze": {
@@ -138,14 +148,14 @@
   "historicalEvidenceException": "RM01-E01 retained; historical R05.10 Level 3 not certified",
   "operationalGate": "NO_GO",
   "publicationEvidence": {
-    "run": 51223518489,
-    "head": "dc705e54be62b120ca4fd5d7fc475d375a74199a",
+    "run": 51232629707,
+    "head": "e624cacd70dd9dad2ce66ca897bfeb382a638b49",
     "result": "PAGES_HOST_PASS_CANONICAL_PENDING",
-    "path": "publication-51223518489.json",
-    "sha256": "34b38724c137b91f14ff90e67dafc26d0d7aae61ac6ccaf03f9a7f3d797a1165",
-    "blob": "e9088b8f50319b04c8129f15dadcbb0c7d40b526",
-    "size": 4848,
-    "reason": "existing canonical hostname may serve an existing service; no record changed"
+    "path": "publication-51232629707.json",
+    "sha256": "c2385958b43ff5310863be188ead467f6de34dca61bd2010cd9c4e3607041130",
+    "blob": "203184682ce08834eb67e75ec222125203cfeb02",
+    "size": 9990,
+    "reason": "Worker routing inventory unavailable; exact binding must be inspected before migration"
   },
   "productionAcceptance": {
     "run": 51189179513,

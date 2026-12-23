@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/ss13-communities"; mkdir -p "$d"
-          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^(TestSS13(CommunityLifecycle|VerifiedEcosystemSharing)|TestSS04RestrictedRuntimeGrants) | tee "$d/postgres.txt"
+          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^(TestSS13(CommunityLifecycle|VerifiedEcosystemSharing)|TestSS04RestrictedRuntimeGrants)$' | tee "$d/postgres.txt"
           test "$(grep -c -- '--- PASS:' "$d/postgres.txt")" -eq 3
           go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
       - name: Verify affected community module and publication
@@ -51,29 +51,9 @@ jobs:
           node --test smoke-signals/web/core/communities.test.mjs | tee "$d/wallet.txt"
           node --check smoke-signals/web/core/shell.mjs
           python -m pip install Pillow==11.3.0
-          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss12-dist" > "$d/publication.json"
-          test -f "$RUNNER_TEMP/ss12-dist/core/communities.mjs"
-          test ! -f "$RUNNER_TEMP/ss12-dist/core/communities.test.mjs"
-          git rev-parse HEAD > "$d/source.txt"
-          (cd "$d" && sha256sum postgres.txt wallet.txt publication.json source.txt > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ss13-communities-evidence
-          path: ${{ runner.temp }}/ss13-communities
-          if-no-files-found: error
- | tee "$d/postgres.txt"
-          test "$(grep -c -- '--- PASS:' "$d/postgres.txt")" -eq 4
-          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
-      - name: Verify only affected Studio module and publication
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/ss13-communities"
-          node --test smoke-signals/web/core/communities.test.mjs | tee "$d/wallet.txt"
-          node --check smoke-signals/web/core/shell.mjs
-          python -m pip install Pillow==11.3.0
-          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss12-dist" > "$d/publication.json"
-          test -f "$RUNNER_TEMP/ss12-dist/core/communities.mjs"
-          test ! -f "$RUNNER_TEMP/ss12-dist/core/communities.test.mjs"
+          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss13-dist" > "$d/publication.json"
+          test -f "$RUNNER_TEMP/ss13-dist/core/communities.mjs"
+          test ! -f "$RUNNER_TEMP/ss13-dist/core/communities.test.mjs"
           git rev-parse HEAD > "$d/source.txt"
           (cd "$d" && sha256sum postgres.txt wallet.txt publication.json source.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4

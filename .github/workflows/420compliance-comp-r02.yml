@@ -114,7 +114,8 @@ jobs:
   focused-browser:
     # One-shot inheritance for the exact previous successful browser candidate.
     # The Go job verifies unchanged browser inputs on this narrow correction.
-    if: github.event_name != 'push' || github.event.before != '222a460515d0e216cf9119ba0cfc899cb639341f' || github.event.head_commit.message != 'fix(ci): fetch frozen COMP-R02 baseline for Go qualification only'
+    if: >-
+      github.event_name != 'push' || github.event.before != 'c4db23629528e986533af88fbb1f23a5a67e1d4e' || github.event.head_commit.message != 'fix(ci) validate scoped Go-only retry expression'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:

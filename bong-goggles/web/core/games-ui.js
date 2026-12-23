@@ -21,6 +21,8 @@ const statusText=game=>game.id==='mahjong'?'Local computer or four-seat play · 
 const gameLogo=game=>game.id==='mahjong'?'<img class="gf-catalogue-logo" src="'+MAHJONG_LOGO+'" alt="" width="1448" height="1086" decoding="async">':game.id==='go'?'<img class="gf-catalogue-logo" src="'+GO_ART+'go-logo.png" alt="" width="1254" height="1254" decoding="async">':game.id==='hearts'?'<img class="gf-catalogue-logo" src="'+heartsArt('hearts-logo.png')+'" alt="" width="1448" height="1086" decoding="async">':game.id==='go-fish'?'<img class="gf-catalogue-logo" src="'+goFishAsset('go-fish-logo.png')+'" alt="" width="1774" height="887" decoding="async">':'';
 // Reuse the exact game artwork already published by the individual art pipelines.
 const catalogueLogos=Object.freeze({
+ "cribbage": "cribbage/cribbage-logo.png",
+ "labyrinth-cribbage": "labyrinth-cribbage/labyrinth-cribbage-logo.png",
  "chess": "chess/chess-logo.webp",
  "scrabble": "word-salad/logo/word-salad-logo.png",
  "checkers": "checkers/ui/checkers-header-logo.webp",

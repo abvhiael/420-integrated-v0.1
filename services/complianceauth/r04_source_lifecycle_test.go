@@ -41,7 +41,7 @@ func r04Setup(t *testing.T)*r04Fixture{
  return f
 }
 func(f *r04Fixture)add(id,uri,dim,jur,typ,venue string){
- u,_:=url.Parse(uri);f.a.Sources[id]=R04Source{Policy:SourcePolicy{ID:id,URL:uri,Host:u.Hostname(),MaxBytes:80<<10,MinInterval:time.Minute,AllowArchive:true},Dimension:dim,Jurisdiction:jur,AuthorityID:"fixture-authority-"+id,InstrumentID:id,SourceType:typ,VenueID:venue,ReviewerID:"reviewer-a",MaxAge:time.Hour,Apps:[]string{"DOOBr","420Travel"},Regions:[]string{jur},Rules:[]string{"rule-one"}}
+ u,_:=url.Parse(uri);f.a.Sources[id]=R04Source{Policy:SourcePolicy{ID:id,URL:uri,Host:u.Hostname(),MaxBytes:80<<10,MinInterval:time.Minute,AllowArchive:true},Dimension:dim,Jurisdiction:jur,AuthorityID:"fixture-authority-"+id,InstrumentID:id,SourceType:typ,VenueID:venue,ReviewerID:"reviewer-a",EvidenceIssuer:"source-evidence",ReviewerIssuer:"independent-review",MaxAge:time.Hour,Apps:[]string{"DOOBr","420Travel"},Regions:[]string{jur},Rules:[]string{"rule-one"}}
 }
 func(f *r04Fixture)sign(o R04Observation)R04Observation{o.Signature=ed25519.Sign(f.evidence,R04ObservationBytes(o));return o}
 func(f *r04Fixture)grant(r R04Record,op string,now time.Time)R04Grant{g:=R04Grant{Issuer:"independent-review",ActorID:"reviewer-a",SourceID:r.Observation.SourceID,RecordDigest:r.RecordDigest,Operation:op,IssuedAt:now,ExpiresAt:now.Add(10*time.Minute)};g.Signature=ed25519.Sign(f.review,R04GrantBytes(g));return g}
@@ -64,11 +64,13 @@ type r04AttestorFunc func(context.Context,R04Source,Snapshot,error,*R04Record)(R
 func(f r04AttestorFunc)Attest(c context.Context,s R04Source,n Snapshot,e error,p *R04Record)(R04Observation,error){return f(c,s,n,e,p)}
 func r04Transport(body []byte,typ string,status int,etag string)*SourceFetcher{
  return &SourceFetcher{Client:&http.Client{Transport:sourceRoundTrip(func(q *http.Request)(*http.Response,error){
-  return &http.Response{StatusCode:status,Header:http.Header{"Content-Type":[]string{typ},"ETag":[]string{etag}},Body:io.NopCloser(bytes.NewReader(body)),Request:q},nil
+  headers:=make(http.Header);headers.Set("Content-Type",typ);headers.Set("ETag",etag)
+  return &http.Response{StatusCode:status,Header:headers,Body:io.NopCloser(bytes.NewReader(body)),Request:q},nil
  })}}
 }
+func r04HeadOf(r R04Record)R04Head{return R04Head{r.Observation.Sequence,r.RecordDigest}}
 func TestR04AllRegisteredSourceFamiliesAndReview(t *testing.T){
- f:=r04Setup(t);ids:=[]string{"FED-ACT","FED-REG","BC-ACT","BC-LIC-REG","BC-CTL-REG","BC-STORE-HANDBOOK","BC-DELIVERY","VAN-LIC","VAN-APPLY","VAN-ZONING-AMEND","FIX-NATION","FIX-VENUE"}
+ f:=r04Setup(t);heads:=map[string]R04Head{};ids:=[]string{"FED-ACT","FED-REG","BC-ACT","BC-LIC-REG","BC-CTL-REG","BC-STORE-HANDBOOK","BC-DELIVERY","VAN-LIC","VAN-APPLY","VAN-ZONING-AMEND","FIX-NATION","FIX-VENUE"}
  for _,id:=range ids{t.Run(id,func(t *testing.T){
   o,body:=f.observation(id,"Fixture operative requirement",f.now,nil)
   a:=r04AttestorFunc(func(_ context.Context,s R04Source,snap Snapshot,err error,last *R04Record)(R04Observation,error){if err!=nil||last!=nil||s.Policy.ID!=id||snap.Digest!=o.RawDigest||snap.SourceURL!=o.SourceURL||!bytes.Equal(snap.Body,body){return R04Observation{},ErrR04Evidence};return o,nil})
@@ -77,7 +79,7 @@ func TestR04AllRegisteredSourceFamiliesAndReview(t *testing.T){
   if s:=f.a.Sources[id];(s.SourceType=="PRIVATE_RESTRICTION"||s.SourceType=="OFFICIAL_GUIDANCE")&&rec.Provisions[0].EligibleForPolicy{t.Fatal("guidance or venue restriction granted positive authority")}
   again,e:=f.a.Append(o,body,f.now);if e!=nil||again.RecordDigest!=rec.RecordDigest{t.Fatal("exact retry",e)}
   h,e:=f.a.History(id);if e!=nil||len(h)!=1||h[0].RecordDigest!=rec.RecordDigest{t.Fatal("restart replay",e)}
-  if e=f.a.VerifyHead(id,1,rec.RecordDigest);e!=nil{t.Fatal("head witness",e)}
+  if e=f.a.VerifyHead(id,1,rec.RecordDigest);e!=nil{t.Fatal("head witness",e)};heads[id]=r04HeadOf(rec)
   g:=f.grant(rec,"EXPORT",f.now)
   ex,e:=f.a.Export(g,f.now);if e!=nil||ex.PolicyApproved||!bytes.Equal(ex.Original,body)||ex.OriginalSHA256!=o.RawDigest{t.Fatal("signed export",e)}
   bad:=g;bad.ActorID="attacker";if _,e=f.a.Export(bad,f.now);!errors.Is(e,ErrExportDenied){t.Fatal("forged export",e)}
@@ -87,8 +89,9 @@ func TestR04AllRegisteredSourceFamiliesAndReview(t *testing.T){
   pending,e:=f.a.Pending(id);if e!=nil||len(pending)!=0{t.Fatal("durable ack",e)}
   h,e=f.a.History(id);if e!=nil||h[0].PolicyActivated||h[0].Queue[0].PolicyAuthorized{t.Fatal("ack authorized policy")}
  })}
- p,e:=f.a.Prepare([]string{"FED-ACT","BC-ACT","VAN-ZONING-AMEND","FIX-NATION"},f.now);if e!=nil||p.State!="PREPARED_PENDING_INDEPENDENT_REVIEW"||p.PolicyActivated{t.Fatal("multi-source preparation",e,p)}
- p,e=f.a.Prepare([]string{"FIX-VENUE","BC-DELIVERY"},f.now);if e!=nil||p.State!="REVIEW_REQUIRED"||p.PolicyActivated{t.Fatal("non-operative material treated as permission",e,p)}
+ p,e:=f.a.Prepare([]string{"FED-ACT","BC-ACT","VAN-ZONING-AMEND","FIX-NATION"},heads,f.now);if e!=nil||p.State!="PREPARED_PENDING_INDEPENDENT_REVIEW"||p.PolicyActivated{t.Fatal("multi-source preparation",e,p)}
+ p,e=f.a.Prepare([]string{"FIX-VENUE","BC-DELIVERY"},heads,f.now);if e!=nil||p.State!="REVIEW_REQUIRED"||p.PolicyActivated{t.Fatal("non-operative material treated as permission",e,p)}
+ missing,e:=f.a.Prepare([]string{"FED-ACT"},nil,f.now);if e!=nil||missing.State!="REVIEW_REQUIRED"{t.Fatal("missing external witness accepted")}
  s:=f.a.Sources["FIX-VENUE"];s.VenueID="";if s.valid(){t.Fatal("venue identity absent")}
  s=f.a.Sources["FIX-NATION"];s.Dimension="MUNICIPAL";if s.valid(){t.Fatal("municipal inference of Indigenous authority")}
 }
@@ -99,14 +102,14 @@ func TestR04ChangeOutageConditionalFreshnessAndConflict(t *testing.T){
  now=now.Add(time.Minute);cond:=next;cond.Sequence++;cond.PreviousRecord=second.RecordDigest;cond.RetrievedAt=now;cond.Kind="NOT_MODIFIED";cond.Spans=nil;cond=f.sign(cond)
  att:=r04AttestorFunc(func(_ context.Context,_ R04Source,n Snapshot,e error,p *R04Record)(R04Observation,error){if e!=nil||!n.NotModified||p.RecordDigest!=second.RecordDigest{return R04Observation{},ErrR04Evidence};return cond,nil})
  third,e:=f.a.Collect(context.Background(),id,r04Transport(nil,"",304,cond.ETag),att,now);if e!=nil||third.State!="UNCHANGED_PENDING_REVIEW"||len(third.Queue)!=0||third.PolicyActivated{t.Fatal("conditional response",e,third.State)}
- p,e:=f.a.Prepare([]string{id},f.now.Add(2*time.Hour));if e!=nil||p.State!="REVIEW_REQUIRED"{t.Fatal("304 renewed old source",e,p)}
+ p,e:=f.a.Prepare([]string{id},map[string]R04Head{id:r04HeadOf(third)},f.now.Add(2*time.Hour));if e!=nil||p.State!="REVIEW_REQUIRED"{t.Fatal("304 renewed old source",e,p)}
  now=now.Add(time.Minute);failure:=cond;failure.Sequence++;failure.PreviousRecord=third.RecordDigest;failure.RetrievedAt=now;failure.Kind="UNAVAILABLE";failure.RawDigest="";failure.ETag="";failure=f.sign(failure)
  failAtt:=r04AttestorFunc(func(_ context.Context,_ R04Source,_ Snapshot,e error,_ *R04Record)(R04Observation,error){if e==nil{return R04Observation{},ErrR04Evidence};return failure,nil})
  fourth,e:=f.a.Collect(context.Background(),id,r04Transport(nil,"",503,""),failAtt,now);if e!=nil||fourth.State!="SOURCE_UNAVAILABLE"||len(fourth.Queue)!=1{t.Fatal("outage not retained",e)}
- p,e=f.a.Prepare([]string{id},now);if e!=nil||p.State!="REVIEW_REQUIRED"{t.Fatal("outage not blocked",e,p)}
+ p,e=f.a.Prepare([]string{id},map[string]R04Head{id:r04HeadOf(fourth)},now);if e!=nil||p.State!="REVIEW_REQUIRED"{t.Fatal("outage not blocked",e,p)}
  now=now.Add(time.Minute);recovery,raw:=f.observation(id,"Requirement B",now,&fourth);fifth,e:=f.a.Append(recovery,raw,now);if e!=nil||len(fifth.Changes.Changes)<2||fifth.Changes.Changes[0].Type!="SILENT_AMENDMENT"{t.Fatal("change across outage",e,fifth.Changes)}
- other,otherRaw:=f.observation("BC-ACT","Different requirement",now,nil);if _,e=f.a.Append(other,otherRaw,now);e!=nil{t.Fatal(e)}
- p,e=f.a.Prepare([]string{"BC-ACT",id},now);if e!=nil||p.State!="REVIEW_REQUIRED"||!strings.Contains(strings.Join(p.Reasons,","),"CONTRADICTORY_SOURCES")||p.PolicyActivated{t.Fatal("conflict resolved automatically",e,p)}
+ other,otherRaw:=f.observation("BC-ACT","Different requirement",now,nil);otherRecord,e:=f.a.Append(other,otherRaw,now);if e!=nil{t.Fatal(e)}
+ p,e=f.a.Prepare([]string{"BC-ACT",id},map[string]R04Head{"BC-ACT":r04HeadOf(otherRecord),id:r04HeadOf(fifth)},now);if e!=nil||p.State!="REVIEW_REQUIRED"||!strings.Contains(strings.Join(p.Reasons,","),"CONTRADICTORY_SOURCES")||p.PolicyActivated{t.Fatal("conflict resolved automatically",e,p)}
  // Same content and same signed status suppress duplicate review intake.
  now=now.Add(time.Minute);dup,raw:=f.observation(id,"Requirement B",now,&fifth);sixth,e:=f.a.Append(dup,raw,now);if e!=nil||len(sixth.Queue)!=0||sixth.Changes.State!="NO_MEANINGFUL_CHANGE"{t.Fatal("duplicate intake",e,sixth.Changes)}
 }
@@ -136,6 +139,7 @@ func TestR04AmendmentEvidenceAndBoundedParser(t *testing.T){
 func TestR04ProvenanceTamperingReplayAndAI(t *testing.T){
  f:=r04Setup(t);o,b:=f.observation("FED-ACT","Original requirement",f.now,nil)
  for _,mutate:=range []func(*R04Observation){func(x *R04Observation){x.SourceURL="https://attacker.example/"},func(x *R04Observation){x.SourceID="BC-ACT"},func(x *R04Observation){x.RegistrationDigest=Digest(nil)},func(x *R04Observation){x.RetrievedAt=f.now.Add(time.Hour)},func(x *R04Observation){x.Sequence=2},func(x *R04Observation){x.Signature=ed25519.Sign(f.review,R04ObservationBytes(*x))}}{bad:=o;mutate(&bad);if _,e:=f.a.Append(bad,b,f.now);e==nil{t.Fatal("invalid provenance accepted")}}
+ alternatePub,alternateKey,_:=ed25519.GenerateKey(rand.Reader);f.a.EvidenceKeys["other-source-issuer"]=alternatePub;badIssuer:=o;badIssuer.Issuer="other-source-issuer";badIssuer.Signature=ed25519.Sign(alternateKey,R04ObservationBytes(badIssuer));if _,e:=f.a.Append(badIssuer,b,f.now);e==nil{t.Fatal("another trusted source issuer crossed scope")}
  if _,e:=f.a.Append(o,[]byte("modified raw"),f.now);e==nil{t.Fatal("tampered raw accepted")}
  // Concurrent identical retries: one durable record, every caller sees same digest.
  var wg sync.WaitGroup;var successes atomic.Int32

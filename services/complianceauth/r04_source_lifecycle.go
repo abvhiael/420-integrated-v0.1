@@ -29,11 +29,12 @@ const r04MaxHistoryBytes=32<<20
 type R04Source struct {
  Policy SourcePolicy
  Dimension,Jurisdiction,AuthorityID,InstrumentID,SourceType,VenueID,ReviewerID string
+ EvidenceIssuer,ReviewerIssuer string
  MaxAge time.Duration
  Apps,Regions,Rules []string
 }
 func(s R04Source)valid()bool{
- if validateSource(s.Policy)!=nil||!s.Policy.AllowArchive||s.Policy.MaxBytes>r04MaxRaw||!c051Scope(s.Jurisdiction)||!c051Scope(s.AuthorityID)||!c051Scope(s.InstrumentID)||!c051Scope(s.ReviewerID)||s.MaxAge<time.Minute||s.MaxAge>48*time.Hour||!validateAffected(s.Apps)||!validateAffected(s.Regions)||!validateAffected(s.Rules){return false}
+ if validateSource(s.Policy)!=nil||!s.Policy.AllowArchive||s.Policy.MaxBytes>r04MaxRaw||!c051Scope(s.Jurisdiction)||!c051Scope(s.AuthorityID)||!c051Scope(s.InstrumentID)||!c051Scope(s.ReviewerID)||!c051Scope(s.EvidenceIssuer)||!c051Scope(s.ReviewerIssuer)||s.EvidenceIssuer==s.ReviewerIssuer||s.MaxAge<time.Minute||s.MaxAge>48*time.Hour||!validateAffected(s.Apps)||!validateAffected(s.Regions)||!validateAffected(s.Rules){return false}
  switch s.Dimension {
  case "FEDERAL","PROVINCIAL":
   if s.VenueID!=""||s.SourceType=="MUNICIPAL_BYLAW"||s.SourceType=="INDIGENOUS_INSTRUMENT"||s.SourceType=="PRIVATE_RESTRICTION"{return false}
@@ -86,7 +87,7 @@ type R04Archive struct {
  EvidenceKeys map[string]ed25519.PublicKey
  ReviewerKeys map[string]ed25519.PublicKey
 }
-func(a R04Archive)source(id string)(R04Source,error){s,ok:=a.Sources[id];if !ok||id!=s.Policy.ID||!s.valid()||len(a.EvidenceKeys)==0||len(a.EvidenceKeys)>32||len(a.ReviewerKeys)==0||len(a.ReviewerKeys)>32{return s,ErrR04Evidence};for _,k:=range a.EvidenceKeys{if len(k)!=32{return s,ErrR04Evidence};for _,v:=range a.ReviewerKeys{if len(v)!=32||bytes.Equal(k,v){return s,ErrR04Evidence}}};return s,nil}
+func(a R04Archive)source(id string)(R04Source,error){s,ok:=a.Sources[id];if !ok||id!=s.Policy.ID||!s.valid()||len(a.EvidenceKeys[s.EvidenceIssuer])!=32||len(a.ReviewerKeys[s.ReviewerIssuer])!=32||len(a.EvidenceKeys)==0||len(a.EvidenceKeys)>32||len(a.ReviewerKeys)==0||len(a.ReviewerKeys)>32{return s,ErrR04Evidence};for _,k:=range a.EvidenceKeys{if len(k)!=32{return s,ErrR04Evidence};for _,v:=range a.ReviewerKeys{if len(v)!=32||bytes.Equal(k,v){return s,ErrR04Evidence}}};return s,nil}
 func r04Read(path string,limit int64)([]byte,error){
  st,e:=os.Lstat(path);if e!=nil{return nil,e};if !st.Mode().IsRegular()||st.Size()>limit{return nil,ErrR04Evidence}
  f,e:=os.Open(path);if e!=nil{return nil,e};defer f.Close()
@@ -163,7 +164,7 @@ func(a R04Archive)derive(s R04Source,o R04Observation,raw []byte,prior,previousP
  k:=a.EvidenceKeys[o.Issuer]
  if len(raw)>r04MaxRaw||len(o.Signature)!=64||len(o.Spans)>128||len(o.SourceURL)>2048||len(o.Issuer)>128||len(o.ParserVersion)>128||len(o.Kind)>32||len(o.ContentType)>128||len(o.Terms.PublisherTermsRef)>512||len(o.Terms.SourceID)>80||len(o.PreviousRecord)>64||len(o.RawDigest)>64||len(o.RegistrationDigest)>64{return R04Record{},ErrR04Evidence}
  for _,span:=range o.Spans{if len(span.Locator)>256||len(span.RuleKey)>128||len(span.AmendmentID)>128||len(span.ReplacesLocator)>256||len(span.TextDigest)>64||len(span.StatusAuthorityRef)>128||len(span.Status)>32{return R04Record{},ErrR04Evidence}}
- if len(k)!=ed25519.PublicKeySize||!ed25519.Verify(k,R04ObservationBytes(o),o.Signature)||o.SourceID!=s.Policy.ID||o.SourceURL!=s.Policy.URL||o.RegistrationDigest!=r04Digest(s)||!c051Scope(o.CollectorID)||!c051Scope(o.EvidenceRef)||o.RetrievedAt.IsZero()||o.PublishedAt.After(o.RetrievedAt)||o.ConsolidatedTo.After(o.RetrievedAt)||len(o.ETag)>1024||len(o.LastModified)>128||strings.ContainsAny(o.ETag+o.LastModified,"\r\n")||len(o.Spans)>128||o.Sequence==0||o.Sequence>r04MaxHistory{return R04Record{},ErrR04Evidence}
+ if o.Issuer!=s.EvidenceIssuer||len(k)!=ed25519.PublicKeySize||!ed25519.Verify(k,R04ObservationBytes(o),o.Signature)||o.SourceID!=s.Policy.ID||o.SourceURL!=s.Policy.URL||o.RegistrationDigest!=r04Digest(s)||!c051Scope(o.CollectorID)||!c051Scope(o.EvidenceRef)||o.RetrievedAt.IsZero()||o.PublishedAt.After(o.RetrievedAt)||o.ConsolidatedTo.After(o.RetrievedAt)||len(o.ETag)>1024||len(o.LastModified)>128||strings.ContainsAny(o.ETag+o.LastModified,"\r\n")||len(o.Spans)>128||o.Sequence==0||o.Sequence>r04MaxHistory{return R04Record{},ErrR04Evidence}
  if prior==nil{if o.Sequence!=1||o.PreviousRecord!=""{return R04Record{},ErrR04Evidence}}else if o.Sequence!=prior.Observation.Sequence+1||o.PreviousRecord!=prior.RecordDigest||!o.RetrievedAt.After(prior.Observation.RetrievedAt){return R04Record{},ErrR04Evidence}
  r.Snapshot=SnapshotRecord{SourceID:o.SourceID,Digest:o.RawDigest,ContentType:o.ContentType,ParserVersion:o.ParserVersion,RetrievedAt:o.RetrievedAt,Status:"QUARANTINED"}
  if prior!=nil{r.Snapshot.PreviousDigest=prior.Snapshot.Digest}
@@ -274,7 +275,7 @@ func(a R04Archive)Collect(ctx context.Context,id string,f *SourceFetcher,att R04
 type R04Grant struct{Issuer,ActorID,SourceID,RecordDigest,Operation string;IssuedAt,ExpiresAt time.Time;Signature []byte}
 func R04GrantBytes(g R04Grant)[]byte{g.Signature=nil;b,_:=json.Marshal(g);return b}
 func(a R04Archive)grant(g R04Grant,s R04Source,r R04Record,op string,now time.Time)bool{
- k:=a.ReviewerKeys[g.Issuer];return len(k)==32&&ed25519.Verify(k,R04GrantBytes(g),g.Signature)&&g.ActorID==s.ReviewerID&&g.SourceID==s.Policy.ID&&g.RecordDigest==r.RecordDigest&&g.Operation==op&&!g.IssuedAt.IsZero()&&!g.IssuedAt.After(now)&&now.Before(g.ExpiresAt)&&g.ExpiresAt.Sub(g.IssuedAt)<=time.Hour
+ k:=a.ReviewerKeys[g.Issuer];return g.Issuer==s.ReviewerIssuer&&len(k)==32&&ed25519.Verify(k,R04GrantBytes(g),g.Signature)&&g.ActorID==s.ReviewerID&&g.SourceID==s.Policy.ID&&g.RecordDigest==r.RecordDigest&&g.Operation==op&&!g.IssuedAt.IsZero()&&!g.IssuedAt.After(now)&&now.Before(g.ExpiresAt)&&g.ExpiresAt.Sub(g.IssuedAt)<=time.Hour
 }
 func(a R04Archive)record(id,digest string)(R04Source,R04Record,error){
  s,e:=a.source(id);if e!=nil{return s,R04Record{},e};h,e:=a.History(id);if e!=nil{return s,R04Record{},e}
@@ -325,7 +326,9 @@ func(a R04Archive)Proposals(id string)([]R04Proposal,error){
 type R04Preparation struct{State string; Reasons []string; RecordDigests []string; PolicyActivated bool}
 // The required sources are explicitly selected by the independently configured
 // scope, never inferred from geographic nesting. Contradictions are escalated.
-func(a R04Archive)Prepare(required []string,now time.Time)(R04Preparation,error){
+type R04Head struct{Sequence uint64; RecordDigest string}
+// Heads come from the independently retained witness, not from this archive.
+func(a R04Archive)Prepare(required []string,heads map[string]R04Head,now time.Time)(R04Preparation,error){
  out:=R04Preparation{State:"REVIEW_REQUIRED",PolicyActivated:false};if len(required)==0||len(required)>32||now.IsZero(){return out,ErrR04Evidence}
  ids:=append([]string(nil),required...);sort.Strings(ids);seen:=map[string]string{}
  for i,id:=range ids{
@@ -333,10 +336,12 @@ func(a R04Archive)Prepare(required []string,now time.Time)(R04Preparation,error)
   s,e:=a.source(id);if e!=nil{return out,e};h,e:=a.History(id);if e!=nil{return out,e}
   if len(h)==0{out.Reasons=append(out.Reasons,id+":MISSING");continue}
   latest:=h[len(h)-1];out.RecordDigests=append(out.RecordDigests,latest.RecordDigest)
+  witness,ok:=heads[id];if !ok||witness.Sequence!=latest.Observation.Sequence||witness.RecordDigest!=latest.RecordDigest{out.Reasons=append(out.Reasons,id+":HEAD_WITNESS_MISSING_OR_MISMATCHED");continue}
   if latest.State=="UNCHANGED_PENDING_REVIEW"{for i:=len(h)-2;i>=0;i--{if h[i].State=="PREPARED_PENDING_REVIEW"{latest=h[i];break}}}
   if latest.State!="PREPARED_PENDING_REVIEW"||latest.Observation.RetrievedAt.After(now)||now.Sub(latest.Observation.RetrievedAt)>s.MaxAge||!now.Before(latest.Observation.Terms.PermittedUntil){out.Reasons=append(out.Reasons,id+":UNAVAILABLE_STALE_OR_QUARANTINED");continue}
   for _,p:=range latest.Provisions{
-   if !p.EligibleForPolicy||now.Before(p.EffectiveFrom)||(!p.EffectiveUntil.IsZero()&&!now.Before(p.EffectiveUntil)){out.Reasons=append(out.Reasons,id+":STATUS_REVIEW_REQUIRED");continue}
+   pendingDue:=false;for _,am:=range p.Amendments{if am.Status!=StatusInForce&&!am.EffectiveFrom.IsZero()&&!now.Before(am.EffectiveFrom){pendingDue=true}}
+   if pendingDue||!p.EligibleForPolicy||now.Before(p.EffectiveFrom)||(!p.EffectiveUntil.IsZero()&&!now.Before(p.EffectiveUntil)){out.Reasons=append(out.Reasons,id+":STATUS_REVIEW_REQUIRED");continue}
    for _,span:=range latest.Observation.Spans{if span.Locator==p.Locator{if old,ok:=seen[span.RuleKey];ok&&old!=p.NormalizedText{out.Reasons=append(out.Reasons,span.RuleKey+":CONTRADICTORY_SOURCES")}else{seen[span.RuleKey]=p.NormalizedText}}}
   }
  }

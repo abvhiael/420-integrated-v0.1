@@ -1,0 +1,8 @@
+test_forward_amendment_concurrency_restart (__main__.R09.test_forward_amendment_concurrency_restart) ... ok
+test_refused_secure_return_independent_safety (__main__.R09.test_refused_secure_return_independent_safety) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.879s
+
+OK
+COMP_R09_DOOBR_JOURNEYS_PASS

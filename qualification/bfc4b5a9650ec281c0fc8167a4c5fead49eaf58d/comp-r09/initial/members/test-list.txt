@@ -1,0 +1,8 @@
+TestR03OperationalCompositionAndIndependentRecovery
+TestR05ConfiguredRuntimeAndPublicationRace
+TestR06FinalIssuanceRechecks
+TestR09LifecyclePolicyAndFinalFence
+TestRM06SignedDecisionAndWire
+TestRM06DenyOutageRevocationAndConflict
+TestRM06StagesAndIndependentSafety
+ok  	github.com/420integrated/420-integrated/services/complianceauth	1.017s

@@ -1,0 +1,73 @@
+{
+  "consolidated": {
+    "python_journeys": 3,
+    "skips": 0,
+    "subtests": 265,
+    "tests": 9,
+    "unresolved_failures": 0
+  },
+  "external_gates": "C09/C10 OPEN",
+  "final": {
+    "artifact": 17706374521,
+    "job": 158958266204,
+    "python_journeys": 1,
+    "run": 51441077963,
+    "sha": "bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d",
+    "subtests": 0,
+    "tests": 1
+  },
+  "inherited_scope": "four unchanged standalone R06/RM06 tests; final lifecycle gate and actual consumer requalified; final candidate differs from integrated only in test code, workflow and documentation",
+  "inherited_subtests": [
+    "TestR06FinalIssuanceRechecks/credential",
+    "TestR06FinalIssuanceRechecks/expiry",
+    "TestR06FinalIssuanceRechecks/key",
+    "TestR06FinalIssuanceRechecks/policy",
+    "TestR06FinalIssuanceRechecks/recovery",
+    "TestRM06DenyOutageRevocationAndConflict/approval",
+    "TestRM06DenyOutageRevocationAndConflict/binding",
+    "TestRM06DenyOutageRevocationAndConflict/conflict",
+    "TestRM06DenyOutageRevocationAndConflict/credential",
+    "TestRM06DenyOutageRevocationAndConflict/emergency",
+    "TestRM06DenyOutageRevocationAndConflict/emergency-change",
+    "TestRM06DenyOutageRevocationAndConflict/mobile",
+    "TestRM06DenyOutageRevocationAndConflict/resolver",
+    "TestRM06DenyOutageRevocationAndConflict/revoked-key",
+    "TestRM06DenyOutageRevocationAndConflict/signer",
+    "TestRM06DenyOutageRevocationAndConflict/skip",
+    "TestRM06DenyOutageRevocationAndConflict/stage",
+    "TestRM06DenyOutageRevocationAndConflict/stale-fence",
+    "TestRM06DenyOutageRevocationAndConflict/tenant"
+  ],
+  "inherited_tests": [
+    "TestR06FinalIssuanceRechecks",
+    "TestRM06DenyOutageRevocationAndConflict",
+    "TestRM06SignedDecisionAndWire",
+    "TestRM06StagesAndIndependentSafety"
+  ],
+  "initial": {
+    "artifact": 17706788643,
+    "job": 158951414313,
+    "run": 51439078868,
+    "sha": "c06952d7f04edfecf68774e716706aeb4289077d",
+    "subtests": 265,
+    "tests": 7
+  },
+  "integrated": {
+    "artifact": 17707328535,
+    "job": 158955155326,
+    "python_journeys": 2,
+    "run": 51440173578,
+    "sha": "7d9a0527361407a86095ce27e66447310ea88f30",
+    "subtests": 246,
+    "tests": 4
+  },
+  "production_implementation_sha": "7d9a0527361407a86095ce27e66447310ea88f30",
+  "production_release": false,
+  "qualified_sha": "bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d",
+  "schema": "420compliance-comp-r09-retention/v1",
+  "scope": "CONTROLLED_REPOSITORY_DOOBR_LIFECYCLE",
+  "workflow_validation_failure": {
+    "jobs": 0,
+    "run": 51441004315
+  }
+}

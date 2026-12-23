@@ -1,0 +1,5 @@
+TestR03OperationalCompositionAndIndependentRecovery
+TestR05ConfiguredRuntimeAndPublicationRace
+TestR09ActualDOOBrPostgreSQLJourneys
+TestR09LifecyclePolicyAndFinalFence
+ok  	github.com/420integrated/420-integrated/services/complianceauth	1.016s

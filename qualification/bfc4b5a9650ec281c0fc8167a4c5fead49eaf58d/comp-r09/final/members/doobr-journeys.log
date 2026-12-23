@@ -1,0 +1,8 @@
+test_cold_process_return_recovery (__main__.R09.test_cold_process_return_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.257s
+
+OK
+COMP_R09_COLD_PROCESS_RECOVERY_PASS
+COMP_R09_DOOBR_JOURNEYS_PASS

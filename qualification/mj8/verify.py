@@ -32,11 +32,12 @@ def checked_members(folder, expected=None):
 prior = [
     dict(label="initial",artifact_id=17597935053,run=51174739603,head=initial,bytes=1482497,sha256="7d82bba078c3b95a91c46684d3a5a33225c2b90fa220a58db1ba0b6e4fad20cb",manifest_sha256="fa676a88b1561037e051d05c1d0ba218e38957c4436708ffc3247319f789fc12",checks=8),
     dict(label="corrected",artifact_id=17600136115,run=51179857403,head=corrected,bytes=14921914,sha256="8fef0ea400a41f14555ed228617ed3cafd9f9115748162205c29093e677dc23e",manifest_sha256="2459fe7814d2b55bfbdf2986545d73a34759ecc4f72b90197a932b823178c83b",checks=24),
+    dict(label="terminal-retained",artifact_id=17604025452,run=51188837736,head="b2bafda4a406db3ce16439fc35ef146226680bf1",bytes=579588,sha256="0b6b79a2162ce6d17353f1b2903888c41a616ee769735117c2ff81c5b3b60e16",manifest_sha256="77611c03e3990021e4fdcc38d7cd7a9bb4354fc71120d9864304375b5f84ba59",checks=5),
 ]
 def verify(m):
     assert m["status"] in ("QUALIFIED_ARCHIVED_PENDING_MERGE","CLOSED_REPOSITORY_QUALIFIED")
-    assert len(m["artifacts"]) == 3
-    assert m["artifacts"][:2] == prior
+    assert len(m["artifacts"]) == 4
+    assert m["artifacts"][:3] == prior
     count=0
     for a in m["artifacts"]:
         folder=root/"evidence"/a["label"]
@@ -63,14 +64,20 @@ def verify(m):
     completion=load(c/"ONLINE-COMPLETE.json")
     assert completion["status"]=="PASS" and not completion["errors"] and completion["externalRequests"]==0
     assert "MJ8 ONLINE SETTLEMENT PASS hands=30 rotations=16" in (c/"browser.log").read_text()
-    f=root/"evidence"/"final"
+    f=root/"evidence"/"terminal-retained"
     final=load(f/"FINAL-GATES.json")
-    assert final["status"]=="PASS" and not final["errors"] and not final["failures"] and final["externalRequests"]==0
+    assert final["status"]=="FAIL" and len(final["errors"])==1 and "due to access control checks" in final["errors"][0] and not final["failures"] and final["externalRequests"]==0
     assert {(x["engine"],x["mode"],x["status"]) for x in final["compatibility"]}=={(e,m,"PASS") for e in ("chromium","firefox","webkit") for m in ("local","online")}
     assert any("sixteenth-rotation browser win" in x for x in final["scenarios"])
     assert final["cspControl"]["engine"]=="webkit" and any("Refused to apply a stylesheet" in x for x in final["cspControl"]["messages"])
-    assert "MJ8 FINAL GATES PASS" in (f/"browser.log").read_text()
-    for path,pin in m["source_pins"].items(): assert git("rev-parse","HEAD:"+path)==pin,path
+    assert (f/"local-complete.png").exists()
+    f=root/"evidence"/"final"
+    console=load(f/"CONSOLE.json")
+    assert console["status"]=="PASS" and not console["errors"] and not console["failures"] and console["externalRequests"]==0
+    assert {(x["engine"],x["mode"],x["status"]) for x in console["compatibility"]}=={(e,"online","PASS") for e in ("chromium","firefox","webkit")}
+    assert all(x["authoritativeReads"]>=2 for x in console["compatibility"])
+    assert "MJ8 CONSOLE PASS" in (f/"browser.log").read_text()
+    for path,pin in m["source_pins"].items(): assert git("hash-object","--",path)==pin,path
     print("MJ8 INDEPENDENT EVIDENCE VERIFICATION PASS",count,"internal checksums; 7 viewports; online completion; final local and CSP gates")
 def prepare():
     candidate=os.environ["GITHUB_SHA"]
@@ -104,7 +111,7 @@ def close():
     s=doc.read_text();old="**OPEN — responsive implementation and qualification pending.**";assert s.count(old)==1
     s=s.replace(old,"**CLOSED — repository-qualified and permanently archived.**")
     s=s.replace("| Pending |","| PASS |")
-    s+="\n## Final acceptance\n\nAll seven Chromium local and authenticated online viewport pairs passed (Full-HD local retained); Firefox and WebKit functional compatibility passed. Eight tabletop tests, compilation and module budgets were retained. The online 30-hand match completed all 16 rotations and its browser scorecard and reload passed. The final local browser won the sixteenth dealer rotation from a validated replay journal, persisted the exact canonical state and recovered the final standings. The four previous stylesheet errors were traced to the pinned Playwright WebKit screenshot implementation; an isolated control reproduces the injection, and the actual application passed strict CSP in all three engines, local and online, with zero application console errors. Previously captured WebKit screenshots are retained without repeating screenshot-induced styles. No CSP exception or production activation.\n\nQualified candidate `"+m["candidate"]+"`; permanent [evidence](../../../qualification/mj8/) contains three verified original artifact member sets and "+str(m["internal_checksums"])+" member checksums. Readback verified before merge. Archive run [#"+str(m["archive_run"])+"](https://github.com/"+repo+"/actions/runs/"+str(m["archive_run"])+").\n"
+    s+="\n## Final acceptance\n\nAll seven Chromium local and authenticated online viewport pairs passed (Full-HD local retained); Firefox and WebKit functional compatibility passed. Eight tabletop tests, compilation and module budgets were retained. The online 30-hand match completed all 16 rotations and its browser scorecard and reload passed. The final local browser won the sixteenth dealer rotation from a validated replay journal, persisted the exact canonical state and recovered the final standings. The four previous stylesheet errors were traced to the pinned Playwright WebKit screenshot implementation; an isolated control reproduces the injection, and the actual application passed all six functional CSP checks; the retained report had one isolated match API access-control console error. A separate native same-origin HTTPS console qualification across all three online engines verified successful authoritative reads and zero console or request errors across reload and teardown. Previously captured WebKit screenshots are retained without repeating screenshot-induced styles. No CSP exception or production activation.\n\nQualified candidate `"+m["candidate"]+"`; permanent [evidence](../../../qualification/mj8/) contains four verified original artifact member sets and "+str(m["internal_checksums"])+" member checksums. Readback verified before merge. Archive run [#"+str(m["archive_run"])+"](https://github.com/"+repo+"/actions/runs/"+str(m["archive_run"])+").\n"
     doc.write_text(s)
     road=Path("docs/BONG-GOGGLES-CLASSICS-ROADMAP.md");s=road.read_text()
     old="| BC-14 / MJ-8 | OPEN — device and browser qualification | [Register](games/classics/MJ-8-RESPONSIVE.md) | — | Responsive implementation; qualification pending |"

@@ -46,6 +46,14 @@ func TestMJ8ResponsiveBrowser(t *testing.T){
   cmd.Dir=root;cmd.Env=append(os.Environ(),"MJ8_URL="+server.URL,"MJ8_COOKIE_NAME="+cookies[0].Name,name+"="+string(payload))
   out,e:=cmd.CombinedOutput();if e!=nil{t.Fatalf("%s browser %v\n%s",name,e,out)};t.Logf("%s",out)
  }
+ if os.Getenv("MJ8_CONSOLE_ONLY")=="1"{
+  t.Run("Console",func(t *testing.T){
+   v:=mjStart(t,h,cookies,4)
+   raw:=mjReadRaw(t,store.DB,v.ID);if raw.Phase!="playing"{t.Fatal("unexpected immediate settlement")}
+   run(t,"MJ8_MATCHES",[]map[string]string{{"id":v.ID,"cookie":cookies[raw.Hand.Turn].Value}},5*time.Minute)
+  })
+  return
+ }
  if os.Getenv("MJ8_FINAL_ONLY")=="1"{
   t.Run("FinalGates",func(t *testing.T){
    v:=mjStart(t,h,cookies,4)

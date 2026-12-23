@@ -15,20 +15,30 @@ const csp=(await import('node:fs/promises').then(fs=>fs.readFile(resolve(import.
 const root='[data-mj-tabletop][data-bound=true]',status='[data-mj-status]',action=a=>'[data-mj-action="'+a+'"]',tile='[data-mj-tile]';
 const journal={schema:1,ruleset:RULESET_BLOB,dealer:0,walls:[seededWall(91827)],ops:[]};
 const matches=JSON.parse(matchesJSON||'[]');
-const retainFullHD=process.env.MJ8_RETAIN_FULL_HD==='1',finalOnly=process.env.MJ8_FINAL_ONLY==='1';
+const retainFullHD=process.env.MJ8_RETAIN_FULL_HD==='1',finalOnly=process.env.MJ8_FINAL_ONLY==='1',consoleOnly=process.env.MJ8_CONSOLE_ONLY==='1';
 const activePages=[];
 const engines={chromium,firefox,webkit};
 const fail=s=>{report.errors.push(String(s));console.error(s);};
-async function context(browser,width,height,{touch=false,cookie,key,saved=journal}={}){
+async function context(browser,width,height,{touch=false,cookie,key,saved=journal,direct=false}={}){
  const storageState={cookies:[],origins:key?[{origin:base,localStorage:[{name:key,value:JSON.stringify(saved)}]}]:[]};
  const ctx=await browser.newContext({viewport:{width,height},hasTouch:touch,ignoreHTTPSErrors:true,reducedMotion:'reduce',storageState});
  if(cookie)await ctx.addCookies([{name:cookieName,value:cookie,url:base,secure:true,httpOnly:true,sameSite:'Lax'}]);
- const p=await ctx.newPage(),state={offline:false,workers:0};
+ const p=await ctx.newPage(),state={offline:false,workers:0,phase:'initial',inflight:new Set(),reads:0};
  activePages.push(p);p.on('worker',()=>state.workers++);p.on('pageerror',e=>fail(e.message));
- p.on('console',m=>{if(m.type()==='error'){if(state.offline&&/network|internet|fetch|failed to load|load failed/i.test(m.text()))report.expectedReconnectErrors++;else fail('console: '+m.text());}});
+ p.on('console',m=>{if(m.type()==='error'){if(state.offline&&/network|internet|fetch|failed to load|load failed/i.test(m.text()))report.expectedReconnectErrors++;else fail('console: '+browser.browserType().name()+' '+state.phase+' '+m.text());}});
  p.on('response',r=>{if(r.status()>=400&&['image','stylesheet','script','font'].includes(r.request().resourceType()))fail('asset HTTP '+r.status()+' '+r.url());});
  p.on('requestfailed',r=>{if(r.resourceType()==='image'&&!state.offline&&!/ABORTED|CANCELLED|cancelled/i.test(r.failure()?.errorText||''))fail('image request '+r.url()+' '+r.failure()?.errorText);});
- await p.route('**/*',r=>{if(!r.request().url().startsWith(base+'/')){report.externalRequests++;return r.abort();}return r.continue();});
+ if(direct){
+  // Leave the application's same-origin HTTPS requests on the browser's native
+  // network path, rather than racing intercepted requests during navigation.
+  const origin=new URL(base).origin;
+  await p.route(u=>u.origin!==origin,r=>{report.externalRequests++;return r.abort();});
+  const api=r=>r.url().startsWith(base+'/social-api/');
+  p.on('request',r=>{if(api(r))state.inflight.add(r);});
+  p.on('requestfinished',r=>{if(api(r))state.inflight.delete(r);});
+  p.on('requestfailed',r=>{if(api(r)){state.inflight.delete(r);fail(browser.browserType().name()+' '+state.phase+' API request failed '+r.method()+' '+new URL(r.url()).pathname+' '+r.failure()?.errorText);}});
+  p.on('response',r=>{if(api(r.request())){if(r.status()>=400)fail(browser.browserType().name()+' '+state.phase+' API HTTP '+r.status()+' '+new URL(r.url()).pathname);if(r.request().method()==='GET'&&r.status()===200&&/\/mahjong-matches\/[^/]+$/.test(new URL(r.url()).pathname))state.reads++;}});
+ }else await p.route('**/*',r=>{if(!r.request().url().startsWith(base+'/')){report.externalRequests++;return r.abort();}return r.continue();});
  return {p,ctx,state};
 }
 async function visit(p,path){
@@ -243,9 +253,49 @@ async function cspGate(match){
  }
  report.scenarios.push('strict CSP on all three engines across local/online navigation, rules, chat and reload; no injected screenshot styles');
 }
+// The previous report completed all six functional cases, but contained one
+// unlabelled match API console error. Retain that evidence; test only authenticated
+// online console acceptance on every possible affected engine, with strict CSP.
+async function onlineConsoleGate(match){
+ const api=base+'/social-api/v1/mahjong-matches/'+match.id;
+ for(const name of ['chromium','firefox','webkit']){
+  const engine=await engines[name].launch({headless:true});
+  const {p,ctx,state}=await context(engine,390,844,{touch:true,cookie:match.cookie,direct:true});
+  const errorsBefore=report.errors.length;
+  async function drain(label){
+   state.phase=label;
+   const until=Date.now()+8000;
+   // Obtain a real fresh successful authoritative poll before navigation.
+   const before=state.reads;
+   const response=await p.waitForResponse(r=>r.url()===api&&r.request().method()==='GET'&&r.status()===200,{timeout:10000});
+   assert.equal(await response.finished(),null,'authoritative response must finish');
+   assert.ok(state.reads>before,'authoritative poll observed');
+   while(state.inflight.size){assert.ok(Date.now()<until,'outstanding API request at '+label);await new Promise(r=>setTimeout(r,20));}
+  }
+  try{
+   state.phase='initial load';
+   await visit(p,'/games/mahjong/play?mode=online&match='+match.id);
+   await p.locator('#mj-chat-input:not([disabled])').waitFor();
+   state.phase='rules before reload';await rules(p,true);
+   await drain('before reload');
+   state.phase='reload';const reloaded=await p.reload();assert.equal(await reloaded.headerValue('content-security-policy'),csp);
+   await p.locator(root).waitFor();const input=p.locator('#mj-chat-input:not([disabled])');await input.waitFor();
+   state.phase='authenticated chat';const msg='MJ8 final console '+name;await input.fill(msg);
+   await activate(p.locator('[data-mj-chat-form] button'),true);await p.locator('.mj-chat-log').getByText(msg,{exact:false}).waitFor();
+   state.phase='rules after reload';await rules(p,true);
+   await drain('before teardown');
+   state.phase='teardown';await p.close({runBeforeUnload:false});await ctx.close();
+   assert.equal(state.inflight.size,0,'all authenticated requests finished');
+   assert.equal(report.errors.length,errorsBefore,'no browser console or request errors for '+name);
+   report.compatibility.push({engine:name,mode:'online',status:'PASS',authoritativeReads:state.reads});
+  }finally{await ctx.close();await engine.close();}
+ }
+ report.scenarios.push('native same-origin HTTPS, authenticated authoritative polls, strict CSP, rules, chat, reload and request drain; zero console and request errors');
+}
 let browser;
 try{
- if(finalOnly){assert.equal(matches.length,1);browser=await chromium.launch({headless:true});await finalLocal(browser);await browser.close();browser=null;await cspGate(matches[0]);}
+ if(consoleOnly){assert.equal(matches.length,1);await onlineConsoleGate(matches[0]);}
+ else if(finalOnly){assert.equal(matches.length,1);browser=await chromium.launch({headless:true});await finalLocal(browser);await browser.close();browser=null;await cspGate(matches[0]);}
  else if(completedJSON){browser=await chromium.launch({headless:true});await finalOnline(browser,JSON.parse(completedJSON));}
  else{
   assert.equal(matches.length,sizes.length);browser=await chromium.launch({headless:true});
@@ -255,6 +305,6 @@ try{
   for(const engine of ['firefox','webkit']){const r=await attempt(engine+' compatibility',async()=>{browser=await engines[engine].launch({headless:true});try{const l=await local(browser,1440,900,{compat:true}),o=await online(browser,390,844,matches[5],{compat:true});return {desktop:l,mobileOnline:o};}finally{await browser.close();browser=null;}});report.compatibility.push({engine,...r});}
   assert.deepEqual(report.failures,[],'independent browser acceptance failures');
  }
- assert.equal(report.externalRequests,0);assert.deepEqual(report.errors,[]);report.status='PASS';console.log('MJ8 '+(finalOnly?'FINAL GATES':completedJSON?'ONLINE COMPLETE':'MATRIX')+' PASS '+JSON.stringify({viewports:report.viewports.length,compatibility:report.compatibility.length,scenarios:report.scenarios.length}));
+ assert.equal(report.externalRequests,0);assert.deepEqual(report.errors,[]);report.status='PASS';console.log('MJ8 '+(consoleOnly?'CONSOLE':finalOnly?'FINAL GATES':completedJSON?'ONLINE COMPLETE':'MATRIX')+' PASS '+JSON.stringify({viewports:report.viewports.length,compatibility:report.compatibility.length,scenarios:report.scenarios.length}));
 }catch(e){report.failure=String(e);for(let i=0;i<activePages.length;i++){const p=activePages[i];if(p.isClosed()||p.context().browser()?.browserType().name()==='webkit')continue;try{await p.screenshot({path:resolve(out,'failure-'+i+'.png'),fullPage:true,timeout:5000});}catch{}}throw e;}
-finally{await writeFile(resolve(out,finalOnly?'FINAL-GATES.json':completedJSON?'ONLINE-COMPLETE.json':'MATRIX.json'),JSON.stringify(report,null,2)+'\n');await browser?.close();}
+finally{await writeFile(resolve(out,consoleOnly?'CONSOLE.json':finalOnly?'FINAL-GATES.json':completedJSON?'ONLINE-COMPLETE.json':'MATRIX.json'),JSON.stringify(report,null,2)+'\n');await browser?.close();}

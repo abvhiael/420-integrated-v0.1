@@ -1,0 +1,19 @@
+{
+  "run": 51454856467,
+  "job": 159005193352,
+  "head": "0d53061c93a3a0995af60cf4f14430177f9b1484",
+  "conclusion": "failure",
+  "engine": {
+    "artifact": 17715110109,
+    "result": "passed",
+    "checksums": 4,
+    "sha256": "502de6f935f5f44f9a1501149163bdef3cd981f4c2c416aac45168108c0bee2f"
+  },
+  "browser": {
+    "artifact": 17714466350,
+    "result": "failed",
+    "reason": "390x844 document overflow assertion",
+    "sha256": "9f2c197269f61fa0ae557aaafb88bbddace421c9f3eb7a38119c14664d131cb4"
+  },
+  "preserved": "Initial unit tests, build and JS/Python syntax; corrective publication lifecycle and SB-04 regression passed. Original failed browser log is retained inside its ZIP."
+}

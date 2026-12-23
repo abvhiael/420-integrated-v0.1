@@ -18,7 +18,15 @@ import (
 // limits and schema checks; never coerce ambiguous security inputs.
 func strictJSON(r *http.Request,out any,max int64)bool{
  if len(r.Header.Values("Content-Type"))!=1||r.Header.Get("Content-Type")!="application/json"||len(r.Header.Values("Content-Encoding"))!=0{return false}
- b,e:=io.ReadAll(io.LimitReader(r.Body,max+1));if e!=nil||int64(len(b))>max||!utf8.Valid(b){return false}
+ b,e:=io.ReadAll(io.LimitReader(r.Body,max+1));if e!=nil||int64(len(b))>max{return false}
+ return DecodeSecurityJSON(b,out)
+}
+
+// DecodeSecurityJSON checks the entire bounded document before decoding it.
+// Callers must bound input bytes before invoking it. It also protects private
+// operator configuration from ambiguous keys or silently ignored fields.
+func DecodeSecurityJSON(b []byte,out any)bool{
+ if !utf8.Valid(b){return false}
  d:=json.NewDecoder(bytes.NewReader(b));d.UseNumber()
  first,e:=d.Token();if e!=nil||first!=json.Delim('{')||!strictContainer(d,'{',1){return false}
  if _,e=d.Token();e!=io.EOF{return false}

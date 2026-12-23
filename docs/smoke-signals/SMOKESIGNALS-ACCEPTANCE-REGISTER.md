@@ -372,7 +372,7 @@ CI accountability: corrected iOS and dedicated Notifications qualification initi
 
 ## SS-17 — Security, economic integrity and adversarial qualification
 
-**State: QUALIFIED — implementation committed, scoped repository acceptance passed and permanent evidence independently verified. Awaiting authorized merge and formal closure. No live activation or merge claimed.**
+**State: CLOSED on authorized merge (2026-12-23) — scoped repository acceptance passed and permanent evidence independently verified. No live activation.**
 
 | Acceptance boundary | Repository disposition |
 | --- | --- |
@@ -384,4 +384,4 @@ CI accountability: corrected iOS and dedicated Notifications qualification initi
 
 CI accountability: initial affected qualification, corrected creator/runtime/dependencies/browser/sponsored RPC scopes (new Go standard library and RPC parser justified affected requalification), then browser-only correction. Invalid intermediate workflow had zero jobs. No unrelated suite requested. Archive workflows do not run implementation tests. Existing operational SS-19/SS-20 gates remain. 
 
-Final reconciliation: initial source `5e35d1594bb299944fa704c827ed5b44fc8e723c`; corrected core source `3e75f70785c8ab5d08721622e216e69736e223eb`; final Chromium source `6ea4123881f807608e1c6aebc3c52a3455db568e`. Core-to-browser diff is only browser fixture and its dedicated workflow; subsequent documentation is non-executable. Passing test executions: 48 (38 distinct named cases, ten affected requalifications under patched runtime/parser). No unqualified failing implementation scope remains among selected tests. Historical selector, old-toolchain audit, browser navigation and archive normalization failures are not counted as passes. PR [#1758](https://github.com/abvhiael/420-integrated-v0.1/pull/1758). Await owner authorization for merge/formal closure.
+Final reconciliation: initial source `5e35d1594bb299944fa704c827ed5b44fc8e723c`; corrected core source `3e75f70785c8ab5d08721622e216e69736e223eb`; final Chromium source `6ea4123881f807608e1c6aebc3c52a3455db568e`. Core-to-browser diff is only browser fixture and its dedicated workflow; subsequent documentation is non-executable. Passing test executions: 48 (38 distinct named cases, ten affected requalifications under patched runtime/parser). No unqualified failing implementation scope remains among selected tests. Historical selector, old-toolchain audit, browser navigation and archive normalization failures are not counted as passes. PR [#1758](https://github.com/abvhiael/420-integrated-v0.1/pull/1758). Owner authorized merge and formal closure on 2026-12-23. All 12 intervening main commits reconciled without file overlap; qualified implementation preserved. SS-18 is the successor phase.

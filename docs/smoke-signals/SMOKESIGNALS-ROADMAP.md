@@ -100,7 +100,7 @@ Implementation and release preparation: [SS-16 native mobile runbook](SS-16-NATI
 
 Auth, injections, concurrency, replay, economic invariants, anti-farming, consent, isolation, vulnerabilities and fail-closed behavior.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: QUALIFIED — all selected repository security and economic qualification passed; eight original ZIPs and 32 internal checksums permanently retained and independently verified; awaiting authorized merge/formal closure.** [permanent verified archive](https://github.com/abvhiael/420-integrated-v0.1/tree/63e05ef6e6075d09b6452aa9f13cd4e4eb660cd1/qualification/ss17-security). See [security runbook](SS-17-SECURITY.md) and [acceptance register](SMOKESIGNALS-ACCEPTANCE-REGISTER.md).
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: CLOSED on authorized merge (2026-12-23) — all selected repository security and economic qualification passed; eight original ZIPs and 32 internal checksums permanently retained and independently verified.** [permanent verified archive](https://github.com/abvhiael/420-integrated-v0.1/tree/63e05ef6e6075d09b6452aa9f13cd4e4eb660cd1/qualification/ss17-security). See [security runbook](SS-17-SECURITY.md) and [acceptance register](SMOKESIGNALS-ACCEPTANCE-REGISTER.md).
 
 ## SS-18 — Performance, persistence and pre-testnet closeout
 

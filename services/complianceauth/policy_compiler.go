@@ -49,7 +49,7 @@ func CompileBoundedPolicy(program CompiledPolicy)(CompiledPolicy,error){
  copyProgram:=CompiledPolicy{Version:program.Version,Limits:append([]PolicyLimit(nil),program.Limits...)}
  seen:=map[string]bool{}
  for _,rule:=range copyProgram.Limits{
-  if rule.RuleID==""||rule.Fact==""||rule.Unit==""||rule.Obligation==""||len(rule.RuleID)>128||len(rule.Fact)>128||len(rule.Unit)>32||len(rule.Obligation)>256||seen[rule.RuleID]{
+  if !c051Scope(rule.RuleID)||!c051Scope(rule.Fact)||!c051Scope(rule.Unit)||rule.Obligation==""||len(rule.RuleID)>128||len(rule.Fact)>128||len(rule.Unit)>32||len(rule.Obligation)>256||seen[rule.RuleID]{
    return CompiledPolicy{},ErrPolicyCompile
   }
   if _,err:=exactUnsignedDecimal(rule.MaximumDecimal);err!=nil{return CompiledPolicy{},err}

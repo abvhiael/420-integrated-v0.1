@@ -42,10 +42,10 @@ func validClock(s string)bool{
 // ValidatePolicySchema is a structure-only gate, not legal review, publication or permission.
 func ValidatePolicySchema(p CompliancePolicySchema)error{
  if p.Version!="420compliance-policy-schema/v1"||p.PolicyID==""||p.AuthorityGraphVersion==""||p.LegalJurisdictionID==""||!digestValid(p.SourceDigest)||p.EffectiveFrom.IsZero()||(!p.EffectiveUntil.IsZero()&&!p.EffectiveFrom.Before(p.EffectiveUntil))||p.ReviewState!="DRAFT_REVIEW_REQUIRED"||
- len(p.Actors)==0||len(p.Products)==0||len(p.Stages)==0||!validNames(p.RequiredRecords)||
- p.Hours.Timezone==""||!validClock(p.Hours.StartLocal)||!validClock(p.Hours.EndLocal)||p.Hours.StartLocal==p.Hours.EndLocal{return ErrInvalidPolicySchema}
+ len(p.Actors)==0||len(p.Actors)>64||len(p.Products)==0||len(p.Products)>64||len(p.Stages)==0||len(p.Stages)>64||!validNames(p.RequiredRecords)||
+ p.Hours.Timezone==""||p.Hours.Timezone=="Local"||!validClock(p.Hours.StartLocal)||!validClock(p.Hours.EndLocal)||p.Hours.StartLocal==p.Hours.EndLocal{return ErrInvalidPolicySchema}
  if _,err:=time.LoadLocation(p.Hours.Timezone);err!=nil{return ErrInvalidPolicySchema}
- if p.Hours.StartLocal>p.Hours.EndLocal&&!p.Hours.Overnight{return ErrInvalidPolicySchema}
+ if (p.Hours.StartLocal>p.Hours.EndLocal)!=p.Hours.Overnight{return ErrInvalidPolicySchema}
  actorSeen:=map[string]bool{}
  for _,a:=range p.Actors{if a.Role==""||a.IssuerID==""||actorSeen[a.Role]{return ErrInvalidPolicySchema};actorSeen[a.Role]=true}
  products:=map[string]bool{}

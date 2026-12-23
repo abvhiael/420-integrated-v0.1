@@ -1,0 +1,94 @@
+name: SS-16 final iOS original evidence archival only
+on:
+  push:
+    branches: ['archive/ss16-ios-final']
+    paths: ['.github/workflows/ss16-final-ios-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qualification-evidence
+      - name: Verify original iOS archive and historical evidence, then retain permanently
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, re, subprocess, zipfile
+          root=pathlib.Path('qualification/ss16-native-mobile')
+          def get(path):
+              return subprocess.check_output(['gh','api','repos/'+os.environ['REPO']+'/'+path])
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\x00'+b).hexdigest()
+          historical=json.loads((root/'historical-manifest.json').read_text())
+          assert len(historical['artifacts'])==4
+          for a in historical['artifacts']:
+              b=(root/a['path']).read_bytes()
+              assert len(b)==a['bytes'] and sha(b)==a['sha256'] and blob(b)==a['git_blob']
+          assert sha((root/'backend-partial-job.decoded.log').read_bytes())==historical['backend_log_sha256']
+          run=51376308663; aid=17683079155; job=158750786709
+          head='2f1313441b3e634cffabf0d33b8005438f71e7e9'
+          r=json.loads(get(f'actions/runs/{run}'))
+          assert r['run_attempt']==2 and r['conclusion']=='success' and r['head_sha']==head
+          m=json.loads(get(f'actions/artifacts/{aid}'))
+          assert m['workflow_run']['id']==run and m['workflow_run']['head_sha']==head and m['name']=='ss16-ios' and not m['expired']
+          b=get(f'actions/artifacts/{aid}/zip')
+          assert len(b)==m['size_in_bytes']==11788881
+          assert m['digest']=='sha256:'+sha(b)=='sha256:bf8a1a168b946aa0dd367925f0e8257d9bd2e317ba04aefa8972b3502e3deba4'
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              assert z.read('source.txt').decode().strip()==head
+              checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,p=line.split(maxsplit=1); p=p.lstrip('*').removeprefix('./')
+                  assert p not in checks and sha(z.read(p))==h,p
+                  checks[p]=h
+              required={'source.txt','xcode.txt','release.txt','simulator.txt','simulator-entitlements.plist','SmokeSignals-device-unsigned.zip','SmokeSignals-simulator.zip'}
+              assert required <= set(checks)
+              assert set(checks)==set(z.namelist())-{'SHA256SUMS'}
+              release=z.read('release.txt').decode(errors='replace')
+              sim=z.read('simulator.txt').decode(errors='replace')
+              assert 'BUILD SUCCEEDED' in release and 'TEST SUCCEEDED' in sim
+              for test in ('testLinksAndProof','testKeychainPersistence','testNativeNavigationAndLifecycle'):
+                  assert re.search(re.escape(test)+r'[^\n]*passed',sim),test
+              for package in ('SmokeSignals-device-unsigned.zip','SmokeSignals-simulator.zip'):
+                  with zipfile.ZipFile(io.BytesIO(z.read(package))) as app:
+                      assert app.testzip() is None
+                      assert 'SmokeSignals.app/SmokeSignals' in app.namelist()
+                      assert 'SmokeSignals.app/Info.plist' in app.namelist()
+          p=root/'ss16-ios.zip';p.write_bytes(b)
+          log=(root/'ios-job.decoded.log').read_bytes()
+          assert str(aid).encode() in log and b'successfully uploaded' in log
+          result=dict(run=run,attempt=2,job=job,artifact=aid,path=p.name,source=head,workflow_conclusion='success',sha256=sha(b),bytes=len(b),internal_checksums=len(checks),git_blob=blob(b),decoded_job_log_sha256=sha(log),release='PASS',simulator='PASS',tests=['testLinksAndProof','testKeychainPersistence','testNativeNavigationAndLifecycle'])
+          (root/'ios-final-manifest.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/ss16-native-mobile/ss16-ios.zip qualification/ss16-native-mobile/ios-final-manifest.json
+          git commit -m 'evidence(smokesignals): retain verified original successful iOS artifact [skip ci]'
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin qualification-evidence
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          prefix='qualification/ss16-native-mobile/'
+          def read(p): return subprocess.check_output(['git','show','FETCH_HEAD:'+prefix+p])
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          h=json.loads(read('historical-manifest.json'))
+          i=json.loads(read('ios-final-manifest.json'))
+          for a in h['artifacts']+[i]:
+              b=read(a['path'])
+              assert len(b)==a['bytes'] and sha(b)==a['sha256']
+              assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\x00'+b).hexdigest()==a['git_blob']
+          assert sha(read('backend-partial-job.decoded.log'))==h['backend_log_sha256']
+          assert sha(read('ios-job.decoded.log'))==i['decoded_job_log_sha256']
+          print('Independent repository readback passed for five original ZIPs and both decoded job logs; internal checksums:',sum(a['internal_checksums'] for a in h['artifacts']+[i]))
+          PY

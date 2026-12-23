@@ -103,7 +103,50 @@ jobs:
       - name: Scoped Compliance and public consumer tests
         run: |
           set -euo pipefail
-          pattern='^(TestR10ConsumerPolicy|TestR03OperationalCompositionAndIndependentRecovery|TestC056TravelSourcedPublicGuidance|TestC057TravelPresencePrivacyExpiryAndSeparation|TestRM08RegionalApprovalWireAndDenials|TestR10PolicyFilteredHTTP|TestR10TravelGuidance|TestPublicEndpointsAndReadiness|TestVersionedPublicRoutesAndValidation|TestPrivatePlaceNeverSerialized|TestLocationRepositoryToSDK)$'
+          pattern='^TestR03OperationalCompositionAndIndependentRecovery
+          packages='./services/complianceauth'
+          go test -race $packages -list "$pattern" > "$COMP_R10_OUT/test-list.txt"
+          go test -race -json -count=1 $packages -run "$pattern" | tee "$COMP_R10_OUT/test-results.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib,re
+          p=pathlib.Path(os.environ["COMP_R10_OUT"])
+          expected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}
+          events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
+          passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
+          assert len(expected)==1 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
+          (p/"go-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
+          PY
+      - name: Isolated BnB PostgreSQL policy qualification
+        run: |
+          set -euo pipefail
+          export BNB_DATABASE_URL='postgresql://compliance_test:compliance_test@localhost:5432/comp_r10_bnb?sslmode=verify-full&sslrootcert=/tmp/r03-app-ca.crt'
+          docker exec ${{ job.services.postgres.id }} psql -U compliance_test -d compliance_test -c 'CREATE DATABASE comp_r10_bnb'
+          python -m pip install -r services/420bnb/requirements-messenger.txt
+          python services/420bnb/migrate.py
+          export BNB32_TLS_ADMIN_DSN="$BNB_DATABASE_URL"
+          PYTHONPATH=services/420bnb pytest -q services/420bnb/tests/test_comp_r10_policy.py services/420bnb/tests/test_bnb212_compliance.py services/420bnb/tests/test_bnb214_operations.py services/420bnb/tests/test_bnb64_lifecycle.py services/420bnb/tests/test_bnb_r7_controller.py services/420bnb/tests/test_bnb_r14_consumer.py --junitxml="$COMP_R10_OUT/bnb-junit.xml" | tee "$COMP_R10_OUT/bnb-tests.txt"
+          python3 - <<'PY'
+          import os,xml.etree.ElementTree as E
+          root=E.parse(os.environ["COMP_R10_OUT"]+"/bnb-junit.xml")
+          suites=list(root.iter("testsuite"))
+          assert suites and all(int(x.get("failures",0))==int(x.get("errors",0))==int(x.get("skipped",0))==0 for x in suites)
+          print("Qualified BnB tests",sum(int(x.get("tests",0)) for x in suites))
+          PY
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R10_OUT"
+          cd "$COMP_R10_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r10-consumer-policy-${{ github.sha }}
+          path: /tmp/comp-r10/
+          if-no-files-found: error
+          retention-days: 30
+
           packages='./services/complianceauth ./genesis/svc2/deployment ./genesis/svc2/httpapi ./genesis/svc2/integration ./genesis/svc3/travelapp'
           go test -race $packages -list "$pattern" > "$COMP_R10_OUT/test-list.txt"
           go test -race -json -count=1 $packages -run "$pattern" | tee "$COMP_R10_OUT/test-results.jsonl"

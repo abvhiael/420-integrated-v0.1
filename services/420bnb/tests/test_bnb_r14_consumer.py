@@ -79,6 +79,34 @@ def test_signed_consumers_rotation_withdrawal_restart_handoff(database,monkeypat
         restarted=TestClient(create_read_app(name,str(tmp_path/(name+".db")),fetch=outage))
         assert restarted.get(route).status_code==503
 
+def test_policy_revision_withdrawal_of_signed_discovery(database,monkeypatch,tmp_path):
+    import api
+    connect,_,_=database
+    monkeypatch.setattr(api,"db",connect)
+    root=Ed25519PrivateKey.generate()
+    configure(monkeypatch,root,Ed25519PrivateKey.generate())
+    with connect() as c:
+        pid=property_row(c);eligible(c,pid)
+        c.execute("""UPDATE bnb_compliance_eligibility e SET jurisdiction_policy_revision=j.revision,
+            jurisdiction_policy_jti=j.proof_jti,location_proof_jti=b.proof_jti,approved_place_id=b.place_id
+            FROM bnb_travel_place_binding b JOIN bnb_travel_jurisdiction_policy j ON j.jurisdiction_id=b.jurisdiction_id
+            WHERE e.property_id=b.property_id AND e.property_id=%s""",(pid,))
+    source=TestClient(api.app)
+    def fetch(url,nonce):
+        response=source.get(url.removeprefix("https://bnb.example"),headers={"X-Discovery-Nonce":nonce})
+        assert response.status_code==200,response.text
+        return response.content,response.headers
+    route="/v1/discovery/properties/"+str(pid)
+    clients=[TestClient(create_read_app(name,str(tmp_path/(name+".db")),fetch=fetch)) for name in ("search","location")]
+    for client in clients:
+        r=client.get(route);assert r.status_code==200 and r.json()["property"]["visible"]
+    with connect() as c:
+        c.execute("UPDATE bnb_travel_jurisdiction_policy SET revision=revision+1,proof_jti=%s WHERE jurisdiction_id=%s",(uuid4().hex,"r14_"+pid.hex))
+    for client in clients:
+        r=client.get(route);assert r.status_code==200,r.text
+        assert r.json()["revision"]==2 and not r.json()["property"]["visible"]
+        assert "NEVER_EXPORT_PRIVATE_ADDRESS" not in r.text
+
 def test_old_signing_key_response_rejected_after_rotation(monkeypatch):
     root=Ed25519PrivateKey.generate()
     configure(monkeypatch,root,Ed25519PrivateKey.generate())

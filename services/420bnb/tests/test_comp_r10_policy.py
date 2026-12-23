@@ -46,3 +46,7 @@ def test_policy_revision_withdrawal_and_guest_fence(fixture_property):
         assert not property_authority.eligible(c,pid)
         assert not discovery_sync.synchronize(c,pid)["payload"]["visible"]
     assert not visible()
+    with psycopg.connect(dsn) as c:
+        c.execute("DELETE FROM bnb_discovery_projection WHERE property_id=%s",(pid,))
+        c.execute("DELETE FROM bnb_discovery_consumer WHERE property_id=%s",(pid,))
+        c.execute("UPDATE bnb_travel_jurisdiction_policy SET decision='allowed' WHERE jurisdiction_id='FIXTURE_ONLY'")

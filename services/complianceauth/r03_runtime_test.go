@@ -136,7 +136,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
    var v struct{Token,Tenant string};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||v.Tenant!=pg.scope.Tenant{deny();return};out=verified
   case "authorize-service":
    var v struct{Token string;Scope R06ServiceScope};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||v.Scope.Tenant!=pg.scope.Tenant||!digestValid(v.Scope.Binding){deny();return}
-   if (v.Scope.Route=="evaluate"&&v.Scope.Audience!="420compliance-evaluate")||(v.Scope.Route=="doobr-decision"&&v.Scope.Audience!="doobr")||(v.Scope.Route=="doobr-regional"&&v.Scope.Audience!="doobr-regional"){deny();return}
+   if (v.Scope.Route=="evaluate"&&v.Scope.Audience!="420compliance-evaluate")||(v.Scope.Route=="doobr-decision"&&v.Scope.Audience!="doobr")||(v.Scope.Route=="doobr-regional"&&v.Scope.Audience!="doobr-regional")||(v.Scope.Route=="consumer-discovery"&&!r10Consumer(v.Scope.Audience)){deny();return}
    out=R06ServiceIdentity{ServiceID:"fixture-app",Scope:v.Scope,ExpiresAt:time.Now().UTC().Add(time.Minute)}
   case "receipt-public-key":if !isToken("receipt-1"){deny();return};out=struct{PublicKey []byte}{receiptPub}
   case "sign-receipt":

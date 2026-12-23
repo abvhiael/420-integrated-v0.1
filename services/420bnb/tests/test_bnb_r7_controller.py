@@ -28,6 +28,10 @@ def property_fixture():
             VALUES(%s,'place','Region','CA',%s,'location',%s,now()+interval '1 hour',1)""",(pid,jurisdiction,uuid4().hex))
         c.execute("""INSERT INTO bnb_compliance_eligibility(property_id,jurisdiction_id,decision,license_reference,identity_required,issuer,proof_jti,revision,property_version,effective_at,expires_at)
             VALUES(%s,%s,'allowed','license',false,'compliance',%s,1,1,now()-interval '1 minute',now()+interval '1 hour')""",(pid,jurisdiction,uuid4().hex))
+        c.execute("""UPDATE bnb_compliance_eligibility e SET jurisdiction_policy_revision=j.revision,
+            jurisdiction_policy_jti=j.proof_jti,location_proof_jti=b.proof_jti,approved_place_id=b.place_id
+            FROM bnb_travel_place_binding b JOIN bnb_travel_jurisdiction_policy j ON j.jurisdiction_id=b.jurisdiction_id
+            WHERE e.property_id=b.property_id AND e.property_id=%s""",(pid,))
     def claim(revision=1,**kw):
         now=int(time.time())
         return dict(property_id=str(pid),revision=revision,property_version=1,controller_subject=owner,

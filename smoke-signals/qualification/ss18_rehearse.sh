@@ -14,7 +14,9 @@ export PYTHONDONTWRITEBYTECODE=1
 git rev-parse HEAD > "$d/source.txt"
 test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
 python3 smoke-signals/qualification/test_release.py > "$d/package-tests.txt" 2>&1
-git worktree add --detach "$RUNNER_TEMP/ss17-source" "$previous_source"
+# Go VCS detection requires a real .git directory (a linked worktree uses a file).
+git clone --shared --no-checkout "$PWD" "$RUNNER_TEMP/ss17-source"
+git -C "$RUNNER_TEMP/ss17-source" checkout --detach "$previous_source"
 python3 "$tool" build --source "$RUNNER_TEMP/ss17-source" --output "$d/previous.tar.gz" > "$d/previous-package.json"
 python3 "$tool" build --source "$PWD" --output "$d/candidate.tar.gz" > "$d/candidate-package.json"
 old=$(python3 "$tool" install --root "$root" --package "$d/previous.tar.gz" --sha256 "$(sha256sum "$d/previous.tar.gz"|cut -d' ' -f1)")

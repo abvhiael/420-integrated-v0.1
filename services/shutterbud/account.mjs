@@ -1,7 +1,8 @@
 const app="shutterbud",origin="https://shutterbud.420integrated.org";
 const $=id=>document.getElementById(id),form=$("profile"),status=$("status");
 let generation=0,authenticated=false,profile=null,busy=false;
-function clear(){authenticated=false;profile=null;form.reset();$("profile-panel").hidden=true;$("logout").hidden=true;$("wallet").hidden=true;$("wallet-state").hidden=true;$("login").hidden=false;}
+function clearSocial(){const p=$("social-panel");p.hidden=true;$("network-lists").replaceChildren();$("discover-results").replaceChildren();$("social-status").textContent="";$("relationship-form").reset();$("discover-form").reset();for(const k of ["avatar","banner"]){$(k+"-file").value="";const im=$(k+"-preview");im.hidden=true;im.removeAttribute("src");}}
+function clear(){clearSocial();authenticated=false;profile=null;form.reset();$("profile-panel").hidden=true;$("logout").hidden=true;$("wallet").hidden=true;$("wallet-state").hidden=true;$("login").hidden=false;}
 function invalidate(message){++generation;clear();status.textContent=message;}
 async function api(path,method="GET",data){
  const r=await fetch(path,{method,credentials:"same-origin",cache:"no-store",redirect:"error",headers:{Accept:"application/json",...(data===undefined?{}:{"Content-Type":"application/json"})},...(data===undefined?{}:{body:JSON.stringify(data)})});
@@ -29,6 +30,7 @@ async function refresh(){
   let me;try{me=await api("/api/v1/me");}catch(e){if(ticket!==generation)return;if(e.status===403){status.textContent="Signed in to 420ID; this ShutterBud profile is unavailable or deleted. You can still sign out.";return;}throw e;}
   if(ticket!==generation)return;if(me.walletRequired!==false)throw Error("Unexpected authority");
   showProfile(me.profile);status.textContent="Signed in to ShutterBud.";
+  if(me.profile?.status==="active"){$("social-panel").hidden=false;refreshImages();void network();}
  }catch{if(ticket===generation){clear();status.textContent="Session or profile unavailable. No prior identity is trusted.";}}
 }
 async function mutate(path,data,method){
@@ -37,6 +39,22 @@ async function mutate(path,data,method){
  catch{if(ticket===generation)invalidate("Change not confirmed. Refresh your session before retrying.");}
  finally{busy=false;}
 }
+const kinds=["followers","following","requests","outgoing","blocks","restrictions","mutes"];
+function refreshImages(){for(const k of ["avatar","banner"]){const im=$(k+"-preview");im.hidden=true;im.src="/api/v1/me/"+k;}}
+function renderCards(root,list,actions=[]){
+ root.replaceChildren();if(!Array.isArray(list))throw Error("Invalid list");
+ if(!list.length){const p=document.createElement("p");p.textContent="None";root.append(p);return;}
+ for(const p of list){if(!/^[a-z0-9_]{3,30}$/.test(p.handle))throw Error("Invalid handle");const row=document.createElement("div");row.className="network-row";const text=document.createElement("span");text.textContent="@"+p.handle+(p.displayName?" — "+p.displayName:"");row.append(text);for(const a of actions){const b=document.createElement("button");b.type="button";b.textContent=a;b.addEventListener("click",()=>void relationship(a,p.handle));row.append(b);}root.append(row);}
+}
+async function network(){if(!authenticated||profile?.status!=="active")return;const ticket=generation;
+ try{const lists=await Promise.all(kinds.map(k=>api("/api/v1/social/"+k)));if(ticket!==generation)return;const root=$("network-lists");root.replaceChildren();for(let i=0;i<kinds.length;i++){const h=document.createElement("h4");h.textContent=kinds[i];const div=document.createElement("div");const a={followers:["block","restrict","mute"],following:["unfollow","mute"],requests:["accept","reject"],outgoing:["unfollow"],blocks:["unblock"],restrictions:["unrestrict"],mutes:["unmute"]}[kinds[i]];renderCards(div,lists[i],a);root.append(h,div);}}
+ catch{if(ticket===generation)invalidate("Network unavailable. Refresh your session.");}}
+async function relationship(action,handle){if(!authenticated||busy||profile?.status!=="active")return;busy=true;const ticket=generation;
+ try{await api("/api/v1/social/commands","POST",{action,handle});if(ticket!==generation)return;$("discover-results").replaceChildren();$("social-status").textContent="Relationship updated.";await network();}
+ catch{if(ticket===generation)invalidate("Relationship change not confirmed. Refresh your session.");}finally{busy=false;}}
+async function imageChange(kind,remove){if(!authenticated||busy||profile?.status!=="active")return;const file=$(kind+"-file").files[0];if(!remove&&(!file||!["image/png","image/jpeg"].includes(file.type)||file.size>2097152)){$("social-status").textContent="Choose a PNG or JPEG under 2 MiB.";return;}busy=true;const ticket=generation;
+ try{const r=await fetch("/api/v1/me/"+kind,{method:remove?"DELETE":"PUT",credentials:"same-origin",cache:"no-store",redirect:"error",...(remove?{}:{headers:{"Content-Type":file.type},body:file})});if(r.status!==200)throw Error();if(ticket!==generation)return;$(kind+"-file").value="";$("social-status").textContent="Image updated.";refreshImages();}
+ catch{if(ticket===generation)invalidate("Image change not confirmed. Refresh your session.");}finally{busy=false;}}
 function boot(){
  if(location.origin!==origin){invalidate("Account origin is not approved.");$("login").hidden=true;$("refresh").disabled=true;return;}
  $("refresh").addEventListener("click",()=>void refresh());
@@ -47,6 +65,10 @@ function boot(){
  for(const action of ["deactivate","reactivate","delete"])$(action).addEventListener("click",()=>{if(action==="delete"&&!confirm("Permanently delete this ShutterBud profile?"))return;void mutate("/api/v1/me/lifecycle",{action},"POST");});
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")invalidate("Session not verified.");else if(!busy)void refresh();});
  window.addEventListener("pagehide",()=>invalidate("Session not verified."));
+ $("network-refresh").addEventListener("click",()=>void network());
+ $("relationship-form").addEventListener("submit",e=>{e.preventDefault();void relationship($("relationship-action").value,$("relationship-handle").value);});
+ $("discover-form").addEventListener("submit",async e=>{e.preventDefault();if(!authenticated||profile?.status!=="active")return;const ticket=generation;try{const list=await api("/api/v1/discover?q="+encodeURIComponent($("discover-query").value));if(ticket===generation)renderCards($("discover-results"),list,["follow","block","restrict","mute"]);}catch{if(ticket===generation)invalidate("Discovery unavailable. Refresh your session.");}});
+ for(const k of ["avatar","banner"]){const im=$(k+"-preview");im.addEventListener("load",()=>{if(authenticated&&profile?.status==="active"&&im.hasAttribute("src"))im.hidden=false;});im.addEventListener("error",()=>{im.hidden=true;});$(k+"-upload").addEventListener("click",()=>void imageChange(k,false));$(k+"-remove").addEventListener("click",()=>void imageChange(k,true));}
  void refresh();
 }
 boot();

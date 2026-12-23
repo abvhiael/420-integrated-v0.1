@@ -1,16 +1,12 @@
 package smokesignals
 
 import (
- "bytes"
  "database/sql"
- "encoding/json"
  "errors"
- "io"
  "net/http"
  "net/url"
  "strconv"
  "strings"
- "unicode/utf8"
 
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
 )
@@ -23,16 +19,7 @@ func signalError(w http.ResponseWriter,e error){
  }
 }
 func strictSignal(r *http.Request,out *SignalCommand)bool{return strictRich(r,out)}
-func strictRich(r *http.Request,out any)bool{
- if r.Header.Get("Content-Type")!="application/json"||r.Header.Get("Content-Encoding")!=""{return false}
- const max=320*1024
- b,e:=io.ReadAll(io.LimitReader(r.Body,max+1));if e!=nil||len(b)>max||!utf8.Valid(b){return false}
- d:=json.NewDecoder(bytes.NewReader(b));first,e:=d.Token();if e!=nil||first!=json.Delim('{'){return false}
- seen:=map[string]bool{}
- for d.More(){k,e:=d.Token();s,ok:=k.(string);if e!=nil||!ok{return false};s=strings.ToLower(s);if seen[s]{return false};seen[s]=true;var raw json.RawMessage;if d.Decode(&raw)!=nil{return false}}
- last,e:=d.Token();if e!=nil||last!=json.Delim('}')||d.Decode(new(any))!=io.EOF{return false}
- d=json.NewDecoder(bytes.NewReader(b));d.DisallowUnknownFields();return d.Decode(out)==nil&&d.Decode(new(any))==io.EOF
-}
+func strictRich(r *http.Request,out any)bool{return strictJSON(r,out,320*1024)}
 func signalPage(r *http.Request)(int,int,error){
  q,e:=url.ParseQuery(r.URL.RawQuery);if e!=nil{return 0,0,ErrSignalInput}
  for k,v:=range q{if (k!="limit"&&k!="offset")||len(v)!=1{return 0,0,ErrSignalInput}}

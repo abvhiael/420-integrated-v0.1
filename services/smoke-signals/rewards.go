@@ -56,7 +56,7 @@ func rewardSource(ctx context.Context,q interface{QueryRowContext(context.Contex
 }
 func setRewardConsent(ctx context.Context,db *sql.DB,subject string,enabled bool)error{
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback();if e=socialLock(ctx,tx);e!=nil{return e}
- status,e:=lockAuthor(ctx,tx,subject);if e!=nil{return e};if status!="active"{return ErrSignalForbidden}
+ status,e:=lockAuthor(ctx,tx,subject);if e!=nil{return e};if status!="active"&&!(status=="restricted"&&!enabled){return ErrSignalForbidden}
  _,e=tx.ExecContext(ctx,`INSERT INTO smoke_signals.reward_consent(subject,enabled,revision) VALUES($1,$2,1)
  ON CONFLICT(subject) DO UPDATE SET enabled=EXCLUDED.enabled,revision=smoke_signals.reward_consent.revision+1,changed_at=clock_timestamp()`,subject,enabled);if e!=nil{return e};return tx.Commit()
 }

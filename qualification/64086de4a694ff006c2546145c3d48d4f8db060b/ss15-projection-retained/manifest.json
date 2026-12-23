@@ -1,0 +1,11 @@
+{
+  "source": "64086de4a694ff006c2546145c3d48d4f8db060b",
+  "job": 158297662565,
+  "run": 51247228737,
+  "passes": [
+    "2026-12-23T04:30:12.2537733Z --- PASS: TestSS15ScopedProjectionRecovery (0.41s)",
+    "2026-12-23T04:30:12.3187697Z --- PASS: TestSS15ProjectionScopeIndependence (0.06s)"
+  ],
+  "failedStage": "build output collides with directory",
+  "artifact": "not uploaded; original job log retained"
+}

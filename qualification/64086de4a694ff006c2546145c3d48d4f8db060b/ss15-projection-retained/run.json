@@ -1,0 +1,370 @@
+{
+  "run": {
+    "id": 51247228737,
+    "name": "SS-15 registration proposal and projection isolation",
+    "node_id": "WFR_kwLOUDQ1jc8AAAAL7pKnQQ",
+    "head_branch": "feature/smoke-signals-ss15",
+    "head_sha": "64086de4a694ff006c2546145c3d48d4f8db060b",
+    "path": ".github/workflows/ss15-registration-projection.yml",
+    "display_title": "Execute only SS-15 registration proposal and projection isolation qua…",
+    "run_number": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_id": 464919324,
+    "check_suite_id": 138462610891,
+    "check_suite_node_id": "CS_kwDOUDQ1jc8AAAAgPQPFyw",
+    "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51247228737",
+    "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51247228737",
+    "pull_requests": [],
+    "created_at": "2026-12-23T04:28:27Z",
+    "updated_at": "2026-12-23T04:30:25Z",
+    "actor": {
+      "login": "abvhiael",
+      "id": 15491889,
+      "node_id": "MDQ6VXNlcjE1NDkxODg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/abvhiael",
+      "html_url": "https://github.com/abvhiael",
+      "followers_url": "https://api.github.com/users/abvhiael/followers",
+      "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+      "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+      "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+      "repos_url": "https://api.github.com/users/abvhiael/repos",
+      "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-23T04:28:27Z",
+    "triggering_actor": {
+      "login": "abvhiael",
+      "id": 15491889,
+      "node_id": "MDQ6VXNlcjE1NDkxODg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/abvhiael",
+      "html_url": "https://github.com/abvhiael",
+      "followers_url": "https://api.github.com/users/abvhiael/followers",
+      "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+      "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+      "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+      "repos_url": "https://api.github.com/users/abvhiael/repos",
+      "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51247228737/jobs",
+    "logs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51247228737/logs",
+    "check_suite_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-suites/138462610891",
+    "artifacts_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51247228737/artifacts",
+    "cancel_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51247228737/cancel",
+    "rerun_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51247228737/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/workflows/464919324",
+    "head_commit": {
+      "id": "64086de4a694ff006c2546145c3d48d4f8db060b",
+      "tree_id": "d52804d9e28cdd0a5bd196e5de3be1c430405bc3",
+      "message": "Execute only SS-15 registration proposal and projection isolation qualification",
+      "timestamp": "2026-12-23T04:28:22Z",
+      "author": {
+        "name": "abvhiael crowley",
+        "email": "abvhiael@live.ca"
+      },
+      "committer": {
+        "name": "abvhiael crowley",
+        "email": "abvhiael@live.ca"
+      }
+    },
+    "repository": {
+      "id": 1345598861,
+      "node_id": "R_kgDOUDQ1jQ",
+      "name": "420-integrated-v0.1",
+      "full_name": "abvhiael/420-integrated-v0.1",
+      "private": false,
+      "owner": {
+        "login": "abvhiael",
+        "id": 15491889,
+        "node_id": "MDQ6VXNlcjE1NDkxODg5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/abvhiael",
+        "html_url": "https://github.com/abvhiael",
+        "followers_url": "https://api.github.com/users/abvhiael/followers",
+        "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+        "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+        "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+        "repos_url": "https://api.github.com/users/abvhiael/repos",
+        "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1",
+      "description": "420",
+      "fork": false,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1",
+      "forks_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/forks",
+      "keys_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/teams",
+      "hooks_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/hooks",
+      "issue_events_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/events",
+      "assignees_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/tags",
+      "blobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/languages",
+      "stargazers_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/stargazers",
+      "contributors_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contributors",
+      "subscribers_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/subscribers",
+      "subscription_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/subscription",
+      "commits_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/merges",
+      "archive_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/downloads",
+      "issues_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/labels{/name}",
+      "releases_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/deployments"
+    },
+    "head_repository": {
+      "id": 1345598861,
+      "node_id": "R_kgDOUDQ1jQ",
+      "name": "420-integrated-v0.1",
+      "full_name": "abvhiael/420-integrated-v0.1",
+      "private": false,
+      "owner": {
+        "login": "abvhiael",
+        "id": 15491889,
+        "node_id": "MDQ6VXNlcjE1NDkxODg5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/15491889?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/abvhiael",
+        "html_url": "https://github.com/abvhiael",
+        "followers_url": "https://api.github.com/users/abvhiael/followers",
+        "following_url": "https://api.github.com/users/abvhiael/following{/other_user}",
+        "gists_url": "https://api.github.com/users/abvhiael/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/abvhiael/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/abvhiael/subscriptions",
+        "organizations_url": "https://api.github.com/users/abvhiael/orgs",
+        "repos_url": "https://api.github.com/users/abvhiael/repos",
+        "events_url": "https://api.github.com/users/abvhiael/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/abvhiael/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1",
+      "description": "420",
+      "fork": false,
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1",
+      "forks_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/forks",
+      "keys_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/teams",
+      "hooks_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/hooks",
+      "issue_events_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/events",
+      "assignees_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/tags",
+      "blobs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/languages",
+      "stargazers_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/stargazers",
+      "contributors_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contributors",
+      "subscribers_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/subscribers",
+      "subscription_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/subscription",
+      "commits_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/merges",
+      "archive_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/downloads",
+      "issues_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/labels{/name}",
+      "releases_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/deployments"
+    }
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 158297662565,
+        "name": "projection",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 51247228737,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Initialize containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-go@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Independent projection credential isolation and affected regression",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-go@v5",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Stop containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 158297662963,
+        "name": "registry",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 51247228737,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-go@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run foundry-rs/foundry-toolchain@v1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Unsigned governance proposal on disposable canonical Registry",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run foundry-rs/foundry-toolchain@v1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/setup-go@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      }
+    ]
+  }
+}

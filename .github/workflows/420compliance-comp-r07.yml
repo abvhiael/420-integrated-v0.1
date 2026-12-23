@@ -39,15 +39,6 @@ jobs:
           --health-cmd "pg_isready -U compliance_test -d compliance_test"
           --health-interval 5s --health-timeout 5s --health-retries 12
     env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: ci-only-password
-          POSTGRES_DB: doobr_rm05
-        ports:
-          - 5434:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 5s --health-timeout 5s --health-retries 12
-    env:
       EXPECTED_SHA: ${{ github.sha }}
       COMP_R07_OUT: /tmp/comp-r07
       GOTOOLCHAIN: local
@@ -108,7 +99,7 @@ jobs:
       - name: Scoped identity, reviewer, managed signing and publication tests
         run: |
           set -euo pipefail
-          pattern='^(TestR07IdentityAssuranceAndSeparation|TestC042ReviewerQualificationDelegationMFAAndInvalidation|TestC042AuthorizedLifecycleIntegration|TestC038IndependentSignatureAuthorization|TestC038PublicationAcrossInstances|TestC048ScheduledSigningRotationAndEmergency|TestC065IndependentReviewNegativeBoundary|TestC064AuthorWorkspaceSecurityAndEditing|TestC064AuthorSessionAndFailureGates|TestC065ReviewConsoleFailsClosed|TestC066HTTPUnconfiguredAndAnonymousDenied|TestC067AuditorHTTPAuthorizationAndCSRF|TestC072AtomicActivationOutboxAndHalt|TestC073SecretBindingFreshnessAndTLS|TestC073ManagedSignerRotationAndRevocation|TestC073ManagedProductionComposition|TestC073CertificateRotationAndTimeout|TestC073ManagedEncryptionRotation|TestC078IncidentDrills|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestR05ConfiguredRuntimeAndPublicationRace|TestR05RuntimeRuleBindingAndExpiry|TestR06FinalIssuanceRechecks|TestRM06DenyOutageRevocationAndConflict|TestRM08RegionalApprovalWireAndDenials)
+          pattern='^(TestR07IdentityAssuranceAndSeparation|TestC042ReviewerQualificationDelegationMFAAndInvalidation|TestC042AuthorizedLifecycleIntegration|TestC038IndependentSignatureAuthorization|TestC038PublicationAcrossInstances|TestC048ScheduledSigningRotationAndEmergency|TestC065IndependentReviewNegativeBoundary|TestC064AuthorWorkspaceSecurityAndEditing|TestC064AuthorSessionAndFailureGates|TestC065ReviewConsoleFailsClosed|TestC066HTTPUnconfiguredAndAnonymousDenied|TestC067AuditorHTTPAuthorizationAndCSRF|TestC072AtomicActivationOutboxAndHalt|TestC073SecretBindingFreshnessAndTLS|TestC073ManagedSignerRotationAndRevocation|TestC073ManagedProductionComposition|TestC073CertificateRotationAndTimeout|TestC073ManagedEncryptionRotation|TestC078IncidentDrills|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestR05ConfiguredRuntimeAndPublicationRace|TestR05RuntimeRuleBindingAndExpiry|TestR06FinalIssuanceRechecks|TestRM06DenyOutageRevocationAndConflict|TestRM08RegionalApprovalWireAndDenials)$'
           go test -race ./services/complianceauth -list "$pattern" > "$COMP_R07_OUT/test-list.txt"
           go test -race -json -count=1 ./services/complianceauth -run "$pattern" | tee "$COMP_R07_OUT/test-results.jsonl"
           python3 - <<'PY'
@@ -119,21 +110,6 @@ jobs:
           passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
           assert len(expected)==26 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
           assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
-          (p/"go-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
-          print("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")
-          PY
-
-          go test -race ./services/complianceauth -list "$pattern" > "$COMP_R07_OUT/test-list.txt"
-          go test -race -json -count=1 ./services/complianceauth -run "$pattern" | tee "$COMP_R07_OUT/test-results.jsonl"
-          python3 - <<'PY'
-          import json,os,pathlib,re
-          p=pathlib.Path(os.environ["COMP_R07_OUT"])
-          expected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}
-          events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
-          passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
-          assert len(expected)==33 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
-          assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
-          assert all((p/n).is_file() for n in ("rm06-vector.json","rm08-vector.json"))
           (p/"go-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
           print("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")
           PY

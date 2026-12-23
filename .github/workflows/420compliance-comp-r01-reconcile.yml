@@ -42,8 +42,8 @@ jobs:
           mkdir -p /tmp/comp-r01-reconciliation
           gh api "/repos/$GITHUB_REPOSITORY/actions/runs/51245533502" > /tmp/comp-r01-reconciliation/original-run.json
           jq -e --arg sha "$ORIGINAL" '.head_sha == $sha and .conclusion == "success"' /tmp/comp-r01-reconciliation/original-run.json
-          gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/158292085704/logs" > /tmp/comp-r01-reconciliation/original-job.log
-          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/17625768171/zip" > /tmp/comp-r01-reconciliation/original-inventory.zip
+          gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/158292085704/logs" > /tmp/comp-r01-reconciliation/original-job.log
+          gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/artifacts/17625768171/zip" > /tmp/comp-r01-reconciliation/original-inventory.zip
           echo '226692b0673f8702ed48c5f41cac042aa181c642abe553113a8434c605e3a06f  /tmp/comp-r01-reconciliation/original-inventory.zip' | sha256sum -c -
       - name: Build unchanged Go reader and supplemental DDL reader
         run: |

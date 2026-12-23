@@ -43,8 +43,8 @@ func secret(k string)[]byte{v,e:=base64.RawURLEncoding.Strict().DecodeString(req
 func main(){
  if !validSecurityToolchain(runtime.Version()){log.Fatal("SmokeSignals requires a qualified Go toolchain (go1.26.12 or later)")}
  if len(os.Args)==2&&os.Args[1]=="version"{fmt.Println("SmokeSignals",releaseCommit,runtime.Version());return}
- ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
  life,stop:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer stop()
+ ctx,cancel:=context.WithTimeout(life,30*time.Second);defer cancel()
  var workers sync.WaitGroup
  if len(os.Args)==2&&os.Args[1]=="migrate"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if gateway.Migrate(ctx,d)!=nil||ss.Migrate(ctx,d)!=nil{log.Fatal("migration failed")};return}
  if len(os.Args)==2&&os.Args[1]=="purge-safety-evidence"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if _,e:=ss.PurgeSafetyEvidence(ctx,d);e!=nil{log.Fatal("safety retention purge failed")};return}

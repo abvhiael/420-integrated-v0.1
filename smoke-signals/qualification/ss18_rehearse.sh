@@ -94,6 +94,31 @@ PY
 }
 check_service previous
 python3 "$tool" activate --root "$root" --release "$new"
+# Exercise actual interruption after migration has reached a later locked
+# relation. The earlier new feed indexes must not survive the transaction.
+pg -c "SET application_name='ss18_lock'; BEGIN; LOCK TABLE smoke_signals.rich_uploads IN ACCESS EXCLUSIVE MODE; SELECT pg_sleep(60); ROLLBACK;" > "$d/migration-lock.txt" 2>&1 & lockpid=$!
+cleanup_lock(){ pg -At -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE application_name='ss18_lock'" >/dev/null || true; wait "$lockpid" 2>/dev/null || true; }
+trap 'stop_service; cleanup_lock' EXIT
+for i in $(seq 1 50); do
+  test "$(pg -At -c "SELECT count(*) FROM pg_locks l JOIN pg_stat_activity a USING(pid) WHERE a.application_name='ss18_lock' AND l.relation='smoke_signals.rich_uploads'::regclass AND l.granted AND l.mode='AccessExclusiveLock'")" = 1 && break
+  sleep .1
+done
+test "$(pg -At -c "SELECT count(*) FROM pg_locks l JOIN pg_stat_activity a USING(pid) WHERE a.application_name='ss18_lock' AND l.relation='smoke_signals.rich_uploads'::regclass AND l.granted AND l.mode='AccessExclusiveLock'")" = 1
+SS_OPERATOR_DATABASE_URL="$SS_OPERATOR_DATABASE_URL&application_name=ss18_migrate" "$root/current/bin/smoke-signals" migrate > "$d/interrupted-migration.txt" 2>&1 & migrationpid=$!
+blocked=0
+for i in $(seq 1 100); do
+  if test "$(pg -At -c "SELECT count(*) FROM pg_stat_activity WHERE application_name='ss18_migrate' AND wait_event_type='Lock'")" = 1; then blocked=1; break; fi
+  kill -0 "$migrationpid" || break
+  sleep .1
+done
+test "$blocked" = 1
+kill -TERM "$migrationpid"
+set +e; wait "$migrationpid"; interrupted_status=$?; set -e
+test "$interrupted_status" != 0
+cleanup_lock
+trap 'stop_service' EXIT
+test "$(pg -At -c "SELECT count(*) FROM pg_indexes WHERE schemaname='smoke_signals' AND indexname IN ('ss_feed_search_trgm','ss_feed_tags_gin','ss_publication_author_created')")" = 0
+printf '%s\n' 'Interrupted migration rolled back all new indexes' >> "$d/interrupted-migration.txt"
 "$root/current/bin/smoke-signals" migrate
 pg -v runtime_role=ss18_runtime < "$root/current/operator/runtime_grants.sql"
 pg -At -c "SELECT count(*) FROM pg_indexes WHERE schemaname='smoke_signals' AND indexname IN ('ss_feed_search_trgm','ss_feed_tags_gin','ss_publication_author_created')" | grep -Fx 3
@@ -107,5 +132,5 @@ check_service forward
 python3 - "$d" "$old" "$new" <<'PY'
 import json,pathlib,sys
 root=pathlib.Path(sys.argv[1])
-(root/"rollback.json").write_text(json.dumps({"previous":sys.argv[2],"candidate":sys.argv[3],"actual_service_processes":4,"verified_tls":True,"migration":"additive","rollback":True,"forward_recovery":True,"durable_publication":True,"graceful_candidate_shutdown":True},indent=2)+"\n")
+(root/"rollback.json").write_text(json.dumps({"previous":sys.argv[2],"candidate":sys.argv[3],"actual_service_processes":4,"verified_tls":True,"migration":"interrupted_transaction_rolled_back_then_additive_upgrade","rollback":True,"forward_recovery":True,"durable_publication":True,"graceful_candidate_shutdown":True},indent=2)+"\n")
 PY

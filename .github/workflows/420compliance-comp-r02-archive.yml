@@ -1,0 +1,87 @@
+name: 420Compliance COMP-R02 evidence retention only
+on:
+  push:
+    branches: ['implementation/comp-r02-historical-evidence']
+    paths: ['.github/workflows/420compliance-comp-r02-archive.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: comp-r02-evidence-retention
+  cancel-in-progress: false
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QUALIFIED: 2630049e7e4e1f90154b837689f93694540b4dc8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+          persist-credentials: true
+          lfs: false
+          submodules: false
+      - name: Retain exact original successful artifact and receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/r02-retain
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/51256888308" > /tmp/r02-retain/run.json
+          jq -e --arg sha "$QUALIFIED" '.head_sha==$sha and .conclusion=="success"' /tmp/r02-retain/run.json
+          gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/158329385661" > /tmp/r02-retain/job.json
+          jq -e '.conclusion=="success"' /tmp/r02-retain/job.json
+          gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/158329385661/logs" > /tmp/r02-retain/job.log
+          gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/artifacts/17631515033/zip" > /tmp/r02-retain/original.zip
+          echo '1f93724de0118382310b04703e248acb2b299537ae0dc2994d5ab5b7f35b2fe0  /tmp/r02-retain/original.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile,os
+          p=pathlib.Path('/tmp/r02-retain')
+          with zipfile.ZipFile(p/'original.zip') as z:
+              names=z.namelist()
+              assert len(names)==len(set(names))==19
+              assert all('/' not in n and n not in {'.','..'} for n in names)
+              checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split();n=n.removeprefix('./')
+                  assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h,n
+                  checks[n]=h
+              assert len(checks)==18 and set(checks)==set(names)-{'SHA256SUMS'}
+              assert z.read('checkout.txt').decode().splitlines()[0]==os.environ['QUALIFIED']
+              results=json.loads(z.read('go-results.json'))
+              assert len(results)==5 and all(x['repository_go_scope']=='PASS' and x['original_standalone_certificate']=='NOT_VERIFIED' and not x['skipped'] for x in results)
+              assert sum(len(x['passed_top_level']) for x in results)==20
+              assert sum(len(x['passed_subtests']) for x in results)==29
+              assert b'--- PASS: TestCOMP_R02LogicalRestoreRejectsRevocation' in z.read('C07-6-logical-restore.txt')
+              z.extractall(p/'members')
+          manifest={'schema':'420compliance-comp-r02-go-retention/v1','implementation_sha':os.environ['QUALIFIED'],'run':51256888308,'job':158329385661,'artifact_id':17631515033,'original_zip_sha256':hashlib.sha256((p/'original.zip').read_bytes()).hexdigest(),'original_members':checks,'repository_component_results':results,'logical_restore':'PASS_DISPOSABLE_LOGICAL_RESTORE_ONLY','original_historical_certificates':'NOT_VERIFIED','full_canonical_disaster_recovery':'NOT_CERTIFIED','production_operational_acceptance':'NOT_CLAIMED'}
+          (p/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+          PY
+          (cd /tmp/r02-retain && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Append archive and verify committed remote bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="qualification/$QUALIFIED/comp-r02-go"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a /tmp/r02-retain/. "$dest/"
+          git add -f -- "$dest"
+          while read -r digest name; do
+            name="${name#./}"
+            test "$(git show ":$dest/$name" | sha256sum | cut -d' ' -f1)" = "$digest"
+          done < "$dest/SHA256SUMS"
+          git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "evidence(compliance): retain final COMP-R02 Go artifact and receipts [skip ci]"
+          archive="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor "$archive" FETCH_HEAD
+          while read -r digest name; do
+            name="${name#./}"
+            test "$(git show "$archive:$dest/$name" | sha256sum | cut -d' ' -f1)" = "$digest"
+            printf 'VERIFIED %s %s\n' "$digest" "$name"
+          done < /tmp/r02-retain/SHA256SUMS
+          test "$(git show "$archive:$dest/SHA256SUMS" | sha256sum | cut -d' ' -f1)" = "$(sha256sum /tmp/r02-retain/SHA256SUMS | cut -d' ' -f1)"
+          printf 'ARCHIVE_COMMIT=%s\n' "$archive"

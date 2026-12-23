@@ -1,0 +1,17 @@
+{
+  "source": "deaf782f7625d2a19b587defb0e663c91993cec3",
+  "runId": 51225704505,
+  "jobId": 158226408524,
+  "backend": "success",
+  "publication": "failed: stale output-directory reference",
+  "originalArtifact": "not uploaded because publication step failed",
+  "passingTests": [
+    "2026-12-23T02:13:28.0695182Z --- PASS: TestSS13CommunityLifecycle (0.19s)",
+    "2026-12-23T02:13:28.1582024Z --- PASS: TestSS14CaseLifecycleAndPrivacy (0.09s)",
+    "2026-12-23T02:13:28.2182968Z --- PASS: TestSS14CommunityAndAbuseReview (0.06s)",
+    "2026-12-23T02:13:28.3410826Z --- PASS: TestSS04PostgreSQLPublicationsAndVisibility (0.12s)",
+    "2026-12-23T02:13:28.7541091Z --- PASS: TestSS04RestrictedRuntimeGrants (0.41s)",
+    "2026-12-23T02:13:29.1044698Z --- PASS: TestSS10RewardSource (0.35s)",
+    "2026-12-23T02:13:29.1045424Z PASS"
+  ]
+}

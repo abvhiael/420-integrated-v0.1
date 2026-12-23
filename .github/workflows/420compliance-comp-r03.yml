@@ -1,0 +1,178 @@
+name: 420Compliance COMP-R03 executable runtime qualification
+on:
+  push:
+    branches: ['implementation/comp-r03-runtime']
+    paths:
+      - 'cmd/420compliance/**'
+      - 'services/complianceauth/**'
+      - 'compliance/web/**'
+      - '.github/workflows/420compliance-comp-r03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: comp-r03-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      recovery:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R03_OUT: /tmp/comp-r03
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+      COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-app-ca.crt&connect_timeout=5'
+      COMP_R03_RECOVERY_POSTGRES_DSN: 'postgres://compliance_test:compliance_test@127.0.0.1:5433/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-recovery-ca.crt&connect_timeout=5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+      - name: Exact candidate and checksummed toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R03_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R03_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth compliance/web cmd/420compliance go.mod go.sum .github/workflows/420compliance-comp-r03.yml > "$COMP_R03_OUT/source-tree.txt"
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.2.linux-amd64.tar.gz -o /tmp/r03-go.tar.gz
+          printf '%s  %s\n' 'ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5' /tmp/r03-go.tar.gz | sha256sum -c -
+          mkdir /tmp/r03-toolchain
+          tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
+          echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
+      - name: Separate certificate-verified disposable PostgreSQL primaries
+        env:
+          PG_APPLICATION: ${{ job.services.postgres.id }}
+          PG_RECOVERY: ${{ job.services.recovery.id }}
+        run: |
+          set -euo pipefail
+          for pair in "app:$PG_APPLICATION" "recovery:$PG_RECOVERY"; do
+            name="${pair%%:*}"; service="${pair#*:}"
+            openssl req -x509 -newkey rsa:2048 -nodes -keyout "/tmp/r03-$name-server.key" -out "/tmp/r03-$name-ca.crt" -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+            docker cp "/tmp/r03-$name-server.key" "$service:/var/lib/postgresql/data/server.key"
+            docker cp "/tmp/r03-$name-ca.crt" "$service:/var/lib/postgresql/data/server.crt"
+            docker exec --user root "$service" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+            docker exec --user root "$service" chmod 600 /var/lib/postgresql/data/server.key
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
+            for attempt in 1 2 3 4 5; do
+              if docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then break; fi
+              sleep 1
+            done
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SELECT system_identifier FROM pg_control_system()' >> "$COMP_R03_OUT/cluster-identifiers.txt"
+          done
+          test "$(sort -u "$COMP_R03_OUT/cluster-identifiers.txt" | wc -l)" -eq 2
+      - name: Module integrity and focused static checks
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.27.2
+          go version > "$COMP_R03_OUT/go-version.txt"
+          go mod download
+          go mod verify | tee "$COMP_R03_OUT/module-verification.txt"
+          go vet ./cmd/420compliance ./services/complianceauth
+          bash -n services/complianceauth/deploy/package.sh
+      - name: Executable composition and directly modified boundary race tests
+        run: |
+          set -euo pipefail
+          pattern='^(TestR03|TestC051Versioned|TestC0512Integration|TestC073|TestRM06|TestRM08|TestEvaluatorFailsClosed|TestC076DecisionGatewayRecoveryGate)'
+          if [ "$(git rev-parse HEAD^)" = '996ce06d2b2a11c3ba133ef8745e741bf8cf36b9' ]; then
+            test "$(git diff --name-only b9698cd94a7c481218343dbfe8d2f508faf1a735 HEAD | sort)" = "$(printf '%s\n' '.github/workflows/420compliance-comp-r03.yml' 'services/complianceauth/r03_runtime_test.go' | sort)"
+            pattern='^TestR03DatabaseAvailabilityAndInterruptedCollection$'
+            echo 'R03_PACKAGE_REUSED=true' >> "$GITHUB_ENV"
+            printf '%s\n' 'Supplemental test only; exact production and package inputs unchanged from successful run 51380313563 at d8765540ca08380e06313c355ce8816f0cef4e6f.' > "$COMP_R03_OUT/inherited-evidence.txt"
+          fi
+          if [ "$(git rev-parse HEAD^)" = 'b69e52cf29bd57496a5620958e99c2a9fb02101c' ]; then
+            # This exact retry changes only executable lifecycle and its tests.
+            # Preserve the passing shared-boundary results from run 51379623670.
+            git diff --name-only HEAD^ HEAD > /tmp/r03-retry-delta
+            test "$(sort /tmp/r03-retry-delta)" = "$(printf '%s\n' '.github/workflows/420compliance-comp-r03.yml' 'services/complianceauth/r03_runtime.go' 'services/complianceauth/r03_runtime_test.go' | sort)"
+            pattern='^TestR03'
+            printf '%s\n' 'Inherited shared-boundary passes from 51379623670 / 158745650568 at b69e52cf29bd57496a5620958e99c2a9fb02101c; shared implementation and test source unchanged.' > "$COMP_R03_OUT/inherited-evidence.txt"
+          fi
+          go test -race ./services/complianceauth -list "$pattern" > "$COMP_R03_OUT/test-list.txt"
+          go test -race -json -count=1 ./services/complianceauth -run "$pattern" | tee "$COMP_R03_OUT/test-results.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib,re
+          p=pathlib.Path(os.environ["COMP_R03_OUT"])
+          expected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}
+          events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
+          passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
+          skipped=[x for x in events if x.get("Action")=="skip"]
+          assert expected and expected<=passed and not skipped
+          if expected=={"TestR03DatabaseAvailabilityAndInterruptedCollection"}:
+              assert len(expected)==1
+          else:
+              assert {"TestR03PublicOnlyConfigurationAndLifecycle","TestR03OperationalCompositionAndIndependentRecovery"}<=expected
+          assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
+          (p/"test-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"scope":"COMP-R03 and directly modified authorization and managed-authority boundaries","implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
+          print("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")
+          PY
+      - name: Reproducible static package and actual non-root container startup
+        if: env.R03_PACKAGE_REUSED != 'true'
+        run: |
+          set -euo pipefail
+          bash services/complianceauth/deploy/package.sh /tmp/r03-package-a
+          bash services/complianceauth/deploy/package.sh /tmp/r03-package-b
+          cmp /tmp/r03-package-a/SHA256SUMS /tmp/r03-package-b/SHA256SUMS
+          cp /tmp/r03-package-a/SHA256SUMS "$COMP_R03_OUT/package-sha256.txt"
+          docker build --network=none --build-arg REVISION="$EXPECTED_SHA" -t comp-r03:"$EXPECTED_SHA" /tmp/r03-package-a
+          test "$(docker image inspect comp-r03:"$EXPECTED_SHA" --format '{{.Config.User}}')" = "65532:65532"
+          docker image inspect comp-r03:"$EXPECTED_SHA" > "$COMP_R03_OUT/image-inspect.json"
+          docker run --rm --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges comp-r03:"$EXPECTED_SHA" -config /config/public-only.json -check-config
+          cid="$(docker run -d --read-only --cap-drop=ALL --security-opt=no-new-privileges -p 127.0.0.1::8080 comp-r03:"$EXPECTED_SHA")"
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          host="$(docker port "$cid" 8080/tcp | head -1)"
+          for attempt in $(seq 1 20); do
+            if curl -fsS "http://$host/health/ready" > "$COMP_R03_OUT/container-health.json"; then break; fi
+            sleep 1
+          done
+          jq -e '.Ready==true and .Mode=="public-only" and .Operational==false' "$COMP_R03_OUT/container-health.json"
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "http://$host/private/author")" = 503
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "http://$host/api/v1/evaluate")" = 503
+          curl -fsS "http://$host/" >/dev/null
+          docker stop -t 12 "$cid"
+          test "$(docker inspect "$cid" --format '{{.State.ExitCode}}')" = 0
+          docker logs "$cid" > "$COMP_R03_OUT/container-log.txt" 2>&1
+          printf '%s\n' 'PASS static binary, identical staging hashes, scratch image, non-root read-only startup, explicit non-operational mode, private denial, bounded SIGTERM shutdown' | tee "$COMP_R03_OUT/package-result.txt"
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R03_OUT"
+          cd "$COMP_R03_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r03-runtime-${{ github.sha }}
+          path: /tmp/comp-r03/
+          if-no-files-found: error
+          retention-days: 30

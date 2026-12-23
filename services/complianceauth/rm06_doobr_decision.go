@@ -170,7 +170,7 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
  }
  // The existing evaluator checks signed reviewed manifest, current legal
  // approval, independently verified evidence, partner and revocation facts.
- decision:=a.Evaluator.Evaluate(x.Policy,e,now)
+ decision:=a.Evaluator.EvaluateContext(ctx,x.Policy,e,now)
  if decision.Outcome!="ALLOW"||decision.PolicyDigest!=m.PolicyDigest||!digestValid(decision.RequestDigest){return zero,ErrUnauthorized}
  end:=clock()
  if end.Before(now)||end.Sub(now)>10*time.Second||check(end)!=nil||ctx.Err()!=nil||

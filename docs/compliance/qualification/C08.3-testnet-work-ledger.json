@@ -181,5 +181,23 @@
     "retained_level2": "INTEGRATION_ONLY",
     "full_canonical_exit": "NOT_CERTIFIED",
     "release_permission": false
+  },
+  "repository_runtime_composition": {
+    "milestone": "COMP-R03",
+    "status": "QUALIFIED_REPOSITORY_SCOPE_ONLY",
+    "acceptance_register": "docs/compliance/qualification/COMP-R03-acceptance.json",
+    "production_code_sha": "d8765540ca08380e06313c355ce8816f0cef4e6f",
+    "supplement_qualified_sha": "aeebcdf9b96160d6d257b675fe1b5d102a8d6e89",
+    "external_authority_acceptance": "OPEN",
+    "release_permission": false
+  },
+  "repository_source_lifecycle": {
+    "milestone": "COMP-R04",
+    "status": "QUALIFIED_CONTROLLED_FIXTURE_SCOPE",
+    "acceptance_register": "docs/compliance/qualification/COMP-R04-acceptance.json",
+    "qualified_sha": "c6f7a29f03327adb71b3a0bfbc9aa27c07b895a0",
+    "archive_commit": "839712b2185c06920d2fb91097ddf2d53400184e",
+    "actual_current_law_collection": "C09.3_OPEN",
+    "release_permission": false
   }
 }

@@ -4,7 +4,6 @@ import (
  "context"
  "bytes"
  "encoding/json"
- "errors"
  "io"
  "net/http"
  "strconv"
@@ -99,17 +98,15 @@ func (api C051API) ServeHTTP(w http.ResponseWriter,r *http.Request){
   auth:=r.Header.Get("Authorization")
   if !strings.HasPrefix(auth,"Bearer ")||len(auth)<=7||len(auth)>4096 {c051Fail(w,http.StatusUnauthorized);return}
   if ct:=r.Header.Get("Content-Type");ct!="application/json" {c051Fail(w,http.StatusUnsupportedMediaType);return}
-  r.Body=http.MaxBytesReader(w,r.Body,maxC051Body)
-  d:=json.NewDecoder(r.Body);d.DisallowUnknownFields()
+  raw,e:=io.ReadAll(http.MaxBytesReader(w,r.Body,maxC051Body))
   var request C051DecisionRequest
-  if e:=d.Decode(&request);e!=nil {c051Fail(w,http.StatusBadRequest);return}
-  var trailing any
-  if e:=d.Decode(&trailing);!errors.Is(e,io.EOF){c051Fail(w,http.StatusBadRequest);return}
+  if e!=nil||c064JSON(raw,&request)!=nil {c051Fail(w,http.StatusBadRequest);return}
   if !c051Scope(request.TenantID)||!c051Scope(request.OperationRef)||!c051Scope(request.Stage)||!c051Scope(request.Action)||!digestValid(request.PolicyDigest)||!digestValid(request.FactsDigest) {c051Fail(w,http.StatusBadRequest);return}
   ctx,e:=api.Auth.AuthorizeEvaluation(r.Context(),auth[7:],request.TenantID)
   if e!=nil||ctx==nil||ctx.Err()!=nil {c051Fail(w,http.StatusForbidden);return}
   result,e:=api.Backend.Evaluate(ctx,request)
   if e!=nil||result.Outcome!="DENY"&&result.Outcome!="REVIEW_REQUIRED"&&result.Outcome!="ALLOW"||result.Outcome=="ALLOW"&&result.PolicyDigest!=request.PolicyDigest {c051Fail(w,http.StatusServiceUnavailable);return}
+  if api.RecoveryGate!=nil {ok,e:=api.RecoveryGate.CanServe(ctx,api.RecoveryScope,api.RecoveryGeneration);if e!=nil||!ok{c051Fail(w,http.StatusServiceUnavailable);return}}
   c051JSON(w,http.StatusOK,result)
  case "/api/v1/guidance","/api/v1/policies/status":
   if r.Method!=http.MethodGet {w.Header().Set("Allow","GET");c051Fail(w,http.StatusMethodNotAllowed);return}

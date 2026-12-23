@@ -135,7 +135,7 @@ func(c *SponsoredConfig) canObserve(ctx context.Context,b rewardBlock,v Sponsore
 func revisionString(v sponsoredRevision)string{b,_:=json.Marshal(v);return string(b)}
 func (h *Handler) setSponsoredOptIn(ctx context.Context,subject,scope string,enabled bool)error{
  tx,e:=h.db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
- if e=socialLock(ctx,tx);e!=nil{return e};status,e:=lockAuthor(ctx,tx,subject);if e!=nil||status!="active"{return ErrSignalForbidden}
+ if e=socialLock(ctx,tx);e!=nil{return e};status,e:=lockAuthor(ctx,tx,subject);if e!=nil||status!="active"&&!(status=="restricted"&&!enabled){return ErrSignalForbidden}
  _,e=tx.ExecContext(ctx,`INSERT INTO smoke_signals.sponsored_opt_in(subject,scope,enabled,revision) VALUES($1,$2,$3,1) ON CONFLICT(subject,scope) DO UPDATE SET enabled=EXCLUDED.enabled,revision=smoke_signals.sponsored_opt_in.revision+1`,subject,scope,enabled);if e!=nil{return e};return tx.Commit()
 }
 func(h *Handler) startSponsored(ctx context.Context,subject,id,wallet string,rev sponsoredRevision)(string,error){

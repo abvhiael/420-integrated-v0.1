@@ -108,3 +108,9 @@ CREATE TABLE IF NOT EXISTS smoke_signals.safety_legal_hold(
  expires_at timestamptz NOT NULL,
  commitment text NOT NULL CHECK(commitment ~ '^[0-9a-f]{64}$')
 );
+
+-- Reapply constraints for earlier SS-14 development migrations.
+ALTER TABLE smoke_signals.safety_evidence DROP CONSTRAINT IF EXISTS safety_evidence_kind_check;
+ALTER TABLE smoke_signals.safety_evidence ADD CONSTRAINT safety_evidence_kind_check CHECK(kind IN ('report','appeal','decision','resolution'));
+ALTER TABLE smoke_signals.safety_audit DROP CONSTRAINT IF EXISTS safety_audit_action_check;
+ALTER TABLE smoke_signals.safety_audit ADD CONSTRAINT safety_audit_action_check CHECK(action IN ('report','assign','decide','emergency','appeal','resolve','evidence-read','context-read'));

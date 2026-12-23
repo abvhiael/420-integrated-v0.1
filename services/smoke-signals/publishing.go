@@ -157,7 +157,7 @@ func lockAuthor(ctx context.Context,tx *sql.Tx,author string)(string,error){
  // Serialize commands and profile lifecycle; do not hold a publication lock
  // while waiting for the profile row. Scheduler uses the same lock order.
  var status string
- e:=tx.QueryRowContext(ctx,"SELECT CASE WHEN smoke_signals.safety_restricted(subject) THEN 'restricted' ELSE status END FROM smoke_signals.profiles WHERE subject=$1 FOR SHARE",author).Scan(&status)
+ e:=tx.QueryRowContext(ctx,"SELECT CASE WHEN status='active' AND smoke_signals.safety_restricted(subject) THEN 'restricted' ELSE status END FROM smoke_signals.profiles WHERE subject=$1 FOR SHARE",author).Scan(&status)
  if errors.Is(e,sql.ErrNoRows){return "",ErrSignalForbidden};if e!=nil{return "",e}
  if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(hashtextextended($1,420004))",author);e!=nil{return "",e}
  return status,nil
@@ -193,7 +193,7 @@ func applySignal(ctx context.Context,db *sql.DB,author string,c SignalCommand)(S
  if e:=validateCommand(c);e!=nil{return Signal{},e}
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return Signal{},e};defer tx.Rollback()
  if e=socialLock(ctx,tx);e!=nil{return Signal{},e}
- status,e:=lockAuthor(ctx,tx,author);if e!=nil{return Signal{},e};if status!="active"{return Signal{},ErrSignalForbidden}
+ status,e:=lockAuthor(ctx,tx,author);if e!=nil{return Signal{},e};if status!="active"&&!(status=="restricted"&&c.Action=="delete"){return Signal{},ErrSignalForbidden}
  var seen bool
  if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.publication_commands WHERE author=$1 AND command_id=$2)",author,c.CommandID).Scan(&seen);e!=nil{return Signal{},e}
  if seen{return Signal{},ErrSignalConflict}

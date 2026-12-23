@@ -1,0 +1,30 @@
+# ShutterBud canonical roadmap
+
+Revision 1; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
+
+| Phase | Scope | State |
+| --- | --- | --- |
+| SB-01 | Application architecture and canonical scope | Implementation candidate; qualification pending |
+| SB-02 | Branding and interface | Pending |
+| SB-03 | 420ID and account lifecycle | Pending |
+| SB-04 | Persistence and social graph | Pending |
+| SB-05 | Photography and publishing | Pending |
+| SB-06 | Stories and Reels | Pending |
+| SB-07 | 420Media and 420Storage | Pending |
+| SB-08 | Feeds, discovery and communication | Pending |
+| SB-09 | Attention economy and economic contract specification | Pending |
+| SB-10 | Creator contribution rewards | Pending |
+| SB-11 | Opt-in Cannaseur sponsored attention | Pending |
+| SB-12 | Creator Studio, analytics and monetization | Pending |
+| SB-13 | The Darkroom and advanced creative tools | Pending |
+| SB-14 | Communities, galleries and cannabis culture | Pending |
+| SB-15 | Livestreaming and real-time creator engagement | Pending |
+| SB-16 | Moderation, trust, reputation and privacy | Pending |
+| SB-17 | Ecosystem integrations and application registration | Pending |
+| SB-18 | Native Android and iOS applications | Pending |
+| SB-19 | Security, economic integrity and adversarial qualification | Pending |
+| SB-20 | Performance, recovery and pre-testnet closeout | Pending |
+| SB-21 | Operational testnet deployment and qualification | Pending |
+| SB-22 | Post-Genesis production launch | Pending |
+
+SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-02 follows formal SB-01 closure.

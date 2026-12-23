@@ -1,0 +1,49 @@
+name: SB-01 ShutterBud architecture and inactive foundation
+on:
+  push:
+    branches: ['feature/shutterbud-sb01']
+    paths:
+      - 'shutterbud/manifest.json'
+      - 'shutterbud/web/core/policy.mjs'
+      - 'shutterbud/qualification/policy.test.mjs'
+      - 'docs/shutterbud/SHUTTERBUD-ARCHITECTURE.md'
+      - 'docs/shutterbud/audit.json'
+      - '.github/workflows/sb01-foundation.yml'
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact head and pinned audit
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          a=json.loads(Path("docs/shutterbud/audit.json").read_text())
+          for s in a["sources"]:
+              assert subprocess.check_output(["git","rev-parse",a["baseline"]+":"+s["path"]],text=True).strip()==s["blob"],s["path"]
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate inactive policy and roadmap
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sb01"
+          node --test shutterbud/qualification/policy.test.mjs | tee "$RUNNER_TEMP/sb01/policy-tests.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/sb01/HEAD"
+          (cd "$RUNNER_TEMP/sb01" && sha256sum HEAD policy-tests.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sb01-foundation-${{ github.sha }}
+          path: ${{ runner.temp }}/sb01
+          if-no-files-found: error

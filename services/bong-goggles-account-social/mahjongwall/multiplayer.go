@@ -32,7 +32,7 @@ func ProjectSeat(s MatchSnapshot,seat int)(SeatProjection,error){
   winner:=*h.Result.Winner
   if !validSeat(winner){return SeatProjection{},errState}
   p:=h.Players[winner];r:=&WinningReveal{Tiles:[]WinningFace{},Melds:[]PublicMeld{},Bonuses:facesOf(p.Bonuses)}
-  for _,id:=range p.Hand{r.Tiles=append(r.Tiles,WinningFace{Face:faceOf(id),Winning:id==h.Result.WinningID})}
+  for _,id:=range p.Hand{r.Tiles=append(r.Tiles,WinningFace{Face:faceOf(id),Winning:h.Result.WinningID!=nil&&id==*h.Result.WinningID})}
   for _,m:=range p.Melds{r.Melds=append(r.Melds,PublicMeld{m.Kind,facesOf(m.IDs),len(m.IDs)})}
   v.Reveal=r
  }

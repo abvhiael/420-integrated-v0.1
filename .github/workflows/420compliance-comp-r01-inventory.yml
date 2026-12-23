@@ -1,0 +1,71 @@
+name: 420Compliance COMP-R01 exact inventory
+on:
+  push:
+    branches: ['implementation/comp-r01-exact-inventory']
+    paths:
+      - 'tools/compliance-inventory/**'
+      - '.github/workflows/420compliance-comp-r01-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: comp-r01-inventory-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  exact-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BASELINE: 97dfe03002c40ac3faf180e5be8b48819d9ec51f
+      GOTOOLCHAIN: local
+      GO111MODULE: 'off'
+      GOPROXY: 'off'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - name: Verify exact tool checkout and frozen audited tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git cat-file -e "$BASELINE^{commit}"
+          git merge-base --is-ancestor "$BASELINE" HEAD
+          git diff --exit-code
+          mkdir -p /tmp/comp-r01-evidence
+          printf '%s\n' "$GITHUB_SHA" > /tmp/comp-r01-evidence/tool-sha.txt
+          git rev-parse "$BASELINE^{tree}" > /tmp/comp-r01-evidence/baseline-tree.txt
+          go version > /tmp/comp-r01-evidence/go-version.txt
+          python3 --version > /tmp/comp-r01-evidence/python-version.txt
+      - name: Install hash-pinned PostgreSQL grammar parser only
+        run: |
+          python3 -m venv /tmp/comp-r01-venv
+          /tmp/comp-r01-venv/bin/pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r tools/compliance-inventory/requirements.txt
+          /tmp/comp-r01-venv/bin/python -c 'import pglast; print(pglast.__version__)' > /tmp/comp-r01-evidence/postgresql-parser-version.txt
+      - name: Build Go AST reader and qualify scanner on isolated Git fixtures
+        run: |
+          set -euo pipefail
+          go build -trimpath -o /tmp/comp-r01-ast ./tools/compliance-inventory/ast.go
+          COMP_INVENTORY_HELPER=/tmp/comp-r01-ast /tmp/comp-r01-venv/bin/python tools/compliance-inventory/test_inventory.py -v 2>&1 | tee /tmp/comp-r01-evidence/fixture-tests.log
+      - name: Scan all objects in the exact audited commit and reconcile historical SHA-256 pins
+        run: |
+          set -euo pipefail
+          /tmp/comp-r01-venv/bin/python tools/compliance-inventory/inventory.py --repo . --target "$BASELINE" --helper /tmp/comp-r01-ast --out /tmp/comp-r01-evidence/inventory.json --expected-pins 561 --expect-baseline | tee /tmp/comp-r01-evidence/summary.json
+      - name: Hash evidence and retain exact qualification artifacts
+        if: always()
+        run: |
+          cd /tmp/comp-r01-evidence
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r01-exact-inventory-${{ github.sha }}
+          path: /tmp/comp-r01-evidence/
+          if-no-files-found: error
+          retention-days: 30

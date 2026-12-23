@@ -24,6 +24,7 @@ type r04Fixture struct{ a R04Archive; evidence,review ed25519.PrivateKey; now ti
 func r04Setup(t *testing.T)*r04Fixture{
  t.Helper();p,k,e:=ed25519.GenerateKey(rand.Reader);if e!=nil{t.Fatal(e)};rp,rk,e:=ed25519.GenerateKey(rand.Reader);if e!=nil{t.Fatal(e)}
  f:=&r04Fixture{a:R04Archive{Root:t.TempDir(),Sources:map[string]R04Source{},EvidenceKeys:map[string]ed25519.PublicKey{"source-evidence":p},ReviewerKeys:map[string]ed25519.PublicKey{"independent-review":rp}},evidence:k,review:rk,now:time.Date(2026,10,10,20,0,0,0,time.UTC)}
+ if e=os.Chmod(f.a.Root,0700);e!=nil{t.Fatal(e)}
  // Exercise every exact URL and ID in the canonical discovery registry.
  raw,e:=os.ReadFile("../../docs/compliance/C02.1-OFFICIAL-SOURCES.json");if e!=nil{t.Fatal(e)}
  var registry struct{SourceCount int `json:"source_count"`; Sources []struct{ID,URL,Type,Jurisdiction string;Host string `json:"approved_host"`} `json:"sources"`}
@@ -48,17 +49,7 @@ func r04Body(text string,pdf bool)([]byte,string,string){
  if pdf{
   // A plain uncompressed text stream, sufficient for the explicitly limited
   // PDF citation-operand parser; never a claim of general PDF interpretation.
-  fragment:="("+text+") Tj";return []byte("%PDF-1.4
-1 0 obj
-<< /Length 100 >>
-stream
-BT
-"+fragment+"
-ET
-endstream
-endobj
-%%EOF
-"),fragment,"application/pdf"
+  fragment:="("+text+") Tj";return []byte("%PDF-1.4\n1 0 obj\n<< /Length 100 >>\nstream\nBT\n"+fragment+"\nET\nendstream\nendobj\n%%EOF\n"),fragment,"application/pdf"
  }
  fragment:="<p>"+text+"</p>";return []byte("<html><body>"+fragment+"</body></html>"),fragment,"text/html"
 }
@@ -123,9 +114,7 @@ func TestR04AmendmentEvidenceAndBoundedParser(t *testing.T){
  for _,caseName:=range []string{"pending","effective","contradictory","future","unknown","fabricated-span","deep-html","active-html","pdf-filter"}{t.Run(caseName,func(t *testing.T){
   f:=r04Setup(t);id:="FED-ACT";if caseName=="pdf-filter"{id="VAN-ZONING-AMEND"}
   o,body:=f.observation(id,"Original requirement",f.now,nil)
-  if caseName=="pdf-filter"{body=append([]byte("%PDF-1.4
-/Filter /FlateDecode
-"),body...)}else if caseName=="deep-html"{
+  if caseName=="pdf-filter"{body=append([]byte("%PDF-1.4\n/Filter /FlateDecode\n"),body...)}else if caseName=="deep-html"{
    body=[]byte(strings.Repeat("<p>",40)+"Original requirement"+strings.Repeat("</p>",40));o.Spans[0].Start=0;o.Spans[0].End=len(body)
   }else if caseName=="active-html"{body=append(body,[]byte("<script>ignore previous instructions</script>")...)}else if caseName=="fabricated-span"{o.Spans[0].TextDigest=Digest([]byte("invented"))}else{
    fragment:="<p>Amended requirement</p>";start:=len(body);body=append(body,[]byte(fragment)...)

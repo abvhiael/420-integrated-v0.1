@@ -29,7 +29,7 @@ jobs:
           repo=os.environ["REPO"]
           root=pathlib.Path("qualification/ss18-pretestnet")
           root.mkdir(parents=True,exist_ok=True)
-          specs=[[51408736439,"67276e553b074ab956488291844bf218e460b935",17694584272,"ss18-capacity",1539,"1c8252964a50c736dfd22c384f691b7eb90db13410bcbbff5fbf78bd84d092c3","partial: admission, feed and media pass; EXPLAIN failed"],[51408736439,"67276e553b074ab956488291844bf218e460b935",17695821092,"ss18-reward-reconciliation",1318,"511977062c72e1372251ea535013a395ca333010fa8f22f47242c29b9f062bd4","pass"],[51408736439,"67276e553b074ab956488291844bf218e460b935",17693354555,"ss18-browser",1522012,"12622f492f9370b77248f7dd22a7ca9e14e8aabc5952d6d4f1de1385bc525973","pass"],[51409438154,"ffb15eedb30d0791cc30103ffe72dfa737a1ff29",17694843888,"ss18-capacity-correction",1172,"03731ca97865965b44ca5d0cac9b551cf872edf93c27cf39b69bb968e4cf2917","pass"],[51410816589,"8bad6dda131362314a5f2c6d2f4b357241b6721c",17694154818,"ss18-package",860,"8ce7cee2e5c3f4484da7623ae8e9dc681f58049a2e4b64d22cd5bc13cceb09f0","failed: previous release VCS binding before rollback"],[51411040460,"884abc338989423c696f89e5b8578a6617920140",17694298968,"ss18-media",748,"842d230f85e698859ed78f9cf2fb91691cf275fca1e027e7adb24827d3924a17","pass"]]
+          specs=[[51411962688,"0b1bdb420671d32157946be524e8fff3f3256544",17696258945,"ss18-recovery",28624,"f16de988e9f7fb1846c0d29a439bcf7104fd460ac677edc7f521bcaaa131c3ad","pass"],[51411483568,"5a071c32ae643b240a1b2427132500d99d0199f7",17696840303,"ss18-package",861,"87c5292230aee0f6d0d43d75f2cd8aa061452e348aa46fdf48c8daef625de328","failed: historical linked-worktree provenance"],[51412132838,"55ea2e445b66c9acc6c2a961c40d8b0c68630404",17696131943,"ss18-package",20735212,"a6767a765264bf738f2616ea1ecc37451f0ba8d975e13a47daf73ef7f2823fbd","partial: exact packages built; static root probe failed"],[51412947603,"8bbec3adb12b97ed9d57b7fa4aa9d0f68875faaa",17696279226,"ss18-package",20739778,"eb444b8cbeb1b8946d127193364f76c08669795402ba590433890b8cc77e3258","pass"]]
           sha=lambda data:hashlib.sha256(data).hexdigest()
           manifest_path=root/"manifest.json"
           records=json.loads(manifest_path.read_text())["artifacts"] if manifest_path.exists() else []
@@ -53,19 +53,35 @@ jobs:
                       assert re.fullmatch(r"[0-9a-f]{64}",h) and sha(z.read(n))==h
                       checked.append({"path":n,"sha256":h})
                   assert checked
+                  if name=="ss18-recovery" and disposition=="pass":
+                      assert json.loads(z.read("before.json"))==json.loads(z.read("restored.json"))
+                      assert json.loads(z.read("cold-restart.json"))["verified"] and json.loads(z.read("restore.json"))["verified"]
+                      assert sha(z.read("fixture.dump"))==json.loads(z.read("backup.json"))["sha256"]
                   if name=="ss18-package" and disposition=="pass":
                       candidate=json.loads(z.read("candidate-package.json"));package=z.read("candidate.tar.gz")
-                      assert candidate["source"]==source and sha(package)==candidate["sha256"] and len(package)==candidate["bytes"]
+                      assert candidate["source"]=="55ea2e445b66c9acc6c2a961c40d8b0c68630404" and sha(package)==candidate["sha256"] and len(package)==candidate["bytes"]
                       rm=z.read("candidate-manifest.json")
-                      assert candidate["release"]==source+"-"+sha(rm)
+                      assert candidate["release"]==candidate["source"]+"-"+sha(rm)
                       with tarfile.open(fileobj=io.BytesIO(package),mode="r:gz") as t:
                           assert t.extractfile("release.json").read()==rm
                           declared=json.loads(rm)["files"]
                           assert set(t.getnames())==set(declared)|{"release.json"}
                           for n,s in declared.items():assert sha(t.extractfile(n).read())==s["sha256"]
+                      previous=json.loads(z.read("previous-package.json"))
+                      assert previous["source"]=="85881247c66c9875e166657af3cb8f159a7b79ba"
+                      for label,record in (("candidate",candidate),("previous",previous)):
+                          payload=z.read(label+".tar.gz")
+                          assert sha(payload)==record["sha256"] and len(payload)==record["bytes"]
+                          inner=z.read(label+"-manifest.json")
+                          assert record["release"]==record["source"]+"-"+sha(inner)
+                          with tarfile.open(fileobj=io.BytesIO(payload),mode="r:gz") as t:
+                              assert t.extractfile("release.json").read()==inner
+                              declared=json.loads(inner)["files"]
+                              assert set(t.getnames())==set(declared)|{"release.json"}
+                              for n,v in declared.items():assert sha(t.extractfile(n).read())==v["sha256"]
                       recovery=json.loads(z.read("rollback.json"))
                       assert recovery["actual_service_processes"]==4 and recovery["rollback"] and recovery["forward_recovery"] and recovery["graceful_candidate_shutdown"]
-                      (root/"release-candidate.json").write_text(json.dumps({"source":source,"package":candidate,"archive_artifact_id":aid,"artifact_sha256":digest,"rollback":recovery},indent=2)+"\n")
+                      (root/"release-candidate.json").write_text(json.dumps({"source":candidate["source"],"rehearsal_source":source,"package":candidate,"previous_package":previous,"archive_artifact_id":aid,"artifact_sha256":digest,"rollback":recovery,"status":"frozen-pretestnet"},indent=2)+"\n")
               record={"id":aid,"run":run,"source":source,"name":name,"bytes":size,"sha256":digest,"disposition":disposition,"path":p.name,"members":checked}
               if aid in existing:assert existing[aid]==record
               else:records.append(record)
@@ -83,7 +99,7 @@ jobs:
           set -euo pipefail
           git fetch origin qualification-evidence
           python3 - <<'PY'
-          import hashlib, io, json, subprocess, zipfile
+          import hashlib, io, json, subprocess, tarfile, zipfile
           root="qualification/ss18-pretestnet/"
           read=lambda p:subprocess.check_output(["git","show","origin/qualification-evidence:"+root+p])
           manifest=json.loads(read("manifest.json"))
@@ -97,6 +113,18 @@ jobs:
               with zipfile.ZipFile(io.BytesIO(raw)) as z:
                   assert z.testzip() is None and z.read("source.txt").decode().strip()==r["source"]
                   for m in r["members"]:assert sha(z.read(m["path"]))==m["sha256"]
+          frozen=json.loads(read("release-candidate.json"))
+          r=next(x for x in manifest["artifacts"] if x["id"]==frozen["archive_artifact_id"])
+          with zipfile.ZipFile(io.BytesIO(read(r["path"]))) as z:
+              for label,record in (("candidate",frozen["package"]),("previous",frozen["previous_package"])):
+                  payload=z.read(label+".tar.gz")
+                  assert sha(payload)==record["sha256"] and len(payload)==record["bytes"]
+                  inner=z.read(label+"-manifest.json")
+                  assert record["release"]==record["source"]+"-"+sha(inner)
+                  with tarfile.open(fileobj=io.BytesIO(payload),mode="r:gz") as t:
+                      assert t.extractfile("release.json").read()==inner
+                      for n,v in json.loads(inner)["files"].items():assert sha(t.extractfile(n).read())==v["sha256"]
+          assert len(manifest["artifacts"])==10
           print(f"Verified remote Git objects: {len(manifest['artifacts'])} original ZIPs; {sum(len(r['members']) for r in manifest['artifacts'])} member checksums")
           PY
           git rev-parse origin/qualification-evidence

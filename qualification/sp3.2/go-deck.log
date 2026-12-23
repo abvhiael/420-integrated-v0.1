@@ -1,0 +1,16 @@
+=== RUN   TestCanonicalInventory
+--- PASS: TestCanonicalInventory (0.00s)
+=== RUN   TestOrderedDeal
+--- PASS: TestOrderedDeal (0.00s)
+=== RUN   TestSeededParity
+--- PASS: TestSeededParity (0.00s)
+=== RUN   TestUnbiasedSampling
+--- PASS: TestUnbiasedSampling (0.00s)
+=== RUN   TestRejectInvalidDeckAndSeat
+--- PASS: TestRejectInvalidDeckAndSeat (0.00s)
+=== RUN   TestRejectMalformedDeals
+--- PASS: TestRejectMalformedDeals (0.00s)
+=== RUN   TestSecureDealAndRotation
+--- PASS: TestSecureDealAndRotation (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/packages/spadesdeck	0.006s

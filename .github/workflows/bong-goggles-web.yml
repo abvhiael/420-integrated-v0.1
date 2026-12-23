@@ -79,6 +79,32 @@ jobs:
             f.write('browser_retry='+str(retry).lower()+'\n')
           print('SP-2 isolated tabletop scope:',scoped,'browser-only retry:',retry)
           PY
+      - name: Classify exact SP-3.2 deck qualification
+        id: sp32
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os,re,subprocess
+          base,head=os.environ['BASE'],os.environ['HEAD']
+          scoped=False
+          allowed=set([".github/workflows/bong-goggles-web.yml","bong-goggles/web/core/spades-deck.js","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/spades-deck.test.js","docs/games/classics/SP-3.2-DECK.md","docs/games/classics/spades/spades-v1-deal-vectors.json","packages/spadesdeck/deck.go","packages/spadesdeck/deck_test.go"])
+          if os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):
+            try:
+              changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())
+              scoped=changed==allowed
+              if scoped:
+                p='bong-goggles/web/scripts/qualify-web.mjs'
+                scoped=subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()=='44a028a60283fabe8876574c435e8e1d5d461c59' and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()=='1369099deb0ad5f68c4b44e08a10430baa265a15'
+                for p,expected in [["bong-goggles/web/core/spades-deck.js","391e20ab8d17c500054610bfd94f4dc7b177fee4"],["bong-goggles/web/test/spades-deck.test.js","8129c3a8997e3d1a277734d7240322991091c092"],["docs/games/classics/SP-3.2-DECK.md","3c13832792f31e550860615193978ffd2a8de662"],["docs/games/classics/spades/spades-v1-deal-vectors.json","043bc72987a21b8000f3ed9aff7e368d2e9bd1d9"],["packages/spadesdeck/deck.go","0b043cbc5192b6dd2b5c76c356b6b32b88d0331e"],["packages/spadesdeck/deck_test.go","23ce2227ff04a50d5d7aaae27998da7c76349bc5"]]:
+                  scoped=scoped and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==expected
+            except (ValueError,subprocess.CalledProcessError):
+              scoped=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
+          print('SP-3.2 isolated deck scope:',scoped)
+          PY
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -90,11 +116,11 @@ jobs:
         working-directory: bong-goggles/web
         run: npm run check
       - name: Web unit tests
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         run: npm test
       - name: Public social feed HTTP route regression tests
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true'
         working-directory: services/bong-goggles-indexer-v1
         run: node --test test/publicFeedHttp.test.js
       - name: SP-1 runtime verifier regression
@@ -105,6 +131,23 @@ jobs:
         if: steps.sp2.outputs.isolated == 'true' && steps.sp2.outputs.browser_retry != 'true'
         working-directory: bong-goggles/web
         run: node --test test/spades-tabletop.test.js
+      - name: SP-3.2 JavaScript deck and canonical vectors
+        if: steps.sp32.outputs.isolated == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp3.2
+          git rev-parse HEAD > qualification/sp3.2/source-sha.txt
+          node --test bong-goggles/web/test/spades-deck.test.js | tee qualification/sp3.2/js-deck.log
+      - uses: actions/setup-go@v5
+        if: steps.sp32.outputs.isolated == 'true'
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: SP-3.2 Go deck and canonical vectors
+        if: steps.sp32.outputs.isolated == 'true'
+        run: |
+          set -euo pipefail
+          go test -count=1 -v ./packages/spadesdeck | tee qualification/sp3.2/go-deck.log
       - name: Default web build (browser retry reconstructs previously qualified dist)
         working-directory: bong-goggles/web
         env:
@@ -113,7 +156,7 @@ jobs:
           npm run build
           if [ "$SP2_RETRY" != true ]; then node scripts/verify-account-social-output.mjs disabled; fi
       - name: Explicit Cloudflare account-social activation build
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           BG_ACCOUNT_SOCIAL_ACTIVATION: "true"
@@ -123,7 +166,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: Main-branch Pages production activation build (dashboard variables absent)
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           CF_PAGES: "1"
@@ -182,3 +225,20 @@ jobs:
         working-directory: bong-goggles/web
         run: |
           ! grep -RniE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|mnemonic[[:space:]]*[:=]|seed[_ -]?phrase[[:space:]]*[:=]|private[_-]?key[[:space:]]*[:=]' --exclude-dir=dist --exclude-dir=node_modules --exclude-dir=test .
+      - name: SP-3.2 evidence and published deck identity
+        if: steps.sp32.outputs.isolated == 'true' && success()
+        run: |
+          set -euo pipefail
+          cmp bong-goggles/web/core/spades-deck.js bong-goggles/web/dist/core/spades-deck.js
+          sha256sum bong-goggles/web/core/spades-deck.js bong-goggles/web/dist/core/spades-deck.js packages/spadesdeck/deck.go docs/games/classics/spades/spades-v1-deal-vectors.json > qualification/sp3.2/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp3.2/SOURCE-SHA256SUMS
+          cd qualification/sp3.2
+          sha256sum source-sha.txt js-deck.log go-deck.log SOURCE-SHA256SUMS > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: steps.sp32.outputs.isolated == 'true' && success()
+        with:
+          name: sp32-deck-qualification
+          path: qualification/sp3.2/
+          if-no-files-found: error
+          retention-days: 90

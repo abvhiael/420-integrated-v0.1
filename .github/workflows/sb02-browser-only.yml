@@ -1,0 +1,52 @@
+name: SB-02 corrective browser-only qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb02-browser']
+    paths:
+      - 'shutterbud/qualification/sb02-browser.py'
+      - '.github/workflows/sb02-browser-only.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preserve original successful qualification and stage identical browser inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          original=2bed1bb21af8c09eb5d26cc79674a8c8fc112b04
+          git diff --exit-code "$original" HEAD -- shutterbud/web shutterbud/manifest.json shutterbud/scripts/build.mjs shutterbud/qualification/policy.test.mjs docs/shutterbud/SHUTTERBUD-ARCHITECTURE.md docs/shutterbud/audit.json
+          mkdir -p "$RUNNER_TEMP/sb02-evidence"
+          node shutterbud/scripts/build.mjs "$RUNNER_TEMP/sb02-dist" > "$RUNNER_TEMP/sb02-evidence/staged-build.json"
+          cp qualification/sb02/INITIAL-RUN-EXCERPT.log "$RUNNER_TEMP/sb02-evidence/"
+          printf '%s\n' "$original" > "$RUNNER_TEMP/sb02-evidence/ORIGINAL-HEAD"
+          cp "$RUNNER_TEMP/sb02-dist/SHA256SUMS" "$RUNNER_TEMP/sb02-evidence/PUBLICATION-SHA256SUMS"
+      - name: Install isolated Chromium qualification
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Outstanding responsive browser qualification
+        run: |
+          set -euo pipefail
+          export SB_DIST="$RUNNER_TEMP/sb02-dist" SB_EVIDENCE="$RUNNER_TEMP/sb02-evidence"
+          python shutterbud/qualification/sb02-browser.py | tee "$SB_EVIDENCE/browser-tests.txt"
+          git rev-parse HEAD > "$SB_EVIDENCE/HEAD"
+          (cd "$SB_EVIDENCE" && sha256sum -- * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sb02-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/sb02-evidence
+          if-no-files-found: error

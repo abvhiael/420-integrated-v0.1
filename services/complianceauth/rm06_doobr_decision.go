@@ -38,6 +38,7 @@ type RM06Resolved struct {
  RequestBinding string
  StageState DOOBrStageState
  RecoveryState DOOBrRecoveryState
+ Assessment *R05Resolved
 }
 // Implemented by the independently approved Compliance evidence/active-policy
 // resolver, not a caller-provided policy or client claims. Its binding must
@@ -48,6 +49,7 @@ type RM06Resolver interface {
 // This independent authority checks the current emergency and operational
 // approval gates. Safety may be considered separately only by this authority;
 // an unavailable or indeterminate decision is an error.
+type RM06PolicyPreparation interface{PrepareDOOBr(context.Context,RM06Request,RM06Resolved)error}
 type RM06OperationalGate interface {
  VerifyDOOBrOperation(context.Context,RM06Request,PublicationFence,time.Time)error
 }
@@ -79,6 +81,7 @@ type RM06Envelope struct {
 }
 type RM06API struct {
  Resolver RM06Resolver
+ Preparation RM06PolicyPreparation
  Evaluator EvaluationService
  Publications interface{ Load(context.Context,string)(PublicationFence,error) }
  Operational RM06OperationalGate
@@ -136,9 +139,15 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
   current,err:=a.Publications.Load(ctx,a.PublicationScope)
   if err!=nil||current!=x.Fence||!ValidPublicationFence(current,at)||
    a.Operational.VerifyDOOBrOperation(ctx,r,current,at)!=nil{return ErrPublicationStale}
+  // The authority call may block while another instance publishes.
+  after,e:=a.Publications.Load(ctx,a.PublicationScope);if e!=nil||!r03SameFence(after,x.Fence)||ctx.Err()!=nil{return ErrPublicationStale}
   return nil
  }
  if check(now)!=nil{return zero,ErrUnavailable}
+ // The configured profile never permits an ordinary action to bypass its
+ // independently signed jurisdiction assessment. Safety recovery remains
+ // separately scoped and must pass the existing independent safety gate.
+ if a.Preparation!=nil&&r.Stage!="RECOVERY"{if a.Preparation.PrepareDOOBr(ctx,r,x)!=nil{return zero,ErrUnauthorized}}else if a.Preparation==nil&&x.Assessment!=nil{return zero,ErrUnauthorized}
  if stage,ok:=rm06Milestones[r.Action];ok{
   old:=x.StageState
   if old.TenantID!=r.TenantID||old.OrderID!=r.OrderID||old.Revision!=r.ExpectedRevision||

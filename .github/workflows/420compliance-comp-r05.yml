@@ -1,0 +1,139 @@
+name: 420Compliance COMP-R05 deterministic policy engine qualification
+on:
+  push:
+    branches: ['implementation/comp-r05-policy-engine']
+    paths:
+      - 'services/complianceauth/r05_*.go'
+      - 'services/complianceauth/authority_graph*.go'
+      - 'services/complianceauth/temporal_policy*.go'
+      - 'services/complianceauth/policy_*.go'
+      - 'services/complianceauth/federal_product_candidate*.go'
+      - 'services/complianceauth/bc_delivery_*.go'
+      - 'services/complianceauth/vancouver_business_matrix*.go'
+      - 'services/complianceauth/travel_policy_pack*.go'
+      - 'services/complianceauth/evaluator*.go'
+      - 'services/complianceauth/r03_runtime*.go'
+      - 'services/complianceauth/rm06_doobr_decision*.go'
+      - '.github/workflows/420compliance-comp-r05.yml'
+permissions:
+  contents: read
+concurrency:
+  group: comp-r05-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  policy-engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      recovery:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R05_OUT: /tmp/comp-r05
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+      COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-app-ca.crt&connect_timeout=5'
+      COMP_R03_RECOVERY_POSTGRES_DSN: 'postgres://compliance_test:compliance_test@127.0.0.1:5433/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-recovery-ca.crt&connect_timeout=5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact candidate and checksummed toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R05_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R05_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth compliance/web cmd/420compliance go.mod go.sum .github/workflows/420compliance-comp-r05.yml > "$COMP_R05_OUT/source-tree.txt"
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.2.linux-amd64.tar.gz -o /tmp/r03-go.tar.gz
+          printf '%s  %s\n' 'ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5' /tmp/r03-go.tar.gz | sha256sum -c -
+          mkdir /tmp/r03-toolchain
+          tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
+          echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
+      - name: Separate certificate-verified disposable PostgreSQL primaries
+        env:
+          PG_APPLICATION: ${{ job.services.postgres.id }}
+          PG_RECOVERY: ${{ job.services.recovery.id }}
+        run: |
+          set -euo pipefail
+          for pair in "app:$PG_APPLICATION" "recovery:$PG_RECOVERY"; do
+            name="${pair%%:*}"; service="${pair#*:}"
+            openssl req -x509 -newkey rsa:2048 -nodes -keyout "/tmp/r03-$name-server.key" -out "/tmp/r03-$name-ca.crt" -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+            docker cp "/tmp/r03-$name-server.key" "$service:/var/lib/postgresql/data/server.key"
+            docker cp "/tmp/r03-$name-ca.crt" "$service:/var/lib/postgresql/data/server.crt"
+            docker exec --user root "$service" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+            docker exec --user root "$service" chmod 600 /var/lib/postgresql/data/server.key
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
+            for attempt in 1 2 3 4 5; do
+              if docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then break; fi
+              sleep 1
+            done
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SELECT system_identifier FROM pg_control_system()' >> "$COMP_R05_OUT/cluster-identifiers.txt"
+          done
+          test "$(sort -u "$COMP_R05_OUT/cluster-identifiers.txt" | wc -l)" -eq 2
+      - name: Module integrity and focused static checks
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.27.2
+          go version > "$COMP_R05_OUT/go-version.txt"
+          go mod download
+          go mod verify | tee "$COMP_R05_OUT/module-verification.txt"
+          go vet ./cmd/420compliance ./services/complianceauth
+      - name: Deterministic engine, candidate packs and directly affected authorization races
+        run: |
+          set -euo pipefail
+          pattern='^(TestR05.*|TestC031AuthorityGraphBoundaries|TestC032PolicySchemaFailClosed|TestC033TemporalLegalAndKnowledgeTime|TestC034ReviewedPolicyComposition|TestC035DeterministicBoundedPolicy|TestC037BoundDecisionReceiptReplayAndStages|TestC0310AdversarialCrossLayer|TestC0311EngineLevel2ReplayAndCarrierBoundary|TestC043FederalProductCandidateBoundaries|TestC044BCDeliveryClassMatrix|TestC045VancouverSeparateBusinessPermissions|TestC046BCDeliveryJourneyAdversarial|TestC047TravelCoverageBoundaries|TestC0410CorrectionSupersessionAndHistory|TestC0411BCVancouverMilestoneIntegration|TestEvaluatorFailsClosed|TestRM06SignedDecisionAndWire|TestRM06DenyOutageRevocationAndConflict|TestRM06StagesAndIndependentSafety)$'
+          go test -race ./services/complianceauth -list "$pattern" > "$COMP_R05_OUT/test-list.txt"
+          go test -race -json -count=1 ./services/complianceauth -run "$pattern" | tee "$COMP_R05_OUT/test-results.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib,re
+          p=pathlib.Path(os.environ["COMP_R05_OUT"])
+          expected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}
+          events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
+          passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
+          assert len(expected)==25 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
+          assert {"TestR05DeterministicPolicyCompositionReplay","TestR05TemporalJurisdictionAndMandatoryEvidence","TestR05DeliveryFederalTravelAndQuantity","TestR05PublicationRaceAndCorrectionHistory","TestR05EvaluatorOrderAndDuplicateRules","TestR05ConfiguredRuntimeAndPublicationRace"}<=expected
+          assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
+          (p/"test-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"scope":"deterministic repository policy engine; signed fixtures and actual protected PostgreSQL runtime; no current-law approval","implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
+          print("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")
+          PY
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R05_OUT"
+          cd "$COMP_R05_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r05-policy-engine-${{ github.sha }}
+          path: /tmp/comp-r05/
+          if-no-files-found: error
+          retention-days: 30

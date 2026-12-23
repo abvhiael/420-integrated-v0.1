@@ -1,0 +1,19 @@
+{
+  "qualified_sha": "58ea33de2c156ec4b0adf5f3f2ccc4170dced00f",
+  "run_id": 51435523998,
+  "job_id": 158939176247,
+  "artifact_id": 17706760610,
+  "artifact_size": 859,
+  "artifact_sha256": "cf89a4422a6950d7df3d0ee6178aecf7ff7932df65e643ee7c513b39452cd979",
+  "workflow_conclusion": "success",
+  "job_conclusion": "success",
+  "tests": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "source_audit": "success",
+  "verification": "Downloaded original ZIP, verified SHA-256 against GitHub upload log and metadata, extracted three original entries and checked internal SHA256SUMS. Repository readback pending.",
+  "source": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51435523998"
+}

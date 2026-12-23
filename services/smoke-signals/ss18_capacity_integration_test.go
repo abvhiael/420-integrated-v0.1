@@ -6,6 +6,9 @@ import(
  "bytes"
  "context"
  "fmt"
+ "image"
+ "image/png"
+ "math/rand"
  "net/http/httptest"
  "sort"
  "strings"
@@ -79,10 +82,11 @@ func TestSS18MediaCapacity(t *testing.T){
  ctx,cancel:=context.WithTimeout(context.Background(),2*time.Minute);defer cancel()
  db:=ss04DB(t);g,e:=gateway.New(gateway.Config{AppID:AppID,DB:db,ClientSecret:bytes.Repeat([]byte{7},32),SessionKey:bytes.Repeat([]byte{8},32),TrustedTLSProxy:true});if e!=nil{t.Fatal(e)}
  h,e:=New(db,g);if e!=nil{t.Fatal(e)}
- raw:=ss07PNG(t);type asset struct{a,id,p string};items:=make([]asset,4)
+ // Incompressible, deterministic fixture exercises multiple persisted chunks.
+ im:=image.NewNRGBA(image.Rect(0,0,512,512));rng:=rand.New(rand.NewSource(420));if _,e=rng.Read(im.Pix);e!=nil{t.Fatal(e)};for i:=3;i<len(im.Pix);i+=4{im.Pix[i]=255};var encoded bytes.Buffer;if e=png.Encode(&encoded,im);e!=nil{t.Fatal(e)};raw:=encoded.Bytes();if len(raw)<=3*256*1024{t.Fatal("fixture does not span four chunks",len(raw))};type asset struct{a,id,p string};items:=make([]asset,4)
  for i:=range items{a:=ss04Profile(t,db,true);p:=ss04Draft(t,db,a,"public","media capacity");id:=ss04ID(t);if e=h.startUpload(ctx,a,p.ID,UploadInput{ID:id,MIME:"image/png",Size:len(raw),SHA256:digestBytes(raw),Alt:"capacity fixture"});e!=nil{t.Fatal(e)};items[i]=asset{a,id,p.ID}}
  var wg sync.WaitGroup;errs:=make(chan error,4)
- for _,v:=range items{wg.Add(1);go func(v asset){defer wg.Done();if n,e:=h.uploadChunk(ctx,v.a,v.id,0,raw);e!=nil||n!=len(raw){errs<-fmt.Errorf("chunk %d: %v",n,e)}}(v)};wg.Wait();close(errs);for e:=range errs{t.Error(e)};if t.Failed(){return}
+ for _,v:=range items{wg.Add(1);go func(v asset){defer wg.Done();for offset:=0;offset<len(raw);{end:=offset+256*1024;if end>len(raw){end=len(raw)};n,e:=h.uploadChunk(ctx,v.a,v.id,offset,raw[offset:end]);if e!=nil||n!=end{errs<-fmt.Errorf("chunk %d: %v",n,e);return};offset=n}}(v)};wg.Wait();close(errs);for e:=range errs{t.Error(e)};if t.Failed(){return}
  // Two scanners at a time is the existing explicit sanitizer envelope.
  for i:=0;i<len(items);i+=2{errs:=make(chan error,2);begin:=time.Now();for _,v:=range items[i:i+2]{wg.Add(1);go func(v asset){defer wg.Done();errs<-h.finishUpload(ctx,v.a,v.id)}(v)};wg.Wait();close(errs);for e:=range errs{if e!=nil{t.Fatal(e)}};if time.Since(begin)>45*time.Second{t.Fatal("media processing target exceeded")}}
  for _,v:=range items{s,e:=h.Signal(ctx,v.a,v.p);if e!=nil{t.Fatal(e)};ss04Publish(t,db,v.a,s)}
@@ -90,5 +94,5 @@ func TestSS18MediaCapacity(t *testing.T){
   w:=httptest.NewRecorder();r:=httptest.NewRequest("GET",Origin+"/api/v1/rich/uploads/"+v.id+"/content",nil);h.ServeHTTP(w,r)
   var hash string;if e:=db.QueryRowContext(ctx,"SELECT content_sha FROM smoke_signals.rich_uploads WHERE id=$1",v.id).Scan(&hash);e!=nil||w.Code!=200||digestBytes(w.Body.Bytes())!=hash{errs<-fmt.Errorf("media read %d: %v",w.Code,e)}
  }(v)};wg.Wait();close(errs);for e:=range errs{t.Error(e)};if time.Since(begin)>5*time.Second{t.Fatal("media retrieval target exceeded")}
- t.Logf("SS18_MEDIA concurrent_uploads=4 concurrent_scanners=2 concurrent_retrievals=4 retrieval_batch_ms=%d",time.Since(begin).Milliseconds())
+ t.Logf("SS18_MEDIA concurrent_uploads=4 concurrent_scanners=2 concurrent_retrievals=4 input_bytes_per_asset=%d aggregate_input_bytes=%d retrieval_batch_ms=%d",len(raw),4*len(raw),time.Since(begin).Milliseconds())
 }

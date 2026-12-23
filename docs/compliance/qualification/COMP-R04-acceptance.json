@@ -1,0 +1,147 @@
+{
+  "schema": "420compliance-comp-r04-acceptance/v1",
+  "milestone": "COMP-R04",
+  "status": "QUALIFIED_CONTROLLED_SOURCE_LIFECYCLE_READY_FOR_MERGE",
+  "scope": "DETERMINISTIC_AUDITABLE_SOURCE_PREPARATION_CONTROLLED_FIXTURES",
+  "qualified_sha": "c6f7a29f03327adb71b3a0bfbc9aa27c07b895a0",
+  "criteria": [
+    {
+      "id": "R04-Q01",
+      "criterion": "Federal regulatory source ingestion",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "FED-ACT and FED-REG exact registered URLs; controlled transport, signed provenance, replay and export"
+    },
+    {
+      "id": "R04-Q02",
+      "criterion": "British Columbia legislation and licensing",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "BC-ACT, BC-LIC-REG, BC-CTL-REG, BC-STORE-HANDBOOK and BC-DELIVERY"
+    },
+    {
+      "id": "R04-Q03",
+      "criterion": "Vancouver bylaws and permissions",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "VAN-LIC, VAN-APPLY, VAN-ZONING-AMEND; bounded PDF citation fixture"
+    },
+    {
+      "id": "R04-Q04",
+      "criterion": "Indigenous and venue-specific authority scope",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Explicit non-operational FIX-NATION and FIX-VENUE; no geographic inference or positive authority from private restrictions"
+    },
+    {
+      "id": "R04-Q05",
+      "criterion": "Immutable snapshots and provenance",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Exclusive fsynced local record, signed digest, exact source, issuer, chain and head witness; restart and tamper denial; not distributed WORM"
+    },
+    {
+      "id": "R04-Q06",
+      "criterion": "Authenticity, effective dates and amendments",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Source-specific signer, bounded exact citations; pending, effective, future, unknown and competing amendments"
+    },
+    {
+      "id": "R04-Q07",
+      "criterion": "Redirect and SSRF protections",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Actual dial allowlist; reserved address ranges, redirect and unsafe URI denial; controlled transport"
+    },
+    {
+      "id": "R04-Q08",
+      "criterion": "Bounded downloads and parsing",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Body/header limits, compression denial, bounded HTML fragments/PDF literal operands, active and unsupported format quarantine"
+    },
+    {
+      "id": "R04-Q09",
+      "criterion": "Tampering, duplicates and stale data",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Raw/metadata/issuer tampering, concurrent exact replay, conflicting replay, external head witness, 304 not renewing raw freshness"
+    },
+    {
+      "id": "R04-Q10",
+      "criterion": "Contradictory and unavailable sources",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Missing/outage/stale source review, conflict escalation and change comparison after outage"
+    },
+    {
+      "id": "R04-Q11",
+      "criterion": "Change detection, reviewer queues and evidence exports",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Case-sensitive changes, status/amendment shifts, deterministic deduplication, durable signed acknowledgment and restricted digest-verified export"
+    },
+    {
+      "id": "R04-Q12",
+      "criterion": "AI proposal provenance and independent review",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Exact locator and source text; model/prompt/input/record digests, persisted untrusted proposal; never authorizes publication"
+    }
+  ],
+  "qualification": {
+    "distinct_top_level": 14,
+    "subtests": 56,
+    "required_skipped": 0,
+    "source_families": 12,
+    "canonical_discovery_sources": 10,
+    "synthetic_explicit_scope_fixtures": 2,
+    "final": {
+      "run": 51388455689,
+      "job": 158776465096,
+      "artifact": 17685642686,
+      "top_level": 4,
+      "subtests": 21,
+      "zip_sha256": "029a00187d65dc33351227b1001ab9d1c104fecdb52fd222e49c3d32a19de3a2"
+    },
+    "inherited": {
+      "implementation_sha": "6488d8b83f03511416bcd03175b4914b4fd3ec5a",
+      "run": 51387537577,
+      "job": 158773218214,
+      "artifact": 17686136334,
+      "top_level": 10,
+      "subtests": 35,
+      "zip_sha256": "e85ba3cdc229f76a1a3da25f0288e0c0c7d9a983fb97d4b990f066d6428ea6cd",
+      "inheritance": "Exact shared source unchanged; original failed transport tests superseded by the final scoped run."
+    },
+    "static_failure": {
+      "run": 51386976773,
+      "job": 158771266822,
+      "artifact": 17686545163,
+      "zip_sha256": "8afdd53cbd34dba24a88b6d367ba156ebf4a2d287104bd10af006d3f90e03606",
+      "disposition": "Malformed fixture literals corrected; no tests executed."
+    },
+    "archive": {
+      "commit": "839712b2185c06920d2fb91097ddf2d53400184e",
+      "path": "qualification/c6f7a29f03327adb71b3a0bfbc9aa27c07b895a0/comp-r04",
+      "retention_run": 51389383114,
+      "retention_job": 158779656566,
+      "original_internal_checksums": 20,
+      "outer_checksums": 36,
+      "independent_zip_readback": "ALL_THREE_SHA256_MATCH",
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "boundaries": {
+    "actual_current_law_collection": "C09.3_OPEN",
+    "live_source_specific_parser_and_authority": "NOT_DEPLOYED",
+    "parser_scope": "Bounded HTML citation fragments and uncompressed ASCII PDF literal text-show operands; unsupported formats quarantine",
+    "archive_scope": "Local append-only replay; independent external head and deployed immutable object storage still required",
+    "legal_review": "INDEPENDENT_HUMAN_REVIEW_REQUIRED",
+    "policy_activation": false,
+    "production_enabled": false,
+    "full_disaster_recovery": "OPEN",
+    "external_c09_c10": "OPEN"
+  },
+  "ci": {
+    "qualification_runs": [
+      51386976773,
+      51387537577,
+      51388455689
+    ],
+    "archive_only_run": 51389383114,
+    "manual_dispatches": 0,
+    "shared_results_reused": true,
+    "unrelated_github_actions": "NONE_OBSERVED",
+    "external_cloudflare": "Automatic branch builds observed; no cancellation or configuration connector available."
+  }
+}

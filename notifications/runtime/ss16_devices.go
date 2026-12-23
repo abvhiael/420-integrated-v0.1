@@ -44,11 +44,11 @@ type SmokeDeviceReceipt struct{
  Signature []byte `json:"signature"`
 }
 var ssDigest=regexp.MustCompile("^[0-9a-f]{64}$")
-var ssFCM=regexp.MustCompile("^[A-Za-z0-9_:-]{20,2048}$")
+var ssFCM=regexp.MustCompile("^[A-Za-z0-9_:-]+$")
 var ssAPNS=regexp.MustCompile("^[0-9a-f]{32,256}$")
 func(q SmokeDeviceRequest)Valid()bool{
  if (q.Operation!="register"&&q.Operation!="unregister")||!smokeUUID.MatchString(q.Recipient)||!smokeUUID.MatchString(q.Installation)||!ssDigest.MatchString(q.SessionDigest){return false}
- return q.Platform=="android"&&ssFCM.MatchString(q.Token)||q.Platform=="ios"&&len(q.Token)%2==0&&ssAPNS.MatchString(q.Token)
+ return q.Platform=="android"&&len(q.Token)>=20&&len(q.Token)<=2048&&ssFCM.MatchString(q.Token)||q.Platform=="ios"&&len(q.Token)%2==0&&ssAPNS.MatchString(q.Token)
 }
 func deviceDigest(q SmokeDeviceRequest)string{raw,_:=json.Marshal(q);d:=sha256.Sum256(raw);return hex.EncodeToString(d[:])}
 func deviceReceiptBytes(digest,status string)[]byte{return []byte("420/smoke-device/v1\n"+digest+"\n"+status)}

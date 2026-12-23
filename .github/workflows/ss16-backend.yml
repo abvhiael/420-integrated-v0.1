@@ -1,8 +1,8 @@
-name: SS-16 backend and recovery qualification
+name: SS-16 backend and recovery qualification — token validation correction
 on:
   push:
     branches: ['feature/smoke-signals-ss16']
-    paths: ['.github/workflows/ss16-backend.yml']
+    paths: ['.github/workflows/ss16-backend.yml','notifications/runtime/ss16_devices.go']
 permissions:
   contents: read
 jobs:

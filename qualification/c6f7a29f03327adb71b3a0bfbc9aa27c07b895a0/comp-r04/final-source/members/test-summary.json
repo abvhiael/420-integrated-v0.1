@@ -1,0 +1,34 @@
+{
+  "top_level": [
+    "TestR04AllRegisteredSourceFamiliesAndReview",
+    "TestR04AmendmentEvidenceAndBoundedParser",
+    "TestR04ChangeOutageConditionalFreshnessAndConflict",
+    "TestR04ProvenanceTamperingReplayAndAI"
+  ],
+  "subtests": [
+    "TestR04AllRegisteredSourceFamiliesAndReview/BC-ACT",
+    "TestR04AllRegisteredSourceFamiliesAndReview/BC-CTL-REG",
+    "TestR04AllRegisteredSourceFamiliesAndReview/BC-DELIVERY",
+    "TestR04AllRegisteredSourceFamiliesAndReview/BC-LIC-REG",
+    "TestR04AllRegisteredSourceFamiliesAndReview/BC-STORE-HANDBOOK",
+    "TestR04AllRegisteredSourceFamiliesAndReview/FED-ACT",
+    "TestR04AllRegisteredSourceFamiliesAndReview/FED-REG",
+    "TestR04AllRegisteredSourceFamiliesAndReview/FIX-NATION",
+    "TestR04AllRegisteredSourceFamiliesAndReview/FIX-VENUE",
+    "TestR04AllRegisteredSourceFamiliesAndReview/VAN-APPLY",
+    "TestR04AllRegisteredSourceFamiliesAndReview/VAN-LIC",
+    "TestR04AllRegisteredSourceFamiliesAndReview/VAN-ZONING-AMEND",
+    "TestR04AmendmentEvidenceAndBoundedParser/active-html",
+    "TestR04AmendmentEvidenceAndBoundedParser/contradictory",
+    "TestR04AmendmentEvidenceAndBoundedParser/deep-html",
+    "TestR04AmendmentEvidenceAndBoundedParser/effective",
+    "TestR04AmendmentEvidenceAndBoundedParser/fabricated-span",
+    "TestR04AmendmentEvidenceAndBoundedParser/future",
+    "TestR04AmendmentEvidenceAndBoundedParser/pdf-filter",
+    "TestR04AmendmentEvidenceAndBoundedParser/pending",
+    "TestR04AmendmentEvidenceAndBoundedParser/unknown"
+  ],
+  "skipped": 0,
+  "scope": "controlled fixtures only; actual current-law source collection remains C09.3; no policy activation",
+  "implementation_sha": "c6f7a29f03327adb71b3a0bfbc9aa27c07b895a0"
+}

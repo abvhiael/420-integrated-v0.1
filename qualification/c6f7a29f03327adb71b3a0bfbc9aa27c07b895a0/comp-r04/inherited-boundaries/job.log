@@ -1,0 +1,693 @@
+﻿2026-12-23T16:56:03.5620106Z Current runner version: '2.338.2'
+2026-12-23T16:56:03.5641984Z ##[group]Runner Image Provisioner
+2026-12-23T16:56:03.5642705Z Hosted Compute Agent
+2026-12-23T16:56:03.5643182Z Version: 20261111.635
+2026-12-23T16:56:03.5643834Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-23T16:56:03.5644440Z Build Date: 2026-11-11T01:49:01Z
+2026-12-23T16:56:03.5645082Z Worker ID: {5ee6808d-70fb-4f24-aa32-eb19f5e737c2}
+2026-12-23T16:56:03.5645688Z Region: eastus2
+2026-12-23T16:56:03.5646136Z Cloud: Azure
+2026-12-23T16:56:03.5646909Z ##[endgroup]
+2026-12-23T16:56:03.5648145Z ##[group]Operating System
+2026-12-23T16:56:03.5648747Z Ubuntu
+2026-12-23T16:56:03.5649219Z 24.04.5
+2026-12-23T16:56:03.5649664Z LTS
+2026-12-23T16:56:03.5650547Z ##[endgroup]
+2026-12-23T16:56:03.5651011Z ##[group]Runner Image
+2026-12-23T16:56:03.5651576Z Image: ubuntu-24.04
+2026-12-23T16:56:03.5652078Z Version: 20261129.29.1
+2026-12-23T16:56:03.5653168Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-23T16:56:03.5654431Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-23T16:56:03.5655276Z ##[endgroup]
+2026-12-23T16:56:03.5656216Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T16:56:03.5658401Z Contents: read
+2026-12-23T16:56:03.5658936Z Metadata: read
+2026-12-23T16:56:03.5659456Z ##[endgroup]
+2026-12-23T16:56:03.5661367Z Secret source: Actions
+2026-12-23T16:56:03.5662187Z Cache mode: write
+2026-12-23T16:56:03.5662893Z Prepare workflow directory
+2026-12-23T16:56:03.6088059Z Prepare all required actions
+2026-12-23T16:56:03.6145966Z Getting action download info
+2026-12-23T16:56:03.9320588Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T16:56:04.0725699Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-23T16:56:04.2513458Z Complete job name: source-lifecycle
+2026-12-23T16:56:04.3208357Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T16:56:04.3209275Z with:
+2026-12-23T16:56:04.3209696Z   ref: 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:56:04.3210207Z   fetch-depth: 1
+2026-12-23T16:56:04.3210604Z   persist-credentials: false
+2026-12-23T16:56:04.3211066Z   repository: abvhiael/420-integrated-v0.1
+2026-12-23T16:56:04.3214720Z   token: ***
+2026-12-23T16:56:04.3215107Z   ssh-strict: true
+2026-12-23T16:56:04.3215493Z   ssh-user: git
+2026-12-23T16:56:04.3215860Z   clean: true
+2026-12-23T16:56:04.3216260Z   sparse-checkout-cone-mode: true
+2026-12-23T16:56:04.3216852Z   fetch-tags: false
+2026-12-23T16:56:04.3217251Z   show-progress: true
+2026-12-23T16:56:04.3217638Z   lfs: false
+2026-12-23T16:56:04.3218006Z   submodules: false
+2026-12-23T16:56:04.3218397Z   set-safe-directory: true
+2026-12-23T16:56:04.3218851Z   allow-unsafe-pr-checkout: false
+2026-12-23T16:56:04.3219475Z env:
+2026-12-23T16:56:04.3219968Z   EXPECTED_SHA: 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:56:04.3220511Z   COMP_R04_OUT: /tmp/comp-r04
+2026-12-23T16:56:04.3220937Z   GOTOOLCHAIN: local
+2026-12-23T16:56:04.3221324Z   GOSUMDB: sum.golang.org
+2026-12-23T16:56:04.3221761Z   GOPROXY: https://proxy.golang.org
+2026-12-23T16:56:04.3222251Z   GOFLAGS: -mod=readonly
+2026-12-23T16:56:04.3222648Z ##[endgroup]
+2026-12-23T16:56:04.5877388Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-23T16:56:04.5879662Z ##[group]Getting Git version info
+2026-12-23T16:56:04.5881076Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-23T16:56:04.5883072Z [command]/usr/bin/git version
+2026-12-23T16:56:04.5989139Z git version 2.56.1
+2026-12-23T16:56:04.6011740Z ##[endgroup]
+2026-12-23T16:56:04.6022109Z Temporarily overriding HOME='/home/runner/work/_temp/d91597be-0fda-45de-9a74-c1e1ce556878' before making global git config changes
+2026-12-23T16:56:04.6025236Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T16:56:04.6031252Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T16:56:04.6086173Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-23T16:56:04.6091700Z ##[group]Determining repository object format
+2026-12-23T16:56:04.6093791Z ##[endgroup]
+2026-12-23T16:56:04.6095138Z ##[group]Initializing the repository
+2026-12-23T16:56:04.6098470Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T16:56:04.6278820Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T16:56:04.6298885Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T16:56:04.6301972Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T16:56:04.6330592Z hint: call:
+2026-12-23T16:56:04.6334132Z hint:
+2026-12-23T16:56:04.6335332Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T16:56:04.6336878Z hint:
+2026-12-23T16:56:04.6338295Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T16:56:04.6340157Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T16:56:04.6341583Z hint:
+2026-12-23T16:56:04.6342142Z hint: 	git branch -m <name>
+2026-12-23T16:56:04.6342880Z hint:
+2026-12-23T16:56:04.6344063Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T16:56:04.6346477Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-23T16:56:04.6350575Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-23T16:56:04.6368820Z ##[endgroup]
+2026-12-23T16:56:04.6370225Z ##[group]Disabling automatic garbage collection
+2026-12-23T16:56:04.6371888Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T16:56:04.6439994Z ##[endgroup]
+2026-12-23T16:56:04.6442042Z ##[group]Setting up auth
+2026-12-23T16:56:04.6443244Z Removing SSH command configuration
+2026-12-23T16:56:04.6446236Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T16:56:04.6500085Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T16:56:04.6886371Z Removing HTTP extra header
+2026-12-23T16:56:04.6891498Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T16:56:04.6936288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T16:56:04.7156763Z Removing includeIf entries pointing to credentials config files
+2026-12-23T16:56:04.7161412Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T16:56:04.7201841Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T16:56:04.7420020Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-463d41d4-36c3-42a5-b755-3a9fc00a2f52.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T16:56:04.7464433Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path /home/runner/work/_temp/git-credentials-463d41d4-36c3-42a5-b755-3a9fc00a2f52.config
+2026-12-23T16:56:04.7501335Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-463d41d4-36c3-42a5-b755-3a9fc00a2f52.config
+2026-12-23T16:56:04.7543362Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-463d41d4-36c3-42a5-b755-3a9fc00a2f52.config
+2026-12-23T16:56:04.7586226Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-463d41d4-36c3-42a5-b755-3a9fc00a2f52.config
+2026-12-23T16:56:04.7624448Z ##[endgroup]
+2026-12-23T16:56:04.7625263Z ##[group]Fetching the repository
+2026-12-23T16:56:04.7630674Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:56:47.7377913Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-23T16:56:47.7383008Z  * branch              6488d8b83f03511416bcd03175b4914b4fd3ec5a -> FETCH_HEAD
+2026-12-23T16:56:47.7385636Z [command]/usr/bin/git rev-parse --verify --quiet 6488d8b83f03511416bcd03175b4914b4fd3ec5a^{object}
+2026-12-23T16:56:47.7419964Z 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:56:47.7423948Z ##[endgroup]
+2026-12-23T16:56:47.7424653Z ##[group]Determining the checkout info
+2026-12-23T16:56:47.7425856Z ##[endgroup]
+2026-12-23T16:56:47.7430041Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T16:56:47.7659989Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T16:56:47.7701362Z ##[group]Checking out the ref
+2026-12-23T16:56:47.7705304Z [command]/usr/bin/git checkout --progress --force 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:56:48.8124698Z Updating files:  15% (3196/20716)
+2026-12-23T16:56:48.8594444Z Updating files:  16% (3315/20716)
+2026-12-23T16:56:48.8698314Z Updating files:  17% (3522/20716)
+2026-12-23T16:56:48.8808163Z Updating files:  18% (3729/20716)
+2026-12-23T16:56:48.9041639Z Updating files:  19% (3937/20716)
+2026-12-23T16:56:49.2446276Z Updating files:  20% (4144/20716)
+2026-12-23T16:56:49.4401624Z Updating files:  21% (4351/20716)
+2026-12-23T16:56:49.7475790Z Updating files:  22% (4558/20716)
+2026-12-23T16:56:49.7919666Z Updating files:  23% (4765/20716)
+2026-12-23T16:56:49.8199165Z Updating files:  23% (4800/20716)
+2026-12-23T16:56:49.8784617Z Updating files:  24% (4972/20716)
+2026-12-23T16:56:49.8841984Z Updating files:  25% (5179/20716)
+2026-12-23T16:56:49.9039552Z Updating files:  26% (5387/20716)
+2026-12-23T16:56:49.9153779Z Updating files:  27% (5594/20716)
+2026-12-23T16:56:49.9257283Z Updating files:  28% (5801/20716)
+2026-12-23T16:56:49.9352138Z Updating files:  29% (6008/20716)
+2026-12-23T16:56:49.9444743Z Updating files:  30% (6215/20716)
+2026-12-23T16:56:49.9535092Z Updating files:  31% (6422/20716)
+2026-12-23T16:56:49.9624997Z Updating files:  32% (6630/20716)
+2026-12-23T16:56:49.9711765Z Updating files:  33% (6837/20716)
+2026-12-23T16:56:49.9835825Z Updating files:  34% (7044/20716)
+2026-12-23T16:56:49.9941844Z Updating files:  35% (7251/20716)
+2026-12-23T16:56:50.0054211Z Updating files:  36% (7458/20716)
+2026-12-23T16:56:50.0446213Z Updating files:  37% (7665/20716)
+2026-12-23T16:56:50.0567737Z Updating files:  38% (7873/20716)
+2026-12-23T16:56:50.0804738Z Updating files:  39% (8080/20716)
+2026-12-23T16:56:50.1084189Z Updating files:  40% (8287/20716)
+2026-12-23T16:56:50.1196099Z Updating files:  41% (8494/20716)
+2026-12-23T16:56:50.1300236Z Updating files:  42% (8701/20716)
+2026-12-23T16:56:50.1396685Z Updating files:  43% (8908/20716)
+2026-12-23T16:56:50.1464669Z Updating files:  44% (9116/20716)
+2026-12-23T16:56:50.1541673Z Updating files:  45% (9323/20716)
+2026-12-23T16:56:50.1667642Z Updating files:  46% (9530/20716)
+2026-12-23T16:56:50.5581192Z Updating files:  47% (9737/20716)
+2026-12-23T16:56:50.5902400Z Updating files:  48% (9944/20716)
+2026-12-23T16:56:50.8315551Z Updating files:  49% (10151/20716)
+2026-12-23T16:56:50.9726654Z Updating files:  49% (10163/20716)
+2026-12-23T16:56:50.9842306Z Updating files:  50% (10358/20716)
+2026-12-23T16:56:50.9939594Z Updating files:  51% (10566/20716)
+2026-12-23T16:56:51.0094381Z Updating files:  52% (10773/20716)
+2026-12-23T16:56:51.0742880Z Updating files:  53% (10980/20716)
+2026-12-23T16:56:51.0834676Z Updating files:  54% (11187/20716)
+2026-12-23T16:56:51.0926730Z Updating files:  55% (11394/20716)
+2026-12-23T16:56:51.1064410Z Updating files:  56% (11601/20716)
+2026-12-23T16:56:51.1167077Z Updating files:  57% (11809/20716)
+2026-12-23T16:56:51.1279181Z Updating files:  58% (12016/20716)
+2026-12-23T16:56:51.1374644Z Updating files:  59% (12223/20716)
+2026-12-23T16:56:51.1527189Z Updating files:  60% (12430/20716)
+2026-12-23T16:56:51.1626254Z Updating files:  61% (12637/20716)
+2026-12-23T16:56:51.1759275Z Updating files:  62% (12844/20716)
+2026-12-23T16:56:51.1868987Z Updating files:  63% (13052/20716)
+2026-12-23T16:56:51.7384116Z Updating files:  64% (13259/20716)
+2026-12-23T16:56:51.7467685Z Updating files:  65% (13466/20716)
+2026-12-23T16:56:51.7831175Z Updating files:  66% (13673/20716)
+2026-12-23T16:56:51.7883930Z Updating files:  67% (13880/20716)
+2026-12-23T16:56:51.7957912Z Updating files:  67% (13926/20716)
+2026-12-23T16:56:51.8340106Z Updating files:  68% (14087/20716)
+2026-12-23T16:56:51.8517784Z Updating files:  69% (14295/20716)
+2026-12-23T16:56:51.8601198Z Updating files:  70% (14502/20716)
+2026-12-23T16:56:51.8681646Z Updating files:  71% (14709/20716)
+2026-12-23T16:56:51.8774459Z Updating files:  72% (14916/20716)
+2026-12-23T16:56:51.8904300Z Updating files:  73% (15123/20716)
+2026-12-23T16:56:51.9009551Z Updating files:  74% (15330/20716)
+2026-12-23T16:56:51.9106861Z Updating files:  75% (15537/20716)
+2026-12-23T16:56:51.9492648Z Updating files:  76% (15745/20716)
+2026-12-23T16:56:51.9813942Z Updating files:  77% (15952/20716)
+2026-12-23T16:56:52.0174873Z Updating files:  78% (16159/20716)
+2026-12-23T16:56:52.0255708Z Updating files:  79% (16366/20716)
+2026-12-23T16:56:52.0341100Z Updating files:  80% (16573/20716)
+2026-12-23T16:56:52.1119937Z Updating files:  81% (16780/20716)
+2026-12-23T16:56:52.1211555Z Updating files:  82% (16988/20716)
+2026-12-23T16:56:52.1301924Z Updating files:  83% (17195/20716)
+2026-12-23T16:56:52.1400758Z Updating files:  84% (17402/20716)
+2026-12-23T16:56:52.1492897Z Updating files:  85% (17609/20716)
+2026-12-23T16:56:52.1586041Z Updating files:  86% (17816/20716)
+2026-12-23T16:56:52.1670242Z Updating files:  87% (18023/20716)
+2026-12-23T16:56:52.1763438Z Updating files:  88% (18231/20716)
+2026-12-23T16:56:52.1863221Z Updating files:  89% (18438/20716)
+2026-12-23T16:56:52.2015211Z Updating files:  90% (18645/20716)
+2026-12-23T16:56:52.2098948Z Updating files:  91% (18852/20716)
+2026-12-23T16:56:52.2188524Z Updating files:  92% (19059/20716)
+2026-12-23T16:56:52.2362136Z Updating files:  93% (19266/20716)
+2026-12-23T16:56:52.2432146Z Updating files:  94% (19474/20716)
+2026-12-23T16:56:52.2577857Z Updating files:  95% (19681/20716)
+2026-12-23T16:56:52.2675397Z Updating files:  96% (19888/20716)
+2026-12-23T16:56:52.2767618Z Updating files:  97% (20095/20716)
+2026-12-23T16:56:52.3126317Z Updating files:  98% (20302/20716)
+2026-12-23T16:56:52.3403914Z Updating files:  99% (20509/20716)
+2026-12-23T16:56:52.3404479Z Updating files: 100% (20716/20716)
+2026-12-23T16:56:52.3405083Z Updating files: 100% (20716/20716), done.
+2026-12-23T16:56:52.4271658Z Note: switching to '6488d8b83f03511416bcd03175b4914b4fd3ec5a'.
+2026-12-23T16:56:52.4272159Z 
+2026-12-23T16:56:52.4272562Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-23T16:56:52.4273187Z changes and commit them, and you can discard any commits you make in this
+2026-12-23T16:56:52.4273695Z state without impacting any branches by switching back to a branch.
+2026-12-23T16:56:52.4273906Z 
+2026-12-23T16:56:52.4274058Z If you want to create a new branch to retain commits you create, you may
+2026-12-23T16:56:52.4274419Z do so (now or later) by using -c with the switch command. Example:
+2026-12-23T16:56:52.4274834Z 
+2026-12-23T16:56:52.4274949Z   git switch -c <new-branch-name>
+2026-12-23T16:56:52.4275132Z 
+2026-12-23T16:56:52.4275237Z Or undo this operation with:
+2026-12-23T16:56:52.4275406Z 
+2026-12-23T16:56:52.4275493Z   git switch -
+2026-12-23T16:56:52.4275628Z 
+2026-12-23T16:56:52.4275865Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-23T16:56:52.4276688Z 
+2026-12-23T16:56:52.4277027Z HEAD is now at 6488d8b8 fix(compliance): correct PDF fixture syntax and enforce private test archive directory
+2026-12-23T16:56:52.4573141Z ##[endgroup]
+2026-12-23T16:56:52.4630425Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T16:56:52.4670232Z 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:56:52.4681090Z ##[group]Removing auth
+2026-12-23T16:56:52.4681434Z Removing SSH command configuration
+2026-12-23T16:56:52.4685387Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T16:56:52.4728196Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T16:56:52.4978566Z Removing HTTP extra header
+2026-12-23T16:56:52.4981801Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T16:56:52.5025017Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T16:56:52.5267617Z Removing includeIf entries pointing to credentials config files
+2026-12-23T16:56:52.5271071Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T16:56:52.5306982Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-23T16:56:52.5307779Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-23T16:56:52.5308402Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T16:56:52.5308842Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T16:56:52.5347949Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-23T16:56:52.5357584Z /home/runner/work/_temp/git-credentials-463d41d4-36c3-42a5-b755-3a9fc00a2f52.config
+2026-12-23T16:56:52.5366113Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-463d41d4\-36c3\-42a5\-b755\-3a9fc00a2f52\.config
+2026-12-23T16:56:52.6471852Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-23T16:56:52.6507066Z /home/runner/work/_temp/git-credentials-463d41d4-36c3-42a5-b755-3a9fc00a2f52.config
+2026-12-23T16:56:52.6517133Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-463d41d4\-36c3\-42a5\-b755\-3a9fc00a2f52\.config
+2026-12-23T16:56:52.7583899Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T16:56:52.7661678Z /github/runner_temp/git-credentials-463d41d4-36c3-42a5-b755-3a9fc00a2f52.config
+2026-12-23T16:56:52.7663613Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-463d41d4\-36c3\-42a5\-b755\-3a9fc00a2f52\.config
+2026-12-23T16:56:52.7762621Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T16:56:52.7797338Z /github/runner_temp/git-credentials-463d41d4-36c3-42a5-b755-3a9fc00a2f52.config
+2026-12-23T16:56:52.7804174Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-463d41d4\-36c3\-42a5\-b755\-3a9fc00a2f52\.config
+2026-12-23T16:56:52.7961288Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T16:56:52.8204807Z Removing credentials config '/home/runner/work/_temp/git-credentials-463d41d4-36c3-42a5-b755-3a9fc00a2f52.config'
+2026-12-23T16:56:52.8215645Z ##[endgroup]
+2026-12-23T16:56:52.8467883Z ##[group]Run set -euo pipefail
+2026-12-23T16:56:52.8468215Z [36;1mset -euo pipefail[0m
+2026-12-23T16:56:52.8468493Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-23T16:56:52.8468785Z [36;1mmkdir -p "$COMP_R04_OUT"[0m
+2026-12-23T16:56:52.8469089Z [36;1mgit rev-parse HEAD HEAD^{tree} > "$COMP_R04_OUT/checkout.txt"[0m
+2026-12-23T16:56:52.8469770Z [36;1mgit ls-tree -r HEAD services/complianceauth docs/compliance/C02.1-OFFICIAL-SOURCES.json go.mod go.sum .github/workflows/420compliance-comp-r04.yml > "$COMP_R04_OUT/source-tree.txt"[0m
+2026-12-23T16:56:52.8470615Z [36;1mcurl --fail --location --silent --show-error https://go.dev/dl/go1.27.2.linux-amd64.tar.gz -o /tmp/r04-go.tar.gz[0m
+2026-12-23T16:56:52.8471283Z [36;1mprintf '%s  %s\n' 'ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5' /tmp/r04-go.tar.gz | sha256sum -c -[0m
+2026-12-23T16:56:52.8471885Z [36;1mmkdir /tmp/r04-toolchain[0m
+2026-12-23T16:56:52.8472279Z [36;1mtar -xzf /tmp/r04-go.tar.gz -C /tmp/r04-toolchain[0m
+2026-12-23T16:56:52.8472593Z [36;1mecho /tmp/r04-toolchain/go/bin >> "$GITHUB_PATH"[0m
+2026-12-23T16:56:52.8516254Z shell: /usr/bin/bash -e {0}
+2026-12-23T16:56:52.8516502Z env:
+2026-12-23T16:56:52.8516877Z   EXPECTED_SHA: 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:56:52.8517154Z   COMP_R04_OUT: /tmp/comp-r04
+2026-12-23T16:56:52.8517364Z   GOTOOLCHAIN: local
+2026-12-23T16:56:52.8517562Z   GOSUMDB: sum.golang.org
+2026-12-23T16:56:52.8517815Z   GOPROXY: https://proxy.golang.org
+2026-12-23T16:56:52.8518044Z   GOFLAGS: -mod=readonly
+2026-12-23T16:56:52.8518240Z ##[endgroup]
+2026-12-23T16:56:53.4180867Z /tmp/r04-go.tar.gz: OK
+2026-12-23T16:56:55.1831688Z ##[group]Run set -euo pipefail
+2026-12-23T16:56:55.1832477Z [36;1mset -euo pipefail[0m
+2026-12-23T16:56:55.1832728Z [36;1mtest "$(go env GOVERSION)" = go1.27.2[0m
+2026-12-23T16:56:55.1833010Z [36;1mgo version > "$COMP_R04_OUT/go-version.txt"[0m
+2026-12-23T16:56:55.1833383Z [36;1mgo mod download[0m
+2026-12-23T16:56:55.1833646Z [36;1mgo mod verify | tee "$COMP_R04_OUT/module-verification.txt"[0m
+2026-12-23T16:56:55.1833995Z [36;1mgo vet ./services/complianceauth ./cmd/420compliance[0m
+2026-12-23T16:56:55.1834459Z [36;1mpython3 scripts/verify-compliance-c02-1.py "$EXPECTED_SHA" | tee "$COMP_R04_OUT/registry-verification.txt"[0m
+2026-12-23T16:56:55.2311912Z shell: /usr/bin/bash -e {0}
+2026-12-23T16:56:55.2312166Z env:
+2026-12-23T16:56:55.2312393Z   EXPECTED_SHA: 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:56:55.2312672Z   COMP_R04_OUT: /tmp/comp-r04
+2026-12-23T16:56:55.2312878Z   GOTOOLCHAIN: local
+2026-12-23T16:56:55.2313070Z   GOSUMDB: sum.golang.org
+2026-12-23T16:56:55.2313391Z   GOPROXY: https://proxy.golang.org
+2026-12-23T16:56:55.2313618Z   GOFLAGS: -mod=readonly
+2026-12-23T16:56:55.2313810Z ##[endgroup]
+2026-12-23T16:56:55.5284657Z all modules verified
+2026-12-23T16:57:10.3212852Z C02.1 10 official-source ownership freshness fail-closed validations PASS
+2026-12-23T16:57:10.3282695Z ##[group]Run set -euo pipefail
+2026-12-23T16:57:10.3282984Z [36;1mset -euo pipefail[0m
+2026-12-23T16:57:10.3284101Z [36;1mpattern='^(TestR04.*|TestSafeOfficialIngestion|TestSnapshotArchiveHistoryAndQuarantine|TestProvisionNormalizationLegalStatus|TestSourceChangeDetection|TestAIProposalNeverAuthorizesPolicy|TestChangeIntakeQueueOwnerAndReplay|TestSourceHealthNeverRenewsReview|TestEvidenceExportTermsAndReviewerAccess|TestC0210EvidencePipelineMilestone)$'[0m
+2026-12-23T16:57:10.3285402Z [36;1mgo test -race ./services/complianceauth -list "$pattern" > "$COMP_R04_OUT/test-list.txt"[0m
+2026-12-23T16:57:10.3285959Z [36;1mgo test -race -json -count=1 ./services/complianceauth -run "$pattern" | tee "$COMP_R04_OUT/test-results.jsonl"[0m
+2026-12-23T16:57:10.3286378Z [36;1mpython3 - <<'PY'[0m
+2026-12-23T16:57:10.3286760Z [36;1mimport json,os,pathlib,re[0m
+2026-12-23T16:57:10.3287012Z [36;1mp=pathlib.Path(os.environ["COMP_R04_OUT"])[0m
+2026-12-23T16:57:10.3287614Z [36;1mexpected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}[0m
+2026-12-23T16:57:10.3288081Z [36;1mevents=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()][0m
+2026-12-23T16:57:10.3288518Z [36;1mpassed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}[0m
+2026-12-23T16:57:10.3288995Z [36;1massert len(expected)==14 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)[0m
+2026-12-23T16:57:10.3290008Z [36;1massert {"TestR04AllRegisteredSourceFamiliesAndReview","TestR04ChangeOutageConditionalFreshnessAndConflict","TestR04AmendmentEvidenceAndBoundedParser","TestR04ProvenanceTamperingReplayAndAI","TestR04SSRFResourceAndQueueBoundaries"}<=expected[0m
+2026-12-23T16:57:10.3291047Z [36;1massert sum(x.startswith("TestR04AllRegisteredSourceFamiliesAndReview/") for x in passed)==12[0m
+2026-12-23T16:57:10.3291539Z [36;1massert any(x.get("Action")=="pass" and "Test" not in x for x in events)[0m
+2026-12-23T16:57:10.3292507Z [36;1m(p/"test-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"scope":"controlled fixtures only; actual current-law source collection remains C09.3; no policy activation","implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")[0m
+2026-12-23T16:57:10.3293470Z [36;1mprint("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")[0m
+2026-12-23T16:57:10.3293814Z [36;1mPY[0m
+2026-12-23T16:57:10.3330551Z shell: /usr/bin/bash -e {0}
+2026-12-23T16:57:10.3330763Z env:
+2026-12-23T16:57:10.3330985Z   EXPECTED_SHA: 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:57:10.3331255Z   COMP_R04_OUT: /tmp/comp-r04
+2026-12-23T16:57:10.3331461Z   GOTOOLCHAIN: local
+2026-12-23T16:57:10.3331643Z   GOSUMDB: sum.golang.org
+2026-12-23T16:57:10.3331866Z   GOPROXY: https://proxy.golang.org
+2026-12-23T16:57:10.3332091Z   GOFLAGS: -mod=readonly
+2026-12-23T16:57:10.3332289Z ##[endgroup]
+2026-12-23T16:57:34.5101584Z {"Time":"2026-12-23T16:57:34.509859006Z","Action":"start","Package":"github.com/420integrated/420-integrated/services/complianceauth"}
+2026-12-23T16:57:34.5233440Z {"Time":"2026-12-23T16:57:34.523062101Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy"}
+2026-12-23T16:57:34.5235430Z {"Time":"2026-12-23T16:57:34.523131553Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy","Output":"=== RUN   TestAIProposalNeverAuthorizesPolicy\n","OutputType":"frame"}
+2026-12-23T16:57:34.5237026Z {"Time":"2026-12-23T16:57:34.523226172Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/wrong_source"}
+2026-12-23T16:57:34.5238639Z {"Time":"2026-12-23T16:57:34.523234935Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/wrong_source","Output":"=== RUN   TestAIProposalNeverAuthorizesPolicy/wrong_source\n","OutputType":"frame"}
+2026-12-23T16:57:34.5244555Z {"Time":"2026-12-23T16:57:34.524275086Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/wrong_source","Output":"--- PASS: TestAIProposalNeverAuthorizesPolicy/wrong_source (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5246416Z {"Time":"2026-12-23T16:57:34.524289457Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/wrong_source","Elapsed":0}
+2026-12-23T16:57:34.5248129Z {"Time":"2026-12-23T16:57:34.524298Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/wrong_snapshot"}
+2026-12-23T16:57:34.5250180Z {"Time":"2026-12-23T16:57:34.524301024Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/wrong_snapshot","Output":"=== RUN   TestAIProposalNeverAuthorizesPolicy/wrong_snapshot\n","OutputType":"frame"}
+2026-12-23T16:57:34.5252244Z {"Time":"2026-12-23T16:57:34.524306031Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/wrong_snapshot","Output":"--- PASS: TestAIProposalNeverAuthorizesPolicy/wrong_snapshot (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5253923Z {"Time":"2026-12-23T16:57:34.5243188Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/wrong_snapshot","Elapsed":0}
+2026-12-23T16:57:34.5255398Z {"Time":"2026-12-23T16:57:34.524322275Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/approval_label"}
+2026-12-23T16:57:34.5257336Z {"Time":"2026-12-23T16:57:34.524327904Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/approval_label","Output":"=== RUN   TestAIProposalNeverAuthorizesPolicy/approval_label\n","OutputType":"frame"}
+2026-12-23T16:57:34.5259322Z {"Time":"2026-12-23T16:57:34.52433214Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/approval_label","Output":"--- PASS: TestAIProposalNeverAuthorizesPolicy/approval_label (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5261002Z {"Time":"2026-12-23T16:57:34.524335044Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/approval_label","Elapsed":0}
+2026-12-23T16:57:34.5262746Z {"Time":"2026-12-23T16:57:34.52433923Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/empty_comparison"}
+2026-12-23T16:57:34.5264628Z {"Time":"2026-12-23T16:57:34.52434589Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/empty_comparison","Output":"=== RUN   TestAIProposalNeverAuthorizesPolicy/empty_comparison\n","OutputType":"frame"}
+2026-12-23T16:57:34.5267119Z {"Time":"2026-12-23T16:57:34.524350016Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/empty_comparison","Output":"--- PASS: TestAIProposalNeverAuthorizesPolicy/empty_comparison (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5268942Z {"Time":"2026-12-23T16:57:34.524353601Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/empty_comparison","Elapsed":0}
+2026-12-23T16:57:34.5270338Z {"Time":"2026-12-23T16:57:34.524356956Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/fabricated_citation"}
+2026-12-23T16:57:34.5271762Z {"Time":"2026-12-23T16:57:34.524359901Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/fabricated_citation","Output":"=== RUN   TestAIProposalNeverAuthorizesPolicy/fabricated_citation\n","OutputType":"frame"}
+2026-12-23T16:57:34.5273502Z {"Time":"2026-12-23T16:57:34.524363756Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/fabricated_citation","Output":"--- PASS: TestAIProposalNeverAuthorizesPolicy/fabricated_citation (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5275381Z {"Time":"2026-12-23T16:57:34.524369865Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/fabricated_citation","Elapsed":0}
+2026-12-23T16:57:34.5276845Z {"Time":"2026-12-23T16:57:34.524373891Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/missing_citation"}
+2026-12-23T16:57:34.5278860Z {"Time":"2026-12-23T16:57:34.524377006Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/missing_citation","Output":"=== RUN   TestAIProposalNeverAuthorizesPolicy/missing_citation\n","OutputType":"frame"}
+2026-12-23T16:57:34.5281440Z {"Time":"2026-12-23T16:57:34.524382895Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/missing_citation","Output":"--- PASS: TestAIProposalNeverAuthorizesPolicy/missing_citation (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5283302Z {"Time":"2026-12-23T16:57:34.524388513Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/missing_citation","Elapsed":0}
+2026-12-23T16:57:34.5285062Z {"Time":"2026-12-23T16:57:34.524391657Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/missing_locator"}
+2026-12-23T16:57:34.5286415Z {"Time":"2026-12-23T16:57:34.524394812Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/missing_locator","Output":"=== RUN   TestAIProposalNeverAuthorizesPolicy/missing_locator\n","OutputType":"frame"}
+2026-12-23T16:57:34.5289105Z {"Time":"2026-12-23T16:57:34.52439994Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/missing_locator","Output":"--- PASS: TestAIProposalNeverAuthorizesPolicy/missing_locator (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5290628Z {"Time":"2026-12-23T16:57:34.524403545Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy/missing_locator","Elapsed":0}
+2026-12-23T16:57:34.5291898Z {"Time":"2026-12-23T16:57:34.524407431Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy","Output":"--- PASS: TestAIProposalNeverAuthorizesPolicy (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5293024Z {"Time":"2026-12-23T16:57:34.524415022Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestAIProposalNeverAuthorizesPolicy","Elapsed":0}
+2026-12-23T16:57:34.5293917Z {"Time":"2026-12-23T16:57:34.524418006Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC0210EvidencePipelineMilestone"}
+2026-12-23T16:57:34.5295138Z {"Time":"2026-12-23T16:57:34.524424456Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC0210EvidencePipelineMilestone","Output":"=== RUN   TestC0210EvidencePipelineMilestone\n","OutputType":"frame"}
+2026-12-23T16:57:34.5296386Z {"Time":"2026-12-23T16:57:34.5261394Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC0210EvidencePipelineMilestone","Output":"--- PASS: TestC0210EvidencePipelineMilestone (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5298264Z {"Time":"2026-12-23T16:57:34.52615326Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestC0210EvidencePipelineMilestone","Elapsed":0}
+2026-12-23T16:57:34.5299451Z {"Time":"2026-12-23T16:57:34.527397922Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestChangeIntakeQueueOwnerAndReplay"}
+2026-12-23T16:57:34.5300965Z {"Time":"2026-12-23T16:57:34.527408637Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestChangeIntakeQueueOwnerAndReplay","Output":"=== RUN   TestChangeIntakeQueueOwnerAndReplay\n","OutputType":"frame"}
+2026-12-23T16:57:34.5302769Z {"Time":"2026-12-23T16:57:34.528267251Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestChangeIntakeQueueOwnerAndReplay","Output":"--- PASS: TestChangeIntakeQueueOwnerAndReplay (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5304400Z {"Time":"2026-12-23T16:57:34.528298968Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestChangeIntakeQueueOwnerAndReplay","Elapsed":0}
+2026-12-23T16:57:34.5305472Z {"Time":"2026-12-23T16:57:34.528451412Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess"}
+2026-12-23T16:57:34.5307077Z {"Time":"2026-12-23T16:57:34.528460605Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess\n","OutputType":"frame"}
+2026-12-23T16:57:34.5308402Z {"Time":"2026-12-23T16:57:34.528685296Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/unauthenticated"}
+2026-12-23T16:57:34.5309910Z {"Time":"2026-12-23T16:57:34.528695281Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/unauthenticated","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess/unauthenticated\n","OutputType":"frame"}
+2026-12-23T16:57:34.5311479Z {"Time":"2026-12-23T16:57:34.528702451Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/unauthenticated","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess/unauthenticated (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5312958Z {"Time":"2026-12-23T16:57:34.528706527Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/unauthenticated","Elapsed":0}
+2026-12-23T16:57:34.5314044Z {"Time":"2026-12-23T16:57:34.528714599Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/nonreviewer"}
+2026-12-23T16:57:34.5315492Z {"Time":"2026-12-23T16:57:34.528717984Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/nonreviewer","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess/nonreviewer\n","OutputType":"frame"}
+2026-12-23T16:57:34.5317533Z {"Time":"2026-12-23T16:57:34.528799584Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/nonreviewer","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess/nonreviewer (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5319054Z {"Time":"2026-12-23T16:57:34.528838842Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/nonreviewer","Elapsed":0}
+2026-12-23T16:57:34.5320018Z {"Time":"2026-12-23T16:57:34.529692383Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/no_archive_grant"}
+2026-12-23T16:57:34.5321243Z {"Time":"2026-12-23T16:57:34.529704131Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/no_archive_grant","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess/no_archive_grant\n","OutputType":"frame"}
+2026-12-23T16:57:34.5322980Z {"Time":"2026-12-23T16:57:34.529711191Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/no_archive_grant","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess/no_archive_grant (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5324338Z {"Time":"2026-12-23T16:57:34.529715728Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/no_archive_grant","Elapsed":0}
+2026-12-23T16:57:34.5325333Z {"Time":"2026-12-23T16:57:34.529721717Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/no_export_grant"}
+2026-12-23T16:57:34.5326702Z {"Time":"2026-12-23T16:57:34.529724561Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/no_export_grant","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess/no_export_grant\n","OutputType":"frame"}
+2026-12-23T16:57:34.5328257Z {"Time":"2026-12-23T16:57:34.529729368Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/no_export_grant","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess/no_export_grant (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5329522Z {"Time":"2026-12-23T16:57:34.529733083Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/no_export_grant","Elapsed":0}
+2026-12-23T16:57:34.5330502Z {"Time":"2026-12-23T16:57:34.529736398Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/expired_licence"}
+2026-12-23T16:57:34.5331860Z {"Time":"2026-12-23T16:57:34.529739102Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/expired_licence","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess/expired_licence\n","OutputType":"frame"}
+2026-12-23T16:57:34.5333390Z {"Time":"2026-12-23T16:57:34.529742978Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/expired_licence","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess/expired_licence (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5334665Z {"Time":"2026-12-23T16:57:34.529747665Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/expired_licence","Elapsed":0}
+2026-12-23T16:57:34.5335670Z {"Time":"2026-12-23T16:57:34.52975118Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/missing_publisher_terms"}
+2026-12-23T16:57:34.5337346Z {"Time":"2026-12-23T16:57:34.529754124Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/missing_publisher_terms","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess/missing_publisher_terms\n","OutputType":"frame"}
+2026-12-23T16:57:34.5339037Z {"Time":"2026-12-23T16:57:34.529762837Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/missing_publisher_terms","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess/missing_publisher_terms (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5340790Z {"Time":"2026-12-23T16:57:34.529766142Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/missing_publisher_terms","Elapsed":0}
+2026-12-23T16:57:34.5342013Z {"Time":"2026-12-23T16:57:34.529769617Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/oversize"}
+2026-12-23T16:57:34.5343180Z {"Time":"2026-12-23T16:57:34.529772341Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/oversize","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess/oversize\n","OutputType":"frame"}
+2026-12-23T16:57:34.5344599Z {"Time":"2026-12-23T16:57:34.529777919Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/oversize","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess/oversize (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5345809Z {"Time":"2026-12-23T16:57:34.529781495Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/oversize","Elapsed":0}
+2026-12-23T16:57:34.5346980Z {"Time":"2026-12-23T16:57:34.529784359Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/tampered_digest"}
+2026-12-23T16:57:34.5348215Z {"Time":"2026-12-23T16:57:34.529787373Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/tampered_digest","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess/tampered_digest\n","OutputType":"frame"}
+2026-12-23T16:57:34.5349707Z {"Time":"2026-12-23T16:57:34.529791559Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/tampered_digest","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess/tampered_digest (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5350967Z {"Time":"2026-12-23T16:57:34.529799922Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/tampered_digest","Elapsed":0}
+2026-12-23T16:57:34.5351951Z {"Time":"2026-12-23T16:57:34.529802856Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/other_source"}
+2026-12-23T16:57:34.5353131Z {"Time":"2026-12-23T16:57:34.52980551Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/other_source","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess/other_source\n","OutputType":"frame"}
+2026-12-23T16:57:34.5354586Z {"Time":"2026-12-23T16:57:34.529809706Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/other_source","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess/other_source (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5355921Z {"Time":"2026-12-23T16:57:34.529817137Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/other_source","Elapsed":0}
+2026-12-23T16:57:34.5356956Z {"Time":"2026-12-23T16:57:34.529821023Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/quarantined"}
+2026-12-23T16:57:34.5358466Z {"Time":"2026-12-23T16:57:34.529823787Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/quarantined","Output":"=== RUN   TestEvidenceExportTermsAndReviewerAccess/quarantined\n","OutputType":"frame"}
+2026-12-23T16:57:34.5360445Z {"Time":"2026-12-23T16:57:34.529827933Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/quarantined","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess/quarantined (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5361825Z {"Time":"2026-12-23T16:57:34.529831268Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess/quarantined","Elapsed":0}
+2026-12-23T16:57:34.5363008Z {"Time":"2026-12-23T16:57:34.529835274Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess","Output":"--- PASS: TestEvidenceExportTermsAndReviewerAccess (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5364140Z {"Time":"2026-12-23T16:57:34.529841723Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestEvidenceExportTermsAndReviewerAccess","Elapsed":0}
+2026-12-23T16:57:34.5364993Z {"Time":"2026-12-23T16:57:34.529848523Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion"}
+2026-12-23T16:57:34.5365934Z {"Time":"2026-12-23T16:57:34.529851508Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion","Output":"=== RUN   TestSafeOfficialIngestion\n","OutputType":"frame"}
+2026-12-23T16:57:34.5367079Z {"Time":"2026-12-23T16:57:34.530038002Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/redirect"}
+2026-12-23T16:57:34.5368097Z {"Time":"2026-12-23T16:57:34.530045313Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/redirect","Output":"=== RUN   TestSafeOfficialIngestion/redirect\n","OutputType":"frame"}
+2026-12-23T16:57:34.5369315Z {"Time":"2026-12-23T16:57:34.530155795Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/redirect","Output":"--- PASS: TestSafeOfficialIngestion/redirect (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5370827Z {"Time":"2026-12-23T16:57:34.530162335Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/redirect","Elapsed":0}
+2026-12-23T16:57:34.5372310Z {"Time":"2026-12-23T16:57:34.5301928Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/invalid_media"}
+2026-12-23T16:57:34.5373473Z {"Time":"2026-12-23T16:57:34.530197997Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/invalid_media","Output":"=== RUN   TestSafeOfficialIngestion/invalid_media\n","OutputType":"frame"}
+2026-12-23T16:57:34.5374990Z {"Time":"2026-12-23T16:57:34.530295481Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/invalid_media","Output":"--- PASS: TestSafeOfficialIngestion/invalid_media (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5376100Z {"Time":"2026-12-23T16:57:34.530304334Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/invalid_media","Elapsed":0}
+2026-12-23T16:57:34.5377141Z {"Time":"2026-12-23T16:57:34.530337893Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/false_PDF"}
+2026-12-23T16:57:34.5378205Z {"Time":"2026-12-23T16:57:34.530343211Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/false_PDF","Output":"=== RUN   TestSafeOfficialIngestion/false_PDF\n","OutputType":"frame"}
+2026-12-23T16:57:34.5379809Z {"Time":"2026-12-23T16:57:34.530426634Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/false_PDF","Output":"--- PASS: TestSafeOfficialIngestion/false_PDF (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5381217Z {"Time":"2026-12-23T16:57:34.530434485Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/false_PDF","Elapsed":0}
+2026-12-23T16:57:34.5382065Z {"Time":"2026-12-23T16:57:34.530572288Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/too_big"}
+2026-12-23T16:57:34.5383165Z {"Time":"2026-12-23T16:57:34.530579489Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/too_big","Output":"=== RUN   TestSafeOfficialIngestion/too_big\n","OutputType":"frame"}
+2026-12-23T16:57:34.5384386Z {"Time":"2026-12-23T16:57:34.530684508Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/too_big","Output":"--- PASS: TestSafeOfficialIngestion/too_big (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5385435Z {"Time":"2026-12-23T16:57:34.530751512Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion/too_big","Elapsed":0}
+2026-12-23T16:57:34.5386484Z {"Time":"2026-12-23T16:57:34.530890747Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion","Output":"--- PASS: TestSafeOfficialIngestion (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5388091Z {"Time":"2026-12-23T16:57:34.530898979Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSafeOfficialIngestion","Elapsed":0}
+2026-12-23T16:57:34.5388939Z {"Time":"2026-12-23T16:57:34.531223326Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestProvisionNormalizationLegalStatus"}
+2026-12-23T16:57:34.5389999Z {"Time":"2026-12-23T16:57:34.531231268Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestProvisionNormalizationLegalStatus","Output":"=== RUN   TestProvisionNormalizationLegalStatus\n","OutputType":"frame"}
+2026-12-23T16:57:34.5391285Z {"Time":"2026-12-23T16:57:34.531482888Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestProvisionNormalizationLegalStatus","Output":"--- PASS: TestProvisionNormalizationLegalStatus (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5392382Z {"Time":"2026-12-23T16:57:34.531490019Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestProvisionNormalizationLegalStatus","Elapsed":0}
+2026-12-23T16:57:34.5393411Z {"Time":"2026-12-23T16:57:34.531672117Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview"}
+2026-12-23T16:57:34.5394952Z {"Time":"2026-12-23T16:57:34.531678476Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview\n","OutputType":"frame"}
+2026-12-23T16:57:34.5396100Z {"Time":"2026-12-23T16:57:34.535804538Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FED-ACT"}
+2026-12-23T16:57:34.5397463Z {"Time":"2026-12-23T16:57:34.535815574Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FED-ACT","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/FED-ACT\n","OutputType":"frame"}
+2026-12-23T16:57:34.5398968Z {"Time":"2026-12-23T16:57:34.537005996Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FED-ACT","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5400560Z {"Time":"2026-12-23T16:57:34.537019506Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FED-ACT","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/FED-ACT (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5402150Z {"Time":"2026-12-23T16:57:34.537057707Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FED-ACT","Elapsed":0}
+2026-12-23T16:57:34.5403279Z {"Time":"2026-12-23T16:57:34.537121401Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FED-REG"}
+2026-12-23T16:57:34.5404460Z {"Time":"2026-12-23T16:57:34.537130774Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FED-REG","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/FED-REG\n","OutputType":"frame"}
+2026-12-23T16:57:34.5405916Z {"Time":"2026-12-23T16:57:34.537908865Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FED-REG","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5407558Z {"Time":"2026-12-23T16:57:34.537920402Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FED-REG","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/FED-REG (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5408796Z {"Time":"2026-12-23T16:57:34.537954452Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FED-REG","Elapsed":0}
+2026-12-23T16:57:34.5409749Z {"Time":"2026-12-23T16:57:34.538063973Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-ACT"}
+2026-12-23T16:57:34.5411356Z {"Time":"2026-12-23T16:57:34.538072105Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-ACT","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/BC-ACT\n","OutputType":"frame"}
+2026-12-23T16:57:34.5412966Z {"Time":"2026-12-23T16:57:34.538664577Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-ACT","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5414573Z {"Time":"2026-12-23T16:57:34.538702693Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-ACT","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/BC-ACT (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5415794Z {"Time":"2026-12-23T16:57:34.538728711Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-ACT","Elapsed":0}
+2026-12-23T16:57:34.5416942Z {"Time":"2026-12-23T16:57:34.538763703Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-LIC-REG"}
+2026-12-23T16:57:34.5418166Z {"Time":"2026-12-23T16:57:34.53876864Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-LIC-REG","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/BC-LIC-REG\n","OutputType":"frame"}
+2026-12-23T16:57:34.5420195Z {"Time":"2026-12-23T16:57:34.539321083Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-LIC-REG","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5421695Z {"Time":"2026-12-23T16:57:34.539349795Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-LIC-REG","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/BC-LIC-REG (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5422945Z {"Time":"2026-12-23T16:57:34.539363496Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-LIC-REG","Elapsed":0}
+2026-12-23T16:57:34.5423913Z {"Time":"2026-12-23T16:57:34.539401411Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-CTL-REG"}
+2026-12-23T16:57:34.5425101Z {"Time":"2026-12-23T16:57:34.53940717Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-CTL-REG","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/BC-CTL-REG\n","OutputType":"frame"}
+2026-12-23T16:57:34.5426954Z {"Time":"2026-12-23T16:57:34.540075373Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-CTL-REG","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5428582Z {"Time":"2026-12-23T16:57:34.54008713Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-CTL-REG","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/BC-CTL-REG (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5429857Z {"Time":"2026-12-23T16:57:34.540162531Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-CTL-REG","Elapsed":0}
+2026-12-23T16:57:34.5430857Z {"Time":"2026-12-23T16:57:34.540280545Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-STORE-HANDBOOK"}
+2026-12-23T16:57:34.5432114Z {"Time":"2026-12-23T16:57:34.540285823Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-STORE-HANDBOOK","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/BC-STORE-HANDBOOK\n","OutputType":"frame"}
+2026-12-23T16:57:34.5433828Z {"Time":"2026-12-23T16:57:34.54099052Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-STORE-HANDBOOK","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5435881Z {"Time":"2026-12-23T16:57:34.54101807Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-STORE-HANDBOOK","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/BC-STORE-HANDBOOK (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5437403Z {"Time":"2026-12-23T16:57:34.541061454Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-STORE-HANDBOOK","Elapsed":0}
+2026-12-23T16:57:34.5438414Z {"Time":"2026-12-23T16:57:34.541170915Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-DELIVERY"}
+2026-12-23T16:57:34.5439754Z {"Time":"2026-12-23T16:57:34.541176123Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-DELIVERY","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/BC-DELIVERY\n","OutputType":"frame"}
+2026-12-23T16:57:34.5441254Z {"Time":"2026-12-23T16:57:34.541834852Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-DELIVERY","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5443310Z {"Time":"2026-12-23T16:57:34.541847671Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-DELIVERY","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/BC-DELIVERY (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5444912Z {"Time":"2026-12-23T16:57:34.541875322Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/BC-DELIVERY","Elapsed":0}
+2026-12-23T16:57:34.5445866Z {"Time":"2026-12-23T16:57:34.541924144Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-LIC"}
+2026-12-23T16:57:34.5447234Z {"Time":"2026-12-23T16:57:34.541930103Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-LIC","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/VAN-LIC\n","OutputType":"frame"}
+2026-12-23T16:57:34.5448771Z {"Time":"2026-12-23T16:57:34.542563394Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-LIC","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5450714Z {"Time":"2026-12-23T16:57:34.542595186Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-LIC","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/VAN-LIC (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5451953Z {"Time":"2026-12-23T16:57:34.542667232Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-LIC","Elapsed":0}
+2026-12-23T16:57:34.5452901Z {"Time":"2026-12-23T16:57:34.542722143Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-APPLY"}
+2026-12-23T16:57:34.5454233Z {"Time":"2026-12-23T16:57:34.542727801Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-APPLY","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/VAN-APPLY\n","OutputType":"frame"}
+2026-12-23T16:57:34.5455703Z {"Time":"2026-12-23T16:57:34.543396611Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-APPLY","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5457690Z {"Time":"2026-12-23T16:57:34.543413505Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-APPLY","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/VAN-APPLY (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5459059Z {"Time":"2026-12-23T16:57:34.54344386Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-APPLY","Elapsed":0}
+2026-12-23T16:57:34.5460237Z {"Time":"2026-12-23T16:57:34.543485682Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-ZONING-AMEND"}
+2026-12-23T16:57:34.5461490Z {"Time":"2026-12-23T16:57:34.54349118Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-ZONING-AMEND","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/VAN-ZONING-AMEND\n","OutputType":"frame"}
+2026-12-23T16:57:34.5463032Z {"Time":"2026-12-23T16:57:34.544156268Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-ZONING-AMEND","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5464585Z {"Time":"2026-12-23T16:57:34.544181456Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-ZONING-AMEND","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/VAN-ZONING-AMEND (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5466112Z {"Time":"2026-12-23T16:57:34.54420514Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/VAN-ZONING-AMEND","Elapsed":0}
+2026-12-23T16:57:34.5467347Z {"Time":"2026-12-23T16:57:34.544242936Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FIX-NATION"}
+2026-12-23T16:57:34.5468538Z {"Time":"2026-12-23T16:57:34.544249335Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FIX-NATION","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/FIX-NATION\n","OutputType":"frame"}
+2026-12-23T16:57:34.5470021Z {"Time":"2026-12-23T16:57:34.54488461Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FIX-NATION","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5471521Z {"Time":"2026-12-23T16:57:34.544896287Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FIX-NATION","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/FIX-NATION (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5472906Z {"Time":"2026-12-23T16:57:34.544923067Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FIX-NATION","Elapsed":0}
+2026-12-23T16:57:34.5473880Z {"Time":"2026-12-23T16:57:34.545023945Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FIX-VENUE"}
+2026-12-23T16:57:34.5475055Z {"Time":"2026-12-23T16:57:34.54503385Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FIX-VENUE","Output":"=== RUN   TestR04AllRegisteredSourceFamiliesAndReview/FIX-VENUE\n","OutputType":"frame"}
+2026-12-23T16:57:34.5476652Z {"Time":"2026-12-23T16:57:34.545615726Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FIX-VENUE","Output":"    r04_source_lifecycle_test.go:75: collect source evidence invalid or unavailable  \n","OutputType":"error"}
+2026-12-23T16:57:34.5478464Z {"Time":"2026-12-23T16:57:34.545641334Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FIX-VENUE","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview/FIX-VENUE (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5479698Z {"Time":"2026-12-23T16:57:34.54567281Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview/FIX-VENUE","Elapsed":0}
+2026-12-23T16:57:34.5481161Z {"Time":"2026-12-23T16:57:34.545988725Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview","Output":"    r04_source_lifecycle_test.go:90: multi-source preparation \u003cnil\u003e {REVIEW_REQUIRED [BC-ACT:MISSING FED-ACT:MISSING FIX-NATION:MISSING VAN-ZONING-AMEND:MISSING] [] false}\n","OutputType":"error"}
+2026-12-23T16:57:34.5482828Z {"Time":"2026-12-23T16:57:34.546537132Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview","Output":"--- FAIL: TestR04AllRegisteredSourceFamiliesAndReview (0.01s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.5484166Z {"Time":"2026-12-23T16:57:34.546548279Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AllRegisteredSourceFamiliesAndReview","Elapsed":0.01}
+2026-12-23T16:57:34.5485122Z {"Time":"2026-12-23T16:57:34.546666132Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04ChangeOutageConditionalFreshnessAndConflict"}
+2026-12-23T16:57:34.5486309Z {"Time":"2026-12-23T16:57:34.546673443Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04ChangeOutageConditionalFreshnessAndConflict","Output":"=== RUN   TestR04ChangeOutageConditionalFreshnessAndConflict\n","OutputType":"frame"}
+2026-12-23T16:57:34.6485088Z {"Time":"2026-12-23T16:57:34.648222583Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04ChangeOutageConditionalFreshnessAndConflict","Output":"    r04_source_lifecycle_test.go:101: conditional response source evidence invalid or unavailable \n","OutputType":"error"}
+2026-12-23T16:57:34.6489712Z {"Time":"2026-12-23T16:57:34.648788256Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04ChangeOutageConditionalFreshnessAndConflict","Output":"--- FAIL: TestR04ChangeOutageConditionalFreshnessAndConflict (0.10s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6491043Z {"Time":"2026-12-23T16:57:34.648815746Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04ChangeOutageConditionalFreshnessAndConflict","Elapsed":0.1}
+2026-12-23T16:57:34.6493044Z {"Time":"2026-12-23T16:57:34.649174173Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser"}
+2026-12-23T16:57:34.6494168Z {"Time":"2026-12-23T16:57:34.649183107Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser","Output":"=== RUN   TestR04AmendmentEvidenceAndBoundedParser\n","OutputType":"frame"}
+2026-12-23T16:57:34.6495284Z {"Time":"2026-12-23T16:57:34.649188234Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/pending"}
+2026-12-23T16:57:34.6496445Z {"Time":"2026-12-23T16:57:34.64919217Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/pending","Output":"=== RUN   TestR04AmendmentEvidenceAndBoundedParser/pending\n","OutputType":"frame"}
+2026-12-23T16:57:34.6537114Z {"Time":"2026-12-23T16:57:34.653488357Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/pending","Output":"--- PASS: TestR04AmendmentEvidenceAndBoundedParser/pending (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6539365Z {"Time":"2026-12-23T16:57:34.653502858Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/pending","Elapsed":0}
+2026-12-23T16:57:34.6541418Z {"Time":"2026-12-23T16:57:34.653536778Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/effective"}
+2026-12-23T16:57:34.6543478Z {"Time":"2026-12-23T16:57:34.653543688Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/effective","Output":"=== RUN   TestR04AmendmentEvidenceAndBoundedParser/effective\n","OutputType":"frame"}
+2026-12-23T16:57:34.6621720Z {"Time":"2026-12-23T16:57:34.661941677Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/effective","Output":"--- PASS: TestR04AmendmentEvidenceAndBoundedParser/effective (0.01s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6624034Z {"Time":"2026-12-23T16:57:34.661958341Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/effective","Elapsed":0.01}
+2026-12-23T16:57:34.6626070Z {"Time":"2026-12-23T16:57:34.662102273Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/contradictory"}
+2026-12-23T16:57:34.6628594Z {"Time":"2026-12-23T16:57:34.662109734Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/contradictory","Output":"=== RUN   TestR04AmendmentEvidenceAndBoundedParser/contradictory\n","OutputType":"frame"}
+2026-12-23T16:57:34.6676882Z {"Time":"2026-12-23T16:57:34.667435562Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/contradictory","Output":"--- PASS: TestR04AmendmentEvidenceAndBoundedParser/contradictory (0.01s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6679251Z {"Time":"2026-12-23T16:57:34.66745504Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/contradictory","Elapsed":0.01}
+2026-12-23T16:57:34.6681343Z {"Time":"2026-12-23T16:57:34.66748851Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/future"}
+2026-12-23T16:57:34.6683598Z {"Time":"2026-12-23T16:57:34.667493297Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/future","Output":"=== RUN   TestR04AmendmentEvidenceAndBoundedParser/future\n","OutputType":"frame"}
+2026-12-23T16:57:34.6723828Z {"Time":"2026-12-23T16:57:34.672165011Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/future","Output":"--- PASS: TestR04AmendmentEvidenceAndBoundedParser/future (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6726340Z {"Time":"2026-12-23T16:57:34.672182337Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/future","Elapsed":0}
+2026-12-23T16:57:34.6728393Z {"Time":"2026-12-23T16:57:34.672215576Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/unknown"}
+2026-12-23T16:57:34.6730884Z {"Time":"2026-12-23T16:57:34.672221685Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/unknown","Output":"=== RUN   TestR04AmendmentEvidenceAndBoundedParser/unknown\n","OutputType":"frame"}
+2026-12-23T16:57:34.6771789Z {"Time":"2026-12-23T16:57:34.677005234Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/unknown","Output":"--- PASS: TestR04AmendmentEvidenceAndBoundedParser/unknown (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6773093Z {"Time":"2026-12-23T16:57:34.677027577Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/unknown","Elapsed":0}
+2026-12-23T16:57:34.6774696Z {"Time":"2026-12-23T16:57:34.677058593Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/fabricated-span"}
+2026-12-23T16:57:34.6776065Z {"Time":"2026-12-23T16:57:34.677067987Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/fabricated-span","Output":"=== RUN   TestR04AmendmentEvidenceAndBoundedParser/fabricated-span\n","OutputType":"frame"}
+2026-12-23T16:57:34.6814197Z {"Time":"2026-12-23T16:57:34.681203633Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/fabricated-span","Output":"--- PASS: TestR04AmendmentEvidenceAndBoundedParser/fabricated-span (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6815570Z {"Time":"2026-12-23T16:57:34.681226927Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/fabricated-span","Elapsed":0}
+2026-12-23T16:57:34.6817309Z {"Time":"2026-12-23T16:57:34.68134769Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/deep-html"}
+2026-12-23T16:57:34.6818652Z {"Time":"2026-12-23T16:57:34.681359898Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/deep-html","Output":"=== RUN   TestR04AmendmentEvidenceAndBoundedParser/deep-html\n","OutputType":"frame"}
+2026-12-23T16:57:34.6857808Z {"Time":"2026-12-23T16:57:34.685618294Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/deep-html","Output":"--- PASS: TestR04AmendmentEvidenceAndBoundedParser/deep-html (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6859115Z {"Time":"2026-12-23T16:57:34.685633066Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/deep-html","Elapsed":0}
+2026-12-23T16:57:34.6868124Z {"Time":"2026-12-23T16:57:34.686690622Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/active-html"}
+2026-12-23T16:57:34.6869340Z {"Time":"2026-12-23T16:57:34.686700637Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/active-html","Output":"=== RUN   TestR04AmendmentEvidenceAndBoundedParser/active-html\n","OutputType":"frame"}
+2026-12-23T16:57:34.6902547Z {"Time":"2026-12-23T16:57:34.69001212Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/active-html","Output":"--- PASS: TestR04AmendmentEvidenceAndBoundedParser/active-html (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6904913Z {"Time":"2026-12-23T16:57:34.690028244Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/active-html","Elapsed":0}
+2026-12-23T16:57:34.6907119Z {"Time":"2026-12-23T16:57:34.690064748Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/pdf-filter"}
+2026-12-23T16:57:34.6909211Z {"Time":"2026-12-23T16:57:34.690071017Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/pdf-filter","Output":"=== RUN   TestR04AmendmentEvidenceAndBoundedParser/pdf-filter\n","OutputType":"frame"}
+2026-12-23T16:57:34.6947444Z {"Time":"2026-12-23T16:57:34.694479785Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/pdf-filter","Output":"--- PASS: TestR04AmendmentEvidenceAndBoundedParser/pdf-filter (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6949793Z {"Time":"2026-12-23T16:57:34.694497361Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser/pdf-filter","Elapsed":0}
+2026-12-23T16:57:34.6951973Z {"Time":"2026-12-23T16:57:34.694507856Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser","Output":"--- PASS: TestR04AmendmentEvidenceAndBoundedParser (0.05s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.6954016Z {"Time":"2026-12-23T16:57:34.694533804Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04AmendmentEvidenceAndBoundedParser","Elapsed":0.05}
+2026-12-23T16:57:34.6955604Z {"Time":"2026-12-23T16:57:34.694675273Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04ProvenanceTamperingReplayAndAI"}
+2026-12-23T16:57:34.6957692Z {"Time":"2026-12-23T16:57:34.694682964Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04ProvenanceTamperingReplayAndAI","Output":"=== RUN   TestR04ProvenanceTamperingReplayAndAI\n","OutputType":"frame"}
+2026-12-23T16:57:34.7363726Z {"Time":"2026-12-23T16:57:34.736041343Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04ProvenanceTamperingReplayAndAI","Output":"--- PASS: TestR04ProvenanceTamperingReplayAndAI (0.04s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7365855Z {"Time":"2026-12-23T16:57:34.736084446Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04ProvenanceTamperingReplayAndAI","Elapsed":0.04}
+2026-12-23T16:57:34.7367623Z {"Time":"2026-12-23T16:57:34.736094831Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04SSRFResourceAndQueueBoundaries"}
+2026-12-23T16:57:34.7369769Z {"Time":"2026-12-23T16:57:34.736097956Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04SSRFResourceAndQueueBoundaries","Output":"=== RUN   TestR04SSRFResourceAndQueueBoundaries\n","OutputType":"frame"}
+2026-12-23T16:57:34.7394550Z {"Time":"2026-12-23T16:57:34.739250195Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04SSRFResourceAndQueueBoundaries","Output":"--- PASS: TestR04SSRFResourceAndQueueBoundaries (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7396033Z {"Time":"2026-12-23T16:57:34.739272427Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestR04SSRFResourceAndQueueBoundaries","Elapsed":0}
+2026-12-23T16:57:34.7398515Z {"Time":"2026-12-23T16:57:34.739751382Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSnapshotArchiveHistoryAndQuarantine"}
+2026-12-23T16:57:34.7399718Z {"Time":"2026-12-23T16:57:34.739759584Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSnapshotArchiveHistoryAndQuarantine","Output":"=== RUN   TestSnapshotArchiveHistoryAndQuarantine\n","OutputType":"frame"}
+2026-12-23T16:57:34.7428031Z {"Time":"2026-12-23T16:57:34.742488059Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSnapshotArchiveHistoryAndQuarantine","Output":"--- PASS: TestSnapshotArchiveHistoryAndQuarantine (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7429980Z {"Time":"2026-12-23T16:57:34.742503652Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSnapshotArchiveHistoryAndQuarantine","Elapsed":0}
+2026-12-23T16:57:34.7431406Z {"Time":"2026-12-23T16:57:34.742541107Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection"}
+2026-12-23T16:57:34.7432391Z {"Time":"2026-12-23T16:57:34.74254941Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection","Output":"=== RUN   TestSourceChangeDetection\n","OutputType":"frame"}
+2026-12-23T16:57:34.7433406Z {"Time":"2026-12-23T16:57:34.742706891Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/unchanged"}
+2026-12-23T16:57:34.7434431Z {"Time":"2026-12-23T16:57:34.742715694Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/unchanged","Output":"=== RUN   TestSourceChangeDetection/unchanged\n","OutputType":"frame"}
+2026-12-23T16:57:34.7435681Z {"Time":"2026-12-23T16:57:34.742812672Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/unchanged","Output":"--- PASS: TestSourceChangeDetection/unchanged (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7436983Z {"Time":"2026-12-23T16:57:34.742827023Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/unchanged","Elapsed":0}
+2026-12-23T16:57:34.7437873Z {"Time":"2026-12-23T16:57:34.74286522Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/navigation_only"}
+2026-12-23T16:57:34.7439521Z {"Time":"2026-12-23T16:57:34.74287208Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/navigation_only","Output":"=== RUN   TestSourceChangeDetection/navigation_only\n","OutputType":"frame"}
+2026-12-23T16:57:34.7441554Z {"Time":"2026-12-23T16:57:34.742997013Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/navigation_only","Output":"--- PASS: TestSourceChangeDetection/navigation_only (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7443651Z {"Time":"2026-12-23T16:57:34.74300814Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/navigation_only","Elapsed":0}
+2026-12-23T16:57:34.7445150Z {"Time":"2026-12-23T16:57:34.743806855Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/silent_amendment"}
+2026-12-23T16:57:34.7447068Z {"Time":"2026-12-23T16:57:34.743816149Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/silent_amendment","Output":"=== RUN   TestSourceChangeDetection/silent_amendment\n","OutputType":"frame"}
+2026-12-23T16:57:34.7448386Z {"Time":"2026-12-23T16:57:34.743821817Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/silent_amendment","Output":"--- PASS: TestSourceChangeDetection/silent_amendment (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7449672Z {"Time":"2026-12-23T16:57:34.743826304Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/silent_amendment","Elapsed":0}
+2026-12-23T16:57:34.7450571Z {"Time":"2026-12-23T16:57:34.743830229Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/effective_date_shift"}
+2026-12-23T16:57:34.7451675Z {"Time":"2026-12-23T16:57:34.743838692Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/effective_date_shift","Output":"=== RUN   TestSourceChangeDetection/effective_date_shift\n","OutputType":"frame"}
+2026-12-23T16:57:34.7453027Z {"Time":"2026-12-23T16:57:34.743843168Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/effective_date_shift","Output":"--- PASS: TestSourceChangeDetection/effective_date_shift (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7454183Z {"Time":"2026-12-23T16:57:34.743847174Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/effective_date_shift","Elapsed":0}
+2026-12-23T16:57:34.7455057Z {"Time":"2026-12-23T16:57:34.74385069Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/removed"}
+2026-12-23T16:57:34.7456060Z {"Time":"2026-12-23T16:57:34.743853414Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/removed","Output":"=== RUN   TestSourceChangeDetection/removed\n","OutputType":"frame"}
+2026-12-23T16:57:34.7457474Z {"Time":"2026-12-23T16:57:34.743858371Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/removed","Output":"--- PASS: TestSourceChangeDetection/removed (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7458530Z {"Time":"2026-12-23T16:57:34.743862116Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/removed","Elapsed":0}
+2026-12-23T16:57:34.7459371Z {"Time":"2026-12-23T16:57:34.743865091Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/relocated"}
+2026-12-23T16:57:34.7460374Z {"Time":"2026-12-23T16:57:34.743867945Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/relocated","Output":"=== RUN   TestSourceChangeDetection/relocated\n","OutputType":"frame"}
+2026-12-23T16:57:34.7461716Z {"Time":"2026-12-23T16:57:34.743875666Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/relocated","Output":"--- PASS: TestSourceChangeDetection/relocated (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7462798Z {"Time":"2026-12-23T16:57:34.743879051Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/relocated","Elapsed":0}
+2026-12-23T16:57:34.7463633Z {"Time":"2026-12-23T16:57:34.743882366Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/outage"}
+2026-12-23T16:57:34.7464621Z {"Time":"2026-12-23T16:57:34.74388507Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/outage","Output":"=== RUN   TestSourceChangeDetection/outage\n","OutputType":"frame"}
+2026-12-23T16:57:34.7465819Z {"Time":"2026-12-23T16:57:34.743888375Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/outage","Output":"--- PASS: TestSourceChangeDetection/outage (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7467229Z {"Time":"2026-12-23T16:57:34.74389164Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection/outage","Elapsed":0}
+2026-12-23T16:57:34.7468249Z {"Time":"2026-12-23T16:57:34.743895345Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection","Output":"--- PASS: TestSourceChangeDetection (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7469338Z {"Time":"2026-12-23T16:57:34.74389873Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceChangeDetection","Elapsed":0}
+2026-12-23T16:57:34.7470187Z {"Time":"2026-12-23T16:57:34.743902085Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview"}
+2026-12-23T16:57:34.7471218Z {"Time":"2026-12-23T16:57:34.74390505Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview","Output":"=== RUN   TestSourceHealthNeverRenewsReview\n","OutputType":"frame"}
+2026-12-23T16:57:34.7472309Z {"Time":"2026-12-23T16:57:34.743908374Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/collection_failed"}
+2026-12-23T16:57:34.7473471Z {"Time":"2026-12-23T16:57:34.743911639Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/collection_failed","Output":"=== RUN   TestSourceHealthNeverRenewsReview/collection_failed\n","OutputType":"frame"}
+2026-12-23T16:57:34.7474910Z {"Time":"2026-12-23T16:57:34.74391868Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/collection_failed","Output":"--- PASS: TestSourceHealthNeverRenewsReview/collection_failed (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7476136Z {"Time":"2026-12-23T16:57:34.743922205Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/collection_failed","Elapsed":0}
+2026-12-23T16:57:34.7477199Z {"Time":"2026-12-23T16:57:34.7439259Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/disappeared"}
+2026-12-23T16:57:34.7478306Z {"Time":"2026-12-23T16:57:34.743935394Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/disappeared","Output":"=== RUN   TestSourceHealthNeverRenewsReview/disappeared\n","OutputType":"frame"}
+2026-12-23T16:57:34.7479778Z {"Time":"2026-12-23T16:57:34.74393942Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/disappeared","Output":"--- PASS: TestSourceHealthNeverRenewsReview/disappeared (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7480982Z {"Time":"2026-12-23T16:57:34.743944147Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/disappeared","Elapsed":0}
+2026-12-23T16:57:34.7481896Z {"Time":"2026-12-23T16:57:34.743971427Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/unreadable"}
+2026-12-23T16:57:34.7483388Z {"Time":"2026-12-23T16:57:34.743977807Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/unreadable","Output":"=== RUN   TestSourceHealthNeverRenewsReview/unreadable\n","OutputType":"frame"}
+2026-12-23T16:57:34.7485094Z {"Time":"2026-12-23T16:57:34.743999268Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/unreadable","Output":"--- PASS: TestSourceHealthNeverRenewsReview/unreadable (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7486678Z {"Time":"2026-12-23T16:57:34.744013389Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/unreadable","Elapsed":0}
+2026-12-23T16:57:34.7487712Z {"Time":"2026-12-23T16:57:34.744153115Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/stale"}
+2026-12-23T16:57:34.7488962Z {"Time":"2026-12-23T16:57:34.744161477Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/stale","Output":"=== RUN   TestSourceHealthNeverRenewsReview/stale\n","OutputType":"frame"}
+2026-12-23T16:57:34.7490438Z {"Time":"2026-12-23T16:57:34.744167075Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/stale","Output":"--- PASS: TestSourceHealthNeverRenewsReview/stale (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7491677Z {"Time":"2026-12-23T16:57:34.744171331Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/stale","Elapsed":0}
+2026-12-23T16:57:34.7492848Z {"Time":"2026-12-23T16:57:34.744175017Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/expired_independent_review"}
+2026-12-23T16:57:34.7494214Z {"Time":"2026-12-23T16:57:34.744178101Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/expired_independent_review","Output":"=== RUN   TestSourceHealthNeverRenewsReview/expired_independent_review\n","OutputType":"frame"}
+2026-12-23T16:57:34.7496009Z {"Time":"2026-12-23T16:57:34.744190389Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/expired_independent_review","Output":"--- PASS: TestSourceHealthNeverRenewsReview/expired_independent_review (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7497563Z {"Time":"2026-12-23T16:57:34.744196268Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/expired_independent_review","Elapsed":0}
+2026-12-23T16:57:34.7498652Z {"Time":"2026-12-23T16:57:34.744223168Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/missing_independent_review"}
+2026-12-23T16:57:34.7500174Z {"Time":"2026-12-23T16:57:34.744228976Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/missing_independent_review","Output":"=== RUN   TestSourceHealthNeverRenewsReview/missing_independent_review\n","OutputType":"frame"}
+2026-12-23T16:57:34.7502356Z {"Time":"2026-12-23T16:57:34.744260503Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/missing_independent_review","Output":"--- PASS: TestSourceHealthNeverRenewsReview/missing_independent_review (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7526172Z {"Time":"2026-12-23T16:57:34.744290537Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/missing_independent_review","Elapsed":0}
+2026-12-23T16:57:34.7528019Z {"Time":"2026-12-23T16:57:34.74431973Z","Action":"run","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/invalid_review_digest"}
+2026-12-23T16:57:34.7530058Z {"Time":"2026-12-23T16:57:34.744331848Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/invalid_review_digest","Output":"=== RUN   TestSourceHealthNeverRenewsReview/invalid_review_digest\n","OutputType":"frame"}
+2026-12-23T16:57:34.7532799Z {"Time":"2026-12-23T16:57:34.744391585Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/invalid_review_digest","Output":"--- PASS: TestSourceHealthNeverRenewsReview/invalid_review_digest (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7534883Z {"Time":"2026-12-23T16:57:34.744399487Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview/invalid_review_digest","Elapsed":0}
+2026-12-23T16:57:34.7536928Z {"Time":"2026-12-23T16:57:34.744405015Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview","Output":"--- PASS: TestSourceHealthNeverRenewsReview (0.00s)\n","OutputType":"frame"}
+2026-12-23T16:57:34.7538758Z {"Time":"2026-12-23T16:57:34.744413988Z","Action":"pass","Package":"github.com/420integrated/420-integrated/services/complianceauth","Test":"TestSourceHealthNeverRenewsReview","Elapsed":0}
+2026-12-23T16:57:34.7540160Z {"Time":"2026-12-23T16:57:34.744512634Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Output":"FAIL\n","OutputType":"frame"}
+2026-12-23T16:57:34.7541814Z {"Time":"2026-12-23T16:57:34.748290944Z","Action":"output","Package":"github.com/420integrated/420-integrated/services/complianceauth","Output":"FAIL\tgithub.com/420integrated/420-integrated/services/complianceauth\t0.238s\n","OutputType":"frame"}
+2026-12-23T16:57:34.7543332Z {"Time":"2026-12-23T16:57:34.748310232Z","Action":"fail","Package":"github.com/420integrated/420-integrated/services/complianceauth","Elapsed":0.238}
+2026-12-23T16:57:34.7621548Z ##[error]Process completed with exit code 1.
+2026-12-23T16:57:34.7667522Z ##[group]Run mkdir -p "$COMP_R04_OUT"
+2026-12-23T16:57:34.7667833Z [36;1mmkdir -p "$COMP_R04_OUT"[0m
+2026-12-23T16:57:34.7668057Z [36;1mcd "$COMP_R04_OUT"[0m
+2026-12-23T16:57:34.7668428Z [36;1mfind . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS[0m
+2026-12-23T16:57:34.7668799Z [36;1msha256sum -c SHA256SUMS[0m
+2026-12-23T16:57:34.7705079Z shell: /usr/bin/bash -e {0}
+2026-12-23T16:57:34.7705299Z env:
+2026-12-23T16:57:34.7705519Z   EXPECTED_SHA: 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:57:34.7705798Z   COMP_R04_OUT: /tmp/comp-r04
+2026-12-23T16:57:34.7706017Z   GOTOOLCHAIN: local
+2026-12-23T16:57:34.7706211Z   GOSUMDB: sum.golang.org
+2026-12-23T16:57:34.7706432Z   GOPROXY: https://proxy.golang.org
+2026-12-23T16:57:34.7706898Z   GOFLAGS: -mod=readonly
+2026-12-23T16:57:34.7707099Z ##[endgroup]
+2026-12-23T16:57:34.7821032Z ./checkout.txt: OK
+2026-12-23T16:57:34.7821384Z ./go-version.txt: OK
+2026-12-23T16:57:34.7821830Z ./module-verification.txt: OK
+2026-12-23T16:57:34.7822069Z ./registry-verification.txt: OK
+2026-12-23T16:57:34.7822289Z ./source-tree.txt: OK
+2026-12-23T16:57:34.7822755Z ./test-list.txt: OK
+2026-12-23T16:57:34.7823022Z ./test-results.jsonl: OK
+2026-12-23T16:57:34.7893236Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-23T16:57:34.7893573Z with:
+2026-12-23T16:57:34.7893853Z   name: comp-r04-source-lifecycle-6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:57:34.7894174Z   path: /tmp/comp-r04/
+2026-12-23T16:57:34.7894376Z   if-no-files-found: error
+2026-12-23T16:57:34.7894571Z   retention-days: 30
+2026-12-23T16:57:34.7894753Z   compression-level: 6
+2026-12-23T16:57:34.7894934Z   overwrite: false
+2026-12-23T16:57:34.7895123Z   include-hidden-files: false
+2026-12-23T16:57:34.7895322Z   archive: true
+2026-12-23T16:57:34.7895487Z env:
+2026-12-23T16:57:34.7895683Z   EXPECTED_SHA: 6488d8b83f03511416bcd03175b4914b4fd3ec5a
+2026-12-23T16:57:34.7895939Z   COMP_R04_OUT: /tmp/comp-r04
+2026-12-23T16:57:34.7896301Z   GOTOOLCHAIN: local
+2026-12-23T16:57:34.7896481Z   GOSUMDB: sum.golang.org
+2026-12-23T16:57:34.7896931Z   GOPROXY: https://proxy.golang.org
+2026-12-23T16:57:34.7897152Z   GOFLAGS: -mod=readonly
+2026-12-23T16:57:34.7897367Z ##[endgroup]
+2026-12-23T16:57:34.9267547Z With the provided path, there will be 8 files uploaded
+2026-12-23T16:57:34.9268001Z Artifact name is valid!
+2026-12-23T16:57:34.9268229Z Root directory input is valid!
+2026-12-23T16:57:34.9279895Z ##[warning]Retention days cannot be greater than the maximum allowed retention set within the repository. Using 7 instead.
+2026-12-23T16:57:35.1238583Z Uploading artifact: comp-r04-source-lifecycle-6488d8b83f03511416bcd03175b4914b4fd3ec5a.zip
+2026-12-23T16:57:35.1270066Z Beginning upload of artifact content to blob storage
+2026-12-23T16:57:35.2395180Z Uploaded bytes 12808
+2026-12-23T16:57:35.2512021Z Finished uploading artifact content to blob storage!
+2026-12-23T16:57:35.2512830Z SHA256 digest of uploaded artifact is e85ba3cdc229f76a1a3da25f0288e0c0c7d9a983fb97d4b990f066d6428ea6cd
+2026-12-23T16:57:35.2513546Z Finalizing artifact upload
+2026-12-23T16:57:35.6346147Z Artifact comp-r04-source-lifecycle-6488d8b83f03511416bcd03175b4914b4fd3ec5a successfully finalized. Artifact ID 17686136334
+2026-12-23T16:57:35.6347538Z Artifact comp-r04-source-lifecycle-6488d8b83f03511416bcd03175b4914b4fd3ec5a has been successfully uploaded! Final size is 12808 bytes. Artifact ID is 17686136334
+2026-12-23T16:57:35.6349455Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51387537577/artifacts/17686136334
+2026-12-23T16:57:35.6556495Z Post job cleanup.
+2026-12-23T16:57:35.7285583Z [command]/usr/bin/git version
+2026-12-23T16:57:35.7355258Z git version 2.56.1
+2026-12-23T16:57:35.7385558Z Temporarily overriding HOME='/home/runner/work/_temp/960fd932-ec6c-4676-8a75-72359eb9f4e4' before making global git config changes
+2026-12-23T16:57:35.7386750Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T16:57:35.7390560Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T16:57:35.7423808Z Removing SSH command configuration
+2026-12-23T16:57:35.7430728Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T16:57:35.7465398Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T16:57:35.7757939Z Removing HTTP extra header
+2026-12-23T16:57:35.7764404Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T16:57:35.7804232Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T16:57:35.8057030Z Removing includeIf entries pointing to credentials config files
+2026-12-23T16:57:35.8063410Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T16:57:35.8127718Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T16:57:35.8499384Z Cleaning up orphan processes

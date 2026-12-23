@@ -27,7 +27,7 @@ const databaseName="shutterbud"
 var ErrInvalid=errors.New("invalid ShutterBud identity configuration")
 var handleRE=regexp.MustCompile("^[a-z0-9_]{3,30}$")
 var subjectRE=regexp.MustCompile("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
-//go:embed schema.sql migrations/*.sql account.html account.mjs account.css
+//go:embed schema.sql migrations/*.sql account.html account.mjs account.css publishing.mjs
 var assets embed.FS
 type Input struct {
  Handle string `json:"handle"`
@@ -54,7 +54,7 @@ func ownDB(ctx context.Context,db *sql.DB)error{
  if db==nil{return ErrInvalid};var name string
  if e:=db.QueryRowContext(ctx,"SELECT current_database()").Scan(&name);e!=nil{return e};if name!=databaseName{return ErrInvalid};return nil
 }
-var migrationFiles=[]string{"schema.sql","migrations/002_social.sql"}
+var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql"}
 func migrationDigest(path string)(string,[]byte,error){
  b,e:=assets.ReadFile(path);return fmt.Sprintf("%x",sha256.Sum256(b)),b,e
 }
@@ -94,7 +94,7 @@ func Ready(ctx context.Context,db *sql.DB)error{
  AND NOT has_table_privilege(current_user,'shutterbud.profiles','DELETE')
  AND NOT has_table_privilege(current_user,'shutterbud.profiles','TRUNCATE')
  AND NOT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname='account420')`).Scan(&ok)
- if e!=nil{return e};if !ok{return ErrInvalid};return socialReady(ctx,db)
+ if e!=nil{return e};if !ok{return ErrInvalid};if e=socialReady(ctx,db);e!=nil{return e};return publishingReady(ctx,db)
 }
 type Handler struct{db *sql.DB;auth *gateway.Gateway}
 func New(ctx context.Context,db *sql.DB,auth *gateway.Gateway)(*Handler,error){
@@ -116,16 +116,17 @@ func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
  w.Header().Set("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
  if r.Host!="shutterbud.420integrated.org"||(r.TLS==nil&&(len(r.Header.Values("X-Forwarded-Proto"))!=1||r.Header.Get("X-Forwarded-Proto")!="https"))||r.URL.RawPath!=""||r.URL.ForceQuery{deny(w,403);return}
  if strings.HasPrefix(r.URL.Path,gateway.APIPath){h.auth.ServeHTTP(w,r);return}
- if r.URL.RawQuery!=""&&r.URL.Path!="/api/v1/discover"{deny(w,400);return}
+ if r.URL.RawQuery!=""&&r.URL.Path!="/api/v1/discover"&&!strings.HasPrefix(r.URL.Path,"/api/v1/publishing/"){deny(w,400);return}
  if r.Method=="GET"||r.Method=="HEAD"{
   var file,typ string
-  switch r.URL.Path{case "/","/account","/account.html":file="account.html";typ="text/html; charset=utf-8";case "/account.mjs":file="account.mjs";typ="text/javascript; charset=utf-8";case "/account.css":file="account.css";typ="text/css; charset=utf-8"}
+  switch r.URL.Path{case "/","/account","/account.html":file="account.html";typ="text/html; charset=utf-8";case "/account.mjs":file="account.mjs";typ="text/javascript; charset=utf-8";case "/account.css":file="account.css";typ="text/css; charset=utf-8";case "/publishing.mjs":file="publishing.mjs";typ="text/javascript; charset=utf-8"}
   if file!=""{b,e:=assets.ReadFile(file);if e!=nil{deny(w,503);return};w.Header().Set("Content-Type",typ);if r.Method=="GET"{_,_=w.Write(b)};return}
  }
- if r.URL.Path!="/api/v1/me"&&r.URL.Path!="/api/v1/me/lifecycle"&&!strings.HasPrefix(r.URL.Path,"/api/v1/profiles/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/social/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/me/")&&r.URL.Path!="/api/v1/discover"{deny(w,404);return}
+ if r.URL.Path!="/api/v1/me"&&r.URL.Path!="/api/v1/me/lifecycle"&&!strings.HasPrefix(r.URL.Path,"/api/v1/profiles/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/social/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/me/")&&r.URL.Path!="/api/v1/discover"&&!strings.HasPrefix(r.URL.Path,"/api/v1/publishing/"){deny(w,404);return}
  ctx,cancel:=context.WithTimeout(r.Context(),12*time.Second);defer cancel()
  subject,e:=h.auth.Current(ctx,r)
  if errors.Is(e,gateway.ErrNotAuthenticated){deny(w,401);return};if e!=nil||!subjectRE.MatchString(subject){deny(w,503);return}
+ if h.servePublishing(w,r,ctx,subject){return}
  if h.serveSocial(w,r,ctx,subject){return}
  switch{
  case r.URL.Path=="/api/v1/me"&&r.Method=="GET":
@@ -151,6 +152,7 @@ func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
   result,e:=tx.ExecContext(ctx,query,subject);if e!=nil{dbError(w,e);return};n,e:=result.RowsAffected();if e!=nil{deny(w,503);return};if n!=1{deny(w,403);return}
   if v.Action!="reactivate"{if _,e=tx.ExecContext(ctx,"DELETE FROM shutterbud.follows WHERE actor=$1 OR target=$1",subject);e!=nil{dbError(w,e);return}}
   if v.Action=="delete"{if _,e=tx.ExecContext(ctx,"DELETE FROM shutterbud.controls WHERE actor=$1 OR target=$1",subject);e!=nil{dbError(w,e);return}}
+  if e=publicationLifecycle(ctx,tx,subject,v.Action);e!=nil{dbError(w,e);return}
   if e=tx.Commit();e!=nil{dbError(w,e);return};reply(w,200,map[string]bool{"updated":true})
  case strings.HasPrefix(r.URL.Path,"/api/v1/profiles/")&&r.Method=="GET":
   handle:=strings.TrimPrefix(r.URL.Path,"/api/v1/profiles/");if !handleRE.MatchString(handle){deny(w,404);return}

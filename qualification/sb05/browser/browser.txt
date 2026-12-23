@@ -1,0 +1,29 @@
+=== RUN   TestSB05ChromiumPublishing
+2026/12/23 22:47:41 http: TLS handshake error from 127.0.0.1:41618: remote error: tls: unknown certificate
+2026/12/23 22:47:41 http: TLS handshake error from 127.0.0.1:41646: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41658: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41698: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41668: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41684: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41710: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41660: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41726: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41742: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41734: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41762: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41746: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41800: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41828: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41842: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41874: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41858: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41846: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41884: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41914: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41900: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41934: remote error: tls: unknown certificate
+2026/12/23 22:47:42 http: TLS handshake error from 127.0.0.1:41924: remote error: tls: unknown certificate
+PASS Chromium authenticated two-account publishing and carousel
+--- PASS: TestSB05ChromiumPublishing (4.10s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/420id	5.144s

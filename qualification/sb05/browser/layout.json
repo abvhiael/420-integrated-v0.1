@@ -1,0 +1,26 @@
+[
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflowControls": [],
+    "gridOverflow": []
+  },
+  {
+    "width": 320,
+    "scrollWidth": 320,
+    "overflowControls": [],
+    "gridOverflow": []
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768,
+    "overflowControls": [],
+    "gridOverflow": []
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflowControls": [],
+    "gridOverflow": []
+  }
+]

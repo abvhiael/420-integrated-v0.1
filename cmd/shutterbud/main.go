@@ -32,7 +32,7 @@ func main(){
  h,e:=sb.New(preflight,db,g);if e!=nil{log.Fatal("unsafe account schema/grants")}
  cancel();listener,e:=net.Listen("tcp","127.0.0.1:10000");if e!=nil{log.Fatal("listener failed")}
  server:=&http.Server{Handler:h,ReadHeaderTimeout:5*time.Second,ReadTimeout:12*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16384}
- go func(){tick:=time.NewTicker(time.Minute);defer tick.Stop();for{select{case <-ctx.Done():return;case <-tick.C:c,done:=context.WithTimeout(ctx,6*time.Second);_ =g.Purge(c);done()}}}()
+ go func(){tick:=time.NewTicker(time.Minute);defer tick.Stop();for{c,done:=context.WithTimeout(ctx,10*time.Second);if sb.RunDue(c,db)!=nil{log.Print("publication scheduler unavailable")};_ =g.Purge(c);done();select{case <-ctx.Done():return;case <-tick.C:}}}()
  go func(){<-ctx.Done();c,done:=context.WithTimeout(context.Background(),10*time.Second);defer done();_ =server.Shutdown(c)}()
  if e=server.Serve(listener);e!=nil&&e!=http.ErrServerClosed{log.Fatal("listener failed")}
 }

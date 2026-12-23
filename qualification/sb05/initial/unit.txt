@@ -1,0 +1,6 @@
+=== RUN   TestSB03ProfileValidation
+--- PASS: TestSB03ProfileValidation (0.00s)
+=== RUN   TestSB05CommandValidation
+--- PASS: TestSB05CommandValidation (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/shutterbud	0.005s

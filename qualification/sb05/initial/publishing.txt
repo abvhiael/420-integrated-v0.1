@@ -1,0 +1,6 @@
+=== RUN   TestSB05ActualPublishing
+    sb05_shutterbud_integration_test.go:184: want 404 got 200: {"commandId":"61f58e8d-bfbf-4a68-b912-46cb29908af0","updated":true}
+--- FAIL: TestSB05ActualPublishing (2.25s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/420id	2.284s
+FAIL

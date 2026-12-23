@@ -1,0 +1,94 @@
+name: SB-05 corrective authorization and outstanding qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb05-corrective']
+    paths:
+      - 'services/shutterbud/**'
+      - 'services/420id/sb04_shutterbud_integration_test.go'
+      - 'services/420id/sb05_shutterbud_integration_test.go'
+      - 'services/420id/sb05_browser_integration_test.go'
+      - 'cmd/shutterbud/**'
+      - 'shutterbud/qualification/sb05-browser.py'
+      - '.github/workflows/sb05-corrective.yml'
+permissions:
+  contents: read
+jobs:
+  publishing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disposable separate databases and exact head
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          mkdir -p "$RUNNER_TEMP/sb05-engine" "$RUNNER_TEMP/sb05-browser"
+      - name: Verify unchanged previously qualified code and fixtures
+        run: |
+          set -euo pipefail
+          git diff --exit-code 7b977e7845f9387030c42d5a19564e670d8722fb HEAD -- services/shutterbud/account.go services/shutterbud/account_test.go services/shutterbud/publishing.go services/shutterbud/publishing_read.go services/shutterbud/publishing_test.go services/shutterbud/account.mjs services/shutterbud/publishing.mjs services/shutterbud/account.html services/shutterbud/account.css services/shutterbud/schema.sql services/shutterbud/migrations/002_social.sql services/shutterbud/social.go services/shutterbud/grants.sql cmd/shutterbud services/420id/sb04_shutterbud_integration_test.go services/420id/sb05_browser_integration_test.go shutterbud/qualification/sb05-browser.py
+          printf '%s\n' 'Initial run 51454137281 passed unit tests, backend compilation and JS/Python syntax validation; SQL migration changed to correct directional restriction.' > "$RUNNER_TEMP/sb05-engine/reused.txt"
+      - name: Actual PostgreSQL publication lifecycle qualification
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSB05ActualPublishing$' | tee "$RUNNER_TEMP/sb05-engine/publishing.txt"
+      - name: Directly affected SB-04 social and profile lifecycle regression
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSB04ActualSocialGraph$' | tee "$RUNNER_TEMP/sb05-engine/regression.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/sb05-engine/HEAD"
+          (cd "$RUNNER_TEMP/sb05-engine" && sha256sum HEAD reused.txt publishing.txt regression.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb05-corrective-engine-${{ github.sha }}
+          path: ${{ runner.temp }}/sb05-engine
+          if-no-files-found: error
+      - name: Install isolated Chromium qualification
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Actual authenticated Chromium composer and carousel
+        run: |
+          set -euo pipefail
+          export SB05_BROWSER_EVIDENCE="$RUNNER_TEMP/sb05-browser"
+          go test -race -tags account420_integration -count=1 -v -timeout 6m ./services/420id -run '^TestSB05ChromiumPublishing$' | tee "$SB05_BROWSER_EVIDENCE/browser.txt"
+          git rev-parse HEAD > "$SB05_BROWSER_EVIDENCE/HEAD"
+          (cd "$SB05_BROWSER_EVIDENCE" && sha256sum HEAD browser.txt browser.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb05-corrective-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/sb05-browser
+          if-no-files-found: warn

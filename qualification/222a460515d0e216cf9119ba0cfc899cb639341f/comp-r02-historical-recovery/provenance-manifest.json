@@ -1,0 +1,98 @@
+{
+  "schema": "420compliance-comp-r02-historical-recovery-archive/v1",
+  "baseline": "fc129f5960a6f9eaae2e893fc8e8d690f5adc15f",
+  "qualification_candidate": "222a460515d0e216cf9119ba0cfc899cb639341f",
+  "status": "HISTORICAL_SOURCE_RECORDS_RECOVERED_NOT_ORIGINAL_TEST_EVIDENCE",
+  "original_run_search": {
+    "push": 0,
+    "pull_request": 0,
+    "commit_check_runs": 0,
+    "known_C076_run_38479150215": "HTTP_404"
+  },
+  "original_candidate_documents": {
+    "C065": "PRESENT",
+    "C066": "NOT_PRESENT_AT_WORKFLOW_CANDIDATE; baseline acceptance document retained separately",
+    "C067": "NOT_PRESENT_AT_WORKFLOW_CANDIDATE; baseline acceptance document retained separately",
+    "C068": "PRESENT",
+    "C076": "PRESENT"
+  },
+  "files": [
+    {
+      "name": "C06.5/original-workflow.yml",
+      "sha": "d7618c161632d8b71906faf4e3f11c9924e61371"
+    },
+    {
+      "name": "C06.5/baseline-acceptance.md",
+      "sha": "f42c2cc53e77cbeceb83fd21f251c60594b3ff8d"
+    },
+    {
+      "name": "C06.5/historical-reconciliation.json",
+      "sha": "2bfa3a41dbe1a80c508520032a58a7417333953e"
+    },
+    {
+      "name": "C06.6/original-workflow.yml",
+      "sha": "acbddea938231e2d5665c640c94f4a33ddb07e74"
+    },
+    {
+      "name": "C06.6/baseline-acceptance.md",
+      "sha": "2fd7b6f86284e4d7c7891bc4b0386d8b83a4dae2"
+    },
+    {
+      "name": "C06.6/historical-reconciliation.json",
+      "sha": "cb85835d4d78276031bb388458f4994feb259af4"
+    },
+    {
+      "name": "C06.7/original-workflow.yml",
+      "sha": "b15ddfe9546b1c509aa3bc50a1d40638c55bc1a4"
+    },
+    {
+      "name": "C06.7/baseline-acceptance.md",
+      "sha": "b023c1b5fbb67cc62f8d40a299bc63a8ad94ae89"
+    },
+    {
+      "name": "C06.7/historical-reconciliation.json",
+      "sha": "97e3d56d24aedfbe52cbb13b7d95ed17d3c8b3c7"
+    },
+    {
+      "name": "C06.8/original-workflow.yml",
+      "sha": "b01f8821ed94042df6a4572b4efc8bad7e0a92ec"
+    },
+    {
+      "name": "C06.8/baseline-acceptance.md",
+      "sha": "9fb4cfb64b260cf976313bcce4e4a8eb7db36244"
+    },
+    {
+      "name": "C06.8/historical-reconciliation.json",
+      "sha": "6107bbe866888f03c27574b7b37fcdca97e393f4"
+    },
+    {
+      "name": "C07.6/original-workflow.yml",
+      "sha": "368f693313654ce5b567b8d52f42b62636c13748"
+    },
+    {
+      "name": "C07.6/baseline-acceptance.md",
+      "sha": "82cff10faa69ec2f129985b037ad8181fb4bbd90"
+    },
+    {
+      "name": "C07.6/historical-reconciliation.json",
+      "sha": "d364f856f4cdb6b6aa13babc9fdd0a1b8cb64b78"
+    },
+    {
+      "name": "historical-recovery.json",
+      "sha": "7cc04536c7287eeafc70b86f23fb2c18fa54dc85"
+    },
+    {
+      "name": "C06.5/at-original-candidate.md",
+      "sha": "f42c2cc53e77cbeceb83fd21f251c60594b3ff8d"
+    },
+    {
+      "name": "C06.8/at-original-candidate.md",
+      "sha": "9fe240f012971d5cc14104a0dc0b5da8a7b99ed3"
+    },
+    {
+      "name": "C07.6/at-original-candidate.md",
+      "sha": "fb176d3642cac9ffe212eb2057abd893d64b371e"
+    }
+  ],
+  "notes": "Git object identity is preserved; this archive does not assert historical test execution or replace a missing original artifact."
+}

@@ -1,0 +1,11 @@
+// Extract complete dynamically composed DDL expressions from Go syntax trees.
+// No inspected code is executed.
+package main
+import("bufio";"bytes";"encoding/json";"go/ast";"go/format";"go/parser";"go/token";"os";"regexp";"strconv";"strings")
+type part struct{Kind string; Value string}
+type expr struct{Path string; Function string; Line int; Parts []part; LiteralFragments []string}
+var ddl=regexp.MustCompile("(?i)^\\s*(CREATE|ALTER|DROP|GRANT|REVOKE|COMMENT ON|TRUNCATE)\\s+")
+func render(fs *token.FileSet,n ast.Node)string{var b bytes.Buffer;if e:=format.Node(&b,fs,n);e!=nil{panic(e)};return b.String()}
+func constant(n ast.Expr)(string,bool){switch x:=n.(type){case *ast.BasicLit:if x.Kind==token.STRING{s,e:=strconv.Unquote(x.Value);return s,e==nil};case *ast.BinaryExpr:if x.Op==token.ADD{a,b:=constant(x.X);c,d:=constant(x.Y);return a+c,b&&d};case *ast.ParenExpr:return constant(x.X)};return "",false}
+func parts(fs *token.FileSet,n ast.Expr)[]part{if s,ok:=constant(n);ok{return []part{{"literal",s}}};switch x:=n.(type){case *ast.BinaryExpr:if x.Op==token.ADD{return append(parts(fs,x.X),parts(fs,x.Y)...)};case *ast.ParenExpr:return parts(fs,x.X)};return []part{{"expression",render(fs,n)}}}
+func main(){in:=bufio.NewScanner(os.Stdin);in.Buffer(make([]byte,65536),128*1024*1024);out:=json.NewEncoder(os.Stdout);for in.Scan(){var v struct{Path,Source string};if e:=json.Unmarshal(in.Bytes(),&v);e!=nil{panic(e)};fs:=token.NewFileSet();f,e:=parser.ParseFile(fs,v.Path,v.Source,parser.AllErrors);if e!=nil{panic(e)};for _,d:=range f.Decls{fn,ok:=d.(*ast.FuncDecl);if !ok{continue};ast.Inspect(fn,func(n ast.Node)bool{x,ok:=n.(*ast.BinaryExpr);if !ok||x.Op!=token.ADD{return true};p:=parts(fs,x);if len(p)<2||p[0].Kind!="literal"||!ddl.MatchString(p[0].Value){return true};frags:=[]string{};ast.Inspect(x,func(n ast.Node)bool{a,ok:=n.(ast.Expr);if !ok{return true};if s,ok:=constant(a);ok{frags=append(frags,s);if _,ok:=a.(*ast.BinaryExpr);ok{return false}};return true});for _,q:=range p{if q.Kind=="literal"{frags=append(frags,q.Value)}};if strings.TrimSpace(p[0].Value)==""{return true};if e:=out.Encode(expr{v.Path,fn.Name.Name,fs.Position(x.Pos()).Line,p,frags});e!=nil{panic(e)};return false})}};if e:=in.Err();e!=nil{panic(e)}}

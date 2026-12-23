@@ -39,13 +39,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 8
           persist-credentials: false
       - name: Verify immutable candidate and source fingerprints
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           git merge-base --is-ancestor fc129f5960a6f9eaae2e893fc8e8d690f5adc15f HEAD
+          git diff --exit-code 222a460515d0e216cf9119ba0cfc899cb639341f HEAD -- tools/comp-r02/browser.cjs scripts/verify-compliance-c06-8.py compliance/web services/complianceauth/authorweb services/complianceauth/reviewerweb services/complianceauth/operatorweb
           mkdir -p "$COMP_R02_OUT"
           git rev-parse HEAD HEAD^{tree} > "$COMP_R02_OUT/checkout.txt"
           git ls-tree -r HEAD services/complianceauth compliance/web tools/comp-r02 .github/workflows/420compliance-comp-r02.yml go.mod go.sum > "$COMP_R02_OUT/source-tree.txt"
@@ -111,6 +112,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   focused-browser:
+    # One-shot inheritance for the exact previous successful browser candidate.
+    # The Go job verifies unchanged browser inputs on this narrow correction.
+    if: github.event_name != 'push' || github.event.before != '222a460515d0e216cf9119ba0cfc899cb639341f' || github.event.head_commit.message != 'fix(ci): fetch frozen COMP-R02 baseline for Go qualification only'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:

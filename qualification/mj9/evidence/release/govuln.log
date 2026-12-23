@@ -1,0 +1,51 @@
+Go: go1.26.11
+Scanner: govulncheck@v1.1.4
+DB: https://vuln.go.dev
+DB updated: 2026-12-16 21:59:06 +0000 UTC
+
+No vulnerabilities found.
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-7052
+    Excessive CPU usage in ReverseProxy when forwarding many trailers in
+    net/http/httputil
+  More info: https://pkg.go.dev/vuln/GO-2026-7052
+  Standard library
+    Found in: net/http@go1.26.11
+    Fixed in: net/http@go1.26.12
+    Example traces found:
+      #1: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do, which eventually calls http.http2responseWriterState.declareTrailer
+      #2: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do, which eventually calls http.http2responseWriterState.declareTrailer
+      #3: services/bong-goggles-account-social/bridge.go:60:2: bong.HTTPBroker.Ready calls http.http2transportResponseBody.Close, which eventually calls http.http2responseWriterState.writeChunk
+      #4: services/bong-goggles-account-social/bridge.go:60:2: bong.HTTPBroker.Ready calls http.http2transportResponseBody.Close, which eventually calls http.http2responseWriterState.writeChunk
+
+Vulnerability #2: GO-2026-7051
+    Excessive CPU consumption in IDNA processing in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-7051
+  Standard library
+    Found in: net/http@go1.26.11
+    Fixed in: net/http@go1.26.12
+    Example traces found:
+      #1: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do, which eventually calls http.Request.write
+      #2: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do, which eventually calls http.Request.write
+      #3: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do, which eventually calls http.http2authorityAddr
+      #4: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do, which eventually calls http.http2authorityAddr
+      #5: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do, which eventually calls http.idnaASCII
+      #6: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do, which eventually calls http.idnaASCII
+      #7: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do, which eventually calls httpcommon.EncodeHeaders
+      #8: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do, which eventually calls httpcommon.EncodeHeaders
+
+Vulnerability #3: GO-2026-7049
+    HTTPS proxy HTTP/2 connection pooled under target authority in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-7049
+  Standard library
+    Found in: net/http@go1.26.11
+    Fixed in: net/http@go1.26.12
+    Example traces found:
+      #1: services/bong-goggles-account-social/bridge.go:58:29: bong.HTTPBroker.Ready calls http.Client.Do
+
+Your code is affected by 3 vulnerabilities from the Go standard library.
+This scan also found 2 vulnerabilities in packages you import and 0
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.

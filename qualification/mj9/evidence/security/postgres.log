@@ -1,0 +1,22 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestMJ9AuthenticatedSecurity
+    mj9_security_integration_test.go:181: MJ9 SECURITY PASS authenticated ingress, private rooms, fabricated state/score/wins/bonus/Green Goddess, illegal commands, privacy, replay, immutable terminal and corrupt journal rejection
+--- PASS: TestMJ9AuthenticatedSecurity (1.66s)
+=== RUN   TestMJ9Concurrency
+=== RUN   TestMJ9Concurrency/mahjong-priority
+    mj9_security_integration_test.go:222: MJ9 CLAIM RACE PASS mahjong-priority
+=== RUN   TestMJ9Concurrency/pung-beats-chow
+    mj9_security_integration_test.go:222: MJ9 CLAIM RACE PASS pung-beats-chow
+=== RUN   TestMJ9Concurrency/exposed-kong
+    mj9_security_integration_test.go:222: MJ9 CLAIM RACE PASS exposed-kong
+=== NAME  TestMJ9Concurrency
+    mj9_security_integration_test.go:244: MJ9 CONCURRENCY PASS admission, duplicate starts, simultaneous claims, competing Mahjong/pung/kong/chow, settlement replay, expiry, computer/human races, independent active matches
+--- PASS: TestMJ9Concurrency (3.81s)
+    --- PASS: TestMJ9Concurrency/mahjong-priority (0.76s)
+    --- PASS: TestMJ9Concurrency/pung-beats-chow (0.75s)
+    --- PASS: TestMJ9Concurrency/exposed-kong (0.78s)
+=== RUN   TestMJ9InterruptedRecoveryAndGrants
+    mj9_security_integration_test.go:274: MJ9 RECOVERY PASS interrupted PostgreSQL transaction, lost response retry, fresh service recovery, immutable journal and exact deployment grant boundaries
+--- PASS: TestMJ9InterruptedRecoveryAndGrants (0.90s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	7.405s

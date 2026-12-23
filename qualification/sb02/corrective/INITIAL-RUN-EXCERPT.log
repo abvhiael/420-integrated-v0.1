@@ -1,0 +1,56 @@
+2026-12-23T21:17:52.0071774Z TAP version 13
+2026-12-23T21:17:52.0475602Z # Subtest: exact manifest validates; all surfaces inactive and immutable
+2026-12-23T21:17:52.0476887Z ok 1 - exact manifest validates; all surfaces inactive and immutable
+2026-12-23T21:17:52.0477469Z   ---
+2026-12-23T21:17:52.0478243Z   duration_ms: 4.251301
+2026-12-23T21:17:52.0478774Z   type: 'test'
+2026-12-23T21:17:52.0479180Z   ...
+2026-12-23T21:17:52.0490397Z # Subtest: reject every capability or external origin activation
+2026-12-23T21:17:52.0491296Z ok 2 - reject every capability or external origin activation
+2026-12-23T21:17:52.0493344Z   ---
+2026-12-23T21:17:52.0494095Z   duration_ms: 2.609678
+2026-12-23T21:17:52.0494581Z   type: 'test'
+2026-12-23T21:17:52.0495534Z   ...
+2026-12-23T21:17:52.0496228Z # Subtest: reject registration, network, financial, auth, malformed and unknown configuration
+2026-12-23T21:17:52.0497086Z ok 3 - reject registration, network, financial, auth, malformed and unknown configuration
+2026-12-23T21:17:52.0497577Z   ---
+2026-12-23T21:17:52.0497864Z   duration_ms: 0.851439
+2026-12-23T21:17:52.0498165Z   type: 'test'
+2026-12-23T21:17:52.0498444Z   ...
+2026-12-23T21:17:52.0498834Z # Subtest: roadmap and audit evidence pins exist
+2026-12-23T21:17:52.0499325Z ok 4 - roadmap and audit evidence pins exist
+2026-12-23T21:17:52.0499669Z   ---
+2026-12-23T21:17:52.0499945Z   duration_ms: 0.306222
+2026-12-23T21:17:52.0500245Z   type: 'test'
+2026-12-23T21:17:52.0500472Z   ...
+2026-12-23T21:17:52.0543116Z 1..4
+2026-12-23T21:17:52.0543623Z # tests 4
+2026-12-23T21:17:52.0544123Z # suites 0
+2026-12-23T21:17:52.0544607Z # pass 4
+2026-12-23T21:17:52.0544855Z # fail 0
+2026-12-23T21:17:52.0545197Z # cancelled 0
+2026-12-23T21:17:52.0545449Z # skipped 0
+2026-12-23T21:17:52.0545731Z # todo 0
+2026-12-23T21:17:52.0546038Z # duration_ms 96.815946
+2026-12-23T21:17:52.0859561Z {"assets":7,"assetBytes":8065,"publicationBytes":30975,"files":14,"sourceSha256":"dbf4e7fc1f2d4c958221a306a6974c33badbf4d97daa6fa8b7ddb6a392e88ce5"}
+2026-12-23T21:17:52.1135479Z {"assets":7,"assetBytes":8065,"publicationBytes":30975,"files":14,"sourceSha256":"dbf4e7fc1f2d4c958221a306a6974c33badbf4d97daa6fa8b7ddb6a392e88ce5"}
+2026-12-23T21:17:52.1205502Z _headers: OK
+2026-12-23T21:17:52.1206123Z app.mjs: OK
+2026-12-23T21:17:52.1207106Z asset-manifest.json: OK
+2026-12-23T21:17:52.1207521Z assets/botanical.svg: OK
+2026-12-23T21:17:52.1207765Z assets/favicon.svg: OK
+2026-12-23T21:17:52.1208049Z assets/film-icon.svg: OK
+2026-12-23T21:17:52.1208275Z assets/golden-hour.svg: OK
+2026-12-23T21:17:52.1208507Z assets/logo.webp: OK
+2026-12-23T21:17:52.1208768Z assets/mountain-light.svg: OK
+2026-12-23T21:17:52.1209001Z assets/wordmark.svg: OK
+2026-12-23T21:17:52.1209275Z core/policy.mjs: OK
+2026-12-23T21:17:52.1209487Z index.html: OK
+2026-12-23T21:17:52.1209760Z runtime-config.mjs: OK
+2026-12-23T21:17:52.1209979Z styles.css: OK
+
+--- Original browser failure excerpt ---
+2026-12-23T21:18:40.8325742Z   File "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/shutterbud/qualification/sb02-browser.py", line 29, in <module>
+2026-12-23T21:18:40.8326436Z     assert page.locator("h1").inner_text()==title
+2026-12-23T21:18:40.8327024Z AssertionError
+2026-12-23T21:18:40.8539846Z ##[error]Process completed with exit code 1.

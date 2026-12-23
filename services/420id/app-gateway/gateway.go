@@ -292,7 +292,7 @@ func (g *Gateway) current(ctx context.Context,r *http.Request)(string,*bool,erro
   _,_=g.db.ExecContext(ctx,"DELETE FROM app420_sso.sessions WHERE cookie_digest=$1",d[:])
   return "",nil,ErrNotAuthenticated
  }
- if response.WalletLinked!=nil&&g.App.ID!="smoke-signals"{return "",nil,ErrUnavailable}
+ if response.WalletLinked!=nil&&g.App.ID!="smoke-signals"&&g.App.ID!="shutterbud"{return "",nil,ErrUnavailable}
  if e=tx.Commit();e!=nil{return "",nil,ErrUnavailable}
  return subject,response.WalletLinked,nil
 }

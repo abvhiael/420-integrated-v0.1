@@ -57,7 +57,7 @@ type SSOIntrospection struct {
  ExpiresAt time.Time `json:"expiresAt,omitempty"`
  IdleUntil time.Time `json:"idleUntil,omitempty"`
  Method string `json:"method,omitempty"`
- WalletLinked *bool `json:"walletLinked,omitempty"` // SmokeSignals only, explicit per-session consent
+ WalletLinked *bool `json:"walletLinked,omitempty"` // SmokeSignals or ShutterBud only, explicit per-session consent
  Monetization *MonetizationStatus `json:"monetization,omitempty"` // only explicit BongGoggles consent; not an entitlement
 }
 var pkceVerifierPattern=regexp.MustCompile(`^[A-Za-z0-9._~-]{43,128}$`)
@@ -83,6 +83,7 @@ func NewSSOManager(source *SessionManager,approved []SSOClient)(*SSOManager,erro
   if e!=nil||!appPattern.MatchString(c.App)||!source.auth.store.allowed(c.App)||
    c.App==source.app||c.Name==""||len(c.Name)>60||strings.TrimSpace(c.Name)!=c.Name||
    strings.ContainsAny(c.Name,"<>\r\n")||!validClientRedirect(c.RedirectURI)||
+   (c.App=="shutterbud"&&c.RedirectURI!="https://shutterbud.420integrated.org/420id-api/auth/callback")||
    usedRedirect[c.RedirectURI]||clients[c.App].app!=""{return nil,ErrInvalid}
   digest:=sha256.Sum256(secret)
   if usedSecret[digest]{return nil,ErrInvalid}
@@ -107,7 +108,7 @@ func (s *SSOManager) ValidateRequest(r SSORequest)(SSOClientInfo,error){
  if e!=nil||r.RedirectURI!=c.redirect{return SSOClientInfo{},ErrInvalid}
  if _,e=decodeToken(r.State);e!=nil{return SSOClientInfo{},ErrInvalid}
  if _,e=decodeToken(r.CodeChallenge);e!=nil{return SSOClientInfo{},ErrInvalid}
- return SSOClientInfo{App:c.app,Name:c.name,RedirectURI:c.redirect,WalletStatusAvailable:c.app=="smoke-signals"&&s.walletStatusEnabled},nil
+ return SSOClientInfo{App:c.app,Name:c.name,RedirectURI:c.redirect,WalletStatusAvailable:(c.app=="smoke-signals"||c.app=="shutterbud")&&s.walletStatusEnabled},nil
 }
 func (s *SSOManager) Authorize(ctx context.Context,sourceToken string,r SSORequest,consent bool,browser []byte)(SSOAuthorization,error){
  return s.AuthorizeWithWalletStatus(ctx,sourceToken,r,consent,false,browser)
@@ -164,7 +165,7 @@ func (s *SSOManager) Exchange(ctx context.Context,c ssoClient,code,verifier,redi
   RETURNING source_session_id,account_revision,pkce_digest,ss_wallet_status_consent`,
   digest[:],accountID,c.app,c.redirect).Scan(&originalID,&sourceRevision,&storedPKCE,&walletConsent)
  if errors.Is(e,sql.ErrNoRows){return none,ErrAuthentication};if e!=nil{return none,e}
- if walletConsent&&(c.app!="smoke-signals"||!s.walletStatusEnabled)||revision!=sourceRevision||subtle.ConstantTimeCompare(storedPKCE,pkce[:])!=1{return none,ErrAuthentication}
+ if walletConsent&&((c.app!="smoke-signals"&&c.app!="shutterbud")||!s.walletStatusEnabled)||revision!=sourceRevision||subtle.ConstantTimeCompare(storedPKCE,pkce[:])!=1{return none,ErrAuthentication}
  // Revoking/expiring the original session invalidates both outstanding codes
  // and previously issued SSO sessions; the parent is checked on each use.
  e=tx.QueryRowContext(ctx,`SELECT app_id,rp_id FROM account420.sessions
@@ -246,7 +247,7 @@ func (s *SSOManager) Introspect(ctx context.Context,c ssoClient,token string)(SS
   if !status.RewardOptIn&&!status.CreatorOptIn{status.WalletLinked=false}
   out.Monetization=&status
  }
- if c.app=="smoke-signals"&&s.walletStatusEnabled&&walletConsent{
+ if (c.app=="smoke-signals"||c.app=="shutterbud")&&s.walletStatusEnabled&&walletConsent{
   var linked bool
   if e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM account420.wallet_links WHERE account_id=$1 AND unlinked_at IS NULL)`,accountID).Scan(&linked);e!=nil{return none,e}
   out.WalletLinked=&linked

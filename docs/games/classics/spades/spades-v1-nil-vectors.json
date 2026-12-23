@@ -1,0 +1,1387 @@
+{
+  "ruleset": "partnership-spades-bonggoggles-v1",
+  "revision": "1.0.0",
+  "exhaustiveCount": 28350,
+  "examples": [
+    {
+      "id": "nil-success-partner-made",
+      "bids": [
+        0,
+        5
+      ],
+      "tricks": [
+        0,
+        5
+      ],
+      "priorBags": 0,
+      "expected": {
+        "bid": 5,
+        "positiveTricks": 5,
+        "made": true,
+        "contract": 50,
+        "nil": 100,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 0,
+            "points": 100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 0,
+        "bagPoints": 0,
+        "priorBags": 0,
+        "newBags": 0,
+        "penalty": 0,
+        "delta": 150
+      }
+    },
+    {
+      "id": "nil-success-partner-set",
+      "bids": [
+        0,
+        6
+      ],
+      "tricks": [
+        0,
+        5
+      ],
+      "priorBags": 4,
+      "expected": {
+        "bid": 6,
+        "positiveTricks": 5,
+        "made": false,
+        "contract": -60,
+        "nil": 100,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 0,
+            "points": 100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 0,
+        "bagPoints": 0,
+        "priorBags": 4,
+        "newBags": 4,
+        "penalty": 0,
+        "delta": 40
+      }
+    },
+    {
+      "id": "nil-failure-partner-made",
+      "bids": [
+        0,
+        4
+      ],
+      "tricks": [
+        2,
+        4
+      ],
+      "priorBags": 0,
+      "expected": {
+        "bid": 4,
+        "positiveTricks": 4,
+        "made": true,
+        "contract": 40,
+        "nil": -100,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 2,
+            "points": -100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 2,
+        "bagPoints": 2,
+        "priorBags": 0,
+        "newBags": 2,
+        "penalty": 0,
+        "delta": -58
+      }
+    },
+    {
+      "id": "nil-failure-cannot-rescue-partner",
+      "bids": [
+        0,
+        4
+      ],
+      "tricks": [
+        2,
+        3
+      ],
+      "priorBags": 0,
+      "expected": {
+        "bid": 4,
+        "positiveTricks": 3,
+        "made": false,
+        "contract": -40,
+        "nil": -100,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 2,
+            "points": -100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 2,
+        "bagPoints": 2,
+        "priorBags": 0,
+        "newBags": 2,
+        "penalty": 0,
+        "delta": -138
+      }
+    },
+    {
+      "id": "nil-failure-penalty-while-partner-set",
+      "bids": [
+        0,
+        7
+      ],
+      "tricks": [
+        2,
+        5
+      ],
+      "priorBags": 9,
+      "expected": {
+        "bid": 7,
+        "positiveTricks": 5,
+        "made": false,
+        "contract": -70,
+        "nil": -100,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 2,
+            "points": -100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 2,
+        "bagPoints": 2,
+        "priorBags": 9,
+        "newBags": 1,
+        "penalty": -100,
+        "delta": -268
+      }
+    },
+    {
+      "id": "nil-failure-with-ordinary-overtricks",
+      "bids": [
+        0,
+        4
+      ],
+      "tricks": [
+        2,
+        6
+      ],
+      "priorBags": 7,
+      "expected": {
+        "bid": 4,
+        "positiveTricks": 6,
+        "made": true,
+        "contract": 40,
+        "nil": -100,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 2,
+            "points": -100
+          }
+        ],
+        "overtricks": 2,
+        "nilTricks": 2,
+        "bagPoints": 4,
+        "priorBags": 7,
+        "newBags": 1,
+        "penalty": -100,
+        "delta": -156
+      }
+    },
+    {
+      "id": "second-partner-nil",
+      "bids": [
+        5,
+        0
+      ],
+      "tricks": [
+        5,
+        0
+      ],
+      "priorBags": 3,
+      "expected": {
+        "bid": 5,
+        "positiveTricks": 5,
+        "made": true,
+        "contract": 50,
+        "nil": 100,
+        "nilOutcomes": [
+          {
+            "partner": 1,
+            "tricks": 0,
+            "points": 100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 0,
+        "bagPoints": 0,
+        "priorBags": 3,
+        "newBags": 3,
+        "penalty": 0,
+        "delta": 150
+      }
+    },
+    {
+      "id": "second-partner-nil-fails",
+      "bids": [
+        5,
+        0
+      ],
+      "tricks": [
+        4,
+        2
+      ],
+      "priorBags": 8,
+      "expected": {
+        "bid": 5,
+        "positiveTricks": 4,
+        "made": false,
+        "contract": -50,
+        "nil": -100,
+        "nilOutcomes": [
+          {
+            "partner": 1,
+            "tricks": 2,
+            "points": -100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 2,
+        "bagPoints": 2,
+        "priorBags": 8,
+        "newBags": 0,
+        "penalty": -100,
+        "delta": -248
+      }
+    },
+    {
+      "id": "double-nil-both-success",
+      "bids": [
+        0,
+        0
+      ],
+      "tricks": [
+        0,
+        0
+      ],
+      "priorBags": 9,
+      "expected": {
+        "bid": 0,
+        "positiveTricks": 0,
+        "made": true,
+        "contract": 0,
+        "nil": 200,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 0,
+            "points": 100
+          },
+          {
+            "partner": 1,
+            "tricks": 0,
+            "points": 100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 0,
+        "bagPoints": 0,
+        "priorBags": 9,
+        "newBags": 9,
+        "penalty": 0,
+        "delta": 200
+      }
+    },
+    {
+      "id": "double-nil-first-fails",
+      "bids": [
+        0,
+        0
+      ],
+      "tricks": [
+        3,
+        0
+      ],
+      "priorBags": 8,
+      "expected": {
+        "bid": 0,
+        "positiveTricks": 0,
+        "made": true,
+        "contract": 0,
+        "nil": 0,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 3,
+            "points": -100
+          },
+          {
+            "partner": 1,
+            "tricks": 0,
+            "points": 100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 3,
+        "bagPoints": 3,
+        "priorBags": 8,
+        "newBags": 1,
+        "penalty": -100,
+        "delta": -97
+      }
+    },
+    {
+      "id": "double-nil-second-fails",
+      "bids": [
+        0,
+        0
+      ],
+      "tricks": [
+        0,
+        3
+      ],
+      "priorBags": 8,
+      "expected": {
+        "bid": 0,
+        "positiveTricks": 0,
+        "made": true,
+        "contract": 0,
+        "nil": 0,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 0,
+            "points": 100
+          },
+          {
+            "partner": 1,
+            "tricks": 3,
+            "points": -100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 3,
+        "bagPoints": 3,
+        "priorBags": 8,
+        "newBags": 1,
+        "penalty": -100,
+        "delta": -97
+      }
+    },
+    {
+      "id": "double-nil-both-fail",
+      "bids": [
+        0,
+        0
+      ],
+      "tricks": [
+        2,
+        3
+      ],
+      "priorBags": 7,
+      "expected": {
+        "bid": 0,
+        "positiveTricks": 0,
+        "made": true,
+        "contract": 0,
+        "nil": -200,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 2,
+            "points": -100
+          },
+          {
+            "partner": 1,
+            "tricks": 3,
+            "points": -100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 5,
+        "bagPoints": 5,
+        "priorBags": 7,
+        "newBags": 2,
+        "penalty": -100,
+        "delta": -295
+      }
+    },
+    {
+      "id": "double-nil-two-bag-penalties",
+      "bids": [
+        0,
+        0
+      ],
+      "tricks": [
+        7,
+        6
+      ],
+      "priorBags": 9,
+      "expected": {
+        "bid": 0,
+        "positiveTricks": 0,
+        "made": true,
+        "contract": 0,
+        "nil": -200,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 7,
+            "points": -100
+          },
+          {
+            "partner": 1,
+            "tricks": 6,
+            "points": -100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 13,
+        "bagPoints": 13,
+        "priorBags": 9,
+        "newBags": 2,
+        "penalty": -200,
+        "delta": -387
+      }
+    },
+    {
+      "id": "nil-single-two-bag-penalties",
+      "bids": [
+        0,
+        1
+      ],
+      "tricks": [
+        12,
+        1
+      ],
+      "priorBags": 8,
+      "expected": {
+        "bid": 1,
+        "positiveTricks": 1,
+        "made": true,
+        "contract": 10,
+        "nil": -100,
+        "nilOutcomes": [
+          {
+            "partner": 0,
+            "tricks": 12,
+            "points": -100
+          }
+        ],
+        "overtricks": 0,
+        "nilTricks": 12,
+        "bagPoints": 12,
+        "priorBags": 8,
+        "newBags": 0,
+        "penalty": -200,
+        "delta": -278
+      }
+    }
+  ],
+  "sequences": [
+    {
+      "id": "nil-protection-and-contract",
+      "rows": [
+        {
+          "handNumber": 1,
+          "transcript": "ordered-0",
+          "bids": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "taken": [
+            3,
+            4,
+            3,
+            3
+          ],
+          "expected": {
+            "scores": [
+              24,
+              25
+            ],
+            "bags": [
+              4,
+              5
+            ],
+            "breakdown": [
+              {
+                "bid": 2,
+                "positiveTricks": 6,
+                "made": true,
+                "contract": 20,
+                "nil": 0,
+                "nilOutcomes": [],
+                "overtricks": 4,
+                "nilTricks": 0,
+                "bagPoints": 4,
+                "priorBags": 0,
+                "newBags": 4,
+                "penalty": 0,
+                "delta": 24
+              },
+              {
+                "bid": 2,
+                "positiveTricks": 7,
+                "made": true,
+                "contract": 20,
+                "nil": 0,
+                "nilOutcomes": [],
+                "overtricks": 5,
+                "nilTricks": 0,
+                "bagPoints": 5,
+                "priorBags": 0,
+                "newBags": 5,
+                "penalty": 0,
+                "delta": 25
+              }
+            ]
+          },
+          "protectedTricks": []
+        },
+        {
+          "handNumber": 2,
+          "transcript": "seed-42",
+          "bids": [
+            0,
+            4,
+            5,
+            2
+          ],
+          "taken": [
+            0,
+            6,
+            5,
+            2
+          ],
+          "expected": {
+            "scores": [
+              174,
+              87
+            ],
+            "bags": [
+              4,
+              7
+            ],
+            "breakdown": [
+              {
+                "bid": 5,
+                "positiveTricks": 5,
+                "made": true,
+                "contract": 50,
+                "nil": 100,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 0,
+                    "points": 100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 0,
+                "bagPoints": 0,
+                "priorBags": 4,
+                "newBags": 4,
+                "penalty": 0,
+                "delta": 150
+              },
+              {
+                "bid": 6,
+                "positiveTricks": 8,
+                "made": true,
+                "contract": 60,
+                "nil": 0,
+                "nilOutcomes": [],
+                "overtricks": 2,
+                "nilTricks": 0,
+                "bagPoints": 2,
+                "priorBags": 5,
+                "newBags": 7,
+                "penalty": 0,
+                "delta": 62
+              }
+            ]
+          },
+          "protectedTricks": [
+            {
+              "trick": 8,
+              "nilSeat": 0,
+              "protectingSeat": 2
+            },
+            {
+              "trick": 10,
+              "nilSeat": 0,
+              "protectingSeat": 2
+            }
+          ]
+        },
+        {
+          "handNumber": 3,
+          "transcript": "ordered-2",
+          "bids": [
+            0,
+            2,
+            5,
+            4
+          ],
+          "taken": [
+            3,
+            2,
+            4,
+            4
+          ],
+          "expected": {
+            "scores": [
+              27,
+              147
+            ],
+            "bags": [
+              7,
+              7
+            ],
+            "breakdown": [
+              {
+                "bid": 5,
+                "positiveTricks": 4,
+                "made": false,
+                "contract": -50,
+                "nil": -100,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 3,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 3,
+                "bagPoints": 3,
+                "priorBags": 4,
+                "newBags": 7,
+                "penalty": 0,
+                "delta": -147
+              },
+              {
+                "bid": 6,
+                "positiveTricks": 6,
+                "made": true,
+                "contract": 60,
+                "nil": 0,
+                "nilOutcomes": [],
+                "overtricks": 0,
+                "nilTricks": 0,
+                "bagPoints": 0,
+                "priorBags": 7,
+                "newBags": 7,
+                "penalty": 0,
+                "delta": 60
+              }
+            ]
+          },
+          "protectedTricks": []
+        },
+        {
+          "handNumber": 4,
+          "transcript": "ordered-3",
+          "bids": [
+            0,
+            3,
+            0,
+            3
+          ],
+          "taken": [
+            3,
+            3,
+            4,
+            3
+          ],
+          "expected": {
+            "scores": [
+              -266,
+              207
+            ],
+            "bags": [
+              4,
+              7
+            ],
+            "breakdown": [
+              {
+                "bid": 0,
+                "positiveTricks": 0,
+                "made": true,
+                "contract": 0,
+                "nil": -200,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 3,
+                    "points": -100
+                  },
+                  {
+                    "partner": 1,
+                    "tricks": 4,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 7,
+                "bagPoints": 7,
+                "priorBags": 7,
+                "newBags": 4,
+                "penalty": -100,
+                "delta": -293
+              },
+              {
+                "bid": 6,
+                "positiveTricks": 6,
+                "made": true,
+                "contract": 60,
+                "nil": 0,
+                "nilOutcomes": [],
+                "overtricks": 0,
+                "nilTricks": 0,
+                "bagPoints": 0,
+                "priorBags": 7,
+                "newBags": 7,
+                "penalty": 0,
+                "delta": 60
+              }
+            ]
+          },
+          "protectedTricks": []
+        }
+      ]
+    },
+    {
+      "id": "nil-penalty-and-carryover",
+      "rows": [
+        {
+          "handNumber": 1,
+          "transcript": "ordered-0",
+          "bids": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "taken": [
+            3,
+            4,
+            3,
+            3
+          ],
+          "expected": {
+            "scores": [
+              -194,
+              25
+            ],
+            "bags": [
+              6,
+              5
+            ],
+            "breakdown": [
+              {
+                "bid": 0,
+                "positiveTricks": 0,
+                "made": true,
+                "contract": 0,
+                "nil": -200,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 3,
+                    "points": -100
+                  },
+                  {
+                    "partner": 1,
+                    "tricks": 3,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 6,
+                "bagPoints": 6,
+                "priorBags": 0,
+                "newBags": 6,
+                "penalty": 0,
+                "delta": -194
+              },
+              {
+                "bid": 2,
+                "positiveTricks": 7,
+                "made": true,
+                "contract": 20,
+                "nil": 0,
+                "nilOutcomes": [],
+                "overtricks": 5,
+                "nilTricks": 0,
+                "bagPoints": 5,
+                "priorBags": 0,
+                "newBags": 5,
+                "penalty": 0,
+                "delta": 25
+              }
+            ]
+          },
+          "protectedTricks": []
+        },
+        {
+          "handNumber": 2,
+          "transcript": "seed-20261223",
+          "bids": [
+            0,
+            5,
+            6,
+            0
+          ],
+          "taken": [
+            2,
+            5,
+            6,
+            0
+          ],
+          "expected": {
+            "scores": [
+              -232,
+              175
+            ],
+            "bags": [
+              8,
+              5
+            ],
+            "breakdown": [
+              {
+                "bid": 6,
+                "positiveTricks": 6,
+                "made": true,
+                "contract": 60,
+                "nil": -100,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 2,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 2,
+                "bagPoints": 2,
+                "priorBags": 6,
+                "newBags": 8,
+                "penalty": 0,
+                "delta": -38
+              },
+              {
+                "bid": 5,
+                "positiveTricks": 5,
+                "made": true,
+                "contract": 50,
+                "nil": 100,
+                "nilOutcomes": [
+                  {
+                    "partner": 1,
+                    "tricks": 0,
+                    "points": 100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 0,
+                "bagPoints": 0,
+                "priorBags": 5,
+                "newBags": 5,
+                "penalty": 0,
+                "delta": 150
+              }
+            ]
+          },
+          "protectedTricks": [
+            {
+              "trick": 7,
+              "nilSeat": 3,
+              "protectingSeat": 1
+            }
+          ]
+        },
+        {
+          "handNumber": 3,
+          "transcript": "seed-4294967295",
+          "bids": [
+            0,
+            4,
+            7,
+            0
+          ],
+          "taken": [
+            1,
+            4,
+            6,
+            2
+          ],
+          "expected": {
+            "scores": [
+              -401,
+              117
+            ],
+            "bags": [
+              9,
+              7
+            ],
+            "breakdown": [
+              {
+                "bid": 7,
+                "positiveTricks": 6,
+                "made": false,
+                "contract": -70,
+                "nil": -100,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 1,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 1,
+                "bagPoints": 1,
+                "priorBags": 8,
+                "newBags": 9,
+                "penalty": 0,
+                "delta": -169
+              },
+              {
+                "bid": 4,
+                "positiveTricks": 4,
+                "made": true,
+                "contract": 40,
+                "nil": -100,
+                "nilOutcomes": [
+                  {
+                    "partner": 1,
+                    "tricks": 2,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 2,
+                "bagPoints": 2,
+                "priorBags": 5,
+                "newBags": 7,
+                "penalty": 0,
+                "delta": -58
+              }
+            ]
+          },
+          "protectedTricks": []
+        },
+        {
+          "handNumber": 4,
+          "transcript": "seed-2147483648",
+          "bids": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "taken": [
+            2,
+            3,
+            4,
+            4
+          ],
+          "expected": {
+            "scores": [
+              -695,
+              -176
+            ],
+            "bags": [
+              5,
+              4
+            ],
+            "breakdown": [
+              {
+                "bid": 0,
+                "positiveTricks": 0,
+                "made": true,
+                "contract": 0,
+                "nil": -200,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 2,
+                    "points": -100
+                  },
+                  {
+                    "partner": 1,
+                    "tricks": 4,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 6,
+                "bagPoints": 6,
+                "priorBags": 9,
+                "newBags": 5,
+                "penalty": -100,
+                "delta": -294
+              },
+              {
+                "bid": 0,
+                "positiveTricks": 0,
+                "made": true,
+                "contract": 0,
+                "nil": -200,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 3,
+                    "points": -100
+                  },
+                  {
+                    "partner": 1,
+                    "tricks": 4,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 7,
+                "bagPoints": 7,
+                "priorBags": 7,
+                "newBags": 4,
+                "penalty": -100,
+                "delta": -293
+              }
+            ]
+          },
+          "protectedTricks": []
+        }
+      ]
+    },
+    {
+      "id": "all-nil-and-swapped-partners",
+      "rows": [
+        {
+          "handNumber": 1,
+          "transcript": "ordered-0",
+          "bids": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "taken": [
+            3,
+            4,
+            3,
+            3
+          ],
+          "expected": {
+            "scores": [
+              -194,
+              -193
+            ],
+            "bags": [
+              6,
+              7
+            ],
+            "breakdown": [
+              {
+                "bid": 0,
+                "positiveTricks": 0,
+                "made": true,
+                "contract": 0,
+                "nil": -200,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 3,
+                    "points": -100
+                  },
+                  {
+                    "partner": 1,
+                    "tricks": 3,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 6,
+                "bagPoints": 6,
+                "priorBags": 0,
+                "newBags": 6,
+                "penalty": 0,
+                "delta": -194
+              },
+              {
+                "bid": 0,
+                "positiveTricks": 0,
+                "made": true,
+                "contract": 0,
+                "nil": -200,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 4,
+                    "points": -100
+                  },
+                  {
+                    "partner": 1,
+                    "tricks": 3,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 7,
+                "bagPoints": 7,
+                "priorBags": 0,
+                "newBags": 7,
+                "penalty": 0,
+                "delta": -193
+              }
+            ]
+          },
+          "protectedTricks": []
+        },
+        {
+          "handNumber": 2,
+          "transcript": "seed-42",
+          "bids": [
+            0,
+            6,
+            0,
+            0
+          ],
+          "taken": [
+            0,
+            6,
+            5,
+            2
+          ],
+          "expected": {
+            "scores": [
+              -289,
+              -231
+            ],
+            "bags": [
+              1,
+              9
+            ],
+            "breakdown": [
+              {
+                "bid": 0,
+                "positiveTricks": 0,
+                "made": true,
+                "contract": 0,
+                "nil": 0,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 0,
+                    "points": 100
+                  },
+                  {
+                    "partner": 1,
+                    "tricks": 5,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 5,
+                "bagPoints": 5,
+                "priorBags": 6,
+                "newBags": 1,
+                "penalty": -100,
+                "delta": -95
+              },
+              {
+                "bid": 6,
+                "positiveTricks": 6,
+                "made": true,
+                "contract": 60,
+                "nil": -100,
+                "nilOutcomes": [
+                  {
+                    "partner": 1,
+                    "tricks": 2,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 2,
+                "bagPoints": 2,
+                "priorBags": 7,
+                "newBags": 9,
+                "penalty": 0,
+                "delta": -38
+              }
+            ]
+          },
+          "protectedTricks": []
+        },
+        {
+          "handNumber": 3,
+          "transcript": "ordered-2",
+          "bids": [
+            3,
+            0,
+            0,
+            4
+          ],
+          "taken": [
+            3,
+            2,
+            4,
+            4
+          ],
+          "expected": {
+            "scores": [
+              -355,
+              -389
+            ],
+            "bags": [
+              5,
+              1
+            ],
+            "breakdown": [
+              {
+                "bid": 3,
+                "positiveTricks": 3,
+                "made": true,
+                "contract": 30,
+                "nil": -100,
+                "nilOutcomes": [
+                  {
+                    "partner": 1,
+                    "tricks": 4,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 4,
+                "bagPoints": 4,
+                "priorBags": 1,
+                "newBags": 5,
+                "penalty": 0,
+                "delta": -66
+              },
+              {
+                "bid": 4,
+                "positiveTricks": 4,
+                "made": true,
+                "contract": 40,
+                "nil": -100,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 2,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 2,
+                "bagPoints": 2,
+                "priorBags": 9,
+                "newBags": 1,
+                "penalty": -100,
+                "delta": -158
+              }
+            ]
+          },
+          "protectedTricks": []
+        },
+        {
+          "handNumber": 4,
+          "transcript": "ordered-3",
+          "bids": [
+            3,
+            0,
+            4,
+            0
+          ],
+          "taken": [
+            3,
+            3,
+            4,
+            3
+          ],
+          "expected": {
+            "scores": [
+              -285,
+              -583
+            ],
+            "bags": [
+              5,
+              7
+            ],
+            "breakdown": [
+              {
+                "bid": 7,
+                "positiveTricks": 7,
+                "made": true,
+                "contract": 70,
+                "nil": 0,
+                "nilOutcomes": [],
+                "overtricks": 0,
+                "nilTricks": 0,
+                "bagPoints": 0,
+                "priorBags": 5,
+                "newBags": 5,
+                "penalty": 0,
+                "delta": 70
+              },
+              {
+                "bid": 0,
+                "positiveTricks": 0,
+                "made": true,
+                "contract": 0,
+                "nil": -200,
+                "nilOutcomes": [
+                  {
+                    "partner": 0,
+                    "tricks": 3,
+                    "points": -100
+                  },
+                  {
+                    "partner": 1,
+                    "tricks": 3,
+                    "points": -100
+                  }
+                ],
+                "overtricks": 0,
+                "nilTricks": 6,
+                "bagPoints": 6,
+                "priorBags": 1,
+                "newBags": 7,
+                "penalty": 0,
+                "delta": -194
+              }
+            ]
+          },
+          "protectedTricks": []
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "success": 3,
+    "failure": 22,
+    "doubleNil": 8,
+    "partnerSetDespiteTotal": 2,
+    "failedNilPenalty": 5,
+    "ordinaryAndNil": 9,
+    "protectedTricks": 3
+  }
+}

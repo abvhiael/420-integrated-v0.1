@@ -75,6 +75,6 @@ func (s Server) events(w http.ResponseWriter,r *http.Request){
  // A linked event cannot resurrect a withheld/private/withdrawn place.
  allowed:=map[string]bool{}
  if s.Places!=nil{for _,p:=range s.Places.ListAll(){if p.Visibility==locationmodel.VisibilityPublic{allowed[p.ID]=true}}}
- safe:=view.Items[:0];for _,item:=range view.Items{if item.PlaceID==""||allowed[item.PlaceID]{safe=append(safe,item)}};view.Items=safe
+ safe:=view.Items[:0];for _,item:=range view.Items{if item.PlaceID==""||allowed[item.PlaceID]{safe=append(safe,item)}};view.Items=safe;view.Empty=len(safe)==0
  reply(w,http.StatusOK,envelope[eventuikit.View]{Version:Version,Data:view})
 }

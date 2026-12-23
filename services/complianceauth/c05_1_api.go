@@ -33,6 +33,9 @@ type C051Guidance struct {
  Region string `json:"region"`
  Message string `json:"message"`
  PolicyDigest string `json:"policy_digest,omitempty"`
+ CoverageStatus string `json:"coverage_status,omitempty"`
+ PolicyVersion string `json:"policy_version,omitempty"`
+ EffectiveUntil *time.Time `json:"effective_until,omitempty"`
 }
 type C051PolicyStatus struct {
  Scope string `json:"scope"`

@@ -166,10 +166,11 @@ func(b r03Backend)Guidance(ctx context.Context,region string,limit,offset int)(C
  f,e:=b.runtime.Durable.Load(ctx,b.gate.scope);if e!=nil||!ValidPublicationFence(f,time.Now().UTC()){return empty,ErrUnavailable}
  v,e:=b.travel.Read(ctx,region,"TRANSPORT",time.Now().UTC());if e!=nil{return empty,e}
  if v.CoverageStatus!="REVIEWED"{return empty,nil}
- if v.LegalAuthorization||v.PolicyDigest!=f.PolicyDigest{return empty,ErrUnavailable}
+ if v.LegalAuthorization||v.PolicyDigest!=f.PolicyDigest||!time.Now().Before(v.EffectiveUntil){return empty,ErrUnavailable}
  final,e:=b.runtime.Durable.Load(ctx,b.gate.scope)
  if e!=nil||!r03SameFence(f,final)||!ValidPublicationFence(final,time.Now().UTC())||!r06Gate(ctx,b.gate,b.gate.scope,b.gate.generation){return empty,ErrUnavailable}
- if offset==0{empty.Items=append(empty.Items,C051Guidance{Region:region,Message:v.Summary,PolicyDigest:v.PolicyDigest})};return empty,nil
+ if !time.Now().Before(v.EffectiveUntil){return empty,ErrUnavailable}
+ if offset==0{empty.Items=append(empty.Items,C051Guidance{Region:region,Message:v.Summary,PolicyDigest:v.PolicyDigest,CoverageStatus:v.CoverageStatus,PolicyVersion:v.PolicyVersion,EffectiveUntil:&v.EffectiveUntil})};return empty,nil
 }
 func(b r03Backend)PolicyStatuses(ctx context.Context,scope string,limit,offset int)(C051ListPage[C051PolicyStatus],error){
  if scope!=b.gate.scope{return C051ListPage[C051PolicyStatus]{},ErrUnavailable}

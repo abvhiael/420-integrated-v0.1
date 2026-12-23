@@ -16,7 +16,7 @@ import(
 )
 var rewardHash=regexp.MustCompile("^0x[0-9a-f]{64}$")
 var rewardAddress=regexp.MustCompile("^0x[0-9a-f]{40}$")
-var rewardQuantity=regexp.MustCompile("^0x(0|[1-9a-f][0-9a-f]*)$")
+var rewardQuantity=regexp.MustCompile("^0x(0|[1-9a-f][0-9a-f]{0,63})$")
 const rewardApp="0x6e2d19e7248e8bb566e3ed3ee0c502f60b6f8ce1f98f0e9733086ba82d6c1d3c"
 const submittedTopic="0x5ec1d15d286b57657b10b70a74435248b53acba20f7523844253f4dd40d5b1db"
 const releasedTopic="0x522f9db4de71f10d9ad888a47d31b7c544b1e74776762c887bbaf27f9894e649"
@@ -46,7 +46,7 @@ func(c *RewardConfig) rpc(ctx context.Context,method string,params []any,out any
  res,e:=c.client.Do(req);if e!=nil{return e};defer res.Body.Close();if res.StatusCode!=200||res.TLS==nil{return ErrInvalid}
  data,e:=io.ReadAll(io.LimitReader(res.Body,4*1024*1024+1));if e!=nil||len(data)>4*1024*1024{return ErrInvalid}
  var env struct{JSONRPC string `json:"jsonrpc"`;ID int `json:"id"`;Result json.RawMessage `json:"result"`;Error json.RawMessage `json:"error"`}
- if json.Unmarshal(data,&env)!=nil||env.JSONRPC!="2.0"||env.ID!=1||len(env.Result)==0||string(env.Result)=="null"||len(env.Error)>0{return ErrInvalid};return json.Unmarshal(env.Result,out)
+ if !securityJSONObject(data)||json.Unmarshal(data,&env)!=nil||env.JSONRPC!="2.0"||env.ID!=1||len(env.Result)==0||string(env.Result)=="null"||len(env.Error)>0{return ErrInvalid};return json.Unmarshal(env.Result,out)
 }
 type rewardBlock struct{Number,Hash string}
 func(c *RewardConfig) block(ctx context.Context,tag string)(rewardBlock,error){

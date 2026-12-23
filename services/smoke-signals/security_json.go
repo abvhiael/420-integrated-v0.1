@@ -26,12 +26,17 @@ func strictJSON(r *http.Request,out any,max int64)bool{
 // Callers must bound input bytes before invoking it. It also protects private
 // operator configuration from ambiguous keys or silently ignored fields.
 func DecodeSecurityJSON(b []byte,out any)bool{
+ if !securityJSONObject(b){return false}
+ d:=json.NewDecoder(bytes.NewReader(b));d.DisallowUnknownFields()
+ return d.Decode(out)==nil&&d.Decode(new(any))==io.EOF
+}
+// RPC objects may carry additional canonical provider metadata; reject ambiguous
+// representations throughout the document without imposing an application schema.
+func securityJSONObject(b []byte)bool{
  if !utf8.Valid(b){return false}
  d:=json.NewDecoder(bytes.NewReader(b));d.UseNumber()
  first,e:=d.Token();if e!=nil||first!=json.Delim('{')||!strictContainer(d,'{',1){return false}
- if _,e=d.Token();e!=io.EOF{return false}
- d=json.NewDecoder(bytes.NewReader(b));d.DisallowUnknownFields()
- return d.Decode(out)==nil&&d.Decode(new(any))==io.EOF
+ _,e=d.Token();return e==io.EOF
 }
 func strictContainer(d *json.Decoder,kind json.Delim,depth int)bool{
  if depth>32{return false}

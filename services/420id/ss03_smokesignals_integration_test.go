@@ -4,6 +4,8 @@ import(
  "bytes"
  "context"
  "encoding/json"
+ "errors"
+ "sync/atomic"
  "io"
  "net/http"
  "net/http/httptest"
@@ -23,7 +25,8 @@ func TestSS03Actual420IDProfileLifecycle(t *testing.T){
  source:=mustIssueSession(t,central.sessions,freshEmail(t,auth,mail,email).Proof)
  // Exercise real central confidential HTTP handlers via an in-process transport,
  // not a fabricated SSO response. Deployment TLS is a separate gate.
- client:=&http.Client{Transport:ssTransport(func(r *http.Request)(*http.Response,error){r.URL.Scheme="https";r.URL.Host=strings.TrimPrefix(testOrigin,"https://");r.Host=r.URL.Host;r.RemoteAddr="127.0.0.23:12345";q:=httptest.NewRequest(r.Method,testOrigin+r.URL.Path,r.Body);q.Header=r.Header.Clone();q.RemoteAddr=r.RemoteAddr;w:=httptest.NewRecorder();central.ServeHTTP(w,q);return w.Result(),nil})}
+ var authorityOffline atomic.Bool
+ client:=&http.Client{Transport:ssTransport(func(r *http.Request)(*http.Response,error){if authorityOffline.Load(){return nil,errors.New("qualification authority unavailable")};r.URL.Scheme="https";r.URL.Host=strings.TrimPrefix(testOrigin,"https://");r.Host=r.URL.Host;r.RemoteAddr="127.0.0.23:12345";q:=httptest.NewRequest(r.Method,testOrigin+r.URL.Path,r.Body);q.Header=r.Header.Clone();q.RemoteAddr=r.RemoteAddr;w:=httptest.NewRecorder();central.ServeHTTP(w,q);return w.Result(),nil})}
  g,e:=gateway.New(gateway.Config{AppID:ss.AppID,DB:db,ClientSecret:secret,SessionKey:bytes.Repeat([]byte{31},32),TrustedTLSProxy:true,Client:client});if e!=nil{t.Fatal(e)}
  h,e:=ss.New(db,g);if e!=nil{t.Fatal(e)}
  call:=func(method,path string,cookie *http.Cookie,body string)*httptest.ResponseRecorder{r:=httptest.NewRequest(method,ss.Origin+path,strings.NewReader(body));r.RemoteAddr="198.51.100.91:12345";if cookie!=nil{r.AddCookie(cookie)};if method!="GET"{r.Header.Set("Origin",ss.Origin);if body!=""{r.Header.Set("Content-Type","application/json")}};w:=httptest.NewRecorder();h.ServeHTTP(w,r);return w}
@@ -36,6 +39,7 @@ func TestSS03Actual420IDProfileLifecycle(t *testing.T){
  status:=func(want string){r:=call("GET",gateway.APIPath+"auth/session",cookie,"");if r.Code!=200||!strings.Contains(r.Body.String(),want)||strings.Contains(r.Body.String(),"0x")||strings.Contains(r.Body.String(),`"financialAuthority":true`){t.Fatal("wallet status",r.Code,r.Body.String())}}
  status(`"walletLinked":false`)
  key:=walletTestKey(t);binding:=mustRandom(t);ch,e:=central.wallet.Begin(ctx,source.Token,key.Address(),"eoa",true,binding);if e!=nil{t.Fatal(e)}
+ if _,e=central.wallet.Complete(ctx,source.Token,ch.ChallengeID,walletTestSign(t,key,ch.Message+"modified"),binding);e==nil{t.Fatal("forged wallet authorization accepted")};status(`"walletLinked":false`)
  if _,e=central.wallet.Complete(ctx,source.Token,ch.ChallengeID,walletTestSign(t,key,ch.Message),binding);e!=nil{t.Fatal(e)};status(`"walletLinked":true`)
  if e=central.wallet.Unlink(ctx,source.Token);e!=nil{t.Fatal(e)};status(`"walletLinked":false`)
  handle:="ss_"+strings.ReplaceAll(id,"-","")[:20]
@@ -43,6 +47,11 @@ func TestSS03Actual420IDProfileLifecycle(t *testing.T){
  if r:=call("PUT","/api/v1/me",nil,profile(true));r.Code!=401{t.Fatal("guest mutation",r.Code)}
  if r:=call("PUT","/api/v1/me",cookie,profile(false));r.Code!=200{t.Fatal("save",r.Code,r.Body.String())}
  if r:=call("GET","/api/v1/profiles/"+handle,nil,"");r.Code!=404{t.Fatal("private profile leaked",r.Code)}
+ forged:=&http.Cookie{Name:gateway.CookieSession,Value:encodeBytes(mustRandom(t))};if r:=call("GET","/api/v1/me",forged,"");r.Code!=401{t.Fatal("forged session accepted",r.Code)}
+ req:=httptest.NewRequest("GET",ss.Origin+"/api/v1/me",nil);req.AddCookie(cookie);req.AddCookie(cookie);w:=httptest.NewRecorder();h.ServeHTTP(w,req);if w.Code!=401{t.Fatal("ambiguous session accepted",w.Code)}
+ req=httptest.NewRequest("PUT",ss.Origin+"/api/v1/me",strings.NewReader(profile(true)));req.AddCookie(cookie);req.Header.Set("Origin","https://doobtube.420integrated.org");req.Header.Set("Content-Type","application/json");w=httptest.NewRecorder();h.ServeHTTP(w,req);if w.Code<400{t.Fatal("cross-application mutation accepted",w.Code)}
+ authorityOffline.Store(true);r:=call("GET","/api/v1/me",cookie,"");authorityOffline.Store(false);if r.Code!=503||strings.Contains(r.Body.String(),"Private bio"){t.Fatal("authority outage leaked profile",r.Code)}
+
  if r:=call("PUT","/api/v1/me",cookie,profile(true));r.Code!=200{t.Fatal("publish",r.Code,r.Body.String())}
  if r:=call("GET","/api/v1/profiles/"+handle,nil,"");r.Code!=200||strings.Contains(r.Body.String(),"subject"){t.Fatal("public profile",r.Code,r.Body.String())}
  if r:=call("POST","/api/v1/me/lifecycle",cookie,`{"action":"deactivate"}`);r.Code!=200{t.Fatal("deactivate",r.Code)}

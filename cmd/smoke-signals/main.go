@@ -8,6 +8,7 @@ import(
  "net/http"
  "os"
  "path/filepath"
+ "runtime"
  "strings"
  "time"
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
@@ -35,6 +36,7 @@ func commerceConfig(ctx context.Context,h *ss.Handler,d *sql.DB,path string)*sql
 }
 func secret(k string)[]byte{v,e:=base64.RawURLEncoding.Strict().DecodeString(require(k));if e!=nil||len(v)!=32{log.Fatal("invalid "+k)};return v}
 func main(){
+ if !validSecurityToolchain(runtime.Version()){log.Fatal("SmokeSignals requires a qualified Go toolchain (go1.26.12 or later)")}
  ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
  if len(os.Args)==2&&os.Args[1]=="migrate"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if gateway.Migrate(ctx,d)!=nil||ss.Migrate(ctx,d)!=nil{log.Fatal("migration failed")};return}
  if len(os.Args)==2&&os.Args[1]=="purge-safety-evidence"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if _,e:=ss.PurgeSafetyEvidence(ctx,d);e!=nil{log.Fatal("safety retention purge failed")};return}

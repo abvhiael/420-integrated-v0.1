@@ -173,6 +173,14 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
     v.Facts.Signature=ed25519.Sign(factPriv,R05FactsBytes(v.Facts));a=&v
    }
    out=RM06Resolved{Policy:policy,Evaluation:EvaluationRequest{TenantID:p.TenantID,Audience:"doobr",OperationRef:p.OrderID,Stage:p.Stage,Action:p.Action,Domain:pg.scope.Domain,Jurisdiction:pg.scope.Jurisdiction,FactsDigest:Digest(fb)},Fence:fence,RequestBinding:rm06Binding(p),StageState:DOOBrStageState{TenantID:p.TenantID,OrderID:p.OrderID,Revision:p.ExpectedRevision},Assessment:a}
+  case "doobr-lifecycle-evidence":
+   var v struct{Token string;Request RM06Request;Fence PublicationFence;Now time.Time}
+   if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||v.Request.TenantID!=pg.scope.Tenant||!r03SameFence(v.Fence,fence){deny();return}
+   proof:=r09FixtureEvidence(v.Request,v.Fence,time.Now().UTC())
+   if mode.Load()==19{proof.RetailerCurrent=false}
+   if mode.Load()==20{proof.ActorAuthorized=false}
+   if mode.Load()==21{proof.Revision++}
+   out=proof
   case "verify-doobr-operation","verify-stage","verify-safety":out=verified
   case "verify-regional-discovery":
    var v struct{Token string;Request RM08RegionRequest;Digest string;Now time.Time}
@@ -333,6 +341,8 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  _,_,_,_,order:=rm06Fixture(t);order.TenantID=pg.scope.Tenant
  resp=invoke("POST","/api/v1/doobr/decision","",token,order);want(resp,200);var envelope RM06Envelope;if json.Unmarshal(resp.Body.Bytes(),&envelope)!=nil{t.Fatal("signed envelope")};payload,_:=base64.RawURLEncoding.DecodeString(envelope.Payload);sig,_:=base64.RawURLEncoding.DecodeString(envelope.Signature);if !ed25519.Verify(receiptPub,payload,sig){t.Fatal("forged receipt")}
  want(invoke("POST","/api/v1/doobr/decision","",token,order),403) // actual PostgreSQL one-use challenge
+ for _,m:=range []int32{19,20,21}{mode.Store(m);attempt:=order;attempt.Challenge=c073Nonce();want(invoke("POST","/api/v1/doobr/decision","",token,attempt),403)}
+ mode.Store(0)
  for _,route:=range []string{"/private/author","/private/review","/private/operator"}{want(invoke("GET",route,"","",nil),401)}
  draft:=c064FixtureRequest();draft.Schema.LegalJurisdictionID=pg.scope.Jurisdiction
  want(invoke("PUT","/api/v1/author/drafts/draft1","Author",authorToken,draft),200)

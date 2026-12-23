@@ -83,6 +83,7 @@ type RM06API struct {
  Evaluator EvaluationService
  Publications interface{ Load(context.Context,string)(PublicationFence,error) }
  Operational RM06OperationalGate
+ Lifecycle R09LifecycleAuthority // mandatory in configured operational runtime
  Stages DOOBrStageAuthority
  Safety DOOBrRecoveryAuthority
  Signer Signer
@@ -144,6 +145,15 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
   return nil
  }
  if check(now)!=nil{return zero,ErrUnavailable}
+ var lifecycle R09LifecycleEvidence
+ _,lifecycleAction:=r09Edges[r.Action]
+ lifecycleRequired:=a.Lifecycle!=nil&&lifecycleAction
+ if lifecycleRequired{
+  lifecycle,err=a.Lifecycle.CurrentDOOBrLifecycle(ctx,r,x.Fence,clock())
+  if err!=nil||!r09LifecycleValid(r,x.Fence,lifecycle,clock()){return zero,ErrUnauthorized}
+ }
+ // The operational broker never permits an unconfigured lifecycle boundary.
+ if _,operational:=a.Operational.(*r03Broker);operational&&lifecycleAction&&!lifecycleRequired{return zero,ErrUnauthorized}
  // The configured profile never permits an ordinary action to bypass its
  // independently signed jurisdiction assessment. Safety recovery remains
  // separately scoped and must pass the existing independent safety gate.
@@ -190,6 +200,7 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
  if end.Before(now)||end.Sub(now)>10*time.Second||check(end)!=nil||ctx.Err()!=nil||
   a.Evaluator.Trust.Verify(x.Policy.Manifest,end)!=nil{return zero,ErrUnavailable}
  expiry:=end.Add(15*time.Second)
+ if lifecycleRequired&&lifecycle.ExpiresAt.Before(expiry){expiry=lifecycle.ExpiresAt}
  if !assessmentExpiry.IsZero()&&assessmentExpiry.Before(expiry){expiry=assessmentExpiry}
  for _,v:=range []time.Time{decision.ExpiresAt,x.Fence.ExpiresAt,m.ReviewExpiresAt,m.EffectiveUntil}{
   if v.Before(expiry){expiry=v}
@@ -216,6 +227,10 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
  decision2:=a.Evaluator.EvaluateContext(ctx,x.Policy,e,final)
  if decision2.Outcome!="ALLOW"||decision2.PolicyDigest!=decision.PolicyDigest||decision2.RequestDigest!=decision.RequestDigest||decision2.ExpiresAt.Before(expiry)||verifyAction(final)!=nil{return zero,ErrUnauthorized}
  currentKey,keyErr:=a.Signer.PublicKey(ctx,a.KeyID);if keyErr!=nil||!a.ReceiptKey.Equal(currentKey)||check(final)!=nil{return zero,ErrUnavailable}
+ if lifecycleRequired{
+  fresh,e:=a.Lifecycle.CurrentDOOBrLifecycle(ctx,r,x.Fence,clock())
+  if e!=nil||!r09LifecycleValid(r,x.Fence,fresh,clock())||!r09Stable(lifecycle,fresh)||fresh.ExpiresAt.Before(expiry){return zero,ErrUnauthorized}
+ }
  after:=clock();if after.Before(final)||!after.Before(expiry)||ctx.Err()!=nil||a.Evaluator.Trust.Verify(x.Policy.Manifest,after)!=nil{return zero,ErrUnavailable}
  current,ferr:=a.Publications.Load(ctx,a.PublicationScope);if ferr!=nil||!r03SameFence(current,x.Fence)||!clock().Before(expiry)||ctx.Err()!=nil{return zero,ErrUnavailable}
  return RM06Envelope{base64.RawURLEncoding.EncodeToString(payload),base64.RawURLEncoding.EncodeToString(sig)},nil

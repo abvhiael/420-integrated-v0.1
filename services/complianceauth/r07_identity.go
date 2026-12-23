@@ -79,9 +79,15 @@ func r07PublicationPairValid(a PublicationApproval,r,p r07IdentityProof)bool{
 func(b *r03Broker) r07Publication(ctx context.Context,a PublicationApproval)error{
  if a.ReviewerID==a.PublisherID||a.Before.Scope!=a.After.Scope||a.After.Sequence<=a.Before.Sequence||a.After.RevocationEpoch<a.Before.RevocationEpoch||!digestValid(a.After.PolicyDigest){return ErrUnauthorized}
  raw,e:=publicationApprovalBytes(a);if e!=nil{return ErrUnauthorized}
- q:=r07IdentityRequest{Role:"reviewer",SubjectID:a.ReviewerID,Purpose:"publication-approval",PolicyDigest:a.After.PolicyDigest,Binding:Digest(raw)}
+ return b.r07ApprovalIdentities(ctx,a.ReviewerID,a.PublisherID,a.After.PolicyDigest,Digest(raw),"publication-approval")
+}
+func(b *r03Broker) r07ApprovalIdentities(ctx context.Context,reviewer,publisher,policy,binding,purpose string)error{
+ if reviewer==publisher||!digestValid(policy)||!digestValid(binding)||(purpose!="publication-approval"&&purpose!="correction-approval"){return ErrUnauthorized}
+ q:=r07IdentityRequest{Role:"reviewer",SubjectID:reviewer,Purpose:purpose,PolicyDigest:policy,Binding:binding}
  r,e:=b.r07Identity(ctx,q);if e!=nil{return ErrUnauthorized}
- q.Role="publisher";q.SubjectID=a.PublisherID;q.AuthorID=r.AuthorID
- p,e:=b.r07Identity(ctx,q);if e!=nil||!r07PublicationPairValid(a,r,p)||ctx.Err()!=nil{return ErrUnauthorized}
+ q.Role="publisher";q.SubjectID=publisher;q.AuthorID=r.AuthorID
+ p,e:=b.r07Identity(ctx,q)
+ now:=time.Now().UTC()
+ if e!=nil||!r07PublicationPairValid(PublicationApproval{ReviewerID:reviewer,PublisherID:publisher},r,p)||!now.Before(r.ExpiresAt)||!now.Before(r.SessionExpiresAt)||!now.Before(r.MandateExpiresAt)||now.Sub(r.MFAAt)>=5*time.Minute||now.Sub(r.DeviceVerifiedAt)>=5*time.Minute||ctx.Err()!=nil{return ErrUnauthorized}
  return nil
 }

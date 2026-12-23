@@ -170,10 +170,10 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
    at:=time.Now().UTC()
    sessions:=map[string]struct{subject,session,token string}{"author":{"author-a","author-session",authorToken},"reviewer":{"reviewer-a","review-session",reviewToken},"operator":{"operator-a","operator-session",operatorToken},"auditor":{"auditor-a","audit-session",auditToken}}
    session:=v.SessionID
-   if v.Purpose=="private-session"{x,ok:=sessions[v.Role];if !ok||v.SubjectID!=x.subject||v.SessionID!=x.session||v.CredentialDigest!=Digest([]byte(x.token)){deny();return}}else if v.Purpose=="publication-approval"{
+   if v.Purpose=="private-session"{x,ok:=sessions[v.Role];if !ok||v.SubjectID!=x.subject||v.SessionID!=x.session||v.CredentialDigest!=Digest([]byte(x.token)){deny();return}}else if v.Purpose=="publication-approval"||v.Purpose=="correction-approval"{
     if (v.Role!="reviewer"||v.SubjectID!="reviewer-a")&&(v.Role!="publisher"||v.SubjectID!="publisher-a"){deny();return};session=v.SubjectID+"-publication"
-   }else{deny();return}
-   out=r07IdentityProof{Scope:pg.scope,Environment:"production",SubjectID:v.SubjectID,SessionID:session,Role:v.Role,Purpose:v.Purpose,PolicyDigest:v.PolicyDigest,AuthorID:"author-a",Binding:v.Binding,DelegatedBy:"legal-mandate-a",DeviceID:"device-a",Roles:[]string{v.Role},IssuedAt:at,ExpiresAt:at.Add(20*time.Second),SessionIssuedAt:now.Add(-time.Minute),SessionExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAt:now.Add(-time.Minute),DeviceVerifiedAt:at,MandateExpiresAt:expires,DeviceTrusted:true}
+   }else if v.Purpose=="review-decision"{if v.Role!="reviewer"||v.SubjectID!="reviewer-a"||v.SessionID!="review-session"||v.AuthorID!="author-a"||!digestValid(v.PolicyDigest){deny();return}}else{deny();return}
+   out=r07IdentityProof{Scope:pg.scope,Environment:"production",SubjectID:v.SubjectID,SessionID:session,Role:v.Role,Purpose:v.Purpose,PolicyDigest:v.PolicyDigest,AuthorID:"author-a",Binding:v.Binding,DelegatedBy:"legal-mandate-a",DeviceID:"device-a",Roles:[]string{v.Role},IssuedAt:at,ExpiresAt:at.Add(20*time.Second),SessionIssuedAt:now.Add(-time.Minute),SessionExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAt:now.Add(-time.Minute),DeviceVerifiedAt:at,MandateExpiresAt:expires,DeviceTrusted:mode.Load()!=13}
   case "author-session":
    if !isToken(authorToken){deny();return}
    out=C064AuthorSession{Scope:pg.scope,SubjectID:"author-a",SessionID:"author-session",Role:"author",Audience:"420compliance-author",CSRFToken:csrf,IssuedAt:now.Add(-time.Minute),ExpiresAt:expires,GrantExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAt:now.Add(-time.Minute)}
@@ -181,6 +181,11 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
    var ref C064CitationRef;if json.Unmarshal(req.Input,&ref)!=nil{deny();return};out=C064CitedText{C064CitationRef:ref,Excerpt:"fixture citation",RetrievedAt:now.Add(-time.Minute),Status:"PARSED_PENDING_REVIEW"}
   case "review-console-session":
    if !isToken(reviewToken){deny();return};out=C065Session{Scope:pg.scope,ReviewerID:"reviewer-a",SessionID:"review-session",Role:"reviewer",CSRFToken:csrf,ExpiresAt:expires}
+  case "reviewer-grant":
+   var v struct{ID,Domain,Jurisdiction string};if json.Unmarshal(req.Input,&v)!=nil||v.ID!="reviewer-a"||v.Domain!=pg.scope.Domain||v.Jurisdiction!=pg.scope.Jurisdiction{deny();return}
+   out=ReviewerGrant{SubjectID:v.ID,DelegatedBy:"legal-mandate-a",Role:"reviewer",Domain:v.Domain,Jurisdiction:v.Jurisdiction,PolicyDigest:Digest([]byte("r07-reviewed-draft")),IssuedAt:now.Add(-time.Minute),ExpiresAt:expires,QualificationExpiresAt:expires}
+  case "reviewer-session":
+   if !isToken("review-session"){deny();return};out=ReviewerSession{SubjectID:"reviewer-a",SessionID:"review-session",Audience:"420compliance-review",IssuedAt:now.Add(-time.Minute),ExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAuthenticatedAt:now.Add(-time.Minute)}
   case "operator-session","operator-web-session":
    if !isToken(operatorToken){deny();return};session:=C066OperatorSession{SubjectID:"operator-a",Role:"publisher_operator",Scope:pg.scope,SessionID:"operator-session",ExpiresAt:expires}
    if req.Operation=="operator-session"{out=session}else{out=C066HTTPSession{C066OperatorSession:session,CSRFToken:csrf}}
@@ -196,6 +201,9 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
   case "authorize-scheduler":out=verified
   case "publication-approval":
    var v struct{Before,After PublicationFence};if json.Unmarshal(req.Input,&v)!=nil{deny();return};a:=PublicationApproval{KeyID:"reviewer-1",ReviewerID:"reviewer-a",PublisherID:"publisher-a",Before:v.Before,After:v.After,ValidUntil:time.Now().UTC().Add(time.Minute)};b,_:=publicationApprovalBytes(a);a.Signature=ed25519.Sign(reviewerKey,b);out=a
+  case "correction-approval":
+   var v struct{History CorrectionHistory;IntentDigest string};if json.Unmarshal(req.Input,&v)!=nil||!digestValid(v.IntentDigest)||v.History.From.Scope!=fence.Scope{deny();return}
+   a:=R07CorrectionApproval{KeyID:"reviewer-1",ReviewerID:"reviewer-a",PublisherID:"publisher-a",IntentDigest:v.IntentDigest,Before:v.History.From,After:v.History.To,ValidUntil:time.Now().UTC().Add(time.Minute)};raw,_:=r07CorrectionBytes(a);a.Signature=ed25519.Sign(reviewerKey,raw);out=a
   case "collection-plan":out=struct{AlreadyCommitted bool;ETag,LastModified string}{}
   case "commit-source-snapshot":
    var v struct{JobID string;Lease uint64;Snapshot Snapshot};if json.Unmarshal(req.Input,&v)!=nil||v.Lease==0||v.JobID==""||v.Snapshot.Digest!=Digest(v.Snapshot.Body)||!v.Snapshot.Archived{deny();return};snapshots.Add(1);out=verified
@@ -298,6 +306,15 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  want(invoke("PUT","/api/v1/author/drafts/draft1","Author",authorToken,draft),200)
  want(invoke("GET","/api/v1/review/drafts/draft1","Reviewer",reviewToken,nil),200)
  want(invoke("GET","/api/v1/operator/dashboard","Operator",operatorToken,nil),200)
+ req:=ReviewAuthorizationRequest{ReviewerID:"reviewer-a",AuthorID:"author-a",SessionID:"review-session",Domain:pg.scope.Domain,Jurisdiction:pg.scope.Jurisdiction,PolicyDigest:Digest([]byte("r07-reviewed-draft")),Role:"reviewer",Now:time.Now().UTC()}
+ if _,e:=AuthorizeReview(ctx,r.broker,req);e!=nil{t.Fatal("actual independent reviewer mandate",e)}
+ mode.Store(13)
+ if _,e:=r.broker.VerifyAuthorSession(ctx,authorToken);e==nil{t.Fatal("author device denial bypass")}
+ if _,e:=r.broker.VerifyReviewConsoleSession(ctx,reviewToken);e==nil{t.Fatal("reviewer device denial bypass")}
+ if _,e:=r.broker.VerifyOperator(ctx,operatorToken);e==nil{t.Fatal("operator device denial bypass")}
+ if _,e:=r.broker.VerifyAuditor(ctx,auditToken);e==nil{t.Fatal("auditor device denial bypass")}
+ if _,e:=AuthorizeReview(ctx,r.broker,req);e==nil{t.Fatal("review mandate without device assurance")}
+ mode.Store(0)
  want(invoke("POST","/api/v1/operator/release","Operator",operatorToken,nil),403)
  auditRequest:=map[string]any{"items":[]C067EvidenceRequest{{SourceID:"source-a",EvidenceID:"evidence-a",Purpose:"LEGAL_AUDIT"}}}
  want(invoke("POST","/api/v1/auditor/evidence","Auditor",auditToken,auditRequest),403) // no signed retention policy
@@ -326,7 +343,11 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  nm:=manifest;nm.Sequence=next.Sequence;nm.PolicyDigest=next.PolicyDigest
  signed,e:=r.control.SignScheduledManifest(ctx,r.managed,nm,time.Now().UTC());if e!=nil{t.Fatal("managed signer",e)}
  event,e:=SignComplianceImpact(ComplianceImpactEvent{EventID:"event-r03",Scope:next.Scope,Sequence:next.Sequence,PolicyDigest:next.PolicyDigest,RevocationEpoch:next.RevocationEpoch,Kind:"POLICY_CHANGED",IssuedAt:now,KeyID:"receipt-1"},receiptKey);if e!=nil{t.Fatal(e)}
- activation:=C072Activation{Before:fence,After:next,Signed:signed,ScheduledAt:now.Add(-time.Second),Event:event,Subscribers:[]string{"doobr"}}
+ history:=[]byte("historical decision error evidence")
+ plan,e:=PlanCorrection(fence,CorrectionCandidate{Target:next,SourceDigest:Digest([]byte("corrected source")),ReviewDigest:nm.ReviewDigest,LegalApprovalExpiresAt:next.ExpiresAt,ApprovedNow:true,CurrentLawVerified:true,ScopeVerified:true,ReviewerID:"reviewer-a",PublisherID:"publisher-a",AuthorID:"author-a",Reason:"independently reviewed correction"},history,time.Now().UTC());if e!=nil{t.Fatal("correction plan",e)}
+ activation:=C072Activation{Before:fence,After:next,Signed:signed,ScheduledAt:now.Add(-time.Second),Event:event,Subscribers:[]string{"doobr"},Correction:&R07CorrectionIntent{Plan:plan,ErrorEvidence:history}}
+ if e:=r.rt.Publisher.(SignedIndependentPublicationAuthority).VerifyCorrection(ctx,*activation.Correction);e!=nil{t.Fatal("actual independent correction approval",e)}
+ mode.Store(13);if e:=r.rt.Publisher.(SignedIndependentPublicationAuthority).VerifyCorrection(ctx,*activation.Correction);e==nil{t.Fatal("correction accepted without current device assurance")};mode.Store(0)
  want(invoke("POST","/api/v1/publisher/activation","",operatorToken,struct{ID string;Activation C072Activation}{"activate-r03",activation}),202)
  leader,e:=r.rt.Durable.AcquireLeader(ctx,"ACTIVATION",r.workers.owner,time.Minute);if e!=nil{t.Fatal(e)};r.workers.activation(ctx,leader)
  if e=pg.admin.QueryRowContext(ctx,"SELECT state FROM compliance_durable_jobs WHERE id='activate-r03'").Scan(&state);e!=nil||state!="COMPLETE"{t.Fatal("activation not complete",e,state)}

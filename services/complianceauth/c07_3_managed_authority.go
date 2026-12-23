@@ -46,7 +46,7 @@ type C073SecretRecord struct{
 }
 // Client retains only configuration and monotonic generation floors, never secrets.
 // Provision certificate sources and roots externally. No in-process key generation.
-type C073Client struct{config C073Config;client *http.Client;mu sync.Mutex;generation map[string]uint64; signingEpoch uint64}
+type C073Client struct{config C073Config;client *http.Client;mu sync.Mutex;generation map[string]uint64; signingEpoch uint64; signingIDs map[string]string; compromisedSigning map[string]bool}
 func c073Identity(raw string)bool{u,e:=url.Parse(raw);return e==nil&&u.Scheme=="spiffe"&&u.Host!=""&&u.Port()==""&&u.User==nil&&u.RawQuery==""&&u.Fragment==""&&u.Path!=""}
 func c073Certificate(cert tls.Certificate,identity string,now time.Time)bool{
  if len(cert.Certificate)==0||cert.PrivateKey==nil{return false};leaf,e:=x509.ParseCertificate(cert.Certificate[0]);if e!=nil||now.Before(leaf.NotBefore)||!now.Before(leaf.NotAfter){return false}
@@ -94,9 +94,26 @@ func(p *C073Client)read(ctx context.Context,purpose string)(C073SecretRecord,err
   if !c073Token(r.Token)||len(r.StorageKeys)!=0||r.DatabaseDSN!=""||len(r.SigningKeys)==0||len(r.SigningKeys)>8||r.MinimumEpoch==0||!c064ID.MatchString(r.ActiveKeyID){return C073SecretRecord{},ErrC073Unavailable}
   fingerprints:=map[string]bool{}
   for id,k:=range r.SigningKeys{if fingerprints[string(k.PublicKey)]{return C073SecretRecord{},ErrC073Unavailable};fingerprints[string(k.PublicKey)]=true;if id!=k.KeyID||!c064ID.MatchString(id)||len(k.PublicKey)!=ed25519.PublicKeySize||k.Environment!=p.config.Environment||k.Domain!=p.config.Scope.Domain||k.Jurisdiction!=p.config.Scope.Jurisdiction||k.Audience!=p.config.ManifestAudience||k.NotBefore.IsZero()||!k.NotBefore.Before(k.NotAfter){return C073SecretRecord{},ErrC073Unavailable}}
-  active,ok:=r.SigningKeys[r.ActiveKeyID];if !ok||active.Compromised||now.Before(active.NotBefore)||!now.Before(active.NotAfter){return C073SecretRecord{},ErrC073Unavailable}
+  if !p.acceptSigningInventory(r){return C073SecretRecord{},ErrC073Unavailable};active,ok:=r.SigningKeys[r.ActiveKeyID];if !ok||active.Compromised||now.Before(active.NotBefore)||!now.Before(active.NotAfter){return C073SecretRecord{},ErrC073Unavailable}
  }
- if !p.acceptGeneration(purpose,r.Generation){return C073SecretRecord{},ErrC073Unavailable};if purpose=="manifest-signing"{p.mu.Lock();defer p.mu.Unlock();if r.MinimumEpoch<p.signingEpoch||r.Generation<p.generation[purpose]{return C073SecretRecord{},ErrC073Unavailable};p.signingEpoch=r.MinimumEpoch};return r,nil
+ if purpose!="manifest-signing"&&!p.acceptGeneration(purpose,r.Generation){return C073SecretRecord{},ErrC073Unavailable};return r,nil
+}
+// Retain only public identity commitments and revocation tombstones. A
+// compromised key cannot be resurrected under another ID or higher generation
+// during this process. A durable external epoch witness remains mandatory.
+func(p *C073Client)acceptSigningInventory(r C073SecretRecord)bool{
+ p.mu.Lock();defer p.mu.Unlock()
+ if r.Generation<p.config.MinimumGeneration||r.Generation<p.generation["manifest-signing"]||r.Generation>9223372036854775807||r.MinimumEpoch<p.signingEpoch||r.MinimumEpoch>9223372036854775807{return false}
+ if p.signingIDs==nil{p.signingIDs=map[string]string{};p.compromisedSigning=map[string]bool{}}
+ newIDs:=0
+ for id,k:=range r.SigningKeys{
+  fp:=Digest(k.PublicKey);prior,ok:=p.signingIDs[id];if ok&&prior!=fp{return false};if !ok{newIDs++}
+  if p.compromisedSigning[fp]&&!k.Compromised{return false}
+ }
+ if len(p.signingIDs)+newIDs>4096{return false}
+ for id,k:=range r.SigningKeys{fp:=Digest(k.PublicKey);p.signingIDs[id]=fp;if k.Compromised{p.compromisedSigning[fp]=true}}
+ p.generation["manifest-signing"]=r.Generation;p.signingEpoch=r.MinimumEpoch
+ return true
 }
 func(p *C073Client)Token(ctx context.Context,audience string)(string,error){if p==nil||audience!=p.config.Audience{return "",ErrC073Unavailable};r,e:=p.read(ctx,"credential-token");if e!=nil{return "",ErrC073Unavailable};return string(r.Token),nil}
 func(p *C073Client)LoadEncryptionKeys(ctx context.Context)(*C071Cipher,error){r,e:=p.read(ctx,"storage-encryption");if e!=nil{return nil,ErrC073Unavailable};return NewC071Cipher(r.ActiveKeyID,r.StorageKeys)}

@@ -52,3 +52,8 @@ For each unfinished item record `step / owner / issuer or legal authority / envi
 ## 5. Next work item
 
 Start **C09.1** from the canonical roadmap when approved infrastructure accounts/owners are available. Complete its targeted Level 1 qualification. Keep unrelated global Solidity/Genesis/Integrated/Docs reruns out of ordinary C09 steps unless the actual change or canonical gate requires them. C09.10 is the deployed-testnet phase closeout. C10 is independent production acceptance.
+
+
+## COMP-R03 repository runtime handoff
+
+The canonical executable and local deployment package now exist and passed their repository qualification. See [COMP-R03 acceptance](qualification/COMP-R03-acceptance.json) and [operational configuration contract](COMP-R03-RUNTIME.md). C09/C10 remain open: independently operated authority broker, managed signing and reviewer grants, real source/archive and notification providers, separate protected recovery infrastructure, deployed consumer acceptance and regulatory approvals must be provided and qualified. The disposable local providers and PostgreSQL clusters certify software composition only, not those external authorities. Remaining repository remediation, including COMP-R04 through COMP-R16, is not moved into testnet solely because this runtime exists.

@@ -1,0 +1,190 @@
+{
+  "schema": "420compliance-comp-r03-acceptance/v1",
+  "milestone": "COMP-R03",
+  "scope": "REPOSITORY_EXECUTABLE_RUNTIME_COMPOSITION",
+  "status": "QUALIFIED_FOR_REPOSITORY_MERGE",
+  "production_code_sha": "d8765540ca08380e06313c355ce8816f0cef4e6f",
+  "supplement_qualified_sha": "aeebcdf9b96160d6d257b675fe1b5d102a8d6e89",
+  "source_inheritance": "Supplement changes only test and workflow (plus temporary archive workflow); all production source, public assets, deployment package and module inputs unchanged.",
+  "criteria": [
+    {
+      "id": "R03-Q01",
+      "criterion": "Executable compilation, vet and static build",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "final-runtime; module verification and package hashes"
+    },
+    {
+      "id": "R03-Q02",
+      "criterion": "Public-only startup and denial of operational/private routes",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "TestR03PublicOnlyConfigurationAndLifecycle; actual scratch container"
+    },
+    {
+      "id": "R03-Q03",
+      "criterion": "Operational composition with protected PostgreSQL",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "TestR03OperationalCompositionAndIndependentRecovery; separate TLS primaries; fixture authorities"
+    },
+    {
+      "id": "R03-Q04",
+      "criterion": "Required configuration rejection",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "TestR03PublicOnlyConfigurationAndLifecycle"
+    },
+    {
+      "id": "R03-Q05",
+      "criterion": "Malformed and contradictory configuration rejection",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 public and operational tests; strict JSON; pinned identity and key rejection"
+    },
+    {
+      "id": "R03-Q06",
+      "criterion": "Managed identity and mTLS",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 operational test; inherited C073 TLS and secret binding tests"
+    },
+    {
+      "id": "R03-Q07",
+      "criterion": "Managed signing",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 operational test; signed manifest and receipt; inherited C073 signer tests"
+    },
+    {
+      "id": "R03-Q08",
+      "criterion": "Independent recovery and serving generation",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 operational test; separate actual cluster IDs, signed checkpoint, old permit denial, new generation restart"
+    },
+    {
+      "id": "R03-Q09",
+      "criterion": "Database privilege, encryption and TLS",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 operational and supplement; encrypted author/audit records, C071 factory, privileged recovery reader denied, inherited C073 TLS tests"
+    },
+    {
+      "id": "R03-Q10",
+      "criterion": "Public/private/service routing",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 public and operational; actual HTTPS transport; fail-closed private access"
+    },
+    {
+      "id": "R03-Q11",
+      "criterion": "Author/reviewer/publisher/operator/auditor composition",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 operational: persisted author draft, reviewer lookup, operator dashboard/release denial, publisher queue, local retention gate, durable redacted auditor export; prior role-specific review tests remain separate"
+    },
+    {
+      "id": "R03-Q12",
+      "criterion": "Evaluator/current publication integration",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 operational; real evaluator and signed DOOBr receipt; inherited RM06/RM08 and evaluator tests"
+    },
+    {
+      "id": "R03-Q13",
+      "criterion": "Database and authority availability denial",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "supplement: application and recovery login outages, restore access; operational: authority errors and binding/replay/rotation denial"
+    },
+    {
+      "id": "R03-Q14",
+      "criterion": "Liveness/readiness transitions",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 operational/public/supplement; actual container health; revoked permit and DB outage"
+    },
+    {
+      "id": "R03-Q15",
+      "criterion": "Durable source collection/activation",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 operational: actual durable job/lease, fixture source transport, remote archive ACK, independent signed activation and atomic outbox"
+    },
+    {
+      "id": "R03-Q16",
+      "criterion": "Notification outbox",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 operational: durable notification delivery/ACK; inherited C072 durable outbox implementation unchanged; live notification provider not certified"
+    },
+    {
+      "id": "R03-Q17",
+      "criterion": "Cold restart/interrupted worker recovery",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 operational: cold restart with new recovery generation; supplement: real cancelled fetch and fenced lease takeover"
+    },
+    {
+      "id": "R03-Q18",
+      "criterion": "Bounded graceful shutdown",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 final runtime tests: active listener, idle and incomplete TLS, actual SIGTERM container"
+    },
+    {
+      "id": "R03-Q19",
+      "criterion": "No synthetic runtime authority or permissive fallback",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "R03 public and operational negative cases; explicit TLS, remote managed keys and independently configured broker; no production fixture fallback"
+    },
+    {
+      "id": "R03-Q20",
+      "criterion": "Reproducible non-root deployment package",
+      "status": "PASS_REPOSITORY_SCOPE",
+      "evidence": "final-runtime: identical staging hashes, scratch image, read-only non-root container startup and shutdown"
+    }
+  ],
+  "qualification": {
+    "distinct_top_level": 18,
+    "subtests": 64,
+    "required_skips": 0,
+    "final_runtime": {
+      "run": 51380313563,
+      "job": 158748032749,
+      "artifact": 17683341139,
+      "zip_sha256": "17c84afa1f35a34b1556a932f508c1af7349b24fbbe47954e64ad98bef9d22c1",
+      "original_checksums": 14,
+      "archive_commit": "7c9b4d47cdc243f8cfed21783ee14a76a8dcbe71"
+    },
+    "inherited": {
+      "run": 51379623670,
+      "job": 158745650568,
+      "artifact": 17680998803,
+      "zip_sha256": "a10ad8e550dfe1b4c68f0bdd0eebd95c63db45b7d364ba684f112d91b0a2332a",
+      "passing_shared_top_level": 15,
+      "subtests": 64,
+      "failed_runtime_test": "Superseded by exact lifecycle correction and successful final-runtime qualification",
+      "archive_commit": "7c9b4d47cdc243f8cfed21783ee14a76a8dcbe71"
+    },
+    "supplement": {
+      "run": 51381626780,
+      "job": 158752614935,
+      "artifact": 17682403663,
+      "zip_sha256": "4b86986d9835fc0335630c5e9f72a4ef5c9d98cf418be574200edac081d46d88",
+      "original_checksums": 9,
+      "archive_commit": "1e32ff649aba5564264a855e08d15ba3e0593273"
+    },
+    "archive": {
+      "original_commit": "7c9b4d47cdc243f8cfed21783ee14a76a8dcbe71",
+      "original_archive_checksums": 42,
+      "supplement_commit": "1e32ff649aba5564264a855e08d15ba3e0593273",
+      "supplement_archive_checksums": 15,
+      "independent_zip_readback": "ALL_FOUR_ORIGINAL_ZIPS_SHA256_MATCH",
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "external": {
+    "production_enabled": false,
+    "live_provider_acceptance": "NOT_CERTIFIED",
+    "legal_and_partner_approval": "NOT_CERTIFIED",
+    "physical_PITR_full_recovery": "NOT_CERTIFIED",
+    "canonical_testnet_and_operational": "C09/C10 OPEN",
+    "remaining_repository_work": "COMP-R04 official source ingestion and provenance, COMP-R05 temporal policy, COMP-R06 API/receipt hardening, COMP-R07 managed reviewer/signing, COMP-R08 canonical service integration, COMP-R09/R10 consumers, COMP-R11 full PostgreSQL DR, COMP-R12 clients, COMP-R13 security, COMP-R14 packaging/deployment qualification, COMP-R15 integrated local, COMP-R16 closeout. No waiver of prior historical or operational requirements."
+  },
+  "ci": {
+    "original_static_failure": 51378964737,
+    "prior_runtime_failure": 51379623670,
+    "malformed_supplement_workflow_no_jobs": 51381492280,
+    "successful_runtime": 51380313563,
+    "successful_supplement": 51381626780,
+    "archive_only_runs": [
+      51381093294,
+      51382344934
+    ],
+    "scope_note": "Initial broad C051 prefix also selected C0510 Pay/Wallet boundary; not repeated. External Cloudflare Workers Builds automatically triggered on branch pushes; no connected cancellation capability. No ResourceProtocol, 8A8 or unrelated GitHub Actions suites."
+  }
+}

@@ -20,3 +20,10 @@ GRANT UPDATE(alt) ON shutterbud.post_images TO shutterbud_runtime;
 GRANT UPDATE(state) ON shutterbud.collaborators TO shutterbud_runtime;
 REVOKE EXECUTE ON FUNCTION shutterbud.post_visible(uuid,text),shutterbud.gallery_visible(uuid,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION shutterbud.post_visible(uuid,text),shutterbud.gallery_visible(uuid,text) TO shutterbud_runtime;
+
+GRANT SELECT,INSERT ON shutterbud.visuals TO shutterbud_runtime;
+GRANT UPDATE(state,caption,published_at,expires_at) ON shutterbud.visuals TO shutterbud_runtime;
+GRANT SELECT,INSERT,DELETE ON shutterbud.visual_frames,shutterbud.visual_uploads,shutterbud.visual_views,shutterbud.highlights,shutterbud.highlight_items TO shutterbud_runtime;
+GRANT UPDATE(data,received,state,updated_at) ON shutterbud.visual_uploads TO shutterbud_runtime;
+REVOKE EXECUTE ON FUNCTION shutterbud.visual_audience(text,text,text),shutterbud.visual_live(uuid,text),shutterbud.highlight_access(uuid,uuid,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION shutterbud.visual_audience(text,text,text),shutterbud.visual_live(uuid,text),shutterbud.highlight_access(uuid,uuid,text) TO shutterbud_runtime;

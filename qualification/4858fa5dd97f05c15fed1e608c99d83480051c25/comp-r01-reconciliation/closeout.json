@@ -1,0 +1,64 @@
+{
+  "schema": "420compliance-comp-r01-closeout/v1",
+  "milestone": "COMP-R01",
+  "status": "CLOSED_REPOSITORY_BASELINE_RECONCILIATION",
+  "baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "inventory_implementation": "dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa",
+  "reconciliation_implementation": "4858fa5dd97f05c15fed1e608c99d83480051c25",
+  "final_pr_head": "d3f2738751cdafa032dabaac0f8f4a452356dd14",
+  "pull_request": 1750,
+  "merge_commit": "ae34c25505bc1509a81321cad6db7164171f2cf1",
+  "merged": true,
+  "main_readback": {
+    "files": 9,
+    "identical": 9
+  },
+  "qualification": {
+    "inventory_run": 51245533502,
+    "inventory_job": 158292085704,
+    "inventory_conclusion": "success",
+    "reconciliation_run": 51248028437,
+    "reconciliation_job": 158300285367,
+    "reconciliation_conclusion": "success",
+    "archive_job": 158300830646,
+    "archive_job_conclusion": "failure",
+    "archive_repair": "Original ignored log restored with exact previously recorded SHA-256; evidence branch readback confirmed all six original manifest entries and restored log Git blob. Added archival-only correction and verified ignored-log retention, repeat idempotency, rejection of conflicts in local fixture. No executable inventory or reconciliation job changed after its passing run."
+  },
+  "evidence": {
+    "original_archive_commit": "fe9577e59120e9879fc77516d49fea5ab1f149f3",
+    "repair_commit": "342ea6137a2168431cef31ba4d6319385b5182a8",
+    "original_zip_sha256": "226692b0673f8702ed48c5f41cac042aa181c642abe553113a8434c605e3a06f",
+    "original_zip_members_verified": 8,
+    "original_manifest_entries_verified": 6,
+    "restored_log_blob": "e281c10ccfe759b7b303f232225c4d87c12b5a05",
+    "supplemental_receipts_preserved": true
+  },
+  "coverage": {
+    "tracked_blobs": 20588,
+    "bytes": 2145991229,
+    "historical_pins": 561,
+    "unchanged": 477,
+    "changed": 84,
+    "go_files": 158,
+    "production_go": 76,
+    "test_go": 82,
+    "functions": 500,
+    "interfaces": 67,
+    "structs": 297,
+    "physical_migrations": 4,
+    "original_unparsed_sql_fragments_reconciled": 20,
+    "complete_dynamic_sql_expressions": 33,
+    "grammar_variants": 85,
+    "dependency_candidates_reconciled": 79
+  },
+  "ci": {
+    "redundant_qualification_on_merge": false,
+    "main_push_workflow_runs": 0,
+    "pr_workflow_runs": 0,
+    "archive_only_change_local_fixture": "PASS",
+    "external_worker_builds": "Branch pushes generated unrelated provider checks; no additional GitHub application qualification triggered by archive repair or merge."
+  },
+  "scope": "Frozen repository baseline, static package reachability and declared boundaries. No certification of arbitrary dynamic dependencies, deployed consumers, runtime SQL semantics, legal or regulated production authority. Historical C08.6 evidence preserved; COMP-R02 historical gaps and all later remediation, C09 and C10 external acceptance remain open.",
+  "release_authority": "NOT_GRANTED",
+  "new_contract_authority": "NOT_GRANTED"
+}

@@ -62,3 +62,8 @@ The canonical executable and local deployment package now exist and passed their
 ## COMP-R04 controlled source lifecycle handoff
 
 The source preparation pipeline is qualified against controlled fixtures only. See [COMP-R04 acceptance](qualification/COMP-R04-acceptance.json) and [source lifecycle contract](COMP-R04-SOURCE-LIFECYCLE.md). C09.3 remains OPEN for real federal/BC/Vancouver, applicable Indigenous and venue-specific current-law sources; independently appointed and scoped evidence authorities, approved publisher terms, source-specific parser qualification for live formats, externally retained head witness and deployed immutable archive are not supplied by local fixtures. No AI or automated source collection can authorize policy; all C09/C10 approval and production gates remain OPEN.
+
+
+## COMP-R05 controlled policy-engine handoff
+
+[Acceptance register](qualification/COMP-R05-acceptance.json) and [policy engine contract](COMP-R05-POLICY-ENGINE.md) record deterministic repository qualification of the configured R05 policy path, including publication races, exact signed fact binding and encrypted historical replay. Actual official legal source review, independently appointed issuers and reviewers, carrier/retailer/payment approval, deployed runtime/profile and externally witnessed immutable retention remain C09/C10 requirements. All external gates remain OPEN; no production release is inferred. Remaining repository remediation COMP-R06 through COMP-R16 stays in its respective workstreams.

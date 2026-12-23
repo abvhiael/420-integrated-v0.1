@@ -54,6 +54,7 @@ type R03OperationalConfig struct{
  PublicGuidanceHost string
  Sources []SourcePolicy
  PollSeconds int
+ PolicyPreparation *R05RuntimeConfig
 }
 func r03Origin(s string)bool{u,e:=url.Parse(s);return e==nil&&u.Scheme=="https"&&u.Hostname()!=""&&u.User==nil&&u.Path==""&&u.RawQuery==""&&u.Fragment==""}
 func r03PublicKey(k []byte)bool{if len(k)!=ed25519.PublicKeySize{return false};var any byte;for _,v:=range k{any|=v};return any!=0}
@@ -72,6 +73,7 @@ func(c R03Config) Validate()error{
  if c.Mode!="operational"||c.Operational==nil||!r03Origin(c.Origin)||c.TLSCertificate==""{return ErrR03Config}
  o:=c.Operational
  if !c051Scope(o.Scope.Tenant)||!c051Scope(o.Scope.Domain)||!c051Scope(o.Scope.Jurisdiction)||!r03ProviderValid(o.Managed)||!r03ProviderValid(o.Authority)||o.Managed.Origin==o.Authority.Origin||o.Managed.ServerIdentity==o.Authority.ServerIdentity||o.DatabaseHost==""||strings.ContainsAny(o.DatabaseHost,",/\\ \n\r")||o.ManifestAudience!="doobr"||!c051Scope(o.PolicyKeyID)||!c051Scope(o.ReceiptIssuer)||!c051Scope(o.ReceiptKeyID)||o.PolicyKeyID==o.ReceiptKeyID||!r03PublicKey(o.PolicyPublicKey)||!c051Scope(o.ReviewerKeyID)||o.ReviewerKeyID==o.PolicyKeyID||o.ReviewerKeyID==o.ReceiptKeyID||!r03PublicKey(o.ReviewerPublicKey)||ed25519.PublicKey(o.ReviewerPublicKey).Equal(ed25519.PublicKey(o.PolicyPublicKey))||ed25519.PublicKey(o.ReviewerPublicKey).Equal(ed25519.PublicKey(o.ReceiptPublicKey))||ed25519.PublicKey(o.ReviewerPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||!r03PublicKey(o.ReceiptPublicKey)||!r03PublicKey(o.RecoveryPublicKey)||ed25519.PublicKey(o.PolicyPublicKey).Equal(ed25519.PublicKey(o.ReceiptPublicKey))||ed25519.PublicKey(o.PolicyPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||ed25519.PublicKey(o.ReceiptPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||!c051Scope(o.RecoveryIssuer)||o.RecoveryGeneration<2||o.RecoveryGeneration>9223372036854775807||!r03Regular(o.RecoveryDSNFile,true)||!r03Origin("https://"+o.PublicGuidanceHost)||o.PollSeconds<2||o.PollSeconds>60||len(o.Sources)==0||len(o.Sources)>32{return ErrR03Config}
+ if !o.PolicyPreparation.valid(o){return ErrR03Config}
  seen:=map[string]bool{}
  for _,p:=range o.Sources{
   // Archive payload is transported as bounded JSON through the authority.
@@ -130,20 +132,28 @@ func(d r03DraftLookup)Lookup(ctx context.Context,s C064AuthorScope,id string)(C0
  if e:=d.drafts.DB.QueryRowContext(ctx,"SELECT author_id FROM public.compliance_author_heads WHERE tenant=$1 AND domain=$2 AND jurisdiction=$3 AND draft_id=$4",s.Tenant,s.Domain,s.Jurisdiction,id).Scan(&author);e!=nil{return C064DraftVersion{},ErrUnavailable}
  return d.drafts.Load(ctx,s,id,author,0)
 }
-type r03Backend struct{b *r03Broker; evaluator EvaluationService; runtime *ProductionPublicationRuntime; gate *r03RecoveryGate; travel TravelGuidanceAdapter}
+type r03Backend struct{b *r03Broker; evaluator EvaluationService; runtime *ProductionPublicationRuntime; gate *r03RecoveryGate; travel TravelGuidanceAdapter; preparation *r05RuntimeAssessment}
 func(b r03Backend)Evaluate(ctx context.Context,r C051DecisionRequest)(C051Decision,error){
  // A generic evaluation is evidence only, not a DOOBr signed execution receipt.
  deny:=C051Decision{Outcome:"REVIEW_REQUIRED",Reason:"independent_authority_unavailable"}
  token,_:=ctx.Value(r03TokenKey{}).(string);if token==""||r.TenantID!=b.b.scope.Tenant{return deny,ErrUnauthorized}
- x,e:=r03Call[struct{Policy ReviewedPolicy;Evaluation EvaluationRequest;Fence PublicationFence}](ctx,b.b,"resolve-evaluation",struct{Token string;Request C051DecisionRequest}{token,r})
+ x,e:=r03Call[struct{Policy ReviewedPolicy;Evaluation EvaluationRequest;Fence PublicationFence;Assessment *R05Resolved}](ctx,b.b,"resolve-evaluation",struct{Token string;Request C051DecisionRequest}{token,r})
  if e!=nil{return deny,e}
  v:=x.Evaluation;m:=x.Policy.Manifest.Manifest
  if v.TenantID!=r.TenantID||v.OperationRef!=r.OperationRef||v.Stage!=r.Stage||v.Action!=r.Action||v.FactsDigest!=r.FactsDigest||m.PolicyDigest!=r.PolicyDigest||m.PolicyDigest!=x.Fence.PolicyDigest||m.Sequence!=x.Fence.Sequence||m.RevocationEpoch!=x.Fence.RevocationEpoch||x.Fence.Scope!=b.gate.scope{return deny,ErrUnauthorized}
  check:=func()bool{ok,e:=b.gate.CanServe(ctx,b.gate.scope,b.gate.generation);if e!=nil||!ok{return false};p,e:=b.runtime.Durable.Load(ctx,b.gate.scope);return e==nil&&r03SameFence(p,x.Fence)}
  if !check(){return deny,ErrUnavailable}
+ var preparationExpiry time.Time
+ if b.preparation!=nil{
+  prepared,e:=b.preparation.prepare(ctx,b.b,b.runtime.Durable,r,r05GenericBinding(r),m.ReviewDigest,x.Assessment,x.Fence);if e!=nil{return deny,e}
+  if prepared.Outcome=="DENY"{return C051Decision{Outcome:"DENY",Reason:"reviewed_jurisdiction_requirement_failed",PolicyDigest:r.PolicyDigest},nil}
+  if prepared.Outcome!="REVIEWED_CANDIDATE_AUTHORIZATION_REQUIRED"{return deny,nil}
+  preparationExpiry=r05Expiry(prepared)
+  if !check(){return deny,ErrUnavailable}
+ }else if x.Assessment!=nil{return deny,ErrUnauthorized}
  result:=b.evaluator.EvaluateContext(ctx,x.Policy,v,time.Now().UTC())
  if !check()||b.b.verify(ctx,"authorize-evaluation",struct{Token,Tenant string}{token,r.TenantID})!=nil{return deny,ErrUnavailable}
- if result.Outcome=="ALLOW"&&(!time.Now().Before(result.ExpiresAt)||b.evaluator.Trust.Verify(x.Policy.Manifest,time.Now().UTC())!=nil){return deny,ErrUnavailable}
+ if result.Outcome=="ALLOW"&&(!check()||!time.Now().Before(result.ExpiresAt)||(!preparationExpiry.IsZero()&&!time.Now().Before(preparationExpiry))||b.evaluator.Trust.Verify(x.Policy.Manifest,time.Now().UTC())!=nil){return deny,ErrUnavailable}
  if result.Outcome=="UNKNOWN"{return deny,nil}
  reason:="policy_review_required";if len(result.ReasonCodes)>0{reason=result.ReasonCodes[0]}
  return C051Decision{Outcome:result.Outcome,Reason:reason,PolicyDigest:result.PolicyDigest},nil
@@ -213,9 +223,14 @@ func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
  ea:=r03EvalAuthority{b:r.broker,trust:trust};evaluator:=EvaluationService{Trust:trust,Approvals:ea,Credentials:ea}
  travel:=TravelGuidanceAdapter{Source:r.broker,AllowedPublicHost:o.PublicGuidanceHost}
  backend:=r03Backend{b:r.broker,evaluator:evaluator,runtime:r.rt,gate:r.gate,travel:travel}
+ if q:=o.PolicyPreparation;q!=nil{
+  backend.preparation=&r05RuntimeAssessment{Trust:R05Trust{PolicyIssuer:o.ReviewerKeyID,FactsIssuer:q.FactsIssuer,Tenant:o.Scope.Tenant,Domain:o.Scope.Domain,Audience:o.ManifestAudience,Environment:"production",PublicationScope:r.gate.scope,LegalJurisdiction:o.Scope.Jurisdiction,PolicyKey:ed25519.PublicKey(o.ReviewerPublicKey),FactsKey:ed25519.PublicKey(q.FactsPublicKey)},Archive:R05Archive{Root:q.HistoryDirectory,Cipher:cipher}}
+  if backend.preparation.Archive.dir()!=nil{return nil,ErrR03Config}
+ }
  r.api=C051API{Backend:backend,Auth:r.broker,RecoveryGate:r.gate,RecoveryScope:r.gate.scope,RecoveryGeneration:o.RecoveryGeneration,
  DOOBr:&RM06API{Resolver:r.broker,Evaluator:evaluator,Publications:r.rt.Durable,Operational:r.broker,Stages:r.broker,Safety:r.broker,Signer:r.broker,Issuer:o.ReceiptIssuer,KeyID:o.ReceiptKeyID,PublicationScope:r.gate.scope,ReceiptKey:ed25519.PublicKey(o.ReceiptPublicKey)},
  DOOBrRegional:&RM08API{Guidance:travel,Regions:r.broker,Signer:r.broker,Issuer:o.ReceiptIssuer,KeyID:o.ReceiptKeyID,ReceiptKey:ed25519.PublicKey(o.ReceiptPublicKey)}}
+ if backend.preparation!=nil{r.api.DOOBr.Preparation=r05DOOBrPreparation{backend.preparation,r.broker,r.rt.Durable}}
  drafts:=C064PostgreSQLDrafts{DB:r.rt.Store.DB,Cipher:r.rt.Durable.Cipher}
  reviews:=C065PostgreSQLReviews{DB:r.rt.Store.DB,Cipher:r.rt.Durable.Cipher}
  audit:=C067PostgreSQLAccessLog{DB:r.rt.Store.DB,Cipher:r.rt.Durable.Cipher}

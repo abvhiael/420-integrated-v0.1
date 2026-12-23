@@ -1,0 +1,147 @@
+{
+  "schema": "420compliance-comp-r05-acceptance/v1",
+  "milestone": "COMP-R05",
+  "status": "QUALIFIED_CONTROLLED_POLICY_ENGINE_READY_FOR_MERGE",
+  "scope": "DETERMINISTIC_POLICY_ENGINE_AND_CONFIGURED_RUNTIME",
+  "qualified_sha": "1ba275fcf1e862dafd0ab0191bb2a2089e5386ee",
+  "criteria": [
+    {
+      "id": "R05-Q01",
+      "criterion": "Policy precedence and jurisdiction conflict",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C031, C034, C0310 and R05TemporalJurisdictionAndMandatoryEvidence; deterministic ordering, duplicate authority and contradictory outcomes require review, explicit denial outranks missing facts."
+    },
+    {
+      "id": "R05-Q02",
+      "criterion": "Effective dates, expiry, repeal and supersession",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C033 and R05TemporalJurisdictionAndMandatoryEvidence; reviewed version and temporal applicability bound; expired, future and repealed rules cannot authorize."
+    },
+    {
+      "id": "R05-Q03",
+      "criterion": "Missing mandatory evidence",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "EvaluatorFailsClosed, R05EvaluatorOrderAndDuplicateRules, R05RuntimeRuleBindingAndExpiry; missing evidence review and explicit denial precedence."
+    },
+    {
+      "id": "R05-Q04",
+      "criterion": "Geographic boundaries and unknown jurisdictions",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C031, C045, C047 and R05TemporalJurisdictionAndMandatoryEvidence; unresolved boundary, jurisdiction, venue and authority review."
+    },
+    {
+      "id": "R05-Q05",
+      "criterion": "Integer and quantity conversion",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C035, C043 and R05DeliveryFederalTravelAndQuantity; bounded exact nonnegative integers and rational conversion."
+    },
+    {
+      "id": "R05-Q06",
+      "criterion": "Retailer, delivery-person and common-carrier classification",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C044, C045, C046, C0411 and R05DeliveryFederalTravelAndQuantity; distinct reviewed identities and classifications."
+    },
+    {
+      "id": "R05-Q07",
+      "criterion": "Recipient, custody, refusal and return conditions",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C044, C046 and R05DeliveryFederalTravelAndQuantity; contradictory location, completion, return and recipient proof require review."
+    },
+    {
+      "id": "R05-Q08",
+      "criterion": "Payment-route restrictions",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C043 and R05DeliveryFederalTravelAndQuantity; explicit reviewed payment route map, no broad flag substitution."
+    },
+    {
+      "id": "R05-Q09",
+      "criterion": "Correction and immutable decision history",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C0410 and R05PublicationRaceAndCorrectionHistory; encrypted fsynced exclusive content-addressed local records, signed correction intent, historical reproduction; not distributed WORM."
+    },
+    {
+      "id": "R05-Q10",
+      "criterion": "Concurrent publication changes",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C0311, RM06DenyOutageRevocationAndConflict and R05ConfiguredRuntimeAndPublicationRace; actual protected PostgreSQL, recheck publication fence around evaluation, persistence and independent authority."
+    },
+    {
+      "id": "R05-Q11",
+      "criterion": "Explicit denial or review for incomplete facts",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R05TemporalJurisdictionAndMandatoryEvidence, R05EvaluatorOrderAndDuplicateRules, EvaluatorFailsClosed and R05RuntimeRuleBindingAndExpiry."
+    },
+    {
+      "id": "R05-Q12",
+      "criterion": "Exact rule version, source, review and verified fact reproducibility",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R05DeterministicPolicyCompositionReplay and R05RuntimeRuleBindingAndExpiry; signed canonical policy, exact underlying runtime rule bytes and review commitment, signed request-bound facts, typed trace and historical fence; configured R05 path."
+    },
+    {
+      "id": "R05-Q13",
+      "criterion": "Configured runtime and receipt expiry",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R05ConfiguredRuntimeAndPublicationRace, R05RuntimeRuleBindingAndExpiry, RM06 and C037; no fallback in configured profile, independent history witness and earliest expiry bound; legacy and safety-recovery paths remain distinct."
+    }
+  ],
+  "qualification": {
+    "distinct_top_level": 26,
+    "subtests": 135,
+    "required_skipped": 0,
+    "required_failed": 0,
+    "original": {
+      "implementation_sha": "c7d0a8743b9f22ae43d6538e374bf5d0f1788d14",
+      "run": 51404778256,
+      "job": 158833196433,
+      "artifact": 17694026312,
+      "top_level": 25,
+      "subtests": 135,
+      "zip_sha256": "87697f6b71bcfa08330b36668a376a2d2b0bd3b348cf59569dc8edd6f2ad82b9"
+    },
+    "final": {
+      "run": 51406139342,
+      "job": 158837945069,
+      "artifact": 17692828424,
+      "top_level": 14,
+      "subtests": 87,
+      "zip_sha256": "9ea20fd5813bb35ba771c7d758c9cc3dd6c7f0468b26dd1edd89835a5e573eac"
+    },
+    "inherited": {
+      "top_level": 12,
+      "subtests": 48,
+      "from_run": 51404778256,
+      "inheritance": "Final targeted retry explicitly scoped to affected evaluator, runtime and receipt paths; unchanged policy component tests retained."
+    },
+    "archive": {
+      "commit": "8a0026056b1a8f1f0044f9f33d8a304975efe677",
+      "path": "qualification/1ba275fcf1e862dafd0ab0191bb2a2089e5386ee/comp-r05",
+      "retention_run": 51407029425,
+      "retention_job": 158841047396,
+      "original_internal_checksums": 17,
+      "outer_checksums": 28,
+      "independent_zip_readback": "BOTH_SHA256_MATCH",
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "boundaries": {
+    "runtime": "Explicit Operational.PolicyPreparation profile; existing legacy boolean-only signed path unchanged; separately authorized safety recovery unchanged.",
+    "actual_current_law_collection": "C09.3_OPEN",
+    "legal_review": "INDEPENDENT_HUMAN_REVIEW_REQUIRED",
+    "payment_partner_acceptance": "OPEN",
+    "archive_scope": "Encrypted append-only local storage and independent witness protocol; deployed immutable retention and managed key lifecycle remain open.",
+    "policy_activation": false,
+    "production_enabled": false,
+    "external_c09_c10": "OPEN",
+    "full_disaster_recovery": "OPEN"
+  },
+  "ci": {
+    "qualification_runs": [
+      51404778256,
+      51406139342
+    ],
+    "archive_only_run": 51407029425,
+    "manual_dispatches": 0,
+    "shared_results_reused": true,
+    "unrelated_github_actions": "NONE_OBSERVED_ON_IMPLEMENTATION_BRANCH"
+  }
+}

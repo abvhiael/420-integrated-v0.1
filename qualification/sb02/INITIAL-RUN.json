@@ -1,0 +1,17 @@
+{
+  "run": 51440051010,
+  "job": 158954734808,
+  "head": "2bed1bb21af8c09eb5d26cc79674a8c8fc112b04",
+  "conclusion": "failure",
+  "passed": [
+    "SB-01 policy regression 4/4",
+    "asset dimensions and integrity",
+    "publication budget",
+    "deterministic build comparison",
+    "publication SHA-256 validation",
+    "Chromium installation"
+  ],
+  "failed": "Browser heading assertion before hashchange rendering",
+  "artifact": "Skipped; archived original job-log excerpt instead",
+  "reuse": "Only browser test/workflow and evidence changed; runtime input Git diff required in corrective workflow."
+}

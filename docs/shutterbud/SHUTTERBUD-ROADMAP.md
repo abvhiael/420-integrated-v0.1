@@ -1,11 +1,11 @@
 # ShutterBud canonical roadmap
 
-Revision 1; SB-01 closure 2026-12-23; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
+Revision 1; SB-01 and SB-02 closure 2026-12-23; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
 
 | Phase | Scope | State |
 | --- | --- | --- |
 | SB-01 | Application architecture and canonical scope | CLOSED — qualified, archived and integrated |
-| SB-02 | Branding and interface | Pending |
+| SB-02 | Branding and interface | CLOSED — qualified, archived and integrated |
 | SB-03 | 420ID and account lifecycle | Pending |
 | SB-04 | Persistence and social graph | Pending |
 | SB-05 | Photography and publishing | Pending |
@@ -27,4 +27,6 @@ Revision 1; SB-01 closure 2026-12-23; preserves the December 22 22-stage sequenc
 | SB-21 | Operational testnet deployment and qualification | Pending |
 | SB-22 | Post-Genesis production launch | Pending |
 
-SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-02 is the next implementation milestone. SB-01 exact-head evidence: ../../qualification/sb01/; run 51435523998.
+SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-03 is the next implementation milestone. SB-01 exact-head evidence: ../../qualification/sb01/; run 51435523998.
+
+SB-02 evidence: ../../qualification/sb02/; initial run 51440051010 (partial success, browser failed), corrective run 51441496099 (60/60 browser combinations), independent archive run 51442436701 (success).

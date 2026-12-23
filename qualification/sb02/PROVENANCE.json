@@ -1,0 +1,31 @@
+{
+  "original": {
+    "head": "2bed1bb21af8c09eb5d26cc79674a8c8fc112b04",
+    "run": 51440051010,
+    "job": 158954734808,
+    "conclusion": "failure",
+    "passing_scope": "Policy 4/4, assets, deterministic build and publication checksums passed; browser synchronization assertion failed; artifact upload skipped; original log excerpt preserved."
+  },
+  "corrective": {
+    "head": "668192659fcff86adeeff2b1c350f9c46902f764",
+    "run": 51441496099,
+    "job": 158959703207,
+    "conclusion": "success",
+    "browser_combinations": 60,
+    "artifact": 17709505930,
+    "bytes": 2648002,
+    "sha256": "94f42a39123cd0b721676bb3f139f8724fe226f047db401a7c7a7d5c986e495f"
+  },
+  "scope": "No production activation. Original successful corrective ZIP archived and independently verified.",
+  "archive": {
+    "commit": "9555d591ddf510e5ac09c4359f9e8e662fe31381",
+    "run": 51442436701,
+    "job": 158963001235,
+    "conclusion": "success",
+    "zip_members": 23,
+    "verified_member_checksums": 22,
+    "screenshots": 15,
+    "unique_browser_combinations": 60,
+    "readback": "PASS: independently fetched branch and checked original ZIP digest, extracted member equality, checksums, exact original/corrective heads and unchanged shutterbud runtime sources."
+  }
+}

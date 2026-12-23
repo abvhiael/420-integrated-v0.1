@@ -14,3 +14,19 @@
 | SB01-H | Unqualified financial and external services disabled | manifest.json; policy.mjs; tests | PASS — SB-01 scope |
 
 Closure evidence: original ZIP and extracted files archived at `5b229b73eae281551b28359efc903db6b85ecf12`; independent repository download matched original ZIP bytes and SHA-256 and both internal checksums; extracted Git blob identities verified. Integration preserves current main and the original qualified commit ancestry. No deployment or external transactions in SB-01.
+
+## SB-02 acceptance register
+
+**CLOSED — branding and interface preview only, 2026-12-23.** Initial implementation `2bed1bb21af8c09eb5d26cc79674a8c8fc112b04`; corrected qualification `668192659fcff86adeeff2b1c350f9c46902f764`. Initial run [51440051010](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51440051010) failed the browser heading assertion but passed policy regression (4/4), artwork, publication budgets, deterministic builds and all 14 publication checksums. Corrective run [51441496099](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51441496099) confirmed unchanged frontend inputs and passed 60/60 browser combinations. Archive [51442436701](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51442436701) retained and independently verified the original ZIP, 22 member checksums and 15 screenshots at `9555d591ddf510e5ac09c4359f9e8e662fe31381`.
+
+| ID | Acceptance criterion | Evidence | Qualification |
+| --- | --- | --- | --- |
+| SB02-A | Selected filmstrip logo and independent branding | SB-02-INTERFACE.md; asset manifest | PASS — retained composition, transparent-corner badge and independent SVG assets |
+| SB02-B | Film-inspired palette, typography and components | styles.css | PASS — interface preview |
+| SB02-C | Desktop, tablet and mobile shells and navigation | browser-report.json; screenshots | PASS — five viewports |
+| SB02-D | Six navigable interface layouts | app.mjs; browser report | PASS — Feed, Explore, Stories, Reels, Profile, Creator Studio |
+| SB02-E | Light/dark, accessible control structure and interaction | browser report; implementation | PASS — both themes and scoped interaction checks; not a comprehensive accessibility certification |
+| SB02-F | Asset integrity, dimensions, publication budgets and manifest | original log; publication checksums | PASS — 7 assets, 8,065 bytes; publication 30,975 bytes; 14 checksums |
+| SB02-G | Inactive service and economic boundaries | unchanged policy; browser report | PASS — no external requests; no operational activation |
+
+Permanent evidence: [qualification/sb02](../../qualification/sb02/). Initial failed workflow is not relabeled successful. Full original selected PNG remains in owner's Library; repository derivative retains transparent outer corners rather than full background removal. No production publication, real media playback, live accounts, payments or rewards claimed.

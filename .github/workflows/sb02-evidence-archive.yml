@@ -1,0 +1,44 @@
+name: SB-02 evidence archive and independent readback
+on:
+  push:
+    branches: ['feature/shutterbud-sb02-browser']
+    paths: ['.github/workflows/sb02-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and verify exact original successful artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git diff --exit-code 668192659fcff86adeeff2b1c350f9c46902f764 HEAD -- shutterbud
+          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17709505930/zip" -o qualification/sb02/sb02-browser.zip
+          python3 qualification/sb02/verify-archive.py extract
+          (cd qualification/sb02/corrective && sha256sum -c SHA256SUMS)
+      - name: Permanently commit evidence and checksums
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sb02
+          git commit -m 'SB-02 retain original successful browser artifact and evidence [skip ci]'
+          git push origin HEAD:refs/heads/feature/shutterbud-sb02-browser
+      - name: Independently retrieve committed evidence and verify checksums
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/feature/shutterbud-sb02-browser
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          git worktree add --detach "$RUNNER_TEMP/sb02-readback" FETCH_HEAD
+          cd "$RUNNER_TEMP/sb02-readback"
+          python3 qualification/sb02/verify-archive.py
+          (cd qualification/sb02/corrective && sha256sum -c SHA256SUMS)
+          git diff --exit-code 668192659fcff86adeeff2b1c350f9c46902f764 HEAD -- shutterbud
+          echo "SB-02 permanent evidence readback PASS at $(git rev-parse HEAD)"

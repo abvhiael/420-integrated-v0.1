@@ -98,7 +98,7 @@ func(p *R11PostgresRecovery)Quiesce(ctx context.Context,scope string)error{
  // role was already admitted, rather than silently revoking unrelated access.
  if p.DB.QueryRowContext(ctx,`SELECT count(*) FROM pg_roles WHERE rolcanlogin AND NOT rolsuper AND rolname<>current_user AND has_database_privilege(rolname,current_database(),'CONNECT')`).Scan(&n)!=nil||n!=0{return ErrC076UnsafeRestore}
  target,e:=R11TargetDigest(ctx,p.DB);if e!=nil{return e}
- other,e:=sql.Open("postgres",p.DSN);if e!=nil{return ErrC076UnsafeRestore};actual,e:=R11TargetDigest(ctx,other);other.Close()
+ other,e:=OpenR11PostgresSQL(p.DSN);if e!=nil{return ErrC076UnsafeRestore};actual,e:=R11TargetDigest(ctx,other);other.Close()
  if e!=nil||actual!=target{return ErrC076UnsafeRestore}
  p.target=target;p.quiesced=true;return nil
 }

@@ -27,7 +27,7 @@ const PublicationSchemaSQL = `CREATE TABLE IF NOT EXISTS compliance_publication_
 
 func OpenPostgreSQLPublicationStore(dsn string)(*PostgreSQLPublicationStore,error){
  if dsn==""{return nil,ErrPublicationStale}
- db,err:=sql.Open("postgres",dsn);if err!=nil{return nil,err}
+ db,err:=OpenR11PostgresSQL(dsn);if err!=nil{return nil,err}
  db.SetMaxOpenConns(16);db.SetMaxIdleConns(4);db.SetConnMaxLifetime(30*time.Minute)
  return &PostgreSQLPublicationStore{DB:db},nil
 }

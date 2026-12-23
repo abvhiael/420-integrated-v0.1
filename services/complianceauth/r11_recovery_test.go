@@ -105,13 +105,13 @@ func TestR11PostgreSQLRestoreAndFences(t *testing.T){
   name:="compliance_recovery_"+label+"_"+suffix
   if _,e=root.DB.ExecContext(ctx,"CREATE DATABASE "+pq.QuoteIdentifier(name));e!=nil{t.Fatal(e)}
   u,_:=url.Parse(os.Getenv("COMPLIANCE_POSTGRES_TEST_DSN"));u.Path="/"+name
-  db,e:=sql.Open("postgres",u.String());if e!=nil{t.Fatal(e)}
+  db,e:=OpenR11PostgresSQL(u.String());if e!=nil{t.Fatal(e)}
   t.Cleanup(func(){root2,_:=OpenPostgreSQLPublicationStore(os.Getenv("COMPLIANCE_POSTGRES_TEST_DSN"));if root2!=nil{db.Close();root2.DB.Exec("DROP DATABASE "+pq.QuoteIdentifier(name)+" WITH (FORCE)");root2.DB.Exec("DROP ROLE IF EXISTS "+pq.QuoteIdentifier(role));root2.DB.Close()}})
   return db,u.String(),name
  }
  target,td,_:=makeTarget("accepted");targetID,e:=R11TargetDigest(ctx,target);if e!=nil{t.Fatal(e)}
  recoveryDSN:=os.Getenv("COMP_R03_RECOVERY_POSTGRES_DSN");if recoveryDSN==""{t.Fatal("separate recovery primary required")}
- extDB,e:=sql.Open("postgres",recoveryDSN);if e!=nil{t.Fatal(e)};defer extDB.Close()
+ extDB,e:=OpenR11PostgresSQL(recoveryDSN);if e!=nil{t.Fatal(e)};defer extDB.Close()
  var appID,extID string
  if base.admin.QueryRowContext(ctx,"SELECT system_identifier::text FROM pg_control_system()").Scan(&appID)!=nil||extDB.QueryRowContext(ctx,"SELECT system_identifier::text FROM pg_control_system()").Scan(&extID)!=nil||appID==extID{t.Fatal("recovery failure domain not independent")}
  if _,e=extDB.ExecContext(ctx,C076ExternalAuthoritySQL);e!=nil{t.Fatal(e)}
@@ -161,7 +161,7 @@ func TestR11PostgreSQLRestoreAndFences(t *testing.T){
  var wg sync.WaitGroup;var accepted atomic.Int32
  for i:=0;i<12;i++{wg.Add(1);go func(i int){defer wg.Done();r:=rt;if i%2==1{r=rt2};if r.Durable.ReserveChallenge(ctx,base.scope.Tenant,"DOOBR",Digest([]byte(strconv.Itoa(i))),Digest(nil))==nil{accepted.Add(1)}}(i)};wg.Wait()
  if accepted.Load()!=0{t.Fatal("superseded instance wrote after checkpoint advance")}
- if e=extDB.Close();e!=nil{t.Fatal(e)}
+ outage,e:=OpenR11PostgresSQL(recoveryDSN);if e!=nil{t.Fatal(e)};outage.Close();ext.DB=outage
  if e=guard(ctx);e==nil{t.Fatal("permissive recovery outage")}
  t.Log("PASS: native TLS/SCRAM-bound backup, separate recovery primary, actual source privacy purge, isolated restore, 3 tombstones, exact challenge replay, encrypted retained evidence, stale leases, 12 concurrent stale generation denials, outage denial")
 }
@@ -176,5 +176,5 @@ func TestR11NativeAuthenticationProfile(t *testing.T){
  q=u.Query();q.Set("sslmode","disable");u.RawQuery=q.Encode();if _,e=r11NativeEnv(u.String());e==nil{t.Fatal("insecure native DSN")}
  // Existing Go lib/pq cannot consume channel_binding. Deny unsupported DSNs
  // instead of removing the operator's explicitly requested requirement.
- u,_=url.Parse(dsn);q=u.Query();q.Set("channel_binding","require");u.RawQuery=q.Encode();if ValidProductionDSN(u.String())==nil{t.Fatal("unsupported Go channel-binding DSN accepted")}
+ u,_=url.Parse(dsn);q=u.Query();q.Set("channel_binding","require");u.RawQuery=q.Encode();if (ValidProductionDSN(u.String())==nil)!=R11StrictPostgres{t.Fatal("channel binding driver selection mismatch")}
 }

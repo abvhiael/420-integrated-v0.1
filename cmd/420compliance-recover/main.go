@@ -3,7 +3,6 @@ package main
 import (
  "context"
  "crypto/ed25519"
- "database/sql"
  "encoding/json"
  "errors"
  "fmt"
@@ -28,12 +27,13 @@ func private(path string,limit int64)([]byte,error){
  return io.ReadAll(io.LimitReader(f,limit+1))
 }
 func run(path string)error{
+ if !c.R11StrictPostgres{return errors.New("strict PostgreSQL build required")}
  raw,e:=private(path,64<<10);if e!=nil{return e};var v config
  if json.Unmarshal(raw,&v)!=nil||len(v.IssuerPublicKey)!=ed25519.PublicKeySize{return errors.New("invalid recovery configuration")}
  t,e:=private(v.TargetDSNFile,8192);if e!=nil{return e};a,e:=private(v.AuthorityDSNFile,8192);if e!=nil{return e}
  td,ad:=strings.TrimSpace(string(t)),strings.TrimSpace(string(a));if c.ValidProductionDSN(td)!=nil||c.ValidProductionDSN(ad)!=nil{return errors.New("invalid recovery connection")}
  ctx,cancel:=context.WithTimeout(context.Background(),10*time.Minute);defer cancel()
- target,e:=sql.Open("postgres",td);if e!=nil{return e};defer target.Close();authority,e:=sql.Open("postgres",ad);if e!=nil{return e};defer authority.Close()
+ target,e:=c.OpenR11PostgresSQL(td);if e!=nil{return e};defer target.Close();authority,e:=c.OpenR11PostgresSQL(ad);if e!=nil{return e};defer authority.Close()
  var x,y string
  if target.QueryRowContext(ctx,"SELECT system_identifier::text FROM pg_control_system()").Scan(&x)!=nil||authority.QueryRowContext(ctx,"SELECT system_identifier::text FROM pg_control_system()").Scan(&y)!=nil||x==""||y==""||x==y{return errors.New("independent recovery primary required")}
  if len(os.Args)==3&&os.Args[2]=="target-digest"{d,e:=c.R11TargetDigest(ctx,target);if e!=nil{return e};fmt.Println(d);return nil}

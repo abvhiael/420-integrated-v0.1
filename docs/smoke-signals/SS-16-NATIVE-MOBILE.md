@@ -27,4 +27,14 @@ Device uploads still use the server's existing file-type, size, visibility and s
 
 ## Qualification state
 
-Open; implementation committed and focused backend, Android and iOS qualification initiated. First backend execution exposed an unsupported Go regexp repeat bound; the correction preserves token length/character validation and is being requalified. No unrelated project qualification is authorized.
+**OPEN — implementation committed; local Android, native identity, gateway, recovery/publication and dedicated Notifications regression passed. Corrected iOS compilation, simulator and unsigned device packaging qualification pending.**
+
+- Android [51259741826](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51259741826): build, release APK/AAB and three instrumentation tests passed at `02d926b44b72a6aa5a10f51c9e88f7ddb1d1efda`.
+- Backend [51259304474](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51259304474): native identity/publication receipt/consent integration, SS-03 and AUTH-13 regression and executable builds passed at `bd1bb1c1cf451a2325c5c8c019729aec76b208be`; overall run failed on the Node crypto fixture. The old `TestSS08` selector matched no tests and is not accepted as a Notifications pass.
+- Web [51259742058](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51259742058): corrected recovery and publication passed at `02d926b44b72a6aa5a10f51c9e88f7ddb1d1efda`.
+- Dedicated [Notifications regression 51376439243](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51376439243): both actual device registry tests passed under race detection, with explicit nonempty selection. FCM/APNs transport is exercised using controlled provider responses, not live provider delivery.
+- Swift helper corrected in `0b7b6831b6aebbfd898183aadf1b79ac49e008c7`; [corrected iOS run 51376308663](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51376308663) is pending; historical run 51259006957 failed compilation, so its simulator did not execute. No iOS acceptance claimed.
+- Historical evidence archival [51377112965](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51377112965) is pending; the earlier archive attempt failed before repository transfer because the CLI rejected terminal control sequences in the log. The decoded log was separately retained with terminal controls removed.
+- Main reconciliation `96d942fd448146329da23a34d323b2a6c3bfe0d0`: all 19 intervening commits and 28 changed files preserved, disjoint from SS-16. No runtime or test changes to previously qualified SS-16 components.
+
+Keep SS-16 open until iOS qualification, permanent evidence verification and authorized merge are complete. Existing operational acceptance requirements remain mandatory. No live distribution or deployment has occurred. No unrelated qualification is authorized.

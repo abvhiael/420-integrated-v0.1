@@ -1,0 +1,29 @@
+{
+  "schema": "420compliance-comp-r01-supplemental-archive/v1",
+  "baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "original_manifest_commit": "025ba814e826285d40d1850942b2ce0baa051190",
+  "original_manifest_blob": "faab90f382023cd17e722fd74d2259ee05071d45",
+  "records": [
+    {
+      "path": "paged-code-search.json",
+      "git_blob": "bbf646e6fd5a459429a7bfd25d0309264e5563d7",
+      "sha256": "087c93b0631feeb98ddeb086562e0b0e3baad5e6a99df0f0caf1d4dd77ebf88b"
+    },
+    {
+      "path": "schema-and-api-delta.json",
+      "git_blob": "c694ded2844497f3648a494edb43178e6051ea63",
+      "sha256": "83fdd7db1a0cad213509477136c6b1de2a4910cef2ffc7087c925ccae8e759fb"
+    },
+    {
+      "path": "pinned-consumer-review.json",
+      "git_blob": "2eb5226e70860c8287ad10cac38a6bd3b5958b51",
+      "sha256": "c70e4ebefb29cf9b09a6783981bb7979e065797ce8ac38836c0f1acd98623430"
+    },
+    {
+      "path": "supplemental-reconciliation.json",
+      "git_blob": "e9344cfe45c8dad1d76845c8501d850bef5c5be9",
+      "sha256": "06223571343d1b4e34e78b6b74e8503ce6db09c72db8f7f40fec75c9a1956625"
+    }
+  ],
+  "disposition": "PARTIAL_NOT_FORMALLY_CLOSED"
+}

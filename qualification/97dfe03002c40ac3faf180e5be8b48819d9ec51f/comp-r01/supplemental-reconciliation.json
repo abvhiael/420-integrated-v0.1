@@ -1,0 +1,59 @@
+{
+  "schema": "420compliance-comp-r01-supplemental-reconciliation/v1",
+  "baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "previous_archive_commit": "025ba814e826285d40d1850942b2ce0baa051190",
+  "previous_archive_readback": {
+    "all_five_evidence_blob_ids_matched": true,
+    "manifest_blob_matched": true,
+    "production_files_expected": 76,
+    "production_files_indexed": 76,
+    "production_blob_mismatches": 0,
+    "original_pins_total": 561,
+    "unchanged": 477,
+    "changed": 84,
+    "push_workflow_runs": 0
+  },
+  "additional_findings": {
+    "api_delta": "Only pinned owned backend source change is C051API struct and ServeHTTP wiring of new RM06/RM08 routes; two added handlers, three new Go test files; original general evaluation gate discrepancy predates December handlers.",
+    "sql_migrations": "Four physical SQL migrations and embedded C07.1/C07.2 schema/worker definitions read at exact baseline; literal statements and worker function declarations archived.",
+    "sdk": "C051Client GetGuidance/Evaluate/PolicyStatus; C08.2 API/SDK schema spec archived. Runtime binding remains a separate acceptance gate.",
+    "confirmed_consumers": [
+      "DOOBr direct configured signed decisions and regional projections",
+      "420BnB direct configured compliance authority and persisted eligibility/withdrawal",
+      "420Travel public discovery/informational and Location/Maps/Search downstream projection (retained RM08/RM15 evidence)"
+    ],
+    "ambiguous_candidates": [
+      {
+        "path": "hz/generate/src/award-prizes.js",
+        "classification": "Injected generic eligibility/compliance callback; no canonical 420Compliance endpoint established; AwardPrizes420 indexed search returned definition only. Do not create dependency without proof."
+      },
+      {
+        "path": "rideshare/scripts/verify-foundation.mjs",
+        "classification": "Documentation/reference verification, not evidence of runtime Compliance consumer."
+      }
+    ],
+    "search_integrity": "Paged broad compliance search returned total 804 on pages 1–7 and 756 on pages 8–9, with 756 distinct paths. Main recheck remained frozen baseline. Index pagination is inconsistent; no exhaustive claim. Exact-SHA source reads corroborated selected positives and false positives.",
+    "remaining": [
+      "Complete whole-tree reverse dependency closure using an actual repository checkout or other exact tree scanner; indexed search is not sufficient.",
+      "AST-validate lexical production symbol/route/type inventory, enumerate interface members and test declarations if required, reconcile complete schema/worker runtime registrations.",
+      "Historical five standalone certificates remain COMP-R02; preserve original provenance, not fabricated PASS."
+    ]
+  },
+  "blockers": [
+    {
+      "item": "Complete local Git checkout",
+      "evidence": "git ls-remote https://github.com/abvhiael/420-integrated-v0.1.git HEAD returned Could not resolve host: github.com in execution container."
+    },
+    {
+      "item": "Exhaustive indexed dependency result",
+      "evidence": "Inconsistent 804/756 total from GitHub search API while exact main remained 97dfe03002c40ac3faf180e5be8b48819d9ec51f."
+    },
+    {
+      "item": "Remote exact-checkout audit job dispatch",
+      "evidence": "Installed GitHub actions provide fetch/rerun jobs but no new workflow dispatch; generic fetch permits GET only. No unapproved broad automation triggered."
+    }
+  ],
+  "status": "PARTIAL_NOT_FORMALLY_CLOSED",
+  "release_enabled": false,
+  "production_authorization": false
+}

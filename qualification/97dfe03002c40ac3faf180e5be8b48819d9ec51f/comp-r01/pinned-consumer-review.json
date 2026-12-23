@@ -1,0 +1,279 @@
+{
+  "schema": "420compliance-comp-r01-pinned-consumer-review/v1",
+  "baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "records": [
+    {
+      "path": "genesis/svc3/travelapp/handler.go",
+      "blob": "81dd327ba2adacbabced6f471a3e48a212f6264c",
+      "count": 3,
+      "matches": [
+        {
+          "line": 36,
+          "text": "{{if eq .State \"ready\"}}<section aria-label=\"Public places\"><h2>Public places</h2>{{range .Venues}}<article class=\"panel\"><h3><a href=\"/travel/place/{{.Place.ID}}\">{{.Place.Name}}</a></h3><p>{{.Place.Category}} · {{.Place.City}} {{.Place.Region}} {{.Place.Country}}</p>{{if $.SaveAvailable}}<p><a href=\"/travel/save/place/{{.Place.ID}}\">Save {{.Place.Name}} to a trip</a></p>{{end}}{{range cannabisPlaceLabels .Place.Category}}<p>{{.}}</p>{{end}}{{if eq .Place.Kind \"area\"}}<p>Approximate location — "
+        },
+        {
+          "line": 40,
+          "text": "<p>Public category and event-tag labels are descriptive only. They do not verify cannabis-friendly status, onsite consumption permission, licensing, legal compliance, access or availability; check local rules and confirm directly with the venue or organizer.</p><p>420BnB booking and DOOBR transactions are unavailable.</p></main><footer>420Travel · Genesis discovery and trip planning</footer></body></html>`))"
+        },
+        {
+          "line": 42,
+          "text": "// Handler configures public discovery only when an explicit service URL exists."
+        }
+      ],
+      "truncated_matches": false
+    },
+    {
+      "path": "services/420bnb/provider_adapters.py",
+      "blob": "a0964e4b005397c5e491ba649a2d4a1d6e0f2d25",
+      "count": 2,
+      "matches": [
+        {
+          "line": 8,
+          "text": "PROVIDERS=(\"identity\",\"pay_wallet\",\"compliance\",\"search\",\"travel\",\"location\",\"notifications\")"
+        },
+        {
+          "line": 10,
+          "text": " \"compliance\":\"BNB_COMPLIANCE_AUTHORITY\",\"search\":\"BNB_DISCOVERY_CONSUMER\","
+        }
+      ],
+      "truncated_matches": false
+    },
+    {
+      "path": "services/420bnb/production.py",
+      "blob": "ed143413652c13191f30d7c9784baec92cb840da",
+      "count": 1,
+      "matches": [
+        {
+          "line": 20,
+          "text": "    \"BNB_JURISDICTION_AUTHORITY\", \"BNB_COMPLIANCE_AUTHORITY\","
+        }
+      ],
+      "truncated_matches": false
+    },
+    {
+      "path": "doobr/canonical_composition.py",
+      "blob": "f4983337e534a2f249f097b1cc501fd778d00711",
+      "count": 4,
+      "matches": [
+        {
+          "line": 19,
+          "text": "from .compliance_policy import configured_gate, bind_connector"
+        },
+        {
+          "line": 58,
+          "text": "    # No default or local compliance authority. Even without configuration the"
+        },
+        {
+          "line": 60,
+          "text": "    policy_path=os.environ.get(\"DOOBR_COMPLIANCE_CONFIGURATION\")"
+        },
+        {
+          "line": 80,
+          "text": "        from .public_discovery import configured_publisher"
+        }
+      ],
+      "truncated_matches": false
+    },
+    {
+      "path": "doobr/compliance_policy.py",
+      "blob": "5ef82fd20aac7ae08788071516f1180b705a188e",
+      "count": 24,
+      "matches": [
+        {
+          "line": 1,
+          "text": "\"\"\"RM06 signed policy decisions. No policy signing or local ALLOW in DOOBr."
+        },
+        {
+          "line": 3,
+          "text": "The independent 420Compliance endpoint evaluates current reviewed policy and"
+        },
+        {
+          "line": 6,
+          "text": "remain independent; a Compliance receipt never replaces them."
+        },
+        {
+          "line": 34,
+          "text": "class ComplianceTrust:"
+        },
+        {
+          "line": 51,
+          "text": "                m[\"schema\"]==\"doobr-compliance-keyset/v1\" and type(m[\"revision\"]) is int and m[\"revision\"]>0 and"
+        },
+        {
+          "line": 70,
+          "text": "class ComplianceGate:"
+        },
+        {
+          "line": 85,
+          "text": "            require(isinstance(p,dict) and set(p)==FIELDS and p[\"schema\"]==\"420compliance-doobr-decision/v1\" and"
+        },
+        {
+          "line": 102,
+          "text": "        except Exception as exc:raise Denied(\"invalid signed Compliance decision\") from exc"
+        },
+        {
+          "line": 113,
+          "text": "                    \"Compliance decision changed during execution\")"
+        },
+        {
+          "line": 116,
+          "text": "        except Exception as exc:raise Denied(\"current Compliance unavailable\") from exc"
+        },
+        {
+          "line": 122,
+          "text": "            settings[\"schema\"]==\"doobr-compliance-configuration/v1\")"
+        },
+        {
+          "line": 127,
+          "text": "    trust=ComplianceTrust(**settings[\"trust\"])"
+        },
+        {
+          "line": 128,
+          "text": "    return ComplianceGate(trust=trust,transport=transport,entry=entry,"
+        },
+        {
+          "line": 135,
+          "text": "    bound.compliance_gate=gate"
+        },
+        {
+          "line": 143,
+          "text": "                      l.suspended,l.compliance_mode,current_database(),session_user"
+        },
+        {
+          "line": 156,
+          "text": "        require(mode==\"VERIFIED\",\"Compliance execution not independently enabled\")"
+        },
+        {
+          "line": 157,
+          "text": "        gate=getattr(connect,\"compliance_gate\",None)"
+        },
+        {
+          "line": 158,
+          "text": "        require(type(gate) is ComplianceGate and action in ACTIONS)"
+        },
+        {
+          "line": 160,
+          "text": "        c.execute(\"\"\"SELECT receipt_digest,sequence,revocation_epoch,sale_halted FROM doobr_private.compliance_receipts"
+        },
+        {
+          "line": 163,
+          "text": "        c.execute(\"\"\"SELECT stage FROM doobr_private.compliance_receipts WHERE tenant_id=%s AND order_id=%s"
+        },
+        {
+          "line": 185,
+          "text": "        c.execute(\"\"\"SELECT policy_digest,dependency_digest,revocation_epoch FROM doobr_private.compliance_receipts"
+        },
+        {
+          "line": 198,
+          "text": "        c.execute(\"\"\"INSERT INTO doobr_private.compliance_receipts"
+        },
+        {
+          "line": 208,
+          "text": "        c.execute(\"SELECT set_config('doobr.rm06_receipt',%s,true)\",(receipt,))"
+        },
+        {
+          "line": 211,
+          "text": "    except Exception as exc:raise Denied(\"Compliance execution denied\") from exc"
+        }
+      ],
+      "truncated_matches": false
+    },
+    {
+      "path": "doobr/public_discovery.py",
+      "blob": "3d5d92b6cae30fda49217785ab81c82833e17285",
+      "count": 9,
+      "matches": [
+        {
+          "line": 1,
+          "text": "\"\"\"RM08: signed, strictly coarse informational presence, not legal authority."
+        },
+        {
+          "line": 17,
+          "text": "from .compliance_policy import ComplianceTrust"
+        },
+        {
+          "line": 41,
+          "text": "        require(set(p)=={\"schema\",\"issuer\",\"key_id\",\"request\",\"outcome\",\"revoked\",\"public_discovery\","
+        },
+        {
+          "line": 43,
+          "text": "                p[\"schema\"]==\"420compliance-doobr-regional-approval/v1\" and p[\"issuer\"]==self.issuer and ident(p[\"key_id\"]) and"
+        },
+        {
+          "line": 44,
+          "text": "                p[\"request\"]==request and p[\"outcome\"]==\"ALLOW\" and p[\"revoked\"] is False and p[\"public_discovery\"] is True and"
+        },
+        {
+          "line": 69,
+          "text": "                c.execute(\"\"\"SELECT r.country_code,r.province_code,r.municipality_ref,l.suspended,l.compliance_mode"
+        },
+        {
+          "line": 107,
+          "text": "            and cfg[\"schema\"]==\"doobr-public-discovery-configuration/v2\" and cfg[\"tenant_id\"]==tenant)"
+        },
+        {
+          "line": 109,
+          "text": "    keys=ComplianceTrust(**cfg[\"keys\"])"
+        },
+        {
+          "line": 110,
+          "text": "    require(cfg[\"policy_endpoint\"].endswith(\"/api/v1/doobr/regional-approval\"))"
+        }
+      ],
+      "truncated_matches": false
+    },
+    {
+      "path": "rideshare/scripts/verify-foundation.mjs",
+      "blob": "50e5900b3ec1e1d408211d6b0da2141167e47a62",
+      "count": 1,
+      "matches": [
+        {
+          "line": 6,
+          "text": "  'services/420bnb/identity.py', 'docs/doobr/DOOBR-R01-4-BC-VANCOUVER-COMPLIANCE-CONTRACT.md',"
+        }
+      ],
+      "truncated_matches": false
+    },
+    {
+      "path": "hz/generate/src/award-prizes.js",
+      "blob": "c864ed8a2d6fe55b2fdc373527627f0e2f35ce13",
+      "count": 4,
+      "matches": [
+        {
+          "line": 7,
+          "text": " constructor({domain,authorize,source,compliance,pay}={}){"
+        },
+        {
+          "line": 8,
+          "text": "  if(!domain||typeof authorize!==\"function\"||typeof source!==\"function\"||typeof compliance!==\"function\"||typeof pay!==\"function\")throw Error(\"BOUNDARY_REQUIRED\");"
+        },
+        {
+          "line": 9,
+          "text": "  Object.assign(this,{domain,authorize,source,compliance,pay});this.schedules=new Map();this.records=new Map();this.keys=new Map();this.reserve=new Map();"
+        },
+        {
+          "line": 44,
+          "text": "   const eligibility=this.compliance({recipient:t.recipient,resultId:r.resultId,sourceRef:r.sourceRef,purpose:t.purpose,amountMinor:t.amountMinor});"
+        }
+      ],
+      "truncated_matches": false
+    },
+    {
+      "path": "services/420bnb/discovery_sync.py",
+      "blob": "5fc4c3a876f5636db6402c1a29740d5e721f09f6",
+      "count": 2,
+      "matches": [
+        {
+          "line": 5,
+          "text": "property, location and compliance authority; revocation produces a tombstone."
+        },
+        {
+          "line": 18,
+          "text": "       JOIN bnb_compliance_eligibility e ON e.property_id=p.id AND e.jurisdiction_id=b.jurisdiction_id"
+        }
+      ],
+      "truncated_matches": false
+    }
+  ],
+  "method": "Targeted exact-commit source readback for positive and ambiguous indexed hits; excludes unverified generic compliance mentions from dependency graph."
+}

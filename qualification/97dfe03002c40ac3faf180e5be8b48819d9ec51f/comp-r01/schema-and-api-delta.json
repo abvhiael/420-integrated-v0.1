@@ -1,0 +1,202 @@
+{
+  "schema": "420compliance-comp-r01-schema-and-api-delta/v1",
+  "baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "records": [
+    {
+      "path": "services/complianceauth/migrations/0001_publication_fences.sql",
+      "blob": "e82a4783edabcb4bff6b2055b1328f08a550dd89",
+      "statements": [
+        "CREATE TABLE IF NOT EXISTS compliance_publication_fences (",
+        "CREATE ROLE compliance_reader NOLOGIN",
+        "CREATE ROLE compliance_publisher NOLOGIN",
+        "REVOKE ALL ON compliance_publication_fences FROM PUBLIC",
+        "GRANT USAGE ON SCHEMA public TO compliance_reader,compliance_publisher",
+        "GRANT SELECT ON compliance_publication_fences TO compliance_reader,compliance_publisher",
+        "GRANT INSERT,UPDATE ON compliance_publication_fences TO compliance_publisher"
+      ],
+      "functions": []
+    },
+    {
+      "path": "services/complianceauth/migrations/0002_author_drafts.sql",
+      "blob": "8743fd4178f14359f0281b28efd47ff8b1e6b069",
+      "statements": [
+        "CREATE TABLE IF NOT EXISTS compliance_author_heads (",
+        "CREATE TABLE IF NOT EXISTS compliance_author_versions ("
+      ],
+      "functions": []
+    },
+    {
+      "path": "services/complianceauth/migrations/0003_independent_reviews.sql",
+      "blob": "39018f52a8753b9594560b1846ffea1c8704297c",
+      "statements": [
+        "CREATE TABLE IF NOT EXISTS compliance_review_heads (",
+        "CREATE TABLE IF NOT EXISTS compliance_review_versions ("
+      ],
+      "functions": []
+    },
+    {
+      "path": "services/complianceauth/migrations/0004_auditor_access.sql",
+      "blob": "390b16eb48e1415dfb89c204c741a7018ad0fd4f",
+      "statements": [
+        "CREATE TABLE IF NOT EXISTS compliance_auditor_access (",
+        "CREATE INDEX IF NOT EXISTS compliance_auditor_access_case_idx"
+      ],
+      "functions": []
+    },
+    {
+      "path": "services/complianceauth/c07_1_migrations.go",
+      "blob": "8f3c0bca8f7a89984356f3e6c87e161f41c22d9a",
+      "statements": [
+        "CREATE TABLE public.compliance_database_bindings (",
+        "ALTER TABLE public.compliance_database_bindings ENABLE ROW LEVEL SECURITY",
+        "ALTER TABLE public.compliance_database_bindings FORCE ROW LEVEL SECURITY",
+        "CREATE POLICY c071_own_binding ON public.compliance_database_bindings",
+        "CREATE TABLE public.compliance_storage_usage (",
+        "CREATE FUNCTION public.c071_account_storage() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$",
+        "REVOKE ALL ON FUNCTION public.c071_account_storage() FROM PUBLIC",
+        "ALTER TABLE public.compliance_author_versions ADD CONSTRAINT c071_author_encrypted",
+        "ALTER TABLE public.compliance_review_versions ADD CONSTRAINT c071_review_encrypted",
+        "ALTER TABLE public.compliance_auditor_access ADD CONSTRAINT c071_audit_encrypted",
+        "ALTER TABLE public.compliance_author_heads ADD CONSTRAINT c071_author_head_keys CHECK(char_length(draft_id) BETWEEN 1 AND 128 AND char_length(author_id) BETWEEN 1 AND 128)",
+        "ALTER TABLE public.compliance_author_versions ADD CONSTRAINT c071_author_version_keys CHECK(char_length(draft_id) BETWEEN 1 AND 128 AND char_length(author_id) BETWEEN 1 AND 128)",
+        "ALTER TABLE public.compliance_review_heads ADD CONSTRAINT c071_review_head_keys CHECK(char_length(draft_id) BETWEEN 1 AND 128)",
+        "ALTER TABLE public.compliance_review_versions ADD CONSTRAINT c071_review_version_keys CHECK(char_length(draft_id) BETWEEN 1 AND 128 AND char_length(reviewer_id) BETWEEN 1 AND 128 AND char_length(state) BETWEEN 1 AND 32)",
+        "ALTER TABLE public.compliance_auditor_access ADD CONSTRAINT c071_audit_keys CHECK(char_length(case_id) BETWEEN 1 AND 128 AND char_length(actor_id) BETWEEN 1 AND 128 AND char_length(evidence_id) BETWEEN 1 AND 128 AND result='EXPORTED_REDACTED')",
+        "ALTER TABLE public.compliance_publication_fences ADD CONSTRAINT c071_publication_key CHECK(char_length(scope) BETWEEN 1 AND 256)",
+        "CREATE INDEX c071_author_owner_history ON public.compliance_author_versions(tenant,domain,jurisdiction,author_id,created_at,draft_id,revision)",
+        "CREATE INDEX c071_review_queue ON public.compliance_review_versions(tenant,domain,jurisdiction,state,created_at,draft_id,review_revision)",
+        "CREATE INDEX c071_publication_expiry ON public.compliance_publication_fences(expires_at,scope)",
+        "CREATE TABLE IF NOT EXISTS public.compliance_schema_migrations(version INTEGER PRIMARY KEY, checksum TEXT NOT NULL CHECK(char_length(checksum)=64), applied_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp())`)",
+        "ALTER TABLE public.\"+q+\" ENABLE ROW LEVEL SECURITY\",\"ALTER TABLE public.\"+q+\" FORCE ROW LEVEL SECURITY\",",
+        "CREATE POLICY c071_bound_scope ON public.\"+q+` USING (EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.tenant=`+q+`.tenant AND b.domain=`+q+`.domain AND b.jurisdiction=`+q+`.jurisdiction)) WITH CHECK(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.tenant=`+q+`.tenant AND b.domain=`+q+`.domain AND b.jurisdiction=`+q+`.jurisdiction))`,",
+        "ALTER TABLE public.\"+q+\" ADD CONSTRAINT c071_scope_limits CHECK(char_length(tenant) BETWEEN 1 AND 128 AND char_length(domain) BETWEEN 1 AND 128 AND char_length(jurisdiction) BETWEEN 1 AND 128)\"}",
+        "CREATE TRIGGER c071_quota AFTER INSERT ON public.\"+pq.QuoteIdentifier(table)+\" FOR EACH ROW EXECUTE FUNCTION public.c071_account_storage()\")",
+        "CREATE TRIGGER c071_head_quota AFTER UPDATE ON public.\"+pq.QuoteIdentifier(table)+\" FOR EACH ROW EXECUTE FUNCTION public.c071_account_storage()\")",
+        "ALTER TABLE public.compliance_publication_fences ENABLE ROW LEVEL SECURITY\",\"ALTER TABLE public.compliance_publication_fences FORCE ROW LEVEL SECURITY\",`CREATE POLICY c071_publication_scope ON public.compliance_publication_fences USING(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=scope)) WITH CHECK(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=scope))`}{if _,err=tx.ExecContext(ctx,stmt)",
+        "GRANT USAGE ON SCHEMA public TO \"+q,",
+        "GRANT SELECT ON public.compliance_retention_policies,public.compliance_legal_holds,public.compliance_privacy_retired,public.compliance_privacy_receipts,public.compliance_privacy_terminal TO \"+q,",
+        "GRANT SELECT,UPDATE ON public.compliance_capacity TO \"+q,",
+        "GRANT SELECT ON public.compliance_database_bindings,public.compliance_schema_migrations TO \"+q,",
+        "GRANT SELECT,INSERT,UPDATE ON public.compliance_author_heads,public.compliance_review_heads,public.compliance_publication_fences TO \"+q,",
+        "GRANT SELECT,INSERT ON public.compliance_author_versions,public.compliance_review_versions,public.compliance_auditor_access TO \"+q,",
+        "GRANT SELECT,INSERT,UPDATE ON public.compliance_job_leaders,public.compliance_durable_jobs,public.compliance_impact_outbox TO \"+q,",
+        "GRANT SELECT,INSERT ON public.compliance_durable_halts,public.compliance_activations TO \"+q,",
+        "GRANT USAGE ON SEQUENCE public.compliance_auditor_access_id_seq TO \"+q,"
+      ],
+      "functions": [
+        "MigrateC071Database",
+        "c071EncryptExisting",
+        "BindC071RuntimeRole"
+      ]
+    },
+    {
+      "path": "services/complianceauth/c07_2_durable.go",
+      "blob": "e1fa2d656de7a8bc8cb1cca0f34911706242f886",
+      "statements": [
+        "CREATE TABLE public.compliance_job_leaders (",
+        "CREATE TABLE public.compliance_durable_jobs (",
+        "CREATE TABLE public.compliance_durable_halts (",
+        "CREATE TABLE public.compliance_activations (",
+        "CREATE TABLE public.compliance_impact_outbox (",
+        "CREATE INDEX c072_jobs_due ON public.compliance_durable_jobs(scope,kind,state,due_at,id)",
+        "CREATE INDEX c072_outbox_order ON public.compliance_impact_outbox(scope,subscriber,sequence) WHERE NOT acknowledged",
+        "CREATE FUNCTION public.c072_bound_row() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$",
+        "REVOKE ALL ON FUNCTION public.c072_bound_row() FROM PUBLIC",
+        "ALTER TABLE public.compliance_job_leaders ENABLE ROW LEVEL SECURITY",
+        "ALTER TABLE public.compliance_job_leaders FORCE ROW LEVEL SECURITY",
+        "CREATE POLICY c072_bound_scope ON public.compliance_job_leaders USING(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=compliance_job_leaders.scope)) WITH CHECK(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=compliance_job_leaders.scope))",
+        "CREATE TRIGGER c072_quota AFTER INSERT OR UPDATE ON public.compliance_job_leaders FOR EACH ROW EXECUTE FUNCTION public.c072_bound_row()",
+        "ALTER TABLE public.compliance_durable_jobs ENABLE ROW LEVEL SECURITY",
+        "ALTER TABLE public.compliance_durable_jobs FORCE ROW LEVEL SECURITY",
+        "CREATE POLICY c072_bound_scope ON public.compliance_durable_jobs USING(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=compliance_durable_jobs.scope)) WITH CHECK(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=compliance_durable_jobs.scope))",
+        "CREATE TRIGGER c072_quota AFTER INSERT OR UPDATE ON public.compliance_durable_jobs FOR EACH ROW EXECUTE FUNCTION public.c072_bound_row()",
+        "ALTER TABLE public.compliance_durable_halts ENABLE ROW LEVEL SECURITY",
+        "ALTER TABLE public.compliance_durable_halts FORCE ROW LEVEL SECURITY",
+        "CREATE POLICY c072_bound_scope ON public.compliance_durable_halts USING(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=compliance_durable_halts.scope)) WITH CHECK(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=compliance_durable_halts.scope))",
+        "CREATE TRIGGER c072_quota AFTER INSERT OR UPDATE ON public.compliance_durable_halts FOR EACH ROW EXECUTE FUNCTION public.c072_bound_row()",
+        "ALTER TABLE public.compliance_activations ENABLE ROW LEVEL SECURITY",
+        "ALTER TABLE public.compliance_activations FORCE ROW LEVEL SECURITY",
+        "CREATE POLICY c072_bound_scope ON public.compliance_activations USING(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=compliance_activations.scope)) WITH CHECK(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=compliance_activations.scope))",
+        "CREATE TRIGGER c072_quota AFTER INSERT OR UPDATE ON public.compliance_activations FOR EACH ROW EXECUTE FUNCTION public.c072_bound_row()",
+        "ALTER TABLE public.compliance_impact_outbox ENABLE ROW LEVEL SECURITY",
+        "ALTER TABLE public.compliance_impact_outbox FORCE ROW LEVEL SECURITY",
+        "CREATE POLICY c072_bound_scope ON public.compliance_impact_outbox USING(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=compliance_impact_outbox.scope)) WITH CHECK(EXISTS(SELECT 1 FROM public.compliance_database_bindings b WHERE b.role_name=current_user AND b.publication_scope=compliance_impact_outbox.scope))",
+        "CREATE TRIGGER c072_quota AFTER INSERT OR UPDATE ON public.compliance_impact_outbox FOR EACH ROW EXECUTE FUNCTION public.c072_bound_row()"
+      ],
+      "functions": [
+        "c072Duration",
+        "(s *C072Store)ready",
+        "(s *C072Store)begin",
+        "(s *C072Store)AcquireLeader",
+        "(s *C072Store)leader",
+        "(s *C072Store)RenewLeader",
+        "(s *C072Store)Enqueue",
+        "(s *C072Store)Claim",
+        "(s *C072Store)job",
+        "(s *C072Store)RenewJob",
+        "(s *C072Store)FinishJob",
+        "(s *C072Store)Load",
+        "(s *C072Store)Halt",
+        "(s *C072Store)Activate",
+        "(o C072Outbox)PublishImpact",
+        "(o C072Outbox)LeaseImpact",
+        "(o C072Outbox)FinishImpact",
+        "c072JSON",
+        "OpenC072ProductionRuntime",
+        "(s *C072Store)RunCollection",
+        "(o C066Operations)QueueActivation"
+      ]
+    },
+    {
+      "path": "docs/compliance/C08.2-API-SDK-SCHEMAS.md",
+      "blob": "c3a667e5d1a8b9963e0e01561f8fa14ed395c56c",
+      "statements": [
+        "grant publication authority."
+      ],
+      "functions": [],
+      "spec": "# C08.2 — API and SDK contract (repository v1)\n\nAuthoritative implementation: `services/complianceauth/c05_1_api.go`. Documentation is descriptive; it does not install a new service or grant publication authority.\n\n## Routes\n\n| Method | Path | Input | Response | Security |\n| --- | --- | --- | --- | --- |\n| POST | `/api/v1/evaluate` | JSON: `tenant_id`, `operation_ref`, `stage`, `action`, `policy_digest`, `facts_digest` (all required strings) | JSON: `outcome` (`DENY`, `REVIEW_REQUIRED`, `ALLOW`), `reason`, optional `policy_digest` | Bearer token; independently verified tenant authority; optionally configured independent recovery gate |\n| GET | `/api/v1/guidance?region=BC&limit=20&offset=0` | region required; limit 1–50, offset 0–100000 | `items[]` with `region`, `message`, optional `policy_digest`; optional `next_offset` | Non-authorizing guidance |\n| GET | `/api/v1/policies/status?scope=BC&limit=20&offset=0` | scope required; same pagination | `items[]` with `scope`, `status`, optional `policy_digest`; optional `next_offset` | Non-authorizing status |\n\nThe evaluation request max JSON body is 16 KiB; unknown fields, trailing JSON, invalid digest and unsupported content type are rejected. Responses include `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`. Failure responses use `{\"error\":\"request_unavailable\"}`; HTTP 400/401/403/405/406/415/503 depend on failure stage and are not permission grants. Caller MUST regard transport error, missing response, malformed response or non-ALLOW as **no authorization**.\n\nThe `ALLOW` policy digest MUST match the requested digest. An assessment is not a payment, custody, shipping, licensing or legal authorization: external mandatory preconditions and downstream stage-specific authorization still apply. The server's optional `RecoveryGate` is a code seam; production must configure authority scope/generation and fence *all* consumers before serving. Do not infer a safe default from an unconfigured gateway.\n\n## Go client\n\n`C051Client` exposes `Evaluate(ctx,request)`, `GetGuidance(ctx,region)` and `PolicyStatus(ctx,scope)`. Caller supplies an HTTPS base URL, secure `http.Client` and externally sourced bearer token; it stores no private signing key. Pin TLS trust and environment separately. The SDK must not turn `REVIEW_REQUIRED`, `DENY` or network failure into `ALLOW`.\n\n## Model references\n\n`C051DecisionRequest`, `C051Decision`, `C051Guidance`, `C051PolicyStatus`, `C051ListPage` and `C051API` are the source-of-truth model types. Independently authenticated reviewer, operator, auditor and consumer interfaces are distinct private flows; never copy an evaluation bearer token into them.\n"
+    },
+    {
+      "path": "services/complianceauth/c05_1_api.go",
+      "blob": "a6a80822701c4f58901705279cfb0f42787e8f4e",
+      "statements": [],
+      "functions": [
+        "c051JSON",
+        "c051Fail",
+        "c051Page",
+        "c051Scope",
+        "(api C051API) ServeHTTP",
+        "(c C051Client) GetGuidance",
+        "(c C051Client) Evaluate",
+        "(c C051Client) PolicyStatus"
+      ]
+    }
+  ],
+  "api_delta": {
+    "path": "services/complianceauth/c05_1_api.go",
+    "old_blob": "60d2e29a1f79306b9cf04352bb380dd3ee160a02",
+    "current_blob": "a6a80822701c4f58901705279cfb0f42787e8f4e",
+    "added_distinct_lines": [
+      "type C051API struct{ Backend C051Backend; Auth C051Authenticator; RecoveryGate C076ServingGate; RecoveryScope string; RecoveryGeneration uint64; DOOBr *RM06API; DOOBrRegional *RM08API }",
+      " if r!=nil&&r.URL.Path==\"/api/v1/doobr/regional-approval\"{",
+      "  if api.DOOBrRegional==nil{c051Fail(w,503);return}",
+      "  api.DOOBrRegional.serve(w,r,api.Auth,api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration);return",
+      " if r!=nil&&r.URL.Path==\"/api/v1/doobr/decision\"{",
+      "  if api.DOOBr==nil{c051Fail(w,503);return}",
+      "  api.DOOBr.serve(w,r,api.Auth,api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration);return"
+    ],
+    "removed_distinct_lines": [
+      "type C051API struct{ Backend C051Backend; Auth C051Authenticator; RecoveryGate C076ServingGate; RecoveryScope string; RecoveryGeneration uint64 }"
+    ],
+    "method": "Distinct-line comparison; not a full unified diff.",
+    "modified_symbols": [
+      "C051API",
+      "C051API.ServeHTTP"
+    ],
+    "new_route_bindings": [
+      "/api/v1/doobr/decision",
+      "/api/v1/doobr/regional-approval"
+    ]
+  },
+  "limitations": "SQL statement and worker symbol extraction is lexical. Runtime schema and route wiring require executable composition acceptance."
+}

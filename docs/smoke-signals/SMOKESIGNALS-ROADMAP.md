@@ -106,7 +106,7 @@ Exit: implement and qualify the listed scope, reconcile the acceptance register 
 
 Bounded performance, persistence, migrations, backup/restore, restart, browser acceptance, packaging/rollback, archive, reconcile and freeze.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+**Status: CLOSED on authorized merge (2026-12-23) — all repository qualification, final evidence verification and immutable pre-testnet release freeze complete.** Recovery-only run [51411962688](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51411962688) PASS: actual cold restart, backup/restore fingerprint, interrupted publication, media resume, notification journal/delivery and rebuilt indexes. Final package rehearsal [51412947603](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51412947603) PASS: verified TLS, interrupted migration rollback, additive upgrade, four real service processes, rollback, forward recovery, durable publication and graceful candidate shutdown. Original exact packages retained, not rebuilt. Archive-only [51419287874](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51419287874) PASS: ten original ZIPs and 77 member SHA-256 checksums, both nested release packages and all declared files, independent remote Git byte readback. [permanent verified evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/24d8b7899246c09e455cfac08eb9563230f0be1d/qualification/ss18-pretestnet). [frozen release record](SS-18-RELEASE-FREEZE.json). SS-19/20 operational requirements remain mandatory.
 
 ## SS-19 — Testnet deployment and operational qualification
 

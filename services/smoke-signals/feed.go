@@ -41,6 +41,7 @@ func(h *Handler) setPreferences(ctx context.Context,viewer string,p FeedPreferen
  SELECT subject,$2,$3 FROM smoke_signals.profiles WHERE subject=$1 AND status='active'
  ON CONFLICT(subject) DO UPDATE SET personalized=EXCLUDED.personalized,interests=EXCLUDED.interests`,viewer,p.Personalized,pq.Array(terms));if e!=nil{return e};n,e:=r.RowsAffected();if e!=nil{return e};if n!=1{return ErrSignalForbidden};return tx.Commit()
 }
+func feedSearchPattern(q string)string{return "%"+strings.NewReplacer("\\","\\\\","%","\\%","_","\\_").Replace(q)+"%"}
 func validateFeed(r *FeedRequest)error{
  if r.Limit<1||r.Limit>50{return ErrSignalInput}
  r.Query=strings.TrimSpace(strings.ToLower(r.Query))
@@ -71,8 +72,8 @@ func(h *Handler) feed(ctx context.Context,viewer string,r FeedRequest)(FeedPage,
  AND ($2 IN ('profile','search','topic') OR p.parent_id IS NULL)
  AND ($2<>'profile' OR a.handle=$3)
  AND ($2<>'following' OR p.author=$1 OR EXISTS(SELECT 1 FROM smoke_signals.accepted_followers f WHERE f.author=p.author AND f.follower=$1))
- AND ($2<>'topic' OR $3=ANY(smoke_signals.feed_tags(p.parts)))
- AND ($2<>'search' OR EXISTS(SELECT 1 FROM unnest(p.parts) b(body) WHERE strpos(lower(b.body),$3)>0))
+ AND ($2<>'topic' OR smoke_signals.feed_tags(p.parts) @> ARRAY[$3]::text[])
+ AND ($2<>'search' OR (smoke_signals.feed_search_text(p.parts) LIKE $11 AND EXISTS(SELECT 1 FROM unnest(p.parts) b(body) WHERE strpos(lower(b.body),$3)>0)))
  AND ($2<>'discover' OR p.published_at >= $4-interval '30 days')
  AND smoke_signals.feed_visible(p.id,$1)
  UNION ALL
@@ -88,7 +89,7 @@ func(h *Handler) feed(ctx context.Context,viewer string,r FeedRequest)(FeedPage,
  ELSE 0 END AS rank FROM dedup d JOIN smoke_signals.publications p ON p.id=d.id)
  SELECT `+signalColumns+`,d.reposter,d.event_at,d.rank`+signalFrom+` JOIN ranked d ON d.id=p.id
  WHERE (d.rank,d.event_at,p.id)<($7,$5,$6::uuid)
- ORDER BY d.rank DESC,d.event_at DESC,p.id DESC LIMIT $10`,viewer,r.Mode,r.Query,c.AsOf,c.At,c.ID,c.Rank,p.Personalized,pq.Array(p.Interests),r.Limit+1)
+ ORDER BY d.rank DESC,d.event_at DESC,p.id DESC LIMIT $10`,viewer,r.Mode,r.Query,c.AsOf,c.At,c.ID,c.Rank,p.Personalized,pq.Array(p.Interests),r.Limit+1,feedSearchPattern(r.Query))
  if e!=nil{return out,e};defer rows.Close()
  var last feedCursor
  for rows.Next(){var rep string;var at time.Time;var rank int;s,e:=readSignal(feedScanner{rows,&rep,&at,&rank},viewer);if e!=nil{return out,e}

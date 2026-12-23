@@ -2,11 +2,16 @@ package main
 import(
  "context"
  "database/sql"
+ "errors"
+ "fmt"
  "encoding/base64"
  "log"
  "net"
  "net/http"
  "os"
+ "os/signal"
+ "syscall"
+ "sync"
  "path/filepath"
  "runtime"
  "strings"
@@ -37,7 +42,10 @@ func commerceConfig(ctx context.Context,h *ss.Handler,d *sql.DB,path string)*sql
 func secret(k string)[]byte{v,e:=base64.RawURLEncoding.Strict().DecodeString(require(k));if e!=nil||len(v)!=32{log.Fatal("invalid "+k)};return v}
 func main(){
  if !validSecurityToolchain(runtime.Version()){log.Fatal("SmokeSignals requires a qualified Go toolchain (go1.26.12 or later)")}
- ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
+ if len(os.Args)==2&&os.Args[1]=="version"{fmt.Println("SmokeSignals",releaseCommit,runtime.Version());return}
+ life,stop:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer stop()
+ ctx,cancel:=context.WithTimeout(life,30*time.Second);defer cancel()
+ var workers sync.WaitGroup
  if len(os.Args)==2&&os.Args[1]=="migrate"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if gateway.Migrate(ctx,d)!=nil||ss.Migrate(ctx,d)!=nil{log.Fatal("migration failed")};return}
  if len(os.Args)==2&&os.Args[1]=="purge-safety-evidence"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if _,e:=ss.PurgeSafetyEvidence(ctx,d);e!=nil{log.Fatal("safety retention purge failed")};return}
  if len(os.Args)==3&&os.Args[1]=="suspend"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if ss.Suspend(ctx,d,os.Args[2])!=nil{log.Fatal("suspension failed")};return}
@@ -71,7 +79,7 @@ func main(){
  if path:=os.Getenv("SS_NOTICE_CONFIG");path!=""{
   var cfg ss.NoticeDeliveryConfig
   if !readPrivateConfig(path,&cfg)||h.ConfigureNoticeDelivery(cfg)!=nil{log.Fatal("notification configuration rejected")}
-  go func(){for range time.NewTicker(10*time.Second).C{c,done:=context.WithTimeout(context.Background(),20*time.Second);if err:=h.RunNoticeDelivery(c);err!=nil{log.Print("notification delivery unavailable")};done();c,done=context.WithTimeout(context.Background(),50*time.Second);if err:=h.RunRewardNoticeDelivery(c);err!=nil{log.Print("reward notification delivery unavailable")};done()}}()
+  startWorker(life,&workers,10*time.Second,false,func(parent context.Context){c,done:=context.WithTimeout(parent,20*time.Second);if err:=h.RunNoticeDelivery(c);err!=nil&&parent.Err()==nil{log.Print("notification delivery unavailable")};done();c,done=context.WithTimeout(parent,50*time.Second);if err:=h.RunRewardNoticeDelivery(c);err!=nil&&parent.Err()==nil{log.Print("reward notification delivery unavailable")};done()})
  }
  dist:=require("SS_DIST");for _,name:=range []string{"account.html","signals.html","social.html"}{if f,e:=os.Stat(filepath.Join(dist,name));e!=nil||!f.Mode().IsRegular(){log.Fatal("qualified publication missing")}}
  fs:=http.FileServer(http.Dir(dist))
@@ -85,8 +93,15 @@ func main(){
   w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Referrer-Policy","no-referrer");w.Header().Set("X-Robots-Tag","noindex,nofollow");w.Header().Set("Cache-Control","no-store");fs.ServeHTTP(w,r)
  })
  l,e:=net.Listen("tcp","127.0.0.1:10000");if e!=nil{log.Fatal("listener failed")}
- go func(){for range time.NewTicker(time.Minute).C{c,done:=context.WithTimeout(context.Background(),6*time.Second);_ =g.Purge(c);_ =ss.PurgeRichUploads(c,d);_ =ss.PurgeSponsored(c,d);done()}}()
- go func(){for {c,done:=context.WithTimeout(context.Background(),15*time.Second);if _,err:=ss.RunScheduled(c,d,50);err!=nil{log.Print("publication scheduler unavailable")};done();time.Sleep(10*time.Second)}}()
- server:=&http.Server{Handler:handler,ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:60*time.Second,MaxHeaderBytes:16384}
- log.Fatal(server.Serve(l))
+ startWorker(life,&workers,time.Minute,false,func(parent context.Context){c,done:=context.WithTimeout(parent,6*time.Second);defer done();_ =g.Purge(c);_ =ss.PurgeRichUploads(c,d);_ =ss.PurgeSponsored(c,d)})
+ startWorker(life,&workers,10*time.Second,true,func(parent context.Context){c,done:=context.WithTimeout(parent,15*time.Second);defer done();if _,err:=ss.RunScheduled(c,d,50);err!=nil&&parent.Err()==nil{log.Print("publication scheduler unavailable")}})
+ server:=&http.Server{Handler:boundedHTTP(handler),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:60*time.Second,IdleTimeout:45*time.Second,MaxHeaderBytes:16384}
+ served:=make(chan error,1);go func(){served<-server.Serve(l)}()
+ var serveErr error
+ select{case serveErr=<-served:stop()
+ case <-life.Done():}
+ drain,done:=context.WithTimeout(context.Background(),60*time.Second);defer done()
+ if e=server.Shutdown(drain);e!=nil{_ =server.Close();log.Print("HTTP drain timed out")}
+ stop();workers.Wait()
+ if serveErr!=nil&&!errors.Is(serveErr,http.ErrServerClosed){log.Fatal("HTTP service stopped unexpectedly")}
 }

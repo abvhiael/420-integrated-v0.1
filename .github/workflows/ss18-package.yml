@@ -1,0 +1,83 @@
+name: SS-18 actual rollback rehearsal of retained exact release packages
+on:
+  push:
+    branches: ['feature/smoke-signals-ss18']
+    paths: ['.github/workflows/ss18-package.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Provision bounded media processors and fixture-only scanner
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
+          python3 -c 'from pathlib import Path; import os; Path(os.environ["RUNNER_TEMP"],"ss18-test.ndb").write_text("SmokeSignals.Qualification.Reject:0:*:"+"SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".encode().hex()+"\n")'
+          echo "SS_MEDIA_SCAN_DB=$RUNNER_TEMP/ss18-test.ndb" >> "$GITHUB_ENV"
+      - name: Retrieve previously built immutable packages and verify original evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ss18-prebuilt"
+          gh api "repos/$REPO/actions/artifacts/17696131943/zip" > "$RUNNER_TEMP/ss18-prebuilt.zip"
+          echo "a6767a765264bf738f2616ea1ecc37451f0ba8d975e13a47daf73ef7f2823fbd  $RUNNER_TEMP/ss18-prebuilt.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])
+          with zipfile.ZipFile(p/"ss18-prebuilt.zip") as z:
+              assert z.testzip() is None
+              assert z.read("source.txt").decode().strip()=="55ea2e445b66c9acc6c2a961c40d8b0c68630404"
+              for name,source in (("previous","85881247c66c9875e166657af3cb8f159a7b79ba"),("candidate","55ea2e445b66c9acc6c2a961c40d8b0c68630404")):
+                  record=json.loads(z.read(name+"-package.json"))
+                  raw=z.read(name+".tar.gz")
+                  assert record["source"]==source and record["bytes"]==len(raw) and record["sha256"]==hashlib.sha256(raw).hexdigest()
+                  (p/"ss18-prebuilt"/(name+".tar.gz")).write_bytes(raw)
+                  (p/"ss18-prebuilt"/(name+"-package.json")).write_bytes(z.read(name+"-package.json"))
+              (p/"ss18-prebuilt"/"package-tests.txt").write_bytes(z.read("package-tests.txt"))
+          PY
+      - name: Rehearse retained actual packages, interrupted migration and rollback
+        env:
+          SS18_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+          SS18_DISPOSABLE_DB: '1'
+          SS18_PACKAGE_EVIDENCE: ${{ runner.temp }}/ss18-package
+          PYTHONDONTWRITEBYTECODE: '1'
+          SS18_PREBUILT_DIR: ${{ runner.temp }}/ss18-prebuilt
+          SS18_CANDIDATE_SOURCE: '55ea2e445b66c9acc6c2a961c40d8b0c68630404'
+        run: |
+          set -euo pipefail
+          bash -n smoke-signals/qualification/ss18_rehearse.sh
+          bash smoke-signals/qualification/ss18_rehearse.sh
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss18-package"; mkdir -p "$d"
+          (cd "$d" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss18-package
+          path: ${{ runner.temp }}/ss18-package/
+          if-no-files-found: error

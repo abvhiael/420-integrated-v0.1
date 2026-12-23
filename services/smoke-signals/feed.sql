@@ -19,6 +19,19 @@ RETURNS text[] LANGUAGE sql IMMUTABLE SECURITY INVOKER SET search_path=pg_catalo
  CROSS JOIN LATERAL regexp_matches(regexp_replace(b.body,'https?://[^[:space:]<>"'']+',' ','g'),'(^|[^[:alnum:]_#@])#([[:alnum:]_]+)','g') m
  WHERE char_length(m[2])<=100
 $$;
+-- SS-18: index candidates before the authoritative read-time visibility check.
+-- pg_trgm is a trusted PostgreSQL extension; operator migration owns it.
+CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA public;
+CREATE OR REPLACE FUNCTION smoke_signals.feed_search_text(parts text[])
+RETURNS text LANGUAGE sql IMMUTABLE SECURITY INVOKER SET search_path=pg_catalog,smoke_signals AS $$
+ SELECT COALESCE(string_agg(lower(body),chr(1) ORDER BY ord),'')
+ FROM unnest(parts) WITH ORDINALITY AS b(body,ord)
+$$;
+CREATE INDEX IF NOT EXISTS ss_feed_search_trgm ON smoke_signals.publications
+ USING gin (smoke_signals.feed_search_text(parts) public.gin_trgm_ops) WHERE state='published';
+CREATE INDEX IF NOT EXISTS ss_feed_tags_gin ON smoke_signals.publications
+ USING gin (smoke_signals.feed_tags(parts)) WHERE state='published';
+CREATE INDEX IF NOT EXISTS ss_publication_author_created ON smoke_signals.publications(author,created_at DESC);
 CREATE OR REPLACE FUNCTION smoke_signals.feed_visible(target uuid,viewer text)
 RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,smoke_signals AS $$
  SELECT smoke_signals.can_view_published(target,viewer)

@@ -1,0 +1,79 @@
+name: SS-17 retain original initial qualification evidence only
+on:
+  push:
+    branches: ['archive/ss17-initial-evidence']
+    paths: ['.github/workflows/ss17-initial-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Retain original artifact bytes and verify manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/ss17-security/initial
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile
+          base=pathlib.Path("qualification/ss17-security/initial")
+          source="5e35d1594bb299944fa704c827ed5b44fc8e723c"
+          run=51402615482
+          specs=[
+            (17692186619,"ss17-application","b4dbeaeb786a3bfec18b9676608873f057a376f45faeda94437d879945e06acf",1358,"PASS: 15 application and 5 identity tests"),
+            (17692461355,"ss17-economics","56aa2a0b7d2f93d393fb0655b6fc3f7c2c47cb9bb21c7383523894467159d8ca",1243,"PARTIAL: four attention tests passed; creator selector matched no tests"),
+            (17690744005,"ss17-dependencies","c2ab72ae0ecda136444bd96b04e421302d816589883becb4f18f3530db0022b1",45995,"FAIL: 41 reachable old-Go standard-library findings")]
+          manifest=[]
+          for aid,name,digest,size,disposition in specs:
+              endpoint=f"repos/{os.environ['REPO']}/actions/artifacts/{aid}"
+              meta=json.loads(subprocess.check_output(["gh","api",endpoint]))
+              assert meta["id"]==aid and meta["name"]==name and meta["workflow_run"]["id"]==run
+              assert meta["workflow_run"]["head_sha"]==source
+              assert meta["size_in_bytes"]==size and meta["digest"]=="sha256:"+digest
+              raw=subprocess.check_output(["gh","api",endpoint+"/zip"])
+              assert len(raw)==size and hashlib.sha256(raw).hexdigest()==digest
+              path=base/(name+".zip");path.write_bytes(raw)
+              with zipfile.ZipFile(path) as z:
+                  assert z.testzip() is None and z.read("source.txt").decode().strip()==source
+                  lines=z.read("SHA256SUMS").decode().splitlines()
+                  for line in lines:
+                      h,n=line.split(maxsplit=1)
+                      n=n.lstrip("*")
+                      assert hashlib.sha256(z.read(n)).hexdigest()==h
+                  if name=="ss17-application":
+                      assert z.read("application.txt").decode().count("--- PASS: TestSS")==15
+                      assert z.read("identity.txt").decode().count("--- PASS: TestSS")==5
+                  if name=="ss17-economics":
+                      assert z.read("attention.txt").decode().count("[PASS] testSS")==4
+              blob=subprocess.check_output(["git","hash-object",str(path)],text=True).strip()
+              manifest.append(dict(id=aid,name=name,run=run,source=source,sha256=digest,bytes=size,git_blob=blob,internal_checksums=len(lines),disposition=disposition))
+          (base/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+          print(json.dumps(manifest,indent=2))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qualification/ss17-security/initial
+          git commit -m "SS-17 preserve original initial application, attention and failing audit evidence [skip ci]"
+          git push origin HEAD:qualification-evidence
+          git fetch origin qualification-evidence
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          base="qualification/ss17-security/initial/"
+          ref="origin/qualification-evidence"
+          manifest=json.loads(subprocess.check_output(["git","show",ref+":"+base+"manifest.json"]))
+          for item in manifest:
+              path=base+item["name"]+".zip"
+              raw=subprocess.check_output(["git","show",ref+":"+path])
+              assert hashlib.sha256(raw).hexdigest()==item["sha256"] and len(raw)==item["bytes"]
+              assert subprocess.check_output(["git","rev-parse",ref+":"+path],text=True).strip()==item["git_blob"]
+          print("Independent Git repository readback verified:",len(manifest),"original ZIPs")
+          PY
+          git rev-parse origin/qualification-evidence

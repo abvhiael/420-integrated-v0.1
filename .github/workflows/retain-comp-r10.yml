@@ -1,0 +1,45 @@
+name: COMP-R10 retain qualification artifacts
+on:
+  push:
+    branches: [qualification-evidence]
+    paths: [.github/workflows/retain-comp-r10.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+      - name: Verify and preserve the two exact qualification archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest=qualification/f62ed30913e5efccd9967ea82f05992d1125b9ac/comp-r10
+          test ! -e "$dest"
+          mkdir -p "$dest/initial" "$dest/final"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/17712332451/zip" > "$dest/initial/original.zip"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/17711759394/zip" > "$dest/final/original.zip"
+          cd "$dest"
+          printf '%s  %s\n' e2e7b3e75aa7680d5e1d782afd0ae218b7d0344ce81128e992d642b64a8c2c70 initial/original.zip c6afda6ecc0b1c7848c5ab2a0daf14127045ed4551c13ec0ef146e9d91739c74 final/original.zip > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          for stage in initial final; do
+            unzip -q "$stage/original.zip" -d "$stage/members"
+            (cd "$stage/members" && sha256sum -c SHA256SUMS)
+          done
+          test "$(head -n1 initial/members/checkout.txt)" = 7d927339405bd117d613cea54565ade6259a65a5
+          test "$(head -n1 final/members/checkout.txt)" = f62ed30913e5efccd9967ea82f05992d1125b9ac
+          cd "$GITHUB_WORKSPACE"
+          git add -f "$dest/initial/original.zip" "$dest/final/original.zip" "$dest/SHA256SUMS"
+          git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "evidence: retain COMP-R10 original qualification archives [skip ci]"
+          git push origin HEAD:qualification-evidence
+          git fetch origin qualification-evidence
+          git merge-base --is-ancestor HEAD FETCH_HEAD
+          for stage in initial final; do
+            git show "FETCH_HEAD:$dest/$stage/original.zip" | sha256sum
+          done
+          echo "ARCHIVE_COMMIT=$(git rev-parse HEAD)"

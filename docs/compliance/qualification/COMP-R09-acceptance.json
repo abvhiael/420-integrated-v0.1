@@ -1,7 +1,7 @@
 {
   "schema": "420compliance-comp-r09-acceptance/v1",
   "milestone": "COMP-R09",
-  "status": "QUALIFIED_CONTROLLED_DOOBR_LIFECYCLE_SCOPE",
+  "status": "CLOSED_CONTROLLED_DOOBR_LIFECYCLE_SCOPE",
   "scope": "CONTROLLED_REPOSITORY_DOOBR_LIFECYCLE",
   "qualified_sha": "bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d",
   "production_implementation_sha": "7d9a0527361407a86095ce27e66447310ea88f30",
@@ -159,7 +159,12 @@
     "external_workers_builds": "Four unrelated external Cloudflare Workers Builds checks failed on implementation/workflow candidate pushes: reeferreview, doobtube, 420-integrated-explorer and 420-integrated-status. No connected Cloudflare cancellation controls; no cancellation claimed."
   },
   "closeout": {
-    "disposition": "AWAITING_AUTHORIZED_MERGE_AND_FORMAL_CLOSURE",
+    "pr": 1764,
+    "merged_sha": "866d046d4a1774f1b6a7a65acfa3011eb00d5191",
+    "reviewed_head_sha": "25b4c08f7a799b89eeae47201a4eb6671b2840b7",
+    "verified_pr_files": 13,
+    "all_pr_files_preserved_in_merge": true,
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
     "next_milestone": "COMP-R10",
     "production_release": false
   }

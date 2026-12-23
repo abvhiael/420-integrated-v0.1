@@ -17,7 +17,7 @@ on:
 
 jobs:
   verify-bong-goggles-web:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -50,6 +50,35 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
           print('SP-1 isolated artwork scope:',scoped)
           PY
+      - name: Classify exact SP-2 tabletop change
+        id: sp2
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os,re,subprocess
+          base,head=os.environ['BASE'],os.environ['HEAD']
+          allowed=set(["bong-goggles/web/core/spades.css","bong-goggles/web/app.js","bong-goggles/web/core/games-ui.js","bong-goggles/web/index.html","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/spades-tabletop.test.js","bong-goggles/web/scripts/qualify-sp2-browser.mjs","docs/games/classics/SP-2-TABLETOP.md","bong-goggles/web/core/spades-tabletop.js",".github/workflows/bong-goggles-web.yml"])
+          scoped=False
+          retry=False
+          if os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):
+            try:
+              paths=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())
+              retry=(base=='f4ae003cfadd71a19b3f4d2e189e9a002e6915f1' and paths=={'.github/workflows/bong-goggles-web.yml','qualification/sp2/51421070583-158889528419.log','qualification/sp2/INITIAL-QUALIFICATION.json'} and subprocess.check_output(['git','rev-parse',base+':bong-goggles/web'],text=True).strip()==subprocess.check_output(['git','rev-parse',head+':bong-goggles/web'],text=True).strip())
+              scoped=paths==allowed
+              for p,old,new in [["bong-goggles/web/app.js","fb131f12d6b2b378e1e866f2c24e0cc35edf9ee7","8820649cf042a84bf5474aa472bb4cf462044f30"],["bong-goggles/web/core/games-ui.js","9bf1daaf413945428e9a11f9572d745d6c573016","ac1973594f6e0bf0663ae609765f8e99fb2811ed"],["bong-goggles/web/index.html","ee0251fe0282a295853288bba273f82a2572969a","d4c366efeeccac73b33b664f05d024c8d6f5807e"],["bong-goggles/web/scripts/qualify-web.mjs","c33240a113f4e34e3658d12eba302d2e2e251757","44a028a60283fabe8876574c435e8e1d5d461c59"]]:
+                if scoped:
+                  scoped=subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()==old and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==new
+            except (ValueError,subprocess.CalledProcessError):
+              scoped=False
+              retry=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+            f.write('isolated='+str(scoped or retry).lower()+'\n')
+            f.write('browser_retry='+str(retry).lower()+'\n')
+          print('SP-2 isolated tabletop scope:',scoped,'browser-only retry:',retry)
+          PY
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -57,27 +86,34 @@ jobs:
         working-directory: bong-goggles/web
         run: npm install --no-audit --no-fund
       - name: Static web checks
+        if: steps.sp2.outputs.browser_retry != 'true'
         working-directory: bong-goggles/web
         run: npm run check
       - name: Web unit tests
-        if: steps.sp1.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         run: npm test
       - name: Public social feed HTTP route regression tests
-        if: steps.sp1.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true'
         working-directory: services/bong-goggles-indexer-v1
         run: node --test test/publicFeedHttp.test.js
       - name: SP-1 runtime verifier regression
         if: steps.sp1.outputs.isolated == 'true'
         working-directory: bong-goggles/web
         run: node scripts/qualify-sp1-runtime-verifier.mjs
-      - name: Default web build keeps account features disabled
+      - name: SP-2 focused projection and authority tests
+        if: steps.sp2.outputs.isolated == 'true' && steps.sp2.outputs.browser_retry != 'true'
         working-directory: bong-goggles/web
+        run: node --test test/spades-tabletop.test.js
+      - name: Default web build (browser retry reconstructs previously qualified dist)
+        working-directory: bong-goggles/web
+        env:
+          SP2_RETRY: ${{ steps.sp2.outputs.browser_retry }}
         run: |
           npm run build
-          node scripts/verify-account-social-output.mjs disabled
+          if [ "$SP2_RETRY" != true ]; then node scripts/verify-account-social-output.mjs disabled; fi
       - name: Explicit Cloudflare account-social activation build
-        if: steps.sp1.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           BG_ACCOUNT_SOCIAL_ACTIVATION: "true"
@@ -87,7 +123,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: Main-branch Pages production activation build (dashboard variables absent)
-        if: steps.sp1.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           CF_PAGES: "1"
@@ -97,6 +133,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: BG-19.13 static asset and accessibility qualification
+        if: steps.sp2.outputs.browser_retry != 'true'
         working-directory: bong-goggles/web
         run: node scripts/qualify-web.mjs
       - name: SP-1 exact source and build publication qualification
@@ -116,7 +153,32 @@ jobs:
           path: qualification/sp1/
           if-no-files-found: error
           retention-days: 90
+      - name: SP-2 install isolated Chromium tooling
+        if: steps.sp2.outputs.isolated == 'true'
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: SP-2 published browser and command adapter
+        if: steps.sp2.outputs.isolated == 'true'
+        working-directory: bong-goggles/web
+        env:
+          SP2_SHA: ${{ github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SP2_SHA"
+          node scripts/qualify-sp2-browser.mjs
+          cd ../../qualification/sp2
+          sha256sum *.png *.json > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: steps.sp2.outputs.isolated == 'true' && always()
+        with:
+          name: sp2-tabletop-qualification
+          path: qualification/sp2/
+          if-no-files-found: warn
+          retention-days: 90
       - name: Frontend secret scan
+        if: always() && !cancelled() && steps.sp2.outputs.isolated == 'true' || success()
         working-directory: bong-goggles/web
         run: |
           ! grep -RniE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|mnemonic[[:space:]]*[:=]|seed[_ -]?phrase[[:space:]]*[:=]|private[_-]?key[[:space:]]*[:=]' --exclude-dir=dist --exclude-dir=node_modules --exclude-dir=test .

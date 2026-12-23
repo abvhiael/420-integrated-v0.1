@@ -117,10 +117,15 @@ catalogueLogoModule.size-=catalogueLogoIntegrationBytes;
 // MJ-1 has its own independently bounded artwork and manifest allowance.
 // SP-1: isolated artwork and manifest allowance; inherited caps unchanged.
 const spArt=await verifyPublishedSpadesArt(root);
-const spModules=new Map([['core/spades-art.json',48*1024],['core/spades-art.js',2*1024]]);
+const spModules=new Map([['core/spades-art.json',48*1024],['core/spades-art.js',2*1024],['core/spades-tabletop.js',32*1024],['core/spades.css',20*1024]]);
 let spCodeBytes=0;
 for(const [name,cap] of spModules){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('Spades module budget '+name);spCodeBytes+=f.size;}
 console.log('SP-1 exact published artwork:',JSON.stringify({count:spArt.count,compressed:spArt.total,decoded:spArt.decoded,codeBytes:spCodeBytes}));
+// SP-2 exact additive route, catalogue and stylesheet integration.
+const sp2Integration={"app.js":157,"core/games-ui.js":129,"index.html":50};
+let sp2IntegrationBytes=0;
+for(const [name,growth] of Object.entries(sp2Integration)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>1024||f.size<=growth)throw Error('SP-2 shared integration '+name);f.size-=growth;sp2IntegrationBytes+=growth;}
+if(sp2IntegrationBytes>2048)throw Error('SP-2 integration budget');
 const mjArt=await verifyPublishedMahjongArt(root);
 const mjArtBytes=mjArt.total;
 const mjCaps={'core/mahjong-art.json':96*1024,'core/mahjong-art.js':1024,'core/mahjong-tabletop.js':26*1024,'core/mahjong-rack.js':6*1024,'core/mahjong-winning-groups.js':6*1024,'core/mahjong.css':20*1024,'core/mahjong-wall.js':12*1024,'core/mahjong-hand.js':18*1024,'core/mahjong-score.js':10*1024,'core/mahjong-match.js':12*1024,'core/mahjong-parity.js':8*1024,'core/mahjong-local.js':12*1024,'core/mahjong-local-ui.js':6*1024,'core/mahjong-release.js':3*1024,'core/mahjong-rules.js':10*1024,'core/mahjong-computer-view.js':4*1024,'core/mahjong-computer.js':16*1024,'core/mahjong-computer-worker.js':2*1024,'core/mahjong-computer-runtime.js':4*1024,'core/mahjong-computer-session.js':6*1024,'core/mahjong-network.js':12*1024,'core/mahjong-social.js':12*1024};
@@ -906,7 +911,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=spArt.total+spCodeBytes+refreshedCatalogueLogoBytes+cribbageLogoBytes+catalogueLogoIntegrationBytes+mjArtBytes+mjCodeBytes+mjIntegrationBytes+goArtBytes+goCodeBytes+goIntegrationBytes+hrIntegrationBytes+hrCodeBytes+hrArtBytes+gf6Bytes+gf5Bytes+gf4Bytes+gf3Bytes+gfIntegrationBytes+gfArtBytes+gfCodeBytes+rs6Bytes+rs5Bytes+rs4Bytes+rs3Bytes+rsArtBytes+rsCodeBytes+eu5Bytes+euArtBytes+euModuleBytes+ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=spArt.total+spCodeBytes+sp2IntegrationBytes+refreshedCatalogueLogoBytes+cribbageLogoBytes+catalogueLogoIntegrationBytes+mjArtBytes+mjCodeBytes+mjIntegrationBytes+goArtBytes+goCodeBytes+goIntegrationBytes+hrIntegrationBytes+hrCodeBytes+hrArtBytes+gf6Bytes+gf5Bytes+gf4Bytes+gf3Bytes+gfIntegrationBytes+gfArtBytes+gfCodeBytes+rs6Bytes+rs5Bytes+rs4Bytes+rs3Bytes+rsArtBytes+rsCodeBytes+eu5Bytes+euArtBytes+euModuleBytes+ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

@@ -30,12 +30,13 @@ const catalogueLogos=Object.freeze({
  "dominoes": "dominoes/dominoes-logo-primary.png",
  "crazy-eights": "crazy-eights/logos/crazy-eights-logo.png",
  "euchre": "euchre/logos/euchre-logo.png",
- "rollin-stoned": "rollin-stoned/logos/rollin-stoned-logo.png"
+ "rollin-stoned": "rollin-stoned/logos/rollin-stoned-logo.png",
+ "spades": "spades/spades-logo.png"
 });
 const catalogueLogo=game=>Object.hasOwn(catalogueLogos,game.id)?'<img class="gf-catalogue-logo" src="/assets/games/'+catalogueLogos[game.id]+'" alt="" decoding="async">':gameLogo(game);
 const gameTile=game=>{
 const url='/games/'+game.id;
-return '<article class="games-catalogue__tile"><div>'+catalogueLogo(game)+'<small class="games-catalogue__phase">'+escapeHtml(game.milestone??'More games')+'</small><h3><a href="'+escapeHtml(url)+'" data-route="classic-game">'+escapeHtml(game.title)+'</a></h3><p>'+escapeHtml(game.description||'Traditional tabletop game.')+'</p></div><p class="games-catalogue__meta">'+escapeHtml(game.players)+' players · '+escapeHtml(statusText(game))+'</p>'+(['go','hearts','go-fish','crazy-eights'].includes(game.id)?'<a href="'+url+'/play" data-route="classic-game">Play '+escapeHtml(game.title)+'</a>':game.id==='mahjong'?'<a href="'+url+'/play" data-route="classic-game">Play local Mahjong</a>':'')+'</article>';
+return '<article class="games-catalogue__tile"><div>'+catalogueLogo(game)+'<small class="games-catalogue__phase">'+escapeHtml(game.milestone??'More games')+'</small><h3><a href="'+escapeHtml(url)+'" data-route="classic-game">'+escapeHtml(game.title)+'</a></h3><p>'+escapeHtml(game.description||'Traditional tabletop game.')+'</p></div><p class="games-catalogue__meta">'+escapeHtml(game.players)+' players · '+escapeHtml(statusText(game))+'</p>'+(['go','hearts','go-fish','crazy-eights'].includes(game.id)?'<a href="'+url+'/play" data-route="classic-game">Play '+escapeHtml(game.title)+'</a>':game.id==='mahjong'?'<a href="'+url+'/play" data-route="classic-game">Play local Mahjong</a>':game.id==='spades'?'<a href="'+url+'/table" data-route="classic-game">Preview tabletop</a>':'')+'</article>';
 };
 export function renderGameCatalogue({accountIdentityState=null,accountIdentityEnabled=false,backgammonEnabled=false}={}){
 const main=CLASSIC_ROADMAP.filter(game=>game.collection==='main');

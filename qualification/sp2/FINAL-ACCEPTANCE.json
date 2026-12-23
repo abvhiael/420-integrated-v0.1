@@ -1,0 +1,33 @@
+{
+  "status": "CLOSED",
+  "scope": "repository-qualified tabletop preview and authority adapter",
+  "date": "2026-12-23",
+  "implementationCommit": "f4ae003cfadd71a19b3f4d2e189e9a002e6915f1",
+  "browserCommit": "38d6e00d1820a985b651e5516abbce48f6d23782",
+  "archiveCommit": "71e64787474c546fd2d38b504efcfa94e28a357a",
+  "mainBefore": "be9f7e808159d8c3706e8ddc8b11f17e3d5509a5",
+  "initialRun": {
+    "id": 51421070583,
+    "conclusion": "failure",
+    "passingProjectionTests": 6,
+    "publication": "PASS",
+    "failure": "Unsupported Ubuntu 26.04 Chromium installation"
+  },
+  "browserRun": {
+    "id": 51430072496,
+    "conclusion": "success",
+    "viewports": 7,
+    "adapter": "PASS",
+    "secretScan": "PASS"
+  },
+  "archiveRun": {
+    "id": 51434335469,
+    "conclusion": "success",
+    "originalZipSha256": "6ff4aa3faa625b57564080656b34754a6dbddc6a231a42af76f2d4c8d972af81",
+    "memberCount": 11,
+    "checksumCount": 9,
+    "remoteReadback": "PASS"
+  },
+  "remaining": "SP-3 through SP-10",
+  "liveRelease": false
+}

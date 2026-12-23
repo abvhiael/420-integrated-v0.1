@@ -221,5 +221,14 @@
     "release_permission": false,
     "merge_sha": "a16296fe19b78b2c36337797c1775de1744ddde3",
     "pr": 1761
+  },
+  "repository_identity_signing": {
+    "milestone": "COMP-R07",
+    "status": "QUALIFIED_CONTROLLED_IDENTITY_SIGNING_CORRECTION_READY_FOR_MERGE",
+    "acceptance_register": "docs/compliance/qualification/COMP-R07-acceptance.json",
+    "qualified_sha": "386d88b425628d90b0d202472aec2a0e16e55e61",
+    "archive_commit": "b91e009ec68b9db7d6f558b9ff32afe1fd578080",
+    "external_authority_acceptance": "OPEN",
+    "release_permission": false
   }
 }

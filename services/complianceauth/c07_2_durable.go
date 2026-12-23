@@ -86,7 +86,7 @@ type C072ServiceIdentity interface{VerifyServiceIdentity(context.Context)error}
 type C072Store struct { Identity C072ServiceIdentity; DB *sql.DB; Cipher *C071Cipher; Scope C064AuthorScope; PublicationScope string }
 type C072Leader struct { Name, Owner string; Token uint64 }
 type C072Job struct { ID, Kind, Owner string; Token uint64; Attempts int; Payload json.RawMessage }
-type C072Activation struct { Before, After PublicationFence; Signed SignedManifest; ScheduledAt time.Time; Event ComplianceImpactEvent; Subscribers []string }
+type C072Activation struct { Before, After PublicationFence; Signed SignedManifest; ScheduledAt time.Time; Event ComplianceImpactEvent; Subscribers []string; Correction *R07CorrectionIntent `json:",omitempty"` }
 func c072Duration(d time.Duration)bool{return d>=time.Second && d<=5*time.Minute}
 func(s *C072Store)ready(ctx context.Context)bool{return s!=nil&&s.DB!=nil&&ctx!=nil&&ctx.Err()==nil&&c051Scope(s.PublicationScope)&&(s.Identity==nil||s.Identity.VerifyServiceIdentity(ctx)==nil)}
 func(s *C072Store)begin(ctx context.Context)(*sql.Tx,error){
@@ -167,7 +167,7 @@ func(s *C072Store)Activate(ctx context.Context,l C072Leader,j C072Job,a C072Acti
  now:=time.Now().UTC();old,next:=a.Before,a.After;m:=a.Signed.Manifest
  if old.Scope!=s.PublicationScope||next.Scope!=old.Scope||!ValidPublicationFence(old,now)||!ValidPublicationFence(next,now)||next.Sequence<=old.Sequence||next.RevocationEpoch<old.RevocationEpoch||next.Sequence>9223372036854775807||next.RevocationEpoch>9223372036854775807||a.ScheduledAt.IsZero()||a.ScheduledAt.After(now)||
  m.Environment!="production"||m.Domain!=s.Scope.Domain||m.Jurisdiction!=s.Scope.Jurisdiction||old.Scope!=controlScope(m.Environment,m.Domain,m.Jurisdiction)||m.Sequence!=next.Sequence||m.PolicyDigest!=next.PolicyDigest||m.RevocationEpoch!=next.RevocationEpoch||next.ExpiresAt.After(m.EffectiveUntil)||next.ExpiresAt.After(m.ReviewExpiresAt)||control.VerifyScheduledManifest(a.Signed,now)!=nil||
- a.Event.Scope!=next.Scope||a.Event.Sequence!=next.Sequence||a.Event.PolicyDigest!=next.PolicyDigest||a.Event.RevocationEpoch!=next.RevocationEpoch||a.Event.IssuedAt.After(now)||authority.VerifyPublication(ctx,old,next)!=nil{return ErrC072Unavailable}
+ a.Event.Scope!=next.Scope||a.Event.Sequence!=next.Sequence||a.Event.PolicyDigest!=next.PolicyDigest||a.Event.RevocationEpoch!=next.RevocationEpoch||a.Event.IssuedAt.After(now)||authority.VerifyPublication(ctx,old,next)!=nil||r07VerifyCorrection(ctx,authority,a,now)!=nil{return ErrC072Unavailable}
  seen:=map[string]bool{};for _,v:=range a.Subscribers{if !c051Scope(v)||seen[v]{return ErrC072Unavailable};seen[v]=true}
  payload,e:=json.Marshal(a);if e!=nil||Digest(payload)!=Digest(j.Payload){return ErrC072Unavailable};fp:=Digest(payload)
  tx,e:=s.begin(ctx);if e!=nil{return e};defer tx.Rollback()
@@ -178,7 +178,7 @@ func(s *C072Store)Activate(ctx context.Context,l C072Leader,j C072Job,a C072Acti
  var saved string;e=tx.QueryRowContext(ctx,"SELECT fingerprint FROM public.compliance_activations WHERE scope=$1 AND id=$2",old.Scope,j.ID).Scan(&saved)
  if e==nil{if saved!=fp||s.leader(ctx,tx,l)!=nil||tx.Commit()!=nil{return ErrC072Unavailable};return nil};if e!=sql.ErrNoRows||current!=old||s.job(ctx,tx,l,j)!=nil{return ErrC072Unavailable}
  // Recheck external authority after locks; storage expiry is always database-clock enforced.
- if authority.VerifyPublication(ctx,old,next)!=nil||control.VerifyScheduledManifest(a.Signed,time.Now().UTC())!=nil{return ErrC072Unavailable}
+ if authority.VerifyPublication(ctx,old,next)!=nil||r07VerifyCorrection(ctx,authority,a,time.Now().UTC())!=nil||control.VerifyScheduledManifest(a.Signed,time.Now().UTC())!=nil{return ErrC072Unavailable}
  r,e:=tx.ExecContext(ctx,"UPDATE public.compliance_publication_fences SET sequence=$1,revocation_epoch=$2,policy_digest=$3,dependency_digest=$4,expires_at=$5 WHERE scope=$6 AND expires_at>clock_timestamp() AND $5>clock_timestamp()",next.Sequence,next.RevocationEpoch,next.PolicyDigest,next.DependencyDigest,next.ExpiresAt,next.Scope);if e!=nil{return ErrC072Unavailable};n,_:=r.RowsAffected();if n!=1{return ErrC072Unavailable}
  _,e=tx.ExecContext(ctx,"INSERT INTO public.compliance_activations(scope,id,fingerprint,sequence) VALUES($1,$2,$3,$4)",next.Scope,j.ID,fp,next.Sequence);if e!=nil{return ErrC072Unavailable}
  var backlog int
@@ -223,6 +223,7 @@ func(s *C072Store)RunCollection(ctx context.Context,l C072Leader,handler func(co
 func(o C066Operations)QueueActivation(ctx context.Context,token,id string,a C072Activation)error{
  session,e:=o.authorize(ctx,token)
  if e!=nil||o.Runtime==nil||o.Runtime.Durable==nil||o.Runtime.Durable.Scope!=session.Scope||a.Before.Scope!=o.Runtime.Durable.PublicationScope||a.After.Scope!=a.Before.Scope||a.Signed.Manifest.Environment!="production"||a.Signed.Manifest.Domain!=session.Scope.Domain||a.Signed.Manifest.Jurisdiction!=session.Scope.Jurisdiction{return ErrC066Denied}
+ if a.Correction!=nil&&!r07CorrectionValid(*a.Correction,a,o.now()){return ErrC066Denied}
  fresh,e:=o.authorize(ctx,token);if e!=nil||fresh!=session{return ErrC066Denied}
  if o.Runtime.Durable.Enqueue(ctx,id,"ACTIVATION",a,a.ScheduledAt,10)!=nil{return ErrC066Denied};return nil
 }

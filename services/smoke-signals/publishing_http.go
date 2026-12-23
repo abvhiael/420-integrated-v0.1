@@ -51,6 +51,7 @@ func (h *Handler) serveSignals(w http.ResponseWriter,r *http.Request,path string
   s,e:=h.ApplySignal(ctx,viewer,c);if e!=nil{signalError(w,e);return};reply(w,200,s);return
  }
  if r.Method!="GET"{deny(w,405);return}
+ if strings.HasPrefix(path,"signals/commands/"){if viewer==""{deny(w,401);return};id:=strings.TrimPrefix(path,"signals/commands/");if !uuidRE.MatchString(id)||r.URL.RawQuery!=""{deny(w,400);return};v,e:=h.mobileCommandReceipt(ctx,viewer,id);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  limit,offset,e:=signalPage(r);if e!=nil{signalError(w,e);return}
  switch path{
  case "me/signals":

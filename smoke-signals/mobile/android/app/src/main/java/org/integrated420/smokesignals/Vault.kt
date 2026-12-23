@@ -12,7 +12,7 @@ import javax.crypto.spec.GCMParameterSpec
 internal class Vault(context:Context,private val name:String="smokesignals-v1"){
  private val prefs=context.getSharedPreferences(name,Context.MODE_PRIVATE)
  private val alias="$name-aes"
- private val allowed=setOf("session","flow","pending","installation","push")
+ private val allowed=setOf("session","flow","pending","draft","installation","push")
  private fun key():SecretKey{
   val ks=KeyStore.getInstance("AndroidKeyStore").apply{load(null)}
   (ks.getKey(alias,null) as? SecretKey)?.let{return it}

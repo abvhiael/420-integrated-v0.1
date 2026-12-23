@@ -102,7 +102,8 @@ class MainActivity:Activity(){
   if(WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)){
    WebViewCompat.addWebMessageListener(web,"SmokeNative",setOf(ORIGIN)){_,message,source,isMain,reply->
     if(!isMain||source.toString()!=ORIGIN||!appPage(web.url?:""))return@addWebMessageListener
-    val response=runCatching{bridge(JSONObject(message.data?:error("invalid bridge")))}.getOrElse{JSONObject().put("ok",false)}
+    val input=runCatching{JSONObject(message.data?:error("invalid bridge"))}.getOrNull()?:return@addWebMessageListener
+    val response=runCatching{bridge(input)}.getOrElse{JSONObject().put("id",input.optString("id")).put("ok",false)}
     reply.postMessage(response.toString())
    }
   }
@@ -140,7 +141,7 @@ class MainActivity:Activity(){
    runOnUiThread{
     authBusy=false;opening=false
     result.onSuccess{cookie->
-     if(prior!=cookie){vault.remove("pending");vault.remove("push")}
+     if(prior!=cookie){vault.remove("pending");vault.remove("draft");vault.remove("push")}
      vault.put("session",cookie);CookieManager.getInstance().setCookie(ORIGIN,"$COOKIE=$cookie; Path=/; Secure; HttpOnly; SameSite=Lax"){destination="$ORIGIN/account.html#/me";revalidate()}
     }.onFailure{status.text="Sign-in could not be completed. Start a new sign-in.";revalidate()}
    }
@@ -152,7 +153,7 @@ class MainActivity:Activity(){
   if(!foreground||!started||opening||authBusy)return
   val ticket=++epoch;web.visibility=View.INVISIBLE;subject=null
   val c=cookie()
-  if(c==null){activeCookie=null;vault.remove("session");vault.remove("pending");vault.remove("push");status.text="Guest browsing · wallet optional";web.loadUrl(destination);return}
+  if(c==null){activeCookie=null;vault.remove("session");vault.remove("pending");vault.remove("draft");vault.remove("push");status.text="Guest browsing · wallet optional";web.loadUrl(destination);return}
   status.text="Checking 420ID session"
   executor.execute{
    val checked=runCatching{NativeHTTP.subject(c)}
@@ -166,7 +167,7 @@ class MainActivity:Activity(){
   }
  }
  private fun eraseLocal(){
-  subject=null;activeCookie=null;vault.remove("session");vault.remove("flow");vault.remove("pending");vault.remove("push")
+  subject=null;activeCookie=null;vault.remove("session");vault.remove("flow");vault.remove("pending");vault.remove("draft");vault.remove("push")
   CookieManager.getInstance().setCookie(ORIGIN,"$COOKIE=; Path=/; Secure; HttpOnly; Max-Age=0");CookieManager.getInstance().flush()
  }
  private fun bridge(j:JSONObject):JSONObject{
@@ -174,10 +175,11 @@ class MainActivity:Activity(){
   val id=j.getString("id");require(uuid.matches(id));val op=j.getString("op")
   val current=subject?:error("session not verified");require(cookie()!=null)
   val out=JSONObject().put("id",id).put("ok",true)
+  val key=if(op.startsWith("draft-"))"draft" else "pending"
   when(op){
-   "pending-get"->{val raw=vault.get("pending");if(raw!=null){val saved=JSONObject(raw);if(saved.optString("subject")==current&&saved.optLong("expires")>System.currentTimeMillis())out.put("value",saved.getString("value")) else vault.remove("pending")}}
-   "pending-set"->{val v=j.getString("value");require(v.toByteArray().size<=24000);vault.put("pending",JSONObject().put("subject",current).put("expires",System.currentTimeMillis()+24*3600000L).put("value",v).toString())}
-   "pending-clear"->vault.remove("pending")
+   "pending-get","draft-get"->{val raw=vault.get(key);if(raw!=null){val saved=JSONObject(raw);if(saved.optString("subject")==current&&saved.optLong("expires")>System.currentTimeMillis())out.put("value",saved.getString("value")) else vault.remove(key)}}
+   "pending-set","draft-set"->{val v=j.getString("value");require(v.toByteArray().size<=24000);vault.put(key,JSONObject().put("subject",current).put("expires",System.currentTimeMillis()+24*3600000L).put("value",v).toString())}
+   "pending-clear","draft-clear"->vault.remove(key)
    else->error("unsupported bridge")
   };return out
  }
@@ -196,7 +198,7 @@ class MainActivity:Activity(){
  private fun installation():String=vault.get("installation")?:UUID.randomUUID().toString().also{vault.put("installation",it)}
  private fun register(c:String,op:String,t:String):Boolean{
   val v=NativeHTTP.request("/api/v1/mobile/push","POST",c,JSONObject().put("operation",op).put("platform","android").put("installation",installation()).put("token",t))
-  return v.status==200&&v.body?.optString("status")==if(op=="register")"registered" else "unregistered"
+  return v.status==200&&v.body?.optString("status")== (if(op=="register")"registered" else "unregistered")
  }
  private fun enablePush(){
   if(subject==null||cookie()==null){status.text="Sign in first";return}

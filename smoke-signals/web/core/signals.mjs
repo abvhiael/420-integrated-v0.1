@@ -1,3 +1,4 @@
+import {nativeAvailable,pendingCommand,savePending,clearPending,loadComposer,storeComposer,clearComposer} from "./native-recovery.mjs";
 import {mountRich,richPreview} from "./rich.mjs";
 const ORIGIN="https://smokesignals.420integrated.org",ID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const root=document.getElementById("publishing-content"),status=document.getElementById("publishing-status");
@@ -73,6 +74,13 @@ function editor(s,parentId="",parentPart=0,quoteId=""){
  audience.value=s?.audience||"private";f.append(label,audience,node("p","Public signals follow profile privacy. Accepted followers can see public signals from a private profile. Replies also inherit all ancestor visibility restrictions. Follower-only signals require an accepted relationship.","signal-meta"));
  const save=node("button",s?"Save changes":"Save draft");save.type="submit";f.append(save);
  const saveCommand=()=>({action:s?"edit":"create",...(s?{id:s.id,revision:s.revision}:parentId?{parentId,parentPart}:quoteId?{quoteId}:{}),parts:areas.map(x=>x.ta.value),audience:audience.value});
+ const draftKey=viewHash+"|"+(s?s.id+":"+s.revision:"new");
+ if(nativeAvailable()){
+  const remember=()=>{const v=saveCommand();void storeComposer({route:draftKey,parts:v.parts,audience:v.audience}).catch(()=>{});};
+  f.addEventListener("input",remember);f.addEventListener("change",remember);
+  const controls=()=>{for(const b of f.querySelectorAll("button"))if(b.type==="button")b.addEventListener("click",()=>queueMicrotask(remember),{once:true});};controls();
+  void loadComposer().then(v=>{if(!v||v.route!==draftKey||!currentView(viewEpoch,viewHash)||!f.isConnected)return;const restore=button("Restore local composer",()=>{while(areas.length){areas.pop().field.remove();}for(const text of v.parts)part(text);audience.value=v.audience;restore.remove();remember();});f.prepend(restore);}).catch(()=>{});
+ }
  f.addEventListener("submit",e=>{
   e.preventDefault();
   // Snapshot the actual mounted form before any asynchronous work. A route
@@ -81,6 +89,7 @@ function editor(s,parentId="",parentPart=0,quoteId=""){
   const requested=saveCommand();
   void perform(async ticket=>{
    const next=await command(requested);
+   if(nativeAvailable())await clearComposer();
    if(!currentView(ticket,viewHash))return;
    if(next.audience!==requested.audience||s&&next.id!==s.id)throw Error("Server did not confirm the requested signal audience");
    message("Saved on server.");
@@ -89,7 +98,29 @@ function editor(s,parentId="",parentPart=0,quoteId=""){
  });
  root.append(f);syncBusy();
 }
-async function command(c){return api("signals/commands","POST",{...c,commandId:crypto.randomUUID()});}
+async function command(c){
+ const requested={...c,commandId:crypto.randomUUID()};
+ if(nativeAvailable()){if(await pendingCommand())throw Error("An interrupted command must be recovered or discarded first");await savePending(requested);}
+ const result=await api("signals/commands","POST",requested);
+ if(nativeAvailable())await clearPending();
+ return result;
+}
+async function recoverPending(ticket,viewHash){
+ if(!nativeAvailable()||!owner)return;
+ let c;try{c=await pendingCommand();}catch{return;}
+ if(!c||!currentView(ticket,viewHash))return;
+ const box=node("section",undefined,"signal-actions");box.append(node("p","An interrupted "+c.action+" command is saved securely on this device. Check the server receipt before retrying."));
+ async function receipt(){
+  const r=await fetch("/api/v1/signals/commands/"+c.commandId,{credentials:"same-origin",cache:"no-store",redirect:"error",headers:{Accept:"application/json"}});
+  if(r.status===404)return null;if(r.status!==200||!r.headers.get("content-type")?.startsWith("application/json"))throw Error("Server receipt unavailable");
+  const v=await r.json();if(v.applied!==true||!ID.test(v.id))throw Error("Invalid server receipt");return v;
+ }
+ const finish=async(v)=>{await clearPending();if(c.action==="create"||c.action==="edit")await clearComposer();if(!currentView(ticket,viewHash))return;if(v.state==="deleted"){location.hash="#/mine";return;}open(v);if(location.hash===pathFor(v))await render();};
+ box.append(button("Recover interrupted command",()=>void perform(async()=>{const v=await receipt();if(!currentView(ticket,viewHash))return;if(v){await finish(v);return;}if(!confirm("The server has no receipt. Retry this exact saved command?"))return;
+  try{await finish(await api("signals/commands","POST",c));}catch(e){const v=await receipt();if(v){await finish(v);return;}throw e;}
+ },ticket,viewHash)),button("Discard local pending command",()=>void perform(async()=>{if(!confirm("Discard the local retry record? Any already accepted server change remains."))return;await clearPending();await render();},ticket,viewHash)));
+ root.append(box);
+}
 function actions(s){
  const viewEpoch=epoch,viewHash=location.hash;
  const box=node("section",undefined,"signal-actions");
@@ -131,6 +162,7 @@ async function render(){
   else message("Guest browsing · sign in to publish.");
  }catch{if(!currentView(ticket,viewHash))return;message("420ID unavailable. Private drafts are hidden.");owner=false;return;}
  try{
+  await recoverPending(ticket,viewHash);if(!currentView(ticket,viewHash))return;
   const [kind,id,part]=route();
   if(kind==="new"||kind==="reply"||kind==="quote"){
    if(!owner){root.append(link("Open 420ID account","account.html#/me"));return;}

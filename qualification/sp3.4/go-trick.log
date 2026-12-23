@@ -1,0 +1,36 @@
+=== RUN   TestTrickFrozenVectors
+--- PASS: TestTrickFrozenVectors (0.00s)
+=== RUN   TestTrickFullHandParity
+=== RUN   TestTrickFullHandParity/ordered-0
+=== RUN   TestTrickFullHandParity/ordered-1
+=== RUN   TestTrickFullHandParity/ordered-2
+=== RUN   TestTrickFullHandParity/ordered-3
+=== RUN   TestTrickFullHandParity/seed-0
+=== RUN   TestTrickFullHandParity/seed-1
+=== RUN   TestTrickFullHandParity/seed-42
+=== RUN   TestTrickFullHandParity/seed-20261223
+=== RUN   TestTrickFullHandParity/seed-2147483648
+=== RUN   TestTrickFullHandParity/seed-4294967295
+--- PASS: TestTrickFullHandParity (0.12s)
+    --- PASS: TestTrickFullHandParity/ordered-0 (0.01s)
+    --- PASS: TestTrickFullHandParity/ordered-1 (0.01s)
+    --- PASS: TestTrickFullHandParity/ordered-2 (0.01s)
+    --- PASS: TestTrickFullHandParity/ordered-3 (0.01s)
+    --- PASS: TestTrickFullHandParity/seed-0 (0.01s)
+    --- PASS: TestTrickFullHandParity/seed-1 (0.01s)
+    --- PASS: TestTrickFullHandParity/seed-42 (0.01s)
+    --- PASS: TestTrickFullHandParity/seed-20261223 (0.01s)
+    --- PASS: TestTrickFullHandParity/seed-2147483648 (0.01s)
+    --- PASS: TestTrickFullHandParity/seed-4294967295 (0.01s)
+=== RUN   TestTrickMalformedInputs
+--- PASS: TestTrickMalformedInputs (0.00s)
+=== RUN   TestTrickIllegalCommands
+--- PASS: TestTrickIllegalCommands (0.00s)
+=== RUN   TestTrickOnlySpadesLead
+--- PASS: TestTrickOnlySpadesLead (0.00s)
+=== RUN   TestTrickForgedState
+--- PASS: TestTrickForgedState (0.00s)
+=== RUN   TestTrickProjectionIsolation
+--- PASS: TestTrickProjectionIsolation (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/packages/spadesdeck	0.125s

@@ -1,0 +1,677 @@
+﻿2026-12-23T22:07:25.3874264Z Current runner version: '2.338.2'
+2026-12-23T22:07:25.3891171Z ##[group]Runner Image Provisioner
+2026-12-23T22:07:25.3891819Z Hosted Compute Agent
+2026-12-23T22:07:25.3892241Z Version: 20261111.635
+2026-12-23T22:07:25.3892739Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-23T22:07:25.3893287Z Build Date: 2026-11-11T01:49:01Z
+2026-12-23T22:07:25.3893954Z Worker ID: {2c06ed74-2164-483c-b9f6-bbb827bd453b}
+2026-12-23T22:07:25.3894564Z Region: us-west-2
+2026-12-23T22:07:25.3894968Z Cloud: AWS
+2026-12-23T22:07:25.3895382Z ##[endgroup]
+2026-12-23T22:07:25.3896324Z ##[group]Operating System
+2026-12-23T22:07:25.3896754Z Ubuntu
+2026-12-23T22:07:25.3897143Z 24.04.5
+2026-12-23T22:07:25.3897503Z LTS
+2026-12-23T22:07:25.3897895Z ##[endgroup]
+2026-12-23T22:07:25.3898294Z ##[group]Runner Image
+2026-12-23T22:07:25.3898741Z Image: ubuntu-24.04
+2026-12-23T22:07:25.3899166Z Version: 20261129.29.1
+2026-12-23T22:07:25.3900325Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-23T22:07:25.3901562Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-23T22:07:25.3902313Z ##[endgroup]
+2026-12-23T22:07:25.3903136Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T22:07:25.3904747Z Contents: read
+2026-12-23T22:07:25.3905190Z Metadata: read
+2026-12-23T22:07:25.3905578Z ##[endgroup]
+2026-12-23T22:07:25.3906996Z Secret source: Actions
+2026-12-23T22:07:25.3907663Z Cache mode: write
+2026-12-23T22:07:25.3908166Z Prepare workflow directory
+2026-12-23T22:07:25.4131521Z Prepare all required actions
+2026-12-23T22:07:25.4181599Z Getting action download info
+2026-12-23T22:07:25.8813810Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-23T22:07:26.7545440Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-23T22:07:26.8912527Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-23T22:07:27.2382837Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-23T22:07:27.5257809Z Complete job name: verify-bong-goggles-web
+2026-12-23T22:07:27.5983777Z ##[group]Run actions/checkout@v4
+2026-12-23T22:07:27.5984259Z with:
+2026-12-23T22:07:27.5984519Z   fetch-depth: 2
+2026-12-23T22:07:27.5984868Z   repository: abvhiael/420-integrated-v0.1
+2026-12-23T22:07:27.5987182Z   token: ***
+2026-12-23T22:07:27.5987611Z   ssh-strict: true
+2026-12-23T22:07:27.5987882Z   ssh-user: git
+2026-12-23T22:07:27.5988167Z   persist-credentials: true
+2026-12-23T22:07:27.5988496Z   clean: true
+2026-12-23T22:07:27.5988790Z   sparse-checkout-cone-mode: true
+2026-12-23T22:07:27.5989101Z   fetch-tags: false
+2026-12-23T22:07:27.5989579Z   show-progress: true
+2026-12-23T22:07:27.5990235Z   lfs: false
+2026-12-23T22:07:27.5990681Z   submodules: false
+2026-12-23T22:07:27.5991155Z   set-safe-directory: true
+2026-12-23T22:07:27.5991573Z   allow-unsafe-pr-checkout: false
+2026-12-23T22:07:27.5992319Z ##[endgroup]
+2026-12-23T22:07:30.0028007Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-23T22:07:30.0029321Z ##[group]Getting Git version info
+2026-12-23T22:07:30.0030166Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-23T22:07:30.0030797Z [command]/usr/bin/git version
+2026-12-23T22:07:30.0866438Z git version 2.56.1
+2026-12-23T22:07:30.0879286Z ##[endgroup]
+2026-12-23T22:07:30.0890309Z Temporarily overriding HOME='/home/runner/work/_temp/47e6f1a4-6b16-47a0-a48d-7c679fdb87a4' before making global git config changes
+2026-12-23T22:07:30.0891423Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T22:07:30.0894403Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T22:07:30.1341627Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-23T22:07:30.1344111Z ##[group]Initializing the repository
+2026-12-23T22:07:30.1348160Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T22:07:30.1548613Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T22:07:30.1549314Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T22:07:30.1550139Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T22:07:30.1550542Z hint: call:
+2026-12-23T22:07:30.1550763Z hint:
+2026-12-23T22:07:30.1551126Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T22:07:30.1551440Z hint:
+2026-12-23T22:07:30.1551775Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T22:07:30.1552243Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T22:07:30.1552604Z hint:
+2026-12-23T22:07:30.1552867Z hint: 	git branch -m <name>
+2026-12-23T22:07:30.1553134Z hint:
+2026-12-23T22:07:30.1553516Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T22:07:30.1567684Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-23T22:07:30.1574723Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-23T22:07:30.1635320Z ##[endgroup]
+2026-12-23T22:07:30.1636009Z ##[group]Disabling automatic garbage collection
+2026-12-23T22:07:30.1637883Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T22:07:30.1659265Z ##[endgroup]
+2026-12-23T22:07:30.1664487Z ##[group]Setting up auth
+2026-12-23T22:07:30.1665206Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T22:07:30.1692059Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T22:07:30.2873750Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T22:07:30.2900519Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T22:07:30.3047091Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:07:30.3071422Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:07:30.3216302Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T22:07:30.3242090Z ##[endgroup]
+2026-12-23T22:07:30.3242612Z ##[group]Fetching the repository
+2026-12-23T22:07:30.3253301Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin +7f6e8635e5abdc9d4658a297ed28347a0de3b572:refs/remotes/origin/feat/spades-sp34-trick
+2026-12-23T22:08:25.7956629Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-23T22:08:25.7957312Z  * [new ref]           7f6e8635e5abdc9d4658a297ed28347a0de3b572 -> origin/feat/spades-sp34-trick
+2026-12-23T22:08:25.7974026Z ##[endgroup]
+2026-12-23T22:08:25.7974742Z ##[group]Determining the checkout info
+2026-12-23T22:08:25.7975304Z ##[endgroup]
+2026-12-23T22:08:25.7975830Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T22:08:25.8019988Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T22:08:25.8043622Z ##[group]Checking out the ref
+2026-12-23T22:08:25.8047153Z [command]/usr/bin/git checkout --progress --force -B feat/spades-sp34-trick refs/remotes/origin/feat/spades-sp34-trick
+2026-12-23T22:08:26.8374610Z Updating files:  12% (2722/21102)
+2026-12-23T22:08:26.9674507Z Updating files:  13% (2744/21102)
+2026-12-23T22:08:26.9920894Z Updating files:  14% (2955/21102)
+2026-12-23T22:08:27.0263381Z Updating files:  15% (3166/21102)
+2026-12-23T22:08:27.0770819Z Updating files:  16% (3377/21102)
+2026-12-23T22:08:27.0860284Z Updating files:  17% (3588/21102)
+2026-12-23T22:08:27.0934639Z Updating files:  18% (3799/21102)
+2026-12-23T22:08:27.0999251Z Updating files:  19% (4010/21102)
+2026-12-23T22:08:27.3951619Z Updating files:  20% (4221/21102)
+2026-12-23T22:08:27.7885049Z Updating files:  21% (4432/21102)
+2026-12-23T22:08:27.8234971Z Updating files:  22% (4643/21102)
+2026-12-23T22:08:28.0820557Z Updating files:  22% (4757/21102)
+2026-12-23T22:08:28.2728079Z Updating files:  23% (4854/21102)
+2026-12-23T22:08:28.3465326Z Updating files:  24% (5065/21102)
+2026-12-23T22:08:28.3501426Z Updating files:  25% (5276/21102)
+2026-12-23T22:08:28.3542650Z Updating files:  26% (5487/21102)
+2026-12-23T22:08:28.3800263Z Updating files:  27% (5698/21102)
+2026-12-23T22:08:28.3883792Z Updating files:  28% (5909/21102)
+2026-12-23T22:08:28.3943392Z Updating files:  29% (6120/21102)
+2026-12-23T22:08:28.4021376Z Updating files:  30% (6331/21102)
+2026-12-23T22:08:28.4090287Z Updating files:  31% (6542/21102)
+2026-12-23T22:08:28.4157187Z Updating files:  32% (6753/21102)
+2026-12-23T22:08:28.4205597Z Updating files:  33% (6964/21102)
+2026-12-23T22:08:28.4276636Z Updating files:  34% (7175/21102)
+2026-12-23T22:08:28.4361750Z Updating files:  35% (7386/21102)
+2026-12-23T22:08:28.4441359Z Updating files:  36% (7597/21102)
+2026-12-23T22:08:28.4893236Z Updating files:  37% (7808/21102)
+2026-12-23T22:08:28.4994929Z Updating files:  38% (8019/21102)
+2026-12-23T22:08:28.5237503Z Updating files:  39% (8230/21102)
+2026-12-23T22:08:28.5531044Z Updating files:  40% (8441/21102)
+2026-12-23T22:08:28.5623820Z Updating files:  41% (8652/21102)
+2026-12-23T22:08:28.5707778Z Updating files:  42% (8863/21102)
+2026-12-23T22:08:28.5780228Z Updating files:  43% (9074/21102)
+2026-12-23T22:08:28.5824156Z Updating files:  44% (9285/21102)
+2026-12-23T22:08:28.5883755Z Updating files:  45% (9496/21102)
+2026-12-23T22:08:28.5992672Z Updating files:  46% (9707/21102)
+2026-12-23T22:08:29.0281752Z Updating files:  47% (9918/21102)
+2026-12-23T22:08:29.0657858Z Updating files:  47% (10067/21102)
+2026-12-23T22:08:29.5127622Z Updating files:  48% (10129/21102)
+2026-12-23T22:08:29.5370429Z Updating files:  49% (10340/21102)
+2026-12-23T22:08:29.5462295Z Updating files:  50% (10551/21102)
+2026-12-23T22:08:29.5531058Z Updating files:  51% (10763/21102)
+2026-12-23T22:08:29.5671451Z Updating files:  52% (10974/21102)
+2026-12-23T22:08:29.6408192Z Updating files:  53% (11185/21102)
+2026-12-23T22:08:29.6451779Z Updating files:  54% (11396/21102)
+2026-12-23T22:08:29.6539553Z Updating files:  55% (11607/21102)
+2026-12-23T22:08:29.6643674Z Updating files:  56% (11818/21102)
+2026-12-23T22:08:29.6737473Z Updating files:  57% (12029/21102)
+2026-12-23T22:08:29.6809814Z Updating files:  58% (12240/21102)
+2026-12-23T22:08:29.6903533Z Updating files:  59% (12451/21102)
+2026-12-23T22:08:29.7024501Z Updating files:  60% (12662/21102)
+2026-12-23T22:08:29.7096178Z Updating files:  61% (12873/21102)
+2026-12-23T22:08:29.7208978Z Updating files:  62% (13084/21102)
+2026-12-23T22:08:29.7310116Z Updating files:  63% (13295/21102)
+2026-12-23T22:08:29.9948416Z Updating files:  64% (13506/21102)
+2026-12-23T22:08:30.3179045Z Updating files:  64% (13583/21102)
+2026-12-23T22:08:30.3241924Z Updating files:  65% (13717/21102)
+2026-12-23T22:08:30.3689916Z Updating files:  66% (13928/21102)
+2026-12-23T22:08:30.3771227Z Updating files:  67% (14139/21102)
+2026-12-23T22:08:30.4250213Z Updating files:  68% (14350/21102)
+2026-12-23T22:08:30.4360106Z Updating files:  69% (14561/21102)
+2026-12-23T22:08:30.4420949Z Updating files:  70% (14772/21102)
+2026-12-23T22:08:30.4475839Z Updating files:  71% (14983/21102)
+2026-12-23T22:08:30.4541156Z Updating files:  72% (15194/21102)
+2026-12-23T22:08:30.4671359Z Updating files:  73% (15405/21102)
+2026-12-23T22:08:30.4742557Z Updating files:  74% (15616/21102)
+2026-12-23T22:08:30.4799760Z Updating files:  75% (15827/21102)
+2026-12-23T22:08:30.5384891Z Updating files:  76% (16038/21102)
+2026-12-23T22:08:30.6163100Z Updating files:  77% (16249/21102)
+2026-12-23T22:08:30.6511747Z Updating files:  78% (16460/21102)
+2026-12-23T22:08:30.6562585Z Updating files:  79% (16671/21102)
+2026-12-23T22:08:30.6632177Z Updating files:  80% (16882/21102)
+2026-12-23T22:08:30.7590993Z Updating files:  81% (17093/21102)
+2026-12-23T22:08:30.7660817Z Updating files:  82% (17304/21102)
+2026-12-23T22:08:30.7733087Z Updating files:  83% (17515/21102)
+2026-12-23T22:08:30.7808009Z Updating files:  84% (17726/21102)
+2026-12-23T22:08:30.7880162Z Updating files:  85% (17937/21102)
+2026-12-23T22:08:30.7942424Z Updating files:  86% (18148/21102)
+2026-12-23T22:08:30.8008627Z Updating files:  87% (18359/21102)
+2026-12-23T22:08:30.8082671Z Updating files:  88% (18570/21102)
+2026-12-23T22:08:30.8157374Z Updating files:  89% (18781/21102)
+2026-12-23T22:08:30.8255091Z Updating files:  90% (18992/21102)
+2026-12-23T22:08:30.8288277Z Updating files:  90% (19087/21102)
+2026-12-23T22:08:30.8358092Z Updating files:  91% (19203/21102)
+2026-12-23T22:08:30.8425063Z Updating files:  92% (19414/21102)
+2026-12-23T22:08:30.8812113Z Updating files:  93% (19625/21102)
+2026-12-23T22:08:30.8850284Z Updating files:  94% (19836/21102)
+2026-12-23T22:08:30.8971082Z Updating files:  95% (20047/21102)
+2026-12-23T22:08:30.9029851Z Updating files:  96% (20258/21102)
+2026-12-23T22:08:30.9103038Z Updating files:  97% (20469/21102)
+2026-12-23T22:08:30.9504709Z Updating files:  98% (20680/21102)
+2026-12-23T22:08:30.9798280Z Updating files:  99% (20891/21102)
+2026-12-23T22:08:30.9799025Z Updating files: 100% (21102/21102)
+2026-12-23T22:08:30.9799555Z Updating files: 100% (21102/21102), done.
+2026-12-23T22:08:31.0048963Z Switched to a new branch 'feat/spades-sp34-trick'
+2026-12-23T22:08:31.0049940Z branch 'feat/spades-sp34-trick' set up to track 'origin/feat/spades-sp34-trick'.
+2026-12-23T22:08:31.0258955Z ##[endgroup]
+2026-12-23T22:08:31.0303100Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T22:08:31.0323806Z 7f6e8635e5abdc9d4658a297ed28347a0de3b572
+2026-12-23T22:08:31.0520307Z ##[group]Run python3 - <<'PY'
+2026-12-23T22:08:31.0520770Z [36;1mpython3 - <<'PY'[0m
+2026-12-23T22:08:31.0521073Z [36;1mimport os,re,subprocess[0m
+2026-12-23T22:08:31.0521382Z [36;1mbase,head=os.environ['BASE'],os.environ['HEAD'][0m
+2026-12-23T22:08:31.0522817Z [36;1mallowed={'bong-goggles/web/core/spades-art.json','bong-goggles/web/core/spades-art.js','bong-goggles/web/scripts/spades-art-publish.mjs','bong-goggles/web/scripts/qualify-spades-art.mjs','bong-goggles/web/scripts/verify-account-social-output.mjs','bong-goggles/web/scripts/qualify-sp1-runtime-verifier.mjs','bong-goggles/web/scripts/build.mjs','bong-goggles/web/scripts/qualify-web.mjs','docs/games/classics/SP-1-QUALIFICATION.md','.github/workflows/bong-goggles-web.yml'}[0m
+2026-12-23T22:08:31.0524385Z [36;1mscoped=False[0m
+2026-12-23T22:08:31.0524907Z [36;1mif os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):[0m
+2026-12-23T22:08:31.0525512Z [36;1m  try:[0m
+2026-12-23T22:08:31.0525894Z [36;1m    paths=subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines()[0m
+2026-12-23T22:08:31.0527249Z [36;1m    scoped=bool(paths) and ('bong-goggles/web/core/spades-art.json' in paths or (base=='fd5df521e0e092827ffc826ec27280cf75009746' and set(paths)=={'bong-goggles/web/scripts/verify-account-social-output.mjs','bong-goggles/web/scripts/qualify-sp1-runtime-verifier.mjs','.github/workflows/bong-goggles-web.yml'})) and all(p in allowed or p.startswith('bong-goggles/web/assets/games/spades/') for p in paths)[0m
+2026-12-23T22:08:31.0528471Z [36;1m    # Shared files must exactly match the approved SP-1 additions.[0m
+2026-12-23T22:08:31.0528811Z [36;1m    if scoped:[0m
+2026-12-23T22:08:31.0530124Z [36;1m      for p,before_sha,after_sha in [["bong-goggles/web/scripts/build.mjs","3ce8ae4140ed624c643b54cee526c3804308620d","bf78b9bb6b933ceb107cd30185457ac485581fe6"],["bong-goggles/web/scripts/qualify-web.mjs","531c126d4105a838d6bda8c2413c478fd04d3c36","c33240a113f4e34e3658d12eba302d2e2e251757"],["bong-goggles/web/scripts/verify-account-social-output.mjs","53031833f888df82c12af13a72ba1c3fcd22a7c9","03d3d8098ca8065478c9ce4a337ac36c64e118fa"]]:[0m
+2026-12-23T22:08:31.0531600Z [36;1m        if p in paths:[0m
+2026-12-23T22:08:31.0532198Z [36;1m          scoped=scoped and subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()==before_sha and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==after_sha[0m
+2026-12-23T22:08:31.0532899Z [36;1m  except (ValueError,subprocess.CalledProcessError):[0m
+2026-12-23T22:08:31.0533220Z [36;1m    scoped=False[0m
+2026-12-23T22:08:31.0533696Z [36;1mwith open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')[0m
+2026-12-23T22:08:31.0534164Z [36;1mprint('SP-1 isolated artwork scope:',scoped)[0m
+2026-12-23T22:08:31.0534477Z [36;1mPY[0m
+2026-12-23T22:08:31.5020854Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:08:31.5021161Z env:
+2026-12-23T22:08:31.5021503Z   EVENT: push
+2026-12-23T22:08:31.5021758Z   BASE: 30f21c0c498c940399bb5869b42b53acb8390f56
+2026-12-23T22:08:31.5022061Z   HEAD: 7f6e8635e5abdc9d4658a297ed28347a0de3b572
+2026-12-23T22:08:31.5022343Z ##[endgroup]
+2026-12-23T22:08:31.5330669Z SP-1 isolated artwork scope: False
+2026-12-23T22:08:31.5444042Z ##[group]Run python3 - <<'PY'
+2026-12-23T22:08:31.5444382Z [36;1mpython3 - <<'PY'[0m
+2026-12-23T22:08:31.5444640Z [36;1mimport os,re,subprocess[0m
+2026-12-23T22:08:31.5444932Z [36;1mbase,head=os.environ['BASE'],os.environ['HEAD'][0m
+2026-12-23T22:08:31.5446110Z [36;1mallowed=set(["bong-goggles/web/core/spades.css","bong-goggles/web/app.js","bong-goggles/web/core/games-ui.js","bong-goggles/web/index.html","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/spades-tabletop.test.js","bong-goggles/web/scripts/qualify-sp2-browser.mjs","docs/games/classics/SP-2-TABLETOP.md","bong-goggles/web/core/spades-tabletop.js",".github/workflows/bong-goggles-web.yml"])[0m
+2026-12-23T22:08:31.5447244Z [36;1mscoped=False[0m
+2026-12-23T22:08:31.5447467Z [36;1mretry=False[0m
+2026-12-23T22:08:31.5447926Z [36;1mif os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):[0m
+2026-12-23T22:08:31.5448338Z [36;1m  try:[0m
+2026-12-23T22:08:31.5448774Z [36;1m    paths=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())[0m
+2026-12-23T22:08:31.5450196Z [36;1m    retry=(base=='f4ae003cfadd71a19b3f4d2e189e9a002e6915f1' and paths=={'.github/workflows/bong-goggles-web.yml','qualification/sp2/51421070583-158889528419.log','qualification/sp2/INITIAL-QUALIFICATION.json'} and subprocess.check_output(['git','rev-parse',base+':bong-goggles/web'],text=True).strip()==subprocess.check_output(['git','rev-parse',head+':bong-goggles/web'],text=True).strip())[0m
+2026-12-23T22:08:31.5451280Z [36;1m    scoped=paths==allowed[0m
+2026-12-23T22:08:31.5452655Z [36;1m    for p,old,new in [["bong-goggles/web/app.js","fb131f12d6b2b378e1e866f2c24e0cc35edf9ee7","8820649cf042a84bf5474aa472bb4cf462044f30"],["bong-goggles/web/core/games-ui.js","9bf1daaf413945428e9a11f9572d745d6c573016","ac1973594f6e0bf0663ae609765f8e99fb2811ed"],["bong-goggles/web/index.html","ee0251fe0282a295853288bba273f82a2572969a","d4c366efeeccac73b33b664f05d024c8d6f5807e"],["bong-goggles/web/scripts/qualify-web.mjs","c33240a113f4e34e3658d12eba302d2e2e251757","44a028a60283fabe8876574c435e8e1d5d461c59"]]:[0m
+2026-12-23T22:08:31.5454058Z [36;1m      if scoped:[0m
+2026-12-23T22:08:31.5454614Z [36;1m        scoped=subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()==old and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==new[0m
+2026-12-23T22:08:31.5455324Z [36;1m  except (ValueError,subprocess.CalledProcessError):[0m
+2026-12-23T22:08:31.5455645Z [36;1m    scoped=False[0m
+2026-12-23T22:08:31.5455873Z [36;1m    retry=False[0m
+2026-12-23T22:08:31.5456144Z [36;1mwith open(os.environ['GITHUB_OUTPUT'],'a') as f:[0m
+2026-12-23T22:08:31.5456460Z [36;1m  f.write('isolated='+str(scoped or retry).lower()+'\n')[0m
+2026-12-23T22:08:31.5456915Z [36;1m  f.write('browser_retry='+str(retry).lower()+'\n')[0m
+2026-12-23T22:08:31.5457300Z [36;1mprint('SP-2 isolated tabletop scope:',scoped,'browser-only retry:',retry)[0m
+2026-12-23T22:08:31.5457627Z [36;1mPY[0m
+2026-12-23T22:08:31.5484348Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:08:31.5484659Z env:
+2026-12-23T22:08:31.5484897Z   EVENT: push
+2026-12-23T22:08:31.5485404Z   BASE: 30f21c0c498c940399bb5869b42b53acb8390f56
+2026-12-23T22:08:31.5485685Z   HEAD: 7f6e8635e5abdc9d4658a297ed28347a0de3b572
+2026-12-23T22:08:31.5485926Z ##[endgroup]
+2026-12-23T22:08:31.5745705Z SP-2 isolated tabletop scope: False browser-only retry: False
+2026-12-23T22:08:31.5838946Z ##[group]Run python3 - <<'PY'
+2026-12-23T22:08:31.5839260Z [36;1mpython3 - <<'PY'[0m
+2026-12-23T22:08:31.5839697Z [36;1mimport os,re,subprocess[0m
+2026-12-23T22:08:31.5839983Z [36;1mbase,head=os.environ['BASE'],os.environ['HEAD'][0m
+2026-12-23T22:08:31.5840274Z [36;1mscoped=False[0m
+2026-12-23T22:08:31.5841265Z [36;1mallowed=set([".github/workflows/bong-goggles-web.yml","bong-goggles/web/core/spades-deck.js","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/spades-deck.test.js","docs/games/classics/SP-3.2-DECK.md","docs/games/classics/spades/spades-v1-deal-vectors.json","packages/spadesdeck/deck.go","packages/spadesdeck/deck_test.go"])[0m
+2026-12-23T22:08:31.5842424Z [36;1mif os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):[0m
+2026-12-23T22:08:31.5842834Z [36;1m  try:[0m
+2026-12-23T22:08:31.5843260Z [36;1m    changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())[0m
+2026-12-23T22:08:31.5843708Z [36;1m    scoped=changed==allowed[0m
+2026-12-23T22:08:31.5843947Z [36;1m    if scoped:[0m
+2026-12-23T22:08:31.5844216Z [36;1m      p='bong-goggles/web/scripts/qualify-web.mjs'[0m
+2026-12-23T22:08:31.5844988Z [36;1m      scoped=subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()=='44a028a60283fabe8876574c435e8e1d5d461c59' and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()=='1369099deb0ad5f68c4b44e08a10430baa265a15'[0m
+2026-12-23T22:08:31.5846890Z [36;1m      for p,expected in [["bong-goggles/web/core/spades-deck.js","391e20ab8d17c500054610bfd94f4dc7b177fee4"],["bong-goggles/web/test/spades-deck.test.js","8129c3a8997e3d1a277734d7240322991091c092"],["docs/games/classics/SP-3.2-DECK.md","3c13832792f31e550860615193978ffd2a8de662"],["docs/games/classics/spades/spades-v1-deal-vectors.json","043bc72987a21b8000f3ed9aff7e368d2e9bd1d9"],["packages/spadesdeck/deck.go","0b043cbc5192b6dd2b5c76c356b6b32b88d0331e"],["packages/spadesdeck/deck_test.go","23ce2227ff04a50d5d7aaae27998da7c76349bc5"]]:[0m
+2026-12-23T22:08:31.5848436Z [36;1m        scoped=scoped and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==expected[0m
+2026-12-23T22:08:31.5848911Z [36;1m  except (ValueError,subprocess.CalledProcessError):[0m
+2026-12-23T22:08:31.5849254Z [36;1m    scoped=False[0m
+2026-12-23T22:08:31.5849736Z [36;1mwith open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')[0m
+2026-12-23T22:08:31.5850151Z [36;1mprint('SP-3.2 isolated deck scope:',scoped)[0m
+2026-12-23T22:08:31.5850414Z [36;1mPY[0m
+2026-12-23T22:08:31.5875316Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:08:31.5875551Z env:
+2026-12-23T22:08:31.5875742Z   EVENT: push
+2026-12-23T22:08:31.5875975Z   BASE: 30f21c0c498c940399bb5869b42b53acb8390f56
+2026-12-23T22:08:31.5876260Z   HEAD: 7f6e8635e5abdc9d4658a297ed28347a0de3b572
+2026-12-23T22:08:31.5876559Z ##[endgroup]
+2026-12-23T22:08:31.6139184Z SP-3.2 isolated deck scope: False
+2026-12-23T22:08:31.6255503Z ##[group]Run python3 - <<'PY'
+2026-12-23T22:08:31.6255953Z [36;1mpython3 - <<'PY'[0m
+2026-12-23T22:08:31.6256263Z [36;1mimport os,re,subprocess[0m
+2026-12-23T22:08:31.6256653Z [36;1mbase,head=os.environ['BASE'],os.environ['HEAD'][0m
+2026-12-23T22:08:31.6257070Z [36;1mscoped=False[0m
+2026-12-23T22:08:31.6258092Z [36;1mallowed=set([".github/workflows/bong-goggles-web.yml","bong-goggles/web/core/spades-bidding.js","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/spades-bidding.test.js","docs/games/classics/SP-3.3-BIDDING.md","docs/games/classics/spades/spades-v1-bidding-vectors.json","packages/spadesdeck/bidding.go","packages/spadesdeck/bidding_test.go"])[0m
+2026-12-23T22:08:31.6259344Z [36;1mif os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):[0m
+2026-12-23T22:08:31.6259991Z [36;1m  try:[0m
+2026-12-23T22:08:31.6260527Z [36;1m    changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())[0m
+2026-12-23T22:08:31.6260947Z [36;1m    scoped=changed==allowed[0m
+2026-12-23T22:08:31.6261214Z [36;1m    if scoped:[0m
+2026-12-23T22:08:31.6261486Z [36;1m      p='bong-goggles/web/scripts/qualify-web.mjs'[0m
+2026-12-23T22:08:31.6262128Z [36;1m      scoped=subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()=='1369099deb0ad5f68c4b44e08a10430baa265a15'[0m
+2026-12-23T22:08:31.6264047Z [36;1m      for p,expected in [["bong-goggles/web/core/spades-bidding.js","37d635b90fe4ecf05ce1435bd0fffd927dbee90d"],["bong-goggles/web/scripts/qualify-web.mjs","a5c98c0998edd80178ad11e41f5afa4c49c211b3"],["bong-goggles/web/test/spades-bidding.test.js","b306cba40ed7227b72900272eb24e1ec6247ee9f"],["docs/games/classics/SP-3.3-BIDDING.md","d7f4c04bef61b3223174a82266a36af698a384de"],["docs/games/classics/spades/spades-v1-bidding-vectors.json","ffbdf222a65df226f1437b471177f742fdca0b1f"],["packages/spadesdeck/bidding.go","14685b2f40e716ccec43e687e0153a3ebcd51424"],["packages/spadesdeck/bidding_test.go","c13cb57710feca2e585e6734a11d57e98061b28a"]]:[0m
+2026-12-23T22:08:31.6265965Z [36;1m        scoped=scoped and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==expected[0m
+2026-12-23T22:08:31.6266479Z [36;1m  except (ValueError,subprocess.CalledProcessError):[0m
+2026-12-23T22:08:31.6266794Z [36;1m    scoped=False[0m
+2026-12-23T22:08:31.6267173Z [36;1mwith open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')[0m
+2026-12-23T22:08:31.6267587Z [36;1mprint('SP-3.3 isolated bidding scope:',scoped)[0m
+2026-12-23T22:08:31.6267870Z [36;1mPY[0m
+2026-12-23T22:08:31.6292642Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:08:31.6292968Z env:
+2026-12-23T22:08:31.6293197Z   EVENT: push
+2026-12-23T22:08:31.6293500Z   BASE: 30f21c0c498c940399bb5869b42b53acb8390f56
+2026-12-23T22:08:31.6293832Z   HEAD: 7f6e8635e5abdc9d4658a297ed28347a0de3b572
+2026-12-23T22:08:31.6294150Z ##[endgroup]
+2026-12-23T22:08:31.6518320Z SP-3.3 isolated bidding scope: False
+2026-12-23T22:08:31.6608033Z ##[group]Run python3 - <<'PY'
+2026-12-23T22:08:31.6608387Z [36;1mpython3 - <<'PY'[0m
+2026-12-23T22:08:31.6608660Z [36;1mimport os,re,subprocess[0m
+2026-12-23T22:08:31.6608934Z [36;1mbase,head=os.environ['BASE'],os.environ['HEAD'][0m
+2026-12-23T22:08:31.6609228Z [36;1mscoped=False[0m
+2026-12-23T22:08:31.6610470Z [36;1mallowed=set([".github/workflows/bong-goggles-web.yml","bong-goggles/web/core/spades-trick.js","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/spades-trick.test.js","docs/games/classics/SP-3.4-TRICK.md","docs/games/classics/spades/spades-v1-trick-vectors.json","packages/spadesdeck/trick.go","packages/spadesdeck/trick_test.go"])[0m
+2026-12-23T22:08:31.6611629Z [36;1mif os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):[0m
+2026-12-23T22:08:31.6612062Z [36;1m  try:[0m
+2026-12-23T22:08:31.6612468Z [36;1m    changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())[0m
+2026-12-23T22:08:31.6612887Z [36;1m    scoped=changed==allowed[0m
+2026-12-23T22:08:31.6613121Z [36;1m    if scoped:[0m
+2026-12-23T22:08:31.6613382Z [36;1m      p='bong-goggles/web/scripts/qualify-web.mjs'[0m
+2026-12-23T22:08:31.6613991Z [36;1m      scoped=subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()=='a5c98c0998edd80178ad11e41f5afa4c49c211b3'[0m
+2026-12-23T22:08:31.6615991Z [36;1m      for p,expected in [["bong-goggles/web/core/spades-trick.js","f7c2bcd3e00940c6e9145bbbc2a54f111fc68d58"],["bong-goggles/web/scripts/qualify-web.mjs","722ab4f9a6aec2cae793acba019d56d1e83d3354"],["bong-goggles/web/test/spades-trick.test.js","828baad7905b1793fa7ea1eb387b971cdc696aa6"],["docs/games/classics/SP-3.4-TRICK.md","0127521c463941db434d88075293ab641ead8ace"],["docs/games/classics/spades/spades-v1-trick-vectors.json","f28523afbc18d881d32029ec9e98d887f0723cf6"],["packages/spadesdeck/trick.go","4c2ffe3a73a9b004d6b35bdd5219c502c27d67f7"],["packages/spadesdeck/trick_test.go","0122341c80e16b1a8116f82399731c318937018f"]]:[0m
+2026-12-23T22:08:31.6617780Z [36;1m        scoped=scoped and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==expected[0m
+2026-12-23T22:08:31.6618249Z [36;1m  except (ValueError,subprocess.CalledProcessError):[0m
+2026-12-23T22:08:31.6618632Z [36;1m    scoped=False[0m
+2026-12-23T22:08:31.6618982Z [36;1mwith open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')[0m
+2026-12-23T22:08:31.6619486Z [36;1mprint('SP-3.4 isolated trick scope:',scoped)[0m
+2026-12-23T22:08:31.6619786Z [36;1mPY[0m
+2026-12-23T22:08:31.6640776Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:08:31.6641015Z env:
+2026-12-23T22:08:31.6641194Z   EVENT: push
+2026-12-23T22:08:31.6641447Z   BASE: 30f21c0c498c940399bb5869b42b53acb8390f56
+2026-12-23T22:08:31.6641770Z   HEAD: 7f6e8635e5abdc9d4658a297ed28347a0de3b572
+2026-12-23T22:08:31.6642025Z ##[endgroup]
+2026-12-23T22:08:31.7007376Z SP-3.4 isolated trick scope: True
+2026-12-23T22:08:31.7197824Z ##[group]Run actions/setup-node@v4
+2026-12-23T22:08:31.7198110Z with:
+2026-12-23T22:08:31.7198318Z   node-version: 22
+2026-12-23T22:08:31.7198570Z   always-auth: false
+2026-12-23T22:08:31.7198815Z   check-latest: false
+2026-12-23T22:08:31.7200997Z   token: ***
+2026-12-23T22:08:31.7201231Z ##[endgroup]
+2026-12-23T22:08:31.9299068Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-23T22:08:31.9303707Z (node:2138) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T22:08:31.9304343Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T22:08:31.9306333Z ##[group]Environment details
+2026-12-23T22:08:34.5750126Z node: v22.23.5
+2026-12-23T22:08:34.5750420Z npm: 10.9.9
+2026-12-23T22:08:34.5750603Z yarn: 1.22.22
+2026-12-23T22:08:34.5751724Z ##[endgroup]
+2026-12-23T22:08:34.5835622Z ##[group]Run npm install --no-audit --no-fund
+2026-12-23T22:08:34.5835885Z [36;1mnpm install --no-audit --no-fund[0m
+2026-12-23T22:08:34.6495208Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:08:34.6495431Z ##[endgroup]
+2026-12-23T22:08:36.2588962Z 
+2026-12-23T22:08:36.2594630Z added 11 packages in 2s
+2026-12-23T22:08:36.2788883Z ##[group]Run npm run check
+2026-12-23T22:08:36.2789117Z [36;1mnpm run check[0m
+2026-12-23T22:08:36.2816794Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:08:36.2816992Z ##[endgroup]
+2026-12-23T22:08:36.3513120Z 
+2026-12-23T22:08:36.3513757Z > @420integrated/bong-goggles-web@0.1.0 check
+2026-12-23T22:08:36.3514069Z > node scripts/check.mjs
+2026-12-23T22:08:36.3514184Z 
+2026-12-23T22:08:36.3956393Z Bong Goggles web static checks passed
+2026-12-23T22:08:36.4115174Z ##[group]Run set -euo pipefail
+2026-12-23T22:08:36.4115404Z [36;1mset -euo pipefail[0m
+2026-12-23T22:08:36.4115598Z [36;1mmkdir -p qualification/sp3.4[0m
+2026-12-23T22:08:36.4115860Z [36;1mgit rev-parse HEAD > qualification/sp3.4/source-sha.txt[0m
+2026-12-23T22:08:36.4116267Z [36;1mnode --test bong-goggles/web/test/spades-trick.test.js | tee qualification/sp3.4/js-trick.log[0m
+2026-12-23T22:08:36.4142587Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:08:36.4142797Z ##[endgroup]
+2026-12-23T22:08:36.4555724Z TAP version 13
+2026-12-23T22:08:36.6423220Z # Subtest: frozen legal card and winner vectors
+2026-12-23T22:08:36.6427139Z ok 1 - frozen legal card and winner vectors
+2026-12-23T22:08:36.6427713Z   ---
+2026-12-23T22:08:36.6428113Z   duration_ms: 1.18382
+2026-12-23T22:08:36.6428524Z   type: 'test'
+2026-12-23T22:08:36.6428829Z   ...
+2026-12-23T22:08:36.6429336Z # Subtest: ten full-hand reference transcripts and every intermediate state
+2026-12-23T22:08:36.6430559Z ok 2 - ten full-hand reference transcripts and every intermediate state
+2026-12-23T22:08:36.6431053Z   ---
+2026-12-23T22:08:36.6431343Z   duration_ms: 147.198449
+2026-12-23T22:08:36.6431649Z   type: 'test'
+2026-12-23T22:08:36.6431927Z   ...
+2026-12-23T22:08:36.6432819Z # Subtest: strict rejection of malformed cards, hands, led suits and trick lengths
+2026-12-23T22:08:36.6434904Z ok 3 - strict rejection of malformed cards, hands, led suits and trick lengths
+2026-12-23T22:08:36.6435410Z   ---
+2026-12-23T22:08:36.6437790Z   duration_ms: 0.253785
+2026-12-23T22:08:36.6438204Z   type: 'test'
+2026-12-23T22:08:36.6438414Z   ...
+2026-12-23T22:08:36.6438885Z # Subtest: rejects out-of-turn, not-owned, unbroken lead, revoke, replay and incomplete bidding
+2026-12-23T22:08:36.6439728Z ok 4 - rejects out-of-turn, not-owned, unbroken lead, revoke, replay and incomplete bidding
+2026-12-23T22:08:36.6440084Z   ---
+2026-12-23T22:08:36.6440313Z   duration_ms: 0.850777
+2026-12-23T22:08:36.6440489Z   type: 'test'
+2026-12-23T22:08:36.6440647Z   ...
+2026-12-23T22:08:36.6442619Z # Subtest: all-spade opening exception, trump break and highest trump
+2026-12-23T22:08:36.6443376Z ok 5 - all-spade opening exception, trump break and highest trump
+2026-12-23T22:08:36.6443822Z   ---
+2026-12-23T22:08:36.6444107Z   duration_ms: 0.467913
+2026-12-23T22:08:36.6444427Z   type: 'test'
+2026-12-23T22:08:36.6444762Z   ...
+2026-12-23T22:08:36.6445319Z # Subtest: forged replay, hands, counts, winner, phase, leader and broken state rejected
+2026-12-23T22:08:36.6446028Z ok 6 - forged replay, hands, counts, winner, phase, leader and broken state rejected
+2026-12-23T22:08:36.6446475Z   ---
+2026-12-23T22:08:36.6446743Z   duration_ms: 1.428333
+2026-12-23T22:08:36.6447028Z   type: 'test'
+2026-12-23T22:08:36.6447283Z   ...
+2026-12-23T22:08:36.6447755Z # Subtest: public per-seat projection, no unplayed opponent cards and no aliasing
+2026-12-23T22:08:36.6448429Z ok 7 - public per-seat projection, no unplayed opponent cards and no aliasing
+2026-12-23T22:08:36.6448822Z   ---
+2026-12-23T22:08:36.6449051Z   duration_ms: 3.440234
+2026-12-23T22:08:36.6449331Z   type: 'test'
+2026-12-23T22:08:36.6449863Z   ...
+2026-12-23T22:08:36.6484425Z 1..7
+2026-12-23T22:08:36.6484686Z # tests 7
+2026-12-23T22:08:36.6484898Z # suites 0
+2026-12-23T22:08:36.6485095Z # pass 7
+2026-12-23T22:08:36.6485264Z # fail 0
+2026-12-23T22:08:36.6485537Z # cancelled 0
+2026-12-23T22:08:36.6485770Z # skipped 0
+2026-12-23T22:08:36.6485984Z # todo 0
+2026-12-23T22:08:36.6486212Z # duration_ms 202.130106
+2026-12-23T22:08:36.6565486Z ##[group]Run actions/setup-go@v5
+2026-12-23T22:08:36.6565673Z with:
+2026-12-23T22:08:36.6565824Z   go-version-file: go.mod
+2026-12-23T22:08:36.6566005Z   cache: false
+2026-12-23T22:08:36.6566158Z   check-latest: false
+2026-12-23T22:08:36.6568181Z   token: ***
+2026-12-23T22:08:36.6568332Z ##[endgroup]
+2026-12-23T22:08:36.7520030Z Setup go version spec 1.23
+2026-12-23T22:08:36.7854461Z Attempting to download 1.23...
+2026-12-23T22:08:36.8055461Z (node:2224) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T22:08:36.8056235Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T22:08:37.4161702Z matching 1.23...
+2026-12-23T22:08:37.4178458Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-23T22:08:37.9404532Z Extracting Go...
+2026-12-23T22:08:37.9512169Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/3c56f0ab-fb17-4321-aab7-292cbe88334b -f /home/runner/work/_temp/e1d0841e-de58-4108-b039-87fe04e3ea93
+2026-12-23T22:08:39.4159871Z Successfully extracted go to /home/runner/work/_temp/3c56f0ab-fb17-4321-aab7-292cbe88334b
+2026-12-23T22:08:39.4160264Z Adding to the cache ...
+2026-12-23T22:08:42.2945949Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-23T22:08:42.2946697Z Added go to the path
+2026-12-23T22:08:42.2949147Z Successfully set up Go version 1.23
+2026-12-23T22:08:42.3093163Z go version go1.23.12 linux/amd64
+2026-12-23T22:08:42.3093373Z 
+2026-12-23T22:08:42.3093739Z ##[group]go env
+2026-12-23T22:08:43.4487183Z GO111MODULE=''
+2026-12-23T22:08:43.4487484Z GOARCH='amd64'
+2026-12-23T22:08:43.4487673Z GOBIN=''
+2026-12-23T22:08:43.4487954Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-23T22:08:43.4488274Z GOENV='/home/runner/.config/go/env'
+2026-12-23T22:08:43.4488510Z GOEXE=''
+2026-12-23T22:08:43.4488688Z GOEXPERIMENT=''
+2026-12-23T22:08:43.4488915Z GOFLAGS=''
+2026-12-23T22:08:43.4489122Z GOHOSTARCH='amd64'
+2026-12-23T22:08:43.4489323Z GOHOSTOS='linux'
+2026-12-23T22:08:43.4489748Z GOINSECURE=''
+2026-12-23T22:08:43.4490000Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-23T22:08:43.4490260Z GONOPROXY=''
+2026-12-23T22:08:43.4490437Z GONOSUMDB=''
+2026-12-23T22:08:43.4490607Z GOOS='linux'
+2026-12-23T22:08:43.4491046Z GOPATH='/home/runner/go'
+2026-12-23T22:08:43.4491311Z GOPRIVATE=''
+2026-12-23T22:08:43.4491599Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-23T22:08:43.4491942Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-23T22:08:43.4492243Z GOSUMDB='sum.golang.org'
+2026-12-23T22:08:43.4492461Z GOTMPDIR=''
+2026-12-23T22:08:43.4492675Z GOTOOLCHAIN='auto'
+2026-12-23T22:08:43.4493044Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-23T22:08:43.4493382Z GOVCS=''
+2026-12-23T22:08:43.4493653Z GOVERSION='go1.23.12'
+2026-12-23T22:08:43.4493859Z GODEBUG=''
+2026-12-23T22:08:43.4494067Z GOTELEMETRY='local'
+2026-12-23T22:08:43.4494622Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-23T22:08:43.4495125Z GCCGO='gccgo'
+2026-12-23T22:08:43.4495349Z GOAMD64='v1'
+2026-12-23T22:08:43.4495547Z AR='ar'
+2026-12-23T22:08:43.4495724Z CC='gcc'
+2026-12-23T22:08:43.4495898Z CXX='g++'
+2026-12-23T22:08:43.4496096Z CGO_ENABLED='1'
+2026-12-23T22:08:43.4496490Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-23T22:08:43.4496873Z GOWORK=''
+2026-12-23T22:08:43.4497087Z CGO_CFLAGS='-O2 -g'
+2026-12-23T22:08:43.4497298Z CGO_CPPFLAGS=''
+2026-12-23T22:08:43.4497512Z CGO_CXXFLAGS='-O2 -g'
+2026-12-23T22:08:43.4497721Z CGO_FFLAGS='-O2 -g'
+2026-12-23T22:08:43.4497923Z CGO_LDFLAGS='-O2 -g'
+2026-12-23T22:08:43.4498153Z PKG_CONFIG='pkg-config'
+2026-12-23T22:08:43.4498902Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2019474516=/tmp/go-build -gno-record-gcc-switches'
+2026-12-23T22:08:43.4499589Z 
+2026-12-23T22:08:43.4500009Z ##[endgroup]
+2026-12-23T22:08:43.4621030Z ##[group]Run set -euo pipefail
+2026-12-23T22:08:43.4621262Z [36;1mset -euo pipefail[0m
+2026-12-23T22:08:43.4621592Z [36;1mgo test -count=1 -v -run '^TestTrick' ./packages/spadesdeck | tee qualification/sp3.4/go-trick.log[0m
+2026-12-23T22:08:43.4650284Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:08:43.4650493Z ##[endgroup]
+2026-12-23T22:08:48.1662454Z === RUN   TestTrickFrozenVectors
+2026-12-23T22:08:48.1663560Z --- PASS: TestTrickFrozenVectors (0.00s)
+2026-12-23T22:08:48.1663908Z === RUN   TestTrickFullHandParity
+2026-12-23T22:08:48.1695550Z === RUN   TestTrickFullHandParity/ordered-0
+2026-12-23T22:08:48.1821264Z === RUN   TestTrickFullHandParity/ordered-1
+2026-12-23T22:08:48.1933605Z === RUN   TestTrickFullHandParity/ordered-2
+2026-12-23T22:08:48.2049984Z === RUN   TestTrickFullHandParity/ordered-3
+2026-12-23T22:08:48.2160886Z === RUN   TestTrickFullHandParity/seed-0
+2026-12-23T22:08:48.2268906Z === RUN   TestTrickFullHandParity/seed-1
+2026-12-23T22:08:48.2382369Z === RUN   TestTrickFullHandParity/seed-42
+2026-12-23T22:08:48.2493864Z === RUN   TestTrickFullHandParity/seed-20261223
+2026-12-23T22:08:48.2605329Z === RUN   TestTrickFullHandParity/seed-2147483648
+2026-12-23T22:08:48.2722049Z === RUN   TestTrickFullHandParity/seed-4294967295
+2026-12-23T22:08:48.2831642Z --- PASS: TestTrickFullHandParity (0.12s)
+2026-12-23T22:08:48.2832150Z     --- PASS: TestTrickFullHandParity/ordered-0 (0.01s)
+2026-12-23T22:08:48.2832587Z     --- PASS: TestTrickFullHandParity/ordered-1 (0.01s)
+2026-12-23T22:08:48.2832975Z     --- PASS: TestTrickFullHandParity/ordered-2 (0.01s)
+2026-12-23T22:08:48.2833286Z     --- PASS: TestTrickFullHandParity/ordered-3 (0.01s)
+2026-12-23T22:08:48.2833596Z     --- PASS: TestTrickFullHandParity/seed-0 (0.01s)
+2026-12-23T22:08:48.2833893Z     --- PASS: TestTrickFullHandParity/seed-1 (0.01s)
+2026-12-23T22:08:48.2834195Z     --- PASS: TestTrickFullHandParity/seed-42 (0.01s)
+2026-12-23T22:08:48.2834517Z     --- PASS: TestTrickFullHandParity/seed-20261223 (0.01s)
+2026-12-23T22:08:48.2834879Z     --- PASS: TestTrickFullHandParity/seed-2147483648 (0.01s)
+2026-12-23T22:08:48.2835235Z     --- PASS: TestTrickFullHandParity/seed-4294967295 (0.01s)
+2026-12-23T22:08:48.2835521Z === RUN   TestTrickMalformedInputs
+2026-12-23T22:08:48.2835778Z --- PASS: TestTrickMalformedInputs (0.00s)
+2026-12-23T22:08:48.2836046Z === RUN   TestTrickIllegalCommands
+2026-12-23T22:08:48.2836470Z --- PASS: TestTrickIllegalCommands (0.00s)
+2026-12-23T22:08:48.2836786Z === RUN   TestTrickOnlySpadesLead
+2026-12-23T22:08:48.2839536Z --- PASS: TestTrickOnlySpadesLead (0.00s)
+2026-12-23T22:08:48.2839868Z === RUN   TestTrickForgedState
+2026-12-23T22:08:48.2879739Z --- PASS: TestTrickForgedState (0.00s)
+2026-12-23T22:08:48.2880140Z === RUN   TestTrickProjectionIsolation
+2026-12-23T22:08:48.2893566Z --- PASS: TestTrickProjectionIsolation (0.00s)
+2026-12-23T22:08:48.2893855Z PASS
+2026-12-23T22:08:48.2899029Z ok  	github.com/420integrated/420-integrated/packages/spadesdeck	0.125s
+2026-12-23T22:08:48.3047795Z ##[group]Run npm run build
+2026-12-23T22:08:48.3048003Z [36;1mnpm run build[0m
+2026-12-23T22:08:48.3048304Z [36;1mif [ "$SP2_RETRY" != true ]; then node scripts/verify-account-social-output.mjs disabled; fi[0m
+2026-12-23T22:08:48.3076816Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:08:48.3077014Z env:
+2026-12-23T22:08:48.3077170Z   SP2_RETRY: false
+2026-12-23T22:08:48.3077324Z ##[endgroup]
+2026-12-23T22:08:48.3781993Z 
+2026-12-23T22:08:48.3782522Z > @420integrated/bong-goggles-web@0.1.0 build
+2026-12-23T22:08:48.3782822Z > node scripts/build.mjs
+2026-12-23T22:08:48.3782941Z 
+2026-12-23T22:08:48.5577079Z CCC-2 source and physical-deck qualification: {"regions":3,"sourceArtwork":49,"regionalStandardCards":278,"legendaryCards":4,"catalogSha256":"3e5248bcb419b85c6904c85d61a466dec3f6275a8e3a4693d3c8fe1c71fe82c0"}
+2026-12-23T22:08:48.5630496Z CCC-ART-2 regional-map qualification: {"regions":3,"layers":6,"expectedBytes":2646094,"verifiedBytes":2646094}
+2026-12-23T22:08:48.5645726Z CCC-ART-3 vehicle-art qualification: {"tokens":6,"bytes":7795,"transparent":true,"orientation":"eight-way live vector"}
+2026-12-23T22:10:22.7311515Z CK-1.1 surveyed 64 squares and extracted 2 player portraits
+2026-12-23T22:10:22.7347386Z CK-1.1 decoded master inventory: [{"name":"boards/checkers-board-coordinates.png","width":2048,"height":1892,"alpha":true,"sourceBytes":2978734,"outputBytes":153386},{"name":"pieces/checker-black-green-glow.png","width":1024,"height":1024,"alpha":true,"sourceBytes":525281,"outputBytes":15090},{"name":"pieces/checker-black-king-angled.png","width":1024,"height":1024,"alpha":true,"sourceBytes":387653,"outputBytes":9524},{"name":"pieces/checker-black-king-selected.png","width":1024,"height":1024,"alpha":true,"sourceBytes":732594,"outputBytes":16998},{"name":"pieces/checker-black-king.png","width":1024,"height":1024,"alpha":true,"sourceBytes":555526,"outputBytes":12624},{"name":"pieces/checker-black-regular-angled.png","width":1024,"height":1024,"alpha":true,"sourceBytes":359403,"outputBytes":8966},{"name":"pieces/checker-black-regular.png","width":1024,"height":1024,"alpha":true,"sourceBytes":487904,"outputBytes":12178},{"name":"pieces/checker-black-selected-angled.png","width":1024,"height":1024,"alpha":true,"sourceBytes":478014,"outputBytes":11900},{"name":"pieces/checker-black-selected.png","width":1024,"height":1024,"alpha":true,"sourceBytes":728179,"outputBytes":15934},{"name":"pieces/checker-black-sparkle.png","width":1024,"height":1024,"alpha":true,"sourceBytes":415097,"outputBytes":10608},{"name":"pieces/checker-red-king-angled.png","width":1024,"height":1024,"alpha":true,"sourceBytes":396989,"outputBytes":9828},{"name":"pieces/checker-red-king-selected.png","width":1024,"height":1024,"alpha":true,"sourceBytes":732358,"outputBytes":16468},{"name":"pieces/checker-red-king.png","width":1024,"height":1024,"alpha":true,"sourceBytes":584236,"outputBytes":13372},{"name":"pieces/checker-red-regular-angled.png","width":1024,"height":1024,"alpha":true,"sourceBytes":367122,"outputBytes":9114},{"name":"pieces/checker-red-regular.png","width":1024,"height":1024,"alpha":true,"sourceBytes":494326,"outputBytes":11498},{"name":"pieces/checker-red-selected-angled.png","width":1024,"height":1024,"alpha":true,"sourceBytes":483036,"outputBytes":11630},{"name":"pieces/checker-red-selected.png","width":1024,"height":1024,"alpha":true,"sourceBytes":732514,"outputBytes":16210},{"name":"pieces/checker-red-sparkle.png","width":1024,"height":1024,"alpha":true,"sourceBytes":431421,"outputBytes":11310},{"name":"pieces/checker-red-warm-glow.png","width":1024,"height":1024,"alpha":true,"sourceBytes":503523,"outputBytes":14042},{"name":"ui/button-black-to-move-active.png","width":1024,"height":260,"alpha":true,"sourceBytes":233553,"outputBytes":25012},{"name":"ui/button-black-to-move-default.png","width":1024,"height":260,"alpha":true,"sourceBytes":189908,"outputBytes":22056},{"name":"ui/button-black-to-move-hover.png","width":1024,"height":260,"alpha":true,"sourceBytes":212782,"outputBytes":24516},{"name":"ui/button-offer-draw-active.png","width":1024,"height":260,"alpha":true,"sourceBytes":232264,"outputBytes":23218},{"name":"ui/button-offer-draw-default.png","width":1024,"height":260,"alpha":true,"sourceBytes":193804,"outputBytes":19376},{"name":"ui/button-offer-draw-hover.png","width":1024,"height":260,"alpha":true,"sourceBytes":224721,"outputBytes":23816},{"name":"ui/button-red-to-move-active.png","width":1024,"height":260,"alpha":true,"sourceBytes":226408,"outputBytes":24518},{"name":"ui/button-red-to-move-default.png","width":1024,"height":260,"alpha":true,"sourceBytes":187845,"outputBytes":21002},{"name":"ui/button-red-to-move-hover.png","width":1024,"height":260,"alpha":true,"sourceBytes":218298,"outputBytes":24662},{"name":"ui/button-resign-active.png","width":1024,"height":260,"alpha":true,"sourceBytes":193710,"outputBytes":19602},{"name":"ui/button-resign-default.png","width":1024,"height":260,"alpha":true,"sourceBytes":156347,"outputBytes":16268},{"name":"ui/button-resign-hover.png","width":1024,"height":260,"alpha":true,"sourceBytes":185786,"outputBytes":19542},{"name":"ui/checkers-header-logo.png","width":2048,"height":352,"alpha":true,"sourceBytes":636290,"outputBytes":45924},{"name":"ui/nav-home-active.png","width":512,"height":512,"alpha":true,"sourceBytes":199910,"outputBytes":6762},{"name":"ui/nav-home-default.png","width":512,"height":512,"alpha":true,"sourceBytes":152387,"outputBytes":5520},{"name":"ui/nav-home-hover.png","width":512,"height":512,"alpha":true,"sourceBytes":158856,"outputBytes":6004},{"name":"ui/nav-profile-active.png","width":512,"height":512,"alpha":true,"sourceBytes":223218,"outputBytes":7776},{"name":"ui/nav-profile-default.png","width":512,"height":512,"alpha":true,"sourceBytes":197738,"outputBytes":6890},{"name":"ui/nav-profile-hover.png","width":512,"height":512,"alpha":true,"sourceBytes":202970,"outputBytes":6908},{"name":"ui/nav-settings-active.png","width":512,"height":512,"alpha":true,"sourceBytes":199014,"outputBytes":6980},{"name":"ui/nav-settings-default.png","width":512,"height":512,"alpha":true,"sourceBytes":176633,"outputBytes":6112},{"name":"ui/nav-settings-hover.png","width":512,"height":512,"alpha":true,"sourceBytes":197258,"outputBytes":6708},{"name":"ui/nav-trophy-active.png","width":512,"height":512,"alpha":true,"sourceBytes":178871,"outputBytes":6622},{"name":"ui/nav-trophy-default.png","width":512,"height":512,"alpha":true,"sourceBytes":156504,"outputBytes":5810},{"name":"ui/nav-trophy-hover.png","width":512,"height":512,"alpha":true,"sourceBytes":181994,"outputBytes":6500},{"name":"ui/nav-users-active.png","width":512,"height":512,"alpha":true,"sourceBytes":187376,"outputBytes":6836},{"name":"ui/nav-users-default.png","width":512,"height":512,"alpha":true,"sourceBytes":170342,"outputBytes":6006},{"name":"ui/nav-users-hover.png","width":512,"height":512,"alpha":true,"sourceBytes":191183,"outputBytes":6916},{"name":"ui/panel-game-status-active.png","width":1024,"height":320,"alpha":true,"sourceBytes":271776,"outputBytes":28554},{"name":"ui/panel-game-status-default.png","width":1024,"height":320,"alpha":true,"sourceBytes":233263,"outputBytes":21858},{"name":"ui/panel-game-status-hover.png","width":1024,"height":320,"alpha":true,"sourceBytes":248682,"outputBytes":25822},{"name":"ui/panel-standard-rules-active.png","width":1024,"height":320,"alpha":true,"sourceBytes":255408,"outputBytes":24640},{"name":"ui/panel-standard-rules-default.png","width":1024,"height":320,"alpha":true,"sourceBytes":217783,"outputBytes":19372},{"name":"ui/panel-standard-rules-hover.png","width":1024,"height":320,"alpha":true,"sourceBytes":240064,"outputBytes":23618},{"name":"ui/player-black-active.png","width":1024,"height":440,"alpha":true,"sourceBytes":434960,"outputBytes":39656},{"name":"ui/player-black-default.png","width":1024,"height":440,"alpha":true,"sourceBytes":381993,"outputBytes":28152},{"name":"ui/player-black-hover.png","width":1024,"height":440,"alpha":true,"sourceBytes":405500,"outputBytes":32102},{"name":"ui/player-red-active.png","width":1024,"height":440,"alpha":true,"sourceBytes":424288,"outputBytes":37590},{"name":"ui/player-red-default.png","width":1024,"height":440,"alpha":true,"sourceBytes":384684,"outputBytes":28878},{"name":"ui/player-red-hover.png","width":1024,"height":440,"alpha":true,"sourceBytes":399718,"outputBytes":30502},{"name":"backgrounds/checkers-wallpaper.png","width":1672,"height":941,"alpha":false,"sourceBytes":2081117,"outputBytes":210796}]
+2026-12-23T22:13:47.6909683Z BC-2.4 original board published: true
+2026-12-23T22:13:47.6910899Z Bong Goggles web build created dist/ (approved branding, 49 optimized game cards, 6 verified atlas layers and 6 vehicle tokens; accountSocial=false; example service origins; NOT a release authorization)
+2026-12-23T22:13:47.7394803Z Actual BongGoggles dist/runtime-config.json verified: disabled Chess: false
+2026-12-23T22:13:47.7462829Z ##[group]Run node scripts/qualify-web.mjs
+2026-12-23T22:13:47.7463102Z [36;1mnode scripts/qualify-web.mjs[0m
+2026-12-23T22:13:47.7492571Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:13:47.7492799Z ##[endgroup]
+2026-12-23T22:15:22.6984537Z BC-4.4.2 verified artwork: 71 14512134
+2026-12-23T22:15:24.0434946Z DM-2 Dominoes exact artwork budget: 2124771 / 2124771
+2026-12-23T22:15:25.1412093Z CK-1.1 verified optimized artwork: 62 1362084
+2026-12-23T22:15:25.5284251Z SP-1 exact published artwork: {"count":166,"compressed":13064852,"decoded":36641176,"codeBytes":65113}
+2026-12-23T22:15:26.0299852Z MJ-1 bounded publication: {"artworkBytes":13153444,"decodedBytes":33109144,"codeBytes":210328,"integrationBytes":2227}
+2026-12-23T22:15:26.6039179Z GO bounded publication: {"artworkBytes":12373918,"decodedBytes":42361392,"codeBytes":144297,"integrationBytes":5319}
+2026-12-23T22:15:26.9023488Z HR bounded publication: 17337270 70252 3858
+2026-12-23T22:15:26.9242760Z GF-6 bounded multiplayer bytes: 17889 / 24576
+2026-12-23T22:15:27.6112664Z RS-7 bounded history and recovery bytes: 25146 / 40960
+2026-12-23T22:15:27.6386854Z RS-2 artwork bytes: 14292281 code bytes: 34947
+2026-12-23T22:15:27.6700168Z EU-5 bounded frontend bytes: 36790 / 57344
+2026-12-23T22:15:27.6953314Z CE-5 bounded online bytes: 21312 / 24576
+2026-12-23T22:15:27.7147797Z CE-4 bounded local play bytes: 9374 / 20480
+2026-12-23T22:15:27.7346486Z DM-7 bounded frontend bytes: 6416 / 12288
+2026-12-23T22:15:27.7600087Z DM-6 bounded frontend bytes: 14123 / 20480
+2026-12-23T22:15:27.7819036Z DM-5 bounded frontend bytes: 24394
+2026-12-23T22:15:27.7994829Z BG-11 scoped release growth: 1393 / 2610
+2026-12-23T22:15:27.8418951Z CK-5.1 scoped local gameplay bytes: 18139
+2026-12-23T22:15:27.8507124Z CK-4.3 scoped accessibility bytes: 4655
+2026-12-23T22:15:27.8638350Z CK-4.2 scoped player integration bytes: 19715
+2026-12-23T22:15:27.8712423Z CK-4.1 scoped rendering bytes: 12318
+2026-12-23T22:15:27.9358999Z CK-8 scoped history and achievements bytes: 14599
+2026-12-23T22:15:27.9629890Z BG-5 scoped frontend bytes: 51092 / 69632
+2026-12-23T22:15:28.9344738Z CE-3 exact artwork bytes: 7470081
+2026-12-23T22:15:29.1160912Z GF-2 artwork and code bytes: 7278496 22799
+2026-12-23T22:15:29.1993032Z Private Messenger frontend growth: 13071 / 16384
+2026-12-23T22:15:29.1993522Z CE-2 bounded rules engine bytes: 5726 / 6144
+2026-12-23T22:15:29.1993923Z CE-3 bounded tabletop bytes: 12978 / 20480
+2026-12-23T22:15:29.2005592Z Labyrinth recovery independently bounded bytes: 3779
+2026-12-23T22:15:29.2005998Z BC-3.4 scoped bytes: 42198
+2026-12-23T22:15:29.2044745Z BC-2.6 independent Labyrinth 420ID social allowance: {"bytes":11447,"max":14336}
+2026-12-23T22:15:29.2045326Z BC-2.7 account switch privacy growth: {"bytes":746,"limitBytes":1024}
+2026-12-23T22:15:29.2045745Z BC-2.5 human multiplayer exact source growth: {"bytes":5469,"limitBytes":6144}
+2026-12-23T22:15:29.2096832Z Inherited independent source-bound modules: {"bytes":42215,"cap":45056,"source":"main e4020bb + BC-2.1 v2"}
+2026-12-23T22:15:29.2097770Z BC-2.4 independent board and UI allowance: {"uiBytes":52529,"cap":53248,"originalArtPresent":true}
+2026-12-23T22:15:29.2098838Z Existing original Cribbage board: {"gitSha":"4c358c6cc77b2a6f6dd33865dbf7654de2b60cc0","bytes":2698098,"roomResumeBytes":1742,"inPlaceViewBytes":553}
+2026-12-23T22:15:29.2099838Z BC-1.8 computer practice module: {"bytes":5277,"cap":6144}
+2026-12-23T22:15:29.2100479Z BC-1.6 authenticated social module: {"publishedBytes":10896,"limitBytes":12288}
+2026-12-23T22:15:29.2101158Z BC-1.5 restricted Cribbage start/recovery client: {"publishedBytes":7080,"limitBytes":7168}
+2026-12-23T22:15:29.2101942Z BC-1.4 approved leaf frontend independent allowance: {"publishedBytes":98805,"limitBytes":98304,"approvedBoardSHA":"02b7f8f7b86af3b6fa4bd0833a6785449145a366"}
+2026-12-23T22:15:29.2102614Z CCC independently bounded solo tabletop: {"practiceJs":10204,"practiceCss":6880,"limit":20480}
+2026-12-23T22:15:29.2103638Z BC-0.2 bounded menu asset allowance: {"growthBytes":7813,"priorBaseBytes":1238184,"legacyLimit":1217536}
+2026-12-23T22:15:29.2104208Z BC-0.3 bounded shared screens asset allowance: {"growthBytes":14405,"limitBytes":16384,"combinedBytes":1649191}
+2026-12-23T22:15:29.2104908Z BC-0.4 bounded wallet-optional 420ID identity allowance: {"growthBytes":11759,"limitBytes":12288,"legacyBaseBytes":1238184,"combinedBytes":1649191}
+2026-12-23T22:15:29.2105640Z BC-0.5 bounded multiplayer rooms allowance: {"growthBytes":24308,"limitBytes":24576,"legacyBaseBytes":1238184,"combinedBytes":1649191}
+2026-12-23T22:15:33.6681275Z CCC-ART-8 published image manifest qualification: {"cards":49,"transparentPngMasters":49,"transparentWebpExports":49,"atlasLayers":6,"transparentForegrounds":3,"svgVehicles":6,"inlineResults":2,"manifestBytes":30676,"catalogSha256":"3e5248bcb419b85c6904c85d61a466dec3f6275a8e3a4693d3c8fe1c71fe82c0"}
+2026-12-23T22:15:33.6682842Z BG-19.13 static build gates passed: 1567 files; 182769749 bytes; max JS 262144, CSS 262144, base assets 1649191/1217536, 49 card assets 2579124/4194304, 6 atlas layers 2646094/12582912, 6 vehicle tokens 7795/16384; optimized brand assets verified
+2026-12-23T22:15:33.6896687Z ##[group]Run ! grep -RniE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|mnemonic[[:space:]]*[:=]|seed[_ -]?phrase[[:space:]]*[:=]|private[_-]?key[[:space:]]*[:=]' --exclude-dir=dist --exclude-dir=node_modules --exclude-dir=test .
+2026-12-23T22:15:33.6897638Z [36;1m! grep -RniE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|mnemonic[[:space:]]*[:=]|seed[_ -]?phrase[[:space:]]*[:=]|private[_-]?key[[:space:]]*[:=]' --exclude-dir=dist --exclude-dir=node_modules --exclude-dir=test .[0m
+2026-12-23T22:15:33.6926280Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:15:33.6926479Z ##[endgroup]
+2026-12-23T22:15:34.0079173Z ##[group]Run set -euo pipefail
+2026-12-23T22:15:34.0079824Z [36;1mset -euo pipefail[0m
+2026-12-23T22:15:34.0080243Z [36;1mcmp bong-goggles/web/core/spades-trick.js bong-goggles/web/dist/core/spades-trick.js[0m
+2026-12-23T22:15:34.0081043Z [36;1msha256sum bong-goggles/web/core/spades-trick.js bong-goggles/web/dist/core/spades-trick.js packages/spadesdeck/trick.go docs/games/classics/spades/spades-v1-trick-vectors.json > qualification/sp3.4/SOURCE-SHA256SUMS[0m
+2026-12-23T22:15:34.0081763Z [36;1msha256sum -c qualification/sp3.4/SOURCE-SHA256SUMS[0m
+2026-12-23T22:15:34.0082017Z [36;1mcd qualification/sp3.4[0m
+2026-12-23T22:15:34.0082315Z [36;1msha256sum source-sha.txt js-trick.log go-trick.log SOURCE-SHA256SUMS > SHA256SUMS[0m
+2026-12-23T22:15:34.0082653Z [36;1msha256sum -c SHA256SUMS[0m
+2026-12-23T22:15:34.0108994Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:15:34.0109204Z ##[endgroup]
+2026-12-23T22:15:34.0195055Z bong-goggles/web/core/spades-trick.js: OK
+2026-12-23T22:15:34.0195637Z bong-goggles/web/dist/core/spades-trick.js: OK
+2026-12-23T22:15:34.0214103Z ##[error]packages/spadesdeck/trick.go: OK
+2026-12-23T22:15:34.0218154Z docs/games/classics/spades/spades-v1-trick-vectors.json: OK
+2026-12-23T22:15:34.0231188Z source-sha.txt: OK
+2026-12-23T22:15:34.0231421Z js-trick.log: OK
+2026-12-23T22:15:34.0231626Z go-trick.log: OK
+2026-12-23T22:15:34.0231856Z SOURCE-SHA256SUMS: OK
+2026-12-23T22:15:34.0273331Z ##[group]Run actions/upload-artifact@v4
+2026-12-23T22:15:34.0273548Z with:
+2026-12-23T22:15:34.0273705Z   name: sp34-trick-qualification
+2026-12-23T22:15:34.0273896Z   path: qualification/sp3.4/
+2026-12-23T22:15:34.0274079Z   if-no-files-found: error
+2026-12-23T22:15:34.0274253Z   retention-days: 90
+2026-12-23T22:15:34.0274426Z   compression-level: 6
+2026-12-23T22:15:34.0274588Z   overwrite: false
+2026-12-23T22:15:34.0274744Z   include-hidden-files: false
+2026-12-23T22:15:34.0274919Z ##[endgroup]
+2026-12-23T22:15:34.1490947Z (node:3778) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T22:15:34.1491687Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T22:15:34.1580918Z With the provided path, there will be 5 files uploaded
+2026-12-23T22:15:34.1581516Z Artifact name is valid!
+2026-12-23T22:15:34.1581835Z Root directory input is valid!
+2026-12-23T22:15:34.1595275Z ##[warning]Retention days cannot be greater than the maximum allowed retention set within the repository. Using 7 instead.
+2026-12-23T22:15:34.6856921Z Beginning upload of artifact content to blob storage
+2026-12-23T22:15:34.7035641Z (node:3778) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-23T22:15:35.0314300Z Uploaded bytes 1946
+2026-12-23T22:15:35.1224522Z Finished uploading artifact content to blob storage!
+2026-12-23T22:15:35.1225395Z SHA256 digest of uploaded artifact zip is 9f36bfeaa56de4bc80778dd77ccb48cc361b461aebbf709bf5b9f86fe51c840a
+2026-12-23T22:15:35.1226115Z Finalizing artifact upload
+2026-12-23T22:15:35.5113936Z Artifact sp34-trick-qualification.zip successfully finalized. Artifact ID 17713110613
+2026-12-23T22:15:35.5114660Z Artifact sp34-trick-qualification has been successfully uploaded! Final size is 1946 bytes. Artifact ID is 17713110613
+2026-12-23T22:15:35.5118559Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51449501848/artifacts/17713110613
+2026-12-23T22:15:35.5258020Z Post job cleanup.
+2026-12-23T22:15:35.6158602Z (node:3791) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T22:15:35.6159777Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T22:15:35.6252116Z Post job cleanup.
+2026-12-23T22:15:35.7185161Z (node:3799) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T22:15:35.7185761Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T22:15:35.7302044Z Post job cleanup.
+2026-12-23T22:15:35.7961607Z [command]/usr/bin/git version
+2026-12-23T22:15:35.7987833Z git version 2.56.1
+2026-12-23T22:15:35.8011418Z Temporarily overriding HOME='/home/runner/work/_temp/2ae611f7-e9ba-4fac-b0aa-8c3da4844e3b' before making global git config changes
+2026-12-23T22:15:35.8012431Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T22:15:35.8015765Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T22:15:35.8041886Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T22:15:35.8065219Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T22:15:35.8290922Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T22:15:35.8340614Z http.https://github.com/.extraheader
+2026-12-23T22:15:35.8351893Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-23T22:15:35.8389723Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T22:15:35.8596229Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:15:35.8618790Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:15:35.8983196Z Cleaning up orphan processes
+2026-12-23T22:15:35.9242394Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

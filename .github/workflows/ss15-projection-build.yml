@@ -1,0 +1,33 @@
+name: SS-15 projection executable build correction
+on:
+  push:
+    branches: ['feature/smoke-signals-ss15']
+    paths:
+      - '.github/workflows/ss15-projection-build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build only previously tested projection executable
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss15-projection-build"; mkdir -p "$d"
+          go build -o "$RUNNER_TEMP/ss15-smoke-signals" ./cmd/smoke-signals
+          sha256sum "$RUNNER_TEMP/ss15-smoke-signals" > "$d/binary.sha256"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum binary.sha256 source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss15-projection-build
+          path: ${{ runner.temp }}/ss15-projection-build
+          if-no-files-found: error

@@ -44,14 +44,11 @@ type C076ExternalPostgres struct { DB *sql.DB; IssuerKeys map[string]ed25519.Pub
 // cannot supply checkpoint authority.
 func(b *C076ExternalPostgres) ReadSigned(ctx context.Context,scope string)(C076SignedCheckpoint,error){
  if b==nil||b.DB==nil||ctx==nil||ctx.Err()!=nil||!c051Scope(scope){return C076SignedCheckpoint{},ErrC076UnsafeRestore}
- var primary bool
- var raw []byte
- e:=b.DB.QueryRowContext(ctx,`SELECT NOT pg_is_in_recovery()`).Scan(&primary)
- if e!=nil||!primary{return C076SignedCheckpoint{},ErrC076UnsafeRestore}
- e=b.DB.QueryRowContext(ctx,`SELECT signed_checkpoint FROM public.c076_authority WHERE scope=$1`,scope).Scan(&raw)
+ var raw []byte;var generation,sequence,epoch,count uint64
+ e:=b.DB.QueryRowContext(ctx,`SELECT signed_checkpoint,generation,sequence,revocation_epoch,receipt_count FROM public.c076_authority WHERE scope=$1 AND NOT pg_is_in_recovery()`,scope).Scan(&raw,&generation,&sequence,&epoch,&count)
  if e!=nil{return C076SignedCheckpoint{},ErrC076UnsafeRestore}
  var signed C076SignedCheckpoint
- if e=decodeC076Checkpoint(raw,&signed);e!=nil||signed.Checkpoint.Scope!=scope||VerifyC076SignedCheckpoint(ctx,signed,b.IssuerKeys)!=nil{return C076SignedCheckpoint{},ErrC076UnsafeRestore}
+ if e=decodeC076Checkpoint(raw,&signed);e!=nil||signed.Checkpoint.Scope!=scope||signed.Checkpoint.Generation!=generation||signed.Checkpoint.Fence.Sequence!=sequence||signed.Checkpoint.Fence.RevocationEpoch!=epoch||signed.Checkpoint.PrivacyReceiptsCount!=count||VerifyC076SignedCheckpoint(ctx,signed,b.IssuerKeys)!=nil{return C076SignedCheckpoint{},ErrC076UnsafeRestore}
  return signed,nil
 }
 
@@ -88,12 +85,12 @@ func(b *C076ExternalPostgres) AdvanceSignedCheckpoint(ctx context.Context,previo
  if b==nil||b.DB==nil||ctx==nil||ctx.Err()!=nil||previous.Checkpoint.Scope!=next.Checkpoint.Scope||
   VerifyC076SignedCheckpoint(ctx,next,b.IssuerKeys)!=nil||VerifyC076SignedCheckpoint(ctx,previous,b.IssuerKeys)!=nil{return ErrC076UnsafeRestore}
  p,n:=previous.Checkpoint,next.Checkpoint
- if n.Generation<=p.Generation||n.Generation>9223372036854775807||n.Fence.Sequence>9223372036854775807||n.Fence.RevocationEpoch>9223372036854775807||n.PrivacyReceiptsCount>100000||n.Fence.Sequence<p.Fence.Sequence||n.Fence.RevocationEpoch<p.Fence.RevocationEpoch||
+ if n.Generation<=p.Generation||n.Generation>9223372036854775807||n.Fence.Sequence>9223372036854775807||n.Fence.RevocationEpoch>9223372036854775807||n.PrivacyReceiptsCount>100000||n.Fence.Sequence<p.Fence.Sequence||n.Fence.RevocationEpoch<p.Fence.RevocationEpoch||n.Fence.Sequence==p.Fence.Sequence&&n.Fence.PolicyDigest!=p.Fence.PolicyDigest||p.RecoveryTarget!=""&&n.RecoveryTarget==""||n.ChallengeCount<p.ChallengeCount||
   n.PrivacyReceiptsCount<p.PrivacyReceiptsCount||n.PrivacyReceiptsCount-p.PrivacyReceiptsCount!=uint64(len(appendDeletions)){return ErrC076UnsafeRestore}
  tx,e:=b.DB.BeginTx(ctx,&sql.TxOptions{Isolation:sql.LevelSerializable});if e!=nil{return ErrC076UnsafeRestore}
  defer tx.Rollback()
  var raw []byte
- if tx.QueryRowContext(ctx,`SELECT signed_checkpoint FROM public.c076_authority WHERE scope=$1 FOR UPDATE`,p.Scope).Scan(&raw)!=nil{return ErrC076UnsafeRestore}
+ if tx.QueryRowContext(ctx,`SELECT signed_checkpoint FROM public.c076_authority WHERE scope=$1 AND NOT pg_is_in_recovery() FOR UPDATE`,p.Scope).Scan(&raw)!=nil{return ErrC076UnsafeRestore}
  var current C076SignedCheckpoint
  if decodeC076Checkpoint(raw,&current)!=nil||current.Checkpoint!=p||VerifyC076SignedCheckpoint(ctx,current,b.IssuerKeys)!=nil{return ErrC076UnsafeRestore}
  for i,d:=range appendDeletions{
@@ -121,15 +118,15 @@ func(b *C076ExternalPostgres) AdvanceSignedCheckpoint(ctx context.Context,previo
 func(b *C076ExternalPostgres) ReadWitness(ctx context.Context,scope string)(C076Witness,error){
  signed,e:=b.ReadSigned(ctx,scope);if e!=nil{return C076Witness{},e}
  if signed.Checkpoint.PrivacyReceiptsCount>100000{return C076Witness{},ErrC076UnsafeRestore}
- rows,e:=b.DB.QueryContext(ctx,`SELECT kind,ref FROM public.c076_deletion_journal WHERE scope=$1 ORDER BY ordinal`,scope)
+ rows,e:=b.DB.QueryContext(ctx,`SELECT ordinal,kind,ref FROM public.c076_deletion_journal WHERE scope=$1 ORDER BY ordinal`,scope)
  if e!=nil{return C076Witness{},ErrC076UnsafeRestore};defer rows.Close()
  result:=C076Witness{Checkpoint:signed.Checkpoint}
  for rows.Next(){
-  var d C076Deletion
-  if rows.Scan(&d.Kind,&d.Ref)!=nil||len(result.Deletions)>=100000{return C076Witness{},ErrC076UnsafeRestore}
+  var d C076Deletion;var ordinal uint64
+  if rows.Scan(&ordinal,&d.Kind,&d.Ref)!=nil||ordinal!=uint64(len(result.Deletions))+1||!c075Ref(C075Ref{Kind:d.Kind,ID:d.Ref},false)||len(result.Deletions)>=100000{return C076Witness{},ErrC076UnsafeRestore}
   result.Deletions=append(result.Deletions,d)
  }
- if rows.Err()!=nil||uint64(len(result.Deletions))!=signed.Checkpoint.PrivacyReceiptsCount{return C076Witness{},ErrC076UnsafeRestore}
+ if rows.Err()!=nil||uint64(len(result.Deletions))!=signed.Checkpoint.PrivacyReceiptsCount||r11DeletionDigest(result.Deletions)!=signed.Checkpoint.PrivacyReceiptsDigest{return C076Witness{},ErrC076UnsafeRestore}
  return result,nil
 }
 

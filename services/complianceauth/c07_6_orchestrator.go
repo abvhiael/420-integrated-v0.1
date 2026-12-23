@@ -71,6 +71,7 @@ func C076Restore(ctx context.Context,plan C076RestorePlan,authority C076WitnessA
   h.Write([]byte(key));h.Write([]byte{0})
  }
  if hex.EncodeToString(h.Sum(nil))!=witness.Checkpoint.PrivacyReceiptsDigest{return ErrC076UnsafeRestore}
+ if p,ok:=platform.(interface{BindRecoveryCheckpoint(context.Context,C076Checkpoint)error});ok{if p.BindRecoveryCheckpoint(ctx,witness.Checkpoint)!=nil{return ErrC076UnsafeRestore}}
  if err=platform.RestoreVerifiedBackup(ctx,plan);err!=nil{return ErrC076UnsafeRestore}
  for _,d:=range witness.Deletions{
   if err=platform.ReplayDeletion(ctx,plan.Scope,d);err!=nil{return ErrC076UnsafeRestore}

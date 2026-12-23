@@ -5,6 +5,7 @@ import (
  "crypto/ed25519"
  "crypto/rand"
  "encoding/json"
+ "encoding/base64"
  "errors"
  "os"
  "path/filepath"
@@ -43,8 +44,9 @@ func r05Setup(t *testing.T)*r05Fixture{
  now:=time.Date(2026,10,10,18,0,0,0,time.UTC)
  pub,priv,_:=ed25519.GenerateKey(rand.Reader);fp,fk,_:=ed25519.GenerateKey(rand.Reader)
  trust:=R05Trust{PolicyIssuer:"reviewer-a",FactsIssuer:"facts-a",Tenant:"tenant-a",Domain:"delivery",Audience:"doobr",Environment:"test",PublicationScope:"test/delivery/BC",LegalJurisdiction:"BC",PolicyKey:pub,FactsKey:fp}
- fence:=PublicationFence{Scope:trust.PublicationScope,Sequence:7,RevocationEpoch:3,PolicyDigest:Digest([]byte("runtime-policy")),DependencyDigest:Digest(nil),ExpiresAt:now.Add(time.Hour)}
- p:=R05Policy{Version:R05EngineVersion,PolicyID:"fixture-policy",Issuer:trust.PolicyIssuer,Tenant:trust.Tenant,Domain:trust.Domain,Audience:trust.Audience,Environment:trust.Environment,PublicationScope:trust.PublicationScope,LegalJurisdiction:trust.LegalJurisdiction,RuntimePolicyDigest:fence.PolicyDigest,Sequence:fence.Sequence,RevocationEpoch:fence.RevocationEpoch,EffectiveFrom:now.Add(-time.Hour),EffectiveUntil:now.Add(time.Hour),ReviewExpiresAt:now.Add(time.Hour),Graph:AuthorityGraph{Version:"graph-v1",AsOf:now.Add(-time.Minute),Nodes:[]AuthorityNode{r05Node("fed","FEDERAL","","CA",now),r05Node("bc","PROVINCE","fed","BC",now),r05Node("van","MUNICIPALITY","bc","VAN",now)}},RequiredScopes:[]string{"regulatory","quantity"}}
+ runtimeRules:=[]Requirement{{ID:"runtime-verified",Fact:"verified",Mandatory:true}};runtimeRaw,_:=json.Marshal(runtimeRules)
+ fence:=PublicationFence{Scope:trust.PublicationScope,Sequence:7,RevocationEpoch:3,PolicyDigest:Digest(runtimeRaw),DependencyDigest:Digest(nil),ExpiresAt:now.Add(time.Hour)}
+ p:=R05Policy{Version:R05EngineVersion,PolicyID:"fixture-policy",Issuer:trust.PolicyIssuer,Tenant:trust.Tenant,Domain:trust.Domain,Audience:trust.Audience,Environment:trust.Environment,PublicationScope:trust.PublicationScope,LegalJurisdiction:trust.LegalJurisdiction,RuntimePolicyDigest:fence.PolicyDigest,RuntimeReviewDigest:Digest([]byte("runtime-review")),RuntimeRules:runtimeRules,Sequence:fence.Sequence,RevocationEpoch:fence.RevocationEpoch,EffectiveFrom:now.Add(-time.Hour),EffectiveUntil:now.Add(time.Hour),ReviewExpiresAt:now.Add(time.Hour),Graph:AuthorityGraph{Version:"graph-v1",AsOf:now.Add(-time.Minute),Nodes:[]AuthorityNode{r05Node("fed","FEDERAL","","CA",now),r05Node("bc","PROVINCE","fed","BC",now),r05Node("van","MUNICIPALITY","bc","VAN",now)}},RequiredScopes:[]string{"regulatory","quantity"}}
  fed:=r05Rule("federal","regulatory","CA","FEDERAL_PRODUCT",now)
  fed.Federal=&FederalProductPolicy{PolicyDigest:Digest([]byte("federal-fixture")),SourceDigest:fed.SourceDigest,ReviewDigest:fed.ReviewDigest,EffectiveFrom:now.Add(-time.Hour),EffectiveUntil:now.Add(time.Hour),NonMedical:true,ClassEquivalencies:map[string]PolicyEquivalency{"sample":{Unit:"mg",Numerator:"2",Denominator:"3"}},PackagingRequired:true,PromotionProhibited:true,PaymentRouteReviewed:true,ReviewedPaymentRoutes:map[string]bool{"approved-rail":true}}
  qty:=r05Rule("limit","quantity","CA","QUANTITY",now);qty.Quantity=&CompiledPolicy{Version:"420compliance-bounded/v1",Limits:[]PolicyLimit{{RuleID:"limit",Fact:"quantity",Unit:"mg",MaximumDecimal:"9007199254740993",Obligation:"record"}}}
@@ -170,4 +172,26 @@ func TestR05EvaluatorOrderAndDuplicateRules(t *testing.T){
   signed,e:=Publish(m,Approval{Digest:m.PolicyDigest,AuthorID:"a",ReviewerID:"b",PublisherID:"c",IndependentlyVerified:true},key);if e!=nil{t.Fatal(e)}
   d:=svc.Evaluate(ReviewedPolicy{Manifest:signed,ReviewID:"review",ApprovalToken:"fixture",Rules:tc.rules},req,now);if d.Outcome!=tc.want{t.Fatal(d,tc.want)}
  }
+}
+
+type r05ExpiryPreparation struct{expiry time.Time}
+func(p r05ExpiryPreparation)PrepareDOOBr(context.Context,RM06Request,RM06Resolved)(time.Time,error){return p.expiry,nil}
+func TestR05RuntimeRuleBindingAndExpiry(t *testing.T){
+ x:=r05Setup(t)
+ x.policy.RuntimeRules=[]Requirement{{ID:"a",Fact:"missing",Mandatory:true},{ID:"b",Fact:"denied",Mandatory:true}}
+ x.facts.Evidence.RequiredFacts["denied"]=false
+ raw,_:=json.Marshal(x.policy.RuntimeRules);x.fence.PolicyDigest=Digest(raw);x.policy.RuntimePolicyDigest=x.fence.PolicyDigest
+ rec:=x.reproduce(t)
+ if rec.Outcome!="DENY"||rec.RuntimeRuleOutcome!="DENY"||len(rec.Policy.RuntimeRules)!=2||rec.Policy.RuntimeReviewDigest!=x.policy.RuntimeReviewDigest{t.Fatal("runtime rule bytes/review not reproducible",rec.Outcome)}
+ bad:=x.policy;bad.RuntimeRules=append([]Requirement(nil),bad.RuntimeRules...);bad.RuntimeRules[0].Fact="other";bad.Signature=ed25519.Sign(x.reviewer,R05PolicyBytes(bad));f:=x.facts;fence:=x.fence;fence.DependencyDigest=R05PolicyDigest(bad);f.PolicyDigest=fence.DependencyDigest;f.Signature=ed25519.Sign(x.factKey,R05FactsBytes(f))
+ if _,e:=ReproduceR05(x.trust,bad,f,fence,x.now);e==nil{t.Fatal("runtime rule digest substitution accepted")}
+ x=r05Setup(t);store:=&MemoryPublicationStore{entries:map[string]PublicationFence{x.fence.Scope:x.fence}};calls:=0
+ clock:=func()time.Time{calls++;if calls==1{return x.now};return x.now.Add(10*time.Second)}
+ if _,e:=EvaluateCurrentR05(context.Background(),store,x.archive,x.trust,x.policy,x.facts,x.fence,clock);!errors.Is(e,ErrPublicationStale){t.Fatal("expired fact freshness accepted",e)}
+ a,_,_,_,request:=rm06Fixture(t);now:=a.Clock();a.Preparation=r05ExpiryPreparation{now.Add(2*time.Second)}
+ envelope,e:=a.issue(context.Background(),request);if e!=nil{t.Fatal("bounded receipt",e)}
+ body,_:=base64.RawURLEncoding.DecodeString(envelope.Payload);var receipt RM06Receipt
+ if json.Unmarshal(body,&receipt)!=nil||receipt.ExpiresAt!=now.Add(2*time.Second).Unix(){t.Fatal("receipt extended past signed assessment",receipt.ExpiresAt)}
+ calls=0;a.Clock=func()time.Time{calls++;if calls>=5{return now.Add(2*time.Second)};return now}
+ if _,e=a.issue(context.Background(),request);e==nil{t.Fatal("receipt issued after final independent check expired")}
 }

@@ -143,15 +143,17 @@ func(b r03Backend)Evaluate(ctx context.Context,r C051DecisionRequest)(C051Decisi
  if v.TenantID!=r.TenantID||v.OperationRef!=r.OperationRef||v.Stage!=r.Stage||v.Action!=r.Action||v.FactsDigest!=r.FactsDigest||m.PolicyDigest!=r.PolicyDigest||m.PolicyDigest!=x.Fence.PolicyDigest||m.Sequence!=x.Fence.Sequence||m.RevocationEpoch!=x.Fence.RevocationEpoch||x.Fence.Scope!=b.gate.scope{return deny,ErrUnauthorized}
  check:=func()bool{ok,e:=b.gate.CanServe(ctx,b.gate.scope,b.gate.generation);if e!=nil||!ok{return false};p,e:=b.runtime.Durable.Load(ctx,b.gate.scope);return e==nil&&r03SameFence(p,x.Fence)}
  if !check(){return deny,ErrUnavailable}
+ var preparationExpiry time.Time
  if b.preparation!=nil{
-  prepared,e:=b.preparation.prepare(ctx,b.b,b.runtime.Durable,r,r05GenericBinding(r),x.Assessment,x.Fence);if e!=nil{return deny,e}
+  prepared,e:=b.preparation.prepare(ctx,b.b,b.runtime.Durable,r,r05GenericBinding(r),m.ReviewDigest,x.Assessment,x.Fence);if e!=nil{return deny,e}
   if prepared.Outcome=="DENY"{return C051Decision{Outcome:"DENY",Reason:"reviewed_jurisdiction_requirement_failed",PolicyDigest:r.PolicyDigest},nil}
   if prepared.Outcome!="REVIEWED_CANDIDATE_AUTHORIZATION_REQUIRED"{return deny,nil}
+  preparationExpiry=r05Expiry(prepared)
   if !check(){return deny,ErrUnavailable}
  }else if x.Assessment!=nil{return deny,ErrUnauthorized}
  result:=b.evaluator.EvaluateContext(ctx,x.Policy,v,time.Now().UTC())
  if !check()||b.b.verify(ctx,"authorize-evaluation",struct{Token,Tenant string}{token,r.TenantID})!=nil{return deny,ErrUnavailable}
- if result.Outcome=="ALLOW"&&(!check()||!time.Now().Before(result.ExpiresAt)||b.evaluator.Trust.Verify(x.Policy.Manifest,time.Now().UTC())!=nil){return deny,ErrUnavailable}
+ if result.Outcome=="ALLOW"&&(!check()||!time.Now().Before(result.ExpiresAt)||(!preparationExpiry.IsZero()&&!time.Now().Before(preparationExpiry))||b.evaluator.Trust.Verify(x.Policy.Manifest,time.Now().UTC())!=nil){return deny,ErrUnavailable}
  if result.Outcome=="UNKNOWN"{return deny,nil}
  reason:="policy_review_required";if len(result.ReasonCodes)>0{reason=result.ReasonCodes[0]}
  return C051Decision{Outcome:result.Outcome,Reason:reason,PolicyDigest:result.PolicyDigest},nil

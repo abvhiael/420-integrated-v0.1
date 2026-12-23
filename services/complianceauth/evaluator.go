@@ -86,9 +86,22 @@ func (service EvaluationService) EvaluateContext(ctx context.Context,p ReviewedP
  e:=checked
  encodedEvidence,err:=json.Marshal(e);if err!=nil||Digest(encodedEvidence)!=r.FactsDigest{return deny("UNKNOWN","UNBOUND_VERIFIED_EVIDENCE")}
  if !e.SourceVerified||!e.CredentialsVerified||!e.GeographyVerified||!e.CurrentRevocation||!e.PartnerVerified{return deny("UNKNOWN","MANDATORY_EVIDENCE_UNAVAILABLE")}
+ ruleDecision:=evaluateVerifiedRuleFacts(p.Rules,e);if ruleDecision.Outcome!="ALLOW"{return ruleDecision}
+ bytes,err:=json.Marshal(r);if err!=nil{return deny("UNKNOWN","INPUT_ERROR")}
+ hash:=sha256.Sum256(bytes)
+ expires:=p.Manifest.Manifest.EffectiveUntil
+ if p.Manifest.Manifest.ReviewExpiresAt.Before(expires){expires=p.Manifest.Manifest.ReviewExpiresAt}
+ if !now.Before(expires)||ctx.Err()!=nil{return deny("UNKNOWN","EXPIRED")}
+ return Decision{Outcome:"ALLOW",ReasonCodes:[]string{"REVIEWED_REQUIREMENTS_MET"},PolicyDigest:p.Manifest.Manifest.PolicyDigest,RequestDigest:hex.EncodeToString(hash[:]),ExpiresAt:expires}
+}
+
+// Pure deterministic rule calculation. Only the surrounding independent
+// evidence, manifest and publication checks can authorize a current result.
+func evaluateVerifiedRuleFacts(rules []Requirement,e Evidence)Decision{
+ if len(rules)==0||len(rules)>maxPolicyInstructions{return deny("UNKNOWN","INVALID_RULE")}
  if len(e.RequiredFacts)>maxPolicyFacts{return deny("UNKNOWN","FACT_BUDGET_EXCEEDED")}
  seen:=map[string]bool{};missing,failed:=false,false
- for _,rule:=range p.Rules {
+ for _,rule:=range rules {
    if !c051Scope(rule.ID)||!c051Scope(rule.Fact)||seen[rule.ID] {return deny("UNKNOWN","INVALID_RULE")};seen[rule.ID]=true
    ok,exists:=e.RequiredFacts[rule.Fact]
    if !exists {missing=true;continue}
@@ -96,10 +109,5 @@ func (service EvaluationService) EvaluateContext(ctx context.Context,p ReviewedP
  }
  if failed{return deny("DENY","REQUIREMENT_FAILED")}
  if missing{return deny("REVIEW_REQUIRED","FACT_MISSING")}
- bytes,err:=json.Marshal(r);if err!=nil{return deny("UNKNOWN","INPUT_ERROR")}
- hash:=sha256.Sum256(bytes)
- expires:=p.Manifest.Manifest.EffectiveUntil
- if p.Manifest.Manifest.ReviewExpiresAt.Before(expires){expires=p.Manifest.Manifest.ReviewExpiresAt}
- if !now.Before(expires)||ctx.Err()!=nil{return deny("UNKNOWN","EXPIRED")}
- return Decision{Outcome:"ALLOW",ReasonCodes:[]string{"REVIEWED_REQUIREMENTS_MET"},PolicyDigest:p.Manifest.Manifest.PolicyDigest,RequestDigest:hex.EncodeToString(hash[:]),ExpiresAt:expires}
+ return deny("ALLOW","REVIEWED_REQUIREMENTS_MET")
 }

@@ -28,7 +28,8 @@ type R05Rule struct {
 }
 type R05Policy struct {
  Version,PolicyID,Issuer,Tenant,Domain,Audience,Environment,PublicationScope,LegalJurisdiction string
- RuntimePolicyDigest string
+ RuntimePolicyDigest,RuntimeReviewDigest string
+ RuntimeRules []Requirement
  SourceDigest,ReviewDigest string
  Sequence,RevocationEpoch uint64
  EffectiveFrom,EffectiveUntil,ReviewExpiresAt time.Time
@@ -73,6 +74,8 @@ type R05DecisionRecord struct {
  Resolution AuthorityResolution
  Rules []R05RuleTrace
  Composition CompositionDecision
+ RuntimeRuleOutcome string
+ RuntimeRuleReasons []string
  Outcome string
  Reasons []string
  PolicyAuthorized bool
@@ -99,7 +102,8 @@ func r05RuleValid(r R05Rule,p R05Policy)bool{
  };return false
 }
 func r05PolicyValid(t R05Trust,p R05Policy,f R05Facts,fence PublicationFence,now time.Time)bool{
- if !t.valid()||now.IsZero()||p.Version!=R05EngineVersion||!c051Scope(p.PolicyID)||p.Issuer!=t.PolicyIssuer||p.Tenant!=t.Tenant||p.Domain!=t.Domain||p.Audience!=t.Audience||p.Environment!=t.Environment||p.PublicationScope!=t.PublicationScope||p.LegalJurisdiction!=t.LegalJurisdiction||!digestValid(p.RuntimePolicyDigest)||!digestValid(p.SourceDigest)||!digestValid(p.ReviewDigest)||!ValidPublicationFence(fence,now)||fence.Scope!=p.PublicationScope||fence.Sequence!=p.Sequence||fence.RevocationEpoch!=p.RevocationEpoch||fence.PolicyDigest!=p.RuntimePolicyDigest||fence.DependencyDigest!=R05PolicyDigest(p)||p.EffectiveFrom.IsZero()||!p.EffectiveFrom.Before(p.EffectiveUntil)||now.Before(p.EffectiveFrom)||!now.Before(p.EffectiveUntil)||!now.Before(p.ReviewExpiresAt)||fence.ExpiresAt.After(p.EffectiveUntil)||fence.ExpiresAt.After(p.ReviewExpiresAt)||len(p.Rules)==0||len(p.Rules)>128||!validNames(p.RequiredScopes)||p.Graph.AsOf.IsZero()||p.Graph.AsOf.After(now)||len(p.Graph.Nodes)>256{return false}
+ if !t.valid()||now.IsZero()||p.Version!=R05EngineVersion||!c051Scope(p.PolicyID)||p.Issuer!=t.PolicyIssuer||p.Tenant!=t.Tenant||p.Domain!=t.Domain||p.Audience!=t.Audience||p.Environment!=t.Environment||p.PublicationScope!=t.PublicationScope||p.LegalJurisdiction!=t.LegalJurisdiction||!digestValid(p.RuntimePolicyDigest)||!digestValid(p.RuntimeReviewDigest)||!digestValid(p.SourceDigest)||!digestValid(p.ReviewDigest)||!ValidPublicationFence(fence,now)||fence.Scope!=p.PublicationScope||fence.Sequence!=p.Sequence||fence.RevocationEpoch!=p.RevocationEpoch||fence.PolicyDigest!=p.RuntimePolicyDigest||fence.DependencyDigest!=R05PolicyDigest(p)||p.EffectiveFrom.IsZero()||!p.EffectiveFrom.Before(p.EffectiveUntil)||now.Before(p.EffectiveFrom)||!now.Before(p.EffectiveUntil)||!now.Before(p.ReviewExpiresAt)||fence.ExpiresAt.After(p.EffectiveUntil)||fence.ExpiresAt.After(p.ReviewExpiresAt)||len(p.Rules)==0||len(p.Rules)>128||!validNames(p.RequiredScopes)||p.Graph.AsOf.IsZero()||p.Graph.AsOf.After(now)||len(p.Graph.Nodes)>256{return false}
+ runtimeRules,e:=json.Marshal(p.RuntimeRules);if e!=nil||Digest(runtimeRules)!=p.RuntimePolicyDigest||evaluateVerifiedRuleFacts(p.RuntimeRules,Evidence{}).Outcome=="UNKNOWN"{return false}
  pb,fb:=R05PolicyBytes(p),R05FactsBytes(f)
  if len(pb)>64<<10||len(fb)>32<<10||!ed25519.Verify(t.PolicyKey,pb,p.Signature)||!ed25519.Verify(t.FactsKey,fb,f.Signature){return false}
  if f.Issuer!=t.FactsIssuer||f.Tenant!=t.Tenant||f.Domain!=t.Domain||f.Audience!=t.Audience||f.Environment!=t.Environment||!c051Scope(f.Operation)||!c051Scope(f.Stage)||!c051Scope(f.Action)||!digestValid(f.RequestBinding)||f.PolicyDigest!=fence.DependencyDigest||f.At.IsZero()||f.KnowledgeAt.IsZero()||!f.At.Equal(now)||f.KnowledgeAt.After(now)||f.VerifiedAt.IsZero()||f.VerifiedAt.After(now)||now.Sub(f.VerifiedAt)>5*time.Minute||!now.Before(f.ExpiresAt)||f.ExpiresAt.Sub(f.VerifiedAt)>5*time.Minute||len(f.Evidence.RequiredFacts)>maxPolicyFacts||len(f.Quantity.Facts)>maxPolicyFacts{return false}
@@ -162,6 +166,7 @@ func ReproduceR05(t R05Trust,p R05Policy,f R05Facts,fence PublicationFence,now t
  out.PolicyDigest=fence.DependencyDigest;out.SourceDigest=p.SourceDigest;out.ReviewDigest=p.ReviewDigest;out.FactsDigest=Digest(R05FactsBytes(f));out.At=now;out.Fence=fence
  finish:=func()(R05DecisionRecord,error){out.RecordDigest=r05RecordDigest(out);return out,nil}
  if !f.Evidence.SourceVerified||!f.Evidence.CredentialsVerified||!f.Evidence.GeographyVerified||!f.Evidence.CurrentRevocation||!f.Evidence.PartnerVerified{out.Reasons=[]string{"MANDATORY_EVIDENCE_UNAVAILABLE"};return finish()}
+ runtimeDecision:=evaluateVerifiedRuleFacts(p.RuntimeRules,f.Evidence);out.RuntimeRuleOutcome=runtimeDecision.Outcome;out.RuntimeRuleReasons=append([]string(nil),runtimeDecision.ReasonCodes...)
  g:=p.Graph;g.AsOf=now
  loc,e:=ResolveAuthority(g,f.Location);out.Resolution=loc
  if e!=nil{out.Reasons=[]string{"JURISDICTION_REVIEW_REQUIRED"};return finish()}
@@ -177,6 +182,8 @@ func ReproduceR05(t R05Trust,p R05Policy,f R05Facts,fence PublicationFence,now t
  comp,e:=ComposeReviewedPolicy(req);out.Composition=comp
  if e!=nil{out.Reasons=[]string{"COMPOSITION_REVIEW_REQUIRED"};return finish()}
  out.Outcome=comp.Outcome;out.Reasons=append([]string(nil),comp.Reasons...)
+ if runtimeDecision.Outcome=="DENY"{out.Outcome="DENY";out.Reasons=append(out.Reasons,"RUNTIME_RULE_DENIED")}else if runtimeDecision.Outcome!="ALLOW"&&out.Outcome!="DENY"{out.Outcome="REVIEW_REQUIRED";out.Reasons=append(out.Reasons,"RUNTIME_RULE_REVIEW_REQUIRED")}
+ sort.Strings(out.Reasons)
  return finish()
 }
 type R05Archive struct{Root string; Cipher *C071Cipher}
@@ -208,11 +215,12 @@ type R05PublicationReader interface{Load(context.Context,string)(PublicationFenc
 func r05Current(ctx context.Context,store R05PublicationReader,fence PublicationFence,now time.Time)bool{
  if ctx==nil||ctx.Err()!=nil||store==nil||!ValidPublicationFence(fence,now){return false};p,e:=store.Load(ctx,fence.Scope);return e==nil&&r03SameFence(p,fence)&&ctx.Err()==nil
 }
+func r05Expiry(r R05DecisionRecord)time.Time{expiry:=r.At.Add(10*time.Second);for _,v:=range []time.Time{r.Facts.ExpiresAt,r.Policy.EffectiveUntil,r.Policy.ReviewExpiresAt,r.Fence.ExpiresAt}{if v.Before(expiry){expiry=v}};return expiry}
 func EvaluateCurrentR05(ctx context.Context,store R05PublicationReader,archive R05Archive,t R05Trust,p R05Policy,f R05Facts,fence PublicationFence,clock func()time.Time)(R05DecisionRecord,error){
  if clock==nil{return R05DecisionRecord{},ErrR05Policy}
  now:=clock().UTC();if f.At.IsZero()||f.At.After(now)||now.Sub(f.At)>10*time.Second||!now.Before(f.ExpiresAt)||!now.Before(p.EffectiveUntil)||!now.Before(p.ReviewExpiresAt)||!r05Current(ctx,store,fence,now){return R05DecisionRecord{},ErrPublicationStale}
  r,e:=ReproduceR05(t,p,f,fence,f.At);if e!=nil{return r,e}
- check:=func()bool{at:=clock().UTC();return !at.Before(now)&&at.Sub(now)<=10*time.Second&&at.Before(f.ExpiresAt)&&at.Before(p.ReviewExpiresAt)&&at.Before(p.EffectiveUntil)&&r05Current(ctx,store,fence,at)}
+ check:=func()bool{at:=clock().UTC();return !at.Before(now)&&at.Before(r05Expiry(r))&&r05Current(ctx,store,fence,at)}
  if !check(){return R05DecisionRecord{},ErrPublicationStale}
  if e=archive.Record(ctx,t,r);e!=nil{return R05DecisionRecord{},ErrR05Policy}
  // Durable history does not imply a still-current serving permit. Retain the

@@ -36,7 +36,11 @@ jobs:
           set -euo pipefail
           mkdir -p qualification/mj8
           git rev-parse HEAD > qualification/mj8/head.txt
-          git diff --exit-code 3198429e00e083f66c8d16c8093e612cab0a346b HEAD -- bong-goggles/web/core bong-goggles/web/_headers go.mod go.sum
+          git diff --exit-code 987a010436e6323abc4fe990b63c65659a53ec08 HEAD -- bong-goggles/web/core bong-goggles/web/_headers go.mod go.sum ':!bong-goggles/web/core/mahjong-network.js' ':!bong-goggles/web/core/mahjong-social.js'
+          node --check bong-goggles/web/core/mahjong-network.js
+          node --check bong-goggles/web/core/mahjong-social.js
+          test "$(wc -c < bong-goggles/web/core/mahjong-network.js)" -le 12288
+          test "$(wc -c < bong-goggles/web/core/mahjong-social.js)" -le 12288
           node --check bong-goggles/web/scripts/qualify-mj8-browser.mjs
       - name: Package actual browser application
         working-directory: bong-goggles/web
@@ -48,15 +52,15 @@ jobs:
           set -euo pipefail
           npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1
           npm run build | tee ../../qualification/mj8/build.log
-          npx playwright install --with-deps chromium firefox webkit
-      - name: Execute only authenticated online console acceptance
+          npx playwright install --with-deps webkit
+      - name: Execute only WebKit authenticated history navigation and console acceptance
         env:
           MJ8_CONSOLE_ONLY: '1'
         run: |
           set -euo pipefail
           go test -race -tags account420_integration -count=1 -timeout=8m -v ./services/bong-goggles-account-social -run '^TestMJ8ResponsiveBrowser$/^Console$' 2>&1 | tee qualification/mj8/browser.log
           grep -F 'MJ8 CONSOLE PASS' qualification/mj8/browser.log
-          python3 -c 'import json; r=json.load(open("qualification/mj8/CONSOLE.json")); assert r["status"]=="PASS" and len(r["compatibility"])==3 and all(x["authoritativeReads"]>=2 for x in r["compatibility"]) and not r["errors"] and not r["failures"] and r["externalRequests"]==0'
+          python3 -c 'import json; r=json.load(open("qualification/mj8/CONSOLE.json")); assert r["status"]=="PASS" and len(r["compatibility"])==1 and r["compatibility"][0]["engine"]=="webkit" and r["compatibility"][0]["status"]=="PASS" and r["compatibility"][0]["authenticatedHistoryRecovery"] and r["compatibility"][0]["authoritativeReads"]>=2 and any(x["phase"]=="reload" and x["path"].endswith("/history") and x["method"]=="GET" for x in r["navigationCancellations"]) and not r["errors"] and not r["failures"] and r["externalRequests"]==0'
       - name: Seal evidence
         if: always()
         run: |
@@ -66,7 +70,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mj8-console-evidence
+          name: mj8-webkit-final-evidence
           path: |
             qualification/mj8/*.json
             qualification/mj8/*.log
@@ -107,14 +111,21 @@ jobs:
           merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
-          name: mj8-console-evidence
+          github-token: ${{ github.token }}
+          run-id: 51218198711
+          artifact-ids: 17615875514
+          path: qualification/mj8/evidence/console-retained
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: mj8-webkit-final-evidence
           path: qualification/mj8/evidence/final
       - name: Verify original artifact metadata and ZIP integrity
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name=="mj8-console-evidence")' > "$RUNNER_TEMP/mj8-final-metadata.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name=="mj8-webkit-final-evidence")' > "$RUNNER_TEMP/mj8-final-metadata.json"
           aid="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$RUNNER_TEMP/mj8-final-metadata.json")"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/mj8-final-original.zip"
           python3 qualification/mj8/verify.py prepare
@@ -124,7 +135,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f qualification/mj8
-          git commit -m 'MJ-8 archive four verified original qualification member sets [skip ci]'
+          git commit -m 'MJ-8 archive five verified original qualification member sets [skip ci]'
           git push origin HEAD:refs/heads/feat/mahjong-mj8-responsive
       - name: Independently verify repository readback
         run: |

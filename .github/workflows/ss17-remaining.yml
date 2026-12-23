@@ -1,0 +1,280 @@
+name: SS-17 remaining scoped economic, runtime and browser security qualification
+on:
+  push:
+    branches: ['feature/smoke-signals-ss17']
+    paths: ['.github/workflows/ss17-remaining.yml']
+permissions:
+  contents: read
+jobs:
+  creator-rewards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Actual canonical contract dependency closure only
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss17-creator-rewards"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          export SS17_ROOT="$RUNNER_TEMP/ss17-contracts"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path("contracts").resolve()
+          dst=pathlib.Path(os.environ["SS17_ROOT"]);dst.mkdir()
+          queue=[src/"test"/n for n in ("SmokeSignalsCreatorRewards420.t.sol",)]
+          seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          PY
+          forge test --root "$SS17_ROOT" --match-contract '^SmokeSignalsCreatorRewards420Test -vv | tee "$d/rewards.txt"
+          test "$(grep -c '\[PASS\] test' "$d/rewards.txt")" -eq 7
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss17-creator-rewards"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss17-creator-rewards
+          path: ${{ runner.temp }}/ss17-creator-rewards
+          if-no-files-found: error
+ --match-test '^test' -vv | tee "$d/rewards.txt"
+          test "$(grep -c '\[PASS\] test' "$d/rewards.txt")" -eq 7
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss17-creator-rewards"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss17-creator-rewards
+          path: ${{ runner.temp }}/ss17-creator-rewards
+          if-no-files-found: error
+  patched-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Provision bounded media processors and deterministic signature database
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
+          python3 -c 'from pathlib import Path; import os; Path(os.environ["RUNNER_TEMP"],"ss17-test.ndb").write_text("SmokeSignals.Qualification.Reject:0:*:"+"SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".encode().hex()+"\n")'
+          echo "SS_MEDIA_SCAN_DB=$RUNNER_TEMP/ss17-test.ndb" >> "$GITHUB_ENV"
+      - name: Actual PostgreSQL security, isolation, concurrency and consent
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss17-patched-runtime"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          go test -race -count=1 -v ./cmd/smoke-signals -run '^TestSS17' | tee "$d/configuration.txt"
+          test "$(grep -c '^--- PASS: TestSS17' "$d/configuration.txt")" -eq 3
+          go test -race -tags ss04_integration -count=1 -v -timeout 6m ./services/smoke-signals -run '^(TestSS17(StrictRequestBoundary|SearchAndMediaBoundary|RestrictedRewardRevocation|MalformedCanonicalRPC)|TestSS07(ScannerGate|MediaSanitization|RichLifecycle))          go test -race -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^(TestSS03Actual420IDProfileLifecycle|TestSS04ActualPublishingHTTP|TestSS05ActualSocialHTTP|TestSS07ActualRichHTTP|TestSS16ActualNativeSessionAndRecovery)$' | tee "$d/identity.txt"
+          test "$(grep -c '^--- PASS: TestSS' "$d/identity.txt")" -eq 5
+          bash smoke-signals/qualification/build_backend.sh "$RUNNER_TEMP/smoke-signals" | tee "$d/build.txt"
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss17-patched-runtime"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss17-patched-runtimelication
+          path: ${{ runner.temp }}/ss17-patched-runtime
+          if-no-files-found: error
+ | tee "$d/application.txt"
+          test "$(grep -c '^--- PASS: TestSS' "$d/application.txt")" -eq 7
+          go test -race -tags account420_integration -count=1 -v -timeout 4m ./services/420id -run '^(TestSS03Actual420IDProfileLifecycle|TestSS04ActualPublishingHTTP|TestSS05ActualSocialHTTP|TestSS07ActualRichHTTP|TestSS16ActualNativeSessionAndRecovery)$' | tee "$d/identity.txt"
+          test "$(grep -c '^--- PASS: TestSS' "$d/identity.txt")" -eq 5
+          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss17-patched-runtime"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss17-patched-runtimelication
+          path: ${{ runner.temp }}/ss17-patched-runtime
+          if-no-files-found: error
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Audit actual SmokeSignals executable dependency reachability
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss17-patched-dependencies"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          go version > "$d/go-version.txt"
+          test "$(go env GOVERSION)" = go1.26.12
+          go list -deps -json ./cmd/smoke-signals > "$d/dependencies.json"
+          go mod verify | tee "$d/module-integrity.txt"
+          go vet ./cmd/smoke-signals ./services/smoke-signals | tee "$d/vet.txt"
+          GOBIN="$RUNNER_TEMP/ss17-tools" go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          "$RUNNER_TEMP/ss17-tools/govulncheck" -show verbose ./cmd/smoke-signals | tee "$d/vulnerabilities.txt"
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss17-patched-dependencies"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss17-patched-dependencies
+          path: ${{ runner.temp }}/ss17-patched-dependencies
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0 playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Actual browser publishing and affected allowlisted publication
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          export SS17_BROWSER_SECURITY_ONLY=1
+          export SS04_BROWSER_DIST="$RUNNER_TEMP/ss04-dist"
+          export SS04_BROWSER_EVIDENCE="$RUNNER_TEMP/ss04-browser"
+          mkdir -p "$SS04_BROWSER_EVIDENCE"
+          python smoke-signals/qualification/qualify_artwork.py --build "$SS04_BROWSER_DIST" > "$SS04_BROWSER_EVIDENCE/publication.json"
+          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSS04ChromiumPublishing$' | tee "$SS04_BROWSER_EVIDENCE/browser-test.txt"
+          grep -q "^--- PASS: TestSS04ChromiumPublishing" "$SS04_BROWSER_EVIDENCE/browser-test.txt"
+          git rev-parse HEAD > "$SS04_BROWSER_EVIDENCE/source.txt"
+          (cd "$SS04_BROWSER_EVIDENCE" && sha256sum browser.json browser-test.txt publication.json source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss17-browser-security
+          path: ${{ runner.temp }}/ss04-browser/
+          if-no-files-found: error
+  sponsored-rpc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Deploy actual canonical contracts on disposable Anvil
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss11-http"; mkdir -p "$d"
+          export SS11_ROOT="$RUNNER_TEMP/ss11-projection"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path(".").resolve()
+          dst=pathlib.Path(os.environ["SS11_ROOT"]);dst.mkdir()
+          queue=[src/"smoke-signals/integrations/economics/SS11ProjectionFixture.sol"]
+          seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="smoke-signals/integrations/economics"\ntest="empty-test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          PY
+          export SS11_ANVIL_RPC=http://127.0.0.1:8545
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/ss11-anvil.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do cast chain-id --rpc-url "$SS11_ANVIL_RPC" && break; sleep 1; done
+          operator=$(cast rpc --rpc-url "$SS11_ANVIL_RPC" eth_accounts | python3 -c 'import json,sys;print(json.load(sys.stdin)[0])')
+          policy=$(cast keccak "SS11 independently reviewed adult audience local fixture")
+          metadata=$(POLICY="$policy" python3 -c 'import hashlib,json,os;print("0x"+hashlib.sha256(json.dumps(["420/SMOKE_SIGNALS/SPONSORED/V1","Sponsored","Approved fixture creative","Static reviewed text only","Local sponsor",os.environ["POLICY"]],separators=(",",":")).encode()).hexdigest())')
+          forge create --root "$SS11_ROOT" --rpc-url "$SS11_ANVIL_RPC" --unlocked --from "$operator" --broadcast --json --value 0.1ether smoke-signals/integrations/economics/SS11ProjectionFixture.sol:SS11ProjectionFixture --constructor-args "$metadata" "$policy" "$operator" > "$d/deployment.json"
+          export SS11_FIXTURE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"].lower())' "$d/deployment.json")
+          cast rpc --rpc-url "$SS11_ANVIL_RPC" anvil_mine 0x45 0x0
+          # Qualify actual elapsed observation and synchronized local block time.
+          go test -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSS11ActualSponsoredHTTPAndSettlement$' | tee "$d/http.txt"
+          test "$(grep -c -- '--- PASS: TestSS11ActualSponsoredHTTPAndSettlement' "$d/http.txt")" -eq 1
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum deployment.json http.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss17-sponsor-rpc
+          path: ${{ runner.temp }}/ss11-http
+          if-no-files-found: error

@@ -1,0 +1,78 @@
+name: SS-18 recovery-only retry after scanner mirror timeout
+on:
+  push:
+    branches: ['feature/smoke-signals-ss18']
+    paths: ['.github/workflows/ss18-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Provision bounded media processors and fixture-only scanner
+        run: |
+          set -euo pipefail
+          # Avoid the timed-out Azure mirror and avoid reinstalling available tools.
+          sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|http://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update
+          packages=()
+          command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || packages+=(ffmpeg)
+          command -v clamscan >/dev/null || packages+=(clamav)
+          if [ "${#packages[@]}" -gt 0 ]; then
+            timeout 300 sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y --no-install-recommends "${packages[@]}"
+          fi
+          command -v ffmpeg; command -v ffprobe; command -v clamscan
+          python3 -c 'from pathlib import Path; import os; Path(os.environ["RUNNER_TEMP"],"ss18-test.ndb").write_text("SmokeSignals.Qualification.Reject:0:*:"+"SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".encode().hex()+"\n")'
+          echo "SS_MEDIA_SCAN_DB=$RUNNER_TEMP/ss18-test.ndb" >> "$GITHUB_ENV"
+      - name: Actual PostgreSQL cold restart, restore and interrupted transaction recovery
+        env:
+          SS18_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+          SS18_DISPOSABLE_DB: '1'
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss18-recovery"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          export SS18_FIXTURE="$d/fixture.json" SS18_RECOVERY_EVIDENCE="$d"
+          go test -race -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^TestSS18PrepareRecovery$' | tee "$d/prepare.txt"
+          grep -q '^--- PASS: TestSS18PrepareRecovery' "$d/prepare.txt"
+          python3 smoke-signals/qualification/ss18_restore.py backup
+          go test -race -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^TestSS18RecoverAfterRestart$' | tee "$d/cold-recovery.txt"
+          grep -q '^--- PASS: TestSS18RecoverAfterRestart' "$d/cold-recovery.txt"
+          python3 smoke-signals/qualification/ss18_restore.py restore
+          go test -race -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^TestSS18RecoverAfterRestart$' | tee "$d/restore-recovery.txt"
+          grep -q '^--- PASS: TestSS18RecoverAfterRestart' "$d/restore-recovery.txt"
+          go test -race -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^(TestSS08NotificationJournal|TestSS08NotificationDelivery)$' | tee "$d/notifications.txt"
+          test "$(grep -c '^--- PASS: TestSS08' "$d/notifications.txt")" -eq 2
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss18-recovery"; mkdir -p "$d"
+          (cd "$d" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss18-recovery
+          path: ${{ runner.temp }}/ss18-recovery/
+          if-no-files-found: error

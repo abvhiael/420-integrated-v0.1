@@ -1,0 +1,107 @@
+{
+  "qualifiedSource": "f4ae003cfadd71a19b3f4d2e189e9a002e6915f1",
+  "runId": 51421070583,
+  "jobId": 158889528419,
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Classify exact SP-1 publication change",
+      "conclusion": "success"
+    },
+    {
+      "name": "Classify exact SP-2 tabletop change",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install web build dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "Static web checks",
+      "conclusion": "success"
+    },
+    {
+      "name": "Web unit tests",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Public social feed HTTP route regression tests",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "SP-1 runtime verifier regression",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "SP-2 focused projection and authority tests",
+      "conclusion": "success"
+    },
+    {
+      "name": "Default web build keeps account features disabled",
+      "conclusion": "success"
+    },
+    {
+      "name": "Explicit Cloudflare account-social activation build",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Main-branch Pages production activation build (dashboard variables absent)",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "BG-19.13 static asset and accessibility qualification",
+      "conclusion": "success"
+    },
+    {
+      "name": "SP-1 exact source and build publication qualification",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "SP-2 install isolated Chromium tooling",
+      "conclusion": "failure"
+    },
+    {
+      "name": "SP-2 published browser and command adapter",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Frontend secret scan",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "rootCause": "Playwright 1.56.1 cannot install Chromium on ubuntu26.04-x64. No browser cases executed.",
+  "inherited": "Passing static checks, six projection tests, runtime verification and publication gates remain applicable to unchanged web source.",
+  "artifact": "No retained dist or browser artifact; reconstruct dist once as browser prerequisite, not repeat qualification assertions."
+}

@@ -1,0 +1,310 @@
+﻿2026-12-23T04:34:44.9455369Z Current runner version: '2.338.2'
+2026-12-23T04:34:44.9492254Z ##[group]Runner Image Provisioner
+2026-12-23T04:34:44.9493622Z Hosted Compute Agent
+2026-12-23T04:34:44.9494998Z Version: 20261111.635
+2026-12-23T04:34:44.9496263Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-23T04:34:44.9497854Z Build Date: 2026-11-11T01:49:01Z
+2026-12-23T04:34:44.9499304Z Worker ID: {f752d477-4614-437c-bf69-825dd820018f}
+2026-12-23T04:34:44.9500416Z Region: eastus2
+2026-12-23T04:34:44.9501430Z Cloud: Azure
+2026-12-23T04:34:44.9502300Z ##[endgroup]
+2026-12-23T04:34:44.9504634Z ##[group]Operating System
+2026-12-23T04:34:44.9505836Z Ubuntu
+2026-12-23T04:34:44.9506767Z 24.04.5
+2026-12-23T04:34:44.9507734Z LTS
+2026-12-23T04:34:44.9508605Z ##[endgroup]
+2026-12-23T04:34:44.9509802Z ##[group]Runner Image
+2026-12-23T04:34:44.9510820Z Image: ubuntu-24.04
+2026-12-23T04:34:44.9511847Z Version: 20261129.29.1
+2026-12-23T04:34:44.9514552Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-23T04:34:44.9517356Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-23T04:34:44.9519055Z ##[endgroup]
+2026-12-23T04:34:44.9521387Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T04:34:44.9524283Z Actions: read
+2026-12-23T04:34:44.9525396Z Contents: write
+2026-12-23T04:34:44.9526334Z Metadata: read
+2026-12-23T04:34:44.9527284Z ##[endgroup]
+2026-12-23T04:34:44.9530529Z Secret source: Actions
+2026-12-23T04:34:44.9532038Z Cache mode: write
+2026-12-23T04:34:44.9533511Z Prepare workflow directory
+2026-12-23T04:34:45.0200564Z Prepare all required actions
+2026-12-23T04:34:45.0270666Z Getting action download info
+2026-12-23T04:34:45.2858796Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T04:34:45.5056792Z Complete job name: archive
+2026-12-23T04:34:45.5942816Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T04:34:45.5943934Z with:
+2026-12-23T04:34:45.5944392Z   ref: qualification-evidence
+2026-12-23T04:34:45.5944929Z   fetch-depth: 1
+2026-12-23T04:34:45.5945402Z   persist-credentials: true
+2026-12-23T04:34:45.5945907Z   lfs: false
+2026-12-23T04:34:45.5946336Z   submodules: false
+2026-12-23T04:34:45.5946832Z   repository: abvhiael/420-integrated-v0.1
+2026-12-23T04:34:45.5951331Z   token: ***
+2026-12-23T04:34:45.5951801Z   ssh-strict: true
+2026-12-23T04:34:45.5952267Z   ssh-user: git
+2026-12-23T04:34:45.5952701Z   clean: true
+2026-12-23T04:34:45.5953165Z   sparse-checkout-cone-mode: true
+2026-12-23T04:34:45.5953703Z   fetch-tags: false
+2026-12-23T04:34:45.5954167Z   show-progress: true
+2026-12-23T04:34:45.5954657Z   set-safe-directory: true
+2026-12-23T04:34:45.5955281Z   allow-unsafe-pr-checkout: false
+2026-12-23T04:34:45.5956133Z env:
+2026-12-23T04:34:45.5960360Z   GH_TOKEN: ***
+2026-12-23T04:34:45.5960940Z   ORIGINAL: dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+2026-12-23T04:34:45.5961561Z ##[endgroup]
+2026-12-23T04:34:45.9121536Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-23T04:34:45.9124493Z ##[group]Getting Git version info
+2026-12-23T04:34:45.9126073Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-23T04:34:45.9128642Z [command]/usr/bin/git version
+2026-12-23T04:34:45.9305588Z git version 2.56.1
+2026-12-23T04:34:45.9341186Z ##[endgroup]
+2026-12-23T04:34:45.9354688Z Temporarily overriding HOME='/home/runner/work/_temp/58c8fc81-08a7-4ef1-a9a3-c6b25b897711' before making global git config changes
+2026-12-23T04:34:45.9357690Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T04:34:45.9361634Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T04:34:45.9450331Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-23T04:34:45.9456023Z ##[group]Determining repository object format
+2026-12-23T04:34:46.1865223Z ##[endgroup]
+2026-12-23T04:34:46.1866746Z ##[group]Initializing the repository
+2026-12-23T04:34:46.1876869Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T04:34:46.2015223Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T04:34:46.2017207Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T04:34:46.2018686Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T04:34:46.2019803Z hint: call:
+2026-12-23T04:34:46.2020265Z hint:
+2026-12-23T04:34:46.2020851Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T04:34:46.2021838Z hint:
+2026-12-23T04:34:46.2022498Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T04:34:46.2023634Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T04:34:46.2024535Z hint:
+2026-12-23T04:34:46.2025382Z hint: 	git branch -m <name>
+2026-12-23T04:34:46.2026306Z hint:
+2026-12-23T04:34:46.2027540Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T04:34:46.2030071Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-23T04:34:46.2042776Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-23T04:34:46.2118080Z ##[endgroup]
+2026-12-23T04:34:46.2119632Z ##[group]Disabling automatic garbage collection
+2026-12-23T04:34:46.2121840Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T04:34:46.2172922Z ##[endgroup]
+2026-12-23T04:34:46.2174108Z ##[group]Setting up auth
+2026-12-23T04:34:46.2174746Z Removing SSH command configuration
+2026-12-23T04:34:46.2179562Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T04:34:46.2239808Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T04:34:46.2683293Z Removing HTTP extra header
+2026-12-23T04:34:46.2690796Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T04:34:46.2744057Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T04:34:46.2991194Z Removing includeIf entries pointing to credentials config files
+2026-12-23T04:34:46.2997805Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T04:34:46.3050722Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T04:34:46.3320210Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e909f973-00ee-4b26-9a37-3949ea79469d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T04:34:46.3376681Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path /home/runner/work/_temp/git-credentials-e909f973-00ee-4b26-9a37-3949ea79469d.config
+2026-12-23T04:34:46.3424737Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e909f973-00ee-4b26-9a37-3949ea79469d.config
+2026-12-23T04:34:46.3470582Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e909f973-00ee-4b26-9a37-3949ea79469d.config
+2026-12-23T04:34:46.3518947Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e909f973-00ee-4b26-9a37-3949ea79469d.config
+2026-12-23T04:34:46.3562997Z ##[endgroup]
+2026-12-23T04:34:46.3564540Z ##[group]Fetching the repository
+2026-12-23T04:34:46.3573618Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/qualification-evidence*:refs/remotes/origin/qualification-evidence* +refs/tags/qualification-evidence*:refs/tags/qualification-evidence*
+2026-12-23T04:35:11.5912500Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-23T04:35:11.5914024Z  * [new branch]        qualification-evidence -> origin/qualification-evidence
+2026-12-23T04:35:11.5917818Z ##[endgroup]
+2026-12-23T04:35:11.5919299Z ##[group]Determining the checkout info
+2026-12-23T04:35:11.5926157Z [command]/usr/bin/git branch --list --remote origin/qualification-evidence
+2026-12-23T04:35:11.5978527Z   origin/qualification-evidence
+2026-12-23T04:35:11.5983773Z ##[endgroup]
+2026-12-23T04:35:11.5988338Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T04:35:11.6058162Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T04:35:11.6114285Z ##[group]Checking out the ref
+2026-12-23T04:35:11.6114995Z [command]/usr/bin/git checkout --progress --force -B qualification-evidence refs/remotes/origin/qualification-evidence
+2026-12-23T04:35:12.6691069Z Updating files:  13% (2583/18488)
+2026-12-23T04:35:13.0499580Z Updating files:  14% (2589/18488)
+2026-12-23T04:35:13.2159655Z Updating files:  15% (2774/18488)
+2026-12-23T04:35:13.5542345Z Updating files:  16% (2959/18488)
+2026-12-23T04:35:13.6610945Z Updating files:  17% (3143/18488)
+2026-12-23T04:35:13.6702121Z Updating files:  17% (3205/18488)
+2026-12-23T04:35:13.7393923Z Updating files:  18% (3328/18488)
+2026-12-23T04:35:13.7465015Z Updating files:  19% (3513/18488)
+2026-12-23T04:35:13.7543036Z Updating files:  20% (3698/18488)
+2026-12-23T04:35:13.7813649Z Updating files:  21% (3883/18488)
+2026-12-23T04:35:13.7912455Z Updating files:  22% (4068/18488)
+2026-12-23T04:35:13.8029772Z Updating files:  23% (4253/18488)
+2026-12-23T04:35:13.8137609Z Updating files:  24% (4438/18488)
+2026-12-23T04:35:13.8244074Z Updating files:  25% (4622/18488)
+2026-12-23T04:35:13.8348024Z Updating files:  26% (4807/18488)
+2026-12-23T04:35:13.8452107Z Updating files:  27% (4992/18488)
+2026-12-23T04:35:13.8530118Z Updating files:  28% (5177/18488)
+2026-12-23T04:35:13.8630105Z Updating files:  29% (5362/18488)
+2026-12-23T04:35:13.8748599Z Updating files:  30% (5547/18488)
+2026-12-23T04:35:13.8868543Z Updating files:  31% (5732/18488)
+2026-12-23T04:35:13.9324089Z Updating files:  32% (5917/18488)
+2026-12-23T04:35:13.9455549Z Updating files:  33% (6102/18488)
+2026-12-23T04:35:13.9567031Z Updating files:  34% (6286/18488)
+2026-12-23T04:35:13.9956111Z Updating files:  35% (6471/18488)
+2026-12-23T04:35:14.0174548Z Updating files:  36% (6656/18488)
+2026-12-23T04:35:14.0298285Z Updating files:  37% (6841/18488)
+2026-12-23T04:35:14.0418073Z Updating files:  38% (7026/18488)
+2026-12-23T04:35:14.0530193Z Updating files:  39% (7211/18488)
+2026-12-23T04:35:14.0606635Z Updating files:  40% (7396/18488)
+2026-12-23T04:35:14.0685005Z Updating files:  41% (7581/18488)
+2026-12-23T04:35:14.0807694Z Updating files:  42% (7765/18488)
+2026-12-23T04:35:14.0941795Z Updating files:  43% (7950/18488)
+2026-12-23T04:35:14.5230516Z Updating files:  44% (8135/18488)
+2026-12-23T04:35:14.5360378Z Updating files:  45% (8320/18488)
+2026-12-23T04:35:14.5447982Z Updating files:  46% (8505/18488)
+2026-12-23T04:35:14.5627647Z Updating files:  47% (8690/18488)
+2026-12-23T04:35:14.5725112Z Updating files:  48% (8875/18488)
+2026-12-23T04:35:14.5807889Z Updating files:  49% (9060/18488)
+2026-12-23T04:35:14.5893024Z Updating files:  50% (9244/18488)
+2026-12-23T04:35:14.6015466Z Updating files:  51% (9429/18488)
+2026-12-23T04:35:14.6143119Z Updating files:  52% (9614/18488)
+2026-12-23T04:35:14.6273562Z Updating files:  53% (9799/18488)
+2026-12-23T04:35:14.6375751Z Updating files:  54% (9984/18488)
+2026-12-23T04:35:14.6485238Z Updating files:  55% (10169/18488)
+2026-12-23T04:35:14.6534062Z Updating files:  56% (10354/18488)
+2026-12-23T04:35:14.6585651Z Updating files:  56% (10437/18488)
+2026-12-23T04:35:14.6750873Z Updating files:  57% (10539/18488)
+2026-12-23T04:35:14.6881224Z Updating files:  58% (10724/18488)
+2026-12-23T04:35:14.6979625Z Updating files:  59% (10908/18488)
+2026-12-23T04:35:14.7427690Z Updating files:  60% (11093/18488)
+2026-12-23T04:35:14.7537133Z Updating files:  61% (11278/18488)
+2026-12-23T04:35:14.7741160Z Updating files:  62% (11463/18488)
+2026-12-23T04:35:14.8102904Z Updating files:  63% (11648/18488)
+2026-12-23T04:35:14.8190255Z Updating files:  64% (11833/18488)
+2026-12-23T04:35:14.8283282Z Updating files:  65% (12018/18488)
+2026-12-23T04:35:14.8375266Z Updating files:  66% (12203/18488)
+2026-12-23T04:35:14.8479619Z Updating files:  67% (12387/18488)
+2026-12-23T04:35:14.8628370Z Updating files:  68% (12572/18488)
+2026-12-23T04:35:14.8741712Z Updating files:  69% (12757/18488)
+2026-12-23T04:35:14.8843712Z Updating files:  70% (12942/18488)
+2026-12-23T04:35:15.1789936Z Updating files:  71% (13127/18488)
+2026-12-23T04:35:15.4866919Z Updating files:  72% (13312/18488)
+2026-12-23T04:35:15.6031249Z Updating files:  73% (13497/18488)
+2026-12-23T04:35:15.6602732Z Updating files:  74% (13682/18488)
+2026-12-23T04:35:15.8657814Z Updating files:  74% (13789/18488)
+2026-12-23T04:35:15.9190624Z Updating files:  75% (13866/18488)
+2026-12-23T04:35:16.0257680Z Updating files:  76% (14051/18488)
+2026-12-23T04:35:16.3619453Z Updating files:  77% (14236/18488)
+2026-12-23T04:35:16.5419864Z Updating files:  78% (14421/18488)
+2026-12-23T04:35:16.6034349Z Updating files:  79% (14606/18488)
+2026-12-23T04:35:16.7200354Z Updating files:  80% (14791/18488)
+2026-12-23T04:35:16.7350408Z Updating files:  80% (14954/18488)
+2026-12-23T04:35:16.9683875Z Updating files:  81% (14976/18488)
+2026-12-23T04:35:16.9803455Z Updating files:  82% (15161/18488)
+2026-12-23T04:35:16.9905217Z Updating files:  83% (15346/18488)
+2026-12-23T04:35:17.0797074Z Updating files:  84% (15530/18488)
+2026-12-23T04:35:17.0903128Z Updating files:  85% (15715/18488)
+2026-12-23T04:35:17.1011066Z Updating files:  86% (15900/18488)
+2026-12-23T04:35:17.1116019Z Updating files:  87% (16085/18488)
+2026-12-23T04:35:17.1228626Z Updating files:  88% (16270/18488)
+2026-12-23T04:35:17.1335933Z Updating files:  89% (16455/18488)
+2026-12-23T04:35:17.1433707Z Updating files:  90% (16640/18488)
+2026-12-23T04:35:17.1532210Z Updating files:  91% (16825/18488)
+2026-12-23T04:35:17.1639640Z Updating files:  92% (17009/18488)
+2026-12-23T04:35:17.1811172Z Updating files:  93% (17194/18488)
+2026-12-23T04:35:17.1906659Z Updating files:  94% (17379/18488)
+2026-12-23T04:35:17.2003237Z Updating files:  95% (17564/18488)
+2026-12-23T04:35:17.2124367Z Updating files:  96% (17749/18488)
+2026-12-23T04:35:17.2251955Z Updating files:  97% (17934/18488)
+2026-12-23T04:35:17.2358289Z Updating files:  98% (18119/18488)
+2026-12-23T04:35:17.2970822Z Updating files:  99% (18304/18488)
+2026-12-23T04:35:17.2971509Z Updating files: 100% (18488/18488)
+2026-12-23T04:35:17.2971979Z Updating files: 100% (18488/18488), done.
+2026-12-23T04:35:17.4119502Z Switched to a new branch 'qualification-evidence'
+2026-12-23T04:35:17.4121398Z branch 'qualification-evidence' set up to track 'origin/qualification-evidence'.
+2026-12-23T04:35:17.4538063Z ##[endgroup]
+2026-12-23T04:35:17.4617342Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T04:35:17.4655228Z d8befa3ff828818aca41703bfccfb45d09dd9047
+2026-12-23T04:35:17.5494041Z ##[group]Run set -euo pipefail
+2026-12-23T04:35:17.5494644Z [36;1mset -euo pipefail[0m
+2026-12-23T04:35:17.5495099Z [36;1mmkdir -p /tmp/comp-r01-retain[0m
+2026-12-23T04:35:17.5496045Z [36;1mgh run download "$GITHUB_RUN_ID" --name "comp-r01-reconciliation-$GITHUB_SHA" --dir /tmp/comp-r01-retain[0m
+2026-12-23T04:35:17.5496865Z [36;1m(cd /tmp/comp-r01-retain && sha256sum -c SHA256SUMS)[0m
+2026-12-23T04:35:17.5497336Z [36;1mtest "$(cat /tmp/comp-r01-retain/reconciliation-sha.txt)" = "$GITHUB_SHA"[0m
+2026-12-23T04:35:17.5498231Z [36;1mjq -e '.acceptance.dependency_candidates=="RECONCILED" and .acceptance.original_dynamic_fragments=="PASS_COMPLETE_EXPRESSION_GRAMMAR"' /tmp/comp-r01-retain/reconciliation.json[0m
+2026-12-23T04:35:17.5554875Z shell: /usr/bin/bash -e {0}
+2026-12-23T04:35:17.5555135Z env:
+2026-12-23T04:35:17.5557879Z   GH_TOKEN: ***
+2026-12-23T04:35:17.5558145Z   ORIGINAL: dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+2026-12-23T04:35:17.5558448Z ##[endgroup]
+2026-12-23T04:35:20.6697823Z ./original-inventory.zip: OK
+2026-12-23T04:35:20.6698376Z ./original-job.log: OK
+2026-12-23T04:35:20.6698808Z ./original-run.json: OK
+2026-12-23T04:35:20.6699338Z ./reconciliation-sha.txt: OK
+2026-12-23T04:35:20.6699685Z ./reconciliation.json: OK
+2026-12-23T04:35:20.6699917Z ./summary.json: OK
+2026-12-23T04:35:20.6754430Z true
+2026-12-23T04:35:20.6798428Z ##[group]Run set -euo pipefail
+2026-12-23T04:35:20.6870791Z [36;1mset -euo pipefail[0m
+2026-12-23T04:35:20.6871189Z [36;1moriginal="qualification/$ORIGINAL/comp-r01-exact-inventory"[0m
+2026-12-23T04:35:20.6871796Z [36;1msupplemental="qualification/$GITHUB_SHA/comp-r01-reconciliation"[0m
+2026-12-23T04:35:20.6872221Z [36;1mtest ! -e "$original"[0m
+2026-12-23T04:35:20.6872483Z [36;1mtest ! -e "$supplemental"[0m
+2026-12-23T04:35:20.6872765Z [36;1mmkdir -p "$original" "$supplemental"[0m
+2026-12-23T04:35:20.6873126Z [36;1mcp /tmp/comp-r01-retain/original-* "$original/"[0m
+2026-12-23T04:35:20.6873956Z [36;1mcp /tmp/comp-r01-retain/reconciliation.json /tmp/comp-r01-retain/summary.json /tmp/comp-r01-retain/reconciliation-sha.txt /tmp/comp-r01-retain/SHA256SUMS "$supplemental/"[0m
+2026-12-23T04:35:20.6874753Z [36;1mgit add -- "$original" "$supplemental"[0m
+2026-12-23T04:35:20.6875575Z [36;1mgit -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "Retain COMP-R01 exact inventory and reconciliation [skip ci]"[0m
+2026-12-23T04:35:20.6876338Z [36;1marchive="$(git rev-parse HEAD)"[0m
+2026-12-23T04:35:20.6876676Z [36;1mgit push origin HEAD:refs/heads/qualification-evidence[0m
+2026-12-23T04:35:20.6877070Z [36;1mgit fetch origin refs/heads/qualification-evidence[0m
+2026-12-23T04:35:20.6877441Z [36;1mgit merge-base --is-ancestor "$archive" FETCH_HEAD[0m
+2026-12-23T04:35:20.6877771Z [36;1mwhile read -r digest name; do[0m
+2026-12-23T04:35:20.6878035Z [36;1m  name="${name#./}"[0m
+2026-12-23T04:35:20.6878442Z [36;1m  case "$name" in original-*) path="$original/$name";; *) path="$supplemental/$name";; esac[0m
+2026-12-23T04:35:20.6878986Z [36;1m  actual="$(git show "$archive:$path" | sha256sum | cut -d' ' -f1)"[0m
+2026-12-23T04:35:20.6879471Z [36;1m  test "$actual" = "$digest"[0m
+2026-12-23T04:35:20.6879748Z [36;1m  printf '%s  %s\n' "$actual" "$path"[0m
+2026-12-23T04:35:20.6880055Z [36;1mdone < /tmp/comp-r01-retain/SHA256SUMS[0m
+2026-12-23T04:35:20.6880679Z [36;1mtest "$(git show "$archive:$supplemental/SHA256SUMS" | sha256sum | cut -d' ' -f1)" = "$(sha256sum /tmp/comp-r01-retain/SHA256SUMS | cut -d' ' -f1)"[0m
+2026-12-23T04:35:20.6881308Z [36;1mprintf 'ARCHIVE_COMMIT=%s\n' "$archive"[0m
+2026-12-23T04:35:20.6924305Z shell: /usr/bin/bash -e {0}
+2026-12-23T04:35:20.6924547Z env:
+2026-12-23T04:35:20.6927180Z   GH_TOKEN: ***
+2026-12-23T04:35:20.6927435Z   ORIGINAL: dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+2026-12-23T04:35:20.6927736Z ##[endgroup]
+2026-12-23T04:35:21.2000748Z [qualification-evidence fe9577e5] Retain COMP-R01 exact inventory and reconciliation [skip ci]
+2026-12-23T04:35:21.2001421Z  6 files changed, 3076 insertions(+)
+2026-12-23T04:35:21.2001950Z  create mode 100644 qualification/4858fa5dd97f05c15fed1e608c99d83480051c25/comp-r01-reconciliation/SHA256SUMS
+2026-12-23T04:35:21.2002792Z  create mode 100644 qualification/4858fa5dd97f05c15fed1e608c99d83480051c25/comp-r01-reconciliation/reconciliation-sha.txt
+2026-12-23T04:35:21.2003639Z  create mode 100644 qualification/4858fa5dd97f05c15fed1e608c99d83480051c25/comp-r01-reconciliation/reconciliation.json
+2026-12-23T04:35:21.2004468Z  create mode 100644 qualification/4858fa5dd97f05c15fed1e608c99d83480051c25/comp-r01-reconciliation/summary.json
+2026-12-23T04:35:21.2005275Z  create mode 100644 qualification/dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa/comp-r01-exact-inventory/original-inventory.zip
+2026-12-23T04:35:21.2006437Z  create mode 100644 qualification/dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa/comp-r01-exact-inventory/original-run.json
+2026-12-23T04:35:23.4509969Z To https://github.com/abvhiael/420-integrated-v0.1
+2026-12-23T04:35:23.4510670Z    d8befa3f..fe9577e5  HEAD -> qualification-evidence
+2026-12-23T04:35:23.6268881Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-23T04:35:23.6269693Z  * branch              qualification-evidence -> FETCH_HEAD
+2026-12-23T04:35:23.6376253Z 226692b0673f8702ed48c5f41cac042aa181c642abe553113a8434c605e3a06f  qualification/dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa/comp-r01-exact-inventory/original-inventory.zip
+2026-12-23T04:35:23.6400736Z fatal: path 'qualification/dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa/comp-r01-exact-inventory/original-job.log' exists on disk, but not in 'fe9577e59120e9879fc77516d49fea5ab1f149f3'
+2026-12-23T04:35:23.6420829Z ##[error]Process completed with exit code 128.
+2026-12-23T04:35:23.6551961Z Post job cleanup.
+2026-12-23T04:35:23.7414864Z [command]/usr/bin/git version
+2026-12-23T04:35:23.7462202Z git version 2.56.1
+2026-12-23T04:35:23.7500566Z Temporarily overriding HOME='/home/runner/work/_temp/97f9cd90-5ada-442f-a4e1-d726d089c24d' before making global git config changes
+2026-12-23T04:35:23.7501935Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T04:35:23.7507205Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T04:35:23.7550111Z Removing SSH command configuration
+2026-12-23T04:35:23.7551241Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T04:35:23.7593134Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T04:35:23.7920048Z Removing HTTP extra header
+2026-12-23T04:35:23.7921043Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T04:35:23.7955517Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T04:35:23.8243012Z Removing includeIf entries pointing to credentials config files
+2026-12-23T04:35:23.8251360Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T04:35:23.8290001Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-23T04:35:23.8291458Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-23T04:35:23.8292504Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T04:35:23.8293383Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T04:35:23.8300673Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-23T04:35:23.8334042Z /home/runner/work/_temp/git-credentials-e909f973-00ee-4b26-9a37-3949ea79469d.config
+2026-12-23T04:35:23.8346644Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-e909f973\-00ee\-4b26\-9a37\-3949ea79469d\.config
+2026-12-23T04:35:23.8429261Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-23T04:35:23.8473538Z /home/runner/work/_temp/git-credentials-e909f973-00ee-4b26-9a37-3949ea79469d.config
+2026-12-23T04:35:23.8486287Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-e909f973\-00ee\-4b26\-9a37\-3949ea79469d\.config
+2026-12-23T04:35:23.8542338Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T04:35:23.8582729Z /github/runner_temp/git-credentials-e909f973-00ee-4b26-9a37-3949ea79469d.config
+2026-12-23T04:35:23.8594185Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e909f973\-00ee\-4b26\-9a37\-3949ea79469d\.config
+2026-12-23T04:35:23.8643559Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T04:35:23.8680603Z /github/runner_temp/git-credentials-e909f973-00ee-4b26-9a37-3949ea79469d.config
+2026-12-23T04:35:23.8691068Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e909f973\-00ee\-4b26\-9a37\-3949ea79469d\.config
+2026-12-23T04:35:23.8739556Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T04:35:23.9027719Z Removing credentials config '/home/runner/work/_temp/git-credentials-e909f973-00ee-4b26-9a37-3949ea79469d.config'
+2026-12-23T04:35:23.9196182Z Cleaning up orphan processes

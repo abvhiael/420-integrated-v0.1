@@ -1,0 +1,52 @@
+{
+  "schema": "420compliance-comp-r01-final-acceptance/v1",
+  "baseline": "97dfe03002c40ac3faf180e5be8b48819d9ec51f",
+  "inventory_implementation": "dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa",
+  "reconciliation_implementation": "4858fa5dd97f05c15fed1e608c99d83480051c25",
+  "status": "QUALIFIED_PENDING_MERGE",
+  "inventory_run": {
+    "id": 51245533502,
+    "conclusion": "success",
+    "job": 158292085704,
+    "artifact_id": 17625768171,
+    "artifact_sha256": "226692b0673f8702ed48c5f41cac042aa181c642abe553113a8434c605e3a06f"
+  },
+  "reconciliation_run": {
+    "id": 51248028437,
+    "reconcile_job": 158300285367,
+    "reconcile_conclusion": "success",
+    "archive_job": 158300830646,
+    "archive_conclusion": "failure",
+    "archive_failure": "Git ignored original-job.log; other six archive entries were committed, push succeeded. Original job log independently fetched and matched exact SHA-256; restored through Git object API in this repair."
+  },
+  "coverage": {
+    "tracked_blobs": 20588,
+    "bytes": 2145991229,
+    "pins": 561,
+    "unchanged": 477,
+    "changed": 84,
+    "owned_go": 158,
+    "production_go": 76,
+    "test_go": 82,
+    "functions": 500,
+    "interfaces": 67,
+    "structs": 297,
+    "physical_migrations": 4,
+    "original_sql_fragments_reconciled": 20,
+    "complete_dynamic_expressions": 33,
+    "grammar_variants": 85,
+    "dependency_candidates_reconciled": 79
+  },
+  "acceptance": {
+    "exact_repository_scan": "PASS",
+    "historical_pin_reconciliation": "PASS",
+    "go_ast": "PASS",
+    "postgresql_grammar": "PASS",
+    "dependency_candidate_reconciliation": "PASS",
+    "original_artifact": "SHA256_MATCH",
+    "archive_repair": "READBACK_PENDING",
+    "release_authority": "NOT_GRANTED",
+    "new_contract_authority": "NOT_GRANTED"
+  },
+  "retained_scope": "Static exact package reachability plus declared service boundaries, not arbitrary dynamic or live operational dependency proof. C08.6 and historical COMP-R02 exceptions retained. Decision 2 identifies 420Grow, LIFTd and 420Bet as release-gated declared authority dependencies."
+}

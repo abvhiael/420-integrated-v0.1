@@ -1,0 +1,399 @@
+﻿2026-12-23T04:17:31.4069842Z Current runner version: '2.338.2'
+2026-12-23T04:17:31.4094005Z ##[group]Runner Image Provisioner
+2026-12-23T04:17:31.4094924Z Hosted Compute Agent
+2026-12-23T04:17:31.4095462Z Version: 20261111.635
+2026-12-23T04:17:31.4096030Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-23T04:17:31.4096735Z Build Date: 2026-11-11T01:49:01Z
+2026-12-23T04:17:31.4097382Z Worker ID: {a8b17ea5-bd54-4798-a087-fe89244e5762}
+2026-12-23T04:17:31.4098033Z Region: eastus3
+2026-12-23T04:17:31.4098541Z Cloud: Azure
+2026-12-23T04:17:31.4099246Z ##[endgroup]
+2026-12-23T04:17:31.4100663Z ##[group]Operating System
+2026-12-23T04:17:31.4101306Z Ubuntu
+2026-12-23T04:17:31.4102116Z 24.04.5
+2026-12-23T04:17:31.4102641Z LTS
+2026-12-23T04:17:31.4103101Z ##[endgroup]
+2026-12-23T04:17:31.4103641Z ##[group]Runner Image
+2026-12-23T04:17:31.4104197Z Image: ubuntu-24.04
+2026-12-23T04:17:31.4104696Z Version: 20261129.29.1
+2026-12-23T04:17:31.4105889Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-23T04:17:31.4107340Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-23T04:17:31.4108216Z ##[endgroup]
+2026-12-23T04:17:31.4109640Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T04:17:31.4112044Z Contents: read
+2026-12-23T04:17:31.4112574Z Metadata: read
+2026-12-23T04:17:31.4113163Z ##[endgroup]
+2026-12-23T04:17:31.4115154Z Secret source: Actions
+2026-12-23T04:17:31.4115989Z Cache mode: write
+2026-12-23T04:17:31.4116843Z Prepare workflow directory
+2026-12-23T04:17:31.5628446Z Prepare all required actions
+2026-12-23T04:17:31.5696578Z Getting action download info
+2026-12-23T04:17:31.8693867Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T04:17:32.0224612Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-23T04:17:32.2465873Z Complete job name: exact-inventory
+2026-12-23T04:17:32.4639787Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T04:17:32.4640969Z with:
+2026-12-23T04:17:32.4641617Z   ref: dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+2026-12-23T04:17:32.4642325Z   fetch-depth: 4
+2026-12-23T04:17:32.4642898Z   persist-credentials: false
+2026-12-23T04:17:32.4643538Z   lfs: false
+2026-12-23T04:17:32.4644099Z   submodules: false
+2026-12-23T04:17:32.4644708Z   repository: abvhiael/420-integrated-v0.1
+2026-12-23T04:17:32.4649971Z   token: ***
+2026-12-23T04:17:32.4650794Z   ssh-strict: true
+2026-12-23T04:17:32.4651521Z   ssh-user: git
+2026-12-23T04:17:32.4652259Z   clean: true
+2026-12-23T04:17:32.4653130Z   sparse-checkout-cone-mode: true
+2026-12-23T04:17:32.4654032Z   fetch-tags: false
+2026-12-23T04:17:32.4654804Z   show-progress: true
+2026-12-23T04:17:32.4655662Z   set-safe-directory: true
+2026-12-23T04:17:32.4656310Z   allow-unsafe-pr-checkout: false
+2026-12-23T04:17:32.4657552Z env:
+2026-12-23T04:17:32.4658324Z   BASELINE: 97dfe03002c40ac3faf180e5be8b48819d9ec51f
+2026-12-23T04:17:32.4659424Z   GOTOOLCHAIN: local
+2026-12-23T04:17:32.4659987Z   GO111MODULE: off
+2026-12-23T04:17:32.4660496Z   GOPROXY: off
+2026-12-23T04:17:32.4661085Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-23T04:17:32.4661702Z ##[endgroup]
+2026-12-23T04:17:32.7286140Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-23T04:17:32.7289972Z ##[group]Getting Git version info
+2026-12-23T04:17:32.7291279Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-23T04:17:32.7293037Z [command]/usr/bin/git version
+2026-12-23T04:17:32.7371720Z git version 2.56.1
+2026-12-23T04:17:32.7394058Z ##[endgroup]
+2026-12-23T04:17:32.7412454Z Temporarily overriding HOME='/home/runner/work/_temp/ed217ac7-fd4b-4527-994d-81845205009c' before making global git config changes
+2026-12-23T04:17:32.7415180Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T04:17:32.7419023Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T04:17:32.7470161Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-23T04:17:32.7473822Z ##[group]Determining repository object format
+2026-12-23T04:17:32.7475400Z ##[endgroup]
+2026-12-23T04:17:32.7476557Z ##[group]Initializing the repository
+2026-12-23T04:17:32.7481549Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T04:17:32.7591745Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T04:17:32.7593252Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T04:17:32.7594641Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T04:17:32.7595514Z hint: call:
+2026-12-23T04:17:32.7596100Z hint:
+2026-12-23T04:17:32.7596931Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T04:17:32.7598072Z hint:
+2026-12-23T04:17:32.7599300Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T04:17:32.7600671Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T04:17:32.7601763Z hint:
+2026-12-23T04:17:32.7602585Z hint: 	git branch -m <name>
+2026-12-23T04:17:32.7603441Z hint:
+2026-12-23T04:17:32.7604544Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T04:17:32.7606381Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-23T04:17:32.7611121Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-23T04:17:32.7671811Z ##[endgroup]
+2026-12-23T04:17:32.7673629Z ##[group]Disabling automatic garbage collection
+2026-12-23T04:17:32.7675215Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T04:17:32.7712339Z ##[endgroup]
+2026-12-23T04:17:32.7714500Z ##[group]Setting up auth
+2026-12-23T04:17:32.7715878Z Removing SSH command configuration
+2026-12-23T04:17:32.7719548Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T04:17:32.7757591Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T04:17:32.8120402Z Removing HTTP extra header
+2026-12-23T04:17:32.8124486Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T04:17:32.8157006Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T04:17:32.8383508Z Removing includeIf entries pointing to credentials config files
+2026-12-23T04:17:32.8387670Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T04:17:32.8422835Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T04:17:32.8613096Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8f630a3c-8d07-466a-85e4-d4651c8959ff.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T04:17:32.8650523Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path /home/runner/work/_temp/git-credentials-8f630a3c-8d07-466a-85e4-d4651c8959ff.config
+2026-12-23T04:17:32.8683851Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8f630a3c-8d07-466a-85e4-d4651c8959ff.config
+2026-12-23T04:17:32.8718832Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8f630a3c-8d07-466a-85e4-d4651c8959ff.config
+2026-12-23T04:17:32.8752253Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8f630a3c-8d07-466a-85e4-d4651c8959ff.config
+2026-12-23T04:17:32.8784765Z ##[endgroup]
+2026-12-23T04:17:32.8786327Z ##[group]Fetching the repository
+2026-12-23T04:17:32.8792557Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=4 origin dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+2026-12-23T04:18:12.6266208Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-23T04:18:12.6267479Z  * branch              dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa -> FETCH_HEAD
+2026-12-23T04:18:12.6276623Z [command]/usr/bin/git rev-parse --verify --quiet dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa^{object}
+2026-12-23T04:18:12.6304633Z dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+2026-12-23T04:18:12.6309538Z ##[endgroup]
+2026-12-23T04:18:12.6310641Z ##[group]Determining the checkout info
+2026-12-23T04:18:12.6311740Z ##[endgroup]
+2026-12-23T04:18:12.6316047Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T04:18:12.6404111Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T04:18:12.6440675Z ##[group]Checking out the ref
+2026-12-23T04:18:12.6446206Z [command]/usr/bin/git checkout --progress --force dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+2026-12-23T04:18:13.6855211Z Updating files:  10% (2249/20594)
+2026-12-23T04:18:13.8311229Z Updating files:  11% (2266/20594)
+2026-12-23T04:18:13.8517469Z Updating files:  12% (2472/20594)
+2026-12-23T04:18:14.0200484Z Updating files:  13% (2678/20594)
+2026-12-23T04:18:14.0502930Z Updating files:  14% (2884/20594)
+2026-12-23T04:18:14.0944287Z Updating files:  15% (3090/20594)
+2026-12-23T04:18:14.1427410Z Updating files:  16% (3296/20594)
+2026-12-23T04:18:14.1526755Z Updating files:  17% (3501/20594)
+2026-12-23T04:18:14.1616743Z Updating files:  18% (3707/20594)
+2026-12-23T04:18:14.2937868Z Updating files:  19% (3913/20594)
+2026-12-23T04:18:14.6674203Z Updating files:  20% (4119/20594)
+2026-12-23T04:18:14.9940433Z Updating files:  20% (4221/20594)
+2026-12-23T04:18:15.1452614Z Updating files:  21% (4325/20594)
+2026-12-23T04:18:15.6245742Z Updating files:  22% (4531/20594)
+2026-12-23T04:18:15.7164495Z Updating files:  23% (4737/20594)
+2026-12-23T04:18:15.7183901Z Updating files:  23% (4925/20594)
+2026-12-23T04:18:15.7229435Z Updating files:  24% (4943/20594)
+2026-12-23T04:18:15.7271660Z Updating files:  25% (5149/20594)
+2026-12-23T04:18:15.7539855Z Updating files:  26% (5355/20594)
+2026-12-23T04:18:15.7694208Z Updating files:  27% (5561/20594)
+2026-12-23T04:18:15.7801327Z Updating files:  28% (5767/20594)
+2026-12-23T04:18:15.7897349Z Updating files:  29% (5973/20594)
+2026-12-23T04:18:15.7992618Z Updating files:  30% (6179/20594)
+2026-12-23T04:18:15.8094676Z Updating files:  31% (6385/20594)
+2026-12-23T04:18:15.8163189Z Updating files:  32% (6591/20594)
+2026-12-23T04:18:15.8234967Z Updating files:  33% (6797/20594)
+2026-12-23T04:18:15.8337476Z Updating files:  34% (7002/20594)
+2026-12-23T04:18:15.8454188Z Updating files:  35% (7208/20594)
+2026-12-23T04:18:15.8556688Z Updating files:  36% (7414/20594)
+2026-12-23T04:18:15.9125342Z Updating files:  37% (7620/20594)
+2026-12-23T04:18:15.9220264Z Updating files:  38% (7826/20594)
+2026-12-23T04:18:15.9705122Z Updating files:  39% (8032/20594)
+2026-12-23T04:18:15.9954283Z Updating files:  40% (8238/20594)
+2026-12-23T04:18:16.0055810Z Updating files:  41% (8444/20594)
+2026-12-23T04:18:16.0167996Z Updating files:  42% (8650/20594)
+2026-12-23T04:18:16.0251278Z Updating files:  43% (8856/20594)
+2026-12-23T04:18:16.0308119Z Updating files:  44% (9062/20594)
+2026-12-23T04:18:16.0397215Z Updating files:  45% (9268/20594)
+2026-12-23T04:18:16.0530456Z Updating files:  46% (9474/20594)
+2026-12-23T04:18:16.6270164Z Updating files:  47% (9680/20594)
+2026-12-23T04:18:16.8354442Z Updating files:  48% (9886/20594)
+2026-12-23T04:18:17.1566530Z Updating files:  48% (10076/20594)
+2026-12-23T04:18:17.1892709Z Updating files:  49% (10092/20594)
+2026-12-23T04:18:17.2027300Z Updating files:  50% (10297/20594)
+2026-12-23T04:18:17.2119393Z Updating files:  51% (10503/20594)
+2026-12-23T04:18:17.2302131Z Updating files:  52% (10709/20594)
+2026-12-23T04:18:17.3102171Z Updating files:  53% (10915/20594)
+2026-12-23T04:18:17.3163923Z Updating files:  54% (11121/20594)
+2026-12-23T04:18:17.3261707Z Updating files:  55% (11327/20594)
+2026-12-23T04:18:17.3408566Z Updating files:  56% (11533/20594)
+2026-12-23T04:18:17.3519752Z Updating files:  57% (11739/20594)
+2026-12-23T04:18:17.3618279Z Updating files:  58% (11945/20594)
+2026-12-23T04:18:17.3713268Z Updating files:  59% (12151/20594)
+2026-12-23T04:18:17.3889775Z Updating files:  60% (12357/20594)
+2026-12-23T04:18:17.3987964Z Updating files:  61% (12563/20594)
+2026-12-23T04:18:17.4133316Z Updating files:  62% (12769/20594)
+2026-12-23T04:18:17.4252218Z Updating files:  63% (12975/20594)
+2026-12-23T04:18:17.7216639Z Updating files:  64% (13181/20594)
+2026-12-23T04:18:18.0870315Z Updating files:  64% (13308/20594)
+2026-12-23T04:18:18.0949648Z Updating files:  65% (13387/20594)
+2026-12-23T04:18:18.1460292Z Updating files:  66% (13593/20594)
+2026-12-23T04:18:18.1601597Z Updating files:  67% (13798/20594)
+2026-12-23T04:18:18.2131625Z Updating files:  68% (14004/20594)
+2026-12-23T04:18:18.2350060Z Updating files:  69% (14210/20594)
+2026-12-23T04:18:18.2426605Z Updating files:  70% (14416/20594)
+2026-12-23T04:18:18.2500302Z Updating files:  71% (14622/20594)
+2026-12-23T04:18:18.2589749Z Updating files:  72% (14828/20594)
+2026-12-23T04:18:18.2721571Z Updating files:  73% (15034/20594)
+2026-12-23T04:18:18.2825331Z Updating files:  74% (15240/20594)
+2026-12-23T04:18:18.2911040Z Updating files:  75% (15446/20594)
+2026-12-23T04:18:18.3458315Z Updating files:  76% (15652/20594)
+2026-12-23T04:18:18.3906257Z Updating files:  77% (15858/20594)
+2026-12-23T04:18:18.4406029Z Updating files:  78% (16064/20594)
+2026-12-23T04:18:18.4471473Z Updating files:  79% (16270/20594)
+2026-12-23T04:18:18.4559279Z Updating files:  80% (16476/20594)
+2026-12-23T04:18:18.5754503Z Updating files:  81% (16682/20594)
+2026-12-23T04:18:18.5847133Z Updating files:  82% (16888/20594)
+2026-12-23T04:18:18.5933783Z Updating files:  83% (17094/20594)
+2026-12-23T04:18:18.7934188Z Updating files:  84% (17299/20594)
+2026-12-23T04:18:18.8023828Z Updating files:  84% (17320/20594)
+2026-12-23T04:18:18.8112502Z Updating files:  85% (17505/20594)
+2026-12-23T04:18:18.8200987Z Updating files:  86% (17711/20594)
+2026-12-23T04:18:18.8282070Z Updating files:  87% (17917/20594)
+2026-12-23T04:18:18.8372706Z Updating files:  88% (18123/20594)
+2026-12-23T04:18:18.8467895Z Updating files:  89% (18329/20594)
+2026-12-23T04:18:18.8642129Z Updating files:  90% (18535/20594)
+2026-12-23T04:18:18.8722408Z Updating files:  91% (18741/20594)
+2026-12-23T04:18:18.8804032Z Updating files:  92% (18947/20594)
+2026-12-23T04:18:18.9023931Z Updating files:  93% (19153/20594)
+2026-12-23T04:18:18.9074356Z Updating files:  94% (19359/20594)
+2026-12-23T04:18:18.9232957Z Updating files:  95% (19565/20594)
+2026-12-23T04:18:18.9313427Z Updating files:  96% (19771/20594)
+2026-12-23T04:18:18.9503639Z Updating files:  97% (19977/20594)
+2026-12-23T04:18:18.9916705Z Updating files:  98% (20183/20594)
+2026-12-23T04:18:19.0282827Z Updating files:  99% (20389/20594)
+2026-12-23T04:18:19.0283609Z Updating files: 100% (20594/20594)
+2026-12-23T04:18:19.0285860Z Updating files: 100% (20594/20594), done.
+2026-12-23T04:18:19.0838986Z Note: switching to 'dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa'.
+2026-12-23T04:18:19.0839563Z 
+2026-12-23T04:18:19.0839824Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-23T04:18:19.0840733Z changes and commit them, and you can discard any commits you make in this
+2026-12-23T04:18:19.0841366Z state without impacting any branches by switching back to a branch.
+2026-12-23T04:18:19.0841686Z 
+2026-12-23T04:18:19.0841968Z If you want to create a new branch to retain commits you create, you may
+2026-12-23T04:18:19.0842472Z do so (now or later) by using -c with the switch command. Example:
+2026-12-23T04:18:19.0843049Z 
+2026-12-23T04:18:19.0843253Z   git switch -c <new-branch-name>
+2026-12-23T04:18:19.0843468Z 
+2026-12-23T04:18:19.0843654Z Or undo this operation with:
+2026-12-23T04:18:19.0843874Z 
+2026-12-23T04:18:19.0843995Z   git switch -
+2026-12-23T04:18:19.0844184Z 
+2026-12-23T04:18:19.0844444Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-23T04:18:19.0844802Z 
+2026-12-23T04:18:19.0845144Z HEAD is now at dda5b9e1 feat(compliance): qualify exact-tree dependency and AST inventory for COMP-R01
+2026-12-23T04:18:19.1043932Z ##[endgroup]
+2026-12-23T04:18:19.1092173Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T04:18:19.1127814Z dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+2026-12-23T04:18:19.1137545Z ##[group]Removing auth
+2026-12-23T04:18:19.1138324Z Removing SSH command configuration
+2026-12-23T04:18:19.1142691Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T04:18:19.1185340Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T04:18:19.1396292Z Removing HTTP extra header
+2026-12-23T04:18:19.1399893Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T04:18:19.1436178Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T04:18:19.1653562Z Removing includeIf entries pointing to credentials config files
+2026-12-23T04:18:19.1656947Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T04:18:19.1685934Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-23T04:18:19.1687347Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-23T04:18:19.1688677Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T04:18:19.1689654Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T04:18:19.1696254Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-23T04:18:19.1720799Z /home/runner/work/_temp/git-credentials-8f630a3c-8d07-466a-85e4-d4651c8959ff.config
+2026-12-23T04:18:19.1732027Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-8f630a3c\-8d07\-466a\-85e4\-d4651c8959ff\.config
+2026-12-23T04:18:19.2946376Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-23T04:18:19.2980267Z /home/runner/work/_temp/git-credentials-8f630a3c-8d07-466a-85e4-d4651c8959ff.config
+2026-12-23T04:18:19.2989181Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-8f630a3c\-8d07\-466a\-85e4\-d4651c8959ff\.config
+2026-12-23T04:18:19.3694026Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T04:18:19.3742708Z /github/runner_temp/git-credentials-8f630a3c-8d07-466a-85e4-d4651c8959ff.config
+2026-12-23T04:18:19.3753410Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-8f630a3c\-8d07\-466a\-85e4\-d4651c8959ff\.config
+2026-12-23T04:18:19.4447211Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T04:18:19.4475518Z /github/runner_temp/git-credentials-8f630a3c-8d07-466a-85e4-d4651c8959ff.config
+2026-12-23T04:18:19.4481849Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8f630a3c\-8d07\-466a\-85e4\-d4651c8959ff\.config
+2026-12-23T04:18:19.4945056Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T04:18:19.5178142Z Removing credentials config '/home/runner/work/_temp/git-credentials-8f630a3c-8d07-466a-85e4-d4651c8959ff.config'
+2026-12-23T04:18:19.5189111Z ##[endgroup]
+2026-12-23T04:18:19.7663823Z ##[group]Run set -euo pipefail
+2026-12-23T04:18:19.7664208Z [36;1mset -euo pipefail[0m
+2026-12-23T04:18:19.7664506Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-23T04:18:19.7664835Z [36;1mgit cat-file -e "$BASELINE^{commit}"[0m
+2026-12-23T04:18:19.7665164Z [36;1mgit merge-base --is-ancestor "$BASELINE" HEAD[0m
+2026-12-23T04:18:19.7665472Z [36;1mgit diff --exit-code[0m
+2026-12-23T04:18:19.7665736Z [36;1mmkdir -p /tmp/comp-r01-evidence[0m
+2026-12-23T04:18:19.7666100Z [36;1mprintf '%s\n' "$GITHUB_SHA" > /tmp/comp-r01-evidence/tool-sha.txt[0m
+2026-12-23T04:18:19.7666582Z [36;1mgit rev-parse "$BASELINE^{tree}" > /tmp/comp-r01-evidence/baseline-tree.txt[0m
+2026-12-23T04:18:19.7667017Z [36;1mgo version > /tmp/comp-r01-evidence/go-version.txt[0m
+2026-12-23T04:18:19.7667407Z [36;1mpython3 --version > /tmp/comp-r01-evidence/python-version.txt[0m
+2026-12-23T04:18:19.7702238Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T04:18:19.7702645Z env:
+2026-12-23T04:18:19.7702898Z   BASELINE: 97dfe03002c40ac3faf180e5be8b48819d9ec51f
+2026-12-23T04:18:19.7703196Z   GOTOOLCHAIN: local
+2026-12-23T04:18:19.7703410Z   GO111MODULE: off
+2026-12-23T04:18:19.7703615Z   GOPROXY: off
+2026-12-23T04:18:19.7703842Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-23T04:18:19.7704084Z ##[endgroup]
+2026-12-23T04:18:21.0751569Z ##[group]Run python3 -m venv /tmp/comp-r01-venv
+2026-12-23T04:18:21.0752008Z [36;1mpython3 -m venv /tmp/comp-r01-venv[0m
+2026-12-23T04:18:21.0752698Z [36;1m/tmp/comp-r01-venv/bin/pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r tools/compliance-inventory/requirements.txt[0m
+2026-12-23T04:18:21.0753680Z [36;1m/tmp/comp-r01-venv/bin/python -c 'import pglast; print(pglast.__version__)' > /tmp/comp-r01-evidence/postgresql-parser-version.txt[0m
+2026-12-23T04:18:21.0781382Z shell: /usr/bin/bash -e {0}
+2026-12-23T04:18:21.0781658Z env:
+2026-12-23T04:18:21.0781918Z   BASELINE: 97dfe03002c40ac3faf180e5be8b48819d9ec51f
+2026-12-23T04:18:21.0782225Z   GOTOOLCHAIN: local
+2026-12-23T04:18:21.0782442Z   GO111MODULE: off
+2026-12-23T04:18:21.0782648Z   GOPROXY: off
+2026-12-23T04:18:21.0782879Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-23T04:18:21.0783118Z ##[endgroup]
+2026-12-23T04:18:24.4188486Z Collecting pglast==6.17 (from -r tools/compliance-inventory/requirements.txt (line 1))
+2026-12-23T04:18:24.4547517Z   Downloading pglast-6.17-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (5.4 MB)
+2026-12-23T04:18:24.5267686Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 78.0 MB/s eta 0:00:00
+2026-12-23T04:18:24.5355017Z Installing collected packages: pglast
+2026-12-23T04:18:24.7072050Z Successfully installed pglast-6.17
+2026-12-23T04:18:24.8176837Z ##[group]Run set -euo pipefail
+2026-12-23T04:18:24.8177178Z [36;1mset -euo pipefail[0m
+2026-12-23T04:18:24.8177572Z [36;1mgo build -trimpath -o /tmp/comp-r01-ast ./tools/compliance-inventory/ast.go[0m
+2026-12-23T04:18:24.8178370Z [36;1mCOMP_INVENTORY_HELPER=/tmp/comp-r01-ast /tmp/comp-r01-venv/bin/python tools/compliance-inventory/test_inventory.py -v 2>&1 | tee /tmp/comp-r01-evidence/fixture-tests.log[0m
+2026-12-23T04:18:24.8205272Z shell: /usr/bin/bash -e {0}
+2026-12-23T04:18:24.8205529Z env:
+2026-12-23T04:18:24.8205778Z   BASELINE: 97dfe03002c40ac3faf180e5be8b48819d9ec51f
+2026-12-23T04:18:24.8206079Z   GOTOOLCHAIN: local
+2026-12-23T04:18:24.8206323Z   GO111MODULE: off
+2026-12-23T04:18:24.8206530Z   GOPROXY: off
+2026-12-23T04:18:24.8206758Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-23T04:18:24.8206995Z ##[endgroup]
+2026-12-23T04:18:34.5195367Z test_closure_cycle_and_separation (__main__.InventoryTests.test_closure_cycle_and_separation) ... ok
+2026-12-23T04:18:34.5813464Z test_exact_tree_ast_sql_and_reverse_closure (__main__.InventoryTests.test_exact_tree_ast_sql_and_reverse_closure) ... ok
+2026-12-23T04:18:34.5814509Z test_invalid_sql_fails_physical_migration (__main__.InventoryTests.test_invalid_sql_fails_physical_migration) ... ok
+2026-12-23T04:18:34.5815093Z 
+2026-12-23T04:18:34.5815312Z ----------------------------------------------------------------------
+2026-12-23T04:18:34.5815820Z Ran 3 tests in 0.062s
+2026-12-23T04:18:34.5816005Z 
+2026-12-23T04:18:34.5816113Z OK
+2026-12-23T04:18:34.6067090Z ##[group]Run set -euo pipefail
+2026-12-23T04:18:34.6067426Z [36;1mset -euo pipefail[0m
+2026-12-23T04:18:34.6068326Z [36;1m/tmp/comp-r01-venv/bin/python tools/compliance-inventory/inventory.py --repo . --target "$BASELINE" --helper /tmp/comp-r01-ast --out /tmp/comp-r01-evidence/inventory.json --expected-pins 561 --expect-baseline | tee /tmp/comp-r01-evidence/summary.json[0m
+2026-12-23T04:18:34.6095365Z shell: /usr/bin/bash -e {0}
+2026-12-23T04:18:34.6095623Z env:
+2026-12-23T04:18:34.6095874Z   BASELINE: 97dfe03002c40ac3faf180e5be8b48819d9ec51f
+2026-12-23T04:18:34.6096168Z   GOTOOLCHAIN: local
+2026-12-23T04:18:34.6096381Z   GO111MODULE: off
+2026-12-23T04:18:34.6096646Z   GOPROXY: off
+2026-12-23T04:18:34.6096866Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-23T04:18:34.6097123Z ##[endgroup]
+2026-12-23T04:18:55.2573818Z {"candidate_count": 36, "commit": "97dfe03002c40ac3faf180e5be8b48819d9ec51f", "coverage": {"binary": 4299, "blobs": 20588, "bytes": 2145991229, "embedded_sql_unparsed": 20, "functions": 500, "historical_pins": {"CHANGED": 84, "UNCHANGED": 477}, "interfaces": 67, "owned_go": 158, "owned_production_go": 76, "owned_test_go": 82, "physical_migrations": 4, "structs": 297, "text": 16289, "tracked_entries": 20588, "types": 374}, "direct_and_transitive": [{"component": "420BnB", "distance": 1, "via": "420Compliance"}, {"component": "DOOBr", "distance": 1, "via": "420Compliance"}, {"component": "420Location", "distance": 2, "via": "DOOBr"}, {"component": "420Search", "distance": 3, "via": "420Location"}, {"component": "420Travel", "distance": 3, "via": "420Location"}, {"component": "cmd/liftd-location", "distance": 3, "via": "420Location"}, {"component": "events", "distance": 3, "via": "420Location"}, {"component": "genesis/svc2", "distance": 3, "via": "420Location"}, {"component": "grow", "distance": 3, "via": "420Location"}, {"component": "rideshare", "distance": 3, "via": "420Location"}, {"component": "cmd/420svc2-public", "distance": 4, "via": "genesis/svc2"}, {"component": "media", "distance": 4, "via": "420Search"}, {"component": "reefer-review", "distance": 4, "via": "420Search"}, {"component": "town", "distance": 4, "via": "420Search"}, {"component": "cmd/420media-node", "distance": 5, "via": "media"}, {"component": "cmd/reefer-backup", "distance": 5, "via": "reefer-review"}, {"component": "cmd/reefer-news-sync", "distance": 5, "via": "reefer-review"}, {"component": "cmd/reefer-review", "distance": 5, "via": "reefer-review"}, {"component": "sdk/media420", "distance": 5, "via": "media"}, {"component": "sdk/town420", "distance": 5, "via": "town"}, {"component": "services/smoke-signals", "distance": 5, "via": "media"}, {"component": "cmd/smoke-signals", "distance": 6, "via": "services/smoke-signals"}, {"component": "internal", "distance": 6, "via": "services/smoke-signals"}, {"component": "420Notifications", "distance": 7, "via": "internal"}, {"component": "cmd/ecosystem-announcements", "distance": 7, "via": "internal"}, {"component": "mail", "distance": 7, "via": "internal"}, {"component": "services/bong-goggles-account-social", "distance": 7, "via": "internal"}, {"component": "cmd/bong-goggles-social", "distance": 8, "via": "services/bong-goggles-account-social"}, {"component": "consensus", "distance": 8, "via": "420Notifications"}, {"component": "indexer", "distance": 9, "via": "consensus"}, {"component": "integration", "distance": 9, "via": "consensus"}, {"component": "release", "distance": 9, "via": "consensus"}, {"component": "simulations", "distance": 9, "via": "consensus"}, {"component": "analytics", "distance": 10, "via": "indexer"}, {"component": "appstore", "distance": 10, "via": "indexer"}, {"component": "explorer", "distance": 10, "via": "indexer"}], "tree": "e8dabaa73c233ddd2cf9e7ae054d5e1f2462480e"}
+2026-12-23T04:18:55.3124301Z ##[group]Run cd /tmp/comp-r01-evidence
+2026-12-23T04:18:55.3124655Z [36;1mcd /tmp/comp-r01-evidence[0m
+2026-12-23T04:18:55.3125112Z [36;1mfind . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS[0m
+2026-12-23T04:18:55.3125560Z [36;1msha256sum -c SHA256SUMS[0m
+2026-12-23T04:18:55.3152737Z shell: /usr/bin/bash -e {0}
+2026-12-23T04:18:55.3152993Z env:
+2026-12-23T04:18:55.3153245Z   BASELINE: 97dfe03002c40ac3faf180e5be8b48819d9ec51f
+2026-12-23T04:18:55.3153546Z   GOTOOLCHAIN: local
+2026-12-23T04:18:55.3153761Z   GO111MODULE: off
+2026-12-23T04:18:55.3153982Z   GOPROXY: off
+2026-12-23T04:18:55.3154204Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-23T04:18:55.3154443Z ##[endgroup]
+2026-12-23T04:18:55.3611279Z ./baseline-tree.txt: OK
+2026-12-23T04:18:55.3611774Z ./fixture-tests.log: OK
+2026-12-23T04:18:55.3612245Z ./go-version.txt: OK
+2026-12-23T04:18:55.3687789Z ./inventory.json: OK
+2026-12-23T04:18:55.3688260Z ./postgresql-parser-version.txt: OK
+2026-12-23T04:18:55.3688829Z ./python-version.txt: OK
+2026-12-23T04:18:55.3689334Z ./summary.json: OK
+2026-12-23T04:18:55.3689673Z ./tool-sha.txt: OK
+2026-12-23T04:18:55.3915053Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-23T04:18:55.3915442Z with:
+2026-12-23T04:18:55.3915772Z   name: comp-r01-exact-inventory-dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa
+2026-12-23T04:18:55.3916172Z   path: /tmp/comp-r01-evidence/
+2026-12-23T04:18:55.3916441Z   if-no-files-found: error
+2026-12-23T04:18:55.3916681Z   retention-days: 30
+2026-12-23T04:18:55.3916901Z   compression-level: 6
+2026-12-23T04:18:55.3917135Z   overwrite: false
+2026-12-23T04:18:55.3917352Z   include-hidden-files: false
+2026-12-23T04:18:55.3917590Z   archive: true
+2026-12-23T04:18:55.3917791Z env:
+2026-12-23T04:18:55.3918021Z   BASELINE: 97dfe03002c40ac3faf180e5be8b48819d9ec51f
+2026-12-23T04:18:55.3918309Z   GOTOOLCHAIN: local
+2026-12-23T04:18:55.3918517Z   GO111MODULE: off
+2026-12-23T04:18:55.3918713Z   GOPROXY: off
+2026-12-23T04:18:55.3919113Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-23T04:18:55.3919418Z ##[endgroup]
+2026-12-23T04:18:55.5371068Z With the provided path, there will be 9 files uploaded
+2026-12-23T04:18:55.5371919Z Artifact name is valid!
+2026-12-23T04:18:55.5372354Z Root directory input is valid!
+2026-12-23T04:18:55.5410272Z ##[warning]Retention days cannot be greater than the maximum allowed retention set within the repository. Using 7 instead.
+2026-12-23T04:18:56.1404930Z Uploading artifact: comp-r01-exact-inventory-dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa.zip
+2026-12-23T04:18:56.1440332Z Beginning upload of artifact content to blob storage
+2026-12-23T04:18:56.6339692Z Uploaded bytes 1729116
+2026-12-23T04:18:56.7016643Z Finished uploading artifact content to blob storage!
+2026-12-23T04:18:56.7017456Z SHA256 digest of uploaded artifact is 226692b0673f8702ed48c5f41cac042aa181c642abe553113a8434c605e3a06f
+2026-12-23T04:18:56.7017962Z Finalizing artifact upload
+2026-12-23T04:18:57.1111645Z Artifact comp-r01-exact-inventory-dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa successfully finalized. Artifact ID 17625768171
+2026-12-23T04:18:57.1113059Z Artifact comp-r01-exact-inventory-dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa has been successfully uploaded! Final size is 1729116 bytes. Artifact ID is 17625768171
+2026-12-23T04:18:57.1115991Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51245533502/artifacts/17625768171
+2026-12-23T04:18:57.1579120Z Post job cleanup.
+2026-12-23T04:18:57.2428400Z [command]/usr/bin/git version
+2026-12-23T04:18:57.2470639Z git version 2.56.1
+2026-12-23T04:18:57.2508989Z Temporarily overriding HOME='/home/runner/work/_temp/36b62ac6-f8de-4729-81d8-9db863494fa6' before making global git config changes
+2026-12-23T04:18:57.2510702Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T04:18:57.2514717Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-23T04:18:57.2556973Z Removing SSH command configuration
+2026-12-23T04:18:57.2558276Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T04:18:57.2598194Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T04:18:57.2860766Z Removing HTTP extra header
+2026-12-23T04:18:57.2867030Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T04:18:57.2901904Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T04:18:57.3148518Z Removing includeIf entries pointing to credentials config files
+2026-12-23T04:18:57.3159960Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T04:18:57.3197635Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T04:18:57.3604609Z Cleaning up orphan processes

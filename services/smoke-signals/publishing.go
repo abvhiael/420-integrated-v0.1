@@ -84,7 +84,7 @@ type signalRow struct {
  depth int
  raw []string
 }
-const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at,EXISTS(SELECT 1 FROM smoke_signals.sponsored_publications sp WHERE sp.publication_id=p.id), (EXISTS(SELECT 1 FROM smoke_signals.rich_content rc WHERE rc.publication_id=p.id) OR EXISTS(SELECT 1 FROM smoke_signals.rich_uploads ru WHERE ru.publication_id=p.id AND ru.content IS NOT NULL)),COALESCE((SELECT warning FROM smoke_signals.rich_content rc WHERE rc.publication_id=p.id),'')"
+const signalColumns="p.id::text,p.author,a.handle,a.display_name,COALESCE(p.parent_id::text,''),COALESCE(p.parent_part,0),COALESCE(p.quote_id::text,''),p.depth,p.parts,p.audience,p.state,p.revision,p.created_at,p.updated_at,p.scheduled_at,p.published_at,EXISTS(SELECT 1 FROM smoke_signals.sponsored_publications sp WHERE sp.publication_id=p.id), (EXISTS(SELECT 1 FROM smoke_signals.rich_content rc WHERE rc.publication_id=p.id) OR EXISTS(SELECT 1 FROM smoke_signals.rich_uploads ru WHERE ru.publication_id=p.id AND ru.content IS NOT NULL)),concat_ws(' · ',NULLIF(smoke_signals.safety_warning(p.id),''),NULLIF((SELECT warning FROM smoke_signals.rich_content rc WHERE rc.publication_id=p.id),''))"
 const signalFrom=" FROM smoke_signals.publications p JOIN smoke_signals.profiles a ON a.subject=p.author "
 func readSignal(row scanner, viewer string)(signalRow,error){
  var s signalRow
@@ -157,7 +157,7 @@ func lockAuthor(ctx context.Context,tx *sql.Tx,author string)(string,error){
  // Serialize commands and profile lifecycle; do not hold a publication lock
  // while waiting for the profile row. Scheduler uses the same lock order.
  var status string
- e:=tx.QueryRowContext(ctx,"SELECT status FROM smoke_signals.profiles WHERE subject=$1 FOR SHARE",author).Scan(&status)
+ e:=tx.QueryRowContext(ctx,"SELECT CASE WHEN status='active' AND smoke_signals.safety_restricted(subject) THEN 'restricted' ELSE status END FROM smoke_signals.profiles WHERE subject=$1 FOR SHARE",author).Scan(&status)
  if errors.Is(e,sql.ErrNoRows){return "",ErrSignalForbidden};if e!=nil{return "",e}
  if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(hashtextextended($1,420004))",author);e!=nil{return "",e}
  return status,nil
@@ -193,12 +193,13 @@ func applySignal(ctx context.Context,db *sql.DB,author string,c SignalCommand)(S
  if e:=validateCommand(c);e!=nil{return Signal{},e}
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return Signal{},e};defer tx.Rollback()
  if e=socialLock(ctx,tx);e!=nil{return Signal{},e}
- status,e:=lockAuthor(ctx,tx,author);if e!=nil{return Signal{},e};if status!="active"{return Signal{},ErrSignalForbidden}
+ status,e:=lockAuthor(ctx,tx,author);if e!=nil{return Signal{},e};if status!="active"&&!(status=="restricted"&&c.Action=="delete"){return Signal{},ErrSignalForbidden}
  var seen bool
  if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.publication_commands WHERE author=$1 AND command_id=$2)",author,c.CommandID).Scan(&seen);e!=nil{return Signal{},e}
  if seen{return Signal{},ErrSignalConflict}
  id:=c.ID;kind:=""
  if c.Action=="create"{
+  var recent int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM smoke_signals.publications WHERE author=$1 AND created_at>clock_timestamp()-interval '1 minute'",author).Scan(&recent);e!=nil{return Signal{},e};if recent>=20{return Signal{},ErrSignalForbidden}
   depth,e:=parentVisible(ctx,tx,c.ParentID,c.ParentPart,author);if e!=nil{return Signal{},e}
   if e=quoteVisible(ctx,tx,c.QuoteID,author);e!=nil{return Signal{},e}
   id,e=newSignalID();if e!=nil{return Signal{},e}

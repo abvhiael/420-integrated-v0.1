@@ -27,12 +27,16 @@ func socialKind(c SocialCommand)(string,error){
  if c.Handle!=""||c.SignalID!=""{return "",ErrSignalInput};return "term",nil
  };return "",ErrSignalInput
 }
+// Preserve the ability to protect oneself and withdraw engagement during restrictions.
+func defensiveSocialAction(action string)bool{
+ switch action{case "block","mute","mute_keyword","mute_hashtag","unfollow","reject","unlike","unrepost","unbookmark","unpin":return true};return false
+}
 func applySocial(ctx context.Context,db *sql.DB,actor string,c SocialCommand)error{
  if !subjectRE.MatchString(actor){return ErrSignalForbidden}
  kind,e:=socialKind(c);if e!=nil{return e}
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
  if e=socialLock(ctx,tx);e!=nil{return e}
- status,e:=lockAuthor(ctx,tx,actor);if e!=nil{return e};if status!="active"{return ErrSignalForbidden}
+ status,e:=lockAuthor(ctx,tx,actor);if e!=nil{return e};if status!="active"{if status!="restricted"||!defensiveSocialAction(c.Action){return ErrSignalForbidden}}
  var inserted string
  e=tx.QueryRowContext(ctx,"INSERT INTO smoke_signals.social_commands(actor,command_id) VALUES($1,$2) ON CONFLICT DO NOTHING RETURNING command_id::text",actor,c.CommandID).Scan(&inserted)
  if errors.Is(e,sql.ErrNoRows){return ErrSignalConflict};if e!=nil{return e}
@@ -67,6 +71,7 @@ func applySocial(ctx context.Context,db *sql.DB,actor string,c SocialCommand)err
  var visible bool;var author,audience string
  e=tx.QueryRowContext(ctx,"SELECT smoke_signals.can_view_published(id,$2),author,audience FROM smoke_signals.publications WHERE id=$1",c.SignalID,actor).Scan(&visible,&author,&audience)
  if errors.Is(e,sql.ErrNoRows){return ErrSignalForbidden};if e!=nil{return e}
+ var recent int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM smoke_signals.social_commands WHERE actor=$1 AND recorded_at>clock_timestamp()-interval '1 minute'",actor).Scan(&recent);e!=nil{return e};if recent>60{return ErrSignalForbidden}
  if !visible||k=="pin"&&author!=actor||k=="repost"&&audience=="private"{return ErrSignalForbidden}
  if k=="pin"{if e=exec("DELETE FROM smoke_signals.engagement WHERE actor=$1 AND kind='pin' AND publication_id<>$2",actor,c.SignalID);e!=nil{return e}}
  e=exec("INSERT INTO smoke_signals.engagement(actor,publication_id,kind) VALUES($1,$2,$3) ON CONFLICT DO NOTHING",actor,c.SignalID,k)

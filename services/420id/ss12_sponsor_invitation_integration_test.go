@@ -110,6 +110,8 @@ func TestSS12CanonicalSponsorInvitation(t *testing.T){
  creative.ID=id;sc.Creative=[]ss.SponsoredCreative{creative}
  for _,address:=range []string{sc.Campaigns,sc.Treasury,sc.Proofs,sc.Consent,sc.Rewards,sc.Verifier}{raw:=cast("code","--rpc-url",rpcURL,address);v,e:=hex.DecodeString(strings.TrimPrefix(raw,"0x"));if e!=nil||len(v)==0{t.Fatal("code",e)};digest:=sha256.Sum256(v);sc.CodeSHA256[address]=hex.EncodeToString(digest[:])}
  if e=h.ConfigureSponsoredWithRoots(sc,roots);e!=nil{t.Fatal("sponsored configuration",e)}
+ if _,e=db.Exec("INSERT INTO smoke_signals.safety_adults(subject,expires_at,assertion_digest) VALUES($1,clock_timestamp()+interval '1 day',$2)",subjectSeller,strings.Repeat("a",64));e!=nil{t.Fatal(e)}
+ if _,e=db.Exec("INSERT INTO smoke_signals.safety_ad_policy(campaign,approval_digest,expires_at,creative_digest) VALUES($1,$2,clock_timestamp()+interval '1 day',$3)",id,strings.Repeat("b",64),metadata);e!=nil{t.Fatal(e)}
  var view struct{Available bool;Items []ss.SponsoredView};parse(get("/api/v1/sponsored",seller,200),&view)
  if !view.Available||len(view.Items)!=1||view.Items[0].Sponsor!=walletSeller||!view.Items[0].Approved||view.Items[0].Closed||view.Items[0].State!="2"{t.Fatal("canonical sponsor projection",view)}
  handle:="ss_"+strings.ReplaceAll(uid2,"-","")[:20]

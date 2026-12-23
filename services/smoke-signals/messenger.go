@@ -57,7 +57,7 @@ func deviceOp(op string)bool{return op=="register"||op=="rotate"||op=="revoke"||
 func pairOp(op string)bool{switch op{case "request","accept","close","keys","send","inbox","history","ack":return true};return false}
 const pairAllowed=`EXISTS(SELECT 1 FROM smoke_signals.profiles a JOIN smoke_signals.profiles b ON b.subject=$2
  LEFT JOIN smoke_signals.dm_preferences p ON p.subject=b.subject
- WHERE a.subject=$1 AND a.status='active' AND b.status='active'
+ WHERE a.subject=$1 AND a.status='active' AND b.status='active' AND NOT smoke_signals.safety_restricted(a.subject) AND NOT smoke_signals.safety_restricted(b.subject)
  AND NOT smoke_signals.is_blocked(a.subject,b.subject)
  AND smoke_signals.can_view_profile(b.subject,a.subject)
  AND (p.mode='public' OR (p.mode='followers' AND EXISTS(SELECT 1 FROM smoke_signals.accepted_followers f WHERE f.follower=a.subject AND f.author=b.subject))))`
@@ -119,7 +119,7 @@ func(h *Handler) serveMessages(w http.ResponseWriter,r *http.Request,path string
  if path=="messages"&&r.Method=="GET"{
   var mode string;e=h.db.QueryRowContext(ctx,"SELECT COALESCE((SELECT mode FROM smoke_signals.dm_preferences WHERE subject=$1),'off')",actor).Scan(&mode);if e!=nil{deny(w,503);return}
   rows,e:=h.db.QueryContext(ctx,`SELECT c.id::text,p.handle,c.state,c.requester=$1 FROM smoke_signals.dm_contexts c JOIN smoke_signals.profiles p ON p.subject=CASE WHEN c.requester=$1 THEN c.recipient ELSE c.requester END
- WHERE (c.requester=$1 OR c.recipient=$1 AND c.state<>'prepared') AND p.status='active' AND NOT smoke_signals.is_blocked(p.subject,$1) ORDER BY c.created_at DESC LIMIT 100`,actor);if e!=nil{deny(w,503);return};defer rows.Close()
+ WHERE (c.requester=$1 OR c.recipient=$1 AND c.state<>'prepared') AND p.status='active' AND smoke_signals.safety_visible('account',p.subject,$1) AND NOT smoke_signals.is_blocked(p.subject,$1) ORDER BY c.created_at DESC LIMIT 100`,actor);if e!=nil{deny(w,503);return};defer rows.Close()
   out:=[]map[string]any{};for rows.Next(){var id,handle,state string;var requester bool;if rows.Scan(&id,&handle,&state,&requester)!=nil{deny(w,503);return};out=append(out,map[string]any{"id":id,"handle":handle,"state":state,"requester":requester})};if rows.Err()!=nil{deny(w,503);return}
   reply(w,200,map[string]any{"available":h.messenger!=nil,"mode":mode,"conversations":out});return
  }

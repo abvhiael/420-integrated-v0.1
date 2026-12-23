@@ -39,7 +39,7 @@ func rewardSource(ctx context.Context,q interface{QueryRowContext(context.Contex
  FROM smoke_signals.publications p JOIN smoke_signals.profiles a ON a.subject=p.author
  JOIN smoke_signals.reward_consent c ON c.subject=p.author
  LEFT JOIN smoke_signals.rich_content r ON r.publication_id=p.id
- WHERE p.id=$1 AND p.author=$2 AND a.status='active' AND a.public AND c.enabled AND p.state='published'
+ WHERE p.id=$1 AND p.author=$2 AND smoke_signals.can_view_published(p.id,'') AND NOT smoke_signals.safety_restricted($2) AND a.status='active' AND a.public AND c.enabled AND p.state='published'
  AND p.audience='public' AND p.parent_id IS NULL AND p.quote_id IS NULL
  AND p.published_at<=clock_timestamp()-interval '24 hours' AND p.published_at>=clock_timestamp()-interval '7 days'
  AND NOT EXISTS(SELECT 1 FROM smoke_signals.sponsored_publications s WHERE s.publication_id=p.id)`,id,subject).Scan(&v.Revision,&published,pq.Array(&v.Parts),&v.Article,&poll,&v.ConsentRevision)

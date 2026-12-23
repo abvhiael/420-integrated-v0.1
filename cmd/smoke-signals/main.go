@@ -14,6 +14,7 @@ import(
  "time"
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
  ss "github.com/420integrated/420-integrated/services/smoke-signals"
+ "github.com/420integrated/420-integrated/internal/smokesafety"
  _ "github.com/lib/pq"
 )
 func require(k string)string{v:=os.Getenv(k);if v==""{log.Fatal("missing "+k)};return v}
@@ -46,12 +47,14 @@ func secret(k string)[]byte{v,e:=base64.RawURLEncoding.Strict().DecodeString(req
 func main(){
  ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second);defer cancel()
  if len(os.Args)==2&&os.Args[1]=="migrate"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if gateway.Migrate(ctx,d)!=nil||ss.Migrate(ctx,d)!=nil{log.Fatal("migration failed")};return}
+ if len(os.Args)==2&&os.Args[1]=="purge-safety-evidence"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if _,e:=ss.PurgeSafetyEvidence(ctx,d);e!=nil{log.Fatal("safety retention purge failed")};return}
  if len(os.Args)==3&&os.Args[1]=="suspend"{d:=db("SS_OPERATOR_DATABASE_URL");defer d.Close();if ss.Suspend(ctx,d,os.Args[2])!=nil{log.Fatal("suspension failed")};return}
  if len(os.Args)!=1||require("SS_MODE")!="restricted-acceptance"||require("SS_ORIGIN")!=ss.Origin{log.Fatal("explicit app activation required")}
  d:=db("SS_DATABASE_URL");defer d.Close()
  g,e:=gateway.New(gateway.Config{AppID:ss.AppID,DB:d,ClientSecret:secret("SS_CLIENT_SECRET"),SessionKey:secret("SS_SESSION_KEY"),TrustedTLSProxy:true})
- if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.NotificationsReady(ctx,d)!=nil||ss.MessengerReady(ctx,d)!=nil||ss.RewardsReady(ctx,d)!=nil||ss.StudioReady(ctx,d)!=nil||ss.CommunitiesReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
+ if e!=nil||g.Ready(ctx)!=nil||ss.Ready(ctx,d)!=nil||ss.PublishingReady(ctx,d)!=nil||ss.SocialReady(ctx,d)!=nil||ss.FeedReady(ctx,d)!=nil||ss.RichReady(ctx,d)!=nil||ss.NotificationsReady(ctx,d)!=nil||ss.MessengerReady(ctx,d)!=nil||ss.RewardsReady(ctx,d)!=nil||ss.StudioReady(ctx,d)!=nil||ss.CommunitiesReady(ctx,d)!=nil||ss.SafetyReady(ctx,d)!=nil||ss.MediaToolsReady()!=nil{log.Fatal("unsafe schema or gateway configuration")}
  h,e:=ss.New(d,g);if e!=nil{log.Fatal("profile handler configuration failed")}
+ if path:=os.Getenv("SS_SAFETY_AUTHORITY_CONFIG");path!=""{st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe safety authority config")};raw,e:=os.ReadFile(path);var cfg smokesafety.Config;if e!=nil||json.Unmarshal(raw,&cfg)!=nil{log.Fatal("invalid safety authority config")};identity:=db("SS_SAFETY_IDENTITY_DATABASE_URL");defer identity.Close();cfg.IdentityDB=identity;authority,e:=smokesafety.New(cfg,nil);if e!=nil||authority.Ready(ctx)!=nil||h.ConfigureSafetyAuthority(authority)!=nil{log.Fatal("invalid safety authority binding")}}
  if path:=os.Getenv("SS_COMMUNITY_SOURCES_CONFIG");path!=""{raw,e:=os.ReadFile(path);var sources map[string]ss.CommunitySource;if e!=nil||json.Unmarshal(raw,&sources)!=nil||h.ConfigureCommunitySources(sources)!=nil{log.Fatal("community source configuration rejected")}}
  if path:=os.Getenv("SS_COMMERCE_CONFIG");path!=""{
   if identity:=commerceConfig(ctx,h,d,path);identity!=nil{defer identity.Close()}else{log.Print("commerce configuration rejected; paid features disabled")}

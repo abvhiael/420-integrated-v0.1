@@ -84,7 +84,7 @@ Public/restricted communities, membership, scoped moderation, events and authori
 
 Reports, cases, appeals, emergency hides, spam, harassment, age/advertising policies, retention, audit, privacy and separation of duties.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: CLOSED — merged into `main`; repository implementation and focused qualification complete; all eight original artifacts independently verified and retained; acceptance register reconciled.** Operational activation remains subject to SS-19/SS-20, including independently approved identity/Trust/Reputation source bindings, verified adult-assertion issuer, jurisdiction-specific advertising approval, moderator assignments and production telemetry. See [moderation policy](SS-14-MODERATION.md).
 
 ## SS-15 — Ecosystem integrations and 420AppStore
 

@@ -1,0 +1,65 @@
+name: SS-18 exact release package and actual rollback rehearsal
+on:
+  push:
+    branches: ['feature/smoke-signals-ss18']
+    paths: ['.github/workflows/ss18-package.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Provision bounded media processors and fixture-only scanner
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
+          python3 -c 'from pathlib import Path; import os; Path(os.environ["RUNNER_TEMP"],"ss18-test.ndb").write_text("SmokeSignals.Qualification.Reject:0:*:"+"SS07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".encode().hex()+"\n")'
+          echo "SS_MEDIA_SCAN_DB=$RUNNER_TEMP/ss18-test.ndb" >> "$GITHUB_ENV"
+      - name: Build and rehearse exact source, interrupted migration and rollback
+        env:
+          SS18_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+          SS18_DISPOSABLE_DB: '1'
+          SS18_PACKAGE_EVIDENCE: ${{ runner.temp }}/ss18-package
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          bash -n smoke-signals/qualification/ss18_rehearse.sh
+          bash smoke-signals/qualification/ss18_rehearse.sh
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/ss18-package"; mkdir -p "$d"
+          (cd "$d" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss18-package
+          path: ${{ runner.temp }}/ss18-package/
+          if-no-files-found: error

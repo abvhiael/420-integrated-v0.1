@@ -100,7 +100,7 @@ Implementation and release preparation: [SS-16 native mobile runbook](SS-16-NATI
 
 Auth, injections, concurrency, replay, economic invariants, anti-farming, consent, isolation, vulnerabilities and fail-closed behavior.
 
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. **Status: OPEN — core application/identity, creator and attention contracts, actual sponsored settlement and patched Go dependency/runtime qualification passed; focused Chromium correction and permanent evidence verification outstanding.** See [security runbook](SS-17-SECURITY.md) and [acceptance register](SMOKESIGNALS-ACCEPTANCE-REGISTER.md).
 
 ## SS-18 — Performance, persistence and pre-testnet closeout
 

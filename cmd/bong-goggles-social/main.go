@@ -118,10 +118,14 @@ func main(){
  }else if os.Getenv("SOCIAL420_CLASSIC_ROOMS")!=""&&os.Getenv("SOCIAL420_CLASSIC_ROOMS")!="disabled"{
   log.Fatal("Unrecognized BC-0.5 room activation mode")
  }
- if mode:=os.Getenv("SOCIAL420_MAHJONG_MODE");mode=="restricted-acceptance"{
+ mahjongMode:=os.Getenv("SOCIAL420_MAHJONG_MODE")
+ if e=authorizeMahjongMode(mahjongMode,os.Getenv("SOCIAL420_MAHJONG_RELEASE_AUTHORIZATION"),os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
+ if mahjongMode=="restricted-acceptance"||mahjongMode=="production"{
   ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
-  if e=handler.EnableMahjong(ctx);e!=nil{done();log.Fatal("MJ-6 Mahjong schema/grants or room authority unavailable")};done()
- }else if mode!=""&&mode!="disabled"{log.Fatal("Unrecognized Mahjong activation mode")}
+  if e=handler.EnableMahjong(ctx);e!=nil{done();log.Fatal("MJ-10 Mahjong schema/grants or room authority unavailable")};done()
+ }
+ mahjongProduction:=mahjongMode=="production"
+ var mahjongWorkerHealthy atomic.Int64
  var classicSessionWorker *social.ClassicSessions
  if os.Getenv("SOCIAL420_CLASSIC_SESSIONS")=="restricted-acceptance"{
   ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
@@ -256,6 +260,19 @@ func main(){
   log.Print("GO-10 production rules v1, migration 020 and restricted runtime grants verified")
  }
  mux:=http.NewServeMux()
+ mux.HandleFunc("/social-api/mahjong-readiness",func(w http.ResponseWriter,r *http.Request){
+  if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}
+  w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Type","application/json")
+  ready:=false
+  if mahjongProduction&&handler.Mahjong!=nil{
+   ctx,done:=context.WithTimeout(r.Context(),2*time.Second)
+   last:=mahjongWorkerHealthy.Load()
+   ready=last>0&&time.Since(time.Unix(0,last))<20*time.Second&&db.PingContext(ctx)==nil
+   done()
+  }
+  if !ready{w.WriteHeader(http.StatusServiceUnavailable)}
+  _=json.NewEncoder(w).Encode(map[string]any{"ready":ready,"mahjongProduction":mahjongProduction,"rulesetBlob":mahjongRulesetBlob,"toolchain":runtime.Version(),"workerReady":ready,"releaseAuthorization":mahjongReleaseEvidence})
+ })
  mux.HandleFunc("/social-api/go-readiness",func(w http.ResponseWriter,r *http.Request){
   if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}
   w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Type","application/json")
@@ -277,7 +294,7 @@ func main(){
  server:=&http.Server{Addr:":"+port,Handler:mux,ReadHeaderTimeout:5*time.Second,
   ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16*1024}
  ctxServer,cancel:=signal.NotifyContext(context.Background(),syscall.SIGINT,syscall.SIGTERM);defer cancel()
- if handler.Mahjong!=nil{go func(){ticker:=time.NewTicker(time.Second);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Mahjong.Sweep(ctx);e!=nil{log.Print("MJ-6 work sweep unavailable")};done()}}}()}
+ if handler.Mahjong!=nil{go func(){ticker:=time.NewTicker(time.Second);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Mahjong.Sweep(ctx);e!=nil{mahjongWorkerHealthy.Store(0);log.Print("MJ-10 work sweep unavailable")}else{mahjongWorkerHealthy.Store(time.Now().UnixNano())};done()}}}()}
  go func(){ticker:=time.NewTicker(time.Minute);defer ticker.Stop();for{
   select{case <-ctxServer.Done():return;case <-ticker.C:
    ctx,done:=context.WithTimeout(ctxServer,5*time.Second)

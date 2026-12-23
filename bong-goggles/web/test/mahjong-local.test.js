@@ -63,5 +63,5 @@ test('corrupt saves are preserved until explicit restart, storage failures remai
 });
 test('rules and local route copy expose scoring, special catalogue, print and wallet-free play',()=>{
  const r=renderMahjongRules();for(const x of ['148 tiles','Green Goddess','Thirteen Orphans','Great Flowers','Nine Gates','3,840'.replace(',',''),'Print rules','data-mj-rulebook','three faan','sixteen rotations'])assert.ok(r.includes(x),x);
- const intro=renderClassicGamePage('mahjong',{screen:'intro'});assert.match(intro,/Play local Mahjong/);assert.match(intro,/no wallet or account/);assert.doesNotMatch(intro,/preview only/);for(const markup of [renderGameCatalogue(),renderClassicsCatalogue()])assert.match(markup,/href="\/games\/mahjong\/play"[^>]*>Play local Mahjong/);assert.equal(classicGameById('mahjong').status,'planned','production release status remains gated');
+ const intro=renderClassicGamePage('mahjong',{screen:'intro'});assert.match(intro,/Play local Mahjong/);assert.match(intro,/no wallet or account/);assert.doesNotMatch(intro,/preview only/);for(const markup of [renderGameCatalogue(),renderClassicsCatalogue()])assert.match(markup,/href="\/games\/mahjong\/play"[^>]*>Play local Mahjong/);assert.equal(classicGameById('mahjong').status,'playable','qualified wallet-free local gameplay is released');
 });

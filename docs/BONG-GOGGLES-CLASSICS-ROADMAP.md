@@ -219,7 +219,7 @@ The main `Games` link must be accessible to logged-out visitors for browsing, 42
 | BC-14 / MJ-7 | CLOSED — repository-qualified | [Register](games/classics/MJ-7-SOCIAL.md) | [Evidence](../qualification/mj7/) | PostgreSQL lifecycle and 31 hands, five final Chromium scenarios, 17 retained frontend tests and four MJ-6 browser scenarios PASS; 19 checksums independently verified; production separately gated |
 | BC-14 / MJ-8 | CLOSED — repository-qualified | [Register](games/classics/MJ-8-RESPONSIVE.md) | [Evidence](../qualification/mj8/) | Seven local/online Chromium viewports, Firefox/WebKit compatibility, strict CSP, complete local and online settlements and independent evidence verification PASS; production separately gated |
 | BC-14 / MJ-9 | CLOSED — repository-qualified | [Register](games/classics/MJ-9-SECURITY.md) | [Evidence](../qualification/mj9/) | Authenticated security, concurrency, recovery, frontend regression, dependency audits, build, publication and independent archival PASS; retained engine parity; production MJ-10 separately gated |
-| BC-14 / MJ-10 | NOT STARTED | — | — | Production deployment and live activation remain separate |
+| BC-14 / MJ-10 | OPEN — production publication and operational qualification | [Register](games/classics/MJ-10-PRODUCTION.md) | — | Local publication in progress; Neon quota blocks backend migration and live multiplayer; no operational deferral approved |
 | BC-15 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-16 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-17 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |

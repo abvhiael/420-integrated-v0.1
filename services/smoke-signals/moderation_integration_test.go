@@ -1,6 +1,6 @@
 //go:build ss04_integration
 package smokesignals
-import("context";"errors";"strings";"testing";"time")
+import("context";"encoding/json";"errors";"strings";"testing";"time")
 func TestSS14CaseLifecycleAndPrivacy(t *testing.T){
  ctx:=context.Background();db:=ss04DB(t);h:=&Handler{db:db}
  target,reporter,mod,appeal,emergency,outsider:=ss04Profile(t,db,true),ss04Profile(t,db,true),ss04Profile(t,db,true),ss04Profile(t,db,true),ss04Profile(t,db,true),ss04Profile(t,db,true)
@@ -59,4 +59,30 @@ func TestSS14CommunityAndAbuseReview(t *testing.T){
  if _,e=h.safetyAbuse(ctx,viewer);!errors.Is(e,ErrSignalForbidden){t.Fatal("abuse data leak",e)}
  list,e:=h.safetyAbuse(ctx,mod);if e!=nil||len(list)==0{t.Fatal("abuse candidate",e)}
  found:=false;for _,v:=range list{if v.Publication==signal.ID&&v.DistinctActors==5{found=true}};if !found{t.Fatal("missing burst")}
+}
+
+func TestSS14OperationalSafety(t *testing.T){
+ ctx:=context.Background();db:=ss04DB(t);h:=&Handler{db:db}
+ target,moderator,outsider:=ss04Profile(t,db,true),ss04Profile(t,db,true),ss04Profile(t,db,true)
+ if _,e:=db.Exec("INSERT INTO smoke_signals.safety_staff(subject,role,expires_at) VALUES($1,'moderator',clock_timestamp()+interval '1 day')",moderator);e!=nil{t.Fatal(e)}
+ var handle string;if e:=db.QueryRow("SELECT handle FROM smoke_signals.profiles WHERE subject=$1",target).Scan(&handle);e!=nil{t.Fatal(e)}
+ subjects:=[]string{};cases:=[]string{}
+ for i:=0;i<5;i++{reporter:=ss04Profile(t,db,true);subjects=append(subjects,reporter);id,e:=h.applySafety(ctx,reporter,SafetyCommand{Action:"report",Kind:"account",Target:handle,Reason:"spam",Statement:"private evidence marker"});if e!=nil{t.Fatal(e)};cases=append(cases,id)}
+ metrics,e:=h.safetyMetrics(ctx,moderator);if e!=nil{t.Fatal(e)};found:=false;for _,m:=range metrics{if m.State=="open"&&m.Count>=5{found=true}};if !found{t.Fatal("aggregate threshold missing",metrics)}
+ raw,_:=json.Marshal(metrics);for _,x:=range append(append(subjects,cases...),target,"private evidence marker"){if strings.Contains(string(raw),x){t.Fatal("private telemetry")}}
+ if _,e=h.safetyMetrics(ctx,outsider);!errors.Is(e,ErrSignalForbidden){t.Fatal("unauthorized telemetry",e)}
+ for _,id:=range cases[:2]{if _,e=h.applySafety(ctx,moderator,SafetyCommand{Action:"assign",Case:id});e!=nil{t.Fatal(e)};if _,e=h.applySafety(ctx,moderator,SafetyCommand{Action:"decide",Case:id,Decision:"dismiss",Statement:"reviewed"});e!=nil{t.Fatal(e)};if _,e=db.Exec("UPDATE smoke_signals.safety_cases SET changed_at=clock_timestamp()-interval '91 days' WHERE id=$1",id);e!=nil{t.Fatal(e)}}
+ if _,e=db.Exec("INSERT INTO smoke_signals.safety_legal_hold(case_id,expires_at,commitment) VALUES($1,clock_timestamp()+interval '1 day',$2)",cases[0],strings.Repeat("c",64));e!=nil{t.Fatal(e)}
+ if _,e=PurgeSafetyEvidence(ctx,db);e!=nil{t.Fatal(e)}
+ var held,purged int;if e=db.QueryRow("SELECT count(*) FILTER(WHERE case_id=$1 AND body<>''),count(*) FILTER(WHERE case_id=$2 AND body='' AND length(digest)=64) FROM smoke_signals.safety_evidence",cases[0],cases[1]).Scan(&held,&purged);e!=nil||held!=2||purged!=2{t.Fatal("retention hold",held,purged,e)}
+ signals:=[]Signal{};for i:=0;i<3;i++{s:=ss04Publish(t,db,target,ss04Draft(t,db,target,"public","cohort fixture"));signals=append(signals,s);for _,actor:=range subjects{if _,e=db.Exec("INSERT INTO smoke_signals.engagement(actor,publication_id,kind) VALUES($1,$2,'like')",actor,s.ID);e!=nil{t.Fatal(e)}}}
+ list,e:=h.safetyAbuse(ctx,moderator);if e!=nil{t.Fatal(e)};n:=0;for _,v:=range list{for _,s:=range signals{if v.Publication==s.ID&&v.CohortPublications>=3&&v.DistinctActors==5{n++}}};if n!=3{t.Fatal("repeated engagement cohort",list)}
+ id:=cases[2];if _,e=h.applySafety(ctx,moderator,SafetyCommand{Action:"assign",Case:id});e!=nil{t.Fatal(e)};if _,e=h.applySafety(ctx,moderator,SafetyCommand{Action:"decide",Case:id,Decision:"suspend",Statement:"reviewed"});e!=nil{t.Fatal(e)}
+ ss04Visible(t,h,"",signals[0].ID,false)
+ var otherHandle string;if e=db.QueryRow("SELECT handle FROM smoke_signals.profiles WHERE subject=$1",outsider).Scan(&otherHandle);e!=nil{t.Fatal(e)}
+ if e=applySocial(ctx,db,target,SocialCommand{CommandID:ss04ID(t),Action:"block",Handle:otherHandle});e!=nil{t.Fatal("defensive block denied",e)}
+ if e=applySocial(ctx,db,target,SocialCommand{CommandID:ss04ID(t),Action:"follow",Handle:otherHandle});!errors.Is(e,ErrSignalForbidden){t.Fatal("suspended follow",e)}
+ if _,e=applySignal(ctx,db,target,SignalCommand{CommandID:ss04ID(t),Action:"delete",ID:signals[0].ID,Revision:signals[0].Revision});e!=nil{t.Fatal("owner deletion denied",e)}
+ if _,e=db.Exec("UPDATE smoke_signals.safety_staff SET expires_at=clock_timestamp()-interval '1 second' WHERE subject=$1",moderator);e!=nil{t.Fatal(e)}
+ if _,e=h.safetyMetrics(ctx,moderator);!errors.Is(e,ErrSignalForbidden){t.Fatal("expired staff telemetry",e)}
 }

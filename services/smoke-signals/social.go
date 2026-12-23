@@ -27,12 +27,16 @@ func socialKind(c SocialCommand)(string,error){
  if c.Handle!=""||c.SignalID!=""{return "",ErrSignalInput};return "term",nil
  };return "",ErrSignalInput
 }
+// Preserve the ability to protect oneself and withdraw engagement during restrictions.
+func defensiveSocialAction(action string)bool{
+ switch action{case "block","mute","mute_keyword","mute_hashtag","unfollow","reject","unlike","unrepost","unbookmark","unpin":return true};return false
+}
 func applySocial(ctx context.Context,db *sql.DB,actor string,c SocialCommand)error{
  if !subjectRE.MatchString(actor){return ErrSignalForbidden}
  kind,e:=socialKind(c);if e!=nil{return e}
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
  if e=socialLock(ctx,tx);e!=nil{return e}
- status,e:=lockAuthor(ctx,tx,actor);if e!=nil{return e};if status!="active"{return ErrSignalForbidden}
+ status,e:=lockAuthor(ctx,tx,actor);if e!=nil{return e};if status!="active"{if status!="restricted"||!defensiveSocialAction(c.Action){return ErrSignalForbidden}}
  var inserted string
  e=tx.QueryRowContext(ctx,"INSERT INTO smoke_signals.social_commands(actor,command_id) VALUES($1,$2) ON CONFLICT DO NOTHING RETURNING command_id::text",actor,c.CommandID).Scan(&inserted)
  if errors.Is(e,sql.ErrNoRows){return ErrSignalConflict};if e!=nil{return e}

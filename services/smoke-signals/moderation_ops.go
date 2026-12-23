@@ -1,12 +1,12 @@
 package smokesignals
 import("context";"database/sql";"time")
-type AbuseCandidate struct{Publication string;DistinctActors,Engagements int; WindowMinutes int}
+type AbuseCandidate struct{Publication string;DistinctActors,Engagements,CohortPublications int; WindowMinutes int}
 // A burst is a review signal, not an automatic finding of coordination.
 func(h *Handler) safetyAbuse(ctx context.Context,actor string)([]AbuseCandidate,error){
  tx,e:=h.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true});if e!=nil{return nil,e};defer tx.Rollback()
  role,e:=safetyRole(ctx,tx,actor);if e!=nil||role!="moderator"{return nil,ErrSignalForbidden}
- rows,e:=tx.QueryContext(ctx,`SELECT publication_id::text,count(DISTINCT actor),count(*) FROM smoke_signals.engagement WHERE created_at>statement_timestamp()-interval '5 minutes' AND kind IN ('like','repost') GROUP BY publication_id HAVING count(DISTINCT actor)>=5 ORDER BY count(*) DESC,publication_id LIMIT 50`);if e!=nil{return nil,e};defer rows.Close()
- out:=[]AbuseCandidate{};for rows.Next(){v:=AbuseCandidate{WindowMinutes:5};if e=rows.Scan(&v.Publication,&v.DistinctActors,&v.Engagements);e!=nil{return nil,e};out=append(out,v)};return out,rows.Err()
+ rows,e:=tx.QueryContext(ctx,`WITH recent AS (SELECT publication_id,actor,kind FROM smoke_signals.engagement WHERE created_at>statement_timestamp()-interval '5 minutes' AND kind IN ('like','repost') ORDER BY created_at DESC,publication_id,actor,kind LIMIT 5000), cohorts AS (SELECT publication_id,count(DISTINCT actor) AS actors,count(*) AS engagements,array_agg(DISTINCT actor ORDER BY actor) AS cohort FROM recent GROUP BY publication_id HAVING count(DISTINCT actor)>=5), flagged AS (SELECT publication_id,actors,engagements,count(*) OVER(PARTITION BY cohort) AS repeated FROM cohorts) SELECT publication_id::text,actors,engagements,repeated FROM flagged ORDER BY repeated DESC,engagements DESC,publication_id LIMIT 50`);if e!=nil{return nil,e};defer rows.Close()
+ out:=[]AbuseCandidate{};for rows.Next(){v:=AbuseCandidate{WindowMinutes:5};if e=rows.Scan(&v.Publication,&v.DistinctActors,&v.Engagements,&v.CohortPublications);e!=nil{return nil,e};out=append(out,v)};return out,rows.Err()
 }
 type SafetyExport struct{Profile Profile; Publications []Signal; Cases []SafetyCase; ExportedAt time.Time; PublicationLimit int}
 func(h *Handler) safetyExport(ctx context.Context,actor string)(SafetyExport,error){

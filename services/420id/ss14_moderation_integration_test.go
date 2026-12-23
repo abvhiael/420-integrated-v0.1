@@ -6,6 +6,7 @@ import(
  "bytes"
  "context"
  "encoding/json"
+ "log"
  "net/http"
  "net/http/httptest"
  "net/url"
@@ -17,6 +18,7 @@ import(
 )
 
 func TestSS14ActualSSOModerationHTTP(t *testing.T){
+ var logs bytes.Buffer;oldLog:=log.Writer();log.SetOutput(&logs);defer log.SetOutput(oldLog)
  ctx:=context.Background();db:=sessionDB(t);if e:=gateway.Migrate(ctx,db);e!=nil{t.Fatal(e)};if e:=ss.Migrate(ctx,db);e!=nil{t.Fatal(e)}
  store,e:=NewStore(db,[]string{"bong-goggles",ss.AppID});if e!=nil{t.Fatal(e)}
  mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
@@ -73,4 +75,5 @@ func TestSS14ActualSSOModerationHTTP(t *testing.T){
  if _,e=db.Exec("DELETE FROM smoke_signals.safety_staff WHERE subject=$1",ms);e!=nil{t.Fatal(e)}
  get(path+"/evidence/"+cid,moderator,403)
  get(path+"/metrics",reporter,403)
+ if strings.Contains(logs.String(),"SS14 private evidence marker")||strings.Contains(logs.String(),ms)||strings.Contains(logs.String(),cid){t.Fatal("private safety data emitted to operational log")}
 }

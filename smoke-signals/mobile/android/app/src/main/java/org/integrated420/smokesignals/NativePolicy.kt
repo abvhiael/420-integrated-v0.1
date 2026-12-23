@@ -33,7 +33,7 @@ internal data class LoginFlow(val verifier:String,val state:String,val issued:Lo
  fun json()=JSONObject().put("verifier",verifier).put("state",state).put("issued",issued).toString()
  companion object{
   fun create()=LoginFlow(random(),random(),System.currentTimeMillis())
-  fun decode(raw:String?)=runCatching{val j=JSONObject(raw?:return null);LoginFlow(j.getString("verifier"),j.getString("state"),j.getLong("issued")).takeIf{it.valid()}}.getOrNull()
+  fun decode(raw:String?):LoginFlow? {if(raw==null)return null;return runCatching{val j=JSONObject(raw);LoginFlow(j.getString("verifier"),j.getString("state"),j.getLong("issued")).takeIf{it.valid()}}.getOrNull()}
  }
 }
 internal fun validHint(data:Map<String,String>)=data.keys==setOf("event")&&data["event"]=="private_update"

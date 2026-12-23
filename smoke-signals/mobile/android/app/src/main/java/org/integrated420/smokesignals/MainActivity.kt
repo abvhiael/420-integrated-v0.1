@@ -34,6 +34,8 @@ class MainActivity:Activity(){
  private val executor=Executors.newSingleThreadExecutor()
  private var epoch=0
  private var foreground=false
+ private var verifiedForDisplay=false
+ private var lastPushRenew=0L
  private var started=false
  private var subject:String?=null
  private var activeCookie:String?=null
@@ -84,7 +86,7 @@ class MainActivity:Activity(){
      if(req.hasGesture()&&raw.startsWith("https://"))external(raw)
      return true
     }
-    override fun onPageFinished(v:WebView,url:String){if(foreground&&appPage(url)&&!opening){destination=url;web.visibility=View.VISIBLE}}
+    override fun onPageFinished(v:WebView,url:String){if(foreground&&verifiedForDisplay&&appPage(url)&&!opening){destination=url;web.visibility=View.VISIBLE}}
     override fun onReceivedError(v:WebView,req:WebResourceRequest,error:WebResourceError){if(req.isForMainFrame){web.visibility=View.INVISIBLE;status.text="Offline or unavailable — reconnect to recover"}}
     override fun onReceivedSslError(v:WebView,h:SslErrorHandler,e:android.net.http.SslError){h.cancel();web.visibility=View.INVISIBLE;status.text="Secure connection unavailable"}
     override fun onReceivedHttpError(v:WebView,req:WebResourceRequest,error:WebResourceResponse){if(req.isForMainFrame){web.visibility=View.INVISIBLE;status.text="Service unavailable — retry"}}
@@ -118,7 +120,7 @@ class MainActivity:Activity(){
    receive(intent?.dataString)
   }
  }
- private fun navigate(raw:String){if(!appPage(raw))return;destination=raw;if(foreground&&!opening)web.loadUrl(raw)}
+ private fun navigate(raw:String){if(!appPage(raw))return;destination=raw;if(foreground&&verifiedForDisplay&&!opening)web.loadUrl(raw)}
  private fun external(raw:String){
   val u=runCatching{java.net.URI(raw)}.getOrNull()?:return
   if(u.scheme!="https"||u.host.isNullOrEmpty()||u.rawUserInfo!=null)return
@@ -141,7 +143,7 @@ class MainActivity:Activity(){
    runOnUiThread{
     authBusy=false;opening=false
     result.onSuccess{cookie->
-     if(prior!=cookie){vault.remove("pending");vault.remove("draft");vault.remove("push")}
+     if(prior!=cookie){vault.remove("pending");vault.remove("draft");vault.remove("push");vault.remove("installation")}
      vault.put("session",cookie);CookieManager.getInstance().setCookie(ORIGIN,"$COOKIE=$cookie; Path=/; Secure; HttpOnly; SameSite=Lax"){destination="$ORIGIN/account.html#/me";revalidate()}
     }.onFailure{status.text="Sign-in could not be completed. Start a new sign-in.";revalidate()}
    }
@@ -151,17 +153,17 @@ class MainActivity:Activity(){
  private fun cookie():String?=CookieManager.getInstance().getCookie(ORIGIN)?.split(";")?.map{it.trim()}?.singleOrNull{it.startsWith("$COOKIE=")}?.substringAfter("=")?.takeIf{token.matches(it)}
  private fun revalidate(){
   if(!foreground||!started||opening||authBusy)return
-  val ticket=++epoch;web.visibility=View.INVISIBLE;subject=null
+  val ticket=++epoch;verifiedForDisplay=false;web.visibility=View.INVISIBLE;subject=null
   val c=cookie()
-  if(c==null){activeCookie=null;vault.remove("session");vault.remove("pending");vault.remove("draft");vault.remove("push");status.text="Guest browsing · wallet optional";web.loadUrl(destination);return}
+  if(c==null){activeCookie=null;vault.remove("session");vault.remove("pending");vault.remove("draft");vault.remove("push");status.text="Guest browsing · wallet optional";verifiedForDisplay=true;web.loadUrl(destination);return}
   status.text="Checking 420ID session"
   executor.execute{
    val checked=runCatching{NativeHTTP.subject(c)}
    runOnUiThread{
     if(!foreground||ticket!=epoch)return@runOnUiThread
     checked.onSuccess{s->
-     if(s==null){eraseLocal();status.text="Session expired · sign in";web.loadUrl("$ORIGIN/account.html#/me")}
-     else {activeCookie=c;subject=s;vault.put("session",c);status.text="Signed in · wallet optional";web.loadUrl(destination)}
+     if(s==null){eraseLocal();status.text="Session expired · sign in";verifiedForDisplay=true;web.loadUrl("$ORIGIN/account.html#/me")}
+     else {activeCookie=c;subject=s;vault.put("session",c);status.text="Signed in · wallet optional";verifiedForDisplay=true;web.loadUrl(destination);renewPush(c)}
     }.onFailure{status.text="Offline · private data hidden. Retry when connected."}
    }
   }
@@ -173,7 +175,7 @@ class MainActivity:Activity(){
  private fun bridge(j:JSONObject):JSONObject{
   require(foreground&&!opening&&j.keys().asSequence().toSet() in setOf(setOf("id","op"),setOf("id","op","value")))
   val id=j.getString("id");require(uuid.matches(id));val op=j.getString("op")
-  val current=subject?:error("session not verified");require(cookie()!=null)
+  val current=subject?:error("session not verified");require(cookie()==activeCookie&&activeCookie!=null)
   val out=JSONObject().put("id",id).put("ok",true)
   val key=if(op.startsWith("draft-"))"draft" else "pending"
   when(op){
@@ -192,13 +194,19 @@ class MainActivity:Activity(){
  private fun shareText(value:String){startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,value),"Share SmokeSignals"))}
  private fun more(){AlertDialog.Builder(this).setTitle("SmokeSignals").setItems(arrayOf("Reconnect","Enable push notifications","Disable push notifications","Sign out")){_,i->when(i){0->revalidate();1->enablePush();2->disablePush();3->signOut()}}.show()}
  private fun signOut(){
-  val c=cookie();val push=vault.get("push");web.visibility=View.INVISIBLE;++epoch
-  executor.execute{if(c!=null){if(push!=null)runCatching{register(c,"unregister",push)};runCatching{NativeHTTP.request("/420id-api/auth/logout","POST",c)}};runOnUiThread{eraseLocal();status.text="Signed out locally";destination="$ORIGIN/account.html#/me";web.loadUrl(destination)}}
+  val c=cookie();val push=vault.get("push");verifiedForDisplay=false;web.visibility=View.INVISIBLE;++epoch
+  executor.execute{if(c!=null){if(push!=null)runCatching{register(c,"unregister",push)};runCatching{NativeHTTP.request("/420id-api/auth/logout","POST",c)}};runOnUiThread{eraseLocal();status.text="Signed out locally";destination="$ORIGIN/account.html#/me";verifiedForDisplay=true;web.loadUrl(destination)}}
  }
  private fun installation():String=vault.get("installation")?:UUID.randomUUID().toString().also{vault.put("installation",it)}
  private fun register(c:String,op:String,t:String):Boolean{
   val v=NativeHTTP.request("/api/v1/mobile/push","POST",c,JSONObject().put("operation",op).put("platform","android").put("installation",installation()).put("token",t))
   return v.status==200&&v.body?.optString("status")== (if(op=="register")"registered" else "unregistered")
+ }
+ private fun renewPush(c:String){
+  val t=vault.get("push")?:return
+  if(!getSystemService(android.app.NotificationManager::class.java).areNotificationsEnabled()){disablePush();return}
+  val now=System.currentTimeMillis();if(now-lastPushRenew<3600000L)return;lastPushRenew=now
+  executor.execute{if(!runCatching{register(c,"register",t)}.getOrDefault(false))runOnUiThread{if(activeCookie==c)status.text="Push renewal unavailable"}}
  }
  private fun enablePush(){
   if(subject==null||cookie()==null){status.text="Sign in first";return}
@@ -217,7 +225,7 @@ class MainActivity:Activity(){
  private fun finishChoice(uri:Uri?){val valid=uri?.takeIf{it.scheme=="content"&&runCatching{val type=contentResolver.getType(it);val length=contentResolver.openAssetFileDescriptor(it,"r")?.use{f->f.length}?:-1;type in setOf("image/png","image/jpeg","image/gif","video/mp4")&&length in 1..12582912}.getOrDefault(false)};chooser?.onReceiveValue(valid?.let{arrayOf(it)});chooser=null;capture?.let{revokeUriPermission(it,Intent.FLAG_GRANT_WRITE_URI_PERMISSION)};capture=null}
  @Deprecated("Platform callback") override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?){super.onActivityResult(requestCode,resultCode,data);if(requestCode==502||requestCode==503)finishChoice(if(resultCode==RESULT_OK){if(requestCode==503)capture else data?.data}else null)}
  override fun onResume(){super.onResume();foreground=true;if(::web.isInitialized){web.onResume();revalidate()}}
- override fun onPause(){foreground=false;++epoch;subject=null;if(::web.isInitialized){web.visibility=View.INVISIBLE;web.onPause()};super.onPause()}
+ override fun onPause(){foreground=false;verifiedForDisplay=false;++epoch;subject=null;if(::web.isInitialized){web.visibility=View.INVISIBLE;web.onPause()};super.onPause()}
  override fun onDestroy(){finishChoice(null);executor.shutdownNow();web.destroy();super.onDestroy()}
  @Deprecated("Platform callback") override fun onBackPressed(){if(web.canGoBack())web.goBack() else super.onBackPressed()}
 }

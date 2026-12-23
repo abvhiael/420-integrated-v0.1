@@ -32,5 +32,5 @@ internal object NativeHTTP{
   require(v.optString("app")=="smoke-signals"&&v.opt("financialAuthority")==false&&v.optJSONArray("permissions")?.length()==0)
   return v.getString("subject").also{require(uuid.matches(it))}
  }
- fun publiclyShareable(id:String):Boolean{require(uuid.matches(id));val r=request("/api/v1/signals/$id");return r.status==200&&r.body?.optString("id")==id&&r.body.optString("state")=="published"&&r.body.optString("audience")=="public"}
+ fun publiclyShareable(id:String):Boolean{require(uuid.matches(id));val r=request("/api/v1/signals/$id");val b=r.body?:return false;return r.status==200&&b.optString("id")==id&&b.optString("state")=="published"&&b.optString("audience")=="public"}
 }

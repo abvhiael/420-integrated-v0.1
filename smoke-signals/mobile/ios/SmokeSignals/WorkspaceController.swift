@@ -16,6 +16,8 @@ final class WorkspaceController:UIViewController,WKNavigationDelegate,WKUIDelega
  private var cookieValue:String?
  private var epoch=0
  private var foreground=false
+ private var verifiedForDisplay=false
+ private var lastPushRenew=Date.distantPast
  private var ready=false
  private var opening=false
  private var pushRequested=false
@@ -56,8 +58,8 @@ final class WorkspaceController:UIViewController,WKNavigationDelegate,WKUIDelega
   let b=UIButton(configuration:config,primaryAction:UIAction{_ in action()});b.titleLabel?.adjustsFontForContentSizeCategory=true;b.titleLabel?.adjustsFontSizeToFitWidth=true;b.titleLabel?.minimumScaleFactor=0.75;b.heightAnchor.constraint(greaterThanOrEqualToConstant:48).isActive=true;b.accessibilityIdentifier=title.lowercased().replacingOccurrences(of:" ",with:"-");return b
  }
  func activate(){foreground=true;cover.isHidden=true;revalidate()}
- func suspend(){foreground=false;epoch+=1;subject=nil;cover.isHidden=false;web.isHidden=true}
- private func navigate(_ url:URL){guard appPage(url) else{return};destination=url;if foreground&&ready && !opening{web.load(URLRequest(url:url,cachePolicy:.reloadIgnoringLocalCacheData))}}
+ func suspend(){foreground=false;verifiedForDisplay=false;epoch+=1;subject=nil;cover.isHidden=false;web.isHidden=true}
+ private func navigate(_ url:URL){guard appPage(url) else{return};destination=url;if foreground&&ready&&verifiedForDisplay && !opening{web.load(URLRequest(url:url,cachePolicy:.reloadIgnoringLocalCacheData))}}
  @discardableResult func receive(_ url:URL)->Bool{
   if appPage(url){navigate(url);return true}
   // ASWebAuthenticationSession owns the authorization callback. A separately
@@ -77,7 +79,7 @@ final class WorkspaceController:UIViewController,WKNavigationDelegate,WKUIDelega
     Task {
      do{
       let c=try await NativeHTTP.redeem(code,flow.verifier)
-      try self.vault.remove("pending");try self.vault.remove("draft");try self.vault.remove("push");try self.vault.put("session",c)
+      try self.vault.remove("pending");try self.vault.remove("draft");try self.vault.remove("push");try self.vault.remove("installation");try self.vault.put("session",c)
       await self.installCookie(c);self.destination=URL(string:ssOrigin+"/account.html#/me")!;self.opening=false;self.revalidate()
      }catch{self.opening=false;self.status.text="Sign-in could not be completed";self.revalidate()}
     }
@@ -96,14 +98,14 @@ final class WorkspaceController:UIViewController,WKNavigationDelegate,WKUIDelega
  }
  private func revalidate(){
   guard foreground,ready,!opening,auth==nil else{return}
-  epoch+=1;let ticket=epoch;subject=nil;web.isHidden=true;status.text="Checking 420ID"
+  epoch+=1;let ticket=epoch;verifiedForDisplay=false;subject=nil;web.isHidden=true;status.text="Checking 420ID"
   Task{
    let c=await cookie();guard foreground,ticket==epoch else{return}
-   guard let c else{await eraseLocal();guard foreground,ticket==epoch else{return};status.text="Guest browsing · wallet optional";navigate(destination);return}
+   guard let c else{await eraseLocal();guard foreground,ticket==epoch else{return};status.text="Guest browsing · wallet optional";verifiedForDisplay=true;navigate(destination);return}
    do{
     let verified=try await NativeHTTP.subject(c);guard foreground,ticket==epoch else{return}
-    guard let s=verified else{await eraseLocal();status.text="Session expired · sign in";navigate(URL(string:ssOrigin+"/account.html#/me")!);return}
-    try vault.put("session",c);cookieValue=c;subject=s;status.text="Signed in · wallet optional";navigate(destination)
+    guard let s=verified else{await eraseLocal();status.text="Session expired · sign in";verifiedForDisplay=true;navigate(URL(string:ssOrigin+"/account.html#/me")!);return}
+    try vault.put("session",c);cookieValue=c;subject=s;status.text="Signed in · wallet optional";verifiedForDisplay=true;navigate(destination);renewPush(c)
    }catch{if foreground&&ticket==epoch{status.text="Offline · private data hidden. Retry when connected."}}
   }
  }
@@ -121,7 +123,7 @@ final class WorkspaceController:UIViewController,WKNavigationDelegate,WKUIDelega
   decisionHandler(.cancel)
   if action.navigationType == .linkActivated{external(url)}
  }
- func webView(_ webView:WKWebView,didFinish navigation:WKNavigation!){if foreground,!opening,let url=webView.url,appPage(url){webView.isHidden=false;destination=url}}
+ func webView(_ webView:WKWebView,didFinish navigation:WKNavigation!){if foreground,verifiedForDisplay,!opening,let url=webView.url,appPage(url){webView.isHidden=false;destination=url}}
  func webView(_ webView:WKWebView,didFailProvisionalNavigation navigation:WKNavigation!,withError error:Error){webView.isHidden=true;status.text="Service unavailable · reconnect to recover"}
  func webView(_ webView:WKWebView,didFail navigation:WKNavigation!,withError error:Error){webView.isHidden=true;status.text="Service unavailable · reconnect to recover"}
  func webViewWebContentProcessDidTerminate(_ webView:WKWebView){webView.isHidden=true;revalidate()}
@@ -169,13 +171,19 @@ final class WorkspaceController:UIViewController,WKNavigationDelegate,WKUIDelega
  private func register(_ cookie:String,_ op:String,_ token:String)async throws->Bool{
   let r=try await NativeHTTP.request("/api/v1/mobile/push",method:"POST",cookie:cookie,body:["operation":op,"platform":"ios","installation":try installation(),"token":token]);return r.status==200&&r.json["status"] as? String==(op=="register" ? "registered":"unregistered")
  }
+ private func renewPush(_ c:String){
+  if pushRequested,let t=pushToken{registeredToken(t);return}
+  guard let t=try? vault.get("push"),Date().timeIntervalSince(lastPushRenew)>3600 else{return}
+  lastPushRenew=Date()
+  Task{let settings=await UNUserNotificationCenter.current().notificationSettings();guard cookieValue==c,foreground else{return};if settings.authorizationStatus != .authorized && settings.authorizationStatus != .provisional{disablePush();return};if (try? await register(c,"register",t)) != true {status.text="Push renewal unavailable"}}
+ }
  private func enablePush(){
   guard subject != nil else{status.text="Sign in first";return}
   pushRequested=true
   Task{let allowed=(try? await UNUserNotificationCenter.current().requestAuthorization(options:[.alert,.sound,.badge]))==true;if allowed&&pushRequested{UIApplication.shared.registerForRemoteNotifications()}else{pushRequested=false;status.text="Notification permission denied"}}
  }
  func registeredToken(_ token:String){
-  guard pushRequested,subject != nil,let c=cookieValue else{return};pushRequested=false
+  guard pushRequested else{return};pushToken=token;guard subject != nil,let c=cookieValue else{return};pushRequested=false
   let ticket=epoch;Task{let ok=(try? await register(c,"register",token))==true;guard ticket==epoch,foreground else{return};if ok{try? vault.put("push",token);pushToken=token};status.text=ok ? "Push registered":"Push registration unavailable"}
  }
  func pushFailed(){pushRequested=false;status.text="Push provider unavailable"}
@@ -184,7 +192,7 @@ final class WorkspaceController:UIViewController,WKNavigationDelegate,WKUIDelega
   Task{var ok=false;if let c,let token{ok=(try? await register(c,"unregister",token))==true};status.text=ok ? "Push unregistered":"Push disabled locally; remote removal unconfirmed"}
  }
  private func signOut(){
-  let c=cookieValue;let token=try? vault.get("push");epoch+=1;web.isHidden=true
-  Task{if let c{if let token{_ = try? await register(c,"unregister",token)};_ = try? await NativeHTTP.request("/420id-api/auth/logout",method:"POST",cookie:c)};await eraseLocal();status.text="Signed out locally";navigate(URL(string:ssOrigin+"/account.html#/me")!)}
+  let c=cookieValue;let token=try? vault.get("push");epoch+=1;verifiedForDisplay=false;web.isHidden=true
+  Task{if let c{if let token{_ = try? await register(c,"unregister",token)};_ = try? await NativeHTTP.request("/420id-api/auth/logout",method:"POST",cookie:c)};await eraseLocal();status.text="Signed out locally";verifiedForDisplay=true;navigate(URL(string:ssOrigin+"/account.html#/me")!)}
  }
 }

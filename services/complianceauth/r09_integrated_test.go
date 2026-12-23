@@ -132,7 +132,10 @@ func(a r09IntegratedAuth)AuthorizeService(ctx context.Context,token string,scope
  return c,R06ServiceIdentity{ServiceID:"synthetic-doobr",Scope:scope,ExpiresAt:time.Now().UTC().Add(time.Minute)},nil
 }
 
-func TestR09ActualDOOBrPostgreSQLJourneys(t *testing.T){
+func TestR09ActualDOOBrPostgreSQLJourneys(t *testing.T){r09RunIntegrated(t)}
+func TestR09DOOBrColdRestartRecovery(t *testing.T){r09RunIntegrated(t,"--cold-restart")}
+func r09RunIntegrated(t *testing.T,args ...string){
+ t.Helper()
  dsn:=os.Getenv("COMP_R09_DOOBR_READ_DSN");if dsn==""||os.Getenv("RM05_ADMIN_DSN")==""{t.Fatal("isolated certificate-verified DOOBr database required")}
  db,e:=sql.Open("postgres",dsn);if e!=nil{t.Fatal(e)};defer db.Close()
  if e=db.Ping();e!=nil{t.Fatal(e)}
@@ -162,7 +165,7 @@ func TestR09ActualDOOBrPostgreSQLJourneys(t *testing.T){
  if e=os.WriteFile(key,a.ReceiptKey,0600);e!=nil{t.Fatal(e)}
  if e=os.WriteFile(token,[]byte(secret),0600);e!=nil{t.Fatal(e)}
  root,e:=filepath.Abs("../..");if e!=nil{t.Fatal(e)}
- cmd:=exec.Command("python3","services/complianceauth/testdata/r09_lifecycle.py")
+ cmd:=exec.Command("python3",append([]string{"services/complianceauth/testdata/r09_lifecycle.py"},args...)...)
  cmd.Dir=root;cmd.Env=append(os.Environ(),"PYTHONPATH="+root,"R09_ORIGIN="+server.URL,"R09_CERT="+cert,"R09_RECEIPT_KEY="+key,"R09_TOKEN="+token,"R09_CONTROL="+control)
  output,e:=cmd.CombinedOutput()
  if out:=os.Getenv("COMP_R09_OUT");out!=""{if err:=os.WriteFile(filepath.Join(out,"doobr-journeys.log"),output,0600);err!=nil{t.Fatal(err)}}

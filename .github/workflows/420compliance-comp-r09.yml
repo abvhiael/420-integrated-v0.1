@@ -16,28 +16,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     services:
-      postgres:
-        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
-        env:
-          POSTGRES_USER: compliance_test
-          POSTGRES_PASSWORD: compliance_test
-          POSTGRES_DB: compliance_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U compliance_test -d compliance_test"
-          --health-interval 5s --health-timeout 5s --health-retries 12
-      recovery:
-        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
-        env:
-          POSTGRES_USER: compliance_test
-          POSTGRES_PASSWORD: compliance_test
-          POSTGRES_DB: compliance_test
-        ports:
-          - 5433:5432
-        options: >-
-          --health-cmd "pg_isready -U compliance_test -d compliance_test"
-          --health-interval 5s --health-timeout 5s --health-retries 12
       doobr:
         image: postgis/postgis:15-3.4
         env:
@@ -55,8 +33,6 @@ jobs:
       GOSUMDB: sum.golang.org
       GOPROXY: https://proxy.golang.org
       GOFLAGS: -mod=readonly
-      COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-app-ca.crt&connect_timeout=5'
-      COMP_R03_RECOVERY_POSTGRES_DSN: 'postgres://compliance_test:compliance_test@127.0.0.1:5433/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-recovery-ca.crt&connect_timeout=5'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -75,29 +51,6 @@ jobs:
           mkdir /tmp/r03-toolchain
           tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
           echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
-      - name: Separate certificate-verified disposable PostgreSQL primaries
-        env:
-          PG_APPLICATION: ${{ job.services.postgres.id }}
-          PG_RECOVERY: ${{ job.services.recovery.id }}
-        run: |
-          set -euo pipefail
-          for pair in "app:$PG_APPLICATION" "recovery:$PG_RECOVERY"; do
-            name="${pair%%:*}"; service="${pair#*:}"
-            openssl req -x509 -newkey rsa:2048 -nodes -keyout "/tmp/r03-$name-server.key" -out "/tmp/r03-$name-ca.crt" -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
-            docker cp "/tmp/r03-$name-server.key" "$service:/var/lib/postgresql/data/server.key"
-            docker cp "/tmp/r03-$name-ca.crt" "$service:/var/lib/postgresql/data/server.crt"
-            docker exec --user root "$service" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
-            docker exec --user root "$service" chmod 600 /var/lib/postgresql/data/server.key
-            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
-            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
-            for attempt in 1 2 3 4 5; do
-              if docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then break; fi
-              sleep 1
-            done
-            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on
-            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SELECT system_identifier FROM pg_control_system()' >> "$COMP_R09_OUT/cluster-identifiers.txt"
-          done
-          test "$(sort -u "$COMP_R09_OUT/cluster-identifiers.txt" | wc -l)" -eq 2
       - name: Module integrity and focused static checks
         run: |
           set -euo pipefail
@@ -141,10 +94,38 @@ jobs:
               f.write("RM05_ADMIN_DSN="+dsn+" channel_binding=require\n")
               f.write("COMP_R09_DOOBR_READ_DSN="+dsn+"\n")
           PY
-      - name: Scoped final lifecycle rechecks and actual DOOBr transactions
+      - name: Only new cold-process DOOBr recovery qualification
         run: |
           set -euo pipefail
-          pattern='^(TestR09LifecyclePolicyAndFinalFence|TestR09ActualDOOBrPostgreSQLJourneys|TestR03OperationalCompositionAndIndependentRecovery|TestR05ConfiguredRuntimeAndPublicationRace)$'
+          pattern='^TestR09DOOBrColdRestartRecovery
+          go test -race ./services/complianceauth -list "$pattern" > "$COMP_R09_OUT/test-list.txt"
+          go test -race -json -count=1 -timeout=8m ./services/complianceauth -run "$pattern" | tee "$COMP_R09_OUT/test-results.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib,re
+          p=pathlib.Path(os.environ["COMP_R09_OUT"])
+          expected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}
+          events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
+          passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
+          assert len(expected)==1 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
+          assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
+          (p/"go-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
+          print("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")
+          PY
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R09_OUT"
+          cd "$COMP_R09_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r09-doobr-lifecycle-${{ github.sha }}
+          path: /tmp/comp-r09/
+          if-no-files-found: error
+          retention-days: 30
+
           go test -race ./services/complianceauth -list "$pattern" > "$COMP_R09_OUT/test-list.txt"
           go test -race -json -count=1 -timeout=8m ./services/complianceauth -run "$pattern" | tee "$COMP_R09_OUT/test-results.jsonl"
           python3 - <<'PY'

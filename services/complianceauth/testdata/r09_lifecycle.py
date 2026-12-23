@@ -2,19 +2,25 @@
 No regulated goods, real credentials, legal decisions or financial execution.
 """
 import os
+import json
+import subprocess
+import sys
 import ssl
 import secrets
 import threading
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from datetime import timedelta
+from datetime import datetime,timedelta
+from types import SimpleNamespace
+from psycopg.conninfo import make_conninfo
 from pathlib import Path
 
 from doobr.auth import Denied
-from doobr.compliance_policy import bind_connector
+from doobr.compliance_policy import bind_connector, ComplianceTrust
 from doobr.compliance_transport import ComplianceHTTP, ScopedCredentialFile
-from doobr.storage.persistence import connect_checked
-from doobr.storage.tests.test_rm06_compliance import RM06, Keys, gate, uid, now
+from doobr.storage.persistence import connect_checked, runtime_connector
+from doobr.storage.tests.test_rm06_compliance import RM06, Keys, gate, uid, now, FixtureKMSWire
+from doobr.rm11_privacy import KMS
 from doobr.storage.tests import test_rm05_lifecycle as rm05
 from doobr.returns import transition_return
 
@@ -133,8 +139,64 @@ class R09(RM06):
         self.assertTrue(all(r[5] and r[2:4]==(8,4) for r in rows[-4:]))
         self.assertEqual(self.count("return_events",o),4)
 
+    def test_cold_process_return_recovery(self):
+        self.verified()
+        o=self.transit()
+        mode("amended-carrier-revoked")
+        deadline=now()+timedelta(hours=1)
+        def ret(action,role,rev):
+            return transition_return(**self.common(o,role),command_id=uid(),event_id=uid(),
+                action=action,expected_revision=rev,reason="NO_SHOW",policy_ref="synthetic",
+                deadline_at=deadline,proof_ref="synthetic",authority=self.good,encrypt=rm05.encrypt)
+        ret("FAIL_DELIVERY","COURIER",9);ret("REQUIRE_RETURN","OPERATOR",10)
+        self.assertEqual(self.state(o),("RETURN_REQUIRED",11))
+        self.assertTrue(self.receipts(o)[-1][5])
+        trust=self.realkeys.trust
+        def fresh_process(action,role,revision,command,event):
+            payload=dict(tenant=self.t,order=o,role=role,actor=self.actors[role],action=action,
+                revision=revision,command=command,event=event,deadline=deadline.isoformat(),
+                trust={k:str(getattr(trust,k)) for k in ("envelope","pin","root_public","root_sha256")})
+            child=subprocess.run([sys.executable,__file__,"--recovery-child"],input=json.dumps(payload),
+                text=True,capture_output=True,timeout=30)
+            self.assertEqual(child.returncode,0,child.stderr+child.stdout)
+            return json.loads(child.stdout)
+        # Each process starts without the parent's gate, connector, session,
+        # KMS object, Python command objects or in-memory receipt cache.
+        first=fresh_process("RETURN","COURIER",11,uid(),uid())
+        self.assertEqual(first,{"state":"RETURNED","revision":12,"replay":False,"requests":2})
+        self.assertEqual(self.state(o),("RETURNED",12))
+        command,event=uid(),uid()
+        second=fresh_process("RECONCILE","OPERATOR",12,command,event)
+        self.assertEqual(second,{"state":"RECONCILED","revision":13,"replay":False,"requests":2})
+        mode("outage")
+        replay=fresh_process("RECONCILE","OPERATOR",12,command,event)
+        self.assertEqual(replay,{"state":"RECONCILED","revision":13,"replay":True,"requests":0})
+        rows=self.receipts(o);self.assertEqual(len(rows),12)
+        self.assertTrue(all(r[5] for r in rows[-4:]))
+        self.assertEqual(self.count("return_events",o),4)
+        print("COMP_R09_COLD_PROCESS_RECOVERY_PASS")
+
+def recovery_child():
+    q=json.load(sys.stdin)
+    trust=ComplianceTrust(**q["trust"])
+    transport=RecordedTransport()
+    bound=bind_connector(runtime_connector(make_conninfo(os.environ["RM05_ADMIN_DSN"],
+        user="doobr_ci_rm05"),"doobr_rm05"),gate(SimpleNamespace(trust=trust),transport))
+    bound.privacy_keys=KMS(FixtureKMSWire())
+    issuer=rm05.Issuer();store=rm05.Store(q["tenant"],{q["role"]:q["actor"]});store.resources.append(q["order"])
+    result=transition_return(connect=bound,issuer=issuer,store=store,token=q["role"],tenant_id=q["tenant"],
+        order_id=q["order"],command_id=q["command"],event_id=q["event"],action=q["action"],
+        expected_revision=q["revision"],reason="NO_SHOW",policy_ref="synthetic",
+        deadline_at=datetime.fromisoformat(q["deadline"]),proof_ref="synthetic",
+        authority=rm05.Authority(),encrypt=rm05.encrypt)
+    result["requests"]=len(transport.records);print(json.dumps(result))
+
 if __name__=="__main__":
-    names=("test_forward_amendment_concurrency_restart","test_refused_secure_return_independent_safety")
+    if sys.argv[1:]==["--recovery-child"]:
+        recovery_child()
+        raise SystemExit(0)
+    names=("test_cold_process_return_recovery",) if sys.argv[1:]==["--cold-restart"] else (
+        "test_forward_amendment_concurrency_restart","test_refused_secure_return_independent_safety")
     result=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(R09(name) for name in names))
     if not result.wasSuccessful():raise SystemExit(1)
     print("COMP_R09_DOOBR_JOURNEYS_PASS")

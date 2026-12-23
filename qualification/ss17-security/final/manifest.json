@@ -1,0 +1,13 @@
+[
+  {
+    "id": 17693976146,
+    "name": "ss17-browser-security",
+    "run": 51405390282,
+    "source": "6ea4123881f807608e1c6aebc3c52a3455db568e",
+    "sha256": "623d21fd5caf2f8d129659312638f226fbcc0af340c79d4af5314efcdaa06c5d",
+    "bytes": 1324,
+    "git_blob": "fae568832a4ac3018c3e3f2f8dfb3bf2ad368e5d",
+    "internal_checksums": 4,
+    "disposition": "PASS: actual Chromium persisted XSS, CSP, guest isolation, zero dialogs"
+  }
+]

@@ -1,0 +1,54 @@
+name: SS-16 iOS native packages and simulator
+on:
+  push:
+    branches: ['feature/smoke-signals-ss16']
+    paths: ['.github/workflows/ss16-ios.yml']
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and build exact iOS source
+        run: |
+          set -euo pipefail
+          mkdir -p ss16-ios-evidence
+          git rev-parse HEAD > ss16-ios-evidence/source.txt
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version > ss16-ios-evidence/xcode.txt
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          python -m pip install Pillow==11.3.0
+          python smoke-signals/mobile/ios/prepare_assets.py
+          (cd smoke-signals/mobile/ios && xcodegen generate)
+          P=smoke-signals/mobile/ios/SmokeSignals.xcodeproj
+          xcodebuild -project "$P" -scheme SmokeSignals -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ss16-release" CODE_SIGNING_ALLOWED=NO build > ss16-ios-evidence/release.txt 2>&1 || { tail -n 100 ss16-ios-evidence/release.txt; exit 1; }
+          ditto -c -k --keepParent "$RUNNER_TEMP/ss16-release/Build/Products/Release-iphoneos/SmokeSignals.app" ss16-ios-evidence/SmokeSignals-device-unsigned.zip
+      - name: Real iOS simulator qualification
+        run: |
+          set -euo pipefail
+          id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(x["udid"] for k,v in json.load(sys.stdin)["devices"].items() if "iOS" in k for x in v if "iPhone" in x["name"]))')
+          xcrun simctl boot "$id" || true
+          xcrun simctl bootstatus "$id" -b
+          xcodebuild -project smoke-signals/mobile/ios/SmokeSignals.xcodeproj -scheme SmokeSignals -configuration Debug -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/ss16-sim" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- test > ss16-ios-evidence/simulator.txt 2>&1 || { tail -n 120 ss16-ios-evidence/simulator.txt; exit 1; }
+          grep -q 'TEST SUCCEEDED' ss16-ios-evidence/simulator.txt
+          app="$RUNNER_TEMP/ss16-sim/Build/Products/Debug-iphonesimulator/SmokeSignals.app"
+          codesign --verify --deep --strict "$app"
+          codesign -d --entitlements :- "$app" > ss16-ios-evidence/simulator-entitlements.plist
+          ditto -c -k --keepParent "$app" ss16-ios-evidence/SmokeSignals-simulator.zip
+      - if: always()
+        run: |
+          mkdir -p ss16-ios-evidence
+          (cd ss16-ios-evidence && find . -type f ! -name SHA256SUMS -print0 | xargs -0 shasum -a 256 > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss16-ios
+          path: ss16-ios-evidence/
+          if-no-files-found: error

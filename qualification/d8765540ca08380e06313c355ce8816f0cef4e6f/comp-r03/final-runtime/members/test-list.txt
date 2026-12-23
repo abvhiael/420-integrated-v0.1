@@ -1,0 +1,3 @@
+TestR03PublicOnlyConfigurationAndLifecycle
+TestR03OperationalCompositionAndIndependentRecovery
+ok  	github.com/420integrated/420-integrated/services/complianceauth	1.014s

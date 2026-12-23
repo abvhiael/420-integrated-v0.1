@@ -1,0 +1,1 @@
+PASS static binary, identical staging hashes, scratch image, non-root read-only startup, explicit non-operational mode, private denial, bounded SIGTERM shutdown

@@ -1,0 +1,10 @@
+{
+  "top_level": [
+    "TestR03OperationalCompositionAndIndependentRecovery",
+    "TestR03PublicOnlyConfigurationAndLifecycle"
+  ],
+  "subtests": [],
+  "skipped": 0,
+  "scope": "COMP-R03 and directly modified authorization and managed-authority boundaries",
+  "implementation_sha": "d8765540ca08380e06313c355ce8816f0cef4e6f"
+}

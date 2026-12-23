@@ -1,0 +1,4 @@
+=== RUN   TestSB04ActualSocialGraph
+--- PASS: TestSB04ActualSocialGraph (0.88s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/420id	1.912s

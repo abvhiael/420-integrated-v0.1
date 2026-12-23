@@ -1,0 +1,4 @@
+=== RUN   TestSB03ActualCanonicalAccountLifecycle
+--- PASS: TestSB03ActualCanonicalAccountLifecycle (0.63s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/420id	1.661s

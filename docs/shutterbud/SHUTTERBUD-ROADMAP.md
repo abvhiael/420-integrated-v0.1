@@ -1,13 +1,13 @@
 # ShutterBud canonical roadmap
 
-Revision 1; SB-01 through SB-03 closure 2026-12-23; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
+Revision 1; SB-01 through SB-04 closure 2026-12-23; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
 
 | Phase | Scope | State |
 | --- | --- | --- |
 | SB-01 | Application architecture and canonical scope | CLOSED — qualified, archived and integrated |
 | SB-02 | Branding and interface | CLOSED — qualified, archived and integrated |
 | SB-03 | 420ID and account lifecycle | CLOSED — qualified, archived and integrated (restricted account service) |
-| SB-04 | Persistence and social graph | Pending |
+| SB-04 | Persistence and social graph | CLOSED — qualified, archived and integrated (restricted service) |
 | SB-05 | Photography and publishing | Pending |
 | SB-06 | Stories and Reels | Pending |
 | SB-07 | 420Media and 420Storage | Pending |
@@ -27,8 +27,10 @@ Revision 1; SB-01 through SB-03 closure 2026-12-23; preserves the December 22 22
 | SB-21 | Operational testnet deployment and qualification | Pending |
 | SB-22 | Post-Genesis production launch | Pending |
 
-SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-04 is the next implementation milestone. SB-01 exact-head evidence: ../../qualification/sb01/; run 51435523998.
+SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-05 is the next implementation milestone. SB-01 exact-head evidence: ../../qualification/sb01/; run 51435523998.
 
 SB-02 evidence: ../../qualification/sb02/; initial run 51440051010 (partial success, browser failed), corrective run 51441496099 (60/60 browser combinations), independent archive run 51442436701 (success).
 
 SB-03 evidence: ../../qualification/sb03/; run 51444259801 (seven named tests passed; original artifact and independent readback verified). Production identity activation remains gated on actual provisioned central client, credentials, dedicated database and trusted same-origin proxy/callback integration.
+
+SB-04 evidence: ../../qualification/sb04/; run 51447506255 (three named tests passed, original artifact and independent readback verified). Live database provisioning, operational deployment and comprehensive browser/disaster recovery remain separate gates.

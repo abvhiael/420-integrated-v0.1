@@ -1,0 +1,70 @@
+name: SB-04 ShutterBud persistence and social graph
+on:
+  push:
+    branches: ['feature/shutterbud-sb04']
+    paths:
+      - 'services/shutterbud/**'
+      - 'services/420id/sb04_shutterbud_integration_test.go'
+      - '.github/workflows/sb04-social.yml'
+permissions:
+  contents: read
+jobs:
+  social:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare disposable separate databases and exact head
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          mkdir -p "$RUNNER_TEMP/sb04-evidence"
+      - name: Qualify affected profile code and interface
+        run: |
+          set -euo pipefail
+          go test -count=1 -v ./services/shutterbud | tee "$RUNNER_TEMP/sb04-evidence/unit.txt"
+          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
+          node --check services/shutterbud/account.mjs
+      - name: Actual PostgreSQL migration and social lifecycle qualification
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSB04ActualSocialGraph$' | tee "$RUNNER_TEMP/sb04-evidence/social.txt"
+      - name: Directly affected SB-03 profile and identity regression
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSB03ActualCanonicalAccountLifecycle$' | tee "$RUNNER_TEMP/sb04-evidence/regression.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/sb04-evidence/HEAD"
+          (cd "$RUNNER_TEMP/sb04-evidence" && sha256sum HEAD unit.txt social.txt regression.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb04-social-${{ github.sha }}
+          path: ${{ runner.temp }}/sb04-evidence
+          if-no-files-found: error

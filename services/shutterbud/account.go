@@ -3,6 +3,8 @@ package shutterbud
 
 import (
  "context"
+ "crypto/sha256"
+ "fmt"
  "database/sql"
  "embed"
  "encoding/json"
@@ -25,7 +27,7 @@ const databaseName="shutterbud"
 var ErrInvalid=errors.New("invalid ShutterBud identity configuration")
 var handleRE=regexp.MustCompile("^[a-z0-9_]{3,30}$")
 var subjectRE=regexp.MustCompile("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
-//go:embed schema.sql account.html account.mjs account.css
+//go:embed schema.sql migrations/*.sql account.html account.mjs account.css
 var assets embed.FS
 type Input struct {
  Handle string `json:"handle"`
@@ -52,13 +54,27 @@ func ownDB(ctx context.Context,db *sql.DB)error{
  if db==nil{return ErrInvalid};var name string
  if e:=db.QueryRowContext(ctx,"SELECT current_database()").Scan(&name);e!=nil{return e};if name!=databaseName{return ErrInvalid};return nil
 }
+var migrationFiles=[]string{"schema.sql","migrations/002_social.sql"}
+func migrationDigest(path string)(string,[]byte,error){
+ b,e:=assets.ReadFile(path);return fmt.Sprintf("%x",sha256.Sum256(b)),b,e
+}
 func Migrate(ctx context.Context,db *sql.DB)error{
  if e:=ownDB(ctx,db);e!=nil{return e}
  if e:=gateway.Migrate(ctx,db);e!=nil{return e}
- b,e:=assets.ReadFile("schema.sql");if e!=nil{return e}
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
  if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(420004003)");e!=nil{return e}
- if _,e=tx.ExecContext(ctx,string(b));e!=nil{return e};return tx.Commit()
+ if _,e=tx.ExecContext(ctx,`CREATE SCHEMA IF NOT EXISTS shutterbud;
+ CREATE TABLE IF NOT EXISTS shutterbud.schema_versions(version integer PRIMARY KEY CHECK(version>0),sha256 text NOT NULL CHECK(sha256 ~ '^[0-9a-f]{64}$'
+),applied_at timestamptz NOT NULL DEFAULT clock_timestamp())`);e!=nil{return e}
+ var count,max int
+ if e=tx.QueryRowContext(ctx,"SELECT count(*),COALESCE(max(version),0) FROM shutterbud.schema_versions").Scan(&count,&max);e!=nil{return e};if count!=max||max>len(migrationFiles){return ErrInvalid}
+ for i,path:=range migrationFiles{
+  hash,body,e:=migrationDigest(path);if e!=nil{return e}
+  if i<max{var stored string;if e=tx.QueryRowContext(ctx,"SELECT sha256 FROM shutterbud.schema_versions WHERE version=$1",i+1).Scan(&stored);e!=nil{return e};if stored!=hash{return ErrInvalid};continue}
+  if _,e=tx.ExecContext(ctx,string(body));e!=nil{return e}
+  if _,e=tx.ExecContext(ctx,"INSERT INTO shutterbud.schema_versions(version,sha256) VALUES($1,$2)",i+1,hash);e!=nil{return e}
+ }
+ return tx.Commit()
 }
 func Ready(ctx context.Context,db *sql.DB)error{
  if e:=ownDB(ctx,db);e!=nil{return e};var ok bool
@@ -78,7 +94,7 @@ func Ready(ctx context.Context,db *sql.DB)error{
  AND NOT has_table_privilege(current_user,'shutterbud.profiles','DELETE')
  AND NOT has_table_privilege(current_user,'shutterbud.profiles','TRUNCATE')
  AND NOT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname='account420')`).Scan(&ok)
- if e!=nil{return e};if !ok{return ErrInvalid};return nil
+ if e!=nil{return e};if !ok{return ErrInvalid};return socialReady(ctx,db)
 }
 type Handler struct{db *sql.DB;auth *gateway.Gateway}
 func New(ctx context.Context,db *sql.DB,auth *gateway.Gateway)(*Handler,error){
@@ -97,19 +113,20 @@ const projection="handle,display_name,bio,classification,public,discoverable,sta
 func scan(s interface{Scan(...any)error})(Profile,error){var p Profile;e:=s.Scan(&p.Handle,&p.DisplayName,&p.Bio,&p.Classification,&p.Public,&p.Discoverable,&p.Status);return p,e}
 func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
  w.Header().Set("Cache-Control","no-store");w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Referrer-Policy","no-referrer");w.Header().Set("X-Frame-Options","DENY");w.Header().Set("X-Robots-Tag","noindex,nofollow");w.Header().Set("Permissions-Policy","camera=(), microphone=(), geolocation=(), payment=()")
- w.Header().Set("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+ w.Header().Set("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
  if r.Host!="shutterbud.420integrated.org"||(r.TLS==nil&&(len(r.Header.Values("X-Forwarded-Proto"))!=1||r.Header.Get("X-Forwarded-Proto")!="https"))||r.URL.RawPath!=""||r.URL.ForceQuery{deny(w,403);return}
  if strings.HasPrefix(r.URL.Path,gateway.APIPath){h.auth.ServeHTTP(w,r);return}
- if r.URL.RawQuery!=""{deny(w,400);return}
+ if r.URL.RawQuery!=""&&r.URL.Path!="/api/v1/discover"{deny(w,400);return}
  if r.Method=="GET"||r.Method=="HEAD"{
   var file,typ string
   switch r.URL.Path{case "/","/account","/account.html":file="account.html";typ="text/html; charset=utf-8";case "/account.mjs":file="account.mjs";typ="text/javascript; charset=utf-8";case "/account.css":file="account.css";typ="text/css; charset=utf-8"}
   if file!=""{b,e:=assets.ReadFile(file);if e!=nil{deny(w,503);return};w.Header().Set("Content-Type",typ);if r.Method=="GET"{_,_=w.Write(b)};return}
  }
- if r.URL.Path!="/api/v1/me"&&r.URL.Path!="/api/v1/me/lifecycle"&&!strings.HasPrefix(r.URL.Path,"/api/v1/profiles/"){deny(w,404);return}
+ if r.URL.Path!="/api/v1/me"&&r.URL.Path!="/api/v1/me/lifecycle"&&!strings.HasPrefix(r.URL.Path,"/api/v1/profiles/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/social/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/me/")&&r.URL.Path!="/api/v1/discover"{deny(w,404);return}
  ctx,cancel:=context.WithTimeout(r.Context(),12*time.Second);defer cancel()
  subject,e:=h.auth.Current(ctx,r)
  if errors.Is(e,gateway.ErrNotAuthenticated){deny(w,401);return};if e!=nil||!subjectRE.MatchString(subject){deny(w,503);return}
+ if h.serveSocial(w,r,ctx,subject){return}
  switch{
  case r.URL.Path=="/api/v1/me"&&r.Method=="GET":
   p,e:=scan(h.db.QueryRowContext(ctx,"SELECT "+projection+" FROM shutterbud.profiles WHERE subject=$1",subject))
@@ -117,23 +134,28 @@ func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
   if p.Status=="deleted"{deny(w,403);return};reply(w,200,map[string]any{"profile":p,"walletRequired":false})
  case r.URL.Path=="/api/v1/me"&&r.Method=="PUT":
   var v Input;if !strict(w,r,&v){deny(w,400);return};v,e=normalize(v);if e!=nil{deny(w,400);return}
-  p,e:=scan(h.db.QueryRowContext(ctx,`INSERT INTO shutterbud.profiles(subject,handle,display_name,bio,classification,public,discoverable) VALUES($1,$2,$3,$4,$5,$6,$7)
+  tx,e:=socialTx(ctx,h.db);if e!=nil{dbError(w,e);return};defer tx.Rollback()
+  p,e:=scan(tx.QueryRowContext(ctx,`INSERT INTO shutterbud.profiles(subject,handle,display_name,bio,classification,public,discoverable) VALUES($1,$2,$3,$4,$5,$6,$7)
  ON CONFLICT(subject) DO UPDATE SET handle=EXCLUDED.handle,display_name=EXCLUDED.display_name,bio=EXCLUDED.bio,classification=EXCLUDED.classification,public=EXCLUDED.public,discoverable=EXCLUDED.discoverable,updated_at=clock_timestamp()
  WHERE shutterbud.profiles.status='active' RETURNING `+projection,subject,v.Handle,v.DisplayName,v.Bio,v.Classification,v.Public,v.Discoverable))
-  if errors.Is(e,sql.ErrNoRows){deny(w,403);return};if e!=nil{dbError(w,e);return};reply(w,200,p)
+  if errors.Is(e,sql.ErrNoRows){deny(w,403);return};if e!=nil{dbError(w,e);return};if e=tx.Commit();e!=nil{dbError(w,e);return};reply(w,200,p)
  case r.URL.Path=="/api/v1/me/lifecycle"&&r.Method=="POST":
   var v struct{Action string `json:"action"`};if !strict(w,r,&v){deny(w,400);return}
   var query string
   switch v.Action{
   case "deactivate":query="UPDATE shutterbud.profiles SET status='deactivated',public=false,discoverable=false,updated_at=clock_timestamp() WHERE subject=$1 AND status='active'"
   case "reactivate":query="UPDATE shutterbud.profiles SET status='active',public=false,discoverable=false,updated_at=clock_timestamp() WHERE subject=$1 AND status='deactivated'"
-  case "delete":query="UPDATE shutterbud.profiles SET status='deleted',public=false,discoverable=false,display_name='',bio='',classification='personal',updated_at=clock_timestamp() WHERE subject=$1 AND status IN ('active','deactivated')"
+  case "delete":query="UPDATE shutterbud.profiles SET status='deleted',public=false,discoverable=false,display_name='',bio='',classification='personal',avatar=NULL,banner=NULL,updated_at=clock_timestamp() WHERE subject=$1 AND status IN ('active','deactivated')"
   default:deny(w,400);return}
-  result,e:=h.db.ExecContext(ctx,query,subject);if e!=nil{dbError(w,e);return};n,e:=result.RowsAffected();if e!=nil{deny(w,503);return};if n!=1{deny(w,403);return};reply(w,200,map[string]bool{"updated":true})
+  tx,e:=socialTx(ctx,h.db);if e!=nil{dbError(w,e);return};defer tx.Rollback()
+  result,e:=tx.ExecContext(ctx,query,subject);if e!=nil{dbError(w,e);return};n,e:=result.RowsAffected();if e!=nil{deny(w,503);return};if n!=1{deny(w,403);return}
+  if v.Action!="reactivate"{if _,e=tx.ExecContext(ctx,"DELETE FROM shutterbud.follows WHERE actor=$1 OR target=$1",subject);e!=nil{dbError(w,e);return}}
+  if v.Action=="delete"{if _,e=tx.ExecContext(ctx,"DELETE FROM shutterbud.controls WHERE actor=$1 OR target=$1",subject);e!=nil{dbError(w,e);return}}
+  if e=tx.Commit();e!=nil{dbError(w,e);return};reply(w,200,map[string]bool{"updated":true})
  case strings.HasPrefix(r.URL.Path,"/api/v1/profiles/")&&r.Method=="GET":
   handle:=strings.TrimPrefix(r.URL.Path,"/api/v1/profiles/");if !handleRE.MatchString(handle){deny(w,404);return}
-  // Public preference is scoped to authenticated app viewers during SB-03. Discovery is not yet enabled.
-  p,e:=scan(h.db.QueryRowContext(ctx,"SELECT "+projection+" FROM shutterbud.profiles WHERE handle=$1 AND status='active' AND (subject=$2 OR public)",handle,subject));if e!=nil{dbError(w,e);return}
+  // Private profiles are visible only to their owner and accepted followers.
+  p,e:=scan(h.db.QueryRowContext(ctx,"SELECT "+projection+" FROM shutterbud.profiles WHERE handle=$1 AND shutterbud.can_view(subject,$2)",handle,subject));if e!=nil{dbError(w,e);return}
   reply(w,200,struct{Handle string `json:"handle"`;DisplayName string `json:"displayName"`;Bio string `json:"bio"`;Classification string `json:"classification"`}{p.Handle,p.DisplayName,p.Bio,p.Classification})
  default:deny(w,404)
  }

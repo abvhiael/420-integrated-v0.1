@@ -1,0 +1,74 @@
+name: SB-05 responsive Chromium-only corrective qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb05-browser']
+    paths:
+      - 'services/shutterbud/account.css'
+      - 'shutterbud/qualification/sb05-browser.py'
+      - '.github/workflows/sb05-browser-only.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disposable separate databases and exact head
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          mkdir -p "$RUNNER_TEMP/sb05-engine" "$RUNNER_TEMP/sb05-browser"
+      - name: Verify qualified backend is unchanged
+        run: |
+          set -euo pipefail
+          git diff --exit-code 0d53061c93a3a0995af60cf4f14430177f9b1484 HEAD -- services/shutterbud ':!services/shutterbud/account.css' services/420id cmd/shutterbud go.mod go.sum
+          printf '%s\n' '0d53061c93a3a0995af60cf4f14430177f9b1484' > "$RUNNER_TEMP/sb05-browser/BACKEND-HEAD"
+      - name: Install isolated Chromium qualification
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Actual authenticated Chromium composer and carousel
+        run: |
+          set -euo pipefail
+          export SB05_BROWSER_EVIDENCE="$RUNNER_TEMP/sb05-browser"
+          go test -race -tags account420_integration -count=1 -v -timeout 6m ./services/420id -run '^TestSB05ChromiumPublishing$' | tee "$SB05_BROWSER_EVIDENCE/browser.txt"
+          git rev-parse HEAD > "$SB05_BROWSER_EVIDENCE/HEAD"
+          (cd "$SB05_BROWSER_EVIDENCE" && sha256sum HEAD BACKEND-HEAD browser.txt browser.json layout.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb05-responsive-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/sb05-browser
+          if-no-files-found: warn

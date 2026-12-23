@@ -69,12 +69,25 @@ def main():
             b.locator("#publication-detail").get_by_role("textbox",name="Comment",exact=True).fill("Browser comment")
             b.locator("#publication-detail").get_by_role("button",name="Send comment",exact=True).click()
             expect(b.locator("#publication-detail")).to_contain_text("Browser comment")
-            b.set_viewport_size({"width":390,"height":844})
-            assert b.locator("html").evaluate("(e)=>e.scrollWidth<=e.clientWidth")
+            layouts=[]
+            for width in (390,320,768,1440):
+                b.set_viewport_size({"width":width,"height":844})
+                expect(b.locator("#publication-detail")).to_contain_text("Browser comment")
+                metrics=b.evaluate("""() => {
+                  const root=document.documentElement;
+                  const controls=[...document.querySelectorAll('input:not([type=hidden]),textarea,select,button')].filter(e=>e.getClientRects().length);
+                  return {width:root.clientWidth,scrollWidth:root.scrollWidth,
+                    overflowControls:controls.filter(e=>{const r=e.getBoundingClientRect();return r.left<0||r.right>root.clientWidth+0.5;}).map(e=>({id:e.id,name:e.name,tag:e.tagName,type:e.type,right:e.getBoundingClientRect().right})),
+                    gridOverflow:[...document.querySelectorAll('label')].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent.trim().slice(0,100))};
+                }""")
+                assert b.locator("html").evaluate("(e)=>e.scrollWidth<=e.clientWidth"),metrics
+                assert not metrics["overflowControls"] and not metrics["gridOverflow"],metrics
+                layouts.append(metrics)
+            (OUT/"layout.json").write_text(json.dumps(layouts,indent=2)+"\n")
             assert not errors,errors
             ca.close();cb.close()
         finally:
             browser.close()
-    (OUT/"browser.json").write_text(json.dumps({"two_actual_scoped_sessions":True,"profile_ui":True,"draft":True,"carousel_upload":2,"carousel_navigation":True,"image_alt":True,"publish":True,"second_account_read":True,"like":True,"save":True,"comment":True,"mobile_no_horizontal_overflow":True,"page_errors":0},indent=2)+"\n")
+    (OUT/"browser.json").write_text(json.dumps({"two_actual_scoped_sessions":True,"profile_ui":True,"draft":True,"carousel_upload":2,"carousel_navigation":True,"image_alt":True,"publish":True,"second_account_read":True,"like":True,"save":True,"comment":True,"mobile_no_horizontal_overflow":True,"layout_widths":[390,320,768,1440],"page_errors":0},indent=2)+"\n")
     print("PASS Chromium authenticated two-account publishing and carousel")
 if __name__=="__main__":main()

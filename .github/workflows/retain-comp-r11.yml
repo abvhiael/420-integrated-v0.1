@@ -1,0 +1,82 @@
+name: COMP-R11 retain qualification artifacts
+on:
+  push:
+    branches: [qualification-evidence]
+    paths: [.github/workflows/retain-comp-r11.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+      - name: Verify all exact originals, reconcile test evidence and retain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest=qualification/76f1dcd97a10b6893a3b289970aa92944249c364/comp-r11
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cat > "$dest/PROVENANCE.json" <<'JSON'
+          {"schema":"420compliance-r11-retention/v1","qualified_sha":"76f1dcd97a10b6893a3b289970aa92944249c364","stages":[{"stage":"initial","sha":"88a2c7f51101fdc0ddfefa1cab96b50724d416cf","run":51457065230,"job":159012681397,"artifact":17713584929,"digest":"0d7d62732bdf94c8042e45b2a65673845e85cba30ee33125c2fac6ebe0c63e3e","pass":20,"sub":39,"fail":[]},{"stage":"strict-initial","sha":"5a20d7b803521938134b32495e90cb6c7b04a030","run":51458333366,"job":159016982684,"artifact":17716645017,"digest":"a559f99cbf53d1f0205cebb7f528536ec04423e36b3096c6d383d224a5d478fd","pass":12,"sub":7,"fail":["TestC072AtomicActivationOutboxAndHalt","TestC038PostgreSQLMultiInstance","TestR03OperationalCompositionAndIndependentRecovery","TestR05ConfiguredRuntimeAndPublicationRace"]},{"stage":"final","sha":"76f1dcd97a10b6893a3b289970aa92944249c364","run":51459026692,"job":159019340573,"artifact":17716715962,"digest":"b91ac1cd4257e2f1fd24a5aefd22710e88bb553630199568f4ad1ef84878e79f","pass":11,"sub":18,"fail":[]}],"validation_failure":{"run":51458234922,"sha":"757e1cf08edff9138c238116856d10630f9f74de","jobs":0},"inherit_initial":["TestC071AuthenticatedEncryptionBoundaries","TestR06ExactWireRecoveryAndScope"],"inherit_strict":["TestC071PostgreSQLProductionStorage","TestC072DurableJobsLeaseFencing","TestC075PostgreSQLRetentionHoldsAndPurge","TestC075AtomicRollbackAndGrantRevocation","TestC038DatabaseOutageAndReconnect","TestC038ProductionRuntimeGates","TestR11MigrationLedgerAndPrivilegeDrift","TestR11NativeAuthenticationProfile"]}
+          JSON
+          mkdir -p "$dest/initial"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/17713584929/zip" > "$dest/initial/original.zip"
+          mkdir -p "$dest/strict-initial"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/17716645017/zip" > "$dest/strict-initial/original.zip"
+          mkdir -p "$dest/final"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/17716715962/zip" > "$dest/final/original.zip"
+          cd "$dest"
+          printf '%s  %s\n' 0d7d62732bdf94c8042e45b2a65673845e85cba30ee33125c2fac6ebe0c63e3e initial/original.zip a559f99cbf53d1f0205cebb7f528536ec04423e36b3096c6d383d224a5d478fd strict-initial/original.zip b91ac1cd4257e2f1fd24a5aefd22710e88bb553630199568f4ad1ef84878e79f final/original.zip > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          for stage in initial strict-initial final; do
+            unzip -q "$stage/original.zip" -d "$stage/members"
+            (cd "$stage/members" && sha256sum -c SHA256SUMS)
+          done
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path(".")
+          prov=json.loads((p/"PROVENANCE.json").read_text())
+          by={}
+          members=0
+          for s in prov["stages"]:
+              m=p/s["stage"]/"members"
+              assert (m/"checkout.txt").read_text().splitlines()[0]==s["sha"]
+              rows=[json.loads(l) for l in (m/"test-results.jsonl").read_text().splitlines()]
+              passed={r["Test"] for r in rows if r.get("Action")=="pass" and "Test" in r}
+              top={n for n in passed if "/" not in n}
+              sub=passed-top
+              failed={r["Test"] for r in rows if r.get("Action")=="fail" and "Test" in r}
+              assert len(top)==s["pass"] and len(sub)==s["sub"] and failed==set(s["fail"])
+              assert not any(r.get("Action")=="skip" for r in rows)
+              by[s["stage"]]=passed
+              members+=len((m/"SHA256SUMS").read_text().splitlines())
+          assert (p/"initial/members/migration-inventory.json").read_bytes()==(p/"strict-initial/members/migration-inventory.json").read_bytes()
+          combined=set(by["final"])
+          for stage,key in (("initial","inherit_initial"),("strict-initial","inherit_strict")):
+              for top in prov[key]:
+                  assert top in by[stage]
+                  combined.update(n for n in by[stage] if n==top or n.startswith(top+"/"))
+          assert len([n for n in combined if "/" not in n])==21
+          assert len([n for n in combined if "/" in n])==39
+          assert members==30
+          result={"qualified_sha":prov["qualified_sha"],"top_level":sorted(n for n in combined if "/" not in n),"subtests":sorted(n for n in combined if "/" in n),"required_failed":0,"required_skipped":0,"internal_checksums":members,"archive_checksums":3}
+          (p/"RECONCILED.json").write_text(json.dumps(result,indent=2)+"\n")
+          (p/"migration-inventory.json").write_bytes((p/"strict-initial/members/migration-inventory.json").read_bytes())
+          print("VERIFIED 21 top-level tests, 39 subtests, 30 internal checksums, 3 original archives")
+          PY
+          cd "$GITHUB_WORKSPACE"
+          git add -f "$dest/initial/original.zip" "$dest/strict-initial/original.zip" "$dest/final/original.zip" "$dest/SHA256SUMS" "$dest/PROVENANCE.json" "$dest/RECONCILED.json" "$dest/migration-inventory.json"
+          git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "evidence: retain COMP-R11 original qualification archives [skip ci]"
+          git push origin HEAD:qualification-evidence
+          git fetch origin qualification-evidence
+          git merge-base --is-ancestor HEAD FETCH_HEAD
+          for stage in initial strict-initial final; do
+            git show "FETCH_HEAD:$dest/$stage/original.zip" | sha256sum
+          done
+          echo "ARCHIVE_COMMIT=$(git rev-parse HEAD)"

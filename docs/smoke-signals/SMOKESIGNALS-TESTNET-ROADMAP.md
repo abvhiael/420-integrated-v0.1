@@ -2,6 +2,21 @@
 SS-19: provision approved Neon PostgreSQL, verified TLS and release identity; deploy backend/frontend; resolve canonical registry and service origins; authenticate real users; qualify actual service, reward and payment interactions, recovery and reorgs. SS-20: post-Genesis production release, funded campaigns, legal/privacy/ad approval, operator credentials, distribution and final live verification. Only genuinely external dependencies defer; all available implementation belongs to SS-01–18. No runtime endpoint or contract is assumed.
 
 
+Owner-authorized transfer (2026-12-23): SS-19 and SS-20 are tracked exclusively in this operational roadmap. SS-01–18 are closed. Cloudflare is the selected frontend host for `smokesignals.420integrated.org`; verify website publication, same-origin API/auth routing, TLS and canonical service configuration before claiming operational application acceptance. The frozen release is not changed by this transfer.
+
+## SS-19 — Testnet deployment and operational qualification
+
+Actual deployed testnet DB/backend/frontend, registry/contract/service identity, authenticated flows, funded testnet rewards, Pay, reorg and evidence.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: **OPEN — operational qualification only.**
+
+## SS-20 — Post-Genesis production launch
+
+Post-Genesis approved production deployment, registration, legal/privacy/advertising gates, funded activation, native releases, monitoring/rollback and evidence.
+
+Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: **OPEN — operational qualification only.**
+
+
 ## SS-19 — Deferred SS-07 operational media acceptance
 
 Owner-authorized transfer, 2026-12-22. SS-07 pre-testnet repository acceptance is closed upon merge. All three gates below remain OPEN, mandatory before enabling canonical SmokeSignals media in a deployed environment. No production or financial authority is conferred by repository qualification.

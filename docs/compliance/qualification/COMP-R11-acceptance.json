@@ -1,7 +1,7 @@
 {
   "schema": "420compliance-comp-r11-acceptance/v1",
   "milestone": "COMP-R11",
-  "status": "QUALIFIED_CONTROLLED_REPOSITORY_SCOPE_AWAITING_MERGE",
+  "status": "CLOSED_CONTROLLED_REPOSITORY_POSTGRES_RECOVERY_SCOPE",
   "scope": "CONTROLLED_REPOSITORY_POSTGRES_RECOVERY",
   "qualified_sha": "76f1dcd97a10b6893a3b289970aa92944249c364",
   "criteria": [
@@ -308,8 +308,14 @@
     "external_workers_builds": "Unrelated Workers Builds skipped on implementation-only [skip ci] pushes; qualification pushes triggered unrelated external Workers checks. No Cloudflare cancellation capability; no cancellation claimed."
   },
   "closeout": {
-    "disposition": "AWAITING_REVIEW_AND_MERGE",
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
     "next_milestone": "COMP-R12",
-    "production_release": false
+    "production_release": false,
+    "pr": 1766,
+    "merged_sha": "c50b88a0948ad03cc623a1522b0d6a45fcc0d03b",
+    "reviewed_head_sha": "7660d6ad4ad771fa01e192b5770cabe59d11d01a",
+    "verified_pr_files": 31,
+    "all_pr_files_preserved_in_merge": true,
+    "closed_on": "2026-12-23"
   }
 }

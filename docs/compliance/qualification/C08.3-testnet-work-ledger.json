@@ -272,12 +272,14 @@
   },
   "repository_postgres_recovery": {
     "milestone": "COMP-R11",
-    "status": "QUALIFIED_CONTROLLED_REPOSITORY_SCOPE_AWAITING_MERGE",
+    "status": "CLOSED_CONTROLLED_REPOSITORY_POSTGRES_RECOVERY_SCOPE",
     "acceptance_register": "docs/compliance/qualification/COMP-R11-acceptance.json",
     "qualified_sha": "76f1dcd97a10b6893a3b289970aa92944249c364",
     "archive_commit": "8a41d9d712c95d13cd097a930993da3657e59248",
     "external_authority_acceptance": "OPEN",
     "release_permission": false,
-    "disposition": "AWAITING_REVIEW_AND_MERGE"
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
+    "merged_sha": "c50b88a0948ad03cc623a1522b0d6a45fcc0d03b",
+    "pr": 1766
   }
 }

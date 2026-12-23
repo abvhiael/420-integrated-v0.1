@@ -1,0 +1,27 @@
+name: BongGoggles four catalogue logo refresh qualification
+on:
+  pull_request:
+    paths:
+      - 'bong-goggles/web/scripts/catalogue-refresh-art.mjs'
+      - 'bong-goggles/web/test/catalogue-refresh-art.test.js'
+      - '.github/workflows/bg-four-catalogue-logos.yml'
+permissions:
+  contents: read
+jobs:
+  catalogue-logo-refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: node --test test/catalogue-refresh-art.test.js
+      - run: node --test --test-name-pattern='Main Classics use their own approved catalogue artwork' test/classics-menu.test.js
+      - run: npm run check
+      - run: npm run build
+      - run: node --input-type=module -e "import {verifyRefreshedCatalogueLogos} from './scripts/catalogue-refresh-art.mjs'; console.log(await verifyRefreshedCatalogueLogos('.', 'dist'));"

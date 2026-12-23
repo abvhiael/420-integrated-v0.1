@@ -25,11 +25,11 @@ const catalogueLogos=Object.freeze({
  "labyrinth-cribbage": "labyrinth-cribbage/labyrinth-cribbage-logo.png",
  "chess": "chess/chess-logo.webp",
  "scrabble": "word-salad/logo/word-salad-logo.png",
- "checkers": "checkers/ui/checkers-header-logo.webp",
+ "checkers": "checkers/checkers-logo.png",
  "backgammon": "backgammon/bonggoggles-backgammon-logo.png",
  "dominoes": "dominoes/dominoes-logo-primary.png",
- "crazy-eights": "crazy-eights/logos/crazy-eights-wordmark-primary.png",
- "euchre": "euchre/logos/euchre-wordmark-primary.png",
+ "crazy-eights": "crazy-eights/logos/crazy-eights-logo.png",
+ "euchre": "euchre/logos/euchre-logo.png",
  "rollin-stoned": "rollin-stoned/logos/rollin-stoned-logo.png"
 });
 const catalogueLogo=game=>Object.hasOwn(catalogueLogos,game.id)?'<img class="gf-catalogue-logo" src="/assets/games/'+catalogueLogos[game.id]+'" alt="" decoding="async">':gameLogo(game);

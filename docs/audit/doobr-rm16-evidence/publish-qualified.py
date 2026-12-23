@@ -1,5 +1,5 @@
 """Publish only the already-qualified RM16 static distribution; no runtime or DNS replacement."""
-import os,json,urllib.request,urllib.error,urllib.parse,pathlib,hashlib,time
+import os,json,urllib.request,urllib.error,urllib.parse,pathlib,hashlib,time,re
 ROOT=pathlib.Path("web/doobr/dist")
 CANDIDATE="7d7c37d429f38c81b2cbf626fa9b9d25335e886e"
 DOMAIN="doobr.420integrated.org"
@@ -22,17 +22,45 @@ if not DNS_TOKEN:fail("new zone-scoped DNS credential is missing")
 if any(c.isspace() for c in DNS_TOKEN):fail("malformed DNS credential")
 API="https://api.cloudflare.com/client/v4"
 PAGES=f"/accounts/{account}/pages/projects"
+# Retain only bounded, sanitized error codes/messages; never credentials, headers,
+# raw response bodies, token IDs, account IDs or zone IDs.
+def safe_message(value):
+    msg=str(value)
+    for secret in (token,DNS_TOKEN,account,os.environ.get("CLOUDFLARE_DNS_ZONE_ID",""),os.environ.get("CLOUDFLARE_ZONE_ID","")):
+        if secret:msg=msg.replace(secret.strip(),"[redacted]") if secret.strip() else msg
+    msg=re.sub(r"(?i)bearer\s+\S+","Bearer [redacted]",msg)
+    msg=re.sub(r"(?i)\b[0-9a-f]{32}\b","[redacted-id]",msg)
+    msg=re.sub(r"[\r\n\t]+"," ",msg)
+    return msg[:400]
+def safe_errors(j):
+    return [{"code":e.get("code") if isinstance(e.get("code"),int) else safe_message(e.get("code","")),
+             "message":safe_message(e.get("message",""))} for e in (j.get("errors") or [])[:8] if isinstance(e,dict)]
 class CFError(Exception):
-    def __init__(self,code,operation):self.code=code;super().__init__(f"{operation} HTTP {code}")
-def api(path,method="GET",data=None):
-    headers={"Authorization":"Bearer "+(DNS_TOKEN if path.startswith("/zones") else token),"Content-Type":"application/json"}
+    def __init__(self,code,operation,errors=None):
+        self.code=code;self.operation=operation;self.errors=errors or []
+        super().__init__(f"{operation} HTTP {code}")
+    def evidence(self):
+        return {"httpStatus":self.code,"operation":self.operation,"errors":self.errors}
+def api(path,method="GET",data=None,credential=None,operation=None):
+    chosen=credential or (DNS_TOKEN if path.startswith("/zones") else token)
+    headers={"Authorization":"Bearer "+chosen,"Content-Type":"application/json"}
     body=json.dumps(data).encode() if data is not None else None
+    op=operation or method+" Cloudflare API"
     try:
         with urllib.request.urlopen(urllib.request.Request(API+path,data=body,headers=headers,method=method),timeout=30) as r:
-            j=json.load(r)
+            j=json.load(r);status=r.status
     except urllib.error.HTTPError as e:
-        raise CFError(e.code,method+" Cloudflare API") from None
-    if not j.get("success"):raise CFError("unsuccessful",method+" Cloudflare API")
+        try:j=json.loads(e.read(65536))
+        except (ValueError,OSError):j={}
+        detail=CFError(e.code,op,safe_errors(j) if isinstance(j,dict) else [])
+        out.setdefault("cloudflareApiErrors",[]).append(detail.evidence());record()
+        print("RM16_API_ERROR",json.dumps(detail.evidence()))
+        raise detail from None
+    if not j.get("success"):
+        detail=CFError(status,op,safe_errors(j))
+        out.setdefault("cloudflareApiErrors",[]).append(detail.evidence());record()
+        print("RM16_API_ERROR",json.dumps(detail.evidence()))
+        raise detail
     return j
 def list_all(path):
     rows=[]
@@ -50,26 +78,70 @@ try:
 except CFError as e:fail("exact DOOBr Pages project lookup failed: "+str(e))
 if project.get("name")!="doobr":
     fail("exact project identity mismatch")
-# DNS inspection precedes any canonical hostname changes. Never replace a record.
-zone=None;records=None;dns_issue=None
-try:
-    zones=list_all("/zones?"+urllib.parse.urlencode({"name":ZONE}))
-    exact=[z for z in zones if z.get("name")==ZONE]
-    zones=[z for z in exact if z.get("status")=="active"]
-    out["zoneDiscovery"]={"exactMatches":len(exact),"activeMatches":len(zones),"statuses":sorted({str(z.get("status")) for z in exact}),"separateDnsCredential":DNS_TOKEN!=token}
+# Authenticate the new credential independently of the Pages credential.
+# A user API token uses /user/tokens/verify. Account-owned tokens have a
+# distinct account endpoint; probe it only if user verification fails.
+out["dnsTokenVerification"]={"separateCredential":DNS_TOKEN!=token,"attempts":[]}
+for label,endpoint in (("user","/user/tokens/verify"),("account",f"/accounts/{account}/tokens/verify")):
+    try:
+        verified=api(endpoint,credential=DNS_TOKEN,operation=label+" DNS token verification")["result"]
+        status=verified.get("status")
+        out["dnsTokenVerification"]["attempts"].append({"kind":label,"status":status,"active":status=="active"})
+        if status=="active":
+            out["dnsTokenVerification"]["active"]=True
+            break
+    except CFError as err:
+        out["dnsTokenVerification"]["attempts"].append({"kind":label,**err.evidence()})
     record()
-    print("RM16_ZONE_DISCOVERY",out["zoneDiscovery"])
-    if len(zones)==1:
-        zone=zones[0]["id"]
+record()
+print("RM16_DNS_TOKEN_VERIFICATION",json.dumps(out["dnsTokenVerification"]))
+# Exact ID lookup is available independently of enumeration. Resolve IDs
+# only from an explicit owner-configured variable/secret or an exact
+# authenticated zone-list response. Never guess, scrape or enumerate IDs.
+zone=None;records=None;dns_issue=None
+configured=(os.environ.get("CLOUDFLARE_DNS_ZONE_ID","").strip() or os.environ.get("CLOUDFLARE_ZONE_ID","").strip())
+out["zoneDiscovery"]={"separateDnsCredential":DNS_TOKEN!=token,"directIdConfigured":bool(configured),"attempts":[]}
+if configured and not re.fullmatch(r"[0-9a-fA-F]{32}",configured):
+    fail("configured Cloudflare DNS zone ID must be exactly 32 hexadecimal characters")
+candidates=[]
+if configured:
+    candidates.append(("owner-configured",configured))
+else:
+    # First use the narrow documented exact-name query, without pagination
+    # parameters; this avoids requesting broader account-wide inventory.
+    for label,cred in (("dns-token",DNS_TOKEN),("pages-token",token)):
+        try:
+            result=api("/zones?"+urllib.parse.urlencode({"name":ZONE}),credential=cred,operation=label+" exact zone lookup")["result"]
+            exact=[z for z in result if z.get("name")==ZONE and z.get("status")=="active"]
+            out["zoneDiscovery"]["attempts"].append({"kind":label,"exactActiveMatches":len(exact)})
+            if len(exact)==1 and re.fullmatch(r"[0-9a-fA-F]{32}",str(exact[0].get("id",""))):
+                candidates.append((label,exact[0]["id"]))
+                break
+        except CFError as err:
+            out["zoneDiscovery"]["attempts"].append({"kind":label,**err.evidence()})
+        record()
+for label,identifier in candidates:
+    try:
+        details=api("/zones/"+identifier,credential=DNS_TOKEN,operation="direct DNS zone ID verification")["result"]
+        exact=details.get("id")==identifier and details.get("name")==ZONE and details.get("status")=="active"
+        out["zoneDiscovery"]["attempts"].append({"kind":"direct-id","source":label,"exactActiveZone":exact})
+        if not exact:
+            dns_issue="direct zone ID does not identify the exact active 420integrated.org zone";break
+        zone=identifier
         records=list_all(f"/zones/{zone}/dns_records?"+urllib.parse.urlencode({"name":DOMAIN}))
         records=[r for r in records if r.get("name")==DOMAIN]
         out["canonicalDnsInventory"]=[{"type":r.get("type"),"proxied":r.get("proxied"),"matchesQualifiedTarget":r.get("type")=="CNAME" and r.get("content","").rstrip(".").lower()=="doobr.pages.dev"} for r in records]
-        record()
-        print("RM16_CANONICAL_DNS_INVENTORY",out["canonicalDnsInventory"])
-    else:dns_issue="canonical DNS zone not uniquely visible as active to authorized DNS credential"
-except CFError as e:
-    dns_issue="canonical DNS inspection unavailable: "+str(e)
-    out["zoneDiscovery"]={"error":str(e),"separateDnsCredential":DNS_TOKEN!=token};record()
+        out["zoneDiscovery"]["directIdVerified"]=True
+    except CFError as err:
+        dns_issue="direct DNS zone or record access rejected: "+str(err)
+        out["zoneDiscovery"]["attempts"].append({"kind":"direct-id-or-records",**err.evidence()})
+    record()
+if zone is None or records is None:
+    dns_issue=dns_issue or "exact DNS zone ID unavailable or inaccessible"
+out["zoneDiscovery"]["dnsRecordInventoryAvailable"]=records is not None
+record()
+print("RM16_ZONE_DISCOVERY",json.dumps(out["zoneDiscovery"]))
+if records is not None:print("RM16_CANONICAL_DNS_INVENTORY",json.dumps(out["canonicalDnsInventory"]))
 name=project.get("name");host=project.get("subdomain")
 canonical=project.get("canonical_deployment") or {}
 source=project.get("source") or {}
@@ -197,36 +269,17 @@ out["domainStatus"]=domain.get("status") if domain else "ABSENT"
 record()
 print("RM16_DOMAIN_STATUS",out["domainStatus"])
 if not domain or domain.get("status")!="active":
+    if dns_issue or zone is None or records is None:
+        fail((dns_issue or "authenticated exact zone inventory unavailable")+"; no DNS or Pages association changed")
+    if not out["dnsTokenVerification"].get("active"):
+        fail("DNS token active status not independently confirmed; no DNS or Pages association changed")
     if records and not (len(records)==1 and records[0].get("type")=="CNAME" and records[0].get("content","").rstrip(".")==host):
         fail("conflicting canonical DNS record; no record changed")
     if domain is None:
-        if records is None:
-            # Pages REST API attaches only; verify absence or exact target using public DNS before attaching.
-            def dnsquery(kind):
-                q=urllib.parse.urlencode({"name":DOMAIN,"type":kind})
-                with urllib.request.urlopen(urllib.request.Request("https://cloudflare-dns.com/dns-query?"+q,headers={"Accept":"application/dns-json"}),timeout=15) as r:return json.load(r)
-            try:
-                answers={k:dnsquery(k) for k in ("CNAME","A","AAAA","MX","TXT","NS")}
-            except (urllib.error.URLError,ValueError,TimeoutError):fail("public DNS conflict check unavailable; no association changed")
-            cname=answers["CNAME"]
-            exact_cname=[x for x in cname.get("Answer",[]) if x.get("type")==5 and x.get("name","").rstrip(".").lower()==DOMAIN]
-            out["publicDnsResponses"]={k:{"status":v.get("Status"),"answerTypes":sorted({a.get("type") for a in v.get("Answer",[]) if isinstance(a.get("type"),int)})} for k,v in answers.items()}
-            record()
-            absent=all(v.get("Status")==3 for v in answers.values())
-            matching=len(exact_cname)==1 and exact_cname[0].get("data","").rstrip(".").lower()==host.lower()
-            if not absent and not matching:fail("DNS zone not visible and public DNS is not unambiguously absent or pointing to qualified Pages target; no association changed")
-            out["publicDnsPreflight"]="NXDOMAIN" if absent else "MATCHING_CNAME";record()
-        try:api(PAGES+"/"+name+"/domains","POST",{"name":DOMAIN})
+        try:api(PAGES+"/"+name+"/domains","POST",{"name":DOMAIN},operation="Pages custom domain association")
         except CFError as e:fail("canonical domain association rejected: "+str(e))
         out["domainAssociated"]=True;record()
         print("RM16_DOMAIN_ASSOCIATED",DOMAIN)
-    # Pages REST association does not itself modify DNS. If DNS credentials cannot see
-    # the zone, preserve the association and check whether the canonical host is already live.
-    if dns_issue or zone is None or records is None:
-        problem=poll(DOMAIN,3)
-        if problem:fail((dns_issue or "canonical DNS unavailable")+"; Pages association retained; canonical HTTPS verification: "+problem)
-        out.update(publicPaths=list(routes),headersVerified=list(expected)+["content-security-policy"],privateRoutesDenied=True,status="PASS_INFORMATIONAL_ONLY")
-        out.pop("blocker",None);record();print("RM16_PUBLICATION_PASS",DOMAIN,CANDIDATE);raise SystemExit(0)
     # Re-read to avoid overwriting a concurrently provisioned DNS record.
     try:current=list_all(f"/zones/{zone}/dns_records?"+urllib.parse.urlencode({"name":DOMAIN}))
     except CFError as e:fail("canonical DNS recheck failed: "+str(e))

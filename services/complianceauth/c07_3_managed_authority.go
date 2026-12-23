@@ -71,8 +71,7 @@ func(p *C073Client)exchange(ctx context.Context,path string,input,output any,tok
  response,e:=p.client.Do(request);if e!=nil{return ErrC073Unavailable};defer response.Body.Close()
  if response.StatusCode!=http.StatusOK||response.Header.Get("Content-Type")!="application/json"{return ErrC073Unavailable}
  body,e:=io.ReadAll(io.LimitReader(response.Body,C071MaxPrivateBytes+1));if e!=nil||len(body)>C071MaxPrivateBytes{return ErrC073Unavailable}
- decoder:=json.NewDecoder(bytes.NewReader(body));decoder.DisallowUnknownFields();if decoder.Decode(output)!=nil{return ErrC073Unavailable};var extra any
- if !errors.Is(decoder.Decode(&extra),io.EOF)||bounded.Err()!=nil{return ErrC073Unavailable};return nil
+ if c064JSON(body,output)!=nil||bounded.Err()!=nil{return ErrC073Unavailable};return nil
 }
 func(p *C073Client)acceptGeneration(purpose string,g uint64)bool{
  p.mu.Lock();defer p.mu.Unlock();if g<p.config.MinimumGeneration||g<p.generation[purpose]||g>9223372036854775807{return false};p.generation[purpose]=g;return true

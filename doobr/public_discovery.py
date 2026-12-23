@@ -50,7 +50,8 @@ class RegionalApproval:
     def current(self,*,tenant,region,place,at):
         request={"tenant_id":tenant,"private_region_id":region,"region_id":REGION,
                  "location_place_id":place,"operation":"public-regional-presence-v2","challenge":secrets.token_hex(32)}
-        response=self.transport.request(request)
+        return self.verify(self.transport.request(request),request,at)
+    def verify(self,response,request,at):
         require(set(response)=={"payload","signature"})
         raw=b64(response["payload"]);sig=b64(response["signature"])
         require(len(raw)<=4096 and len(sig)==64)

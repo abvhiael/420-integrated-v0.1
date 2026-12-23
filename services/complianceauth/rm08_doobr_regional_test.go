@@ -7,6 +7,7 @@ import (
  "encoding/base64"
  "encoding/json"
  "net/http/httptest"
+ "os"
  "testing"
  "time"
 )
@@ -43,6 +44,7 @@ func TestRM08RegionalApprovalWireAndDenials(t *testing.T){
  var envelope RM06Envelope;if json.Unmarshal(w.Body.Bytes(),&envelope)!=nil{t.Fatal("envelope")}
  raw,_:=base64.RawURLEncoding.DecodeString(envelope.Payload);sig,_:=base64.RawURLEncoding.DecodeString(envelope.Signature)
  var p rm08Approval;if !ed25519.Verify(pub,raw,sig)||json.Unmarshal(raw,&p)!=nil||p.Request!=request||p.Outcome!="ALLOW"||p.ExpiresAt-p.IssuedAt>15||p.AnonymityFloor!=5||p.Schema!="420compliance-doobr-regional-approval/v2"||p.Audience!="doobr-regional"||p.Sequence!=fence.Sequence||p.RevocationEpoch!=fence.RevocationEpoch||p.DependencyDigest!=fence.DependencyDigest||p.ReviewDigest!=policy.ReviewDigest||p.RequestDigest!=rm08Binding(request){t.Fatal("invalid approval")}
+ if path:=os.Getenv("RM08_GO_VECTOR");path!=""{v,_:=json.Marshal(map[string]any{"request":request,"envelope":envelope,"public_key":base64.RawURLEncoding.EncodeToString(pub),"issued_at":p.IssuedAt});if e=os.WriteFile(path,v,0600);e!=nil{t.Fatal(e)}}
  if call(body,"valid").Code!=403{t.Fatal("regional challenge replay accepted")}
  if call(body,"wrong").Code!=403{t.Fatal("auth")}
  duplicate:=append(append([]byte{},body[:len(body)-1]...),[]byte(",\"region_id\":\"ca-bc-vancouver\"}")...)

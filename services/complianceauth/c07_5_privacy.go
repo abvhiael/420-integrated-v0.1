@@ -163,6 +163,7 @@ func(r C075AuditorRepository)CheckCase(ctx context.Context,a C067AuditorSession,
  ) SELECT pg_is_in_recovery()
  OR NOT EXISTS(SELECT 1 FROM policy WHERE NOT revoked AND valid_until>clock_timestamp())
  OR EXISTS(SELECT 1 FROM public.compliance_privacy_receipts WHERE scope=$1 AND kind=$2 AND ref=$3)
+ OR EXISTS(SELECT 1 FROM public.compliance_recovery_tombstones WHERE scope=$1 AND kind=$2 AND ref=$3)
  OR EXISTS(SELECT 1 FROM public.compliance_legal_holds WHERE scope=$1 AND revision=1 AND ((kind=$2 AND ref=$3) OR kind='ALL') AND (case_id<>$4 OR $5='SOURCE_VERIFICATION'))
  OR NOT EXISTS(SELECT 1 FROM public.compliance_database_bindings WHERE role_name=current_user AND tenant=$6 AND domain=$7 AND jurisdiction=$8 AND publication_scope=$1)
  OR NOT (

@@ -49,6 +49,8 @@ func C076Restore(ctx context.Context,plan C076RestorePlan,authority C076WitnessA
  if ctx==nil||ctx.Err()!=nil||authority==nil||platform==nil||!c051Scope(plan.Scope)||
   !digestValid(plan.BackupSHA256)||plan.CheckpointGeneration==0{return ErrC076UnsafeRestore}
  if err:=platform.Quiesce(ctx,plan.Scope);err!=nil{return ErrC076UnsafeRestore}
+ completed:=false
+ defer func(){if !completed{if abort,ok:=platform.(interface{AbortRecovery()});ok{abort.AbortRecovery()}}}()
  witness,err:=authority.RecoverWitness(ctx,plan.Scope)
  latest,latestErr:=authority.LatestCheckpoint(ctx,plan.Scope)
  if latestErr!=nil||latest!=witness.Checkpoint{return ErrC076UnsafeRestore}
@@ -94,5 +96,6 @@ func C076Restore(ctx context.Context,plan C076RestorePlan,authority C076WitnessA
  if e!=nil||ctx.Err()!=nil||fresh.Checkpoint!=witness.Checkpoint||len(fresh.Deletions)!=len(witness.Deletions){return ErrC076UnsafeRestore}
  for i:=range fresh.Deletions{if fresh.Deletions[i]!=witness.Deletions[i]{return ErrC076UnsafeRestore}}
  if err=authority.ReleaseIfCurrent(ctx,witness.Checkpoint,nextGeneration,platform);err!=nil{return ErrC076UnsafeRestore}
+ completed=true
  return nil
 }

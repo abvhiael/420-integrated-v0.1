@@ -227,6 +227,7 @@ func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
  var primaryID,recoveryID string
  if r.rt.Store.DB.QueryRowContext(ctx,"SELECT system_identifier::text FROM pg_control_system()").Scan(&primaryID)!=nil||ext.DB.QueryRowContext(ctx,"SELECT system_identifier::text FROM pg_control_system()").Scan(&recoveryID)!=nil||primaryID==""||recoveryID==""||primaryID==recoveryID{return nil,ErrR03Dependency}
  if _,e=r.gate.external.ReadSigned(ctx,r.gate.scope);e!=nil{return nil,ErrR03Dependency}
+ r.rt.Durable.recoveryGuard=func(ctx context.Context)error{ok,e:=r.gate.CanServe(ctx,r.gate.scope,r.gate.generation);if e!=nil||!ok{return ErrR03Dependency};return nil}
  key,epoch,e:=r.managed.PublicationKey(ctx,o.PolicyKeyID);if e!=nil||key.Compromised||!ed25519.PublicKey(o.PolicyPublicKey).Equal(key.PublicKey)||time.Now().Before(key.NotBefore)||!time.Now().Before(key.NotAfter){return nil,ErrR03Dependency}
  if _,e=r.broker.PublicKey(ctx,o.ReceiptKeyID);e!=nil{return nil,ErrR03Dependency}
  trust:=Trust{Keys:map[string]Key{o.PolicyKeyID:{Public:ed25519.PublicKey(o.PolicyPublicKey),Environment:"production"}},MinimumSequence:1,MinimumEpoch:epoch,Environment:"production",Audience:o.ManifestAudience,Domain:o.Scope.Domain,Jurisdiction:o.Scope.Jurisdiction}

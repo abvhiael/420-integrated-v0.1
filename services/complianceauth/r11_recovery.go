@@ -96,8 +96,11 @@ func(p *R11PostgresRecovery)Quiesce(ctx context.Context,scope string)error{
  if _,e=p.DB.ExecContext(ctx,"REVOKE CONNECT,TEMPORARY ON DATABASE "+pq.QuoteIdentifier(name)+" FROM PUBLIC");e!=nil{return ErrC076UnsafeRestore}
  // A newly-created DB can have explicit grants; deny if ANY other non-owner
  // role was already admitted, rather than silently revoking unrelated access.
- if p.DB.QueryRowContext(ctx,`SELECT count(*) FROM pg_roles WHERE NOT rolsuper AND rolname<>current_user AND has_database_privilege(rolname,current_database(),'CONNECT')`).Scan(&n)!=nil||n!=0{return ErrC076UnsafeRestore}
- target,e:=R11TargetDigest(ctx,p.DB);if e!=nil{return e};p.target=target;p.quiesced=true;return nil
+ if p.DB.QueryRowContext(ctx,`SELECT count(*) FROM pg_roles WHERE rolcanlogin AND NOT rolsuper AND rolname<>current_user AND has_database_privilege(rolname,current_database(),'CONNECT')`).Scan(&n)!=nil||n!=0{return ErrC076UnsafeRestore}
+ target,e:=R11TargetDigest(ctx,p.DB);if e!=nil{return e}
+ other,e:=sql.Open("postgres",p.DSN);if e!=nil{return ErrC076UnsafeRestore};actual,e:=R11TargetDigest(ctx,other);other.Close()
+ if e!=nil||actual!=target{return ErrC076UnsafeRestore}
+ p.target=target;p.quiesced=true;return nil
 }
 func(p *R11PostgresRecovery)BindRecoveryCheckpoint(ctx context.Context,cp C076Checkpoint)error{
  if p==nil||!p.quiesced||p.restored||ctx.Err()!=nil||cp.Scope!=p.PublicationScope||cp.RecoveryTarget!=p.target||!digestValid(cp.ChallengeDigest)||cp.Generation>=9223372036854775806||uint64(len(p.Challenges))!=cp.ChallengeCount{return ErrC076UnsafeRestore}
@@ -129,6 +132,7 @@ func(p *R11PostgresRecovery)RestoreVerifiedBackup(ctx context.Context,plan C076R
  var valid bool
  if p.DB.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM public.compliance_database_bindings WHERE tenant=$1 AND domain=$2 AND jurisdiction=$3 AND publication_scope=$4) AND NOT EXISTS(SELECT 1 FROM public.compliance_database_bindings WHERE publication_scope=$4 AND (tenant,domain,jurisdiction)<>($1,$2,$3))`,p.Scope.Tenant,p.Scope.Domain,p.Scope.Jurisdiction,p.PublicationScope).Scan(&valid)!=nil||!valid{return ErrC076UnsafeRestore}
  if BindC071RuntimeRole(ctx,p.DB,p.RuntimeRole,p.Scope,p.PublicationScope)!=nil{return ErrC076UnsafeRestore}
+ if _,e=p.DB.ExecContext(ctx,"GRANT EXECUTE ON FUNCTION pg_catalog.pg_control_system() TO "+pq.QuoteIdentifier(p.RuntimeRole));e!=nil{return ErrC076UnsafeRestore}
  // Reconstruct exact independently committed hash-only reservations. A
  // backup containing an unknown or inconsistent reservation is refused.
  if e=p.replayChallenges(ctx);e!=nil{return e}
@@ -214,5 +218,18 @@ func(p *R11PostgresRecovery)Release(ctx context.Context,scope string,g uint64)er
  if p.DB.QueryRowContext(ctx,`SELECT current_database(),(SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid())`).Scan(&name,&sessions)!=nil||sessions!=0{return ErrC076UnsafeRestore}
  if _,e=p.DB.ExecContext(ctx,"GRANT CONNECT ON DATABASE "+pq.QuoteIdentifier(name)+" TO "+pq.QuoteIdentifier(p.RuntimeRole));e!=nil{return ErrC076UnsafeRestore}
  p.released=true;return nil
+}
+// An independent release transaction can fail after its local callback.
+// Best-effort revoke local CONNECT using a fresh, bounded context. The
+// independent permit is still required even if the target is unreachable.
+func(p *R11PostgresRecovery)AbortRecovery(){
+ if p==nil||!p.quiesced||!p.released{return}
+ ctx,cancel:=context.WithTimeout(context.Background(),5*time.Second);defer cancel()
+ var name string
+ if p.DB.QueryRowContext(ctx,"SELECT current_database()").Scan(&name)==nil{
+  _,_=p.DB.ExecContext(ctx,"REVOKE CONNECT ON DATABASE "+pq.QuoteIdentifier(name)+" FROM "+pq.QuoteIdentifier(p.RuntimeRole))
+  _,_=p.DB.ExecContext(ctx,"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname=current_database() AND usename=$1 AND pid<>pg_backend_pid()",p.RuntimeRole)
+ }
+ p.released=false
 }
 var _ C076RecoveryPlatform=(*R11PostgresRecovery)(nil)

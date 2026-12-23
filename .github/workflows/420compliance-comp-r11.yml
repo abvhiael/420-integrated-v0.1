@@ -1,0 +1,131 @@
+name: 420Compliance COMP-R11 PostgreSQL persistence and disaster recovery qualification
+on:
+  push:
+    branches: ['implementation/comp-r11-postgres-recovery']
+    paths:
+      - 'services/complianceauth/**'
+      - '.github/workflows/420compliance-comp-r11.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: comp-r11-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  interfaces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      recovery:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R11_OUT: /tmp/comp-r11
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+      COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-app-ca.crt&connect_timeout=5'
+      COMP_R03_RECOVERY_POSTGRES_DSN: 'postgres://compliance_test:compliance_test@127.0.0.1:5433/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-recovery-ca.crt&connect_timeout=5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact candidate and checksummed toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R11_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R11_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth cmd/420compliance cmd/420compliance-recover go.mod go.sum .github/workflows/420compliance-comp-r11.yml > "$COMP_R11_OUT/source-tree.txt"
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.2.linux-amd64.tar.gz -o /tmp/r03-go.tar.gz
+          printf '%s  %s\n' 'ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5' /tmp/r03-go.tar.gz | sha256sum -c -
+          mkdir /tmp/r03-toolchain
+          tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
+          echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
+      - name: Separate certificate-verified disposable PostgreSQL primaries
+        env:
+          PG_APPLICATION: ${{ job.services.postgres.id }}
+          PG_RECOVERY: ${{ job.services.recovery.id }}
+        run: |
+          set -euo pipefail
+          for pair in "app:$PG_APPLICATION" "recovery:$PG_RECOVERY"; do
+            name="${pair%%:*}"; service="${pair#*:}"
+            openssl req -x509 -newkey rsa:2048 -nodes -keyout "/tmp/r03-$name-server.key" -out "/tmp/r03-$name-ca.crt" -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+            docker cp "/tmp/r03-$name-server.key" "$service:/var/lib/postgresql/data/server.key"
+            docker cp "/tmp/r03-$name-ca.crt" "$service:/var/lib/postgresql/data/server.crt"
+            docker exec --user root "$service" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+            docker exec --user root "$service" chmod 600 /var/lib/postgresql/data/server.key
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
+            for attempt in 1 2 3 4 5; do
+              if docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then break; fi
+              sleep 1
+            done
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SELECT system_identifier FROM pg_control_system()' >> "$COMP_R11_OUT/cluster-identifiers.txt"
+          done
+          test "$(sort -u "$COMP_R11_OUT/cluster-identifiers.txt" | wc -l)" -eq 2
+      - name: Module integrity and focused static checks
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.27.2
+          go version > "$COMP_R11_OUT/go-version.txt"
+          go mod download
+          go mod verify | tee "$COMP_R11_OUT/module-verification.txt"
+          go vet ./cmd/420compliance ./cmd/420compliance-recover ./services/complianceauth
+          pg_dump --version | tee "$COMP_R11_OUT/native-postgres-version.txt"
+          pg_restore --version >> "$COMP_R11_OUT/native-postgres-version.txt"
+      - name: Scoped persistence and actual isolated recovery qualification
+        run: |
+          set -euo pipefail
+          pattern='^(TestR11MigrationLedgerAndPrivilegeDrift|TestR11PostgreSQLRestoreAndFences|TestR11NativeAuthenticationProfile|TestC071AuthenticatedEncryptionBoundaries|TestC071PostgreSQLProductionStorage|TestC072DurableJobsLeaseFencing|TestC072AtomicActivationOutboxAndHalt|TestC075PostgreSQLRetentionHoldsAndPurge|TestC075AtomicRollbackAndGrantRevocation|TestC076ExternalPostgreSQLMonotonicJournal|TestC076AuthenticatedAuthoritySignatureAndAtomicRelease|TestC076OrchestratorFailClosed|TestC076RestoreRejectsStaleRevokedPolicyAndPrivacyReplay|TestC038PostgreSQLMultiInstance|TestC038DatabaseOutageAndReconnect|TestC038ProductionRuntimeGates|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestR05ConfiguredRuntimeAndPublicationRace|TestR06ExactWireRecoveryAndScope)$'
+          go test -race ./services/complianceauth -list "$pattern" > "$COMP_R11_OUT/test-list.txt"
+          go test -race -json -count=1 -timeout=12m ./services/complianceauth -run "$pattern" | tee "$COMP_R11_OUT/test-results.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib,re
+          p=pathlib.Path(os.environ["COMP_R11_OUT"])
+          expected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}
+          events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
+          passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
+          assert len(expected)==20 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
+          assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
+          (p/"go-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
+          print("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")
+          PY
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R11_OUT"
+          cd "$COMP_R11_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r11-postgres-recovery-${{ github.sha }}
+          path: /tmp/comp-r11/
+          if-no-files-found: error
+          retention-days: 30

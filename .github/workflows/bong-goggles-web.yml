@@ -105,6 +105,32 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
           print('SP-3.2 isolated deck scope:',scoped)
           PY
+      - name: Classify exact SP-3.3 bidding qualification
+        id: sp33
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os,re,subprocess
+          base,head=os.environ['BASE'],os.environ['HEAD']
+          scoped=False
+          allowed=set([".github/workflows/bong-goggles-web.yml","bong-goggles/web/core/spades-bidding.js","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/spades-bidding.test.js","docs/games/classics/SP-3.3-BIDDING.md","docs/games/classics/spades/spades-v1-bidding-vectors.json","packages/spadesdeck/bidding.go","packages/spadesdeck/bidding_test.go"])
+          if os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):
+            try:
+              changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())
+              scoped=changed==allowed
+              if scoped:
+                p='bong-goggles/web/scripts/qualify-web.mjs'
+                scoped=subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()=='1369099deb0ad5f68c4b44e08a10430baa265a15'
+                for p,expected in [["bong-goggles/web/core/spades-bidding.js","37d635b90fe4ecf05ce1435bd0fffd927dbee90d"],["bong-goggles/web/scripts/qualify-web.mjs","a5c98c0998edd80178ad11e41f5afa4c49c211b3"],["bong-goggles/web/test/spades-bidding.test.js","b306cba40ed7227b72900272eb24e1ec6247ee9f"],["docs/games/classics/SP-3.3-BIDDING.md","d7f4c04bef61b3223174a82266a36af698a384de"],["docs/games/classics/spades/spades-v1-bidding-vectors.json","ffbdf222a65df226f1437b471177f742fdca0b1f"],["packages/spadesdeck/bidding.go","14685b2f40e716ccec43e687e0153a3ebcd51424"],["packages/spadesdeck/bidding_test.go","c13cb57710feca2e585e6734a11d57e98061b28a"]]:
+                  scoped=scoped and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==expected
+            except (ValueError,subprocess.CalledProcessError):
+              scoped=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
+          print('SP-3.3 isolated bidding scope:',scoped)
+          PY
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -116,11 +142,11 @@ jobs:
         working-directory: bong-goggles/web
         run: npm run check
       - name: Web unit tests
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         run: npm test
       - name: Public social feed HTTP route regression tests
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true'
         working-directory: services/bong-goggles-indexer-v1
         run: node --test test/publicFeedHttp.test.js
       - name: SP-1 runtime verifier regression
@@ -148,6 +174,23 @@ jobs:
         run: |
           set -euo pipefail
           go test -count=1 -v ./packages/spadesdeck | tee qualification/sp3.2/go-deck.log
+      - name: SP-3.3 JavaScript bidding and canonical vectors
+        if: steps.sp33.outputs.isolated == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp3.3
+          git rev-parse HEAD > qualification/sp3.3/source-sha.txt
+          node --test bong-goggles/web/test/spades-bidding.test.js | tee qualification/sp3.3/js-bidding.log
+      - uses: actions/setup-go@v5
+        if: steps.sp33.outputs.isolated == 'true'
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: SP-3.3 Go bidding and canonical vectors
+        if: steps.sp33.outputs.isolated == 'true'
+        run: |
+          set -euo pipefail
+          go test -count=1 -v -run '^TestBidding' ./packages/spadesdeck | tee qualification/sp3.3/go-bidding.log
       - name: Default web build (browser retry reconstructs previously qualified dist)
         working-directory: bong-goggles/web
         env:
@@ -156,7 +199,7 @@ jobs:
           npm run build
           if [ "$SP2_RETRY" != true ]; then node scripts/verify-account-social-output.mjs disabled; fi
       - name: Explicit Cloudflare account-social activation build
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           BG_ACCOUNT_SOCIAL_ACTIVATION: "true"
@@ -166,7 +209,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: Main-branch Pages production activation build (dashboard variables absent)
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           CF_PAGES: "1"
@@ -240,5 +283,22 @@ jobs:
         with:
           name: sp32-deck-qualification
           path: qualification/sp3.2/
+          if-no-files-found: error
+          retention-days: 90
+      - name: SP-3.3 evidence and published bidding identity
+        if: steps.sp33.outputs.isolated == 'true' && success()
+        run: |
+          set -euo pipefail
+          cmp bong-goggles/web/core/spades-bidding.js bong-goggles/web/dist/core/spades-bidding.js
+          sha256sum bong-goggles/web/core/spades-bidding.js bong-goggles/web/dist/core/spades-bidding.js packages/spadesdeck/bidding.go docs/games/classics/spades/spades-v1-bidding-vectors.json > qualification/sp3.3/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp3.3/SOURCE-SHA256SUMS
+          cd qualification/sp3.3
+          sha256sum source-sha.txt js-bidding.log go-bidding.log SOURCE-SHA256SUMS > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: steps.sp33.outputs.isolated == 'true' && success()
+        with:
+          name: sp33-bidding-qualification
+          path: qualification/sp3.3/
           if-no-files-found: error
           retention-days: 90

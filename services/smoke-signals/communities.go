@@ -20,29 +20,7 @@ var communitySchema string
 type CommunitySource struct { Endpoint, Origin string }
 type CommunityPreview struct { App, ID, Kind, Title, Summary, Path string; Public, Shareable bool; Link string `json:"link,omitempty"` }
 var communityID=regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$`)
-var communityPath=regexp.MustCompile(`^/(?:#/?[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*|[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*)package smokesignals
-
-import (
- "context"
- "database/sql"
- _ "embed"
- "encoding/json"
- "errors"
- "io"
- "net/http"
- "net/url"
- "regexp"
- "strings"
- "time"
-)
-
-//go:embed communities.sql
-var communitySchema string
-
-type CommunitySource struct { Endpoint, Origin string }
-type CommunityPreview struct { App, ID, Kind, Title, Summary, Path string; Public, Shareable bool; Link string `json:"link,omitempty"` }
-var communityID=regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$`)
-)
+var communityPath=regexp.MustCompile(`^/(#/?[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*|[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*)$`)
 var communityKinds=map[string]string{"bong-goggles":"achievement","doobtube":"video","reefer-review":"publication","events":"event","announcements":"announcement"}
 
 func communityHTTPS(raw string,origin bool)bool{

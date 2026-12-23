@@ -37,6 +37,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Preflight changed Go source syntax
+        run: |
+          set -euo pipefail
+          gofmt -e services/smoke-signals/communities.go services/smoke-signals/communities_integration_test.go services/smoke-signals/profile.go cmd/smoke-signals/main.go > /dev/null
       - name: Qualify community lifecycle, source verification and least privilege
         run: |
           set -euo pipefail

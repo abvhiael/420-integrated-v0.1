@@ -11,7 +11,10 @@ type PublicDiscard struct{Seat int `json:"seat"`;Face string `json:"face"`;Claim
 type SeatAction struct{Kind string `json:"kind"`;Command HandCommand `json:"command"`;Faces []string `json:"faces"`}
 type PublicClaim struct{Kind string `json:"kind"`;From int `json:"from"`;Face string `json:"face"`;Token int `json:"token"`}
 type PublicSettlement struct{HandNumber int `json:"handNumber"`;Dealer int `json:"dealer"`;RoundWind string `json:"roundWind"`;Winner *int `json:"winner"`;Payer *int `json:"payer"`;Mode string `json:"mode"`;Points []int `json:"points"`;Explanation ScoreExplanation `json:"explanation"`}
+type WinningFace struct{Face string `json:"face"`;Winning bool `json:"winning"`}
+type WinningReveal struct{Tiles []WinningFace `json:"tiles"`;Melds []PublicMeld `json:"melds"`;Bonuses []string `json:"bonuses"`}
 type SeatProjection struct{
+ Reveal *WinningReveal `json:"winningReveal,omitempty"`
  Ruleset string `json:"ruleset"`; RulesVersion string `json:"rulesVersion"`;HandNumber int `json:"handNumber"`; Phase string `json:"phase"`;HandPhase string `json:"handPhase"`;Dealer int `json:"dealer"`;NextDealer int `json:"nextDealer"`;RoundWind string `json:"roundWind"`;Rotations int `json:"rotations"`;Turn int `json:"turn"`;Seat int `json:"seat"`;Remaining int `json:"remaining"`;WallCounts []int `json:"wallCounts"`;Hand []string `json:"hand"`;DrawnID string `json:"drawnId,omitempty"`;Players []PublicSeat `json:"players"`;Discards []PublicDiscard `json:"discards"`;Claim *PublicClaim `json:"claim"`;Actions []SeatAction `json:"actions"`;History []PublicSettlement `json:"history"`;Placements []Placement `json:"placements"`
 }
 func faceOf(id string)string{return byID[id].Face}
@@ -24,6 +27,15 @@ func ProjectSeat(s MatchSnapshot,seat int)(SeatProjection,error){
  h:=s.Hand
  v:=SeatProjection{Ruleset:Ruleset,RulesVersion:Revision,HandNumber:s.HandNumber,Phase:s.Phase,HandPhase:h.Phase,Dealer:h.Dealer,NextDealer:s.Dealer,RoundWind:h.RoundWind,Rotations:s.Rotations,Turn:h.Turn,Seat:seat,Remaining:h.Tail-h.Head,WallCounts:make([]int,4),Hand:append([]string{},h.Players[seat].Hand...),Players:[]PublicSeat{},Discards:[]PublicDiscard{},Actions:[]SeatAction{},History:[]PublicSettlement{},Placements:append([]Placement{},s.Placements...)}
  if h.LastDraw!=nil&&h.LastDraw.Seat==seat{v.DrawnID=h.LastDraw.ID}
+ // Settled winning faces only; never reveal physical IDs or opponents' racks.
+ if (s.Phase=="between-hands"||s.Phase=="complete")&&h.Phase=="terminal"&&h.Result!=nil&&h.Result.Winner!=nil{
+  winner:=*h.Result.Winner
+  if !validSeat(winner){return SeatProjection{},errState}
+  p:=h.Players[winner];r:=&WinningReveal{Tiles:[]WinningFace{},Melds:[]PublicMeld{},Bonuses:facesOf(p.Bonuses)}
+  for _,id:=range p.Hand{r.Tiles=append(r.Tiles,WinningFace{Face:faceOf(id),Winning:id==h.Result.WinningID})}
+  for _,m:=range p.Melds{r.Melds=append(r.Melds,PublicMeld{m.Kind,facesOf(m.IDs),len(m.IDs)})}
+  v.Reveal=r
+ }
  for side:=0;side<4;side++{lo,hi:=side*37,(side+1)*37;if lo<h.Head{lo=h.Head};if hi>h.Tail{hi=h.Tail};if hi>lo{v.WallCounts[(h.Dealer+side)%4]=hi-lo}}
  for i,p:=range h.Players{
   x:=PublicSeat{Seat:i,Wind:winds[(i-h.Dealer+4)%4],ConcealedCount:len(p.Hand)+len(p.Pending),Melds:[]PublicMeld{},Bonuses:facesOf(p.Bonuses),Points:s.Points[i]}

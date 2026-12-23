@@ -350,3 +350,21 @@ Original artifacts permanently retained on qualification-evidence; seven ZIPs, 2
 - [Build-only run 51247919511](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51247919511): passed; [original artifact](https://github.com/abvhiael/420-integrated-v0.1/commit/f35dfd6392fad19c4849e6bdebfba727010c7453).
 
 CI accountability: two outstanding jobs triggered by the corrected dedicated feature workflow; only failed executable output stage requalified separately. Prior passing results retained, no repeated projection tests for build-only correction. No unrelated workflow initiated by these corrections. Evidence and merge commits use CI skip. Concurrent Mahjong and compliance changes are disjoint; exact qualified blobs and main changes preserved. Owner authorized merge and formal closure on 2026-12-22 (America/Regina). Next: SS-16.
+
+
+## SS-16 — Native Android and iOS applications
+
+**State: OPEN — native implementation committed. Repository closure requires successful corrected iOS device build, simulator qualification, permanent evidence readback and authorized merge. No live distribution or provider activation.**
+
+| Acceptance boundary | Repository disposition |
+| --- | --- |
+| Android build, unsigned release APK/AAB and native emulator | PASS: [51259741826](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51259741826), source `02d926b44b72a6aa5a10f51c9e88f7ddb1d1efda`; three instrumentation tests passed. |
+| Native 420ID session, PKCE, publication receipt/replay and consent | PASS in historical partial backend [51259304474](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51259304474), source `bd1bb1c1cf451a2325c5c8c019729aec76b208be`; SS-03 and AUTH-13 gateway tests and both executable builds passed. Overall run failed on the Node crypto fixture; its empty Notifications selector is not accepted. |
+| Corrected interrupted web publication and recovery | PASS: [51259742058](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51259742058), source `02d926b44b72a6aa5a10f51c9e88f7ddb1d1efda`. |
+| Dedicated Notifications device registration, validation, receipt, replay, restart and consent | PASS: [51376439243](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51376439243), source `b07940b9b41909ead84d5f11486733e8dada8266`. Two named tests passed under race detection and nonempty-selection enforcement; controlled transport does not represent live FCM/APNs qualification. |
+| iOS native compilation, unsigned device package and simulator | OPEN: corrected Swift helper committed; [51376308663](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51376308663) queued. Historical iOS run 51259006957 failed compilation before simulator execution. |
+| Permanent evidence | OPEN: [51377112965](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51377112965) archives four original artifacts, checks source bindings and internal checksums when present, and independently reads back Git bytes. Initial archive run 51376666377 failed before transfer because CLI rejected terminal control sequences in the job log. Decoded original backend log separately preserved with terminal controls removed. Final iOS archive remains outstanding. |
+| Main reconciliation | COMPLETE: `96d942fd448146329da23a34d323b2a6c3bfe0d0` preserves 19 intervening commits and 28 disjoint changed files. Previously qualified runtime blobs unchanged. |
+| Operational release | Mandatory approved signing, domain association, physical device and store installation, live FCM/APNs credentials and receipts remain operational SS-19/SS-20 gates. |
+
+CI accountability: only corrected iOS and missing dedicated Notifications qualification initiated; historical Android, gateway and web successes reused. Archival workflows perform no qualification. No unrelated workflow initiated by these recovery operations as of checkpoint. Keep SS-16 open pending remaining evidence and closure. See [native release runbook](SS-16-NATIVE-MOBILE.md).

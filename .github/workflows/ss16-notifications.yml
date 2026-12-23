@@ -1,0 +1,35 @@
+name: SS-16 dedicated Notifications device regression
+on:
+  push:
+    branches: ['feature/smoke-signals-ss16']
+    paths: ['.github/workflows/ss16-notifications.yml','notifications/runtime/ss16_devices_test.go','notifications/runtime/ss16_devices.go']
+permissions:
+  contents: read
+jobs:
+  devices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Execute actual device regression and assert nonempty test selection
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss16-notifications"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          go test -race -count=1 -v ./notifications/runtime -run '^TestSS16Device(Validation|DeliveryRecovery)$' | tee "$d/notifications.txt"
+          grep -q '^--- PASS: TestSS16DeviceValidation ' "$d/notifications.txt"
+          grep -q '^--- PASS: TestSS16DeviceDeliveryRecovery ' "$d/notifications.txt"
+          (cd "$d" && sha256sum *.txt > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss16-notifications
+          path: ${{ runner.temp }}/ss16-notifications/
+          if-no-files-found: error

@@ -1,0 +1,50 @@
+{
+  "scope": "SS-16 retained Android, web, dedicated device regression and partial backend evidence; historical backend run failed after Go acceptance; decoded log preserved with terminal controls removed",
+  "artifacts": [
+    {
+      "run": 51259741826,
+      "artifact": 17632336469,
+      "path": "ss16-android.zip",
+      "source": "02d926b44b72a6aa5a10f51c9e88f7ddb1d1efda",
+      "workflow_conclusion": "success",
+      "sha256": "0867e553df36eff0d4a84ccc54bb23dcad00cd211bbd46facb59831e34fd38df",
+      "bytes": 14799886,
+      "internal_checksums": 10,
+      "git_blob": "92dc1042f70c743e87a5ed7494be159c5c5f7b0c"
+    },
+    {
+      "run": 51259742058,
+      "artifact": 17632585382,
+      "path": "ss16-web-recovery.zip",
+      "source": "02d926b44b72a6aa5a10f51c9e88f7ddb1d1efda",
+      "workflow_conclusion": "success",
+      "sha256": "21aa461ade16a912cc9e1c37824b54e3896771e362d831efcd71e6aae35c3a2a",
+      "bytes": 966,
+      "internal_checksums": 3,
+      "git_blob": "1fc1265c4a3b5248ae88083b3dc5763c7e983a02"
+    },
+    {
+      "run": 51259304474,
+      "artifact": 17631721660,
+      "path": "ss16-backend.zip",
+      "source": "bd1bb1c1cf451a2325c5c8c019729aec76b208be",
+      "workflow_conclusion": "failure",
+      "sha256": "95ba6deddeabf5da5a1a567cba034b5a57182aa1e67cc96a3d45df7fd5b36e4a",
+      "bytes": 1776,
+      "internal_checksums": 0,
+      "git_blob": "cb8fe06386cc3f88e6f9f8e04f37db4ddd9cded7"
+    },
+    {
+      "run": 51376439243,
+      "artifact": 17681023342,
+      "path": "ss16-notifications.zip",
+      "source": "b07940b9b41909ead84d5f11486733e8dada8266",
+      "workflow_conclusion": "success",
+      "sha256": "2434d50696fcb6c6ae06d10bb3b3acd58b65dfbf52d1b60441d5b1974bd00532",
+      "bytes": 678,
+      "internal_checksums": 2,
+      "git_blob": "99c8aa5681bcd03a0a54b82c3b878f3c3ebbd91b"
+    }
+  ],
+  "backend_log_sha256": "93442847f555f0c5a08e0cac1fde655d520a031b58d027e97f32aeb8ca2b25ef"
+}

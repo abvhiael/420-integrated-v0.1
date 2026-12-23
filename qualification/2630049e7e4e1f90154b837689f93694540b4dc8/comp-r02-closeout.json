@@ -1,0 +1,67 @@
+{
+  "schema": "420compliance-comp-r02-closeout/v1",
+  "milestone": "COMP-R02",
+  "status": "CLOSED_HISTORICAL_EVIDENCE_RECOVERY_SCOPE_ONLY",
+  "qualified_go_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+  "qualified_browser_sha": "222a460515d0e216cf9119ba0cfc899cb639341f",
+  "final_pr_head": "e139fc574c859dbd84330bd29bb3a3f1e2077149",
+  "pull_request": 1752,
+  "merge_commit": "fdc34885b1d78d1a1017045a8f3cf66ba4974ef5",
+  "merged": true,
+  "main_readback": {
+    "files_verified": 10,
+    "all_match": true
+  },
+  "acceptance_register": "docs/compliance/qualification/COMP-R02-replacement-acceptance.json",
+  "acceptance_register_blob": "249831a0b759b6647beb884ccb739f23557353f3",
+  "original_certificates": {
+    "C065": "NOT_VERIFIED",
+    "C066": "NOT_VERIFIED",
+    "C067": "NOT_VERIFIED",
+    "C068": "NOT_VERIFIED",
+    "C076": "NOT_VERIFIED"
+  },
+  "historical_provenance": {
+    "archive_commit": "fb224fc9a4163a30a2f9f164f748459d8d933c66",
+    "files": 20,
+    "original_workflows_recovered": 5,
+    "original_certificates_recovered": 0
+  },
+  "replacement": {
+    "go_run": 51256888308,
+    "go_job": 158329385661,
+    "go_top_level": 21,
+    "go_subtests": 29,
+    "skipped": 0,
+    "browser_run": 51256310757,
+    "browser_job": 158327476102,
+    "browser_cases": 24,
+    "browser_result": "PASS",
+    "browser_inheritance": "unchanged source inputs checked in Go retry",
+    "logical_restore": "PASS_DISPOSABLE_LOGICAL_RESTORE_ONLY",
+    "go_archive_commit": "c9b1602592b7c8eea013335e589d3a168f841862",
+    "go_artifact_id": 17631515033,
+    "go_zip_sha256": "1f93724de0118382310b04703e248acb2b299537ae0dc2994d5ab5b7f35b2fe0",
+    "go_internal_checksums_verified": 18,
+    "archive_checksums_verified": 24,
+    "archive_retention_run": 51257806223,
+    "archive_retention_job": 158332370878,
+    "independent_remote_zip_sha256": "MATCH",
+    "browser_archive_commit": "4811510494ee715afed2f5b399e9ccebd326f247"
+  },
+  "retained_level2": "C06.9 and C07.10 unchanged, not standalone substitutes",
+  "full_canonical_exit": "NOT_CERTIFIED",
+  "full_disaster_recovery": "OPEN",
+  "production_enabled": false,
+  "external_gates": "C09/C10 OPEN",
+  "unresolved_repository_work": "Retained in replacement register; no waiver, new deferral or new contract authority.",
+  "ci": {
+    "archive_only_workflow": 51257806223,
+    "qualification_restarts": 0,
+    "pr_workflows": 0,
+    "merge_push_workflows": 0,
+    "archive_push_workflows": 0,
+    "temporary_archive_workflow_removed_before_merge": true
+  },
+  "archive_branch_administratively_immutable": false
+}

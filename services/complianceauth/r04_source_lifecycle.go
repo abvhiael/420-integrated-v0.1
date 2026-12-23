@@ -143,12 +143,15 @@ func r04Extract(o R04Observation,raw []byte)(map[string]string,error){
   for _,v:=range []string{"/Filter","/Encrypt","/JavaScript","/JS","/Launch","/OpenAction","/AA","/EmbeddedFile","#"}{if bytes.Contains(raw,[]byte(v)){return nil,ErrR04Evidence}}
  }else if o.ContentType=="text/html"{
   if o.ParserVersion!="r04-html-fragment-v1"||!utf8.Valid(raw){return nil,ErrR04Evidence}
+  lower:=bytes.ToLower(raw);for _,v:=range []string{"<script","<iframe","<object","<embed","<base","<style","<svg","<math","<!entity","<!doctype","<?"}{if bytes.Contains(lower,[]byte(v)){return nil,ErrR04Evidence}}
  }else{return nil,ErrR04Evidence}
  out:=map[string]string{};end:=0;total:=0
  for _,s:=range o.Spans{
   if s.Start<end||s.Start<0||s.End<=s.Start||s.End>len(raw)||s.End-s.Start>64<<10||len(s.Locator)>256||strings.TrimSpace(s.Locator)==""||out[s.Locator]!=""||!c051Scope(s.RuleKey)||!legalStatusValid(s.Status)||!c051Scope(s.StatusAuthorityRef)||!digestValid(s.TextDigest){return nil,ErrR04Evidence}
   var text string;var e error
-  if o.ContentType=="text/html"{text,e=r04HTML(raw[s.Start:s.End])}else{text,e=r04PDF(raw[s.Start:s.End])}
+  if o.ContentType=="text/html"{text,e=r04HTML(raw[s.Start:s.End])}else{
+   before,after:=raw[:s.Start],raw[s.End:];bt:=bytes.LastIndex(before,[]byte("BT"));et:=bytes.LastIndex(before,[]byte("ET"));if bt<0||et>bt||!bytes.Contains(after,[]byte("ET")){return nil,ErrR04Evidence};text,e=r04PDF(raw[s.Start:s.End])
+  }
   if e!=nil||text==""||Digest([]byte(text))!=s.TextDigest{return nil,ErrR04Evidence}
   total+=len(text);if total>256<<10{return nil,ErrR04Evidence}
   out[s.Locator]=text;end=s.End
@@ -158,6 +161,8 @@ func r04Extract(o R04Observation,raw []byte)(map[string]string,error){
 func(a R04Archive)derive(s R04Source,o R04Observation,raw []byte,prior,previousPrepared *R04Record)(R04Record,error){
  r:=R04Record{Observation:o,Raw:raw,State:"REVIEW_REQUIRED",ReviewRequired:true,PolicyActivated:false}
  k:=a.EvidenceKeys[o.Issuer]
+ if len(raw)>r04MaxRaw||len(o.Signature)!=64||len(o.Spans)>128||len(o.SourceURL)>2048||len(o.Issuer)>128||len(o.ParserVersion)>128||len(o.Kind)>32||len(o.ContentType)>128||len(o.Terms.PublisherTermsRef)>512||len(o.Terms.SourceID)>80||len(o.PreviousRecord)>64||len(o.RawDigest)>64||len(o.RegistrationDigest)>64{return R04Record{},ErrR04Evidence}
+ for _,span:=range o.Spans{if len(span.Locator)>256||len(span.RuleKey)>128||len(span.AmendmentID)>128||len(span.ReplacesLocator)>256||len(span.TextDigest)>64||len(span.StatusAuthorityRef)>128||len(span.Status)>32{return R04Record{},ErrR04Evidence}}
  if len(k)!=ed25519.PublicKeySize||!ed25519.Verify(k,R04ObservationBytes(o),o.Signature)||o.SourceID!=s.Policy.ID||o.SourceURL!=s.Policy.URL||o.RegistrationDigest!=r04Digest(s)||!c051Scope(o.CollectorID)||!c051Scope(o.EvidenceRef)||o.RetrievedAt.IsZero()||o.PublishedAt.After(o.RetrievedAt)||o.ConsolidatedTo.After(o.RetrievedAt)||len(o.ETag)>1024||len(o.LastModified)>128||strings.ContainsAny(o.ETag+o.LastModified,"\r\n")||len(o.Spans)>128||o.Sequence==0||o.Sequence>r04MaxHistory{return R04Record{},ErrR04Evidence}
  if prior==nil{if o.Sequence!=1||o.PreviousRecord!=""{return R04Record{},ErrR04Evidence}}else if o.Sequence!=prior.Observation.Sequence+1||o.PreviousRecord!=prior.RecordDigest||!o.RetrievedAt.After(prior.Observation.RetrievedAt){return R04Record{},ErrR04Evidence}
  r.Snapshot=SnapshotRecord{SourceID:o.SourceID,Digest:o.RawDigest,ContentType:o.ContentType,ParserVersion:o.ParserVersion,RetrievedAt:o.RetrievedAt,Status:"QUARANTINED"}
@@ -222,7 +227,7 @@ func r04StatusDigest(spans []R04Span)string{
  return r04Digest(values)
 }
 func(a R04Archive)History(id string)([]R04Record,error){
- s,e:=a.source(id);if e!=nil{return nil,e};dir,e:=a.dir(id);if e!=nil{return nil,e};entries,e:=os.ReadDir(dir);if e!=nil{return nil,e}
+ s,e:=a.source(id);if e!=nil{return nil,e};dir,e:=a.dir(id);if e!=nil{return nil,e};entries,e:=os.ReadDir(dir);if e!=nil{return nil,e};if len(entries)>4*r04MaxHistory{return nil,ErrR04Evidence}
  out:=[]R04Record{};total:=0;var prepared *R04Record
  for _,entry:=range entries{
   name:=entry.Name();if strings.HasPrefix(name,".pending-")||strings.HasPrefix(name,"ack-")||strings.HasPrefix(name,"ai-"){continue}
@@ -236,8 +241,10 @@ func(a R04Archive)History(id string)([]R04Record,error){
  }
  return out,nil
 }
+// VerifyHead checks an externally retained head witness; local storage alone cannot detect deletion of the newest signed record.
+func(a R04Archive)VerifyHead(id string,sequence uint64,digest string)error{h,e:=a.History(id);if e!=nil||sequence==0||uint64(len(h))!=sequence||h[len(h)-1].RecordDigest!=digest{return ErrR04Evidence};return nil}
 func(a R04Archive)Append(o R04Observation,raw []byte,now time.Time)(R04Record,error){
- s,e:=a.source(o.SourceID);if e!=nil||now.IsZero()||o.RetrievedAt.After(now)||now.Sub(o.RetrievedAt)>s.MaxAge{return R04Record{},ErrR04Evidence}
+ s,e:=a.source(o.SourceID);if e!=nil||len(raw)>r04MaxRaw||now.IsZero()||o.RetrievedAt.After(now)||now.Sub(o.RetrievedAt)>s.MaxAge{return R04Record{},ErrR04Evidence}
  h,e:=a.History(o.SourceID);if e!=nil{return R04Record{},e}
  var last *R04Record;if len(h)>0{last=&h[len(h)-1]}
  // Exact retries are idempotent, but no changed observation can reuse a slot.
@@ -293,13 +300,27 @@ func(a R04Archive)Pending(id string)([]ChangeIntake,error){
 }
 type R04Proposal struct{RecordDigest,ModelID,PromptDigest,InputDigest string; CreatedAt time.Time; Result ProposalResult; PolicyActivated bool}
 func(a R04Archive)Propose(ctx context.Context,id,digest,model,prompt string,ai AIProposalValidator,now time.Time)(R04Proposal,error){
- _,r,e:=a.record(id,digest);if e!=nil||r.State!="PREPARED_PENDING_REVIEW"||!c051Scope(model)||!digestValid(prompt)||now.Before(r.Observation.RetrievedAt){return R04Proposal{},ErrAIProposalInvalid}
+ _,r,e:=a.record(id,digest);if e!=nil||r.State!="PREPARED_PENDING_REVIEW"||!c051Scope(model)||!digestValid(prompt)||now.IsZero()||now.Before(r.Observation.RetrievedAt)||!now.Before(r.Observation.Terms.PermittedUntil){return R04Proposal{},ErrAIProposalInvalid}
  var b strings.Builder;anchors:=map[string]string{}
  for _,c:=range r.Snapshot.Citations{anchors[c.Locator]=c.Excerpt;b.WriteString(c.Locator+"\n"+c.Excerpt+"\n")}
  input:=b.String();v,e:=ai.Extract(ctx,id,r.Snapshot.Digest,input);if e!=nil{return R04Proposal{},e}
  for _,span:=range v.Proposal.Spans{if anchors[span.Locator]==""||!strings.Contains(anchors[span.Locator],span.Quote){return R04Proposal{},ErrAIProposalInvalid}}
  p:=R04Proposal{RecordDigest:digest,ModelID:model,PromptDigest:prompt,InputDigest:Digest([]byte(input)),CreatedAt:now,Result:v,PolicyActivated:false}
  dir,e:=a.dir(id);if e!=nil{return R04Proposal{},e};raw,_:=json.Marshal(p);if e=r04Write(dir,"ai-"+Digest(raw)+".json",raw);e!=nil{return R04Proposal{},e};return p,nil
+}
+func(a R04Archive)Proposals(id string)([]R04Proposal,error){
+ h,e:=a.History(id);if e!=nil{return nil,e};dir,e:=a.dir(id);if e!=nil{return nil,e};entries,e:=os.ReadDir(dir);if e!=nil{return nil,e}
+ records:=map[string]R04Record{};for _,r:=range h{records[r.RecordDigest]=r}
+ out:=[]R04Proposal{}
+ for _,entry:=range entries{if !strings.HasPrefix(entry.Name(),"ai-"){continue}
+  raw,e:=r04Read(filepath.Join(dir,entry.Name()),128<<10);if e!=nil{return nil,e};if entry.Name()!="ai-"+Digest(raw)+".json"{return nil,ErrR04Evidence}
+  var p R04Proposal;if c064JSON(raw,&p)!=nil||p.PolicyActivated||!p.Result.ReviewRequired||p.Result.Authorized||!c051Scope(p.ModelID)||!digestValid(p.PromptDigest){return nil,ErrR04Evidence}
+  r,ok:=records[p.RecordDigest];if !ok||r.State!="PREPARED_PENDING_REVIEW"||p.CreatedAt.Before(r.Observation.RetrievedAt)||!p.CreatedAt.Before(r.Observation.Terms.PermittedUntil)||p.Result.Proposal.SourceID!=id||p.Result.Proposal.SnapshotDigest!=r.Snapshot.Digest||p.Result.Proposal.Label!="UNTRUSTED_AI_PROPOSAL"||len(p.Result.Proposal.Spans)==0||len(p.Result.Proposal.Spans)>32{return nil,ErrR04Evidence}
+  var b strings.Builder;anchors:=map[string]string{};for _,c:=range r.Snapshot.Citations{anchors[c.Locator]=c.Excerpt;b.WriteString(c.Locator+"\n"+c.Excerpt+"\n")}
+  if Digest([]byte(b.String()))!=p.InputDigest{return nil,ErrR04Evidence}
+  for _,span:=range p.Result.Proposal.Spans{if span.Quote==""||anchors[span.Locator]==""||!strings.Contains(anchors[span.Locator],span.Quote){return nil,ErrR04Evidence}}
+  out=append(out,p)
+ };return out,nil
 }
 type R04Preparation struct{State string; Reasons []string; RecordDigests []string; PolicyActivated bool}
 // The required sources are explicitly selected by the independently configured

@@ -1,6 +1,6 @@
 # SB-04 — Persistence, profiles and social graph
 
-Status: implementation candidate, qualification pending. Restricted acceptance service only; SB-01 manifest and SB-02 static preview unchanged. No live Neon database or central registration provisioned.
+Status: CLOSED — repository qualification, archived and integrated, 2026-12-23. Restricted acceptance service only; SB-01 manifest and SB-02 static preview unchanged. No live Neon database or central registration provisioned.
 
 ## Persistence
 
@@ -17,3 +17,5 @@ The dedicated shutterbud database migrates the immutable SB-03 schema.sql as ver
 - Restricted account UI adds upload/removal, prefix search, exact-handle commands, follow requests and private network/control lists; stale asynchronous responses discarded on identity generation changes. It does not activate the public preview or unrelated services.
 
 Qualification: isolated actual central 420ID and PostgreSQL HTTP integration, adoption of existing schema, repeated migration and tamper rejection, least privilege, two-account follow/request/accept/reject, visibility, profile images and invalid media, block/restrict/mute, concurrent block/follow, service reconstruction with new DB connection and gateway, lifecycle cleanup. Affected SB-03 account regression only. Build and JS syntax checks; no comprehensive browser or PostgreSQL crash/disaster-recovery certification. Operational database provisioning and full deployment remain later gates.
+
+Closure: exact implementation 899e362f6df53521f3d038217bc2a3368b083ecd; workflow 51447506255 passed all three named tests. Original artifact 17711037018, four member SHA-256 checksums and all six original ZIP/extracted Git blobs verified by independent repository readback at 51172c11a1d0e280f4f3b301693778bdfabc8d78. No implementation qualification was restarted during archival.

@@ -19,5 +19,14 @@
     ]
   },
   "scope": "Disposable PostgreSQL, actual scoped canonical identity and social HTTP paths, application restart and transaction consistency; not production or full browser/disaster recovery.",
-  "verification": "Original artifact SHA-256, CRC, member checksums and exact qualified HEAD verified. Repository readback pending."
+  "verification": "PASS: independently retrieved five extracted members, matched exact original bytes, all four original member SHA-256 checksums, ZIP CRC/digest, exact qualified HEAD and six Git blob identities.",
+  "archive_commit": "51172c11a1d0e280f4f3b301693778bdfabc8d78",
+  "readback": {
+    "HEAD": "5934524b63909978ddeee7be089b1c2ea79369ea",
+    "SHA256SUMS": "29c1433ef3b57b59c451d26df2fc79ab5b45e9fe",
+    "regression.txt": "eeb4de65999246a371c10ed5f8356a843083479b",
+    "social.txt": "0c5682c2bdbbd12d713fd7e684807823c16f5820",
+    "unit.txt": "9cf6f42afa3f5c8b14e7055837ddff2ac86a21e2",
+    "sb04-social.zip": "c5c0696d0e3e1f7c632f2eedad7bb85829e555ff"
+  }
 }

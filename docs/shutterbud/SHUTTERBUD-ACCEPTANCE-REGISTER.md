@@ -47,3 +47,20 @@ Permanent evidence: [qualification/sb02](../../qualification/sb02/). Initial fai
 | SB03-H | Shared identity boundary regression | SmokeSignals lifecycle and shared gateway tests | PASS — scoped regression |
 
 Permanent evidence: [qualification/sb03](../../qualification/sb03/). The restricted local account service uses actual central code and separate disposable PostgreSQL databases, not a live identity deployment. Production DNS, approved central client/credentials, trusted reverse proxy, callback landing integration with the static preview and dedicated production database remain operational gates. The SB-01 manifest and SB-02 preview stay inactive. No public identity registration, financial functionality or external deployment is claimed. No full browser lifecycle test was executed in this milestone.
+
+## SB-04 acceptance register
+
+**CLOSED — repository qualification of persistence and social graph, 2026-12-23.** Exact qualified implementation `899e362f6df53521f3d038217bc2a3368b083ecd`; workflow [51447506255](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51447506255), three named tests passed, including actual social graph integration and affected SB-03 lifecycle regression. Original artifact 17711037018 retained at `51172c11a1d0e280f4f3b301693778bdfabc8d78`; independent repository retrieval matched all five extracted artifact members and original ZIP Git blob, four internal SHA-256 checksums, exact qualified HEAD and ZIP digest.
+
+| ID | Acceptance criterion | Evidence | Qualification |
+| --- | --- | --- | --- |
+| SB04-A | Dedicated PostgreSQL schema and versioned migration ledger | schema.sql; migrations/002_social.sql; account.go | PASS — disposable database provisioning, SB-03 adoption, repeat migration, tamper rejection and least privilege |
+| SB04-B | Profiles, biographies, avatar and banner imagery | account.go; social.go | PASS — persistent profiles and authorized bounded PNG/JPEG ingestion |
+| SB04-C | Follow, unfollow, requests and approval | social.go; follows table | PASS — authenticated relationship transitions and private request acceptance/rejection |
+| SB04-D | Public/private profile visibility | can_view; profile and imagery routes | PASS — owner/public/approved-follower visibility and block exclusion |
+| SB04-E | Blocks, restrictions and mute controls | controls table; can_interact | PASS — bidirectional block, directional restriction, personal mute filtering |
+| SB04-F | Follower/following projections and account discovery | social API; restricted account interface | PASS — bounded privacy-aware lists and prefix discovery |
+| SB04-G | Restart and transaction consistency | TestSB04ActualSocialGraph | PASS — fresh connection and gateway, concurrent block/follow and lifecycle cleanup |
+| SB04-H | Prior identity and profile behavior preserved | TestSB03ProfileValidation; TestSB03ActualCanonicalAccountLifecycle | PASS — directly affected regression |
+
+Permanent evidence: [qualification/sb04](../../qualification/sb04/). Database provisioning and restart were qualified on disposable PostgreSQL, not live Neon. No full database crash/disaster recovery, comprehensive browser qualification, production deployment or external identity activation is claimed. Browser module syntax and backend compilation passed. Discovery and network lists are bounded to 50 and 100 entries respectively. Coarse transaction serialization remains subject to SB-20 performance qualification. No shared authentication implementation or financial functionality changed.

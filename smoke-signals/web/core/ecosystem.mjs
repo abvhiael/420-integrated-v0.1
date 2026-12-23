@@ -20,3 +20,11 @@ export function mountEcosystem(root){
  const changed=()=>{if(current())load();else clear();};window.addEventListener("offline",changed);window.addEventListener("online",changed);d.addEventListener("visibilitychange",changed);load();
  return()=>{alive=false;clear();window.removeEventListener("offline",changed);window.removeEventListener("online",changed);d.removeEventListener("visibilitychange",changed);area.remove();};
 }
+
+export async function verifyEcosystemTransaction(kind,record,expected){
+ if(!["payment","reward","attention"].includes(kind)||!hash.test(record)||!hash.test(expected))throw Error("Invalid transaction reference");
+ const q=new URLSearchParams({kind,record}),r=await fetch("/api/v1/ecosystem/transaction?"+q,{credentials:"same-origin",cache:"no-store",redirect:"error",headers:{Accept:"application/json"}});
+ if(!r.ok)throw Error("Transaction verification unavailable");
+ const v=await r.json();if(v.Kind!==kind||v.Record!==record||v.Hash!==expected||v.CanonicalReceipt!==true||!hash.test(v.BlockHash)||!/^0x(?:0|[1-9a-f][0-9a-f]*)$/.test(v.BlockNumber)||typeof v.IndexerVerified!=="boolean"||typeof v.ExplorerVerified!=="boolean")throw Error("Unverified receipt");
+ return "Finalized canonical receipt · 420Indexer "+(v.IndexerVerified?"verified":"unavailable or inconsistent")+" · 420Explorer "+(v.ExplorerVerified?"verified":"unavailable or inconsistent");
+}

@@ -1,4 +1,5 @@
 import {el,link} from "./shell-components.mjs";
+import {verifyEcosystemTransaction} from "./ecosystem.mjs";
 import {walletFor,from420,show420,amount} from "./rewards.mjs";
 const hash=/^0x[0-9a-f]{64}$/;const address=/^0x[0-9a-f]{40}$/;const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const quantity=/^0x(0|[1-9a-f][0-9a-f]*)$/;
@@ -7,6 +8,14 @@ export function validateStudioIntent(v,c){
  need(v&&v.ChainID===c.chainId&&v.From===c.wallet&&address.test(v.From)&&address.test(v.To)&&/^0x[0-9a-f]{8}(?:[0-9a-f]{64})*$/.test(v.Data)&&quantity.test(v.Value));
  need(Number.isSafeInteger(v.ExpiresAt)&&v.ExpiresAt>=0&&(!v.ExpiresAt||v.ExpiresAt>Math.floor(Date.now()/1000)));
  return Object.freeze({to:v.To,data:v.Data,value:v.Value});
+}
+export function validateDisputeIntent(v,c,payment,claim,remedy){
+ const tx=validateStudioIntent(v,c);need(hash.test(payment)&&hash.test(claim)&&hash.test(remedy)&&v.Value==="0x0"&&v.ExpiresAt>Math.floor(Date.now()/1000)&&v.Data.length===10+6*64&&v.Data.startsWith("0x9a1a3815"));
+ const words=v.Data.slice(10).match(/.{64}/g);need(words[2]==="981d7a5a1f7e2ff23e51aacb28e2009060c7aa65481c3b20be2398ec6577c4e4"&&words[3]===payment.slice(2)&&words[4]===claim.slice(2)&&words[5]===remedy.slice(2));
+ return tx;
+}
+async function disputeAPI(method,body,query){
+ const r=await fetch("/api/v1/ecosystem/dispute"+(query?"?"+new URLSearchParams(query):""),{method,credentials:"same-origin",cache:"no-store",redirect:"error",headers:{Accept:"application/json",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error("Dispute unavailable");return r.json();
 }
 export function aggregateRewards(rows){
  let paid=0n,reserved=0n;for(const v of rows){if(v.state==="paid")paid+=amount(v.amountKief);else if(v.state==="reserved")reserved+=amount(v.amountKief);}
@@ -72,10 +81,15 @@ export function mountStudio(root){
   const history=section(d,content,"Canonical commercial transactions");
   if(c.available){history.append(el(d,"p","","Recent "+c.historyLimit+" orders only · verified gross delivered "+show420(c.grossKief)+" · delivered refunds "+show420(c.refundDeliveredKief)+" · net delivered "+show420(c.netDeliveredKief)));if(c.historyComplete===false)history.append(el(d,"p","","Some transactions could not be verified. Totals exclude them; do not treat this as a complete settlement report."));
    for(const x of c.history||[]){const card=el(d,"article","post-card");card.append(el(d,"strong","",x.Role+" · "+x.Kind+" · "+x.State),el(d,"p","",show420(x.Amount)+" · "+x.ID));
-    if(x.Transaction)card.append(el(d,"p","","Canonical transaction "+x.Transaction));if(x.AccessUntil)card.append(el(d,"p","","Term ends "+new Date(x.AccessUntil*1000).toLocaleString()));if(x.Cancelled)card.append(el(d,"p","","Cancelled / no renewal"));
+    if(x.Transaction){card.append(el(d,"p","","Canonical transaction "+x.Transaction));card.append(button("Verify through Indexer and Explorer",async()=>{const result=await verifyEcosystemTransaction("payment",x.ID,x.Transaction);if(current())status.textContent=result;}));}if(x.AccessUntil)card.append(el(d,"p","","Term ends "+new Date(x.AccessUntil*1000).toLocaleString()));if(x.Cancelled)card.append(el(d,"p","","Cancelled / no renewal"));
     const intent=async action=>send(c,await api("/transaction-intent","POST",{order:x.ID,action}));
     if(x.Role==="seller"){if(x.State==="awaiting-invoice")card.append(button("Create exact 420Pay invoice",()=>intent("invoice")));if(x.State==="awaiting-payment"||x.State==="cancelled")card.append(button("Close canonical invoice",()=>intent("close")));if(x.State==="paid"||x.State==="expired"&&x.Payment)card.append(button("Fund full authorized refund using Wallet",()=>intent("refund")));}
     if(x.Role==="buyer"){if(x.State==="awaiting-payment"&&!x.Cancelled)card.append(button("Get fresh 420Pay quote and pay",()=>intent("checkout")));if(!x.Cancelled)card.append(button("Cancel / no renewal",()=>mutate("/cancel","POST",{order:x.ID})));}
+    if(hash.test(x.Payment||"")){
+     const caseId=field(d,card,"Canonical Arbitration case ID");
+     card.append(button("Verify dispute case",async()=>{need(hash.test(caseId.value.trim()));const v=await disputeAPI("GET",undefined,{order:x.ID,case:caseId.value.trim()});need(v.Order===x.ID&&v.Payment===x.Payment&&v.Case===caseId.value.trim()&&["open","ruled","finalized"].includes(v.State)&&v.SettlementAuthority==="420Pay");if(current())status.textContent="Arbitration: "+v.State+" · round "+v.Round+" · 420Pay retains remedy and settlement authority.";}));
+     if(x.State!=="refunded"){const claim=field(d,card,"Claim evidence commitment (0x + 64 hex digits)"),remedy=field(d,card,"Requested remedy commitment (0x + 64 hex digits)");card.append(button("Open eligible dispute with Wallet",async()=>{const a=claim.value.trim(),b=remedy.value.trim();need(hash.test(a)&&hash.test(b));const v=await disputeAPI("POST",{Order:x.ID,ClaimHash:a,RemedyHash:b});const tx=validateDisputeIntent(v,c,x.Payment,a,b),wallet=await walletFor(c);need(wallet.account===v.From);validateDisputeIntent(v,c,x.Payment,a,b);const submitted=await wallet.send(tx);if(current())status.textContent="Wallet submitted "+submitted+". Verify the canonical case ID after finality; no refund has been authorized.";}));}
+    }
     history.append(card);
    }
   }else{history.append(el(d,"p","","Live settlement unavailable; no earnings inferred."));const id=field(d,history,"Your order ID");history.append(button("Cancel / no renewal",()=>{need(hash.test(id.value.trim()));return mutate("/cancel","POST",{order:id.value.trim()});}));}

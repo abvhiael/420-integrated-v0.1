@@ -1,0 +1,229 @@
+{
+  "schema": "420compliance-comp-r02-replacement-acceptance/v1",
+  "milestone": "COMP-R02",
+  "disposition": "HISTORICAL_RECOVERY_SCOPE_RECONCILED",
+  "original_certificates_recovered": 0,
+  "original_workflow_definitions_recovered": 5,
+  "historical_source_archive_commit": "fb224fc9a4163a30a2f9f164f748459d8d933c66",
+  "go_evidence": {
+    "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+    "path": "qualification/2630049e7e4e1f90154b837689f93694540b4dc8/comp-r02-go",
+    "artifact_id": 17631515033,
+    "zip_sha256": "1f93724de0118382310b04703e248acb2b299537ae0dc2994d5ab5b7f35b2fe0",
+    "original_members": 18,
+    "archive_commit": "c9b1602592b7c8eea013335e589d3a168f841862",
+    "archive_url": "https://github.com/abvhiael/420-integrated-v0.1/tree/c9b1602592b7c8eea013335e589d3a168f841862/qualification/2630049e7e4e1f90154b837689f93694540b4dc8/comp-r02-go",
+    "retention_run_id": 51257806223,
+    "retention_job_id": 158332370878,
+    "outer_checksums_verified": 24,
+    "independent_zip_readback": "SHA256_MATCH"
+  },
+  "rows": [
+    {
+      "step": "C06.5",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "replacement": {
+        "qualification_level": 1,
+        "scope": "CURRENT_CANDIDATE_REPOSITORY_COMPONENT_ONLY",
+        "result": "PASS",
+        "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+        "run_id": 51256888308,
+        "job_id": 158329385661,
+        "top_level": 5,
+        "subtests": 0,
+        "skipped": 0,
+        "report": "members/C06-5-go-result.json"
+      },
+      "full_canonical_exit": "NOT_CERTIFIED",
+      "remaining": [
+        "Independent reviewer/legal mandate and actual signatures",
+        "Production reviewer/session authority and deterministic impact replay",
+        "Complete durable conflict reconciliation, disagreement/escalation and review history retrieval"
+      ],
+      "repository_workstreams": [
+        "COMP-R07",
+        "COMP-R12"
+      ],
+      "testnet_steps": [
+        "C09.3",
+        "C09.5",
+        "C09.9"
+      ],
+      "release_permission": false
+    },
+    {
+      "step": "C06.6",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "replacement": {
+        "qualification_level": 1,
+        "scope": "CURRENT_CANDIDATE_REPOSITORY_COMPONENT_ONLY",
+        "result": "PASS",
+        "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+        "run_id": 51256888308,
+        "job_id": 158329385661,
+        "top_level": 2,
+        "subtests": 0,
+        "skipped": 0,
+        "report": "members/C06-6-go-result.json"
+      },
+      "full_canonical_exit": "NOT_CERTIFIED",
+      "remaining": [
+        "Durable cross-instance restrictive halt and scheduler",
+        "Post-sign authoritative fence recheck",
+        "Real operator authentication, source/app monitoring and managed signer"
+      ],
+      "repository_workstreams": [
+        "COMP-R07",
+        "COMP-R11"
+      ],
+      "testnet_steps": [
+        "C09.4",
+        "C09.5",
+        "C09.7"
+      ],
+      "release_permission": false
+    },
+    {
+      "step": "C06.7",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "replacement": {
+        "qualification_level": 1,
+        "scope": "CURRENT_CANDIDATE_REPOSITORY_COMPONENT_ONLY",
+        "result": "PASS",
+        "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+        "run_id": 51256888308,
+        "job_id": 158329385661,
+        "top_level": 4,
+        "subtests": 4,
+        "skipped": 0,
+        "report": "members/C06-7-go-result.json"
+      },
+      "full_canonical_exit": "NOT_CERTIFIED",
+      "remaining": [
+        "Actual issuer/case grants and source archive integrity",
+        "Append-only runtime database privileges and legal retention acceptance"
+      ],
+      "repository_workstreams": [
+        "COMP-R11",
+        "COMP-R12"
+      ],
+      "testnet_steps": [
+        "C09.5",
+        "C09.8",
+        "C09.9"
+      ],
+      "release_permission": false
+    },
+    {
+      "step": "C06.8",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "replacement": {
+        "qualification_level": 1,
+        "scope": "CURRENT_CANDIDATE_REPOSITORY_COMPONENT_ONLY",
+        "result": "PASS",
+        "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+        "run_id": 51256888308,
+        "job_id": 158329385661,
+        "top_level": 3,
+        "subtests": 2,
+        "skipped": 0,
+        "report": "members/C06-8-go-result.json",
+        "browser": {
+          "result": "PASS",
+          "implementation_sha": "222a460515d0e216cf9119ba0cfc899cb639341f",
+          "run_id": 51256310757,
+          "job_id": 158327476102,
+          "cases": 24,
+          "archive_commit": "4811510494ee715afed2f5b399e9ccebd326f247",
+          "inheritance": "Unchanged browser source inputs verified by focused Go workflow checkout diff; no duplicate browser run."
+        }
+      },
+      "full_canonical_exit": "NOT_CERTIFIED",
+      "remaining": [
+        "Manual NVDA/VoiceOver acceptance",
+        "Actual deployed DOOBr/Travel SDK and external identity/device issuer",
+        "Cross-instance revocation propagation and authenticated browser journey acceptance"
+      ],
+      "repository_workstreams": [
+        "COMP-R09",
+        "COMP-R10",
+        "COMP-R12"
+      ],
+      "testnet_steps": [
+        "C09.5",
+        "C09.6",
+        "C09.7",
+        "C09.8"
+      ],
+      "release_permission": false
+    },
+    {
+      "step": "C07.6",
+      "original_standalone_certificate": "NOT_VERIFIED",
+      "replacement": {
+        "qualification_level": 1,
+        "scope": "CURRENT_CANDIDATE_REPOSITORY_COMPONENT_ONLY",
+        "result": "PASS",
+        "implementation_sha": "2630049e7e4e1f90154b837689f93694540b4dc8",
+        "run_id": 51256888308,
+        "job_id": 158329385661,
+        "top_level": 6,
+        "subtests": 23,
+        "skipped": 0,
+        "report": "members/C07-6-go-result.json",
+        "logical_restore": {
+          "result": "PASS",
+          "test": "TestCOMP_R02LogicalRestoreRejectsRevocation",
+          "top_level": 1,
+          "scope": "Actual disposable pg_dump/pg_restore, same CI cluster; stale fence and permit denial, non-restored tombstone witness; not physical PITR or full recovery."
+        }
+      },
+      "full_canonical_exit": "NOT_CERTIFIED",
+      "remaining": [
+        "Complete backup/restore orchestration and all serving/worker/cache fences",
+        "Physical base backup/WAL PITR; corruption/crash/partial-commit and competing revocation drills",
+        "Privacy tombstone and hold replay; independently anchored monotonic authority and separate failure domain",
+        "Approved measured RPO/RTO and operator drills"
+      ],
+      "repository_workstreams": [
+        "COMP-R11",
+        "COMP-R15"
+      ],
+      "testnet_steps": [
+        "C09.1",
+        "C09.4",
+        "C09.7",
+        "C09.8",
+        "C09.9"
+      ],
+      "release_permission": false
+    }
+  ],
+  "retained_level2": [
+    {
+      "step": "C06.9",
+      "run": 38339670328,
+      "job": 115107589314
+    },
+    {
+      "step": "C07.10",
+      "run": 38509769151,
+      "job": 115675566991
+    }
+  ],
+  "historical_level2_disposition": "INTEGRATION_ONLY_NOT_ORIGINAL_STANDALONE",
+  "totals": {
+    "go_top_level": 21,
+    "go_subtests": 29,
+    "browser_cases": 24,
+    "skipped_required": 0
+  },
+  "production_enabled": false,
+  "full_recovery_certified": false,
+  "note": "Closure applies only to the historical evidence recovery assignment, not original standalone full certificates or any unresolved implementation/operational requirements. Repository-achievable work remains in the indicated remediation workstreams; no new deferrals or release authority.",
+  "historical_evidence_recovery_status": "CLOSED_SCOPE_ON_MERGE",
+  "historical_records_preserved": true,
+  "original_certificates_status": "NOT_VERIFIED",
+  "full_canonical_exit_status": "NOT_CERTIFIED",
+  "archive_branch_administratively_immutable": false
+}

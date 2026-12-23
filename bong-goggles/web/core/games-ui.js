@@ -19,9 +19,23 @@ import {renderCribbageRoute} from './cribbage-ui.js';
 const label=x=>String(x).replaceAll('_',' ').toLowerCase();
 const statusText=game=>game.id==='mahjong'?'Local computer or four-seat play · no wallet':game.id==='go'?'Playable · no wallet':game.id==='hearts'?'Playable · no wallet':game.id==='go-fish'?'Playable · no wallet':game.id==='rollin-stoned'?'Local play · no wallet':game.id==='euchre'?'Local play · no wallet':game.id==='crazy-eights'?'Local play · no wallet':game.status==='playable'?'Playable · 420ID':game.status==='account'?'Account multiplayer':game.status==='registry'?'Registry only — not yet playable':'Planned — not yet playable';
 const gameLogo=game=>game.id==='mahjong'?'<img class="gf-catalogue-logo" src="'+MAHJONG_LOGO+'" alt="" width="1448" height="1086" decoding="async">':game.id==='go'?'<img class="gf-catalogue-logo" src="'+GO_ART+'go-logo.png" alt="" width="1254" height="1254" decoding="async">':game.id==='hearts'?'<img class="gf-catalogue-logo" src="'+heartsArt('hearts-logo.png')+'" alt="" width="1448" height="1086" decoding="async">':game.id==='go-fish'?'<img class="gf-catalogue-logo" src="'+goFishAsset('go-fish-logo.png')+'" alt="" width="1774" height="887" decoding="async">':'';
+// Reuse the exact game artwork already published by the individual art pipelines.
+const catalogueLogos=Object.freeze({
+ "cribbage": "cribbage/cribbage-logo.png",
+ "labyrinth-cribbage": "labyrinth-cribbage/labyrinth-cribbage-logo.png",
+ "chess": "chess/chess-logo.webp",
+ "scrabble": "word-salad/logo/word-salad-logo.png",
+ "checkers": "checkers/ui/checkers-header-logo.webp",
+ "backgammon": "backgammon/bonggoggles-backgammon-logo.png",
+ "dominoes": "dominoes/dominoes-logo-primary.png",
+ "crazy-eights": "crazy-eights/logos/crazy-eights-wordmark-primary.png",
+ "euchre": "euchre/logos/euchre-wordmark-primary.png",
+ "rollin-stoned": "rollin-stoned/logos/rollin-stoned-logo.png"
+});
+const catalogueLogo=game=>Object.hasOwn(catalogueLogos,game.id)?'<img class="gf-catalogue-logo" src="/assets/games/'+catalogueLogos[game.id]+'" alt="" decoding="async">':gameLogo(game);
 const gameTile=game=>{
 const url='/games/'+game.id;
-return '<article class="games-catalogue__tile"><div>'+gameLogo(game)+'<small class="games-catalogue__phase">'+escapeHtml(game.milestone??'More games')+'</small><h3><a href="'+escapeHtml(url)+'" data-route="classic-game">'+escapeHtml(game.title)+'</a></h3><p>'+escapeHtml(game.description||'Traditional tabletop game.')+'</p></div><p class="games-catalogue__meta">'+escapeHtml(game.players)+' players · '+escapeHtml(statusText(game))+'</p>'+(['go','hearts','go-fish','crazy-eights'].includes(game.id)?'<a href="'+url+'/play" data-route="classic-game">Play '+escapeHtml(game.title)+'</a>':game.id==='mahjong'?'<a href="'+url+'/play" data-route="classic-game">Play local Mahjong</a>':'')+'</article>';
+return '<article class="games-catalogue__tile"><div>'+catalogueLogo(game)+'<small class="games-catalogue__phase">'+escapeHtml(game.milestone??'More games')+'</small><h3><a href="'+escapeHtml(url)+'" data-route="classic-game">'+escapeHtml(game.title)+'</a></h3><p>'+escapeHtml(game.description||'Traditional tabletop game.')+'</p></div><p class="games-catalogue__meta">'+escapeHtml(game.players)+' players · '+escapeHtml(statusText(game))+'</p>'+(['go','hearts','go-fish','crazy-eights'].includes(game.id)?'<a href="'+url+'/play" data-route="classic-game">Play '+escapeHtml(game.title)+'</a>':game.id==='mahjong'?'<a href="'+url+'/play" data-route="classic-game">Play local Mahjong</a>':'')+'</article>';
 };
 export function renderGameCatalogue({accountIdentityState=null,accountIdentityEnabled=false,backgammonEnabled=false}={}){
 const main=CLASSIC_ROADMAP.filter(game=>game.collection==='main');

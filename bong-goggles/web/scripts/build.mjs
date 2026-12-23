@@ -9,6 +9,7 @@ import {publishCrazyEightsArt} from './crazy-eights-art-publish.mjs';
 import {publishDominoesArt} from './dominoes-art-publish.mjs';
 import {publishBackgammonArt} from './backgammon-art-publish.mjs';
 import {publishLabyrinthWallpaper} from './labyrinth-wallpaper.mjs';
+import {publishCribbageLogos} from './cribbage-logo-publish.mjs';
 import {publishCheckersArt} from './checkers-art.mjs';
 import {publishDictionaries} from './word-salad-dictionaries.mjs';
 import {SALAD_ART} from '../core/word-salad-ui.js';
@@ -230,6 +231,7 @@ for(const asset of CHAOS_VEHICLE_ASSETS){
  await mkdir(dirname(target),{recursive:true});
  await cp(resolve(root,asset),target);
 }
+await publishCribbageLogos(root,out);
 // BC-1.4: publish only the creator-approved, self-contained leaf board.
 // Its embedded optimized WebP is source-owned; no remote images are trusted.
 const cribbageLeafRelative='assets/games/cribbage/leaf-board.svg';

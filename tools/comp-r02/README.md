@@ -1,0 +1,9 @@
+# COMP-R02 historical standalone evidence recovery
+
+The historical-recovery.json record identifies the five original workflow candidates and provenance checks. None of the original standalone exact-SHA Level 1 certificates has been recovered. Existing C06.9/C07.10 Level 2 and C08.6 Level 3 evidence is preserved, not reclassified.
+
+The branch-scoped qualification runs each original C065/C066/C067/C068/C076 test family separately on the immutable current candidate, verifies every enumerated top-level test passed without skips, checks required PostgreSQL cases and the original JS checks, and independently exercises the C06.8 Chromium browser semantics and actual unauthenticated private controls. It also tests a real logical pg_dump/pg_restore of an old publication database against a signed non-restored authority database and invalidates the old serving permit. The two fixture databases share the disposable CI cluster; this is not operational fault-domain independence or physical PITR.
+
+Each report is a replacement repository component result, never a reconstructed original certificate. Full legal/provider/operator approval, live device/SDK integration, manual NVDA/VoiceOver, production-grade durable recovery orchestration, immutable externally anchored authority, real WAL PITR, and measured approved RPO/RTO are not claimed. Record them as outstanding where applicable. Do not mark C07.6 fully certified based on checkpoints or logical restore alone. No production deployment or new contract is authorized.
+
+Only the two targeted jobs run; unrelated Compliance milestones and application suites are not part of this workflow. Retain successful original artifacts/logs under qualification/<exact implementation SHA>/comp-r02 on the separate evidence branch and independently verify checksums.

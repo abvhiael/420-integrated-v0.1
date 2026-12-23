@@ -101,7 +101,7 @@ func (api C051API) ServeHTTP(w http.ResponseWriter,r *http.Request){
   if !r06Gate(ctx,api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration){c051Fail(w,503);return}
   result,e:=api.Backend.Evaluate(ctx,request)
   if e!=nil||!r06DecisionValid(result,request.PolicyDigest) {c051Fail(w,http.StatusServiceUnavailable);return}
-  if !r06Recheck(ctx)||!r06Gate(ctx,api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration){c051Fail(w,503);return}
+  if !r06Recheck(ctx)||!r06Gate(ctx,api.RecoveryGate,api.RecoveryScope,api.RecoveryGeneration)||!r06GrantCurrent(ctx){c051Fail(w,503);return}
   c051JSON(w,http.StatusOK,result)
  case "/api/v1/guidance","/api/v1/policies/status":
   if r.Method!=http.MethodGet {w.Header().Set("Allow","GET");c051Fail(w,http.StatusMethodNotAllowed);return}

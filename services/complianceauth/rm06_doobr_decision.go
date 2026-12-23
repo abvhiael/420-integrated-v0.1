@@ -177,7 +177,7 @@ func (a RM06API) issue(ctx context.Context,r RM06Request)(RM06Envelope,error){
   if a.Safety.VerifySafetyAction(ctx,DOOBrRecoveryRequest{TenantID:r.TenantID,OrderID:r.OrderID,
    ActorID:r.ActorID,IdempotencyKey:r.IdempotencyKey,FactsDigest:e.FactsDigest,
    PriorReceiptDigest:r.PriorReceiptDigest,NewPolicyDigest:m.PolicyDigest,Action:action,
-   ExpectedRevision:r.ExpectedRevision,PolicyChange:old.SaleHalted},old,now)!=nil{return ErrRecoveryDenied}
+   ExpectedRevision:r.ExpectedRevision,PolicyChange:old.SaleHalted},old,at)!=nil{return ErrRecoveryDenied}
  }
  return nil
  }

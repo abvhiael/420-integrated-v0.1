@@ -125,3 +125,5 @@ func r06WithServing(ctx context.Context,g C076ServingGate,s string,n uint64)cont
 func r06Serving(ctx context.Context)bool{
  if ctx==nil||ctx.Err()!=nil{return false};v,ok:=ctx.Value(r06ServingKey{}).(r06ServingState);return !ok||r06Gate(ctx,v.gate,v.scope,v.generation)
 }
+
+func r06GrantCurrent(ctx context.Context)bool{expiry:=r06GrantExpiry(ctx);return ctx.Err()==nil&&(expiry.IsZero()||time.Now().UTC().Before(expiry))}

@@ -133,6 +133,10 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
   case "runtime-readiness":out=verified
   case "authorize-evaluation":
    var v struct{Token,Tenant string};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||v.Tenant!=pg.scope.Tenant{deny();return};out=verified
+  case "authorize-service":
+   var v struct{Token string;Scope R06ServiceScope};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||v.Scope.Tenant!=pg.scope.Tenant||!digestValid(v.Scope.Binding){deny();return}
+   if (v.Scope.Route=="evaluate"&&v.Scope.Audience!="420compliance-evaluate")||(v.Scope.Route=="doobr-decision"&&v.Scope.Audience!="doobr")||(v.Scope.Route=="doobr-regional"&&v.Scope.Audience!="doobr-regional"){deny();return}
+   out=R06ServiceIdentity{ServiceID:"fixture-app",Scope:v.Scope,ExpiresAt:time.Now().UTC().Add(time.Minute)}
   case "receipt-public-key":if !isToken("receipt-1"){deny();return};out=struct{PublicKey []byte}{receiptPub}
   case "sign-receipt":
    var v struct{Key string;Payload []byte};if json.Unmarshal(req.Input,&v)!=nil||v.Key!="receipt-1"{deny();return};out=struct{Signature []byte}{ed25519.Sign(receiptKey,v.Payload)}
@@ -279,6 +283,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  }
  _,_,_,_,order:=rm06Fixture(t);order.TenantID=pg.scope.Tenant
  resp=invoke("POST","/api/v1/doobr/decision","",token,order);want(resp,200);var envelope RM06Envelope;if json.Unmarshal(resp.Body.Bytes(),&envelope)!=nil{t.Fatal("signed envelope")};payload,_:=base64.RawURLEncoding.DecodeString(envelope.Payload);sig,_:=base64.RawURLEncoding.DecodeString(envelope.Signature);if !ed25519.Verify(receiptPub,payload,sig){t.Fatal("forged receipt")}
+ want(invoke("POST","/api/v1/doobr/decision","",token,order),403) // actual PostgreSQL one-use challenge
  for _,route:=range []string{"/private/author","/private/review","/private/operator"}{want(invoke("GET",route,"","",nil),401)}
  draft:=c064FixtureRequest();draft.Schema.LegalJurisdictionID=pg.scope.Jurisdiction
  want(invoke("PUT","/api/v1/author/drafts/draft1","Author",authorToken,draft),200)

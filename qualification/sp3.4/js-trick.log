@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: frozen legal card and winner vectors
+ok 1 - frozen legal card and winner vectors
+  ---
+  duration_ms: 1.18382
+  type: 'test'
+  ...
+# Subtest: ten full-hand reference transcripts and every intermediate state
+ok 2 - ten full-hand reference transcripts and every intermediate state
+  ---
+  duration_ms: 147.198449
+  type: 'test'
+  ...
+# Subtest: strict rejection of malformed cards, hands, led suits and trick lengths
+ok 3 - strict rejection of malformed cards, hands, led suits and trick lengths
+  ---
+  duration_ms: 0.253785
+  type: 'test'
+  ...
+# Subtest: rejects out-of-turn, not-owned, unbroken lead, revoke, replay and incomplete bidding
+ok 4 - rejects out-of-turn, not-owned, unbroken lead, revoke, replay and incomplete bidding
+  ---
+  duration_ms: 0.850777
+  type: 'test'
+  ...
+# Subtest: all-spade opening exception, trump break and highest trump
+ok 5 - all-spade opening exception, trump break and highest trump
+  ---
+  duration_ms: 0.467913
+  type: 'test'
+  ...
+# Subtest: forged replay, hands, counts, winner, phase, leader and broken state rejected
+ok 6 - forged replay, hands, counts, winner, phase, leader and broken state rejected
+  ---
+  duration_ms: 1.428333
+  type: 'test'
+  ...
+# Subtest: public per-seat projection, no unplayed opponent cards and no aliasing
+ok 7 - public per-seat projection, no unplayed opponent cards and no aliasing
+  ---
+  duration_ms: 3.440234
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 202.130106

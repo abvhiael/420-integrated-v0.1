@@ -1,0 +1,41 @@
+{
+  "qualifiedCommit": "7f6e8635e5abdc9d4658a297ed28347a0de3b572",
+  "workflowRun": 51449501848,
+  "job": 158987092028,
+  "artifact": 17713110613,
+  "originalZipBytes": 1946,
+  "originalZipSha256": "9f36bfeaa56de4bc80778dd77ccb48cc361b461aebbf709bf5b9f86fe51c840a",
+  "members": [
+    {
+      "name": "sp34-trick-qualification.zip",
+      "gitBlob": "879e31de2b6ae27479f2137eae8f9002912a7440",
+      "sha256": "9f36bfeaa56de4bc80778dd77ccb48cc361b461aebbf709bf5b9f86fe51c840a"
+    },
+    {
+      "name": "SHA256SUMS",
+      "gitBlob": "b9e27a245c9f31013b904c07f7a3cc58179a72cb",
+      "sha256": "575b0bed1d56f26c4bf46ef25ea1d7ca7ea16e96e9f30b796f3b91d7e1e4275c"
+    },
+    {
+      "name": "SOURCE-SHA256SUMS",
+      "gitBlob": "4e46dcc2e9d39f7df1db426ebcf436d93816e3a1",
+      "sha256": "948953d4f162992deffb5610f6edaa0ede420f396451824162ee3ca3c1ec1661"
+    },
+    {
+      "name": "go-trick.log",
+      "gitBlob": "88bb7c7f6e8cbdd60f81f19f7f620f0e1196d89e",
+      "sha256": "7b8054212ec3fdc25f4e6beccd5cb05c7468b58038e529747fce6578afbb0089"
+    },
+    {
+      "name": "js-trick.log",
+      "gitBlob": "086e11ec1b93cdd2b05516687e6185c4f17a6698",
+      "sha256": "469c4448d1848a47b9a219758f163482515c3a2a1ecee01ed51b77bd4ed9f568"
+    },
+    {
+      "name": "source-sha.txt",
+      "gitBlob": "9ff8eedddd447143fe2ad132c4d4b17a0a40af3b",
+      "sha256": "8a855fff377739f3612d0d4e9a6cbdee91d5fa478ddd949440ccf85a96a3fbd6"
+    }
+  ],
+  "verification": "Original artifact downloaded, SHA-256 matched GitHub metadata, ZIP CRC and four manifest entries verified locally. All original bytes retained with locally calculated Git blob identities."
+}

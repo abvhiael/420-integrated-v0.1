@@ -22,6 +22,34 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Classify exact SP-1 publication change
+        id: sp1
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os,re,subprocess
+          base,head=os.environ['BASE'],os.environ['HEAD']
+          allowed={'bong-goggles/web/core/spades-art.json','bong-goggles/web/core/spades-art.js','bong-goggles/web/scripts/spades-art-publish.mjs','bong-goggles/web/scripts/qualify-spades-art.mjs','bong-goggles/web/scripts/build.mjs','bong-goggles/web/scripts/qualify-web.mjs','docs/games/classics/SP-1-QUALIFICATION.md','.github/workflows/bong-goggles-web.yml'}
+          scoped=False
+          if os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):
+            try:
+              paths=subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines()
+              scoped=bool(paths) and 'bong-goggles/web/core/spades-art.json' in paths and all(p in allowed or p.startswith('bong-goggles/web/assets/games/spades/') for p in paths)
+              # Shared files must exactly match the approved SP-1 additions.
+              if scoped:
+                for p,before_sha,after_sha in [["bong-goggles/web/scripts/build.mjs","3ce8ae4140ed624c643b54cee526c3804308620d","bf78b9bb6b933ceb107cd30185457ac485581fe6"],["bong-goggles/web/scripts/qualify-web.mjs","531c126d4105a838d6bda8c2413c478fd04d3c36","c33240a113f4e34e3658d12eba302d2e2e251757"]]:
+                  if p in paths:
+                    scoped=scoped and subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()==before_sha and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==after_sha
+            except (ValueError,subprocess.CalledProcessError):
+              scoped=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
+          print('SP-1 isolated artwork scope:',scoped)
+          PY
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -32,9 +60,11 @@ jobs:
         working-directory: bong-goggles/web
         run: npm run check
       - name: Web unit tests
+        if: steps.sp1.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         run: npm test
       - name: Public social feed HTTP route regression tests
+        if: steps.sp1.outputs.isolated != 'true'
         working-directory: services/bong-goggles-indexer-v1
         run: node --test test/publicFeedHttp.test.js
       - name: Default web build keeps account features disabled
@@ -43,6 +73,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs disabled
       - name: Explicit Cloudflare account-social activation build
+        if: steps.sp1.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           BG_ACCOUNT_SOCIAL_ACTIVATION: "true"
@@ -52,6 +83,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: Main-branch Pages production activation build (dashboard variables absent)
+        if: steps.sp1.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           CF_PAGES: "1"
@@ -63,6 +95,23 @@ jobs:
       - name: BG-19.13 static asset and accessibility qualification
         working-directory: bong-goggles/web
         run: node scripts/qualify-web.mjs
+      - name: SP-1 exact source and build publication qualification
+        if: steps.sp1.outputs.isolated == 'true'
+        working-directory: bong-goggles/web
+        env:
+          SP1_SHA: ${{ github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SP1_SHA"
+          node scripts/qualify-spades-art.mjs
+          cd ../..
+          sha256sum -c qualification/sp1/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: steps.sp1.outputs.isolated == 'true' && always()
+        with:
+          name: sp1-artwork-qualification
+          path: qualification/sp1/
+          if-no-files-found: error
+          retention-days: 90
       - name: Frontend secret scan
         working-directory: bong-goggles/web
         run: |

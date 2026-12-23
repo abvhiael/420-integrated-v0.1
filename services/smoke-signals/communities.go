@@ -20,7 +20,29 @@ var communitySchema string
 type CommunitySource struct { Endpoint, Origin string }
 type CommunityPreview struct { App, ID, Kind, Title, Summary, Path string; Public, Shareable bool; Link string `json:"link,omitempty"` }
 var communityID=regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$`)
-var communityPath=regexp.MustCompile(`^/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*$`)
+var communityPath=regexp.MustCompile(`^/(?:#/?[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*|[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*)package smokesignals
+
+import (
+ "context"
+ "database/sql"
+ _ "embed"
+ "encoding/json"
+ "errors"
+ "io"
+ "net/http"
+ "net/url"
+ "regexp"
+ "strings"
+ "time"
+)
+
+//go:embed communities.sql
+var communitySchema string
+
+type CommunitySource struct { Endpoint, Origin string }
+type CommunityPreview struct { App, ID, Kind, Title, Summary, Path string; Public, Shareable bool; Link string `json:"link,omitempty"` }
+var communityID=regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$`)
+)
 var communityKinds=map[string]string{"bong-goggles":"achievement","doobtube":"video","reefer-review":"publication","events":"event","announcements":"announcement"}
 
 func communityHTTPS(raw string,origin bool)bool{
@@ -41,6 +63,8 @@ func(h *Handler) communityPreview(ctx context.Context,app,id string)(CommunityPr
  raw,e:=io.ReadAll(io.LimitReader(resp.Body,8193));if e!=nil||len(raw)>8192{return v,ErrSignalForbidden}
  d:=json.NewDecoder(strings.NewReader(string(raw)));d.DisallowUnknownFields()
  if d.Decode(&v)!=nil||d.Decode(new(any))!=io.EOF||v.App!=app||v.ID!=id||v.Kind!=communityKinds[app]||!v.Public||!v.Shareable||v.Link!=""||!communityPath.MatchString(v.Path)||!studioText(v.Title,120,false)||!cleanText(v.Summary,500,true){return CommunityPreview{},ErrSignalForbidden}
+ // SPA routes are bound to the same opaque record, not a source-supplied redirect.
+ if app=="doobtube"&&v.Path!="/#/watch/"+id||app=="reefer-review"&&v.Path!="/#article/"+id{return CommunityPreview{},ErrSignalForbidden}
  v.Link=c.Origin+v.Path;return v,nil
 }
 type CommunityView struct { ID,Name,Rules,Visibility,Role,State string }
@@ -52,7 +76,7 @@ func(h *Handler) serveCommunities(w http.ResponseWriter,r *http.Request,path str
  subject,e:=h.viewer(r);if e!=nil{deny(w,503);return}
  if subject!=""&&activeNoticeSubject(ctx,h.db,subject)!=nil{deny(w,403);return}
  if r.Method=="GET"&&path=="communities"{v,e:=h.communityList(ctx,subject);if e!=nil{deny(w,503);return};reply(w,200,v);return}
- if r.Method=="GET"&&strings.HasPrefix(path,"communities/"){id:=strings.TrimPrefix(path,"communities/");if !uuidRE.MatchString(id){deny(w,404);return};v,e:=h.communityFeed(ctx,subject,id);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
+ if r.Method=="GET"&&strings.HasPrefix(path,"communities/"){id:=strings.TrimPrefix(path,"communities/");if strings.HasSuffix(id,"/members"){id=strings.TrimSuffix(id,"/members");if !uuidRE.MatchString(id){deny(w,404);return};v,e:=h.communityMembers(ctx,subject,id);if e!=nil{signalError(w,e);return};reply(w,200,v);return};if !uuidRE.MatchString(id){deny(w,404);return};v,e:=h.communityFeed(ctx,subject,id);if e!=nil{signalError(w,e);return};reply(w,200,v);return}
  if r.Method!="POST"||path!="communities"{deny(w,405);return}
  if subject==""||r.Header.Get("Origin")!=Origin{deny(w,401);return}
  var in CommunityCommand;if !strict(r,&in){deny(w,400);return}
@@ -62,6 +86,13 @@ const communityVisible=`o.status='active' AND NOT smoke_signals.is_blocked(c.own
 func(h *Handler) communityList(ctx context.Context,subject string)([]CommunityView,error){
  rows,e:=h.db.QueryContext(ctx,`SELECT c.id::text,c.name,CASE WHEN (`+communityVisible+`) THEN c.rules ELSE '' END,c.visibility,COALESCE(m.role,''),COALESCE(m.state,'') FROM smoke_signals.communities c JOIN smoke_signals.profiles o ON o.subject=c.owner LEFT JOIN smoke_signals.community_members m ON m.community=c.id AND m.subject=$1 WHERE (`+communityVisible+`) OR (m.state='invited' AND o.status='active' AND NOT smoke_signals.is_blocked(c.owner,$1)) ORDER BY c.created_at DESC,c.id LIMIT 100`,subject);if e!=nil{return nil,e};defer rows.Close()
  out:=[]CommunityView{};for rows.Next(){var v CommunityView;if e=rows.Scan(&v.ID,&v.Name,&v.Rules,&v.Visibility,&v.Role,&v.State);e!=nil{return nil,e};out=append(out,v)};return out,rows.Err()
+}
+type CommunityMember struct { Handle, Role, State string }
+func(h *Handler) communityMembers(ctx context.Context,subject,id string)([]CommunityMember,error){
+ tx,e:=h.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if e!=nil{return nil,e};defer tx.Rollback()
+ var allowed bool;e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM smoke_signals.communities c JOIN smoke_signals.profiles o ON o.subject=c.owner JOIN smoke_signals.community_members m ON m.community=c.id AND m.subject=$1 JOIN smoke_signals.profiles a ON a.subject=m.subject WHERE c.id=$2 AND o.status='active' AND a.status='active' AND m.state='active' AND m.role IN ('owner','moderator') AND NOT smoke_signals.is_blocked(c.owner,$1))`,subject,id).Scan(&allowed);if e!=nil{return nil,e};if !allowed{return nil,ErrSignalForbidden}
+ rows,e:=tx.QueryContext(ctx,`SELECT a.handle,m.role,m.state FROM smoke_signals.community_members m JOIN smoke_signals.profiles a ON a.subject=m.subject WHERE m.community=$1 AND a.status='active' AND NOT smoke_signals.is_blocked(a.subject,$2) ORDER BY a.handle LIMIT 100`,id,subject);if e!=nil{return nil,e};defer rows.Close()
+ out:=[]CommunityMember{};for rows.Next(){var v CommunityMember;if e=rows.Scan(&v.Handle,&v.Role,&v.State);e!=nil{return nil,e};out=append(out,v)};if e=rows.Err();e!=nil{return nil,e};rows.Close();return out,tx.Commit()
 }
 func(h *Handler) communityFeed(ctx context.Context,subject,id string)([]CommunityEntry,error){
  tx,e:=h.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if e!=nil{return nil,e};defer tx.Rollback()
@@ -115,7 +146,7 @@ func(h *Handler) applyCommunity(ctx context.Context,subject string,in CommunityC
   if !member||in.Action=="announcement"&&!moderator||!cleanText(in.Body,2000,true){return "",ErrSignalForbidden}
   if in.Action!="share"&&in.Action!="event"&&!studioText(in.Body,2000,true){return "",ErrSignalInput}
   var parent any;app,source:="","";if in.Action=="share"||in.Action=="event"{app,source=in.App,in.Source}
-  if in.Action=="reply"{if !uuidRE.MatchString(in.Parent){return "",ErrSignalInput};var ok bool;e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM smoke_signals.community_entries p JOIN smoke_signals.profiles a ON a.subject=p.author WHERE p.id=$1 AND p.community=$2 AND p.kind='event' AND NOT p.hidden AND a.status='active' AND NOT smoke_signals.is_blocked(p.author,$3))`,in.Parent,id,subject).Scan(&ok);if e!=nil||!ok{return "",ErrSignalForbidden};parent=in.Parent}
+  if in.Action=="reply"{if !uuidRE.MatchString(in.Parent){return "",ErrSignalInput};var parentSource string;e=tx.QueryRowContext(ctx,`SELECT p.source_id FROM smoke_signals.community_entries p JOIN smoke_signals.profiles a ON a.subject=p.author WHERE p.id=$1 AND p.community=$2 AND p.kind='event' AND NOT p.hidden AND a.status='active' AND NOT smoke_signals.is_blocked(p.author,$3)`,in.Parent,id,subject).Scan(&parentSource);if e!=nil{return "",ErrSignalForbidden};if _,e=h.communityPreview(ctx,"events",parentSource);e!=nil{return "",ErrSignalForbidden};parent=in.Parent}
   entry,err:=newSignalID();if err!=nil{return "",err};e=exec("INSERT INTO smoke_signals.community_entries(id,community,author,kind,body,source_app,source_id,parent) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",entry,id,subject,in.Action,in.Body,app,source,parent);id=entry
  case "pin","unpin","hide":
   if !uuidRE.MatchString(in.Entry)||(!moderator&&in.Action!="hide"){return "",ErrSignalForbidden}

@@ -11,7 +11,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 MANIFEST = WEB / "asset-manifest.json"
-STATIC = ("index.html", "foundation.html", "_headers", "core/identity.mjs", "core/design-system.mjs", "core/preview.mjs", "styles/design-system.css", "core/routes.mjs", "core/shell.mjs", "core/shell-components.mjs", "styles/shell.css", "account.html", "core/account.mjs", "styles/account.css", "signals.html", "core/signals.mjs", "styles/signals.css", "social.html", "core/social.mjs", "core/feed.mjs", "core/rich.mjs", "core/messages.mjs", "core/notifications.mjs", "core/rewards.mjs", "core/sponsored.mjs", "core/studio.mjs")
+STATIC = ("index.html", "foundation.html", "_headers", "core/identity.mjs", "core/design-system.mjs", "core/preview.mjs", "styles/design-system.css", "core/routes.mjs", "core/shell.mjs", "core/shell-components.mjs", "styles/shell.css", "account.html", "core/account.mjs", "styles/account.css", "signals.html", "core/signals.mjs", "styles/signals.css", "social.html", "core/social.mjs", "core/feed.mjs", "core/rich.mjs", "core/messages.mjs", "core/notifications.mjs", "core/rewards.mjs", "core/sponsored.mjs", "core/studio.mjs", "core/communities.mjs")
 DIRS = {"badges","brand","composer","discovery","feed","navigation","textures","toolbar"}
 def require(ok, message):
     if not ok:

@@ -223,7 +223,8 @@ func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
  r.review=C065ReviewConsole{Sessions:r.broker,Lookup:r03DraftLookup{drafts,o.Scope},Service:C065ReviewService{Impacts:r.broker,Drafts:drafts,Reviews:reviews,Authority:r.broker,Signatures:r.broker},Origin:c.Origin}
  r.operations=C066Operations{Sessions:r.broker,Sources:r.broker,Apps:r.broker,Keys:r.broker,Control:r.control,Runtime:r.rt}
  r.operator=C066OperatorHTTP{Sessions:r.broker,Operations:r.operations,Origin:c.Origin}
- r.auditor=C067AuditorHTTP{Sessions:r.broker,Service:C067AuditorService{Authority:r.broker,Repository:r.broker,Log:audit},Origin:c.Origin}
+ caseRepo:=r03CaseRepository{local:C075AuditorRepository{DB:r.rt.Store.DB,Scope:o.Scope,PublicationScope:r.gate.scope,Mapping:r.broker,Repository:r.broker},broker:r.broker}
+ r.auditor=C067AuditorHTTP{Sessions:r.broker,Service:C067AuditorService{Authority:r.broker,Repository:caseRepo,Log:audit},Origin:c.Origin}
  r.workers,e=newR03Workers(r);if e!=nil{return nil,e}
  return r,nil
 }

@@ -45,7 +45,7 @@ func TestR03PublicOnlyConfigurationAndLifecycle(t *testing.T){
  }{if _,e:=OpenR03Runtime(ctx,bad);e==nil{t.Fatal("invalid configuration accepted")}}
  path:=filepath.Join(t.TempDir(),"config.json")
  raw,_:=json.Marshal(c)
- for _,v:=range [][]byte{append(append([]byte{},raw[:len(raw)-1]...),[]byte(","Mode":"public-only"}")...),append(append([]byte{},raw[:len(raw)-1]...),[]byte(","Bogus":true}")...),append(raw,[]byte("{}")...)}{
+ for _,v:=range [][]byte{append(append([]byte{},raw[:len(raw)-1]...),[]byte(`,"Mode":"public-only"}`)...),append(append([]byte{},raw[:len(raw)-1]...),[]byte(`,"Bogus":true}`)...),append(raw,[]byte("{}")...)}{
   if e=os.WriteFile(path,v,0600);e!=nil{t.Fatal(e)};if _,e=LoadR03Config(path);e==nil{t.Fatal("ambiguous config accepted")}
  }
  listener,e:=net.Listen("tcp","127.0.0.1:0");if e!=nil{t.Fatal(e)}
@@ -147,6 +147,7 @@ func TestR03OperationalCompositionAndIndependentRecovery(t *testing.T){
    if !isToken(auditToken){deny();return};out=C067HTTPSession{Token:auditToken,CSRFToken:csrf,ExpiresAt:expires}
   case "auditor-session":
    if !isToken(auditToken){deny();return};out=C067AuditorSession{SubjectID:"auditor-a",SessionID:"audit-session",Scope:pg.scope,CaseID:"case-a",Role:"auditor",ExpiresAt:expires}
+  case "privacy-ref":out=C075Ref{Kind:"DRAFT",ID:"draft1"}
   case "case-evidence":out=C067EvidenceItem{SourceID:"source-a",EvidenceID:"evidence-a",Digest:Digest([]byte("fixture")),Status:"PARSED_PENDING_REVIEW",ObservedAt:now,PublicCitation:"fixture citation"}
   case "case-revalidate":out=verified
   case "authorize-scheduler":out=verified
@@ -163,10 +164,16 @@ func TestR03OperationalCompositionAndIndependentRecovery(t *testing.T){
   w.Header().Set("Content-Type","application/json");json.NewEncoder(w).Encode(response)
  }))
  provider.TLS=&tls.Config{MinVersion:tls.VersionTLS13,Certificates:[]tls.Certificate{managed.cert(t,authorityServerID,false)},ClientAuth:tls.RequireAndVerifyClientCert,ClientCAs:managed.roots};provider.StartTLS();defer provider.Close()
- cfg:=r03PublicConfig(t);cfg.Mode="operational";cfg.TLSCertificate=scp;cfg.TLSKey=skp;cfg.Origin="https://127.0.0.1"
+ listener,e:=net.Listen("tcp","127.0.0.1:0");if e!=nil{t.Fatal(e)};defer listener.Close()
+ cfg:=r03PublicConfig(t);cfg.Mode="operational";cfg.TLSCertificate=scp;cfg.TLSKey=skp;cfg.Origin="https://"+listener.Addr().String()
  cfg.Operational=&R03OperationalConfig{Scope:pg.scope,Managed:R03Provider{Origin:managed.server.URL,Issuer:managed.config.Issuer,Audience:managed.config.Audience,ClientIdentity:managed.config.ClientIdentity,ServerIdentity:managed.config.ServerIdentity,CAFile:caPath,CertificateFile:mcp,KeyFile:mkp,MinimumGeneration:1},
  Authority:R03Provider{Origin:provider.URL,Issuer:"r03-authority",Audience:"r03-runtime",ClientIdentity:authorityClientID,ServerIdentity:authorityServerID,CAFile:caPath,CertificateFile:acp,KeyFile:akp,MinimumGeneration:1},
  DatabaseHost:u.Hostname(),ManifestAudience:"doobr",PolicyKeyID:"managed-1",PolicyPublicKey:k.PublicKey,ReviewerKeyID:"reviewer-1",ReviewerPublicKey:reviewerPub,ReceiptIssuer:"420Compliance",ReceiptKeyID:"receipt-1",ReceiptPublicKey:receiptPub,RecoveryDSNFile:dsnPath,RecoveryIssuer:"recovery-fixture",RecoveryPublicKey:recoveryPub,RecoveryGeneration:2,PublicGuidanceHost:"compliance.example",PollSeconds:2,Sources:[]SourcePolicy{{ID:"fixture-source",URL:"https://example.invalid/official",Host:"example.invalid",MaxBytes:1024,MinInterval:time.Minute,AllowArchive:true}}}
+ // Contradictory or unavailable production dependencies must not construct a runtime.
+ for _,mutate:=range []func(*R03OperationalConfig){func(o *R03OperationalConfig){o.Authority.Origin=o.Managed.Origin},func(o *R03OperationalConfig){o.RecoveryGeneration=0},func(o *R03OperationalConfig){o.PolicyPublicKey=receiptPub},func(o *R03OperationalConfig){o.ReceiptPublicKey=reviewerPub},func(o *R03OperationalConfig){o.Authority.ServerIdentity="spiffe://wrong/authority"}}{
+  bad:=cfg;copyOp:=*cfg.Operational;bad.Operational=&copyOp;mutate(bad.Operational)
+  if opened,e:=OpenR03Runtime(ctx,bad);e==nil{opened.Close();t.Fatal("bad operational configuration accepted")}
+ }
  r,e:=OpenR03Runtime(ctx,cfg);if e!=nil{t.Fatal("operational composition",e)};defer r.Close()
  invoke:=func(method,path,cookie,credential string,body any)*httptest.ResponseRecorder{
   var data []byte;if body!=nil{data,_=json.Marshal(body)}
@@ -187,7 +194,13 @@ func TestR03OperationalCompositionAndIndependentRecovery(t *testing.T){
  want(invoke("GET","/api/v1/review/drafts/draft1","Reviewer",reviewToken,nil),200)
  want(invoke("GET","/api/v1/operator/dashboard","Operator",operatorToken,nil),200)
  want(invoke("POST","/api/v1/operator/release","Operator",operatorToken,nil),403)
- want(invoke("POST","/api/v1/auditor/evidence","Auditor",auditToken,map[string]any{"items":[]C067EvidenceRequest{{SourceID:"source-a",EvidenceID:"evidence-a",Purpose:"LEGAL_AUDIT"}}}),200)
+ auditRequest:=map[string]any{"items":[]C067EvidenceRequest{{SourceID:"source-a",EvidenceID:"evidence-a",Purpose:"LEGAL_AUDIT"}}}
+ want(invoke("POST","/api/v1/auditor/evidence","Auditor",auditToken,auditRequest),403) // no signed retention policy
+ ownerPub,ownerKey,_:=ed25519.GenerateKey(rand.Reader);privacyPub,privacyKey,_:=ed25519.GenerateKey(rand.Reader)
+ retention:=C075Policy{Scope:pg.scope,Kind:"DRAFT",Version:1,RetainDays:30,ApprovalDigest:Digest([]byte("fixture retention")),OwnerID:"owner-a",ReviewerID:"privacy-reviewer",ExpiresAt:now.Add(time.Hour)}
+ retention.OwnerSignature=ed25519.Sign(ownerKey,c075PolicyBytes(retention));retention.ReviewerSignature=ed25519.Sign(privacyKey,c075PolicyBytes(retention))
+ if e=InstallC075RetentionPolicy(ctx,pg.admin,fence.Scope,retention,C075SignedPolicies{Owners:map[string]ed25519.PublicKey{"owner-a":ownerPub},Reviewers:map[string]ed25519.PublicKey{"privacy-reviewer":privacyPub}});e!=nil{t.Fatal("signed retention fixture",e)}
+ want(invoke("POST","/api/v1/auditor/evidence","Auditor",auditToken,auditRequest),200)
  var stored string;if e=pg.admin.QueryRowContext(ctx,"SELECT document::text FROM compliance_author_versions WHERE draft_id='draft1'").Scan(&stored);e!=nil||strings.Contains(stored,"fixture citation")||!strings.Contains(stored,"ciphertext"){t.Fatal("unprotected private draft",e)}
  if e=pg.admin.QueryRowContext(ctx,"SELECT purpose FROM compliance_auditor_access WHERE evidence_id='evidence-a'").Scan(&stored);e!=nil||strings.Contains(stored,"LEGAL_AUDIT"){t.Fatal("unprotected audit log",e)}
  for _,m:=range []int32{1,2,3,4,5,6}{mode.Store(m);want(invoke("GET","/health/ready","","",nil),503)}
@@ -225,5 +238,9 @@ func TestR03OperationalCompositionAndIndependentRecovery(t *testing.T){
  // Revoked release, despite a live process and intact application database.
  if _,e=recAdmin.DB.ExecContext(ctx,"DELETE FROM public.c076_release_permits WHERE scope=$1",fence.Scope);e!=nil{t.Fatal(e)}
  want(invoke("GET","/health/live","","",nil),200);want(invoke("GET","/health/ready","","",nil),503);want(invoke("GET","/private/author","Author",authorToken,nil),503)
+ liveCtx,stopLive:=context.WithCancel(ctx);defer stopLive();done:=make(chan error,1);go func(){done<-r.serve(liveCtx,listener)}()
+ httpClient:=&http.Client{Transport:&http.Transport{TLSClientConfig:&tls.Config{MinVersion:tls.VersionTLS13,RootCAs:managed.roots}},Timeout:5*time.Second}
+ for _,v:=range []struct{path string;code int}{{"/health/live",200},{"/health/ready",503},{"/private/author",503}}{response,e:=httpClient.Get(cfg.Origin+v.path);if e!=nil{t.Fatal("actual TLS server",e)};response.Body.Close();if response.StatusCode!=v.code{t.Fatal("actual TLS route",v.path,response.StatusCode)}}
+ stopLive();select{case e=<-done:if e!=nil{t.Fatal("operational shutdown",e)};case <-time.After(6*time.Second):t.Fatal("operational shutdown deadline")}
  t.Log("PASS: protected PostgreSQL, independent cluster and release, authenticated mTLS authority, real evaluator and remote signature, private routes, encrypted author/audit, durable collection/activation/outbox, cold restart, revoked permit")
 }

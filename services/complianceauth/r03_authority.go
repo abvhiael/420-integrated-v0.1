@@ -81,6 +81,9 @@ func(b *r03Broker) Inspect(context.Context,C064AuthorScope,string,string)(C067Ev
 func(b *r03Broker) InspectForCase(ctx context.Context,a C067AuditorSession,source,id,purpose string)(C067EvidenceItem,error){
  if a.Scope!=b.scope{return C067EvidenceItem{},ErrUnauthorized};return r03Call[C067EvidenceItem](ctx,b,"case-evidence",struct{Session C067AuditorSession;Source,ID,Purpose string}{a,source,id,purpose})
 }
+func(b *r03Broker) PrivacyRef(ctx context.Context,s C064AuthorScope,source,id string)(C075Ref,error){
+ if s!=b.scope{return C075Ref{},ErrUnauthorized};v,e:=r03Call[C075Ref](ctx,b,"privacy-ref",struct{Source,ID string}{source,id});if e!=nil||!c075Ref(v,false){return C075Ref{},ErrUnauthorized};return v,nil
+}
 func(b *r03Broker) RevalidateCase(ctx context.Context,a C067AuditorSession,source,id,purpose string)error{
  if a.Scope!=b.scope{return ErrUnauthorized};return b.verify(ctx,"case-revalidate",struct{Session C067AuditorSession;Source,ID,Purpose string}{a,source,id,purpose})
 }
@@ -123,4 +126,16 @@ func(a r03EvalAuthority) VerifyEvidenceContext(ctx context.Context,r EvaluationR
  token,_:=ctx.Value(r03TokenKey{}).(string)
  if token==""||r.TenantID!=a.b.scope.Tenant{return Evidence{},ErrUnauthorized}
  return r03Call[Evidence](ctx,a.b,"verify-evidence",struct{Token string;Request EvaluationRequest;Now time.Time}{token,r,now})
+}
+
+// Compose the canonical local retention/tombstone/hold gate with the independently
+// authenticated external case repository. Neither check may substitute for the other.
+type r03CaseRepository struct{ local C075AuditorRepository; broker *r03Broker }
+func(r r03CaseRepository)Inspect(context.Context,C064AuthorScope,string,string)(C067EvidenceItem,error){return C067EvidenceItem{},ErrUnauthorized}
+func(r r03CaseRepository)InspectForCase(ctx context.Context,a C067AuditorSession,source,id,purpose string)(C067EvidenceItem,error){
+ if r.local.CheckCase(ctx,a,source,id,purpose)!=nil{return C067EvidenceItem{},ErrC075Denied}
+ item,e:=r.broker.InspectForCase(ctx,a,source,id,purpose);if e!=nil||r.RevalidateCase(ctx,a,source,id,purpose)!=nil{return C067EvidenceItem{},ErrC075Denied};return item,nil
+}
+func(r r03CaseRepository)RevalidateCase(ctx context.Context,a C067AuditorSession,source,id,purpose string)error{
+ if r.local.CheckCase(ctx,a,source,id,purpose)!=nil||r.broker.RevalidateCase(ctx,a,source,id,purpose)!=nil||r.local.CheckCase(ctx,a,source,id,purpose)!=nil{return ErrC075Denied};return nil
 }

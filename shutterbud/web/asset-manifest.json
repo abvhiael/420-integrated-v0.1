@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "source": {
+    "name": "Vintage ShutterBud Filmstrip Poster.png",
+    "selection": "Owner-selected full-size artwork, December 22 2026; bottom row second from left.",
+    "width": 1536,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "dbf4e7fc1f2d4c958221a306a6974c33badbf4d97daa6fa8b7ddb6a392e88ce5",
+    "size": 3614557,
+    "retention": "Original remains in owner's Library; published derivative retains selected composition, downsampled to 180x120 with rounded transparent corners. Original bytes not included in repository."
+  },
+  "budget": {
+    "totalBytes": 32768,
+    "maxAssetBytes": 16384,
+    "publicationBytes": 150000
+  },
+  "assets": [
+    {
+      "file": "logo.webp",
+      "width": 180,
+      "height": 120,
+      "sha256": "2baec067db8d25298f718ec07ae21403784b66f4431c5df0d74982580a851fb6",
+      "bytes": 4130,
+      "transparent": true,
+      "role": "Selected logo badge"
+    },
+    {
+      "file": "film-icon.svg",
+      "width": 192,
+      "height": 192,
+      "bytes": 1011,
+      "transparent": true,
+      "role": "Independent derived branding"
+    },
+    {
+      "file": "favicon.svg",
+      "width": 32,
+      "height": 32,
+      "bytes": 1009,
+      "transparent": true,
+      "role": "Independent derived branding"
+    },
+    {
+      "file": "wordmark.svg",
+      "width": 480,
+      "height": 104,
+      "bytes": 363,
+      "transparent": true,
+      "role": "Independent derived branding"
+    },
+    {
+      "file": "golden-hour.svg",
+      "width": 240,
+      "height": 180,
+      "bytes": 453,
+      "transparent": false,
+      "role": "Illustrative sample artwork"
+    },
+    {
+      "file": "botanical.svg",
+      "width": 240,
+      "height": 180,
+      "bytes": 619,
+      "transparent": false,
+      "role": "Illustrative sample artwork"
+    },
+    {
+      "file": "mountain-light.svg",
+      "width": 240,
+      "height": 180,
+      "bytes": 480,
+      "transparent": false,
+      "role": "Illustrative sample artwork"
+    }
+  ]
+}

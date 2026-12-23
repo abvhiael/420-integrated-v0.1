@@ -79,3 +79,12 @@ CREATE FUNCTION shutterbud.gallery_visible(gid uuid,viewer text) RETURNS boolean
  LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,shutterbud AS $$
  SELECT COALESCE((SELECT EXISTS(SELECT 1 FROM shutterbud.profiles v WHERE v.subject=viewer AND v.status='active') AND shutterbud.can_view(g.owner,viewer) AND (g.owner=viewer OR g.audience='public' OR (g.audience='followers' AND EXISTS(SELECT 1 FROM shutterbud.follows f WHERE f.actor=viewer AND f.target=g.owner AND f.state='accepted'))) FROM shutterbud.galleries g WHERE g.id=gid),false)
  $$;
+
+-- SQL function arguments must be positional: unqualified actor/target in the
+-- controls subquery resolve to columns of controls rather than function inputs.
+-- Keep the qualified SB-04 migration immutable; repair on version 003 upgrade.
+CREATE OR REPLACE FUNCTION shutterbud.can_interact(actor text,target text) RETURNS boolean
+ LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,shutterbud AS $$
+ SELECT shutterbud.can_view($2,$1) AND EXISTS(SELECT 1 FROM shutterbud.profiles p WHERE p.subject=$1 AND p.status='active')
+ AND NOT EXISTS(SELECT 1 FROM shutterbud.controls c WHERE c.actor=$2 AND c.target=$1 AND c.kind='restrict')
+ $$;

@@ -181,8 +181,17 @@ func TestSB05ActualPublishing(t *testing.T){
  if get(a,"galleries/"+sheet)["kind"]!="contact-sheet"{t.Fatal("contact sheet")}
  // Withdraw collaborator and restrict/block; enforce privacy immediately on all projections and mutations.
  command(b,"decline-invite",obj{"post":p},200)
- social(a,"restrict",hb,200);command(b,"comment",obj{"post":p,"body":"restricted"},404);command(b,"like",obj{"post":p},404)
+ social(a,"restrict",hb,200)
+ var forward,reverse bool
+ checkDirection:=func(wantForward,wantReverse bool){t.Helper();if e:=admin.QueryRow("SELECT shutterbud.can_interact(b.subject,a.subject),shutterbud.can_interact(a.subject,b.subject) FROM shutterbud.profiles a,shutterbud.profiles b WHERE a.handle=$1 AND b.handle=$2",ha,hb).Scan(&forward,&reverse);e!=nil||forward!=wantForward||reverse!=wantReverse{t.Fatalf("directional restriction: restricted-to-owner=%v owner-to-restricted=%v error=%v",forward,reverse,e)}}
+ checkDirection(false,true)
+ command(b,"comment",obj{"post":p,"body":"restricted"},404)
+ command(b,"like",obj{"post":p},404)
+ command(b,"save",obj{"post":p},404)
+ command(b,"collect",obj{"post":p,"object":collection},404)
+ if len(post(a,p)["comments"].([]any))!=2||post(a,p)["likes"]!=float64(1){t.Fatal("denied interaction changed engagement")}
  social(a,"unrestrict",hb,200)
+ checkDirection(true,true)
  social(a,"block",hb,200);want(call("GET",prefix+"posts/"+p,b,""),404);want(call("GET",prefix+"posts/"+p+"/image/1",b,""),404);want(call("GET",prefix+"galleries/"+roll,b,""),404)
  if contains(list(b,"saves"),p)||len(get(b,"collections/"+collection)["posts"].([]any))!=0{t.Fatal("blocked saved content")}
  social(a,"unblock",hb,200)

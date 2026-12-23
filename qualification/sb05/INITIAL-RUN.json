@@ -1,0 +1,15 @@
+{
+  "head": "7b977e7845f9387030c42d5a19564e670d8722fb",
+  "workflow": 51454137281,
+  "job": 159002778445,
+  "conclusion": "failure",
+  "artifact": 17714400494,
+  "sha256": "4574508879a924fe7bd9f486044d00a672ec95ef102948265524f24fbea63abc",
+  "passed": [
+    "unit tests",
+    "backend build",
+    "JS/Python syntax"
+  ],
+  "failed": "line 184 restriction assertion expected 404 got 200",
+  "cause": "SQL actor/target argument shadowing by controls columns; fix in migration 003, preserve migration 002"
+}

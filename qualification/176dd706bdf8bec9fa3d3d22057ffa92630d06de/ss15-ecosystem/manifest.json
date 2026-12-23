@@ -1,0 +1,27 @@
+{
+  "source": "176dd706bdf8bec9fa3d3d22057ffa92630d06de",
+  "run": 51239145953,
+  "artifacts": [
+    {
+      "id": "17624076503",
+      "name": "ss15-registry",
+      "sha256": "de46bf1ae4336cf40d7092f9dfdf484bac1bbc28bbb1fe93ade8cfe00fa8833e"
+    },
+    {
+      "id": "17623811269",
+      "name": "ss15-projection",
+      "sha256": "594c61a506fe378177a08e4f25367be72bced8079911d9d084a681a964ab7406"
+    },
+    {
+      "id": "17623304056",
+      "name": "ss15-publication",
+      "sha256": "213cf5db25727cfc0b06a14cdf0a78158f87be13c9ccc0e6e10e075347cb0b29"
+    }
+  ],
+  "verification": [
+    "GitHub API digest",
+    "ZIP CRC",
+    "internal SHA256SUMS",
+    "source binding"
+  ]
+}

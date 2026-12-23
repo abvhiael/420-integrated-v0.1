@@ -1,0 +1,13 @@
+{
+  "source": "50d189d58b3ec8362efd08ca4f1b41a54b7d7d97",
+  "run": 51229613506,
+  "artifactId": 17619473923,
+  "sha256": "ad9c2fc2346ed02ae6565170b24fb898f51622baa7e5369c8c80807c0763a4f1",
+  "encoding": "base64 original ZIP bytes",
+  "verified": [
+    "API digest",
+    "ZIP CRC",
+    "internal checksums",
+    "source binding"
+  ]
+}

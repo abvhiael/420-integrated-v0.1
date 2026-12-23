@@ -1,0 +1,40 @@
+{
+  "baseline": "be9f7e808159d8c3706e8ddc8b11f17e3d5509a5",
+  "sources": [
+    {
+      "path": "docs/smoke-signals/SMOKESIGNALS-ARCHITECTURE.md",
+      "blob": "e30cdd1fba1029ad7d7f3455724da5a1d2e5ddaa",
+      "decision": "Independent post-Genesis application, 420ID, app-owned records; no inherited registration or grants."
+    },
+    {
+      "path": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md",
+      "blob": "33dc693f37c32b3cef4038657be17d1bb2a9ea68",
+      "decision": "Separate original contribution and opt-in sponsor attention lanes; canonical reward pool/treasury; global duplicate admission."
+    },
+    {
+      "path": "smoke-signals/web/core/identity.mjs",
+      "blob": "92154d9605cac889aee82ef0e82eac32b2584a47",
+      "decision": "Inert identity and capabilities until qualification."
+    },
+    {
+      "path": "services/smoke-signals/profile.go",
+      "blob": "2ecec99c4d0fe985ef28b6303fc0adc445a78628",
+      "decision": "App-bound origin/ID, confidential gateway, server normalization and app-scoped persistence."
+    },
+    {
+      "path": "docs/BONG-GOGGLES-BG-19.md",
+      "blob": "6006769f466159b76cd6eac8bff8a37b393bdea3",
+      "decision": "UI presents canonical state and explicit transaction intents; no second economic authority."
+    },
+    {
+      "path": "bong-goggles/web/core/account-social.js",
+      "blob": "649bce47575161c294f288b51c3d31b851d34a87",
+      "decision": "Wallet-independent account client with same-origin credentials, strict route admission and no automatic write retry."
+    },
+    {
+      "path": "bong-goggles/cloudflare/social-proxy/README.md",
+      "blob": "0d76d1249e8bc588a95c0a4be90a8aed38c9e92b",
+      "decision": "Cloudflare to Render authenticated ingress, separate edge credential and canonical host binding."
+    }
+  ]
+}

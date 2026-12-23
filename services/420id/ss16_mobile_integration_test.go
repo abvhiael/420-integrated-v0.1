@@ -17,8 +17,6 @@ import(
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
  ss "github.com/420integrated/420-integrated/services/smoke-signals"
 )
-type ssTransport func(*http.Request)(*http.Response,error)
-func(f ssTransport)RoundTrip(r *http.Request)(*http.Response,error){return f(r)}
 func TestSS16ActualNativeSessionAndRecovery(t *testing.T){
  ctx:=context.Background();db:=sessionDB(t);if e:=gateway.Migrate(ctx,db);e!=nil{t.Fatal(e)};if e:=ss.Migrate(ctx,db);e!=nil{t.Fatal(e)}
  store,e:=NewStore(db,[]string{"bong-goggles",ss.AppID});if e!=nil{t.Fatal(e)};mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}

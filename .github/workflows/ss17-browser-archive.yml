@@ -1,0 +1,75 @@
+name: SS-17 retain final Chromium evidence only
+on:
+  push:
+    branches: ['archive/ss17-initial-evidence']
+    paths: ['.github/workflows/ss17-browser-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Verify and archive original browser ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/ss17-security/final
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile
+          base=pathlib.Path("qualification/ss17-security/final")
+          aid=17693976146;run=51405390282
+          source="6ea4123881f807608e1c6aebc3c52a3455db568e"
+          digest="623d21fd5caf2f8d129659312638f226fbcc0af340c79d4af5314efcdaa06c5d";size=1324
+          endpoint=f"repos/{os.environ['REPO']}/actions/artifacts/{aid}"
+          meta=json.loads(subprocess.check_output(["gh","api",endpoint]))
+          assert meta["id"]==aid and meta["name"]=="ss17-browser-security"
+          assert meta["workflow_run"]["id"]==run and meta["workflow_run"]["head_sha"]==source
+          assert meta["size_in_bytes"]==size and meta["digest"]=="sha256:"+digest
+          raw=subprocess.check_output(["gh","api",endpoint+"/zip"])
+          assert len(raw)==size and hashlib.sha256(raw).hexdigest()==digest
+          path=base/"ss17-browser-security.zip";path.write_bytes(raw)
+          with zipfile.ZipFile(path) as z:
+              assert z.testzip() is None and z.read("source.txt").decode().strip()==source
+              lines=z.read("SHA256SUMS").decode().splitlines()
+              for line in lines:
+                  h,n=line.split(maxsplit=1)
+                  assert hashlib.sha256(z.read(n.lstrip("*").removeprefix("./"))).hexdigest()==h
+              b=json.loads(z.read("browser.json"))
+              assert all(b[k] is True for k in ("actual_http","stored_xss_text_only","csp","guest_no_owner_editor")) and b["dialogs"]==0
+              assert "--- PASS: TestSS04ChromiumPublishing" in z.read("browser-test.txt").decode()
+          blob=subprocess.check_output(["git","hash-object",str(path)],text=True).strip()
+          manifest=[dict(id=aid,name="ss17-browser-security",run=run,source=source,sha256=digest,bytes=size,git_blob=blob,internal_checksums=len(lines),disposition="PASS: actual Chromium persisted XSS, CSP, guest isolation, zero dialogs")]
+          (base/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+          print(json.dumps(manifest,indent=2))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qualification/ss17-security/final
+          git commit -m "SS-17 retain verified final Chromium artifact [skip ci]"
+          git push origin HEAD:qualification-evidence
+          git fetch origin qualification-evidence
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          ref="origin/qualification-evidence"
+          count=checks=0
+          for stage in ("initial","final"):
+              base="qualification/ss17-security/"+stage+"/"
+              manifest=json.loads(subprocess.check_output(["git","show",ref+":"+base+"manifest.json"]))
+              for item in manifest:
+                  path=base+item["name"]+".zip"
+                  raw=subprocess.check_output(["git","show",ref+":"+path])
+                  assert hashlib.sha256(raw).hexdigest()==item["sha256"] and len(raw)==item["bytes"]
+                  assert subprocess.check_output(["git","rev-parse",ref+":"+path],text=True).strip()==item["git_blob"]
+                  count+=1;checks+=item["internal_checksums"]
+          assert count==8
+          print("Independent Git repository readback:",count,"original ZIPs,",checks,"internal checksums")
+          PY
+          git rev-parse origin/qualification-evidence

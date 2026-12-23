@@ -9,7 +9,7 @@ import (
  "time"
 )
 
-type r03Broker struct{ client *C073Client; scope C064AuthorScope; managed *C073Client; durable *C072Store; policyKey,receiptKey string; receiptPublic ed25519.PublicKey }
+type r03Broker struct{ client *C073Client; scope C064AuthorScope; managed *C073Client; durable *C072Store; policyKey,receiptKey string; receiptPublic ed25519.PublicKey; services R08ServiceConfig }
 type r03Request struct { Nonce,Operation,Audience,Environment,Workload string; Scope C064AuthorScope; Input json.RawMessage }
 type r03Response struct { Nonce,Operation,Issuer,Audience,Environment,Workload string; Scope C064AuthorScope; InputDigest string; Generation uint64; ExpiresAt time.Time; Output json.RawMessage }
 func r03Call[T any](ctx context.Context,b *r03Broker,op string,input any)(T,error){
@@ -39,7 +39,7 @@ func(b *r03Broker) AuthorizeEvaluation(ctx context.Context,token,tenant string)(
 func(b *r03Broker) AuthorizeService(ctx context.Context,token string,s R06ServiceScope)(context.Context,R06ServiceIdentity,error){
  if b==nil||s.Tenant!=b.scope.Tenant||!c073Token([]byte(token))||!digestValid(s.Binding){return nil,R06ServiceIdentity{},ErrUnauthorized}
  if (s.Route=="evaluate"&&s.Audience!="420compliance-evaluate")||(s.Route=="doobr-decision"&&s.Audience!="doobr")||(s.Route=="doobr-regional"&&s.Audience!="doobr-regional")||(s.Route!="evaluate"&&s.Route!="doobr-decision"&&s.Route!="doobr-regional"){return nil,R06ServiceIdentity{},ErrUnauthorized}
- id,e:=r03Call[R06ServiceIdentity](ctx,b,"authorize-service",struct{Token string;Scope R06ServiceScope}{token,s});if e!=nil||!r06IdentityValid(id,s,time.Now().UTC()){return nil,R06ServiceIdentity{},ErrUnauthorized}
+ id,e:=r03Call[R06ServiceIdentity](ctx,b,"authorize-service",struct{Token string;Scope R06ServiceScope}{token,s});if e!=nil||!r06IdentityValid(id,s,time.Now().UTC())||b.r08Authorize(ctx,"service-identity",struct{CredentialDigest string;Scope R06ServiceScope}{Digest([]byte(token)),s},id)!=nil{return nil,R06ServiceIdentity{},ErrUnauthorized}
  return context.WithValue(ctx,r03TokenKey{},token),id,nil
 }
 func(b *r03Broker) Approval(ctx context.Context,old,next PublicationFence)(PublicationApproval,error){
@@ -107,14 +107,16 @@ func(b *r03Broker) ResolveDOOBr(ctx context.Context,r RM06Request,now time.Time)
 }
 func(b *r03Broker) VerifyDOOBrOperation(ctx context.Context,r RM06Request,f PublicationFence,now time.Time)error{
  token,_:=ctx.Value(r03TokenKey{}).(string);if token==""||r.TenantID!=b.scope.Tenant{return ErrUnauthorized}
- return b.verify(ctx,"verify-doobr-operation",struct{Token string;Request RM06Request;Fence PublicationFence;Now time.Time}{token,r,f,now})
+ if b.verify(ctx,"verify-doobr-operation",struct{Token string;Request RM06Request;Fence PublicationFence;Now time.Time}{token,r,f,now})!=nil{return ErrUnauthorized}
+ return b.r08Authorize(ctx,"operation-identity",struct{CredentialDigest string;Request RM06Request;Fence PublicationFence}{Digest([]byte(token)),r,f},struct{Verified bool}{true})
 }
 func(b *r03Broker) VerifyStage(ctx context.Context,r DOOBrStageRequest,now time.Time)error{return b.verify(ctx,"verify-stage",struct{Request DOOBrStageRequest;Now time.Time}{r,now})}
 func(b *r03Broker) VerifySafetyAction(ctx context.Context,r DOOBrRecoveryRequest,state DOOBrRecoveryState,now time.Time)error{return b.verify(ctx,"verify-safety",struct{Request DOOBrRecoveryRequest;State DOOBrRecoveryState;Now time.Time}{r,state,now})}
 func(b *r03Broker) VerifyRegionalDiscovery(ctx context.Context,r RM08RegionRequest,digest string,now time.Time)(RM08RegionEvidence,error){
  token,_:=ctx.Value(r03TokenKey{}).(string);if token==""||r.TenantID!=b.scope.Tenant{return RM08RegionEvidence{},ErrUnauthorized}
  if b.durable==nil{return RM08RegionEvidence{},ErrUnavailable};f,e:=b.durable.Load(ctx,b.durable.PublicationScope);if e!=nil||f.PolicyDigest!=digest||!ValidPublicationFence(f,now){return RM08RegionEvidence{},ErrUnavailable}
- return r03Call[RM08RegionEvidence](ctx,b,"verify-regional-discovery",struct{Token string;Request RM08RegionRequest;Digest string;Now time.Time}{token,r,digest,now})
+ v,e:=r03Call[RM08RegionEvidence](ctx,b,"verify-regional-discovery",struct{Token string;Request RM08RegionRequest;Digest string;Now time.Time}{token,r,digest,now})
+ if e!=nil||b.r08Authorize(ctx,"regional-discovery",struct{CredentialDigest string;Request RM08RegionRequest;Fence PublicationFence}{Digest([]byte(token)),r,f},v)!=nil{return RM08RegionEvidence{},ErrUnauthorized};return v,nil
 }
 func(b *r03Broker) PublicKey(ctx context.Context,key string)(ed25519.PublicKey,error){
  if key!=b.receiptKey{return nil,ErrUnauthorized}
@@ -125,7 +127,12 @@ func(b *r03Broker) Sign(ctx context.Context,key string,payload []byte)([]byte,er
  v,e:=r03Call[struct{Signature []byte}](ctx,b,"sign-receipt",struct{Key string;Payload []byte}{key,payload})
  if e!=nil||!ed25519.Verify(b.receiptPublic,payload,v.Signature){return nil,ErrUnauthorized};if _,e=b.PublicKey(ctx,key);e!=nil{return nil,e};return v.Signature,nil
 }
-func(b *r03Broker) SendInvalidation(ctx context.Context,subscriber string,event ComplianceImpactEvent)error{return b.verify(ctx,"deliver-invalidation",struct{Subscriber string;Event ComplianceImpactEvent}{subscriber,event})}
+func(b *r03Broker) SendInvalidation(ctx context.Context,subscriber string,event ComplianceImpactEvent)error{
+ if b==nil||!c051Scope(subscriber)||event.KeyID!=b.receiptKey||!VerifyComplianceImpact(event,b.receiptPublic)||event.RevocationEpoch==0||event.IssuedAt.After(time.Now().UTC()){return ErrImpactUnavailable}
+ q,e:=b.r08Request("invalidation-delivery",struct{Subscriber string;Event ComplianceImpactEvent}{subscriber,event},struct{Acknowledged bool}{true});if e!=nil{return ErrImpactUnavailable}
+ proof,e:=r03Call[r08Bundle](ctx,b,"deliver-invalidation",q)
+ if e!=nil||!r08Verify(b.services,q,proof,time.Now().UTC())||ctx.Err()!=nil{return ErrImpactUnavailable};return nil
+}
 type r03EvalAuthority struct{b *r03Broker; trust Trust}
 func(a r03EvalAuthority) VerifyApproval(string,string,string,time.Time)error{return ErrUnauthorized}
 func(a r03EvalAuthority) VerifyEvidence(EvaluationRequest,time.Time)(Evidence,error){return Evidence{},ErrUnauthorized}
@@ -138,7 +145,10 @@ func(a r03EvalAuthority) VerifyApprovalContext(ctx context.Context,policy,review
 func(a r03EvalAuthority) VerifyEvidenceContext(ctx context.Context,r EvaluationRequest,now time.Time)(Evidence,error){
  token,_:=ctx.Value(r03TokenKey{}).(string)
  if token==""||r.TenantID!=a.b.scope.Tenant{return Evidence{},ErrUnauthorized}
- return r03Call[Evidence](ctx,a.b,"verify-evidence",struct{Token string;Request EvaluationRequest;Now time.Time}{token,r,now})
+ binding,ok:=ctx.Value(r06IdentityKey{}).(r06IdentityState)
+ if !ok||binding.identity.Scope.Tenant!=r.TenantID||!digestValid(binding.identity.Scope.Binding)||!time.Now().UTC().Before(binding.identity.ExpiresAt){return Evidence{},ErrUnauthorized}
+ v,e:=r03Call[Evidence](ctx,a.b,"verify-evidence",struct{Token string;Request EvaluationRequest;Now time.Time}{token,r,now})
+ if e!=nil||r08Digest(v)!=r.FactsDigest||a.b.r08Authorize(ctx,r08EvidencePurpose(r.Action),struct{CredentialDigest string;Service R06ServiceIdentity;Request EvaluationRequest}{Digest([]byte(token)),binding.identity,r},v)!=nil{return Evidence{},ErrUnauthorized};return v,nil
 }
 
 // Compose the canonical local retention/tombstone/hold gate with the independently

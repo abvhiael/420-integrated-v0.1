@@ -28,6 +28,10 @@ func TestC0510PayWalletBoundary(t *testing.T){
  {"missing policy",func(x *BoundDecisionReceipt,t,o,au,w,st,f *string){x.PolicyDigest=""}},
  }
  for _,tc:=range cases{x:=r;tenant,op,audience,work,stage,facts:="tenant","order","Pay","PAY_CAPTURE","PAYMENT",digest;tc.change(&x,&tenant,&op,&audience,&work,&stage,&facts);if _,err:=bind(x,tenant,op,audience,work,stage,facts);err==nil{t.Fatalf("%s bypass",tc.name)}}
+ swapped:=r;swapped.Audience="Wallet"
+ if _,e:=bind(swapped,"tenant","order","Wallet","PAY_CAPTURE","PAYMENT",digest);e==nil{t.Fatal("Wallet audience captured Pay action")}
+ swapped=r;swapped.Action="WALLET_PRESENT"
+ if _,e:=bind(swapped,"tenant","order","Pay","WALLET_PRESENT","PAYMENT",digest);e==nil{t.Fatal("Pay audience obtained Wallet consent reference")}
  a.deny=true
  if _,err:=bind(r,"tenant","order","Pay","PAY_CAPTURE","PAYMENT",digest);!errors.Is(err,ErrPaymentReferenceDenied){t.Fatal("current policy denial bypass")}
  if _,err:=BindPaymentWorkflowReference(context.Background(),r,"tenant","order","Pay","PAY_CAPTURE","PAYMENT",digest,nil,now);err==nil{t.Fatal("missing authority allowed")}

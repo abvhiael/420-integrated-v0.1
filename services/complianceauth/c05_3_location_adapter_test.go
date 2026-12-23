@@ -14,7 +14,7 @@ func TestC053LocationMapsPrivacyAndAuthority(t *testing.T){
  now:=time.Date(2026,10,11,19,0,0,0,time.UTC)
  e:=LocationApplicabilityEvidence{TenantID:"tenant",OperationRef:"order",Jurisdiction:"BC",CoarseRegion:"BC",PrivateAddressRef:"private-ref",PlaceID:"verified-place",AddressValidated:true,PlaceAssociationAuthorized:true,JurisdictionReviewed:true,SourceExpiresAt:now.Add(time.Hour)}
  evaluate:=func(ev LocationApplicabilityEvidence,exact bool)(LocationApplicability,error){return (LocationApplicabilityAdapter{Resolver:c053Resolver{evidence:ev}}).Evaluate(context.Background(),"tenant","order",exact,now)}
- r,err:=evaluate(e,true);if err!=nil||r.Outcome!="CANDIDATE_REVIEW_REQUIRED"||r.Region!="BC"{t.Fatalf("valid scoped evidence %+v %v",r,err)}
+ r,err:=evaluate(e,true);if err!=nil||r.Outcome!="CANDIDATE_REVIEW_REQUIRED"||r.Region!="BC"||r.EvidenceDigest!=r08Digest(e){t.Fatalf("valid scoped evidence %+v %v",r,err)}
  payload,_:=json.Marshal(r);if strings.Contains(string(payload),"private-ref")||strings.Contains(string(payload),"verified-place")||strings.Contains(string(payload),"order"){t.Fatalf("private location leaked: %s",payload)}
  cases:=[]struct{name string;change func(*LocationApplicabilityEvidence)}{
   {"GPS-only",func(x *LocationApplicabilityEvidence){x.GPSOnly=true}},

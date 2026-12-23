@@ -38,6 +38,8 @@ func TestC059SignedOutboxInvalidationAndRecovery(t *testing.T){
  if err:=PublishComplianceImpact(context.Background(),store2,forged,[]string{"Travel"},pub);err==nil{t.Fatal("forgery published")}
  fence:=PublicationFence{Scope:"BC",Sequence:2,RevocationEpoch:1,PolicyDigest:signed.PolicyDigest}
  if err:=ConsumeComplianceImpact(context.Background(),signed,pub,c059Policy{f:fence});err!=nil{t.Fatal(err)}
+ wrongScope:=fence;wrongScope.Scope="ON";if err:=ConsumeComplianceImpact(context.Background(),signed,pub,c059Policy{f:wrongScope});err==nil{t.Fatal("cross scope invalidation accepted")}
+ zeroEpoch:=event;zeroEpoch.RevocationEpoch=0;if _,e:=SignComplianceImpact(zeroEpoch,secret);e==nil{t.Fatal("zero revocation epoch signed")}
  stale:=fence;stale.Sequence=1
  if err:=ConsumeComplianceImpact(context.Background(),signed,pub,c059Policy{f:stale});err==nil{t.Fatal("stale canonical read accepted")}
  if err:=ConsumeComplianceImpact(context.Background(),signed,pub,c059Policy{err:errors.New("offline")});err==nil{t.Fatal("provider outage fail open")}

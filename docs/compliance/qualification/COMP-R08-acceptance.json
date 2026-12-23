@@ -1,0 +1,173 @@
+{
+  "schema": "420compliance-comp-r08-acceptance/v1",
+  "milestone": "COMP-R08",
+  "status": "QUALIFIED_CONTROLLED_CANONICAL_SERVICE_BOUNDARY",
+  "scope": "CONTROLLED_REPOSITORY_CANONICAL_SERVICE_BOUNDARY",
+  "qualified_sha": "f99528217823715217d2bb11bd09f419250ab0e4",
+  "criteria": [
+    {
+      "id": "R08-Q01",
+      "integration": "Identity",
+      "criterion": "Scoped service and human identities, delegation and current revocation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R08 signature matrix, R03 actual mTLS service/human proof binding; R07 retained role separation and exact session/delegation guard."
+    },
+    {
+      "id": "R08-Q02",
+      "integration": "Verify",
+      "criterion": "Independent credential and evidence integrity",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C052 distinct origin/issuer, strict bounded JSON and revocation; R08 independently signed exact evaluated evidence; runtime denial when provider evidence fails. Real Verify bytecode correspondence is not legal credential approval."
+    },
+    {
+      "id": "R08-Q03",
+      "integration": "Registry",
+      "criterion": "Canonical service/version resolution",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R08 exact active service ID, pinned version, manifest and key digest; independent Registry signature; stale/mismatched/alias rejection; static Registry ABI/events and source closure. No direct chain read asserted."
+    },
+    {
+      "id": "R08-Q04",
+      "integration": "Location",
+      "criterion": "Trusted jurisdiction and geographic evidence",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C053 exact private location evidence digest; R08 canonical Location service ID from location/model; actual regional broker proof and denied revoked provider; RM08 standalone receipt regression retained."
+    },
+    {
+      "id": "R08-Q05",
+      "integration": "Wallet",
+      "criterion": "Signature and consent authority separation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R08 Wallet-specific independent proof for payment references and C0510 cross-audience denial; no Compliance key custody, capability grant or transaction signing."
+    },
+    {
+      "id": "R08-Q06",
+      "integration": "Pay",
+      "criterion": "No Compliance-issued payment authorization",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C0510 informational audience-specific reference; R03 actual payment proof path and revoked Pay/Wallet denial; no executable payment permission."
+    },
+    {
+      "id": "R08-Q07",
+      "integration": "Governance",
+      "criterion": "No regulatory-policy override",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "R08 allowlisted independent service purposes and distinct trust keys; R07 identity separation and independent legal review retained; governance is not a credential or evidence signer."
+    },
+    {
+      "id": "R08-Q08",
+      "integration": "Notifications",
+      "criterion": "Authenticated change and invalidation transport",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "C059 signed event, exact scope/epoch, durable recovery; R03 exact event/subscriber acknowledgement signed by independent Notifications provider; no authority conferred by event."
+    }
+  ],
+  "qualification": {
+    "distinct_top_level": 15,
+    "subtests": 239,
+    "required_failed": 0,
+    "required_skipped": 0,
+    "initial": {
+      "sha": "507acfc92638b67178210bb17c930561bf5a0edf",
+      "run": 51435033481,
+      "job": 158937506048,
+      "artifact": 17704383718,
+      "conclusion": "failure",
+      "passing_top_level": 13,
+      "passing_subtests": 239,
+      "failed_test": "TestC052ProviderBoundariesRevocationAndPrivacy",
+      "omitted_test": "TestC053LocationMapsPrivacyAndAuthority",
+      "zip_sha256": "6a183c73b251fdc4b7e264deaae819fdd2648051c45cdde1348d72896cb2dfa1"
+    },
+    "final": {
+      "run": 51436215401,
+      "job": 158941566115,
+      "artifact": 17705044246,
+      "conclusion": "success",
+      "top_level": 8,
+      "subtests": 98,
+      "zip_sha256": "a979d9bd0ad0b8a290c272babda19d720251f8dc6f298ae04be712485e54f9f3"
+    },
+    "inherited": {
+      "from_run": 51435033481,
+      "top_level": 7,
+      "subtests": 141,
+      "scope": "Unaffected standalone Level 2, durable activation, R06 wire and issuance, R07 role separation, RM06/RM08 regression paths only. Exact named tests and candidate diff retained."
+    },
+    "archive": {
+      "commit": "96b90ee4e3be33a9635afc118684c6c5bbfba2e2",
+      "path": "qualification/f99528217823715217d2bb11bd09f419250ab0e4/comp-r08",
+      "retention_run": 51436756880,
+      "retention_job": 158943490841,
+      "internal_checksums": 16,
+      "outer_checksums": 30,
+      "independent_zip_readback": "BOTH_SHA256_MATCH",
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "architecture": {
+    "source_closure_files": 61,
+    "canonical_anchors": {
+      "Governance420": {
+        "address": "0x0000000000000000000000000000000000000437",
+        "artifact": "contracts/artifacts/Governance420.json",
+        "artifact_sha256": "6d3751931417ff910d2d6fceeabacf29e313327b817f7d64c0033e4c1b2d8399",
+        "current_source_blob": "e7f3f4e822f9addf8373aade670f02edf5670072",
+        "manifest_runtime_hash": "0xa24c01291937a88fbb95466a97b82def07f30d4a9d405a9ad337cb701a42ff04",
+        "recorded_source_blob": "e7f3f4e822f9addf8373aade670f02edf5670072"
+      },
+      "GovernanceTimelock": {
+        "address": "0x0000000000000000000000000000000000000429",
+        "artifact": "contracts/artifacts/GovernanceTimelock.json",
+        "artifact_sha256": "a805cd33d2aa6e1ce9543419d44b5ac23867ea9c97ee05319e621496f7713885",
+        "current_source_blob": "e972f80fc023baa2e48d2a1a938c0edba11e4437",
+        "manifest_runtime_hash": "0x9f3b61e71f625ee8bc36d62ccfd261aa7d6998bd073e784c1141cb619f777ed4",
+        "recorded_source_blob": "e972f80fc023baa2e48d2a1a938c0edba11e4437"
+      },
+      "Identity420": {
+        "address": "0x0000000000000000000000000000000000000436",
+        "artifact": "contracts/artifacts/Identity420.json",
+        "artifact_sha256": "667123f35965867bc31be2c9603bb123aa99df659351ff28f85e293ee2a002c9",
+        "current_source_blob": "9d6bbfecf6cbb406312138acc735c5390513cd5a",
+        "manifest_runtime_hash": "0xda0fcd565d7aea6590b3e0ec468f7b99af50138b62527e770ca367a57e6cfd86",
+        "recorded_source_blob": "9d6bbfecf6cbb406312138acc735c5390513cd5a"
+      },
+      "ProtocolRegistry": {
+        "address": "0x0000000000000000000000000000000000000434",
+        "artifact": "contracts/artifacts/ProtocolRegistry.json",
+        "artifact_sha256": "82cdf81cbd1caa4699a021d33cda6450ce883a02375bb8e04bf7bb71386e334d",
+        "current_source_blob": "9ab3d53a68b6533978f41e0202e5268f1d615c19",
+        "manifest_runtime_hash": "0x9f9e5f794296cf9faf5f8c8d17cd815f3c19c004a158c15cb61b5a29eaacb330",
+        "recorded_source_blob": "9ab3d53a68b6533978f41e0202e5268f1d615c19"
+      }
+    },
+    "pay_registry_resolved_residents": 9,
+    "local_chain_test": "NOT_APPLICABLE_NO_COMPLIANCE_CHAIN_CALL",
+    "live_chain_verified": false,
+    "inventory": "qualification/f99528217823715217d2bb11bd09f419250ab0e4/comp-r08/final/members/architecture-inventory.json"
+  },
+  "boundaries": {
+    "external_service_implementation_and_provisioning": "Existing independently operated R03 broker must relay real provider/Registry assertions with independently held signing keys. Controlled fixtures certify consuming boundary only; actual external service endpoints, issuer authorization, real credentials, current chain-state resolution and production consent/notification delivery are not certified.",
+    "external_c09_c10": "OPEN",
+    "full_disaster_recovery": "OPEN",
+    "legal_review": "INDEPENDENT_HUMAN_REVIEW_REQUIRED",
+    "policy_activation": false,
+    "production_enabled": false
+  },
+  "ci": {
+    "qualification_runs": [
+      51435033481,
+      51436215401
+    ],
+    "archive_only_run": 51436756880,
+    "manual_dispatches": 0,
+    "unaffected_results_reused": true,
+    "unrelated_github_actions": "NONE_OBSERVED_ON_IMPLEMENTATION_CANDIDATE_PUSHES",
+    "external_workers_builds": "Final candidate reports four unrelated failed external Cloudflare checks: 420-integrated-explorer, doobtube, 420-integrated-status, reeferreview. No connected Cloudflare controls; no cancellation claimed."
+  },
+  "closeout": {
+    "disposition": "QUALIFIED_REPOSITORY_SCOPE_PENDING_MERGE",
+    "next_milestone": "COMP-R09",
+    "production_release": false
+  }
+}

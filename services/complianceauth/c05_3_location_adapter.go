@@ -46,5 +46,5 @@ func (a LocationApplicabilityAdapter) Evaluate(ctx context.Context,tenant,operat
  }
  // Coarse region only: private address, place association and coordinates are
  // never included in the public-safe applicability projection.
- return LocationApplicability{Region:evidence.CoarseRegion,Outcome:"CANDIDATE_REVIEW_REQUIRED",Reason:"LOCATION_SCOPE_VERIFIED_NOT_LEGAL_AUTHORIZATION"},nil
+ return LocationApplicability{Region:evidence.CoarseRegion,Outcome:"CANDIDATE_REVIEW_REQUIRED",Reason:"LOCATION_SCOPE_VERIFIED_NOT_LEGAL_AUTHORIZATION",EvidenceDigest:r08Digest(evidence)},nil
 }

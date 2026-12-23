@@ -55,6 +55,7 @@ type R03OperationalConfig struct{
  Sources []SourcePolicy
  PollSeconds int
  PolicyPreparation *R05RuntimeConfig
+ CanonicalServices R08ServiceConfig
 }
 func r03Origin(s string)bool{u,e:=url.Parse(s);return e==nil&&u.Scheme=="https"&&u.Hostname()!=""&&u.User==nil&&u.Path==""&&u.RawQuery==""&&u.Fragment==""}
 func r03PublicKey(k []byte)bool{if len(k)!=ed25519.PublicKeySize{return false};var any byte;for _,v:=range k{any|=v};return any!=0}
@@ -73,7 +74,7 @@ func(c R03Config) Validate()error{
  if c.Mode!="operational"||c.Operational==nil||!r03Origin(c.Origin)||c.TLSCertificate==""{return ErrR03Config}
  o:=c.Operational
  if !c051Scope(o.Scope.Tenant)||!c051Scope(o.Scope.Domain)||!c051Scope(o.Scope.Jurisdiction)||!r03ProviderValid(o.Managed)||!r03ProviderValid(o.Authority)||o.Managed.Origin==o.Authority.Origin||o.Managed.ServerIdentity==o.Authority.ServerIdentity||o.DatabaseHost==""||strings.ContainsAny(o.DatabaseHost,",/\\ \n\r")||o.ManifestAudience!="doobr"||!c051Scope(o.PolicyKeyID)||!c051Scope(o.ReceiptIssuer)||!c051Scope(o.ReceiptKeyID)||o.PolicyKeyID==o.ReceiptKeyID||!r03PublicKey(o.PolicyPublicKey)||!c051Scope(o.ReviewerKeyID)||o.ReviewerKeyID==o.PolicyKeyID||o.ReviewerKeyID==o.ReceiptKeyID||!r03PublicKey(o.ReviewerPublicKey)||ed25519.PublicKey(o.ReviewerPublicKey).Equal(ed25519.PublicKey(o.PolicyPublicKey))||ed25519.PublicKey(o.ReviewerPublicKey).Equal(ed25519.PublicKey(o.ReceiptPublicKey))||ed25519.PublicKey(o.ReviewerPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||!r03PublicKey(o.ReceiptPublicKey)||!r03PublicKey(o.RecoveryPublicKey)||ed25519.PublicKey(o.PolicyPublicKey).Equal(ed25519.PublicKey(o.ReceiptPublicKey))||ed25519.PublicKey(o.PolicyPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||ed25519.PublicKey(o.ReceiptPublicKey).Equal(ed25519.PublicKey(o.RecoveryPublicKey))||!c051Scope(o.RecoveryIssuer)||o.RecoveryGeneration<2||o.RecoveryGeneration>9223372036854775807||!r03Regular(o.RecoveryDSNFile,true)||!r03Origin("https://"+o.PublicGuidanceHost)||o.PollSeconds<2||o.PollSeconds>60||len(o.Sources)==0||len(o.Sources)>32{return ErrR03Config}
- if !o.PolicyPreparation.valid(o){return ErrR03Config}
+ if !o.PolicyPreparation.valid(o)||!o.CanonicalServices.valid(o.PolicyPublicKey,o.ReviewerPublicKey,o.ReceiptPublicKey,o.RecoveryPublicKey){return ErrR03Config}
  seen:=map[string]bool{}
  for _,p:=range o.Sources{
   // Archive payload is transported as bounded JSON through the authority.
@@ -195,7 +196,7 @@ func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
  o:=c.Operational
  r.managed,e=r03ProviderClient(o.Managed,o);if e!=nil{return nil,ErrR03Dependency}
  r.authority,e=r03ProviderClient(o.Authority,o);if e!=nil{return nil,ErrR03Dependency}
- r.broker=&r03Broker{client:r.authority,scope:o.Scope,managed:r.managed,policyKey:o.PolicyKeyID,receiptKey:o.ReceiptKeyID,receiptPublic:ed25519.PublicKey(o.ReceiptPublicKey)}
+ r.broker=&r03Broker{client:r.authority,scope:o.Scope,managed:r.managed,policyKey:o.PolicyKeyID,receiptKey:o.ReceiptKeyID,receiptPublic:ed25519.PublicKey(o.ReceiptPublicKey),services:o.CanonicalServices}
  if r.broker.verify(ctx,"runtime-readiness",struct{Version string}{"COMP-R03/v1"})!=nil{return nil,ErrR03Dependency}
  credentials,e:=r.managed.read(ctx,"database-credential");if e!=nil{return nil,ErrR03Dependency}
  cipher,e:=NewC073ManagedCipher(ctx,r.managed);if e!=nil{return nil,ErrR03Dependency}

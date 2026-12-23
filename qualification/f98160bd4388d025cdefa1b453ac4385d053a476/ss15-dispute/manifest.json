@@ -1,0 +1,14 @@
+{
+  "run": 51240082653,
+  "source": "f98160bd4388d025cdefa1b453ac4385d053a476",
+  "artifactId": 17622174769,
+  "sha256": "0b4dfa4530fcc0f7190a44d3b0ea257c2f602a5818ad923f433de989b0342c61",
+  "gitBlob": "11c3aacccc5a3b0215d22b8fbd8641f57dab8cc0",
+  "verification": [
+    "GitHub digest",
+    "ZIP CRC",
+    "internal SHA256SUMS",
+    "source",
+    "independent Git blob identity"
+  ]
+}

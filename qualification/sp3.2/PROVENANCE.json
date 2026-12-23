@@ -1,0 +1,41 @@
+{
+  "qualifiedCommit": "c98d520e09b205edf41132ee3c723ca5f3dd1489",
+  "workflowRun": 51439169597,
+  "job": 158951733832,
+  "artifact": 17706478992,
+  "originalZipBytes": 1865,
+  "originalZipSha256": "47cabe09c0d374f84ab53d73211851dab68efa396379dac09687a6b02f0a00ce",
+  "members": [
+    {
+      "name": "sp32-deck-qualification.zip",
+      "gitBlob": "1b58181ad5c2e6d8b375fa3b1b9736962e809054",
+      "sha256": "47cabe09c0d374f84ab53d73211851dab68efa396379dac09687a6b02f0a00ce"
+    },
+    {
+      "name": "go-deck.log",
+      "gitBlob": "1f6f5739db376e42b33b18ec3a4b8b917006e948",
+      "sha256": "0d943b8785bfe54f719be07b05ab7d25edea47aae7c26d3737e2cf08709e3b89"
+    },
+    {
+      "name": "js-deck.log",
+      "gitBlob": "395ed1bfa431f679031a4c68229441a989cddb4d",
+      "sha256": "a8175ca791b50ded75e4251acb83a69d6844c65d9c414d4cdf0d870d73314ccc"
+    },
+    {
+      "name": "SHA256SUMS",
+      "gitBlob": "1b4d98bda753ec7d528f61e54e03ffa0890de893",
+      "sha256": "ba38ac8460401ce25bf3624f2059ace4dcfbf59521a057be4a4e80132d347ddc"
+    },
+    {
+      "name": "SOURCE-SHA256SUMS",
+      "gitBlob": "7a48d3fb0840ebbf0bb067c9be622bb599aee660",
+      "sha256": "0bd44b5a4c94c9093a4bbc4f4da8c570c66430ceffea5ab92ccd99a7e9eddc05"
+    },
+    {
+      "name": "source-sha.txt",
+      "gitBlob": "4910d635ab4bc06c1e5a046b44bb2814649b2f0b",
+      "sha256": "16e9f31c077f229012d21004e8c2099586bf1ccab2ae581c3a70f1ad0c94361e"
+    }
+  ],
+  "verification": "Original artifact downloaded, SHA-256 matched GitHub metadata, ZIP CRC and all four member checksums verified locally. All original bytes retained with independently calculated Git blob IDs. No implementation requalification."
+}

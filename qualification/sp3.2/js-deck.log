@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: canonical manifest, fixture inventory and all SP-1 artwork identities agree
+ok 1 - canonical manifest, fixture inventory and all SP-1 artwork identities agree
+  ---
+  duration_ms: 1.297751
+  type: 'test'
+  ...
+# Subtest: one-card clockwise deal starts left of each of four dealers, no mutation
+ok 2 - one-card clockwise deal starts left of each of four dealers, no mutation
+  ---
+  duration_ms: 0.530033
+  type: 'test'
+  ...
+# Subtest: six seeded deck/deal fixtures and 24 dealer rotations match independent oracle
+ok 3 - six seeded deck/deal fixtures and 24 dealer rotations match independent oracle
+  ---
+  duration_ms: 2.744761
+  type: 'test'
+  ...
+# Subtest: rejection sampling, invalid word/bounds and bounded entropy failure
+ok 4 - rejection sampling, invalid word/bounds and bounded entropy failure
+  ---
+  duration_ms: 0.513388
+  type: 'test'
+  ...
+# Subtest: complete deck integrity rejects missing, duplicate, fabricated, sparse, invalid typed cards
+ok 5 - complete deck integrity rejects missing, duplicate, fabricated, sparse, invalid typed cards
+  ---
+  duration_ms: 0.5041
+  type: 'test'
+  ...
+# Subtest: dealt-hand validation rejects cross-hand duplicates, malformed counts, metadata and first seat
+ok 6 - dealt-hand validation rejects cross-hand duplicates, malformed counts, metadata and first seat
+  ---
+  duration_ms: 0.328049
+  type: 'test'
+  ...
+# Subtest: secure entropy path produces valid fresh decks, deals and rotating dealer cycle
+ok 7 - secure entropy path produces valid fresh decks, deals and rotating dealer cycle
+  ---
+  duration_ms: 10.590817
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 143.799157

@@ -16,8 +16,10 @@ func(h *Handler) disputeContext(ctx context.Context,subject,order string)(Studio
 }
 func(h *Handler) serveEcosystemDispute(w http.ResponseWriter,r *http.Request){
  ctx,cancel:=context.WithTimeout(r.Context(),20*time.Second);defer cancel();subject,e:=h.viewer(r);if e!=nil||subject==""{deny(w,401);return}
+ if e=activeNoticeSubject(ctx,h.db,subject);e!=nil{deny(w,403);return}
  c:=h.ecosystemRegistry;if c==nil||h.commerce==nil{deny(w,503);return}
  if r.Method=="POST"{
+  var restricted bool;if e=h.db.QueryRowContext(ctx,"SELECT smoke_signals.safety_restricted($1)",subject).Scan(&restricted);e!=nil{deny(w,503);return};if restricted{deny(w,403);return}
   if r.Header.Get("Origin")!=Origin||r.URL.RawQuery!=""{deny(w,403);return};var in DisputeIntentRequest;if !strict(r,&in)||!rewardHash.MatchString(in.ClaimHash)||!rewardHash.MatchString(in.RemedyHash)||in.ClaimHash==commerceZero||in.RemedyHash==commerceZero{deny(w,400);return}
   o,p,b,wallet,e:=h.disputeContext(ctx,subject,in.Order);if e!=nil{signalError(w,e);return}
   if p.State=="refunded"{deny(w,403);return}

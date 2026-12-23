@@ -23,6 +23,7 @@ const ss15ZeroAddress="0x0000000000000000000000000000000000000000"
 type RegistryReleasePin struct{ServiceID,Implementation,CodeHash,CodeSHA256,MetadataHash,ManifestHash,DependencyRoot,InterfaceHash string;Version uint32;ComponentType uint8}
 type EcosystemRegistryConfig struct{
  RPC,ChainID,GenesisHash,Registry,RegistryCodeSHA256,AppStoreOrigin string
+ IndexerOrigin,ExplorerOrigin string
  Application RegistryReleasePin
  // Explicit approved extension or Genesis IDs; never infer an address from a name.
  Services map[string]RegistryReleasePin
@@ -52,6 +53,7 @@ func(h *Handler) ConfigureEcosystemRegistryWithRoots(c EcosystemRegistryConfig,r
  if h==nil||h.ecosystemRegistry!=nil||!rewardEndpoint(c.RPC)||!rewardQuantity.MatchString(c.ChainID)||c.ChainID=="0x0"||!rewardHash.MatchString(c.GenesisHash)||!rewardAddress.MatchString(c.Registry)||c.Registry==ss15ZeroAddress||!ecosystemDigest.MatchString(c.RegistryCodeSHA256)||!ecosystemOrigin(c.AppStoreOrigin)||!validReleasePin(c.Application)||c.Application.ServiceID!=SmokeSignalsServiceID||c.Application.ComponentType!=2||len(c.Services)>17{return ErrInvalid}
  // On the actual 420 network use only the canonical ProtocolRegistry address.
  if c.ChainID=="0x1a4"&&c.Registry!="0x0000000000000000000000000000000000000434"{return ErrInvalid}
+ if (c.IndexerOrigin!=""||c.ExplorerOrigin!="")&&(!ecosystemOrigin(c.IndexerOrigin)||!ecosystemOrigin(c.ExplorerOrigin)){return ErrInvalid}
  copied:=map[string]RegistryReleasePin{};seen:=map[string]bool{SmokeSignalsServiceID:true}
  for name,p:=range c.Services{if !ecosystemNames[name]||!validReleasePin(p)||seen[p.ServiceID]{return ErrInvalid};if fixed,ok:=ecosystemCanonicalIDs[name];ok&&p.ServiceID!=fixed{return ErrInvalid};seen[p.ServiceID]=true;copied[name]=p};c.Services=copied
  if c.ArbitrationCaseRegistry!=""||c.PayDisputeDomain!=""||c.ArbitrationCaseCodeSHA256!=""{if c.Services["arbitration"].ServiceID==""||c.Services["pay"].ServiceID==""||!rewardAddress.MatchString(c.ArbitrationCaseRegistry)||c.ArbitrationCaseRegistry==ss15ZeroAddress||!ecosystemDigest.MatchString(c.ArbitrationCaseCodeSHA256)||!rewardHash.MatchString(c.PayDisputeDomain)||c.PayDisputeDomain==commerceZero{return ErrInvalid}}
@@ -93,6 +95,7 @@ func(c *EcosystemRegistryConfig) catalogue(ctx context.Context,v EcosystemReleas
  return p.Active&&p.ServiceID==v.ServiceID&&p.Version==v.Version&&p.Implementation==v.Implementation&&p.CodeHash==v.CodeHash&&p.MetadataHash==v.MetadataHash&&p.ManifestHash==v.ManifestHash&&p.DependencyRoot==v.DependencyRoot&&p.InterfaceHash==v.InterfaceHash&&p.ComponentType==v.ComponentType
 }
 func(h *Handler) serveEcosystem(w http.ResponseWriter,r *http.Request,path string){
+ if path=="ecosystem/transaction"{h.serveEcosystemTransaction(w,r);return}
  if path=="ecosystem/dispute"{h.serveEcosystemDispute(w,r);return}
  if r.Method!="GET"||r.URL.RawQuery!=""{deny(w,400);return};c:=h.ecosystemRegistry;if c==nil{deny(w,503);return}
  ctx,cancel:=context.WithTimeout(r.Context(),10*time.Second);defer cancel()

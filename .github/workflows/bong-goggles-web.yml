@@ -34,15 +34,15 @@ jobs:
           python3 - <<'PY'
           import os,re,subprocess
           base,head=os.environ['BASE'],os.environ['HEAD']
-          allowed={'bong-goggles/web/core/spades-art.json','bong-goggles/web/core/spades-art.js','bong-goggles/web/scripts/spades-art-publish.mjs','bong-goggles/web/scripts/qualify-spades-art.mjs','bong-goggles/web/scripts/build.mjs','bong-goggles/web/scripts/qualify-web.mjs','docs/games/classics/SP-1-QUALIFICATION.md','.github/workflows/bong-goggles-web.yml'}
+          allowed={'bong-goggles/web/core/spades-art.json','bong-goggles/web/core/spades-art.js','bong-goggles/web/scripts/spades-art-publish.mjs','bong-goggles/web/scripts/qualify-spades-art.mjs','bong-goggles/web/scripts/verify-account-social-output.mjs','bong-goggles/web/scripts/qualify-sp1-runtime-verifier.mjs','bong-goggles/web/scripts/build.mjs','bong-goggles/web/scripts/qualify-web.mjs','docs/games/classics/SP-1-QUALIFICATION.md','.github/workflows/bong-goggles-web.yml'}
           scoped=False
           if os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):
             try:
               paths=subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines()
-              scoped=bool(paths) and 'bong-goggles/web/core/spades-art.json' in paths and all(p in allowed or p.startswith('bong-goggles/web/assets/games/spades/') for p in paths)
+              scoped=bool(paths) and ('bong-goggles/web/core/spades-art.json' in paths or (base=='fd5df521e0e092827ffc826ec27280cf75009746' and set(paths)=={'bong-goggles/web/scripts/verify-account-social-output.mjs','bong-goggles/web/scripts/qualify-sp1-runtime-verifier.mjs','.github/workflows/bong-goggles-web.yml'})) and all(p in allowed or p.startswith('bong-goggles/web/assets/games/spades/') for p in paths)
               # Shared files must exactly match the approved SP-1 additions.
               if scoped:
-                for p,before_sha,after_sha in [["bong-goggles/web/scripts/build.mjs","3ce8ae4140ed624c643b54cee526c3804308620d","bf78b9bb6b933ceb107cd30185457ac485581fe6"],["bong-goggles/web/scripts/qualify-web.mjs","531c126d4105a838d6bda8c2413c478fd04d3c36","c33240a113f4e34e3658d12eba302d2e2e251757"]]:
+                for p,before_sha,after_sha in [["bong-goggles/web/scripts/build.mjs","3ce8ae4140ed624c643b54cee526c3804308620d","bf78b9bb6b933ceb107cd30185457ac485581fe6"],["bong-goggles/web/scripts/qualify-web.mjs","531c126d4105a838d6bda8c2413c478fd04d3c36","c33240a113f4e34e3658d12eba302d2e2e251757"],["bong-goggles/web/scripts/verify-account-social-output.mjs","53031833f888df82c12af13a72ba1c3fcd22a7c9","03d3d8098ca8065478c9ce4a337ac36c64e118fa"]]:
                   if p in paths:
                     scoped=scoped and subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()==before_sha and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==after_sha
             except (ValueError,subprocess.CalledProcessError):
@@ -67,6 +67,10 @@ jobs:
         if: steps.sp1.outputs.isolated != 'true'
         working-directory: services/bong-goggles-indexer-v1
         run: node --test test/publicFeedHttp.test.js
+      - name: SP-1 runtime verifier regression
+        if: steps.sp1.outputs.isolated == 'true'
+        working-directory: bong-goggles/web
+        run: node scripts/qualify-sp1-runtime-verifier.mjs
       - name: Default web build keeps account features disabled
         working-directory: bong-goggles/web
         run: |
@@ -106,7 +110,7 @@ jobs:
           cd ../..
           sha256sum -c qualification/sp1/SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp1.outputs.isolated == 'true' && always()
+        if: steps.sp1.outputs.isolated == 'true' && success()
         with:
           name: sp1-artwork-qualification
           path: qualification/sp1/

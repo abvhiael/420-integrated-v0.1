@@ -44,7 +44,8 @@ export async function publishCheckersArt(root,out){
  return report;
 }
 export async function verifyCheckersArt(out,files){
- const actual=files.filter(p=>p.startsWith(prefix));
+ // The separate catalogue publisher validates this exact PNG, not the gameplay inventory.
+ const actual=files.filter(p=>p.startsWith(prefix)&&p!==prefix+'checkers-logo.png');
  if(actual.length!==paths.size||actual.some(p=>!paths.has(p)))throw Error('Checkers publication allowlist mismatch');
  let total=0;
  for(const [name,pin] of Object.entries(CHECKERS_ART)){

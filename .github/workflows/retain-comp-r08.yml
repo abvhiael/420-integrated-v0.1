@@ -1,0 +1,102 @@
+name: 420Compliance COMP-R08 evidence retention only
+on:
+  push:
+    branches: ['qualification-evidence']
+    paths: ['.github/workflows/retain-comp-r08.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: qualification-evidence
+  cancel-in-progress: false
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INITIAL: 507acfc92638b67178210bb17c930561bf5a0edf
+      QUALIFIED: f99528217823715217d2bb11bd09f419250ab0e4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Preserve exact original artifacts and inheritance records
+        run: |
+          set -euo pipefail
+          root=/tmp/r08-retain
+          mkdir -p "$root"
+          retain() {
+            local label="$1" run="$2" job="$3" artifact="$4" digest="$5" sha="$6"
+            local p="$root/$label" conclusion=success
+            if [ "$label" = initial ]; then conclusion=failure; fi
+            mkdir -p "$p/members"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$p/run.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$p/job.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$p/artifact.json"
+            jq -e --arg sha "$sha" --arg conclusion "$conclusion" '.head_sha==$sha and .status=="completed" and .conclusion==$conclusion' "$p/run.json" >/dev/null
+            jq -e --argjson run "$run" --arg conclusion "$conclusion" '.run_id==$run and .conclusion==$conclusion' "$p/job.json" >/dev/null
+            jq -e --arg sha "$sha" --arg digest "sha256:$digest" '.workflow_run.head_sha==$sha and .digest==$digest and .expired==false' "$p/artifact.json" >/dev/null
+            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$p/job.log"
+            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$p/original.zip"
+            printf '%s  %s\n' "$digest" "$p/original.zip" | sha256sum -c -
+            unzip -q "$p/original.zip" -d "$p/members"
+            (cd "$p/members" && sha256sum -c SHA256SUMS)
+            test "$(head -n1 "$p/members/checkout.txt")" = "$sha"
+          }
+          retain initial 51435033481 158937506048 17704383718 6a183c73b251fdc4b7e264deaae819fdd2648051c45cdde1348d72896cb2dfa1 "$INITIAL"
+          retain final 51436215401 158941566115 17705044246 a979d9bd0ad0b8a290c272babda19d720251f8dc6f298ae04be712485e54f9f3 "$QUALIFIED"
+          gh api "/repos/$GITHUB_REPOSITORY/compare/$INITIAL...$QUALIFIED" > "$root/candidate-diff.json"
+          python3 - <<'PY'
+          import json,pathlib,os
+          p=pathlib.Path('/tmp/r08-retain')
+          diff=json.loads((p/'candidate-diff.json').read_text())
+          expected={'.github/workflows/420compliance-comp-r08.yml','docs/compliance/COMP-R08-CANONICAL-INTEGRATION.md','services/complianceauth/c05_10_pay_wallet_boundary_test.go','services/complianceauth/c05_2_provider_adapters_test.go','services/complianceauth/c05_3_location_adapter_test.go','services/complianceauth/c05_9_notifications_outbox_test.go','services/complianceauth/r03_authority.go','services/complianceauth/r03_runtime_test.go','services/complianceauth/r08_architecture_inventory.py','services/complianceauth/r08_services.go'}
+          assert {x['filename'] for x in diff['files']}==expected
+          def events(label):
+              d=p/label/'members'
+              ev=[json.loads(x) for x in (d/'test-results.jsonl').read_text().splitlines()]
+              passed={x['Test'] for x in ev if x.get('Action')=='pass' and 'Test' in x}
+              failed={x['Test'] for x in ev if x.get('Action')=='fail' and 'Test' in x}
+              assert not any(x.get('Action')=='skip' for x in ev)
+              return {x for x in passed if '/' not in x},{x for x in passed if '/' in x},failed
+          it,isub,ifail=events('initial')
+          ft,fsub,ffail=events('final')
+          assert (len(it),len(isub),len(ft),len(fsub))==(13,239,8,98)
+          assert ifail=={'TestC052ProviderBoundariesRevocationAndPrivacy'} and not ffail
+          assert 'TestC053LocationMapsPrivacyAndAuthority' not in it and 'TestC053LocationMapsPrivacyAndAuthority' in ft
+          r=json.loads((p/'final/members/go-summary.json').read_text())
+          assert r['implementation_sha']==os.environ['QUALIFIED'] and r['skipped']==0 and set(r['top_level'])==ft and set(r['subtests'])==fsub
+          assert (p/'final/members/architecture-inventory.json').stat().st_size>0
+          inherited=it-ft
+          assert inherited=={'TestC0512IntegrationLevel2Adversarial','TestC072AtomicActivationOutboxAndHalt','TestR06ExactWireRecoveryAndScope','TestR06FinalIssuanceRechecks','TestR07IdentityAssuranceAndSeparation','TestRM06DenyOutageRevocationAndConflict','TestRM08RegionalApprovalWireAndDenials'}
+          inherited_sub={s for s in isub if s.split('/')[0] in inherited}
+          assert len(inherited_sub)==141 and len(it|ft)==15 and len(fsub|inherited_sub)==239
+          manifest={'schema':'420compliance-comp-r08-retention/v1','qualified_sha':os.environ['QUALIFIED'],'initial':{'sha':os.environ['INITIAL'],'run':51435033481,'job':158937506048,'artifact':17704383718,'conclusion':'failure','passing_tests':13,'passing_subtests':239,'failed_tests':sorted(ifail),'omitted':'TestC053LocationMapsPrivacyAndAuthority'},'final':{'run':51436215401,'job':158941566115,'artifact':17705044246,'conclusion':'success','tests':8,'subtests':98},'inherited_tests':sorted(inherited),'inherited_subtests':sorted(inherited_sub),'inherited_scope':'unchanged Level2, durable activation, R06 wire/issuance, R07 identity separation and RM06/RM08 standalone regression paths; changed provider, geography, payment, invalidation, and actual R03/R05 runtime paths rerun','consolidated':{'tests':15,'subtests':239,'unresolved_failures':0,'skips':0},'scope':'CONTROLLED_REPOSITORY_CANONICAL_SERVICE_BOUNDARY','production_release':False,'external_gates':'C09/C10 OPEN'}
+          (p/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+          PY
+          (cd "$root" && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Publish append-only evidence and independently verify repository readback
+        run: |
+          set -euo pipefail
+          dest="qualification/$QUALIFIED/comp-r08"
+          test ! -e "$dest"
+          mkdir -p "$(dirname "$dest")"
+          cp -a /tmp/r08-retain "$dest"
+          git add -f -- "$dest"
+          while read -r digest name; do
+            name="${name#./}"
+            test "$(git show ":$dest/$name" | sha256sum | cut -d' ' -f1)" = "$digest"
+          done < "$dest/SHA256SUMS"
+          git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "evidence(compliance): retain COMP-R08 original and supplemental qualification [skip ci]"
+          archive="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor "$archive" FETCH_HEAD
+          mkdir -p /tmp/r08-readback
+          git archive "$archive" "$dest" | tar -x -C /tmp/r08-readback
+          cd "/tmp/r08-readback/$dest"
+          sha256sum -c SHA256SUMS
+          printf '%s  %s\n' 6a183c73b251fdc4b7e264deaae819fdd2648051c45cdde1348d72896cb2dfa1 initial/original.zip a979d9bd0ad0b8a290c272babda19d720251f8dc6f298ae04be712485e54f9f3 final/original.zip | sha256sum -c -
+          echo "ARCHIVE_COMMIT=$archive"

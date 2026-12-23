@@ -1,3 +1,4 @@
+import {verifyEcosystemTransaction} from "./ecosystem.mjs";
 import {el} from "./shell-components.mjs";
 import {walletFor,amount,show420} from "./rewards.mjs";
 const hash=/^0x[0-9a-f]{64}$/;const addr=/^0x[0-9a-f]{40}$/;
@@ -48,7 +49,7 @@ export function mountSponsored(root,management=false){
   }
   if(management||v.CanObserve&&v.creative.title)content.append(card);
  }
- if(management){content.append(el(d,"h2","","Canonical sponsored reward history"));for(const v of c.history||[]){const p=el(d,"p","",show420(v.Amount)+" · "+v.State+" · "+v.Tx);if(v.State==="reserved")p.append(button("Claim using 420Wallet",()=>send(c,claimSponsored(c,v))));content.append(p);}}
+ if(management){content.append(el(d,"h2","","Canonical sponsored reward history"));for(const v of c.history||[]){const p=el(d,"p","",show420(v.Amount)+" · "+v.State+" · "+v.Tx);p.append(button("Verify receipt projections",async()=>{const result=await verifyEcosystemTransaction("attention",v.ID,v.Tx);if(active)status.textContent=result;}));if(v.State==="reserved")p.append(button("Claim using 420Wallet",()=>send(c,claimSponsored(c,v))));content.append(p);}}
  else if(!content.children.length)area.hidden=true;
  }catch{if(active&&generation===epoch){content.replaceChildren();area.hidden=!management;error();}}};
  const visibility=()=>{if(!current()){epoch++;request?.abort();disposeObservation();content.replaceChildren();area.hidden=true;}else void load();};

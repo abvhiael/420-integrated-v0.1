@@ -1,0 +1,60 @@
+name: SS-15 Pay dispute and transaction projection qualification
+on:
+  push:
+    branches: ['feature/smoke-signals-ss15']
+    paths:
+      - '.github/workflows/ss15-dispute.yml'
+permissions:
+  contents: read
+jobs:
+  dispute:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Actual Pay, Arbitration, Indexer and Explorer participant path
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss15-dispute"; mkdir -p "$d"
+          export SS15_ANVIL_RPC=http://127.0.0.1:8545
+          export SS12_ANVIL_RPC="$SS15_ANVIL_RPC"
+          export SS12_ROOT="$RUNNER_TEMP/ss15-pay-contracts"
+          export SS12_DEPLOYMENT="$d/pay-deployment.json"
+          export SS15_REGISTRY_ROOT="$RUNNER_TEMP/ss15-arbitration-contracts"
+          export SS15_DEPLOYMENT="$d/ecosystem-deployment.json"
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/ss15-anvil.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for n in $(seq 1 30); do if cast chain-id --rpc-url "$SS15_ANVIL_RPC" >/dev/null 2>&1; then break; fi; sleep 1; done
+          python3 smoke-signals/integrations/economics/ss12_deploy_pay.py > "$SS12_DEPLOYMENT"
+          python3 smoke-signals/integrations/ss15_registry_fixture.py > "$SS15_DEPLOYMENT"
+          go test -tags account420_integration -count=1 -v -timeout 6m ./services/420id -run '^TestSS15ActualPayDisputeAndProjectionHTTP$' | tee "$d/dispute.txt"
+          grep -q -- '--- PASS: TestSS15ActualPayDisputeAndProjectionHTTP' "$d/dispute.txt"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum pay-deployment.json ecosystem-deployment.json dispute.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss15-dispute
+          path: ${{ runner.temp }}/ss15-dispute
+          if-no-files-found: error

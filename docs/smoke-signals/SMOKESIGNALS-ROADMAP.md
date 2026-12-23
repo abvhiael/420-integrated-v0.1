@@ -88,9 +88,7 @@ Exit: implement and qualify the listed scope, reconcile the acceptance register 
 
 ## SS-15 — Ecosystem integrations and 420AppStore
 
-Actual scoped service adapters, verified registry/addresses, authenticated integrations, AppStore, service failure and recovery.
-
-Exit: implement and qualify the listed scope, reconcile the acceptance register and retain evidence. Status: pending.
+**Status: CLOSED upon authorized merge (2026-12-22 America/Regina).** Repository-level integration and focused qualification complete. Five earlier passing jobs retained; registration and projection isolation passed; corrected executable build passed. Seven original artifacts and the retained projection job log independently verified. See [acceptance register](SMOKESIGNALS-ACCEPTANCE-REGISTER.md), [runbook](SS-15-ECOSYSTEM.md) and [evidence archive](https://github.com/abvhiael/420-integrated-v0.1/commit/f35dfd6392fad19c4849e6bdebfba727010c7453). Live governance, service bindings, catalogue publication and activation remain mandatory SS-19/SS-20 gates. Next: SS-16.
 
 ## SS-16 — Android and iOS applications
 

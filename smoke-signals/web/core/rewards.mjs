@@ -1,3 +1,4 @@
+import {verifyEcosystemTransaction} from "./ecosystem.mjs";
 import {el} from "./shell-components.mjs";
 export const APP="0x6e2d19e7248e8bb566e3ed3ee0c502f60b6f8ce1f98f0e9733086ba82d6c1d3c";
 export const TYPES=Object.freeze({POST:"0xf9030907ad149519fc6be5a4384c1772d03e58e9a436d1fcb4c53437aacb152b",THREAD:"0x758b54b31e0d509e65bf847c1607a9b89a4eaa479747c964eebb29d46766f5ea",ARTICLE:"0x5854ac4d97f07f3511b47c10c5b9db15e7d96ac2dac7e13ca8b27133ad3de859",MEDIA:"0xf072e5ee21844dcdad2598ff3d47872d51df3eb138ef3bcea9fdb09e1edfd5a3"});
@@ -59,7 +60,7 @@ export function mountRewards(root){
   content.append(el(doc,"h2","","Reward notification preferences"));
   for(const channel of ["email","push"]){const enabled=data.noticePreferences?.[channel]===true;content.append(button(doc,(enabled?"Disable ":"Enable ")+channel+" reward notices",async()=>{await api("/notice-preferences","PUT",{channel,enabled:!enabled});await load();},err));}
   content.append(el(doc,"h2","","Finalized rewards"));
-  for(const v of data.history||[]){const item=el(doc,"article","post-card");item.append(el(doc,"p","",show420(v.amountKief)+" · "+v.state),txLink(doc,data,v.accrualTx,"Accrual transaction"));if(v.paymentTx)item.append(txLink(doc,data,v.paymentTx,"Paid transaction"));
+  for(const v of data.history||[]){const item=el(doc,"article","post-card");item.append(el(doc,"p","",show420(v.amountKief)+" · "+v.state),txLink(doc,data,v.accrualTx,"Accrual transaction"));if(v.paymentTx)item.append(txLink(doc,data,v.paymentTx,"Paid transaction"));item.append(button(doc,"Verify receipt projections",async()=>{const result=await verifyEcosystemTransaction("reward",v.rewardId,v.paymentTx||v.accrualTx);if(active)status.textContent=result;},err));
    if(v.state==="reserved")item.append(button(doc,"Claim using 420Wallet",async()=>{const fresh=await api("");const reward=fresh.history.find(x=>x.rewardId===v.rewardId);need(reward);const w=await walletFor(fresh);await confirmTx(fresh,w,planClaim(fresh,reward,w.account));},err));content.append(item);
   }
   content.append(el(doc,"h2","","Sponsor campaign"),el(doc,"p","","Creation requires separate canonical approval. Fund the full approved budget from the sponsor Wallet. Creator RewardPool deposits are not refundable."));

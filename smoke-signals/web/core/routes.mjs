@@ -1,5 +1,5 @@
 export const TABS=Object.freeze(["home","explore","signals","alerts","profile"]);
-export const PAGES=Object.freeze({home:"Home",explore:"Explore",signals:"Signals",alerts:"Alerts",profile:"Profile",messages:"Messages",bookmarks:"Bookmarks",communities:"Communities",rewards:"Rewards",studio:"Creator Studio",settings:"Settings",safety:"Safety & reports",detail:"Signal detail",notfound:"Page not found"});
+export const PAGES=Object.freeze({home:"Home",explore:"Explore",signals:"Signals",alerts:"Alerts",profile:"Profile",messages:"Messages",bookmarks:"Bookmarks",communities:"Communities",rewards:"Rewards",studio:"Creator Studio",settings:"Settings",safety:"Safety & reports",ecosystem:"Ecosystem",detail:"Signal detail",notfound:"Page not found"});
 export const STATES=Object.freeze(["ready","loading","empty","error","offline","disconnected"]);
 export const FEEDS=Object.freeze(["following","discover","latest"]);
 const ID=/^[a-z0-9][a-z0-9-]{0,79}$/;

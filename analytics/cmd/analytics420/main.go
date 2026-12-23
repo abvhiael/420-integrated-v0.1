@@ -1,6 +1,7 @@
 package main
 
 import (
+ "github.com/420integrated/420-integrated/internal/smokeprojection"
 	"context"
 	"crypto/sha256"
 	"encoding/json"
@@ -160,6 +161,8 @@ func newHTTPServer(cfg config) (*http.Server, *analyticsruntime.Service, error) 
 		return nil, nil, err
 	}
 	mux := http.NewServeMux()
+ smokeSource,_:=smokeprojection.New(os.Getenv("SMOKE_SIGNALS_SOURCE_ORIGIN"),smokeprojection.ScopeAnalytics,os.Getenv("SMOKE_SIGNALS_SOURCE_CREDENTIAL"),nil)
+ mux.Handle("/v1/applications/smoke-signals/aggregate",smokeSource.Handler())
 	indexerID := fmt.Sprintf("%x", sha256.Sum256([]byte(strings.TrimRight(cfg.IndexerURL, "/"))))
 	routes := api.Handler()
 	apiHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

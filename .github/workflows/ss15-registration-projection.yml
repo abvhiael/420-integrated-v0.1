@@ -1,0 +1,82 @@
+name: SS-15 registration proposal and projection isolation
+on:
+  push:
+    branches: ['feature/smoke-signals-ss15']
+    paths:
+      - '.github/workflows/ss15-registration-projection.yml'
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Independent projection credential isolation and affected regression
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss15-projection-isolation"; mkdir -p "$d"
+          go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^(TestSS15ScopedProjectionRecovery|TestSS15ProjectionScopeIndependence)$' | tee "$d/projection.txt"
+          test "$(grep -c -- '--- PASS:' "$d/projection.txt")" -eq 2
+          go build -o "$RUNNER_TEMP/ss15-smoke-signals" ./cmd/smoke-signals
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum projection.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss15-projection-isolation
+          path: ${{ runner.temp }}/ss15-projection-isolation
+          if-no-files-found: error
+  registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Unsigned governance proposal on disposable canonical Registry
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss15-registration-proposal"; mkdir -p "$d"
+          export SS15_ANVIL_RPC=http://127.0.0.1:8545
+          export SS15_REGISTRY_ROOT="$RUNNER_TEMP/ss15-contracts"
+          export SS15_DEPLOYMENT="$d/deployment.json"
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/ss15-anvil.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for n in $(seq 1 30); do if cast chain-id --rpc-url "$SS15_ANVIL_RPC" >/dev/null 2>&1; then break; fi; sleep 1; done
+          SS15_PREPARE_ONLY=1 python3 smoke-signals/integrations/ss15_registry_fixture.py > "$SS15_DEPLOYMENT"
+          go build ./cmd/smokesignals-registration
+          go test -tags ss15_registry -count=1 -v -timeout 5m ./services/smoke-signals -run '^TestSS15UnsignedRegistrationProposal$' | tee "$d/registry.txt"
+          grep -q -- '--- PASS: TestSS15UnsignedRegistrationProposal' "$d/registry.txt"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum deployment.json registry.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss15-registration-proposal
+          path: ${{ runner.temp }}/ss15-registration-proposal
+          if-no-files-found: error

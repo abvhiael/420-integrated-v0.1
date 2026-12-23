@@ -1,0 +1,111 @@
+name: SS-15 scoped ecosystem qualification
+on:
+  push:
+    branches: ['feature/smoke-signals-ss15']
+    paths:
+      - '.github/workflows/ss15-ecosystem.yml'
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Actual scoped Search and Analytics projection and recovery
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss15-projection"; mkdir -p "$d"
+          go test -tags ss04_integration -count=1 -v -timeout 4m ./services/smoke-signals -run '^TestSS15ScopedProjectionRecovery$' | tee "$d/projection.txt"
+          grep -q -- '--- PASS: TestSS15ScopedProjectionRecovery' "$d/projection.txt"
+          go build ./cmd/smoke-signals ./search/cmd/search420 ./analytics/cmd/analytics420 ./appstore/cmd/appstore420
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum projection.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss15-projection
+          path: ${{ runner.temp }}/ss15-projection
+          if-no-files-found: error
+  registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Actual Registry registration, version and AppStore recovery
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss15-registry"; mkdir -p "$d"
+          export SS15_ANVIL_RPC=http://127.0.0.1:8545
+          export SS15_REGISTRY_ROOT="$RUNNER_TEMP/ss15-contracts"
+          export SS15_DEPLOYMENT="$d/deployment.json"
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/ss15-anvil.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for n in $(seq 1 30); do if cast chain-id --rpc-url "$SS15_ANVIL_RPC" >/dev/null 2>&1; then break; fi; sleep 1; done
+          python3 smoke-signals/integrations/ss15_registry_fixture.py > "$SS15_DEPLOYMENT"
+          go test -tags ss15_registry -count=1 -v -timeout 5m ./services/smoke-signals -run '^TestSS15ActualRegistryAppStoreRecovery$' | tee "$d/registry.txt"
+          grep -q -- '--- PASS: TestSS15ActualRegistryAppStoreRecovery' "$d/registry.txt"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum deployment.json registry.txt source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss15-registry
+          path: ${{ runner.temp }}/ss15-registry
+          if-no-files-found: error
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verified ecosystem catalogue navigation and publication
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/ss15-publication"; mkdir -p "$d"
+          node --test smoke-signals/web/core/ecosystem.test.mjs | tee "$d/ui.txt"
+          node --check smoke-signals/web/core/shell.mjs
+          python -m pip install Pillow==11.3.0
+          python smoke-signals/qualification/qualify_artwork.py --build "$RUNNER_TEMP/ss15-dist" > "$d/publication.json"
+          test -f "$RUNNER_TEMP/ss15-dist/core/ecosystem.mjs"
+          test ! -f "$RUNNER_TEMP/ss15-dist/core/ecosystem.test.mjs"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && sha256sum ui.txt publication.json source.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ss15-publication
+          path: ${{ runner.temp }}/ss15-publication
+          if-no-files-found: error

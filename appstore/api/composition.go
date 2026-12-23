@@ -185,6 +185,12 @@ func ComposeApplications(doc catalog.Document, chainID uint64, inputs Compositio
 		}
 
 		metadata := input.Curation
+        // SmokeSignals is an extension, not a frozen Genesis catalogue item.
+        // Enrich only an existing Registry-backed APPLICATION record.
+        if bound && id == "0xbaa55560f546f2fb83b8d92bd9df630a75fce2fe341168e37035fe2cf9846005" && record.ComponentType == registryApplication {
+            if metadata.Description == "" { metadata.Description = "SmokeSignals — community conversations, public discovery and creator tools. Wallet authorization is independent." }
+            if len(metadata.Categories)==0 { metadata.Categories=[]string{"social","community"} }
+        }
 		if strings.TrimSpace(metadata.ServiceID) == "" {
 			metadata.ServiceID = id
 		} else if !strings.EqualFold(strings.TrimSpace(metadata.ServiceID), id) {

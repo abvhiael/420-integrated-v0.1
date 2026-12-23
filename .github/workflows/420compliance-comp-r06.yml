@@ -1,0 +1,195 @@
+name: 420Compliance COMP-R06 interface and receipt qualification
+on:
+  push:
+    branches: ['implementation/comp-r06-interface-hardening']
+    paths:
+      - 'services/complianceauth/**'
+      - 'doobr/compliance_transport.py'
+      - 'doobr/compliance_policy.py'
+      - 'doobr/public_discovery.py'
+      - 'doobr/storage/tests/test_r06_compliance_transport.py'
+      - 'doobr/storage/tests/test_rm08_discovery.py'
+      - '.github/workflows/420compliance-comp-r06.yml'
+permissions:
+  contents: read
+concurrency:
+  group: comp-r06-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  interfaces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      recovery:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      doobr:
+        image: postgis/postgis:15-3.4
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: doobr_rm05
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R06_OUT: /tmp/comp-r06
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+      COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-app-ca.crt&connect_timeout=5'
+      COMP_R03_RECOVERY_POSTGRES_DSN: 'postgres://compliance_test:compliance_test@127.0.0.1:5433/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-recovery-ca.crt&connect_timeout=5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact candidate and checksummed toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R06_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R06_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth cmd/420compliance doobr/compliance_transport.py doobr/compliance_policy.py doobr/public_discovery.py doobr/storage/tests/test_r06_compliance_transport.py doobr/storage/tests/test_rm08_discovery.py go.mod go.sum .github/workflows/420compliance-comp-r06.yml > "$COMP_R06_OUT/source-tree.txt"
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.2.linux-amd64.tar.gz -o /tmp/r03-go.tar.gz
+          printf '%s  %s\n' 'ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5' /tmp/r03-go.tar.gz | sha256sum -c -
+          mkdir /tmp/r03-toolchain
+          tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
+          echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
+      - name: Separate certificate-verified disposable PostgreSQL primaries
+        env:
+          PG_APPLICATION: ${{ job.services.postgres.id }}
+          PG_RECOVERY: ${{ job.services.recovery.id }}
+        run: |
+          set -euo pipefail
+          for pair in "app:$PG_APPLICATION" "recovery:$PG_RECOVERY"; do
+            name="${pair%%:*}"; service="${pair#*:}"
+            openssl req -x509 -newkey rsa:2048 -nodes -keyout "/tmp/r03-$name-server.key" -out "/tmp/r03-$name-ca.crt" -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+            docker cp "/tmp/r03-$name-server.key" "$service:/var/lib/postgresql/data/server.key"
+            docker cp "/tmp/r03-$name-ca.crt" "$service:/var/lib/postgresql/data/server.crt"
+            docker exec --user root "$service" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+            docker exec --user root "$service" chmod 600 /var/lib/postgresql/data/server.key
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
+            for attempt in 1 2 3 4 5; do
+              if docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then break; fi
+              sleep 1
+            done
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SELECT system_identifier FROM pg_control_system()' >> "$COMP_R06_OUT/cluster-identifiers.txt"
+          done
+          test "$(sort -u "$COMP_R06_OUT/cluster-identifiers.txt" | wc -l)" -eq 2
+      - name: Module integrity and focused static checks
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.27.2
+          go version > "$COMP_R06_OUT/go-version.txt"
+          go mod download
+          go mod verify | tee "$COMP_R06_OUT/module-verification.txt"
+          go vet ./cmd/420compliance ./services/complianceauth
+      - name: Scoped interface, authority, recovery and receipt tests
+        run: |
+          set -euo pipefail
+          export RM06_GO_VECTOR="$COMP_R06_OUT/rm06-vector.json"
+          export RM08_GO_VECTOR="$COMP_R06_OUT/rm08-vector.json"
+          pattern='^(TestR06ExactWireRecoveryAndScope|TestR06SDKBoundedTransportAndCredentialProvider|TestR06PostgreSQLChallengeCrossInstanceAndPrivilege|TestR06FinalIssuanceRechecks|TestC051VersionedAPIAndSDKSecurity|TestC0512IntegrationLevel2Adversarial|TestC076DecisionGatewayRecoveryGate|TestC071PostgreSQLProductionStorage|TestC073SecretBindingFreshnessAndTLS|TestC073ManagedEncryptionRotation|TestC073ManagedSignerRotationAndRevocation|TestC073CertificateRotationAndTimeout|TestC073ManagedProductionComposition|TestRM06SignedDecisionAndWire|TestRM06DenyOutageRevocationAndConflict|TestRM06StagesAndIndependentSafety|TestRM08RegionalApprovalWireAndDenials|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestR03PublicOnlyConfigurationAndLifecycle|TestR05ConfiguredRuntimeAndPublicationRace|TestR05RuntimeRuleBindingAndExpiry|TestR05DeterministicPolicyCompositionReplay|TestR05PublicationRaceAndCorrectionHistory|TestR04AllRegisteredSourceFamiliesAndReview|TestR04ProvenanceTamperingReplayAndAI|TestC064AuthorWorkspaceSecurityAndEditing|TestC064AuthorSessionAndFailureGates|TestC064AuthorArchiveCitationsIntegrity|TestC065ReviewConsoleFailsClosed|TestC066HTTPUnconfiguredAndAnonymousDenied|TestC067AuditorHTTPAuthorizationAndCSRF|TestC067ArchiveEvidenceFailClosed)$'
+          go test -race ./services/complianceauth -list "$pattern" > "$COMP_R06_OUT/test-list.txt"
+          go test -race -json -count=1 ./services/complianceauth -run "$pattern" | tee "$COMP_R06_OUT/test-results.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib,re
+          p=pathlib.Path(os.environ["COMP_R06_OUT"])
+          expected={x for x in (p/"test-list.txt").read_text().splitlines() if re.fullmatch(r"Test\w+",x)}
+          events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
+          passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
+          assert len(expected)==33 and expected<=passed and not any(x.get("Action") in {"skip","fail"} for x in events)
+          assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
+          assert all((p/n).is_file() for n in ("rm06-vector.json","rm08-vector.json"))
+          (p/"go-summary.json").write_text(json.dumps({"top_level":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"skipped":0,"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
+          print("PASS",len(expected),"top-level tests",sum("/" in x for x in passed),"subtests")
+          PY
+      - name: Python receipt consumers and isolated TLS PostGIS
+        env:
+          PG_DOOBR: ${{ job.services.doobr.id }}
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/r06-venv
+          /tmp/r06-venv/bin/pip install 'psycopg[binary]==3.2.4' 'cryptography==44.0.3' 'pycryptodome==3.23.0'
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/r06-doobr-server.key -out /tmp/r06-doobr-ca.crt -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+          docker cp /tmp/r06-doobr-server.key "$PG_DOOBR:/var/lib/postgresql/data/server.key"
+          docker cp /tmp/r06-doobr-ca.crt "$PG_DOOBR:/var/lib/postgresql/data/server.crt"
+          docker exec --user root "$PG_DOOBR" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+          docker exec --user root "$PG_DOOBR" chmod 600 /var/lib/postgresql/data/server.key
+          docker exec --user postgres "$PG_DOOBR" psql -U postgres -d doobr_rm05 -c "ALTER SYSTEM SET ssl = 'on';"
+          docker exec --user postgres "$PG_DOOBR" psql -U postgres -d doobr_rm05 -c "SELECT pg_reload_conf();"
+          export RM05_ADMIN_DSN='host=localhost port=5434 dbname=doobr_rm05 user=postgres password=ci-only-password connect_timeout=5 sslmode=verify-full sslrootcert=/tmp/r06-doobr-ca.crt channel_binding=require'
+          /tmp/r06-venv/bin/python - <<'PY'
+          import psycopg,os,time
+          for n in range(10):
+              try:
+                  with psycopg.connect(os.environ["RM05_ADMIN_DSN"]) as conn:
+                      assert conn.execute("select ssl from pg_stat_ssl where pid=pg_backend_pid()").fetchone()[0]
+                  break
+              except psycopg.OperationalError:
+                  if n==9: raise
+                  time.sleep(1)
+          PY
+          export RM06_GO_VECTOR="$COMP_R06_OUT/rm06-vector.json"
+          export RM08_GO_VECTOR="$COMP_R06_OUT/rm08-vector.json"
+          /tmp/r06-venv/bin/python -m unittest -v \
+            doobr.storage.tests.test_r06_compliance_transport \
+            doobr.storage.tests.test_rm06_compliance.Crypto \
+            doobr.storage.tests.test_rm06_compliance.RM06.test_07_verified_full_lifecycle_and_exact_receipts \
+            doobr.storage.tests.test_rm06_compliance.RM06.test_08_boolean_authority_cannot_bypass_and_suspension \
+            doobr.storage.tests.test_rm06_compliance.RM06.test_09_publication_conflict_and_rollback_across_orders \
+            doobr.storage.tests.test_rm06_compliance.RM06.test_10_recovery_separate_authority_never_resumes_sale \
+            doobr.storage.tests.test_rm06_compliance.RM06.test_11_stage_skip_and_dispatch_denial \
+            doobr.storage.tests.test_rm08_discovery.Database.test_12_signed_coarse_projection_and_real_expiry \
+            doobr.storage.tests.test_rm08_discovery.Database.test_13_small_cohort_revoked_actor_and_stale_eligibility \
+            doobr.storage.tests.test_rm08_discovery.Database.test_14_independent_signed_policy_denials \
+            doobr.storage.tests.test_rm08_discovery.Database.test_15_actual_wsgi_boundary_and_cross_language_vector \
+            2>&1 | tee "$COMP_R06_OUT/python-results.txt"
+          python3 - <<'PY'
+          import pathlib,os,re,json
+          p=pathlib.Path(os.environ["COMP_R06_OUT"])
+          s=(p/"python-results.txt").read_text()
+          assert re.search(r"Ran 17 tests",s) and s.rstrip().endswith("OK") and "skipped" not in s
+          (p/"python-summary.json").write_text(json.dumps({"tests":17,"skipped":0,"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
+          PY
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R06_OUT"
+          cd "$COMP_R06_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r06-interfaces-${{ github.sha }}
+          path: /tmp/comp-r06/
+          if-no-files-found: error
+          retention-days: 30

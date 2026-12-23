@@ -144,3 +144,28 @@ test('BC-2.1 canonical Labyrinth title, URL and legacy deep links',()=>{
  assert.equal(classicGameById('russian-cribbage')?.title,'Labyrinth Cribbage');
  assert.equal(CLASSIC_ROADMAP[1].href,'/games/labyrinth-cribbage');
 });
+
+// The catalogue must use each approved, published game logo, never a source sheet.
+test('Main Classics use their own approved catalogue artwork without changing links or availability',()=>{
+ const expected={
+  "chess": "chess/chess-logo.webp",
+  "scrabble": "word-salad/logo/word-salad-logo.png",
+  "checkers": "checkers/ui/checkers-header-logo.webp",
+  "backgammon": "backgammon/bonggoggles-backgammon-logo.png",
+  "dominoes": "dominoes/dominoes-logo-primary.png",
+  "crazy-eights": "crazy-eights/logos/crazy-eights-wordmark-primary.png",
+  "euchre": "euchre/logos/euchre-wordmark-primary.png",
+  "rollin-stoned": "rollin-stoned/logos/rollin-stoned-logo.png",
+  "go-fish": "go-fish/go-fish-logo.png",
+  "hearts": "hearts/hearts-logo.png",
+  "go": "go/go-logo.png",
+  "mahjong": "mahjong/mahjong-logo.png"
+};
+ const tiles=renderGameCatalogue().match(/<article class="games-catalogue__tile">[\s\S]*?<\/article>/g);
+ for(const game of CLASSIC_ROADMAP){
+  const tile=tiles.find(x=>x.includes('href="/games/'+game.id+'" data-route="classic-game"'));
+  assert.ok(tile,game.id);
+  const logos=[...tile.matchAll(/<img class="gf-catalogue-logo" src="([^"]+)"/g)].map(x=>x[1]);
+  assert.deepEqual(logos,Object.hasOwn(expected,game.id)?['/assets/games/'+expected[game.id]]:[],game.id);
+ }
+});

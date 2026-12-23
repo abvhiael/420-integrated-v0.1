@@ -17,7 +17,7 @@ try{
  const reports=[];
  for(const [name,width,height] of [['desktop',1440,900],['desktop-small',1280,720],['tablet',768,1024],['mobile',390,844],['mobile-small',320,640]]){
  const page=await browser.newPage({viewport:{width,height}});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
- for(const [route,selector] of [['/games','.gf-catalogue-logo'],['/games/go-fish','.gf-catalogue-logo'],['/games/go-fish/play','.gf-catalogue-logo']]){
+ for(const [route,selector] of [['/games','.gf-catalogue-logo[src="/assets/games/go-fish/go-fish-logo.png"]'],['/games/go-fish','.gf-catalogue-logo'],['/games/go-fish/play','.gf-catalogue-logo']]){
  await page.goto(origin+route);const logo=page.locator(selector);await logo.waitFor();const m=await logo.evaluate(async i=>{await i.decode();const b=i.getBoundingClientRect();return {w:b.width,h:b.height,nw:i.naturalWidth,nh:i.naturalHeight,right:b.right,left:b.left};});assert.ok(m.w>0&&m.h>0&&Math.abs(m.w/m.h-m.nw/m.nh)<0.05&&m.left>=-1&&m.right<=width+1,route+' logo geometry');await page.screenshot({path:resolve(evidence,name+'-logo-'+route.split('/').filter(Boolean).join('-')+'.png'),fullPage:true});}
  await page.goto(origin+'/games/go-fish/table');await page.locator('[data-gf-preview]').waitFor();await page.locator('.gf-shell').waitFor();
  for(const count of [2,3,4]){

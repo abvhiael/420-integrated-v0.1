@@ -1,0 +1,17 @@
+/home/runner/work/_temp/bong-goggles-social: go1.26.12
+	path	github.com/420integrated/420-integrated/cmd/bong-goggles-social
+	mod	github.com/420integrated/420-integrated	v0.0.0-20261223025526-ae235989ff4f+dirty	
+	dep	github.com/lib/pq	v1.12.0	h1:mC1zeiNamwKBecjHarAr26c/+d8V5w/u4J0I/yASbJo=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,gotestjsonbuildtext=1,httpcookiemaxnum=0,httpservecontentmaxranges=1,multipathtcp=0,randseednop=0,rsa1024min=0,tlsmlkem=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlmaxqueryparams=0,urlstrictcolons=0,x509rsacrt=0,x509sha256skid=0,x509usepolicies=0
+	build	CGO_ENABLED=1
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=ae235989ff4f907e58e2b73d0a8f2231f70f6320
+	build	vcs.time=2026-12-23T02:55:26Z
+	build	vcs.modified=true
+MJ9 PATCHED SERVICE BUILD PASS

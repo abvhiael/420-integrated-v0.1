@@ -35,7 +35,6 @@ jobs:
       GOPROXY: https://proxy.golang.org
       GOFLAGS: -mod=readonly
       COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/c076-ca.crt&connect_timeout=5'
-      PG_SERVICE: ${{ job.services.postgres.id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -60,6 +59,8 @@ jobs:
           tar -xzf /tmp/r02-go.tar.gz -C /tmp/r02-toolchain
           echo /tmp/r02-toolchain/go/bin >> "$GITHUB_PATH"
       - name: Require verified TLS on disposable PostgreSQL primary
+        env:
+          PG_SERVICE: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
           openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/c076-server.key -out /tmp/c076-server.crt -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
@@ -89,6 +90,8 @@ jobs:
         run: python3 tools/comp-r02/qualify.py
       - name: Actual disposable logical backup restore against non-restored signed authority
         if: success()
+        env:
+          PG_SERVICE: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
           go test -race -tags comp_r02_recovery ./tools/comp-r02 -run '^TestCOMP_R02LogicalRestoreRejectsRevocation$' -count=1 -v 2>&1 | tee "$COMP_R02_OUT/C07-6-logical-restore.txt"

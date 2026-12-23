@@ -23,11 +23,11 @@ func(h *Handler) safetyExport(ctx context.Context,actor string)(SafetyExport,err
 // Operator-only purge: closed evidence expires after 90 days. Case and
 // audit metadata retained; unresolved and appealed cases are never purged.
 func PurgeSafetyEvidence(ctx context.Context,operator *sql.DB)(int64,error){
- r,e:=operator.ExecContext(ctx,`UPDATE smoke_signals.safety_evidence e SET body='' FROM smoke_signals.safety_cases c WHERE e.case_id=c.id AND e.body<>'' AND c.state IN ('decided','resolved') AND c.changed_at<clock_timestamp()-interval '90 days'`);if e!=nil{return 0,e};return r.RowsAffected()
+ r,e:=operator.ExecContext(ctx,`UPDATE smoke_signals.safety_evidence e SET body='' FROM smoke_signals.safety_cases c WHERE e.case_id=c.id AND e.body<>'' AND c.state IN ('decided','resolved') AND c.changed_at<clock_timestamp()-interval '90 days' AND NOT EXISTS(SELECT 1 FROM smoke_signals.safety_legal_hold h WHERE h.case_id=c.id AND h.expires_at>clock_timestamp())`);if e!=nil{return 0,e};return r.RowsAffected()
 }
 func SafetyReady(ctx context.Context,db *sql.DB)error{
  updates:=map[string]map[string]bool{"safety_cases":{"state":true,"assigned":true,"decision_by":true,"decision":true,"appeal_by":true,"appeal_result":true,"changed_at":true},"safety_actions":{"lifted":true}}
- for _,name:=range []string{"safety_staff","safety_adults","safety_ad_policy","safety_cases","safety_evidence","safety_actions","safety_audit"}{
+ for _,name:=range []string{"safety_staff","safety_adults","safety_ad_policy","safety_legal_hold","safety_cases","safety_evidence","safety_actions","safety_audit"}{
   table:="smoke_signals."+name;var read,ins,del,trunc bool
   e:=db.QueryRowContext(ctx,"SELECT has_table_privilege(current_user,$1,'SELECT'),has_any_column_privilege(current_user,$1,'INSERT'),has_table_privilege(current_user,$1,'DELETE'),has_table_privilege(current_user,$1,'TRUNCATE')",table).Scan(&read,&ins,&del,&trunc)
   if e!=nil{return e};if !read||del||trunc||ins!=(name=="safety_cases"||name=="safety_evidence"||name=="safety_actions"||name=="safety_audit"){return ErrSignalForbidden}

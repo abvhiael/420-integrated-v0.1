@@ -52,7 +52,7 @@ func cleanText(s string,max int,allowNL bool)bool{
 }
 func normalize(in Input)(Input,error){
  in.Handle=strings.ToLower(strings.TrimSpace(in.Handle));in.DisplayName=strings.TrimSpace(in.DisplayName);in.Website=strings.TrimSpace(in.Website)
- if !handleRE.MatchString(in.Handle)||in.DisplayName==""||!cleanText(in.DisplayName,80,false)||!cleanText(in.Bio,500,true)||!cleanText(in.Website,512,false){return in,ErrInvalid}
+ if reservedSafetyHandle(in.Handle)||!handleRE.MatchString(in.Handle)||in.DisplayName==""||!cleanText(in.DisplayName,80,false)||!cleanText(in.Bio,500,true)||!cleanText(in.Website,512,false){return in,ErrInvalid}
  if in.Website!=""{u,e:=url.Parse(in.Website);if e!=nil||u.Scheme!="https"||u.Hostname()==""||u.User!=nil||u.Opaque!=""||strings.ContainsAny(in.Website,"\\ \t\r\n"){return in,ErrInvalid}}
  return in,nil
 }
@@ -169,3 +169,6 @@ func(h *Handler) media(w http.ResponseWriter,r *http.Request,key,kind string,own
  var data []byte;e:=h.db.QueryRowContext(r.Context(),"SELECT "+kind+" FROM smoke_signals.profiles WHERE "+where,args...).Scan(&data);if e!=nil||len(data)==0{if e!=nil&&!errors.Is(e,sql.ErrNoRows){dbError(w,e)}else{deny(w,404)};return}
  w.Header().Set("Content-Type","image/png");w.WriteHeader(200);_,_=w.Write(data)
 }
+
+// Reserved platform service names may be issued only by an independent operator.
+func reservedSafetyHandle(h string)bool{switch h{case "smokesignals","smoke_signals","smokesignals_support","smokesignals_admin","smokesignals_moderation","admin","moderator","support","420identity","420id","420trust","420reputation","420pay":return true};return false}

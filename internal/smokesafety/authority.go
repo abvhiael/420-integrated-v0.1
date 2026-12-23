@@ -83,3 +83,12 @@ func(a *Authority) Review(ctx context.Context,subject string)(ss.SafetyAuthority
  p,w,e:=a.binding(ctx,subject);if e!=nil||p!=profile||w!=wallet{return ss.SafetyAuthorityContext{ContextOnly:true},ss.ErrInvalid}
  return out,nil
 }
+
+func(a *Authority) Ready(ctx context.Context)error{
+ for _,table:=range []string{"account420.app_subjects","account420.accounts","account420.identity_names_preferences","account420.wallet_links"}{
+  var canRead,write bool
+  e:=a.cfg.IdentityDB.QueryRowContext(ctx,"SELECT has_any_column_privilege(current_user,$1,'SELECT'),has_any_column_privilege(current_user,$1,'INSERT') OR has_any_column_privilege(current_user,$1,'UPDATE') OR has_table_privilege(current_user,$1,'DELETE') OR has_table_privilege(current_user,$1,'TRUNCATE')",table).Scan(&canRead,&write)
+  if e!=nil||!canRead||write{return ss.ErrInvalid}
+ }
+ return nil
+}

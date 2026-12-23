@@ -157,7 +157,7 @@ func TestSS04RestrictedRuntimeGrants(t *testing.T){
   "GRANT UPDATE(last_checked) ON smoke_signals.reward_notice_scan TO ",
   "GRANT UPDATE(enabled,revision,changed_at) ON smoke_signals.reward_consent TO ",
   "GRANT UPDATE(requested_at) ON smoke_signals.reward_requests TO ",
-  "GRANT SELECT ON smoke_signals.safety_staff,smoke_signals.safety_adults,smoke_signals.safety_ad_policy TO ",
+  "GRANT SELECT ON smoke_signals.safety_staff,smoke_signals.safety_adults,smoke_signals.safety_ad_policy,smoke_signals.safety_legal_hold TO ",
   "GRANT SELECT,INSERT ON smoke_signals.safety_cases,smoke_signals.safety_evidence,smoke_signals.safety_actions,smoke_signals.safety_audit TO ",
   "GRANT UPDATE(state,assigned,decision_by,decision,appeal_by,appeal_result,changed_at) ON smoke_signals.safety_cases TO ",
   "GRANT UPDATE(lifted) ON smoke_signals.safety_actions TO ",

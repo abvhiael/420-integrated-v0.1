@@ -64,8 +64,8 @@ func(h *Handler) applySafety(ctx context.Context,actor string,in SafetyCommand)(
   if e=recordSafetyAudit(ctx,tx,id,actor,"report");e!=nil{return "",e};return id,tx.Commit()
  }
  if !uuidRE.MatchString(in.Case)||in.Kind!=""||in.Target!=""||in.Reason!=""{return "",ErrSignalInput}
- var reporter,targetSubject,kind,target,state,assigned,decider,decision string
- e=tx.QueryRowContext(ctx,`SELECT reporter,target_subject,target_kind,target_id,state,COALESCE(assigned,''),COALESCE(decision_by,''),decision FROM smoke_signals.safety_cases WHERE id=$1 FOR UPDATE`,in.Case).Scan(&reporter,&targetSubject,&kind,&target,&state,&assigned,&decider,&decision)
+ var reporter,targetSubject,kind,target,state,assigned,decider,decision string;var appealOpen bool
+ e=tx.QueryRowContext(ctx,`SELECT reporter,target_subject,target_kind,target_id,state,COALESCE(assigned,''),COALESCE(decision_by,''),decision,changed_at>clock_timestamp()-interval '30 days' FROM smoke_signals.safety_cases WHERE id=$1 FOR UPDATE`,in.Case).Scan(&reporter,&targetSubject,&kind,&target,&state,&assigned,&decider,&decision,&appealOpen)
  if errors.Is(e,sql.ErrNoRows){return "",ErrSignalForbidden};if e!=nil{return "",e}
  staff:=actor!=reporter&&actor!=targetSubject
  switch in.Action{
@@ -90,7 +90,7 @@ func(h *Handler) applySafety(ctx context.Context,actor string,in SafetyCommand)(
   }
   _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.safety_cases SET state='decided',decision=$2,decision_by=$3,changed_at=clock_timestamp() WHERE id=$1",in.Case,in.Decision,actor)
  case "appeal":
-  if state!="decided"||actor!=targetSubject&&actor!=reporter||in.Hours!=0||in.Decision!=""||strings.TrimSpace(in.Statement)==""{return "",ErrSignalForbidden}
+  if state!="decided"||!appealOpen||actor!=targetSubject&&actor!=reporter||in.Hours!=0||in.Decision!=""||strings.TrimSpace(in.Statement)==""{return "",ErrSignalForbidden}
   if e=putSafetyEvidence(ctx,tx,in.Case,"appeal",in.Statement,"");e!=nil{return "",e}
   _,e=tx.ExecContext(ctx,"UPDATE smoke_signals.safety_cases SET state='appealed',appeal_by=$2,changed_at=clock_timestamp() WHERE id=$1",in.Case,actor)
  case "resolve":
@@ -105,12 +105,13 @@ func(h *Handler) applySafety(ctx context.Context,actor string,in SafetyCommand)(
 }
 func(h *Handler) safetyCases(ctx context.Context,actor string)([]SafetyCase,error){
  tx,e:=h.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true});if e!=nil{return nil,e};defer tx.Rollback()
+ var active bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM smoke_signals.profiles WHERE subject=$1 AND status<>'deleted')",actor).Scan(&active);e!=nil||!active{return nil,ErrSignalForbidden}
  role,e:=safetyRole(ctx,tx,actor);if e!=nil{return nil,e}
  rows,e:=tx.QueryContext(ctx,`SELECT id::text,target_kind,CASE WHEN target_kind='account' THEN '' ELSE target_id END,reason,state,decision,appeal_result,created_at FROM smoke_signals.safety_cases WHERE reporter=$1 OR target_subject=$1 OR ($2='moderator' AND (state='open' OR assigned=$1)) OR ($2='emergency' AND state IN ('open','review')) OR ($2='appeal' AND state='appealed') ORDER BY created_at DESC LIMIT 100`,actor,role);if e!=nil{return nil,e};defer rows.Close()
  out:=[]SafetyCase{};for rows.Next(){var x SafetyCase;if e=rows.Scan(&x.ID,&x.Kind,&x.Target,&x.Reason,&x.State,&x.Decision,&x.Result,&x.CreatedAt);e!=nil{return nil,e};out=append(out,x)};return out,rows.Err()
 }
 func(h *Handler) safetyReadEvidence(ctx context.Context,actor,id string)([]safetyEvidence,error){
- tx,e:=h.db.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback()
+ tx,e:=h.db.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback();if e=socialLock(ctx,tx);e!=nil{return nil,e}
  role,e:=safetyRole(ctx,tx,actor);if e!=nil{return nil,e}
  var ok bool;e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM smoke_signals.safety_cases WHERE id=$1 AND reporter<>$2 AND target_subject<>$2 AND (($3='moderator' AND assigned=$2 AND state IN ('review','decided')) OR ($3='emergency' AND state IN ('open','review')) OR ($3='appeal' AND state='appealed' AND decision_by<>$2 AND COALESCE(assigned,'')<>$2)))`,id,actor,role).Scan(&ok);if e!=nil||!ok{return nil,ErrSignalForbidden}
  rows,e:=tx.QueryContext(ctx,"SELECT kind,digest,body FROM smoke_signals.safety_evidence WHERE case_id=$1 AND body<>'' ORDER BY kind",id);if e!=nil{return nil,e};out:=[]safetyEvidence{}

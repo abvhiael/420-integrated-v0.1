@@ -102,3 +102,9 @@ CREATE OR REPLACE FUNCTION smoke_signals.safety_creative_allowed(s text,c text,d
 RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,smoke_signals AS $$
  SELECT smoke_signals.safety_ad_allowed(s,c) AND EXISTS(SELECT 1 FROM smoke_signals.safety_ad_policy a WHERE a.campaign=c AND a.creative_digest=d AND a.expires_at>statement_timestamp())
 $$;
+
+CREATE TABLE IF NOT EXISTS smoke_signals.safety_legal_hold(
+ case_id uuid PRIMARY KEY REFERENCES smoke_signals.safety_cases(id),
+ expires_at timestamptz NOT NULL,
+ commitment text NOT NULL CHECK(commitment ~ '^[0-9a-f]{64}$')
+);

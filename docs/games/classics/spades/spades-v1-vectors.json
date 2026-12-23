@@ -1,0 +1,423 @@
+{
+  "rulesetId": "partnership-spades-bonggoggles-v1",
+  "version": "1.0.0",
+  "scoring": [
+    {
+      "id": "contract-exact",
+      "bids": [
+        3,
+        2
+      ],
+      "tricks": [
+        3,
+        2
+      ],
+      "priorBags": 0,
+      "expected": {
+        "contract": 50,
+        "nil": 0,
+        "bagPoints": 0,
+        "newBags": 0,
+        "penalty": 0,
+        "delta": 50
+      }
+    },
+    {
+      "id": "contract-over",
+      "bids": [
+        3,
+        2
+      ],
+      "tricks": [
+        4,
+        3
+      ],
+      "priorBags": 1,
+      "expected": {
+        "contract": 50,
+        "nil": 0,
+        "bagPoints": 2,
+        "newBags": 3,
+        "penalty": 0,
+        "delta": 52
+      }
+    },
+    {
+      "id": "contract-set",
+      "bids": [
+        5,
+        3
+      ],
+      "tricks": [
+        3,
+        4
+      ],
+      "priorBags": 4,
+      "expected": {
+        "contract": -80,
+        "nil": 0,
+        "bagPoints": 0,
+        "newBags": 4,
+        "penalty": 0,
+        "delta": -80
+      }
+    },
+    {
+      "id": "nil-success",
+      "bids": [
+        0,
+        4
+      ],
+      "tricks": [
+        0,
+        5
+      ],
+      "priorBags": 0,
+      "expected": {
+        "contract": 40,
+        "nil": 100,
+        "bagPoints": 1,
+        "newBags": 1,
+        "penalty": 0,
+        "delta": 141
+      }
+    },
+    {
+      "id": "nil-failed-partner-made",
+      "bids": [
+        0,
+        4
+      ],
+      "tricks": [
+        2,
+        4
+      ],
+      "priorBags": 0,
+      "expected": {
+        "contract": 40,
+        "nil": -100,
+        "bagPoints": 2,
+        "newBags": 2,
+        "penalty": 0,
+        "delta": -58
+      }
+    },
+    {
+      "id": "nil-tricks-do-not-rescue-contract",
+      "bids": [
+        0,
+        4
+      ],
+      "tricks": [
+        2,
+        3
+      ],
+      "priorBags": 0,
+      "expected": {
+        "contract": -40,
+        "nil": -100,
+        "bagPoints": 2,
+        "newBags": 2,
+        "penalty": 0,
+        "delta": -138
+      }
+    },
+    {
+      "id": "bag-rollover",
+      "bids": [
+        3,
+        2
+      ],
+      "tricks": [
+        4,
+        2
+      ],
+      "priorBags": 9,
+      "expected": {
+        "contract": 50,
+        "nil": 0,
+        "bagPoints": 1,
+        "newBags": 0,
+        "penalty": -100,
+        "delta": -49
+      }
+    },
+    {
+      "id": "multiple-bag-penalties",
+      "bids": [
+        0,
+        0
+      ],
+      "tricks": [
+        7,
+        6
+      ],
+      "priorBags": 9,
+      "expected": {
+        "contract": 0,
+        "nil": -200,
+        "bagPoints": 13,
+        "newBags": 2,
+        "penalty": -200,
+        "delta": -387
+      }
+    },
+    {
+      "id": "double-nil-both-success",
+      "bids": [
+        0,
+        0
+      ],
+      "tricks": [
+        0,
+        0
+      ],
+      "priorBags": 3,
+      "expected": {
+        "contract": 0,
+        "nil": 200,
+        "bagPoints": 0,
+        "newBags": 3,
+        "penalty": 0,
+        "delta": 200
+      }
+    },
+    {
+      "id": "double-nil-one-fails",
+      "bids": [
+        0,
+        0
+      ],
+      "tricks": [
+        0,
+        3
+      ],
+      "priorBags": 8,
+      "expected": {
+        "contract": 0,
+        "nil": 0,
+        "bagPoints": 3,
+        "newBags": 1,
+        "penalty": -100,
+        "delta": -97
+      }
+    },
+    {
+      "id": "max-aggregate-bid",
+      "bids": [
+        13,
+        13
+      ],
+      "tricks": [
+        7,
+        6
+      ],
+      "priorBags": 0,
+      "expected": {
+        "contract": -260,
+        "nil": 0,
+        "bagPoints": 0,
+        "newBags": 0,
+        "penalty": 0,
+        "delta": -260
+      }
+    },
+    {
+      "id": "nil-failed-contract-bag-penalty",
+      "bids": [
+        0,
+        7
+      ],
+      "tricks": [
+        2,
+        5
+      ],
+      "priorBags": 9,
+      "expected": {
+        "contract": -70,
+        "nil": -100,
+        "bagPoints": 2,
+        "newBags": 1,
+        "penalty": -100,
+        "delta": -268
+      }
+    }
+  ],
+  "match": [
+    {
+      "scores": [
+        499,
+        498
+      ],
+      "winner": null
+    },
+    {
+      "scores": [
+        500,
+        499
+      ],
+      "winner": 0
+    },
+    {
+      "scores": [
+        510,
+        520
+      ],
+      "winner": 1
+    },
+    {
+      "scores": [
+        500,
+        500
+      ],
+      "winner": null
+    },
+    {
+      "scores": [
+        525,
+        525
+      ],
+      "winner": null
+    },
+    {
+      "scores": [
+        -50,
+        -100
+      ],
+      "winner": null
+    },
+    {
+      "scores": [
+        499,
+        499
+      ],
+      "winner": null
+    },
+    {
+      "scores": [
+        -100,
+        500
+      ],
+      "winner": 1
+    }
+  ],
+  "legalPlay": [
+    {
+      "id": "follow-suit",
+      "hand": [
+        "clubs-2",
+        "clubs-a",
+        "spades-a"
+      ],
+      "ledSuit": "clubs",
+      "broken": false,
+      "expected": [
+        "clubs-2",
+        "clubs-a"
+      ]
+    },
+    {
+      "id": "void-discard-or-trump",
+      "hand": [
+        "hearts-2",
+        "spades-a"
+      ],
+      "ledSuit": "clubs",
+      "broken": false,
+      "expected": [
+        "hearts-2",
+        "spades-a"
+      ]
+    },
+    {
+      "id": "unbroken-lead",
+      "hand": [
+        "clubs-2",
+        "spades-a"
+      ],
+      "ledSuit": null,
+      "broken": false,
+      "expected": [
+        "clubs-2"
+      ]
+    },
+    {
+      "id": "only-trump",
+      "hand": [
+        "spades-2",
+        "spades-a"
+      ],
+      "ledSuit": null,
+      "broken": false,
+      "expected": [
+        "spades-2",
+        "spades-a"
+      ]
+    },
+    {
+      "id": "broken-lead",
+      "hand": [
+        "clubs-2",
+        "spades-a"
+      ],
+      "ledSuit": null,
+      "broken": true,
+      "expected": [
+        "clubs-2",
+        "spades-a"
+      ]
+    },
+    {
+      "id": "follow-trump",
+      "hand": [
+        "clubs-2",
+        "spades-2",
+        "spades-a"
+      ],
+      "ledSuit": "spades",
+      "broken": true,
+      "expected": [
+        "spades-2",
+        "spades-a"
+      ]
+    }
+  ],
+  "trick": [
+    {
+      "cards": [
+        "clubs-a",
+        "clubs-2",
+        "hearts-a",
+        "clubs-k"
+      ],
+      "expectedWinnerOffset": 0
+    },
+    {
+      "cards": [
+        "clubs-a",
+        "spades-2",
+        "clubs-k",
+        "spades-a"
+      ],
+      "expectedWinnerOffset": 3
+    },
+    {
+      "cards": [
+        "hearts-2",
+        "hearts-k",
+        "clubs-a",
+        "diamonds-a"
+      ],
+      "expectedWinnerOffset": 1
+    },
+    {
+      "cards": [
+        "spades-2",
+        "spades-k",
+        "spades-a",
+        "spades-q"
+      ],
+      "expectedWinnerOffset": 2
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "rulesetId": "partnership-spades-bonggoggles-v1",
+  "version": "1.0.0",
+  "frozenOn": "2026-12-23",
+  "players": 4,
+  "teams": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ]
+  ],
+  "clockwiseSeats": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "deck": {
+    "suits": [
+      "clubs",
+      "diamonds",
+      "hearts",
+      "spades"
+    ],
+    "ranksAscending": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "j",
+      "q",
+      "k",
+      "a"
+    ],
+    "jokers": 0,
+    "cards": 52,
+    "cardsPerPlayer": 13,
+    "cardIdFormat": "<suit>-<rank>"
+  },
+  "deal": {
+    "initialDealer": "trusted-random-seat",
+    "nextDealer": "clockwise",
+    "firstRecipient": "left-of-dealer",
+    "cardsPerPass": 1,
+    "passing": false,
+    "redeal": false
+  },
+  "bidding": {
+    "min": 0,
+    "max": 13,
+    "first": "left-of-dealer",
+    "order": "clockwise",
+    "exactlyOnce": true,
+    "pass": false,
+    "edit": false,
+    "zero": "nil",
+    "blindNil": false,
+    "aggregateCap": null
+  },
+  "play": {
+    "trump": "spades",
+    "firstLead": "left-of-dealer",
+    "nextLead": "previous-trick-winner",
+    "order": "clockwise",
+    "followSuitRequired": true,
+    "voidMayDiscardOrTrump": true,
+    "leadTrumpBeforeBroken": "only-if-hand-all-trump",
+    "breakTrumpOnAnyTrumpPlay": true,
+    "forcedOpeningCard": null,
+    "tricksPerHand": 13,
+    "winner": "highest-trump-else-highest-led-suit"
+  },
+  "scoring": {
+    "initialScore": 0,
+    "initialBags": 0,
+    "contractMultiplier": 10,
+    "failedContractMultiplier": -10,
+    "overtrickPoints": 1,
+    "overtrickBags": 1,
+    "bagThreshold": 10,
+    "bagPenalty": -100,
+    "carryBagRemainder": true,
+    "nilSuccess": 100,
+    "nilFailure": -100,
+    "nilTricks": "one-point-and-one-bag-each-excluded-from-contract",
+    "nilTricksCountWhenContractFails": true,
+    "doubleNil": "independent-nils-zero-contract",
+    "negativeScores": true,
+    "settlement": "atomic-after-13-tricks"
+  },
+  "match": {
+    "target": 500,
+    "winner": "unique-higher-score-at-or-above-target-after-settlement",
+    "equalScores": "continue",
+    "bothBelowTarget": "continue",
+    "targetConfigurable": false
+  },
+  "economy": {
+    "wagering": false,
+    "walletRequired": false,
+    "cardPassing": false
+  },
+  "lifecycle": {
+    "phases": [
+      "bidding",
+      "playing",
+      "hand-complete",
+      "match-complete"
+    ],
+    "authority": "trusted-engine-only",
+    "opponentHands": "concealed",
+    "invalidCommand": "reject-without-mutation",
+    "handSettlement": "once",
+    "postMatchCommands": "reject-except-separate-rematch"
+  }
+}

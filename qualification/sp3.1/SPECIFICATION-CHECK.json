@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "specification consistency only; no production engine exercised",
+  "rulesetId": "partnership-spades-bonggoggles-v1",
+  "version": "1.0.0",
+  "checks": {
+    "deck": 52,
+    "teams": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "scoringVectors": 12,
+    "matchVectors": 8,
+    "legalPlayVectors": 6,
+    "trickVectors": 4
+  },
+  "method": "Executed independent reference arithmetic, match predicate, legal-card and winner calculations against all frozen expected results in the repository tool runtime.",
+  "sourceBase": "f417e8c94236e69801a51d87fa0fce75ba6c5012",
+  "reproducibleCommand": "node qualification/sp3.1/verify-spec.mjs",
+  "executableReadbackChecks": {
+    "scoring": 12,
+    "match": 8,
+    "legalPlay": 6,
+    "trick": 4,
+    "total": 30
+  },
+  "engineQualification": "not executed; specification scope only"
+}

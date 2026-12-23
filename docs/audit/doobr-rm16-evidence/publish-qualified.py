@@ -1,5 +1,5 @@
-"""Publish only the already-qualified RM16 static distribution; no runtime or DNS replacement."""
-import os,json,urllib.request,urllib.error,urllib.parse,pathlib,hashlib,time,re
+"""Publish only the already-qualified RM16 static distribution; no runtime activation; exact owner-authorized placeholder DNS migration only."""
+import os,json,urllib.request,urllib.error,urllib.parse,pathlib,hashlib,time,re,ipaddress
 ROOT=pathlib.Path("web/doobr/dist")
 CANDIDATE="7d7c37d429f38c81b2cbf626fa9b9d25335e886e"
 DOMAIN="doobr.420integrated.org"
@@ -268,43 +268,167 @@ domain=next((d for d in domains if d.get("name")==DOMAIN),None)
 out["domainStatus"]=domain.get("status") if domain else "ABSENT"
 record()
 print("RM16_DOMAIN_STATUS",out["domainStatus"])
-if not domain or domain.get("status")!="active":
-    if dns_issue or zone is None or records is None:
-        fail((dns_issue or "authenticated exact zone inventory unavailable")+"; no DNS or Pages association changed")
-    if not out["dnsTokenVerification"].get("active"):
-        fail("DNS token active status not independently confirmed; no DNS or Pages association changed")
-    if records and not (len(records)==1 and records[0].get("type")=="CNAME" and records[0].get("content","").rstrip(".")==host):
-        fail("conflicting canonical DNS record; no record changed")
+# Owner authorized replacement of the single conflicting DOOBr AAAA record
+# only after inspection proves it is a non-serving placeholder. Do not touch
+# another hostname, an addressable origin, a managed record, or concurrent edits.
+if dns_issue or zone is None or records is None:
+    fail((dns_issue or "authenticated exact zone inventory unavailable")+"; no DNS or Pages association changed")
+if not out["dnsTokenVerification"].get("active"):
+    fail("DNS token active status not independently confirmed")
+dns_path=f"/zones/{zone}/dns_records"
+domain_path=PAGES+"/"+name+"/domains"
+def inventory():
+    return [r for r in list_all(dns_path+"?"+urllib.parse.urlencode({"name":DOMAIN})) if r.get("name")==DOMAIN]
+def matching(rows):
+    return len(rows)==1 and rows[0].get("type")=="CNAME" and rows[0].get("content","").rstrip(".").lower()==host.lower() and rows[0].get("proxied") is True
+def fingerprint(r):
+    return hashlib.sha256(json.dumps(r,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+def body_for(r):
+    return {k:r[k] for k in ("type","name","content","proxied","ttl","comment","tags","settings") if k in r and r[k] is not None}
+target={"type":"CNAME","name":DOMAIN,"content":host,"proxied":True,"ttl":1}
+original=None
+created_association=False
+changed_dns=False
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+def current_public_status():
+    # Refuse to take over any working site, redirect, auth gate, or ambiguous
+    # response. No redirect following, no origin disclosure, no body archival.
+    opener=urllib.request.build_opener(NoRedirect())
+    results=[]
+    for scheme in ("https","http"):
+        try:
+            with opener.open(urllib.request.Request(scheme+"://"+DOMAIN+"/",headers={"User-Agent":"DOOBr-RM16-dns-preflight","Cache-Control":"no-cache"}),timeout=15) as r:
+                results.append({"scheme":scheme,"status":r.status,"safeOriginFailure":False})
+        except urllib.error.HTTPError as err:
+            server=err.headers.get("server","").lower()
+            # Cloudflare proxy origin errors only; generic 404/403 or a redirect
+            # may indicate an existing service and are deliberately not accepted.
+            body=err.read(65536).lower()
+            proxy_error=("cloudflare" in server and err.code in (521,522,523,524,525,526,530) and
+                         (b"cloudflare" in body or b"origin" in body or b"error code" in body))
+            results.append({"scheme":scheme,"status":err.code,"safeOriginFailure":proxy_error,
+                            "cloudflareProxy": "cloudflare" in server,
+                            "sameHostHttpsRedirect":err.code in (301,302,307,308) and urllib.parse.urlsplit(err.headers.get("location","")).scheme=="https" and urllib.parse.urlsplit(err.headers.get("location","")).hostname==DOMAIN and urllib.parse.urlsplit(err.headers.get("location","")).path in ("","/")})
+        except (urllib.error.URLError,TimeoutError,OSError) as err:
+            results.append({"scheme":scheme,"transportError":type(err).__name__,"safeOriginFailure":False})
+    out["existingHostnamePreflight"]=results;record()
+    return results[0]["safeOriginFailure"] and (results[1]["safeOriginFailure"] or results[1].get("sameHostHttpsRedirect",False))
+def exact_placeholder(r):
+    try:address=ipaddress.IPv6Address(r.get("content",""))
+    except (ValueError,TypeError):return False
+    meta=r.get("meta") or {}
+    return (r.get("name")==DOMAIN and r.get("type")=="AAAA" and r.get("proxied") is True
+            and address in ipaddress.IPv6Network("100::/64")
+            and not any(meta.get(k) for k in ("auto_added","managed_by_apps","managed_by_argo_tunnel"))
+            and not r.get("locked") and bool(re.fullmatch(r"[0-9a-fA-F]{32}",str(r.get("id","")))))
+if records and not matching(records):
+    if len(records)!=1 or not exact_placeholder(records[0]):
+        out["placeholderQualification"]={"passed":False,"reason":"not one unmanaged proxied AAAA discard-prefix placeholder"};record()
+        fail("conflict is not a verified replaceable placeholder; no record changed")
+    original=records[0]
+    out["placeholderQualification"]={"passed":False,"addressClass":"IPv6 discard prefix 100::/64","proxy":True,"exactName":DOMAIN,"fingerprint":fingerprint(original)}
+    record()
+    if not current_public_status():
+        fail("existing canonical hostname may serve an existing service; no record changed")
+    # Preserve the exact non-routable placeholder body, including metadata
+    # required to restore it. Never archive a real origin, API credentials or IDs.
+    old_body=body_for(original)
+    out["placeholderQualification"]["passed"]=True
+    out["rollbackRecord"]={k:v for k,v in old_body.items() if k not in ("comment","tags")}
+    out["rollbackRecord"]["commentAndTagsRetainedInMemory"]=True
+    record()
+    print("RM16_PLACEHOLDER_QUALIFIED",json.dumps(out["placeholderQualification"]))
+def rollback():
+    # Only reverse a change made by this invocation and only if the expected
+    # target is still present. Do not overwrite concurrent changes.
+    if not (created_association or changed_dns):return
+    out["rollback"]={"attempted":True};record()
+    try:
+        current=inventory()
+        if current and not matching(current) and not (original and len(current)==1 and fingerprint(current[0])==fingerprint(original)):
+            raise ValueError("concurrent DNS change; rollback refused")
+        if created_association:
+            ds=api(domain_path)["result"]
+            attached=[x for x in ds if x.get("name")==DOMAIN]
+            if attached:
+                api(domain_path+"/"+urllib.parse.quote(DOMAIN,safe=""),"DELETE",operation="rollback exact Pages association")
+        current=inventory()
+        if original:
+            if matching(current):
+                api(dns_path+"/batch","POST",{"deletes":[{"id":current[0]["id"]}],"posts":[old_body]},operation="rollback exact AAAA placeholder")
+            elif not current:
+                api(dns_path,"POST",old_body,operation="restore exact AAAA placeholder")
+            elif len(current)!=1 or body_for(current[0])!=old_body:
+                raise ValueError("concurrent DNS change; rollback refused")
+            restored=inventory()
+            if len(restored)!=1 or body_for(restored[0])!=old_body:raise ValueError("restored placeholder readback mismatch")
+        elif changed_dns and matching(current):
+            api(dns_path+"/"+current[0]["id"],"DELETE",operation="rollback exact newly created CNAME")
+        out["rollback"]["passed"]=True
+    except (CFError,ValueError,urllib.error.URLError,TimeoutError,OSError) as err:
+        out["rollback"]["passed"]=False
+        out["rollback"]["reason"]=safe_message(err)
+    record()
+try:
+    # Revalidate unchanged snapshot before the first mutation.
+    current=inventory()
+    if sorted(map(fingerprint,current))!=sorted(map(fingerprint,records)):
+        fail("canonical DNS changed since inspection; no record changed")
     if domain is None:
-        try:api(PAGES+"/"+name+"/domains","POST",{"name":DOMAIN},operation="Pages custom domain association")
-        except CFError as e:fail("canonical domain association rejected: "+str(e))
+        # Associate first as required by Pages. The API may also create DNS.
+        api(domain_path,"POST",{"name":DOMAIN},operation="Pages custom domain association")
+        created_association=True
         out["domainAssociated"]=True;record()
         print("RM16_DOMAIN_ASSOCIATED",DOMAIN)
-    # Re-read to avoid overwriting a concurrently provisioned DNS record.
-    try:current=list_all(f"/zones/{zone}/dns_records?"+urllib.parse.urlencode({"name":DOMAIN}))
-    except CFError as e:fail("canonical DNS recheck failed: "+str(e))
-    current=[r for r in current if r.get("name")==DOMAIN]
-    if not current:
-        try:api(f"/zones/{zone}/dns_records","POST",{"type":"CNAME","name":DOMAIN,"content":host,"proxied":True,"ttl":1})
-        except CFError as e:fail("canonical CNAME creation rejected: "+str(e))
-        out["dnsCreated"]=True;record()
-    elif not (len(current)==1 and current[0].get("type")=="CNAME" and current[0].get("content","").rstrip(".")==host):
-        fail("canonical DNS changed concurrently; no record replaced")
-    else:out["dnsCreated"]=False
-# Confirm both the provider-side domain association and exact live HTTPS content.
-for i in range(36):
-    try:domains=api(PAGES+"/doobr/domains")["result"]
-    except CFError as e:fail("canonical domain activation lookup failed: "+str(e))
-    current_domain=next((d for d in domains if d.get("name")==DOMAIN),None)
-    out["domainStatus"]=current_domain.get("status") if current_domain else "ABSENT"
+    current=inventory()
+    if matching(current):
+        if original:changed_dns=True
+        out["dnsCreated"]=False
+    elif original and len(current)==1 and fingerprint(current[0])==fingerprint(original):
+        # Cloudflare batch writes execute in a single database transaction.
+        # Delete only the inspected record and create only the canonical CNAME.
+        # Preserve the original DNS metadata for a compensating rollback.
+        api(dns_path+"/batch","POST",{"deletes":[{"id":original["id"]}],"posts":[target]},operation="replace exact verified AAAA placeholder with CNAME")
+        changed_dns=True
+        out["dnsReplaced"]=True
+        out["dnsCreated"]=True
+    elif not current and not original:
+        api(dns_path,"POST",target,operation="create exact canonical CNAME")
+        changed_dns=True
+        out["dnsCreated"]=True
+    else:
+        fail("unexpected DNS inventory after association; no conflicting record overwritten")
     record()
-    if out["domainStatus"]=="active":break
-    if i<35:time.sleep(5)
-else:fail("canonical domain association not yet active: "+str(out["domainStatus"]))
-problem=poll(DOMAIN,24)
-if problem:fail("canonical domain not independently verified: "+problem)
-out["canonicalHttpsVerified"]=True
-out.update(publicPaths=list(routes),headersVerified=list(expected)+["content-security-policy"],privateRoutesDenied=True,status="PASS_INFORMATIONAL_ONLY")
-out.pop("blocker",None)
-record()
-print("RM16_PUBLICATION_PASS",DOMAIN,CANDIDATE)
+    current=inventory()
+    if not matching(current):fail("canonical CNAME exact readback failed")
+    out["canonicalDnsReadback"]={"name":DOMAIN,"type":"CNAME","target":host,"proxied":True,"exactMatch":True}
+    record()
+    print("RM16_CANONICAL_CNAME_VERIFIED",DOMAIN,host)
+    # Confirm both provider-side activation and exact live HTTPS content.
+    for i in range(36):
+        ds=api(domain_path)["result"]
+        current_domain=next((x for x in ds if x.get("name")==DOMAIN),None)
+        out["domainStatus"]=current_domain.get("status") if current_domain else "ABSENT"
+        record()
+        if out["domainStatus"]=="active":break
+        if i<35:time.sleep(5)
+    else:fail("canonical domain association not yet active: "+str(out["domainStatus"]))
+    problem=poll(DOMAIN,24)
+    if problem:fail("canonical domain not independently verified: "+problem)
+    if not matching(inventory()):fail("canonical CNAME changed during HTTPS qualification")
+    final_project=api(PAGES+"/doobr")["result"]
+    if (final_project.get("canonical_deployment") or {}).get("id")!=actual["id"]:
+        fail("qualified Pages production deployment changed during canonical qualification")
+    out["canonicalHttpsVerified"]=True
+    out["canonicalLiveVerification"]={"passed":True,"publicResources":len(routes),"prohibitedRouteMethodChecks":2*len(denials),"securityHeaders":len(expected)+1}
+    out.update(publicPaths=list(routes),headersVerified=list(expected)+["content-security-policy"],privateRoutesDenied=True,status="PASS_INFORMATIONAL_ONLY")
+    out.pop("blocker",None)
+    record()
+    print("RM16_PUBLICATION_PASS",DOMAIN,CANDIDATE)
+except SystemExit:
+    rollback()
+    raise
+except (CFError,ValueError,urllib.error.URLError,TimeoutError,OSError) as err:
+    rollback()
+    fail("canonical migration failed: "+safe_message(err))

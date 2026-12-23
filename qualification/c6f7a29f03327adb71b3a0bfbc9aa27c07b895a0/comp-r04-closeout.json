@@ -1,0 +1,60 @@
+{
+  "schema": "420compliance-comp-r04-closeout/v1",
+  "milestone": "COMP-R04",
+  "status": "CLOSED_CONTROLLED_REPOSITORY_SOURCE_LIFECYCLE",
+  "qualified_sha": "c6f7a29f03327adb71b3a0bfbc9aa27c07b895a0",
+  "final_pr_head": "03e1711d6907a8a2a114f3ff51d4c8df402f0c3e",
+  "pull_request": 1757,
+  "merge_commit": "66bdfbab5a8f18ad3f424615eb64d98666714b2d",
+  "merged": true,
+  "main_readback": {
+    "files_verified": 14,
+    "all_match": true,
+    "concurrent_spades_paths_verified": 112,
+    "concurrent_spades_changes_preserved": true
+  },
+  "acceptance_register": "docs/compliance/qualification/COMP-R04-acceptance.json",
+  "acceptance_register_blob": "ce9cc295f72cd7ffef1ec36daf3a7542cb9a3c53",
+  "repository_criteria_passed": 12,
+  "distinct_top_level": 14,
+  "subtests": 56,
+  "required_skipped": 0,
+  "source_families": 12,
+  "canonical_discovery_sources": 10,
+  "explicit_synthetic_scope_fixtures": 2,
+  "final_run": 51388455689,
+  "inherited_run": 51387537577,
+  "failed_attempts_retained": [
+    51386976773,
+    51387537577
+  ],
+  "archive": {
+    "commit": "839712b2185c06920d2fb91097ddf2d53400184e",
+    "path": "qualification/c6f7a29f03327adb71b3a0bfbc9aa27c07b895a0/comp-r04",
+    "checksums": 36,
+    "internal_checksums": 20,
+    "original_zip_digests": [
+      "029a00187d65dc33351227b1001ab9d1c104fecdb52fd222e49c3d32a19de3a2",
+      "e85ba3cdc229f76a1a3da25f0288e0c0c7d9a983fb97d4b990f066d6428ea6cd",
+      "8afdd53cbd34dba24a88b6d367ba156ebf4a2d287104bd10af006d3f90e03606"
+    ],
+    "independent_zip_readback": "ALL_THREE_MATCH",
+    "manifest_blob": "edc94ddc68ce6630d5eb87b8b0fbffd48cb3c6ee",
+    "administratively_immutable": false
+  },
+  "current_law_collection": "C09.3_OPEN",
+  "unsupported_live_formats": "REQUIRE_SOURCE_SPECIFIC_QUALIFICATION",
+  "deployed_immutable_archive": "NOT_CERTIFIED",
+  "legal_approval": "INDEPENDENT_HUMAN_REVIEW_REQUIRED",
+  "policy_activation": false,
+  "production_enabled": false,
+  "external_gates": "C09/C10 OPEN",
+  "next_repository_milestone": "COMP-R05",
+  "ci": {
+    "archive_only_run": 51389383114,
+    "pr_workflows": 0,
+    "merge_push_workflows": 0,
+    "temporary_archive_workflow_removed": true,
+    "external_cloudflare_builds": "Automatic branch builds observed during implementation; no connected cancellation or configuration capability."
+  }
+}

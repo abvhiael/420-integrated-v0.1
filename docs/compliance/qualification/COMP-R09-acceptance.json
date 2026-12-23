@@ -1,0 +1,166 @@
+{
+  "schema": "420compliance-comp-r09-acceptance/v1",
+  "milestone": "COMP-R09",
+  "status": "QUALIFIED_CONTROLLED_DOOBR_LIFECYCLE_SCOPE",
+  "scope": "CONTROLLED_REPOSITORY_DOOBR_LIFECYCLE",
+  "qualified_sha": "bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d",
+  "production_implementation_sha": "7d9a0527361407a86095ce27e66447310ea88f30",
+  "criteria": [
+    {
+      "id": "R09-Q01",
+      "criterion": "Admission and eligibility",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Exact action, order, actor, role, jurisdiction, state, revision, receipt history and current policy; admission is not execution authorization."
+    },
+    {
+      "id": "R09-Q02",
+      "criterion": "Retailer and carrier verification",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Current independent partner credentials; revoked retailer/carrier denials exercised through the signed endpoint and actual consumer."
+    },
+    {
+      "id": "R09-Q03",
+      "criterion": "Pickup and custody",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Pickup, custody and independent evidence commitments bound to order and current revision; verified transaction path."
+    },
+    {
+      "id": "R09-Q04",
+      "criterion": "Transit and policy revalidation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Fresh policy during transit; sequence/epoch amendment and stale policy rollback rejection."
+    },
+    {
+      "id": "R09-Q05",
+      "criterion": "Authorized handover and reconciliation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Actual signed HTTPS receipt and restricted PostgreSQL transaction path through handoff, closure and reconciliation."
+    },
+    {
+      "id": "R09-Q06",
+      "criterion": "Refused or halted",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Halted state denies forward execution; independent refusal/safety approval; carrier revocation is not permission to resume sale."
+    },
+    {
+      "id": "R09-Q07",
+      "criterion": "Secure custody and authorized return",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Separate secure custody, authorized return and reconciliation with a revoked commercial credential; no sale authority."
+    },
+    {
+      "id": "R09-Q08",
+      "criterion": "Stale receipts and concurrent decisions",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Final post-signing recheck; stale receipt replay, wrong actor scope, concurrent duplicate command protection."
+    },
+    {
+      "id": "R09-Q09",
+      "criterion": "Provider interruption and duplicate commands",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Provider denial/outage, restricted transaction rollback, persisted command replay without new receipt or repeated execution."
+    },
+    {
+      "id": "R09-Q10",
+      "criterion": "Restart recovery",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Three new OS processes return, reconcile and replay committed command during provider outage; durable order history verified. Not full backup/disaster recovery."
+    }
+  ],
+  "qualification": {
+    "distinct_top_level": 9,
+    "subtests": 265,
+    "python_journeys": 3,
+    "required_failed": 0,
+    "required_skipped": 0,
+    "initial": {
+      "sha": "c06952d7f04edfecf68774e716706aeb4289077d",
+      "run": 51439078868,
+      "job": 158951414313,
+      "artifact": 17706788643,
+      "conclusion": "success",
+      "top_level": 7,
+      "subtests": 265,
+      "python_journeys": 0,
+      "zip_sha256": "b86205d2f6db5483e65cee8e5607a96b67d605c0fa12bb73ea8f5ca43485f835"
+    },
+    "integrated": {
+      "sha": "7d9a0527361407a86095ce27e66447310ea88f30",
+      "run": 51440173578,
+      "job": 158955155326,
+      "artifact": 17707328535,
+      "conclusion": "success",
+      "top_level": 4,
+      "subtests": 246,
+      "python_journeys": 2,
+      "zip_sha256": "31bec492389d6ac2f99a317dadf9508dc45d41f152812c5b3ccb10f7b6016799"
+    },
+    "final": {
+      "sha": "bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d",
+      "run": 51441077963,
+      "job": 158958266204,
+      "artifact": 17706374521,
+      "conclusion": "success",
+      "top_level": 1,
+      "subtests": 0,
+      "python_journeys": 1,
+      "zip_sha256": "b726b133bd9948a64e513f3c62c09f8df6a08c4fbf0ed69ffb644b799457ad7c"
+    },
+    "inherited": {
+      "from_run": 51439078868,
+      "top_level": 4,
+      "subtests": 19,
+      "scope": "Unchanged standalone R06 and RM06 regression paths; affected R09 lifecycle and R03/R05 composition requalified. Final test-only candidate does not change production source."
+    },
+    "workflow_validation_failure": {
+      "run": 51441004315,
+      "sha": "f57c0829f3c1156ba39762b7312e8bce5e498023",
+      "conclusion": "failure",
+      "jobs": 0,
+      "correction": "Malformed workflow selector/duplication corrected at final candidate."
+    },
+    "archive": {
+      "commit": "4f5334d19e3fb3109213c3137f3b07ba9646fec8",
+      "path": "qualification/bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d/comp-r09",
+      "retention_run": 51442056686,
+      "retention_job": 158961651404,
+      "internal_checksums": 25,
+      "outer_checksums": 48,
+      "independent_zip_readback": "ALL_THREE_SHA256_MATCH",
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "historical_evidence": {
+    "RM06": "PRESERVED; affected standalone receipt paths requalified",
+    "RM08": "PRESERVED_NOT_RERUN",
+    "RM15": "PRESERVED_NOT_RERUN",
+    "full_historical_suites_current_candidate_certification": false
+  },
+  "boundaries": {
+    "external_service_implementation_and_provisioning": "Real R03 broker must independently resolve DOOBr committed state and verify partner credentials, actor grants, current policy and physical custody/safety assertions with R08 signed snapshot binding. Synthetic fixtures qualify the consuming boundary and actual local consumer, not legal or commercial authorization.",
+    "external_c09_c10": "OPEN",
+    "full_disaster_recovery": "OPEN",
+    "legal_review": "INDEPENDENT_HUMAN_REVIEW_REQUIRED",
+    "policy_activation": false,
+    "production_enabled": false,
+    "regulated_goods": false
+  },
+  "ci": {
+    "qualification_runs": [
+      51439078868,
+      51440173578,
+      51441077963
+    ],
+    "workflow_validation_failure_run": 51441004315,
+    "archive_only_run": 51442056686,
+    "manual_dispatches": 0,
+    "unaffected_results_reused": true,
+    "unrelated_github_actions": "NONE_OBSERVED_ON_IMPLEMENTATION_CANDIDATE_PUSHES",
+    "external_workers_builds": "Four unrelated external Cloudflare Workers Builds checks failed on implementation/workflow candidate pushes: reeferreview, doobtube, 420-integrated-explorer and 420-integrated-status. No connected Cloudflare cancellation controls; no cancellation claimed."
+  },
+  "closeout": {
+    "disposition": "AWAITING_AUTHORIZED_MERGE_AND_FORMAL_CLOSURE",
+    "next_milestone": "COMP-R10",
+    "production_release": false
+  }
+}

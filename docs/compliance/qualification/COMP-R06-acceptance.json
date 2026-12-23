@@ -1,7 +1,7 @@
 {
   "schema": "420compliance-comp-r06-acceptance/v1",
   "milestone": "COMP-R06",
-  "status": "QUALIFIED_CONTROLLED_INTERFACE_SDK_RECEIPT_AND_CONSUMER_READY_FOR_MERGE",
+  "status": "CLOSED_CONTROLLED_INTERFACE_SDK_RECEIPT_AND_CONSUMER_SCOPE",
   "scope": "CONTROLLED_INTERFACE_SDK_RECEIPT_AND_CONSUMER_QUALIFICATION",
   "qualified_sha": "5b1d75057283b468cc4160de2c80667b5bc7f980",
   "production_source_sha": "29714c2166e8c82a5e91226d169c39c8e3a8da1c",
@@ -131,6 +131,20 @@
     "manual_dispatches": 0,
     "unaffected_results_reused": true,
     "unrelated_github_actions": "NONE_OBSERVED_ON_IMPLEMENTATION_BRANCH",
-    "external_workers_builds": "Four unrelated external Workers Builds checks failed on original implementation commit; no connected controls for those builds."
+    "external_workers_builds": "Four unrelated external Workers Builds checks failed on original implementation commit; no connected controls for those builds.",
+    "additional_archive_only_run": {
+      "run": 51420307039,
+      "conclusion": "failure",
+      "disposition": "Redundant concurrent retention run; artifact verification passed, append-only destination already existed. No replacement of verified archive. Not a qualification failure."
+    }
+  },
+  "closeout": {
+    "pr": 1761,
+    "merged_sha": "a16296fe19b78b2c36337797c1775de1744ddde3",
+    "reviewed_head_sha": "d87be9fff052598417239e4803b361d959c4f69f",
+    "verified_pr_files": 31,
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
+    "next_milestone": "COMP-R07",
+    "production_release": false
   }
 }

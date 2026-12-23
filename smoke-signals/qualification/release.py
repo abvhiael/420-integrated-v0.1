@@ -49,8 +49,14 @@ def build(source,output):
     with tempfile.TemporaryDirectory(prefix="ss18-build-") as tmp:
         root=pathlib.Path(tmp);(root/"bin").mkdir()
         binary=root/"bin/smoke-signals"
-        subprocess.check_call(["bash",str(source/"smoke-signals/qualification/build_backend.sh"),str(binary)],cwd=source,stdout=sys.stderr)
+        # Historical worktrees must also be built with mandatory VCS stamping.
+        # Automatic stamping may omit metadata; absence is not acceptable.
+        env=dict(os.environ,GOTOOLCHAIN="go1.26.12")
+        args=["go","build","-buildvcs=true","-trimpath"]
+        if (source/"cmd/smoke-signals/release.go").is_file():args.extend(["-ldflags","-X main.releaseCommit="+sha])
+        subprocess.check_call(args+["-o",str(binary),"./cmd/smoke-signals"],cwd=source,env=env,stdout=sys.stderr)
         meta=run("go","version","-m",str(binary))
+        print(meta,file=sys.stderr)
         required("go1.26.12" in meta and "vcs.revision="+sha in meta and "vcs.modified=false" in meta,"binary build binding mismatch")
         result=run("python3",str(source/"smoke-signals/qualification/qualify_artwork.py"),"--build",str(root/"dist"),cwd=source)
         (root/"publication.json").write_text(json.dumps(json.loads(result),sort_keys=True)+"\n")

@@ -74,3 +74,5 @@ COMP-R05 was merged in PR #1759 (`609e542ea3a1773b6d2226a9ebfac04eacecd73b`) and
 ## COMP-R06 controlled interface and receipt handoff
 
 [Acceptance register](qualification/COMP-R06-acceptance.json) and [interface contract](COMP-R06-INTERFACE-HARDENING.md) certify only controlled repository interface, SDK, receipt and consumer qualification. C09.5 scoped live service issuers and credential rotation, C09.4 independently managed signing, C09.6 deployed consumer configuration, C09.7 deployed cross-instance denial and revocation, and C09.8 capacity/recovery and restored replay history remain OPEN. Repository-achievable COMP-R07 through COMP-R16 obligations remain in their respective remediation steps; no release permission is inferred.
+
+COMP-R06 was merged in PR #1761 (`a16296fe19b78b2c36337797c1775de1744ddde3`) and formally closed for controlled repository scope. All operational, legal, production and full disaster-recovery gates remain open as described above.

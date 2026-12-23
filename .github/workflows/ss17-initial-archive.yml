@@ -31,8 +31,15 @@ jobs:
             (17692186619,"ss17-application","b4dbeaeb786a3bfec18b9676608873f057a376f45faeda94437d879945e06acf",1358,"PASS: 15 application and 5 identity tests"),
             (17692461355,"ss17-economics","56aa2a0b7d2f93d393fb0655b6fc3f7c2c47cb9bb21c7383523894467159d8ca",1243,"PARTIAL: four attention tests passed; creator selector matched no tests"),
             (17690744005,"ss17-dependencies","c2ab72ae0ecda136444bd96b04e421302d816589883becb4f18f3530db0022b1",45995,"FAIL: 41 reachable old-Go standard-library findings")]
+          initial_specs=specs
+          specs=[(run,source,*x) for x in initial_specs]
+          specs += [(51404689937,"3e75f70785c8ab5d08721622e216e69736e223eb",*x) for x in [
+            (17691884000,"ss17-creator-rewards","ddc451ba7db089d20b81874890a4e2338e058e0995902dfe3ce80deda8f59f4c",968,"PASS: seven creator-reward tests"),
+            (17692113064,"ss17-patched-runtime","7f44497ff81b870ff7ab5f3ca5d0ac866747c7c4292f209abb2b8cfb027a6f31",1694,"PASS: three configuration, seven application, five identity tests and patched backend build"),
+            (17692093018,"ss17-sponsor-rpc","73971b6f3eb0cb0cfa2a857449c953f12b8a12d764616963c227f5b02c993408",1022,"PASS: actual canonical sponsored settlement"),
+            (17693741650,"ss17-patched-dependencies","c7308db077b2e88ec8711869f890da92c1eb000b5ef626a978d77b1259f68759",49811,"PASS: no vulnerabilities found on Go 1.26.12")]]
           manifest=[]
-          for aid,name,digest,size,disposition in specs:
+          for run,source,aid,name,digest,size,disposition in specs:
               endpoint=f"repos/{os.environ['REPO']}/actions/artifacts/{aid}"
               meta=json.loads(subprocess.check_output(["gh","api",endpoint]))
               assert meta["id"]==aid and meta["name"]==name and meta["workflow_run"]["id"]==run
@@ -46,13 +53,24 @@ jobs:
                   lines=z.read("SHA256SUMS").decode().splitlines()
                   for line in lines:
                       h,n=line.split(maxsplit=1)
-                      n=n.lstrip("*")
+                      n=n.lstrip("*").removeprefix("./")
                       assert hashlib.sha256(z.read(n)).hexdigest()==h
                   if name=="ss17-application":
                       assert z.read("application.txt").decode().count("--- PASS: TestSS")==15
                       assert z.read("identity.txt").decode().count("--- PASS: TestSS")==5
                   if name=="ss17-economics":
                       assert z.read("attention.txt").decode().count("[PASS] testSS")==4
+                  if name=="ss17-creator-rewards":
+                      assert z.read("rewards.txt").decode().count("[PASS] test")==7
+                  if name=="ss17-patched-runtime":
+                      assert z.read("configuration.txt").decode().count("--- PASS: TestSS17")==3
+                      assert z.read("application.txt").decode().count("--- PASS: TestSS")==7
+                      assert z.read("identity.txt").decode().count("--- PASS: TestSS")==5
+                      assert "go1.26.12" in z.read("build.txt").decode()
+                  if name=="ss17-sponsor-rpc":
+                      assert "--- PASS: TestSS11ActualSponsoredHTTPAndSettlement" in z.read("http.txt").decode()
+                  if name=="ss17-patched-dependencies":
+                      assert "No vulnerabilities found." in z.read("vulnerabilities.txt").decode()
               blob=subprocess.check_output(["git","hash-object",str(path)],text=True).strip()
               manifest.append(dict(id=aid,name=name,run=run,source=source,sha256=digest,bytes=size,git_blob=blob,internal_checksums=len(lines),disposition=disposition))
           (base/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
@@ -61,7 +79,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add qualification/ss17-security/initial
-          git commit -m "SS-17 preserve original initial application, attention and failing audit evidence [skip ci]"
+          git commit -m "SS-17 preserve original initial and corrected security evidence [skip ci]"
           git push origin HEAD:qualification-evidence
           git fetch origin qualification-evidence
           python3 - <<'PY'

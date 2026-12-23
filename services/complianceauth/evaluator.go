@@ -65,11 +65,20 @@ type ApprovalAuthority interface { VerifyApproval(policyDigest,reviewDigest,appr
 type CredentialAuthority interface { VerifyEvidence(request EvaluationRequest,now time.Time) (Evidence,error) }
 // EvaluationService accepts evidence only from external independent verified adapters.
 type EvaluationService struct { Trust Trust; Approvals ApprovalAuthority; Credentials CredentialAuthority }
-func (service EvaluationService) Evaluate(p ReviewedPolicy,r EvaluationRequest,now time.Time)Decision {
+// Context-aware adapters preserve cancellation and authenticated request binding.
+type ContextApprovalAuthority interface { VerifyApprovalContext(context.Context,string,string,string,time.Time) error }
+type ContextCredentialAuthority interface { VerifyEvidenceContext(context.Context,EvaluationRequest,time.Time)(Evidence,error) }
+func (service EvaluationService) Evaluate(p ReviewedPolicy,r EvaluationRequest,now time.Time)Decision { return service.EvaluateContext(context.Background(),p,r,now) }
+func (service EvaluationService) EvaluateContext(ctx context.Context,p ReviewedPolicy,r EvaluationRequest,now time.Time)Decision {
  t:=service.Trust
- if service.Approvals==nil||service.Credentials==nil{return deny("UNKNOWN","INDEPENDENT_AUTHORITIES_UNAVAILABLE")}
- if p.ApprovalToken==""||service.Approvals.VerifyApproval(p.Manifest.Manifest.PolicyDigest,p.Manifest.Manifest.ReviewDigest,p.ApprovalToken,now)!=nil{return deny("UNKNOWN","LEGAL_REVIEW_UNVERIFIED")}
- checked,err:=service.Credentials.VerifyEvidence(r,now);if err!=nil{return deny("UNKNOWN","EVIDENCE_UNVERIFIED")}
+ if ctx==nil||ctx.Err()!=nil||service.Approvals==nil||service.Credentials==nil{return deny("UNKNOWN","INDEPENDENT_AUTHORITIES_UNAVAILABLE")}
+ if p.ApprovalToken==""{return deny("UNKNOWN","LEGAL_REVIEW_UNVERIFIED")}
+ var approvalErr error
+ if a,ok:=service.Approvals.(ContextApprovalAuthority);ok{approvalErr=a.VerifyApprovalContext(ctx,p.Manifest.Manifest.PolicyDigest,p.Manifest.Manifest.ReviewDigest,p.ApprovalToken,now)}else{approvalErr=service.Approvals.VerifyApproval(p.Manifest.Manifest.PolicyDigest,p.Manifest.Manifest.ReviewDigest,p.ApprovalToken,now)}
+ if approvalErr!=nil||ctx.Err()!=nil{return deny("UNKNOWN","LEGAL_REVIEW_UNVERIFIED")}
+ var checked Evidence;var err error
+ if a,ok:=service.Credentials.(ContextCredentialAuthority);ok{checked,err=a.VerifyEvidenceContext(ctx,r,now)}else{checked,err=service.Credentials.VerifyEvidence(r,now)}
+ if err!=nil||ctx.Err()!=nil{return deny("UNKNOWN","EVIDENCE_UNVERIFIED")}
  if err:=t.Verify(p.Manifest,now);err!=nil{return deny("UNKNOWN","POLICY_UNAVAILABLE")}
  if p.ReviewID=="" || len(p.Rules)==0{return deny("UNKNOWN","REVIEW_OR_POLICY_MISSING")}
  encodedRules,err:=json.Marshal(p.Rules);if err!=nil||Digest(encodedRules)!=p.Manifest.Manifest.PolicyDigest{return deny("UNKNOWN","UNBOUND_POLICY_RULES")}

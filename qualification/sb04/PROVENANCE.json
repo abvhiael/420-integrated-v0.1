@@ -1,0 +1,23 @@
+{
+  "qualified_commit": "899e362f6df53521f3d038217bc2a3368b083ecd",
+  "workflow_run": 51447506255,
+  "job": 158980280883,
+  "conclusion": "success",
+  "artifact": {
+    "id": 17711037018,
+    "bytes": 1178,
+    "sha256": "b49c70f5603338ac7736c5c4c6e5f05e3915f6290350c7c01fc4a0431ce84d13",
+    "members": 5,
+    "member_checksums": 4
+  },
+  "tests": {
+    "passed": 3,
+    "names": [
+      "TestSB03ProfileValidation",
+      "TestSB04ActualSocialGraph",
+      "TestSB03ActualCanonicalAccountLifecycle"
+    ]
+  },
+  "scope": "Disposable PostgreSQL, actual scoped canonical identity and social HTTP paths, application restart and transaction consistency; not production or full browser/disaster recovery.",
+  "verification": "Original artifact SHA-256, CRC, member checksums and exact qualified HEAD verified. Repository readback pending."
+}

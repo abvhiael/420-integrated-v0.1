@@ -1,0 +1,114 @@
+name: MJ-10 Mahjong production local publication and live acceptance
+on:
+  push:
+    branches: [feat/mahjong-mj10-production]
+    paths: ['.github/workflows/mj10-production.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  local-publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GOTOOLCHAIN: go1.26.12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify affected activation and verify retained source
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/mj10-live
+          git rev-parse HEAD > qualification/mj10-live/head.txt
+          test "$(go env GOVERSION)" = go1.26.12
+          go test ./cmd/bong-goggles-social -run '^TestMJ10ReleaseAuthorization$' -count=1 -v | tee qualification/mj10-live/backend-activation.log
+          bash cmd/bong-goggles-social/build.sh "$RUNNER_TEMP/bg-social"
+          go version -m "$RUNNER_TEMP/bg-social" > qualification/mj10-live/backend-build.txt
+          git diff --exit-code a368cc580670a6e07aeea278cd52b435eb09bf9e HEAD -- qualification/mj9 qualification/mj8 services/bong-goggles-account-social bong-goggles/web/assets/games/mahjong bong-goggles/web/core/mahjong-wall.js bong-goggles/web/core/mahjong-hand.js bong-goggles/web/core/mahjong-score.js bong-goggles/web/core/mahjong-match.js bong-goggles/web/core/mahjong-network.js
+      - name: Inspect existing production Pages project without mutation
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/mj10-pages.mjs prepare
+      - name: Test affected release gates and build exact existing production configuration
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node --check test/mahjong-mj10-live.mjs
+          node --check core/mahjong-local-ui.js
+          test "$(wc -c < core/mahjong-local-ui.js)" -le 6144
+          test "$(wc -c < core/mahjong-release.js)" -le 3072
+          node --test test/mahjong-mj10-release.test.js test/mahjong-local.test.js | tee ../../qualification/mj10-live/frontend.log
+          npm run build | tee ../../qualification/mj10-live/build.log
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const prior=JSON.parse(await readFile("../../qualification/mj10-live/previous-runtime.json")),next=JSON.parse(await readFile("dist/runtime-config.json"));for(const [k,v] of Object.entries(prior.features))assert.deepEqual(next.features[k],v,"Existing production feature "+k); for(const k of ["environment","appOrigin","socialApiUrl","chainId"])assert.deepEqual(next[k],prior[k],k);'
+          node --input-type=module -e 'import {verifyPublishedMahjongArt} from "./scripts/mahjong-art-publish.mjs";import {writeFile} from "node:fs/promises";const r=await verifyPublishedMahjongArt("dist");if(r.count!==218)throw Error("artwork inventory");await writeFile("../../qualification/mj10-live/ARTWORK.json",JSON.stringify(r,null,2));'
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > ../../qualification/mj10-live/package.sha256
+      - name: Integrate qualified source without changing existing release configuration
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          main="$(git rev-parse origin/main)"
+          git switch -c mj10-local-production "$main"
+          git merge --no-ff --no-commit "$GITHUB_SHA"
+          git diff --cached --exit-code "$GITHUB_SHA" -- bong-goggles/web cmd/bong-goggles-social services/bong-goggles-account-social go.mod go.sum
+          git commit -m '[skip ci] [CF-Pages-Skip] Merge qualified MJ-10 local release and gated backend implementation; operational gates remain open'
+          git push origin HEAD:refs/heads/main
+          git rev-parse HEAD > qualification/mj10-live/production-source.txt
+          echo "MJ10_DEPLOY_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Publish exact qualified frontend to existing production Pages target
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c ../../../qualification/mj10-live/package.sha256) > /dev/null
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 pages deploy ./dist --project-name=bonggoggles --branch=main --commit-hash="$MJ10_DEPLOY_SHA" --commit-message="MJ-10 qualified wallet-free Mahjong publication" | tee ../../qualification/mj10-live/deploy.log
+      - name: Verify immutable production deployment and canonical domain
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            if node scripts/mj10-pages.mjs verify; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - name: Live public Mahjong catalogue, assets, guest gameplay, recovery and rules
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node test/mahjong-mj10-live.mjs | tee ../../qualification/mj10-live/public.log
+      - name: Seal deployment and public qualification evidence
+        if: always()
+        run: |
+          mkdir -p qualification/mj10-live
+          cd qualification/mj10-live
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mj10-live-publication-evidence
+          path: qualification/mj10-live/
+          if-no-files-found: error

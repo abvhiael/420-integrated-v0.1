@@ -1,0 +1,32 @@
+{
+  "source": "55ea2e445b66c9acc6c2a961c40d8b0c68630404",
+  "rehearsal_source": "8bbec3adb12b97ed9d57b7fa4aa9d0f68875faaa",
+  "package": {
+    "bytes": 10381649,
+    "files": 97,
+    "release": "55ea2e445b66c9acc6c2a961c40d8b0c68630404-2c3dc30078444f08736a509858da89f4a5680a92445b0278dc89b77c01736812",
+    "sha256": "268842eae82c7473dffa8703c1da0cd16d9335532b7bc9b5fb091fc45f04ee8a",
+    "source": "55ea2e445b66c9acc6c2a961c40d8b0c68630404"
+  },
+  "previous_package": {
+    "bytes": 10349424,
+    "files": 96,
+    "release": "85881247c66c9875e166657af3cb8f159a7b79ba-1d0657bfb8dc71976039c9f6e99b56d30fd5ead2760731a443ee9fb158b79cd9",
+    "sha256": "f0d8f39a13361001e914903a2618195fafd90a072305876e0a77e35d6da6b782",
+    "source": "85881247c66c9875e166657af3cb8f159a7b79ba"
+  },
+  "archive_artifact_id": 17696279226,
+  "artifact_sha256": "eb444b8cbeb1b8946d127193364f76c08669795402ba590433890b8cc77e3258",
+  "rollback": {
+    "previous": "85881247c66c9875e166657af3cb8f159a7b79ba-1d0657bfb8dc71976039c9f6e99b56d30fd5ead2760731a443ee9fb158b79cd9",
+    "candidate": "55ea2e445b66c9acc6c2a961c40d8b0c68630404-2c3dc30078444f08736a509858da89f4a5680a92445b0278dc89b77c01736812",
+    "actual_service_processes": 4,
+    "verified_tls": true,
+    "migration": "interrupted_transaction_rolled_back_then_additive_upgrade",
+    "rollback": true,
+    "forward_recovery": true,
+    "durable_publication": true,
+    "graceful_candidate_shutdown": true
+  },
+  "status": "frozen-pretestnet"
+}

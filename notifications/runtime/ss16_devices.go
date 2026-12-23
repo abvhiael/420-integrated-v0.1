@@ -105,7 +105,7 @@ func(s *SmokeDevices) persist(next smokeDeviceDisk)error{
  sealed:=s.aead.Seal(nonce,nonce,raw,[]byte("420/smoke-devices/v1"))
  f,e:=os.CreateTemp(filepath.Dir(s.cfg.StorePath),".smoke-devices-");if e!=nil{return e};name:=f.Name();defer os.Remove(name)
  if _,e=f.Write(sealed);e!=nil{f.Close();return e};if e=f.Sync();e!=nil{f.Close();return e};if e=f.Close();e!=nil{return e}
- if e=os.Rename(name,s.cfg.StorePath);e!=nil{return e};dir,e:=os.Open(filepath.Dir(s.cfg.StorePath));if e!=nil{return e};defer dir.Close();if e=dir.Sync();e!=nil{return e};s.disk=next;return nil
+ if e=os.Rename(name,s.cfg.StorePath);e!=nil{return e};dir,e:=os.Open(filepath.Dir(s.cfg.StorePath));if e!=nil{return e};defer dir.Close();if e=dir.Sync();e!=nil{return e};snapshot:=smokeDeviceDisk{Devices:map[string]smokeDevice{},Receipts:map[string]int64{}};for k,v:=range next.Devices{snapshot.Devices[k]=v};for k,v:=range next.Receipts{snapshot.Receipts[k]=v};s.disk=snapshot;return nil
 }
 func(s *SmokeDevices) next(now int64)smokeDeviceDisk{
  out:=smokeDeviceDisk{Devices:map[string]smokeDevice{},Receipts:map[string]int64{}}

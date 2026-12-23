@@ -1,0 +1,62 @@
+=== RUN   TestBiddingReferenceParity
+=== RUN   TestBiddingReferenceParity/ordinary-dealer-0
+=== RUN   TestBiddingReferenceParity/nil-dealer-0
+=== RUN   TestBiddingReferenceParity/allNil-dealer-0
+=== RUN   TestBiddingReferenceParity/maximum-dealer-0
+=== RUN   TestBiddingReferenceParity/sameTeamNil-dealer-0
+=== RUN   TestBiddingReferenceParity/mixed-dealer-0
+=== RUN   TestBiddingReferenceParity/ordinary-dealer-1
+=== RUN   TestBiddingReferenceParity/nil-dealer-1
+=== RUN   TestBiddingReferenceParity/allNil-dealer-1
+=== RUN   TestBiddingReferenceParity/maximum-dealer-1
+=== RUN   TestBiddingReferenceParity/sameTeamNil-dealer-1
+=== RUN   TestBiddingReferenceParity/mixed-dealer-1
+=== RUN   TestBiddingReferenceParity/ordinary-dealer-2
+=== RUN   TestBiddingReferenceParity/nil-dealer-2
+=== RUN   TestBiddingReferenceParity/allNil-dealer-2
+=== RUN   TestBiddingReferenceParity/maximum-dealer-2
+=== RUN   TestBiddingReferenceParity/sameTeamNil-dealer-2
+=== RUN   TestBiddingReferenceParity/mixed-dealer-2
+=== RUN   TestBiddingReferenceParity/ordinary-dealer-3
+=== RUN   TestBiddingReferenceParity/nil-dealer-3
+=== RUN   TestBiddingReferenceParity/allNil-dealer-3
+=== RUN   TestBiddingReferenceParity/maximum-dealer-3
+=== RUN   TestBiddingReferenceParity/sameTeamNil-dealer-3
+=== RUN   TestBiddingReferenceParity/mixed-dealer-3
+--- PASS: TestBiddingReferenceParity (0.01s)
+    --- PASS: TestBiddingReferenceParity/ordinary-dealer-0 (0.00s)
+    --- PASS: TestBiddingReferenceParity/nil-dealer-0 (0.00s)
+    --- PASS: TestBiddingReferenceParity/allNil-dealer-0 (0.00s)
+    --- PASS: TestBiddingReferenceParity/maximum-dealer-0 (0.00s)
+    --- PASS: TestBiddingReferenceParity/sameTeamNil-dealer-0 (0.00s)
+    --- PASS: TestBiddingReferenceParity/mixed-dealer-0 (0.00s)
+    --- PASS: TestBiddingReferenceParity/ordinary-dealer-1 (0.00s)
+    --- PASS: TestBiddingReferenceParity/nil-dealer-1 (0.00s)
+    --- PASS: TestBiddingReferenceParity/allNil-dealer-1 (0.00s)
+    --- PASS: TestBiddingReferenceParity/maximum-dealer-1 (0.00s)
+    --- PASS: TestBiddingReferenceParity/sameTeamNil-dealer-1 (0.00s)
+    --- PASS: TestBiddingReferenceParity/mixed-dealer-1 (0.00s)
+    --- PASS: TestBiddingReferenceParity/ordinary-dealer-2 (0.00s)
+    --- PASS: TestBiddingReferenceParity/nil-dealer-2 (0.00s)
+    --- PASS: TestBiddingReferenceParity/allNil-dealer-2 (0.00s)
+    --- PASS: TestBiddingReferenceParity/maximum-dealer-2 (0.00s)
+    --- PASS: TestBiddingReferenceParity/sameTeamNil-dealer-2 (0.00s)
+    --- PASS: TestBiddingReferenceParity/mixed-dealer-2 (0.00s)
+    --- PASS: TestBiddingReferenceParity/ordinary-dealer-3 (0.00s)
+    --- PASS: TestBiddingReferenceParity/nil-dealer-3 (0.00s)
+    --- PASS: TestBiddingReferenceParity/allNil-dealer-3 (0.00s)
+    --- PASS: TestBiddingReferenceParity/maximum-dealer-3 (0.00s)
+    --- PASS: TestBiddingReferenceParity/sameTeamNil-dealer-3 (0.00s)
+    --- PASS: TestBiddingReferenceParity/mixed-dealer-3 (0.00s)
+=== RUN   TestBiddingRejectInvalidCommands
+--- PASS: TestBiddingRejectInvalidCommands (0.00s)
+=== RUN   TestBiddingNilAndCompletion
+--- PASS: TestBiddingNilAndCompletion (0.00s)
+=== RUN   TestBiddingRejectMalformedState
+--- PASS: TestBiddingRejectMalformedState (0.00s)
+=== RUN   TestBiddingProjectionAndIsolation
+--- PASS: TestBiddingProjectionAndIsolation (0.00s)
+=== RUN   TestBiddingSecureDealRotation
+--- PASS: TestBiddingSecureDealRotation (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/packages/spadesdeck	0.016s

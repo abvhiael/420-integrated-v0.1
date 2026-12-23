@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: all frozen manifest and shared bidding vectors, every intermediate state
+ok 1 - all frozen manifest and shared bidding vectors, every intermediate state
+  ---
+  duration_ms: 14.49442
+  type: 'test'
+  ...
+# Subtest: out-of-turn, pass, fractional, fabricated and out-of-range bids fail closed
+ok 2 - out-of-turn, pass, fractional, fabricated and out-of-range bids fail closed
+  ---
+  duration_ms: 0.6934
+  type: 'test'
+  ...
+# Subtest: Nil is a confirmed bid, not pending; duplicate, changed and post-completion bids rejected
+ok 3 - Nil is a confirmed bid, not pending; duplicate, changed and post-completion bids rejected
+  ---
+  duration_ms: 0.470051
+  type: 'test'
+  ...
+# Subtest: trusted state validation rejects gaps, altered totals, nil flags, phase, count and invalid deal
+ok 4 - trusted state validation rejects gaps, altered totals, nil flags, phase, count and invalid deal
+  ---
+  duration_ms: 1.369376
+  type: 'test'
+  ...
+# Subtest: prior state immutable, deal cloned and projections never disclose or alias other hands
+ok 5 - prior state immutable, deal cloned and projections never disclose or alias other hands
+  ---
+  duration_ms: 0.783559
+  type: 'test'
+  ...
+# Subtest: secure deals and rotated dealers enter bidding without changing the deck
+ok 6 - secure deals and rotated dealers enter bidding without changing the deck
+  ---
+  duration_ms: 6.185304
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 87.422455

@@ -1,0 +1,58 @@
+{
+  "status": "CLOSED",
+  "date": "2026-12-23",
+  "qualifiedCommit": "98f9d5a6b710d721bed1dccca3784f259475de79",
+  "archiveCommit": "48b4ff0b2b1bc20384714801a49ef8bbe54a3ea2",
+  "mainBefore": "715e6db83c232f90372a4c4a332a95b556c6c5ad",
+  "run": 51443088899,
+  "job": 158965239266,
+  "artifact": 17710710601,
+  "jsPassed": 6,
+  "goPassed": 6,
+  "goReferenceSubtests": 24,
+  "failed": 0,
+  "referenceVectors": {
+    "sequences": 24,
+    "intermediateStates": 120
+  },
+  "publication": "PASS",
+  "secretScan": "PASS",
+  "archiveReadback": {
+    "result": "PASS",
+    "method": "Independent base64 retrieval and SHA-256 recomputation against original locally verified artifact and five extracted members; Git blob identities verified.",
+    "members": [
+      {
+        "name": "sp33-bidding-qualification.zip",
+        "gitBlob": "77f5c494699367caf0dc7e6f8c9c67f1fad8198e",
+        "sha256": "19c5de3554e41556317fb9010bfef48c1e1f27a3f344baa3f265e2d27b705419"
+      },
+      {
+        "name": "SHA256SUMS",
+        "gitBlob": "9008bfbd640f69b3422fe2096faf8d22cd7bdd06",
+        "sha256": "6c52c53e9c67b637358f0cd7e05d124c31ba0c75b20eeb7a58f13aca5e4e1bcb"
+      },
+      {
+        "name": "SOURCE-SHA256SUMS",
+        "gitBlob": "0733a902a8f500ff9b1b2b0b2c233b0367db3373",
+        "sha256": "245df6b1730bddb74a4af1da01e18382642f0529cea0540d07dd3ce17c58dc1c"
+      },
+      {
+        "name": "go-bidding.log",
+        "gitBlob": "0614fd05a65575b0604974dd0b676cfd95c472b0",
+        "sha256": "1622b2769dcfc1166f2e3c28f12423e13d8db4498f16bbad7ac7868c3247a022"
+      },
+      {
+        "name": "js-bidding.log",
+        "gitBlob": "35f5581641af84396b1d08e4b758c8233aeefda8",
+        "sha256": "0c5101b9deef7e262286a2f6ca06c5c965c7307cb19a6acd819737b6a13cbdf5"
+      },
+      {
+        "name": "source-sha.txt",
+        "gitBlob": "e44247c746cdaaca5f420e502f3a819dfa751a6a",
+        "sha256": "7c6a56fdabb00c3b81d07c17088e4b8f312a475a5bf7b9f9cf87484d8ba97d56"
+      }
+    ]
+  },
+  "remaining": "SP-3.4 onward",
+  "liveRelease": false
+}

@@ -117,7 +117,7 @@ catalogueLogoModule.size-=catalogueLogoIntegrationBytes;
 // MJ-1 has its own independently bounded artwork and manifest allowance.
 // SP-1: isolated artwork and manifest allowance; inherited caps unchanged.
 const spArt=await verifyPublishedSpadesArt(root);
-const spModules=new Map([['core/spades-art.json',48*1024],['core/spades-art.js',2*1024],['core/spades-tabletop.js',32*1024],['core/spades.css',20*1024],['core/spades-deck.js',8*1024],['core/spades-bidding.js',8*1024],['core/spades-trick.js',12*1024]]);
+const spModules=new Map([['core/spades-art.json',48*1024],['core/spades-art.js',2*1024],['core/spades-tabletop.js',32*1024],['core/spades.css',20*1024],['core/spades-deck.js',8*1024],['core/spades-bidding.js',8*1024],['core/spades-trick.js',12*1024],['core/spades-score.js',8*1024]]);
 let spCodeBytes=0;
 for(const [name,cap] of spModules){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('Spades module budget '+name);spCodeBytes+=f.size;}
 console.log('SP-1 exact published artwork:',JSON.stringify({count:spArt.count,compressed:spArt.total,decoded:spArt.decoded,codeBytes:spCodeBytes}));

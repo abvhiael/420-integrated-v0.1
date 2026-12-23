@@ -1,0 +1,670 @@
+{
+  "ruleset": "partnership-spades-bonggoggles-v1",
+  "revision": "1.0.0",
+  "examples": [
+    {
+      "bids": [
+        3,
+        3
+      ],
+      "tricks": [
+        3,
+        3
+      ],
+      "priorBags": 0,
+      "expected": {
+        "contract": 60,
+        "nil": 0,
+        "bagPoints": 0,
+        "newBags": 0,
+        "penalty": 0,
+        "delta": 60
+      }
+    },
+    {
+      "bids": [
+        3,
+        3
+      ],
+      "tricks": [
+        4,
+        4
+      ],
+      "priorBags": 0,
+      "expected": {
+        "contract": 60,
+        "nil": 0,
+        "bagPoints": 2,
+        "newBags": 2,
+        "penalty": 0,
+        "delta": 62
+      }
+    },
+    {
+      "bids": [
+        3,
+        3
+      ],
+      "tricks": [
+        2,
+        3
+      ],
+      "priorBags": 0,
+      "expected": {
+        "contract": -60,
+        "nil": 0,
+        "bagPoints": 0,
+        "newBags": 0,
+        "penalty": 0,
+        "delta": -60
+      }
+    },
+    {
+      "bids": [
+        4,
+        5
+      ],
+      "tricks": [
+        5,
+        5
+      ],
+      "priorBags": 0,
+      "expected": {
+        "contract": 90,
+        "nil": 0,
+        "bagPoints": 1,
+        "newBags": 1,
+        "penalty": 0,
+        "delta": 91
+      }
+    },
+    {
+      "bids": [
+        6,
+        7
+      ],
+      "tricks": [
+        6,
+        7
+      ],
+      "priorBags": 0,
+      "expected": {
+        "contract": 130,
+        "nil": 0,
+        "bagPoints": 0,
+        "newBags": 0,
+        "penalty": 0,
+        "delta": 130
+      }
+    },
+    {
+      "bids": [
+        3,
+        3
+      ],
+      "tricks": [
+        4,
+        4
+      ],
+      "priorBags": 8,
+      "expected": {
+        "contract": 60,
+        "nil": 0,
+        "bagPoints": 2,
+        "newBags": 0,
+        "penalty": -100,
+        "delta": -38
+      }
+    },
+    {
+      "bids": [
+        1,
+        1
+      ],
+      "tricks": [
+        6,
+        7
+      ],
+      "priorBags": 9,
+      "expected": {
+        "contract": 20,
+        "nil": 0,
+        "bagPoints": 11,
+        "newBags": 0,
+        "penalty": -200,
+        "delta": -169
+      }
+    }
+  ],
+  "sequence": [
+    {
+      "handNumber": 1,
+      "transcript": "ordered-0",
+      "bids": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "taken": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "expected": {
+        "scores": [
+          24,
+          25
+        ],
+        "bags": [
+          4,
+          5
+        ],
+        "breakdown": [
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 4,
+            "newBags": 4,
+            "penalty": 0,
+            "delta": 24
+          },
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 5,
+            "newBags": 5,
+            "penalty": 0,
+            "delta": 25
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 2,
+      "transcript": "ordered-1",
+      "bids": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "taken": [
+        2,
+        4,
+        3,
+        4
+      ],
+      "expected": {
+        "scores": [
+          47,
+          -49
+        ],
+        "bags": [
+          7,
+          1
+        ],
+        "breakdown": [
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 3,
+            "newBags": 7,
+            "penalty": 0,
+            "delta": 23
+          },
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 6,
+            "newBags": 1,
+            "penalty": -100,
+            "delta": -74
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 3,
+      "transcript": "ordered-2",
+      "bids": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "taken": [
+        3,
+        2,
+        4,
+        4
+      ],
+      "expected": {
+        "scores": [
+          -28,
+          -25
+        ],
+        "bags": [
+          2,
+          5
+        ],
+        "breakdown": [
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 5,
+            "newBags": 2,
+            "penalty": -100,
+            "delta": -75
+          },
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 4,
+            "newBags": 5,
+            "penalty": 0,
+            "delta": 24
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 4,
+      "transcript": "ordered-3",
+      "bids": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "taken": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "expected": {
+        "scores": [
+          -3,
+          -1
+        ],
+        "bags": [
+          7,
+          9
+        ],
+        "breakdown": [
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 5,
+            "newBags": 7,
+            "penalty": 0,
+            "delta": 25
+          },
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 4,
+            "newBags": 9,
+            "penalty": 0,
+            "delta": 24
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 5,
+      "transcript": "ordered-0",
+      "bids": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "taken": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "expected": {
+        "scores": [
+          -263,
+          -261
+        ],
+        "bags": [
+          7,
+          9
+        ],
+        "breakdown": [
+          {
+            "contract": -260,
+            "nil": 0,
+            "bagPoints": 0,
+            "newBags": 7,
+            "penalty": 0,
+            "delta": -260
+          },
+          {
+            "contract": -260,
+            "nil": 0,
+            "bagPoints": 0,
+            "newBags": 9,
+            "penalty": 0,
+            "delta": -260
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 6,
+      "transcript": "ordered-1",
+      "bids": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "taken": [
+        2,
+        4,
+        3,
+        4
+      ],
+      "expected": {
+        "scores": [
+          -523,
+          -521
+        ],
+        "bags": [
+          7,
+          9
+        ],
+        "breakdown": [
+          {
+            "contract": -260,
+            "nil": 0,
+            "bagPoints": 0,
+            "newBags": 7,
+            "penalty": 0,
+            "delta": -260
+          },
+          {
+            "contract": -260,
+            "nil": 0,
+            "bagPoints": 0,
+            "newBags": 9,
+            "penalty": 0,
+            "delta": -260
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 7,
+      "transcript": "ordered-2",
+      "bids": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "taken": [
+        3,
+        2,
+        4,
+        4
+      ],
+      "expected": {
+        "scores": [
+          -783,
+          -781
+        ],
+        "bags": [
+          7,
+          9
+        ],
+        "breakdown": [
+          {
+            "contract": -260,
+            "nil": 0,
+            "bagPoints": 0,
+            "newBags": 7,
+            "penalty": 0,
+            "delta": -260
+          },
+          {
+            "contract": -260,
+            "nil": 0,
+            "bagPoints": 0,
+            "newBags": 9,
+            "penalty": 0,
+            "delta": -260
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 8,
+      "transcript": "ordered-3",
+      "bids": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "taken": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "expected": {
+        "scores": [
+          -1043,
+          -1041
+        ],
+        "bags": [
+          7,
+          9
+        ],
+        "breakdown": [
+          {
+            "contract": -260,
+            "nil": 0,
+            "bagPoints": 0,
+            "newBags": 7,
+            "penalty": 0,
+            "delta": -260
+          },
+          {
+            "contract": -260,
+            "nil": 0,
+            "bagPoints": 0,
+            "newBags": 9,
+            "penalty": 0,
+            "delta": -260
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 9,
+      "transcript": "ordered-0",
+      "bids": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "taken": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "expected": {
+        "scores": [
+          -1337,
+          -1116
+        ],
+        "bags": [
+          3,
+          4
+        ],
+        "breakdown": [
+          {
+            "contract": 0,
+            "nil": -200,
+            "bagPoints": 6,
+            "newBags": 3,
+            "penalty": -100,
+            "delta": -294
+          },
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 5,
+            "newBags": 4,
+            "penalty": -100,
+            "delta": -75
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 10,
+      "transcript": "ordered-1",
+      "bids": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "taken": [
+        2,
+        4,
+        3,
+        4
+      ],
+      "expected": {
+        "scores": [
+          -1532,
+          -1190
+        ],
+        "bags": [
+          8,
+          0
+        ],
+        "breakdown": [
+          {
+            "contract": 0,
+            "nil": -200,
+            "bagPoints": 5,
+            "newBags": 8,
+            "penalty": 0,
+            "delta": -195
+          },
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 6,
+            "newBags": 0,
+            "penalty": -100,
+            "delta": -74
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 11,
+      "transcript": "ordered-2",
+      "bids": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "taken": [
+        3,
+        2,
+        4,
+        4
+      ],
+      "expected": {
+        "scores": [
+          -1825,
+          -1166
+        ],
+        "bags": [
+          5,
+          4
+        ],
+        "breakdown": [
+          {
+            "contract": 0,
+            "nil": -200,
+            "bagPoints": 7,
+            "newBags": 5,
+            "penalty": -100,
+            "delta": -293
+          },
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 4,
+            "newBags": 4,
+            "penalty": 0,
+            "delta": 24
+          }
+        ]
+      }
+    },
+    {
+      "handNumber": 12,
+      "transcript": "ordered-3",
+      "bids": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "taken": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "expected": {
+        "scores": [
+          -2118,
+          -1142
+        ],
+        "bags": [
+          2,
+          8
+        ],
+        "breakdown": [
+          {
+            "contract": 0,
+            "nil": -200,
+            "bagPoints": 7,
+            "newBags": 2,
+            "penalty": -100,
+            "delta": -293
+          },
+          {
+            "contract": 20,
+            "nil": 0,
+            "bagPoints": 4,
+            "newBags": 8,
+            "penalty": 0,
+            "delta": 24
+          }
+        ]
+      }
+    }
+  ],
+  "ordinaryExhaustiveCount": 177450
+}

@@ -1,0 +1,7 @@
+# SP-3.4 — Legal selection and trick resolution
+
+Status: implementation candidate; exact-checkout qualification pending.
+
+The frozen SP-3.1 rules, SP-3.2 validated deal and SP-3.3 completed bidding state govern both engines. Legal choices follow the led suit whenever held, otherwise permit discard or trump. Unbroken spades cannot lead unless the hand contains only spades; any spade play breaks trump. Four distinct owned cards in clockwise order resolve to the highest trump or highest led-suit rank. Winner leads the next trick. Exactly 52 accepted plays, thirteen four-card tricks, empty hands and thirteen total tricks taken conclude the hand. No further plays accepted. State reconstruction replays at most 52 commands from the validated original deal and completed bids, checking each transition and all derived counts, cards, winners and metadata. Per-seat projections expose only own remaining cards and already public cards. Commands never trust client snapshots; network actor authentication and match persistence remain later milestones. No scoring, new hand, room activation or deployment in this scope.
+
+Shared reference vectors: six frozen legal-card cases, four frozen winner cases, ten deterministic full-hand transcripts and 530 intermediate states. Seven focused JS and Go test groups cover legal/winner rules, transcript parity, malformed inputs, illegal commands, only-spades lead, forged history/state and private projection. Dedicated 12 KiB publication ceiling. Prior deck and bidding modules unchanged.

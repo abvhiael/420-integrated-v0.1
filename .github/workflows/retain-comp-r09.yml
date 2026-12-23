@@ -1,0 +1,114 @@
+name: 420Compliance COMP-R09 evidence retention only
+on:
+  push:
+    branches: ['qualification-evidence']
+    paths: ['.github/workflows/retain-comp-r09.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: qualification-evidence
+  cancel-in-progress: false
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INITIAL: c06952d7f04edfecf68774e716706aeb4289077d
+      INTEGRATED: 7d9a0527361407a86095ce27e66447310ea88f30
+      QUALIFIED: bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Preserve exact original artifacts and inheritance records
+        run: |
+          set -euo pipefail
+          root=/tmp/r09-retain
+          mkdir -p "$root"
+          retain() {
+            local label="$1" run="$2" job="$3" artifact="$4" digest="$5" sha="$6"
+            local p="$root/$label" conclusion=success
+            mkdir -p "$p/members"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$p/run.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/jobs/$job" > "$p/job.json"
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$p/artifact.json"
+            jq -e --arg sha "$sha" --arg conclusion "$conclusion" '.head_sha==$sha and .status=="completed" and .conclusion==$conclusion' "$p/run.json" >/dev/null
+            jq -e --argjson run "$run" --arg conclusion "$conclusion" '.run_id==$run and .conclusion==$conclusion' "$p/job.json" >/dev/null
+            jq -e --arg sha "$sha" --arg digest "sha256:$digest" '.workflow_run.head_sha==$sha and .digest==$digest and .expired==false' "$p/artifact.json" >/dev/null
+            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$p/job.log"
+            gh api --allow-escape-sequences "/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$p/original.zip"
+            printf '%s  %s\n' "$digest" "$p/original.zip" | sha256sum -c -
+            unzip -q "$p/original.zip" -d "$p/members"
+            (cd "$p/members" && sha256sum -c SHA256SUMS)
+            test "$(head -n1 "$p/members/checkout.txt")" = "$sha"
+          }
+          retain initial 51439078868 158951414313 17706788643 b86205d2f6db5483e65cee8e5607a96b67d605c0fa12bb73ea8f5ca43485f835 "$INITIAL"
+          retain integrated 51440173578 158955155326 17707328535 31bec492389d6ac2f99a317dadf9508dc45d41f152812c5b3ccb10f7b6016799 "$INTEGRATED"
+          retain final 51441077963 158958266204 17706374521 b726b133bd9948a64e513f3c62c09f8df6a08c4fbf0ed69ffb644b799457ad7c "$QUALIFIED"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/51441004315" > "$root/workflow-validation-failure.json"
+          gh api "/repos/$GITHUB_REPOSITORY/actions/runs/51441004315/jobs" > "$root/workflow-validation-jobs.json"
+          jq -e '.conclusion=="failure" and .status=="completed" and .head_sha=="f57c0829f3c1156ba39762b7312e8bce5e498023"' "$root/workflow-validation-failure.json"
+          jq -e '.jobs|length==0' "$root/workflow-validation-jobs.json"
+          gh api "/repos/$GITHUB_REPOSITORY/compare/$INITIAL...$INTEGRATED" > "$root/integrated-diff.json"
+          gh api "/repos/$GITHUB_REPOSITORY/compare/$INTEGRATED...$QUALIFIED" > "$root/candidate-diff.json"
+          python3 - <<'PY'
+          import json,pathlib,os
+          p=pathlib.Path('/tmp/r09-retain')
+          for name,expected in [('integrated-diff.json',{'.github/workflows/420compliance-comp-r09.yml','docs/compliance/COMP-R09-DOOBR-LIFECYCLE.md','services/complianceauth/rm06_doobr_decision.go','services/complianceauth/r09_lifecycle.go','services/complianceauth/r09_integrated_test.go','services/complianceauth/testdata/r09_lifecycle.py'}),('candidate-diff.json',{'.github/workflows/420compliance-comp-r09.yml','docs/compliance/COMP-R09-DOOBR-LIFECYCLE.md','services/complianceauth/r09_integrated_test.go','services/complianceauth/testdata/r09_lifecycle.py'})]:
+              diff=json.loads((p/name).read_text())
+              assert {x['filename'] for x in diff['files']}==expected
+          def events(label,sha):
+              d=p/label/'members'
+              ev=[json.loads(x) for x in (d/'test-results.jsonl').read_text().splitlines()]
+              assert not any(x.get('Action') in ('fail','skip') for x in ev)
+              assert any(x.get('Action')=='pass' and 'Test' not in x for x in ev)
+              passed={x['Test'] for x in ev if x.get('Action')=='pass' and 'Test' in x}
+              top={x for x in passed if '/' not in x}
+              sub=passed-top
+              r=json.loads((d/'go-summary.json').read_text())
+              assert r['implementation_sha']==sha and r['skipped']==0 and set(r['top_level'])==top and set(r['subtests'])==sub
+              return top,sub
+          it,isub=events('initial',os.environ['INITIAL'])
+          mt,msub=events('integrated',os.environ['INTEGRATED'])
+          ft,fsub=events('final',os.environ['QUALIFIED'])
+          assert (len(it),len(isub),len(mt),len(msub),len(ft),len(fsub))==(7,265,4,246,1,0)
+          inherited=it-mt
+          assert inherited=={'TestR06FinalIssuanceRechecks','TestRM06SignedDecisionAndWire','TestRM06DenyOutageRevocationAndConflict','TestRM06StagesAndIndependentSafety'}
+          assert mt=={'TestR09LifecyclePolicyAndFinalFence','TestR03OperationalCompositionAndIndependentRecovery','TestR05ConfiguredRuntimeAndPublicationRace','TestR09ActualDOOBrPostgreSQLJourneys'}
+          assert ft=={'TestR09DOOBrColdRestartRecovery'}
+          inherited_sub={s for s in isub if s.split('/')[0] in inherited}
+          assert len(inherited_sub)==19 and len(it|mt|ft)==9 and len(msub|inherited_sub|fsub)==265
+          mid=(p/'integrated/members/doobr-journeys.log').read_text()
+          cold=(p/'final/members/doobr-journeys.log').read_text()
+          assert all(x in mid for x in ('test_forward_amendment_concurrency_restart','test_refused_secure_return_independent_safety','Ran 2 tests','COMP_R09_DOOBR_JOURNEYS_PASS'))
+          assert all(x in cold for x in ('test_cold_process_return_recovery','Ran 1 test','COMP_R09_COLD_PROCESS_RECOVERY_PASS','COMP_R09_DOOBR_JOURNEYS_PASS'))
+          manifest={'schema':'420compliance-comp-r09-retention/v1','qualified_sha':os.environ['QUALIFIED'],'production_implementation_sha':os.environ['INTEGRATED'],'initial':{'sha':os.environ['INITIAL'],'run':51439078868,'job':158951414313,'artifact':17706788643,'tests':7,'subtests':265},'integrated':{'sha':os.environ['INTEGRATED'],'run':51440173578,'job':158955155326,'artifact':17707328535,'tests':4,'subtests':246,'python_journeys':2},'final':{'sha':os.environ['QUALIFIED'],'run':51441077963,'job':158958266204,'artifact':17706374521,'tests':1,'subtests':0,'python_journeys':1},'workflow_validation_failure':{'run':51441004315,'jobs':0},'inherited_tests':sorted(inherited),'inherited_subtests':sorted(inherited_sub),'inherited_scope':'four unchanged standalone R06/RM06 tests; final lifecycle gate and actual consumer requalified; final candidate differs from integrated only in test code, workflow and documentation','consolidated':{'tests':9,'subtests':265,'python_journeys':3,'unresolved_failures':0,'skips':0},'scope':'CONTROLLED_REPOSITORY_DOOBR_LIFECYCLE','production_release':False,'external_gates':'C09/C10 OPEN'}
+          (p/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+          PY
+          (cd "$root" && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Publish append-only evidence and independently verify repository readback
+        run: |
+          set -euo pipefail
+          dest="qualification/$QUALIFIED/comp-r09"
+          test ! -e "$dest"
+          mkdir -p "$(dirname "$dest")"
+          cp -a /tmp/r09-retain "$dest"
+          git add -f -- "$dest"
+          while read -r digest name; do
+            name="${name#./}"
+            test "$(git show ":$dest/$name" | sha256sum | cut -d' ' -f1)" = "$digest"
+          done < "$dest/SHA256SUMS"
+          git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "evidence(compliance): retain COMP-R09 original and supplemental qualification [skip ci]"
+          archive="$(git rev-parse HEAD)"
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor "$archive" FETCH_HEAD
+          mkdir -p /tmp/r09-readback
+          git archive "$archive" "$dest" | tar -x -C /tmp/r09-readback
+          cd "/tmp/r09-readback/$dest"
+          sha256sum -c SHA256SUMS
+          printf '%s  %s\n' b86205d2f6db5483e65cee8e5607a96b67d605c0fa12bb73ea8f5ca43485f835 initial/original.zip 31bec492389d6ac2f99a317dadf9508dc45d41f152812c5b3ccb10f7b6016799 integrated/original.zip b726b133bd9948a64e513f3c62c09f8df6a08c4fbf0ed69ffb644b799457ad7c final/original.zip | sha256sum -c -
+          echo "ARCHIVE_COMMIT=$archive"

@@ -2,7 +2,7 @@ name: SS-16 iOS native packages and simulator
 on:
   push:
     branches: ['feature/smoke-signals-ss16']
-    paths: ['.github/workflows/ss16-ios.yml']
+    paths: ['.github/workflows/ss16-ios.yml','smoke-signals/mobile/ios/**']
 permissions:
   contents: read
 jobs:

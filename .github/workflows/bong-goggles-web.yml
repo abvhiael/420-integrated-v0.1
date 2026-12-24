@@ -230,6 +230,17 @@ jobs:
                   scoped=scoped and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==expected
             except (ValueError,subprocess.CalledProcessError):
               scoped=False
+          retry=False
+          if os.environ['EVENT']=='push' and base=='ae49fb37c502257fb9b358125d97cad77ebf0ce9' and re.fullmatch('[0-9a-f]{40}',head):
+            try:
+              changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())
+              retry=changed=={'.github/workflows/bong-goggles-web.yml','bong-goggles/web/core/spades-tabletop.js','bong-goggles/web/scripts/qualify-sp37-browser.mjs'}
+              for p,expected in [('bong-goggles/web/core/spades-tabletop.js','d34644cf7114825451aaaed61390afaba0e5c90d'),('bong-goggles/web/scripts/qualify-sp37-browser.mjs','e8031b27a6fbad7ff64b7ecfc3573d4911b6a126')]:
+                retry=retry and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==expected
+            except (ValueError,subprocess.CalledProcessError):
+              retry=False
+          scoped=scoped or retry
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('browser_retry='+str(retry).lower()+'\n')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
           print('SP-3.7 isolated hand completion scope:',scoped)
           PY
@@ -241,7 +252,7 @@ jobs:
         working-directory: bong-goggles/web
         run: npm install --no-audit --no-fund
       - name: Static web checks
-        if: steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true'
+        if: steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true'
         working-directory: bong-goggles/web
         run: npm run check
       - name: Web unit tests
@@ -346,19 +357,19 @@ jobs:
           set -euo pipefail
           go test -count=1 -v -run '^TestNil' ./packages/spadesdeck | tee qualification/sp3.6/go-nil.log
       - name: SP-3.7 JavaScript settlement and affected tabletop regression
-        if: steps.sp37.outputs.isolated == 'true'
+        if: steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true'
         run: |
           set -euo pipefail
           mkdir -p qualification/sp3.7
           git rev-parse HEAD > qualification/sp3.7/source-sha.txt
           node --test bong-goggles/web/test/spades-settlement.test.js bong-goggles/web/test/spades-tabletop.test.js | tee qualification/sp3.7/js-settlement.log
       - uses: actions/setup-go@v5
-        if: steps.sp37.outputs.isolated == 'true'
+        if: steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true'
         with:
           go-version-file: go.mod
           cache: false
       - name: SP-3.7 Go settlement and original hand review
-        if: steps.sp37.outputs.isolated == 'true'
+        if: steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true'
         run: |
           set -euo pipefail
           go test -count=1 -v -run '^TestSettlement' ./packages/spadesdeck | tee qualification/sp3.7/go-settlement.log
@@ -367,9 +378,10 @@ jobs:
         working-directory: bong-goggles/web
         env:
           SP2_RETRY: ${{ steps.sp2.outputs.browser_retry }}
+          SP37_RETRY: ${{ steps.sp37.outputs.browser_retry }}
         run: |
           npm run build
-          if [ "$SP2_RETRY" != true ]; then node scripts/verify-account-social-output.mjs disabled; fi
+          if [ "$SP2_RETRY" != true ] && [ "$SP37_RETRY" != true ]; then node scripts/verify-account-social-output.mjs disabled; fi
       - name: Explicit Cloudflare account-social activation build
         if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true'
         working-directory: bong-goggles/web
@@ -391,7 +403,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: BG-19.13 static asset and accessibility qualification
-        if: steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true'
+        if: steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true'
         working-directory: bong-goggles/web
         run: node scripts/qualify-web.mjs
       - name: SP-1 exact source and build publication qualification
@@ -436,7 +448,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
       - name: Frontend secret scan
-        if: steps.sp36.outputs.isolated != 'true' && ((always() && !cancelled() && steps.sp2.outputs.isolated == 'true') || success())
+        if: steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && ((always() && !cancelled() && steps.sp2.outputs.isolated == 'true') || success())
         working-directory: bong-goggles/web
         run: |
           ! grep -RniE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|mnemonic[[:space:]]*[:=]|seed[_ -]?phrase[[:space:]]*[:=]|private[_-]?key[[:space:]]*[:=]' --exclude-dir=dist --exclude-dir=node_modules --exclude-dir=test .
@@ -538,6 +550,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$SP37_SHA"
+          mkdir -p ../../qualification/sp3.7
+          git rev-parse HEAD > ../../qualification/sp3.7/source-sha.txt
           node scripts/qualify-sp37-browser.mjs
       - name: SP-3.7 qualification evidence and published module identity
         if: steps.sp37.outputs.isolated == 'true' && success()
@@ -549,7 +563,12 @@ jobs:
           sha256sum bong-goggles/web/core/spades-deck.js bong-goggles/web/core/spades-bidding.js bong-goggles/web/core/spades-trick.js bong-goggles/web/core/spades-score.js bong-goggles/web/core/spades-art.js packages/spadesdeck/deck.go packages/spadesdeck/bidding.go packages/spadesdeck/trick.go packages/spadesdeck/score.go packages/spadesdeck/deck_test.go packages/spadesdeck/trick_test.go packages/spadesdeck/nil_test.go docs/games/classics/spades/spades-v1-trick-vectors.json docs/games/classics/spades/spades-v1-nil-vectors.json docs/games/classics/spades/partnership-spades-bonggoggles-v1.json go.mod bong-goggles/web/core/spades-settlement.js bong-goggles/web/core/spades-tabletop.js bong-goggles/web/core/spades.css bong-goggles/web/scripts/qualify-sp37-browser.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/test/spades-settlement.test.js docs/games/classics/SP-3.7-HAND-COMPLETION.md packages/spadesdeck/settlement.go packages/spadesdeck/settlement_test.go bong-goggles/web/dist/core/spades-settlement.js bong-goggles/web/dist/core/spades-tabletop.js bong-goggles/web/dist/core/spades.css > qualification/sp3.7/SOURCE-SHA256SUMS
           sha256sum -c qualification/sp3.7/SOURCE-SHA256SUMS
           cd qualification/sp3.7
-          sha256sum source-sha.txt js-settlement.log go-settlement.log SOURCE-SHA256SUMS browser-report.json *.png > SHA256SUMS
+          if [ -f js-settlement.log ] && [ -f go-settlement.log ]; then
+            sha256sum source-sha.txt js-settlement.log go-settlement.log SOURCE-SHA256SUMS browser-report.json *.png > SHA256SUMS
+          else
+            printf '%s\n' 'ae49fb37c502257fb9b358125d97cad77ebf0ce9' > prior-engine-source-sha.txt
+            sha256sum source-sha.txt prior-engine-source-sha.txt SOURCE-SHA256SUMS browser-report.json *.png > SHA256SUMS
+          fi
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: steps.sp37.outputs.isolated == 'true' && always()

@@ -120,7 +120,7 @@ export function bindSpadesTabletop(root,{initialView=null,onCommand=null,onAvata
   return true;
  }
  function update(next){if(!alive||!next||!phases.includes(next.phase))return false;const previous=v;epoch++;pending=false;
-  if(next.preview!==previous.preview||next.roomName!==previous.roomName||next.matchId!==previous.matchId||next.handNumber<previous.handNumber||(previous.phase==='match-complete'&&next.phase==='bidding'))clearReview();
+  if(next.preview!==previous.preview||next.roomName!==previous.roomName||next.matchId!==previous.matchId||next.handNumber<previous.handNumber||(previous.phase==='match-complete'&&next.phase==='bidding')||(previous.preview&&next.preview&&previous.phase==='hand-complete'&&next.phase==='bidding'))clearReview();
   v=next;const completed=captureReview();refresh(v.event,previous);say(v.phase==='hand-complete'||v.phase==='match-complete'?'Hand complete · '+v.handNumber:pname(v,seat(v.turn))+' · '+v.phase);
   if(completed)showReview();return true;
  }

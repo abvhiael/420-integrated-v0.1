@@ -1,0 +1,41 @@
+{
+  "qualifiedCommit": "cce645ccc1a6184773a75d765a1e80faa20e7d60",
+  "workflowRun": 51461985506,
+  "job": 159029369296,
+  "artifact": 17716472502,
+  "originalZipBytes": 2358,
+  "originalZipSha256": "d49ff0869f72a4a2eb0d60a89496181c6086d4634a51a994bf2a81ae0397cff7",
+  "members": [
+    {
+      "name": "sp36-nil-qualification.zip",
+      "gitBlob": "c5726b4e8dfcc8ec42634f2dac5cf5c88c7668a7",
+      "sha256": "d49ff0869f72a4a2eb0d60a89496181c6086d4634a51a994bf2a81ae0397cff7"
+    },
+    {
+      "name": "SOURCE-SHA256SUMS",
+      "gitBlob": "ca4aa32ada53d4da7c9ef15caec1653a08504bf9",
+      "sha256": "8d78848fc0590615452830bf4c436c8a55c1e6b289aa7766da049ae093a5625f"
+    },
+    {
+      "name": "SHA256SUMS",
+      "gitBlob": "7f406f24dc5bc7968bfad7efd9adf9e7b20b992b",
+      "sha256": "b295bbb2c42f4faec8de29ac7e54394c99d1ad16c5d7f6511f33741676140560"
+    },
+    {
+      "name": "go-nil.log",
+      "gitBlob": "1415355cfdbb9624d44bdc818ae3f48fc2f190c8",
+      "sha256": "dd2c4a85e4d69d3dcb9d2bdb12ac68c6715014d9a0b8f1c67b637fe96a9f4e93"
+    },
+    {
+      "name": "js-nil.log",
+      "gitBlob": "61b3782d8a5d75906bd70a602193d22d29194156",
+      "sha256": "68334b14e55994d85c1dedf2a726f05c0cbfc415dddba8d36a6e4c55d22ca669"
+    },
+    {
+      "name": "source-sha.txt",
+      "gitBlob": "98cee2ffb3cd992a13e1dcaaaf60185c5b6bf5e4",
+      "sha256": "cc74fa6f8f5b84fcd428c952f0c622e9c34fb2b5bc6e807d97dbb408354fb985"
+    }
+  ],
+  "verification": "Original downloaded artifact verified locally against GitHub SHA-256, exact size, ZIP CRC, four manifest entries and source commit. All original bytes retained with locally calculated Git blob identities."
+}

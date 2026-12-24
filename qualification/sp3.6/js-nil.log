@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: frozen Nil convention and fourteen explicit outcomes
+ok 1 - frozen Nil convention and fourteen explicit outcomes
+  ---
+  duration_ms: 1.643924
+  type: 'test'
+  ...
+# Subtest: all attainable Nil partnership bids, trick counts and prior bag balances
+ok 2 - all attainable Nil partnership bids, trick counts and prior bag balances
+  ---
+  duration_ms: 73.730471
+  type: 'test'
+  ...
+# Subtest: twelve actual completed hands settle both partnerships atomically with Nil outcomes and carryover
+ok 3 - twelve actual completed hands settle both partnerships atomically with Nil outcomes and carryover
+  ---
+  duration_ms: 128.725067
+  type: 'test'
+  ...
+# Subtest: partner protection uses actual legal tricks and awards the successful Nil separately
+ok 4 - partner protection uses actual legal tricks and awards the successful Nil separately
+  ---
+  duration_ms: 15.263599
+  type: 'test'
+  ...
+# Subtest: Nil settlement rejects unfinished hands, stale ordinals and manipulated Nil records without mutation
+ok 5 - Nil settlement rejects unfinished hands, stale ordinals and manipulated Nil records without mutation
+  ---
+  duration_ms: 16.439025
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 299.630202

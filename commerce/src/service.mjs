@@ -280,17 +280,34 @@ export class CommerceService {
     const order=await source.order(a.order_id);
     if(Number(order.status)===0) return {attemptId,state:'ORDER_SIGNATURE_REQUIRED',paid:false,reserved:false,refundedBaseUnits:'0',refundAuthorizedBaseUnits:'0',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
     requireThat(order.listingId===a.listing_id&&Number(order.listingRevision)===a.listing_revision&&wallet(order.buyer)===a.customer_scope&&wallet(order.seller)===a.seller&&order.quantity===a.quantity&&wallet(order.paymentAsset)===a.asset&&order.totalAmount===a.total,'order_correlation',503);
-    let paid=false,invoiceId=null,receiptHash=null,paymentId=null,refundedBaseUnits='0',refundAuthorizedBaseUnits='0',state=orderStates[Number(order.status)]; requireThat(state,'unknown_order_state',503);
+    let paid=false,invoiceId=null,receiptHash=null,paymentId=null,recoveryIntent=null,refundedBaseUnits='0',refundAuthorizedBaseUnits='0',state=orderStates[Number(order.status)]; requireThat(state,'unknown_order_state',503);
     if(state==='CREATED') {
       invoiceId=await source.invoiceId(a.order_id); const invoice=await source.invoice(invoiceId);
-      const valid=invoice.active&&invoice.merchantId===a.merchant_id&&wallet(invoice.merchant)===a.seller&&invoice.amount===a.total&&invoice.currency==='0x343230'&&Number(invoice.mode)===0&&Number(invoice.acceptance)>=1&&!invoice.partialPayments&&(invoice.expiresAt==='0'||BigInt(invoice.expiresAt)>BigInt(Math.floor(this.now()/1000)));
-      state=valid?'PAYMENT_SIGNATURE_REQUIRED':'MERCHANT_INVOICE_PENDING';
+      const guarded=await source.guardedOrder(a.order_id,invoiceId,order);
+      const paidInvoice=await source.invoicePaid(invoiceId);
+      const checkout=await source.checkoutPayment(invoiceId);
+      const zero='0x'+'0'.repeat(64);
+      const valid=guarded&&invoice.active&&invoice.merchantId===a.merchant_id&&wallet(invoice.merchant)===a.seller&&invoice.amount===a.total&&invoice.currency==='0x343230'&&Number(invoice.mode)===0&&Number(invoice.acceptance)>=1&&!invoice.partialPayments;
+      if(checkout!==zero){
+        const payment=await source.payment(checkout);
+        requireThat(valid&&paidInvoice.amount===a.total&&paidInvoice.closed&&payment.invoiceId===invoiceId&&wallet(payment.payer)===a.customer_scope&&wallet(payment.merchant)===a.seller&&wallet(payment.settlementAsset)===a.asset&&payment.settlementAmount===a.total&&payment.receiptHash!==zero&&[5,6,7].includes(Number(payment.status)),'checkout_payment_correlation',503);
+        paymentId=checkout;receiptHash=payment.receiptHash;
+        refundAuthorizedBaseUnits=String(payment.refundedAmount);
+        refundedBaseUnits=refundAuthorizedBaseUnits==='0'?'0':source.deliveredRefund?await source.deliveredRefund(paymentId):null;
+        state=Number(payment.status)===6?'REFUND_REPORT_PENDING':'PAYMENT_REPORT_PENDING';
+        if(Number(payment.status)!==6||refundedBaseUnits===refundAuthorizedBaseUnits)recoveryIntent=source.transaction('MarketPaySettlementAdapter420','reconcilePayment',[a.order_id]);
+      }else {
+        requireThat(paidInvoice.amount==='0','checkout_payment_missing',503);
+        const expires=valid&&BigInt(invoice.expiresAt)>BigInt(Math.floor(this.now()/1000));
+        state=valid&&expires&&!paidInvoice.closed&&source.checkoutGraph?'PAYMENT_SIGNATURE_REQUIRED':'MERCHANT_INVOICE_PENDING';
+      }
     } else if(['PAID','FULFILLED','COMPLETED','DISPUTED','REFUNDED'].includes(state)) {
       const payment=await source.payment(bytes32(order.paymentRef)); paymentId=order.paymentRef; receiptHash=payment.receiptHash; invoiceId=await source.invoiceId(a.order_id);
-      const invoice=await source.invoice(invoiceId),paidInvoice=await source.invoicePaid(invoiceId),bound=await source.boundPayment(a.order_id);
-      requireThat(bound===order.paymentRef&&payment.invoiceId===invoiceId&&wallet(payment.payer)===a.customer_scope&&wallet(payment.merchant)===a.seller&&wallet(payment.settlementAsset)===a.asset&&payment.settlementAmount===a.total&&payment.receiptHash!== '0x'+'0'.repeat(64)&&invoice.active&&invoice.merchantId===a.merchant_id&&wallet(invoice.merchant)===a.seller&&invoice.amount===a.total&&invoice.currency==='0x343230'&&Number(invoice.mode)===0&&Number(invoice.acceptance)>=1&&!invoice.partialPayments&&paidInvoice.amount===a.total&&paidInvoice.closed,'payment_correlation',503);
+      const invoice=await source.invoice(invoiceId),paidInvoice=await source.invoicePaid(invoiceId),bound=await source.boundPayment(a.order_id),checkout=await source.checkoutPayment(invoiceId);
+      requireThat(checkout===bound&&bound===order.paymentRef&&await source.guardedOrder(a.order_id,invoiceId,order)&&payment.invoiceId===invoiceId&&wallet(payment.payer)===a.customer_scope&&wallet(payment.merchant)===a.seller&&wallet(payment.settlementAsset)===a.asset&&payment.settlementAmount===a.total&&payment.receiptHash!== '0x'+'0'.repeat(64)&&invoice.active&&invoice.merchantId===a.merchant_id&&wallet(invoice.merchant)===a.seller&&invoice.amount===a.total&&invoice.currency==='0x343230'&&Number(invoice.mode)===0&&Number(invoice.acceptance)>=1&&!invoice.partialPayments&&paidInvoice.amount===a.total&&paidInvoice.closed,'payment_correlation',503);
       const status=Number(payment.status);
-      requireThat(state==='REFUNDED'?status===6&&BigInt(payment.refundedAmount)===BigInt(payment.settlementAmount)+BigInt(payment.tipAmount):[5,7].includes(status),'payment_finality',503);
+      requireThat(state==='REFUNDED'?status===6&&BigInt(payment.refundedAmount)===BigInt(payment.settlementAmount)+BigInt(payment.tipAmount):[5,6,7].includes(status),'payment_finality',503);
+      if(status===6&&state!=='REFUNDED'&&state!=='COMPLETED')state='REFUND_REPORT_PENDING';
       refundAuthorizedBaseUnits=String(payment.refundedAmount);
       requireThat(/^[0-9]+$/.test(refundAuthorizedBaseUnits) &&
         BigInt(refundAuthorizedBaseUnits)<=BigInt(payment.settlementAmount)+BigInt(payment.tipAmount),'refund_accounting_mismatch',503);
@@ -299,11 +316,12 @@ export class CommerceService {
         BigInt(refundedBaseUnits)<=BigInt(refundAuthorizedBaseUnits)), 'refund_delivery_mismatch',503);
       if(state==='REFUNDED') requireThat(refundedBaseUnits===refundAuthorizedBaseUnits &&
         source.marketRefundReported && await source.marketRefundReported(a.order_id), 'refund_delivery_unverified',503);
-      // Partial Pay refund keeps canonical Market status; never release SQL stock.
-      paid=state!=='REFUNDED';
+      if(state==='REFUND_REPORT_PENDING'&&refundedBaseUnits===refundAuthorizedBaseUnits)recoveryIntent=source.transaction('MarketPaySettlementAdapter420','reconcilePayment',[a.order_id]);
+      // A delivered refund never becomes a new Market payment; partial refund keeps stock reserved.
+      paid=state!=='REFUNDED'&&state!=='REFUND_REPORT_PENDING'&&status!==6;
     }
-    this.db.run('UPDATE checkout_attempts SET state=?,payment_id=?,quote_id=? WHERE attempt_id=?',state,order.paymentRef==='0x'+'0'.repeat(64)?null:order.paymentRef,null,attemptId);
-    return {attemptId,orderId:a.order_id,merchantId:a.merchant_id,seller:a.seller,buyer:a.customer_scope,asset:a.asset,total:a.total,state,paid,reserved:['CREATED','PAYMENT_SIGNATURE_REQUIRED','MERCHANT_INVOICE_PENDING','PAID','FULFILLED','DISPUTED'].includes(state),invoiceId,paymentId,receiptHash,refundedBaseUnits,refundAuthorizedBaseUnits,paymentAllowed:state==='PAYMENT_SIGNATURE_REQUIRED',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    this.db.run('UPDATE checkout_attempts SET state=?,payment_id=?,quote_id=? WHERE attempt_id=?',state,paymentId,null,attemptId);
+    return {attemptId,orderId:a.order_id,merchantId:a.merchant_id,seller:a.seller,buyer:a.customer_scope,asset:a.asset,total:a.total,state,paid,reserved:['CREATED','PAYMENT_SIGNATURE_REQUIRED','MERCHANT_INVOICE_PENDING','PAYMENT_REPORT_PENDING','REFUND_REPORT_PENDING','PAID','FULFILLED','DISPUTED'].includes(state),invoiceId,paymentId,receiptHash,recoveryIntent,refundedBaseUnits,refundAuthorizedBaseUnits,paymentAllowed:state==='PAYMENT_SIGNATURE_REQUIRED',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }
   // COM-6: projections only. Canonical Pay/Market remain financial authorities.
   async merchantOperations(actor,storeId,{offset=0,limit=25}={}) {
@@ -344,7 +362,7 @@ export class CommerceService {
         amounts.refundedBaseUnits=(BigInt(amounts.refundedBaseUnits)+refunded).toString();
         amounts.netBaseUnits=(BigInt(amounts.netBaseUnits)+BigInt(order.total)-refunded).toString();
       }
-      if(['CREATED','PAYMENT_SIGNATURE_REQUIRED','MERCHANT_INVOICE_PENDING'].includes(order.state))totals.awaitingPayment++;
+      if(['CREATED','PAYMENT_SIGNATURE_REQUIRED','MERCHANT_INVOICE_PENDING','PAYMENT_REPORT_PENDING','REFUND_REPORT_PENDING'].includes(order.state))totals.awaitingPayment++;
     }
     // Count can change between pages; callers must not combine pages without
     // independently pinning/reconciling finality and local dataset generation.

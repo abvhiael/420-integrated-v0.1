@@ -1,0 +1,134 @@
+{
+  "artifact": {
+    "id": 17781745194,
+    "name": "sb12-studio-commerce-corrective",
+    "size_in_bytes": 2569,
+    "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17781745194",
+    "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17781745194/zip",
+    "expired": false,
+    "created_at": "2026-12-24T15:46:02Z",
+    "expires_at": "2026-12-31T15:42:27Z",
+    "updated_at": "2026-12-24T15:46:02Z",
+    "digest": "sha256:2196be7735903a7dd19c4445cf320193b2fe53035304649149bbf8c2c1002e1b",
+    "workflow_run": {
+      "id": 51617247408,
+      "repository_id": 1345598861,
+      "head_repository_id": 1345598861,
+      "head_branch": "feature/shutterbud-sb12",
+      "head_sha": "0b0233fdb9562fdc65f63249276c6e523582d46e"
+    }
+  },
+  "job": {
+    "id": 159543944277,
+    "name": "studio-commerce",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 51617247408,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Initialize containers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Run foundry-rs/foundry-toolchain@v1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Scoped schema, application and browser setup",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Actual PostgreSQL, 420ID, canonical Pay and browser",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Hash qualification evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run foundry-rs/foundry-toolchain@v1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Post Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Stop containers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "verification": {
+    "source": "0b0233fdb9562fdc65f63249276c6e523582d46e",
+    "zipDigest": "sha256:2196be7735903a7dd19c4445cf320193b2fe53035304649149bbf8c2c1002e1b",
+    "crc": "passed",
+    "internalManifest": "passed",
+    "zipBlob": "ecbc814ea83d5020b0d380cea9add9739be135dc"
+  }
+}

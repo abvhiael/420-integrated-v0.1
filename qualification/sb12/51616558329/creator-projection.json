@@ -1,0 +1,134 @@
+{
+  "artifact": {
+    "id": 17780118840,
+    "name": "sb12-creator-projection",
+    "size_in_bytes": 1299,
+    "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17780118840",
+    "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17780118840/zip",
+    "expired": false,
+    "created_at": "2026-12-24T15:41:43Z",
+    "expires_at": "2026-12-31T15:38:16Z",
+    "updated_at": "2026-12-24T15:41:43Z",
+    "digest": "sha256:418be59b8ae4486458e2778e171ca910472b921661db94f3f3f328ab53d9e6dc",
+    "workflow_run": {
+      "id": 51616558329,
+      "repository_id": 1345598861,
+      "head_repository_id": 1345598861,
+      "head_branch": "feature/shutterbud-sb12",
+      "head_sha": "9f38619215f9ef1a9dc65b3a26902d8b11b2a61f"
+    }
+  },
+  "job": {
+    "id": 159541603610,
+    "name": "creator-projection",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 51616558329,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Initialize containers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Run foundry-rs/foundry-toolchain@v1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Disposable databases and deterministic scanner fixture",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Deploy isolated actual EVM and qualify canonical creator rewards",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Hash application evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run foundry-rs/foundry-toolchain@v1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Post Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Stop containers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "verification": {
+    "source": "9f38619215f9ef1a9dc65b3a26902d8b11b2a61f",
+    "zipDigest": "sha256:418be59b8ae4486458e2778e171ca910472b921661db94f3f3f328ab53d9e6dc",
+    "crc": "passed",
+    "internalManifest": "passed",
+    "zipBlob": "97a750eaef9a4b938d7b5937171cf9dcab984920"
+  }
+}

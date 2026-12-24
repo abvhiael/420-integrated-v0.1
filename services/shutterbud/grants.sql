@@ -55,3 +55,12 @@ GRANT SELECT,INSERT ON shutterbud.sponsored_opt_in TO shutterbud_runtime;
 GRANT UPDATE(enabled,revision) ON shutterbud.sponsored_opt_in TO shutterbud_runtime;
 GRANT SELECT,INSERT,DELETE ON shutterbud.sponsored_observations TO shutterbud_runtime;
 GRANT UPDATE(finished_at,cancelled,canonical_engagement,review_commitment,last_sample_at,foreground_ms,seen_mask) ON shutterbud.sponsored_observations TO shutterbud_runtime;
+
+-- SB-12: immutable commercial terms; no locally writable payment state.
+GRANT SELECT,INSERT ON shutterbud.studio_business,shutterbud.studio_offers,shutterbud.studio_premium,shutterbud.studio_orders,shutterbud.studio_collaborations TO shutterbud_runtime;
+GRANT UPDATE(label,enabled) ON shutterbud.studio_business TO shutterbud_runtime;
+GRANT UPDATE(title,enabled) ON shutterbud.studio_offers TO shutterbud_runtime;
+GRANT UPDATE(title,body,image,enabled) ON shutterbud.studio_premium TO shutterbud_runtime;
+GRANT UPDATE(cancelled) ON shutterbud.studio_orders TO shutterbud_runtime;
+GRANT UPDATE(state) ON shutterbud.studio_collaborations TO shutterbud_runtime;
+GRANT UPDATE(sponsorship) ON shutterbud.posts,shutterbud.visuals TO shutterbud_runtime;

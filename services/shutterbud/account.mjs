@@ -1,3 +1,4 @@
+import {initStudio} from "/studio.mjs";
 import {initSponsored} from "/sponsored.mjs";
 import {initRewards} from "/rewards.mjs";
 import {initExperience} from "/feed.mjs";
@@ -12,9 +13,10 @@ const visual=initVisual(api,()=>authenticated&&profile?.status==="active");
 const canonical=initCanonical(api,()=>authenticated&&profile?.status==="active");
 const experience=initExperience(api,()=>authenticated&&profile?.status==="active");
 const rewards=initRewards(api,()=>authenticated&&profile?.status==="active");
+const studio=initStudio(api,()=>authenticated&&profile?.status==="active");
 const sponsored=initSponsored(api,()=>authenticated&&profile?.status==="active");
 function clearSocial(){const p=$("social-panel");p.hidden=true;$("network-lists").replaceChildren();$("discover-results").replaceChildren();$("social-status").textContent="";$("relationship-form").reset();$("discover-form").reset();for(const k of ["avatar","banner"]){$(k+"-file").value="";const im=$(k+"-preview");im.hidden=true;im.removeAttribute("src");}}
-function clear(){sponsored.clear();rewards.clear();experience.clear();canonical.clear();visual.clear();publishing.clear();clearSocial();authenticated=false;profile=null;form.reset();$("profile-panel").hidden=true;$("logout").hidden=true;$("wallet").hidden=true;$("wallet-state").hidden=true;$("login").hidden=false;}
+function clear(){studio.clear();sponsored.clear();rewards.clear();experience.clear();canonical.clear();visual.clear();publishing.clear();clearSocial();authenticated=false;profile=null;form.reset();$("profile-panel").hidden=true;$("logout").hidden=true;$("wallet").hidden=true;$("wallet-state").hidden=true;$("login").hidden=false;}
 function invalidate(message){++generation;clear();status.textContent=message;}
 async function api(path,method="GET",data){
  const r=await fetch(path,{method,credentials:"same-origin",cache:"no-store",redirect:"error",headers:{Accept:"application/json",...(data===undefined?{}:{"Content-Type":"application/json"})},...(data===undefined?{}:{body:JSON.stringify(data)})});
@@ -42,7 +44,7 @@ async function refresh(){
   let me;try{me=await api("/api/v1/me");}catch(e){if(ticket!==generation)return;if(e.status===403){status.textContent="Signed in to 420ID; this ShutterBud profile is unavailable or deleted. You can still sign out.";return;}throw e;}
   if(ticket!==generation)return;if(me.walletRequired!==false)throw Error("Unexpected authority");
   showProfile(me.profile);status.textContent="Signed in to ShutterBud.";
-  if(me.profile?.status==="active"){$("social-panel").hidden=false;refreshImages();void network();publishing.start();visual.start();canonical.start();experience.start();rewards.start();sponsored.start();}
+  if(me.profile?.status==="active"){$("social-panel").hidden=false;refreshImages();void network();publishing.start();visual.start();canonical.start();experience.start();rewards.start();sponsored.start();studio.start();}
  }catch{if(ticket===generation){clear();status.textContent="Session or profile unavailable. No prior identity is trusted.";}}
 }
 async function mutate(path,data,method){

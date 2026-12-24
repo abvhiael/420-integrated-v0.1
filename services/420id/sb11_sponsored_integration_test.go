@@ -42,7 +42,7 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  grants,e:=os.ReadFile("../shutterbud/grants.sql");if e!=nil{t.Fatal(e)};if _,e=admin.Exec(string(grants));e!=nil{t.Fatal(e)}
  if e=sb.Ready(ctx,runtime);e!=nil{t.Fatal(e)}
  if _,e=runtime.Exec("UPDATE shutterbud.sponsored_admissions SET adult_verified=true");e==nil{t.Fatal("runtime can self-admit")}
- var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count!=8{t.Fatal("migration ledger",count,e)}
+ var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count!=9{t.Fatal("migration ledger",count,e)}
  store,e:=NewStore(db,[]string{"bong-goggles",sb.AppID});if e!=nil{t.Fatal(e)}
  mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
  uid1,_:=newID();uid2,_:=newID();emails:=[]string{uid1+"@example.org",uid2+"@example.org"};secret:=bytes.Repeat([]byte{42},32)
@@ -182,6 +182,8 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45","0x0")
  v=state(a);if len(v.History)!=1||v.History[0].State!="reserved"||v.History[0].Account!=viewer||v.History[0].Amount!="100000000000000"||v.Items[0].Reserved!="100000000000000"||v.Items[0].CanObserve{t.Fatal("atomic canonical reserve",v)}
  if v:=state(b);len(v.History)!=0{t.Fatal("private reward history leak",v)}
+ studioHistory:=func(cookie *http.Cookie,state string){t.Helper();w:=get("/api/v1/studio",cookie,200);var d sb.StudioDashboard;if e:=json.Unmarshal(w.Body.Bytes(),&d);e!=nil||!d.AttentionAvailable{t.Fatal("studio attention projection unavailable",e,w.Body.String())};if state==""{if len(d.Attention)!=0{t.Fatal("foreign studio attention leak")};return};if len(d.Attention)!=1||d.Attention[0].State!=state||d.Attention[0].Amount!="100000000000000"{t.Fatal("studio attention reconciliation",d)}}
+ studioHistory(a,"reserved");studioHistory(b,"")
  reward:=v.History[0].ID
  send("PUT",path+"/consent",a,`{"scope":"all","enabled":false}`,200)
  proof(cfg.SourceCredential,planBody,403)
@@ -190,6 +192,7 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  transact(viewer,cfg.Rewards,"claim(bytes32,address)",reward,viewer)
  transact(operator,fixture,"refund()")
  v=state(a);if len(v.History)!=1||v.History[0].State!="paid"||len(v.History[0].PaymentTx)!=66||v.Items[0].Reserved!="0"||v.Items[0].Paid!="100000000000000"||v.Items[0].Refunded!="900000000000000"||v.Items[0].State!="5"{t.Fatal("settlement and refund",v)}
+ studioHistory(a,"paid");studioHistory(b,"")
  outage.Store(true);if !strings.Contains(get(path,a,200).Body.String(),`"available":false`){t.Fatal("outage not isolated")}
  get("/api/v1/me",a,200)
  send("PUT",path+"/consent",a,`{"scope":"all","enabled":false}`,200)

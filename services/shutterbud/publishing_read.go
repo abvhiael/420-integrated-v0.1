@@ -12,7 +12,7 @@ import (
 func readJSON(ctx context.Context,db *sql.DB,q string,args ...any)(json.RawMessage,error){
  var b []byte;e:=db.QueryRowContext(ctx,q,args...).Scan(&b);return json.RawMessage(b),e
 }
-const postView=`jsonb_build_object('id',p.id,'owner',a.handle,'state',p.state,'audience',p.audience,'caption',p.caption,
+const postView=`jsonb_build_object('id',p.id,'owner',a.handle,'state',p.state,'audience',p.audience,'caption',p.caption,'sponsorship',p.sponsorship,
  'hashtags',p.hashtags,'mentions',p.mentions,'country',p.location_country,'region',p.location_region,'revision',p.revision,
  'scheduledAt',p.scheduled_at,'publishedAt',p.published_at,
  'owned',p.owner=$1,'collaboration',COALESCE((SELECT c.state FROM shutterbud.collaborators c WHERE c.post_id=p.id AND c.actor=$1),''),

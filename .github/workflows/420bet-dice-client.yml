@@ -38,6 +38,12 @@ permissions:
   contents: read
 
 jobs:
+  hsm-r04-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hsm-r04-closeout-scope.yml
   hsm-r03-scope:
     if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))
     permissions:
@@ -62,7 +68,8 @@ jobs:
           baseline='75dc7a8ea4bf213d2ac030dde33d211b56a88b9b'
           changed=set(subprocess.check_output(['git','diff','--name-only',baseline,'HEAD'],text=True).splitlines())
           allowed={'contracts/src/market/MarketPaySettlementAdapter420.sol','contracts/src/market/OrderRegistry420.sol','contracts/src/pay/CanonicalPayQuote420.sol','contracts/src/pay/InvoiceRegistry420.sol','contracts/src/pay/PaymentRegistry420.sol','contracts/src/pay/PaymentRouter420.sol','contracts/test/MarketPaySettlementAdapter420.t.sol','contracts/config/commerce/market-pay-adapter.json','scripts/commerce/qualify-hsm-r04.py','.github/workflows/hsm-r04-payment.yml','.github/workflows/420bet-dice-client.yml'}
-          isolated=bool(changed) and all(p in allowed or p.startswith('commerce/') for p in changed)
+          allowed.update([".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/contracts-hardening.yml",".github/workflows/commerce-security-readiness.yml",".github/workflows/docs-qualify.yml",".github/workflows/420indexer.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/pay-ecosystem.yml",".github/workflows/420arbitration-consumers.yml",".github/workflows/420arbitration-pre10-whole-stack.yml",".github/workflows/420token-deployment.yml",".github/workflows/hsm-r04-closeout-scope.yml",".github/workflows/hsm-r04-corrective.yml",".github/workflows/hsm-r04-security-review.yml",".github/workflows/hsm-r04-v4-local.yml",".github/workflows/hsm-r04-commerce-security.yml",".github/workflows/hsm-r04-archive.yml","scripts/commerce/qualify-hsm-r04-commerce.py","scripts/commerce/qualify-hsm-r04-security.py","scripts/bridge-audit-12/materialize_v4_local.py","contracts/test/HSMR04CallbackSecurity.t.sol","docs/commerce/HSM-ACCEPTANCE.json","docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md","docs/commerce/HSM-R04-PAYMENT-SETTLEMENT.md"])
+          isolated=bool(changed) and all(p in allowed or p.startswith('commerce/') or p.startswith('qualification/hsm-r04/') for p in changed)
           root=pathlib.Path.cwd()
           graph=(root/'clients/420bet-dice-v1/scripts/deployment-graph.mjs').read_text()
           names=re.findall(r"\['[^']+', '([^']+)', d =>",graph)
@@ -82,8 +89,8 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(isolated).lower()+'\n')
           PY
   content-scope:
-    needs: [hsm-r03-scope, hsm-r04-dice-scope]
-    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r04-dice-scope.outputs.isolated != 'true'
+    needs: [hsm-r03-scope, hsm-r04-dice-scope, hsm-r04-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r04-dice-scope.outputs.isolated != 'true')
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '346293331'

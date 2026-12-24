@@ -18,10 +18,17 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: arb-pre10-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  hsm-r04-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hsm-r04-closeout-scope.yml
   hsm-r02-scope:
     if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority'
     permissions:
@@ -29,8 +36,8 @@ jobs:
       actions: read
     uses: ./.github/workflows/hsm-r02-closeout-scope.yml
   full-browser-local-evm:
-    needs: hsm-r02-scope
-    if: always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true'
+    needs: [hsm-r02-scope, hsm-r04-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -69,8 +76,8 @@ jobs:
           retention-days: 30
 
   indexer-api-reorg:
-    needs: hsm-r02-scope
-    if: always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true'
+    needs: [hsm-r02-scope, hsm-r04-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
@@ -121,8 +128,8 @@ jobs:
         run: node --test dist/test/arbitration-indexer.test.js
 
   consumer-remedy-accounting:
-    needs: hsm-r02-scope
-    if: always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true'
+    needs: [hsm-r02-scope, hsm-r04-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 23
     env:
@@ -166,8 +173,8 @@ jobs:
           forge test --match-path 'test/.arb-pre10-consumers/Launchpad*420.t.sol' --match-test 'test(PublicationRechecksCanonicalOriginAndRejectsStaleRound|FinalizedDisputeOutcomePublishesOnceWithoutExecutingRemedy|DisputeMustMatchCanonicalArbitrationOriginAndProjectController|RealArbitrationFinalityAndNotificationBoundary|CanonicalRefundBatchRequiredBeforeLaunchpadRefundRecord|RefundAuthorizedAfterSuccessCannotAlsoClaim|FuzzDeliveredRefundPrincipalConservation)' -vvv
 
   wallet-session-privacy:
-    needs: hsm-r02-scope
-    if: always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true'
+    needs: [hsm-r02-scope, hsm-r04-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

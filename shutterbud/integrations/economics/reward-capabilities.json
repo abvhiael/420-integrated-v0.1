@@ -1,0 +1,21 @@
+{
+  "status": "repository design; live grants not issued",
+  "application": "ShutterBud",
+  "scope": "canonical ShutterBud app ID only",
+  "required": [
+    {
+      "principal": "canonical ShutterBudRewardsAdapter420",
+      "capability": "PUBLISH_CONTRIBUTION"
+    },
+    {
+      "principal": "independent reviewed-work authority",
+      "capability": "REVIEW_ORIGINAL_WORK"
+    }
+  ],
+  "restrictions": [
+    "No generic legacy publication",
+    "No cross-application publisher grant",
+    "No app custody or signing",
+    "Canonical governance authorization and deployment verification required"
+  ]
+}

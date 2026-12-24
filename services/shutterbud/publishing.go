@@ -218,15 +218,15 @@ func (h *Handler) postImage(w http.ResponseWriter,r *http.Request,ctx context.Co
  if r.Method!="PUT"{deny(w,405);return}
  revision,e:=strconv.ParseInt(r.Header.Get("If-Match"),10,64);if e!=nil||revision<1{deny(w,400);return}
  if e=h.scanIncoming(ctx,r);e!=nil{pubError(w,e);return}
- data,e:=normalizeImage(r);if e!=nil{deny(w,400);return}
+ var original string;data,e:=normalizeOriginalImage(r,&original);if e!=nil{deny(w,400);return}
  tx,e:=socialTx(ctx,h.db);if e!=nil{dbError(w,e);return};defer tx.Rollback()
  if e=active(ctx,tx,actor);e!=nil{pubError(w,e);return}
  p,e:=getPost(ctx,tx,id);if e!=nil{pubError(w,e);return};if p.Owner!=actor{deny(w,404);return};if p.State!="draft"{deny(w,409);return}
  var same bool
- e=tx.QueryRowContext(ctx,"SELECT content=$3 FROM shutterbud.post_images WHERE post_id=$1 AND slot=$2",id,slot,data).Scan(&same)
+ e=tx.QueryRowContext(ctx,"SELECT content=$3 AND COALESCE(original_sha256=$4,true) FROM shutterbud.post_images WHERE post_id=$1 AND slot=$2",id,slot,data,original).Scan(&same)
  if e==nil{if !same{deny(w,409);return};if e=tx.Commit();e!=nil{dbError(w,e);return};reply(w,200,map[string]bool{"updated":true});return}
  if !errors.Is(e,sql.ErrNoRows){dbError(w,e);return};if p.Revision!=revision{deny(w,409);return}
  var used int64;if e=tx.QueryRowContext(ctx,"SELECT COALESCE(sum(octet_length(i.content)),0) FROM shutterbud.post_images i JOIN shutterbud.posts p ON p.id=i.post_id WHERE p.owner=$1",actor).Scan(&used);e!=nil{dbError(w,e);return};if used+int64(len(data))>104857600{deny(w,403);return}
- if e=execPub(ctx,tx,"INSERT INTO shutterbud.post_images(post_id,slot,content) VALUES($1,$2,$3)",id,slot,data);e!=nil{dbError(w,e);return}
+ if e=execPub(ctx,tx,"INSERT INTO shutterbud.post_images(post_id,slot,content,original_sha256,normalized_sha256) VALUES($1,$2,$3,$4,$5)",id,slot,data,original,digestVisual(data));e!=nil{dbError(w,e);return}
  if e=bump(ctx,tx,id);e!=nil{dbError(w,e);return};if e=tx.Commit();e!=nil{dbError(w,e);return};reply(w,200,map[string]bool{"updated":true})
 }

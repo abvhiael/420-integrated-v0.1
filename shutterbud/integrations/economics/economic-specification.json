@@ -1,0 +1,250 @@
+{
+  "schema": "shutterbud-economic-specification-v1",
+  "status": "REPOSITORY_SPECIFICATION_ONLY",
+  "auditedCommit": "afc02e2eb79bf624992541f230265e9ccb41fb0a",
+  "registration": {
+    "slug": "shutterbud",
+    "classification": "post-genesis",
+    "componentType": "APPLICATION",
+    "serviceIdPreimage": "420/service/shutterbud/v1",
+    "rewardAppIdPreimage": "420/APP/SHUTTERBUD/V1",
+    "hashAlgorithm": "EVM_KECCAK256_UTF8",
+    "canonicalServiceId": null,
+    "canonicalRewardAppId": null,
+    "registered": false,
+    "activationAllowed": false,
+    "contributionTypes": {
+      "PHOTO": "420/SHUTTERBUD/REWARD/PHOTO/V1",
+      "CAROUSEL": "420/SHUTTERBUD/REWARD/CAROUSEL/V1",
+      "REEL": "420/SHUTTERBUD/REWARD/REEL/V1"
+    },
+    "publisherAction": "420/REWARDS/ACTION/PUBLISH_CONTRIBUTION/V1",
+    "reviewerAction": "420/REWARDS/ACTION/REVIEW_ORIGINAL_WORK/V1",
+    "publisherScope": "420/REWARDS/SCOPE/APP/V1",
+    "claimScope": "420/REWARDS/SCOPE/ACCOUNT/V1"
+  },
+  "creator": {
+    "authority": "shared-rewards",
+    "scorer": "SB_ORIGINAL_FIXED_V1",
+    "policy": "SB_ORIGINAL_ELIGIBILITY_V1",
+    "requiredPolicy": true,
+    "eligible": {
+      "PHOTO": {
+        "kind": "post",
+        "minPrimary": 1,
+        "maxPrimary": 1,
+        "mime": "image"
+      },
+      "CAROUSEL": {
+        "kind": "post",
+        "minPrimary": 2,
+        "maxPrimary": 10,
+        "mime": "image"
+      },
+      "REEL": {
+        "kind": "reel",
+        "minPrimary": 1,
+        "maxPrimary": 1,
+        "mime": "video"
+      }
+    },
+    "requiredFacts": [
+      "activePublicDiscoverableProfile",
+      "publicPublishedRoot",
+      "canonicalMediaReady",
+      "originalMediaProvenance",
+      "rightsVerified",
+      "moderationClear",
+      "verifiedCurrentWallet",
+      "independentReview",
+      "creatorAppConsent",
+      "canonicalWalletConsent",
+      "sourceCurrent",
+      "historicalCoverageComplete",
+      "globalAdmissionReady",
+      "singleApprovedCampaign",
+      "currentAuthorization",
+      "fundingVerified"
+    ],
+    "excluded": [
+      "exposure",
+      "highlight",
+      "gallery",
+      "collection",
+      "comment",
+      "reply",
+      "repost",
+      "duplicate",
+      "quote",
+      "sponsored",
+      "private",
+      "followers",
+      "draft",
+      "scheduled",
+      "deleted",
+      "hidden",
+      "rights-disputed",
+      "unresolved-collaborator-rights",
+      "unverified-provenance",
+      "derivative-only",
+      "synthetic-engagement"
+    ],
+    "accountMinAgeSeconds": 604800,
+    "sourceMinAgeSeconds": 86400,
+    "sourceMaxAgeSeconds": 604800,
+    "reviewMaxLifetimeSeconds": 120,
+    "rootsPerRollingDay": 3,
+    "rootsPerRollingWeek": 10,
+    "window": "[startsAt,endsAt)",
+    "funding": {
+      "sources": [
+        "voluntary-sponsor-wallet",
+        "approved-community-reward-disbursement",
+        "approved-earned-revenue-disbursement"
+      ],
+      "prefundExact": true,
+      "refundSupported": false,
+      "allocationEntitlement": false
+    }
+  },
+  "attention": {
+    "authority": "cannaseur-attention",
+    "scorer": "SB_ATTENTION_SINGLE_UNIT_V1",
+    "unitsPerProof": 1,
+    "minForegroundSeconds": 15,
+    "maxObservationAgeSeconds": 900,
+    "perCampaignRollingDay": 1,
+    "allCampaignsRollingDay": 3,
+    "requiredFacts": [
+      "verifiedCurrentWallet",
+      "lawfulAdultAdmission",
+      "jurisdictionApproved",
+      "creativeRightsApproved",
+      "creativeDigestMatched",
+      "sponsoredDisclosure",
+      "appOptIn",
+      "globalWalletOptIn",
+      "explicitCampaignOptIn",
+      "currentConsentRevisions",
+      "currentEligibility",
+      "independentHumanReview",
+      "approvedVerifier",
+      "approvedOperator",
+      "relatedPartyExcluded",
+      "crossPlacementAuthorityReady",
+      "fundingVerified",
+      "explicitRewardAction"
+    ],
+    "excluded": [
+      "background",
+      "autoplay-only",
+      "bot",
+      "self-attention",
+      "related-party",
+      "forced-click",
+      "purchase-required",
+      "duplicate",
+      "expired",
+      "revoked",
+      "underage",
+      "unknown-age",
+      "prohibited-jurisdiction",
+      "unapproved-creative"
+    ],
+    "window": "[startsAt,endsAt)",
+    "refundOnlyClosedAndZeroReserved": true
+  },
+  "uniqueness": {
+    "sourceDomain": "420/SHUTTERBUD/REWARD_SOURCE/V1",
+    "commonMediaDomain": "420/ORIGINAL_WORK/UNIQUENESS/V1/media-sha256",
+    "commonTextDomain": "420/ORIGINAL_WORK/UNIQUENESS/V1/text",
+    "commonSubjectDomain": "420/ORIGINAL_WORK/SUBJECT/V1",
+    "attentionSubjectDomain": "420/ATTENTION/SUBJECT/V1",
+    "attentionEngagementDomain": "420/ATTENTION/ENGAGEMENT/V1",
+    "stableAcrossAppAndCampaign": true,
+    "requireRootAndPrimaryFingerprints": true,
+    "requireCanonicalAdmissionAtomic": true,
+    "unknownHistoryFailsClosed": true,
+    "rotationPreservesSpentKeys": true,
+    "localDedupSufficient": false,
+    "independentVerifierCountersSufficient": false
+  },
+  "privacy": {
+    "defaultOptOut": true,
+    "ordinarySocialWalletFree": true,
+    "rawIdentityOnChain": false,
+    "rawContentOnChain": false,
+    "rawTelemetryOnChain": false,
+    "sponsorIdentityAccess": false,
+    "rawAttentionMaxSeconds": 86400,
+    "disputeEvidenceMaxSeconds": 2592000,
+    "earnedClaimsPreserved": true,
+    "permanentOpaqueSpentMarkers": true
+  },
+  "accounting": {
+    "currency": "native-420-kief",
+    "decimals": 18,
+    "creatorCommissionBps": 0,
+    "sponsoredCommissionBps": 0,
+    "gasSeparate": true,
+    "escrowIsRevenue": false,
+    "applicationNetRevenueBps": [
+      3000,
+      2500,
+      2000,
+      1500,
+      1000
+    ],
+    "developerCompensationSplitBps": [
+      5000,
+      2500,
+      2500
+    ],
+    "developerCapBps": 1000,
+    "commercialAuthority": "420Pay"
+  },
+  "gates": {
+    "SB10": [
+      "extend shared original-work app/type admission",
+      "capture exact original upload digest and lineage before normalization",
+      "canonical reviewed creator source and beneficiary",
+      "direct-call bypass protection",
+      "historical reconciliation and atomic uniqueness",
+      "actual local EVM and PostgreSQL/Wallet intent qualification"
+    ],
+    "SB11": [
+      "shared cross-placement frequency and nullifier authority",
+      "independent app-specific consent",
+      "admission and verified creative",
+      "actual canonical consent/proof/settlement",
+      "browser foreground and review integration"
+    ],
+    "SB17": [
+      "independent application registry descriptor and grants"
+    ],
+    "SB19": [
+      "security and adversarial tests"
+    ],
+    "SB20": [
+      "capacity and pretestnet qualification"
+    ],
+    "SB21": [
+      "approved live network and deployment",
+      "verified registry and grants",
+      "approved actual economics",
+      "funded fixture campaigns",
+      "live Wallet identity/consent",
+      "finalized receipts and migration recovery",
+      "legal and privacy approval"
+    ],
+    "SB22": [
+      "Genesis",
+      "production registration and approval",
+      "lawful production audience and advertisers",
+      "funded campaigns",
+      "signed releases",
+      "monitoring and rollback"
+    ]
+  },
+  "financialActivation": false
+}

@@ -1,0 +1,236 @@
+{
+  "schema": "shutterbud-economic-audit-v1",
+  "auditedCommit": "afc02e2eb79bf624992541f230265e9ccb41fb0a",
+  "sources": [
+    {
+      "path": "docs/BONG-GOGGLES-BG-18.md",
+      "gitBlob": "ef308d464e7bd3fda31dc44cc41d44c4ec4de462"
+    },
+    {
+      "path": "services/bong-goggles-indexer-v1/src/rewardProductionConfig.js",
+      "gitBlob": "cdc6ffe9fe962308b0d2fb92dc281b68187528e1"
+    },
+    {
+      "path": "services/bong-goggles-indexer-v1/src/rewardContributionPolicy.js",
+      "gitBlob": "401b1699f39a6f54d53c09aca77dd2a446782988"
+    },
+    {
+      "path": "services/bong-goggles-indexer-v1/src/rewardScorerPolicyProfiles.js",
+      "gitBlob": "3c52cf003ad94905bd5f8229db2fcabd563aff5e"
+    },
+    {
+      "path": "services/bong-goggles-indexer-v1/src/rewardFundingActivation.js",
+      "gitBlob": "37891b3bda9b367f8bb6740d8de24879b3731952"
+    },
+    {
+      "path": "services/bong-goggles-indexer-v1/src/rewardEconomicHardening.js",
+      "gitBlob": "315af5b599ea339ad24df741d48b2ad4ca00ff40"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesContributionVerifier420.sol",
+      "gitBlob": "1f7579489867cc081ede67e2f5aa69a7c3a5f97f"
+    },
+    {
+      "path": "contracts/src/bonggoggles/BongGogglesRewardsAdapter420.sol",
+      "gitBlob": "f34104772bfeb5b4e06ef779f181962390d41420"
+    },
+    {
+      "path": "docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md",
+      "gitBlob": "33dc693f37c32b3cef4038657be17d1bb2a9ea68"
+    },
+    {
+      "path": "docs/smoke-signals/SS-10-CREATOR-REWARDS.md",
+      "gitBlob": "113628ca7b03d305614f8b6dcb5a557ef6c55a3a"
+    },
+    {
+      "path": "docs/smoke-signals/SS-11-SPONSORED-ATTENTION.md",
+      "gitBlob": "0ee110f225f30b9a28f4a2450f18d36d724c5305"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/economic-specification.json",
+      "gitBlob": "9406854b195fa2586a7bed6dfe143a0d7f2a5562"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/economic-testnet.json",
+      "gitBlob": "f31f6eee0330f9322d81fc80c6f8c7e38d760aa0"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/economic-production.json",
+      "gitBlob": "0a9457d989d214b5f8f811921ead45948bc4ec8e"
+    },
+    {
+      "path": "smoke-signals/integrations/economics/review_original.py",
+      "gitBlob": "ab32469bde6bbb00d36cd369f1aa1a31f974acfc"
+    },
+    {
+      "path": "contracts/src/smoke-signals/SmokeSignalsContributionVerifier420.sol",
+      "gitBlob": "d658a7c7ef79e4a584d68677186ef30ac404f0eb"
+    },
+    {
+      "path": "contracts/src/smoke-signals/SmokeSignalsRewardsAdapter420.sol",
+      "gitBlob": "71a57c83dc7f0412fb308671e96fb21f34ffe160"
+    },
+    {
+      "path": "contracts/src/smoke-signals/SmokeSignalsAttentionVerifier420.sol",
+      "gitBlob": "b751e747a048183a806d792fcc68e91ea559d146"
+    },
+    {
+      "path": "contracts/src/rewards/OriginalWorkIds420.sol",
+      "gitBlob": "4bff00b99a77d3a9364082afdfe11a3d6c3013a9"
+    },
+    {
+      "path": "contracts/src/rewards/OriginalWorkAdmission420.sol",
+      "gitBlob": "588a304610d0cc02cbbc51b10d086750c91dc6ca"
+    },
+    {
+      "path": "contracts/src/rewards/ContributionRegistry420.sol",
+      "gitBlob": "ea74b4ccf6730caaa8aaf58ed0795237aaed63c0"
+    },
+    {
+      "path": "contracts/src/rewards/RewardAuthorization420.sol",
+      "gitBlob": "541d3be3cd404d20458088382e3c647400a77b4e"
+    },
+    {
+      "path": "contracts/src/rewards/RewardCampaignRegistry420.sol",
+      "gitBlob": "2923f60aaa30a0fa41418aef68e80ab386a22440"
+    },
+    {
+      "path": "contracts/src/rewards/RewardDistributor420.sol",
+      "gitBlob": "b94e55c658e190fe7125277c44d1647a021d3f33"
+    },
+    {
+      "path": "contracts/src/rewards/RewardPool420.sol",
+      "gitBlob": "c31f738f85ecabb30dd0efcd91b405b18a5d0107"
+    },
+    {
+      "path": "contracts/src/rewards/IRewardPolicy420.sol",
+      "gitBlob": "9178ba5e5bb2360755513d857a3186fc0521eeda"
+    },
+    {
+      "path": "contracts/src/rewards/IRewardScorer420.sol",
+      "gitBlob": "fe96fdc0323726efb24f3d09314c4f5e5285d2f1"
+    },
+    {
+      "path": "contracts/src/attention/AttentionIds420.sol",
+      "gitBlob": "ec49cf8c6e926ecffae581119a2b08a8be26b890"
+    },
+    {
+      "path": "contracts/src/attention/AttentionAuthorization420.sol",
+      "gitBlob": "445104ad537aa5958e651e9e0b53011220477772"
+    },
+    {
+      "path": "contracts/src/attention/AttentionConsentRegistry420.sol",
+      "gitBlob": "6da3a34da590dfc15ccfd3cd5a3bd2bd7ebaa108"
+    },
+    {
+      "path": "contracts/src/attention/AttentionProofRegistry420.sol",
+      "gitBlob": "3e2094f5622b96ee8ea3b400d969d35a71a145bd"
+    },
+    {
+      "path": "contracts/src/attention/AttentionRewardRegistry420.sol",
+      "gitBlob": "043c49c3868174fa0dd054970c8a740024fcc6ea"
+    },
+    {
+      "path": "contracts/src/attention/AttentionRouter420.sol",
+      "gitBlob": "2c16d22b5122c6b5a71bd60da2c4cec145541492"
+    },
+    {
+      "path": "contracts/src/system/CannaseurCampaignRegistry.sol",
+      "gitBlob": "fe47323bfe4ce017d0420ae0534dc93e0c7785bd"
+    },
+    {
+      "path": "contracts/src/system/AttentionTreasury.sol",
+      "gitBlob": "a344c87e1214fcd4a0c10e16c39a03511bc19c01"
+    },
+    {
+      "path": "contracts/config/420attention-genesis.json",
+      "gitBlob": "62922aed1addabced18a8692751e8724df88c5d2"
+    },
+    {
+      "path": "contracts/src/apps/ProtocolRegistry.sol",
+      "gitBlob": "9ab3d53a68b6533978f41e0202e5268f1d615c19"
+    },
+    {
+      "path": "contracts/src/libraries/ServiceIds420.sol",
+      "gitBlob": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd"
+    },
+    {
+      "path": "contracts/src/revenue/ApplicationRevenueRegistry420.sol",
+      "gitBlob": "a98df7028809e9fff6a33ccd833ce3d843f9f77d"
+    },
+    {
+      "path": "contracts/src/revenue/ApplicationRevenueIds420.sol",
+      "gitBlob": "cc614e5509fd71f5a8e90b031a729a4b317ce446"
+    },
+    {
+      "path": "contracts/src/revenue/DevelopmentCompensationVault420.sol",
+      "gitBlob": "0c2c0a2abf2f9f7fa1e741553b960373fa082e13"
+    },
+    {
+      "path": "contracts/src/revenue/FoundingDeveloperCompensationSplitter420.sol",
+      "gitBlob": "391f1f77d38a1d1aa3f8e52eeb904281a18814d1"
+    },
+    {
+      "path": "docs/GENESIS-ALLOCATION-v0.1.md",
+      "gitBlob": "22cc7c31e0be3a4670149b14c2a7ac68cdda76d8"
+    },
+    {
+      "path": "config/genesis-allocations.json",
+      "gitBlob": "ebbadebc7f0add8c7b42d4924145b2cd464941c7"
+    },
+    {
+      "path": "shutterbud/manifest.json",
+      "gitBlob": "f10d8106a013bf250607a9ff53397a90b5470979"
+    },
+    {
+      "path": "services/shutterbud/migrations/003_publishing.sql",
+      "gitBlob": "f513cf261334d739e778e6959d2b758b45a85c4e"
+    },
+    {
+      "path": "services/shutterbud/migrations/004_visual.sql",
+      "gitBlob": "14bec2d0f6648492d4b65a3e3436f4d027a257e9"
+    },
+    {
+      "path": "services/shutterbud/migrations/005_canonical_media.sql",
+      "gitBlob": "6f831a9376c35f758d88cf403b1cf2b1c491dccd"
+    },
+    {
+      "path": "services/shutterbud/migrations/006_social_experience.sql",
+      "gitBlob": "107c79a1e08cb066e625bf3130576febcf663e44"
+    },
+    {
+      "path": "wallet/web/core/keccak.js",
+      "gitBlob": "82eec2ba0b58658289836535de6746ccfcde2b91"
+    }
+  ],
+  "findings": [
+    [
+      "BG-18",
+      "Separate verification, valuation, funding and claim; independent app/type scopes and immutable beneficiary."
+    ],
+    [
+      "SS-09/10",
+      "Shared original-work gate hardcodes SS/BG/Town; one-way binding and SS-only fixed rates. Extend single authority before grants; reconcile historical fingerprints, usage, liabilities and old claims; no parallel ledger."
+    ],
+    [
+      "Shared rewards",
+      "Generic publish/create/accrue can bypass unrecognized SB; extend all guards, atomic designated campaign admission, current authority and source."
+    ],
+    [
+      "SS-11/Attention",
+      "Proof nullifier global, engagement/evidence/eligibility campaign-scoped; existing SS verifier counters and app consent verifier-local. Require shared cross-placement rolling limits and distinct app consent, no independently resettable counters."
+    ],
+    [
+      "Media",
+      "Normalized frame digest is not raw original upload digest. Capture original provenance before transform in SB-10; exposure expires at exactly 24h, cannot satisfy durable maturity; wrappers never separately rewardable."
+    ],
+    [
+      "Funding",
+      "Creator exact prefunding and no pool refund; attention segregated escrow, post-close refund only with zero reservations. No app custody or allocation entitlement."
+    ],
+    [
+      "Registration/revenue",
+      "Governance extension descriptor and active implementation/profile readback; separate scoped capability grants. No live registration, revenue or settlement."
+    ]
+  ]
+}

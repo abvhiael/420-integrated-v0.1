@@ -1,0 +1,8 @@
+SP8 PASS chromium android-small local
+SP8 PASS chromium android-small online
+SP8 PASS chromium android-large local
+SP8 PASS chromium android-large online
+SP8 PASS webkit ios-small local
+SP8 PASS webkit ios-small online
+SP8 PASS webkit ios-modern local
+SP8 PASS webkit ios-modern online

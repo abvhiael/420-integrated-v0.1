@@ -20,7 +20,7 @@ type EcosystemShareConfig struct{
  client *http.Client
 }
 var sb17Kinds=map[string]string{"smoke-signals":"publication","bong-goggles":"achievement","420bnb":"property-photography","420travel":"destination-gallery","doobr":"business-photography","liftd":"travel-photography"}
-var sb17Path=regexp.MustCompile("^/[A-Za-z0-9_/-]+(#[A-Za-z0-9_=/.-]+)?$")
+var sb17Path=regexp.MustCompile("^/[A-Za-z0-9_./-]+(#[A-Za-z0-9_=/.-]+)?$")
 func(h *Handler) ConfigureEcosystemShares(c EcosystemShareConfig)error{return h.ConfigureEcosystemSharesWithRoots(c,nil)}
 func(h *Handler) ConfigureEcosystemSharesWithRoots(c EcosystemShareConfig,roots *x509.CertPool)error{
  if h==nil||h.ecosystemShares!=nil||len(c.Sources)>6{return ErrInvalid}

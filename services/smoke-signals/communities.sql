@@ -43,3 +43,13 @@ END $$;
 DROP TRIGGER IF EXISTS ss_erase_community_profile ON smoke_signals.profiles;
 CREATE TRIGGER ss_erase_community_profile AFTER UPDATE OF status ON smoke_signals.profiles
  FOR EACH ROW EXECUTE FUNCTION smoke_signals.erase_community_profile();
+
+-- SB-17: source-owned, revision-bound public publication grants.
+CREATE TABLE IF NOT EXISTS smoke_signals.shutterbud_share_grants(
+ id uuid PRIMARY KEY, owner text NOT NULL REFERENCES smoke_signals.profiles(subject),
+ publication uuid NOT NULL REFERENCES smoke_signals.publications(id),
+ revision bigint NOT NULL CHECK(revision>0), revoked boolean NOT NULL DEFAULT false,
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ expires_at timestamptz NOT NULL DEFAULT clock_timestamp()+interval '30 days'
+);
+CREATE INDEX IF NOT EXISTS ss_shutterbud_share_owner ON smoke_signals.shutterbud_share_grants(owner,created_at);

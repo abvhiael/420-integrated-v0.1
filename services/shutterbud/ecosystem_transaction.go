@@ -6,7 +6,6 @@ import(
  "io"
  "net/http"
  "strings"
- "time"
 
  "github.com/420integrated/420-integrated/indexer/model"
 )

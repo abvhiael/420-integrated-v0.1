@@ -57,3 +57,6 @@ GRANT UPDATE(parts,audience,state,revision,updated_at,scheduled_at,published_at)
 GRANT UPDATE(parts) ON smoke_signals.publication_versions TO :"runtime_role";
 GRANT USAGE ON SEQUENCE smoke_signals.publication_events_sequence_seq TO :"runtime_role";
 COMMIT;
+
+GRANT SELECT,INSERT ON smoke_signals.shutterbud_share_grants TO :"runtime_role";
+GRANT UPDATE(revoked) ON smoke_signals.shutterbud_share_grants TO :"runtime_role";

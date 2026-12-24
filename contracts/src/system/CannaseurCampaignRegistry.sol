@@ -7,6 +7,9 @@ import "../interfaces/I420System.sol";
 
 /// @notice Canonical sponsor campaign registry for the opt-in 420 Cannaseur / Attention economy.
 /// @dev Media, behavioral telemetry and private audience data remain off-chain. This registry stores immutable campaign economics and commitments.
+interface ISharedAttentionReward420 {function proofs() external view returns(address);}
+interface ISharedAttentionAdmission420 {function sharedReady() external view returns(bool);function managedVerifier(address) external view returns(bool);}
+interface IApprovedAttentionVerifier420 {function approved(bytes32) external view returns(bool);function paused() external view returns(bool);}
 contract CannaseurCampaignRegistry is SystemAccess, I420System {
     enum CampaignState { NONE, DRAFT, ACTIVE, PAUSED, CLOSED, CANCELLED }
 
@@ -93,6 +96,14 @@ contract CannaseurCampaignRegistry is SystemAccess, I420System {
         if (block.timestamp >= c.endsAt) revert InvalidWindow();
         AttentionTreasury.CampaignFunds memory f = attentionTreasury.campaignFunds(campaignId);
         if (f.funded < c.declaredBudget || f.closed) revert InsufficientFunding();
+        address settlement=attentionTreasury.rewardRegistry();
+        if(settlement.code.length!=0){
+            address proof=ISharedAttentionReward420(settlement).proofs();
+            if(proof.code.length!=0&&ISharedAttentionAdmission420(proof).sharedReady()){
+                if(!ISharedAttentionAdmission420(proof).managedVerifier(c.verifier)||
+                    !IApprovedAttentionVerifier420(c.verifier).approved(campaignId)||IApprovedAttentionVerifier420(c.verifier).paused())revert InvalidState();
+            }
+        }
         c.state = CampaignState.ACTIVE;
         emit CampaignActivated(campaignId);
     }

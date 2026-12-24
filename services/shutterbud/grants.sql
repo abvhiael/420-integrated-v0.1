@@ -49,3 +49,9 @@ GRANT EXECUTE ON FUNCTION shutterbud.notice_current(text,text,text,uuid),shutter
 
 GRANT SELECT,INSERT ON shutterbud.reward_consent,shutterbud.reward_requests TO shutterbud_runtime;
 GRANT UPDATE(enabled,revision,changed_at) ON shutterbud.reward_consent TO shutterbud_runtime;
+
+GRANT SELECT ON shutterbud.sponsored_admissions TO shutterbud_runtime;
+GRANT SELECT,INSERT ON shutterbud.sponsored_opt_in TO shutterbud_runtime;
+GRANT UPDATE(enabled,revision) ON shutterbud.sponsored_opt_in TO shutterbud_runtime;
+GRANT SELECT,INSERT,DELETE ON shutterbud.sponsored_observations TO shutterbud_runtime;
+GRANT UPDATE(finished_at,cancelled,canonical_engagement,review_commitment,last_sample_at,foreground_ms,seen_mask) ON shutterbud.sponsored_observations TO shutterbud_runtime;

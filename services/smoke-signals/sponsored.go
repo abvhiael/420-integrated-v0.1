@@ -17,6 +17,7 @@ import (
  "regexp"
  "strings"
  "time"
+ storage "github.com/420integrated/420-integrated/execution/storage"
 )
 //go:embed sponsored.sql
 var sponsoredSchema string
@@ -31,7 +32,7 @@ type SponsoredCreative struct {
  Policy string `json:"policy"`
 }
 type SponsoredConfig struct {
- RPC,ChainID,GenesisHash,DeploymentBlock,ApprovalManifest string
+ RPC,ChainID,GenesisHash,DeploymentBlock,ApprovalManifest,SharedHistoryManifest string
  Campaigns,Treasury,Proofs,Consent,Rewards,Verifier string
  CodeSHA256 map[string]string
  Creative []SponsoredCreative
@@ -54,7 +55,7 @@ func validSponsoredCreative(v SponsoredCreative)bool{
 }
 func (h *Handler) ConfigureSponsored(c SponsoredConfig)error{return h.ConfigureSponsoredWithRoots(c,nil)}
 func (h *Handler) ConfigureSponsoredWithRoots(c SponsoredConfig,roots *x509.CertPool)error{
- if h==nil||h.sponsored!=nil||c.Identity==nil||!rewardEndpoint(c.RPC)||!rewardQuantity.MatchString(c.ChainID)||c.ChainID=="0x0"||!rewardQuantity.MatchString(c.DeploymentBlock)||!rewardHash.MatchString(c.GenesisHash)||!rewardHash.MatchString(c.ApprovalManifest)||len(c.EngagementKey)!=32||len(c.SubjectKey)!=32||hmac.Equal(c.SubjectKey,c.EngagementKey)||len(c.SourceCredential)<32||len(c.SourceCredential)>4096||!regexp.MustCompile("^[!-~]+$").MatchString(c.SourceCredential)||len(c.Creative)>32||len(c.CodeSHA256)!=6{return ErrInvalid}
+ if h==nil||h.sponsored!=nil||c.Identity==nil||!rewardEndpoint(c.RPC)||!rewardQuantity.MatchString(c.ChainID)||c.ChainID=="0x0"||!rewardQuantity.MatchString(c.DeploymentBlock)||!rewardHash.MatchString(c.GenesisHash)||!rewardHash.MatchString(c.ApprovalManifest)||(c.SharedHistoryManifest!=""&&!rewardHash.MatchString(c.SharedHistoryManifest))||len(c.EngagementKey)!=32||len(c.SubjectKey)!=32||hmac.Equal(c.SubjectKey,c.EngagementKey)||len(c.SourceCredential)<32||len(c.SourceCredential)>4096||!regexp.MustCompile("^[!-~]+$").MatchString(c.SourceCredential)||len(c.Creative)>32||len(c.CodeSHA256)!=6{return ErrInvalid}
  seen:=map[string]bool{};for _,a:=range []string{c.Campaigns,c.Treasury,c.Proofs,c.Consent,c.Rewards,c.Verifier}{if !rewardAddress.MatchString(a)||seen[a]||a=="0x"+strings.Repeat("0",40)||!regexp.MustCompile("^[0-9a-f]{64}$").MatchString(c.CodeSHA256[a]){return ErrInvalid};seen[a]=true}
  for _,v:=range c.Creative{if !validSponsoredCreative(v)||seen[v.ID]{return ErrInvalid};seen[v.ID]=true}
  c.chain=&RewardConfig{RPC:c.RPC,ChainID:c.ChainID,GenesisHash:c.GenesisHash,DeploymentBlock:c.DeploymentBlock,client:&http.Client{Timeout:5*time.Second,Transport:&http.Transport{TLSClientConfig:&tls.Config{RootCAs:roots,MinVersion:tls.VersionTLS12}},CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
@@ -69,15 +70,16 @@ func (c *SponsoredConfig) snapshot(ctx context.Context,final bool)(rewardBlock,e
  for addr,digest:=range c.CodeSHA256{var code string;if e=r.rpc(ctx,"eth_getCode",[]any{addr,map[string]any{"blockHash":b.Hash,"requireCanonical":true}},&code);e!=nil||!strings.HasPrefix(code,"0x"){return b,ErrInvalid};raw,e:=hex.DecodeString(code[2:]);if e!=nil||len(raw)==0{return b,ErrInvalid};sum:=sha256.Sum256(raw);if hex.EncodeToString(sum[:])!=digest{return b,ErrInvalid}}
  for _,link:=range []struct{to,sel,want string}{{c.Verifier,"435d53f2",c.Proofs},{c.Verifier,"cb5697f9",c.Campaigns},{c.Verifier,"b3d3404a",c.Consent},{c.Proofs,"cb5697f9",c.Campaigns},{c.Proofs,"b3d3404a",c.Consent},{c.Campaigns,"2dd10d31",c.Treasury},{c.Treasury,"89f804b6",c.Rewards},{c.Rewards,"435d53f2",c.Proofs},{c.Rewards,"61d027b3",c.Treasury}}{
   w,e:=r.one(ctx,b,link.to,link.sel);if e!=nil||rewardAddr(w)!=link.want{return b,ErrInvalid}
- };return b,nil
+ };if c.SharedHistoryManifest!=""{for _,check:=range []struct{sig,want string;args []string}{{"sharedReady()",sponsoredNum(1),nil},{"historyManifest()",c.SharedHistoryManifest,nil},{"managedVerifier(address)",sponsoredNum(1),[]string{sponsoredWord(c.Verifier)}}}{v,e:=r.one(ctx,b,c.Proofs,storage.EventTopic(check.sig)[2:10],check.args...);if e!=nil||v!=check.want{return b,ErrInvalid}}}else{v,e:=r.one(ctx,b,c.Proofs,storage.EventTopic("sharedReady()")[2:10]);if e==nil&&sponsoredTrue(v){return b,ErrInvalid}}
+ return b,nil
 }
 func SponsoredReady(ctx context.Context,db *sql.DB)error{
  for _,t:=range []string{"sponsored_admissions","sponsored_opt_in","sponsored_observations"}{
   var read,ins,del,trunc bool;e:=db.QueryRowContext(ctx,"SELECT has_table_privilege(current_user,$1,'SELECT'),has_table_privilege(current_user,$1,'INSERT'),has_table_privilege(current_user,$1,'DELETE'),has_table_privilege(current_user,$1,'TRUNCATE')","smoke_signals."+t).Scan(&read,&ins,&del,&trunc)
   if e!=nil{return e};if !read||ins!=(t!="sponsored_admissions")||del!=(t=="sponsored_observations")||trunc{return ErrInvalid}
  }
- for t,cols:=range map[string][]string{"sponsored_admissions":{"subject","campaign","wallet","audience_key","approved_until"},"sponsored_opt_in":{"subject","scope","enabled","revision"},"sponsored_observations":{"engagement","subject","campaign","wallet","revisions","started_at","finished_at"}}{
-  for _,col:=range cols{var allowed bool;e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,$2,'UPDATE')","smoke_signals."+t,col).Scan(&allowed);if e!=nil{return e};if allowed!=(col=="enabled"||col=="revision"||col=="finished_at"){return ErrInvalid}}
+ for t,cols:=range map[string][]string{"sponsored_admissions":{"subject","campaign","wallet","audience_key","approved_until"},"sponsored_opt_in":{"subject","scope","enabled","revision"},"sponsored_observations":{"engagement","subject","campaign","wallet","revisions","started_at","finished_at","common_engagement","review_commitment"}}{
+  for _,col:=range cols{var allowed bool;e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,$2,'UPDATE')","smoke_signals."+t,col).Scan(&allowed);if e!=nil{return e};if allowed!=(col=="enabled"||col=="revision"||col=="finished_at"||col=="common_engagement"||col=="review_commitment"){return ErrInvalid}}
  };return nil
 }
 func sponsoredWord(a string)string{return "0x"+strings.Repeat("0",24)+a[2:]}
@@ -182,15 +184,22 @@ func(h *Handler) serveSponsored(w http.ResponseWriter,r *http.Request,path strin
 // No caller-supplied wallet, amount, timestamp or evidence is accepted.
 func(h *Handler) serveSponsoredProof(w http.ResponseWriter,r *http.Request){
  c:=h.sponsored;if c==nil||r.Method!="POST"||r.URL.RawQuery!=""||r.Header.Get("Origin")!=""||r.Header.Get("Cookie")!=""||len(r.Header.Values("Authorization"))!=1||!hmac.Equal([]byte(r.Header.Get("Authorization")),[]byte("Bearer "+c.SourceCredential)){deny(w,403);return}
- var in struct{Engagement,ReviewCommitment string;Reviewed bool};if !strict(r,&in)||!in.Reviewed||!rewardHash.MatchString(in.Engagement)||!rewardHash.MatchString(in.ReviewCommitment){deny(w,400);return}
+ var in struct{Engagement,ReviewCommitment,ObservationID string;Reviewed bool};if !strict(r,&in)||!in.Reviewed||!rewardHash.MatchString(in.Engagement)||!rewardHash.MatchString(in.ReviewCommitment){deny(w,400);return}
  ctx:=r.Context();var subject,id,wallet,record string;var observed time.Time
  e:=h.db.QueryRowContext(ctx,`SELECT subject,campaign,wallet,revisions,finished_at FROM smoke_signals.sponsored_observations WHERE engagement=$1 AND finished_at IS NOT NULL AND finished_at>clock_timestamp()-interval '15 minutes'`,in.Engagement).Scan(&subject,&id,&wallet,&record,&observed);if e!=nil{deny(w,403);return}
  current,e:=c.wallet(ctx,subject);if e!=nil||wallet!=current{deny(w,403);return};b,e:=c.snapshot(ctx,false);if e!=nil{deny(w,503);return}
  v,e:=c.view(ctx,b,id);if e!=nil||!v.Approved||v.State!="2"||v.Closed||v.Funded!=v.Budget||!c.canObserve(ctx,b,v,wallet){deny(w,403);return};rev,e:=h.sponsoredEligibility(ctx,b,subject,id,wallet);if e!=nil||revisionString(rev)!=record{deny(w,403);return}
+ engagement:=in.Engagement
+ if c.SharedHistoryManifest!=""{
+  if !rewardHash.MatchString(in.ObservationID){deny(w,400);return}
+  mac:=hmac.New(sha256.New,c.EngagementKey);mac.Write([]byte("420/ATTENTION/ENGAGEMENT/V1\x00"+in.ObservationID));engagement="0x"+hex.EncodeToString(mac.Sum(nil))
+  result,e:=h.db.ExecContext(ctx,`UPDATE smoke_signals.sponsored_observations SET common_engagement=$2,review_commitment=$3 WHERE engagement=$1 AND finished_at>clock_timestamp()-interval '15 minutes' AND (common_engagement IS NULL OR (common_engagement=$2 AND review_commitment=$3))`,in.Engagement,engagement,in.ReviewCommitment)
+  if e!=nil{deny(w,403);return};n,e:=result.RowsAffected();if e!=nil||n!=1{deny(w,403);return}
+ }else if in.ObservationID!=""{deny(w,400);return}
  // Opaque keyed commitment; no private telemetry on-chain. The operator must
  // independently accept the observation before submitting this Wallet intent.
- mac:=hmac.New(sha256.New,c.EngagementKey);mac.Write([]byte("420/ATTENTION/EVIDENCE/V1\x00"+in.Engagement+record+sponsoredDigest(v.Creative)+in.ReviewCommitment));evidence:="0x"+hex.EncodeToString(mac.Sum(nil))
- args:=[]string{id,sponsoredWord(wallet),rev.Audience,sponsoredNum(observed.Unix()),in.Engagement,evidence,rev.Key,rev.App,rev.Global};data:="0xe29cfa87";for _,a:=range args{data+=a[2:]}
+ mac:=hmac.New(sha256.New,c.EngagementKey);mac.Write([]byte("420/ATTENTION/EVIDENCE/V1\x00"+engagement+record+sponsoredDigest(v.Creative)+in.ReviewCommitment));evidence:="0x"+hex.EncodeToString(mac.Sum(nil))
+ args:=[]string{id,sponsoredWord(wallet),rev.Audience,sponsoredNum(observed.Unix()),engagement,evidence,rev.Key,rev.App,rev.Global};data:="0xe29cfa87";for _,a:=range args{data+=a[2:]}
  if c.chain.unchanged(ctx,b)!=nil{deny(w,503);return};reply(w,200,map[string]any{"chainId":c.ChainID,"to":c.Verifier,"data":data,"value":"0x0","requiresIndependentReview":true})
 }
 

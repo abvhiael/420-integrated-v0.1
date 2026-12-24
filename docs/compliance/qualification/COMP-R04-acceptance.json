@@ -1,7 +1,7 @@
 {
   "schema": "420compliance-comp-r04-acceptance/v1",
   "milestone": "COMP-R04",
-  "status": "QUALIFIED_CONTROLLED_SOURCE_LIFECYCLE_READY_FOR_MERGE",
+  "status": "CLOSED_CONTROLLED_SOURCE_LIFECYCLE_SCOPE",
   "scope": "DETERMINISTIC_AUDITABLE_SOURCE_PREPARATION_CONTROLLED_FIXTURES",
   "qualified_sha": "c6f7a29f03327adb71b3a0bfbc9aa27c07b895a0",
   "criteria": [
@@ -143,5 +143,14 @@
     "shared_results_reused": true,
     "unrelated_github_actions": "NONE_OBSERVED",
     "external_cloudflare": "Automatic branch builds observed; no cancellation or configuration connector available."
+  },
+  "pre_closeout_status": "QUALIFIED_CONTROLLED_SOURCE_LIFECYCLE_READY_FOR_MERGE",
+  "closeout": {
+    "pr": 1757,
+    "merged_sha": "66bdfbab5a8f18ad3f424615eb64d98666714b2d",
+    "reviewed_head_sha": "03e1711d6907a8a2a114f3ff51d4c8df402f0c3e",
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
+    "historical_status_reconciled_by": "COMP-R16",
+    "production_release": false
   }
 }

@@ -1,0 +1,234 @@
+{
+  "schema": "420compliance-comp-r16-acceptance/v1",
+  "milestone": "COMP-R16",
+  "status": "QUALIFIED_CONTROLLED_REPOSITORY_FREEZE_PENDING_MERGE",
+  "baseline": "3c04f71ab09ad77e11839e855824518041d36f10",
+  "prior_evidence_archive": "93622f2dab97005d90d7420c43ea24e159c3afb8",
+  "criteria": [
+    {
+      "id": "R16-Q01",
+      "criterion": "Reconcile all COMP-R01–R15 criteria and findings",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Corrective freeze 51523561465: 15 prior milestones, 172 criteria, 17 original findings reconciled."
+    },
+    {
+      "id": "R16-Q02",
+      "criterion": "Preserve earlier qualification and independently verify source correspondence",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "372 retained archive Git pins, 36 original ZIP files plus split release archive verification; exact R14/R15 input correspondence."
+    },
+    {
+      "id": "R16-Q03",
+      "criterion": "Freeze exact implementation, code, dependencies, schemas and accepted release artifacts",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Qualified implementation da1cb8c2adf8cc3b6b71f7241d5880cbad344cc5; tree 998d33322c337c782d8e83a123fb8987b9a60602; 1042 SHA-256 source pins and accepted exact release artifacts."
+    },
+    {
+      "id": "R16-Q04",
+      "criterion": "Native local physical backup/WAL recovery and stale-generation denial",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Original physical job 159216183566 passed verified base backup, streamed WAL, named PITR, stale serving/write denial, future and uncommitted data exclusion; retained unchanged."
+    },
+    {
+      "id": "R16-Q05",
+      "criterion": "Reconcile C08.6 original certificate and historical exceptions",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Original C08.6 certificate preserved, PR 660 merge verified; all 561 historical pins reconciled; five historical standalone certificates remain NOT_VERIFIED."
+    },
+    {
+      "id": "R16-Q06",
+      "criterion": "Reconcile unchanged C09/C10 gates",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "All 18 C09/C10 gates remain OPEN; no production release or policy approval."
+    },
+    {
+      "id": "R16-Q07",
+      "criterion": "Archive original evidence and independently verify repository readback",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Archive job 159233604296 independently read back three original R16 ZIPs and 24 internal checksums, archive 28bd6e9cb8331bb587da21809501f49fb7cfe690."
+    },
+    {
+      "id": "R16-Q08",
+      "criterion": "Verify merge and formal repository remediation closure",
+      "result": "PENDING_MERGE",
+      "evidence": "Pending PR merge and independent final tree readback."
+    }
+  ],
+  "production_enabled": false,
+  "release_permission": false,
+  "external_c09_c10": "OPEN",
+  "historical_standalone_certificates": "NOT_VERIFIED",
+  "qualification": {
+    "qualified_implementation_sha": "da1cb8c2adf8cc3b6b71f7241d5880cbad344cc5",
+    "qualified_tree": "998d33322c337c782d8e83a123fb8987b9a60602",
+    "freeze_run": 51523561465,
+    "freeze_job": 159232817886,
+    "summary": {
+      "archive": "93622f2dab97005d90d7420c43ea24e159c3afb8",
+      "archive_git_pins": 372,
+      "candidate": "da1cb8c2adf8cc3b6b71f7241d5880cbad344cc5",
+      "canonical_gates_open": 18,
+      "criteria": 172,
+      "historical_c08_pins": 561,
+      "historical_missing_certificates": 5,
+      "milestones": 15,
+      "original_zip_files": 36,
+      "physical_wal_pitr_local_gap": "SEPARATE_PASS_RETAINED_VERIFY_IN_ARCHIVE_JOB",
+      "production_enabled": false,
+      "source_pins": 1042
+    },
+    "prior_findings_reconciled": 17,
+    "physical_recovery": {
+      "source": "43bd85ec7098b79926653699539cce36135d2cf3",
+      "run": 51518418038,
+      "job": 159216183566,
+      "result": "PASS_RETAINED",
+      "details": {
+        "after_target_absent": true,
+        "backup_manifest_sha256": "a9d77f4ab51450a1b5a047a638f04097b093a5f0fb6b3cee5fe866bebe00de97",
+        "backup_verified": true,
+        "current_fence": {
+          "Scope": "cHJvZHVjdGlvbg.ZGVsaXZlcnk.QkM",
+          "Sequence": 2,
+          "RevocationEpoch": 2,
+          "PolicyDigest": "cf204e41d6ded9e12d6096b69ce7c6b0b179091b53e343d22da2f7b71f26c321",
+          "DependencyDigest": "f26350dafe3f19aabfd69ac463fb5daf76015c9a2763e76e2ad32fc0fcfedf31",
+          "ExpiresAt": "2026-12-24T06:33:16.100272Z"
+        },
+        "elapsed_seconds": 3.3759368370000002,
+        "independent_system_identifier": "7722739069183860774",
+        "pg_verifybackup": "backup successfully verified",
+        "physical_clone_identifier": "7722739067689828390",
+        "promoted": true,
+        "restore_point": "r16_before_revocation",
+        "restored_fence": {
+          "Scope": "cHJvZHVjdGlvbg.ZGVsaXZlcnk.QkM",
+          "Sequence": 1,
+          "RevocationEpoch": 1,
+          "PolicyDigest": "ac1b5c0961a7269b6a053ee64276ed0e20a7f48aefb9f67519539d23aaf10149",
+          "DependencyDigest": "f26350dafe3f19aabfd69ac463fb5daf76015c9a2763e76e2ad32fc0fcfedf31",
+          "ExpiresAt": "2026-12-24T06:33:16.100272Z"
+        },
+        "scope": "disposable physical base backup and streamed WAL, target deliberately not authorized; no operational RPO/RTO or independent live archive claim",
+        "source_system_identifier": "7722739067689828390",
+        "stale_serving_denied": true,
+        "stale_write_denied": true,
+        "uncommitted_absent": true,
+        "wal_segment": "000000010000000000000003",
+        "wal_sha256": "b360850d7b4d595f9b28567f0f933b05a6cdd795e55a71af3e3a1f6e66f4aff2"
+      }
+    },
+    "archive": {
+      "commit": "28bd6e9cb8331bb587da21809501f49fb7cfe690",
+      "job": 159233604296,
+      "manifest": "qualification/comp-r16/51523561465-manifest.json",
+      "artifacts": [
+        {
+          "lane": "freeze",
+          "run": 51518418038,
+          "artifact": 17740352388,
+          "source": "43bd85ec7098b79926653699539cce36135d2cf3",
+          "conclusion": "failure",
+          "path": "51518418038-freeze.zip",
+          "sha256": "d8a6adf71182a06f9c95fae28d380d5369da0b4f310a9d2d65172aee4b3dfa12",
+          "bytes": 45681,
+          "git_blob": "8734e8cb8f5a6c3426a5366b082ad543bc6c7959",
+          "internal_checksums": 6,
+          "details": {}
+        },
+        {
+          "lane": "physical",
+          "run": 51518418038,
+          "artifact": 17741050687,
+          "source": "43bd85ec7098b79926653699539cce36135d2cf3",
+          "conclusion": "success",
+          "path": "51518418038-physical.zip",
+          "sha256": "5aa465b073ae7be4fac0d9c240e0b5d875919524c3289263fbd91bdb9e373526",
+          "bytes": 11585,
+          "git_blob": "cae7a4297b5521f09425bc4241550ac23278310d",
+          "internal_checksums": 8,
+          "details": {
+            "after_target_absent": true,
+            "backup_manifest_sha256": "a9d77f4ab51450a1b5a047a638f04097b093a5f0fb6b3cee5fe866bebe00de97",
+            "backup_verified": true,
+            "current_fence": {
+              "Scope": "cHJvZHVjdGlvbg.ZGVsaXZlcnk.QkM",
+              "Sequence": 2,
+              "RevocationEpoch": 2,
+              "PolicyDigest": "cf204e41d6ded9e12d6096b69ce7c6b0b179091b53e343d22da2f7b71f26c321",
+              "DependencyDigest": "f26350dafe3f19aabfd69ac463fb5daf76015c9a2763e76e2ad32fc0fcfedf31",
+              "ExpiresAt": "2026-12-24T06:33:16.100272Z"
+            },
+            "elapsed_seconds": 3.3759368370000002,
+            "independent_system_identifier": "7722739069183860774",
+            "pg_verifybackup": "backup successfully verified",
+            "physical_clone_identifier": "7722739067689828390",
+            "promoted": true,
+            "restore_point": "r16_before_revocation",
+            "restored_fence": {
+              "Scope": "cHJvZHVjdGlvbg.ZGVsaXZlcnk.QkM",
+              "Sequence": 1,
+              "RevocationEpoch": 1,
+              "PolicyDigest": "ac1b5c0961a7269b6a053ee64276ed0e20a7f48aefb9f67519539d23aaf10149",
+              "DependencyDigest": "f26350dafe3f19aabfd69ac463fb5daf76015c9a2763e76e2ad32fc0fcfedf31",
+              "ExpiresAt": "2026-12-24T06:33:16.100272Z"
+            },
+            "scope": "disposable physical base backup and streamed WAL, target deliberately not authorized; no operational RPO/RTO or independent live archive claim",
+            "source_system_identifier": "7722739067689828390",
+            "stale_serving_denied": true,
+            "stale_write_denied": true,
+            "uncommitted_absent": true,
+            "wal_segment": "000000010000000000000003",
+            "wal_sha256": "b360850d7b4d595f9b28567f0f933b05a6cdd795e55a71af3e3a1f6e66f4aff2"
+          }
+        },
+        {
+          "lane": "freeze",
+          "run": 51523561465,
+          "artifact": 17741748646,
+          "source": "da1cb8c2adf8cc3b6b71f7241d5880cbad344cc5",
+          "conclusion": "success",
+          "path": "51523561465-freeze.zip",
+          "sha256": "0c0184d897fbe268fdf0f2e174b8094af8a80333a347bf1d5676f6ed0e38e350",
+          "bytes": 182992,
+          "git_blob": "8e4c0af760fa699671e517f7ce39e3b802740322",
+          "internal_checksums": 10,
+          "details": {
+            "archive": "93622f2dab97005d90d7420c43ea24e159c3afb8",
+            "archive_git_pins": 372,
+            "candidate": "da1cb8c2adf8cc3b6b71f7241d5880cbad344cc5",
+            "canonical_gates_open": 18,
+            "criteria": 172,
+            "historical_c08_pins": 561,
+            "historical_missing_certificates": 5,
+            "milestones": 15,
+            "original_zip_files": 36,
+            "physical_wal_pitr_local_gap": "SEPARATE_PASS_RETAINED_VERIFY_IN_ARCHIVE_JOB",
+            "production_enabled": false,
+            "source_pins": 1042
+          }
+        }
+      ],
+      "internal_checksums": 24,
+      "outer_checksums": 3,
+      "independent_git_readback": "PASS"
+    },
+    "scope": "CONTROLLED_REPOSITORY_FREEZE_NOT_NEW_GLOBAL_QUALIFICATION",
+    "historical_certificate_exceptions": [
+      "C06.5",
+      "C06.6",
+      "C06.7",
+      "C06.8",
+      "C07.6"
+    ],
+    "original_c08_certificate": "PRESERVED",
+    "production_enabled": false
+  },
+  "closeout": {
+    "disposition": "QUALIFIED_PENDING_MERGE",
+    "reconciled_main": "315842f86d6c0dc5e367ce833a159a17105f5089",
+    "intervening_commits": 6,
+    "next_canonical_step": "C09.1",
+    "production_release": false
+  }
+}

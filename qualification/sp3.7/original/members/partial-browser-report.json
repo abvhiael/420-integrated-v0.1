@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scenario": "actual final command and scoring/reveal/reopen/isolation",
+      "status": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scenario": "actual final command and scoring/reveal/reopen/isolation",
+      "status": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scenario": "actual final command and scoring/reveal/reopen/isolation",
+      "status": "PASS"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "scenario": "actual final command and scoring/reveal/reopen/isolation",
+      "status": "PASS"
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n",
+  "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp37-browser.mjs:31:640"
+}

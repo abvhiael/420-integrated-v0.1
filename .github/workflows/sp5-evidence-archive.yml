@@ -1,0 +1,44 @@
+name: SP-5 permanent original and corrective evidence archive and independent readback
+on:
+  push:
+    branches: [feat/spades-sp5-ai]
+    paths: ['.github/workflows/sp5-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+          sparse-checkout: |
+            qualification/sp5
+      - name: Archive both qualification runs and independently verify repository readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
+          get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
+          for spec in "original 51511356371 159193294623 17738026649" "corrective 51516710897 159210663037 17740621768"; do
+            read -r kind run job artifact <<< "$spec"
+            dir="qualification/sp5/$kind"
+            mkdir -p "$dir"
+            get "$api/runs/$run" "$dir/run.json"
+            get "$api/jobs/$job" "$dir/job.json"
+            get "$api/jobs/$job/logs" "$dir/job.log"
+            get "$api/artifacts/$artifact" "$dir/artifact.json"
+            get "$api/artifacts/$artifact/zip" "$dir/original.zip"
+          done
+          python3 qualification/sp5/verify-archive.py extract
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sp5
+          git commit -m "SP-5 permanently retain original failure and corrective evidence [skip ci]"
+          git push origin HEAD:refs/heads/feat/spades-sp5-ai
+          git fetch --no-tags origin refs/heads/feat/spades-sp5-ai
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 qualification/sp5/verify-archive.py readback FETCH_HEAD

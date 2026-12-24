@@ -1,0 +1,25 @@
+=== RUN   TestSP7SocialHistoryStats
+    sp7_integration_test.go:73: SP7 SOCIAL PASS hands=8 complete history, chat/reactions/moderation/block, canonical stats, XP share, opt-in eligibility and unanimous rematch
+    sp7_integration_test.go:82: browser exit status 1
+        node:internal/modules/run_main:123
+            triggerUncaughtException(
+            ^
+        
+        AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+        
+          assert.ok((await panel.locator('[data-sp-stats]').innerText()).includes('Mean absolute bid error'))
+        
+            at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp7-browser.mjs:33:9 {
+          generatedMessage: true,
+          code: 'ERR_ASSERTION',
+          actual: false,
+          expected: true,
+          operator: '==',
+          diff: 'simple'
+        }
+        
+        Node.js v22.23.5
+--- FAIL: TestSP7SocialHistoryStats (17.08s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	17.102s
+FAIL

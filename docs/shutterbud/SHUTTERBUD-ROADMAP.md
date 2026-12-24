@@ -19,7 +19,7 @@ Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 through SB-15 closure 
 | SB-13 | The Darkroom and advanced creative tools | CLOSED upon authorized integration — repository-qualified and permanently archived |
 | SB-14 | Communities, galleries and cannabis culture | CLOSED upon authorized integration — repository-qualified and permanently archived |
 | SB-15 | Livestreaming and real-time creator engagement | CLOSED upon authorized integration — repository-qualified and permanently archived |
-| SB-16 | Moderation, trust, reputation and privacy | Pending |
+| SB-16 | Moderation, trust, reputation and privacy | Implementation committed; scoped qualification in progress; not integrated |
 | SB-17 | Ecosystem integrations and application registration | Pending |
 | SB-18 | Native Android and iOS applications | Pending |
 | SB-19 | Security, economic integrity and adversarial qualification | Pending |

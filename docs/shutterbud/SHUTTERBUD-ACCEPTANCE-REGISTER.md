@@ -291,3 +291,20 @@ Permanent evidence [qualification/sb15/original](../../qualification/sb15/origin
 Owner authorized permanent evidence retention, independent verification, acceptance and roadmap reconciliation, pull request, merge into main and formal closure on 2026-12-24. SB-15 is CLOSED upon authorized integration within its documented repository qualification scope. SB-16 — Moderation, trust, reputation and privacy — is next. SB-21/SB-22 operational gates remain open; no operational streaming infrastructure, issuer provisioning, production financial activation, native-device qualification or new live token reward admission is asserted.
 
 Limitations: bounded delayed WebM segments, single-node spool, configured rather than production-proven capacity, seven-day consented replay and independent nonmonetary scoring. Live provider, multi-node distribution, genuine issuer operation and approved financial activation require separate qualification. See [SB-15 livestream specification](SB-15-LIVE.md).
+
+## SB-16 acceptance register — provisional
+
+Implementation committed to `feature/shutterbud-sb16`; candidate `48aee9db5a8719fc42cd43cfe95aa1445244c2b4`. Scoped run 51659691194 in progress. No passing disposition until evidence is verified.
+
+| ID | Qualification boundary | Required evidence |
+|---|---|---|
+| SB16-A | Reporting and scoped moderation | Actual independent scoped accounts, report privacy, duplicate denial, scope/role/revision and revocation |
+| SB16-B | Emergency content hiding and appeal | Durable hide, separate reviewer, restore, restart and stale/foreign rejection |
+| SB16-C | Harassment, spam and impersonation | Existing block gate, repeated comment rejection, normalized collision heuristic, comment hiding |
+| SB16-D | Age and media delivery | Verified adult admission and revocation, direct local/canonical media and publication visibility |
+| SB16-E | Advertising and sponsorship/reward authority | Actual canonical advertising and original-work source revocation; preserve disclosures and canonical settlement |
+| SB16-F | Trust/Reputation and Arbitration | Actual local canonical contracts and validated Reputation projection, subject and privacy boundaries, dispute binding and finality |
+| SB16-G | Deletion, retention and audit | Restricted grants, migration 013, narrative scrub and bounded audit retention, lifecycle |
+| SB16-H | Authenticated responsive safety UI | Actual owner/reviewer/foreign browser sessions, no private report/queue leakage, recovery |
+
+See [SB-16 safety specification](SB-16-SAFETY.md). Operational approvals remain separately gated.

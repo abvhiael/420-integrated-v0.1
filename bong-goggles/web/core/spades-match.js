@@ -50,3 +50,12 @@ function controller(id,parent,ancestors,initial,nextDeal){
 export function newMatch(id){if(!validID(id))throw Error('Invalid match ID');return controller(id,null,new Set(),newSecureDeal(),nextSecureDeal);}
 // Deterministic qualification only: never use this entry point for online commands.
 export function newFixtureMatch(id,seed){return controller(id,null,new Set(),newSeededFixture(seed),(dealer,ordinal)=>nextSeededFixture((seed+ordinal-1)>>>0,dealer));}
+
+// Browser-local journal restoration only. The caller supplies validated deal records;
+// this never accepts an externally supplied score, winner, or derived state.
+export function newLocalReplayMatch(id,initial,nextDeal){
+ if(typeof nextDeal!=='function')throw Error('Local deal provider required');
+ return controller(id,null,new Set(),structuredClone(initial),(dealer,ordinal)=>{
+  const d=nextDeal(dealer,ordinal);if(d?.dealer!==(dealer+1)%4)throw Error('Local dealer rotation mismatch');return structuredClone(d);
+ });
+}

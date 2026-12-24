@@ -117,7 +117,7 @@ catalogueLogoModule.size-=catalogueLogoIntegrationBytes;
 // MJ-1 has its own independently bounded artwork and manifest allowance.
 // SP-1: isolated artwork and manifest allowance; inherited caps unchanged.
 const spArt=await verifyPublishedSpadesArt(root);
-const spModules=new Map([['core/spades-art.json',48*1024],['core/spades-art.js',2*1024],['core/spades-tabletop.js',32*1024],['core/spades.css',20*1024],['core/spades-deck.js',8*1024],['core/spades-bidding.js',8*1024],['core/spades-trick.js',12*1024],['core/spades-score.js',8*1024],['core/spades-settlement.js',8*1024],['core/spades-match.js',8*1024]]);
+const spModules=new Map([['core/spades-art.json',48*1024],['core/spades-art.js',2*1024],['core/spades-tabletop.js',32*1024],['core/spades.css',20*1024],['core/spades-deck.js',8*1024],['core/spades-bidding.js',8*1024],['core/spades-trick.js',12*1024],['core/spades-score.js',8*1024],['core/spades-settlement.js',8*1024],['core/spades-match.js',8*1024],['core/spades-local.js',12*1024],['core/spades-local-ui.js',8*1024],['core/spades-local-entry.js',1024],['core/spades-local-page.html',2048],['core/spades-local-sw.js',4*1024],['games/spades/play/index.html',2048],['games/spades/play/sw.js',4*1024]]);
 let spCodeBytes=0;
 for(const [name,cap] of spModules){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('Spades module budget '+name);spCodeBytes+=f.size;}
 console.log('SP-1 exact published artwork:',JSON.stringify({count:spArt.count,compressed:spArt.total,decoded:spArt.decoded,codeBytes:spCodeBytes}));
@@ -126,6 +126,8 @@ const sp2Integration={"app.js":157,"core/games-ui.js":129,"index.html":50};
 let sp2IntegrationBytes=0;
 for(const [name,growth] of Object.entries(sp2Integration)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>1024||f.size<=growth)throw Error('SP-2 shared integration '+name);f.size-=growth;sp2IntegrationBytes+=growth;}
 if(sp2IntegrationBytes>2048)throw Error('SP-2 integration budget');
+const sp4Integration={"core/games-ui.js":20,"core/classics.js":68};
+for(const [name,growth] of Object.entries(sp4Integration)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>1024||f.size<=growth)throw Error('SP-4 shared integration '+name);f.size-=growth;}
 const mjArt=await verifyPublishedMahjongArt(root);
 const mjArtBytes=mjArt.total;
 const mjCaps={'core/mahjong-art.json':96*1024,'core/mahjong-art.js':1024,'core/mahjong-tabletop.js':26*1024,'core/mahjong-rack.js':6*1024,'core/mahjong-winning-groups.js':6*1024,'core/mahjong.css':20*1024,'core/mahjong-wall.js':12*1024,'core/mahjong-hand.js':18*1024,'core/mahjong-score.js':10*1024,'core/mahjong-match.js':12*1024,'core/mahjong-parity.js':8*1024,'core/mahjong-local.js':12*1024,'core/mahjong-local-ui.js':6*1024,'core/mahjong-release.js':3*1024,'core/mahjong-rules.js':10*1024,'core/mahjong-computer-view.js':4*1024,'core/mahjong-computer.js':16*1024,'core/mahjong-computer-worker.js':2*1024,'core/mahjong-computer-runtime.js':4*1024,'core/mahjong-computer-session.js':6*1024,'core/mahjong-network.js':12*1024,'core/mahjong-social.js':12*1024};

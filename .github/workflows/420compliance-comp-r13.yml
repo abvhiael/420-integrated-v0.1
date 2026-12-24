@@ -18,6 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   security:
+    if: ${{ !contains(github.event.head_commit.message, '[comp-r13-archive-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     services:
@@ -143,3 +144,94 @@ jobs:
           path: /tmp/comp-r13/
           if-no-files-found: error
           retention-days: 30
+
+  archive:
+    if: ${{ contains(github.event.head_commit.message, '[comp-r13-archive-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Retain exact original COMP-R13 artifacts and independently verify remote Git
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,io,json,os,pathlib,subprocess,zipfile
+          repo=os.environ['REPO']
+          root=pathlib.Path('qualification/comp-r13')
+          root.mkdir(parents=True,exist_ok=True)
+          def get(path):
+              return subprocess.check_output(['gh','api','repos/'+repo+'/'+path])
+          specs=[
+              (51479710412,17723513924,'ace76b94bec0a0250d42985c0e44c1d1fc9ee395','042d8ac389e8ce7788460646ee8dbd72d1de032cd65635e1eac2b74ad4a5d129'),
+              (51483575618,None,'492eaee8feb8c4ac008e229343333cc32d4a5d22',None),
+          ]
+          records=[]
+          for run,aid,head,expected in specs:
+              rm=json.loads(get(f'actions/runs/{run}'))
+              assert rm['head_sha']==head and rm['status']=='completed',run
+              if aid is None:
+                  items=json.loads(get(f'actions/runs/{run}/artifacts'))['artifacts']
+                  matches=[a for a in items if a['name']=='comp-r13-security-supply-chain-'+head and not a['expired']]
+                  assert len(matches)==1,run
+                  aid=matches[0]['id']
+              meta=json.loads(get(f'actions/artifacts/{aid}'))
+              assert meta['workflow_run']['id']==run and meta['workflow_run']['head_sha']==head and not meta['expired'],run
+              assert meta['name']=='comp-r13-security-supply-chain-'+head,run
+              raw=get(f'actions/artifacts/{aid}/zip')
+              digest=hashlib.sha256(raw).hexdigest()
+              assert len(raw)==meta['size_in_bytes'] and meta['digest']=='sha256:'+digest,run
+              assert expected is None or digest==expected,run
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and z.read('checkout.txt').decode().splitlines()[0]==head,run
+                  checks=0
+                  for line in z.read('SHA256SUMS').decode().splitlines():
+                      h,p=line.split(maxsplit=1);p=p.lstrip('*').removeprefix('./')
+                      assert hashlib.sha256(z.read(p)).hexdigest()==h,(run,p)
+                      checks+=1
+                  assert checks>0,run
+                  events=[json.loads(line) for line in z.read('test-results.jsonl').decode().splitlines()]
+                  passes={e['Test'] for e in events if e.get('Action')=='pass' and 'Test' in e and '/' not in e['Test']}
+                  failures={e['Test'] for e in events if e.get('Action')=='fail' and 'Test' in e and '/' not in e['Test']}
+                  if run==51479710412:
+                      assert len(passes)==38 and failures=={'TestC074DistributedRateAndCapacity'}
+                      assert json.loads(z.read('npm-audit.json'))['metadata']['vulnerabilities']['total']==0
+                  elif rm['conclusion']=='success':
+                      assert len(passes)==6 and not failures
+                      assert 'TestC074AdmissionCommitOutcome' in passes
+                      assert b'COMP_R13_RATE_ACCOUNTING' in z.read('test-results.jsonl')
+                  for name in ['govuln-root.txt','govuln-strict.txt','govuln-runtime-binary.txt','govuln-recovery-binary.txt']:
+                      if rm['conclusion']=='success' or run==51479710412:
+                          assert b'No vulnerabilities found' in z.read(name),name
+                  if rm['conclusion']=='success' or run==51479710412:
+                      assert not json.loads(z.read('image-vulnerabilities.json'))['matches']
+              p=root/f'{run}.zip';p.write_bytes(raw)
+              records.append(dict(run=run,artifact=aid,path=p.name,source=head,workflow_conclusion=rm['conclusion'],sha256=digest,bytes=len(raw),internal_checksums=checks,passed=sorted(passes),failed=sorted(failures),git_blob=subprocess.check_output(['git','hash-object',str(p)],text=True).strip()))
+          (root/'manifest.json').write_text(json.dumps(dict(scope='COMP-R13 original security and supply-chain artifacts; preserve failure provenance without claiming final acceptance',artifacts=records),indent=2)+'\n')
+          print(json.dumps(records,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/comp-r13
+          git commit -m 'evidence(compliance): retain original COMP-R13 qualification artifacts [skip ci]'
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin qualification-evidence
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path('qualification/comp-r13')
+          manifest=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/'manifest.json')]))
+          for a in manifest['artifacts']:
+              raw=subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/a['path'])])
+              assert len(raw)==a['bytes'] and hashlib.sha256(raw).hexdigest()==a['sha256']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\x00'+raw).hexdigest()==a['git_blob']
+          print('All original COMP-R13 archive Git readbacks verified')
+          PY

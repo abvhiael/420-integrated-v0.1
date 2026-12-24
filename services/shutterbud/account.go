@@ -136,7 +136,7 @@ func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
  subject,e:=h.auth.Current(ctx,r)
  if errors.Is(e,gateway.ErrNotAuthenticated){deny(w,401);return};if e!=nil||!subjectRE.MatchString(subject){deny(w,503);return}
  if r.URL.Path==safetyPath||strings.HasPrefix(r.URL.Path,safetyPath+"/"){h.serveSafety(w,r,ctx,subject);return}
- if r.URL.Path!="/api/v1/me"&&r.URL.Path!="/api/v1/me/lifecycle"{var hidden bool;if e=h.db.QueryRowContext(ctx,"SELECT shutterbud.safety_hidden('account',$1)",subject).Scan(&hidden);e!=nil{dbError(w,e);return};if hidden{deny(w,403);return}}
+ if (r.URL.Path!="/api/v1/me"||r.Method!="GET")&&r.URL.Path!="/api/v1/me/lifecycle"{var hidden bool;if e=h.db.QueryRowContext(ctx,"SELECT shutterbud.safety_hidden('account',$1)",subject).Scan(&hidden);e!=nil{dbError(w,e);return};if hidden{deny(w,403);return}}
  if strings.HasPrefix(r.URL.Path,"/api/v1/messages"){h.serveMessages(w,r.WithContext(ctx),strings.TrimPrefix(r.URL.Path,"/api/v1/"));return}
  if r.URL.Path=="/api/v1/sponsored"||strings.HasPrefix(r.URL.Path,"/api/v1/sponsored/"){h.serveSponsored(w,r.WithContext(ctx),ctx,subject,strings.TrimPrefix(r.URL.Path,"/api/v1/"));return}
  if r.URL.Path=="/api/v1/studio"||strings.HasPrefix(r.URL.Path,"/api/v1/studio/"){h.serveStudio(w,r,ctx,subject);return}

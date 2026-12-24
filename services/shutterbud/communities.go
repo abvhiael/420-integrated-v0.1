@@ -133,7 +133,7 @@ const communityDirectory=`SELECT COALESCE(jsonb_agg(v ORDER BY title,id),'[]'::j
  SELECT g.id,g.title,jsonb_build_object('id',g.id,'title',g.title,'access',g.access,'role',shutterbud.community_role(g.id,$1),'membership',COALESCE(m.state,''),'visible',shutterbud.community_visible(g.id,$1)) v
  FROM shutterbud.communities g JOIN shutterbud.profiles o ON o.subject=g.owner AND o.status='active'
  LEFT JOIN shutterbud.community_members m ON m.community=g.id AND m.subject=$1
- WHERE g.state='active' AND NOT shutterbud.blocked(g.owner,$1) AND COALESCE(m.state,'')<>'banned'
+ WHERE g.state='active' AND NOT shutterbud.safety_hidden('account',g.owner) AND NOT shutterbud.blocked(g.owner,$1) AND COALESCE(m.state,'')<>'banned'
  ORDER BY g.title,g.id LIMIT 100) x`
 const communityDetail=`SELECT jsonb_build_object('id',g.id,'title',g.title,'description',g.description,'access',g.access,'role',shutterbud.community_role(g.id,$1),
  'collections',COALESCE((SELECT jsonb_agg(jsonb_build_object('id',c.id,'kind',c.kind,'title',c.title,'description',c.description,'startsAt',c.starts_at,'endsAt',c.ends_at,'rsvp',EXISTS(SELECT 1 FROM shutterbud.community_rsvps r WHERE r.collection=c.id AND r.subject=$1),

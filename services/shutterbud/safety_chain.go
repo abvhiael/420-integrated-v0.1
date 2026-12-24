@@ -95,5 +95,5 @@ func(h *Handler) serveSafetyDispute(w http.ResponseWriter,ctx context.Context,ac
   ruling,e:=cfg.chain.words(ctx,b,cfg.RulingRegistry,rewardSelector("getRuling(bytes32,uint8)"),canonical,round);if e!=nil||len(ruling)!=7||ruling[6]!=sponsoredNum(1)||rewardUint(ruling[0]).BitLen()>32{deny(w,503);return}
   out["ruling"]=map[string]any{"outcome":rewardUint(ruling[0]).Uint64(),"rulingHash":ruling[1],"remedyCommitment":ruling[2],"round":rewardUint(round).Uint64()}
  }
- if !cfg.current(ctx,b){deny(w,503);return};reply(w,200,out)
+ if !cfg.current(ctx,b){deny(w,503);return};if c.Subject!=actor&&c.Reporter!=actor&&!safetyAuthority(ctx,h.db,actor,c.Kind){deny(w,404);return};_,a,e:=safetyBinding(ctx,h.db,c.Reporter);if e!=nil||a!=claimant{deny(w,403);return};_,z,e:=safetyBinding(ctx,h.db,c.Subject);if e!=nil||z!=respondent{deny(w,403);return};reply(w,200,out)
 }

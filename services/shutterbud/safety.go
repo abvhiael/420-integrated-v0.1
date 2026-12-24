@@ -2,6 +2,7 @@ package shutterbud
 import(
  "context"
  "database/sql"
+ "encoding/json"
  "net/http"
  "strings"
 )
@@ -64,6 +65,7 @@ func(h *Handler) safetyWrite(ctx context.Context,actor string,in safetyCommand)e
   if e=execPub(ctx,tx,"UPDATE shutterbud.safety_cases SET state=$2,reviewer=$3,decision=$4,revision=revision+1,updated_at=clock_timestamp() WHERE id=$1",c.ID,next,actor,in.Decision);e!=nil{return e}
   if in.Action=="hide"{
    if e=execPub(ctx,tx,"INSERT INTO shutterbud.safety_restrictions(kind,target,hidden) VALUES($1,$2,true) ON CONFLICT(kind,target) DO UPDATE SET hidden=true,revision=shutterbud.safety_restrictions.revision+1",c.Kind,c.Target);e!=nil{return e}
+   if c.Reason=="age"&&c.Kind!="account"{if e=execPub(ctx,tx,"UPDATE shutterbud.safety_restrictions SET sensitive=true WHERE kind=$1 AND target=$2",c.Kind,c.Target);e!=nil{return e}}
    if c.Kind=="account"{
     if e=execPub(ctx,tx,"UPDATE shutterbud.sponsored_opt_in SET enabled=false,revision=revision+1 WHERE subject=$1",c.Subject);e!=nil{return e}
     if e=execPub(ctx,tx,"UPDATE shutterbud.sponsored_observations SET cancelled=true WHERE subject=$1 AND NOT cancelled",c.Subject);e!=nil{return e}
@@ -76,20 +78,20 @@ func(h *Handler) safetyWrite(ctx context.Context,actor string,in safetyCommand)e
 func(h *Handler) safetyLabel(ctx context.Context,actor string,in safetyCommand)error{
  if !drEnum(in.Kind,"post","visual","live")||!subjectRE.MatchString(in.Target)||!in.Sensitive{return ErrInvalid}
  tx,e:=socialTx(ctx,h.db);if e!=nil{return e};defer tx.Rollback();if e=active(ctx,tx,actor);e!=nil{return e}
- if _,_,e=safetyTarget(ctx,tx,in.Kind,in.Target,actor,true);e!=nil{return e}
+ if _,_,e=safetyTarget(ctx,tx,in.Kind,in.Target,actor,true);e!=nil{return e};var hidden bool;if e=tx.QueryRowContext(ctx,"SELECT shutterbud.safety_hidden('account',$1)",actor).Scan(&hidden);e!=nil||hidden{return errDenied}
  // A creator may add an age restriction but cannot remove a moderation label.
  if e=execPub(ctx,tx,"INSERT INTO shutterbud.safety_restrictions(kind,target,sensitive) VALUES($1,$2,true) ON CONFLICT(kind,target) DO UPDATE SET sensitive=true,revision=shutterbud.safety_restrictions.revision+1",in.Kind,in.Target);e!=nil{return e};return tx.Commit()
 }
-const safetyCasesSQL="SELECT COALESCE(jsonb_agg(v ORDER BY updated DESC),'[]'::jsonb) FROM(SELECT updated_at updated,jsonb_build_object('id',id,'kind',kind,'reason',reason,'state',state,'revision',revision,'decision',CASE WHEN subject=$1 THEN decision ELSE '' END,'originObject',CASE WHEN reporter=$1 OR subject=$1 THEN id::text ELSE '' END,'owned',subject=$1,'reported',reporter=$1,'target',CASE WHEN subject=$1 THEN target ELSE '' END,'formalDispute',EXISTS(SELECT 1 FROM shutterbud.safety_disputes d WHERE d.case_id=id)) v FROM shutterbud.safety_cases WHERE subject=$1 OR reporter=$1 ORDER BY updated_at DESC LIMIT 100) x"
-const safetyQueueSQL="SELECT COALESCE(jsonb_agg(v ORDER BY created),'[]'::jsonb) FROM(SELECT created_at created,jsonb_build_object('id',id,'kind',kind,'target',target,'reason',reason,'state',state,'detail',detail,'appeal',appeal,'decision',decision,'revision',revision,'canResolve',COALESCE(reviewer,'')<>$1) v FROM shutterbud.safety_cases WHERE state IN ('open','appealed') AND subject<>$1 AND reporter<>$1 AND shutterbud.safety_scope($1,kind) ORDER BY created_at LIMIT 100) x"
+const safetyCasesSQL="SELECT COALESCE(jsonb_agg(v ORDER BY updated DESC),'[]'::jsonb) FROM(SELECT updated_at updated,jsonb_build_object('id',id,'kind',kind,'reason',reason,'state',state,'revision',revision,'decision',CASE WHEN subject=$1 THEN decision ELSE '' END,'owned',subject=$1,'reported',reporter=$1,'target',CASE WHEN subject=$1 THEN target ELSE '' END,'formalDispute',EXISTS(SELECT 1 FROM shutterbud.safety_disputes d WHERE d.case_id=id)) v FROM shutterbud.safety_cases WHERE subject=$1 OR reporter=$1 ORDER BY updated_at DESC LIMIT 100) x"
+const safetyQueueSQL="SELECT COALESCE(jsonb_agg(v ORDER BY created),'[]'::jsonb) FROM(SELECT created_at created,jsonb_build_object('id',id,'kind',kind,'target',target,'reason',reason,'state',state,'detail',detail,'appeal',appeal,'decision',decision,'revision',revision,'canResolve',COALESCE(reviewer,'')<>$1,'duplicateDisplayName',CASE WHEN reason='impersonation' THEN EXISTS(SELECT 1 FROM shutterbud.profiles a JOIN shutterbud.profiles b ON lower(trim(a.display_name))=lower(trim(b.display_name)) AND a.subject<>b.subject WHERE a.subject=safety_cases.subject AND b.status='active' AND length(trim(a.display_name))>0) ELSE false END) v FROM shutterbud.safety_cases WHERE state IN ('open','appealed') AND subject<>$1 AND reporter<>$1 AND shutterbud.safety_scope($1,kind) ORDER BY created_at LIMIT 100) x"
 func(h *Handler) serveSafety(w http.ResponseWriter,r *http.Request,ctx context.Context,actor string){
  if r.URL.RawQuery!=""{deny(w,400);return};if e:=active(ctx,h.db,actor);e!=nil{pubError(w,e);return}
  path:=strings.TrimPrefix(r.URL.Path,safetyPath)
  switch{
  case path==""&&r.Method=="GET":
-  cases,e:=readJSON(ctx,h.db,safetyCasesSQL,actor);if e!=nil{dbError(w,e);return}
-  var scope string;var adult bool;e=h.db.QueryRowContext(ctx,"SELECT COALESCE((SELECT scope FROM shutterbud.safety_authority WHERE subject=$1 AND enabled AND expires_at>clock_timestamp()),''),EXISTS(SELECT 1 FROM shutterbud.safety_adults WHERE subject=$1 AND NOT revoked AND approved_until>clock_timestamp())",actor).Scan(&scope,&adult);if e!=nil{dbError(w,e);return}
-  reply(w,200,map[string]any{"cases":cases,"scope":scope,"adultVerified":adult,"canonicalAvailable":h.safety!=nil});return
+  cases,e:=readJSON(ctx,h.db,safetyCasesSQL,actor);if e!=nil{dbError(w,e);return};var entries []map[string]any;if json.Unmarshal(cases,&entries)!=nil{deny(w,503);return};for _,entry:=range entries{if id,ok:=entry["id"].(string);ok{entry["originObject"]=safetyObject(id)}}
+  var scope string;var adult bool;e=h.db.QueryRowContext(ctx,"SELECT COALESCE((SELECT scope FROM shutterbud.safety_authority WHERE subject=$1 AND enabled AND expires_at>clock_timestamp() AND NOT shutterbud.safety_hidden('account',subject)),''),EXISTS(SELECT 1 FROM shutterbud.safety_adults WHERE subject=$1 AND NOT revoked AND approved_until>clock_timestamp())",actor).Scan(&scope,&adult);if e!=nil{dbError(w,e);return}
+  reply(w,200,map[string]any{"cases":entries,"scope":scope,"adultVerified":adult,"canonicalAvailable":h.safety!=nil});return
  case path=="/queue"&&r.Method=="GET":
   if !safetyAuthority(ctx,h.db,actor,"post")&&!safetyAuthority(ctx,h.db,actor,"account"){deny(w,403);return}
   data,e:=readJSON(ctx,h.db,safetyQueueSQL,actor);if e!=nil{dbError(w,e);return};reply(w,200,data);return

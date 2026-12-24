@@ -73,13 +73,13 @@ CREATE FUNCTION shutterbud.safety_hidden(k text,t text) RETURNS boolean
 CREATE FUNCTION shutterbud.safety_scope(a text,k text) RETURNS boolean
  LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,shutterbud AS $$
  SELECT EXISTS(SELECT 1 FROM shutterbud.safety_authority x JOIN shutterbud.profiles p ON p.subject=x.subject AND p.status='active'
- WHERE x.subject=$1 AND x.enabled AND x.expires_at>clock_timestamp() AND (x.scope='all' OR (x.scope='account' AND $2='account') OR (x.scope='content' AND $2<>'account')))
+ WHERE x.subject=$1 AND NOT shutterbud.safety_hidden('account',x.subject) AND x.enabled AND x.expires_at>clock_timestamp() AND (x.scope='all' OR (x.scope='account' AND $2='account') OR (x.scope='content' AND $2<>'account')))
  $$;
 
 CREATE OR REPLACE FUNCTION shutterbud.can_view(target text,viewer text) RETURNS boolean
  LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,shutterbud AS $$
  SELECT COALESCE((SELECT p.status='active' AND shutterbud.safety_visible('account',p.subject,$2) AND NOT shutterbud.blocked(p.subject,viewer)
- AND NOT EXISTS(SELECT 1 FROM shutterbud.profiles v WHERE v.subject=viewer AND v.status<>'active')
+ AND NOT shutterbud.safety_hidden('account',viewer) AND NOT EXISTS(SELECT 1 FROM shutterbud.profiles v WHERE v.subject=viewer AND v.status<>'active')
  AND (p.subject=viewer OR p.public OR EXISTS(SELECT 1 FROM shutterbud.follows f JOIN shutterbud.profiles v ON v.subject=f.actor AND v.status='active' WHERE f.target=p.subject AND f.actor=viewer AND f.state='accepted'))
  FROM shutterbud.profiles p WHERE p.subject=target),false)
  $$;
@@ -131,4 +131,23 @@ CREATE OR REPLACE FUNCTION shutterbud.live_visible(rid uuid,viewer text) RETURNS
  AND ((r.state='live' AND r.deadline>clock_timestamp() AND r.heartbeat>clock_timestamp()-interval '60 seconds')
  OR (r.state='ended' AND r.recording AND r.ended_at>clock_timestamp()-interval '7 days'))
  FROM shutterbud.live_rooms r WHERE r.id=$1),false)
+ $$;
+
+CREATE OR REPLACE FUNCTION shutterbud.community_role(gid uuid,viewer text) RETURNS text
+ LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,shutterbud AS $$
+ SELECT COALESCE((SELECT m.role FROM shutterbud.community_members m
+ JOIN shutterbud.communities g ON g.id=m.community
+ JOIN shutterbud.profiles p ON p.subject=m.subject AND p.status='active'
+ JOIN shutterbud.profiles o ON o.subject=g.owner AND o.status='active'
+ WHERE g.id=$1 AND g.state='active' AND m.subject=$2 AND m.state='active'
+ AND NOT shutterbud.safety_hidden('account',g.owner) AND NOT shutterbud.safety_hidden('account',$2) AND NOT shutterbud.blocked(g.owner,$2)),'')
+ $$;
+CREATE OR REPLACE FUNCTION shutterbud.community_visible(gid uuid,viewer text) RETURNS boolean
+ LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,shutterbud AS $$
+ SELECT COALESCE((SELECT g.state='active' AND EXISTS(SELECT 1 FROM shutterbud.profiles p WHERE p.subject=$2 AND p.status='active')
+ AND EXISTS(SELECT 1 FROM shutterbud.profiles o WHERE o.subject=g.owner AND o.status='active')
+ AND NOT shutterbud.safety_hidden('account',g.owner) AND NOT shutterbud.safety_hidden('account',$2) AND NOT shutterbud.blocked(g.owner,$2)
+ AND NOT EXISTS(SELECT 1 FROM shutterbud.community_members m WHERE m.community=g.id AND m.subject=$2 AND m.state='banned')
+ AND (g.access='public' OR shutterbud.community_role(g.id,$2)<>'')
+ FROM shutterbud.communities g WHERE g.id=$1),false)
  $$;

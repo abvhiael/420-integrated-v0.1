@@ -8,6 +8,5 @@
     "qualification.log": "a0bfee9c883cc373503a2ca167059feae0f263940afab982bba9e21580de66ea",
     "qualified-candidate.txt": "016f3b7805589ce07e3bcc38d1e154aaffd94176538f784e4ebd5600d8aec5a4"
   },
-  "original_zip_repository_retention": false,
-  "limitation": "Original ZIP was downloaded and independently SHA256/CRC verified; raw ZIP bytes not yet committed. Full original job log and exact API metadata are permanently retained in this directory."
+  "original_zip_repository_retention": true
 }

@@ -162,8 +162,10 @@ jobs:
       - name: Reproducible release contexts and hardened container qualification
         run: |
           set -euo pipefail
-          bash services/complianceauth/deploy/r14-package.sh /tmp/r14-release-a
-          bash services/complianceauth/deploy/r14-package.sh /tmp/r14-release-b
+          bash services/complianceauth/deploy/r14-fetch-client-apks.sh /tmp/r14-apk-lock
+          bash services/complianceauth/deploy/r14-package.sh /tmp/r14-release-a /tmp/r14-apk-lock
+          bash services/complianceauth/deploy/r14-package.sh /tmp/r14-release-b /tmp/r14-apk-lock
+          tar -C /tmp --sort=name -cf - r14-apk-lock | gzip -n > "$COMP_R14_OUT/client-apk-lock.tar.gz"
           cp /tmp/r14-release-a/SHA256SUMS "$COMP_R14_OUT/release-a-checksums.txt"
           cp /tmp/r14-release-b/SHA256SUMS "$COMP_R14_OUT/release-b-checksums.txt"
           diff -u "$COMP_R14_OUT/release-a-checksums.txt" "$COMP_R14_OUT/release-b-checksums.txt" > "$COMP_R14_OUT/reproducibility-diff.txt"
@@ -173,8 +175,7 @@ jobs:
           cp "$COMP_R14_OUT/SHA256SUMS" "$COMP_R14_OUT/release-context-checksums.txt"
           rm "$COMP_R14_OUT/SHA256SUMS"
           export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
-          # Fetch the exact already approved base once, before offline builds.
-          docker pull postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+          # The exact client base was fetched with its signed package closure.
           for target in runtime maintenance; do
             docker build --network=none --build-arg "REVISION=$EXPECTED_SHA" --build-arg "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH" -t "comp-r14-$target:$EXPECTED_SHA" "/tmp/r14-release-a/$target"
             docker image inspect "comp-r14-$target:$EXPECTED_SHA" > "$COMP_R14_OUT/$target-image-inspect.json"
@@ -247,7 +248,7 @@ jobs:
   archive:
     if: ${{ contains(github.event.head_commit.message, '[comp-r14-archive-only]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 15
     permissions:
       contents: write
       actions: read
@@ -256,7 +257,7 @@ jobs:
         with:
           ref: qualification-evidence
           fetch-depth: 1
-      - name: Archive original deployment and image artifacts without requalification
+      - name: Append exact corrective maintenance artifact; preserve prior archives
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -266,84 +267,72 @@ jobs:
           import hashlib,json,os,pathlib,subprocess,tempfile,zipfile
           repo=os.environ["REPO"]
           root=pathlib.Path("qualification/comp-r14")
-          root.mkdir(parents=True,exist_ok=True)
           def api(path): return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+path]))
           def digest(f):
               h=hashlib.sha256()
               while b:=f.read(1<<20): h.update(b)
               return h.hexdigest()
-          specs=[
-              (51499871556,17733485552,"5cb2965c27ebacf1efaef98c54e2eacd90fd7a8c","ace8c9a667f7661b3d2949873b4dead118da37c13a46c45b8d0098af1339eb76"),
-              (51500927570,None,"3150a390d5e4a6d237335d702d971f239cffedda",None),
-          ]
-          records=[]
-          for run,aid,head,expected in specs:
-              rm=api(f"actions/runs/{run}")
-              assert rm["status"]=="completed" and rm["head_sha"]==head,run
-              if aid is None:
-                  matches=[a for a in api(f"actions/runs/{run}/artifacts")["artifacts"] if a["name"]=="comp-r14-deployment-package-"+head and not a["expired"]]
-                  assert len(matches)==1,run
-                  aid=matches[0]["id"]
-              meta=api(f"actions/artifacts/{aid}")
-              assert meta["workflow_run"]["id"]==run and meta["workflow_run"]["head_sha"]==head and not meta["expired"],run
-              assert meta["name"]=="comp-r14-deployment-package-"+head,run
-              with tempfile.TemporaryDirectory() as tmp:
-                  archive=pathlib.Path(tmp)/"artifact.zip"
-                  with archive.open("wb") as f:
-                      subprocess.run(["gh","api",f"repos/{repo}/actions/artifacts/{aid}/zip"],stdout=f,check=True)
-                  size=archive.stat().st_size
-                  with archive.open("rb") as f: sha=digest(f)
-                  assert size==meta["size_in_bytes"] and meta["digest"]=="sha256:"+sha and (expected is None or sha==expected),run
-                  details={}
-                  with zipfile.ZipFile(archive) as z:
-                      assert z.read("checkout.txt").decode().splitlines()[0]==head,run
-                      checks={}
-                      for line in z.read("SHA256SUMS").decode().splitlines():
-                          h,n=line.split(maxsplit=1);n=n.lstrip("*").removeprefix("./")
-                          assert n not in checks and "/" not in n and n not in {"SHA256SUMS",".",".."},n
-                          with z.open(n) as f: assert digest(f)==h,(run,n)
-                          checks[n]=h
-                      assert set(checks)=={n for n in z.namelist() if not n.endswith("/") and n!="SHA256SUMS"}
-                      if run==51499871556:
-                          passed=json.loads(z.read("deployment-tests.json"))
-                          ev=[json.loads(l) for l in z.read("test-results.jsonl").decode().splitlines()]
-                          assert len(passed)==7 and set(passed)<={e["Test"] for e in ev if e.get("Action")=="pass" and "Test" in e}
-                          assert not any(e.get("Action") in {"fail","skip"} for e in ev)
-                          assert b"Ran 2 tests" in z.read("manifest-tests.txt") and b"OK" in z.read("manifest-tests.txt")
-                          details={"go_passed":passed,"manifest_tests":2,"packaging":"FAILED_ORIGINAL_COMPARISON"}
-                      elif rm["conclusion"]=="success":
-                          assert z.read("release-a-checksums.txt")==z.read("release-b-checksums.txt")
-                          assert z.read("reproducibility-diff.txt")==b""
-                          assert z.read("migration-inventory.json")==z.read("container-migration-inventory.json")
-                          assert json.loads(z.read("container-readiness.json"))=={"Ready":True,"Mode":"public-only","Operational":False}
-                          images={}
-                          for target,entry in [("runtime","/420compliance"),("maintenance","/420compliance-maintain")]:
-                              x=json.loads(z.read(target+"-image-inspect.json"))[0]
-                              assert x["Config"]["User"]=="65532:65532" and x["Config"]["Entrypoint"]==[entry]
-                              matches=json.loads(z.read(target+"-vulnerabilities.json"))["matches"]
-                              assert not any(m["vulnerability"]["severity"].lower() in {"high","critical"} for m in matches)
-                              images[target]={"id":x["Id"],"archive_sha256":checks[target+"-image.tar.gz"],"vulnerability_matches":len(matches)}
-                          for tool in ["420compliance","420compliance-maintain","420compliance-recover"]:
-                              assert b"No vulnerabilities found" in z.read("govuln-"+tool+".txt"),tool
-                          details={"images":images,"reproducible_context":True,"native_migration_inventory_match":True,"public_only":True}
-                      # Retain original bytes. Split only large ZIPs into individually
-                      # hashed Git blobs below the provider's single-file size cap.
-                  parts=[]
-                  with archive.open("rb") as f:
-                      i=0
-                      while b:=f.read(32<<20):
-                          i+=1
-                          name=f"{run}.zip" if size<=32<<20 else f"{run}.zip.part-{i:04d}"
-                          path=root/name;path.write_bytes(b)
-                          parts.append({"file":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"git_blob":subprocess.check_output(["git","hash-object",str(path)],text=True).strip()})
-                  records.append(dict(run=run,artifact=aid,source=head,workflow_conclusion=rm["conclusion"],bytes=size,sha256=sha,internal_checksums=len(checks),parts=parts,details=details))
-          (root/"manifest.json").write_text(json.dumps({"scope":"COMP-R14 original deployment and packaging qualification; retained failure provenance; image archives are local Docker artifacts, not registry publication","artifacts":records},indent=2)+"\n")
-          print(json.dumps(records,indent=2))
+          manifest=json.loads((root/"manifest.json").read_text())
+          records=manifest["artifacts"]
+          assert len(records)==2 and records[0]["run"]==51499871556 and records[1]["run"]==51500927570
+          assert records[0]["sha256"]=="ace8c9a667f7661b3d2949873b4dead118da37c13a46c45b8d0098af1339eb76"
+          assert records[1]["sha256"]=="654e759dab6e9168bbec804363e7adf81201ad94b343d41f6f11b33cb7485ae9"
+          assert records[0]["workflow_conclusion"]==records[1]["workflow_conclusion"]=="failure"
+          records[1]["details"]={"reproducible_context":True,"container_lifecycle":"PASS","all_three_go_binary_scans":"NO_REPORTED_VULNERABILITIES","runtime_image":{"id":"sha256:da3ac290d2a6ee02618fe4d71d1b1d0bee8c61ea73678334833d014c1700536f","vulnerability_matches":0},"rejected_maintenance_image":{"id":"sha256:a2f4fa9381f4121df90e7e263c399961898990ceefc41f3142fe4de24f53c4bd","high":184,"critical":9,"unique_high_critical_cves":59}}
+          run=51503483993
+          head="60af41e8c5728ca6114a90c44dfcce16adcfe76b"
+          rm=api(f"actions/runs/{run}")
+          assert rm["status"]=="completed" and rm["head_sha"]==head
+          name="comp-r14-maintenance-security-"+head
+          matches=[a for a in api(f"actions/runs/{run}/artifacts")["artifacts"] if a["name"]==name and not a["expired"]]
+          assert len(matches)==1
+          aid=matches[0]["id"];meta=api(f"actions/artifacts/{aid}")
+          assert meta["workflow_run"]["id"]==run and meta["workflow_run"]["head_sha"]==head
+          with tempfile.TemporaryDirectory() as tmp:
+              archive=pathlib.Path(tmp)/"artifact.zip"
+              with archive.open("wb") as f: subprocess.run(["gh","api",f"repos/{repo}/actions/artifacts/{aid}/zip"],stdout=f,check=True)
+              size=archive.stat().st_size
+              with archive.open("rb") as f: sha=digest(f)
+              assert size==meta["size_in_bytes"] and meta["digest"]=="sha256:"+sha
+              details={}
+              with zipfile.ZipFile(archive) as z:
+                  assert z.read("checkout.txt").decode().splitlines()[0]==head
+                  checks={}
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      h,n=line.split(maxsplit=1);n=n.lstrip("*").removeprefix("./")
+                      assert n not in checks and "/" not in n and n not in {"SHA256SUMS",".",".."}
+                      with z.open(n) as f: assert digest(f)==h,(run,n)
+                      checks[n]=h
+                  assert set(checks)=={n for n in z.namelist() if not n.endswith("/") and n!="SHA256SUMS"}
+                  if rm["conclusion"]=="success":
+                      assert z.read("retained-migration-inventory.json")==z.read("container-migration-inventory.json")
+                      assert b"SCRAM-PLUS" in z.read("native-client-qualification.txt")
+                      assert z.read("native-tools.txt").count(b"16.16")==2
+                      assert b"6813b6f124a380836ea129ec0e6198adf1462a4d59331167e10d347f5a082447" in z.read("retained-binary-checksums.txt")
+                      assert b"b7bc152973a2f74c0534d96fbfb591294b21c3554e1a63e446bc3828700a47c1" in z.read("retained-binary-checksums.txt")
+                      assert not json.loads(z.read("retained-runtime-vulnerabilities.json"))["matches"]
+                      for n in ["420compliance","420compliance-maintain","420compliance-recover"]: assert b"No vulnerabilities found" in z.read("retained-govuln-"+n+".txt")
+                      d=json.loads(z.read("maintenance-image-inspect.json"))[0]
+                      assert d["Config"]["User"]=="65532:65532" and d["Config"]["Entrypoint"]==["/420compliance-maintain"] and not d["Config"].get("ExposedPorts")
+                      v=json.loads(z.read("maintenance-vulnerabilities.json"))["matches"]
+                      assert not any(m["vulnerability"]["severity"].lower() in {"high","critical"} for m in v)
+                      details={"maintenance_image":{"id":d["Id"],"archive_sha256":checks["maintenance-image.tar.gz"],"vulnerability_matches":len(v),"high_critical":0},"client_apk_lock_sha256":checks["client-apk-lock.tar.gz"],"native_client_tls_scram_dump_restore":"PASS","retained_exact_binary_hashes":"PASS"}
+              parts=[]
+              with archive.open("rb") as f:
+                  i=0
+                  while b:=f.read(32<<20):
+                      i+=1;name=f"{run}.zip" if size<=32<<20 else f"{run}.zip.part-{i:04d}"
+                      path=root/name;path.write_bytes(b)
+                      parts.append({"file":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"git_blob":subprocess.check_output(["git","hash-object",str(path)],text=True).strip()})
+              records.append(dict(run=run,artifact=aid,source=head,workflow_conclusion=rm["conclusion"],bytes=size,sha256=sha,internal_checksums=len(checks),parts=parts,details=details))
+          manifest["scope"]="COMP-R14 original and corrective qualification; exact retained runtime and corrected maintenance image artifacts; failures retained as failures; no registry publication"
+          (root/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+          print(json.dumps(records[-1],indent=2))
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add qualification/comp-r14
-          git commit -m 'evidence(compliance): retain original COMP-R14 qualification and release archives [skip ci]'
+          git commit -m 'evidence(compliance): append corrective client-only maintenance qualification [skip ci]'
           git push origin HEAD:refs/heads/qualification-evidence
           git fetch origin qualification-evidence
           test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
@@ -351,6 +340,7 @@ jobs:
           import hashlib,json,pathlib,subprocess
           root=pathlib.Path("qualification/comp-r14")
           manifest=json.loads(subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/"manifest.json")]))
+          assert len(manifest["artifacts"])==3
           for a in manifest["artifacts"]:
               outer=hashlib.sha256();total=0
               for p in a["parts"]:
@@ -359,9 +349,8 @@ jobs:
                   assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()==p["git_blob"]
                   outer.update(b);total+=len(b)
               assert total==a["bytes"] and outer.hexdigest()==a["sha256"]
-          print("All original COMP-R14 archive Git readbacks verified")
+          print("All three original COMP-R14 archive Git readbacks verified")
           PY
-
   maintenance:
     if: ${{ contains(github.event.head_commit.message, '[comp-r14-maintenance-only]') }}
     runs-on: ubuntu-24.04

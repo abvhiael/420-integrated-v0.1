@@ -204,7 +204,7 @@ Permanent evidence: [qualification/sb11](../../qualification/sb11/). Two earlier
 
 ## SB-12 acceptance register
 
-**Repository-qualified; awaiting authorized integration and formal closure.**
+**CLOSED upon authorized integration — repository-qualified Creator Studio, analytics and monetization, 2026-12-24.**
 
 | ID | Qualification | Disposition |
 |---|---|---|
@@ -222,3 +222,5 @@ Repository qualification complete. Original run 51616558329, exact source `9f386
 Permanent evidence: [qualification/sb12](../../qualification/sb12/). Original run archives: commerce failure artifact 17780687314 SHA-256 d608d230c821942c687015c49a8f02796e97926b6b7818d7a1cc21e0f3c969f4; attention artifact 17780612468 SHA-256 5d53fb8c2867f2fa3996fdae66711be986aa455f9a6b89706f5472116adaa857; creator artifact 17780118840 SHA-256 418be59b8ae4486458e2778e171ca910472b921661db94f3f3f328ab53d9e6dc. Final commerce artifact 17781745194 SHA-256 2196be7735903a7dd19c4445cf320193b2fe53035304649149bbf8c2c1002e1b. Four original ZIPs, full logs and run/job/artifact metadata archived at `b7e68e2a82211d64228230a608d35488296cff4d` and `a55354375925eab7ff529074a2267ff48eb0632e`. All 18 manifest member checksums, ZIP CRCs, original archive SHA-256 digests and exact source pins independently verified from downloaded bytes. Independent repository directory readback matched locally calculated Git blob hashes and byte sizes for all four original ZIPs; the connector does not allow fetching binary ZIP contents as UTF-8, so no separate post-upload byte download is claimed. Five intervening main commits through 21b039cb0d2bc5d91aa7b0f97feab0ebd22ea2ea change only nonoverlapping High Street Commerce docs and CI definitions, with no affected ShutterBud or canonical dependency changes; preserved by this reconciliation. No production activation or real Wallet signing claimed.
 
 Operational SB-21/SB-22 gates remain as specified. No live financial approval, deployment or activation; manual renewal only; current analytics are bounded recent publication and canonical entitlement projections; no fabricated impressions or Reel views.
+
+Owner authorized merge and formal closure on 2026-12-24 via PR #1774. A further eight intervening main commits through `f4a84ec2e3c0e6bc83a84646736b1b8a3fedf32a` (BongGoggles Spades SP-6 implementation, evidence and CI) were reconciled without file overlap or changes to SB-12 qualified source. SB-12 closes upon integration, within the documented repository qualification scope; SB-13 is next. SB-21/SB-22 operational gates remain open.

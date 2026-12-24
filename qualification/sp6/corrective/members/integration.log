@@ -1,0 +1,5 @@
+=== RUN   TestSP6AuthenticatedBrowser
+    sp6_integration_test.go:138: SP6 CHROMIUM PASS scenarios=6 revision=2 retries=2
+--- PASS: TestSP6AuthenticatedBrowser (5.07s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	6.090s

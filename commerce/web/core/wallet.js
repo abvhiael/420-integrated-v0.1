@@ -1,4 +1,5 @@
 import {Interface,keccak256,toUtf8Bytes} from 'ethers';
+import {authorityLinks,canonicalVersionResult,validateCanonicalBindings} from '../../src/authority-spec.mjs';
 export const writeABIs={
   MerchantRegistry420:['function register(bytes32,bytes32,bytes32,address)'],
   ListingRegistry420:['function createListing(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)','function reviseListing(bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)']
@@ -26,6 +27,7 @@ export function validateConfig(config) {
     if(new Set(entries.map(x=>x.address.toLowerCase())).size!==4)fail('Arbitration contract aliases.');
     for(const value of [a.manifestHash,a.interfaceHash,a.dependencyRoot])if(!/^0x[0-9a-f]{64}$/.test(value)||/^0x0{64}$/.test(value))fail('Unapproved Arbitration profile.');
   }
+  validateCanonicalBindings(config,fail);
   return structuredClone(config);
 }
 export class WalletSession {
@@ -48,11 +50,23 @@ export class WalletSession {
     const tag={blockHash:block.hash,requireCanonical:true};
     for(const [name,b] of [['Registry',this.config.registry],...Object.entries(this.config.contracts)]){
       const code=await request('eth_getCode',[b.address,tag]);if(code==='0x'||keccak256(code)!==b.codeHash)fail('Contract code does not match the approved manifest.');
-      if(name!=='Registry'){
+      if(name==='Registry'){
+        if((await request('eth_call',[{to:b.address,data:versionABI.encodeFunctionData('protocolVersion')},tag])).toLowerCase()!==canonicalVersionResult('Registry'))fail('Registry protocol version mismatch.');
+      }else{
         if((await request('eth_call',[{to:b.address,data:versionABI.encodeFunctionData('protocolVersion')},tag])).toLowerCase()!==b.versionResult)fail('Contract version changed.');
         if(b.componentId){const ref=registryABI.decodeFunctionResult('component',await request('eth_call',[{to:this.config.registry.address,data:registryABI.encodeFunctionData('component',[b.componentId])},tag]))[0];const active=registryABI.decodeFunctionResult('isActive',await request('eth_call',[{to:this.config.registry.address,data:registryABI.encodeFunctionData('isActive',[b.componentId])},tag]))[0];if(ref.componentId!==b.componentId||ref.implementation.toLowerCase()!==b.address.toLowerCase()||ref.runtimeCodeHash!==b.codeHash||!ref.version.every((n,i)=>Number(n)===b.registryVersion[i])||!active)fail('Canonical Registry identity changed.');}
       }
     }
+    for(const [name,getter,target] of authorityLinks){
+      const binding=this.config.contracts[name];if(!binding)continue;
+      const expected=target==='Registry'?this.config.registry:this.config.contracts[target];
+      const iface=new Interface(['function '+getter+'() view returns(address)']);
+      const raw=await request('eth_call',[{to:binding.address,data:iface.encodeFunctionData(getter)},tag]);
+      if(iface.decodeFunctionResult(getter,raw)[0].toLowerCase()!==expected.address.toLowerCase())fail('Canonical dependency graph changed.');
+    }
+    const adapter=this.config.contracts.MarketPaySettlementAdapter420,chainABI=new Interface(['function deploymentChainId() view returns(uint256)']);
+    const chainRaw=await request('eth_call',[{to:adapter.address,data:chainABI.encodeFunctionData('deploymentChainId')},tag]);
+    if(chainABI.decodeFunctionResult('deploymentChainId',chainRaw)[0]!==BigInt(this.config.chainId))fail('Market adapter chain changed.');
     return {epoch,address,tag,deadline};
   }
   wallet(){const address=this.address;return {address,signMessage:async message=>{if(address!==this.address)fail('Wallet session changed.');await this.verify();const epoch=this.epoch;const result=await this.provider.request({method:'personal_sign',params:['0x'+[...new TextEncoder().encode(message)].map(x=>x.toString(16).padStart(2,'0')).join(''),address]});if(epoch!==this.epoch)fail('Wallet changed while signing.');await this.verify();return result;}};}

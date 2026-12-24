@@ -61,3 +61,5 @@ test('COM-6B arbitration rejects deprecated service, graph substitution, altered
  const f=fixture();f.config.arbitration.dependencies.cases.address=f.config.arbitration.router.address;
  assert.throws(()=>validateArbitrationBinding(f.config.arbitration,'420'));
 });
+
+test('HSM-R02 rejects a non-Market arbitration origin or domain even in an approved manifest',async()=>{for(const key of ['arbitrationDomainId','arbitrationOriginComponentId']){const f=fixture();f.config[key]=b32(999);await assert.rejects(()=>finalizedArbitrationBinding(f.config,options(f)),e=>e.code==='invalid_market_arbitration_origin');}});

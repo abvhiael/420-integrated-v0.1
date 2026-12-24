@@ -57,6 +57,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir -p "$COMP_R16_OUT"
           git rev-parse HEAD HEAD^{tree} > "$COMP_R16_OUT/checkout.txt"
+          git diff --exit-code 43bd85ec7098b79926653699539cce36135d2cf3 HEAD -- services/complianceauth compliance cmd/420compliance cmd/420compliance-maintain cmd/420compliance-recover go.mod go.sum
+          git diff --name-only 43bd85ec7098b79926653699539cce36135d2cf3 HEAD > "$COMP_R16_OUT/post-physical-qualification-delta.txt"
           git fetch --no-tags --depth=1 --filter=blob:none origin 3150a390d5e4a6d237335d702d971f239cffedda 60af41e8c5728ca6114a90c44dfcce16adcfe76b e862e45e680b1f710a5c96ee7807242f450898bc
       - name: Reconcile all original criteria, verify retained archives and freeze exact inputs
         run: |
@@ -78,6 +80,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   physical:
+    if: ${{ !contains(github.event.head_commit.message, '[comp-r16-freeze-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     services:
@@ -218,7 +221,7 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             qualification/comp-r16
-      - name: Permanently preserve both original R16 artifacts and verify remote readback
+      - name: Preserve corrective freeze and verify original freeze and physical archives
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -231,7 +234,36 @@ jobs:
           meta=api(f"actions/runs/{run}")
           assert meta["head_sha"]==head
           records=[]
-          for lane in ["freeze","physical"]:
+          # The passing physical job is retained, not repeated.
+          original_run=51518418038
+          original_head="43bd85ec7098b79926653699539cce36135d2cf3"
+          original_manifest=root/f"{original_run}-manifest.json"
+          previous=json.loads(original_manifest.read_text())
+          assert previous["candidate"]==original_head and previous["qualified"] is False
+          assert len(previous["artifacts"])==2
+          original=previous["artifacts"]
+          assert [(a["lane"],a["conclusion"]) for a in original]==[("freeze","failure"),("physical","success")]
+          assert [a["sha256"] for a in original]==["d8a6adf71182a06f9c95fae28d380d5369da0b4f310a9d2d65172aee4b3dfa12","5aa465b073ae7be4fac0d9c240e0b5d875919524c3289263fbd91bdb9e373526"]
+          for a in original:
+              path=root/a["path"];data=path.read_bytes()
+              assert a["source"]==original_head and a["run"]==original_run and len(data)==a["bytes"] and sha(data)==a["sha256"]
+              assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()==a["git_blob"]
+              with zipfile.ZipFile(path) as z:
+                  assert z.read("checkout.txt").decode().splitlines()[0]==original_head
+                  checks={}
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      h,n=line.split(maxsplit=1);n=n.lstrip("*").removeprefix("./")
+                      assert n not in checks and "/" not in n and n not in {"SHA256SUMS",".",".."}
+                      assert sha(z.read(n))==h
+                      checks[n]=h
+                  assert len(checks)==a["internal_checksums"] and set(checks)=={n for n in z.namelist() if not n.endswith("/") and n!="SHA256SUMS"}
+                  if a["lane"]=="physical":
+                      details=json.loads(z.read("physical-recovery.json"))
+                      assert details==a["details"] and all(details[k] is True for k in ["backup_verified","promoted","stale_serving_denied","stale_write_denied","uncommitted_absent","after_target_absent"])
+                      ev=[json.loads(x) for x in z.read("test-results.jsonl").decode().splitlines()]
+                      assert any(x.get("Action")=="pass" and x.get("Test")=="TestR16PhysicalRestoreFence" for x in ev)
+          lanes=["freeze"] if os.environ["PHYSICAL_RESULT"]=="skipped" else ["freeze","physical"]
+          for lane in lanes:
               result=os.environ[lane.upper()+"_RESULT"]
               name=f"comp-r16-{lane}-{head}"
               found=[x for x in api(f"actions/runs/{run}/artifacts")["artifacts"] if x["name"]==name and not x["expired"]]
@@ -260,7 +292,8 @@ jobs:
                           details=json.loads(z.read("physical-recovery.json"))
                           assert all(details[k] is True for k in ["backup_verified","promoted","stale_serving_denied","stale_write_denied","uncommitted_absent","after_target_absent"])
                   records.append(dict(lane=lane,run=run,artifact=aid,source=head,conclusion=result,path=path.name,sha256=sha(data),bytes=len(data),git_blob=subprocess.check_output(["git","hash-object",str(path)],text=True).strip(),internal_checksums=len(checks),details=details))
-          manifest={"scope":"COMP-R16 exact-source freeze and separate physical recovery qualification; original failure evidence preserved","candidate":head,"prior_evidence":"93622f2dab97005d90d7420c43ea24e159c3afb8","artifacts":records,"qualified":all(x["conclusion"]=="success" for x in records),"production_enabled":False}
+          assert lanes==["freeze"],"only corrective freeze is authorized"
+          manifest={"scope":"COMP-R16 corrective exact-source freeze; original failed freeze and successful physical qualification retained","candidate":head,"prior_evidence":"60d0a40afc5abdee0eea530906a526d63eba70ab","original_manifest":original_manifest.name,"retained_artifacts":original,"artifacts":records,"qualified":all(x["conclusion"]=="success" for x in records) and original[1]["conclusion"]=="success","production_enabled":False}
           p=root/f"{run}-manifest.json"
           p.write_text(json.dumps(manifest,indent=2)+"\n")
           print(json.dumps(manifest,indent=2))
@@ -268,7 +301,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f qualification/comp-r16
-          git commit -m 'evidence(compliance): retain original COMP-R16 final freeze and physical qualification [skip ci]'
+          git commit -m 'evidence(compliance): append corrective COMP-R16 freeze and verify retained physical evidence [skip ci]'
           git push origin HEAD:refs/heads/qualification-evidence
           git fetch origin qualification-evidence
           test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
@@ -276,7 +309,7 @@ jobs:
           import hashlib,json,os,pathlib,subprocess
           root=pathlib.Path("qualification/comp-r16")
           m=json.loads(subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/(os.environ["GITHUB_RUN_ID"]+"-manifest.json"))]))
-          for a in m["artifacts"]:
+          for a in m["retained_artifacts"]+m["artifacts"]:
               b=subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/a["path"])])
               assert len(b)==a["bytes"] and hashlib.sha256(b).hexdigest()==a["sha256"]
               assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()==a["git_blob"]

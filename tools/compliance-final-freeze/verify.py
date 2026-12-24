@@ -221,9 +221,17 @@ def verify_milestones(src,archive,out,repo):
             value=read_json(src,path)
             criteria=value["rows"] if i==2 else value["criteria"]
             if i==2:
-                require([v["step"] for v in criteria]==HISTORICAL and all(v["original_standalone_certificate"]=="NOT_VERIFIED" and v["replacement"]["result"]=="PASS" for v in criteria),"historical exceptions changed")
+                require([v["step"] for v in criteria]==HISTORICAL and all(v["original_standalone_certificate"]=="NOT_VERIFIED" and v["replacement"]["result"]=="PASS" and v["full_canonical_exit"]=="NOT_CERTIFIED" and v["release_permission"] is False for v in criteria),"historical exceptions changed")
             else:
-                require(criteria and all(v["result"].startswith("PASS_") for v in criteria),"unqualified criterion: "+str(i))
+                # R03 uses its original status field; later registers use
+                # result. Do not rewrite historical criteria or accept a
+                # generic PASS prefix, missing field, or conflicting status.
+                counts={3:20,4:12,5:13,6:11,7:11,8:8,9:10,10:10,11:12,12:11,13:15,14:10,15:14}
+                field,accepted=("status","PASS_REPOSITORY_SCOPE") if i==3 else ("result","PASS_CONTROLLED_REPOSITORY_SCOPE")
+                other="result" if field=="status" else "status"
+                require(len(criteria)==counts[i],"criterion count: "+str(i))
+                require([v.get("id") for v in criteria]==["R%02d-Q%02d"%(i,j) for j in range(1,counts[i]+1)],"criterion IDs: "+str(i))
+                require(all(v.get(field)==accepted and other not in v and v.get("evidence") for v in criteria),"unqualified or ambiguous criterion: "+str(i))
             record={"path":str(path),"status":value.get("status",value.get("disposition")),"criteria":criteria}
         records.append({"milestone":"COMP-R%02d"%i,"pr":pr,"merge":d["merge_commit_sha"],"reviewed_head":d["head"]["sha"],"record":record})
     # Original findings remain individually traceable; operational components are not waived.
@@ -308,7 +316,7 @@ def main():
     c10=["C10.%d"%i for i in range(1,9)]
     require(ledger["canonical_testnet_steps"]==c09 and ledger["canonical_operational_steps"]==c10 and not ledger["production_enabled"],"canonical gate inventory changed")
     write(out,"final-freeze.json",{"candidate":candidate,"tree":git(src,"rev-parse","HEAD^{tree}").decode().strip(),"prior_qualified_baseline":BASE,"source_pins":current,"historical_c08_source_reconciliation":historical,"original_c08_certificate":cert,"original_c08_merge_verified":prior["merge_commit_sha"],"runtime_source":RUNTIME,"maintenance_source":MAINTENANCE,"unified_qualified_source":R15,"runtime_unchanged_inputs":len(shared),"maintenance_unchanged_inputs":len(maintenance_paths),"unified_unchanged_inputs":len(r15paths),"accepted_release":release,"runtime_image_archive_sha256":runtime_evidence["members"]["runtime-image.tar.gz"],"repository_scope":"EXACT_SOURCE_AND_RETAINED_CONTROLLED_QUALIFICATION_NOT_NEW_GLOBAL_TEST","testnet_gates":[{"step":x,"status":"OPEN","release_permission":False} for x in c09+c10],"production_enabled":False})
-    write(out,"summary.json",{"candidate":candidate,"archive":ARCHIVE,"milestones":len(records),"criteria":criteria,"source_pins":len(current),"archive_git_pins":archive_pins,"original_zip_files":zips,"historical_c08_pins":len(old),"historical_missing_certificates":len(HISTORICAL),"canonical_gates_open":len(c09+c10),"physical_wal_pitr_local_gap":"OPEN_PENDING_DISTINCT_QUALIFICATION","production_enabled":False})
+    write(out,"summary.json",{"candidate":candidate,"archive":ARCHIVE,"milestones":len(records),"criteria":criteria,"source_pins":len(current),"archive_git_pins":archive_pins,"original_zip_files":zips,"historical_c08_pins":len(old),"historical_missing_certificates":len(HISTORICAL),"canonical_gates_open":len(c09+c10),"physical_wal_pitr_local_gap":"SEPARATE_PASS_RETAINED_VERIFY_IN_ARCHIVE_JOB","production_enabled":False})
     print((out/"summary.json").read_text())
     print("COMP_R16_FREEZE_AND_RETAINED_EVIDENCE_PASS")
 

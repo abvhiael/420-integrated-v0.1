@@ -1,6 +1,6 @@
 # HSM-R02 — canonical contract and dependency authority reconciliation
 
-**Status: exact-candidate repository qualification passed; evidence archived and independently verified; shared consumer corrective qualification pending.** Source baseline `21b039cb0d2bc5d91aa7b0f97feab0ebd22ea2ea`. See [machine-readable authority inventory](HSM-R02-AUTHORITY.json).
+**Status: exact-candidate repository qualification passed; evidence archived and independently verified; closed on verified merge.** Source baseline `21b039cb0d2bc5d91aa7b0f97feab0ebd22ea2ea`. See [machine-readable authority inventory](HSM-R02-AUTHORITY.json).
 
 The High Street Market is the branded, noncanonical 420Commerce application. Genesis decision 2 classifies it as GENESIS_USER_APP, external_only, contracts_required=false, release_enabled=false, consuming Market and Pay. No new service, component, marketplace, settlement, identity, signer or custody authority is created. The adapter config remains PROPOSED_UNDEPLOYED; service publication revisions are distinct from component IDs and ABI protocol versions. No chain addresses or deployment claims are inferred.
 
@@ -11,3 +11,5 @@ The authority inventory pins required, optional, and conditional interfaces. Ded
 Closeout: both checksum-listed extracted qualification logs were restored from their original archived ZIP bytes and all manifest checks verified by archive-only run 51619112856. Resource scheduler guards isolate the exact HSM-R02 path set, and the documentation scope verifies exact candidate ancestry, registers and archive integrity without requalifying unrelated CMP phases. Commerce security readiness is retained for the affected authority boundary.
 
 Shared consumer correction: the canonical Registry resolver is also consumed by 420BnB. Market-only domain/origin enforcement remains at the Commerce boundary while the shared resolver preserves explicitly approved non-Market domain/origin. Focused correction SHA: `7c27708a27df427886fbd9df4b078a68906f3943`.
+
+Shared consumer correction qualified at `d802a685bce98616fde7d8b1a8b75593dc1fac43`: six focused tests, ten Commerce dispute/adapter tests, four BnB authority tests and Commerce security readiness passed. Exact original artifact bytes, run/job records and logs retained under `qualification/hsm-r02/shared-consumer/`. No original ABI input or contract changed.

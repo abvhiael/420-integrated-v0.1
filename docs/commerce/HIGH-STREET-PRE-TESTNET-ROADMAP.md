@@ -12,7 +12,7 @@ Acceptance: evidence-backed implementation, affected qualification only, exact S
 
 ## HSM-R02 — Canonical contract and dependency authorities
 
-**Status:** QUALIFIED BASELINE — shared consumer corrective qualification pending.
+**Status:** CLOSED ON VERIFIED MERGE — qualified baseline and shared consumer correction; permanent evidence independently verified.
 
 Pin consumed ABI/version, Registry graph, Wallet, Pay, Market, Arbitration, Indexer and SDK; identify transitive drift; preserve frozen V1 and Genesis release gates.
 

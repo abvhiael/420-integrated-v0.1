@@ -1,0 +1,9 @@
+{
+  "run": 51620334278,
+  "job": 159554297242,
+  "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+  "conclusion": "success",
+  "tested_checkout": "944113d207c41e8d8b84757385f9c5f20c38fec5",
+  "artifact": 17782452367,
+  "sha256": "f8e0dd6720209f079fda74574f781f9a244674ddcc1d43fcdb665ea652e59e39"
+}

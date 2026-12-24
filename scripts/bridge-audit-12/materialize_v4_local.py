@@ -77,8 +77,8 @@ def compare_runtime(name, artifact, prior, observed, old_hash, new_hash):
     require(actual == expected, name + ": V4 changed bytes outside declared Genesis immutables")
     return values
 
-# Exact merged-main source snapshot used for this reconciliation, not a mutable branch.
-APPROVED_SOURCE_REVISION = "0f83789d979d5f789cdf194763c721e14871ef41"
+# Exact HSM-R04 qualified source candidate, not a mutable branch or live release approval.
+APPROVED_SOURCE_REVISION = "c632e6600926064561e7894909ed6806c52c5e15"
 
 @functools.lru_cache(maxsize=None)
 def git_source(revision, path):
@@ -119,7 +119,7 @@ def reconcile_closure(name, source_path, old_manifest, previous_code, current_co
     historical = dependency_closure(source_path, lambda path: git_source(historical_revision,path))
     current = dependency_closure(source_path, lambda path: (ROOT/path).read_bytes())
     approved = dependency_closure(source_path, lambda path: git_source(APPROVED_SOURCE_REVISION,path))
-    require(current == approved, name + ": source closure differs from pinned merged-main revision")
+    require(current == approved, name + ": source closure differs from pinned qualified revision")
     for path, digest in historical.items():
         retained_digest = old_manifest["pay_swap_source_sha256"].get(path)
         if retained_digest is not None:
@@ -132,7 +132,7 @@ def reconcile_closure(name, source_path, old_manifest, previous_code, current_co
     metadata_equal = old_metadata == new_metadata
     require(changes or executable_equal, name + ": unexplained historical executable drift with unchanged dependency closure")
     classification = ("IDENTICAL" if executable_equal and metadata_equal else
-                      "METADATA_ONLY" if executable_equal else "REVISED_MERGED_SOURCE_CLOSURE")
+                      "METADATA_ONLY" if executable_equal else "REVISED_QUALIFIED_SOURCE_CLOSURE")
     return {"historical_revision":historical_revision,"approved_current_revision":APPROVED_SOURCE_REVISION,
             "historical_dependency_sha256":historical,"current_dependency_sha256":current,
             "dependency_changes":changes,"classification":classification,
@@ -223,9 +223,9 @@ def run(package, output, anvil):
             current_blob = subprocess.check_output(["git","hash-object",source_path],cwd=ROOT,text=True).strip()
             approved_changes = {
                 "MerchantRegistry420":"2a060d3f164de076470a1765a3a81a511b92626d",
-                "InvoiceRegistry420":"62b8254e3b93b8455f6ee45da709029d7da2c590",
-                "PaymentRegistry420":"140827e89e6a622ac8995c5e9c1ebacd937de7e8",
-                "PaymentRouter420":"567f3b915e880ced1dd866825f8027fee2178a48",
+                "InvoiceRegistry420":"4447b850a8d5cd4b3cce387bc488d562f48b8acc",
+                "PaymentRegistry420":"a01957a802f4ef3e1588042c6a1bf01d3e84b378",
+                "PaymentRouter420":"4cc4841a9fe792bf64440e92d294ef7700e1f71f",
                 "RefundManager420":"c511d1bf7ee3a647a81181268799cb0ecedb59fc",
             }
             if historical_source != current_source:

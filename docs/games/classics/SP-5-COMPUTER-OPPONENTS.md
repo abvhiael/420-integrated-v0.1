@@ -1,0 +1,49 @@
+# SP-5 — Computer opponents and partners
+
+Status: QUALIFIED and CLOSED — integrated into main, 2026-12-24 (Saskatchewan local date).
+
+## Strategy and authority
+
+All three computer seats, including the local player's partner, use a selectable Easy, Medium or Hard difficulty. Medium is the default; existing SP-4 settings migrate additively. The setting is persisted separately from the replay-validated match journal, and may be changed without discarding a match. All bids and cards continue through the qualified canonical match controller.
+
+Easy uses rank/trump hand-strength bidding, basic partner awareness, limited Nil selection and legal card choice. Medium estimates suit-specific high-card strength, trump length, voids, Nil risk and public bidding; tracks played cards and inferred voids; distinguishes contract tricks from Nil tricks; protects a Nil partner, attempts to set opposing contracts, saves trumps and avoids unnecessary bags; considers current match scores. Hard uses the same public information and evaluates up to six deterministic hypothetical allocations of unseen cards, respecting observed suit shortages and exact remaining hand counts. Public bids bias allocation of strong cards. The bounded augmenting-path allocator never reads the actual concealed deals. Each candidate is evaluated in the same sampled worlds using legal simulated play and actual canonical partnership scoring, including Nil, bags and match-winning utility. Sampling is approximate, not an exhaustive perfect-information solver or a guarantee of superior results on every deal. Easy and Medium use zero rollouts. Hard has at most 14 candidate choices, six worlds and 4,368 simulated card plays per decision. Strategy decisions are deterministic given the public input and own hand.
+
+The worker input whitelist contains exactly the acting seat, phase, own remaining hand, legal choices, public bids, counts, current/completed tricks, taken counts, first seat, trump status, scores and bags. No other hand, authoritative match object, save journal, hidden deck or private state crosses this boundary. The browser worker has no persistence or network authority. Results are checked against the original legal choices and active match version/seat, then the canonical controller validates again. Worker errors and timeouts pause the match rather than silently downgrade Hard. Reset, leave, preference changes and cross-tab save changes invalidate pending decisions. Hard uses a browser worker; Easy/Medium can fall back to their bounded synchronous policies if the browser lacks worker support. Worker modules are included in the route-scoped offline cache and its version hash.
+
+## Qualification scope
+
+Focused JavaScript tests cover projection isolation and deterministic behavior, inferred voids, Nil partner protection, difficulty differentiation, preference migration, and affected SP-4 local and tabletop regressions. A seeded six-match round-robin tests every pair of levels twice with rotated partnerships, validates every command through the real canonical controller, records wins/scores/tricks/bids/Nil choices and decision-budget statistics. Wins are observations, not a guaranteed monotonic ordering; the corrective fixed-seed corpus additionally requires Hard to win most of its four matches and Medium to improve on the original 0/2 against Easy. A published Chromium test uses the real difficulty selector, verifies saved settings and unchanged match journal, offline reload and worker decisions for all three levels at desktop and mobile sizes, a full Hard hand, worker input boundaries and event-loop progress. Source/publication identity and offline worker cache version are checked. Existing JS/Go rules and vectors are unchanged. No account, wallet, online multiplayer, wagering, backend or deployment qualification is required by this scope.
+
+Closure requires passing focused qualification, permanent evidence archival, independent readback, canonical roadmap reconciliation and integration. No live deployment is claimed.
+
+## Corrective qualification
+
+Original run 51511356371: JS 16/16, six legal complete matches (81 hands, 4,212 plays), publication build passed; Chromium failed after offline reload at the first Easy bidding response. The failure screenshot records "Computer worker unavailable; reload to resume". The worker entry was outside the service-worker navigation scope. The corrective build publishes the complete worker dependency graph under /games/spades/play/ai/, caches these scoped URLs, checks exact source identity and adds worker error diagnostics. No rules or journal schema changes.
+
+Original Medium versus Easy: 0/2 wins, 8 successful contracts and 24 sets in 32 hands. Reproduced original results and identified systematic overbidding (246 bid tricks versus 200 positive tricks). Conservative bid calibration, prioritization of secure winners when contracts remain unmet, reduced partner overtake, and better opponent-set and bag tradeoffs address this. Hard rollout now retains useful cards while pursuing a contract, models setting opponents, calibrates hypothetical bids and includes downside utility across sampled worlds. The unchanged six seed/seat assignments provide a direct baseline; qualification additionally measures made/set contracts and checks improvement on the fixed corpus, not a universal win-rate guarantee. Prior unrelated canonical JS/Go qualifications are retained. Only affected AI/local tests, tournament, publication and browser qualification are repeated.
+
+## Final acceptance register
+
+| Criterion | Result |
+|---|---|
+| Distinct Easy, Medium and Hard legal bidding and play | PASS |
+| Seat-local projection, concealed-card isolation and deterministic strategies | PASS |
+| Nil protection, suit inference, contract and bag management | PASS |
+| Bounded hypothetical worlds and scoring-based Hard rollouts | PASS |
+| Difficulty setting persistence and local journal preservation | PASS |
+| Original affected JS qualification | PASS — 16/16 |
+| Original offline browser qualification | FAIL — retained and superseded by corrective qualification |
+| Corrective affected JS qualification | PASS — 10/10 |
+| Corrective seeded complete-match tournament | PASS — 6/6, 52 hands, 2,704 card plays |
+| Corrective strategic differentiation | PASS — Easy/Medium differ in 10 decisions, Medium/Hard in 14 out of 56 observations |
+| Corrective Chromium desktop/mobile and offline worker | PASS — 3/3, 63/63 responses, complete Hard hand |
+| Corrective source/publication identity and unchanged canonical rules | PASS — 35 hashes independently verified |
+| Original and corrective evidence archival and independent Git readback | PASS — 26 retained objects |
+
+Original exact source `eb9aee4a7be3a705e22e9a2b61df564fcde6392f`, [run #51511356371](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51511356371), job 159193294623, FAILURE at browser qualification. Original 16/16 JS and six legal matches (81 hands, 4,212 plays) passed; original timeout screenshot, partial report and logs retained. Original artifact 17738026649, 1,625,640 bytes, SHA-256 `65e5eb479db733af76afc1d45b178538cea9a39ff9ddf825b3c2985016d29eae`. No original final member/source manifest was generated because qualification stopped at the browser failure; archival manifest records actual retained bytes, not retroactive successful qualification.
+
+Corrective exact source `f3e9759262ee673f218f99233eef89a10b1418bf`, [run #51516710897](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51516710897), job 159210663037, SUCCESS. Corrective JS 10/10; six fixed-seed matches, 52 hands, 2,704 legal plays. Easy 1/4, Medium 1/4, Hard 4/4 wins. Medium made 34 of 39 contracts across its four corrective matches; Medium versus Easy improved from 0/2 to 1/2. Hard maximum observed tournament decision time 28.760604 ms on the qualification runner, 3,744 simulated plays per decision versus the 4,368 bound, 5,040 sampled worlds total. Results describe this fixed sample, not a universal performance guarantee or device-wide timing guarantee. Chromium 141.0.7390.37: Easy desktop 1440×900 (12/12 worker responses), Medium mobile 320×640 (11/11), Hard mobile 390×844 (40/40, complete hand at version 56); heartbeat progress, settings recovery, offline worker and zero unexpected backend requests. Corrective artifact 17740621768, 2,028,095 bytes, SHA-256 `4b9559f096f40361d068f98b2b1d07a0eb85c175923d7c98b0974ec14a309d8f`.
+
+[Archive workflow #51523490290](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51523490290), job 159232588013, SUCCESS. Permanent archive commit `3451b1621fd9d36932afdf6bc4950143f59ae02e`: both exact ZIPs, original six and corrective ten ZIP members extracted, run/job/artifact metadata, original job logs, separate SHA-256 manifests and verifier. Independent fetched Git readback verified 26 retained objects (11 original, 15 corrective), both original artifact digests and ZIP integrity, nine corrective member hashes and 35 corrective source/publication hashes, including the scoped worker graph and reconstructed service worker. Evidence: [qualification/sp5](../../../qualification/sp5/).
+
+Integration: first parent `3c04f71ab09ad77e11839e855824518041d36f10`, second parent `3451b1621fd9d36932afdf6bc4950143f59ae02e`. Twelve intervening main commits with 51 changed paths in Compliance and ShutterBud were checked for overlap with SP-5 and the affected web/canonical rules paths; none found. Non-force integration with administrative CI skip; no mandatory checks reported. Prior canonical rules and unaffected original passing tabletop evidence retained; no implementation tests repeated for archival or integration. SP-5 closed. Authenticated multiplayer, backend persistence and production activation remain separately gated.

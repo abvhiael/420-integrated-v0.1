@@ -1,0 +1,46 @@
+{
+  "commit": "f3e9759262ee673f218f99233eef89a10b1418bf",
+  "chromium": "141.0.7390.37",
+  "results": [
+    {
+      "level": "easy",
+      "width": 1440,
+      "height": 900,
+      "phase": "playing",
+      "version": 17,
+      "workerRequests": 12,
+      "workerResponses": 12,
+      "maxWorlds": 0,
+      "maxRolloutPlays": 0,
+      "heartbeatTicks": 34,
+      "status": "PASS"
+    },
+    {
+      "level": "medium",
+      "width": 320,
+      "height": 640,
+      "phase": "playing",
+      "version": 18,
+      "workerRequests": 11,
+      "workerResponses": 11,
+      "maxWorlds": 0,
+      "maxRolloutPlays": 0,
+      "heartbeatTicks": 40,
+      "status": "PASS"
+    },
+    {
+      "level": "hard",
+      "width": 390,
+      "height": 844,
+      "phase": "hand-complete",
+      "version": 56,
+      "workerRequests": 40,
+      "workerResponses": 40,
+      "maxWorlds": 6,
+      "maxRolloutPlays": 3168,
+      "heartbeatTicks": 120,
+      "status": "PASS"
+    }
+  ],
+  "unexpectedBackendRequests": []
+}

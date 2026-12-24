@@ -1,0 +1,107 @@
+TAP version 13
+# SP-5 differentiation {"diff":{"easyMedium":12,"mediumHard":13},"seen":{"bidding":4,"playing":52},"metrics":{"nilBids":1,"hardWorlds":336}}
+# Subtest: SP-5 projection whitelist excludes every concealed field and remains deterministic
+ok 1 - SP-5 projection whitelist excludes every concealed field and remains deterministic
+  ---
+  duration_ms: 108.637384
+  type: 'test'
+  ...
+# Subtest: SP-5 observed off-suit discards imply voids and known high cards are excluded
+ok 2 - SP-5 observed off-suit discards imply voids and known high cards are excluded
+  ---
+  duration_ms: 0.482199
+  type: 'test'
+  ...
+# Subtest: SP-5 medium protects partner Nil while easy preserves high card
+ok 3 - SP-5 medium protects partner Nil while easy preserves high card
+  ---
+  duration_ms: 26.952603
+  type: 'test'
+  ...
+# Subtest: SP-5 legacy preference migration and difficulty persistence do not erase manual order
+ok 4 - SP-5 legacy preference migration and difficulty persistence do not erase manual order
+  ---
+  duration_ms: 0.794651
+  type: 'test'
+  ...
+# Subtest: SP-5 deterministic strategic differentiation across real legal game observations
+ok 5 - SP-5 deterministic strategic differentiation across real legal game observations
+  ---
+  duration_ms: 587.932707
+  type: 'test'
+  ...
+# Subtest: SP-4 replay exact match state at bidding, mid-trick, settlement and match completion
+ok 6 - SP-4 replay exact match state at bidding, mid-trick, settlement and match completion
+  ---
+  duration_ms: 569.873306
+  type: 'test'
+  ...
+# Subtest: SP-4 fresh secure local game persists each command, resumes and rejects stale tab
+ok 7 - SP-4 fresh secure local game persists each command, resumes and rejects stale tab
+  ---
+  duration_ms: 3.741273
+  type: 'test'
+  ...
+# Subtest: SP-4 corrupt, forged, incomplete and stale journals reject without overwriting
+ok 8 - SP-4 corrupt, forged, incomplete and stale journals reject without overwriting
+  ---
+  duration_ms: 0.735862
+  type: 'test'
+  ...
+# Subtest: SP-4 sort/manual settings persisted separately and never mutate game state
+ok 9 - SP-4 sort/manual settings persisted separately and never mutate game state
+  ---
+  duration_ms: 1.097548
+  type: 'test'
+  ...
+# Subtest: SP-4 basic opponents choose legal actions using only own seat projections
+ok 10 - SP-4 basic opponents choose legal actions using only own seat projections
+  ---
+  duration_ms: 59.412248
+  type: 'test'
+  ...
+# Subtest: four relative seats, 13-card hand, concealed backs and no real commands in preview
+ok 11 - four relative seats, 13-card hand, concealed backs and no real commands in preview
+  ---
+  duration_ms: 4.225508
+  type: 'test'
+  ...
+# Subtest: authoritative command gating validates turn, phase, card and bid
+ok 12 - authoritative command gating validates turn, phase, card and bid
+  ---
+  duration_ms: 0.342067
+  type: 'test'
+  ...
+# Subtest: chat invitation and rematch require explicit capability and appropriate phase
+ok 13 - chat invitation and rematch require explicit capability and appropriate phase
+  ---
+  duration_ms: 0.222987
+  type: 'test'
+  ...
+# Subtest: projection escapes untrusted values and never renders private opponent hand
+ok 14 - projection escapes untrusted values and never renders private opponent hand
+  ---
+  duration_ms: 0.739648
+  type: 'test'
+  ...
+# Subtest: sorting preserves identities; winner and trump states derive from projection
+ok 15 - sorting preserves identities; winner and trump states derive from projection
+  ---
+  duration_ms: 1.262919
+  type: 'test'
+  ...
+# Subtest: all referenced artwork is registered; rules marked proposed
+ok 16 - all referenced artwork is registered; rules marked proposed
+  ---
+  duration_ms: 83.982793
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 803.383557

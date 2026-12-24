@@ -56,9 +56,9 @@ function bidMedium(x){
  const e=estimate(x.hand),p=x.bids[partner(x.seat)],opp=contract(x.bids,1-team(x.seat)),mine=team(x.seat);
  const behind=x.scores[1-mine]-x.scores[mine],nilLimit=p>0?1.55:1.1;
  if(e.risk<nilLimit+(behind>120?.45:0)&&e.strength<1.9)return 0;
- let bid=Math.round(e.strength-.25+(behind>100?.35:0)-(p===0?.15:0));
- if(x.bags[mine]>=8)bid=Math.round(e.strength+.1);
- if(opp>=10&&e.strength>=2.8)bid=Math.max(bid,3);
+ let bid=Math.floor(e.strength*.87+.15+(behind>100?.15:0)-(p===0?.15:0));
+ if(x.bags[mine]>=8)bid=Math.round(e.strength*.88);
+ if(opp>=10&&e.strength>=3.7)bid=Math.max(bid,3);
  return clamp(bid,1,13);
 }
 function easy(x){
@@ -77,7 +77,7 @@ function policy(x,k){
  if(legal.length===1)return legal[0];
  const need=Math.max(0,contract(b,mine)-positive(b,t,mine)),oppNeed=Math.max(0,contract(b,1-mine)-positive(b,t,1-mine)),remaining=13-sum(t);
  const pNil=b[p]===0&&t[p]===0,ownNil=b[seat]===0&&t[seat]===0,oppNil=[1-mine,3-mine].filter(s=>b[s]===0&&t[s]===0);
- const setChance=oppNeed>0&&oppNeed>=remaining-need,bagRisk=x.bags[mine]>=7||x.scores[mine]>=400;
+ const setChance=oppNeed>0&&oppNeed>=remaining-need-2,bagRisk=x.bags[mine]>=7;
  const best=cur.length?winning(cur):null,led=cur.length?suit(cur[0].card):null;
  const later=Array.from({length:3-cur.length},(_,i)=>(seat+i+1)%4);
  const isTop=c=>!k.unseen.some(a=>suit(a)===suit(c)&&rank(a)>rank(c));
@@ -93,8 +93,8 @@ function policy(x,k){
   if(cur.length){
    if(win){
     const partnerWinning=best.seat===p;
-    value+=need>0?11: setChance?6:bagRisk?-11:-5;
-    if(partnerWinning&&!pNil)value-=need>0?8:10;
+    value+=need>0?22: setChance?12:bagRisk?-15:-3;
+    if(partnerWinning&&!pNil)value-=need>0?21:15;
     if(pNil&&best.seat===p)value+=26;
     if(oppNil.includes(best.seat)&&!need)value-=19;
     if(later.length&&k.unseen.some(a=>suit(a)===s&&rank(a)>r))value-=2;
@@ -107,8 +107,8 @@ function policy(x,k){
    }
   }else{
    if(need>0||setChance){
-    value+=(isTop(c)?8:0)+r*.35;
-    if(trump&&k.remainingTrumps>0&&x.hand.filter(a=>suit(a)==='spades').length>=3)value+=4;
+    value+=(isTop(c)?15:0)+r*.45;
+    if(trump&&k.remainingTrumps>0&&x.hand.filter(a=>suit(a)==='spades').length>=3)value+=isTop(c)?4:-2;
     if(!trump&&k.voids.some((v,i)=>team(i)!==mine&&v.has(s))&&k.remainingTrumps)value-=5;
    }else value-=r*.65+(isTop(c)?4:0);
    if(pNil)value+=r*.45+(trump?2:0);
@@ -147,14 +147,15 @@ function rollout(x,hands,bids,first,budget){
   if(++budget.plays>SPADES_AI_LIMITS.maxRolloutPlays)throw Error('AI rollout budget exceeded');
   const legal=legalCards(h[turn],cur.length?suit(cur[0].card):null,broken).sort(byRank);
   if(!legal.length)throw Error('Invalid sampled world');
-  const p=partner(turn),mine=team(turn),need=contract(bids,mine)>positive(bids,taken,mine),best=cur.length?winning(cur):null;
+  const p=partner(turn),mine=team(turn),need=contract(bids,mine)>positive(bids,taken,mine),best=cur.length?winning(cur):null,oppNeed=contract(bids,1-mine)-positive(bids,taken,1-mine),remaining=13-sum(taken),set=oppNeed>0&&oppNeed>=remaining-(need?2:0)-2;
   const wins=c=>!best||weight(c,suit(cur[0].card))>weight(best.card,suit(cur[0].card));
   let c;
   if(initial&&x.phase==='playing'){c=first;if(!legal.includes(c))throw Error('Illegal sampled candidate');}
   else if(bids[turn]===0&&taken[turn]===0)c=cur.length?legal.filter(a=>!wins(a)).at(-1)??legal[0]:legal[0];
   else if(best?.seat===p&&bids[p]===0&&taken[p]===0)c=legal.find(wins)??legal[0];
-  else if(best&&team(best.seat)!==mine&&need)c=legal.find(wins)??legal[0];
-  else if(!cur.length)c=need?legal.at(-1):legal[0];
+  else if(best&&team(best.seat)!==mine&&(need||set))c=legal.find(wins)??legal[0];
+  else if(!cur.length)c=need||set?legal.at(-1):legal[0];
+  else if(need)c=legal.filter(a=>!wins(a))[0]??legal[0];
   else c=legal.filter(a=>!wins(a)).at(-1)??legal[0];
   initial=false;h[turn].splice(h[turn].indexOf(c),1);cur.push({seat:turn,card:c});broken ||= suit(c)==='spades';
   if(cur.length===4){turn=cur[trickWinner(cur.map(p=>p.card))].seat;taken[turn]++;cur=[];}else turn=(turn+1)%4;
@@ -183,15 +184,15 @@ export function decideSpadesAI(input,level='medium'){
   if(!worlds)value=fallback;
   else{
    const candidates=x.phase==='bidding'?[...new Set([0,1,clamp(fallback-1,1,13),clamp(fallback,1,13),clamp(fallback+1,1,13),clamp(fallback+2,1,13)])].filter(n=>x.legal.includes(n)):x.legal;
-   const totals=new Map(candidates.map(c=>[c,0]));
+   const totals=new Map(candidates.map(c=>[c,0])),worst=new Map(candidates.map(c=>[c,Infinity]));
    for(const world of samples){
-    const bids=x.bids.map((b,i)=>b??clamp(Math.round(estimate(world[i]).strength),1,13));
+    const bids=x.bids.map((b,i)=>b??clamp(Math.floor(estimate(world[i]).strength*.87+.15),1,13));
     for(const c of candidates){
      const b=[...bids];if(x.phase==='bidding')b[x.seat]=c;
-     const t=rollout(x,world,b,c,budget);totals.set(c,totals.get(c)+utility(x,b,t));
+     const t=rollout(x,world,b,c,budget),u=utility(x,b,t);totals.set(c,totals.get(c)+u);worst.set(c,Math.min(worst.get(c),u));
     }
    }
-   value=choice(candidates,c=>totals.get(c)+(c===fallback?.001:0));
+   value=choice(candidates,c=>totals.get(c)+worlds*.20*worst.get(c)+(c===fallback?.001:0));
   }
  }
  if(!x.legal.includes(value))throw Error('AI returned illegal choice');

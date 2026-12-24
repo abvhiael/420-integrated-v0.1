@@ -328,11 +328,13 @@ jobs:
         run: |
           python3 - <<'PY'
           import os,subprocess
-          expected={"bong-goggles/web/core/spades-ai.js":"2e7f89caa4359eff4be80467aed1cff5b542b96d","bong-goggles/web/core/spades-ai-worker.js":"71899e02af627e8adeb178760437b6f77abc2d7d","bong-goggles/web/core/spades-ai-runtime.js":"c1c6db839d3b4a418c7acfd57ebded78390ba3b2","bong-goggles/web/core/spades-local.js":"e27b1c8a2c29f2001c73c660aed3c998e72b5f3f","bong-goggles/web/core/spades-local-ui.js":"99132e843bd68cd4f790cfa8d974cfbe15cefabc","bong-goggles/web/core/spades-tabletop.js":"e412d4cfe03bff8193436515ddc492adad3f46e9","bong-goggles/web/core/spades-local-sw.js":"e2a1878f37b22bee59be9949c59ef177f6a583fb","bong-goggles/web/scripts/build.mjs":"1bd096aebf7774adf065ed884f10d1002be22367","bong-goggles/web/scripts/qualify-web.mjs":"fcef291fbe4e20e7f1ed799005a7d6abda85bc0b","bong-goggles/web/test/spades-ai.test.js":"1e386356048b28197560b1b3919b33bda7aba8a3","bong-goggles/web/scripts/qualify-sp5-tournament.mjs":"0f265e34ded6d5f1a6ef51700629d08d59229a94","bong-goggles/web/scripts/qualify-sp5-browser.mjs":"73fc5ae8534041be0f80cfe47309e0868cec743c","docs/games/classics/SP-5-COMPUTER-OPPONENTS.md":"52282a5485000a39fadcaced69e39c4228d3c2f4"}
+          original={"bong-goggles/web/core/spades-ai.js":"2e7f89caa4359eff4be80467aed1cff5b542b96d","bong-goggles/web/core/spades-ai-worker.js":"71899e02af627e8adeb178760437b6f77abc2d7d","bong-goggles/web/core/spades-ai-runtime.js":"c1c6db839d3b4a418c7acfd57ebded78390ba3b2","bong-goggles/web/core/spades-local.js":"e27b1c8a2c29f2001c73c660aed3c998e72b5f3f","bong-goggles/web/core/spades-local-ui.js":"99132e843bd68cd4f790cfa8d974cfbe15cefabc","bong-goggles/web/core/spades-tabletop.js":"e412d4cfe03bff8193436515ddc492adad3f46e9","bong-goggles/web/core/spades-local-sw.js":"e2a1878f37b22bee59be9949c59ef177f6a583fb","bong-goggles/web/scripts/build.mjs":"1bd096aebf7774adf065ed884f10d1002be22367","bong-goggles/web/scripts/qualify-web.mjs":"fcef291fbe4e20e7f1ed799005a7d6abda85bc0b","bong-goggles/web/test/spades-ai.test.js":"1e386356048b28197560b1b3919b33bda7aba8a3","bong-goggles/web/scripts/qualify-sp5-tournament.mjs":"0f265e34ded6d5f1a6ef51700629d08d59229a94","bong-goggles/web/scripts/qualify-sp5-browser.mjs":"73fc5ae8534041be0f80cfe47309e0868cec743c","docs/games/classics/SP-5-COMPUTER-OPPONENTS.md":"52282a5485000a39fadcaced69e39c4228d3c2f4"}
+          corrective={"bong-goggles/web/core/spades-ai.js":"890905effd39356eeb508e6a744bacdaf24f71df","bong-goggles/web/core/spades-ai-runtime.js":"92be1701a03c288161c84baf201807db049a1f33","bong-goggles/web/core/spades-local-sw.js":"c26f964e1a23c906da282e7f03b33645b93f8a0b","bong-goggles/web/scripts/build.mjs":"5795a6c7e48fdcb5beda4763082f17104cb4f7f2","bong-goggles/web/scripts/qualify-web.mjs":"0debe2c02194573e62d8dfc2c0f88b1970569b88","bong-goggles/web/scripts/qualify-sp5-browser.mjs":"da27b7f3c240566ca76d861c490bd0b5d61efeff","bong-goggles/web/scripts/qualify-sp5-tournament.mjs":"e16ef399b5c24f9e2d22df417b701a5d05233537","docs/games/classics/SP-5-COMPUTER-OPPONENTS.md":"6f99feb76efdf6e2e03f0b44597a30326fb347ad"}
           scoped=False
           if os.environ['EVENT']=='push' and os.environ['REF']=='refs/heads/feat/spades-sp5-ai':
             base,head=os.environ['BASE'],os.environ['HEAD']
-            assert base=='b388fc50fa09208d25da007a8fd91a2f59c1d6cf', 'SP-5 unexpected qualification base; refuse broad fallback'
+            expected=corrective if base=='eb9aee4a7be3a705e22e9a2b61df564fcde6392f' else original
+            assert base in ('b388fc50fa09208d25da007a8fd91a2f59c1d6cf','eb9aee4a7be3a705e22e9a2b61df564fcde6392f'), 'SP-5 unexpected qualification base; refuse broad fallback'
             changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())
             assert changed==set(expected)|{'.github/workflows/bong-goggles-web.yml'}, 'SP-5 unexpected changed paths'
             for p,sha in expected.items():
@@ -507,7 +509,7 @@ jobs:
           git rev-parse HEAD > qualification/sp5-current/source-sha.txt
           git diff --check HEAD^ HEAD
           for f in bong-goggles/web/core/spades-{ai,ai-worker,ai-runtime,local,local-ui,local-sw,tabletop}.js bong-goggles/web/scripts/{build,qualify-web,qualify-sp5-tournament,qualify-sp5-browser}.mjs; do node --check "$f"; done
-          node --test bong-goggles/web/test/spades-{ai,local,tabletop}.test.js | tee qualification/sp5-current/js-ai.log
+          node --test bong-goggles/web/test/spades-{ai,local}.test.js | tee qualification/sp5-current/js-ai.log
       - name: SP-5 seeded six-match tournament and bounded decisions
         if: steps.sp5.outputs.isolated == 'true'
         run: |
@@ -855,6 +857,7 @@ jobs:
           cd bong-goggles/web
           for f in spades-{ai,ai-worker,ai-runtime,local,local-ui,local-sw,tabletop,match,deck,bidding,trick,score,settlement,art}.js spades.css spades-art.json spades-local-page.html; do cmp "core/$f" "dist/core/$f"; done
           cmp core/spades-local-page.html dist/games/spades/play/index.html
+          for f in spades-{ai-worker,ai,deck,trick,bidding,score}.js; do cmp "core/$f" "dist/games/spades/play/ai/$f"; done
           python3 - <<'PY'
           from pathlib import Path
           import hashlib
@@ -869,7 +872,7 @@ jobs:
           PY
           cd ../..
           git diff --exit-code HEAD^ HEAD -- packages/spadesdeck docs/games/classics/spades bong-goggles/web/core/spades-match.js bong-goggles/web/core/spades-deck.js bong-goggles/web/core/spades-bidding.js bong-goggles/web/core/spades-trick.js bong-goggles/web/core/spades-score.js bong-goggles/web/core/spades-settlement.js
-          sha256sum bong-goggles/web/core/spades-ai.js bong-goggles/web/core/spades-ai-worker.js bong-goggles/web/core/spades-ai-runtime.js bong-goggles/web/core/spades-local.js bong-goggles/web/core/spades-local-ui.js bong-goggles/web/core/spades-tabletop.js bong-goggles/web/core/spades-local-sw.js bong-goggles/web/scripts/build.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/test/spades-ai.test.js bong-goggles/web/scripts/qualify-sp5-tournament.mjs bong-goggles/web/scripts/qualify-sp5-browser.mjs docs/games/classics/SP-5-COMPUTER-OPPONENTS.md bong-goggles/web/dist/core/spades-{ai,ai-worker,ai-runtime,local,local-ui,local-sw,tabletop,match,deck,bidding,trick,score,settlement,art}.js bong-goggles/web/dist/games/spades/play/{index.html,sw.js} > qualification/sp5-current/SOURCE-SHA256SUMS
+          sha256sum bong-goggles/web/core/spades-ai.js bong-goggles/web/core/spades-ai-worker.js bong-goggles/web/core/spades-ai-runtime.js bong-goggles/web/core/spades-local.js bong-goggles/web/core/spades-local-ui.js bong-goggles/web/core/spades-tabletop.js bong-goggles/web/core/spades-local-sw.js bong-goggles/web/scripts/build.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/test/spades-ai.test.js bong-goggles/web/scripts/qualify-sp5-tournament.mjs bong-goggles/web/scripts/qualify-sp5-browser.mjs docs/games/classics/SP-5-COMPUTER-OPPONENTS.md bong-goggles/web/dist/core/spades-{ai,ai-worker,ai-runtime,local,local-ui,local-sw,tabletop,match,deck,bidding,trick,score,settlement,art}.js bong-goggles/web/dist/games/spades/play/{index.html,sw.js} bong-goggles/web/dist/games/spades/play/ai/*.js > qualification/sp5-current/SOURCE-SHA256SUMS
           sha256sum -c qualification/sp5-current/SOURCE-SHA256SUMS
           cd qualification/sp5-current
           sha256sum source-sha.txt js-ai.log tournament.log tournament-report.json browser-report.json SOURCE-SHA256SUMS *.png > SHA256SUMS

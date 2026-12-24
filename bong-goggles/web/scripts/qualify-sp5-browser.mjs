@@ -10,7 +10,7 @@ const unexpected=[],requests=[],results=[];
 const server=createServer(async(req,res)=>{try{
  const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);requests.push(path);
  if(path==='/favicon.ico'){res.writeHead(204);res.end();return;}
- if(req.method!=='GET'||!(/^\/core\/spades-[a-z0-9.-]+$/.test(path)||path==='/core/spades.css'||path.startsWith('/assets/games/spades/')||path==='/games/spades/play/'||path==='/games/spades/play/sw.js')){unexpected.push(path);res.writeHead(403);res.end();return;}
+ if(req.method!=='GET'||!(/^\/core\/spades-[a-z0-9.-]+$/.test(path)||path==='/core/spades.css'||path.startsWith('/assets/games/spades/')||path==='/games/spades/play/'||path==='/games/spades/play/sw.js'||/^\/games\/spades\/play\/ai\/spades-[a-z-]+\.js$/.test(path))){unexpected.push(path);res.writeHead(403);res.end();return;}
  const p=path==='/games/spades/play/'?resolve(dist,'games/spades/play/index.html'):resolve(dist,'.'+path);if(!p.startsWith(dist+sep))throw Error('invalid path');
  const body=await readFile(p);res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'"});res.end(body);
 }catch{res.writeHead(404);res.end();}});
@@ -32,10 +32,10 @@ try{
    let x=Number(sessionStorage.getItem('sp5-entropy'))||seed;
    Object.defineProperty(crypto,'getRandomValues',{value(array){for(let i=0;i<array.length;i++){x^=x<<13;x^=x>>>17;x^=x<<5;x>>>=0;array[i]=x;}sessionStorage.setItem('sp5-entropy',String(x));return array;}});
    if(!localStorage.getItem(prefs))localStorage.setItem(prefs,JSON.stringify({avatar:'player-default',sort:'suit',manual:null,reduced:true,difficulty:'medium'}));
-   window.sp5Requests=[];window.sp5Responses=[];window.sp5Heartbeat=0;setInterval(()=>window.sp5Heartbeat++,16);
+   window.sp5Requests=[];window.sp5Responses=[];window.sp5WorkerErrors=[];window.sp5Heartbeat=0;setInterval(()=>window.sp5Heartbeat++,16);
    const Native=window.Worker;
    window.Worker=class extends Native{
-    constructor(url,options){super(url,options);this.addEventListener('message',e=>{if(e.data?.result)window.sp5Responses.push(e.data.result.diagnostics);});}
+    constructor(url,options){if(!String(url).includes('/games/spades/play/ai/'))throw Error('Worker must use scoped offline module graph');super(url,options);this.addEventListener('error',e=>window.sp5WorkerErrors.push(e.message||'module load failed'));this.addEventListener('message',e=>{if(e.data?.result)window.sp5Responses.push(e.data.result.diagnostics);});}
     postMessage(data,...args){const allowed=['bags','bids','broken','counts','current','firstSeat','hand','legal','phase','scores','seat','taken','tricks'];
      if(JSON.stringify(Object.keys(data.input).sort())!==JSON.stringify(allowed))throw Error('Worker boundary exposed non-whitelisted fields');
      window.sp5Requests.push({level:data.level,seat:data.input.seat,phase:data.input.phase,keys:Object.keys(data.input)});return super.postMessage(data,...args);}
@@ -54,8 +54,8 @@ try{
   await doBid(p);
   const count=level==='hard'?13:3;
   for(let i=0;i<count&&await p.locator(board).getAttribute('data-sp-phase')==='playing';i++)await doPlay(p);
-  const data=await p.evaluate(()=>({requests:window.sp5Requests,responses:window.sp5Responses,heartbeat:window.sp5Heartbeat}));
-  assert.ok(data.requests.length>=3);assert.ok(data.responses.length>=3);assert.ok(data.requests.every(r=>r.level===level&&r.seat!==0));assert.ok(data.responses.every(r=>r.level===level&&r.rolloutPlays<=4368&&r.worlds<=6));
+  const data=await p.evaluate(()=>({requests:window.sp5Requests,responses:window.sp5Responses,heartbeat:window.sp5Heartbeat,workerErrors:window.sp5WorkerErrors}));
+  assert.deepEqual(data.workerErrors,[]);assert.ok(data.requests.length>=3);assert.ok(data.responses.length>=3);assert.ok(data.requests.every(r=>r.level===level&&r.seat!==0));assert.ok(data.responses.every(r=>r.level===level&&r.rolloutPlays<=4368&&r.worlds<=6));
   assert.ok(data.heartbeat>heartbeat,'browser event loop made no progress');
   if(level==='hard'){assert.ok(data.responses.some(r=>r.worlds>0&&r.rolloutPlays>0));assert.equal(await p.locator(board).getAttribute('data-sp-phase'),'hand-complete');await p.locator(dialog).waitFor();assert.equal((await readState(p)).lastReview.tricks.length,13);}
   assert.equal(await p.locator(host).getAttribute('data-sp-ai-level'),level);assert.equal(requests.length,staticCount,'offline play reached server');assert.deepEqual(errors,[]);await fit(p);
@@ -64,4 +64,4 @@ try{
   await context.close();page=null;
  }
  assert.deepEqual(unexpected,[]);await writeFile(resolve(out,'browser-report.json'),JSON.stringify({commit:process.env.SP5_SHA,chromium:browser.version(),results,unexpectedBackendRequests:unexpected},null,2)+'\n');
-}catch(e){await writeFile(resolve(out,'partial-browser-report.json'),JSON.stringify({results,unexpected,error:String(e),stack:e.stack},null,2));if(page&&!page.isClosed())await page.screenshot({path:resolve(out,'failure.png'),fullPage:true}).catch(()=>{});throw e;}finally{await browser?.close();await new Promise(r=>server.close(r));}
+}catch(e){const diagnostic=page&&!page.isClosed()?await page.evaluate(()=>({status:document.querySelector('[data-sp-save-status]')?.textContent,requests:window.sp5Requests,responses:window.sp5Responses,errors:window.sp5WorkerErrors})).catch(()=>null):null;await writeFile(resolve(out,'partial-browser-report.json'),JSON.stringify({results,unexpected,diagnostic,error:String(e),stack:e.stack},null,2));if(page&&!page.isClosed())await page.screenshot({path:resolve(out,'failure.png'),fullPage:true}).catch(()=>{});throw e;}finally{await browser?.close();await new Promise(r=>server.close(r));}

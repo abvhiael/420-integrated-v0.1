@@ -14,12 +14,12 @@ export function createSpadesAIWorker(w=window){
   }
   return new Promise((resolve,reject)=>{
    try{
-    if(!worker)worker=new w.Worker(new URL('./spades-ai-worker.js',import.meta.url),{type:'module'});
+    if(!worker)worker=new w.Worker(new URL('/games/spades/play/ai/spades-ai-worker.js',w.location.href),{type:'module'});
     const id=++sequence;
     const fail=message=>{const p=pending;if(!p||p.id!==id)return;pending=null;w.clearTimeout(p.timer);worker?.terminate();worker=null;reject(Error(message));};
     const timer=w.setTimeout(()=>fail('Computer decision exceeded 5-second limit'),5000);
     pending={id,timer,reject};
-    worker.onerror=()=>fail('Computer worker unavailable; reload to resume');
+    worker.onerror=e=>fail('Computer worker unavailable: '+(e.message||'module load failed')+'; reload to resume');
     worker.onmessage=e=>{
      if(!pending||pending.id!==id||e.data?.id!==id)return;
      if(e.data.error){fail(e.data.error);return;}

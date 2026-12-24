@@ -1,0 +1,60 @@
+{
+  "milestone": "SB-06",
+  "disposition": "restricted repository implementation qualified",
+  "runs": [
+    {
+      "id": 51459601697,
+      "head": "10f9d19d87c4f3eb5ab2191f9d8e3f389c3583c4",
+      "conclusion": "failure",
+      "artifact": 17717205205,
+      "sha256": "e60dac089feb3d79126f5426a7b3e82e53fc0f9464e2c476c8242052b084206d",
+      "archive": "121922ef6a8fde05992a2a6632b49d9546656230"
+    },
+    {
+      "id": 51462045150,
+      "head": "6454e40416ee5dbd66d3d2f6db0d225d4dad5eef",
+      "conclusion": "failure",
+      "scope": "backend and SB-05 regression passed; browser CSP polling failed",
+      "artifacts": [
+        {
+          "id": 17716993683,
+          "sha256": "f493e45a5d72609de0a7d1554e4f2a1a7f2c47c7ec63cb35d48c45e25cd5d9a5",
+          "verified_member_checksums": 5
+        },
+        {
+          "id": 17717636076,
+          "sha256": "e3fb5818f1693431ac62c653d713acda051a5ab15b4cf19bd7f93ac7a3d94e60"
+        }
+      ],
+      "archive": "86af4e5bcde6ab456ea98498778d808545146d84"
+    },
+    {
+      "id": 51469397211,
+      "head": "0df9bbdd451089a7326a3771c13a43141f983987",
+      "conclusion": "failure",
+      "scope": "final header check DNS failure",
+      "artifact": 17720097803,
+      "sha256": "e4422ae8249a2285467d646bf46070424404358e631812c19eb41580aae671b1",
+      "archive": "2ac94e5f1f6f247ae8bf6abd22092c0a42bf409c"
+    },
+    {
+      "id": 51469870606,
+      "head": "fb4e7205f266f19879e7a3720671a97ac58ffb2c",
+      "conclusion": "success",
+      "artifact": 17720282378,
+      "sha256": "d88b0a3c8617578c3e80c3dfbb15795fcae5dac10899203617bc4d15f06957a4",
+      "verified_member_checksums": 4,
+      "archive": "716e417820077ec1a8a2d87615835fe4e8db17fa",
+      "backend_unchanged": "6454e40416ee5dbd66d3d2f6db0d225d4dad5eef",
+      "widths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "csp_unsafe_eval_disabled": true
+    }
+  ],
+  "verification": "Original downloaded ZIP digests matched artifact metadata; CRC, member digests, successful runner manifests and exact qualified heads verified; original ZIP and extracted member Git blob identities matched independent repository retrieval. Logs retained inside original ZIPs where not extracted.",
+  "scope": "Restricted service, disposable PostgreSQL and loopback TLS, actual scoped sessions, Chromium WebM playback; no production activation."
+}

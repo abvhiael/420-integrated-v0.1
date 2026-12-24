@@ -1,4 +1,4 @@
-name: HSM-R04 cancel redundant or unrelated PR qualification
+name: HSM-R04 cancel unrelated Backgammon PR run
 on:
   push:
     branches: ['implementation/hsm-r04-ci-control']
@@ -11,23 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Verify exact run identity and cancel only unfinished jobs
+      - name: Verify exact unrelated run identity and cancel
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          run=51664392545
-          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$run"
-          gh api "$endpoint" | jq -e '.head_sha=="a99171b42bafd2b00aedead3932b1664d6c6d5ad" and .head_branch=="implementation/hsm-r04-payment" and .path==".github/workflows/liftd-l01-8-level1.yml" and .event=="pull_request"'
-          if test "$(gh api "$endpoint" --jq .status)" != completed; then gh api --method POST "$endpoint/cancel" || test "$(gh api "$endpoint" --jq .status)" = completed; fi
-          gh api "$endpoint" --jq '{id,status,conclusion}'
-          run=51664392434
-          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$run"
-          gh api "$endpoint" | jq -e '.head_sha=="a99171b42bafd2b00aedead3932b1664d6c6d5ad" and .head_branch=="implementation/hsm-r04-payment" and .path==".github/workflows/pay-native-checkout.yml" and .event=="pull_request"'
-          if test "$(gh api "$endpoint" --jq .status)" != completed; then gh api --method POST "$endpoint/cancel" || test "$(gh api "$endpoint" --jq .status)" = completed; fi
-          gh api "$endpoint" --jq '{id,status,conclusion}'
-          run=51664392719
-          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$run"
-          gh api "$endpoint" | jq -e '.head_sha=="a99171b42bafd2b00aedead3932b1664d6c6d5ad" and .head_branch=="implementation/hsm-r04-payment" and .path==".github/workflows/pay-invoice-builder.yml" and .event=="pull_request"'
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/51665076558"
+          gh api "$endpoint" | jq -e '.head_sha=="2ca78e0a2dee0eaa14be49532b3be7dce1f5500a" and .head_branch=="implementation/hsm-r04-payment" and .path==".github/workflows/bg-backgammon-qualification.yml" and .event=="pull_request"'
           if test "$(gh api "$endpoint" --jq .status)" != completed; then gh api --method POST "$endpoint/cancel" || test "$(gh api "$endpoint" --jq .status)" = completed; fi
           gh api "$endpoint" --jq '{id,status,conclusion}'

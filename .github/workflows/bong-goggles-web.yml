@@ -352,17 +352,25 @@ jobs:
         run: |
           python3 - <<'PY'
           import os,subprocess
-          expected={"packages/spadesdeck/durable.go":"f2617bdefa8baec3b1cb95e043b17680c85e8549","packages/spadesdeck/computer.go":"5d85204b6124ddcf7f81c7dc25e89c65d302bbac","packages/spadesdeck/computer_hard.go":"f4d63bde1c02f4c08e1a8910d60e7966fd8153f1","packages/spadesdeck/durable_test.go":"9e1447f46aec06f143aa24ccbd49e1896bd17156","services/bong-goggles-account-social/migrations/024_spades_matches.sql":"c03577f1dc61ee5563bbae3ce6180d17b2440417","services/bong-goggles-account-social/spades_matches.go":"2be83731072ed267a4d269578f33c3416dbc9b11","services/bong-goggles-account-social/spades_http.go":"7e2ad3b7b78093bf0576a858f9e30981c2b44278","services/bong-goggles-account-social/http.go":"0ceadc77d233b98dbe0011f9a9d3be67feb25bb7","services/bong-goggles-account-social/store.go":"9e2ced58f00a945936d90370ce7943a2118fbca0","services/bong-goggles-account-social/classic_rooms.go":"24a82b37f6a5ed8b8bbb64877e9fd3a6a906b1f9","services/bong-goggles-account-social/classic_rooms_actions.go":"535c49a8a12c11baf241143c00f6341c25f6645f","cmd/bong-goggles-social/main.go":"1aca0b239f230160ce9ed9e21250292e7cf6965d","deployments/bong-goggles-spades/runtime-grants.sql":"0f9e317c4e0a99e1003592df6d3d6365cf5b0a1d","services/bong-goggles-account-social/sp6_integration_test.go":"29d40353a29425aaea9de0af6c5dfb3477c34abd","bong-goggles/web/core/spades-network.js":"32661806f10419c93622e7f0450eb17c79c1b53e","bong-goggles/web/core/spades-tabletop.js":"8b3f0619c39757a3f294304f03844d531fc0d2b3","bong-goggles/web/scripts/qualify-web.mjs":"5e21993d65bf37fd13c4a6375430ce47fd7afd31","bong-goggles/web/scripts/qualify-sp6-browser.mjs":"758ce3d01545381962cbedc825d8a7427bb6bdca","docs/games/classics/SP-6-AUTHENTICATED-MULTIPLAYER.md":"440d7aeaae8b42d0b2d943e59e5b0223c5f53188"}
+          original={"packages/spadesdeck/durable.go":"f2617bdefa8baec3b1cb95e043b17680c85e8549","packages/spadesdeck/computer.go":"5d85204b6124ddcf7f81c7dc25e89c65d302bbac","packages/spadesdeck/computer_hard.go":"f4d63bde1c02f4c08e1a8910d60e7966fd8153f1","packages/spadesdeck/durable_test.go":"9e1447f46aec06f143aa24ccbd49e1896bd17156","services/bong-goggles-account-social/migrations/024_spades_matches.sql":"c03577f1dc61ee5563bbae3ce6180d17b2440417","services/bong-goggles-account-social/spades_matches.go":"2be83731072ed267a4d269578f33c3416dbc9b11","services/bong-goggles-account-social/spades_http.go":"7e2ad3b7b78093bf0576a858f9e30981c2b44278","services/bong-goggles-account-social/http.go":"0ceadc77d233b98dbe0011f9a9d3be67feb25bb7","services/bong-goggles-account-social/store.go":"9e2ced58f00a945936d90370ce7943a2118fbca0","services/bong-goggles-account-social/classic_rooms.go":"24a82b37f6a5ed8b8bbb64877e9fd3a6a906b1f9","services/bong-goggles-account-social/classic_rooms_actions.go":"535c49a8a12c11baf241143c00f6341c25f6645f","cmd/bong-goggles-social/main.go":"1aca0b239f230160ce9ed9e21250292e7cf6965d","deployments/bong-goggles-spades/runtime-grants.sql":"0f9e317c4e0a99e1003592df6d3d6365cf5b0a1d","services/bong-goggles-account-social/sp6_integration_test.go":"29d40353a29425aaea9de0af6c5dfb3477c34abd","bong-goggles/web/core/spades-network.js":"32661806f10419c93622e7f0450eb17c79c1b53e","bong-goggles/web/core/spades-tabletop.js":"8b3f0619c39757a3f294304f03844d531fc0d2b3","bong-goggles/web/scripts/qualify-web.mjs":"5e21993d65bf37fd13c4a6375430ce47fd7afd31","bong-goggles/web/scripts/qualify-sp6-browser.mjs":"758ce3d01545381962cbedc825d8a7427bb6bdca","docs/games/classics/SP-6-AUTHENTICATED-MULTIPLAYER.md":"440d7aeaae8b42d0b2d943e59e5b0223c5f53188"}
+          corrective={"bong-goggles/web/scripts/qualify-sp6-browser.mjs":"141abbe8e35e5fa021747c032d1f7fae6d955932","docs/games/classics/SP-6-AUTHENTICATED-MULTIPLAYER.md":"3301f10195f1f8b6175445086ccea7976d4e9b91"}
           scoped=False
+          retry=False
           if os.environ['EVENT']=='push' and os.environ['REF']=='refs/heads/feat/spades-sp6-online':
             base,head=os.environ['BASE'],os.environ['HEAD']
-            assert base=='98ac0609a7e8a5968e36235c03f5b8481fcfd45f', 'SP-6 unexpected base'
+            retry=base=='25aace5b1ff21c4103bf66df881b79fdd72a15d6'
+            assert base in ('98ac0609a7e8a5968e36235c03f5b8481fcfd45f','25aace5b1ff21c4103bf66df881b79fdd72a15d6'), 'SP-6 unexpected base'
+            expected=corrective if retry else original
             changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())
             assert changed==set(expected)|{'.github/workflows/bong-goggles-web.yml'}, 'SP-6 unexpected changed paths'
             for p,sha in expected.items():
               assert subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==sha, 'SP-6 unexpected blob: '+p
+            if retry:
+              for p,sha in original.items():
+                if p not in corrective:
+                  assert subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==sha, 'SP-6 retained source changed: '+p
             scoped=True
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\nbrowser_retry='+str(retry).lower()+'\n')
           PY
       - uses: actions/setup-node@v4
         with:
@@ -538,7 +546,7 @@ jobs:
           set -euo pipefail
           node bong-goggles/web/scripts/qualify-sp5-tournament.mjs qualification/sp5-current/tournament-report.json | tee qualification/sp5-current/tournament.log
       - name: SP-6 focused web adapter and affected tabletop regression
-        if: steps.sp6.outputs.isolated == 'true'
+        if: steps.sp6.outputs.isolated == 'true' && steps.sp6.outputs.browser_retry != 'true'
         run: |
           set -euo pipefail
           mkdir -p qualification/sp6-current
@@ -553,7 +561,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: SP-6 canonical durable restore and server strategy qualification
-        if: steps.sp6.outputs.isolated == 'true'
+        if: steps.sp6.outputs.isolated == 'true' && steps.sp6.outputs.browser_retry != 'true'
         run: |
           set -euo pipefail
           go test -race -count=1 -timeout=15m -run '^TestSP6' -v ./packages/spadesdeck | tee qualification/sp6-current/engine.log
@@ -928,6 +936,15 @@ jobs:
           path: qualification/sp5-current/
           if-no-files-found: error
           retention-days: 7
+      - name: SP-6 browser-only corrective scope and syntax
+        if: steps.sp6.outputs.browser_retry == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp6-current
+          git rev-parse HEAD > qualification/sp6-current/source-sha.txt
+          git diff --check HEAD^ HEAD
+          git diff --exit-code 25aace5b1ff21c4103bf66df881b79fdd72a15d6 HEAD -- packages services cmd deployments bong-goggles/web/core bong-goggles/web/app.js bong-goggles/web/index.html bong-goggles/web/scripts/build.mjs bong-goggles/web/scripts/qualify-web.mjs
+          node --check bong-goggles/web/scripts/qualify-sp6-browser.mjs
       - name: SP-6 isolated PostgreSQL and authenticated browser tooling
         if: steps.sp6.outputs.isolated == 'true' && success()
         run: |
@@ -943,9 +960,53 @@ jobs:
         env:
           ACCOUNT420_TEST_DSN: postgres://sp6:sp6_ci@localhost:5432/account420_test?sslmode=disable
           SP6_PG_CONTAINER: sp6-postgres
+          SP6_BROWSER_RETRY: ${{ steps.sp6.outputs.browser_retry }}
         run: |
           set -euo pipefail
-          go test -race -tags account420_integration -count=1 -timeout=30m -v ./services/bong-goggles-account-social -run '^TestSP6(AuthenticatedMatrix|PrivateRoomConsent|ColdRestart|AuthenticatedBrowser)$' | tee qualification/sp6-current/integration.log
+          if [ "$SP6_BROWSER_RETRY" = true ]; then pattern='^TestSP6AuthenticatedBrowser
+      - name: SP-6 exact publication identity
+        if: steps.sp6.outputs.isolated == 'true' && success()
+        run: |
+          set -euo pipefail
+          cmp bong-goggles/web/core/spades-network.js bong-goggles/web/dist/core/spades-network.js
+          cmp bong-goggles/web/core/spades-tabletop.js bong-goggles/web/dist/core/spades-tabletop.js
+          sha256sum packages/spadesdeck/durable.go packages/spadesdeck/computer.go packages/spadesdeck/computer_hard.go packages/spadesdeck/durable_test.go services/bong-goggles-account-social/migrations/024_spades_matches.sql services/bong-goggles-account-social/spades_matches.go services/bong-goggles-account-social/spades_http.go services/bong-goggles-account-social/http.go services/bong-goggles-account-social/store.go services/bong-goggles-account-social/classic_rooms.go services/bong-goggles-account-social/classic_rooms_actions.go cmd/bong-goggles-social/main.go deployments/bong-goggles-spades/runtime-grants.sql services/bong-goggles-account-social/sp6_integration_test.go bong-goggles/web/core/spades-network.js bong-goggles/web/core/spades-tabletop.js bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/scripts/qualify-sp6-browser.mjs docs/games/classics/SP-6-AUTHENTICATED-MULTIPLAYER.md bong-goggles/web/dist/core/spades-{network,tabletop}.js > qualification/sp6-current/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp6-current/SOURCE-SHA256SUMS
+          cd qualification/sp6-current
+          if [ -f browser-report.json ]; then sha256sum source-sha.txt integration.log SOURCE-SHA256SUMS browser-report.json online-recovery.png > SHA256SUMS; else sha256sum source-sha.txt js.log engine.log integration.log SOURCE-SHA256SUMS > SHA256SUMS; fi
+      - name: SP-6 cleanup isolated PostgreSQL
+        if: steps.sp6.outputs.isolated == 'true' && always()
+        run: docker rm -f sp6-postgres || true
+      - uses: actions/upload-artifact@v4
+        if: steps.sp6.outputs.isolated == 'true' && always()
+        with:
+          name: sp6-authenticated-multiplayer-qualification
+          path: qualification/sp6-current/
+          if-no-files-found: error
+          retention-days: 7
+; else pattern='^TestSP6(AuthenticatedMatrix|PrivateRoomConsent|ColdRestart|AuthenticatedBrowser)
+      - name: SP-6 exact publication identity
+        if: steps.sp6.outputs.isolated == 'true' && success()
+        run: |
+          set -euo pipefail
+          cmp bong-goggles/web/core/spades-network.js bong-goggles/web/dist/core/spades-network.js
+          cmp bong-goggles/web/core/spades-tabletop.js bong-goggles/web/dist/core/spades-tabletop.js
+          sha256sum packages/spadesdeck/durable.go packages/spadesdeck/computer.go packages/spadesdeck/computer_hard.go packages/spadesdeck/durable_test.go services/bong-goggles-account-social/migrations/024_spades_matches.sql services/bong-goggles-account-social/spades_matches.go services/bong-goggles-account-social/spades_http.go services/bong-goggles-account-social/http.go services/bong-goggles-account-social/store.go services/bong-goggles-account-social/classic_rooms.go services/bong-goggles-account-social/classic_rooms_actions.go cmd/bong-goggles-social/main.go deployments/bong-goggles-spades/runtime-grants.sql services/bong-goggles-account-social/sp6_integration_test.go bong-goggles/web/core/spades-network.js bong-goggles/web/core/spades-tabletop.js bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/scripts/qualify-sp6-browser.mjs docs/games/classics/SP-6-AUTHENTICATED-MULTIPLAYER.md bong-goggles/web/dist/core/spades-{network,tabletop}.js > qualification/sp6-current/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp6-current/SOURCE-SHA256SUMS
+          cd qualification/sp6-current
+          sha256sum source-sha.txt js.log engine.log integration.log SOURCE-SHA256SUMS > SHA256SUMS
+      - name: SP-6 cleanup isolated PostgreSQL
+        if: steps.sp6.outputs.isolated == 'true' && always()
+        run: docker rm -f sp6-postgres || true
+      - uses: actions/upload-artifact@v4
+        if: steps.sp6.outputs.isolated == 'true' && always()
+        with:
+          name: sp6-authenticated-multiplayer-qualification
+          path: qualification/sp6-current/
+          if-no-files-found: error
+          retention-days: 7
+; fi
+          go test -race -tags account420_integration -count=1 -timeout=30m -v ./services/bong-goggles-account-social -run "$pattern" | tee qualification/sp6-current/integration.log
       - name: SP-6 exact publication identity
         if: steps.sp6.outputs.isolated == 'true' && success()
         run: |

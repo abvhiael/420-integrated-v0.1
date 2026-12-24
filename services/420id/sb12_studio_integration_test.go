@@ -18,6 +18,7 @@ import(
  "os"
  "os/exec"
  "path/filepath"
+ "strconv"
  "strings"
  "sync/atomic"
  "testing"
@@ -82,16 +83,17 @@ func TestSB12ActualStudioAndCommerce(t *testing.T){
  var photo bytes.Buffer;if e=png.Encode(&photo,image.NewRGBA(image.Rect(0,0,40,40)));e!=nil{t.Fatal(e)}
  command:=func(c *http.Cookie,route,action string,fields map[string]any,want int)string{t.Helper();id,_:=newID();in:=map[string]any{"commandId":id,"action":action};for k,v:=range fields{in[k]=v};raw,_:=json.Marshal(in);send("POST",route,c,string(raw),want);return id}
  pub:="/api/v1/publishing/"
+ rev:=func(c *http.Cookie,id string)int64{t.Helper();var v struct{Revision int64};if e:=json.Unmarshal(get(pub+"posts/"+id,c,200).Body.Bytes(),&v);e!=nil||v.Revision<1{t.Fatal("publication revision",e,v)};return v.Revision}
  makePhoto:=func(c *http.Cookie,aud string)string{t.Helper();id:=command(c,pub+"commands","create",map[string]any{"audience":aud,"caption":"Studio photograph"},200)
-  req:=httptest.NewRequest("PUT",sb.Origin+pub+"posts/"+id+"/image/1",bytes.NewReader(photo.Bytes()));req.Header.Set("Content-Type","image/png");req.Header.Set("If-Match","1");req.Header.Set("Origin",sb.Origin);req.AddCookie(c);w:=httptest.NewRecorder();h.ServeHTTP(w,req);if w.Code!=200{t.Fatal("upload",w.Code,w.Body.String())};command(c,pub+"commands","alt",map[string]any{"post":id,"revision":2,"slot":1,"alt":"Test photograph"},200);return id}
+  req:=httptest.NewRequest("PUT",sb.Origin+pub+"posts/"+id+"/image/1",bytes.NewReader(photo.Bytes()));req.Header.Set("Content-Type","image/png");req.Header.Set("If-Match",strconv.FormatInt(rev(c,id),10));req.Header.Set("Origin",sb.Origin);req.AddCookie(c);w:=httptest.NewRecorder();h.ServeHTTP(w,req);if w.Code!=200{t.Fatal("upload",w.Code,w.Body.String())};command(c,pub+"commands","alt",map[string]any{"post":id,"revision":rev(c,id),"slot":1,"alt":"Test photograph"},200);return id}
  organic:=makePhoto(seller,"public")
- command(seller,pub+"commands","publish",map[string]any{"post":organic,"revision":3},200)
+ command(seller,pub+"commands","publish",map[string]any{"post":organic,"revision":rev(seller,organic)},200)
  paid:=makePhoto(seller,"public")
  send("POST",base+"/disclosure",buyer,"{\"id\":\""+paid+"\",\"kind\":\"post\",\"label\":\"Untrusted\"}",403)
  send("POST",base+"/disclosure",seller,"{\"id\":\""+paid+"\",\"kind\":\"post\",\"label\":\"Fixture sponsor\"}",200)
  send("POST",base+"/disclosure",seller,"{\"id\":\""+paid+"\",\"kind\":\"post\",\"label\":\"Altered\"}",403)
- command(buyer,base+"/schedule","schedule",map[string]any{"post":paid,"revision":3,"scheduledAt":time.Now().Add(time.Hour).UTC().Format(time.RFC3339)},404)
- command(seller,base+"/schedule","schedule",map[string]any{"post":paid,"revision":3,"scheduledAt":time.Now().Add(time.Hour).UTC().Format(time.RFC3339)},200)
+ command(buyer,base+"/schedule","schedule",map[string]any{"post":paid,"revision":rev(seller,paid),"scheduledAt":time.Now().Add(time.Hour).UTC().Format(time.RFC3339)},404)
+ command(seller,base+"/schedule","schedule",map[string]any{"post":paid,"revision":rev(seller,paid),"scheduledAt":time.Now().Add(time.Hour).UTC().Format(time.RFC3339)},200)
  var scheduled sb.StudioDashboard;if e=json.Unmarshal(get(base,seller,200).Body.Bytes(),&scheduled);e!=nil||scheduled.Scheduled!=1{t.Fatal("schedule projection",scheduled,e)}
  if _,e=admin.Exec("UPDATE shutterbud.posts SET scheduled_at=clock_timestamp()-interval '1 minute' WHERE id=$1",paid);e!=nil{t.Fatal(e)};if e=h.RunDue(ctx);e!=nil{t.Fatal(e)}
  if !strings.Contains(get(pub+"posts/"+paid,buyer,200).Body.String(),"\"sponsorship\":\"Fixture sponsor\""){t.Fatal("disclosure missing")}

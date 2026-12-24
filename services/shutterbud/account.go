@@ -54,7 +54,7 @@ func ownDB(ctx context.Context,db *sql.DB)error{
  if db==nil{return ErrInvalid};var name string
  if e:=db.QueryRowContext(ctx,"SELECT current_database()").Scan(&name);e!=nil{return e};if name!=databaseName{return ErrInvalid};return nil
 }
-var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql","migrations/004_visual.sql","migrations/005_canonical_media.sql","migrations/006_social_experience.sql","migrations/007_creator_rewards.sql","migrations/008_sponsored_attention.sql","migrations/009_creator_studio.sql","migrations/010_darkroom.sql","migrations/011_communities.sql","migrations/012_livestream.sql","migrations/013_safety.sql"}
+var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql","migrations/004_visual.sql","migrations/005_canonical_media.sql","migrations/006_social_experience.sql","migrations/007_creator_rewards.sql","migrations/008_sponsored_attention.sql","migrations/009_creator_studio.sql","migrations/010_darkroom.sql","migrations/011_communities.sql","migrations/012_livestream.sql","migrations/013_safety.sql","migrations/014_ecosystem.sql"}
 func migrationDigest(path string)(string,[]byte,error){
  b,e:=assets.ReadFile(path);return fmt.Sprintf("%x",sha256.Sum256(b)),b,e
 }
@@ -94,9 +94,9 @@ func Ready(ctx context.Context,db *sql.DB)error{
  AND NOT has_table_privilege(current_user,'shutterbud.profiles','DELETE')
  AND NOT has_table_privilege(current_user,'shutterbud.profiles','TRUNCATE')
  AND NOT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname='account420')`).Scan(&ok)
- if e!=nil{return e};if !ok{return ErrInvalid};if e=socialReady(ctx,db);e!=nil{return e};if e=publishingReady(ctx,db);e!=nil{return e};if e=visualReady(ctx,db);e!=nil{return e};if e=canonicalMediaReady(ctx,db);e!=nil{return e};if e=MessengerReady(ctx,db);e!=nil{return e};if e=experienceReady(ctx,db);e!=nil{return e};if e=rewardsReady(ctx,db);e!=nil{return e};if e=SponsoredReady(ctx,db);e!=nil{return e};if e=StudioReady(ctx,db);e!=nil{return e};if e=darkroomReady(ctx,db);e!=nil{return e};if e=communityReady(ctx,db);e!=nil{return e};if e=liveReady(ctx,db);e!=nil{return e};return safetyReady(ctx,db)
+ if e!=nil{return e};if !ok{return ErrInvalid};if e=socialReady(ctx,db);e!=nil{return e};if e=publishingReady(ctx,db);e!=nil{return e};if e=visualReady(ctx,db);e!=nil{return e};if e=canonicalMediaReady(ctx,db);e!=nil{return e};if e=MessengerReady(ctx,db);e!=nil{return e};if e=experienceReady(ctx,db);e!=nil{return e};if e=rewardsReady(ctx,db);e!=nil{return e};if e=SponsoredReady(ctx,db);e!=nil{return e};if e=StudioReady(ctx,db);e!=nil{return e};if e=darkroomReady(ctx,db);e!=nil{return e};if e=communityReady(ctx,db);e!=nil{return e};if e=liveReady(ctx,db);e!=nil{return e};if e=safetyReady(ctx,db);e!=nil{return e};return ecosystemReady(ctx,db)
 }
-type Handler struct{db *sql.DB;auth *gateway.Gateway;canonical *CanonicalMediaConfig;messenger *MessengerConfig;communication *CommunicationConfig;rewards *RewardConfig;sponsored *SponsoredConfig;commerce *CommerceConfig;live *LiveConfig;safety *SafetyConfig;ecosystemRegistry *EcosystemRegistryConfig}
+type Handler struct{db *sql.DB;auth *gateway.Gateway;canonical *CanonicalMediaConfig;messenger *MessengerConfig;communication *CommunicationConfig;rewards *RewardConfig;sponsored *SponsoredConfig;commerce *CommerceConfig;live *LiveConfig;safety *SafetyConfig;ecosystemRegistry *EcosystemRegistryConfig;ecosystemShares *EcosystemShareConfig}
 func New(ctx context.Context,db *sql.DB,auth *gateway.Gateway)(*Handler,error){
  return newHandler(ctx,db,auth,nil)
 }
@@ -119,6 +119,7 @@ func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
  w.Header().Set("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
  if h.live!=nil&&(r.URL.Path=="/account"||r.URL.Path=="/"||r.URL.Path=="/account.html"){w.Header().Set("Permissions-Policy","camera=(self), microphone=(self), geolocation=(), payment=()")}
  if r.Host!="shutterbud.420integrated.org"||(r.TLS==nil&&(len(r.Header.Values("X-Forwarded-Proto"))!=1||r.Header.Get("X-Forwarded-Proto")!="https"))||r.URL.RawPath!=""||r.URL.ForceQuery{deny(w,403);return}
+ if strings.HasPrefix(r.URL.Path,"/api/v1/internal/ecosystem/share/"){ctx,cancel:=context.WithTimeout(r.Context(),5*time.Second);defer cancel();h.serveExport(w,r,ctx);return}
  if r.URL.Path=="/api/v1/internal/sponsored-proof"{h.serveSponsoredProof(w,r);return}
  if r.URL.Path=="/api/v1/internal/reward-source"{h.serveRewardSource(w,r);return}
  if r.URL.Path=="/api/v1/internal/messenger-source"{h.serveMessengerSource(w,r);return}
@@ -137,7 +138,7 @@ func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
  if errors.Is(e,gateway.ErrNotAuthenticated){deny(w,401);return};if e!=nil||!subjectRE.MatchString(subject){deny(w,503);return}
  if r.URL.Path==safetyPath||strings.HasPrefix(r.URL.Path,safetyPath+"/"){h.serveSafety(w,r,ctx,subject);return}
  if (r.URL.Path!="/api/v1/me"||r.Method!="GET")&&r.URL.Path!="/api/v1/me/lifecycle"{var hidden bool;if e=h.db.QueryRowContext(ctx,"SELECT shutterbud.safety_hidden('account',$1)",subject).Scan(&hidden);e!=nil{dbError(w,e);return};if hidden{deny(w,403);return}}
- if r.URL.Path=="/api/v1/ecosystem"||strings.HasPrefix(r.URL.Path,"/api/v1/ecosystem/"){if e:=active(ctx,h.db,subject);e!=nil{pubError(w,e);return};h.serveRegistry(w,r,ctx,subject,strings.TrimPrefix(r.URL.Path,"/api/v1/"));return}
+ if r.URL.Path=="/api/v1/ecosystem"||strings.HasPrefix(r.URL.Path,"/api/v1/ecosystem/"){if e:=active(ctx,h.db,subject);e!=nil{pubError(w,e);return};path:=strings.TrimPrefix(r.URL.Path,"/api/v1/");if path=="ecosystem/shares"||strings.HasPrefix(path,"ecosystem/reference/"){h.serveEcosystemShares(w,r,ctx,subject,path);return};h.serveRegistry(w,r,ctx,subject,path);return}
  if strings.HasPrefix(r.URL.Path,"/api/v1/messages"){h.serveMessages(w,r.WithContext(ctx),strings.TrimPrefix(r.URL.Path,"/api/v1/"));return}
  if r.URL.Path=="/api/v1/sponsored"||strings.HasPrefix(r.URL.Path,"/api/v1/sponsored/"){h.serveSponsored(w,r.WithContext(ctx),ctx,subject,strings.TrimPrefix(r.URL.Path,"/api/v1/"));return}
  if r.URL.Path=="/api/v1/studio"||strings.HasPrefix(r.URL.Path,"/api/v1/studio/"){h.serveStudio(w,r,ctx,subject);return}
@@ -177,6 +178,7 @@ func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
   if e=publicationLifecycle(ctx,tx,subject,v.Action);e!=nil{dbError(w,e);return}
   if e=visualLifecycle(ctx,tx,subject,v.Action);e!=nil{dbError(w,e);return}
   if v.Action!="reactivate"{if e=liveLifecycle(ctx,tx,subject);e!=nil{dbError(w,e);return}}
+  if v.Action!="reactivate"{if e=ecosystemLifecycle(ctx,tx,subject);e!=nil{dbError(w,e);return}}
   if v.Action=="delete"{if e=safetyLifecycle(ctx,tx,subject);e!=nil{dbError(w,e);return}}
   if v.Action=="delete"{if e=communityLifecycle(ctx,tx,subject);e!=nil{dbError(w,e);return}}
   if v.Action=="delete"{if e=execPub(ctx,tx,"DELETE FROM shutterbud.darkroom_drafts WHERE owner=$1",subject);e!=nil{dbError(w,e);return}}

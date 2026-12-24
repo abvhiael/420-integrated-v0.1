@@ -88,3 +88,12 @@ GRANT UPDATE(hidden) ON shutterbud.live_chat TO shutterbud_runtime;
 GRANT USAGE,SELECT ON SEQUENCE shutterbud.live_chat_id_seq,shutterbud.live_audit_id_seq TO shutterbud_runtime;
 REVOKE EXECUTE ON FUNCTION shutterbud.live_visible(uuid,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION shutterbud.live_visible(uuid,text) TO shutterbud_runtime;
+
+-- SB-16: independent operator admissions, limited transitions and opaque audit.
+GRANT SELECT ON shutterbud.safety_authority,shutterbud.safety_adults,shutterbud.safety_identity TO shutterbud_runtime;
+GRANT SELECT,INSERT ON shutterbud.safety_cases,shutterbud.safety_restrictions,shutterbud.safety_disputes,shutterbud.safety_audit TO shutterbud_runtime;
+GRANT UPDATE(state,reviewer,appeal,decision,revision,updated_at,detail) ON shutterbud.safety_cases TO shutterbud_runtime;
+GRANT UPDATE(hidden,sensitive,revision) ON shutterbud.safety_restrictions TO shutterbud_runtime;
+GRANT USAGE,SELECT ON SEQUENCE shutterbud.safety_audit_id_seq TO shutterbud_runtime;
+REVOKE EXECUTE ON FUNCTION shutterbud.safety_visible(text,text,text),shutterbud.safety_hidden(text,text),shutterbud.safety_scope(text,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION shutterbud.safety_visible(text,text,text),shutterbud.safety_hidden(text,text),shutterbud.safety_scope(text,text) TO shutterbud_runtime;

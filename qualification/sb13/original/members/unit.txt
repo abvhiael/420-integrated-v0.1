@@ -1,0 +1,6 @@
+=== RUN   TestSB13ImageFidelity
+--- PASS: TestSB13ImageFidelity (0.08s)
+=== RUN   TestSB13BoundsAndCaptionIsolation
+--- PASS: TestSB13BoundsAndCaptionIsolation (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/shutterbud	0.092s

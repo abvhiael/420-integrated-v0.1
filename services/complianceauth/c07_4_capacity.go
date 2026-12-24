@@ -50,13 +50,36 @@ CREATE TRIGGER c074_impact_capacity BEFORE INSERT ON public.compliance_impact_ou
 // Admission is atomic across instances and uses PostgreSQL's clock. A database
 // outage or contention never falls back to a positive local admission decision.
 type C074RateStore struct { DB *sql.DB; Scope string; Identity C072ServiceIdentity }
+// A committed rate debit is not itself authorization to execute. A lost
+// COMMIT acknowledgement is indeterminate and conservatively consumes any
+// debit PostgreSQL committed. Never compensate or retry an uncertain debit.
+type c074AdmissionResult uint8
+const (
+ c074Rejected c074AdmissionResult = iota
+ c074Confirmed
+ c074Indeterminate
+ c074ChargedDenied
+)
+func c074FinishAdmission(ctx context.Context,commit func()error)c074AdmissionResult{
+ if ctx.Err()!=nil{return c074Rejected}
+ if commit()!=nil{return c074Indeterminate}
+ if ctx.Err()!=nil{return c074ChargedDenied}
+ return c074Confirmed
+}
 func(s C074RateStore) Admit(ctx context.Context,lane string)error {
- if ctx==nil||ctx.Err()!=nil||s.DB==nil||!c051Scope(s.Scope)||(lane!="work"&&lane!="recovery"){return ErrC074Overload}
- bounded,cancel:=context.WithTimeout(ctx,250*time.Millisecond);defer cancel()
- if s.Identity!=nil&&s.Identity.VerifyServiceIdentity(bounded)!=nil{return ErrC074Overload}
- tx,e:=s.DB.BeginTx(bounded,nil);if e!=nil{return ErrC074Overload};defer tx.Rollback()
+ if s.admit(ctx,lane)!=c074Confirmed{return ErrC074Overload};return nil
+}
+func(s C074RateStore) admit(ctx context.Context,lane string)c074AdmissionResult {
+ if ctx==nil||ctx.Err()!=nil||s.DB==nil||!c051Scope(s.Scope)||(lane!="work"&&lane!="recovery"){return c074Rejected}
+ // A short statement deadline limits contention; leave a separate bounded
+ // transaction lifetime for commit acknowledgement. Caller cancellation still
+ // cancels both contexts. Ambiguous commits can never grant admission.
+ txctx,finish:=context.WithTimeout(ctx,500*time.Millisecond);defer finish()
+ bounded,cancel:=context.WithTimeout(txctx,250*time.Millisecond);defer cancel()
+ if s.Identity!=nil&&s.Identity.VerifyServiceIdentity(bounded)!=nil{return c074Rejected}
+ tx,e:=s.DB.BeginTx(txctx,nil);if e!=nil{return c074Rejected};defer tx.Rollback()
  var primary bool
- if tx.QueryRowContext(bounded,"SELECT NOT pg_is_in_recovery()").Scan(&primary)!=nil||!primary{return ErrC074Overload}
+ if tx.QueryRowContext(bounded,"SELECT NOT pg_is_in_recovery()").Scan(&primary)!=nil||!primary{return c074Rejected}
  limit:=120;if lane=="recovery"{limit=30}
  var used int
  e=tx.QueryRowContext(bounded,`UPDATE public.compliance_capacity SET
@@ -64,7 +87,8 @@ func(s C074RateStore) Admit(ctx context.Context,lane string)error {
  started=CASE WHEN started+interval '1 second'<=clock_timestamp() THEN clock_timestamp() ELSE started END
  WHERE scope=$1 AND lane=$2 AND (started+interval '1 second'<=clock_timestamp() OR used<$3)
  RETURNING used`,s.Scope,lane,limit).Scan(&used)
- if e!=nil||bounded.Err()!=nil||tx.Commit()!=nil{return ErrC074Overload};return nil
+ if e!=nil||bounded.Err()!=nil{return c074Rejected}
+ return c074FinishAdmission(txctx,tx.Commit)
 }
 func(s C074RateStore)Acquire(ctx context.Context,lane string)(func(),error){
  if s.Admit(ctx,lane)!=nil{return nil,ErrC074Overload}

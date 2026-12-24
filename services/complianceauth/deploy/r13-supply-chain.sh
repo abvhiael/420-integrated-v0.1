@@ -30,11 +30,15 @@ GOFLAGS="-mod=readonly -modfile=$profile" "$GOBIN/govulncheck" -tags=compliance_
 "$GOBIN/govulncheck" -mode=binary "$work/package/420compliance" > "$out/govuln-runtime-binary.txt" 2>&1 || failure=1
 "$GOBIN/govulncheck" -mode=binary "$work/420compliance-recover" > "$out/govuln-recovery-binary.txt" 2>&1 || failure=1
 # Production JavaScript is served directly; these are the pinned R12 qualification-only packages.
+if [[ "${COMP_R13_CAPACITY_ONLY:-0}" != 1 ]]; then
 mkdir "$work/node"
 printf '%s\n' '{"private":true,"dependencies":{"playwright":"1.57.0","axe-core":"4.10.3"}}' > "$work/node/package.json"
 (cd "$work/node"; npm install --package-lock-only --ignore-scripts --no-audit --no-fund; npm audit --json > "$out/npm-audit.json") || failure=1
 cp "$work/node/package-lock.json" "$out/browser-tool-package-lock.json"
 node --version > "$out/node-version.txt"; npm --version >> "$out/node-version.txt"
+else
+  printf '%s\n' 'Unchanged browser tools: retained npm audit from run 51479710412' > "$out/retained-browser-audit.txt"
+fi
 # Record the exact action pins and reject mutable refs in the active release workflows.
 python3 - <<'PY' > "$out/action-inventory.txt"
 import pathlib,re

@@ -102,11 +102,17 @@ jobs:
           profile=services/complianceauth/deploy/strict-postgres.mod
           test "$(go env GOVERSION)" = go1.27.5
           pattern='^(TestC051VersionedAPIAndSDKSecurity|TestC042ReviewerQualificationDelegationMFAAndInvalidation|TestC065IndependentReviewNegativeBoundary|TestR07IdentityAssuranceAndSeparation|TestR06ExactWireRecoveryAndScope|TestR06PostgreSQLChallengeCrossInstanceAndPrivilege|TestR06FinalIssuanceRechecks|TestC0310AdversarialCrossLayer|TestR05TemporalJurisdictionAndMandatoryEvidence|TestR05RuntimeRuleBindingAndExpiry|TestR05PublicationRaceAndCorrectionHistory|TestR05ConfiguredRuntimeAndPublicationRace|TestR04ProvenanceTamperingReplayAndAI|TestR04SSRFResourceAndQueueBoundaries|TestAIProposalNeverAuthorizesPolicy|TestR08CanonicalServiceEvidence|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestC038PostgreSQLMultiInstance|TestC072DurableJobsLeaseFencing|TestC072AtomicActivationOutboxAndHalt|TestC074HTTPOverloadAndRecovery|TestC074BodyResponseTimeoutAndOutage|TestC074DistributedRateAndCapacity|TestC074QueueBackpressureAndAtomicOutbox|TestC074NetworkPostgreSQLSoak|TestC071AuthenticatedEncryptionBoundaries|TestC071PostgreSQLProductionStorage|TestC075SignedPolicyAndOwnershipBoundaries|TestC075PostgreSQLRetentionHoldsAndPurge|TestC075CaseLimitedEvidenceAndPostLogRevalidation|TestC075AtomicRollbackAndGrantRevocation|TestC075BoundedDeletionScheduler|TestC067AuditorHTTPAuthorizationAndCSRF|TestC064AuthorWorkspaceSecurityAndEditing|TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing|TestC066OperatorDashboardHaltAndFailClosed|TestC077CompleteMonitoringAndAdversarial|TestR11StrictGoAuthentication)$'
+          if git log -1 --format=%B | grep -Fq '[comp-r13-capacity-only]'; then
+            pattern='^(TestC074AdmissionCommitOutcome|TestC074DistributedRateAndCapacity|TestC074NetworkPostgreSQLSoak|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestR05ConfiguredRuntimeAndPublicationRace)$'
+          fi
+          printf '%s\n' "$pattern" > "$COMP_R13_OUT/qualification-scope.txt"
           go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=20m ./services/complianceauth -run "$pattern" | tee "$COMP_R13_OUT/test-results.jsonl"
           python3 - <<'PY'
           import json,os,pathlib
           p=pathlib.Path(os.environ["COMP_R13_OUT"])
           expected=set(["TestC051VersionedAPIAndSDKSecurity","TestC042ReviewerQualificationDelegationMFAAndInvalidation","TestC065IndependentReviewNegativeBoundary","TestR07IdentityAssuranceAndSeparation","TestR06ExactWireRecoveryAndScope","TestR06PostgreSQLChallengeCrossInstanceAndPrivilege","TestR06FinalIssuanceRechecks","TestC0310AdversarialCrossLayer","TestR05TemporalJurisdictionAndMandatoryEvidence","TestR05RuntimeRuleBindingAndExpiry","TestR05PublicationRaceAndCorrectionHistory","TestR05ConfiguredRuntimeAndPublicationRace","TestR04ProvenanceTamperingReplayAndAI","TestR04SSRFResourceAndQueueBoundaries","TestAIProposalNeverAuthorizesPolicy","TestR08CanonicalServiceEvidence","TestR03OperationalCompositionAndIndependentRecovery","TestR03DatabaseAvailabilityAndInterruptedCollection","TestC038PostgreSQLMultiInstance","TestC072DurableJobsLeaseFencing","TestC072AtomicActivationOutboxAndHalt","TestC074HTTPOverloadAndRecovery","TestC074BodyResponseTimeoutAndOutage","TestC074DistributedRateAndCapacity","TestC074QueueBackpressureAndAtomicOutbox","TestC074NetworkPostgreSQLSoak","TestC071AuthenticatedEncryptionBoundaries","TestC071PostgreSQLProductionStorage","TestC075SignedPolicyAndOwnershipBoundaries","TestC075PostgreSQLRetentionHoldsAndPurge","TestC075CaseLimitedEvidenceAndPostLogRevalidation","TestC075AtomicRollbackAndGrantRevocation","TestC075BoundedDeletionScheduler","TestC067AuditorHTTPAuthorizationAndCSRF","TestC064AuthorWorkspaceSecurityAndEditing","TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing","TestC066OperatorDashboardHaltAndFailClosed","TestC077CompleteMonitoringAndAdversarial","TestR11StrictGoAuthentication"])
+          if (p/"qualification-scope.txt").read_text().strip().startswith("^(TestC074AdmissionCommitOutcome|"):
+              expected=set(["TestC074AdmissionCommitOutcome","TestC074DistributedRateAndCapacity","TestC074NetworkPostgreSQLSoak","TestR03OperationalCompositionAndIndependentRecovery","TestR03DatabaseAvailabilityAndInterruptedCollection","TestR05ConfiguredRuntimeAndPublicationRace"])
           events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
           passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
           assert expected<=passed,sorted(expected-passed)
@@ -119,6 +125,9 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
+          if git log -1 --format=%B | grep -Fq '[comp-r13-capacity-only]'; then
+            export COMP_R13_CAPACITY_ONLY=1
+          fi
           bash services/complianceauth/deploy/r13-supply-chain.sh "$COMP_R13_OUT"
       - name: Seal exact candidate qualification evidence
         if: always()

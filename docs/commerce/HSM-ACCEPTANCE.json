@@ -348,7 +348,7 @@
     {
       "id": "HSM-AUD-002",
       "severity": "CRITICAL",
-      "status": "CONFIRMED_DRIFT",
+      "status": "AUTHORITY_RECONCILIATION_IMPLEMENTED_PENDING_QUALIFICATION",
       "description": "Contract/service/SDK and dependency drift; blob equality alone is not transitive qualification.",
       "owners": [
         "HSM-R02"
@@ -490,7 +490,8 @@
       "id": "HSM-R02",
       "title": "Canonical contract and dependency authorities",
       "scope": "Pin consumed ABI/version, Registry graph, Wallet, Pay, Market, Arbitration, Indexer and SDK; identify transitive drift; preserve frozen V1 and Genesis release gates.",
-      "status": "OPEN"
+      "status": "IMPLEMENTED_PENDING_FOCUSED_QUALIFICATION",
+      "qualification": "HSM-R02-AUTHORITY.json and dedicated exact-SHA authority workflow"
     },
     {
       "id": "HSM-R03",

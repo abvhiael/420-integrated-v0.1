@@ -1,0 +1,64 @@
+name: High Street HSM-R02 canonical authority and ABI
+on:
+  push:
+    branches: ['implementation/hsm-r02-authority']
+    paths:
+      - 'commerce/src/authority-spec.mjs'
+      - 'commerce/src/authority.mjs'
+      - 'commerce/src/arbitration.mjs'
+      - 'commerce/src/identity-names.mjs'
+      - 'commerce/web/core/wallet.js'
+      - 'commerce/web/native-pay.js'
+      - 'commerce/web/buyer-order.js'
+      - 'commerce/test/authority.test.mjs'
+      - 'commerce/test/arbitration-adapter.test.mjs'
+      - 'commerce/web/test/**'
+      - 'commerce/qualification/hsm-r02-abi.mjs'
+      - 'scripts/commerce/qualify-hsm-r02.py'
+      - '.github/workflows/hsm-r02-authority.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify-authority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FOUNDRY_PROFILE: pr
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Assert exact candidate
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Install locked scoped dependencies
+        run: |
+          npm ci --prefix commerce --ignore-scripts
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Static authority and web build
+        run: |
+          npm run check --prefix commerce
+          npm run lint --prefix commerce
+          npm run lint --prefix commerce/web
+          npm run build --prefix commerce/web
+      - name: Exact compiled ABI, SDK and authority regression qualification
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/hsm-r02
+          git rev-parse HEAD > artifacts/hsm-r02/qualified-candidate.txt
+          python3 scripts/commerce/qualify-hsm-r02.py 2>&1 | tee artifacts/hsm-r02/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r02-authority-${{ github.sha }}
+          path: artifacts/hsm-r02
+          if-no-files-found: warn

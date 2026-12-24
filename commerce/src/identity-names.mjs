@@ -1,8 +1,8 @@
 import {Interface,keccak256} from 'ethers';
 import {requireThat,bytes32,wallet} from './security.mjs';
 const zero='0x'+'0'.repeat(64);
-const profileABI=['function profiles(bytes32) view returns(address controller,address pendingController,bytes32 metadataHash,bytes32 primaryName,uint64 createdAt,uint64 updatedAt,bool active)','function hasValidCredential(bytes32,bytes32) view returns(bool)','function protocolVersion() view returns(uint32)'];
-const nameABI=['function reverseResolve(address) view returns(bytes32)','function resolve(bytes32) view returns(tuple(address owner,address pendingOwner,address resolvedAddress,bytes32 profileId,bytes32 serviceId,uint64 expiresAt,uint8 labelLength))','function nameClaimsProfile(bytes32,bytes32) view returns(bool)','function protocolVersion() view returns(uint32)'];
+export const profileABI=['function profiles(bytes32) view returns(address controller,address pendingController,bytes32 metadataHash,bytes32 primaryName,uint64 createdAt,uint64 updatedAt,bool active)','function hasValidCredential(bytes32,bytes32) view returns(bool)','function protocolVersion() view returns(uint32)'];
+export const nameABI=['function reverseResolve(address) view returns(bytes32)','function resolve(bytes32) view returns(tuple(address owner,address pendingOwner,address resolvedAddress,bytes32 profileId,bytes32 serviceId,uint64 expiresAt,uint8 labelLength))','function nameClaimsProfile(bytes32,bytes32) view returns(bool)','function protocolVersion() view returns(uint32)'];
 export function validateDisplayBindings(config,chainId){
  if(!config)return null;
  requireThat(String(config.chainId)===String(chainId),'display_chain_mismatch',503);

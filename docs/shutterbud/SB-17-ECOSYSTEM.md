@@ -1,0 +1,19 @@
+# SB-17 — Ecosystem composition and registration
+
+Status: implementation branch, not repository-qualified or closed.
+
+## Interfaces
+
+- ShutterBud public share grants bind owner, publication, destination, exact revision, expiry and revocation. They never copy private media, create duplicate rewards or transfer ownership. SmokeSignals consumes the approved reference; reciprocal export uses a separate scoped credential and public-only publication checks. Search uses explicit grants. Analytics emits rounded previous-day aggregates only for cohorts of at least five authors.
+- BongGoggles uses its existing explicitly public achievement-share endpoint. The four photography sources (420BnB, 420Travel, DOOBr, LIFTd) run the source-side `cmd/ecosystem-photo-source` handler with an independent Ed25519 public verification key, a distinct service credential, protected source-owned grant directory and app-specific projection kind. Grant signatures bind consent digest, source ID, app, title, summary, path, visibility, revocation and validity. The service cannot issue grants. The source operator must independently verify creator consent and rights before signing; no private trip, property or business records are imported. Deployments bind approved TLS endpoints; local qualification uses controlled grants only.
+- Wallet binding: `POST /v1/sso/shutterbud-wallet-binding` accepts only the approved confidential ShutterBud client, current app-scoped subject and pinned chain. 420ID owns the wallet lookup and existing attention subject derivation; no raw account UUID or signing authority returned. Migrate the exact existing attention derivation key into `AUTH420_SHUTTERBUD_ECONOMICS_KEY` before any operational activation; do not rotate or derive a replacement. ShutterBud uses `SB_IDENTITY_ORIGIN` and its own confidential SSO credential. No direct Identity DSN for its commerce/sponsored runtime.
+- Messenger owner uses `POST /v1/services/shutterbud-messenger-directory` and a distinct 32-byte base64url service credential configured at 420ID as `AUTH420_SHUTTERBUD_MESSENGER_DIRECTORY_KEY`, at owner as `SB_MESSENGER_DIRECTORY_CREDENTIAL`, with `SB_MESSENGER_DIRECTORY_URL` pinned HTTPS. Contract wallet participants only; both current and distinct for pairs. The directory is not conversation or signing authority; existing signed request, source authorization and canonical verification remain.
+- Application registration uses the immutable ShutterBud descriptor, approved release commitments, finalized Registry pin and unsigned governance proposal. Actual governance must authorize publication. AppStore independently verifies its canonical listing; Indexer and Explorer projections are separately checked against the finalized receipt and are not canonical authority.
+
+## Operator configuration
+
+Protected ShutterBud files: `SB_ECOSYSTEM_SHARE_CONFIG`, `SB_ECOSYSTEM_REGISTRY_CONFIG`. Source-side protected file: `PHOTO_SOURCE_CONFIG` containing App, Directory, Credential, PublicKey, Listen (loopback). SmokeSignals source credentials and endpoint configuration must be independently approved; `SS_SHUTTERBUD_EXPORT_CREDENTIAL` is separate from other projection credentials. Search/Analytics use separately provisioned `SHUTTERBUD_SOURCE_ORIGIN` and `SHUTTERBUD_SOURCE_CREDENTIAL`. Do not share browser tokens or signing keys. No operational credentials or live service approvals are provided by this implementation.
+
+## Qualification
+
+Initial run: 51666049894, exact source e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d. Initial compile gate succeeded. The other five scoped jobs must complete. Follow-up source changes for Messenger and AppStore must be qualified separately and the final exact candidate reconciled. Evidence retention follows current repository qualification policy; no successful historical result may be silently treated as acceptance of newly changed behavior.

@@ -314,3 +314,20 @@ Permanent evidence [qualification/sb16](../../qualification/sb16/): six exact or
 Owner authorized permanent retention, independent verification, reconciliation, PR creation, merge into main and formal closure on 2026-12-24. SB-16 CLOSED upon authorized integration within repository qualification scope. SB-17 — Ecosystem integrations and application registration — is next. Operational identity/adult admission, external evidence adjudication, approved Arbitration policies, jurisdiction-specific legal retention and external erasure, canonical provider provisioning and SB-21/SB-22 operational gates remain open.
 
 Limits: deterministic spam and impersonation heuristics, positive adult admission to explicitly classified media, metadata-only moderator evidence inspection, read-only canonical dispute and reputation projection, no automatic financial remedies. Operational legal retention, privacy holds and external service activation remain separate. See [SB-16 safety specification](SB-16-SAFETY.md).
+
+
+## SB-17 — Ecosystem integrations and application registration
+
+Implementation in progress on `feature/shutterbud-sb17`. Initial candidate `e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d`, workflow run 51666049894: compile gate passed; actual integration jobs not yet established as passing. Follow-up `900350b8761832eda265d313b243a2fa6a1fd3d7` replaces Messenger participant database access; `82d431fb7e36ba15e333045cc7450affdd4eb7da` adds AppStore metadata and actual Identity denial fixtures. These changes postdate initial candidate and require scoped qualification.
+
+| Acceptance boundary | Disposition |
+|---|---|
+| SB17-A — owner-consented reciprocal SmokeSignals and BongGoggles references | Implemented; actual cross-provider qualification outstanding |
+| SB17-B — authorized BnB/Travel/DOOBr/LIFTd photography | Source-owned signed grants implemented; actual local source test running on initial candidate |
+| SB17-C — Identity/Wallet/Pay/Attention/Cannaseur and Messenger directory | Service clients and confidential Identity routes implemented; economic tests running; Messenger follow-up outstanding |
+| SB17-D — Media/Storage/Notifications/Mail/Trust/Reputation/Arbitration | Existing qualified interfaces retained; exact dependency review outstanding |
+| SB17-E — Search/Analytics privacy and recovery | Projection implementations and controlled source fixture; qualification running |
+| SB17-F — Registry/AppStore/Indexer/Explorer | Immutable descriptor and unsigned proposal, finalized canonical checks and independent projections implemented; local registry job running; exact final candidate and actual receipt verification outstanding |
+| SB17-G — service identity, outage isolation, durable recovery | New scoped fixtures; not accepted until successful logs and permanent evidence verified |
+
+No production registration, source consent admission, provider deployment, new Wallet authority, or financial activation. No acceptance closure or merger is asserted. See [SB-17 implementation specification](SB-17-ECOSYSTEM.md).

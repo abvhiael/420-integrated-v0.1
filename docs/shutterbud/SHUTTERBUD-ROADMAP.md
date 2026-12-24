@@ -20,7 +20,7 @@ Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 through SB-16 closure 
 | SB-14 | Communities, galleries and cannabis culture | CLOSED upon authorized integration — repository-qualified and permanently archived |
 | SB-15 | Livestreaming and real-time creator engagement | CLOSED upon authorized integration — repository-qualified and permanently archived |
 | SB-16 | Moderation, trust, reputation and privacy | CLOSED upon authorized integration — repository-qualified and permanently archived |
-| SB-17 | Ecosystem integrations and application registration | Pending |
+| SB-17 | Ecosystem integrations and application registration | Implementation branch; initial scoped qualification running; not closed |
 | SB-18 | Native Android and iOS applications | Pending |
 | SB-19 | Security, economic integrity and adversarial qualification | Pending |
 | SB-20 | Performance, recovery and pre-testnet closeout | Pending |

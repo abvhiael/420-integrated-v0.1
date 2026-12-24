@@ -1,0 +1,48 @@
+name: SP-7 permanent qualification archive and independent readback
+on:
+  push:
+    branches: [feat/spades-sp7-social]
+    paths: ['.github/workflows/sp7-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+          sparse-checkout: |
+            qualification/sp7
+      - name: Archive original and corrective evidence and independently verify Git readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
+          get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
+          for spec in "original 51623545509 159565057540" "corrective 51626201347 159573947877"; do
+            read -r kind run job <<< "$spec"
+            dir="qualification/sp7/$kind"
+            mkdir -p "$dir"
+            get "$api/runs/$run" "$dir/run.json"
+            get "$api/jobs/$job" "$dir/job.json"
+            get "$api/jobs/$job/logs" "$dir/job.log"
+            get "$api/runs/$run/artifacts" "$RUNNER_TEMP/sp7-artifacts.json"
+            artifact="$(python3 -c 'import json,sys; a=[v for v in json.load(open(sys.argv[1]))["artifacts"] if v["name"]=="sp7-social-history-statistics-qualification" and not v["expired"]]; assert len(a)==1; print(a[0]["id"])' "$RUNNER_TEMP/sp7-artifacts.json")"
+            get "$api/artifacts/$artifact" "$dir/artifact.json"
+            get "$api/artifacts/$artifact/zip" "$dir/original.zip"
+          done
+          mkdir -p qualification/sp7/workflow-validation
+          get "$api/runs/51626064476" qualification/sp7/workflow-validation/51626064476.json
+          python3 qualification/sp7/verify-archive.py extract
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sp7
+          git commit -m "SP-7 permanently retain original and corrective qualification evidence [skip ci]"
+          git push origin HEAD:refs/heads/feat/spades-sp7-social
+          git fetch --no-tags origin refs/heads/feat/spades-sp7-social
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 qualification/sp7/verify-archive.py readback FETCH_HEAD

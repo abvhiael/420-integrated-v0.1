@@ -1,5 +1,6 @@
 // SP-6: authenticated server authority. Only seat-local projections are rendered.
 import {renderSpadesTabletop,bindSpadesTabletop} from './spades-tabletop.js';
+import {mountSpadesSocial} from './spades-social.js';
 const base='/v1/spades-matches',rooms='/v1/classic-rooms',route='/games/spades/online';
 const uid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 export async function spadesRequest(w,path,data,signal){
@@ -18,10 +19,10 @@ export function onlineSpadesView(m){
 }
 function mountLobby(root,w,params,notify){
  const doc=root.ownerDocument,content=root.querySelector('[data-sp-network-content]'),roomID=params.get('room');
- let live=true,busy=false,timer=null,signature='',controller=null;
+ let live=true,busy=false,timer=null,signature='',controller=null,social=null,socialKey='';
  const el=(tag,t)=>{const n=doc.createElement(tag);if(t!==undefined)n.textContent=t;return n;};
- const status=el('p'),controls=el('div'),detail=el('div');status.setAttribute('role','status');content.replaceChildren(status,controls,detail);
- const link=(label,path)=>{const a=el('a',label);a.href=path;return a;};
+ const status=el('p'),controls=el('div'),detail=el('div'),socialHost=el('div');status.setAttribute('role','status');content.replaceChildren(status,controls,detail,socialHost);
+ const link=(label,path)=>{const a=el('a',label);a.href=path;a.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();e.stopPropagation();w.location.assign(path);}});return a;};
  const select=opts=>{const s=el('select');for(const [v,l] of opts){const o=el('option',l);o.value=v;s.append(o);}return s;};
  const row=(p,...children)=>{const n=el('p');n.append(...children);p.append(n);};
  const button=(label,fn)=>{const b=el('button',label);b.type='button';b.addEventListener('click',()=>void act(fn));return b;};
@@ -36,7 +37,7 @@ function mountLobby(root,w,params,notify){
     if(own&&room.status==='ready')ready=(await request(base+'/rooms/'+roomID+'/ready')).ready;
     if(room.host===viewer&&['open','ready'].includes(room.status))friends=(await request(rooms+'/friends')).friends;
    }
-   if(!live)return;const next=JSON.stringify([viewer,available,matches,room,ready,friends]);
+   if(!live)return;const chatRoom=room?.seats.some(s=>s.controller==='human'&&s.subject===viewer)&&room.status!=='cancelled'?room.id:null;const key=JSON.stringify([viewer,chatRoom]);if(key!==socialKey){social?.dispose();socialKey=key;social=mountSpadesSocial(socialHost,w,spadesRequest,{viewer,room:chatRoom,canModerate:room?.host===viewer});}const next=JSON.stringify([viewer,available,matches,room,ready,friends]);
    if(next!==signature&&(!signature||!content.contains(doc.activeElement)||!doc.activeElement.matches('select,input'))){
     signature=next;controls.replaceChildren();detail.replaceChildren();
     const visibility=select([['public','Public'],['private','Private']]);row(controls,visibility,button('Create Spades room',async()=>{const {room}=await spadesRequest(w,rooms,{gameId:'spades',seatCount:4,visibility:visibility.value});w.location.assign(route+'?room='+room.id);}));
@@ -64,25 +65,25 @@ function mountLobby(root,w,params,notify){
     }
    }
    notify('Authenticated Spades rooms · no wallet required.');status.textContent='';
-  }catch(e){if(live){status.textContent=e.message;if([401,403,404].includes(e.status)){signature='';controls.replaceChildren();detail.replaceChildren();}}}finally{busy=false;controller=null;}
+  }catch(e){if(live){status.textContent=e.message;if([401,403,404].includes(e.status)){signature='';controls.replaceChildren();detail.replaceChildren();social?.dispose();social=null;socialKey='';}}}finally{busy=false;controller=null;}
  }
  const tick=async()=>{await refresh();if(live)timer=w.setTimeout(tick,3000);};void tick();
- return ()=>{live=false;controller?.abort();if(timer!==null)w.clearTimeout(timer);};
+ return ()=>{live=false;social?.dispose();controller?.abort();if(timer!==null)w.clearTimeout(timer);};
 }
 export function mountSpadesOnline(root,w=window){
- const params=new URLSearchParams(w.location.search),id=params.get('match');let alive=true,busy=false,timer=null,polling=null,controller=null,current=null,binding=null,pending=null,lobby=null;
+ const params=new URLSearchParams(w.location.search),id=params.get('match');let alive=true,busy=false,timer=null,polling=null,controller=null,current=null,binding=null,pending=null,lobby=null,social=null;
  root.innerHTML='<main id="main-content" class="sp-fullscreen" data-sp-route><section class="sp-landing"><h1>Online Spades</h1><nav><a href="/games/spades">Overview</a> · <a href="/games/spades/play/">Local play</a> · <a href="/social-api/auth/start">Sign in with 420ID</a> · <a href="/games/spades/online">Rooms</a></nav><p data-sp-network-status role="status">Connecting…</p><div data-sp-network-content></div></section></main>';
  const content=root.querySelector('[data-sp-network-content]'),status=root.querySelector('[data-sp-network-status]'),say=t=>{status.textContent=t;};
  if(id){const section=content.parentElement;section.classList.remove('sp-landing');section.querySelector('nav').classList.add('sp-online-nav');}
- function dispose(){alive=false;controller?.abort();lobby?.();binding?.dispose();if(timer!==null)w.clearTimeout(timer);w.removeEventListener('pagehide',dispose);}
+ function dispose(){alive=false;controller?.abort();lobby?.();social?.dispose();binding?.dispose();if(timer!==null)w.clearTimeout(timer);w.removeEventListener('pagehide',dispose);}
  w.addEventListener('pagehide',dispose);
  if(!id){lobby=mountLobby(root,w,params,say);return {dispose};}
  if(!uid.test(id)){say('Invalid match ID.');return {dispose};}
  async function api(suffix='',data){controller=new AbortController();try{return await spadesRequest(w,base+'/'+id+suffix,data,controller.signal);}finally{controller=null;}}
- function reject(e){if(!alive)return;say(e.message);if([401,403,404].includes(e.status)){current=null;pending=null;binding?.dispose();binding=null;content.replaceChildren();dispose();}}
+ function reject(e){if(!alive)return;say(e.message);if([401,403,404].includes(e.status)){current=null;pending=null;binding?.dispose();binding=null;social?.dispose();social=null;content.replaceChildren();dispose();}}
  function accept(m){if(!alive)return false;if(current&&m.seat!==current.seat){reject(Object.assign(Error('Account changed. Sign in again.'),{status:401}));return false;}if(!acceptsSpadesRevision(current,m,id))return false;
-  const changed=!current||current.revision!==m.revision;current=m;const view=onlineSpadesView(m);
-  if(!binding){content.innerHTML=renderSpadesTabletop(view);binding=bindSpadesTabletop(content,{initialView:view,onCommand:mutate,onLeave:()=>{dispose();w.location.assign(route+'?room='+m.roomId);}});}else if(changed)binding.update(view);
+  const changed=!current||current.revision!==m.revision,historyChanged=!current||current.state.completedHands!==m.state.completedHands||current.state.phase!==m.state.phase&&m.state.phase==='match-complete';current=m;const view=onlineSpadesView(m);
+  if(!binding){content.innerHTML=renderSpadesTabletop(view);binding=bindSpadesTabletop(content,{initialView:view,onCommand:mutate,onLeave:()=>{dispose();w.location.assign(route+'?room='+m.roomId);}});const panel=content.querySelector('[data-sp-online-social]');if(panel)social=mountSpadesSocial(panel,w,spadesRequest,{viewer:m.seats[m.seat].subject,room:m.roomId,match:m.id,canModerate:m.seats[0].subject===m.seats[m.seat].subject});}else if(changed){binding.update(view);if(historyChanged)social?.refreshHistory();}
   say('Synchronized · server revision '+m.revision);return true;
  }
  async function mutate(c){

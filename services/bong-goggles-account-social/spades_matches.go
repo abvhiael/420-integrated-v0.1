@@ -19,7 +19,7 @@ type spadesRecord struct{id,room,phase string;rev int64;state sp.DurableSnapshot
 
 func(h *Handler) EnableSpades(ctx context.Context)error{
  if h==nil||h.Store==nil||h.Rooms==nil||h.Rooms.Store!=h.Store||h.Spades!=nil{return ErrInvalid}
- if e:=h.Store.ReadySpades(ctx);e!=nil{return e};h.Spades=&SpadesMatches{h.Store};return nil
+ if e:=h.Store.ReadySpades(ctx);e!=nil{return e};if e:=h.Store.ReadySpadesSocial(ctx);e!=nil{return e};h.Spades=&SpadesMatches{h.Store};return nil
 }
 func(s *Store)ReadySpades(ctx context.Context)error{
  var ok bool

@@ -81,7 +81,7 @@ GRANT EXECUTE ON FUNCTION shutterbud.community_role(uuid,text),shutterbud.commun
 -- SB-15 immutable stream identity and independent review authority.
 GRANT SELECT,INSERT ON shutterbud.live_rooms,shutterbud.live_viewers,shutterbud.live_roles,shutterbud.live_chat,shutterbud.live_segments,shutterbud.live_reports,shutterbud.live_audit TO shutterbud_runtime;
 GRANT SELECT ON shutterbud.live_reviews TO shutterbud_runtime;
-GRANT UPDATE(state,heartbeat,ended_at,next_seq,total_ms,peak) ON shutterbud.live_rooms TO shutterbud_runtime;
+GRANT UPDATE(state,heartbeat,ended_at,next_seq,total_ms,peak,purged) ON shutterbud.live_rooms TO shutterbud_runtime;
 GRANT UPDATE(lease_until,last_seen) ON shutterbud.live_viewers TO shutterbud_runtime;
 GRANT UPDATE(role) ON shutterbud.live_roles TO shutterbud_runtime;
 GRANT UPDATE(hidden) ON shutterbud.live_chat TO shutterbud_runtime;

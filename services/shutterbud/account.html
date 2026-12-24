@@ -93,4 +93,39 @@
 </fieldset>
 <button id="community-refresh" type="button">Refresh communities</button>
 <div id="community-directory"></div><div id="community-detail"></div>
-</section></main></body></html>
+</section><section id="live-panel" hidden aria-labelledby="live-title">
+<h2 id="live-title">ShutterBud Live</h2>
+<p id="live-status" role="status" aria-live="polite"></p>
+<div id="live-active" hidden>
+<p>Live video uses short, bounded WebM segments with a small delay. Viewers need only a ShutterBud account. Hosts need a current, independently issued Media livestream grant and a canonical stream in its live state.</p>
+<fieldset><legend>Host a livestream</legend>
+<label>Canonical Media stream reference<input id="live-ref" maxlength="66" autocomplete="off"></label>
+<label>Media session grant<input id="live-token" type="password" maxlength="4096" autocomplete="off"></label>
+<label>Stream title<input id="live-name" maxlength="100"></label>
+<label>Audience<select id="live-audience"><option value="public">Public accounts</option><option value="followers">Accepted followers</option></select></label>
+<label>Optional existing Creator Studio tip offer UUID<input id="live-tip" maxlength="36" autocomplete="off"></label>
+<label class="check"><input id="live-rights" type="checkbox">I have the rights and permissions to broadcast this media</label>
+<label class="check"><input id="live-record" type="checkbox">Retain a replay for up to seven days</label>
+<label class="check"><input id="live-score" type="checkbox">Allow independent review of the recording for contribution scoring (no automatic payment)</label>
+<button type="button" id="live-create">Authorize and open stream</button>
+</fieldset>
+<button type="button" id="live-refresh">Refresh streams</button>
+<div id="live-directory"></div>
+<section id="live-room" hidden aria-label="Current livestream">
+<h3 id="live-room-title"></h3><p id="live-metrics" aria-live="off"></p>
+<video id="live-video" controls playsinline preload="metadata" aria-label="Livestream and recording playback"></video>
+<div class="actions"><button id="live-watch" type="button">Play stream or replay</button><button id="live-leave" type="button">Leave stream</button></div>
+<div id="live-host" hidden>
+<video id="live-camera" muted playsinline aria-label="Your local camera preview"></video>
+<div class="actions"><button id="live-capture" type="button">Start or resume camera broadcast</button><button id="live-pause" type="button">Pause camera</button><button id="live-end" type="button">End stream</button></div>
+<p id="live-score-result"></p></div>
+<div id="live-moderation" hidden>
+<label>Member handle<input id="live-target" maxlength="32"></label>
+<div class="actions" id="live-moderation-buttons"></div>
+<label class="check"><input id="live-confirm" type="checkbox">Confirm emergency termination and revoke replay access</label>
+<button type="button" id="live-terminate">Terminate stream</button><p id="live-report-count"></p></div>
+<div id="live-chat" role="log" aria-label="Audience chat" aria-live="polite"></div>
+<label>Chat message<input id="live-message" maxlength="500"></label><button id="live-send" type="button">Send chat</button>
+<label>Report reason<select id="live-reason"><option>harassment</option><option>unsafe</option><option>rights</option><option>spam</option><option>other</option></select></label><button id="live-report" type="button">Report stream</button>
+<button id="live-tip-order" type="button" hidden>Request optional tip invoice</button>
+</section></div></section></main></body></html>

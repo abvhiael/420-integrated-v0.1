@@ -15,6 +15,7 @@ CREATE TABLE shutterbud.live_rooms(
  next_seq int NOT NULL DEFAULT 1 CHECK(next_seq BETWEEN 1 AND 121),
  total_ms int NOT NULL DEFAULT 0 CHECK(total_ms BETWEEN 0 AND 1200000),
  peak int NOT NULL DEFAULT 0 CHECK(peak BETWEEN 0 AND 100),
+ purged boolean NOT NULL DEFAULT false,
  CHECK((state='live')=(ended_at IS NULL)), CHECK(NOT scoring_consent OR recording)
 );
 CREATE UNIQUE INDEX sb_live_one_host ON shutterbud.live_rooms(host) WHERE state='live';

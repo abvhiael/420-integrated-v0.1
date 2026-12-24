@@ -16,6 +16,7 @@ import(
 )
 const livePath="/api/v1/live"
 var liveReaders=make(chan struct{},24)
+var liveCalls=make(chan struct{},32)
 type liveRoom struct{
  ID,Host,Ref,Controller,Title,Audience,State string
  Recording,Scoring bool
@@ -53,7 +54,7 @@ func(h *Handler) liveCreate(ctx context.Context,r *http.Request,actor string,in 
  if e=active(ctx,tx,actor);e!=nil{return e}
  if existing,e:=liveGet(ctx,tx,in.Room);e==nil{if existing.Host==actor&&existing.Ref==in.Ref&&existing.Controller==wallet&&existing.Title==in.Title&&existing.Audience==in.Audience&&existing.Recording==in.Recording&&existing.Scoring==in.Scoring&&existing.Tip==in.Tip&&existing.State=="live"{return tx.Commit()};return errConflict}else if e!=sql.ErrNoRows{return e}
  var n int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.live_rooms WHERE state='live'").Scan(&n);e!=nil{return e};if n>=h.live.MaxRooms{return errDenied}
- if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.live_rooms WHERE state='live' OR (state='ended' AND recording AND ended_at>clock_timestamp()-interval '7 days')").Scan(&n);e!=nil{return e};if n>=32{return errDenied}
+ if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.live_rooms WHERE NOT purged").Scan(&n);e!=nil{return e};if n>=32{return errDenied}
  if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.live_rooms").Scan(&n);e!=nil{return e};if n>=10000{return errDenied}
  if e=boundedCount(ctx,tx,"SELECT count(*) FROM shutterbud.live_rooms WHERE host=$1",actor,200);e!=nil{return e}
  var tip any;if in.Tip!=""{if h.commerce==nil{return errDenied};var ok bool;e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM shutterbud.studio_offers o JOIN shutterbud.studio_business b ON b.subject=o.creator WHERE o.id=$1 AND o.creator=$2 AND o.kind='tip' AND o.enabled AND b.enabled)",in.Tip,actor).Scan(&ok);if e!=nil||!ok{return errDenied};tip=in.Tip}
@@ -186,6 +187,7 @@ func(h *Handler) serveLive(w http.ResponseWriter,r *http.Request,ctx context.Con
   var rooms json.RawMessage;e:=h.db.QueryRowContext(ctx,`SELECT COALESCE(jsonb_agg(v),'[]'::jsonb) FROM(SELECT jsonb_build_object('id',r.id,'title',r.title,'host',p.handle,'state',r.state,'owned',r.host=$1) v FROM shutterbud.live_rooms r JOIN shutterbud.profiles p ON p.subject=r.host WHERE shutterbud.live_visible(r.id,$1) OR (r.host=$1 AND r.state='live') ORDER BY r.created_at DESC LIMIT 32) x`,actor).Scan(&rooms);if e!=nil{dbError(w,e);return};reply(w,200,map[string]any{"available":true,"rooms":rooms,"maxAudience":h.live.MaxAudience});return
  }
  if h.live==nil{deny(w,503);return}
+ select{case liveCalls<-struct{}{}:defer func(){<-liveCalls}();default:deny(w,503);return}
  if path=="/commands"&&r.Method=="POST"{var in liveCommand;if !strict(w,r,&in){deny(w,400);return};if e:=h.liveCommand(ctx,r,actor,in);e!=nil{pubError(w,e);return};reply(w,200,map[string]bool{"updated":true});return}
  if path=="/tip"&&r.Method=="POST"{var in struct{Room string};if !strict(w,r,&in)||!subjectRE.MatchString(in.Room){deny(w,400);return};room,e:=liveGet(ctx,h.db,in.Room);if e!=nil||room.State!="live"||room.Tip==""||room.Host==actor||h.commerce==nil||liveLease(ctx,h.db,room.ID,actor)!=nil||h.live.canonical(ctx,room.Ref,room.Controller,true)!=nil{deny(w,403);return};order,e:=h.createStudioOrder(ctx,actor,room.Tip);if e!=nil{pubError(w,e);return};reply(w,200,map[string]any{"order":order.ID,"amountKief":order.Amount,"state":"awaiting-invoice"});return}
  parts:=strings.Split(strings.TrimPrefix(path,"/"),"/");if len(parts)<1||!subjectRE.MatchString(parts[0]){deny(w,404);return}
@@ -203,8 +205,8 @@ func(h *Handler) RunLiveRetention(ctx context.Context)error{
  if e=execPub(ctx,tx,"UPDATE shutterbud.live_rooms SET state='expired',ended_at=clock_timestamp() WHERE state='live' AND (deadline<=clock_timestamp() OR heartbeat<=clock_timestamp()-interval '60 seconds')");e!=nil{return e}
  if e=execPub(ctx,tx,"UPDATE shutterbud.live_rooms SET state='expired',ended_at=clock_timestamp() WHERE state='ended' AND ended_at<=clock_timestamp()-interval '7 days'");e!=nil{return e}
  if h.live!=nil{
-  rows,e:=tx.QueryContext(ctx,"SELECT id::text,next_seq FROM shutterbud.live_rooms WHERE state IN ('terminated','expired') OR (state='ended' AND NOT recording)");if e!=nil{return e};type item struct{id string;next int};var items []item;for rows.Next(){var v item;if e=rows.Scan(&v.id,&v.next);e!=nil{rows.Close();return e};items=append(items,v)};e=rows.Err();rows.Close();if e!=nil{return e}
-  for _,v:=range items{for i:=1;i<=v.next&&i<=120;i++{if e=h.live.spool.Remove(v.id,i);e!=nil{return e}}}
+  rows,e:=tx.QueryContext(ctx,"SELECT id::text,next_seq FROM shutterbud.live_rooms WHERE NOT purged AND (state IN ('terminated','expired') OR (state='ended' AND NOT recording))");if e!=nil{return e};type item struct{id string;next int};var items []item;for rows.Next(){var v item;if e=rows.Scan(&v.id,&v.next);e!=nil{rows.Close();return e};items=append(items,v)};e=rows.Err();rows.Close();if e!=nil{return e}
+  for _,v:=range items{for i:=1;i<=v.next&&i<=120;i++{if e=h.live.spool.Remove(v.id,i);e!=nil{return e}};if e=execPub(ctx,tx,"UPDATE shutterbud.live_rooms SET purged=true WHERE id=$1",v.id);e!=nil{return e}}
  }
  return tx.Commit()
 }

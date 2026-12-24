@@ -15,11 +15,16 @@ done
 install -m 0444 services/complianceauth/deploy/r14-maintenance.Dockerfile "$out/maintenance/Dockerfile"
 "$out/maintenance/420compliance-maintain" migration-inventory > "$out/migration-inventory.json"
 printf '%s\n' "$sha" > "$out/implementation-sha.txt"
-go version -m "$out/runtime/420compliance" > "$out/runtime-inventory.txt"
-go version -m "$out/maintenance/420compliance-maintain" > "$out/maintenance-inventory.txt"
-go version -m "$out/maintenance/420compliance-recover" > "$out/recovery-inventory.txt"
+# Go prints the supplied filename in the first inventory line; use a
+# canonical relative filename without deleting any build/dependency metadata.
+(cd "$out"
+  go version -m runtime/420compliance > runtime-inventory.txt
+  go version -m maintenance/420compliance-maintain > maintenance-inventory.txt
+  go version -m maintenance/420compliance-recover > recovery-inventory.txt
+)
 mkdir "$out/deployment"
 cp services/complianceauth/deploy/r14-{render.py,release.schema.json,runtime.schema.json,monitor.example.json} "$out/deployment/"
 # Canonical staging bytes with no local timestamps in the package manifest.
-find "$out" -type f -exec touch -d "@$SOURCE_DATE_EPOCH" {} +
 (cd "$out"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+# Normalize all staging timestamps after writing manifests, including directories.
+find "$out" -depth -exec touch -d "@$SOURCE_DATE_EPOCH" {} +

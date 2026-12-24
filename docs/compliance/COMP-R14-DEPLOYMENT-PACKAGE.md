@@ -23,3 +23,7 @@ The separate maintenance monitor reads the existing eight C077 observations thro
 ## Qualification boundary
 
 Focused tests validate renderer rejection and inert manifests, health probes, real isolated strict PostgreSQL migration and monitoring, existing recovery/operational runtime dependency paths, deterministic staging bytes, actual image build, immutable IDs, hardened non-root container lifecycle and applicable image scans. Live provider commissioning, registry publication, actual CNI/CSI, live signed authority, external alert delivery, capacity and legal/security approvals remain C09/C10. No claim of production activation.
+
+## Reproducibility correction
+
+Original run 51499871556 passed all seven focused Go tests and two manifest tests. The staging checksum comparison failed at line six (maintenance-inventory.txt); absolute binary filenames emitted by go version -m make otherwise identical metadata directory-dependent. Relative-path invocation preserves the entire inventory while canonicalizing its filename. Normalize file and directory timestamps after writing all manifests. Corrective qualification is packaging-only: no repeated PostgreSQL or application test jobs. Preserve both staging checksums and the comparison report before the comparison gate. Retain original failure evidence.

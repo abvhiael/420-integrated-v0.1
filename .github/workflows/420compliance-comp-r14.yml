@@ -19,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deployment:
+    if: ${{ !contains(github.event.head_commit.message, '[comp-r14-packaging-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     services:
@@ -113,16 +114,67 @@ jobs:
           (p/"deployment-tests.json").write_text(json.dumps(sorted(expected),indent=2)+"\n")
           PY
           PYTHONDONTWRITEBYTECODE=1 python3 services/complianceauth/deploy/r14-render_test.py 2>&1 | tee "$COMP_R14_OUT/manifest-tests.txt"
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R14_OUT"
+          cd "$COMP_R14_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r14-deployment-tests-${{ github.sha }}
+          path: /tmp/comp-r14/
+          if-no-files-found: error
+          retention-days: 30
+
+  packaging:
+    needs: deployment
+    if: ${{ always() && (needs.deployment.result == 'success' || (needs.deployment.result == 'skipped' && contains(github.event.head_commit.message, '[comp-r14-packaging-only]'))) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R14_OUT: /tmp/comp-r14
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact candidate and checksummed toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R14_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R14_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth cmd/420compliance cmd/420compliance-recover cmd/420compliance-maintain go.mod go.sum .github/workflows/420compliance-comp-r14.yml > "$COMP_R14_OUT/source-tree.txt"
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.5.linux-amd64.tar.gz -o /tmp/r03-go.tar.gz
+          printf '%s  %s\n' '174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91' /tmp/r03-go.tar.gz | sha256sum -c -
+          mkdir /tmp/r03-toolchain
+          tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
+          echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
       - name: Reproducible release contexts and hardened container qualification
         run: |
           set -euo pipefail
           bash services/complianceauth/deploy/r14-package.sh /tmp/r14-release-a
           bash services/complianceauth/deploy/r14-package.sh /tmp/r14-release-b
+          cp /tmp/r14-release-a/SHA256SUMS "$COMP_R14_OUT/release-a-checksums.txt"
+          cp /tmp/r14-release-b/SHA256SUMS "$COMP_R14_OUT/release-b-checksums.txt"
+          diff -u "$COMP_R14_OUT/release-a-checksums.txt" "$COMP_R14_OUT/release-b-checksums.txt" > "$COMP_R14_OUT/reproducibility-diff.txt"
           cmp /tmp/r14-release-a/SHA256SUMS /tmp/r14-release-b/SHA256SUMS
+          echo COMP_R14_REPRODUCIBLE_CONTEXTS_PASS
           cp /tmp/r14-release-a/{SHA256SUMS,migration-inventory.json,implementation-sha.txt,runtime-inventory.txt,maintenance-inventory.txt,recovery-inventory.txt} "$COMP_R14_OUT/"
           cp "$COMP_R14_OUT/SHA256SUMS" "$COMP_R14_OUT/release-context-checksums.txt"
           rm "$COMP_R14_OUT/SHA256SUMS"
           export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+          # Fetch the exact already approved base once, before offline builds.
+          docker pull postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
           for target in runtime maintenance; do
             docker build --network=none --build-arg "REVISION=$EXPECTED_SHA" --build-arg "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH" -t "comp-r14-$target:$EXPECTED_SHA" "/tmp/r14-release-a/$target"
             docker image inspect "comp-r14-$target:$EXPECTED_SHA" > "$COMP_R14_OUT/$target-image-inspect.json"

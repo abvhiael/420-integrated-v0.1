@@ -281,5 +281,174 @@
     "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
     "merged_sha": "c50b88a0948ad03cc623a1522b0d6a45fcc0d03b",
     "pr": 1766
+  },
+  "repository_browser": {
+    "milestone": "COMP-R12",
+    "status": "CLOSED_REPOSITORY_SCOPE_ONLY",
+    "acceptance_register": "docs/compliance/qualification/COMP-R12-acceptance.json",
+    "qualified_sha": "dca9b419109112ad5f7afd6ff0f3795552aa73f3",
+    "archive_commit": "e2889cc0490a0bc216ef1a4a07cbe06201f9b1cc",
+    "pr": 1767,
+    "merged_sha": "29b2f208c8d88e4250a480f914ea50d973d6204b",
+    "external_authority_acceptance": "OPEN",
+    "release_permission": false
+  },
+  "repository_security": {
+    "milestone": "COMP-R13",
+    "status": "CLOSED_REPOSITORY_SCOPE_ONLY",
+    "acceptance_register": "docs/compliance/qualification/COMP-R13-acceptance.json",
+    "qualified_sha": "492eaee8feb8c4ac008e229343333cc32d4a5d22",
+    "archive_commit": "95b7886610e77f355945a1ce9f63b0334d7f823d",
+    "pr": 1768,
+    "merged_sha": "f02ae7431e834cf7e6c06fc9776ef8c8ca4e0cb8",
+    "external_authority_acceptance": "OPEN",
+    "release_permission": false
+  },
+  "repository_deployment": {
+    "milestone": "COMP-R14",
+    "status": "CLOSED_REPOSITORY_SCOPE_ONLY",
+    "acceptance_register": "docs/compliance/qualification/COMP-R14-acceptance.json",
+    "qualified_sha": "60af41e8c5728ca6114a90c44dfcce16adcfe76b",
+    "archive_commit": "160ecc66ac76d1da2e1cc6c2b0dca082890c9c3c",
+    "pr": 1769,
+    "merged_sha": "34cb08aab466e6e046c4301e88205faf560ead53",
+    "external_authority_acceptance": "OPEN",
+    "release_permission": false
+  },
+  "repository_unified": {
+    "milestone": "COMP-R15",
+    "status": "CLOSED_REPOSITORY_SCOPE_ONLY",
+    "acceptance_register": "docs/compliance/qualification/COMP-R15-acceptance.json",
+    "qualified_sha": "e862e45e680b1f710a5c96ee7807242f450898bc",
+    "archive_commit": "93622f2dab97005d90d7420c43ea24e159c3afb8",
+    "pr": 1770,
+    "merged_sha": "21a980e0ffc2e2d81025423e32f4a7d9fdb58b0f",
+    "external_authority_acceptance": "OPEN",
+    "release_permission": false
+  },
+  "repository_final_freeze": {
+    "milestone": "COMP-R16",
+    "status": "CLOSED_CONTROLLED_REPOSITORY_FINAL_FREEZE_SCOPE",
+    "prior_qualified_baseline": "3c04f71ab09ad77e11839e855824518041d36f10",
+    "prior_evidence_archive": "93622f2dab97005d90d7420c43ea24e159c3afb8",
+    "acceptance_register": "docs/compliance/qualification/COMP-R16-acceptance.json",
+    "production_enabled": false,
+    "release_permission": false,
+    "qualified_implementation_sha": "da1cb8c2adf8cc3b6b71f7241d5880cbad344cc5",
+    "qualified_tree": "998d33322c337c782d8e83a123fb8987b9a60602",
+    "archive_commit": "28bd6e9cb8331bb587da21809501f49fb7cfe690",
+    "freeze_run": 51523561465,
+    "physical_run": 51518418038,
+    "remaining_canonical_gates": 18,
+    "pr": 1771,
+    "merged_sha": "90534a6c51bdd91405ea454ba8c9d6aef90b2993",
+    "reviewed_head_sha": "7a64b16dc1eb709c20fd4452908c2a66b8eb00e2",
+    "verified_pr_files": 10
+  },
+  "canonical_gate_dispositions": [
+    {
+      "step": "C09.1",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C09.2",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C09.3",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C09.4",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C09.5",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C09.6",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C09.7",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C09.8",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C09.9",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C09.10",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C10.1",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C10.2",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C10.3",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C10.4",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C10.5",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C10.6",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C10.7",
+      "status": "OPEN",
+      "release_permission": false
+    },
+    {
+      "step": "C10.8",
+      "status": "OPEN",
+      "release_permission": false
+    }
+  ],
+  "pre_testnet_remediation_programme": {
+    "status": "CLOSED_CONTROLLED_REPOSITORY_SCOPE",
+    "milestones_qualified": 16,
+    "prior_criteria_reconciled": 172,
+    "original_findings_reconciled": 17,
+    "next_canonical_step": "C09.1",
+    "production_enabled": false,
+    "release_permission": false,
+    "milestones_closed": 16,
+    "qualified_implementation_sha": "da1cb8c2adf8cc3b6b71f7241d5880cbad344cc5",
+    "pr": 1771,
+    "merged_sha": "90534a6c51bdd91405ea454ba8c9d6aef90b2993",
+    "closed_on": "2026-12-24"
   }
 }

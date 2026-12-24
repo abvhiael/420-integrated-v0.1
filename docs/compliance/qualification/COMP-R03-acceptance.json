@@ -2,7 +2,7 @@
   "schema": "420compliance-comp-r03-acceptance/v1",
   "milestone": "COMP-R03",
   "scope": "REPOSITORY_EXECUTABLE_RUNTIME_COMPOSITION",
-  "status": "QUALIFIED_FOR_REPOSITORY_MERGE",
+  "status": "CLOSED_CONTROLLED_REPOSITORY_RUNTIME_SCOPE",
   "production_code_sha": "d8765540ca08380e06313c355ce8816f0cef4e6f",
   "supplement_qualified_sha": "aeebcdf9b96160d6d257b675fe1b5d102a8d6e89",
   "source_inheritance": "Supplement changes only test and workflow (plus temporary archive workflow); all production source, public assets, deployment package and module inputs unchanged.",
@@ -186,5 +186,14 @@
       51382344934
     ],
     "scope_note": "Initial broad C051 prefix also selected C0510 Pay/Wallet boundary; not repeated. External Cloudflare Workers Builds automatically triggered on branch pushes; no connected cancellation capability. No ResourceProtocol, 8A8 or unrelated GitHub Actions suites."
+  },
+  "pre_closeout_status": "QUALIFIED_FOR_REPOSITORY_MERGE",
+  "closeout": {
+    "pr": 1755,
+    "merged_sha": "d8cf4ebe36e18f60b87617de35aa47c917588c06",
+    "reviewed_head_sha": "6a21c5e4d74478a7c2564d333b76b823a88f9e8f",
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
+    "historical_status_reconciled_by": "COMP-R16",
+    "production_release": false
   }
 }

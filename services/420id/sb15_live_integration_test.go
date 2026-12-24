@@ -148,7 +148,7 @@ func TestSB15ActualLive(t *testing.T){
  upload(host,room,token,1,segment,200);upload(host,room,token,1,segment,200);upload(host,room,token,1,append(append([]byte{},segment...),1),409)
  get(live+"/"+room+"/segments/1",other,403)
  media:=get(live+"/"+room+"/segments/1",viewer,200);if media.Header().Get("Content-Type")!="video/webm"||len(media.Body.Bytes())<4{t.Fatal("real visual playback")}
- normalized:=append([]byte{},media.Body.Bytes()...);var digest string;var count int;if e=admin.QueryRow("SELECT digest FROM shutterbud.live_segments WHERE room=$1 AND seq=1",room).Scan(&digest);e!=nil||digest!=fmt.Sprintf("%x",sha256.Sum256(normalized)){t.Fatal("recorded bytes mismatch",e)}
+ normalized:=append([]byte{},media.Body.Bytes()...);var digest string;if e=admin.QueryRow("SELECT digest FROM shutterbud.live_segments WHERE room=$1 AND seq=1",room).Scan(&digest);e!=nil||digest!=fmt.Sprintf("%x",sha256.Sum256(normalized)){t.Fatal("recorded bytes mismatch",e)}
  revoked.Store(true);upload(host,room,token,2,segment,403);cmd(host,room,"heartbeat",token,nil,403);revoked.Store(false)
  outage.Store(true);get(live+"/"+room+"/segments/1",viewer,403);outage.Store(false)
  cmd(viewer,room,"chat","",map[string]any{"message":"Audience hello"},200)

@@ -15,6 +15,10 @@ interface IPosNativePolicy420 {
     function nativeAcceptedAssetsHash() external view returns (bytes32);
 }
 
+interface IInvoiceCheckoutGuard420 {
+    function validateCheckout(bytes32 invoiceId) external view;
+}
+
 contract InvoiceRegistry420 is GenesisResidentAccess420 {
     enum Mode { SINGLE_USE, MULTI_USE, PARTIAL_PAYMENT }
     enum Acceptance { FAST, FINALIZED, HIGH_VALUE }
@@ -46,6 +50,63 @@ contract InvoiceRegistry420 is GenesisResidentAccess420 {
     mapping(bytes32 => Invoice) private _invoices;
     mapping(bytes32 => uint256) public paidAmount;
     mapping(bytes32 => bool) public closed;
+
+    // Optional, governance-approved application guard. Ordinary Pay invoices remain unchanged.
+    struct GuardedInvoice {
+        address guard;
+        bytes32 codeHash;
+        address merchant;
+        address payer;
+        address asset;
+        uint256 amount;
+    }
+    event InvoiceGuardApproved(address indexed guard, bytes32 codeHash);
+    event GuardedInvoiceReserved(bytes32 indexed invoiceId, address indexed guard, address indexed payer);
+    event GuardedInvoiceCancelled(bytes32 indexed invoiceId);
+
+    function setInvoiceGuard(address guard, bool approved) external {
+        _requireGenesisGovernance(PayIds420.ACTION_CONFIGURE);
+        require(guard != address(0) && (!approved || guard.code.length != 0), "invoice guard");
+        approvedInvoiceGuards[guard] = approved ? guard.codehash : bytes32(0);
+        emit InvoiceGuardApproved(guard, approvedInvoiceGuards[guard]);
+    }
+
+    function reserveGuardedInvoice(bytes32 invoiceId, address merchant, address payer, address asset, uint256 amount)
+        external
+    {
+        _requireOperational(PayIds420.ACTION_CREATE_INVOICE, ISystemSafety420.ActionClass.NORMAL_ONLY, Types420.Direction.INBOUND);
+        bytes32 hash = approvedInvoiceGuards[msg.sender];
+        require(hash != bytes32(0) && msg.sender.codehash == hash, "unapproved invoice guard");
+        require(invoiceId != bytes32(0) && merchant != address(0) && payer != address(0) && amount != 0, "guard terms");
+        require(guardedInvoices[invoiceId].guard == address(0) && _invoices[invoiceId].merchant == address(0)
+            && !closed[invoiceId], "guard invoice exists");
+        guardedInvoices[invoiceId] = GuardedInvoice(msg.sender, hash, merchant, payer, asset, amount);
+        emit GuardedInvoiceReserved(invoiceId, msg.sender, payer);
+    }
+
+    function isGuardedInvoice(bytes32 invoiceId) external view returns (bool) {
+        return guardedInvoices[invoiceId].guard != address(0);
+    }
+
+    function cancelGuardedInvoice(bytes32 invoiceId) external {
+        _requireOperational(PayIds420.ACTION_CREATE_INVOICE, ISystemSafety420.ActionClass.SAFE_WHEN_PAUSED, Types420.Direction.NONE);
+        GuardedInvoice memory g = guardedInvoices[invoiceId];
+        require(g.guard == msg.sender && msg.sender.codehash == g.codeHash
+            && approvedInvoiceGuards[msg.sender] == g.codeHash, "invoice guard");
+        require(paidAmount[invoiceId] == 0, "invoice already paid");
+        closed[invoiceId] = true;
+        emit GuardedInvoiceCancelled(invoiceId);
+        emit InvoiceClosed(invoiceId);
+    }
+
+    function validateGuardedCheckout(bytes32 invoiceId, address payer, address asset, uint256 amount) public view {
+        GuardedInvoice memory g = guardedInvoices[invoiceId];
+        if (g.guard == address(0)) return;
+        require(g.codeHash != bytes32(0) && g.guard.codehash == g.codeHash
+            && approvedInvoiceGuards[g.guard] == g.codeHash, "invoice guard revoked");
+        require(payer == g.payer && asset == g.asset && amount == g.amount, "guard checkout terms");
+        IInvoiceCheckoutGuard420(g.guard).validateCheckout(invoiceId);
+    }
 
     event InvoiceCreated(
         bytes32 indexed invoiceId,
@@ -118,6 +179,8 @@ contract InvoiceRegistry420 is GenesisResidentAccess420 {
     }
 
     mapping(bytes32 => PosTerms) public posTerms;
+    mapping(address => bytes32) public approvedInvoiceGuards;
+    mapping(bytes32 => GuardedInvoice) public guardedInvoices;
 
     function createPosInvoice(
         bytes32 invoiceId, bytes32 merchantId, bytes32 locationId, uint256 subtotal,
@@ -146,7 +209,17 @@ contract InvoiceRegistry420 is GenesisResidentAccess420 {
             ISystemSafety420.ActionClass.NORMAL_ONLY,
             Types420.Direction.INBOUND
         );
-        require(invoiceId != bytes32(0) && _invoices[invoiceId].merchant == address(0), "invalid/exists");
+        require(invoiceId != bytes32(0) && _invoices[invoiceId].merchant == address(0) && !closed[invoiceId], "invalid/exists");
+        GuardedInvoice memory g = guardedInvoices[invoiceId];
+        if (g.guard != address(0)) {
+            require(i.merchant == g.merchant && i.amount == g.amount && i.currency == CURRENCY_420
+                && i.mode == Mode.SINGLE_USE && i.acceptance != Acceptance.FAST && !i.partialPayments
+                && i.settlementPlanHash == bytes32(0), "guard invoice terms");
+            MerchantRegistry420 merchants = MerchantRegistry420(_resolveRequired(PayIds420.MERCHANT_REGISTRY));
+            (address controller,,,, bool active,) = merchants.merchants(i.merchantId);
+            require(active && controller == g.merchant, "guard merchant");
+            validateGuardedCheckout(invoiceId, g.payer, g.asset, g.amount);
+        }
         require(i.amount > 0 && i.expiresAt > block.timestamp, "amount/expiry");
         require(i.refundUntil >= i.expiresAt, "refund window");
         require(i.quoteMaxSlippageBps <= 42, "slippage cap");
@@ -175,6 +248,7 @@ contract InvoiceRegistry420 is GenesisResidentAccess420 {
     function isClosed(bytes32 invoiceId) external view returns (bool) { return closed[invoiceId]; }
 
     function markPaid(bytes32 invoiceId, uint256 amount) external {
+        require(guardedInvoices[invoiceId].guard == address(0), "guarded invoice requires atomic checkout");
         _requireGenesisGovernance(PayIds420.ACTION_MARK_PAID);
         _requireOperational(
             PayIds420.ACTION_MARK_PAID,
@@ -185,6 +259,16 @@ contract InvoiceRegistry420 is GenesisResidentAccess420 {
     }
 
     function applyCheckoutPayment(bytes32 invoiceId, uint256 amount) external {
+        require(guardedInvoices[invoiceId].guard == address(0), "guard checkout terms required");
+        _applyCheckout(invoiceId, amount);
+    }
+
+    function applyCheckoutPaymentFor(bytes32 invoiceId, address payer, address asset, uint256 amount) external {
+        validateGuardedCheckout(invoiceId, payer, asset, amount);
+        _applyCheckout(invoiceId, amount);
+    }
+
+    function _applyCheckout(bytes32 invoiceId, uint256 amount) private {
         require(msg.sender == _resolveRequired(PayIds420.PAYMENT_ROUTER), "checkout router");
         _requireOperational(
             PayIds420.ACTION_MARK_PAID, ISystemSafety420.ActionClass.NORMAL_ONLY, Types420.Direction.INBOUND

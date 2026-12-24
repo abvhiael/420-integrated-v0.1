@@ -1,0 +1,21 @@
+{
+  "SHA256SUMS": "cab96020e5e97b6c30e7767ecd727db1d39ae70a4934ca47002075d7d8b6ca81",
+  "checkout.txt": "e14b09b64df3210923342e77555bf1fbf9ef1971d93bc23693f2e30df0656d4a",
+  "qualified-implementation.txt": "9e24fefd4c9842cfb9608eea4060214603bcc4f890e75fd099c0ad68f919a13c",
+  "residents-a/anvil.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "residents-a/constructor-receipts.json": "302189fc15caed4aa14ddef6a73ce4d760ba458a44599fccdc05df6bd1ad07da",
+  "residents-a/contracts.json": "6ea1ca539f8680b0fd70fc5d2d13cb4184e23c4d2cd95ab4235340a3d77c4967",
+  "residents-a/current-v3-anvil.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "residents-a/historical-reconciliation.json": "f1511dd31c735cc8b80adcc87883cc36d63a4be0e0f99e8e6a36bc8dbd6ecdc2",
+  "residents-a/manifest.json": "e777a2b934b1e5015392442829086eb171c66b55ece2f871f00ac9aea0a7a628",
+  "residents-b/anvil.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "residents-b/constructor-receipts.json": "bf57bb935343f6406046e3266e56c7bcee32356e2483afbdbb8b5ea821446637",
+  "residents-b/contracts.json": "6ea1ca539f8680b0fd70fc5d2d13cb4184e23c4d2cd95ab4235340a3d77c4967",
+  "residents-b/current-v3-anvil.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "residents-b/historical-reconciliation.json": "f1511dd31c735cc8b80adcc87883cc36d63a4be0e0f99e8e6a36bc8dbd6ecdc2",
+  "residents-b/manifest.json": "e777a2b934b1e5015392442829086eb171c66b55ece2f871f00ac9aea0a7a628",
+  "token/local-rehearsal-a.json": "b3ad090704cb4325ad063c916741e54f66f25088154bbc214459fbaa25724e56",
+  "token/local-rehearsal-b.json": "b3ad090704cb4325ad063c916741e54f66f25088154bbc214459fbaa25724e56",
+  "token/qualification.json": "1b125d8354550ced9fb4d2f255856ba40da028cff92aa71f1b62049a89c65c7d",
+  "token/release-bundle.json": "eb4033ec2984ee49c157a0ef2c6c42580576867a92b432b05251803eea48aa61"
+}

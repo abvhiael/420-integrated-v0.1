@@ -86,6 +86,7 @@ contract CanonicalPayQuote420 is GenesisResidentAccess420, IFeeQuote420 {
         public view returns (NativeQuote memory q)
     {
         InvoiceTerms memory i = _invoiceTerms(invoiceId, payer, payerNonce, quotedAt);
+        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).validateGuardedCheckout(invoiceId, payer, address(0), i.amount);
         require(i.settlementPlan == bytes32(0) && i.tipPolicy == bytes32(0), "unsupported invoice policy");
         require(i.currency == bytes3("420") && i.assetPolicy == nativeAcceptedAssetsHash, "native asset");
         _canonicalSettlementAsset(address(0));
@@ -109,6 +110,7 @@ contract CanonicalPayQuote420 is GenesisResidentAccess420, IFeeQuote420 {
         bytes32 invoiceId, address payer, uint256 payerNonce, uint64 quotedAt, NativePolicy calldata policy
     ) public view returns (NativeQuote memory q) {
         InvoiceTerms memory i = _invoiceTerms(invoiceId, payer, payerNonce, quotedAt);
+        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).validateGuardedCheckout(invoiceId, payer, address(0), i.amount);
         require(i.currency == bytes3("420") && i.assetPolicy == nativeAcceptedAssetsHash, "native asset");
         _canonicalSettlementAsset(address(0));
         SettlementRouter420(_resolveRequired(PayIds420.SETTLEMENT_ROUTER))
@@ -140,6 +142,7 @@ contract CanonicalPayQuote420 is GenesisResidentAccess420, IFeeQuote420 {
 
     function quoteConversion(ConversionRequest memory r) public view returns (ConversionQuote memory q) {
         InvoiceTerms memory i = _invoiceTerms(r.invoiceId, r.payer, r.payerNonce, r.quotedAt);
+        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).validateGuardedCheckout(r.invoiceId, r.payer, r.settlementAsset, i.amount);
         require(i.settlementPlan == bytes32(0) && i.tipPolicy == bytes32(0), "unsupported invoice policy");
         require(r.inputAsset != address(0) && r.settlementAsset != address(0) && r.inputAsset != r.settlementAsset,
             "conversion pair");
@@ -159,6 +162,10 @@ contract CanonicalPayQuote420 is GenesisResidentAccess420, IFeeQuote420 {
         (uint256 output, uint256 impact) =
             IPaySwapPool420(pool).quoteCanonicalSwap(r.inputAsset, r.settlementAsset, r.maxInput);
         require(output >= r.minOutput && impact <= i.maxSlippageBps, "conversion price");
+        // A guarded invoice binds the exact settlement output, not merely a minimum.
+        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).validateGuardedCheckout(
+            r.invoiceId, r.payer, r.settlementAsset, output
+        );
         uint256 fee = r.maxInput * IPaySwapPool420(pool).feeBps() / 10_000;
         q.swap = ICanonicalSettlement420.Quote({
             quoteId: keccak256(abi.encode(address(this), block.chainid, i.root, pool, pool.codehash, r, output, impact, fee)),

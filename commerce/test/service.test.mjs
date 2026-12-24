@@ -103,7 +103,7 @@ test('reservation failure, included payment, forged receipt and unrelated order 
   f.orders.set(attempt.orderId,order);const pending=await f.service.status(buyer.address,attempt.attemptId);assert.equal(pending.state,'MERCHANT_INVOICE_PENDING');assert.equal(pending.paid,false);
   order.buyer=attacker.address.toLowerCase();await rejects(()=>f.service.status(buyer.address,attempt.attemptId),'order_correlation');order.buyer=buyer.address.toLowerCase();
   await rejects(()=>f.service.status(attacker.address,attempt.attemptId),'forbidden');
-  f.invoices.set(b32(900),{active:true,merchantId:b32(1),merchant:seller.address.toLowerCase(),amount:'100',currency:'0x343230',mode:'0',acceptance:'1',partialPayments:false,expiresAt:'0'});
+  f.invoices.set(b32(900),{active:true,merchantId:b32(1),merchant:seller.address.toLowerCase(),amount:'100',currency:'0x343230',mode:'0',acceptance:'1',partialPayments:false,expiresAt:String(NOW/1000+1000)});
   assert.equal((await f.service.status(buyer.address,attempt.attemptId)).state,'PAYMENT_SIGNATURE_REQUIRED');
   order.status='2';order.paymentRef=b32(901);const payment={invoiceId:b32(900),payer:buyer.address.toLowerCase(),merchant:seller.address.toLowerCase(),settlementAsset:order.paymentAsset,settlementAmount:'100',receiptHash:b32(55),status:'2',refundedAmount:'0',tipAmount:'0'};f.payments.set(b32(901),payment);
   await rejects(()=>f.service.status(buyer.address,attempt.attemptId),'payment_finality');payment.status='5';assert.equal((await f.service.status(buyer.address,attempt.attemptId)).paid,true);
@@ -126,4 +126,13 @@ test('unknown ancestry halt blocks all merchant and checkout sensitive writes',a
   const f=setup();t.after(()=>f.close());const {store}=await published(f);f.db.run('UPDATE projection_checkpoints SET halted=1');
   await rejects(()=>f.service.branding(seller.address,store.store_id,{version:1,theme:'default',description:'no'}),'projection_halted');
   f.db.run('UPDATE projection_checkpoints SET halted=0');f.setOutage(true);await assert.rejects(()=>f.service.branding(seller.address,store.store_id,{version:1,theme:'default',description:'no'}));assert.equal(f.db.get('SELECT version FROM store_branding').version,1);
+});
+
+test('HSM-R04 settled-but-unreported payment disables a second checkout and provides zero-value recovery intent',async t=>{
+ const f=setup();t.after(()=>f.close());const {attempt,order}=await checkout(f);
+ f.orders.set(attempt.orderId,order);
+ f.invoices.set(b32(900),{active:true,merchantId:b32(1),merchant:seller.address.toLowerCase(),amount:'100',currency:'0x343230',mode:'0',acceptance:'1',partialPayments:false,expiresAt:String(NOW/1000+1000)});
+ f.payments.set(b32(901),{invoiceId:b32(900),payer:buyer.address.toLowerCase(),merchant:seller.address.toLowerCase(),settlementAsset:order.paymentAsset,settlementAmount:'100',receiptHash:b32(55),status:'5',refundedAmount:'0',tipAmount:'0'});
+ const result=await f.service.status(buyer.address,attempt.attemptId);
+ assert.equal(result.state,'PAYMENT_REPORT_PENDING');assert.equal(result.paymentAllowed,false);assert.equal(result.paid,false);assert.equal(result.reserved,true);assert.equal(result.recoveryIntent.method,'reconcilePayment');assert.deepEqual(result.recoveryIntent.args,[attempt.orderId]);
 });

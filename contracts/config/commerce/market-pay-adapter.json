@@ -5,13 +5,26 @@
   "deploymentStatus": "PROPOSED_UNDEPLOYED",
   "canonicalServiceId": null,
   "genesisMembershipChange": false,
-  "constructorDependencies": ["OrderRegistry420", "PaymentRegistry420", "InvoiceRegistry420", "MerchantRegistry420"],
-  "authorization": "Existing MarketPolicyRegistry420 governance must approve the deployed reporter for each intended adapter ID",
+  "constructorDependencies": [
+    "OrderRegistry420",
+    "PaymentRegistry420",
+    "InvoiceRegistry420",
+    "MerchantRegistry420"
+  ],
+  "authorization": "Existing MarketPolicyRegistry420 governance must approve reporter with canonical 420/service/pay/v1 service ID, and Pay governance must approve exact adapter code hash using InvoiceRegistry420.setInvoiceGuard before order creation",
   "invoiceCurrency": "420",
   "invoiceMode": "SINGLE_USE",
   "paymentAcceptance": "SETTLED",
   "partialRefundMarketTransition": false,
   "refundDeliveryAuthority": "Active Registry-bound RefundManager420 for the same PaymentRegistry420",
   "fullRefundMarketTransition": "AUTHORIZED_AND_FULLY_DELIVERED",
-  "liveQualification": "COM-8"
+  "liveQualification": "COM-8; no live release or migration asserted",
+  "checkoutAuthority": "Canonical PaymentRouter420 invoice checkout, with guarded invoice reservation, exact payer/merchant/asset/amount, single use, finalized acceptance, no principal split",
+  "settlementDependencyBindings": [
+    "PaymentRouter420",
+    "CanonicalPayQuote420",
+    "SettlementRouter420"
+  ],
+  "cancellation": "OrderRegistry420 atomically tombstones guarded invoice before release; paid or in-flight payout cannot be cancelled",
+  "recovery": "Permissionless reconcilePayment(orderId) derives payment ID from canonical checkoutPaymentForInvoice; fully delivered refund may reconcile before first Market report"
 }

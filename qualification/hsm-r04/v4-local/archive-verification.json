@@ -1,0 +1,13 @@
+{
+  "kind": "v4-local",
+  "run": 51662489519,
+  "job": 159694888628,
+  "head_sha": "ca1f05e9f7f57aa3c5b8b635225f4ac0705816c1",
+  "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+  "artifact": 17800340556,
+  "sha256": "0da10f66bc3f050ef1f65935901f11891981aa5208e8b5821145ee5168139b22",
+  "git_blob": "f7e9f09dea556b8c0f05976230f02ed12e9c9c0b",
+  "job_conclusion": "success",
+  "workflow_conclusion": "success",
+  "member_count": 19
+}

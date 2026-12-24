@@ -26,6 +26,7 @@ interface IListingRegistry420 {
 }
 
 interface IMarketSettlementPolicy420 {
+    function settlementAdapters(bytes32 adapterId) external view returns (address, bytes32, bytes32, bool);
     function policyActive(bytes32 policyId) external view returns (bool);
     function settlementAdapterActive(bytes32 adapterId) external view returns (bool);
     function isSettlementReporter(bytes32 adapterId, address reporter) external view returns (bool);
@@ -35,6 +36,12 @@ interface IInventoryReservation420 {
     function reserve(bytes32 orderId, bytes32 listingId, uint32 listingRevision, uint256 quantity) external;
     function release(bytes32 orderId) external;
     function consume(bytes32 orderId) external;
+}
+
+interface IMarketPayOrderGuard420 {
+    function bindOrder(bytes32 orderId) external;
+    function cancelOrderInvoice(bytes32 orderId) external;
+    function assertFulfillable(bytes32 orderId) external view;
 }
 
 contract OrderRegistry420 is I420System {
@@ -62,12 +69,17 @@ contract OrderRegistry420 is I420System {
     IInventoryReservation420 public immutable inventoryReservation;
 
     mapping(bytes32 => Order) public orders;
+    // Existing Order tuple and enum stay stable. Canonical Pay orders pin their guard at creation.
+    bytes32 private constant PAY_SERVICE = keccak256("420/service/pay/v1");
+    mapping(bytes32 => address) public orderGuard;
+    mapping(bytes32 => bytes32) public orderGuardCodeHash;
 
     error InvalidRegistry(); error InvalidOrderId(); error OrderExists(); error UnknownListing();
     error ListingInactive(); error InvalidRevision(); error InvalidQuantity(); error InvalidAmount();
     error InvalidPaymentAsset(); error UnknownOrder(); error NotBuyer(); error NotSeller();
     error UnauthorizedSettlementReporter(); error InvalidState(); error InvalidReference();
     error InactivePolicy(); error InactiveSettlementAdapter(); error InvalidCancellationBatch();
+    error InvalidOrderGuard();
 
     event OrderCreated(bytes32 indexed orderId, bytes32 indexed listingId, uint32 indexed listingRevision, address buyer, address seller, uint256 quantity, address paymentAsset, uint256 totalAmount, bytes32 settlementAdapterId);
     event PaymentRecorded(bytes32 indexed orderId, bytes32 indexed paymentRef);
@@ -116,6 +128,13 @@ contract OrderRegistry420 is I420System {
 
         uint64 nowTs = uint64(block.timestamp);
         orders[orderId] = Order({listingId: listingId, listingRevision: listingRevision, buyer: msg.sender, seller: listing.seller, quantity: quantity, paymentAsset: paymentAsset, totalAmount: totalAmount, settlementAdapterId: listing.settlementAdapterId, paymentRef: bytes32(0), fulfillmentHash: bytes32(0), disputeHash: bytes32(0), status: Status.CREATED, createdAt: nowTs, updatedAt: nowTs});
+        (address adapter, bytes32 serviceId,,) = policyRegistry.settlementAdapters(listing.settlementAdapterId);
+        if (serviceId == PAY_SERVICE) {
+            if (adapter.code.length == 0) revert InvalidOrderGuard();
+            orderGuard[orderId] = adapter;
+            orderGuardCodeHash[orderId] = adapter.codehash;
+            IMarketPayOrderGuard420(adapter).bindOrder(orderId);
+        }
         emit OrderCreated(orderId, listingId, listingRevision, msg.sender, listing.seller, quantity, paymentAsset, totalAmount, listing.settlementAdapterId);
     }
 
@@ -124,6 +143,8 @@ contract OrderRegistry420 is I420System {
         if (order.status != Status.CREATED) revert InvalidState();
         if (paymentRef == bytes32(0)) revert InvalidReference();
         if (!policyRegistry.isSettlementReporter(order.settlementAdapterId, msg.sender)) revert UnauthorizedSettlementReporter();
+        if (orderGuard[orderId] != address(0) && (msg.sender != orderGuard[orderId]
+            || msg.sender.codehash != orderGuardCodeHash[orderId])) revert InvalidOrderGuard();
         order.paymentRef = paymentRef; order.status = Status.PAID; order.updatedAt = uint64(block.timestamp);
         emit PaymentRecorded(orderId, paymentRef);
     }
@@ -133,6 +154,7 @@ contract OrderRegistry420 is I420System {
         if (order.seller != msg.sender) revert NotSeller();
         if (order.status != Status.PAID) revert InvalidState();
         if (fulfillmentHash == bytes32(0)) revert InvalidReference();
+        _assertFulfillable(orderId);
         order.fulfillmentHash = fulfillmentHash; order.status = Status.FULFILLED; order.updatedAt = uint64(block.timestamp);
         emit FulfillmentRecorded(orderId, fulfillmentHash);
     }
@@ -141,6 +163,7 @@ contract OrderRegistry420 is I420System {
         Order storage order = _order(orderId);
         if (order.buyer != msg.sender) revert NotBuyer();
         if (order.status != Status.FULFILLED) revert InvalidState();
+        _assertFulfillable(orderId);
         inventoryReservation.consume(orderId);
         order.status = Status.COMPLETED; order.updatedAt = uint64(block.timestamp);
         emit OrderCompleted(orderId);
@@ -168,8 +191,21 @@ contract OrderRegistry420 is I420System {
         }
     }
 
+    function _assertFulfillable(bytes32 orderId) private view {
+        address guard = orderGuard[orderId];
+        if (guard != address(0)) {
+            if (guard.codehash != orderGuardCodeHash[orderId]) revert InvalidOrderGuard();
+            IMarketPayOrderGuard420(guard).assertFulfillable(orderId);
+        }
+    }
+
     function _cancel(bytes32 orderId, Order storage order) private {
         if (order.status != Status.CREATED) revert InvalidState();
+        address guard = orderGuard[orderId];
+        if (guard != address(0)) {
+            if (guard.codehash != orderGuardCodeHash[orderId]) revert InvalidOrderGuard();
+            IMarketPayOrderGuard420(guard).cancelOrderInvoice(orderId);
+        }
         inventoryReservation.release(orderId);
         order.status = Status.CANCELLED; order.updatedAt = uint64(block.timestamp);
         emit OrderCancelled(orderId);
@@ -189,6 +225,8 @@ contract OrderRegistry420 is I420System {
         if (order.status != Status.DISPUTED && order.status != Status.PAID && order.status != Status.FULFILLED) revert InvalidState();
         if (refundRef == bytes32(0)) revert InvalidReference();
         if (!policyRegistry.isSettlementReporter(order.settlementAdapterId, msg.sender)) revert UnauthorizedSettlementReporter();
+        if (orderGuard[orderId] != address(0) && (msg.sender != orderGuard[orderId]
+            || msg.sender.codehash != orderGuardCodeHash[orderId])) revert InvalidOrderGuard();
         inventoryReservation.release(orderId);
         order.paymentRef = refundRef; order.status = Status.REFUNDED; order.updatedAt = uint64(block.timestamp);
         emit RefundRecorded(orderId, refundRef);

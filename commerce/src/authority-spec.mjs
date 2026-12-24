@@ -3,14 +3,14 @@
 export const payComponentPreimages=Object.freeze(Object.fromEntries(Object.entries({
  MerchantRegistry420:'MERCHANT_REGISTRY',PaymentRegistry420:'PAYMENT_REGISTRY',
  InvoiceRegistry420:'INVOICE_REGISTRY',RefundManager420:'REFUND_MANAGER',
- PaymentRouter420:'PAYMENT_ROUTER'
+ PaymentRouter420:'PAYMENT_ROUTER',CanonicalPayQuote420:'NATIVE_QUOTE_SOURCE',SettlementRouter420:'SETTLEMENT_ROUTER'
 }).map(([name,suffix])=>[name,'420/APP/420PAY/'+suffix])));
 export const protocolVersions=Object.freeze({
  Registry:4,MarketPolicyRegistry420:1,ListingRegistry420:2,InventoryReservation420:1,
  OrderRegistry420:2,MarketPaySettlementAdapter420:1,
  MerchantRegistry420:Object.freeze([1,0,0]),PaymentRegistry420:Object.freeze([1,0,0]),
  InvoiceRegistry420:Object.freeze([1,0,0]),RefundManager420:Object.freeze([1,0,0]),
- PaymentRouter420:Object.freeze([1,0,0])
+ PaymentRouter420:Object.freeze([1,0,0]),CanonicalPayQuote420:Object.freeze([1,0,0]),SettlementRouter420:Object.freeze([1,0,0])
 });
 export function canonicalVersionResult(name){
  const version=protocolVersions[name];
@@ -29,7 +29,9 @@ export const authorityLinks=Object.freeze([
  ['MarketPaySettlementAdapter420','invoices','InvoiceRegistry420'],
  ['MarketPaySettlementAdapter420','merchants','MerchantRegistry420'],
  ...Object.keys(payComponentPreimages).map(name=>[name,'registry','Registry']),
- ['RefundManager420','paymentRegistry','PaymentRegistry420']
+ ['RefundManager420','paymentRegistry','PaymentRegistry420'],
+ ['PaymentRouter420','settlementRouter','SettlementRouter420'],
+ ['SettlementRouter420','paymentRouter','PaymentRouter420']
 ].map(Object.freeze));
 export const MARKET_DOMAIN_PREIMAGE='420/arbitration/domain/market/v1';
 export const MARKET_ORIGIN_PREIMAGE='420/component/market/v1';

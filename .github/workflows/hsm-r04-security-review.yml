@@ -1,0 +1,39 @@
+name: HSM-R04 targeted callback security review
+on:
+  push:
+    branches: ['implementation/hsm-r04-payment']
+    paths: ['.github/workflows/hsm-r04-security-review.yml','scripts/commerce/qualify-hsm-r04-security.py']
+permissions:
+  contents: read
+jobs:
+  security-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Retain exact qualified production sources
+        run: git diff --exit-code c632e6600926064561e7894909ed6806c52c5e15 HEAD -- contracts/src commerce packages/420-sdk
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check slither-analyzer
+      - name: Execute missing callback regressions and exact static diagnostic reconciliation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r04-security
+          git rev-parse HEAD > artifacts/hsm-r04-security/checkout.txt
+          echo c632e6600926064561e7894909ed6806c52c5e15 > artifacts/hsm-r04-security/qualified-implementation.txt
+          python3 scripts/commerce/qualify-hsm-r04-security.py 2>&1 | tee artifacts/hsm-r04-security/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r04-security-${{ github.sha }}
+          path: artifacts/hsm-r04-security
+          if-no-files-found: error

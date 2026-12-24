@@ -1,0 +1,97 @@
+name: HSM-R04 shared V4 local authority reconciliation
+on:
+  push:
+    branches: ['implementation/hsm-r04-payment']
+    paths: ['.github/workflows/hsm-r04-v4-local.yml','scripts/bridge-audit-12/materialize_v4_local.py']
+permissions:
+  contents: read
+concurrency:
+  group: hsm-r04-v4-local-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  deployment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Install pinned verified Foundry (attempt 1)
+        id: foundry_first
+        continue-on-error: true
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Backoff before verified installation retry
+        if: steps.foundry_first.outcome == 'failure'
+        run: sleep 15
+      - name: Install pinned verified Foundry (attempt 2)
+        if: steps.foundry_first.outcome == 'failure'
+        id: foundry_second
+        continue-on-error: true
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Backoff before final verified installation retry
+        if: steps.foundry_second.outcome == 'failure'
+        run: sleep 30
+      - name: Install pinned verified Foundry (attempt 3)
+        if: steps.foundry_second.outcome == 'failure'
+        id: foundry_third
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - name: Require successful verified installation and exact tool versions
+        env:
+          FIRST: ${{ steps.foundry_first.outcome }}
+          SECOND: ${{ steps.foundry_second.outcome }}
+          THIRD: ${{ steps.foundry_third.outcome }}
+        run: |
+          set -euo pipefail
+          test "$FIRST" = success || test "$SECOND" = success || test "$THIRD" = success
+          for tool in forge cast anvil; do
+            "$tool" --version | tee "$RUNNER_TEMP/$tool-version.txt"
+            grep -Eq "^($tool Version: |$tool )v?1[.]9[.]0([[:space:]]|$|[-+])" "$RUNNER_TEMP/$tool-version.txt" || {
+              echo "Unexpected $tool version"; exit 1;
+            }
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/bridge-audit-12/requirements.txt
+      - name: Independently materialize all fourteen V4 residents twice
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          FOUNDRY_PROFILE: pr
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 scripts/verify-genesis-v4-authority-history.py
+          mkdir -p "$RUNNER_TEMP/v4-consumers"
+          for run in a b; do
+            (cd contracts && forge build src/pay src/swap --force --extra-output storageLayout)
+            SOLC="$HOME/.svm/0.8.24/solc-0.8.24"
+            python3 scripts/bridge-audit-12/package.py build --solc "$SOLC" --output "$RUNNER_TEMP/bridge-$run"
+            python3 scripts/bridge-audit-12/materialize_v4_local.py --bridge-package "$RUNNER_TEMP/bridge-$run" --anvil "$(command -v anvil)" --output "$RUNNER_TEMP/v4-consumers/residents-$run"
+          done
+          cmp "$RUNNER_TEMP/v4-consumers/residents-a/manifest.json" "$RUNNER_TEMP/v4-consumers/residents-b/manifest.json"
+          cmp "$RUNNER_TEMP/v4-consumers/residents-a/contracts.json" "$RUNNER_TEMP/v4-consumers/residents-b/contracts.json"
+      - name: Materialize twice and rehearse twice on local EVM
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          python3 scripts/token/deployment.py qualify-v4-local "$RUNNER_TEMP/v4-consumers/token" --resident-manifest "$RUNNER_TEMP/v4-consumers/residents-a/manifest.json"
+          cd "$RUNNER_TEMP/v4-consumers"
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD > checkout.txt
+          echo c632e6600926064561e7894909ed6806c52c5e15 > qualified-implementation.txt
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r04-v4-local-${{ github.sha }}
+          path: ${{ runner.temp }}/v4-consumers/
+          if-no-files-found: error
+          retention-days: 30

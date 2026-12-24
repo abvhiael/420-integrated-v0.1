@@ -33,7 +33,14 @@ on:
 
 permissions:
   contents: read
+  actions: read
 jobs:
+  hsm-r04-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hsm-r04-closeout-scope.yml
   hsm-r03-scope:
     if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))
     permissions:
@@ -41,8 +48,8 @@ jobs:
       actions: read
     uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   dependency-scope:
-    needs: hsm-r03-scope
-    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true'
+    needs: [hsm-r03-scope, hsm-r04-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true')
     runs-on: ubuntu-latest
     permissions:
       actions: read

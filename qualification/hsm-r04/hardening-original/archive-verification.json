@@ -1,0 +1,13 @@
+{
+  "kind": "hardening-original",
+  "run": 51660021529,
+  "job": 159686685474,
+  "head_sha": "339a261c0b754393624ea2d09eaeffe216b7d0da",
+  "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+  "artifact": 17797674304,
+  "sha256": "fb5a3671f2a998f170d971902e7bec5e093ad47e42c4fdcea53ab0581db3ba7c",
+  "git_blob": "f72c77324a9a017bbdb6ff068059b94a8b273e46",
+  "job_conclusion": "failure",
+  "workflow_conclusion": "failure",
+  "member_count": 4
+}

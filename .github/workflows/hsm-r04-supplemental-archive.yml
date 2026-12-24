@@ -1,0 +1,92 @@
+name: HSM-R04 supplemental PR evidence archive
+on:
+  push:
+    branches: ['implementation/hsm-r04-ci-control']
+    paths: ['.github/workflows/hsm-r04-supplemental-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  supplemental-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2ca78e0a2dee0eaa14be49532b3be7dce1f5500a
+          fetch-depth: 0
+      - name: Verify implementation and archive all supplemental PR evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "2ca78e0a2dee0eaa14be49532b3be7dce1f5500a"
+          git diff --exit-code c632e6600926064561e7894909ed6806c52c5e15 HEAD -- contracts/src commerce packages/420-sdk
+          python3 - <<'PY'
+          import pathlib,hashlib,subprocess,json,zipfile,os
+          api='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
+          root=pathlib.Path('qualification/hsm-r04')
+          out=root/'pr-closeout';out.mkdir()
+          def get(p):return subprocess.check_output(['gh','api','--allow-escape-sequences',api+p])
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          old='a99171b42bafd2b00aedead3932b1664d6c6d5ad'
+          new='2ca78e0a2dee0eaa14be49532b3be7dce1f5500a'
+          runs=[
+            ('pay-sdk',51664392452,159701163855,old,'success'),
+            ('swap-binding',51664392443,159701164349,old,'success'),
+            ('initial-ci-policy',51664392463,159701164399,old,'failure'),
+            ('unrelated-liftd',51664392545,159701164566,old,'failure'),
+            ('policy-consumer-corrective',51665065651,159703386464,new,'success'),
+            ('ci-policy-pr',51665076977,159703425146,new,'success')
+          ]
+          records=[]
+          for kind,rid,jid,head,conclusion in runs:
+              d=out/kind;d.mkdir()
+              r=get('runs/'+str(rid));j=get('runs/'+str(rid)+'/jobs')
+              rr=json.loads(r);jj=next(x for x in json.loads(j)['jobs'] if x['id']==jid)
+              assert rr['head_sha']==head and rr['status']=='completed' and rr['conclusion']==conclusion and jj['conclusion']==conclusion
+              (d/'run.json').write_bytes(r);(d/'jobs.json').write_bytes(j)
+              (d/'job.log').write_bytes(get('jobs/'+str(jid)+'/logs'))
+              records.append({'kind':kind,'run':rid,'job':jid,'head_sha':head,'conclusion':conclusion})
+          artifacts=[
+            ('swap-binding',17799818052,'244ac68b1e631ed40996cd27318c5f92b371a8cb3e2976f9d52f8679650c0626','5f088c25569af170873e11ff14bfdc84b07c06e5'),
+            ('policy-consumer-corrective',17800746091,'e525feded854f5eddf2902b1805e2e6221558c4937e130748314e39a0f83895e','56f25e02e862e4dc584d91346b4c478794260e65')
+          ]
+          for kind,aid,digest,expected in artifacts:
+              d=out/kind;raw=get('artifacts/'+str(aid)+'/zip');meta=get('artifacts/'+str(aid))
+              assert sha(raw)==digest and blob(raw)==expected and json.loads(meta)['digest']=='sha256:'+digest
+              (d/'original.zip').write_bytes(raw);(d/'artifact.json').write_bytes(meta)
+              with zipfile.ZipFile(d/'original.zip') as z:
+                  assert z.testzip() is None
+                  (d/'member-sha256.json').write_text(json.dumps({n:sha(z.read(n)) for n in z.namelist() if not n.endswith('/')},indent=2)+'\n')
+              next(x for x in records if x['kind']==kind).update(artifact=aid,sha256=digest,git_blob=expected)
+          assert '# pass 18' in (out/'pay-sdk/job.log').read_text(errors='replace')
+          assert '1 tests passed, 0 failed, 0 skipped' in (out/'swap-binding/job.log').read_text(errors='replace')
+          with zipfile.ZipFile(out/'policy-consumer-corrective/original.zip') as z:
+              assert 'pass 10' in z.read('consumer.log').decode() and 'fail 0' in z.read('consumer.log').decode()
+              assert 'Ran 6 tests' in z.read('policy-tests.log').decode() and 'PASS: nine manual-only workflows' in z.read('policy.log').decode()
+          ci=[]
+          for rid in [51664392434,51664392719,51664392444,51665076558,51664583169,51665263298,51665065551,51665076446,51665076375,51665076501,51665077165,51665076935,51665076493,51665076527]:
+              run=get('runs/'+str(rid));jobs=get('runs/'+str(rid)+'/jobs')
+              r=json.loads(run);j=json.loads(jobs)
+              (out/(str(rid)+'-run.json')).write_bytes(run);(out/(str(rid)+'-jobs.json')).write_bytes(jobs)
+              ci.append({'run':rid,'name':r['name'],'conclusion':r['conclusion'],'jobs':[{'name':x['name'],'conclusion':x['conclusion']} for x in j['jobs']]})
+          assert all(next(x for x in ci if x['run']==rid)['conclusion']=='cancelled' for rid in [51664392434,51664392719,51665076558])
+          (out/'CI-RECONCILIATION.json').write_text(json.dumps({'records':records,'workflow_accountability':ci,'scope':'LIFTd broad suite failed on unchanged eligibility pickup-confirmation fixture and absent Registry R04_CONTRACT_OUT; relevant Pay/Wallet consumer compatibility passed 10/10. Native/invoice duplicate runs and unrelated Backgammon cancelled. Registry namespace passed. CI policy guard corrected with exact retained Explorer job normalization; all six unit tests and inventory verifier passed. No original HSM-R04 qualified inputs changed.'},indent=2)+'\n')
+          reg=pathlib.Path('docs/commerce/HSM-ACCEPTANCE.json');j=json.loads(reg.read_text())
+          row=next(x for x in j['milestones'] if x['id']=='HSM-R04')
+          assert row['qualified_sha']=='c632e6600926064561e7894909ed6806c52c5e15' and row['status']=='CLOSED_ON_VERIFIED_MERGE'
+          row['qualification']['supplemental']={'pay_sdk_tests':18,'swap_binding_tests':1,'wallet_pay_consumer_tests':10,'ci_policy_unit_tests':6,'records':records,'archive':'qualification/hsm-r04/pr-closeout/'}
+          reg.write_text(json.dumps(j,indent=2)+'\n')
+          report=pathlib.Path('docs/commerce/HSM-R04-PAYMENT-SETTLEMENT.md')
+          report.write_text(report.read_text()+'\n## Supplemental PR closeout\n\nPay SDK 18/18, Swap deployment binding 1/1, affected LIFTd Pay/Wallet consumer 10/10 and CI-policy unit tests 6/6 passed. Exact Explorer scope normalization preserved the entire retained job and post-merge trigger; CI policy inventory passed. Original redundant native checkout and invoice-builder PR runs and unrelated Backgammon run were cancelled. Broad LIFTd run had two failures in unchanged eligibility and missing Registry artifacts; not claimed as passing and not part of HSM-R04. Supplemental raw logs, run/job metadata and verified ZIPs are retained in `qualification/hsm-r04/pr-closeout/`. Core 180 test count is unchanged.\n')
+          (root/'SHA256SUMS').write_text(''.join(sha(p.read_bytes())+'  '+str(p.relative_to(root))+'\n' for p in sorted(root.rglob('*')) if p.is_file() and p!=root/'SHA256SUMS'))
+          PY
+          (cd qualification/hsm-r04 && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/hsm-r04
+          git add docs/commerce/HSM-ACCEPTANCE.json docs/commerce/HSM-R04-PAYMENT-SETTLEMENT.md
+          git commit -m 'HSM-R04: retain supplemental PR qualification and CI accountability'
+          git push origin HEAD:refs/heads/implementation/hsm-r04-payment

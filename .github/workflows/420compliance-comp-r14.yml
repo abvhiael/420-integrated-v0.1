@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deployment:
-    if: ${{ !contains(github.event.head_commit.message, '[comp-r14-packaging-only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[comp-r14-packaging-only]') && !contains(github.event.head_commit.message, '[comp-r14-archive-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     services:
@@ -131,7 +131,7 @@ jobs:
 
   packaging:
     needs: deployment
-    if: ${{ always() && (needs.deployment.result == 'success' || (needs.deployment.result == 'skipped' && contains(github.event.head_commit.message, '[comp-r14-packaging-only]'))) }}
+    if: ${{ always() && !contains(github.event.head_commit.message, '[comp-r14-archive-only]') && (needs.deployment.result == 'success' || (needs.deployment.result == 'skipped' && contains(github.event.head_commit.message, '[comp-r14-packaging-only]'))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -243,3 +243,121 @@ jobs:
           path: /tmp/comp-r14/
           if-no-files-found: error
           retention-days: 30
+
+  archive:
+    if: ${{ contains(github.event.head_commit.message, '[comp-r14-archive-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Archive original deployment and image artifacts without requalification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,tempfile,zipfile
+          repo=os.environ["REPO"]
+          root=pathlib.Path("qualification/comp-r14")
+          root.mkdir(parents=True,exist_ok=True)
+          def api(path): return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+path]))
+          def digest(f):
+              h=hashlib.sha256()
+              while b:=f.read(1<<20): h.update(b)
+              return h.hexdigest()
+          specs=[
+              (51499871556,17733485552,"5cb2965c27ebacf1efaef98c54e2eacd90fd7a8c","ace8c9a667f7661b3d2949873b4dead118da37c13a46c45b8d0098af1339eb76"),
+              (51500927570,None,"3150a390d5e4a6d237335d702d971f239cffedda",None),
+          ]
+          records=[]
+          for run,aid,head,expected in specs:
+              rm=api(f"actions/runs/{run}")
+              assert rm["status"]=="completed" and rm["head_sha"]==head,run
+              if aid is None:
+                  matches=[a for a in api(f"actions/runs/{run}/artifacts")["artifacts"] if a["name"]=="comp-r14-deployment-package-"+head and not a["expired"]]
+                  assert len(matches)==1,run
+                  aid=matches[0]["id"]
+              meta=api(f"actions/artifacts/{aid}")
+              assert meta["workflow_run"]["id"]==run and meta["workflow_run"]["head_sha"]==head and not meta["expired"],run
+              assert meta["name"]=="comp-r14-deployment-package-"+head,run
+              with tempfile.TemporaryDirectory() as tmp:
+                  archive=pathlib.Path(tmp)/"artifact.zip"
+                  with archive.open("wb") as f:
+                      subprocess.run(["gh","api",f"repos/{repo}/actions/artifacts/{aid}/zip"],stdout=f,check=True)
+                  size=archive.stat().st_size
+                  with archive.open("rb") as f: sha=digest(f)
+                  assert size==meta["size_in_bytes"] and meta["digest"]=="sha256:"+sha and (expected is None or sha==expected),run
+                  details={}
+                  with zipfile.ZipFile(archive) as z:
+                      assert z.read("checkout.txt").decode().splitlines()[0]==head,run
+                      checks={}
+                      for line in z.read("SHA256SUMS").decode().splitlines():
+                          h,n=line.split(maxsplit=1);n=n.lstrip("*").removeprefix("./")
+                          assert n not in checks and "/" not in n and n not in {"SHA256SUMS",".",".."},n
+                          with z.open(n) as f: assert digest(f)==h,(run,n)
+                          checks[n]=h
+                      assert set(checks)=={n for n in z.namelist() if not n.endswith("/") and n!="SHA256SUMS"}
+                      if run==51499871556:
+                          passed=json.loads(z.read("deployment-tests.json"))
+                          ev=[json.loads(l) for l in z.read("test-results.jsonl").decode().splitlines()]
+                          assert len(passed)==7 and set(passed)<={e["Test"] for e in ev if e.get("Action")=="pass" and "Test" in e}
+                          assert not any(e.get("Action") in {"fail","skip"} for e in ev)
+                          assert b"Ran 2 tests" in z.read("manifest-tests.txt") and b"OK" in z.read("manifest-tests.txt")
+                          details={"go_passed":passed,"manifest_tests":2,"packaging":"FAILED_ORIGINAL_COMPARISON"}
+                      elif rm["conclusion"]=="success":
+                          assert z.read("release-a-checksums.txt")==z.read("release-b-checksums.txt")
+                          assert z.read("reproducibility-diff.txt")==b""
+                          assert z.read("migration-inventory.json")==z.read("container-migration-inventory.json")
+                          assert json.loads(z.read("container-readiness.json"))=={"Ready":True,"Mode":"public-only","Operational":False}
+                          images={}
+                          for target,entry in [("runtime","/420compliance"),("maintenance","/420compliance-maintain")]:
+                              x=json.loads(z.read(target+"-image-inspect.json"))[0]
+                              assert x["Config"]["User"]=="65532:65532" and x["Config"]["Entrypoint"]==[entry]
+                              matches=json.loads(z.read(target+"-vulnerabilities.json"))["matches"]
+                              assert not any(m["vulnerability"]["severity"].lower() in {"high","critical"} for m in matches)
+                              images[target]={"id":x["Id"],"archive_sha256":checks[target+"-image.tar.gz"],"vulnerability_matches":len(matches)}
+                          for tool in ["420compliance","420compliance-maintain","420compliance-recover"]:
+                              assert b"No vulnerabilities found" in z.read("govuln-"+tool+".txt"),tool
+                          details={"images":images,"reproducible_context":True,"native_migration_inventory_match":True,"public_only":True}
+                      # Retain original bytes. Split only large ZIPs into individually
+                      # hashed Git blobs below the provider's single-file size cap.
+                  parts=[]
+                  with archive.open("rb") as f:
+                      i=0
+                      while b:=f.read(32<<20):
+                          i+=1
+                          name=f"{run}.zip" if size<=32<<20 else f"{run}.zip.part-{i:04d}"
+                          path=root/name;path.write_bytes(b)
+                          parts.append({"file":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"git_blob":subprocess.check_output(["git","hash-object",str(path)],text=True).strip()})
+                  records.append(dict(run=run,artifact=aid,source=head,workflow_conclusion=rm["conclusion"],bytes=size,sha256=sha,internal_checksums=len(checks),parts=parts,details=details))
+          (root/"manifest.json").write_text(json.dumps({"scope":"COMP-R14 original deployment and packaging qualification; retained failure provenance; image archives are local Docker artifacts, not registry publication","artifacts":records},indent=2)+"\n")
+          print(json.dumps(records,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/comp-r14
+          git commit -m 'evidence(compliance): retain original COMP-R14 qualification and release archives [skip ci]'
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin qualification-evidence
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path("qualification/comp-r14")
+          manifest=json.loads(subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/"manifest.json")]))
+          for a in manifest["artifacts"]:
+              outer=hashlib.sha256();total=0
+              for p in a["parts"]:
+                  b=subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/p["file"])])
+                  assert len(b)==p["bytes"] and hashlib.sha256(b).hexdigest()==p["sha256"]
+                  assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()==p["git_blob"]
+                  outer.update(b);total+=len(b)
+              assert total==a["bytes"] and outer.hexdigest()==a["sha256"]
+          print("All original COMP-R14 archive Git readbacks verified")
+          PY

@@ -1,0 +1,5 @@
+=== RUN   TestSP9ComputerBoundaries
+    sp9_security_test.go:81: SP9 HARD PASS decisions=56 maxDecisionMs=41.160 worlds<=6 rollouts<=78 cardsPerRollout<=52
+--- PASS: TestSP9ComputerBoundaries (0.60s)
+PASS
+ok  	github.com/420integrated/420-integrated/packages/spadesdeck	1.615s

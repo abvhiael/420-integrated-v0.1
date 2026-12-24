@@ -41,7 +41,7 @@ func spadesSocialHistory(ctx context.Context,tx *sql.Tx,viewer,id string)(Spades
  out=SpadesHistory{ID:id,RoomID:r.room,Phase:r.phase,Seat:spadesSeat(r,viewer),Seats:r.seats,Hands:[]sp.HandReview{},Summary:v.Summary}
  rows,e:=tx.QueryContext(ctx,"SELECT hand_number,result FROM bg_account_social.spades_hands WHERE match_id=$1 ORDER BY hand_number LIMIT 201",id);if e!=nil{return out,e}
  ledger:=sp.NewScoreLedger()
- for rows.Next(){var n int;var raw []byte;var h sp.HandReview;if e=rows.Scan(&n,&raw);e!=nil{rows.Close();return out,e};if n!=len(out.Hands)+1||n>len(r.state.Ledger.Entries)||json.Unmarshal(raw,&h)!=nil||h.HandNumber!=n||len(h.Tricks)!=13{rows.Close();return out,ErrUnavailable};entry:=r.state.Ledger.Entries[n-1];if !reflect.DeepEqual(h.Bids,entry.Bids)||!reflect.DeepEqual(h.Taken,entry.Taken)||!reflect.DeepEqual(h.Breakdown,entry.Breakdown)||!reflect.DeepEqual(h.Scores,entry.Scores){rows.Close();return out,ErrUnavailable};next,e:=spadesVerifyReview(ledger,h);if e!=nil{rows.Close();return out,e};ledger=next;out.Hands=append(out.Hands,h)}
+ for rows.Next(){var n int;var raw []byte;var h sp.HandReview;if e=rows.Scan(&n,&raw);e!=nil{rows.Close();return out,e};if ctx.Err()!=nil||len(raw)>2<<20||n!=len(out.Hands)+1||n>len(r.state.Ledger.Entries)||json.Unmarshal(raw,&h)!=nil||h.HandNumber!=n||len(h.Tricks)!=13{rows.Close();return out,ErrUnavailable};entry:=r.state.Ledger.Entries[n-1];if !reflect.DeepEqual(h.Bids,entry.Bids)||!reflect.DeepEqual(h.Taken,entry.Taken)||!reflect.DeepEqual(h.Breakdown,entry.Breakdown)||!reflect.DeepEqual(h.Scores,entry.Scores){rows.Close();return out,ErrUnavailable};next,e:=spadesVerifyReview(ledger,h);if e!=nil{rows.Close();return out,e};ledger=next;out.Hands=append(out.Hands,h)}
  e=rows.Err();rows.Close();if e!=nil{return out,e};if len(out.Hands)!=v.CompletedHands{return out,ErrUnavailable}
  if e=tx.QueryRowContext(ctx,"SELECT count(*),COALESCE(bool_or(subject=$2),false) FROM bg_account_social.spades_rematch_votes WHERE match_id=$1",id,viewer).Scan(&out.RematchVotes,&out.Voted);e!=nil{return out,e}
  e=tx.QueryRowContext(ctx,"SELECT room_id FROM bg_account_social.spades_rematches WHERE match_id=$1",id).Scan(&out.RematchRoom);if e!=nil&&!errors.Is(e,sql.ErrNoRows){return out,e};return out,nil
@@ -51,7 +51,7 @@ func(s *SpadesMatches)SocialHistory(ctx context.Context,viewer,id string)(Spades
 }
 type spadesStatAccumulator struct{out SpadesStats; bids,tricks,absError int;pairs map[string]*SpadesPair}
 func(a *spadesStatAccumulator)add(seat int,partner,name string,m sp.MatchSummary)error{
- if seat<0||seat>3||m.Status!="match-complete"||m.WinnerTeam==nil||m.CompletedHands!=len(m.Entries)||m.CompletedHands<1||len(m.Scores)!=2||len(m.Bags)!=2{return ErrUnavailable}
+ if seat<0||seat>3||m.Status!="match-complete"||m.WinnerTeam==nil||m.CompletedHands!=len(m.Entries)||m.CompletedHands<1||m.CompletedHands>200||len(m.Scores)!=2||len(m.Bags)!=2{return ErrUnavailable}
  winner,e:=sp.MatchWinner(m.Scores);if e!=nil||winner==nil||*winner!=*m.WinnerTeam{return ErrUnavailable}
  // Validate the canonical score ledger before counting any result.
  last:=m.Entries[len(m.Entries)-1].Dealer
@@ -79,7 +79,7 @@ func(s *SpadesMatches)Statistics(ctx context.Context,viewer string)(SpadesStats,
  JOIN bg_account_social.spades_events ev ON ev.match_id=r.match_id AND ev.revision=r.revision
  LEFT JOIN bg_account_social.spades_seats peer ON peer.match_id=own.match_id AND peer.seat=(own.seat+2)%4 AND NOT EXISTS(SELECT 1 FROM bg_account_social.blocks b WHERE (b.blocker=$1 AND b.blocked=peer.subject) OR (b.blocked=$1 AND b.blocker=peer.subject))
  LEFT JOIN bg_account_social.members m ON m.subject=peer.subject WHERE own.subject=$1 ORDER BY ev.accepted_at,r.match_id`,viewer)
- if e!=nil{return a.out,e};for rows.Next(){var seat int;var partner,name,id string;var winner int;var raw []byte;var m sp.MatchSummary;if e=rows.Scan(&seat,&partner,&name,&id,&winner,&raw);e!=nil{rows.Close();return a.out,e};if json.Unmarshal(raw,&m)!=nil||m.MatchID!=id||m.WinnerTeam==nil||*m.WinnerTeam!=winner{rows.Close();return a.out,ErrUnavailable};if e=a.add(seat,partner,name,m);e!=nil{rows.Close();return a.out,e}};e=rows.Err();rows.Close();if e!=nil{return a.out,e}
+ if e!=nil{return a.out,e};for rows.Next(){var seat int;var partner,name,id string;var winner int;var raw []byte;var m sp.MatchSummary;if e=rows.Scan(&seat,&partner,&name,&id,&winner,&raw);e!=nil{rows.Close();return a.out,e};if ctx.Err()!=nil||len(raw)>2<<20||json.Unmarshal(raw,&m)!=nil||m.MatchID!=id||m.WinnerTeam==nil||*m.WinnerTeam!=winner{rows.Close();return a.out,ErrUnavailable};if e=a.add(seat,partner,name,m);e!=nil{rows.Close();return a.out,e}};e=rows.Err();rows.Close();if e!=nil{return a.out,e}
  e=s.Store.DB.QueryRowContext(ctx,"SELECT COALESCE((SELECT enabled FROM bg_account_social.spades_rank_consent WHERE subject=$1),false)",viewer).Scan(&a.out.LeaderboardOptIn);return a.finish(),e
 }
 func(s *SpadesMatches)RankConsent(ctx context.Context,viewer string,enabled bool)error{

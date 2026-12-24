@@ -1,0 +1,20 @@
+{
+  "id": 17798851487,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc5ODg1MTQ4Nw==",
+  "name": "sp9-endurance-0",
+  "size_in_bytes": 1125,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17798851487",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17798851487/zip",
+  "expired": false,
+  "digest": "sha256:52256874fce1de307c4d42f905a1b9705dafe84e7ef51c05cbdc3830c02137e2",
+  "created_at": "2026-12-24T20:28:27Z",
+  "updated_at": "2026-12-24T20:28:27Z",
+  "expires_at": "2026-12-31T20:23:46Z",
+  "workflow_run": {
+    "id": 51660986450,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/spades-sp9-security",
+    "head_sha": "2c9c53ce01f1b85301741fb70d8c39517ae9c3c0"
+  }
+}

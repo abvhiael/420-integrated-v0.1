@@ -1,0 +1,54 @@
+name: SP-9 supplemental bag penalty qualification and retained endurance diagnostic
+on:
+  push:
+    branches: [feat/spades-sp9-security]
+    paths: ['.github/workflows/sp9-scoring-corrective.yml']
+permissions:
+  contents: read
+env:
+  GOTOOLCHAIN: go1.26.12
+jobs:
+  supplemental:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+      - name: Verify production source unchanged and exact supplemental scope
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp9-scoring-current
+          git rev-parse HEAD > qualification/sp9-scoring-current/source-sha.txt
+          test "$(git rev-parse HEAD^)" = 141ef05658980ee891aa4ac6583e96ef4233b702
+          test "$(git rev-parse HEAD:packages/spadesdeck/sp9_security_test.go)" = 2a2a37420ac5b63dd3e75ba2412d99f811130fcb
+          test "$(git rev-parse HEAD:packages/spadesdeck/sp9_scoring_coverage_test.go)" = 272a9bba42705e40aa05ca9cc3fde0c764e052f3
+          test "$(git rev-parse HEAD:docs/games/classics/SP-9-SECURITY-ENDURANCE.md)" = cbb0daeaee3b5ca4a8e736fe7e425db8da3c73c2
+          git diff --exit-code cc050623b1bf846f8aa0ad35997194a5db2a19de HEAD -- ':!.github/workflows/sp9-scoring-corrective.yml' ':!packages/spadesdeck/sp9_security_test.go' ':!packages/spadesdeck/sp9_scoring_coverage_test.go' ':!docs/games/classics/SP-9-SECURITY-ENDURANCE.md'
+          git diff --exit-code 2c9c53ce01f1b85301741fb70d8c39517ae9c3c0 HEAD -- packages services cmd deployments bong-goggles/web go.mod go.sum ':!packages/spadesdeck/sp9_security_test.go' ':!packages/spadesdeck/sp9_scoring_coverage_test.go'
+          git diff --check cc050623b1bf846f8aa0ad35997194a5db2a19de HEAD
+          sha256sum packages/spadesdeck/sp9_security_test.go packages/spadesdeck/sp9_scoring_coverage_test.go docs/games/classics/SP-9-SECURITY-ENDURANCE.md .github/workflows/sp9-scoring-corrective.yml > qualification/sp9-scoring-current/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp9-scoring-current/SOURCE-SHA256SUMS
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Oracle-only original coverage diagnostic and one actual penalty match
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.26.12
+          go test -count=1 -timeout=5m -v ./packages/spadesdeck -run '^TestSP9(OriginalCoverageDiagnostic|SupplementalScoring)$' | tee qualification/sp9-scoring-current/scoring.log
+          grep -c 'SP9 DIAGNOSTIC PASS' qualification/sp9-scoring-current/scoring.log | grep -x 4
+          grep -F 'SP9 SUPPLEMENTAL SCORING PASS matches=1 hands=7 plays=364 penaltyEvents=3 penaltyUnits=4' qualification/sp9-scoring-current/scoring.log
+      - name: Seal supplemental evidence
+        if: always()
+        run: |
+          cd qualification/sp9-scoring-current
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sp9-supplemental-scoring
+          path: qualification/sp9-scoring-current/
+          if-no-files-found: error
+          retention-days: 7

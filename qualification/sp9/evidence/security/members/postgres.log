@@ -1,0 +1,14 @@
+=== RUN   TestSP9AuthenticatedAdversarial
+    sp9_security_integration_test.go:119: SP9 SECURITY PASS auth, origin, seat spoof, concealed cards, bid/turn/card rules, score injection, replay, chat moderation, private rooms, fabricated statistics and payload bound
+--- PASS: TestSP9AuthenticatedAdversarial (0.52s)
+=== RUN   TestSP9RateBoundaries
+    sp9_security_integration_test.go:131: SP9 RATE PASS reads=180 expensiveReads=20 writes=60 per authenticated principal/minute, cross-path and independent-principal checks
+--- PASS: TestSP9RateBoundaries (0.52s)
+=== RUN   TestSP9ConcurrentAuthority
+    sp9_security_integration_test.go:174: SP9 CONCURRENT PASS matches=4 hands=50 moves=2845 exclusiveRace=12 replayRace=12 baselineHeap=1682656 finalHeap=1696368 elapsedMs=57183
+--- PASS: TestSP9ConcurrentAuthority (57.66s)
+=== RUN   TestSP9WorkerRecoveryGrants
+    sp9_security_integration_test.go:217: SP9 RECOVERY PASS locked-room isolation, worker progress, cancelled transaction, database restart, separate backend process, exact replay and immutable runtime grants
+--- PASS: TestSP9WorkerRecoveryGrants (1.09s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	60.824s

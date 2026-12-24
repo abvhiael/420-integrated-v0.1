@@ -1,0 +1,20 @@
+{
+  "id": 17799551235,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc5OTU1MTIzNQ==",
+  "name": "sp9-dependency-corrective",
+  "size_in_bytes": 1267,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17799551235",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17799551235/zip",
+  "expired": false,
+  "digest": "sha256:171acefcb026d4c6938c449b2d4e1a6cfde6a1ed3eba49a0849dab9536384fe5",
+  "created_at": "2026-12-24T20:28:33Z",
+  "updated_at": "2026-12-24T20:28:33Z",
+  "expires_at": "2026-12-31T20:27:05Z",
+  "workflow_run": {
+    "id": 51661467041,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/spades-sp9-security",
+    "head_sha": "cc050623b1bf846f8aa0ad35997194a5db2a19de"
+  }
+}

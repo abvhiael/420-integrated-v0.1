@@ -1,0 +1,13 @@
+✔ COM-6B Arbitration adapter verifies approved Registry service, immutable graph and finalized case/ruling proofs (32.097111ms)
+✔ COM-6B arbitration rejects deprecated service, graph substitution, altered runtime and aliased contracts (16.423449ms)
+✔ HSM-R02 shared Registry resolver preserves explicitly configured non-Market consumer origin and domain (11.82129ms)
+✔ HSM-R02 rejects zero consumer domain or origin (21.146031ms)
+✔ HSM-R02 actual BnB snapshot preserves its distinct approved consumer domain and origin (11.010851ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 346.927581

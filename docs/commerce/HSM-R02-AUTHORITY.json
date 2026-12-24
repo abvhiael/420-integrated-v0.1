@@ -1,0 +1,428 @@
+{
+  "schema": "420.high-street.authority.v1",
+  "source_baseline": "21b039cb0d2bc5d91aa7b0f97feab0ebd22ea2ea",
+  "genesis": {
+    "source": "config/genesis-application-decision-2.json",
+    "name": "HighStreetMarket",
+    "class": "GENESIS_USER_APP",
+    "contracts_required": false,
+    "existing_authority": "420 Market / 420Pay",
+    "release_enabled": false,
+    "readiness": "external_only",
+    "new_service_id": null
+  },
+  "binding_rules": {
+    "addresses": "Operator-approved SHA-pinned manifest only; no addresses asserted",
+    "chain": "Finalized EIP-1898 canonical block",
+    "versions": "Pay exact ABI tuple 1.0.0; Market and Registry uint32; service publication revision independent",
+    "market_reporter": "MarketPolicyRegistry420 governance approval; adapter config PROPOSED_UNDEPLOYED, no new service ID",
+    "identity": "EIP-1271 or Wallet signature, canonical merchant controller, optional Identity/Names proof never grants payout rights"
+  },
+  "contracts": [
+    {
+      "name": "ProtocolRegistry",
+      "source": "contracts/src/apps/ProtocolRegistry.sol",
+      "version": 4,
+      "requirement": "mandatory",
+      "component_preimage": "420/APP/PROTOCOL_REGISTRY",
+      "service_preimage": "420/service/protocol-registry/v1",
+      "abi": [
+        "protocolVersion()",
+        "component(bytes32)",
+        "isActive(bytes32)",
+        "getService(bytes32)",
+        "getRegistrationProfile(bytes32,uint32)"
+      ]
+    },
+    {
+      "name": "MarketPolicyRegistry420",
+      "source": "contracts/src/market/MarketPolicyRegistry420.sol",
+      "version": 1,
+      "requirement": "mandatory",
+      "component_preimage": null,
+      "service_preimage": "420/MARKET/SERVICE/POLICY_REGISTRY/V1",
+      "abi": [
+        "protocolVersion()",
+        "policyActive(bytes32)",
+        "settlementAdapterActive(bytes32)",
+        "isSettlementReporter(bytes32,address)"
+      ]
+    },
+    {
+      "name": "ListingRegistry420",
+      "source": "contracts/src/market/ListingRegistry420.sol",
+      "version": 2,
+      "requirement": "mandatory",
+      "component_preimage": null,
+      "service_preimage": "420/MARKET/SERVICE/LISTING_REGISTRY/V1",
+      "abi": [
+        "protocolVersion()",
+        "createListing(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)",
+        "reviseListing(bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)",
+        "getListing(bytes32)",
+        "policyRegistry()"
+      ]
+    },
+    {
+      "name": "InventoryReservation420",
+      "source": "contracts/src/market/InventoryReservation420.sol",
+      "version": 1,
+      "requirement": "mandatory",
+      "component_preimage": null,
+      "service_preimage": null,
+      "abi": [
+        "protocolVersion()",
+        "available(bytes32)",
+        "inventory(bytes32)",
+        "listingRegistry()",
+        "orderRegistry()"
+      ]
+    },
+    {
+      "name": "OrderRegistry420",
+      "source": "contracts/src/market/OrderRegistry420.sol",
+      "version": 2,
+      "requirement": "mandatory",
+      "component_preimage": null,
+      "service_preimage": "420/MARKET/SERVICE/ORDER_REGISTRY/V1",
+      "abi": [
+        "protocolVersion()",
+        "createOrder(bytes32,bytes32,uint32,uint256,address,uint256)",
+        "getOrder(bytes32)",
+        "listingRegistry()",
+        "policyRegistry()",
+        "inventoryReservation()",
+        "disputeOrder(bytes32,bytes32)"
+      ]
+    },
+    {
+      "name": "MarketPaySettlementAdapter420",
+      "source": "contracts/src/market/MarketPaySettlementAdapter420.sol",
+      "version": 1,
+      "requirement": "mandatory for settlement",
+      "component_preimage": null,
+      "service_preimage": null,
+      "abi": [
+        "protocolVersion()",
+        "invoiceIdForOrder(bytes32)",
+        "orderPayment(bytes32)",
+        "refundReported(bytes32)",
+        "orders()",
+        "payments()",
+        "invoices()",
+        "merchants()",
+        "deploymentChainId()"
+      ]
+    },
+    {
+      "name": "MerchantRegistry420",
+      "source": "contracts/src/pay/MerchantRegistry420.sol",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "requirement": "mandatory",
+      "component_preimage": "420/APP/420PAY/MERCHANT_REGISTRY",
+      "service_preimage": null,
+      "abi": [
+        "protocolVersion()",
+        "register(bytes32,bytes32,bytes32,address)",
+        "merchants(bytes32)",
+        "currentPayout(bytes32)",
+        "registry()"
+      ]
+    },
+    {
+      "name": "InvoiceRegistry420",
+      "source": "contracts/src/pay/InvoiceRegistry420.sol",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "requirement": "mandatory",
+      "component_preimage": "420/APP/420PAY/INVOICE_REGISTRY",
+      "service_preimage": null,
+      "abi": [
+        "protocolVersion()",
+        "getInvoice(bytes32)",
+        "paidAmount(bytes32)",
+        "isClosed(bytes32)",
+        "registry()"
+      ]
+    },
+    {
+      "name": "PaymentRegistry420",
+      "source": "contracts/src/pay/PaymentRegistry420.sol",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "requirement": "mandatory",
+      "component_preimage": "420/APP/420PAY/PAYMENT_REGISTRY",
+      "service_preimage": null,
+      "abi": [
+        "protocolVersion()",
+        "getPayment(bytes32)",
+        "createPayment(bytes32,address,address,address,uint256,address,uint256,bytes32,uint256)",
+        "derivePaymentId(bytes32,address,address,address,uint256,address,uint256,bytes32,uint256)",
+        "registry()"
+      ]
+    },
+    {
+      "name": "PaymentRouter420",
+      "source": "contracts/src/pay/PaymentRouter420.sol",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "requirement": "conditional mandatory for native checkout",
+      "component_preimage": "420/APP/420PAY/PAYMENT_ROUTER",
+      "service_preimage": null,
+      "abi": [
+        "protocolVersion()",
+        "executeNativeSplitSettlement(bytes32,address,address[],uint16[],uint8)",
+        "consumedPaymentAuthorization(bytes32)",
+        "registry()"
+      ]
+    },
+    {
+      "name": "RefundManager420",
+      "source": "contracts/src/pay/RefundManager420.sol",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "requirement": "conditional mandatory for delivered refund evidence",
+      "component_preimage": "420/APP/420PAY/REFUND_MANAGER",
+      "service_preimage": null,
+      "abi": [
+        "protocolVersion()",
+        "deliveredByPayment(bytes32)",
+        "fundedRefundExecuted(bytes32)",
+        "refunds(bytes32)",
+        "paymentRegistry()",
+        "registry()"
+      ]
+    },
+    {
+      "name": "ArbitrationRouter420",
+      "source": "contracts/src/arbitration/ArbitrationRouter420.sol",
+      "version": 1,
+      "requirement": "conditional for disputes",
+      "component_preimage": null,
+      "service_preimage": "420/service/arbitration/v1",
+      "abi": [
+        "protocolVersion()",
+        "policies()",
+        "cases()",
+        "rulings()",
+        "getPolicy(bytes32)"
+      ]
+    },
+    {
+      "name": "ArbitrationPolicyRegistry420",
+      "source": "contracts/src/arbitration/ArbitrationPolicyRegistry420.sol",
+      "version": 1,
+      "requirement": "conditional for disputes",
+      "component_preimage": null,
+      "service_preimage": null,
+      "abi": [
+        "protocolVersion()",
+        "getPolicy(bytes32)"
+      ]
+    },
+    {
+      "name": "ArbitrationCaseRegistry420",
+      "source": "contracts/src/arbitration/ArbitrationCaseRegistry420.sol",
+      "version": 1,
+      "requirement": "conditional for disputes",
+      "component_preimage": null,
+      "service_preimage": null,
+      "abi": [
+        "protocolVersion()",
+        "policies()",
+        "rulingRegistry()",
+        "getCase(bytes32)",
+        "openCase(bytes32,address,bytes32,bytes32,bytes32,bytes32)",
+        "submitEvidence(bytes32,bytes32)",
+        "appeal(bytes32)"
+      ]
+    },
+    {
+      "name": "ArbitrationRulingRegistry420",
+      "source": "contracts/src/arbitration/ArbitrationRulingRegistry420.sol",
+      "version": 1,
+      "requirement": "conditional for disputes",
+      "component_preimage": null,
+      "service_preimage": null,
+      "abi": [
+        "protocolVersion()",
+        "cases()",
+        "getRuling(bytes32,uint8)"
+      ]
+    },
+    {
+      "name": "Identity420",
+      "source": "contracts/src/apps/Identity420.sol",
+      "version": 3,
+      "requirement": "optional display",
+      "component_preimage": null,
+      "service_preimage": "420/service/identity/v1",
+      "abi": [
+        "protocolVersion()",
+        "profiles(bytes32)",
+        "hasValidCredential(bytes32,bytes32)"
+      ]
+    },
+    {
+      "name": "Names420",
+      "source": "contracts/src/apps/Names420.sol",
+      "version": 3,
+      "requirement": "optional display",
+      "component_preimage": null,
+      "service_preimage": "420/service/names/v1",
+      "abi": [
+        "protocolVersion()",
+        "reverseResolve(address)",
+        "resolve(bytes32)",
+        "nameClaimsProfile(bytes32,bytes32)"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "420Wallet/EIP-1193 and EIP-1271",
+      "requirement": "mandatory for writes",
+      "rule": "User-controlled signing; no app wallet or keys; wallet-free browsing"
+    },
+    {
+      "name": "420Indexer",
+      "requirement": "mandatory for discovery/projection",
+      "rule": "Finalized event provenance; not financial authority"
+    },
+    {
+      "name": "420Governance/SystemSafety/Pause/ChainContext/CanonicalAssetRegistry/AssetCapabilities/SettlementHealth",
+      "requirement": "mandatory transitive Pay",
+      "rule": "GenesisResidentAccess420 resolves approved component IDs and verifies active lifecycle/version; no duplicate policy"
+    },
+    {
+      "name": "420Pay SettlementRouter / ReplayProtection / FeeQuote / canonical settlement adapter",
+      "requirement": "conditional native settlement path",
+      "rule": "Owning Pay router resolves actual approved dependencies; transaction execution qualified R04"
+    },
+    {
+      "name": "420Arbitration",
+      "requirement": "conditional for dispute cases",
+      "rule": "Registry service, registration profile, 4 code hashes, 6 wiring links; canonical Market domain/origin"
+    },
+    {
+      "name": "420Identity/420Names/420Verify",
+      "requirement": "optional display",
+      "rule": "No merchant write or payout permission"
+    },
+    {
+      "name": "420Notifications/Search/Analytics/Location",
+      "requirement": "optional enrichment",
+      "rule": "Local bounded projections only until operational integration; no authority"
+    },
+    {
+      "name": "420Compliance",
+      "requirement": "conditional restricted merchandise",
+      "rule": "R11 admission policy; no real regulated merchandise before approved"
+    },
+    {
+      "name": "420Swap/Bridge/Rights/Token/Resource/Treasury",
+      "requirement": "conditional by enabled route or remedy",
+      "rule": "Disabled unsupported routes; no independent settlement/custody or title"
+    }
+  ],
+  "qualification": {
+    "status": "PASS_REPOSITORY_AUTHORITY_ABI",
+    "workflow": ".github/workflows/hsm-r02-authority.yml",
+    "scope": "17 direct consumed contract sources and their imports, ABI selector/input/output layouts, SDK encoder, source version/Genesis checks, service/Wallet authority tests",
+    "live_testnet": false,
+    "qualified_sha": "26611f10778f0ecf087786e73a9d3ec0271afb4b",
+    "run": 51616600785,
+    "job": 159541749406,
+    "artifact": 17779758211,
+    "abi_signatures": 73,
+    "import_closure_files": 47,
+    "tests": {
+      "service": 30,
+      "wallet": 35,
+      "sdk": 5,
+      "total": 70,
+      "failed": 0,
+      "skipped": 0
+    },
+    "evidence": "qualification/hsm-r02/corrective/",
+    "archive": {
+      "run": 51617481620,
+      "job": 159544736554,
+      "commit": "a1b93872a32de0df381dba61703c9131bf26dd17",
+      "path": "qualification/hsm-r02/",
+      "original_zip_blob": "d1cd551835449812ede8145480ddde38ee1437bd",
+      "corrective_zip_blob": "eabb749b770c5860460447b9007492cf697f223e",
+      "verification": "Both repository ZIP blob IDs match independently downloaded and hashed artifacts; SHA256 and ZIP CRC/member validation passed.",
+      "repair": {
+        "run": 51619112856,
+        "commit": "3e2702f103299465454f50a7fda51438c8339285",
+        "restored": [
+          "qualification/hsm-r02/original/qualification.log",
+          "qualification/hsm-r02/corrective/qualification.log"
+        ],
+        "verification": "Re-extracted exact original ZIP members, verified all SHA256SUMS, forced ignored files into Git, and independently read back both tracked logs."
+      }
+    },
+    "closeout": "CLOSED_ON_VERIFIED_MERGE",
+    "shared_consumer_correction": {
+      "source_sha": "7c27708a27df427886fbd9df4b078a68906f3943",
+      "scope": "Preserve non-Market BnB domain/origin in shared resolver; Market-only validation remains at RpcAuthority and Wallet boundary.",
+      "status": "PASS_ARCHIVED",
+      "qualified_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+      "focused_tests": 6,
+      "commerce_consumer_tests": 10,
+      "bnb_tests": 4,
+      "archive": "qualification/hsm-r02/shared-consumer/",
+      "supporting_runs": [
+        {
+          "run": 51620321824,
+          "job": 159554259321,
+          "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+          "conclusion": "success",
+          "artifact": 17782272929,
+          "sha256": "4abbef9ac4ca1eba92c7ab63a020bce2d39327b2db05cdc4d6e2df672f696f4b"
+        },
+        {
+          "run": 51620334302,
+          "job": 159554297575,
+          "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+          "conclusion": "success"
+        },
+        {
+          "run": 51620334278,
+          "job": 159554297242,
+          "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+          "conclusion": "success",
+          "tested_checkout": "944113d207c41e8d8b84757385f9c5f20c38fec5",
+          "artifact": 17782452367,
+          "sha256": "f8e0dd6720209f079fda74574f781f9a244674ddcc1d43fcdb665ea652e59e39"
+        },
+        {
+          "run": 51620334296,
+          "job": 159555139975,
+          "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+          "conclusion": "success",
+          "artifact": 17782582240,
+          "sha256": "397f9dc24623f839175b29c153522e3aae88eaee79a74411aff42f7fdf0bd500"
+        }
+      ],
+      "archive_run": 51621540397
+    }
+  }
+}

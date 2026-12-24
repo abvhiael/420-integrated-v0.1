@@ -1,0 +1,127 @@
+name: High Street HSM-R02 original evidence archival
+on:
+  push:
+    branches: ['implementation/hsm-r02-authority']
+    paths:
+      - '.github/workflows/hsm-r02-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Preserve exact corrective consumer and supporting security evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code d802a685bce98616fde7d8b1a8b75593dc1fac43 HEAD -- commerce contracts packages/420-sdk 420-indexer scripts/commerce/qualify-hsm-r02.py
+          for kind in original corrective; do
+            (cd "qualification/hsm-r02/$kind" && sha256sum -c SHA256SUMS)
+          done
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile
+          sha='d802a685bce98616fde7d8b1a8b75593dc1fac43'
+          api='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
+          root=pathlib.Path('qualification/hsm-r02/shared-consumer')
+          root.mkdir(parents=True,exist_ok=True)
+          def get(path): return subprocess.check_output(['gh','api','--allow-escape-sequences',api+path])
+          def digest(b): return hashlib.sha256(b).hexdigest()
+          def put(path,data): path.write_bytes(data)
+          records=[]
+          specs=[
+              ('focused',51620321824,159554259321,17782272929,'4abbef9ac4ca1eba92c7ab63a020bce2d39327b2db05cdc4d6e2df672f696f4b'),
+              ('commerce',51620334302,159554297575,None,None),
+              ('bnb',51620334278,159554297242,17782452367,'f8e0dd6720209f079fda74574f781f9a244674ddcc1d43fcdb665ea652e59e39'),
+              ('security',51620334296,159555139975,17782582240,'397f9dc24623f839175b29c153522e3aae88eaee79a74411aff42f7fdf0bd500'),
+          ]
+          for name,run_id,job_id,artifact_id,expected in specs:
+              directory=root/name
+              directory.mkdir(exist_ok=True)
+              run=get('runs/'+str(run_id))
+              jobs=get('runs/'+str(run_id)+'/jobs')
+              record=json.loads(run)
+              assert record['head_sha']==sha and record['status']=='completed' and record['conclusion']=='success'
+              job=next(x for x in json.loads(jobs)['jobs'] if x['id']==job_id)
+              assert job['conclusion']=='success'
+              put(directory/'run.json',run)
+              put(directory/'jobs.json',jobs)
+              put(directory/'job.log',get('jobs/'+str(job_id)+'/logs'))
+              result={'run':run_id,'job':job_id,'head_sha':sha,'conclusion':'success'}
+              if artifact_id:
+                  raw=get('artifacts/'+str(artifact_id))
+                  artifact=json.loads(raw)
+                  assert artifact['digest']=='sha256:'+expected
+                  put(directory/'artifact.json',raw)
+                  content=get('artifacts/'+str(artifact_id)+'/zip')
+                  assert digest(content)==expected
+                  put(directory/'original.zip',content)
+                  with zipfile.ZipFile(directory/'original.zip') as z:
+                      assert z.testzip() is None
+                      members={n:digest(z.read(n)) for n in z.namelist() if not n.endswith('/')}
+                      if name=='focused':
+                          assert z.read('qualified-candidate.txt').decode().strip()==sha
+                          for member in ('market-boundary.log','shared-binding.log','qualified-candidate.txt'):
+                              put(directory/member,z.read(member))
+                      if name=='security':
+                          member=next(n for n in members if n.endswith('qualified-candidate.txt'))
+                          assert z.read(member).decode().strip()==sha
+                      if name=='bnb':
+                          member=next(n for n in members if n.endswith('commit.txt'))
+                          result['tested_checkout']=z.read(member).decode().strip()
+                      (directory/'member-sha256.json').write_text(json.dumps(members,sort_keys=True,indent=2)+'\n')
+                  result.update(artifact=artifact_id,sha256=expected)
+              (directory/'archive-verification.json').write_text(json.dumps(result,indent=2)+'\n')
+              (directory/'SHA256SUMS').write_text(''.join(digest(p.read_bytes())+'  '+p.name+'\n' for p in sorted(directory.iterdir()) if p.name!='SHA256SUMS'))
+              records.append(result)
+          scope_ids=[51620334259,51620334313,51620334243,51620334593,51620334326,51620334247]
+          checks=[]
+          for run in scope_ids:
+              data=json.loads(get('runs/'+str(run)))
+              assert data['head_sha']==sha and data['conclusion']=='success'
+              jobs=json.loads(get('runs/'+str(run)+'/jobs'))['jobs']
+              checks.append({'run':run,'name':data['name'],'jobs':[{'name':j['name'],'conclusion':j['conclusion'],'id':j['id']} for j in jobs]})
+          cancelled=[]
+          for run in (51619625730,51619625761,51619667733):
+              data=json.loads(get('runs/'+str(run)))
+              assert data['conclusion']=='cancelled'
+              cancelled.append({'run':run,'name':data['name'],'conclusion':data['conclusion']})
+          (root/'CI-ACCOUNTABILITY.json').write_text(json.dumps({'qualified_sha':sha,'supporting_runs':records,'scoped_runs':checks,'cancelled_unrelated_runs':cancelled,'unrelated_completed_before_cancellation':[51619667796,51619668043,51620334176],'cloudflare_external_builds':'Unrelated builds not controllable by repository CI gates'},indent=2)+'\n')
+          (root/'SHA256SUMS').write_text(digest((root/'CI-ACCOUNTABILITY.json').read_bytes())+'  CI-ACCOUNTABILITY.json\n')
+          docs=pathlib.Path('docs/commerce')
+          reg=docs/'HSM-ACCEPTANCE.json'
+          data=json.loads(reg.read_text())
+          milestone=next(x for x in data['milestones'] if x['id']=='HSM-R02')
+          correction=milestone['shared_consumer_correction']
+          correction.update(status='PASS_ARCHIVED',qualified_sha=sha,focused_tests=6,commerce_consumer_tests=10,bnb_tests=4,archive='qualification/hsm-r02/shared-consumer/',supporting_runs=records,archive_run=int(os.environ['GITHUB_RUN_ID']))
+          milestone['status']='CLOSED_ON_VERIFIED_MERGE'
+          milestone['closeout']='Closure effective on verified PR merge; initial ABI and authority evidence retained with exact qualified shared-consumer correction. No live deployment or Genesis activation.'
+          milestone['ci_closeout']['additional_scope']='Exact HSM-R02 path gate for Arbitration, Pay, Indexer and Explorer; unchanged source and prior run/job proof for Commerce/BnB/security reuse. Three obsolete unrelated runs cancelled; unrelated completed and external builds recorded.'
+          reg.write_text(json.dumps(data,indent=2)+'\n')
+          inventory=docs/'HSM-R02-AUTHORITY.json'
+          obj=json.loads(inventory.read_text())
+          obj['qualification']['shared_consumer_correction']=correction
+          obj['qualification']['closeout']='CLOSED_ON_VERIFIED_MERGE'
+          inventory.write_text(json.dumps(obj,indent=2)+'\n')
+          md=docs/'HSM-R02-AUTHORITY.md'
+          text=md.read_text().replace('shared consumer corrective qualification pending','closed on verified merge')
+          md.write_text(text+'\nShared consumer correction qualified at `'+sha+'`: six focused tests, ten Commerce dispute/adapter tests, four BnB authority tests and Commerce security readiness passed. Exact original artifact bytes, run/job records and logs retained under `qualification/hsm-r02/shared-consumer/`. No original ABI input or contract changed.\n')
+          road=docs/'HIGH-STREET-PRE-TESTNET-ROADMAP.md'
+          road.write_text(road.read_text().replace('QUALIFIED BASELINE — shared consumer corrective qualification pending.','CLOSED ON VERIFIED MERGE — qualified baseline and shared consumer correction; permanent evidence independently verified.'))
+          PY
+          for d in qualification/hsm-r02/shared-consumer qualification/hsm-r02/shared-consumer/*/; do
+            if test -d "$d"; then (cd "$d" && sha256sum -c SHA256SUMS); fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/hsm-r02/shared-consumer/
+          git add docs/commerce/HSM-ACCEPTANCE.json docs/commerce/HSM-R02-AUTHORITY.json docs/commerce/HSM-R02-AUTHORITY.md docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md
+          git commit -m 'HSM-R02: permanently archive shared-consumer correction and reconcile closeout'
+          git push origin HEAD:refs/heads/implementation/hsm-r02-authority

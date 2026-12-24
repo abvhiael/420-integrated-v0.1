@@ -324,7 +324,7 @@
         38006767611
       ],
       "individual_artifact_get": "connector disallowed endpoint",
-      "archive_root_scan": "No matching top-level Commerce/COM-1–7/High Street directory under qualification or .qualification; not proof of absence elsewhere."
+      "archive_root_scan": "No matching top-level Commerce/COM-1\u20137/High Street directory under qualification or .qualification; not proof of absence elsewhere."
     },
     "disposition": {
       "decision": "HISTORICAL_ONLY_ORIGINAL_ARTIFACTS_UNAVAILABLE",
@@ -348,7 +348,7 @@
     {
       "id": "HSM-AUD-002",
       "severity": "CRITICAL",
-      "status": "CONFIRMED_DRIFT",
+      "status": "R02_AUTHORITY_ABI_QUALIFIED_REMAINING_BEHAVIOURAL_DRIFT_PER_MILESTONE",
       "description": "Contract/service/SDK and dependency drift; blob equality alone is not transitive qualification.",
       "owners": [
         "HSM-R02"
@@ -490,7 +490,92 @@
       "id": "HSM-R02",
       "title": "Canonical contract and dependency authorities",
       "scope": "Pin consumed ABI/version, Registry graph, Wallet, Pay, Market, Arbitration, Indexer and SDK; identify transitive drift; preserve frozen V1 and Genesis release gates.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualification": {
+        "run": 51616600785,
+        "job": 159541749406,
+        "original_run": 51616227857,
+        "original_disposition": "failed harness cross-package Interface instance check; corrected test only",
+        "contracts": 17,
+        "import_closure_files": 47,
+        "abi_signatures": 73,
+        "service_tests": 30,
+        "wallet_tests": 35,
+        "sdk_tests": 5,
+        "failed": 0,
+        "evidence": "qualification/hsm-r02/",
+        "scope": "repository authority/ABI only; no live deployment or R03\u2013R16 release qualification"
+      },
+      "qualified_sha": "26611f10778f0ecf087786e73a9d3ec0271afb4b",
+      "archive": {
+        "run": 51617481620,
+        "job": 159544736554,
+        "commit": "a1b93872a32de0df381dba61703c9131bf26dd17",
+        "path": "qualification/hsm-r02/",
+        "original_zip_blob": "d1cd551835449812ede8145480ddde38ee1437bd",
+        "corrective_zip_blob": "eabb749b770c5860460447b9007492cf697f223e",
+        "verification": "Both repository ZIP blob IDs match independently downloaded and hashed artifacts; SHA256 and ZIP CRC/member validation passed.",
+        "repair": {
+          "run": 51619112856,
+          "commit": "3e2702f103299465454f50a7fda51438c8339285",
+          "restored": [
+            "qualification/hsm-r02/original/qualification.log",
+            "qualification/hsm-r02/corrective/qualification.log"
+          ],
+          "verification": "Re-extracted exact original ZIP members, verified all SHA256SUMS, forced ignored files into Git, and independently read back both tracked logs."
+        }
+      },
+      "closeout": "Closure effective on verified PR merge; initial ABI and authority evidence retained with exact qualified shared-consumer correction. No live deployment or Genesis activation.",
+      "ci_closeout": {
+        "resource": "Exact HSM-R02 isolated paths; preserve existing Resource job bodies; mixed source changes fail closed.",
+        "documentation": "Exact R02 scope checks qualified implementation ancestry, documentation and full archive manifests; other changes retain full docs qualification.",
+        "security": "Existing Commerce security-readiness retained for authority security boundary; no duplicate dedicated qualification.",
+        "additional_scope": "Exact HSM-R02 path gate for Arbitration, Pay, Indexer and Explorer; unchanged source and prior run/job proof for Commerce/BnB/security reuse. Three obsolete unrelated runs cancelled; unrelated completed and external builds recorded."
+      },
+      "shared_consumer_correction": {
+        "source_sha": "7c27708a27df427886fbd9df4b078a68906f3943",
+        "scope": "Preserve non-Market BnB domain/origin in shared resolver; Market-only validation remains at RpcAuthority and Wallet boundary.",
+        "status": "PASS_ARCHIVED",
+        "qualified_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+        "focused_tests": 6,
+        "commerce_consumer_tests": 10,
+        "bnb_tests": 4,
+        "archive": "qualification/hsm-r02/shared-consumer/",
+        "supporting_runs": [
+          {
+            "run": 51620321824,
+            "job": 159554259321,
+            "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+            "conclusion": "success",
+            "artifact": 17782272929,
+            "sha256": "4abbef9ac4ca1eba92c7ab63a020bce2d39327b2db05cdc4d6e2df672f696f4b"
+          },
+          {
+            "run": 51620334302,
+            "job": 159554297575,
+            "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+            "conclusion": "success"
+          },
+          {
+            "run": 51620334278,
+            "job": 159554297242,
+            "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+            "conclusion": "success",
+            "tested_checkout": "944113d207c41e8d8b84757385f9c5f20c38fec5",
+            "artifact": 17782452367,
+            "sha256": "f8e0dd6720209f079fda74574f781f9a244674ddcc1d43fcdb665ea652e59e39"
+          },
+          {
+            "run": 51620334296,
+            "job": 159555139975,
+            "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+            "conclusion": "success",
+            "artifact": 17782582240,
+            "sha256": "397f9dc24623f839175b29c153522e3aae88eaee79a74411aff42f7fdf0bd500"
+          }
+        ],
+        "archive_run": 51621540397
+      }
     },
     {
       "id": "HSM-R03",
@@ -555,7 +640,7 @@
     {
       "id": "HSM-R13",
       "title": "Security and supply chain",
-      "scope": "COM-T01–T16 plus new findings; auth/replay/IDOR, media, privacy, financial forgery, dependencies and secrets, bounded adversarial capacity.",
+      "scope": "COM-T01\u2013T16 plus new findings; auth/replay/IDOR, media, privacy, financial forgery, dependencies and secrets, bounded adversarial capacity.",
       "status": "OPEN"
     },
     {

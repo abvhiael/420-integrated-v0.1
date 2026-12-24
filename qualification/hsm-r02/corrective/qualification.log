@@ -1,0 +1,1575 @@
+HSM-R02: 17 direct contracts; 47 Solidity import-closure files
+Compiling 47 files with Solc 0.8.24
+Solc 0.8.24 finished in 10.63s
+Compiler run successful!
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/pay/RefundManager420.sol:117:95
+    │
+117 │         refunds[refundId] = Refund(paymentId, settlementAsset, recipient, amount, reasonHash, uint64(block.timestamp));
+    │                                                                                               ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+    ╭▸ src/pay/RefundManager420.sol:147:21
+    │
+147 │             require(token.transferFrom(msg.sender, address(this), amount), "fund transfer");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/RefundManager420.sol:150:9
+    │
+150 │         emit AuthorizedRefundFunded(paymentId, asset, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/pay/RefundManager420.sol:136:13
+    │
+136 │             IPaymentRefundAccounting420(paymentRegistry).refundAccounting(paymentId);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/pay/RefundManager420.sol:148:21
+    │
+148 │             require(token.balanceOf(address(this)) - beforeBalance == amount, "fund delta");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `refundPayoutLocked` is updated
+    ╭▸ src/pay/RefundManager420.sol:171:26
+    │
+171 │             (bool ok,) = payable(msg.sender).call{value: amount}("");
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+    ╭▸ src/pay/RefundManager420.sol:177:21
+    │
+177 │             require(token.transfer(msg.sender, amount), "fund unwind transfer");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/RefundManager420.sol:181:9
+    │
+181 │         emit AuthorizedRefundFundingCancelled(paymentId, asset, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/pay/RefundManager420.sol:167:41
+    │
+167 │         (, address canonicalAsset,,,) = IPaymentRefundAccounting420(paymentRegistry).refundAccounting(paymentId);
+    │                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/pay/RefundManager420.sol:178:21
+    │
+178 │             require(token.balanceOf(msg.sender) - beforeRecipient == amount, "fund unwind recipient");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/pay/RefundManager420.sol:179:21
+    │
+179 │             require(beforeContract - token.balanceOf(address(this)) == amount, "fund unwind delta");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `refundPayoutLocked` is updated
+    ╭▸ src/pay/RefundManager420.sol:258:28
+    │
+258 │             (bool paid,) = payable(recipient).call{value: amount}("");
+    │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+    ╭▸ src/pay/RefundManager420.sol:264:21
+    │
+264 │             require(token.transfer(recipient, amount), "refund transfer");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/RefundManager420.sol:217:9
+    │
+217 │         emit RefundRecorded(refundId, paymentId, asset, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/RefundManager420.sol:218:9
+    │
+218 │         emit FundedRefundPaid(refundId, paymentId, recipient, asset, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/pay/RefundManager420.sol:213:85
+    │
+213 │         refunds[refundId] = Refund(paymentId, asset, recipient, amount, reasonHash, uint64(block.timestamp));
+    │                                                                                     ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[reentrancy-no-eth]: external call can be reentered before `refunds` is updated
+    ╭▸ src/pay/RefundManager420.sol:238:9
+    │
+238 │         ledger.applyMerchantRefund(paymentId, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+    ╭▸ src/pay/RefundManager420.sol:248:21
+    │
+248 │             require(token.transferFrom(msg.sender, address(this), amount), "refund funding transfer");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/pay/RefundManager420.sol:232:16
+    │
+232 │             && block.timestamp <= invoice.refundUntil, "refund controller/window");
+    │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/RefundManager420.sol:252:9
+    │
+252 │         emit RefundRecorded(refundId, paymentId, asset, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/RefundManager420.sol:253:9
+    │
+253 │         emit FundedRefundPaid(refundId, paymentId, payment.payer, asset, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/pay/RefundManager420.sol:234:49
+    │
+234 │         (address controller,,,, bool active,) = merchants.merchants(invoice.merchantId);
+    │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/pay/RefundManager420.sol:241:89
+    │
+241 │         refunds[refundId] = Refund(paymentId, asset, payment.payer, amount, reasonHash, uint64(block.timestamp));
+    │                                                                                         ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/pay/RefundManager420.sol:249:21
+    │
+249 │             require(token.balanceOf(address(this)) - beforeContract == amount, "refund funding delta");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+    ╭▸ src/pay/RefundManager420.sol:258:28
+    │
+258 │             (bool paid,) = payable(recipient).call{value: amount}("");
+    │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/pay/RefundManager420.sol:265:21
+    │
+265 │             require(token.balanceOf(recipient) - beforeRecipient == amount, "recipient delta");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/pay/RefundManager420.sol:266:21
+    │
+266 │             require(beforeContract - token.balanceOf(address(this)) == amount, "payout delta");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[missing-events-access-control]: `payments` is changed without an event but is used for access control
+    ╭▸ src/pay/PaymentRegistry420.sol:130:9
+    │
+130 │         p.receiptHash = receiptHash;
+    │         ━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `checkoutPaymentForInvoice` is changed without an event but is used for access control
+    ╭▸ src/pay/PaymentRegistry420.sol:210:9
+    │
+210 │         checkoutPaymentForInvoice[invoiceId] = paymentId;
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/pay/InvoiceRegistry420.sol:107:49
+    │
+107 │         (address controller,,,, bool active,) = merchants.merchants(i.merchantId);
+    │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/pay/InvoiceRegistry420.sol:127:49
+    │
+127 │         (address controller,,,, bool active,) = merchants.merchants(merchantId);
+    │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/pay/InvoiceRegistry420.sol:150:33
+    │
+150 │         require(i.amount > 0 && i.expiresAt > block.timestamp, "amount/expiry");
+    │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/pay/InvoiceRegistry420.sol:204:17
+    │
+204 │         require(block.timestamp <= i.expiresAt, "expired");
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/pay/PaymentRouter420.sol:96:17
+   │
+96 │         require(block.timestamp <= uint256(limits.quoteTimestamp) + QUOTE_LIFETIME, "stale quote");
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+    ╭▸ src/pay/PaymentRouter420.sol:139:9
+    │
+139 │         SettlementRouter420(settlementRouter).executeNativeSplit{value: msg.value}(paymentId, q.amount, recipients, bps, 0);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+    ╭▸ src/pay/PaymentRouter420.sol:130:9
+    │
+130 │         InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPayment(invoiceId, q.amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+    ╭▸ src/pay/PaymentRouter420.sol:140:17
+    │
+140 │           require(payments.recordInvoiceCheckout(invoiceId, msg.sender, q.merchant, address(0), q.amount,
+    │ ┏━━━━━━━━━━━━━━━━━┛
+141 │ ┃             address(0), q.amount, q.quoteId, payerNonce)
+    │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+    ╭▸ src/pay/PaymentRouter420.sol:358:9
+    │
+358 │         IReplayConsumer420(replayAddress).consume(paymentId, ReplayDomainIds420.PAY_SETTLEMENT);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/PaymentRouter420.sol:143:9
+    │
+143 │         emit PaymentAuthorized(paymentId, msg.sender, q.amount, q.amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+    ╭▸ src/pay/PaymentRouter420.sol:165:9
+    │
+165 │ ┏         SettlementRouter420(settlementRouter).executeNativeSplit{value: q.amount}(
+166 │ ┃             paymentId, q.amount, policy.recipients, policy.bps, policy.primary
+167 │ ┃         );
+    │ ┗━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+    ╭▸ src/pay/PaymentRouter420.sol:173:13
+    │
+173 │ ┏             SettlementRouter420(settlementRouter).executeNativeSplit{value: policy.tip}(
+174 │ ┃                 keccak256(abi.encode(keccak256("420/PAY/TIP_DELIVERY/V1"), paymentId)), policy.tip, recipients, bps, 0
+175 │ ┃             );
+    │ ┗━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+    ╭▸ src/pay/PaymentRouter420.sol:160:9
+    │
+160 │         InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPayment(invoiceId, q.amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+    ╭▸ src/pay/PaymentRouter420.sol:177:17
+    │
+177 │           require(payments.recordNativeCheckoutWithTip(invoiceId, msg.sender, q.merchant, q.amount, policy.tip,
+    │ ┏━━━━━━━━━━━━━━━━━┛
+178 │ ┃             q.quoteId, payerNonce) == paymentId, "checkout payment identity");
+    │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/PaymentRouter420.sol:179:9
+    │
+179 │         emit PaymentAuthorized(paymentId, msg.sender, msg.value, q.amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+    ╭▸ src/pay/PaymentRouter420.sol:195:9
+    │
+195 │         InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPayment(r.invoiceId, q.invoiceAmount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+    ╭▸ src/pay/PaymentRouter420.sol:200:46
+    │
+200 │           (uint256 spent, uint256 delivered) = ICanonicalSettlement420(settlementAdapter)
+    │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+201 │ ┃             .execute(q.swap, msg.sender, q.recipient, r.minOutput);
+    │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `checkoutEntered` is updated
+    ╭▸ src/pay/PaymentRouter420.sol:203:17
+    │
+203 │           require(payments.recordInvoiceCheckout(r.invoiceId, msg.sender, q.merchant, r.inputAsset, spent,
+    │ ┏━━━━━━━━━━━━━━━━━┛
+204 │ ┃             r.settlementAsset, delivered, q.swap.quoteId, r.payerNonce) == paymentId, "checkout payment identity");
+    │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/PaymentRouter420.sol:205:9
+    │
+205 │         emit PaymentAuthorized(paymentId, msg.sender, spent, delivered);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+    ╭▸ src/pay/PaymentRouter420.sol:221:35
+    │
+221 │           (inputSpent, delivered) = ICanonicalSettlement420(settlementAdapter).execute{ value: msg.value }(
+    │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+222 │ ┃             q, payer, recipient, invoiceSettlementAmount
+223 │ ┃         );
+    │ ┗━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/PaymentRouter420.sol:226:9
+    │
+226 │         emit PaymentAuthorized(paymentId, payer, inputSpent, delivered);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+    ╭▸ src/pay/PaymentRouter420.sol:243:35
+    │
+243 │           (inputSpent, delivered) = ICanonicalSplitSettlement420(settlementAdapter).executeSplit{ value: msg.value }(
+    │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+244 │ ┃             q, payer, paymentId, invoiceSettlementAmount, recipients, bps, primaryIndex
+245 │ ┃         );
+    │ ┗━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/PaymentRouter420.sol:248:9
+    │
+248 │         emit PaymentAuthorized(paymentId, payer, inputSpent, delivered);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/PaymentRouter420.sol:269:9
+    │
+269 │         emit PaymentAuthorized(paymentId, payer, amount, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+    ╭▸ src/pay/PaymentRouter420.sol:286:9
+    │
+286 │ ┏         SettlementRouter420(settlementRouter).executeNativeSplit{ value: msg.value }(
+287 │ ┃             paymentId, msg.value, recipients, bps, primaryIndex
+288 │ ┃         );
+    │ ┗━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/PaymentRouter420.sol:289:9
+    │
+289 │         emit PaymentAuthorized(paymentId, payer, msg.value, msg.value);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/pay/PaymentRouter420.sol:308:17
+    │
+308 │         require(block.timestamp <= uint256(q.quotedAt) + QUOTE_LIFETIME, "stale quote");
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/pay/PaymentRouter420.sol:324:42
+    │
+324 │         if (fees.quoteId != q.quoteId || block.timestamp > fees.expiresAt) revert Errors420.StaleQuote(q.quoteId);
+    │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[uninitialized-local]: local variable is read before being initialized
+   ╭▸ src/pay/SettlementRouter420.sol:90:13
+   │
+90 │             total += bps[i];
+   │             ━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/pay/SettlementRouter420.sol:89:13
+   │
+89 │             require(recipients[i] != address(0), "zero recipient");
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[uninitialized-local]: local variable is read before being initialized
+    ╭▸ src/pay/SettlementRouter420.sol:107:13
+    │
+107 │             totalBps += bps[i];
+    │             ━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+    ╭▸ src/pay/SettlementRouter420.sol:109:13
+    │
+109 │             assigned += amounts[i];
+    │             ━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[reentrancy-balance]: external call can be reentered before a stale contract balance is checked
+    ╭▸ src/pay/SettlementRouter420.sol:133:30
+    │
+133 │                 (bool ok,) = recipients[i].call{ value: amounts[i] }("");
+    │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-balance
+
+warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `_entered` is updated
+    ╭▸ src/pay/SettlementRouter420.sol:133:30
+    │
+133 │                 (bool ok,) = recipients[i].call{ value: amounts[i] }("");
+    │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/pay/SettlementRouter420.sol:133:30
+    │
+133 │                 (bool ok,) = recipients[i].call{ value: amounts[i] }("");
+    │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/SettlementRouter420.sol:136:13
+    │
+136 │             emit SplitPaid(paymentId, recipients[i], amounts[i], bps[i]);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/SettlementRouter420.sol:139:9
+    │
+139 │         emit NativeSettlement(paymentId, address(0), amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/pay/SettlementRouter420.sol:134:26
+    │
+134 │                 if (!ok) revert TransferFailed();
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/pay/SettlementRouter420.sol:138:13
+    │
+138 │         if (address(this).balance != residualBefore) revert AccountingMismatch();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[arbitrary-send-erc20]: `transferFrom` uses an arbitrary `from`; require it to equal `msg.sender` or `address(this)`
+    ╭▸ src/pay/SettlementRouter420.sol:162:14
+    │
+162 │         if (!token.transferFrom(payer, address(this), amount)) revert TransferFailed();
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-erc20
+
+warning[reentrancy-no-eth]: external call can be reentered before `_entered` is updated
+    ╭▸ src/pay/SettlementRouter420.sol:162:14
+    │
+162 │         if (!token.transferFrom(payer, address(this), amount)) revert TransferFailed();
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `_entered` is updated
+    ╭▸ src/pay/SettlementRouter420.sol:220:37
+    │
+220 │             if (amounts[i] != 0 && !token.transfer(recipients[i], amounts[i])) revert TransferFailed();
+    │                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/pay/SettlementRouter420.sol:222:13
+    │
+222 │             emit SplitPaid(paymentId, recipients[i], amounts[i], bps[i]);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/pay/SettlementRouter420.sol:163:13
+    │
+163 │         if (token.balanceOf(address(this)) - balanceBefore != amount) revert AccountingMismatch();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/pay/SettlementRouter420.sol:219:39
+    │
+219 │             uint256 recipientBefore = token.balanceOf(recipients[i]);
+    │                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/pay/SettlementRouter420.sol:220:37
+    │
+220 │             if (amounts[i] != 0 && !token.transfer(recipients[i], amounts[i])) revert TransferFailed();
+    │                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/pay/SettlementRouter420.sol:221:17
+    │
+221 │             if (token.balanceOf(recipients[i]) - recipientBefore != amounts[i]) revert AccountingMismatch();
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/pay/SettlementRouter420.sol:220:80
+    │
+220 │             if (amounts[i] != 0 && !token.transfer(recipients[i], amounts[i])) revert TransferFailed();
+    │                                                                                ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/pay/SettlementRouter420.sol:221:81
+    │
+221 │             if (token.balanceOf(recipients[i]) - recipientBefore != amounts[i]) revert AccountingMismatch();
+    │                                                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/pay/SettlementRouter420.sol:221:17
+    │
+221 │             if (token.balanceOf(recipients[i]) - recipientBefore != amounts[i]) revert AccountingMismatch();
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/pay/SettlementRouter420.sol:224:13
+    │
+224 │         if (token.balanceOf(address(this)) != expectedResidual) revert AccountingMismatch();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/pay/MerchantRegistry420.sol:79:63
+   │
+79 │         payoutProfiles[merchantId][1] = PayoutProfile(payout, uint64(block.timestamp), bytes32(0), true);
+   │                                                               ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/pay/MerchantRegistry420.sol:81:60
+   │
+81 │         emit PayoutProfileScheduled(merchantId, 1, payout, uint64(block.timestamp), bytes32(0));
+   │                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/pay/MerchantRegistry420.sol:102:32
+    │
+102 │         uint64 minActivation = uint64(block.timestamp);
+    │                                ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/pay/MerchantRegistry420.sol:104:29
+    │
+104 │             minActivation = uint64(block.timestamp + 1 days);
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/pay/MerchantRegistry420.sol:156:29
+    │
+156 │             if (p.active && p.activatesAt <= block.timestamp) return (p.primary, v, p.planHash);
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/pay/CanonicalPayQuote420.sol:114:9
+    │
+114 │ ┏         SettlementRouter420(_resolveRequired(PayIds420.SETTLEMENT_ROUTER))
+115 │ ┃             .validateSplit(policy.recipients, policy.bps, policy.primary);
+    │ ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/pay/CanonicalPayQuote420.sol:126:13
+    │
+126 │             InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).posTerms(invoiceId);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/pay/CanonicalPayQuote420.sol:155:13
+    │
+155 │             IPayMarketRegistry420(_resolveRequired(SwapIds420.CANONICAL_MARKET_REGISTRY)).markets(r.marketId);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/pay/CanonicalPayQuote420.sol:167:46
+    │
+167 │             conversionFee: fee, slippageBps: uint16(impact), quotedAt: r.quotedAt
+    │                                              ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint16' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/pay/CanonicalPayQuote420.sol:180:17
+    │
+180 │         require(quotedAt <= block.timestamp && block.timestamp - quotedAt <= QUOTE_LIFETIME, "quote expired");
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/pay/CanonicalPayQuote420.sol:180:48
+    │
+180 │         require(quotedAt <= block.timestamp && block.timestamp - quotedAt <= QUOTE_LIFETIME, "quote expired");
+    │                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/pay/CanonicalPayQuote420.sol:183:62
+    │
+183 │         require(i.active && !invoices.isClosed(invoiceId) && block.timestamp <= i.expiresAt, "invoice unavailable");
+    │                                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/pay/CanonicalPayQuote420.sol:185:49
+    │
+185 │         (address controller,,,, bool active,) = merchants.merchants(i.merchantId);
+    │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/pay/CanonicalPayQuote420.sol:198:49
+    │
+198 │             expiresAt: deadline < i.expiresAt ? uint64(deadline) : i.expiresAt,
+    │                                                 ━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/market/MarketPaySettlementAdapter420.sol:112:49
+    │
+112 │         (address controller,,,, bool active,) = merchants.merchants(invoices.getInvoice(p.invoiceId).merchantId);
+    │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[reentrancy-no-eth]: external call can be reentered before `orders` is updated
+    ╭▸ src/market/OrderRegistry420.sol:110:9
+    │
+110 │         inventoryReservation.reserve(orderId, listingId, listingRevision, quantity);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/market/OrderRegistry420.sol:101:59
+    │
+101 │         if (!current.active || (current.expiresAt != 0 && block.timestamp >= current.expiresAt)) revert ListingInactive();
+    │                                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/market/OrderRegistry420.sol:114:9
+    │
+114 │ …     emit OrderCreated(orderId, listingId, listingRevision, msg.sender, listing.seller, quantity, paymentAsset, totalAmount, listing.settlementAdapterId);
+    │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/market/OrderRegistry420.sol:112:24
+    │
+112 │         uint64 nowTs = uint64(block.timestamp);
+    │                        ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/market/OrderRegistry420.sol:122:86
+    │
+122 │         order.paymentRef = paymentRef; order.status = Status.PAID; order.updatedAt = uint64(block.timestamp);
+    │                                                                                      ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/market/OrderRegistry420.sol:131:101
+    │
+131 │         order.fulfillmentHash = fulfillmentHash; order.status = Status.FULFILLED; order.updatedAt = uint64(block.timestamp);
+    │                                                                                                     ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/market/OrderRegistry420.sol:141:9
+    │
+141 │         emit OrderCompleted(orderId);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/market/OrderRegistry420.sol:140:60
+    │
+140 │         order.status = Status.COMPLETED; order.updatedAt = uint64(block.timestamp);
+    │                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/market/OrderRegistry420.sol:150:9
+    │
+150 │         emit OrderCancelled(orderId);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/market/OrderRegistry420.sol:149:60
+    │
+149 │         order.status = Status.CANCELLED; order.updatedAt = uint64(block.timestamp);
+    │                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/market/OrderRegistry420.sol:158:92
+    │
+158 │         order.disputeHash = disputeHash; order.status = Status.DISPUTED; order.updatedAt = uint64(block.timestamp);
+    │                                                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/market/OrderRegistry420.sol:169:9
+    │
+169 │         emit RefundRecorded(orderId, refundRef);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/market/OrderRegistry420.sol:168:89
+    │
+168 │         order.paymentRef = refundRef; order.status = Status.REFUNDED; order.updatedAt = uint64(block.timestamp);
+    │                                                                                         ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/market/ListingRegistry420.sol:164:43
+    │
+164 │             && (listing.expiresAt == 0 || block.timestamp < listing.expiresAt);
+    │                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/market/ListingRegistry420.sol:172:36
+    │
+172 │         if (next.expiresAt != 0 && next.expiresAt <= block.timestamp) revert InvalidExpiry();
+    │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/apps/Identity420.sol:76:24
+   │
+76 │         uint64 nowTs = uint64(block.timestamp);
+   │                        ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/apps/Identity420.sol:85:54
+   │
+85 │         p.metadataHash = metadataHash; p.updatedAt = uint64(block.timestamp); p.active = active;
+   │                                                      ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/apps/Identity420.sol:93:50
+   │
+93 │         p.primaryName = labelHash; p.updatedAt = uint64(block.timestamp);
+   │                                                  ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/apps/Identity420.sol:110:117
+    │
+110 │ …nder; p.pendingController = address(0); p.updatedAt = uint64(block.timestamp);
+    │                                                        ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/apps/Identity420.sol:138:31
+    │
+138 │         if (expiresAt != 0 && expiresAt <= block.timestamp) revert InvalidExpiry();
+    │                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/apps/Identity420.sol:144:103
+    │
+144 │ …     credentials[credentialId] = Credential(issuerId, subjectProfileId, credentialType, claimHash, uint64(block.timestamp), expiresA…
+    │                                                                                                     ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/apps/Identity420.sol:155:23
+    │
+155 │         c.revokedAt = uint64(block.timestamp);
+    │                       ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/apps/Identity420.sol:172:33
+    │
+172 │         if (c.expiresAt != 0 && block.timestamp >= c.expiresAt) return false;
+    │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/apps/Identity420.sol:226:38
+    │
+226 │                 (c.expiresAt != 0 && block.timestamp >= c.expiresAt);
+    │                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/apps/Names420.sol:53:30
+   │
+53 │         if (existing != 0 && block.timestamp <= uint256(existing) + MAX_COMMITMENT_AGE) revert CommitmentExists();
+   │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/apps/Names420.sol:54:30
+   │
+54 │         uint64 committedAt = uint64(block.timestamp); commitments[commitment] = committedAt;
+   │                              ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/apps/Names420.sol:63:44
+   │
+63 │         if (current.owner != address(0) && block.timestamp < current.expiresAt) revert NameUnavailable();
+   │                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/apps/Names420.sol:67:13
+   │
+67 │         if (block.timestamp < uint256(committedAt) + MIN_COMMITMENT_AGE) revert CommitmentTooNew();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/apps/Names420.sol:68:13
+   │
+68 │         if (block.timestamp > uint256(committedAt) + MAX_COMMITMENT_AGE) revert CommitmentExpired();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/apps/Names420.sol:70:28
+   │
+70 │         uint64 expiresAt = uint64(block.timestamp + duration);
+   │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/apps/Names420.sol:78:13
+   │
+78 │         if (block.timestamp >= r.expiresAt) revert NameExpired();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/apps/Names420.sol:86:13
+   │
+86 │         if (block.timestamp >= r.expiresAt) revert NameExpired();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/apps/Names420.sol:94:38
+   │
+94 │         if (r.owner == address(0) || block.timestamp >= r.expiresAt) revert NameExpired();
+   │                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/apps/Names420.sol:105:38
+    │
+105 │         if (r.owner == address(0) || block.timestamp >= r.expiresAt || r.resolvedAddress != account) return bytes32(0);
+    │                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/apps/Names420.sol:113:41
+    │
+113 │         return r.owner != address(0) && block.timestamp < r.expiresAt && r.profileId == profileId && profileId != bytes32(0);
+    │                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/apps/Names420.sol:119:13
+    │
+119 │         if (block.timestamp >= r.expiresAt) revert NameExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/apps/Names420.sol:126:13
+    │
+126 │         if (block.timestamp >= r.expiresAt) revert NameExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/apps/Names420.sol:135:79
+    │
+135 │         Record memory r = records[labelHash]; return r.owner == address(0) || block.timestamp >= r.expiresAt;
+    │                                                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/apps/Names420.sol:140:38
+    │
+140 │         if (r.owner == address(0) || block.timestamp >= r.expiresAt) revert NameExpired();
+    │                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/apps/ProtocolRegistry.sol:184:13
+    │
+184 │             uint64(block.timestamp),
+    │             ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/arbitration/ArbitrationRulingRegistry420.sol:72:9
+   │
+72 │         emit RulingSubmitted(caseId, round, msg.sender, outcomeCode, rulingHash, remedyCommitment, panelCommitment);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/arbitration/ArbitrationRulingRegistry420.sol:69:85
+   │
+69 │             outcomeCode, rulingHash, remedyCommitment, panelCommitment, msg.sender, uint64(block.timestamp), true
+   │                                                                                     ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/arbitration/ArbitrationRulingRegistry420.sol:80:13
+   │
+80 │         if (block.timestamp <= appealDeadline) revert AppealWindowOpen();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/arbitration/ArbitrationRulingRegistry420.sol:85:9
+   │
+85 │         emit RulingFinalized(caseId, round, r.rulingHash, r.remedyCommitment);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:119:13
+    │
+119 │         if (block.timestamp > type(uint64).max || p.evidenceWindow > type(uint64).max - block.timestamp) {
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:119:51
+    │
+119 │         if (block.timestamp > type(uint64).max || p.evidenceWindow > type(uint64).max - block.timestamp) {
+    │                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:136:24
+    │
+136 │         uint64 nowTs = uint64(block.timestamp);
+    │                        ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:168:13
+    │
+168 │         if (block.timestamp > c.evidenceDeadline) revert EvidenceWindowClosed();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:182:39
+    │
+182 │         if (c.state != State.RULED || block.timestamp > c.appealDeadline || c.round >= c.maxAppeals) {
+    │                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:186:13
+    │
+186 │         if (block.timestamp > type(uint64).max || c.evidenceWindow > type(uint64).max - block.timestamp) {
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:186:51
+    │
+186 │         if (block.timestamp > type(uint64).max || c.evidenceWindow > type(uint64).max - block.timestamp) {
+    │                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:191:30
+    │
+191 │         c.evidenceDeadline = uint64(block.timestamp) + c.evidenceWindow;
+    │                              ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:204:13
+    │
+204 │         if (block.timestamp > type(uint64).max || c.appealWindow > type(uint64).max - block.timestamp) {
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:204:51
+    │
+204 │         if (block.timestamp > type(uint64).max || c.appealWindow > type(uint64).max - block.timestamp) {
+    │                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:208:28
+    │
+208 │         c.appealDeadline = uint64(block.timestamp) + c.appealWindow;
+    │                            ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/arbitration/ArbitrationCaseRegistry420.sol:218:39
+    │
+218 │         if (c.state != State.RULED || block.timestamp <= c.appealDeadline) revert AppealUnavailable();
+    │                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+Compiled consumed ABI signatures: 73
+ArbitrationCaseRegistry420.appeal(bytes32)
+ArbitrationCaseRegistry420.getCase(bytes32)
+ArbitrationCaseRegistry420.openCase(bytes32,address,bytes32,bytes32,bytes32,bytes32)
+ArbitrationCaseRegistry420.policies()
+ArbitrationCaseRegistry420.protocolVersion()
+ArbitrationCaseRegistry420.rulingRegistry()
+ArbitrationCaseRegistry420.submitEvidence(bytes32,bytes32)
+ArbitrationPolicyRegistry420.getPolicy(bytes32)
+ArbitrationPolicyRegistry420.protocolVersion()
+ArbitrationRouter420.cases()
+ArbitrationRouter420.getPolicy(bytes32)
+ArbitrationRouter420.policies()
+ArbitrationRouter420.protocolVersion()
+ArbitrationRouter420.rulings()
+ArbitrationRulingRegistry420.cases()
+ArbitrationRulingRegistry420.getRuling(bytes32,uint8)
+ArbitrationRulingRegistry420.protocolVersion()
+Identity420.hasValidCredential(bytes32,bytes32)
+Identity420.profiles(bytes32)
+Identity420.protocolVersion()
+InventoryReservation420.available(bytes32)
+InventoryReservation420.inventory(bytes32)
+InventoryReservation420.listingRegistry()
+InventoryReservation420.orderRegistry()
+InvoiceRegistry420.getInvoice(bytes32)
+InvoiceRegistry420.isClosed(bytes32)
+InvoiceRegistry420.paidAmount(bytes32)
+InvoiceRegistry420.registry()
+ListingRegistry420.createListing(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)
+ListingRegistry420.getListing(bytes32)
+ListingRegistry420.policyRegistry()
+ListingRegistry420.reviseListing(bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)
+MarketPaySettlementAdapter420.deploymentChainId()
+MarketPaySettlementAdapter420.invoiceIdForOrder(bytes32)
+MarketPaySettlementAdapter420.invoices()
+MarketPaySettlementAdapter420.merchants()
+MarketPaySettlementAdapter420.orderPayment(bytes32)
+MarketPaySettlementAdapter420.orders()
+MarketPaySettlementAdapter420.payments()
+MarketPaySettlementAdapter420.refundReported(bytes32)
+MarketPolicyRegistry420.isSettlementReporter(bytes32,address)
+MarketPolicyRegistry420.policyActive(bytes32)
+MarketPolicyRegistry420.settlementAdapterActive(bytes32)
+MerchantRegistry420.currentPayout(bytes32)
+MerchantRegistry420.merchants(bytes32)
+MerchantRegistry420.register(bytes32,bytes32,bytes32,address)
+MerchantRegistry420.registry()
+Names420.nameClaimsProfile(bytes32,bytes32)
+Names420.protocolVersion()
+Names420.resolve(bytes32)
+Names420.reverseResolve(address)
+OrderRegistry420.createOrder(bytes32,bytes32,uint32,uint256,address,uint256)
+OrderRegistry420.disputeOrder(bytes32,bytes32)
+OrderRegistry420.getOrder(bytes32)
+OrderRegistry420.inventoryReservation()
+OrderRegistry420.listingRegistry()
+OrderRegistry420.policyRegistry()
+PaymentRegistry420.createPayment(bytes32,address,address,address,uint256,address,uint256,bytes32,uint256)
+PaymentRegistry420.derivePaymentId(bytes32,address,address,address,uint256,address,uint256,bytes32,uint256)
+PaymentRegistry420.getPayment(bytes32)
+PaymentRegistry420.registry()
+PaymentRouter420.consumedPaymentAuthorization(bytes32)
+PaymentRouter420.executeNativeSplitSettlement(bytes32,address,address[],uint16[],uint8)
+PaymentRouter420.registry()
+ProtocolRegistry.component(bytes32)
+ProtocolRegistry.getRegistrationProfile(bytes32,uint32)
+ProtocolRegistry.getService(bytes32)
+ProtocolRegistry.isActive(bytes32)
+RefundManager420.deliveredByPayment(bytes32)
+RefundManager420.fundedRefundExecuted(bytes32)
+RefundManager420.paymentRegistry()
+RefundManager420.refunds(bytes32)
+RefundManager420.registry()
+✔ HSM-R02 compiled service, Wallet and native payment ABI compatibility (89.461924ms)
+✔ HSM-R02 exact encoded version layouts and canonical Pay namespace (15.680357ms)
+✔ HSM-R02 frozen Genesis classification, authority namespaces and noncanonical frontend (0.592857ms)
+✔ HSM-R02 independent SDK merchant transaction encoder against freshly compiled owning contracts (3.859015ms)
+✔ COM-6B Arbitration adapter verifies approved Registry service, immutable graph and finalized case/ruling proofs (22.447017ms)
+✔ COM-6B arbitration rejects deprecated service, graph substitution, altered runtime and aliased contracts (9.746676ms)
+✔ HSM-R02 rejects a non-Market arbitration origin or domain even in an approved manifest (21.35469ms)
+✔ production RPC adapter pins EIP-1898 finalized hash, verifies bindings and correctly decodes public merchant getter (31.577404ms)
+✔ production authority fails closed on chain and never falls back to latest (1.444854ms)
+✔ production authority fails closed on code and never falls back to latest (0.531173ms)
+✔ production authority fails closed on version and never falls back to latest (0.829734ms)
+✔ production authority fails closed on registryActive and never falls back to latest (2.475863ms)
+✔ production authority fails closed on registryAddress and never falls back to latest (1.761643ms)
+✔ production authority fails closed on wiring and never falls back to latest (5.799218ms)
+✔ production authority fails closed on policyRegistry and never falls back to latest (6.989928ms)
+✔ production authority fails closed on registry and never falls back to latest (9.030092ms)
+✔ production authority fails closed on adapterChain and never falls back to latest (10.332251ms)
+✔ production authority fails closed on finality and never falls back to latest (0.455178ms)
+✔ production authority fails closed on stale and never falls back to latest (0.357471ms)
+✔ production authority fails closed on outage and never falls back to latest (0.346964ms)
+✔ missing manifests, unknown contracts and malformed configuration are refused before service startup (0.629922ms)
+✔ production contract-wallet verifier requires finalized EIP-1271 magic and bounded gas (21.357399ms)
+✔ canonical snapshot read cannot authorize after its request deadline (9.955612ms)
+✔ all service function bindings exactly match freshly compiled canonical contract ABI (10.108903ms)
+✔ SDK static merchant/listing encoder exactly matches compiled canonical selectors and arguments (4.113198ms)
+✔ HSM-R02 rejects aliased contracts, unknown versions and noncanonical Pay version before RPC (1.686931ms)
+✔ HSM-R02 verifies optional RefundManager active component and exact payment registry before exposing evidence (20.130129ms)
+✔ COM-6D canonical Identity and Names display is controller-bound, current, version pinned and non-authoritative (16.212211ms)
+✔ COM-6D missing or unapproved optional bindings do not invent verified credentials (0.538304ms)
+✔ COM-6D merchant integration preserves mandatory Pay controller authority (23.586439ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 586.720641
+✔ COM-6B Wallet pins Arbitration Registry service, code graph and Market disputed claim before explicit case open (33.267585ms)
+✔ COM-6B Arbitration Wallet rejects inactive service, non-final Market dispute, wrong claim and tampered case address (71.828975ms)
+✔ COM-6B manifest validation rejects false service ID, aliased dependency, wrong network and unverified code (2.958042ms)
+✔ verified explicit Market order broadcasts without pretending reservation or payment (7.375731ms)
+✔ revised listing, insufficient stock, wrong chain and simulation rejection never send (8.758612ms)
+✔ expired or payable plan and locked wallet fail before signing (0.299783ms)
+✔ native Pay creation requires reviewed invoice, payout and explicit consent; never asserts paid (14.392049ms)
+✔ native creation fails closed for no approved router, wrong order or wrong invoice (6.015815ms)
+✔ native creation never sends on buyer rejection (3.784827ms)
+✔ native settlement only after finalized matching registered Pay payment (5.643297ms)
+✔ native settlement denies unsettled registry, replay, changed payout and rejected approval (13.762853ms)
+✔ Swap is unavailable absent approved executable routing and quote (0.150878ms)
+✔ COM-7 unqualified Swap cannot create a funded transaction under a forged quote or route (0.201455ms)
+✔ Wallet pins finalized code, Registry and versions; explicit review sends only exact canonical zero-value transaction (21.163055ms)
+✔ Wallet blocks transaction on chain (6.443036ms)
+✔ Wallet blocks transaction on account (5.398792ms)
+✔ Wallet blocks transaction on code (6.636459ms)
+✔ Wallet blocks transaction on version (4.775309ms)
+✔ Wallet blocks transaction on registry (4.205989ms)
+✔ Wallet blocks transaction on graph (6.158591ms)
+✔ Wallet blocks transaction on adapterChain (7.938371ms)
+✔ Wallet blocks transaction on stale (4.004224ms)
+✔ Wallet blocks transaction on simulate (7.726711ms)
+✔ Wallet blocks transaction on exists (7.157952ms)
+✔ Wallet refuses altered transaction target (3.637439ms)
+✔ Wallet refuses altered transaction data (3.729909ms)
+✔ Wallet refuses altered transaction chainId (3.253319ms)
+✔ Wallet refuses altered transaction contract (3.690269ms)
+✔ Wallet refuses altered transaction requiresWalletAuthorization (3.566592ms)
+✔ expired plan, network reset, disposed listeners and double submit cannot reuse authority (4.730652ms)
+✔ Wallet revocation during signature rejects result, and never creates a transaction (8.034497ms)
+✔ unapproved/unknown/incorrect Pay identity configurations are rejected (0.468989ms)
+✔ UI binding pins product version/metadata and revise never invents mutable item/quantity controls (0.227394ms)
+✔ concurrent transaction request cannot prompt Wallet twice (8.224384ms)
+✔ HSM-R02 Wallet rejects aliased canonical bindings and arbitrary protocol version pins (0.732197ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 452.859444
+✔ Commerce SDK request signing domain is explicit and compatible with API v1 (0.55557ms)
+✔ Commerce SDK rejects insecure remote endpoints and invalid object identifiers (1.643134ms)
+✔ Commerce SDK keeps anonymous search independent of Wallet and reports unavailable envelopes (17.357322ms)
+✔ Commerce SDK refuses an unbound, spoofed or wrong-chain Market transaction plan (5.833674ms)
+✔ merchant SDK validates registration target/controller/payout/expiry and forbids forged reviewed args (3.177194ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.632072

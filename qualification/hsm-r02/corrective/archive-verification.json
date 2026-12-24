@@ -1,0 +1,12 @@
+{
+  "artifact_id": 17779758211,
+  "sha256": "9a68d25020cd0b69fdf4e45bbe6a1640b414e12bebfe1601481e9d52d5b133fb",
+  "qualified_sha": "26611f10778f0ecf087786e73a9d3ec0271afb4b",
+  "downloaded_zip_verified": true,
+  "zip_crc_passed": true,
+  "member_sha256": {
+    "qualification.log": "a0bfee9c883cc373503a2ca167059feae0f263940afab982bba9e21580de66ea",
+    "qualified-candidate.txt": "016f3b7805589ce07e3bcc38d1e154aaffd94176538f784e4ebd5600d8aec5a4"
+  },
+  "original_zip_repository_retention": true
+}

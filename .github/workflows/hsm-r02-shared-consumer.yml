@@ -1,0 +1,62 @@
+name: HSM-R02 shared Arbitration consumer correction
+on:
+  push:
+    branches: ['implementation/hsm-r02-authority']
+    paths:
+      - '.github/workflows/hsm-r02-shared-consumer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cancel-obsolete-runs:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel only obsolete unrelated runs of the previous HSM PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for id in 51619625730 51619625761 51619667796 51619668043 51619667733; do
+            info=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id")
+            test "$(jq -r .head_sha <<< "$info")" = '578c2721746685669464df55e83d37624c49aa99'
+            status=$(jq -r .status <<< "$info")
+            if test "$status" = completed; then
+              echo "$id already completed: $(jq -r .conclusion <<< "$info")"
+            else
+              gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel"
+              echo "Cancellation requested: $id"
+            fi
+          done
+  focused-qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify exact source correction and unchanged canonical ABI inputs
+        run: |
+          git merge-base --is-ancestor 7c27708a27df427886fbd9df4b078a68906f3943 HEAD
+          git diff --exit-code 7c27708a27df427886fbd9df4b078a68906f3943 HEAD -- commerce scripts/commerce/qualify-hsm-r02.py
+          git diff --exit-code 26611f10778f0ecf087786e73a9d3ec0271afb4b HEAD -- contracts packages/420-sdk 420-indexer
+      - name: Qualify affected Market boundary and shared consumer success
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/hsm-r02-consumer
+          git rev-parse HEAD > artifacts/hsm-r02-consumer/qualified-candidate.txt
+          npm ci --prefix commerce --ignore-scripts
+          node --test commerce/test/arbitration-adapter.test.mjs 2>&1 | tee artifacts/hsm-r02-consumer/shared-binding.log
+          node --test --test-name-pattern='HSM-R02 Market boundary' commerce/test/authority.test.mjs 2>&1 | tee artifacts/hsm-r02-consumer/market-boundary.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r02-consumer-${{ github.sha }}
+          path: artifacts/hsm-r02-consumer
+          if-no-files-found: error

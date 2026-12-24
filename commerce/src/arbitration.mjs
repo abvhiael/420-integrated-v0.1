@@ -1,14 +1,15 @@
 import {Interface,keccak256,toUtf8Bytes} from 'ethers';
 import {requireThat,wallet,bytes32} from './security.mjs';
+import {MARKET_DOMAIN_PREIMAGE,MARKET_ORIGIN_PREIMAGE} from './authority-spec.mjs';
 
 // The approved Registry service is the sole arbitration discovery authority.
 // No Commerce-owned case IDs, policy, resolver, ruling or remedy authority.
 export const ARBITRATION_SERVICE_ID=keccak256(toUtf8Bytes('420/service/arbitration/v1'));
-export const MARKET_ARBITRATION_DOMAIN=keccak256(toUtf8Bytes('420/arbitration/domain/market/v1'));
-export const MARKET_ORIGIN_COMPONENT=keccak256(toUtf8Bytes('420/component/market/v1'));
+export const MARKET_ARBITRATION_DOMAIN=keccak256(toUtf8Bytes(MARKET_DOMAIN_PREIMAGE));
+export const MARKET_ORIGIN_COMPONENT=keccak256(toUtf8Bytes(MARKET_ORIGIN_PREIMAGE));
 export const CASE_STATES=['NONE','OPEN','RULED','FINALIZED'];
-const registryABI=['function getService(bytes32) view returns(tuple(address implementation,bytes32 codeHash,bytes32 metadataHash,uint32 version,uint64 publishedAt,bool active))','function getRegistrationProfile(bytes32,uint32) view returns(tuple(uint8 componentType,bytes32 manifestHash,bytes32 dependencyRoot,bytes32 interfaceHash))'];
-const linkABIs={
+export const arbitrationRegistryABI=['function getService(bytes32) view returns(tuple(address implementation,bytes32 codeHash,bytes32 metadataHash,uint32 version,uint64 publishedAt,bool active))','function getRegistrationProfile(bytes32,uint32) view returns(tuple(uint8 componentType,bytes32 manifestHash,bytes32 dependencyRoot,bytes32 interfaceHash))'];
+export const linkABIs={
  router:['function policies() view returns(address)','function cases() view returns(address)','function rulings() view returns(address)','function protocolVersion() view returns(uint32)','function getPolicy(bytes32) view returns(tuple(address resolver,address appealResolver,uint64 evidenceWindow,uint64 appealWindow,uint8 maxAppeals,bool active,bool exists))'],
  policies:['function protocolVersion() view returns(uint32)','function getPolicy(bytes32) view returns(tuple(address resolver,address appealResolver,uint64 evidenceWindow,uint64 appealWindow,uint8 maxAppeals,bool active,bool exists))'],
  cases:['function protocolVersion() view returns(uint32)','function policies() view returns(address)','function rulingRegistry() view returns(address)','function getCase(bytes32) view returns(tuple(address claimant,address respondent,bytes32 domainId,bytes32 originComponentId,bytes32 originObjectId,bytes32 claimHash,bytes32 requestedRemedyHash,address resolver,address appealResolver,uint64 evidenceWindow,uint64 appealWindow,uint64 openedAt,uint64 evidenceDeadline,uint64 appealDeadline,uint8 maxAppeals,uint8 round,uint8 state,bool exists))'],
@@ -19,6 +20,7 @@ const normalize=x=>Object.fromEntries(Object.keys(x.toObject()).map(k=>[k,typeof
 export function validateArbitrationBinding(binding,chainId) {
  requireThat(binding&&binding.serviceId==='420/service/arbitration/v1'&&String(binding.chainId)===String(chainId),'arbitration_service_mismatch',503);
  requireThat(Number.isInteger(binding.version)&&binding.version>0&&binding.version<=0xffffffff,'arbitration_version_missing',503);
+ requireThat(binding.dependencies&&Object.keys(binding.dependencies).length===3&&['policies','cases','rulings'].every(name=>Object.hasOwn(binding.dependencies,name)),'arbitration_dependency_inventory',503);
  for(const name of ['router','policies','cases','rulings']){
    const item=name==='router'?binding.router:binding.dependencies?.[name];
    requireThat(item&&item.verified===true,'arbitration_binding_missing',503);
@@ -41,9 +43,9 @@ export async function finalizedArbitrationBinding(config,{send,tag,deadline,now}
    const bytes=await send('eth_getCode',[item.address,tag]);
    requireThat(bytes!=='0x'&&keccak256(bytes)===item.codeHash,'arbitration_code_mismatch',503);
  };
- const entry=(await query(config.registry.address,registryABI,'getService',[ARBITRATION_SERVICE_ID]))[0];
+ const entry=(await query(config.registry.address,arbitrationRegistryABI,'getService',[ARBITRATION_SERVICE_ID]))[0];
  requireThat(entry.active&&Number(entry.version)===b.version&&wallet(entry.implementation)===wallet(b.router.address)&&entry.codeHash===b.router.codeHash,'arbitration_service_unapproved',503);
- const profile=(await query(config.registry.address,registryABI,'getRegistrationProfile',[ARBITRATION_SERVICE_ID,b.version]))[0];
+ const profile=(await query(config.registry.address,arbitrationRegistryABI,'getRegistrationProfile',[ARBITRATION_SERVICE_ID,b.version]))[0];
  requireThat(profile.manifestHash===b.manifestHash&&profile.interfaceHash===b.interfaceHash&&profile.dependencyRoot===b.dependencyRoot,'arbitration_profile_mismatch',503);
  for(const name of ['router','policies','cases','rulings'])await code(name==='router'?b.router:b.dependencies[name]);
  const addr={router:b.router.address,...Object.fromEntries(['policies','cases','rulings'].map(name=>[name,b.dependencies[name].address]))};
@@ -54,8 +56,9 @@ export async function finalizedArbitrationBinding(config,{send,tag,deadline,now}
  for(const [owner,getter,target] of [['router','policies','policies'],['router','cases','cases'],['router','rulings','rulings'],['cases','policies','policies'],['cases','rulingRegistry','rulings'],['rulings','cases','cases']]){
   requireThat(wallet((await query(addr[owner],linkABIs[owner],getter))[0])===wallet(addr[target]),'arbitration_graph_mismatch',503);
  }
- const domainId=config.arbitrationDomainId??MARKET_ARBITRATION_DOMAIN;
- const componentId=config.arbitrationOriginComponentId??MARKET_ORIGIN_COMPONENT;
+ // The shared Registry resolver preserves an approved consumer's domain/origin.
+ // RpcAuthority and the Commerce Wallet enforce Market-only configuration at their boundary.
+ const domainId=config.arbitrationDomainId??MARKET_ARBITRATION_DOMAIN,componentId=config.arbitrationOriginComponentId??MARKET_ORIGIN_COMPONENT;
  bytes32(domainId);bytes32(componentId);
  return {
   router:addr.router,casesAddress:addr.cases,domainId,componentId,

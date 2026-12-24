@@ -13,7 +13,15 @@ on:
 permissions:
   contents: read
 jobs:
+  hsm-r02-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority'
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hsm-r02-closeout-scope.yml
   ecosystem:
+    needs: hsm-r02-scope
+    if: always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

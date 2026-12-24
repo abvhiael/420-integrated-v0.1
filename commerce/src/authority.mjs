@@ -2,6 +2,7 @@ import { JsonRpcProvider, FetchRequest, Interface, keccak256, toUtf8Bytes, hashM
 import { Fault, requireThat, bytes32, wallet } from './security.mjs';
 import {validateArbitrationBinding,finalizedArbitrationBinding} from './arbitration.mjs';
 import {validateDisplayBindings,optionalMerchantDisplay} from './identity-names.mjs';
+import {authorityLinks,canonicalVersionResult,validateCanonicalBindings,payComponentPreimages} from './authority-spec.mjs';
 
 export const ABIS = {
   MerchantRegistry420: ['function register(bytes32,bytes32,bytes32,address)', 'function merchants(bytes32) view returns (address controller,bytes32 profileId,bytes32 metadataHash,uint8 status,bool active,uint32 payoutVersion)', 'function currentPayout(bytes32) view returns(address,uint32,bytes32)'],
@@ -13,10 +14,10 @@ export const ABIS = {
   InvoiceRegistry420: ['function getInvoice(bytes32) view returns(tuple(bytes32 merchantId,address merchant,bytes32 metadataHash,bytes3 currency,uint256 amount,uint64 expiresAt,uint64 refundUntil,uint8 mode,uint8 acceptance,bool partialPayments,uint16 quoteMaxSlippageBps,bytes32 acceptedAssetsHash,bytes32 settlementPlanHash,bytes32 tipPolicyHash,bool active))', 'function paidAmount(bytes32) view returns(uint256)', 'function isClosed(bytes32) view returns(bool)'],
   MarketPaySettlementAdapter420: ['function invoiceIdForOrder(bytes32) view returns(bytes32)', 'function orderPayment(bytes32) view returns(bytes32)', 'function refundReported(bytes32) view returns(bool)', 'function orders() view returns(address)', 'function payments() view returns(address)', 'function invoices() view returns(address)', 'function merchants() view returns(address)', 'function deploymentChainId() view returns(uint256)'],
 };
-const refundReadABI=['function deliveredByPayment(bytes32) view returns(uint256)','function paymentRegistry() view returns(address)','function fundedRefundExecuted(bytes32) view returns(bool)','function refunds(bytes32) view returns(bytes32 paymentId,address settlementAsset,address recipient,uint256 amount,bytes32 reasonHash,uint64 createdAt)'];
-const registryABI = ['function component(bytes32) view returns(tuple(bytes32 componentId,address implementation,bytes32 runtimeCodeHash,tuple(uint16 major,uint16 minor,uint16 patch) version,uint8 lifecycle))', 'function isActive(bytes32) view returns(bool)'];
-export const payComponents = Object.fromEntries(['Merchant','Payment','Invoice'].map(name => [name+'Registry420',keccak256(toUtf8Bytes('420/APP/420PAY/'+name.toUpperCase()+'_REGISTRY'))]));
-payComponents.RefundManager420=keccak256(toUtf8Bytes('420/APP/420PAY/REFUND_MANAGER'));
+export const refundReadABI=['function deliveredByPayment(bytes32) view returns(uint256)','function paymentRegistry() view returns(address)','function fundedRefundExecuted(bytes32) view returns(bool)','function refunds(bytes32) view returns(bytes32 paymentId,address settlementAsset,address recipient,uint256 amount,bytes32 reasonHash,uint64 createdAt)'];
+export const registryABI = ['function component(bytes32) view returns(tuple(bytes32 componentId,address implementation,bytes32 runtimeCodeHash,tuple(uint16 major,uint16 minor,uint16 patch) version,uint8 lifecycle))', 'function isActive(bytes32) view returns(bool)'];
+const hashId=value=>keccak256(toUtf8Bytes(value));
+export const payComponents = Object.freeze(Object.fromEntries(Object.entries(payComponentPreimages).map(([name,value])=>[name,hashId(value)])));
 export const orderStates = ['NONE','CREATED','PAID','FULFILLED','COMPLETED','CANCELLED','DISPUTED','REFUNDED'];
 const record = result => Object.fromEntries(Object.keys(result.toObject()).map(key => [key, typeof result[key] === 'bigint' ? result[key].toString() : result[key]]));
 
@@ -33,6 +34,8 @@ export class RpcAuthority {
     wallet(config.registry.address); bytes32(config.registry.codeHash);
     if(config.arbitration)validateArbitrationBinding(config.arbitration,config.chainId);
     if(config.identityNames)validateDisplayBindings(config.identityNames,config.chainId);
+    requireThat(config.contracts&&Object.keys(config.contracts).every(name=>Object.hasOwn(ABIS,name)||name==='RefundManager420'), 'unknown_binding');
+    validateCanonicalBindings(config,code=>{throw new Fault(code,503);},hashId);
     for (const name of [...Object.keys(ABIS),...(config.contracts.RefundManager420?['RefundManager420']:[])]) {
       const binding = config.contracts[name];
       requireThat(binding && binding.verified === true, 'missing_verified_binding');
@@ -82,11 +85,12 @@ export class RpcAuthority {
         requireThat(code !== '0x' && keccak256(code) === binding.codeHash, 'code_mismatch', 503);
       };
       await verifyCode(this.config.registry);
+      const versionData = new Interface(['function protocolVersion() view returns(uint32)']).encodeFunctionData('protocolVersion');
+      requireThat((await send('eth_call',[{to:this.config.registry.address,data:versionData},tag])).toLowerCase()===canonicalVersionResult('Registry'),'registry_protocol_version_mismatch',503);
       for (const [name, binding] of Object.entries(this.config.contracts)) {
         requireThat(Object.hasOwn(ABIS, name)||name==='RefundManager420', 'unknown_binding', 503);
         await verifyCode(binding);
         // Compare raw encoded bytes: Pay and Market have different version layouts.
-        const versionData = new Interface(['function protocolVersion() view returns(uint32)']).encodeFunctionData('protocolVersion');
         const exactVersion = await send('eth_call', [{ to: binding.address, data: versionData }, tag]);
         requireThat(exactVersion.toLowerCase() === binding.versionResult, 'version_mismatch', 503);
         if (binding.componentId) {
@@ -95,8 +99,12 @@ export class RpcAuthority {
         }
       }
       const read = async (name, method, args = []) => (await call(this.config.contracts[name].address, name==='RefundManager420'?refundReadABI:ABIS[name], method, args));
-      const wiring = [['OrderRegistry420','listingRegistry','ListingRegistry420'],['OrderRegistry420','policyRegistry','MarketPolicyRegistry420'],['OrderRegistry420','inventoryReservation','InventoryReservation420'],['InventoryReservation420','listingRegistry','ListingRegistry420'],['InventoryReservation420','orderRegistry','OrderRegistry420'],['MarketPaySettlementAdapter420','orders','OrderRegistry420'],['MarketPaySettlementAdapter420','payments','PaymentRegistry420'],['MarketPaySettlementAdapter420','invoices','InvoiceRegistry420'],['MarketPaySettlementAdapter420','merchants','MerchantRegistry420']];
-      for (const [name, getter, target] of wiring) requireThat(wallet((await read(name, getter))[0]) === wallet(this.config.contracts[target].address), 'dependency_mismatch', 503);
+      for (const [name,getter,target] of authorityLinks) {
+        if(!this.config.contracts[name])continue;
+        const expected=target==='Registry'?this.config.registry:this.config.contracts[target];
+        const actual=(await call(this.config.contracts[name].address,['function '+getter+'() view returns(address)'],getter))[0];
+        requireThat(wallet(actual)===wallet(expected.address),'dependency_mismatch',503);
+      }
       requireThat((await read('MarketPaySettlementAdapter420','deploymentChainId'))[0] === BigInt(this.config.chainId), 'adapter_chain_mismatch', 503);
       const arbitration=await finalizedArbitrationBinding(this.config,{send,tag,deadline,now:this.now});
       return {

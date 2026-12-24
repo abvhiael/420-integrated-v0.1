@@ -9,7 +9,7 @@
     "merge_sha": "df186868cb87b04ddda93bf2767a43fd4d1404fe",
     "historical_record_pr_fields": "point-in-time; preserved"
   },
-  "status": "PARTIAL_EVIDENCE_RECOVERY_OPEN",
+  "status": "CLOSED_ON_VERIFIED_MERGE_WITH_HISTORICAL_EVIDENCE_LIMITATION",
   "history": {
     "com1": "Historical repository acceptance via PR 588; not current requalification",
     "com2": "Historical documented PASS",
@@ -233,7 +233,7 @@
         "run": 38041866016,
         "digest": "sha256:fd2dbaf84b3f0ab04df2ac6f38e0dcb8d7db656f4764b98eea89625214640418",
         "expires_at": "2026-10-17T09:34:28Z",
-        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+        "verification": "UNAVAILABLE_HISTORICAL_METADATA_ONLY"
       },
       {
         "id": 11665678483,
@@ -241,7 +241,7 @@
         "run": 38041865884,
         "digest": "sha256:46146a6c5455d91ebd42e025f9d270a316c5b84b40f890dab5be61df3666e43d",
         "expires_at": "2026-10-17T09:34:27Z",
-        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+        "verification": "UNAVAILABLE_HISTORICAL_METADATA_ONLY"
       },
       {
         "id": 11666352048,
@@ -249,7 +249,7 @@
         "run": 38041865958,
         "digest": "sha256:da11a48198f6eec0981c6e0e09479dafc1f68c8834cda60a6c0a2bfe15093d95",
         "expires_at": "2026-10-17T09:34:28Z",
-        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+        "verification": "UNAVAILABLE_HISTORICAL_METADATA_ONLY"
       },
       {
         "id": 11665578578,
@@ -257,7 +257,7 @@
         "run": 38041865942,
         "digest": "sha256:a7c7c44026ceea0191a421e47147e1e06d14b1851fbb7a1eb2880f77e166264f",
         "expires_at": "2026-10-17T09:34:28Z",
-        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+        "verification": "UNAVAILABLE_HISTORICAL_METADATA_ONLY"
       },
       {
         "id": 11667945247,
@@ -265,7 +265,7 @@
         "run": 38041865973,
         "digest": "sha256:3ea9b919e2234c3a519cb5cd232174310d3ef5defa458e4a6c4b3217d66510f8",
         "expires_at": "2026-10-17T09:34:28Z",
-        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+        "verification": "UNAVAILABLE_HISTORICAL_METADATA_ONLY"
       },
       {
         "id": 11667714848,
@@ -273,7 +273,7 @@
         "run": 38041865973,
         "digest": "sha256:11e7a5a3645b36a9ded518522f89206a394ac1d5ad5124dc2e1003fd93a0e664",
         "expires_at": "2026-10-17T09:34:28Z",
-        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+        "verification": "UNAVAILABLE_HISTORICAL_METADATA_ONLY"
       },
       {
         "id": 11667397720,
@@ -281,7 +281,7 @@
         "run": 38041865973,
         "digest": "sha256:a3c6df75482ac97e3595be13fe81e6ae12b9da7decc475e2789cc696cb0182be",
         "expires_at": "2026-10-17T09:34:28Z",
-        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+        "verification": "UNAVAILABLE_HISTORICAL_METADATA_ONLY"
       },
       {
         "id": 11666798786,
@@ -289,7 +289,7 @@
         "run": 38041865973,
         "digest": "sha256:b1ba2e97a0b489330d8537b8e2665dffb4f190a8f9a7839d7015af1ac8c9030d",
         "expires_at": "2026-10-17T09:34:28Z",
-        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+        "verification": "UNAVAILABLE_HISTORICAL_METADATA_ONLY"
       },
       {
         "id": 11666781540,
@@ -297,7 +297,7 @@
         "run": 38041865973,
         "digest": "sha256:dc162b76d95395d6892428e7b615a66f53d62e720a03bcadf047947ae91442c2",
         "expires_at": "2026-10-17T09:34:28Z",
-        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+        "verification": "UNAVAILABLE_HISTORICAL_METADATA_ONLY"
       },
       {
         "id": 11666617030,
@@ -305,7 +305,7 @@
         "run": 38041865973,
         "digest": "sha256:f2d3874892dc7276e831255aa3d224715604a20256d8e214ddfb2165bd616dd6",
         "expires_at": "2026-10-17T09:34:28Z",
-        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+        "verification": "UNAVAILABLE_HISTORICAL_METADATA_ONLY"
       }
     ],
     "verification_attempts": {
@@ -325,6 +325,14 @@
       ],
       "individual_artifact_get": "connector disallowed endpoint",
       "archive_root_scan": "No matching top-level Commerce/COM-1–7/High Street directory under qualification or .qualification; not proof of absence elsewhere."
+    },
+    "disposition": {
+      "decision": "HISTORICAL_ONLY_ORIGINAL_ARTIFACTS_UNAVAILABLE",
+      "authorized": "User explicitly authorized formal disposition in lieu of recovery",
+      "recorded_expiry": "2026-10-17 (all ten artifact records)",
+      "original_bytes_recovered": false,
+      "independent_original_artifact_verification": false,
+      "release_credit": "None for current release from inaccessible originals alone; R02 verifies dependency drift and R15 performs narrowly scoped replacement qualification for every required assertion lacking applicable independently verifiable evidence. No live acceptance inferred."
     }
   },
   "findings": [
@@ -463,10 +471,9 @@
     {
       "id": "HSM-AUD-015",
       "severity": "HIGH",
-      "status": "EVIDENCE_UNAVAILABLE",
-      "description": "Historical run metadata and artifact bytes inaccessible via connector (404 on run/list endpoints); no matching top-level archive directory found; recover independent archive if available; otherwise explicitly record historical-only evidence and execute only justified replacement coverage.",
+      "status": "DISPOSITIONED_HISTORICAL_ONLY_REPLACEMENT_REQUIRED",
+      "description": "All ten historical artifact metadata records show expiry on 2026-10-17; run/list retrieval 404 and individual artifact endpoint unsupported. Retained original metadata, not original bytes or independently verified digests. Formal disposition closes R01 evidence-recovery obligation; R15 must independently qualify required assertions lacking applicable verifiable evidence. No blanket rerun or historical PASS rewrite.",
       "owners": [
-        "HSM-R01",
         "HSM-R15"
       ]
     }
@@ -476,7 +483,8 @@
       "id": "HSM-R01",
       "title": "Baseline and historical evidence reconciliation",
       "scope": "Inventory exact tree and historical blob comparison; reconcile merged PR and evidence gaps; validate machine-readable register and roadmaps.",
-      "status": "PARTIAL_EVIDENCE_RECOVERY_OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "closeout": "Inventory and register validated; original artifact availability formally dispositioned; closure effective only after successful PR merge."
     },
     {
       "id": "HSM-R02",
@@ -559,7 +567,7 @@
     {
       "id": "HSM-R15",
       "title": "Unified pre-testnet qualification",
-      "scope": "Exact candidate local contract/service/SDK/Indexer/EVM/browser/security/capacity/recovery/deployment scope; reuse independently applicable evidence; run only necessary replacement coverage.",
+      "scope": "Exact candidate local contract/service/SDK/Indexer/EVM/browser/security/capacity/recovery/deployment scope; reuse independently applicable evidence; run only necessary replacement coverage. Explicitly map HSM-AUD-015 historical-only assertions to independently verifiable evidence or narrowly scoped replacement qualification; archive and verify actual evidence.",
       "status": "OPEN"
     },
     {
@@ -648,8 +656,8 @@
   ],
   "ci": {
     "new_runs_dispatched": 0,
-    "planned_paths": "docs/commerce/** only",
-    "pr_deferred": "commerce-security-readiness.yml triggers full qualification on docs/commerce/** pull requests; no PR opened pending safe trigger resolution; no required checks bypassed.",
-    "historical_evidence": "Retain historical results, no blanket inheritance."
+    "scope": "R01 documentation and narrow CI scheduler correction only",
+    "historical_evidence": "Historical-only; no blanket inheritance",
+    "policy": "Commerce docs-only paths excluded from runtime security trigger. Workflow-only scheduling edits classified separately; Resource guards preserve existing executable job bodies. Actual workflow results recorded at PR closeout, not presumed."
   }
 }

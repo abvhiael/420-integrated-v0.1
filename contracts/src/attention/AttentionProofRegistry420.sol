@@ -39,6 +39,61 @@ contract AttentionProofRegistry420 is I420System {
     mapping(bytes32 => mapping(bytes32 => bytes32)) public engagementProof;
     mapping(bytes32 => mapping(bytes32 => bool)) private _evidenceUsed;
 
+    // Shared, one-way governed admission mode. All proof entry paths use it
+    // after sealing, including existing placement verifiers.
+    bool public sharedReady;
+    bool public sharedMigrating;
+    function beginSharedMigration() external onlyGovernance {if(sharedReady||sharedMigrating)revert SharedAdmissionDenied();sharedMigrating=true;}
+    bytes32 public historyManifest;
+    bytes32 public historyDigest;
+    mapping(address=>bool) public managedVerifier;
+    mapping(address=>bool) public admissionOperator;
+    mapping(bytes32=>mapping(address=>bool)) public independentlyAdmitted;
+    function setAdmissionOperator(address operator,bool enabled) external onlyGovernance {if(operator==address(0))revert SharedAdmissionDenied();admissionOperator[operator]=enabled;}
+    mapping(bytes32=>mapping(bytes32=>uint64)) private lastSubject;
+    mapping(bytes32=>mapping(address=>uint64)) private lastWallet;
+    mapping(bytes32=>uint64[3]) private subjectRecent;
+    mapping(address=>uint64[3]) private walletRecent;
+    mapping(bytes32=>bool) private importedUsage;
+    mapping(bytes32=>bool) public sharedEngagementUsed;
+    error SharedAdmissionDenied();
+    modifier onlyGovernance(){if(msg.sender!=campaigns.governanceTimelock())revert SharedAdmissionDenied();_;}
+    function setManagedVerifier(address verifier,bool enabled) external onlyGovernance {
+        if(verifier.code.length==0)revert SharedAdmissionDenied();
+        managedVerifier[verifier]=enabled;
+    }
+    function importSpent(bytes32[] calldata keys) external onlyGovernance {
+        if(sharedReady||!sharedMigrating||keys.length==0||keys.length>128)revert SharedAdmissionDenied();
+        for(uint i;i<keys.length;i++){
+            bytes32 key=keys[i];if(key==0||sharedEngagementUsed[key])revert SharedAdmissionDenied();
+            sharedEngagementUsed[key]=true;nullifierUsed[key]=true;
+            historyDigest=keccak256(abi.encode(historyDigest,"spent",key));
+        }
+    }
+    function importUsage(bytes32 record,bytes32 campaign,bytes32 subject,address wallet,uint64 at) external onlyGovernance {
+        if(sharedReady||!sharedMigrating||record==0||campaign==0||subject==0||wallet==address(0)||at==0||at>block.timestamp||block.timestamp-at>=1 days||importedUsage[record]||
+           subjectRecent[subject][2]>at||walletRecent[wallet][2]>at||lastSubject[campaign][subject]>at||lastWallet[campaign][wallet]>at)revert SharedAdmissionDenied();
+        importedUsage[record]=true;_record(campaign,subject,wallet,at);
+        historyDigest=keccak256(abi.encode(historyDigest,"usage",record,campaign,subject,wallet,at));
+    }
+    function sealShared(bytes32 manifest,bytes32 expectedDigest) external onlyGovernance {
+        if(sharedReady||!sharedMigrating||manifest==0||historyDigest!=expectedDigest)revert SharedAdmissionDenied();
+        historyManifest=manifest;sharedReady=true;sharedMigrating=false;
+    }
+    function _count(uint64[3] storage times) private view returns(uint n){
+        for(uint i;i<3;i++)if(times[i]!=0&&block.timestamp-times[i]<1 days)n++;
+    }
+    function sharedAvailable(bytes32 campaign,bytes32 subject,address wallet) public view returns(bool){
+        return sharedReady&&subject!=0&&wallet!=address(0)&&
+            (lastSubject[campaign][subject]==0||block.timestamp-lastSubject[campaign][subject]>=1 days)&&
+            (lastWallet[campaign][wallet]==0||block.timestamp-lastWallet[campaign][wallet]>=1 days)&&
+            _count(subjectRecent[subject])<3&&_count(walletRecent[wallet])<3;
+    }
+    function _record(bytes32 campaign,bytes32 subject,address wallet,uint64 at) private {
+        lastSubject[campaign][subject]=at;lastWallet[campaign][wallet]=at;
+        subjectRecent[subject][0]=subjectRecent[subject][1];subjectRecent[subject][1]=subjectRecent[subject][2];subjectRecent[subject][2]=at;
+        walletRecent[wallet][0]=walletRecent[wallet][1];walletRecent[wallet][1]=walletRecent[wallet][2];walletRecent[wallet][2]=at;
+    }
     error InvalidInput();
     error UnauthorizedVerifier();
     error ConsentRequired();
@@ -66,8 +121,12 @@ contract AttentionProofRegistry420 is I420System {
     /// @notice Admit an independently vetted participant using an opaque campaign-scoped subject commitment.
     /// @dev A subject and account remain paired for this campaign even after revocation.
     function setEligibility(bytes32 campaignId, address account, bytes32 subject, bool enabled) external {
-        if (campaigns.campaign(campaignId).sponsor != msg.sender) revert UnauthorizedSponsor();
-        if (account == address(0) || subject == bytes32(0)) revert InvalidInput();
+        address sponsor=campaigns.campaign(campaignId).sponsor;
+        if(sharedReady){
+            if(!admissionOperator[msg.sender]||msg.sender==sponsor||msg.sender==account)revert SharedAdmissionDenied();
+            independentlyAdmitted[campaignId][account]=enabled;
+        }else if(sponsor!=msg.sender)revert UnauthorizedSponsor();
+        if (sponsor==address(0)||account == address(0) || subject == bytes32(0)) revert InvalidInput();
 
         Eligibility storage entry = eligibility[campaignId][account];
         if (entry.subject == bytes32(0)) {
@@ -77,7 +136,7 @@ contract AttentionProofRegistry420 is I420System {
         } else if (entry.subject != subject) {
             revert Ineligible();
         }
-        if (entry.enabled == enabled) return;
+        if (entry.enabled == enabled && !sharedReady) return;
         entry.enabled = enabled;
         if (enabled) entry.enabledAt = block.timestamp;
         emit CampaignEligibilitySet(campaignId, account, enabled);
@@ -95,6 +154,7 @@ contract AttentionProofRegistry420 is I420System {
         bytes32 engagementId,
         bytes32 consentKey
     ) external returns (bytes32 proofId) {
+        if(sharedMigrating)revert SharedAdmissionDenied();
         if (campaignId == bytes32(0) || account == address(0) || attentionUnits == 0 || evidenceHash == bytes32(0) || nullifier == bytes32(0) || engagementId == bytes32(0)) revert InvalidInput();
         CannaseurCampaignRegistry.Campaign memory c = campaigns.campaign(campaignId);
         if (msg.sender != c.verifier) revert UnauthorizedVerifier();
@@ -107,6 +167,15 @@ contract AttentionProofRegistry420 is I420System {
         if (!_validObservationTime(observedAt, consentChangedAt, entry.enabledAt)) revert InvalidObservationTime();
         if (nullifierUsed[nullifier] || engagementProof[campaignId][engagementId] != bytes32(0) ||
             _evidenceUsed[campaignId][evidenceHash]) revert Replay();
+        if(sharedReady){
+            AttentionConsentRegistry420.Consent memory global=consent.globalConsent(account);
+            AttentionConsentRegistry420.Consent memory specific=consent.campaignConsent(account,campaignId);
+            if(!managedVerifier[msg.sender]||!independentlyAdmitted[campaignId][account]||attentionUnits!=1||nullifier!=engagementId||sharedEngagementUsed[engagementId]||
+               !global.enabled||!specific.enabled||specific.policyHash!=c.audiencePolicyHash||
+               observedAt<=consent.globalChangedAt(account)||!sharedAvailable(campaignId,entry.subject,account))revert SharedAdmissionDenied();
+            sharedEngagementUsed[engagementId]=true;
+            _record(campaignId,entry.subject,account,uint64(block.timestamp));
+        }
         nullifierUsed[nullifier] = true;
         proofId = keccak256(abi.encode("420/ATTENTION/PROOF/V1", block.chainid, campaignId, account, observedAt, attentionUnits, evidenceHash, nullifier));
         if (_proofs[proofId].exists) revert Replay();

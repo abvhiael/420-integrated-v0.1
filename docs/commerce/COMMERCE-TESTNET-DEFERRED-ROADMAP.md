@@ -1,6 +1,6 @@
 # 420CommerceProtocol — testnet and release deferred work roadmap
 
-**Status: TESTNET-GATED / OPEN.** Historical repository-side COM-1–COM-7 qualification is recorded as complete at its original candidate; PR #594 merged 2026-10-10. Current implementation/dependency drift is subject to HSM-R01–R16 in `HIGH-STREET-PRE-TESTNET-ROADMAP.md`; independent original artifact recovery is outstanding. COM-7 qualified executable SHA `2648c0b6df52a375c2d6bdbd2839cdbc607ff113`, evidence-only SHA `855ca1e26f2004f6a726ec69a1421eb792970988`, PR #594. This document transfers ownership of unfinished work; it does not qualify live integrations or release.
+**Status: TESTNET-GATED / OPEN.** Historical repository-side COM-1–COM-7 qualification is recorded as complete at its original candidate; PR #594 merged 2026-10-10. Current implementation/dependency drift is subject to HSM-R01–R16 in `HIGH-STREET-PRE-TESTNET-ROADMAP.md`; original artifacts formally dispositioned as historical-only unavailable evidence, with necessary replacement qualification under HSM-R15. COM-7 qualified executable SHA `2648c0b6df52a375c2d6bdbd2839cdbc607ff113`, evidence-only SHA `855ca1e26f2004f6a726ec69a1421eb792970988`, PR #594. This document transfers ownership of unfinished work; it does not qualify live integrations or release.
 
 Canonical phase names remain **COM-8 — Testnet handoff** and **COM-9 — independent security / production release acceptance**. Preserve COM-T01–COM-T16, canonical financial authority and existing closeout evidence.
 

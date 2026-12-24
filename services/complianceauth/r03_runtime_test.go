@@ -317,12 +317,12 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
    rec,e:=unifiedSource.a.Collect(ctx,id,r04Transport(body,o.ContentType,200,o.ETag),att,at);if e!=nil||rec.State!="PREPARED_PENDING_REVIEW"||rec.PolicyActivated{t.Fatal("source collection",e,rec.State)};return rec
   }
   original:=collect("Fixture original operative requirement",now.Add(-2*time.Minute),nil)
-  mark(1,"controlled source acquisition",original.Observation.RawDigest)
+  mark(1,"controlled source acquisition",original.Observation)
   if unifiedSource.a.VerifyHead(id,1,original.RecordDigest)!=nil{t.Fatal("source head")}
-  mark(2,"immutable source evidence",original.RecordDigest)
+  mark(2,"immutable source evidence",original)
   unifiedRecord=collect("Fixture revised operative requirement",now.Add(-time.Minute),&original)
   if len(unifiedRecord.Changes.Changes)==0||len(unifiedRecord.Queue)==0||unifiedRecord.Changes.PolicyActivated{t.Fatal("change detection")}
-  mark(3,"regulatory change and review queue",unifiedRecord.Changes)
+  mark(3,"regulatory change and review queue",unifiedRecord)
   proposal:=AIExtractionProposal{SourceID:id,SnapshotDigest:unifiedRecord.Observation.RawDigest,Label:"UNTRUSTED_AI_PROPOSAL",SuggestedChange:"review revised fixture requirement",Spans:[]CitedSpan{{Locator:"section:1",Quote:"Fixture revised operative requirement"}}}
   proposed,e:=unifiedSource.a.Propose(ctx,id,unifiedRecord.RecordDigest,"fixture-model",Digest([]byte("fixture prompt")),AIProposalValidator{Proposer:fakeAIProposer{proposal:proposal},MaxTextBytes:4096},now)
   if e!=nil||proposed.PolicyActivated||proposed.Result.Authorized||!proposed.Result.ReviewRequired{t.Fatal("proposal",e)}
@@ -375,7 +375,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
   response=invoke("POST","/api/v1/doobr/decision","",token,order);want(response,200);var envelope RM06Envelope;if json.Unmarshal(response.Body.Bytes(),&envelope)!=nil{t.Fatal("receipt envelope")}
   raw,e:=base64.RawURLEncoding.DecodeString(envelope.Payload);if e!=nil{t.Fatal(e)};var receipt RM06Receipt;if json.Unmarshal(raw,&receipt)!=nil||receipt.PolicyDigest!=next.PolicyDigest||receipt.ReviewDigest!=signed.Manifest.ReviewDigest{t.Fatal("receipt binding")}
   r15ConsumerVerify(t,dir,envelope,order,receiptPub,next,false)
-  mark(8,"actual DOOBr signed receipt verification",receipt)
+  mark(8,"actual DOOBr signed receipt verification",struct{Envelope RM06Envelope;Receipt RM06Receipt;PublicKey []byte}{envelope,receipt,receiptPub})
   old:=next;newFence,_,revoked:=publish("r15-revocation",true)
   if newFence.RevocationEpoch<=old.RevocationEpoch||newFence.Sequence<=old.Sequence{t.Fatal("revocation fence")}
   mark(9,"policy revocation",revoked)
@@ -400,7 +400,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
   var exported C067AuditorExport;if json.Unmarshal(response.Body.Bytes(),&exported)!=nil||exported.PolicyApproved||len(exported.Evidence)!=1||exported.Evidence[0].Digest!=unifiedRecord.RecordDigest||exported.ExportDigest!=Digest([]byte(id+"\x00evidence-a\x00"+unifiedRecord.RecordDigest+"\x00")){t.Fatal("independent audit export",response.Body.String())}
   sourceExport,e:=unifiedSource.a.Export(unifiedSource.grant(unifiedRecord,"EXPORT",now),now);if e!=nil||sourceExport.PolicyApproved||Digest(sourceExport.Original)!=unifiedRecord.Observation.RawDigest{t.Fatal("source export",e)}
   var auditCount int;if e=pg.admin.QueryRowContext(ctx,"SELECT count(*) FROM compliance_auditor_access WHERE evidence_id='evidence-a'").Scan(&auditCount);e!=nil||auditCount!=1{t.Fatal("durable audit",auditCount,e)}
-  mark(14,"independent case-scoped audit and source digest verification",exported)
+  mark(14,"independent case-scoped audit and source digest verification",struct{Audit C067AuditorExport;Source EvidenceExport;DurableAccessCount int}{exported,sourceExport,auditCount})
   report.write(t)
   t.Log("COMP_R15_UNIFIED_PASS 14/14 continuous controlled stages")
   return

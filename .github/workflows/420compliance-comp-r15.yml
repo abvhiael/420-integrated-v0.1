@@ -93,9 +93,6 @@ jobs:
             docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SELECT system_identifier FROM pg_control_system()' >> "$COMP_R15_OUT/cluster-identifiers.txt"
           done
           test "$(sort -u "$COMP_R15_OUT/cluster-identifiers.txt" | wc -l)" -eq 2
-          docker exec --user postgres "$PG_APPLICATION" psql -U compliance_test -d compliance_test -c "CREATE ROLE r11_trust_probe LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE"
-          docker exec --user postgres "$PG_APPLICATION" sh -c 'sed -i "1i hostssl all r11_trust_probe 0.0.0.0/0 trust\nhostssl all r11_trust_probe ::/0 trust" /var/lib/postgresql/data/pg_hba.conf'
-          docker exec --user postgres "$PG_APPLICATION" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf()"
       - name: Verify retained DOOBr RM15 evidence and focused consumer dependency
         run: |
           set -euo pipefail
@@ -103,14 +100,17 @@ jobs:
           import json,subprocess,pathlib,hashlib,os
           p=pathlib.Path("docs/audit/doobr-rm15-evidence/final-freeze.json")
           d=json.loads(p.read_text());assert d["candidate"]=="70ec12d2dd2c64cd84ace9c7b5bacd8d3212441c" and len(d["pins"])==487
-          paths=["doobr/compliance_policy.py","doobr/compliance_transport.py","doobr/signed_authority.py","doobr/auth.py"]
           by={x["path"]:x for x in d["pins"]}
-          for name in paths:
+          stable=["doobr/signed_authority.py","doobr/auth.py"]
+          for name in stable:
               x=by[name];assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==x["sha256"],name
-          pathlib.Path(os.environ["COMP_R15_OUT"],"retained-rm15.json").write_text(json.dumps({"candidate":d["candidate"],"archive":"47c866c076c74693af9ea0c3602f190a5d802a59","verified_consumer_pins":paths,"scope":"retained prior local same-order evidence; no replay of RM15 harness"},indent=2))
+          current={}
+          for name in ["doobr/compliance_policy.py","doobr/compliance_transport.py"]:
+              current[name]={"sha256":hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest(),"git_blob":subprocess.check_output(["git","hash-object",name],text=True).strip(),"historical_pin":by.get(name),"disposition":"CURRENT_QUALIFICATION_REQUIRED"}
+          pathlib.Path(os.environ["COMP_R15_OUT"],"retained-rm15.json").write_text(json.dumps({"candidate":d["candidate"],"archive":"47c866c076c74693af9ea0c3602f190a5d802a59","verified_unchanged_consumer_pins":stable,"current_consumer":current,"scope":"retained prior local same-order evidence; current signed decision verifier qualified here; no replay of entire RM15 harness"},indent=2))
           PY
           python3 -m venv /tmp/r15-python
-          /tmp/r15-python/bin/pip install 'cryptography==46.0.5'
+          /tmp/r15-python/bin/pip install -r doobr/ops/requirements.lock
           echo /tmp/r15-python/bin >> "$GITHUB_PATH"
       - name: Continuous source review publication consumer revocation restart audit qualification
         run: |
@@ -119,13 +119,13 @@ jobs:
           go mod verify -modfile="$profile"
           go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=10m ./services/complianceauth -run '^TestR15UnifiedSourceToAudit$' | tee "$COMP_R15_OUT/test-results.jsonl"
           python3 - <<'PY'
-          import os,json,pathlib
+          import os,json,pathlib,hashlib
           p=pathlib.Path(os.environ["COMP_R15_OUT"])
           ev=[json.loads(l) for l in (p/"test-results.jsonl").read_text().splitlines()]
           assert any(x.get("Action")=="pass" and x.get("Test")=="TestR15UnifiedSourceToAudit" for x in ev)
           assert not any(x.get("Action") in {"fail","skip"} for x in ev)
           d=json.loads((p/"unified-journey.json").read_text());assert [x["Number"] for x in d["Stages"]]==list(range(1,15))
-          assert all(len(x["Digest"])==64 for x in d["Stages"])
+          assert all(hashlib.sha256((p/("stage-%02d.json"%x["Number"])).read_bytes()).hexdigest()==x["Digest"] for x in d["Stages"])
           PY
       - name: Seal exact candidate qualification evidence
         if: always()

@@ -1,5 +1,5 @@
 """Actual two-account visual media playback and UI, using the restricted service."""
-import json, os, struct, zlib, subprocess, tempfile
+import json, os, struct, zlib, subprocess, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 ORIGIN="https://shutterbud.420integrated.org"
@@ -11,6 +11,15 @@ def png(width):
         return struct.pack(">I",len(v))+k+v+struct.pack(">I",zlib.crc32(k+v)&0xffffffff)
     raw=b"".join(b"\0"+b"\x9a\x71\x35"*width for _ in range(32))
     return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",width,32,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
+def wait_property(locator, predicate, label, timeout=20):
+    # Locator.evaluate receives a function directly; no injected string eval.
+    # Keep the real application's CSP enabled throughout the qualification.
+    deadline=time.monotonic()+timeout
+    while time.monotonic()<deadline:
+        if locator.evaluate(predicate,timeout=2000):
+            return
+        time.sleep(0.05)
+    raise AssertionError("Timed out: "+label)
 def ready(p):
     expect(p.locator("#visual-panel")).to_be_visible()
     expect(p.locator("#visual-status")).to_contain_text("Loaded")
@@ -68,7 +77,7 @@ def main():
             upload(a,2,"two.png","image/png",png(41),"Second story frame")
             a.locator("#visual-detail").get_by_role("button",name="Next frame").click()
             expect(a.locator("#visual-detail img")).to_have_attribute("alt","Second story frame")
-            a.wait_for_function("document.querySelector('#visual-detail img')?.naturalWidth > 0")
+            wait_property(a.locator("#visual-detail img"),"(img)=>img.naturalWidth > 0","decoded story image")
             publish(a)
             new_visual(a,"reel","Vertical browser reel")
             upload(a,1,"clip.webm","video/webm",clip,"Vertical blue video","WEBVTT\n\n00:00.000 --> 00:01.000\n[Silent blue frame]\n")
@@ -81,26 +90,29 @@ def main():
             video=b.locator("#visual-detail video")
             expect(video).to_be_visible()
             expect(video).to_have_attribute("aria-label","Vertical blue video")
-            b.wait_for_function("document.querySelector('#visual-detail video')?.readyState >= 2",timeout=20000)
+            wait_property(video,"(v)=>v.readyState >= 2","decoded Reel frame")
             assert video.evaluate("(v)=>v.controls && v.videoHeight > v.videoWidth && v.duration>0")
             assert video.evaluate("(v)=>v.poster.includes('/preview/1')")
-            b.wait_for_function("document.querySelector('#visual-detail track')?.readyState === 2")
+            wait_property(b.locator("#visual-detail track"),"(track)=>track.readyState === 2","loaded caption track")
             assert video.evaluate("(v)=>v.textTracks.length===1 && v.textTracks[0].cues.length===1")
+            # Direct function invocation retains the browser security policy.
             video.evaluate("(v)=>v.play()")
-            b.wait_for_function("document.querySelector('#visual-detail video')?.currentTime > 0.2")
+            wait_property(video,"(v)=>v.currentTime > 0.2 && !v.paused","real playback advancement")
             video.evaluate("(v)=>v.pause()")
             assert video.evaluate("(v)=>v.paused")
             video.evaluate("(v)=>{v.currentTime=1.1}")
-            b.wait_for_function("document.querySelector('#visual-detail video')?.currentTime >= 1")
+            wait_property(video,"(v)=>!v.seeking && v.currentTime >= 1 && v.paused","completed seek while paused")
             layouts=[]
             for width in (320,390,768,1440):
                 b.set_viewport_size({"width":width,"height":844})
                 metrics=b.evaluate("()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth})")
                 assert metrics["scrollWidth"]<=metrics["width"],metrics
                 layouts.append(metrics)
+            csp=b.request.get(ORIGIN+"/account").headers["content-security-policy"]
+            assert "script-src 'self'" in csp and "unsafe-eval" not in csp,csp
             assert not errors,errors
             ca.close();cb.close()
         finally:browser.close()
-    (OUT/"browser.json").write_text(json.dumps({"real_scoped_sessions":2,"story_carousel":True,"reel_upload":True,"native_playback":True,"pause_seek":True,"caption_cues":True,"vertical":True,"preview":True,"layouts":layouts,"page_errors":0},indent=2)+"\n")
+    (OUT/"browser.json").write_text(json.dumps({"real_scoped_sessions":2,"story_carousel":True,"reel_upload":True,"native_playback":True,"pause_seek":True,"caption_cues":True,"vertical":True,"preview":True,"layouts":layouts,"page_errors":0,"csp_unsafe_eval_disabled":True},indent=2)+"\n")
     print("PASS Chromium authenticated story carousel and Reel playback")
 if __name__=="__main__":main()

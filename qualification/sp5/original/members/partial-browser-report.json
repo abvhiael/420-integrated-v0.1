@@ -1,0 +1,6 @@
+{
+  "results": [],
+  "unexpected": [],
+  "error": "TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.",
+  "stack": "page.waitForFunction: Timeout 30000ms exceeded.\n    at waitHuman (/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp5-browser.mjs:22:28)\n    at doBid (/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp5-browser.mjs:25:138)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp5-browser.mjs:54:3"
+}

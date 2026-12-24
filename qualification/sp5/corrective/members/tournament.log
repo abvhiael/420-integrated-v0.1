@@ -1,0 +1,6 @@
+SP-5 tournament {"seed":7123,"levels":["easy","medium"],"hands":9,"scores":[147,539],"bags":[7,9],"winnerTeam":1,"winnerLevel":"medium","plays":468,"bids":36,"advances":8,"elapsedMs":260}
+SP-5 tournament {"seed":7124,"levels":["medium","easy"],"hands":13,"scores":[336,578],"bags":[6,8],"winnerTeam":1,"winnerLevel":"easy","plays":676,"bids":52,"advances":12,"elapsedMs":337}
+SP-5 tournament {"seed":7614,"levels":["medium","hard"],"hands":11,"scores":[371,609],"bags":[1,9],"winnerTeam":1,"winnerLevel":"hard","plays":572,"bids":44,"advances":10,"elapsedMs":1935}
+SP-5 tournament {"seed":7615,"levels":["hard","medium"],"hands":6,"scores":[518,211],"bags":[8,1],"winnerTeam":0,"winnerLevel":"hard","plays":312,"bids":24,"advances":5,"elapsedMs":1021}
+SP-5 tournament {"seed":8105,"levels":["hard","easy"],"hands":6,"scores":[574,0],"bags":[4,0],"winnerTeam":0,"winnerLevel":"hard","plays":312,"bids":24,"advances":5,"elapsedMs":1027}
+SP-5 tournament {"seed":8106,"levels":["easy","hard"],"hands":7,"scores":[270,524],"bags":[0,4],"winnerTeam":1,"winnerLevel":"hard","plays":364,"bids":28,"advances":6,"elapsedMs":1095}

@@ -176,8 +176,11 @@ await publishSpadesArt(root,out);
 const spLocalDir=resolve(out,'games/spades/play');
 await mkdir(spLocalDir,{recursive:true});
 await cp(resolve(root,'core/spades-local-page.html'),resolve(spLocalDir,'index.html'));
+// Dedicated worker and its dependency graph share the service worker's route scope.
+await mkdir(resolve(spLocalDir,'ai'),{recursive:true});
+for(const name of ["spades-ai-worker.js","spades-ai.js","spades-deck.js","spades-trick.js","spades-bidding.js","spades-score.js"])await cp(resolve(root,'core',name),resolve(spLocalDir,'ai',name));
 const spCacheHash=createHash('sha256');
-for(const name of ['spades-local-entry.js','spades-local-ui.js','spades-local.js','spades-local-page.html','spades-local-sw.js','spades-tabletop.js','spades-match.js','spades-deck.js','spades-bidding.js','spades-trick.js','spades-score.js','spades-settlement.js','spades-art.js','spades.css','spades-art.json'])spCacheHash.update(await readFile(resolve(root,'core',name)));
+for(const name of ['spades-ai.js','spades-ai-worker.js','spades-ai-runtime.js','spades-local-entry.js','spades-local-ui.js','spades-local.js','spades-local-page.html','spades-local-sw.js','spades-tabletop.js','spades-match.js','spades-deck.js','spades-bidding.js','spades-trick.js','spades-score.js','spades-settlement.js','spades-art.js','spades.css','spades-art.json'])spCacheHash.update(await readFile(resolve(root,'core',name)));
 const spWorker=(await readFile(resolve(root,'core/spades-local-sw.js'),'utf8')).replace('bonggoggles-spades-local-v1','bonggoggles-spades-local-'+spCacheHash.digest('hex').slice(0,24));
 await writeFile(resolve(spLocalDir,'sw.js'),spWorker);
 await cp(resolve(root,'go-fish.css'),resolve(out,'go-fish.css'));

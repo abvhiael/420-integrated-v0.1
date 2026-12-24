@@ -1,0 +1,20 @@
+{
+  "id": 17738026649,
+  "node_id": "MDg6QXJ0aWZhY3QxNzczODAyNjY0OQ==",
+  "name": "sp5-computer-opponents-qualification",
+  "size_in_bytes": 1625640,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17738026649",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17738026649/zip",
+  "expired": false,
+  "digest": "sha256:65e5eb479db733af76afc1d45b178538cea9a39ff9ddf825b3c2985016d29eae",
+  "created_at": "2026-12-24T04:51:13Z",
+  "updated_at": "2026-12-24T04:51:13Z",
+  "expires_at": "2026-12-31T04:42:37Z",
+  "workflow_run": {
+    "id": 51511356371,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/spades-sp5-ai",
+    "head_sha": "eb9aee4a7be3a705e22e9a2b61df564fcde6392f"
+  }
+}

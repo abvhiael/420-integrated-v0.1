@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "seed": 7123,
+      "levels": [
+        "easy",
+        "medium"
+      ],
+      "hands": 9,
+      "scores": [
+        147,
+        539
+      ],
+      "bags": [
+        7,
+        9
+      ],
+      "winnerTeam": 1,
+      "winnerLevel": "medium",
+      "plays": 468,
+      "bids": 36,
+      "advances": 8,
+      "elapsedMs": 260
+    },
+    {
+      "seed": 7124,
+      "levels": [
+        "medium",
+        "easy"
+      ],
+      "hands": 13,
+      "scores": [
+        336,
+        578
+      ],
+      "bags": [
+        6,
+        8
+      ],
+      "winnerTeam": 1,
+      "winnerLevel": "easy",
+      "plays": 676,
+      "bids": 52,
+      "advances": 12,
+      "elapsedMs": 337
+    },
+    {
+      "seed": 7614,
+      "levels": [
+        "medium",
+        "hard"
+      ],
+      "hands": 11,
+      "scores": [
+        371,
+        609
+      ],
+      "bags": [
+        1,
+        9
+      ],
+      "winnerTeam": 1,
+      "winnerLevel": "hard",
+      "plays": 572,
+      "bids": 44,
+      "advances": 10,
+      "elapsedMs": 1935
+    },
+    {
+      "seed": 7615,
+      "levels": [
+        "hard",
+        "medium"
+      ],
+      "hands": 6,
+      "scores": [
+        518,
+        211
+      ],
+      "bags": [
+        8,
+        1
+      ],
+      "winnerTeam": 0,
+      "winnerLevel": "hard",
+      "plays": 312,
+      "bids": 24,
+      "advances": 5,
+      "elapsedMs": 1021
+    },
+    {
+      "seed": 8105,
+      "levels": [
+        "hard",
+        "easy"
+      ],
+      "hands": 6,
+      "scores": [
+        574,
+        0
+      ],
+      "bags": [
+        4,
+        0
+      ],
+      "winnerTeam": 0,
+      "winnerLevel": "hard",
+      "plays": 312,
+      "bids": 24,
+      "advances": 5,
+      "elapsedMs": 1027
+    },
+    {
+      "seed": 8106,
+      "levels": [
+        "easy",
+        "hard"
+      ],
+      "hands": 7,
+      "scores": [
+        270,
+        524
+      ],
+      "bags": [
+        0,
+        4
+      ],
+      "winnerTeam": 1,
+      "winnerLevel": "hard",
+      "plays": 364,
+      "bids": 28,
+      "advances": 6,
+      "elapsedMs": 1095
+    }
+  ],
+  "aggregate": {
+    "easy": {
+      "matches": 4,
+      "wins": 1,
+      "bids": 70,
+      "nilBids": 0,
+      "cardPlays": 910,
+      "worlds": 0,
+      "rolloutPlays": 0,
+      "maxDecisionMs": 0.7695350000000012,
+      "maxRolloutPlays": 0,
+      "madeContracts": 29,
+      "setContracts": 6,
+      "contractBids": 206,
+      "positiveTricks": 254
+    },
+    "medium": {
+      "matches": 4,
+      "wins": 1,
+      "bids": 78,
+      "nilBids": 0,
+      "cardPlays": 1014,
+      "worlds": 0,
+      "rolloutPlays": 0,
+      "maxDecisionMs": 0.3568940000000005,
+      "maxRolloutPlays": 0,
+      "madeContracts": 34,
+      "setContracts": 5,
+      "contractBids": 229,
+      "positiveTricks": 271
+    },
+    "hard": {
+      "matches": 4,
+      "wins": 4,
+      "bids": 60,
+      "nilBids": 15,
+      "cardPlays": 780,
+      "worlds": 5040,
+      "rolloutPlays": 618696,
+      "maxDecisionMs": 28.760604000000058,
+      "maxRolloutPlays": 3744,
+      "madeContracts": 26,
+      "setContracts": 4,
+      "contractBids": 130,
+      "positiveTricks": 150
+    }
+  },
+  "limits": {
+    "worlds": 6,
+    "maxCandidates": 14,
+    "maxRolloutPlays": 4368,
+    "allocationAttempts": 6
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "scope": "COMP-R14 original deployment and packaging qualification; retained failure provenance; image archives are local Docker artifacts, not registry publication",
+  "artifacts": [
+    {
+      "run": 51499871556,
+      "artifact": 17733485552,
+      "source": "5cb2965c27ebacf1efaef98c54e2eacd90fd7a8c",
+      "workflow_conclusion": "failure",
+      "bytes": 10353,
+      "sha256": "ace8c9a667f7661b3d2949873b4dead118da37c13a46c45b8d0098af1339eb76",
+      "internal_checksums": 6,
+      "parts": [
+        {
+          "file": "51499871556.zip",
+          "bytes": 10353,
+          "sha256": "ace8c9a667f7661b3d2949873b4dead118da37c13a46c45b8d0098af1339eb76",
+          "git_blob": "217f037358737f3f55cd10b40673d30f15fe27e9"
+        }
+      ],
+      "details": {
+        "go_passed": [
+          "TestR03OperationalCompositionAndIndependentRecovery",
+          "TestR03PublicOnlyConfigurationAndLifecycle",
+          "TestR11NativeAuthenticationProfile",
+          "TestR11PostgreSQLRestoreAndFences",
+          "TestR14HealthProbes",
+          "TestR14MaintenanceMigrations",
+          "TestR14Monitoring"
+        ],
+        "manifest_tests": 2,
+        "packaging": "FAILED_ORIGINAL_COMPARISON"
+      }
+    },
+    {
+      "run": 51500927570,
+      "artifact": 17733801384,
+      "source": "3150a390d5e4a6d237335d702d971f239cffedda",
+      "workflow_conclusion": "failure",
+      "bytes": 180166627,
+      "sha256": "654e759dab6e9168bbec804363e7adf81201ad94b343d41f6f11b33cb7485ae9",
+      "internal_checksums": 26,
+      "parts": [
+        {
+          "file": "51500927570.zip.part-0001",
+          "bytes": 33554432,
+          "sha256": "16e87daa17a778c71beebf7af390b14917bd853f74a057b22b94a8848cf687b1",
+          "git_blob": "3cab9ff60f4be40b6c09ba94b545cbdcdf61b683"
+        },
+        {
+          "file": "51500927570.zip.part-0002",
+          "bytes": 33554432,
+          "sha256": "11895e60f6e57b906428c196f67696dfdc5e12bbcbdb5603114f8f2841416d97",
+          "git_blob": "69c6f83163e41ff04dc0024cc98561e8f70a7624"
+        },
+        {
+          "file": "51500927570.zip.part-0003",
+          "bytes": 33554432,
+          "sha256": "7ffbd565c62b62d77003eb638b1bace82e4d7b7f647dc6801b08acfd1c87ede2",
+          "git_blob": "a3819560f3add7df54c6fc78eaea0fba25910f66"
+        },
+        {
+          "file": "51500927570.zip.part-0004",
+          "bytes": 33554432,
+          "sha256": "47e13c3b6ae802fed2cb9983d62a5d4c155433d843185e19104486be06a47829",
+          "git_blob": "5522ddad5857215a99dcda1c5bdcc88ade4a928c"
+        },
+        {
+          "file": "51500927570.zip.part-0005",
+          "bytes": 33554432,
+          "sha256": "1f54f1032a6e20c1e404499e2c76b75eba92946a11e5e72242d7a82e23699ab7",
+          "git_blob": "91e9c72743e7021e5a4512e3ebdad43f953ebf05"
+        },
+        {
+          "file": "51500927570.zip.part-0006",
+          "bytes": 12394467,
+          "sha256": "67abd32d49fc2a66c07320246175ae472048090bffe51eda3618fa3a148a9d93",
+          "git_blob": "2fdd3ea75d77154c72855a185d851a06dad1f644"
+        }
+      ],
+      "details": {}
+    }
+  ]
+}

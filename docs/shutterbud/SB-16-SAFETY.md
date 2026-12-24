@@ -31,3 +31,7 @@ Existing content and account deletion pathways remain authoritative. Deleted acc
 ## Qualification
 
 Candidate `48aee9db5a8719fc42cd43cfe95aa1445244c2b4`; [scoped run 51659691194](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51659691194). Three necessary jobs: actual safety/PostgreSQL/420ID and Chromium, actual local canonical Trust and Arbitration registries with TLS Reputation projection fixture; actual canonical media and original-work source revocation; actual sponsored HTTP/settlement revocation. Prior unchanged Solidity-only qualification and unrelated app/game/infrastructure suites are not restarted. Results pending; no production activation or claim of live provider verification.
+
+### Initial qualification correction
+
+Original run 51659691194: package import `reputation/projection` conflicted with the existing ShutterBud package-level profile `projection` constant. Corrected the import alias only in commit `8b6e85ded41fdd7a45fc1f7d6880c6373bd444ea`. No implementation behaviour or acceptance criteria changed; retain original failing evidence, and qualify the affected Go application paths on the corrected candidate.

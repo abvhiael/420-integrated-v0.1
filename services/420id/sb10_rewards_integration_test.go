@@ -70,6 +70,8 @@ print(json.dumps({"tuple":"("+",".join(map(str,v+[now+90]))+")","keys":"["+",".j
  send(key,cfg.Adapter,"submit(bytes32)",latest.Source)
  sb10Cast(t,"rpc","--rpc-url",rpc,"anvil_mine","0x45")
  history:=func(c *http.Cookie)[]map[string]any{t.Helper();w:=call("GET",path,c,"");want(w,200);var v struct{History []map[string]any};if e:=json.Unmarshal(w.Body.Bytes(),&v);e!=nil{t.Fatal(e)};return v.History}
+ studioHistory:=func(cookie *http.Cookie,state string){t.Helper();w:=call("GET","/api/v1/studio",cookie,"");want(w,200);var v sb.StudioDashboard;if e:=json.Unmarshal(w.Body.Bytes(),&v);e!=nil||!v.RewardAvailable{t.Fatal("studio reward projection unavailable",e,w.Body.String())};if state==""{if len(v.Rewards)!=0||len(v.Eligibility)!=0{t.Fatal("foreign studio reward disclosure")};return};if len(v.Rewards)!=1||v.Rewards[0].State!=state||len(v.Eligibility)!=1||v.Eligibility[0].Publication!=post{t.Fatal("studio creator reconciliation",v)}} 
+ studioHistory(a,"reserved");studioHistory(b,"")
  rows:=history(a);if len(rows)!=1||rows[0]["state"]!="reserved"||rows[0]["beneficiary"]!=wallet||rows[0]["publication"]!=post||rows[0]["amountKief"]!="1000000000000000"{t.Fatal("reserved projection",rows)}
  if len(history(b))!=0{t.Fatal("foreign reward projection")}
  reward:=rows[0]["rewardId"].(string)
@@ -79,11 +81,14 @@ print(json.dumps({"tuple":"("+",".join(map(str,v+[now+90]))+")","keys":"["+",".j
  send(beneficiaryKey,cfg.Distributor,"claim(bytes32,address)",reward,wallet)
  sb10Cast(t,"rpc","--rpc-url",rpc,"anvil_mine","0x45")
  if v:=history(a);len(v)!=1||v[0]["state"]!="paid"||v[0]["paymentTx"]==nil{t.Fatal("confirmed payment",v)}
+ studioHistory(a,"paid")
  view("0","1000000000000000")
  var reverted bool;if e=json.Unmarshal(rpcCall("anvil_revert",snap),&reverted);e!=nil||!reverted{t.Fatal("local reorg",e)}
  if v:=history(a);len(v)!=1||v[0]["state"]!="reserved"||v[0]["paymentTx"]!=nil{t.Fatal("reorg retained stale paid state",v)}
+ studioHistory(a,"reserved")
  send(beneficiaryKey,cfg.Distributor,"claim(bytes32,address)",reward,wallet)
  sb10Cast(t,"rpc","--rpc-url",rpc,"anvil_mine","0x45")
+ studioHistory(a,"paid")
  if v:=history(a);len(v)!=1||v[0]["state"]!="paid"{t.Fatal("replayed canonical claim recovery",v)}
  _=ctx
 }

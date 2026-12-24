@@ -17,6 +17,7 @@ import(
  "net/url"
  "os"
  "os/exec"
+ "path/filepath"
  "strings"
  "sync/atomic"
  "testing"
@@ -151,6 +152,11 @@ func TestSB12ActualStudioAndCommerce(t *testing.T){
  intent(foreign,"checkout",order.Order,403);get(base+"/premium/"+premium.ID,buyer,403)
  sendIntent(intent(buyer,"checkout",order.Order,200),walletBuyer)
  r:=get(base+"/premium/"+premium.ID,buyer,200);if !strings.Contains(r.Body.String(),"Private membership body"){t.Fatal("paid subscriber denied")};w:=get(base+"/premium-image/"+premium.ID,buyer,200);if _,e=png.Decode(w.Body);e!=nil{t.Fatal("paid premium image",e)}
+ server:=httptest.NewTLSServer(h);defer server.Close()
+ root,e:=filepath.Abs("../../");if e!=nil{t.Fatal(e)}
+ browser:=exec.Command("python3",filepath.Join(root,"shutterbud/qualification/sb12-browser.py"))
+ browser.Env=append(os.Environ(),"SB12_BROWSER_ENDPOINT="+strings.TrimPrefix(server.URL,"https://"),"SB12_BROWSER_COOKIE_NAME="+gateway.CookieSession,"SB12_BROWSER_SELLER="+seller.Value,"SB12_BROWSER_BUYER="+buyer.Value,"SB12_BROWSER_FOREIGN="+foreign.Value)
+ browser.Stdout=os.Stdout;browser.Stderr=os.Stderr;if e=browser.Run();e!=nil{t.Fatal("studio browser",e)}
  get(base+"/premium/"+premium.ID,foreign,403);intent(buyer,"refund",order.Order,403);intent(foreign,"refund",order.Order,403)
  var history struct{Available bool;History []sb.CommerceState;GrossKief string `json:"grossKief"`;NetDeliveredKief string `json:"netDeliveredKief"`}
  parse(get(base+"/commerce",seller,200),&history)

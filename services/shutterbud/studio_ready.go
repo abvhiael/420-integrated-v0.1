@@ -15,5 +15,5 @@ func StudioReady(ctx context.Context,db *sql.DB)error{
    want:=(table=="studio_business"&&(col=="label"||col=="enabled"))||(table=="studio_offers"&&(col=="title"||col=="enabled"))||(table=="studio_premium"&&(col=="title"||col=="body"||col=="image"||col=="enabled"))||(table=="studio_orders"&&col=="cancelled")||(table=="studio_collaborations"&&col=="state")
    if allowed!=want{return ErrInvalid}
   }
- };for _,table:=range []string{"posts","visuals"}{var allowed bool;if e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,\'sponsorship\',\'UPDATE\')","shutterbud."+table).Scan(&allowed);e!=nil{return e};if !allowed{return ErrInvalid}};return nil
+ };for _,table:=range []string{"posts","visuals"}{var allowed bool;if e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,'sponsorship','UPDATE')","shutterbud."+table).Scan(&allowed);e!=nil{return e};if !allowed{return ErrInvalid}};return nil
 }

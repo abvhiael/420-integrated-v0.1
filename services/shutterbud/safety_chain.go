@@ -12,7 +12,7 @@ import(
  "strings"
  "time"
  "github.com/420integrated/420-integrated/reputation/model"
- "github.com/420integrated/420-integrated/reputation/projection"
+ repProjection "github.com/420integrated/420-integrated/reputation/projection"
 )
 type SafetyConfig struct{
  RPC,ChainID,GenesisHash,ApprovalManifest,TrustAggregator,TrustSubjectType,TrustMetric,TrustDomain,TrustUnit,ReputationOrigin,ReputationSubjectType,CaseRegistry,RulingRegistry,ArbitrationDomain,OriginComponent string
@@ -49,8 +49,8 @@ func(c *SafetyConfig) metric(ctx context.Context,b rewardBlock,subject string)(m
  total:=rewardUint(words[4]);if total.Bit(255)==1{total.Sub(total,new(big.Int).Lsh(big.NewInt(1),256))}
  v=model.TrustMetricRef{DomainID:words[0],UnitID:words[1],MetricID:c.TrustMetric,MetricRevision:uint32(rewardUint(words[2]).Uint64()),Active:true,Total:total.String(),ActiveSignals:rewardUint(words[5]).Uint64()};return v,v.Validate()
 }
-func(c *SafetyConfig) reputation(ctx context.Context,subject string)(projection.Document,error){
- var d projection.Document
+func(c *SafetyConfig) reputation(ctx context.Context,subject string)(repProjection.Document,error){
+ var d repProjection.Document
  if !rewardHash.MatchString(subject){return d,ErrInvalid}
  req,e:=http.NewRequestWithContext(ctx,"GET",c.ReputationOrigin+"/v1/reputation/CREATOR/"+c.ReputationSubjectType+"/"+subject+"/projection",nil);if e!=nil{return d,e}
  res,e:=c.client.Do(req);if e!=nil{return d,e};defer res.Body.Close();if res.StatusCode!=200||res.TLS==nil{return d,errDenied}

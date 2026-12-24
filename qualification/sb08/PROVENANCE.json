@@ -1,0 +1,61 @@
+{
+  "milestone": "SB-08",
+  "disposition": "repository social experience and communication qualification",
+  "runs": [
+    {
+      "id": 51480752799,
+      "job": 159092446311,
+      "head": "16ff068aeaf383505c080f9c901c6977d5c5ccc7",
+      "conclusion": "failure",
+      "passed": [
+        "TestSB08ShutterBudMailDelivery",
+        "ShutterBud and Notifications runtime builds",
+        "JavaScript and Python syntax"
+      ],
+      "failure": "fixture first variable collided with EmailResult",
+      "archive": "4caf0f9403d3d34a62e7e3e70944d25e19fb2276",
+      "artifacts": [
+        {
+          "id": 17724532652,
+          "path": "initial/original.zip",
+          "bytes": 844,
+          "sha256": "83b78176f1101f7e719cfd553210453dc3508b4cab4a1b43b2bfbe7f21a65d23",
+          "gitBlob": "79ce1186e70193364034bcbd4852930a21db4d15",
+          "verifiedMemberChecksums": 3
+        }
+      ]
+    },
+    {
+      "id": 51483913530,
+      "job": 159102953767,
+      "head": "a5c5e6ac522f30e4dfa830fc7843441f716f634b",
+      "conclusion": "success",
+      "retainedHead": "16ff068aeaf383505c080f9c901c6977d5c5ccc7",
+      "archive": "9d8574b0ba86a4e4afa21e405cc83129607b1cd7",
+      "artifacts": [
+        {
+          "id": 17725648879,
+          "path": "engine/original.zip",
+          "bytes": 1764,
+          "sha256": "00b7640edb145cc615502439c9f918f848e73a8941e1e267dadb7accad676bb2",
+          "gitBlob": "72b63949368073c4bb203035af4d3c67850feced",
+          "verifiedMemberChecksums": 6
+        },
+        {
+          "id": 17726316815,
+          "path": "browser/original.zip",
+          "bytes": 1539,
+          "sha256": "8746104a4e609fe10330d5124ad15039a46b4ee5bab2e751fbd5e799cb7caa62",
+          "gitBlob": "bd667b55e23ef70fcdaa7d339bc90791b5235ed3",
+          "verifiedMemberChecksums": 4
+        }
+      ]
+    }
+  ],
+  "verification": "Original downloaded ZIP sizes, SHA-256, CRC, manifest coverage, exact qualified HEAD, retained HEAD and 13 member checksums verified locally. Independent retrieval matched 14 ZIP/extracted member Git blob identities; all three original ZIP SHA-256 digests independently recalculated from retrieved bytes.",
+  "scope": "Disposable PostgreSQL, actual scoped 420ID sessions, TLS service fixtures, actual durable Mail store, local Messenger contracts, authenticated Chromium feed and notification UI. No live deployment.",
+  "coverageLimits": [
+    "No dedicated positive trending-gallery assertion",
+    "No deployed canonical service delivery or full live encrypted browser round-trip"
+  ]
+}

@@ -1,0 +1,4 @@
+=== RUN   TestSB08ShutterBudMailDelivery
+--- PASS: TestSB08ShutterBudMailDelivery (0.05s)
+PASS
+ok  	github.com/420integrated/420-integrated/mail	1.074s

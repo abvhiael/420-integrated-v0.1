@@ -1,0 +1,1 @@
+SB-08 canonical Messenger request, accept, reject, commitments, receipts, device rotation/revocation/recovery and source revocation passed

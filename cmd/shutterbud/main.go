@@ -10,6 +10,7 @@ import(
  "os"
  "os/signal"
  "syscall"
+ "strconv"
  "time"
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
  sb "github.com/420integrated/420-integrated/services/shutterbud"
@@ -31,9 +32,11 @@ func main(){
  db:=database("SB_DATABASE_URL");defer db.Close()
  g,e:=gateway.New(gateway.Config{AppID:sb.AppID,DB:db,ClientSecret:secret("SB_CLIENT_SECRET"),SessionKey:secret("SB_SESSION_KEY"),TrustedTLSProxy:true});if e!=nil{log.Fatal("gateway configuration rejected")}
  h,e:=sb.New(preflight,db,g);if e!=nil{log.Fatal("unsafe account schema/grants")}
+ if os.Getenv("SB_COMMUNICATION_MODE")=="approved"{if e=h.ConfigureCommunication(sb.CommunicationConfig{SearchOrigin:required("SB_SEARCH_ORIGIN"),NoticeURL:required("SB_NOTICE_URL"),NoticeCredential:required("SB_NOTICE_CREDENTIAL"),SourceCredential:required("SB_NOTICE_SOURCE_CREDENTIAL"),NoticeReceiptKey:secret("SB_NOTICE_RECEIPT_KEY")});e!=nil{log.Fatal("communication configuration rejected")}}
+ if os.Getenv("SB_MESSENGER_MODE")=="approved"{var chain uint64;var err error;chain,err=strconv.ParseUint(required("SB_MESSENGER_CHAIN_ID"),10,64);if err!=nil{log.Fatal("invalid Messenger chain")};if e=h.ConfigureMessenger(sb.MessengerConfig{Origin:required("SB_MESSENGER_ORIGIN"),ManifestSHA256:required("SB_MESSENGER_MANIFEST_SHA256"),KeyID:required("SB_MESSENGER_KEY_ID"),DeviceProofKey:required("SB_MESSENGER_DEVICE_PROOF_KEY"),SourceCredential:required("SB_MESSENGER_SOURCE_CREDENTIAL"),ChainID:chain,ReceiptKey:secret("SB_MESSENGER_RECEIPT_KEY"),IngressKey:secret("SB_MESSENGER_INGRESS_KEY")});e!=nil{log.Fatal("Messenger configuration rejected")}}
  cancel();listener,e:=net.Listen("tcp","127.0.0.1:10000");if e!=nil{log.Fatal("listener failed")}
  server:=&http.Server{Handler:h,ReadHeaderTimeout:5*time.Second,ReadTimeout:12*time.Second,WriteTimeout:45*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16384}
- go func(){tick:=time.NewTicker(time.Minute);defer tick.Stop();for{c,done:=context.WithTimeout(ctx,10*time.Second);if h.RunDue(c)!=nil{log.Print("publication scheduler unavailable")};if sb.RunVisualRetention(c,db)!=nil{log.Print("visual retention unavailable")};_ =g.Purge(c);done();select{case <-ctx.Done():return;case <-tick.C:}}}()
+ go func(){tick:=time.NewTicker(time.Minute);defer tick.Stop();for{c,done:=context.WithTimeout(ctx,10*time.Second);if h.RunDue(c)!=nil{log.Print("publication scheduler unavailable")};if sb.RunVisualRetention(c,db)!=nil{log.Print("visual retention unavailable")};if h.PurgeExperience(c)!=nil{log.Print("experience retention unavailable")};_ =g.Purge(c);done();if os.Getenv("SB_COMMUNICATION_MODE")=="approved"{n,finish:=context.WithTimeout(ctx,20*time.Second);if h.RunNoticeDelivery(n)!=nil{log.Print("notice delivery unavailable")};finish()};select{case <-ctx.Done():return;case <-tick.C:}}}()
  go func(){<-ctx.Done();c,done:=context.WithTimeout(context.Background(),10*time.Second);defer done();_ =server.Shutdown(c)}()
  if e=server.Serve(listener);e!=nil&&e!=http.ErrServerClosed{log.Fatal("listener failed")}
 }

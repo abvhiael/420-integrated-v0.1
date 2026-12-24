@@ -27,6 +27,7 @@ type HTTPHandler struct {
 	TelegramDelivery *TelegramDeliveryService
 	DiscordWallet    *DiscordWalletVerificationService
 	SignalShare      *SignalShareService
+ ShutterBudNotice http.Handler
 }
 
 // Enable420ID binds 420Mail's wallet-independent personal mailbox access
@@ -44,7 +45,8 @@ func allow420IDMailbox(r *http.Request) bool {
 		r.Method == http.MethodPost && r.URL.Path == "/v1/messages"
 }
 func (h HTTPHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path == "/v1/bnb/communication" {
+	if r.URL.Path == "/v1/shutterbud/notification" { if h.ShutterBudNotice==nil{w.WriteHeader(503);return};h.ShutterBudNotice.ServeHTTP(w,r);return }
+ if r.URL.Path == "/v1/bnb/communication" {
 		h.bnb(w, r)
 		return
 	}

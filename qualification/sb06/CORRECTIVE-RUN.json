@@ -1,0 +1,19 @@
+{
+  "run": 51462045150,
+  "job": 159029571540,
+  "head": "6454e40416ee5dbd66d3d2f6db0d225d4dad5eef",
+  "conclusion": "failure",
+  "engine": {
+    "artifact": 17716993683,
+    "result": "passed",
+    "sha256": "f493e45a5d72609de0a7d1554e4f2a1a7f2c47c7ec63cb35d48c45e25cd5d9a5",
+    "checksums": 5
+  },
+  "browser": {
+    "artifact": 17717636076,
+    "result": "failed",
+    "sha256": "e3fb5818f1693431ac62c653d713acda051a5ab15b4cf19bd7f93ac7a3d94e60",
+    "reason": "Playwright string evaluation refused by CSP script-src self at playback polling; no production policy relaxation."
+  },
+  "preservation": "Both original ZIPs preserved; decoder.txt and failed browser.txt retained inside ZIPs. Original engine manifest, HEAD and three test logs extracted. Failed-browser member digest independently generated; not a successful runner manifest."
+}

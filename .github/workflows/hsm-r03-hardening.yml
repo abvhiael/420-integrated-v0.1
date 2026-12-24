@@ -1,0 +1,84 @@
+name: High Street HSM-R03 scoped contract hardening
+on:
+  push:
+    branches: ['implementation/hsm-r03-market']
+    paths: ['.github/workflows/hsm-r03-hardening.yml']
+permissions:
+  contents: read
+jobs:
+  hardening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FOUNDRY_PROFILE: hardening
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify retained qualified implementation
+        run: git diff --exit-code f04c37a7f1f52ee0a12495325470599a4c57028d HEAD -- contracts commerce scripts/commerce/qualify-hsm-r03.py
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install static analyzer
+        run: pip install --disable-pip-version-check slither-analyzer
+      - name: Stage exact import closures and hardening campaign
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r03-hardening
+          git rev-parse HEAD > artifacts/hsm-r03-hardening/checkout.txt
+          echo f04c37a7f1f52ee0a12495325470599a4c57028d > artifacts/hsm-r03-hardening/qualified-implementation.txt
+          python3 - <<'PY' | tee artifacts/hsm-r03-hardening/hardening.log
+          import pathlib,re,shutil,subprocess,tempfile,json
+          root=pathlib.Path.cwd()
+          contracts=root/'contracts'
+          out=root/'artifacts/hsm-r03-hardening'
+          core=['src/market/OrderRegistry420.sol','src/market/ListingRegistry420.sol','src/market/InventoryReservation420.sol']
+          def stage(names,target):
+              files=set()
+              def include(path):
+                  path=path.resolve()
+                  path.relative_to(contracts)
+                  if path in files:return
+                  files.add(path)
+                  for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',path.read_text()):
+                      include(path.parent/imp)
+              for name in names:include(contracts/name)
+              shutil.copy2(contracts/'foundry.toml',target/'foundry.toml')
+              for path in files:
+                  dest=target/path.relative_to(contracts)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(path,dest)
+              return files
+          for name in core:
+              assert not re.search(r'\btx\.origin\b|\bselfdestruct\s*\(|\.delegatecall\s*\(', (contracts/name).read_text()),name
+          print('Dangerous authority and opcode scan: PASS',flush=True)
+          with tempfile.TemporaryDirectory(prefix='market-hardening-') as temp:
+              target=pathlib.Path(temp)
+              files=stage(['test/MarketHSMR03.t.sol','test/MarketPaySettlementAdapter420.t.sol'],target)
+              print(f'Hardening fuzz closure: {len(files)} files',flush=True)
+              subprocess.run(['forge','test','--match-test','^(testFuzzConservationAcrossRepeatedCycles|testFuzzPartialRefundConservesReservation)$','-vv'],cwd=target,check=True)
+          with tempfile.TemporaryDirectory(prefix='market-slither-') as temp:
+              target=pathlib.Path(temp)
+              files=stage(core+['src/market/MarketPolicyRegistry420.sol'],target)
+              (target/'test').mkdir(exist_ok=True)
+              print(f'Static analysis closure: {len(files)} files',flush=True)
+              result=subprocess.run(['slither','.','--exclude-dependencies','--json',str(out/'slither.json')],cwd=target)
+              report=json.loads((out/'slither.json').read_text())
+              assert report.get('success') is True,report.get('error')
+              high=[x for x in report.get('results',{}).get('detectors',[]) if x.get('impact')=='High']
+              for finding in high:print(finding['description'])
+              assert not high,'Unallowlisted high severity findings'
+              print('Slither: zero high severity findings; all findings retained; exit='+str(result.returncode),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r03-hardening-${{ github.sha }}
+          path: artifacts/hsm-r03-hardening
+          if-no-files-found: error

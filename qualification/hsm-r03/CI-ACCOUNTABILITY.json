@@ -1,0 +1,59 @@
+{
+  "qualified_sha": "f04c37a7f1f52ee0a12495325470599a4c57028d",
+  "qualification_runs": [
+    {
+      "run": 51626782979,
+      "job": 159575936912,
+      "head_sha": "f04c37a7f1f52ee0a12495325470599a4c57028d",
+      "qualified_implementation": "f04c37a7f1f52ee0a12495325470599a4c57028d",
+      "artifact": 17784952749,
+      "sha256": "e4427f14a302375409c27dbe9e744c5e43070b4bedd260a1a0d34e83c16cd041",
+      "git_blob": "b242ac6359f93c99ab2cb79deaef1d036a03835f",
+      "conclusion": "success",
+      "scope": "qualified"
+    },
+    {
+      "run": 51627560975,
+      "job": 159578550361,
+      "head_sha": "dc6e79e4a157cb0c27caade68ca92c5bd36bea69",
+      "qualified_implementation": "f04c37a7f1f52ee0a12495325470599a4c57028d",
+      "artifact": 17785520641,
+      "sha256": "bdd6645a62e48521c1066aac5504ff10690e8c70de8cccebee90cfa9012860f2",
+      "git_blob": "94b1ecd413ace2536539d8645ca8b76b67c7022e",
+      "conclusion": "success",
+      "scope": "static-analysis only; empty initial fuzz selection disclosed and corrected"
+    },
+    {
+      "run": 51628210238,
+      "job": 159580704973,
+      "head_sha": "893416b07967e30b90e1c33d82ffd8d398c7a0be",
+      "qualified_implementation": "f04c37a7f1f52ee0a12495325470599a4c57028d",
+      "artifact": 17786195617,
+      "sha256": "e7844e2f3b0388f77ccb88ad3a34d9aa0c73b21b5983a60d31102d630d85ad13",
+      "git_blob": "dfb409e3721d0e6993e971091c78e5a8668f96a8",
+      "conclusion": "success",
+      "scope": "qualified"
+    }
+  ],
+  "cancelled_unrelated_run": 51626782773,
+  "cancellation_run": 51626953825,
+  "guard_validation_run": 51628042762,
+  "guard_jobs": [
+    {
+      "id": 159580138550,
+      "name": "hsm-r03-scope / scope",
+      "conclusion": "success"
+    },
+    {
+      "id": 159580670955,
+      "name": "content-scope",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 159580671699,
+      "name": "typecheck",
+      "conclusion": "skipped"
+    }
+  ],
+  "scope": "Exact Market import closure; no redundant Resource, Dice, Poker or broad Genesis suite; original static-only run retained, corrective fuzz only."
+}

@@ -1,0 +1,52 @@
+name: High Street HSM-R03 Market integrity
+on:
+  push:
+    branches: ['implementation/hsm-r03-market']
+    paths:
+      - 'contracts/src/market/OrderRegistry420.sol'
+      - 'contracts/src/market/ListingRegistry420.sol'
+      - 'contracts/src/market/InventoryReservation420.sol'
+      - 'contracts/test/MarketHSMR03.t.sol'
+      - 'scripts/commerce/qualify-hsm-r03.py'
+      - 'commerce/qualification/hsm-r03-abi.mjs'
+      - '.github/workflows/hsm-r03-market.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify-market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FOUNDRY_PROFILE: pr
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Assert exact candidate
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Install affected ABI dependencies
+        run: |
+          npm ci --prefix commerce --ignore-scripts
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Market and adapter direct contract regression and ABI
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/hsm-r03
+          git rev-parse HEAD > artifacts/hsm-r03/qualified-candidate.txt
+          python3 scripts/commerce/qualify-hsm-r03.py 2>&1 | tee artifacts/hsm-r03/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r03-market-${{ github.sha }}
+          path: artifacts/hsm-r03
+          if-no-files-found: warn

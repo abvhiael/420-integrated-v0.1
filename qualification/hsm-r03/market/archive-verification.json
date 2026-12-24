@@ -1,0 +1,11 @@
+{
+  "run": 51626782979,
+  "job": 159575936912,
+  "head_sha": "f04c37a7f1f52ee0a12495325470599a4c57028d",
+  "qualified_implementation": "f04c37a7f1f52ee0a12495325470599a4c57028d",
+  "artifact": 17784952749,
+  "sha256": "e4427f14a302375409c27dbe9e744c5e43070b4bedd260a1a0d34e83c16cd041",
+  "git_blob": "b242ac6359f93c99ab2cb79deaef1d036a03835f",
+  "conclusion": "success",
+  "scope": "qualified"
+}

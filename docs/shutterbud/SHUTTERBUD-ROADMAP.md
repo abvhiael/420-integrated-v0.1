@@ -1,6 +1,6 @@
 # ShutterBud canonical roadmap
 
-Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 through SB-14 closure 2026-12-24; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
+Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 through SB-15 closure 2026-12-24; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
 
 | Phase | Scope | State |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 through SB-14 closure 
 | SB-12 | Creator Studio, analytics and monetization | CLOSED upon authorized integration — repository-qualified, archived and reconciled within documented scope |
 | SB-13 | The Darkroom and advanced creative tools | CLOSED upon authorized integration — repository-qualified and permanently archived |
 | SB-14 | Communities, galleries and cannabis culture | CLOSED upon authorized integration — repository-qualified and permanently archived |
-| SB-15 | Livestreaming and real-time creator engagement | Implementation committed; scoped qualification in progress; not integrated |
+| SB-15 | Livestreaming and real-time creator engagement | CLOSED upon authorized integration — repository-qualified and permanently archived |
 | SB-16 | Moderation, trust, reputation and privacy | Pending |
 | SB-17 | Ecosystem integrations and application registration | Pending |
 | SB-18 | Native Android and iOS applications | Pending |
@@ -72,3 +72,10 @@ Permanent original evidence [qualification/sb14](../../qualification/sb14/): com
 
 
 Owner authorized merge into main and formal closure on 2026-12-24 via PR #1778. SB-14 closes upon authorized integration within the documented repository qualification scope. Exact qualified implementation `207e18a60e8c0c8dd328659354913eb940f26c1e`, original qualification run 51628041357 and independent archive readback run 51628789384 remain preserved. No functional changes after qualification; eight intervening nonoverlapping SP-7 commits retained. SB-15 — Livestreaming and real-time creator engagement — is next. Operational SB-21/SB-22 gates remain open.
+
+
+SB-15 repository qualification complete: exact candidate `5f6ee3be693bb96015f6afdd14865e8c9d1a13c9`; successful run 51631895280, job 159592982947, all 19 steps successful. TestSB15SegmentSpool (0.01s) and TestSB15ActualLive (9.51s) passed with race detection. Verified immutable migrations 001–011, migration 012 and restricted grants, application build and syntax checks; actual local canonical MediaStreamRegistry420 and Pay contracts, PostgreSQL and six scoped 420ID accounts, TLS issuer fixture, invalid/revoked/foreign grant rejection, canonical retirement and outage denial, actual scanner and bounded WebM normalization, sequence idempotence and reconnect, chat/moderation/report privacy, emergency termination, independent recording-hash-bound score, canonical tip invoice and finalized settlement, capacity race admitting exactly three of five contenders, recording/replay, expiry and host lifecycle purge. Actual authenticated Chromium host camera segment and viewer playback/chat passed at 320/390/768/1440px with zero page errors.
+
+Permanent evidence [qualification/sb15/original](../../qualification/sb15/original/): artifact 17787106405 (86672 bytes), SHA-256 `2c11545f4c9fa873bb111829b8d7e1dcba8fe6a7daf5bf95aab870fc5a8c1019`, Git blob `7c1da02a08c9f7b82a1af011859ebc6c56339875`. Independent download verified original ZIP CRC, exact source pin and all nine internal manifest checksums. Archive-only run 51656114885, job 159673788804, archive commit `94fdf072fb07ed32377297711312aa586130e61a`; independent fetched Git repository readback verified 17 archived objects and all nine internal checksums. Original ZIP, extracted members, full job log, run/job/artifact metadata and initial malformed workflow run 51631843966 (zero executed jobs) retained. No corrective implementation qualification or unrelated qualification was initiated. Ten intervening main commits through `75dc7a8ea4bf213d2ac030dde33d211b56a88b9b` were checked for path overlap; changes are nonoverlapping HSM-R03 market implementation, documentation/evidence and workflow controls. The transitive Solidity imports of the isolated Pay deployment and MediaStreamRegistry were inspected and contain none of the changed market implementations. No functional SB-15 or directly qualified dependency change after qualification.
+
+Owner authorized permanent evidence retention, independent verification, acceptance and roadmap reconciliation, pull request, merge into main and formal closure on 2026-12-24. SB-15 is CLOSED upon authorized integration within its documented repository qualification scope. SB-16 — Moderation, trust, reputation and privacy — is next. SB-21/SB-22 operational gates remain open; no operational streaming infrastructure, issuer provisioning, production financial activation, native-device qualification or new live token reward admission is asserted.

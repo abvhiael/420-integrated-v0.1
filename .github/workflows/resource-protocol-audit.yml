@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'contracts/**'
+      - '!contracts/src/market/OrderRegistry420.sol'
+      - '!contracts/src/market/ListingRegistry420.sol'
+      - '!contracts/src/market/InventoryReservation420.sol'
+      - '!contracts/test/MarketHSMR03.t.sol'
       - 'execution/**'
       - 'sdk/**'
       - 'go.mod'
@@ -16,6 +20,12 @@ on:
       - '!.github/workflows/commerce-security-readiness.yml'
       - '!.github/workflows/hsm-r02-authority.yml'
       - '!.github/workflows/hsm-r02-archive.yml'
+      - '!.github/workflows/hsm-r03-market.yml'
+      - '!.github/workflows/hsm-r03-hardening.yml'
+      - '!.github/workflows/hsm-r03-ci-control.yml'
+      - '!.github/workflows/hsm-r03-closeout-scope.yml'
+      - '!.github/workflows/hsm-r03-archive.yml'
+      - '!scripts/commerce/qualify-hsm-r03.py'
       - '!scripts/commerce/qualify-hsm-r02.py'
       - 'docs/architecture/infrastructure/**'
       - 'docs/architecture/protocols/**'
@@ -33,7 +43,15 @@ permissions:
   contents: read
 
 jobs:
+  hsm-r03-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   dependency-scope:
+    needs: hsm-r03-scope
+    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true'
     runs-on: ubuntu-latest
     permissions:
       actions: read

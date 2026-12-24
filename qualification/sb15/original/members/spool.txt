@@ -1,0 +1,4 @@
+=== RUN   TestSB15SegmentSpool
+--- PASS: TestSB15SegmentSpool (0.01s)
+PASS
+ok  	github.com/420integrated/420-integrated/media/livestream	1.016s

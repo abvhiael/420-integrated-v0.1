@@ -1,0 +1,26 @@
+[
+  {
+    "role": "host",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "errors": [],
+    "camera_segment": true,
+    "playback_chat": false
+  },
+  {
+    "role": "viewer",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "errors": [],
+    "camera_segment": false,
+    "playback_chat": true
+  }
+]

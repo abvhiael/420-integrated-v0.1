@@ -1,0 +1,42 @@
+name: HSM-R02 exact consumer scope
+on:
+  workflow_call:
+    outputs:
+      isolated:
+        value: ${{ jobs.scope.outputs.isolated }}
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      isolated: ${{ steps.scope.outputs.isolated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import os,re,subprocess
+          def git(*args): return subprocess.check_output(['git',*args],text=True)
+          base,head=os.environ['BASE'],os.environ['HEAD']
+          isolated=False
+          permitted={".github/workflows/420arbitration-pre10-whole-stack.yml",".github/workflows/420arbitration-consumers.yml",".github/workflows/pay-ecosystem.yml",".github/workflows/420indexer.yml",".github/workflows/hsm-r02-closeout-scope.yml",".github/workflows/hsm-r02-shared-consumer.yml",".github/workflows/hsm-r02-authority.yml",".github/workflows/hsm-r02-archive.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/docs-qualify.yml","scripts/commerce/qualify-hsm-r02.py","commerce/qualification/hsm-r02-abi.mjs","commerce/src/arbitration.mjs","commerce/src/authority-spec.mjs","commerce/src/authority.mjs","commerce/src/identity-names.mjs","commerce/test/arbitration-adapter.test.mjs","commerce/test/authority.test.mjs","commerce/web/buyer-order.js","commerce/web/core/wallet.js","commerce/web/native-pay.js","commerce/web/test/arbitration.test.mjs","commerce/web/test/fixture.mjs","commerce/web/test/wallet.test.mjs","docs/commerce/HSM-ACCEPTANCE.json","docs/commerce/HSM-R02-AUTHORITY.json","docs/commerce/HSM-R02-AUTHORITY.md","docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md"}
+          try:
+              if all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):
+                  anchor=git('merge-base',base,head).strip()
+                  changed=git('diff','--name-only',anchor,head).splitlines()
+                  isolated=bool(changed) and 'commerce/src/authority-spec.mjs' in changed and all(p in permitted or p.startswith('qualification/hsm-r02/') for p in changed)
+                  if isolated:
+                      git('merge-base','--is-ancestor','7c27708a27df427886fbd9df4b078a68906f3943',head)
+                      git('diff','--exit-code','7c27708a27df427886fbd9df4b078a68906f3943',head,'--','commerce','scripts/commerce/qualify-hsm-r02.py')
+          except (ValueError,subprocess.CalledProcessError):
+              isolated=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('isolated='+str(isolated).lower()+'\n')
+          print('Exact HSM-R02 consumer scope:',isolated)
+          PY

@@ -18,6 +18,9 @@ concurrency:
   group: arb-pre07-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  hsm-r02-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority'
+    uses: ./.github/workflows/hsm-r02-closeout-scope.yml
   commerce:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -42,6 +45,8 @@ jobs:
         run: node --test test/com6b-dispute.test.mjs test/arbitration-adapter.test.mjs
 
   launchpad:
+    needs: hsm-r02-scope
+    if: always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

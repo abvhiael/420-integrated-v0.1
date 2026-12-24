@@ -490,7 +490,7 @@
       "id": "HSM-R02",
       "title": "Canonical contract and dependency authorities",
       "scope": "Pin consumed ABI/version, Registry graph, Wallet, Pay, Market, Arbitration, Indexer and SDK; identify transitive drift; preserve frozen V1 and Genesis release gates.",
-      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "status": "SHARED_CONSUMER_CORRECTION_PENDING",
       "qualification": {
         "run": 51616600785,
         "job": 159541749406,
@@ -530,6 +530,11 @@
         "resource": "Exact HSM-R02 isolated paths; preserve existing Resource job bodies; mixed source changes fail closed.",
         "documentation": "Exact R02 scope checks qualified implementation ancestry, documentation and full archive manifests; other changes retain full docs qualification.",
         "security": "Existing Commerce security-readiness retained for authority security boundary; no duplicate dedicated qualification."
+      },
+      "shared_consumer_correction": {
+        "source_sha": "7c27708a27df427886fbd9df4b078a68906f3943",
+        "scope": "Preserve non-Market BnB domain/origin in shared resolver; Market-only validation remains at RpcAuthority and Wallet boundary.",
+        "status": "PENDING"
       }
     },
     {

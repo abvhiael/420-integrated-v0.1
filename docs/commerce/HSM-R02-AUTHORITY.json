@@ -379,6 +379,11 @@
         "verification": "Re-extracted exact original ZIP members, verified all SHA256SUMS, forced ignored files into Git, and independently read back both tracked logs."
       }
     },
-    "closeout": "CLOSED_ON_VERIFIED_MERGE"
+    "closeout": "SHARED_CONSUMER_CORRECTION_PENDING",
+    "shared_consumer_correction": {
+      "source_sha": "7c27708a27df427886fbd9df4b078a68906f3943",
+      "scope": "Preserve non-Market BnB domain/origin in shared resolver; Market-only validation remains at RpcAuthority and Wallet boundary.",
+      "status": "PENDING"
+    }
   }
 }

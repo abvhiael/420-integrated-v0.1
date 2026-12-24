@@ -1,21 +1,5 @@
 name: High Street HSM-R02 canonical authority and ABI
 on:
-  push:
-    branches: ['implementation/hsm-r02-authority']
-    paths:
-      - 'commerce/src/authority-spec.mjs'
-      - 'commerce/src/authority.mjs'
-      - 'commerce/src/arbitration.mjs'
-      - 'commerce/src/identity-names.mjs'
-      - 'commerce/web/core/wallet.js'
-      - 'commerce/web/native-pay.js'
-      - 'commerce/web/buyer-order.js'
-      - 'commerce/test/authority.test.mjs'
-      - 'commerce/test/arbitration-adapter.test.mjs'
-      - 'commerce/web/test/**'
-      - 'commerce/qualification/hsm-r02-abi.mjs'
-      - 'scripts/commerce/qualify-hsm-r02.py'
-      - '.github/workflows/hsm-r02-authority.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -446,8 +446,8 @@ jobs:
               return subprocess.check_output(['git',*args],text=True)
           base,head=os.environ['BASE'],os.environ['HEAD']
           isolated=False
-          permitted={".github/workflows/hsm-r02-authority.yml",".github/workflows/hsm-r02-archive.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/docs-qualify.yml","scripts/commerce/qualify-hsm-r02.py","commerce/qualification/hsm-r02-abi.mjs","commerce/src/arbitration.mjs","commerce/src/authority-spec.mjs","commerce/src/authority.mjs","commerce/src/identity-names.mjs","commerce/test/arbitration-adapter.test.mjs","commerce/test/authority.test.mjs","commerce/web/buyer-order.js","commerce/web/core/wallet.js","commerce/web/native-pay.js","commerce/web/test/arbitration.test.mjs","commerce/web/test/fixture.mjs","commerce/web/test/wallet.test.mjs","docs/commerce/HSM-ACCEPTANCE.json","docs/commerce/HSM-R02-AUTHORITY.json","docs/commerce/HSM-R02-AUTHORITY.md","docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md"}
-          candidate='26611f10778f0ecf087786e73a9d3ec0271afb4b'
+          permitted={".github/workflows/420arbitration-pre10-whole-stack.yml",".github/workflows/420arbitration-consumers.yml",".github/workflows/pay-ecosystem.yml",".github/workflows/420indexer.yml",".github/workflows/hsm-r02-closeout-scope.yml",".github/workflows/hsm-r02-shared-consumer.yml",".github/workflows/hsm-r02-authority.yml",".github/workflows/hsm-r02-archive.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/docs-qualify.yml","scripts/commerce/qualify-hsm-r02.py","commerce/qualification/hsm-r02-abi.mjs","commerce/src/arbitration.mjs","commerce/src/authority-spec.mjs","commerce/src/authority.mjs","commerce/src/identity-names.mjs","commerce/test/arbitration-adapter.test.mjs","commerce/test/authority.test.mjs","commerce/web/buyer-order.js","commerce/web/core/wallet.js","commerce/web/native-pay.js","commerce/web/test/arbitration.test.mjs","commerce/web/test/fixture.mjs","commerce/web/test/wallet.test.mjs","docs/commerce/HSM-ACCEPTANCE.json","docs/commerce/HSM-R02-AUTHORITY.json","docs/commerce/HSM-R02-AUTHORITY.md","docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md"}
+          candidate='7c27708a27df427886fbd9df4b078a68906f3943'
           if os.environ['EVENT'] in ('pull_request','push') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):
               try:
                   anchor=git('merge-base',base,head).strip() if os.environ['EVENT']=='pull_request' else base
@@ -455,7 +455,7 @@ jobs:
                   isolated=bool(changed) and 'docs/commerce/HSM-R02-AUTHORITY.json' in changed and all(p in permitted or p.startswith('qualification/hsm-r02/') for p in changed)
                   if isolated:
                       git('merge-base','--is-ancestor',candidate,head)
-                      git('diff','--exit-code',candidate,head,'--','commerce','scripts/commerce/qualify-hsm-r02.py','.github/workflows/hsm-r02-authority.yml')
+                      git('diff','--exit-code',candidate,head,'--','commerce','scripts/commerce/qualify-hsm-r02.py')
               except (ValueError,subprocess.CalledProcessError):
                   isolated=False
           if isolated:
@@ -463,9 +463,10 @@ jobs:
               reg=json.loads((root/'HSM-ACCEPTANCE.json').read_text())
               inv=json.loads((root/'HSM-R02-AUTHORITY.json').read_text())
               m=next(x for x in reg['milestones'] if x['id']=='HSM-R02')
-              assert m['qualified_sha']==candidate and inv['qualification']['qualified_sha']==candidate
+              assert m['qualified_sha']=='26611f10778f0ecf087786e73a9d3ec0271afb4b' and inv['qualification']['qualified_sha']=='26611f10778f0ecf087786e73a9d3ec0271afb4b'
+              assert m['shared_consumer_correction']['source_sha']==candidate
               assert len(inv['contracts'])==17 and inv['qualification']['abi_signatures']==73 and inv['qualification']['tests']['total']==70 and inv['qualification']['tests']['failed']==0
-              assert m['status']=='CLOSED_ON_VERIFIED_MERGE'
+              assert m['status'] in ('SHARED_CONSUMER_CORRECTION_PENDING','CLOSED_ON_VERIFIED_MERGE')
               for kind in ('original','corrective'):
                   d=pathlib.Path('qualification/hsm-r02')/kind
                   for line in (d/'SHA256SUMS').read_text().splitlines():

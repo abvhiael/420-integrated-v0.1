@@ -1,0 +1,130 @@
+name: HSM-R04 outstanding Commerce and hardening qualification
+on:
+  push:
+    branches: ['implementation/hsm-r04-payment']
+    paths:
+      - '.github/workflows/hsm-r04-corrective.yml'
+      - 'scripts/commerce/qualify-hsm-r04-commerce.py'
+permissions:
+  contents: read
+jobs:
+  commerce-corrective:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Preserve passing exact implementation
+        run: git diff --exit-code c632e6600926064561e7894909ed6806c52c5e15 HEAD -- contracts commerce packages/420-sdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Install affected dependencies
+        run: |
+          npm ci --prefix commerce
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Correct only missing ABI artifact dependency and execute unrun browser gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r04-commerce-corrective
+          git rev-parse HEAD > artifacts/hsm-r04-commerce-corrective/checkout.txt
+          echo c632e6600926064561e7894909ed6806c52c5e15 > artifacts/hsm-r04-commerce-corrective/qualified-implementation.txt
+          python3 scripts/commerce/qualify-hsm-r04-commerce.py --corrective 2>&1 | tee artifacts/hsm-r04-commerce-corrective/abi.log
+          grep -q 'pass 2' artifacts/hsm-r04-commerce-corrective/abi.log
+          grep -q 'fail 0' artifacts/hsm-r04-commerce-corrective/abi.log
+          (cd commerce/web && node --test test/native-pay.test.mjs test/wallet.test.mjs) 2>&1 | tee artifacts/hsm-r04-commerce-corrective/browser.log
+          npm run build --prefix commerce/web 2>&1 | tee artifacts/hsm-r04-commerce-corrective/build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r04-commerce-corrective-${{ github.sha }}
+          path: artifacts/hsm-r04-commerce-corrective
+          if-no-files-found: warn
+  scoped-hardening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FOUNDRY_PROFILE: hardening
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Preserve passing exact implementation
+        run: git diff --exit-code c632e6600926064561e7894909ed6806c52c5e15 HEAD -- contracts commerce packages/420-sdk
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scoped static analyzer
+        run: pip install --disable-pip-version-check slither-analyzer
+      - name: Hardening fuzz and static analysis of affected boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r04-hardening
+          git rev-parse HEAD > artifacts/hsm-r04-hardening/checkout.txt
+          echo c632e6600926064561e7894909ed6806c52c5e15 > artifacts/hsm-r04-hardening/qualified-implementation.txt
+          python3 - <<'PY' | tee artifacts/hsm-r04-hardening/hardening.log
+          import pathlib,re,shutil,subprocess,tempfile,json
+          root=pathlib.Path.cwd()
+          contracts=root/'contracts'
+          out=root/'artifacts/hsm-r04-hardening'
+          core=['src/market/OrderRegistry420.sol','src/market/MarketPaySettlementAdapter420.sol','src/pay/InvoiceRegistry420.sol','src/pay/PaymentRegistry420.sol','src/pay/PaymentRouter420.sol','src/pay/CanonicalPayQuote420.sol']
+          def stage(names,target):
+              files=set()
+              def include(path):
+                  path=path.resolve()
+                  path.relative_to(contracts)
+                  if path in files:return
+                  files.add(path)
+                  for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',path.read_text()):
+                      include(path.parent/imp)
+              for name in names:include(contracts/name)
+              shutil.copy2(contracts/'foundry.toml',target/'foundry.toml')
+              for path in files:
+                  dest=target/path.relative_to(contracts)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(path,dest)
+              return files
+          for name in core:
+              assert not re.search(r'\btx\.origin\b|\bselfdestruct\s*\(|\.delegatecall\s*\(', (contracts/name).read_text()),name
+          print('Dangerous authority and opcode scan: PASS',flush=True)
+          with tempfile.TemporaryDirectory(prefix='pay-hardening-fuzz-') as temp:
+              target=pathlib.Path(temp)
+              files=stage(['test/MarketHSMR03.t.sol','test/MarketPaySettlementAdapter420.t.sol','test/InvoiceRegistry420Fuzz.t.sol','test/PaymentRouter420Limits.t.sol'],target)
+              print(f'Hardening fuzz closure: {len(files)} files',flush=True)
+              result=subprocess.run(['forge','test','--match-test','^testFuzz','-vv'],cwd=target,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              print(result.stdout,flush=True)
+              assert result.returncode==0
+              assert '5 tests passed, 0 failed, 0 skipped' in result.stdout
+              assert result.stdout.count('runs: 100000,')==5
+          with tempfile.TemporaryDirectory(prefix='pay-hardening-static-') as temp:
+              target=pathlib.Path(temp)
+              files=stage(core,target)
+              (target/'test').mkdir(exist_ok=True)
+              print(f'Static analysis closure: {len(files)} files',flush=True)
+              result=subprocess.run(['slither','.','--exclude-dependencies','--json',str(out/'slither.json')],cwd=target)
+              report=json.loads((out/'slither.json').read_text())
+              assert report.get('success') is True,report.get('error')
+              high=[x for x in report.get('results',{}).get('detectors',[]) if x.get('impact')=='High']
+              for finding in high:print(finding['description'])
+              assert not high,'Unresolved high severity findings'
+              print('Slither: zero high severity findings; full report retained; exit='+str(result.returncode),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r04-hardening-${{ github.sha }}
+          path: artifacts/hsm-r04-hardening
+          if-no-files-found: warn

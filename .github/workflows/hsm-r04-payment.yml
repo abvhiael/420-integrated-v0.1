@@ -15,7 +15,6 @@ on:
       - 'commerce/test/**'
       - 'commerce/qualification/hsm-r04-abi.mjs'
       - 'scripts/commerce/qualify-hsm-r04.py'
-      - '.github/workflows/hsm-r04-payment.yml'
 permissions:
   contents: read
 jobs:
@@ -67,6 +66,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
       - name: Install affected Commerce dependencies
         run: |
           npm ci --prefix commerce
@@ -82,9 +84,8 @@ jobs:
           {
             npm run check --prefix commerce
             npm run lint --prefix commerce
-            cd commerce
-            node --test test/authority.test.mjs test/service.test.mjs test/com6b-dispute.test.mjs
-            cd web
+            python3 scripts/commerce/qualify-hsm-r04-commerce.py
+            cd commerce/web
             node --test test/native-pay.test.mjs test/wallet.test.mjs
             npm run build
           } 2>&1 | tee artifacts/hsm-r04-commerce/qualification.log

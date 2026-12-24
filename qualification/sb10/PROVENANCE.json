@@ -1,0 +1,40 @@
+{
+  "milestone": "SB-10",
+  "qualifiedHead": "117c6112f42080896cee31247a8fc5d5b28ce3ef",
+  "run": 51507761594,
+  "conclusion": "success",
+  "archive": "498235e2e93ada6e6413630ed0fd88b37f05ecb6",
+  "jobs": [
+    {
+      "id": 159181516186,
+      "name": "canonical",
+      "tests": 64,
+      "fuzzTests": 2,
+      "runsPerFuzz": 128,
+      "artifact": {
+        "id": 17736151559,
+        "bytes": 2767,
+        "sha256": "1351f500dd3f43d0d9680f4d41e0713247e875c7e558eed08add008e31dcacf2",
+        "gitBlob": "07b2eabfa41e6eee4b2e4a25deebe8cd9c17203f",
+        "memberChecksums": 2
+      }
+    },
+    {
+      "id": 159181515728,
+      "name": "application",
+      "walletTests": 4,
+      "actualIntegrationTests": 1,
+      "artifact": {
+        "id": 17736072460,
+        "bytes": 1749,
+        "sha256": "0a65b9f552d375517217859e24ab066d1559b955ce73203061079233655a0c33",
+        "gitBlob": "61dbc7fa90f8832a8dcd0c3c0374e2c285b70503",
+        "memberChecksums": 5
+      }
+    }
+  ],
+  "verification": "Original ZIP sizes, SHA-256, CRC, exact source.txt and complete 7-member manifest coverage verified locally; independent repository readback matched 6 Git blob identities and recalculated both original ZIP SHA-256 digests.",
+  "qualificationLimits": "The funded application-level end-to-end qualification covers PHOTO only. CAROUSEL and REEL funded settlement are verified in actual local Solidity contract tests; full application-to-chain journeys for those two types remain required before activation. The Reel upload provenance is checked in the actual integration. Wallet tests exercise four transaction-plan cases, not an actual browser Wallet round-trip. The Python reviewer was syntax-checked and its field derivation exercised by the local PHOTO journey; a standalone reviewer suite and broader browser/Wallet adversarial qualification are not claimed. The scoped integration runs the canonical-media fixture with creator rewards, not separate complete SB-04/05/06/08 regression suites. The CI immutability command refers to 006_experience.sql instead of 006_social_experience.sql; the actual migration 006 is unchanged in the candidate and must be explicitly checked in merge verification. Solidity compiler warnings were reported, not errors. Carry remaining repository coverage into SB-19/SB-20 and before activation, and real network journeys into SB-21. The governed predecessor cutover test proves behavior with fixture history; completeness of real historical source/fingerprint/usage and liability manifests, actual revoked grants and deployment bindings remain independent operational gates. Source changes after review require timely revocation/current consent and expiry; the contract cannot independently inspect private live app state. Restricted executable projects only; canonical Media composition is required for new review. No live rates, funding, registration, grants, external settlement or financial activation approved or executed.",
+  "financialActivation": false,
+  "disposition": "Owner-authorized repository closure upon verified integration."
+}

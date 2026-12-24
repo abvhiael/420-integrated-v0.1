@@ -1,0 +1,275 @@
+{
+  "schema": "420compliance-comp-r15-acceptance/v1",
+  "milestone": "COMP-R15",
+  "status": "QUALIFIED_CONTROLLED_REPOSITORY_UNIFIED_SCOPE_PENDING_MERGE",
+  "scope": "CONTINUOUS_REPOSITORY_CONTROLLED_SOURCE_TO_AUDIT",
+  "qualification": {
+    "source": "e862e45e680b1f710a5c96ee7807242f450898bc",
+    "test": "TestR15UnifiedSourceToAudit",
+    "race_enabled": true,
+    "continuous_journey": true,
+    "postgres": "separate certificate-verified disposable primaries",
+    "initial_failure": {
+      "run": 51507149128,
+      "reason": "Concrete C065ReviewConsole accessed through http.Handler; compilation failed before lifecycle execution",
+      "stages_executed": 0,
+      "retained": true
+    },
+    "corrective_run": 51510708257,
+    "stages_passed": 14,
+    "stages_required": 14,
+    "actual_doobr_receipt_verifier": "PASS",
+    "superseded_receipt_and_replay": "DENIED",
+    "archive": {
+      "commit": "93622f2dab97005d90d7420c43ea24e159c3afb8",
+      "path": "qualification/comp-r15",
+      "run": 51510834465,
+      "job": 159192040939,
+      "internal_checksums": 25,
+      "stage_digests": 14,
+      "outer_checksums": 2,
+      "independent_repository_readback": "PASS",
+      "artifacts": [
+        {
+          "run": 51507149128,
+          "artifact": 17736481251,
+          "source": "c48087a3b004fe4bd2a3da42fa678dbf3e21accc",
+          "workflow_conclusion": "failure",
+          "file": "51507149128.zip",
+          "bytes": 9472,
+          "sha256": "ec05ec0a7f4517ebc43869eef45145de2e6963dd783fc4135167d293a00f0cce",
+          "git_blob": "3118f3600eac116271c690b13fb6706da9d7b2ba",
+          "internal_checksums": 5,
+          "verified_stages": [],
+          "stage_log_markers": []
+        },
+        {
+          "run": 51510708257,
+          "artifact": 17737851450,
+          "source": "e862e45e680b1f710a5c96ee7807242f450898bc",
+          "workflow_conclusion": "success",
+          "file": "51510708257.zip",
+          "bytes": 23568,
+          "sha256": "8380895a00044998d939d8952cbe0cb33d5c18cda1a3a1d980dbf662a338d790",
+          "git_blob": "829e045e39170cc7630e0424c927f49cea78c847",
+          "internal_checksums": 20,
+          "verified_stages": [
+            {
+              "Number": 1,
+              "Name": "controlled source acquisition",
+              "Digest": "afa77f620914e7b57dd5e02806ec3d77bd0fc4ce75bdce414e405db997edf5c0"
+            },
+            {
+              "Number": 2,
+              "Name": "immutable source evidence",
+              "Digest": "e075ab1b744abb49d63b0b0605cb8e0dfbaf1eb550cb47c0f60ae2579a21700a"
+            },
+            {
+              "Number": 3,
+              "Name": "regulatory change and review queue",
+              "Digest": "37296c9065a75e9b9a0e001aa10df4617ed36d31f0e47e99212f06253d8ff8df"
+            },
+            {
+              "Number": 4,
+              "Name": "untrusted amendment proposal",
+              "Digest": "726144d3c3582da077c84ce28d45a46de9d256fe30d313c08c4c9521a651e12e"
+            },
+            {
+              "Number": 5,
+              "Name": "independent signed exact-version review",
+              "Digest": "b4a5cf321caacdef331cf7b3ca6a86f690c14c74674b48901d2e5d1929cface4"
+            },
+            {
+              "Number": 6,
+              "Name": "signed policy and atomic activation",
+              "Digest": "27d99f757868612e17fb38a07527caac0ef29039278bd23fbbf6b709646568af"
+            },
+            {
+              "Number": 7,
+              "Name": "authenticated current consumer evaluation",
+              "Digest": "6a602af92cb2417a62fc2014d78a7fc854400bf7f7fed506893ba9d014798ea1"
+            },
+            {
+              "Number": 8,
+              "Name": "actual DOOBr signed receipt verification",
+              "Digest": "69a364df96569285e5b3e5eeaa5ac885cc6565b346af99e73deeddeebf8a6f92"
+            },
+            {
+              "Number": 9,
+              "Name": "policy revocation",
+              "Digest": "3ca10c79cfd9a2f518d91ea8eb57ddda93f074a155183a44d0725e807d4c766d"
+            },
+            {
+              "Number": 10,
+              "Name": "durable consumer invalidations and acknowledgements",
+              "Digest": "048ec772935e07c0b120a26c540a96d4be22c5765a0dc5b3799bb89ea5f3af4c"
+            },
+            {
+              "Number": 11,
+              "Name": "superseded receipt and replay rejected",
+              "Digest": "c5c0397b750bf1e9c053de99ce2d874ed8f335f1567ee229b2a68ab877bc4b59"
+            },
+            {
+              "Number": 12,
+              "Name": "runtime cold restart",
+              "Digest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+            },
+            {
+              "Number": 13,
+              "Name": "authoritative state without rollback",
+              "Digest": "1178598b82a92c7015df4ea2f8398c82e3d197daa25680dd6c53f4bc07cc4b5c"
+            },
+            {
+              "Number": 14,
+              "Name": "independent case-scoped audit and source digest verification",
+              "Digest": "70dfe98f75327edbf4b018035ae89c74380dde466eb5d6725330631eea2bc6c9"
+            }
+          ],
+          "stage_log_markers": [
+            "r03_runtime_test.go:320: COMP_R15_STAGE_PASS 01 controlled source acquisition afa77f620914e7b57dd5e02806ec3d77bd0fc4ce75bdce414e405db997edf5c0",
+            "r03_runtime_test.go:322: COMP_R15_STAGE_PASS 02 immutable source evidence e075ab1b744abb49d63b0b0605cb8e0dfbaf1eb550cb47c0f60ae2579a21700a",
+            "r03_runtime_test.go:325: COMP_R15_STAGE_PASS 03 regulatory change and review queue 37296c9065a75e9b9a0e001aa10df4617ed36d31f0e47e99212f06253d8ff8df",
+            "r03_runtime_test.go:329: COMP_R15_STAGE_PASS 04 untrusted amendment proposal 726144d3c3582da077c84ce28d45a46de9d256fe30d313c08c4c9521a651e12e",
+            "r03_runtime_test.go:341: COMP_R15_STAGE_PASS 05 independent signed exact-version review b4a5cf321caacdef331cf7b3ca6a86f690c14c74674b48901d2e5d1929cface4",
+            "r03_runtime_test.go:369: COMP_R15_STAGE_PASS 06 signed policy and atomic activation 27d99f757868612e17fb38a07527caac0ef29039278bd23fbbf6b709646568af",
+            "r03_runtime_test.go:374: COMP_R15_STAGE_PASS 07 authenticated current consumer evaluation 6a602af92cb2417a62fc2014d78a7fc854400bf7f7fed506893ba9d014798ea1",
+            "r03_runtime_test.go:379: COMP_R15_STAGE_PASS 08 actual DOOBr signed receipt verification 69a364df96569285e5b3e5eeaa5ac885cc6565b346af99e73deeddeebf8a6f92",
+            "r03_runtime_test.go:382: COMP_R15_STAGE_PASS 09 policy revocation 3ca10c79cfd9a2f518d91ea8eb57ddda93f074a155183a44d0725e807d4c766d",
+            "r03_runtime_test.go:385: COMP_R15_STAGE_PASS 10 durable consumer invalidations and acknowledgements 048ec772935e07c0b120a26c540a96d4be22c5765a0dc5b3799bb89ea5f3af4c",
+            "r03_runtime_test.go:389: COMP_R15_STAGE_PASS 11 superseded receipt and replay rejected c5c0397b750bf1e9c053de99ce2d874ed8f335f1567ee229b2a68ab877bc4b59",
+            "r03_runtime_test.go:391: COMP_R15_STAGE_PASS 12 runtime cold restart 4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+            "r03_runtime_test.go:394: COMP_R15_STAGE_PASS 13 authoritative state without rollback 1178598b82a92c7015df4ea2f8398c82e3d197daa25680dd6c53f4bc07cc4b5c",
+            "r03_runtime_test.go:404: COMP_R15_STAGE_PASS 14 independent case-scoped audit and source digest verification 70dfe98f75327edbf4b018035ae89c74380dde466eb5d6725330631eea2bc6c9"
+          ]
+        }
+      ]
+    }
+  },
+  "criteria": [
+    {
+      "id": "R15-Q01",
+      "criterion": "controlled source acquisition",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "afa77f620914e7b57dd5e02806ec3d77bd0fc4ce75bdce414e405db997edf5c0",
+      "evidence": "stage-01.json"
+    },
+    {
+      "id": "R15-Q02",
+      "criterion": "immutable source evidence",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "e075ab1b744abb49d63b0b0605cb8e0dfbaf1eb550cb47c0f60ae2579a21700a",
+      "evidence": "stage-02.json"
+    },
+    {
+      "id": "R15-Q03",
+      "criterion": "regulatory change and review queue",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "37296c9065a75e9b9a0e001aa10df4617ed36d31f0e47e99212f06253d8ff8df",
+      "evidence": "stage-03.json"
+    },
+    {
+      "id": "R15-Q04",
+      "criterion": "untrusted amendment proposal",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "726144d3c3582da077c84ce28d45a46de9d256fe30d313c08c4c9521a651e12e",
+      "evidence": "stage-04.json"
+    },
+    {
+      "id": "R15-Q05",
+      "criterion": "independent signed exact-version review",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "b4a5cf321caacdef331cf7b3ca6a86f690c14c74674b48901d2e5d1929cface4",
+      "evidence": "stage-05.json"
+    },
+    {
+      "id": "R15-Q06",
+      "criterion": "signed policy and atomic activation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "27d99f757868612e17fb38a07527caac0ef29039278bd23fbbf6b709646568af",
+      "evidence": "stage-06.json"
+    },
+    {
+      "id": "R15-Q07",
+      "criterion": "authenticated current consumer evaluation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "6a602af92cb2417a62fc2014d78a7fc854400bf7f7fed506893ba9d014798ea1",
+      "evidence": "stage-07.json"
+    },
+    {
+      "id": "R15-Q08",
+      "criterion": "actual DOOBr signed receipt verification",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "69a364df96569285e5b3e5eeaa5ac885cc6565b346af99e73deeddeebf8a6f92",
+      "evidence": "stage-08.json"
+    },
+    {
+      "id": "R15-Q09",
+      "criterion": "policy revocation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "3ca10c79cfd9a2f518d91ea8eb57ddda93f074a155183a44d0725e807d4c766d",
+      "evidence": "stage-09.json"
+    },
+    {
+      "id": "R15-Q10",
+      "criterion": "durable consumer invalidations and acknowledgements",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "048ec772935e07c0b120a26c540a96d4be22c5765a0dc5b3799bb89ea5f3af4c",
+      "evidence": "stage-10.json"
+    },
+    {
+      "id": "R15-Q11",
+      "criterion": "superseded receipt and replay rejected",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "c5c0397b750bf1e9c053de99ce2d874ed8f335f1567ee229b2a68ab877bc4b59",
+      "evidence": "stage-11.json"
+    },
+    {
+      "id": "R15-Q12",
+      "criterion": "runtime cold restart",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "evidence": "stage-12.json"
+    },
+    {
+      "id": "R15-Q13",
+      "criterion": "authoritative state without rollback",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "1178598b82a92c7015df4ea2f8398c82e3d197daa25680dd6c53f4bc07cc4b5c",
+      "evidence": "stage-13.json"
+    },
+    {
+      "id": "R15-Q14",
+      "criterion": "independent case-scoped audit and source digest verification",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence_sha256": "70dfe98f75327edbf4b018035ae89c74380dde466eb5d6725330631eea2bc6c9",
+      "evidence": "stage-14.json"
+    }
+  ],
+  "boundaries": {
+    "source_and_legal_attestations": "CONTROLLED_FIXTURES",
+    "reviewer_managed_signing_identity_and_service_grants": "CONTROLLED_FIXTURES",
+    "independent_checkpoint_issuer_and_notifications_ack_transport": "CONTROLLED_FIXTURES",
+    "runtime": "ACTUAL_IN_PROCESS_HANDLERS",
+    "consumer": "ACTUAL_CURRENT_DOOBR_PYTHON_RECEIPT_VERIFIER_NOT_LIVE_TRANSPORT",
+    "historical_rm15": {
+      "archive": "47c866c076c74693af9ea0c3602f190a5d802a59",
+      "retained": "Historical same-order evidence; unchanged pins verified, current verifier directly exercised; no complete historical harness rerun"
+    },
+    "independent_external_security_legal_operational_acceptance": "OPEN",
+    "C09_C10": "OPEN",
+    "live_testnet_and_production_authorization": false
+  },
+  "ci": {
+    "original_run": 51507149128,
+    "corrective_run": 51510708257,
+    "archival_only_run": 51510834465,
+    "archive_unified_job": "SKIPPED",
+    "complete_doobr_rm15_reruns": 0
+  },
+  "closeout": {
+    "disposition": "QUALIFIED_PENDING_MERGE",
+    "next_milestone": "COMP-R16",
+    "reconciled_main": "4971b2cddd185ebada0b5badf446eb330d41ec62",
+    "production_release": false
+  }
+}

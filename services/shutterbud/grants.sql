@@ -46,3 +46,6 @@ GRANT UPDATE(state) ON shutterbud.dm_contexts TO shutterbud_runtime;
 GRANT UPDATE(hour,attempts) ON shutterbud.dm_rate TO shutterbud_runtime;
 REVOKE EXECUTE ON FUNCTION shutterbud.notice_current(text,text,text,uuid),shutterbud.queue_notice(text,text,text,uuid),shutterbud.notice_trigger() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION shutterbud.notice_current(text,text,text,uuid),shutterbud.queue_notice(text,text,text,uuid),shutterbud.notice_trigger() TO shutterbud_runtime;
+
+GRANT SELECT,INSERT ON shutterbud.reward_consent,shutterbud.reward_requests TO shutterbud_runtime;
+GRANT UPDATE(enabled,revision,changed_at) ON shutterbud.reward_consent TO shutterbud_runtime;

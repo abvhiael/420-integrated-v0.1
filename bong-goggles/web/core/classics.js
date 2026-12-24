@@ -18,7 +18,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('euchre','Euchre','4'),
   item('go-fish','Go Fish','2–4','playable','Wallet-free play.'),
   item('hearts','Hearts','4','planned','Standard four-player Hearts; local gameplay preview.'),
-  item('spades','Spades','4'),
+  item('spades','Spades','4','playable','Wallet-free browser-local practice with saved matches.'),
   item('500','500','3–4'),
   item('canasta','Canasta','2–4'),
   item('rummy','Rummy','2–4'),

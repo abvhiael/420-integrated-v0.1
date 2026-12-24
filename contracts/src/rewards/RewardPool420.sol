@@ -4,8 +4,9 @@ pragma solidity ^0.8.24;
 import "../interfaces/I420System.sol";
 import "./RewardAuthorization420.sol";
 import "./RewardCampaignRegistry420.sol";
+import "./ContributionRegistry420.sol";
 interface IOriginalFunding420 {function canFund(bytes32 id,address sponsor,uint256 amount) external view returns(bool);}
-interface IRewardFundingDistributor420 {function campaigns() external view returns(RewardCampaignRegistry420);}
+interface IRewardFundingDistributor420 {function campaigns() external view returns(RewardCampaignRegistry420);function contributions() external view returns(ContributionRegistry420);}
 
 
 contract RewardPool420 is I420System {
@@ -48,6 +49,7 @@ contract RewardPool420 is I420System {
             RewardCampaignRegistry420 campaigns=IRewardFundingDistributor420(distributor).campaigns();
             if(campaigns.originalAdmission(campaignId)!=address(0)){
                 RewardCampaignRegistry420.Campaign memory c=campaigns.campaign(campaignId);
+                if(c.appId==OriginalWorkIds420.SB&&address(IRewardFundingDistributor420(distributor).contributions().originalWork())!=campaigns.originalAdmission(campaignId))revert InvalidInput();
                 if(msg.sender!=c.sponsor||c.active||funded[campaignId]!=0||msg.value!=c.totalBudget||
                    !IOriginalFunding420(campaigns.originalAdmission(campaignId)).canFund(campaignId,msg.sender,msg.value))revert InvalidInput();
             }

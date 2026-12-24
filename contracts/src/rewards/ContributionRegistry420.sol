@@ -64,7 +64,7 @@ contract ContributionRegistry420 is I420System {
         bytes32 contentHash,
         bytes32 nonce
     ) external returns (bytes32 contributionId) {
-        if (appId == OriginalWorkIds420.SS ||
+        if (appId == OriginalWorkIds420.SS || appId == OriginalWorkIds420.SB ||
             (address(originalWork) != address(0) && OriginalWorkIds420.supported(appId, contributionType))) revert Unauthorized();
         return _publish(appId, contributionType, beneficiary, contentHash, nonce, false);
     }

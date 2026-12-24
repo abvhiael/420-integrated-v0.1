@@ -1,0 +1,40 @@
+name: SP-4 permanent local gameplay evidence archive and independent readback
+on:
+  push:
+    branches: [feat/spades-sp4-local]
+    paths: ['.github/workflows/sp4-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          sparse-checkout: |
+            qualification/sp4
+      - name: Archive exact successful local qualification and independently verify repository readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
+          get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
+          root=qualification/sp4
+          get "$api/runs/51504116854" "$root/run.json"
+          get "$api/jobs/159169548564" "$root/job.json"
+          get "$api/jobs/159169548564/logs" "$root/job.log"
+          get "$api/artifacts/17734742080" "$root/artifact.json"
+          get "$api/artifacts/17734742080/zip" "$root/original.zip"
+          python3 "$root/verify-archive.py" extract
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m "SP-4 retain original local gameplay evidence and SHA-256 manifest [skip ci]"
+          git push origin HEAD:refs/heads/feat/spades-sp4-local
+          git fetch --no-tags origin refs/heads/feat/spades-sp4-local
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 "$root/verify-archive.py" readback FETCH_HEAD

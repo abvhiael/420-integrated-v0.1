@@ -47,7 +47,7 @@ func TestSB06ActualVisualLifecycle(t *testing.T){
  seed,_:=newID();if _,e=admin.Exec("INSERT INTO shutterbud.profiles(subject,handle,display_name) VALUES($1,'legacy_sb06','Legacy')",seed);e!=nil{t.Fatal(e)}
  if e=sb.Migrate(ctx,admin);e!=nil{t.Fatal(e)}
  if e=sb.Migrate(ctx,admin);e!=nil{t.Fatal("rerun",e)}
- var versions int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&versions);e!=nil||versions!=6{t.Fatal("version ledger",versions,e)}
+ var versions int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&versions);e!=nil||versions!=7{t.Fatal("version ledger",versions,e)}
  var name string;if e=admin.QueryRow("SELECT display_name FROM shutterbud.profiles WHERE subject=$1",seed).Scan(&name);e!=nil||name!="Legacy"{t.Fatal("legacy profile lost",e)}
  grants,e:=os.ReadFile("../shutterbud/grants.sql");if e!=nil{t.Fatal(e)}
  if _,e=admin.ExecContext(ctx,string(grants));e!=nil{t.Fatal(e)}

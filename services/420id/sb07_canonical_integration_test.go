@@ -34,7 +34,9 @@ import (
 )
 type sb07Transport func(*http.Request)(*http.Response,error)
 func(f sb07Transport)RoundTrip(r *http.Request)(*http.Response,error){return f(r)}
-func TestSB07ActualCanonicalMedia(t *testing.T){
+func TestSB07ActualCanonicalMedia(t *testing.T){sb07CanonicalMedia(t,false)}
+func TestSB10ActualCreatorRewards(t *testing.T){sb07CanonicalMedia(t,true)}
+func sb07CanonicalMedia(t *testing.T,withRewards bool){
  ctx:=context.Background();centralDB:=sessionDB(t)
  admin,e:=sql.Open("postgres",os.Getenv("SB03_OPERATOR_DSN"));if e!=nil{t.Fatal(e)};defer admin.Close()
  runtime,e:=sql.Open("postgres",os.Getenv("SB03_RUNTIME_DSN"));if e!=nil{t.Fatal(e)};defer runtime.Close()
@@ -52,10 +54,13 @@ func TestSB07ActualCanonicalMedia(t *testing.T){
  v4,e:=os.ReadFile("../shutterbud/migrations/004_visual.sql");if e!=nil{t.Fatal(e)}
  if _,e=admin.ExecContext(ctx,string(v4));e!=nil{t.Fatal(e)}
  if _,e=admin.Exec("INSERT INTO shutterbud.schema_versions(version,sha256) VALUES(4,$1)",fmt.Sprintf("%x",sha256.Sum256(v4)));e!=nil{t.Fatal(e)}
+ if withRewards{for j,path:=range []string{"../shutterbud/migrations/005_canonical_media.sql","../shutterbud/migrations/006_social_experience.sql"}{raw,e:=os.ReadFile(path);if e!=nil{t.Fatal(e)};if _,e=admin.ExecContext(ctx,string(raw));e!=nil{t.Fatal(e)};if _,e=admin.Exec("INSERT INTO shutterbud.schema_versions(version,sha256) VALUES($1,$2)",j+5,fmt.Sprintf("%x",sha256.Sum256(raw)));e!=nil{t.Fatal(e)}}}
  seed,_:=newID();if _,e=admin.Exec("INSERT INTO shutterbud.profiles(subject,handle,display_name) VALUES($1,'legacy_sb07','Legacy')",seed);e!=nil{t.Fatal(e)}
+ if withRewards{legacyRoot,_:=newID();if _,e=admin.Exec("INSERT INTO shutterbud.posts(id,owner) VALUES($1,$2)",legacyRoot,seed);e!=nil{t.Fatal(e)};if _,e=admin.Exec("INSERT INTO shutterbud.post_images(post_id,slot,content) VALUES($1,1,decode('01','hex'))",legacyRoot);e!=nil{t.Fatal(e)}}
  if e=sb.Migrate(ctx,admin);e!=nil{t.Fatal(e)}
+ if withRewards{var old bool;if e=admin.QueryRow("SELECT EXISTS(SELECT 1 FROM shutterbud.post_images WHERE original_sha256 IS NULL AND normalized_sha256 IS NULL)").Scan(&old);e!=nil||!old{t.Fatal("legacy provenance incorrectly backfilled",e)}}
  if e=sb.Migrate(ctx,admin);e!=nil{t.Fatal("rerun",e)}
- var versions int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&versions);e!=nil||versions!=6{t.Fatal("version ledger",versions,e)}
+ var versions int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&versions);e!=nil||versions!=7{t.Fatal("version ledger",versions,e)}
  var name string;if e=admin.QueryRow("SELECT display_name FROM shutterbud.profiles WHERE subject=$1",seed).Scan(&name);e!=nil||name!="Legacy"{t.Fatal("legacy profile lost",e)}
  grants,e:=os.ReadFile("../shutterbud/grants.sql");if e!=nil{t.Fatal(e)}
  if _,e=admin.ExecContext(ctx,string(grants));e!=nil{t.Fatal(e)}
@@ -126,14 +131,14 @@ func TestSB07ActualCanonicalMedia(t *testing.T){
  if e=sb.EnableCanonicalMedia(ctx,admin);e!=nil{t.Fatal(e)}
  if _,e=admin.Exec("UPDATE shutterbud.canonical_media_policy SET required=false WHERE singleton");e==nil{t.Fatal("canonical policy downgrade allowed")}
  if _,e=sb.New(ctx,runtime,g);e==nil{t.Fatal("canonical gate allowed restricted fallback")}
- const wallet="0x1111111111111111111111111111111111111111"
+ wallet:="0x1111111111111111111111111111111111111111";chainID:=uint64(420);if withRewards{wallet=walletTestKey(t).Address();chainID=31337}
  var revoked,wrongApp,wrongWallet atomic.Bool
  serviceToken:=strings.Repeat("s",40)
  issuer:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   if r.Method!="POST"||r.URL.Path!="/introspect"||r.Header.Get("Authorization")!="Bearer "+serviceToken{http.Error(w,"forbidden",403);return}
   var req map[string]string;if json.NewDecoder(r.Body).Decode(&req)!=nil||req["token"]!="media-fixture"||req["audience"]!="420/service/media/v1"||req["application"]!="shutterbud"{http.Error(w,"forbidden",403);return}
   app:="shutterbud";if wrongApp.Load(){app="smoke-signals"};wa:=wallet;if wrongWallet.Load(){wa="0x2222222222222222222222222222222222222222"}
-  _=json.NewEncoder(w).Encode(map[string]any{"active":!revoked.Load(),"revoked":revoked.Load(),"walletVerified":true,"audience":"420/service/media/v1","application":app,"sessionId":"fixture-session","actor":actor,"wallet":wa,"chainId":420,"network":"fixture","expiresAt":time.Now().Add(time.Minute),"capabilities":[]string{"media.shutterbud","media.upload","media.read","media.retire"}})
+  _=json.NewEncoder(w).Encode(map[string]any{"active":!revoked.Load(),"revoked":revoked.Load(),"walletVerified":true,"audience":"420/service/media/v1","application":app,"sessionId":"fixture-session","actor":actor,"wallet":wa,"chainId":chainID,"network":"fixture","expiresAt":time.Now().Add(time.Minute),"capabilities":[]string{"media.shutterbud","media.upload","media.read","media.retire"}})
  }));defer issuer.Close()
  verifier,e:=security.NewShutterBudMediaSessionVerifier(issuer.URL+"/introspect",serviceToken,issuer.Client());if e!=nil{t.Fatal(e)}
  type providerState struct{v media.CanonicalShutterBud;rt *storage.Runtime;retired,failed,rights *atomic.Bool;bytes []byte}
@@ -144,7 +149,7 @@ func TestSB07ActualCanonicalMedia(t *testing.T){
   if substitute.Load(){v:=p.v;v.Transport.Placement.Object.ManifestID="0x"+strings.Repeat("7",64);return v,nil}
   return p.v,nil
  }
- cfg:=sb.CanonicalMediaConfig{Verifier:verifier,ChainID:420,Network:"fixture",ScanDB:os.Getenv("SB07_SCAN_DB"),Resolve:resolve}
+ cfg:=sb.CanonicalMediaConfig{Verifier:verifier,ChainID:chainID,Network:"fixture",ScanDB:os.Getenv("SB07_SCAN_DB"),Resolve:resolve}
  h,e=sb.NewWithCanonicalMedia(ctx,runtime,g,cfg);if e!=nil{t.Fatal(e)}
  type obj map[string]any
  uid:=func()string{t.Helper();id,e:=newID();if e!=nil{t.Fatal(e)};return id}
@@ -214,6 +219,18 @@ func TestSB07ActualCanonicalMedia(t *testing.T){
  if w:=call("GET",pub+"posts/"+post+"/image/1",b,"");w.Code!=200||!bytes.Equal(w.Body.Bytes(),targets[main].bytes){t.Fatal("app-authorized viewer delivery",w.Code)}
  targets[main].rights.Store(false);want(call("GET",pub+"posts/"+post+"/image/1",b,""),503);targets[main].rights.Store(true)
  if _,e=runtime2.Exec("UPDATE shutterbud.canonical_media SET sha256=$1 WHERE id=$2",strings.Repeat("0",64),main);e==nil{t.Fatal("immutable journal digest writable")}
+ if withRewards{
+  // Link an actual 420ID EOA on the disposable reward network using a
+  // signed one-use challenge; the fixture private key never reaches app code.
+  manager,e:=NewWalletLinkManager(central.sessions,31337,nil);if e!=nil{t.Fatal(e)}
+  bind:=mustRandom(t);key:=walletTestKey(t);challenge,e:=manager.Begin(ctx,source.Token,key.Address(),"eoa",true,bind);if e!=nil{t.Fatal(e)}
+  if _,e=manager.Complete(ctx,source.Token,challenge.ChallengeID,walletTestSign(t,key,challenge.Message),bind);e!=nil{t.Fatal(e)}
+  var accountID,linked string;var created int64
+  if e=centralDB.QueryRow("SELECT a.id::text,w.wallet_address FROM account420.app_subjects s JOIN account420.accounts a ON a.id=s.account_id JOIN account420.wallet_links w ON w.account_id=a.id WHERE s.app_id='shutterbud' AND s.subject_id=$1 AND w.chain_id=31337 AND w.unlinked_at IS NULL",actor).Scan(&accountID,&linked);e!=nil||linked!=wallet{t.Fatal("actual linked beneficiary",e)}
+  if _,e=centralDB.Exec("UPDATE account420.accounts SET created_at=clock_timestamp()-interval '8 days' WHERE id=$1",accountID);e!=nil{t.Fatal(e)}
+  if e=centralDB.QueryRow("SELECT extract(epoch FROM created_at)::bigint FROM account420.accounts WHERE id=$1",accountID).Scan(&created);e!=nil{t.Fatal(e)}
+  sb10RewardJourney(t,h,admin,call,a,b,post,actor,accountID,linked,created,photo,targets[main].rights)
+ }
  // Real Reel, normalized upload, three canonical renditions, range delivery.
  reel:=uid();command(a,"visual","create",obj{"id":reel,"kind":"reel","audience":"public","caption":"Canonical Reel"},200)
  path:=filepath.Join(t.TempDir(),"vertical.webm");if out,e:=exec.Command("ffmpeg","-nostdin","-v","error","-f","lavfi","-i","color=c=blue:s=400x720:r=15","-t","2","-c:v","libvpx","-threads","1","-an","-f","webm",path).CombinedOutput();e!=nil{t.Fatal(e,string(out))}
@@ -221,6 +238,7 @@ func TestSB07ActualCanonicalMedia(t *testing.T){
  up:=uid();command(a,"visual","upload",obj{"id":up,"visual":reel,"slot":1,"mime":"video/webm","total":len(clip),"sha256":fmt.Sprintf("%x",sha256.Sum256(clip)),"alt":"Blue video","captions":"WEBVTT\n\n00:00.000 --> 00:01.000\n[Silent blue frame]\n"},200)
  for offset:=0;offset<len(clip);{end:=offset+512*1024;if end>len(clip){end=len(clip)};q:=httptest.NewRequest("PUT",sb.Origin+vis+"uploads/"+up,bytes.NewReader(clip[offset:end]));q.Header.Set("Origin",sb.Origin);q.Header.Set("Content-Type","application/octet-stream");q.Header.Set("Upload-Offset",strconv.Itoa(offset));q.AddCookie(a);w:=httptest.NewRecorder();h.ServeHTTP(w,q);want(w,200);offset=end}
  want(call("POST",vis+"uploads/"+up+"/finish",a,""),200)
+ if withRewards{var raw,norm string;if e=admin.QueryRow("SELECT original_sha256,normalized_sha256 FROM shutterbud.visual_frames WHERE visual_id=$1",reel).Scan(&raw,&norm);e!=nil||raw!=fmt.Sprintf("%x",sha256.Sum256(clip))||len(norm)!=64{t.Fatal("Reel original provenance",e)}}
  command(a,"visual","publish",obj{"visual":reel},409)
  op("POST","visual/"+reel+"/1/stage",a,"",200)
  videos:=register(reel);if len(videos)!=3{t.Fatal("missing adaptive rendition",videos)}

@@ -172,6 +172,14 @@ await publishGoArt(root,out);
 await writeFile(resolve(out,'core/go-engine.js'),compactGoEngine(await readFile(resolve(root,'core/go-engine.js'),'utf8')));
 await publishMahjongArt(root,out);
 await publishSpadesArt(root,out);
+// Dedicated wallet-free shell and route-scoped offline cache. Version the cache with the actual published sources.
+const spLocalDir=resolve(out,'games/spades/play');
+await mkdir(spLocalDir,{recursive:true});
+await cp(resolve(root,'core/spades-local-page.html'),resolve(spLocalDir,'index.html'));
+const spCacheHash=createHash('sha256');
+for(const name of ['spades-local-entry.js','spades-local-ui.js','spades-local.js','spades-local-page.html','spades-local-sw.js','spades-tabletop.js','spades-match.js','spades-deck.js','spades-bidding.js','spades-trick.js','spades-score.js','spades-settlement.js','spades-art.js','spades.css','spades-art.json'])spCacheHash.update(await readFile(resolve(root,'core',name)));
+const spWorker=(await readFile(resolve(root,'core/spades-local-sw.js'),'utf8')).replace('bonggoggles-spades-local-v1','bonggoggles-spades-local-'+spCacheHash.digest('hex').slice(0,24));
+await writeFile(resolve(spLocalDir,'sw.js'),spWorker);
 await cp(resolve(root,'go-fish.css'),resolve(out,'go-fish.css'));
 await cp(resolve(root,'hearts.css'),resolve(out,'hearts.css'));
 await cp(resolve(root,'go.css'),resolve(out,'go.css'));

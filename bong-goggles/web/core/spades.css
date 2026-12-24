@@ -107,3 +107,10 @@
 .sp-review-cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .sp-review-cards .sp-card,.sp-review-plays .sp-card{width:100%;max-width:58px;height:auto;display:block;margin:auto}
 @media(max-width:600px){.sp-settlement-scores,.sp-settlement-hands,.sp-settlement-tricks{grid-template-columns:minmax(0,1fr)}.sp-settlement-team dl{font-size:.82rem}.sp-settlement nav button{flex:1 1 80px}.sp-settlement-team,.sp-settlement-hands section,.sp-settlement-tricks li{padding:8px}}
+
+/* SP-4 standalone local route, presentation-only arrangement and accessible settings. */
+body.sp-local-page{margin:0;background:#25140f;color:#fff1d6}
+.sp-tabletop select{font:inherit;max-width:100%;padding:6px;background:#302016;color:#fff1d6;border:1px solid #c59a50;border-radius:5px}
+.sp-local-page [data-sp-save-status],.sp-local-page [data-sp-offline-status]{margin:0 auto;padding:8px;overflow-wrap:anywhere}
+
+.sp-fullscreen [data-sp-restart]{font:inherit;color:#fff1d6;background:#302016;border:1px solid #c59a50;border-radius:5px;padding:6px 12px;cursor:pointer}.sp-fullscreen [data-sp-save-status]{margin:0 0 4px}

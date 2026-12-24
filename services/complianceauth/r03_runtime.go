@@ -104,7 +104,7 @@ func r03Assets(dir string)(map[string]r03Asset,error){
  "jurisdiction-british-columbia.html":"text/html; charset=utf-8","jurisdiction-federal.html":"text/html; charset=utf-8","jurisdiction-vancouver.html":"text/html; charset=utf-8",
  "rule-bc-delivery.html":"text/html; charset=utf-8","rule-bc-travel.html":"text/html; charset=utf-8","rule-federal-product.html":"text/html; charset=utf-8","rule-vancouver-business.html":"text/html; charset=utf-8",
  "topic-business.html":"text/html; charset=utf-8","topic-delivery.html":"text/html; charset=utf-8","topic-product.html":"text/html; charset=utf-8","topic-travel.html":"text/html; charset=utf-8",
- "logo-mark.svg":"image/svg+xml","logo-wordmark.svg":"image/svg+xml","scenarios-ui.js":"text/javascript; charset=utf-8","scenarios.js":"text/javascript; charset=utf-8","styles.css":"text/css; charset=utf-8",
+ "logo-mark.svg":"image/svg+xml","logo-wordmark.svg":"image/svg+xml","guidance-ui.js":"text/javascript; charset=utf-8","scenarios-ui.js":"text/javascript; charset=utf-8","scenarios.js":"text/javascript; charset=utf-8","styles.css":"text/css; charset=utf-8",
  }
  assets:=map[string]r03Asset{}
  for name,kind:=range files{

@@ -1,0 +1,333 @@
+{
+  "records": [
+    {
+      "kind": "pay-sdk",
+      "run": 51664392452,
+      "job": 159701163855,
+      "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+      "conclusion": "success"
+    },
+    {
+      "kind": "swap-binding",
+      "run": 51664392443,
+      "job": 159701164349,
+      "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+      "conclusion": "success",
+      "artifact": 17799818052,
+      "sha256": "244ac68b1e631ed40996cd27318c5f92b371a8cb3e2976f9d52f8679650c0626",
+      "git_blob": "5f088c25569af170873e11ff14bfdc84b07c06e5"
+    },
+    {
+      "kind": "initial-ci-policy",
+      "run": 51664392463,
+      "job": 159701164399,
+      "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+      "conclusion": "failure"
+    },
+    {
+      "kind": "unrelated-liftd",
+      "run": 51664392545,
+      "job": 159701164566,
+      "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+      "conclusion": "failure"
+    },
+    {
+      "kind": "policy-consumer-corrective",
+      "run": 51665065651,
+      "job": 159703386464,
+      "head_sha": "2ca78e0a2dee0eaa14be49532b3be7dce1f5500a",
+      "conclusion": "success",
+      "artifact": 17800746091,
+      "sha256": "e525feded854f5eddf2902b1805e2e6221558c4937e130748314e39a0f83895e",
+      "git_blob": "56f25e02e862e4dc584d91346b4c478794260e65"
+    },
+    {
+      "kind": "ci-policy-pr",
+      "run": 51665076977,
+      "job": 159703425146,
+      "head_sha": "2ca78e0a2dee0eaa14be49532b3be7dce1f5500a",
+      "conclusion": "success"
+    }
+  ],
+  "workflow_accountability": [
+    {
+      "run": 51664392434,
+      "name": "Pay native invoice checkout qualification",
+      "conclusion": "cancelled",
+      "jobs": [
+        {
+          "name": "native-checkout",
+          "conclusion": "cancelled"
+        }
+      ]
+    },
+    {
+      "run": 51664392719,
+      "name": "Pay merchant invoice builder qualification",
+      "conclusion": "cancelled",
+      "jobs": [
+        {
+          "name": "invoice-builder",
+          "conclusion": "cancelled"
+        }
+      ]
+    },
+    {
+      "run": 51664392444,
+      "name": "420Registry REG-AUDIT-4",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "qualify",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 51665076558,
+      "name": "BG Backgammon dependency qualification",
+      "conclusion": "cancelled",
+      "jobs": [
+        {
+          "name": "scope-art / classify",
+          "conclusion": "success"
+        },
+        {
+          "name": "scope-backend / classify",
+          "conclusion": "success"
+        },
+        {
+          "name": "scope-ai / classify",
+          "conclusion": "success"
+        },
+        {
+          "name": "scope-integration / classify",
+          "conclusion": "success"
+        },
+        {
+          "name": "scope-rules / classify",
+          "conclusion": "success"
+        },
+        {
+          "name": "scope-frontend / classify",
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "integration",
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "art",
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "rules",
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "backend",
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "ai",
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "frontend",
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "qualification-summary",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "run": 51664583169,
+      "name": "HSM-R04 cancel redundant or unrelated PR qualification",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "cancel-only",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 51665263298,
+      "name": "HSM-R04 cancel unrelated Backgammon PR run",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "cancel-only",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 51665065551,
+      "name": "420Bet Dice Client",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "hsm-r04-dice-scope",
+          "conclusion": "success"
+        },
+        {
+          "name": "hsm-r03-scope",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "hsm-r04-scope",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "content-scope",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "typecheck",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run": 51665076446,
+      "name": "420ResourceProtocol Audit Qualification",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "hsm-r04-scope / scope",
+          "conclusion": "success"
+        },
+        {
+          "name": "hsm-r03-scope",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "dependency-scope",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "resource-storage",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "resource-runtime-sdk",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "resource-security",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "resource-contract-core",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run": 51665076375,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "hsm-r04-scope / scope",
+          "conclusion": "success"
+        },
+        {
+          "name": "hsm-r03-scope",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "dependency-scope",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "runtime",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "custody",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run": 51665076501,
+      "name": "Pay native invoice checkout qualification",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "hsm-r04-scope / scope",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-checkout",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run": 51665077165,
+      "name": "Pay merchant invoice builder qualification",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "hsm-r04-scope / scope",
+          "conclusion": "success"
+        },
+        {
+          "name": "invoice-builder",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run": 51665076935,
+      "name": "420Swap SWAP-AUDIT-7 Deployment Binding",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "hsm-r04-scope / scope",
+          "conclusion": "success"
+        },
+        {
+          "name": "deployment-binding",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run": 51665076493,
+      "name": "PAY-APP shared SDK qualification",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "hsm-r04-scope / scope",
+          "conclusion": "success"
+        },
+        {
+          "name": "pay-sdk",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run": 51665076527,
+      "name": "420Token deployment rehearsal \u2014 unsigned V4 local",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "hsm-r04-scope / scope",
+          "conclusion": "success"
+        },
+        {
+          "name": "deployment",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  ],
+  "scope": "LIFTd broad suite failed on unchanged eligibility pickup-confirmation fixture and absent Registry R04_CONTRACT_OUT; relevant Pay/Wallet consumer compatibility passed 10/10. Native/invoice duplicate runs and unrelated Backgammon cancelled. Registry namespace passed. CI policy guard corrected with exact retained Explorer job normalization; all six unit tests and inventory verifier passed. No original HSM-R04 qualified inputs changed."
+}

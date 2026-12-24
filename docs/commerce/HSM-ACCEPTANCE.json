@@ -763,7 +763,64 @@
             "member_count": 6
           }
         ],
-        "archive_run": 51663967007
+        "archive_run": 51663967007,
+        "supplemental": {
+          "pay_sdk_tests": 18,
+          "swap_binding_tests": 1,
+          "wallet_pay_consumer_tests": 10,
+          "ci_policy_unit_tests": 6,
+          "records": [
+            {
+              "kind": "pay-sdk",
+              "run": 51664392452,
+              "job": 159701163855,
+              "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+              "conclusion": "success"
+            },
+            {
+              "kind": "swap-binding",
+              "run": 51664392443,
+              "job": 159701164349,
+              "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+              "conclusion": "success",
+              "artifact": 17799818052,
+              "sha256": "244ac68b1e631ed40996cd27318c5f92b371a8cb3e2976f9d52f8679650c0626",
+              "git_blob": "5f088c25569af170873e11ff14bfdc84b07c06e5"
+            },
+            {
+              "kind": "initial-ci-policy",
+              "run": 51664392463,
+              "job": 159701164399,
+              "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+              "conclusion": "failure"
+            },
+            {
+              "kind": "unrelated-liftd",
+              "run": 51664392545,
+              "job": 159701164566,
+              "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+              "conclusion": "failure"
+            },
+            {
+              "kind": "policy-consumer-corrective",
+              "run": 51665065651,
+              "job": 159703386464,
+              "head_sha": "2ca78e0a2dee0eaa14be49532b3be7dce1f5500a",
+              "conclusion": "success",
+              "artifact": 17800746091,
+              "sha256": "e525feded854f5eddf2902b1805e2e6221558c4937e130748314e39a0f83895e",
+              "git_blob": "56f25e02e862e4dc584d91346b4c478794260e65"
+            },
+            {
+              "kind": "ci-policy-pr",
+              "run": 51665076977,
+              "job": 159703425146,
+              "head_sha": "2ca78e0a2dee0eaa14be49532b3be7dce1f5500a",
+              "conclusion": "success"
+            }
+          ],
+          "archive": "qualification/hsm-r04/pr-closeout/"
+        }
       },
       "closeout": "Effective only on verified authorized merge. Original failures preserved and corrective evidence qualified; diagnostic review does not claim zero raw Slither findings. V4 unsigned and live release disabled. No pre-existing deployed state migration or live settlement asserted."
     },

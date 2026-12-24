@@ -17,3 +17,7 @@ Exact Pay source closure and resident source blobs reconciled without replacing 
 ## Permanent evidence and CI
 
 Seven original ZIP files, including both failed workflow jobs, are archived with complete job logs, run/job/artifact metadata, member hashes and repository-wide archive checksum manifest under `qualification/hsm-r04/`. The Dice dependency gate passed and its implementation job was skipped. Only affected Pay/Market/Commerce security and V4 qualification is reused at exact source identity; ordinary workflow qualification remains required for unrelated changes. HSM-R05 retains its distinct refund/cancellation scope.
+
+## Supplemental PR closeout
+
+Pay SDK 18/18, Swap deployment binding 1/1, affected LIFTd Pay/Wallet consumer 10/10 and CI-policy unit tests 6/6 passed. Exact Explorer scope normalization preserved the entire retained job and post-merge trigger; CI policy inventory passed. Original redundant native checkout and invoice-builder PR runs and unrelated Backgammon run were cancelled. Broad LIFTd run had two failures in unchanged eligibility and missing Registry artifacts; not claimed as passing and not part of HSM-R04. Supplemental raw logs, run/job metadata and verified ZIPs are retained in `qualification/hsm-r04/pr-closeout/`. Core 180 test count is unchanged.

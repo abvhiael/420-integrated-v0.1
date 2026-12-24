@@ -1,0 +1,1775 @@
+﻿2026-12-24T20:47:48.7598388Z Current runner version: '2.338.2'
+2026-12-24T20:47:48.7625372Z ##[group]Runner Image Provisioner
+2026-12-24T20:47:48.7626280Z Hosted Compute Agent
+2026-12-24T20:47:48.7626924Z Version: 20261207.648
+2026-12-24T20:47:48.7627571Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T20:47:48.7628293Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T20:47:48.7629032Z Worker ID: {21f74005-53b3-48b9-a3f6-099648896cab}
+2026-12-24T20:47:48.7629801Z Region: northcentralus
+2026-12-24T20:47:48.7630355Z Cloud: Azure
+2026-12-24T20:47:48.7630956Z ##[endgroup]
+2026-12-24T20:47:48.7632464Z ##[group]Operating System
+2026-12-24T20:47:48.7633241Z Ubuntu
+2026-12-24T20:47:48.7633997Z 26.04.1
+2026-12-24T20:47:48.7634509Z LTS
+2026-12-24T20:47:48.7635100Z ##[endgroup]
+2026-12-24T20:47:48.7635645Z ##[group]Runner Image
+2026-12-24T20:47:48.7636286Z Image: ubuntu-26.04
+2026-12-24T20:47:48.7636908Z Version: 20261214.36.1
+2026-12-24T20:47:48.7638240Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T20:47:48.7639743Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T20:47:48.7640756Z ##[endgroup]
+2026-12-24T20:47:48.7641964Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T20:47:48.7644591Z Contents: read
+2026-12-24T20:47:48.7645234Z Metadata: read
+2026-12-24T20:47:48.7645798Z ##[endgroup]
+2026-12-24T20:47:48.7648499Z Secret source: Actions
+2026-12-24T20:47:48.7649467Z Cache mode: write
+2026-12-24T20:47:48.7650283Z Prepare workflow directory
+2026-12-24T20:47:48.8144419Z Prepare all required actions
+2026-12-24T20:47:48.8220511Z Getting action download info
+2026-12-24T20:47:49.1422110Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-24T20:47:49.2760702Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-24T20:47:49.4024219Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-24T20:47:49.7658181Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-24T20:47:50.0517337Z Complete job name: domain-foundation
+2026-12-24T20:47:50.1414653Z ##[group]Checking docker version
+2026-12-24T20:47:50.1429018Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-24T20:47:51.6785169Z '1.54'
+2026-12-24T20:47:51.6807463Z Docker daemon API version: '1.54'
+2026-12-24T20:47:51.6808279Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-24T20:47:51.7431668Z '1.54'
+2026-12-24T20:47:51.7449935Z Docker client API version: '1.54'
+2026-12-24T20:47:51.7456431Z ##[endgroup]
+2026-12-24T20:47:51.7459169Z ##[group]Clean up resources from previous jobs
+2026-12-24T20:47:51.7465069Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=317ec3"
+2026-12-24T20:47:52.0733033Z ##[command]/usr/bin/docker network prune --force --filter "label=317ec3"
+2026-12-24T20:47:52.1369382Z ##[endgroup]
+2026-12-24T20:47:52.1369848Z ##[group]Create local container network
+2026-12-24T20:47:52.1380510Z ##[command]/usr/bin/docker network create --label 317ec3 github_network_90e777a8701d4a09a9d92ea857824643
+2026-12-24T20:47:52.1880459Z 59b20fde1b675a6547b5828b0f7626b7e4bc6453deb4b30bf300f74b65b224f4
+2026-12-24T20:47:52.1902932Z ##[endgroup]
+2026-12-24T20:47:52.1927403Z ##[group]Starting postgres service container
+2026-12-24T20:47:52.1948264Z ##[command]/usr/bin/docker pull postgres:16
+2026-12-24T20:47:52.6398636Z 16: Pulling from library/postgres
+2026-12-24T20:47:52.7782204Z 95e67d9a68c4: Pulling fs layer
+2026-12-24T20:47:52.7788737Z 2189c7097eed: Pulling fs layer
+2026-12-24T20:47:52.7793341Z d80ce70e3038: Pulling fs layer
+2026-12-24T20:47:52.7793974Z 3bf7f1cb790c: Pulling fs layer
+2026-12-24T20:47:52.7794494Z fb4ee8d51eaf: Pulling fs layer
+2026-12-24T20:47:52.7794944Z 0347c1bf629e: Pulling fs layer
+2026-12-24T20:47:52.7795425Z c00221385dfd: Pulling fs layer
+2026-12-24T20:47:52.7795834Z 7180a4f6598d: Pulling fs layer
+2026-12-24T20:47:52.7797678Z bae90a3284fe: Pulling fs layer
+2026-12-24T20:47:52.7797966Z dac87e3a267d: Pulling fs layer
+2026-12-24T20:47:52.7798245Z 457ef333867d: Pulling fs layer
+2026-12-24T20:47:52.7798497Z 1ad96e3d26bb: Pulling fs layer
+2026-12-24T20:47:52.7798746Z 46f3d694b4cd: Pulling fs layer
+2026-12-24T20:47:52.9126433Z 0347c1bf629e: Download complete
+2026-12-24T20:47:52.9163075Z c00221385dfd: Download complete
+2026-12-24T20:47:52.9165070Z 7180a4f6598d: Download complete
+2026-12-24T20:47:52.9166038Z bae90a3284fe: Download complete
+2026-12-24T20:47:52.9177927Z fb4ee8d51eaf: Download complete
+2026-12-24T20:47:52.9193578Z 46f3d694b4cd: Download complete
+2026-12-24T20:47:52.9205435Z dac87e3a267d: Download complete
+2026-12-24T20:47:52.9215177Z 2189c7097eed: Download complete
+2026-12-24T20:47:52.9219800Z d80ce70e3038: Download complete
+2026-12-24T20:47:53.0141892Z 1ad96e3d26bb: Download complete
+2026-12-24T20:47:53.0145529Z 3bf7f1cb790c: Download complete
+2026-12-24T20:47:53.1163078Z 95e67d9a68c4: Download complete
+2026-12-24T20:47:53.1164218Z 5287383d8b49: Download complete
+2026-12-24T20:47:53.1167723Z 4e75b22f1d8a: Download complete
+2026-12-24T20:47:53.5121442Z 457ef333867d: Download complete
+2026-12-24T20:47:53.9124552Z 0347c1bf629e: Pull complete
+2026-12-24T20:47:53.9275463Z 95e67d9a68c4: Pull complete
+2026-12-24T20:47:54.1230171Z dac87e3a267d: Pull complete
+2026-12-24T20:47:54.1264969Z 1ad96e3d26bb: Pull complete
+2026-12-24T20:47:54.3175357Z fb4ee8d51eaf: Pull complete
+2026-12-24T20:47:54.3191649Z 46f3d694b4cd: Pull complete
+2026-12-24T20:47:54.3216980Z d80ce70e3038: Pull complete
+2026-12-24T20:47:54.3234072Z 3bf7f1cb790c: Pull complete
+2026-12-24T20:47:56.3115334Z c00221385dfd: Pull complete
+2026-12-24T20:47:56.3131068Z 7180a4f6598d: Pull complete
+2026-12-24T20:47:56.3166311Z bae90a3284fe: Pull complete
+2026-12-24T20:47:56.3184104Z 2189c7097eed: Pull complete
+2026-12-24T20:47:56.3195814Z 457ef333867d: Pull complete
+2026-12-24T20:47:56.3209757Z Digest: sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+2026-12-24T20:47:56.3211048Z Status: Downloaded newer image for postgres:16
+2026-12-24T20:47:56.3217210Z docker.io/library/postgres:16
+2026-12-24T20:47:56.3313366Z ##[command]/usr/bin/docker create --name e702ade46bc84767b7d5f016d3cd6446_postgres16_cb8c6c --label 317ec3 --network github_network_90e777a8701d4a09a9d92ea857824643 --network-alias postgres -p 5432:5432 --health-cmd "pg_isready -U postgres -d liftd_qualification" --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_USER=postgres" -e "POSTGRES_PASSWORD=postgres" -e "POSTGRES_DB=liftd_qualification" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+2026-12-24T20:47:58.3071287Z 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582
+2026-12-24T20:47:58.3101205Z ##[command]/usr/bin/docker start 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582
+2026-12-24T20:47:59.1723622Z 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582
+2026-12-24T20:47:59.1750178Z ##[command]/usr/bin/docker ps --all --filter id=562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-24T20:47:59.2080637Z 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582 Up Less than a second (health: starting)
+2026-12-24T20:47:59.2113524Z ##[command]/usr/bin/docker port 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582
+2026-12-24T20:47:59.2337553Z 5432/tcp -> 0.0.0.0:5432
+2026-12-24T20:47:59.2338270Z 5432/tcp -> [::]:5432
+2026-12-24T20:47:59.2412815Z ##[endgroup]
+2026-12-24T20:47:59.2423372Z ##[group]Waiting for all services to be ready
+2026-12-24T20:47:59.2437267Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582
+2026-12-24T20:47:59.2604745Z starting
+2026-12-24T20:47:59.2638317Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-24T20:48:01.2647857Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582
+2026-12-24T20:48:01.2811105Z starting
+2026-12-24T20:48:01.2829367Z postgres service is starting, waiting 3 seconds before checking again.
+2026-12-24T20:48:05.1458112Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582
+2026-12-24T20:48:05.1726106Z healthy
+2026-12-24T20:48:05.1750527Z postgres service is healthy.
+2026-12-24T20:48:05.1751478Z ##[endgroup]
+2026-12-24T20:48:05.2081603Z ##[group]Run actions/checkout@v4
+2026-12-24T20:48:05.2082183Z with:
+2026-12-24T20:48:05.2082409Z   persist-credentials: false
+2026-12-24T20:48:05.2082709Z   ref: a99171b42bafd2b00aedead3932b1664d6c6d5ad
+2026-12-24T20:48:05.2083027Z   repository: abvhiael/420-integrated-v0.1
+2026-12-24T20:48:05.2085944Z   token: ***
+2026-12-24T20:48:05.2086170Z   ssh-strict: true
+2026-12-24T20:48:05.2086375Z   ssh-user: git
+2026-12-24T20:48:05.2086562Z   clean: true
+2026-12-24T20:48:05.2086771Z   sparse-checkout-cone-mode: true
+2026-12-24T20:48:05.2087034Z   fetch-depth: 1
+2026-12-24T20:48:05.2087234Z   fetch-tags: false
+2026-12-24T20:48:05.2087440Z   show-progress: true
+2026-12-24T20:48:05.2087653Z   lfs: false
+2026-12-24T20:48:05.2087838Z   submodules: false
+2026-12-24T20:48:05.2088044Z   set-safe-directory: true
+2026-12-24T20:48:05.2088292Z   allow-unsafe-pr-checkout: false
+2026-12-24T20:48:05.2088755Z env:
+2026-12-24T20:48:05.2089206Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:48:05.2089579Z ##[endgroup]
+2026-12-24T20:48:05.3189116Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-24T20:48:05.3191106Z ##[group]Getting Git version info
+2026-12-24T20:48:05.3191834Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-24T20:48:05.3192943Z [command]/usr/bin/git version
+2026-12-24T20:48:05.3194070Z git version 2.56.1
+2026-12-24T20:48:05.3211360Z ##[endgroup]
+2026-12-24T20:48:05.3230937Z Temporarily overriding HOME='/home/runner/work/_temp/08010207-62dc-48d6-b3cb-3077c2eaac81' before making global git config changes
+2026-12-24T20:48:05.3236063Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T20:48:05.3237743Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-24T20:48:05.3307403Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-24T20:48:05.3310805Z ##[group]Initializing the repository
+2026-12-24T20:48:05.3316746Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-24T20:48:05.3429396Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T20:48:05.3430558Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T20:48:05.3431538Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T20:48:05.3432296Z hint: call:
+2026-12-24T20:48:05.3432734Z hint:
+2026-12-24T20:48:05.3433292Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T20:48:05.3434091Z hint:
+2026-12-24T20:48:05.3434639Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T20:48:05.3435597Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T20:48:05.3436217Z hint:
+2026-12-24T20:48:05.3436615Z hint: 	git branch -m <name>
+2026-12-24T20:48:05.3437036Z hint:
+2026-12-24T20:48:05.3437604Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T20:48:05.3441312Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-24T20:48:05.3455531Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-24T20:48:05.3568108Z ##[endgroup]
+2026-12-24T20:48:05.3569129Z ##[group]Disabling automatic garbage collection
+2026-12-24T20:48:05.3574142Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T20:48:05.3635366Z ##[endgroup]
+2026-12-24T20:48:05.3635755Z ##[group]Setting up auth
+2026-12-24T20:48:05.3636215Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T20:48:05.3674517Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T20:48:05.4177190Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T20:48:05.4224158Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T20:48:05.4522953Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T20:48:05.4563648Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T20:48:05.4863264Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T20:48:05.4908049Z ##[endgroup]
+2026-12-24T20:48:05.4908519Z ##[group]Fetching the repository
+2026-12-24T20:48:05.4918158Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin a99171b42bafd2b00aedead3932b1664d6c6d5ad
+2026-12-24T20:48:25.2564635Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-24T20:48:25.2567431Z  * branch              a99171b42bafd2b00aedead3932b1664d6c6d5ad -> FETCH_HEAD
+2026-12-24T20:48:25.2573109Z ##[endgroup]
+2026-12-24T20:48:25.2573531Z ##[group]Determining the checkout info
+2026-12-24T20:48:25.2576672Z ##[endgroup]
+2026-12-24T20:48:25.2583019Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T20:48:25.2653973Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T20:48:25.2688984Z ##[group]Checking out the ref
+2026-12-24T20:48:25.2693665Z [command]/usr/bin/git checkout --progress --force a99171b42bafd2b00aedead3932b1664d6c6d5ad
+2026-12-24T20:48:26.3579020Z Updating files:  11% (2464/21942)
+2026-12-24T20:48:26.4558794Z Updating files:  12% (2634/21942)
+2026-12-24T20:48:26.5468320Z Updating files:  13% (2853/21942)
+2026-12-24T20:48:26.5639708Z Updating files:  14% (3072/21942)
+2026-12-24T20:48:26.6125197Z Updating files:  15% (3292/21942)
+2026-12-24T20:48:26.6570335Z Updating files:  16% (3511/21942)
+2026-12-24T20:48:26.6716735Z Updating files:  17% (3731/21942)
+2026-12-24T20:48:26.6847503Z Updating files:  18% (3950/21942)
+2026-12-24T20:48:26.7189518Z Updating files:  19% (4169/21942)
+2026-12-24T20:48:27.1907496Z Updating files:  20% (4389/21942)
+2026-12-24T20:48:27.3157900Z Updating files:  21% (4608/21942)
+2026-12-24T20:48:27.3668911Z Updating files:  21% (4638/21942)
+2026-12-24T20:48:27.8023247Z Updating files:  22% (4828/21942)
+2026-12-24T20:48:27.8783583Z Updating files:  23% (5047/21942)
+2026-12-24T20:48:27.8874219Z Updating files:  24% (5267/21942)
+2026-12-24T20:48:27.8966373Z Updating files:  25% (5486/21942)
+2026-12-24T20:48:27.9261970Z Updating files:  26% (5705/21942)
+2026-12-24T20:48:27.9391220Z Updating files:  27% (5925/21942)
+2026-12-24T20:48:27.9526786Z Updating files:  28% (6144/21942)
+2026-12-24T20:48:27.9663331Z Updating files:  29% (6364/21942)
+2026-12-24T20:48:27.9797907Z Updating files:  30% (6583/21942)
+2026-12-24T20:48:27.9931205Z Updating files:  31% (6803/21942)
+2026-12-24T20:48:28.0035034Z Updating files:  32% (7022/21942)
+2026-12-24T20:48:28.0166392Z Updating files:  33% (7241/21942)
+2026-12-24T20:48:28.0319166Z Updating files:  34% (7461/21942)
+2026-12-24T20:48:28.0470040Z Updating files:  35% (7680/21942)
+2026-12-24T20:48:28.0976792Z Updating files:  36% (7900/21942)
+2026-12-24T20:48:28.1143978Z Updating files:  37% (8119/21942)
+2026-12-24T20:48:28.1470750Z Updating files:  38% (8338/21942)
+2026-12-24T20:48:28.1807970Z Updating files:  39% (8558/21942)
+2026-12-24T20:48:28.1958518Z Updating files:  40% (8777/21942)
+2026-12-24T20:48:28.2106563Z Updating files:  41% (8997/21942)
+2026-12-24T20:48:28.2219133Z Updating files:  42% (9216/21942)
+2026-12-24T20:48:28.2321400Z Updating files:  43% (9436/21942)
+2026-12-24T20:48:28.2460218Z Updating files:  44% (9655/21942)
+2026-12-24T20:48:28.2665490Z Updating files:  45% (9874/21942)
+2026-12-24T20:48:28.6895585Z Updating files:  46% (10094/21942)
+2026-12-24T20:48:28.7368056Z Updating files:  46% (10159/21942)
+2026-12-24T20:48:29.2044319Z Updating files:  47% (10313/21942)
+2026-12-24T20:48:29.2212615Z Updating files:  48% (10533/21942)
+2026-12-24T20:48:29.2330010Z Updating files:  49% (10752/21942)
+2026-12-24T20:48:29.2549439Z Updating files:  50% (10971/21942)
+2026-12-24T20:48:29.3205234Z Updating files:  51% (11191/21942)
+2026-12-24T20:48:29.3293443Z Updating files:  51% (11313/21942)
+2026-12-24T20:48:29.3424479Z Updating files:  52% (11410/21942)
+2026-12-24T20:48:29.3546817Z Updating files:  53% (11630/21942)
+2026-12-24T20:48:29.3740820Z Updating files:  54% (11849/21942)
+2026-12-24T20:48:29.3877818Z Updating files:  55% (12069/21942)
+2026-12-24T20:48:29.4013626Z Updating files:  56% (12288/21942)
+2026-12-24T20:48:29.4152855Z Updating files:  57% (12507/21942)
+2026-12-24T20:48:29.4378573Z Updating files:  58% (12727/21942)
+2026-12-24T20:48:29.4527728Z Updating files:  59% (12946/21942)
+2026-12-24T20:48:29.4695796Z Updating files:  60% (13166/21942)
+2026-12-24T20:48:29.4863407Z Updating files:  61% (13385/21942)
+2026-12-24T20:48:30.0921214Z Updating files:  62% (13605/21942)
+2026-12-24T20:48:30.1034006Z Updating files:  63% (13824/21942)
+2026-12-24T20:48:30.1543117Z Updating files:  64% (14043/21942)
+2026-12-24T20:48:30.1672480Z Updating files:  65% (14263/21942)
+2026-12-24T20:48:30.2215431Z Updating files:  66% (14482/21942)
+2026-12-24T20:48:30.2378240Z Updating files:  67% (14702/21942)
+2026-12-24T20:48:30.2496860Z Updating files:  68% (14921/21942)
+2026-12-24T20:48:30.2614613Z Updating files:  69% (15140/21942)
+2026-12-24T20:48:30.2745073Z Updating files:  70% (15360/21942)
+2026-12-24T20:48:30.2958469Z Updating files:  71% (15579/21942)
+2026-12-24T20:48:30.3073703Z Updating files:  72% (15799/21942)
+2026-12-24T20:48:30.3101782Z Updating files:  72% (15973/21942)
+2026-12-24T20:48:30.3707595Z Updating files:  73% (16018/21942)
+2026-12-24T20:48:30.4318245Z Updating files:  74% (16238/21942)
+2026-12-24T20:48:30.4739946Z Updating files:  75% (16457/21942)
+2026-12-24T20:48:30.5323458Z Updating files:  76% (16676/21942)
+2026-12-24T20:48:30.5956586Z Updating files:  77% (16896/21942)
+2026-12-24T20:48:30.6280066Z Updating files:  78% (17115/21942)
+2026-12-24T20:48:30.6395958Z Updating files:  79% (17335/21942)
+2026-12-24T20:48:30.6512870Z Updating files:  80% (17554/21942)
+2026-12-24T20:48:30.7453025Z Updating files:  81% (17774/21942)
+2026-12-24T20:48:30.7577991Z Updating files:  82% (17993/21942)
+2026-12-24T20:48:30.7707741Z Updating files:  83% (18212/21942)
+2026-12-24T20:48:30.7848267Z Updating files:  84% (18432/21942)
+2026-12-24T20:48:30.7979233Z Updating files:  85% (18651/21942)
+2026-12-24T20:48:30.8103248Z Updating files:  86% (18871/21942)
+2026-12-24T20:48:30.8224103Z Updating files:  87% (19090/21942)
+2026-12-24T20:48:30.8362985Z Updating files:  88% (19309/21942)
+2026-12-24T20:48:30.8493412Z Updating files:  89% (19529/21942)
+2026-12-24T20:48:30.8684414Z Updating files:  90% (19748/21942)
+2026-12-24T20:48:30.8810635Z Updating files:  91% (19968/21942)
+2026-12-24T20:48:30.8941781Z Updating files:  92% (20187/21942)
+2026-12-24T20:48:30.9351198Z Updating files:  93% (20407/21942)
+2026-12-24T20:48:30.9451058Z Updating files:  94% (20626/21942)
+2026-12-24T20:48:30.9645991Z Updating files:  95% (20845/21942)
+2026-12-24T20:48:30.9764834Z Updating files:  96% (21065/21942)
+2026-12-24T20:48:30.9923520Z Updating files:  97% (21284/21942)
+2026-12-24T20:48:31.0336522Z Updating files:  98% (21504/21942)
+2026-12-24T20:48:31.0686645Z Updating files:  99% (21723/21942)
+2026-12-24T20:48:31.0687287Z Updating files: 100% (21942/21942)
+2026-12-24T20:48:31.0687820Z Updating files: 100% (21942/21942), done.
+2026-12-24T20:48:31.0899410Z Note: switching to 'a99171b42bafd2b00aedead3932b1664d6c6d5ad'.
+2026-12-24T20:48:31.0899803Z 
+2026-12-24T20:48:31.0900100Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-24T20:48:31.0900747Z changes and commit them, and you can discard any commits you make in this
+2026-12-24T20:48:31.0901370Z state without impacting any branches by switching back to a branch.
+2026-12-24T20:48:31.0901731Z 
+2026-12-24T20:48:31.0902274Z If you want to create a new branch to retain commits you create, you may
+2026-12-24T20:48:31.0902859Z do so (now or later) by using -c with the switch command. Example:
+2026-12-24T20:48:31.0903194Z 
+2026-12-24T20:48:31.0903321Z   git switch -c <new-branch-name>
+2026-12-24T20:48:31.0903545Z 
+2026-12-24T20:48:31.0903665Z Or undo this operation with:
+2026-12-24T20:48:31.0904175Z 
+2026-12-24T20:48:31.0904283Z   git switch -
+2026-12-24T20:48:31.0904437Z 
+2026-12-24T20:48:31.0904710Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-24T20:48:31.0905106Z 
+2026-12-24T20:48:31.0905542Z HEAD is now at a99171b4 HSM-R04: permanently archive original and corrective qualification; reconcile acceptance
+2026-12-24T20:48:31.1252881Z ##[endgroup]
+2026-12-24T20:48:31.1300569Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T20:48:31.1329071Z a99171b42bafd2b00aedead3932b1664d6c6d5ad
+2026-12-24T20:48:31.1339737Z ##[group]Removing auth
+2026-12-24T20:48:31.1343527Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T20:48:31.1384394Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T20:48:31.1705742Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T20:48:31.1735522Z http.https://github.com/.extraheader
+2026-12-24T20:48:31.1743332Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T20:48:31.1781453Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T20:48:31.2090661Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T20:48:31.2126624Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T20:48:31.2431379Z ##[endgroup]
+2026-12-24T20:48:31.2634803Z ##[group]Run test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+2026-12-24T20:48:31.2635318Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_SHA"[0m
+2026-12-24T20:48:31.2677013Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:48:31.2677311Z env:
+2026-12-24T20:48:31.2677909Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:48:31.2678312Z   EXPECTED_SHA: a99171b42bafd2b00aedead3932b1664d6c6d5ad
+2026-12-24T20:48:31.2678629Z ##[endgroup]
+2026-12-24T20:48:31.2884143Z ##[group]Run actions/setup-node@v4
+2026-12-24T20:48:31.2884499Z with:
+2026-12-24T20:48:31.2884704Z   node-version: 22
+2026-12-24T20:48:31.2884924Z   always-auth: false
+2026-12-24T20:48:31.2885141Z   check-latest: false
+2026-12-24T20:48:31.2887686Z   token: ***
+2026-12-24T20:48:31.2887885Z env:
+2026-12-24T20:48:31.2888283Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:48:31.2888604Z ##[endgroup]
+2026-12-24T20:48:31.4786641Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-24T20:48:31.4791912Z (node:2926) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T20:48:31.4793139Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T20:48:31.4795404Z ##[group]Environment details
+2026-12-24T20:48:34.4330893Z node: v22.24.0
+2026-12-24T20:48:34.4331229Z npm: 10.9.9
+2026-12-24T20:48:34.4331580Z yarn: 1.22.22
+2026-12-24T20:48:34.4332439Z ##[endgroup]
+2026-12-24T20:48:34.4479488Z ##[group]Run actions/setup-go@v5
+2026-12-24T20:48:34.4479776Z with:
+2026-12-24T20:48:34.4479977Z   go-version-file: go.mod
+2026-12-24T20:48:34.4480208Z   cache: false
+2026-12-24T20:48:34.4480410Z   check-latest: false
+2026-12-24T20:48:34.4482915Z   token: ***
+2026-12-24T20:48:34.4483116Z env:
+2026-12-24T20:48:34.4483490Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:48:34.4484060Z ##[endgroup]
+2026-12-24T20:48:34.5896436Z Setup go version spec 1.23
+2026-12-24T20:48:34.6038890Z Attempting to download 1.23...
+2026-12-24T20:48:34.6157884Z (node:2958) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T20:48:34.6159355Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T20:48:35.2428451Z matching 1.23...
+2026-12-24T20:48:35.2469527Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-24T20:48:35.7366899Z Extracting Go...
+2026-12-24T20:48:35.7496369Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/bf7a40d7-646b-4693-a20a-6b83994abc46 -f /home/runner/work/_temp/c213a84e-5745-4591-9e63-7727fbf16905
+2026-12-24T20:48:37.1654454Z Successfully extracted go to /home/runner/work/_temp/bf7a40d7-646b-4693-a20a-6b83994abc46
+2026-12-24T20:48:37.1655393Z Adding to the cache ...
+2026-12-24T20:48:41.6488146Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-24T20:48:41.6493205Z Added go to the path
+2026-12-24T20:48:41.6494259Z Successfully set up Go version 1.23
+2026-12-24T20:48:41.6760540Z go version go1.23.12 linux/amd64
+2026-12-24T20:48:41.6760936Z 
+2026-12-24T20:48:41.6766968Z ##[group]go env
+2026-12-24T20:48:42.4763248Z GO111MODULE=''
+2026-12-24T20:48:42.4763574Z GOARCH='amd64'
+2026-12-24T20:48:42.4764096Z GOBIN=''
+2026-12-24T20:48:42.4764636Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-24T20:48:42.4765288Z GOENV='/home/runner/.config/go/env'
+2026-12-24T20:48:42.4765696Z GOEXE=''
+2026-12-24T20:48:42.4765907Z GOEXPERIMENT=''
+2026-12-24T20:48:42.4766119Z GOFLAGS=''
+2026-12-24T20:48:42.4766357Z GOHOSTARCH='amd64'
+2026-12-24T20:48:42.4766576Z GOHOSTOS='linux'
+2026-12-24T20:48:42.4766781Z GOINSECURE=''
+2026-12-24T20:48:42.4767092Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-24T20:48:42.4767369Z GONOPROXY=''
+2026-12-24T20:48:42.4767564Z GONOSUMDB=''
+2026-12-24T20:48:42.4767754Z GOOS='linux'
+2026-12-24T20:48:42.4768011Z GOPATH='/home/runner/go'
+2026-12-24T20:48:42.4768257Z GOPRIVATE=''
+2026-12-24T20:48:42.4768603Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-24T20:48:42.4769051Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-24T20:48:42.4769469Z GOSUMDB='sum.golang.org'
+2026-12-24T20:48:42.4769727Z GOTMPDIR=''
+2026-12-24T20:48:42.4769993Z GOTOOLCHAIN='auto'
+2026-12-24T20:48:42.4770553Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-24T20:48:42.4770972Z GOVCS=''
+2026-12-24T20:48:42.4771220Z GOVERSION='go1.23.12'
+2026-12-24T20:48:42.4771450Z GODEBUG=''
+2026-12-24T20:48:42.4771688Z GOTELEMETRY='local'
+2026-12-24T20:48:42.4772081Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-24T20:48:42.4772409Z GCCGO='gccgo'
+2026-12-24T20:48:42.4772611Z GOAMD64='v1'
+2026-12-24T20:48:42.4772807Z AR='ar'
+2026-12-24T20:48:42.4772993Z CC='gcc'
+2026-12-24T20:48:42.4773174Z CXX='g++'
+2026-12-24T20:48:42.4773362Z CGO_ENABLED='1'
+2026-12-24T20:48:42.4774196Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-24T20:48:42.4774688Z GOWORK=''
+2026-12-24T20:48:42.4774940Z CGO_CFLAGS='-O2 -g'
+2026-12-24T20:48:42.4775166Z CGO_CPPFLAGS=''
+2026-12-24T20:48:42.4775418Z CGO_CXXFLAGS='-O2 -g'
+2026-12-24T20:48:42.4775679Z CGO_FFLAGS='-O2 -g'
+2026-12-24T20:48:42.4776219Z CGO_LDFLAGS='-O2 -g'
+2026-12-24T20:48:42.4776502Z PKG_CONFIG='pkg-config'
+2026-12-24T20:48:42.4777682Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3323470949=/tmp/go-build -gno-record-gcc-switches'
+2026-12-24T20:48:42.4778289Z 
+2026-12-24T20:48:42.4778657Z ##[endgroup]
+2026-12-24T20:48:42.5050192Z ##[group]Run go test ./rideshare/locationbridge ./location/providers ./location/privacy
+2026-12-24T20:48:42.5050873Z [36;1mgo test ./rideshare/locationbridge ./location/providers ./location/privacy[0m
+2026-12-24T20:48:42.5093226Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:48:42.5093484Z env:
+2026-12-24T20:48:42.5094653Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:48:42.5095007Z ##[endgroup]
+2026-12-24T20:48:57.8570008Z ok  	github.com/420integrated/420-integrated/rideshare/locationbridge	0.246s
+2026-12-24T20:48:57.8571390Z ok  	github.com/420integrated/420-integrated/location/providers	0.005s
+2026-12-24T20:48:57.8572809Z ok  	github.com/420integrated/420-integrated/location/privacy	0.004s
+2026-12-24T20:48:57.9126148Z ##[group]Run node --check rideshare/src/location.mjs
+2026-12-24T20:48:57.9126582Z [36;1mnode --check rideshare/src/location.mjs[0m
+2026-12-24T20:48:57.9126922Z [36;1mnode --check rideshare/src/canonical.mjs[0m
+2026-12-24T20:48:57.9127286Z [36;1mnode --check rideshare/test/location.test.mjs[0m
+2026-12-24T20:48:57.9127681Z [36;1mnode --check rideshare/test/postgres/location.test.mjs[0m
+2026-12-24T20:48:57.9128088Z [36;1mnode --check rideshare/scripts/purge-locations.mjs[0m
+2026-12-24T20:48:57.9165391Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:48:57.9165647Z env:
+2026-12-24T20:48:57.9166153Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:48:57.9166488Z ##[endgroup]
+2026-12-24T20:48:58.0498017Z ##[group]Run npm ci --prefix rideshare --ignore-scripts
+2026-12-24T20:48:58.0498472Z [36;1mnpm ci --prefix rideshare --ignore-scripts[0m
+2026-12-24T20:48:58.0535627Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:48:58.0535899Z env:
+2026-12-24T20:48:58.0536391Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:48:58.0536729Z ##[endgroup]
+2026-12-24T20:49:00.2152997Z 
+2026-12-24T20:49:00.2154017Z added 13 packages, and audited 14 packages in 2s
+2026-12-24T20:49:00.2162539Z 
+2026-12-24T20:49:00.2162859Z found 0 vulnerabilities
+2026-12-24T20:49:00.2630082Z ##[group]Run node --check rideshare/src/trip.mjs
+2026-12-24T20:49:00.2630504Z [36;1mnode --check rideshare/src/trip.mjs[0m
+2026-12-24T20:49:00.2630835Z [36;1mnode --check rideshare/test/trip.test.mjs[0m
+2026-12-24T20:49:00.2631212Z [36;1mnode --check rideshare/scripts/verify-foundation.mjs[0m
+2026-12-24T20:49:00.2631604Z [36;1mnode rideshare/scripts/verify-foundation.mjs[0m
+2026-12-24T20:49:00.2669720Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:49:00.2669984Z env:
+2026-12-24T20:49:00.2670532Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:49:00.2670863Z ##[endgroup]
+2026-12-24T20:49:00.3800824Z L01.1 canonical steps, integration sources, adopted policy and retained acceptance gates verified.
+2026-12-24T20:49:00.3874647Z ##[group]Run node --check rideshare/src/auth.mjs
+2026-12-24T20:49:00.3875166Z [36;1mnode --check rideshare/src/auth.mjs[0m
+2026-12-24T20:49:00.3875541Z [36;1mnode --check rideshare/src/session-client.mjs[0m
+2026-12-24T20:49:00.3875887Z [36;1mnode --check rideshare/src/service.mjs[0m
+2026-12-24T20:49:00.3876212Z [36;1mnode --check rideshare/src/http.mjs[0m
+2026-12-24T20:49:00.3876578Z [36;1mnode --check rideshare/test/auth.test.mjs[0m
+2026-12-24T20:49:00.3915084Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:49:00.3915362Z env:
+2026-12-24T20:49:00.3915899Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:49:00.3916241Z ##[endgroup]
+2026-12-24T20:49:00.5253453Z ##[group]Run node --check rideshare/src/eligibility.mjs
+2026-12-24T20:49:00.5254199Z [36;1mnode --check rideshare/src/eligibility.mjs[0m
+2026-12-24T20:49:00.5254574Z [36;1mnode --check rideshare/test/eligibility.test.mjs[0m
+2026-12-24T20:49:00.5291744Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:49:00.5292005Z env:
+2026-12-24T20:49:00.5292552Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:49:00.5292893Z ##[endgroup]
+2026-12-24T20:49:00.5897556Z ##[group]Run node --check rideshare/src/postgres-store.mjs
+2026-12-24T20:49:00.5898034Z [36;1mnode --check rideshare/src/postgres-store.mjs[0m
+2026-12-24T20:49:00.5898423Z [36;1mnode --check rideshare/test/postgres/store.test.mjs[0m
+2026-12-24T20:49:00.5898844Z [36;1mnode --check rideshare/test/postgres/restart-worker.mjs[0m
+2026-12-24T20:49:00.5899284Z [36;1mnode --check rideshare/test/postgres/database-restart.mjs[0m
+2026-12-24T20:49:00.5936049Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:49:00.5936308Z env:
+2026-12-24T20:49:00.5936805Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:49:00.5937183Z ##[endgroup]
+2026-12-24T20:49:00.7086766Z ##[group]Run npm test --prefix rideshare
+2026-12-24T20:49:00.7087137Z [36;1mnpm test --prefix rideshare[0m
+2026-12-24T20:49:00.7125172Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:49:00.7125430Z env:
+2026-12-24T20:49:00.7125980Z   LIFTD_DATABASE_URL: ***127.0.0.1:5432/liftd_qualification
+2026-12-24T20:49:00.7126320Z ##[endgroup]
+2026-12-24T20:49:00.8318154Z 
+2026-12-24T20:49:00.8319048Z > @420integrated/liftd-foundation@0.1.0 test
+2026-12-24T20:49:00.8319828Z > node --test test/*.test.mjs
+2026-12-24T20:49:00.8320148Z 
+2026-12-24T20:49:00.9342113Z TAP version 13
+2026-12-24T20:49:01.2086153Z # Subtest: loopback admitted runtime liveness, readiness fail closed, routes denied, and shutdown
+2026-12-24T20:49:01.2116236Z ok 1 - loopback admitted runtime liveness, readiness fail closed, routes denied, and shutdown
+2026-12-24T20:49:01.2141374Z   ---
+2026-12-24T20:49:01.2142281Z   duration_ms: 137.78623
+2026-12-24T20:49:01.2142921Z   type: 'test'
+2026-12-24T20:49:01.2143447Z   ...
+2026-12-24T20:49:01.2144851Z # Subtest: no publicly bound health listener, live credentials or enabled passenger traffic admitted
+2026-12-24T20:49:01.2146428Z ok 2 - no publicly bound health listener, live credentials or enabled passenger traffic admitted
+2026-12-24T20:49:01.2147360Z   ---
+2026-12-24T20:49:01.2147975Z   duration_ms: 1.280738
+2026-12-24T20:49:01.2148751Z   type: 'test'
+2026-12-24T20:49:01.2149384Z   ...
+2026-12-24T20:49:01.4217343Z # Subtest: isolated ingress never trusts Host, forwards only approved headers, and rejects foreign origins and anonymous requests
+2026-12-24T20:49:01.4235369Z ok 3 - isolated ingress never trusts Host, forwards only approved headers, and rejects foreign origins and anonymous requests
+2026-12-24T20:49:01.4239197Z   ---
+2026-12-24T20:49:01.4239809Z   duration_ms: 127.816447
+2026-12-24T20:49:01.4240419Z   type: 'test'
+2026-12-24T20:49:01.4240972Z   ...
+2026-12-24T20:49:01.4241931Z # Subtest: declared and streamed bodies are bounded before any handler executes
+2026-12-24T20:49:01.4243254Z ok 4 - declared and streamed bodies are bounded before any handler executes
+2026-12-24T20:49:01.4244535Z   ---
+2026-12-24T20:49:01.4245241Z   duration_ms: 20.501398
+2026-12-24T20:49:01.4273119Z   type: 'test'
+2026-12-24T20:49:01.4273990Z   ...
+2026-12-24T20:49:01.4275153Z # Subtest: deadline returns 504 and retains concurrency reservation until actual work settles
+2026-12-24T20:49:01.4276795Z ok 5 - deadline returns 504 and retains concurrency reservation until actual work settles
+2026-12-24T20:49:01.4277846Z   ---
+2026-12-24T20:49:01.4278445Z   duration_ms: 161.50334
+2026-12-24T20:49:01.4279145Z   type: 'test'
+2026-12-24T20:49:01.4279858Z   ...
+2026-12-24T20:49:01.4342504Z # Subtest: global rate limit cannot be bypassed with a forged forwarding header
+2026-12-24T20:49:01.4359165Z ok 6 - global rate limit cannot be bypassed with a forged forwarding header
+2026-12-24T20:49:01.4360225Z   ---
+2026-12-24T20:49:01.4360955Z   duration_ms: 8.401984
+2026-12-24T20:49:01.4361694Z   type: 'test'
+2026-12-24T20:49:01.4362414Z   ...
+2026-12-24T20:49:01.4363944Z # Subtest: provider transport pins endpoint, credential and media; rejects oversized and malformed replies
+2026-12-24T20:49:01.4366278Z ok 7 - provider transport pins endpoint, credential and media; rejects oversized and malformed replies
+2026-12-24T20:49:01.4367501Z   ---
+2026-12-24T20:49:01.4368197Z   duration_ms: 3.530115
+2026-12-24T20:49:01.4368884Z   type: 'test'
+2026-12-24T20:49:01.4369513Z   ...
+2026-12-24T20:49:01.4370534Z # Subtest: request deadline is propagated to configured authority transport
+2026-12-24T20:49:01.4371935Z ok 8 - request deadline is propagated to configured authority transport
+2026-12-24T20:49:01.4372825Z   ---
+2026-12-24T20:49:01.4373448Z   duration_ms: 0.94265
+2026-12-24T20:49:01.4374337Z   type: 'test'
+2026-12-24T20:49:01.4374898Z   ...
+2026-12-24T20:49:01.4606481Z # Subtest: dispatch expiry scheduling runs before readiness, never overlaps and drains on stop
+2026-12-24T20:49:01.4614129Z ok 9 - dispatch expiry scheduling runs before readiness, never overlaps and drains on stop
+2026-12-24T20:49:01.4615170Z   ---
+2026-12-24T20:49:01.4615744Z   duration_ms: 25.123395
+2026-12-24T20:49:01.4616317Z   type: 'test'
+2026-12-24T20:49:01.4617089Z   ...
+2026-12-24T20:49:01.4752497Z # Subtest: 420Travel cross-origin handoff is read-only and internal owner callbacks reject browser access
+2026-12-24T20:49:01.4758571Z ok 10 - 420Travel cross-origin handoff is read-only and internal owner callbacks reject browser access
+2026-12-24T20:49:01.4780460Z   ---
+2026-12-24T20:49:01.4781420Z   duration_ms: 15.709982
+2026-12-24T20:49:01.4782308Z   type: 'test'
+2026-12-24T20:49:01.4783059Z   ...
+2026-12-24T20:49:01.4951600Z # Subtest: independent signed identity plus fresh exact session grant authenticates all three roles
+2026-12-24T20:49:01.4965181Z ok 11 - independent signed identity plus fresh exact session grant authenticates all three roles
+2026-12-24T20:49:01.4993222Z   ---
+2026-12-24T20:49:01.4993644Z   duration_ms: 14.097989
+2026-12-24T20:49:01.4994745Z   type: 'test'
+2026-12-24T20:49:01.4995077Z   ...
+2026-12-24T20:49:01.4995936Z # Subtest: forged signatures, algorithm/key confusion and token-controlled roles are denied
+2026-12-24T20:49:01.4997151Z ok 12 - forged signatures, algorithm/key confusion and token-controlled roles are denied
+2026-12-24T20:49:01.4997870Z   ---
+2026-12-24T20:49:01.4998214Z   duration_ms: 8.780431
+2026-12-24T20:49:01.4998598Z   type: 'test'
+2026-12-24T20:49:01.4998912Z   ...
+2026-12-24T20:49:01.4999582Z # Subtest: issuer, audience, purpose, expiry and claim bounds fail closed
+2026-12-24T20:49:01.5000544Z ok 13 - issuer, audience, purpose, expiry and claim bounds fail closed
+2026-12-24T20:49:01.5001136Z   ---
+2026-12-24T20:49:01.5001483Z   duration_ms: 15.324354
+2026-12-24T20:49:01.5001857Z   type: 'test'
+2026-12-24T20:49:01.5002200Z   ...
+2026-12-24T20:49:01.5003149Z # Subtest: revoked token/session/device, recovery epoch and cross-binding reject reused credentials
+2026-12-24T20:49:01.5017077Z ok 14 - revoked token/session/device, recovery epoch and cross-binding reject reused credentials
+2026-12-24T20:49:01.5024622Z   ---
+2026-12-24T20:49:01.5064795Z   duration_ms: 26.331366
+2026-12-24T20:49:01.5074578Z   type: 'test'
+2026-12-24T20:49:01.5094697Z   ...
+2026-12-24T20:49:01.5115196Z # Subtest: recovery accepts a newly issued epoch while old tokens remain unusable
+2026-12-24T20:49:01.5116497Z ok 15 - recovery accepts a newly issued epoch while old tokens remain unusable
+2026-12-24T20:49:01.5117360Z   ---
+2026-12-24T20:49:01.5117954Z   duration_ms: 4.927133
+2026-12-24T20:49:01.5118516Z   type: 'test'
+2026-12-24T20:49:01.5119038Z   ...
+2026-12-24T20:49:01.5120038Z # Subtest: fresh nonce prevents cached status replay; revocation checked on every operation
+2026-12-24T20:49:01.5121432Z ok 16 - fresh nonce prevents cached status replay; revocation checked on every operation
+2026-12-24T20:49:01.5122307Z   ---
+2026-12-24T20:49:01.5122831Z   duration_ms: 6.262764
+2026-12-24T20:49:01.5123376Z   type: 'test'
+2026-12-24T20:49:01.5124039Z   ...
+2026-12-24T20:49:01.5125090Z # Subtest: unavailable, malformed, stale and wrong-key session responses deny authority
+2026-12-24T20:49:01.5127226Z ok 17 - unavailable, malformed, stale and wrong-key session responses deny authority
+2026-12-24T20:49:01.5130637Z   ---
+2026-12-24T20:49:01.5131302Z   duration_ms: 10.22219
+2026-12-24T20:49:01.5131927Z   type: 'test'
+2026-12-24T20:49:01.5132452Z   ...
+2026-12-24T20:49:01.5133519Z # Subtest: expired/revoked/wildcard/overbroad/duplicate grants and wrong resources deny access
+2026-12-24T20:49:01.5135526Z ok 18 - expired/revoked/wildcard/overbroad/duplicate grants and wrong resources deny access
+2026-12-24T20:49:01.5136510Z   ---
+2026-12-24T20:49:01.5137047Z   duration_ms: 20.907245
+2026-12-24T20:49:01.5137623Z   type: 'test'
+2026-12-24T20:49:01.5138112Z   ...
+2026-12-24T20:49:01.5138972Z # Subtest: missing, weak or shared trust roots cannot enable authentication
+2026-12-24T20:49:01.5140132Z ok 19 - missing, weak or shared trust roots cannot enable authentication
+2026-12-24T20:49:01.5141539Z   ---
+2026-12-24T20:49:01.5142228Z   duration_ms: 8.720485
+2026-12-24T20:49:01.5142821Z   type: 'test'
+2026-12-24T20:49:01.5143326Z   ...
+2026-12-24T20:49:01.5144321Z # Subtest: access expiry during independent lookup is not extended
+2026-12-24T20:49:01.5145547Z ok 20 - access expiry during independent lookup is not extended
+2026-12-24T20:49:01.5146377Z   ---
+2026-12-24T20:49:01.5146905Z   duration_ms: 3.644481
+2026-12-24T20:49:01.5147459Z   type: 'test'
+2026-12-24T20:49:01.5147939Z   ...
+2026-12-24T20:49:01.5148956Z # Subtest: protected trip service creates/reads/cancels only the authenticated rider own trip
+2026-12-24T20:49:01.5150390Z ok 21 - protected trip service creates/reads/cancels only the authenticated rider own trip
+2026-12-24T20:49:01.5151288Z   ---
+2026-12-24T20:49:01.5151799Z   duration_ms: 17.042414
+2026-12-24T20:49:01.5152365Z   type: 'test'
+2026-12-24T20:49:01.5152839Z   ...
+2026-12-24T20:49:01.5154174Z # Subtest: driver grant still requires actual assignment; operator assignment does not reveal private route
+2026-12-24T20:49:01.5155835Z ok 22 - driver grant still requires actual assignment; operator assignment does not reveal private route
+2026-12-24T20:49:01.5156820Z   ---
+2026-12-24T20:49:01.5157337Z   duration_ms: 15.982165
+2026-12-24T20:49:01.5157913Z   type: 'test'
+2026-12-24T20:49:01.5158397Z   ...
+2026-12-24T20:49:01.5159359Z # Subtest: session HTTPS client pins destination, blocks redirects and bounds responses
+2026-12-24T20:49:01.5160694Z ok 23 - session HTTPS client pins destination, blocks redirects and bounds responses
+2026-12-24T20:49:01.5161541Z   ---
+2026-12-24T20:49:01.5162061Z   duration_ms: 51.740119
+2026-12-24T20:49:01.5162705Z   type: 'test'
+2026-12-24T20:49:01.5163204Z   ...
+2026-12-24T20:49:01.5164482Z # Subtest: HTTP bearer boundary accepts signed sessions and rejects proxy roles, body claims and query tokens
+2026-12-24T20:49:01.5166272Z ok 24 - HTTP bearer boundary accepts signed sessions and rejects proxy roles, body claims and query tokens
+2026-12-24T20:49:01.5167267Z   ---
+2026-12-24T20:49:01.5167791Z   duration_ms: 21.95869
+2026-12-24T20:49:01.5168360Z   type: 'test'
+2026-12-24T20:49:01.5168841Z   ...
+2026-12-24T20:49:01.5169823Z # Subtest: real HTTPS-client adapter and independent signature verifier compose end to end
+2026-12-24T20:49:01.5171203Z ok 25 - real HTTPS-client adapter and independent signature verifier compose end to end
+2026-12-24T20:49:01.5172083Z   ---
+2026-12-24T20:49:01.5172590Z   duration_ms: 9.99438
+2026-12-24T20:49:01.5173139Z   type: 'test'
+2026-12-24T20:49:01.5173620Z   ...
+2026-12-24T20:49:01.5174751Z # Subtest: malformed/ambiguous/oversized bearer proofs and malformed grants are rejected
+2026-12-24T20:49:01.5176312Z ok 26 - malformed/ambiguous/oversized bearer proofs and malformed grants are rejected
+2026-12-24T20:49:01.5177315Z   ---
+2026-12-24T20:49:01.5177911Z   duration_ms: 19.672844
+2026-12-24T20:49:01.5178494Z   type: 'test'
+2026-12-24T20:49:01.5178996Z   ...
+2026-12-24T20:49:01.5179841Z # Subtest: timeout abort and late authorization stop protected writes
+2026-12-24T20:49:01.5180951Z ok 27 - timeout abort and late authorization stop protected writes
+2026-12-24T20:49:01.5182025Z   ---
+2026-12-24T20:49:01.5182576Z   duration_ms: 29.987789
+2026-12-24T20:49:01.5183159Z   type: 'test'
+2026-12-24T20:49:01.5183657Z   ...
+2026-12-24T20:49:01.9395744Z # Subtest: actual 420ID scoped bearer digest, independent signed roles, expiry, recovery, rotation and revocation
+2026-12-24T20:49:01.9415962Z ok 28 - actual 420ID scoped bearer digest, independent signed roles, expiry, recovery, rotation and revocation
+2026-12-24T20:49:01.9417188Z   ---
+2026-12-24T20:49:01.9417877Z   duration_ms: 63.312892
+2026-12-24T20:49:01.9418589Z   type: 'test'
+2026-12-24T20:49:01.9419229Z   ...
+2026-12-24T20:49:01.9420560Z # Subtest: canonical Registry code identity, active service, scoped capability, chain and Wallet binding fail closed
+2026-12-24T20:49:01.9423021Z ok 29 - canonical Registry code identity, active service, scoped capability, chain and Wallet binding fail closed
+2026-12-24T20:49:01.9424639Z   ---
+2026-12-24T20:49:01.9425271Z   duration_ms: 242.787911
+2026-12-24T20:49:01.9425993Z   type: 'test'
+2026-12-24T20:49:01.9426590Z   ...
+2026-12-24T20:49:01.9826491Z # Subtest: deployment configuration fails closed on TLS, db superuser, key overlap, live enablement and SHA
+2026-12-24T20:49:01.9857314Z ok 30 - deployment configuration fails closed on TLS, db superuser, key overlap, live enablement and SHA
+2026-12-24T20:49:01.9858263Z   ---
+2026-12-24T20:49:01.9914745Z   duration_ms: 2.323467
+2026-12-24T20:49:01.9969905Z   type: 'test'
+2026-12-24T20:49:02.0024720Z   ...
+2026-12-24T20:49:02.0054811Z # Subtest: sealed release artifact rejects tampering
+2026-12-24T20:49:02.0084969Z ok 31 - sealed release artifact rejects tampering
+2026-12-24T20:49:02.0097228Z   ---
+2026-12-24T20:49:02.0114367Z   duration_ms: 0.357966
+2026-12-24T20:49:02.0144757Z   type: 'test'
+2026-12-24T20:49:02.0191508Z   ...
+2026-12-24T20:49:02.0215046Z # Subtest: readiness rejects superuser and missing migrations
+2026-12-24T20:49:02.0238231Z ok 32 - readiness rejects superuser and missing migrations
+2026-12-24T20:49:02.0295174Z   ---
+2026-12-24T20:49:02.0295820Z   duration_ms: 1.134121
+2026-12-24T20:49:02.0324888Z   type: 'test'
+2026-12-24T20:49:02.0395138Z   ...
+2026-12-24T20:49:02.0424663Z # Subtest: availability schema rejects role/capacity/geography/TTL forgery and unsafe revisions
+2026-12-24T20:49:02.0427629Z ok 33 - availability schema rejects role/capacity/geography/TTL forgery and unsafe revisions
+2026-12-24T20:49:02.0475170Z   ---
+2026-12-24T20:49:02.0504804Z   duration_ms: 2.165148
+2026-12-24T20:49:02.0549800Z   type: 'test'
+2026-12-24T20:49:02.0574654Z   ...
+2026-12-24T20:49:02.0575787Z # Subtest: candidate ranking is deterministic total binary identifier order without mutating input
+2026-12-24T20:49:02.0605319Z ok 34 - candidate ranking is deterministic total binary identifier order without mutating input
+2026-12-24T20:49:02.0630394Z   ---
+2026-12-24T20:49:02.0654787Z   duration_ms: 1.162525
+2026-12-24T20:49:02.0662063Z   type: 'test'
+2026-12-24T20:49:02.0662698Z   ...
+2026-12-24T20:49:02.0663873Z # Subtest: bounded explicit availability and assignment configuration fails closed
+2026-12-24T20:49:02.0665257Z ok 35 - bounded explicit availability and assignment configuration fails closed
+2026-12-24T20:49:02.0666105Z   ---
+2026-12-24T20:49:02.0666649Z   duration_ms: 0.52419
+2026-12-24T20:49:02.0667220Z   type: 'test'
+2026-12-24T20:49:02.0667727Z   ...
+2026-12-24T20:49:02.0668897Z # Subtest: expiry cancels only an unaccepted assignment at the exact deadline and preserves terminal invariants
+2026-12-24T20:49:02.0670575Z ok 36 - expiry cancels only an unaccepted assignment at the exact deadline and preserves terminal invariants
+2026-12-24T20:49:02.0671530Z   ---
+2026-12-24T20:49:02.0672070Z   duration_ms: 1.364407
+2026-12-24T20:49:02.0672644Z   type: 'test'
+2026-12-24T20:49:02.0673153Z   ...
+2026-12-24T20:49:02.0674528Z # Subtest: availability verifier pins session signatures and current subject/account/device/token/grant bindings
+2026-12-24T20:49:02.0676237Z ok 37 - availability verifier pins session signatures and current subject/account/device/token/grant bindings
+2026-12-24T20:49:02.0677798Z   ---
+2026-12-24T20:49:02.0678339Z   duration_ms: 111.047115
+2026-12-24T20:49:02.0678927Z   type: 'test'
+2026-12-24T20:49:02.0679443Z   ...
+2026-12-24T20:49:02.0680406Z # Subtest: clock overflow cannot produce an unsafe availability or assignment deadline
+2026-12-24T20:49:02.0681722Z ok 38 - clock overflow cannot produce an unsafe availability or assignment deadline
+2026-12-24T20:49:02.0682579Z   ---
+2026-12-24T20:49:02.0683120Z   duration_ms: 1.169528
+2026-12-24T20:49:02.0683685Z   type: 'test'
+2026-12-24T20:49:02.0684366Z   ...
+2026-12-24T20:49:02.0685420Z # Subtest: verified independent reviewer may require remediation; private documents stay internal
+2026-12-24T20:49:02.0686893Z ok 39 - verified independent reviewer may require remediation; private documents stay internal
+2026-12-24T20:49:02.0687835Z   ---
+2026-12-24T20:49:02.0688602Z   duration_ms: 3.111185
+2026-12-24T20:49:02.0689208Z   type: 'test'
+2026-12-24T20:49:02.0689709Z   ...
+2026-12-24T20:49:02.0690670Z # Subtest: unauthorized driver, mismatched revision or forged review cannot set APPROVED
+2026-12-24T20:49:02.0692104Z ok 40 - unauthorized driver, mismatched revision or forged review cannot set APPROVED
+2026-12-24T20:49:02.0693011Z   ---
+2026-12-24T20:49:02.0693538Z   duration_ms: 1.422005
+2026-12-24T20:49:02.0694285Z   type: 'test'
+2026-12-24T20:49:02.0694797Z   ...
+2026-12-24T20:49:02.0695816Z # Subtest: submissions require bound signed session; private references cannot appear in reads
+2026-12-24T20:49:02.0697252Z ok 41 - submissions require bound signed session; private references cannot appear in reads
+2026-12-24T20:49:02.0698163Z   ---
+2026-12-24T20:49:02.0698698Z   duration_ms: 4.087968
+2026-12-24T20:49:02.0699263Z   type: 'test'
+2026-12-24T20:49:02.0699773Z   ...
+2026-12-24T20:49:02.0700663Z # Subtest: expired, unknown, accessor-backed or duplicated documents rejected
+2026-12-24T20:49:02.0701876Z ok 42 - expired, unknown, accessor-backed or duplicated documents rejected
+2026-12-24T20:49:02.0702690Z   ---
+2026-12-24T20:49:02.0703221Z   duration_ms: 0.542304
+2026-12-24T20:49:02.0703933Z   type: 'test'
+2026-12-24T20:49:02.0704486Z   ...
+2026-12-24T20:49:02.0705453Z # Subtest: approval remains external: driver submissions cannot self-approve or revoke
+2026-12-24T20:49:02.0706771Z ok 43 - approval remains external: driver submissions cannot self-approve or revoke
+2026-12-24T20:49:02.0707655Z   ---
+2026-12-24T20:49:02.0708194Z   duration_ms: 0.549177
+2026-12-24T20:49:02.0708760Z   type: 'test'
+2026-12-24T20:49:02.0709260Z   ...
+2026-12-24T20:49:02.0709998Z # Subtest: expired document cannot be submitted for review
+2026-12-24T20:49:02.0710933Z ok 44 - expired document cannot be submitted for review
+2026-12-24T20:49:02.0711644Z   ---
+2026-12-24T20:49:02.0712170Z   duration_ms: 0.375418
+2026-12-24T20:49:02.0712735Z   type: 'test'
+2026-12-24T20:49:02.0713243Z   ...
+2026-12-24T20:49:02.0714367Z # Subtest: persisted foreign account cannot read or update another driver onboarding
+2026-12-24T20:49:02.0715730Z ok 45 - persisted foreign account cannot read or update another driver onboarding
+2026-12-24T20:49:02.0716569Z   ---
+2026-12-24T20:49:02.0717100Z   duration_ms: 0.793768
+2026-12-24T20:49:02.0717662Z   type: 'test'
+2026-12-24T20:49:02.0718171Z   ...
+2026-12-24T20:49:02.2335902Z # Subtest: independently signed driver/vehicle projections produce immutable exact Vancouver admission
+2026-12-24T20:49:02.2365041Z ok 46 - independently signed driver/vehicle projections produce immutable exact Vancouver admission
+2026-12-24T20:49:02.2419161Z   ---
+2026-12-24T20:49:02.2424654Z   duration_ms: 16.009507
+2026-12-24T20:49:02.2433498Z   type: 'test'
+2026-12-24T20:49:02.2494599Z   ...
+2026-12-24T20:49:02.2506870Z # Subtest: inactive/suspended drivers, vehicles and driver-vehicle mismatch fail closed
+2026-12-24T20:49:02.2515272Z ok 47 - inactive/suspended drivers, vehicles and driver-vehicle mismatch fail closed
+2026-12-24T20:49:02.2516273Z   ---
+2026-12-24T20:49:02.2517401Z   duration_ms: 36.751361
+2026-12-24T20:49:02.2518080Z   type: 'test'
+2026-12-24T20:49:02.2518658Z   ...
+2026-12-24T20:49:02.2519868Z # Subtest: delivery approval, wrong jurisdiction, airports and cross-boundary routes cannot authorize rides
+2026-12-24T20:49:02.2521592Z ok 48 - delivery approval, wrong jurisdiction, airports and cross-boundary routes cannot authorize rides
+2026-12-24T20:49:02.2522674Z   ---
+2026-12-24T20:49:02.2523203Z   duration_ms: 33.083685
+2026-12-24T20:49:02.2523973Z   type: 'test'
+2026-12-24T20:49:02.2524494Z   ...
+2026-12-24T20:49:02.2525660Z # Subtest: transport approval must bind exact registry revisions, account, route, trip and operator
+2026-12-24T20:49:02.2555005Z ok 49 - transport approval must bind exact registry revisions, account, route, trip and operator
+2026-12-24T20:49:02.2571910Z   ---
+2026-12-24T20:49:02.2594190Z   duration_ms: 120.989928
+2026-12-24T20:49:02.2595424Z   type: 'test'
+2026-12-24T20:49:02.2595947Z   ...
+2026-12-24T20:49:02.2596961Z # Subtest: forged/wrong-purpose/wrong-audience/expired projections are rejected at each authority
+2026-12-24T20:49:02.2598197Z ok 50 - forged/wrong-purpose/wrong-audience/expired projections are rejected at each authority
+2026-12-24T20:49:02.2599011Z   ---
+2026-12-24T20:49:02.2599459Z   duration_ms: 62.52943
+2026-12-24T20:49:02.2599943Z   type: 'test'
+2026-12-24T20:49:02.2600359Z   ...
+2026-12-24T20:49:02.2601408Z # Subtest: fresh challenge prevents old projection replay and late responses cannot extend eligibility
+2026-12-24T20:49:02.2602913Z ok 51 - fresh challenge prevents old projection replay and late responses cannot extend eligibility
+2026-12-24T20:49:02.2604153Z   ---
+2026-12-24T20:49:02.2604767Z   duration_ms: 11.014005
+2026-12-24T20:49:02.2605442Z   type: 'test'
+2026-12-24T20:49:02.2605935Z   ...
+2026-12-24T20:49:02.2606954Z # Subtest: unavailable route/registry/transport or missing approved keys never create eligibility
+2026-12-24T20:49:02.2608478Z ok 52 - unavailable route/registry/transport or missing approved keys never create eligibility
+2026-12-24T20:49:02.2609405Z   ---
+2026-12-24T20:49:02.2609890Z   duration_ms: 9.419444
+2026-12-24T20:49:02.2610427Z   type: 'test'
+2026-12-24T20:49:02.2610834Z   ...
+2026-12-24T20:49:02.2611718Z # Subtest: HTTPS registry client composes with actual signature/projection verification
+2026-12-24T20:49:02.2613001Z ok 53 - HTTPS registry client composes with actual signature/projection verification
+2026-12-24T20:49:02.2613944Z   ---
+2026-12-24T20:49:02.2614412Z   duration_ms: 37.282832
+2026-12-24T20:49:02.2614957Z   type: 'test'
+2026-12-24T20:49:02.2615318Z   ...
+2026-12-24T20:49:02.2616249Z # Subtest: service rechecks eligibility on assign/arrive/start; revocation preserves cancellation/completion
+2026-12-24T20:49:02.2617166Z not ok 54 - service rechecks eligibility on assign/arrive/start; revocation preserves cancellation/completion
+2026-12-24T20:49:02.2617680Z   ---
+2026-12-24T20:49:02.2617912Z   duration_ms: 12.2243
+2026-12-24T20:49:02.2618157Z   type: 'test'
+2026-12-24T20:49:02.2618774Z   location: '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/rideshare/test/eligibility.test.mjs:99:1'
+2026-12-24T20:49:02.2619352Z   failureType: 'testCodeFailure'
+2026-12-24T20:49:02.2619652Z   error: |-
+2026-12-24T20:49:02.2620076Z     The validation function is expected to return "true". Received false
+2026-12-24T20:49:02.2620442Z     
+2026-12-24T20:49:02.2620644Z     Caught error:
+2026-12-24T20:49:02.2620845Z     
+2026-12-24T20:49:02.2621120Z     AuthError: PICKUP_CONFIRMATION_REQUIRED
+2026-12-24T20:49:02.2621430Z   code: 'ERR_ASSERTION'
+2026-12-24T20:49:02.2621684Z   name: 'AssertionError'
+2026-12-24T20:49:02.2621914Z   stack: |-
+2026-12-24T20:49:02.2622695Z     async TestContext.<anonymous> (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/rideshare/test/eligibility.test.mjs:115:3)
+2026-12-24T20:49:02.2623478Z     async Test.run (node:internal/test_runner/test:1054:7)
+2026-12-24T20:49:02.2624545Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-24T20:49:02.2625535Z   ...
+2026-12-24T20:49:02.2626491Z # Subtest: driver session account must match registry binding and transport cannot reuse registry signing keys
+2026-12-24T20:49:02.2628003Z ok 55 - driver session account must match registry binding and transport cannot reuse registry signing keys
+2026-12-24T20:49:02.2628851Z   ---
+2026-12-24T20:49:02.2629224Z   duration_ms: 4.855077
+2026-12-24T20:49:02.2629639Z   type: 'test'
+2026-12-24T20:49:02.2629968Z   ...
+2026-12-24T20:49:02.2630654Z # Subtest: PT-04 driver and vehicle Registry signing keys must be independent
+2026-12-24T20:49:02.2631738Z ok 56 - PT-04 driver and vehicle Registry signing keys must be independent
+2026-12-24T20:49:02.2632347Z   ---
+2026-12-24T20:49:02.2632676Z   duration_ms: 5.519852
+2026-12-24T20:49:02.2633042Z   type: 'test'
+2026-12-24T20:49:02.2633417Z   ...
+2026-12-24T20:49:02.2636502Z # Subtest: route revision, provenance, capacity and expiry are rechecked after independent transport response
+2026-12-24T20:49:02.2638209Z ok 57 - route revision, provenance, capacity and expiry are rechecked after independent transport response
+2026-12-24T20:49:02.2639157Z   ---
+2026-12-24T20:49:02.2639549Z   duration_ms: 25.061888
+2026-12-24T20:49:02.2639939Z   type: 'test'
+2026-12-24T20:49:02.2640235Z   ...
+2026-12-24T20:49:02.2934658Z # Subtest: adopted CAD tariff and half-up component rounding are exact integers
+2026-12-24T20:49:02.2965151Z ok 58 - adopted CAD tariff and half-up component rounding are exact integers
+2026-12-24T20:49:02.2989141Z   ---
+2026-12-24T20:49:02.3058045Z   duration_ms: 4.879162
+2026-12-24T20:49:02.3059555Z   type: 'test'
+2026-12-24T20:49:02.3060334Z   ...
+2026-12-24T20:49:02.3061729Z # Subtest: signed statutory fare floor, taxes and pass-through charges stay separate from commissionable fare
+2026-12-24T20:49:02.3064351Z ok 59 - signed statutory fare floor, taxes and pass-through charges stay separate from commissionable fare
+2026-12-24T20:49:02.3065319Z   ---
+2026-12-24T20:49:02.3066220Z   duration_ms: 0.702556
+2026-12-24T20:49:02.3066921Z   type: 'test'
+2026-12-24T20:49:02.3067754Z   ...
+2026-12-24T20:49:02.3068810Z # Subtest: currency math rejects negative, float, string, overflow and duplicate charge codes
+2026-12-24T20:49:02.3070852Z ok 60 - currency math rejects negative, float, string, overflow and duplicate charge codes
+2026-12-24T20:49:02.3071969Z   ---
+2026-12-24T20:49:02.3072869Z   duration_ms: 0.854934
+2026-12-24T20:49:02.3073575Z   type: 'test'
+2026-12-24T20:49:02.3074586Z   ...
+2026-12-24T20:49:02.3076314Z # Subtest: pickup estimate preserves allowance, excludes tips/taxes and requires platform funding for guarantee deficits
+2026-12-24T20:49:02.3078743Z ok 61 - pickup estimate preserves allowance, excludes tips/taxes and requires platform funding for guarantee deficits
+2026-12-24T20:49:02.3080307Z   ---
+2026-12-24T20:49:02.3080883Z   duration_ms: 0.433909
+2026-12-24T20:49:02.3081896Z   type: 'test'
+2026-12-24T20:49:02.3082482Z   ...
+2026-12-24T20:49:02.3084230Z # Subtest: quote hash commits prices, expiry, currency, route/policy and free-pretrip cancellation terms
+2026-12-24T20:49:02.3086401Z ok 62 - quote hash commits prices, expiry, currency, route/policy and free-pretrip cancellation terms
+2026-12-24T20:49:02.3087673Z   ---
+2026-12-24T20:49:02.3088341Z   duration_ms: 1.226977
+2026-12-24T20:49:02.3088983Z   type: 'test'
+2026-12-24T20:49:02.3089590Z   ...
+2026-12-24T20:49:02.3090855Z # Subtest: fare rules require independent signed current route, tariff, purpose and CAD/jurisdiction bindings
+2026-12-24T20:49:02.3092792Z ok 63 - fare rules require independent signed current route, tariff, purpose and CAD/jurisdiction bindings
+2026-12-24T20:49:02.3094312Z   ---
+2026-12-24T20:49:02.3094956Z   duration_ms: 97.122835
+2026-12-24T20:49:02.3095585Z   type: 'test'
+2026-12-24T20:49:02.3096136Z   ...
+2026-12-24T20:49:02.3097520Z # Subtest: long pickups require independently funded platform reservation bound to exact trip/driver/vehicle/quote/action
+2026-12-24T20:49:02.3099642Z ok 64 - long pickups require independently funded platform reservation bound to exact trip/driver/vehicle/quote/action
+2026-12-24T20:49:02.3101329Z   ---
+2026-12-24T20:49:02.3101934Z   duration_ms: 399.589266
+2026-12-24T20:49:02.3102599Z   type: 'test'
+2026-12-24T20:49:02.3103170Z   ...
+2026-12-24T20:49:02.3104452Z # Subtest: PT-01 requires explicit durable opt-in and rechecks signed session after I/O
+2026-12-24T20:49:02.3106006Z ok 65 - PT-01 requires explicit durable opt-in and rechecks signed session after I/O
+2026-12-24T20:49:02.3107053Z   ---
+2026-12-24T20:49:02.3107816Z   duration_ms: 2.066952
+2026-12-24T20:49:02.3108469Z   type: 'test'
+2026-12-24T20:49:02.3109038Z   ...
+2026-12-24T20:49:02.3110131Z # Subtest: PT-01 defaults fail-closed on missing consent and rejects unsupported purposes
+2026-12-24T20:49:02.3111657Z ok 66 - PT-01 defaults fail-closed on missing consent and rejects unsupported purposes
+2026-12-24T20:49:02.3112746Z   ---
+2026-12-24T20:49:02.3113634Z   duration_ms: 1.105097
+2026-12-24T20:49:02.3114627Z   type: 'test'
+2026-12-24T20:49:02.3115255Z   ...
+2026-12-24T20:49:02.3116245Z # Subtest: PT-01 rejects session/account/role/device/recovery changes and expiry
+2026-12-24T20:49:02.3117756Z ok 67 - PT-01 rejects session/account/role/device/recovery changes and expiry
+2026-12-24T20:49:02.3118796Z   ---
+2026-12-24T20:49:02.3119360Z   duration_ms: 1.576797
+2026-12-24T20:49:02.3119937Z   type: 'test'
+2026-12-24T20:49:02.3120446Z   ...
+2026-12-24T20:49:02.3121435Z # Subtest: PT-01 treats provider/store outages as denial, never as implicit consent
+2026-12-24T20:49:02.3122923Z ok 68 - PT-01 treats provider/store outages as denial, never as implicit consent
+2026-12-24T20:49:02.3124238Z   ---
+2026-12-24T20:49:02.3124883Z   duration_ms: 0.539528
+2026-12-24T20:49:02.3125560Z   type: 'test'
+2026-12-24T20:49:02.3126099Z   ...
+2026-12-24T20:49:02.3127318Z # Subtest: five independently keyed, current, bound approvals technically verify without granting production
+2026-12-24T20:49:02.3129177Z ok 69 - five independently keyed, current, bound approvals technically verify without granting production
+2026-12-24T20:49:02.3130404Z   ---
+2026-12-24T20:49:02.3131026Z   duration_ms: 4.027473
+2026-12-24T20:49:02.3131648Z   type: 'test'
+2026-12-24T20:49:02.3132190Z   ...
+2026-12-24T20:49:02.3133068Z # Subtest: reject missing, duplicate, revoked, expired and stale approvals
+2026-12-24T20:49:02.3134629Z ok 70 - reject missing, duplicate, revoked, expired and stale approvals
+2026-12-24T20:49:02.3135591Z   ---
+2026-12-24T20:49:02.3136160Z   duration_ms: 1.630679
+2026-12-24T20:49:02.3136767Z   type: 'test'
+2026-12-24T20:49:02.3137248Z   ...
+2026-12-24T20:49:02.3138143Z # Subtest: reject tampered issuer, insurance, driver, route or deployment and untrusted keys
+2026-12-24T20:49:02.3139513Z ok 71 - reject tampered issuer, insurance, driver, route or deployment and untrusted keys
+2026-12-24T20:49:02.3140517Z   ---
+2026-12-24T20:49:02.3141083Z   duration_ms: 3.792681
+2026-12-24T20:49:02.3141671Z   type: 'test'
+2026-12-24T20:49:02.3142160Z   ...
+2026-12-24T20:49:02.3143344Z # Subtest: checks five independent issuers and writes mandatory receipt, never production approval
+2026-12-24T20:49:02.3145281Z ok 72 - checks five independent issuers and writes mandatory receipt, never production approval
+2026-12-24T20:49:02.3146397Z   ---
+2026-12-24T20:49:02.3146996Z   duration_ms: 3.318977
+2026-12-24T20:49:02.3147621Z   type: 'test'
+2026-12-24T20:49:02.3148201Z   ...
+2026-12-24T20:49:02.3149078Z # Subtest: fails closed on missing issuer or operator credential
+2026-12-24T20:49:02.3150249Z ok 73 - fails closed on missing issuer or operator credential
+2026-12-24T20:49:02.3151116Z   ---
+2026-12-24T20:49:02.3151665Z   duration_ms: 1.331213
+2026-12-24T20:49:02.3152271Z   type: 'test'
+2026-12-24T20:49:02.3152848Z   ...
+2026-12-24T20:49:02.3153703Z # Subtest: fails shut for each independently unreachable issuer
+2026-12-24T20:49:02.3155105Z ok 74 - fails shut for each independently unreachable issuer
+2026-12-24T20:49:02.3155934Z   ---
+2026-12-24T20:49:02.3156568Z   duration_ms: 1.300345
+2026-12-24T20:49:02.3157639Z   type: 'test'
+2026-12-24T20:49:02.3158194Z   ...
+2026-12-24T20:49:02.3159184Z # Subtest: reject revoked, stale or mismatched evidence independently for each gate
+2026-12-24T20:49:02.3160634Z ok 75 - reject revoked, stale or mismatched evidence independently for each gate
+2026-12-24T20:49:02.3161594Z   ---
+2026-12-24T20:49:02.3162120Z   duration_ms: 1.435921
+2026-12-24T20:49:02.3162688Z   type: 'test'
+2026-12-24T20:49:02.3163224Z   ...
+2026-12-24T20:49:02.3164235Z # Subtest: audit outage or false verifier proof cannot be admitted
+2026-12-24T20:49:02.3165428Z ok 76 - audit outage or false verifier proof cannot be admitted
+2026-12-24T20:49:02.3166314Z   ---
+2026-12-24T20:49:02.3166924Z   duration_ms: 0.830018
+2026-12-24T20:49:02.3167569Z   type: 'test'
+2026-12-24T20:49:02.3168111Z   ...
+2026-12-24T20:49:02.4263019Z # Subtest: exact private coordinates stay exact; approximate coordinates are reduced before routing/storage
+2026-12-24T20:49:02.4274824Z ok 77 - exact private coordinates stay exact; approximate coordinates are reduced before routing/storage
+2026-12-24T20:49:02.4276009Z   ---
+2026-12-24T20:49:02.4276645Z   duration_ms: 3.229538
+2026-12-24T20:49:02.4277259Z   type: 'test'
+2026-12-24T20:49:02.4277805Z   ...
+2026-12-24T20:49:02.4278941Z # Subtest: provider-neutral route returns only municipality precision, metrics and provenance
+2026-12-24T20:49:02.4280595Z ok 78 - provider-neutral route returns only municipality precision, metrics and provenance
+2026-12-24T20:49:02.4281676Z   ---
+2026-12-24T20:49:02.4282307Z   duration_ms: 6.575284
+2026-12-24T20:49:02.4282990Z   type: 'test'
+2026-12-24T20:49:02.4283576Z   ...
+2026-12-24T20:49:02.4285051Z # Subtest: signed routing rejects forged/mismatched/stale/ambiguous/unavailable/out-of-scope evidence
+2026-12-24T20:49:02.4286811Z ok 79 - signed routing rejects forged/mismatched/stale/ambiguous/unavailable/out-of-scope evidence
+2026-12-24T20:49:02.4288430Z   ---
+2026-12-24T20:49:02.4289088Z   duration_ms: 24.08318
+2026-12-24T20:49:02.4289779Z   type: 'test'
+2026-12-24T20:49:02.4290365Z   ...
+2026-12-24T20:49:02.4293430Z # Subtest: private storage requires explicit valid encryption and retention configuration
+2026-12-24T20:49:02.4307910Z ok 80 - private storage requires explicit valid encryption and retention configuration
+2026-12-24T20:49:02.4317051Z   ---
+2026-12-24T20:49:02.4317758Z   duration_ms: 0.654676
+2026-12-24T20:49:02.4318472Z   type: 'test'
+2026-12-24T20:49:02.4319082Z   ...
+2026-12-24T20:49:02.4320216Z # Subtest: signed lookup and navigation bind subject, nonce, payload and endpoint geometry
+2026-12-24T20:49:02.4321799Z ok 81 - signed lookup and navigation bind subject, nonce, payload and endpoint geometry
+2026-12-24T20:49:02.4322837Z   ---
+2026-12-24T20:49:02.4323493Z   duration_ms: 20.709101
+2026-12-24T20:49:02.4324361Z   type: 'test'
+2026-12-24T20:49:02.4324960Z   ...
+2026-12-24T20:49:02.4454138Z # Subtest: Milestone B: deployed and pilot default authorizations are both locked off
+2026-12-24T20:49:02.4471204Z ok 82 - Milestone B: deployed and pilot default authorizations are both locked off
+2026-12-24T20:49:02.4472325Z   ---
+2026-12-24T20:49:02.4472706Z   duration_ms: 3.865158
+2026-12-24T20:49:02.4473126Z   type: 'test'
+2026-12-24T20:49:02.4473436Z   ...
+2026-12-24T20:49:02.4474406Z # Subtest: Milestone B: zero-capacity pilot cannot accept even apparently eligible ride
+2026-12-24T20:49:02.4475564Z ok 83 - Milestone B: zero-capacity pilot cannot accept even apparently eligible ride
+2026-12-24T20:49:02.4476247Z   ---
+2026-12-24T20:49:02.4476596Z   duration_ms: 0.760015
+2026-12-24T20:49:02.4476979Z   type: 'test'
+2026-12-24T20:49:02.4477308Z   ...
+2026-12-24T20:49:02.4478099Z # Subtest: Milestone B: restored audit and legal holds must match and cannot reenable traffic
+2026-12-24T20:49:02.4479251Z ok 84 - Milestone B: restored audit and legal holds must match and cannot reenable traffic
+2026-12-24T20:49:02.4479911Z   ---
+2026-12-24T20:49:02.4480254Z   duration_ms: 0.97456
+2026-12-24T20:49:02.4480624Z   type: 'test'
+2026-12-24T20:49:02.4481329Z   ...
+2026-12-24T20:49:02.4482130Z # Subtest: Milestone B: independently staffed recovery still cannot admit public traffic
+2026-12-24T20:49:02.4492485Z ok 85 - Milestone B: independently staffed recovery still cannot admit public traffic
+2026-12-24T20:49:02.4495057Z   ---
+2026-12-24T20:49:02.4495654Z   duration_ms: 2.479832
+2026-12-24T20:49:02.4496353Z   type: 'test'
+2026-12-24T20:49:02.4496880Z   ...
+2026-12-24T20:49:02.4497884Z # Subtest: restore proof binds release, migrations, records, audit chain and legal holds
+2026-12-24T20:49:02.4499247Z ok 86 - restore proof binds release, migrations, records, audit chain and legal holds
+2026-12-24T20:49:02.4500166Z   ---
+2026-12-24T20:49:02.4500734Z   duration_ms: 3.35283
+2026-12-24T20:49:02.4501330Z   type: 'test'
+2026-12-24T20:49:02.4501856Z   ...
+2026-12-24T20:49:02.4502901Z # Subtest: recovery incident pauses, routes escalation and confirms audit before reporting
+2026-12-24T20:49:02.4505030Z ok 87 - recovery incident pauses, routes escalation and confirms audit before reporting
+2026-12-24T20:49:02.4506238Z   ---
+2026-12-24T20:49:02.4511341Z   duration_ms: 2.274304
+2026-12-24T20:49:02.4512086Z   type: 'test'
+2026-12-24T20:49:02.4512649Z   ...
+2026-12-24T20:49:02.4514072Z # Subtest: rollback enforces independent dual approval, revision and verified holds; traffic remains disabled
+2026-12-24T20:49:02.4515860Z ok 88 - rollback enforces independent dual approval, revision and verified holds; traffic remains disabled
+2026-12-24T20:49:02.4516973Z   ---
+2026-12-24T20:49:02.4517746Z   duration_ms: 1.304834
+2026-12-24T20:49:02.4518587Z   type: 'test'
+2026-12-24T20:49:02.4519199Z   ...
+2026-12-24T20:49:02.4520323Z # Subtest: job processing uses existing allowlisted durable worker and cannot expose arbitrary handlers
+2026-12-24T20:49:02.4522010Z ok 89 - job processing uses existing allowlisted durable worker and cannot expose arbitrary handlers
+2026-12-24T20:49:02.4523114Z   ---
+2026-12-24T20:49:02.4523961Z   duration_ms: 0.556581
+2026-12-24T20:49:02.4524593Z   type: 'test'
+2026-12-24T20:49:02.4524970Z   ...
+2026-12-24T20:49:02.4536719Z # Subtest: duty coverage rejects absent, expired and single point of failure
+2026-12-24T20:49:02.4546864Z ok 90 - duty coverage rejects absent, expired and single point of failure
+2026-12-24T20:49:02.4547879Z   ---
+2026-12-24T20:49:02.4548432Z   duration_ms: 1.479954
+2026-12-24T20:49:02.4549079Z   type: 'test'
+2026-12-24T20:49:02.4549655Z   ...
+2026-12-24T20:49:02.4550742Z # Subtest: missed acknowledgment escalates to backup and supervisor without pretending a notification happened
+2026-12-24T20:49:02.4552467Z ok 91 - missed acknowledgment escalates to backup and supervisor without pretending a notification happened
+2026-12-24T20:49:02.4553570Z   ---
+2026-12-24T20:49:02.4554716Z   duration_ms: 0.320705
+2026-12-24T20:49:02.4555511Z   type: 'test'
+2026-12-24T20:49:02.4556171Z   ...
+2026-12-24T20:49:02.4557370Z # Subtest: emergency controls prohibit self approval, excessive duration, unauthorized override and revoked grants
+2026-12-24T20:49:02.4559196Z ok 92 - emergency controls prohibit self approval, excessive duration, unauthorized override and revoked grants
+2026-12-24T20:49:02.4561652Z   ---
+2026-12-24T20:49:02.4562281Z   duration_ms: 0.331346
+2026-12-24T20:49:02.4562896Z   type: 'test'
+2026-12-24T20:49:02.4563363Z   ...
+2026-12-24T20:49:02.4564820Z # Subtest: independently signed acceptance requires all five matching deployment gates and rejects forged and stale evidence
+2026-12-24T20:49:02.4566755Z ok 93 - independently signed acceptance requires all five matching deployment gates and rejects forged and stale evidence
+2026-12-24T20:49:02.4567874Z   ---
+2026-12-24T20:49:02.4568359Z   duration_ms: 4.395229
+2026-12-24T20:49:02.4568928Z   type: 'test'
+2026-12-24T20:49:02.4569386Z   ...
+2026-12-24T20:49:02.5080868Z # Subtest: monitor projects only safe dispatch and eligibility states; audited, least privilege
+2026-12-24T20:49:02.5087727Z ok 94 - monitor projects only safe dispatch and eligibility states; audited, least privilege
+2026-12-24T20:49:02.5089345Z   ---
+2026-12-24T20:49:02.5089887Z   duration_ms: 4.021233
+2026-12-24T20:49:02.5090448Z   type: 'test'
+2026-12-24T20:49:02.5090923Z   ...
+2026-12-24T20:49:02.5091849Z # Subtest: incident triage and canonical safety recovery are audited and revision gated
+2026-12-24T20:49:02.5095315Z ok 95 - incident triage and canonical safety recovery are audited and revision gated
+2026-12-24T20:49:02.5096023Z   ---
+2026-12-24T20:49:02.5134896Z   duration_ms: 1.539537
+2026-12-24T20:49:02.5186329Z   type: 'test'
+2026-12-24T20:49:02.5187176Z   ...
+2026-12-24T20:49:02.5188241Z # Subtest: deny invalid audit authority/projections, payload injection, stale authorization
+2026-12-24T20:49:02.5189584Z ok 96 - deny invalid audit authority/projections, payload injection, stale authorization
+2026-12-24T20:49:02.5190404Z   ---
+2026-12-24T20:49:02.5190853Z   duration_ms: 0.92146
+2026-12-24T20:49:02.5191320Z   type: 'test'
+2026-12-24T20:49:02.5192176Z   ...
+2026-12-24T20:49:02.5193119Z # Subtest: HTTP requires bearer and denies unsupported operator verbs and unbound deployments
+2026-12-24T20:49:02.5194673Z ok 97 - HTTP requires bearer and denies unsupported operator verbs and unbound deployments
+2026-12-24T20:49:02.5195534Z   ---
+2026-12-24T20:49:02.5195983Z   duration_ms: 36.5931
+2026-12-24T20:49:02.5196472Z   type: 'test'
+2026-12-24T20:49:02.5196892Z   ...
+2026-12-24T20:49:02.5198012Z # Subtest: concrete monitors use private PostgreSQL lease and independently reverified eligibility, never location
+2026-12-24T20:49:02.5199702Z ok 98 - concrete monitors use private PostgreSQL lease and independently reverified eligibility, never location
+2026-12-24T20:49:02.5200662Z   ---
+2026-12-24T20:49:02.5201102Z   duration_ms: 1.64208
+2026-12-24T20:49:02.5201586Z   type: 'test'
+2026-12-24T20:49:02.5202006Z   ...
+2026-12-24T20:49:02.6174948Z # Subtest: PT-03 rejects wallet-consent signer reuse by any financial projection authority
+2026-12-24T20:49:02.6216112Z ok 99 - PT-03 rejects wallet-consent signer reuse by any financial projection authority
+2026-12-24T20:49:02.6225455Z   ---
+2026-12-24T20:49:02.6226187Z   duration_ms: 107.512208
+2026-12-24T20:49:02.6226889Z   type: 'test'
+2026-12-24T20:49:02.6227404Z   ...
+2026-12-24T20:49:02.6375433Z # Subtest: Pay adapter consumes canonical Wallet Keccak and exact PaymentRegistry identity tuple
+2026-12-24T20:49:02.6377127Z ok 100 - Pay adapter consumes canonical Wallet Keccak and exact PaymentRegistry identity tuple
+2026-12-24T20:49:02.6377967Z   ---
+2026-12-24T20:49:02.6378344Z   duration_ms: 33.882072
+2026-12-24T20:49:02.6378757Z   type: 'test'
+2026-12-24T20:49:02.6379084Z   ...
+2026-12-24T20:49:02.6379980Z # Subtest: exact direct-token call rejects wrong target, recipient, payer, chain, amount and calldata
+2026-12-24T20:49:02.6381354Z ok 101 - exact direct-token call rejects wrong target, recipient, payer, chain, amount and calldata
+2026-12-24T20:49:02.6382127Z   ---
+2026-12-24T20:49:02.6382481Z   duration_ms: 8.679778
+2026-12-24T20:49:02.6382914Z   type: 'test'
+2026-12-24T20:49:02.6383244Z   ...
+2026-12-24T20:49:02.6384692Z # Subtest: adopted 80/20 and 10% development policy conserves the reference example without commission on allowance
+2026-12-24T20:49:02.6386271Z ok 102 - adopted 80/20 and 10% development policy conserves the reference example without commission on allowance
+2026-12-24T20:49:02.6387117Z   ---
+2026-12-24T20:49:02.6387467Z   duration_ms: 0.92141
+2026-12-24T20:49:02.6387876Z   type: 'test'
+2026-12-24T20:49:02.6388199Z   ...
+2026-12-24T20:49:02.6389272Z # Subtest: refunds preserve driver earned income, allowance and all collected tips; deficits remain platform obligations
+2026-12-24T20:49:02.6390929Z ok 103 - refunds preserve driver earned income, allowance and all collected tips; deficits remain platform obligations
+2026-12-24T20:49:02.6391833Z   ---
+2026-12-24T20:49:02.6392186Z   duration_ms: 0.334211
+2026-12-24T20:49:02.6392581Z   type: 'test'
+2026-12-24T20:49:02.6392895Z   ...
+2026-12-24T20:49:02.6394150Z # Subtest: actual engagement includes pickup and cancellation, and per-trip ceilings do not claw back pay-period earnings
+2026-12-24T20:49:02.6396594Z ok 104 - actual engagement includes pickup and cancellation, and per-trip ceilings do not claw back pay-period earnings
+2026-12-24T20:49:02.6397534Z   ---
+2026-12-24T20:49:02.6397894Z   duration_ms: 0.620272
+2026-12-24T20:49:02.6398293Z   type: 'test'
+2026-12-24T20:49:02.6398620Z   ...
+2026-12-24T20:49:02.6399641Z # Subtest: boundary accounting keeps taxes/pass-through separate and never creates negative earnings/development
+2026-12-24T20:49:02.6401237Z ok 105 - boundary accounting keeps taxes/pass-through separate and never creates negative earnings/development
+2026-12-24T20:49:02.6402102Z   ---
+2026-12-24T20:49:02.6402448Z   duration_ms: 1.95979
+2026-12-24T20:49:02.6402830Z   type: 'test'
+2026-12-24T20:49:02.6403149Z   ...
+2026-12-24T20:49:02.6434384Z # Subtest: pilot must remain disabled by default even with plausible production flags
+2026-12-24T20:49:02.6436158Z ok 106 - pilot must remain disabled by default even with plausible production flags
+2026-12-24T20:49:02.6436951Z   ---
+2026-12-24T20:49:02.6437624Z   duration_ms: 2.798273
+2026-12-24T20:49:02.6438147Z   type: 'test'
+2026-12-24T20:49:02.6438567Z   ...
+2026-12-24T20:49:02.6461795Z # Subtest: valid proof can only establish review readiness and never enable a real ride
+2026-12-24T20:49:02.6463004Z ok 107 - valid proof can only establish review readiness and never enable a real ride
+2026-12-24T20:49:02.6463702Z   ---
+2026-12-24T20:49:02.6474746Z   duration_ms: 1.44056
+2026-12-24T20:49:02.6475199Z   type: 'test'
+2026-12-24T20:49:02.6475579Z   ...
+2026-12-24T20:49:02.6476383Z # Subtest: driver, vehicle, route, capacity and expiry negatives fail closed
+2026-12-24T20:49:02.6477467Z ok 108 - driver, vehicle, route, capacity and expiry negatives fail closed
+2026-12-24T20:49:02.6478153Z   ---
+2026-12-24T20:49:02.6478567Z   duration_ms: 0.815429
+2026-12-24T20:49:02.6479024Z   type: 'test'
+2026-12-24T20:49:02.6479391Z   ...
+2026-12-24T20:49:02.6480048Z # Subtest: hard capacity and monitoring thresholds deny admission
+2026-12-24T20:49:02.6481001Z ok 109 - hard capacity and monitoring thresholds deny admission
+2026-12-24T20:49:02.6481600Z   ---
+2026-12-24T20:49:02.6482002Z   duration_ms: 0.81599
+2026-12-24T20:49:02.6482456Z   type: 'test'
+2026-12-24T20:49:02.6482836Z   ...
+2026-12-24T20:49:02.6484080Z # Subtest: emergency stop requires authorized operator and correct revision; lost monitoring stays stopped
+2026-12-24T20:49:02.6485642Z ok 110 - emergency stop requires authorized operator and correct revision; lost monitoring stays stopped
+2026-12-24T20:49:02.6486508Z   ---
+2026-12-24T20:49:02.6486895Z   duration_ms: 0.483663
+2026-12-24T20:49:02.6487314Z   type: 'test'
+2026-12-24T20:49:02.6487661Z   ...
+2026-12-24T20:49:02.6614261Z # Subtest: SQL paths use parameterized CAS, do not expose consent via log or broad reads
+2026-12-24T20:49:02.6629672Z ok 111 - SQL paths use parameterized CAS, do not expose consent via log or broad reads
+2026-12-24T20:49:02.6630776Z   ---
+2026-12-24T20:49:02.6631341Z   duration_ms: 2.608886
+2026-12-24T20:49:02.6631942Z   type: 'test'
+2026-12-24T20:49:02.6632519Z   ...
+2026-12-24T20:49:02.7002929Z # Subtest: erasure requires independently signed complete provider inventory and holds remain outstanding
+2026-12-24T20:49:02.7032795Z ok 112 - erasure requires independently signed complete provider inventory and holds remain outstanding
+2026-12-24T20:49:02.7033943Z   ---
+2026-12-24T20:49:02.7034327Z   duration_ms: 10.95306
+2026-12-24T20:49:02.7034728Z   type: 'test'
+2026-12-24T20:49:02.7035077Z   ...
+2026-12-24T20:49:02.7035944Z # Subtest: vault receipt requires independent cryptographic signer and exact custody binding
+2026-12-24T20:49:02.7037233Z ok 113 - vault receipt requires independent cryptographic signer and exact custody binding
+2026-12-24T20:49:02.7037965Z   ---
+2026-12-24T20:49:02.7038333Z   duration_ms: 1.375177
+2026-12-24T20:49:02.7038728Z   type: 'test'
+2026-12-24T20:49:02.7039045Z   ...
+2026-12-24T20:49:02.7049108Z # Subtest: legal approval cannot be self-issued or assumed from a draft policy
+2026-12-24T20:49:02.7078104Z ok 114 - legal approval cannot be self-issued or assumed from a draft policy
+2026-12-24T20:49:02.7084769Z   ---
+2026-12-24T20:49:02.7085427Z   duration_ms: 0.464227
+2026-12-24T20:49:02.7086143Z   type: 'test'
+2026-12-24T20:49:02.7086794Z   ...
+2026-12-24T20:49:02.7088280Z # Subtest: telemetry rejects arbitrary identifiers and governance requires separately assigned officers and providers
+2026-12-24T20:49:02.7090394Z ok 115 - telemetry rejects arbitrary identifiers and governance requires separately assigned officers and providers
+2026-12-24T20:49:02.7091720Z   ---
+2026-12-24T20:49:02.7092403Z   duration_ms: 1.224702
+2026-12-24T20:49:02.7093083Z   type: 'test'
+2026-12-24T20:49:02.7093692Z   ...
+2026-12-24T20:49:02.7095439Z # Subtest: scheduler alerts on overdue and failure without leaking exception details, and prohibits concurrent runs
+2026-12-24T20:49:02.7098072Z ok 116 - scheduler alerts on overdue and failure without leaking exception details, and prohibits concurrent runs
+2026-12-24T20:49:02.7099362Z   ---
+2026-12-24T20:49:02.7100005Z   duration_ms: 1.209353
+2026-12-24T20:49:02.7100750Z   type: 'test'
+2026-12-24T20:49:02.7101313Z   ...
+2026-12-24T20:49:02.7213983Z # Subtest: account takeover: swapped privilege/resource after async consent read fails
+2026-12-24T20:49:02.7220747Z ok 117 - account takeover: swapped privilege/resource after async consent read fails
+2026-12-24T20:49:02.7221748Z   ---
+2026-12-24T20:49:02.7222360Z   duration_ms: 2.940231
+2026-12-24T20:49:02.7222957Z   type: 'test'
+2026-12-24T20:49:02.7223429Z   ...
+2026-12-24T20:49:02.7224621Z # Subtest: authority spoofing and forged driver/vehicle pilot projections never activate public ride
+2026-12-24T20:49:02.7226330Z ok 118 - authority spoofing and forged driver/vehicle pilot projections never activate public ride
+2026-12-24T20:49:02.7227335Z   ---
+2026-12-24T20:49:02.7227876Z   duration_ms: 0.691806
+2026-12-24T20:49:02.7228584Z   type: 'test'
+2026-12-24T20:49:02.7229146Z   ...
+2026-12-24T20:49:02.7231582Z # Subtest: escalation abuse and stale emergency stop command are rejected
+2026-12-24T20:49:02.7234874Z ok 119 - escalation abuse and stale emergency stop command are rejected
+2026-12-24T20:49:02.7235844Z   ---
+2026-12-24T20:49:02.7236448Z   duration_ms: 0.401017
+2026-12-24T20:49:02.7237138Z   type: 'test'
+2026-12-24T20:49:02.7237809Z   ...
+2026-12-24T20:49:02.7244170Z # Subtest: stale or modified recovery evidence cannot erase incident or audit lineage
+2026-12-24T20:49:02.7246660Z ok 120 - stale or modified recovery evidence cannot erase incident or audit lineage
+2026-12-24T20:49:02.7247577Z   ---
+2026-12-24T20:49:02.7248151Z   duration_ms: 0.685454
+2026-12-24T20:49:02.7248754Z   type: 'test'
+2026-12-24T20:49:02.7249347Z   ...
+2026-12-24T20:49:02.7252423Z # Subtest: compromised erasure provider cannot satisfy missing inventory with forged receipts
+2026-12-24T20:49:02.7254679Z ok 121 - compromised erasure provider cannot satisfy missing inventory with forged receipts
+2026-12-24T20:49:02.7255840Z   ---
+2026-12-24T20:49:02.7256479Z   duration_ms: 3.437562
+2026-12-24T20:49:02.7257148Z   type: 'test'
+2026-12-24T20:49:02.7257733Z   ...
+2026-12-24T20:49:02.8036456Z # Subtest: real local Registry and Wallet owner contracts: admission, factory binding, epoch, revoke and deprecate
+2026-12-24T20:49:02.8061144Z not ok 122 - real local Registry and Wallet owner contracts: admission, factory binding, epoch, revoke and deprecate
+2026-12-24T20:49:02.8084818Z   ---
+2026-12-24T20:49:02.8094431Z   duration_ms: 48.229553
+2026-12-24T20:49:02.8114928Z   type: 'test'
+2026-12-24T20:49:02.8135458Z   location: '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/rideshare/test/r04-registry-chain.test.mjs:14:1'
+2026-12-24T20:49:02.8136908Z   failureType: 'testCodeFailure'
+2026-12-24T20:49:02.8137662Z   error: |-
+2026-12-24T20:49:02.8138422Z     The expression evaluated to a falsy value:
+2026-12-24T20:49:02.8139188Z     
+2026-12-24T20:49:02.8139839Z       assert.ok(out)
+2026-12-24T20:49:02.8140438Z     
+2026-12-24T20:49:02.8141657Z   code: 'ERR_ASSERTION'
+2026-12-24T20:49:02.8142390Z   name: 'AssertionError'
+2026-12-24T20:49:02.8143117Z   expected: true
+2026-12-24T20:49:02.8143989Z   operator: '=='
+2026-12-24T20:49:02.8144593Z   stack: |-
+2026-12-24T20:49:02.8146237Z     TestContext.<anonymous> (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/rideshare/test/r04-registry-chain.test.mjs:15:9)
+2026-12-24T20:49:02.8147901Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-24T20:49:02.8148920Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-24T20:49:02.8149920Z     Test.start (node:internal/test_runner/test:944:17)
+2026-12-24T20:49:02.8151096Z     startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+2026-12-24T20:49:02.8151956Z   ...
+2026-12-24T20:49:04.0538215Z # Subtest: R07 approved fare authority signs exact policy and rejects expired or unpinned rates
+2026-12-24T20:49:04.0539981Z ok 123 - R07 approved fare authority signs exact policy and rejects expired or unpinned rates
+2026-12-24T20:49:04.0540900Z   ---
+2026-12-24T20:49:04.0541347Z   duration_ms: 43.853498
+2026-12-24T20:49:04.0541818Z   type: 'test'
+2026-12-24T20:49:04.0542188Z   ...
+2026-12-24T20:49:04.0543327Z # Subtest: R07 independently signed selection and canonical merchant invoice preparation use exact immutable request
+2026-12-24T20:49:04.0545344Z ok 124 - R07 independently signed selection and canonical merchant invoice preparation use exact immutable request
+2026-12-24T20:49:04.0546357Z   ---
+2026-12-24T20:49:04.0546777Z   duration_ms: 508.31298
+2026-12-24T20:49:04.0547252Z   type: 'test'
+2026-12-24T20:49:04.0547616Z   ...
+2026-12-24T20:49:04.0548668Z # Subtest: R07 rejects registry, asset denomination, overcollection, changed conversion fee and reused nonce
+2026-12-24T20:49:04.0551916Z ok 125 - R07 rejects registry, asset denomination, overcollection, changed conversion fee and reused nonce
+2026-12-24T20:49:04.0553233Z   ---
+2026-12-24T20:49:04.0554041Z   duration_ms: 342.3775
+2026-12-24T20:49:04.0554531Z   type: 'test'
+2026-12-24T20:49:04.0554886Z   ...
+2026-12-24T20:49:04.0555782Z # Subtest: R07 finalized actual registry/receipt/transfer witness and reorganization denial
+2026-12-24T20:49:04.0557072Z ok 126 - R07 finalized actual registry/receipt/transfer witness and reorganization denial
+2026-12-24T20:49:04.0557869Z   ---
+2026-12-24T20:49:04.0558276Z   duration_ms: 151.760124
+2026-12-24T20:49:04.0558706Z   type: 'test'
+2026-12-24T20:49:04.0559041Z   ...
+2026-12-24T20:49:04.0559892Z # Subtest: R07 Treasury funded reservation, finalized release, purpose and recipient checks
+2026-12-24T20:49:04.0561119Z ok 127 - R07 Treasury funded reservation, finalized release, purpose and recipient checks
+2026-12-24T20:49:04.0561795Z   ---
+2026-12-24T20:49:04.0562122Z   duration_ms: 48.578933
+2026-12-24T20:49:04.0562507Z   type: 'test'
+2026-12-24T20:49:04.0562816Z   ...
+2026-12-24T20:49:04.0563642Z # Subtest: R07 exact funded refund and canonical 10 percent development contribution receipts
+2026-12-24T20:49:04.0565147Z ok 128 - R07 exact funded refund and canonical 10 percent development contribution receipts
+2026-12-24T20:49:04.0565881Z   ---
+2026-12-24T20:49:04.0566223Z   duration_ms: 78.946466
+2026-12-24T20:49:04.0566590Z   type: 'test'
+2026-12-24T20:49:04.0566878Z   ...
+2026-12-24T20:49:04.0719225Z # Subtest: R07 Wallet hands off the reviewed exact call once, rejects scope and unknown submission outcomes
+2026-12-24T20:49:04.0721941Z ok 129 - R07 Wallet hands off the reviewed exact call once, rejects scope and unknown submission outcomes
+2026-12-24T20:49:04.0722845Z   ---
+2026-12-24T20:49:04.0723259Z   duration_ms: 72.304133
+2026-12-24T20:49:04.0723945Z   type: 'test'
+2026-12-24T20:49:04.0724309Z   ...
+2026-12-24T20:49:04.0725223Z # Subtest: R07 cancellation holds every unused collected cent and mandatory driver obligations
+2026-12-24T20:49:04.0726612Z ok 130 - R07 cancellation holds every unused collected cent and mandatory driver obligations
+2026-12-24T20:49:04.0727478Z   ---
+2026-12-24T20:49:04.0727908Z   duration_ms: 0.602077
+2026-12-24T20:49:04.0729068Z   type: 'test'
+2026-12-24T20:49:04.0894522Z   ...
+2026-12-24T20:49:04.0895648Z # Subtest: authenticated upload grant binds applicant, vehicle, digest and bounded file; foreign grant fails
+2026-12-24T20:49:04.0915863Z ok 131 - authenticated upload grant binds applicant, vehicle, digest and bounded file; foreign grant fails
+2026-12-24T20:49:04.0941768Z   ---
+2026-12-24T20:49:04.0942752Z   duration_ms: 3.555383
+2026-12-24T20:49:04.0943903Z   type: 'test'
+2026-12-24T20:49:04.0947324Z   ...
+2026-12-24T20:49:04.0948688Z # Subtest: replacement preserves other document kinds and never carries evidence across vehicles
+2026-12-24T20:49:04.0963661Z ok 132 - replacement preserves other document kinds and never carries evidence across vehicles
+2026-12-24T20:49:04.0964795Z   ---
+2026-12-24T20:49:04.0965330Z   duration_ms: 6.227497
+2026-12-24T20:49:04.0966928Z   type: 'test'
+2026-12-24T20:49:04.0967416Z   ...
+2026-12-24T20:49:04.0968878Z # Subtest: foreign vehicle receipt, revoked receipt and vault outage fail closed; recovery succeeds
+2026-12-24T20:49:04.0970962Z ok 133 - foreign vehicle receipt, revoked receipt and vault outage fail closed; recovery succeeds
+2026-12-24T20:49:04.0972039Z   ---
+2026-12-24T20:49:04.0972748Z   duration_ms: 2.454174
+2026-12-24T20:49:04.0973504Z   type: 'test'
+2026-12-24T20:49:04.0974108Z   ...
+2026-12-24T20:49:04.0975158Z # Subtest: reviewer metadata and evidence grant separated from applicant; revoked receipt prevents approval
+2026-12-24T20:49:04.0976917Z ok 134 - reviewer metadata and evidence grant separated from applicant; revoked receipt prevents approval
+2026-12-24T20:49:04.1005043Z   ---
+2026-12-24T20:49:04.1005636Z   duration_ms: 4.960546
+2026-12-24T20:49:04.1006211Z   type: 'test'
+2026-12-24T20:49:04.1006724Z   ...
+2026-12-24T20:49:04.1008061Z # Subtest: independent remediation permits replacement after approval; applicant cannot bypass revoked status
+2026-12-24T20:49:04.1023954Z ok 135 - independent remediation permits replacement after approval; applicant cannot bypass revoked status
+2026-12-24T20:49:04.1024876Z   ---
+2026-12-24T20:49:04.1025258Z   duration_ms: 3.469841
+2026-12-24T20:49:04.1025678Z   type: 'test'
+2026-12-24T20:49:04.1026037Z   ...
+2026-12-24T20:49:04.1027105Z # Subtest: ciphertext is bound to trip, exact participants, text and command, deterministic only on exact retries
+2026-12-24T20:49:04.1032518Z ok 136 - ciphertext is bound to trip, exact participants, text and command, deterministic only on exact retries
+2026-12-24T20:49:04.1033477Z   ---
+2026-12-24T20:49:04.1034178Z   duration_ms: 6.55722
+2026-12-24T20:49:04.1034633Z   type: 'test'
+2026-12-24T20:49:04.1035025Z   ...
+2026-12-24T20:49:04.1036280Z # Subtest: owner signatures reject replay, altered payload, wrong signing key, expiration
+2026-12-24T20:49:04.1037671Z ok 137 - owner signatures reject replay, altered payload, wrong signing key, expiration
+2026-12-24T20:49:04.1038419Z   ---
+2026-12-24T20:49:04.1038820Z   duration_ms: 7.37289
+2026-12-24T20:49:04.1039186Z   type: 'test'
+2026-12-24T20:49:04.1039493Z   ...
+2026-12-24T20:49:04.1040361Z # Subtest: notification acknowledgment must be signed and bound to exact command, recipient and consent revision
+2026-12-24T20:49:04.1041787Z ok 138 - notification acknowledgment must be signed and bound to exact command, recipient and consent revision
+2026-12-24T20:49:04.1042599Z   ---
+2026-12-24T20:49:04.1043188Z   duration_ms: 2.191608
+2026-12-24T20:49:04.1043573Z   type: 'test'
+2026-12-24T20:49:04.1044146Z   ...
+2026-12-24T20:49:04.1045116Z # Subtest: owner callbacks reject browser origin, cookies, foreign credential and wrong method
+2026-12-24T20:49:04.1046620Z ok 139 - owner callbacks reject browser origin, cookies, foreign credential and wrong method
+2026-12-24T20:49:04.1047403Z   ---
+2026-12-24T20:49:04.1047758Z   duration_ms: 36.012906
+2026-12-24T20:49:04.1048201Z   type: 'test'
+2026-12-24T20:49:04.1048697Z   ...
+2026-12-24T20:49:04.1049715Z # Subtest: deployed Travel static consumer verifies exact opaque bearer and cannot book or authorize payments
+2026-12-24T20:49:04.1051986Z ok 140 - deployed Travel static consumer verifies exact opaque bearer and cannot book or authorize payments
+2026-12-24T20:49:04.1052989Z   ---
+2026-12-24T20:49:04.1053372Z   duration_ms: 3.071789
+2026-12-24T20:49:04.1053984Z   type: 'test'
+2026-12-24T20:49:04.1054338Z   ...
+2026-12-24T20:49:04.1055515Z # Subtest: privacy telemetry only accepts closed event vocabulary and aggregate data, rejects keys and values with private canaries
+2026-12-24T20:49:04.1057434Z ok 141 - privacy telemetry only accepts closed event vocabulary and aggregate data, rejects keys and values with private canaries
+2026-12-24T20:49:04.1058451Z   ---
+2026-12-24T20:49:04.1058805Z   duration_ms: 1.967094
+2026-12-24T20:49:04.1059276Z   type: 'test'
+2026-12-24T20:49:04.1059994Z   ...
+2026-12-24T20:49:04.1061175Z # Subtest: managed vault scanner verifies exact bytes, signed nonce and verdict; malware, tampering and outage fail closed
+2026-12-24T20:49:04.1063214Z ok 142 - managed vault scanner verifies exact bytes, signed nonce and verdict; malware, tampering and outage fail closed
+2026-12-24T20:49:04.1064398Z   ---
+2026-12-24T20:49:04.1064793Z   duration_ms: 36.594433
+2026-12-24T20:49:04.1065217Z   type: 'test'
+2026-12-24T20:49:04.1065554Z   ...
+2026-12-24T20:49:04.1066294Z # Subtest: managed vault denies unsigned, altered and replayed proof envelopes
+2026-12-24T20:49:04.1067583Z ok 143 - managed vault denies unsigned, altered and replayed proof envelopes
+2026-12-24T20:49:04.1068293Z   ---
+2026-12-24T20:49:04.1068975Z   duration_ms: 2.675582
+2026-12-24T20:49:04.1069400Z   type: 'test'
+2026-12-24T20:49:04.1069721Z   ...
+2026-12-24T20:49:04.1070761Z # Subtest: managed credential file rejects tampering, permissive modes, symlinks and missing independent pins
+2026-12-24T20:49:04.1072469Z ok 144 - managed credential file rejects tampering, permissive modes, symlinks and missing independent pins
+2026-12-24T20:49:04.1073334Z   ---
+2026-12-24T20:49:04.1073681Z   duration_ms: 5.241125
+2026-12-24T20:49:04.1074290Z   type: 'test'
+2026-12-24T20:49:04.1074611Z   ...
+2026-12-24T20:49:04.1075563Z # Subtest: PostgreSQL connection uses explicit CA and hostname verification; URL cannot override TLS options
+2026-12-24T20:49:04.1077144Z ok 145 - PostgreSQL connection uses explicit CA and hostname verification; URL cannot override TLS options
+2026-12-24T20:49:04.1079724Z   ---
+2026-12-24T20:49:04.1080103Z   duration_ms: 1.178975
+2026-12-24T20:49:04.1080470Z   type: 'test'
+2026-12-24T20:49:04.1080766Z   ...
+2026-12-24T20:49:04.1081398Z # Subtest: provider guard times out, opens circuit, then safely recovers
+2026-12-24T20:49:04.1082336Z ok 146 - provider guard times out, opens circuit, then safely recovers
+2026-12-24T20:49:04.1082942Z   ---
+2026-12-24T20:49:04.1083303Z   duration_ms: 22.262904
+2026-12-24T20:49:04.1083689Z   type: 'test'
+2026-12-24T20:49:04.1084175Z   ...
+2026-12-24T20:49:04.1084885Z # Subtest: invalid queue/worker configuration rejected before database access
+2026-12-24T20:49:04.1086198Z ok 147 - invalid queue/worker configuration rejected before database access
+2026-12-24T20:49:04.1086819Z   ---
+2026-12-24T20:49:04.1087145Z   duration_ms: 0.766026
+2026-12-24T20:49:04.1087508Z   type: 'test'
+2026-12-24T20:49:04.1087799Z   ...
+2026-12-24T20:49:04.1088611Z # Subtest: admitted worker invokes only allowlisted handler and acknowledges fenced completion
+2026-12-24T20:49:04.1089820Z ok 148 - admitted worker invokes only allowlisted handler and acknowledges fenced completion
+2026-12-24T20:49:04.1090527Z   ---
+2026-12-24T20:49:04.1090840Z   duration_ms: 1.074219
+2026-12-24T20:49:04.1091194Z   type: 'test'
+2026-12-24T20:49:04.1091481Z   ...
+2026-12-24T20:49:04.1092232Z # Subtest: failed worker operation persists bounded retry and does not acknowledge success
+2026-12-24T20:49:04.1093666Z ok 149 - failed worker operation persists bounded retry and does not acknowledge success
+2026-12-24T20:49:04.1094699Z   ---
+2026-12-24T20:49:04.1095026Z   duration_ms: 0.346615
+2026-12-24T20:49:04.1095410Z   type: 'test'
+2026-12-24T20:49:04.1095705Z   ...
+2026-12-24T20:49:04.1096725Z # Subtest: authenticated rider can read, opt in, revoke and erase preferences
+2026-12-24T20:49:04.1097677Z ok 150 - authenticated rider can read, opt in, revoke and erase preferences
+2026-12-24T20:49:04.1098271Z   ---
+2026-12-24T20:49:04.1098598Z   duration_ms: 42.041408
+2026-12-24T20:49:04.1099167Z   type: 'test'
+2026-12-24T20:49:04.1099471Z   ...
+2026-12-24T20:49:04.1100219Z # Subtest: missing or forged credentials, other account and unsupported verbs fail closed
+2026-12-24T20:49:04.1101458Z ok 151 - missing or forged credentials, other account and unsupported verbs fail closed
+2026-12-24T20:49:04.1102132Z   ---
+2026-12-24T20:49:04.1102464Z   duration_ms: 4.497281
+2026-12-24T20:49:04.1103207Z   type: 'test'
+2026-12-24T20:49:04.1103500Z   ...
+2026-12-24T20:49:04.1104391Z # Subtest: all preferences are private by default, including communications and history
+2026-12-24T20:49:04.1105720Z ok 152 - all preferences are private by default, including communications and history
+2026-12-24T20:49:04.1106372Z   ---
+2026-12-24T20:49:04.1106687Z   duration_ms: 2.237324
+2026-12-24T20:49:04.1107126Z   type: 'test'
+2026-12-24T20:49:04.1107419Z   ...
+2026-12-24T20:49:04.1108024Z # Subtest: owner can update, read, erase; changes require matching revision
+2026-12-24T20:49:04.1108928Z ok 153 - owner can update, read, erase; changes require matching revision
+2026-12-24T20:49:04.1109521Z   ---
+2026-12-24T20:49:04.1109859Z   duration_ms: 2.572827
+2026-12-24T20:49:04.1110223Z   type: 'test'
+2026-12-24T20:49:04.1110515Z   ...
+2026-12-24T20:49:04.1111441Z # Subtest: cross-account and missing sessions fail closed without touching store
+2026-12-24T20:49:04.1112446Z ok 154 - cross-account and missing sessions fail closed without touching store
+2026-12-24T20:49:04.1113073Z   ---
+2026-12-24T20:49:04.1113385Z   duration_ms: 1.62061
+2026-12-24T20:49:04.1113962Z   type: 'test'
+2026-12-24T20:49:04.1114288Z   ...
+2026-12-24T20:49:04.1115067Z # Subtest: reject unauthorized and malformed fields, consent, revisions and accessors
+2026-12-24T20:49:04.1116243Z ok 155 - reject unauthorized and malformed fields, consent, revisions and accessors
+2026-12-24T20:49:04.1116911Z   ---
+2026-12-24T20:49:04.1117220Z   duration_ms: 2.984085
+2026-12-24T20:49:04.1117574Z   type: 'test'
+2026-12-24T20:49:04.1117895Z   ...
+2026-12-24T20:49:04.1118589Z # Subtest: failed candidate rolls back to pinned prior image, rechecks readiness and avoids schema down-migration
+2026-12-24T20:49:04.1120400Z ok 156 - failed candidate rolls back to pinned prior image, rechecks readiness and avoids schema down-migration
+2026-12-24T20:49:04.1121289Z   ---
+2026-12-24T20:49:04.1121661Z   duration_ms: 50.604362
+2026-12-24T20:49:04.1122073Z   type: 'test'
+2026-12-24T20:49:04.1122413Z   ...
+2026-12-24T20:49:04.1123138Z # Subtest: failed rollback leaves traffic stopped and never signals success
+2026-12-24T20:49:04.1124379Z ok 157 - failed rollback leaves traffic stopped and never signals success
+2026-12-24T20:49:04.1125049Z   ---
+2026-12-24T20:49:04.1125416Z   duration_ms: 25.03647
+2026-12-24T20:49:04.1125823Z   type: 'test'
+2026-12-24T20:49:04.1126144Z   ...
+2026-12-24T20:49:04.1126592Z # Subtest: SAFE-INCIDENT preserves scoped incident report and audit receipt
+2026-12-24T20:49:04.1127227Z ok 158 - SAFE-INCIDENT preserves scoped incident report and audit receipt
+2026-12-24T20:49:04.1127619Z   ---
+2026-12-24T20:49:04.1127840Z   duration_ms: 3.578035
+2026-12-24T20:49:04.1128084Z   type: 'test'
+2026-12-24T20:49:04.1128285Z   ...
+2026-12-24T20:49:04.1129172Z # Subtest: SAFE-SUPPORT prevents caller-selected owner/role and audits accepted case
+2026-12-24T20:49:04.1130384Z ok 159 - SAFE-SUPPORT prevents caller-selected owner/role and audits accepted case
+2026-12-24T20:49:04.1131093Z   ---
+2026-12-24T20:49:04.1131465Z   duration_ms: 0.659425
+2026-12-24T20:49:04.1131877Z   type: 'test'
+2026-12-24T20:49:04.1132214Z   ...
+2026-12-24T20:49:04.1133120Z # Subtest: SAFE-ESCALATION requires staffed roster and delivery receipt; no false acknowledgment
+2026-12-24T20:49:04.1134664Z ok 160 - SAFE-ESCALATION requires staffed roster and delivery receipt; no false acknowledgment
+2026-12-24T20:49:04.1135713Z   ---
+2026-12-24T20:49:04.1135942Z   duration_ms: 1.056545
+2026-12-24T20:49:04.1136204Z   type: 'test'
+2026-12-24T20:49:04.1136401Z   ...
+2026-12-24T20:49:04.1136868Z # Subtest: SAFE-OPERATOR rejects same-person approval and limits emergency operations
+2026-12-24T20:49:04.1137559Z ok 161 - SAFE-OPERATOR rejects same-person approval and limits emergency operations
+2026-12-24T20:49:04.1138333Z   ---
+2026-12-24T20:49:04.1138712Z   duration_ms: 1.007482
+2026-12-24T20:49:04.1139133Z   type: 'test'
+2026-12-24T20:49:04.1139471Z   ...
+2026-12-24T20:49:04.1140351Z # Subtest: SAFE-DRILL isolated only, verifies restore, never resumes or grants passenger access
+2026-12-24T20:49:04.1141673Z ok 162 - SAFE-DRILL isolated only, verifies restore, never resumes or grants passenger access
+2026-12-24T20:49:04.1142438Z   ---
+2026-12-24T20:49:04.1143000Z   duration_ms: 2.251892
+2026-12-24T20:49:04.1143431Z   type: 'test'
+2026-12-24T20:49:04.1143948Z   ...
+2026-12-24T20:49:04.1144646Z # Subtest: safety report and resolve use protected no-store HTTP route
+2026-12-24T20:49:04.1145719Z ok 163 - safety report and resolve use protected no-store HTTP route
+2026-12-24T20:49:04.1146392Z   ---
+2026-12-24T20:49:04.1146763Z   duration_ms: 44.744012
+2026-12-24T20:49:04.1147177Z   type: 'test'
+2026-12-24T20:49:04.1147634Z   ...
+2026-12-24T20:49:04.1148529Z # Subtest: safety HTTP rejects missing bearer, malformed body, unsupported methods and query data
+2026-12-24T20:49:04.1149886Z ok 164 - safety HTTP rejects missing bearer, malformed body, unsupported methods and query data
+2026-12-24T20:49:04.1150658Z   ---
+2026-12-24T20:49:04.1151022Z   duration_ms: 3.141952
+2026-12-24T20:49:04.1151436Z   type: 'test'
+2026-12-24T20:49:04.1151769Z   ...
+2026-12-24T20:49:04.1152562Z # Subtest: PT-11 example cannot start pods, publish ingress, or obtain cluster tokens
+2026-12-24T20:49:04.1153306Z ok 165 - PT-11 example cannot start pods, publish ingress, or obtain cluster tokens
+2026-12-24T20:49:04.1153935Z   ---
+2026-12-24T20:49:04.1154307Z   duration_ms: 1.721319
+2026-12-24T20:49:04.1154741Z   type: 'test'
+2026-12-24T20:49:04.1154957Z   ...
+2026-12-24T20:49:04.1155398Z # Subtest: PT-11 entrypoint requires protected managed config and localhost only
+2026-12-24T20:49:04.1156036Z ok 166 - PT-11 entrypoint requires protected managed config and localhost only
+2026-12-24T20:49:04.1156423Z   ---
+2026-12-24T20:49:04.1156639Z   duration_ms: 0.354919
+2026-12-24T20:49:04.1156873Z   type: 'test'
+2026-12-24T20:49:04.1157064Z   ...
+2026-12-24T20:49:04.1158135Z # Subtest: template remains nonproduction, fully disabled, with digest-pinned image and named managed secrets
+2026-12-24T20:49:04.1159734Z ok 167 - template remains nonproduction, fully disabled, with digest-pinned image and named managed secrets
+2026-12-24T20:49:04.1160596Z   ---
+2026-12-24T20:49:04.1160970Z   duration_ms: 3.364553
+2026-12-24T20:49:04.1161380Z   type: 'test'
+2026-12-24T20:49:04.1161804Z   ...
+2026-12-24T20:49:04.1162711Z # Subtest: deny forged service, privilege, live routing, floating container, and missing trust
+2026-12-24T20:49:04.1164209Z ok 168 - deny forged service, privilege, live routing, floating container, and missing trust
+2026-12-24T20:49:04.1164775Z   ---
+2026-12-24T20:49:04.1165020Z   duration_ms: 1.559795
+2026-12-24T20:49:04.1165278Z   type: 'test'
+2026-12-24T20:49:04.1165472Z   ...
+2026-12-24T20:49:04.1166509Z # Subtest: environment credentials and release cannot be smuggled in through config
+2026-12-24T20:49:04.1167711Z ok 169 - environment credentials and release cannot be smuggled in through config
+2026-12-24T20:49:04.1168419Z   ---
+2026-12-24T20:49:04.1168796Z   duration_ms: 0.504112
+2026-12-24T20:49:04.1169194Z   type: 'test'
+2026-12-24T20:49:04.1169526Z   ...
+2026-12-24T20:49:04.1170399Z # Subtest: redacted evidence reports unready and denied acceptance without sensitive payloads
+2026-12-24T20:49:04.1171738Z ok 170 - redacted evidence reports unready and denied acceptance without sensitive payloads
+2026-12-24T20:49:04.1172437Z   ---
+2026-12-24T20:49:04.1172743Z   duration_ms: 2.184247
+2026-12-24T20:49:04.1173126Z   type: 'test'
+2026-12-24T20:49:04.1173442Z   ...
+2026-12-24T20:49:04.1174676Z # Subtest: fresh consent and signed rider trip scope produce strictly bounded Travel handoff
+2026-12-24T20:49:04.1175854Z ok 171 - fresh consent and signed rider trip scope produce strictly bounded Travel handoff
+2026-12-24T20:49:04.1176534Z   ---
+2026-12-24T20:49:04.1176855Z   duration_ms: 5.50346
+2026-12-24T20:49:04.1177217Z   type: 'test'
+2026-12-24T20:49:04.1177518Z   ...
+2026-12-24T20:49:04.1178332Z # Subtest: revoked session, terminal trip, stale revision and idempotency conflict fail closed
+2026-12-24T20:49:04.1179572Z ok 172 - revoked session, terminal trip, stale revision and idempotency conflict fail closed
+2026-12-24T20:49:04.1180279Z   ---
+2026-12-24T20:49:04.1180613Z   duration_ms: 1.225664
+2026-12-24T20:49:04.1181174Z   type: 'test'
+2026-12-24T20:49:04.1181491Z   ...
+2026-12-24T20:49:04.1182389Z # Subtest: Travel consumer uses separate verified API and cannot enable Genesis payments or booking
+2026-12-24T20:49:04.1183687Z ok 173 - Travel consumer uses separate verified API and cannot enable Genesis payments or booking
+2026-12-24T20:49:04.1184660Z   ---
+2026-12-24T20:49:04.1184989Z   duration_ms: 1.679201
+2026-12-24T20:49:04.1185352Z   type: 'test'
+2026-12-24T20:49:04.1185656Z   ...
+2026-12-24T20:49:04.1186474Z # Subtest: v1 handoff API fail closed when service absent, bearer invalid and verbs unsupported
+2026-12-24T20:49:04.1187693Z ok 174 - v1 handoff API fail closed when service absent, bearer invalid and verbs unsupported
+2026-12-24T20:49:04.1188396Z   ---
+2026-12-24T20:49:04.1188732Z   duration_ms: 37.999297
+2026-12-24T20:49:04.1189108Z   type: 'test'
+2026-12-24T20:49:04.1189405Z   ...
+2026-12-24T20:49:04.1190143Z # Subtest: consent lookup rejects wrong account/session even for same trip and actor
+2026-12-24T20:49:04.1191265Z ok 175 - consent lookup rejects wrong account/session even for same trip and actor
+2026-12-24T20:49:04.1191928Z   ---
+2026-12-24T20:49:04.1192254Z   duration_ms: 0.740447
+2026-12-24T20:49:04.1192625Z   type: 'test'
+2026-12-24T20:49:04.1192923Z   ...
+2026-12-24T20:49:04.1193865Z # Subtest: owner-issued grants enforce trip, session, revision, expiry and recipient binding
+2026-12-24T20:49:04.1195083Z ok 176 - owner-issued grants enforce trip, session, revision, expiry and recipient binding
+2026-12-24T20:49:04.1195807Z   ---
+2026-12-24T20:49:04.1196142Z   duration_ms: 5.336486
+2026-12-24T20:49:04.1196509Z   type: 'test'
+2026-12-24T20:49:04.1196807Z   ...
+2026-12-24T20:49:04.1197488Z # Subtest: tampered, stale and expired Messenger grants fail closed before delivery
+2026-12-24T20:49:04.1198499Z ok 177 - tampered, stale and expired Messenger grants fail closed before delivery
+2026-12-24T20:49:04.1199093Z   ---
+2026-12-24T20:49:04.1199425Z   duration_ms: 1.12284
+2026-12-24T20:49:04.1199779Z   type: 'test'
+2026-12-24T20:49:04.1200069Z   ...
+2026-12-24T20:49:04.1200767Z # Subtest: negative boundaries reject malformed contents and unsafe Messenger results
+2026-12-24T20:49:04.1201818Z ok 178 - negative boundaries reject malformed contents and unsafe Messenger results
+2026-12-24T20:49:04.1202440Z   ---
+2026-12-24T20:49:04.1202750Z   duration_ms: 2.257302
+2026-12-24T20:49:04.1203168Z   type: 'test'
+2026-12-24T20:49:04.1203460Z   ...
+2026-12-24T20:49:04.1204467Z # Subtest: notification payload has no location, message, payment or identity and respects opt-out
+2026-12-24T20:49:04.1205871Z ok 179 - notification payload has no location, message, payment or identity and respects opt-out
+2026-12-24T20:49:04.1206649Z   ---
+2026-12-24T20:49:04.1207007Z   duration_ms: 1.229171
+2026-12-24T20:49:04.1207410Z   type: 'test'
+2026-12-24T20:49:04.1207736Z   ...
+2026-12-24T20:49:04.1208607Z # Subtest: communications HTTP never exposes endpoints without service and checks bearer/method
+2026-12-24T20:49:04.1209951Z ok 180 - communications HTTP never exposes endpoints without service and checks bearer/method
+2026-12-24T20:49:04.1210892Z   ---
+2026-12-24T20:49:04.1211215Z   duration_ms: 33.803303
+2026-12-24T20:49:04.1211573Z   type: 'test'
+2026-12-24T20:49:04.1211860Z   ...
+2026-12-24T20:49:04.1212695Z # Subtest: PT-01 consumer denies revoked consent and unavailable consent authority before notification
+2026-12-24T20:49:04.1214514Z ok 181 - PT-01 consumer denies revoked consent and unavailable consent authority before notification
+2026-12-24T20:49:04.1215251Z   ---
+2026-12-24T20:49:04.1215647Z   duration_ms: 0.425964
+2026-12-24T20:49:04.1216035Z   type: 'test'
+2026-12-24T20:49:04.1216349Z   ...
+2026-12-24T20:49:04.1217287Z # Subtest: PT-05 denies a driver message after silent reassignment even when rider recipient is unchanged
+2026-12-24T20:49:04.1218700Z ok 182 - PT-05 denies a driver message after silent reassignment even when rider recipient is unchanged
+2026-12-24T20:49:04.1219482Z   ---
+2026-12-24T20:49:04.1220019Z   duration_ms: 0.61402
+2026-12-24T20:49:04.1220413Z   type: 'test'
+2026-12-24T20:49:04.1220737Z   ...
+2026-12-24T20:49:04.1221686Z # Subtest: PT-05 denies notification if trip revision changes before delivery
+2026-12-24T20:49:04.1222740Z ok 183 - PT-05 denies notification if trip revision changes before delivery
+2026-12-24T20:49:04.1223474Z   ---
+2026-12-24T20:49:04.1224109Z   duration_ms: 0.493612
+2026-12-24T20:49:04.1224481Z   type: 'test'
+2026-12-24T20:49:04.1224774Z   ...
+2026-12-24T20:49:04.1225618Z # Subtest: PT-05 driver cannot publish rider notification without rider-specific session consent
+2026-12-24T20:49:04.1226818Z ok 184 - PT-05 driver cannot publish rider notification without rider-specific session consent
+2026-12-24T20:49:04.1227774Z   ---
+2026-12-24T20:49:04.1228139Z   duration_ms: 0.885742
+2026-12-24T20:49:04.1228485Z   type: 'test'
+2026-12-24T20:49:04.1228974Z   ...
+2026-12-24T20:49:04.1229682Z # Subtest: ordered trip lifecycle is immutable and completion has no financial side effects
+2026-12-24T20:49:04.1230422Z ok 185 - ordered trip lifecycle is immutable and completion has no financial side effects
+2026-12-24T20:49:04.1231159Z   ---
+2026-12-24T20:49:04.1231528Z   duration_ms: 3.08775
+2026-12-24T20:49:04.1231890Z   type: 'test'
+2026-12-24T20:49:04.1232195Z   ...
+2026-12-24T20:49:04.1232821Z # Subtest: roles and participant binding reject cross-account actions
+2026-12-24T20:49:04.1233931Z ok 186 - roles and participant binding reject cross-account actions
+2026-12-24T20:49:04.1234380Z   ---
+2026-12-24T20:49:04.1234599Z   duration_ms: 1.208421
+2026-12-24T20:49:04.1234822Z   type: 'test'
+2026-12-24T20:49:04.1235010Z   ...
+2026-12-24T20:49:04.1235390Z # Subtest: out-of-order, stale and replayed commands do not mutate state
+2026-12-24T20:49:04.1235943Z ok 187 - out-of-order, stale and replayed commands do not mutate state
+2026-12-24T20:49:04.1236278Z   ---
+2026-12-24T20:49:04.1236485Z   duration_ms: 0.519752
+2026-12-24T20:49:04.1236708Z   type: 'test'
+2026-12-24T20:49:04.1236898Z   ...
+2026-12-24T20:49:04.1237390Z # Subtest: independent admission must be fresh and bound to exact trip, route, driver and vehicle
+2026-12-24T20:49:04.1238128Z ok 188 - independent admission must be fresh and bound to exact trip, route, driver and vehicle
+2026-12-24T20:49:04.1238555Z   ---
+2026-12-24T20:49:04.1238759Z   duration_ms: 0.795522
+2026-12-24T20:49:04.1238984Z   type: 'test'
+2026-12-24T20:49:04.1239169Z   ...
+2026-12-24T20:49:04.1239629Z # Subtest: pause stops new risk, preserves pre-trip cancellation and in-progress completion
+2026-12-24T20:49:04.1240316Z ok 189 - pause stops new risk, preserves pre-trip cancellation and in-progress completion
+2026-12-24T20:49:04.1240733Z   ---
+2026-12-24T20:49:04.1240934Z   duration_ms: 1.275538
+2026-12-24T20:49:04.1241154Z   type: 'test'
+2026-12-24T20:49:04.1241338Z   ...
+2026-12-24T20:49:04.1241720Z # Subtest: private routes and identities never appear in public discovery
+2026-12-24T20:49:04.1242582Z ok 190 - private routes and identities never appear in public discovery
+2026-12-24T20:49:04.1242964Z   ---
+2026-12-24T20:49:04.1243174Z   duration_ms: 0.317831
+2026-12-24T20:49:04.1243580Z   type: 'test'
+2026-12-24T20:49:04.1243971Z   ...
+2026-12-24T20:49:04.1244477Z # Subtest: malformed IDs, extra location fields, self-assignment and invalid snapshots fail closed
+2026-12-24T20:49:04.1245224Z ok 191 - malformed IDs, extra location fields, self-assignment and invalid snapshots fail closed
+2026-12-24T20:49:04.1245665Z   ---
+2026-12-24T20:49:04.1245867Z   duration_ms: 0.685033
+2026-12-24T20:49:04.1246090Z   type: 'test'
+2026-12-24T20:49:04.1246277Z   ...
+2026-12-24T20:49:04.1246723Z # Subtest: all state/action/actor combinations enforce the lifecycle and authority matrix
+2026-12-24T20:49:04.1247392Z ok 192 - all state/action/actor combinations enforce the lifecycle and authority matrix
+2026-12-24T20:49:04.1247800Z   ---
+2026-12-24T20:49:04.1247996Z   duration_ms: 5.656864
+2026-12-24T20:49:04.1248213Z   type: 'test'
+2026-12-24T20:49:04.1248396Z   ...
+2026-12-24T20:49:04.1248946Z # Subtest: inherited claims, symbols and accessors cannot bypass the input schema
+2026-12-24T20:49:04.1249573Z ok 193 - inherited claims, symbols and accessors cannot bypass the input schema
+2026-12-24T20:49:04.1249948Z   ---
+2026-12-24T20:49:04.1250147Z   duration_ms: 0.890441
+2026-12-24T20:49:04.1250368Z   type: 'test'
+2026-12-24T20:49:04.1250551Z   ...
+2026-12-24T20:49:04.1250921Z # Subtest: safe-integer boundaries and malformed admission fail closed
+2026-12-24T20:49:04.1251457Z ok 194 - safe-integer boundaries and malformed admission fail closed
+2026-12-24T20:49:04.1252045Z   ---
+2026-12-24T20:49:04.1252394Z   duration_ms: 1.359837
+2026-12-24T20:49:04.1252777Z   type: 'test'
+2026-12-24T20:49:04.1253097Z   ...
+2026-12-24T20:49:04.1254090Z # Subtest: active-trip safety termination cannot be ordinary cancellation or a driver override
+2026-12-24T20:49:04.1255048Z ok 195 - active-trip safety termination cannot be ordinary cancellation or a driver override
+2026-12-24T20:49:04.1255480Z   ---
+2026-12-24T20:49:04.1255692Z   duration_ms: 0.546482
+2026-12-24T20:49:04.1255919Z   type: 'test'
+2026-12-24T20:49:04.1256122Z   ...
+2026-12-24T20:49:04.1256308Z 1..195
+2026-12-24T20:49:04.1256498Z # tests 195
+2026-12-24T20:49:04.1256695Z # suites 0
+2026-12-24T20:49:04.1256881Z # pass 193
+2026-12-24T20:49:04.1257063Z # fail 2
+2026-12-24T20:49:04.1257247Z # cancelled 0
+2026-12-24T20:49:04.1257440Z # skipped 0
+2026-12-24T20:49:04.1257622Z # todo 0
+2026-12-24T20:49:04.1257830Z # duration_ms 3197.603593
+2026-12-24T20:49:04.1268549Z ##[error]Process completed with exit code 1.
+2026-12-24T20:49:04.1468380Z Post job cleanup.
+2026-12-24T20:49:04.2433044Z [command]/usr/bin/git version
+2026-12-24T20:49:04.2481839Z git version 2.56.1
+2026-12-24T20:49:04.2529528Z Temporarily overriding HOME='/home/runner/work/_temp/ea7ee62f-98e1-4e49-8889-13fd77162bfc' before making global git config changes
+2026-12-24T20:49:04.2531157Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T20:49:04.2535801Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-24T20:49:04.2796349Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T20:49:04.2865737Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T20:49:04.3269763Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T20:49:04.3339746Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T20:49:04.3721847Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T20:49:04.3763129Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T20:49:04.4992669Z Print service container logs: e702ade46bc84767b7d5f016d3cd6446_postgres16_cb8c6c
+2026-12-24T20:49:04.4998085Z ##[command]/usr/bin/docker logs --details 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582
+2026-12-24T20:49:04.5162482Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-24T20:49:04.5163424Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-24T20:49:04.5164900Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-24T20:49:04.5165907Z  2026-12-24 20:48:00.144 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24T20:49:04.5166651Z  2026-12-24 20:48:00.145 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-24T20:49:04.5167176Z  2026-12-24 20:48:00.145 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-24T20:49:04.5167723Z  2026-12-24 20:48:00.146 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-24T20:49:04.5168303Z  2026-12-24 20:48:00.148 UTC [64] LOG:  database system was shut down at 2026-12-24 20:48:00 UTC
+2026-12-24T20:49:04.5168819Z  2026-12-24 20:48:00.152 UTC [1] LOG:  database system is ready to accept connections
+2026-12-24T20:49:04.5169227Z  This user must also own the server process.
+2026-12-24T20:49:04.5169510Z  
+2026-12-24T20:49:04.5169787Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-24T20:49:04.5170223Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-24T20:49:04.5170641Z  The default text search configuration will be set to "english".
+2026-12-24T20:49:04.5170995Z  
+2026-12-24T20:49:04.5171188Z  Data page checksums are disabled.
+2026-12-24T20:49:04.5171427Z  
+2026-12-24T20:49:04.5171718Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-24T20:49:04.5172117Z  creating subdirectories ... ok
+2026-12-24T20:49:04.5172439Z  selecting dynamic shared memory implementation ... posix
+2026-12-24T20:49:04.5172782Z  selecting default max_connections ... 100
+2026-12-24T20:49:04.5173096Z  selecting default shared_buffers ... 128MB
+2026-12-24T20:49:04.5173382Z  selecting default time zone ... Etc/UTC
+2026-12-24T20:49:04.5173660Z  creating configuration files ... ok
+2026-12-24T20:49:04.5174339Z  running bootstrap script ... ok
+2026-12-24T20:49:04.5174649Z  performing post-bootstrap initialization ... ok
+2026-12-24T20:49:04.5174956Z  syncing data to disk ... ok
+2026-12-24T20:49:04.5175180Z  
+2026-12-24T20:49:04.5175361Z  
+2026-12-24T20:49:04.5175590Z  Success. You can now start the database server using:
+2026-12-24T20:49:04.5175891Z  
+2026-12-24T20:49:04.5176125Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-24T20:49:04.5176473Z  
+2026-12-24T20:49:04.5177109Z  waiting for server to start....2026-12-24 20:47:59.827 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24T20:49:04.5177978Z  2026-12-24 20:47:59.828 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-24T20:49:04.5178531Z  2026-12-24 20:47:59.831 UTC [51] LOG:  database system was shut down at 2026-12-24 20:47:59 UTC
+2026-12-24T20:49:04.5179037Z  2026-12-24 20:47:59.837 UTC [48] LOG:  database system is ready to accept connections
+2026-12-24T20:49:04.5179400Z   done
+2026-12-24T20:49:04.5179579Z  server started
+2026-12-24T20:49:04.5179778Z  CREATE DATABASE
+2026-12-24T20:49:04.5179966Z  
+2026-12-24T20:49:04.5180131Z  
+2026-12-24T20:49:04.5180447Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-24T20:49:04.5180841Z  
+2026-12-24T20:49:04.5181530Z  2026-12-24 20:48:00.022 UTC [48] LOG:  received fast shutdown request
+2026-12-24T20:49:04.5182976Z  waiting for server to shut down....2026-12-24 20:48:00.022 UTC [48] LOG:  aborting any active transactions
+2026-12-24T20:49:04.5184553Z  2026-12-24 20:48:00.024 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-24T20:49:04.5185457Z  2026-12-24 20:48:00.025 UTC [49] LOG:  shutting down
+2026-12-24T20:49:04.5186112Z  2026-12-24 20:48:00.026 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-24T20:49:04.5187400Z  2026-12-24 20:48:00.043 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.014 s, sync=0.002 s, total=0.018 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943068, redo lsn=0/1943068
+2026-12-24T20:49:04.5188451Z  2026-12-24 20:48:00.051 UTC [48] LOG:  database system is shut down
+2026-12-24T20:49:04.5188778Z   done
+2026-12-24T20:49:04.5188962Z  server stopped
+2026-12-24T20:49:04.5189167Z  
+2026-12-24T20:49:04.5189403Z  PostgreSQL init process complete; ready for start up.
+2026-12-24T20:49:04.5189708Z  
+2026-12-24T20:49:04.5197349Z Stop and remove container: e702ade46bc84767b7d5f016d3cd6446_postgres16_cb8c6c
+2026-12-24T20:49:04.5202411Z ##[command]/usr/bin/docker rm --force 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582
+2026-12-24T20:49:05.2993465Z 562620f564f65e0a5bcb66ffd6d6aab962aa756e79af046e7feff50c96652582
+2026-12-24T20:49:05.3030599Z Remove container network: github_network_90e777a8701d4a09a9d92ea857824643
+2026-12-24T20:49:05.3035311Z ##[command]/usr/bin/docker network rm github_network_90e777a8701d4a09a9d92ea857824643
+2026-12-24T20:49:05.3759459Z github_network_90e777a8701d4a09a9d92ea857824643
+2026-12-24T20:49:05.3843187Z Cleaning up orphan processes
+2026-12-24T20:49:05.4385750Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

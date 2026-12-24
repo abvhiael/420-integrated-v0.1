@@ -1,0 +1,73 @@
+name: SP-8 focused responsive and accessibility browser qualification
+on:
+  push:
+    branches: [feat/spades-sp8-responsive]
+    paths: ['.github/workflows/sp8-responsive-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - name: Verify exact SP-8 source and qualification scope
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp8-current
+          git rev-parse HEAD > qualification/sp8-current/source-sha.txt
+          python3 - <<'PY'
+          import subprocess
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          expected={"bong-goggles/web/core/spades-tabletop.js":"fe5f6b5191c6cbac4d6cec000f4af87e010f75fa","bong-goggles/web/core/spades.css":"b1a6ba8f948a21d1dd205e01b14962b9e8d48522","bong-goggles/web/test/spades-tabletop.test.js":"2c0b82b6af5c83c91b7e7afbe5893dbb99e1e13e","bong-goggles/web/scripts/qualify-web.mjs":"999c24ecc0529dbc29f0f0bfe556d5c7b140357a","bong-goggles/web/scripts/qualify-sp8-browser.mjs":"be5296baec875746e995f34929bbf527c50f907b","docs/games/classics/SP-8-RESPONSIVE-ACCESSIBILITY.md":"73af7d0b00d38ffaf1abc30c401e679305a4dee7"}
+          assert git('rev-parse','HEAD^')=='0c0e8cd60ba8fe6ee7ad39dc026762a9c4fba703'
+          assert set(git('diff','--name-only','f74580517de0a154045733c3324bebca7dc7179f','HEAD').splitlines())==set(expected)|{'.github/workflows/sp8-responsive-qualification.yml'}
+          for p,h in expected.items():assert git('rev-parse','HEAD:'+p)==h,p
+          PY
+          git diff --check f74580517de0a154045733c3324bebca7dc7179f HEAD
+          git diff --exit-code f74580517de0a154045733c3324bebca7dc7179f HEAD -- packages/spadesdeck services/bong-goggles-account-social deployments/bong-goggles-spades bong-goggles/web/core/spades-{match,deck,bidding,trick,score,settlement,ai,local,network,social}.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Affected tabletop JavaScript regression
+        run: |
+          set -euo pipefail
+          node --check bong-goggles/web/core/spades-tabletop.js
+          node --check bong-goggles/web/scripts/qualify-sp8-browser.mjs
+          node --check bong-goggles/web/scripts/qualify-web.mjs
+          node --test bong-goggles/web/test/spades-tabletop.test.js | tee qualification/sp8-current/js.log
+      - name: Publish exact checkout and install three required browser engines
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          npm run build
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium firefox webkit
+      - name: SP-8 desktop, tablet, Android and iOS-compatible browser matrix
+        env:
+          SP8_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          node bong-goggles/web/scripts/qualify-sp8-browser.mjs | tee qualification/sp8-current/browser.log
+      - name: Exact SP-8 publication and source identity
+        run: |
+          set -euo pipefail
+          cmp bong-goggles/web/core/spades-tabletop.js bong-goggles/web/dist/core/spades-tabletop.js
+          cmp bong-goggles/web/core/spades.css bong-goggles/web/dist/core/spades.css
+          test "$(wc -c < bong-goggles/web/dist/core/spades-tabletop.js)" -le 40960
+          test "$(wc -c < bong-goggles/web/dist/core/spades.css)" -le 28672
+          sha256sum bong-goggles/web/core/spades-tabletop.js bong-goggles/web/core/spades.css bong-goggles/web/test/spades-tabletop.test.js bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/scripts/qualify-sp8-browser.mjs docs/games/classics/SP-8-RESPONSIVE-ACCESSIBILITY.md bong-goggles/web/dist/core/spades-tabletop.js bong-goggles/web/dist/core/spades.css > qualification/sp8-current/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp8-current/SOURCE-SHA256SUMS
+          cd qualification/sp8-current
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sp8-responsive-accessibility-qualification
+          path: qualification/sp8-current/
+          if-no-files-found: error
+          retention-days: 7

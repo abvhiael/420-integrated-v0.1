@@ -170,7 +170,7 @@ func (h *Handler) finishVisual(w http.ResponseWriter,r *http.Request,ctx context
  var used int64;e=tx.QueryRowContext(ctx,`SELECT COALESCE((SELECT sum(u.total) FROM shutterbud.visual_uploads u JOIN shutterbud.visuals v ON v.id=u.visual_id WHERE v.owner=$1 AND u.state='pending' AND u.id<>$2),0)+COALESCE((SELECT sum(octet_length(f.content)+COALESCE(octet_length(f.preview),0)) FROM shutterbud.visual_frames f JOIN shutterbud.visuals v ON v.id=f.visual_id WHERE v.owner=$1),0)`,actor,id).Scan(&used);if e!=nil{dbError(w,e);return};if used+int64(len(normalized.content)+len(normalized.preview))>visualQuota{deny(w,403);return}
  var preview any
  if len(normalized.preview)>0{preview=normalized.preview}
- if e=visualExec(ctx,tx,"INSERT INTO shutterbud.visual_frames(visual_id,slot,mime,content,alt,captions,duration_ms,preview) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",u.Visual,u.Slot,normalized.mime,normalized.content,u.Alt,u.Captions,normalized.duration,preview);e!=nil{dbError(w,e);return}
+ if e=visualExec(ctx,tx,"INSERT INTO shutterbud.visual_frames(visual_id,slot,mime,content,alt,captions,duration_ms,preview,original_sha256,normalized_sha256) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)",u.Visual,u.Slot,normalized.mime,normalized.content,u.Alt,u.Captions,normalized.duration,preview,digestVisual(data),digestVisual(normalized.content));e!=nil{dbError(w,e);return}
  if e=visualExec(ctx,tx,"UPDATE shutterbud.visual_uploads SET state='complete',data=''::bytea,updated_at=clock_timestamp() WHERE id=$1",id);e!=nil{dbError(w,e);return}
  if e=tx.Commit();e!=nil{dbError(w,e);return};u.State="complete";reply(w,200,u)
 }

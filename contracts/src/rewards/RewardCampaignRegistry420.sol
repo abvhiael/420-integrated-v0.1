@@ -47,7 +47,7 @@ contract RewardCampaignRegistry420 is I420System {
         uint64 startsAt,
         uint64 endsAt
     ) external returns (bytes32 campaignId) {
-        if(appId==OriginalWorkIds420.SS) revert InvalidInput();
+        if(appId==OriginalWorkIds420.SS||appId==OriginalWorkIds420.SB) revert InvalidInput();
         return _create(appId,contributionType,scorer,policy,maxRewardPerContribution,maxRewardPerAccount,totalBudget,startsAt,endsAt);
     }
     function createOriginalCampaign(bytes32 appId,bytes32 contributionType,address admission,uint256 maxRewardPerContribution,

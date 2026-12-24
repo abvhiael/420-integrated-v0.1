@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { APP,TYPES,from420,show420,planCampaign,planFund,planClaim,planConsent,planActivation } from "./rewards.mjs";
+const address="0x"+"1".repeat(40),other="0x"+"2".repeat(40),id="0x"+"3".repeat(64);
+const cfg={available:true,campaignRegistry:address,admission:address,pool:address,distributor:address};
+test("exact integer conversion and rejects invalid amounts",()=>{assert.equal(from420("0.001"),1000000000000000n);assert.equal(show420("1000000000000000"),"0.001 $420");for(const s of ["-1","0.0000000000000000001","NaN","1e3"])assert.throws(()=>from420(s));});
+test("only reserved beneficiary can prepare claim",()=>{const r={state:"reserved",beneficiary:address,rewardId:id,amountKief:"1000000000000000"};assert.equal(planClaim(cfg,r,address).value,"0x0");assert.throws(()=>planClaim(cfg,r,other));assert.throws(()=>planClaim(cfg,{...r,state:"paid"},address));});
+test("exact approved sponsorship and consent",()=>{const c={CanFund:true,Approved:true,Active:false,Sponsor:address,Campaign:id,Type:"PHOTO",Funded:"0",Accrued:"0",Budget:"1000000000000000",CanActivate:true};assert.equal(BigInt(planFund(cfg,c,address).value),1000000000000000n);assert.throws(()=>planFund(cfg,c,other));assert.throws(()=>planFund(cfg,{...c,Approved:false},address));assert.throws(()=>planActivation(cfg,{...c,CanActivate:false},address,true));assert.ok(planConsent(cfg,true).data.includes(APP.slice(2)));});
+test("campaign plan enforces exact scope and cap",()=>{const limits={Paused:false,Rates:{PHOTO:"1000000000000000"},MaxContribution:"5000000000000000",MaxAccount:"50000000000000000",MaxBudget:"4200000000000000000"};const p={type:"PHOTO",account:"0.01",budget:"1",startsAt:100,endsAt:604900};assert.ok(planCampaign(cfg,limits,p).data.includes(TYPES.PHOTO.slice(2)));assert.throws(()=>planCampaign(cfg,limits,{...p,type:"EXPOSURE"}));assert.throws(()=>planCampaign(cfg,limits,{...p,budget:"5"}));});

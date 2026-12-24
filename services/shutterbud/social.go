@@ -130,9 +130,11 @@ func (h *Handler) serveSocial(w http.ResponseWriter,r *http.Request,ctx context.
  }
  return false
 }
-func normalizeImage(r *http.Request)([]byte,error){
+func normalizeImage(r *http.Request)([]byte,error){return normalizeOriginalImage(r,nil)}
+func normalizeOriginalImage(r *http.Request,original *string)([]byte,error){
  typ:=r.Header.Get("Content-Type");if typ!="image/png"&&typ!="image/jpeg"||r.Header.Get("Content-Encoding")!=""{return nil,ErrInvalid}
  b,e:=io.ReadAll(io.LimitReader(r.Body,maxImage+1));if e!=nil||len(b)>maxImage{return nil,ErrInvalid}
+ if original!=nil{*original=digestVisual(b)}
  cfg,format,e:=image.DecodeConfig(bytes.NewReader(b));if e!=nil||"image/"+format!=typ||cfg.Width<1||cfg.Height<1||cfg.Width>1600||cfg.Height>1600||cfg.Width*cfg.Height>1600000{return nil,ErrInvalid}
  im,_,e:=image.Decode(bytes.NewReader(b));if e!=nil{return nil,ErrInvalid};var out bytes.Buffer
  if e=png.Encode(&out,im);e!=nil||out.Len()>maxImage{return nil,ErrInvalid};return out.Bytes(),nil

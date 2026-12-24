@@ -72,7 +72,7 @@ contract RewardDistributor420 is I420System {
 
         // The global admission owner enforces a single designated campaign
         // even if a caller creates a permissive scorer/policy or bypasses the app.
-        if (contribution_.appId == OriginalWorkIds420.SS ||
+        if (contribution_.appId == OriginalWorkIds420.SS || contribution_.appId == OriginalWorkIds420.SB ||
             (address(contributions.originalWork()) != address(0) && OriginalWorkIds420.supported(contribution_.appId, contribution_.contributionType))) {
             IOriginalWorkAdmission420 admission = contributions.originalWork();
             if (address(admission) == address(0) || admission.distributor() != address(this)) revert Ineligible();

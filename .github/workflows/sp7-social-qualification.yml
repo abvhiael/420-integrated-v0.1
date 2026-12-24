@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 5
       - name: Verify exact scope before qualification
         run: |
           set -euo pipefail
@@ -21,26 +21,23 @@ jobs:
           python3 - <<'PY'
           import subprocess
           def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
-          expected={"services/bong-goggles-account-social/migrations/025_spades_social.sql":"75a1a4853f1deaf473f96f8ba2987b76754ed913","services/bong-goggles-account-social/spades_social.go":"d30b9e775e72d5d92e4c2cd418f92381f395dd5b","services/bong-goggles-account-social/spades_http.go":"db032e06dbb1342c77a0a7f7e8701b96fd5ee24b","services/bong-goggles-account-social/spades_social_http.go":"127340fb4ce892ab6f384adee593ff2c909af757","services/bong-goggles-account-social/store.go":"7b3749699c33102d5055cd9f0f1f3e4ace9a2107","services/bong-goggles-account-social/spades_matches.go":"c3c888a014be7d955f8c7110b1c9e0688adc415c","deployments/bong-goggles-spades/runtime-grants.sql":"72d0237c698412c3637d8802529dbc06ff30f00e","bong-goggles/web/core/spades-social.js":"ab3ce816b4aa3e273e0db48d7ffda5f89a376b38","bong-goggles/web/core/spades-network.js":"95cfbbfa9407fbb57e08b7757439cddc1f73d2ab","bong-goggles/web/core/spades-tabletop.js":"b7ca01b01c4e017145ed70243e9480599a7ead86","bong-goggles/web/core/spades.css":"fe9fa8a0945e6d9ffac363165643fafa40925113","bong-goggles/web/scripts/qualify-web.mjs":"b8ef9dc899b5bafabe99dd67d37bf94f01078b87","services/bong-goggles-account-social/sp7_integration_test.go":"26dbda2b22508dca8a8376a2265b72a8c1ff49f5","bong-goggles/web/scripts/qualify-sp7-browser.mjs":"ca48abef33e859341f5e91667b935bcf29f80d0d","docs/games/classics/SP-7-SOCIAL-HISTORY-STATISTICS.md":"6a6ff44e257bcf36fd8601b59acfe94d45808e3a"}
-          assert git('rev-parse','HEAD^')=='812981e59d8a1b1f2be460b58f0a13ebd34f987f'
+          expected={"services/bong-goggles-account-social/migrations/025_spades_social.sql":"75a1a4853f1deaf473f96f8ba2987b76754ed913","services/bong-goggles-account-social/spades_social.go":"d30b9e775e72d5d92e4c2cd418f92381f395dd5b","services/bong-goggles-account-social/spades_http.go":"db032e06dbb1342c77a0a7f7e8701b96fd5ee24b","services/bong-goggles-account-social/spades_social_http.go":"127340fb4ce892ab6f384adee593ff2c909af757","services/bong-goggles-account-social/store.go":"7b3749699c33102d5055cd9f0f1f3e4ace9a2107","services/bong-goggles-account-social/spades_matches.go":"c3c888a014be7d955f8c7110b1c9e0688adc415c","deployments/bong-goggles-spades/runtime-grants.sql":"72d0237c698412c3637d8802529dbc06ff30f00e","bong-goggles/web/core/spades-social.js":"ab3ce816b4aa3e273e0db48d7ffda5f89a376b38","bong-goggles/web/core/spades-network.js":"95cfbbfa9407fbb57e08b7757439cddc1f73d2ab","bong-goggles/web/core/spades-tabletop.js":"b7ca01b01c4e017145ed70243e9480599a7ead86","bong-goggles/web/core/spades.css":"4c0153a1f0f8e17849b41f59bb525af82aaa5993","bong-goggles/web/scripts/qualify-web.mjs":"b8ef9dc899b5bafabe99dd67d37bf94f01078b87","services/bong-goggles-account-social/sp7_integration_test.go":"d881ac59e55bdc0621524bfca7347d56dc8a576c","bong-goggles/web/scripts/qualify-sp7-browser.mjs":"71644d6ebbcf4193ab0cee8650202211e2c2a3be","docs/games/classics/SP-7-SOCIAL-HISTORY-STATISTICS.md":"9b9fc12aa2fa1622d1d343423bfa6f2e380fe3fd"}
+          changed={"bong-goggles/web/core/spades.css":"4c0153a1f0f8e17849b41f59bb525af82aaa5993","bong-goggles/web/scripts/qualify-sp7-browser.mjs":"71644d6ebbcf4193ab0cee8650202211e2c2a3be","services/bong-goggles-account-social/sp7_integration_test.go":"d881ac59e55bdc0621524bfca7347d56dc8a576c","docs/games/classics/SP-7-SOCIAL-HISTORY-STATISTICS.md":"9b9fc12aa2fa1622d1d343423bfa6f2e380fe3fd"}
+          assert git('rev-parse','HEAD^')=='5b7890acd3130dc973e56a9b9d422e1784cceb64'
+          assert set(git('diff','--name-only','d4a4e21ada77277cb56d3ed0e72bd4e2cd7431a0','HEAD').splitlines())==set(changed)|{'.github/workflows/sp7-social-qualification.yml'}
           assert set(git('diff','--name-only','930a0811ab2ab793ee6c4e2a4e1e0a8ef3942e9d','HEAD').splitlines())==set(expected)|{'.github/workflows/sp7-social-qualification.yml'}
           for path,sha in expected.items():assert git('rev-parse','HEAD:'+path)==sha,path
           PY
-          git diff --check 930a0811ab2ab793ee6c4e2a4e1e0a8ef3942e9d HEAD
-          git diff --exit-code 930a0811ab2ab793ee6c4e2a4e1e0a8ef3942e9d HEAD -- packages/spadesdeck bong-goggles/web/core/spades-ai.js bong-goggles/web/core/spades-match.js bong-goggles/web/core/spades-local.js
+          git diff --check d4a4e21ada77277cb56d3ed0e72bd4e2cd7431a0 HEAD
+          git diff --exit-code d4a4e21ada77277cb56d3ed0e72bd4e2cd7431a0 HEAD -- packages/spadesdeck services/bong-goggles-account-social ':!services/bong-goggles-account-social/sp7_integration_test.go' deployments cmd bong-goggles/web/core ':!bong-goggles/web/core/spades.css'
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - name: Affected JavaScript regression
-        run: |
-          set -euo pipefail
-          for f in bong-goggles/web/core/spades-{social,network,tabletop}.js bong-goggles/web/scripts/qualify-sp7-browser.mjs; do node --check "$f"; done
-          node --test bong-goggles/web/test/spades-tabletop.test.js | tee qualification/sp7-current/js.log
-      - name: Build affected social service
-        run: go build -o "$RUNNER_TEMP/sp7-social" ./cmd/bong-goggles-social
+      - name: Corrective browser syntax and retained source verification
+        run: node --check bong-goggles/web/scripts/qualify-sp7-browser.mjs
       - name: Publish exact web checkout
         working-directory: bong-goggles/web
         run: |
@@ -55,12 +52,31 @@ jobs:
           docker run -d --name sp7-postgres -p 127.0.0.1:5432:5432 -e POSTGRES_USER=sp7 -e POSTGRES_PASSWORD=sp7_ci -e POSTGRES_DB=account420_test postgres:16
           for i in $(seq 1 60); do if docker exec sp7-postgres pg_isready -U sp7 -d account420_test; then break; fi; sleep 1; done
           docker exec sp7-postgres pg_isready -U sp7 -d account420_test
-      - name: SP-7 authenticated social, history, statistics and Chromium
+      - name: SP-7 remaining Chromium statistics and leaderboard qualification
         env:
           ACCOUNT420_TEST_DSN: postgres://sp7:sp7_ci@localhost:5432/account420_test?sslmode=disable
         run: |
           set -euo pipefail
-          go test -race -tags account420_integration -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestSP7SocialHistoryStats$' | tee qualification/sp7-current/integration.log
+          go test -race -tags account420_integration -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestSP7CorrectiveBrowserLeaderboard | tee qualification/sp7-current/integration.log
+      - name: Exact source and publication identity
+        run: |
+          set -euo pipefail
+          for f in spades-social.js spades-network.js spades-tabletop.js spades.css; do cmp "bong-goggles/web/core/$f" "bong-goggles/web/dist/core/$f"; done
+          sha256sum services/bong-goggles-account-social/migrations/025_spades_social.sql services/bong-goggles-account-social/spades_social.go services/bong-goggles-account-social/spades_http.go services/bong-goggles-account-social/spades_social_http.go services/bong-goggles-account-social/store.go services/bong-goggles-account-social/spades_matches.go deployments/bong-goggles-spades/runtime-grants.sql bong-goggles/web/core/spades-social.js bong-goggles/web/core/spades-network.js bong-goggles/web/core/spades-tabletop.js bong-goggles/web/core/spades.css bong-goggles/web/scripts/qualify-web.mjs services/bong-goggles-account-social/sp7_integration_test.go bong-goggles/web/scripts/qualify-sp7-browser.mjs docs/games/classics/SP-7-SOCIAL-HISTORY-STATISTICS.md bong-goggles/web/dist/core/spades-{social,network,tabletop}.js bong-goggles/web/dist/core/spades.css > qualification/sp7-current/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp7-current/SOURCE-SHA256SUMS
+          cd qualification/sp7-current
+          sha256sum source-sha.txt integration.log browser-report.json sp7-mobile.png SOURCE-SHA256SUMS > SHA256SUMS
+      - name: Cleanup isolated database
+        if: always()
+        run: docker rm -f sp7-postgres || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sp7-social-history-statistics-qualification
+          path: qualification/sp7-current/
+          if-no-files-found: error
+          retention-days: 7
+ | tee qualification/sp7-current/integration.log
       - name: Exact source and publication identity
         run: |
           set -euo pipefail

@@ -31,8 +31,10 @@ func TestC074HTTPOverloadAndRecovery(t *testing.T){
  for i:=0;i<16;i++{<-entered}
  rejected:=httptest.NewRecorder();h.ServeHTTP(rejected,httptest.NewRequest("GET","/api/v1/guidance",nil))
  if rejected.Code!=503||calls.Load()!=16||strings.Contains(rejected.Body.String(),"ALLOW"){t.Fatal("overload reached backend",rejected.Code,calls.Load())}
- reserved:=httptest.NewRecorder();h.ServeHTTP(reserved,httptest.NewRequest("POST","/api/v1/operator/halt",nil))
- if reserved.Code!=403||calls.Load()!=17{t.Fatal("recovery reserve or original authorization lost",reserved.Code)}
+ for i,path:=range []string{"/api/v1/operator/halt","/api/v1/author/logout","/api/v1/review/logout","/api/v1/operator/logout","/api/v1/auditor/logout"}{
+  reserved:=httptest.NewRecorder();h.ServeHTTP(reserved,httptest.NewRequest("POST",path,nil))
+  if reserved.Code!=403||calls.Load()!=int32(17+i){t.Fatal("recovery reserve or original authorization lost",path,reserved.Code)}
+ }
  spoof:=httptest.NewRequest("GET","/api/v1/operator/halt",nil);spoof.Header.Set("X-Forwarded-For","127.0.0.1");spoof.Header.Set("X-Tenant","other")
  denied:=httptest.NewRecorder();h.ServeHTTP(denied,spoof);if denied.Code!=503{t.Fatal("recovery path spoof")}
  close(done);wg.Wait();if len(h.work)!=0||len(h.recovery)!=0{t.Fatal("admission leaked")}

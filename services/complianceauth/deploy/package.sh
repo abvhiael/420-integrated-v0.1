@@ -3,7 +3,7 @@ set -euo pipefail
 # Invoke from repository root with the approved Go toolchain.
 out="$(realpath -m "${1:?staging path required}")"
 test ! -e "$out"
-test "$(go env GOVERSION)" = go1.27.2
+test "$(go env GOVERSION)" = go1.27.5
 mkdir -p "$out/public"
 export GOTOOLCHAIN=local GOFLAGS=-mod=readonly CGO_ENABLED=0
 export GOOS=linux GOARCH=amd64

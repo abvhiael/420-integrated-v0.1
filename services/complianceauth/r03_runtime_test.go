@@ -298,6 +298,22 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
  }
  want:=func(w *httptest.ResponseRecorder,code int){t.Helper();if w.Code!=code{t.Fatalf("HTTP %d want %d: %s",w.Code,code,w.Body.String())}}
  want(invoke("GET","/health/ready","","",nil),200)
+ // Exercise the production runtime admission path, not only the isolated C074 wrapper.
+ if !browserOnly&&!supplement&&!policyMode{
+  for i:=0;i<cap(r.slots);i++{r.slots<-struct{}{}}
+  want(invoke("GET","/private/author","Author",authorToken,nil),503)
+  for _,path:=range []string{"/api/v1/operator/halt","/api/v1/author/logout","/api/v1/review/logout","/api/v1/operator/logout","/api/v1/auditor/logout"}{w:=invoke("POST",path,"","",nil);if w.Code!=401&&w.Code!=403{t.Fatalf("recovery reserve bypassed or blocked: %s HTTP %d",path,w.Code)}}
+  want(invoke("GET","/api/v1/operator/halt","","",nil),503)
+  for i:=0;i<cap(r.slots);i++{<-r.slots}
+  for i:=0;i<cap(r.readinessSlots);i++{r.readinessSlots<-struct{}{}};want(invoke("GET","/health/ready","","",nil),503);for i:=0;i<cap(r.readinessSlots);i++{<-r.readinessSlots}
+  var leases []func()
+  for i:=0;i<16;i++{release,e:=r.admission.Acquire(ctx,"work");if e!=nil{t.Fatal("runtime distributed slot",i,e)};leases=append(leases,release)}
+  want(invoke("GET","/private/author","Author",authorToken,nil),503)
+  w:=invoke("POST","/api/v1/auditor/logout","","",nil);if w.Code!=401&&w.Code!=403{t.Fatal("distributed recovery reserve",w.Code)}
+  for _,release:=range leases{release()}
+  want(invoke("GET","/private/author","Author",authorToken,nil),200)
+  t.Log("COMP_R13_RUNTIME_ADMISSION_PASS bounded work, distributed slots, readiness, restrictive recovery authorization")
+ }
  if browserOnly{
   draft:=c064FixtureRequest();draft.Schema.LegalJurisdictionID=pg.scope.Jurisdiction
   want(invoke("PUT","/api/v1/author/drafts/draft1","Author",authorToken,draft),200)

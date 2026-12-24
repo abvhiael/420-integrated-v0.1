@@ -91,7 +91,7 @@ func NewC074HTTP(next http.Handler,admission C074Admission)(*C074HTTP,error){
  return &C074HTTP{next:next,admission:admission,work:make(chan struct{},16),recovery:make(chan struct{},2)},nil
 }
 func c074Recovery(r *http.Request)bool {
- return r.Method==http.MethodPost&&(r.URL.Path=="/api/v1/operator/halt"||r.URL.Path=="/api/v1/review/logout"||r.URL.Path=="/api/v1/author/logout")
+ return r.Method==http.MethodPost&&(r.URL.Path=="/api/v1/operator/halt"||r.URL.Path=="/api/v1/review/logout"||r.URL.Path=="/api/v1/author/logout"||r.URL.Path=="/api/v1/operator/logout"||r.URL.Path=="/api/v1/auditor/logout")
 }
 type c074Buffer struct { header http.Header; body bytes.Buffer; status int; failed bool }
 func(b *c074Buffer)Header()http.Header{return b.header}

@@ -1,0 +1,5 @@
+# COMP-R13 — security, privacy, concurrency and supply chain
+
+Status: qualification pending. Candidate updates the operational runtime to use the existing PostgreSQL capacity admission boundary with a dedicated pool and separate work/recovery/readiness limits. Restrictive logout and halt retain original role, CSRF and recovery authorization. Work overload cannot consume reserved admission. Go 1.27.5 is pinned following the official December 8, 2026 security release (https://go.dev/doc/devel/release); prior 1.27.2 records remain historical. Root module and strict module dependency versions remain unchanged pending current scans.
+
+The scoped workflow executes exact named adversarial tests under the race detector and strict PostgreSQL profile, verifies root and strict dependency integrity, scans the source and both actual release binaries with pinned govulncheck, audits browser qualification tool dependencies, checks Action pins and scans the built scratch image. Original failure findings must be retained. No independent security, operational or legal review is claimed; C09/C10 remain open.

@@ -10,7 +10,6 @@ from fastapi.responses import JSONResponse
 from communication_transport import encode, need, binary, validate, NoRedirect
 from communication_binding import binding, unique
 from messenger_chain import Chain, addr
-from messenger_directory import SQL
 from messenger_journal import Journal, digest
 from messenger_service import execute, initialize, verify_chain_binding, server_key
 
@@ -24,20 +23,21 @@ class ShutterBudChain(Chain):
     context_domain="420ShutterBud/v1"
     storage_domain="shutterbud-storage/v1"
     def resolve_participants(self, subjects):
-        import psycopg
-        from psycopg.conninfo import conninfo_to_dict
-        dsn=os.environ["SB_MESSENGER_IDENTITY_DSN"]
-        need(conninfo_to_dict(dsn).get("sslmode")=="verify-full")
-        with psycopg.connect(dsn,connect_timeout=5) as conn:
-            conn.read_only=True
-            with conn.cursor() as cur:
-                cur.execute(SQL,("shutterbud",list(subjects),self.config["chain_id"]))
-                rows=cur.fetchall()
-        out={}
-        for subject,address,kind in rows:
-            need(subject in subjects and subject not in out and kind=="contract")
-            out[subject]=addr(address)
-        need(set(out)==set(subjects) and len(set(out.values()))==len(subjects))
+        subjects=tuple(subjects)
+        need(1<=len(subjects)<=2 and len(set(subjects))==len(subjects) and all(uuid(s) for s in subjects))
+        url=os.environ["SB_MESSENGER_DIRECTORY_URL"];u=urlparse(url)
+        need(u.scheme=="https" and u.hostname and not u.username and not u.password and not u.query and not u.fragment and u.path=="/v1/services/shutterbud-messenger-directory")
+        credential=os.environ["SB_MESSENGER_DIRECTORY_CREDENTIAL"]
+        need(re.fullmatch("[A-Za-z0-9_-]{43}",credential) is not None)
+        request=Request(url,data=encode({"Subjects":list(subjects),"ChainID":self.config["chain_id"]}),method="POST",headers={"Content-Type":"application/json","Authorization":"Bearer "+credential})
+        with build_opener(ProxyHandler({}),NoRedirect()).open(request,timeout=5) as response:
+            raw=response.read(8193)
+            need(len(raw)<=8192)
+            result=json.loads(raw,object_pairs_hook=unique)
+        need(set(result)=={"schema","chainId","participants"} and result["schema"]=="shutterbud-messenger-directory/v1" and result["chainId"]==self.config["chain_id"])
+        need(isinstance(result["participants"],dict) and set(result["participants"])==set(subjects))
+        out={s:addr(result["participants"][s]) for s in subjects}
+        need(len(set(out.values()))==len(subjects))
         return out
 
 def authorize(journal, packages, chain, request, proof, approve):

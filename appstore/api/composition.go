@@ -17,6 +17,7 @@ import (
 	appregistry "github.com/420integrated/420-integrated/appstore/registry"
 	"github.com/420integrated/420-integrated/appstore/security"
 	"github.com/420integrated/420-integrated/appstore/wallet"
+ "github.com/420integrated/420-integrated/indexer/decoder"
 )
 
 const CompositionInputsSchemaVersion = 1
@@ -190,6 +191,10 @@ func ComposeApplications(doc catalog.Document, chainID uint64, inputs Compositio
         if bound && id == "0xbaa55560f546f2fb83b8d92bd9df630a75fce2fe341168e37035fe2cf9846005" && record.ComponentType == registryApplication {
             if metadata.Description == "" { metadata.Description = "SmokeSignals — community conversations, public discovery and creator tools. Wallet authorization is independent." }
             if len(metadata.Categories)==0 { metadata.Categories=[]string{"social","community"} }
+        }
+        if bound && id == decoder.ProtocolRegistryServiceID("420/service/shutterbud/v1") && record.ComponentType == registryApplication {
+            if metadata.Description == "" { metadata.Description = "ShutterBud — public photography, creator communities and independent Wallet authorization." }
+            if len(metadata.Categories)==0 { metadata.Categories=[]string{"social","photography","creators"} }
         }
 		if strings.TrimSpace(metadata.ServiceID) == "" {
 			metadata.ServiceID = id

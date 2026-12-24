@@ -46,7 +46,7 @@ func TestSB17ActualEcosystem(t *testing.T){
  store,e:=NewStore(db,[]string{"bong-goggles",sb.AppID});if e!=nil{t.Fatal(e)}
  mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
  uid1,_:=newID();uid2,_:=newID();uid3,_:=newID();uid4,_:=newID();uid5,_:=newID();uid6,_:=newID();emails:=[]string{uid1+"@example.org",uid2+"@example.org",uid3+"@example.org",uid4+"@example.org",uid5+"@example.org",uid6+"@example.org"};secret:=bytes.Repeat([]byte{42},32)
- central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",WalletChainID:31337,ShutterBudMessengerDirectoryKey:bytes.Repeat([]byte{9},32),ShutterBudEconomicsKey:bytes.Repeat([]byte{8},32),SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
  client:=&http.Client{Transport:sb08Transport(func(r *http.Request)(*http.Response,error){
   q:=httptest.NewRequest(r.Method,testOrigin+r.URL.Path,r.Body);q.Header=r.Header.Clone();q.RemoteAddr="127.0.0.23:12345";w:=httptest.NewRecorder();central.ServeHTTP(w,q);return w.Result(),nil
  })}
@@ -76,7 +76,7 @@ func TestSB17ActualEcosystem(t *testing.T){
 
 
  const base="/api/v1/ecosystem";pub:="/api/v1/publishing/"
- owner,subject:=signIn(emails[0],uid1);foreign,_:=signIn(emails[1],uid2)
+ owner,subject:=signIn(emails[0],uid1);foreign,foreignSubject:=signIn(emails[1],uid2)
  id:=func()string{v,_:=newID();return v}
  pc:=func(c *http.Cookie,action string,fields map[string]any,want int)string{t.Helper();v:=id();q:=map[string]any{"commandId":v,"action":action};for k,x:=range fields{q[k]=x};raw,_:=json.Marshal(q);send("POST",pub+"commands",c,string(raw),want);return v}
  rev:=func(c *http.Cookie,p string)int64{t.Helper();var v struct{Revision int64};if e:=json.Unmarshal(get(pub+"posts/"+p,c,200).Body.Bytes(),&v);e!=nil||v.Revision<1{t.Fatal("post revision",e)};return v.Revision}
@@ -84,6 +84,24 @@ func TestSB17ActualEcosystem(t *testing.T){
  makePost:=func(c *http.Cookie,audience,caption string)string{t.Helper();p:=pc(c,"create",map[string]any{"audience":audience,"caption":caption},200);r:=httptest.NewRequest("PUT",sb.Origin+pub+"posts/"+p+"/image/1",bytes.NewReader(photo.Bytes()));r.Header.Set("Origin",sb.Origin);r.Header.Set("Content-Type","image/png");r.Header.Set("If-Match",strconv.FormatInt(rev(c,p),10));r.AddCookie(c);w:=httptest.NewRecorder();h.ServeHTTP(w,r);if w.Code!=200{t.Fatal("upload",w.Code,w.Body.String())}
  pc(c,"alt",map[string]any{"post":p,"revision":rev(c,p),"slot":1,"alt":"Test photograph"},200);pc(c,"publish",map[string]any{"post":p,"revision":rev(c,p)},200);return p}
 
+
+ // Actual Identity directory and wallet-binding routes, with distinct credentials.
+ var accountA,accountB string
+ for i,s:=range []string{subject,foreignSubject}{var account string;if e=db.QueryRow("SELECT account_id::text FROM account420.app_subjects WHERE subject_id=$1 AND app_id='shutterbud'",s).Scan(&account);e!=nil{t.Fatal(e)};if i==0{accountA=account}else{accountB=account}
+  link,_:=newID();wallet:="0x"+strings.Repeat(string(rune('a'+i)),40)
+  if _,e=db.Exec("INSERT INTO account420.wallet_links(id,account_id,chain_id,wallet_address,kind) VALUES($1,$2,31337,$3,'contract')",link,account,wallet);e!=nil{t.Fatal(e)}
+ }
+ directoryKey:=base64.RawURLEncoding.EncodeToString(bytes.Repeat([]byte{9},32))
+ identityServer:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){r.Host=testRP;central.ServeHTTP(w,r)}));defer identityServer.Close()
+ directory:=func(key string,subjects []string,chain int,want int){t.Helper();raw,_:=json.Marshal(map[string]any{"Subjects":subjects,"ChainID":chain});r,_:=http.NewRequest("POST",identityServer.URL+"/v1/services/shutterbud-messenger-directory",bytes.NewReader(raw));r.Header.Set("Content-Type","application/json");r.Header.Set("Authorization","Bearer "+key);res,e:=identityServer.Client().Do(r);if e!=nil{t.Fatal(e)};defer res.Body.Close();if res.StatusCode!=want{t.Fatal("directory status",res.StatusCode,want)};if want==200{var v struct{Schema string;Participants map[string]string};if e=json.NewDecoder(res.Body).Decode(&v);e!=nil||v.Schema!="shutterbud-messenger-directory/v1"||len(v.Participants)!=len(subjects)||v.Participants[subject]!="0x"+strings.Repeat("a",40){t.Fatal("directory binding",v,e)}}}
+ directory(directoryKey,[]string{subject,foreignSubject},31337,200)
+ directory(encodeBytes(secret),[]string{subject},31337,403)
+ directory(directoryKey,[]string{subject,subject},31337,400)
+ directory(directoryKey,[]string{subject},420,400)
+ walletClient:=sb.WalletBindingClient{Origin:identityServer.URL,Credential:encodeBytes(secret),HTTP:identityServer.Client()}
+ if wallet,attention,e:=walletClient.Resolve(ctx,subject,"0x7a69");e!=nil||wallet!="0x"+strings.Repeat("a",40)||len(attention)!=66||strings.Contains(attention,accountA){t.Fatal("wallet binding",wallet,attention,e)}
+ if _,e=db.Exec("UPDATE account420.wallet_links SET unlinked_at=clock_timestamp() WHERE account_id=$1",accountB);e!=nil{t.Fatal(e)}
+ directory(directoryKey,[]string{subject,foreignSubject},31337,403)
  post:=makePost(owner,"public","SB17 unique landscape");private:=makePost(owner,"private","SB17 private location")
  smokeKey,searchKey,analyticsKey:=strings.Repeat("s",43),strings.Repeat("q",43),strings.Repeat("a",43)
  roots:=x509.NewCertPool()

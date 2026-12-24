@@ -250,7 +250,7 @@ Owner authorized merge and formal closure on 2026-12-24 via PR #1776. SB-13 clos
 
 ## SB-14 acceptance register
 
-**Repository-qualified; awaiting authorized merge and formal closure.**
+**CLOSED upon authorized integration — repository-qualified communities, galleries and cannabis culture, 2026-12-24.**
 
 | ID | Qualification boundary | Disposition |
 |---|---|---|
@@ -266,3 +266,6 @@ SB-14 repository qualification complete. Exact candidate `207e18a60e8c0c8dd32865
 Permanent original evidence [qualification/sb14](../../qualification/sb14/): community artifact 17784593942 (39234 bytes), SHA-256 `00cf96a2de5e91e55b6d564a209360c2e45c2185793f3e62ddcb5926de848e1e`, Git blob `e6bd43220f4a98cddc005a169067d1a02c8a5bd3`; canonical-community-reward artifact 17785826810 (1726 bytes), SHA-256 `7c76945518d11fe20e326cd6ca90f045fccd963ddc0b26404bd5ca0ca43bd73d`, Git blob `003b28240612d0421ff958393a3a69f412c04c9d`. Both original ZIPs independently verified for CRC, exact source pins and all nine internal manifest checksums from downloaded bytes. Archive-only run 51628789384 job 159582637627, archive commit `f759bc8ef985d0fbc527e75944dfadb80bd52149`: independent fetched Git repository readback verified 21 archived objects, nine internal member checksums and original ZIP SHA-256/blob identities. Original logs, run/job/artifact metadata, browser screenshot and inherited evidence record retained. Eight intervening main commits through `f74580517de0a154045733c3324bebca7dc7179f` contain only nonoverlapping BongGoggles SP-7 implementation, documentation and evidence; no ShutterBud or shared canonical reward dependency changes. These are preserved by the reconciliation; no functional changes to SB-14 after qualification. Only two directly affected implementation jobs and one archive-only job executed; no corrective/redundant or unrelated qualification.
 
 Limits: authenticated application public communities, restricted names discoverable by design, bounded directory and collection counts, contribution references to published photographs/carousels only; joint projects aggregate member-owned works rather than introducing shared financial ownership. Ecosystem sharing is limited to explicit, verified finalized public transaction references. Existing profile visibility and canonical media rights remain enforced. Local TLS and approved-source fixtures do not establish production provider, operational testnet or live financial activation. Existing SB-21/SB-22 gates remain open.
+
+
+Owner authorized merge into main and formal closure on 2026-12-24 via PR #1778. SB-14 closes upon authorized integration within the documented repository qualification scope. Exact qualified implementation `207e18a60e8c0c8dd328659354913eb940f26c1e`, original qualification run 51628041357 and independent archive readback run 51628789384 remain preserved. No functional changes after qualification; eight intervening nonoverlapping SP-7 commits retained. SB-15 — Livestreaming and real-time creator engagement — is next. Operational SB-21/SB-22 gates remain open.

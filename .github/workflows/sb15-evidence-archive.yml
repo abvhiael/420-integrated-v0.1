@@ -1,0 +1,43 @@
+name: SB-15 permanent evidence archive and independent repository readback
+on:
+  push:
+    branches: ['feature/shutterbud-sb15']
+    paths: ['.github/workflows/sb15-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+          sparse-checkout: |
+            qualification/sb15
+      - name: Retain exact qualification evidence and verify repository bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
+          dir=qualification/sb15/original
+          mkdir -p "$dir"
+          get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
+          get "$api/runs/51631895280" "$dir/run.json"
+          get "$api/jobs/159592982947" "$dir/job.json"
+          get "$api/jobs/159592982947/logs" "$dir/job.log"
+          get "$api/artifacts/17787106405" "$dir/artifact.json"
+          get "$api/artifacts/17787106405/zip" "$dir/original.zip"
+          get "$api/runs/51631843966" "$dir/initial-workflow-run.json"
+          get "$api/runs/51631843966/jobs" "$dir/initial-workflow-jobs.json"
+          python3 qualification/sb15/verify-archive.py extract
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sb15
+          git commit -m "SB-15 permanently archive livestream qualification evidence [skip ci]"
+          git push origin HEAD:refs/heads/feature/shutterbud-sb15
+          git fetch --no-tags origin refs/heads/feature/shutterbud-sb15
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 qualification/sb15/verify-archive.py readback FETCH_HEAD

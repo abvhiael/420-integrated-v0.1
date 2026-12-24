@@ -1,0 +1,20 @@
+{
+  "id": 17799655842,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc5OTY1NTg0Mg==",
+  "name": "sp9-supplemental-scoring",
+  "size_in_bytes": 1603,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17799655842",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17799655842/zip",
+  "expired": false,
+  "digest": "sha256:03989ffe0d7260a1467d641c4d141248c7b49d7a018008df38e8b231223406b1",
+  "created_at": "2026-12-24T20:35:26Z",
+  "updated_at": "2026-12-24T20:35:26Z",
+  "expires_at": "2026-12-31T20:33:42Z",
+  "workflow_run": {
+    "id": 51662405770,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/spades-sp9-security",
+    "head_sha": "1c5310e4ea5e2e711db09399edd40e84b56941ab"
+  }
+}

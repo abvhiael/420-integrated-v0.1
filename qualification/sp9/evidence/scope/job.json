@@ -1,0 +1,76 @@
+{
+  "id": 159689880554,
+  "run_id": 51660986450,
+  "workflow_name": "SP-9 focused security concurrency and seeded endurance",
+  "head_branch": "feat/spades-sp9-security",
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51660986450",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOUDQ1jc8AAAAlLkIz6g",
+  "head_sha": "2c9c53ce01f1b85301741fb70d8c39517ae9c3c0",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/159689880554",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51660986450/job/159689880554",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-24T20:23:46Z",
+  "started_at": "2026-12-24T20:23:48Z",
+  "completed_at": "2026-12-24T20:24:49Z",
+  "name": "scope",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-24T20:23:48Z",
+      "completed_at": "2026-12-24T20:23:49Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-24T20:23:49Z",
+      "completed_at": "2026-12-24T20:24:46Z"
+    },
+    {
+      "name": "Verify exact scope and preserved qualification boundaries",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-24T20:24:46Z",
+      "completed_at": "2026-12-24T20:24:46Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-24T20:24:46Z",
+      "completed_at": "2026-12-24T20:24:47Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-24T20:24:47Z",
+      "completed_at": "2026-12-24T20:24:48Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-24T20:24:48Z",
+      "completed_at": "2026-12-24T20:24:48Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/159689880554",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "runner_id": 1000218772,
+  "runner_name": "GitHub Actions 1000218772",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

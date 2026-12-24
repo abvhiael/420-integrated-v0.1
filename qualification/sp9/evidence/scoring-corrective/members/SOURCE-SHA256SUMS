@@ -1,0 +1,4 @@
+c54e4872a0fd234ae3f3ae5bcd07415abb7e1c5a94316f4a48fb7366ae87e911  packages/spadesdeck/sp9_security_test.go
+543bc8e6be15b93eebb491cde22c7c192120d7d98eecb36134d04955e00df330  packages/spadesdeck/sp9_scoring_coverage_test.go
+329f1a42f0ccf02f4003b328d825b23d0a6cc3b70e173982ad3f855c09b95673  docs/games/classics/SP-9-SECURITY-ENDURANCE.md
+875429eadb00bd337fea6ea48ad5dc52f7bbbd5fe2a2cda71be60cf417c05f93  .github/workflows/sp9-scoring-corrective.yml

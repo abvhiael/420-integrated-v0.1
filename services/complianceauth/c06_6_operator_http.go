@@ -71,6 +71,7 @@ func(h C066OperatorHTTP)ServeHTTP(w http.ResponseWriter,r *http.Request){
   var input struct{Environment string `json:"environment"`}
   if e!=nil||c064JSON(data,&input)!=nil||input.Environment!="production"||!check(){deny(http.StatusBadRequest);return}
   if h.Operations.Halt(r.Context(),cookie.Value,input.Environment)!=nil{deny(http.StatusServiceUnavailable);return}
+  if h.Operations.Runtime!=nil{var confirmed bool;d:=h.Operations.Runtime.Durable;if d==nil||d.DB.QueryRowContext(r.Context(),"SELECT EXISTS(SELECT 1 FROM public.compliance_durable_halts WHERE scope=$1 AND halted)",d.PublicationScope).Scan(&confirmed)!=nil||!confirmed{deny(503);return};w.Header().Set("X-420Compliance-Halt","CONFIRMED")}
   w.WriteHeader(http.StatusNoContent);return
  }
  if r.URL.Path=="/api/v1/operator/release"&&r.Method==http.MethodPost{

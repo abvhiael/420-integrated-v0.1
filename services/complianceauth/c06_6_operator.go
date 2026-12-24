@@ -41,6 +41,9 @@ type C066OperatorDashboard struct {
  Apps []C066AffectedApp `json:"apps"`
  Keys []C066KeySummary `json:"keys"`
  ReleaseEnabled bool `json:"release_enabled"`
+ PublicationState string `json:"publication_state,omitempty"`
+ PublicationSequence uint64 `json:"publication_sequence,omitempty"`
+ PolicyDigest string `json:"policy_digest,omitempty"`
 }
 type C066KeySummary struct {
  KeyID string `json:"key_id"`
@@ -73,7 +76,8 @@ func(o C066Operations)Dashboard(ctx context.Context,token string)(C066OperatorDa
  apps,e2:=o.Apps.AffectedApps(ctx,s.Scope)
  keys,e3:=o.Keys.KeyStatus(ctx,s.Scope,now)
  if e1!=nil||e2!=nil||e3!=nil||len(sources)>1024||len(apps)>1024||len(keys)>1024{return C066OperatorDashboard{},ErrC066Denied}
- out:=C066OperatorDashboard{Scope:s.Scope,Sources:sources,Apps:apps,ReleaseEnabled:false}
+ out:=C066OperatorDashboard{Scope:s.Scope,Sources:sources,Apps:apps,ReleaseEnabled:false,PublicationState:"UNAVAILABLE"}
+ if o.Runtime!=nil&&o.Runtime.Durable!=nil{f,e:=o.Runtime.Durable.Load(ctx,o.Runtime.Durable.PublicationScope);if e!=nil||!ValidPublicationFence(f,now){return C066OperatorDashboard{},ErrC066Denied};out.PublicationState="CURRENT_INFORMATIONAL";out.PublicationSequence=f.Sequence;out.PolicyDigest=f.PolicyDigest}
  for _,a:=range apps {if a.Name==""||a.Status==""||a.ObservedAt.IsZero()||a.ObservedAt.After(now){return C066OperatorDashboard{},ErrC066Denied}}
  for _,k:=range keys{
   if !c064ID.MatchString(k.KeyID)||k.Domain!=s.Scope.Domain||k.Jurisdiction!=s.Scope.Jurisdiction{return C066OperatorDashboard{},ErrC066Denied}

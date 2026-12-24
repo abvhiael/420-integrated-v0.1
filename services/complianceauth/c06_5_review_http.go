@@ -101,7 +101,8 @@ func (h C065ReviewConsole) ServeHTTP(w http.ResponseWriter,r *http.Request){
   if err!=nil||draft.Scope!=s.Scope||draft.ID!=id||!fresh(){fail(http.StatusNotFound);return}
   c064Write(w,draft);return
  }
- if r.URL.Path!="/api/v1/review/drafts"||r.Method!=http.MethodPost||
+ prepare:=r.URL.Path=="/api/v1/review/prepare-candidate"
+ if (!prepare&&r.URL.Path!="/api/v1/review/drafts")||r.Method!=http.MethodPost||
  r.Header.Get("Content-Type")!="application/json"{fail(http.StatusNotFound);return}
  data,e:=io.ReadAll(http.MaxBytesReader(w,r.Body,128<<10))
  var input struct{
@@ -116,10 +117,12 @@ func (h C065ReviewConsole) ServeHTTP(w http.ResponseWriter,r *http.Request){
  if e!=nil||c064JSON(data,&input)!=nil||!c064ID.MatchString(input.DraftID){fail(http.StatusBadRequest);return}
  draft,e:=h.Lookup.Lookup(ctx,s.Scope,input.DraftID)
  if e!=nil||draft.Scope!=s.Scope||draft.ID!=input.DraftID||!fresh(){fail(http.StatusNotFound);return}
- out,e:=h.Service.Review(ctx,C065ReviewInput{Draft:draft,SessionID:s.SessionID,
+ req:=C065ReviewInput{Draft:draft,SessionID:s.SessionID,
   ReviewerID:s.ReviewerID,ReviewerRole:s.Role,Findings:input.Findings,Impact:input.Impact,
   ConflictIDs:input.ConflictIDs,Decision:input.Decision,Signature:input.Signature,
-  ExpectedReviewRevision:input.ExpectedReviewRevision})
+  ExpectedReviewRevision:input.ExpectedReviewRevision}
+ if prepare{record,e:=h.Service.PrepareCandidate(ctx,req);if e!=nil||!fresh(){fail(403);return};payload,e:=c065CandidatePayload(record,record.At,req.ExpectedReviewRevision,s.SessionID);if e!=nil{fail(503);return};c064Write(w,map[string]any{"payload_base64":payload,"signed_at":record.At,"expected_review_revision":req.ExpectedReviewRevision,"session_id":s.SessionID,"signer_id":s.ReviewerID,"state":"CANDIDATE_SIGNATURE_PREPARATION_ONLY"});return}
+ out,e:=h.Service.Review(ctx,req)
  if e!=nil{fail(http.StatusConflict);return}
  if !fresh(){fail(http.StatusUnauthorized);return}
  c064Write(w,out)

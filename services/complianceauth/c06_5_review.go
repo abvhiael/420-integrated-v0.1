@@ -25,6 +25,9 @@ type C065ApprovalProof struct {
  SignerID string `json:"signer_id"`
  KeyID string `json:"key_id"`
  Signature []byte `json:"signature"`
+ SignedAt *time.Time `json:"signed_at,omitempty"`
+ ExpectedReviewRevision *uint64 `json:"expected_review_revision,omitempty"`
+ SessionID string `json:"session_id,omitempty"`
 }
 type C065ReviewRecord struct {
  Scope C064AuthorScope `json:"scope"`
@@ -101,7 +104,16 @@ func c065FindingsValid(fs []C065Finding, conflicts []string, decision string) bo
 }
 // Review performs an independent, fail-closed, exact-version review request.
 // APPROVED_CANDIDATE is *not* approval for publication or activation.
-func (s C065ReviewService) Review(ctx context.Context,req C065ReviewInput)(C065ReviewRecord,error){
+func (s C065ReviewService) Review(ctx context.Context,req C065ReviewInput)(C065ReviewRecord,error){return s.review(ctx,req,false)}
+func (s C065ReviewService) PrepareCandidate(ctx context.Context,req C065ReviewInput)(C065ReviewRecord,error){return s.review(ctx,req,true)}
+// The signed intent uses the explicitly prepared instant, exact reviewed
+// record and CAS revision, not an unknowable later server timestamp.
+func c065CandidatePayload(record C065ReviewRecord,at time.Time,expected uint64,session string)([]byte,error){
+ record.Proof=C065ApprovalProof{};record.At=at.UTC()
+ return json.Marshal(struct{Domain string `json:"domain"`;Record C065ReviewRecord `json:"record"`;ExpectedReviewRevision uint64 `json:"expected_review_revision"`;SessionID string `json:"session_id"`}{"420compliance/C06.5/review/v2",record,expected,session})
+}
+func c065EmptyProof(p C065ApprovalProof)bool{return p.SignerID==""&&p.KeyID==""&&len(p.Signature)==0&&p.SignedAt==nil&&p.ExpectedReviewRevision==nil&&p.SessionID==""}
+func (s C065ReviewService) review(ctx context.Context,req C065ReviewInput,prepare bool)(C065ReviewRecord,error){
  fail:=func()(C065ReviewRecord,error){return C065ReviewRecord{},ErrC065Review}
  if ctx==nil||ctx.Err()!=nil||s.Drafts==nil||s.Reviews==nil||s.Authority==nil||s.Impacts==nil||
   !c064ID.MatchString(req.Draft.ID)||!c064ID.MatchString(req.Draft.AuthorID)||
@@ -109,7 +121,7 @@ func (s C065ReviewService) Review(ctx context.Context,req C065ReviewInput)(C065R
   !digestValid(req.Draft.DocumentDigest)||req.Draft.Revision==0||
   req.Draft.Revision>maxC064Revision||!c051Scope(req.Draft.Scope.Tenant)||
   !c051Scope(req.Draft.Scope.Domain)||!c051Scope(req.Draft.Scope.Jurisdiction)||
-  req.Draft.AuthorID==req.ReviewerID||!c065FindingsValid(req.Findings,req.ConflictIDs,req.Decision){return fail()}
+  req.Draft.AuthorID==req.ReviewerID||req.ExpectedReviewRevision>=maxC064Revision||prepare&&(req.Decision!="APPROVED_CANDIDATE"||!c065EmptyProof(req.Signature))||!c065FindingsValid(req.Findings,req.ConflictIDs,req.Decision){return fail()}
  now:=time.Now().UTC()
  if s.Now!=nil {now=s.Now().UTC()}
  if now.IsZero(){return fail()}
@@ -138,18 +150,20 @@ func (s C065ReviewService) Review(ctx context.Context,req C065ReviewInput)(C065R
   DocumentDigest:current.DocumentDigest,ReviewerID:req.ReviewerID,Findings:req.Findings,
   ImpactDigest:impactDigest,ConflictIDs:req.ConflictIDs,State:req.Decision,At:now,
  }
+ if prepare{
+  if req.ReviewerRole!="reviewer"||s.Signatures==nil||ctx.Err()!=nil{return fail()};return record,nil
+ }
  if req.Decision=="APPROVED_CANDIDATE" {
   if s.Signatures==nil||req.ReviewerRole!="reviewer"||req.Signature.SignerID!=req.ReviewerID||
    !c064ID.MatchString(req.Signature.KeyID)||len(req.Signature.Signature)<64||
    len(req.Signature.Signature)>1024{return fail()}
-  // Sign a domain-separated canonical record, not a token, freeform message or UI state.
-  payload,_:=json.Marshal(struct{
-   Domain string `json:"domain"`
-   Record C065ReviewRecord `json:"record"`
-  }{"420compliance/C06.5/review/v1",record})
-  if s.Signatures.VerifyReviewSignature(ctx,req.ReviewerID,req.Signature.KeyID,payload,req.Signature.Signature)!=nil{return fail()}
+  if req.Signature.SignedAt==nil||req.Signature.ExpectedReviewRevision==nil||*req.Signature.ExpectedReviewRevision!=req.ExpectedReviewRevision||req.Signature.SessionID!=req.SessionID{return fail()}
+  signedAt:=req.Signature.SignedAt.UTC()
+  if signedAt.IsZero()||signedAt.After(now)||now.Sub(signedAt)>90*time.Second{return fail()}
+  payload,e:=c065CandidatePayload(record,signedAt,req.ExpectedReviewRevision,req.SessionID)
+  if e!=nil||s.Signatures.VerifyReviewSignature(ctx,req.ReviewerID,req.Signature.KeyID,payload,req.Signature.Signature)!=nil{return fail()}
   record.Proof=req.Signature
- }else if req.Signature.SignerID!=""||req.Signature.KeyID!=""||len(req.Signature.Signature)!=0{return fail()}
+ }else if !c065EmptyProof(req.Signature){return fail()}
  if ctx.Err()!=nil||!func() bool { check:=time.Now().UTC(); if s.Now!=nil {check=s.Now().UTC()}; return check.Before(authorized.ValidUntil) }(){return fail()}
  // Re-introspect independent authority immediately before persistence. A
  // signature operation or impact verification cannot extend a revoked mandate.

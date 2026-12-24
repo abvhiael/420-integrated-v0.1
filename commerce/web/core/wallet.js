@@ -14,6 +14,7 @@ export function validateConfig(config) {
   const names=['MerchantRegistry420','ListingRegistry420','InventoryReservation420','MarketPolicyRegistry420','OrderRegistry420','PaymentRegistry420','InvoiceRegistry420','MarketPaySettlementAdapter420'];
   const optional=['PaymentRouter420','CanonicalPayQuote420','SettlementRouter420'];
   const supplied=Object.keys(config.contracts);
+  if(config.contracts.RefundManager420)names.push('RefundManager420');
   if(supplied.some(name=>![...names,...optional].includes(name)) || names.some(name=>!config.contracts[name]) || !(optional.every(name=>config.contracts[name])||optional.every(name=>!config.contracts[name])))fail('Invalid contract inventory.');
   if(config.contracts.PaymentRouter420){const router=config.contracts.PaymentRouter420;const expected=keccak256(toUtf8Bytes('420/APP/420PAY/PAYMENT_ROUTER'));if(router.componentId!==expected||!Array.isArray(router.registryVersion)||router.registryVersion.length!==3)fail('Unapproved Pay router identity.');}
   if(config.contracts.PaymentRouter420)names.push(...optional);

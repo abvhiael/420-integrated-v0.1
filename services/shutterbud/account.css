@@ -14,3 +14,5 @@ label,.actions,.network-row{overflow-wrap:anywhere}
 .contact-sheet{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
 .film-roll{max-inline-size:100%;min-inline-size:0}
 .film-roll>div{min-inline-size:0;max-inline-size:100%}
+
+#visual-detail{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;border-top:1px solid var(--line);margin-top:1rem}.visual-video{display:block;width:100%;max-width:420px;max-height:70vh;aspect-ratio:9/16;object-fit:contain;background:#171b16;border-radius:10px;margin:0 auto}.visual-viewers{overflow-wrap:anywhere}#visual-panel form{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1rem}

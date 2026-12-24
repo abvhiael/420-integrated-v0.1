@@ -46,7 +46,7 @@ func(h *Handler) communityWrite(ctx context.Context,actor string,c communityComm
  if !subjectRE.MatchString(c.Community)||!textOK(c.Title,80,false)||!textOK(c.Description,1000,true){return ErrInvalid}
  for _,id:=range []string{c.Collection,c.Post}{if id!=""&&!subjectRE.MatchString(id){return ErrInvalid}}
  if c.Handle!=""&&!handleRE.MatchString(c.Handle){return ErrInvalid}
- if c.Action=="share-activity"{if !c.Consent{return ErrInvalid};if e:=h.resolveCommunityActivity(ctx,c.Hash);e!=nil{return e}}
+ if c.Action=="share-activity"{if !c.Consent{return ErrInvalid};var role string;if e:=h.db.QueryRowContext(ctx,"SELECT shutterbud.community_role($1,$2)",c.Community,actor).Scan(&role);e!=nil{return e};if role==""{return errDenied};if e:=h.resolveCommunityActivity(ctx,c.Hash);e!=nil{return e}}
  tx,e:=socialTx(ctx,h.db);if e!=nil{return e};defer tx.Rollback()
  if e=active(ctx,tx,actor);e!=nil{return e}
  if e=boundedCount(ctx,tx,"SELECT count(*) FROM shutterbud.community_audit WHERE actor=$1 AND created_at>clock_timestamp()-interval '1 minute'",actor,120);e!=nil{return e}
@@ -106,7 +106,7 @@ func(h *Handler) communityWrite(ctx context.Context,actor string,c communityComm
   if e=tx.QueryRowContext(ctx,"SELECT owner,audience,state FROM shutterbud.posts WHERE id=$1",c.Post).Scan(&postOwner,&audience,&ps);e!=nil{return e}
   if postOwner!=actor||ps!="published"||(access=="public"&&audience!="public")||(access=="restricted"&&audience!="private"){return errDenied}
   if access=="restricted"{var has bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM shutterbud.collaborators WHERE post_id=$1)",c.Post).Scan(&has);e!=nil{return e};if has{return errDenied}}
-  var n int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.community_entries WHERE collection=$1",c.Collection).Scan(&n);e!=nil{return e};if n>=200{return errDenied}
+  var n int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.community_entries WHERE collection=$1",c.Collection).Scan(&n);e!=nil{return e};if n>=200{return errDenied};if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.community_entries WHERE community=$1",c.Community).Scan(&n);e!=nil{return e};if n>=500{return errDenied}
   // Showcases/featured creators are voluntary submissions; moderators curate
   // the collection and can hide entries, not appropriate another user's work.
   e=execPub(ctx,tx,"INSERT INTO shutterbud.community_entries(community,collection,post,author,restricted) VALUES($1,$2,$3,$4,$5)",c.Community,c.Collection,c.Post,actor,access=="restricted")

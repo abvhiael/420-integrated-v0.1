@@ -1,0 +1,40 @@
+{
+  "schema": "shutterbud-economic-profile-v1",
+  "environment": "testnet",
+  "status": "LOCAL_FIXTURE_LIMITS_ONLY",
+  "enabled": false,
+  "approved": false,
+  "chainId": null,
+  "genesisHash": null,
+  "registryRelease": null,
+  "approvalReceipt": null,
+  "canonicalContracts": null,
+  "canonicalCampaignIds": [],
+  "currency": "native-420-kief",
+  "creator": {
+    "fixedKief": {
+      "PHOTO": "1000000000000000",
+      "CAROUSEL": "2000000000000000",
+      "REEL": "2500000000000000"
+    },
+    "maxRewardPerContribution": "5000000000000000",
+    "maxRewardPerAccount": "50000000000000000",
+    "maxCampaignBudget": "4200000000000000000",
+    "maxAccountAcrossCampaignsRolling30d": "100000000000000000",
+    "durationMinSeconds": 604800,
+    "durationMaxSeconds": 2592000,
+    "startsAt": null,
+    "endsAt": null
+  },
+  "attention": {
+    "rewardPerUnit": "100000000000000",
+    "maxUnitsPerProof": 1,
+    "maxRewardPerAccount": "1000000000000000",
+    "maxCampaignBudget": "4200000000000000000",
+    "durationMinSeconds": 604800,
+    "durationMaxSeconds": 2592000,
+    "startsAt": null,
+    "endsAt": null
+  },
+  "commissionBps": 0
+}

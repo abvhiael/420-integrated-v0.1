@@ -1,0 +1,291 @@
+{
+  "schema": "420compliance-comp-r14-acceptance/v1",
+  "milestone": "COMP-R14",
+  "status": "QUALIFIED_CONTROLLED_REPOSITORY_DEPLOYMENT_SCOPE_PENDING_MERGE",
+  "scope": "CONTROLLED_REPOSITORY_DEPLOYMENT_PACKAGING_AND_OPERATIONAL_READINESS",
+  "qualification": {
+    "implementation_sha": "60af41e8c5728ca6114a90c44dfcce16adcfe76b",
+    "go_tests": {
+      "passed": [
+        "TestR03OperationalCompositionAndIndependentRecovery",
+        "TestR03PublicOnlyConfigurationAndLifecycle",
+        "TestR11NativeAuthenticationProfile",
+        "TestR11PostgreSQLRestoreAndFences",
+        "TestR14HealthProbes",
+        "TestR14MaintenanceMigrations",
+        "TestR14Monitoring"
+      ],
+      "count": 7,
+      "retained_run": 51499871556
+    },
+    "manifest_tests": {
+      "passed": 2,
+      "retained_run": 51499871556
+    },
+    "reproducibility": {
+      "initial_failure": 51499871556,
+      "corrected_context_comparison": 51500927570,
+      "result": "PASS_RETAINED_CONTEXTS",
+      "corrected_maintenance_context": "Signed APK bytes and lock archived; exact previously qualified Go executables retained. Corrected maintenance image built and independently scanned; no claim of a repeated full combined package double-build at the final source SHA."
+    },
+    "release": {
+      "composition": "EXACT_RETAINED_RUNTIME_AND_CORRECTED_MAINTENANCE",
+      "runtime": {
+        "source": "3150a390d5e4a6d237335d702d971f239cffedda",
+        "run": 51500927570,
+        "id": "sha256:da3ac290d2a6ee02618fe4d71d1b1d0bee8c61ea73678334833d014c1700536f",
+        "vulnerability_matches": 0
+      },
+      "maintenance": {
+        "source": "60af41e8c5728ca6114a90c44dfcce16adcfe76b",
+        "run": 51503483993,
+        "id": "sha256:71345d6e2bc844614ed36b5c284a74c097dac9550d49f7262272230edb7ce268",
+        "archive_sha256": "7ca4872d70f0e41bc1af147369c0b2119150bb08fa0b8623c3db8c5bb8e2d5d9",
+        "vulnerability_matches": 0,
+        "high_critical": 0,
+        "client_apk_lock_sha256": "5cd4ff450b2681b89ce7efdcff275fc774a59c4f523882d4541f31fdfb8d16ba",
+        "native_client_tls_scram_dump_restore": "PASS",
+        "retained_binary_hashes": "PASS"
+      },
+      "registry_publication": false
+    },
+    "security": {
+      "prior_rejected_image": {
+        "id": "sha256:a2f4fa9381f4121df90e7e263c399961898990ceefc41f3142fe4de24f53c4bd",
+        "high": 184,
+        "critical": 9,
+        "unique_high_critical_cves": 59
+      },
+      "go_binary_scans": "THREE_PASS_NO_REPORTED_VULNERABILITIES",
+      "runtime_scan": "PASS_ZERO_MATCHES",
+      "maintenance_scan": "PASS_ZERO_MATCHES",
+      "exemptions": 0,
+      "point_in_time": true
+    },
+    "archive": {
+      "commit": "160ecc66ac76d1da2e1cc6c2b0dca082890c9c3c",
+      "path": "qualification/comp-r14",
+      "archival_runs": [
+        51501110739,
+        51503629700
+      ],
+      "internal_checksums": 56,
+      "outer_checksums": 3,
+      "git_parts": 8,
+      "independent_repository_readback": "PASS",
+      "artifacts": [
+        {
+          "run": 51499871556,
+          "artifact": 17733485552,
+          "source": "5cb2965c27ebacf1efaef98c54e2eacd90fd7a8c",
+          "workflow_conclusion": "failure",
+          "bytes": 10353,
+          "sha256": "ace8c9a667f7661b3d2949873b4dead118da37c13a46c45b8d0098af1339eb76",
+          "internal_checksums": 6,
+          "parts": [
+            {
+              "file": "51499871556.zip",
+              "bytes": 10353,
+              "sha256": "ace8c9a667f7661b3d2949873b4dead118da37c13a46c45b8d0098af1339eb76",
+              "git_blob": "217f037358737f3f55cd10b40673d30f15fe27e9"
+            }
+          ],
+          "details": {
+            "go_passed": [
+              "TestR03OperationalCompositionAndIndependentRecovery",
+              "TestR03PublicOnlyConfigurationAndLifecycle",
+              "TestR11NativeAuthenticationProfile",
+              "TestR11PostgreSQLRestoreAndFences",
+              "TestR14HealthProbes",
+              "TestR14MaintenanceMigrations",
+              "TestR14Monitoring"
+            ],
+            "manifest_tests": 2,
+            "packaging": "FAILED_ORIGINAL_COMPARISON"
+          }
+        },
+        {
+          "run": 51500927570,
+          "artifact": 17733801384,
+          "source": "3150a390d5e4a6d237335d702d971f239cffedda",
+          "workflow_conclusion": "failure",
+          "bytes": 180166627,
+          "sha256": "654e759dab6e9168bbec804363e7adf81201ad94b343d41f6f11b33cb7485ae9",
+          "internal_checksums": 26,
+          "parts": [
+            {
+              "file": "51500927570.zip.part-0001",
+              "bytes": 33554432,
+              "sha256": "16e87daa17a778c71beebf7af390b14917bd853f74a057b22b94a8848cf687b1",
+              "git_blob": "3cab9ff60f4be40b6c09ba94b545cbdcdf61b683"
+            },
+            {
+              "file": "51500927570.zip.part-0002",
+              "bytes": 33554432,
+              "sha256": "11895e60f6e57b906428c196f67696dfdc5e12bbcbdb5603114f8f2841416d97",
+              "git_blob": "69c6f83163e41ff04dc0024cc98561e8f70a7624"
+            },
+            {
+              "file": "51500927570.zip.part-0003",
+              "bytes": 33554432,
+              "sha256": "7ffbd565c62b62d77003eb638b1bace82e4d7b7f647dc6801b08acfd1c87ede2",
+              "git_blob": "a3819560f3add7df54c6fc78eaea0fba25910f66"
+            },
+            {
+              "file": "51500927570.zip.part-0004",
+              "bytes": 33554432,
+              "sha256": "47e13c3b6ae802fed2cb9983d62a5d4c155433d843185e19104486be06a47829",
+              "git_blob": "5522ddad5857215a99dcda1c5bdcc88ade4a928c"
+            },
+            {
+              "file": "51500927570.zip.part-0005",
+              "bytes": 33554432,
+              "sha256": "1f54f1032a6e20c1e404499e2c76b75eba92946a11e5e72242d7a82e23699ab7",
+              "git_blob": "91e9c72743e7021e5a4512e3ebdad43f953ebf05"
+            },
+            {
+              "file": "51500927570.zip.part-0006",
+              "bytes": 12394467,
+              "sha256": "67abd32d49fc2a66c07320246175ae472048090bffe51eda3618fa3a148a9d93",
+              "git_blob": "2fdd3ea75d77154c72855a185d851a06dad1f644"
+            }
+          ],
+          "details": {
+            "reproducible_context": true,
+            "container_lifecycle": "PASS",
+            "all_three_go_binary_scans": "NO_REPORTED_VULNERABILITIES",
+            "runtime_image": {
+              "id": "sha256:da3ac290d2a6ee02618fe4d71d1b1d0bee8c61ea73678334833d014c1700536f",
+              "vulnerability_matches": 0
+            },
+            "rejected_maintenance_image": {
+              "id": "sha256:a2f4fa9381f4121df90e7e263c399961898990ceefc41f3142fe4de24f53c4bd",
+              "high": 184,
+              "critical": 9,
+              "unique_high_critical_cves": 59
+            }
+          }
+        },
+        {
+          "run": 51503483993,
+          "artifact": 17735111990,
+          "source": "60af41e8c5728ca6114a90c44dfcce16adcfe76b",
+          "workflow_conclusion": "success",
+          "bytes": 30819220,
+          "sha256": "75263cff58d5244c0ecad5b55b27e4b65f7b4023736d2e7c96c86f34d12d9994",
+          "internal_checksums": 24,
+          "parts": [
+            {
+              "file": "51503483993.zip",
+              "bytes": 30819220,
+              "sha256": "75263cff58d5244c0ecad5b55b27e4b65f7b4023736d2e7c96c86f34d12d9994",
+              "git_blob": "943c535bcec06a422aed3459dd74054d66c16d9c"
+            }
+          ],
+          "details": {
+            "maintenance_image": {
+              "id": "sha256:71345d6e2bc844614ed36b5c284a74c097dac9550d49f7262272230edb7ce268",
+              "archive_sha256": "7ca4872d70f0e41bc1af147369c0b2119150bb08fa0b8623c3db8c5bb8e2d5d9",
+              "vulnerability_matches": 0,
+              "high_critical": 0
+            },
+            "client_apk_lock_sha256": "5cd4ff450b2681b89ce7efdcff275fc774a59c4f523882d4541f31fdfb8d16ba",
+            "native_client_tls_scram_dump_restore": "PASS",
+            "retained_exact_binary_hashes": "PASS"
+          }
+        }
+      ]
+    }
+  },
+  "criteria": [
+    {
+      "id": "R14-Q01",
+      "criterion": "Reproducible build contexts and checksummed staging",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "51500927570: independent staging contexts identical after canonical inventory filenames; corrected maintenance context uses archived signed APK closure and exact retained binaries."
+    },
+    {
+      "id": "R14-Q02",
+      "criterion": "Immutable runtime and separate maintenance release images",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "51500927570 runtime image retained; 51503483993 client-only maintenance image qualified, both exact image archives retained."
+    },
+    {
+      "id": "R14-Q03",
+      "criterion": "Deployment manifest and configuration schemas",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Initial two manifest tests pass; inactive deployment, no ingress activation, runtime and release schemas, strict Go validation."
+    },
+    {
+      "id": "R14-Q04",
+      "criterion": "Protected configuration and secret references",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Initial migration and operational composition tests; dedicated protected mounts, non-root ownership, separate scoped credentials."
+    },
+    {
+      "id": "R14-Q05",
+      "criterion": "Health, resource and network boundaries",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Initial health/runtime tests; packaging hardened container lifecycle; deployment manifest explicit resource and default-deny policy. Live CNI enforcement not claimed."
+    },
+    {
+      "id": "R14-Q06",
+      "criterion": "Controlled migration execution",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR14MaintenanceMigrations; exact target, role, backup and migration inventory checks; maintenance binary unchanged."
+    },
+    {
+      "id": "R14-Q07",
+      "criterion": "Monitoring configuration and incident procedures",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR14Monitoring; aggregate read-only reporting, missing telemetry critical, protected configuration and documented escalation."
+    },
+    {
+      "id": "R14-Q08",
+      "criterion": "Backup, recovery and rollback safeguards",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Initial independent recovery and restoration fences; replacement native PostgreSQL 16.16 verify-full/SCRAM-PLUS backup/transactional restore and downgrade rejection."
+    },
+    {
+      "id": "R14-Q09",
+      "criterion": "Vulnerability qualification",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "All three retained Go binaries and exact runtime image clean; rejected full server image replaced; new complete maintenance scan zero findings, no exemptions."
+    },
+    {
+      "id": "R14-Q10",
+      "criterion": "Release custody and archive integrity",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Three original ZIPs, 56 internal checksums, eight Git parts, three outer digests and independent Git readback."
+    }
+  ],
+  "boundaries": {
+    "deployment_provider_selection": "OPEN_RENDER_NEON_CANDIDATES_ONLY",
+    "registry_publication": "OPEN",
+    "live_CNI_CSI_TLS_database_and_secret_provisioning": "OPEN",
+    "external_monitoring_alerts_and_independent_release_authority": "OPEN",
+    "live_failover_WAL_PITR_RPO_RTO": "OPEN",
+    "independent_security_legal_operational_acceptance": "OPEN",
+    "C09_C10": "OPEN",
+    "production_enabled": false
+  },
+  "ci": {
+    "original_run": 51499871556,
+    "packaging_only_run": 51500927570,
+    "maintenance_only_run": 51503483993,
+    "archival_only_runs": [
+      51501110739,
+      51503629700
+    ],
+    "retained_go_tests": 7,
+    "retained_manifest_tests": 2,
+    "retained_go_binary_scans": 3,
+    "retained_runtime_image_scans": 1
+  },
+  "closeout": {
+    "disposition": "QUALIFIED_PENDING_MERGE",
+    "next_milestone": "COMP-R15",
+    "reconciled_main": "9b90851c7019e36559dee01a530b4fe320d45b7c",
+    "production_release": false
+  }
+}

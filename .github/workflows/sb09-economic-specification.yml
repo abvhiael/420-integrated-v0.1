@@ -1,0 +1,44 @@
+name: SB-09 ShutterBud economic specification
+on:
+  push:
+    branches: ['feature/shutterbud-sb09']
+    paths:
+      - 'shutterbud/integrations/economics/**'
+      - 'docs/shutterbud/SB-09-ECONOMICS.md'
+      - '.github/workflows/sb09-economic-specification.yml'
+permissions:
+  contents: read
+jobs:
+  specification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify audited sources, disabled manifest and economic reference rules
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb09-evidence"
+          mkdir -p "$d"
+          git rev-parse HEAD > "$d/HEAD"
+          node shutterbud/integrations/economics/verify-specification.mjs "$d/specification.json" | tee "$d/verification.txt"
+          node --test shutterbud/integrations/economics/economic-policy.test.mjs | tee "$d/reference-tests.txt"
+      - name: Hash specification evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sb09-evidence"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb09-specification-${{ github.sha }}
+          path: ${{ runner.temp }}/sb09-evidence
+          if-no-files-found: error

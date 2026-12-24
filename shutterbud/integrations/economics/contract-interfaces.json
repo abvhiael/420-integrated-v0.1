@@ -1,0 +1,80 @@
+{
+  "schema": "shutterbud-economic-interfaces-v1",
+  "status": "SPECIFICATION_NOT_DEPLOYED",
+  "creator": {
+    "verifier": "ShutterBudContributionVerifier420",
+    "adapter": "ShutterBudRewardsAdapter420",
+    "proposed": [
+      "verify(bytes32 source,address adapter) returns (OriginalWorkAdmission420.Review)",
+      "submit(bytes32 source) returns (bytes32 contribution,bytes32 reward)"
+    ],
+    "shared": [
+      "OriginalWorkAdmission420.recordReview(Review,bytes32[])",
+      "OriginalWorkAdmission420.setConsent(bytes32,bool)",
+      "OriginalWorkAdmission420.revoke(bytes32,bytes32)",
+      "ContributionRegistry420.publishOriginal(bytes32,bytes32,address,bytes32,bytes32)",
+      "RewardCampaignRegistry420.createOriginalCampaign(bytes32,bytes32,address,uint256,uint256,uint256,uint64,uint64)",
+      "RewardPool420.fund(bytes32) payable",
+      "RewardCampaignRegistry420.setActive(bytes32,bool)",
+      "RewardDistributor420.accrue(bytes32,bytes32)",
+      "RewardDistributor420.claim(bytes32,address)"
+    ],
+    "requiredChanges": [
+      "OriginalWorkIds420.supported: SB exact types",
+      "OriginalWorkAdmission420: SB publisher, history, consent, fixed rates and readiness; one common gate and history",
+      "ContributionRegistry420.publish: deny all SB legacy types",
+      "RewardCampaignRegistry420.createCampaign: deny all SB generic types",
+      "RewardDistributor420.accrue: mandatory admission for all SB types, including unknown/legacy",
+      "migrate governed bindings/claims and revoke old new-accrual grants before switch"
+    ]
+  },
+  "attention": {
+    "verifier": "ShutterBudAttentionVerifier420",
+    "sharedAuthority": "governed cross-placement coordinator, exact implementation SB-11",
+    "proposed": [
+      "setAppConsent(bool)",
+      "approve(bytes32)",
+      "withdrawApproval(bytes32)",
+      "setOperator(address,bool)",
+      "setExcluded(bytes32,address,bool)",
+      "setPaused(bool)",
+      "ready(bytes32,address) returns (bool)",
+      "commit(bytes32 campaign,address account,bytes32 subject,uint64 observedAt,bytes32 engagement,bytes32 evidence,bytes32 consentKey,uint64 appRevision,uint64 globalRevision) returns (bytes32 proof)"
+    ],
+    "shared": [
+      "CannaseurCampaignRegistry.createCampaign",
+      "AttentionTreasury.fundCampaign(bytes32) payable",
+      "CannaseurCampaignRegistry.activate(bytes32)",
+      "AttentionConsentRegistry420.setGlobal(address,bool,bytes32)",
+      "AttentionConsentRegistry420.setCampaign(address,bytes32,bool,bytes32)",
+      "AttentionProofRegistry420.setEligibility(bytes32,address,bytes32,bool)",
+      "AttentionProofRegistry420.commitProof",
+      "AttentionRewardRegistry420.claim(bytes32,address)",
+      "CannaseurCampaignRegistry.pause(bytes32)",
+      "CannaseurCampaignRegistry.close(bytes32)",
+      "CannaseurCampaignRegistry.cancel(bytes32)",
+      "AttentionTreasury.claimUnused(bytes32)"
+    ],
+    "requiredChanges": [
+      "common engagement nullifier and wallet/subject rolling usage across all approved placements",
+      "independent app consent, no inherited SS opt-in; atomic common admission/proof/reservation",
+      "coordinator cannot itself bypass campaign-bound verifier",
+      "binding and history migration before activation"
+    ]
+  },
+  "events": [
+    "ContributionPublished",
+    "OriginalAdmitted",
+    "RewardAccrued",
+    "RewardReserved",
+    "RewardReleased",
+    "RewardClaimed",
+    "CampaignFunded",
+    "CampaignActivationChanged",
+    "CampaignApproved",
+    "AppConsent",
+    "Committed"
+  ],
+  "noAppCustody": true,
+  "financialActivation": false
+}

@@ -1,0 +1,368 @@
+{
+  "ruleset": "partnership-spades-bonggoggles-v1",
+  "revision": "1.0.0",
+  "schemaVersion": 1,
+  "corpora": [
+    "spades-v1-vectors.json",
+    "spades-v1-deal-vectors.json",
+    "spades-v1-bidding-vectors.json",
+    "spades-v1-trick-vectors.json",
+    "spades-v1-score-vectors.json",
+    "spades-v1-nil-vectors.json",
+    "spades-v1-match-vectors.json"
+  ],
+  "invalid": [
+    {
+      "id": "deck-short",
+      "domain": "deck",
+      "expected": "rejected"
+    },
+    {
+      "id": "deck-duplicate",
+      "domain": "deck",
+      "expected": "rejected"
+    },
+    {
+      "id": "deck-joker",
+      "domain": "deck",
+      "expected": "rejected"
+    },
+    {
+      "id": "deal-duplicate",
+      "domain": "deal",
+      "expected": "rejected"
+    },
+    {
+      "id": "deal-first-seat",
+      "domain": "deal",
+      "expected": "rejected"
+    },
+    {
+      "id": "deal-ruleset",
+      "domain": "deal",
+      "expected": "rejected"
+    },
+    {
+      "id": "bid-out-of-turn",
+      "domain": "bid",
+      "expected": "rejected"
+    },
+    {
+      "id": "bid-range",
+      "domain": "bid",
+      "expected": "rejected"
+    },
+    {
+      "id": "bid-forged-contract",
+      "domain": "bid-state",
+      "expected": "rejected"
+    },
+    {
+      "id": "bid-gap",
+      "domain": "bid-state",
+      "expected": "rejected"
+    },
+    {
+      "id": "bid-forged-nil",
+      "domain": "bid-state",
+      "expected": "rejected"
+    },
+    {
+      "id": "legal-duplicate",
+      "domain": "legal",
+      "expected": "rejected"
+    },
+    {
+      "id": "legal-invalid-suit",
+      "domain": "legal",
+      "expected": "rejected"
+    },
+    {
+      "id": "trick-duplicate",
+      "domain": "winner",
+      "expected": "rejected"
+    },
+    {
+      "id": "trick-short",
+      "domain": "winner",
+      "expected": "rejected"
+    },
+    {
+      "id": "play-out-of-turn",
+      "domain": "play",
+      "expected": "rejected"
+    },
+    {
+      "id": "play-unbroken-trump",
+      "domain": "play",
+      "expected": "rejected"
+    },
+    {
+      "id": "play-forged-count",
+      "domain": "trick-state",
+      "expected": "rejected"
+    },
+    {
+      "id": "play-forged-winner",
+      "domain": "trick-state",
+      "expected": "rejected"
+    },
+    {
+      "id": "play-forged-broken",
+      "domain": "trick-state",
+      "expected": "rejected"
+    },
+    {
+      "id": "score-invalid-bid",
+      "domain": "score",
+      "expected": "rejected"
+    },
+    {
+      "id": "score-impossible-tricks",
+      "domain": "score",
+      "expected": "rejected"
+    },
+    {
+      "id": "score-invalid-bags",
+      "domain": "score",
+      "expected": "rejected"
+    },
+    {
+      "id": "settle-partial",
+      "domain": "settlement",
+      "expected": "rejected"
+    },
+    {
+      "id": "settle-stale",
+      "domain": "settlement",
+      "expected": "rejected"
+    },
+    {
+      "id": "settle-forged",
+      "domain": "settlement",
+      "expected": "rejected"
+    },
+    {
+      "id": "ledger-forged-score",
+      "domain": "ledger",
+      "expected": "rejected"
+    },
+    {
+      "id": "ledger-forged-bag",
+      "domain": "ledger",
+      "expected": "rejected"
+    },
+    {
+      "id": "ledger-forged-ordinal",
+      "domain": "ledger",
+      "expected": "rejected"
+    },
+    {
+      "id": "match-wrong-id",
+      "domain": "match",
+      "expected": "rejected"
+    },
+    {
+      "id": "match-stale-version",
+      "domain": "match",
+      "expected": "rejected"
+    },
+    {
+      "id": "match-early-advance",
+      "domain": "match",
+      "expected": "rejected"
+    },
+    {
+      "id": "match-terminal-bid",
+      "domain": "match",
+      "expected": "rejected"
+    },
+    {
+      "id": "match-terminal-play",
+      "domain": "match",
+      "expected": "rejected"
+    },
+    {
+      "id": "match-terminal-advance",
+      "domain": "match",
+      "expected": "rejected"
+    },
+    {
+      "id": "match-terminal-abandon",
+      "domain": "match",
+      "expected": "rejected"
+    },
+    {
+      "id": "match-reuse-id",
+      "domain": "match",
+      "expected": "rejected"
+    }
+  ],
+  "additionalMatch": {
+    "seed": 7,
+    "rows": [
+      {
+        "handNumber": 1,
+        "dealer": 3,
+        "bids": [
+          4,
+          5,
+          4,
+          0
+        ],
+        "taken": [
+          4,
+          5,
+          4,
+          0
+        ],
+        "scores": [
+          80,
+          150
+        ],
+        "bags": [
+          0,
+          0
+        ],
+        "phase": "hand-complete",
+        "tiedAtTarget": false,
+        "winnerTeam": null
+      },
+      {
+        "handNumber": 2,
+        "dealer": 0,
+        "bids": [
+          3,
+          2,
+          3,
+          5
+        ],
+        "taken": [
+          3,
+          2,
+          3,
+          5
+        ],
+        "scores": [
+          140,
+          220
+        ],
+        "bags": [
+          0,
+          0
+        ],
+        "phase": "hand-complete",
+        "tiedAtTarget": false,
+        "winnerTeam": null
+      },
+      {
+        "handNumber": 3,
+        "dealer": 1,
+        "bids": [
+          3,
+          5,
+          3,
+          2
+        ],
+        "taken": [
+          3,
+          5,
+          3,
+          2
+        ],
+        "scores": [
+          200,
+          290
+        ],
+        "bags": [
+          0,
+          0
+        ],
+        "phase": "hand-complete",
+        "tiedAtTarget": false,
+        "winnerTeam": null
+      },
+      {
+        "handNumber": 4,
+        "dealer": 2,
+        "bids": [
+          2,
+          5,
+          1,
+          5
+        ],
+        "taken": [
+          2,
+          5,
+          1,
+          5
+        ],
+        "scores": [
+          230,
+          390
+        ],
+        "bags": [
+          0,
+          0
+        ],
+        "phase": "hand-complete",
+        "tiedAtTarget": false,
+        "winnerTeam": null
+      },
+      {
+        "handNumber": 5,
+        "dealer": 3,
+        "bids": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "taken": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "scores": [
+          280,
+          470
+        ],
+        "bags": [
+          0,
+          0
+        ],
+        "phase": "hand-complete",
+        "tiedAtTarget": false,
+        "winnerTeam": null
+      },
+      {
+        "handNumber": 6,
+        "dealer": 0,
+        "bids": [
+          1,
+          8,
+          1,
+          3
+        ],
+        "taken": [
+          1,
+          8,
+          1,
+          3
+        ],
+        "scores": [
+          300,
+          580
+        ],
+        "bags": [
+          0,
+          0
+        ],
+        "phase": "match-complete",
+        "tiedAtTarget": false,
+        "winnerTeam": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+name: SP-9 focused security concurrency and seeded endurance
+on:
+  push:
+    branches: [feat/spades-sp9-security]
+    paths: ['.github/workflows/sp9-security.yml']
+permissions:
+  contents: read
+env:
+  GOTOOLCHAIN: go1.26.12
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - name: Verify exact scope and preserved qualification boundaries
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp9-scope
+          git rev-parse HEAD > qualification/sp9-scope/source-sha.txt
+          python3 - <<'PY'
+          import subprocess
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          expected={"services/bong-goggles-account-social/http.go":"a79cbdebada7eb3675fe96ed83961908e58a305e","services/bong-goggles-account-social/spades_matches.go":"41e8795a0ac1248a9339c5f5510f2fcdbc4c1ab2","services/bong-goggles-account-social/spades_social.go":"e2c8eb3200f6cba2b039ddaa698175ce51864d80","services/bong-goggles-account-social/classic_room_chat.go":"c0db2adf1b60632f276d9eec6158ff059e44f478","packages/spadesdeck/computer.go":"22316c64b0a3f64eee54a846035974c561245a46","packages/spadesdeck/computer_input.go":"ed997d5c09f7f13393925d4b53d5910fa62d9b7c","packages/spadesdeck/sp9_security_test.go":"6c8148647f54299d8ca03d1479dcd70103cec86b","services/bong-goggles-account-social/sp9_security_integration_test.go":"33db3550071cd2d448266ed550c2b86b088db65f","docs/games/classics/SP-9-SECURITY-ENDURANCE.md":"a4bd86bf6f3b666539d734ec84dc269508e363eb"}
+          assert git('rev-parse','HEAD^')=='99e0f2cf3d610db8241b440e0d8af68f895f3297'
+          assert set(git('diff','--name-only','8810a1f5fc88b912e88788c0706d880bc24425e4','HEAD').splitlines())==set(expected)|{'.github/workflows/sp9-security.yml'}
+          for p,h in expected.items():assert git('rev-parse','HEAD:'+p)==h,p
+          PY
+          git diff --check 8810a1f5fc88b912e88788c0706d880bc24425e4 HEAD
+          git diff --exit-code 8810a1f5fc88b912e88788c0706d880bc24425e4 HEAD -- bong-goggles/web deployments go.mod go.sum cmd packages/spadesdeck ':!packages/spadesdeck/computer.go' ':!packages/spadesdeck/computer_input.go' ':!packages/spadesdeck/sp9_security_test.go'
+          sha256sum services/bong-goggles-account-social/http.go services/bong-goggles-account-social/spades_matches.go services/bong-goggles-account-social/spades_social.go services/bong-goggles-account-social/classic_room_chat.go packages/spadesdeck/computer.go packages/spadesdeck/computer_input.go packages/spadesdeck/sp9_security_test.go services/bong-goggles-account-social/sp9_security_integration_test.go docs/games/classics/SP-9-SECURITY-ENDURANCE.md .github/workflows/sp9-security.yml > qualification/sp9-scope/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp9-scope/SOURCE-SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sp9-exact-scope
+          path: qualification/sp9-scope/
+          if-no-files-found: error
+          retention-days: 7
+  security:
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ACCOUNT420_TEST_DSN: postgres://sp9:sp9_ci@localhost:5432/account420_test?sslmode=disable
+      SP9_PG_CONTAINER: sp9-postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Initialize evidence and verify patched toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp9-security
+          git rev-parse HEAD > qualification/sp9-security/source-sha.txt
+          test "$(go env GOVERSION)" = go1.26.12
+          go version | tee qualification/sp9-security/toolchain.log
+      - name: Bounded actual Hard AI and malformed projection qualification
+        run: |
+          set -euo pipefail
+          go test -race -count=1 -timeout=5m -v ./packages/spadesdeck -run '^TestSP9ComputerBoundaries$' | tee qualification/sp9-security/ai.log
+      - name: Isolated PostgreSQL 16
+        run: |
+          set -euo pipefail
+          docker run -d --name sp9-postgres -p 127.0.0.1:5432:5432 -e POSTGRES_USER=sp9 -e POSTGRES_PASSWORD=sp9_ci -e POSTGRES_DB=account420_test postgres:16
+          for i in $(seq 1 60); do if docker exec sp9-postgres pg_isready -U sp9 -d account420_test; then break; fi; sleep 1; done
+          docker exec sp9-postgres pg_isready -U sp9 -d account420_test
+      - name: Authenticated adversarial, rate, concurrent full matches and restart/grants qualification
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^TestSP9(AuthenticatedAdversarial|RateBoundaries|ConcurrentAuthority|WorkerRecoveryGrants)$' | tee qualification/sp9-security/postgres.log
+      - name: Clean isolated database
+        if: always()
+        run: docker rm -f sp9-postgres || true
+      - name: Seal security evidence
+        if: always()
+        run: |
+          cd qualification/sp9-security
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sp9-security-concurrency-recovery
+          path: qualification/sp9-security/
+          if-no-files-found: error
+          retention-days: 7
+  endurance:
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        start: [0, 2500, 5000, 7500]
+    env:
+      SP9_SEED_START: ${{ matrix.start }}
+      SP9_SEED_COUNT: '2500'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Independent oracle complete seeded match endurance and memory
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp9-endurance
+          git rev-parse HEAD > qualification/sp9-endurance/source-sha.txt
+          test "$(go env GOVERSION)" = go1.26.12
+          go test -count=1 -timeout=50m -v ./packages/spadesdeck -run '^TestSP9SeededEndurance$' | tee qualification/sp9-endurance/endurance.log
+      - name: Seal shard evidence
+        if: always()
+        run: |
+          cd qualification/sp9-endurance
+          sha256sum source-sha.txt endurance.log > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sp9-endurance-${{ matrix.start }}
+          path: qualification/sp9-endurance/
+          if-no-files-found: error
+          retention-days: 7
+  dependencies:
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Exact affected service build and module integrity
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp9-dependencies
+          git rev-parse HEAD > qualification/sp9-dependencies/source-sha.txt
+          test "$(go env GOVERSION)" = go1.26.12
+          go mod download
+          go mod verify | tee qualification/sp9-dependencies/modules.log
+          go list -m all | tee -a qualification/sp9-dependencies/modules.log
+          bash cmd/bong-goggles-social/build.sh "$RUNNER_TEMP/sp9-social"
+          go version -m "$RUNNER_TEMP/sp9-social" | tee qualification/sp9-dependencies/build.log
+          sha256sum "$RUNNER_TEMP/sp9-social" > qualification/sp9-dependencies/binary.sha256
+          go list -deps ./packages/spadesdeck | tee qualification/sp9-dependencies/engine-deps.log
+          if grep -Ei '(420bet|wager|escrow|wallet|token.transfer)' qualification/sp9-dependencies/engine-deps.log; then exit 1; fi
+          python3 - <<'PY' | tee qualification/sp9-dependencies/boundaries.log
+          from pathlib import Path
+          import re
+          files=list(Path('packages/spadesdeck').glob('*.go'))+list(Path('services/bong-goggles-account-social').glob('spades*.go'))+list(Path('bong-goggles/web/core').glob('spades*.js'))
+          files=[p for p in files if not p.name.endswith('_test.go')]
+          for p in files:
+              s=p.read_text()
+              imports=re.findall(r'["\x27]([^"\x27\n]*(?:420bet|escrow|wallet|token-transfer)[^"\x27\n]*)["\x27]',s,re.I)
+              assert not any('/' in x and ('import' in s or x.startswith('/')) for x in imports),(p,imports)
+          assert '"wager":false' in Path('services/bong-goggles-account-social/spades_social_http.go').read_text()
+          print('SP9 ECONOMIC BOUNDARY PASS',len(files),'Spades-specific files; engine import graph has no wagering/escrow/wallet/420Bet dependency')
+          PY
+      - name: Reachable affected Go dependency vulnerability scan
+        run: |
+          set -euo pipefail
+          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          "$(go env GOPATH)/bin/govulncheck" -version | tee qualification/sp9-dependencies/govuln.log
+          "$(go env GOPATH)/bin/govulncheck" ./cmd/bong-goggles-social ./services/bong-goggles-account-social/... ./packages/spadesdeck 2>&1 | tee -a qualification/sp9-dependencies/govuln.log
+      - name: Seal dependency evidence
+        if: always()
+        run: |
+          cd qualification/sp9-dependencies
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sp9-dependency-integrity
+          path: qualification/sp9-dependencies/
+          if-no-files-found: error
+          retention-days: 7

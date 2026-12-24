@@ -9,3 +9,16 @@
 .brand-logo{display:block;width:clamp(165px,20vw,235px);height:auto;max-height:58px;object-fit:contain;object-position:left center}.brand-icon{display:block;width:47px;height:47px;flex:none}.brand{gap:.5rem;min-width:0}.site-header{background:#f9fbf8;color:#14392c;border-bottom:1px solid #d8e2d8}.site-header nav a{color:#153e30}.site-header nav a:hover{color:#005f38}.hero-logo{display:block;width:min(100%,530px);height:auto;margin:0 0 1.65rem;object-fit:contain}.footer{display:flex;flex-wrap:wrap;align-items:center;gap:1.3rem 2rem;background:#eef4ee;color:#17382f;border-top:1px solid #cbdad7}.footer .footer-brand{display:block;width:min(320px,100%);height:auto}.footer p{margin:0}.footer-disclaimer{flex:1;min-width:220px;font-size:.86rem;color:#365e54}@media(max-width:720px){.brand-logo{width:190px}.brand-icon{width:40px;height:40px}.footer .footer-brand{width:240px}}
 
 #guidance-content{overflow-wrap:anywhere}#guidance-refresh{margin-block:1rem}.footer-disclaimer{min-width:0}.brand{max-width:100%}.brand-logo{max-width:calc(100vw - 100px)}
+
+/* Preserve intrinsic content without clipping at narrow mobile widths. */
+@media(max-width:720px){
+  .header-inner,.header-inner>* ,nav,nav>a,.brand,.brand-logo,.footer>*{min-inline-size:0;max-inline-size:100%}
+  .brand-logo{flex:0 1 190px;width:190px;max-width:calc(100% - 48px)}
+  .footer .footer-brand{width:min(240px,100%)}
+  .hero,.section,.card,.callout,#guidance-content{min-inline-size:0;overflow-wrap:anywhere}
+  h1,h2,h3,dt,dd,p,li,a{overflow-wrap:anywhere}
+  .section ul,.section ol{padding-inline-start:1.3rem}
+  .section .rule-list{padding:0}
+  img,svg,select,button{max-inline-size:100%}
+  select,button{min-inline-size:0;white-space:normal}
+}

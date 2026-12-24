@@ -164,7 +164,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
   case "travel-policy":
    var v struct{Region,Domain string};if json.Unmarshal(req.Input,&v)!=nil{deny();return};at:=time.Now().UTC()
    p:=TravelPolicyPublication{Region:v.Region,Domain:v.Domain,PolicyVersion:"v1",PolicyDigest:fence.PolicyDigest,SourceDigest:Digest([]byte("source")),ReviewDigest:Digest([]byte("review")),LastReviewedAt:at.Add(-time.Minute),EffectiveFrom:at.Add(-time.Minute),EffectiveUntil:at.Add(time.Hour),Coverage:"REVIEWED",PublicSummary:"REVIEW_RULES",PublicDeepLink:"https://compliance.example/travel/policy/current"}
-   if currentMode==22{p.EffectiveUntil=at.Add(-time.Second)};if currentMode==23{p.PolicyDigest=Digest([]byte("stale"))};out=p
+   if currentMode==22{p.EffectiveUntil=at.Add(-time.Second)};if currentMode==23{p.PolicyDigest=Digest([]byte("stale"))};if currentMode==27{p.Coverage="UNKNOWN"};if currentMode==28{p.Coverage="PARTIAL"};if currentMode==29{p.EffectiveFrom=at.Add(time.Minute)};out=p
   case "consumer-discovery-policy":
    var v struct{Token string;Request R10DiscoveryRequest;Fence PublicationFence};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||!r03SameFence(v.Fence,fence){deny();return}
    a:=r10FixtureEvidence(v.Request,v.Fence,pg.scope.Jurisdiction,time.Now().UTC());if currentMode==22{a.Assessments[0].Disposition="WITHDRAWN"};if currentMode==23{a.Assessments[0].Jurisdiction="WRONG"};out=a

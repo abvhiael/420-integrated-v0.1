@@ -117,7 +117,51 @@ jobs:
         run: |
           set -euo pipefail
           profile=services/complianceauth/deploy/strict-postgres.mod
-          go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=20m ./services/complianceauth -run '^(TestR12PackagedBrowserRuntime|TestR03PublicOnlyConfigurationAndLifecycle|TestC067AuditorHTTPAuthorizationAndCSRF|TestC064AuthorWorkspaceSecurityAndEditing|TestC064AuthorSessionAndFailureGates|TestC064PostgreSQLDraftCASAndPersistence|TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing|TestC065IndependentReviewNegativeBoundary|TestC066OperatorDashboardHaltAndFailClosed)$' | tee "$COMP_R12_OUT/test-results.jsonl"
+          scope='^(TestR12PackagedBrowserRuntime|TestR03PublicOnlyConfigurationAndLifecycle|TestC067AuditorHTTPAuthorizationAndCSRF|TestC064AuthorWorkspaceSecurityAndEditing|TestC064AuthorSessionAndFailureGates|TestC064PostgreSQLDraftCASAndPersistence|TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing|TestC065IndependentReviewNegativeBoundary|TestC066OperatorDashboardHaltAndFailClosed)
+          test -s "$COMP_R12_OUT/browser-matrix.json"
+          test -s "$COMP_R12_OUT/browser-functional.json"
+          test -s "$COMP_R12_OUT/public-pages.json"
+          test -s "$COMP_R12_OUT/browser-security.json"
+          python3 -c 'import json,os; p=os.environ["COMP_R12_OUT"]+"/"; a=json.load(open(p+"browser-matrix.json")); b=json.load(open(p+"public-pages.json")); c=json.load(open(p+"browser-security.json")); assert len(a)==60 and all(x["result"]=="PASS" for x in a); assert len(b)==78 and all(x["result"]=="PASS" for x in b); assert len(c)==12 and all(x["anonymous"] and x["crossRole"] and x["csrf"] and x["crossOrigin"] and x["csp"] for x in c)'
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R12_OUT"
+          cd "$COMP_R12_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r12-browser-interfaces-${{ github.sha }}
+          path: /tmp/comp-r12/
+          if-no-files-found: error
+          retention-days: 30
+
+          if git log -1 --format=%B | grep -Fq '[comp-r12-browser-only]'; then
+            scope='^TestR12PackagedBrowserRuntime
+          test -s "$COMP_R12_OUT/browser-matrix.json"
+          test -s "$COMP_R12_OUT/browser-functional.json"
+          test -s "$COMP_R12_OUT/browser-security.json"
+          python3 -c 'import json,os; a=json.load(open(os.environ["COMP_R12_OUT"]+"/browser-matrix.json")); assert len(a)==60 and all(x["result"]=="PASS" for x in a)'
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R12_OUT"
+          cd "$COMP_R12_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r12-browser-interfaces-${{ github.sha }}
+          path: /tmp/comp-r12/
+          if-no-files-found: error
+          retention-days: 30
+
+          fi
+          printf '%s\n' "$scope" > "$COMP_R12_OUT/qualification-scope.txt"
+          go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=20m ./services/complianceauth -run "$scope" | tee "$COMP_R12_OUT/test-results.jsonl"
           test -s "$COMP_R12_OUT/browser-matrix.json"
           test -s "$COMP_R12_OUT/browser-functional.json"
           test -s "$COMP_R12_OUT/browser-security.json"

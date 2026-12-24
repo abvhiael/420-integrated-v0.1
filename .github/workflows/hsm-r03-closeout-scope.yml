@@ -36,7 +36,7 @@ jobs:
           owners={".github/workflows/420bet-dice-client.yml":"c77bac990eda3075d19717256b59476cb5b56c03",".github/workflows/420bet-dice-level1.yml":"bc7086039d5e01f71e4a6eeca9ac40aefcf28147",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml":"9ae91d3df3307ed055bad875f60b82fc3eb2ec50",".github/workflows/commerce-security-readiness.yml":"f3e31edabd7ba5399809f4a99c892a86230b0d95",".github/workflows/contracts-hardening.yml":"a1f494ab393c6acde41c4215a7f4ee90f318aef7",".github/workflows/docs-qualify.yml":"3c22ec1b7590146f6c06a5c8362c3e84c03be097",".github/workflows/resource-8a2-artifact-reconciliation.yml":"b3f369d29ff8e734789035438bdb99320851d224",".github/workflows/resource-8a8-capacity-manifest.yml":"bec0bbd0f5d3bc3aed1f182534ef70f031c8d85d",".github/workflows/resource-protocol-audit.yml":"48db5795d834c12625edfd61eb8f4cc281b7119d"}
           testfiles=['contracts/test/Market420.t.sol','contracts/test/MarketHSMR03.t.sol','contracts/test/MarketPaySettlementAdapter420.t.sol']
           sources={'contracts/src/market/OrderRegistry420.sol','contracts/src/market/ListingRegistry420.sol','contracts/src/market/InventoryReservation420.sol','contracts/test/MarketHSMR03.t.sol','scripts/commerce/qualify-hsm-r03.py','commerce/qualification/hsm-r03-abi.mjs','.github/workflows/hsm-r03-market.yml'}
-          administrative={'.github/workflows/hsm-r03-hardening.yml','.github/workflows/hsm-r03-ci-control.yml','.github/workflows/hsm-r03-closeout-scope.yml','.github/workflows/hsm-r03-archive.yml','docs/commerce/HSM-ACCEPTANCE.json','docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md','docs/commerce/HSM-R03-MARKET-INTEGRITY.md'}
+          administrative={'.github/workflows/hsm-r03-hardening.yml','.github/workflows/hsm-r03-hardening-fuzz.yml','.github/workflows/hsm-r03-ci-control.yml','.github/workflows/hsm-r03-closeout-scope.yml','.github/workflows/hsm-r03-archive.yml','docs/commerce/HSM-ACCEPTANCE.json','docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md','docs/commerce/HSM-R03-MARKET-INTEGRITY.md'}
           base,head,event=os.environ['BASE'],os.environ['HEAD'],os.environ['EVENT']
           branch_push=event=='push' and os.environ['REF']=='refs/heads/implementation/hsm-r03-market'
           isolated=False
@@ -69,7 +69,7 @@ jobs:
               assert artifact['digest']=='sha256:e4427f14a302375409c27dbe9e744c5e43070b4bedd260a1a0d34e83c16cd041'
               if not branch_push:
                   archive=root/'qualification/hsm-r03'
-                  for kind in ('market','hardening'):
+                  for kind in ('market','hardening','hardening-fuzz'):
                       d=archive/kind
                       names=set()
                       for line in (d/'SHA256SUMS').read_text().splitlines():

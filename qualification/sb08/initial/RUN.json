@@ -1,0 +1,16 @@
+{
+  "head": "16ff068aeaf383505c080f9c901c6977d5c5ccc7",
+  "run": 51480752799,
+  "job": 159092446311,
+  "artifact": 17724532652,
+  "conclusion": "failure",
+  "passed": [
+    "TestSB08ShutterBudMailDelivery",
+    "ShutterBud and Notifications runtime builds",
+    "JavaScript/Python syntax"
+  ],
+  "failure": "Integration fixture variable first collided with EmailResult; compilation failed at lines 148 and 162. Later regression, Messenger and browser steps skipped.",
+  "verifiedMemberChecksums": 3,
+  "sha256": "83b78176f1101f7e719cfd553210453dc3508b4cab4a1b43b2bfbe7f21a65d23",
+  "verification": "Downloaded original ZIP matched provider SHA-256 and size; CRC, HEAD and all three runner manifest entries verified."
+}

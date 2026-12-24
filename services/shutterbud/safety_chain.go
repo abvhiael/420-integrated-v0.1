@@ -80,7 +80,7 @@ func(h *Handler) safetyLink(ctx context.Context,actor string,in safetyCommand)er
  cfg:=h.safety;b,e:=cfg.snapshot(ctx);if e!=nil{return errDenied};if _,e=cfg.caseOrigin(ctx,b,in.CanonicalID,claimant,respondent,safetyObject(c.ID));e!=nil||!cfg.current(ctx,b){return errDenied}
  if e=execPub(ctx,tx,"INSERT INTO shutterbud.safety_disputes(case_id,canonical_id) VALUES($1,$2)",c.ID,in.CanonicalID);e!=nil{return e}
  if e=execPub(ctx,tx,"UPDATE shutterbud.safety_cases SET revision=revision+1,updated_at=clock_timestamp() WHERE id=$1",c.ID);e!=nil{return e}
- if e=safetyAudit(ctx,tx,c.ID,"link-dispute",c.Revision+1);e!=nil{return e};return tx.Commit()
+ if e=safetyAudit(ctx,tx,c.ID,actor,"link-dispute",c.Revision+1);e!=nil{return e};return tx.Commit()
 }
 func(h *Handler) serveSafetyDispute(w http.ResponseWriter,ctx context.Context,actor,id string){
  if h.safety==nil{deny(w,503);return};if !subjectRE.MatchString(id){deny(w,400);return}

@@ -97,3 +97,6 @@ GRANT UPDATE(hidden,sensitive,revision) ON shutterbud.safety_restrictions TO shu
 GRANT USAGE,SELECT ON SEQUENCE shutterbud.safety_audit_id_seq TO shutterbud_runtime;
 REVOKE EXECUTE ON FUNCTION shutterbud.safety_visible(text,text,text),shutterbud.safety_hidden(text,text),shutterbud.safety_scope(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION shutterbud.safety_visible(text,text,text),shutterbud.safety_hidden(text,text),shutterbud.safety_scope(text,text) TO shutterbud_runtime;
+
+REVOKE EXECUTE ON FUNCTION shutterbud.safety_delete_private(text),shutterbud.safety_prune() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION shutterbud.safety_delete_private(text),shutterbud.safety_prune() TO shutterbud_runtime;

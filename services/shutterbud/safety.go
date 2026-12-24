@@ -8,7 +8,7 @@ import(
 )
 const safetyPath="/api/v1/safety"
 type safetyCommand struct{Action,ID,Kind,Target,Reason,Detail,Decision,CanonicalID string;Revision int64;Sensitive bool}
-func safetyKind(k string)bool{return drEnum(k,"account","post","visual","live")}
+func safetyKind(k string)bool{return drEnum(k,"account","post","visual","live","comment")}
 func safetyReady(ctx context.Context,db *sql.DB)error{
  for _,t:=range []string{"safety_authority","safety_adults","safety_identity","safety_cases","safety_restrictions","safety_disputes","safety_audit"}{
   var r,i,u,d,tr bool;e:=db.QueryRowContext(ctx,"SELECT has_table_privilege(current_user,$1,'SELECT'),has_table_privilege(current_user,$1,'INSERT'),has_table_privilege(current_user,$1,'UPDATE'),has_table_privilege(current_user,$1,'DELETE'),has_table_privilege(current_user,$1,'TRUNCATE')","shutterbud."+t).Scan(&r,&i,&u,&d,&tr)
@@ -16,7 +16,7 @@ func safetyReady(ctx context.Context,db *sql.DB)error{
   if e!=nil{return e};if !r||tr||d||u||i==independent{return ErrInvalid}
   if independent{var writable bool;if e=db.QueryRowContext(ctx,"SELECT has_any_column_privilege(current_user,$1,'UPDATE,INSERT')","shutterbud."+t).Scan(&writable);e!=nil{return e};if writable{return ErrInvalid}}
  }
- for t,cols:=range map[string][]string{"safety_cases":{"id","reporter","subject","kind","target","reason","created_at"},"safety_restrictions":{"kind","target"},"safety_disputes":{"case_id","canonical_id","linked_at"},"safety_audit":{"id","case_id","action","revision","at"}}{for _,c:=range cols{var ok bool;if e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,$2,'UPDATE')","shutterbud."+t,c).Scan(&ok);e!=nil{return e};if ok{return ErrInvalid}}};return nil
+ for t,cols:=range map[string][]string{"safety_cases":{"id","reporter","subject","kind","target","reason","created_at"},"safety_restrictions":{"kind","target"},"safety_disputes":{"case_id","canonical_id","linked_at"},"safety_audit":{"id","case_id","actor","action","revision","at"}}{for _,c:=range cols{var ok bool;if e:=db.QueryRowContext(ctx,"SELECT has_column_privilege(current_user,$1,$2,'UPDATE')","shutterbud."+t,c).Scan(&ok);e!=nil{return e};if ok{return ErrInvalid}}};return nil
 }
 type safetyCase struct{ID,Reporter,Subject,Kind,Target,Reason,State,Reviewer string;Revision int64}
 func safetyGet(ctx context.Context,db canonicalDB,id string)(safetyCase,error){
@@ -30,13 +30,14 @@ func safetyTarget(ctx context.Context,db canonicalDB,kind,target,actor string,ow
  case "post":q="SELECT owner,id::text FROM shutterbud.posts WHERE id=$1 AND state='published' AND shutterbud.post_visible(id,$2)"
  case "visual":q="SELECT owner,id::text FROM shutterbud.visuals WHERE id=$1 AND shutterbud.visual_live(id,$2)"
  case "live":q="SELECT host,id::text FROM shutterbud.live_rooms WHERE id=$1 AND shutterbud.live_visible(id,$2)"
+ case "comment":q="SELECT c.actor,c.id::text FROM shutterbud.post_comments c JOIN shutterbud.posts p ON p.id=c.post_id WHERE c.id=$1 AND p.state='published' AND shutterbud.post_visible(p.id,$2) AND NOT shutterbud.blocked(c.actor,$2) AND NOT shutterbud.blocked(c.actor,p.owner) AND NOT shutterbud.safety_hidden('account',c.actor) AND shutterbud.safety_visible('comment',c.id::text,$2) AND (c.parent_id IS NULL OR shutterbud.safety_visible('comment',c.parent_id::text,$2))"
  default:return "","",ErrInvalid
  }
  if kind!="account"&&!subjectRE.MatchString(target){return "","",ErrInvalid}
- if ownerOnly{switch kind{case "post":q="SELECT owner,id::text FROM shutterbud.posts WHERE id=$1 AND owner=$2 AND state<>'deleted'";case "visual":q="SELECT owner,id::text FROM shutterbud.visuals WHERE id=$1 AND owner=$2 AND state<>'deleted'";case "live":q="SELECT host,id::text FROM shutterbud.live_rooms WHERE id=$1 AND host=$2";case "account":return "","",ErrInvalid}}
+ if ownerOnly{switch kind{case "post":q="SELECT owner,id::text FROM shutterbud.posts WHERE id=$1 AND owner=$2 AND state<>'deleted'";case "visual":q="SELECT owner,id::text FROM shutterbud.visuals WHERE id=$1 AND owner=$2 AND state<>'deleted'";case "live":q="SELECT host,id::text FROM shutterbud.live_rooms WHERE id=$1 AND host=$2";case "account","comment":return "","",ErrInvalid}}
  e:=db.QueryRowContext(ctx,q,target,actor).Scan(&subject,&id);return subject,id,e
 }
-func safetyAudit(ctx context.Context,tx *sql.Tx,id,action string,rev int64)error{return execPub(ctx,tx,"INSERT INTO shutterbud.safety_audit(case_id,action,revision) VALUES($1,$2,$3)",id,action,rev)}
+func safetyAudit(ctx context.Context,tx *sql.Tx,id,actor,action string,rev int64)error{return execPub(ctx,tx,"INSERT INTO shutterbud.safety_audit(case_id,actor,action,revision) VALUES($1,$2,$3,$4)",id,actor,action,rev)}
 func(h *Handler) safetyWrite(ctx context.Context,actor string,in safetyCommand)error{
  if !subjectRE.MatchString(in.ID){return ErrInvalid}
  tx,e:=socialTx(ctx,h.db);if e!=nil{return e};defer tx.Rollback()
@@ -47,7 +48,7 @@ func(h *Handler) safetyWrite(ctx context.Context,actor string,in safetyCommand)e
   if e=boundedCount(ctx,tx,"SELECT count(*) FROM shutterbud.safety_cases WHERE reporter=$1 AND created_at>clock_timestamp()-interval '24 hours'",actor,20);e!=nil{return e}
   subject,target,e:=safetyTarget(ctx,tx,in.Kind,in.Target,actor,false);if e!=nil{return e};if subject==actor{return ErrInvalid}
   if e=execPub(ctx,tx,"INSERT INTO shutterbud.safety_cases(id,reporter,subject,kind,target,reason,detail) VALUES($1,$2,$3,$4,$5,$6,$7)",in.ID,actor,subject,in.Kind,target,in.Reason,in.Detail);e!=nil{return e}
-  if e=safetyAudit(ctx,tx,in.ID,"report",1);e!=nil{return e};return tx.Commit()
+  if e=safetyAudit(ctx,tx,in.ID,actor,"report",1);e!=nil{return e};return tx.Commit()
  }
  c,e:=safetyGet(ctx,tx,in.ID);if e!=nil{return e};if c.Revision!=in.Revision{return errConflict}
  if in.Action=="appeal"{
@@ -73,7 +74,7 @@ func(h *Handler) safetyWrite(ctx context.Context,actor string,in safetyCommand)e
   }
   if in.Action=="restore"{if e=execPub(ctx,tx,"UPDATE shutterbud.safety_restrictions SET hidden=EXISTS(SELECT 1 FROM shutterbud.safety_cases WHERE kind=$1 AND target=$2 AND state IN ('hidden','appealed','upheld')),revision=revision+1 WHERE kind=$1 AND target=$2",c.Kind,c.Target);e!=nil{return e}}
  }
- if e=safetyAudit(ctx,tx,c.ID,in.Action,c.Revision+1);e!=nil{return e};return tx.Commit()
+ if e=safetyAudit(ctx,tx,c.ID,actor,in.Action,c.Revision+1);e!=nil{return e};return tx.Commit()
 }
 func(h *Handler) safetyLabel(ctx context.Context,actor string,in safetyCommand)error{
  if !drEnum(in.Kind,"post","visual","live")||!subjectRE.MatchString(in.Target)||!in.Sensitive{return ErrInvalid}
@@ -108,11 +109,11 @@ func(h *Handler) serveSafety(w http.ResponseWriter,r *http.Request,ctx context.C
 }
 func safetyLifecycle(ctx context.Context,tx *sql.Tx,actor string)error{
  // Remove user-provided evidence/appeal text, not the minimal durable decision.
- return execPub(ctx,tx,"UPDATE shutterbud.safety_cases SET detail=CASE WHEN reporter=$1 THEN '' ELSE detail END,appeal=CASE WHEN subject=$1 THEN '' ELSE appeal END WHERE reporter=$1 OR subject=$1",actor)
+ if e:=execPub(ctx,tx,"UPDATE shutterbud.safety_cases SET detail=CASE WHEN reporter=$1 THEN '' ELSE detail END,appeal=CASE WHEN subject=$1 THEN '' ELSE appeal END WHERE reporter=$1 OR subject=$1",actor);e!=nil{return e};return execPub(ctx,tx,"SELECT shutterbud.safety_delete_private($1)",actor)
 }
 func(h *Handler) PurgeSafety(ctx context.Context)error{
  // Minimize narrative retention after resolution or after the evidence window.
  // Durable tombstones retain only scoped IDs, reasons and decisions for accountability.
  _,e:=h.db.ExecContext(ctx,"UPDATE shutterbud.safety_cases SET detail='',appeal='',decision='' WHERE id IN(SELECT id FROM shutterbud.safety_cases WHERE updated_at<clock_timestamp()-interval '180 days' AND (detail<>'' OR appeal<>'' OR decision<>'') LIMIT 500)")
- return e
+ if e!=nil{return e};_,e=h.db.ExecContext(ctx,"SELECT shutterbud.safety_prune()");return e
 }

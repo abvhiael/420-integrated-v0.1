@@ -13,7 +13,7 @@ CREATE TABLE shutterbud.safety_adults(
  revoked boolean NOT NULL DEFAULT false
 );
 CREATE TABLE shutterbud.safety_restrictions(
- kind text NOT NULL CHECK(kind IN ('account','post','visual','live')),
+ kind text NOT NULL CHECK(kind IN ('account','post','visual','live','comment')),
  target text NOT NULL CHECK(char_length(target)=36),
  hidden boolean NOT NULL DEFAULT false,
  sensitive boolean NOT NULL DEFAULT false,
@@ -23,7 +23,7 @@ CREATE TABLE shutterbud.safety_restrictions(
 CREATE TABLE shutterbud.safety_cases(
  id uuid PRIMARY KEY, reporter text NOT NULL REFERENCES shutterbud.profiles(subject),
  subject text NOT NULL REFERENCES shutterbud.profiles(subject),
- kind text NOT NULL CHECK(kind IN ('account','post','visual','live')),
+ kind text NOT NULL CHECK(kind IN ('account','post','visual','live','comment')),
  target text NOT NULL CHECK(char_length(target)=36),
  reason text NOT NULL CHECK(reason IN ('harassment','spam','impersonation','copyright','unsafe','age','advertising','other')),
  detail text NOT NULL CHECK(char_length(detail)<=1000),
@@ -38,6 +38,7 @@ CREATE TABLE shutterbud.safety_cases(
 );
 CREATE INDEX sb_safety_queue ON shutterbud.safety_cases(state,created_at);
 CREATE INDEX sb_safety_reporter ON shutterbud.safety_cases(reporter,created_at);
+CREATE INDEX sb_safety_target ON shutterbud.safety_cases(kind,target,state);
 CREATE UNIQUE INDEX sb_safety_duplicate ON shutterbud.safety_cases(reporter,kind,target,reason) WHERE state IN ('open','hidden','appealed','upheld');
 -- Operator-verified canonical subject and wallet binding. Never self-asserted.
 CREATE TABLE shutterbud.safety_identity(
@@ -55,6 +56,7 @@ CREATE TABLE shutterbud.safety_disputes(
 CREATE TABLE shutterbud.safety_audit(
  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  case_id uuid NOT NULL,
+ actor text NOT NULL REFERENCES shutterbud.profiles(subject),
  action text NOT NULL CHECK(action IN ('report','hide','dismiss','appeal','uphold','restore','link-dispute')),
  revision bigint NOT NULL,
  at timestamptz NOT NULL DEFAULT clock_timestamp()
@@ -151,3 +153,25 @@ CREATE OR REPLACE FUNCTION shutterbud.community_visible(gid uuid,viewer text) RE
  AND (g.access='public' OR shutterbud.community_role(g.id,$2)<>'')
  FROM shutterbud.communities g WHERE g.id=$1),false)
  $$;
+
+-- Deletion and narrative retention run with constrained, fixed SQL. The
+-- runtime cannot otherwise delete immutable live audit or media journal rows.
+CREATE FUNCTION shutterbud.safety_delete_private(a text) RETURNS void
+ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,shutterbud AS $$
+ BEGIN
+ IF NOT EXISTS(SELECT 1 FROM shutterbud.profiles WHERE subject=a AND status='deleted') THEN
+ RAISE EXCEPTION 'not deleted' USING ERRCODE='42501';
+ END IF;
+ DELETE FROM shutterbud.live_chat WHERE actor=a;
+ DELETE FROM shutterbud.live_reports WHERE actor=a;
+ DELETE FROM shutterbud.live_viewers WHERE subject=a;
+ END $$;
+CREATE FUNCTION shutterbud.safety_prune() RETURNS void
+ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,shutterbud AS $$
+ BEGIN
+ DELETE FROM shutterbud.safety_audit WHERE id IN(
+ SELECT a.id FROM shutterbud.safety_audit a JOIN shutterbud.safety_cases c ON c.id=a.case_id
+ WHERE a.at<clock_timestamp()-interval '365 days' AND c.state IN ('dismissed','restored')
+ AND NOT EXISTS(SELECT 1 FROM shutterbud.safety_disputes d WHERE d.case_id=c.id)
+ ORDER BY a.id LIMIT 500);
+ END $$;

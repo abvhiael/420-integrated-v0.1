@@ -82,7 +82,9 @@ def main():
             new_visual(a,"reel","Vertical browser reel")
             upload(a,1,"clip.webm","video/webm",clip,"Vertical blue video","WEBVTT\n\n00:00.000 --> 00:01.000\n[Silent blue frame]\n")
             publish(a)
-            b.bring_to_front();b.goto(ORIGIN+"/account");ready(b)
+            b.bring_to_front();navigation=b.goto(ORIGIN+"/account");ready(b)
+            assert navigation is not None and navigation.ok
+            csp=navigation.headers["content-security-policy"]
             open_visual(b,"exposures","Exposure browser fixture")
             b.locator("#visual-detail").get_by_role("button",name="Next frame").click()
             expect(b.locator("#visual-detail img")).to_have_attribute("alt","Second story frame")
@@ -108,7 +110,6 @@ def main():
                 metrics=b.evaluate("()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth})")
                 assert metrics["scrollWidth"]<=metrics["width"],metrics
                 layouts.append(metrics)
-            csp=b.request.get(ORIGIN+"/account").headers["content-security-policy"]
             assert "script-src 'self'" in csp and "unsafe-eval" not in csp,csp
             assert not errors,errors
             ca.close();cb.close()

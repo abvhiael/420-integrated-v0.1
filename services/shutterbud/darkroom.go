@@ -104,10 +104,10 @@ func(h *Handler) drUpload(w http.ResponseWriter,r *http.Request,ctx context.Cont
 func(h *Handler) drSave(w http.ResponseWriter,r *http.Request,ctx context.Context,actor,id string){
  var in struct{Revision int64 `json:"revision"`; Recipe DarkroomRecipe `json:"recipe"`}
  if !strict(w,r,&in)||in.Revision<1{deny(w,400);return}
+ select{case decoderSlots<-struct{}{}:defer func(){<-decoderSlots}();default:deny(w,503);return}
  var duration int;var revision int64;var base []byte;var captions,hash string
  e:=h.db.QueryRowContext(ctx,"SELECT d.source_duration,d.revision,d.baseline,d.source_captions,d.baseline_sha256"+drOwned+" AND d.id=$2",actor,id).Scan(&duration,&revision,&base,&captions,&hash)
  if e!=nil{dbError(w,e);return};if revision!=in.Revision{deny(w,409);return};if !in.Recipe.valid(duration)||digestVisual(base)!=hash{deny(w,400);return}
- select{case decoderSlots<-struct{}{}:defer func(){<-decoderSlots}();default:deny(w,503);return}
  var output,cover []byte;actual:=duration
  if duration>0{v,c,e:=darkroomVideo(ctx,base,captions,duration,in.Recipe);if e!=nil{pubError(w,e);return};output,cover,actual,captions=v.content,v.preview,v.duration,c
  }else{output,e=darkroomImage(ctx,base,in.Recipe);if e!=nil{pubError(w,e);return}}
@@ -144,7 +144,7 @@ func(h *Handler) serveDarkroom(w http.ResponseWriter,r *http.Request,ctx context
  }
  parts:=strings.Split(strings.TrimPrefix(r.URL.Path,darkroomPath+"/"),"/");if len(parts)<1||len(parts)>2||!subjectRE.MatchString(parts[0]){deny(w,404);return};id:=parts[0]
  if len(parts)==2{
-  if parts[1]=="source"&&r.Method=="PUT"{h.drUpload(w,r,ctx,actor,id);return}
+  if parts[1]=="source"&&r.Method=="PUT"{h.drUpload(w,r,ctx,actor,id);return};if parts[1]=="place"&&r.Method=="POST"{h.drPlace(w,r,ctx,actor,id);return}
   if r.Method=="GET"||r.Method=="HEAD"{h.drAsset(w,r,ctx,actor,id,parts[1]);return};deny(w,405);return
  }
  switch r.Method{

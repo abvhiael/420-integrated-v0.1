@@ -224,3 +224,26 @@ Permanent evidence: [qualification/sb12](../../qualification/sb12/). Original ru
 Operational SB-21/SB-22 gates remain as specified. No live financial approval, deployment or activation; manual renewal only; current analytics are bounded recent publication and canonical entitlement projections; no fabricated impressions or Reel views.
 
 Owner authorized merge and formal closure on 2026-12-24 via PR #1774. A further eight intervening main commits through `f4a84ec2e3c0e6bc83a84646736b1b8a3fedf32a` (BongGoggles Spades SP-6 implementation, evidence and CI) were reconciled without file overlap or changes to SB-12 qualified source. SB-12 closes upon integration, within the documented repository qualification scope; SB-13 is next. SB-21/SB-22 operational gates remain open.
+
+## SB-13 acceptance register
+
+**CLOSED upon authorized integration — repository-qualified Darkroom and advanced creative tools, 2026-12-24.**
+
+| ID | Qualification boundary | Disposition |
+|---|---|---|
+| SB13-A | Image crop, rotation, tone and film processing | PASS — exact output geometry/pixels and deterministic tone/preset/monochrome changes |
+| SB13-B | Frames, grain, watermark and attribution | PASS — distinct repeatable bounded outputs, immutable original |
+| SB13-C | Non-destructive editing, original preservation and draft recovery | PASS — raw identity/download, reset, revision recovery/conflict, migration, account lifecycle |
+| SB13-D | Video trim, cover and captions | PASS — actual WebM normalization and clip duration, selected cover, rebased caption track and original bytes |
+| SB13-E | Processing and authorization isolation | PASS — bounded fixed decoder, invalid media/recipe rejection, foreign/CSRF denial, immutable-source grants, canonical-required gate |
+| SB13-F | Integrated draft placement | PASS — actual photo and Reel draft placement, original and derivative hashes, ownership, slot conflict and publication gate |
+| SB13-G | Accessible mobile editing | PASS — authenticated Chromium photo and video 320/390/768/1440, native keyboard input, reload recovery and no page errors |
+
+SB-13 repository qualification complete. Exact implementation SHA `2dfdd484e7e5f07d3220f30fd13d9adc3338c682`; run 51624740996, job 159569111485 passed TestSB13ImageFidelity, TestSB13BoundsAndCaptionIsolation and TestSB13ActualDarkroom. Application build, JS/Python syntax checks, immutable migrations 001–009, actual migration 010/idempotent readiness and restricted original grants passed. Exact crop/rotation pixels, deterministic tone, monochrome, grain, all presets, frame/mark rendering, invalid recipe/media/CSRF rejection, original byte identity, reset, stale revision and foreign-account denial, actual WebM trim and selected cover, retimed captions, destination ownership, occupied-slot denial and original-versus-rendition SHA-256 placement verified. Canonical-required publication and scan gate fail closed without configured authority. Deactivation/reactivation and account deletion preserve/recover/erase private originals as appropriate. Actual authenticated Chromium owner edited photo and video at 320/390/768/1440px with no page errors, native keyboard adjustment, saved recipe recovery, original download and caption track; foreign owner denied. Local test TLS fixture, not public certificate/deployment qualification.
+
+Permanent evidence [qualification/sb13/original](../../qualification/sb13/original/): original artifact 17783714120 (214552 bytes), SHA-256 `33644d774d88fcef707bccf64bc53ca9b173dc7d0bf93fbba87adc47e987dc5c`, Git blob `d0720b2a335c6d41621e5a15a4e302957bd847db`. Independent downloaded ZIP verification: CRC, exact source pin and 7 internal manifest checksums. Archive-only run 51625488063, job 159571588667; archive commit `faa57173a765ac423eb7ec6ccd53860cc13a5291`. Extraction and independent fetched Git repository readback verified all 13 archived objects, original bytes and 7 internal member checksums. Screenshots, browser report, decoder versions, complete logs and run/job/artifact metadata retained. No source/dependency changes since qualification. Main baseline `930a0811ab2ab793ee6c4e2a4e1e0a8ef3942e9d` unchanged. No corrective/redundant or unrelated qualification initiated.
+
+Scope: repository qualification only. Bounded PNG/JPEG and WebM; video trim/cover (not still-photo filters); last saved recipe recovery; numeric keyboard-accessible editor; fixed bitmap watermark text; no production deployment or independent new kernel sandbox claim. Live scanner/provider provisioning, native devices and operational testnet remain at their established gates. SB-14 follows authorized integration.
+
+
+Owner authorized merge and formal closure on 2026-12-24 via PR #1776. SB-13 closes upon integration within the documented repository qualification scope. Exact qualified implementation `2dfdd484e7e5f07d3220f30fd13d9adc3338c682`, original qualification run 51624740996 and independent archive readback run 51625488063 remain preserved. No implementation changes after qualification. SB-14 — Communities, galleries and cannabis culture — is next. Operational SB-21/SB-22 gates remain open.

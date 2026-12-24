@@ -1,0 +1,22 @@
+[
+  {
+    "role": "owner",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "photo_edit": true,
+    "keyboard": true,
+    "draft_recovered": true,
+    "original_download": true,
+    "video_trim_cover": true,
+    "caption_track": true,
+    "errors": []
+  },
+  {
+    "role": "foreign",
+    "private_draft_access": "denied"
+  }
+]

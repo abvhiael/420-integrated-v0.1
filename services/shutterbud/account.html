@@ -35,4 +35,50 @@
 <h3>420Search ecosystem discovery</h3><p>Only the explicit search query is sent to 420Search. Private profile and post data stay in ShutterBud.</p><label>Public ecosystem query<input id="feed-ecosystem" maxlength="100"></label><div class="actions"><button id="feed-ecosystem-search" type="button">Search ecosystem</button><button id="feed-ecosystem-more" type="button">More results</button></div><div id="feed-ecosystem-results"></div>
 <h3>Notifications</h3><form id="notice-preferences"><label><input type="checkbox" name="inApp"> In-app notifications</label><label><input type="checkbox" name="push"> Private push updates through 420Notifications</label><label><input type="checkbox" name="email"> Private mail updates through 420Mail</label><button>Save notification preferences</button></form><button id="notice-refresh" type="button">Refresh notifications</button><button id="notice-more" type="button">More notifications</button><div id="notice-items"></div>
 <h3>Private Messenger</h3><p>Use 420Wallet authorization and device-local encryption. To share a photo, choose an active conversation, enter its post ID and select Prepare encrypted post reference, then send the encrypted message.</p><div id="experience-messenger"></div><div id="experience-detail"></div>
-</section><section id="creator-rewards" hidden aria-labelledby="creator-rewards-title"><h2 id="creator-rewards-title">Creator rewards</h2><p id="creator-rewards-status" role="status" aria-live="polite"></p><button id="creator-rewards-refresh" type="button">Refresh finalized rewards</button><div id="creator-rewards-content"></div></section><section id="sponsored-panel" hidden aria-labelledby="sponsored-title"><h2 id="sponsored-title">Cannaseur sponsored attention</h2><p id="sponsored-status" role="status" aria-live="polite"></p><button id="sponsored-refresh" type="button">Refresh sponsored campaigns</button><div id="sponsored-content"></div></section><section id="studio-panel" hidden aria-labelledby="studio-title"><h2 id="studio-title">Creator Studio</h2><p>Organic activity is not an earning guarantee. Counts below five are withheld. Confirmed entitlements and commerce are derived from canonical authorities.</p><p id="studio-status" role="status" aria-live="polite"></p><button id="studio-refresh" type="button">Refresh Studio</button> <a href="/api/v1/studio/export">Export private analytics CSV</a><div id="studio-content"></div></section></main></body></html>
+</section><section id="creator-rewards" hidden aria-labelledby="creator-rewards-title"><h2 id="creator-rewards-title">Creator rewards</h2><p id="creator-rewards-status" role="status" aria-live="polite"></p><button id="creator-rewards-refresh" type="button">Refresh finalized rewards</button><div id="creator-rewards-content"></div></section><section id="sponsored-panel" hidden aria-labelledby="sponsored-title"><h2 id="sponsored-title">Cannaseur sponsored attention</h2><p id="sponsored-status" role="status" aria-live="polite"></p><button id="sponsored-refresh" type="button">Refresh sponsored campaigns</button><div id="sponsored-content"></div></section><section id="studio-panel" hidden aria-labelledby="studio-title"><h2 id="studio-title">Creator Studio</h2><p>Organic activity is not an earning guarantee. Counts below five are withheld. Confirmed entitlements and commerce are derived from canonical authorities.</p><p id="studio-status" role="status" aria-live="polite"></p><button id="studio-refresh" type="button">Refresh Studio</button> <a href="/api/v1/studio/export">Export private analytics CSV</a><div id="studio-content"></div></section>
+<section id="darkroom-panel" hidden aria-labelledby="darkroom-title">
+<h2 id="darkroom-title">The Darkroom</h2>
+<p>Develop photographs and trim short videos privately. Your original file stays unchanged. Save a recipe and its rendered result, then export it or place it in a publication draft.</p>
+<p id="darkroom-status" role="status" aria-live="polite"></p>
+<fieldset><legend>New editing draft</legend>
+<label>Original photograph or WebM video<input id="darkroom-file" type="file" accept="image/png,image/jpeg,video/webm"></label>
+<label id="darkroom-source-captions-label" hidden>Original video captions (WebVTT)<textarea id="darkroom-source-captions" maxlength="6000" rows="4" placeholder="WEBVTT"></textarea></label>
+<p>PNG/JPEG up to 2 MiB; WebM up to 12 MiB, 1–60 seconds, with captions. Up to 20 private drafts within a 100 MiB storage budget.</p>
+<button id="darkroom-import" type="button">Import original</button>
+</fieldset>
+<label>Recover a saved draft<select id="darkroom-drafts"><option value="">Select a draft</option></select></label>
+<button id="darkroom-refresh" type="button">Refresh saved drafts</button>
+<div id="darkroom-editor" hidden>
+<p id="darkroom-identity"></p>
+<div id="darkroom-preview" aria-label="Rendered preview"></div>
+<form id="darkroom-form">
+<fieldset id="darkroom-image-controls"><legend>Photographic development</legend>
+<p>Crop coordinates use percentages of the original dimensions; rotation is clockwise after cropping. Frames are inset to preserve output size.</p>
+<div class="darkroom-controls" id="darkroom-numeric"></div>
+<label>Rotate<select name="rotation"><option value="0">0°</option><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select></label>
+<label>Film stock preset<select name="preset"><option value="neutral">Neutral</option><option value="amber-1970">Amber 1970</option><option value="faded-print">Faded print</option><option value="silver">Silver monochrome</option><option value="chrome">Chrome colour</option></select></label>
+<label class="check"><input type="checkbox" name="monochrome">Monochrome processing</label>
+<label>Photographic frame<select name="frame"><option value="none">None</option><option value="white">Cream border</option><option value="black">Black border</option><option value="instant">Instant print</option><option value="film">Film strip</option></select></label>
+<label>Watermark (letters, digits, space, . - @ _ / :)<input name="watermark" maxlength="40" autocomplete="off"></label>
+<label>Attribution (same character set)<input name="attribution" maxlength="40" autocomplete="off"></label>
+<label>Watermark position<select name="watermarkPosition"><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option><option value="top-left">Top left</option></select></label>
+</fieldset>
+<fieldset id="darkroom-video-controls" hidden><legend>Video trim and cover</legend><p>Source-relative seconds. Trim must retain at least one second and a caption cue. Captions are re-timed to the clip.</p>
+<label>Trim start (seconds)<input name="startMs" type="number" min="0" step="0.001"></label>
+<label>Trim end (seconds)<input name="endMs" type="number" min="1" step="0.001"></label>
+<label>Cover time (seconds)<input name="coverMs" type="number" min="0" step="0.001"></label>
+</fieldset>
+<div class="actions"><button id="darkroom-save" type="submit">Render and save changes</button><button id="darkroom-reset" type="button">Reset to original appearance</button></div>
+</form>
+<div class="actions" id="darkroom-downloads"></div>
+<fieldset><legend>Place saved rendition in an existing draft</legend>
+<p>Open or create a publication, Exposure or Reel draft in the relevant panel and copy its ID here. Placement never publishes automatically; the source identity is retained and canonical-media approval is still required where enabled.</p>
+<label>Destination<select id="darkroom-target-kind"><option value="post">Photo or carousel</option><option value="visual">Exposure or Reel</option></select></label>
+<label>Destination draft UUID<input id="darkroom-target" maxlength="36"></label>
+<label>Slot<input id="darkroom-slot" type="number" min="1" max="10" value="1"></label>
+<label>Alternative text<textarea id="darkroom-alt" maxlength="300" rows="2"></textarea></label>
+<button id="darkroom-place" type="button">Place saved rendition</button>
+</fieldset>
+<label class="check"><input type="checkbox" id="darkroom-confirm-delete">Confirm deletion of this private editing draft and its stored original</label>
+<button id="darkroom-delete" type="button">Delete editing draft</button>
+</div></section></main></body></html>

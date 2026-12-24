@@ -64,3 +64,7 @@ GRANT UPDATE(title,body,image,enabled) ON shutterbud.studio_premium TO shutterbu
 GRANT UPDATE(cancelled) ON shutterbud.studio_orders TO shutterbud_runtime;
 GRANT UPDATE(state) ON shutterbud.studio_collaborations TO shutterbud_runtime;
 GRANT UPDATE(sponsorship) ON shutterbud.posts,shutterbud.visuals TO shutterbud_runtime;
+
+-- SB-13: original bytes, source hash and normalized baseline are immutable to the runtime.
+GRANT SELECT,INSERT,DELETE ON shutterbud.darkroom_drafts TO shutterbud_runtime;
+GRANT UPDATE(recipe,rendition,rendition_sha256,cover,duration_ms,captions,revision,updated_at) ON shutterbud.darkroom_drafts TO shutterbud_runtime;

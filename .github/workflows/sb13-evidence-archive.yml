@@ -1,0 +1,41 @@
+name: SB-13 permanent evidence archive and independent repository readback
+on:
+  push:
+    branches: ['feature/shutterbud-sb13']
+    paths: ['.github/workflows/sb13-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+          sparse-checkout: |
+            qualification/sb13
+      - name: Retain exact qualification evidence and verify repository bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
+          dir=qualification/sb13/original
+          mkdir -p "$dir"
+          get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
+          get "$api/runs/51624740996" "$dir/run.json"
+          get "$api/jobs/159569111485" "$dir/job.json"
+          get "$api/jobs/159569111485/logs" "$dir/job.log"
+          get "$api/artifacts/17783714120" "$dir/artifact.json"
+          get "$api/artifacts/17783714120/zip" "$dir/original.zip"
+          python3 qualification/sb13/verify-archive.py extract
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sb13
+          git commit -m "SB-13 permanently archive Darkroom qualification evidence [skip ci]"
+          git push origin HEAD:refs/heads/feature/shutterbud-sb13
+          git fetch --no-tags origin refs/heads/feature/shutterbud-sb13
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 qualification/sb13/verify-archive.py readback FETCH_HEAD

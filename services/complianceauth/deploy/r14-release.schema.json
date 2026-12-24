@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "environment",
+    "release_enabled",
+    "implementation_sha",
+    "migration_inventory_sha256",
+    "runtime_image",
+    "maintenance_image",
+    "namespace",
+    "runtime_secret_provider",
+    "monitor_secret_provider",
+    "history_claim",
+    "networks",
+    "approval_reference"
+  ],
+  "properties": {
+    "schema": {
+      "const": "420compliance-release/v1"
+    },
+    "environment": {
+      "const": "testnet"
+    },
+    "release_enabled": {
+      "const": false
+    },
+    "implementation_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "migration_inventory_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "runtime_image": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9./:_-]*@sha256:[a-f0-9]{64}$"
+    },
+    "maintenance_image": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9./:_-]*@sha256:[a-f0-9]{64}$"
+    },
+    "namespace": {
+      "type": "string",
+      "pattern": "^compliance-testnet-[a-z0-9-]+$"
+    },
+    "runtime_secret_provider": {
+      "type": "string"
+    },
+    "monitor_secret_provider": {
+      "type": "string"
+    },
+    "history_claim": {
+      "type": "string"
+    },
+    "approval_reference": {
+      "type": "string"
+    },
+    "networks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ingress",
+        "dns",
+        "managed_authority_sources",
+        "application_database",
+        "recovery_database"
+      ],
+      "properties": {
+        "ingress": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "dns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "managed_authority_sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "application_database": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "recovery_database": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

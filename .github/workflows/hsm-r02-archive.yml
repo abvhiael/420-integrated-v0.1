@@ -6,7 +6,6 @@ on:
       - '.github/workflows/hsm-r02-archive.yml'
 permissions:
   contents: write
-  actions: read
 jobs:
   archive-only:
     runs-on: ubuntu-latest
@@ -15,40 +14,31 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-      - name: Download and preserve original qualification artifacts only
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Restore ignored log members from retained ZIPs and verify manifests
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          for row in 'original 17780089885 022ccd3434f1449297eb82ff2461fcc13983364130a5d39c39508ec54b43359c ae17a6f6425c6fbf42a9e74dbed6b7756efbc441' 'corrective 17779758211 9a68d25020cd0b69fdf4e45bbe6a1640b414e12bebfe1601481e9d52d5b133fb 26611f10778f0ecf087786e73a9d3ec0271afb4b'; do
-            read -r kind id digest candidate <<< "$row"
-            dir="qualification/hsm-r02/$kind"
-            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$dir/original.zip"
-            echo "$digest  $dir/original.zip" | sha256sum -c -
-            python3 - "$dir" "$candidate" <<'PY'
-          import hashlib,json,pathlib,sys,zipfile
-          directory=pathlib.Path(sys.argv[1]); candidate=sys.argv[2]
-          record=json.loads((directory/'archive-verification.json').read_text())
-          with zipfile.ZipFile(directory/'original.zip') as archive:
-              assert archive.testzip() is None
-              assert set(archive.namelist())==set(record['member_sha256'])
-              for name,digest in record['member_sha256'].items():
-                  content=archive.read(name)
-                  assert hashlib.sha256(content).hexdigest()==digest
-                  (directory/name).write_bytes(content)
-              assert (directory/'qualified-candidate.txt').read_text().strip()==candidate
-          record['original_zip_repository_retention']=True
-          record.pop('limitation',None)
-          (directory/'archive-verification.json').write_text(json.dumps(record,indent=2)+'\n')
-          names=['original.zip','qualification.log','qualified-candidate.txt','run.json','job.json','artifact.json','job.log','archive-verification.json']
-          (directory/'SHA256SUMS').write_text(''.join(hashlib.sha256((directory/name).read_bytes()).hexdigest()+'  '+name+'\n' for name in names))
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile
+          for kind in ('original','corrective'):
+              d=pathlib.Path('qualification/hsm-r02')/kind
+              record=json.loads((d/'archive-verification.json').read_text())
+              assert hashlib.sha256((d/'original.zip').read_bytes()).hexdigest()==record['sha256']
+              with zipfile.ZipFile(d/'original.zip') as z:
+                  assert z.testzip() is None
+                  assert set(z.namelist())==set(record['member_sha256'])
+                  for name,digest in record['member_sha256'].items():
+                      data=z.read(name)
+                      assert hashlib.sha256(data).hexdigest()==digest
+                      (d/name).write_bytes(data)
           PY
+          for kind in original corrective; do
+            dir="qualification/hsm-r02/$kind"
             (cd "$dir" && sha256sum -c SHA256SUMS)
+            git add -f "$dir/qualification.log"
           done
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add qualification/hsm-r02/
-          git commit -m 'HSM-R02: permanently retain original and corrective ZIP bytes'
+          git diff --cached --quiet || git commit -m 'HSM-R02: retain both checksum-listed qualification log members'
           git push origin HEAD:refs/heads/implementation/hsm-r02-authority

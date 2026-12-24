@@ -13,6 +13,9 @@ on:
       - '!.github/workflows/bnb-runtime.yml'
       - '!.github/workflows/bnb-r15-integration.yml'
       - '!.github/workflows/commerce-security-readiness.yml'
+      - '!.github/workflows/hsm-r02-authority.yml'
+      - '!.github/workflows/hsm-r02-archive.yml'
+      - '!scripts/commerce/qualify-hsm-r02.py'
       - 'docs/architecture/infrastructure/**'
       - 'docs/architecture/protocols/**'
       - 'docs/developers/storage-and-resource-integration.md'
@@ -78,6 +81,16 @@ jobs:
                               old,new=git("show",ancestor+":"+p),git("show",head+":"+p)
                               hsm=hsm and old.count(marker)==new.count(marker)==1 and old.split(marker,1)[1]==new.split(marker,1)[1]
                   isolated=isolated or hsm
+                  # HSM-R02: exact Commerce-only authority inputs and retained evidence.
+                  # Mixed changes, including any contract/SDK/Resource source, fail closed.
+                  hsm_r02_paths={".github/workflows/hsm-r02-authority.yml",".github/workflows/hsm-r02-archive.yml","scripts/commerce/qualify-hsm-r02.py","commerce/qualification/hsm-r02-abi.mjs","commerce/src/arbitration.mjs","commerce/src/authority-spec.mjs","commerce/src/authority.mjs","commerce/src/identity-names.mjs","commerce/test/arbitration-adapter.test.mjs","commerce/test/authority.test.mjs","commerce/web/buyer-order.js","commerce/web/core/wallet.js","commerce/web/native-pay.js","commerce/web/test/arbitration.test.mjs","commerce/web/test/fixture.mjs","commerce/web/test/wallet.test.mjs","docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md","docs/commerce/HSM-ACCEPTANCE.json","docs/commerce/HSM-R02-AUTHORITY.json","docs/commerce/HSM-R02-AUTHORITY.md"}
+                  hsm_r02=bool(hsm_changed) and "commerce/src/authority-spec.mjs" in hsm_changed and all(p in hsm_r02_paths or p in resource or p.startswith("qualification/hsm-r02/") for p in hsm_changed)
+                  if hsm_r02:
+                      for p,marker in resource.items():
+                          if p in hsm_changed:
+                              old,new=git("show",ancestor+":"+p),git("show",head+":"+p)
+                              hsm_r02=hsm_r02 and old.count(marker)==new.count(marker)==1 and old.split(marker,1)[1]==new.split(marker,1)[1]
+                  isolated=isolated or hsm_r02
               except (ValueError,subprocess.CalledProcessError):
                   isolated=False
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:

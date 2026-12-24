@@ -34,6 +34,8 @@ const engines={chromium,firefox,webkit},matrix=[
  ['chromium','android-small',360,640,true],['chromium','android-large',412,915,true],
  ['webkit','ios-small',320,568,true],['webkit','ios-modern',390,844,true]
 ];
+const selectedMatrix=matrix.filter(([engine,label])=>(!process.env.SP8_ENGINE||process.env.SP8_ENGINE===engine)&&(!process.env.SP8_DESKTOP_TABLET_ONLY||label==='desktop'||label.startsWith('tablet-')));
+if(process.env.SP8_DESKTOP_TABLET_ONLY&&!process.env.SP8_ENGINE)assert.equal(selectedMatrix.length,7);
 const results=[],failures=[],versions={};let browser,page,context;
 const saveKey='bonggoggles.spades.local.v1',prefKey='bonggoggles.spades.preferences.v1';
 const btn=(p,a)=>p.locator('[data-sp-action="'+a+'"]');
@@ -116,15 +118,14 @@ async function onlineCase(engine,label,width,height,touch){
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await context.close();page=null;return {dimensions,fixture:true,chatAndDraft:true};
 }
 try{
- for(const [engine,label,width,height,touch] of matrix){
-  if(process.env.SP8_ENGINE&&process.env.SP8_ENGINE!==engine)continue;
+ for(const [engine,label,width,height,touch] of selectedMatrix){
   if(!browser||versions.active!==engine){await browser?.close();browser=await engines[engine].launch();versions[engine]=browser.version();versions.active=engine;}
   for(const [mode,fn] of [['local',localCase],['online',onlineCase]]){
    try{const result=await fn(engine,label,width,height,touch);results.push({engine,label,width,height,mode,status:'PASS',...result});console.log('SP8 PASS',engine,label,mode);}
    catch(e){failures.push({engine,label,width,height,mode,error:String(e),stack:e.stack});console.error('SP8 FAIL',engine,label,mode,String(e));if(page&&!page.isClosed())await page.screenshot({path:resolve(out,engine+'-'+label+'-'+mode+'-failure.png'),fullPage:true}).catch(()=>{});await context?.close().catch(()=>{});page=null;}
   }
  }
- delete versions.active;assert.deepEqual(unexpected,[]);assert.equal(failures.length,0,JSON.stringify(failures));assert.equal(results.length,process.env.SP8_ENGINE?matrix.filter(x=>x[0]===process.env.SP8_ENGINE).length*2:matrix.length*2);
+ delete versions.active;assert.deepEqual(unexpected,[]);assert.equal(failures.length,0,JSON.stringify(failures));assert.equal(results.length,selectedMatrix.length*2);
 }finally{
  await browser?.close();await new Promise(r=>server.close(r));
  await writeFile(resolve(out,'browser-report.json'),JSON.stringify({source:process.env.SP8_SHA,versions,results,failures,unexpected,onlineFixtureRequests:requests.length,scope:'actual local gameplay; online published adapter with deterministic seat-local API fixtures, not live authentication or server gameplay'},null,2)+'\n');

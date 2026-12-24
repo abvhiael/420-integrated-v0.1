@@ -328,7 +328,7 @@
   },
   "repository_final_freeze": {
     "milestone": "COMP-R16",
-    "status": "QUALIFIED_CONTROLLED_REPOSITORY_FREEZE_PENDING_MERGE",
+    "status": "CLOSED_CONTROLLED_REPOSITORY_FINAL_FREEZE_SCOPE",
     "prior_qualified_baseline": "3c04f71ab09ad77e11839e855824518041d36f10",
     "prior_evidence_archive": "93622f2dab97005d90d7420c43ea24e159c3afb8",
     "acceptance_register": "docs/compliance/qualification/COMP-R16-acceptance.json",
@@ -339,7 +339,11 @@
     "archive_commit": "28bd6e9cb8331bb587da21809501f49fb7cfe690",
     "freeze_run": 51523561465,
     "physical_run": 51518418038,
-    "remaining_canonical_gates": 18
+    "remaining_canonical_gates": 18,
+    "pr": 1771,
+    "merged_sha": "90534a6c51bdd91405ea454ba8c9d6aef90b2993",
+    "reviewed_head_sha": "7a64b16dc1eb709c20fd4452908c2a66b8eb00e2",
+    "verified_pr_files": 10
   },
   "canonical_gate_dispositions": [
     {
@@ -434,12 +438,17 @@
     }
   ],
   "pre_testnet_remediation_programme": {
-    "status": "QUALIFIED_PENDING_MERGE",
+    "status": "CLOSED_CONTROLLED_REPOSITORY_SCOPE",
     "milestones_qualified": 16,
     "prior_criteria_reconciled": 172,
     "original_findings_reconciled": 17,
     "next_canonical_step": "C09.1",
     "production_enabled": false,
-    "release_permission": false
+    "release_permission": false,
+    "milestones_closed": 16,
+    "qualified_implementation_sha": "da1cb8c2adf8cc3b6b71f7241d5880cbad344cc5",
+    "pr": 1771,
+    "merged_sha": "90534a6c51bdd91405ea454ba8c9d6aef90b2993",
+    "closed_on": "2026-12-24"
   }
 }

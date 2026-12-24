@@ -1,7 +1,7 @@
 {
   "schema": "420compliance-comp-r16-acceptance/v1",
   "milestone": "COMP-R16",
-  "status": "QUALIFIED_CONTROLLED_REPOSITORY_FREEZE_PENDING_MERGE",
+  "status": "CLOSED_CONTROLLED_REPOSITORY_FINAL_FREEZE_SCOPE",
   "baseline": "3c04f71ab09ad77e11839e855824518041d36f10",
   "prior_evidence_archive": "93622f2dab97005d90d7420c43ea24e159c3afb8",
   "criteria": [
@@ -50,8 +50,8 @@
     {
       "id": "R16-Q08",
       "criterion": "Verify merge and formal repository remediation closure",
-      "result": "PENDING_MERGE",
-      "evidence": "Pending PR merge and independent final tree readback."
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Merged PR #1771 at 90534a6c51bdd91405ea454ba8c9d6aef90b2993; exact reviewed head 7a64b16dc1eb709c20fd4452908c2a66b8eb00e2; all 10 file blobs and modes independently verified; zero qualified executable or qualification input differences from da1cb8c2adf8cc3b6b71f7241d5880cbad344cc5."
     }
   ],
   "production_enabled": false,
@@ -225,10 +225,19 @@
     "production_enabled": false
   },
   "closeout": {
-    "disposition": "QUALIFIED_PENDING_MERGE",
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
     "reconciled_main": "315842f86d6c0dc5e367ce833a159a17105f5089",
     "intervening_commits": 6,
     "next_canonical_step": "C09.1",
-    "production_release": false
+    "production_release": false,
+    "pr": 1771,
+    "merged_sha": "90534a6c51bdd91405ea454ba8c9d6aef90b2993",
+    "reviewed_head_sha": "7a64b16dc1eb709c20fd4452908c2a66b8eb00e2",
+    "verified_pr_files": 10,
+    "all_pr_files_preserved_in_merge": true,
+    "qualified_executable_and_qualification_input_discrepancies": 0,
+    "closed_on": "2026-12-24",
+    "pre_testnet_remediation_programme": "CLOSED_CONTROLLED_REPOSITORY_SCOPE",
+    "milestones_closed": 16
   }
 }

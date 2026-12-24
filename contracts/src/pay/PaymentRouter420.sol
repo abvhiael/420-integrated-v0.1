@@ -263,6 +263,7 @@ contract PaymentRouter420 is GenesisResidentAccess420 {
             PayIds420.ACTION_SETTLE, ISystemSafety420.ActionClass.NORMAL_ONLY, Types420.Direction.OUTBOUND
         );
         requireSettlementHealth(settlementAsset, bytes32(0), false);
+        _requireLegacyPayment(paymentId);
         _consumePaymentAuthorization(paymentId);
         SettlementRouter420(settlementRouter)
             .executeDirectTokenSplit(paymentId, payer, settlementAsset, amount, recipients, bps, primaryIndex);
@@ -282,11 +283,19 @@ contract PaymentRouter420 is GenesisResidentAccess420 {
         _requireOperational(
             PayIds420.ACTION_SETTLE, ISystemSafety420.ActionClass.NORMAL_ONLY, Types420.Direction.OUTBOUND
         );
+        _requireLegacyPayment(paymentId);
         _consumePaymentAuthorization(paymentId);
         SettlementRouter420(settlementRouter).executeNativeSplit{ value: msg.value }(
             paymentId, msg.value, recipients, bps, primaryIndex
         );
         emit PaymentAuthorized(paymentId, payer, msg.value, msg.value);
+    }
+
+    function _requireLegacyPayment(bytes32 paymentId) private view {
+        Types420.ContractRef memory ref = IProtocolRegistry420(registry).component(PayIds420.PAYMENT_REGISTRY);
+        if (ref.implementation != address(0)) {
+            PaymentRegistry420(_resolveRequired(PayIds420.PAYMENT_REGISTRY)).requireLegacyPayment(paymentId);
+        }
     }
 
     function _authorizeSwap(
@@ -310,6 +319,7 @@ contract PaymentRouter420 is GenesisResidentAccess420 {
         _requireSharedFeeQuote(q);
         validateLimits(limits, q.inputAmount, gasCost420, q.slippageBps, tip, q.conversionFee, 0);
         require(q.minimumSettlementAmount >= invoiceSettlementAmount, "merchant minimum");
+        _requireLegacyPayment(paymentId);
         _consumePaymentAuthorization(paymentId);
     }
 

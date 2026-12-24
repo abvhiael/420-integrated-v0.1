@@ -84,7 +84,12 @@ contract InvoiceRegistry420 is GenesisResidentAccess420 {
         emit GuardedInvoiceReserved(invoiceId, msg.sender, payer);
     }
 
+    function isGuardedInvoice(bytes32 invoiceId) external view returns (bool) {
+        return guardedInvoices[invoiceId].guard != address(0);
+    }
+
     function cancelGuardedInvoice(bytes32 invoiceId) external {
+        _requireOperational(PayIds420.ACTION_CREATE_INVOICE, ISystemSafety420.ActionClass.SAFE_WHEN_PAUSED, Types420.Direction.NONE);
         GuardedInvoice memory g = guardedInvoices[invoiceId];
         require(g.guard == msg.sender && msg.sender.codehash == g.codeHash
             && approvedInvoiceGuards[msg.sender] == g.codeHash, "invoice guard");
@@ -210,6 +215,9 @@ contract InvoiceRegistry420 is GenesisResidentAccess420 {
             require(i.merchant == g.merchant && i.amount == g.amount && i.currency == CURRENCY_420
                 && i.mode == Mode.SINGLE_USE && i.acceptance != Acceptance.FAST && !i.partialPayments
                 && i.settlementPlanHash == bytes32(0), "guard invoice terms");
+            MerchantRegistry420 merchants = MerchantRegistry420(_resolveRequired(PayIds420.MERCHANT_REGISTRY));
+            (address controller,,,, bool active,) = merchants.merchants(i.merchantId);
+            require(active && controller == g.merchant, "guard merchant");
             validateGuardedCheckout(invoiceId, g.payer, g.asset, g.amount);
         }
         require(i.amount > 0 && i.expiresAt > block.timestamp, "amount/expiry");

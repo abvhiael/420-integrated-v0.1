@@ -45,7 +45,7 @@ export class RpcAuthority {
     requireThat(config.contracts&&Object.keys(config.contracts).every(name=>approvedName(name)), 'unknown_binding');
     validateCanonicalBindings(config,code=>{throw new Fault(code,503);},hashId);
     requireThat(checkoutNames.every(n=>config.contracts[n])||checkoutNames.every(n=>!config.contracts[n]),'incomplete_checkout_graph');
-    for (const name of [...Object.keys(ABIS),...(config.contracts.RefundManager420?['RefundManager420']:[])]) {
+    for (const name of [...Object.keys(ABIS),...checkoutNames.filter(n=>config.contracts[n]),...(config.contracts.RefundManager420?['RefundManager420']:[])]) {
       const binding = config.contracts[name];
       requireThat(binding && binding.verified === true, 'missing_verified_binding');
       wallet(binding.address); bytes32(binding.codeHash);

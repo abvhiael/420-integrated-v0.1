@@ -75,7 +75,7 @@ export class WalletSession {
         if(iface.decodeFunctionResult(getter,raw)[0].toLowerCase()!==this.config.contracts[name].address.toLowerCase())fail('Market checkout graph changed.');
       }
     }
-    return {epoch,address,tag,deadline};
+    return {epoch,address,tag,deadline,blockTimestamp:Number(BigInt(block.timestamp))};
   }
   wallet(){const address=this.address;return {address,signMessage:async message=>{if(address!==this.address)fail('Wallet session changed.');await this.verify();const epoch=this.epoch;const result=await this.provider.request({method:'personal_sign',params:['0x'+[...new TextEncoder().encode(message)].map(x=>x.toString(16).padStart(2,'0')).join(''),address]});if(epoch!==this.epoch)fail('Wallet changed while signing.');await this.verify();return result;}};}
   async _verifiedArbitration(checked){

@@ -5,6 +5,7 @@ import "../system/GenesisResidentAccess420.sol";
 import "../interfaces/genesis/Types420.sol";
 import "../interfaces/genesis/ISystemSafety420.sol";
 import "./PayIds420.sol";
+import "./InvoiceRegistry420.sol";
 
 contract PaymentRegistry420 is GenesisResidentAccess420 {
     bytes32 public constant PAYMENT_DOMAIN = keccak256("420/APP/420PAY_PAYMENT_ID");
@@ -52,6 +53,20 @@ contract PaymentRegistry420 is GenesisResidentAccess420 {
     }
 
     function getPayment(bytes32 paymentId) external view returns (Payment memory) { return payments[paymentId]; }
+
+    // Preserve low-level Pay use cases, but prohibit a guarded order invoice from
+    // being registered or delivered through the old non-atomic settlement path.
+    function _requireLegacyInvoice(bytes32 invoiceId) private view {
+        Types420.ContractRef memory ref = IProtocolRegistry420(registry).component(PayIds420.INVOICE_REGISTRY);
+        if (ref.implementation == address(0)) return;
+        require(!InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).isGuardedInvoice(invoiceId),
+            "guarded invoice requires atomic checkout");
+    }
+
+    function requireLegacyPayment(bytes32 paymentId) external view {
+        bytes32 invoiceId = payments[paymentId].invoiceId;
+        if (invoiceId != bytes32(0)) _requireLegacyInvoice(invoiceId);
+    }
 
     function derivePaymentId(
         bytes32 invoiceId,
@@ -127,6 +142,7 @@ contract PaymentRegistry420 is GenesisResidentAccess420 {
             p.invoiceId == invoiceId && p.settlementAsset == settlementAsset && p.settlementAmount == settlementAmount,
             "mismatch"
         );
+        _requireLegacyInvoice(invoiceId);
         p.receiptHash = receiptHash;
         p.tipAmount = tipAmount;
         p.status = Status.FINALIZED;
@@ -150,6 +166,7 @@ contract PaymentRegistry420 is GenesisResidentAccess420 {
             PayIds420.ACTION_SETTLE, ISystemSafety420.ActionClass.NORMAL_ONLY, Types420.Direction.INBOUND
         );
         require(invoiceId != bytes32(0) && merchant != address(0), "party");
+        _requireLegacyInvoice(invoiceId);
         require(inputAmount > 0 && settlementAmount > 0, "amount");
         _canonicalSettlementAsset(settlementAsset);
         paymentId = derivePaymentId(
@@ -220,6 +237,7 @@ contract PaymentRegistry420 is GenesisResidentAccess420 {
         );
         Payment storage p = payments[paymentId];
         require(p.status == Status.FINALIZED, "invalid settlement state");
+        _requireLegacyInvoice(p.invoiceId);
         p.status = Status.SETTLED;
         emit PaymentSet(paymentId, p.invoiceId, p.status);
     }

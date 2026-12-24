@@ -7,6 +7,7 @@ import(
  "path/filepath"
  "strconv"
  "strings"
+ "time"
 )
 type darkroomPlacement struct{
  Revision int64 `json:"revision"`
@@ -17,7 +18,7 @@ type darkroomPlacement struct{
  Alt string `json:"alt"`
 }
 func drPortrait(ctx context.Context,data []byte)bool{
- dir,e:=os.MkdirTemp("","sb13-placement-");if e!=nil{return false};defer os.RemoveAll(dir)
+ ctx,cancel:=context.WithTimeout(ctx,5*time.Second);defer cancel();dir,e:=os.MkdirTemp("","sb13-placement-");if e!=nil{return false};defer os.RemoveAll(dir)
  p:=filepath.Join(dir,"clip.webm");if os.WriteFile(p,data,0600)!=nil{return false}
  raw,e:=runDecoder(ctx,"ffprobe","-v","error","-max_alloc","67108864","-protocol_whitelist","file,pipe","-f","matroska","-select_streams","v:0","-show_entries","stream=width,height","-of","csv=p=0",p)
  if e!=nil{return false};v:=strings.Split(strings.TrimSpace(string(raw)),",");if len(v)!=2{return false};w,e1:=strconv.Atoi(v[0]);h,e2:=strconv.Atoi(v[1]);return e1==nil&&e2==nil&&w>0&&h>w&&w<=1080&&h<=1920

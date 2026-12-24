@@ -60,7 +60,7 @@ func sb07CanonicalMedia(t *testing.T,withRewards bool){
  if e=sb.Migrate(ctx,admin);e!=nil{t.Fatal(e)}
  if withRewards{var old bool;if e=admin.QueryRow("SELECT EXISTS(SELECT 1 FROM shutterbud.post_images WHERE original_sha256 IS NULL AND normalized_sha256 IS NULL)").Scan(&old);e!=nil||!old{t.Fatal("legacy provenance incorrectly backfilled",e)}}
  if e=sb.Migrate(ctx,admin);e!=nil{t.Fatal("rerun",e)}
- var versions int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&versions);e!=nil||versions!=9{t.Fatal("version ledger",versions,e)}
+ var versions int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&versions);e!=nil||versions!=10{t.Fatal("version ledger",versions,e)}
  var name string;if e=admin.QueryRow("SELECT display_name FROM shutterbud.profiles WHERE subject=$1",seed).Scan(&name);e!=nil||name!="Legacy"{t.Fatal("legacy profile lost",e)}
  grants,e:=os.ReadFile("../shutterbud/grants.sql");if e!=nil{t.Fatal(e)}
  if _,e=admin.ExecContext(ctx,string(grants));e!=nil{t.Fatal(e)}

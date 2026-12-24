@@ -20,7 +20,7 @@ export function initDarkroom(api,valid){
  async function act(fn){if(!live||!valid()||busy)return;const t=epoch;busy=true;disable(true);try{await fn(t);}catch(e){if(current(t))message(e.status===409?"Draft changed or slot occupied. Refresh before retrying; saved original is unchanged.":"Operation not completed. Check media, bounds, captions and draft permissions; saved originals are unchanged.");}finally{if(current(t)){busy=false;disable(false);}}}
  function populate(r,video){
   form.reset();
-  for(const [name,,,,factor] of numeric)form.elements[name].value=String(r[name]/factor);
+  for(const [name,,,,,factor] of numeric)form.elements[name].value=String(r[name]/factor);
   for(const name of ["preset","frame","watermark","attribution","watermarkPosition","rotation"])form.elements[name].value=String(r[name]);
   form.elements.monochrome.checked=r.monochrome;
   for(const name of ["startMs","endMs","coverMs"]){form.elements[name].value=String(r[name]/1000);form.elements[name].max=String(selected.sourceDuration/1000);}
@@ -39,7 +39,7 @@ export function initDarkroom(api,valid){
  }
  async function save(t,r){const d=selected;if(!d)return;message("Rendering from the preserved original…");const result=await api(path+"/"+d.id,"PUT",{revision:d.revision,recipe:r});if(!current(t))return;await load(t,result.id);if(current(t))message("Saved revision "+result.revision+". Original preserved.");}
  function recipe(){const d=selected,r=defaultDarkroom(d.sourceDuration);if(d.sourceMime==="video/webm"){for(const k of ["startMs","endMs","coverMs"]){if(!form.elements[k].value)throw Error();r[k]=Math.round(Number(form.elements[k].value)*1000);}return r;}
-  for(const [name,,,,factor] of numeric){if(!form.elements[name].value)throw Error();r[name]=Math.round(Number(form.elements[name].value)*factor);}
+  for(const [name,,,,,factor] of numeric){if(!form.elements[name].value)throw Error();r[name]=Math.round(Number(form.elements[name].value)*factor);}
   for(const k of ["preset","frame","watermark","attribution","watermarkPosition"])r[k]=form.elements[k].value;r.rotation=Number(form.elements.rotation.value);r.monochrome=form.elements.monochrome.checked;return r;
  }
  el("file").onchange=()=>{const f=el("file").files[0];pendingFile=null;pendingID="";el("source-captions-label").hidden=f?.type!=="video/webm";};

@@ -1,0 +1,20 @@
+{
+  "id": 17781042104,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc4MTA0MjEwNA==",
+  "name": "sp6-authenticated-multiplayer-qualification",
+  "size_in_bytes": 681151,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17781042104",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17781042104/zip",
+  "expired": false,
+  "digest": "sha256:2776ffb4bba2362287cc25882dfcdfa27d3249a01753c160a763b618329fe3f5",
+  "created_at": "2026-12-24T15:49:16Z",
+  "updated_at": "2026-12-24T15:49:16Z",
+  "expires_at": "2026-12-31T15:42:24Z",
+  "workflow_run": {
+    "id": 51617239657,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/spades-sp6-online",
+    "head_sha": "b600c2516441581047e00419fed77c399c2cf2c5"
+  }
+}

@@ -1,0 +1,46 @@
+name: SP-6 permanent qualification archive and independent readback
+on:
+  push:
+    branches: [feat/spades-sp6-online]
+    paths: ['.github/workflows/sp6-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+          sparse-checkout: |
+            qualification/sp6
+      - name: Archive original, corrective and CI failure evidence and verify repository readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
+          get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
+          for spec in "original 51612296168 159527305976 17779822211" "checkout-failure 51615353307 159537568395 17780483235" "corrective 51617239657 159543917090 17781042104"; do
+            read -r kind run job artifact <<< "$spec"
+            dir="qualification/sp6/$kind"
+            mkdir -p "$dir"
+            get "$api/runs/$run" "$dir/run.json"
+            get "$api/jobs/$job" "$dir/job.json"
+            get "$api/jobs/$job/logs" "$dir/job.log"
+            get "$api/artifacts/$artifact" "$dir/artifact.json"
+            get "$api/artifacts/$artifact/zip" "$dir/original.zip"
+          done
+          mkdir -p qualification/sp6/workflow-validation
+          for run in 51615141448 51615230007; do get "$api/runs/$run" "qualification/sp6/workflow-validation/$run.json"; done
+          python3 qualification/sp6/verify-archive.py extract
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sp6
+          git commit -m "SP-6 permanently retain original and corrective qualification evidence [skip ci]"
+          git push origin HEAD:refs/heads/feat/spades-sp6-online
+          git fetch --no-tags origin refs/heads/feat/spades-sp6-online
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 qualification/sp6/verify-archive.py readback FETCH_HEAD

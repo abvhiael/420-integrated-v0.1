@@ -1,0 +1,7 @@
+=== RUN   TestSP6DurableRestore
+    durable_test.go:12: SP6 durable match version=512 hands=9 scores=[538 446]
+--- PASS: TestSP6DurableRestore (11.83s)
+=== RUN   TestSP6DurableRejectsPrivateStateTampering
+--- PASS: TestSP6DurableRejectsPrivateStateTampering (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/packages/spadesdeck	12.842s

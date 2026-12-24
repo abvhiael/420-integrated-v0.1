@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scenarios": [
+    "authenticated fixture API preflight",
+    "published authenticated mobile tabletop and own hand",
+    "accepted lost response retried with identical request ID",
+    "temporary connection loss and reconnect",
+    "refresh restores private hand at exact revision",
+    "authenticated outsider denied"
+  ],
+  "errors": [],
+  "failedRequests": [
+    {
+      "path": "/social-api/v1/spades-matches/b39eb1d5-69b3-43bc-ab63-91b8c3e77f0c/action",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "path": "/social-api/v1/spades-matches/b39eb1d5-69b3-43bc-ab63-91b8c3e77f0c",
+      "error": "net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "httpErrors": [
+    {
+      "path": "/social-api/v1/spades-matches/b39eb1d5-69b3-43bc-ab63-91b8c3e77f0c",
+      "status": 404
+    }
+  ],
+  "externalRequests": 0,
+  "revision": 2,
+  "requestCount": 2
+}

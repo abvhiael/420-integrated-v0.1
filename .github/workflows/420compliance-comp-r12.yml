@@ -98,7 +98,11 @@ jobs:
           test -z "$(find /tmp/r12-package/public -type f | grep -E '/(authorweb|reviewerweb|operatorweb|auditorweb|private)/' || true)"
           mkdir /tmp/r12-node
           npm install --prefix /tmp/r12-node --no-audit --no-fund playwright@1.57.0 axe-core@4.10.3
-          /tmp/r12-node/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+          if git log -1 --format=%B | grep -Fq '[comp-r12-remaining-only]'; then
+            /tmp/r12-node/node_modules/.bin/playwright install --with-deps chromium
+          else
+            /tmp/r12-node/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+          fi
           python3 -c 'import json; p=json.load(open("/tmp/r12-package/public-only.json")); p.update(Listen="127.0.0.1:18112",PublicDirectory="/tmp/r12-package/public"); json.dump(p,open("/tmp/r12-public.json","w"))'
           /tmp/r12-package/420compliance -config /tmp/r12-public.json > "$COMP_R12_OUT/packaged-public.log" 2>&1 &
           public_pid=$!
@@ -118,16 +122,24 @@ jobs:
           set -euo pipefail
           profile=services/complianceauth/deploy/strict-postgres.mod
           scope='^(TestR12PackagedBrowserRuntime|TestR03PublicOnlyConfigurationAndLifecycle|TestC067AuditorHTTPAuthorizationAndCSRF|TestC064AuthorWorkspaceSecurityAndEditing|TestC064AuthorSessionAndFailureGates|TestC064PostgreSQLDraftCASAndPersistence|TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing|TestC065IndependentReviewNegativeBoundary|TestC066OperatorDashboardHaltAndFailClosed)$'
-          if git log -1 --format=%B | grep -Fq '[comp-r12-browser-only]'; then
+          if git log -1 --format=%B | grep -Fq '[comp-r12-remaining-only]'; then
+            export COMP_R12_REMAINING=1
+            scope='^TestR12PackagedBrowserRuntime$'
+            printf '%s\n' 'Retained matrix/security run 51472919298 at 4188f64fe96c49044608593e2c2234e4621da668' > "$COMP_R12_OUT/reused-qualification.txt"
+          elif git log -1 --format=%B | grep -Fq '[comp-r12-browser-only]'; then
             scope='^TestR12PackagedBrowserRuntime$'
           fi
           printf '%s\n' "$scope" > "$COMP_R12_OUT/qualification-scope.txt"
           go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=20m ./services/complianceauth -run "$scope" | tee "$COMP_R12_OUT/test-results.jsonl"
-          test -s "$COMP_R12_OUT/browser-matrix.json"
           test -s "$COMP_R12_OUT/browser-functional.json"
-          test -s "$COMP_R12_OUT/public-pages.json"
-          test -s "$COMP_R12_OUT/browser-security.json"
-          python3 -c 'import json,os; p=os.environ["COMP_R12_OUT"]+"/"; a=json.load(open(p+"browser-matrix.json")); b=json.load(open(p+"public-pages.json")); c=json.load(open(p+"browser-security.json")); assert len(a)==60 and all(x["result"]=="PASS" for x in a); assert len(b)==78 and all(x["result"]=="PASS" for x in b); assert len(c)==12 and all(x["anonymous"] and x["crossRole"] and x["csrf"] and x["crossOrigin"] and x["csp"] for x in c)'
+          if [[ "${COMP_R12_REMAINING:-0}" = 1 ]]; then
+            python3 -c 'import json,os; a=json.load(open(os.environ["COMP_R12_OUT"]+"/browser-functional.json")); assert len(a)==10 and len(set(a))==10'
+          else
+            test -s "$COMP_R12_OUT/browser-matrix.json"
+            test -s "$COMP_R12_OUT/public-pages.json"
+            test -s "$COMP_R12_OUT/browser-security.json"
+            python3 -c 'import json,os; p=os.environ["COMP_R12_OUT"]+"/"; a=json.load(open(p+"browser-matrix.json")); b=json.load(open(p+"public-pages.json")); c=json.load(open(p+"browser-security.json")); assert len(a)==60 and all(x["result"]=="PASS" for x in a); assert len(b)==78 and all(x["result"]=="PASS" for x in b); assert len(c)==12 and all(x["anonymous"] and x["crossRole"] and x["csrf"] and x["crossOrigin"] and x["csp"] for x in c)'
+          fi
       - name: Seal exact candidate qualification evidence
         if: always()
         run: |

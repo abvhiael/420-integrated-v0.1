@@ -1,0 +1,19 @@
+{
+  "id": 17779758211,
+  "name": "hsm-r02-authority-26611f10778f0ecf087786e73a9d3ec0271afb4b",
+  "size_in_bytes": 10047,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17779758211",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17779758211/zip",
+  "expired": false,
+  "created_at": "2026-12-24T15:40:01Z",
+  "expires_at": "2026-12-31T15:38:31Z",
+  "updated_at": "2026-12-24T15:40:01Z",
+  "digest": "sha256:9a68d25020cd0b69fdf4e45bbe6a1640b414e12bebfe1601481e9d52d5b133fb",
+  "workflow_run": {
+    "id": 51616600785,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "implementation/hsm-r02-authority",
+    "head_sha": "26611f10778f0ecf087786e73a9d3ec0271afb4b"
+  }
+}

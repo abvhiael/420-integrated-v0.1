@@ -224,3 +224,19 @@ Permanent evidence: [qualification/sb12](../../qualification/sb12/). Original ru
 Operational SB-21/SB-22 gates remain as specified. No live financial approval, deployment or activation; manual renewal only; current analytics are bounded recent publication and canonical entitlement projections; no fabricated impressions or Reel views.
 
 Owner authorized merge and formal closure on 2026-12-24 via PR #1774. A further eight intervening main commits through `f4a84ec2e3c0e6bc83a84646736b1b8a3fedf32a` (BongGoggles Spades SP-6 implementation, evidence and CI) were reconciled without file overlap or changes to SB-12 qualified source. SB-12 closes upon integration, within the documented repository qualification scope; SB-13 is next. SB-21/SB-22 operational gates remain open.
+
+## SB-13 acceptance register — provisional
+
+Implementation committed to `feature/shutterbud-sb13`; candidate `2dfdd484e7e5f07d3220f30fd13d9adc3338c682`. Scoped qualification run 51624740996 in progress. No passing disposition until actual evidence is verified.
+
+| ID | Qualification boundary | Required evidence |
+|---|---|---|
+| SB13-A | Image crop, rotation, tone and film processing | Exact geometry/pixel comparison, deterministic control output, reset |
+| SB13-B | Frames, grain, watermark and attribution | Distinct bounded rendering and stable repeatability |
+| SB13-C | Non-destructive original preservation and draft recovery | Actual immutable source, byte-identical original, stale edit rejection, migration and recovery |
+| SB13-D | Video trim, cover and captions | Actual bounded WebM processing, duration, cover selection, caption rebasing |
+| SB13-E | Processing and authorization isolation | Invalid media/recipe rejection, foreign access denial, restricted grants, canonical required gate |
+| SB13-F | Integrated draft placement | Original and derivative identities retained, target ownership, slot and publication gates |
+| SB13-G | Accessible mobile editing | Authenticated Chromium native keyboard controls, saved edit recovery and photo/video viewport acceptance |
+
+See [Darkroom specification](SB-13-DARKROOM.md). Repository qualification only; operational gates remain unchanged.

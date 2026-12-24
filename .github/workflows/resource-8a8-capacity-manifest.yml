@@ -12,6 +12,7 @@ on:
       - '.github/workflows/**'
       - '!.github/workflows/bnb-runtime.yml'
       - '!.github/workflows/bnb-r15-integration.yml'
+      - '!.github/workflows/commerce-security-readiness.yml'
       - 'docs/architecture/infrastructure/**'
       - 'docs/architecture/protocols/**'
       - 'docs/developers/storage-and-resource-integration.md'
@@ -33,7 +34,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
-      - name: Verify isolated BnB scheduler correction
+      - name: Verify isolated application scheduler correction
         id: bnb_only
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
@@ -60,6 +61,23 @@ jobs:
                       if p in changed:
                           old,new=git("show",base+":"+p),git("show",head+":"+p)
                           isolated=isolated and old.count(marker)==new.count(marker)==1 and old.split(marker,1)[1]==new.split(marker,1)[1]
+                  # HSM-R01: only named Commerce documentation and scheduler-only edits.
+                  # Use the PR merge base so intervening main changes cannot hide branch changes.
+                  ancestor=git("merge-base",base,head).strip()
+                  hsm_changed=git("diff","--name-only",ancestor,head).splitlines()
+                  hsm_docs={"docs/commerce/HSM-R01-INVENTORY.json","docs/commerce/HSM-ACCEPTANCE.json","docs/commerce/HSM-R01-RECONCILIATION.md","docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md","docs/commerce/HIGH-STREET-TESTNET-ROADMAP.md","docs/commerce/COM-1-ARCHITECTURE-AND-ROADMAP.md","docs/commerce/COMMERCE-TESTNET-DEFERRED-ROADMAP.md"}
+                  commerce=".github/workflows/commerce-security-readiness.yml"
+                  hsm=bool(hsm_changed) and commerce in hsm_changed and any(p in hsm_docs for p in hsm_changed) and all(p in hsm_docs or p==commerce or p in resource for p in hsm_changed)
+                  if hsm:
+                      marker="\n  repository-readiness:\n"
+                      wiring="    needs: scope\n    if: needs.scope.outputs.required != 'false'\n"
+                      old,new=git("show",ancestor+":"+commerce),git("show",head+":"+commerce)
+                      hsm=old.count(marker)==new.count(marker)==1 and old.split(marker,1)[1].removeprefix(wiring)==new.split(marker,1)[1].removeprefix(wiring)
+                      for p,marker in resource.items():
+                          if p in hsm_changed:
+                              old,new=git("show",ancestor+":"+p),git("show",head+":"+p)
+                              hsm=hsm and old.count(marker)==new.count(marker)==1 and old.split(marker,1)[1]==new.split(marker,1)[1]
+                  isolated=isolated or hsm
               except (ValueError,subprocess.CalledProcessError):
                   isolated=False
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:

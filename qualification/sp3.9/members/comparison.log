@@ -1,0 +1,65 @@
+{
+  "ruleset": "partnership-spades-bonggoggles-v1",
+  "revision": "1.0.0",
+  "status": "PASS",
+  "records": 1714,
+  "matched": 1714,
+  "categories": {
+    "bid": 120,
+    "deck": 38,
+    "exhaustive": 2,
+    "invalid": 37,
+    "legal": 6,
+    "match": 912,
+    "match-winner": 8,
+    "score": 33,
+    "settle": 24,
+    "trick": 530,
+    "winner": 4
+  },
+  "exhaustive": {
+    "ordinary": {
+      "javascript": {
+        "count": 177450,
+        "sha256": "302975cd09dc44df2d0932f4cd57b938f718c71ee2df6519648df7d2545b59b5"
+      },
+      "go": {
+        "count": 177450,
+        "sha256": "302975cd09dc44df2d0932f4cd57b938f718c71ee2df6519648df7d2545b59b5"
+      }
+    },
+    "nil": {
+      "javascript": {
+        "count": 28350,
+        "sha256": "0b2308d06146346e61859a6e23a917e5816305121ad38a7919ecf3e1384cdaf3"
+      },
+      "go": {
+        "count": 28350,
+        "sha256": "0b2308d06146346e61859a6e23a917e5816305121ad38a7919ecf3e1384cdaf3"
+      }
+    }
+  },
+  "completeMatches": [
+    {
+      "seed": 42,
+      "hands": 10,
+      "finalScores": [
+        561,
+        571
+      ],
+      "winnerTeam": 1
+    },
+    {
+      "seed": 7,
+      "hands": 6,
+      "finalScores": [
+        300,
+        580
+      ],
+      "winnerTeam": 1
+    }
+  ],
+  "javascriptCanonicalSHA256": "ab4edc2fe2fe5f9766f83350ce0e3175e5e604b337b336e29d3cc89dd5aa2f21",
+  "goCanonicalSHA256": "ab4edc2fe2fe5f9766f83350ce0e3175e5e604b337b336e29d3cc89dd5aa2f21",
+  "mismatches": []
+}

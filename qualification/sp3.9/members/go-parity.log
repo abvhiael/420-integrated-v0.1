@@ -1,0 +1,5 @@
+=== RUN   TestCanonicalCrossEngineParity
+    parity_test.go:101: SP-3.9 Go records: 1714
+--- PASS: TestCanonicalCrossEngineParity (1.94s)
+PASS
+ok  	github.com/420integrated/420-integrated/packages/spadesdeck	1.943s

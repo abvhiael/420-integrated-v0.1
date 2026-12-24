@@ -75,12 +75,12 @@ func (h C065ReviewConsole) ServeHTTP(w http.ResponseWriter,r *http.Request){
   fail(http.StatusForbidden);return
  }
  if r.URL.RawQuery!=""{fail(http.StatusBadRequest);return}
- assets:=map[string]string{"/private/review":"console.html","/private/review/console.js":"console.js"}
+ assets:=map[string]string{"/private/review":"console.html","/private/review/console.js":"console.js","/private/review/style.css":"style.css"}
  if file,ok:=assets[r.URL.Path];ok {
   if r.Method!=http.MethodGet||!fresh(){fail(http.StatusUnauthorized);return}
   data,err:=c065Assets.ReadFile("reviewerweb/"+file)
   if err!=nil{fail(http.StatusServiceUnavailable);return}
-  if strings.HasSuffix(file,".js"){w.Header().Set("Content-Type","text/javascript; charset=utf-8")}else{
+  if strings.HasSuffix(file,".css"){w.Header().Set("Content-Type","text/css; charset=utf-8")}else if strings.HasSuffix(file,".js"){w.Header().Set("Content-Type","text/javascript; charset=utf-8")}else{
    w.Header().Set("Content-Type","text/html; charset=utf-8")}
   _,_=w.Write(data);return
  }

@@ -48,12 +48,12 @@ func(h C066OperatorHTTP)ServeHTTP(w http.ResponseWriter,r *http.Request){
  }
  if r.Method!=http.MethodGet&&(r.Header.Get("Origin")!=h.Origin||
  subtle.ConstantTimeCompare([]byte(r.Header.Get("X-CSRF-Token")),[]byte(s.CSRFToken))!=1){deny(http.StatusForbidden);return}
- assets:=map[string]string{"/private/operator":"dashboard.html","/private/operator/dashboard.js":"dashboard.js"}
+ assets:=map[string]string{"/private/operator":"dashboard.html","/private/operator/dashboard.js":"dashboard.js","/private/operator/style.css":"style.css"}
  if name,ok:=assets[r.URL.Path];ok{
   if r.Method!=http.MethodGet||!check(){deny(http.StatusUnauthorized);return}
   data,err:=c066Web.ReadFile("operatorweb/"+name)
   if err!=nil{deny(http.StatusServiceUnavailable);return}
-  if strings.HasSuffix(name,".js"){w.Header().Set("Content-Type","text/javascript; charset=utf-8")}else{w.Header().Set("Content-Type","text/html; charset=utf-8")}
+  if strings.HasSuffix(name,".css"){w.Header().Set("Content-Type","text/css; charset=utf-8")}else if strings.HasSuffix(name,".js"){w.Header().Set("Content-Type","text/javascript; charset=utf-8")}else{w.Header().Set("Content-Type","text/html; charset=utf-8")}
   _,_=w.Write(data);return
  }
  if r.URL.Path=="/api/v1/operator/dashboard"&&r.Method==http.MethodGet{

@@ -1,0 +1,9 @@
+{
+  "run": 51469397211,
+  "job": 159054444438,
+  "head": "0df9bbdd451089a7326a3771c13a43141f983987",
+  "artifact": 17720097803,
+  "conclusion": "failure",
+  "failure": "Separate Playwright API request did not use Chromium's fixture DNS mapping; final CSP header lookup failed after playback and layout assertions. No runtime changes. Disposable session expired with fixture.",
+  "original_manifest": false
+}

@@ -22,6 +22,12 @@ permissions:
   contents: read
 
 jobs:
+  hsm-r03-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   hsm-r02-scope:
     if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority'
     permissions:
@@ -29,8 +35,8 @@ jobs:
       actions: read
     uses: ./.github/workflows/hsm-r02-closeout-scope.yml
   qualify:
-    needs: hsm-r02-scope
-    if: always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.isolated != 'true' && (github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'audit/') || contains(github.head_ref, '-audit-')))
+    needs: [hsm-r02-scope, hsm-r03-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r02-scope.outputs.isolated != 'true' && (github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'audit/') || contains(github.head_ref, '-audit-')))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

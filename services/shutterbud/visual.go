@@ -178,7 +178,7 @@ func (h *Handler) serveVisualAsset(w http.ResponseWriter,r *http.Request,ctx con
  if slot<1||slot>10{deny(w,404);return}
  if r.Method!="GET"&&r.Method!="HEAD"{deny(w,405);return}
  if e:=active(ctx,h.db,actor);e!=nil{pubError(w,e);return}
- q:="shutterbud.visual_live(v.id,$3) OR (v.owner=$3 AND v.state='draft')";args:=[]any{id,slot,actor}
+ q:="shutterbud.safety_visible('visual',v.id::text,$3) AND (shutterbud.visual_live(v.id,$3) OR (v.owner=$3 AND v.state='draft'))";args:=[]any{id,slot,actor}
  if highlight!=""{q="shutterbud.highlight_access($4,v.id,$3)";args=append(args,highlight)}
  if kind!="captions"&&h.canonicalFrame(w,r,ctx,actor,"visual",id,highlight,slot,kind){return}
  if kind=="low"{deny(w,404);return}

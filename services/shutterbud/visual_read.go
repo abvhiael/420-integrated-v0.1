@@ -42,7 +42,7 @@ func (h *Handler)serveVisual(w http.ResponseWriter,r *http.Request,ctx context.C
   after,ok:=pageAfter(r);if !ok{deny(w,400);return true};args=append(args,after)
   switch route{
   case "exposures","reels","drafts":
-   cond:="v.owner=$1 AND v.state='draft'"
+   cond:="v.owner=$1 AND v.state='draft' AND shutterbud.safety_visible('visual',v.id::text,$1)"
    if route!="drafts"{kind:="exposure";if route=="reels"{kind="reel"};cond="v.kind='"+kind+"' AND shutterbud.visual_live(v.id,$1) AND NOT EXISTS(SELECT 1 FROM shutterbud.controls m WHERE m.actor=$1 AND m.target=v.owner AND m.kind='mute')"}
    q="SELECT COALESCE(jsonb_agg(x ORDER BY id),'[]'::jsonb) FROM (SELECT v.id,"+visualView+" AS x"+visualJoin+"WHERE "+cond+" AND v.id>$2::uuid ORDER BY v.id LIMIT 50) page"
   case "highlights":
@@ -52,7 +52,7 @@ func (h *Handler)serveVisual(w http.ResponseWriter,r *http.Request,ctx context.C
  }else if len(p)>=2&&subjectRE.MatchString(p[1])&&r.URL.RawQuery==""{
   args=append(args,p[1])
   switch{
-  case len(p)==2&&p[0]=="items":q="SELECT "+visualView+visualJoin+"WHERE v.id=$2 AND (shutterbud.visual_live(v.id,$1) OR (v.owner=$1 AND v.state='draft'))"
+  case len(p)==2&&p[0]=="items":q="SELECT "+visualView+visualJoin+"WHERE v.id=$2 AND (shutterbud.visual_live(v.id,$1) OR (v.owner=$1 AND v.state='draft' AND shutterbud.safety_visible('visual',v.id::text,$1)))"
   case len(p)==2&&p[0]=="highlights":q="SELECT "+highlightView+" FROM shutterbud.highlights h JOIN shutterbud.profiles a ON a.subject=h.owner WHERE h.id=$2 AND shutterbud.visual_audience(h.owner,$1,h.audience)"
   case len(p)==3&&p[0]=="items"&&p[2]=="uploads":
    q=`SELECT COALESCE((SELECT jsonb_agg(jsonb_build_object('id',u.id,'slot',u.slot,'mime',u.mime,'total',u.total,'sha256',u.digest,'alt',u.alt,'captions',u.captions,'received',u.received,'state',u.state) ORDER BY u.slot) FROM shutterbud.visual_uploads u WHERE u.visual_id=v.id),'[]'::jsonb) FROM shutterbud.visuals v WHERE v.id=$2 AND v.owner=$1 AND v.state='draft'`

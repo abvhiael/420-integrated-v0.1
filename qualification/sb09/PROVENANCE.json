@@ -1,0 +1,33 @@
+{
+  "milestone": "SB-09",
+  "qualifiedHead": "8d691e1dac324dd7c82d5c1f741f5d430f33dc1b",
+  "auditedHead": "afc02e2eb79bf624992541f230265e9ccb41fb0a",
+  "run": 51500286226,
+  "job": 159156955618,
+  "conclusion": "success",
+  "archive": "c3214189f4e8e29e7f72d44e754b6542d198f026",
+  "artifact": {
+    "id": 17733505693,
+    "bytes": 5745,
+    "sha256": "3eea054bf559b73d3fd87be07d5a3f3443f9feadf43055760930e7d07295d98a",
+    "gitBlob": "1c6ec8a7b7d14dfad4fab68ad47d13b2c33a0f80",
+    "memberChecksums": 4
+  },
+  "tests": {
+    "passed": 169,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sourcePins": 50,
+  "implementationInvariantGroups": 18,
+  "verification": "Original downloaded ZIP size, SHA-256, CRC, manifest coverage, exact HEAD, 4 member checksums and TAP results verified. Independent repository retrieval matched 4 original/extracted blob identities and original ZIP SHA-256.",
+  "scope": "Inspection-only specification qualification. No deployed contract execution, live financial approval, registration, funding, settlement or activation.",
+  "disposition": "Owner-approved repository specification; closed upon authorized integration.",
+  "repositoryApproval": {
+    "dateLocal": "2026-12-23",
+    "scope": "Repository economic specification, merge into main and formal SB-09 closure",
+    "qualifiedHead": "8d691e1dac324dd7c82d5c1f741f5d430f33dc1b",
+    "liveRatesOrBudgetsApproved": false,
+    "financialActivation": false
+  }
+}

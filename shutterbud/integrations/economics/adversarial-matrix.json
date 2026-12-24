@@ -1,0 +1,128 @@
+[
+  {
+    "id": "SB09-I01",
+    "area": "Identity",
+    "requiredPhase": "SB10",
+    "cases": "Cross-app ID substitution; unknown kind; direct legacy publish/create/accrue; missing registration",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I02",
+    "area": "Consent",
+    "requiredPhase": "SB10/SB11",
+    "cases": "Default off; withdrawal between review and commit; relink; stale app/global/campaign revision; private source",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I03",
+    "area": "Beneficiary",
+    "requiredPhase": "SB10",
+    "cases": "Relay redirect; forged Wallet; wrong chain; revoked reviewer/publisher; claim redirect and replay",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I04",
+    "area": "Originality",
+    "requiredPhase": "SB10",
+    "cases": "Same root, component or crop/transcode across BG/SS/SB/Town, carousel wrapper, cross-campaign, rotation, historical source, lost receipt and rollback",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I05",
+    "area": "Eligibility",
+    "requiredPhase": "SB10",
+    "cases": "Account younger than 7d; source <24h or >7d; exact boundaries; exposure expiry; deleted/hidden/follower-only or sponsored content; collaborator conflict",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I06",
+    "area": "Creator frequency",
+    "requiredPhase": "SB10",
+    "cases": "Fourth root/24h, eleventh/7d, 30d monetary cap; same subject multiple wallets and same wallet multiple subjects",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I07",
+    "area": "Campaign integrity",
+    "requiredPhase": "SB10/SB11",
+    "cases": "Wrong app/type/scorer/policy/verifier; invalid windows; unapproved campaign; post-start source; exact end",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I08",
+    "area": "Creator escrow",
+    "requiredPhase": "SB10",
+    "cases": "Underfund, overfund, wrong sponsor, repeated funding, insufficient available, cap, atomic rollback, no unsupported refund",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I09",
+    "area": "Sponsored evidence",
+    "requiredPhase": "SB11",
+    "cases": "14s view; passive/background; bot; sponsor/operator; unknown adult/jurisdiction; invalid creative; future/901s stale; consent equality",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I10",
+    "area": "Sponsored uniqueness",
+    "requiredPhase": "SB11",
+    "cases": "Duplicate action under different campaign, placement, app, verifier or rotated key; one unit; fourth/24h; 2nd/campaign",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I11",
+    "area": "Sponsored escrow",
+    "requiredPhase": "SB11",
+    "cases": "Wrong sponsor; underfund; zero or multiple units; insufficient funds; atomic proof/reserve; claim twice; refund with reservation, before closure or wrong sponsor",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I12",
+    "area": "Privacy",
+    "requiredPhase": "SB10/SB11/SB19",
+    "cases": "No raw IDs/content/telemetry on chain or logs; no private fingerprint oracle; deletion, retention, access controls",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I13",
+    "area": "Accounting",
+    "requiredPhase": "SB10/SB11",
+    "cases": "Integer overflow, rounding, zero output, no partial payout; reconcile funded/reserved/paid/refunded; escrow not revenue",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I14",
+    "area": "Finality",
+    "requiredPhase": "SB10/SB11/SB20",
+    "cases": "Wrong network/code/receipt; reorg rollback and replay; event ordering; no synthetic paid state; notifications deduplicated",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I15",
+    "area": "Migration",
+    "requiredPhase": "SB10/SB11",
+    "cases": "Incomplete historic manifests, wrong old binding, stale grants, dual active gate, migration interruption; old claims survive",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I16",
+    "area": "Activation",
+    "requiredPhase": "SB17/SB21/SB22",
+    "cases": "Missing governance registration/authority/approved actual rates/funding, legal admission, Wallet or deployment; reject all financial writes",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I17",
+    "area": "Isolation",
+    "requiredPhase": "SB10/SB11",
+    "cases": "Creator/sponsored cross-credit, commercial payment or reserve diversion, commission deduction; wallet-free social remains available",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  },
+  {
+    "id": "SB09-I18",
+    "area": "Capacity",
+    "requiredPhase": "SB19/SB20",
+    "cases": "Bound rolling state, malicious repeated requests, concurrent atomic duplicate claims, decoder/proof reviewer abuse, pause recovery",
+    "status": "REQUIRED_IMPLEMENTATION_QUALIFICATION_NOT_RUN_IN_SB09"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "head": "8d691e1dac324dd7c82d5c1f741f5d430f33dc1b",
+  "run": 51500286226,
+  "job": 159156955618,
+  "artifact": 17733505693,
+  "conclusion": "success",
+  "tests": 169,
+  "pass": 169,
+  "fail": 0,
+  "skipped": 0,
+  "verifiedSourcePins": 50,
+  "verifiedMemberChecksums": 4,
+  "bytes": 5745,
+  "sha256": "3eea054bf559b73d3fd87be07d5a3f3443f9feadf43055760930e7d07295d98a",
+  "scope": "Specification and inspection-only reference-policy tests, not deployed contract execution or economic approval.",
+  "preservation": "Full TAP and verification output retained inside original ZIP; selected exact members extracted."
+}

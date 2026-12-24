@@ -1,0 +1,20 @@
+{
+  "id": 17798272644,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc5ODI3MjY0NA==",
+  "name": "sb16-safety-corrective",
+  "size_in_bytes": 115342,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17798272644",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17798272644/zip",
+  "expired": false,
+  "digest": "sha256:65ac7b94d15e549d6849bdd622a6115cb66c64f6a07672ba4c4d1f436e7f0d22",
+  "created_at": "2026-12-24T20:22:06Z",
+  "updated_at": "2026-12-24T20:22:06Z",
+  "expires_at": "2026-12-31T20:18:16Z",
+  "workflow_run": {
+    "id": 51660190976,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb16",
+    "head_sha": "5177fc4981e746a39a92b713616043bb0279a128"
+  }
+}

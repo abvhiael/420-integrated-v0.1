@@ -1,0 +1,16 @@
+{
+  "Engagement": "0x1388d34bc762fedcb6dcd75b0f120038b814608157e893bd2a96237cb974b423",
+  "actual_scoped_sessions": 2,
+  "disclosure": true,
+  "carousel_frames": 2,
+  "foreground_server_samples": true,
+  "explicit_confirmation": true,
+  "foreign_creative_denied": true,
+  "widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "page_errors": 0
+}

@@ -1,0 +1,20 @@
+{
+  "id": 17798980936,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc5ODk4MDkzNg==",
+  "name": "sb16-advertising-revocation",
+  "size_in_bytes": 356,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17798980936",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17798980936/zip",
+  "expired": false,
+  "digest": "sha256:94243f7909b98d27402bdd4e04315f4dfb3989fbcbcf7e3d1165056a535fede1",
+  "created_at": "2026-12-24T20:17:13Z",
+  "updated_at": "2026-12-24T20:17:13Z",
+  "expires_at": "2026-12-31T20:14:52Z",
+  "workflow_run": {
+    "id": 51659691194,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb16",
+    "head_sha": "48aee9db5a8719fc42cd43cfe95aa1445244c2b4"
+  }
+}

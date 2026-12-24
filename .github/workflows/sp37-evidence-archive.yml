@@ -9,14 +9,14 @@ permissions:
 jobs:
   archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 8
           sparse-checkout: |
             qualification/sp3.7
-      - name: Recover original and corrective exact-run artifacts and job logs
+      - name: Preserve first corrective failure and independently verify all available evidence
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -24,52 +24,32 @@ jobs:
           api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
           get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
           root=qualification/sp3.7
-          mkdir -p "$root/original" "$root/corrective"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for row in "original 51472249044 159064079114" "corrective 51474730509 159072446221"; do
-            read -r label run job <<< "$row"
+          for row in "corrective-failed 51474730509 159072446221 failure" "corrective 51478330396 159084448532 success"; do
+            read -r label run job expected <<< "$row"
             d="$root/$label"
-            for attempt in $(seq 1 30); do
+            mkdir -p "$d"
+            for attempt in $(seq 1 60); do
               get "$api/runs/$run" "$d/run.json"
               status=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["status"])' "$d/run.json")
               if [ "$status" = completed ]; then break; fi
-              if [ "$label" = original ]; then echo "Original run not completed"; exit 1; fi
-              if [ "$attempt" = 30 ]; then echo "Corrective run not yet complete; original evidence is retained"; exit 1; fi
+              if [ "$attempt" = 60 ]; then echo "Corrective run not yet complete; prior evidence retained"; exit 1; fi
               sleep 10
             done
-            python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="completed" and r["conclusion"]==sys.argv[2]' "$d/run.json" "$(if [ "$label" = original ]; then echo failure; else echo success; fi)"
+            python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="completed" and r["conclusion"]==sys.argv[2]' "$d/run.json" "$expected"
             get "$api/jobs/$job" "$d/job.json"
             get "$api/jobs/$job/logs" "$d/job.log"
             get "$api/runs/$run/artifacts" "$RUNNER_TEMP/sp37-$label-artifacts.json"
             python3 -c 'import json,sys; a=[x for x in json.load(open(sys.argv[1]))["artifacts"] if x["name"]=="sp37-hand-completion-qualification" and not x["expired"]]; assert len(a)==1; print(json.dumps(a[0],indent=2))' "$RUNNER_TEMP/sp37-$label-artifacts.json" > "$d/artifact.json"
             artifact=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$d/artifact.json")
             get "$api/artifacts/$artifact/zip" "$d/artifact.zip"
-            if [ "$label" = original ]; then
-              rmdir "$root/corrective"
-              python3 "$root/verify-archive.py" original-extract
-              git add -f "$root"
-              git commit -m 'SP-3.7 retain original qualification and failure evidence [skip ci]'
-              git push origin HEAD:refs/heads/feat/spades-sp37-settlement
-              git fetch --no-tags origin refs/heads/feat/spades-sp37-settlement
-              test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
-              python3 "$root/verify-archive.py" original-readback
-              mkdir -p "$root/corrective"
-            fi
+            if [ "$label" = corrective-failed ]; then mode=failure; else mode=final; fi
+            python3 "$root/verify-archive.py" "$mode-extract"
+            git add -f "$root"
+            git commit -m "SP-3.7 retain $label evidence and manifest [skip ci]"
+            git push origin HEAD:refs/heads/feat/spades-sp37-settlement
+            git fetch --no-tags origin refs/heads/feat/spades-sp37-settlement
+            test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+            python3 "$root/verify-archive.py" "$mode-readback"
           done
-          python3 "$root/verify-archive.py" extract
-      - name: Permanently commit original and corrective evidence
-        run: |
-          set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f qualification/sp3.7
-          git commit -m 'SP-3.7 retain original and corrective qualification evidence [skip ci]'
-          git push origin HEAD:refs/heads/feat/spades-sp37-settlement
-      - name: Independently verify archived evidence against fetched repository blobs
-        run: |
-          set -euo pipefail
-          git fetch --no-tags origin refs/heads/feat/spades-sp37-settlement
-          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
-          python3 qualification/sp3.7/verify-archive.py readback
-          echo "SP-3.7 independent archive readback PASS at $(git rev-parse FETCH_HEAD)"

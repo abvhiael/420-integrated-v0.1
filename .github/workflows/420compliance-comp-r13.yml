@@ -1,0 +1,237 @@
+name: 420Compliance COMP-R13 security privacy concurrency and supply chain
+on:
+  push:
+    branches: ['implementation/comp-r13-security-supply-chain']
+    paths:
+      - 'services/complianceauth/**'
+      - 'compliance/web/**'
+      - 'cmd/420compliance/**'
+      - 'cmd/420compliance-recover/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/420compliance-comp-r13.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: comp-r13-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  security:
+    if: ${{ !contains(github.event.head_commit.message, '[comp-r13-archive-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      recovery:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R13_OUT: /tmp/comp-r13
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+      COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-app-ca.crt&connect_timeout=5'
+      COMP_R03_RECOVERY_POSTGRES_DSN: 'postgres://compliance_test:compliance_test@127.0.0.1:5433/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-recovery-ca.crt&connect_timeout=5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact candidate and checksummed toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R13_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R13_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth cmd/420compliance cmd/420compliance-recover go.mod go.sum .github/workflows/420compliance-comp-r13.yml > "$COMP_R13_OUT/source-tree.txt"
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.5.linux-amd64.tar.gz -o /tmp/r03-go.tar.gz
+          printf '%s  %s\n' '174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91' /tmp/r03-go.tar.gz | sha256sum -c -
+          mkdir /tmp/r03-toolchain
+          tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
+          echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
+      - name: Separate certificate-verified disposable PostgreSQL primaries
+        env:
+          PG_APPLICATION: ${{ job.services.postgres.id }}
+          PG_RECOVERY: ${{ job.services.recovery.id }}
+        run: |
+          set -euo pipefail
+          for pair in "app:$PG_APPLICATION" "recovery:$PG_RECOVERY"; do
+            name="${pair%%:*}"; service="${pair#*:}"
+            openssl req -x509 -newkey rsa:2048 -nodes -keyout "/tmp/r03-$name-server.key" -out "/tmp/r03-$name-ca.crt" -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+            docker cp "/tmp/r03-$name-server.key" "$service:/var/lib/postgresql/data/server.key"
+            docker cp "/tmp/r03-$name-ca.crt" "$service:/var/lib/postgresql/data/server.crt"
+            docker exec --user root "$service" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+            docker exec --user root "$service" chmod 600 /var/lib/postgresql/data/server.key
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
+            for attempt in 1 2 3 4 5; do
+              if docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then break; fi
+              sleep 1
+            done
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SELECT system_identifier FROM pg_control_system()' >> "$COMP_R13_OUT/cluster-identifiers.txt"
+          done
+          test "$(sort -u "$COMP_R13_OUT/cluster-identifiers.txt" | wc -l)" -eq 2
+          docker exec --user postgres "$PG_APPLICATION" psql -U compliance_test -d compliance_test -c "CREATE ROLE r11_trust_probe LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE"
+          docker exec --user postgres "$PG_APPLICATION" sh -c 'sed -i "1i hostssl all r11_trust_probe 0.0.0.0/0 trust\nhostssl all r11_trust_probe ::/0 trust" /var/lib/postgresql/data/pg_hba.conf'
+          docker exec --user postgres "$PG_APPLICATION" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf()"
+      - name: Focused security privacy and concurrency qualification
+        run: |
+          set -euo pipefail
+          profile=services/complianceauth/deploy/strict-postgres.mod
+          test "$(go env GOVERSION)" = go1.27.5
+          pattern='^(TestC051VersionedAPIAndSDKSecurity|TestC042ReviewerQualificationDelegationMFAAndInvalidation|TestC065IndependentReviewNegativeBoundary|TestR07IdentityAssuranceAndSeparation|TestR06ExactWireRecoveryAndScope|TestR06PostgreSQLChallengeCrossInstanceAndPrivilege|TestR06FinalIssuanceRechecks|TestC0310AdversarialCrossLayer|TestR05TemporalJurisdictionAndMandatoryEvidence|TestR05RuntimeRuleBindingAndExpiry|TestR05PublicationRaceAndCorrectionHistory|TestR05ConfiguredRuntimeAndPublicationRace|TestR04ProvenanceTamperingReplayAndAI|TestR04SSRFResourceAndQueueBoundaries|TestAIProposalNeverAuthorizesPolicy|TestR08CanonicalServiceEvidence|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestC038PostgreSQLMultiInstance|TestC072DurableJobsLeaseFencing|TestC072AtomicActivationOutboxAndHalt|TestC074HTTPOverloadAndRecovery|TestC074BodyResponseTimeoutAndOutage|TestC074DistributedRateAndCapacity|TestC074QueueBackpressureAndAtomicOutbox|TestC074NetworkPostgreSQLSoak|TestC071AuthenticatedEncryptionBoundaries|TestC071PostgreSQLProductionStorage|TestC075SignedPolicyAndOwnershipBoundaries|TestC075PostgreSQLRetentionHoldsAndPurge|TestC075CaseLimitedEvidenceAndPostLogRevalidation|TestC075AtomicRollbackAndGrantRevocation|TestC075BoundedDeletionScheduler|TestC067AuditorHTTPAuthorizationAndCSRF|TestC064AuthorWorkspaceSecurityAndEditing|TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing|TestC066OperatorDashboardHaltAndFailClosed|TestC077CompleteMonitoringAndAdversarial|TestR11StrictGoAuthentication)$'
+          if git log -1 --format=%B | grep -Fq '[comp-r13-capacity-only]'; then
+            pattern='^(TestC074AdmissionCommitOutcome|TestC074DistributedRateAndCapacity|TestC074NetworkPostgreSQLSoak|TestR03OperationalCompositionAndIndependentRecovery|TestR03DatabaseAvailabilityAndInterruptedCollection|TestR05ConfiguredRuntimeAndPublicationRace)$'
+          fi
+          printf '%s\n' "$pattern" > "$COMP_R13_OUT/qualification-scope.txt"
+          go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=20m ./services/complianceauth -run "$pattern" | tee "$COMP_R13_OUT/test-results.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["COMP_R13_OUT"])
+          expected=set(["TestC051VersionedAPIAndSDKSecurity","TestC042ReviewerQualificationDelegationMFAAndInvalidation","TestC065IndependentReviewNegativeBoundary","TestR07IdentityAssuranceAndSeparation","TestR06ExactWireRecoveryAndScope","TestR06PostgreSQLChallengeCrossInstanceAndPrivilege","TestR06FinalIssuanceRechecks","TestC0310AdversarialCrossLayer","TestR05TemporalJurisdictionAndMandatoryEvidence","TestR05RuntimeRuleBindingAndExpiry","TestR05PublicationRaceAndCorrectionHistory","TestR05ConfiguredRuntimeAndPublicationRace","TestR04ProvenanceTamperingReplayAndAI","TestR04SSRFResourceAndQueueBoundaries","TestAIProposalNeverAuthorizesPolicy","TestR08CanonicalServiceEvidence","TestR03OperationalCompositionAndIndependentRecovery","TestR03DatabaseAvailabilityAndInterruptedCollection","TestC038PostgreSQLMultiInstance","TestC072DurableJobsLeaseFencing","TestC072AtomicActivationOutboxAndHalt","TestC074HTTPOverloadAndRecovery","TestC074BodyResponseTimeoutAndOutage","TestC074DistributedRateAndCapacity","TestC074QueueBackpressureAndAtomicOutbox","TestC074NetworkPostgreSQLSoak","TestC071AuthenticatedEncryptionBoundaries","TestC071PostgreSQLProductionStorage","TestC075SignedPolicyAndOwnershipBoundaries","TestC075PostgreSQLRetentionHoldsAndPurge","TestC075CaseLimitedEvidenceAndPostLogRevalidation","TestC075AtomicRollbackAndGrantRevocation","TestC075BoundedDeletionScheduler","TestC067AuditorHTTPAuthorizationAndCSRF","TestC064AuthorWorkspaceSecurityAndEditing","TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing","TestC066OperatorDashboardHaltAndFailClosed","TestC077CompleteMonitoringAndAdversarial","TestR11StrictGoAuthentication"])
+          if (p/"qualification-scope.txt").read_text().strip().startswith("^(TestC074AdmissionCommitOutcome|"):
+              expected=set(["TestC074AdmissionCommitOutcome","TestC074DistributedRateAndCapacity","TestC074NetworkPostgreSQLSoak","TestR03OperationalCompositionAndIndependentRecovery","TestR03DatabaseAvailabilityAndInterruptedCollection","TestR05ConfiguredRuntimeAndPublicationRace"])
+          events=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
+          passed={x["Test"] for x in events if x.get("Action")=="pass" and "Test" in x}
+          assert expected<=passed,sorted(expected-passed)
+          assert not any(x.get("Action") in {"skip","fail"} for x in events)
+          assert any(x.get("Action")=="pass" and "Test" not in x for x in events)
+          (p/"security-summary.json").write_text(json.dumps({"tests":sorted(expected),"subtests":sorted(x for x in passed if "/" in x),"implementation_sha":os.environ["EXPECTED_SHA"]},indent=2)+"\n")
+          print("COMP_R13_SECURITY_PASS",len(expected),"top-level tests")
+          PY
+      - name: Supply chain and release package qualification
+        if: always()
+        run: |
+          set -euo pipefail
+          if git log -1 --format=%B | grep -Fq '[comp-r13-capacity-only]'; then
+            export COMP_R13_CAPACITY_ONLY=1
+          fi
+          bash services/complianceauth/deploy/r13-supply-chain.sh "$COMP_R13_OUT"
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R13_OUT"
+          cd "$COMP_R13_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r13-security-supply-chain-${{ github.sha }}
+          path: /tmp/comp-r13/
+          if-no-files-found: error
+          retention-days: 30
+
+  archive:
+    if: ${{ contains(github.event.head_commit.message, '[comp-r13-archive-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Retain exact original COMP-R13 artifacts and independently verify remote Git
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,io,json,os,pathlib,subprocess,zipfile
+          repo=os.environ['REPO']
+          root=pathlib.Path('qualification/comp-r13')
+          root.mkdir(parents=True,exist_ok=True)
+          def get(path):
+              return subprocess.check_output(['gh','api','repos/'+repo+'/'+path])
+          specs=[
+              (51479710412,17723513924,'ace76b94bec0a0250d42985c0e44c1d1fc9ee395','042d8ac389e8ce7788460646ee8dbd72d1de032cd65635e1eac2b74ad4a5d129'),
+              (51483575618,None,'492eaee8feb8c4ac008e229343333cc32d4a5d22',None),
+          ]
+          records=[]
+          for run,aid,head,expected in specs:
+              rm=json.loads(get(f'actions/runs/{run}'))
+              assert rm['head_sha']==head and rm['status']=='completed',run
+              if aid is None:
+                  items=json.loads(get(f'actions/runs/{run}/artifacts'))['artifacts']
+                  matches=[a for a in items if a['name']=='comp-r13-security-supply-chain-'+head and not a['expired']]
+                  assert len(matches)==1,run
+                  aid=matches[0]['id']
+              meta=json.loads(get(f'actions/artifacts/{aid}'))
+              assert meta['workflow_run']['id']==run and meta['workflow_run']['head_sha']==head and not meta['expired'],run
+              assert meta['name']=='comp-r13-security-supply-chain-'+head,run
+              raw=get(f'actions/artifacts/{aid}/zip')
+              digest=hashlib.sha256(raw).hexdigest()
+              assert len(raw)==meta['size_in_bytes'] and meta['digest']=='sha256:'+digest,run
+              assert expected is None or digest==expected,run
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and z.read('checkout.txt').decode().splitlines()[0]==head,run
+                  checks=0
+                  for line in z.read('SHA256SUMS').decode().splitlines():
+                      h,p=line.split(maxsplit=1);p=p.lstrip('*').removeprefix('./')
+                      assert hashlib.sha256(z.read(p)).hexdigest()==h,(run,p)
+                      checks+=1
+                  assert checks>0,run
+                  events=[json.loads(line) for line in z.read('test-results.jsonl').decode().splitlines()]
+                  passes={e['Test'] for e in events if e.get('Action')=='pass' and 'Test' in e and '/' not in e['Test']}
+                  failures={e['Test'] for e in events if e.get('Action')=='fail' and 'Test' in e and '/' not in e['Test']}
+                  if run==51479710412:
+                      assert len(passes)==38 and failures=={'TestC074DistributedRateAndCapacity'}
+                      assert json.loads(z.read('npm-audit.json'))['metadata']['vulnerabilities']['total']==0
+                  elif rm['conclusion']=='success':
+                      assert len(passes)==6 and not failures
+                      assert 'TestC074AdmissionCommitOutcome' in passes
+                      assert b'COMP_R13_RATE_ACCOUNTING' in z.read('test-results.jsonl')
+                  for name in ['govuln-root.txt','govuln-strict.txt','govuln-runtime-binary.txt','govuln-recovery-binary.txt']:
+                      if rm['conclusion']=='success' or run==51479710412:
+                          assert b'No vulnerabilities found' in z.read(name),name
+                  if rm['conclusion']=='success' or run==51479710412:
+                      assert not json.loads(z.read('image-vulnerabilities.json'))['matches']
+              p=root/f'{run}.zip';p.write_bytes(raw)
+              records.append(dict(run=run,artifact=aid,path=p.name,source=head,workflow_conclusion=rm['conclusion'],sha256=digest,bytes=len(raw),internal_checksums=checks,passed=sorted(passes),failed=sorted(failures),git_blob=subprocess.check_output(['git','hash-object',str(p)],text=True).strip()))
+          (root/'manifest.json').write_text(json.dumps(dict(scope='COMP-R13 original security and supply-chain artifacts; preserve failure provenance without claiming final acceptance',artifacts=records),indent=2)+'\n')
+          print(json.dumps(records,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/comp-r13
+          git commit -m 'evidence(compliance): retain original COMP-R13 qualification artifacts [skip ci]'
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin qualification-evidence
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path('qualification/comp-r13')
+          manifest=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/'manifest.json')]))
+          for a in manifest['artifacts']:
+              raw=subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/a['path'])])
+              assert len(raw)==a['bytes'] and hashlib.sha256(raw).hexdigest()==a['sha256']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\x00'+raw).hexdigest()==a['git_blob']
+          print('All original COMP-R13 archive Git readbacks verified')
+          PY

@@ -2,6 +2,7 @@ package complianceauth
 
 import (
  "context"
+ "errors"
  "io"
  "net/http"
  "net/http/httptest"
@@ -31,8 +32,10 @@ func TestC074HTTPOverloadAndRecovery(t *testing.T){
  for i:=0;i<16;i++{<-entered}
  rejected:=httptest.NewRecorder();h.ServeHTTP(rejected,httptest.NewRequest("GET","/api/v1/guidance",nil))
  if rejected.Code!=503||calls.Load()!=16||strings.Contains(rejected.Body.String(),"ALLOW"){t.Fatal("overload reached backend",rejected.Code,calls.Load())}
- reserved:=httptest.NewRecorder();h.ServeHTTP(reserved,httptest.NewRequest("POST","/api/v1/operator/halt",nil))
- if reserved.Code!=403||calls.Load()!=17{t.Fatal("recovery reserve or original authorization lost",reserved.Code)}
+ for i,path:=range []string{"/api/v1/operator/halt","/api/v1/author/logout","/api/v1/review/logout","/api/v1/operator/logout","/api/v1/auditor/logout"}{
+  reserved:=httptest.NewRecorder();h.ServeHTTP(reserved,httptest.NewRequest("POST",path,nil))
+  if reserved.Code!=403||calls.Load()!=int32(17+i){t.Fatal("recovery reserve or original authorization lost",path,reserved.Code)}
+ }
  spoof:=httptest.NewRequest("GET","/api/v1/operator/halt",nil);spoof.Header.Set("X-Forwarded-For","127.0.0.1");spoof.Header.Set("X-Tenant","other")
  denied:=httptest.NewRecorder();h.ServeHTTP(denied,spoof);if denied.Code!=503{t.Fatal("recovery path spoof")}
  close(done);wg.Wait();if len(h.work)!=0||len(h.recovery)!=0{t.Fatal("admission leaked")}
@@ -56,15 +59,34 @@ func TestC074BodyResponseTimeoutAndOutage(t *testing.T){
  if _,e=NewC074Server("",h);e==nil{t.Fatal("invalid server accepted")}
  if _,e=OpenC074Production(context.Background(),nil,nil,func(*ProductionPublicationRuntime)http.Handler{return backend});e==nil{t.Fatal("unmanaged production accepted")}
 }
+func TestC074AdmissionCommitOutcome(t *testing.T){
+ ctx,cancel:=context.WithCancel(context.Background());defer cancel()
+ if c074FinishAdmission(ctx,func()error{return nil})!=c074Confirmed{t.Fatal("confirmed commit rejected")}
+ if c074FinishAdmission(ctx,func()error{return errors.New("fixture lost acknowledgement")})!=c074Indeterminate{t.Fatal("ambiguous commit granted admission")}
+ if c074FinishAdmission(ctx,func()error{cancel();return nil})!=c074ChargedDenied{t.Fatal("late cancelled commit granted admission")}
+ called:=false
+ if c074FinishAdmission(ctx,func()error{called=true;return nil})!=c074Rejected||called{t.Fatal("cancelled request committed")}
+}
 func TestC074DistributedRateAndCapacity(t *testing.T){
  f:=c072Setup(t);ctx:=f.ctx;f.a.Durable.DB.SetMaxOpenConns(20);f.b.Durable.DB.SetMaxOpenConns(20)
  a:=C074RateStore{DB:f.a.Durable.DB,Scope:f.initial.Scope};b:=C074RateStore{DB:f.b.Durable.DB,Scope:f.initial.Scope}
  // Freeze only fixture window at the database, never caller-supplied time.
  if _,e:=f.admin.ExecContext(ctx,"UPDATE compliance_capacity SET started=clock_timestamp()+interval '1 hour',used=0");e!=nil{t.Fatal(e)}
- var success atomic.Int32;var wg sync.WaitGroup
- for i:=0;i<160;i++{wg.Add(1);go func(i int){defer wg.Done();s:=a;if i%2==0{s=b};if s.Admit(ctx,"work")==nil{success.Add(1)}}(i)};wg.Wait()
- if success.Load()>120{t.Fatal("distributed burst exceeded",success.Load())}
- var used int;if f.admin.QueryRowContext(ctx,"SELECT used FROM compliance_capacity WHERE scope=$1 AND lane='work'",f.initial.Scope).Scan(&used)!=nil||int32(used)!=success.Load(){t.Fatal("rate accounting",used,success.Load())}
+ var success,uncertain,chargedDenied,rejected atomic.Int32;var wg sync.WaitGroup
+ for i:=0;i<160;i++{wg.Add(1);go func(i int){defer wg.Done();s:=a;if i%2==0{s=b};switch s.admit(ctx,"work"){case c074Confirmed:success.Add(1);case c074Indeterminate:uncertain.Add(1);case c074ChargedDenied:chargedDenied.Add(1);case c074Rejected:rejected.Add(1);default:t.Error("unknown admission result")}}(i)};wg.Wait()
+ if success.Load()+uncertain.Load()+chargedDenied.Load()+rejected.Load()!=160{t.Fatal("attempt accounting")}
+ var used int
+ if e:=f.admin.QueryRowContext(ctx,"SELECT used FROM compliance_capacity WHERE scope=$1 AND lane='work'",f.initial.Scope).Scan(&used);e!=nil{t.Fatal(e)}
+ known:=success.Load()+chargedDenied.Load()
+ if used>120||int32(used)<known||int32(used)>known+uncertain.Load(){t.Fatal("rate accounting: durable debits must cover confirmed and charged-denied requests, with only indeterminate commits allowed to explain additional debits",used,known,uncertain.Load())}
+ t.Logf("COMP_R13_RATE_ACCOUNTING confirmed=%d charged_denied=%d indeterminate=%d rejected=%d durable_debits=%d",success.Load(),chargedDenied.Load(),uncertain.Load(),rejected.Load(),used)
+ // Force a pre-commit lock timeout on a separate connection. It must not
+ // charge or grant admission; the recorded debit count stays exact.
+ lock,e:=f.admin.BeginTx(ctx,nil);if e!=nil{t.Fatal(e)}
+ if _,e=lock.ExecContext(ctx,"SELECT used FROM compliance_capacity WHERE scope=$1 AND lane='work' FOR UPDATE",f.initial.Scope);e!=nil{lock.Rollback();t.Fatal(e)}
+ result:=a.admit(ctx,"work");if e=lock.Rollback();e!=nil{t.Fatal(e)}
+ if result!=c074Rejected{t.Fatal("lock timeout not rejected before commit",result)}
+ var after int;if e=f.admin.QueryRowContext(ctx,"SELECT used FROM compliance_capacity WHERE scope=$1 AND lane='work'",f.initial.Scope).Scan(&after);e!=nil||after!=used{t.Fatal("precommit rejection charged budget",after,used,e)}
  // Fill any remaining window budget; no deterministic failure is rerun.
  for used<120{if a.Admit(ctx,"work")!=nil{t.Fatal("serial rate budget unexpectedly unavailable")};used++}
  if b.Admit(ctx,"work")==nil||a.Admit(ctx,"attacker-selected-lane")==nil{t.Fatal("rate or cardinality bypass")}

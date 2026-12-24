@@ -1,0 +1,292 @@
+{
+  "schema": "420compliance-comp-r13-acceptance/v1",
+  "milestone": "COMP-R13",
+  "status": "QUALIFIED_CONTROLLED_REPOSITORY_SECURITY_SCOPE_PENDING_MERGE",
+  "scope": "CONTROLLED_REPOSITORY_SECURITY_PRIVACY_CONCURRENCY_SUPPLY_CHAIN",
+  "qualified_sha": "492eaee8feb8c4ac008e229343333cc32d4a5d22",
+  "criteria": [
+    {
+      "id": "R13-Q01",
+      "criterion": "Unauthorized evaluation, review and publication",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC051VersionedAPIAndSDKSecurity; TestC065IndependentReviewNegativeBoundary; TestC066OperatorDashboardHaltAndFailClosed"
+    },
+    {
+      "id": "R13-Q02",
+      "criterion": "Reviewer impersonation and self-approval",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC042ReviewerQualificationDelegationMFAAndInvalidation; TestR07IdentityAssuranceAndSeparation; TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing"
+    },
+    {
+      "id": "R13-Q03",
+      "criterion": "Forged credential and policy evidence",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC0310AdversarialCrossLayer; TestR06FinalIssuanceRechecks; TestR05RuntimeRuleBindingAndExpiry"
+    },
+    {
+      "id": "R13-Q04",
+      "criterion": "Cross-tenant and cross-jurisdiction isolation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR06ExactWireRecoveryAndScope; TestR05TemporalJurisdictionAndMandatoryEvidence; TestC071PostgreSQLProductionStorage; TestR06PostgreSQLChallengeCrossInstanceAndPrivilege"
+    },
+    {
+      "id": "R13-Q05",
+      "criterion": "Signature and digest substitution",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR04ProvenanceTamperingReplayAndAI; TestR08CanonicalServiceEvidence; TestC071AuthenticatedEncryptionBoundaries"
+    },
+    {
+      "id": "R13-Q06",
+      "criterion": "Replay, expiry and rollback",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR06PostgreSQLChallengeCrossInstanceAndPrivilege; TestR05PublicationRaceAndCorrectionHistory; TestC072DurableJobsLeaseFencing; TestR03OperationalCompositionAndIndependentRecovery"
+    },
+    {
+      "id": "R13-Q07",
+      "criterion": "Concurrent policy activation and revocation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR05ConfiguredRuntimeAndPublicationRace; TestC038PostgreSQLMultiInstance; TestC072AtomicActivationOutboxAndHalt; TestC075AtomicRollbackAndGrantRevocation"
+    },
+    {
+      "id": "R13-Q08",
+      "criterion": "Source poisoning and malicious AI proposals",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR04ProvenanceTamperingReplayAndAI; TestR04SSRFResourceAndQueueBoundaries; TestAIProposalNeverAuthorizesPolicy"
+    },
+    {
+      "id": "R13-Q09",
+      "criterion": "Service discovery manipulation",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestR08CanonicalServiceEvidence; TestR03OperationalCompositionAndIndependentRecovery; TestR11StrictGoAuthentication"
+    },
+    {
+      "id": "R13-Q10",
+      "criterion": "Secret and personal-information leakage",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC071AuthenticatedEncryptionBoundaries; TestC071PostgreSQLProductionStorage; TestC067AuditorHTTPAuthorizationAndCSRF; TestC075CaseLimitedEvidenceAndPostLogRevalidation; TestC077CompleteMonitoringAndAdversarial"
+    },
+    {
+      "id": "R13-Q11",
+      "criterion": "Queue saturation, resource exhaustion and denial of service",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC074AdmissionCommitOutcome; TestC074DistributedRateAndCapacity; TestC074NetworkPostgreSQLSoak; TestC074HTTPOverloadAndRecovery; TestC074BodyResponseTimeoutAndOutage; TestC074QueueBackpressureAndAtomicOutbox; TestR03DatabaseAvailabilityAndInterruptedCollection"
+    },
+    {
+      "id": "R13-Q12",
+      "criterion": "Privacy retention, erasure and legal holds",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "TestC075SignedPolicyAndOwnershipBoundaries; TestC075PostgreSQLRetentionHoldsAndPurge; TestC075AtomicRollbackAndGrantRevocation; TestC075BoundedDeletionScheduler"
+    },
+    {
+      "id": "R13-Q13",
+      "criterion": "Go toolchain, dependency integrity and vulnerability scans",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Go 1.27.5 checksum; root/strict module verification; govulncheck v1.11.0 source and actual runtime/recovery binaries; no reported vulnerabilities"
+    },
+    {
+      "id": "R13-Q14",
+      "criterion": "JavaScript dependencies, pinned Actions, image scan and inventory",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Retained npm audit zero findings; current pinned Actions inventory; Grype 0.119.0 actual scratch image scan zero matches; runtime/recovery module inventory"
+    },
+    {
+      "id": "R13-Q15",
+      "criterion": "Evidence provenance, retention and independent readback",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Two original ZIPs, 62 internal checksums, two outer SHA-256 digests and remote Git blob checks verified by archival workflow 51483703672"
+    }
+  ],
+  "qualification": {
+    "race_enabled": true,
+    "strict_postgres": true,
+    "distinct_top_level": 40,
+    "retained_tests": [
+      "TestAIProposalNeverAuthorizesPolicy",
+      "TestC0310AdversarialCrossLayer",
+      "TestC038PostgreSQLMultiInstance",
+      "TestC042ReviewerQualificationDelegationMFAAndInvalidation",
+      "TestC051VersionedAPIAndSDKSecurity",
+      "TestC064AuthorWorkspaceSecurityAndEditing",
+      "TestC065IndependentReviewNegativeBoundary",
+      "TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing",
+      "TestC066OperatorDashboardHaltAndFailClosed",
+      "TestC067AuditorHTTPAuthorizationAndCSRF",
+      "TestC071AuthenticatedEncryptionBoundaries",
+      "TestC071PostgreSQLProductionStorage",
+      "TestC072AtomicActivationOutboxAndHalt",
+      "TestC072DurableJobsLeaseFencing",
+      "TestC074BodyResponseTimeoutAndOutage",
+      "TestC074HTTPOverloadAndRecovery",
+      "TestC074QueueBackpressureAndAtomicOutbox",
+      "TestC075AtomicRollbackAndGrantRevocation",
+      "TestC075BoundedDeletionScheduler",
+      "TestC075CaseLimitedEvidenceAndPostLogRevalidation",
+      "TestC075PostgreSQLRetentionHoldsAndPurge",
+      "TestC075SignedPolicyAndOwnershipBoundaries",
+      "TestC077CompleteMonitoringAndAdversarial",
+      "TestR04ProvenanceTamperingReplayAndAI",
+      "TestR04SSRFResourceAndQueueBoundaries",
+      "TestR05PublicationRaceAndCorrectionHistory",
+      "TestR05RuntimeRuleBindingAndExpiry",
+      "TestR05TemporalJurisdictionAndMandatoryEvidence",
+      "TestR06ExactWireRecoveryAndScope",
+      "TestR06FinalIssuanceRechecks",
+      "TestR06PostgreSQLChallengeCrossInstanceAndPrivilege",
+      "TestR07IdentityAssuranceAndSeparation",
+      "TestR08CanonicalServiceEvidence",
+      "TestR11StrictGoAuthentication"
+    ],
+    "corrective_tests": [
+      "TestC074AdmissionCommitOutcome",
+      "TestC074DistributedRateAndCapacity",
+      "TestC074NetworkPostgreSQLSoak",
+      "TestR03DatabaseAvailabilityAndInterruptedCollection",
+      "TestR03OperationalCompositionAndIndependentRecovery",
+      "TestR05ConfiguredRuntimeAndPublicationRace"
+    ],
+    "required_failed": 0,
+    "required_skipped": 0,
+    "initial_failure": {
+      "run": 51479710412,
+      "test": "TestC074DistributedRateAndCapacity",
+      "confirmed": 7,
+      "durable_debits": 8,
+      "disposition": "Corrected admission outcome accounting. Lost commit acknowledgement is consistent with observation but historical transaction outcome cannot be proved."
+    },
+    "corrective_accounting": {
+      "attempts": 160,
+      "confirmed": 8,
+      "charged_denied": 0,
+      "indeterminate": 0,
+      "rejected": 152,
+      "durable_debits": 8,
+      "discrepancies": 0
+    },
+    "supply_chain": {
+      "toolchain": "go1.27.5",
+      "toolchain_linux_amd64_sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+      "govulncheck": "v1.11.0",
+      "grype": "0.119.0",
+      "root_and_strict_module_integrity": "PASS",
+      "source_and_release_binary_scans": "PASS_NO_REPORTED_VULNERABILITIES",
+      "image_scan": "PASS_ZERO_MATCHES",
+      "javascript": "RETAINED_51479710412_ZERO_AUDIT_FINDINGS",
+      "action_pins": "PASS",
+      "software_inventory": "ARCHIVED",
+      "scope_limit": "Point-in-time scan evidence; no guarantee against unknown vulnerabilities or independently deployed infrastructure."
+    },
+    "archive": {
+      "commit": "95b7886610e77f355945a1ce9f63b0334d7f823d",
+      "path": "qualification/comp-r13",
+      "retention_run": 51483703672,
+      "retention_job": 159104569640,
+      "internal_checksums": 62,
+      "outer_checksums": 2,
+      "independent_repository_readback": "ALL_TWO_SHA256_AND_GIT_BLOB_MATCH",
+      "artifacts": [
+        {
+          "run": 51479710412,
+          "artifact": 17723513924,
+          "path": "51479710412.zip",
+          "source": "ace76b94bec0a0250d42985c0e44c1d1fc9ee395",
+          "workflow_conclusion": "failure",
+          "sha256": "042d8ac389e8ce7788460646ee8dbd72d1de032cd65635e1eac2b74ad4a5d129",
+          "bytes": 45635,
+          "internal_checksums": 31,
+          "passed": [
+            "TestAIProposalNeverAuthorizesPolicy",
+            "TestC0310AdversarialCrossLayer",
+            "TestC038PostgreSQLMultiInstance",
+            "TestC042ReviewerQualificationDelegationMFAAndInvalidation",
+            "TestC051VersionedAPIAndSDKSecurity",
+            "TestC064AuthorWorkspaceSecurityAndEditing",
+            "TestC065IndependentReviewNegativeBoundary",
+            "TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing",
+            "TestC066OperatorDashboardHaltAndFailClosed",
+            "TestC067AuditorHTTPAuthorizationAndCSRF",
+            "TestC071AuthenticatedEncryptionBoundaries",
+            "TestC071PostgreSQLProductionStorage",
+            "TestC072AtomicActivationOutboxAndHalt",
+            "TestC072DurableJobsLeaseFencing",
+            "TestC074BodyResponseTimeoutAndOutage",
+            "TestC074HTTPOverloadAndRecovery",
+            "TestC074NetworkPostgreSQLSoak",
+            "TestC074QueueBackpressureAndAtomicOutbox",
+            "TestC075AtomicRollbackAndGrantRevocation",
+            "TestC075BoundedDeletionScheduler",
+            "TestC075CaseLimitedEvidenceAndPostLogRevalidation",
+            "TestC075PostgreSQLRetentionHoldsAndPurge",
+            "TestC075SignedPolicyAndOwnershipBoundaries",
+            "TestC077CompleteMonitoringAndAdversarial",
+            "TestR03DatabaseAvailabilityAndInterruptedCollection",
+            "TestR03OperationalCompositionAndIndependentRecovery",
+            "TestR04ProvenanceTamperingReplayAndAI",
+            "TestR04SSRFResourceAndQueueBoundaries",
+            "TestR05ConfiguredRuntimeAndPublicationRace",
+            "TestR05PublicationRaceAndCorrectionHistory",
+            "TestR05RuntimeRuleBindingAndExpiry",
+            "TestR05TemporalJurisdictionAndMandatoryEvidence",
+            "TestR06ExactWireRecoveryAndScope",
+            "TestR06FinalIssuanceRechecks",
+            "TestR06PostgreSQLChallengeCrossInstanceAndPrivilege",
+            "TestR07IdentityAssuranceAndSeparation",
+            "TestR08CanonicalServiceEvidence",
+            "TestR11StrictGoAuthentication"
+          ],
+          "failed": [
+            "TestC074DistributedRateAndCapacity"
+          ],
+          "git_blob": "ddbbc0e80746f103ab9a419f00ab9741b28307aa"
+        },
+        {
+          "run": 51483575618,
+          "artifact": 17725913532,
+          "path": "51483575618.zip",
+          "source": "492eaee8feb8c4ac008e229343333cc32d4a5d22",
+          "workflow_conclusion": "success",
+          "sha256": "9a62b7b970826369e826904efa3397d9e194612bc792c416e8dda8aa0f1bfb81",
+          "bytes": 27563,
+          "internal_checksums": 31,
+          "passed": [
+            "TestC074AdmissionCommitOutcome",
+            "TestC074DistributedRateAndCapacity",
+            "TestC074NetworkPostgreSQLSoak",
+            "TestR03DatabaseAvailabilityAndInterruptedCollection",
+            "TestR03OperationalCompositionAndIndependentRecovery",
+            "TestR05ConfiguredRuntimeAndPublicationRace"
+          ],
+          "failed": [],
+          "git_blob": "20975c4a52caee267ac5de83c1ef6fe0affb858b"
+        }
+      ],
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "boundaries": {
+    "independent_security_review": "OPEN_C09.9",
+    "legal_review": "OPEN_C09.9",
+    "actual_external_identity_signing_source_providers": "OPEN_C09.3_C09.4_C09.5",
+    "deployed_consumers_and_adversarial_tests": "OPEN_C09.6_C09.7",
+    "manual_accessibility_capacity_full_disaster_recovery": "OPEN_C09.8",
+    "external_c09_c10": "OPEN",
+    "production_enabled": false,
+    "policy_activation": false
+  },
+  "ci": {
+    "qualification_runs": [
+      51479710412,
+      51483575618
+    ],
+    "archive_only_run": 51483703672,
+    "manual_dispatches": 0,
+    "unaffected_tests_reused": 34,
+    "archive_security_job": "SKIPPED"
+  },
+  "closeout": {
+    "disposition": "QUALIFIED_PENDING_MERGE",
+    "next_milestone": "COMP-R14",
+    "production_release": false,
+    "reconciled_main": "46388ca4db300b678bff61ee1fbdff212b3f5435",
+    "preserved_qualified_branch_files": 8
+  }
+}

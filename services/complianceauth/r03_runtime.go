@@ -5,6 +5,7 @@ import (
  "crypto/ed25519"
  "crypto/tls"
  "crypto/x509"
+ "database/sql"
  "errors"
  "io"
  "net"
@@ -196,13 +197,15 @@ type R03Runtime struct{
  operations C066Operations
  workers *r03Workers
  closing atomic.Bool
- slots chan struct{}
+ slots,recoverySlots,readinessSlots chan struct{}
+ capacityDB *sql.DB
+ admission C074Admission
  closeOnce sync.Once
 }
 func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
  if ctx==nil||ctx.Err()!=nil||c.Validate()!=nil{return nil,ErrR03Config}
  assets,e:=r03Assets(c.PublicDirectory);if e!=nil{return nil,e}
- r:=&R03Runtime{cfg:c,assets:assets,slots:make(chan struct{},32)}
+ r:=&R03Runtime{cfg:c,assets:assets,slots:make(chan struct{},16),recoverySlots:make(chan struct{},2),readinessSlots:make(chan struct{},2)}
  if c.TLSCertificate!=""{cert,e:=tls.LoadX509KeyPair(c.TLSCertificate,c.TLSKey);if e!=nil||len(cert.Certificate)==0{return nil,ErrR03Config};leaf,e:=x509.ParseCertificate(cert.Certificate[0]);if e!=nil||time.Now().Before(leaf.NotBefore)||!time.Now().Before(leaf.NotAfter){return nil,ErrR03Config};if c.Mode=="operational"{u,_:=url.Parse(c.Origin);if leaf.VerifyHostname(u.Hostname())!=nil{return nil,ErrR03Config}}}
  if c.Mode=="public-only"{return r,nil}
  defer func(){if err!=nil{r.Close()}}()
@@ -216,6 +219,12 @@ func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
  publisher:=SignedIndependentPublicationAuthority{TrustedReviewerKeys:map[string]ed25519.PublicKey{o.ReviewerKeyID:ed25519.PublicKey(o.ReviewerPublicKey)},Provider:r.broker,Clock:func()time.Time{return time.Now().UTC()}}
  r.rt,e=OpenC072ProductionRuntime(ctx,credentials.DatabaseDSN,o.Scope,controlScope("production",o.Scope.Domain,o.Scope.Jurisdiction),cipher,publisher);if e!=nil{return nil,ErrR03Dependency}
  r.rt.Durable.Identity=r03BoundIdentity{r.managed,Digest([]byte(credentials.DatabaseDSN))};r.broker.durable=r.rt.Durable
+ // Admission holds advisory locks on a separate pool, never the request storage pool.
+ capacity,e:=OpenPostgreSQLPublicationStore(credentials.DatabaseDSN);if e!=nil{return nil,ErrR03Dependency}
+ r.capacityDB=capacity.DB;r.capacityDB.SetMaxOpenConns(20);r.capacityDB.SetMaxIdleConns(2)
+ var capacityRows int
+ if c071RuntimeBinding(ctx,r.capacityDB,o.Scope,r.rt.Durable.PublicationScope)!=nil||r.capacityDB.QueryRowContext(ctx,"SELECT count(*) FROM public.compliance_capacity WHERE scope=$1",r.rt.Durable.PublicationScope).Scan(&capacityRows)!=nil||capacityRows!=2{return nil,ErrR03Dependency}
+ r.admission=C074RateStore{DB:r.capacityDB,Scope:r.rt.Durable.PublicationScope,Identity:r.rt.Durable.Identity}
  r.control=NewPublicationControl();r.control.ExternalKeys=r.managed
  // Never silently switch to an unencrypted or unbound store.
  if r.rt.Durable==nil||r.rt.Durable.Cipher==nil||r.rt.Durable.Identity==nil{return nil,ErrR03Dependency}
@@ -260,7 +269,7 @@ func OpenR03Runtime(ctx context.Context,c R03Config)(out *R03Runtime,err error){
  r.workers,e=newR03Workers(r);if e!=nil{return nil,e}
  return r,nil
 }
-func(r *R03Runtime)Close(){if r==nil{return};r.closeOnce.Do(func(){r.closing.Store(true);if r.gate!=nil{r.gate.external.DB.Close()};if r.rt!=nil{r.rt.Close()};if r.managed!=nil{r.managed.Close()};if r.authority!=nil{r.authority.Close()}})}
+func(r *R03Runtime)Close(){if r==nil{return};r.closeOnce.Do(func(){r.closing.Store(true);if r.capacityDB!=nil{r.capacityDB.Close()};if r.gate!=nil{r.gate.external.DB.Close()};if r.rt!=nil{r.rt.Close()};if r.managed!=nil{r.managed.Close()};if r.authority!=nil{r.authority.Close()}})}
 func(r *R03Runtime)ready(ctx context.Context)bool{
  if r.closing.Load(){return false};if r.cfg.Mode=="public-only"{return true}
  if r.gate==nil||r.rt.Store.DB.PingContext(ctx)!=nil||r.broker.verify(ctx,"runtime-readiness",struct{Version string}{"COMP-R03/v1"})!=nil{return false}
@@ -271,7 +280,10 @@ func(r *R03Runtime) ServeHTTP(w http.ResponseWriter,q *http.Request){
  if q.URL.RawPath!=""{c051Fail(w,400);return}
  if q.URL.Path=="/health/live"||q.URL.Path=="/health/ready"{
   if q.Method!="GET"{c051Fail(w,405);return}
-  ready:=true;if q.URL.Path=="/health/ready"{ctx,cancel:=context.WithTimeout(q.Context(),10*time.Second);defer cancel();ready=r.ready(ctx)}
+  ready:=true;if q.URL.Path=="/health/ready"{
+   if r.cfg.Mode=="operational"{select{case r.readinessSlots<-struct{}{}:defer func(){<-r.readinessSlots}();default:c051Fail(w,503);return}}
+   ctx,cancel:=context.WithTimeout(q.Context(),10*time.Second);defer cancel();ready=r.ready(ctx)
+  }
   code:=200;if !ready{code=503};c051JSON(w,code,struct{Ready bool;Mode string;Operational bool}{ready,r.cfg.Mode,r.cfg.Mode=="operational"&&q.URL.Path=="/health/ready"&&ready});return
  }
  if a,ok:=r.assets[q.URL.Path];ok{
@@ -283,8 +295,15 @@ func(r *R03Runtime) ServeHTTP(w http.ResponseWriter,q *http.Request){
  if r.cfg.Mode!="operational"||r.closing.Load(){c051Fail(w,503);return}
  if q.TLS==nil{c051Fail(w,403);return}
  origin,_:=url.Parse(r.cfg.Origin);if q.Host!=origin.Host{c051Fail(w,403);return}
- select{case r.slots<-struct{}{}:defer func(){<-r.slots}();default:c051Fail(w,503);return}
+ lane,slots:="work",r.slots;if c074Recovery(q){lane,slots="recovery",r.recoverySlots}
+ overload:=func(){w.Header().Set("Retry-After","1");c051Fail(w,503)}
+ select{case slots<-struct{}{}:defer func(){<-slots}();default:overload();return}
  ctx,cancel:=context.WithTimeout(q.Context(),35*time.Second);defer cancel();q=q.WithContext(ctx)
+ if q.ContentLength>C071MaxPrivateBytes{c051Fail(w,413);return}
+ if q.Body!=nil{q.Body=http.MaxBytesReader(w,q.Body,C071MaxPrivateBytes)}
+ if r.admission==nil{overload();return}
+ release,e:=r.admission.Acquire(ctx,lane);if e!=nil||release==nil{overload();return};defer release()
+ if ctx.Err()!=nil{overload();return}
  if strings.HasPrefix(q.URL.Path,"/private/")||strings.HasPrefix(q.URL.Path,"/api/v1/author/")||strings.HasPrefix(q.URL.Path,"/api/v1/review/")||strings.HasPrefix(q.URL.Path,"/api/v1/operator/")||strings.HasPrefix(q.URL.Path,"/api/v1/auditor/"){c064Headers(w)}
  // Do not allow private writes or reads from a restored, unreleased database.
  // The existing API also rechecks the gate at its authorization boundary.

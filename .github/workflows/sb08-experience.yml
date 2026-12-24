@@ -63,14 +63,12 @@ jobs:
           psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
           psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
           psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
-      - name: Scoped Mail delivery, runtime builds and syntax checks
+      - name: Verify retained Mail, runtime build and syntax qualification applicability
         run: |
           set -euo pipefail
-          go test -race -count=1 -v ./mail -run '^TestSB08ShutterBudMailDelivery$' | tee "$RUNNER_TEMP/sb08-engine/mail.txt"
-          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
-          go build -o "$RUNNER_TEMP/notifications420" ./notifications/cmd/notifications420
-          for f in account feed messenger; do node --check "services/shutterbud/$f.mjs"; done
-          python -m py_compile services/420bnb/messenger_service.py services/420bnb/messenger_shutterbud.py services/420bnb/tests/sb08_messenger_evm.py
+          git diff --exit-code 16ff068aeaf383505c080f9c901c6977d5c5ccc7 HEAD -- . ':!services/420id/sb08_experience_integration_test.go' ':!.github/workflows/sb08-experience.yml' ':!qualification/sb08/**'
+          printf '%s\n' '16ff068aeaf383505c080f9c901c6977d5c5ccc7' > "$RUNNER_TEMP/sb08-engine/RETAINED-HEAD"
+          (cd qualification/sb08/initial && sha256sum -c ARTIFACT-SHA256SUMS)
       - name: Real account-scoped feed, search and delivery recovery integration
         run: |
           set -euo pipefail

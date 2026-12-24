@@ -145,7 +145,7 @@ func TestSB08ActualSocialExperience(t *testing.T){
  same(ids(get(a,ep+"feed?mode=following")),p1)
  social(a,"follow",hb,200)
  same(ids(get(a,ep+"feed?mode=following")),p2,p1)
- first:=get(a,ep+"feed?mode=latest&limit=1");same(ids(first),p2);cursor:=first["next"].(string)
+ firstPage:=get(a,ep+"feed?mode=latest&limit=1");same(ids(firstPage),p2);cursor:=firstPage["next"].(string)
  p3:=create(b,"public","forest",nil)
  same(ids(get(a,ep+"feed?mode=latest&limit=1&cursor="+url.QueryEscape(cursor))),p1)
  want(call("GET",ep+"feed?mode=latest&limit=1&cursor="+url.QueryEscape(cursor),b,""),409)
@@ -159,7 +159,7 @@ func TestSB08ActualSocialExperience(t *testing.T){
  if rows:=list(a,ep+"accounts?q="+hb);len(rows)!=1||rows[0]["handle"]!=hb{t.Fatal("account search",rows)}
  // Current privacy applies even to a previously created pagination snapshot.
  prefs=get(a,ep+"preferences");prefs["excluded"]=[]string{};prefs["hidden"]=[]string{};send(a,"PUT",ep+"preferences",prefs,200)
- first=get(a,ep+"feed?mode=latest&limit=1");same(ids(first),p3);cursor=first["next"].(string)
+ firstPage=get(a,ep+"feed?mode=latest&limit=1");same(ids(firstPage),p3);cursor=firstPage["next"].(string)
  social(a,"mute",hb,200);same(ids(get(a,ep+"feed?mode=latest&cursor="+url.QueryEscape(cursor))),p1);social(a,"unmute",hb,200)
  want(call("GET",pub+"posts/"+private,a,""),404)
  // Notification delivery consent is independent of in-app state.

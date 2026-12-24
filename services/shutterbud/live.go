@@ -52,6 +52,7 @@ func(h *Handler) liveCreate(ctx context.Context,r *http.Request,actor string,in 
  wallet,e:=h.live.publisher(ctx,liveToken(r),actor,in.Ref,"");if e!=nil{return e}
  tx,e:=socialTx(ctx,h.db);if e!=nil{return e};defer tx.Rollback()
  if e=active(ctx,tx,actor);e!=nil{return e}
+ if e=execPub(ctx,tx,"UPDATE shutterbud.live_rooms SET state='expired',ended_at=clock_timestamp() WHERE state='live' AND (deadline<=clock_timestamp() OR heartbeat<=clock_timestamp()-interval '60 seconds')");e!=nil{return e}
  if existing,e:=liveGet(ctx,tx,in.Room);e==nil{if existing.Host==actor&&existing.Ref==in.Ref&&existing.Controller==wallet&&existing.Title==in.Title&&existing.Audience==in.Audience&&existing.Recording==in.Recording&&existing.Scoring==in.Scoring&&existing.Tip==in.Tip&&existing.State=="live"{return tx.Commit()};return errConflict}else if e!=sql.ErrNoRows{return e}
  var n int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.live_rooms WHERE state='live'").Scan(&n);e!=nil{return e};if n>=h.live.MaxRooms{return errDenied}
  if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.live_rooms WHERE NOT purged").Scan(&n);e!=nil{return e};if n>=32{return errDenied}

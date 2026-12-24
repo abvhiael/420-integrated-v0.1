@@ -38,7 +38,7 @@ func(c *LiveConfig) canonical(ctx context.Context,ref,wallet string,live bool)er
  if !rewardHash.MatchString(ref)||!rewardAddress.MatchString(wallet){return errDenied}
  var chain,code string;if c.chain.rpc(ctx,"eth_chainId",[]any{},&chain)!=nil||chain!=c.ChainID{return errDenied}
  genesis,e:=c.chain.block(ctx,"0x0");if e!=nil||genesis.Hash!=c.GenesisHash{return errDenied}
- var b rewardBlock;if c.chain.rpc(ctx,"eth_getBlockByNumber",[]any{"latest",false},&b)!=nil||!rewardQuantity.MatchString(b.Number)||!rewardHash.MatchString(b.Hash){return errDenied}
+ var b rewardBlock;var latest struct{Number,Hash,Timestamp string};if c.chain.rpc(ctx,"eth_getBlockByNumber",[]any{"latest",false},&latest)!=nil||!rewardQuantity.MatchString(latest.Number)||!rewardHash.MatchString(latest.Hash)||!rewardQuantity.MatchString(latest.Timestamp){return errDenied};b=rewardBlock{Number:latest.Number,Hash:latest.Hash};stamp:=rewardUint(latest.Timestamp);if !stamp.IsInt64()||stamp.Int64()<time.Now().Unix()-300||stamp.Int64()>time.Now().Unix()+60{return errDenied}
  if c.chain.rpc(ctx,"eth_getCode",[]any{c.Registry,map[string]any{"blockHash":b.Hash,"requireCanonical":true}},&code)!=nil||len(code)<4||!strings.HasPrefix(code,"0x"){return errDenied}
  bytes,e:=hex.DecodeString(code[2:]);if e!=nil{return errDenied};sum:=sha256.Sum256(bytes);if hex.EncodeToString(sum[:])!=c.RegistrySHA256{return errDenied}
  words,e:=c.chain.words(ctx,b,c.Registry,rewardSelector("streams(bytes32)"),ref);if e!=nil||len(words)!=8||rewardAddr(words[0])!=wallet||rewardUint(words[7]).Cmp(big.NewInt(1))!=0{return errDenied}

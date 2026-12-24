@@ -65,7 +65,13 @@ func TestSP9SeededEndurance(t *testing.T){
  for i:=start;i<start+count;i++{h,p,g,b,s,n:=sp9EnduranceMatch(t,i);hands+=h;plays+=p;good+=g;bad+=b;sets+=s;penalties+=n
   if (i-start+1)%100==0||i==start+count-1{runtime.GC();runtime.ReadMemStats(&after);if after.HeapAlloc>maxHeap{maxHeap=after.HeapAlloc};if after.HeapAlloc>baseline.HeapAlloc+32*1024*1024||runtime.NumGoroutine()>g0+4{t.Fatal("retained resource growth",after.HeapAlloc,baseline.HeapAlloc)};t.Logf("SP9 progress seeds=%d..%d hands=%d plays=%d heap=%d",start,i,hands,plays,after.HeapAlloc)}
  }
- if plays!=hands*52||good==0||bad==0||sets==0||penalties==0{t.Fatal("insufficient diverse scoring coverage")}
+ t.Logf("SP9 SEEDED COVERAGE good=%d bad=%d sets=%d penalties=%d",good,bad,sets,penalties)
+ if plays!=hands*52||good==0||bad==0||sets==0{t.Fatal("insufficient seeded scoring coverage")}
+ // The deliberately near-exact fixture bids need not accumulate ten bags.
+ // Cover the missing scoring branch with a separate actual complete match,
+ // without weakening any transition, settlement, restore or memory assertion.
+ supplemental:=sp9PenaltyFixture(t)
+ if supplemental<3||penalties+supplemental==0{t.Fatal("insufficient bag penalty coverage")}
  t.Logf("SP9 ENDURANCE PASS start=%d count=%d hands=%d plays=%d successfulNil=%d failedNil=%d sets=%d penalties=%d baselineHeap=%d maxRetainedHeap=%d finalHeap=%d elapsedMs=%d",start,count,hands,plays,good,bad,sets,penalties,baseline.HeapAlloc,maxHeap,after.HeapAlloc,time.Since(started).Milliseconds())
 }
 func TestSP9ComputerBoundaries(t *testing.T){

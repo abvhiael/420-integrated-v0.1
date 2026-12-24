@@ -207,6 +207,32 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
           print('SP-3.6 isolated Nil scope:',scoped)
           PY
+      - name: Classify exact SP-3.7 hand completion qualification
+        id: sp37
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os,re,subprocess
+          base,head=os.environ['BASE'],os.environ['HEAD']
+          scoped=False
+          allowed=set([".github/workflows/bong-goggles-web.yml","bong-goggles/web/core/spades-settlement.js","bong-goggles/web/core/spades-tabletop.js","bong-goggles/web/core/spades.css","bong-goggles/web/scripts/qualify-sp37-browser.mjs","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/spades-settlement.test.js","docs/games/classics/SP-3.7-HAND-COMPLETION.md","packages/spadesdeck/settlement.go","packages/spadesdeck/settlement_test.go"])
+          if os.environ['EVENT'] in ('push','pull_request') and all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):
+            try:
+              changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())
+              scoped=changed==allowed
+              if scoped:
+                p='bong-goggles/web/scripts/qualify-web.mjs'
+                scoped=subprocess.check_output(['git','rev-parse',base+':'+p],text=True).strip()=='0c46c1b975821a608fc2b4b090cf51f60db158be'
+                for p,expected in [["bong-goggles/web/core/spades-settlement.js","682620ea105aa94177ce7d4e8666781e302a4f18"],["bong-goggles/web/core/spades-tabletop.js","741d638b815180bae49a8dd6e5a7dcfc36a2726c"],["bong-goggles/web/core/spades.css","d8bb3cb6774634436525afbd4464b2194d17cc03"],["bong-goggles/web/scripts/qualify-sp37-browser.mjs","dc4e5f03a41355b2d188e477658c3a369e9737e4"],["bong-goggles/web/scripts/qualify-web.mjs","ac23158ff995ea6b07bab0b21592d7a7ded886d6"],["bong-goggles/web/test/spades-settlement.test.js","7ea2e4509df3b0b8e25b0963436cfbd4a1aecc41"],["docs/games/classics/SP-3.7-HAND-COMPLETION.md","a08da76e3e67a9d6eddee2612493f40cc9020823"],["packages/spadesdeck/settlement.go","0aae9d90c9e3260ed63d3bb40faf4575f45268e8"],["packages/spadesdeck/settlement_test.go","57b197bca7c6b94bb6a7322dbb896c8ccb6b7513"],["bong-goggles/web/core/spades-deck.js","391e20ab8d17c500054610bfd94f4dc7b177fee4"],["bong-goggles/web/core/spades-bidding.js","37d635b90fe4ecf05ce1435bd0fffd927dbee90d"],["bong-goggles/web/core/spades-trick.js","f7c2bcd3e00940c6e9145bbbc2a54f111fc68d58"],["bong-goggles/web/core/spades-score.js","ba132b955f843984508f191121357c2227ae5465"],["bong-goggles/web/core/spades-art.js","a504a06a65f62a3ad0c2e253e85e72339a7cae65"],["packages/spadesdeck/deck.go","0b043cbc5192b6dd2b5c76c356b6b32b88d0331e"],["packages/spadesdeck/bidding.go","14685b2f40e716ccec43e687e0153a3ebcd51424"],["packages/spadesdeck/trick.go","4c2ffe3a73a9b004d6b35bdd5219c502c27d67f7"],["packages/spadesdeck/score.go","8530ef9f8ce497366f35fc05d103e7adce2500a4"],["packages/spadesdeck/deck_test.go","23ce2227ff04a50d5d7aaae27998da7c76349bc5"],["packages/spadesdeck/trick_test.go","0122341c80e16b1a8116f82399731c318937018f"],["packages/spadesdeck/nil_test.go","5e2e10dd95537567883f38bc86ca65df4f49e1bc"],["docs/games/classics/spades/spades-v1-trick-vectors.json","f28523afbc18d881d32029ec9e98d887f0723cf6"],["docs/games/classics/spades/spades-v1-nil-vectors.json","546dce97ffcc6693771b1b20a54740fe1d7e0726"],["docs/games/classics/spades/partnership-spades-bonggoggles-v1.json","e845b791937c69aca42bb1a358f186f6b01b2b29"],["go.mod","e25640c23d70ab0ec75fda818b64cd799b26f8db"]]:
+                  scoped=scoped and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==expected
+            except (ValueError,subprocess.CalledProcessError):
+              scoped=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
+          print('SP-3.7 isolated hand completion scope:',scoped)
+          PY
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -219,11 +245,11 @@ jobs:
         working-directory: bong-goggles/web
         run: npm run check
       - name: Web unit tests
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         run: npm test
       - name: Public social feed HTTP route regression tests
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true'
         working-directory: services/bong-goggles-indexer-v1
         run: node --test test/publicFeedHttp.test.js
       - name: SP-1 runtime verifier regression
@@ -319,6 +345,23 @@ jobs:
         run: |
           set -euo pipefail
           go test -count=1 -v -run '^TestNil' ./packages/spadesdeck | tee qualification/sp3.6/go-nil.log
+      - name: SP-3.7 JavaScript settlement and affected tabletop regression
+        if: steps.sp37.outputs.isolated == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp3.7
+          git rev-parse HEAD > qualification/sp3.7/source-sha.txt
+          node --test bong-goggles/web/test/spades-settlement.test.js bong-goggles/web/test/spades-tabletop.test.js | tee qualification/sp3.7/js-settlement.log
+      - uses: actions/setup-go@v5
+        if: steps.sp37.outputs.isolated == 'true'
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: SP-3.7 Go settlement and original hand review
+        if: steps.sp37.outputs.isolated == 'true'
+        run: |
+          set -euo pipefail
+          go test -count=1 -v -run '^TestSettlement' ./packages/spadesdeck | tee qualification/sp3.7/go-settlement.log
       - name: Default web build (browser retry reconstructs previously qualified dist)
         if: steps.sp36.outputs.isolated != 'true'
         working-directory: bong-goggles/web
@@ -328,7 +371,7 @@ jobs:
           npm run build
           if [ "$SP2_RETRY" != true ]; then node scripts/verify-account-social-output.mjs disabled; fi
       - name: Explicit Cloudflare account-social activation build
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           BG_ACCOUNT_SOCIAL_ACTIVATION: "true"
@@ -338,7 +381,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: Main-branch Pages production activation build (dashboard variables absent)
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           CF_PAGES: "1"
@@ -479,5 +522,39 @@ jobs:
         with:
           name: sp36-nil-qualification
           path: qualification/sp3.6/
+          if-no-files-found: error
+          retention-days: 90
+      - name: SP-3.7 install isolated Chromium tooling
+        if: steps.sp37.outputs.isolated == 'true' && success()
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: SP-3.7 published automatic settlement modal and card review
+        if: steps.sp37.outputs.isolated == 'true' && success()
+        working-directory: bong-goggles/web
+        env:
+          SP37_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SP37_SHA"
+          node scripts/qualify-sp37-browser.mjs
+      - name: SP-3.7 qualification evidence and published module identity
+        if: steps.sp37.outputs.isolated == 'true' && success()
+        run: |
+          set -euo pipefail
+          for file in spades-settlement.js spades-tabletop.js spades.css; do
+            cmp "bong-goggles/web/core/$file" "bong-goggles/web/dist/core/$file"
+          done
+          sha256sum bong-goggles/web/core/spades-deck.js bong-goggles/web/core/spades-bidding.js bong-goggles/web/core/spades-trick.js bong-goggles/web/core/spades-score.js bong-goggles/web/core/spades-art.js packages/spadesdeck/deck.go packages/spadesdeck/bidding.go packages/spadesdeck/trick.go packages/spadesdeck/score.go packages/spadesdeck/deck_test.go packages/spadesdeck/trick_test.go packages/spadesdeck/nil_test.go docs/games/classics/spades/spades-v1-trick-vectors.json docs/games/classics/spades/spades-v1-nil-vectors.json docs/games/classics/spades/partnership-spades-bonggoggles-v1.json go.mod bong-goggles/web/core/spades-settlement.js bong-goggles/web/core/spades-tabletop.js bong-goggles/web/core/spades.css bong-goggles/web/scripts/qualify-sp37-browser.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/test/spades-settlement.test.js docs/games/classics/SP-3.7-HAND-COMPLETION.md packages/spadesdeck/settlement.go packages/spadesdeck/settlement_test.go bong-goggles/web/dist/core/spades-settlement.js bong-goggles/web/dist/core/spades-tabletop.js bong-goggles/web/dist/core/spades.css > qualification/sp3.7/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp3.7/SOURCE-SHA256SUMS
+          cd qualification/sp3.7
+          sha256sum source-sha.txt js-settlement.log go-settlement.log SOURCE-SHA256SUMS browser-report.json *.png > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: steps.sp37.outputs.isolated == 'true' && always()
+        with:
+          name: sp37-hand-completion-qualification
+          path: qualification/sp3.7/
           if-no-files-found: error
           retention-days: 90

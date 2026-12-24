@@ -87,3 +87,23 @@
 @keyframes sp-card-collect{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15);visibility:hidden}}
 .sp-reduced .sp-collection{display:none}
 @media(prefers-reduced-motion:reduce){.sp-collection{display:none}}
+
+/* SP-3.7 — review only the settled hand. Reflow without horizontal scroll. */
+.sp-dialog:has(.sp-settlement){width:min(94vw,880px);max-width:94vw;padding:clamp(10px,2vw,22px);overflow-x:hidden}
+.sp-settlement{min-width:0;overflow-wrap:anywhere}
+.sp-settlement nav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.sp-settlement nav button{flex:1 1 120px}
+.sp-settlement-scores,.sp-settlement-hands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sp-settlement-team,.sp-settlement-hands section,.sp-settlement-tricks li{min-width:0;background:#20150f;border:1px solid #a78752;border-radius:8px;padding:10px}
+.sp-settlement h3{margin:0 0 8px;font-size:1rem;color:#f5d798}
+.sp-settlement-team p,.sp-settlement-note{font-size:.85rem;margin:5px 0 10px}
+.sp-settlement-team dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:6px 8px;margin:0;font-size:.9rem}
+.sp-settlement-team dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:bold;overflow-wrap:anywhere}
+.sp-settlement-tricks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.sp-review-plays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.sp-review-plays figure{margin:0;min-width:0;padding:3px;border:1px solid transparent;border-radius:4px;text-align:center}
+.sp-review-plays figure.sp-review-winning{border-color:#b8df85;background:#345127}
+.sp-review-plays figcaption{font-size:.7rem;overflow-wrap:anywhere}
+.sp-review-cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.sp-review-cards .sp-card,.sp-review-plays .sp-card{width:100%;max-width:58px;height:auto;display:block;margin:auto}
+@media(max-width:600px){.sp-settlement-scores,.sp-settlement-hands,.sp-settlement-tricks{grid-template-columns:minmax(0,1fr)}.sp-settlement-team dl{font-size:.82rem}.sp-settlement nav button{flex:1 1 80px}.sp-settlement-team,.sp-settlement-hands section,.sp-settlement-tricks li{padding:8px}}

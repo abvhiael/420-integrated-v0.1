@@ -67,10 +67,10 @@ func(h *Handler) createStudioOrder(ctx context.Context,subject,offer string)(Stu
 // Premium content is served only through this method. Both finalized payment
 // and current refund/identity state must agree; no cached entitlement grants.
 func(h *Handler) premiumBody(ctx context.Context,subject,id string)(string,error){
- var owner,offer,body string;var allowed bool
- e:=h.db.QueryRowContext(ctx,`SELECT o.creator,o.id::text,x.body,x.enabled AND p.status='active' AND p.public AND shutterbud.can_view(o.creator,$2) AND shutterbud.can_interact($2,o.creator)
- FROM shutterbud.studio_premium x JOIN shutterbud.studio_offers o ON o.id=x.offer_id JOIN shutterbud.profiles p ON p.subject=o.creator WHERE x.id=$1`,id,subject).Scan(&owner,&offer,&body,&allowed)
- if e!=nil{return "",errDenied};if subject==owner{return body,nil};if !allowed||h.commerce==nil{return "",errDenied}
+ var owner,offer,body string;var allowed,enabled bool
+ e:=h.db.QueryRowContext(ctx,`SELECT o.creator,o.id::text,x.body,x.enabled,x.enabled AND p.status='active' AND p.public AND shutterbud.can_view(o.creator,$2) AND shutterbud.can_interact($2,o.creator)
+ FROM shutterbud.studio_premium x JOIN shutterbud.studio_offers o ON o.id=x.offer_id JOIN shutterbud.profiles p ON p.subject=o.creator WHERE x.id=$1`,id,subject).Scan(&owner,&offer,&body,&enabled,&allowed)
+ if e!=nil{return "",errDenied};if subject==owner&&enabled{return body,nil};if subject==owner{return "",errDenied};if !allowed||h.commerce==nil{return "",errDenied}
  c:=h.commerce;wallet,e:=c.wallet(ctx,subject);if e!=nil{return "",errDenied}
  final,e:=c.snapshot(ctx,"finalized");if e!=nil{return "",e};latest,e:=c.snapshot(ctx,"latest");if e!=nil{return "",e}
  rows,e:=h.db.QueryContext(ctx,"SELECT "+orderColumns+" FROM shutterbud.studio_orders WHERE buyer=$1 AND offer_id=$2 AND payer=$3 AND term_days=30 AND created_at>clock_timestamp()-interval '32 days' ORDER BY created_at DESC LIMIT 160",subject,offer,wallet);if e!=nil{return "",e}
@@ -109,7 +109,7 @@ func(h *Handler) serveCommerce(w http.ResponseWriter,r *http.Request,path,subjec
   reply(w,200,out);return
  }
  if strings.HasPrefix(path,"studio/premium/")&&r.Method=="GET"{
-  id:=strings.TrimPrefix(path,"studio/premium/");if !subjectRE.MatchString(id){deny(w,400);return};body,e:=h.premiumBody(ctx,subject,id);if e!=nil{pubError(w,e);return};reply(w,200,map[string]string{"disclosure":"Premium subscriber content","body":body});return
+  id:=strings.TrimPrefix(path,"studio/premium/");if !subjectRE.MatchString(id){deny(w,400);return};body,e:=h.premiumBody(ctx,subject,id);if e!=nil{if e==errDenied{deny(w,403)}else{deny(w,503)};return};reply(w,200,map[string]string{"disclosure":"Premium subscriber content","body":body});return
  }
  // Local cancellation/withdrawal must work even during Pay outages.
  if path=="studio/cancel"&&r.Method=="POST"{

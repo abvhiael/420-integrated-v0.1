@@ -348,7 +348,7 @@
     {
       "id": "HSM-AUD-002",
       "severity": "CRITICAL",
-      "status": "AUTHORITY_RECONCILIATION_IMPLEMENTED_PENDING_QUALIFICATION",
+      "status": "R02_AUTHORITY_ABI_QUALIFIED_REMAINING_BEHAVIOURAL_DRIFT_PER_MILESTONE",
       "description": "Contract/service/SDK and dependency drift; blob equality alone is not transitive qualification.",
       "owners": [
         "HSM-R02"
@@ -490,8 +490,23 @@
       "id": "HSM-R02",
       "title": "Canonical contract and dependency authorities",
       "scope": "Pin consumed ABI/version, Registry graph, Wallet, Pay, Market, Arbitration, Indexer and SDK; identify transitive drift; preserve frozen V1 and Genesis release gates.",
-      "status": "IMPLEMENTED_PENDING_FOCUSED_QUALIFICATION",
-      "qualification": "HSM-R02-AUTHORITY.json and dedicated exact-SHA authority workflow"
+      "status": "QUALIFIED_PENDING_ARCHIVE_AND_MERGE",
+      "qualification": {
+        "run": 51616600785,
+        "job": 159541749406,
+        "original_run": 51616227857,
+        "original_disposition": "failed harness cross-package Interface instance check; corrected test only",
+        "contracts": 17,
+        "import_closure_files": 47,
+        "abi_signatures": 73,
+        "service_tests": 30,
+        "wallet_tests": 35,
+        "sdk_tests": 5,
+        "failed": 0,
+        "evidence": "qualification/hsm-r02/",
+        "scope": "repository authority/ABI only; no live deployment or R03–R16 release qualification"
+      },
+      "qualified_sha": "26611f10778f0ecf087786e73a9d3ec0271afb4b"
     },
     {
       "id": "HSM-R03",

@@ -342,9 +342,24 @@
     }
   ],
   "qualification": {
-    "status": "PENDING_EXACT_CANDIDATE",
+    "status": "PASS_REPOSITORY_AUTHORITY_ABI",
     "workflow": ".github/workflows/hsm-r02-authority.yml",
     "scope": "17 direct consumed contract sources and their imports, ABI selector/input/output layouts, SDK encoder, source version/Genesis checks, service/Wallet authority tests",
-    "live_testnet": false
+    "live_testnet": false,
+    "qualified_sha": "26611f10778f0ecf087786e73a9d3ec0271afb4b",
+    "run": 51616600785,
+    "job": 159541749406,
+    "artifact": 17779758211,
+    "abi_signatures": 73,
+    "import_closure_files": 47,
+    "tests": {
+      "service": 30,
+      "wallet": 35,
+      "sdk": 5,
+      "total": 70,
+      "failed": 0,
+      "skipped": 0
+    },
+    "evidence": "qualification/hsm-r02/corrective/"
   }
 }

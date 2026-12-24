@@ -118,6 +118,12 @@ func main(){
  }else if os.Getenv("SOCIAL420_CLASSIC_ROOMS")!=""&&os.Getenv("SOCIAL420_CLASSIC_ROOMS")!="disabled"{
   log.Fatal("Unrecognized BC-0.5 room activation mode")
  }
+ spadesMode:=os.Getenv("SOCIAL420_SPADES_MODE")
+ switch spadesMode{case "", "disabled":case "restricted-acceptance":
+  ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
+  if e=handler.EnableSpades(ctx);e!=nil{done();log.Fatal("SP-6 Spades schema/grants or room authority unavailable")};done()
+ default:log.Fatal("Unrecognized SP-6 activation mode; production activation is separately gated")
+ }
  mahjongMode:=os.Getenv("SOCIAL420_MAHJONG_MODE")
  if e=authorizeMahjongMode(mahjongMode,os.Getenv("SOCIAL420_MAHJONG_RELEASE_AUTHORIZATION"),os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
  if mahjongMode=="restricted-acceptance"||mahjongMode=="production"{
@@ -294,6 +300,7 @@ func main(){
  server:=&http.Server{Addr:":"+port,Handler:mux,ReadHeaderTimeout:5*time.Second,
   ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16*1024}
  ctxServer,cancel:=signal.NotifyContext(context.Background(),syscall.SIGINT,syscall.SIGTERM);defer cancel()
+ if handler.Spades!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Spades.Sweep(ctx);e!=nil{log.Print("SP-6 work sweep unavailable")};done()}}}()}
  if handler.Mahjong!=nil{go func(){ticker:=time.NewTicker(time.Second);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Mahjong.Sweep(ctx);e!=nil{mahjongWorkerHealthy.Store(0);log.Print("MJ-10 work sweep unavailable")}else{mahjongWorkerHealthy.Store(time.Now().UnixNano())};done()}}}()}
  go func(){ticker:=time.NewTicker(time.Minute);defer ticker.Stop();for{
   select{case <-ctxServer.Done():return;case <-ticker.C:

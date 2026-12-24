@@ -1,0 +1,63 @@
+=== RUN   TestSP6AuthenticatedMatrix
+=== RUN   TestSP6AuthenticatedMatrix/[0]
+    sp6_integration_test.go:82: SP6 MATRIX PASS seats=[0] hands=16 humanCommands=239 botCommands=672 scores=[529 140]
+=== RUN   TestSP6AuthenticatedMatrix/[0_2]
+    sp6_integration_test.go:82: SP6 MATRIX PASS seats=[0 2] hands=6 humanCommands=173 botCommands=168 scores=[217 538]
+=== RUN   TestSP6AuthenticatedMatrix/[0_1]
+    sp6_integration_test.go:82: SP6 MATRIX PASS seats=[0 1] hands=17 humanCommands=492 botCommands=476 scores=[513 506]
+=== RUN   TestSP6AuthenticatedMatrix/[0_1_2]
+    sp6_integration_test.go:82: SP6 MATRIX PASS seats=[0 1 2] hands=6 humanCommands=257 botCommands=84 scores=[260 503]
+=== RUN   TestSP6AuthenticatedMatrix/[0_1_2_3]
+    sp6_integration_test.go:82: SP6 MATRIX PASS seats=[0 1 2 3] hands=9 humanCommands=512 botCommands=0 scores=[430 506]
+--- PASS: TestSP6AuthenticatedMatrix (121.95s)
+    --- PASS: TestSP6AuthenticatedMatrix/[0] (37.83s)
+    --- PASS: TestSP6AuthenticatedMatrix/[0_2] (12.12s)
+    --- PASS: TestSP6AuthenticatedMatrix/[0_1] (39.32s)
+    --- PASS: TestSP6AuthenticatedMatrix/[0_1_2] (12.65s)
+    --- PASS: TestSP6AuthenticatedMatrix/[0_1_2_3] (19.85s)
+=== RUN   TestSP6ColdRestart
+    sp6_integration_test.go:119: SP6 COLD RECOVERY PASS revision=2 interrupted bidding
+--- PASS: TestSP6ColdRestart (0.71s)
+=== RUN   TestSP6AuthenticatedBrowser
+2026/12/24 15:23:08 http: TLS handshake error from 127.0.0.1:57872: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:57886: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:57914: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:57934: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:57946: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:57898: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:57964: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:57928: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:57958: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:57984: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:58002: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:57974: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:58008: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:58000: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:58022: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:58030: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:58050: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:58038: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:58046: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:58064: remote error: tls: unknown certificate
+2026/12/24 15:23:09 http: TLS handshake error from 127.0.0.1:58114: remote error: tls: unknown certificate
+    sp6_integration_test.go:138: browser exit status 1
+        node:internal/modules/run_main:123
+            triggerUncaughtException(
+            ^
+        
+        locator.waitFor: Timeout 30000ms exceeded.
+        Call log:
+          - waiting for locator('[data-sp-tabletop][data-bound=true]') to be visible
+        
+            at /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp6-browser.mjs:13:37 {
+          name: 'TimeoutError'
+        }
+        
+        Node.js v22.23.5
+--- FAIL: TestSP6AuthenticatedBrowser (30.86s)
+=== RUN   TestSP6PrivateRoomConsent
+    sp6_integration_test.go:156: SP6 PRIVATE ROOM PASS invitations, partner seating, consent invalidation and start
+--- PASS: TestSP6PrivateRoomConsent (0.12s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/services/bong-goggles-account-social	153.666s
+FAIL

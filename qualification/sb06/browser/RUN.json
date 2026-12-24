@@ -1,0 +1,12 @@
+{
+  "run": 51469870606,
+  "job": 159056026646,
+  "head": "fb4e7205f266f19879e7a3720671a97ac58ffb2c",
+  "backend": "6454e40416ee5dbd66d3d2f6db0d225d4dad5eef",
+  "artifact": 17720282378,
+  "conclusion": "success",
+  "member_checksums": 4,
+  "original_zip_bytes": 1410,
+  "original_zip_sha256": "d88b0a3c8617578c3e80c3dfbb15795fcae5dac10899203617bc4d15f06957a4",
+  "preservation": "Original ZIP contains complete browser.txt including fixture-only TLS warnings."
+}

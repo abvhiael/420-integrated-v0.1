@@ -12,6 +12,7 @@ func(h *Handler)spadesHTTP(ctx context.Context,w http.ResponseWriter,r *http.Req
  }
  if r.URL.Path==base+"/rooms"&&r.Method=="GET"{v,e:=h.Rooms.ListSpades(ctx,viewer);if e!=nil{classicRoomError(w,e);return};writeJSON(w,200,map[string]any{"rooms":v});return}
  p:=strings.Split(strings.TrimPrefix(r.URL.Path,base+"/"),"/")
+ if h.spadesSocialHTTP(ctx,w,r,viewer,p){return}
  if len(p)==3&&p[0]=="rooms"&&uuid.MatchString(p[1])&&p[2]=="ready"{
   if r.Method=="GET"{v,e:=s.Ready(ctx,viewer,p[1]);if e!=nil{classicRoomError(w,e);return};writeJSON(w,200,map[string]any{"ready":v});return}
   if r.Method=="POST"{var a struct{ExpectedRevision int64 `json:"expectedRevision"`;Ready *bool `json:"ready"`};if strictJSON(r,&a)!=nil||a.Ready==nil{deny(w,400);return};v,e:=s.SetReady(ctx,viewer,p[1],a.ExpectedRevision,*a.Ready);if e!=nil{classicRoomError(w,e);return};writeJSON(w,200,map[string]any{"ready":v});return}

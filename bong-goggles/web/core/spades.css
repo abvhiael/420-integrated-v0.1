@@ -114,3 +114,9 @@ body.sp-local-page{margin:0;background:#25140f;color:#fff1d6}
 .sp-local-page [data-sp-save-status],.sp-local-page [data-sp-offline-status]{margin:0 auto;padding:8px;overflow-wrap:anywhere}
 
 .sp-fullscreen [data-sp-restart]{font:inherit;color:#fff1d6;background:#302016;border:1px solid #c59a50;border-radius:5px;padding:6px 12px;cursor:pointer}.sp-fullscreen [data-sp-save-status]{margin:0 0 4px}
+
+/* SP-7 persistent online social panels; local layout is unchanged. */
+.sp-online-score{display:contents}.sp-social{min-width:0;overflow-wrap:anywhere}.sp-social section{margin:8px 0}.sp-social ol{padding-left:24px;max-height:340px;overflow:auto}.sp-social [data-sp-match-history] ol{max-height:none}.sp-social form,.sp-social-actions{display:flex;flex-wrap:wrap;gap:4px}.sp-social input,.sp-social select{max-width:100%;min-width:0}.sp-social form input{flex:1}.sp-social dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}.sp-social dd{margin:0}.sp-social .sp-settlement-scores{grid-template-columns:1fr}.sp-social .sp-review-plays{flex-wrap:wrap}.sp-social .sp-card{max-width:100%;height:auto}
+
+/* SP-7 statistics labels must retain readable case rather than inherit uppercase game-detail captions. */
+.sp-social [data-sp-stats] dl{font-size:.9rem;line-height:1.4;column-gap:10px}.sp-social [data-sp-stats] dt{text-transform:none;letter-spacing:normal;color:#fff0cb;font-size:inherit}.sp-social [data-sp-stats] dd{font-size:inherit;color:#fff0cb}

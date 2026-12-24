@@ -1,0 +1,20 @@
+{
+  "id": 17784482503,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc4NDQ4MjUwMw==",
+  "name": "sp7-social-history-statistics-qualification",
+  "size_in_bytes": 711460,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17784482503",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17784482503/zip",
+  "expired": false,
+  "digest": "sha256:813475930a8240d29f66fc9a9a928468a06deaf0d60b8e751d212262e497d3ed",
+  "created_at": "2026-12-24T16:44:16Z",
+  "updated_at": "2026-12-24T16:44:16Z",
+  "expires_at": "2026-12-31T16:36:20Z",
+  "workflow_run": {
+    "id": 51626201347,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/spades-sp7-social",
+    "head_sha": "561d6105cab3fc0873e3df96c740fd8951b9e93d"
+  }
+}

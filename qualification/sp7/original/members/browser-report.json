@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "scenarios": [
+    "authenticated chat and reaction",
+    "all completed hands and trick review",
+    "verified share and rematch navigation"
+  ],
+  "errors": [],
+  "externalRequests": 0,
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await panel.locator('[data-sp-stats]').innerText()).includes('Mean absolute bid error'))\n",
+  "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await panel.locator('[data-sp-stats]').innerText()).includes('Mean absolute bid error'))\n\n    at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp7-browser.mjs:33:9",
+  "diagnostic": "Online SpadesOverview · Local play · Sign in with 420ID · RoomsSynchronized · server revision 456RulesSettingsFull screenLeave tableMatch viewNext display exampleExplore deal, trick, winner and collection states.You · match-completeYouBid: 1 · Tricks: 0You · onlinePlayer 2Bid: 2 · Tricks: 4Opponent · unknown · DealerPlayer 3Bid: 3 · Tricks: 4Partner · unknownPlayer 4Bid: 4 · Tricks: 5Opponent · unknown♠♠♠♠Spades brokenBidPlay cardSort handNext handHintTrick historyHand resultsScoreboardTeamScoreBagsYour team5188Opponents4166Current handOur bids1 + 3Their bids2 + 4Our tricks4Their tricks9Game detailsRoomAuthenticated online SpadesHand8Target500DealerPlayer 2Turn—Trick historyTrick 1 — Player 4 wonTrick 2 — Player 4 wonTrick 3 — Player 4 wonTrick 4 — Player 4 wonTrick 5 — Player 3 wonTrick 6 — Player 2 wonTrick 7 — Player 3 wonTrick 8 — Player 3 wonTrick 9 — Player 3 wonTrick 10 — Player 4 wonTrick 11 — Player 2 wonTrick 12 — Player 2 wonTrick 13 — Player 2 wonCompleted result shared. No private cards or player identities published.Room chatMember: SP-7 browser chat verification👍 1👍❤️😂👏♠️HideSendMatch historymatch-complete · 8 completed handsFinal score: 518 – 416 · Your partnership wonHand 1 · 71 – 50Hand 2 · 142 – 200Hand 3 · 203 – 260Hand 4 · 265 – 310Hand 5 · 347 – 260Hand 6 · 428 – 291Hand 7 · 478 – 353Hand 8 · 518 – 416Hand 1 · 13 completed tricksScoringCompleted tricksOriginal handsYou · 13 cards · Bid 4Player 2 · 13 cards · Bid 3Player 3 · 13 cards · Bid 3Player 4 · 13 cards · Bid 2Share completed result to BongGoggles feedOpen rematch roomRefresh historyMy Spades"
+}

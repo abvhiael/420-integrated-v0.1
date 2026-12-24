@@ -1,0 +1,20 @@
+{
+  "head": "8d691e1dac324dd7c82d5c1f741f5d430f33dc1b",
+  "auditedCommit": "afc02e2eb79bf624992541f230265e9ccb41fb0a",
+  "verifiedSourcePins": 50,
+  "ids": {
+    "serviceId": "0xd74b793f129bc6cb2150d7d7415ee8009e887f4fac6c03b47eb4b838d9d58bb6",
+    "rewardAppId": "0xf853af19b836ea756f48746e8dd6478f9cacfef8962e6e3f975320097cee1791",
+    "types": {
+      "PHOTO": "0xcb195860f35c5db7f09620793288eafb2ff0bd6b81f8f65bd99841a5abdd3a68",
+      "CAROUSEL": "0x73645cdb5f80c3c69c3e16fcbc536853fe176eabf9abb2b560c2108a87845cc5",
+      "REEL": "0xf297088d72a0bd46a1d32388bc42e7a63881978727b77c58dd8c95e78cc3d00f"
+    },
+    "authoritative": false,
+    "activationAllowed": false
+  },
+  "manifestFinancialCapabilitiesDisabled": true,
+  "referenceOnly": true,
+  "contractsDeployed": false,
+  "financialActivation": false
+}

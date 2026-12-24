@@ -1,0 +1,30 @@
+=== RUN   TestSB14ActualCommunities
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50018: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50032: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50076: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50078: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50042: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50106: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50066: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50094: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50056: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50176: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50204: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50220: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50212: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50242: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50252: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50226: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50258: remote error: tls: unknown certificate
+2026/12/24 16:50:13 http: TLS handshake error from 127.0.0.1:50260: remote error: tls: unknown certificate
+2026/12/24 16:50:14 http: TLS handshake error from 127.0.0.1:50292: remote error: tls: unknown certificate
+2026/12/24 16:50:14 http: TLS handshake error from 127.0.0.1:50294: remote error: tls: unknown certificate
+2026/12/24 16:50:14 http: TLS handshake error from 127.0.0.1:50310: remote error: tls: unknown certificate
+2026/12/24 16:50:14 http: TLS handshake error from 127.0.0.1:50312: remote error: tls: unknown certificate
+2026/12/24 16:50:14 http: TLS handshake error from 127.0.0.1:50324: remote error: tls: unknown certificate
+2026/12/24 16:50:14 http: TLS handshake error from 127.0.0.1:50328: remote error: tls: unknown certificate
+SB14 actual authenticated community browser passed
+    sb14_communities_integration_test.go:167: SB14 membership, all collection kinds, moderation, private media, public sharing, event and lifecycle PASS
+--- PASS: TestSB14ActualCommunities (3.64s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/420id	4.672s

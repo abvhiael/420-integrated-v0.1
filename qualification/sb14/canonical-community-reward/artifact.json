@@ -1,0 +1,20 @@
+{
+  "id": 17785826810,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc4NTgyNjgxMA==",
+  "name": "sb14-canonical-community-reward",
+  "size_in_bytes": 1726,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17785826810",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17785826810/zip",
+  "expired": false,
+  "digest": "sha256:7c76945518d11fe20e326cd6ca90f045fccd963ddc0b26404bd5ca0ca43bd73d",
+  "created_at": "2026-12-24T16:50:57Z",
+  "updated_at": "2026-12-24T16:50:57Z",
+  "expires_at": "2026-12-31T16:47:46Z",
+  "workflow_run": {
+    "id": 51628041357,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb14",
+    "head_sha": "207e18a60e8c0c8dd328659354913eb940f26c1e"
+  }
+}

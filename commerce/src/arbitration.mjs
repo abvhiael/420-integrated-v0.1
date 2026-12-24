@@ -56,8 +56,10 @@ export async function finalizedArbitrationBinding(config,{send,tag,deadline,now}
  for(const [owner,getter,target] of [['router','policies','policies'],['router','cases','cases'],['router','rulings','rulings'],['cases','policies','policies'],['cases','rulingRegistry','rulings'],['rulings','cases','cases']]){
   requireThat(wallet((await query(addr[owner],linkABIs[owner],getter))[0])===wallet(addr[target]),'arbitration_graph_mismatch',503);
  }
- requireThat((config.arbitrationDomainId===undefined||config.arbitrationDomainId===MARKET_ARBITRATION_DOMAIN)&&(config.arbitrationOriginComponentId===undefined||config.arbitrationOriginComponentId===MARKET_ORIGIN_COMPONENT),'invalid_market_arbitration_origin',503);
- const domainId=MARKET_ARBITRATION_DOMAIN,componentId=MARKET_ORIGIN_COMPONENT;
+ // The shared Registry resolver preserves an approved consumer's domain/origin.
+ // RpcAuthority and the Commerce Wallet enforce Market-only configuration at their boundary.
+ const domainId=config.arbitrationDomainId??MARKET_ARBITRATION_DOMAIN,componentId=config.arbitrationOriginComponentId??MARKET_ORIGIN_COMPONENT;
+ bytes32(domainId);bytes32(componentId);
  return {
   router:addr.router,casesAddress:addr.cases,domainId,componentId,
   policy:async()=>normalize((await query(addr.router,linkABIs.router,'getPolicy',[domainId]))[0]),

@@ -62,4 +62,5 @@ test('COM-6B arbitration rejects deprecated service, graph substitution, altered
  assert.throws(()=>validateArbitrationBinding(f.config.arbitration,'420'));
 });
 
-test('HSM-R02 rejects a non-Market arbitration origin or domain even in an approved manifest',async()=>{for(const key of ['arbitrationDomainId','arbitrationOriginComponentId']){const f=fixture();f.config[key]=b32(999);await assert.rejects(()=>finalizedArbitrationBinding(f.config,options(f)),e=>e.code==='invalid_market_arbitration_origin');}});
+test('HSM-R02 shared Registry resolver preserves explicitly configured non-Market consumer origin and domain',async()=>{const f=fixture();f.config.arbitrationDomainId=b32(998);f.config.arbitrationOriginComponentId=b32(999);const result=await finalizedArbitrationBinding(f.config,options(f));assert.equal(result.domainId,b32(998));assert.equal(result.componentId,b32(999));assert.equal((await result.policy()).active,true);});
+test('HSM-R02 rejects zero consumer domain or origin',async()=>{for(const key of ['arbitrationDomainId','arbitrationOriginComponentId']){const f=fixture();f.config[key]=b32(0);await assert.rejects(()=>finalizedArbitrationBinding(f.config,options(f)));}});

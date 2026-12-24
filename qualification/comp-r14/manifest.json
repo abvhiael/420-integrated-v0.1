@@ -1,5 +1,5 @@
 {
-  "scope": "COMP-R14 original deployment and packaging qualification; retained failure provenance; image archives are local Docker artifacts, not registry publication",
+  "scope": "COMP-R14 original and corrective qualification; exact retained runtime and corrected maintenance image artifacts; failures retained as failures; no registry publication",
   "artifacts": [
     {
       "run": 51499871556,
@@ -77,7 +77,49 @@
           "git_blob": "2fdd3ea75d77154c72855a185d851a06dad1f644"
         }
       ],
-      "details": {}
+      "details": {
+        "reproducible_context": true,
+        "container_lifecycle": "PASS",
+        "all_three_go_binary_scans": "NO_REPORTED_VULNERABILITIES",
+        "runtime_image": {
+          "id": "sha256:da3ac290d2a6ee02618fe4d71d1b1d0bee8c61ea73678334833d014c1700536f",
+          "vulnerability_matches": 0
+        },
+        "rejected_maintenance_image": {
+          "id": "sha256:a2f4fa9381f4121df90e7e263c399961898990ceefc41f3142fe4de24f53c4bd",
+          "high": 184,
+          "critical": 9,
+          "unique_high_critical_cves": 59
+        }
+      }
+    },
+    {
+      "run": 51503483993,
+      "artifact": 17735111990,
+      "source": "60af41e8c5728ca6114a90c44dfcce16adcfe76b",
+      "workflow_conclusion": "success",
+      "bytes": 30819220,
+      "sha256": "75263cff58d5244c0ecad5b55b27e4b65f7b4023736d2e7c96c86f34d12d9994",
+      "internal_checksums": 24,
+      "parts": [
+        {
+          "file": "51503483993.zip",
+          "bytes": 30819220,
+          "sha256": "75263cff58d5244c0ecad5b55b27e4b65f7b4023736d2e7c96c86f34d12d9994",
+          "git_blob": "943c535bcec06a422aed3459dd74054d66c16d9c"
+        }
+      ],
+      "details": {
+        "maintenance_image": {
+          "id": "sha256:71345d6e2bc844614ed36b5c284a74c097dac9550d49f7262272230edb7ce268",
+          "archive_sha256": "7ca4872d70f0e41bc1af147369c0b2119150bb08fa0b8623c3db8c5bb8e2d5d9",
+          "vulnerability_matches": 0,
+          "high_critical": 0
+        },
+        "client_apk_lock_sha256": "5cd4ff450b2681b89ce7efdcff275fc774a59c4f523882d4541f31fdfb8d16ba",
+        "native_client_tls_scram_dump_restore": "PASS",
+        "retained_exact_binary_hashes": "PASS"
+      }
     }
   ]
 }

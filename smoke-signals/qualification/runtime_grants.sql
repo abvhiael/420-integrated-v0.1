@@ -17,7 +17,7 @@ GRANT SELECT ON smoke_signals.sponsored_publications,smoke_signals.sponsored_adm
 GRANT SELECT,INSERT ON smoke_signals.sponsored_opt_in TO :"runtime_role";
 GRANT UPDATE(enabled,revision) ON smoke_signals.sponsored_opt_in TO :"runtime_role";
 GRANT SELECT,INSERT,DELETE ON smoke_signals.sponsored_observations TO :"runtime_role";
-GRANT UPDATE(finished_at) ON smoke_signals.sponsored_observations TO :"runtime_role";
+GRANT UPDATE(finished_at,common_engagement,review_commitment) ON smoke_signals.sponsored_observations TO :"runtime_role";
 GRANT SELECT,INSERT,DELETE ON smoke_signals.rich_content,smoke_signals.rich_uploads,smoke_signals.poll_votes TO :"runtime_role";
 GRANT UPDATE(title,article,warning,poll_options,poll_seconds) ON smoke_signals.rich_content TO :"runtime_role";
 GRANT UPDATE(received,content,thumbnail,content_sha,thumbnail_sha) ON smoke_signals.rich_uploads TO :"runtime_role";

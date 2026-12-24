@@ -37,7 +37,7 @@ export async function walletFor(config){
  const network=async()=>{const b=await wallet.request({method:"eth_getBlockByNumber",params:["0x0",false]});need(hash.test(config.genesisHash)&&b?.hash?.toLowerCase()===config.genesisHash);};await network();
  return {account,async send(intent){
  const current=await wallet.request({method:"eth_accounts"});need(current.length===1&&String(current[0]).toLowerCase()===account&&await wallet.request({method:"eth_chainId"})===config.chainId);
- await network();need([config.admission,config.distributor,config.campaignRegistry,config.pool].includes(intent.to));const code=await wallet.request({method:"eth_getCode",params:[intent.to,"latest"]});need(typeof code==="string"&&/^0x(?:[a-fA-F0-9]{2})+$/.test(code));const bytes=Uint8Array.from(code.slice(2).match(/../g).map(x=>parseInt(x,16)));const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");need(config.codeSHA256?.[intent.to]===digest);
+ await network();need([config.admission,config.distributor,config.campaignRegistry,config.pool,...(config.extraPinnedTargets||[])].includes(intent.to));const code=await wallet.request({method:"eth_getCode",params:[intent.to,"latest"]});need(typeof code==="string"&&/^0x(?:[a-fA-F0-9]{2})+$/.test(code));const bytes=Uint8Array.from(code.slice(2).match(/../g).map(x=>parseInt(x,16)));const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");need(config.codeSHA256?.[intent.to]===digest);
  const id=await wallet.request({method:"eth_sendTransaction",params:[{...intent,from:account,chainId:config.chainId}]});need(hash.test(String(id).toLowerCase()));return String(id).toLowerCase();
  }};
 }

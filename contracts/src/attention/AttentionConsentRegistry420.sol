@@ -54,6 +54,7 @@ contract AttentionConsentRegistry420 is I420System {
         emit CampaignConsentSet(account, campaignId, enabled, c.revision, policyHash);
     }
 
+    function globalChangedAt(address account) external view returns(uint256){return _globalChangedAt[account];}
     function globalConsent(address account) external view returns (Consent memory) { return _global[account]; }
     function campaignConsent(address account, bytes32 campaignId) external view returns (Consent memory) { return _campaign[account][campaignId]; }
 

@@ -25,3 +25,9 @@ CREATE TABLE IF NOT EXISTS smoke_signals.sponsored_observations(
  CHECK(finished_at IS NULL OR finished_at>=started_at+interval '15 seconds')
 );
 CREATE INDEX IF NOT EXISTS ss_sponsored_observation_subject ON smoke_signals.sponsored_observations(subject,started_at);
+
+-- SB-11 common reviewer-issued identity in governed shared mode. Existing
+-- observations are deliberately not backfilled with invented evidence.
+ALTER TABLE smoke_signals.sponsored_observations ADD COLUMN IF NOT EXISTS common_engagement text CHECK(common_engagement ~ '^0x[0-9a-f]{64}$');
+ALTER TABLE smoke_signals.sponsored_observations ADD COLUMN IF NOT EXISTS review_commitment text CHECK(review_commitment ~ '^0x[0-9a-f]{64}$');
+CREATE UNIQUE INDEX IF NOT EXISTS ss_sponsored_common_engagement ON smoke_signals.sponsored_observations(common_engagement) WHERE common_engagement IS NOT NULL;

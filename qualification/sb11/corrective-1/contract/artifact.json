@@ -1,0 +1,19 @@
+{
+  "id": 17778825300,
+  "name": "sb11-contract-evidence",
+  "size_in_bytes": 2566,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17778825300",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17778825300/zip",
+  "expired": false,
+  "created_at": "2026-12-24T15:03:02Z",
+  "expires_at": "2026-12-31T15:01:26Z",
+  "updated_at": "2026-12-24T15:03:02Z",
+  "digest": "sha256:030c43d8f91b83d3e9195dba02086b1f35829d30546b7aa8f46dfafe395f7fc6",
+  "workflow_run": {
+    "id": 51610278395,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb11",
+    "head_sha": "b77591ffdc4d1cec9791cbefc2c5bc1c408028e2"
+  }
+}

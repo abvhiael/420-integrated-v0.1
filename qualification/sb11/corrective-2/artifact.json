@@ -1,0 +1,19 @@
+{
+  "id": 17778556428,
+  "name": "sb11-canonical-http-evidence",
+  "size_in_bytes": 2181,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17778556428",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17778556428/zip",
+  "expired": false,
+  "created_at": "2026-12-24T15:09:02Z",
+  "expires_at": "2026-12-31T15:05:38Z",
+  "updated_at": "2026-12-24T15:09:02Z",
+  "digest": "sha256:fb7ab7e1f95337fc84d4c75d96800f6c00f102b9dc8c32969bc153c25496110d",
+  "workflow_run": {
+    "id": 51611003023,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb11",
+    "head_sha": "f43cea5c4bb035b85d6ad65732e0a0ff16d43e40"
+  }
+}

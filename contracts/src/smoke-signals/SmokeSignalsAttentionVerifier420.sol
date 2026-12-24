@@ -59,8 +59,8 @@ contract SmokeSignalsAttentionVerifier420 is SystemAccess {
         AttentionConsentRegistry420.Consent memory g=consent.globalConsent(account);
         AttentionConsentRegistry420.Consent memory s=consent.campaignConsent(account,id);
         (bytes32 subject,,bool enabled)=proofs.eligibility(id,account);
-        return !paused&&approved[id]&&c.verifier==address(this)&&c.sponsor!=account&&
-            !operators[account]&&!excluded[id][account]&&enabled&&subject!=0&&
+        return (!proofs.sharedReady()||proofs.managedVerifier(address(this)))&&!paused&&approved[id]&&c.verifier==address(this)&&c.sponsor!=account&&
+            !operators[account]&&!excluded[id][account]&&enabled&&subject!=0&&(!proofs.sharedReady()||proofs.independentlyAdmitted(id,account))&&
             appConsent[account].enabled&&g.enabled&&s.enabled&&s.revision!=0&&s.policyHash==c.audiencePolicyHash;
     }
     function ready(bytes32 id,address account) external view returns(bool){
@@ -68,7 +68,7 @@ contract SmokeSignalsAttentionVerifier420 is SystemAccess {
         CannaseurCampaignRegistry.Campaign memory c=campaigns.campaign(id);
         (bytes32 subject,,)=proofs.eligibility(id,account);
         AttentionTreasury.CampaignFunds memory f=campaigns.attentionTreasury().campaignFunds(id);
-        return !f.closed&&f.funded==c.declaredBudget&&f.paid+f.reserved+c.rewardPerUnit<=f.funded&&
+        return (!proofs.sharedReady()||proofs.sharedAvailable(id,subject,account))&&!f.closed&&f.funded==c.declaredBudget&&f.paid+f.reserved+c.rewardPerUnit<=f.funded&&
             (campaignLast[id][subject]==0||block.timestamp-campaignLast[id][subject]>=1 days)&&
             (campaignAccountLast[id][account]==0||block.timestamp-campaignAccountLast[id][account]>=1 days)&&
             _count(subjectRecent[subject])<3&&_count(accountRecent[account])<3;
@@ -82,11 +82,11 @@ contract SmokeSignalsAttentionVerifier420 is SystemAccess {
         (bytes32 registered,,)=proofs.eligibility(id,account);
         OptIn memory a=appConsent[account];
         AttentionConsentRegistry420.Consent memory g=consent.globalConsent(account);
-        if(registered!=subject||a.revision!=appRevision||g.revision!=globalRevision||observedAt<=a.changedAt||
+        if(registered!=subject||a.revision!=appRevision||g.revision!=globalRevision||observedAt<=a.changedAt||observedAt<=consent.globalChangedAt(account)||
            observedAt>block.timestamp||block.timestamp-observedAt>15 minutes||
            (campaignLast[id][subject]!=0&&block.timestamp-campaignLast[id][subject]<1 days)||
            (campaignAccountLast[id][account]!=0&&block.timestamp-campaignAccountLast[id][account]<1 days)||
-           _count(subjectRecent[subject])>=3||_count(accountRecent[account])>=3)revert Denied();
+           _count(subjectRecent[subject])>=3||_count(accountRecent[account])>=3||(proofs.sharedReady()&&!proofs.sharedAvailable(id,subject,account)))revert Denied();
         usedEngagement[engagement]=true;
         uint64 now_=uint64(block.timestamp);
         campaignLast[id][subject]=now_;campaignAccountLast[id][account]=now_;

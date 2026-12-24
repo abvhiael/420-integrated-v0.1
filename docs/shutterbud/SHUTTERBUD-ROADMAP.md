@@ -1,6 +1,6 @@
 # ShutterBud canonical roadmap
 
-Revision 1; SB-01 through SB-08 closure 2026-12-23; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
+Revision 1; SB-01 through SB-09 closure 2026-12-23; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
 
 | Phase | Scope | State |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Revision 1; SB-01 through SB-08 closure 2026-12-23; preserves the December 22 22
 | SB-06 | Stories and Reels | CLOSED — qualified, archived and integrated (restricted service) |
 | SB-07 | 420Media and 420Storage | CLOSED — qualified canonical repository integration, archived and integrated |
 | SB-08 | Feeds, discovery and communication | CLOSED — qualified repository integration, archived and integrated |
-| SB-09 | Attention economy and economic contract specification | QUALIFIED — archived; awaiting authorized merge and formal closure |
+| SB-09 | Attention economy and economic contract specification | CLOSED — owner-approved repository design freeze, qualified and integrated |
 | SB-10 | Creator contribution rewards | Pending |
 | SB-11 | Opt-in Cannaseur sponsored attention | Pending |
 | SB-12 | Creator Studio, analytics and monetization | Pending |
@@ -27,7 +27,7 @@ Revision 1; SB-01 through SB-08 closure 2026-12-23; preserves the December 22 22
 | SB-21 | Operational testnet deployment and qualification | Pending |
 | SB-22 | Post-Genesis production launch | Pending |
 
-SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-09 is the next implementation milestone. SB-01 exact-head evidence: ../../qualification/sb01/; run 51435523998.
+SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-10 is the next implementation milestone. SB-01 exact-head evidence: ../../qualification/sb01/; run 51435523998.
 
 SB-02 evidence: ../../qualification/sb02/; initial run 51440051010 (partial success, browser failed), corrective run 51441496099 (60/60 browser combinations), independent archive run 51442436701 (success).
 
@@ -43,4 +43,4 @@ SB-07 evidence: ../../qualification/sb07/; run 51473784331 passed scoped shared 
 
 SB-08 evidence: ../../qualification/sb08/; run 51480752799 failed integration fixture compilation after Mail and runtime/syntax checks passed. Corrective run 51483913530 passed actual social experience, affected SB-05/SB-06 regressions, canonical local Messenger lifecycle, and authenticated Chromium feed/search/filter/notice regression; prior passing evidence retained after source comparison. All three original ZIPs and 13 member checksums independently verified. Dedicated positive trending-gallery coverage remains a repository qualification gap; deployed owner routes, verified Mail consent directory, live Search/Notifications/Mail/Messenger, Wallet and device provisioning, and encrypted browser end-to-end remain SB-21 gates. No live activation.
 
-SB-09 evidence: ../../qualification/sb09/; run 51500286226, exact source 8d691e1dac324dd7c82d5c1f741f5d430f33dc1b, 169/169 reference cases passed, 50 source pins verified, four artifact member checksums and independent original ZIP readback verified. See SB-09-ECONOMICS.md. Specification design freeze candidate, no live approval or financial activation; shared original-work and sponsored admission changes are mandatory SB-10/SB-11 implementation scope. SB-10 begins after authorized integration of SB-09.
+SB-09 evidence: ../../qualification/sb09/; run 51500286226, exact source 8d691e1dac324dd7c82d5c1f741f5d430f33dc1b, 169/169 reference cases passed, 50 source pins verified, four artifact member checksums and independent original ZIP readback verified. See SB-09-ECONOMICS.md. Owner-approved repository design freeze, no live financial approval or activation; shared original-work and sponsored admission changes are mandatory SB-10/SB-11 implementation scope. SB-10 is next.

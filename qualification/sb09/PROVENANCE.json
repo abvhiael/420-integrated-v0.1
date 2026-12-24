@@ -22,5 +22,12 @@
   "implementationInvariantGroups": 18,
   "verification": "Original downloaded ZIP size, SHA-256, CRC, manifest coverage, exact HEAD, 4 member checksums and TAP results verified. Independent repository retrieval matched 4 original/extracted blob identities and original ZIP SHA-256.",
   "scope": "Inspection-only specification qualification. No deployed contract execution, live financial approval, registration, funding, settlement or activation.",
-  "disposition": "Qualified, awaiting authorized merge and formal closure."
+  "disposition": "Owner-approved repository specification; closed upon authorized integration.",
+  "repositoryApproval": {
+    "dateLocal": "2026-12-23",
+    "scope": "Repository economic specification, merge into main and formal SB-09 closure",
+    "qualifiedHead": "8d691e1dac324dd7c82d5c1f741f5d430f33dc1b",
+    "liveRatesOrBudgetsApproved": false,
+    "financialActivation": false
+  }
 }

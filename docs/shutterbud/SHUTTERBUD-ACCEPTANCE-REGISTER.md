@@ -247,3 +247,18 @@ Scope: repository qualification only. Bounded PNG/JPEG and WebM; video trim/cove
 
 
 Owner authorized merge and formal closure on 2026-12-24 via PR #1776. SB-13 closes upon integration within the documented repository qualification scope. Exact qualified implementation `2dfdd484e7e5f07d3220f30fd13d9adc3338c682`, original qualification run 51624740996 and independent archive readback run 51625488063 remain preserved. No implementation changes after qualification. SB-14 — Communities, galleries and cannabis culture — is next. Operational SB-21/SB-22 gates remain open.
+
+## SB-14 acceptance register — provisional
+
+Implementation committed to `feature/shutterbud-sb14`; candidate `207e18a60e8c0c8dd328659354913eb940f26c1e`. Scoped run 51628041357 in progress. No passing disposition before actual qualification evidence is verified.
+
+| ID | Qualification boundary | Required evidence |
+|---|---|---|
+| SB14-A | Public/restricted membership, owner/moderator authority | Actual scoped accounts, approval, ban/unban, privilege escalation denial |
+| SB14-B | Restricted media and moderation | Actual local and canonical media delivery, private-list isolation, revocation, audience-change guard |
+| SB14-C | Specialized collections | All eight types persisted; voluntary original contributions, joint projects, timed challenges and event RSVP |
+| SB14-D | Ecosystem activity sharing | Explicit consent, finalized public source validation, denied unverified activity, moderation |
+| SB14-E | Contribution eligibility and cross-application duplicate prevention | Actual canonical media/reward route, identical source and one request, preserved exact cross-app fingerprint qualification |
+| SB14-F | Browser, lifecycle and migration | Actual authenticated responsive browser, foreign denial, migration 011, restricted privileges and lifecycle |
+
+See [SB-14 communities specification](SB-14-COMMUNITIES.md). Operational activation remains separately gated.

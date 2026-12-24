@@ -17,7 +17,7 @@ Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 through SB-13 closure 
 | SB-11 | Opt-in Cannaseur sponsored attention | CLOSED — repository-qualified, archived and integrated within documented scope |
 | SB-12 | Creator Studio, analytics and monetization | CLOSED upon authorized integration — repository-qualified, archived and reconciled within documented scope |
 | SB-13 | The Darkroom and advanced creative tools | CLOSED upon authorized integration — repository-qualified and permanently archived |
-| SB-14 | Communities, galleries and cannabis culture | Pending |
+| SB-14 | Communities, galleries and cannabis culture | Implementation committed; scoped qualification in progress; not integrated |
 | SB-15 | Livestreaming and real-time creator engagement | Pending |
 | SB-16 | Moderation, trust, reputation and privacy | Pending |
 | SB-17 | Ecosystem integrations and application registration | Pending |

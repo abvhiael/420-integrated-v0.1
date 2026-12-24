@@ -54,7 +54,7 @@ func(c *SafetyConfig) reputation(ctx context.Context,subject string)(projection.
  if !rewardHash.MatchString(subject){return d,ErrInvalid}
  req,e:=http.NewRequestWithContext(ctx,"GET",c.ReputationOrigin+"/v1/reputation/CREATOR/"+c.ReputationSubjectType+"/"+subject+"/projection",nil);if e!=nil{return d,e}
  res,e:=c.client.Do(req);if e!=nil{return d,e};defer res.Body.Close();if res.StatusCode!=200||res.TLS==nil{return d,errDenied}
- b,e:=io.ReadAll(io.LimitReader(res.Body,65537));if e!=nil||len(b)>65536||json.Unmarshal(b,&d)!=nil||d.Validate()!=nil||d.Domain!=model.DomainCreator||d.Subject.Type!=c.ReputationSubjectType||d.Subject.ID!=subject||math.IsNaN(d.AverageRating)||math.IsInf(d.AverageRating,0)||d.AverageRating<0||d.AverageRating>5||d.UpdatedAt.IsZero()||d.UpdatedAt.After(time.Now().Add(time.Minute)){return d,errDenied};return d,nil
+ b,e:=io.ReadAll(io.LimitReader(res.Body,65537));if e!=nil||len(b)>65536||json.Unmarshal(b,&d)!=nil||d.Validate()!=nil||d.Domain!=model.DomainCreator||d.Subject.Type!=c.ReputationSubjectType||d.Subject.ID!=subject||math.IsNaN(d.AverageRating)||math.IsInf(d.AverageRating,0)||d.AverageRating<0||d.AverageRating>5||d.VisibleReviewCount>1000000000||d.VerifiedReviewCount>1000000000||d.UnverifiedReviewCount>1000000000||d.RatingDistribution.One>1000000000||d.RatingDistribution.Two>1000000000||d.RatingDistribution.Three>1000000000||d.RatingDistribution.Four>1000000000||d.RatingDistribution.Five>1000000000||d.UpdatedAt.IsZero()||d.UpdatedAt.After(time.Now().Add(time.Minute)){return d,errDenied};return d,nil
 }
 func(h *Handler) serveSafetyTrust(w http.ResponseWriter,ctx context.Context,actor,handle string){
  if h.safety==nil{deny(w,503);return};if !handleRE.MatchString(handle){deny(w,400);return}

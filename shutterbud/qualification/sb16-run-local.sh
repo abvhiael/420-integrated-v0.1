@@ -22,6 +22,9 @@ trustPolicy="$(deploy src/trust/TrustPolicyRegistry420.sol:TrustPolicyRegistry42
 signals="$(deploy src/trust/TrustSignalRegistry420.sol:TrustSignalRegistry420 --constructor-args "$issuer" "$trustPolicy")"
 aggregator="$(deploy src/trust/TrustAggregator420.sol:TrustAggregator420 --constructor-args "$signals" "$trustPolicy")"
 send "$trustPolicy" 'setMetric(bytes32,bytes32,bytes32,bytes32,bool)' "$(hex32 2)" "$(hex32 6)" "$(hex32 7)" "$(hex32 a)" true
+send "$issuer" 'setIssuer(bytes32,address,bytes32,bool)' "$(hex32 b)" "$wallet" "$(hex32 c)" true
+send "$trustPolicy" 'setIssuerAuthorization(bytes32,bytes32,bool)' "$(hex32 2)" "$(hex32 b)" true
+send "$signals" 'submitSignal((bytes32,bytes32,bytes32,bytes32,bytes32,int256,bytes32,uint64))' "($(hex32 d),$(hex32 1),$(hex32 3),$(hex32 2),$(hex32 b),17,$(hex32 e),1)"
 arbPolicy="$(deploy src/arbitration/ArbitrationPolicyRegistry420.sol:ArbitrationPolicyRegistry420 --constructor-args "$wallet")"
 cases="$(deploy src/arbitration/ArbitrationCaseRegistry420.sol:ArbitrationCaseRegistry420 --constructor-args "$wallet" "$arbPolicy")"
 rulings="$(deploy src/arbitration/ArbitrationRulingRegistry420.sol:ArbitrationRulingRegistry420 --constructor-args "$cases")"

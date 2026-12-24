@@ -152,7 +152,7 @@ func TestSB16ActualSafety(t *testing.T){
  key:="0x"+strings.Repeat("3",64);key2:="0x"+strings.Repeat("4",64);otherKey:="0x"+strings.Repeat("5",64)
  proxy:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   if r.Method=="GET"{
-   if r.URL.Path!="/v1/reputation/CREATOR/ACCOUNT/"+key||r.Header.Get("Cookie")!=""||r.Header.Get("Authorization")!=""||r.URL.RawQuery!=""{w.WriteHeader(400);return}
+   if r.URL.Path!="/v1/reputation/CREATOR/ACCOUNT/"+key+"/projection"||r.Header.Get("Cookie")!=""||r.Header.Get("Authorization")!=""||r.URL.RawQuery!=""{w.WriteHeader(400);return}
    s:=model.ReputationSummary{Domain:model.DomainCreator,Subject:model.SubjectRef{Type:"ACCOUNT",ID:key},PolicyVersion:model.ReputationPolicyVersion,VisibleReviewCount:5,VerifiedReviewCount:5,RatingDistribution:model.RatingDistribution{Five:5},UpdatedAt:time.Now().UTC()}
    if bad.Load(){s.Subject.ID=key2}
    d,e:=(projection.Projector{}).FromSummary(s);if e!=nil{t.Error(e);return};_ =json.NewEncoder(w).Encode(d);return
@@ -170,7 +170,7 @@ func TestSB16ActualSafety(t *testing.T){
  sendChain:=func(from,to,sig string,args ...string)string{t.Helper();a:=[]string{"send","--rpc-url",rpc,"--unlocked","--from",from,to,sig};return cast(append(a,args...)...)}
  mine:=func(){cast("rpc","--rpc-url",rpc,"anvil_mine","0x45","0x0")}
  mine()
- result:=get(safety+"/trust/"+handle(uid1),foreign,200).Body.String();if !strings.Contains(result,"\"average\":5")||strings.Contains(result,key)||strings.Contains(result,strings.ToLower(wallets[1])){t.Fatal("canonical projection privacy",result)}
+ result:=get(safety+"/trust/"+handle(uid1),foreign,200).Body.String();if !strings.Contains(result,"\"average\":5")||!strings.Contains(result,"\"Total\":\"17\"")||strings.Contains(result,key)||strings.Contains(result,strings.ToLower(wallets[1])){t.Fatal("canonical projection privacy",result)}
  bad.Store(true);get(safety+"/trust/"+handle(uid1),foreign,503);bad.Store(false);offline.Store(true);get(safety+"/trust/"+handle(uid1),foreign,503);offline.Store(false)
  if _,e=admin.Exec("UPDATE shutterbud.safety_identity SET revoked=true WHERE subject=$1",subject);e!=nil{t.Fatal(e)};get(safety+"/trust/"+handle(uid1),foreign,404)
  if _,e=admin.Exec("UPDATE shutterbud.safety_identity SET revoked=false WHERE subject=$1",subject);e!=nil{t.Fatal(e)}

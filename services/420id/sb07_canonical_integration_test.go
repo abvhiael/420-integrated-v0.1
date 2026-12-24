@@ -227,6 +227,18 @@ func sb07CanonicalMedia(t *testing.T,withRewards bool){
   community(a,"ban",obj{"handle":hb},200);want(call("GET",pub+"posts/"+post+"/image/1",b,""),404)
   community(a,"withdraw-entry",obj{"collection":collection,"post":post},200)
   t.Log("SB14 canonical restricted delivery and revocation PASS")
+  // SB-16 central safety gates must deny the exact canonical bytes as well
+  // as the local metadata; independent restrictions are not storage ACLs.
+  if _,e=admin.Exec("INSERT INTO shutterbud.safety_restrictions(kind,target,hidden) VALUES('post',$1,true)",post);e!=nil{t.Fatal(e)}
+  want(call("GET",pub+"posts/"+post+"/image/1",a,""),404)
+  if _,e=admin.Exec("UPDATE shutterbud.safety_restrictions SET hidden=false,sensitive=true WHERE kind='post' AND target=$1",post);e!=nil{t.Fatal(e)}
+  want(call("GET",pub+"posts/"+post+"/image/1",a,""),404)
+  if _,e=admin.Exec("INSERT INTO shutterbud.safety_adults(subject,approved_until) VALUES($1,now()+interval '1 day')",actor);e!=nil{t.Fatal(e)}
+  want(call("GET",pub+"posts/"+post+"/image/1",a,""),200)
+  if _,e=admin.Exec("UPDATE shutterbud.safety_adults SET revoked=true WHERE subject=$1",actor);e!=nil{t.Fatal(e)}
+  want(call("GET",pub+"posts/"+post+"/image/1",a,""),404)
+  if _,e=admin.Exec("DELETE FROM shutterbud.safety_restrictions WHERE kind='post' AND target=$1",post);e!=nil{t.Fatal(e)}
+  t.Log("SB16 canonical media hide, age admission and revocation PASS")
  }
  // Audience can change without ever widening the underlying private custody.
  command(a,"publishing","edit",obj{"post":post,"revision":rev(),"audience":"public","caption":"Shared canonical photo"},200)

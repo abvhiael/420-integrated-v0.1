@@ -180,7 +180,7 @@ func applyPublication(ctx context.Context,db *sql.DB,actor string,c pubCommand,c
   case "comment":
    if e=boundedCount(ctx,tx,"SELECT count(*) FROM shutterbud.post_comments WHERE actor=$1 AND created_at>clock_timestamp()-interval '1 minute'",actor,10);e!=nil{return e};var repeat bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM shutterbud.post_comments WHERE actor=$1 AND post_id=$2 AND body=$3 AND created_at>clock_timestamp()-interval '5 minutes')",actor,c.Post,c.Body).Scan(&repeat);e!=nil{return e};if repeat{return errConflict}
    var parent any
-   if c.Parent!=""{var ok bool;e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM shutterbud.post_comments WHERE id=$1 AND post_id=$2 AND parent_id IS NULL AND shutterbud.can_interact($3,actor))",c.Parent,c.Post,actor).Scan(&ok);if e!=nil{return e};if !ok{return errMissing};parent=c.Parent}
+   if c.Parent!=""{var ok bool;e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM shutterbud.post_comments WHERE id=$1 AND post_id=$2 AND parent_id IS NULL AND shutterbud.safety_visible('comment',id::text,$3) AND shutterbud.can_interact($3,actor))",c.Parent,c.Post,actor).Scan(&ok);if e!=nil{return e};if !ok{return errMissing};parent=c.Parent}
    var n int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.post_comments WHERE post_id=$1",c.Post).Scan(&n);e!=nil{return e};if n>=500{return errDenied}
    e=execPub(ctx,tx,"INSERT INTO shutterbud.post_comments(id,post_id,actor,parent_id,body) VALUES($1,$2,$3,$4,$5)",c.ID,c.Post,actor,parent,c.Body)
   }

@@ -140,6 +140,11 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  if w.Code!=200||strings.Contains(w.Body.String(),"Tampered creative")||strings.Contains(w.Body.String(),cfg.Creative[0].Title){t.Fatal("creative commitment bypass",w.Code,w.Body.String())}
  for i,asset:=range prepared.Assets{resp:=get(path+"/media/"+id+"/"+strconv.Itoa(i)+"/asset",a,200);if !bytes.Equal(resp.Body.Bytes(),asset.Data)||resp.Header().Get("Content-Type")!=asset.MIME{t.Fatal("creative bytes changed")}}
  get(path+"/media/"+id+"/0/asset",b,403)
+ if _,e=admin.Exec("INSERT INTO shutterbud.safety_restrictions(kind,target,hidden) VALUES('account',$1,true)",subjectA);e!=nil{t.Fatal(e)}
+ get(path+"/media/"+id+"/0/asset",a,403)
+ if _,e=admin.Exec("DELETE FROM shutterbud.safety_restrictions WHERE kind='account' AND target=$1",subjectA);e!=nil{t.Fatal(e)}
+ get(path+"/media/"+id+"/0/asset",a,200)
+ t.Log("SB16 suspended account canonical advertising delivery denied PASS")
  body:=`{"campaign":"`+id+`"}`
  if _,e=admin.Exec("UPDATE shutterbud.sponsored_admissions SET approved_until=clock_timestamp()-interval '1 second',revision=revision+1 WHERE subject=$1",subjectA);e!=nil{t.Fatal(e)}
  if v:=state(a);len(v.Items)!=0{t.Fatal("expired adult approval disclosed",v)};send("POST",path+"/start",a,body,403)

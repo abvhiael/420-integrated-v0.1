@@ -50,7 +50,7 @@ func(h *Handler) safetyWrite(ctx context.Context,actor string,in safetyCommand)e
   if e=execPub(ctx,tx,"INSERT INTO shutterbud.safety_cases(id,reporter,subject,kind,target,reason,detail) VALUES($1,$2,$3,$4,$5,$6,$7)",in.ID,actor,subject,in.Kind,target,in.Reason,in.Detail);e!=nil{return e}
   if e=safetyAudit(ctx,tx,in.ID,actor,"report",1);e!=nil{return e};return tx.Commit()
  }
- c,e:=safetyGet(ctx,tx,in.ID);if e!=nil{return e};if c.Revision!=in.Revision{return errConflict}
+ c,e:=safetyGet(ctx,tx,in.ID);if e!=nil{return e};if c.Subject!=actor&&!safetyAuthority(ctx,tx,actor,c.Kind){return errDenied};if c.Revision!=in.Revision{return errConflict}
  if in.Action=="appeal"{
   if c.Subject!=actor||c.State!="hidden"||!studioText(in.Detail,1000,false){return errDenied}
   if e=changedPub(ctx,tx,"UPDATE shutterbud.safety_cases SET state='appealed',appeal=$2,revision=revision+1,updated_at=clock_timestamp() WHERE id=$1 AND updated_at>clock_timestamp()-interval '30 days'",c.ID,in.Detail);e!=nil{return e}
@@ -93,6 +93,8 @@ func(h *Handler) serveSafety(w http.ResponseWriter,r *http.Request,ctx context.C
   cases,e:=readJSON(ctx,h.db,safetyCasesSQL,actor);if e!=nil{dbError(w,e);return};var entries []map[string]any;if json.Unmarshal(cases,&entries)!=nil{deny(w,503);return};for _,entry:=range entries{if id,ok:=entry["id"].(string);ok{entry["originObject"]=safetyObject(id)}}
   var scope string;var adult bool;e=h.db.QueryRowContext(ctx,"SELECT COALESCE((SELECT scope FROM shutterbud.safety_authority WHERE subject=$1 AND enabled AND expires_at>clock_timestamp() AND NOT shutterbud.safety_hidden('account',subject)),''),EXISTS(SELECT 1 FROM shutterbud.safety_adults WHERE subject=$1 AND NOT revoked AND approved_until>clock_timestamp())",actor).Scan(&scope,&adult);if e!=nil{dbError(w,e);return}
   reply(w,200,map[string]any{"cases":entries,"scope":scope,"adultVerified":adult,"canonicalAvailable":h.safety!=nil});return
+ case strings.HasPrefix(path,"/evidence/")&&r.Method=="GET":
+  id:=strings.TrimPrefix(path,"/evidence/");if !subjectRE.MatchString(id){deny(w,400);return};c,e:=safetyGet(ctx,h.db,id);if e!=nil{dbError(w,e);return};if !safetyAuthority(ctx,h.db,actor,c.Kind)||actor==c.Subject||actor==c.Reporter||!drEnum(c.State,"open","appealed"){deny(w,404);return};var q string;switch c.Kind{case "post":q="SELECT jsonb_build_object('caption',caption,'state',state,'sponsorship',sponsorship) FROM shutterbud.posts WHERE id=$1 AND state<>'deleted'";case "visual":q="SELECT jsonb_build_object('caption',caption,'state',state,'sponsorship',sponsorship) FROM shutterbud.visuals WHERE id=$1 AND state<>'deleted'";case "live":q="SELECT jsonb_build_object('title',title,'state',state) FROM shutterbud.live_rooms WHERE id=$1";case "account":q="SELECT jsonb_build_object('handle',handle,'displayName',display_name,'bio',bio) FROM shutterbud.profiles WHERE subject=$1 AND status<>'deleted'";case "comment":q="SELECT jsonb_build_object('body',body) FROM shutterbud.post_comments WHERE id=$1";default:deny(w,404);return};data,e:=readJSON(ctx,h.db,q,c.Target);if e!=nil{dbError(w,e);return};if !safetyAuthority(ctx,h.db,actor,c.Kind){deny(w,404);return};reply(w,200,data);return
  case path=="/queue"&&r.Method=="GET":
   if !safetyAuthority(ctx,h.db,actor,"post")&&!safetyAuthority(ctx,h.db,actor,"account"){deny(w,403);return}
   data,e:=readJSON(ctx,h.db,safetyQueueSQL,actor);if e!=nil{dbError(w,e);return};reply(w,200,data);return

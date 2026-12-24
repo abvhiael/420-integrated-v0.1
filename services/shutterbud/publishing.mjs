@@ -1,3 +1,4 @@
+import {selectCanonicalSource,canonicalDeliveryRequired} from "/canonical.mjs";
 // SB-05 restricted photographic publishing interface. All state is server-authorized.
 const root="/api/v1/publishing/";
 const el=id=>document.getElementById(id);
@@ -26,7 +27,7 @@ export function initPublishing(api,valid){
  }
  async function refreshPost(t,pid){const p=await api(root+"posts/"+pid);if(!current(t))return;if(!validID(p.id)||!Array.isArray(p.images))throw Error();selected=p;renderPost(p);}
  function addAction(box,label,action,fields,p){box.append(button(label,()=>void run(async t=>{await command(action,fields);if(!current(t))return;if(action==="delete"||action==="decline-invite"){selected=null;detail.replaceChildren();await load(t,true);}else{await refreshPost(t,p.id);}message("Change saved.");})));}
- function renderPost(p){detail.replaceChildren();fill(p);detail.append(node("h3","@"+p.owner+" · "+p.state),node("p",p.caption),node("p",p.hashtags.map(x=>"#"+x).join(" ")+" "+p.mentions.map(x=>"@"+x).join(" ")));
+ function renderPost(p){detail.replaceChildren();fill(p);if(p.owned&&p.state==="draft"){selectCanonicalSource("post",p.id,p.images[frame]?.slot||1);}detail.append(node("h3","@"+p.owner+" · "+p.state),node("p",p.caption),node("p",p.hashtags.map(x=>"#"+x).join(" ")+" "+p.mentions.map(x=>"@"+x).join(" ")));
   if(p.region)detail.append(node("p","Location: "+p.region+", "+p.country));if(p.scheduledAt)detail.append(node("p","Scheduled: "+p.scheduledAt));
   if(p.images.length){frame=Math.min(frame,p.images.length-1);const img=node("img");img.className="publication-photo";img.alt=p.images[frame].alt||"Draft photo, alternative text not yet added";img.src=root+"posts/"+p.id+"/image/"+p.images[frame].slot;detail.append(img);const nav=node("div",undefined,"actions");nav.append(button("Previous",()=>{frame=(frame+p.images.length-1)%p.images.length;renderPost(p)}),node("span",(frame+1)+" / "+p.images.length),button("Next",()=>{frame=(frame+1)%p.images.length;renderPost(p)}));detail.append(nav);}
   detail.append(node("p",p.likes+" likes"));const actions=node("div",undefined,"actions");
@@ -42,7 +43,7 @@ export function initPublishing(api,valid){
   }
  }
  async function open(t,kind,pid){frame=0;if(kind==="posts"||kind==="saves"||kind==="invitations"){await refreshPost(t,pid);return;}const obj=await api(root+kind+"/"+pid);if(!current(t))return;selected=null;detail.replaceChildren();detail.append(node("h3",obj.title),node("p","ID: "+obj.id));if(kind==="galleries")detail.append(node("p",obj.kind+" · "+obj.audience));
-  const grid=node("div",undefined,obj.kind==="film-roll"?"film-roll":"contact-sheet");for(const x of obj.posts){const post=typeof x==="string"?x:x.id;if(!validID(post))continue;const tile=node("div");const image=node("img");image.alt="Gallery photograph";image.src=root+"posts/"+post+"/image/1";tile.append(image,button("Open publication",()=>void run(k=>open(k,"posts",post))));if(kind==="collections"||obj.owned)tile.append(button("Remove",()=>void run(async k=>{await command(kind==="collections"?"uncollect":"gallery-remove",{object:obj.id,post});if(current(k))await open(k,kind,obj.id);})));grid.append(tile);}detail.append(grid);
+  const grid=node("div",undefined,obj.kind==="film-roll"?"film-roll":"contact-sheet");for(const x of obj.posts){const post=typeof x==="string"?x:x.id;if(!validID(post))continue;const tile=node("div");const image=node("img");image.alt="Gallery photograph";image.src=root+"posts/"+post+(canonicalDeliveryRequired()?"/preview/1":"/image/1");tile.append(image,button("Open publication",()=>void run(k=>open(k,"posts",post))));if(kind==="collections"||obj.owned)tile.append(button("Remove",()=>void run(async k=>{await command(kind==="collections"?"uncollect":"gallery-remove",{object:obj.id,post});if(current(k))await open(k,kind,obj.id);})));grid.append(tile);}detail.append(grid);
   if(kind==="collections"||obj.owned)detail.append(button("Delete "+(kind==="collections"?"collection":"gallery"),()=>{if(confirm("Delete this container? Photos remain unless separately deleted."))void run(async k=>{await command(kind==="collections"?"delete-collection":"delete-gallery",{object:obj.id});if(current(k)){detail.replaceChildren();await load(k,true);}})}));
  }
  el("publication-refresh").addEventListener("click",()=>void run(t=>{mode=el("publication-mode").value;selected=null;detail.replaceChildren();return load(t,true)}));el("publication-more").addEventListener("click",()=>void run(t=>load(t,false)));

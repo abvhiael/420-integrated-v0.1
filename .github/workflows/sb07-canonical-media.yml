@@ -1,0 +1,114 @@
+name: SB-07 ShutterBud canonical Media and Storage
+on:
+  push:
+    branches: ['feature/shutterbud-sb07']
+    paths:
+      - 'services/shutterbud/**'
+      - 'cmd/shutterbud/**'
+      - 'services/420id/sb07_canonical_integration_test.go'
+      - 'services/420id/sb0[456]*_integration_test.go'
+      - 'media/api/shutterbud_actor*'
+      - 'media/storage/canonical_shutterbud.go'
+      - 'media/storage/lifecycle.go'
+      - 'media/security/https_media_session.go'
+      - '.github/workflows/sb07-canonical-media.yml'
+permissions:
+  contents: read
+jobs:
+  canonical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Disposable databases and deterministic scanner fixture
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code cf5d7703cbd3617bcd03ea86a07cb44d50600bad HEAD -- services/shutterbud/schema.sql services/shutterbud/migrations/002_social.sql services/shutterbud/migrations/003_publishing.sql services/shutterbud/migrations/004_visual.sql
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
+          python -c 'import pathlib,os; pathlib.Path(os.environ["RUNNER_TEMP"],"sb07-test.ndb").write_text("SB07.Qualification.Reject:0:*:" + b"SB07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".hex() + "\n")'
+          echo "SB07_SCAN_DB=$RUNNER_TEMP/sb07-test.ndb" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/sb07-engine" "$RUNNER_TEMP/sb07-browser"
+          git rev-parse HEAD > "$RUNNER_TEMP/sb07-engine/HEAD"
+          ffmpeg -version > "$RUNNER_TEMP/sb07-engine/decoder.txt"
+          clamscan --version > "$RUNNER_TEMP/sb07-engine/scanner.txt"
+      - name: Scoped Media authority and lifecycle unit tests
+        run: |
+          set -euo pipefail
+          go test -count=1 -v ./media/api ./media/storage ./media/security ./services/shutterbud -run '^(TestSB07.*|TestSS07SmokeSignalsActorBinding|TestSS07CanonicalVideoRequiresVerifiedMediaActor|TestPrepareIngestCanonicalReadyLifecycle|TestPrepareRejectsStoragePlanSubstitution|TestIngestFailurePreservesPreparedStateForExactRetry|TestCanonicalReadFailurePreservesUploadedStateForRetry|TestCanonicalManifestMustMatchExactShardAndBeRetrievable|TestPrivacyDefaultsFailClosedAndPublicProjectionIsExact|TestDerivativeLinkagePreservesOwnerAndProvenanceBoundary|TestDeleteRequiresCanonicalAwareDeleterAndNeverTombstonesOnFailure|TestSessionBoundaryValidatesExpiryChainNetworkAndCapability)$' | tee "$RUNNER_TEMP/sb07-engine/unit.txt"
+          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
+          for f in canonical account publishing visual; do node --check "services/shutterbud/$f.mjs"; done
+      - name: Canonical ingestion and retirement with actual TLS provider
+        run: |
+          set -euo pipefail
+          go test -race -tags 'account420_integration ss07_canonical_fixture' -count=1 -v -timeout 10m ./services/420id -run '^TestSB07ActualCanonicalMedia$' | tee "$RUNNER_TEMP/sb07-engine/canonical.txt"
+      - name: Directly affected local publishing and visual regression
+        run: |
+          set -euo pipefail
+          for test in TestSB05ActualPublishing TestSB06ActualVisualLifecycle; do
+            psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "DROP DATABASE shutterbud"
+            psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+            go test -race -tags account420_integration -count=1 -v -timeout 6m ./services/420id -run "^$test$" | tee "$RUNNER_TEMP/sb07-engine/$test.txt"
+          done
+      - name: Hash engine evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sb07-engine"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb07-engine-${{ github.sha }}
+          path: ${{ runner.temp }}/sb07-engine
+          if-no-files-found: error
+      - name: Install affected Chromium regression environment
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Actual authenticated visual browser regression
+        run: |
+          set -euo pipefail
+          export SB06_BROWSER_EVIDENCE="$RUNNER_TEMP/sb07-browser"
+          go test -race -tags account420_integration -count=1 -v -timeout 6m ./services/420id -run '^TestSB06ChromiumVisual$' | tee "$SB06_BROWSER_EVIDENCE/browser.txt"
+          git rev-parse HEAD > "$SB06_BROWSER_EVIDENCE/HEAD"
+          (cd "$SB06_BROWSER_EVIDENCE" && sha256sum HEAD browser.txt browser.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb07-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/sb07-browser
+          if-no-files-found: warn

@@ -52,10 +52,12 @@ jobs:
           node --check services/shutterbud/live.mjs
           node --check services/shutterbud/account.mjs
           python -m py_compile shutterbud/qualification/sb15-browser.py
-      - name: Compile affected ShutterBud application
+      - name: Qualify Media spool and compile affected ShutterBud application
         run: |
           set -euo pipefail
-          go test -race -count=1 -v ./media/livestream -run '^TestSB15SegmentSpool "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
+          go test -race -count=1 -v ./media/livestream -run '^TestSB15SegmentSpool$' | tee "$RUNNER_TEMP/sb15/spool.txt"
+          test "$(grep -c -- '--- PASS: TestSB15SegmentSpool' "$RUNNER_TEMP/sb15/spool.txt")" -eq 1
+          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
       - name: Prepare disposable isolated database and Chromium
         run: |
           set -euo pipefail
@@ -88,34 +90,3 @@ jobs:
           name: sb15-live-evidence
           path: ${{ runner.temp }}/sb15
           if-no-files-found: error
-
- | tee "$RUNNER_TEMP/sb15/spool.txt"
-          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
-      - name: Prepare disposable isolated database and Chromium
-        run: |
-          set -euo pipefail
-          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
-          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
-          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
-          python -m pip install playwright
-          python -m playwright install --with-deps chromium
-      - name: Actual community membership, moderation, restricted media and browser
-        run: |
-          set -euo pipefail
-          export SB15_BROWSER_EVIDENCE="$RUNNER_TEMP/sb15"
-          go test -race -tags account420_integration -count=1 -v -timeout 10m ./services/420id -run '^TestSB15ActualLive$' | tee "$RUNNER_TEMP/sb15/http.txt"
-          test "$(grep -c -- '--- PASS: TestSB15ActualLive' "$RUNNER_TEMP/sb15/http.txt")" -eq 1
-      - name: Hash and verify scoped qualification evidence
-        if: always()
-        run: |
-          set -euo pipefail
-          d="$RUNNER_TEMP/sb15"; mkdir -p "$d"
-          git rev-parse HEAD > "$d/source.txt"
-          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: sb15-communities-evidence
-          path: ${{ runner.temp }}/sb15
-          if-no-files-found: error
-

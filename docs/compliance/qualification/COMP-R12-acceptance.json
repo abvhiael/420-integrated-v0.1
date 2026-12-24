@@ -1,7 +1,7 @@
 {
   "schema": "420compliance-comp-r12-acceptance/v1",
   "milestone": "COMP-R12",
-  "status": "QUALIFIED_CONTROLLED_REPOSITORY_BROWSER_SCOPE_PENDING_MERGE",
+  "status": "CLOSED_CONTROLLED_REPOSITORY_BROWSER_SCOPE",
   "scope": "CONTROLLED_REPOSITORY_BROWSER_INTERFACES",
   "qualified_sha": "dca9b419109112ad5f7afd6ff0f3795552aa73f3",
   "criteria": [
@@ -202,10 +202,16 @@
     "archive_interfaces_job": "SKIPPED"
   },
   "closeout": {
-    "disposition": "QUALIFIED_PENDING_MERGE",
+    "disposition": "CLOSED_REPOSITORY_SCOPE_ONLY",
     "next_milestone": "COMP-R13",
     "production_release": false,
     "reconciled_main": "4c6aae30deab44e1d3f98eb35b967f5fd690facb",
-    "preserved_qualified_branch_files": 27
+    "preserved_qualified_branch_files": 27,
+    "pr": 1767,
+    "merged_sha": "29b2f208c8d88e4250a480f914ea50d973d6204b",
+    "reviewed_head_sha": "c2672804bffab557dcc3bc3ba8f9ffc5470ce709",
+    "verified_pr_files": 30,
+    "all_pr_files_preserved_in_merge": true,
+    "closed_on": "2026-12-23"
   }
 }

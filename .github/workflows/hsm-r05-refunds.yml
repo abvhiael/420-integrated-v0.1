@@ -1,0 +1,109 @@
+name: HSM-R05 refund recovery qualification
+on:
+  push:
+    branches: ['implementation/hsm-r05-refunds']
+    paths:
+      - 'commerce/**'
+      - 'contracts/test/HSMR05RefundRecovery.t.sol'
+      - 'scripts/commerce/qualify-hsm-r05.py'
+      - '.github/workflows/hsm-r05-refunds.yml'
+permissions:
+  contents: read
+jobs:
+  refund-contract-abi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FOUNDRY_PROFILE: hardening
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Exact candidate and unchanged qualified production contracts
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code ae57bf0d384e1388b8ea14ca67aa107ed15a6900 HEAD -- contracts/src contracts/foundry.toml contracts/config packages/420-sdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Install ABI dependencies
+        run: |
+          npm ci --prefix commerce --ignore-scripts
+          npm ci --prefix commerce/web --ignore-scripts
+      - name: Exact refund contracts and ABI
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r05-contract
+          git rev-parse HEAD > artifacts/hsm-r05-contract/qualified-candidate.txt
+          python3 scripts/commerce/qualify-hsm-r05.py 2>&1 | tee artifacts/hsm-r05-contract/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r05-contract-${{ github.sha }}
+          path: artifacts/hsm-r05-contract
+  refund-service:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix commerce
+      - name: Refund service, persistence and affected regressions
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r05-service
+          git rev-parse HEAD > artifacts/hsm-r05-service/qualified-candidate.txt
+          {
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            npm run check --prefix commerce
+            npm run lint --prefix commerce
+            cd commerce
+            node --test test/hsm-r05-refund.test.mjs test/com6a-refund.test.mjs test/com6-merchant-operations.test.mjs test/service.test.mjs test/com7-persistence-load.test.mjs test/com7-security-ops.test.mjs
+            node --test --test-name-pattern='HSM-R02 verifies optional RefundManager' test/authority.test.mjs
+          } 2>&1 | tee artifacts/hsm-r05-service/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r05-service-${{ github.sha }}
+          path: artifacts/hsm-r05-service
+  refund-wallet-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci --prefix commerce
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Wallet and browser transaction qualification
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r05-browser
+          git rev-parse HEAD > artifacts/hsm-r05-browser/qualified-candidate.txt
+          {
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            cd commerce/web
+            node --test test/merchant-refund.test.mjs test/native-pay.test.mjs test/wallet.test.mjs
+            npm run build
+            npx playwright install --with-deps chromium
+            node test/browser-r05.mjs
+          } 2>&1 | tee artifacts/hsm-r05-browser/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r05-browser-${{ github.sha }}
+          path: artifacts/hsm-r05-browser

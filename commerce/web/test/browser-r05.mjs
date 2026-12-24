@@ -57,7 +57,7 @@ try{
    if(call.method==='personal_sign')return seller.signMessage(Buffer.from(call.params[0].slice(2),'hex'));
    if(call.method==='eth_getBlockByNumber')return {hash:f.source.blockHash,timestamp:'0x'+Math.floor(NOW/1000).toString(16)};
    if(call.method==='eth_sendTransaction'){
-     const tx=call.params[0];assert.equal(tx.to,manager);const d=refundABI.parseTransaction({data:tx.data});assert.equal(d.name,'payMerchantRefund');assert.equal(d.args[1],payId);assert.equal(d.args[2],110n);assert.equal(d.args[3],reason);assert.equal(tx.value,'0x6e');
+     const tx=call.params[0];assert.equal(tx.to,manager);const d=refundABI.parseTransaction({data:tx.data});assert.equal(d.name,'payMerchantRefund');assert.equal(d.args[1],payId);assert.equal(d.args[2],100n);assert.equal(d.args[3],reason);assert.equal(tx.value,'0x64');
      broadcasts.push(tx);requestRecord={refundId:d.args[0],amount:d.args[2].toString()};return b32(999);
    }
    if(call.method==='eth_call'){
@@ -72,7 +72,7 @@ try{
        merchants:[order.seller,z32,z32,1,true,1],
        invoiceIdForOrder:[invId],invoiceOrder:[attempt.orderId],checkoutPaymentForInvoice:[payId],orderGuard:[adapter],
        paymentRegistry:[config.contracts.PaymentRegistry420.address],
-       refunds:mode==='returned'?[payId,zero,order.buyer,110,reason,1]:[z32,zero,zero,0,z32,0],
+       refunds:mode==='returned'?[payId,zero,order.buyer,100,reason,1]:[z32,zero,zero,0,z32,0],
        fundedRefundExecuted:[mode==='returned'],deliveredByPayment:[delivered],refundedByPayment:[delivered],authorizedRefundEscrow:[escrow]
      };
      if(fn&&values[fn])return iface.encodeFunctionResult(fn,values[fn]);
@@ -90,7 +90,7 @@ try{
  };
  await load();assert.match(await page.locator('#orders').textContent(),/refund delivery unknown/);assert.match(await page.locator('#assets').textContent(),/"netBaseUnits":null/);
  setState(10,0,'authorized');await load();assert.match(await page.locator('#orders').textContent(),/authorization is not full delivery/);assert.match(await page.locator('#assets').textContent(),/"netBaseUnits":"110"/);
- setState(0,0,'ready');await load();
+ setState(10,10,'ready');await load();
  await page.locator('#orders input').nth(1).fill(reason);
  await page.getByRole('button',{name:'Prepare refund handoff'}).click();
  await page.getByRole('button',{name:'Review and fund refund via Wallet'}).waitFor();

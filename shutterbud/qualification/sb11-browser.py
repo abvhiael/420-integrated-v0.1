@@ -52,7 +52,11 @@ with sync_playwright() as p:
         assert len(reference)==66 and reference.startswith("0x")
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":1000})
-            assert page.locator("html").evaluate("(e)=>e.scrollWidth<=e.clientWidth"),width
+            layout=page.evaluate("""()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>document.documentElement.clientWidth+1}).slice(0,20).map(e=>({tag:e.tagName,id:e.id,cls:e.className,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width}))})""")
+            if layout["scrollWidth"]>layout["width"]:
+                (out/"layout-failure.json").write_text(json.dumps({"viewport":width,**layout},indent=2)+"\n")
+                page.screenshot(path=str(out/"layout-failure.png"))
+            assert layout["scrollWidth"]<=layout["width"],layout
         assert not errors,errors
         (out/"browser.json").write_text(json.dumps({"Engagement":reference,"actual_scoped_sessions":2,"disclosure":True,"carousel_frames":2,"foreground_server_samples":True,"explicit_confirmation":True,"foreign_creative_denied":True,"widths":[320,390,768,1440],"page_errors":0},indent=2)+"\n")
     finally:

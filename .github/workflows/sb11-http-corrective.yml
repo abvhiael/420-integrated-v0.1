@@ -1,4 +1,4 @@
-name: SB-11 actual sponsored HTTP and settlement corrective only
+name: SB-11 actual sponsored HTTP and settlement responsive correction only
 on:
   push:
     branches: ['feature/shutterbud-sb11']

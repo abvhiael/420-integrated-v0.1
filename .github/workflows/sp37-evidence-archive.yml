@@ -1,0 +1,55 @@
+name: SP-3.7 permanent evidence archive and independent readback
+on:
+  push:
+    branches: [feat/spades-sp37-settlement]
+    paths: ['.github/workflows/sp37-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 8
+          sparse-checkout: |
+            qualification/sp3.7
+      - name: Preserve first corrective failure and independently verify all available evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
+          get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
+          root=qualification/sp3.7
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for row in "corrective-failed 51474730509 159072446221 failure" "corrective 51478330396 159084448532 success"; do
+            read -r label run job expected <<< "$row"
+            d="$root/$label"
+            mkdir -p "$d"
+            for attempt in $(seq 1 60); do
+              get "$api/runs/$run" "$d/run.json"
+              status=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["status"])' "$d/run.json")
+              if [ "$status" = completed ]; then break; fi
+              if [ "$attempt" = 60 ]; then echo "Corrective run not yet complete; prior evidence retained"; exit 1; fi
+              sleep 10
+            done
+            python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="completed" and r["conclusion"]==sys.argv[2]' "$d/run.json" "$expected"
+            get "$api/jobs/$job" "$d/job.json"
+            get "$api/jobs/$job/logs" "$d/job.log"
+            get "$api/runs/$run/artifacts" "$RUNNER_TEMP/sp37-$label-artifacts.json"
+            python3 -c 'import json,sys; a=[x for x in json.load(open(sys.argv[1]))["artifacts"] if x["name"]=="sp37-hand-completion-qualification" and not x["expired"]]; assert len(a)==1; print(json.dumps(a[0],indent=2))' "$RUNNER_TEMP/sp37-$label-artifacts.json" > "$d/artifact.json"
+            artifact=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$d/artifact.json")
+            get "$api/artifacts/$artifact/zip" "$d/artifact.zip"
+            if [ "$label" = corrective-failed ]; then mode=failure; else mode=final; fi
+            python3 "$root/verify-archive.py" "$mode-extract"
+            git add -f "$root"
+            git commit -m "SP-3.7 retain $label evidence and manifest [skip ci]"
+            git push origin HEAD:refs/heads/feat/spades-sp37-settlement
+            git fetch --no-tags origin refs/heads/feat/spades-sp37-settlement
+            test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+            python3 "$root/verify-archive.py" "$mode-readback"
+          done

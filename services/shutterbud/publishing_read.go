@@ -58,7 +58,7 @@ func (h *Handler) servePublishing(w http.ResponseWriter,r *http.Request,ctx cont
   switch route{
   case "posts","saves":
    cond:="shutterbud.post_visible(p.id,$1)"
-   if route=="posts"{cond+=" AND NOT EXISTS(SELECT 1 FROM shutterbud.controls m WHERE m.actor=$1 AND m.target=p.owner AND m.kind='mute')"}else{cond+=" AND EXISTS(SELECT 1 FROM shutterbud.post_saves s WHERE s.owner=$1 AND s.post_id=p.id)"}
+   if route=="posts"{cond+=" AND (p.audience<>'private' OR p.owner=$1 OR EXISTS(SELECT 1 FROM shutterbud.collaborators x WHERE x.post_id=p.id AND x.actor=$1)) AND NOT EXISTS(SELECT 1 FROM shutterbud.controls m WHERE m.actor=$1 AND m.target=p.owner AND m.kind='mute')"}else{cond+=" AND EXISTS(SELECT 1 FROM shutterbud.post_saves s WHERE s.owner=$1 AND s.post_id=p.id)"}
    query="SELECT COALESCE(jsonb_agg(v ORDER BY id),'[]'::jsonb) FROM (SELECT p.id,"+postView+" AS v"+postJoin+" WHERE "+cond+" AND p.id>$2::uuid ORDER BY p.id LIMIT 50) page"
   case "galleries":
    query="SELECT COALESCE(jsonb_agg(v ORDER BY id),'[]'::jsonb) FROM (SELECT g.id,"+galleryView+" AS v FROM shutterbud.galleries g JOIN shutterbud.profiles a ON a.subject=g.owner WHERE shutterbud.gallery_visible(g.id,$1) AND g.id>$2::uuid ORDER BY g.id LIMIT 50) page"

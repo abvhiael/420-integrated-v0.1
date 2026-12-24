@@ -43,6 +43,21 @@ func sb10RewardJourney(t *testing.T,h *sb.Handler,admin *sql.DB,call func(string
  if _,e:=admin.Exec("UPDATE shutterbud.posts SET published_at=clock_timestamp()-interval '2 days' WHERE id=$1",post);e!=nil{t.Fatal(e)}
  request(b,403);first:=request(a,200);var out struct{Source,Kind string};if e:=json.Unmarshal(first.Body.Bytes(),&out);e!=nil||out.Kind!="PHOTO"{t.Fatal("source request",e)}
  if request(a,200).Body.String()!=first.Body.String(){t.Fatal("stable request identity changed")}
+ // A public community and multiple collections must refer to precisely the
+ // original publication request, never a newly issued reward identity.
+ group,_:=newID();collection,_:=newID();otherCollection,_:=newID()
+ community:=func(c *http.Cookie,action string,fields map[string]any,n int){t.Helper();v:=map[string]any{"community":group,"action":action};for k,x:=range fields{v[k]=x};raw,_:=json.Marshal(v);want(call("POST","/api/v1/communities/commands",c,string(raw)),n)}
+ community(a,"create",map[string]any{"title":"Reward provenance gallery","access":"public"},200)
+ for _,cid:=range []string{collection,otherCollection}{community(a,"create-collection",map[string]any{"collection":cid,"kind":"film-roll","title":"Same original"},200);community(a,"contribute",map[string]any{"collection":cid,"post":post,"consent":true},200)}
+ payload,_:=json.Marshal(map[string]string{"community":group,"post":post})
+ for i:=0;i<2;i++{w:=call("POST","/api/v1/communities/reward",a,string(payload));want(w,200);if w.Body.String()!=first.Body.String(){t.Fatal("community minted different source",w.Body.String())}}
+ want(call("POST","/api/v1/communities/reward",b,string(payload)),403)
+ var requests int;if e:=admin.QueryRow("SELECT count(*) FROM shutterbud.reward_requests WHERE publication_id=$1",post).Scan(&requests);e!=nil||requests!=1{t.Fatal("duplicate community reward requests",requests,e)}
+ community(a,"hide-entry",map[string]any{"collection":collection,"post":post},200)
+ community(a,"hide-entry",map[string]any{"collection":otherCollection,"post":post},200)
+ want(call("POST","/api/v1/communities/reward",a,string(payload)),403)
+ if request(a,200).Body.String()!=first.Body.String(){t.Fatal("public original review unexpectedly changed")}
+ t.Log("SB14 community/original reward identity and moderation eligibility PASS")
  source:=func(secret string,n int)sb.RewardSource{t.Helper();q:=httptest.NewRequest("POST",sb.Origin+"/api/v1/internal/reward-source",strings.NewReader(fmt.Sprintf("{\"source\":%q}",out.Source)));q.Header.Set("Content-Type","application/json");if secret!=""{q.Header.Set("Authorization","Bearer "+secret)};w:=httptest.NewRecorder();h.ServeHTTP(w,q);want(w,n);var v sb.RewardSource;if n==200{if e:=json.Unmarshal(w.Body.Bytes(),&v);e!=nil{t.Fatal(e)}};return v}
  source("",403);v:=source(cfg.SourceCredential,200);if v.Subject!=actor||len(v.Media)!=1||v.Media[0]!=fmt.Sprintf("%x",sha256.Sum256(photo)){t.Fatal("original upload fingerprint absent")}
  rights.Store(false);source(cfg.SourceCredential,403);rights.Store(true)

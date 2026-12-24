@@ -1,0 +1,6 @@
+=== RUN   TestSB10ActualCreatorRewards
+    sb07_canonical_integration_test.go:229: SB14 canonical restricted delivery and revocation PASS
+    sb07_canonical_integration_test.go:246: SB14 community/original reward identity and moderation eligibility PASS
+--- PASS: TestSB10ActualCreatorRewards (6.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/420id	7.041s

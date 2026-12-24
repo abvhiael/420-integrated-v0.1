@@ -60,7 +60,7 @@ func sb07CanonicalMedia(t *testing.T,withRewards bool){
  if e=sb.Migrate(ctx,admin);e!=nil{t.Fatal(e)}
  if withRewards{var old bool;if e=admin.QueryRow("SELECT EXISTS(SELECT 1 FROM shutterbud.post_images WHERE original_sha256 IS NULL AND normalized_sha256 IS NULL)").Scan(&old);e!=nil||!old{t.Fatal("legacy provenance incorrectly backfilled",e)}}
  if e=sb.Migrate(ctx,admin);e!=nil{t.Fatal("rerun",e)}
- var versions int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&versions);e!=nil||versions!=10{t.Fatal("version ledger",versions,e)}
+ var versions int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&versions);e!=nil||versions!=11{t.Fatal("version ledger",versions,e)}
  var name string;if e=admin.QueryRow("SELECT display_name FROM shutterbud.profiles WHERE subject=$1",seed).Scan(&name);e!=nil||name!="Legacy"{t.Fatal("legacy profile lost",e)}
  grants,e:=os.ReadFile("../shutterbud/grants.sql");if e!=nil{t.Fatal(e)}
  if _,e=admin.ExecContext(ctx,string(grants));e!=nil{t.Fatal(e)}
@@ -214,6 +214,20 @@ func sb07CanonicalMedia(t *testing.T,withRewards bool){
  publish(200)
  want(call("GET",pub+"posts/"+post+"/image/1",b,""),404)
  if w:=call("GET",pub+"posts/"+post+"/image/1",a,"");w.Code!=200||!bytes.Equal(w.Body.Bytes(),targets[main].bytes){t.Fatal("private owner delivery",w.Code)}
+ // SB-14 actual canonical-media restricted community read and revocation.
+ if withRewards{
+  group,collection:=uid(),uid()
+  community:=func(c *http.Cookie,action string,fields obj,n int){t.Helper();v:=obj{"community":group,"action":action};for k,x:=range fields{v[k]=x};raw,_:=json.Marshal(v);want(call("POST","/api/v1/communities/commands",c,string(raw)),n)}
+  community(a,"create",obj{"title":"Canonical private gallery","access":"restricted"},200)
+  community(a,"create-collection",obj{"collection":collection,"kind":"grow-roll","title":"Original crop"},200)
+  community(a,"contribute",obj{"collection":collection,"post":post,"consent":true},200)
+  community(b,"join",nil,200);want(call("GET",pub+"posts/"+post+"/image/1",b,""),404)
+  community(a,"approve",obj{"handle":hb},200)
+  if w:=call("GET",pub+"posts/"+post+"/image/1",b,"");w.Code!=200||!bytes.Equal(w.Body.Bytes(),targets[main].bytes){t.Fatal("restricted canonical member read",w.Code)}
+  community(a,"ban",obj{"handle":hb},200);want(call("GET",pub+"posts/"+post+"/image/1",b,""),404)
+  community(a,"withdraw-entry",obj{"collection":collection,"post":post},200)
+  t.Log("SB14 canonical restricted delivery and revocation PASS")
+ }
  // Audience can change without ever widening the underlying private custody.
  command(a,"publishing","edit",obj{"post":post,"revision":rev(),"audience":"public","caption":"Shared canonical photo"},200)
  if w:=call("GET",pub+"posts/"+post+"/image/1",b,"");w.Code!=200||!bytes.Equal(w.Body.Bytes(),targets[main].bytes){t.Fatal("app-authorized viewer delivery",w.Code)}

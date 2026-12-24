@@ -1,0 +1,184 @@
+name: SB-14 communities scoped qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb14']
+    paths: ['.github/workflows/sb14-communities.yml']
+permissions:
+  contents: read
+jobs:
+  communities:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact source and immutable prior migration history
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb14"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code 442fbc4aef281e232819795d37ab61f66dba4c0d HEAD -- services/shutterbud/schema.sql 'services/shutterbud/migrations/00[2-9]*.sql' services/shutterbud/migrations/010_darkroom.sql
+          git rev-parse HEAD > "$d/source.txt"
+          node --check services/shutterbud/communities.mjs
+          node --check services/shutterbud/account.mjs
+          python -m py_compile shutterbud/qualification/sb14-browser.py
+      - name: Compile affected ShutterBud application
+        run: |
+          set -euo pipefail
+          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
+      - name: Prepare disposable isolated database and Chromium
+        run: |
+          set -euo pipefail
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Actual community membership, moderation, restricted media and browser
+        run: |
+          set -euo pipefail
+          export SB14_BROWSER_EVIDENCE="$RUNNER_TEMP/sb14"
+          go test -race -tags account420_integration -count=1 -v -timeout 10m ./services/420id -run '^TestSB14ActualCommunities$' | tee "$RUNNER_TEMP/sb14/http.txt"
+          test "$(grep -c -- '--- PASS: TestSB14ActualCommunities' "$RUNNER_TEMP/sb14/http.txt")" -eq 1
+      - name: Hash and verify scoped qualification evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb14"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb14-communities-evidence
+          path: ${{ runner.temp }}/sb14
+          if-no-files-found: error
+
+  canonical-community-reward:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Disposable databases and deterministic scanner fixture
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code 442fbc4aef281e232819795d37ab61f66dba4c0d HEAD -- services/shutterbud/schema.sql 'services/shutterbud/migrations/00[2-9]*.sql' services/shutterbud/migrations/010_darkroom.sql
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg clamav
+          python -c 'import pathlib,os; pathlib.Path(os.environ["RUNNER_TEMP"],"sb07-test.ndb").write_text("SB07.Qualification.Reject:0:*:" + b"SB07-QUALIFICATION-REJECT-MARKER-DO-NOT-ACCEPT".hex() + "\n")'
+          echo "SB07_SCAN_DB=$RUNNER_TEMP/sb07-test.ndb" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/sb07-engine" "$RUNNER_TEMP/sb07-browser"
+          git rev-parse HEAD > "$RUNNER_TEMP/sb07-engine/HEAD"
+          ffmpeg -version > "$RUNNER_TEMP/sb07-engine/decoder.txt"
+          clamscan --version > "$RUNNER_TEMP/sb07-engine/scanner.txt"
+      - name: Verify inherited cross-application duplicate prevention evidence
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb10-app"; mkdir -p "$d"
+          python3 shutterbud/qualification/sb14-inherit-rewards.py | tee "$d/inherited-cross-app.txt"
+      - name: Deploy isolated actual EVM and qualify canonical community reward identity
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb10-app"; mkdir -p "$d"
+          export SB10_ROOT="$RUNNER_TEMP/sb10-projection"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path(".").resolve()
+          dst=pathlib.Path(os.environ["SB10_ROOT"]);dst.mkdir()
+          queue=[src/"shutterbud/integrations/economics/SB10ProjectionFixture.sol"]
+          seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="shutterbud/integrations/economics"\ntest="empty-test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          PY
+          export SB10_ANVIL_RPC=http://127.0.0.1:8545
+          # Published Anvil development key, used solely on this disposable chain.
+          export SB10_TEST_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/sb10-anvil.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do cast chain-id --rpc-url "$SB10_ANVIL_RPC" && break; sleep 1; done
+          forge create --root "$SB10_ROOT" --rpc-url "$SB10_ANVIL_RPC" --private-key "$SB10_TEST_KEY" --broadcast --json shutterbud/integrations/economics/SB10ProjectionFixture.sol:SB10GateFactory > "$d/factory.json"
+          factory=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"])' "$d/factory.json")
+          forge create --root "$SB10_ROOT" --rpc-url "$SB10_ANVIL_RPC" --private-key "$SB10_TEST_KEY" --broadcast --json --value 0.05ether shutterbud/integrations/economics/SB10ProjectionFixture.sol:SB10ProjectionFixture --constructor-args "$factory" > "$d/deployment.json"
+          export SB10_FIXTURE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"].lower())' "$d/deployment.json")
+          cast rpc --rpc-url "$SB10_ANVIL_RPC" anvil_mine 0x45
+          go test -race -tags 'account420_integration ss07_canonical_fixture' -count=1 -v -timeout 12m ./services/420id -run '^TestSB10ActualCreatorRewards$' | tee "$d/projection.txt"
+      - name: Hash application evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb10-app"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb14-canonical-community-reward
+          path: ${{ runner.temp }}/sb10-app
+          if-no-files-found: error
+

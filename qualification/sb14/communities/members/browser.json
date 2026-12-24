@@ -1,0 +1,21 @@
+[
+  {
+    "role": "member",
+    "access": "granted",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "errors": []
+  },
+  {
+    "role": "visitor",
+    "access": "denied",
+    "widths": [
+      390
+    ],
+    "errors": []
+  }
+]

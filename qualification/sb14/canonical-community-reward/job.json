@@ -1,0 +1,164 @@
+{
+  "id": 159580134445,
+  "run_id": 51628041357,
+  "workflow_name": "SB-14 communities scoped qualification",
+  "head_branch": "feature/shutterbud-sb14",
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51628041357",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOUDQ1jc8AAAAlJ7ecLQ",
+  "head_sha": "207e18a60e8c0c8dd328659354913eb940f26c1e",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/159580134445",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51628041357/job/159580134445",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-24T16:47:47Z",
+  "started_at": "2026-12-24T16:47:49Z",
+  "completed_at": "2026-12-24T16:51:02Z",
+  "name": "canonical-community-reward",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-24T16:47:50Z",
+      "completed_at": "2026-12-24T16:47:52Z"
+    },
+    {
+      "name": "Initialize containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-24T16:47:52Z",
+      "completed_at": "2026-12-24T16:48:08Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-24T16:48:08Z",
+      "completed_at": "2026-12-24T16:49:19Z"
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-24T16:49:19Z",
+      "completed_at": "2026-12-24T16:49:29Z"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-24T16:49:29Z",
+      "completed_at": "2026-12-24T16:49:30Z"
+    },
+    {
+      "name": "Run foundry-rs/foundry-toolchain@v1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-24T16:49:30Z",
+      "completed_at": "2026-12-24T16:49:35Z"
+    },
+    {
+      "name": "Disposable databases and deterministic scanner fixture",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-24T16:49:35Z",
+      "completed_at": "2026-12-24T16:50:10Z"
+    },
+    {
+      "name": "Verify inherited cross-application duplicate prevention evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-24T16:50:10Z",
+      "completed_at": "2026-12-24T16:50:10Z"
+    },
+    {
+      "name": "Deploy isolated actual EVM and qualify canonical community reward identity",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-24T16:50:10Z",
+      "completed_at": "2026-12-24T16:50:56Z"
+    },
+    {
+      "name": "Hash application evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-24T16:50:56Z",
+      "completed_at": "2026-12-24T16:50:56Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-24T16:50:56Z",
+      "completed_at": "2026-12-24T16:50:58Z"
+    },
+    {
+      "name": "Post Run foundry-rs/foundry-toolchain@v1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-24T16:50:58Z",
+      "completed_at": "2026-12-24T16:50:58Z"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-24T16:50:58Z",
+      "completed_at": "2026-12-24T16:50:58Z"
+    },
+    {
+      "name": "Post Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-24T16:50:58Z",
+      "completed_at": "2026-12-24T16:50:58Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21,
+      "started_at": "2026-12-24T16:50:58Z",
+      "completed_at": "2026-12-24T16:50:58Z"
+    },
+    {
+      "name": "Stop containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22,
+      "started_at": "2026-12-24T16:50:58Z",
+      "completed_at": "2026-12-24T16:50:59Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23,
+      "started_at": "2026-12-24T16:50:59Z",
+      "completed_at": "2026-12-24T16:50:59Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/159580134445",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "runner_id": 1000218722,
+  "runner_name": "GitHub Actions 1000218722",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

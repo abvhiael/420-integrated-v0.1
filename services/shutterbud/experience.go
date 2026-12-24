@@ -42,7 +42,7 @@ func updateFeedPreferences(ctx context.Context,db *sql.DB,actor string,p FeedPre
  if e=execPub(ctx,tx,"DELETE FROM shutterbud.feed_snapshots WHERE subject=$1",actor);e!=nil{return e};return tx.Commit()
 }
 type FeedPage struct{Items []json.RawMessage `json:"items"`;Next string `json:"next,omitempty"`}
-const feedCondition=`p.state='published' AND shutterbud.post_visible(p.id,$1)
+const feedCondition=`p.state='published' AND shutterbud.post_visible(p.id,$1) AND (p.audience<>'private' OR p.owner=$1 OR EXISTS(SELECT 1 FROM shutterbud.collaborators x WHERE x.post_id=p.id AND x.actor=$1 AND x.state='accepted'))
  AND NOT EXISTS(SELECT 1 FROM shutterbud.controls m WHERE m.actor=$1 AND m.target=p.owner AND m.kind='mute')
  AND NOT (p.hashtags && $4::text[]) AND NOT (p.id=ANY($5::uuid[]))
  AND ($2<>'following' OR p.owner=$1 OR EXISTS(SELECT 1 FROM shutterbud.follows f WHERE f.actor=$1 AND f.target=p.owner AND f.state='accepted'))

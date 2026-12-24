@@ -4,13 +4,17 @@ on:
     outputs:
       isolated:
         value: ${{ jobs.scope.outputs.isolated }}
+      reuse:
+        value: ${{ jobs.scope.outputs.reuse }}
 permissions:
   contents: read
+  actions: read
 jobs:
   scope:
     runs-on: ubuntu-latest
     outputs:
       isolated: ${{ steps.scope.outputs.isolated }}
+      reuse: ${{ steps.scope.outputs.reuse }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,13 +24,14 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import os,re,subprocess
+          import os,re,subprocess,json
           def git(*args): return subprocess.check_output(['git',*args],text=True)
           base,head=os.environ['BASE'],os.environ['HEAD']
           isolated=False
-          permitted={".github/workflows/420arbitration-pre10-whole-stack.yml",".github/workflows/420arbitration-consumers.yml",".github/workflows/pay-ecosystem.yml",".github/workflows/420indexer.yml",".github/workflows/hsm-r02-closeout-scope.yml",".github/workflows/hsm-r02-shared-consumer.yml",".github/workflows/hsm-r02-authority.yml",".github/workflows/hsm-r02-archive.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/docs-qualify.yml","scripts/commerce/qualify-hsm-r02.py","commerce/qualification/hsm-r02-abi.mjs","commerce/src/arbitration.mjs","commerce/src/authority-spec.mjs","commerce/src/authority.mjs","commerce/src/identity-names.mjs","commerce/test/arbitration-adapter.test.mjs","commerce/test/authority.test.mjs","commerce/web/buyer-order.js","commerce/web/core/wallet.js","commerce/web/native-pay.js","commerce/web/test/arbitration.test.mjs","commerce/web/test/fixture.mjs","commerce/web/test/wallet.test.mjs","docs/commerce/HSM-ACCEPTANCE.json","docs/commerce/HSM-R02-AUTHORITY.json","docs/commerce/HSM-R02-AUTHORITY.md","docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md"}
+          permitted={".github/workflows/bnb-r16-authority-focused.yml",".github/workflows/commerce-security-readiness.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/420arbitration-pre10-whole-stack.yml",".github/workflows/420arbitration-consumers.yml",".github/workflows/pay-ecosystem.yml",".github/workflows/420indexer.yml",".github/workflows/hsm-r02-closeout-scope.yml",".github/workflows/hsm-r02-shared-consumer.yml",".github/workflows/hsm-r02-authority.yml",".github/workflows/hsm-r02-archive.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/docs-qualify.yml","scripts/commerce/qualify-hsm-r02.py","commerce/qualification/hsm-r02-abi.mjs","commerce/src/arbitration.mjs","commerce/src/authority-spec.mjs","commerce/src/authority.mjs","commerce/src/identity-names.mjs","commerce/test/arbitration-adapter.test.mjs","commerce/test/authority.test.mjs","commerce/web/buyer-order.js","commerce/web/core/wallet.js","commerce/web/native-pay.js","commerce/web/test/arbitration.test.mjs","commerce/web/test/fixture.mjs","commerce/web/test/wallet.test.mjs","docs/commerce/HSM-ACCEPTANCE.json","docs/commerce/HSM-R02-AUTHORITY.json","docs/commerce/HSM-R02-AUTHORITY.md","docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md"}
           try:
               if all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head)):
                   anchor=git('merge-base',base,head).strip()
@@ -37,6 +42,32 @@ jobs:
                       git('diff','--exit-code','7c27708a27df427886fbd9df4b078a68906f3943',head,'--','commerce','scripts/commerce/qualify-hsm-r02.py')
           except (ValueError,subprocess.CalledProcessError):
               isolated=False
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('isolated='+str(isolated).lower()+'\n')
+          reuse=False
+          if isolated:
+              try:
+                  prior='d802a685bce98616fde7d8b1a8b75593dc1fac43'
+                  git('merge-base','--is-ancestor',prior,head)
+                  git('diff','--exit-code',prior,head,'--','commerce','contracts','packages/420-sdk','420-indexer','scripts/commerce/qualify-hsm-r02.py','.github/workflows/hsm-r02-shared-consumer.yml')
+                  def body(ref,path,name):
+                      text=git('show',ref+':'+path)
+                      part=text.split('\n  '+name+':\n',1)[1]
+                      part=re.split(r'\n  [A-Za-z0-9_-]+:\n',part,1)[0]
+                      return re.sub(r'^    (?:needs|if):[^\n]*\n','',part,count=2,flags=re.M)
+                  records=[(51620334302,'commerce','420arbitration-consumers.yml'),(51620334278,'authority','bnb-r16-authority-focused.yml'),(51620334296,'repository-readiness','commerce-security-readiness.yml'),(51620321824,'focused-qualification','hsm-r02-shared-consumer.yml')]
+                  for run,job,name in records:
+                      path='.github/workflows/'+name
+                      assert body(prior,path,job)==body(head,path,job)
+                      endpoint='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+str(run)
+                      run_data=json.loads(subprocess.check_output(['gh','api',endpoint],text=True))
+                      assert run_data['head_sha']==prior and run_data['status']=='completed' and run_data['conclusion']=='success'
+                      jobs=json.loads(subprocess.check_output(['gh','api',endpoint+'/jobs'],text=True))['jobs']
+                      assert any(j['name']==job and j['conclusion']=='success' for j in jobs)
+                  reuse=True
+              except (AssertionError,IndexError,KeyError,ValueError,subprocess.CalledProcessError):
+                  reuse=False
+          print('Exact HSM-R02 prior consumer/security evidence reusable:',reuse)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('isolated='+str(isolated).lower()+'\n')
+              f.write('reuse='+str(reuse).lower()+'\n')
           print('Exact HSM-R02 consumer scope:',isolated)
           PY

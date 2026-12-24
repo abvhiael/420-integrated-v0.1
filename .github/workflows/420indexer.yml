@@ -362,6 +362,9 @@ permissions:
 jobs:
   hsm-r02-scope:
     if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority'
+    permissions:
+      contents: read
+      actions: read
     uses: ./.github/workflows/hsm-r02-closeout-scope.yml
   content-scope:
     needs: hsm-r02-scope

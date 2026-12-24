@@ -1,0 +1,193 @@
+name: 420Compliance COMP-R14 deployment packaging and operational readiness
+on:
+  push:
+    branches: ['implementation/comp-r14-deployment-package']
+    paths:
+      - 'services/complianceauth/**'
+      - 'compliance/web/**'
+      - 'cmd/420compliance/**'
+      - 'cmd/420compliance-recover/**'
+      - 'cmd/420compliance-maintain/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/420compliance-comp-r14.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: comp-r14-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  deployment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      recovery:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R14_OUT: /tmp/comp-r14
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+      COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-app-ca.crt&connect_timeout=5'
+      COMP_R03_RECOVERY_POSTGRES_DSN: 'postgres://compliance_test:compliance_test@127.0.0.1:5433/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-recovery-ca.crt&connect_timeout=5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact candidate and checksummed toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R14_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R14_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth cmd/420compliance cmd/420compliance-recover cmd/420compliance-maintain go.mod go.sum .github/workflows/420compliance-comp-r14.yml > "$COMP_R14_OUT/source-tree.txt"
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.5.linux-amd64.tar.gz -o /tmp/r03-go.tar.gz
+          printf '%s  %s\n' '174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91' /tmp/r03-go.tar.gz | sha256sum -c -
+          mkdir /tmp/r03-toolchain
+          tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
+          echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
+      - name: Separate certificate-verified disposable PostgreSQL primaries
+        env:
+          PG_APPLICATION: ${{ job.services.postgres.id }}
+          PG_RECOVERY: ${{ job.services.recovery.id }}
+        run: |
+          set -euo pipefail
+          for pair in "app:$PG_APPLICATION" "recovery:$PG_RECOVERY"; do
+            name="${pair%%:*}"; service="${pair#*:}"
+            openssl req -x509 -newkey rsa:2048 -nodes -keyout "/tmp/r03-$name-server.key" -out "/tmp/r03-$name-ca.crt" -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+            docker cp "/tmp/r03-$name-server.key" "$service:/var/lib/postgresql/data/server.key"
+            docker cp "/tmp/r03-$name-ca.crt" "$service:/var/lib/postgresql/data/server.crt"
+            docker exec --user root "$service" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+            docker exec --user root "$service" chmod 600 /var/lib/postgresql/data/server.key
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
+            for attempt in 1 2 3 4 5; do
+              if docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then break; fi
+              sleep 1
+            done
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SELECT system_identifier FROM pg_control_system()' >> "$COMP_R14_OUT/cluster-identifiers.txt"
+          done
+          test "$(sort -u "$COMP_R14_OUT/cluster-identifiers.txt" | wc -l)" -eq 2
+          docker exec --user postgres "$PG_APPLICATION" psql -U compliance_test -d compliance_test -c "CREATE ROLE r11_trust_probe LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE"
+          docker exec --user postgres "$PG_APPLICATION" sh -c 'sed -i "1i hostssl all r11_trust_probe 0.0.0.0/0 trust\nhostssl all r11_trust_probe ::/0 trust" /var/lib/postgresql/data/pg_hba.conf'
+          docker exec --user postgres "$PG_APPLICATION" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf()"
+      - name: Focused deployment qualification
+        run: |
+          set -euo pipefail
+          profile=services/complianceauth/deploy/strict-postgres.mod
+          go mod verify -modfile="$profile"
+          go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=15m ./services/complianceauth -run '^(TestR14HealthProbes|TestR14MaintenanceMigrations|TestR14Monitoring|TestR03PublicOnlyConfigurationAndLifecycle|TestR03OperationalCompositionAndIndependentRecovery|TestR11PostgreSQLRestoreAndFences|TestR11NativeAuthenticationProfile)$' | tee "$COMP_R14_OUT/test-results.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["COMP_R14_OUT"])
+          ev=[json.loads(l) for l in (p/"test-results.jsonl").read_text().splitlines()]
+          expected=set(["TestR14HealthProbes","TestR14MaintenanceMigrations","TestR14Monitoring","TestR03PublicOnlyConfigurationAndLifecycle","TestR03OperationalCompositionAndIndependentRecovery","TestR11PostgreSQLRestoreAndFences","TestR11NativeAuthenticationProfile"])
+          passes={e["Test"] for e in ev if e.get("Action")=="pass" and "Test" in e}
+          assert expected<=passes and not any(e.get("Action") in {"fail","skip"} for e in ev)
+          (p/"deployment-tests.json").write_text(json.dumps(sorted(expected),indent=2)+"\n")
+          PY
+          PYTHONDONTWRITEBYTECODE=1 python3 services/complianceauth/deploy/r14-render_test.py 2>&1 | tee "$COMP_R14_OUT/manifest-tests.txt"
+      - name: Reproducible release contexts and hardened container qualification
+        run: |
+          set -euo pipefail
+          bash services/complianceauth/deploy/r14-package.sh /tmp/r14-release-a
+          bash services/complianceauth/deploy/r14-package.sh /tmp/r14-release-b
+          cmp /tmp/r14-release-a/SHA256SUMS /tmp/r14-release-b/SHA256SUMS
+          cp /tmp/r14-release-a/{SHA256SUMS,migration-inventory.json,implementation-sha.txt,runtime-inventory.txt,maintenance-inventory.txt,recovery-inventory.txt} "$COMP_R14_OUT/"
+          cp "$COMP_R14_OUT/SHA256SUMS" "$COMP_R14_OUT/release-context-checksums.txt"
+          rm "$COMP_R14_OUT/SHA256SUMS"
+          export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+          for target in runtime maintenance; do
+            docker build --network=none --build-arg "REVISION=$EXPECTED_SHA" --build-arg "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH" -t "comp-r14-$target:$EXPECTED_SHA" "/tmp/r14-release-a/$target"
+            docker image inspect "comp-r14-$target:$EXPECTED_SHA" > "$COMP_R14_OUT/$target-image-inspect.json"
+            docker save "comp-r14-$target:$EXPECTED_SHA" | gzip -n > "$COMP_R14_OUT/$target-image.tar.gz"
+          done
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["COMP_R14_OUT"])
+          for role,entry in [("runtime","/420compliance"),("maintenance","/420compliance-maintain")]:
+              d=json.loads((p/(role+"-image-inspect.json")).read_text())[0]
+              assert d["Config"]["User"]=="65532:65532" and d["Config"]["Entrypoint"]==[entry]
+              assert d["Id"].startswith("sha256:")
+          PY
+          cid=$(docker run -d --read-only --cap-drop ALL --security-opt no-new-privileges --memory 1g --cpus 2 --pids-limit 128 -p 127.0.0.1::8080 "comp-r14-runtime:$EXPECTED_SHA")
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 20); do
+            if docker exec "$cid" /420compliance -config /config/public-only.json -probe ready; then break; fi
+            sleep 1
+          done
+          docker exec "$cid" /420compliance -config /config/public-only.json -probe ready
+          port=$(docker port "$cid" 8080/tcp | cut -d: -f2)
+          curl -fsS "http://127.0.0.1:$port/health/ready" > "$COMP_R14_OUT/container-readiness.json"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/private/author")" = 503
+          docker stop -t 15 "$cid"
+          test "$(docker inspect -f '{{.State.ExitCode}}' "$cid")" = 0
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges "comp-r14-maintenance:$EXPECTED_SHA" migration-inventory > "$COMP_R14_OUT/container-migration-inventory.json"
+          cmp "$COMP_R14_OUT/migration-inventory.json" "$COMP_R14_OUT/container-migration-inventory.json"
+          docker run --rm --network none --read-only --cap-drop ALL --entrypoint pg_dump "comp-r14-maintenance:$EXPECTED_SHA" --version > "$COMP_R14_OUT/native-tools.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --entrypoint pg_restore "comp-r14-maintenance:$EXPECTED_SHA" --version >> "$COMP_R14_OUT/native-tools.txt"
+          echo COMP_R14_PACKAGING_PASS
+      - name: Changed image and Go binary vulnerability scans
+        run: |
+          set -euo pipefail
+          export GOBIN=/tmp/r14-scanner
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          failure=0
+          for binary in /tmp/r14-release-a/runtime/420compliance /tmp/r14-release-a/maintenance/420compliance-maintain /tmp/r14-release-a/maintenance/420compliance-recover; do
+            "$GOBIN/govulncheck" -mode=binary "$binary" > "$COMP_R14_OUT/govuln-$(basename "$binary").txt" 2>&1 || failure=1
+          done
+          version=0.119.0
+          asset="grype_${version}_linux_amd64.tar.gz"
+          url="https://github.com/anchore/grype/releases/download/v$version"
+          mkdir /tmp/r14-grype; cd /tmp/r14-grype
+          curl -fsSL "$url/$asset" -o "$asset"
+          curl -fsSL "$url/grype_${version}_checksums.txt" -o checksums.txt
+          grep -E "[[:space:]]+$asset$" checksums.txt > "$COMP_R14_OUT/grype-checksum.txt"
+          sha256sum -c "$COMP_R14_OUT/grype-checksum.txt"
+          tar -xzf "$asset" grype
+          ./grype db update > "$COMP_R14_OUT/grype-db-update.txt" 2>&1
+          ./grype db status -o json > "$COMP_R14_OUT/grype-db-status.json"
+          for target in runtime maintenance; do
+            ./grype "docker:comp-r14-$target:$EXPECTED_SHA" -o json --fail-on high > "$COMP_R14_OUT/$target-vulnerabilities.json" || failure=1
+          done
+          test "$failure" = 0
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R14_OUT"
+          cd "$COMP_R14_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r14-deployment-package-${{ github.sha }}
+          path: /tmp/comp-r14/
+          if-no-files-found: error
+          retention-days: 30

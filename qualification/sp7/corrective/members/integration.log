@@ -1,0 +1,7 @@
+=== RUN   TestSP7CorrectiveBrowserLeaderboard
+    sp7_integration_test.go:83: SP7 CORRECTIVE FIXTURE hands=10 authoritative completed match
+    sp7_integration_test.go:84: SP7 CHROMIUM PASS scenarios=2
+    sp7_integration_test.go:85: SP7 LEADERBOARD PASS projection fixtures: minimum five public four-human completed matches; opt-in/withdrawal; blocks; private and computer exclusion; best partnership
+--- PASS: TestSP7CorrectiveBrowserLeaderboard (23.38s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	24.405s

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scenarios": [
+    "career statistics: all 16 displayed fields match authenticated API; case and opt-in verified",
+    "outsider denied"
+  ],
+  "errors": [],
+  "externalRequests": 0,
+  "statistics": {
+    "fields": 16,
+    "hands": 10,
+    "meanAbsoluteBidError": 1.3,
+    "leaderboardOptIn": true
+  }
+}

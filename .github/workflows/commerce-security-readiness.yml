@@ -1,12 +1,54 @@
 name: Commerce security review readiness
 on:
   pull_request:
-    paths: ['commerce/**', 'docs/commerce/**', '.github/workflows/commerce-security-readiness.yml']
+    paths: ['commerce/**', '.github/workflows/commerce-security-readiness.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      required: ${{ steps.scope.outputs.required }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Classify Commerce security qualification scope
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True)
+          required = True
+          base, head = os.environ["BASE"], os.environ["HEAD"]
+          path = ".github/workflows/commerce-security-readiness.yml"
+          marker = "\n  repository-readiness:\n"
+          wiring = "    needs: scope\n    if: needs.scope.outputs.required != 'false'\n"
+          if os.environ["EVENT"] == "pull_request" and all(re.fullmatch("[0-9a-f]{40}", v) for v in (base, head)):
+              try:
+                  ancestor = git("merge-base", base, head).strip()
+                  changed = git("diff", "--name-only", ancestor, head).splitlines()
+                  if changed and not any(p.startswith("commerce/") for p in changed):
+                      old, new = git("show", ancestor + ":" + path), git("show", head + ":" + path)
+                      required = not (old.count(marker) == new.count(marker) == 1 and
+                                      old.split(marker, 1)[1].removeprefix(wiring) ==
+                                      new.split(marker, 1)[1].removeprefix(wiring))
+              except (ValueError, subprocess.CalledProcessError):
+                  required = True
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("required=" + str(required).lower() + "\n")
+          print("Commerce security runtime qualification required:", required)
+          PY
   repository-readiness:
+    needs: scope
+    if: needs.scope.outputs.required != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

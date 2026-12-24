@@ -1,7 +1,7 @@
 // Scoped to the dedicated local game route. Never intercept account or other app navigation.
 const CACHE='bonggoggles-spades-local-v1';
 const PAGE='/games/spades/play/';
-const CORE=['spades-local-entry.js','spades-local-ui.js','spades-local.js','spades-tabletop.js','spades-match.js','spades-deck.js','spades-bidding.js','spades-trick.js','spades-score.js','spades-settlement.js','spades-art.js','spades.css','spades-art.json'].map(p=>'/core/'+p);
+const CORE=['spades-ai.js','spades-ai-worker.js','spades-ai-runtime.js','spades-local-entry.js','spades-local-ui.js','spades-local.js','spades-tabletop.js','spades-match.js','spades-deck.js','spades-bidding.js','spades-trick.js','spades-score.js','spades-settlement.js','spades-art.js','spades.css','spades-art.json'].map(p=>'/core/'+p);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const manifest=await fetch('/core/spades-art.json',{cache:'reload'}).then(r=>{if(!r.ok)throw Error('Spades asset manifest unavailable');return r.json();});
  const assets=Object.keys(manifest.assets).map(p=>'/assets/games/spades/'+p);

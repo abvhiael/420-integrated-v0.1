@@ -318,6 +318,28 @@ jobs:
             scoped=True
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
           PY
+      - name: Classify exact SP-5 computer strategy qualification
+        id: sp5
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+          REF: ${{ github.ref }}
+        run: |
+          python3 - <<'PY'
+          import os,subprocess
+          expected={"bong-goggles/web/core/spades-ai.js":"2e7f89caa4359eff4be80467aed1cff5b542b96d","bong-goggles/web/core/spades-ai-worker.js":"71899e02af627e8adeb178760437b6f77abc2d7d","bong-goggles/web/core/spades-ai-runtime.js":"c1c6db839d3b4a418c7acfd57ebded78390ba3b2","bong-goggles/web/core/spades-local.js":"e27b1c8a2c29f2001c73c660aed3c998e72b5f3f","bong-goggles/web/core/spades-local-ui.js":"99132e843bd68cd4f790cfa8d974cfbe15cefabc","bong-goggles/web/core/spades-tabletop.js":"e412d4cfe03bff8193436515ddc492adad3f46e9","bong-goggles/web/core/spades-local-sw.js":"e2a1878f37b22bee59be9949c59ef177f6a583fb","bong-goggles/web/scripts/build.mjs":"1bd096aebf7774adf065ed884f10d1002be22367","bong-goggles/web/scripts/qualify-web.mjs":"fcef291fbe4e20e7f1ed799005a7d6abda85bc0b","bong-goggles/web/test/spades-ai.test.js":"1e386356048b28197560b1b3919b33bda7aba8a3","bong-goggles/web/scripts/qualify-sp5-tournament.mjs":"0f265e34ded6d5f1a6ef51700629d08d59229a94","bong-goggles/web/scripts/qualify-sp5-browser.mjs":"73fc5ae8534041be0f80cfe47309e0868cec743c","docs/games/classics/SP-5-COMPUTER-OPPONENTS.md":"52282a5485000a39fadcaced69e39c4228d3c2f4"}
+          scoped=False
+          if os.environ['EVENT']=='push' and os.environ['REF']=='refs/heads/feat/spades-sp5-ai':
+            base,head=os.environ['BASE'],os.environ['HEAD']
+            assert base=='b388fc50fa09208d25da007a8fd91a2f59c1d6cf', 'SP-5 unexpected qualification base; refuse broad fallback'
+            changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())
+            assert changed==set(expected)|{'.github/workflows/bong-goggles-web.yml'}, 'SP-5 unexpected changed paths'
+            for p,sha in expected.items():
+              assert subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==sha, 'SP-5 unexpected blob: '+p
+            scoped=True
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
+          PY
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -326,15 +348,15 @@ jobs:
         working-directory: bong-goggles/web
         run: npm install --no-audit --no-fund
       - name: Static web checks
-        if: steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true'
+        if: steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         run: npm run check
       - name: Web unit tests
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         run: npm test
       - name: Public social feed HTTP route regression tests
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true'
         working-directory: services/bong-goggles-indexer-v1
         run: node --test test/publicFeedHttp.test.js
       - name: SP-1 runtime verifier regression
@@ -477,6 +499,20 @@ jobs:
           git diff --check HEAD^ HEAD
           for f in bong-goggles/web/core/spades-{match,local,local-ui,local-entry,local-sw,tabletop}.js bong-goggles/web/scripts/{build,qualify-web,qualify-sp4-browser}.mjs; do node --check "$f"; done
           node --test bong-goggles/web/test/spades-{local,match,tabletop}.test.js | tee qualification/sp4-current/js-local.log
+      - name: SP-5 focused computer strategy and local persistence regression
+        if: steps.sp5.outputs.isolated == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp5-current
+          git rev-parse HEAD > qualification/sp5-current/source-sha.txt
+          git diff --check HEAD^ HEAD
+          for f in bong-goggles/web/core/spades-{ai,ai-worker,ai-runtime,local,local-ui,local-sw,tabletop}.js bong-goggles/web/scripts/{build,qualify-web,qualify-sp5-tournament,qualify-sp5-browser}.mjs; do node --check "$f"; done
+          node --test bong-goggles/web/test/spades-{ai,local,tabletop}.test.js | tee qualification/sp5-current/js-ai.log
+      - name: SP-5 seeded six-match tournament and bounded decisions
+        if: steps.sp5.outputs.isolated == 'true'
+        run: |
+          set -euo pipefail
+          node bong-goggles/web/scripts/qualify-sp5-tournament.mjs qualification/sp5-current/tournament-report.json | tee qualification/sp5-current/tournament.log
       - name: Default web build (browser retry reconstructs previously qualified dist)
         if: steps.sp36.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true'
         working-directory: bong-goggles/web
@@ -485,11 +521,12 @@ jobs:
           SP37_RETRY: ${{ steps.sp37.outputs.browser_retry }}
           SP38_SCOPED: ${{ steps.sp38.outputs.isolated }}
           SP4_SCOPED: ${{ steps.sp4.outputs.isolated }}
+          SP5_SCOPED: ${{ steps.sp5.outputs.isolated }}
         run: |
           npm run build
-          if [ "$SP2_RETRY" != true ] && [ "$SP37_RETRY" != true ] && [ "$SP38_SCOPED" != true ] && [ "$SP4_SCOPED" != true ]; then node scripts/verify-account-social-output.mjs disabled; fi
+          if [ "$SP2_RETRY" != true ] && [ "$SP37_RETRY" != true ] && [ "$SP38_SCOPED" != true ] && [ "$SP4_SCOPED" != true ] && [ "$SP5_SCOPED" != true ]; then node scripts/verify-account-social-output.mjs disabled; fi
       - name: Explicit Cloudflare account-social activation build
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           BG_ACCOUNT_SOCIAL_ACTIVATION: "true"
@@ -499,7 +536,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: Main-branch Pages production activation build (dashboard variables absent)
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true'
+        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         env:
           CF_PAGES: "1"
@@ -509,7 +546,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: BG-19.13 static asset and accessibility qualification
-        if: steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true'
+        if: steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true'
         working-directory: bong-goggles/web
         run: node scripts/qualify-web.mjs
       - name: SP-1 exact source and build publication qualification
@@ -554,7 +591,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
       - name: Frontend secret scan
-        if: steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && ((always() && !cancelled() && steps.sp2.outputs.isolated == 'true') || success())
+        if: steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && ((always() && !cancelled() && steps.sp2.outputs.isolated == 'true') || success())
         working-directory: bong-goggles/web
         run: |
           ! grep -RniE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|mnemonic[[:space:]]*[:=]|seed[_ -]?phrase[[:space:]]*[:=]|private[_-]?key[[:space:]]*[:=]' --exclude-dir=dist --exclude-dir=node_modules --exclude-dir=test .
@@ -794,5 +831,52 @@ jobs:
         with:
           name: sp4-local-play-qualification
           path: qualification/sp4-current/
+          if-no-files-found: error
+          retention-days: 7
+      - name: SP-5 isolated Chromium tooling
+        if: steps.sp5.outputs.isolated == 'true' && success()
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: SP-5 published difficulty selection and offline worker qualification
+        if: steps.sp5.outputs.isolated == 'true' && success()
+        working-directory: bong-goggles/web
+        env:
+          SP5_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SP5_SHA"
+          node scripts/qualify-sp5-browser.mjs
+      - name: SP-5 exact publication, offline worker cache and unchanged canonical rules
+        if: steps.sp5.outputs.isolated == 'true' && success()
+        run: |
+          set -euo pipefail
+          cd bong-goggles/web
+          for f in spades-{ai,ai-worker,ai-runtime,local,local-ui,local-sw,tabletop,match,deck,bidding,trick,score,settlement,art}.js spades.css spades-art.json spades-local-page.html; do cmp "core/$f" "dist/core/$f"; done
+          cmp core/spades-local-page.html dist/games/spades/play/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          base=Path('core')
+          names=['spades-ai.js','spades-ai-worker.js','spades-ai-runtime.js','spades-local-entry.js','spades-local-ui.js','spades-local.js','spades-local-page.html','spades-local-sw.js','spades-tabletop.js','spades-match.js','spades-deck.js','spades-bidding.js','spades-trick.js','spades-score.js','spades-settlement.js','spades-art.js','spades.css','spades-art.json']
+          h=hashlib.sha256()
+          for name in names:h.update((base/name).read_bytes())
+          expected=(base/'spades-local-sw.js').read_text().replace('bonggoggles-spades-local-v1','bonggoggles-spades-local-'+h.hexdigest()[:24])
+          assert Path('dist/games/spades/play/sw.js').read_text()==expected
+          for name,cap in {'spades-ai.js':16384,'spades-ai-worker.js':1024,'spades-ai-runtime.js':4096,'spades-local.js':12288,'spades-local-ui.js':8192,'spades-tabletop.js':32768,'spades-local-sw.js':4096}.items():
+              assert 0<(base/name).stat().st_size<=cap,name
+          PY
+          cd ../..
+          git diff --exit-code HEAD^ HEAD -- packages/spadesdeck docs/games/classics/spades bong-goggles/web/core/spades-match.js bong-goggles/web/core/spades-deck.js bong-goggles/web/core/spades-bidding.js bong-goggles/web/core/spades-trick.js bong-goggles/web/core/spades-score.js bong-goggles/web/core/spades-settlement.js
+          sha256sum bong-goggles/web/core/spades-ai.js bong-goggles/web/core/spades-ai-worker.js bong-goggles/web/core/spades-ai-runtime.js bong-goggles/web/core/spades-local.js bong-goggles/web/core/spades-local-ui.js bong-goggles/web/core/spades-tabletop.js bong-goggles/web/core/spades-local-sw.js bong-goggles/web/scripts/build.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/test/spades-ai.test.js bong-goggles/web/scripts/qualify-sp5-tournament.mjs bong-goggles/web/scripts/qualify-sp5-browser.mjs docs/games/classics/SP-5-COMPUTER-OPPONENTS.md bong-goggles/web/dist/core/spades-{ai,ai-worker,ai-runtime,local,local-ui,local-sw,tabletop,match,deck,bidding,trick,score,settlement,art}.js bong-goggles/web/dist/games/spades/play/{index.html,sw.js} > qualification/sp5-current/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp5-current/SOURCE-SHA256SUMS
+          cd qualification/sp5-current
+          sha256sum source-sha.txt js-ai.log tournament.log tournament-report.json browser-report.json SOURCE-SHA256SUMS *.png > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: steps.sp5.outputs.isolated == 'true' && always()
+        with:
+          name: sp5-computer-opponents-qualification
+          path: qualification/sp5-current/
           if-no-files-found: error
           retention-days: 7

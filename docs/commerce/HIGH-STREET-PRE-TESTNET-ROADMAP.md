@@ -1,6 +1,6 @@
 # High Street Market — pre-testnet remediation roadmap
 
-Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: HSM-R02.
+Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: HSM-R03 upon verified HSM-R02 merge.
 
 ## HSM-R01 — Baseline and historical evidence reconciliation
 
@@ -12,7 +12,7 @@ Acceptance: evidence-backed implementation, affected qualification only, exact S
 
 ## HSM-R02 — Canonical contract and dependency authorities
 
-**Status:** QUALIFIED — permanent evidence archived and independently verified; authorized merge pending.
+**Status:** CLOSED ON VERIFIED MERGE — exact implementation qualified; permanent archive and checksum-listed members independently verified.
 
 Pin consumed ABI/version, Registry graph, Wallet, Pay, Market, Arbitration, Indexer and SDK; identify transitive drift; preserve frozen V1 and Genesis release gates.
 

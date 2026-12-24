@@ -368,7 +368,17 @@
       "path": "qualification/hsm-r02/",
       "original_zip_blob": "d1cd551835449812ede8145480ddde38ee1437bd",
       "corrective_zip_blob": "eabb749b770c5860460447b9007492cf697f223e",
-      "verification": "Both repository ZIP blob IDs match independently downloaded and hashed artifacts; SHA256 and ZIP CRC/member validation passed."
-    }
+      "verification": "Both repository ZIP blob IDs match independently downloaded and hashed artifacts; SHA256 and ZIP CRC/member validation passed.",
+      "repair": {
+        "run": 51619112856,
+        "commit": "3e2702f103299465454f50a7fda51438c8339285",
+        "restored": [
+          "qualification/hsm-r02/original/qualification.log",
+          "qualification/hsm-r02/corrective/qualification.log"
+        ],
+        "verification": "Re-extracted exact original ZIP members, verified all SHA256SUMS, forced ignored files into Git, and independently read back both tracked logs."
+      }
+    },
+    "closeout": "CLOSED_ON_VERIFIED_MERGE"
   }
 }

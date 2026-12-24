@@ -160,7 +160,7 @@ func(h *Handler) liveDetail(w http.ResponseWriter,ctx context.Context,actor,id s
  out:=map[string]any{"id":id,"title":r.Title,"state":r.State,"role":role,"available":true,"next":r.Next,"recording":r.Recording,"tip":r.Tip,"online":online,"peak":r.Peak,"durationMs":r.Total}
  if role=="host"{out["distinctViewers"]=unique}
  if liveLease(ctx,h.db,id,actor)==nil{
-  var chat json.RawMessage;e=h.db.QueryRowContext(ctx,`SELECT COALESCE(jsonb_agg(x ORDER BY id),'[]'::jsonb) FROM (SELECT c.id,jsonb_build_object('id',c.id,'handle',p.handle,'message',c.message) x FROM shutterbud.live_chat c JOIN shutterbud.profiles p ON p.subject=c.actor WHERE c.room=$1 AND NOT c.hidden AND p.status='active' AND NOT shutterbud.blocked(c.actor,$2) ORDER BY c.id DESC LIMIT 100) t`,id,actor).Scan(&chat);if e!=nil{dbError(w,e);return};out["chat"]=chat
+  var chat json.RawMessage;e=h.db.QueryRowContext(ctx,`SELECT COALESCE(jsonb_agg(x ORDER BY id),'[]'::jsonb) FROM (SELECT c.id,jsonb_build_object('id',c.id,'handle',p.handle,'message',c.message) x FROM shutterbud.live_chat c JOIN shutterbud.profiles p ON p.subject=c.actor WHERE c.room=$1 AND NOT c.hidden AND NOT shutterbud.safety_hidden('account',c.actor) AND p.status='active' AND NOT shutterbud.blocked(c.actor,$2) ORDER BY c.id DESC LIMIT 100) t`,id,actor).Scan(&chat);if e!=nil{dbError(w,e);return};out["chat"]=chat
  }
  if role=="host"||role=="moderator"{
   var reports json.RawMessage;e=h.db.QueryRowContext(ctx,"SELECT COALESCE(jsonb_agg(jsonb_build_object('reason',reason,'count',n)),'[]'::jsonb) FROM (SELECT reason,count(*) n FROM shutterbud.live_reports WHERE room=$1 GROUP BY reason) q",id).Scan(&reports);if e!=nil{dbError(w,e);return};out["reports"]=reports

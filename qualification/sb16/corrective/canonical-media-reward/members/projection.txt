@@ -1,0 +1,8 @@
+=== RUN   TestSB10ActualCreatorRewards
+    sb07_canonical_integration_test.go:229: SB14 canonical restricted delivery and revocation PASS
+    sb07_canonical_integration_test.go:241: SB16 canonical media hide, age admission and revocation PASS
+    sb07_canonical_integration_test.go:258: SB14 community/original reward identity and moderation eligibility PASS
+    sb07_canonical_integration_test.go:258: SB16 revoked canonical original-work review PASS
+--- PASS: TestSB10ActualCreatorRewards (5.18s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/420id	6.217s

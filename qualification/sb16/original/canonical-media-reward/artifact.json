@@ -1,0 +1,20 @@
+{
+  "id": 17796459985,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc5NjQ1OTk4NQ==",
+  "name": "sb16-canonical-media-reward",
+  "size_in_bytes": 1250,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17796459985",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17796459985/zip",
+  "expired": false,
+  "digest": "sha256:972438a0cd51eec1e85d2866964d36e6373aef2da7b11122f8430d0c8190fe7c",
+  "created_at": "2026-12-24T20:17:50Z",
+  "updated_at": "2026-12-24T20:17:50Z",
+  "expires_at": "2026-12-31T20:14:52Z",
+  "workflow_run": {
+    "id": 51659691194,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb16",
+    "head_sha": "48aee9db5a8719fc42cd43cfe95aa1445244c2b4"
+  }
+}

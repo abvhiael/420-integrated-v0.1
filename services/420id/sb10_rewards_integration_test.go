@@ -61,6 +61,11 @@ func sb10RewardJourney(t *testing.T,h *sb.Handler,admin *sql.DB,call func(string
  source:=func(secret string,n int)sb.RewardSource{t.Helper();q:=httptest.NewRequest("POST",sb.Origin+"/api/v1/internal/reward-source",strings.NewReader(fmt.Sprintf("{\"source\":%q}",out.Source)));q.Header.Set("Content-Type","application/json");if secret!=""{q.Header.Set("Authorization","Bearer "+secret)};w:=httptest.NewRecorder();h.ServeHTTP(w,q);want(w,n);var v sb.RewardSource;if n==200{if e:=json.Unmarshal(w.Body.Bytes(),&v);e!=nil{t.Fatal(e)}};return v}
  source("",403);v:=source(cfg.SourceCredential,200);if v.Subject!=actor||len(v.Media)!=1||v.Media[0]!=fmt.Sprintf("%x",sha256.Sum256(photo)){t.Fatal("original upload fingerprint absent")}
  rights.Store(false);source(cfg.SourceCredential,403);rights.Store(true)
+ if _,e:=admin.Exec("INSERT INTO shutterbud.safety_restrictions(kind,target,hidden) VALUES('post',$1,true) ON CONFLICT(kind,target) DO UPDATE SET hidden=true",post);e!=nil{t.Fatal(e)}
+ request(a,403);source(cfg.SourceCredential,403)
+ if _,e:=admin.Exec("DELETE FROM shutterbud.safety_restrictions WHERE kind='post' AND target=$1",post);e!=nil{t.Fatal(e)}
+ source(cfg.SourceCredential,200)
+ t.Log("SB16 revoked canonical original-work review PASS")
  want(call("PUT",path+"/consent",a,`{"enabled":false}`),200);source(cfg.SourceCredential,403)
  want(call("PUT",path+"/consent",a,`{"enabled":true}`),200);latest:=source(cfg.SourceCredential,200);if latest.Source!=v.Source||latest.Evidence==v.Evidence{t.Fatal("consent revision not bound")}
  if _,e:=admin.Exec("SELECT 1");e!=nil{t.Fatal(e)}

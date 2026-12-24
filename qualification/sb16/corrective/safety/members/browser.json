@@ -1,0 +1,35 @@
+[
+  {
+    "role": "owner",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "errors": [],
+    "moderator": false
+  },
+  {
+    "role": "reviewer",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "errors": [],
+    "moderator": true
+  },
+  {
+    "role": "foreign",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "errors": [],
+    "moderator": false
+  }
+]

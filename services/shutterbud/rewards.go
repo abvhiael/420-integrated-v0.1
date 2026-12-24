@@ -44,6 +44,7 @@ func sourceIdentity(key []byte,kind,id string)string{return rewardOpaque(key,"42
 func(h *Handler) rewardSource(ctx context.Context,tx *sql.Tx,subject,root,id string)(RewardSource,error){
  v:=RewardSource{Subject:subject,Publication:id,RootKind:root,Media:[]string{},Normalized:[]string{},Commitments:[]string{},Parts:[]string{},Descriptions:[]string{},Captions:[]string{}}
  if h.rewards==nil||h.canonical==nil||!subjectRE.MatchString(id)||(root!="post"&&root!="visual"){return v,ErrInvalid}
+ var allowed bool;if e:=tx.QueryRowContext(ctx,"SELECT NOT shutterbud.safety_hidden('account',$1) AND NOT shutterbud.safety_hidden($2,$3)",subject,root,id).Scan(&allowed);e!=nil||!allowed{return v,errDenied}
  required,e:=canonicalRequired(ctx,tx);if e!=nil||!required{return v,errDenied}
  var caption string;var published time.Time
  q:=`SELECT p.revision,p.published_at,p.caption,c.revision FROM shutterbud.posts p JOIN shutterbud.profiles a ON a.subject=p.owner JOIN shutterbud.reward_consent c ON c.subject=p.owner WHERE p.id=$1 AND p.owner=$2 AND p.state='published' AND p.audience='public' AND p.sponsorship='' AND a.status='active' AND a.public AND a.discoverable AND c.enabled AND p.published_at<=clock_timestamp()-interval '24 hours' AND p.published_at>=clock_timestamp()-interval '7 days' AND NOT EXISTS(SELECT 1 FROM shutterbud.collaborators x WHERE x.post_id=p.id)`

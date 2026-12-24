@@ -27,8 +27,8 @@ const postView=`jsonb_build_object('id',p.id,'owner',a.handle,'state',p.state,'a
 const postJoin=" FROM shutterbud.posts p JOIN shutterbud.profiles a ON a.subject=p.owner "
 const commentsView=`COALESCE((SELECT jsonb_agg(jsonb_build_object('id',c.id,'handle',v.handle,'parent',c.parent_id,'body',c.body,'owned',c.actor=$1,'createdAt',c.created_at) ORDER BY c.created_at,c.id)
  FROM shutterbud.post_comments c JOIN shutterbud.profiles v ON v.subject=c.actor AND v.status='active'
- WHERE c.post_id=p.id AND NOT shutterbud.blocked(c.actor,$1) AND NOT shutterbud.blocked(c.actor,p.owner)
- AND (c.parent_id IS NULL OR EXISTS(SELECT 1 FROM shutterbud.post_comments root JOIN shutterbud.profiles rv ON rv.subject=root.actor AND rv.status='active' WHERE root.id=c.parent_id AND NOT shutterbud.blocked(root.actor,$1) AND NOT shutterbud.blocked(root.actor,p.owner)))),'[]'::jsonb)`
+ WHERE c.post_id=p.id AND shutterbud.safety_visible('comment',c.id::text,$1) AND NOT shutterbud.safety_hidden('account',c.actor) AND NOT shutterbud.blocked(c.actor,$1) AND NOT shutterbud.blocked(c.actor,p.owner)
+ AND (c.parent_id IS NULL OR EXISTS(SELECT 1 FROM shutterbud.post_comments root JOIN shutterbud.profiles rv ON rv.subject=root.actor AND rv.status='active' WHERE root.id=c.parent_id AND shutterbud.safety_visible('comment',root.id::text,$1) AND NOT shutterbud.safety_hidden('account',root.actor) AND NOT shutterbud.blocked(root.actor,$1) AND NOT shutterbud.blocked(root.actor,p.owner)))),'[]'::jsonb)`
 const galleryView=`jsonb_build_object('id',g.id,'owner',a.handle,'owned',g.owner=$1,'kind',g.kind,'title',g.title,'audience',g.audience,
  'posts',COALESCE((SELECT jsonb_agg(jsonb_build_object('id',x.post_id,'position',x.position) ORDER BY x.position) FROM shutterbud.gallery_posts x JOIN shutterbud.posts p ON p.id=x.post_id WHERE x.gallery_id=g.id AND p.state='published' AND shutterbud.post_visible(p.id,$1)),'[]'::jsonb))`
 const collectionView=`jsonb_build_object('id',c.id,'title',c.title,'posts',COALESCE((SELECT jsonb_agg(x.post_id ORDER BY x.post_id) FROM shutterbud.collection_posts x WHERE x.collection_id=c.id AND shutterbud.post_visible(x.post_id,$1)),'[]'::jsonb))`

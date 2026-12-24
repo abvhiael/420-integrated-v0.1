@@ -221,7 +221,7 @@ func(h *Handler) canonicalOperation(ctx context.Context,actor,id,action string)(
   if j.Stage!="READY"{return empty,nil,errConflict}
   var allowed bool
   q:="SELECT shutterbud.post_visible($1,$2)"
-  if j.Kind=="visual"{q="SELECT shutterbud.visual_live($1,$2) OR EXISTS(SELECT 1 FROM shutterbud.visuals WHERE id=$1 AND owner=$2 AND state='draft')"}
+  if j.Kind=="visual"{q="SELECT shutterbud.visual_live($1,$2) OR EXISTS(SELECT 1 FROM shutterbud.visuals WHERE id=$1 AND owner=$2 AND state='draft' AND shutterbud.safety_visible('visual',id::text,$2))"}
   if e=tx.QueryRowContext(ctx,q,j.Source,actor).Scan(&allowed);e!=nil{return empty,nil,e};if !allowed{return empty,nil,errMissing}
   body,e:=v.Read(ctx,a);if e!=nil{return empty,nil,e};if uint64(len(body))!=j.Size||digestVisual(body)!=j.SHA{return empty,nil,errConflict};if e=tx.Commit();e!=nil{return empty,nil,e};return j,body,nil
  case "retire":
@@ -274,7 +274,7 @@ func(h *Handler) canonicalFrame(w http.ResponseWriter,r *http.Request,ctx contex
  // claimed wallet, object reference or possession of a canonical identifier.
  q:="SELECT "+journalCols+" FROM shutterbud.canonical_media WHERE kind=$1 AND source_id=$2 AND slot=$3 AND rendition=$4 AND stage='READY' AND NOT withdrawn AND "
  args:=[]any{kind,id,slot,rendition,actor}
- if kind=="post"{q+="shutterbud.post_visible(source_id,$5) AND EXISTS(SELECT 1 FROM shutterbud.posts p WHERE p.id=source_id AND (p.state='published' OR p.owner=$5))"}else if highlight!=""{q+="shutterbud.highlight_access($6,source_id,$5)";args=append(args,highlight)}else{q+="(shutterbud.visual_live(source_id,$5) OR EXISTS(SELECT 1 FROM shutterbud.visuals v WHERE v.id=source_id AND v.owner=$5 AND v.state='draft'))"}
+ if kind=="post"{q+="shutterbud.post_visible(source_id,$5) AND EXISTS(SELECT 1 FROM shutterbud.posts p WHERE p.id=source_id AND (p.state='published' OR p.owner=$5))"}else if highlight!=""{q+="shutterbud.highlight_access($6,source_id,$5)";args=append(args,highlight)}else{q+="(shutterbud.visual_live(source_id,$5) OR EXISTS(SELECT 1 FROM shutterbud.visuals v WHERE v.id=source_id AND v.owner=$5 AND v.state='draft' AND shutterbud.safety_visible('visual',v.id::text,$5)))"}
  j,e:=readJournal(h.db.QueryRowContext(ctx,q,args...));if e!=nil{canonicalErr(w,e);return true}
  v,_,_,e:=h.canonical.target(ctx,j);if e!=nil{canonicalErr(w,e);return true}
  cookie,e:=r.Cookie(gateway.CookieSession);if e!=nil{deny(w,403);return true}

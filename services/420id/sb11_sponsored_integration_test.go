@@ -42,7 +42,7 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  grants,e:=os.ReadFile("../shutterbud/grants.sql");if e!=nil{t.Fatal(e)};if _,e=admin.Exec(string(grants));e!=nil{t.Fatal(e)}
  if e=sb.Ready(ctx,runtime);e!=nil{t.Fatal(e)}
  if _,e=runtime.Exec("UPDATE shutterbud.sponsored_admissions SET adult_verified=true");e==nil{t.Fatal("runtime can self-admit")}
- var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count!=12{t.Fatal("migration ledger",count,e)}
+ var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count!=13{t.Fatal("migration ledger",count,e)}
  store,e:=NewStore(db,[]string{"bong-goggles",sb.AppID});if e!=nil{t.Fatal(e)}
  mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
  uid1,_:=newID();uid2,_:=newID();emails:=[]string{uid1+"@example.org",uid2+"@example.org"};secret:=bytes.Repeat([]byte{42},32)
@@ -140,6 +140,11 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  if w.Code!=200||strings.Contains(w.Body.String(),"Tampered creative")||strings.Contains(w.Body.String(),cfg.Creative[0].Title){t.Fatal("creative commitment bypass",w.Code,w.Body.String())}
  for i,asset:=range prepared.Assets{resp:=get(path+"/media/"+id+"/"+strconv.Itoa(i)+"/asset",a,200);if !bytes.Equal(resp.Body.Bytes(),asset.Data)||resp.Header().Get("Content-Type")!=asset.MIME{t.Fatal("creative bytes changed")}}
  get(path+"/media/"+id+"/0/asset",b,403)
+ if _,e=admin.Exec("INSERT INTO shutterbud.safety_restrictions(kind,target,hidden) VALUES('account',$1,true)",subjectA);e!=nil{t.Fatal(e)}
+ get(path+"/media/"+id+"/0/asset",a,403)
+ if _,e=admin.Exec("DELETE FROM shutterbud.safety_restrictions WHERE kind='account' AND target=$1",subjectA);e!=nil{t.Fatal(e)}
+ get(path+"/media/"+id+"/0/asset",a,200)
+ t.Log("SB16 suspended account canonical advertising delivery denied PASS")
  body:=`{"campaign":"`+id+`"}`
  if _,e=admin.Exec("UPDATE shutterbud.sponsored_admissions SET approved_until=clock_timestamp()-interval '1 second',revision=revision+1 WHERE subject=$1",subjectA);e!=nil{t.Fatal(e)}
  if v:=state(a);len(v.Items)!=0{t.Fatal("expired adult approval disclosed",v)};send("POST",path+"/start",a,body,403)

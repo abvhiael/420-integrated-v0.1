@@ -6,6 +6,7 @@ import "../pay/PaymentRegistry420.sol";
 import "../pay/InvoiceRegistry420.sol";
 import "../pay/MerchantRegistry420.sol";
 import "../pay/RefundManager420.sol";
+import "../pay/PaymentRouter420.sol";
 
 /// @notice Permissionless submission of canonical Pay evidence to governance-approved Market authority.
 /// @dev No custody, financial finalization authority, mutable dependencies or privileged web reporter.
@@ -16,6 +17,15 @@ contract MarketPaySettlementAdapter420 {
     InvoiceRegistry420 public immutable invoices;
     MerchantRegistry420 public immutable merchants;
     uint256 public immutable deploymentChainId;
+    address public immutable paymentRouter;
+    address public immutable quoteSource;
+    address public immutable settlementRouter;
+    bytes32 private immutable payHash;
+    bytes32 private immutable invoiceHash;
+    bytes32 private immutable merchantHash;
+    bytes32 private immutable routerHash;
+    bytes32 private immutable quoteHash;
+    bytes32 private immutable settlementHash;
     mapping(bytes32 => bytes32) public orderPayment;
     mapping(bytes32 => bytes32) public paymentOrder;
     mapping(bytes32 => bool) public refundReported;
@@ -41,6 +51,15 @@ contract MarketPaySettlementAdapter420 {
             revert InvalidDependency();
         }
         deploymentChainId = block.chainid;
+        paymentRouter = _activeBinding(PayIds420.PAYMENT_ROUTER);
+        quoteSource = _activeBinding(PayIds420.NATIVE_QUOTE_SOURCE);
+        settlementRouter = _activeBinding(PayIds420.SETTLEMENT_ROUTER);
+        payHash = payments_.codehash;
+        invoiceHash = invoices_.codehash;
+        merchantHash = merchants_.codehash;
+        routerHash = paymentRouter.codehash;
+        quoteHash = quoteSource.codehash;
+        settlementHash = settlementRouter.codehash;
     }
 
     function protocolVersion() external pure returns (uint32) {
@@ -85,7 +104,18 @@ contract MarketPaySettlementAdapter420 {
         if (block.chainid != deploymentChainId) revert InvalidChain();
         if (_activeBinding(PayIds420.PAYMENT_REGISTRY) != address(payments)
             || _activeBinding(PayIds420.INVOICE_REGISTRY) != address(invoices)
-            || _activeBinding(PayIds420.MERCHANT_REGISTRY) != address(merchants)) revert InvalidDependency();
+            || _activeBinding(PayIds420.MERCHANT_REGISTRY) != address(merchants)
+            || _activeBinding(PayIds420.PAYMENT_ROUTER) != paymentRouter
+            || _activeBinding(PayIds420.NATIVE_QUOTE_SOURCE) != quoteSource
+            || _activeBinding(PayIds420.SETTLEMENT_ROUTER) != settlementRouter
+            || address(payments).codehash != payHash || address(invoices).codehash != invoiceHash
+            || address(merchants).codehash != merchantHash || paymentRouter.codehash != routerHash
+            || quoteSource.codehash != quoteHash || settlementRouter.codehash != settlementHash
+            || PaymentRouter420(paymentRouter).registry() != payments.registry()
+            || CanonicalPayQuote420(quoteSource).registry() != payments.registry()
+            || SettlementRouter420(settlementRouter).registry() != payments.registry()
+            || PaymentRouter420(paymentRouter).settlementRouter() != settlementRouter
+            || SettlementRouter420(settlementRouter).paymentRouter() != paymentRouter) revert InvalidDependency();
     }
 
     function _requireOrder(bytes32 orderId) private view returns (OrderRegistry420.Order memory o) {
@@ -93,7 +123,8 @@ contract MarketPaySettlementAdapter420 {
         o = orders.getOrder(orderId);
         if (o.buyer == address(0) || orders.orderGuard(orderId) != address(this)
             || orders.orderGuardCodeHash(orderId) != address(this).codehash
-            || !orders.policyRegistry().isSettlementReporter(o.settlementAdapterId, address(this))) {
+            || !orders.policyRegistry().isSettlementReporter(o.settlementAdapterId, address(this))
+            || invoices.approvedInvoiceGuards(address(this)) != address(this).codehash) {
             revert InvalidDependency();
         }
     }
@@ -195,7 +226,8 @@ contract MarketPaySettlementAdapter420 {
         else {
             if (orderPayment[orderId] != paymentId) revert InvalidEvidence();
             (, PaymentRegistry420.Payment memory p) = _evidence(orderId, paymentId);
-            if (p.status == PaymentRegistry420.Status.REFUNDED && !refundReported[orderId]) {
+            if (p.status == PaymentRegistry420.Status.REFUNDED && !refundReported[orderId]
+                && orders.orderStatus(orderId) != OrderRegistry420.Status.COMPLETED) {
                 _fullRefundDelivered(paymentId, p);
                 _recordRefund(orderId, paymentId);
             }

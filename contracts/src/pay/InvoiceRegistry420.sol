@@ -60,8 +60,6 @@ contract InvoiceRegistry420 is GenesisResidentAccess420 {
         address asset;
         uint256 amount;
     }
-    mapping(address => bytes32) public approvedInvoiceGuards;
-    mapping(bytes32 => GuardedInvoice) public guardedInvoices;
     event InvoiceGuardApproved(address indexed guard, bytes32 codeHash);
     event GuardedInvoiceReserved(bytes32 indexed invoiceId, address indexed guard, address indexed payer);
     event GuardedInvoiceCancelled(bytes32 indexed invoiceId);
@@ -176,6 +174,8 @@ contract InvoiceRegistry420 is GenesisResidentAccess420 {
     }
 
     mapping(bytes32 => PosTerms) public posTerms;
+    mapping(address => bytes32) public approvedInvoiceGuards;
+    mapping(bytes32 => GuardedInvoice) public guardedInvoices;
 
     function createPosInvoice(
         bytes32 invoiceId, bytes32 merchantId, bytes32 locationId, uint256 subtotal,

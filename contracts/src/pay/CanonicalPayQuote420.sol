@@ -162,6 +162,10 @@ contract CanonicalPayQuote420 is GenesisResidentAccess420, IFeeQuote420 {
         (uint256 output, uint256 impact) =
             IPaySwapPool420(pool).quoteCanonicalSwap(r.inputAsset, r.settlementAsset, r.maxInput);
         require(output >= r.minOutput && impact <= i.maxSlippageBps, "conversion price");
+        // A guarded invoice binds the exact settlement output, not merely a minimum.
+        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).validateGuardedCheckout(
+            r.invoiceId, r.payer, r.settlementAsset, output
+        );
         uint256 fee = r.maxInput * IPaySwapPool420(pool).feeBps() / 10_000;
         q.swap = ICanonicalSettlement420.Quote({
             quoteId: keccak256(abi.encode(address(this), block.chainid, i.root, pool, pool.codehash, r, output, impact, fee)),

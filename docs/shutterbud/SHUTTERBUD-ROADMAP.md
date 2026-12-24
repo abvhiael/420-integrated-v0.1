@@ -1,6 +1,6 @@
 # ShutterBud canonical roadmap
 
-Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 and SB-12 closure 2026-12-24; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
+Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 through SB-13 closure 2026-12-24; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
 
 | Phase | Scope | State |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 and SB-12 closure 2026
 | SB-10 | Creator contribution rewards | CLOSED — repository-qualified, archived and integrated within documented scope |
 | SB-11 | Opt-in Cannaseur sponsored attention | CLOSED — repository-qualified, archived and integrated within documented scope |
 | SB-12 | Creator Studio, analytics and monetization | CLOSED upon authorized integration — repository-qualified, archived and reconciled within documented scope |
-| SB-13 | The Darkroom and advanced creative tools | Repository-qualified and permanently archived; awaiting authorized integration |
+| SB-13 | The Darkroom and advanced creative tools | CLOSED upon authorized integration — repository-qualified and permanently archived |
 | SB-14 | Communities, galleries and cannabis culture | Pending |
 | SB-15 | Livestreaming and real-time creator engagement | Pending |
 | SB-16 | Moderation, trust, reputation and privacy | Pending |
@@ -27,7 +27,7 @@ Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 and SB-12 closure 2026
 | SB-21 | Operational testnet deployment and qualification | Pending |
 | SB-22 | Post-Genesis production launch | Pending |
 
-SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-13 is the next implementation milestone. SB-01 exact-head evidence: ../../qualification/sb01/; run 51435523998.
+SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-14 is the next implementation milestone. SB-01 exact-head evidence: ../../qualification/sb01/; run 51435523998.
 
 SB-02 evidence: ../../qualification/sb02/; initial run 51440051010 (partial success, browser failed), corrective run 51441496099 (60/60 browser combinations), independent archive run 51442436701 (success).
 
@@ -61,3 +61,6 @@ Owner authorized merge and formal closure on 2026-12-24 via PR #1774. A further 
 SB-13 repository qualification complete. Exact implementation SHA `2dfdd484e7e5f07d3220f30fd13d9adc3338c682`; run 51624740996, job 159569111485 passed TestSB13ImageFidelity, TestSB13BoundsAndCaptionIsolation and TestSB13ActualDarkroom. Application build, JS/Python syntax checks, immutable migrations 001–009, actual migration 010/idempotent readiness and restricted original grants passed. Exact crop/rotation pixels, deterministic tone, monochrome, grain, all presets, frame/mark rendering, invalid recipe/media/CSRF rejection, original byte identity, reset, stale revision and foreign-account denial, actual WebM trim and selected cover, retimed captions, destination ownership, occupied-slot denial and original-versus-rendition SHA-256 placement verified. Canonical-required publication and scan gate fail closed without configured authority. Deactivation/reactivation and account deletion preserve/recover/erase private originals as appropriate. Actual authenticated Chromium owner edited photo and video at 320/390/768/1440px with no page errors, native keyboard adjustment, saved recipe recovery, original download and caption track; foreign owner denied. Local test TLS fixture, not public certificate/deployment qualification.
 
 Permanent evidence [qualification/sb13/original](../../qualification/sb13/original/): original artifact 17783714120 (214552 bytes), SHA-256 `33644d774d88fcef707bccf64bc53ca9b173dc7d0bf93fbba87adc47e987dc5c`, Git blob `d0720b2a335c6d41621e5a15a4e302957bd847db`. Independent downloaded ZIP verification: CRC, exact source pin and 7 internal manifest checksums. Archive-only run 51625488063, job 159571588667; archive commit `faa57173a765ac423eb7ec6ccd53860cc13a5291`. Extraction and independent fetched Git repository readback verified all 13 archived objects, original bytes and 7 internal member checksums. Screenshots, browser report, decoder versions, complete logs and run/job/artifact metadata retained. No source/dependency changes since qualification. Main baseline `930a0811ab2ab793ee6c4e2a4e1e0a8ef3942e9d` unchanged. No corrective/redundant or unrelated qualification initiated.
+
+
+Owner authorized merge and formal closure on 2026-12-24 via PR #1776. SB-13 closes upon integration within the documented repository qualification scope. Exact qualified implementation `2dfdd484e7e5f07d3220f30fd13d9adc3338c682`, original qualification run 51624740996 and independent archive readback run 51625488063 remain preserved. No implementation changes after qualification. SB-14 — Communities, galleries and cannabis culture — is next. Operational SB-21/SB-22 gates remain open.

@@ -227,7 +227,7 @@ Owner authorized merge and formal closure on 2026-12-24 via PR #1774. A further 
 
 ## SB-13 acceptance register
 
-**Repository-qualified; awaiting authorized merge and formal closure.**
+**CLOSED upon authorized integration — repository-qualified Darkroom and advanced creative tools, 2026-12-24.**
 
 | ID | Qualification boundary | Disposition |
 |---|---|---|
@@ -244,3 +244,6 @@ SB-13 repository qualification complete. Exact implementation SHA `2dfdd484e7e5f
 Permanent evidence [qualification/sb13/original](../../qualification/sb13/original/): original artifact 17783714120 (214552 bytes), SHA-256 `33644d774d88fcef707bccf64bc53ca9b173dc7d0bf93fbba87adc47e987dc5c`, Git blob `d0720b2a335c6d41621e5a15a4e302957bd847db`. Independent downloaded ZIP verification: CRC, exact source pin and 7 internal manifest checksums. Archive-only run 51625488063, job 159571588667; archive commit `faa57173a765ac423eb7ec6ccd53860cc13a5291`. Extraction and independent fetched Git repository readback verified all 13 archived objects, original bytes and 7 internal member checksums. Screenshots, browser report, decoder versions, complete logs and run/job/artifact metadata retained. No source/dependency changes since qualification. Main baseline `930a0811ab2ab793ee6c4e2a4e1e0a8ef3942e9d` unchanged. No corrective/redundant or unrelated qualification initiated.
 
 Scope: repository qualification only. Bounded PNG/JPEG and WebM; video trim/cover (not still-photo filters); last saved recipe recovery; numeric keyboard-accessible editor; fixed bitmap watermark text; no production deployment or independent new kernel sandbox claim. Live scanner/provider provisioning, native devices and operational testnet remain at their established gates. SB-14 follows authorized integration.
+
+
+Owner authorized merge and formal closure on 2026-12-24 via PR #1776. SB-13 closes upon integration within the documented repository qualification scope. Exact qualified implementation `2dfdd484e7e5f07d3220f30fd13d9adc3338c682`, original qualification run 51624740996 and independent archive readback run 51625488063 remain preserved. No implementation changes after qualification. SB-14 — Communities, galleries and cannabis culture — is next. Operational SB-21/SB-22 gates remain open.

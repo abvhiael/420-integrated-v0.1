@@ -32,7 +32,7 @@ jobs:
           api='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
           root=pathlib.Path('qualification/hsm-r02/shared-consumer')
           root.mkdir(parents=True,exist_ok=True)
-          def get(path): return subprocess.check_output(['gh','api',api+path])
+          def get(path): return subprocess.check_output(['gh','api','--allow-escape-sequences',api+path])
           def digest(b): return hashlib.sha256(b).hexdigest()
           def put(path,data): path.write_bytes(data)
           records=[]

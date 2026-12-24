@@ -1,0 +1,30 @@
+=== RUN   TestSB15ActualLive
+    sb15_live_integration_test.go:171: SB15 actual canonical live tip settlement PASS
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57440: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57466: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57476: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57504: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57508: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57524: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57488: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57502: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57528: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57566: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57598: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57600: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57614: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57628: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57634: remote error: tls: unknown certificate
+2026/12/24 17:15:28 http: TLS handshake error from 127.0.0.1:57640: remote error: tls: unknown certificate
+2026/12/24 17:15:33 http: TLS handshake error from 127.0.0.1:57652: remote error: tls: unknown certificate
+2026/12/24 17:15:33 http: TLS handshake error from 127.0.0.1:57676: remote error: tls: unknown certificate
+2026/12/24 17:15:33 http: TLS handshake error from 127.0.0.1:57702: remote error: tls: unknown certificate
+2026/12/24 17:15:33 http: TLS handshake error from 127.0.0.1:57706: remote error: tls: unknown certificate
+2026/12/24 17:15:33 http: TLS handshake error from 127.0.0.1:57692: remote error: tls: unknown certificate
+2026/12/24 17:15:33 http: TLS handshake error from 127.0.0.1:57720: remote error: tls: unknown certificate
+2026/12/24 17:15:33 http: TLS handshake error from 127.0.0.1:57732: remote error: tls: unknown certificate
+SB15 actual authenticated Chromium capture, playback and chat PASS
+    sb15_live_integration_test.go:214: SB15 actual stream authority, WebM recording/replay, reconnect, moderation, independent score, capacity 3/5, and lifecycle PASS
+--- PASS: TestSB15ActualLive (9.51s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/420id	10.539s

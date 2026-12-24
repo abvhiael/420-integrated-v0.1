@@ -119,10 +119,12 @@ func main(){
   log.Fatal("Unrecognized BC-0.5 room activation mode")
  }
  spadesMode:=os.Getenv("SOCIAL420_SPADES_MODE")
- switch spadesMode{case "", "disabled":case "restricted-acceptance":
+ if e=authorizeSpadesMode(spadesMode,os.Getenv("SOCIAL420_SPADES_RELEASE_AUTHORIZATION"),os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance",runtime.Version());e!=nil{log.Fatal(e)}
+ spadesProduction:=spadesMode=="production"
+ var spadesWorkerHealthy atomic.Int64
+ if spadesMode=="restricted-acceptance"||spadesProduction{
   ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
-  if e=handler.EnableSpades(ctx);e!=nil{done();log.Fatal("SP-6 Spades schema/grants or room authority unavailable")};done()
- default:log.Fatal("Unrecognized SP-6 activation mode; production activation is separately gated")
+  if e=handler.EnableSpades(ctx);e!=nil{done();log.Fatal("SP-10 Spades schema/grants or room authority unavailable")};done()
  }
  mahjongMode:=os.Getenv("SOCIAL420_MAHJONG_MODE")
  if e=authorizeMahjongMode(mahjongMode,os.Getenv("SOCIAL420_MAHJONG_RELEASE_AUTHORIZATION"),os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
@@ -266,6 +268,19 @@ func main(){
   log.Print("GO-10 production rules v1, migration 020 and restricted runtime grants verified")
  }
  mux:=http.NewServeMux()
+ mux.HandleFunc("/social-api/spades-readiness",func(w http.ResponseWriter,r *http.Request){
+  if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}
+  w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Type","application/json")
+  ready:=false
+  if spadesProduction&&handler.Spades!=nil{
+   ctx,done:=context.WithTimeout(r.Context(),2*time.Second)
+   last:=spadesWorkerHealthy.Load()
+   ready=last>0&&time.Since(time.Unix(0,last))<20*time.Second&&db.PingContext(ctx)==nil
+   done()
+  }
+  if !ready{w.WriteHeader(http.StatusServiceUnavailable)}
+  _=json.NewEncoder(w).Encode(map[string]any{"ready":ready,"spadesProduction":spadesProduction,"rulesetBlob":spadesRulesetBlob,"toolchain":runtime.Version(),"workerReady":ready,"releaseAuthorization":spadesReleaseEvidence})
+ })
  mux.HandleFunc("/social-api/mahjong-readiness",func(w http.ResponseWriter,r *http.Request){
   if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}
   w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Type","application/json")
@@ -300,7 +315,7 @@ func main(){
  server:=&http.Server{Addr:":"+port,Handler:mux,ReadHeaderTimeout:5*time.Second,
   ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16*1024}
  ctxServer,cancel:=signal.NotifyContext(context.Background(),syscall.SIGINT,syscall.SIGTERM);defer cancel()
- if handler.Spades!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Spades.Sweep(ctx);e!=nil{log.Print("SP-6 work sweep unavailable")};done()}}}()}
+ if handler.Spades!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Spades.Sweep(ctx);e!=nil{spadesWorkerHealthy.Store(0);log.Print("SP-10 work sweep unavailable")}else{spadesWorkerHealthy.Store(time.Now().UnixNano())};done()}}}()}
  if handler.Mahjong!=nil{go func(){ticker:=time.NewTicker(time.Second);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Mahjong.Sweep(ctx);e!=nil{mahjongWorkerHealthy.Store(0);log.Print("MJ-10 work sweep unavailable")}else{mahjongWorkerHealthy.Store(time.Now().UnixNano())};done()}}}()}
  go func(){ticker:=time.NewTicker(time.Minute);defer ticker.Stop();for{
   select{case <-ctxServer.Done():return;case <-ticker.C:

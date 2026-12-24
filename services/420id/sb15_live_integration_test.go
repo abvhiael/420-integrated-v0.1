@@ -43,7 +43,9 @@ func TestSB15ActualLive(t *testing.T){
  store,e:=NewStore(db,[]string{"bong-goggles",sb.AppID});if e!=nil{t.Fatal(e)}
  mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
  uid1,_:=newID();uid2,_:=newID();uid3,_:=newID();uid4,_:=newID();uid5,_:=newID();uid6,_:=newID();emails:=[]string{uid1+"@example.org",uid2+"@example.org",uid3+"@example.org",uid4+"@example.org",uid5+"@example.org",uid6+"@example.org"};secret:=bytes.Repeat([]byte{42},32)
- central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",WalletChainID:31337,ShutterBudEconomicsKey:bytes.Repeat([]byte{8},32),SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ identityTLS:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){r.Host="id.420integrated.org";central.ServeHTTP(w,r)}));defer identityTLS.Close()
+ binding:=sb.WalletBindingClient{Origin:identityTLS.URL,Credential:encodeBytes(secret),HTTP:identityTLS.Client()}
  client:=&http.Client{Transport:sb08Transport(func(r *http.Request)(*http.Response,error){
   q:=httptest.NewRequest(r.Method,testOrigin+r.URL.Path,r.Body);q.Header=r.Header.Clone();q.RemoteAddr="127.0.0.23:12345";w:=httptest.NewRecorder();central.ServeHTTP(w,q);return w.Result(),nil
  })}
@@ -119,7 +121,7 @@ func TestSB15ActualLive(t *testing.T){
   if _,e=db.Exec("INSERT INTO account420.wallet_links(id,account_id,chain_id,wallet_address,kind) VALUES($1,$2,31337,$3,'eoa')",id(),account,v.w);e!=nil{t.Fatal(e)}
  }
  var pay sb.CommerceConfig;raw,e=os.ReadFile(os.Getenv("SB15_PAY_DEPLOYMENT"));if e!=nil||json.Unmarshal(raw,&pay)!=nil{t.Fatal("Pay manifest",e)}
- roots:=x509.NewCertPool();roots.AddCert(proxy.Certificate());pay.RPC=proxy.URL;pay.Identity=db
+ roots:=x509.NewCertPool();roots.AddCert(proxy.Certificate());pay.RPC=proxy.URL;pay.Identity=binding
  if e=h.ConfigureCommerceWithRoots(pay,roots);e!=nil{t.Fatal(e)}
  parse:=func(w *httptest.ResponseRecorder,v any){t.Helper();if e:=json.Unmarshal(w.Body.Bytes(),v);e!=nil{t.Fatal(e,w.Body.String())}}
  mine:=func(){cast("rpc","--rpc-url",rpc,"anvil_mine","0x45","0x0")}

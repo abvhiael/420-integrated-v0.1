@@ -86,7 +86,8 @@ func main(){
    required("AUTH420_NAMES_ADDRESS"),required("AUTH420_NAMES_CODE_HASH"),nil)
   if e!=nil{log.Fatal("Invalid pinned Identity420/Names420 configuration")}
  }
- h,e:=account.NewAcceptanceHandler(auth,account.AcceptanceConfig{Emails:strings.Split(required("AUTH420_ACCEPTANCE_EMAILS"),","),RateKey:rate,TrustedTLSProxy:true,SessionApp:sessionApp,ProfileMode:mode=="profile-acceptance"||mode=="wallet-acceptance"||mode=="identity-acceptance"||mode=="monetization-acceptance",WalletMode:mode=="wallet-acceptance"||mode=="identity-acceptance"||mode=="monetization-acceptance",WalletChainID:chain,ContractVerifier:contract,IdentityMode:mode=="identity-acceptance",IdentityReader:identity,SSOClients:ssoClients,MonetizationMode:mode=="monetization-acceptance"})
+ var sbKey []byte;if raw:=os.Getenv("AUTH420_SHUTTERBUD_ECONOMICS_KEY");raw!=""{sbKey,e=base64.RawURLEncoding.Strict().DecodeString(raw);if e!=nil||len(sbKey)!=32||mode!="monetization-acceptance"{log.Fatal("invalid ShutterBud economics authority")}}
+ h,e:=account.NewAcceptanceHandler(auth,account.AcceptanceConfig{Emails:strings.Split(required("AUTH420_ACCEPTANCE_EMAILS"),","),RateKey:rate,TrustedTLSProxy:true,SessionApp:sessionApp,ProfileMode:mode=="profile-acceptance"||mode=="wallet-acceptance"||mode=="identity-acceptance"||mode=="monetization-acceptance",WalletMode:mode=="wallet-acceptance"||mode=="identity-acceptance"||mode=="monetization-acceptance",WalletChainID:chain,ContractVerifier:contract,IdentityMode:mode=="identity-acceptance",IdentityReader:identity,SSOClients:ssoClients,ShutterBudEconomicsKey:sbKey,MonetizationMode:mode=="monetization-acceptance"})
  if e!=nil{log.Fatal("Acceptance configuration rejected")}
  ctx,cancel:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer cancel()
  preflight,stop:=context.WithTimeout(ctx,10*time.Second)

@@ -45,17 +45,13 @@ func main(){
  if path:=os.Getenv("SB_SPONSORED_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>90*1024*1024{log.Fatal("unsafe sponsored configuration")}
   raw,e:=os.ReadFile(path);var c sb.SponsoredConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil{log.Fatal("invalid sponsored configuration")}
-  rawDSN:=required("SB_SPONSORED_IDENTITY_READONLY_DSN");u,e:=url.Parse(rawDSN);if e!=nil||u.User==nil||u.Hostname()==""||u.Path!="/account420"||(u.Scheme!="postgres"&&u.Scheme!="postgresql")||u.Fragment!=""||u.Query().Get("sslmode")!="verify-full"{log.Fatal("unsafe identity reader configuration")}
-  for k,v:=range u.Query(){if len(v)!=1||(k!="sslmode"&&k!="sslrootcert"&&k!="connect_timeout"&&k!="application_name"){log.Fatal("unsafe identity database option")}}
-  reader,e:=sql.Open("postgres",rawDSN);if e!=nil{log.Fatal("identity reader unavailable")};defer reader.Close();reader.SetMaxOpenConns(4);c.Identity=reader
+  c.Identity=sb.WalletBindingClient{Origin:required("SB_IDENTITY_ORIGIN"),Credential:base64.RawURLEncoding.EncodeToString(secret("SB_CLIENT_SECRET"))}
   if h.ConfigureSponsored(c)!=nil{log.Fatal("sponsored configuration rejected")}
  }
  if path:=os.Getenv("SB_COMMERCE_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe commerce configuration")}
   raw,e:=os.ReadFile(path);var c sb.CommerceConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil{log.Fatal("invalid commerce configuration")}
-  dsn:=required("SB_COMMERCE_IDENTITY_READONLY_DSN");u,e:=url.Parse(dsn);if e!=nil||u.User==nil||u.Hostname()==""||u.Path!="/account420"||(u.Scheme!="postgres"&&u.Scheme!="postgresql")||u.Fragment!=""||u.Query().Get("sslmode")!="verify-full"{log.Fatal("unsafe commerce identity reader configuration")}
-  for k,v:=range u.Query(){if len(v)!=1||(k!="sslmode"&&k!="sslrootcert"&&k!="connect_timeout"&&k!="application_name"){log.Fatal("unsafe identity database option")}}
-  reader,e:=sql.Open("postgres",dsn);if e!=nil{log.Fatal("commerce identity reader unavailable")};defer reader.Close();reader.SetMaxOpenConns(4);c.Identity=reader
+  c.Identity=sb.WalletBindingClient{Origin:required("SB_IDENTITY_ORIGIN"),Credential:base64.RawURLEncoding.EncodeToString(secret("SB_CLIENT_SECRET"))}
   if h.ConfigureCommerce(c)!=nil{log.Fatal("commerce configuration rejected")}
  }
  if os.Getenv("SB_LIVE_MODE")=="approved"{path:=required("SB_LIVE_CONFIG");st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe live configuration")};raw,e:=os.ReadFile(path);var c sb.LiveConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil||h.ConfigureLive(c)!=nil{log.Fatal("live configuration rejected")}}

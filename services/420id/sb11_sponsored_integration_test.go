@@ -46,7 +46,9 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  store,e:=NewStore(db,[]string{"bong-goggles",sb.AppID});if e!=nil{t.Fatal(e)}
  mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
  uid1,_:=newID();uid2,_:=newID();emails:=[]string{uid1+"@example.org",uid2+"@example.org"};secret:=bytes.Repeat([]byte{42},32)
- central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",WalletChainID:31337,ShutterBudEconomicsKey:bytes.Repeat([]byte{8},32),SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ identityTLS:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){r.Host="id.420integrated.org";central.ServeHTTP(w,r)}));defer identityTLS.Close()
+ binding:=sb.WalletBindingClient{Origin:identityTLS.URL,Credential:encodeBytes(secret),HTTP:identityTLS.Client()}
  client:=&http.Client{Transport:sb08Transport(func(r *http.Request)(*http.Response,error){
   q:=httptest.NewRequest(r.Method,testOrigin+r.URL.Path,r.Body);q.Header=r.Header.Clone();q.RemoteAddr="127.0.0.23:12345";w:=httptest.NewRecorder();central.ServeHTTP(w,q);return w.Result(),nil
  })}
@@ -86,7 +88,7 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  var accounts []string;if e=json.Unmarshal([]byte(cast("rpc","--rpc-url",rpcURL,"eth_accounts")),&accounts);e!=nil||len(accounts)<3{t.Fatal("local accounts",e)}
  operator,viewer,other:=strings.ToLower(accounts[0]),strings.ToLower(accounts[1]),strings.ToLower(accounts[2])
  read:=func(name,typ string)string{return strings.ToLower(cast("call","--rpc-url",rpcURL,fixture,name+"()("+typ+")"))}
- cfg:=sb.SponsoredConfig{ChainID:"0x7a69",Campaigns:read("campaigns","address"),Treasury:read("treasury","address"),Proofs:read("proofs","address"),Consent:read("consent","address"),Rewards:read("rewards","address"),Verifier:read("gate","address"),DeploymentBlock:"0x0",ApprovalManifest:"0x"+strings.Repeat("f",64),HistoryManifest:read("manifest","bytes32"),CodeSHA256:map[string]string{},SourceCredential:strings.Repeat("v",40),SubjectKey:bytes.Repeat([]byte{8},32),EngagementKey:bytes.Repeat([]byte{7},32),Identity:db}
+ cfg:=sb.SponsoredConfig{ChainID:"0x7a69",Campaigns:read("campaigns","address"),Treasury:read("treasury","address"),Proofs:read("proofs","address"),Consent:read("consent","address"),Rewards:read("rewards","address"),Verifier:read("gate","address"),DeploymentBlock:"0x0",ApprovalManifest:"0x"+strings.Repeat("f",64),HistoryManifest:read("manifest","bytes32"),CodeSHA256:map[string]string{},SourceCredential:strings.Repeat("v",40),EngagementKey:bytes.Repeat([]byte{7},32),Identity:binding}
  id,policy:=read("campaign","bytes32"),read("policy","bytes32")
  var prepared struct{Creative sb.SponsoredCreative;Assets []sb.SponsoredAsset;Metadata string}
  raw,e:=os.ReadFile(os.Getenv("SB11_CREATIVE"));if e!=nil||json.Unmarshal(raw,&prepared)!=nil{t.Fatal("prepared visual fixture",e)}

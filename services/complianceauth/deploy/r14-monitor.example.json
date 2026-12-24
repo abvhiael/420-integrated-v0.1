@@ -1,0 +1,46 @@
+{
+  "DSNFile": "/run/compliance/monitor-dsn",
+  "Scope": "REQUIRED_APPROVED_SCOPE",
+  "Limits": {
+    "source_freshness": {
+      "Warn": null,
+      "Critical": null,
+      "MaxAgeSeconds": null
+    },
+    "review_backlog": {
+      "Warn": null,
+      "Critical": null,
+      "MaxAgeSeconds": null
+    },
+    "decision_latency": {
+      "Warn": null,
+      "Critical": null,
+      "MaxAgeSeconds": null
+    },
+    "evaluator_errors": {
+      "Warn": null,
+      "Critical": null,
+      "MaxAgeSeconds": null
+    },
+    "coverage_gaps": {
+      "Warn": null,
+      "Critical": null,
+      "MaxAgeSeconds": null
+    },
+    "activation_lag": {
+      "Warn": null,
+      "Critical": null,
+      "MaxAgeSeconds": null
+    },
+    "revocation_propagation": {
+      "Warn": null,
+      "Critical": null,
+      "MaxAgeSeconds": null
+    },
+    "consumer_acknowledgments": {
+      "Warn": null,
+      "Critical": null,
+      "MaxAgeSeconds": null
+    }
+  }
+}

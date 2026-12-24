@@ -1,0 +1,46 @@
+name: SP-8 permanent qualification archive and independent readback
+on:
+  push:
+    branches: [feat/spades-sp8-responsive]
+    paths: ['.github/workflows/sp8-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+          sparse-checkout: |
+            qualification/sp8
+      - name: Archive exact original and corrective artifacts and independently verify Git readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
+          get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
+          for spec in "original 51629948167 159586541462" "corrective 51656104455 159673755060"; do
+            read -r kind run job <<< "$spec"
+            dir="qualification/sp8/$kind"
+            mkdir -p "$dir"
+            get "$api/runs/$run" "$dir/run.json"
+            get "$api/jobs/$job" "$dir/job.json"
+            get "$api/jobs/$job/logs" "$dir/job.log"
+            get "$api/runs/$run/artifacts" "$RUNNER_TEMP/sp8-artifacts.json"
+            artifact="$(python3 -c 'import json,sys; a=[v for v in json.load(open(sys.argv[1]))["artifacts"] if v["name"]=="sp8-responsive-accessibility-qualification" and not v["expired"]]; assert len(a)==1; print(a[0]["id"])' "$RUNNER_TEMP/sp8-artifacts.json")"
+            get "$api/artifacts/$artifact" "$dir/artifact.json"
+            get "$api/artifacts/$artifact/zip" "$dir/download.zip"
+          done
+          python3 qualification/sp8/verify-archive.py extract
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sp8
+          git commit -m "SP-8 permanently retain original and corrective qualification evidence [skip ci]"
+          git push origin HEAD:refs/heads/feat/spades-sp8-responsive
+          git fetch --no-tags origin refs/heads/feat/spades-sp8-responsive
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 qualification/sp8/verify-archive.py readback FETCH_HEAD

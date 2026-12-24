@@ -1,0 +1,821 @@
+{
+  "schema": "420.high-street.baseline.v1",
+  "baseline_sha": "98ac0609a7e8a5968e36235c03f5b8481fcfd45f",
+  "baseline_tree": "686a192e6a526823af39bb0ff681f3ba054896c6",
+  "historical_sha": "2648c0b6df52a375c2d6bdbd2839cdbc607ff113",
+  "historical_tree": "f8368ce6462db0449256c34e65a5a57407f44b78",
+  "counts": {
+    "commerce": {
+      "current": 74,
+      "historical": 68
+    },
+    "contracts": {
+      "current": 47,
+      "historical": 42
+    },
+    "packages": {
+      "current": 2,
+      "historical": 2
+    }
+  },
+  "entries": [
+    {
+      "path": "commerce/.gitignore",
+      "blob": "6db8ea5a020ca0bc297cdd0a106855cb45c0bca3",
+      "historical_blob": "6db8ea5a020ca0bc297cdd0a106855cb45c0bca3",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/eslint.config.mjs",
+      "blob": "7099c1942516c3a27199d1315a0bf542a3dd4b0c",
+      "historical_blob": "7099c1942516c3a27199d1315a0bf542a3dd4b0c",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/package-lock.json",
+      "blob": "3cc3034bb97b4449482fbc102b17f0ddad309e75",
+      "historical_blob": "275b1334fbbf65da5026deecd22049e147ed0ba2",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/package.json",
+      "blob": "49818f137844af481dce4616a2ff8a6582e6dfaf",
+      "historical_blob": "2bd9e45a5f7bb1ec4b1772e93edb381f58ae1c8b",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/README.md",
+      "blob": "c3f11a444da29bb81a4e00672a1a7003aeee5c77",
+      "historical_blob": "c3f11a444da29bb81a4e00672a1a7003aeee5c77",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/sql/001-commerce.sql",
+      "blob": "97f01c7b23b63400652d2923d2e4705d24eec25b",
+      "historical_blob": "97f01c7b23b63400652d2923d2e4705d24eec25b",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/sql/002-store-releases.sql",
+      "blob": "1e79e12e626bd941d95e00c869007165acb2215e",
+      "historical_blob": "1e79e12e626bd941d95e00c869007165acb2215e",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/sql/003-refund-requests.sql",
+      "blob": "70441960b425ba190be40adfc314df6a7d6dd910",
+      "historical_blob": "70441960b425ba190be40adfc314df6a7d6dd910",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/sql/004-dispute-requests.sql",
+      "blob": "16062e394618a7365cbc534bfcc594625a3eff35",
+      "historical_blob": "16062e394618a7365cbc534bfcc594625a3eff35",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/sql/005-arbitration-case-bindings.sql",
+      "blob": "b33c3d19dc69bdd21ca7ab4f036f25113216e9d6",
+      "historical_blob": "b33c3d19dc69bdd21ca7ab4f036f25113216e9d6",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/sql/006-merchant-notifications.sql",
+      "blob": "769906e9b83c553d547f1720ea0e535ad3564ae0",
+      "historical_blob": "769906e9b83c553d547f1720ea0e535ad3564ae0",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/src/arbitration.mjs",
+      "blob": "ac8b21b98a81008a71d0b23116da4ec2ec2b5fed",
+      "historical_blob": "7e6dbc66e9f4c4c0ef054d5ddc28635342c5bc0e",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/src/authority.mjs",
+      "blob": "7894ca4e5e581bb15c315d141fd04c4082801ff3",
+      "historical_blob": "05e10a9d606092a91fe6ec592f4ab634ba2fb0c4",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/src/bnb-arbitration-server.mjs",
+      "blob": "c04b98ccb7f13cef72ad09b91d453049e6de52e3",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/src/bnb-arbitration-transport.mjs",
+      "blob": "d6167beb010e72edc32d0aa55d8e39d65b985a43",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/src/bnb-arbitration.mjs",
+      "blob": "49fd70d3b30b32f20ecb17289a780e344bd1bb25",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/src/database.mjs",
+      "blob": "cd3b58d8089b19dc9f5c408af7dd6a5dc394410c",
+      "historical_blob": "cd3b58d8089b19dc9f5c408af7dd6a5dc394410c",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/src/http.mjs",
+      "blob": "c028f73b8f27e25a75418820fd82980cb1f4b031",
+      "historical_blob": "c028f73b8f27e25a75418820fd82980cb1f4b031",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/src/identity-names.mjs",
+      "blob": "162a68b82891b0f89dc7ae8373fd7dc186d83de1",
+      "historical_blob": "162a68b82891b0f89dc7ae8373fd7dc186d83de1",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/src/monitor.mjs",
+      "blob": "c29dcb2c59393722a1ec54cfa03bc58ad74fca90",
+      "historical_blob": "c29dcb2c59393722a1ec54cfa03bc58ad74fca90",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/src/projection.mjs",
+      "blob": "402ec55d9c37f4c8b8e01fb34e181c7b20870d13",
+      "historical_blob": "402ec55d9c37f4c8b8e01fb34e181c7b20870d13",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/src/refund.mjs",
+      "blob": "801bee7a580d7e78a19058dcf46abc0e8199b2eb",
+      "historical_blob": "801bee7a580d7e78a19058dcf46abc0e8199b2eb",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/src/security.mjs",
+      "blob": "1179e834d3e4812d15c02cc3053344edcff7a245",
+      "historical_blob": "1179e834d3e4812d15c02cc3053344edcff7a245",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/src/server.mjs",
+      "blob": "7f6c670a22c7efe27148e8d1a3afb39b5928205c",
+      "historical_blob": "7f6c670a22c7efe27148e8d1a3afb39b5928205c",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/src/service.mjs",
+      "blob": "6c167f8a12cf6befebc69e51e9f31d87b5869032",
+      "historical_blob": "245548157b6c21273ea496f2e177842b9dccac4b",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/src/worker.mjs",
+      "blob": "2f57a8cec4ee88be816a0d8b540d04ee5f0f0e4a",
+      "historical_blob": "2f57a8cec4ee88be816a0d8b540d04ee5f0f0e4a",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/arbitration-adapter.test.mjs",
+      "blob": "79e34c191a44f9d0ad8c01a0d49ccaa2b0bce23e",
+      "historical_blob": "79e34c191a44f9d0ad8c01a0d49ccaa2b0bce23e",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/authority.test.mjs",
+      "blob": "ec99a0a1b3b74f8abec53649e97202620a66905d",
+      "historical_blob": "ec99a0a1b3b74f8abec53649e97202620a66905d",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/bnb-arbitration.test.mjs",
+      "blob": "38aa9f1ba6b0709f5acccfadb3dcef886d92f398",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/test/builder.test.mjs",
+      "blob": "eed45bae7bef6af331bddc40c6caa52969ce4eed",
+      "historical_blob": "eed45bae7bef6af331bddc40c6caa52969ce4eed",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/com6-merchant-operations.test.mjs",
+      "blob": "82c018f1b77fe7730f3a7f7084177c84e5d88814",
+      "historical_blob": "82c018f1b77fe7730f3a7f7084177c84e5d88814",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/com6a-refund.test.mjs",
+      "blob": "572ed84bd86893504c9f9ed2504658d263aa4b23",
+      "historical_blob": "572ed84bd86893504c9f9ed2504658d263aa4b23",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/com6b-dispute.test.mjs",
+      "blob": "431a3710034d8668807c0307900dc45ea500d7d4",
+      "historical_blob": "adbb0b974782fbd46c2c0972213827b7cf9223ab",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/test/com6c-notifications.test.mjs",
+      "blob": "63b3a9157c0fc85ea3295673690192d83837f2dc",
+      "historical_blob": "63b3a9157c0fc85ea3295673690192d83837f2dc",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/com6d-identity-names.test.mjs",
+      "blob": "7d31d8808f33ea4c973d9394957cb12ea79706b1",
+      "historical_blob": "7d31d8808f33ea4c973d9394957cb12ea79706b1",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/com7-monitor.test.mjs",
+      "blob": "704fd5a284cda54acee7513f9dcbf4ac200f3e08",
+      "historical_blob": "704fd5a284cda54acee7513f9dcbf4ac200f3e08",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/com7-persistence-load.test.mjs",
+      "blob": "b8cae855cd07c65b2ff8b8b3f0d769133dca89c9",
+      "historical_blob": "b8cae855cd07c65b2ff8b8b3f0d769133dca89c9",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/com7-security-ops.test.mjs",
+      "blob": "4073d25d35c009b9e0eb1bcbc22977578f9dfd02",
+      "historical_blob": "4073d25d35c009b9e0eb1bcbc22977578f9dfd02",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/fixtures.mjs",
+      "blob": "dbc87736c9fe0e365a3bc85f21a5b38a7f230114",
+      "historical_blob": "dbc87736c9fe0e365a3bc85f21a5b38a7f230114",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/http-sdk.test.mjs",
+      "blob": "419aa7eee825ce41293ec013a624d916e6b8a9f2",
+      "historical_blob": "419aa7eee825ce41293ec013a624d916e6b8a9f2",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/native-receipt.test.mjs",
+      "blob": "31a6e52c297293d985f362055b75c2dbbf7a2c72",
+      "historical_blob": "31a6e52c297293d985f362055b75c2dbbf7a2c72",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/projection.test.mjs",
+      "blob": "591546ec7f2a21ac0787464bd07742547ce8de0e",
+      "historical_blob": "591546ec7f2a21ac0787464bd07742547ce8de0e",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/security.test.mjs",
+      "blob": "2230045ff3517e738aa07169c12bd44a3ddfbb9d",
+      "historical_blob": "2230045ff3517e738aa07169c12bd44a3ddfbb9d",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/test/service.test.mjs",
+      "blob": "1844bad8410a6fabd992edfaf08a508d1bc19149",
+      "historical_blob": "28c88e2d27cb723f02db4c14fb9e5832c15f42c1",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/test/worker.test.mjs",
+      "blob": "3d1738b853617b91f01ed87987bb305c520dc711",
+      "historical_blob": "3d1738b853617b91f01ed87987bb305c520dc711",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/.gitignore",
+      "blob": "0c93106b4a920453416906ccffc07a31b45938d0",
+      "historical_blob": "0c93106b4a920453416906ccffc07a31b45938d0",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/app.js",
+      "blob": "bb7053d43865754b30ab9cdc666956996f2d0315",
+      "historical_blob": "bb7053d43865754b30ab9cdc666956996f2d0315",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/buyer-order.js",
+      "blob": "557c4b41be2a0c3dfa01b2b41ea422221a31b89c",
+      "historical_blob": "557c4b41be2a0c3dfa01b2b41ea422221a31b89c",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/core/builder.js",
+      "blob": "c07e3583ca879eaf041b69f707ef5c790f42e1e5",
+      "historical_blob": "c07e3583ca879eaf041b69f707ef5c790f42e1e5",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/core/wallet.js",
+      "blob": "bcf98156c22f7f8ac5d552897c0b0a621ddd3ac3",
+      "historical_blob": "bcf98156c22f7f8ac5d552897c0b0a621ddd3ac3",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/eslint.config.mjs",
+      "blob": "ee4fe7de8f702310316e5aa886401ebe0335fd94",
+      "historical_blob": "ee4fe7de8f702310316e5aa886401ebe0335fd94",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/high_street_logo.png",
+      "blob": "81bbc75e6fc76dd0d4d0f9aa2cc8ca3d3edff41f",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/web/high_street_logo.svg",
+      "blob": "d8ca1f14c437395111a1d2a6def4d784001cdf60",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/web/index.html",
+      "blob": "f0d88f5635d59712464ee9e3b43633085fb7e425",
+      "historical_blob": "2206a44fabdad63a11dd51120a79f00291f51124",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/web/native-pay.js",
+      "blob": "0ed5cf57c6202ad4c2952603202c7da8087c466c",
+      "historical_blob": "0ed5cf57c6202ad4c2952603202c7da8087c466c",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/operations.html",
+      "blob": "67f51ccfaa2f62f45b18ef9275444710d1c30df3",
+      "historical_blob": "6bd9122e1e897a53f098750462b136bb31da6d19",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/web/operations.js",
+      "blob": "e3a2be0e6df77901261ac13192f9d6f6934c0fc4",
+      "historical_blob": "e3a2be0e6df77901261ac13192f9d6f6934c0fc4",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/package-lock.json",
+      "blob": "c12bd84e8e8836b96ae24edf008171bb41e4794a",
+      "historical_blob": "c12bd84e8e8836b96ae24edf008171bb41e4794a",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/package.json",
+      "blob": "90eabffbbafb768d0d9f51f95c491e7d9b1065d3",
+      "historical_blob": "90eabffbbafb768d0d9f51f95c491e7d9b1065d3",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/public-core.js",
+      "blob": "eecbb239004f27d09f28807a96f6b11a8b7b61ae",
+      "historical_blob": "eecbb239004f27d09f28807a96f6b11a8b7b61ae",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/public.css",
+      "blob": "79ac7d74619d0f9052758a09d11d193430e761b4",
+      "historical_blob": "4f2a23e21f2e60f803525141add62a296aeb6928",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/web/public.html",
+      "blob": "9bb30467866342f3607d28f54bbca91efd6c864d",
+      "historical_blob": "911d067072156a8e75aefc20a24034aa56a29f51",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/web/public.js",
+      "blob": "423353ab70ec7bae89d5b8c679ba2734ae4ec7e1",
+      "historical_blob": "423353ab70ec7bae89d5b8c679ba2734ae4ec7e1",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/README.md",
+      "blob": "be65bd06e91575f711cd981e0f8257341425b227",
+      "historical_blob": "be65bd06e91575f711cd981e0f8257341425b227",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/scripts/build.mjs",
+      "blob": "e9b56ed5b42f7e2f4743d5baa8e48ad4d786ad97",
+      "historical_blob": "aca271723ca685be802a41035df4d85ae4f43a3d",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/web/style.css",
+      "blob": "deec7f44cededb7c86e73b5f55c83e409b0ce2f4",
+      "historical_blob": "cb5e4eab838608d14a590bdb784df5ef70a9feae",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/web/test/arbitration.test.mjs",
+      "blob": "3c58e2cc33e6b131c8f09b865c45a66c54fe30aa",
+      "historical_blob": "3c58e2cc33e6b131c8f09b865c45a66c54fe30aa",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/test/browser.mjs",
+      "blob": "9119bb4cd1c90765a6d7dd35aef8dce38c0db234",
+      "historical_blob": "2600dc9fd84b93ad18dcd9efc2e9b5d15173f469",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "commerce/web/test/buyer-order.test.mjs",
+      "blob": "f517a5661aa3716361abd33251c122fd04c11620",
+      "historical_blob": "f517a5661aa3716361abd33251c122fd04c11620",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/test/fixture.mjs",
+      "blob": "17bc27289cd9ff55439bf2c1e563963ec0684067",
+      "historical_blob": "17bc27289cd9ff55439bf2c1e563963ec0684067",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/test/native-pay.test.mjs",
+      "blob": "8172732a56e15ab5cf5fb44e8071e4c0d2075411",
+      "historical_blob": "8172732a56e15ab5cf5fb44e8071e4c0d2075411",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/test/patch.test.mjs",
+      "blob": "d40451f5ef3d77f068ace427189aeac4d0306a49",
+      "historical_blob": "d40451f5ef3d77f068ace427189aeac4d0306a49",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/test/public.test.mjs",
+      "blob": "3fd12c3823a4db5337f71382eacad4628fdfcae6",
+      "historical_blob": "3fd12c3823a4db5337f71382eacad4628fdfcae6",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "commerce/web/test/wallet.test.mjs",
+      "blob": "2739f0a599d51307c8c24e798f4a59d256927f6b",
+      "historical_blob": "2739f0a599d51307c8c24e798f4a59d256927f6b",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/config/commerce/market-pay-adapter.json",
+      "blob": "6d62e895253b562f1f50d57f11bedee182479e65",
+      "historical_blob": "1b5971971ee7f896d3f6e4ca6b00ea80aa936efd",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationCaseRegistry420.sol",
+      "blob": "d585159f3ad3238c06e7d0f80cc7407194c4aa31",
+      "historical_blob": "918ed088a282a6be32d73fa2179c0d2b1cb3e674",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationIds420.sol",
+      "blob": "a300f49b3b51d4eb0479d64c07d24cc7402abb64",
+      "historical_blob": "a300f49b3b51d4eb0479d64c07d24cc7402abb64",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationPolicyRegistry420.sol",
+      "blob": "8ab2c1836b50031b8a11ca7d7632015a8f7966f7",
+      "historical_blob": "8ab2c1836b50031b8a11ca7d7632015a8f7966f7",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationRouter420.sol",
+      "blob": "f4b8cef877207941e694cc1a81c622de7a3c44ba",
+      "historical_blob": "2caaccab1732a28dc4a8b0a1ba6880ad9c0810b9",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/arbitration/ArbitrationRulingRegistry420.sol",
+      "blob": "bfc05578e222952cf485505826d59f2f15a887a5",
+      "historical_blob": "bfc05578e222952cf485505826d59f2f15a887a5",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/market/InventoryReservation420.sol",
+      "blob": "e559c735520934a3def6042449f70175e2129a54",
+      "historical_blob": "e559c735520934a3def6042449f70175e2129a54",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/market/ListingRegistry420.sol",
+      "blob": "69192ad9d0bd83952602c48f15d26c6975aca0fb",
+      "historical_blob": "69192ad9d0bd83952602c48f15d26c6975aca0fb",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/market/MarketIds420.sol",
+      "blob": "8729e4854b127bffd664dd01a91e9cec65aa5efc",
+      "historical_blob": "8729e4854b127bffd664dd01a91e9cec65aa5efc",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/market/MarketPaySettlementAdapter420.sol",
+      "blob": "836ee0b891871b727dc8eaa73e8bccbb4710aaf0",
+      "historical_blob": "10113199ace14d8167b9e6db8b73e006910f26ec",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/market/MarketPolicyRegistry420.sol",
+      "blob": "8f522b3f48620dace6a1a2f7c02497355a940e1e",
+      "historical_blob": "8f522b3f48620dace6a1a2f7c02497355a940e1e",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/market/OrderRegistry420.sol",
+      "blob": "e41b017e87032d8e890c9631c1f7b33d907c29f7",
+      "historical_blob": "e41b017e87032d8e890c9631c1f7b33d907c29f7",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/pay/AccountingCommitment420.sol",
+      "blob": "ab2bb021e4f45ced9c21e9ab1f6bd82ac3e63be9",
+      "historical_blob": "ab2bb021e4f45ced9c21e9ab1f6bd82ac3e63be9",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/pay/adapters/CanonicalSettlementAdapter420.sol",
+      "blob": "5fd478f4a44481b0ffc0064c46c877edda6ac5e0",
+      "historical_blob": "5fd478f4a44481b0ffc0064c46c877edda6ac5e0",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/pay/adapters/CanonicalSwapHealthAdapter420.sol",
+      "blob": "0526054526289bc32c23082f2823dbf4932be3ed",
+      "historical_blob": "0526054526289bc32c23082f2823dbf4932be3ed",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/pay/CanonicalPayQuote420.sol",
+      "blob": "5490378c525281808d35d079a2afbc4d08a1fc1b",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/pay/GasSponsor420.sol",
+      "blob": "4b6eaee1987bd8d689efcc9607247b19025797f0",
+      "historical_blob": "4b6eaee1987bd8d689efcc9607247b19025797f0",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/pay/InvoiceRegistry420.sol",
+      "blob": "62b8254e3b93b8455f6ee45da709029d7da2c590",
+      "historical_blob": "98061a3fed76b4caae040dec1f26ae3de698ecee",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/pay/MerchantRegistry420.sol",
+      "blob": "2a060d3f164de076470a1765a3a81a511b92626d",
+      "historical_blob": "292333164b2958b6fb60291b9c4c9a20b515b34b",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/pay/PayIds420.sol",
+      "blob": "e2f57982cbfddf9cf39ad2be38e5e5262791ddf9",
+      "historical_blob": "18695234c9bce9d162e5c6177ca57c620ed8962b",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/pay/PaymentRegistry420.sol",
+      "blob": "140827e89e6a622ac8995c5e9c1ebacd937de7e8",
+      "historical_blob": "2c57d344e36995d17154a1553fc7aac24dc0d7d3",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/pay/PaymentRouter420.sol",
+      "blob": "567f3b915e880ced1dd866825f8027fee2178a48",
+      "historical_blob": "3341fa734911cc128791f24766718601829196db",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/pay/RefundManager420.sol",
+      "blob": "c511d1bf7ee3a647a81181268799cb0ecedb59fc",
+      "historical_blob": "432705e375bef5c4f1a6b3d336a46e48ec1903f8",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/src/pay/ReplayDomainIds420.sol",
+      "blob": "0f65b4bf07f1f405d4c72e5e2af2c90f4abca3bb",
+      "historical_blob": "0f65b4bf07f1f405d4c72e5e2af2c90f4abca3bb",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/src/pay/SettlementRouter420.sol",
+      "blob": "97f22ac57508fc508be1b3c780a89e972a094c8e",
+      "historical_blob": "97f22ac57508fc508be1b3c780a89e972a094c8e",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/ArbitrationDeploymentBinding420.t.sol",
+      "blob": "8b2c3037f67dfbe901d814968afc40ffeabd6960",
+      "historical_blob": "8b2c3037f67dfbe901d814968afc40ffeabd6960",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/ArbitrationGenesis420.t.sol",
+      "blob": "27276f3f4639a89175b2741aafb558160728cff6",
+      "historical_blob": "27276f3f4639a89175b2741aafb558160728cff6",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/ArbitrationProtocolQualification420.t.sol",
+      "blob": "86f862e2d2f76df96fef2519d3335d4f3ba60993",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/test/Market420.t.sol",
+      "blob": "651559046a5da6309b47b38ac766da30440f57d9",
+      "historical_blob": "651559046a5da6309b47b38ac766da30440f57d9",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/MarketPaySettlementAdapter420.t.sol",
+      "blob": "9fa188b51a9300d3294d1aa4931ebd542af4e207",
+      "historical_blob": "06f165147277a5617a82b3cd341d4ef7771c884b",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/test/PayAudit3Lifecycle420.t.sol",
+      "blob": "0f06d76705a2f3d39b1b5566ddd650ddf851f5c5",
+      "historical_blob": "0f06d76705a2f3d39b1b5566ddd650ddf851f5c5",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/PayAudit4SettlementAndAccounting420.t.sol",
+      "blob": "0b863b0fccac1edf124156a741054e7f10fa9fbb",
+      "historical_blob": "359f2ab427b35fd7285d3647590310cbf34ed33d",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/test/PayAudit6DeploymentPackage420.t.sol",
+      "blob": "38809115601875a76ba7ea7b6ac05724b846c323",
+      "historical_blob": "f2e4111c57d2789aabfe61824c86ec0d4e74dc95",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/test/PayFocusedHardening420.t.sol",
+      "blob": "bc56004a5ee4754c33d9aba0ac1e7d8ceee2ba0b",
+      "historical_blob": "bc56004a5ee4754c33d9aba0ac1e7d8ceee2ba0b",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/PaymentAtomicSettlement420.t.sol",
+      "blob": "4501add8ee306ec433da42bf70e26f19af0ff21f",
+      "historical_blob": "4501add8ee306ec433da42bf70e26f19af0ff21f",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/PaymentGenesisIntegration420.t.sol",
+      "blob": "fd49069e6dab69121d3bc2a14b6bacfe2b34474a",
+      "historical_blob": "fd49069e6dab69121d3bc2a14b6bacfe2b34474a",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/PaymentInvariant420.t.sol",
+      "blob": "ba3ebd416383aef5f91d7ab6adc0c2d07141bb1e",
+      "historical_blob": "ba3ebd416383aef5f91d7ab6adc0c2d07141bb1e",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/PaymentRouter420.t.sol",
+      "blob": "689f0327bb1a08ac76b69390248229cb2b2c9d8f",
+      "historical_blob": "689f0327bb1a08ac76b69390248229cb2b2c9d8f",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/PaymentRouter420Limits.t.sol",
+      "blob": "518594d5e076247e12e5c4b7c7e6bd5acc3640e4",
+      "historical_blob": "518594d5e076247e12e5c4b7c7e6bd5acc3640e4",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/PayMerchantBusiness420.t.sol",
+      "blob": "27467ca8e53d9d84de8934fef1dafa57c1b914b3",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/test/PayMerchantInvoiceBuilder420.t.sol",
+      "blob": "2740fab2825cd0f7c9115a3eec6c7e0569549e13",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/test/PayNativeInvoiceCheckout420.t.sol",
+      "blob": "b3f9a36a056292093bf597dc481b526e6a0a927a",
+      "historical_blob": null,
+      "disposition": "ADDED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/test/PayPostMergeRemediation420.t.sol",
+      "blob": "db7eac0ed999ef0ab6273ca7876680073f92ac22",
+      "historical_blob": "db7eac0ed999ef0ab6273ca7876680073f92ac22",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/PaySwapBridgeGenesisIntegration420.t.sol",
+      "blob": "3fd45219a90929ee1bc0620ce8fc67f564e97587",
+      "historical_blob": "6afa95e4d15587f79180805cb999270778bc6eaa",
+      "disposition": "CHANGED_REVIEW_REQUIRED"
+    },
+    {
+      "path": "contracts/test/PaySwapGenesisIntegration420.t.sol",
+      "blob": "bcf3958f9d95db4daa8cbe2f01b71c77acb80ee3",
+      "historical_blob": "bcf3958f9d95db4daa8cbe2f01b71c77acb80ee3",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/RefundManager420Funded.t.sol",
+      "blob": "92bcbd3cdbff050b28809c672522db7838cb6669",
+      "historical_blob": "92bcbd3cdbff050b28809c672522db7838cb6669",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "contracts/test/RefundManager420Fuzz.t.sol",
+      "blob": "9bf732dc0dcf0bed1d19cdc88340f726360c8b14",
+      "historical_blob": "9bf732dc0dcf0bed1d19cdc88340f726360c8b14",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "packages/420-sdk/src/commerce.ts",
+      "blob": "735cf7ef80a98d3bee16812f790233ebb4f5be24",
+      "historical_blob": "735cf7ef80a98d3bee16812f790233ebb4f5be24",
+      "disposition": "UNCHANGED_BLOB"
+    },
+    {
+      "path": "packages/420-sdk/test/commerce-sdk.test.mjs",
+      "blob": "f33a075dcdc6b5b147776f6875fd5a7be01750eb",
+      "historical_blob": "f33a075dcdc6b5b147776f6875fd5a7be01750eb",
+      "disposition": "UNCHANGED_BLOB"
+    }
+  ],
+  "removed": [],
+  "scope": "Complete non-truncated Commerce subtree plus focused Market/Pay/Arbitration source/tests and Commerce SDK files. Shared BnB files inventoried but not automatically qualified. Transitive dependency closure and interface compatibility remain R02.",
+  "inheritance_rule": "Blob equality is not test inheritance; verify fixtures, lockfiles, transitive dependencies and environment before applying historical evidence.",
+  "dependency_tree_drift": [
+    {
+      "path": "420-indexer",
+      "current": "5fce8727ddaeebf5d187bf77b42d9b06686b74dc",
+      "historical": "747b650624aeb662e0111355f839442744c2c32f"
+    },
+    {
+      "path": "wallet",
+      "current": "e24460c9b070f4daa5d718825ecffce03e135d1d",
+      "historical": "81df0d9b5d0f81913301f13f51f366f9dee07e50"
+    },
+    {
+      "path": "config",
+      "current": "5a6045b59c22147dc59cb4fd67bed246cb4b3d10",
+      "historical": "59d12deef802a2c26293d47340cd07c31991cda4"
+    },
+    {
+      "path": "deployments",
+      "current": "7f5479982449494484347b1b1c6baff740a0088c",
+      "historical": "1dc3021a3f4ececed43c5ac300eda91271b5223f"
+    },
+    {
+      "path": "scripts",
+      "current": "f2a6a994445ef12bc811d01b5ee4b429f0f3b3ae",
+      "historical": "19b4f5dfa5ebd4ae5b5482257512d3f5ade256ae"
+    },
+    {
+      "path": ".github",
+      "current": "f6b0a1004d992974afd07a71ee8f3a59b830c53b",
+      "historical": "bba726364c7fd120642d8d22d27e7c1ca2b22304"
+    }
+  ],
+  "scripts": [
+    "scripts/commerce/check-patch.mjs",
+    "scripts/commerce/qualify-contracts.py",
+    "scripts/commerce/qualify-service.py"
+  ],
+  "workflows": [
+    ".github/workflows/commerce-builder.yml",
+    ".github/workflows/commerce-com6-level2.yml",
+    ".github/workflows/commerce-contracts.yml",
+    ".github/workflows/commerce-pay-refunds.yml",
+    ".github/workflows/commerce-r16-dependency-repair.yml",
+    ".github/workflows/commerce-security-readiness.yml",
+    ".github/workflows/commerce-service.yml"
+  ],
+  "deployment": {
+    "frontend": "commerce/web",
+    "output": "commerce/web/dist",
+    "backend": "commerce/src/server.mjs",
+    "runtime": "Node >=24",
+    "database": "single-process persistent SQLite",
+    "hostname": "marketplace.420integrated.org",
+    "api": "same-origin /v1/",
+    "dedicated_deployment_filename_scan": "No matching Commerce/Market-named blob in deployments subtree; not proof of global absence.",
+    "live_verified": false
+  }
+}

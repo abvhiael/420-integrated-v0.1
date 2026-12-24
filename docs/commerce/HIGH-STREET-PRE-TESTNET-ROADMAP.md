@@ -1,0 +1,133 @@
+# High Street Market — pre-testnet remediation roadmap
+
+Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: HSM-R02.
+
+## HSM-R01 — Baseline and historical evidence reconciliation
+
+**Status:** CLOSED ON VERIFIED MERGE — historical evidence limitation formally dispositioned.
+
+Inventory exact tree and historical blob comparison; reconcile merged PR and evidence gaps; validate machine-readable register and roadmaps.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R02 — Canonical contract and dependency authorities
+
+**Status:** OPEN.
+
+Pin consumed ABI/version, Registry graph, Wallet, Pay, Market, Arbitration, Indexer and SDK; identify transitive drift; preserve frozen V1 and Genesis release gates.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R03 — Market policy, listing and inventory
+
+**Status:** OPEN.
+
+Direct contract revocation/expiry checks, revision and quantity safety, reserve/release/consume conservation, concurrent purchase and abandoned reservation recovery.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R04 — Payment and Market settlement
+
+**Status:** OPEN.
+
+Qualify local EVM native payment, exact invoice/asset/parties, actual balances, cancellation and reporter races, delayed/duplicate/revoked reporting and recoverable reconciliation.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R05 — Refunds and cancellation recovery
+
+**Status:** OPEN.
+
+Integrate current merchant and governance funded transfers, request lifecycle, escrow unwind, tips, partial/full delivery, terminal orders, replay and concurrent accounting.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R06 — Arbitration and remedies
+
+**Status:** OPEN.
+
+Buyer/seller dispute, current origin binding, evidence, appeal/finality, separate governed remedy, replay and outage qualification.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R07 — Merchant onboarding and storefront
+
+**Status:** OPEN.
+
+Controller/payout rotation, least privilege, tenant isolation, product/variant/media publication, canonical stock and credential provenance.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R08 — Customer lifecycle
+
+**Status:** OPEN.
+
+Anonymous browsing; persistent authenticated order/cart recovery; reviewed native checkout; buyer cancellation/completion/dispute, delivery and receipt UX.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R09 — Merchant operations and fulfilment
+
+**Status:** OPEN.
+
+Invoice issue, settlement reporter orchestration, fulfilment commitments, encrypted delivery, order pagination, cancellation and refund UI; end-to-end buyer/seller journey.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R10 — Indexer, search and analytics
+
+**Status:** OPEN.
+
+Current envelopes and ABI, canonical rebuild and reorg halt, bounded paging/notification ingestion, asset/tip-aware reporting and unknown amounts, degraded external service state.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R11 — Shared services and conditional compliance
+
+**Status:** OPEN.
+
+Local adapters for approved Identity/Verify/Names, Notifications/Search/Analytics, compliance admission; optional Swap/Bridge/Rights/Token/Resource remain gated; no real regulated products.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R12 — Persistence, privacy and recovery
+
+**Status:** OPEN.
+
+All migrations, single-writer SQLite, restart/rollback, backup restore, key rotation, retention, redaction, idempotent outbox; multi-instance only if explicitly approved and qualified.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R13 — Security and supply chain
+
+**Status:** OPEN.
+
+COM-T01–T16 plus new findings; auth/replay/IDOR, media, privacy, financial forgery, dependencies and secrets, bounded adversarial capacity.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R14 — Deployment packaging
+
+**Status:** OPEN.
+
+Reproducible Node24/SDK/Indexer build; Cloudflare Pages and backend packaging, proxy/listener/health, persistent storage, separated manifests, monitoring and rollback; locally exercise.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R15 — Unified pre-testnet qualification
+
+**Status:** OPEN.
+
+Exact candidate local contract/service/SDK/Indexer/EVM/browser/security/capacity/recovery/deployment scope; reuse independently applicable evidence; run only necessary replacement coverage. HSM-AUD-015 requires assertion-level verification or narrowly scoped replacement for unavailable original artifacts.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+## HSM-R16 — Final evidence and freeze
+
+**Status:** OPEN.
+
+Permanent archive and independent checksum/readback, exact SHA and accepted deferrals, merge when eligible and authorized; close pre-testnet only.
+
+Acceptance: evidence-backed implementation, affected qualification only, exact SHA, independently verified archive, register reconciliation and authorized merge/closure. No unrelated application or ResourceProtocol reruns.
+
+Operational-only acceptance: [High Street testnet roadmap](HIGH-STREET-TESTNET-ROADMAP.md). Findings: [acceptance register](HSM-ACCEPTANCE.json). Inventory: [baseline](HSM-R01-INVENTORY.json).

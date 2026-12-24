@@ -38,7 +38,7 @@ export function refundRequestEvidence(request,payment,proof,delivered,escrow,mar
   const full=BigInt(delivered)===BigInt(accounting.grossPaidBaseUnits);
   marketReported=full&&Number(market.status)===7&&reported===true;
   state=marketReported?'FUNDED_REFUND_MARKET_RECONCILED':full&&Number(market.status)===4?'FUNDS_RETURNED_COMPLETED_ORDER_TERMINAL':full?'FUNDS_RETURNED_MARKET_REPORT_PENDING':'PARTIAL_FUNDED_REFUND_FINALIZED';
- }else if(!exists&&proof&&BigInt(accounting.refundAuthorizedBaseUnits)>BigInt(request.payment_refunded_at_request)){
+ }else if(!exists&&proof&&BigInt(accounting.refundAuthorizedBaseUnits)>BigInt(request.payment_refunded_at_request)&&(delivered===null||BigInt(delivered)<BigInt(accounting.refundAuthorizedBaseUnits))){
   // A cumulative authorization or escrow is not attributable to a request ID.
   state='PAYMENT_AUTHORIZATION_PRESENT_REQUEST_UNCONFIRMED';
  }

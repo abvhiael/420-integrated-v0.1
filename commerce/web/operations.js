@@ -3,6 +3,7 @@ import {createCommerceSdk420} from '../../packages/420-sdk/dist/commerce.js';
 import {WalletSession} from './core/wallet.js';
 import {submitMerchantRefund} from './merchant-refund.js';
 import {reconcileNative420Payment} from './native-pay.js';
+import {receiptLabel} from './public-core.js';
 const confirmRefund=terms=>window.confirm('Review canonical Pay action: '+JSON.stringify(terms)+' — broadcast is not finalized delivery.');
 const $=id=>document.getElementById(id),add=(node,tag,text)=>{const element=document.createElement(tag);element.textContent=String(text??'');node.append(element);return element;};
 let session=null,sdk=null,store=null,busy=false,epoch=0,notificationCursor=null;
@@ -37,7 +38,7 @@ async function load(){
  $('orders').replaceChildren();$('assets').replaceChildren();$('integrations').replaceChildren();$('refunds').replaceChildren();
  $('summary').textContent=orders.totalCount+' order attempts · '+orders.items.length+' shown · chain '+orders.provenance.chainId+' · finalized block '+orders.provenance.blockNumber;
  for(const item of orders.items){
-  const li=add($('orders'),'li','Order '+item.orderId+' · '+item.state+' · amount '+item.total+' base units in '+item.asset+' · '+(item.paid?'canonical paid':'not verified paid'));
+  const li=add($('orders'),'li','Order '+item.orderId+' · '+item.state+' · amount '+item.total+' base units in '+item.asset+' · '+receiptLabel(item));
   if(item.receiptHash&&item.paymentId)add(li,'p','Final Pay receipt commitment: '+item.receiptHash+' · Payment: '+item.paymentId);
   if(item.paymentId)add(li,'p','Gross including tips: '+item.grossPaidBaseUnits+' · Authorized refund: '+item.refundAuthorizedBaseUnits+' · Delivered refund: '+(item.refundedBaseUnits===null?'UNKNOWN':item.refundedBaseUnits)+' · '+item.refundDeliveryState);
   if(item.recoveryIntent){const recover=add(li,'button','Reconcile Market state (zero value)');recover.type='button';recover.addEventListener('click',()=>action(async()=>{const fresh=await sdk.checkoutStatus(item.attempt_id);const sent=await reconcileNative420Payment(session,fresh,{approve:confirmRefund});add(li,'p',sent.state+' · '+sent.transactionHash); }));}

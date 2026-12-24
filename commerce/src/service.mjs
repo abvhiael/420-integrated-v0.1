@@ -391,7 +391,7 @@ export class CommerceService {
     if(kind==='refund') {
       requireThat(status.paymentId&&status.receiptHash,'refund_not_authorized',409);
       keys(request,['amount','reasonHash']);bytes32(request.reasonHash);
-      quantity(request.amount);
+      requireThat(typeof request.amount==='string'&&/^[1-9][0-9]{0,77}$/.test(request.amount)&&BigInt(request.amount)<2n**256n,'refund_amount_invalid');
       const payment=await source.payment(bytes32(status.paymentId));
       requireThat(payment.receiptHash===status.receiptHash&&payment.invoiceId===status.invoiceId,'refund_payment_correlation',503);
       const existing=this.db.get('SELECT * FROM refund_requests WHERE payment_id=? AND reason_hash=? AND amount=?',status.paymentId,request.reasonHash,request.amount);
@@ -560,9 +560,11 @@ export class CommerceService {
   }
   async observeRefund(source,request) {
     const payment=await source.payment(bytes32(request.payment_id));
-    requireThat(payment&&wallet(payment.payer)===wallet(request.recipient)&&wallet(payment.settlementAsset)===wallet(request.asset),'refund_payment_correlation',503);
+    requireThat(payment&&[5,6,7].includes(Number(payment.status))&&wallet(payment.payer)===wallet(request.recipient)&&wallet(payment.settlementAsset)===wallet(request.asset),'refund_payment_correlation',503);
     const market=await source.order(bytes32(request.order_id));
-    requireThat(market&&wallet(market.buyer)===wallet(request.recipient)&&wallet(market.paymentAsset)===wallet(request.asset),'refund_order_correlation',503);
+    requireThat(market&&[1,2,3,4,6,7].includes(Number(market.status))&&wallet(market.buyer)===wallet(request.recipient)&&wallet(market.seller)===wallet(payment.merchant)&&wallet(market.paymentAsset)===wallet(request.asset)&&market.totalAmount===payment.settlementAmount&&(Number(market.status)===1||market.paymentRef===request.payment_id),'refund_order_correlation',503);
+    const invoice=await source.invoiceId(request.order_id);
+    requireThat(payment.invoiceId===invoice&&await source.checkoutPayment(invoice)===request.payment_id,'refund_payment_correlation',503);
     const delivered=String(payment.refundedAmount)==='0'?'0':source.deliveredRefund?await source.deliveredRefund(request.payment_id):null;
     const proof=source.fundedRefund?await source.fundedRefund('0x'+request.request_id):null;
     const escrow=source.refundEscrow?await source.refundEscrow(request.payment_id):null;

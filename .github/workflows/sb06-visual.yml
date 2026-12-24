@@ -1,0 +1,107 @@
+name: SB-06 ShutterBud visual lifecycle and authenticated playback
+on:
+  push:
+    branches: ['feature/shutterbud-sb06']
+    paths:
+      - 'services/shutterbud/**'
+      - 'cmd/shutterbud/**'
+      - 'services/420id/sb06_shutterbud_integration_test.go'
+      - 'services/420id/sb06_browser_integration_test.go'
+      - 'services/420id/sb05_shutterbud_integration_test.go'
+      - 'services/420id/sb04_shutterbud_integration_test.go'
+      - 'shutterbud/qualification/sb06-browser.py'
+      - '.github/workflows/sb06-visual.yml'
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disposable separate databases and decoder
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code 2838768c9d56935898772fc318cd9940b1509348 HEAD -- services/shutterbud/schema.sql services/shutterbud/migrations/002_social.sql services/shutterbud/migrations/003_publishing.sql
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          mkdir -p "$RUNNER_TEMP/sb06-engine" "$RUNNER_TEMP/sb06-browser"
+          ffmpeg -version > "$RUNNER_TEMP/sb06-engine/decoder.txt"
+          ffprobe -version >> "$RUNNER_TEMP/sb06-engine/decoder.txt"
+      - name: Scoped caption validation and build
+        run: |
+          set -euo pipefail
+          go test -count=1 -v ./services/shutterbud -run '^TestSB06CaptionsValidation$' | tee "$RUNNER_TEMP/sb06-engine/unit.txt"
+          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
+          node --check services/shutterbud/visual.mjs
+          node --check services/shutterbud/account.mjs
+          python -m py_compile shutterbud/qualification/sb06-browser.py
+      - name: Actual visual migration, authorization, expiry and recovery
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -v -timeout 6m ./services/420id -run '^TestSB06ActualVisualLifecycle$' | tee "$RUNNER_TEMP/sb06-engine/visual.txt"
+      - name: Directly affected publication lifecycle regression on clean app database
+        run: |
+          set -euo pipefail
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "DROP DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          go test -race -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSB05ActualPublishing$' | tee "$RUNNER_TEMP/sb06-engine/regression.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/sb06-engine/HEAD"
+          (cd "$RUNNER_TEMP/sb06-engine" && sha256sum HEAD decoder.txt unit.txt visual.txt regression.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb06-engine-${{ github.sha }}
+          path: ${{ runner.temp }}/sb06-engine
+          if-no-files-found: error
+      - name: Install isolated Chromium qualification
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Actual authenticated Exposure carousel and Reel playback
+        run: |
+          set -euo pipefail
+          export SB06_BROWSER_EVIDENCE="$RUNNER_TEMP/sb06-browser"
+          go test -race -tags account420_integration -count=1 -v -timeout 6m ./services/420id -run '^TestSB06ChromiumVisual$' | tee "$SB06_BROWSER_EVIDENCE/browser.txt"
+          git rev-parse HEAD > "$SB06_BROWSER_EVIDENCE/HEAD"
+          (cd "$SB06_BROWSER_EVIDENCE" && sha256sum HEAD browser.txt browser.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb06-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/sb06-browser
+          if-no-files-found: warn

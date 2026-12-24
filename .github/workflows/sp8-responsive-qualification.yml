@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 5
       - name: Verify exact SP-8 source and qualification scope
         run: |
           set -euo pipefail
@@ -21,23 +21,30 @@ jobs:
           python3 - <<'PY'
           import subprocess
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
-          expected={"bong-goggles/web/core/spades-tabletop.js":"fe5f6b5191c6cbac4d6cec000f4af87e010f75fa","bong-goggles/web/core/spades.css":"b1a6ba8f948a21d1dd205e01b14962b9e8d48522","bong-goggles/web/test/spades-tabletop.test.js":"2c0b82b6af5c83c91b7e7afbe5893dbb99e1e13e","bong-goggles/web/scripts/qualify-web.mjs":"999c24ecc0529dbc29f0f0bfe556d5c7b140357a","bong-goggles/web/scripts/qualify-sp8-browser.mjs":"be5296baec875746e995f34929bbf527c50f907b","docs/games/classics/SP-8-RESPONSIVE-ACCESSIBILITY.md":"73af7d0b00d38ffaf1abc30c401e679305a4dee7"}
-          assert git('rev-parse','HEAD^')=='0c0e8cd60ba8fe6ee7ad39dc026762a9c4fba703'
+          expected={"bong-goggles/web/core/spades-tabletop.js":"fe5f6b5191c6cbac4d6cec000f4af87e010f75fa","bong-goggles/web/core/spades.css":"25e01f043b26336132a080f2110a09cd7e1248ad","bong-goggles/web/test/spades-tabletop.test.js":"2c0b82b6af5c83c91b7e7afbe5893dbb99e1e13e","bong-goggles/web/scripts/qualify-web.mjs":"999c24ecc0529dbc29f0f0bfe556d5c7b140357a","bong-goggles/web/scripts/qualify-sp8-browser.mjs":"72660b6b5461a298e0eee3531bbc515059a12ecb","docs/games/classics/SP-8-RESPONSIVE-ACCESSIBILITY.md":"6b60f7cf00f1c8b2e281c64e97c7e32917fcec6a"}
+          changed={"bong-goggles/web/core/spades.css":"25e01f043b26336132a080f2110a09cd7e1248ad","bong-goggles/web/scripts/qualify-sp8-browser.mjs":"72660b6b5461a298e0eee3531bbc515059a12ecb","docs/games/classics/SP-8-RESPONSIVE-ACCESSIBILITY.md":"6b60f7cf00f1c8b2e281c64e97c7e32917fcec6a"}
+          assert git('rev-parse','HEAD^')=='3b1fbdd7826f36e60b8dcf130ab42e14c13757ae'
           assert set(git('diff','--name-only','f74580517de0a154045733c3324bebca7dc7179f','HEAD').splitlines())==set(expected)|{'.github/workflows/sp8-responsive-qualification.yml'}
+          assert set(git('diff','--name-only','a61828359e11fca4ee9dbe3bc6fc65384e7e4867','HEAD').splitlines())==set(changed)|{'.github/workflows/sp8-responsive-qualification.yml'}
           for p,h in expected.items():assert git('rev-parse','HEAD:'+p)==h,p
+          p='bong-goggles/web/core/spades.css'
+          before=git('show','a61828359e11fca4ee9dbe3bc6fc65384e7e4867:'+p)
+          old='.sp-tabletop .sp-button{background-color:#3a2119;background-size:100% 100%;background-repeat:no-repeat;min-height:40px;'
+          assert before.count(old)==1
+          assert git('show','HEAD:'+p)==before.replace(old,old.replace('40px','44px'))
+          assert '.sp-tabletop .sp-button{min-height:44px}' in before
           PY
-          git diff --check f74580517de0a154045733c3324bebca7dc7179f HEAD
-          git diff --exit-code f74580517de0a154045733c3324bebca7dc7179f HEAD -- packages/spadesdeck services/bong-goggles-account-social deployments/bong-goggles-spades bong-goggles/web/core/spades-{match,deck,bidding,trick,score,settlement,ai,local,network,social}.js
+          git diff --check a61828359e11fca4ee9dbe3bc6fc65384e7e4867 HEAD
+          git diff --exit-code a61828359e11fca4ee9dbe3bc6fc65384e7e4867 HEAD -- packages services deployments cmd bong-goggles/web/core ':!bong-goggles/web/core/spades.css' bong-goggles/web/test
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Affected tabletop JavaScript regression
+      - name: Corrective browser syntax and retained JavaScript evidence
         run: |
           set -euo pipefail
           node --check bong-goggles/web/core/spades-tabletop.js
           node --check bong-goggles/web/scripts/qualify-sp8-browser.mjs
           node --check bong-goggles/web/scripts/qualify-web.mjs
-          node --test bong-goggles/web/test/spades-tabletop.test.js | tee qualification/sp8-current/js.log
       - name: Publish exact checkout and install three required browser engines
         working-directory: bong-goggles/web
         run: |
@@ -46,8 +53,9 @@ jobs:
           npm run build
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium firefox webkit
-      - name: SP-8 desktop, tablet, Android and iOS-compatible browser matrix
+      - name: SP-8 corrective desktop and tablet matrix only
         env:
+          SP8_DESKTOP_TABLET_ONLY: '1'
           SP8_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail

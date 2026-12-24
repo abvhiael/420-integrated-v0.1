@@ -138,6 +138,8 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
  csrf:=strings.Repeat("C",64);expires:=now.Add(10*time.Minute)
  control:=filepath.Join(dir,"browser-control");if browserOnly{if e=os.WriteFile(control,[]byte("0"),0600);e!=nil{t.Fatal(e)}}
  var browserActive atomic.Bool;var loggedOut sync.Map
+ // Evidence was collected before the export request, not at provider response time.
+ evidenceObservedAt:=now.Add(-time.Second)
  haltToken:="independent-r03-operator-halt-token"
  browserSigningPub,browserSigningKey,_:=ed25519.GenerateKey(rand.Reader)
  reviewDigest:=func()(string,error){if !browserActive.Load(){return Digest([]byte("r07-reviewed-draft")),nil};var d string;e:=pg.admin.QueryRowContext(ctx,"SELECT document_digest FROM compliance_author_versions WHERE tenant=$1 AND draft_id='draft1' ORDER BY revision DESC LIMIT 1",pg.scope.Tenant).Scan(&d);return d,e}
@@ -250,8 +252,11 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
   case "privacy-ref":out=C075Ref{Kind:"DRAFT",ID:"draft1"}
   case "case-evidence":
    if browserActive.Load(){var v struct{Session C067AuditorSession;Source,ID,Purpose string};if json.Unmarshal(req.Input,&v)!=nil||v.Session.CaseID!="case-a"||v.Session.Scope!=pg.scope||v.Source!="source-a"||v.ID!="evidence-a"||v.Purpose!="LEGAL_AUDIT"{deny();return}}
-   out=C067EvidenceItem{SourceID:"source-a",EvidenceID:"evidence-a",Digest:Digest([]byte("fixture")),Status:"PARSED_PENDING_REVIEW",ObservedAt:now,PublicCitation:"fixture citation"}
-  case "case-revalidate":out=verified
+   observed:=evidenceObservedAt;if currentMode==30{observed=now.Add(time.Minute)}
+   out=C067EvidenceItem{SourceID:"source-a",EvidenceID:"evidence-a",Digest:Digest([]byte("fixture")),Status:"PARSED_PENDING_REVIEW",ObservedAt:observed,PublicCitation:"fixture citation"}
+  case "case-revalidate":
+   if browserActive.Load(){var v struct{Session C067AuditorSession;Source,ID,Purpose string};if json.Unmarshal(req.Input,&v)!=nil||v.Session.CaseID!="case-a"||v.Session.Scope!=pg.scope||v.Source!="source-a"||v.ID!="evidence-a"||v.Purpose!="LEGAL_AUDIT"||currentMode==26{deny();return}}
+   out=verified
   case "authorize-scheduler":out=verified
   case "publication-approval":
    var v struct{Before,After PublicationFence};if json.Unmarshal(req.Input,&v)!=nil{deny();return};a:=PublicationApproval{KeyID:"reviewer-1",ReviewerID:"reviewer-a",PublisherID:"publisher-a",Before:v.Before,After:v.After,ValidUntil:time.Now().UTC().Add(time.Minute)};b,_:=publicationApprovalBytes(a);a.Signature=ed25519.Sign(reviewerKey,b);out=a
@@ -312,7 +317,10 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
   var drafts,reviews,audits,halts int
   for _,q:=range []struct{query string;value *int}{{"SELECT count(*) FROM compliance_author_versions WHERE tenant=$1",&drafts},{"SELECT count(*) FROM compliance_review_versions WHERE tenant=$1",&reviews},{"SELECT count(*) FROM compliance_auditor_access WHERE tenant=$1",&audits}}{if e=pg.admin.QueryRowContext(ctx,q.query,pg.scope.Tenant).Scan(q.value);e!=nil{t.Fatal(e)}}
   if e=pg.admin.QueryRowContext(ctx,"SELECT count(*) FROM compliance_durable_halts WHERE scope=$1",fence.Scope).Scan(&halts);e!=nil{t.Fatal(e)}
-  if drafts<3||reviews!=4||audits<1||halts!=1{t.Fatalf("durable browser evidence drafts=%d reviews=%d audits=%d halts=%d",drafts,reviews,audits,halts)}
+  if os.Getenv("COMP_R12_REMAINING")=="1"{
+    if drafts!=1||reviews!=0||audits<2||halts!=1{t.Fatalf("durable remaining browser evidence drafts=%d reviews=%d audits=%d halts=%d",drafts,reviews,audits,halts)}
+   }else if drafts<3||reviews!=4||audits<2||halts!=1{t.Fatalf("durable browser evidence drafts=%d reviews=%d audits=%d halts=%d",drafts,reviews,audits,halts)}
+   var stored string;if e=pg.admin.QueryRowContext(ctx,"SELECT purpose FROM compliance_auditor_access WHERE evidence_id='evidence-a' LIMIT 1").Scan(&stored);e!=nil||strings.Contains(stored,"LEGAL_AUDIT"){t.Fatal("unprotected durable audit log",e)}
   t.Logf("COMP_R12_DURABLE_BROWSER_PASS drafts=%d reviews=%d audits=%d halts=%d",drafts,reviews,audits,halts)
   return
  }

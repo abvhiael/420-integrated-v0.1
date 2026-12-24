@@ -65,7 +65,7 @@ func(h *Handler) communityWrite(ctx context.Context,actor string,c communityComm
   if state!="active"{return errMissing};var ok bool
   if e=tx.QueryRowContext(ctx,"SELECT shutterbud.can_interact($1,$2) AND NOT EXISTS(SELECT 1 FROM shutterbud.community_members WHERE community=$3 AND subject=$1 AND state='banned')",actor,owner,c.Community).Scan(&ok);e!=nil{return e};if !ok{return errDenied}
   if role!=""{return tx.Commit()}
-  if e=boundedCount(ctx,tx,"SELECT count(*) FROM shutterbud.community_members WHERE subject=$1",actor,200);e!=nil{return e}
+  if e=boundedCount(ctx,tx,"SELECT count(*) FROM shutterbud.community_members WHERE subject=$1 AND state IN ('active','pending')",actor,200);e!=nil{return e}
   var n int;if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM shutterbud.community_members WHERE community=$1",c.Community).Scan(&n);e!=nil{return e};if n>=2000{return errDenied}
   next:="pending";if access=="public"{next="active"}
   e=execPub(ctx,tx,"INSERT INTO shutterbud.community_members(community,subject,role,state) VALUES($1,$2,'member',$3) ON CONFLICT(community,subject) DO UPDATE SET role='member',state=EXCLUDED.state WHERE shutterbud.community_members.state='left'",c.Community,actor,next)
@@ -90,7 +90,7 @@ func(h *Handler) communityWrite(ctx context.Context,actor string,c communityComm
  case "close":
   if role!="owner"{return errDenied};e=changedPub(ctx,tx,"UPDATE shutterbud.communities SET state='closed' WHERE id=$1 AND state='active'",c.Community)
  case "create-collection":
-  if !mod||c.Collection==""||!communityKind(c.Kind)||strings.TrimSpace(c.Title)==""{return ErrInvalid}
+  if !mod{return errDenied};if c.Collection==""||!communityKind(c.Kind)||strings.TrimSpace(c.Title)==""{return ErrInvalid}
   var start,end any
   if c.Kind=="challenge"||c.Kind=="event"{a,x:=time.Parse(time.RFC3339,c.StartsAt);b,y:=time.Parse(time.RFC3339,c.EndsAt);if x!=nil||y!=nil||!b.After(a)||!b.After(time.Now())||b.Sub(a)>366*24*time.Hour{return ErrInvalid};start,end=a,b
   }else if c.StartsAt!=""||c.EndsAt!=""{return ErrInvalid}
@@ -129,13 +129,13 @@ func(h *Handler) communityWrite(ctx context.Context,actor string,c communityComm
  }
  if e!=nil{return e};if e=execPub(ctx,tx,"INSERT INTO shutterbud.community_audit(community,actor,action,object) VALUES($1,$2,$3,$4)",c.Community,actor,c.Action,object);e!=nil{return e};return tx.Commit()
 }
-const communityDirectory=String.raw`SELECT COALESCE(jsonb_agg(v ORDER BY title,id),'[]'::jsonb) FROM (
+const communityDirectory=`SELECT COALESCE(jsonb_agg(v ORDER BY title,id),'[]'::jsonb) FROM (
  SELECT g.id,g.title,jsonb_build_object('id',g.id,'title',g.title,'access',g.access,'role',shutterbud.community_role(g.id,$1),'membership',COALESCE(m.state,''),'visible',shutterbud.community_visible(g.id,$1)) v
  FROM shutterbud.communities g JOIN shutterbud.profiles o ON o.subject=g.owner AND o.status='active'
  LEFT JOIN shutterbud.community_members m ON m.community=g.id AND m.subject=$1
  WHERE g.state='active' AND NOT shutterbud.blocked(g.owner,$1) AND COALESCE(m.state,'')<>'banned'
  ORDER BY g.title,g.id LIMIT 100) x`
-const communityDetail=String.raw`SELECT jsonb_build_object('id',g.id,'title',g.title,'description',g.description,'access',g.access,'role',shutterbud.community_role(g.id,$1),
+const communityDetail=`SELECT jsonb_build_object('id',g.id,'title',g.title,'description',g.description,'access',g.access,'role',shutterbud.community_role(g.id,$1),
  'collections',COALESCE((SELECT jsonb_agg(jsonb_build_object('id',c.id,'kind',c.kind,'title',c.title,'description',c.description,'startsAt',c.starts_at,'endsAt',c.ends_at,'rsvp',EXISTS(SELECT 1 FROM shutterbud.community_rsvps r WHERE r.collection=c.id AND r.subject=$1),
  'entries',COALESCE((SELECT jsonb_agg(jsonb_build_object('id',p.id,'owner',a.handle,'caption',p.caption,'owned',p.owner=$1,'state',e.state,'rewardReview',g.access='public' AND p.audience='public' AND p.sponsorship='' AND p.owner=$1 AND e.state='visible',
  'images',COALESCE((SELECT jsonb_agg(jsonb_build_object('slot',i.slot,'alt',i.alt) ORDER BY i.slot) FROM shutterbud.post_images i WHERE i.post_id=p.id),'[]'::jsonb)) ORDER BY e.created_at,e.post)
@@ -144,6 +144,7 @@ const communityDetail=String.raw`SELECT jsonb_build_object('id',g.id,'title',g.t
  AND shutterbud.community_role(g.id,e.author)<>'' AND ((g.access='public' AND p.audience='public') OR (g.access='restricted' AND p.audience='private'))
  AND e.state='visible'),'[]'::jsonb)) ORDER BY c.title,c.id) FROM shutterbud.community_collections c WHERE c.community=g.id AND c.state='active'),'[]'::jsonb),
  'members',CASE WHEN shutterbud.community_role(g.id,$1) IN ('owner','moderator') THEN COALESCE((SELECT jsonb_agg(jsonb_build_object('handle',p.handle,'role',m.role,'state',m.state) ORDER BY p.handle) FROM shutterbud.community_members m JOIN shutterbud.profiles p ON p.subject=m.subject AND p.status='active' WHERE m.community=g.id),'[]'::jsonb) ELSE '[]'::jsonb END,
+ 'ownHidden',COALESCE((SELECT jsonb_agg(jsonb_build_object('collection',e.collection,'post',e.post,'state',e.state)) FROM shutterbud.community_entries e WHERE e.community=g.id AND e.author=$1 AND e.state='hidden'),'[]'::jsonb),
  'moderation',CASE WHEN shutterbud.community_role(g.id,$1) IN ('owner','moderator') THEN COALESCE((SELECT jsonb_agg(jsonb_build_object('collection',e.collection,'post',e.post,'state',e.state) ORDER BY e.created_at,e.post) FROM shutterbud.community_entries e WHERE e.community=g.id AND e.state='hidden'),'[]'::jsonb) ELSE '[]'::jsonb END,
  'activity',COALESCE((SELECT jsonb_agg(jsonb_build_object('hash',x.hash,'owned',x.author=$1) ORDER BY x.hash) FROM shutterbud.community_activity x WHERE x.community=g.id AND x.state='visible' AND shutterbud.community_role(g.id,x.author)<>'' AND NOT shutterbud.blocked(x.author,$1)),'[]'::jsonb))
  FROM shutterbud.communities g WHERE g.id=$2 AND shutterbud.community_visible(g.id,$1)`

@@ -81,4 +81,16 @@
 </fieldset>
 <label class="check"><input type="checkbox" id="darkroom-confirm-delete">Confirm deletion of this private editing draft and its stored original</label>
 <button id="darkroom-delete" type="button">Delete editing draft</button>
-</div></section></main></body></html>
+</div></section><section id="communities-panel" hidden aria-labelledby="communities-title">
+<h2 id="communities-title">Communities &amp; galleries</h2>
+<p>Discover photography communities, develop grow rolls and strain galleries, collaborate on independent photographic projects, and join events. Restricted communities require membership approval; they never make an original publication public.</p>
+<p id="communities-status" role="status" aria-live="polite"></p>
+<fieldset><legend>Create a photography community</legend>
+<label>Community name<input id="community-title" maxlength="80"></label>
+<label>Description<textarea id="community-description" maxlength="1000"></textarea></label>
+<label>Membership<select id="community-access"><option value="public">Public · open membership</option><option value="restricted">Restricted · approval required</option></select></label>
+<button id="community-create" type="button">Create community</button>
+</fieldset>
+<button id="community-refresh" type="button">Refresh communities</button>
+<div id="community-directory"></div><div id="community-detail"></div>
+</section></main></body></html>

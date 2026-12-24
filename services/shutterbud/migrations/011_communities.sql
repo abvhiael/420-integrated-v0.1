@@ -87,17 +87,28 @@ CREATE FUNCTION shutterbud.community_visible(gid uuid,viewer text) RETURNS boole
 -- community; all media and canonical-media delivery use this same function.
 CREATE OR REPLACE FUNCTION shutterbud.post_visible(pid uuid,viewer text) RETURNS boolean
  LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog,shutterbud AS $$
- SELECT COALESCE((SELECT p.state<>'deleted' AND EXISTS(SELECT 1 FROM shutterbud.profiles v WHERE v.subject=$2 AND v.status='active')
- AND shutterbud.can_view(p.owner,$2) AND (p.owner=$2 OR
- (EXISTS(SELECT 1 FROM shutterbud.collaborators c WHERE c.post_id=p.id AND c.actor=$2 AND (c.state='accepted' OR p.state='draft'))
- AND shutterbud.can_interact($2,p.owner) AND shutterbud.can_interact(p.owner,$2)) OR
- (p.state='published' AND (p.audience='public' OR (p.audience='followers' AND EXISTS(SELECT 1 FROM shutterbud.follows f WHERE f.actor=$2 AND f.target=p.owner AND f.state='accepted'))
- OR (p.audience='private' AND EXISTS(SELECT 1 FROM shutterbud.community_entries e
+ SELECT COALESCE((SELECT
+ p.state<>'deleted'
+ AND EXISTS(SELECT 1 FROM shutterbud.profiles v WHERE v.subject=$2 AND v.status='active')
+ AND shutterbud.can_view(p.owner,$2)
+ AND (
+ p.owner=$2
+ OR (EXISTS(SELECT 1 FROM shutterbud.collaborators c WHERE c.post_id=p.id AND c.actor=$2 AND (c.state='accepted' OR p.state='draft'))
+ AND shutterbud.can_interact($2,p.owner) AND shutterbud.can_interact(p.owner,$2))
+ OR (p.state='published' AND (
+ p.audience='public'
+ OR (p.audience='followers' AND EXISTS(SELECT 1 FROM shutterbud.follows f WHERE f.actor=$2 AND f.target=p.owner AND f.state='accepted'))
+ OR (p.audience='private' AND EXISTS(
+ SELECT 1 FROM shutterbud.community_entries e
  JOIN shutterbud.community_collections c ON c.id=e.collection AND c.state='active'
  JOIN shutterbud.communities g ON g.id=e.community AND g.access='restricted'
  WHERE e.post=p.id AND e.author=p.owner AND e.restricted AND e.state='visible'
  AND shutterbud.community_role(g.id,$2)<>'' AND shutterbud.community_role(g.id,p.owner)<>''
- AND NOT shutterbud.blocked(p.owner,$2)))))) FROM shutterbud.posts p WHERE p.id=$1),false)
+ AND NOT shutterbud.blocked(p.owner,$2)
+ ))
+ ))
+ )
+ FROM shutterbud.posts p WHERE p.id=$1),false)
  $$;
 CREATE FUNCTION shutterbud.guard_restricted_publication() RETURNS trigger
  LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog,shutterbud AS $$

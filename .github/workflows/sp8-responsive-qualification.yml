@@ -1,0 +1,81 @@
+name: SP-8 focused responsive and accessibility browser qualification
+on:
+  push:
+    branches: [feat/spades-sp8-responsive]
+    paths: ['.github/workflows/sp8-responsive-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+      - name: Verify exact SP-8 source and qualification scope
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp8-current
+          git rev-parse HEAD > qualification/sp8-current/source-sha.txt
+          python3 - <<'PY'
+          import subprocess
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          expected={"bong-goggles/web/core/spades-tabletop.js":"fe5f6b5191c6cbac4d6cec000f4af87e010f75fa","bong-goggles/web/core/spades.css":"25e01f043b26336132a080f2110a09cd7e1248ad","bong-goggles/web/test/spades-tabletop.test.js":"2c0b82b6af5c83c91b7e7afbe5893dbb99e1e13e","bong-goggles/web/scripts/qualify-web.mjs":"999c24ecc0529dbc29f0f0bfe556d5c7b140357a","bong-goggles/web/scripts/qualify-sp8-browser.mjs":"72660b6b5461a298e0eee3531bbc515059a12ecb","docs/games/classics/SP-8-RESPONSIVE-ACCESSIBILITY.md":"6b60f7cf00f1c8b2e281c64e97c7e32917fcec6a"}
+          changed={"bong-goggles/web/core/spades.css":"25e01f043b26336132a080f2110a09cd7e1248ad","bong-goggles/web/scripts/qualify-sp8-browser.mjs":"72660b6b5461a298e0eee3531bbc515059a12ecb","docs/games/classics/SP-8-RESPONSIVE-ACCESSIBILITY.md":"6b60f7cf00f1c8b2e281c64e97c7e32917fcec6a"}
+          assert git('rev-parse','HEAD^')=='3b1fbdd7826f36e60b8dcf130ab42e14c13757ae'
+          assert set(git('diff','--name-only','f74580517de0a154045733c3324bebca7dc7179f','HEAD').splitlines())==set(expected)|{'.github/workflows/sp8-responsive-qualification.yml'}
+          assert set(git('diff','--name-only','a61828359e11fca4ee9dbe3bc6fc65384e7e4867','HEAD').splitlines())==set(changed)|{'.github/workflows/sp8-responsive-qualification.yml'}
+          for p,h in expected.items():assert git('rev-parse','HEAD:'+p)==h,p
+          p='bong-goggles/web/core/spades.css'
+          before=git('show','a61828359e11fca4ee9dbe3bc6fc65384e7e4867:'+p)
+          old='.sp-tabletop .sp-button{background-color:#3a2119;background-size:100% 100%;background-repeat:no-repeat;min-height:40px;'
+          assert before.count(old)==1
+          assert git('show','HEAD:'+p)==before.replace(old,old.replace('40px','44px'))
+          assert '.sp-tabletop .sp-button{min-height:44px}' in before
+          PY
+          git diff --check a61828359e11fca4ee9dbe3bc6fc65384e7e4867 HEAD
+          git diff --exit-code a61828359e11fca4ee9dbe3bc6fc65384e7e4867 HEAD -- packages services deployments cmd bong-goggles/web/core ':!bong-goggles/web/core/spades.css' bong-goggles/web/test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Corrective browser syntax and retained JavaScript evidence
+        run: |
+          set -euo pipefail
+          node --check bong-goggles/web/core/spades-tabletop.js
+          node --check bong-goggles/web/scripts/qualify-sp8-browser.mjs
+          node --check bong-goggles/web/scripts/qualify-web.mjs
+      - name: Publish exact checkout and install three required browser engines
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          npm run build
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium firefox webkit
+      - name: SP-8 corrective desktop and tablet matrix only
+        env:
+          SP8_DESKTOP_TABLET_ONLY: '1'
+          SP8_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          node bong-goggles/web/scripts/qualify-sp8-browser.mjs | tee qualification/sp8-current/browser.log
+      - name: Exact SP-8 publication and source identity
+        run: |
+          set -euo pipefail
+          cmp bong-goggles/web/core/spades-tabletop.js bong-goggles/web/dist/core/spades-tabletop.js
+          cmp bong-goggles/web/core/spades.css bong-goggles/web/dist/core/spades.css
+          test "$(wc -c < bong-goggles/web/dist/core/spades-tabletop.js)" -le 40960
+          test "$(wc -c < bong-goggles/web/dist/core/spades.css)" -le 28672
+          sha256sum bong-goggles/web/core/spades-tabletop.js bong-goggles/web/core/spades.css bong-goggles/web/test/spades-tabletop.test.js bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/scripts/qualify-sp8-browser.mjs docs/games/classics/SP-8-RESPONSIVE-ACCESSIBILITY.md bong-goggles/web/dist/core/spades-tabletop.js bong-goggles/web/dist/core/spades.css > qualification/sp8-current/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp8-current/SOURCE-SHA256SUMS
+          cd qualification/sp8-current
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sp8-responsive-accessibility-qualification
+          path: qualification/sp8-current/
+          if-no-files-found: error
+          retention-days: 7

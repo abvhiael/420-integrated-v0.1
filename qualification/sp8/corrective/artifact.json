@@ -1,0 +1,20 @@
+{
+  "id": 17796853088,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc5Njg1MzA4OA==",
+  "name": "sp8-responsive-accessibility-qualification",
+  "size_in_bytes": 66492210,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17796853088",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17796853088/zip",
+  "expired": false,
+  "digest": "sha256:6cfdc954e7b96abd6bb2b1114926924311f48c61597c8690f2efdd1aea6c1c08",
+  "created_at": "2026-12-24T19:59:24Z",
+  "updated_at": "2026-12-24T19:59:24Z",
+  "expires_at": "2026-12-31T19:50:10Z",
+  "workflow_run": {
+    "id": 51656104455,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/spades-sp8-responsive",
+    "head_sha": "5eec506bfe8693a9a26965e3ba0ed2de76691903"
+  }
+}

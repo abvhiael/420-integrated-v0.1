@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: four relative seats, 13-card hand, concealed backs and no real commands in preview
+ok 1 - four relative seats, 13-card hand, concealed backs and no real commands in preview
+  ---
+  duration_ms: 2.091672
+  type: 'test'
+  ...
+# Subtest: authoritative command gating validates turn, phase, card and bid
+ok 2 - authoritative command gating validates turn, phase, card and bid
+  ---
+  duration_ms: 0.172329
+  type: 'test'
+  ...
+# Subtest: chat invitation and rematch require explicit capability and appropriate phase
+ok 3 - chat invitation and rematch require explicit capability and appropriate phase
+  ---
+  duration_ms: 0.096936
+  type: 'test'
+  ...
+# Subtest: projection escapes untrusted values and never renders private opponent hand
+ok 4 - projection escapes untrusted values and never renders private opponent hand
+  ---
+  duration_ms: 0.33967
+  type: 'test'
+  ...
+# Subtest: sorting preserves identities; winner and trump states derive from projection
+ok 5 - sorting preserves identities; winner and trump states derive from projection
+  ---
+  duration_ms: 0.641754
+  type: 'test'
+  ...
+# Subtest: all referenced artwork is registered; rules marked proposed
+ok 6 - all referenced artwork is registered; rules marked proposed
+  ---
+  duration_ms: 27.691354
+  type: 'test'
+  ...
+# Subtest: SP-8 hand indices, accessible names, live region and disclosure controls preserve concealed cards
+ok 7 - SP-8 hand indices, accessible names, live region and disclosure controls preserve concealed cards
+  ---
+  duration_ms: 0.377337
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76.210604

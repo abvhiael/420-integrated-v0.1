@@ -1,0 +1,124 @@
+{
+  "id": 159673755060,
+  "run_id": 51656104455,
+  "workflow_name": "SP-8 focused responsive and accessibility browser qualification",
+  "head_branch": "feat/spades-sp8-responsive",
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51656104455",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOUDQ1jc8AAAAlLUwltA",
+  "head_sha": "5eec506bfe8693a9a26965e3ba0ed2de76691903",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/159673755060",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51656104455/job/159673755060",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-24T19:50:10Z",
+  "started_at": "2026-12-24T19:50:12Z",
+  "completed_at": "2026-12-24T19:59:25Z",
+  "name": "qualify",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-24T19:50:12Z",
+      "completed_at": "2026-12-24T19:50:13Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-24T19:50:13Z",
+      "completed_at": "2026-12-24T19:51:00Z"
+    },
+    {
+      "name": "Verify exact SP-8 source and qualification scope",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-24T19:51:00Z",
+      "completed_at": "2026-12-24T19:51:00Z"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-24T19:51:00Z",
+      "completed_at": "2026-12-24T19:51:00Z"
+    },
+    {
+      "name": "Corrective browser syntax and retained JavaScript evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-24T19:51:00Z",
+      "completed_at": "2026-12-24T19:51:01Z"
+    },
+    {
+      "name": "Publish exact checkout and install three required browser engines",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-24T19:51:01Z",
+      "completed_at": "2026-12-24T19:57:55Z"
+    },
+    {
+      "name": "SP-8 corrective desktop and tablet matrix only",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-24T19:57:55Z",
+      "completed_at": "2026-12-24T19:59:21Z"
+    },
+    {
+      "name": "Exact SP-8 publication and source identity",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-24T19:59:21Z",
+      "completed_at": "2026-12-24T19:59:21Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-24T19:59:21Z",
+      "completed_at": "2026-12-24T19:59:24Z"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-24T19:59:24Z",
+      "completed_at": "2026-12-24T19:59:24Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-24T19:59:24Z",
+      "completed_at": "2026-12-24T19:59:24Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-24T19:59:24Z",
+      "completed_at": "2026-12-24T19:59:24Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/159673755060",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "runner_id": 1000218758,
+  "runner_name": "GitHub Actions 1000218758",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

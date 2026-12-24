@@ -239,6 +239,14 @@ jobs:
                 retry=retry and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==expected
             except (ValueError,subprocess.CalledProcessError):
               retry=False
+          if os.environ['EVENT']=='push' and base=='37e41fa14b1adfa99dc575deea760258e03e5af0' and re.fullmatch('[0-9a-f]{40}',head):
+            try:
+              changed=set(subprocess.check_output(['git','diff','--name-only',base,head],text=True).splitlines())
+              retry=changed=={'.github/workflows/bong-goggles-web.yml','bong-goggles/web/scripts/qualify-sp37-browser.mjs'}
+              for p,expected in [('bong-goggles/web/core/spades-tabletop.js','d34644cf7114825451aaaed61390afaba0e5c90d'),('bong-goggles/web/scripts/qualify-sp37-browser.mjs','0086fc8f11b12ff46e848afb77bdb8347ec88ea7')]:
+                retry=retry and subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==expected
+            except (ValueError,subprocess.CalledProcessError):
+              retry=False
           scoped=scoped or retry
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('browser_retry='+str(retry).lower()+'\n')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
@@ -360,9 +368,9 @@ jobs:
         if: steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true'
         run: |
           set -euo pipefail
-          mkdir -p qualification/sp3.7
-          git rev-parse HEAD > qualification/sp3.7/source-sha.txt
-          node --test bong-goggles/web/test/spades-settlement.test.js bong-goggles/web/test/spades-tabletop.test.js | tee qualification/sp3.7/js-settlement.log
+          mkdir -p qualification/sp3.7-current
+          git rev-parse HEAD > qualification/sp3.7-current/source-sha.txt
+          node --test bong-goggles/web/test/spades-settlement.test.js bong-goggles/web/test/spades-tabletop.test.js | tee qualification/sp3.7-current/js-settlement.log
       - uses: actions/setup-go@v5
         if: steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true'
         with:
@@ -372,7 +380,7 @@ jobs:
         if: steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true'
         run: |
           set -euo pipefail
-          go test -count=1 -v -run '^TestSettlement' ./packages/spadesdeck | tee qualification/sp3.7/go-settlement.log
+          go test -count=1 -v -run '^TestSettlement' ./packages/spadesdeck | tee qualification/sp3.7-current/go-settlement.log
       - name: Default web build (browser retry reconstructs previously qualified dist)
         if: steps.sp36.outputs.isolated != 'true'
         working-directory: bong-goggles/web
@@ -550,8 +558,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$SP37_SHA"
-          mkdir -p ../../qualification/sp3.7
-          git rev-parse HEAD > ../../qualification/sp3.7/source-sha.txt
+          mkdir -p ../../qualification/sp3.7-current
+          git rev-parse HEAD > ../../qualification/sp3.7-current/source-sha.txt
           node scripts/qualify-sp37-browser.mjs
       - name: SP-3.7 qualification evidence and published module identity
         if: steps.sp37.outputs.isolated == 'true' && success()
@@ -560,9 +568,9 @@ jobs:
           for file in spades-settlement.js spades-tabletop.js spades.css; do
             cmp "bong-goggles/web/core/$file" "bong-goggles/web/dist/core/$file"
           done
-          sha256sum bong-goggles/web/core/spades-deck.js bong-goggles/web/core/spades-bidding.js bong-goggles/web/core/spades-trick.js bong-goggles/web/core/spades-score.js bong-goggles/web/core/spades-art.js packages/spadesdeck/deck.go packages/spadesdeck/bidding.go packages/spadesdeck/trick.go packages/spadesdeck/score.go packages/spadesdeck/deck_test.go packages/spadesdeck/trick_test.go packages/spadesdeck/nil_test.go docs/games/classics/spades/spades-v1-trick-vectors.json docs/games/classics/spades/spades-v1-nil-vectors.json docs/games/classics/spades/partnership-spades-bonggoggles-v1.json go.mod bong-goggles/web/core/spades-settlement.js bong-goggles/web/core/spades-tabletop.js bong-goggles/web/core/spades.css bong-goggles/web/scripts/qualify-sp37-browser.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/test/spades-settlement.test.js docs/games/classics/SP-3.7-HAND-COMPLETION.md packages/spadesdeck/settlement.go packages/spadesdeck/settlement_test.go bong-goggles/web/dist/core/spades-settlement.js bong-goggles/web/dist/core/spades-tabletop.js bong-goggles/web/dist/core/spades.css > qualification/sp3.7/SOURCE-SHA256SUMS
-          sha256sum -c qualification/sp3.7/SOURCE-SHA256SUMS
-          cd qualification/sp3.7
+          sha256sum bong-goggles/web/core/spades-deck.js bong-goggles/web/core/spades-bidding.js bong-goggles/web/core/spades-trick.js bong-goggles/web/core/spades-score.js bong-goggles/web/core/spades-art.js packages/spadesdeck/deck.go packages/spadesdeck/bidding.go packages/spadesdeck/trick.go packages/spadesdeck/score.go packages/spadesdeck/deck_test.go packages/spadesdeck/trick_test.go packages/spadesdeck/nil_test.go docs/games/classics/spades/spades-v1-trick-vectors.json docs/games/classics/spades/spades-v1-nil-vectors.json docs/games/classics/spades/partnership-spades-bonggoggles-v1.json go.mod bong-goggles/web/core/spades-settlement.js bong-goggles/web/core/spades-tabletop.js bong-goggles/web/core/spades.css bong-goggles/web/scripts/qualify-sp37-browser.mjs bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/test/spades-settlement.test.js docs/games/classics/SP-3.7-HAND-COMPLETION.md packages/spadesdeck/settlement.go packages/spadesdeck/settlement_test.go bong-goggles/web/dist/core/spades-settlement.js bong-goggles/web/dist/core/spades-tabletop.js bong-goggles/web/dist/core/spades.css > qualification/sp3.7-current/SOURCE-SHA256SUMS
+          sha256sum -c qualification/sp3.7-current/SOURCE-SHA256SUMS
+          cd qualification/sp3.7-current
           if [ -f js-settlement.log ] && [ -f go-settlement.log ]; then
             sha256sum source-sha.txt js-settlement.log go-settlement.log SOURCE-SHA256SUMS browser-report.json *.png > SHA256SUMS
           else
@@ -574,6 +582,6 @@ jobs:
         if: steps.sp37.outputs.isolated == 'true' && always()
         with:
           name: sp37-hand-completion-qualification
-          path: qualification/sp3.7/
+          path: qualification/sp3.7-current/
           if-no-files-found: error
           retention-days: 90

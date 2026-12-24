@@ -69,9 +69,11 @@ func(h *Handler) rewardSource(ctx context.Context,tx *sql.Tx,subject,root,id str
  raw,e:=json.Marshal(v);if e!=nil{return v,e};v.Evidence=rewardOpaque(h.rewards.EvidenceKey,"420/SHUTTERBUD/REWARD_EVIDENCE/V1",raw)
  return v,nil
 }
-func(h *Handler) prepareReward(ctx context.Context,subject,root,id string)(RewardSource,error){
+func(h *Handler) prepareReward(ctx context.Context,subject,root,id string)(RewardSource,error){return h.prepareCommunityReward(ctx,subject,root,id,"")}
+func(h *Handler) prepareCommunityReward(ctx context.Context,subject,root,id,community string)(RewardSource,error){
  if h.rewards==nil||h.canonical==nil||!subjectRE.MatchString(id)||(root!="post"&&root!="visual"){return RewardSource{},ErrInvalid}
  tx,e:=socialTx(ctx,h.db);if e!=nil{return RewardSource{},e};defer tx.Rollback()
+ if community!=""{var eligible bool;if root!="post"||!subjectRE.MatchString(community){return RewardSource{},ErrInvalid};if e=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM shutterbud.community_entries e JOIN shutterbud.community_collections c ON c.id=e.collection AND c.state='active' JOIN shutterbud.communities g ON g.id=e.community AND g.access='public' WHERE e.community=$1 AND e.post=$2 AND e.author=$3 AND e.state='visible' AND NOT e.restricted AND shutterbud.community_role(g.id,$3)<>'')`,community,id,subject).Scan(&eligible);e!=nil||!eligible{return RewardSource{},errDenied}}
  table:="posts";if root=="visual"{table="visuals"};var owner string
  if e=tx.QueryRowContext(ctx,"SELECT owner FROM shutterbud."+table+" WHERE id=$1",id).Scan(&owner);e!=nil||owner!=subject{return RewardSource{},errDenied}
  var existing bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM shutterbud.reward_requests WHERE root_kind=$1 AND publication_id=$2)",root,id).Scan(&existing);e!=nil{return RewardSource{},e}

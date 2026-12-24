@@ -68,3 +68,12 @@ GRANT UPDATE(sponsorship) ON shutterbud.posts,shutterbud.visuals TO shutterbud_r
 -- SB-13: original bytes, source hash and normalized baseline are immutable to the runtime.
 GRANT SELECT,INSERT,DELETE ON shutterbud.darkroom_drafts TO shutterbud_runtime;
 GRANT UPDATE(recipe,rendition,rendition_sha256,cover,duration_ms,captions,revision,updated_at) ON shutterbud.darkroom_drafts TO shutterbud_runtime;
+
+-- SB-14: restricted membership and immutable contribution identity.
+GRANT SELECT,INSERT ON shutterbud.communities,shutterbud.community_members,shutterbud.community_collections,shutterbud.community_entries,shutterbud.community_rsvps,shutterbud.community_activity,shutterbud.community_audit TO shutterbud_runtime;
+GRANT UPDATE(state) ON shutterbud.communities,shutterbud.community_collections,shutterbud.community_entries,shutterbud.community_activity TO shutterbud_runtime;
+GRANT UPDATE(role,state) ON shutterbud.community_members TO shutterbud_runtime;
+GRANT DELETE ON shutterbud.community_rsvps TO shutterbud_runtime;
+GRANT USAGE,SELECT ON SEQUENCE shutterbud.community_audit_id_seq TO shutterbud_runtime;
+REVOKE EXECUTE ON FUNCTION shutterbud.community_role(uuid,text),shutterbud.community_visible(uuid,text),shutterbud.guard_restricted_publication() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION shutterbud.community_role(uuid,text),shutterbud.community_visible(uuid,text),shutterbud.guard_restricted_publication() TO shutterbud_runtime;

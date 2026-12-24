@@ -329,14 +329,15 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
   mark(4,"untrusted amendment proposal",proposed)
   draft:=c064FixtureRequest();draft.Schema.LegalJurisdictionID=pg.scope.Jurisdiction;draft.Citations=[]C064CitationRef{{SourceID:id,Digest:unifiedRecord.Observation.RawDigest,Locator:"section:1"}}
   want(invoke("PUT","/api/v1/author/drafts/draft1","Author",authorToken,draft),200)
-  storedDraft,e:=r.review.Service.Drafts.Load(ctx,pg.scope,"draft1","author-a",0);if e!=nil||len(storedDraft.Citations)!=1||storedDraft.Citations[0].C064CitationRef!=draft.Citations[0]{t.Fatal("source-bound draft",e)}
+  console,ok:=r.review.(C065ReviewConsole);if !ok{t.Fatal("operational review console not installed")}
+  storedDraft,e:=console.Service.Drafts.Load(ctx,pg.scope,"draft1","author-a",0);if e!=nil||len(storedDraft.Citations)!=1||storedDraft.Citations[0].C064CitationRef!=draft.Citations[0]{t.Fatal("source-bound draft",e)}
   impact,e:=SimulatePolicyImpact([]SimulationFlow{{FlowID:"fixture-flow",OperationRef:"fixture-operation",Stage:"ACCEPT",Before:"DENY",After:"DENY",BeforePolicyDigest:fence.PolicyDigest,AfterPolicyDigest:storedDraft.DocumentDigest}});if e!=nil{t.Fatal(e)}
   reviewReq:=C065ReviewInput{Draft:storedDraft,SessionID:"review-session",ReviewerID:"reviewer-a",ReviewerRole:"reviewer",Decision:"APPROVED_CANDIDATE",Impact:impact}
-  candidate,e:=r.review.Service.PrepareCandidate(ctx,reviewReq);if e!=nil{t.Fatal("independent review preparation",e)}
+  candidate,e:=console.Service.PrepareCandidate(ctx,reviewReq);if e!=nil{t.Fatal("independent review preparation",e)}
   stamp:=candidate.At;var zero uint64
   signingBytes,e:=c065CandidatePayload(candidate,stamp,zero,reviewReq.SessionID);if e!=nil{t.Fatal(e)}
   reviewReq.Signature=C065ApprovalProof{SignerID:"reviewer-a",KeyID:"browser-independent-key",Signature:ed25519.Sign(browserSigningKey,signingBytes),SignedAt:&stamp,ExpectedReviewRevision:&zero,SessionID:reviewReq.SessionID}
-  approved,e:=r.review.Service.Review(ctx,reviewReq);if e!=nil||approved.State!="APPROVED_CANDIDATE"||approved.DocumentDigest!=storedDraft.DocumentDigest{t.Fatal("durable independent review",e)}
+  approved,e:=console.Service.Review(ctx,reviewReq);if e!=nil||approved.State!="APPROVED_CANDIDATE"||approved.DocumentDigest!=storedDraft.DocumentDigest{t.Fatal("durable independent review",e)}
   mark(5,"independent signed exact-version review",approved)
   // The fixture reviewer selects runtime rules; legal interpretation is
   // deliberately external. Bind the signed review and archived source to

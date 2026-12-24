@@ -1,10 +1,12 @@
 # 420CommerceProtocol — testnet and release deferred work roadmap
 
-**Status: TESTNET-GATED / OPEN.** Repository-side COM-1–COM-7 qualification is complete; COM-7 qualified executable SHA `2648c0b6df52a375c2d6bdbd2839cdbc607ff113`, evidence-only SHA `855ca1e26f2004f6a726ec69a1421eb792970988`, PR #594. This document transfers ownership of unfinished work; it does not qualify live integrations or release.
+**Status: TESTNET-GATED / OPEN.** Historical repository-side COM-1–COM-7 qualification is recorded as complete at its original candidate; PR #594 merged 2026-10-10. Current implementation/dependency drift is subject to HSM-R01–R16 in `HIGH-STREET-PRE-TESTNET-ROADMAP.md`; independent original artifact recovery is outstanding. COM-7 qualified executable SHA `2648c0b6df52a375c2d6bdbd2839cdbc607ff113`, evidence-only SHA `855ca1e26f2004f6a726ec69a1421eb792970988`, PR #594. This document transfers ownership of unfinished work; it does not qualify live integrations or release.
 
 Canonical phase names remain **COM-8 — Testnet handoff** and **COM-9 — independent security / production release acceptance**. Preserve COM-T01–COM-T16, canonical financial authority and existing closeout evidence.
 
 ## COM-8 — operational testnet acceptance (OPEN)
+
+Detailed operational acceptance: `HIGH-STREET-TESTNET-ROADMAP.md`. Pre-testnet remediation is not waived.
 1. Approve and freeze the real network/genesis/chain ID, RPC endpoints, deployed release SHA, trusted Registry/Wallet/Identity/Market/Pay/Arbitration addresses, ABI/code hashes and manifests. Reconcile PAY-AUDIT-6 frozen release identities; no guessed address, unauthorized deploy, or synthetic successful binding.
 2. Deploy the actual Commerce API, datastore/migrations, storefront/merchant builder, Indexer/SDK, edge/TLS and authorization configuration, with secrets/issuer revocation/key rotation under approved operator control. Prove multi-instance/storage boundaries; existing SQLite/shared-connection crash drills only qualify one service process and not distributed multi-writer readiness.
 3. Demonstrate real buyer/merchant Wallet permissions and sessions, merchant registration, listing, inventory reservation, native test-$420 payment, canonical Pay→Market settlement reporter authority and finalized on-chain receipt, signed tenant-scoped APIs, event indexing and replay-safe state changes. Preserve transaction hashes and buyer/merchant/order/asset/invoice reconciliation.

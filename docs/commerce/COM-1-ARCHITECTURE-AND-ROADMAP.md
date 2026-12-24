@@ -1,6 +1,6 @@
 # 420Commerce — COM-1 architecture reconciliation and implementation roadmap
 
-**Status:** COM-1 architecture closeout qualified and merged through PR #588. COM-2 through COM-6 are qualified at their applicable repository boundaries; accumulated COM-7 repository security acceptance and comprehensive Level 3 passed on `2648c0b6df52a375c2d6bdbd2839cdbc607ff113`. Live deployment/integration acceptance remains COM-8; external production signoff remains COM-9. See `COM-7-LEVEL3-QUALIFICATION-STATUS.json`. PR #594 remains draft/unmerged.
+**Status:** COM-1 architecture closeout qualified and merged through PR #588. COM-2 through COM-6 are qualified at their applicable repository boundaries; accumulated COM-7 repository security acceptance and comprehensive Level 3 passed on `2648c0b6df52a375c2d6bdbd2839cdbc607ff113`. Live deployment/integration acceptance remains COM-8; external production signoff remains COM-9. See `COM-7-LEVEL3-QUALIFICATION-STATUS.json`. PR #594 merged 2026-10-10 (actual merge `df186868cb87b04ddda93bf2767a43fd4d1404fe`); historical evidence is retained. Current pre-testnet reconciliation is tracked in `HIGH-STREET-PRE-TESTNET-ROADMAP.md`.
 **Target surface:** `marketplace.420integrated.org`
 **Repository:** `abvhiael/420-integrated-v0.1`
 
@@ -78,7 +78,7 @@ Follow repository's existing three levels: Level 1 targeted step tests, Level 2 
 | COM-1.1 targeted source/interface inventory | DOCUMENTED — see `COM-1.1-SOURCE-INVENTORY.md` |
 | COM-1.2 ownership / service identity | DOCUMENTED — Commerce V1 branded application; separate canonical ID deferred for governed decision |
 | COM-1 acceptance evidence and exact-SHA qualification | COMPLETE — candidate `d32c1eeacc2ba4f13d3a6fcd1afb84a5abb0aa3c`, merge `0ec695481fc84e6066aeae50baf6e0fd3c7f8731` |
-| COM-2 | COMPLETE — targeted Level 1 and retained Level 2; exact SHA `0b1a3f5d12fdf6d5c76e6ba860058887886daf9f`, run 37890773444 SUCCESS; PR #594 unmerged |
+| COM-2 | COMPLETE — targeted Level 1 and retained Level 2; exact SHA `0b1a3f5d12fdf6d5c76e6ba860058887886daf9f`, run 37890773444 SUCCESS; PR #594 merged 2026-10-10 |
 | COM-3 | COMPLETE — Level 1 and retained Level 2; exact SHA `49c5875d35cd205a8c58634d7ecf1a4ba2ae99b1`, service run 37895449006 SUCCESS; see `COM-3-QUALIFICATION-EVIDENCE.md` |
 | COM-4 | COMPLETE — Level 1 and merchant-builder Level 2; exact SHA `594bd4e1e1554a1b8e34445eefd506765ffd9594`; builder run 37959428862, service 37959429065, upstream 37959429112 SUCCESS; see `COM-4-QUALIFICATION-EVIDENCE.md` |
 | COM-5 | Repository public marketplace/native checkout/browser qualification retained; live payment and supported Swap acceptance remain COM-8 |
@@ -87,4 +87,4 @@ Follow repository's existing three levels: Level 1 targeted step tests, Level 2 
 | COM-8 testnet | BLOCKED — LIVE TESTNET |
 | COM-9 mainnet | BLOCKED — TESTNET AND AUTHORIZATION |
 
-**Next action:** **COM-8 — TESTNET HANDOFF**. COM-7 exact-candidate evidence is in `COM-7-LEVEL3-QUALIFICATION-STATUS.json`; all actual workflow/job/step results and remaining live gates are retained. Real approved chain/Registry/Wallet/manifests, funded settlement/refund transactions, live integrations and operational acceptance are required. PAY-AUDIT-6 frozen release identities, canonical Market refund accounting versus payout proof, supported SQLite topology, local notification feed and page-local analytics limits are not waived. COM-9 requires independent external security signoff and explicit production authorization. PR #594 remains draft/unmerged.
+**Next action:** **HSM-R01–R16 pre-testnet reconciliation before COM-8 operational handoff**. See `HSM-ACCEPTANCE.json` and `HIGH-STREET-PRE-TESTNET-ROADMAP.md`. COM-7 exact-candidate evidence is in `COM-7-LEVEL3-QUALIFICATION-STATUS.json`; all actual workflow/job/step results and remaining live gates are retained. Real approved chain/Registry/Wallet/manifests, funded settlement/refund transactions, live integrations and operational acceptance are required. PAY-AUDIT-6 frozen release identities, current Market delivered-refund proof and merchant-funded refund integration, supported SQLite topology, local notification feed and page-local analytics limits are not waived. COM-9 requires independent external security signoff and explicit production authorization. PR #594 merged 2026-10-10 (actual merge `df186868cb87b04ddda93bf2767a43fd4d1404fe`); historical evidence is retained. Current pre-testnet reconciliation is tracked in `HIGH-STREET-PRE-TESTNET-ROADMAP.md`.

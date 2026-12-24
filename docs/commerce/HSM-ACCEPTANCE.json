@@ -1,0 +1,655 @@
+{
+  "schema": "420.high-street.acceptance.v1",
+  "baseline_sha": "98ac0609a7e8a5968e36235c03f5b8481fcfd45f",
+  "historical_sha": "2648c0b6df52a375c2d6bdbd2839cdbc607ff113",
+  "pr594": {
+    "state": "closed",
+    "merged": true,
+    "merged_at": "2026-10-10T16:18:39Z",
+    "merge_sha": "df186868cb87b04ddda93bf2767a43fd4d1404fe",
+    "historical_record_pr_fields": "point-in-time; preserved"
+  },
+  "status": "PARTIAL_EVIDENCE_RECOVERY_OPEN",
+  "history": {
+    "com1": "Historical repository acceptance via PR 588; not current requalification",
+    "com2": "Historical documented PASS",
+    "com3": "Historical documented PASS",
+    "com4": "Historical documented PASS",
+    "com5": "Historical repository acceptance",
+    "com6": "Historical scoped Level 2 and final component acceptance",
+    "com7": "PASS_REPOSITORY_LEVEL3",
+    "record": "docs/commerce/COM-7-LEVEL3-QUALIFICATION-STATUS.json",
+    "record_blob": "f7a85c17cad1ed7ea881b7ab982ebc743befc022",
+    "run_metadata": [
+      {
+        "id": 38041865953,
+        "name": "420Stake STAKE-AUDIT-3",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865935,
+        "name": "420Indexer",
+        "conclusion": "skipped",
+        "source": "historical register"
+      },
+      {
+        "id": 38041866016,
+        "name": "Commerce security review readiness",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865977,
+        "name": "420Pay audit qualification",
+        "conclusion": "skipped",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865884,
+        "name": "420Explorer EXP-NEXT.1 Registry Descriptor Provenance",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865969,
+        "name": "420Randomness RANDOM-AUDIT-5",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041866003,
+        "name": "420Registry REG-AUDIT-6",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041866011,
+        "name": "420Registry REG-AUDIT-4",
+        "conclusion": "skipped",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865970,
+        "name": "EXP-1.10 Phase Closeout Qualification",
+        "conclusion": "skipped",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865876,
+        "name": "420Indexer",
+        "conclusion": "skipped",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865979,
+        "name": "420Governance audit qualification",
+        "conclusion": "skipped",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865895,
+        "name": "EXP-1.9 CI Qualification Automation",
+        "conclusion": "skipped",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865926,
+        "name": "420Governance GOV-AUDIT-7 integration",
+        "conclusion": "skipped",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865962,
+        "name": "420Names audit qualification",
+        "conclusion": "skipped",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865958,
+        "name": "Genesis Address Authority",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865966,
+        "name": "420Stake STAKE-AUDIT-6",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865983,
+        "name": "Commerce governed Pay refund qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041866024,
+        "name": "420Hz HZ-GCA-17 Level 3 exact-SHA qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865911,
+        "name": "Compute Developer Surfaces",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865916,
+        "name": "Commerce merchant builder fast qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865932,
+        "name": "420Docs Qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865978,
+        "name": "420 Developer Hub",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865942,
+        "name": "420Identity ID-AUDIT-4",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865944,
+        "name": "420Identity ID-AUDIT-6",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865909,
+        "name": "Commerce service fast qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865982,
+        "name": "Commerce upstream contracts",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865960,
+        "name": "420 Integrated Qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865997,
+        "name": "420Registry REG-AUDIT-7",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865869,
+        "name": "420Oracle audit qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865948,
+        "name": "420Randomness audit qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865928,
+        "name": "420Rights audit qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865853,
+        "name": "420Grants Audit Qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865921,
+        "name": "420AI Audit Qualification",
+        "conclusion": "success",
+        "source": "historical register"
+      },
+      {
+        "id": 38041865973,
+        "name": "Solidity Contracts",
+        "conclusion": "success",
+        "source": "historical register"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 11665912287,
+        "name": "commerce-security-2648c0b6df52a375c2d6bdbd2839cdbc607ff113",
+        "run": 38041866016,
+        "digest": "sha256:fd2dbaf84b3f0ab04df2ac6f38e0dcb8d7db656f4764b98eea89625214640418",
+        "expires_at": "2026-10-17T09:34:28Z",
+        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "id": 11665678483,
+        "name": "exp-next-1-registry-descriptor-provenance",
+        "run": 38041865884,
+        "digest": "sha256:46146a6c5455d91ebd42e025f9d270a316c5b84b40f890dab5be61df3666e43d",
+        "expires_at": "2026-10-17T09:34:27Z",
+        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "id": 11666352048,
+        "name": "address-consumers-67927d1cbd674997f9a8f656b6e1318d12dcb7ff",
+        "run": 38041865958,
+        "digest": "sha256:da11a48198f6eec0981c6e0e09479dafc1f68c8834cda60a6c0a2bfe15093d95",
+        "expires_at": "2026-10-17T09:34:28Z",
+        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "id": 11665578578,
+        "name": "identity-id-audit-4-67927d1cbd674997f9a8f656b6e1318d12dcb7ff",
+        "run": 38041865942,
+        "digest": "sha256:a7c7c44026ceea0191a421e47147e1e06d14b1851fbb7a1eb2880f77e166264f",
+        "expires_at": "2026-10-17T09:34:28Z",
+        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "id": 11667945247,
+        "name": "creative-kernel-v1-fixture",
+        "run": 38041865973,
+        "digest": "sha256:3ea9b919e2234c3a519cb5cd232174310d3ef5defa458e4a6c4b3217d66510f8",
+        "expires_at": "2026-10-17T09:34:28Z",
+        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "id": 11667714848,
+        "name": "foundry-coverage-2648c0b6df52a375c2d6bdbd2839cdbc607ff113",
+        "run": 38041865973,
+        "digest": "sha256:11e7a5a3645b36a9ded518522f89206a394ac1d5ad5124dc2e1003fd93a0e664",
+        "expires_at": "2026-10-17T09:34:28Z",
+        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "id": 11667397720,
+        "name": "foundry-level3-shard-3-2648c0b6df52a375c2d6bdbd2839cdbc607ff113",
+        "run": 38041865973,
+        "digest": "sha256:a3c6df75482ac97e3595be13fe81e6ae12b9da7decc475e2789cc696cb0182be",
+        "expires_at": "2026-10-17T09:34:28Z",
+        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "id": 11666798786,
+        "name": "foundry-level3-shard-0-2648c0b6df52a375c2d6bdbd2839cdbc607ff113",
+        "run": 38041865973,
+        "digest": "sha256:b1ba2e97a0b489330d8537b8e2665dffb4f190a8f9a7839d7015af1ac8c9030d",
+        "expires_at": "2026-10-17T09:34:28Z",
+        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "id": 11666781540,
+        "name": "foundry-level3-shard-1-2648c0b6df52a375c2d6bdbd2839cdbc607ff113",
+        "run": 38041865973,
+        "digest": "sha256:dc162b76d95395d6892428e7b615a66f53d62e720a03bcadf047947ae91442c2",
+        "expires_at": "2026-10-17T09:34:28Z",
+        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+      },
+      {
+        "id": 11666617030,
+        "name": "foundry-level3-shard-2-2648c0b6df52a375c2d6bdbd2839cdbc607ff113",
+        "run": 38041865973,
+        "digest": "sha256:f2d3874892dc7276e831255aa3d224715604a20256d8e214ddfb2165bd616dd6",
+        "expires_at": "2026-10-17T09:34:28Z",
+        "verification": "NOT_INDEPENDENTLY_VERIFIED"
+      }
+    ],
+    "verification_attempts": {
+      "run_get_404": [
+        37890773444,
+        37895449006,
+        37959428862,
+        37959429065,
+        37959429112,
+        38006767611,
+        38041866016
+      ],
+      "artifact_list_404": [
+        38041866016,
+        38041865982,
+        38006767611
+      ],
+      "individual_artifact_get": "connector disallowed endpoint",
+      "archive_root_scan": "No matching top-level Commerce/COM-1–7/High Street directory under qualification or .qualification; not proof of absence elsewhere."
+    }
+  },
+  "findings": [
+    {
+      "id": "HSM-AUD-001",
+      "severity": "HIGH",
+      "status": "CORRECTED_IN_CANDIDATE",
+      "description": "Stale PR #594 status; historical evidence remains immutable.",
+      "owners": [
+        "HSM-R01"
+      ]
+    },
+    {
+      "id": "HSM-AUD-002",
+      "severity": "CRITICAL",
+      "status": "CONFIRMED_DRIFT",
+      "description": "Contract/service/SDK and dependency drift; blob equality alone is not transitive qualification.",
+      "owners": [
+        "HSM-R02"
+      ]
+    },
+    {
+      "id": "HSM-AUD-003",
+      "severity": "CRITICAL",
+      "status": "REPRODUCTION_REQUIRED",
+      "description": "Pay settlement versus Market cancellation/reporting race; recover paid-but-cancelled orders.",
+      "owners": [
+        "HSM-R04"
+      ]
+    },
+    {
+      "id": "HSM-AUD-004",
+      "severity": "HIGH",
+      "status": "CONFIRMED_SOURCE_EVOLUTION",
+      "description": "RefundManager merchant-funded payout and escrow unwind; Market now requires deliveredByPayment; integrate and qualify.",
+      "owners": [
+        "HSM-R05"
+      ]
+    },
+    {
+      "id": "HSM-AUD-005",
+      "severity": "HIGH",
+      "status": "CONFIRMED_LIMIT",
+      "description": "Swap explicitly unavailable; native checkout baseline, optional approved route only.",
+      "owners": [
+        "HSM-R11"
+      ]
+    },
+    {
+      "id": "HSM-AUD-006",
+      "severity": "HIGH",
+      "status": "CONFIRMED_LIMIT",
+      "description": "One service process per SQLite database; no distributed writers assumed.",
+      "owners": [
+        "HSM-R12"
+      ]
+    },
+    {
+      "id": "HSM-AUD-007",
+      "severity": "HIGH",
+      "status": "CONFIRMED_LIMIT",
+      "description": "External Notifications/Search/Analytics unverified; conditional Identity/Names/Arbitration bindings.",
+      "owners": [
+        "HSM-R11"
+      ]
+    },
+    {
+      "id": "HSM-AUD-008",
+      "severity": "CRITICAL",
+      "status": "REPRODUCTION_REQUIRED",
+      "description": "Order create/reserve does not repeat listing publication policy/adapter checks; test direct contract revocation.",
+      "owners": [
+        "HSM-R03"
+      ]
+    },
+    {
+      "id": "HSM-AUD-009",
+      "severity": "HIGH",
+      "status": "CONFIRMED_INTERFACE_GAP",
+      "description": "Complete merchant invoice/report/fulfilment and buyer cancellation/completion/dispute UI paths.",
+      "owners": [
+        "HSM-R08",
+        "HSM-R09"
+      ]
+    },
+    {
+      "id": "HSM-AUD-010",
+      "severity": "HIGH",
+      "status": "CONFIRMED_INTERFACE_GAP",
+      "description": "Browser checkout and payment references in memory; authenticated durable recovery and idempotency.",
+      "owners": [
+        "HSM-R08"
+      ]
+    },
+    {
+      "id": "HSM-AUD-011",
+      "severity": "HIGH",
+      "status": "CONFIRMED_SOURCE_RISK",
+      "description": "Pending refund reconciliation; unknown delivery treated as zero in analytics; tip-inclusive accounting.",
+      "owners": [
+        "HSM-R05",
+        "HSM-R10"
+      ]
+    },
+    {
+      "id": "HSM-AUD-012",
+      "severity": "HIGH",
+      "status": "CONFIRMED_SOURCE_LIMIT",
+      "description": "Merchant orders endpoint pagination and unbounded feed rebuild; snapshot and RPC load.",
+      "owners": [
+        "HSM-R10"
+      ]
+    },
+    {
+      "id": "HSM-AUD-013",
+      "severity": "HIGH",
+      "status": "NOT_ESTABLISHED",
+      "description": "Regulated merchandise compliance admission not established; synthetic nonregulated test merchandise only until approved.",
+      "owners": [
+        "HSM-R11"
+      ]
+    },
+    {
+      "id": "HSM-AUD-014",
+      "severity": "CRITICAL",
+      "status": "OPERATIONAL_UNVERIFIED",
+      "description": "Hosting, persistent storage, manifests, DNS/TLS and loopback listener topology; prepare locally then qualify live.",
+      "owners": [
+        "HSM-R14",
+        "HSM-T01",
+        "HSM-T02",
+        "HSM-T03",
+        "HSM-T04"
+      ]
+    },
+    {
+      "id": "HSM-AUD-015",
+      "severity": "HIGH",
+      "status": "EVIDENCE_UNAVAILABLE",
+      "description": "Historical run metadata and artifact bytes inaccessible via connector (404 on run/list endpoints); no matching top-level archive directory found; recover independent archive if available; otherwise explicitly record historical-only evidence and execute only justified replacement coverage.",
+      "owners": [
+        "HSM-R01",
+        "HSM-R15"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "HSM-R01",
+      "title": "Baseline and historical evidence reconciliation",
+      "scope": "Inventory exact tree and historical blob comparison; reconcile merged PR and evidence gaps; validate machine-readable register and roadmaps.",
+      "status": "PARTIAL_EVIDENCE_RECOVERY_OPEN"
+    },
+    {
+      "id": "HSM-R02",
+      "title": "Canonical contract and dependency authorities",
+      "scope": "Pin consumed ABI/version, Registry graph, Wallet, Pay, Market, Arbitration, Indexer and SDK; identify transitive drift; preserve frozen V1 and Genesis release gates.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R03",
+      "title": "Market policy, listing and inventory",
+      "scope": "Direct contract revocation/expiry checks, revision and quantity safety, reserve/release/consume conservation, concurrent purchase and abandoned reservation recovery.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R04",
+      "title": "Payment and Market settlement",
+      "scope": "Qualify local EVM native payment, exact invoice/asset/parties, actual balances, cancellation and reporter races, delayed/duplicate/revoked reporting and recoverable reconciliation.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R05",
+      "title": "Refunds and cancellation recovery",
+      "scope": "Integrate current merchant and governance funded transfers, request lifecycle, escrow unwind, tips, partial/full delivery, terminal orders, replay and concurrent accounting.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R06",
+      "title": "Arbitration and remedies",
+      "scope": "Buyer/seller dispute, current origin binding, evidence, appeal/finality, separate governed remedy, replay and outage qualification.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R07",
+      "title": "Merchant onboarding and storefront",
+      "scope": "Controller/payout rotation, least privilege, tenant isolation, product/variant/media publication, canonical stock and credential provenance.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R08",
+      "title": "Customer lifecycle",
+      "scope": "Anonymous browsing; persistent authenticated order/cart recovery; reviewed native checkout; buyer cancellation/completion/dispute, delivery and receipt UX.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R09",
+      "title": "Merchant operations and fulfilment",
+      "scope": "Invoice issue, settlement reporter orchestration, fulfilment commitments, encrypted delivery, order pagination, cancellation and refund UI; end-to-end buyer/seller journey.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R10",
+      "title": "Indexer, search and analytics",
+      "scope": "Current envelopes and ABI, canonical rebuild and reorg halt, bounded paging/notification ingestion, asset/tip-aware reporting and unknown amounts, degraded external service state.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R11",
+      "title": "Shared services and conditional compliance",
+      "scope": "Local adapters for approved Identity/Verify/Names, Notifications/Search/Analytics, compliance admission; optional Swap/Bridge/Rights/Token/Resource remain gated; no real regulated products.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R12",
+      "title": "Persistence, privacy and recovery",
+      "scope": "All migrations, single-writer SQLite, restart/rollback, backup restore, key rotation, retention, redaction, idempotent outbox; multi-instance only if explicitly approved and qualified.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R13",
+      "title": "Security and supply chain",
+      "scope": "COM-T01–T16 plus new findings; auth/replay/IDOR, media, privacy, financial forgery, dependencies and secrets, bounded adversarial capacity.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R14",
+      "title": "Deployment packaging",
+      "scope": "Reproducible Node24/SDK/Indexer build; Cloudflare Pages and backend packaging, proxy/listener/health, persistent storage, separated manifests, monitoring and rollback; locally exercise.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R15",
+      "title": "Unified pre-testnet qualification",
+      "scope": "Exact candidate local contract/service/SDK/Indexer/EVM/browser/security/capacity/recovery/deployment scope; reuse independently applicable evidence; run only necessary replacement coverage.",
+      "status": "OPEN"
+    },
+    {
+      "id": "HSM-R16",
+      "title": "Final evidence and freeze",
+      "scope": "Permanent archive and independent checksum/readback, exact SHA and accepted deferrals, merge when eligible and authorized; close pre-testnet only.",
+      "status": "OPEN"
+    }
+  ],
+  "testnet": [
+    {
+      "id": "HSM-T01",
+      "scope": "Approve actual chain, RPC, Genesis and Registry identities; reconcile PAY-AUDIT-6 freeze.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T02",
+      "scope": "Deploy/verify approved Market/Pay/Arbitration graph and runtime code hashes.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T03",
+      "scope": "Deploy backend and durable datastore under approved single-writer topology.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T04",
+      "scope": "Deploy Cloudflare frontend, same-origin proxy, DNS/TLS/CSP.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T05",
+      "scope": "Verify real Wallet discovery, signed authorization and network binding.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T06",
+      "scope": "Register test merchants and publish synthetic nonregulated merchandise.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T07",
+      "scope": "Execute actual test-$420 order, invoice, payment, settlement and reporter proof.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T08",
+      "scope": "Execute fulfilment, completion, cancellation and stock reconciliation.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T09",
+      "scope": "Execute funded partial/full refunds, actual balance and Market proof.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T10",
+      "scope": "Execute real Arbitration cases, evidence, appeal, finalized ruling and authorized remedy.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T11",
+      "scope": "Bind approved operational shared services and verify consent/outages.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T12",
+      "scope": "Qualify supported Swap only if approved live route exists; otherwise explicitly disabled.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T13",
+      "scope": "Execute deployed security, concurrency and operator-approved capacity tests.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T14",
+      "scope": "Operational outage, backup restore, key rotation, alerts and disaster recovery.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T15",
+      "scope": "Archive live transaction/deploy evidence and obtain explicit operator go/no-go.",
+      "status": "TESTNET_GATED"
+    }
+  ],
+  "ci": {
+    "new_runs_dispatched": 0,
+    "planned_paths": "docs/commerce/** only",
+    "pr_deferred": "commerce-security-readiness.yml triggers full qualification on docs/commerce/** pull requests; no PR opened pending safe trigger resolution; no required checks bypassed.",
+    "historical_evidence": "Retain historical results, no blanket inheritance."
+  }
+}

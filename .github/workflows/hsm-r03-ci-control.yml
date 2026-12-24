@@ -1,4 +1,4 @@
-name: HSM-R03 cancel unrelated Indexer run
+name: HSM-R03 cancel unrelated post-merge EXP-1.9 run
 on:
   push:
     branches: ['implementation/hsm-r03-market']
@@ -16,9 +16,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          run=51629053783
+          run=51629670666
           endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$run"
-          gh api "$endpoint" | jq -e '.head_sha=="773b3ea5744fba1304e46d807bb7c0b2e0906175" and .head_branch=="implementation/hsm-r03-market" and .path==".github/workflows/420indexer.yml"'
+          gh api "$endpoint" | jq -e '.head_sha=="75dc7a8ea4bf213d2ac030dde33d211b56a88b9b" and .head_branch=="main" and .path==".github/workflows/explorer-exp-1-9.yml"'
           if test "$(gh api "$endpoint" --jq .status)" != completed; then
             gh api --method POST "$endpoint/cancel"
           fi

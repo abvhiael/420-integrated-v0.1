@@ -1,0 +1,121 @@
+name: SB-15 livestream scoped qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb15']
+    paths: ['.github/workflows/sb15-live.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Verify exact source and immutable prior migration history
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb15"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code 3a394228fb9f8252fd200c7af61bcc4d12fbf046 HEAD -- services/shutterbud/schema.sql 'services/shutterbud/migrations/00[2-9]*.sql' services/shutterbud/migrations/010_darkroom.sql services/shutterbud/migrations/011_communities.sql contracts/src/media/MediaStreamRegistry420.sol contracts/src/system/SystemAccess.sol contracts/src/interfaces/I420System.sol
+          git rev-parse HEAD > "$d/source.txt"
+          node --check services/shutterbud/live.mjs
+          node --check services/shutterbud/account.mjs
+          python -m py_compile shutterbud/qualification/sb15-browser.py
+      - name: Compile affected ShutterBud application
+        run: |
+          set -euo pipefail
+          go test -race -count=1 -v ./media/livestream -run '^TestSB15SegmentSpool "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
+      - name: Prepare disposable isolated database and Chromium
+        run: |
+          set -euo pipefail
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clamav ffmpeg
+          clamscan --version > "$RUNNER_TEMP/sb15/tools.txt"
+          ffmpeg -version >> "$RUNNER_TEMP/sb15/tools.txt"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Actual local livestream, registry and Pay
+        run: |
+          set -euo pipefail
+          export SB15_BROWSER_EVIDENCE="$RUNNER_TEMP/sb15"
+          source shutterbud/qualification/sb15-run-local.sh
+          go test -race -tags account420_integration -count=1 -v -timeout 10m ./services/420id -run '^TestSB15ActualLive$' | tee "$RUNNER_TEMP/sb15/http.txt"
+          test "$(grep -c -- '--- PASS: TestSB15ActualLive' "$RUNNER_TEMP/sb15/http.txt")" -eq 1
+      - name: Hash and verify scoped qualification evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb15"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb15-live-evidence
+          path: ${{ runner.temp }}/sb15
+          if-no-files-found: error
+
+ | tee "$RUNNER_TEMP/sb15/spool.txt"
+          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
+      - name: Prepare disposable isolated database and Chromium
+        run: |
+          set -euo pipefail
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Actual community membership, moderation, restricted media and browser
+        run: |
+          set -euo pipefail
+          export SB15_BROWSER_EVIDENCE="$RUNNER_TEMP/sb15"
+          go test -race -tags account420_integration -count=1 -v -timeout 10m ./services/420id -run '^TestSB15ActualLive$' | tee "$RUNNER_TEMP/sb15/http.txt"
+          test "$(grep -c -- '--- PASS: TestSB15ActualLive' "$RUNNER_TEMP/sb15/http.txt")" -eq 1
+      - name: Hash and verify scoped qualification evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb15"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb15-communities-evidence
+          path: ${{ runner.temp }}/sb15
+          if-no-files-found: error
+

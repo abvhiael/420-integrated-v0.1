@@ -1,0 +1,321 @@
+{
+  "source": "a61828359e11fca4ee9dbe3bc6fc65384e7e4867",
+  "versions": {
+    "chromium": "141.0.7390.37",
+    "firefox": "142.0.1",
+    "webkit": "26.0"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "label": "android-small",
+      "width": 360,
+      "height": 640,
+      "mode": "local",
+      "status": "PASS",
+      "dimensions": {
+        "count": 13,
+        "overlap": false,
+        "small": [],
+        "within": true,
+        "minWidth": 62,
+        "minHeight": 86,
+        "indices": true,
+        "contrast": 15.732304623242142,
+        "motion": true
+      },
+      "completedTricks": 13,
+      "keyboard": true,
+      "touch": true,
+      "dialogs": true,
+      "disclosurePersistence": true
+    },
+    {
+      "engine": "chromium",
+      "label": "android-small",
+      "width": 360,
+      "height": 640,
+      "mode": "online",
+      "status": "PASS",
+      "dimensions": {
+        "count": 13,
+        "overlap": false,
+        "small": [],
+        "within": true,
+        "minWidth": 62,
+        "minHeight": 86,
+        "indices": true,
+        "contrast": 15.732304623242142,
+        "motion": true
+      },
+      "fixture": true,
+      "chatAndDraft": true
+    },
+    {
+      "engine": "chromium",
+      "label": "android-large",
+      "width": 412,
+      "height": 915,
+      "mode": "local",
+      "status": "PASS",
+      "dimensions": {
+        "count": 13,
+        "overlap": false,
+        "small": [],
+        "within": true,
+        "minWidth": 59.328125,
+        "minHeight": 82.25,
+        "indices": true,
+        "contrast": 15.732304623242142,
+        "motion": true
+      },
+      "completedTricks": 13,
+      "keyboard": true,
+      "touch": true,
+      "dialogs": true,
+      "disclosurePersistence": true
+    },
+    {
+      "engine": "chromium",
+      "label": "android-large",
+      "width": 412,
+      "height": 915,
+      "mode": "online",
+      "status": "PASS",
+      "dimensions": {
+        "count": 13,
+        "overlap": false,
+        "small": [],
+        "within": true,
+        "minWidth": 59.328125,
+        "minHeight": 82.25,
+        "indices": true,
+        "contrast": 15.732304623242142,
+        "motion": true
+      },
+      "fixture": true,
+      "chatAndDraft": true
+    },
+    {
+      "engine": "webkit",
+      "label": "ios-small",
+      "width": 320,
+      "height": 568,
+      "mode": "local",
+      "status": "PASS",
+      "dimensions": {
+        "count": 13,
+        "overlap": false,
+        "small": [],
+        "within": true,
+        "minWidth": 54,
+        "minHeight": 74.796875,
+        "indices": true,
+        "contrast": 15.732304623242142,
+        "motion": true
+      },
+      "completedTricks": 13,
+      "keyboard": true,
+      "touch": true,
+      "dialogs": true,
+      "disclosurePersistence": true
+    },
+    {
+      "engine": "webkit",
+      "label": "ios-small",
+      "width": 320,
+      "height": 568,
+      "mode": "online",
+      "status": "PASS",
+      "dimensions": {
+        "count": 13,
+        "overlap": false,
+        "small": [],
+        "within": true,
+        "minWidth": 54,
+        "minHeight": 74.796875,
+        "indices": true,
+        "contrast": 15.732304623242142,
+        "motion": true
+      },
+      "fixture": true,
+      "chatAndDraft": true
+    },
+    {
+      "engine": "webkit",
+      "label": "ios-modern",
+      "width": 390,
+      "height": 844,
+      "mode": "local",
+      "status": "PASS",
+      "dimensions": {
+        "count": 13,
+        "overlap": false,
+        "small": [],
+        "within": true,
+        "minWidth": 55.65625,
+        "minHeight": 77.109375,
+        "indices": true,
+        "contrast": 15.732304623242142,
+        "motion": true
+      },
+      "completedTricks": 13,
+      "keyboard": true,
+      "touch": true,
+      "dialogs": true,
+      "disclosurePersistence": true
+    },
+    {
+      "engine": "webkit",
+      "label": "ios-modern",
+      "width": 390,
+      "height": 844,
+      "mode": "online",
+      "status": "PASS",
+      "dimensions": {
+        "count": 13,
+        "overlap": false,
+        "small": [],
+        "within": true,
+        "minWidth": 55.65625,
+        "minHeight": 77.109375,
+        "indices": true,
+        "contrast": 15.732304623242142,
+        "motion": true
+      },
+      "fixture": true,
+      "chatAndDraft": true
+    }
+  ],
+  "failures": [
+    {
+      "engine": "chromium",
+      "label": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mode": "local",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async localCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:81:47)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "chromium",
+      "label": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mode": "online",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async onlineCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:113:64)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "firefox",
+      "label": "desktop",
+      "width": 1366,
+      "height": 768,
+      "mode": "local",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async localCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:81:47)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "firefox",
+      "label": "desktop",
+      "width": 1366,
+      "height": 768,
+      "mode": "online",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async onlineCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:113:64)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "webkit",
+      "label": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mode": "local",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async localCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:81:47)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "webkit",
+      "label": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mode": "online",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async onlineCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:113:64)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "chromium",
+      "label": "tablet-portrait",
+      "width": 768,
+      "height": 1024,
+      "mode": "local",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async localCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:81:47)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "chromium",
+      "label": "tablet-portrait",
+      "width": 768,
+      "height": 1024,
+      "mode": "online",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async onlineCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:113:64)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "chromium",
+      "label": "tablet-landscape",
+      "width": 1024,
+      "height": 768,
+      "mode": "local",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async localCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:81:47)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "chromium",
+      "label": "tablet-landscape",
+      "width": 1024,
+      "height": 768,
+      "mode": "online",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async onlineCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:113:64)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "webkit",
+      "label": "tablet-portrait",
+      "width": 820,
+      "height": 1180,
+      "mode": "local",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async localCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:81:47)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "webkit",
+      "label": "tablet-portrait",
+      "width": 820,
+      "height": 1180,
+      "mode": "online",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async onlineCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:113:64)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "webkit",
+      "label": "tablet-landscape",
+      "width": 1180,
+      "height": 820,
+      "mode": "local",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async localCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:81:47)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    },
+    {
+      "engine": "webkit",
+      "label": "tablet-landscape",
+      "width": 1180,
+      "height": 820,
+      "mode": "online",
+      "error": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n",
+      "stack": "AssertionError [ERR_ASSERTION]: undersized enabled controls\n+ actual - expected\n\n+ [\n+   'Rules',\n+   'Settings',\n+   'Full screen',\n+   'Leave table',\n+   'Bid',\n+   'Sort hand',\n+   'Hint',\n+   'Trick history'\n+ ]\n- []\n\n    at geometry (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:61:311)\n    at async onlineCase (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:113:64)\n    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp8-browser.mjs:123:21"
+    }
+  ],
+  "unexpected": [],
+  "onlineFixtureRequests": 26,
+  "scope": "actual local gameplay; online published adapter with deterministic seat-local API fixtures, not live authentication or server gameplay"
+}

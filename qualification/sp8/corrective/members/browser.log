@@ -1,0 +1,14 @@
+SP8 PASS chromium desktop local
+SP8 PASS chromium desktop online
+SP8 PASS firefox desktop local
+SP8 PASS firefox desktop online
+SP8 PASS webkit desktop local
+SP8 PASS webkit desktop online
+SP8 PASS chromium tablet-portrait local
+SP8 PASS chromium tablet-portrait online
+SP8 PASS chromium tablet-landscape local
+SP8 PASS chromium tablet-landscape online
+SP8 PASS webkit tablet-portrait local
+SP8 PASS webkit tablet-portrait online
+SP8 PASS webkit tablet-landscape local
+SP8 PASS webkit tablet-landscape online

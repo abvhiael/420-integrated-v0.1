@@ -1,0 +1,30 @@
+{
+  "real_scoped_sessions": 2,
+  "story_carousel": true,
+  "reel_upload": true,
+  "native_playback": true,
+  "pause_seek": true,
+  "caption_cues": true,
+  "vertical": true,
+  "preview": true,
+  "layouts": [
+    {
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440
+    }
+  ],
+  "page_errors": 0,
+  "csp_unsafe_eval_disabled": true
+}

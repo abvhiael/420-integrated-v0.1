@@ -27,3 +27,9 @@ GRANT SELECT,INSERT,DELETE ON shutterbud.visual_frames,shutterbud.visual_uploads
 GRANT UPDATE(data,received,state,updated_at) ON shutterbud.visual_uploads TO shutterbud_runtime;
 REVOKE EXECUTE ON FUNCTION shutterbud.visual_audience(text,text,text),shutterbud.visual_live(uuid,text),shutterbud.highlight_access(uuid,uuid,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION shutterbud.visual_audience(text,text,text),shutterbud.visual_live(uuid,text),shutterbud.highlight_access(uuid,uuid,text) TO shutterbud_runtime;
+
+GRANT SELECT ON shutterbud.canonical_media_policy TO shutterbud_runtime;
+GRANT SELECT,INSERT ON shutterbud.canonical_media TO shutterbud_runtime;
+GRANT UPDATE(staged,target_hash,asset,plan,commitment,stage,withdrawn) ON shutterbud.canonical_media TO shutterbud_runtime;
+REVOKE EXECUTE ON FUNCTION shutterbud.withdraw_canonical_frame() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION shutterbud.withdraw_canonical_frame() TO shutterbud_runtime;

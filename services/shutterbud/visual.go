@@ -66,7 +66,7 @@ func validVisual(c visualCommand)bool{
  default:return false
  }
 }
-func visualCommandApply(ctx context.Context,db *sql.DB,actor string,c visualCommand)error{
+func visualCommandApply(ctx context.Context,db *sql.DB,actor string,c visualCommand,config *CanonicalMediaConfig)error{
  if !validVisual(c){return ErrInvalid}
  tx,e:=socialTx(ctx,db);if e!=nil{return e};defer tx.Rollback()
  if e=active(ctx,tx,actor);e!=nil{return e}
@@ -89,6 +89,7 @@ func visualCommandApply(ctx context.Context,db *sql.DB,actor string,c visualComm
  case "publish":
   kind,state,err:=visualOwner(ctx,tx,actor,c.Visual);if err!=nil{return err};if state=="published"{return tx.Commit()};if state!="draft"{return errConflict}
   var count,highest,pending int;e=tx.QueryRowContext(ctx,"SELECT count(*),COALESCE(max(slot),0),(SELECT count(*) FROM shutterbud.visual_uploads WHERE visual_id=$1 AND state='pending') FROM shutterbud.visual_frames WHERE visual_id=$1",c.Visual).Scan(&count,&highest,&pending);if e!=nil{return e};if count==0||count!=highest||pending!=0||kind=="reel"&&count!=1{return ErrInvalid}
+  if e=requireCanonicalFrames(ctx,tx,"visual",c.Visual,config);e!=nil{return e}
   e=visualExec(ctx,tx,`WITH stamp AS (SELECT clock_timestamp() AS now) UPDATE shutterbud.visuals SET state='published',published_at=stamp.now,expires_at=CASE WHEN kind='exposure' THEN stamp.now+interval '24 hours' ELSE NULL END FROM stamp WHERE id=$1`,c.Visual)
  case "delete":
   if _,_,e=visualOwner(ctx,tx,actor,c.Visual);e!=nil{return e};e=deleteVisual(ctx,tx,c.Visual)
@@ -160,6 +161,7 @@ func (h *Handler) finishVisual(w http.ResponseWriter,r *http.Request,ctx context
  var data []byte;e=h.db.QueryRowContext(ctx,"SELECT u.data"+uploadJoin,id,actor).Scan(&data);if e!=nil{dbError(w,e);return}
  if len(data)!=u.Total||digestVisual(data)!=u.Digest{deny(w,400);return}
  select{case decoderSlots<-struct{}{}:defer func(){<-decoderSlots}();default:deny(w,503);return}
+ required,e:=canonicalRequired(ctx,h.db);if e!=nil{dbError(w,e);return};if required{if h.canonical==nil{deny(w,503);return};if e=h.canonical.scan(ctx,data);e!=nil{pubError(w,e);return}}
  normalized,e:=normalizeVisual(ctx,u.MIME,data,u.kind,u.Captions);if e!=nil{pubError(w,e);return}
  tx,e:=socialTx(ctx,h.db);if e!=nil{dbError(w,e);return};defer tx.Rollback()
  if e=active(ctx,tx,actor);e!=nil{pubError(w,e);return}
@@ -178,6 +180,8 @@ func (h *Handler) serveVisualAsset(w http.ResponseWriter,r *http.Request,ctx con
  if e:=active(ctx,h.db,actor);e!=nil{pubError(w,e);return}
  q:="shutterbud.visual_live(v.id,$3) OR (v.owner=$3 AND v.state='draft')";args:=[]any{id,slot,actor}
  if highlight!=""{q="shutterbud.highlight_access($4,v.id,$3)";args=append(args,highlight)}
+ if kind!="captions"&&h.canonicalFrame(w,r,ctx,actor,"visual",id,highlight,slot,kind){return}
+ if kind=="low"{deny(w,404);return}
  var data []byte;var mime string
  field:="f.content,f.mime"
  if kind=="preview"{field="COALESCE(f.preview,CASE WHEN f.mime='image/png' THEN f.content END),'image/png'"}else if kind=="captions"{field="convert_to(f.captions,'UTF8'),'text/vtt'"}

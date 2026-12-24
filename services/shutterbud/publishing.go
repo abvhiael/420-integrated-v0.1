@@ -99,9 +99,9 @@ func publicationAccess(ctx context.Context,tx *sql.Tx,actor,id string,interactio
  if interaction{q="SELECT COALESCE((SELECT p.state='published' AND shutterbud.post_visible(p.id,$2) AND shutterbud.can_interact($2,p.owner) FROM shutterbud.posts p WHERE p.id=$1),false)"}
  e:=tx.QueryRowContext(ctx,q,id,actor).Scan(&ok);if e!=nil{return e};if !ok{return errMissing};return nil
 }
-func completeImages(ctx context.Context,tx *sql.Tx,id string)error{
+func completeImages(ctx context.Context,tx *sql.Tx,id string,config *CanonicalMediaConfig)error{
  var n,high int;var valid bool
- e:=tx.QueryRowContext(ctx,"SELECT count(*),COALESCE(max(slot),0),COALESCE(bool_and(length(trim(alt))>0),false) FROM shutterbud.post_images WHERE post_id=$1",id).Scan(&n,&high,&valid);if e!=nil{return e};if n==0||n!=high||!valid{return ErrInvalid};return nil
+ e:=tx.QueryRowContext(ctx,"SELECT count(*),COALESCE(max(slot),0),COALESCE(bool_and(length(trim(alt))>0),false) FROM shutterbud.post_images WHERE post_id=$1",id).Scan(&n,&high,&valid);if e!=nil{return e};if n==0||n!=high||!valid{return ErrInvalid};return requireCanonicalFrames(ctx,tx,"post",id,config)
 }
 func execPub(ctx context.Context,tx *sql.Tx,q string,args ...any)error{_,e:=tx.ExecContext(ctx,q,args...);return e}
 func boundedCount(ctx context.Context,tx *sql.Tx,q string,key string,limit int,extra ...any)error{args:=append([]any{key},extra...);var n int;if e:=tx.QueryRowContext(ctx,q,args...).Scan(&n);e!=nil{return e};if n>=limit{return errDenied};return nil}
@@ -122,7 +122,7 @@ func publicationLifecycle(ctx context.Context,tx *sql.Tx,actor,action string)err
  if e=execPub(ctx,tx,"UPDATE shutterbud.posts SET revision=revision+1 WHERE id IN (SELECT post_id FROM shutterbud.collaborators WHERE actor=$1)",actor);e!=nil{return e}
  for _,q:=range []string{"DELETE FROM shutterbud.collaborators WHERE actor=$1","DELETE FROM shutterbud.post_likes WHERE actor=$1","DELETE FROM shutterbud.post_comments WHERE actor=$1","DELETE FROM shutterbud.post_saves WHERE owner=$1","DELETE FROM shutterbud.galleries WHERE owner=$1","DELETE FROM shutterbud.collections WHERE owner=$1"}{if e=execPub(ctx,tx,q,actor);e!=nil{return e}};return nil
 }
-func applyPublication(ctx context.Context,db *sql.DB,actor string,c pubCommand)error{
+func applyPublication(ctx context.Context,db *sql.DB,actor string,c pubCommand,config *CanonicalMediaConfig)error{
  if e:=validatePub(c);e!=nil{return e}
  tx,e:=socialTx(ctx,db);if e!=nil{return e};defer tx.Rollback()
  if e=active(ctx,tx,actor);e!=nil{return e}
@@ -145,7 +145,7 @@ func applyPublication(ctx context.Context,db *sql.DB,actor string,c pubCommand)e
    if c.Action=="alt"{e=changedPub(ctx,tx,"UPDATE shutterbud.post_images SET alt=$3 WHERE post_id=$1 AND slot=$2",c.Post,c.Slot,c.Alt)}else{e=changedPub(ctx,tx,"DELETE FROM shutterbud.post_images WHERE post_id=$1 AND slot=$2",c.Post,c.Slot)}
    if e==nil{e=bump(ctx,tx,c.Post)}
   case "publish","schedule":
-   if p.State!="draft"{return errConflict};if e=completeImages(ctx,tx,c.Post);e!=nil{return e};var pending bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM shutterbud.collaborators WHERE post_id=$1 AND state='pending')",c.Post).Scan(&pending);e!=nil{return e};if pending{return errConflict}
+   if p.State!="draft"{return errConflict};if e=completeImages(ctx,tx,c.Post,config);e!=nil{return e};var pending bool;if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM shutterbud.collaborators WHERE post_id=$1 AND state='pending')",c.Post).Scan(&pending);e!=nil{return e};if pending{return errConflict}
    if c.Action=="publish"{e=execPub(ctx,tx,"UPDATE shutterbud.posts SET state='published',published_at=clock_timestamp(),revision=revision+1 WHERE id=$1",c.Post)}else{
     at,err:=time.Parse(time.RFC3339,c.ScheduledAt);if err!=nil||!at.After(time.Now())||at.After(time.Now().Add(90*24*time.Hour)){return ErrInvalid}
     e=execPub(ctx,tx,"UPDATE shutterbud.posts SET state='scheduled',scheduled_at=$2,revision=revision+1 WHERE id=$1",c.Post,at)
@@ -198,22 +198,26 @@ func applyPublication(ctx context.Context,db *sql.DB,actor string,c pubCommand)e
  if e!=nil{return e};return tx.Commit()
 }
 // RunDue is a bounded, transactional local scheduler. A restarted process resumes due rows.
-func RunDue(ctx context.Context,db *sql.DB)error{
+func RunDue(ctx context.Context,db *sql.DB)error{return runDue(ctx,db,nil)}
+func(h *Handler) RunDue(ctx context.Context)error{return runDue(ctx,h.db,h.canonical)}
+func runDue(ctx context.Context,db *sql.DB,config *CanonicalMediaConfig)error{
  tx,e:=socialTx(ctx,db);if e!=nil{return e};defer tx.Rollback()
  rows,e:=tx.QueryContext(ctx,"SELECT p.id::text FROM shutterbud.posts p JOIN shutterbud.profiles a ON a.subject=p.owner AND a.status='active' WHERE p.state='scheduled' AND p.scheduled_at<=clock_timestamp() ORDER BY p.scheduled_at,p.id LIMIT 20");if e!=nil{return e}
  ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return e}
- for _,id:=range ids{if e=completeImages(ctx,tx,id);e!=nil{return e};if e=execPub(ctx,tx,"UPDATE shutterbud.posts SET state='published',published_at=clock_timestamp(),scheduled_at=NULL,revision=revision+1 WHERE id=$1",id);e!=nil{return e}}
+ for _,id:=range ids{if e=completeImages(ctx,tx,id,config);e!=nil{return e};if e=execPub(ctx,tx,"UPDATE shutterbud.posts SET state='published',published_at=clock_timestamp(),scheduled_at=NULL,revision=revision+1 WHERE id=$1",id);e!=nil{return e}}
  return tx.Commit()
 }
 func pubError(w http.ResponseWriter,e error){if errors.Is(e,errConflict){deny(w,409);return};socialError(w,e)}
 func (h *Handler) postImage(w http.ResponseWriter,r *http.Request,ctx context.Context,actor,id string,slot int){
  if slot<1||slot>10{deny(w,404);return}
- if r.Method=="GET"{
+ if r.Method=="GET"||r.Method=="HEAD"{
+  if h.canonicalFrame(w,r,ctx,actor,"post",id,"",slot,"main"){return}
   var data []byte;e:=h.db.QueryRowContext(ctx,"SELECT i.content FROM shutterbud.post_images i WHERE i.post_id=$1 AND i.slot=$2 AND shutterbud.post_visible(i.post_id,$3)",id,slot,actor).Scan(&data)
-  if e!=nil{dbError(w,e);return};w.Header().Set("Content-Type","image/png");w.WriteHeader(200);_,_=w.Write(data);return
+  if e!=nil{dbError(w,e);return};w.Header().Set("Content-Type","image/png");w.WriteHeader(200);if r.Method=="GET"{_,_=w.Write(data)};return
  }
  if r.Method!="PUT"{deny(w,405);return}
  revision,e:=strconv.ParseInt(r.Header.Get("If-Match"),10,64);if e!=nil||revision<1{deny(w,400);return}
+ if e=h.scanIncoming(ctx,r);e!=nil{pubError(w,e);return}
  data,e:=normalizeImage(r);if e!=nil{deny(w,400);return}
  tx,e:=socialTx(ctx,h.db);if e!=nil{dbError(w,e);return};defer tx.Rollback()
  if e=active(ctx,tx,actor);e!=nil{pubError(w,e);return}

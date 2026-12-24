@@ -1,0 +1,13 @@
+{
+  "kind": "commerce-original",
+  "run": 51658722413,
+  "job": 159682399830,
+  "head_sha": "c632e6600926064561e7894909ed6806c52c5e15",
+  "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+  "artifact": 17796419362,
+  "sha256": "29a3d03a984b755acda765a73cdb2e050cf1c0de86e727e44b56829162f077ff",
+  "git_blob": "71c3ba1f461b36c13e13289d1a680be94ee66d9d",
+  "job_conclusion": "failure",
+  "workflow_conclusion": "failure",
+  "member_count": 2
+}

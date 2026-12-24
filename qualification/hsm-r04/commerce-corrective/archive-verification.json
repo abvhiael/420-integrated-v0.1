@@ -1,0 +1,13 @@
+{
+  "kind": "commerce-corrective",
+  "run": 51660021529,
+  "job": 159686685069,
+  "head_sha": "339a261c0b754393624ea2d09eaeffe216b7d0da",
+  "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+  "artifact": 17797748424,
+  "sha256": "de288aa025631956c5490dcc88a95275cf119a7616faa349069bd538623dbeb5",
+  "git_blob": "caf8817938b261de577ed4a5f1b39e05e0ab0403",
+  "job_conclusion": "success",
+  "workflow_conclusion": "failure",
+  "member_count": 5
+}

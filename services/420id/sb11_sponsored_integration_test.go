@@ -15,6 +15,7 @@ import(
  "io"
  "os"
  "os/exec"
+ "path/filepath"
  "sync/atomic"
  "net/http"
  "net/http/httptest"
@@ -148,10 +149,18 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  var begun struct{Engagement string;MinimumSeconds int};if e=json.Unmarshal(send("POST",path+"/start",a,body,200).Body.Bytes(),&begun);e!=nil||len(begun.Engagement)!=66||begun.MinimumSeconds!=15{t.Fatal("engagement",e)}
  finish:=`{"campaign":"`+id+`","engagement":"`+begun.Engagement+`"}`
  send("POST",path+"/start",a,body,403);send("POST",path+"/finish",a,finish,403)
- // Exercise the real minimum duration. Finality mining can advance the local
- // chain clock, so synchronize the disposable chain and observation clocks.
- for i:=0;i<9;i++{if i>0{time.Sleep(2*time.Second)};slot:=i%len(prepared.Assets);send("POST",path+"/sample",a,fmt.Sprintf("{\"campaign\":%q,\"engagement\":%q,\"slot\":%d}",id,begun.Engagement,slot),200)}
- send("POST",path+"/finish",b,finish,403);send("POST",path+"/finish",a,finish,200);send("POST",path+"/finish",a,finish,403)
+ // Cancel the premature attempt and exercise actual browser observation.
+ send("POST",path+"/cancel",a,finish,200)
+ server:=httptest.NewTLSServer(h);defer server.Close()
+ root,e:=filepath.Abs("../../");if e!=nil{t.Fatal(e)}
+ evidence:=os.Getenv("SB11_BROWSER_EVIDENCE");if evidence==""{t.Fatal("browser evidence required")}
+ browser:=exec.Command("python3",filepath.Join(root,"shutterbud/qualification/sb11-browser.py"))
+ browser.Env=append(os.Environ(),"SB11_BROWSER_ENDPOINT="+strings.TrimPrefix(server.URL,"https://"),"SB11_BROWSER_COOKIE_NAME="+gateway.CookieSession,"SB11_BROWSER_COOKIE_A="+a.Value,"SB11_BROWSER_COOKIE_B="+b.Value,"SB11_CAMPAIGN="+id)
+ browser.Stdout=os.Stdout;browser.Stderr=os.Stderr
+ if e=browser.Run();e!=nil{t.Fatal("actual browser observation",e)}
+ report,e:=os.ReadFile(filepath.Join(evidence,"browser.json"));if e!=nil||json.Unmarshal(report,&begun)!=nil||len(begun.Engagement)!=66{t.Fatal("browser engagement evidence",e)}
+ finish=`{"campaign":"`+id+`","engagement":"`+begun.Engagement+`"}`
+ send("POST",path+"/finish",b,finish,403);send("POST",path+"/finish",a,finish,403)
  // Align the disposable block timestamp with the actual recorded finish.
  // This changes no production timestamp and does not bypass any verifier check.
  var observed int64

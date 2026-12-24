@@ -22,7 +22,6 @@ import(
  "net/url"
  "strings"
  "testing"
- "time"
  "strconv"
 
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"

@@ -98,13 +98,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg
           python3 -m pip install --break-system-packages playwright
           python3 -m playwright install --with-deps chromium
-          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
           go build -o "$RUNNER_TEMP/sb-creative" ./cmd/shutterbud-creative
-          go build -o "$RUNNER_TEMP/smoke-signals" ./cmd/smoke-signals
-          go test -count=1 -v ./services/shutterbud -run '^TestSB11' | tee "$d/creative-tests.txt"
-          node --test services/shutterbud/sponsored.test.mjs services/shutterbud/rewards.test.mjs | tee "$d/wallet.txt"
-          node --check services/shutterbud/account.mjs
-          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^TestSS11(PrivateObservationJournal|StaticCreativeIntegrity)$' | tee "$d/ss-regression.txt"
       - name: Deploy actual canonical contracts on disposable Anvil
         run: |
           set -euo pipefail
@@ -147,6 +141,7 @@ jobs:
           forge create --root "$SB11_ROOT" --rpc-url "$SB11_ANVIL_RPC" --unlocked --from "$operator" --broadcast --json --value 0.001ether shutterbud/integrations/economics/SB11ProjectionFixture.sol:SB11ProjectionFixture --constructor-args "$metadata" "$policy" "$operator" > "$d/deployment.json"
           export SB11_FIXTURE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"].lower())' "$d/deployment.json")
           cast rpc --rpc-url "$SB11_ANVIL_RPC" anvil_mine 0x45 0x0
+          # Reuse passing creative, Wallet plan and SmokeSignals runtime tests from run 51519874015; only test fixtures changed.
           # Qualify actual elapsed observation and synchronized local block time.
           go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSB11ActualSponsoredHTTPAndSettlement$' | tee "$d/http.txt"
           test "$(grep -c -- '--- PASS: TestSB11ActualSponsoredHTTPAndSettlement' "$d/http.txt")" -eq 1

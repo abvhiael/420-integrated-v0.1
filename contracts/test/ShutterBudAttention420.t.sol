@@ -121,7 +121,9 @@ contract ShutterBudAttention420Test is AttentionGenesis420Test {
  }
  function testSB11HistorySealAndLegacyBypassDenied() public {
   _gates();proofs.beginSharedMigration();
-  bytes32 historic=keccak256("historic global nullifier"),record=keccak256("historic reward"),oldCampaign=keccak256("old campaign");
+  bytes32 historic=keccak256("historic global nullifier");
+  bytes32 record=keccak256("historic reward");
+  bytes32 oldCampaign=keccak256("old campaign");
   bytes32[] memory keys=new bytes32[](1);keys[0]=historic;proofs.importSpent(keys);
   bytes32 digest=keccak256(abi.encode(bytes32(0),"spent",historic));
   proofs.importUsage(record,oldCampaign,SUBJECT,USER,NOW);

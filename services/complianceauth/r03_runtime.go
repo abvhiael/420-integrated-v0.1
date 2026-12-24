@@ -160,8 +160,8 @@ func(b r03Backend)Evaluate(ctx context.Context,r C051DecisionRequest)(C051Decisi
  reason:="policy_review_required";if len(result.ReasonCodes)>0{reason=result.ReasonCodes[0]}
  return C051Decision{Outcome:result.Outcome,Reason:reason,PolicyDigest:result.PolicyDigest},nil
 }
-func(b r03Backend)Guidance(ctx context.Context,region string,limit,offset int)(C051ListPage[C051Guidance],error){
- empty:=C051ListPage[C051Guidance]{Items:[]C051Guidance{}}
+func(b r03Backend) currentReviewedTravel(ctx context.Context,region string)(TravelPublicGuidance,error){
+ empty:=TravelPublicGuidance{Region:region,Domain:"TRANSPORT",CoverageStatus:"UNKNOWN",Summary:"Current policy coverage requires independent review"}
  if b.gate==nil||b.runtime==nil||!r06Gate(ctx,b.gate,b.gate.scope,b.gate.generation){return empty,ErrUnavailable}
  f,e:=b.runtime.Durable.Load(ctx,b.gate.scope);if e!=nil||!ValidPublicationFence(f,time.Now().UTC()){return empty,ErrUnavailable}
  v,e:=b.travel.Read(ctx,region,"TRANSPORT",time.Now().UTC());if e!=nil{return empty,e}
@@ -170,6 +170,11 @@ func(b r03Backend)Guidance(ctx context.Context,region string,limit,offset int)(C
  final,e:=b.runtime.Durable.Load(ctx,b.gate.scope)
  if e!=nil||!r03SameFence(f,final)||!ValidPublicationFence(final,time.Now().UTC())||!r06Gate(ctx,b.gate,b.gate.scope,b.gate.generation){return empty,ErrUnavailable}
  if !time.Now().Before(v.EffectiveUntil){return empty,ErrUnavailable}
+ return v,nil
+}
+func(b r03Backend)Guidance(ctx context.Context,region string,limit,offset int)(C051ListPage[C051Guidance],error){
+ empty:=C051ListPage[C051Guidance]{Items:[]C051Guidance{}}
+ v,e:=b.currentReviewedTravel(ctx,region);if e!=nil{return empty,e};if v.CoverageStatus!="REVIEWED"{return empty,nil}
  if offset==0{empty.Items=append(empty.Items,C051Guidance{Region:region,Message:v.Summary,PolicyDigest:v.PolicyDigest,CoverageStatus:v.CoverageStatus,PolicyVersion:v.PolicyVersion,EffectiveUntil:&v.EffectiveUntil})};return empty,nil
 }
 func(b r03Backend)PolicyStatuses(ctx context.Context,scope string,limit,offset int)(C051ListPage[C051PolicyStatus],error){
@@ -291,6 +296,7 @@ func(r *R03Runtime) ServeHTTP(w http.ResponseWriter,q *http.Request){
  case p=="/private/review"||strings.HasPrefix(p,"/private/review/")||strings.HasPrefix(p,"/api/v1/review/"):r.review.ServeHTTP(w,q)
  case p=="/private/operator"||strings.HasPrefix(p,"/private/operator/")||strings.HasPrefix(p,"/api/v1/operator/"):r.operator.ServeHTTP(w,q)
  case p=="/private/auditor"||strings.HasPrefix(p,"/private/auditor/")||strings.HasPrefix(p,"/api/v1/auditor/"):r.auditor.ServeHTTP(w,q)
+ case p=="/api/v1/browser/guidance":r12BrowserGuidance(w,q,r.api.Backend)
  case p=="/api/v1/publisher/activation":r.queueActivation(w,q)
  default:r.api.ServeHTTP(w,q)
  }

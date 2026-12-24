@@ -37,6 +37,7 @@ type TravelPublicGuidance struct {
  Summary string `json:"summary"`
  DeepLink string `json:"deep_link,omitempty"`
  LegalAuthorization bool `json:"legal_authorization"`
+ EffectiveFrom time.Time `json:"-"`
  EffectiveUntil time.Time `json:"-"`
 }
 type TravelGuidanceAdapter struct{ Source TravelGuidanceSource; AllowedPublicHost string }
@@ -64,5 +65,5 @@ func (a TravelGuidanceAdapter) Read(ctx context.Context,region,domain string,now
  if coverage=="PARTIAL"{summary=messages["PARTIAL_COVERAGE"]}
  u,e:=url.Parse(p.PublicDeepLink)
  if e!=nil||u.Scheme!="https"||u.Host!=a.AllowedPublicHost||u.User!=nil||u.RawQuery!=""||u.Fragment!=""||!strings.HasPrefix(u.Path,"/travel/policy/")||strings.Contains(u.Path,"..")||len(u.Path)>200{return zero,ErrTravelGuidanceUnavailable}
- return TravelPublicGuidance{Region:region,Domain:domain,CoverageStatus:coverage,LastReviewedAt:p.LastReviewedAt.UTC().Format("2006-01-02"),PolicyVersion:p.PolicyVersion,PolicyDigest:p.PolicyDigest,Summary:summary,DeepLink:u.String(),LegalAuthorization:false,EffectiveUntil:p.EffectiveUntil},nil
+ return TravelPublicGuidance{Region:region,Domain:domain,CoverageStatus:coverage,LastReviewedAt:p.LastReviewedAt.UTC().Format("2006-01-02"),PolicyVersion:p.PolicyVersion,PolicyDigest:p.PolicyDigest,Summary:summary,DeepLink:u.String(),LegalAuthorization:false,EffectiveFrom:p.EffectiveFrom,EffectiveUntil:p.EffectiveUntil},nil
 }

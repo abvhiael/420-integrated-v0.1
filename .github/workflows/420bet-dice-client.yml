@@ -44,9 +44,46 @@ jobs:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r03-closeout-scope.yml
+  hsm-r04-dice-scope:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/implementation/hsm-r04-payment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      isolated: ${{ steps.scope.outputs.isolated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - id: scope
+        run: |
+          python3 - <<'PY'
+          import os,pathlib,re,subprocess
+          baseline='75dc7a8ea4bf213d2ac030dde33d211b56a88b9b'
+          changed=set(subprocess.check_output(['git','diff','--name-only',baseline,'HEAD'],text=True).splitlines())
+          allowed={'contracts/src/market/MarketPaySettlementAdapter420.sol','contracts/src/market/OrderRegistry420.sol','contracts/src/pay/CanonicalPayQuote420.sol','contracts/src/pay/InvoiceRegistry420.sol','contracts/src/pay/PaymentRegistry420.sol','contracts/src/pay/PaymentRouter420.sol','contracts/test/MarketPaySettlementAdapter420.t.sol','contracts/config/commerce/market-pay-adapter.json','scripts/commerce/qualify-hsm-r04.py','.github/workflows/hsm-r04-payment.yml','.github/workflows/420bet-dice-client.yml'}
+          isolated=bool(changed) and all(p in allowed or p.startswith('commerce/') for p in changed)
+          root=pathlib.Path.cwd()
+          graph=(root/'clients/420bet-dice-v1/scripts/deployment-graph.mjs').read_text()
+          names=re.findall(r"\['[^']+', '([^']+)', d =>",graph)
+          assert len(names)==17
+          closure=set()
+          def visit(p):
+              p=p.resolve()
+              if p in closure:return
+              closure.add(p)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  visit(p.parent/imp)
+          try:
+              for n in names:visit(root/'contracts/src/bet'/f'{n}.sol')
+              isolated=isolated and not (changed & {str(p.relative_to(root)) for p in closure})
+          except (OSError,ValueError):isolated=False
+          print('Dice deployment dependency closure:',len(closure),'files; isolated:',isolated)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(isolated).lower()+'\n')
+          PY
   content-scope:
-    needs: hsm-r03-scope
-    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true'
+    needs: [hsm-r03-scope, hsm-r04-dice-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r04-dice-scope.outputs.isolated != 'true'
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '346293331'

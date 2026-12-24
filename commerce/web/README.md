@@ -97,3 +97,20 @@ Public marketplace/cart/checkout belongs to COM-5; orders, payout/refund,
 fulfillment and operations belong to COM-6. Full Solidity, separate Genesis address
 authority, Integrated/global, Docs/global and comprehensive security closeout stay
 at COM-7/phase Level 3. COM-8 live/testnet and COM-9 mainnet authorization stay blocked.
+
+## HSM-R05 refund integration
+
+The optional `RefundManager420` browser binding must be the active canonical
+Pay Registry component, with the exact approved code hash and version and
+canonical PaymentRegistry dependency. The service and browser manifests must
+agree. No binding, no merchant refund signing. A merchant request creates one
+immutable durable refund ID, never a transfer. Review and explicitly submit
+`payMerchantRefund` only after finalized invoice, original payer, active seller,
+asset, tip-inclusive maximum, refund window, replay and accounting checks. Native
+funding is exactly the requested amount; token funding requires a separately
+reviewed exact allowance and a distinct refund transaction. Broadcast remains
+unverified until exact finalized funded evidence is reconciled. Governance-only
+funding, authorization, execution and unused escrow unwind are unsigned proposals
+for the independent Pay governance authority, never merchant Wallet actions.
+Unknown delivery remains unknown in both buyer and merchant UI. Completed orders
+remain terminal even when funds are returned; sold stock is not reopened.

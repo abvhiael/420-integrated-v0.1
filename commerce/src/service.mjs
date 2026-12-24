@@ -579,7 +579,9 @@ export class CommerceService {
     requireThat(!old||!old.funds_returned||o.fundsReturned||!source.fundedRefund,'refund_finality_regression',503);
     // An unavailable authority never erases an earlier verified positive proof.
     if(old?.funds_returned&&!o.fundsReturned)return;
-    this.db.run('INSERT INTO refund_reconciliations(request_id,state,block_number,block_hash,delivered,authorized,escrow,funds_returned,observed_at) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(request_id) DO UPDATE SET state=excluded.state,block_number=excluded.block_number,block_hash=excluded.block_hash,delivered=excluded.delivered,authorized=excluded.authorized,escrow=excluded.escrow,funds_returned=excluded.funds_returned,observed_at=excluded.observed_at',request.request_id,o.state,source.blockNumber,source.blockHash,o.refundedBaseUnits,o.refundAuthorizedBaseUnits,o.escrowBaseUnits,o.fundsReturned?1:0,this.now());
+    requireThat(!old||BigInt(o.refundAuthorizedBaseUnits)>=BigInt(old.authorized)&&(o.refundedBaseUnits===null||old.delivered===null||BigInt(o.refundedBaseUnits)>=BigInt(old.delivered)),'refund_accounting_regression',503);
+    const change=this.db.run('INSERT INTO refund_reconciliations(request_id,state,block_number,block_hash,delivered,authorized,escrow,funds_returned,observed_at) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(request_id) DO UPDATE SET state=excluded.state,block_number=excluded.block_number,block_hash=excluded.block_hash,delivered=excluded.delivered,authorized=excluded.authorized,escrow=excluded.escrow,funds_returned=excluded.funds_returned,observed_at=excluded.observed_at WHERE (excluded.block_number>refund_reconciliations.block_number OR (excluded.block_number=refund_reconciliations.block_number AND excluded.block_hash=refund_reconciliations.block_hash)) AND excluded.funds_returned>=refund_reconciliations.funds_returned',request.request_id,o.state,source.blockNumber,source.blockHash,o.refundedBaseUnits,o.refundAuthorizedBaseUnits,o.escrowBaseUnits,o.fundsReturned?1:0,this.now());
+    requireThat(change.changes===1,'refund_snapshot_regression',503);
   }
   async refundPlan(source,request,payment,status,observation) {
     const maximum=BigInt(payment.settlementAmount)+BigInt(payment.tipAmount);
@@ -610,6 +612,7 @@ export class CommerceService {
       if(held>=amount)intents.execute=source.transaction('RefundManager420','executeFundedRefund',[refundId,request.payment_id,request.asset,request.recipient,request.amount,maximum.toString(),request.reason_hash]);
     }
     if(BigInt(escrow)>0n)intents.unwind=source.transaction('RefundManager420','cancelAuthorizedRefundFunding',[request.payment_id,request.asset,escrow]);
+    for(const intent of Object.values(intents))if(intent.value===undefined)intent.value='0';
     return {...base,merchantIntent:intents.merchant??null,governanceIntents:Object.fromEntries(Object.entries(intents).filter(([k])=>k!=='merchant')),governanceAuthorityRequired:true,authorizationAttribution:'PAYMENT_AGGREGATE_ONLY',escrowBaseUnits:escrow,provenance:status.provenance};
   }
   async merchantRefunds(actor,storeId) {

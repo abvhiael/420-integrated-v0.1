@@ -402,14 +402,16 @@ export class CommerceService {
       }else{
         requireThat([5,7].includes(Number(payment.status)),'refund_not_authorized',409);
         const terms=canonicalRefundProposal({paymentId:status.paymentId,orderId:row.order_id,payer:row.customer_scope,asset:row.asset,payment,requestedAmount:request.amount,reasonHash:request.reasonHash});
-        const prior=this.db.all('SELECT * FROM refund_requests WHERE payment_id=? ORDER BY created_at,request_id LIMIT 51',status.paymentId);
+        const prior=this.db.all('SELECT r.* FROM refund_requests r LEFT JOIN refund_reconciliations o ON o.request_id=r.request_id WHERE r.payment_id=? AND COALESCE(o.funds_returned,0)=0 ORDER BY r.created_at,r.request_id LIMIT 51',status.paymentId);
         requireThat(prior.length<50,'refund_request_capacity',409);
         const observations=await Promise.all(prior.map(async r=>[r,await this.observeRefund(source,r)]));
         const recorded=this.mutate(actor,storeId,'refund_request',row.order_id,()=>{
           for(const [r,o] of observations)this.persistRefund(source,r,o);
           const duplicate=this.db.get('SELECT * FROM refund_requests WHERE payment_id=? AND reason_hash=? AND amount=?',status.paymentId,request.reasonHash,request.amount);
           if(duplicate)return duplicate;
-          const pending=this.db.all('SELECT r.amount FROM refund_requests r LEFT JOIN refund_reconciliations o ON o.request_id=r.request_id WHERE r.payment_id=? AND COALESCE(o.funds_returned,0)=0',status.paymentId).reduce((sum,item)=>sum+BigInt(item.amount),0n);
+          const unresolved=this.db.all('SELECT r.amount FROM refund_requests r LEFT JOIN refund_reconciliations o ON o.request_id=r.request_id WHERE r.payment_id=? AND COALESCE(o.funds_returned,0)=0',status.paymentId);
+          requireThat(unresolved.length<50,'refund_request_capacity',409);
+          const pending=unresolved.reduce((sum,item)=>sum+BigInt(item.amount),0n);
           // Conservative: cumulative Pay authorization cannot be assigned to a local request.
           requireThat(BigInt(terms.amount)+pending<=BigInt(terms.refundableMaximum)-BigInt(terms.previousRefunded),'refund_pending_exceeds_available',409);
           const requestId=id();
@@ -564,7 +566,8 @@ export class CommerceService {
     const delivered=String(payment.refundedAmount)==='0'?'0':source.deliveredRefund?await source.deliveredRefund(request.payment_id):null;
     const proof=source.fundedRefund?await source.fundedRefund('0x'+request.request_id):null;
     const escrow=source.refundEscrow?await source.refundEscrow(request.payment_id):null;
-    if(escrow!==null)requireThat(/^[0-9]+$/.test(escrow)&&BigInt(escrow)<=BigInt(payment.refundedAmount),'refund_escrow_mismatch',503);
+    const recorded=source.refundRecorded?await source.refundRecorded(request.payment_id):null;
+    if(escrow!==null&&recorded!==null)requireThat(/^[0-9]+$/.test(escrow)&&/^[0-9]+$/.test(recorded)&&BigInt(escrow)+BigInt(recorded)<=BigInt(payment.refundedAmount)&&(delivered===null||BigInt(delivered)<=BigInt(recorded)),'refund_escrow_mismatch',503);
     const reported=Number(market.status)===7&&source.marketRefundReported?await source.marketRefundReported(request.order_id):false;
     return refundRequestEvidence(request,payment,proof,delivered,escrow,market,reported);
   }
@@ -582,13 +585,16 @@ export class CommerceService {
     const refundId='0x'+request.request_id;
     const complete=authorized+amount===maximum;
     const base={requestId:request.request_id,refundId,requestState:observation?.state??'PENDING_GOVERNANCE',recorded:true,executed:false,transferExecuted:false,paymentId:request.payment_id,orderId:request.order_id,invoiceId:status.invoiceId,merchantId:status.merchantId,seller:status.seller,recipient:request.recipient,settlementAsset:request.asset,amount:request.amount,reasonHash:request.reason_hash,refundableMaximum:maximum.toString(),previousRefunded:authorized.toString(),remainingAfterProposal:(maximum-authorized>=amount?maximum-authorized-amount:0n).toString()};
-    if(!source.fundedRefund||!source.refundEscrow||observation?.fundsReturned||observation?.requestRecordExists)return base;
+    if(!source.fundedRefund||!source.refundEscrow||!source.refundRecorded||observation?.fundsReturned||observation?.requestRecordExists)return base;
     const invoice=await source.invoice(status.invoiceId);
     const escrow=await source.refundEscrow(request.payment_id);
     const delivered=status.refundedBaseUnits;
-    const unused=authorized-(delivered===null?authorized:BigInt(delivered));
+    const recorded=BigInt(await source.refundRecorded(request.payment_id));
+    const held=BigInt(escrow);
+    requireThat(recorded>=0n&&held>=0n&&recorded+held<=authorized&&(delivered===null||BigInt(delivered)<=recorded),'refund_escrow_mismatch',503);
+    const unused=authorized-recorded;
     const intents={};
-    if([5,7].includes(Number(payment.status))&&amount<=maximum-authorized){
+    if([5,7].includes(Number(payment.status))&&amount<=maximum-authorized&&delivered!==null&&BigInt(delivered)===authorized&&unused===0n&&held===0n){
       intents.authorize=source.transaction('PaymentRegistry420','applyRefund',[request.payment_id,request.amount,complete]);
       if(delivered!==null&&unused===0n&&BigInt(escrow)===0n&&BigInt(invoice.refundUntil??'0')>=BigInt(source.blockTimestamp??Math.floor(this.now()/1000))){
         intents.merchant=source.transaction('RefundManager420','payMerchantRefund',[refundId,request.payment_id,request.amount,request.reason_hash]);
@@ -597,10 +603,9 @@ export class CommerceService {
     }
     // Governance must independently correlate its actual approval to this request;
     // an aggregate available amount is not proof this particular request was approved.
-    if(unused>=amount){
-      intents.fund=source.transaction('RefundManager420','fundAuthorizedRefund',[request.payment_id,request.asset,request.amount]);
-      intents.fund.value=request.asset==='0x'+'0'.repeat(40)?request.amount:'0';
-      if(BigInt(escrow)>=amount)intents.execute=source.transaction('RefundManager420','executeFundedRefund',[refundId,request.payment_id,request.asset,request.recipient,request.amount,maximum.toString(),request.reason_hash]);
+    if(delivered!==null&&unused>=amount){
+      if(held<amount){const deficit=(amount-held).toString();intents.fund=source.transaction('RefundManager420','fundAuthorizedRefund',[request.payment_id,request.asset,deficit]);intents.fund.value=request.asset==='0x'+'0'.repeat(40)?deficit:'0';}
+      if(held>=amount)intents.execute=source.transaction('RefundManager420','executeFundedRefund',[refundId,request.payment_id,request.asset,request.recipient,request.amount,maximum.toString(),request.reason_hash]);
     }
     if(BigInt(escrow)>0n)intents.unwind=source.transaction('RefundManager420','cancelAuthorizedRefundFunding',[request.payment_id,request.asset,escrow]);
     return {...base,merchantIntent:intents.merchant??null,governanceIntents:Object.fromEntries(Object.entries(intents).filter(([k])=>k!=='merchant')),governanceAuthorityRequired:true,authorizationAttribution:'PAYMENT_AGGREGATE_ONLY',escrowBaseUnits:escrow,provenance:status.provenance};
@@ -608,14 +613,15 @@ export class CommerceService {
   async merchantRefunds(actor,storeId) {
     const {source,merchant}=await this.access(actor,storeId,'publish');
     requireThat(wallet(merchant.controller)===wallet(actor),'forbidden',403);
-    const rows=this.db.all('SELECT * FROM refund_requests WHERE store_id=? ORDER BY created_at DESC,request_id LIMIT 50',storeId);
+    const rows=this.db.all('SELECT * FROM refund_requests WHERE store_id=? ORDER BY created_at DESC,request_id LIMIT 51',storeId);
+    const page=rows.slice(0,50);
     const items=[];
-    for(const request of rows) {
+    for(const request of page) {
       const o=await this.observeRefund(source,request);
       this.persistRefund(source,request,o);
       items.push({requestId:request.request_id,refundId:'0x'+request.request_id,paymentId:request.payment_id,orderId:request.order_id,attemptId:request.attempt_id,amount:request.amount,asset:request.asset,recipient:request.recipient,reasonHash:request.reason_hash,...o});
     }
-    return {items,partial:rows.length===50,refundAuthority:source.fundedRefund?'FINALIZED_REFUND_MANAGER':'UNBOUND_REFUND_MANAGER',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    return {items,partial:rows.length>50,refundAuthority:source.fundedRefund?'FINALIZED_REFUND_MANAGER':'UNBOUND_REFUND_MANAGER',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }
   async merchantNotificationPreferences(actor,storeId,request=null) {
     const {merchant}=await this.access(actor,storeId,'publish');

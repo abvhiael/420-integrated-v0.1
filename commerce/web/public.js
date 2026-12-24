@@ -51,6 +51,7 @@ async function refresh(){
    const status=await sdk.checkoutStatus(id);
    const li=add($('attempts'),'li',String(status.orderId??id)+' · '+status.state+' · '+receiptLabel(status));
    if(status.provenance?.finalized) add(li,'p','Canonical finalized source: chain '+status.provenance.chainId+' · block '+status.provenance.blockNumber+' · '+status.provenance.blockHash);
+   if(status.paymentId&&status.provenance?.finalized)add(li,'p','Refund authorized: '+status.refundAuthorizedBaseUnits+' · Returned: '+(status.refundedBaseUnits===null?'UNKNOWN':status.refundedBaseUnits)+' base units · '+status.refundDeliveryState);
    if(status.paid===true&&status.provenance?.finalized&&status.paymentId&&status.receiptHash) add(li,'p','Pay payment ID: '+status.paymentId+' · Receipt commitment: '+status.receiptHash+' · Invoice: '+status.invoiceId);
    if(status.paymentAllowed===true&&status.asset==='0x0000000000000000000000000000000000000000'&&COMMERCE_CONFIG?.contracts?.PaymentRouter420?.verified){
      const button=add(li,'button','Review and pay native $420 through approved Pay');

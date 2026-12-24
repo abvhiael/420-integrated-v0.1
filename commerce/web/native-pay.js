@@ -96,7 +96,7 @@ export async function payNative420Invoice(session,status,{now=Date.now,nonceByte
 export async function reconcileNative420Payment(session,status,{approve=()=>false}={}) {
  if(session.pending)fail('wallet_busy');
  const intent=status?.recoveryIntent;
- if(!status?.provenance?.finalized||status.provenance.chainId!==session.config.chainId||!['PAYMENT_REPORT_PENDING','REFUND_REPORT_PENDING'].includes(status.state)||status.paid!==false||status.paymentAllowed!==false||status.buyer!==session.address||!ID.test(status.orderId)||!ID.test(status.invoiceId)||!ID.test(status.paymentId)||status.paymentId===ZERO32||!intent)fail('recovery_unavailable');
+ if(!status?.provenance?.finalized||status.provenance.chainId!==session.config.chainId||!['PAYMENT_REPORT_PENDING','REFUND_REPORT_PENDING'].includes(status.state)||status.paid!==false||status.paymentAllowed!==false||![status.buyer,status.seller].includes(session.address)||!ID.test(status.orderId)||!ID.test(status.invoiceId)||!ID.test(status.paymentId)||status.paymentId===ZERO32||!intent)fail('recovery_unavailable');
  session.pending=true;
  try{
    const checked=await session.verify();

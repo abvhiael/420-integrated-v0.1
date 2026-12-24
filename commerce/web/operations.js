@@ -1,30 +1,55 @@
 /* global COMMERCE_CONFIG */
 import {createCommerceSdk420} from '../../packages/420-sdk/dist/commerce.js';
 import {WalletSession} from './core/wallet.js';
+import {submitMerchantRefund} from './merchant-refund.js';
+import {reconcileNative420Payment} from './native-pay.js';
+const confirmRefund=terms=>window.confirm('Review canonical Pay action: '+JSON.stringify(terms)+' — broadcast is not finalized delivery.');
 const $=id=>document.getElementById(id),add=(node,tag,text)=>{const element=document.createElement(tag);element.textContent=String(text??'');node.append(element);return element;};
 let session=null,sdk=null,store=null,busy=false,epoch=0,notificationCursor=null;
 const status=text=>$('status').textContent=text;
 const fail=e=>{$('error').hidden=false;$('error').textContent=e.code??e.message??'Unavailable';$('error').focus();};
 const clean=()=>{epoch++;session=null;sdk=null;store=null;$('orders').replaceChildren();$('assets').replaceChildren();$('integrations').replaceChildren();$('refunds').replaceChildren();$('disputes').replaceChildren();$('notifications').replaceChildren();notificationCursor=null;$('notifySave').disabled=true;$('notifyMore').disabled=true;$('notifyMore').hidden=true;$('notifyOptIn').checked=false;$('summary').textContent='No merchant selected.';$('analytics').textContent='No verified data.';$('refresh').disabled=true;status('Wallet disconnected; merchant data cleared.');};
 async function action(fn){if(busy)return;busy=true;$('error').hidden=true;try{if(!navigator.onLine)throw Error('Offline');await fn();}catch(e){fail(e);}finally{busy=false}}
+function refundControls(li,proposal,id,attemptId,request){
+ const merchant=proposal?.merchantIntent;
+ if(proposal?.governanceIntents&&Object.keys(proposal.governanceIntents).length){
+   add(li,'p','Governance handoff — payment-level authorization is not approval of this individual request. Independent Pay governance must verify and execute each applicable action.');
+   const details=add(li,'details','');add(details,'summary','Review governance transaction proposals (not submitted)');add(details,'pre',JSON.stringify(proposal.governanceIntents,null,2));
+ }
+ if(!merchant||!session?.config.contracts.RefundManager420)return;
+ const send=async allowanceOnly=>{
+   if(!session||!sdk||id!==store)throw Error('Wallet or store changed');
+   const fresh=await sdk.merchantRemedy(id,attemptId,'refund',request);
+   if(fresh.proposal.refundId!==proposal.refundId)throw Error('Refund request changed');
+   const receipt=await submitMerchantRefund(session,fresh.proposal,{approve:confirmRefund,allowanceOnly});
+   add(li,'p',receipt.state+' · '+receipt.transactionHash+' · Refresh after finality; no returned funds claimed.');
+ };
+ if(proposal.settlementAsset!=='0x'+'0'.repeat(40)){
+   const allowance=add(li,'button','Review exact token allowance');allowance.type='button';allowance.addEventListener('click',()=>action(()=>send(true)));
+ }
+ const pay=add(li,'button','Review and fund refund via Wallet');pay.type='button';pay.addEventListener('click',()=>action(()=>send(false)));
+}
 async function load(){
  if(!sdk||!store)throw Error('Connect Wallet and select a store');
  const current=epoch,id=store;
  const [orders,analytics,integrations,refunds,disputes,preferences,notifications]=await Promise.all([sdk.merchantOperations(id),sdk.merchantAnalytics(id),sdk.merchantIntegrations(id),sdk.merchantRefunds(id),sdk.merchantDisputes(id),sdk.merchantNotificationPreferences(id),sdk.merchantNotifications(id)]);
  if(current!==epoch||id!==store)throw Error('Wallet identity changed');
- $('orders').replaceChildren();$('assets').replaceChildren();$('integrations').replaceChildren();
+ $('orders').replaceChildren();$('assets').replaceChildren();$('integrations').replaceChildren();$('refunds').replaceChildren();
  $('summary').textContent=orders.totalCount+' order attempts · '+orders.items.length+' shown · chain '+orders.provenance.chainId+' · finalized block '+orders.provenance.blockNumber;
  for(const item of orders.items){
   const li=add($('orders'),'li','Order '+item.orderId+' · '+item.state+' · amount '+item.total+' base units in '+item.asset+' · '+(item.paid?'canonical paid':'not verified paid'));
-  if(item.receiptHash&&item.paymentId&&item.paid)add(li,'p','Final Pay receipt commitment: '+item.receiptHash+' · Payment: '+item.paymentId);
-  if(['PAID','FULFILLED','DISPUTED'].includes(item.state)){
+  if(item.receiptHash&&item.paymentId)add(li,'p','Final Pay receipt commitment: '+item.receiptHash+' · Payment: '+item.paymentId);
+  if(item.paymentId)add(li,'p','Gross including tips: '+item.grossPaidBaseUnits+' · Authorized refund: '+item.refundAuthorizedBaseUnits+' · Delivered refund: '+(item.refundedBaseUnits===null?'UNKNOWN':item.refundedBaseUnits)+' · '+item.refundDeliveryState);
+  if(item.recoveryIntent){const recover=add(li,'button','Reconcile Market state (zero value)');recover.type='button';recover.addEventListener('click',()=>action(async()=>{const fresh=await sdk.checkoutStatus(item.attempt_id);const sent=await reconcileNative420Payment(session,fresh,{approve:confirmRefund});add(li,'p',sent.state+' · '+sent.transactionHash); }));}
+  if(['PAID','FULFILLED','DISPUTED','COMPLETED','PAYMENT_REPORT_PENDING'].includes(item.state)){
    for(const kind of ['refund','dispute']){
-    if(kind==='refund'&&!item.paid)continue;
+    if(kind==='refund'&&(!item.paymentId||BigInt(item.refundRemainingBaseUnits??'0')===0n))continue;
+    if(kind==='dispute'&&!['PAID','FULFILLED'].includes(item.state))continue;
     let inputs;
     if(kind==='refund'){
       const form=add(li,'div','');
       const amountLabel=add(form,'label','Refund amount (asset base units)');
-      const amount=document.createElement('input');amount.type='text';amount.required=true;amount.pattern='[1-9][0-9]*';amount.value=String(item.total);amountLabel.append(amount);
+      const amount=document.createElement('input');amount.type='text';amount.required=true;amount.pattern='[1-9][0-9]*';amount.value=String(item.refundRemainingBaseUnits);amountLabel.append(amount);
       const reasonLabel=add(form,'label','Reason commitment (0x + 64 hex)');
       const reason=document.createElement('input');reason.type='text';reason.required=true;reason.pattern='0x[a-f0-9]{64}';reason.placeholder='0x…';reasonLabel.append(reason);
       inputs={amount,reason};
@@ -36,6 +61,7 @@ async function load(){
      const request=kind==='refund'?{amount:inputs.amount.value,reasonHash:inputs.reason.value}:{disputeHash:inputs.reason.value};
      const result=await sdk.merchantRemedy(id,item.attempt_id,kind,request);
      add(li,'p',result.authority+': '+result.status+' · No transaction executed.');
+     if(kind==='refund')refundControls(li,result.proposal,id,item.attempt_id,request);
      if(kind==='dispute'&&result.proposal?.intent){
        const submit=add(li,'button','Submit canonical Market dispute via Wallet');submit.type='button';
        submit.addEventListener('click',()=>action(async()=>{
@@ -115,7 +141,15 @@ async function load(){
   button.addEventListener('click',()=>action(async()=>{await sdk.markMerchantNotification(id,n.id,!n.read);await load();}));
  }
  $('notifyMore').hidden=!notificationCursor;$('notifyMore').disabled=!notificationCursor;
- for(const refund of refunds.items)add($('refunds'),'li',refund.refundId+' · '+refund.amount+' base units '+refund.asset+' · '+(refund.fundsReturned?'FUNDS RETURNED — canonical funded payout verified':'NOT PAID — governance pending or payout unverified'));
+ for(const refund of refunds.items){
+   const li=add($('refunds'),'li',refund.refundId+' · '+refund.amount+' base units '+refund.asset+' · '+refund.state);
+   add(li,'p',refund.fundsReturned?'FUNDS RETURNED — exact finalized Pay payout verified':'No verified transfer for this request. Payment-level authorized: '+refund.refundAuthorizedBaseUnits+' · Delivered: '+(refund.refundedBaseUnits===null?'UNKNOWN':refund.refundedBaseUnits)+' · Escrow: '+(refund.escrowBaseUnits===null?'UNKNOWN':refund.escrowBaseUnits));
+   if(!refund.fundsReturned&&!refund.requestRecordExists){
+     const review=add(li,'button','Refresh existing refund handoff');review.type='button';
+     review.addEventListener('click',()=>action(async()=>{const request={amount:refund.amount,reasonHash:refund.reasonHash};const result=await sdk.merchantRemedy(id,refund.attemptId,'refund',request);if(result.proposal.refundId!==refund.refundId)throw Error('Refund identity changed');refundControls(li,result.proposal,id,refund.attemptId,request);review.disabled=true;}));
+   }
+ }
+ if(refunds.partial)add($('refunds'),'li','Latest 50 refund requests shown; this is not a complete historical refund ledger.');
  $('analytics').textContent='Finalized merchant analytics page ('+analytics.offset+'–'+(analytics.offset+analytics.totals.orders)+' of '+analytics.totalCount+' checkout attempts; not all-time revenue when partial). '+JSON.stringify(analytics.totals)+' · partial='+analytics.partial;
  for(const [asset,amounts] of Object.entries(analytics.byAsset??{}))add($('assets'),'li',asset+' · '+JSON.stringify(amounts));
  for(const [name,value] of Object.entries(integrations))if(value&&typeof value==='object'&&'status' in value)add($('integrations'),'li',name+': '+value.status+' · '+value.authority+(value.externalDelivery?' · external delivery: '+value.externalDelivery:''));

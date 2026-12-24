@@ -97,7 +97,7 @@ jobs:
           cp /tmp/r12-package/SHA256SUMS "$COMP_R12_OUT/package-checksums.txt"
           test -z "$(find /tmp/r12-package/public -type f | grep -E '/(authorweb|reviewerweb|operatorweb|auditorweb|private)/' || true)"
           mkdir /tmp/r12-node
-          npm install --prefix /tmp/r12-node --no-audit --no-fund playwright@1.57.0
+          npm install --prefix /tmp/r12-node --no-audit --no-fund playwright@1.57.0 axe-core@4.10.3
           /tmp/r12-node/node_modules/.bin/playwright install --with-deps chromium firefox webkit
           echo "NODE_PATH=/tmp/r12-node/node_modules" >> "$GITHUB_ENV"
           echo "COMP_R12_PUBLIC=/tmp/r12-package/public" >> "$GITHUB_ENV"
@@ -106,8 +106,10 @@ jobs:
         run: |
           set -euo pipefail
           profile=services/complianceauth/deploy/strict-postgres.mod
-          go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=20m ./services/complianceauth -run '^(TestR03OperationalCompositionAndIndependentRecovery|TestR03PublicOnlyConfigurationAndLifecycle|TestC067AuditorHTTPAuthorizationAndCSRF)$' | tee "$COMP_R12_OUT/test-results.jsonl"
+          go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=20m ./services/complianceauth -run '^(TestR12PackagedBrowserRuntime|TestR03PublicOnlyConfigurationAndLifecycle|TestC067AuditorHTTPAuthorizationAndCSRF|TestC064AuthorWorkspaceSecurityAndEditing|TestC064AuthorSessionAndFailureGates|TestC064PostgreSQLDraftCASAndPersistence|TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing|TestC065IndependentReviewNegativeBoundary|TestC066OperatorDashboardHaltAndFailClosed)$' | tee "$COMP_R12_OUT/test-results.jsonl"
           test -s "$COMP_R12_OUT/browser-matrix.json"
+          test -s "$COMP_R12_OUT/browser-functional.json"
+          test -s "$COMP_R12_OUT/browser-security.json"
           python3 -c 'import json,os; a=json.load(open(os.environ["COMP_R12_OUT"]+"/browser-matrix.json")); assert len(a)==60 and all(x["result"]=="PASS" for x in a)'
       - name: Seal exact candidate qualification evidence
         if: always()

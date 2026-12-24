@@ -6,12 +6,12 @@ import (
  "strconv"
  "strings"
 )
-const visualView=`jsonb_build_object('id',v.id,'owner',a.handle,'owned',v.owner=$1,'kind',v.kind,'audience',v.audience,'state',v.state,'caption',v.caption,
+const visualView=`jsonb_build_object('id',v.id,'owner',a.handle,'owned',v.owner=$1,'kind',v.kind,'audience',v.audience,'state',v.state,'caption',v.caption,'sponsorship',v.sponsorship,
  'publishedAt',v.published_at,'expiresAt',v.expires_at,
  'frames',COALESCE((SELECT jsonb_agg(jsonb_build_object('slot',f.slot,'mime',f.mime,'alt',f.alt,'durationMs',f.duration_ms) ORDER BY f.slot) FROM shutterbud.visual_frames f WHERE f.visual_id=v.id),'[]'::jsonb))`
 const visualJoin=" FROM shutterbud.visuals v JOIN shutterbud.profiles a ON a.subject=v.owner "
 const highlightView=`jsonb_build_object('id',h.id,'owner',a.handle,'owned',h.owner=$1,'title',h.title,'audience',h.audience,
- 'items',COALESCE((SELECT jsonb_agg(jsonb_build_object('id',v.id,'position',i.position,'caption',v.caption,'frames',COALESCE((SELECT jsonb_agg(jsonb_build_object('slot',f.slot,'mime',f.mime,'alt',f.alt,'durationMs',f.duration_ms) ORDER BY f.slot) FROM shutterbud.visual_frames f WHERE f.visual_id=v.id),'[]'::jsonb)) ORDER BY i.position)
+ 'items',COALESCE((SELECT jsonb_agg(jsonb_build_object('id',v.id,'position',i.position,'caption',v.caption,'sponsorship',v.sponsorship,'frames',COALESCE((SELECT jsonb_agg(jsonb_build_object('slot',f.slot,'mime',f.mime,'alt',f.alt,'durationMs',f.duration_ms) ORDER BY f.slot) FROM shutterbud.visual_frames f WHERE f.visual_id=v.id),'[]'::jsonb)) ORDER BY i.position)
  FROM shutterbud.highlight_items i JOIN shutterbud.visuals v ON v.id=i.visual_id WHERE i.highlight_id=h.id AND shutterbud.highlight_access(h.id,v.id,$1)),'[]'::jsonb))`
 func (h *Handler)serveVisual(w http.ResponseWriter,r *http.Request,ctx context.Context,actor string)bool{
  if !strings.HasPrefix(r.URL.Path,visualPrefix){return false}

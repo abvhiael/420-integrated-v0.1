@@ -22,12 +22,13 @@ export function validateConfig(config) {
   if(config.arbitration){
     const a=config.arbitration;
     if(a.serviceId!=='420/service/arbitration/v1'||String(a.chainId)!==config.chainId||!Number.isInteger(a.version)||a.version<1||a.version>4294967295)fail('Unapproved Arbitration service.');
+    if(!a.dependencies||Object.keys(a.dependencies).length!==3||!['policies','cases','rulings'].every(name=>Object.hasOwn(a.dependencies,name)))fail('Invalid Arbitration dependency inventory.');
     const entries=[a.router,a.dependencies?.policies,a.dependencies?.cases,a.dependencies?.rulings];
     if(entries.some(x=>x?.verified!==true||!/^0x[0-9a-fA-F]{40}$/.test(x.address)||/^0x0{40}$/.test(x.address)||!/^0x[0-9a-f]{64}$/.test(x.codeHash)||/^0x0{64}$/.test(x.codeHash)))fail('Unverified Arbitration contracts.');
     if(new Set(entries.map(x=>x.address.toLowerCase())).size!==4)fail('Arbitration contract aliases.');
     for(const value of [a.manifestHash,a.interfaceHash,a.dependencyRoot])if(!/^0x[0-9a-f]{64}$/.test(value)||/^0x0{64}$/.test(value))fail('Unapproved Arbitration profile.');
   }
-  validateCanonicalBindings(config,fail);
+  validateCanonicalBindings(config,fail,value=>keccak256(toUtf8Bytes(value)));
   return structuredClone(config);
 }
 export class WalletSession {

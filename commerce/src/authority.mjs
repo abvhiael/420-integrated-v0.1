@@ -2,7 +2,7 @@ import { JsonRpcProvider, FetchRequest, Interface, keccak256, toUtf8Bytes, hashM
 import { Fault, requireThat, bytes32, wallet } from './security.mjs';
 import {validateArbitrationBinding,finalizedArbitrationBinding} from './arbitration.mjs';
 import {validateDisplayBindings,optionalMerchantDisplay} from './identity-names.mjs';
-import {authorityLinks,canonicalVersionResult,validateCanonicalBindings,payComponentIds} from './authority-spec.mjs';
+import {authorityLinks,canonicalVersionResult,validateCanonicalBindings,payComponentPreimages} from './authority-spec.mjs';
 
 export const ABIS = {
   MerchantRegistry420: ['function register(bytes32,bytes32,bytes32,address)', 'function merchants(bytes32) view returns (address controller,bytes32 profileId,bytes32 metadataHash,uint8 status,bool active,uint32 payoutVersion)', 'function currentPayout(bytes32) view returns(address,uint32,bytes32)'],
@@ -16,7 +16,8 @@ export const ABIS = {
 };
 export const refundReadABI=['function deliveredByPayment(bytes32) view returns(uint256)','function paymentRegistry() view returns(address)','function fundedRefundExecuted(bytes32) view returns(bool)','function refunds(bytes32) view returns(bytes32 paymentId,address settlementAsset,address recipient,uint256 amount,bytes32 reasonHash,uint64 createdAt)'];
 export const registryABI = ['function component(bytes32) view returns(tuple(bytes32 componentId,address implementation,bytes32 runtimeCodeHash,tuple(uint16 major,uint16 minor,uint16 patch) version,uint8 lifecycle))', 'function isActive(bytes32) view returns(bool)'];
-export const payComponents = payComponentIds;
+const hashId=value=>keccak256(toUtf8Bytes(value));
+export const payComponents = Object.freeze(Object.fromEntries(Object.entries(payComponentPreimages).map(([name,value])=>[name,hashId(value)])));
 export const orderStates = ['NONE','CREATED','PAID','FULFILLED','COMPLETED','CANCELLED','DISPUTED','REFUNDED'];
 const record = result => Object.fromEntries(Object.keys(result.toObject()).map(key => [key, typeof result[key] === 'bigint' ? result[key].toString() : result[key]]));
 
@@ -34,7 +35,7 @@ export class RpcAuthority {
     if(config.arbitration)validateArbitrationBinding(config.arbitration,config.chainId);
     if(config.identityNames)validateDisplayBindings(config.identityNames,config.chainId);
     requireThat(config.contracts&&Object.keys(config.contracts).every(name=>Object.hasOwn(ABIS,name)||name==='RefundManager420'), 'unknown_binding');
-    validateCanonicalBindings(config,code=>{throw new Fault(code,503);});
+    validateCanonicalBindings(config,code=>{throw new Fault(code,503);},hashId);
     for (const name of [...Object.keys(ABIS),...(config.contracts.RefundManager420?['RefundManager420']:[])]) {
       const binding = config.contracts[name];
       requireThat(binding && binding.verified === true, 'missing_verified_binding');

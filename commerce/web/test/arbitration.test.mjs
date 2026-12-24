@@ -29,6 +29,7 @@ function setup(){
     if(data.startsWith(serviceABI.getFunction('getService').selector))return serviceABI.encodeFunctionResult('getService',[[entries.router,codeHash,b32(1),1,0,active]]);
     if(data.startsWith(serviceABI.getFunction('getRegistrationProfile').selector))return serviceABI.encodeFunctionResult('getRegistrationProfile',[[1,binding.manifestHash,binding.dependencyRoot,binding.interfaceHash]]);
    }
+   if(Object.values(entries).includes(to)&&data===new Interface(['function protocolVersion() view returns(uint32)']).encodeFunctionData('protocolVersion'))return new Interface(['function protocolVersion() view returns(uint32)']).encodeFunctionResult('protocolVersion',[1]);
    if(to===entries.router.toLowerCase()){
     for(const name of ['policies','cases','rulings'])if(data.startsWith(routerABI.getFunction(name).selector))return routerABI.encodeFunctionResult(name,[entries[name]]);
     if(data.startsWith(routerABI.getFunction('getPolicy').selector))return routerABI.encodeFunctionResult('getPolicy',[[resolver,address(226),200,100,1,true,true]]);

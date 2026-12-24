@@ -1,12 +1,12 @@
 import {Interface,keccak256,toUtf8Bytes} from 'ethers';
 import {requireThat,wallet,bytes32} from './security.mjs';
-import {MARKET_DOMAIN,MARKET_ORIGIN} from './authority-spec.mjs';
+import {MARKET_DOMAIN_PREIMAGE,MARKET_ORIGIN_PREIMAGE} from './authority-spec.mjs';
 
 // The approved Registry service is the sole arbitration discovery authority.
 // No Commerce-owned case IDs, policy, resolver, ruling or remedy authority.
 export const ARBITRATION_SERVICE_ID=keccak256(toUtf8Bytes('420/service/arbitration/v1'));
-export const MARKET_ARBITRATION_DOMAIN=MARKET_DOMAIN;
-export const MARKET_ORIGIN_COMPONENT=MARKET_ORIGIN;
+export const MARKET_ARBITRATION_DOMAIN=keccak256(toUtf8Bytes(MARKET_DOMAIN_PREIMAGE));
+export const MARKET_ORIGIN_COMPONENT=keccak256(toUtf8Bytes(MARKET_ORIGIN_PREIMAGE));
 export const CASE_STATES=['NONE','OPEN','RULED','FINALIZED'];
 export const arbitrationRegistryABI=['function getService(bytes32) view returns(tuple(address implementation,bytes32 codeHash,bytes32 metadataHash,uint32 version,uint64 publishedAt,bool active))','function getRegistrationProfile(bytes32,uint32) view returns(tuple(uint8 componentType,bytes32 manifestHash,bytes32 dependencyRoot,bytes32 interfaceHash))'];
 export const linkABIs={
@@ -20,6 +20,7 @@ const normalize=x=>Object.fromEntries(Object.keys(x.toObject()).map(k=>[k,typeof
 export function validateArbitrationBinding(binding,chainId) {
  requireThat(binding&&binding.serviceId==='420/service/arbitration/v1'&&String(binding.chainId)===String(chainId),'arbitration_service_mismatch',503);
  requireThat(Number.isInteger(binding.version)&&binding.version>0&&binding.version<=0xffffffff,'arbitration_version_missing',503);
+ requireThat(binding.dependencies&&Object.keys(binding.dependencies).length===3&&['policies','cases','rulings'].every(name=>Object.hasOwn(binding.dependencies,name)),'arbitration_dependency_inventory',503);
  for(const name of ['router','policies','cases','rulings']){
    const item=name==='router'?binding.router:binding.dependencies?.[name];
    requireThat(item&&item.verified===true,'arbitration_binding_missing',503);

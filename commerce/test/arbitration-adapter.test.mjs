@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Interface,keccak256} from 'ethers';
+import {BnbArbitrationAuthority} from '../src/bnb-arbitration.mjs';
 import {finalizedArbitrationBinding,validateArbitrationBinding,MARKET_ARBITRATION_DOMAIN,MARKET_ORIGIN_COMPONENT} from '../src/arbitration.mjs';
 const b32=n=>'0x'+n.toString(16).padStart(64,'0'),address=n=>'0x'+n.toString(16).padStart(40,'0');
 function fixture(){
@@ -64,3 +65,5 @@ test('COM-6B arbitration rejects deprecated service, graph substitution, altered
 
 test('HSM-R02 shared Registry resolver preserves explicitly configured non-Market consumer origin and domain',async()=>{const f=fixture();f.config.arbitrationDomainId=b32(998);f.config.arbitrationOriginComponentId=b32(999);const result=await finalizedArbitrationBinding(f.config,options(f));assert.equal(result.domainId,b32(998));assert.equal(result.componentId,b32(999));assert.equal((await result.policy()).active,true);});
 test('HSM-R02 rejects zero consumer domain or origin',async()=>{for(const key of ['arbitrationDomainId','arbitrationOriginComponentId']){const f=fixture();f.config[key]=b32(0);await assert.rejects(()=>finalizedArbitrationBinding(f.config,options(f)));}});
+
+test('HSM-R02 actual BnB snapshot preserves its distinct approved consumer domain and origin',async()=>{const f=fixture(),now=1800000000000,genesis=b32(900),block={hash:b32(901),timestamp:'0x'+Math.floor(now/1000).toString(16),number:'0x1'};const config={...f.config,registry:{...f.config.registry,codeHash:keccak256('0x6000')},genesisHash:genesis,arbitrationDomainId:b32(998),arbitrationOriginComponentId:b32(999)};const rpc={send:async(method,args)=>{if(method==='eth_chainId')return '0x1a4';if(method==='eth_getBlockByNumber')return args[0]==='0x0'?{hash:genesis}:block;return f.send(method,args);}};const authority=new BnbArbitrationAuthority(config,{rpc,identity:{},signer:{},now:()=>now});const result=await authority.snapshot();assert.equal(result.binding.domainId,config.arbitrationDomainId);assert.equal(result.binding.componentId,config.arbitrationOriginComponentId);assert.equal((await result.binding.policy()).active,true);});

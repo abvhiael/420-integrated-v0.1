@@ -6,6 +6,12 @@ on:
 permissions:
   contents: read
 jobs:
+  hsm-r03-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   hsm-r02-scope:
     if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority'
     permissions:
@@ -13,6 +19,8 @@ jobs:
       actions: read
     uses: ./.github/workflows/hsm-r02-closeout-scope.yml
   scope:
+    needs: hsm-r03-scope
+    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true'
     runs-on: ubuntu-latest
     outputs:
       required: ${{ steps.scope.outputs.required }}
@@ -53,8 +61,8 @@ jobs:
           print("Commerce security runtime qualification required:", required)
           PY
   repository-readiness:
-    needs: [scope, hsm-r02-scope]
-    if: always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.reuse != 'true' && needs.scope.outputs.required != 'false'
+    needs: [scope, hsm-r02-scope, hsm-r03-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r02-scope.outputs.reuse != 'true' && needs.scope.outputs.required != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

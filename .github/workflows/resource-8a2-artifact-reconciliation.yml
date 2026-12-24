@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'contracts/src/**'
+      - '!contracts/src/market/OrderRegistry420.sol'
+      - '!contracts/src/market/ListingRegistry420.sol'
+      - '!contracts/src/market/InventoryReservation420.sol'
       - 'contracts/foundry.toml'
       - 'contracts/config/resource/**'
       - 'scripts/resource-8a2-artifacts.py'
@@ -15,7 +18,15 @@ permissions:
   actions: read
   contents: read
 jobs:
+  hsm-r03-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   content-scope:
+    needs: hsm-r03-scope
+    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true'
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '431072703'

@@ -1,0 +1,100 @@
+name: HSM-R03 exact isolated Market closeout scope
+on:
+  workflow_call:
+    outputs:
+      isolated:
+        value: ${{ jobs.scope.outputs.isolated }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      isolated: ${{ steps.scope.outputs.isolated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Prove exact qualified source and unchanged scoped job definitions
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,os,subprocess,json,hashlib,zipfile
+          def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
+          def api(path):return json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'+path]))
+          candidate='f04c37a7f1f52ee0a12495325470599a4c57028d'
+          baseline='442fbc4aef281e232819795d37ab61f66dba4c0d'
+          owners={".github/workflows/420bet-dice-client.yml":"c77bac990eda3075d19717256b59476cb5b56c03",".github/workflows/420bet-dice-level1.yml":"bc7086039d5e01f71e4a6eeca9ac40aefcf28147",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml":"9ae91d3df3307ed055bad875f60b82fc3eb2ec50",".github/workflows/commerce-security-readiness.yml":"f3e31edabd7ba5399809f4a99c892a86230b0d95",".github/workflows/contracts-hardening.yml":"a1f494ab393c6acde41c4215a7f4ee90f318aef7",".github/workflows/docs-qualify.yml":"3c22ec1b7590146f6c06a5c8362c3e84c03be097",".github/workflows/resource-8a2-artifact-reconciliation.yml":"b3f369d29ff8e734789035438bdb99320851d224",".github/workflows/resource-8a8-capacity-manifest.yml":"bec0bbd0f5d3bc3aed1f182534ef70f031c8d85d",".github/workflows/resource-protocol-audit.yml":"48db5795d834c12625edfd61eb8f4cc281b7119d"}
+          testfiles=['contracts/test/Market420.t.sol','contracts/test/MarketHSMR03.t.sol','contracts/test/MarketPaySettlementAdapter420.t.sol']
+          sources={'contracts/src/market/OrderRegistry420.sol','contracts/src/market/ListingRegistry420.sol','contracts/src/market/InventoryReservation420.sol','contracts/test/MarketHSMR03.t.sol','scripts/commerce/qualify-hsm-r03.py','commerce/qualification/hsm-r03-abi.mjs','.github/workflows/hsm-r03-market.yml'}
+          administrative={'.github/workflows/hsm-r03-hardening.yml','.github/workflows/hsm-r03-ci-control.yml','.github/workflows/hsm-r03-closeout-scope.yml','.github/workflows/hsm-r03-archive.yml','docs/commerce/HSM-ACCEPTANCE.json','docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md','docs/commerce/HSM-R03-MARKET-INTEGRITY.md'}
+          base,head,event=os.environ['BASE'],os.environ['HEAD'],os.environ['EVENT']
+          branch_push=event=='push' and os.environ['REF']=='refs/heads/implementation/hsm-r03-market'
+          isolated=False
+          try:
+              assert all(re.fullmatch('[0-9a-f]{40}',v) for v in (base,head))
+              assert git('rev-parse','HEAD')==head
+              anchor=baseline if branch_push else (git('merge-base',base,head) if event=='pull_request' else base)
+              changed=set(git('diff','--name-only',anchor,head).splitlines())
+              assert changed and sources.issubset(changed)
+              assert all(p in sources or p in administrative or p in owners or p.startswith('qualification/hsm-r03/') for p in changed)
+              git('merge-base','--is-ancestor',candidate,head)
+              for path,blob in owners.items():
+                  assert git('rev-parse',head+':'+path)==blob,path
+              root=pathlib.Path.cwd()
+              closure=set()
+              def include(path):
+                  path=path.resolve()
+                  path.relative_to(root/'contracts')
+                  if path in closure:return
+                  closure.add(path)
+                  for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',path.read_text()):
+                      include(path.parent/imp)
+              for p in testfiles:include(root/p)
+              assert len(closure)==36
+              inputs=sorted(str(p.relative_to(root)) for p in closure)+['contracts/foundry.toml','commerce/src','commerce/web','commerce/package.json','commerce/package-lock.json','commerce/qualification/hsm-r03-abi.mjs','packages/420-sdk','config/genesis-application-decision-2.json','scripts/commerce/qualify-hsm-r03.py','.github/workflows/hsm-r03-market.yml']
+              git('diff','--exit-code',candidate,head,'--',*inputs)
+              original=api('runs/51626782979')
+              assert original['head_sha']==candidate and original['conclusion']=='success'
+              artifact=api('artifacts/17784952749')
+              assert artifact['digest']=='sha256:e4427f14a302375409c27dbe9e744c5e43070b4bedd260a1a0d34e83c16cd041'
+              if not branch_push:
+                  archive=root/'qualification/hsm-r03'
+                  for kind in ('market','hardening'):
+                      d=archive/kind
+                      names=set()
+                      for line in (d/'SHA256SUMS').read_text().splitlines():
+                          digest,name=line.split('  ',1)
+                          assert re.fullmatch('[A-Za-z0-9._-]+',name) and name not in names
+                          names.add(name)
+                          assert hashlib.sha256((d/name).read_bytes()).hexdigest()==digest
+                      assert names=={x.name for x in d.iterdir() if x.name!='SHA256SUMS'}
+                      with zipfile.ZipFile(d/'original.zip') as z:
+                          assert z.testzip() is None
+                          member='qualified-candidate.txt' if kind=='market' else 'qualified-implementation.txt'
+                          assert z.read(member).decode().strip()==candidate
+                      record=json.loads((d/'archive-verification.json').read_text())
+                      run=api('runs/'+str(record['run']))
+                      assert run['conclusion']=='success' and run['head_sha']==record['head_sha']
+                      git('merge-base','--is-ancestor',record['head_sha'],head)
+                  reg=json.loads((root/'docs/commerce/HSM-ACCEPTANCE.json').read_text())
+                  r=next(x for x in reg['milestones'] if x['id']=='HSM-R03')
+                  assert r['qualified_sha']==candidate and r['status']=='CLOSED_ON_VERIFIED_MERGE'
+                  assert r['qualification']['tests']==48 and r['qualification']['failed']==0
+                  assert candidate in (root/'docs/commerce/HSM-R03-MARKET-INTEGRITY.md').read_text()
+                  assert 'HSM-R03' in (root/'docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md').read_text()
+              isolated=True
+              print('Exact HSM-R03 source, owner-workflow blob identities and retained evidence verified.')
+          except (AssertionError,ValueError,OSError,KeyError,subprocess.CalledProcessError) as exc:
+              print('Not isolated, normal qualification remains required:',repr(exc))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:out.write('isolated='+str(isolated).lower()+'\n')
+          PY

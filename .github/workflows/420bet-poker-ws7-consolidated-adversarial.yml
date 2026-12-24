@@ -3,10 +3,14 @@ on:
   pull_request:
     paths:
       - 'contracts/src/**'
+      - '!contracts/src/market/OrderRegistry420.sol'
+      - '!contracts/src/market/ListingRegistry420.sol'
+      - '!contracts/src/market/InventoryReservation420.sol'
       - 'contracts/foundry.toml'
       - 'contracts/remappings.txt'
       - 'contracts/lib/**'
       - 'contracts/test/**'
+      - '!contracts/test/MarketHSMR03.t.sol'
       - 'contracts/test/BetPoker*.t.sol'
       - 'clients/420bet-poker/crypto/**'
       - 'clients/420bet-poker/zkshuffle/**'
@@ -19,7 +23,15 @@ concurrency:
   group: poker-ws7-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 jobs:
+  hsm-r03-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   content-scope:
+    needs: hsm-r03-scope
+    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true'
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '394768134'
@@ -133,7 +145,7 @@ jobs:
           if-no-files-found: error
   consolidated-gate:
     needs: [content-scope, cryptographic-attacks, replay-and-economics]
-    if: always() && needs.content-scope.outputs.required != 'false'
+    if: always() && needs.content-scope.result == 'success' && needs.content-scope.outputs.required != 'false'
     runs-on: ubuntu-latest
     steps:
       - name: Fail closed unless every mandatory attack suite passes

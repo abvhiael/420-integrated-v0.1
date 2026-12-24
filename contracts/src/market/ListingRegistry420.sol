@@ -43,6 +43,7 @@ contract ListingRegistry420 is I420System {
     error InvalidSaleMechanism();
     error InvalidAssetRef();
     error InvalidQuantity();
+    error InvalidPrice();
     error QuantityImmutable();
     error InvalidExpiry();
     error InactivePolicy();
@@ -161,7 +162,9 @@ contract ListingRegistry420 is I420System {
         return listing.seller != address(0)
             && listing.active
             && listing.quantity > 0
-            && (listing.expiresAt == 0 || block.timestamp < listing.expiresAt);
+            && (listing.expiresAt == 0 || block.timestamp < listing.expiresAt)
+            && policyRegistry.policyActive(listing.policyId)
+            && policyRegistry.settlementAdapterActive(listing.settlementAdapterId);
     }
 
     function _publish(bytes32 listingId, Listing memory next) private {
@@ -169,6 +172,7 @@ contract ListingRegistry420 is I420System {
         if (!MarketIds420.isCanonicalSaleMechanism(next.saleMechanism)) revert InvalidSaleMechanism();
         if (next.assetRef == bytes32(0)) revert InvalidAssetRef();
         if (next.quantity == 0) revert InvalidQuantity();
+        if (next.saleMechanism == MarketIds420.SALE_FIXED_PRICE && next.unitPrice == 0) revert InvalidPrice();
         if (next.expiresAt != 0 && next.expiresAt <= block.timestamp) revert InvalidExpiry();
         if (!policyRegistry.policyActive(next.policyId)) revert InactivePolicy();
         if (!policyRegistry.settlementAdapterActive(next.settlementAdapterId)) revert InactiveSettlementAdapter();

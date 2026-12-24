@@ -16,6 +16,7 @@ import (
  "net/http/httptest"
  "net/url"
  "os"
+ "os/exec"
  "path/filepath"
  "strconv"
  "strings"
@@ -248,7 +249,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  }))
  provider.TLS=&tls.Config{MinVersion:tls.VersionTLS13,Certificates:[]tls.Certificate{managed.cert(t,authorityServerID,false)},ClientAuth:tls.RequireAndVerifyClientCert,ClientCAs:managed.roots};provider.StartTLS();defer provider.Close()
  listener,e:=net.Listen("tcp","127.0.0.1:0");if e!=nil{t.Fatal(e)};defer listener.Close()
- cfg:=r03PublicConfig(t);cfg.Mode="operational";cfg.TLSCertificate=scp;cfg.TLSKey=skp;cfg.Origin="https://"+listener.Addr().String()
+ cfg:=r03PublicConfig(t);if assetDir:=os.Getenv("COMP_R12_PUBLIC");assetDir!=""{cfg.PublicDirectory=assetDir};cfg.Mode="operational";cfg.TLSCertificate=scp;cfg.TLSKey=skp;cfg.Origin="https://"+listener.Addr().String()
  cfg.Operational=&R03OperationalConfig{Scope:pg.scope,CanonicalServices:serviceTrust,Managed:R03Provider{Origin:managed.server.URL,Issuer:managed.config.Issuer,Audience:managed.config.Audience,ClientIdentity:managed.config.ClientIdentity,ServerIdentity:managed.config.ServerIdentity,CAFile:caPath,CertificateFile:mcp,KeyFile:mkp,MinimumGeneration:1},
  Authority:R03Provider{Origin:provider.URL,Issuer:"r03-authority",Audience:"r03-runtime",ClientIdentity:authorityClientID,ServerIdentity:authorityServerID,CAFile:caPath,CertificateFile:acp,KeyFile:akp,MinimumGeneration:1},
  DatabaseHost:u.Hostname(),ManifestAudience:"doobr",PolicyKeyID:"managed-1",PolicyPublicKey:k.PublicKey,ReviewerKeyID:"reviewer-1",ReviewerPublicKey:reviewerPub,ReceiptIssuer:"420Compliance",ReceiptKeyID:"receipt-1",ReceiptPublicKey:receiptPub,RecoveryDSNFile:dsnPath,RecoveryIssuer:"recovery-fixture",RecoveryPublicKey:recoveryPub,RecoveryGeneration:2,PublicGuidanceHost:"compliance.example",PollSeconds:2,Sources:[]SourcePolicy{{ID:"fixture-source",URL:"https://example.invalid/official",Host:"example.invalid",MaxBytes:1024,MinInterval:time.Minute,AllowArchive:true}}}
@@ -383,6 +384,11 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  retention.OwnerSignature=ed25519.Sign(ownerKey,c075PolicyBytes(retention));retention.ReviewerSignature=ed25519.Sign(privacyKey,c075PolicyBytes(retention))
  if e=InstallC075RetentionPolicy(ctx,pg.admin,fence.Scope,retention,C075SignedPolicies{Owners:map[string]ed25519.PublicKey{"owner-a":ownerPub},Reviewers:map[string]ed25519.PublicKey{"privacy-reviewer":privacyPub}});e!=nil{t.Fatal("signed retention fixture",e)}
  want(invoke("POST","/api/v1/auditor/evidence","Auditor",auditToken,auditRequest),200)
+ if browser:=os.Getenv("COMP_R12_BROWSER");browser!=""&&!supplement&&!policyMode{
+  // Exercise the actual operational handler and protected DB, without starting unrelated workers.
+  srv:=&http.Server{Handler:r,TLSConfig:&tls.Config{MinVersion:tls.VersionTLS13},ReadHeaderTimeout:5*time.Second};done:=make(chan error,1);go func(){done<-srv.ServeTLS(listener,scp,skp)}();defer srv.Close()
+  cmd:=exec.Command("node",browser);cmd.Env=append(os.Environ(),"R12_ORIGIN="+cfg.Origin,"R12_AUTHOR="+authorToken,"R12_REVIEW="+reviewToken,"R12_OPERATOR="+operatorToken,"R12_AUDITOR="+auditToken);output,err:=cmd.CombinedOutput();t.Log(string(output));if err!=nil{t.Fatal("browser qualification",err)};return
+ }
  var stored string;if e=pg.admin.QueryRowContext(ctx,"SELECT document::text FROM compliance_author_versions WHERE draft_id='draft1'").Scan(&stored);e!=nil||strings.Contains(stored,"fixture citation")||!strings.Contains(stored,"ciphertext"){t.Fatal("unprotected private draft",e)}
  if e=pg.admin.QueryRowContext(ctx,"SELECT purpose FROM compliance_auditor_access WHERE evidence_id='evidence-a'").Scan(&stored);e!=nil||strings.Contains(stored,"LEGAL_AUDIT"){t.Fatal("unprotected audit log",e)}
  for _,m:=range []int32{1,2,3,4,5,6}{mode.Store(m);want(invoke("GET","/health/ready","","",nil),503)}

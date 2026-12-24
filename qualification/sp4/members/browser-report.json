@@ -1,0 +1,60 @@
+{
+  "commit": "4afc08987a79216b44582ada6dc6b5ea10cda0a4",
+  "chromium": "141.0.7390.37",
+  "results": [
+    {
+      "scenario": "offline bidding refresh and settings / manual order 1440",
+      "phase": "bidding",
+      "hand": 1,
+      "version": 0,
+      "status": "PASS"
+    },
+    {
+      "scenario": "offline mid-trick refresh",
+      "phase": "playing",
+      "hand": 1,
+      "version": 10,
+      "status": "PASS"
+    },
+    {
+      "scenario": "offline hand-settlement refresh",
+      "phase": "hand-complete",
+      "hand": 1,
+      "version": 56,
+      "status": "PASS"
+    },
+    {
+      "scenario": "offline match-completion refresh",
+      "phase": "match-complete",
+      "hand": 16,
+      "version": 911,
+      "status": "PASS"
+    },
+    {
+      "scenario": "complete actual offline match",
+      "status": "PASS",
+      "hands": 16,
+      "scores": [
+        5,
+        557
+      ],
+      "winnerTeam": 1,
+      "version": 911
+    },
+    {
+      "scenario": "offline bidding refresh and settings / manual order 390",
+      "phase": "bidding",
+      "hand": 1,
+      "version": 3,
+      "status": "PASS"
+    },
+    {
+      "scenario": "offline bidding refresh and settings / manual order 320",
+      "phase": "bidding",
+      "hand": 1,
+      "version": 3,
+      "status": "PASS"
+    }
+  ],
+  "unexpectedBackendRequests": []
+}

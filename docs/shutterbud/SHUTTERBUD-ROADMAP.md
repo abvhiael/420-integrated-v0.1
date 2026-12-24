@@ -1,6 +1,6 @@
 # ShutterBud canonical roadmap
 
-Revision 1; SB-01 through SB-06 closure 2026-12-23; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
+Revision 1; SB-01 through SB-07 closure 2026-12-23; preserves the December 22 22-stage sequence. No milestone is closed without matching qualification evidence and authorized integration.
 
 | Phase | Scope | State |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Revision 1; SB-01 through SB-06 closure 2026-12-23; preserves the December 22 22
 | SB-04 | Persistence and social graph | CLOSED — qualified, archived and integrated (restricted service) |
 | SB-05 | Photography and publishing | CLOSED — qualified, archived and integrated (restricted service) |
 | SB-06 | Stories and Reels | CLOSED — qualified, archived and integrated (restricted service) |
-| SB-07 | 420Media and 420Storage | Pending |
+| SB-07 | 420Media and 420Storage | CLOSED — qualified canonical repository integration, archived and integrated |
 | SB-08 | Feeds, discovery and communication | Pending |
 | SB-09 | Attention economy and economic contract specification | Pending |
 | SB-10 | Creator contribution rewards | Pending |
@@ -27,7 +27,7 @@ Revision 1; SB-01 through SB-06 closure 2026-12-23; preserves the December 22 22
 | SB-21 | Operational testnet deployment and qualification | Pending |
 | SB-22 | Post-Genesis production launch | Pending |
 
-SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-07 is the next implementation milestone. SB-01 exact-head evidence: ../../qualification/sb01/; run 51435523998.
+SB-20 is repository qualification only. SB-21 requires real deployed testnet services/contracts, Wallet authorization, funded fixture campaigns, recovery and verified receipts; mocks cannot satisfy it. SB-22 requires Genesis, approved production registration, legal/privacy/advertising and jurisdictional approvals, funded campaigns, Wallet qualification, signed distribution releases, monitoring and rollback, and archived evidence. No finance or external activation until relevant implementation and operational gates pass. SB-08 is the next implementation milestone. SB-01 exact-head evidence: ../../qualification/sb01/; run 51435523998.
 
 SB-02 evidence: ../../qualification/sb02/; initial run 51440051010 (partial success, browser failed), corrective run 51441496099 (60/60 browser combinations), independent archive run 51442436701 (success).
 
@@ -38,3 +38,5 @@ SB-04 evidence: ../../qualification/sb04/; run 51447506255 (three named tests pa
 SB-05 evidence: ../../qualification/sb05/; run 51454137281 (initial partial pass, restriction failure), run 51454856467 (corrective backend and SB-04 regression passed, mobile browser overflow failed), run 51456380883 (authenticated Chromium and four widths passed). All original artifacts retained, verified readback; backend unchanged by final CSS correction. Canonical media/storage, operational infrastructure and activation remain separate gates.
 
 SB-06 evidence: ../../qualification/sb06/; initial run 51459601697 failed caption validation; run 51462045150 passed backend and affected SB-05 regression but failed browser string polling under CSP; run 51469397211 failed separate API-client hostname resolution at final CSP-header assertion; run 51469870606 passed actual authenticated Chromium playback and responsive layouts, with application source unchanged from qualified backend. All five original artifacts retained and independently verified. SB-07 remains canonical Media/Storage and stronger decoder isolation; no operational activation claimed.
+
+SB-07 evidence: ../../qualification/sb07/; run 51473784331 passed scoped shared Media authority/lifecycle, actual canonical provider integration, SB-05/SB-06 regressions and restricted-mode authenticated Chromium regression. Original engine and browser artifacts permanently retained and independently verified. Canonical-mode service composition, live issuer/Wallet/Storage provisioning, approved production scanning and decoder isolation, canonical-mode browser end-to-end and live retirement/recovery remain SB-21 operational acceptance gates. No live activation; two-rendition delivery, not HLS/DASH.

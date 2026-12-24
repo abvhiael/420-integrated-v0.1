@@ -1,6 +1,6 @@
 # SB-07 — Canonical Media and Storage
 
-Implementation candidate; qualification and acceptance are pending. This is not a live network activation.
+CLOSED — repository qualification and integration (2026-12-23 local; 2026-12-24 UTC CI). This is not a live network activation.
 
 ## Boundaries
 - Canonical mode is explicitly enabled by the operator with EnableCanonicalMedia; activation refuses legacy published/scheduled post images or published/expired visual frames. It is sticky and runtime grants cannot change it.
@@ -15,4 +15,8 @@ Migration 005 preserves the previous migration ledger. The owner stages normaliz
 Withdrawal is immediate when the frame is removed, including expiry and account lifecycle removal. Retirement is separate and requires a verified canonical completion/accounting release before the authoritative provider runtime reclaims capacity. Normalized local frame copies remain bounded by the existing local limits until frame removal; canonical delivery does not fall back to those copies. Profile avatar/banner storage and caption text are not migrated by this publication-media lifecycle.
 
 ## Qualification
-The scoped workflow uses real PostgreSQL, actual 420ID authentication, a local TLS Media issuer and the real Storage provider transport and file runtime against explicit chain-state and Rights fixtures. It exercises ownership, forged placement, scanner rejection, readiness, interrupted ingestion and restart, retrieval, derivative integrity, video variants, withdrawal and capacity reclamation. It does not establish live chain state or fund agreements. Directly affected publishing/visual and shared Media unit regression tests are included; unrelated application and resource suites are excluded. Final evidence, acceptance and merge must follow verified results.
+The scoped workflow uses real PostgreSQL, actual 420ID authentication, a local TLS Media issuer and the real Storage provider transport and file runtime against explicit chain-state and Rights fixtures. It exercises ownership, forged placement, scanner rejection, readiness, interrupted ingestion and restart, retrieval, derivative integrity, video variants, withdrawal and capacity reclamation. It does not establish live chain state or fund agreements. Directly affected publishing/visual and shared Media unit regression tests are included; unrelated application and resource suites are excluded. Final evidence is archived and independently verified; acceptance is recorded in the canonical register.
+
+## Final qualification
+
+Qualified head 82cf18ec18bc116d7f610f42282a8c090d991a3d; workflow 51473784331 completed successfully. Actual canonical integration and both affected lifecycle regressions passed. Chromium regression exercised the existing restricted-mode authenticated visual UI, not the canonical-mode journal and quality switches. Shared Media tests passed; no matching standalone ShutterBud unit test was selected. Evidence retained at ../../qualification/sb07/ (original engine and browser ZIPs, 10 verified member checksums, independent repository-byte SHA-256 verification). The operational dependencies listed above, production decoder isolation and canonical-mode end-to-end browser qualification remain testnet gates, not repository acceptance claims.

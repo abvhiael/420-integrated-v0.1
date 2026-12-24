@@ -66,6 +66,11 @@ func main() {
  }
  var devices *notifyruntime.SmokeDevices
  if path:=os.Getenv("NOTIFICATIONS_SMOKESIGNALS_DEVICES_CONFIG");path!=""{st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe native device config")};raw,e:=os.ReadFile(path);var cfg notifyruntime.SmokeDeviceConfig;if e!=nil||json.Unmarshal(raw,&cfg)!=nil{log.Fatal("invalid native device config")};devices,e=notifyruntime.OpenSmokeDevices(cfg,nil);if e!=nil{log.Fatal("native device registry unavailable")};defer devices.Close();if service.ConfigureSmokeSignalsDevices(devices)!=nil{log.Fatal("native device route unavailable")}}
+ if path:=os.Getenv("NOTIFICATIONS_SHUTTERBUD_CONFIG");path!=""{
+  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe ShutterBud notice configuration")}
+  raw,e:=os.ReadFile(path);var c notifyruntime.ShutterBudNoticeConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil{log.Fatal("invalid ShutterBud notice configuration")}
+  h,e:=notifyruntime.NewShutterBudNoticeHandler(c,nil);if e!=nil||service.ConfigureShutterBudNotice(h)!=nil{log.Fatal("ShutterBud notice configuration rejected")}
+ }
  if path:=os.Getenv("NOTIFICATIONS_SMOKESIGNALS_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("SmokeSignals notice config requires owner-only regular file")}
   raw,e:=os.ReadFile(path);if e!=nil{log.Fatal("SmokeSignals notice config unavailable")};var c notifyruntime.SmokeNoticeConfig

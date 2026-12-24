@@ -1,0 +1,10 @@
+# SB-08 — Social experience and communication
+
+Status: implementation candidate; qualification required before acceptance.
+
+- Chronological and following feeds; opt-in interest-ranked discovery, public Viewfinder and hashtag search, account search and recent public-gallery trends. Feed snapshots freeze order for 15 minutes and recheck visibility, mute, block, follow and filter state on every page; changing preferences invalidates snapshots. No private or draft indexing.
+- Explicit ecosystem queries use canonical 420Search over configured HTTPS. Results must pass public Genesis admission and result validation. No user profile or graph data forwarded; sponsored placements excluded.
+- Private sharing uses an approved current Messenger conversation and checks both participants can access a published post. Device-local encryption protects the reference; opening it rechecks post permissions. Canonical Wallet authorization remains mandatory. Messenger owner uses separate app scope, storage domain and context journal; no app-held user signing key.
+- Notifications: transactional event/outbox, duplicate suppression, current source approval, independent in-app/push/email preferences, bounded retries, generic payload, signed provider and service receipts. Email path goes through the actual 420Mail queue and durable store with Mail-owned verified destination and consent; retries cannot switch destinations. No direct SMTP or unverified address.
+- SB-08 database migration preserves the prior migration chain. Restricted runtime remains default. Explicit approved owner configuration, live credentials, device routes, Mail identity/consent directory and actual Wallet/transport provisioning remain operational gates, not activated by this candidate.
+- Qualification: actual PostgreSQL and scoped 420ID sessions, signed local HTTPS owner fixtures, Mail durable-store recovery, canonical local Messenger contracts, directly affected publication/visual regression, and authenticated Chromium feed and preference interactions. No unrelated resource or application suites.

@@ -1,0 +1,126 @@
+name: SB-08 ShutterBud social experience and communication
+on:
+  push:
+    branches: ['feature/shutterbud-sb08']
+    paths:
+      - 'services/shutterbud/**'
+      - 'cmd/shutterbud/**'
+      - 'services/420id/sb08*'
+      - 'shutterbud/qualification/sb08-browser.py'
+      - 'services/420bnb/messenger_shutterbud.py'
+      - 'services/420bnb/messenger_service.py'
+      - 'services/420bnb/tests/sb08_messenger_evm.py'
+      - 'mail/shutterbud_notice*'
+      - 'mail/store.go'
+      - 'mail/http.go'
+      - 'notifications/runtime/sb08.go'
+      - 'notifications/runtime/service.go'
+      - 'notifications/cmd/notifications420/main.go'
+      - '.github/workflows/sb08-experience.yml'
+permissions:
+  contents: read
+jobs:
+  experience:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Disposable database and evidence directories
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code 4c6aae30deab44e1d3f98eb35b967f5fd690facb HEAD -- services/shutterbud/schema.sql services/shutterbud/migrations/002_social.sql services/shutterbud/migrations/003_publishing.sql services/shutterbud/migrations/004_visual.sql services/shutterbud/migrations/005_canonical_media.sql
+          mkdir -p "$RUNNER_TEMP/sb08-engine" "$RUNNER_TEMP/sb08-browser"
+          git rev-parse HEAD > "$RUNNER_TEMP/sb08-engine/HEAD"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+      - name: Scoped Mail delivery, runtime builds and syntax checks
+        run: |
+          set -euo pipefail
+          go test -race -count=1 -v ./mail -run '^TestSB08ShutterBudMailDelivery$' | tee "$RUNNER_TEMP/sb08-engine/mail.txt"
+          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
+          go build -o "$RUNNER_TEMP/notifications420" ./notifications/cmd/notifications420
+          for f in account feed messenger; do node --check "services/shutterbud/$f.mjs"; done
+          python -m py_compile services/420bnb/messenger_service.py services/420bnb/messenger_shutterbud.py services/420bnb/tests/sb08_messenger_evm.py
+      - name: Real account-scoped feed, search and delivery recovery integration
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSB08ActualSocialExperience$' | tee "$RUNNER_TEMP/sb08-engine/experience.txt"
+      - name: Directly affected publication and visual lifecycle regression
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          for test in TestSB05ActualPublishing TestSB06ActualVisualLifecycle; do
+            psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "DROP DATABASE shutterbud"
+            psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+            go test -race -tags account420_integration -count=1 -v -timeout 6m ./services/420id -run "^$test$" | tee "$RUNNER_TEMP/sb08-engine/$test.txt"
+          done
+      - name: Canonical Messenger owner and local contract lifecycle
+        run: |
+          set -euo pipefail
+          python -m pip install -r services/420bnb/requirements-messenger.txt 'eth-tester[py-evm]==0.14.0b1'
+          npm install --prefix "$RUNNER_TEMP/solidity" --ignore-scripts solc@0.8.24
+          NODE_PATH="$RUNNER_TEMP/solidity/node_modules" node services/420bnb/tests/r15_compile.cjs "$RUNNER_TEMP/bytecode"
+          PYTHONPATH=services/420bnb:services/420bnb/tests python -u services/420bnb/tests/sb08_messenger_evm.py "$RUNNER_TEMP/bytecode" | tee "$RUNNER_TEMP/sb08-engine/messenger.txt"
+      - name: Hash engine evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sb08-engine"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb08-engine-${{ github.sha }}
+          path: ${{ runner.temp }}/sb08-engine
+          if-no-files-found: error
+      - name: Install Chromium for affected experience
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Actual authenticated browser experience
+        run: |
+          set -euo pipefail
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "DROP DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          export SB08_BROWSER_EVIDENCE="$RUNNER_TEMP/sb08-browser"
+          git rev-parse HEAD > "$SB08_BROWSER_EVIDENCE/HEAD"
+          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSB08ChromiumExperience$' | tee "$SB08_BROWSER_EVIDENCE/browser.txt"
+          (cd "$SB08_BROWSER_EVIDENCE" && sha256sum HEAD browser.txt browser.json layout.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb08-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/sb08-browser
+          if-no-files-found: warn

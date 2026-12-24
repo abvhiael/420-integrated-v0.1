@@ -398,3 +398,16 @@ async def receive_smoke_signals(request:Request):
         return await run_in_threadpool(receive,request.headers,bytes(raw))
     except Exception:
         raise HTTPException(403,"COMMUNICATION_REJECTED") from None
+
+@app.post("/v1/shutterbud/communication")
+async def receive_shutterbud(request:Request):
+    from starlette.concurrency import run_in_threadpool
+    from messenger_shutterbud import receive
+    try:
+        raw=bytearray()
+        async for chunk in request.stream():
+            raw.extend(chunk)
+            need(len(raw)<=65536)
+        return await run_in_threadpool(receive,request.headers,bytes(raw))
+    except Exception:
+        raise HTTPException(403,"COMMUNICATION_REJECTED") from None

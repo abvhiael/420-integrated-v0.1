@@ -33,3 +33,16 @@ GRANT SELECT,INSERT ON shutterbud.canonical_media TO shutterbud_runtime;
 GRANT UPDATE(staged,target_hash,asset,plan,commitment,stage,withdrawn) ON shutterbud.canonical_media TO shutterbud_runtime;
 REVOKE EXECUTE ON FUNCTION shutterbud.withdraw_canonical_frame() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION shutterbud.withdraw_canonical_frame() TO shutterbud_runtime;
+
+GRANT SELECT,INSERT,DELETE ON shutterbud.feed_preferences,shutterbud.feed_snapshots,shutterbud.notice_preferences,shutterbud.notice_events TO shutterbud_runtime;
+GRANT UPDATE(personalized,interests,excluded,hidden,revision) ON shutterbud.feed_preferences TO shutterbud_runtime;
+GRANT UPDATE(in_app,push,email) ON shutterbud.notice_preferences TO shutterbud_runtime;
+GRANT UPDATE(read_at) ON shutterbud.notice_events TO shutterbud_runtime;
+GRANT SELECT,INSERT ON shutterbud.notice_delivery TO shutterbud_runtime;
+GRANT UPDATE(status,attempts,next_attempt) ON shutterbud.notice_delivery TO shutterbud_runtime;
+GRANT SELECT,INSERT ON shutterbud.dm_preferences,shutterbud.dm_contexts,shutterbud.dm_rate TO shutterbud_runtime;
+GRANT UPDATE(mode) ON shutterbud.dm_preferences TO shutterbud_runtime;
+GRANT UPDATE(state) ON shutterbud.dm_contexts TO shutterbud_runtime;
+GRANT UPDATE(hour,attempts) ON shutterbud.dm_rate TO shutterbud_runtime;
+REVOKE EXECUTE ON FUNCTION shutterbud.notice_current(text,text,text,uuid),shutterbud.queue_notice(text,text,text,uuid),shutterbud.notice_trigger() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION shutterbud.notice_current(text,text,text,uuid),shutterbud.queue_notice(text,text,text,uuid),shutterbud.notice_trigger() TO shutterbud_runtime;

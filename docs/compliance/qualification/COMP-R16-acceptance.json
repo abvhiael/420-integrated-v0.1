@@ -1,0 +1,53 @@
+{
+  "schema": "420compliance-comp-r16-acceptance/v1",
+  "milestone": "COMP-R16",
+  "status": "QUALIFICATION_PENDING",
+  "baseline": "3c04f71ab09ad77e11839e855824518041d36f10",
+  "prior_evidence_archive": "93622f2dab97005d90d7420c43ea24e159c3afb8",
+  "criteria": [
+    {
+      "id": "R16-Q01",
+      "criterion": "Reconcile all COMP-R01–R15 criteria and findings",
+      "result": "PENDING"
+    },
+    {
+      "id": "R16-Q02",
+      "criterion": "Preserve earlier qualification and independently verify source correspondence",
+      "result": "PENDING"
+    },
+    {
+      "id": "R16-Q03",
+      "criterion": "Freeze exact implementation, code, dependencies, schemas and accepted release artifacts",
+      "result": "PENDING"
+    },
+    {
+      "id": "R16-Q04",
+      "criterion": "Native local physical backup/WAL recovery and stale-generation denial",
+      "result": "PENDING"
+    },
+    {
+      "id": "R16-Q05",
+      "criterion": "Reconcile C08.6 original certificate and historical exceptions",
+      "result": "PENDING"
+    },
+    {
+      "id": "R16-Q06",
+      "criterion": "Reconcile unchanged C09/C10 gates",
+      "result": "PENDING"
+    },
+    {
+      "id": "R16-Q07",
+      "criterion": "Archive original evidence and independently verify repository readback",
+      "result": "PENDING"
+    },
+    {
+      "id": "R16-Q08",
+      "criterion": "Verify merge and formal repository remediation closure",
+      "result": "PENDING"
+    }
+  ],
+  "production_enabled": false,
+  "release_permission": false,
+  "external_c09_c10": "OPEN",
+  "historical_standalone_certificates": "NOT_VERIFIED"
+}

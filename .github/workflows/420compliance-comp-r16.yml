@@ -1,0 +1,284 @@
+name: 420Compliance COMP-R16 final repository freeze
+on:
+  push:
+    branches: ['implementation/comp-r16-final-freeze']
+    paths:
+      - 'tools/compliance-final-freeze/**'
+      - 'services/complianceauth/r16_physical_recovery_test.go'
+      - '.github/workflows/420compliance-comp-r16.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: comp-r16-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMP_R16_OUT: /tmp/comp-r16-freeze
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 93622f2dab97005d90d7420c43ea24e159c3afb8
+          path: retained-evidence
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            qualification/1ba275fcf1e862dafd0ab0191bb2a2089e5386ee/comp-r05
+            qualification/222a460515d0e216cf9119ba0cfc899cb639341f/comp-r02-browser
+            qualification/222a460515d0e216cf9119ba0cfc899cb639341f/comp-r02-historical-recovery
+            qualification/2630049e7e4e1f90154b837689f93694540b4dc8/comp-r02-go
+            qualification/386d88b425628d90b0d202472aec2a0e16e55e61/comp-r07
+            qualification/4858fa5dd97f05c15fed1e608c99d83480051c25/comp-r01-reconciliation
+            qualification/5b1d75057283b468cc4160de2c80667b5bc7f980/comp-r06
+            qualification/76f1dcd97a10b6893a3b289970aa92944249c364/comp-r11
+            qualification/97dfe03002c40ac3faf180e5be8b48819d9ec51f/comp-r01
+            qualification/aeebcdf9b96160d6d257b675fe1b5d102a8d6e89/comp-r03-supplement
+            qualification/bfc4b5a9650ec281c0fc8167a4c5fead49eaf58d/comp-r09
+            qualification/c6f7a29f03327adb71b3a0bfbc9aa27c07b895a0/comp-r04
+            qualification/comp-r12
+            qualification/comp-r13
+            qualification/comp-r14
+            qualification/comp-r15
+            qualification/d8765540ca08380e06313c355ce8816f0cef4e6f/comp-r03
+            qualification/dda5b9e1d5aa631e3a202b1757c4d7fb6e4aabfa/comp-r01-exact-inventory
+            qualification/f62ed30913e5efccd9967ea82f05992d1125b9ac/comp-r10
+            qualification/f99528217823715217d2bb11bd09f419250ab0e4/comp-r08
+      - name: Fetch exact retained release and unified qualification trees
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$COMP_R16_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R16_OUT/checkout.txt"
+          git fetch --no-tags --depth=1 --filter=blob:none origin 3150a390d5e4a6d237335d702d971f239cffedda 60af41e8c5728ca6114a90c44dfcce16adcfe76b e862e45e680b1f710a5c96ee7807242f450898bc
+      - name: Reconcile all original criteria, verify retained archives and freeze exact inputs
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/compliance-final-freeze/verify.py
+          python3 tools/compliance-final-freeze/verify.py --source . --archive retained-evidence --out "$COMP_R16_OUT" --repo "$GITHUB_REPOSITORY" | tee "$COMP_R16_OUT/freeze.log"
+      - name: Seal freeze evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R16_OUT"
+          cd "$COMP_R16_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r16-freeze-${{ github.sha }}
+          path: /tmp/comp-r16-freeze/
+          if-no-files-found: error
+          retention-days: 30
+  physical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      recovery:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R16_OUT: /tmp/comp-r16-physical
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+      COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-app-ca.crt&connect_timeout=5'
+      COMP_R03_RECOVERY_POSTGRES_DSN: 'postgres://compliance_test:compliance_test@127.0.0.1:5433/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-recovery-ca.crt&connect_timeout=5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact candidate and checksummed toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R16_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R16_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth cmd/420compliance cmd/420compliance-recover go.mod go.sum .github/workflows/420compliance-comp-r16.yml > "$COMP_R16_OUT/source-tree.txt"
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.5.linux-amd64.tar.gz -o /tmp/r03-go.tar.gz
+          printf '%s  %s\n' '174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91' /tmp/r03-go.tar.gz | sha256sum -c -
+          mkdir /tmp/r03-toolchain
+          tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
+          echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
+      - name: Separate certificate-verified disposable PostgreSQL primaries
+        env:
+          PG_APPLICATION: ${{ job.services.postgres.id }}
+          PG_RECOVERY: ${{ job.services.recovery.id }}
+        run: |
+          set -euo pipefail
+          for pair in "app:$PG_APPLICATION" "recovery:$PG_RECOVERY"; do
+            name="${pair%%:*}"; service="${pair#*:}"
+            openssl req -x509 -newkey rsa:2048 -nodes -keyout "/tmp/r03-$name-server.key" -out "/tmp/r03-$name-ca.crt" -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+            docker cp "/tmp/r03-$name-server.key" "$service:/var/lib/postgresql/data/server.key"
+            docker cp "/tmp/r03-$name-ca.crt" "$service:/var/lib/postgresql/data/server.crt"
+            docker exec --user root "$service" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+            docker exec --user root "$service" chmod 600 /var/lib/postgresql/data/server.key
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
+            for attempt in 1 2 3 4 5; do
+              if docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then break; fi
+              sleep 1
+            done
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SELECT system_identifier FROM pg_control_system()' >> "$COMP_R16_OUT/cluster-identifiers.txt"
+          done
+          test "$(sort -u "$COMP_R16_OUT/cluster-identifiers.txt" | wc -l)" -eq 2
+      - name: Prepare disposable physical replication and native PostgreSQL 16 tools
+        env:
+          PG_APPLICATION: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          if ! test -x /usr/lib/postgresql/16/bin/pg_ctl || ! test -x /usr/lib/postgresql/16/bin/pg_verifybackup; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends postgresql-16 postgresql-client-16
+          fi
+          /usr/lib/postgresql/16/bin/pg_basebackup --version > "$COMP_R16_OUT/native-physical-tools.txt"
+          /usr/lib/postgresql/16/bin/pg_receivewal --version >> "$COMP_R16_OUT/native-physical-tools.txt"
+          /usr/lib/postgresql/16/bin/pg_ctl --version >> "$COMP_R16_OUT/native-physical-tools.txt"
+          grep -c '16\.' "$COMP_R16_OUT/native-physical-tools.txt" | grep -qx 3
+          docker exec --user postgres "$PG_APPLICATION" sh -ec 'printf "\nhostssl replication compliance_test 0.0.0.0/0 scram-sha-256\n" >> "$PGDATA/pg_hba.conf"'
+          docker exec --user postgres "$PG_APPLICATION" psql -v ON_ERROR_STOP=1 -U compliance_test -d compliance_test -c "SELECT pg_reload_conf()"
+      - name: Qualify native physical recovery and stale witness denial only
+        run: |
+          set -euo pipefail
+          profile=services/complianceauth/deploy/strict-postgres.mod
+          go mod verify -modfile="$profile"
+          go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=8m ./services/complianceauth -run '^TestR16PhysicalRestoreFence$' | tee "$COMP_R16_OUT/test-results.jsonl"
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["COMP_R16_OUT"])
+          ev=[json.loads(x) for x in (p/"test-results.jsonl").read_text().splitlines()]
+          assert any(x.get("Action")=="pass" and x.get("Test")=="TestR16PhysicalRestoreFence" for x in ev)
+          assert not any(x.get("Action") in {"fail","skip","build-fail"} for x in ev)
+          d=json.loads((p/"physical-recovery.json").read_text())
+          assert all(d[k] is True for k in ["backup_verified","promoted","stale_serving_denied","stale_write_denied","uncommitted_absent","after_target_absent"])
+          PY
+      - name: Seal native recovery evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R16_OUT"
+          cd "$COMP_R16_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r16-physical-${{ github.sha }}
+          path: /tmp/comp-r16-physical/
+          if-no-files-found: error
+          retention-days: 30
+
+  archive:
+    needs: [freeze,physical]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      FREEZE_RESULT: ${{ needs.freeze.result }}
+      PHYSICAL_RESULT: ${{ needs.physical.result }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+          sparse-checkout: |
+            qualification/comp-r16
+      - name: Permanently preserve both original R16 artifacts and verify remote readback
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile
+          root=pathlib.Path("qualification/comp-r16")
+          root.mkdir(parents=True,exist_ok=True)
+          repo=os.environ["REPO"];run=int(os.environ["GITHUB_RUN_ID"]);head=os.environ["GITHUB_SHA"]
+          def api(path):return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+path]))
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          meta=api(f"actions/runs/{run}")
+          assert meta["head_sha"]==head
+          records=[]
+          for lane in ["freeze","physical"]:
+              result=os.environ[lane.upper()+"_RESULT"]
+              name=f"comp-r16-{lane}-{head}"
+              found=[x for x in api(f"actions/runs/{run}/artifacts")["artifacts"] if x["name"]==name and not x["expired"]]
+              assert len(found)==1,lane
+              a=found[0];aid=a["id"]
+              data=subprocess.check_output(["gh","api",f"repos/{repo}/actions/artifacts/{aid}/zip"])
+              assert a["digest"]=="sha256:"+sha(data) and a["size_in_bytes"]==len(data)
+              path=root/f"{run}-{lane}.zip"
+              if path.exists():assert path.read_bytes()==data
+              else:path.write_bytes(data)
+              with zipfile.ZipFile(path) as z:
+                  checks={}
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      h,n=line.split(maxsplit=1);n=n.lstrip("*").removeprefix("./")
+                      assert n not in checks and "/" not in n and n not in {"SHA256SUMS",".",".."}
+                      assert sha(z.read(n))==h,(lane,n)
+                      checks[n]=h
+                  assert set(checks)=={n for n in z.namelist() if not n.endswith("/") and n!="SHA256SUMS"}
+                  details={}
+                  if result=="success":
+                      assert z.read("checkout.txt").decode().splitlines()[0]==head
+                      if lane=="freeze":
+                          details=json.loads(z.read("summary.json"))
+                          assert details["milestones"]==15 and details["criteria"]==172 and details["canonical_gates_open"]==18 and not details["production_enabled"]
+                      else:
+                          details=json.loads(z.read("physical-recovery.json"))
+                          assert all(details[k] is True for k in ["backup_verified","promoted","stale_serving_denied","stale_write_denied","uncommitted_absent","after_target_absent"])
+                  records.append(dict(lane=lane,run=run,artifact=aid,source=head,conclusion=result,path=path.name,sha256=sha(data),bytes=len(data),git_blob=subprocess.check_output(["git","hash-object",str(path)],text=True).strip(),internal_checksums=len(checks),details=details))
+          manifest={"scope":"COMP-R16 exact-source freeze and separate physical recovery qualification; original failure evidence preserved","candidate":head,"prior_evidence":"93622f2dab97005d90d7420c43ea24e159c3afb8","artifacts":records,"qualified":all(x["conclusion"]=="success" for x in records),"production_enabled":False}
+          p=root/f"{run}-manifest.json"
+          p.write_text(json.dumps(manifest,indent=2)+"\n")
+          print(json.dumps(manifest,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/comp-r16
+          git commit -m 'evidence(compliance): retain original COMP-R16 final freeze and physical qualification [skip ci]'
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin qualification-evidence
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path("qualification/comp-r16")
+          m=json.loads(subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/(os.environ["GITHUB_RUN_ID"]+"-manifest.json"))]))
+          for a in m["artifacts"]:
+              b=subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/a["path"])])
+              assert len(b)==a["bytes"] and hashlib.sha256(b).hexdigest()==a["sha256"]
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()==a["git_blob"]
+          print("COMP_R16_INDEPENDENT_ARCHIVE_READBACK_PASS")
+          PY

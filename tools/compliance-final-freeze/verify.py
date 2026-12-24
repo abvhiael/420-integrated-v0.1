@@ -174,8 +174,8 @@ def verify_archives(archive, out):
                     require(info["bytes"]==v["bytes"] and info["internal_checksums"]==v["internal_checksums"],"split ZIP manifest mismatch")
                     outer_expected[str(p.parent/(str(v["run"])+".zip"))]=v["sha256"]
                     write(out,"release-"+str(v["run"])+".json",info)
-            elif "file" in v:
-                target=str(p.parent/v["file"])
+            elif "file" in v or "path" in v:
+                target=str(p.parent/(v.get("file") or v["path"]))
                 if target in checked:
                     require(checked[target]==v["sha256"],"archive manifest ZIP mismatch")
                     if "git_blob" in v:
@@ -186,7 +186,8 @@ def verify_archives(archive, out):
     results=[]
     for n in files:
         if n.endswith(".zip"):
-            info=zip_check(archive/n,outer_expected.get(n))
+            require(n in outer_expected,"missing prior original ZIP digest: "+n)
+            info=zip_check(archive/n,outer_expected[n])
             info["path"]=n
             info["previous_outer_digest_verified"]=n in outer_expected
             results.append(info)
@@ -205,11 +206,15 @@ def verify_milestones(src,archive,out,repo):
     for i,pr in PR.items():
         d=api(repo,"pulls/"+str(pr))
         require(d["merged"] and d["base"]["ref"]=="main" and d["merge_commit_sha"],"unmerged milestone: "+str(i))
+        ancestry=api(repo,"compare/"+d["merge_commit_sha"]+"..."+BASE+"?per_page=1")
+        require(ancestry["behind_by"]==0,"milestone merge not ancestral to candidate baseline")
         changed=api(repo,"pulls/"+str(pr)+"/files?per_page=100")
         require(len(changed)==d["changed_files"],"incomplete PR file list")
         touched.update(x["filename"] for x in changed if x["status"]!="removed")
         if i==1:
-            criteria=[{"id":x["id"],"historical":x["status"],"disposition":"RECONCILED_BY_R01_FINAL_AND_APPLICABLE_R02_R08_R16_EVIDENCE"} for x in r01["requirements"]]
+            proofs=["R01 closeout exact baseline and merge readback","R01 final acceptance 561 historical pins","R01 inventory 20588 tracked blobs and owned source","R01 final 500 functions, 67 interfaces, 297 structs and 20 SQL fragments","R01 final AST and subsequent R03-R15 source deltas","R08 controlled canonical integration; no new contract/address","R01 final 79 reconciled dependency candidates and R08-R10 consumer closure; live dependencies remain open","R01 closeout, R02 historical replacement and C08.6 merge","R01 final acceptance and closeout archived; R16 machine-readable reconciliation","R01 no-new-contract authority decision retained"]
+            require(len(r01["requirements"])==len(proofs),"R01 criteria count")
+            criteria=[{"id":x["id"],"historical":x["status"],"disposition":"RECONCILED_REPOSITORY_SCOPE","evidence":proofs[j]} for j,x in enumerate(r01["requirements"])]
             record={"historical":str(R01/"acceptance-register.json"),"final":str(R01_FINAL/"final-acceptance.json"),"closeout":str(R01_FINAL/"closeout.json"),"criteria":criteria}
         else:
             path=Q/("COMP-R%02d-%sacceptance.json"%(i,"replacement-" if i==2 else ""))

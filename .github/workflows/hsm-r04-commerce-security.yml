@@ -1,0 +1,49 @@
+name: HSM-R04 affected Commerce security and consumer regressions
+on:
+  push:
+    branches: ['implementation/hsm-r04-payment']
+    paths: ['.github/workflows/hsm-r04-commerce-security.yml']
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify retained qualified implementation
+        run: git diff --exit-code c632e6600926064561e7894909ed6806c52c5e15 HEAD -- contracts/src commerce packages/420-sdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked Commerce dependencies
+        run: npm ci --prefix commerce --ignore-scripts
+      - name: Outstanding consumer authority, persistent recovery and bounded load
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r04-commerce-security
+          git rev-parse HEAD > artifacts/hsm-r04-commerce-security/checkout.txt
+          echo c632e6600926064561e7894909ed6806c52c5e15 > artifacts/hsm-r04-commerce-security/qualified-implementation.txt
+          node --test commerce/test/arbitration-adapter.test.mjs commerce/test/com7-persistence-load.test.mjs 2>&1 | tee artifacts/hsm-r04-commerce-security/consumer-recovery.log
+          grep -q 'pass 8' artifacts/hsm-r04-commerce-security/consumer-recovery.log
+          grep -q 'fail 0' artifacts/hsm-r04-commerce-security/consumer-recovery.log
+      - name: Pinned redacted secret scan and dependency audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir commerce --redact --report-format json --report-path artifacts/hsm-r04-commerce-security/secrets.json
+          npm audit --prefix commerce --audit-level=moderate --json > artifacts/hsm-r04-commerce-security/dependencies.json
+          git ls-tree -r HEAD commerce contracts/src/market contracts/src/pay > artifacts/hsm-r04-commerce-security/source-provenance.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r04-commerce-security-${{ github.sha }}
+          path: artifacts/hsm-r04-commerce-security
+          if-no-files-found: error

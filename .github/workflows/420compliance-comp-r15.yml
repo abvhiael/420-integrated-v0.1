@@ -18,6 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   unified:
+    if: ${{ !contains(github.event.head_commit.message, '[comp-r15-archive-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     services:
@@ -141,3 +142,93 @@ jobs:
           path: /tmp/comp-r15/
           if-no-files-found: error
           retention-days: 30
+
+  archive:
+    if: ${{ contains(github.event.head_commit.message, '[comp-r15-archive-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Retain original and corrective COMP-R15 evidence without requalification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,tempfile,zipfile
+          root=pathlib.Path("qualification/comp-r15")
+          root.mkdir(parents=True,exist_ok=True)
+          repo=os.environ["REPO"]
+          def api(path):
+              return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+path]))
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          records=[]
+          for run,head,aid,expected in [
+              (51507149128,"c48087a3b004fe4bd2a3da42fa678dbf3e21accc",17736481251,"ec05ec0a7f4517ebc43869eef45145de2e6963dd783fc4135167d293a00f0cce"),
+              (51510708257,"e862e45e680b1f710a5c96ee7807242f450898bc",None,None),
+          ]:
+              rm=api(f"actions/runs/{run}")
+              assert rm["status"]=="completed" and rm["head_sha"]==head
+              name="comp-r15-unified-"+head
+              if aid is None:
+                  matches=[a for a in api(f"actions/runs/{run}/artifacts")["artifacts"] if a["name"]==name and not a["expired"]]
+                  assert len(matches)==1
+                  aid=matches[0]["id"]
+              meta=api(f"actions/artifacts/{aid}")
+              assert meta["workflow_run"]["id"]==run and meta["workflow_run"]["head_sha"]==head and meta["name"]==name and not meta["expired"]
+              data=subprocess.check_output(["gh","api",f"repos/{repo}/actions/artifacts/{aid}/zip"])
+              digest=sha(data)
+              assert len(data)==meta["size_in_bytes"] and meta["digest"]=="sha256:"+digest and (expected is None or digest==expected)
+              p=root/f"{run}.zip"
+              if p.exists():assert p.read_bytes()==data
+              else:p.write_bytes(data)
+              with zipfile.ZipFile(p) as z:
+                  assert z.read("checkout.txt").decode().splitlines()[0]==head
+                  checks={}
+                  for line in z.read("SHA256SUMS").decode().splitlines():
+                      h,n=line.split(maxsplit=1);n=n.lstrip("*").removeprefix("./")
+                      assert n not in checks and "/" not in n and n not in {"SHA256SUMS",".",".."}
+                      assert sha(z.read(n))==h,(run,n)
+                      checks[n]=h
+                  assert set(checks)=={n for n in z.namelist() if not n.endswith("/") and n!="SHA256SUMS"}
+                  ev=[json.loads(l) for l in z.read("test-results.jsonl").decode().splitlines()] if "test-results.jsonl" in checks else []
+                  stages=[]
+                  if run==51507149128:
+                      assert rm["conclusion"]=="failure" and any(e.get("Action")=="build-fail" for e in ev)
+                  if rm["conclusion"]=="success":
+                      assert any(e.get("Action")=="pass" and e.get("Test")=="TestR15UnifiedSourceToAudit" for e in ev)
+                      assert not any(e.get("Action") in {"fail","skip","build-fail"} for e in ev)
+                      report=json.loads(z.read("unified-journey.json"))
+                      stages=report["Stages"]
+                      assert [s["Number"] for s in stages]==list(range(1,15))
+                      assert all(sha(z.read("stage-%02d.json"%s["Number"]))==s["Digest"] for s in stages)
+                  markers=[e.get("Output","").strip() for e in ev if "COMP_R15_STAGE_PASS" in e.get("Output","")]
+                  records.append(dict(run=run,artifact=aid,source=head,workflow_conclusion=rm["conclusion"],file=p.name,bytes=len(data),sha256=digest,git_blob=subprocess.check_output(["git","hash-object",str(p)],text=True).strip(),internal_checksums=len(checks),verified_stages=stages,stage_log_markers=markers))
+          (root/"manifest.json").write_text(json.dumps({"scope":"COMP-R15 controlled source-to-audit; failed attempts retained; external authorities remain fixtures","artifacts":records},indent=2)+"\n")
+          print(json.dumps(records,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/comp-r15
+          git commit -m 'evidence(compliance): retain original COMP-R15 qualification attempts [skip ci]'
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin qualification-evidence
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path("qualification/comp-r15")
+          m=json.loads(subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/"manifest.json")]))
+          assert len(m["artifacts"])==2
+          for a in m["artifacts"]:
+              b=subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/a["file"])])
+              assert len(b)==a["bytes"] and hashlib.sha256(b).hexdigest()==a["sha256"]
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()==a["git_blob"]
+          print("All original COMP-R15 archive Git readbacks verified")
+          PY

@@ -54,7 +54,7 @@ func ownDB(ctx context.Context,db *sql.DB)error{
  if db==nil{return ErrInvalid};var name string
  if e:=db.QueryRowContext(ctx,"SELECT current_database()").Scan(&name);e!=nil{return e};if name!=databaseName{return ErrInvalid};return nil
 }
-var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql","migrations/004_visual.sql","migrations/005_canonical_media.sql","migrations/006_social_experience.sql","migrations/007_creator_rewards.sql","migrations/008_sponsored_attention.sql"}
+var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql","migrations/004_visual.sql","migrations/005_canonical_media.sql","migrations/006_social_experience.sql","migrations/007_creator_rewards.sql","migrations/008_sponsored_attention.sql","migrations/009_creator_studio.sql"}
 func migrationDigest(path string)(string,[]byte,error){
  b,e:=assets.ReadFile(path);return fmt.Sprintf("%x",sha256.Sum256(b)),b,e
 }
@@ -94,9 +94,9 @@ func Ready(ctx context.Context,db *sql.DB)error{
  AND NOT has_table_privilege(current_user,'shutterbud.profiles','DELETE')
  AND NOT has_table_privilege(current_user,'shutterbud.profiles','TRUNCATE')
  AND NOT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname='account420')`).Scan(&ok)
- if e!=nil{return e};if !ok{return ErrInvalid};if e=socialReady(ctx,db);e!=nil{return e};if e=publishingReady(ctx,db);e!=nil{return e};if e=visualReady(ctx,db);e!=nil{return e};if e=canonicalMediaReady(ctx,db);e!=nil{return e};if e=MessengerReady(ctx,db);e!=nil{return e};if e=experienceReady(ctx,db);e!=nil{return e};if e=rewardsReady(ctx,db);e!=nil{return e};return SponsoredReady(ctx,db)
+ if e!=nil{return e};if !ok{return ErrInvalid};if e=socialReady(ctx,db);e!=nil{return e};if e=publishingReady(ctx,db);e!=nil{return e};if e=visualReady(ctx,db);e!=nil{return e};if e=canonicalMediaReady(ctx,db);e!=nil{return e};if e=MessengerReady(ctx,db);e!=nil{return e};if e=experienceReady(ctx,db);e!=nil{return e};if e=rewardsReady(ctx,db);e!=nil{return e};if e=SponsoredReady(ctx,db);e!=nil{return e};return StudioReady(ctx,db)
 }
-type Handler struct{db *sql.DB;auth *gateway.Gateway;canonical *CanonicalMediaConfig;messenger *MessengerConfig;communication *CommunicationConfig;rewards *RewardConfig;sponsored *SponsoredConfig}
+type Handler struct{db *sql.DB;auth *gateway.Gateway;canonical *CanonicalMediaConfig;messenger *MessengerConfig;communication *CommunicationConfig;rewards *RewardConfig;sponsored *SponsoredConfig;commerce *CommerceConfig}
 func New(ctx context.Context,db *sql.DB,auth *gateway.Gateway)(*Handler,error){
  return newHandler(ctx,db,auth,nil)
 }
@@ -129,13 +129,14 @@ func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
   switch r.URL.Path{case "/","/account","/account.html":file="account.html";typ="text/html; charset=utf-8";case "/account.mjs":file="account.mjs";typ="text/javascript; charset=utf-8";case "/account.css":file="account.css";typ="text/css; charset=utf-8";case "/publishing.mjs":file="publishing.mjs";typ="text/javascript; charset=utf-8";case "/visual.mjs":file="visual.mjs";typ="text/javascript; charset=utf-8";case "/canonical.mjs":file="canonical.mjs";typ="text/javascript; charset=utf-8";case "/feed.mjs":file="feed.mjs";typ="text/javascript; charset=utf-8";case "/messenger.mjs":file="messenger.mjs";typ="text/javascript; charset=utf-8";case "/rewards.mjs":file="rewards.mjs";typ="text/javascript; charset=utf-8";case "/sponsored.mjs":file="sponsored.mjs";typ="text/javascript; charset=utf-8"}
   if file!=""{b,e:=assets.ReadFile(file);if e!=nil{deny(w,503);return};w.Header().Set("Content-Type",typ);if r.Method=="GET"{_,_=w.Write(b)};return}
  }
- if r.URL.Path!="/api/v1/me"&&r.URL.Path!="/api/v1/me/lifecycle"&&!strings.HasPrefix(r.URL.Path,"/api/v1/profiles/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/social/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/me/")&&r.URL.Path!="/api/v1/discover"&&!strings.HasPrefix(r.URL.Path,"/api/v1/publishing/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/visual/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/canonical-media/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/experience/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/messages")&&!strings.HasPrefix(r.URL.Path,"/api/v1/rewards")&&!strings.HasPrefix(r.URL.Path,"/api/v1/sponsored"){deny(w,404);return}
- timeout:=12*time.Second;if strings.HasPrefix(r.URL.Path,"/api/v1/sponsored"){timeout=40*time.Second};if strings.HasPrefix(r.URL.Path,"/api/v1/rewards"){timeout=40*time.Second};if strings.HasPrefix(r.URL.Path,"/api/v1/messages"){timeout=35*time.Second};if h.canonical!=nil&&(strings.HasPrefix(r.URL.Path,"/api/v1/canonical-media/")||strings.HasPrefix(r.URL.Path,"/api/v1/publishing/")||strings.HasPrefix(r.URL.Path,"/api/v1/visual/")){timeout=90*time.Second};if r.Method=="POST"&&strings.HasPrefix(r.URL.Path,"/api/v1/visual/uploads/")&&strings.HasSuffix(r.URL.Path,"/finish"){if h.canonical==nil{timeout=35*time.Second}}
+ if r.URL.Path!="/api/v1/me"&&r.URL.Path!="/api/v1/me/lifecycle"&&!strings.HasPrefix(r.URL.Path,"/api/v1/profiles/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/social/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/me/")&&r.URL.Path!="/api/v1/discover"&&!strings.HasPrefix(r.URL.Path,"/api/v1/publishing/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/visual/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/canonical-media/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/experience/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/messages")&&!strings.HasPrefix(r.URL.Path,"/api/v1/rewards")&&!strings.HasPrefix(r.URL.Path,"/api/v1/sponsored")&&r.URL.Path!="/api/v1/studio"&&!strings.HasPrefix(r.URL.Path,"/api/v1/studio/"){deny(w,404);return}
+ timeout:=12*time.Second;if r.URL.Path=="/api/v1/studio"||strings.HasPrefix(r.URL.Path,"/api/v1/studio/"){timeout=40*time.Second};if strings.HasPrefix(r.URL.Path,"/api/v1/sponsored"){timeout=40*time.Second};if strings.HasPrefix(r.URL.Path,"/api/v1/rewards"){timeout=40*time.Second};if strings.HasPrefix(r.URL.Path,"/api/v1/messages"){timeout=35*time.Second};if h.canonical!=nil&&(strings.HasPrefix(r.URL.Path,"/api/v1/canonical-media/")||strings.HasPrefix(r.URL.Path,"/api/v1/publishing/")||strings.HasPrefix(r.URL.Path,"/api/v1/visual/")){timeout=90*time.Second};if r.Method=="POST"&&strings.HasPrefix(r.URL.Path,"/api/v1/visual/uploads/")&&strings.HasSuffix(r.URL.Path,"/finish"){if h.canonical==nil{timeout=35*time.Second}}
  ctx,cancel:=context.WithTimeout(r.Context(),timeout);defer cancel()
  subject,e:=h.auth.Current(ctx,r)
  if errors.Is(e,gateway.ErrNotAuthenticated){deny(w,401);return};if e!=nil||!subjectRE.MatchString(subject){deny(w,503);return}
  if strings.HasPrefix(r.URL.Path,"/api/v1/messages"){h.serveMessages(w,r.WithContext(ctx),strings.TrimPrefix(r.URL.Path,"/api/v1/"));return}
  if r.URL.Path=="/api/v1/sponsored"||strings.HasPrefix(r.URL.Path,"/api/v1/sponsored/"){h.serveSponsored(w,r.WithContext(ctx),ctx,subject,strings.TrimPrefix(r.URL.Path,"/api/v1/"));return}
+ if r.URL.Path=="/api/v1/studio"||strings.HasPrefix(r.URL.Path,"/api/v1/studio/"){h.serveStudio(w,r,ctx,subject);return}
  if h.serveRewards(w,r,ctx,subject){return}
  if h.serveExperience(w,r,ctx,subject){return}
  if h.serveCanonical(w,r,ctx,subject){return}

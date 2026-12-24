@@ -1,0 +1,277 @@
+{
+  "ruleset": "partnership-spades-bonggoggles-v1",
+  "seed": 42,
+  "policy": "first legal card in deal order",
+  "rows": [
+    {
+      "handNumber": 1,
+      "dealer": 1,
+      "bids": [
+        0,
+        7,
+        2,
+        4
+      ],
+      "taken": [
+        0,
+        8,
+        2,
+        3
+      ],
+      "scores": [
+        120,
+        110
+      ],
+      "bags": [
+        0,
+        0
+      ],
+      "phase": "hand-complete",
+      "tiedAtTarget": false,
+      "winnerTeam": null
+    },
+    {
+      "handNumber": 2,
+      "dealer": 2,
+      "bids": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "taken": [
+        2,
+        3,
+        3,
+        5
+      ],
+      "scores": [
+        170,
+        190
+      ],
+      "bags": [
+        0,
+        0
+      ],
+      "phase": "hand-complete",
+      "tiedAtTarget": false,
+      "winnerTeam": null
+    },
+    {
+      "handNumber": 3,
+      "dealer": 3,
+      "bids": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "taken": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "scores": [
+        220,
+        270
+      ],
+      "bags": [
+        0,
+        0
+      ],
+      "phase": "hand-complete",
+      "tiedAtTarget": false,
+      "winnerTeam": null
+    },
+    {
+      "handNumber": 4,
+      "dealer": 0,
+      "bids": [
+        4,
+        1,
+        6,
+        3
+      ],
+      "taken": [
+        5,
+        1,
+        5,
+        2
+      ],
+      "scores": [
+        320,
+        230
+      ],
+      "bags": [
+        0,
+        0
+      ],
+      "phase": "hand-complete",
+      "tiedAtTarget": false,
+      "winnerTeam": null
+    },
+    {
+      "handNumber": 5,
+      "dealer": 1,
+      "bids": [
+        2,
+        3,
+        6,
+        4
+      ],
+      "taken": [
+        2,
+        3,
+        5,
+        3
+      ],
+      "scores": [
+        240,
+        160
+      ],
+      "bags": [
+        0,
+        0
+      ],
+      "phase": "hand-complete",
+      "tiedAtTarget": false,
+      "winnerTeam": null
+    },
+    {
+      "handNumber": 6,
+      "dealer": 2,
+      "bids": [
+        3,
+        7,
+        3,
+        0
+      ],
+      "taken": [
+        4,
+        7,
+        2,
+        0
+      ],
+      "scores": [
+        300,
+        330
+      ],
+      "bags": [
+        0,
+        0
+      ],
+      "phase": "hand-complete",
+      "tiedAtTarget": false,
+      "winnerTeam": null
+    },
+    {
+      "handNumber": 7,
+      "dealer": 3,
+      "bids": [
+        2,
+        1,
+        6,
+        3
+      ],
+      "taken": [
+        3,
+        2,
+        6,
+        2
+      ],
+      "scores": [
+        381,
+        370
+      ],
+      "bags": [
+        1,
+        0
+      ],
+      "phase": "hand-complete",
+      "tiedAtTarget": false,
+      "winnerTeam": null
+    },
+    {
+      "handNumber": 8,
+      "dealer": 0,
+      "bids": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "taken": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "scores": [
+        441,
+        440
+      ],
+      "bags": [
+        1,
+        0
+      ],
+      "phase": "hand-complete",
+      "tiedAtTarget": false,
+      "winnerTeam": null
+    },
+    {
+      "handNumber": 9,
+      "dealer": 1,
+      "bids": [
+        4,
+        2,
+        2,
+        4
+      ],
+      "taken": [
+        5,
+        3,
+        1,
+        4
+      ],
+      "scores": [
+        501,
+        501
+      ],
+      "bags": [
+        1,
+        1
+      ],
+      "phase": "hand-complete",
+      "tiedAtTarget": true,
+      "winnerTeam": null
+    },
+    {
+      "handNumber": 10,
+      "dealer": 2,
+      "bids": [
+        5,
+        3,
+        1,
+        4
+      ],
+      "taken": [
+        5,
+        3,
+        1,
+        4
+      ],
+      "scores": [
+        561,
+        571
+      ],
+      "bags": [
+        1,
+        1
+      ],
+      "phase": "match-complete",
+      "tiedAtTarget": false,
+      "winnerTeam": 1
+    }
+  ]
+}

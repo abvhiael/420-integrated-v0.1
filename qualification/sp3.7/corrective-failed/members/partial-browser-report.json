@@ -1,0 +1,5 @@
+{
+  "results": [],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n",
+  "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-sp37-browser.mjs:26:276"
+}

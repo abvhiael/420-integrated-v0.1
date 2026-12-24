@@ -71,6 +71,21 @@ func TestSP7SocialHistoryStats(t *testing.T){
  w=sp7Check(t,h,"POST",sp6Base+"/leaderboard",body(map[string]bool{"enabled":true}),cookies[0],200);if !strings.Contains(w.Body.String(),"\"leaderboard\":[]"){t.Fatal("ineligible leaderboard entry")}
  for i:=0;i<4;i++{r:=sp7History(t,sp7Check(t,h,"POST",base+"/rematch","{}",cookies[i],200));if i<3&&r.RematchRoom!=""{t.Fatal("premature rematch")};if i==3{if r.RematchRoom==""{t.Fatal("missing rematch")};room,e:=h.Rooms.Get(ctx,ids[0],r.RematchRoom);if e!=nil||room.Status!="ready"||room.Visibility!="private"{t.Fatal("rematch room",e)};for j,p:=range room.Seats{if p.Subject!=ids[j]||p.Team!=j%2{t.Fatal("rematch roster")}};again:=sp7History(t,sp7Check(t,h,"POST",base+"/rematch","{}",cookies[0],200));if again.RematchRoom!=r.RematchRoom{t.Fatal("duplicate rematch")}}}
  t.Logf("SP7 SOCIAL PASS hands=%d complete history, chat/reactions/moderation/block, canonical stats, XP share, opt-in eligibility and unanimous rematch",v.State.CompletedHands)
+ sp7Browser(t,h,cookies,v,false)
+ sp7LeaderboardFixture(t,store,h,ids,cookies,v)
+}
+func TestSP7CorrectiveBrowserLeaderboard(t *testing.T){
+ store,h,_,ids,cookies:=sp6Fixture(t)
+ // Fresh isolated database needs one canonical completed match for the browser and
+ // leaderboard fixtures. The previously passing social assertions are not rerun.
+ v:=sp7Complete(t,h,ids,sp6Start(t,h,cookies,[]int{0,1,2,3}))
+ if e:=h.Spades.RankConsent(context.Background(),ids[0],true);e!=nil{t.Fatal(e)}
+ t.Logf("SP7 CORRECTIVE FIXTURE hands=%d authoritative completed match",v.State.CompletedHands)
+ sp7Browser(t,h,cookies,v,true)
+ sp7LeaderboardFixture(t,store,h,ids,cookies,v)
+}
+func sp7Browser(t *testing.T,h *Handler,cookies []*http.Cookie,v SpadesView,corrective bool){
+ t.Helper();ctx:=context.Background()
  // Browser checks actual published UI against this authenticated completed match.
  root,e:=filepath.Abs("../../bong-goggles/web");if e!=nil{t.Fatal(e)};dist:=filepath.Join(root,"dist");files:=http.FileServer(http.Dir(dist))
  server:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
@@ -78,11 +93,10 @@ func TestSP7SocialHistoryStats(t *testing.T){
   if r.URL.Path=="/games/spades/online"{http.ServeFile(w,r,filepath.Join(dist,"index.html"));return};files.ServeHTTP(w,r)
  }));defer server.Close()
  run,cancel:=context.WithTimeout(ctx,3*time.Minute);defer cancel();cmd:=exec.CommandContext(run,"node","scripts/qualify-sp7-browser.mjs");cmd.Dir=root
- cmd.Env=append(os.Environ(),"SP7_URL="+server.URL,"SP7_MATCH="+v.ID,"SP7_COOKIE_NAME="+cookies[0].Name,"SP7_COOKIE="+cookies[0].Value,"SP7_OUTSIDER="+cookies[4].Value,"SP7_HANDS="+fmt.Sprint(v.State.CompletedHands))
+ cmd.Env=append(os.Environ(),"SP7_CORRECTIVE="+map[bool]string{true:"1",false:"0"}[corrective],"SP7_URL="+server.URL,"SP7_MATCH="+v.ID,"SP7_COOKIE_NAME="+cookies[0].Name,"SP7_COOKIE="+cookies[0].Value,"SP7_OUTSIDER="+cookies[4].Value,"SP7_HANDS="+fmt.Sprint(v.State.CompletedHands))
  out,e:=cmd.CombinedOutput();if e!=nil{t.Fatalf("browser %v\n%s",e,out)};t.Logf("%s",out)
- // Eligibility threshold is a projection rule; seed four additional canonical terminal records in the isolated test DB rather than repeating the SP-6 full multiplayer matrix.
- sp7LeaderboardFixture(t,store,h,ids,cookies,v)
 }
+
 
 func sp7LeaderboardFixture(t *testing.T,store *Store,h *Handler,ids []string,cookies []*http.Cookie,v SpadesView){
  t.Helper();ctx:=context.Background()

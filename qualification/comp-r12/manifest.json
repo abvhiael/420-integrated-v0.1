@@ -1,0 +1,49 @@
+{
+  "scope": "COMP-R12 original qualification artifacts; failures retained without misrepresenting final acceptance",
+  "artifacts": [
+    {
+      "run": 51470420905,
+      "artifact": 17720782979,
+      "path": "51470420905.zip",
+      "source": "a4cd36b875de8a0f55318369065f76e85a64bf9d",
+      "workflow_conclusion": "failure",
+      "sha256": "c920b1738564c5db6dc6ec2c7b4bcacd5fe99e50e3ac5845993a39e1c83948d8",
+      "bytes": 10416,
+      "internal_checksums": 5,
+      "git_blob": "578594bdde0aeb5deb722afcad2772ddb87c5f83"
+    },
+    {
+      "run": 51471993079,
+      "artifact": 17721137051,
+      "path": "51471993079.zip",
+      "source": "370f473650bdd2eb9a652dbc6a21baef4abacead",
+      "workflow_conclusion": "failure",
+      "sha256": "d210c7725d88435d8afd431930606267bd83577d1163b9c003319710b99f5a67",
+      "bytes": 10935,
+      "internal_checksums": 5,
+      "git_blob": "e8031eb61a3cedae12e05e226e798059506e5c2d"
+    },
+    {
+      "run": 51472919298,
+      "artifact": 17722466187,
+      "path": "51472919298.zip",
+      "source": "4188f64fe96c49044608593e2c2234e4621da668",
+      "workflow_conclusion": "failure",
+      "sha256": "ecea85b5f10994ead0fc1e49ef897762bee78800c2fe90f395cf9e892b98e191",
+      "bytes": 13081,
+      "internal_checksums": 11,
+      "git_blob": "e0fec3cf2a171031526fbca3e94245148b4d554d"
+    },
+    {
+      "run": 51475184526,
+      "artifact": 17722337543,
+      "path": "51475184526.zip",
+      "source": "dca9b419109112ad5f7afd6ff0f3795552aa73f3",
+      "workflow_conclusion": "success",
+      "sha256": "37f78cc549da6bf1ce1cfa579521855c15457148d43bc857cece7dd99216751c",
+      "bytes": 11605,
+      "internal_checksums": 10,
+      "git_blob": "73f74e905c20e636f73f1787bbf210ca54a6f502"
+    }
+  ]
+}

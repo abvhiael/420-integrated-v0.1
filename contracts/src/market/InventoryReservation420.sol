@@ -57,6 +57,7 @@ contract InventoryReservation420 is SystemAccess, I420System {
     error UnauthorizedOrderRegistry();
     error UnknownListing();
     error InvalidRevision();
+    error ListingInactive();
     error InvalidQuantity();
     error InsufficientAvailableInventory();
     error ReservationExists();
@@ -100,6 +101,7 @@ contract InventoryReservation420 is SystemAccess, I420System {
         IInventoryListingRegistry420.Listing memory current = listingRegistry.getListing(listingId);
         if (current.seller == address(0)) revert UnknownListing();
         if (current.revision != listingRevision) revert InvalidRevision();
+        if (!current.active || (current.expiresAt != 0 && block.timestamp >= current.expiresAt)) revert ListingInactive();
 
         IInventoryListingRegistry420.Listing memory revision = listingRegistry.getListingRevision(listingId, listingRevision);
         if (revision.seller == address(0)) revert UnknownListing();
@@ -165,7 +167,7 @@ contract InventoryReservation420 is SystemAccess, I420System {
     function conserved(bytes32 listingId) external view returns (bool) {
         Inventory memory state = inventory[listingId];
         if (!state.initialized) return true;
-        return state.originalOffered == (state.originalOffered - state.reserved - state.sold) + state.reserved + state.sold;
+        return state.reserved <= state.originalOffered && state.sold <= state.originalOffered - state.reserved;
     }
 
     function _assertInvariant(Inventory storage state) private view {

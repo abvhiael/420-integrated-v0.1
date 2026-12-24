@@ -1,0 +1,25 @@
+name: HSM-R03 cancel unrelated Indexer run
+on:
+  push:
+    branches: ['implementation/hsm-r03-market']
+    paths: ['.github/workflows/hsm-r03-ci-control.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel-obsolete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify and cancel only identified unrelated run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=51629053783
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$run"
+          gh api "$endpoint" | jq -e '.head_sha=="773b3ea5744fba1304e46d807bb7c0b2e0906175" and .head_branch=="implementation/hsm-r03-market" and .path==".github/workflows/420indexer.yml"'
+          if test "$(gh api "$endpoint" --jq .status)" != completed; then
+            gh api --method POST "$endpoint/cancel"
+          fi
+          gh api "$endpoint" --jq '{id,status,conclusion}'

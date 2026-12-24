@@ -26,6 +26,8 @@ interface IListingRegistry420 {
 }
 
 interface IMarketSettlementPolicy420 {
+    function policyActive(bytes32 policyId) external view returns (bool);
+    function settlementAdapterActive(bytes32 adapterId) external view returns (bool);
     function isSettlementReporter(bytes32 adapterId, address reporter) external view returns (bool);
 }
 
@@ -65,6 +67,7 @@ contract OrderRegistry420 is I420System {
     error ListingInactive(); error InvalidRevision(); error InvalidQuantity(); error InvalidAmount();
     error InvalidPaymentAsset(); error UnknownOrder(); error NotBuyer(); error NotSeller();
     error UnauthorizedSettlementReporter(); error InvalidState(); error InvalidReference();
+    error InactivePolicy(); error InactiveSettlementAdapter(); error InvalidCancellationBatch();
 
     event OrderCreated(bytes32 indexed orderId, bytes32 indexed listingId, uint32 indexed listingRevision, address buyer, address seller, uint256 quantity, address paymentAsset, uint256 totalAmount, bytes32 settlementAdapterId);
     event PaymentRecorded(bytes32 indexed orderId, bytes32 indexed paymentRef);
@@ -103,6 +106,8 @@ contract OrderRegistry420 is I420System {
 
         IListingRegistry420.Listing memory listing = listingRegistry.getListingRevision(listingId, listingRevision);
         if (listing.seller == address(0)) revert UnknownListing();
+        if (!policyRegistry.policyActive(listing.policyId)) revert InactivePolicy();
+        if (!policyRegistry.settlementAdapterActive(listing.settlementAdapterId)) revert InactiveSettlementAdapter();
         if (paymentAsset != listing.quoteAsset) revert InvalidPaymentAsset();
         if (totalAmount == 0) revert InvalidAmount();
         if (listing.unitPrice != 0 && totalAmount != listing.unitPrice * quantity) revert InvalidAmount();
@@ -144,6 +149,26 @@ contract OrderRegistry420 is I420System {
     function cancelOrder(bytes32 orderId) external {
         Order storage order = _order(orderId);
         if (order.buyer != msg.sender && order.seller != msg.sender) revert InvalidState();
+        _cancel(orderId, order);
+    }
+
+    /// @notice Recover abandoned CREATED reservations after the seller stops new orders.
+    /// @dev Same authority and state transition as cancelOrder; never a permissionless
+    /// timeout or proof of absence of an external payment. Seller must reconcile Pay first.
+    function cancelUnpaidOrders(bytes32 listingId, bytes32[] calldata orderIds) external {
+        IListingRegistry420.Listing memory listing = listingRegistry.getListing(listingId);
+        if (listing.seller == address(0)) revert UnknownListing();
+        if (listing.seller != msg.sender) revert NotSeller();
+        if (listing.active) revert ListingInactive();
+        if (orderIds.length == 0 || orderIds.length > 32) revert InvalidCancellationBatch();
+        for (uint256 i; i < orderIds.length; ++i) {
+            Order storage order = _order(orderIds[i]);
+            if (order.listingId != listingId || order.seller != msg.sender) revert InvalidCancellationBatch();
+            _cancel(orderIds[i], order);
+        }
+    }
+
+    function _cancel(bytes32 orderId, Order storage order) private {
         if (order.status != Status.CREATED) revert InvalidState();
         inventoryReservation.release(orderId);
         order.status = Status.CANCELLED; order.updatedAt = uint64(block.timestamp);

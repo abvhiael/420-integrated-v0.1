@@ -1,0 +1,10 @@
+Dangerous authority and opcode scan: PASS
+Hardening fuzz closure: 35 files
+Compiling 33 files with Solc 0.8.24
+Solc 0.8.24 finished in 10.16s
+Compiler run successful!
+Static analysis closure: 7 files
+'forge clean' running (wd: /tmp/market-slither-2yhqs053)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /tmp/market-slither-2yhqs053)
+Slither: zero high severity findings; all findings retained; exit=255

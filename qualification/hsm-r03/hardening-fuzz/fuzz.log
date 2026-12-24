@@ -1,0 +1,15 @@
+Compiling 35 files with Solc 0.8.24
+Solc 0.8.24 finished in 14.19s
+Compiler run successful!
+
+Ran 1 test for test/MarketPaySettlementAdapter420.t.sol:MarketPaySettlementAdapter420Test
+[PASS] testFuzzPartialRefundConservesReservation(uint8) (runs: 100000, μ: 2425430, ~: 2425430)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 53.08s (53.08s CPU time)
+
+Ran 1 test for test/MarketHSMR03.t.sol:MarketHSMR03Test
+[PASS] testFuzzConservationAcrossRepeatedCycles(uint256) (runs: 100000, μ: 3907233, ~: 3963356)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 53.08s (53.08s CPU time)
+
+Ran 2 test suites in 53.08s (106.16s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+
+Two mandatory 100000-run campaigns verified.

@@ -1,0 +1,64 @@
+name: High Street HSM-R03 hardening fuzz correction
+on:
+  push:
+    branches: ['implementation/hsm-r03-market']
+    paths: ['.github/workflows/hsm-r03-hardening-fuzz.yml']
+permissions:
+  contents: read
+jobs:
+  hardening-fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FOUNDRY_PROFILE: hardening
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify exact retained implementation
+        run: git diff --exit-code f04c37a7f1f52ee0a12495325470599a4c57028d HEAD -- contracts commerce scripts/commerce/qualify-hsm-r03.py
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Execute only two missing hardening fuzz campaigns
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r03-hardening-fuzz
+          git rev-parse HEAD > artifacts/hsm-r03-hardening-fuzz/checkout.txt
+          echo f04c37a7f1f52ee0a12495325470599a4c57028d > artifacts/hsm-r03-hardening-fuzz/qualified-implementation.txt
+          python3 - <<'PY' | tee artifacts/hsm-r03-hardening-fuzz/fuzz.log
+          import pathlib,re,shutil,subprocess,tempfile
+          root=pathlib.Path.cwd()
+          contracts=root/'contracts'
+          files=set()
+          def include(path):
+              path=path.resolve()
+              path.relative_to(contracts)
+              if path in files:return
+              files.add(path)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',path.read_text()):
+                  include(path.parent/imp)
+          for name in ['MarketHSMR03.t.sol','MarketPaySettlementAdapter420.t.sol']:include(contracts/'test'/name)
+          with tempfile.TemporaryDirectory(prefix='market-hardening-fuzz-') as temp:
+              target=pathlib.Path(temp)
+              shutil.copy2(contracts/'foundry.toml',target/'foundry.toml')
+              for path in files:
+                  dest=target/path.relative_to(contracts)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(path,dest)
+              result=subprocess.run(['forge','test','--match-test','^testFuzz(ConservationAcrossRepeatedCycles|PartialRefundConservesReservation)','-vv'],cwd=target,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              print(result.stdout,flush=True)
+              assert result.returncode==0
+              assert '2 tests passed, 0 failed, 0 skipped' in result.stdout
+              for name in ('testFuzzConservationAcrossRepeatedCycles','testFuzzPartialRefundConservesReservation'):
+                  assert re.search(r'\[PASS\] '+name+r'\([^\n]+runs: 100000,',result.stdout),name
+              print('Two mandatory 100000-run campaigns verified.',flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r03-hardening-fuzz-${{ github.sha }}
+          path: artifacts/hsm-r03-hardening-fuzz
+          if-no-files-found: error

@@ -6,6 +6,9 @@ on:
     paths:
       - 'clients/420bet-dice-v1/**'
       - 'contracts/src/**'
+      - '!contracts/src/market/OrderRegistry420.sol'
+      - '!contracts/src/market/ListingRegistry420.sol'
+      - '!contracts/src/market/InventoryReservation420.sol'
       # Original-work admission and creator reward pool are outside the Dice deployment graph.
       - '!contracts/src/rewards/OriginalWorkAdmission420.sol'
       - '!contracts/src/rewards/RewardPool420.sol'
@@ -18,6 +21,9 @@ on:
     paths:
       - 'clients/420bet-dice-v1/**'
       - 'contracts/src/**'
+      - '!contracts/src/market/OrderRegistry420.sol'
+      - '!contracts/src/market/ListingRegistry420.sol'
+      - '!contracts/src/market/InventoryReservation420.sol'
       # Original-work admission and creator reward pool are outside the Dice deployment graph.
       - '!contracts/src/rewards/OriginalWorkAdmission420.sol'
       - '!contracts/src/rewards/RewardPool420.sol'
@@ -32,7 +38,15 @@ permissions:
   contents: read
 
 jobs:
+  hsm-r03-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   content-scope:
+    needs: hsm-r03-scope
+    if: always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true'
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '346293331'

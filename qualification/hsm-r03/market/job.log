@@ -1,0 +1,1083 @@
+﻿2026-12-24T16:40:07.4996531Z Current runner version: '2.338.2'
+2026-12-24T16:40:07.5023075Z ##[group]Runner Image Provisioner
+2026-12-24T16:40:07.5024075Z Hosted Compute Agent
+2026-12-24T16:40:07.5024709Z Version: 20261207.648
+2026-12-24T16:40:07.5025401Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T16:40:07.5026133Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T16:40:07.5026845Z Worker ID: {986b5fe5-ba7e-416a-aa95-c71c303e6c6d}
+2026-12-24T16:40:07.5027636Z Region: westcentralus
+2026-12-24T16:40:07.5028212Z Cloud: Azure
+2026-12-24T16:40:07.5028770Z ##[endgroup]
+2026-12-24T16:40:07.5030839Z ##[group]Operating System
+2026-12-24T16:40:07.5031976Z Ubuntu
+2026-12-24T16:40:07.5033100Z 26.04.1
+2026-12-24T16:40:07.5034093Z LTS
+2026-12-24T16:40:07.5035647Z ##[endgroup]
+2026-12-24T16:40:07.5036736Z ##[group]Runner Image
+2026-12-24T16:40:07.5037831Z Image: ubuntu-26.04
+2026-12-24T16:40:07.5039079Z Version: 20261214.36.1
+2026-12-24T16:40:07.5041573Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T16:40:07.5044218Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T16:40:07.5045356Z ##[endgroup]
+2026-12-24T16:40:07.5046583Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T16:40:07.5049314Z Contents: read
+2026-12-24T16:40:07.5050577Z Metadata: read
+2026-12-24T16:40:07.5051565Z ##[endgroup]
+2026-12-24T16:40:07.5054050Z Secret source: Actions
+2026-12-24T16:40:07.5055150Z Cache mode: write
+2026-12-24T16:40:07.5056230Z Prepare workflow directory
+2026-12-24T16:40:07.5470583Z Prepare all required actions
+2026-12-24T16:40:07.5540853Z Getting action download info
+2026-12-24T16:40:07.9761623Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-24T16:40:08.0960088Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-24T16:40:08.2257050Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-24T16:40:08.8534659Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-24T16:40:09.0768866Z Complete job name: qualify-market
+2026-12-24T16:40:09.1865284Z ##[group]Run actions/checkout@v4
+2026-12-24T16:40:09.1866789Z with:
+2026-12-24T16:40:09.1867762Z   ref: f04c37a7f1f52ee0a12495325470599a4c57028d
+2026-12-24T16:40:09.1869104Z   repository: abvhiael/420-integrated-v0.1
+2026-12-24T16:40:09.1880096Z   token: ***
+2026-12-24T16:40:09.1881368Z   ssh-strict: true
+2026-12-24T16:40:09.1882354Z   ssh-user: git
+2026-12-24T16:40:09.1883346Z   persist-credentials: true
+2026-12-24T16:40:09.1884463Z   clean: true
+2026-12-24T16:40:09.1885667Z   sparse-checkout-cone-mode: true
+2026-12-24T16:40:09.1886821Z   fetch-depth: 1
+2026-12-24T16:40:09.1887927Z   fetch-tags: false
+2026-12-24T16:40:09.1888903Z   show-progress: true
+2026-12-24T16:40:09.1889866Z   lfs: false
+2026-12-24T16:40:09.1890950Z   submodules: false
+2026-12-24T16:40:09.1891940Z   set-safe-directory: true
+2026-12-24T16:40:09.1893020Z   allow-unsafe-pr-checkout: false
+2026-12-24T16:40:09.1894486Z env:
+2026-12-24T16:40:09.1895364Z   FOUNDRY_PROFILE: pr
+2026-12-24T16:40:09.1896381Z ##[endgroup]
+2026-12-24T16:40:09.3000202Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-24T16:40:09.3005127Z ##[group]Getting Git version info
+2026-12-24T16:40:09.3007900Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-24T16:40:09.3012000Z [command]/usr/bin/git version
+2026-12-24T16:40:09.3042258Z git version 2.56.1
+2026-12-24T16:40:09.3052417Z ##[endgroup]
+2026-12-24T16:40:09.3064249Z Temporarily overriding HOME='/home/runner/work/_temp/6da43647-3bf5-4313-b8fa-c53eaf55a484' before making global git config changes
+2026-12-24T16:40:09.3069710Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T16:40:09.3075655Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-24T16:40:09.3147690Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-24T16:40:09.3152642Z ##[group]Initializing the repository
+2026-12-24T16:40:09.3158013Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-24T16:40:09.3328765Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T16:40:09.3331809Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T16:40:09.3333909Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T16:40:09.3335487Z hint: call:
+2026-12-24T16:40:09.3336300Z hint:
+2026-12-24T16:40:09.3337394Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T16:40:09.3339022Z hint:
+2026-12-24T16:40:09.3340251Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T16:40:09.3342780Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T16:40:09.3344408Z hint:
+2026-12-24T16:40:09.3345698Z hint: 	git branch -m <name>
+2026-12-24T16:40:09.3347394Z hint:
+2026-12-24T16:40:09.3349688Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T16:40:09.3354721Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-24T16:40:09.3383537Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-24T16:40:09.3439912Z ##[endgroup]
+2026-12-24T16:40:09.3442020Z ##[group]Disabling automatic garbage collection
+2026-12-24T16:40:09.3444848Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T16:40:09.3505937Z ##[endgroup]
+2026-12-24T16:40:09.3508746Z ##[group]Setting up auth
+2026-12-24T16:40:09.3511743Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T16:40:09.3548435Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T16:40:09.4113806Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T16:40:09.4149804Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T16:40:09.4435766Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T16:40:09.4473904Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T16:40:09.4770696Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T16:40:09.4813255Z ##[endgroup]
+2026-12-24T16:40:09.4815137Z ##[group]Fetching the repository
+2026-12-24T16:40:09.4824191Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin f04c37a7f1f52ee0a12495325470599a4c57028d
+2026-12-24T16:40:46.7856950Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-24T16:40:46.7858295Z  * branch              f04c37a7f1f52ee0a12495325470599a4c57028d -> FETCH_HEAD
+2026-12-24T16:40:46.7871367Z ##[endgroup]
+2026-12-24T16:40:46.7871873Z ##[group]Determining the checkout info
+2026-12-24T16:40:46.7872386Z ##[endgroup]
+2026-12-24T16:40:46.7872717Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T16:40:46.7931953Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T16:40:46.7964869Z ##[group]Checking out the ref
+2026-12-24T16:40:46.7969934Z [command]/usr/bin/git checkout --progress --force f04c37a7f1f52ee0a12495325470599a4c57028d
+2026-12-24T16:40:47.8535753Z Updating files:  11% (2474/21769)
+2026-12-24T16:40:47.9499116Z Updating files:  12% (2613/21769)
+2026-12-24T16:40:48.0398618Z Updating files:  13% (2830/21769)
+2026-12-24T16:40:48.0564224Z Updating files:  14% (3048/21769)
+2026-12-24T16:40:48.1041195Z Updating files:  15% (3266/21769)
+2026-12-24T16:40:48.1492955Z Updating files:  16% (3484/21769)
+2026-12-24T16:40:48.1633814Z Updating files:  17% (3701/21769)
+2026-12-24T16:40:48.1764867Z Updating files:  18% (3919/21769)
+2026-12-24T16:40:48.2053970Z Updating files:  19% (4137/21769)
+2026-12-24T16:40:48.6356630Z Updating files:  20% (4354/21769)
+2026-12-24T16:40:48.8227574Z Updating files:  21% (4572/21769)
+2026-12-24T16:40:48.8398467Z Updating files:  21% (4692/21769)
+2026-12-24T16:40:49.2147219Z Updating files:  22% (4790/21769)
+2026-12-24T16:40:49.3534983Z Updating files:  23% (5007/21769)
+2026-12-24T16:40:49.3631923Z Updating files:  24% (5225/21769)
+2026-12-24T16:40:49.3715604Z Updating files:  25% (5443/21769)
+2026-12-24T16:40:49.3965059Z Updating files:  26% (5660/21769)
+2026-12-24T16:40:49.4121067Z Updating files:  27% (5878/21769)
+2026-12-24T16:40:49.4257348Z Updating files:  28% (6096/21769)
+2026-12-24T16:40:49.4385281Z Updating files:  29% (6314/21769)
+2026-12-24T16:40:49.4511639Z Updating files:  30% (6531/21769)
+2026-12-24T16:40:49.4642152Z Updating files:  31% (6749/21769)
+2026-12-24T16:40:49.4745903Z Updating files:  32% (6967/21769)
+2026-12-24T16:40:49.4864342Z Updating files:  33% (7184/21769)
+2026-12-24T16:40:49.5009714Z Updating files:  34% (7402/21769)
+2026-12-24T16:40:49.5155968Z Updating files:  35% (7620/21769)
+2026-12-24T16:40:49.5627996Z Updating files:  36% (7837/21769)
+2026-12-24T16:40:49.5796631Z Updating files:  37% (8055/21769)
+2026-12-24T16:40:49.6015711Z Updating files:  38% (8273/21769)
+2026-12-24T16:40:49.6447163Z Updating files:  39% (8490/21769)
+2026-12-24T16:40:49.6604442Z Updating files:  40% (8708/21769)
+2026-12-24T16:40:49.6739605Z Updating files:  41% (8926/21769)
+2026-12-24T16:40:49.6871691Z Updating files:  42% (9143/21769)
+2026-12-24T16:40:49.6965816Z Updating files:  43% (9361/21769)
+2026-12-24T16:40:49.7082303Z Updating files:  44% (9579/21769)
+2026-12-24T16:40:49.7242215Z Updating files:  45% (9797/21769)
+2026-12-24T16:40:50.1584736Z Updating files:  46% (10014/21769)
+2026-12-24T16:40:50.2020267Z Updating files:  46% (10139/21769)
+2026-12-24T16:40:50.6537422Z Updating files:  47% (10232/21769)
+2026-12-24T16:40:50.6716485Z Updating files:  48% (10450/21769)
+2026-12-24T16:40:50.6848860Z Updating files:  49% (10667/21769)
+2026-12-24T16:40:50.7032007Z Updating files:  50% (10885/21769)
+2026-12-24T16:40:50.7796007Z Updating files:  51% (11103/21769)
+2026-12-24T16:40:50.7948183Z Updating files:  52% (11320/21769)
+2026-12-24T16:40:50.8041666Z Updating files:  53% (11538/21769)
+2026-12-24T16:40:50.8211735Z Updating files:  54% (11756/21769)
+2026-12-24T16:40:50.8224941Z Updating files:  55% (11973/21769)
+2026-12-24T16:40:50.8363798Z Updating files:  55% (11999/21769)
+2026-12-24T16:40:50.8522119Z Updating files:  56% (12191/21769)
+2026-12-24T16:40:50.8642722Z Updating files:  57% (12409/21769)
+2026-12-24T16:40:50.8792882Z Updating files:  58% (12627/21769)
+2026-12-24T16:40:50.9000230Z Updating files:  59% (12844/21769)
+2026-12-24T16:40:50.9142732Z Updating files:  60% (13062/21769)
+2026-12-24T16:40:50.9306097Z Updating files:  61% (13280/21769)
+2026-12-24T16:40:51.5198468Z Updating files:  62% (13497/21769)
+2026-12-24T16:40:51.5345880Z Updating files:  63% (13715/21769)
+2026-12-24T16:40:51.5805662Z Updating files:  64% (13933/21769)
+2026-12-24T16:40:51.5971404Z Updating files:  65% (14150/21769)
+2026-12-24T16:40:51.6366899Z Updating files:  66% (14368/21769)
+2026-12-24T16:40:51.6666502Z Updating files:  67% (14586/21769)
+2026-12-24T16:40:51.6777635Z Updating files:  68% (14803/21769)
+2026-12-24T16:40:51.6887782Z Updating files:  69% (15021/21769)
+2026-12-24T16:40:51.7012180Z Updating files:  70% (15239/21769)
+2026-12-24T16:40:51.7190305Z Updating files:  71% (15456/21769)
+2026-12-24T16:40:51.7326995Z Updating files:  72% (15674/21769)
+2026-12-24T16:40:51.7461993Z Updating files:  73% (15892/21769)
+2026-12-24T16:40:51.8008121Z Updating files:  74% (16110/21769)
+2026-12-24T16:40:51.8227903Z Updating files:  75% (16327/21769)
+2026-12-24T16:40:51.8591748Z Updating files:  75% (16332/21769)
+2026-12-24T16:40:51.9168152Z Updating files:  76% (16545/21769)
+2026-12-24T16:40:51.9773810Z Updating files:  77% (16763/21769)
+2026-12-24T16:40:52.0054987Z Updating files:  78% (16980/21769)
+2026-12-24T16:40:52.0166641Z Updating files:  79% (17198/21769)
+2026-12-24T16:40:52.0288388Z Updating files:  80% (17416/21769)
+2026-12-24T16:40:52.1268664Z Updating files:  81% (17633/21769)
+2026-12-24T16:40:52.1395082Z Updating files:  82% (17851/21769)
+2026-12-24T16:40:52.1515682Z Updating files:  83% (18069/21769)
+2026-12-24T16:40:52.1650708Z Updating files:  84% (18286/21769)
+2026-12-24T16:40:52.1775661Z Updating files:  85% (18504/21769)
+2026-12-24T16:40:52.1893308Z Updating files:  86% (18722/21769)
+2026-12-24T16:40:52.2011246Z Updating files:  87% (18940/21769)
+2026-12-24T16:40:52.2159881Z Updating files:  88% (19157/21769)
+2026-12-24T16:40:52.2294078Z Updating files:  89% (19375/21769)
+2026-12-24T16:40:52.2479989Z Updating files:  90% (19593/21769)
+2026-12-24T16:40:52.2605719Z Updating files:  91% (19810/21769)
+2026-12-24T16:40:52.2733765Z Updating files:  92% (20028/21769)
+2026-12-24T16:40:52.3197133Z Updating files:  93% (20246/21769)
+2026-12-24T16:40:52.3293244Z Updating files:  94% (20463/21769)
+2026-12-24T16:40:52.3480633Z Updating files:  95% (20681/21769)
+2026-12-24T16:40:52.3596358Z Updating files:  96% (20899/21769)
+2026-12-24T16:40:52.3725527Z Updating files:  97% (21116/21769)
+2026-12-24T16:40:52.4159898Z Updating files:  98% (21334/21769)
+2026-12-24T16:40:52.4501195Z Updating files:  99% (21552/21769)
+2026-12-24T16:40:52.4501662Z Updating files: 100% (21769/21769)
+2026-12-24T16:40:52.4502091Z Updating files: 100% (21769/21769), done.
+2026-12-24T16:40:52.5581295Z Note: switching to 'f04c37a7f1f52ee0a12495325470599a4c57028d'.
+2026-12-24T16:40:52.5582119Z 
+2026-12-24T16:40:52.5582829Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-24T16:40:52.5583829Z changes and commit them, and you can discard any commits you make in this
+2026-12-24T16:40:52.5584777Z state without impacting any branches by switching back to a branch.
+2026-12-24T16:40:52.5585283Z 
+2026-12-24T16:40:52.5585894Z If you want to create a new branch to retain commits you create, you may
+2026-12-24T16:40:52.5586715Z do so (now or later) by using -c with the switch command. Example:
+2026-12-24T16:40:52.5587187Z 
+2026-12-24T16:40:52.5587393Z   git switch -c <new-branch-name>
+2026-12-24T16:40:52.5587716Z 
+2026-12-24T16:40:52.5587913Z Or undo this operation with:
+2026-12-24T16:40:52.5588231Z 
+2026-12-24T16:40:52.5588399Z   git switch -
+2026-12-24T16:40:52.5588637Z 
+2026-12-24T16:40:52.5589055Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-24T16:40:52.5589667Z 
+2026-12-24T16:40:52.5590256Z HEAD is now at f04c37a7 HSM-R03: direct lifecycle, concurrent inventory, recovery and ABI qualification
+2026-12-24T16:40:52.5908194Z ##[endgroup]
+2026-12-24T16:40:52.5958401Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T16:40:52.5991570Z f04c37a7f1f52ee0a12495325470599a4c57028d
+2026-12-24T16:40:52.6509736Z ##[group]Run test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+2026-12-24T16:40:52.6510223Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-24T16:40:52.6553433Z shell: /usr/bin/bash -e {0}
+2026-12-24T16:40:52.6553706Z env:
+2026-12-24T16:40:52.6553913Z   FOUNDRY_PROFILE: pr
+2026-12-24T16:40:52.6554146Z ##[endgroup]
+2026-12-24T16:40:52.7650865Z ##[group]Run actions/setup-node@v4
+2026-12-24T16:40:52.7651187Z with:
+2026-12-24T16:40:52.7651401Z   node-version: 24
+2026-12-24T16:40:52.7651620Z   always-auth: false
+2026-12-24T16:40:52.7651839Z   check-latest: false
+2026-12-24T16:40:52.7654428Z   token: ***
+2026-12-24T16:40:52.7654638Z env:
+2026-12-24T16:40:52.7654831Z   FOUNDRY_PROFILE: pr
+2026-12-24T16:40:52.7655049Z ##[endgroup]
+2026-12-24T16:40:53.1145203Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2026-12-24T16:40:53.1150683Z (node:2548) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T16:40:53.1151826Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T16:40:53.1153754Z ##[group]Environment details
+2026-12-24T16:40:54.0947255Z node: v24.24.0
+2026-12-24T16:40:54.0947746Z npm: 11.21.3
+2026-12-24T16:40:54.0948122Z yarn: 1.22.22
+2026-12-24T16:40:54.0949550Z ##[endgroup]
+2026-12-24T16:40:54.1143954Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-24T16:40:54.1144300Z with:
+2026-12-24T16:40:54.1144502Z   version: stable
+2026-12-24T16:40:54.1144719Z   network: ethereum
+2026-12-24T16:40:54.1144928Z   cache: true
+2026-12-24T16:40:54.1145233Z   cache-key: qualify-market-f04c37a7f1f52ee0a12495325470599a4c57028d
+2026-12-24T16:40:54.1145625Z   cache-restore-keys: qualify-market-
+2026-12-24T16:40:54.1145885Z env:
+2026-12-24T16:40:54.1146084Z   FOUNDRY_PROFILE: pr
+2026-12-24T16:40:54.1146306Z ##[endgroup]
+2026-12-24T16:40:54.2481805Z Installing Foundry (version: stable)
+2026-12-24T16:40:54.2483098Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-24T16:40:54.3302083Z Running foundryup installer...
+2026-12-24T16:40:55.2000563Z Running: foundryup 
+2026-12-24T16:40:58.6117647Z Added /home/runner/.foundry/bin to PATH
+2026-12-24T16:40:58.6119032Z Primary key: linux-foundry-chain-fork-qualify-market-f04c37a7f1f52ee0a12495325470599a4c57028d
+2026-12-24T16:40:58.6127191Z Restore keys: linux-foundry-chain-fork-qualify-market-
+2026-12-24T16:40:58.7696895Z Cache not found
+2026-12-24T16:40:58.7697382Z Running: forge --version
+2026-12-24T16:40:58.7773851Z forge Version: 1.11.0
+2026-12-24T16:40:58.7774514Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-24T16:40:58.7775320Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-24T16:40:58.7775935Z Build Profile: build
+2026-12-24T16:40:58.7782261Z Running: cast --version
+2026-12-24T16:40:58.7896115Z cast Version: 1.11.0
+2026-12-24T16:40:58.7896763Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-24T16:40:58.7897588Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-24T16:40:58.7898239Z Build Profile: build
+2026-12-24T16:40:58.7911370Z Running: anvil --version
+2026-12-24T16:40:58.7960561Z anvil Version: 1.11.0
+2026-12-24T16:40:58.7961208Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-24T16:40:58.7962047Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-24T16:40:58.7962660Z Build Profile: build
+2026-12-24T16:40:58.7965924Z Running: chisel --version
+2026-12-24T16:40:58.8011000Z chisel Version: 1.11.0
+2026-12-24T16:40:58.8011475Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-24T16:40:58.8012018Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-24T16:40:58.8012465Z Build Profile: build
+2026-12-24T16:40:58.8146712Z ##[group]Run npm ci --prefix commerce --ignore-scripts
+2026-12-24T16:40:58.8147189Z [36;1mnpm ci --prefix commerce --ignore-scripts[0m
+2026-12-24T16:40:58.8147573Z [36;1mnpm ci --prefix commerce/web --ignore-scripts[0m
+2026-12-24T16:40:58.8147984Z [36;1mnpm ci --prefix packages/420-sdk --ignore-scripts[0m
+2026-12-24T16:40:58.8148351Z [36;1mnpm run build --prefix packages/420-sdk[0m
+2026-12-24T16:40:58.8193675Z shell: /usr/bin/bash -e {0}
+2026-12-24T16:40:58.8193955Z env:
+2026-12-24T16:40:58.8194158Z   FOUNDRY_PROFILE: pr
+2026-12-24T16:40:58.8194390Z ##[endgroup]
+2026-12-24T16:41:01.2258788Z 
+2026-12-24T16:41:01.2259499Z added 95 packages, and audited 96 packages in 2s
+2026-12-24T16:41:01.2259850Z 
+2026-12-24T16:41:01.2260667Z 24 packages are looking for funding
+2026-12-24T16:41:01.2262527Z   run `npm fund` for details
+2026-12-24T16:41:01.2271474Z 
+2026-12-24T16:41:01.2271671Z found 0 vulnerabilities
+2026-12-24T16:41:03.2107508Z 
+2026-12-24T16:41:03.2108700Z added 93 packages, and audited 94 packages in 2s
+2026-12-24T16:41:03.2109192Z 
+2026-12-24T16:41:03.2109516Z 19 packages are looking for funding
+2026-12-24T16:41:03.2110102Z   run `npm fund` for details
+2026-12-24T16:41:03.2187142Z 
+2026-12-24T16:41:03.2187771Z 6 vulnerabilities (3 moderate, 2 high, 1 critical)
+2026-12-24T16:41:03.2188254Z 
+2026-12-24T16:41:03.2188853Z To address issues that do not require attention, run:
+2026-12-24T16:41:03.2219390Z   npm audit fix
+2026-12-24T16:41:03.2219713Z 
+2026-12-24T16:41:03.2221010Z To address all issues, run:
+2026-12-24T16:41:03.2221433Z   npm audit fix --force
+2026-12-24T16:41:03.2221677Z 
+2026-12-24T16:41:03.2221892Z Run `npm audit` for details.
+2026-12-24T16:41:03.8682537Z 
+2026-12-24T16:41:03.8683641Z added 1 package, and audited 2 packages in 571ms
+2026-12-24T16:41:03.8690657Z 
+2026-12-24T16:41:03.8691020Z found 0 vulnerabilities
+2026-12-24T16:41:04.0768070Z 
+2026-12-24T16:41:04.0768710Z > @420/sdk@0.1.0 build
+2026-12-24T16:41:04.0769877Z > tsc -p tsconfig.json && node scripts/package-bridge-runtime.mjs
+2026-12-24T16:41:04.0770816Z 
+2026-12-24T16:41:05.5595882Z ##[group]Run set -o pipefail
+2026-12-24T16:41:05.5596367Z [36;1mset -o pipefail[0m
+2026-12-24T16:41:05.5596784Z [36;1mmkdir -p artifacts/hsm-r03[0m
+2026-12-24T16:41:05.5597428Z [36;1mgit rev-parse HEAD > artifacts/hsm-r03/qualified-candidate.txt[0m
+2026-12-24T16:41:05.5598323Z [36;1mpython3 scripts/commerce/qualify-hsm-r03.py 2>&1 | tee artifacts/hsm-r03/qualification.log[0m
+2026-12-24T16:41:05.5637906Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T16:41:05.5638331Z env:
+2026-12-24T16:41:05.5638572Z   FOUNDRY_PROFILE: pr
+2026-12-24T16:41:05.5638840Z ##[endgroup]
+2026-12-24T16:41:05.6503160Z HSM-R03: 3 direct test units, 36-file Solidity closure
+2026-12-24T16:41:06.2429180Z Compiling 36 files with Solc 0.8.24
+2026-12-24T16:41:26.5107385Z Solc 0.8.24 finished in 20.27s
+2026-12-24T16:41:26.5221327Z Compiler run successful!
+2026-12-24T16:41:28.2610939Z 
+2026-12-24T16:41:28.2611843Z Ran 8 tests for test/Market420.t.sol:Market420Test
+2026-12-24T16:41:28.2612860Z [PASS] testCancellationReleasesInventory() (gas: 5078294)
+2026-12-24T16:41:28.2613895Z [PASS] testCompletionConsumesInventory() (gas: 5182678)
+2026-12-24T16:41:28.2615078Z [PASS] testDisputeCanOnlyRefundThroughSettlementAdapter() (gas: 5224389)
+2026-12-24T16:41:28.2616263Z [PASS] testInactivePolicyCannotPublishListing() (gas: 3979954)
+2026-12-24T16:41:28.2617388Z [PASS] testInventoryReservationPreventsOversell() (gas: 5092784)
+2026-12-24T16:41:28.2618459Z [PASS] testListingHistoryIsRevisionPinned() (gas: 4888303)
+2026-12-24T16:41:28.2619628Z [PASS] testOrderLifecycleUsesAuthorizedSettlementReporter() (gas: 5189752)
+2026-12-24T16:41:28.2620965Z [PASS] testRevisionCannotResetFiniteQuantity() (gas: 4539478)
+2026-12-24T16:41:28.2622176Z Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 1.73s (5.33ms CPU time)
+2026-12-24T16:41:28.4778147Z 
+2026-12-24T16:41:28.4779109Z Ran 29 tests for test/MarketPaySettlementAdapter420.t.sol:MarketPaySettlementAdapter420Test
+2026-12-24T16:41:28.4780541Z [PASS] testCancelledOrderRejectsPayment() (gas: 1044123)
+2026-12-24T16:41:28.4781284Z [PASS] testCanonicalPaymentAndFullRefundReleaseStock() (gas: 2335359)
+2026-12-24T16:41:28.4782167Z [PASS] testChainMismatchRejected() (gas: 786926)
+2026-12-24T16:41:28.4783281Z [PASS] testCompletedOrderCannotReleaseStock() (gas: 2159470)
+2026-12-24T16:41:28.4785048Z [PASS] testDisputedOrderRefundsAndRevocationRollsBackRefundFlag() (gas: 2467419)
+2026-12-24T16:41:28.4786169Z [PASS] testDuplicatePaymentAndRefundRejected() (gas: 2112305)
+2026-12-24T16:41:28.4787151Z [PASS] testFuzzPartialRefundConservesReservation(uint8) (runs: 2500, μ: 2425430, ~: 2425430)
+2026-12-24T16:41:28.4787851Z [PASS] testInactiveMerchantRejectsPaymentButAllowsRefund() (gas: 2448509)
+2026-12-24T16:41:28.4788395Z [PASS] testOtherOrderCannotReusePayment() (gas: 1608735)
+2026-12-24T16:41:28.4788874Z [PASS] testPartialRefundNeverReleasesStock() (gas: 2394332)
+2026-12-24T16:41:28.4789341Z [PASS] testRefundBeforePaymentRejected() (gas: 32894)
+2026-12-24T16:41:28.4789775Z [PASS] testRejectFastAcceptance() (gas: 3039952)
+2026-12-24T16:41:28.4790236Z [PASS] testRejectFinalizedButUnsettledPayment() (gas: 844206)
+2026-12-24T16:41:28.4791429Z [PASS] testRejectForeignCurrencyInvoice() (gas: 3039682)
+2026-12-24T16:41:28.4791886Z [PASS] testRejectMissingReceipt() (gas: 908133)
+2026-12-24T16:41:28.4792325Z [PASS] testRejectMultiUseInvoice() (gas: 3020164)
+2026-12-24T16:41:28.4792761Z [PASS] testRejectPartialInvoiceMode() (gas: 3040951)
+2026-12-24T16:41:28.4793192Z [PASS] testRejectUnfinalizedPayment() (gas: 687064)
+2026-12-24T16:41:28.4793595Z [PASS] testRejectUnpaidInvoice() (gas: 779714)
+2026-12-24T16:41:28.4793989Z [PASS] testRejectWrongAmount() (gas: 928327)
+2026-12-24T16:41:28.4794367Z [PASS] testRejectWrongBuyer() (gas: 928302)
+2026-12-24T16:41:28.4794739Z [PASS] testRejectWrongInvoice() (gas: 928110)
+2026-12-24T16:41:28.4795115Z [PASS] testRejectWrongMerchant() (gas: 928159)
+2026-12-24T16:41:28.4795592Z [PASS] testRevokedReporterRollsBackReplayState() (gas: 1385787)
+2026-12-24T16:41:28.4796846Z [PASS] testSecondPaymentCannotReplaceBinding() (gas: 1649355)
+2026-12-24T16:41:28.4797643Z [PASS] testSwapInputCanDifferFromPinnedSettlementOutput() (gas: 1074446)
+2026-12-24T16:41:28.4798183Z [PASS] testTipsMustAlsoBeFullyRefunded() (gas: 2372069)
+2026-12-24T16:41:28.4798671Z [PASS] testUnknownOrderAndEOADependencyRejected() (gas: 262965)
+2026-12-24T16:41:28.4799149Z [PASS] testWrongSettlementAssetRejected() (gas: 1124847)
+2026-12-24T16:41:28.4799699Z Suite result: ok. 29 passed; 0 failed; 0 skipped; finished in 1.95s (1.96s CPU time)
+2026-12-24T16:41:28.4800038Z 
+2026-12-24T16:41:28.4800259Z Ran 9 tests for test/MarketHSMR03.t.sol:MarketHSMR03Test
+2026-12-24T16:41:28.4801627Z [PASS] testCompetingOrdersRevisionAndAtomicFailures() (gas: 2916439)
+2026-12-24T16:41:28.4802466Z [PASS] testFuzzConservationAcrossRepeatedCycles(uint256) (runs: 2500, μ: 3977748, ~: 4000950)
+2026-12-24T16:41:28.4803203Z [PASS] testInactiveAdapterAndZeroFixedPriceCannotPublishOrRevise() (gas: 941982)
+2026-12-24T16:41:28.4803804Z [PASS] testInventoryAuthorityAndSingleUse() (gas: 1993246)
+2026-12-24T16:41:28.4804317Z [PASS] testLifecycleOwnershipExpiryAndDuplicate() (gas: 2550960)
+2026-12-24T16:41:28.4804841Z [PASS] testOrderTimeRevocationAndExistingOrder() (gas: 2343015)
+2026-12-24T16:41:28.4805483Z [PASS] testPausedSellerRecoveryCannotReleasePaidDisputedOrCrossListing() (gas: 3782421)
+2026-12-24T16:41:28.4806177Z [PASS] testRecoveryBatchBoundAndSuccessfulMultipleRecovery() (gas: 2584380)
+2026-12-24T16:41:28.4806884Z [PASS] testReplenishmentNewListingPreservesExistingReservationAndSold() (gas: 3906707)
+2026-12-24T16:41:28.4807600Z Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 1.95s (1.95s CPU time)
+2026-12-24T16:41:28.4807922Z 
+2026-12-24T16:41:28.4808314Z Ran 3 test suites in 1.95s (5.63s CPU time): 46 tests passed, 0 failed, 0 skipped (46 total tests)
+2026-12-24T16:41:28.5102702Z No files changed, compilation skipped
+2026-12-24T16:41:28.5108907Z 
+2026-12-24T16:41:28.5110940Z ╭-------------------------------+------------------+-------------------+--------------------+---------------------╮
+2026-12-24T16:41:28.5111864Z | Contract                      | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
+2026-12-24T16:41:28.5112580Z +=================================================================================================================+
+2026-12-24T16:41:28.5113240Z | GenesisMockEnvironment420     | 1,244            | 10,977            | 23,332             | 38,175              |
+2026-12-24T16:41:28.5113946Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5114624Z | InventoryReservation420       | 3,361            | 3,608             | 21,215             | 45,544              |
+2026-12-24T16:41:28.5115297Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5115974Z | InvoiceRegistry420            | 14,205           | 14,536            | 10,371             | 34,616              |
+2026-12-24T16:41:28.5116639Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5117575Z | ListingRegistry420            | 4,430            | 4,608             | 20,146             | 44,544              |
+2026-12-24T16:41:28.5118238Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5119010Z | MarketPaySettlementAdapter420 | 7,465            | 8,447             | 17,111             | 40,705              |
+2026-12-24T16:41:28.5119729Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5120667Z | MarketPolicyRegistry420       | 1,600            | 1,768             | 22,976             | 47,384              |
+2026-12-24T16:41:28.5121610Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5122313Z | MerchantRegistry420           | 9,562            | 9,865             | 15,014             | 39,287              |
+2026-12-24T16:41:28.5122978Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5123648Z | MockAssetCapabilitiesV1       | 548              | 575               | 24,028             | 48,577              |
+2026-12-24T16:41:28.5124321Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5125001Z | MockCanonicalAssetRegistryV1  | 932              | 959               | 23,644             | 48,193              |
+2026-12-24T16:41:28.5125677Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5126332Z | MockChainContextV1            | 359              | 427               | 24,217             | 48,725              |
+2026-12-24T16:41:28.5126985Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5127653Z | MockFeeQuoteV1                | 675              | 702               | 23,901             | 48,450              |
+2026-12-24T16:41:28.5128294Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5128965Z | MockGovernanceAuthorityV1     | 465              | 505               | 24,111             | 48,647              |
+2026-12-24T16:41:28.5129662Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5130527Z | MockMetadataCommitmentV1      | 441              | 468               | 24,135             | 48,684              |
+2026-12-24T16:41:28.5131291Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5131974Z | MockPauseRegistryV1           | 454              | 481               | 24,122             | 48,671              |
+2026-12-24T16:41:28.5132643Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5133311Z | MockProtocolRegistryV1        | 1,380            | 1,407             | 23,196             | 47,745              |
+2026-12-24T16:41:28.5133976Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5134638Z | MockReplayProtectionV1        | 313              | 340               | 24,263             | 48,812              |
+2026-12-24T16:41:28.5135295Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5135935Z | MockRiskLimitsV1              | 484              | 521               | 24,092             | 48,631              |
+2026-12-24T16:41:28.5136583Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5137409Z | MockSettlementHealthV1        | 577              | 604               | 23,999             | 48,548              |
+2026-12-24T16:41:28.5138066Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5138716Z | MockSystemSafetyV1            | 594              | 633               | 23,982             | 48,519              |
+2026-12-24T16:41:28.5139365Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5140028Z | OrderRegistry420              | 5,982            | 6,338             | 18,594             | 42,814              |
+2026-12-24T16:41:28.5141120Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5141807Z | PaymentRegistry420            | 16,558           | 16,924            | 8,018              | 32,228              |
+2026-12-24T16:41:28.5142475Z |-------------------------------+------------------+-------------------+--------------------+---------------------|
+2026-12-24T16:41:28.5143122Z | RefundManager420              | 16,687           | 17,025            | 7,889              | 32,127              |
+2026-12-24T16:41:28.5143974Z ╰-------------------------------+------------------+-------------------+--------------------+---------------------╯
+2026-12-24T16:41:28.5144423Z 
+2026-12-24T16:41:28.5468646Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5470078Z     ╭▸ src/pay/RefundManager420.sol:117:95
+2026-12-24T16:41:28.5470996Z     │
+2026-12-24T16:41:28.5472632Z 117 │         refunds[refundId] = Refund(paymentId, settlementAsset, recipient, amount, reasonHash, uint64(block.timestamp));
+2026-12-24T16:41:28.5474642Z     │                                                                                               ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5475572Z     │
+2026-12-24T16:41:28.5476522Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5477516Z     │       
+2026-12-24T16:41:28.5478375Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5479535Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5480499Z     │       
+2026-12-24T16:41:28.5481037Z     │       
+2026-12-24T16:41:28.5481955Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5482484Z 
+2026-12-24T16:41:28.5483418Z warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+2026-12-24T16:41:28.5484671Z     ╭▸ src/pay/RefundManager420.sol:147:21
+2026-12-24T16:41:28.5485275Z     │
+2026-12-24T16:41:28.5485937Z 147 │             require(token.transferFrom(msg.sender, address(this), amount), "fund transfer");
+2026-12-24T16:41:28.5486589Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5486945Z     │
+2026-12-24T16:41:28.5487324Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2026-12-24T16:41:28.5487601Z 
+2026-12-24T16:41:28.5488177Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2026-12-24T16:41:28.5488877Z     ╭▸ src/pay/RefundManager420.sol:150:9
+2026-12-24T16:41:28.5489169Z     │
+2026-12-24T16:41:28.5489572Z 150 │         emit AuthorizedRefundFunded(paymentId, asset, amount);
+2026-12-24T16:41:28.5490074Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5490748Z     │
+2026-12-24T16:41:28.5491267Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2026-12-24T16:41:28.5491546Z 
+2026-12-24T16:41:28.5491830Z warning[unused-return]: return value of an external call is not used
+2026-12-24T16:41:28.5492295Z     ╭▸ src/pay/RefundManager420.sol:136:13
+2026-12-24T16:41:28.5492578Z     │
+2026-12-24T16:41:28.5493097Z 136 │             IPaymentRefundAccounting420(paymentRegistry).refundAccounting(paymentId);
+2026-12-24T16:41:28.5493989Z     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5494338Z     │
+2026-12-24T16:41:28.5494699Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2026-12-24T16:41:28.5494949Z 
+2026-12-24T16:41:28.5495373Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2026-12-24T16:41:28.5495985Z     ╭▸ src/pay/RefundManager420.sol:148:21
+2026-12-24T16:41:28.5496268Z     │
+2026-12-24T16:41:28.5496834Z 148 │             require(token.balanceOf(address(this)) - beforeBalance == amount, "fund delta");
+2026-12-24T16:41:28.5497471Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5497810Z     │
+2026-12-24T16:41:28.5498374Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2026-12-24T16:41:28.5498684Z 
+2026-12-24T16:41:28.5499106Z warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `refundPayoutLocked` is updated
+2026-12-24T16:41:28.5499686Z     ╭▸ src/pay/RefundManager420.sol:171:26
+2026-12-24T16:41:28.5499978Z     │
+2026-12-24T16:41:28.5500627Z 171 │             (bool ok,) = payable(msg.sender).call{value: amount}("");
+2026-12-24T16:41:28.5501162Z     │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5501480Z     │
+2026-12-24T16:41:28.5501833Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+2026-12-24T16:41:28.5502092Z 
+2026-12-24T16:41:28.5502474Z warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+2026-12-24T16:41:28.5503028Z     ╭▸ src/pay/RefundManager420.sol:177:21
+2026-12-24T16:41:28.5503315Z     │
+2026-12-24T16:41:28.5503786Z 177 │             require(token.transfer(msg.sender, amount), "fund unwind transfer");
+2026-12-24T16:41:28.5504312Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5504623Z     │
+2026-12-24T16:41:28.5504993Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2026-12-24T16:41:28.5505252Z 
+2026-12-24T16:41:28.5505818Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2026-12-24T16:41:28.5506509Z     ╭▸ src/pay/RefundManager420.sol:181:9
+2026-12-24T16:41:28.5506793Z     │
+2026-12-24T16:41:28.5507242Z 181 │         emit AuthorizedRefundFundingCancelled(paymentId, asset, amount);
+2026-12-24T16:41:28.5507828Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5508152Z     │
+2026-12-24T16:41:28.5508519Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2026-12-24T16:41:28.5508782Z 
+2026-12-24T16:41:28.5509049Z warning[unused-return]: return value of an external call is not used
+2026-12-24T16:41:28.5509502Z     ╭▸ src/pay/RefundManager420.sol:167:41
+2026-12-24T16:41:28.5509786Z     │
+2026-12-24T16:41:28.5510672Z 167 │         (, address canonicalAsset,,,) = IPaymentRefundAccounting420(paymentRegistry).refundAccounting(paymentId);
+2026-12-24T16:41:28.5511525Z     │                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5511909Z     │
+2026-12-24T16:41:28.5512253Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2026-12-24T16:41:28.5512507Z 
+2026-12-24T16:41:28.5512990Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2026-12-24T16:41:28.5513577Z     ╭▸ src/pay/RefundManager420.sol:178:21
+2026-12-24T16:41:28.5513857Z     │
+2026-12-24T16:41:28.5514444Z 178 │             require(token.balanceOf(msg.sender) - beforeRecipient == amount, "fund unwind recipient");
+2026-12-24T16:41:28.5515262Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5515618Z     │
+2026-12-24T16:41:28.5516025Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2026-12-24T16:41:28.5516453Z 
+2026-12-24T16:41:28.5516869Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2026-12-24T16:41:28.5517455Z     ╭▸ src/pay/RefundManager420.sol:179:21
+2026-12-24T16:41:28.5517737Z     │
+2026-12-24T16:41:28.5518294Z 179 │             require(beforeContract - token.balanceOf(address(this)) == amount, "fund unwind delta");
+2026-12-24T16:41:28.5518939Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5519276Z     │
+2026-12-24T16:41:28.5519664Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2026-12-24T16:41:28.5519953Z 
+2026-12-24T16:41:28.5520480Z warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `refundPayoutLocked` is updated
+2026-12-24T16:41:28.5521063Z     ╭▸ src/pay/RefundManager420.sol:258:28
+2026-12-24T16:41:28.5521349Z     │
+2026-12-24T16:41:28.5521765Z 258 │             (bool paid,) = payable(recipient).call{value: amount}("");
+2026-12-24T16:41:28.5522282Z     │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5522595Z     │
+2026-12-24T16:41:28.5522948Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+2026-12-24T16:41:28.5523208Z 
+2026-12-24T16:41:28.5523584Z warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+2026-12-24T16:41:28.5524142Z     ╭▸ src/pay/RefundManager420.sol:264:21
+2026-12-24T16:41:28.5524441Z     │
+2026-12-24T16:41:28.5524904Z 264 │             require(token.transfer(recipient, amount), "refund transfer");
+2026-12-24T16:41:28.5525407Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5525704Z     │
+2026-12-24T16:41:28.5526077Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2026-12-24T16:41:28.5526346Z 
+2026-12-24T16:41:28.5526913Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2026-12-24T16:41:28.5527620Z     ╭▸ src/pay/RefundManager420.sol:217:9
+2026-12-24T16:41:28.5527907Z     │
+2026-12-24T16:41:28.5528302Z 217 │         emit RefundRecorded(refundId, paymentId, asset, amount);
+2026-12-24T16:41:28.5528829Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5529149Z     │
+2026-12-24T16:41:28.5529506Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2026-12-24T16:41:28.5529784Z 
+2026-12-24T16:41:28.5530545Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2026-12-24T16:41:28.5531319Z     ╭▸ src/pay/RefundManager420.sol:218:9
+2026-12-24T16:41:28.5531607Z     │
+2026-12-24T16:41:28.5532089Z 218 │         emit FundedRefundPaid(refundId, paymentId, recipient, asset, amount);
+2026-12-24T16:41:28.5532681Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5533175Z     │
+2026-12-24T16:41:28.5533539Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2026-12-24T16:41:28.5533807Z 
+2026-12-24T16:41:28.5534012Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5534429Z     ╭▸ src/pay/RefundManager420.sol:213:85
+2026-12-24T16:41:28.5534712Z     │
+2026-12-24T16:41:28.5535312Z 213 │         refunds[refundId] = Refund(paymentId, asset, recipient, amount, reasonHash, uint64(block.timestamp));
+2026-12-24T16:41:28.5536029Z     │                                                                                     ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5536390Z     │
+2026-12-24T16:41:28.5536786Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5537179Z     │       
+2026-12-24T16:41:28.5537646Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5538119Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5538568Z     │       
+2026-12-24T16:41:28.5538968Z     │       
+2026-12-24T16:41:28.5539637Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5540108Z 
+2026-12-24T16:41:28.5540866Z warning[reentrancy-no-eth]: external call can be reentered before `refunds` is updated
+2026-12-24T16:41:28.5541843Z     ╭▸ src/pay/RefundManager420.sol:238:9
+2026-12-24T16:41:28.5542352Z     │
+2026-12-24T16:41:28.5543077Z 238 │         ledger.applyMerchantRefund(paymentId, amount);
+2026-12-24T16:41:28.5544078Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5544569Z     │
+2026-12-24T16:41:28.5545213Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2026-12-24T16:41:28.5545669Z 
+2026-12-24T16:41:28.5546375Z warning[reentrancy-no-eth]: external call can be reentered before `refundPayoutLocked` is updated
+2026-12-24T16:41:28.5547891Z     ╭▸ src/pay/RefundManager420.sol:248:21
+2026-12-24T16:41:28.5548470Z     │
+2026-12-24T16:41:28.5549571Z 248 │             require(token.transferFrom(msg.sender, address(this), amount), "refund funding transfer");
+2026-12-24T16:41:28.5551341Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5552255Z     │
+2026-12-24T16:41:28.5552906Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2026-12-24T16:41:28.5553201Z 
+2026-12-24T16:41:28.5553617Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2026-12-24T16:41:28.5554205Z     ╭▸ src/pay/RefundManager420.sol:232:16
+2026-12-24T16:41:28.5554496Z     │
+2026-12-24T16:41:28.5554994Z 232 │             && block.timestamp <= invoice.refundUntil, "refund controller/window");
+2026-12-24T16:41:28.5555540Z     │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5555843Z     │
+2026-12-24T16:41:28.5556237Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2026-12-24T16:41:28.5556510Z 
+2026-12-24T16:41:28.5557330Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2026-12-24T16:41:28.5559164Z     ╭▸ src/pay/RefundManager420.sol:252:9
+2026-12-24T16:41:28.5559682Z     │
+2026-12-24T16:41:28.5560579Z 252 │         emit RefundRecorded(refundId, paymentId, asset, amount);
+2026-12-24T16:41:28.5561516Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5562064Z     │
+2026-12-24T16:41:28.5562695Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2026-12-24T16:41:28.5563150Z 
+2026-12-24T16:41:28.5564131Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2026-12-24T16:41:28.5565290Z     ╭▸ src/pay/RefundManager420.sol:253:9
+2026-12-24T16:41:28.5565761Z     │
+2026-12-24T16:41:28.5566767Z 253 │         emit FundedRefundPaid(refundId, paymentId, payment.payer, asset, amount);
+2026-12-24T16:41:28.5567810Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5568390Z     │
+2026-12-24T16:41:28.5568968Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2026-12-24T16:41:28.5569407Z 
+2026-12-24T16:41:28.5569845Z warning[unused-return]: return value of an external call is not used
+2026-12-24T16:41:28.5570768Z     ╭▸ src/pay/RefundManager420.sol:234:49
+2026-12-24T16:41:28.5571245Z     │
+2026-12-24T16:41:28.5572107Z 234 │         (address controller,,,, bool active,) = merchants.merchants(invoice.merchantId);
+2026-12-24T16:41:28.5573192Z     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5573850Z     │
+2026-12-24T16:41:28.5574452Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2026-12-24T16:41:28.5574892Z 
+2026-12-24T16:41:28.5575287Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5576011Z     ╭▸ src/pay/RefundManager420.sol:241:89
+2026-12-24T16:41:28.5576499Z     │
+2026-12-24T16:41:28.5577577Z 241 │         refunds[refundId] = Refund(paymentId, asset, payment.payer, amount, reasonHash, uint64(block.timestamp));
+2026-12-24T16:41:28.5578805Z     │                                                                                         ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5579444Z     │
+2026-12-24T16:41:28.5580132Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5580983Z     │       
+2026-12-24T16:41:28.5581581Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5582409Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5582965Z     │       
+2026-12-24T16:41:28.5583303Z     │       
+2026-12-24T16:41:28.5583868Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5584283Z 
+2026-12-24T16:41:28.5584964Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2026-12-24T16:41:28.5585982Z     ╭▸ src/pay/RefundManager420.sol:249:21
+2026-12-24T16:41:28.5586480Z     │
+2026-12-24T16:41:28.5587445Z 249 │             require(token.balanceOf(address(this)) - beforeContract == amount, "refund funding delta");
+2026-12-24T16:41:28.5588351Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5588692Z     │
+2026-12-24T16:41:28.5589094Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2026-12-24T16:41:28.5589395Z 
+2026-12-24T16:41:28.5589842Z warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+2026-12-24T16:41:28.5590687Z     ╭▸ src/pay/RefundManager420.sol:258:28
+2026-12-24T16:41:28.5590999Z     │
+2026-12-24T16:41:28.5591456Z 258 │             (bool paid,) = payable(recipient).call{value: amount}("");
+2026-12-24T16:41:28.5591996Z     │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5592329Z     │
+2026-12-24T16:41:28.5592910Z     ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+2026-12-24T16:41:28.5593185Z 
+2026-12-24T16:41:28.5593602Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2026-12-24T16:41:28.5594192Z     ╭▸ src/pay/RefundManager420.sol:265:21
+2026-12-24T16:41:28.5594478Z     │
+2026-12-24T16:41:28.5595025Z 265 │             require(token.balanceOf(recipient) - beforeRecipient == amount, "recipient delta");
+2026-12-24T16:41:28.5595652Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5595986Z     │
+2026-12-24T16:41:28.5596377Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2026-12-24T16:41:28.5596677Z 
+2026-12-24T16:41:28.5597248Z warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+2026-12-24T16:41:28.5597847Z     ╭▸ src/pay/RefundManager420.sol:266:21
+2026-12-24T16:41:28.5598137Z     │
+2026-12-24T16:41:28.5598671Z 266 │             require(beforeContract - token.balanceOf(address(this)) == amount, "payout delta");
+2026-12-24T16:41:28.5599306Z     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5599641Z     │
+2026-12-24T16:41:28.5600043Z     ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+2026-12-24T16:41:28.5600514Z 
+2026-12-24T16:41:28.5601117Z warning[missing-events-access-control]: `payments` is changed without an event but is used for access control
+2026-12-24T16:41:28.5601749Z     ╭▸ src/pay/PaymentRegistry420.sol:130:9
+2026-12-24T16:41:28.5602041Z     │
+2026-12-24T16:41:28.5602344Z 130 │         p.receiptHash = receiptHash;
+2026-12-24T16:41:28.5602680Z     │         ━━━━━━━━━━━━━
+2026-12-24T16:41:28.5602920Z     │
+2026-12-24T16:41:28.5603353Z     ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+2026-12-24T16:41:28.5603665Z 
+2026-12-24T16:41:28.5604196Z warning[missing-events-access-control]: `checkoutPaymentForInvoice` is changed without an event but is used for access control
+2026-12-24T16:41:28.5604881Z     ╭▸ src/pay/PaymentRegistry420.sol:210:9
+2026-12-24T16:41:28.5605173Z     │
+2026-12-24T16:41:28.5605552Z 210 │         checkoutPaymentForInvoice[invoiceId] = paymentId;
+2026-12-24T16:41:28.5605994Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5606279Z     │
+2026-12-24T16:41:28.5606687Z     ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+2026-12-24T16:41:28.5606997Z 
+2026-12-24T16:41:28.5607254Z warning[unused-return]: return value of an external call is not used
+2026-12-24T16:41:28.5607721Z     ╭▸ src/pay/InvoiceRegistry420.sol:107:49
+2026-12-24T16:41:28.5608009Z     │
+2026-12-24T16:41:28.5608483Z 107 │         (address controller,,,, bool active,) = merchants.merchants(i.merchantId);
+2026-12-24T16:41:28.5609077Z     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5609410Z     │
+2026-12-24T16:41:28.5609761Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2026-12-24T16:41:28.5610258Z 
+2026-12-24T16:41:28.5610756Z warning[unused-return]: return value of an external call is not used
+2026-12-24T16:41:28.5611244Z     ╭▸ src/pay/InvoiceRegistry420.sol:127:49
+2026-12-24T16:41:28.5611539Z     │
+2026-12-24T16:41:28.5612005Z 127 │         (address controller,,,, bool active,) = merchants.merchants(merchantId);
+2026-12-24T16:41:28.5612564Z     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5612896Z     │
+2026-12-24T16:41:28.5613238Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2026-12-24T16:41:28.5613484Z 
+2026-12-24T16:41:28.5613892Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2026-12-24T16:41:28.5614607Z     ╭▸ src/pay/InvoiceRegistry420.sol:150:33
+2026-12-24T16:41:28.5614921Z     │
+2026-12-24T16:41:28.5615386Z 150 │         require(i.amount > 0 && i.expiresAt > block.timestamp, "amount/expiry");
+2026-12-24T16:41:28.5615925Z     │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5616238Z     │
+2026-12-24T16:41:28.5616588Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2026-12-24T16:41:28.5616853Z 
+2026-12-24T16:41:28.5617242Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2026-12-24T16:41:28.5617820Z     ╭▸ src/pay/InvoiceRegistry420.sol:204:17
+2026-12-24T16:41:28.5618110Z     │
+2026-12-24T16:41:28.5618496Z 204 │         require(block.timestamp <= i.expiresAt, "expired");
+2026-12-24T16:41:28.5618947Z     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5619234Z     │
+2026-12-24T16:41:28.5619588Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2026-12-24T16:41:28.5619841Z 
+2026-12-24T16:41:28.5620062Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5620804Z    ╭▸ src/pay/MerchantRegistry420.sol:79:63
+2026-12-24T16:41:28.5621291Z    │
+2026-12-24T16:41:28.5621929Z 79 │         payoutProfiles[merchantId][1] = PayoutProfile(payout, uint64(block.timestamp), bytes32(0), true);
+2026-12-24T16:41:28.5622605Z    │                                                               ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5622944Z    │
+2026-12-24T16:41:28.5623329Z    ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5623720Z    │       
+2026-12-24T16:41:28.5624051Z    │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5624505Z    │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5624845Z    │       
+2026-12-24T16:41:28.5625052Z    │       
+2026-12-24T16:41:28.5625406Z    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5625663Z 
+2026-12-24T16:41:28.5625882Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5626294Z    ╭▸ src/pay/MerchantRegistry420.sol:81:60
+2026-12-24T16:41:28.5626587Z    │
+2026-12-24T16:41:28.5627159Z 81 │         emit PayoutProfileScheduled(merchantId, 1, payout, uint64(block.timestamp), bytes32(0));
+2026-12-24T16:41:28.5627788Z    │                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5628114Z    │
+2026-12-24T16:41:28.5628504Z    ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5628890Z    │       
+2026-12-24T16:41:28.5629222Z    │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5629673Z    │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5630003Z    │       
+2026-12-24T16:41:28.5630210Z    │       
+2026-12-24T16:41:28.5630786Z    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5631049Z 
+2026-12-24T16:41:28.5631272Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5631698Z     ╭▸ src/pay/MerchantRegistry420.sol:102:32
+2026-12-24T16:41:28.5631991Z     │
+2026-12-24T16:41:28.5632531Z 102 │         uint64 minActivation = uint64(block.timestamp);
+2026-12-24T16:41:28.5632973Z     │                                ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5633263Z     │
+2026-12-24T16:41:28.5633666Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5634063Z     │       
+2026-12-24T16:41:28.5634404Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5634862Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5635197Z     │       
+2026-12-24T16:41:28.5635418Z     │       
+2026-12-24T16:41:28.5635773Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5636025Z 
+2026-12-24T16:41:28.5636234Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5636777Z     ╭▸ src/pay/MerchantRegistry420.sol:104:29
+2026-12-24T16:41:28.5637086Z     │
+2026-12-24T16:41:28.5637464Z 104 │             minActivation = uint64(block.timestamp + 1 days);
+2026-12-24T16:41:28.5637947Z     │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5638248Z     │
+2026-12-24T16:41:28.5638639Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5639030Z     │       
+2026-12-24T16:41:28.5639362Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5639820Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5640149Z     │       
+2026-12-24T16:41:28.5640578Z     │       
+2026-12-24T16:41:28.5640988Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5641252Z 
+2026-12-24T16:41:28.5641671Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2026-12-24T16:41:28.5642278Z     ╭▸ src/pay/MerchantRegistry420.sol:156:29
+2026-12-24T16:41:28.5642582Z     │
+2026-12-24T16:41:28.5643118Z 156 │             if (p.active && p.activatesAt <= block.timestamp) return (p.primary, v, p.planHash);
+2026-12-24T16:41:28.5643703Z     │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5644007Z     │
+2026-12-24T16:41:28.5644357Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2026-12-24T16:41:28.5644622Z 
+2026-12-24T16:41:28.5644884Z warning[unused-return]: return value of an external call is not used
+2026-12-24T16:41:28.5645397Z     ╭▸ src/market/MarketPaySettlementAdapter420.sol:112:49
+2026-12-24T16:41:28.5645731Z     │
+2026-12-24T16:41:28.5646354Z 112 │         (address controller,,,, bool active,) = merchants.merchants(invoices.getInvoice(p.invoiceId).merchantId);
+2026-12-24T16:41:28.5647137Z     │                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5647531Z     │
+2026-12-24T16:41:28.5647885Z     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+2026-12-24T16:41:28.5648136Z 
+2026-12-24T16:41:28.5648475Z warning[reentrancy-no-eth]: external call can be reentered before `orders` is updated
+2026-12-24T16:41:28.5649005Z     ╭▸ src/market/OrderRegistry420.sol:115:9
+2026-12-24T16:41:28.5649296Z     │
+2026-12-24T16:41:28.5649806Z 115 │         inventoryReservation.reserve(orderId, listingId, listingRevision, quantity);
+2026-12-24T16:41:28.5650831Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5651204Z     │
+2026-12-24T16:41:28.5651582Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+2026-12-24T16:41:28.5651858Z 
+2026-12-24T16:41:28.5652258Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2026-12-24T16:41:28.5653201Z     ╭▸ src/market/OrderRegistry420.sol:104:59
+2026-12-24T16:41:28.5653731Z     │
+2026-12-24T16:41:28.5654799Z 104 │         if (!current.active || (current.expiresAt != 0 && block.timestamp >= current.expiresAt)) revert ListingInactive();
+2026-12-24T16:41:28.5655570Z     │                                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5656052Z     │
+2026-12-24T16:41:28.5656428Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2026-12-24T16:41:28.5656686Z 
+2026-12-24T16:41:28.5657251Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2026-12-24T16:41:28.5657950Z     ╭▸ src/market/OrderRegistry420.sol:119:9
+2026-12-24T16:41:28.5658241Z     │
+2026-12-24T16:41:28.5659110Z 119 │ …     emit OrderCreated(orderId, listingId, listingRevision, msg.sender, listing.seller, quantity, paymentAsset, totalAmount, listing.settlementAdapterId);
+2026-12-24T16:41:28.5660268Z     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5661072Z     │
+2026-12-24T16:41:28.5661453Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2026-12-24T16:41:28.5661739Z 
+2026-12-24T16:41:28.5661948Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5662376Z     ╭▸ src/market/OrderRegistry420.sol:117:24
+2026-12-24T16:41:28.5662673Z     │
+2026-12-24T16:41:28.5663003Z 117 │         uint64 nowTs = uint64(block.timestamp);
+2026-12-24T16:41:28.5663408Z     │                        ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5663695Z     │
+2026-12-24T16:41:28.5664389Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5664938Z     │       
+2026-12-24T16:41:28.5665296Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5665764Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5666106Z     │       
+2026-12-24T16:41:28.5666319Z     │       
+2026-12-24T16:41:28.5666690Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5666954Z 
+2026-12-24T16:41:28.5667166Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5667599Z     ╭▸ src/market/OrderRegistry420.sol:127:86
+2026-12-24T16:41:28.5667892Z     │
+2026-12-24T16:41:28.5668530Z 127 │         order.paymentRef = paymentRef; order.status = Status.PAID; order.updatedAt = uint64(block.timestamp);
+2026-12-24T16:41:28.5669292Z     │                                                                                      ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5669661Z     │
+2026-12-24T16:41:28.5670057Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5670675Z     │       
+2026-12-24T16:41:28.5671044Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5671519Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5671859Z     │       
+2026-12-24T16:41:28.5672080Z     │       
+2026-12-24T16:41:28.5672451Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5672705Z 
+2026-12-24T16:41:28.5672917Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5673523Z     ╭▸ src/market/OrderRegistry420.sol:136:101
+2026-12-24T16:41:28.5673817Z     │
+2026-12-24T16:41:28.5674526Z 136 │         order.fulfillmentHash = fulfillmentHash; order.status = Status.FULFILLED; order.updatedAt = uint64(block.timestamp);
+2026-12-24T16:41:28.5675351Z     │                                                                                                     ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5675725Z     │
+2026-12-24T16:41:28.5676115Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5676506Z     │       
+2026-12-24T16:41:28.5676853Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5677309Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5677643Z     │       
+2026-12-24T16:41:28.5677974Z     │       
+2026-12-24T16:41:28.5678340Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5678610Z 
+2026-12-24T16:41:28.5679175Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2026-12-24T16:41:28.5679869Z     ╭▸ src/market/OrderRegistry420.sol:146:9
+2026-12-24T16:41:28.5680157Z     │
+2026-12-24T16:41:28.5680799Z 146 │         emit OrderCompleted(orderId);
+2026-12-24T16:41:28.5681204Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5681481Z     │
+2026-12-24T16:41:28.5681917Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2026-12-24T16:41:28.5682192Z 
+2026-12-24T16:41:28.5682406Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5682826Z     ╭▸ src/market/OrderRegistry420.sol:145:60
+2026-12-24T16:41:28.5683115Z     │
+2026-12-24T16:41:28.5683612Z 145 │         order.status = Status.COMPLETED; order.updatedAt = uint64(block.timestamp);
+2026-12-24T16:41:28.5684212Z     │                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5684549Z     │
+2026-12-24T16:41:28.5684937Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5685332Z     │       
+2026-12-24T16:41:28.5685670Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5686127Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5686464Z     │       
+2026-12-24T16:41:28.5686671Z     │       
+2026-12-24T16:41:28.5687021Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5687279Z 
+2026-12-24T16:41:28.5687462Z warning[calls-loop]: external call inside a loop
+2026-12-24T16:41:28.5687857Z     ╭▸ src/market/OrderRegistry420.sol:173:9
+2026-12-24T16:41:28.5688145Z     │
+2026-12-24T16:41:28.5688478Z 173 │         inventoryReservation.release(orderId);
+2026-12-24T16:41:28.5688900Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5689193Z     │
+2026-12-24T16:41:28.5689526Z     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+2026-12-24T16:41:28.5689777Z 
+2026-12-24T16:41:28.5690498Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2026-12-24T16:41:28.5691315Z     ╭▸ src/market/OrderRegistry420.sol:175:9
+2026-12-24T16:41:28.5691605Z     │
+2026-12-24T16:41:28.5691983Z 175 │         emit OrderCancelled(orderId);
+2026-12-24T16:41:28.5692458Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5692823Z     │
+2026-12-24T16:41:28.5693467Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2026-12-24T16:41:28.5693809Z 
+2026-12-24T16:41:28.5694113Z warning[require-revert-in-loop]: `require` or `revert` inside a loop
+2026-12-24T16:41:28.5694785Z     ╭▸ src/market/OrderRegistry420.sol:199:40
+2026-12-24T16:41:28.5695177Z     │
+2026-12-24T16:41:28.5695832Z 199 │         if (order.buyer == address(0)) revert UnknownOrder();
+2026-12-24T16:41:28.5696502Z     │                                        ━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5697038Z     │
+2026-12-24T16:41:28.5708646Z     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+2026-12-24T16:41:28.5709048Z 
+2026-12-24T16:41:28.5709374Z warning[require-revert-in-loop]: `require` or `revert` inside a loop
+2026-12-24T16:41:28.5709971Z     ╭▸ src/market/OrderRegistry420.sol:166:77
+2026-12-24T16:41:28.5710288Z     │
+2026-12-24T16:41:28.5711284Z 166 │             if (order.listingId != listingId || order.seller != msg.sender) revert InvalidCancellationBatch();
+2026-12-24T16:41:28.5712053Z     │                                                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5712434Z     │
+2026-12-24T16:41:28.5712851Z     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+2026-12-24T16:41:28.5713159Z 
+2026-12-24T16:41:28.5713447Z warning[require-revert-in-loop]: `require` or `revert` inside a loop
+2026-12-24T16:41:28.5713934Z     ╭▸ src/market/OrderRegistry420.sol:172:45
+2026-12-24T16:41:28.5714247Z     │
+2026-12-24T16:41:28.5714644Z 172 │         if (order.status != Status.CREATED) revert InvalidState();
+2026-12-24T16:41:28.5715134Z     │                                             ━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5715448Z     │
+2026-12-24T16:41:28.5715840Z     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+2026-12-24T16:41:28.5716135Z 
+2026-12-24T16:41:28.5716355Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5716785Z     ╭▸ src/market/OrderRegistry420.sol:174:60
+2026-12-24T16:41:28.5717077Z     │
+2026-12-24T16:41:28.5717571Z 174 │         order.status = Status.CANCELLED; order.updatedAt = uint64(block.timestamp);
+2026-12-24T16:41:28.5718165Z     │                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5718501Z     │
+2026-12-24T16:41:28.5718912Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5719308Z     │       
+2026-12-24T16:41:28.5719666Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5720131Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5720761Z     │       
+2026-12-24T16:41:28.5720999Z     │       
+2026-12-24T16:41:28.5721378Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5721641Z 
+2026-12-24T16:41:28.5721857Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5722274Z     ╭▸ src/market/OrderRegistry420.sol:183:92
+2026-12-24T16:41:28.5722567Z     │
+2026-12-24T16:41:28.5723220Z 183 │         order.disputeHash = disputeHash; order.status = Status.DISPUTED; order.updatedAt = uint64(block.timestamp);
+2026-12-24T16:41:28.5724021Z     │                                                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5724392Z     │
+2026-12-24T16:41:28.5724788Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5725396Z     │       
+2026-12-24T16:41:28.5725745Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5726217Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5726554Z     │       
+2026-12-24T16:41:28.5726779Z     │       
+2026-12-24T16:41:28.5727151Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5727417Z 
+2026-12-24T16:41:28.5727981Z warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+2026-12-24T16:41:28.5728689Z     ╭▸ src/market/OrderRegistry420.sol:194:9
+2026-12-24T16:41:28.5728995Z     │
+2026-12-24T16:41:28.5729336Z 194 │         emit RefundRecorded(orderId, refundRef);
+2026-12-24T16:41:28.5729897Z     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5730198Z     │
+2026-12-24T16:41:28.5730706Z     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+2026-12-24T16:41:28.5730993Z 
+2026-12-24T16:41:28.5731209Z warning[unsafe-typecast]: typecast can truncate values
+2026-12-24T16:41:28.5731630Z     ╭▸ src/market/OrderRegistry420.sol:193:89
+2026-12-24T16:41:28.5731928Z     │
+2026-12-24T16:41:28.5732571Z 193 │         order.paymentRef = refundRef; order.status = Status.REFUNDED; order.updatedAt = uint64(block.timestamp);
+2026-12-24T16:41:28.5733330Z     │                                                                                         ━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5733700Z     │
+2026-12-24T16:41:28.5734093Z     ├ note: consider disabling this lint if you're certain the cast is safe
+2026-12-24T16:41:28.5734491Z     │       
+2026-12-24T16:41:28.5734833Z     │       // casting to 'uint64' is safe because [explain why]
+2026-12-24T16:41:28.5735291Z     │       // forge-lint: disable-next-line(unsafe-typecast)
+2026-12-24T16:41:28.5735644Z     │       
+2026-12-24T16:41:28.5735861Z     │       
+2026-12-24T16:41:28.5736227Z     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+2026-12-24T16:41:28.5736502Z 
+2026-12-24T16:41:28.5736903Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2026-12-24T16:41:28.5737490Z     ╭▸ src/market/ListingRegistry420.sol:165:43
+2026-12-24T16:41:28.5737800Z     │
+2026-12-24T16:41:28.5738256Z 165 │             && (listing.expiresAt == 0 || block.timestamp < listing.expiresAt)
+2026-12-24T16:41:28.5738809Z     │                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5739132Z     │
+2026-12-24T16:41:28.5739485Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2026-12-24T16:41:28.5739743Z 
+2026-12-24T16:41:28.5740135Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2026-12-24T16:41:28.5741003Z     ╭▸ src/market/ListingRegistry420.sol:176:36
+2026-12-24T16:41:28.5741311Z     │
+2026-12-24T16:41:28.5741837Z 176 │         if (next.expiresAt != 0 && next.expiresAt <= block.timestamp) revert InvalidExpiry();
+2026-12-24T16:41:28.5742421Z     │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5742743Z     │
+2026-12-24T16:41:28.5743102Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2026-12-24T16:41:28.5743370Z 
+2026-12-24T16:41:28.5743780Z warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+2026-12-24T16:41:28.5744378Z     ╭▸ src/market/InventoryReservation420.sol:104:59
+2026-12-24T16:41:28.5744692Z     │
+2026-12-24T16:41:28.5745354Z 104 │         if (!current.active || (current.expiresAt != 0 && block.timestamp >= current.expiresAt)) revert ListingInactive();
+2026-12-24T16:41:28.5746085Z     │                                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-12-24T16:41:28.5746430Z     │
+2026-12-24T16:41:28.5746787Z     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+2026-12-24T16:41:28.5747048Z 
+2026-12-24T16:41:28.9327511Z Affected ABI signatures: 26
+2026-12-24T16:41:28.9328805Z InventoryReservation420.available(bytes32)
+2026-12-24T16:41:28.9329581Z InventoryReservation420.inventory(bytes32)
+2026-12-24T16:41:28.9330524Z InventoryReservation420.listingRegistry()
+2026-12-24T16:41:28.9331244Z InventoryReservation420.orderRegistry()
+2026-12-24T16:41:28.9332786Z ListingRegistry420.createListing(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)
+2026-12-24T16:41:28.9334159Z ListingRegistry420.getListing(bytes32)
+2026-12-24T16:41:28.9335354Z ListingRegistry420.reviseListing(bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)
+2026-12-24T16:41:28.9336635Z MarketPaySettlementAdapter420.deploymentChainId()
+2026-12-24T16:41:28.9337583Z MarketPaySettlementAdapter420.invoiceIdForOrder(bytes32)
+2026-12-24T16:41:28.9338651Z MarketPaySettlementAdapter420.invoices()
+2026-12-24T16:41:28.9339364Z MarketPaySettlementAdapter420.merchants()
+2026-12-24T16:41:28.9340149Z MarketPaySettlementAdapter420.orderPayment(bytes32)
+2026-12-24T16:41:28.9341119Z MarketPaySettlementAdapter420.orders()
+2026-12-24T16:41:28.9341790Z MarketPaySettlementAdapter420.payments()
+2026-12-24T16:41:28.9342517Z MarketPaySettlementAdapter420.refundReported(bytes32)
+2026-12-24T16:41:28.9343397Z MarketPolicyRegistry420.isSettlementReporter(bytes32,address)
+2026-12-24T16:41:28.9344235Z MarketPolicyRegistry420.policyActive(bytes32)
+2026-12-24T16:41:28.9345077Z MarketPolicyRegistry420.settlementAdapterActive(bytes32)
+2026-12-24T16:41:28.9345758Z OrderRegistry420.cancelOrder(bytes32)
+2026-12-24T16:41:28.9346489Z OrderRegistry420.cancelUnpaidOrders(bytes32,bytes32[])
+2026-12-24T16:41:28.9347240Z OrderRegistry420.createOrder(bytes32,bytes32,uint32,uint256,address,uint256)
+2026-12-24T16:41:28.9347772Z OrderRegistry420.disputeOrder(bytes32,bytes32)
+2026-12-24T16:41:28.9348388Z OrderRegistry420.getOrder(bytes32)
+2026-12-24T16:41:28.9348996Z OrderRegistry420.inventoryReservation()
+2026-12-24T16:41:28.9349595Z OrderRegistry420.listingRegistry()
+2026-12-24T16:41:28.9350162Z OrderRegistry420.policyRegistry()
+2026-12-24T16:41:28.9442273Z ✔ HSM-R03 affected compiled service and Wallet ABI compatibility (32.647273ms)
+2026-12-24T16:41:28.9444272Z ✔ HSM-R03 retained merchant SDK encoding and frozen Genesis gate (8.21073ms)
+2026-12-24T16:41:28.9607179Z ℹ tests 2
+2026-12-24T16:41:28.9607623Z ℹ suites 0
+2026-12-24T16:41:28.9611351Z ℹ pass 2
+2026-12-24T16:41:28.9611781Z ℹ fail 0
+2026-12-24T16:41:28.9612185Z ℹ cancelled 0
+2026-12-24T16:41:28.9612725Z ℹ skipped 0
+2026-12-24T16:41:28.9613013Z ℹ todo 0
+2026-12-24T16:41:28.9613309Z ℹ duration_ms 365.106907
+2026-12-24T16:41:28.9844091Z ##[group]Run actions/upload-artifact@v4
+2026-12-24T16:41:28.9844419Z with:
+2026-12-24T16:41:28.9844703Z   name: hsm-r03-market-f04c37a7f1f52ee0a12495325470599a4c57028d
+2026-12-24T16:41:28.9845079Z   path: artifacts/hsm-r03
+2026-12-24T16:41:28.9845324Z   if-no-files-found: warn
+2026-12-24T16:41:28.9845564Z   compression-level: 6
+2026-12-24T16:41:28.9845790Z   overwrite: false
+2026-12-24T16:41:28.9846037Z   include-hidden-files: false
+2026-12-24T16:41:28.9846273Z env:
+2026-12-24T16:41:28.9846465Z   FOUNDRY_PROFILE: pr
+2026-12-24T16:41:28.9846679Z ##[endgroup]
+2026-12-24T16:41:29.1602412Z (node:2818) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T16:41:29.1603306Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T16:41:29.1692784Z With the provided path, there will be 2 files uploaded
+2026-12-24T16:41:29.1693760Z Artifact name is valid!
+2026-12-24T16:41:29.1694407Z Root directory input is valid!
+2026-12-24T16:41:29.4611428Z Beginning upload of artifact content to blob storage
+2026-12-24T16:41:29.4834614Z (node:2818) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-24T16:41:29.6908935Z Uploaded bytes 5891
+2026-12-24T16:41:29.7516075Z Finished uploading artifact content to blob storage!
+2026-12-24T16:41:29.7517698Z SHA256 digest of uploaded artifact zip is e4427f14a302375409c27dbe9e744c5e43070b4bedd260a1a0d34e83c16cd041
+2026-12-24T16:41:29.7518985Z Finalizing artifact upload
+2026-12-24T16:41:30.0958320Z Artifact hsm-r03-market-f04c37a7f1f52ee0a12495325470599a4c57028d.zip successfully finalized. Artifact ID 17784952749
+2026-12-24T16:41:30.0961108Z Artifact hsm-r03-market-f04c37a7f1f52ee0a12495325470599a4c57028d has been successfully uploaded! Final size is 5891 bytes. Artifact ID is 17784952749
+2026-12-24T16:41:30.0967176Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51626782979/artifacts/17784952749
+2026-12-24T16:41:30.1146770Z Post job cleanup.
+2026-12-24T16:41:30.2711894Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-24T16:41:30.7382888Z Sent 6498 of 6498 (100.0%), 0.0 MBs/sec
+2026-12-24T16:41:30.9501945Z Cache saved with the key: linux-foundry-chain-fork-qualify-market-f04c37a7f1f52ee0a12495325470599a4c57028d
+2026-12-24T16:41:31.0079112Z Post job cleanup.
+2026-12-24T16:41:31.1468451Z (node:2850) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T16:41:31.1469552Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T16:41:31.1681548Z Post job cleanup.
+2026-12-24T16:41:31.2693811Z [command]/usr/bin/git version
+2026-12-24T16:41:31.2746070Z git version 2.56.1
+2026-12-24T16:41:31.2787204Z Temporarily overriding HOME='/home/runner/work/_temp/ea0504a2-89b8-4f64-aa09-58ae425fd67f' before making global git config changes
+2026-12-24T16:41:31.2788820Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T16:41:31.2793235Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-24T16:41:31.2839240Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T16:41:31.2880598Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T16:41:31.3266284Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T16:41:31.3307268Z http.https://github.com/.extraheader
+2026-12-24T16:41:31.3324946Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T16:41:31.3369508Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T16:41:31.3824870Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T16:41:31.3878546Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T16:41:31.4364097Z Cleaning up orphan processes
+2026-12-24T16:41:31.4749379Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

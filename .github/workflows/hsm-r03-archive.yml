@@ -1,0 +1,152 @@
+name: HSM-R03 permanent qualification archive
+on:
+  push:
+    branches: ['implementation/hsm-r03-market']
+    paths: ['.github/workflows/hsm-r03-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Validate affected workflow syntax
+        run: |
+          python3 -m pip install --disable-pip-version-check PyYAML
+          python3 - <<'PY'
+          import yaml, pathlib
+          paths=[p for p in pathlib.Path('.github/workflows').glob('hsm-r03-*.yml')]
+          paths += [pathlib.Path('.github/workflows')/name for name in ['420bet-dice-client.yml','420bet-dice-level1.yml','420bet-poker-ws7-consolidated-adversarial.yml','commerce-security-readiness.yml','contracts-hardening.yml','docs-qualify.yml','resource-8a2-artifact-reconciliation.yml','resource-8a8-capacity-manifest.yml','resource-protocol-audit.yml']]
+          for path in paths:
+              doc=yaml.safe_load(path.read_text())
+              assert doc['jobs'] and (True in doc or 'on' in doc), path
+              print('Validated',path)
+          PY
+      - name: Preserve original evidence and reconcile conditional closeout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code f04c37a7f1f52ee0a12495325470599a4c57028d HEAD -- contracts commerce packages/420-sdk scripts/commerce/qualify-hsm-r03.py config/genesis-application-decision-2.json
+          python3 - <<'PY'
+          import os,json,hashlib,pathlib,subprocess,zipfile,re
+          candidate='f04c37a7f1f52ee0a12495325470599a4c57028d'
+          api='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
+          root=pathlib.Path('qualification/hsm-r03')
+          root.mkdir(parents=True,exist_ok=True)
+          def get(p):return subprocess.check_output(['gh','api','--allow-escape-sequences',api+p])
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          def checksum(directory):
+              (directory/'SHA256SUMS').write_text(''.join(digest(p.read_bytes())+'  '+p.name+'\n' for p in sorted(directory.iterdir()) if p.is_file() and p.name!='SHA256SUMS'))
+          specs=[
+              ('market',51626782979,159575936912,candidate,17784952749,'e4427f14a302375409c27dbe9e744c5e43070b4bedd260a1a0d34e83c16cd041','qualified-candidate.txt'),
+              ('hardening',51627560975,159578550361,'dc6e79e4a157cb0c27caade68ca92c5bd36bea69',17785520641,'bdd6645a62e48521c1066aac5504ff10690e8c70de8cccebee90cfa9012860f2','qualified-implementation.txt'),
+              ('hardening-fuzz',51628210238,159580704973,'893416b07967e30b90e1c33d82ffd8d398c7a0be',None,None,'qualified-implementation.txt')
+          ]
+          records=[]
+          for name,run_id,job_id,head,artifact_id,expected,member in specs:
+              d=root/name
+              d.mkdir(exist_ok=True)
+              rawrun=get('runs/'+str(run_id))
+              run=json.loads(rawrun)
+              assert run['head_sha']==head and run['status']=='completed' and run['conclusion']=='success'
+              jobs=get('runs/'+str(run_id)+'/jobs')
+              job=next(x for x in json.loads(jobs)['jobs'] if x['id']==job_id)
+              assert job['conclusion']=='success'
+              if artifact_id is None:
+                  artifacts=json.loads(get('runs/'+str(run_id)+'/artifacts'))['artifacts']
+                  assert len(artifacts)==1
+                  artifact_id=artifacts[0]['id']
+                  expected=artifacts[0]['digest'].removeprefix('sha256:')
+              artifact_raw=get('artifacts/'+str(artifact_id))
+              artifact=json.loads(artifact_raw)
+              assert artifact['digest']=='sha256:'+expected
+              raw=get('artifacts/'+str(artifact_id)+'/zip')
+              assert digest(raw)==expected
+              (d/'original.zip').write_bytes(raw)
+              (d/'run.json').write_bytes(rawrun)
+              (d/'jobs.json').write_bytes(jobs)
+              (d/'artifact.json').write_bytes(artifact_raw)
+              (d/'job.log').write_bytes(get('jobs/'+str(job_id)+'/logs'))
+              with zipfile.ZipFile(d/'original.zip') as z:
+                  assert z.testzip() is None
+                  assert z.read(member).decode().strip()==candidate
+                  members={}
+                  for n in z.namelist():
+                      assert re.fullmatch('[A-Za-z0-9._-]+',n)
+                      b=z.read(n)
+                      members[n]=digest(b)
+                      (d/n).write_bytes(b)
+                  if name=='market':
+                      log=z.read('qualification.log').decode()
+                      assert '46 tests passed, 0 failed, 0 skipped' in log and 'Affected ABI signatures: 26' in log
+                      assert re.search(r'pass 2',log)
+                  elif name=='hardening':
+                      slither=json.loads(z.read('slither.json'))
+                      assert slither['success'] is True and not [x for x in slither['results']['detectors'] if x['impact']=='High']
+                      assert 'no tests match' in (d/'job.log').read_text(errors='replace')
+                  else:
+                      log=z.read('fuzz.log').decode()
+                      assert '2 tests passed, 0 failed, 0 skipped' in log and 'Two mandatory 100000-run campaigns verified.' in log
+                      assert log.count('runs: 100000,')==2
+                  (d/'member-sha256.json').write_text(json.dumps(members,indent=2,sort_keys=True)+'\n')
+              rec={'run':run_id,'job':job_id,'head_sha':head,'qualified_implementation':candidate,'artifact':artifact_id,'sha256':expected,'git_blob':subprocess.check_output(['git','hash-object',str(d/'original.zip')],text=True).strip(),'conclusion':'success','scope':('static-analysis only; empty initial fuzz selection disclosed and corrected' if name=='hardening' else 'qualified')}
+              (d/'archive-verification.json').write_text(json.dumps(rec,indent=2)+'\n')
+              checksum(d)
+              records.append(rec)
+          cancelled=json.loads(get('runs/51626782773'))
+          assert cancelled['conclusion']=='cancelled' and cancelled['head_sha']==candidate
+          guard=json.loads(get('runs/51628042762/jobs'))['jobs']
+          assert any(x['name']=='hsm-r03-scope / scope' and x['conclusion']=='success' for x in guard)
+          assert any(x['name']=='typecheck' and x['conclusion']=='skipped' for x in guard)
+          (root/'CI-ACCOUNTABILITY.json').write_text(json.dumps({'qualified_sha':candidate,'qualification_runs':records,'cancelled_unrelated_run':51626782773,'cancellation_run':51626953825,'guard_validation_run':51628042762,'guard_jobs':[{'id':x['id'],'name':x['name'],'conclusion':x['conclusion']} for x in guard],'scope':'Exact Market import closure; no redundant Resource, Dice, Poker or broad Genesis suite; original static-only run retained, corrective fuzz only.'},indent=2)+'\n')
+          checksum(root)
+          docs=pathlib.Path('docs/commerce')
+          register=docs/'HSM-ACCEPTANCE.json'
+          data=json.loads(register.read_text())
+          milestone=next(x for x in data['milestones'] if x['id']=='HSM-R03')
+          milestone.update(status='CLOSED_ON_VERIFIED_MERGE',qualified_sha=candidate,archive='qualification/hsm-r03/',qualification={'tests':48,'contract_tests':46,'abi_tests':2,'failed':0,'skipped':0,'solidity_import_closure':36,'abi_signatures':26,'pr_fuzz_runs_each':2500,'hardening_fuzz_runs_each':100000,'static_high_findings':0,'records':records,'archive_run':int(os.environ['GITHUB_RUN_ID'])},closeout='Closure effective only on verified authorized merge. Direct contract and existing V1 reserve/release/consume semantics qualified; canonical Pay settlement/cancellation race remains HSM-R04 launch blocker; no live deployment.',ci_closeout={'initial_unrelated_dice_cancelled':51626782773,'scope_guard_validated':51628042762,'exact_workflow_gate':'.github/workflows/hsm-r03-closeout-scope.yml'})
+          finding=next(x for x in data['findings'] if x['id']=='HSM-AUD-008')
+          finding.update(status='REMEDIATED_QUALIFIED',qualified_sha=candidate,evidence='qualification/hsm-r03/market/')
+          register.write_text(json.dumps(data,indent=2)+'\n')
+          road=docs/'HIGH-STREET-PRE-TESTNET-ROADMAP.md'
+          body=road.read_text()
+          old='## HSM-R03 — Market policy, listing and inventory\n\n**Status:** OPEN.'
+          new='## HSM-R03 — Market policy, listing and inventory\n\n**Status:** CLOSED ON VERIFIED MERGE — direct contract qualification, ABI compatibility, scoped hardening and permanent evidence. HSM-R04 retains the Pay cancellation/settlement race and remains a pre-launch requirement.'
+          assert body.count(old)==1
+          road.write_text(body.replace(old,new).replace('Next: HSM-R03 upon verified HSM-R02 merge.','Next: HSM-R04 upon verified HSM-R03 merge.'))
+          (docs/'HSM-R03-MARKET-INTEGRITY.md').write_text("""# HSM-R03 — Market policy, listing and inventory integrity
+
+          **Status:** Closed only on verified authorized merge. Exact qualified implementation: `f04c37a7f1f52ee0a12495325470599a4c57028d`.
+
+          ## Contract corrections
+          Order creation repeats current policy and adapter activity checks, rejects stale/inactive/expired offers and atomically reserves finite inventory. Listing availability reflects current policy and adapter activity; fixed-price offers require a nonzero price. Inventory rejects inactive/expired revisions and reports conservation without subtraction underflow. Quantity, seller, item class and asset reference remain immutable; existing orders retain pinned economics and approved reporter rules. No existing function selector, tuple shape, state enum, protocol version, Genesis authority or payment custody is replaced.
+
+          ## Abandoned reservation and exhaustion handling
+          Sellers can cancel the listing to stop further purchases and recover a bounded batch (1–32) of their own CREATED orders using the same cancellation transition and events as existing single-order cancellation. Cross-listing, unauthorized, duplicate, PAID, FULFILLED, DISPUTED and terminal orders cannot be released; mixed invalid batches revert atomically. Sellers must reconcile canonical Pay payment/invoice state before exercising cancellation. CREATED is not cryptographic proof that a Pay transfer has not occurred. Automatic timeout, permissionless release and Sybil-proof admission are deliberately not introduced: each would require a new payment/cancellation authority or economic policy. The existing direct cancellation versus externally settled-but-unreported Pay race remains a P0 HSM-R04 launch blocker, not a claimed HSM-R03 end-to-end resolution. No new cancellation authority beyond seller's existing authority was granted.
+
+          ## Safe V1 replenishment
+          A listing ID owns one original offered quantity forever. Release restores only reserved capacity; completed sales never restore stock. Revisions/reactivation may change terms but cannot reset original quantity, reserved or sold. Stop old offers while reconciling stock and outstanding orders. Allocate genuinely additional, separately accounted stock under a new unique listing ID; never duplicate already offered, reserved or sold units. Existing orders remain pinned to their old listing and continue through their original lifecycle. Any remaining unsold original capacity may be offered again by revising the old listing at the original quantity, not by resetting it. Market is not a custody or cross-listing asset ownership ledger: verifying real separate stock allocations remains the merchant/canonical asset system's responsibility.
+
+          ## Qualification
+          Three direct test units compiled from a 36-file Solidity closure. 46 contract tests and two ABI/SDK tests passed, zero failures or skips; 26 ABI signatures matched actual compiled artifacts. Both fuzz tests ran 2,500 inputs under the PR profile and 100,000 each under hardening. Static analysis of the changed contracts and their exact seven-file closure reported zero high-severity findings. Two medium reentrancy-no-eth diagnostics involve canonical immutable InventoryReservation calls: reserve calls only immutable ListingRegistry view methods; release performs internal storage updates and does not call external contracts; only the bound OrderRegistry may mutate inventory. The batch loop is capped at 32 and all changes revert on failure. Low timestamp diagnostics are the explicit expiry comparison, event-order diagnostics share the same trusted call graph, and remaining informational diagnostics are retained, not suppressed. The first hardening run matched no fuzz tests and is retained for static evidence only; the corrected run explicitly verified actual counts. Contract size and dangerous opcode checks passed.
+
+          ## Evidence and release gates
+          Original ZIP bytes, run/job metadata, logs, member manifests and checksums are preserved in `qualification/hsm-r03/`. The one unrelated Dice run was cancelled, then the dependency-aware scope correction was validated with the Dice build explicitly skipped. No ResourceProtocol, Resource 8A8, unrelated game, repository-wide Genesis or deployment qualification was authorized. Genesis classification remains external_only and release-disabled. No live testnet or mainnet action is asserted.
+          """.replace('\n          ','\n'))
+          PY
+          for d in qualification/hsm-r03 qualification/hsm-r03/*/; do
+            if test -d "$d"; then (cd "$d" && sha256sum -c SHA256SUMS); fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/hsm-r03/
+          git add docs/commerce/HSM-ACCEPTANCE.json docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md docs/commerce/HSM-R03-MARKET-INTEGRITY.md
+          git commit -m 'HSM-R03: permanently retain exact Market and hardening evidence; reconcile acceptance'
+          git push origin HEAD:refs/heads/implementation/hsm-r03-market

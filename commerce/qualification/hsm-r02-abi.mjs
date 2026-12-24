@@ -15,7 +15,7 @@ const root=new URL('../../',import.meta.url),read=p=>readFileSync(new URL(p,root
 const artifact=name=>new Interface(JSON.parse(readFileSync(join(process.env.COMMERCE_ARTIFACT_DIR,name+'.sol',name+'.json'),'utf8')).abi);
 const signatures=[];
 function check(name,abi){
- const canon=artifact(name),iface=abi instanceof Interface?abi:new Interface(abi);
+ const canon=artifact(name),iface=Array.isArray(abi)?new Interface(abi):new Interface(abi.fragments.map(fragment=>fragment.format('full')));
  for(const fragment of iface.fragments){
   if(fragment.type!=='function')continue;
   const actual=canon.getFunction(fragment.format('sighash'));

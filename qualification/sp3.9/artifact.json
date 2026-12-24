@@ -1,0 +1,20 @@
+{
+  "id": 17732824890,
+  "node_id": "MDg6QXJ0aWZhY3QxNzczMjgyNDg5MA==",
+  "name": "sp39-cross-engine-parity",
+  "size_in_bytes": 500419,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17732824890",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17732824890/zip",
+  "expired": false,
+  "digest": "sha256:623fe4bd7cf50f454b80a9ac23c0103a0c9b7c830e42a987b241f94e8a699206",
+  "created_at": "2026-12-24T03:23:26Z",
+  "updated_at": "2026-12-24T03:23:26Z",
+  "expires_at": "2026-12-31T03:21:54Z",
+  "workflow_run": {
+    "id": 51499687245,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/spades-sp39-parity",
+    "head_sha": "526fdb83a08af740c8f4fdc4f3594664a85a4e38"
+  }
+}

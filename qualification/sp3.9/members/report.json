@@ -1,0 +1,75 @@
+{
+  "ruleset": "partnership-spades-bonggoggles-v1",
+  "revision": "1.0.0",
+  "status": "PASS",
+  "records": 1714,
+  "matched": 1714,
+  "categories": {
+    "bid": 120,
+    "deck": 38,
+    "exhaustive": 2,
+    "invalid": 37,
+    "legal": 6,
+    "match": 912,
+    "match-winner": 8,
+    "score": 33,
+    "settle": 24,
+    "trick": 530,
+    "winner": 4
+  },
+  "exhaustive": {
+    "ordinary": {
+      "javascript": {
+        "count": 177450,
+        "sha256": "302975cd09dc44df2d0932f4cd57b938f718c71ee2df6519648df7d2545b59b5"
+      },
+      "go": {
+        "count": 177450,
+        "sha256": "302975cd09dc44df2d0932f4cd57b938f718c71ee2df6519648df7d2545b59b5"
+      }
+    },
+    "nil": {
+      "javascript": {
+        "count": 28350,
+        "sha256": "0b2308d06146346e61859a6e23a917e5816305121ad38a7919ecf3e1384cdaf3"
+      },
+      "go": {
+        "count": 28350,
+        "sha256": "0b2308d06146346e61859a6e23a917e5816305121ad38a7919ecf3e1384cdaf3"
+      }
+    }
+  },
+  "completeMatches": [
+    {
+      "seed": 42,
+      "hands": 10,
+      "finalScores": [
+        561,
+        571
+      ],
+      "winnerTeam": 1
+    },
+    {
+      "seed": 7,
+      "hands": 6,
+      "finalScores": [
+        300,
+        580
+      ],
+      "winnerTeam": 1
+    }
+  ],
+  "fixtureSHA256": {
+    "spades-v1-vectors.json": "2671f0d9fbedd2aac69399d7fb267cd04379cb7796653289a76242f6c55b4462",
+    "spades-v1-deal-vectors.json": "1c88a1960a90e57aa3f5e921346a18318251b3f28901081c2ba48cbb26fbef04",
+    "spades-v1-bidding-vectors.json": "1a0a84760aa4dee497009aca1ab0179c129f44f51c4f93dc5255776baa0f1318",
+    "spades-v1-trick-vectors.json": "839cde12cf8d155a0da887f8bb7e64620355247e1aa0f4ba03c7fff9a38de2bc",
+    "spades-v1-score-vectors.json": "176aee648b8eb78fda005cbdb39b7cfd854fc4593c806fc0efebee5dd2a0f344",
+    "spades-v1-nil-vectors.json": "e18d767c6ef926a183ffaf581d89bf9ce0fb52c4a13db9d956c1be7d5197eff5",
+    "spades-v1-match-vectors.json": "a3ebb0875f5abee3e0227ccc9467c58859d44cf2d8d073f866144c6509ad7908",
+    "spades-v1-parity-vectors.json": "a408221020cd3312f2cde8a141f8edce0b61d4e8aa07fdd4688035e04a38d9ec"
+  },
+  "javascriptCanonicalSHA256": "ab4edc2fe2fe5f9766f83350ce0e3175e5e604b337b336e29d3cc89dd5aa2f21",
+  "goCanonicalSHA256": "ab4edc2fe2fe5f9766f83350ce0e3175e5e604b337b336e29d3cc89dd5aa2f21",
+  "mismatches": []
+}

@@ -15,7 +15,7 @@ Revision 1; SB-01 through SB-10 closure 2026-12-23; SB-11 closure 2026-12-24; pr
 | SB-09 | Attention economy and economic contract specification | CLOSED — owner-approved repository design freeze, qualified and integrated |
 | SB-10 | Creator contribution rewards | CLOSED — repository-qualified, archived and integrated within documented scope |
 | SB-11 | Opt-in Cannaseur sponsored attention | CLOSED — repository-qualified, archived and integrated within documented scope |
-| SB-12 | Creator Studio, analytics and monetization | Pending |
+| SB-12 | Creator Studio, analytics and monetization | Implementation committed on feature/shutterbud-sb12; qualification in progress; not integrated |
 | SB-13 | The Darkroom and advanced creative tools | Pending |
 | SB-14 | Communities, galleries and cannabis culture | Pending |
 | SB-15 | Livestreaming and real-time creator engagement | Pending |

@@ -201,3 +201,18 @@ Original run 51519874015 (e51d1d32664f3ec40b3ef8cbab5d5d8f58d71752): 2 creative 
 Qualification is repository/local only, not live financial activation. The funded authenticated application journey exercises CAROUSEL; PHOTO, REEL and STORY preparation and media integrity are covered by scoped creative checks, not full funded browser-to-chain journeys for all formats. Wallet association is preinstalled in a disposable central database; actual wallet-link signature and real browser Wallet approval round-trip remain unqualified. Independent reviewer/admission roles and history manifests are fixture authorities. Broad lifecycle/adversarial coverage and performance/recovery remain SB-19/SB-20; live Wallet, governance, funded campaigns, actual deployed bytecode and chain bindings, complete historical manifests, legacy deployed authority retirement and operational reviewer/provider provisioning remain SB-21 prerequisites. No live funding, grants, registration, financial approval or activation is authorized.
 
 Permanent evidence: [qualification/sb11](../../qualification/sb11/). Two earlier workflow-definition failures (51519766246, 51519831614) executed zero jobs and produced zero artifacts; their run metadata is retained separately without treating them as qualification. SB-12 is next.
+
+## SB-12 acceptance register — provisional
+
+Implementation committed to `feature/shutterbud-sb12`; candidate `9f38619215f9ef1a9dc65b3a26902d8b11b2a61f`. Qualification [run 51616558329](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51616558329) is in progress. No acceptance criterion is represented as passed until its actual evidence is verified. No merge or deployment is represented as complete.
+
+| Criterion | Implementation and required evidence |
+|---|---|
+| Creator dashboard, organic analytics and audience privacy | Owner-scoped, repeatable-read performance projection; distinct commenters and audience, no self/sponsored activity in organic counts, current authorization and suppression below five; actual PostgreSQL and authenticated Studio browser |
+| Qualified contribution and Cannaseur history | Existing canonical finalized reward readers; actual creator reserved/paid/reorg and sponsored reserved/paid application projections; no local reward ledger |
+| Scheduling and disclosure | Existing revisioned publication command and scheduler; draft-only sponsorship attachment; disclosure in publication and feed/visual presentation; sponsored work excluded from original reward admission |
+| Tipping, subscriptions, premium access | App-owned merchant/offer/order terms; 420Pay canonical registration/invoice/checkout and finalized settlement; subscriber image/text access controlled by current Wallet and canonical entitlement |
+| Cancellation and refund reconciliation | Explicit no-renewal cancellation, term expiry, canonical delivered refund and fail-closed access; actual local transaction evidence |
+| CSV | Owner-only bounded publication analytics export; no audience identifiers, private text, sponsorship label, or wallet address |
+
+Scope: no Solidity changes; three directly affected integration jobs only. Previous canonical contract test results retained. No live financial activation, production deployment, or wallet signing qualification claimed. See [implementation and operational boundaries](SB-12-STUDIO.md).

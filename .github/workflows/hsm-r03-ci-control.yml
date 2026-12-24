@@ -1,0 +1,25 @@
+name: HSM-R03 cancel unrelated Dice run
+on:
+  push:
+    branches: ['implementation/hsm-r03-market']
+    paths: ['.github/workflows/hsm-r03-ci-control.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel-obsolete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify and cancel only identified unrelated run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=51626782773
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$run"
+          gh api "$endpoint" | jq -e '.head_sha=="f04c37a7f1f52ee0a12495325470599a4c57028d" and .head_branch=="implementation/hsm-r03-market" and .path==".github/workflows/420bet-dice-client.yml"'
+          if test "$(gh api "$endpoint" --jq .status)" != completed; then
+            gh api --method POST "$endpoint/cancel"
+          fi
+          gh api "$endpoint" --jq '{id,status,conclusion}'

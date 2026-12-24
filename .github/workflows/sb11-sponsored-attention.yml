@@ -104,7 +104,8 @@ jobs:
           go test -count=1 -v ./services/shutterbud -run '^TestSB11' | tee "$d/creative-tests.txt"
           node --test services/shutterbud/sponsored.test.mjs services/shutterbud/rewards.test.mjs | tee "$d/wallet.txt"
           node --check services/shutterbud/account.mjs
-          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^TestSS11(PrivateObservationJournal|StaticCreativeIntegrity)
+          go test -tags ss04_integration -count=1 -v -timeout 3m ./services/smoke-signals -run '^TestSS11(PrivateObservationJournal|StaticCreativeIntegrity)$' | tee "$d/ss-regression.txt"
+      - name: Deploy actual canonical contracts on disposable Anvil
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/sb11-http"; mkdir -p "$d"

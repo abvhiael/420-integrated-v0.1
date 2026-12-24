@@ -14,6 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   interfaces:
+    if: ${{ !contains(github.event.head_commit.message, '[comp-r12-archive-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     services:
@@ -154,3 +155,96 @@ jobs:
           path: /tmp/comp-r12/
           if-no-files-found: error
           retention-days: 30
+
+  archive:
+    if: ${{ contains(github.event.head_commit.message, '[comp-r12-archive-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Permanently retain original COMP-R12 qualification artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, subprocess, zipfile
+          repo=os.environ['REPO']
+          root=pathlib.Path('qualification/comp-r12')
+          root.mkdir(parents=True,exist_ok=True)
+          def get(path):
+              return subprocess.check_output(['gh','api','repos/'+repo+'/'+path])
+          specs=[
+              (51470420905,17720782979,'a4cd36b875de8a0f55318369065f76e85a64bf9d','c920b1738564c5db6dc6ec2c7b4bcacd5fe99e50e3ac5845993a39e1c83948d8'),
+              (51471993079,17721137051,'370f473650bdd2eb9a652dbc6a21baef4abacead','d210c7725d88435d8afd431930606267bd83577d1163b9c003319710b99f5a67'),
+              (51472919298,17722466187,'4188f64fe96c49044608593e2c2234e4621da668','ecea85b5f10994ead0fc1e49ef897762bee78800c2fe90f395cf9e892b98e191'),
+              (51475184526,None,'dca9b419109112ad5f7afd6ff0f3795552aa73f3',None),
+          ]
+          records=[]
+          for run,aid,head,expected in specs:
+              rm=json.loads(get(f'actions/runs/{run}'))
+              assert rm['head_sha']==head and rm['status']=='completed',run
+              if aid is None:
+                  items=json.loads(get(f'actions/runs/{run}/artifacts'))['artifacts']
+                  matches=[a for a in items if a['name']=='comp-r12-browser-interfaces-'+head and not a['expired']]
+                  assert len(matches)==1,run
+                  aid=matches[0]['id']
+              meta=json.loads(get(f'actions/artifacts/{aid}'))
+              assert meta['workflow_run']['id']==run and meta['workflow_run']['head_sha']==head and not meta['expired'],run
+              assert meta['name']=='comp-r12-browser-interfaces-'+head,run
+              raw=get(f'actions/artifacts/{aid}/zip')
+              digest=hashlib.sha256(raw).hexdigest()
+              assert len(raw)==meta['size_in_bytes'] and meta['digest']=='sha256:'+digest,run
+              assert expected is None or digest==expected,run
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and z.read('checkout.txt').decode().splitlines()[0]==head,run
+                  checks=0
+                  for line in z.read('SHA256SUMS').decode().splitlines():
+                      h,p=line.split(maxsplit=1)
+                      p=p.lstrip('*').removeprefix('./')
+                      assert hashlib.sha256(z.read(p)).hexdigest()==h,(run,p)
+                      checks+=1
+                  assert checks>0,run
+                  if run==51471993079:
+                      rows=[json.loads(line) for line in z.read('test-results.jsonl').decode().splitlines()]
+                      passes={x['Test'] for x in rows if x.get('Action')=='pass' and 'Test' in x and '/' not in x['Test']}
+                      assert len(passes)==8,passes
+                  if run==51472919298:
+                      a=json.loads(z.read('browser-matrix.json')); b=json.loads(z.read('public-pages.json')); c=json.loads(z.read('browser-security.json'))
+                      assert len(a)==60 and all(x['result']=='PASS' for x in a)
+                      assert len(b)==78 and all(x['result']=='PASS' for x in b)
+                      assert len(c)==12 and all(x['anonymous'] and x['crossRole'] and x['csrf'] and x['crossOrigin'] and x['csp'] for x in c)
+                  if run==51475184526 and rm['conclusion']=='success':
+                      a=json.loads(z.read('browser-functional.json'))
+                      assert len(a)==10 and len(set(a))==10
+                      assert b'COMP_R12_DURABLE_BROWSER_PASS' in z.read('test-results.jsonl')
+              p=root/f'{run}.zip'
+              p.write_bytes(raw)
+              records.append(dict(run=run,artifact=aid,path=p.name,source=head,workflow_conclusion=rm['conclusion'],sha256=digest,bytes=len(raw),internal_checksums=checks,git_blob=subprocess.check_output(['git','hash-object',str(p)],text=True).strip()))
+          (root/'manifest.json').write_text(json.dumps(dict(scope='COMP-R12 original qualification artifacts; failures retained without misrepresenting final acceptance',artifacts=records),indent=2)+'\n')
+          print(json.dumps(records,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/comp-r12
+          git commit -m 'evidence(compliance): retain COMP-R12 original qualification archives [skip ci]'
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin qualification-evidence
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path('qualification/comp-r12')
+          manifest=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/'manifest.json')]))
+          for a in manifest['artifacts']:
+              raw=subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/a['path'])])
+              assert len(raw)==a['bytes'] and hashlib.sha256(raw).hexdigest()==a['sha256']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\x00'+raw).hexdigest()==a['git_blob']
+          print('All original COMP-R12 archive Git readbacks verified')
+          PY

@@ -19,7 +19,7 @@ func (h *Handler)serveVisual(w http.ResponseWriter,r *http.Request,ctx context.C
  if route=="commands"{
   if r.Method!="POST"{deny(w,405);return true};if r.URL.RawQuery!=""{deny(w,400);return true}
   var c visualCommand;if !strict(w,r,&c){deny(w,400);return true}
-  if e:=visualCommandApply(ctx,h.db,actor,c);e!=nil{pubError(w,e);return true};reply(w,200,map[string]bool{"updated":true});return true
+  if e:=visualCommandApply(ctx,h.db,actor,c,h.canonical);e!=nil{pubError(w,e);return true};reply(w,200,map[string]bool{"updated":true});return true
  }
  if len(p)>=2&&p[0]=="uploads"&&subjectRE.MatchString(p[1]){
   if r.URL.RawQuery!=""{deny(w,400);return true}
@@ -32,7 +32,7 @@ func (h *Handler)serveVisual(w http.ResponseWriter,r *http.Request,ctx context.C
  if (len(p)==4&&p[0]=="items"&&subjectRE.MatchString(p[1]))||(len(p)==6&&p[0]=="highlights"&&subjectRE.MatchString(p[1])&&p[2]=="items"&&subjectRE.MatchString(p[3])){
   if r.URL.RawQuery!=""{deny(w,400);return true}
   id,hid:=p[1],"";if len(p)==6{hid,id=p[1],p[3]}
-  kind:=p[len(p)-2];slot,e:=strconv.Atoi(p[len(p)-1]);if e!=nil||strconv.Itoa(slot)!=p[len(p)-1]||(kind!="media"&&kind!="preview"&&kind!="captions"){deny(w,404);return true}
+  kind:=p[len(p)-2];slot,e:=strconv.Atoi(p[len(p)-1]);if e!=nil||strconv.Itoa(slot)!=p[len(p)-1]||(kind!="media"&&kind!="preview"&&kind!="captions"&&kind!="low"){deny(w,404);return true}
   h.serveVisualAsset(w,r,ctx,actor,id,hid,slot,kind);return true
  }
  if r.Method!="GET"{deny(w,405);return true}

@@ -1,0 +1,40 @@
+{
+  "milestone": "SB-07",
+  "disposition": "repository canonical publication-media integration qualified",
+  "head": "82cf18ec18bc116d7f610f42282a8c090d991a3d",
+  "run": 51473784331,
+  "job": 159069259699,
+  "conclusion": "success",
+  "archive": "3fe400998a7a5b785dc2c40349ee0a3ee1b72b09",
+  "artifacts": [
+    {
+      "id": 17721134959,
+      "path": "engine/original.zip",
+      "bytes": 3115,
+      "sha256": "04285a08841a6546581e284ba697adcfc63fd0dad60fdee8ad93fa98e4a0db62",
+      "members": 8,
+      "verifiedMemberChecksums": 7,
+      "gitBlob": "6fa291bcc237853eed18e84b0a55cfbb67c09dd7"
+    },
+    {
+      "id": 17722940707,
+      "path": "browser/original.zip",
+      "bytes": 1220,
+      "sha256": "fae8c747d1923cacac6388aac2050ec4218192c33ab959df19771f6bcc64f247",
+      "members": 4,
+      "verifiedMemberChecksums": 3,
+      "gitBlob": "b1193b380d198b9a2d45eb7c8d9efde9df8f9aa3"
+    }
+  ],
+  "verification": "Downloaded ZIP sizes, SHA-256, CRC, exact HEAD, full manifest coverage and 10 member hashes verified locally. 10 archived ZIP/extracted member blob identities matched independent repository retrieval; SHA-256 independently recalculated from fetched original ZIP bytes and matched workflow digests.",
+  "scope": "Real local PostgreSQL, actual 420ID scoped sessions, TLS Media issuer/provider and file runtime, controlled chain-state and Rights fixtures; restricted-mode Chromium regression. No live chain or canonical-mode browser activation.",
+  "testnetGates": [
+    "canonical deployment composition",
+    "live Media issuer and credentials",
+    "Wallet-authorized placement and funding",
+    "authoritative deployed provider and retirement runtime",
+    "approved production scanner and decoder isolation",
+    "canonical-mode browser end-to-end",
+    "live recovery and retirement evidence"
+  ]
+}

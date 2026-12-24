@@ -90,7 +90,14 @@ type Coordinator struct {
 }
 
 func (c Coordinator) Prepare(ctx context.Context, asset Asset, idempotencyKey string, pre storage420.UploadPreconditions) (Asset, storage420.UploadPlan, error) {
-	if c.Storage == nil || !validDraft(asset) || strings.TrimSpace(idempotencyKey) == "" ||
+	return c.prepare(ctx,asset,idempotencyKey,pre,false)
+}
+
+// prepare accepts PNG only for the separately scoped ShutterBud custody adapter.
+func (c Coordinator) prepare(ctx context.Context, asset Asset, idempotencyKey string, pre storage420.UploadPreconditions, photo bool) (Asset, storage420.UploadPlan, error) {
+ valid:=validDraft(asset)
+ if photo {valid=asset.State==StateDraft && validAssetIdentity(asset) && validObject(asset.Object) && asset.MimeType=="image/png" && asset.Visibility==VisibilityPrivate}
+ if c.Storage == nil || !valid || strings.TrimSpace(idempotencyKey) == "" ||
 		strings.TrimSpace(pre.AgreementID) == "" || strings.TrimSpace(pre.CapacityReservationID) == "" ||
 		strings.TrimSpace(pre.CommitmentID) == "" || pre.CommitmentID != asset.Object.CommitmentID {
 		return Asset{}, storage420.UploadPlan{}, ErrInvalidAsset

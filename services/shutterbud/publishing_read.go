@@ -42,11 +42,12 @@ func (h *Handler) servePublishing(w http.ResponseWriter,r *http.Request,ctx cont
  if route=="commands"{
   if r.URL.RawQuery!=""{deny(w,400);return true};if r.Method!="POST"{deny(w,405);return true}
   var c pubCommand;if !strict(w,r,&c){deny(w,400);return true}
-  if e:=applyPublication(ctx,h.db,actor,c);e!=nil{pubError(w,e);return true}
+  if e:=applyPublication(ctx,h.db,actor,c,h.canonical);e!=nil{pubError(w,e);return true}
   reply(w,200,map[string]any{"updated":true,"commandId":c.ID});return true
  }
- if len(parts)==4&&parts[0]=="posts"&&subjectRE.MatchString(parts[1])&&parts[2]=="image"{
+ if len(parts)==4&&parts[0]=="posts"&&subjectRE.MatchString(parts[1])&&(parts[2]=="image"||parts[2]=="preview"){
   if r.URL.RawQuery!=""{deny(w,400);return true};slot,e:=strconv.Atoi(parts[3]);if e!=nil||strconv.Itoa(slot)!=parts[3]{deny(w,404);return true}
+  if parts[2]=="preview"{if r.Method!="GET"&&r.Method!="HEAD"{deny(w,405);return true};if h.canonicalFrame(w,r,ctx,actor,"post",parts[1],"",slot,"preview"){return true}}
   h.postImage(w,r,ctx,actor,parts[1],slot);return true
  }
  if r.Method!="GET"{deny(w,405);return true}

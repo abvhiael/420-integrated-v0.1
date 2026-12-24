@@ -27,7 +27,7 @@ const databaseName="shutterbud"
 var ErrInvalid=errors.New("invalid ShutterBud identity configuration")
 var handleRE=regexp.MustCompile("^[a-z0-9_]{3,30}$")
 var subjectRE=regexp.MustCompile("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
-//go:embed schema.sql migrations/*.sql account.html account.mjs account.css publishing.mjs visual.mjs
+//go:embed schema.sql migrations/*.sql account.html account.mjs account.css publishing.mjs visual.mjs canonical.mjs
 var assets embed.FS
 type Input struct {
  Handle string `json:"handle"`
@@ -54,7 +54,7 @@ func ownDB(ctx context.Context,db *sql.DB)error{
  if db==nil{return ErrInvalid};var name string
  if e:=db.QueryRowContext(ctx,"SELECT current_database()").Scan(&name);e!=nil{return e};if name!=databaseName{return ErrInvalid};return nil
 }
-var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql","migrations/004_visual.sql"}
+var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql","migrations/004_visual.sql","migrations/005_canonical_media.sql"}
 func migrationDigest(path string)(string,[]byte,error){
  b,e:=assets.ReadFile(path);return fmt.Sprintf("%x",sha256.Sum256(b)),b,e
 }
@@ -94,12 +94,15 @@ func Ready(ctx context.Context,db *sql.DB)error{
  AND NOT has_table_privilege(current_user,'shutterbud.profiles','DELETE')
  AND NOT has_table_privilege(current_user,'shutterbud.profiles','TRUNCATE')
  AND NOT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname='account420')`).Scan(&ok)
- if e!=nil{return e};if !ok{return ErrInvalid};if e=socialReady(ctx,db);e!=nil{return e};if e=publishingReady(ctx,db);e!=nil{return e};return visualReady(ctx,db)
+ if e!=nil{return e};if !ok{return ErrInvalid};if e=socialReady(ctx,db);e!=nil{return e};if e=publishingReady(ctx,db);e!=nil{return e};if e=visualReady(ctx,db);e!=nil{return e};return canonicalMediaReady(ctx,db)
 }
-type Handler struct{db *sql.DB;auth *gateway.Gateway}
+type Handler struct{db *sql.DB;auth *gateway.Gateway;canonical *CanonicalMediaConfig}
 func New(ctx context.Context,db *sql.DB,auth *gateway.Gateway)(*Handler,error){
+ return newHandler(ctx,db,auth,nil)
+}
+func newHandler(ctx context.Context,db *sql.DB,auth *gateway.Gateway,c *CanonicalMediaConfig)(*Handler,error){
  if auth==nil||auth.App.ID!=AppID||auth.App.Origin!=Origin{return nil,ErrInvalid}
- if e:=Ready(ctx,db);e!=nil{return nil,e};if e:=auth.Ready(ctx);e!=nil{return nil,e};return &Handler{db,auth},nil
+ if e:=Ready(ctx,db);e!=nil{return nil,e};if e:=auth.Ready(ctx);e!=nil{return nil,e};required,e:=canonicalRequired(ctx,db);if e!=nil{return nil,e};if required!=(c!=nil){return nil,ErrInvalid};return &Handler{db:db,auth:auth,canonical:c},nil
 }
 func reply(w http.ResponseWriter,n int,v any){w.Header().Set("Content-Type","application/json; charset=utf-8");w.WriteHeader(n);_ =json.NewEncoder(w).Encode(v)}
 func deny(w http.ResponseWriter,n int){reply(w,n,map[string]string{"error":http.StatusText(n)})}
@@ -116,17 +119,18 @@ func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
  w.Header().Set("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
  if r.Host!="shutterbud.420integrated.org"||(r.TLS==nil&&(len(r.Header.Values("X-Forwarded-Proto"))!=1||r.Header.Get("X-Forwarded-Proto")!="https"))||r.URL.RawPath!=""||r.URL.ForceQuery{deny(w,403);return}
  if strings.HasPrefix(r.URL.Path,gateway.APIPath){h.auth.ServeHTTP(w,r);return}
- if r.URL.RawQuery!=""&&r.URL.Path!="/api/v1/discover"&&!strings.HasPrefix(r.URL.Path,"/api/v1/publishing/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/visual/"){deny(w,400);return}
+ if r.URL.RawQuery!=""&&r.URL.Path!="/api/v1/discover"&&!strings.HasPrefix(r.URL.Path,"/api/v1/publishing/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/visual/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/canonical-media/"){deny(w,400);return}
  if r.Method=="GET"||r.Method=="HEAD"{
   var file,typ string
-  switch r.URL.Path{case "/","/account","/account.html":file="account.html";typ="text/html; charset=utf-8";case "/account.mjs":file="account.mjs";typ="text/javascript; charset=utf-8";case "/account.css":file="account.css";typ="text/css; charset=utf-8";case "/publishing.mjs":file="publishing.mjs";typ="text/javascript; charset=utf-8";case "/visual.mjs":file="visual.mjs";typ="text/javascript; charset=utf-8"}
+  switch r.URL.Path{case "/","/account","/account.html":file="account.html";typ="text/html; charset=utf-8";case "/account.mjs":file="account.mjs";typ="text/javascript; charset=utf-8";case "/account.css":file="account.css";typ="text/css; charset=utf-8";case "/publishing.mjs":file="publishing.mjs";typ="text/javascript; charset=utf-8";case "/visual.mjs":file="visual.mjs";typ="text/javascript; charset=utf-8";case "/canonical.mjs":file="canonical.mjs";typ="text/javascript; charset=utf-8"}
   if file!=""{b,e:=assets.ReadFile(file);if e!=nil{deny(w,503);return};w.Header().Set("Content-Type",typ);if r.Method=="GET"{_,_=w.Write(b)};return}
  }
- if r.URL.Path!="/api/v1/me"&&r.URL.Path!="/api/v1/me/lifecycle"&&!strings.HasPrefix(r.URL.Path,"/api/v1/profiles/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/social/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/me/")&&r.URL.Path!="/api/v1/discover"&&!strings.HasPrefix(r.URL.Path,"/api/v1/publishing/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/visual/"){deny(w,404);return}
- timeout:=12*time.Second;if r.Method=="POST"&&strings.HasPrefix(r.URL.Path,"/api/v1/visual/uploads/")&&strings.HasSuffix(r.URL.Path,"/finish"){timeout=35*time.Second}
+ if r.URL.Path!="/api/v1/me"&&r.URL.Path!="/api/v1/me/lifecycle"&&!strings.HasPrefix(r.URL.Path,"/api/v1/profiles/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/social/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/me/")&&r.URL.Path!="/api/v1/discover"&&!strings.HasPrefix(r.URL.Path,"/api/v1/publishing/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/visual/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/canonical-media/"){deny(w,404);return}
+ timeout:=12*time.Second;if h.canonical!=nil&&(strings.HasPrefix(r.URL.Path,"/api/v1/canonical-media/")||strings.HasPrefix(r.URL.Path,"/api/v1/publishing/")||strings.HasPrefix(r.URL.Path,"/api/v1/visual/")){timeout=90*time.Second};if r.Method=="POST"&&strings.HasPrefix(r.URL.Path,"/api/v1/visual/uploads/")&&strings.HasSuffix(r.URL.Path,"/finish"){if h.canonical==nil{timeout=35*time.Second}}
  ctx,cancel:=context.WithTimeout(r.Context(),timeout);defer cancel()
  subject,e:=h.auth.Current(ctx,r)
  if errors.Is(e,gateway.ErrNotAuthenticated){deny(w,401);return};if e!=nil||!subjectRE.MatchString(subject){deny(w,503);return}
+ if h.serveCanonical(w,r,ctx,subject){return}
  if h.serveVisual(w,r,ctx,subject){return}
  if h.servePublishing(w,r,ctx,subject){return}
  if h.serveSocial(w,r,ctx,subject){return}

@@ -1,0 +1,211 @@
+{
+  "schema": "420compliance-comp-r12-acceptance/v1",
+  "milestone": "COMP-R12",
+  "status": "QUALIFIED_CONTROLLED_REPOSITORY_BROWSER_SCOPE_PENDING_MERGE",
+  "scope": "CONTROLLED_REPOSITORY_BROWSER_INTERFACES",
+  "qualified_sha": "dca9b419109112ad5f7afd6ff0f3795552aa73f3",
+  "criteria": [
+    {
+      "id": "R12-Q01",
+      "criterion": "Actual packaged public-only executable and operational private runtime",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Public-only binary exact asset checks, private route exclusion, strict-profile build; actual TLS operational runtime with isolated PostgreSQL, 51475184526."
+    },
+    {
+      "id": "R12-Q02",
+      "criterion": "Responsive authenticated and informational interfaces",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "60/60 browser-route-viewport combinations and 78/78 additional public page combinations; Chromium, Firefox and WebKit; 320/375/768/1280 pixels, 51472919298."
+    },
+    {
+      "id": "R12-Q03",
+      "criterion": "Automated accessibility and focus",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Semantic main/heading/language, labels, keyboard focus, overflow and axe WCAG 2/2.1 A/AA checks in 51472919298. Independent manual accessibility remains open."
+    },
+    {
+      "id": "R12-Q04",
+      "criterion": "Private route and browser security",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "12/12 engine-role security sets: anonymous, wrong role, CSRF, cross-origin, cross-site and CSP denial; no-store and no browser storage; 51472919298."
+    },
+    {
+      "id": "R12-Q05",
+      "criterion": "Author workspace",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Create, edit, pinned citations, version comparison, stale CAS conflict and retained unsaved edits; completed before subsequent auditor failure in sequential 51472919298 harness; TestC064AuthorWorkspaceSecurityAndEditing, TestC064AuthorSessionAndFailureGates, TestC064PostgreSQLDraftCASAndPersistence passed 51471993079."
+    },
+    {
+      "id": "R12-Q06",
+      "criterion": "Independent review",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Findings, conflict queue/exact resolution, independent Ed25519 signed v2 candidate and replay rejection completed before subsequent auditor failure in 51472919298; TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing and TestC065IndependentReviewNegativeBoundary passed 51471993079. No publication authority."
+    },
+    {
+      "id": "R12-Q07",
+      "criterion": "Case-scoped auditor export",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Authorized server response tampering rejected; verified redacted download, incorrect evidence and future observation denied, changed case clears state; two durable encrypted audit records in 51475184526. TestC067AuditorHTTPAuthorizationAndCSRF passed 51471993079."
+    },
+    {
+      "id": "R12-Q08",
+      "criterion": "Public guidance lifecycle",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Region selection, reviewed version/digest/review date/effective window/reference, legal_authorization=false, expired/stale/unknown/partial/future/outage fail closed and recovery in 51475184526; TestR03PublicOnlyConfigurationAndLifecycle passed 51471993079."
+    },
+    {
+      "id": "R12-Q09",
+      "criterion": "Private session lifecycle",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "All four consoles clear on revoked device/issuer expiry; independent logout, cookie replay rejection and history clearing in 51475184526."
+    },
+    {
+      "id": "R12-Q10",
+      "criterion": "Restrictive operator control",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Independent release denied, one durable halt row, readiness 503 after halt in 51475184526; TestC066OperatorDashboardHaltAndFailClosed passed 51471993079. No browser release bypass."
+    },
+    {
+      "id": "R12-Q11",
+      "criterion": "Evidence provenance and integrity",
+      "result": "PASS_CONTROLLED_REPOSITORY_SCOPE",
+      "evidence": "Four original ZIPs, 31 internal checksums and four outer SHA-256 checks; independent remote Git readback verified in archival run 51475511224."
+    }
+  ],
+  "qualification": {
+    "race_enabled": true,
+    "distinct_top_level": 9,
+    "retained_go_tests": [
+      "TestC064PostgreSQLDraftCASAndPersistence",
+      "TestC064AuthorWorkspaceSecurityAndEditing",
+      "TestC064AuthorSessionAndFailureGates",
+      "TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing",
+      "TestC065IndependentReviewNegativeBoundary",
+      "TestC066OperatorDashboardHaltAndFailClosed",
+      "TestC067AuditorHTTPAuthorizationAndCSRF",
+      "TestR03PublicOnlyConfigurationAndLifecycle"
+    ],
+    "browser_matrix": 60,
+    "additional_public_pages": 78,
+    "browser_security_sets": 12,
+    "retained_author_reviewer_journeys": 2,
+    "final_remaining_journeys": 10,
+    "required_failed": 0,
+    "required_skipped": 0,
+    "stages": [
+      {
+        "run": 51470420905,
+        "conclusion": "failure",
+        "note": "Initial browser failure; original retained."
+      },
+      {
+        "run": 51471993079,
+        "conclusion": "failure",
+        "note": "Eight Go tests passed; public 320px overflow."
+      },
+      {
+        "run": 51472800428,
+        "conclusion": "failure",
+        "jobs": 0,
+        "note": "Workflow validation failure; corrected."
+      },
+      {
+        "run": 51472919298,
+        "conclusion": "failure",
+        "note": "60+78 matrix, 12 security sets, author/reviewer completed; auditor fixture evidence timestamp caused 403."
+      },
+      {
+        "run": 51475184526,
+        "conclusion": "success",
+        "note": "Ten outstanding journeys and durable counts verified; prior unaffected production source unchanged."
+      }
+    ],
+    "archive": {
+      "commit": "e2889cc0490a0bc216ef1a4a07cbe06201f9b1cc",
+      "path": "qualification/comp-r12",
+      "retention_run": 51475511224,
+      "retention_job": 159076186982,
+      "internal_checksums": 31,
+      "outer_checksums": 4,
+      "independent_repository_readback": "ALL_FOUR_SHA256_AND_GIT_BLOB_MATCH",
+      "artifacts": [
+        {
+          "run": 51470420905,
+          "artifact": 17720782979,
+          "path": "51470420905.zip",
+          "source": "a4cd36b875de8a0f55318369065f76e85a64bf9d",
+          "workflow_conclusion": "failure",
+          "sha256": "c920b1738564c5db6dc6ec2c7b4bcacd5fe99e50e3ac5845993a39e1c83948d8",
+          "bytes": 10416,
+          "internal_checksums": 5,
+          "git_blob": "578594bdde0aeb5deb722afcad2772ddb87c5f83"
+        },
+        {
+          "run": 51471993079,
+          "artifact": 17721137051,
+          "path": "51471993079.zip",
+          "source": "370f473650bdd2eb9a652dbc6a21baef4abacead",
+          "workflow_conclusion": "failure",
+          "sha256": "d210c7725d88435d8afd431930606267bd83577d1163b9c003319710b99f5a67",
+          "bytes": 10935,
+          "internal_checksums": 5,
+          "git_blob": "e8031eb61a3cedae12e05e226e798059506e5c2d"
+        },
+        {
+          "run": 51472919298,
+          "artifact": 17722466187,
+          "path": "51472919298.zip",
+          "source": "4188f64fe96c49044608593e2c2234e4621da668",
+          "workflow_conclusion": "failure",
+          "sha256": "ecea85b5f10994ead0fc1e49ef897762bee78800c2fe90f395cf9e892b98e191",
+          "bytes": 13081,
+          "internal_checksums": 11,
+          "git_blob": "e0fec3cf2a171031526fbca3e94245148b4d554d"
+        },
+        {
+          "run": 51475184526,
+          "artifact": 17722337543,
+          "path": "51475184526.zip",
+          "source": "dca9b419109112ad5f7afd6ff0f3795552aa73f3",
+          "workflow_conclusion": "success",
+          "sha256": "37f78cc549da6bf1ce1cfa579521855c15457148d43bc857cece7dd99216751c",
+          "bytes": 11605,
+          "internal_checksums": 10,
+          "git_blob": "73f74e905c20e636f73f1787bbf210ca54a6f502"
+        }
+      ],
+      "archive_branch_administratively_immutable": false
+    }
+  },
+  "boundaries": {
+    "external_c09_c10": "OPEN",
+    "production_enabled": false,
+    "policy_activation": false,
+    "independent_manual_accessibility": "OPEN_C09.8",
+    "external_identity_and_signing": "OPEN_C09.4_C09.5",
+    "deployed_clients_and_operational_acceptance": "OPEN_C09.6_C09.7_C09.8",
+    "independent_legal_security_review": "OPEN_C09.9",
+    "full_disaster_recovery": "OPEN",
+    "qualification_limit": "Disposable strict TLS PostgreSQL and controlled independent-authority fixture. Browser projection never grants transactional or legal authority. Actual identity issuance, managed v2 verifier, manual accessibility, live recovery, witnessed operational and legal/security review are not certified."
+  },
+  "ci": {
+    "qualification_runs": [
+      51470420905,
+      51471993079,
+      51472919298,
+      51475184526
+    ],
+    "workflow_validation_failure_run": 51472800428,
+    "archive_only_run": 51475511224,
+    "manual_dispatches": 0,
+    "unaffected_results_reused": true,
+    "archive_interfaces_job": "SKIPPED"
+  },
+  "closeout": {
+    "disposition": "QUALIFIED_PENDING_MERGE",
+    "next_milestone": "COMP-R13",
+    "production_release": false,
+    "reconciled_main": "4c6aae30deab44e1d3f98eb35b967f5fd690facb",
+    "preserved_qualified_branch_files": 27
+  }
+}

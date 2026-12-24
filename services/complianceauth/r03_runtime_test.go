@@ -4,9 +4,13 @@ import (
  "bytes"
  "context"
  "crypto/ed25519"
+ "crypto/ecdsa"
+ "crypto/elliptic"
  "crypto/rand"
  "crypto/tls"
  "crypto/x509"
+ "crypto/x509/pkix"
+ "math/big"
  "encoding/base64"
  "encoding/json"
  "encoding/pem"
@@ -16,9 +20,11 @@ import (
  "net/http/httptest"
  "net/url"
  "os"
+ "os/exec"
  "path/filepath"
  "strconv"
  "strings"
+ "sync"
  "sync/atomic"
  "testing"
  "time"
@@ -69,8 +75,11 @@ func(f r03TestTransport)RoundTrip(q *http.Request)(*http.Response,error){return 
 func TestR03OperationalCompositionAndIndependentRecovery(t *testing.T){r03OperationalQualification(t,false,false)}
 func TestR03DatabaseAvailabilityAndInterruptedCollection(t *testing.T){r03OperationalQualification(t,true,false)}
 func TestR05ConfiguredRuntimeAndPublicationRace(t *testing.T){r03OperationalQualification(t,false,true)}
-func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
+func TestR12PackagedBrowserRuntime(t *testing.T){if os.Getenv("COMP_R12_BROWSER")==""||os.Getenv("COMP_R12_PUBLIC")==""{t.Fatal("packaged browser fixtures required")};r03OperationalQualification(t,false,false,true)}
+func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browserFlags ...bool){
+ browserOnly:=len(browserFlags)==1&&browserFlags[0]
  pg:=c072Setup(t);ctx:=pg.ctx
+ if browserOnly{var cancel context.CancelFunc;ctx,cancel=context.WithTimeout(context.Background(),15*time.Minute);defer cancel()}
  recoveryDSN:=os.Getenv("COMP_R03_RECOVERY_POSTGRES_DSN");if recoveryDSN==""{t.Fatal("separate TLS recovery PostgreSQL required")}
  recAdmin,e:=OpenPostgreSQLPublicationStore(recoveryDSN);if e!=nil{t.Fatal(e)};defer recAdmin.DB.Close()
  suffix:=strconv.FormatInt(time.Now().UnixNano(),10)
@@ -121,15 +130,26 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  authorityClientID:="spiffe://compliance.fixture/production/r03-authority-client"
  authorityServerID:="spiffe://compliance.fixture/production/r03-authority"
  acp,akp:=r03WriteCertificate(t,dir,"authority-client",managed.cert(t,authorityClientID,true))
- scp,skp:=r03WriteCertificate(t,dir,"server",managed.cert(t,"spiffe://compliance.fixture/production/r03-runtime",false))
+ serverCert:=managed.cert(t,"spiffe://compliance.fixture/production/r03-runtime",false)
+ if browserOnly{key,e:=ecdsa.GenerateKey(elliptic.P256(),rand.Reader);if e!=nil{t.Fatal(e)};at:=time.Now();cert:=&x509.Certificate{SerialNumber:big.NewInt(1200),Subject:pkix.Name{CommonName:"isolated browser test"},NotBefore:at.Add(-time.Minute),NotAfter:at.Add(time.Hour),IPAddresses:[]net.IP{net.ParseIP("127.0.0.1")},DNSNames:[]string{"localhost"},KeyUsage:x509.KeyUsageDigitalSignature,ExtKeyUsage:[]x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth}};der,e:=x509.CreateCertificate(rand.Reader,cert,cert,&key.PublicKey,key);if e!=nil{t.Fatal(e)};serverCert=tls.Certificate{Certificate:[][]byte{der},PrivateKey:key}}
+ scp,skp:=r03WriteCertificate(t,dir,"server",serverCert)
  var mode atomic.Int32;var snapshots,notifications,retained atomic.Int32
  token:="independent-r03-evaluation-token";authorToken:="independent-r03-author-token";reviewToken:="independent-r03-review-token";operatorToken:="independent-r03-operator-token";auditToken:="independent-r03-audit-token"
  csrf:=strings.Repeat("C",64);expires:=now.Add(10*time.Minute)
+ control:=filepath.Join(dir,"browser-control");if browserOnly{if e=os.WriteFile(control,[]byte("0"),0600);e!=nil{t.Fatal(e)}}
+ var browserActive atomic.Bool;var loggedOut sync.Map
+ // Evidence was collected before the export request, not at provider response time.
+ evidenceObservedAt:=now.Add(-time.Second)
+ haltToken:="independent-r03-operator-halt-token"
+ browserSigningPub,browserSigningKey,_:=ed25519.GenerateKey(rand.Reader)
+ reviewDigest:=func()(string,error){if !browserActive.Load(){return Digest([]byte("r07-reviewed-draft")),nil};var d string;e:=pg.admin.QueryRowContext(ctx,"SELECT document_digest FROM compliance_author_versions WHERE tenant=$1 AND draft_id='draft1' ORDER BY revision DESC LIMIT 1",pg.scope.Tenant).Scan(&d);return d,e}
  provider:=httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter,q *http.Request){
-  if q.TLS==nil||len(q.TLS.PeerCertificates)!=1||len(q.TLS.PeerCertificates[0].URIs)!=1||q.TLS.PeerCertificates[0].URIs[0].String()!=authorityClientID||q.URL.Path!="/v1/compliance/runtime"||mode.Load()==1{w.WriteHeader(503);return}
+  currentMode:=mode.Load();now,expires:=now,expires
+  if browserActive.Load(){now=time.Now().UTC().Truncate(time.Microsecond);if raw,e:=os.ReadFile(control);e==nil{v:=string(raw);if strings.HasPrefix(v,"expiry:"){if millis,e:=strconv.ParseInt(strings.TrimPrefix(v,"expiry:"),10,64);e==nil{expires=time.UnixMilli(millis).UTC()}}else if x,e:=strconv.Atoi(v);e==nil{currentMode=int32(x)}};if currentMode==24{expires=now.Add(-time.Second)}}
+  if q.TLS==nil||len(q.TLS.PeerCertificates)!=1||len(q.TLS.PeerCertificates[0].URIs)!=1||q.TLS.PeerCertificates[0].URIs[0].String()!=authorityClientID||q.URL.Path!="/v1/compliance/runtime"||currentMode==1{w.WriteHeader(503);return}
   var req r03Request;if json.NewDecoder(q.Body).Decode(&req)!=nil||req.Scope!=pg.scope||req.Audience!="r03-runtime"||req.Environment!="production"||req.Workload!=authorityClientID{w.WriteHeader(403);return}
   var out any;verified:=struct{Verified bool}{true};deny:=func(){w.WriteHeader(403)}
-  isToken:=func(v string)bool{var x string;return json.Unmarshal(req.Input,&x)==nil&&x==v}
+  isToken:=func(v string)bool{var x string;_,ended:=loggedOut.Load(v);return !ended&&json.Unmarshal(req.Input,&x)==nil&&x==v}
   switch req.Operation{
   case "runtime-readiness":out=verified
   case "authorize-evaluation":
@@ -146,36 +166,36 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
   case "travel-policy":
    var v struct{Region,Domain string};if json.Unmarshal(req.Input,&v)!=nil{deny();return};at:=time.Now().UTC()
    p:=TravelPolicyPublication{Region:v.Region,Domain:v.Domain,PolicyVersion:"v1",PolicyDigest:fence.PolicyDigest,SourceDigest:Digest([]byte("source")),ReviewDigest:Digest([]byte("review")),LastReviewedAt:at.Add(-time.Minute),EffectiveFrom:at.Add(-time.Minute),EffectiveUntil:at.Add(time.Hour),Coverage:"REVIEWED",PublicSummary:"REVIEW_RULES",PublicDeepLink:"https://compliance.example/travel/policy/current"}
-   if mode.Load()==22{p.EffectiveUntil=at.Add(-time.Second)};if mode.Load()==23{p.PolicyDigest=Digest([]byte("stale"))};out=p
+   if currentMode==22{p.EffectiveUntil=at.Add(-time.Second)};if currentMode==23{p.PolicyDigest=Digest([]byte("stale"))};if currentMode==27{p.Coverage="UNKNOWN"};if currentMode==28{p.Coverage="PARTIAL"};if currentMode==29{p.EffectiveFrom=at.Add(time.Minute)};out=p
   case "consumer-discovery-policy":
    var v struct{Token string;Request R10DiscoveryRequest;Fence PublicationFence};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||!r03SameFence(v.Fence,fence){deny();return}
-   a:=r10FixtureEvidence(v.Request,v.Fence,pg.scope.Jurisdiction,time.Now().UTC());if mode.Load()==22{a.Assessments[0].Disposition="WITHDRAWN"};if mode.Load()==23{a.Assessments[0].Jurisdiction="WRONG"};out=a
+   a:=r10FixtureEvidence(v.Request,v.Fence,pg.scope.Jurisdiction,time.Now().UTC());if currentMode==22{a.Assessments[0].Disposition="WITHDRAWN"};if currentMode==23{a.Assessments[0].Jurisdiction="WRONG"};out=a
   case "canonical-service-evidence":
-   var v r08Request;if json.Unmarshal(req.Input,&v)!=nil||v.Scope!=pg.scope||v.Environment!="production"||mode.Load()==14{deny();return}
+   var v r08Request;if json.Unmarshal(req.Input,&v)!=nil||v.Scope!=pg.scope||v.Environment!="production"||currentMode==14{deny();return}
    b:=r08SignedFixture(v,serviceTrust,serviceKeys,time.Now().UTC())
-   if mode.Load()==17&&v.Purpose=="payment-reference"{for i:=range b.Proofs{if b.Proofs[i].Service=="Wallet"||b.Proofs[i].Service=="Pay"{b.Proofs[i].Revoked=true;b.Proofs[i].Signature=ed25519.Sign(serviceKeys[b.Proofs[i].Service],r08ServiceBytes(b.Proofs[i]))}}}
-   if mode.Load()==18&&v.Purpose=="regional-discovery"{for i:=range b.Proofs{if b.Proofs[i].Service=="Location"{b.Proofs[i].Revoked=true;b.Proofs[i].Signature=ed25519.Sign(serviceKeys["Location"],r08ServiceBytes(b.Proofs[i]))}}}
-   if mode.Load()==15&&len(b.Proofs)>0{b.Proofs[0].Revoked=true;b.Proofs[0].Signature=ed25519.Sign(serviceKeys[v.Services[0]],r08ServiceBytes(b.Proofs[0]))}
-   if mode.Load()==16&&len(b.Registry.Resolutions)>0{b.Registry.Resolutions[0].Version++;b.Registry.Signature=ed25519.Sign(serviceKeys["Registry"],r08RegistryBytes(b.Registry))}
+   if currentMode==17&&v.Purpose=="payment-reference"{for i:=range b.Proofs{if b.Proofs[i].Service=="Wallet"||b.Proofs[i].Service=="Pay"{b.Proofs[i].Revoked=true;b.Proofs[i].Signature=ed25519.Sign(serviceKeys[b.Proofs[i].Service],r08ServiceBytes(b.Proofs[i]))}}}
+   if currentMode==18&&v.Purpose=="regional-discovery"{for i:=range b.Proofs{if b.Proofs[i].Service=="Location"{b.Proofs[i].Revoked=true;b.Proofs[i].Signature=ed25519.Sign(serviceKeys["Location"],r08ServiceBytes(b.Proofs[i]))}}}
+   if currentMode==15&&len(b.Proofs)>0{b.Proofs[0].Revoked=true;b.Proofs[0].Signature=ed25519.Sign(serviceKeys[v.Services[0]],r08ServiceBytes(b.Proofs[0]))}
+   if currentMode==16&&len(b.Registry.Resolutions)>0{b.Registry.Resolutions[0].Version++;b.Registry.Signature=ed25519.Sign(serviceKeys["Registry"],r08RegistryBytes(b.Registry))}
    out=b
   case "resolve-evaluation":
    var v struct{Token string;Request C051DecisionRequest};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token{deny();return};p:=v.Request
    var a *R05Resolved
-   if policyMode&&mode.Load()!=7{
+   if policyMode&&currentMode!=7{
     v:=assessment;at:=time.Now().UTC();v.Facts.RequestBinding=r05GenericBinding(p);v.Facts.At=at;v.Facts.KnowledgeAt=at;v.Facts.VerifiedAt=at;v.Facts.ExpiresAt=at.Add(time.Minute)
-    if mode.Load()==8{v.Facts.Operation="other"}
+    if currentMode==8{v.Facts.Operation="other"}
     v.Facts.Signature=ed25519.Sign(factPriv,R05FactsBytes(v.Facts));a=&v
    }
    out=struct{Policy ReviewedPolicy;Evaluation EvaluationRequest;Fence PublicationFence;Assessment *R05Resolved}{policy,EvaluationRequest{TenantID:p.TenantID,Audience:"doobr",OperationRef:p.OperationRef,Stage:p.Stage,Action:p.Action,Domain:pg.scope.Domain,Jurisdiction:pg.scope.Jurisdiction,FactsDigest:p.FactsDigest},fence,a}
-  case "authorize-policy-history":if !policyMode||mode.Load()==9{deny();return};out=verified
+  case "authorize-policy-history":if !policyMode||currentMode==9{deny();return};out=verified
   case "retain-policy-history":
-   if !policyMode||mode.Load()==10{deny();return};retained.Add(1)
-   if mode.Load()==11{if _,e:=pg.admin.ExecContext(q.Context(),"UPDATE public.compliance_publication_fences SET sequence=sequence+1 WHERE scope=$1",fence.Scope);e!=nil{deny();return}}
+   if !policyMode||currentMode==10{deny();return};retained.Add(1)
+   if currentMode==11{if _,e:=pg.admin.ExecContext(q.Context(),"UPDATE public.compliance_publication_fences SET sequence=sequence+1 WHERE scope=$1",fence.Scope);e!=nil{deny();return}}
    out=verified
   case "resolve-doobr":
    var v struct{Token string;Request RM06Request;Now time.Time};if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token{deny();return};p:=v.Request
    var a *R05Resolved
-   if policyMode&&mode.Load()==12{
+   if policyMode&&currentMode==12{
     v:=assessment;at:=time.Now().UTC();v.Facts.Operation=p.OrderID;v.Facts.Stage=p.Stage;v.Facts.Action=p.Action;v.Facts.RequestBinding=rm06Binding(p);v.Facts.At=at;v.Facts.KnowledgeAt=at;v.Facts.VerifiedAt=at;v.Facts.ExpiresAt=at.Add(time.Minute)
     v.Facts.Signature=ed25519.Sign(factPriv,R05FactsBytes(v.Facts));a=&v
    }
@@ -184,9 +204,9 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
    var v struct{Token string;Request RM06Request;Fence PublicationFence;Now time.Time}
    if json.Unmarshal(req.Input,&v)!=nil||v.Token!=token||v.Request.TenantID!=pg.scope.Tenant||!r03SameFence(v.Fence,fence){deny();return}
    proof:=r09FixtureEvidence(v.Request,v.Fence,time.Now().UTC())
-   if mode.Load()==19{proof.RetailerCurrent=false}
-   if mode.Load()==20{proof.ActorAuthorized=false}
-   if mode.Load()==21{proof.Revision++}
+   if currentMode==19{proof.RetailerCurrent=false}
+   if currentMode==20{proof.ActorAuthorized=false}
+   if currentMode==21{proof.Revision++}
    out=proof
   case "verify-doobr-operation","verify-stage","verify-safety":out=verified
   case "verify-regional-discovery":
@@ -198,10 +218,10 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
    at:=time.Now().UTC()
    sessions:=map[string]struct{subject,session,token string}{"author":{"author-a","author-session",authorToken},"reviewer":{"reviewer-a","review-session",reviewToken},"operator":{"operator-a","operator-session",operatorToken},"auditor":{"auditor-a","audit-session",auditToken}}
    session:=v.SessionID
-   if v.Purpose=="private-session"{x,ok:=sessions[v.Role];if !ok||v.SubjectID!=x.subject||v.SessionID!=x.session||v.CredentialDigest!=Digest([]byte(x.token)){deny();return}}else if v.Purpose=="publication-approval"||v.Purpose=="correction-approval"{
+   if v.Purpose=="private-session"{x,ok:=sessions[v.Role];if v.Role=="operator"&&v.SessionID=="operator-halt-session"&&browserActive.Load(){x.session="operator-halt-session";x.token=haltToken};_,ended:=loggedOut.Load(x.token);if !ok||ended||v.SubjectID!=x.subject||v.SessionID!=x.session||v.CredentialDigest!=Digest([]byte(x.token)){deny();return}}else if v.Purpose=="publication-approval"||v.Purpose=="correction-approval"{
     if (v.Role!="reviewer"||v.SubjectID!="reviewer-a")&&(v.Role!="publisher"||v.SubjectID!="publisher-a"){deny();return};session=v.SubjectID+"-publication"
    }else if v.Purpose=="review-decision"{if v.Role!="reviewer"||v.SubjectID!="reviewer-a"||v.SessionID!="review-session"||v.AuthorID!="author-a"||!digestValid(v.PolicyDigest){deny();return}}else{deny();return}
-   out=r07IdentityProof{Scope:pg.scope,Environment:"production",SubjectID:v.SubjectID,SessionID:session,Role:v.Role,Purpose:v.Purpose,PolicyDigest:v.PolicyDigest,AuthorID:"author-a",Binding:v.Binding,DelegatedBy:"legal-mandate-a",DeviceID:"device-a",Roles:[]string{v.Role},IssuedAt:at,ExpiresAt:at.Add(20*time.Second),SessionIssuedAt:now.Add(-time.Minute),SessionExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAt:now.Add(-time.Minute),DeviceVerifiedAt:at,MandateExpiresAt:expires,DeviceTrusted:mode.Load()!=13}
+   out=r07IdentityProof{Scope:pg.scope,Environment:"production",SubjectID:v.SubjectID,SessionID:session,Role:v.Role,Purpose:v.Purpose,PolicyDigest:v.PolicyDigest,AuthorID:"author-a",Binding:v.Binding,DelegatedBy:"legal-mandate-a",DeviceID:"device-a",Roles:[]string{v.Role},IssuedAt:at,ExpiresAt:at.Add(20*time.Second),SessionIssuedAt:now.Add(-time.Minute),SessionExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAt:now.Add(-time.Minute),DeviceVerifiedAt:at,MandateExpiresAt:expires,DeviceTrusted:currentMode!=13}
   case "author-session":
    if !isToken(authorToken){deny();return}
    out=C064AuthorSession{Scope:pg.scope,SubjectID:"author-a",SessionID:"author-session",Role:"author",Audience:"420compliance-author",CSRFToken:csrf,IssuedAt:now.Add(-time.Minute),ExpiresAt:expires,GrantExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAt:now.Add(-time.Minute)}
@@ -211,21 +231,32 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
    if !isToken(reviewToken){deny();return};out=C065Session{Scope:pg.scope,ReviewerID:"reviewer-a",SessionID:"review-session",Role:"reviewer",CSRFToken:csrf,ExpiresAt:expires}
   case "reviewer-grant":
    var v struct{ID,Domain,Jurisdiction string};if json.Unmarshal(req.Input,&v)!=nil||v.ID!="reviewer-a"||v.Domain!=pg.scope.Domain||v.Jurisdiction!=pg.scope.Jurisdiction{deny();return}
-   out=ReviewerGrant{SubjectID:v.ID,DelegatedBy:"legal-mandate-a",Role:"reviewer",Domain:v.Domain,Jurisdiction:v.Jurisdiction,PolicyDigest:Digest([]byte("r07-reviewed-draft")),IssuedAt:now.Add(-time.Minute),ExpiresAt:expires,QualificationExpiresAt:expires}
+   d,e:=reviewDigest();if e!=nil{deny();return};out=ReviewerGrant{SubjectID:v.ID,DelegatedBy:"legal-mandate-a",Role:"reviewer",Domain:v.Domain,Jurisdiction:v.Jurisdiction,PolicyDigest:d,IssuedAt:now.Add(-time.Minute),ExpiresAt:expires,QualificationExpiresAt:expires}
   case "reviewer-session":
    if !isToken("review-session"){deny();return};out=ReviewerSession{SubjectID:"reviewer-a",SessionID:"review-session",Audience:"420compliance-review",IssuedAt:now.Add(-time.Minute),ExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAuthenticatedAt:now.Add(-time.Minute)}
   case "operator-session","operator-web-session":
-   if !isToken(operatorToken){deny();return};session:=C066OperatorSession{SubjectID:"operator-a",Role:"publisher_operator",Scope:pg.scope,SessionID:"operator-session",ExpiresAt:expires}
+   id:="operator-session";if !isToken(operatorToken){if !browserActive.Load()||!isToken(haltToken){deny();return};id="operator-halt-session"};session:=C066OperatorSession{SubjectID:"operator-a",Role:"publisher_operator",Scope:pg.scope,SessionID:id,ExpiresAt:expires}
    if req.Operation=="operator-session"{out=session}else{out=C066HTTPSession{C066OperatorSession:session,CSRFToken:csrf}}
+  case "author-logout","review-logout","operator-logout","auditor-logout":
+   tokens:=map[string]string{"author-logout":authorToken,"review-logout":reviewToken,"operator-logout":operatorToken,"auditor-logout":auditToken};credential:=tokens[req.Operation];if !isToken(credential){deny();return};loggedOut.Store(credential,true);out=verified
+  case "review-impact":
+   var v struct{Draft C064DraftVersion;Impact ImpactReport};d,e:=reviewDigest();if !browserActive.Load()||e!=nil||json.Unmarshal(req.Input,&v)!=nil||v.Draft.Scope!=pg.scope||v.Draft.ID!="draft1"||v.Draft.DocumentDigest!=d{deny();return};expected,e:=SimulatePolicyImpact([]SimulationFlow{{FlowID:"fixture-flow",OperationRef:"fixture-operation",Stage:"ACCEPT",Before:"DENY",After:"DENY",BeforePolicyDigest:fence.PolicyDigest,AfterPolicyDigest:d}});if e!=nil||c065Digest(expected)!=c065Digest(v.Impact){deny();return};out=verified
+  case "review-signature":
+   var v struct{ID,Key string;Payload,Signature []byte};if !browserActive.Load()||json.Unmarshal(req.Input,&v)!=nil||v.ID!="reviewer-a"||v.Key!="browser-independent-key"||!ed25519.Verify(browserSigningPub,v.Payload,v.Signature){deny();return};out=verified
   case "source-status":out=[]SourceHealthDecision{}
   case "affected-apps":out=[]C066AffectedApp{}
   case "auditor-web-session":
    if !isToken(auditToken){deny();return};out=C067HTTPSession{Token:auditToken,CSRFToken:csrf,ExpiresAt:expires}
   case "auditor-session":
-   if !isToken(auditToken){deny();return};out=C067AuditorSession{SubjectID:"auditor-a",SessionID:"audit-session",Scope:pg.scope,CaseID:"case-a",Role:"auditor",ExpiresAt:expires}
+   if !isToken(auditToken){deny();return};out=C067AuditorSession{SubjectID:"auditor-a",SessionID:"audit-session",Scope:pg.scope,CaseID:func()string{if currentMode==26{return "case-b"};return "case-a"}(),Role:"auditor",ExpiresAt:expires}
   case "privacy-ref":out=C075Ref{Kind:"DRAFT",ID:"draft1"}
-  case "case-evidence":out=C067EvidenceItem{SourceID:"source-a",EvidenceID:"evidence-a",Digest:Digest([]byte("fixture")),Status:"PARSED_PENDING_REVIEW",ObservedAt:now,PublicCitation:"fixture citation"}
-  case "case-revalidate":out=verified
+  case "case-evidence":
+   if browserActive.Load(){var v struct{Session C067AuditorSession;Source,ID,Purpose string};if json.Unmarshal(req.Input,&v)!=nil||v.Session.CaseID!="case-a"||v.Session.Scope!=pg.scope||v.Source!="source-a"||v.ID!="evidence-a"||v.Purpose!="LEGAL_AUDIT"{deny();return}}
+   observed:=evidenceObservedAt;if currentMode==30{observed=now.Add(time.Minute)}
+   out=C067EvidenceItem{SourceID:"source-a",EvidenceID:"evidence-a",Digest:Digest([]byte("fixture")),Status:"PARSED_PENDING_REVIEW",ObservedAt:observed,PublicCitation:"fixture citation"}
+  case "case-revalidate":
+   if browserActive.Load(){var v struct{Session C067AuditorSession;Source,ID,Purpose string};if json.Unmarshal(req.Input,&v)!=nil||v.Session.CaseID!="case-a"||v.Session.Scope!=pg.scope||v.Source!="source-a"||v.ID!="evidence-a"||v.Purpose!="LEGAL_AUDIT"||currentMode==26{deny();return}}
+   out=verified
   case "authorize-scheduler":out=verified
   case "publication-approval":
    var v struct{Before,After PublicationFence};if json.Unmarshal(req.Input,&v)!=nil{deny();return};a:=PublicationApproval{KeyID:"reviewer-1",ReviewerID:"reviewer-a",PublisherID:"publisher-a",Before:v.Before,After:v.After,ValidUntil:time.Now().UTC().Add(time.Minute)};b,_:=publicationApprovalBytes(a);a.Signature=ed25519.Sign(reviewerKey,b);out=a
@@ -243,12 +274,12 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
   default:deny();return
   }
   data,_:=json.Marshal(out);response:=r03Response{Nonce:req.Nonce,Operation:req.Operation,Issuer:"r03-authority",Audience:req.Audience,Environment:req.Environment,Workload:req.Workload,Scope:req.Scope,InputDigest:Digest(req.Input),Generation:1,ExpiresAt:time.Now().UTC().Add(10*time.Second),Output:data}
-  switch mode.Load(){case 2:response.Nonce="replay";case 3:response.Scope.Tenant="other";case 4:response.InputDigest=Digest(nil);case 5:response.Generation=0;case 6:response.ExpiresAt=time.Now().Add(-time.Second)}
+  switch currentMode{case 2:response.Nonce="replay";case 3:response.Scope.Tenant="other";case 4:response.InputDigest=Digest(nil);case 5:response.Generation=0;case 6:response.ExpiresAt=time.Now().Add(-time.Second)}
   w.Header().Set("Content-Type","application/json");json.NewEncoder(w).Encode(response)
  }))
  provider.TLS=&tls.Config{MinVersion:tls.VersionTLS13,Certificates:[]tls.Certificate{managed.cert(t,authorityServerID,false)},ClientAuth:tls.RequireAndVerifyClientCert,ClientCAs:managed.roots};provider.StartTLS();defer provider.Close()
  listener,e:=net.Listen("tcp","127.0.0.1:0");if e!=nil{t.Fatal(e)};defer listener.Close()
- cfg:=r03PublicConfig(t);cfg.Mode="operational";cfg.TLSCertificate=scp;cfg.TLSKey=skp;cfg.Origin="https://"+listener.Addr().String()
+ cfg:=r03PublicConfig(t);if assetDir:=os.Getenv("COMP_R12_PUBLIC");browserOnly&&assetDir!=""{cfg.PublicDirectory=assetDir};cfg.Mode="operational";cfg.TLSCertificate=scp;cfg.TLSKey=skp;cfg.Origin="https://"+listener.Addr().String()
  cfg.Operational=&R03OperationalConfig{Scope:pg.scope,CanonicalServices:serviceTrust,Managed:R03Provider{Origin:managed.server.URL,Issuer:managed.config.Issuer,Audience:managed.config.Audience,ClientIdentity:managed.config.ClientIdentity,ServerIdentity:managed.config.ServerIdentity,CAFile:caPath,CertificateFile:mcp,KeyFile:mkp,MinimumGeneration:1},
  Authority:R03Provider{Origin:provider.URL,Issuer:"r03-authority",Audience:"r03-runtime",ClientIdentity:authorityClientID,ServerIdentity:authorityServerID,CAFile:caPath,CertificateFile:acp,KeyFile:akp,MinimumGeneration:1},
  DatabaseHost:u.Hostname(),ManifestAudience:"doobr",PolicyKeyID:"managed-1",PolicyPublicKey:k.PublicKey,ReviewerKeyID:"reviewer-1",ReviewerPublicKey:reviewerPub,ReceiptIssuer:"420Compliance",ReceiptKeyID:"receipt-1",ReceiptPublicKey:receiptPub,RecoveryDSNFile:dsnPath,RecoveryIssuer:"recovery-fixture",RecoveryPublicKey:recoveryPub,RecoveryGeneration:2,PublicGuidanceHost:"compliance.example",PollSeconds:2,Sources:[]SourcePolicy{{ID:"fixture-source",URL:"https://example.invalid/official",Host:"example.invalid",MaxBytes:1024,MinInterval:time.Minute,AllowArchive:true}}}
@@ -267,6 +298,32 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  }
  want:=func(w *httptest.ResponseRecorder,code int){t.Helper();if w.Code!=code{t.Fatalf("HTTP %d want %d: %s",w.Code,code,w.Body.String())}}
  want(invoke("GET","/health/ready","","",nil),200)
+ if browserOnly{
+  draft:=c064FixtureRequest();draft.Schema.LegalJurisdictionID=pg.scope.Jurisdiction
+  want(invoke("PUT","/api/v1/author/drafts/draft1","Author",authorToken,draft),200)
+  ownerPub,ownerKey,_:=ed25519.GenerateKey(rand.Reader);privacyPub,privacyKey,_:=ed25519.GenerateKey(rand.Reader)
+  retention:=C075Policy{Scope:pg.scope,Kind:"DRAFT",Version:1,RetainDays:30,ApprovalDigest:Digest([]byte("fixture retention")),OwnerID:"owner-a",ReviewerID:"privacy-reviewer",ExpiresAt:now.Add(time.Hour)}
+  retention.OwnerSignature=ed25519.Sign(ownerKey,c075PolicyBytes(retention));retention.ReviewerSignature=ed25519.Sign(privacyKey,c075PolicyBytes(retention))
+  if e=InstallC075RetentionPolicy(ctx,pg.admin,fence.Scope,retention,C075SignedPolicies{Owners:map[string]ed25519.PublicKey{"owner-a":ownerPub},Reviewers:map[string]ed25519.PublicKey{"privacy-reviewer":privacyPub}});e!=nil{t.Fatal("signed retention fixture",e)}
+  browserActive.Store(true)
+  srv:=&http.Server{Handler:r,TLSConfig:&tls.Config{MinVersion:tls.VersionTLS13},ReadHeaderTimeout:5*time.Second};go srv.ServeTLS(listener,scp,skp);defer srv.Close()
+  // Independently check the actual TLS endpoint with a pinned fixture root.
+  roots:=x509.NewCertPool();cert,e:=x509.ParseCertificate(serverCert.Certificate[0]);if e!=nil{t.Fatal(e)};roots.AddCert(cert)
+  client:=&http.Client{Transport:&http.Transport{TLSClientConfig:&tls.Config{MinVersion:tls.VersionTLS13,RootCAs:roots}},Timeout:5*time.Second}
+  response,e:=client.Get(cfg.Origin+"/health/ready");if e!=nil||response.StatusCode!=200{t.Fatal("actual browser TLS origin unavailable",e)};response.Body.Close()
+  key,e:=x509.MarshalPKCS8PrivateKey(browserSigningKey);if e!=nil{t.Fatal(e)}
+  cmd:=exec.Command("node",os.Getenv("COMP_R12_BROWSER"));cmd.Env=append(os.Environ(),"R12_ORIGIN="+cfg.Origin,"R12_AUTHOR="+authorToken,"R12_REVIEW="+reviewToken,"R12_OPERATOR="+operatorToken,"R12_OPERATOR_HALT="+haltToken,"R12_AUDITOR="+auditToken,"R12_CONTROL="+control,"R12_SIGNER="+base64.StdEncoding.EncodeToString(key),"R12_POLICY_DIGEST="+fence.PolicyDigest)
+  output,err:=cmd.CombinedOutput();t.Log(string(output));if err!=nil{t.Fatal("browser qualification",err)}
+  var drafts,reviews,audits,halts int
+  for _,q:=range []struct{query string;value *int}{{"SELECT count(*) FROM compliance_author_versions WHERE tenant=$1",&drafts},{"SELECT count(*) FROM compliance_review_versions WHERE tenant=$1",&reviews},{"SELECT count(*) FROM compliance_auditor_access WHERE tenant=$1",&audits}}{if e=pg.admin.QueryRowContext(ctx,q.query,pg.scope.Tenant).Scan(q.value);e!=nil{t.Fatal(e)}}
+  if e=pg.admin.QueryRowContext(ctx,"SELECT count(*) FROM compliance_durable_halts WHERE scope=$1",fence.Scope).Scan(&halts);e!=nil{t.Fatal(e)}
+  if os.Getenv("COMP_R12_REMAINING")=="1"{
+    if drafts!=1||reviews!=0||audits<2||halts!=1{t.Fatalf("durable remaining browser evidence drafts=%d reviews=%d audits=%d halts=%d",drafts,reviews,audits,halts)}
+   }else if drafts<3||reviews!=4||audits<2||halts!=1{t.Fatalf("durable browser evidence drafts=%d reviews=%d audits=%d halts=%d",drafts,reviews,audits,halts)}
+   var stored string;if e=pg.admin.QueryRowContext(ctx,"SELECT purpose FROM compliance_auditor_access WHERE evidence_id='evidence-a' LIMIT 1").Scan(&stored);e!=nil||strings.Contains(stored,"LEGAL_AUDIT"){t.Fatal("unprotected durable audit log",e)}
+  t.Logf("COMP_R12_DURABLE_BROWSER_PASS drafts=%d reviews=%d audits=%d halts=%d",drafts,reviews,audits,halts)
+  return
+ }
  if !supplement&&!policyMode{
   q:=r10FixtureRequest(pg.scope.Tenant,"420location")
   w:=invoke("POST","/api/v1/consumer-discovery","",token,q);want(w,200)
@@ -383,6 +440,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool){
  retention.OwnerSignature=ed25519.Sign(ownerKey,c075PolicyBytes(retention));retention.ReviewerSignature=ed25519.Sign(privacyKey,c075PolicyBytes(retention))
  if e=InstallC075RetentionPolicy(ctx,pg.admin,fence.Scope,retention,C075SignedPolicies{Owners:map[string]ed25519.PublicKey{"owner-a":ownerPub},Reviewers:map[string]ed25519.PublicKey{"privacy-reviewer":privacyPub}});e!=nil{t.Fatal("signed retention fixture",e)}
  want(invoke("POST","/api/v1/auditor/evidence","Auditor",auditToken,auditRequest),200)
+
  var stored string;if e=pg.admin.QueryRowContext(ctx,"SELECT document::text FROM compliance_author_versions WHERE draft_id='draft1'").Scan(&stored);e!=nil||strings.Contains(stored,"fixture citation")||!strings.Contains(stored,"ciphertext"){t.Fatal("unprotected private draft",e)}
  if e=pg.admin.QueryRowContext(ctx,"SELECT purpose FROM compliance_auditor_access WHERE evidence_id='evidence-a'").Scan(&stored);e!=nil||strings.Contains(stored,"LEGAL_AUDIT"){t.Fatal("unprotected audit log",e)}
  for _,m:=range []int32{1,2,3,4,5,6}{mode.Store(m);want(invoke("GET","/health/ready","","",nil),503)}

@@ -1,0 +1,250 @@
+name: 420Compliance COMP-R12 packaged private and public browser interfaces
+on:
+  push:
+    branches: ['implementation/comp-r12-browser-interfaces']
+    paths:
+      - 'services/complianceauth/**'
+      - 'compliance/web/**'
+      - '.github/workflows/420compliance-comp-r12.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: comp-r12-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  interfaces:
+    if: ${{ !contains(github.event.head_commit.message, '[comp-r12-archive-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      recovery:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+      COMP_R12_OUT: /tmp/comp-r12
+      GOTOOLCHAIN: local
+      GOSUMDB: sum.golang.org
+      GOPROXY: https://proxy.golang.org
+      GOFLAGS: -mod=readonly
+      COMPLIANCE_POSTGRES_TEST_DSN: 'postgres://compliance_test:compliance_test@localhost:5432/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-app-ca.crt&connect_timeout=5'
+      COMP_R03_RECOVERY_POSTGRES_DSN: 'postgres://compliance_test:compliance_test@127.0.0.1:5433/compliance_test?sslmode=verify-full&sslrootcert=/tmp/r03-recovery-ca.crt&connect_timeout=5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact candidate and checksummed toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R12_OUT"
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R12_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth cmd/420compliance cmd/420compliance-recover go.mod go.sum .github/workflows/420compliance-comp-r12.yml > "$COMP_R12_OUT/source-tree.txt"
+          curl --fail --location --silent --show-error https://go.dev/dl/go1.27.2.linux-amd64.tar.gz -o /tmp/r03-go.tar.gz
+          printf '%s  %s\n' 'ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5' /tmp/r03-go.tar.gz | sha256sum -c -
+          mkdir /tmp/r03-toolchain
+          tar -xzf /tmp/r03-go.tar.gz -C /tmp/r03-toolchain
+          echo /tmp/r03-toolchain/go/bin >> "$GITHUB_PATH"
+      - name: Separate certificate-verified disposable PostgreSQL primaries
+        env:
+          PG_APPLICATION: ${{ job.services.postgres.id }}
+          PG_RECOVERY: ${{ job.services.recovery.id }}
+        run: |
+          set -euo pipefail
+          for pair in "app:$PG_APPLICATION" "recovery:$PG_RECOVERY"; do
+            name="${pair%%:*}"; service="${pair#*:}"
+            openssl req -x509 -newkey rsa:2048 -nodes -keyout "/tmp/r03-$name-server.key" -out "/tmp/r03-$name-ca.crt" -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+            docker cp "/tmp/r03-$name-server.key" "$service:/var/lib/postgresql/data/server.key"
+            docker cp "/tmp/r03-$name-ca.crt" "$service:/var/lib/postgresql/data/server.crt"
+            docker exec --user root "$service" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+            docker exec --user root "$service" chmod 600 /var/lib/postgresql/data/server.key
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
+            docker exec --user postgres "$service" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
+            for attempt in 1 2 3 4 5; do
+              if docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then break; fi
+              sleep 1
+            done
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on
+            docker exec "$service" psql -U compliance_test -d compliance_test -Atc 'SELECT system_identifier FROM pg_control_system()' >> "$COMP_R12_OUT/cluster-identifiers.txt"
+          done
+          test "$(sort -u "$COMP_R12_OUT/cluster-identifiers.txt" | wc -l)" -eq 2
+      - name: Build actual package and install scoped browser dependencies
+        run: |
+          set -euo pipefail
+          bash services/complianceauth/deploy/package.sh /tmp/r12-package
+          (cd /tmp/r12-package && sha256sum -c SHA256SUMS)
+          cp /tmp/r12-package/SHA256SUMS "$COMP_R12_OUT/package-checksums.txt"
+          test -z "$(find /tmp/r12-package/public -type f | grep -E '/(authorweb|reviewerweb|operatorweb|auditorweb|private)/' || true)"
+          mkdir /tmp/r12-node
+          npm install --prefix /tmp/r12-node --no-audit --no-fund playwright@1.57.0 axe-core@4.10.3
+          if git log -1 --format=%B | grep -Fq '[comp-r12-remaining-only]'; then
+            /tmp/r12-node/node_modules/.bin/playwright install --with-deps chromium
+          else
+            /tmp/r12-node/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+          fi
+          python3 -c 'import json; p=json.load(open("/tmp/r12-package/public-only.json")); p.update(Listen="127.0.0.1:18112",PublicDirectory="/tmp/r12-package/public"); json.dump(p,open("/tmp/r12-public.json","w"))'
+          /tmp/r12-package/420compliance -config /tmp/r12-public.json > "$COMP_R12_OUT/packaged-public.log" 2>&1 &
+          public_pid=$!
+          trap 'kill "$public_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do if curl -fsS http://127.0.0.1:18112/health/ready > "$COMP_R12_OUT/packaged-ready.json"; then break; fi; sleep 1; done
+          python3 -c 'import json,os; x=json.load(open(os.environ["COMP_R12_OUT"]+"/packaged-ready.json")); assert x["Ready"] and not x["Operational"]'
+          for asset in browser.html index.html guidance-ui.js styles.css; do curl -fsS "http://127.0.0.1:18112/$asset" | cmp - "/tmp/r12-package/public/$asset"; done
+          for route in private/author private/review private/operator private/auditor api/v1/browser/guidance; do test "$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:18112/$route")" = 503; done
+          test "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:18112/auditorweb/workspace.html)" = 404
+          echo "PASS packaged public-only binary, exact assets and private route exclusion" >> "$COMP_R12_OUT/packaged-public.log"
+          kill "$public_pid"; wait "$public_pid"; trap - EXIT
+          echo "NODE_PATH=/tmp/r12-node/node_modules" >> "$GITHUB_ENV"
+          echo "COMP_R12_PUBLIC=/tmp/r12-package/public" >> "$GITHUB_ENV"
+          echo "COMP_R12_BROWSER=$GITHUB_WORKSPACE/services/complianceauth/testdata/r12-browser.cjs" >> "$GITHUB_ENV"
+      - name: Scoped actual runtime, author reviewer operator auditor and browser qualification
+        run: |
+          set -euo pipefail
+          profile=services/complianceauth/deploy/strict-postgres.mod
+          scope='^(TestR12PackagedBrowserRuntime|TestR03PublicOnlyConfigurationAndLifecycle|TestC067AuditorHTTPAuthorizationAndCSRF|TestC064AuthorWorkspaceSecurityAndEditing|TestC064AuthorSessionAndFailureGates|TestC064PostgreSQLDraftCASAndPersistence|TestC065PostgreSQLConcurrentReviewAndStaleAuthorFencing|TestC065IndependentReviewNegativeBoundary|TestC066OperatorDashboardHaltAndFailClosed)$'
+          if git log -1 --format=%B | grep -Fq '[comp-r12-remaining-only]'; then
+            export COMP_R12_REMAINING=1
+            scope='^TestR12PackagedBrowserRuntime$'
+            printf '%s\n' 'Retained matrix/security run 51472919298 at 4188f64fe96c49044608593e2c2234e4621da668' > "$COMP_R12_OUT/reused-qualification.txt"
+          elif git log -1 --format=%B | grep -Fq '[comp-r12-browser-only]'; then
+            scope='^TestR12PackagedBrowserRuntime$'
+          fi
+          printf '%s\n' "$scope" > "$COMP_R12_OUT/qualification-scope.txt"
+          go test -modfile="$profile" -tags=compliance_strict_postgres -race -json -count=1 -timeout=20m ./services/complianceauth -run "$scope" | tee "$COMP_R12_OUT/test-results.jsonl"
+          test -s "$COMP_R12_OUT/browser-functional.json"
+          if [[ "${COMP_R12_REMAINING:-0}" = 1 ]]; then
+            python3 -c 'import json,os; a=json.load(open(os.environ["COMP_R12_OUT"]+"/browser-functional.json")); assert len(a)==10 and len(set(a))==10'
+          else
+            test -s "$COMP_R12_OUT/browser-matrix.json"
+            test -s "$COMP_R12_OUT/public-pages.json"
+            test -s "$COMP_R12_OUT/browser-security.json"
+            python3 -c 'import json,os; p=os.environ["COMP_R12_OUT"]+"/"; a=json.load(open(p+"browser-matrix.json")); b=json.load(open(p+"public-pages.json")); c=json.load(open(p+"browser-security.json")); assert len(a)==60 and all(x["result"]=="PASS" for x in a); assert len(b)==78 and all(x["result"]=="PASS" for x in b); assert len(c)==12 and all(x["anonymous"] and x["crossRole"] and x["csrf"] and x["crossOrigin"] and x["csp"] for x in c)'
+          fi
+      - name: Seal exact candidate qualification evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R12_OUT"
+          cd "$COMP_R12_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r12-browser-interfaces-${{ github.sha }}
+          path: /tmp/comp-r12/
+          if-no-files-found: error
+          retention-days: 30
+
+  archive:
+    if: ${{ contains(github.event.head_commit.message, '[comp-r12-archive-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+      - name: Permanently retain original COMP-R12 qualification artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, subprocess, zipfile
+          repo=os.environ['REPO']
+          root=pathlib.Path('qualification/comp-r12')
+          root.mkdir(parents=True,exist_ok=True)
+          def get(path):
+              return subprocess.check_output(['gh','api','repos/'+repo+'/'+path])
+          specs=[
+              (51470420905,17720782979,'a4cd36b875de8a0f55318369065f76e85a64bf9d','c920b1738564c5db6dc6ec2c7b4bcacd5fe99e50e3ac5845993a39e1c83948d8'),
+              (51471993079,17721137051,'370f473650bdd2eb9a652dbc6a21baef4abacead','d210c7725d88435d8afd431930606267bd83577d1163b9c003319710b99f5a67'),
+              (51472919298,17722466187,'4188f64fe96c49044608593e2c2234e4621da668','ecea85b5f10994ead0fc1e49ef897762bee78800c2fe90f395cf9e892b98e191'),
+              (51475184526,None,'dca9b419109112ad5f7afd6ff0f3795552aa73f3',None),
+          ]
+          records=[]
+          for run,aid,head,expected in specs:
+              rm=json.loads(get(f'actions/runs/{run}'))
+              assert rm['head_sha']==head and rm['status']=='completed',run
+              if aid is None:
+                  items=json.loads(get(f'actions/runs/{run}/artifacts'))['artifacts']
+                  matches=[a for a in items if a['name']=='comp-r12-browser-interfaces-'+head and not a['expired']]
+                  assert len(matches)==1,run
+                  aid=matches[0]['id']
+              meta=json.loads(get(f'actions/artifacts/{aid}'))
+              assert meta['workflow_run']['id']==run and meta['workflow_run']['head_sha']==head and not meta['expired'],run
+              assert meta['name']=='comp-r12-browser-interfaces-'+head,run
+              raw=get(f'actions/artifacts/{aid}/zip')
+              digest=hashlib.sha256(raw).hexdigest()
+              assert len(raw)==meta['size_in_bytes'] and meta['digest']=='sha256:'+digest,run
+              assert expected is None or digest==expected,run
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and z.read('checkout.txt').decode().splitlines()[0]==head,run
+                  checks=0
+                  for line in z.read('SHA256SUMS').decode().splitlines():
+                      h,p=line.split(maxsplit=1)
+                      p=p.lstrip('*').removeprefix('./')
+                      assert hashlib.sha256(z.read(p)).hexdigest()==h,(run,p)
+                      checks+=1
+                  assert checks>0,run
+                  if run==51471993079:
+                      rows=[json.loads(line) for line in z.read('test-results.jsonl').decode().splitlines()]
+                      passes={x['Test'] for x in rows if x.get('Action')=='pass' and 'Test' in x and '/' not in x['Test']}
+                      assert len(passes)==8,passes
+                  if run==51472919298:
+                      a=json.loads(z.read('browser-matrix.json')); b=json.loads(z.read('public-pages.json')); c=json.loads(z.read('browser-security.json'))
+                      assert len(a)==60 and all(x['result']=='PASS' for x in a)
+                      assert len(b)==78 and all(x['result']=='PASS' for x in b)
+                      assert len(c)==12 and all(x['anonymous'] and x['crossRole'] and x['csrf'] and x['crossOrigin'] and x['csp'] for x in c)
+                  if run==51475184526 and rm['conclusion']=='success':
+                      a=json.loads(z.read('browser-functional.json'))
+                      assert len(a)==10 and len(set(a))==10
+                      assert b'COMP_R12_DURABLE_BROWSER_PASS' in z.read('test-results.jsonl')
+              p=root/f'{run}.zip'
+              p.write_bytes(raw)
+              records.append(dict(run=run,artifact=aid,path=p.name,source=head,workflow_conclusion=rm['conclusion'],sha256=digest,bytes=len(raw),internal_checksums=checks,git_blob=subprocess.check_output(['git','hash-object',str(p)],text=True).strip()))
+          (root/'manifest.json').write_text(json.dumps(dict(scope='COMP-R12 original qualification artifacts; failures retained without misrepresenting final acceptance',artifacts=records),indent=2)+'\n')
+          print(json.dumps(records,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qualification/comp-r12
+          git commit -m 'evidence(compliance): retain COMP-R12 original qualification archives [skip ci]'
+          git push origin HEAD:refs/heads/qualification-evidence
+          git fetch origin qualification-evidence
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path('qualification/comp-r12')
+          manifest=json.loads(subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/'manifest.json')]))
+          for a in manifest['artifacts']:
+              raw=subprocess.check_output(['git','show','FETCH_HEAD:'+str(root/a['path'])])
+              assert len(raw)==a['bytes'] and hashlib.sha256(raw).hexdigest()==a['sha256']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\x00'+raw).hexdigest()==a['git_blob']
+          print('All original COMP-R12 archive Git readbacks verified')
+          PY

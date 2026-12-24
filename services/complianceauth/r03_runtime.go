@@ -104,7 +104,7 @@ func r03Assets(dir string)(map[string]r03Asset,error){
  "jurisdiction-british-columbia.html":"text/html; charset=utf-8","jurisdiction-federal.html":"text/html; charset=utf-8","jurisdiction-vancouver.html":"text/html; charset=utf-8",
  "rule-bc-delivery.html":"text/html; charset=utf-8","rule-bc-travel.html":"text/html; charset=utf-8","rule-federal-product.html":"text/html; charset=utf-8","rule-vancouver-business.html":"text/html; charset=utf-8",
  "topic-business.html":"text/html; charset=utf-8","topic-delivery.html":"text/html; charset=utf-8","topic-product.html":"text/html; charset=utf-8","topic-travel.html":"text/html; charset=utf-8",
- "logo-mark.svg":"image/svg+xml","logo-wordmark.svg":"image/svg+xml","scenarios-ui.js":"text/javascript; charset=utf-8","scenarios.js":"text/javascript; charset=utf-8","styles.css":"text/css; charset=utf-8",
+ "logo-mark.svg":"image/svg+xml","logo-wordmark.svg":"image/svg+xml","guidance-ui.js":"text/javascript; charset=utf-8","scenarios-ui.js":"text/javascript; charset=utf-8","scenarios.js":"text/javascript; charset=utf-8","styles.css":"text/css; charset=utf-8",
  }
  assets:=map[string]r03Asset{}
  for name,kind:=range files{
@@ -160,8 +160,8 @@ func(b r03Backend)Evaluate(ctx context.Context,r C051DecisionRequest)(C051Decisi
  reason:="policy_review_required";if len(result.ReasonCodes)>0{reason=result.ReasonCodes[0]}
  return C051Decision{Outcome:result.Outcome,Reason:reason,PolicyDigest:result.PolicyDigest},nil
 }
-func(b r03Backend)Guidance(ctx context.Context,region string,limit,offset int)(C051ListPage[C051Guidance],error){
- empty:=C051ListPage[C051Guidance]{Items:[]C051Guidance{}}
+func(b r03Backend) currentReviewedTravel(ctx context.Context,region string)(TravelPublicGuidance,error){
+ empty:=TravelPublicGuidance{Region:region,Domain:"TRANSPORT",CoverageStatus:"UNKNOWN",Summary:"Current policy coverage requires independent review"}
  if b.gate==nil||b.runtime==nil||!r06Gate(ctx,b.gate,b.gate.scope,b.gate.generation){return empty,ErrUnavailable}
  f,e:=b.runtime.Durable.Load(ctx,b.gate.scope);if e!=nil||!ValidPublicationFence(f,time.Now().UTC()){return empty,ErrUnavailable}
  v,e:=b.travel.Read(ctx,region,"TRANSPORT",time.Now().UTC());if e!=nil{return empty,e}
@@ -170,6 +170,11 @@ func(b r03Backend)Guidance(ctx context.Context,region string,limit,offset int)(C
  final,e:=b.runtime.Durable.Load(ctx,b.gate.scope)
  if e!=nil||!r03SameFence(f,final)||!ValidPublicationFence(final,time.Now().UTC())||!r06Gate(ctx,b.gate,b.gate.scope,b.gate.generation){return empty,ErrUnavailable}
  if !time.Now().Before(v.EffectiveUntil){return empty,ErrUnavailable}
+ return v,nil
+}
+func(b r03Backend)Guidance(ctx context.Context,region string,limit,offset int)(C051ListPage[C051Guidance],error){
+ empty:=C051ListPage[C051Guidance]{Items:[]C051Guidance{}}
+ v,e:=b.currentReviewedTravel(ctx,region);if e!=nil{return empty,e};if v.CoverageStatus!="REVIEWED"{return empty,nil}
  if offset==0{empty.Items=append(empty.Items,C051Guidance{Region:region,Message:v.Summary,PolicyDigest:v.PolicyDigest,CoverageStatus:v.CoverageStatus,PolicyVersion:v.PolicyVersion,EffectiveUntil:&v.EffectiveUntil})};return empty,nil
 }
 func(b r03Backend)PolicyStatuses(ctx context.Context,scope string,limit,offset int)(C051ListPage[C051PolicyStatus],error){
@@ -280,6 +285,7 @@ func(r *R03Runtime) ServeHTTP(w http.ResponseWriter,q *http.Request){
  origin,_:=url.Parse(r.cfg.Origin);if q.Host!=origin.Host{c051Fail(w,403);return}
  select{case r.slots<-struct{}{}:defer func(){<-r.slots}();default:c051Fail(w,503);return}
  ctx,cancel:=context.WithTimeout(q.Context(),35*time.Second);defer cancel();q=q.WithContext(ctx)
+ if strings.HasPrefix(q.URL.Path,"/private/")||strings.HasPrefix(q.URL.Path,"/api/v1/author/")||strings.HasPrefix(q.URL.Path,"/api/v1/review/")||strings.HasPrefix(q.URL.Path,"/api/v1/operator/")||strings.HasPrefix(q.URL.Path,"/api/v1/auditor/"){c064Headers(w)}
  // Do not allow private writes or reads from a restored, unreleased database.
  // The existing API also rechecks the gate at its authorization boundary.
  if strings.HasPrefix(q.URL.Path,"/private/")||strings.HasPrefix(q.URL.Path,"/api/v1/author/")||strings.HasPrefix(q.URL.Path,"/api/v1/review/")||strings.HasPrefix(q.URL.Path,"/api/v1/operator/")||strings.HasPrefix(q.URL.Path,"/api/v1/auditor/")||q.URL.Path=="/api/v1/publisher/activation"{ok,e:=r.gate.CanServe(ctx,r.gate.scope,r.gate.generation);if e!=nil||!ok{c051Fail(w,503);return}}
@@ -289,7 +295,8 @@ func(r *R03Runtime) ServeHTTP(w http.ResponseWriter,q *http.Request){
  case p=="/private/author"||strings.HasPrefix(p,"/private/author/")||strings.HasPrefix(p,"/api/v1/author/"):r.author.ServeHTTP(w,q)
  case p=="/private/review"||strings.HasPrefix(p,"/private/review/")||strings.HasPrefix(p,"/api/v1/review/"):r.review.ServeHTTP(w,q)
  case p=="/private/operator"||strings.HasPrefix(p,"/private/operator/")||strings.HasPrefix(p,"/api/v1/operator/"):r.operator.ServeHTTP(w,q)
- case p=="/api/v1/auditor/evidence":r.auditor.ServeHTTP(w,q)
+ case p=="/private/auditor"||strings.HasPrefix(p,"/private/auditor/")||strings.HasPrefix(p,"/api/v1/auditor/"):r.auditor.ServeHTTP(w,q)
+ case p=="/api/v1/browser/guidance":r12BrowserGuidance(w,q,r.api.Backend)
  case p=="/api/v1/publisher/activation":r.queueActivation(w,q)
  default:r.api.ServeHTTP(w,q)
  }

@@ -36,7 +36,7 @@
   const doc = root.document;
   if (!doc) return;
   const el = id => doc.getElementById(id);
-  let session = null, current = {id:"", revision:0}, generation = 0, timer = null, conflicted = false, busy = false;
+  let session = null, current = {id:"", revision:0}, generation = 0, timer = null, poll = null, conflicted = false, busy = false;
   const controllers = new Set();
   function controls(enabled) {el("editor-fields").disabled = !enabled; el("logout").disabled = !session; el("save").disabled = !enabled || conflicted;}
   function clearPrivate() {
@@ -52,7 +52,7 @@
   function lock(message) {
     generation++;
     session = null;
-    if (timer !== null) root.clearTimeout(timer);
+    if (timer !== null) root.clearTimeout(timer); if(poll!==null) root.clearInterval(poll);
     for (const c of controllers) c.abort();
     controllers.clear();
     clearPrivate();
@@ -111,12 +111,15 @@
   el("preview").addEventListener("click",()=>action(async()=>{const data=await request("/api/v1/author/citations","POST",{citations:array(el("citations").value)}); citations(data.citations);}));
   el("compare").addEventListener("click",()=>action(async()=>{const data=await request("/api/v1/author/drafts/"+id()+"/compare?from="+revision(el("from").value)+"&to="+revision(el("to").value));el("changes").textContent=JSON.stringify(data,null,2);}));
   el("logout").addEventListener("click",async()=>{if(!session)return;try{await request("/api/v1/author/logout","POST",{});lock("Author session ended. Reauthenticate through the configured identity service.");}catch{lock("Private data cleared. Server sign-out could not be confirmed; use the identity service to revoke the session.");}});
+  root.addEventListener("pagehide",()=>lock("Private data cleared."));
+  root.addEventListener("pageshow",e=>{if(e.persisted)lock("Reauthenticate to restore access.");});
   controls(false);
   request("/api/v1/author/session").then(data=>{
     if (!data || data.state!=="AUTHOR_DRAFT_ONLY" || !data.scope || !data.scope.tenant || !data.scope.domain || !data.scope.jurisdiction || !/^[A-Za-z0-9_-]{32,128}$/.test(data.csrf_token) || !Number.isFinite(Date.parse(data.valid_until)) || Date.parse(data.valid_until)<=Date.now()) throw new Error("No current author session");
     session=data;
     el("session-status").textContent="Author draft access / "+data.scope.tenant+" / "+data.scope.domain+" / "+data.scope.jurisdiction;
     controls(true);
+    poll=root.setInterval(async()=>{try{const v=await request("/api/v1/author/session");if(!session||v.subject!==session.subject||v.csrf_token!==session.csrf_token||JSON.stringify(v.scope)!==JSON.stringify(session.scope))lock("Author session changed. Private data cleared.");}catch{lock("Author access unavailable. Private data cleared.");}},10000);
     timer=root.setTimeout(()=>lock("Author session expired. Private data cleared."),Date.parse(data.valid_until)-Date.now());
   }).catch(()=>lock("No current authenticated author session. Use the independently configured sign-in service."));
 })(typeof globalThis!=="undefined"?globalThis:this);

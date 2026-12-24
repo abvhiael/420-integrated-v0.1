@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deployment:
-    if: ${{ !contains(github.event.head_commit.message, '[comp-r14-packaging-only]') && !contains(github.event.head_commit.message, '[comp-r14-archive-only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[comp-r14-packaging-only]') && !contains(github.event.head_commit.message, '[comp-r14-archive-only]') && !contains(github.event.head_commit.message, '[comp-r14-maintenance-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     services:
@@ -131,7 +131,7 @@ jobs:
 
   packaging:
     needs: deployment
-    if: ${{ always() && !contains(github.event.head_commit.message, '[comp-r14-archive-only]') && (needs.deployment.result == 'success' || (needs.deployment.result == 'skipped' && contains(github.event.head_commit.message, '[comp-r14-packaging-only]'))) }}
+    if: ${{ always() && !contains(github.event.head_commit.message, '[comp-r14-archive-only]') && !contains(github.event.head_commit.message, '[comp-r14-maintenance-only]') && (needs.deployment.result == 'success' || (needs.deployment.result == 'skipped' && contains(github.event.head_commit.message, '[comp-r14-packaging-only]'))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -361,3 +361,177 @@ jobs:
               assert total==a["bytes"] and outer.hexdigest()==a["sha256"]
           print("All original COMP-R14 archive Git readbacks verified")
           PY
+
+  maintenance:
+    if: ${{ contains(github.event.head_commit.message, '[comp-r14-maintenance-only]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d
+        env:
+          POSTGRES_USER: compliance_test
+          POSTGRES_PASSWORD: compliance_test
+          POSTGRES_DB: compliance_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U compliance_test -d compliance_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      COMP_R14_OUT: /tmp/comp-r14-maintenance
+      EXPECTED_SHA: ${{ github.sha }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 5
+          persist-credentials: false
+      - name: Verify retained release provenance and extract unchanged Go binaries
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          mkdir -p "$COMP_R14_OUT" /tmp/r14-maintenance-context
+          git rev-parse HEAD HEAD^{tree} > "$COMP_R14_OUT/checkout.txt"
+          git ls-tree -r HEAD services/complianceauth cmd/420compliance cmd/420compliance-recover cmd/420compliance-maintain go.mod go.sum .github/workflows/420compliance-comp-r14.yml > "$COMP_R14_OUT/source-tree.txt"
+          prior=3150a390d5e4a6d237335d702d971f239cffedda
+          git diff --exit-code "$prior" HEAD -- '*.go' go.mod go.sum compliance/web services/complianceauth/deploy/strict-postgres.mod services/complianceauth/deploy/strict-postgres.sum services/complianceauth/deploy/Dockerfile services/complianceauth/deploy/package.sh services/complianceauth/deploy/r14-render.py services/complianceauth/deploy/r14-release.schema.json services/complianceauth/deploy/r14-runtime.schema.json services/complianceauth/deploy/r14-monitor.example.json
+          gh api "repos/${{ github.repository }}/actions/artifacts/17733801384/zip" > /tmp/r14-prior.zip
+          echo '654e759dab6e9168bbec804363e7adf81201ad94b343d41f6f11b33cb7485ae9  /tmp/r14-prior.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import pathlib,zipfile,hashlib,json,os
+          out=pathlib.Path(os.environ["COMP_R14_OUT"])
+          with zipfile.ZipFile("/tmp/r14-prior.zip") as z:
+              checks={}
+              for l in z.read("SHA256SUMS").decode().splitlines():
+                  h,n=l.split(maxsplit=1);checks[n.lstrip("*").removeprefix("./")]=h
+              assert z.read("checkout.txt").decode().splitlines()[0]=="3150a390d5e4a6d237335d702d971f239cffedda"
+              assert not json.loads(z.read("runtime-vulnerabilities.json"))["matches"]
+              for n in ["420compliance","420compliance-maintain","420compliance-recover"]:
+                  assert b"No vulnerabilities found" in z.read("govuln-"+n+".txt")
+              for n in ["release-context-checksums.txt","migration-inventory.json","maintenance-image-inspect.json","runtime-image-inspect.json","runtime-vulnerabilities.json","govuln-420compliance.txt","govuln-420compliance-maintain.txt","govuln-420compliance-recover.txt"]:
+                  b=z.read(n);assert hashlib.sha256(b).hexdigest()==checks[n]
+                  (out/("retained-"+n)).write_bytes(b)
+              h=hashlib.sha256()
+              with z.open("maintenance-image.tar.gz") as f,open("/tmp/r14-prior-maintenance.tar.gz","wb") as w:
+                  while b:=f.read(1<<20): h.update(b);w.write(b)
+              assert h.hexdigest()==checks["maintenance-image.tar.gz"]
+          PY
+          docker load -i /tmp/r14-prior-maintenance.tar.gz
+          prior_image="comp-r14-maintenance:$prior"
+          test "$(docker image inspect -f '{{.Id}}' "$prior_image")" = 'sha256:a2f4fa9381f4121df90e7e263c399961898990ceefc41f3142fe4de24f53c4bd'
+          # Never execute the rejected image. Create stopped container only to
+          # recover the exact previously qualified binaries.
+          cid=$(docker create "$prior_image")
+          trap 'docker rm "$cid" >/dev/null 2>&1 || true' EXIT
+          for tool in maintain recover; do
+            docker cp "$cid:/420compliance-$tool" "/tmp/r14-maintenance-context/420compliance-$tool"
+          done
+          (cd /tmp/r14-maintenance-context
+            echo '6813b6f124a380836ea129ec0e6198adf1462a4d59331167e10d347f5a082447  420compliance-maintain' | sha256sum -c -
+            echo 'b7bc152973a2f74c0534d96fbfb591294b21c3554e1a63e446bc3828700a47c1  420compliance-recover' | sha256sum -c -
+            sha256sum 420compliance-* > "$COMP_R14_OUT/retained-binary-checksums.txt"
+          )
+      - name: Resolve signed client package closure and build only corrected maintenance image
+        run: |
+          set -euo pipefail
+          ctx=/tmp/r14-maintenance-context
+          bash services/complianceauth/deploy/r14-fetch-client-apks.sh "$ctx/apk"
+          cp services/complianceauth/deploy/r14-maintenance.Dockerfile "$ctx/Dockerfile"
+          # Retain dependency bytes and their lock, not just mutable repository URLs.
+          (cd "$ctx"; find . -type f -print0 | sort -z | xargs -0 sha256sum > "$COMP_R14_OUT/maintenance-context-checksums.txt")
+          tar -C "$ctx" --sort=name --mtime="@$(git show -s --format=%ct HEAD)" --owner=0 --group=0 --numeric-owner -cf - apk | gzip -n > "$COMP_R14_OUT/client-apk-lock.tar.gz"
+          export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+          docker build --network=none --build-arg "REVISION=$EXPECTED_SHA" --build-arg "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH" -t "comp-r14-maintenance:$EXPECTED_SHA" "$ctx"
+          docker image inspect "comp-r14-maintenance:$EXPECTED_SHA" > "$COMP_R14_OUT/maintenance-image-inspect.json"
+          docker save "comp-r14-maintenance:$EXPECTED_SHA" | gzip -n > "$COMP_R14_OUT/maintenance-image.tar.gz"
+          python3 - <<'PY'
+          import json,os,pathlib
+          d=json.loads((pathlib.Path(os.environ["COMP_R14_OUT"])/"maintenance-image-inspect.json").read_text())[0]
+          assert d["Config"]["User"]=="65532:65532" and d["Config"]["Entrypoint"]==["/420compliance-maintain"]
+          assert not d["Config"].get("ExposedPorts")
+          PY
+          image="comp-r14-maintenance:$EXPECTED_SHA"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges "$image" migration-inventory > "$COMP_R14_OUT/container-migration-inventory.json"
+          cmp "$COMP_R14_OUT/retained-migration-inventory.json" "$COMP_R14_OUT/container-migration-inventory.json"
+          docker run --rm --network none --read-only --cap-drop ALL --entrypoint /sbin/apk "$image" info -vv | sort > "$COMP_R14_OUT/installed-apk-inventory.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --entrypoint pg_dump "$image" --version > "$COMP_R14_OUT/native-tools.txt"
+          docker run --rm --network none --read-only --cap-drop ALL --entrypoint pg_restore "$image" --version >> "$COMP_R14_OUT/native-tools.txt"
+          grep -q '16.16' "$COMP_R14_OUT/native-tools.txt"
+          test "$(grep -c '16.16' "$COMP_R14_OUT/native-tools.txt")" = 2
+      - name: Qualify actual replacement native client TLS SCRAM backup and restore
+        env:
+          PG_APPLICATION: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/r14-server.key -out /tmp/r14-ca.crt -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+          chmod 644 /tmp/r14-ca.crt
+          docker cp /tmp/r14-server.key "$PG_APPLICATION:/var/lib/postgresql/data/server.key"
+          docker cp /tmp/r14-ca.crt "$PG_APPLICATION:/var/lib/postgresql/data/server.crt"
+          docker exec --user root "$PG_APPLICATION" chown postgres:postgres /var/lib/postgresql/data/server.key /var/lib/postgresql/data/server.crt
+          docker exec --user root "$PG_APPLICATION" chmod 600 /var/lib/postgresql/data/server.key
+          docker exec --user postgres "$PG_APPLICATION" psql -U compliance_test -d compliance_test -c "ALTER SYSTEM SET ssl = 'on';"
+          docker exec --user postgres "$PG_APPLICATION" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf();"
+          for i in $(seq 1 5); do
+            if docker exec "$PG_APPLICATION" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on; then break; fi
+            sleep 1
+          done
+          docker exec "$PG_APPLICATION" psql -U compliance_test -d compliance_test -Atc 'SHOW ssl' | grep -qx on
+          docker exec "$PG_APPLICATION" psql -v ON_ERROR_STOP=1 -U compliance_test -d compliance_test -c "CREATE TABLE r14_fixture(id int PRIMARY KEY, marker text NOT NULL); INSERT INTO r14_fixture VALUES(1,'native-client-qualification');"
+          docker exec "$PG_APPLICATION" createdb -U compliance_test r14_restore
+          docker exec "$PG_APPLICATION" psql -U compliance_test -d compliance_test -c "CREATE ROLE r14_trust LOGIN NOSUPERUSER"
+          docker exec --user postgres "$PG_APPLICATION" sh -c 'sed -i "1i hostssl all r14_trust 0.0.0.0/0 trust\nhostssl all r14_trust ::/0 trust" /var/lib/postgresql/data/pg_hba.conf'
+          docker exec "$PG_APPLICATION" psql -U compliance_test -d compliance_test -c "SELECT pg_reload_conf()"
+          image="comp-r14-maintenance:$EXPECTED_SHA"
+          opts=(--rm --network host --read-only --cap-drop ALL --security-opt no-new-privileges --mount type=bind,src=/tmp/r14-ca.crt,dst=/ca.crt,readonly -e PGHOST=127.0.0.1 -e PGPORT=5432 -e PGUSER=compliance_test -e PGPASSWORD=compliance_test -e PGDATABASE=compliance_test -e PGSSLMODE=verify-full -e PGSSLROOTCERT=/ca.crt -e PGCHANNELBINDING=require -e PGTARGETSESSIONATTRS=read-write -e PGCONNECT_TIMEOUT=5)
+          docker run "${opts[@]}" --entrypoint pg_dump "$image" --format=custom --no-owner --no-privileges > /tmp/r14-fixture.dump
+          test "$(head -c5 /tmp/r14-fixture.dump)" = PGDMP
+          docker run -i "${opts[@]}" --entrypoint pg_restore "$image" --no-owner --no-privileges --single-transaction --exit-on-error --dbname=r14_restore < /tmp/r14-fixture.dump
+          docker exec "$PG_APPLICATION" psql -U compliance_test -d r14_restore -Atc 'SELECT marker FROM r14_fixture WHERE id=1' | grep -qx native-client-qualification
+          # The actual client must reject wrong trust roots, passwords and
+          # trust authentication even over TLS when channel binding is required.
+          if docker run "${opts[@]}" -e PGSSLROOTCERT=/missing --entrypoint pg_dump "$image" --format=custom >/dev/null 2>&1; then exit 1; fi
+          if docker run "${opts[@]}" -e PGPASSWORD=wrong --entrypoint pg_dump "$image" --format=custom >/dev/null 2>&1; then exit 1; fi
+          if docker run "${opts[@]}" -e PGUSER=r14_trust --entrypoint pg_dump "$image" --format=custom >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' 'Native PostgreSQL 16.16 client: verify-full/SCRAM-PLUS backup and transactional restore verified; invalid CA, wrong credential and trust-auth downgrade denied.' > "$COMP_R14_OUT/native-client-qualification.txt"
+          echo COMP_R14_NATIVE_CLIENT_PASS
+      - name: Scan only corrected maintenance image without exemptions
+        run: |
+          set -euo pipefail
+          version=0.119.0
+          asset="grype_${version}_linux_amd64.tar.gz"
+          url="https://github.com/anchore/grype/releases/download/v$version"
+          mkdir /tmp/r14-grype; cd /tmp/r14-grype
+          curl -fsSL "$url/$asset" -o "$asset"
+          curl -fsSL "$url/grype_${version}_checksums.txt" -o checksums.txt
+          grep -E "[[:space:]]+$asset$" checksums.txt > "$COMP_R14_OUT/grype-checksum.txt"
+          sha256sum -c "$COMP_R14_OUT/grype-checksum.txt"
+          tar -xzf "$asset" grype
+          ./grype db update > "$COMP_R14_OUT/grype-db-update.txt" 2>&1
+          ./grype db status -o json > "$COMP_R14_OUT/grype-db-status.json"
+          ./grype "docker:comp-r14-maintenance:$EXPECTED_SHA" -o json --fail-on high > "$COMP_R14_OUT/maintenance-vulnerabilities.json"
+          python3 - <<'PY'
+          import collections,json,os,pathlib
+          p=pathlib.Path(os.environ["COMP_R14_OUT"])
+          d=json.loads((p/"maintenance-vulnerabilities.json").read_text())
+          assert "matches" in d and "descriptor" in d
+          counts=collections.Counter(m["vulnerability"]["severity"] for m in d["matches"])
+          assert not any(k.lower() in {"high","critical"} for k in counts)
+          (p/"maintenance-vulnerability-summary.json").write_text(json.dumps(counts,indent=2)+"\n")
+          PY
+          echo COMP_R14_MAINTENANCE_SECURITY_PASS
+      - name: Seal corrective maintenance evidence
+        if: always()
+        run: |
+          mkdir -p "$COMP_R14_OUT"
+          cd "$COMP_R14_OUT"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: comp-r14-maintenance-security-${{ github.sha }}
+          path: /tmp/comp-r14-maintenance/
+          if-no-files-found: error
+          retention-days: 30

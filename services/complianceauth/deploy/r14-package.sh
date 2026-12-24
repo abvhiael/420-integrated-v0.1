@@ -2,6 +2,8 @@
 set -euo pipefail
 out="$(realpath -m "${1:?release directory}")"
 test ! -e "$out"
+apks="$(realpath "${2:?approved signed APK lock directory required}")"
+(cd "$apks"; sha256sum -c SHA256SUMS; test -f postgresql16-client-16.16-r0.apk; test -f libpq-18.7-r0.apk; test -f libssl3-3.5.10-r0.apk; test -f libcrypto3-3.5.10-r0.apk)
 test "$(go env GOVERSION)" = go1.27.5
 sha="$(git rev-parse HEAD)"
 test -z "$(git status --porcelain --untracked-files=no)"
@@ -13,6 +15,9 @@ for tool in maintain recover; do
   go build -modfile="$profile" -tags=compliance_strict_postgres -trimpath -buildvcs=false -ldflags=-buildid= -o "$out/maintenance/420compliance-$tool" "./cmd/420compliance-$tool"
 done
 install -m 0444 services/complianceauth/deploy/r14-maintenance.Dockerfile "$out/maintenance/Dockerfile"
+mkdir "$out/maintenance/apk"
+install -m 0444 "$apks"/*.apk "$apks/SHA256SUMS" "$out/maintenance/apk/"
+(cd "$out/maintenance/apk"; sha256sum -c SHA256SUMS)
 "$out/maintenance/420compliance-maintain" migration-inventory > "$out/migration-inventory.json"
 printf '%s\n' "$sha" > "$out/implementation-sha.txt"
 # Go prints the supplied filename in the first inventory line; use a

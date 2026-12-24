@@ -70,7 +70,7 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
   status:=get(gateway.APIPath+"auth/session",cookie,200)
   var sess struct{Subject string;Authenticated bool};if e=json.Unmarshal(status.Body.Bytes(),&sess);e!=nil||!sess.Authenticated||sess.Subject==""{t.Fatal("session",e,status.Body.String())}
   handle:="sb_"+strings.ReplaceAll(uid,"-","")[:20]
-  b,_:=json.Marshal(sb.Input{Handle:handle,DisplayName:handle,Public:true,Discoverable:true});send("PUT","/api/v1/me",cookie,string(b),200)
+  b,_:=json.Marshal(sb.Input{Handle:handle,DisplayName:handle,Classification:"personal",Public:true,Discoverable:true});send("PUT","/api/v1/me",cookie,string(b),200)
   return cookie,sess.Subject
  }
 

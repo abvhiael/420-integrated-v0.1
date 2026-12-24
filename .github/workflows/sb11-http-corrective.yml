@@ -1,0 +1,116 @@
+name: SB-11 actual sponsored HTTP and settlement corrective only
+on:
+  push:
+    branches: ['feature/shutterbud-sb11']
+    paths: ['.github/workflows/sb11-http-corrective.yml']
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare scoped databases and actual browser tools
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb11-http"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code 4971b2cddd185ebada0b5badf446eb330d41ec62 HEAD -- services/shutterbud/schema.sql services/shutterbud/migrations/002_social.sql services/shutterbud/migrations/003_publishing.sql services/shutterbud/migrations/004_visual.sql services/shutterbud/migrations/005_canonical_media.sql services/shutterbud/migrations/006_social_experience.sql services/shutterbud/migrations/007_creator_rewards.sql
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python3 -m pip install --break-system-packages playwright
+          python3 -m playwright install --with-deps chromium
+          go build -o "$RUNNER_TEMP/sb-creative" ./cmd/shutterbud-creative
+      - name: Deploy actual canonical contracts on disposable Anvil
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb11-http"; mkdir -p "$d"
+          export SB11_ROOT="$RUNNER_TEMP/sb11-projection"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path(".").resolve()
+          dst=pathlib.Path(os.environ["SB11_ROOT"]);dst.mkdir()
+          queue=[src/"shutterbud/integrations/economics/SB11ProjectionFixture.sol"]
+          seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="shutterbud/integrations/economics"\ntest="empty-test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          PY
+          export SB11_ANVIL_RPC=http://127.0.0.1:8545
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$RUNNER_TEMP/sb11-anvil.log" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do cast chain-id --rpc-url "$SB11_ANVIL_RPC" && break; sleep 1; done
+          operator=$(cast rpc --rpc-url "$SB11_ANVIL_RPC" eth_accounts | python3 -c 'import json,sys;print(json.load(sys.stdin)[0])')
+          policy=$(cast keccak "SB11 independently reviewed adult audience local fixture")
+          POLICY="$policy" python3 - <<'PY' | "$RUNNER_TEMP/sb-creative" > "$d/prepared.json"
+          import base64,json,os,struct,zlib
+          def png(n):
+              def chunk(kind,data):
+                  return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data)&0xffffffff)
+              w,h=40+n,32
+              raw=(b"\0"+bytes([60+n*90,100,180])*w)*h
+              return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
+          print(json.dumps({"creative":{"kind":"CAROUSEL","title":"Reviewed visual","body":"Inert local fixture","sponsorLabel":"Local sponsor","policy":os.environ["POLICY"]},"assets":[{"MIME":"image/png","Alt":f"Reviewed frame {n+1}","Data":base64.b64encode(png(n)).decode()} for n in range(2)]}))
+          PY
+          export SB11_CREATIVE="$d/prepared.json"
+          export SB11_BROWSER_EVIDENCE="$d"
+          metadata=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["Metadata"])' "$SB11_CREATIVE")
+          forge create --root "$SB11_ROOT" --rpc-url "$SB11_ANVIL_RPC" --unlocked --from "$operator" --broadcast --json --value 0.001ether shutterbud/integrations/economics/SB11ProjectionFixture.sol:SB11ProjectionFixture --constructor-args "$metadata" "$policy" "$operator" > "$d/deployment.json"
+          export SB11_FIXTURE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["deployedTo"].lower())' "$d/deployment.json")
+          cast rpc --rpc-url "$SB11_ANVIL_RPC" anvil_mine 0x45 0x0
+          # Reuse passing creative, Wallet plan and SmokeSignals runtime tests from run 51519874015; only test fixtures changed.
+          # Qualify actual elapsed observation and synchronized local block time.
+          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSB11ActualSponsoredHTTPAndSettlement$' | tee "$d/http.txt"
+          test "$(grep -c -- '--- PASS: TestSB11ActualSponsoredHTTPAndSettlement' "$d/http.txt")" -eq 1
+          git rev-parse HEAD > "$d/source.txt"
+      - name: Hash application qualification evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb11-http"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb11-canonical-http-evidence
+          path: ${{ runner.temp }}/sb11-http
+          if-no-files-found: error

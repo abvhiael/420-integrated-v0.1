@@ -1,0 +1,20 @@
+{
+  "id": 17724346351,
+  "node_id": "MDg6QXJ0aWZhY3QxNzcyNDM0NjM1MQ==",
+  "name": "sp37-hand-completion-qualification",
+  "size_in_bytes": 3100103,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17724346351",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17724346351/zip",
+  "expired": false,
+  "digest": "sha256:4f1c432f0d9abf16efacbede21c06d3fad6b7b28275dad4bf3c3d442a02ed1bd",
+  "created_at": "2026-12-24T01:06:11Z",
+  "updated_at": "2026-12-24T01:06:11Z",
+  "expires_at": "2026-12-31T01:00:41Z",
+  "workflow_run": {
+    "id": 51478330396,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/spades-sp37-settlement",
+    "head_sha": "5bee6e770ab1ab65e2af6b18d71505eea5771f0a"
+  }
+}

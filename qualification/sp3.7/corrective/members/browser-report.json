@@ -1,0 +1,34 @@
+{
+  "commit": "5bee6e770ab1ab65e2af6b18d71505eea5771f0a",
+  "chromium": "141.0.7390.37",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scenario": "actual final command and scoring/reveal/reopen/isolation",
+      "status": "PASS"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scenario": "actual final command and scoring/reveal/reopen/isolation",
+      "status": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scenario": "actual final command and scoring/reveal/reopen/isolation",
+      "status": "PASS"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "scenario": "actual final command and scoring/reveal/reopen/isolation",
+      "status": "PASS"
+    },
+    {
+      "scenario": "published deterministic preview and reset",
+      "status": "PASS"
+    }
+  ]
+}

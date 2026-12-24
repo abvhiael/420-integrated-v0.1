@@ -99,6 +99,17 @@ jobs:
           mkdir /tmp/r12-node
           npm install --prefix /tmp/r12-node --no-audit --no-fund playwright@1.57.0 axe-core@4.10.3
           /tmp/r12-node/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+          python3 -c 'import json; p=json.load(open("/tmp/r12-package/public-only.json")); p.update(Listen="127.0.0.1:18112",PublicDirectory="/tmp/r12-package/public"); json.dump(p,open("/tmp/r12-public.json","w"))'
+          /tmp/r12-package/420compliance -config /tmp/r12-public.json > "$COMP_R12_OUT/packaged-public.log" 2>&1 &
+          public_pid=$!
+          trap 'kill "$public_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do if curl -fsS http://127.0.0.1:18112/health/ready > "$COMP_R12_OUT/packaged-ready.json"; then break; fi; sleep 1; done
+          python3 -c 'import json,os; x=json.load(open(os.environ["COMP_R12_OUT"]+"/packaged-ready.json")); assert x["Ready"] and not x["Operational"]'
+          for asset in browser.html index.html guidance-ui.js styles.css; do curl -fsS "http://127.0.0.1:18112/$asset" | cmp - "/tmp/r12-package/public/$asset"; done
+          for route in private/author private/review private/operator private/auditor api/v1/browser/guidance; do test "$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:18112/$route")" = 503; done
+          test "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:18112/auditorweb/workspace.html)" = 404
+          echo "PASS packaged public-only binary, exact assets and private route exclusion" >> "$COMP_R12_OUT/packaged-public.log"
+          kill "$public_pid"; wait "$public_pid"; trap - EXIT
           echo "NODE_PATH=/tmp/r12-node/node_modules" >> "$GITHUB_ENV"
           echo "COMP_R12_PUBLIC=/tmp/r12-package/public" >> "$GITHUB_ENV"
           echo "COMP_R12_BROWSER=$GITHUB_WORKSPACE/services/complianceauth/testdata/r12-browser.cjs" >> "$GITHUB_ENV"

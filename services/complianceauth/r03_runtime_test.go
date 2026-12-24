@@ -79,6 +79,7 @@ func TestR12PackagedBrowserRuntime(t *testing.T){if os.Getenv("COMP_R12_BROWSER"
 func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browserFlags ...bool){
  browserOnly:=len(browserFlags)==1&&browserFlags[0]
  pg:=c072Setup(t);ctx:=pg.ctx
+ if browserOnly{var cancel context.CancelFunc;ctx,cancel=context.WithTimeout(context.Background(),15*time.Minute);defer cancel()}
  recoveryDSN:=os.Getenv("COMP_R03_RECOVERY_POSTGRES_DSN");if recoveryDSN==""{t.Fatal("separate TLS recovery PostgreSQL required")}
  recAdmin,e:=OpenPostgreSQLPublicationStore(recoveryDSN);if e!=nil{t.Fatal(e)};defer recAdmin.DB.Close()
  suffix:=strconv.FormatInt(time.Now().UnixNano(),10)

@@ -269,3 +269,19 @@ Limits: authenticated application public communities, restricted names discovera
 
 
 Owner authorized merge into main and formal closure on 2026-12-24 via PR #1778. SB-14 closes upon authorized integration within the documented repository qualification scope. Exact qualified implementation `207e18a60e8c0c8dd328659354913eb940f26c1e`, original qualification run 51628041357 and independent archive readback run 51628789384 remain preserved. No functional changes after qualification; eight intervening nonoverlapping SP-7 commits retained. SB-15 — Livestreaming and real-time creator engagement — is next. Operational SB-21/SB-22 gates remain open.
+
+## SB-15 acceptance register — provisional
+
+Implementation committed to `feature/shutterbud-sb15`; candidate `5f6ee3be693bb96015f6afdd14865e8c9d1a13c9`. Scoped qualification run 51631895280 in progress. No passing disposition before evidence is verified.
+
+| ID | Qualification boundary | Required evidence |
+|---|---|---|
+| SB15-A | Canonical streaming authorization | Actual local registry and scoped issuer fixture, controller/state/code/chain checks, wrong actor/grant and disabled activation |
+| SB15-B | Actual visual streaming and bounded media | Real WebM scan/normalization, sequence and replay authorization, browser camera/playback |
+| SB15-C | Host/moderator/chat/report/termination | Actual distinct sessions, role denial, hide/mute/ban, report privacy, outage termination |
+| SB15-D | Participation, capacity and recovery | Hard concurrent lease admission, idempotent segment, durable handler/spool reconnect, expiry |
+| SB15-E | Independent live contribution scoring | Current recording digest and policy, independent approval and runtime denial, nonmonetary projection |
+| SB15-F | Optional canonical 420Pay tip | Actual local merchant, invoice, checkout and finalized settlement; unauthorized viewer/order denial |
+| SB15-G | Recording/replay, lifecycle and responsive browser | Consent/retention, termination and deactivation, actual authenticated Chromium across widths and migration 012 |
+
+See [SB-15 livestream specification](SB-15-LIVE.md). Operational streaming infrastructure, issuer and financial activation remain separately gated.

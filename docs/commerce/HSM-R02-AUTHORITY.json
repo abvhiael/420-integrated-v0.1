@@ -360,6 +360,15 @@
       "failed": 0,
       "skipped": 0
     },
-    "evidence": "qualification/hsm-r02/corrective/"
+    "evidence": "qualification/hsm-r02/corrective/",
+    "archive": {
+      "run": 51617481620,
+      "job": 159544736554,
+      "commit": "a1b93872a32de0df381dba61703c9131bf26dd17",
+      "path": "qualification/hsm-r02/",
+      "original_zip_blob": "d1cd551835449812ede8145480ddde38ee1437bd",
+      "corrective_zip_blob": "eabb749b770c5860460447b9007492cf697f223e",
+      "verification": "Both repository ZIP blob IDs match independently downloaded and hashed artifacts; SHA256 and ZIP CRC/member validation passed."
+    }
   }
 }

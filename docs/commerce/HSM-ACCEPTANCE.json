@@ -490,7 +490,7 @@
       "id": "HSM-R02",
       "title": "Canonical contract and dependency authorities",
       "scope": "Pin consumed ABI/version, Registry graph, Wallet, Pay, Market, Arbitration, Indexer and SDK; identify transitive drift; preserve frozen V1 and Genesis release gates.",
-      "status": "QUALIFIED_PENDING_ARCHIVE_AND_MERGE",
+      "status": "QUALIFIED_ARCHIVED_PENDING_MERGE",
       "qualification": {
         "run": 51616600785,
         "job": 159541749406,
@@ -506,7 +506,16 @@
         "evidence": "qualification/hsm-r02/",
         "scope": "repository authority/ABI only; no live deployment or R03–R16 release qualification"
       },
-      "qualified_sha": "26611f10778f0ecf087786e73a9d3ec0271afb4b"
+      "qualified_sha": "26611f10778f0ecf087786e73a9d3ec0271afb4b",
+      "archive": {
+        "run": 51617481620,
+        "job": 159544736554,
+        "commit": "a1b93872a32de0df381dba61703c9131bf26dd17",
+        "path": "qualification/hsm-r02/",
+        "original_zip_blob": "d1cd551835449812ede8145480ddde38ee1437bd",
+        "corrective_zip_blob": "eabb749b770c5860460447b9007492cf697f223e",
+        "verification": "Both repository ZIP blob IDs match independently downloaded and hashed artifacts; SHA256 and ZIP CRC/member validation passed."
+      }
     },
     {
       "id": "HSM-R03",

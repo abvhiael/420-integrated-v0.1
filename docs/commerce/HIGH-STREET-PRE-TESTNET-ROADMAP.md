@@ -12,7 +12,7 @@ Acceptance: evidence-backed implementation, affected qualification only, exact S
 
 ## HSM-R02 — Canonical contract and dependency authorities
 
-**Status:** QUALIFIED — evidence archival and integration pending.
+**Status:** QUALIFIED — permanent evidence archived and independently verified; authorized merge pending.
 
 Pin consumed ABI/version, Registry graph, Wallet, Pay, Market, Arbitration, Indexer and SDK; identify transitive drift; preserve frozen V1 and Genesis release gates.
 

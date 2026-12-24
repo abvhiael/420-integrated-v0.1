@@ -127,7 +127,7 @@ contract PaymentRouter420 is GenesisResidentAccess420 {
         require(q.quoteId == expectedQuoteId && msg.value == q.amount, "checkout quote changed");
         require(settlementRouter == _resolveRequired(PayIds420.SETTLEMENT_ROUTER), "settlement router");
         usedCheckoutNonces[msg.sender][payerNonce] = true;
-        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPayment(invoiceId, q.amount);
+        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPaymentFor(invoiceId, msg.sender, address(0), q.amount);
         PaymentRegistry420 payments = PaymentRegistry420(_resolveRequired(PayIds420.PAYMENT_REGISTRY));
         paymentId = payments.derivePaymentId(invoiceId, msg.sender, q.merchant, address(0), q.amount,
             address(0), q.amount, q.quoteId, payerNonce);
@@ -157,7 +157,7 @@ contract PaymentRouter420 is GenesisResidentAccess420 {
         require(q.quoteId == expectedQuoteId && msg.value == q.amount + policy.tip, "checkout quote changed");
         require(settlementRouter == _resolveRequired(PayIds420.SETTLEMENT_ROUTER), "settlement router");
         usedCheckoutNonces[msg.sender][payerNonce] = true;
-        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPayment(invoiceId, q.amount);
+        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPaymentFor(invoiceId, msg.sender, address(0), q.amount);
         PaymentRegistry420 payments = PaymentRegistry420(_resolveRequired(PayIds420.PAYMENT_REGISTRY));
         paymentId = payments.derivePaymentId(invoiceId, msg.sender, q.merchant, address(0), msg.value,
             address(0), q.amount, q.quoteId, payerNonce);
@@ -192,7 +192,7 @@ contract PaymentRouter420 is GenesisResidentAccess420 {
         CanonicalPayQuote420.ConversionQuote memory q = source.quoteConversion(r);
         require(q.swap.quoteId == expectedQuoteId, "checkout quote changed");
         usedCheckoutNonces[msg.sender][r.payerNonce] = true;
-        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPayment(r.invoiceId, q.invoiceAmount);
+        InvoiceRegistry420(_resolveRequired(PayIds420.INVOICE_REGISTRY)).applyCheckoutPaymentFor(r.invoiceId, msg.sender, r.settlementAsset, q.invoiceAmount);
         PaymentRegistry420 payments = PaymentRegistry420(_resolveRequired(PayIds420.PAYMENT_REGISTRY));
         paymentId = payments.derivePaymentId(r.invoiceId, msg.sender, q.merchant, r.inputAsset, r.maxInput,
             r.settlementAsset, q.swap.quotedSettlementAmount, q.swap.quoteId, r.payerNonce);

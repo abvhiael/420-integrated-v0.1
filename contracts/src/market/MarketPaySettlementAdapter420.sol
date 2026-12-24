@@ -19,6 +19,7 @@ contract MarketPaySettlementAdapter420 {
     mapping(bytes32 => bytes32) public orderPayment;
     mapping(bytes32 => bytes32) public paymentOrder;
     mapping(bytes32 => bool) public refundReported;
+    mapping(bytes32 => bytes32) public invoiceOrder;
 
     error InvalidDependency();
     error InvalidEvidence();
@@ -80,60 +81,139 @@ contract MarketPaySettlementAdapter420 {
         return ref.implementation;
     }
 
-    function _evidence(bytes32 orderId, bytes32 paymentId)
-        private
-        view
-        returns (OrderRegistry420.Order memory o, PaymentRegistry420.Payment memory p)
-    {
+    function _requireDependencies() private view {
         if (block.chainid != deploymentChainId) revert InvalidChain();
-        if (
-            _activeBinding(PayIds420.PAYMENT_REGISTRY) != address(payments)
-                || _activeBinding(PayIds420.INVOICE_REGISTRY) != address(invoices)
-                || _activeBinding(PayIds420.MERCHANT_REGISTRY) != address(merchants)
-        ) revert InvalidDependency();
+        if (_activeBinding(PayIds420.PAYMENT_REGISTRY) != address(payments)
+            || _activeBinding(PayIds420.INVOICE_REGISTRY) != address(invoices)
+            || _activeBinding(PayIds420.MERCHANT_REGISTRY) != address(merchants)) revert InvalidDependency();
+    }
+
+    function _requireOrder(bytes32 orderId) private view returns (OrderRegistry420.Order memory o) {
+        _requireDependencies();
         o = orders.getOrder(orderId);
-        p = payments.getPayment(paymentId);
-        InvoiceRegistry420.Invoice memory i = invoices.getInvoice(p.invoiceId);
-        if (
-            paymentId == bytes32(0) || p.invoiceId != invoiceIdForOrder(orderId) || p.payer != o.buyer
-                || p.merchant != o.seller || p.settlementAsset != o.paymentAsset || p.settlementAmount != o.totalAmount
-                || p.receiptHash == bytes32(0) || i.merchant != o.seller || i.amount != o.totalAmount || !i.active
-                || i.currency != "420" || i.mode != InvoiceRegistry420.Mode.SINGLE_USE || i.partialPayments
-                || i.acceptance == InvoiceRegistry420.Acceptance.FAST
-                || invoices.paidAmount(p.invoiceId) != o.totalAmount || !invoices.isClosed(p.invoiceId)
-        ) {
-            revert InvalidEvidence();
+        if (o.buyer == address(0) || orders.orderGuard(orderId) != address(this)
+            || orders.orderGuardCodeHash(orderId) != address(this).codehash
+            || !orders.policyRegistry().isSettlementReporter(o.settlementAdapterId, address(this))) {
+            revert InvalidDependency();
         }
     }
 
-    function reportPayment(bytes32 orderId, bytes32 paymentId) external {
+    /// @dev Called only from canonical order creation. The Pay Registry reserves the exact
+    /// invoice ID before any seller can publish it; all steps roll back on failure.
+    function bindOrder(bytes32 orderId) external {
+        if (msg.sender != address(orders)) revert InvalidDependency();
+        OrderRegistry420.Order memory o = _requireOrder(orderId);
+        if (o.status != OrderRegistry420.Status.CREATED) revert InvalidEvidence();
+        bytes32 inv = invoiceIdForOrder(orderId);
+        if (invoiceOrder[inv] != bytes32(0)) revert AlreadyReported();
+        invoiceOrder[inv] = orderId;
+        invoices.reserveGuardedInvoice(inv, o.seller, o.buyer, o.paymentAsset, o.totalAmount);
+    }
+
+    function validateCheckout(bytes32 invoiceId) external view {
+        bytes32 orderId = invoiceOrder[invoiceId];
+        OrderRegistry420.Order memory o = _requireOrder(orderId);
+        if (o.status != OrderRegistry420.Status.CREATED || invoiceId != invoiceIdForOrder(orderId))
+            revert InvalidEvidence();
+    }
+
+    /// @notice Atomic cancellation fence, including cancellation before invoice publication.
+    function cancelOrderInvoice(bytes32 orderId) external {
+        if (msg.sender != address(orders)) revert InvalidDependency();
+        OrderRegistry420.Order memory o = _requireOrder(orderId);
+        if (o.status != OrderRegistry420.Status.CREATED) revert InvalidEvidence();
+        bytes32 inv = invoiceIdForOrder(orderId);
+        if (invoiceOrder[inv] != orderId || payments.checkoutPaymentForInvoice(inv) != bytes32(0))
+            revert InvalidEvidence();
+        invoices.cancelGuardedInvoice(inv); // also rejects an in-progress payout callback
+    }
+
+    function _evidence(bytes32 orderId, bytes32 paymentId)
+        private view returns (OrderRegistry420.Order memory o, PaymentRegistry420.Payment memory p)
+    {
+        o = _requireOrder(orderId);
+        p = payments.getPayment(paymentId);
+        InvoiceRegistry420.Invoice memory i = invoices.getInvoice(p.invoiceId);
+        if (paymentId == bytes32(0) || p.invoiceId != invoiceIdForOrder(orderId)
+            || invoiceOrder[p.invoiceId] != orderId || payments.checkoutPaymentForInvoice(p.invoiceId) != paymentId
+            || p.payer != o.buyer || p.merchant != o.seller || p.settlementAsset != o.paymentAsset
+            || p.settlementAmount != o.totalAmount || p.quoteId == bytes32(0) || p.payerNonce == 0
+            || p.receiptHash != keccak256(abi.encode(deploymentChainId, address(payments), paymentId))
+            || i.merchant != o.seller || i.amount != o.totalAmount || !i.active
+            || i.currency != "420" || i.mode != InvoiceRegistry420.Mode.SINGLE_USE || i.partialPayments
+            || i.acceptance == InvoiceRegistry420.Acceptance.FAST || i.settlementPlanHash != bytes32(0)
+            || invoices.paidAmount(p.invoiceId) != o.totalAmount || !invoices.isClosed(p.invoiceId)) {
+            revert InvalidEvidence();
+        }
+        // The canonical router records checkout only after the committed quote's payout
+        // succeeds. Its quote binds the active merchant, payout address/version, payer,
+        // exact invoice terms, asset, nonce and amount; governance-only records do not qualify.
+    }
+
+    function assertFulfillable(bytes32 orderId) external view {
+        bytes32 paymentId = orderPayment[orderId];
+        (, PaymentRegistry420.Payment memory p) = _evidence(orderId, paymentId);
+        if (p.status != PaymentRegistry420.Status.SETTLED || p.refundedAmount != 0) revert InvalidEvidence();
+    }
+
+    function _fullRefundDelivered(bytes32 paymentId, PaymentRegistry420.Payment memory p) private view {
+        if (p.status != PaymentRegistry420.Status.REFUNDED || p.refundedAmount != p.settlementAmount + p.tipAmount)
+            revert InvalidEvidence();
+        RefundManager420 refunds = RefundManager420(_activeBinding(PayIds420.REFUND_MANAGER));
+        if (refunds.paymentRegistry() != address(payments) || refunds.deliveredByPayment(paymentId) != p.refundedAmount)
+            revert InvalidEvidence();
+    }
+
+    function _reportPayment(bytes32 orderId, bytes32 paymentId) private {
         if (orderPayment[orderId] != bytes32(0) || paymentOrder[paymentId] != bytes32(0)) revert AlreadyReported();
         (OrderRegistry420.Order memory o, PaymentRegistry420.Payment memory p) = _evidence(orderId, paymentId);
-        (address controller,,,, bool active,) = merchants.merchants(invoices.getInvoice(p.invoiceId).merchantId);
-        if (
-            o.status != OrderRegistry420.Status.CREATED || p.status != PaymentRegistry420.Status.SETTLED
-                || p.refundedAmount != 0 || controller != o.seller || !active
-        ) revert InvalidEvidence();
+        if (o.status != OrderRegistry420.Status.CREATED) revert InvalidEvidence();
+        bool full = p.status == PaymentRegistry420.Status.REFUNDED;
+        if (full) _fullRefundDelivered(paymentId, p);
+        else if (p.status != PaymentRegistry420.Status.SETTLED && p.status != PaymentRegistry420.Status.PARTIALLY_REFUNDED)
+            revert InvalidEvidence();
         orderPayment[orderId] = paymentId;
         paymentOrder[paymentId] = orderId;
         emit PaymentReported(orderId, paymentId);
         orders.recordPayment(orderId, paymentId);
+        // Refund may have arrived before the first permissionless Market report.
+        // Never leave a fully refunded order marked PAID.
+        if (full) _recordRefund(orderId, paymentId);
+    }
+
+    function reportPayment(bytes32 orderId, bytes32 paymentId) external {
+        _reportPayment(orderId, paymentId);
+    }
+
+    /// @notice Recover from lost reporter responses using the canonical invoice checkout index.
+    /// @dev Idempotent once reconciled; cannot replace a bound payment or resurrect cancelled stock.
+    function reconcilePayment(bytes32 orderId) external returns (bytes32 paymentId) {
+        _requireOrder(orderId);
+        paymentId = payments.checkoutPaymentForInvoice(invoiceIdForOrder(orderId));
+        if (paymentId == bytes32(0)) revert InvalidEvidence();
+        if (orderPayment[orderId] == bytes32(0)) _reportPayment(orderId, paymentId);
+        else {
+            if (orderPayment[orderId] != paymentId) revert InvalidEvidence();
+            (, PaymentRegistry420.Payment memory p) = _evidence(orderId, paymentId);
+            if (p.status == PaymentRegistry420.Status.REFUNDED && !refundReported[orderId]) {
+                _fullRefundDelivered(paymentId, p);
+                _recordRefund(orderId, paymentId);
+            }
+        }
+    }
+
+    function _recordRefund(bytes32 orderId, bytes32 paymentId) private {
+        if (refundReported[orderId]) revert AlreadyReported();
+        refundReported[orderId] = true;
+        emit RefundReported(orderId, paymentId);
+        orders.recordRefund(orderId, paymentId);
     }
 
     function reportRefund(bytes32 orderId) external {
         bytes32 paymentId = orderPayment[orderId];
         if (paymentId == bytes32(0) || refundReported[orderId]) revert InvalidEvidence();
         (, PaymentRegistry420.Payment memory p) = _evidence(orderId, paymentId);
-        if (p.status != PaymentRegistry420.Status.REFUNDED || p.refundedAmount != p.settlementAmount + p.tipAmount) {
-            revert InvalidEvidence();
-        }
-        RefundManager420 refunds = RefundManager420(_activeBinding(PayIds420.REFUND_MANAGER));
-        if (refunds.paymentRegistry() != address(payments) || refunds.deliveredByPayment(paymentId) != p.refundedAmount)
-        {
-            revert InvalidEvidence();
-        }
-        refundReported[orderId] = true;
-        emit RefundReported(orderId, paymentId);
-        orders.recordRefund(orderId, paymentId);
+        _fullRefundDelivered(paymentId, p);
+        _recordRefund(orderId, paymentId);
     }
 }

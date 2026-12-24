@@ -78,6 +78,7 @@ func TestR05ConfiguredRuntimeAndPublicationRace(t *testing.T){r03OperationalQual
 func TestR12PackagedBrowserRuntime(t *testing.T){if os.Getenv("COMP_R12_BROWSER")==""||os.Getenv("COMP_R12_PUBLIC")==""{t.Fatal("packaged browser fixtures required")};r03OperationalQualification(t,false,false,true)}
 func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browserFlags ...bool){
  browserOnly:=len(browserFlags)==1&&browserFlags[0]
+ unified:=len(browserFlags)==2&&browserFlags[1]
  pg:=c072Setup(t);ctx:=pg.ctx
  if browserOnly{var cancel context.CancelFunc;ctx,cancel=context.WithTimeout(context.Background(),15*time.Minute);defer cancel()}
  recoveryDSN:=os.Getenv("COMP_R03_RECOVERY_POSTGRES_DSN");if recoveryDSN==""{t.Fatal("separate TLS recovery PostgreSQL required")}
@@ -138,11 +139,13 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
  csrf:=strings.Repeat("C",64);expires:=now.Add(10*time.Minute)
  control:=filepath.Join(dir,"browser-control");if browserOnly{if e=os.WriteFile(control,[]byte("0"),0600);e!=nil{t.Fatal(e)}}
  var browserActive atomic.Bool;var loggedOut sync.Map
+ var unifiedSource *r04Fixture;var unifiedRecord R04Record
+ if unified{unifiedSource=r04Setup(t);unifiedSource.now=now.Add(-3*time.Minute)}
  // Evidence was collected before the export request, not at provider response time.
  evidenceObservedAt:=now.Add(-time.Second)
  haltToken:="independent-r03-operator-halt-token"
  browserSigningPub,browserSigningKey,_:=ed25519.GenerateKey(rand.Reader)
- reviewDigest:=func()(string,error){if !browserActive.Load(){return Digest([]byte("r07-reviewed-draft")),nil};var d string;e:=pg.admin.QueryRowContext(ctx,"SELECT document_digest FROM compliance_author_versions WHERE tenant=$1 AND draft_id='draft1' ORDER BY revision DESC LIMIT 1",pg.scope.Tenant).Scan(&d);return d,e}
+ reviewDigest:=func()(string,error){if !browserActive.Load()&&!unified{return Digest([]byte("r07-reviewed-draft")),nil};var d string;e:=pg.admin.QueryRowContext(ctx,"SELECT document_digest FROM compliance_author_versions WHERE tenant=$1 AND draft_id='draft1' ORDER BY revision DESC LIMIT 1",pg.scope.Tenant).Scan(&d);return d,e}
  provider:=httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter,q *http.Request){
   currentMode:=mode.Load();now,expires:=now,expires
   if browserActive.Load(){now=time.Now().UTC().Truncate(time.Microsecond);if raw,e:=os.ReadFile(control);e==nil{v:=string(raw);if strings.HasPrefix(v,"expiry:"){if millis,e:=strconv.ParseInt(strings.TrimPrefix(v,"expiry:"),10,64);e==nil{expires=time.UnixMilli(millis).UTC()}}else if x,e:=strconv.Atoi(v);e==nil{currentMode=int32(x)}};if currentMode==24{expires=now.Add(-time.Second)}}
@@ -226,7 +229,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
    if !isToken(authorToken){deny();return}
    out=C064AuthorSession{Scope:pg.scope,SubjectID:"author-a",SessionID:"author-session",Role:"author",Audience:"420compliance-author",CSRFToken:csrf,IssuedAt:now.Add(-time.Minute),ExpiresAt:expires,GrantExpiresAt:expires,AuthenticatedAt:now.Add(-time.Minute),MFAAt:now.Add(-time.Minute)}
   case "citation":
-   var ref C064CitationRef;if json.Unmarshal(req.Input,&ref)!=nil{deny();return};out=C064CitedText{C064CitationRef:ref,Excerpt:"fixture citation",RetrievedAt:now.Add(-time.Minute),Status:"PARSED_PENDING_REVIEW"}
+   var ref C064CitationRef;if json.Unmarshal(req.Input,&ref)!=nil{deny();return};if unified{if ref.SourceID!=unifiedRecord.Observation.SourceID||ref.Digest!=unifiedRecord.Observation.RawDigest||ref.Locator!="section:1"{deny();return};out=C064CitedText{C064CitationRef:ref,Excerpt:unifiedRecord.Provisions[0].OriginalText,RetrievedAt:unifiedRecord.Observation.RetrievedAt,Status:"PARSED_PENDING_REVIEW"}}else{out=C064CitedText{C064CitationRef:ref,Excerpt:"fixture citation",RetrievedAt:now.Add(-time.Minute),Status:"PARSED_PENDING_REVIEW"}}
   case "review-console-session":
    if !isToken(reviewToken){deny();return};out=C065Session{Scope:pg.scope,ReviewerID:"reviewer-a",SessionID:"review-session",Role:"reviewer",CSRFToken:csrf,ExpiresAt:expires}
   case "reviewer-grant":
@@ -240,9 +243,9 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
   case "author-logout","review-logout","operator-logout","auditor-logout":
    tokens:=map[string]string{"author-logout":authorToken,"review-logout":reviewToken,"operator-logout":operatorToken,"auditor-logout":auditToken};credential:=tokens[req.Operation];if !isToken(credential){deny();return};loggedOut.Store(credential,true);out=verified
   case "review-impact":
-   var v struct{Draft C064DraftVersion;Impact ImpactReport};d,e:=reviewDigest();if !browserActive.Load()||e!=nil||json.Unmarshal(req.Input,&v)!=nil||v.Draft.Scope!=pg.scope||v.Draft.ID!="draft1"||v.Draft.DocumentDigest!=d{deny();return};expected,e:=SimulatePolicyImpact([]SimulationFlow{{FlowID:"fixture-flow",OperationRef:"fixture-operation",Stage:"ACCEPT",Before:"DENY",After:"DENY",BeforePolicyDigest:fence.PolicyDigest,AfterPolicyDigest:d}});if e!=nil||c065Digest(expected)!=c065Digest(v.Impact){deny();return};out=verified
+   var v struct{Draft C064DraftVersion;Impact ImpactReport};d,e:=reviewDigest();if (!browserActive.Load()&&!unified)||e!=nil||json.Unmarshal(req.Input,&v)!=nil||v.Draft.Scope!=pg.scope||v.Draft.ID!="draft1"||v.Draft.DocumentDigest!=d{deny();return};expected,e:=SimulatePolicyImpact([]SimulationFlow{{FlowID:"fixture-flow",OperationRef:"fixture-operation",Stage:"ACCEPT",Before:"DENY",After:"DENY",BeforePolicyDigest:fence.PolicyDigest,AfterPolicyDigest:d}});if e!=nil||c065Digest(expected)!=c065Digest(v.Impact){deny();return};out=verified
   case "review-signature":
-   var v struct{ID,Key string;Payload,Signature []byte};if !browserActive.Load()||json.Unmarshal(req.Input,&v)!=nil||v.ID!="reviewer-a"||v.Key!="browser-independent-key"||!ed25519.Verify(browserSigningPub,v.Payload,v.Signature){deny();return};out=verified
+   var v struct{ID,Key string;Payload,Signature []byte};if (!browserActive.Load()&&!unified)||json.Unmarshal(req.Input,&v)!=nil||v.ID!="reviewer-a"||v.Key!="browser-independent-key"||!ed25519.Verify(browserSigningPub,v.Payload,v.Signature){deny();return};out=verified
   case "source-status":out=[]SourceHealthDecision{}
   case "affected-apps":out=[]C066AffectedApp{}
   case "auditor-web-session":
@@ -253,9 +256,9 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
   case "case-evidence":
    if browserActive.Load(){var v struct{Session C067AuditorSession;Source,ID,Purpose string};if json.Unmarshal(req.Input,&v)!=nil||v.Session.CaseID!="case-a"||v.Session.Scope!=pg.scope||v.Source!="source-a"||v.ID!="evidence-a"||v.Purpose!="LEGAL_AUDIT"{deny();return}}
    observed:=evidenceObservedAt;if currentMode==30{observed=now.Add(time.Minute)}
-   out=C067EvidenceItem{SourceID:"source-a",EvidenceID:"evidence-a",Digest:Digest([]byte("fixture")),Status:"PARSED_PENDING_REVIEW",ObservedAt:observed,PublicCitation:"fixture citation"}
+   if unified{var v struct{Session C067AuditorSession;Source,ID,Purpose string};if json.Unmarshal(req.Input,&v)!=nil||v.Session.CaseID!="case-a"||v.Session.Scope!=pg.scope||v.Source!=unifiedRecord.Observation.SourceID||v.ID!="evidence-a"||v.Purpose!="LEGAL_AUDIT"{deny();return};out=C067EvidenceItem{SourceID:v.Source,EvidenceID:v.ID,Digest:unifiedRecord.RecordDigest,Status:"PARSED_PENDING_REVIEW",ObservedAt:unifiedRecord.Observation.RetrievedAt,PublicCitation:"section:1"}}else{out=C067EvidenceItem{SourceID:"source-a",EvidenceID:"evidence-a",Digest:Digest([]byte("fixture")),Status:"PARSED_PENDING_REVIEW",ObservedAt:observed,PublicCitation:"fixture citation"}}
   case "case-revalidate":
-   if browserActive.Load(){var v struct{Session C067AuditorSession;Source,ID,Purpose string};if json.Unmarshal(req.Input,&v)!=nil||v.Session.CaseID!="case-a"||v.Session.Scope!=pg.scope||v.Source!="source-a"||v.ID!="evidence-a"||v.Purpose!="LEGAL_AUDIT"||currentMode==26{deny();return}}
+   if browserActive.Load()||unified{var v struct{Session C067AuditorSession;Source,ID,Purpose string};source:="source-a";if unified{source=unifiedRecord.Observation.SourceID};if json.Unmarshal(req.Input,&v)!=nil||v.Session.CaseID!="case-a"||v.Session.Scope!=pg.scope||v.Source!=source||v.ID!="evidence-a"||v.Purpose!="LEGAL_AUDIT"||currentMode==26{deny();return}}
    out=verified
   case "authorize-scheduler":out=verified
   case "publication-approval":
@@ -270,7 +273,7 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
    var v r08Request;if json.Unmarshal(req.Input,&v)!=nil||v.Purpose!="invalidation-delivery"{deny();return}
    var input struct{Subscriber string;Event ComplianceImpactEvent}
    if json.Unmarshal(v.Input,&input)!=nil||input.Subscriber!="doobr"||!VerifyComplianceImpact(input.Event,receiptPub){deny();return}
-   notifications.Add(1);out=r08SignedFixture(v,serviceTrust,serviceKeys,time.Now().UTC())
+   if unified{if ConsumeComplianceImpact(q.Context(),input.Event,receiptPub,r15FenceReader{pg.a.Store})!=nil{deny();return}};notifications.Add(1);out=r08SignedFixture(v,serviceTrust,serviceKeys,time.Now().UTC())
   default:deny();return
   }
   data,_:=json.Marshal(out);response:=r03Response{Nonce:req.Nonce,Operation:req.Operation,Issuer:"r03-authority",Audience:req.Audience,Environment:req.Environment,Workload:req.Workload,Scope:req.Scope,InputDigest:Digest(req.Input),Generation:1,ExpiresAt:time.Now().UTC().Add(10*time.Second),Output:data}
@@ -298,6 +301,110 @@ func r03OperationalQualification(t *testing.T,supplement,policyMode bool,browser
  }
  want:=func(w *httptest.ResponseRecorder,code int){t.Helper();if w.Code!=code{t.Fatalf("HTTP %d want %d: %s",w.Code,code,w.Body.String())}}
  want(invoke("GET","/health/ready","","",nil),200)
+
+ if unified{
+  // All fourteen stages share the same tenant, durable store, source/review
+  // identities, policy fence and independently signed checkpoint lineage.
+  // External source bytes, legal judgment, keys and facts are fixtures.
+  report:=r15Report{FixtureBoundaries:[]string{"controlled authoritative source HTTP transport and signed source/status attestation","independent legal reviewer and managed signing keys","external identity/device/service grants and consumer facts","independent recovery checkpoint issuer and Notifications acknowledgement transport"}}
+  mark:=func(n int,name string,v any){t.Helper();report.add(t,n,name,v)}
+  id:="FED-ACT"
+  collect:=func(text string,at time.Time,previous *R04Record)R04Record{
+   o,body:=unifiedSource.observation(id,text,at,previous)
+   att:=r04AttestorFunc(func(_ context.Context,s R04Source,snap Snapshot,err error,last *R04Record)(R04Observation,error){
+    if err!=nil||s.Policy.ID!=id||snap.Digest!=o.RawDigest||!bytes.Equal(snap.Body,body)||((last==nil)!=(previous==nil)){return R04Observation{},ErrR04Evidence};if last!=nil&&last.RecordDigest!=previous.RecordDigest{return R04Observation{},ErrR04Evidence};return o,nil
+   })
+   rec,e:=unifiedSource.a.Collect(ctx,id,r04Transport(body,o.ContentType,200,o.ETag),att,at);if e!=nil||rec.State!="PREPARED_PENDING_REVIEW"||rec.PolicyActivated{t.Fatal("source collection",e,rec.State)};return rec
+  }
+  original:=collect("Fixture original operative requirement",now.Add(-2*time.Minute),nil)
+  mark(1,"controlled source acquisition",original.Observation.RawDigest)
+  if unifiedSource.a.VerifyHead(id,1,original.RecordDigest)!=nil{t.Fatal("source head")}
+  mark(2,"immutable source evidence",original.RecordDigest)
+  unifiedRecord=collect("Fixture revised operative requirement",now.Add(-time.Minute),&original)
+  if len(unifiedRecord.Changes.Changes)==0||len(unifiedRecord.Queue)==0||unifiedRecord.Changes.PolicyActivated{t.Fatal("change detection")}
+  mark(3,"regulatory change and review queue",unifiedRecord.Changes)
+  proposal:=AIExtractionProposal{SourceID:id,SnapshotDigest:unifiedRecord.Observation.RawDigest,Label:"UNTRUSTED_AI_PROPOSAL",SuggestedChange:"review revised fixture requirement",Spans:[]CitedSpan{{Locator:"section:1",Quote:"Fixture revised operative requirement"}}}
+  proposed,e:=unifiedSource.a.Propose(ctx,id,unifiedRecord.RecordDigest,"fixture-model",Digest([]byte("fixture prompt")),AIProposalValidator{Proposer:fakeAIProposer{proposal:proposal},MaxTextBytes:4096},now)
+  if e!=nil||proposed.PolicyActivated||proposed.Result.Authorized||!proposed.Result.ReviewRequired{t.Fatal("proposal",e)}
+  mark(4,"untrusted amendment proposal",proposed)
+  draft:=c064FixtureRequest();draft.Schema.LegalJurisdictionID=pg.scope.Jurisdiction;draft.Citations=[]C064CitationRef{{SourceID:id,Digest:unifiedRecord.Observation.RawDigest,Locator:"section:1"}}
+  want(invoke("PUT","/api/v1/author/drafts/draft1","Author",authorToken,draft),200)
+  storedDraft,e:=r.review.Service.Drafts.Load(ctx,pg.scope,"draft1","author-a",0);if e!=nil||len(storedDraft.Citations)!=1||storedDraft.Citations[0].C064CitationRef!=draft.Citations[0]{t.Fatal("source-bound draft",e)}
+  impact,e:=SimulatePolicyImpact([]SimulationFlow{{FlowID:"fixture-flow",OperationRef:"fixture-operation",Stage:"ACCEPT",Before:"DENY",After:"DENY",BeforePolicyDigest:fence.PolicyDigest,AfterPolicyDigest:storedDraft.DocumentDigest}});if e!=nil{t.Fatal(e)}
+  reviewReq:=C065ReviewInput{Draft:storedDraft,SessionID:"review-session",ReviewerID:"reviewer-a",ReviewerRole:"reviewer",Decision:"APPROVED_CANDIDATE",Impact:impact}
+  candidate,e:=r.review.Service.PrepareCandidate(ctx,reviewReq);if e!=nil{t.Fatal("independent review preparation",e)}
+  stamp:=candidate.At;var zero uint64
+  signingBytes,e:=c065CandidatePayload(candidate,stamp,zero,reviewReq.SessionID);if e!=nil{t.Fatal(e)}
+  reviewReq.Signature=C065ApprovalProof{SignerID:"reviewer-a",KeyID:"browser-independent-key",Signature:ed25519.Sign(browserSigningKey,signingBytes),SignedAt:&stamp,ExpectedReviewRevision:&zero,SessionID:reviewReq.SessionID}
+  approved,e:=r.review.Service.Review(ctx,reviewReq);if e!=nil||approved.State!="APPROVED_CANDIDATE"||approved.DocumentDigest!=storedDraft.DocumentDigest{t.Fatal("durable independent review",e)}
+  mark(5,"independent signed exact-version review",approved)
+  // The fixture reviewer selects runtime rules; legal interpretation is
+  // deliberately external. Bind the signed review and archived source to
+  // the actual published fence and never infer authority from AI output.
+  publish:=func(eventID string,revocation bool)(PublicationFence,SignedManifest,ComplianceImpactEvent){
+   next:=fence;next.Sequence++;if revocation{next.RevocationEpoch++}
+   nextRules:=[]Requirement{{ID:"r15-"+eventID,Fact:"verified",Mandatory:true}}
+   raw,_:=json.Marshal(nextRules);next.PolicyDigest=Digest(raw);next.DependencyDigest=Digest([]byte(unifiedRecord.RecordDigest+approved.DocumentDigest))
+   nm:=manifest;nm.Sequence=next.Sequence;nm.RevocationEpoch=next.RevocationEpoch;nm.PolicyDigest=next.PolicyDigest;nm.ReviewDigest=c065Digest(approved)
+   signed,e:=r.control.SignScheduledManifest(ctx,r.managed,nm,time.Now().UTC());if e!=nil{t.Fatal("sign publication",e)}
+   kind:="POLICY_CHANGED";if revocation{kind="POLICY_REVOKED"}
+   event,e:=SignComplianceImpact(ComplianceImpactEvent{EventID:eventID,Scope:next.Scope,Sequence:next.Sequence,PolicyDigest:next.PolicyDigest,RevocationEpoch:next.RevocationEpoch,Kind:kind,IssuedAt:time.Now().UTC(),KeyID:"receipt-1"},receiptKey);if e!=nil{t.Fatal(e)}
+   activation:=C072Activation{Before:fence,After:next,Signed:signed,ScheduledAt:time.Now().UTC().Add(-time.Second),Event:event,Subscribers:[]string{"doobr"}}
+   want(invoke("POST","/api/v1/publisher/activation","",operatorToken,struct{ID string;Activation C072Activation}{eventID,activation}),202)
+   leader,e:=r.rt.Durable.AcquireLeader(ctx,"ACTIVATION",r.workers.owner,time.Minute);if e!=nil{t.Fatal("activation lease",e)}
+   r.workers.activation(ctx,leader)
+   var state string;if e=pg.admin.QueryRowContext(ctx,"SELECT state FROM compliance_durable_jobs WHERE id=$1",eventID).Scan(&state);e!=nil||state!="COMPLETE"{t.Fatal("activation",state,e)}
+   want(invoke("GET","/health/ready","","",nil),503)
+   // Independent authority is advanced before a replacement process can serve.
+   cp:=makeCheckpoint(first.Checkpoint.Generation+1,next);if e=ext.AdvanceSignedCheckpoint(ctx,first,cp,nil);e!=nil{t.Fatal(e)};if e=ext.WithCurrent(ctx,cp.Checkpoint,func(context.Context)error{return nil});e!=nil{t.Fatal(e)}
+   want(invoke("GET","/health/ready","","",nil),503)
+   r.Close();if _,e=pg.admin.ExecContext(ctx,"UPDATE public.compliance_job_leaders SET expires_at=clock_timestamp()-interval '1 second' WHERE name='ACTIVATION'");e!=nil{t.Fatal(e)}
+   first=cp;fence=next;manifest=nm;policy=ReviewedPolicy{Manifest:signed,ReviewID:"review",ApprovalToken:"independent-approval-fixture",Rules:nextRules}
+   cfg.Operational.RecoveryGeneration=cp.Checkpoint.Generation+1;r,e=OpenR03Runtime(ctx,cfg);if e!=nil{t.Fatal("cold restart",e)}
+   want(invoke("GET","/health/ready","","",nil),200)
+   return next,signed,event
+  }
+  next,signed,event:=publish("r15-amendment",false);defer func(){r.Close()}()
+  mark(6,"signed policy and atomic activation",signed)
+  if e=DeliverComplianceImpact(ctx,C072Outbox{Store:r.rt.Durable,Owner:r.workers.owner},r.broker,time.Now().UTC(),10);e!=nil{t.Fatal("initial invalidation",e)}
+  decision:=C051DecisionRequest{TenantID:pg.scope.Tenant,OperationRef:"order-a",Stage:"ACCEPT",Action:"APPROVE_ELIGIBILITY",PolicyDigest:next.PolicyDigest,FactsDigest:Digest(fb)}
+  response:=invoke("POST","/api/v1/evaluate","",token,decision);want(response,200);var evaluated C051Decision;if json.Unmarshal(response.Body.Bytes(),&evaluated)!=nil||evaluated.Outcome!="ALLOW"{t.Fatal("evaluation",response.Body.String())}
+  wrong:=decision;wrong.TenantID="other";want(invoke("POST","/api/v1/evaluate","",token,wrong),403)
+  mark(7,"authenticated current consumer evaluation",evaluated)
+  _,_,_,_,order:=rm06Fixture(t);order.TenantID=pg.scope.Tenant
+  response=invoke("POST","/api/v1/doobr/decision","",token,order);want(response,200);var envelope RM06Envelope;if json.Unmarshal(response.Body.Bytes(),&envelope)!=nil{t.Fatal("receipt envelope")}
+  raw,e:=base64.RawURLEncoding.DecodeString(envelope.Payload);if e!=nil{t.Fatal(e)};var receipt RM06Receipt;if json.Unmarshal(raw,&receipt)!=nil||receipt.PolicyDigest!=next.PolicyDigest||receipt.ReviewDigest!=signed.Manifest.ReviewDigest{t.Fatal("receipt binding")}
+  r15ConsumerVerify(t,dir,envelope,order,receiptPub,next,false)
+  mark(8,"actual DOOBr signed receipt verification",receipt)
+  old:=next;newFence,_,revoked:=publish("r15-revocation",true)
+  if newFence.RevocationEpoch<=old.RevocationEpoch||newFence.Sequence<=old.Sequence{t.Fatal("revocation fence")}
+  mark(9,"policy revocation",revoked)
+  if e=DeliverComplianceImpact(ctx,C072Outbox{Store:r.rt.Durable,Owner:r.workers.owner},r.broker,time.Now().UTC(),10);e!=nil||notifications.Load()!=2{t.Fatal("durable invalidation",e)}
+  var acks int;if e=pg.admin.QueryRowContext(ctx,"SELECT count(*) FROM compliance_impact_outbox WHERE scope=$1 AND acknowledged",fence.Scope).Scan(&acks);e!=nil||acks!=2{t.Fatal("acknowledgements",acks,e)}
+  mark(10,"durable consumer invalidations and acknowledgements",[]ComplianceImpactEvent{event,revoked})
+  r15ConsumerVerify(t,dir,envelope,order,receiptPub,newFence,true)
+  want(invoke("POST","/api/v1/doobr/decision","",token,order),403)
+  stale:=invoke("POST","/api/v1/evaluate","",token,decision);if stale.Code==200{var d C051Decision;if json.Unmarshal(stale.Body.Bytes(),&d)!=nil||d.Outcome=="ALLOW"{t.Fatal("superseded decision allowed")}}
+  mark(11,"superseded receipt and replay rejected",Digest(raw))
+  r.Close();r,e=OpenR03Runtime(ctx,cfg);if e!=nil{t.Fatal("restart",e)};want(invoke("GET","/health/ready","","",nil),200)
+  mark(12,"runtime cold restart",cfg.Operational.RecoveryGeneration)
+  durable,e:=r.rt.Durable.Load(ctx,newFence.Scope);if e!=nil||!r03SameFence(durable,newFence)||unifiedSource.a.VerifyHead(id,2,unifiedRecord.RecordDigest)!=nil{t.Fatal("recovered state",e)}
+  witness,e:=ext.ReadSigned(ctx,newFence.Scope);if e!=nil||!r03SameFence(witness.Checkpoint.Fence,newFence){t.Fatal("independent witness",e)}
+  mark(13,"authoritative state without rollback",witness)
+  ownerPub,ownerKey,_:=ed25519.GenerateKey(rand.Reader);privacyPub,privacyKey,_:=ed25519.GenerateKey(rand.Reader)
+  retention:=C075Policy{Scope:pg.scope,Kind:"DRAFT",Version:1,RetainDays:30,ApprovalDigest:Digest([]byte("fixture retention")),OwnerID:"owner-a",ReviewerID:"privacy-reviewer",ExpiresAt:now.Add(time.Hour)}
+  retention.OwnerSignature=ed25519.Sign(ownerKey,c075PolicyBytes(retention));retention.ReviewerSignature=ed25519.Sign(privacyKey,c075PolicyBytes(retention))
+  if e=InstallC075RetentionPolicy(ctx,pg.admin,newFence.Scope,retention,C075SignedPolicies{Owners:map[string]ed25519.PublicKey{"owner-a":ownerPub},Reviewers:map[string]ed25519.PublicKey{"privacy-reviewer":privacyPub}});e!=nil{t.Fatal(e)}
+  auditRequest:=map[string]any{"items":[]C067EvidenceRequest{{SourceID:id,EvidenceID:"evidence-a",Purpose:"LEGAL_AUDIT"}}}
+  response=invoke("POST","/api/v1/auditor/evidence","Auditor",auditToken,auditRequest);want(response,200)
+  var exported C067AuditorExport;if json.Unmarshal(response.Body.Bytes(),&exported)!=nil||exported.PolicyApproved||len(exported.Evidence)!=1||exported.Evidence[0].Digest!=unifiedRecord.RecordDigest||exported.ExportDigest!=Digest([]byte(id+"\x00evidence-a\x00"+unifiedRecord.RecordDigest+"\x00")){t.Fatal("independent audit export",response.Body.String())}
+  sourceExport,e:=unifiedSource.a.Export(unifiedSource.grant(unifiedRecord,"EXPORT",now),now);if e!=nil||sourceExport.PolicyApproved||Digest(sourceExport.Original)!=unifiedRecord.Observation.RawDigest{t.Fatal("source export",e)}
+  var auditCount int;if e=pg.admin.QueryRowContext(ctx,"SELECT count(*) FROM compliance_auditor_access WHERE evidence_id='evidence-a'").Scan(&auditCount);e!=nil||auditCount!=1{t.Fatal("durable audit",auditCount,e)}
+  mark(14,"independent case-scoped audit and source digest verification",exported)
+  report.write(t)
+  t.Log("COMP_R15_UNIFIED_PASS 14/14 continuous controlled stages")
+  return
+ }
  // Exercise the production runtime admission path, not only the isolated C074 wrapper.
  if !browserOnly&&!supplement&&!policyMode{
   for i:=0;i<cap(r.slots);i++{r.slots<-struct{}{}}

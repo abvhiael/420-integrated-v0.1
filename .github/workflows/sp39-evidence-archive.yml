@@ -1,0 +1,40 @@
+name: SP-3.9 permanent parity evidence archive and independent readback
+on:
+  push:
+    branches: [feat/spades-sp39-parity]
+    paths: ['.github/workflows/sp39-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          sparse-checkout: |
+            qualification/sp3.9
+      - name: Archive exact successful qualification and independently verify repository readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
+          get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
+          root=qualification/sp3.9
+          get "$api/runs/51499687245" "$root/run.json"
+          get "$api/jobs/159154991911" "$root/job.json"
+          get "$api/jobs/159154991911/logs" "$root/job.log"
+          get "$api/artifacts/17732824890" "$root/artifact.json"
+          get "$api/artifacts/17732824890/zip" "$root/original.zip"
+          python3 "$root/verify-archive.py" extract
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$root"
+          git commit -m "SP-3.9 retain original parity evidence and SHA-256 manifest [skip ci]"
+          git push origin HEAD:refs/heads/feat/spades-sp39-parity
+          git fetch --no-tags origin refs/heads/feat/spades-sp39-parity
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 "$root/verify-archive.py" readback FETCH_HEAD

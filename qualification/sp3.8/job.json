@@ -1,0 +1,424 @@
+{
+  "id": 159105565579,
+  "name": "verify-bong-goggles-web",
+  "status": "completed",
+  "conclusion": "success",
+  "run_id": 51484699240,
+  "logs_url": null,
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Classify exact SP-1 publication change",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Classify exact SP-2 tabletop change",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Classify exact SP-3.2 deck qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Classify exact SP-3.3 bidding qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Classify exact SP-3.4 trick qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Classify exact SP-3.5 scoring qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Classify exact SP-3.6 Nil qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Classify exact SP-3.7 hand completion qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Classify exact SP-3.8 match lifecycle qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Install web build dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Static web checks",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 14
+    },
+    {
+      "name": "Web unit tests",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 15
+    },
+    {
+      "name": "Public social feed HTTP route regression tests",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 16
+    },
+    {
+      "name": "SP-1 runtime verifier regression",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 17
+    },
+    {
+      "name": "SP-2 focused projection and authority tests",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 18
+    },
+    {
+      "name": "SP-3.2 JavaScript deck and canonical vectors",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 19
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 20
+    },
+    {
+      "name": "SP-3.2 Go deck and canonical vectors",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 21
+    },
+    {
+      "name": "SP-3.3 JavaScript bidding and canonical vectors",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 22
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 23
+    },
+    {
+      "name": "SP-3.3 Go bidding and canonical vectors",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 24
+    },
+    {
+      "name": "SP-3.4 JavaScript trick and canonical vectors",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 25
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 26
+    },
+    {
+      "name": "SP-3.4 Go trick and canonical vectors",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 27
+    },
+    {
+      "name": "SP-3.5 JavaScript scoring and canonical vectors",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 28
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 29
+    },
+    {
+      "name": "SP-3.5 Go scoring and canonical vectors",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 30
+    },
+    {
+      "name": "SP-3.6 JavaScript Nil and canonical settlement vectors",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 31
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 32
+    },
+    {
+      "name": "SP-3.6 Go Nil and canonical settlement vectors",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 33
+    },
+    {
+      "name": "SP-3.7 JavaScript settlement and affected tabletop regression",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 34
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 35
+    },
+    {
+      "name": "SP-3.7 Go settlement and original hand review",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 36
+    },
+    {
+      "name": "SP-3.8 JavaScript match lifecycle and shared parity",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 37
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 38
+    },
+    {
+      "name": "SP-3.8 Go match lifecycle and concurrent command qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 39
+    },
+    {
+      "name": "Default web build (browser retry reconstructs previously qualified dist)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 40
+    },
+    {
+      "name": "Explicit Cloudflare account-social activation build",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 41
+    },
+    {
+      "name": "Main-branch Pages production activation build (dashboard variables absent)",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 42
+    },
+    {
+      "name": "BG-19.13 static asset and accessibility qualification",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 43
+    },
+    {
+      "name": "SP-1 exact source and build publication qualification",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 44
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 45
+    },
+    {
+      "name": "SP-2 install isolated Chromium tooling",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 46
+    },
+    {
+      "name": "SP-2 published browser and command adapter",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 47
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 48
+    },
+    {
+      "name": "Frontend secret scan",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 49
+    },
+    {
+      "name": "SP-3.2 evidence and published deck identity",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 50
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 51
+    },
+    {
+      "name": "SP-3.3 evidence and published bidding identity",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 52
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 53
+    },
+    {
+      "name": "SP-3.4 evidence and published trick identity",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 54
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 55
+    },
+    {
+      "name": "SP-3.5 evidence and published score identity",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 56
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 57
+    },
+    {
+      "name": "SP-3.6 qualification evidence and unchanged engine identity",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 58
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 59
+    },
+    {
+      "name": "SP-3.7 install isolated Chromium tooling",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 60
+    },
+    {
+      "name": "SP-3.7 published automatic settlement modal and card review",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 61
+    },
+    {
+      "name": "SP-3.7 qualification evidence and published module identity",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 62
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 63
+    },
+    {
+      "name": "SP-3.8 published match module identity and evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 64
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 65
+    },
+    {
+      "name": "Post Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 128
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 129
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 130
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 131
+    }
+  ]
+}

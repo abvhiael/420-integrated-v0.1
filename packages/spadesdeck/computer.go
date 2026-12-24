@@ -19,10 +19,11 @@ func strength(hand []string)float64{
 func computerWeight(c,led string)int{r:=cardRank(c);if cardSuit(c)=="spades"{return 200+r};if cardSuit(c)==led{return 100+r};return r}
 func ChooseComputer(v MatchView,seat int,level string)(ComputerCommand,error){
  var out ComputerCommand
- if !validSeat(seat)||(level!="easy"&&level!="medium"&&level!="hard")||len(v.Bags)!=2||len(v.Scores)!=2{return out,errors.New("invalid computer input")}
+ if !validSeat(seat)||(level!="easy"&&level!="medium"&&level!="hard")||!scoreInts(v.Bags,2,0,9)||len(v.Scores)!=2{return out,errors.New("invalid computer input")}
+ if _,e:=MatchWinner(v.Scores);e!=nil{return out,errors.New("invalid computer scores")}
  switch p:=v.Active.(type){
  case BiddingView:
-  if p.Turn!=seat||len(p.LegalBids)==0{return out,errors.New("invalid bidding turn")}
+  if !sp9BiddingInput(p,seat){return out,errors.New("invalid bidding turn")}
   estimate:=strength(p.Hand);bid:=int(math.Floor(estimate*.87+.15));risk:=0.0
   for _,c:=range p.Hand{r:=cardRank(c);if cardSuit(c)=="spades"{if r>=10{risk+=2.5}else if r>=7{risk+=1.1}else{risk+=.3}}else{switch r{case 12:risk+=3;case 11:risk+=1.5;case 10:risk+=.7}}}
   if level=="easy"{estimate=0;for _,c:=range p.Hand{r:=cardRank(c);if r==12{estimate++}else if r==11{estimate+=.65}else if cardSuit(c)=="spades"{estimate+=.48}};bid=int(math.Round(estimate))}
@@ -31,7 +32,7 @@ func ChooseComputer(v MatchView,seat int,level string)(ComputerCommand,error){
   if level!="easy"&&risk<1.35&&estimate<1.9{bid=0}
   if level=="hard"{bid=hardBid(v,p,seat,bid)};out.Bid=&bid;return out,nil
  case TrickView:
-  if p.Turn==nil||*p.Turn!=seat||len(p.LegalPlays)==0||len(p.Bids)!=4||len(p.Taken)!=4{return out,errors.New("invalid play turn")}
+  if !sp9TrickInput(p,seat){return out,errors.New("invalid play turn")}
   legal:=append([]string{},p.LegalPlays...);sort.SliceStable(legal,func(i,j int)bool{return cardRank(legal[i])<cardRank(legal[j])})
   mine:=seat%2;partner:=(seat+2)%4;need,opNeed,remaining:=0,0,13
   for i,b:=range p.Bids{if b==nil{return out,errors.New("missing bid")};remaining-=p.Taken[i];if *b>0{if i%2==mine{need+=*b-p.Taken[i]}else{opNeed+=*b-p.Taken[i]}}}

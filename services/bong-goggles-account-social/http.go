@@ -254,7 +254,14 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  // consume the generic social-write budget used by posts, chats or moves.
  rateKey:=r.URL.Path
  if strings.HasPrefix(rateKey,"/v1/mahjong-matches/"){rateKey="mahjong-command"}
- if strings.HasPrefix(rateKey,"/v1/spades-matches/"){rateKey="spades-command"}
+ if rateKey=="/v1/spades-matches"||strings.HasPrefix(rateKey,"/v1/spades-matches/"){
+  rateKey="spades-command"
+  if r.Method=="GET"{
+   bucket,limit:="spades-read",180
+   if strings.HasSuffix(r.URL.Path,"/history")||strings.HasSuffix(r.URL.Path,"/statistics")||strings.HasSuffix(r.URL.Path,"/leaderboard"){bucket,limit="spades-expensive-read",20}
+   if !h.rate(ctx,bucket,viewer,limit){deny(w,429);return}
+  }
+ }
  if r.Method=="POST"&&strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")&&
     strings.HasSuffix(r.URL.Path,"/presence"){rateKey="classic-presence"}
  if r.Method=="POST"&&strings.HasPrefix(r.URL.Path,"/v1/classic-rooms/")&&strings.HasSuffix(r.URL.Path,"/chat"){rateKey="classic-chat"}

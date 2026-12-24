@@ -1,0 +1,38 @@
+name: HSM-R04 CI policy and affected LIFTd Pay consumer qualification
+on:
+  push:
+    branches: ['implementation/hsm-r04-payment']
+    paths: ['.github/workflows/hsm-r04-ci-policy-corrective.yml','scripts/qualification-policy/verify-trigger-isolation.py','scripts/qualification-policy/test_trigger_isolation.py']
+permissions:
+  contents: read
+jobs:
+  policy-and-consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Exact qualification and retained code
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code c632e6600926064561e7894909ed6806c52c5e15 HEAD -- contracts/src commerce packages/420-sdk rideshare
+      - name: Exact CI guard correction only
+        run: |
+          mkdir -p artifacts/hsm-r04-ci-policy
+          python3 scripts/qualification-policy/test_trigger_isolation.py -v 2>&1 | tee artifacts/hsm-r04-ci-policy/policy-tests.log
+          python3 scripts/qualification-policy/verify-trigger-isolation.py 5c21c7ecc8738808b5b3fe37e59bfcf100af3e8f 2>&1 | tee artifacts/hsm-r04-ci-policy/policy.log
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Only affected Pay Wallet consumer compatibility
+        run: |
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+          node --test packages/420-sdk/test/wallet-sdk.test.mjs rideshare/test/sdk/payment-wallet.test.mjs 2>&1 | tee artifacts/hsm-r04-ci-policy/consumer.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r04-ci-policy-${{ github.sha }}
+          path: artifacts/hsm-r04-ci-policy

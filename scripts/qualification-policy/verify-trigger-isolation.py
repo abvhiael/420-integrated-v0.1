@@ -45,6 +45,20 @@ EXP19_FIXTURE = """          # Validate only the Compose manifest; no external e
           trap 'rm -f "$INDEXER_JWT_SECRET"' EXIT
 """
 
+# A single exact evidence-reuse gate for the HSM-R04 administrative delta.
+# Normal Explorer main and manual qualifications retain their full original job.
+EXP19_HSM_R04_GATE = "  hsm-r04-scope:\n    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')\n    permissions:\n      contents: read\n      actions: read\n    uses: ./.github/workflows/hsm-r04-closeout-scope.yml\n  qualify:\n    needs: hsm-r04-scope\n    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'audit/') || contains(github.head_ref, '-audit-')))\n"
+EXP19_ORIGINAL_QUALIFY = "  qualify:\n    if: github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'audit/') || contains(github.head_ref, '-audit-'))\n"
+
+def normalize_exp19_jobs(jobs):
+    if EXP19_HSM_R04_GATE in jobs:
+        if jobs.count(EXP19_HSM_R04_GATE) != 1:
+            fail("duplicate HSM-R04 Explorer gate")
+        return jobs.replace(EXP19_HSM_R04_GATE, EXP19_ORIGINAL_QUALIFY, 1), True
+    if "hsm-r04-scope" in jobs:
+        fail("Explorer HSM-R04 gate differs from exact evidence scope")
+    return jobs, False
+
 def check(before, after, name):
     def split(source):
         marker = "\njobs:"
@@ -58,6 +72,10 @@ def check(before, after, name):
         if EXP19_PUSH not in new_top:
             fail(name + ': missing exact scoped main trigger')
         new_top = new_top.replace(EXP19_PUSH, '', 1)
+        old_jobs, old_gate = normalize_exp19_jobs(old_jobs)
+        new_jobs, new_gate = normalize_exp19_jobs(new_jobs)
+        if old_gate and not new_gate:
+            fail(name + ': exact HSM-R04 gate removed')
         if EXP19_ENV not in old_jobs:
             old_jobs = old_jobs.replace('          INDEXER_RPC_URL: https://rpc.invalid.example\n', '          INDEXER_RPC_URL: https://rpc.invalid.example\n' + EXP19_ENV, 1)
             old_jobs = old_jobs.replace('          mkdir -p /tmp/420consensus\n', EXP19_FIXTURE + '          mkdir -p /tmp/420consensus\n', 1)

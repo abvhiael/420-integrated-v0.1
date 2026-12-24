@@ -56,10 +56,14 @@ func(h C066OperatorHTTP)ServeHTTP(w http.ResponseWriter,r *http.Request){
   if strings.HasSuffix(name,".css"){w.Header().Set("Content-Type","text/css; charset=utf-8")}else if strings.HasSuffix(name,".js"){w.Header().Set("Content-Type","text/javascript; charset=utf-8")}else{w.Header().Set("Content-Type","text/html; charset=utf-8")}
   _,_=w.Write(data);return
  }
+ if r.URL.Path=="/api/v1/operator/logout"&&r.Method==http.MethodPost{
+  end,ok:=h.Sessions.(interface{EndOperatorSession(context.Context,string)error});if !ok||!check()||end.EndOperatorSession(r.Context(),cookie.Value)!=nil{deny(503);return}
+  http.SetCookie(w,&http.Cookie{Name:"__Host-420ComplianceOperator",Path:"/",MaxAge:-1,Secure:true,HttpOnly:true,SameSite:http.SameSiteStrictMode});w.WriteHeader(204);return
+ }
  if r.URL.Path=="/api/v1/operator/dashboard"&&r.Method==http.MethodGet{
   out,e:=h.Operations.Dashboard(r.Context(),cookie.Value)
   if e!=nil||out.Scope!=s.Scope||!check(){deny(http.StatusServiceUnavailable);return}
-  c064Write(w,map[string]any{"dashboard":out,"csrf_token":s.CSRFToken});return
+  c064Write(w,map[string]any{"dashboard":out,"csrf_token":s.CSRFToken,"valid_until":s.ExpiresAt});return
  }
  if r.URL.Path=="/api/v1/operator/halt"&&r.Method==http.MethodPost{
   if r.Header.Get("Content-Type")!="application/json"{deny(http.StatusBadRequest);return}

@@ -1,0 +1,2 @@
+body{font:1rem/1.5 system-ui;max-width:62rem;margin:auto;padding:1rem;background:#f8f9fa;color:#171717}*,*::before,*::after{box-sizing:border-box}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}fieldset{min-width:0}textarea,input,select,button{font:inherit;max-width:100%;min-width:0}textarea{width:100%;min-height:7rem}label{display:block;margin:1rem 0}button{padding:.6rem} :focus-visible{outline:3px solid #0645ad}
+fieldset{min-inline-size:0}*{box-sizing:border-box}input,textarea,button,select{max-width:100%}h1,h2{overflow-wrap:anywhere}

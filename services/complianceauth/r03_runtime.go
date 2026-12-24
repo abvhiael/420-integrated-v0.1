@@ -280,6 +280,7 @@ func(r *R03Runtime) ServeHTTP(w http.ResponseWriter,q *http.Request){
  origin,_:=url.Parse(r.cfg.Origin);if q.Host!=origin.Host{c051Fail(w,403);return}
  select{case r.slots<-struct{}{}:defer func(){<-r.slots}();default:c051Fail(w,503);return}
  ctx,cancel:=context.WithTimeout(q.Context(),35*time.Second);defer cancel();q=q.WithContext(ctx)
+ if strings.HasPrefix(q.URL.Path,"/private/")||strings.HasPrefix(q.URL.Path,"/api/v1/author/")||strings.HasPrefix(q.URL.Path,"/api/v1/review/")||strings.HasPrefix(q.URL.Path,"/api/v1/operator/")||strings.HasPrefix(q.URL.Path,"/api/v1/auditor/"){c064Headers(w)}
  // Do not allow private writes or reads from a restored, unreleased database.
  // The existing API also rechecks the gate at its authorization boundary.
  if strings.HasPrefix(q.URL.Path,"/private/")||strings.HasPrefix(q.URL.Path,"/api/v1/author/")||strings.HasPrefix(q.URL.Path,"/api/v1/review/")||strings.HasPrefix(q.URL.Path,"/api/v1/operator/")||strings.HasPrefix(q.URL.Path,"/api/v1/auditor/")||q.URL.Path=="/api/v1/publisher/activation"{ok,e:=r.gate.CanServe(ctx,r.gate.scope,r.gate.generation);if e!=nil||!ok{c051Fail(w,503);return}}
@@ -289,7 +290,7 @@ func(r *R03Runtime) ServeHTTP(w http.ResponseWriter,q *http.Request){
  case p=="/private/author"||strings.HasPrefix(p,"/private/author/")||strings.HasPrefix(p,"/api/v1/author/"):r.author.ServeHTTP(w,q)
  case p=="/private/review"||strings.HasPrefix(p,"/private/review/")||strings.HasPrefix(p,"/api/v1/review/"):r.review.ServeHTTP(w,q)
  case p=="/private/operator"||strings.HasPrefix(p,"/private/operator/")||strings.HasPrefix(p,"/api/v1/operator/"):r.operator.ServeHTTP(w,q)
- case p=="/api/v1/auditor/evidence":r.auditor.ServeHTTP(w,q)
+ case p=="/private/auditor"||strings.HasPrefix(p,"/private/auditor/")||strings.HasPrefix(p,"/api/v1/auditor/"):r.auditor.ServeHTTP(w,q)
  case p=="/api/v1/publisher/activation":r.queueActivation(w,q)
  default:r.api.ServeHTTP(w,q)
  }

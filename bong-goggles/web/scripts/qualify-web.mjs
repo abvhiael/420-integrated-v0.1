@@ -127,7 +127,7 @@ const ptArt=await verifyPublishedPotopolyArt(resolve(root,'..'),root);
 const ptModule=files.find(f=>normalize(f.path)==='core/potopoly-art.js');
 if(!ptModule||ptModule.size<1||ptModule.size>16*1024||!(await readFile(ptModule.path)).equals(await readFile(resolve(root,'../core/potopoly-art.js'))))throw Error('PT-01 independent artwork module budget or identity');
 console.log('PT-01 published art:',ptArt.count,ptArt.total);
- const fhModules=new Map([['core/five-hundred-art.js',8192],['core/five-hundred-art.json',65536],['core/five-hundred-rules.json',4096],['core/five-hundred-engine.js',16*1024],['core/five-hundred-table.js',48*1024],['core/five-hundred-table.css',24*1024],['core/five-hundred-table.html',2048],['core/five-hundred-entry.js',2048],['core/five-hundred-ai.js',24*1024]]);
+ const fhModules=new Map([['core/five-hundred-art.js',8192],['core/five-hundred-art.json',65536],['core/five-hundred-rules.json',4096],['core/five-hundred-engine.js',16*1024],['core/five-hundred-table.js',48*1024],['core/five-hundred-table.css',24*1024],['core/five-hundred-table.html',2048],['core/five-hundred-entry.js',2048],['core/five-hundred-ai.js',24*1024],['core/five-hundred-online.js',32*1024],['core/five-hundred-online.css',4096],['core/five-hundred-online.html',2048]]);
  let fhCodeBytes=0;
  for(const [name,cap] of fhModules){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('FH foundation/engine module budget '+name);fhCodeBytes+=f.size;}
  const fhGrowth={"core/classics.js":103,"core/games-ui.js":167,"core/shared-game-ui.js":404};

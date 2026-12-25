@@ -14,11 +14,12 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
       for(const [k,v] of rates)if(v.window!==window)rates.delete(k);
       requireThat(rates.size<10000||rates.has(key),'rate_capacity',429);
       if(!rate||rate.window!==window)rates.set(key,{window,count:1});else {rate.count++;requireThat(rate.count<=rateLimit,'rate_limit',429);}
-      requireThat(req.url.length<=2048&&!req.url.includes('%')&&!req.url.includes('..'),'invalid_path');
+      const rawPath=req.url.split('?')[0];requireThat(req.url.length<=2048&&/^\/v1\/[A-Za-z0-9/_-]+$/.test(rawPath)&&!rawPath.includes('//')&&!req.url.includes('#')&&!/%(?![0-9a-fA-F]{2})/.test(req.url),'invalid_path');
       const url=new URL(req.url,'http://commerce.internal'),path=url.pathname,method=req.method;
+      requireThat(path===rawPath,'invalid_path');
       requireThat(['GET','POST','PUT','PATCH'].includes(method),'method_not_allowed',405);
       if(req.headers.origin)requireThat(req.headers.origin===origin,'origin_mismatch',403);
-      const query={}; for(const [k,v] of url.searchParams){requireThat(!Object.hasOwn(query,k),'duplicate_query');query[k]=v;}
+      const query=Object.create(null); for(const [k,v] of url.searchParams){requireThat(!Object.hasOwn(query,k)&&/^[A-Za-z][A-Za-z0-9]*$/.test(k)&&!/[\x00-\x1f\x7f\uFFFD]/.test(v),'invalid_query');query[k]=v;}
       let raw=Buffer.alloc(0);
       const maximum=path.endsWith('/media')?5*1024*1024:65536;
       if(req.headers['content-length'])requireThat(Number(req.headers['content-length'])<=maximum,'body_size',413);
@@ -40,7 +41,7 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
       if(path==='/v1/auth/challenge'&&method==='POST'){keys(input,['wallet']);data=auth.challenge(input.wallet);}
       else if(path==='/v1/health'&&method==='GET'){keys(query,[]);data=service.projection.health();}
       else if(path==='/v1/storefronts'&&method==='GET')data=service.publicStores(pagination());
-      else if(path==='/v1/search'&&method==='GET')data=service.search(pagination());
+      else if(path==='/v1/search'&&method==='GET')data=await service.publicSearch(pagination());
       else if(path==='/v1/categories'&&method==='GET'){keys(query,[]);data=service.globalCategories();}
       else if(/^\/v1\/products\/[a-f0-9]{64}\/availability$/.test(path)&&method==='GET'){keys(query,['variantId']);data=await service.availability(path.split('/')[3],query.variantId??null);}
       else if(/^\/v1\/storefronts\/[^/]+$/.test(path)&&method==='GET'){keys(query,[]);data=service.publicStore(path.split('/').at(-1));}
@@ -49,13 +50,13 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
       else {
         const notificationFeed=method==='GET'&&/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/notifications$/.test(path);
         const analyticsPage=method==='GET'&&/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/(analytics|orders)$/.test(path);
-        keys(query,notificationFeed?['limit','cursor']:analyticsPage||path==='/v1/checkout/history'?['offset','limit']:[]);
+        keys(query,notificationFeed?['limit','cursor']:analyticsPage?['offset','limit','snapshot']:path==='/v1/checkout/history'?['offset','limit']:[]);
         const parts=path.split('/'),storeId=parts[4],action=parts[5];
         if(/^\/v1\/merchant\/identity\/0x[a-f0-9]{64}$/.test(path)&&method==='GET')data=await service.identity(actor,parts[4]);
         else if(path==='/v1/merchant/registration'&&method==='POST')data=await service.registration(actor,input);
         else if(/^\/v1\/merchant\/control\/0x[a-f0-9]{64}$/.test(path)&&method==='GET')data=await service.merchantControl(actor,parts[4]);
         else if(/^\/v1\/merchant\/control\/0x[a-f0-9]{64}$/.test(path)&&method==='POST')data=await service.merchantControlPlan(actor,parts[4],input);
-        else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders$/.test(path)&&method==='GET')data=await service.merchantOperations(actor,storeId,{offset:query.offset===undefined?0:pageInteger(query.offset,0,Number.MAX_SAFE_INTEGER),limit:query.limit===undefined?25:pageInteger(query.limit,1,100)});
+        else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders$/.test(path)&&method==='GET')data=await service.merchantOperations(actor,storeId,{offset:query.offset===undefined?0:pageInteger(query.offset,0,Number.MAX_SAFE_INTEGER),limit:query.limit===undefined?25:pageInteger(query.limit,1,100),snapshot:query.snapshot??null});
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/action$/.test(path)&&method==='POST')data=await service.merchantOrderAction(actor,storeId,parts[7],input);
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/delivery$/.test(path)&&method==='GET')data=await service.merchantOrderDelivery(actor,storeId,parts[7]);
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/disputes$/.test(path)&&method==='GET')data=await service.merchantDisputes(actor,storeId);
@@ -64,7 +65,7 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/notifications$/.test(path)&&method==='GET'){keys(query,['limit','cursor']);data=await service.merchantNotifications(actor,storeId,{limit:query.limit===undefined?25:pageInteger(query.limit,1,100),cursor:query.cursor??null});}
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/notifications\/[a-f0-9]{64}\/read$/.test(path)&&method==='POST')data=await service.merchantNotificationRead(actor,storeId,parts[7],input??{});
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/refunds$/.test(path)&&method==='GET')data=await service.merchantRefunds(actor,storeId);
-        else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/analytics$/.test(path)&&method==='GET')data=await service.merchantAnalytics(actor,storeId,{offset:query.offset===undefined?0:pageInteger(query.offset,0,Number.MAX_SAFE_INTEGER),limit:query.limit===undefined?100:pageInteger(query.limit,1,100)});
+        else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/analytics$/.test(path)&&method==='GET')data=await service.merchantAnalytics(actor,storeId,{offset:query.offset===undefined?0:pageInteger(query.offset,0,Number.MAX_SAFE_INTEGER),limit:query.limit===undefined?100:pageInteger(query.limit,1,100),snapshot:query.snapshot??null});
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/integrations$/.test(path)&&method==='GET')data=await service.merchantIntegrations(actor,storeId);
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/arbitration\/prepare$/.test(path)&&method==='POST')data=await service.merchantArbitrationPrepare(actor,storeId,parts[7],input??{});
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/arbitration\/bind$/.test(path)&&method==='POST')data=await service.merchantArbitrationBind(actor,storeId,parts[7],input??{});

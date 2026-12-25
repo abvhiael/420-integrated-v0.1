@@ -7,10 +7,10 @@ import {receiptLabel} from './public-core.js';
 import {submitMerchantOrderAction} from './merchant-order.js';
 const confirmRefund=terms=>window.confirm('Review canonical Pay action: '+JSON.stringify(terms)+' — broadcast is not finalized delivery.');
 const $=id=>document.getElementById(id),add=(node,tag,text)=>{const element=document.createElement(tag);element.textContent=String(text??'');node.append(element);return element;};
-let session=null,sdk=null,store=null,busy=false,epoch=0,notificationCursor=null,orderOffset=0,nextOrderOffset=null;
+let session=null,sdk=null,store=null,busy=false,epoch=0,notificationCursor=null,orderOffset=0,nextOrderOffset=null,orderSnapshot=null;
 const status=text=>$('status').textContent=text;
 const fail=e=>{$('error').hidden=false;$('error').textContent=e.code??e.message??'Unavailable';$('error').focus();};
-const clean=()=>{epoch++;const previous=session;session=null;if(previous)previous.dispose();sdk=null;store=null;orderOffset=0;nextOrderOffset=null;$('orders-prev').disabled=true;$('orders-next').disabled=true;$('orders').replaceChildren();$('assets').replaceChildren();$('integrations').replaceChildren();$('refunds').replaceChildren();$('disputes').replaceChildren();$('notifications').replaceChildren();notificationCursor=null;$('notifySave').disabled=true;$('notifyMore').disabled=true;$('notifyMore').hidden=true;$('notifyOptIn').checked=false;$('summary').textContent='No merchant selected.';$('analytics').textContent='No verified data.';$('refresh').disabled=true;status('Wallet disconnected; merchant data cleared.');};
+const clean=()=>{epoch++;const previous=session;session=null;if(previous)previous.dispose();sdk=null;store=null;orderOffset=0;nextOrderOffset=null;orderSnapshot=null;$('orders-prev').disabled=true;$('orders-next').disabled=true;$('orders').replaceChildren();$('assets').replaceChildren();$('integrations').replaceChildren();$('refunds').replaceChildren();$('disputes').replaceChildren();$('notifications').replaceChildren();notificationCursor=null;$('notifySave').disabled=true;$('notifyMore').disabled=true;$('notifyMore').hidden=true;$('notifyOptIn').checked=false;$('summary').textContent='No merchant selected.';$('analytics').textContent='No verified data.';$('refresh').disabled=true;status('Wallet disconnected; merchant data cleared.');};
 async function action(fn){if(busy)return;busy=true;$('error').hidden=true;try{if(!navigator.onLine)throw Error('Offline');await fn();}catch(e){fail(e);}finally{busy=false}}
 function refundControls(li,proposal,id,attemptId,request){
  const merchant=proposal?.merchantIntent;
@@ -78,11 +78,15 @@ function merchantControls(li,item,id,current,signed,connected){
    const hide=add(detail,'button','Hide delivery details');hide.type='button';hide.addEventListener('click',()=>result.replaceChildren());
  }
 }
-async function load(){
+async function load({reusePage=false}={}){
+ if(!reusePage){orderOffset=0;orderSnapshot=null;}
  if(!sdk||!store)throw Error('Connect Wallet and select a store');
  const current=epoch,id=store,signed=sdk,connected=session;
- const [orders,analytics,integrations,refunds,disputes,preferences,notifications]=await Promise.all([sdk.merchantOperations(id,orderOffset,25),sdk.merchantAnalytics(id),sdk.merchantIntegrations(id),sdk.merchantRefunds(id),sdk.merchantDisputes(id),sdk.merchantNotificationPreferences(id),sdk.merchantNotifications(id)]);
- if(current!==epoch||id!==store)throw Error('Wallet identity changed');
+ const orders=await signed.merchantOperations(id,orderOffset,25,orderSnapshot??undefined);
+ if(epoch!==current||store!==id||session!==connected)throw Error('Wallet changed');
+ const [analytics,integrations,refunds,disputes,preferences,notifications]=await Promise.all([signed.merchantAnalytics(id,orderOffset,25,orders.snapshot),signed.merchantIntegrations(id),signed.merchantRefunds(id),signed.merchantDisputes(id),signed.merchantNotificationPreferences(id),signed.merchantNotifications(id)]);
+ if(analytics.snapshot!==orders.snapshot)throw Error('Merchant snapshot changed; refresh from first page');
+ if(current!==epoch||id!==store||session!==connected)throw Error('Wallet identity changed');orderSnapshot=orders.snapshot;
  $('orders').replaceChildren();$('assets').replaceChildren();$('integrations').replaceChildren();$('refunds').replaceChildren();
  nextOrderOffset=orders.nextOffset;$('orders-prev').disabled=orderOffset===0;$('orders-next').disabled=nextOrderOffset===null;
  $('summary').textContent=orders.totalCount+' order attempts · '+orders.items.length+' shown · offset '+orderOffset+' · chain '+orders.provenance.chainId+' · finalized block '+orders.provenance.blockNumber;
@@ -213,8 +217,8 @@ async function load(){
  }
  if(refunds.partial)add($('refunds'),'li','Latest 50 refund requests shown; this is not a complete historical refund ledger.');
  $('analytics').textContent='Finalized merchant analytics page ('+analytics.offset+'–'+(analytics.offset+analytics.totals.orders)+' of '+analytics.totalCount+' checkout attempts; not all-time revenue when partial). '+JSON.stringify(analytics.totals)+' · partial='+analytics.partial;
- for(const [asset,amounts] of Object.entries(analytics.byAsset??{}))add($('assets'),'li',asset+' · '+JSON.stringify(amounts));
- for(const [name,value] of Object.entries(integrations))if(value&&typeof value==='object'&&'status' in value)add($('integrations'),'li',name+': '+value.status+' · '+value.authority+(value.externalDelivery?' · external delivery: '+value.externalDelivery:''));
+ for(const [asset,amounts] of Object.entries(analytics.assetAccounting??{}))add($('assets'),'li',asset+' · '+JSON.stringify(amounts));
+ for(const [name,value] of Object.entries(integrations))if(value&&typeof value==='object'&&'status' in value)add($('integrations'),'li',name+': '+value.status+' · '+value.authority+(value.externalDelivery?' · external delivery: '+value.externalDelivery:'')+(value.external?' · external: '+value.external.status:''));
  $('refresh').disabled=false;status('Verified finalized merchant operations loaded. No settlement, refund or dispute was executed.');
 }
 $('notifySave').addEventListener('click',()=>action(async()=>{if(!sdk||!store)throw Error('Connect merchant Wallet first');await sdk.setMerchantNotificationPreferences(store,$('notifyOptIn').checked);await load();}));
@@ -227,8 +231,8 @@ $('connect').addEventListener('click',()=>action(async()=>{
 }));
 $('open').addEventListener('submit',event=>{event.preventDefault();action(async()=>{
  if(!session||!sdk)throw Error('Connect Wallet first');
- store=new FormData($('open')).get('storeId');orderOffset=0;await load();
+ store=new FormData($('open')).get('storeId');orderOffset=0;orderSnapshot=null;await load();
 });});
-$('refresh').addEventListener('click',()=>action(load));
-$('orders-prev').addEventListener('click',()=>action(async()=>{orderOffset=Math.max(0,orderOffset-25);await load();}));
-$('orders-next').addEventListener('click',()=>action(async()=>{if(nextOrderOffset===null)return;orderOffset=nextOrderOffset;await load();}));
+$('refresh').addEventListener('click',()=>action(async()=>{orderOffset=0;orderSnapshot=null;await load();}));
+$('orders-prev').addEventListener('click',()=>action(async()=>{orderOffset=Math.max(0,orderOffset-25);await load({reusePage:true});}));
+$('orders-next').addEventListener('click',()=>action(async()=>{if(nextOrderOffset===null)return;orderOffset=nextOrderOffset;await load({reusePage:true});}));

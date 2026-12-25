@@ -12,6 +12,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh01
+          sparse-checkout-cone-mode: true
       - name: Archive and verify existing qualification only
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,7 +47,7 @@ jobs:
           print('All 8 internal checksums and exact artifact identity verified')
           PY
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/51738672735" > "$dest/run.json"
-          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/159944221212/logs" > "$dest/job.log"
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/159944221212/logs" > "$dest/job.log"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$dest"

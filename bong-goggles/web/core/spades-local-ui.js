@@ -18,18 +18,20 @@ export function mountSpadesLocal(root,w=window){
  };
  const refresh=(event='none')=>binding.update(view(event));
  function play(command){
-  const before=session.project(0),count=before.active?.tricks.length??0;
+  if(command.type!=='play'){session.act(command);return;}
+  const before=session.project(0),count=before.active.tricks.length;
   session.act(command);
-  if(command.type!=='play')return;
   const after=session.project(0),tricks=after.active?.tricks??after.lastReview?.tricks??[];
   if(tricks.length!==count+1)return;
   const t=tricks.at(-1);
-  hold={winner:t.winner,trick:t.plays.map(p=>({seat:p.seat,card:face(p.card)})),until:w.performance.now()+TRICK_HOLD_MS};
+  hold={winner:t.winner,trick:t.plays.map(p=>({seat:p.seat,card:face(p.card)})),until:null};
  }
  function schedule(){
   cancel();if(!alive||!session)return;
   if(hold){
    const generation=epoch;
+   // Start the hold clock after the completed-trick view has been rendered.
+   if(hold.until===null){timer=w.setTimeout(()=>{timer=null;if(!alive||generation!==epoch)return;hold.until=w.performance.now()+TRICK_HOLD_MS;schedule();},0);return;}
    timer=w.setTimeout(()=>{timer=null;if(!alive||generation!==epoch)return;hold=null;refresh();schedule();},Math.max(0,Math.ceil(hold.until-w.performance.now())));
    return;
   }

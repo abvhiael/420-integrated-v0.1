@@ -1,10 +1,10 @@
 import {Interface,keccak256,toUtf8Bytes} from 'ethers';
 import {authorityLinks,canonicalVersionResult,validateCanonicalBindings} from '../../src/authority-spec.mjs';
 export const writeABIs={
-  MerchantRegistry420:['function register(bytes32,bytes32,bytes32,address)'],
+  MerchantRegistry420:['function register(bytes32,bytes32,bytes32,address)','function proposeController(bytes32,address,uint64)', 'function acceptController(bytes32,address,uint64)', 'function schedulePayoutChecked(bytes32,address,bytes32,uint64,uint32,uint64)'],
   ListingRegistry420:['function createListing(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)','function reviseListing(bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)']
 };
-export const stateABIs={MerchantRegistry420:['function merchants(bytes32) view returns(address controller,bytes32 profileId,bytes32 metadataHash,uint8 status,bool active,uint32 payoutVersion)'],ListingRegistry420:['function getListing(bytes32) view returns(tuple(address seller,bytes32 sellerProfileId,bytes32 itemClass,bytes32 assetRef,bytes32 metadataHash,bytes32 policyId,bytes32 saleMechanism,bytes32 settlementAdapterId,address quoteAsset,uint256 unitPrice,uint256 quantity,uint64 expiresAt,uint32 revision,bool active))']};
+export const stateABIs={MerchantRegistry420:['function merchants(bytes32) view returns(address controller,bytes32 profileId,bytes32 metadataHash,uint8 status,bool active,uint32 payoutVersion)','function pendingController(bytes32) view returns(address)', 'function controllerGeneration(bytes32) view returns(uint64)'],ListingRegistry420:['function getListing(bytes32) view returns(tuple(address seller,bytes32 sellerProfileId,bytes32 itemClass,bytes32 assetRef,bytes32 metadataHash,bytes32 policyId,bytes32 saleMechanism,bytes32 settlementAdapterId,address quoteAsset,uint256 unitPrice,uint256 quantity,uint64 expiresAt,uint32 revision,bool active))']};
 const registryABI=new Interface(['function component(bytes32) view returns(tuple(bytes32 componentId,address implementation,bytes32 runtimeCodeHash,tuple(uint16 major,uint16 minor,uint16 patch) version,uint8 lifecycle))','function isActive(bytes32) view returns(bool)']);
 const versionABI=new Interface(['function protocolVersion() view returns(uint32)']);
 const fail=code=>{throw new Error(code);};
@@ -189,6 +189,17 @@ export class WalletSession {
       const state=new Interface(stateABIs[intent.contract]),getter=intent.contract==='MerchantRegistry420'?'merchants':'getListing';
       const row=state.decodeFunctionResult(getter,await this.provider.request({method:'eth_call',params:[{to:binding.address,data:state.encodeFunctionData(getter,[intent.args[0]])},checked.tag]}));
       if(intent.method==='register'){if(row.controller.toLowerCase()!=='0x0000000000000000000000000000000000000000')fail('Merchant identity changed after review.');}
+      else if(intent.contract==='MerchantRegistry420'){
+        if(!row.active)fail('Merchant inactive.');
+        const read=async method=>state.decodeFunctionResult(method,await this.provider.request({method:'eth_call',params:[{to:binding.address,data:state.encodeFunctionData(method,[intent.args[0]])},checked.tag]}))[0];
+        const generation=await read('controllerGeneration');
+        const expected=intent.args[intent.method==='schedulePayoutChecked'?5:2];
+        if(generation.toString()!==String(expected))fail('Merchant controller generation changed.');
+        if(intent.method==='acceptController'){
+          if(row.controller.toLowerCase()!==String(intent.args[1]).toLowerCase()||(await read('pendingController')).toLowerCase()!==checked.address)fail('Controller transfer changed.');
+        }else if(row.controller.toLowerCase()!==checked.address)fail('Merchant controller changed.');
+        if(intent.method==='schedulePayoutChecked'&&Number(row.payoutVersion)!==Number(intent.args[4]))fail('Payout version changed.');
+      }
       else {const listing=row[0];if(intent.method==='createListing'){if(listing.seller.toLowerCase()!=='0x0000000000000000000000000000000000000000')fail('Listing was created after review.');}else if(listing.seller.toLowerCase()!==checked.address||Number(listing.revision)+1!==plan.revision||listing.quantity.toString()!==String(intent.args[7]))fail('Listing revision or seller changed after review.');}
       await this.provider.request({method:'eth_call',params:[tx,checked.tag]});
       if(checked.epoch!==this.epoch||plan.expiresAt<=this.now())fail('Transaction plan expired or Wallet changed.');

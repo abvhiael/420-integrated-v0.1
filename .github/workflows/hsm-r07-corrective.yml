@@ -1,0 +1,58 @@
+name: HSM-R07 corrective storefront and ABI qualification
+on:
+  push:
+    branches: ['implementation/hsm-r07-merchant-storefront']
+    paths: ['.github/workflows/hsm-r07-corrective.yml']
+permissions:
+  contents: read
+jobs:
+  storefront-corrective:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Candidate and retained contract/dependency provenance
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r07-corrective
+          git rev-parse HEAD > artifacts/hsm-r07-corrective/qualified-candidate.txt
+          git diff --check 28d4b00f8fb3a825e118c0857dae358332fbed96 HEAD
+          git diff --exit-code 28d4b00f8fb3a825e118c0857dae358332fbed96 HEAD -- contracts commerce/package.json commerce/package-lock.json commerce/web/package.json commerce/web/package-lock.json packages/420-sdk/package.json packages/420-sdk/package-lock.json
+          npm ci --prefix commerce
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Corrected compiled ABI checks
+        run: |
+          set -euo pipefail
+          python3 scripts/commerce/qualify-hsm-r07-abi.py 2>&1 | tee artifacts/hsm-r07-corrective/abi.log
+      - name: Changed service and credential regressions plus previously unexecuted SDK
+        run: |
+          set -euo pipefail
+          (cd commerce && npm run check && npm run lint && node --test test/builder.test.mjs test/service.test.mjs test/http-sdk.test.mjs test/com6d-identity-names.test.mjs) 2>&1 | tee artifacts/hsm-r07-corrective/backend.log
+          (cd packages/420-sdk && node --test test/commerce-sdk.test.mjs) 2>&1 | tee artifacts/hsm-r07-corrective/sdk.log
+      - name: Previously unexecuted Wallet and Chromium qualification
+        run: |
+          set -euo pipefail
+          (cd commerce/web && npm run lint && node --test test/wallet.test.mjs test/public.test.mjs && npm run build && npx playwright install --with-deps chromium && node test/browser.mjs) 2>&1 | tee artifacts/hsm-r07-corrective/browser.log
+      - name: Incremental changed-source secret scan
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --log-opts="28d4b00f8fb3a825e118c0857dae358332fbed96..HEAD" --report-format json --report-path artifacts/hsm-r07-corrective/secrets.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r07-corrective-${{ github.sha }}
+          path: artifacts/hsm-r07-corrective

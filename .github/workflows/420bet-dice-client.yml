@@ -9,6 +9,8 @@ on:
       - '!contracts/src/market/OrderRegistry420.sol'
       - '!contracts/src/market/ListingRegistry420.sol'
       - '!contracts/src/market/InventoryReservation420.sol'
+      # Merchant authority is outside the Dice deployment graph.
+      - '!contracts/src/pay/MerchantRegistry420.sol'
       # Original-work admission and creator reward pool are outside the Dice deployment graph.
       - '!contracts/src/rewards/OriginalWorkAdmission420.sol'
       - '!contracts/src/rewards/RewardPool420.sol'
@@ -24,6 +26,8 @@ on:
       - '!contracts/src/market/OrderRegistry420.sol'
       - '!contracts/src/market/ListingRegistry420.sol'
       - '!contracts/src/market/InventoryReservation420.sol'
+      # Merchant authority is outside the Dice deployment graph.
+      - '!contracts/src/pay/MerchantRegistry420.sol'
       # Original-work admission and creator reward pool are outside the Dice deployment graph.
       - '!contracts/src/rewards/OriginalWorkAdmission420.sol'
       - '!contracts/src/rewards/RewardPool420.sol'
@@ -38,28 +42,34 @@ permissions:
   contents: read
 
 jobs:
+  hsm-r07-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r07-merchant-storefront') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R07:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r07-closeout-scope.yml
   sb17-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))
+    needs: [hsm-r07-scope]
+    if: always() && !cancelled() && (needs.hsm-r07-scope.result == 'skipped' || (needs.hsm-r07-scope.result == 'success' && needs.hsm-r07-scope.outputs.isolated != 'true')) && (((github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))))
     permissions:
       contents: read
     uses: ./.github/workflows/sb17-closeout-scope.yml
   hsm-r04-scope:
-    needs: [sb17-scope]
-    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    needs: [sb17-scope, hsm-r07-scope]
+    if: always() && !cancelled() && (needs.hsm-r07-scope.result == 'skipped' || (needs.hsm-r07-scope.result == 'success' && needs.hsm-r07-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')))
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r04-closeout-scope.yml
   hsm-r03-scope:
-    needs: [sb17-scope]
-    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main')))
+    needs: [sb17-scope, hsm-r07-scope]
+    if: always() && !cancelled() && (needs.hsm-r07-scope.result == 'skipped' || (needs.hsm-r07-scope.result == 'success' && needs.hsm-r07-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))))
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   hsm-r04-dice-scope:
-    needs: [sb17-scope]
-    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && (github.event_name == 'push' && github.ref == 'refs/heads/implementation/hsm-r04-payment')
+    needs: [sb17-scope, hsm-r07-scope]
+    if: always() && !cancelled() && (needs.hsm-r07-scope.result == 'skipped' || (needs.hsm-r07-scope.result == 'success' && needs.hsm-r07-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && (github.event_name == 'push' && github.ref == 'refs/heads/implementation/hsm-r04-payment'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     outputs:
@@ -98,14 +108,14 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(isolated).lower()+'\n')
           PY
   content-scope:
-    needs: [hsm-r03-scope, hsm-r04-dice-scope, hsm-r04-scope, sb17-scope]
-    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r04-dice-scope.outputs.isolated != 'true'))
+    needs: [hsm-r03-scope, hsm-r04-dice-scope, hsm-r04-scope, sb17-scope, hsm-r07-scope]
+    if: always() && !cancelled() && (needs.hsm-r07-scope.result == 'skipped' || (needs.hsm-r07-scope.result == 'success' && needs.hsm-r07-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r04-dice-scope.outputs.isolated != 'true')))
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '346293331'
   typecheck:
-    needs: content-scope
-    if: needs.content-scope.outputs.required != 'false'
+    needs: [content-scope, hsm-r07-scope]
+    if: always() && !cancelled() && (needs.hsm-r07-scope.result == 'skipped' || (needs.hsm-r07-scope.result == 'success' && needs.hsm-r07-scope.outputs.isolated != 'true')) && (needs.content-scope.result == 'success' && (needs.content-scope.outputs.required != 'false'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -26,3 +26,12 @@ test('merchant SDK validates registration target/controller/payout/expiry and fo
   }});
   assert.equal((await sdk.registrationPlan(change)).intent.target,address);for(const reason of ['target','controller','payout','expiry','finality','data']){tamper=reason;await assert.rejects(()=>sdk.registrationPlan(change),e=>e.code==='invalid_transaction_plan');}
 });
+
+test('HSM-R07 SDK canonical rotation and payout encoders pin independently reviewed static ABI words',()=>{
+  const id='0x'+'1'.repeat(64),address='0x'+'2'.repeat(40),zero='0x'+'0'.repeat(64);
+  const proposal=encodeCommerceMerchantTransaction420('proposeController',[id,address,'7']);
+  assert.equal(proposal,'0x9b2d65b3'+id.slice(2)+address.slice(2).padStart(64,'0')+'7'.padStart(64,'0'));
+  assert.equal(encodeCommerceMerchantTransaction420('acceptController',[id,address,'7']).slice(0,10),'0x173cc46d');
+  assert.equal(encodeCommerceMerchantTransaction420('schedulePayoutChecked',[id,address,zero,3600,3,'7']).slice(0,10),'0x5af9d757');
+  assert.throws(()=>encodeCommerceMerchantTransaction420('proposeController',[id,address,'18446744073709551616']));
+});

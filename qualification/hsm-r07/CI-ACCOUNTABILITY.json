@@ -1,0 +1,84 @@
+{
+  "archive_run": 51814661206,
+  "owner_guards": [
+    "420arbitration-consumers",
+    "420arbitration-pre10-whole-stack",
+    "420bet-dice-client",
+    "420bet-dice-level1",
+    "420bet-poker-ws7-consolidated-adversarial",
+    "420token-deployment",
+    "commerce-security-readiness",
+    "compute-developer",
+    "contracts-hardening",
+    "developer-hub",
+    "docs-qualify",
+    "pay-ecosystem",
+    "pay-invoice-builder",
+    "pay-merchant-business",
+    "pay-native-checkout",
+    "registry-reg-audit-3",
+    "registry-reg-audit-6",
+    "resource-8a2-artifact-reconciliation",
+    "resource-8a8-capacity-manifest",
+    "resource-protocol-audit",
+    "stake-audit-6"
+  ],
+  "records": [
+    {
+      "artifact": 17836820224,
+      "disposition": "PASS",
+      "job": 159994645536,
+      "member_count": 2,
+      "name": "contract",
+      "original_conclusion": "success",
+      "qualified_sha": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+      "run": 51754438935,
+      "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e"
+    },
+    {
+      "artifact": 17836253468,
+      "disposition": "FAIL_MISSING_ABI_ARTIFACTS_CORRECTED",
+      "job": 159994645886,
+      "member_count": 3,
+      "name": "original-storefront",
+      "original_conclusion": "failure",
+      "qualified_sha": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+      "run": 51754438935,
+      "sha256": "779db8f62c355d9ef74f2e21c5deab9210deae8158a98d6717ec59f6d1fa7e84"
+    },
+    {
+      "artifact": 17836790840,
+      "disposition": "PASS",
+      "job": 159994645813,
+      "member_count": 3,
+      "name": "security",
+      "original_conclusion": "success",
+      "qualified_sha": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+      "run": 51754438935,
+      "sha256": "493b2b669788f62809c18f6325ac34cd5395744c6980faadec6f85fccbcfc4fa"
+    },
+    {
+      "artifact": 17836329313,
+      "disposition": "PASS",
+      "job": 159996959687,
+      "member_count": 6,
+      "name": "corrective",
+      "original_conclusion": "success",
+      "qualified_sha": "f61b770b7727df0edd52ae1ceb5e348f465fbe3e",
+      "run": 51755130212,
+      "sha256": "3504fb8d9a8b47bc1aa1377232f5b7d807b49db5f1874a88ff5acc22b9e81e81"
+    },
+    {
+      "artifact": 17835928715,
+      "disposition": "PASS",
+      "job": 159997608862,
+      "member_count": 7,
+      "name": "v4",
+      "original_conclusion": "success",
+      "qualified_sha": "38bfac30e53707ee34808cd80fae1c2d27ee99f7",
+      "run": 51755320597,
+      "sha256": "7289f7ab6a9617355a44d3c3ecf52b75b390582f1a6f08cb50a45be85819845f"
+    }
+  ],
+  "scope": "One initial scoped run, one corrective storefront run, one local resident materialization, one directly affected registry authority test retained from run 51756490015; no full unrelated qualification. Original 142 contract passes retained; unchanged dependency manifests and lockfiles reuse R06 audits. Exact-source owner guards prevent redundant broad PR/main suites; ordinary other-branch conditions preserved. External checks and protected branch rules are not bypassed."
+}

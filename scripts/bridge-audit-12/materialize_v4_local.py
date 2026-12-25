@@ -79,6 +79,11 @@ def compare_runtime(name, artifact, prior, observed, old_hash, new_hash):
 
 # Exact HSM-R04 qualified source candidate, not a mutable branch or live release approval.
 APPROVED_SOURCE_REVISION = "c632e6600926064561e7894909ed6806c52c5e15"
+# R07 changes the merchant registry only. Keep the original approved closure for
+# every other source, including all historical V3 and unsigned V4 authority inputs.
+MERCHANT_SOURCE_REVISION = "28d4b00f8fb3a825e118c0857dae358332fbed96"
+MERCHANT_SOURCE_PATH = "contracts/src/pay/MerchantRegistry420.sol"
+
 
 @functools.lru_cache(maxsize=None)
 def git_source(revision, path):
@@ -118,7 +123,7 @@ def reconcile_closure(name, source_path, old_manifest, previous_code, current_co
     historical_revision = old_manifest["retained_rehearsal"]["head"]
     historical = dependency_closure(source_path, lambda path: git_source(historical_revision,path))
     current = dependency_closure(source_path, lambda path: (ROOT/path).read_bytes())
-    approved = dependency_closure(source_path, lambda path: git_source(APPROVED_SOURCE_REVISION,path))
+    approved = dependency_closure(source_path, lambda path: git_source(MERCHANT_SOURCE_REVISION if path == MERCHANT_SOURCE_PATH else APPROVED_SOURCE_REVISION,path))
     require(current == approved, name + ": source closure differs from pinned qualified revision")
     for path, digest in historical.items():
         retained_digest = old_manifest["pay_swap_source_sha256"].get(path)
@@ -133,7 +138,7 @@ def reconcile_closure(name, source_path, old_manifest, previous_code, current_co
     require(changes or executable_equal, name + ": unexplained historical executable drift with unchanged dependency closure")
     classification = ("IDENTICAL" if executable_equal and metadata_equal else
                       "METADATA_ONLY" if executable_equal else "REVISED_QUALIFIED_SOURCE_CLOSURE")
-    return {"historical_revision":historical_revision,"approved_current_revision":APPROVED_SOURCE_REVISION,
+    return {"historical_revision":historical_revision,"approved_current_revision":APPROVED_SOURCE_REVISION,"approved_source_overrides":{MERCHANT_SOURCE_PATH:MERCHANT_SOURCE_REVISION} if MERCHANT_SOURCE_PATH in current else {},
             "historical_dependency_sha256":historical,"current_dependency_sha256":current,
             "dependency_changes":changes,"classification":classification,
             "historical_executable_sha256":hashlib.sha256(old_executable).hexdigest(),
@@ -222,7 +227,7 @@ def run(package, output, anvil):
             require(hashlib.sha256(historical_bytes).hexdigest() == historical_source, name + ": historical source provenance mismatch")
             current_blob = subprocess.check_output(["git","hash-object",source_path],cwd=ROOT,text=True).strip()
             approved_changes = {
-                "MerchantRegistry420":"2a060d3f164de076470a1765a3a81a511b92626d",
+                "MerchantRegistry420":"2df858b842b2d4f14cad11d413ccfd36c19e1edb",
                 "InvoiceRegistry420":"4447b850a8d5cd4b3cce387bc488d562f48b8acc",
                 "PaymentRegistry420":"a01957a802f4ef3e1588042c6a1bf01d3e84b378",
                 "PaymentRouter420":"4cc4841a9fe792bf64440e92d294ef7700e1f71f",

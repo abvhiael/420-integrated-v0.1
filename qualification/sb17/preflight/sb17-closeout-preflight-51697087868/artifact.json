@@ -1,0 +1,20 @@
+{
+  "id": 17812169652,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgxMjE2OTY1Mg==",
+  "name": "sb17-closeout-preflight",
+  "size_in_bytes": 357,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17812169652",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17812169652/zip",
+  "expired": false,
+  "digest": "sha256:96773aba92436ce167e5db5607dc8a1a72f25ab0975d25421ab537561736f942",
+  "created_at": "2026-12-25T00:52:30Z",
+  "updated_at": "2026-12-25T00:52:30Z",
+  "expires_at": "2027-01-01T00:51:21Z",
+  "workflow_run": {
+    "id": 51697087868,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb17",
+    "head_sha": "b7e383780cd3c53c8b530012b0260a4604303ee3"
+  }
+}

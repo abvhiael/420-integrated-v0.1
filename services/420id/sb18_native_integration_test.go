@@ -72,12 +72,23 @@ func TestSB18ActualNativeSessionUploadAndPush(t *testing.T){
  a,b:=signIn(aSource),signIn(bSource);av,bv:=status(a),status(b)
  if av["app"]!=sb.AppID||av["authenticated"]!=true||av["financialAuthority"]!=false||av["subject"]==bv["subject"]{t.Fatal("wrong native session projection",av,bv)}
  for i,c:=range []*http.Cookie{a,b}{want(js("PUT","/api/v1/me",c,sb.Input{Handle:fmt.Sprintf("sb18_%d_%s",i,strings.ReplaceAll(id,"-","")[:16]),DisplayName:"Native fixture",Classification:"personal"}),200)}
+ // Verify attack attempts against the real handler, not an isolated mock.
+ want(call("PUT","/api/v1/me",a,[]byte(`{"handle":"sb19_attack","Handle":"override"}`),"application/json",""),400)
+ want(call("PUT","/api/v1/me",a,[]byte(`{"subject":"`+bv["subject"].(string)+`","handle":"sb19_attack"}`),"application/json",""),400)
+ req:=httptest.NewRequest("PUT",sb.Origin+"/api/v1/me",strings.NewReader("{}"));req.AddCookie(a);req.Header.Set("Origin","https://evil.example");req.Header.Set("Content-Type","application/json");denied:=httptest.NewRecorder();h.ServeHTTP(denied,req);want(denied,401)
+ req=httptest.NewRequest("GET",sb.Origin+"/api/v1/me",nil);req.AddCookie(a);req.AddCookie(b);denied=httptest.NewRecorder();h.ServeHTTP(denied,req);want(denied,401)
+ want(call("GET","/api/v1/profiles/%27%20OR%201%3D1",a,nil,"",""),403)
  transfer:=func(raw []byte,mime,kind,captions string)string{
   vid,_:=newID();upload,_:=newID();path:="/api/v1/visual/uploads/"+upload
   want(js("POST","/api/v1/visual/commands",a,map[string]any{"action":"create","id":vid,"kind":kind,"audience":"private"}),200)
   want(js("POST","/api/v1/visual/commands",a,map[string]any{"action":"upload","id":upload,"visual":vid,"slot":1,"mime":mime,"total":len(raw),"sha256":fmt.Sprintf("%x",sha256.Sum256(raw)),"alt":"Native media fixture","captions":captions}),200)
   n:=min(524288,len(raw));want(call("PUT",path,a,raw[:n],"application/octet-stream","0"),200)
   want(call("PUT",path,a,raw[:n],"application/octet-stream","0"),200)
+  bad:=append([]byte(nil),raw[:n]...);bad[0]^=255
+  want(call("PUT",path,a,bad,"application/octet-stream","0"),409)
+  want(call("PUT",path,a,raw[:1],"application/octet-stream",fmt.Sprint(len(raw)+1)),409)
+  want(call("PUT",path,b,raw[:1],"application/octet-stream","0"),404)
+  want(js("POST","/api/v1/visual/commands",b,map[string]any{"action":"publish","visual":vid}),404)
   want(call("GET",path,b,nil,"",""),404)
   // Recreate the gateway and actual ShutterBud handler against the same DB.
   g,e=gateway.New(cfg);if e!=nil{t.Fatal(e)};h,e=sb.New(ctx,runtime,g);if e!=nil{t.Fatal(e)}

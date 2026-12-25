@@ -153,6 +153,19 @@ contract ShutterBudCreatorRewards420Test {
         gate.setPaused(true);vm.prank(USER);gate.setConsent(OriginalWorkIds420.SB,false);
         uint256 prior=USER.balance;vm.prank(USER);distributor.claim(reward,USER);require(USER.balance-prior==0.001 ether);
     }
+    function testSB19RejectedReviewAndDuplicateAccrualPreserveLiability() public {
+        bytes32 id=keccak256("SB19 reviewed source");bytes32 fp=keccak256("SB19 fingerprint");
+        vm.expectRevert();adapter.submit(id);
+        _photo(id,fp,USER);vm.expectRevert();vm.prank(USER2);adapter.submit(id);
+        require(!gate.spentFingerprint(fp)&&pool.reserved(campaign)==0);
+        (bytes32 con,bytes32 reward)=_submit(id);
+        vm.expectRevert();distributor.accrue(campaign,con);
+        vm.expectRevert();vm.prank(USER2);distributor.claim(reward,USER2);
+        require(pool.reserved(campaign)==0.001 ether&&pool.available(campaign)==0.049 ether);
+        vm.prank(USER);distributor.claim(reward,USER);
+        vm.expectRevert();vm.prank(USER);distributor.claim(reward,USER);
+        require(pool.reserved(campaign)==0&&pool.funded(campaign)==0.049 ether);
+    }
     function testFuzzSB10CrossCampaignReplay(bytes32 source,bytes32 fingerprint) public {
         if(source==0||fingerprint==0||fingerprint==keccak256("historic"))return;
         _photo(source,fingerprint,USER);(bytes32 con,bytes32 reward)=_submit(source);

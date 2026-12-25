@@ -142,6 +142,7 @@ func scanUpload(s interface{Scan(...any)error})(uploadState,error){var u uploadS
 const uploadJoin=" FROM shutterbud.visual_uploads u JOIN shutterbud.visuals v ON v.id=u.visual_id WHERE u.id=$1 AND v.owner=$2 AND v.state='draft' AND (u.state='complete' OR u.updated_at>clock_timestamp()-interval '24 hours')"
 func loadUpload(ctx context.Context,db interface{QueryRowContext(context.Context,string,...any)*sql.Row},id,actor string)(uploadState,error){return scanUpload(db.QueryRowContext(ctx,"SELECT "+uploadProjection+uploadJoin,id,actor))}
 func (h *Handler) putVisualChunk(w http.ResponseWriter,r *http.Request,ctx context.Context,actor,id string){
+ if len(r.Header.Values("Upload-Offset"))!=1||len(r.Header.Values("Content-Type"))!=1||len(r.Header.Values("Content-Encoding"))!=0{deny(w,400);return}
  off,e:=strconv.Atoi(r.Header.Get("Upload-Offset"));if e!=nil||off<0||strconv.Itoa(off)!=r.Header.Get("Upload-Offset")||r.Header.Get("Content-Type")!="application/octet-stream"||r.Header.Get("Content-Encoding")!=""{deny(w,400);return}
  b,e:=io.ReadAll(io.LimitReader(r.Body,visualChunk+1));if e!=nil||len(b)==0||len(b)>visualChunk{deny(w,400);return}
  tx,e:=socialTx(ctx,h.db);if e!=nil{dbError(w,e);return};defer tx.Rollback()

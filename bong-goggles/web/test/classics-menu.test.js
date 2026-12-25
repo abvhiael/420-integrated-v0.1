@@ -172,22 +172,22 @@ test('Main Classics use their own approved catalogue artwork without changing li
  }
 });
 
- test('Catalogue housekeeping: three groups, additions planned, retired routes removed',()=>{
+test('Catalogue housekeeping: three groups, additions planned, retired routes removed',()=>{
  const expected={main:['cribbage','labyrinth-cribbage','chess','scrabble','checkers','backgammon','dominoes','crazy-eights','euchre','rollin-stoned','go-fish','hearts','go','mahjong','spades','canasta','rummy','baccarat','parcheesi','battleship','othello','clue','risk'],canadian:['500','tarabish','45s','120s','hola','rook','nines','kaiser'],originals:['cross-country-chaos','asshole','potopoly','a-buds-life']};
  assert.deepEqual(Object.fromEntries(CLASSIC_COLLECTIONS.map(g=>[g.id,g.games.map(x=>x.id)])),expected);
  const html=renderGameCatalogue();
- const sections=[...html.matchAll(/<section class="games-catalogue__section" id="([^"]+)"[\\s\\S]*?<\\/section>/g)];
+ const sections=[...html.matchAll(/<section class="games-catalogue__section" id="([^"]+)"[\s\S]*?<\/section>/g)];
  assert.deepEqual(sections.map(x=>x[1]),['main-classics','canadian-classics','other-games']);
  for(const [i,g] of Object.keys(expected).entries()){
-  const links=[...sections[i][0].matchAll(/href="\\/games\\/([^"/]+)" data-route="classic-game"/g)].map(x=>x[1]);
+  const links=[...sections[i][0].matchAll(/href="\/games\/([^"/]+)" data-route="classic-game"/g)].map(x=>x[1]);
   assert.deepEqual(links,expected[g]);
  }
  for(const id of ['rummy','baccarat','parcheesi','battleship','othello','clue','risk','potopoly','a-buds-life']){
   assert.equal(classicGameById(id).status,'planned');
   const route=resolveRoute('/games/'+id);
   assert.equal(route.id,'classic-game');assert.equal(route.requiresSession,false);
-  const tile=html.match(/<article class="games-catalogue__tile">[\\s\\S]*?<\\/article>/g).find(x=>x.includes('href="/games/'+id+'"'));
-  assert.match(tile,/Planned — not yet playable/);assert.doesNotMatch(tile,/href="[^"]*\\/play/);
+  const tile=html.match(/<article class="games-catalogue__tile">[\s\S]*?<\/article>/g).find(x=>x.includes('href="/games/'+id+'"'));
+  assert.match(tile,/Planned — not yet playable/);assert.doesNotMatch(tile,/href="[^"]*\/play/);
  }
  for(const id of ['deux-cents','five-dice-one','five-dice-six']){assert.equal(classicGameById(id),null);assert.equal(resolveRoute('/games/'+id).id,'not-found');assert.ok(!html.includes('/games/'+id));}
  assert.equal(CLASSIC_ROADMAP.find(x=>x.id==='500').milestone,'BC-16');

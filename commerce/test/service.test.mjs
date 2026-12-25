@@ -165,3 +165,23 @@ test('HSM-R08 buyer cancellation is buyer-only, zero-value and guarded by curren
  await rejects(()=>f.service.customerOrderAction(buyer.address,attempt.attemptId,'completeOrder'),'order_action_ineligible');
  order.status='5';await rejects(()=>f.service.customerOrderAction(buyer.address,attempt.attemptId,'cancelOrder'),'order_action_ineligible');
 });
+
+test('HSM-R08 public ordering, release-only taxonomy, canonical variant projection and stock',async t=>{
+ const f=setup();t.after(()=>f.close());const {store,product,listing}=await published(f);
+ const taxonomy='a'.repeat(64);f.service.reconcileTaxonomy([{id:taxonomy,slug:'goods',order:0}]);const category=await f.service.category(seller.address,store.store_id,{slug:'goods-menu',order:0,visibility:'public',globalTaxonomy:taxonomy});
+ const draft=await f.service.product(seller.address,store.store_id,{sku:'AAA',description:'A second product',media:[],category:category.category_id,publishState:'draft'});
+ f.listings.set(b32(3),{...listing,metadataHash:draft.metadata_hash});
+ await f.service.product(seller.address,store.store_id,{id:draft.product_id,version:1,sku:'AAA',description:'A second product',media:[],category:category.category_id,publishState:'published',listingId:b32(3),revision:1});
+ assert.equal(f.service.search({category:taxonomy}).items.length,0);
+ await f.service.updateStore(seller.address,store.store_id,{version:2,slug:'test-store',status:'published'});
+ assert.equal(f.service.search({category:taxonomy}).items[0].sku,'AAA');
+ assert.deepEqual(f.service.search({sort:'name'}).items.map(p=>p.sku),['AAA','PRODUCT']);
+ assert.deepEqual(f.service.search({sort:'name-desc'}).items.map(p=>p.sku),['PRODUCT','AAA']);
+ assert.throws(()=>f.service.search({sort:'DROP TABLE'}),e=>e.code==='invalid_sort');
+ f.listings.set(b32(4),{...listing});const variant=await f.service.variant(seller.address,store.store_id,product.product_id,{options:{size:'large'},sku:'L',listingId:b32(4)});
+ f.db.run('INSERT INTO catalogue_projection VALUES(?,?,?,?,?)',b32(4),JSON.stringify(listing),b32(100),100,0);
+ assert.equal(f.service.search({productId:product.product_id}).items[0].variants.length,0);
+ f.db.run('UPDATE catalogue_projection SET finalized=1 WHERE listing_id=?',b32(4));
+ assert.equal(f.service.search({productId:product.product_id}).items[0].variants[0].sku,'L');
+ assert.equal((await f.service.availability(product.product_id,variant.variant_id)).listingId,b32(4));
+});

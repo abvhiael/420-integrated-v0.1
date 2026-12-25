@@ -42,7 +42,7 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
       else if(path==='/v1/storefronts'&&method==='GET')data=service.publicStores(pagination());
       else if(path==='/v1/search'&&method==='GET')data=service.search(pagination());
       else if(path==='/v1/categories'&&method==='GET'){keys(query,[]);data=service.globalCategories();}
-      else if(/^\/v1\/products\/[a-f0-9]{64}\/availability$/.test(path)&&method==='GET'){keys(query,[]);data=await service.availability(path.split('/')[3]);}
+      else if(/^\/v1\/products\/[a-f0-9]{64}\/availability$/.test(path)&&method==='GET'){keys(query,['variantId']);data=await service.availability(path.split('/')[3],query.variantId??null);}
       else if(/^\/v1\/storefronts\/[^/]+$/.test(path)&&method==='GET'){keys(query,[]);data=service.publicStore(path.split('/').at(-1));}
       else if(/^\/v1\/products\/[^/]+$/.test(path)&&method==='GET'){keys(query,[]);data=service.search({productId:path.split('/').at(-1)});requireThat(data.items.length,'not_found',404);}
       else if(/^\/v1\/media\/[^/]+$/.test(path)&&method==='GET'){keys(query,[]);const media=service.publicMedia(path.split('/').at(-1));res.writeHead(200,{...headers,'Content-Type':media.content_type});res.end(Buffer.from(media.content));return;}
@@ -86,6 +86,7 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
           else throw new Fault('not_found',404);
         } else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/products\/[a-f0-9]{64}\/variants$/.test(path)&&method==='POST')data=await service.variant(actor,storeId,parts[6],input);
         else if(path==='/v1/carts'&&method==='POST')data=service.cart(actor,input);
+        else if(path==='/v1/carts'&&method==='GET')data=service.customerCarts(actor);
         else if(/^\/v1\/carts\/[a-f0-9]{64}$/.test(path)&&method==='GET')data=service.customerCart(actor,parts[3]);
         else if(path==='/v1/checkout/history'&&method==='GET')data=service.customerOrders(actor,{offset:query.offset===undefined?0:pageInteger(query.offset,0,100000),limit:query.limit===undefined?20:pageInteger(query.limit,1,50)});
         else if(/^\/v1\/checkout\/[a-f0-9]{64}\/resume$/.test(path)&&method==='POST'){keys(input,[]);data=await service.resumeCustomerOrder(actor,parts[3]);}

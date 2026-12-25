@@ -270,18 +270,27 @@ export class CommerceService {
       this.db.audit('approved-configuration',null,'taxonomy_reconcile',hash(JSON.stringify(items)),this.now());
     });
   }
-  async availability(productId) {
+  async availability(productId,variantId=null) {
     const row=this.db.get("SELECT p.* FROM products p JOIN stores s ON s.store_id=p.store_id WHERE p.product_id=? AND p.publish_state='published' AND s.status='published'",objectID(productId));requireThat(row,'not_found',404);
-    const source=await this.source(),merchant=await source.merchant(this.store(row.store_id).merchant_id),listing=await source.listing(row.canonical_listing_id);
-    requireThat(merchant.active&&listing&&listing.active&&wallet(listing.seller)===wallet(merchant.controller)&&Number(listing.revision)===row.listing_revision&&listing.metadataHash===row.metadata_hash&&listing.policyActive&&listing.adapterActive&&(listing.expiresAt==='0'||BigInt(listing.expiresAt)>BigInt(Math.floor(this.now()/1000))),'listing_unavailable',409);
-    return {listingId:row.canonical_listing_id,revision:row.listing_revision,available:listing.available,inventory:listing.inventory??null,reservationRequired:true,authority:'Market.InventoryReservation420',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    const variant=variantId?this.db.get('SELECT canonical_listing_id FROM product_variants WHERE product_id=? AND variant_id=?',row.product_id,objectID(variantId)):null;
+    if(variantId)requireThat(variant?.canonical_listing_id,'not_found',404);
+    const listingId=variant?.canonical_listing_id??row.canonical_listing_id;
+    const source=await this.source(),merchant=await source.merchant(this.store(row.store_id).merchant_id),listing=await source.listing(listingId);
+    requireThat(merchant.active&&listing&&listing.active&&wallet(listing.seller)===wallet(merchant.controller)&&(variant?Number(listing.revision)>0:Number(listing.revision)===row.listing_revision)&&listing.metadataHash===row.metadata_hash&&listing.policyActive&&listing.adapterActive&&(listing.expiresAt==='0'||BigInt(listing.expiresAt)>BigInt(Math.floor(this.now()/1000))),'listing_unavailable',409);
+    return {listingId,revision:Number(listing.revision),available:listing.available,inventory:listing.inventory??null,reservationRequired:true,authority:'Market.InventoryReservation420',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }
   search({query='',storeId=null,category=null,offset=0,limit=20,productId=null,sort='default'}={}) {
     text(query,120); integer(offset,0,100000); integer(limit,1,100); if(storeId)objectID(storeId); if(category)objectID(category); if(productId)objectID(productId);
     requireThat(['default','name','name-desc'].includes(sort),'invalid_sort');
     const sortSql={default:'p.product_id',name:'p.sku COLLATE NOCASE ASC,p.product_id', 'name-desc':'p.sku COLLATE NOCASE DESC,p.product_id'}[sort];
-    const rows=this.db.all("SELECT p.product_id,p.store_id,p.sku,p.description,p.media_manifest,p.canonical_listing_id,p.listing_revision,p.metadata_hash,c.payload,c.block_number,c.block_hash,c.finalized FROM products p JOIN stores s ON s.store_id=p.store_id LEFT JOIN catalogue_projection c ON c.listing_id=p.canonical_listing_id WHERE p.publish_state='published' AND s.status='published' AND (? IS NULL OR p.store_id=?) AND (? IS NULL OR p.category_id=? OR EXISTS (SELECT 1 FROM store_categories k WHERE k.category_id=p.category_id AND k.store_id=p.store_id AND k.global_taxonomy_id=? AND k.visibility='public')) AND (? IS NULL OR p.product_id=?) AND instr(lower(p.sku||' '||p.description),lower(?))>0 ORDER BY "+sortSql+" LIMIT ? OFFSET ?",storeId,storeId,category,category,category,productId,productId,query,limit+1,offset);
-    const items=rows.map(row => { const {payload,...publicData}=row,listing=payload?JSON.parse(payload):null; return {...publicData,media:JSON.parse(row.media_manifest),listing:listing&&row.finalized===1&&listing.active!==false&&listing.metadataHash===row.metadata_hash&&Number(listing.revision)===row.listing_revision?listing:null,availability:'canonical_reservation_required',authoritative:false}; });
+    const rows=this.db.all("SELECT p.product_id,p.store_id,p.sku,p.description,p.media_manifest,p.canonical_listing_id,p.listing_revision,p.metadata_hash,c.payload,c.block_number,c.block_hash,c.finalized FROM products p JOIN stores s ON s.store_id=p.store_id JOIN store_releases r ON r.store_id=s.store_id AND r.version=(SELECT MAX(version) FROM store_releases WHERE store_id=s.store_id) LEFT JOIN catalogue_projection c ON c.listing_id=p.canonical_listing_id WHERE p.publish_state='published' AND s.status='published' AND (? IS NULL OR p.store_id=?) AND (? IS NULL OR EXISTS (SELECT 1 FROM json_each(r.categories) k WHERE json_extract(k.value,'$.category_id')=p.category_id AND (json_extract(k.value,'$.category_id')=? OR json_extract(k.value,'$.global_taxonomy_id')=?))) AND (? IS NULL OR p.product_id=?) AND instr(lower(p.sku||' '||p.description),lower(?))>0 ORDER BY "+sortSql+" LIMIT ? OFFSET ?",storeId,storeId,category,category,category,productId,productId,query,limit+1,offset);
+    const items=rows.map(row => {
+      const {payload,...publicData}=row,listing=payload?JSON.parse(payload):null;
+      const variants=this.db.all('SELECT v.variant_id,v.variant_sku,v.option_json,v.canonical_listing_id,c.payload,c.finalized FROM product_variants v JOIN catalogue_projection c ON c.listing_id=v.canonical_listing_id WHERE v.product_id=? AND c.finalized=1 ORDER BY v.variant_sku LIMIT 100',row.product_id).flatMap(v=>{
+        const projected=JSON.parse(v.payload);return projected.active!==false&&projected.metadataHash===row.metadata_hash&&Number(projected.revision)>0?[{variant_id:v.variant_id,sku:v.variant_sku,options:JSON.parse(v.option_json),listingId:v.canonical_listing_id,revision:Number(projected.revision),listing:projected}]:[];
+      });
+      return {...publicData,media:JSON.parse(row.media_manifest),variants,listing:listing&&row.finalized===1&&listing.active!==false&&listing.metadataHash===row.metadata_hash&&Number(listing.revision)===row.listing_revision?listing:null,availability:'canonical_reservation_required',authoritative:false};
+    });
     return this.page(items,offset,limit);
   }
   async draft(actor,storeId) {
@@ -312,7 +321,8 @@ export class CommerceService {
     });
   }
   ownCart(actor,cartId) { const cart=this.db.get('SELECT * FROM cart_sessions WHERE cart_id=? AND customer_scope=? AND expires_at>?',objectID(cartId),wallet(actor),this.now()); requireThat(cart,'cart_unavailable',404); return cart; }
-  cartView(cart) {return {...cart,lines:this.db.all('SELECT listing_id AS listingId,requested_revision AS revision,quantity FROM cart_lines WHERE cart_id=? ORDER BY listing_id',cart.cart_id),reserved:false};}
+  cartView(cart) {const lines=this.db.all('SELECT * FROM cart_lines WHERE cart_id=? ORDER BY listing_id',cart.cart_id);const requestHash=hash(JSON.stringify({cartVersion:cart.version,lines}));const prepared=Boolean(this.db.get('SELECT 1 FROM checkout_attempts WHERE cart_id=? AND customer_scope=? AND network_id=? AND request_hash=?',cart.cart_id,cart.customer_scope,this.chainId,requestHash));return {...cart,lines:lines.map(l=>({listingId:l.listing_id,revision:l.requested_revision,quantity:l.quantity})),prepared,reserved:false};}
+  customerCarts(actor) {actor=wallet(actor);return {items:this.db.all("SELECT c.* FROM cart_sessions c JOIN stores s ON s.store_id=c.store_id WHERE c.customer_scope=? AND c.expires_at>? AND s.status='published' ORDER BY c.rowid DESC LIMIT 20",actor,this.now()).map(c=>this.cartView(c)),authoritative:false};}
   customerCart(actor,cartId) {return this.cartView(this.ownCart(actor,cartId));}
   customerOrders(actor,{offset=0,limit=20}={}) {
     actor=wallet(actor);integer(offset,0,100000);integer(limit,1,50);
@@ -342,7 +352,7 @@ export class CommerceService {
     const keyed=old.length?old:previous();
     if(keyed.length)requireThat(keyed.every(a=>a.cart_id===cart.cart_id&&a.request_hash===requestHash),'idempotency_conflict',409);
     const reused=keyed.length?keyed:sameCart();
-    if(reused.length) { requireThat(reused.length===lines.length&&reused.every(a=>a.request_hash===requestHash&&a.expires_at>this.now()),'idempotency_conflict',409);return {attempts:reused.map(a=>this.orderPlan(source,a)),paid:false}; }
+    if(reused.length) { requireThat(reused.length===lines.length&&reused.every(a=>a.request_hash===requestHash&&a.expires_at>this.now()),'idempotency_conflict',409);for(const a of reused)requireThat(Number((await source.order(a.order_id)).status)===0,'checkout_already_started',409);return {attempts:reused.map(a=>this.orderPlan(source,a)),paid:false}; }
     this.mutate(actor,store.store_id,'checkout_prepare',cart.cart_id,()=>{
       requireThat(!sameCart().length,'cart_conflict',409);
       requireThat(this.db.get('SELECT version FROM cart_sessions WHERE cart_id=?',cart.cart_id).version===cart.version,'cart_conflict',409);

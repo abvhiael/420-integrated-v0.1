@@ -6,7 +6,7 @@ import {submitReviewedMarketOrder,submitCustomerOrderAction} from './buyer-order
 import {payNative420Invoice,reconcileNative420Payment,qualifiedSwapRoute} from './native-pay.js';
 const $=id=>document.getElementById(id);
 const add=(node,tag,value)=>{const el=document.createElement(tag);el.textContent=String(value??'');node.append(el);return el;};
-let sdk=null, wallet=null, lines=[],offset=0,attempts=[],page=[],busy=false,historyOffset=null,cartState=null;
+let sdk=null, wallet=null, lines=[],offset=0,attempts=[],page=[],busy=false,historyOffset=null,cartState=null,storeOffset=0;
 const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
 const chain=COMMERCE_CONFIG?.chainId??'1';
 const cartKey=account=>'hsm-r08:cart:'+chain+':'+(account??'anonymous');
@@ -16,7 +16,7 @@ const newCart=()=>({lines:[],clientId:randomId(),prepared:false});
 function loadCart(account){cartState=restoreCart(storageRead(cartKey(account)))??newCart();lines=cartState.lines;}
 function saveCart(){cartState.lines=lines;storageWrite(cartKey(wallet?.address),JSON.stringify(cartState));}
 function active(session){if(!session?.address||session!==wallet)throw Error('Wallet changed');}
-function editCart(next){if(cartState.prepared)throw Error('Clear the prepared cart to start a new checkout. Existing orders remain in history.');if(cartState.cartId||cartState.submitted)cartState=newCart();lines=next;saveCart();renderCart();}
+function editCart(next){if(busy)throw Error('Wait for current checkout operation');if(cartState.prepared)throw Error('Clear the prepared cart to start a new checkout. Existing orders remain in history.');if(cartState.cartId||cartState.submitted)cartState=newCart();lines=next;saveCart();renderCart();}
 loadCart(null);
 const origin=location.origin,api=COMMERCE_CONFIG?.apiUrl??origin+'/';
 const publicSdk=createCommerceSdk420({baseUrl:api,origin,chainId:chain});sdk=publicSdk;
@@ -24,21 +24,22 @@ const message=t=>$('message').textContent=t;
 const failure=e=>{$('error').hidden=false;$('error').textContent=e.code??e.message??'Request failed';$('error').focus();};
 async function guard(fn){if(busy)return;busy=true;try{if(!navigator.onLine)throw Error('Offline');$('error').hidden=true;await fn();}catch(e){failure(e)}finally{busy=false;$('review').disabled=!wallet||!lines.length||cartState.prepared}}
 const setOptions=(id,rows,key,label)=>{const el=document.querySelector('#filters [name="'+id+'"]');if(!el)throw Error('missing_filter_control');for(const row of rows){const option=document.createElement('option');option.value=row[key];option.textContent=String(row[label]);el.append(option)}};
-async function stores(){const [s,c]=await Promise.all([sdk.storefronts(),sdk.categories()]);$('stores').replaceChildren();setOptions('storeId',s.items,'store_id','slug');setOptions('category',c.items,'category_id','slug');for(const item of s.items){const card=add($('stores'),'article','');add(card,'h3',item.slug);add(card,'p',item.public_description);const button=add(card,'button','View merchant');button.type='button';button.addEventListener('click',()=>guard(async()=>{const merchant=await publicSdk.storefront(item.slug);$('merchant-detail').replaceChildren();add($('merchant-detail'),'h3',merchant.slug);add($('merchant-detail'),'p',merchant.public_description);document.querySelector('#filters [name=storeId]').value=item.store_id;await search()}))}}
+async function stores(append=false){const [s,c]=await Promise.all([publicSdk.storefronts({offset:append?storeOffset:0,limit:20}),append?Promise.resolve({items:[]}):publicSdk.categories()]);if(!append)$('stores').replaceChildren();setOptions('storeId',s.items,'store_id','slug');setOptions('category',c.items,'category_id','slug');storeOffset=s.nextOffset??0;$('stores-more').hidden=s.nextOffset===null;for(const item of s.items){const card=add($('stores'),'article','');add(card,'h3',item.slug);add(card,'p',item.public_description);const button=add(card,'button','View merchant');button.type='button';button.addEventListener('click',()=>guard(async()=>{const merchant=await publicSdk.storefront(item.slug);$('merchant-detail').replaceChildren();add($('merchant-detail'),'h3',merchant.slug);add($('merchant-detail'),'p',merchant.public_description);for(const category of merchant.categories??[]){const menu=add($('merchant-detail'),'button',category.slug);menu.type='button';menu.addEventListener('click',()=>guard(async()=>{document.querySelector('#filters [name=storeId]').value=item.store_id;const select=document.querySelector('#filters [name=category]');if(!Array.from(select.options).some(o=>o.value===category.category_id))setOptions('category',[category],'category_id','slug');select.value=category.category_id;await search()}));}document.querySelector('#filters [name=category]').value='';document.querySelector('#filters [name=storeId]').value=item.store_id;await search()}))}}
 const filters=()=>Object.fromEntries(new FormData($('filters')));
-async function search(append=false){const f=filters();if(!append)offset=0;const result=await sdk.search({query:f.query,storeId:f.storeId||undefined,category:f.category||undefined,sort:f.sort,offset,limit:20});if(!append){page=[];$('products').replaceChildren()}page.push(...result.items);for(const row of result.items){const p=getPublicProduct(row);if(!p)continue;const card=add($('products'),'article','');add(card,'h3',p.sku);add(card,'p',p.description);add(card,'p',p.price===null?'Price unavailable':p.price+' base units · '+p.asset);add(card,'p',p.canCart?'Canonical reservation required':'Listing unavailable');const detail=add(card,'button','Product details');detail.type='button';detail.addEventListener('click',()=>guard(async()=>{const result=await sdk.product(p.id);const latest=getPublicProduct(result.items[0]);if(!latest)throw Error('Product no longer published');const availability=await publicSdk.availability(p.id).catch(()=>null);message(latest.description+' · '+(latest.price??'Price unavailable')+' · '+(availability?.provenance?.finalized?'Finalized available: '+availability.available+' (not reserved)':'Canonical stock unavailable; retry before checkout'))}));const button=add(card,'button','Add to cart');button.type='button';button.disabled=!p.canCart;button.addEventListener('click',()=>{try{editCart(normalizeCart(lines,{listingId:p.listingId,revision:Number(p.revision),quantity:Number(lines.find(x=>x.listingId===p.listingId)?.quantity??0)+1,sku:p.sku},p.storeId))}catch(e){failure(e)}})}
+async function search(append=false){const f=filters();if(!append)offset=0;const result=await sdk.search({query:f.query,storeId:f.storeId||undefined,category:f.category||undefined,sort:f.sort,offset,limit:20});if(!append){page=[];$('products').replaceChildren()}page.push(...result.items);for(const row of result.items){const p=getPublicProduct(row);if(!p)continue;const card=add($('products'),'article','');add(card,'h3',p.sku);add(card,'p',p.description);add(card,'p',p.price===null?'Price unavailable':p.price+' base units · '+p.asset);add(card,'p',p.canCart?'Canonical reservation required':'Listing unavailable');const detail=add(card,'button','Product details');detail.type='button';detail.addEventListener('click',()=>guard(async()=>{const result=await sdk.product(p.id);const latest=getPublicProduct(result.items[0]);if(!latest)throw Error('Product no longer published');const availability=await publicSdk.availability(p.id).catch(()=>null);message(latest.description+' · '+(latest.price??'Price unavailable')+' · '+(availability?.provenance?.finalized?'Finalized available: '+availability.available+' (not reserved)':'Canonical stock unavailable; retry before checkout'))}));for(const v of row.variants??[]){const variant=add(card,'div','');add(variant,'p',v.sku+' · '+Object.entries(v.options).map(([k,value])=>k+': '+value).join(', ')+' · '+v.listing.unitPrice+' base units');const check=add(variant,'button','Check '+v.sku+' availability');check.type='button';check.addEventListener('click',()=>guard(async()=>{const stock=await publicSdk.availability(p.id,v.variant_id);message('Finalized available: '+stock.available+' (not reserved)')}));const vb=add(variant,'button','Add '+v.sku+' to cart');vb.type='button';vb.addEventListener('click',()=>{try{editCart(normalizeCart(lines,{listingId:v.listingId,revision:v.revision,quantity:Number(lines.find(x=>x.listingId===v.listingId)?.quantity??0)+1,sku:v.sku},p.storeId))}catch(e){failure(e)}});}
+const button=add(card,'button','Add to cart');button.type='button';button.disabled=!p.canCart;button.addEventListener('click',()=>{try{editCart(normalizeCart(lines,{listingId:p.listingId,revision:Number(p.revision),quantity:Number(lines.find(x=>x.listingId===p.listingId)?.quantity??0)+1,sku:p.sku},p.storeId))}catch(e){failure(e)}})}
 offset=result.nextOffset??offset+result.items.length;$('more').hidden=result.nextOffset===null;$('count').textContent=page.length+' products loaded · source is not a live stock guarantee';message('Results loaded')}
 function renderCart(){$('cart').replaceChildren();for(const item of lines){const li=add($('cart'),'li',item.sku+' · '+item.quantity+' · listing '+item.listingId.slice(0,12));const remove=add(li,'button','Remove');remove.type='button';remove.disabled=cartState.prepared;remove.addEventListener('click',()=>{try{editCart(lines.filter(l=>l.listingId!==item.listingId))}catch(e){failure(e)}})}$('review').disabled=!wallet||!lines.length||busy||cartState.prepared;message(lines.length+' cart items (not reserved)'+(cartState.prepared?' · prepared orders in history':''))}
 async function connect(){
  const previous=wallet;if(previous)previous.dispose();
  if(!COMMERCE_CONFIG||!window.ethereum)throw Error('Approved Wallet and chain required for checkout');
- const session=new WalletSession(window.ethereum,COMMERCE_CONFIG,{onReset:()=>{if(wallet!==session)return;wallet=null;sdk=publicSdk;attempts=[];historyOffset=null;$('attempts').replaceChildren();$('refresh').disabled=true;$('history-more').hidden=true;loadCart(null);renderCart()}});
+ const session=new WalletSession(window.ethereum,COMMERCE_CONFIG,{onReset:()=>{if(wallet!==session)return;wallet=null;session.dispose();sdk=publicSdk;attempts=[];historyOffset=null;$('attempts').replaceChildren();$('refresh').disabled=true;$('history-more').hidden=true;$('restore-cart').disabled=true;loadCart(null);renderCart()}});
  wallet=session;await session.connect();active(session);
  const guest=restoreCart(storageRead(cartKey(null)));loadCart(session.address);
  if(!lines.length&&guest?.lines.length){cartState={...newCart(),lines:guest.lines};lines=cartState.lines;saveCart();storageWrite(cartKey(null),null);}
  const signed=createCommerceSdk420({baseUrl:api,origin,chainId:chain,wallet:session.wallet(),host:session.host()});sdk=signed;
- if(cartState.cartId&&!cartState.prepared){try{const recovered=await signed.customerCart(cartState.cartId);active(session);if(recovered.version!==cartState.version)throw Error('Cart changed in another session');}catch(e){active(session);if(e.status===404){cartState={...newCart(),lines};saveCart();}else throw e;}}
- renderCart();await history(true);active(session);await refresh();
+ if(cartState.cartId&&!cartState.prepared){try{const recovered=await signed.customerCart(cartState.cartId);active(session);if(recovered.version!==cartState.version)throw Error('Cart changed in another session');cartState.prepared=recovered.prepared;saveCart();}catch(e){active(session);if(e.status===404){cartState={...newCart(),lines};saveCart();}else throw e;}}
+ $('restore-cart').disabled=false;renderCart();await history(true);active(session);await refresh();
 }
 async function history(reset=false){
  const session=wallet,signed=sdk;active(session);
@@ -46,12 +47,20 @@ async function history(reset=false){
  if(reset)attempts=[];for(const row of result.items)if(!attempts.includes(row.attemptId))attempts.push(row.attemptId);
  historyOffset=result.nextOffset;$('history-more').hidden=historyOffset===null;$('refresh').disabled=!attempts.length;
 }
+async function restoreSavedCart(){
+ const session=wallet,signed=sdk;active(session);const result=await signed.customerCarts();active(session);
+ if(!result.items.length){message('No active saved cart');return;}
+ const recovered=result.items[0];if(lines.length&&!window.confirm('Replace the current cart with your latest saved cart? Existing orders are retained.'))return;
+ cartState={...newCart(),cartId:recovered.cart_id,version:recovered.version,prepared:recovered.prepared,lines:recovered.lines.map(l=>({...l,storeId:recovered.store_id,sku:l.listingId.slice(0,12)}))};lines=cartState.lines;saveCart();renderCart();
+}
 async function prepare(){
  const session=wallet,signed=sdk;active(session);if(!lines.length||cartState.prepared)throw Error('Select an unprepared cart');
  const draft=cartState,requested=lines.map(({listingId,revision,quantity})=>({listingId,revision,quantity}));
  // Persist a stable client ID before any network request. Lost responses reuse the same cart and order IDs.
  draft.submitted=true;saveCart();
- const cart=await signed.cart({storeId:lines[0].storeId,lines:requested,clientId:draft.clientId});active(session);
+ const cart=draft.cartId?await signed.customerCart(draft.cartId):await signed.cart({storeId:lines[0].storeId,lines:requested,clientId:draft.clientId});active(session);
+ if(draft.cartId&&(cart.version!==draft.version||cart.store_id!==lines[0].storeId||JSON.stringify([...cart.lines].sort((a,b)=>a.listingId.localeCompare(b.listingId)))!==JSON.stringify([...requested].sort((a,b)=>a.listingId.localeCompare(b.listingId)))))throw Error('Cart changed; restore the saved cart before preparing');
+ if(cart.prepared){draft.prepared=true;saveCart();renderCart();await history(true);await refresh();return;}
  if(cartState!==draft)throw Error('Cart changed during checkout');draft.cartId=cart.cart_id;draft.version=cart.version;saveCart();
  const result=await signed.prepareCheckout(cart.cart_id,cart.version,draft.clientId);active(session);
  if(cartState!==draft)throw Error('Cart changed during checkout');
@@ -74,7 +83,7 @@ function pendingControl(li,session,id,action){
  const check=add(li,'button','Check pending Wallet submission');check.type='button';check.addEventListener('click',()=>guard(async()=>{
   active(session);
   if(hash){const receipt=await session.provider.request({method:'eth_getTransactionReceipt',params:[hash]});active(session);
-   if(receipt?.status==='0x0'){const block=await session.provider.request({method:'eth_getBlockByNumber',params:['finalized',false]});active(session);if(block?.number&&BigInt(receipt.blockNumber)<=BigInt(block.number)){storageWrite(key,null);await refresh();return;}}
+   if(receipt?.status==='0x0'){const block=await session.provider.request({method:'eth_getBlockByNumber',params:['finalized',false]});active(session);if(block?.number&&BigInt(receipt.blockNumber)<=BigInt(block.number)){const canonical=await session.provider.request({method:'eth_getBlockByNumber',params:[receipt.blockNumber,false]});active(session);if(canonical?.hash===receipt.blockHash){storageWrite(key,null);await refresh();return;}}}
    message('Transaction not confirmed failed at finality. Refresh order status; no retry authorized.');
   }else if(window.confirm('Only release this lock if Wallet activity confirms no transaction was submitted. Retrying an unresolved transaction can cost fees.')){storageWrite(key,null);await refresh();}
  }));
@@ -95,6 +104,7 @@ async function orderControls(li,session,signed,id,status){
  if(status.invoiceId)add(li,'p','Invoice '+status.invoiceId+' · '+status.total+' base units · '+status.asset);
  if(status.fulfillmentHash&&!/^0x0{64}$/.test(status.fulfillmentHash))add(li,'p','Fulfilment commitment '+status.fulfillmentHash);
  for(const [action,eligible,label] of [['cancelOrder',['MERCHANT_INVOICE_PENDING','PAYMENT_SIGNATURE_REQUIRED'].includes(status.state),'Review cancellation of unpaid order'],['completeOrder',status.state==='FULFILLED'&&status.paid===true&&status.refundAuthorizedBaseUnits==='0','Review completion of fulfilled order']]){
+   if(action==='cancelOrder'&&storageRead(pending(session,id,'payment'))!==null){add(li,'p','Resolve the pending payment before cancelling this order.');continue;}
    if(!eligible){if(['CANCELLED','COMPLETED','REFUNDED'].includes(status.state))storageWrite(pending(session,id,action),null);continue;}
    if(pendingControl(li,session,id,action))continue;
    const b=add(li,'button',label);b.type='button';b.addEventListener('click',()=>guard(async()=>{
@@ -156,7 +166,7 @@ async function refresh(){
    if(status.paid===true&&status.provenance?.finalized&&status.paymentId&&status.receiptHash) add(li,'p','Pay payment ID: '+status.paymentId+' · Receipt commitment: '+status.receiptHash+' · Invoice: '+status.invoiceId);
    await orderControls(li,current,signed,id,status);active(current);
    if(status.paymentId&&status.provenance?.finalized)storageWrite(pending(current,id,'payment'),null);
-   if(status.paymentAllowed===true&&!pendingControl(li,current,id,'payment')&&status.asset==='0x0000000000000000000000000000000000000000'&&COMMERCE_CONFIG?.contracts?.PaymentRouter420?.verified){
+   if(status.paymentAllowed===true&&storageRead(pending(current,id,'cancelOrder'))===null&&!pendingControl(li,current,id,'payment')&&status.asset==='0x0000000000000000000000000000000000000000'&&COMMERCE_CONFIG?.contracts?.PaymentRouter420?.verified){
      const button=add(li,'button','Review and pay native $420 through approved Pay');
      button.type='button';
      button.addEventListener('click',()=>guard(async()=>{
@@ -184,4 +194,4 @@ async function refresh(){
  }
  message('Chain-backed order/payment status refreshed. Only verified finalized Pay and Market state can show paid.');
 }
-$('filters').addEventListener('submit',e=>{e.preventDefault();guard(()=>search())});$('more').addEventListener('click',()=>guard(()=>search(true)));$('clear').addEventListener('click',()=>{cartState=newCart();lines=cartState.lines;saveCart();renderCart()});$('connect').addEventListener('click',()=>guard(connect));$('review').addEventListener('click',()=>guard(prepare));$('refresh').addEventListener('click',()=>guard(async()=>{await history(true);await refresh()}));$('history-more').addEventListener('click',()=>guard(async()=>{await history();await refresh()}));window.addEventListener('online',()=>message('Network restored. Refresh order history before retrying checkout.'));renderCart();guard(async()=>{await stores();await search()});
+$('stores-more').addEventListener('click',()=>guard(()=>stores(true)));$('restore-cart').addEventListener('click',()=>guard(restoreSavedCart));$('filters').addEventListener('submit',e=>{e.preventDefault();guard(()=>search())});$('more').addEventListener('click',()=>guard(()=>search(true)));$('clear').addEventListener('click',()=>{if(busy)return;cartState=newCart();lines=cartState.lines;saveCart();renderCart()});$('connect').addEventListener('click',()=>guard(connect));$('review').addEventListener('click',()=>guard(prepare));$('refresh').addEventListener('click',()=>guard(async()=>{await history(true);await refresh()}));$('history-more').addEventListener('click',()=>guard(async()=>{await history();await refresh()}));window.addEventListener('online',()=>message('Network restored. Refresh order history before retrying checkout.'));renderCart();guard(async()=>{await stores();await search()});

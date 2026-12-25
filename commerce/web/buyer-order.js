@@ -24,8 +24,10 @@ export async function submitReviewedMarketOrder(session,plan,{now=Date.now}={}){
    if(!listing.active||Number(listing.revision)!==args[2]||listing.quoteAsset.toLowerCase()!==String(args[4]).toLowerCase()||BigInt(listing.unitPrice)*BigInt(args[3])!==BigInt(args[5])||BigInt(availability)<BigInt(args[3]))fail();
    const transaction={from:checked.address,to:contract.address,data:encoded,value:'0x0'};
    await request('eth_call',[transaction,checked.tag]).catch(()=>fail());
+   await request('eth_call',[transaction,'latest']).catch(()=>fail());
    if(checked.epoch!==session.epoch||now()>=plan.expiresAt||checked.address!==session.address)fail();
    if(BigInt(await request('eth_chainId',[]))!==BigInt(cfg.chainId)||(await request('eth_accounts',[]))[0]?.toLowerCase()!==checked.address)fail();
+   if(checked.epoch!==session.epoch||checked.address!==session.address||now()>=plan.expiresAt)fail();
    const hash=await request('eth_sendTransaction',[transaction]);
    if(checked.epoch!==session.epoch||!/^0x[0-9a-f]{64}$/.test(hash))fail();
    return {transactionHash:hash,status:'BROADCAST_NOT_FINAL',paid:false,reserved:false,orderId:plan.orderId};

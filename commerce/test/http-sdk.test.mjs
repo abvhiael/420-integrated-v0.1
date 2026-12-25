@@ -150,3 +150,18 @@ test('HSM-R07 signed HTTP/SDK rejects unauthorized rotation, stale versions and 
   await assert.rejects(()=>incoming.merchantControlPlan(merchantId,payout),e=>e.status===403);
   await assert.rejects(()=>sdk.merchantControlPlan(merchantId,{...payout,payoutVersion:2}),e=>e.code==='stale_payout');
 });
+
+test('HSM-R08 signed cart and history endpoints recover buyer scope and deny another Wallet',async t=>{
+ const f=await running(t),{store,attempt,cart,order}=await checkout(f),sdk=f.sdk(buyer);
+ assert.equal((await sdk.customerCarts()).items[0].prepared,true);
+ assert.equal((await sdk.customerCart(cart.cart_id)).cart_id,cart.cart_id);
+ assert.equal((await sdk.customerOrders(0,1)).items[0].attemptId,attempt.attemptId);
+ assert.equal((await f.sdk(attacker).customerOrders()).items.length,0);
+ await assert.rejects(()=>f.sdk(attacker).customerCart(cart.cart_id),e=>e.status===404);
+ assert.equal((await sdk.resumeCustomerOrder(attempt.attemptId)).orderId,attempt.orderId);
+ await assert.rejects(()=>f.sdk(attacker).resumeCustomerOrder(attempt.attemptId),e=>e.status===404);
+ f.orders.set(attempt.orderId,order);assert.equal((await sdk.customerOrderAction(attempt.attemptId,'cancelOrder')).intent.method,'cancelOrder');
+ await assert.rejects(()=>f.sdk(attacker).customerOrderAction(attempt.attemptId,'cancelOrder'),e=>e.status===404);
+ await assert.rejects(()=>f.sdk().customerOrders(),e=>e.code==='wallet_required');
+ assert.equal((await f.sdk().search({storeId:store.store_id,sort:'name-desc'})).items.length,1);
+});

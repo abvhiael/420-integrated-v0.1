@@ -1,4 +1,4 @@
-name: Spades bidding fix and focused pacing qualification
+name: Spades qualified production integration and publication only
 on:
   push:
     branches: [fix/spades-trick-pacing]
@@ -10,148 +10,55 @@ concurrency:
   group: bonggoggles-pages-production
   cancel-in-progress: false
 jobs:
-  pacing-browser:
+  publish-qualified:
     runs-on: ubuntu-24.04
-    container:
-      image: mcr.microsoft.com/playwright:v1.56.1-noble
-      options: --ipc=host
-    timeout-minutes: 20
-    defaults:
-      run:
-        shell: bash
-        working-directory: bong-goggles/web
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
-      - name: Establish explicit container Git context
-        id: context
-        working-directory: ${{ github.workspace }}
-        run: |
-          set -euo pipefail
-          test -d "$GITHUB_WORKSPACE/.git"
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          test "$(git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" rev-parse --show-toplevel)" = "$GITHUB_WORKSPACE"
-          test "$(git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
-          git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" status --short
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Recover original successful regression and build evidence; freeze exact source
-        id: recover
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify immutable passing qualification and archived evidence
         run: |
           set -euo pipefail
-          mkdir -p ../../qualification/spades-pacing/original
-          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17812438335/zip" -o ../../qualification/spades-pacing/original.zip
-          echo '139cfec22e246ac29e0ff28a48a11abdadfa6b3087cb00acfc37fccbea1f60f4  ../../qualification/spades-pacing/original.zip' | sha256sum -c -
-          python3 -m zipfile -e ../../qualification/spades-pacing/original.zip ../../qualification/spades-pacing/original
-          (cd ../../qualification/spades-pacing/original && sha256sum -c SHA256SUMS && test "$(find . -type f | wc -l)" -eq 5)
-          test "$(cat ../../qualification/spades-pacing/original/source-sha.txt)" = e37782f2904ce7197e23bbe4a916ddf53f6b3e91
-          # Check historical evidence against historical source, not the corrected files.
-          while read -r hash file; do
-            git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" show "e37782f2904ce7197e23bbe4a916ddf53f6b3e91:bong-goggles/web/$file" | sha256sum | grep -Fx "$hash  -"
-          done < ../../qualification/spades-pacing/original/SOURCE-SHA256SUMS
-          git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" diff --exit-code e37782f2904ce7197e23bbe4a916ddf53f6b3e91 HEAD -- bong-goggles/web cmd/bong-goggles-social packages/spadesdeck services/bong-goggles-account-social deployments/bong-goggles-spades ':!bong-goggles/web/core/spades-local-ui.js' ':!bong-goggles/web/core/spades-local-sw.js' ':!bong-goggles/web/scripts/qualify-spades-pacing.mjs'
-          sha256sum core/spades-local-ui.js core/spades-tabletop.js core/spades-local-sw.js scripts/qualify-spades-pacing.mjs > ../../qualification/spades-pacing/CORRECTED-SOURCE-SHA256SUMS
-          mkdir -p ../../qualification/spades-pacing/failed-browser
-          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17815100639/zip" -o ../../qualification/spades-pacing/failed-browser.zip
-          echo '6627f4959c2acce348ee0f75ec8f77d2183530366480283a81bc022bdade772a  ../../qualification/spades-pacing/failed-browser.zip' | sha256sum -c -
-          python3 -m zipfile -e ../../qualification/spades-pacing/failed-browser.zip ../../qualification/spades-pacing/failed-browser
-          (cd ../../qualification/spades-pacing/failed-browser && sha256sum -c SHA256SUMS && test "$(find . -type f | wc -l)" -eq 12)
-          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17813528540/zip" -o ../../qualification/spades-pacing/failed-context.zip
-          echo 'df641343a6afb6e2f46afbbb534ec3701164832ba89c7e8ecc89c932d0cef73f  ../../qualification/spades-pacing/failed-context.zip' | sha256sum -c -
-          git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" rev-parse HEAD > ../../qualification/spades-pacing/source-sha.txt
-          printf '%s\n' 'Original run 51694765200: regressions/build PASS; browser setup cancelled at dependency-download timeout; original artifact 17812438335 verified.' 'Corrective run 51697297962: container initialization PASS; Git repository context failed (129); browser tests skipped; empty evidence manifest artifact 17813528540, digest df641343a6afb6e2f46afbbb534ec3701164832ba89c7e8ecc89c932d0cef73f; not qualification evidence.' 'Corrective run 51698736619: evidence recovery and browser fixture PASS; first human turn timed out; biddingView lacks tricks, and new play helper accessed active.tricks.length before checking command type. Corrected helper delegates bids immediately. Original 12-member failed-browser archive preserved.' > ../../qualification/spades-pacing/PRIOR-RUNS.txt
-      - name: Reconstruct browser fixture only; no regression rerun
-        id: fixture
-        run: |
-          set -euo pipefail
-          npm ci --no-audit --no-fund
-          npm run build > ../../qualification/spades-pacing/fixture-build.log
-          cmp core/spades-local-ui.js dist/core/spades-local-ui.js
-          cmp core/spades-tabletop.js dist/core/spades-tabletop.js
-          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";import {createHash} from "node:crypto";const h=createHash("sha256");for(const n of ["spades-ai.js","spades-ai-worker.js","spades-ai-runtime.js","spades-local-entry.js","spades-local-ui.js","spades-local.js","spades-local-page.html","spades-local-sw.js","spades-tabletop.js","spades-match.js","spades-deck.js","spades-bidding.js","spades-trick.js","spades-score.js","spades-settlement.js","spades-art.js","spades.css","spades-art.json"])h.update(await readFile("core/"+n));const expected=(await readFile("core/spades-local-sw.js","utf8")).replace("bonggoggles-spades-local-v1","bonggoggles-spades-local-"+h.digest("hex").slice(0,24));assert.equal(await readFile("dist/games/spades/play/sw.js","utf8"),expected);'
-          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
-          node --input-type=module -e 'import {chromium,webkit} from "playwright";import {existsSync} from "node:fs";for(const b of [chromium,webkit]){if(!existsSync(b.executablePath()))throw Error("Pinned browser not installed: "+b.name());console.log(b.name()+" preinstalled");}'
-      - name: Outstanding browser qualification only - full trick pacing and winner announcement
-        id: browser
-        run: |
-          set -euo pipefail
-          node scripts/qualify-spades-pacing.mjs
-          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const r=JSON.parse(await readFile("../../qualification/spades-pacing/REPORT.json"));assert.equal(r.status,"PASS");assert.equal(r.results.length,3);for(const s of r.results){assert.equal(s.holds.length,13);assert.ok(s.minHoldMs>=995);assert.ok(s.minComputerPlayMs>=495);console.log(s.engine,s.level,"minHoldMs",s.minHoldMs,"minComputerPlayMs",s.minComputerPlayMs)}assert.deepEqual(r.unexpected,[]);'
-      - name: Seal retained and corrective evidence even if prerequisites fail
-        if: always()
-        working-directory: ${{ github.workspace }}
-        env:
-          CONTEXT_RESULT: ${{ steps.context.outcome }}
-          RECOVERY_RESULT: ${{ steps.recover.outcome }}
-          FIXTURE_RESULT: ${{ steps.fixture.outcome }}
-          BROWSER_RESULT: ${{ steps.browser.outcome }}
-        run: |
-          set -euo pipefail
-          mkdir -p qualification/spades-pacing
-          cd qualification/spades-pacing
-          printf 'Run: %s; attempt: %s\nSource: %s\nGit context: %s\nEvidence recovery: %s\nFixture: %s\nBrowser: %s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$CONTEXT_RESULT" "$RECOVERY_RESULT" "$FIXTURE_RESULT" "$BROWSER_RESULT" > EXECUTION-STATUS.txt
-          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-          test -s SHA256SUMS
-          sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: spades-pacing-browser-corrective
-          path: qualification/spades-pacing/
-          if-no-files-found: error
-          retention-days: 7
-  publish-qualified:
-    needs: pacing-browser
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
-        with:
-          name: spades-pacing-browser-corrective
-          path: qualification/spades-pacing
-      - name: Verify retained evidence and prepare scoped integration
-        run: |
-          set -euo pipefail
+          archive=62a164d130c05dbfd08d12d67c4c4b017e2b57a9
+          qualified=e7d06ab4e636a0eaca652b6fa79afea800cc5fb9
+          git merge-base --is-ancestor "$archive" HEAD
+          git diff --exit-code "$archive" HEAD -- . ':!.github/workflows/spades-trick-pacing.yml'
+          test "$(cat qualification/spades-pacing/source-sha.txt)" = "$qualified"
           (cd qualification/spades-pacing && sha256sum -c SHA256SUMS)
-          test "$(cat qualification/spades-pacing/source-sha.txt)" = "$GITHUB_SHA"
-          grep -Fx 'Git context: success' qualification/spades-pacing/EXECUTION-STATUS.txt
-          grep -Fx 'Evidence recovery: success' qualification/spades-pacing/EXECUTION-STATUS.txt
-          grep -Fx 'Fixture: success' qualification/spades-pacing/EXECUTION-STATUS.txt
           grep -Fx 'Browser: success' qualification/spades-pacing/EXECUTION-STATUS.txt
-          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const r=JSON.parse(await readFile("qualification/spades-pacing/REPORT.json"));assert.equal(r.status,"PASS");assert.equal(r.results.length,3);'
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const r=JSON.parse(await readFile("qualification/spades-pacing/REPORT.json"));assert.equal(r.status,"PASS");assert.equal(r.results.length,3);assert.deepEqual(r.unexpected,[]);assert.deepEqual(r.results.map(x=>x.level),["easy","medium","hard"]);for(const x of r.results){assert.equal(x.status,"PASS");assert.equal(x.holds.length,13);assert.ok(x.holds.every(h=>h.ms>=1000));assert.ok(x.intervals.every(ms=>ms>=500));console.log(x.engine,x.level,x.minComputerPlayMs,x.minHoldMs);}'
           (cd bong-goggles/web && sha256sum -c ../../qualification/spades-pacing/CORRECTED-SOURCE-SHA256SUMS)
+      - name: Reconcile latest main; ignore unrelated work while protecting publication inputs
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp10-live
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f qualification/spades-pacing
-          git commit -m '[skip ci] [CF-Pages-Skip] Retain original and successful corrective Spades pacing evidence'
-          archive=$(git rev-parse HEAD)
-          git push origin HEAD:refs/heads/fix/spades-trick-pacing
-          git fetch origin fix/spades-trick-pacing
-          test "$(git rev-parse FETCH_HEAD)" = "$archive"
-          mkdir -p "$RUNNER_TEMP/pacing-readback"
-          git archive FETCH_HEAD qualification/spades-pacing | tar -x -C "$RUNNER_TEMP/pacing-readback"
-          (cd "$RUNNER_TEMP/pacing-readback/qualification/spades-pacing" && sha256sum -c SHA256SUMS)
+          branch=$(git rev-parse HEAD)
           git fetch origin main
           base=$(git rev-parse origin/main)
-          git merge-base --is-ancestor f9eee3688fcd9398a199706fe0d9154ab2ee37b0 "$base"
-          # Other main work is allowed only for separately uploaded, inactive 500 artwork.
-          git diff --name-only f9eee3688fcd9398a199706fe0d9154ab2ee37b0 "$base" | awk '!/^bong-goggles\/web\/assets\/games\/500\// {bad=1;print} END {exit bad}'
+          original=f9eee3688fcd9398a199706fe0d9154ab2ee37b0
+          git merge-base --is-ancestor "$original" "$base"
+          # Only runtime/build input overlap can invalidate existing qualification.
+          # Unrelated HSM, SB-17, documentation and evidence commits remain on main.
+          git diff --exit-code "$original" "$base" -- bong-goggles/web ':!bong-goggles/web/assets/games/500/**'
+          git diff --exit-code "$original" "$base" -- deployments/bong-goggles-spades
+          git diff --name-only "$original" "$base" > qualification/sp10-live/INHERITED-MAIN-PATHS.txt
+          printf 'Qualified branch: %s\nBase main: %s\n' "$branch" "$base" > qualification/sp10-live/INTEGRATION.txt
           git switch -c pacing-production "$base"
-          git merge --no-ff --no-commit "$archive"
-          git diff --cached --name-only | awk '!/^qualification\/spades-pacing\// && !/^\.github\/workflows\/spades-trick-pacing\.yml$/ && !/^bong-goggles\/web\/core\/spades-(local-ui|tabletop|local-sw)\.js$/ && !/^bong-goggles\/web\/scripts\/qualify-spades-pacing\.mjs$/ {bad=1;print} END {exit bad}'
+          git merge --no-ff --no-commit "$branch"
+          git diff --cached --check
+          git diff --cached --name-only | tee qualification/sp10-live/INTEGRATION-PATHS.txt | awk '!/^qualification\/spades-pacing\// && !/^\.github\/workflows\/spades-trick-pacing\.yml$/ && !/^bong-goggles\/web\/core\/spades-(local-ui|tabletop|local-sw)\.js$/ && !/^bong-goggles\/web\/scripts\/qualify-spades-pacing\.mjs$/ {bad=1;print} END {exit bad}'
+          (cd bong-goggles/web && sha256sum -c ../../qualification/spades-pacing/CORRECTED-SOURCE-SHA256SUMS)
+          (cd qualification/spades-pacing && sha256sum -c SHA256SUMS)
           git commit -m '[skip ci] [CF-Pages-Skip] Merge qualified Spades card pacing and completed-trick announcements'
           echo "SP10_DEPLOY_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git diff --exit-code "$base" HEAD -- cmd/bong-goggles-social services/bong-goggles-account-social packages/spadesdeck deployments/bong-goggles-spades
       - name: Preserve actual production configuration and rollback target
         working-directory: bong-goggles/web
         env:
@@ -180,7 +87,11 @@ jobs:
         run: |
           set -euo pipefail
           (cd dist && sha256sum -c ../../../qualification/sp10-live/package.sha256) >/dev/null
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$(git rev-parse HEAD^1)" || { echo 'main advanced after scoped integration; do not deploy stale checkout'; exit 1; }
           git push origin HEAD:refs/heads/main
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$SP10_DEPLOY_SHA"
           CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
           CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
           export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
@@ -194,6 +105,33 @@ jobs:
           set -euo pipefail
           for i in $(seq 1 12); do if node scripts/sp10-pages.mjs verify; then break; fi; test "$i" -lt 12; sleep 10; done
           node --input-type=module -e 'import assert from "node:assert/strict";import {readFile,writeFile} from "node:fs/promises";import {createHash} from "node:crypto";const hash=b=>createHash("sha256").update(b).digest("hex");const files=["core/spades-local-ui.js","core/spades-tabletop.js","games/spades/play/sw.js","runtime-config.json","games/spades/play/index.html"];const results=[];for(const p of files){const r=await fetch("https://bonggoggles.420integrated.org/"+(p.endsWith("/index.html")?p.replace("index.html",""):p),{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(30000)});assert.equal(r.status,200);const digest=hash(Buffer.from(await r.arrayBuffer()));assert.equal(digest,hash(await readFile("dist/"+p)),p);results.push({path:p,sha256:digest});}await writeFile("../../qualification/sp10-live/PACING-PUBLICATION.json",JSON.stringify({status:"PASS",commit:process.env.SP10_DEPLOY_SHA,results},null,2));'
+      - name: Seal publication evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp10-live
+          printf 'Run %s; source %s; job status %s\n' "$GITHUB_RUN_ID" "${SP10_DEPLOY_SHA:-not-merged}" "${{ job.status }}" > qualification/sp10-live/EXECUTION-STATUS.txt
+          (cd qualification/sp10-live && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Permanently retain and read back successful publication evidence
+        if: success()
+        run: |
+          set -euo pipefail
+          test -s qualification/sp10-live/PACING-PUBLICATION.json
+          git fetch origin main
+          git merge-base --is-ancestor "$SP10_DEPLOY_SHA" origin/main
+          git switch -C pacing-publication-evidence origin/main
+          mkdir -p qualification/spades-pacing/publication
+          cp -a qualification/sp10-live/. qualification/spades-pacing/publication/
+          git add -f qualification/spades-pacing/publication
+          git commit -m '[skip ci] [CF-Pages-Skip] Archive verified Spades pacing production publication'
+          archived=$(git rev-parse HEAD)
+          git push origin HEAD:refs/heads/main
+          git fetch origin main
+          git merge-base --is-ancestor "$archived" origin/main
+          mkdir -p "$RUNNER_TEMP/publication-readback"
+          git archive "$archived" qualification/spades-pacing/publication | tar -x -C "$RUNNER_TEMP/publication-readback"
+          (cd "$RUNNER_TEMP/publication-readback/qualification/spades-pacing/publication" && sha256sum -c SHA256SUMS)
+          echo "Permanent publication evidence: $archived"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

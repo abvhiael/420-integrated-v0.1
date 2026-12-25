@@ -1,0 +1,167 @@
+name: FH-04 Canadian 500 single-player AI
+on:
+  push:
+    branches: [implementation/fh-04-ai]
+    paths: ['.github/workflows/fh04-ai.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fh04-ai
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /bong-goggles/web/core/five-hundred-*
+            /bong-goggles/web/assets/games/500/
+            /bong-goggles/web/scripts/build.mjs
+            /bong-goggles/web/scripts/qualify-web.mjs
+            /bong-goggles/web/scripts/qualify-fh04-browser.mjs
+            /bong-goggles/web/test/five-hundred-ai.test.js
+            /bong-goggles/web/package.json
+            /bong-goggles/web/package-lock.json
+            /packages/fivehundred/testdata/fh02-vectors.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Establish exact candidate and retained FH-02 FH-03 identity
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fh04"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/fh04/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY' | tee "$RUNNER_TEMP/fh04/publication-scope.log"
+          import hashlib,json,os,pathlib,shutil,subprocess
+          base='cb40d5a4487d0427ea33ef48aae75aac794ec49b'
+          changed=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
+          expected={'.github/workflows/fh04-ai.yml','bong-goggles/web/core/five-hundred-ai.js','bong-goggles/web/core/five-hundred-table.js','bong-goggles/web/core/five-hundred-entry.js','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/test/five-hundred-ai.test.js','bong-goggles/web/scripts/qualify-fh04-browser.mjs','docs/games/classics/FH-04-AI.md'}
+          assert changed==expected,changed
+          p=pathlib.Path('.'); out=pathlib.Path(os.environ['RUNNER_TEMP'])/'fh04-dist'
+          for n in ['five-hundred-engine.js','five-hundred-art.js','five-hundred-art.json','five-hundred-rules.json','five-hundred-table.css','five-hundred-table.html']:
+              old=subprocess.check_output(['git','show',base+':bong-goggles/web/core/'+n])
+              assert (p/'core'/n).read_bytes()==old,n
+          manifest=json.loads((p/'core/five-hundred-art.json').read_text())
+          count=size=0
+          for n,pin in manifest['assets'].items():
+              if not pin['runtime']:continue
+              raw=(p/manifest['root']/n).read_bytes()
+              assert len(raw)==pin['bytes']
+              assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==pin['blob']
+              target=out/manifest['root']/n
+              target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+              count+=1;size+=len(raw)
+          assert count==127 and size==12962888
+          gate=(p/'scripts/qualify-web.mjs').read_text()
+          assert "'core','_headers'" in (p/'scripts/build.mjs').read_text()
+          names=['five-hundred-table.js','five-hundred-table.css','five-hundred-table.html','five-hundred-entry.js','five-hundred-engine.js','five-hundred-art.js','five-hundred-rules.json','five-hundred-ai.js']
+          (out/'core').mkdir(parents=True,exist_ok=True)
+          for n in names:
+              shutil.copyfile(p/'core'/n,out/'core'/n)
+          caps={'five-hundred-ai.js':24*1024,'five-hundred-table.js':48*1024,'five-hundred-entry.js':2048}
+          for n,cap in caps.items():
+              assert (out/'core'/n).stat().st_size<=cap
+              assert "'core/"+n+"'" in gate
+          assert "['core/five-hundred-ai.js',24*1024]" in gate
+          assert "!fhModules.has(normalize(f.path))" in gate and "+fhCodeBytes+" in gate
+          print(json.dumps({'retainedFH02Run':51749229130,'retainedFH03Runs':[51752042096,51813620803],'unchangedEngineAndArt':True,'assets':count,'assetBytes':size,'changedModuleBytes':{n:(out/'core'/n).stat().st_size for n in caps},'caps':caps,'fullBuildRerun':False},indent=2))
+          PY
+          for f in core/five-hundred-{ai,table,entry}.js scripts/{qualify-web,qualify-fh04-browser}.mjs test/five-hundred-ai.test.js; do node --check "$f"; done
+          sha256sum core/five-hundred-{ai,table,entry,engine,art}.js core/five-hundred-{table.css,table.html,art.json,rules.json} scripts/{qualify-web,qualify-fh04-browser}.mjs test/five-hundred-ai.test.js > "$RUNNER_TEMP/fh04/SOURCE-CHECKSUMS"
+      - name: Qualify AI legality information isolation difficulty and complete matches
+        env:
+          FH04_METRICS: ${{ runner.temp }}/fh04/AI.json
+        run: node --test test/five-hundred-ai.test.js 2>&1 | tee "$RUNNER_TEMP/fh04/ai.log"
+      - name: Install only Chromium qualification tooling
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Complete actual human-versus-three-computer browser matches
+        env:
+          FH04_DIST: ${{ runner.temp }}/fh04-dist
+          FH04_EVIDENCE: ${{ runner.temp }}/fh04
+        run: node scripts/qualify-fh04-browser.mjs 2>&1 | tee "$RUNNER_TEMP/fh04/browser.log"
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/fh04"
+          cd "$RUNNER_TEMP/fh04"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: fh04-ai-${{ github.sha }}
+          path: ${{ runner.temp }}/fh04/
+          if-no-files-found: error
+  archive:
+    needs: qualify
+    if: always() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh04
+          sparse-checkout-cone-mode: true
+      - name: Preserve original evidence without rerunning qualification
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          dest="qualification/fh04/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$dest/qualification.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          p=pathlib.Path('qualification/fh04/run-'+os.environ['GITHUB_RUN_ID'])
+          raw=(p/'qualification.zip').read_bytes(); digest=hashlib.sha256(raw).hexdigest()
+          assert digest==os.environ['ARTIFACT_DIGEST'].removeprefix('sha256:')
+          with zipfile.ZipFile(p/'qualification.zip') as z:
+              assert z.testzip() is None
+              names=set(z.namelist())
+              assert z.read('SOURCE-SHA').decode().strip()==os.environ['GITHUB_SHA']
+              assert z.read('RUN-ID').decode().strip()==os.environ['GITHUB_RUN_ID']
+              checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./')
+                  assert n in names-{'SHA256SUMS'} and n not in checks
+                  assert hashlib.sha256(z.read(n)).hexdigest()==h
+                  checks[n]=h
+              assert set(checks)==names-{'SHA256SUMS'}
+              if os.environ['QUALIFICATION_RESULT']=='success':
+                  ai=json.loads(z.read('AI.json')); browser=json.loads(z.read('BROWSER.json'))
+                  assert ai['matches']==120 and ai['forcedContracts']==84
+                  assert {x['level'] for x in browser['results']}=={'easy','medium','hard'}
+                  assert all(x['minComputerDelay']>=500 and x['minHold']>=1000 and x['privacyLeaks']==0 for x in browser['results'])
+                  for n in ['AI.json','BROWSER.json']:(p/n).write_bytes(z.read(n))
+              (p/'PROVENANCE.json').write_text(json.dumps({'run':int(os.environ['GITHUB_RUN_ID']),'artifact':int(os.environ['ARTIFACT_ID']),'source':os.environ['GITHUB_SHA'],'conclusion':os.environ['QUALIFICATION_RESULT'],'sha256':digest,'bytes':len(raw),'gitBlob':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),'members':sorted(names),'checksums':checks},indent=2)+'\n')
+          print('Verified',len(checks),'original internal checksums')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-04 permanently archive exact qualification evidence"
+          git push origin HEAD:implementation/fh-04-ai

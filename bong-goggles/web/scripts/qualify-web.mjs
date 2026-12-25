@@ -122,7 +122,7 @@ for(const [name,growth] of Object.entries(catalogueHousekeepingGrowth)){const f=
 // MJ-1 has its own independently bounded artwork and manifest allowance.
 // SP-1: isolated artwork and manifest allowance; inherited caps unchanged.
 const fhArt=await verifyPublishedFiveHundredArt(resolve(root,'..'),root);
- const fhModules=new Map([['core/five-hundred-art.js',8192],['core/five-hundred-art.json',65536],['core/five-hundred-rules.json',4096],['core/five-hundred-engine.js',16*1024],['core/five-hundred-table.js',48*1024],['core/five-hundred-table.css',24*1024],['core/five-hundred-table.html',2048],['core/five-hundred-entry.js',2048]]);
+ const fhModules=new Map([['core/five-hundred-art.js',8192],['core/five-hundred-art.json',65536],['core/five-hundred-rules.json',4096],['core/five-hundred-engine.js',16*1024],['core/five-hundred-table.js',48*1024],['core/five-hundred-table.css',24*1024],['core/five-hundred-table.html',2048],['core/five-hundred-entry.js',2048],['core/five-hundred-ai.js',24*1024]]);
  let fhCodeBytes=0;
  for(const [name,cap] of fhModules){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('FH foundation/engine module budget '+name);fhCodeBytes+=f.size;}
  const fhGrowth={"core/classics.js":103,"core/games-ui.js":167,"core/shared-game-ui.js":404};

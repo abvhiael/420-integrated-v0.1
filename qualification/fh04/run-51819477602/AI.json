@@ -1,0 +1,52 @@
+{
+  "matches": 120,
+  "commands": 61859,
+  "hands": 1356,
+  "redeals": 41,
+  "forcedContracts": 84,
+  "phases": {
+    "bidding": 5588,
+    "kitty-discard": 1337,
+    "playing": 53744,
+    "nullo-exchange": 19,
+    "nullo-discard": 19,
+    "hand-complete": 1152
+  },
+  "nominations": 24,
+  "policyDifferences": {
+    "easyMedium": 2305,
+    "mediumHard": 3618
+  },
+  "levels": {
+    "easy": {
+      "matches": 40,
+      "commands": 22388,
+      "hands": 484,
+      "redeals": 41,
+      "contractBids": 635,
+      "passes": 1465,
+      "humanTeamWins": 26,
+      "opponentTeamWins": 14
+    },
+    "medium": {
+      "matches": 40,
+      "commands": 19280,
+      "hands": 420,
+      "redeals": 0,
+      "contractBids": 612,
+      "passes": 1068,
+      "humanTeamWins": 21,
+      "opponentTeamWins": 19
+    },
+    "hard": {
+      "matches": 40,
+      "commands": 16582,
+      "hands": 368,
+      "redeals": 0,
+      "contractBids": 554,
+      "passes": 918,
+      "humanTeamWins": 12,
+      "opponentTeamWins": 28
+    }
+  }
+}

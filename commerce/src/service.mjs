@@ -441,7 +441,9 @@ export class CommerceService {
       paid=state!=='REFUNDED'&&state!=='REFUND_REPORT_PENDING'&&status!==6;
     }
     this.db.run('UPDATE checkout_attempts SET state=?,payment_id=?,quote_id=? WHERE attempt_id=?',state,paymentId,null,attemptId);
-    return {attemptId,orderId:a.order_id,expiresAt:a.expires_at,fulfillmentHash:order.fulfillmentHash??null,merchantId:a.merchant_id,seller:a.seller,buyer:a.customer_scope,asset:a.asset,total:a.total,state,paid,reserved:['CREATED','PAYMENT_SIGNATURE_REQUIRED','MERCHANT_INVOICE_PENDING','PAYMENT_REPORT_PENDING','REFUND_REPORT_PENDING','PAID','FULFILLED','DISPUTED'].includes(state),invoiceId,paymentId,receiptHash,recoveryIntent,refundedBaseUnits,refundAuthorizedBaseUnits,...(financial??{paymentPrincipalBaseUnits:'0',tipBaseUnits:'0',grossPaidBaseUnits:'0',refundUndeliveredBaseUnits:'0',refundRemainingBaseUnits:'0',refundDeliveryState:'NONE'}),paymentAllowed:state==='PAYMENT_SIGNATURE_REQUIRED',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    let paymentAllowed=state==='PAYMENT_SIGNATURE_REQUIRED',admissionStatus='NOT_REQUIRED_FOR_EXISTING_ORDER_READ';
+    if(paymentAllowed&&this.admission){try{const listing=await source.listing(a.listing_id);await this.admit(source,a.merchant_id,merchant,a.listing_id,listing,'PAYMENT_REVIEW');admissionStatus='REVIEWED_SYNTHETIC';}catch{paymentAllowed=false;admissionStatus='BLOCKED_BY_ADMISSION';}}
+    return {attemptId,orderId:a.order_id,expiresAt:a.expires_at,fulfillmentHash:order.fulfillmentHash??null,merchantId:a.merchant_id,seller:a.seller,buyer:a.customer_scope,asset:a.asset,total:a.total,state,paid,reserved:['CREATED','PAYMENT_SIGNATURE_REQUIRED','MERCHANT_INVOICE_PENDING','PAYMENT_REPORT_PENDING','REFUND_REPORT_PENDING','PAID','FULFILLED','DISPUTED'].includes(state),invoiceId,paymentId,receiptHash,recoveryIntent,refundedBaseUnits,refundAuthorizedBaseUnits,...(financial??{paymentPrincipalBaseUnits:'0',tipBaseUnits:'0',grossPaidBaseUnits:'0',refundUndeliveredBaseUnits:'0',refundRemainingBaseUnits:'0',refundDeliveryState:'NONE'}),paymentAllowed,admissionStatus,provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }
   // COM-6: projections only. Canonical Pay/Market remain financial authorities.
   async merchantOperations(actor,storeId,{offset=0,limit=25,snapshot=null}={}) {
@@ -481,6 +483,7 @@ export class CommerceService {
       keys(input,['action','expiresInSeconds','refundWindowSeconds']);
       integer(input.expiresInSeconds,3600,7*86400);integer(input.refundWindowSeconds,0,90*86400);
       requireThat(status.state==='MERCHANT_INVOICE_PENDING'&&Number(order.status)===1&&row.asset===zeroAddress&&source.checkoutGraph&&source.nativeAcceptedAssetsHash,'invoice_not_eligible',409);
+      if(this.admission)await this.admit(source,store.merchant_id,merchant,row.listing_id,await source.listing(row.listing_id),'ISSUE_INVOICE');
       const invoiceId=bytes32(await source.invoiceId(row.order_id)),invoice=await source.invoice(invoiceId),paid=await source.invoicePaid(invoiceId);
       requireThat(await source.guardedOrder(row.order_id,invoiceId,order)&&!invoice.active&&(!invoice.merchant||wallet(invoice.merchant)===zeroAddress)&&paid.amount==='0'&&!paid.closed&&await source.checkoutPayment(invoiceId)==='0x'+'0'.repeat(64),'invoice_not_eligible',409);
       const assetsHash=bytes32(await source.nativeAcceptedAssetsHash()),zero='0x'+'0'.repeat(64);
@@ -921,7 +924,7 @@ export class CommerceService {
       });
     }
     const row=this.db.get('SELECT * FROM commerce_notification_preferences WHERE store_id=?',storeId);
-    return {enabled:!!(row&&row.controller===wallet(actor)&&row.generation===generation&&row.enabled===1),externalEnabled:!!(route&&row?.controller===wallet(actor)&&row.generation===generation&&row.enabled===1&&row.external_enabled===1),channels:route?['in_app','external']:['in_app'],externalDelivery:route?'EXPLICIT_OPT_IN_REQUIRED':'NOT_CONFIGURED',promotionalConsent:false,source:'420Market finalized shared Indexer events',authority:'NONCANONICAL_LOCAL_FEED'};
+    return {enabled:!!(row&&row.controller===wallet(actor)&&row.generation===generation&&row.enabled===1),externalEnabled:!!(route&&row?.controller===wallet(actor)&&row.generation===generation&&row.enabled===1&&row.external_enabled===1),channels:route?['in_app','external']:['in_app'],externalDelivery:route?(row?.external_enabled===1&&row?.generation===generation&&row?.controller===wallet(actor)&&row?.enabled===1?'OPTED_IN_MANUAL_ENQUEUE':'EXPLICIT_OPT_IN_REQUIRED'):'NOT_CONFIGURED',promotionalConsent:false,source:'420Market finalized shared Indexer events',authority:'NONCANONICAL_LOCAL_FEED'};
   }
   async merchantNotifications(actor,storeId,{limit=25,cursor=null}={}) {
     const {merchant,source}=await this.access(actor,storeId,'publish');
@@ -975,7 +978,7 @@ export class CommerceService {
     // A fresh authority read immediately before transport; the shared service
     // independently checks ownership, consent and provenance at enqueue time.
     const latest=await this.source(),m=await latest.merchant(store.merchant_id);
-    requireThat(m.active&&wallet(m.controller)===controller&&String(await latest.merchantGeneration(store.merchant_id))===generation&&read(),'notification_delivery_denied',403);
+    requireThat(latest.blockNumber>=row.block_number&&m.active&&wallet(m.controller)===controller&&String(await latest.merchantGeneration(store.merchant_id))===generation&&read(),'notification_delivery_denied',403);
     return this.sharedServices.enqueue(storeId,controller,generation,{id:eventId,eventName:event.eventName,chainId:this.chainId,blockNumber:row.block_number,finality:'finalized'});
   }
   async merchantIntegrations(actor,storeId) {

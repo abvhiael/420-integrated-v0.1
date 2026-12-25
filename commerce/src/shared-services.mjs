@@ -34,17 +34,18 @@ export class CommerceAdmission {
   this.policy=p;
   this.remote=binding(config,'compliance','c051-v1',credential);
   // No optional external approval can bypass the explicitly reviewed synthetic allowlist.
-  if(p.requireCompliance===true)requireThat(this.remote,'compliance_not_configured',503);
+  requireThat(typeof p.requireCompliance==='boolean'&&(config.environment==='local'||p.requireCompliance),'compliance_required_for_nonlocal',503);
+  if(p.requireCompliance)requireThat(this.remote,'compliance_not_configured',503);
   for(const e of p.entries){
    keys(e,['listingId','merchantId','controller','generation','category','metadataHash','assetRef','policyId','adapterId','reviewDigest','expiresAt']);
    requireThat([e.listingId,e.merchantId,e.metadataHash,e.assetRef,e.policyId,e.adapterId].every(word)&&wallet(e.controller)===e.controller&&/^(0|[1-9][0-9]{0,19})$/.test(e.generation)&&Object.hasOwn(supported,e.category)&&digest(e.reviewDigest)&&Number.isSafeInteger(e.expiresAt)&&!this.entries.has(e.listingId),'admission_entry_invalid',503);
    this.entries.set(e.listingId,Object.freeze({...e}));
   }
  }
- status(){return {status:this.policy?(this.remote?'REVIEWED_SYNTHETIC_WITH_COMPLIANCE':'REVIEWED_SYNTHETIC_ONLY'):'DISABLED_NO_REVIEWED_POLICY',supported:Object.keys(supported),prohibited:['real cannabis or regulated substances','alcohol/tobacco','weapons','financial products','real services and licences','rights/token/bridge/resource transactions','unreviewed or real-world products'],executionAuthorized:false};}
+ status(){return {authority:'420Commerce reviewed synthetic allowlist; 420Compliance assessment only',status:this.policy?(this.remote?'REVIEWED_SYNTHETIC_WITH_COMPLIANCE':'REVIEWED_SYNTHETIC_ONLY'):'DISABLED_NO_REVIEWED_POLICY',supported:Object.keys(supported),prohibited:['real cannabis or regulated substances','alcohol/tobacco','weapons','financial products','real services and licences','rights/token/bridge/resource transactions','unreviewed or real-world products'],executionAuthorized:false};}
  approved(merchantId,listingId,l){
   const e=this.entries.get(listingId);
-  return !!(e&&e.expiresAt>this.now()&&e.merchantId===merchantId&&l&&l.seller===e.controller&&l.itemClass===supported[e.category]&&l.metadataHash===e.metadataHash&&l.assetRef===e.assetRef&&l.policyId===e.policyId&&l.settlementAdapterId===e.adapterId&&l.quoteAsset===zero);
+  return !!(e&&e.expiresAt>this.now()&&e.merchantId===merchantId&&l&&typeof l.seller==='string'&&l.seller.toLowerCase()===e.controller&&l.itemClass===supported[e.category]&&l.metadataHash===e.metadataHash&&l.assetRef===e.assetRef&&l.policyId===e.policyId&&l.settlementAdapterId===e.adapterId&&typeof l.quoteAsset==='string'&&l.quoteAsset.toLowerCase()===zero);
  }
  async check(source,merchantId,merchant,listingId,l,operation){
   requireThat(this.approved(merchantId,listingId,l)&&merchant.active===true&&Number(merchant.status)===1,'commerce_admission_denied',403);
@@ -85,7 +86,7 @@ export class SharedServices {
     const x=this.config.identityNames[name],address=wallet(x.address),codeHash=bytes32(x.codeHash);
     const r=await exchange(this.fetcher,new URL('/v1/verify/'+this.config.chainId+'/'+address+'/'+codeHash,this.verify.origin),null);
     const i=r.integration,d=r.record?.deployment;
-    requireThat(String(d?.chainId)===this.config.chainId&&wallet(d.address)===address&&d.runtimeCodeHash===codeHash&&i?.canonical===false&&i.registryAuthority===false&&i.walletAuthority===false&&i.bindingKey===r.record.bindingKey&&i.recordHash===r.record.recordHash&&/^sha256:[0-9a-f]{64}$/.test(i.recordHash)&&['FULL_MATCH','PARTIAL_MATCH','MISMATCH','UNVERIFIABLE'].includes(i.verificationClass)&&i.verificationClass===r.record.classification?.class,'verify_binding_mismatch',503);
+    requireThat(String(d?.chainId)===this.config.chainId&&wallet(d.address)===address&&d.runtimeCodeHash===codeHash&&i?.canonical===false&&i.registryAuthority===false&&i.walletAuthority===false&&i.bindingKey===this.config.chainId+':'+address+':'+codeHash&&i.bindingKey===r.record.bindingKey&&i.recordHash===r.record.recordHash&&/^sha256:[0-9a-f]{64}$/.test(i.recordHash)&&['FULL_MATCH','PARTIAL_MATCH','MISMATCH','UNVERIFIABLE'].includes(i.verificationClass)&&i.verificationClass===r.record.classification?.class,'verify_binding_mismatch',503);
     results.push({component:name,classification:i.verificationClass,recordHash:i.recordHash});
    }
    return {...base,status:'SOURCE_EVIDENCE_AVAILABLE',results};

@@ -180,3 +180,24 @@ test('HSM-R09 signed merchant paging and seller action/delivery endpoints',async
 test('HSM-R10 public search handles encoded spaces, unicode and reserved punctuation without path normalization',async t=>{
  const f=await running(t);await published(f);const sdk=f.sdk();assert.equal((await sdk.search({query:'A product'})).items.length,1);assert.equal((await sdk.search({query:'café & tea'})).items.length,0);assert.equal((await sdk.search({query:"' OR 1=1 --"})).items.length,0);assert.equal((await sdk.search()).state,'degraded');assert.equal((await sdk.search()).externalSearch.status,'NOT_CONFIGURED');for(const path of ['/v1/%73earch','/v1/search?query=%ZZ','/v1/search?query=%00','/v1/search?query=a&query=b'])assert.equal((await fetch(f.baseUrl+path)).status,400,path);
 });
+
+// R11 signed transport uses the real Commerce HTTP/SQLite/SDK boundary.
+import {SharedServices} from '../src/shared-services.mjs';
+import {hash} from '../src/security.mjs';
+import {batch,header,address} from './fixtures.mjs';
+test('HSM-R11 explicit external consent, scoped signed delivery and controller generation',async t=>{
+ const f=await running(t),{store,attempt}=await checkout(f),owner=f.sdk(seller),requests=[];
+ await f.projection.ingest(batch([]),[header(1,b32(100),b32(99),true)]);
+ const route={storeId:store.store_id,controller:seller.address.toLowerCase(),generation:'0',subject:'subject-1',subscriptionId:'sub-1',recipient:'opaque-destination',policyVersion:'policy-1'};
+ f.service.sharedServices=new SharedServices({environment:'local',chainId:'420',sharedServices:{notifications:{verified:true,chainId:'420',apiVersion:'private-delivery-v1',origin:'https://notifications.example.invalid',routes:[route]}}},{notificationsCredential:'n'.repeat(64),fetcher:async(url,options)=>{const req=JSON.parse(options.body);requests.push({url,req,options});return new Response(JSON.stringify({deliveryId:'receipt-1',idempotencyKey:req.idempotencyKey,status:'pending',version:1}));}});
+ const e={eventName:'OrderCreated',fields:{orderId:attempt.orderId},provenance:{transactionHash:b32(200),logIndex:0}},eventId='420evt:v1:420:'+b32(100)+':'+b32(200)+':0',payload=JSON.stringify(e);
+ f.db.run('INSERT INTO event_inbox VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,1)',eventId,'420',1,b32(100),b32(200),0,0,address(23),'420Market.OrderCreated',hash(payload),payload,'finalized',f.now());
+ const n=hash(eventId);await owner.setMerchantNotificationPreferences(store.store_id,true);await owner.merchantNotifications(store.store_id);
+ await assert.rejects(()=>owner.deliverMerchantNotification(store.store_id,n),e=>e.code==='notification_delivery_denied');assert.equal(requests.length,0);
+ const consent=await owner.setMerchantNotificationPreferences(store.store_id,true,true);assert.equal(consent.externalEnabled,true);assert.equal(requests.length,0);
+ await assert.rejects(()=>f.sdk(attacker).deliverMerchantNotification(store.store_id,n),e=>e.code==='forbidden');
+ const a=await owner.deliverMerchantNotification(store.store_id,n),b=await owner.deliverMerchantNotification(store.store_id,n);assert.equal(a.status,'pending');assert.equal(a.authoritative,false);assert.deepEqual(a,b);assert.equal(requests.length,2);assert.equal(requests[0].req.idempotencyKey,requests[1].req.idempotencyKey);assert.equal(requests[0].req.event.schema,'420commerce-notification-v1');assert.equal(JSON.stringify(requests[0].req).includes(attempt.orderId),false);assert.equal(requests[0].options.redirect,'error');
+ f.db.run('UPDATE event_inbox SET canonical=0 WHERE event_id=?',eventId);await assert.rejects(()=>owner.deliverMerchantNotification(store.store_id,n),e=>e.code==='notification_delivery_denied');f.db.run('UPDATE event_inbox SET canonical=1 WHERE event_id=?',eventId);
+ await owner.setMerchantNotificationPreferences(store.store_id,false);await assert.rejects(()=>owner.deliverMerchantNotification(store.store_id,n),e=>e.code==='notification_delivery_denied');assert.equal(requests.length,2);
+ await owner.setMerchantNotificationPreferences(store.store_id,true,true);f.setController(attacker.address);f.setController(seller.address);assert.equal((await owner.merchantNotificationPreferences(store.store_id)).enabled,false);await assert.rejects(()=>owner.deliverMerchantNotification(store.store_id,n),e=>e.code==='external_delivery_not_configured');assert.equal(requests.length,2);
+});

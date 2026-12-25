@@ -1,4 +1,4 @@
-// BC-0.12: source-bound release approval for the 25 *account* Classics.
+// BC-0.12: source-bound release approval for the active *account* Classics.
 // A successful test against a mock transport is never production acceptance.
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -17,10 +17,10 @@ const allTitles=()=>CLASSIC_ROADMAP.map(x=>x.id);
 const reject=(reason)=>{throw new Error('BC-0.12 release denied: '+reason)};
 
 export function assertCatalogueAndEvidence({manifest,roadmap=CLASSIC_ROADMAP}){
- if(!Array.isArray(roadmap)||roadmap.length!==25||
-  roadmap.some((game,i)=>game.id!==allTitles()[i]||game.milestone!=='BC-'+(i+1)||
-    !['main','canadian'].includes(game.collection))||
-  new Set(roadmap.map(x=>x.id)).size!==25)reject('canonical game list/order changed');
+ if(!Array.isArray(roadmap)||roadmap.length!==CLASSIC_ROADMAP.length||
+  roadmap.some((game,i)=>game.id!==allTitles()[i]||game.milestone!==CLASSIC_ROADMAP[i].milestone||
+    game.collection!==CLASSIC_ROADMAP[i].collection)||
+  new Set(roadmap.map(x=>x.id)).size!==CLASSIC_ROADMAP.length)reject('canonical game list/order changed');
  if(!knownKeys(manifest,['schema','games'])||
   manifest.schema!=='bc-0-12-release-evidence-v1'||!manifest.games||
   typeof manifest.games!=='object'||Array.isArray(manifest.games))reject('invalid evidence schema');

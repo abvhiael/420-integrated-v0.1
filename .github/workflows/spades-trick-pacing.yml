@@ -1,4 +1,4 @@
-name: Spades browser-only pacing correction and qualified production publication
+name: Spades browser-only pacing recovery and qualified production publication
 on:
   push:
     branches: [fix/spades-trick-pacing]
@@ -23,25 +23,39 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
+      - name: Establish explicit container Git context
+        id: context
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          test -d "$GITHUB_WORKSPACE/.git"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" rev-parse --show-toplevel)" = "$GITHUB_WORKSPACE"
+          test "$(git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
+          git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" status --short
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Recover original successful regression and build evidence; freeze exact source
+        id: recover
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p ../../qualification/spades-pacing/original
-          git diff --exit-code e37782f2904ce7197e23bbe4a916ddf53f6b3e91 HEAD -- . ../../cmd/bong-goggles-social ../../packages/spadesdeck ../../services/bong-goggles-account-social ../../deployments/bong-goggles-spades
           curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17812438335/zip" -o ../../qualification/spades-pacing/original.zip
           echo '139cfec22e246ac29e0ff28a48a11abdadfa6b3087cb00acfc37fccbea1f60f4  ../../qualification/spades-pacing/original.zip' | sha256sum -c -
           python3 -m zipfile -e ../../qualification/spades-pacing/original.zip ../../qualification/spades-pacing/original
           (cd ../../qualification/spades-pacing/original && sha256sum -c SHA256SUMS && test "$(find . -type f | wc -l)" -eq 5)
           test "$(cat ../../qualification/spades-pacing/original/source-sha.txt)" = e37782f2904ce7197e23bbe4a916ddf53f6b3e91
           sha256sum -c ../../qualification/spades-pacing/original/SOURCE-SHA256SUMS
-          git rev-parse HEAD > ../../qualification/spades-pacing/source-sha.txt
+          git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" diff --exit-code e37782f2904ce7197e23bbe4a916ddf53f6b3e91 HEAD -- bong-goggles/web cmd/bong-goggles-social packages/spadesdeck services/bong-goggles-account-social deployments/bong-goggles-spades
+          git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" rev-parse HEAD > ../../qualification/spades-pacing/source-sha.txt
+          printf '%s\n' 'Original run 51694765200: regressions/build PASS; browser setup cancelled at dependency-download timeout; original artifact 17812438335 verified.' 'Corrective run 51697297962: container initialization PASS; Git repository context failed (129); browser tests skipped; empty evidence manifest artifact 17813528540, digest df641343a6afb6e2f46afbbb534ec3701164832ba89c7e8ecc89c932d0cef73f; not qualification evidence.' > ../../qualification/spades-pacing/PRIOR-RUNS.txt
       - name: Reconstruct browser fixture only; no regression rerun
+        id: fixture
         run: |
           set -euo pipefail
           npm ci --no-audit --no-fund
@@ -52,17 +66,26 @@ jobs:
           npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
           node --input-type=module -e 'import {chromium,webkit} from "playwright";import {existsSync} from "node:fs";for(const b of [chromium,webkit]){if(!existsSync(b.executablePath()))throw Error("Pinned browser not installed: "+b.name());console.log(b.name()+" preinstalled");}'
       - name: Outstanding browser qualification only - full trick pacing and winner announcement
+        id: browser
         run: |
           set -euo pipefail
           node scripts/qualify-spades-pacing.mjs
           node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const r=JSON.parse(await readFile("../../qualification/spades-pacing/REPORT.json"));assert.equal(r.status,"PASS");assert.equal(r.results.length,3);for(const s of r.results){assert.equal(s.holds.length,13);assert.ok(s.minHoldMs>=980);assert.ok(s.minComputerPlayMs>=480);console.log(s.engine,s.level,"minHoldMs",s.minHoldMs,"minComputerPlayMs",s.minComputerPlayMs)}assert.deepEqual(r.unexpected,[]);'
-      - name: Seal retained and corrective evidence
+      - name: Seal retained and corrective evidence even if prerequisites fail
         if: always()
+        working-directory: ${{ github.workspace }}
+        env:
+          CONTEXT_RESULT: ${{ steps.context.outcome }}
+          RECOVERY_RESULT: ${{ steps.recover.outcome }}
+          FIXTURE_RESULT: ${{ steps.fixture.outcome }}
+          BROWSER_RESULT: ${{ steps.browser.outcome }}
         run: |
           set -euo pipefail
-          mkdir -p ../../qualification/spades-pacing
-          cd ../../qualification/spades-pacing
+          mkdir -p qualification/spades-pacing
+          cd qualification/spades-pacing
+          printf 'Run: %s; attempt: %s\nSource: %s\nGit context: %s\nEvidence recovery: %s\nFixture: %s\nBrowser: %s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$CONTEXT_RESULT" "$RECOVERY_RESULT" "$FIXTURE_RESULT" "$BROWSER_RESULT" > EXECUTION-STATUS.txt
           find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          test -s SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
@@ -70,7 +93,7 @@ jobs:
           name: spades-pacing-browser-corrective
           path: qualification/spades-pacing/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
   publish-qualified:
     needs: pacing-browser
     runs-on: ubuntu-24.04
@@ -91,6 +114,10 @@ jobs:
           set -euo pipefail
           (cd qualification/spades-pacing && sha256sum -c SHA256SUMS)
           test "$(cat qualification/spades-pacing/source-sha.txt)" = "$GITHUB_SHA"
+          grep -Fx 'Git context: success' qualification/spades-pacing/EXECUTION-STATUS.txt
+          grep -Fx 'Evidence recovery: success' qualification/spades-pacing/EXECUTION-STATUS.txt
+          grep -Fx 'Fixture: success' qualification/spades-pacing/EXECUTION-STATUS.txt
+          grep -Fx 'Browser: success' qualification/spades-pacing/EXECUTION-STATUS.txt
           node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const r=JSON.parse(await readFile("qualification/spades-pacing/REPORT.json"));assert.equal(r.status,"PASS");assert.equal(r.results.length,3);'
           (cd bong-goggles/web && sha256sum -c ../../qualification/spades-pacing/original/SOURCE-SHA256SUMS)
           git config user.name 'github-actions[bot]'
@@ -162,4 +189,4 @@ jobs:
           name: spades-pacing-production-publication
           path: qualification/sp10-live/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7

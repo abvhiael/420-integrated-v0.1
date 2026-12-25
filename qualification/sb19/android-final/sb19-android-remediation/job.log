@@ -1,0 +1,970 @@
+﻿2026-12-25T05:02:23.3339046Z Current runner version: '2.338.2'
+2026-12-25T05:02:23.3357513Z ##[group]Runner Image Provisioner
+2026-12-25T05:02:23.3358190Z Hosted Compute Agent
+2026-12-25T05:02:23.3358581Z Version: 20261111.635
+2026-12-25T05:02:23.3359051Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-25T05:02:23.3359616Z Build Date: 2026-11-11T01:49:01Z
+2026-12-25T05:02:23.3360260Z Worker ID: {2f402496-e4df-4f2b-85ba-fb969f46d67e}
+2026-12-25T05:02:23.3360788Z Region: us-west-2
+2026-12-25T05:02:23.3361180Z Cloud: AWS
+2026-12-25T05:02:23.3361566Z ##[endgroup]
+2026-12-25T05:02:23.3362530Z ##[group]Operating System
+2026-12-25T05:02:23.3362995Z Ubuntu
+2026-12-25T05:02:23.3363374Z 24.04.5
+2026-12-25T05:02:23.3363726Z LTS
+2026-12-25T05:02:23.3364087Z ##[endgroup]
+2026-12-25T05:02:23.3364452Z ##[group]Runner Image
+2026-12-25T05:02:23.3364855Z Image: ubuntu-24.04
+2026-12-25T05:02:23.3365283Z Version: 20261129.29.1
+2026-12-25T05:02:23.3366452Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-25T05:02:23.3367559Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-25T05:02:23.3368216Z ##[endgroup]
+2026-12-25T05:02:23.3369037Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T05:02:23.3370725Z Contents: read
+2026-12-25T05:02:23.3371173Z Metadata: read
+2026-12-25T05:02:23.3371555Z ##[endgroup]
+2026-12-25T05:02:23.3373355Z Secret source: Actions
+2026-12-25T05:02:23.3373999Z Cache mode: write
+2026-12-25T05:02:23.3374540Z Prepare workflow directory
+2026-12-25T05:02:23.3603604Z Prepare all required actions
+2026-12-25T05:02:23.3654704Z Getting action download info
+2026-12-25T05:02:23.8129785Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-25T05:02:24.3936653Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-25T05:02:24.7758813Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-25T05:02:25.6091610Z Download action repository 'reactivecircus/android-emulator-runner@v2' (SHA:a421e43855164a8197daf9d8d40fe71c6996bb0d)
+2026-12-25T05:02:25.8933618Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-25T05:02:26.1725820Z Complete job name: android
+2026-12-25T05:02:26.2309208Z ##[group]Run actions/checkout@v4
+2026-12-25T05:02:26.2309719Z with:
+2026-12-25T05:02:26.2309992Z   ref: e5372a8d22cf1f16c6c2365ff31b4fe13e72f014
+2026-12-25T05:02:26.2310308Z   persist-credentials: false
+2026-12-25T05:02:26.2310640Z   repository: abvhiael/420-integrated-v0.1
+2026-12-25T05:02:26.2312744Z   token: ***
+2026-12-25T05:02:26.2313002Z   ssh-strict: true
+2026-12-25T05:02:26.2313262Z   ssh-user: git
+2026-12-25T05:02:26.2313494Z   clean: true
+2026-12-25T05:02:26.2313800Z   sparse-checkout-cone-mode: true
+2026-12-25T05:02:26.2314089Z   fetch-depth: 1
+2026-12-25T05:02:26.2314331Z   fetch-tags: false
+2026-12-25T05:02:26.2314620Z   show-progress: true
+2026-12-25T05:02:26.2314878Z   lfs: false
+2026-12-25T05:02:26.2315156Z   submodules: false
+2026-12-25T05:02:26.2315634Z   set-safe-directory: true
+2026-12-25T05:02:26.2315943Z   allow-unsafe-pr-checkout: false
+2026-12-25T05:02:26.2316408Z ##[endgroup]
+2026-12-25T05:02:27.7669538Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-25T05:02:27.7671055Z ##[group]Getting Git version info
+2026-12-25T05:02:27.7671471Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T05:02:27.7672023Z [command]/usr/bin/git version
+2026-12-25T05:02:27.9534816Z git version 2.56.1
+2026-12-25T05:02:27.9549957Z ##[endgroup]
+2026-12-25T05:02:27.9561407Z Temporarily overriding HOME='/home/runner/work/_temp/dad4fd05-781b-4c6c-8d5d-6f094244c14b' before making global git config changes
+2026-12-25T05:02:27.9562358Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T05:02:27.9565869Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T05:02:27.9621524Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T05:02:27.9623758Z ##[group]Initializing the repository
+2026-12-25T05:02:27.9627902Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T05:02:28.0065226Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T05:02:28.0066153Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T05:02:28.0066753Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T05:02:28.0067123Z hint: call:
+2026-12-25T05:02:28.0067324Z hint:
+2026-12-25T05:02:28.0067672Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T05:02:28.0067989Z hint:
+2026-12-25T05:02:28.0068297Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T05:02:28.0068722Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T05:02:28.0069077Z hint:
+2026-12-25T05:02:28.0069337Z hint: 	git branch -m <name>
+2026-12-25T05:02:28.0069724Z hint:
+2026-12-25T05:02:28.0070068Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T05:02:28.0080012Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-25T05:02:28.0087653Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T05:02:28.0141030Z ##[endgroup]
+2026-12-25T05:02:28.0143648Z ##[group]Disabling automatic garbage collection
+2026-12-25T05:02:28.0144160Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-25T05:02:28.0168175Z ##[endgroup]
+2026-12-25T05:02:28.0168734Z ##[group]Setting up auth
+2026-12-25T05:02:28.0173562Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T05:02:28.0202501Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T05:02:28.2449588Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T05:02:28.2475220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T05:02:28.2623374Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T05:02:28.2647917Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T05:02:28.2794795Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T05:02:28.2821681Z ##[endgroup]
+2026-12-25T05:02:28.2822362Z ##[group]Fetching the repository
+2026-12-25T05:02:28.2833856Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin e5372a8d22cf1f16c6c2365ff31b4fe13e72f014
+2026-12-25T05:03:44.5686789Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T05:03:44.5690774Z  * branch              e5372a8d22cf1f16c6c2365ff31b4fe13e72f014 -> FETCH_HEAD
+2026-12-25T05:03:44.5692463Z ##[endgroup]
+2026-12-25T05:03:44.5693013Z ##[group]Determining the checkout info
+2026-12-25T05:03:44.5699190Z ##[endgroup]
+2026-12-25T05:03:44.5703606Z [command]/usr/bin/git sparse-checkout disable
+2026-12-25T05:03:44.5755111Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T05:03:44.5816892Z ##[group]Checking out the ref
+2026-12-25T05:03:44.5817556Z [command]/usr/bin/git checkout --progress --force e5372a8d22cf1f16c6c2365ff31b4fe13e72f014
+2026-12-25T05:03:45.6032197Z Updating files:  11% (2659/22648)
+2026-12-25T05:03:45.6465026Z Updating files:  12% (2718/22648)
+2026-12-25T05:03:45.7773069Z Updating files:  13% (2945/22648)
+2026-12-25T05:03:45.8048835Z Updating files:  14% (3171/22648)
+2026-12-25T05:03:45.8503572Z Updating files:  15% (3398/22648)
+2026-12-25T05:03:45.8900444Z Updating files:  16% (3624/22648)
+2026-12-25T05:03:45.8991010Z Updating files:  17% (3851/22648)
+2026-12-25T05:03:45.9072346Z Updating files:  18% (4077/22648)
+2026-12-25T05:03:45.9328241Z Updating files:  19% (4304/22648)
+2026-12-25T05:03:46.4388613Z Updating files:  20% (4530/22648)
+2026-12-25T05:03:46.5966043Z Updating files:  21% (4757/22648)
+2026-12-25T05:03:46.6376575Z Updating files:  21% (4849/22648)
+2026-12-25T05:03:47.0837365Z Updating files:  22% (4983/22648)
+2026-12-25T05:03:47.1620298Z Updating files:  23% (5210/22648)
+2026-12-25T05:03:47.1651574Z Updating files:  24% (5436/22648)
+2026-12-25T05:03:47.1697777Z Updating files:  25% (5662/22648)
+2026-12-25T05:03:47.1960594Z Updating files:  26% (5889/22648)
+2026-12-25T05:03:47.2050507Z Updating files:  27% (6115/22648)
+2026-12-25T05:03:47.2114867Z Updating files:  28% (6342/22648)
+2026-12-25T05:03:47.2201239Z Updating files:  29% (6568/22648)
+2026-12-25T05:03:47.2295255Z Updating files:  30% (6795/22648)
+2026-12-25T05:03:47.2360489Z Updating files:  31% (7021/22648)
+2026-12-25T05:03:47.2412519Z Updating files:  32% (7248/22648)
+2026-12-25T05:03:47.2499217Z Updating files:  33% (7474/22648)
+2026-12-25T05:03:47.2592733Z Updating files:  34% (7701/22648)
+2026-12-25T05:03:47.3063105Z Updating files:  35% (7927/22648)
+2026-12-25T05:03:47.3154180Z Updating files:  36% (8154/22648)
+2026-12-25T05:03:47.3265153Z Updating files:  37% (8380/22648)
+2026-12-25T05:03:47.3735630Z Updating files:  38% (8607/22648)
+2026-12-25T05:03:47.3834750Z Updating files:  39% (8833/22648)
+2026-12-25T05:03:47.3932812Z Updating files:  40% (9060/22648)
+2026-12-25T05:03:47.4020479Z Updating files:  41% (9286/22648)
+2026-12-25T05:03:47.4070094Z Updating files:  42% (9513/22648)
+2026-12-25T05:03:47.4139888Z Updating files:  43% (9739/22648)
+2026-12-25T05:03:47.4259084Z Updating files:  44% (9966/22648)
+2026-12-25T05:03:47.8593215Z Updating files:  45% (10192/22648)
+2026-12-25T05:03:47.9063943Z Updating files:  45% (10313/22648)
+2026-12-25T05:03:48.3669458Z Updating files:  46% (10419/22648)
+2026-12-25T05:03:48.3785855Z Updating files:  47% (10645/22648)
+2026-12-25T05:03:48.3865939Z Updating files:  48% (10872/22648)
+2026-12-25T05:03:48.4019134Z Updating files:  49% (11098/22648)
+2026-12-25T05:03:48.4744961Z Updating files:  50% (11324/22648)
+2026-12-25T05:03:48.4826695Z Updating files:  51% (11551/22648)
+2026-12-25T05:03:48.4895103Z Updating files:  52% (11777/22648)
+2026-12-25T05:03:48.5027933Z Updating files:  53% (12004/22648)
+2026-12-25T05:03:48.5110805Z Updating files:  54% (12230/22648)
+2026-12-25T05:03:48.5194871Z Updating files:  55% (12457/22648)
+2026-12-25T05:03:48.5287091Z Updating files:  56% (12683/22648)
+2026-12-25T05:03:48.5420981Z Updating files:  57% (12910/22648)
+2026-12-25T05:03:48.5498566Z Updating files:  58% (13136/22648)
+2026-12-25T05:03:48.5618991Z Updating files:  59% (13363/22648)
+2026-12-25T05:03:48.5726090Z Updating files:  60% (13589/22648)
+2026-12-25T05:03:48.6053967Z Updating files:  61% (13816/22648)
+2026-12-25T05:03:49.1720328Z Updating files:  61% (13865/22648)
+2026-12-25T05:03:49.1784734Z Updating files:  62% (14042/22648)
+2026-12-25T05:03:49.2251779Z Updating files:  63% (14269/22648)
+2026-12-25T05:03:49.2486080Z Updating files:  64% (14495/22648)
+2026-12-25T05:03:49.2865731Z Updating files:  65% (14722/22648)
+2026-12-25T05:03:49.2930298Z Updating files:  66% (14948/22648)
+2026-12-25T05:03:49.2988041Z Updating files:  67% (15175/22648)
+2026-12-25T05:03:49.3061134Z Updating files:  68% (15401/22648)
+2026-12-25T05:03:49.3174974Z Updating files:  69% (15628/22648)
+2026-12-25T05:03:49.3255706Z Updating files:  70% (15854/22648)
+2026-12-25T05:03:49.3327086Z Updating files:  71% (16081/22648)
+2026-12-25T05:03:49.4734202Z Updating files:  72% (16307/22648)
+2026-12-25T05:03:49.5073314Z Updating files:  73% (16534/22648)
+2026-12-25T05:03:49.5726587Z Updating files:  74% (16760/22648)
+2026-12-25T05:03:49.5906319Z Updating files:  75% (16986/22648)
+2026-12-25T05:03:49.5961281Z Updating files:  76% (17213/22648)
+2026-12-25T05:03:49.6347355Z Updating files:  76% (17278/22648)
+2026-12-25T05:03:49.7079012Z Updating files:  77% (17439/22648)
+2026-12-25T05:03:49.8695543Z Updating files:  78% (17666/22648)
+2026-12-25T05:03:49.8752252Z Updating files:  79% (17892/22648)
+2026-12-25T05:03:49.8814285Z Updating files:  80% (18119/22648)
+2026-12-25T05:03:49.9774666Z Updating files:  81% (18345/22648)
+2026-12-25T05:03:49.9856569Z Updating files:  82% (18572/22648)
+2026-12-25T05:03:49.9932815Z Updating files:  83% (18798/22648)
+2026-12-25T05:03:50.0015160Z Updating files:  84% (19025/22648)
+2026-12-25T05:03:50.0093096Z Updating files:  85% (19251/22648)
+2026-12-25T05:03:50.0163003Z Updating files:  86% (19478/22648)
+2026-12-25T05:03:50.0237443Z Updating files:  87% (19704/22648)
+2026-12-25T05:03:50.0325711Z Updating files:  88% (19931/22648)
+2026-12-25T05:03:50.0405251Z Updating files:  89% (20157/22648)
+2026-12-25T05:03:50.0554016Z Updating files:  90% (20384/22648)
+2026-12-25T05:03:50.0622263Z Updating files:  91% (20610/22648)
+2026-12-25T05:03:50.0704084Z Updating files:  92% (20837/22648)
+2026-12-25T05:03:50.0986280Z Updating files:  93% (21063/22648)
+2026-12-25T05:03:50.1148484Z Updating files:  94% (21290/22648)
+2026-12-25T05:03:50.1240569Z Updating files:  95% (21516/22648)
+2026-12-25T05:03:50.1324163Z Updating files:  96% (21743/22648)
+2026-12-25T05:03:50.1406092Z Updating files:  97% (21969/22648)
+2026-12-25T05:03:50.1807019Z Updating files:  98% (22196/22648)
+2026-12-25T05:03:50.2109503Z Updating files:  99% (22422/22648)
+2026-12-25T05:03:50.2109976Z Updating files: 100% (22648/22648)
+2026-12-25T05:03:50.2110349Z Updating files: 100% (22648/22648), done.
+2026-12-25T05:03:50.2407285Z Note: switching to 'e5372a8d22cf1f16c6c2365ff31b4fe13e72f014'.
+2026-12-25T05:03:50.2407612Z 
+2026-12-25T05:03:50.2407785Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-25T05:03:50.2408356Z changes and commit them, and you can discard any commits you make in this
+2026-12-25T05:03:50.2408820Z state without impacting any branches by switching back to a branch.
+2026-12-25T05:03:50.2409029Z 
+2026-12-25T05:03:50.2409208Z If you want to create a new branch to retain commits you create, you may
+2026-12-25T05:03:50.2409812Z do so (now or later) by using -c with the switch command. Example:
+2026-12-25T05:03:50.2410046Z 
+2026-12-25T05:03:50.2410150Z   git switch -c <new-branch-name>
+2026-12-25T05:03:50.2410323Z 
+2026-12-25T05:03:50.2410408Z Or undo this operation with:
+2026-12-25T05:03:50.2410604Z 
+2026-12-25T05:03:50.2410714Z   git switch -
+2026-12-25T05:03:50.2410822Z 
+2026-12-25T05:03:50.2411020Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-25T05:03:50.2411235Z 
+2026-12-25T05:03:50.2411526Z HEAD is now at e5372a8d SB-19 resolve Commons Lang advisory and retain prior corrective evidence
+2026-12-25T05:03:50.2606255Z ##[endgroup]
+2026-12-25T05:03:50.2658170Z [command]/usr/bin/git log -1 --format=%H
+2026-12-25T05:03:50.2679537Z e5372a8d22cf1f16c6c2365ff31b4fe13e72f014
+2026-12-25T05:03:50.2689974Z ##[group]Removing auth
+2026-12-25T05:03:50.2690486Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T05:03:50.2716925Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T05:03:50.2899293Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T05:03:50.2917259Z http.https://github.com/.extraheader
+2026-12-25T05:03:50.2921242Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T05:03:50.2978288Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T05:03:50.3143616Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T05:03:50.3165033Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T05:03:50.3333288Z ##[endgroup]
+2026-12-25T05:03:50.3575925Z ##[group]Run actions/setup-java@v4
+2026-12-25T05:03:50.3576189Z with:
+2026-12-25T05:03:50.3576418Z   distribution: temurin
+2026-12-25T05:03:50.3576654Z   java-version: 17
+2026-12-25T05:03:50.3576868Z   java-package: jdk
+2026-12-25T05:03:50.3577120Z   check-latest: false
+2026-12-25T05:03:50.3577332Z   server-id: github
+2026-12-25T05:03:50.3577580Z   server-username: GITHUB_ACTOR
+2026-12-25T05:03:50.3577838Z   server-password: GITHUB_TOKEN
+2026-12-25T05:03:50.3578096Z   overwrite-settings: true
+2026-12-25T05:03:50.3578337Z   job-status: success
+2026-12-25T05:03:50.3580354Z   token: ***
+2026-12-25T05:03:50.3580564Z ##[endgroup]
+2026-12-25T05:03:50.4930398Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-25T05:03:50.4936651Z ##[group]Installed distributions
+2026-12-25T05:03:50.4979466Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-25T05:03:50.4979771Z Setting Java 17.0.21+2 as the default
+2026-12-25T05:03:50.4986115Z (node:2247) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T05:03:50.4986650Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T05:03:50.4988263Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-25T05:03:50.5041081Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-25T05:03:50.5041302Z 
+2026-12-25T05:03:50.5041452Z Java configuration:
+2026-12-25T05:03:50.5041791Z   Distribution: temurin
+2026-12-25T05:03:50.5042044Z   Version: 17.0.21+2
+2026-12-25T05:03:50.5042415Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:03:50.5042687Z 
+2026-12-25T05:03:50.5043054Z ##[endgroup]
+2026-12-25T05:03:50.5059174Z Creating settings.xml with server-id: github
+2026-12-25T05:03:50.5092839Z Writing to /home/runner/.m2/settings.xml
+2026-12-25T05:03:50.5400954Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-12-25T05:03:50.5401346Z with:
+2026-12-25T05:03:50.5401650Z   gradle-version: 8.9
+2026-12-25T05:03:50.5402018Z   cache-disabled: true
+2026-12-25T05:03:50.5402347Z   cache-read-only: true
+2026-12-25T05:03:50.5402673Z   cache-write-only: false
+2026-12-25T05:03:50.5403009Z   cache-overwrite-existing: false
+2026-12-25T05:03:50.5403423Z   cache-cleanup: on-success
+2026-12-25T05:03:50.5403805Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-25T05:03:50.5404208Z   add-job-summary: always
+2026-12-25T05:03:50.5404556Z   add-job-summary-as-pr-comment: never
+2026-12-25T05:03:50.5404934Z   dependency-graph: disabled
+2026-12-25T05:03:50.5405579Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-25T05:03:50.5406058Z   dependency-graph-continue-on-failure: true
+2026-12-25T05:03:50.5406476Z   build-scan-publish: false
+2026-12-25T05:03:50.5406831Z   validate-wrappers: true
+2026-12-25T05:03:50.5407203Z   allow-snapshot-wrappers: false
+2026-12-25T05:03:50.5407529Z   gradle-home-cache-strict-match: false
+2026-12-25T05:03:50.5407809Z   workflow-job-context: null
+2026-12-25T05:03:50.5410317Z   github-token: ***
+2026-12-25T05:03:50.5410601Z env:
+2026-12-25T05:03:50.5410963Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:03:50.5411505Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:03:50.5411841Z ##[endgroup]
+2026-12-25T05:03:51.6384362Z Cache is disabled: will not restore state from previous builds.
+2026-12-25T05:03:51.6463512Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-25T05:03:51.8106538Z ##[group]All Gradle Wrapper jars are valid
+2026-12-25T05:03:51.8107155Z 
+2026-12-25T05:03:51.8107436Z ##[endgroup]
+2026-12-25T05:03:51.9043051Z ##[group]Provision Gradle 8.9
+2026-12-25T05:03:55.3431675Z Downloaded https://services.gradle.org/distributions/gradle-8.9-bin.zip to /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-8.9-bin.zip (size 136114148)
+2026-12-25T05:03:55.3478357Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-8.9-bin.zip
+2026-12-25T05:03:56.2472505Z Extracted Gradle 8.9 to /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.9
+2026-12-25T05:03:56.2473262Z Provisioned Gradle executable /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.9/bin/gradle
+2026-12-25T05:03:56.2474079Z ##[endgroup]
+2026-12-25T05:03:56.2598721Z ##[group]Run set -euo pipefail
+2026-12-25T05:03:56.2599200Z [36;1mset -euo pipefail[0m
+2026-12-25T05:03:56.2599526Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-25T05:03:56.2599843Z [36;1mSDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"[0m
+2026-12-25T05:03:56.2600163Z [36;1mtest -n "$SDK" && test -d "$SDK"[0m
+2026-12-25T05:03:56.2600491Z [36;1mmanager="$SDK/cmdline-tools/latest/bin/sdkmanager"[0m
+2026-12-25T05:03:56.2600799Z [36;1mif [ ! -x "$manager" ]; then[0m
+2026-12-25T05:03:56.2601190Z [36;1m  manager=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)[0m
+2026-12-25T05:03:56.2601597Z [36;1mfi[0m
+2026-12-25T05:03:56.2601841Z [36;1mtest -n "$manager" && test -x "$manager"[0m
+2026-12-25T05:03:56.2602133Z [36;1mecho "Resolved sdkmanager: $manager"[0m
+2026-12-25T05:03:56.2602497Z [36;1m"$manager" --sdk_root="$SDK" --install 'platforms;android-35' 'build-tools;35.0.0'[0m
+2026-12-25T05:03:56.2603000Z [36;1mecho "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"[0m
+2026-12-25T05:03:56.2603291Z [36;1mecho "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"[0m
+2026-12-25T05:03:56.2603638Z [36;1mecho "$(dirname "$manager")" >> "$GITHUB_PATH"[0m
+2026-12-25T05:03:56.2603944Z [36;1mecho "$SDK/platform-tools" >> "$GITHUB_PATH"[0m
+2026-12-25T05:03:56.2604266Z [36;1mmkdir -p sb19-android-evidence[0m
+2026-12-25T05:03:56.2604579Z [36;1mgit rev-parse HEAD > sb19-android-evidence/commit.txt[0m
+2026-12-25T05:03:56.2604904Z [36;1mjava -version 2>sb19-android-evidence/java.txt[0m
+2026-12-25T05:03:56.2605258Z [36;1mgradle --version >sb19-android-evidence/gradle.txt[0m
+2026-12-25T05:03:56.4852608Z shell: /usr/bin/bash -e {0}
+2026-12-25T05:03:56.4852981Z env:
+2026-12-25T05:03:56.4853346Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:03:56.4853784Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:03:56.4854186Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-25T05:03:56.4854523Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-25T05:03:56.4854810Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-25T05:03:56.4855139Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-25T05:03:56.4855786Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-25T05:03:56.4856236Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-25T05:03:56.4856584Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-25T05:03:56.4856836Z ##[endgroup]
+2026-12-25T05:03:56.5373860Z Resolved sdkmanager: /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+2026-12-25T05:04:00.7054975Z Loading package information...                                                  
+2026-12-25T05:04:00.7681072Z Loading local repository...                                                     
+2026-12-25T05:04:00.7683841Z [                                       ] 3% Loading local repository...        
+2026-12-25T05:04:01.3139463Z [                                       ] 3% Fetch remote repository...         
+2026-12-25T05:04:01.6287158Z [=                                      ] 3% Fetch remote repository...         
+2026-12-25T05:04:01.6882086Z [=                                      ] 4% Fetch remote repository...         
+2026-12-25T05:04:01.7137041Z [=                                      ] 5% Fetch remote repository...         
+2026-12-25T05:04:01.7530434Z [==                                     ] 5% Fetch remote repository...         
+2026-12-25T05:04:01.8068600Z [==                                     ] 6% Fetch remote repository...         
+2026-12-25T05:04:01.9449011Z [==                                     ] 7% Fetch remote repository...         
+2026-12-25T05:04:01.9476723Z [==                                     ] 7% Computing updates...               
+2026-12-25T05:04:01.9548162Z [===                                    ] 8% Computing updates...               
+2026-12-25T05:04:01.9626927Z [===                                    ] 10% Computing updates...              
+2026-12-25T05:04:01.9627546Z [=======================================] 100% Computing updates...             
+2026-12-25T05:04:01.9627870Z 
+2026-12-25T05:04:02.3837342Z ##[group]Run set -euo pipefail
+2026-12-25T05:04:02.3837659Z [36;1mset -euo pipefail[0m
+2026-12-25T05:04:02.3837980Z [36;1md="$GITHUB_WORKSPACE/sb19-android-evidence"[0m
+2026-12-25T05:04:02.3838746Z [36;1mgradle -p shutterbud/mobile/android -I "$GITHUB_WORKSPACE/shutterbud/qualification/sb19-gradle-inventory.gradle" :app:sb19DependencyInventory "-Psb19Inventory=$d/android-resolved.json" --no-daemon --no-build-cache[0m
+2026-12-25T05:04:02.3839624Z [36;1mpython3 shutterbud/qualification/sb19-native-vulnerability.py "$d" | tee "$d/scan.txt"[0m
+2026-12-25T05:04:02.3868927Z shell: /usr/bin/bash -e {0}
+2026-12-25T05:04:02.3869221Z env:
+2026-12-25T05:04:02.3869574Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:04:02.3870012Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:04:02.3870374Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-25T05:04:02.3870810Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-25T05:04:02.3871091Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-25T05:04:02.3871408Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-25T05:04:02.3871809Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-25T05:04:02.3872206Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-25T05:04:02.3872506Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-25T05:04:02.3872774Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-25T05:04:02.3873053Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-25T05:04:02.3873343Z ##[endgroup]
+2026-12-25T05:04:02.8906120Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-25T05:04:03.6898344Z Daemon will be stopped at the end of the build 
+2026-12-25T05:06:55.1897005Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798175046642.json
+2026-12-25T05:06:55.1905805Z 
+2026-12-25T05:06:55.1906392Z FAILURE: Build failed with an exception.
+2026-12-25T05:06:55.1906669Z 
+2026-12-25T05:06:55.1906758Z * What went wrong:
+2026-12-25T05:06:55.1907035Z A problem occurred configuring root project 'ShutterBud'.
+2026-12-25T05:06:55.1907451Z > Could not resolve all artifacts for configuration ':classpath'.
+2026-12-25T05:06:55.1907822Z    > Could not resolve org.jetbrains.kotlin:kotlin-reflect:1.9.23.
+2026-12-25T05:06:55.1908159Z      Required by:
+2026-12-25T05:06:55.1908374Z          project :
+2026-12-25T05:06:55.1908642Z       > Could not resolve org.jetbrains.kotlin:kotlin-reflect:1.9.23.
+2026-12-25T05:06:55.1909263Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/1.9.23/kotlin-reflect-1.9.23.pom'.
+2026-12-25T05:06:55.1910436Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/1.9.23/kotlin-reflect-1.9.23.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.1911364Z       > Could not resolve org.jetbrains.kotlin:kotlin-reflect:1.9.23.
+2026-12-25T05:06:55.1912340Z          > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-reflect/1.9.23/kotlin-reflect-1.9.23.pom'.
+2026-12-25T05:06:55.1913549Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/1.9.23/kotlin-reflect-1.9.23.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.1914370Z    > Could not resolve org.jetbrains:annotations:13.0.
+2026-12-25T05:06:55.1914690Z      Required by:
+2026-12-25T05:06:55.1914960Z          project :
+2026-12-25T05:06:55.1915288Z       > Could not resolve org.jetbrains:annotations:13.0.
+2026-12-25T05:06:55.1916096Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom'.
+2026-12-25T05:06:55.1917118Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.1917769Z       > Could not resolve org.jetbrains:annotations:13.0.
+2026-12-25T05:06:55.1918282Z          > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/annotations/13.0/annotations-13.0.pom'.
+2026-12-25T05:06:55.1919161Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.1920083Z    > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:1.9.23.
+2026-12-25T05:06:55.1933691Z      Required by:
+2026-12-25T05:06:55.1933976Z          project :
+2026-12-25T05:06:55.1934468Z       > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:1.9.23.
+2026-12-25T05:06:55.1935091Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.9.23/kotlin-stdlib-1.9.23.pom'.
+2026-12-25T05:06:55.1936367Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.9.23/kotlin-stdlib-1.9.23.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.1946730Z       > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:1.9.23.
+2026-12-25T05:06:55.1947826Z          > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/1.9.23/kotlin-stdlib-1.9.23.pom'.
+2026-12-25T05:06:55.1949296Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.9.23/kotlin-stdlib-1.9.23.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.1950437Z    > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20.
+2026-12-25T05:06:55.1951024Z      Required by:
+2026-12-25T05:06:55.1951723Z          project : > org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin:2.4.20
+2026-12-25T05:06:55.1952497Z       > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20.
+2026-12-25T05:06:55.1953474Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.20/kotlin-gradle-plugin-2.4.20.pom'.
+2026-12-25T05:06:55.1955085Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.20/kotlin-gradle-plugin-2.4.20.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.1956477Z       > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20.
+2026-12-25T05:06:55.1957429Z          > Could not parse POM https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.20/kotlin-gradle-plugin-2.4.20.pom
+2026-12-25T05:06:55.1958369Z             > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20.
+2026-12-25T05:06:55.1959219Z                > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20.
+2026-12-25T05:06:55.1960511Z                   > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.20/kotlin-gradle-plugins-bom-2.4.20.pom'.
+2026-12-25T05:06:55.1962555Z                      > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.20/kotlin-gradle-plugins-bom-2.4.20.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.1967105Z                > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20.
+2026-12-25T05:06:55.1968321Z                   > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.20/kotlin-gradle-plugins-bom-2.4.20.pom'.
+2026-12-25T05:06:55.1994095Z                      > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.20/kotlin-gradle-plugins-bom-2.4.20.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.1996011Z    > Could not resolve org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.20.
+2026-12-25T05:06:55.1996467Z      Required by:
+2026-12-25T05:06:55.1997235Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.1998440Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:gradle-settings-api:8.7.3
+2026-12-25T05:06:55.1999846Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3
+2026-12-25T05:06:55.2001035Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:repository:31.7.3
+2026-12-25T05:06:55.2002279Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:aaptcompiler:8.7.3
+2026-12-25T05:06:55.2003663Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.analytics-library:shared:31.7.3
+2026-12-25T05:06:55.2005009Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.lint:lint-model:31.7.3
+2026-12-25T05:06:55.2006553Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > androidx.databinding:databinding-compiler-common:8.7.3
+2026-12-25T05:06:55.2008036Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-host-emulator-control-proto:31.7.3
+2026-12-25T05:06:55.2009661Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-host-retention-proto:31.7.3
+2026-12-25T05:06:55.2011088Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3
+2026-12-25T05:06:55.2012424Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder-model:8.7.3
+2026-12-25T05:06:55.2013923Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:gradle-api:8.7.3
+2026-12-25T05:06:55.2054358Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3 > com.android.tools:common:31.7.3
+2026-12-25T05:06:55.2056560Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3 > com.android.tools.analytics-library:tracker:31.7.3
+2026-12-25T05:06:55.2058916Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3 > com.android.tools.build:manifest-merger:31.7.3
+2026-12-25T05:06:55.2060113Z       > Could not resolve org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.20.
+2026-12-25T05:06:55.2061042Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.20/kotlin-stdlib-jdk8-1.9.20.pom'.
+2026-12-25T05:06:55.2062366Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.20/kotlin-stdlib-jdk8-1.9.20.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2063483Z       > Could not resolve org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.20.
+2026-12-25T05:06:55.2064357Z          > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.20/kotlin-stdlib-jdk8-1.9.20.pom'.
+2026-12-25T05:06:55.2066166Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.20/kotlin-stdlib-jdk8-1.9.20.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2067175Z    > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+2026-12-25T05:06:55.2067601Z      Required by:
+2026-12-25T05:06:55.2068255Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2069342Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdklib:31.7.3
+2026-12-25T05:06:55.2070595Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.analytics-library:crash:31.7.3
+2026-12-25T05:06:55.2071597Z       > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+2026-12-25T05:06:55.2072425Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
+2026-12-25T05:06:55.2073592Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2074524Z       > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+2026-12-25T05:06:55.2075264Z          > Could not get resource 'https://plugins.gradle.org/m2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
+2026-12-25T05:06:55.2076613Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2077543Z    > Could not resolve commons-io:commons-io:2.14.0.
+2026-12-25T05:06:55.2077962Z      Required by:
+2026-12-25T05:06:55.2078582Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2079800Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > androidx.databinding:databinding-compiler-common:8.7.3
+2026-12-25T05:06:55.2080821Z       > Could not resolve commons-io:commons-io:2.14.0.
+2026-12-25T05:06:55.2081521Z          > Could not get resource 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.14.0/commons-io-2.14.0.pom'.
+2026-12-25T05:06:55.2082632Z             > Could not GET 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.14.0/commons-io-2.14.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2083522Z       > Could not resolve commons-io:commons-io:2.14.0.
+2026-12-25T05:06:55.2084198Z          > Could not get resource 'https://plugins.gradle.org/m2/commons-io/commons-io/2.14.0/commons-io-2.14.0.pom'.
+2026-12-25T05:06:55.2116028Z             > Could not GET 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.14.0/commons-io-2.14.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2117054Z    > Could not resolve org.ow2.asm:asm:9.6.
+2026-12-25T05:06:55.2117450Z      Required by:
+2026-12-25T05:06:55.2118076Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2119229Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.lint:lint-typedef-remover:31.7.3
+2026-12-25T05:06:55.2120714Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:gradle-api:8.7.3
+2026-12-25T05:06:55.2121507Z       > Could not resolve org.ow2.asm:asm:9.6.
+2026-12-25T05:06:55.2122091Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.6/asm-9.6.pom'.
+2026-12-25T05:06:55.2122946Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.6/asm-9.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2123646Z       > Could not resolve org.ow2.asm:asm:9.6.
+2026-12-25T05:06:55.2124229Z          > Could not get resource 'https://plugins.gradle.org/m2/org/ow2/asm/asm/9.6/asm-9.6.pom'.
+2026-12-25T05:06:55.2125098Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.6/asm-9.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2126035Z    > Could not resolve org.ow2.asm:asm-analysis:9.6.
+2026-12-25T05:06:55.2126486Z      Required by:
+2026-12-25T05:06:55.2127252Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2128044Z       > Could not resolve org.ow2.asm:asm-analysis:9.6.
+2026-12-25T05:06:55.2128743Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.6/asm-analysis-9.6.pom'.
+2026-12-25T05:06:55.2129825Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.6/asm-analysis-9.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2130721Z       > Could not resolve org.ow2.asm:asm-analysis:9.6.
+2026-12-25T05:06:55.2131393Z          > Could not get resource 'https://plugins.gradle.org/m2/org/ow2/asm/asm-analysis/9.6/asm-analysis-9.6.pom'.
+2026-12-25T05:06:55.2132626Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.6/asm-analysis-9.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2133551Z    > Could not resolve org.ow2.asm:asm-commons:9.6.
+2026-12-25T05:06:55.2133951Z      Required by:
+2026-12-25T05:06:55.2134652Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2135987Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3
+2026-12-25T05:06:55.2136883Z       > Could not resolve org.ow2.asm:asm-commons:9.6.
+2026-12-25T05:06:55.2137609Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.6/asm-commons-9.6.pom'.
+2026-12-25T05:06:55.2138674Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.6/asm-commons-9.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2139581Z       > Could not resolve org.ow2.asm:asm-commons:9.6.
+2026-12-25T05:06:55.2140246Z          > Could not get resource 'https://plugins.gradle.org/m2/org/ow2/asm/asm-commons/9.6/asm-commons-9.6.pom'.
+2026-12-25T05:06:55.2141335Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.6/asm-commons-9.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2142355Z    > Could not resolve org.ow2.asm:asm-util:9.6.
+2026-12-25T05:06:55.2142757Z      Required by:
+2026-12-25T05:06:55.2143356Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2144001Z       > Could not resolve org.ow2.asm:asm-util:9.6.
+2026-12-25T05:06:55.2144651Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.6/asm-util-9.6.pom'.
+2026-12-25T05:06:55.2176164Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.6/asm-util-9.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2177238Z       > Could not resolve org.ow2.asm:asm-util:9.6.
+2026-12-25T05:06:55.2177878Z          > Could not get resource 'https://plugins.gradle.org/m2/org/ow2/asm/asm-util/9.6/asm-util-9.6.pom'.
+2026-12-25T05:06:55.2178908Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.6/asm-util-9.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2179786Z    > Could not resolve org.bouncycastle:bcpkix-jdk18on:1.85.
+2026-12-25T05:06:55.2180230Z      Required by:
+2026-12-25T05:06:55.2180876Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2182042Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3
+2026-12-25T05:06:55.2183354Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3
+2026-12-25T05:06:55.2184831Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3 > com.android.tools.build:apkzlib:8.7.3
+2026-12-25T05:06:55.2186072Z       > Could not resolve org.bouncycastle:bcpkix-jdk18on:1.85.
+2026-12-25T05:06:55.2186779Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.85/bcpkix-jdk18on-1.85.pom'.
+2026-12-25T05:06:55.2187908Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.85/bcpkix-jdk18on-1.85.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2188840Z       > Could not resolve org.bouncycastle:bcpkix-jdk18on:1.85.
+2026-12-25T05:06:55.2189636Z          > Could not get resource 'https://plugins.gradle.org/m2/org/bouncycastle/bcpkix-jdk18on/1.85/bcpkix-jdk18on-1.85.pom'.
+2026-12-25T05:06:55.2190831Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.85/bcpkix-jdk18on-1.85.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2191798Z    > Could not resolve org.glassfish.jaxb:jaxb-runtime:2.3.2.
+2026-12-25T05:06:55.2192421Z      Required by:
+2026-12-25T05:06:55.2193073Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2194323Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3
+2026-12-25T05:06:55.2195654Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdklib:31.7.3
+2026-12-25T05:06:55.2196851Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:repository:31.7.3
+2026-12-25T05:06:55.2198179Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > androidx.databinding:databinding-compiler-common:8.7.3
+2026-12-25T05:06:55.2199346Z       > Could not resolve org.glassfish.jaxb:jaxb-runtime:2.3.2.
+2026-12-25T05:06:55.2200103Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom'.
+2026-12-25T05:06:55.2201362Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2202284Z       > Could not resolve org.glassfish.jaxb:jaxb-runtime:2.3.2.
+2026-12-25T05:06:55.2203088Z          > Could not get resource 'https://plugins.gradle.org/m2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom'.
+2026-12-25T05:06:55.2204372Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2205231Z    > Could not resolve net.sf.jopt-simple:jopt-simple:4.9.
+2026-12-25T05:06:55.2236374Z      Required by:
+2026-12-25T05:06:55.2237017Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2237821Z       > Could not resolve net.sf.jopt-simple:jopt-simple:4.9.
+2026-12-25T05:06:55.2238494Z          > Could not get resource 'https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom'.
+2026-12-25T05:06:55.2239598Z             > Could not GET 'https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2240498Z       > Could not resolve net.sf.jopt-simple:jopt-simple:4.9.
+2026-12-25T05:06:55.2241181Z          > Could not get resource 'https://plugins.gradle.org/m2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom'.
+2026-12-25T05:06:55.2242366Z             > Could not GET 'https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2243235Z    > Could not resolve com.squareup:javapoet:1.10.0.
+2026-12-25T05:06:55.2243756Z      Required by:
+2026-12-25T05:06:55.2244386Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2245757Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > androidx.databinding:databinding-compiler-common:8.7.3
+2026-12-25T05:06:55.2246707Z       > Could not resolve com.squareup:javapoet:1.10.0.
+2026-12-25T05:06:55.2247362Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/squareup/javapoet/1.10.0/javapoet-1.10.0.pom'.
+2026-12-25T05:06:55.2248457Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/squareup/javapoet/1.10.0/javapoet-1.10.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2249324Z       > Could not resolve com.squareup:javapoet:1.10.0.
+2026-12-25T05:06:55.2250022Z          > Could not get resource 'https://plugins.gradle.org/m2/com/squareup/javapoet/1.10.0/javapoet-1.10.0.pom'.
+2026-12-25T05:06:55.2251060Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/squareup/javapoet/1.10.0/javapoet-1.10.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2251948Z    > Could not resolve com.google.protobuf:protobuf-java:3.25.5.
+2026-12-25T05:06:55.2252447Z      Required by:
+2026-12-25T05:06:55.2253147Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2254308Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3
+2026-12-25T05:06:55.2256021Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.ddms:ddmlib:31.7.3
+2026-12-25T05:06:55.2257351Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:aapt2-proto:8.7.3-12006047
+2026-12-25T05:06:55.2258681Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:aaptcompiler:8.7.3
+2026-12-25T05:06:55.2286514Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-device-provider-ddmlib-proto:31.7.3
+2026-12-25T05:06:55.2288232Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-device-provider-gradle-proto:31.7.3
+2026-12-25T05:06:55.2289857Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-device-provider-profile-proto:31.7.3
+2026-12-25T05:06:55.2291403Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-host-additional-test-output-proto:31.7.3
+2026-12-25T05:06:55.2293274Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-host-coverage-proto:31.7.3
+2026-12-25T05:06:55.2294938Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-host-emulator-control-proto:31.7.3
+2026-12-25T05:06:55.2296638Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-host-logcat-proto:31.7.3
+2026-12-25T05:06:55.2298245Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-host-apk-installer-proto:31.7.3
+2026-12-25T05:06:55.2299811Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-host-retention-proto:31.7.3
+2026-12-25T05:06:55.2301411Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-result-listener-gradle-proto:31.7.3
+2026-12-25T05:06:55.2302915Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:bundletool:1.17.1
+2026-12-25T05:06:55.2304464Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.analytics-library:shared:31.7.3 > com.android.tools.analytics-library:protos:31.7.3
+2026-12-25T05:06:55.2306408Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3 > com.android.tools.analytics-library:tracker:31.7.3
+2026-12-25T05:06:55.2307498Z       > Could not resolve com.google.protobuf:protobuf-java:3.25.5.
+2026-12-25T05:06:55.2308342Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom'.
+2026-12-25T05:06:55.2309627Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2310735Z       > Could not resolve com.google.protobuf:protobuf-java:3.25.5.
+2026-12-25T05:06:55.2311553Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom'.
+2026-12-25T05:06:55.2312770Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2313768Z    > Could not resolve com.google.protobuf:protobuf-java-util:3.25.5.
+2026-12-25T05:06:55.2314244Z      Required by:
+2026-12-25T05:06:55.2314865Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2316422Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:bundletool:1.17.1
+2026-12-25T05:06:55.2317376Z       > Could not resolve com.google.protobuf:protobuf-java-util:3.25.5.
+2026-12-25T05:06:55.2318253Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom'.
+2026-12-25T05:06:55.2319523Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2320523Z       > Could not resolve com.google.protobuf:protobuf-java-util:3.25.5.
+2026-12-25T05:06:55.2321403Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom'.
+2026-12-25T05:06:55.2322679Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2323654Z    > Could not resolve com.google.code.gson:gson:2.10.1.
+2026-12-25T05:06:55.2324085Z      Required by:
+2026-12-25T05:06:55.2324715Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2326026Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3
+2026-12-25T05:06:55.2327266Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdklib:31.7.3
+2026-12-25T05:06:55.2328515Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.analytics-library:shared:31.7.3
+2026-12-25T05:06:55.2329882Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > androidx.databinding:databinding-compiler-common:8.7.3
+2026-12-25T05:06:55.2331301Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-result-listener-gradle-proto:31.7.3
+2026-12-25T05:06:55.2332962Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3 > com.android.tools.build:manifest-merger:31.7.3
+2026-12-25T05:06:55.2334120Z       > Could not resolve com.google.code.gson:gson:2.10.1.
+2026-12-25T05:06:55.2335801Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.pom'.
+2026-12-25T05:06:55.2336872Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2337721Z       > Could not resolve com.google.code.gson:gson:2.10.1.
+2026-12-25T05:06:55.2338511Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/code/gson/gson/2.10.1/gson-2.10.1.pom'.
+2026-12-25T05:06:55.2339572Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2340410Z    > Could not resolve io.grpc:grpc-core:1.57.0.
+2026-12-25T05:06:55.2340819Z      Required by:
+2026-12-25T05:06:55.2341444Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2342837Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-result-listener-gradle-proto:31.7.3
+2026-12-25T05:06:55.2343814Z       > Could not resolve io.grpc:grpc-core:1.57.0.
+2026-12-25T05:06:55.2344528Z          > Could not get resource 'https://repo.maven.apache.org/maven2/io/grpc/grpc-core/1.57.0/grpc-core-1.57.0.pom'.
+2026-12-25T05:06:55.2345862Z             > Could not GET 'https://repo.maven.apache.org/maven2/io/grpc/grpc-core/1.57.0/grpc-core-1.57.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2346669Z       > Could not resolve io.grpc:grpc-core:1.57.0.
+2026-12-25T05:06:55.2347347Z          > Could not get resource 'https://plugins.gradle.org/m2/io/grpc/grpc-core/1.57.0/grpc-core-1.57.0.pom'.
+2026-12-25T05:06:55.2348330Z             > Could not GET 'https://repo.maven.apache.org/maven2/io/grpc/grpc-core/1.57.0/grpc-core-1.57.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2349110Z    > Could not resolve io.grpc:grpc-netty:1.57.0.
+2026-12-25T05:06:55.2349588Z      Required by:
+2026-12-25T05:06:55.2350204Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2351495Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-result-listener-gradle-proto:31.7.3
+2026-12-25T05:06:55.2352489Z       > Could not resolve io.grpc:grpc-netty:1.57.0.
+2026-12-25T05:06:55.2353138Z          > Could not get resource 'https://repo.maven.apache.org/maven2/io/grpc/grpc-netty/1.57.0/grpc-netty-1.57.0.pom'.
+2026-12-25T05:06:55.2354123Z             > Could not GET 'https://repo.maven.apache.org/maven2/io/grpc/grpc-netty/1.57.0/grpc-netty-1.57.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2354967Z       > Could not resolve io.grpc:grpc-netty:1.57.0.
+2026-12-25T05:06:55.2355902Z          > Could not get resource 'https://plugins.gradle.org/m2/io/grpc/grpc-netty/1.57.0/grpc-netty-1.57.0.pom'.
+2026-12-25T05:06:55.2356895Z             > Could not GET 'https://repo.maven.apache.org/maven2/io/grpc/grpc-netty/1.57.0/grpc-netty-1.57.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2357705Z    > Could not resolve io.grpc:grpc-protobuf:1.57.0.
+2026-12-25T05:06:55.2358128Z      Required by:
+2026-12-25T05:06:55.2358735Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2360404Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-result-listener-gradle-proto:31.7.3
+2026-12-25T05:06:55.2361456Z       > Could not resolve io.grpc:grpc-protobuf:1.57.0.
+2026-12-25T05:06:55.2362129Z          > Could not get resource 'https://repo.maven.apache.org/maven2/io/grpc/grpc-protobuf/1.57.0/grpc-protobuf-1.57.0.pom'.
+2026-12-25T05:06:55.2363260Z             > Could not GET 'https://repo.maven.apache.org/maven2/io/grpc/grpc-protobuf/1.57.0/grpc-protobuf-1.57.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2364363Z       > Could not resolve io.grpc:grpc-protobuf:1.57.0.
+2026-12-25T05:06:55.2365044Z          > Could not get resource 'https://plugins.gradle.org/m2/io/grpc/grpc-protobuf/1.57.0/grpc-protobuf-1.57.0.pom'.
+2026-12-25T05:06:55.2366317Z             > Could not GET 'https://repo.maven.apache.org/maven2/io/grpc/grpc-protobuf/1.57.0/grpc-protobuf-1.57.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2367121Z    > Could not resolve io.grpc:grpc-stub:1.57.0.
+2026-12-25T05:06:55.2367546Z      Required by:
+2026-12-25T05:06:55.2368196Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2369772Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-result-listener-gradle-proto:31.7.3
+2026-12-25T05:06:55.2370790Z       > Could not resolve io.grpc:grpc-stub:1.57.0.
+2026-12-25T05:06:55.2371592Z          > Could not get resource 'https://repo.maven.apache.org/maven2/io/grpc/grpc-stub/1.57.0/grpc-stub-1.57.0.pom'.
+2026-12-25T05:06:55.2372733Z             > Could not GET 'https://repo.maven.apache.org/maven2/io/grpc/grpc-stub/1.57.0/grpc-stub-1.57.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2373910Z       > Could not resolve io.grpc:grpc-stub:1.57.0.
+2026-12-25T05:06:55.2374566Z          > Could not get resource 'https://plugins.gradle.org/m2/io/grpc/grpc-stub/1.57.0/grpc-stub-1.57.0.pom'.
+2026-12-25T05:06:55.2375694Z             > Could not GET 'https://repo.maven.apache.org/maven2/io/grpc/grpc-stub/1.57.0/grpc-stub-1.57.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2376463Z    > Could not resolve com.google.crypto.tink:tink:1.7.0.
+2026-12-25T05:06:55.2376877Z      Required by:
+2026-12-25T05:06:55.2377605Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2378444Z       > Could not resolve com.google.crypto.tink:tink:1.7.0.
+2026-12-25T05:06:55.2379210Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
+2026-12-25T05:06:55.2380377Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2381326Z       > Could not resolve com.google.crypto.tink:tink:1.7.0.
+2026-12-25T05:06:55.2382050Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'.
+2026-12-25T05:06:55.2383144Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2384034Z    > Could not resolve com.google.flatbuffers:flatbuffers-java:1.12.0.
+2026-12-25T05:06:55.2384475Z      Required by:
+2026-12-25T05:06:55.2385174Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2386248Z       > Could not resolve com.google.flatbuffers:flatbuffers-java:1.12.0.
+2026-12-25T05:06:55.2387183Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/flatbuffers/flatbuffers-java/1.12.0/flatbuffers-java-1.12.0.pom'.
+2026-12-25T05:06:55.2388713Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/flatbuffers/flatbuffers-java/1.12.0/flatbuffers-java-1.12.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2389814Z       > Could not resolve com.google.flatbuffers:flatbuffers-java:1.12.0.
+2026-12-25T05:06:55.2390750Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/flatbuffers/flatbuffers-java/1.12.0/flatbuffers-java-1.12.0.pom'.
+2026-12-25T05:06:55.2392300Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/flatbuffers/flatbuffers-java/1.12.0/flatbuffers-java-1.12.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2393312Z    > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.1.0-rc2.
+2026-12-25T05:06:55.2393815Z      Required by:
+2026-12-25T05:06:55.2394476Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3
+2026-12-25T05:06:55.2395587Z       > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.1.0-rc2.
+2026-12-25T05:06:55.2396557Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.1.0-rc2/tensorflow-lite-metadata-0.1.0-rc2.pom'.
+2026-12-25T05:06:55.2398104Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.1.0-rc2/tensorflow-lite-metadata-0.1.0-rc2.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2399344Z       > Could not resolve org.tensorflow:tensorflow-lite-metadata:0.1.0-rc2.
+2026-12-25T05:06:55.2400332Z          > Could not get resource 'https://plugins.gradle.org/m2/org/tensorflow/tensorflow-lite-metadata/0.1.0-rc2/tensorflow-lite-metadata-0.1.0-rc2.pom'.
+2026-12-25T05:06:55.2401851Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.1.0-rc2/tensorflow-lite-metadata-0.1.0-rc2.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2402920Z    > Could not resolve com.google.guava:guava:33.7.2-jre.
+2026-12-25T05:06:55.2403332Z      Required by:
+2026-12-25T05:06:55.2404124Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3
+2026-12-25T05:06:55.2405632Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:aaptcompiler:8.7.3
+2026-12-25T05:06:55.2407039Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.analytics-library:crash:31.7.3
+2026-12-25T05:06:55.2408564Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.analytics-library:shared:31.7.3
+2026-12-25T05:06:55.2409927Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.lint:lint-typedef-remover:31.7.3
+2026-12-25T05:06:55.2411468Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > androidx.databinding:databinding-compiler-common:8.7.3
+2026-12-25T05:06:55.2412971Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder-test-api:8.7.3
+2026-12-25T05:06:55.2414583Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-result-listener-gradle-proto:31.7.3
+2026-12-25T05:06:55.2416379Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:bundletool:1.17.1
+2026-12-25T05:06:55.2417632Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:gradle-api:8.7.3
+2026-12-25T05:06:55.2419196Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3 > com.android.tools:common:31.7.3
+2026-12-25T05:06:55.2420865Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3 > com.android.tools.analytics-library:tracker:31.7.3
+2026-12-25T05:06:55.2422781Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3 > com.android.tools.build:apkzlib:8.7.3
+2026-12-25T05:06:55.2423810Z       > Could not resolve com.google.guava:guava:33.7.2-jre.
+2026-12-25T05:06:55.2424511Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom'.
+2026-12-25T05:06:55.2426062Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2426978Z       > Could not resolve com.google.guava:guava:33.7.2-jre.
+2026-12-25T05:06:55.2427719Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom'.
+2026-12-25T05:06:55.2428802Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2429651Z    > Could not resolve javax.inject:javax.inject:1.
+2026-12-25T05:06:55.2430114Z      Required by:
+2026-12-25T05:06:55.2430869Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3
+2026-12-25T05:06:55.2432222Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:bundletool:1.17.1
+2026-12-25T05:06:55.2433516Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3
+2026-12-25T05:06:55.2434377Z       > Could not resolve javax.inject:javax.inject:1.
+2026-12-25T05:06:55.2435132Z          > Could not get resource 'https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1.pom'.
+2026-12-25T05:06:55.2436429Z             > Could not GET 'https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2437343Z       > Could not resolve javax.inject:javax.inject:1.
+2026-12-25T05:06:55.2438052Z          > Could not get resource 'https://plugins.gradle.org/m2/javax/inject/javax.inject/1/javax.inject-1.pom'.
+2026-12-25T05:06:55.2439111Z             > Could not GET 'https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2440051Z    > Could not resolve net.sf.kxml:kxml2:2.3.0.
+2026-12-25T05:06:55.2440442Z      Required by:
+2026-12-25T05:06:55.2441208Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3
+2026-12-25T05:06:55.2442495Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.ddms:ddmlib:31.7.3
+2026-12-25T05:06:55.2443798Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.lint:lint-model:31.7.3
+2026-12-25T05:06:55.2445202Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.layoutlib:layoutlib-api:31.7.3
+2026-12-25T05:06:55.2446290Z       > Could not resolve net.sf.kxml:kxml2:2.3.0.
+2026-12-25T05:06:55.2446979Z          > Could not get resource 'https://repo.maven.apache.org/maven2/net/sf/kxml/kxml2/2.3.0/kxml2-2.3.0.pom'.
+2026-12-25T05:06:55.2448004Z             > Could not GET 'https://repo.maven.apache.org/maven2/net/sf/kxml/kxml2/2.3.0/kxml2-2.3.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2449091Z       > Could not resolve net.sf.kxml:kxml2:2.3.0.
+2026-12-25T05:06:55.2449736Z          > Could not get resource 'https://plugins.gradle.org/m2/net/sf/kxml/kxml2/2.3.0/kxml2-2.3.0.pom'.
+2026-12-25T05:06:55.2450755Z             > Could not GET 'https://repo.maven.apache.org/maven2/net/sf/kxml/kxml2/2.3.0/kxml2-2.3.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2451623Z    > Could not resolve org.bouncycastle:bcprov-jdk18on:1.85.
+2026-12-25T05:06:55.2452078Z      Required by:
+2026-12-25T05:06:55.2453133Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3
+2026-12-25T05:06:55.2454600Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3
+2026-12-25T05:06:55.2456438Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3 > com.android.tools.build:apkzlib:8.7.3
+2026-12-25T05:06:55.2457495Z       > Could not resolve org.bouncycastle:bcprov-jdk18on:1.85.
+2026-12-25T05:06:55.2458379Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.pom'.
+2026-12-25T05:06:55.2459639Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2460559Z       > Could not resolve org.bouncycastle:bcprov-jdk18on:1.85.
+2026-12-25T05:06:55.2461431Z          > Could not get resource 'https://plugins.gradle.org/m2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.pom'.
+2026-12-25T05:06:55.2462602Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2463522Z    > Could not resolve org.jetbrains.intellij.deps:trove4j:1.0.20200330.
+2026-12-25T05:06:55.2463988Z      Required by:
+2026-12-25T05:06:55.2464780Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3
+2026-12-25T05:06:55.2465926Z       > Could not resolve org.jetbrains.intellij.deps:trove4j:1.0.20200330.
+2026-12-25T05:06:55.2466876Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/intellij/deps/trove4j/1.0.20200330/trove4j-1.0.20200330.pom'.
+2026-12-25T05:06:55.2468037Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/intellij/deps/trove4j/1.0.20200330/trove4j-1.0.20200330.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2468937Z       > Could not resolve org.jetbrains.intellij.deps:trove4j:1.0.20200330.
+2026-12-25T05:06:55.2469804Z          > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/intellij/deps/trove4j/1.0.20200330/trove4j-1.0.20200330.pom'.
+2026-12-25T05:06:55.2471099Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/intellij/deps/trove4j/1.0.20200330/trove4j-1.0.20200330.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2472095Z    > Could not resolve org.apache.commons:commons-compress:1.26.0.
+2026-12-25T05:06:55.2472641Z      Required by:
+2026-12-25T05:06:55.2473401Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdklib:31.7.3
+2026-12-25T05:06:55.2474772Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:repository:31.7.3
+2026-12-25T05:06:55.2476113Z       > Could not resolve org.apache.commons:commons-compress:1.26.0.
+2026-12-25T05:06:55.2476975Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.26.0/commons-compress-1.26.0.pom'.
+2026-12-25T05:06:55.2478445Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.26.0/commons-compress-1.26.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2479531Z       > Could not resolve org.apache.commons:commons-compress:1.26.0.
+2026-12-25T05:06:55.2480453Z          > Could not get resource 'https://plugins.gradle.org/m2/org/apache/commons/commons-compress/1.26.0/commons-compress-1.26.0.pom'.
+2026-12-25T05:06:55.2481941Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.26.0/commons-compress-1.26.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2483014Z    > Could not resolve org.apache.httpcomponents:httpcore:4.4.16.
+2026-12-25T05:06:55.2483569Z      Required by:
+2026-12-25T05:06:55.2484359Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdklib:31.7.3
+2026-12-25T05:06:55.2486346Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.analytics-library:crash:31.7.3
+2026-12-25T05:06:55.2487414Z       > Could not resolve org.apache.httpcomponents:httpcore:4.4.16.
+2026-12-25T05:06:55.2488281Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.pom'.
+2026-12-25T05:06:55.2489626Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2490651Z       > Could not resolve org.apache.httpcomponents:httpcore:4.4.16.
+2026-12-25T05:06:55.2491503Z          > Could not get resource 'https://plugins.gradle.org/m2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.pom'.
+2026-12-25T05:06:55.2493833Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2494753Z    > Could not resolve com.google.jimfs:jimfs:1.1.
+2026-12-25T05:06:55.2495236Z      Required by:
+2026-12-25T05:06:55.2496138Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:repository:31.7.3
+2026-12-25T05:06:55.2496984Z       > Could not resolve com.google.jimfs:jimfs:1.1.
+2026-12-25T05:06:55.2497604Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/jimfs/jimfs/1.1/jimfs-1.1.pom'.
+2026-12-25T05:06:55.2498634Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/jimfs/jimfs/1.1/jimfs-1.1.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2499452Z       > Could not resolve com.google.jimfs:jimfs:1.1.
+2026-12-25T05:06:55.2500048Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/jimfs/jimfs/1.1/jimfs-1.1.pom'.
+2026-12-25T05:06:55.2501059Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/jimfs/jimfs/1.1/jimfs-1.1.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2501890Z    > Could not resolve com.sun.activation:javax.activation:1.2.0.
+2026-12-25T05:06:55.2502351Z      Required by:
+2026-12-25T05:06:55.2503175Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:repository:31.7.3
+2026-12-25T05:06:55.2504058Z       > Could not resolve com.sun.activation:javax.activation:1.2.0.
+2026-12-25T05:06:55.2505035Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/sun/activation/javax.activation/1.2.0/javax.activation-1.2.0.pom'.
+2026-12-25T05:06:55.2506557Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/sun/activation/javax.activation/1.2.0/javax.activation-1.2.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2507570Z       > Could not resolve com.sun.activation:javax.activation:1.2.0.
+2026-12-25T05:06:55.2508381Z          > Could not get resource 'https://plugins.gradle.org/m2/com/sun/activation/javax.activation/1.2.0/javax.activation-1.2.0.pom'.
+2026-12-25T05:06:55.2509770Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/sun/activation/javax.activation/1.2.0/javax.activation-1.2.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2510796Z    > Could not resolve org.apache.httpcomponents:httpclient:4.5.14.
+2026-12-25T05:06:55.2511294Z      Required by:
+2026-12-25T05:06:55.2512053Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.analytics-library:crash:31.7.3
+2026-12-25T05:06:55.2513031Z       > Could not resolve org.apache.httpcomponents:httpclient:4.5.14.
+2026-12-25T05:06:55.2513838Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.pom'.
+2026-12-25T05:06:55.2515104Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2516457Z       > Could not resolve org.apache.httpcomponents:httpclient:4.5.14.
+2026-12-25T05:06:55.2517272Z          > Could not get resource 'https://plugins.gradle.org/m2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.pom'.
+2026-12-25T05:06:55.2518483Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2519446Z    > Could not resolve net.java.dev.jna:jna-platform:5.6.0.
+2026-12-25T05:06:55.2519945Z      Required by:
+2026-12-25T05:06:55.2520758Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.analytics-library:shared:31.7.3
+2026-12-25T05:06:55.2522185Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools:sdk-common:31.7.3 > com.android.tools:common:31.7.3
+2026-12-25T05:06:55.2523191Z       > Could not resolve net.java.dev.jna:jna-platform:5.6.0.
+2026-12-25T05:06:55.2523951Z          > Could not get resource 'https://repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/5.6.0/jna-platform-5.6.0.pom'.
+2026-12-25T05:06:55.2525107Z             > Could not GET 'https://repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/5.6.0/jna-platform-5.6.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2526280Z       > Could not resolve net.java.dev.jna:jna-platform:5.6.0.
+2026-12-25T05:06:55.2526962Z          > Could not get resource 'https://plugins.gradle.org/m2/net/java/dev/jna/jna-platform/5.6.0/jna-platform-5.6.0.pom'.
+2026-12-25T05:06:55.2528102Z             > Could not GET 'https://repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/5.6.0/jna-platform-5.6.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2529095Z    > Could not resolve com.googlecode.juniversalchardet:juniversalchardet:1.0.3.
+2026-12-25T05:06:55.2529570Z      Required by:
+2026-12-25T05:06:55.2530484Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > androidx.databinding:databinding-compiler-common:8.7.3
+2026-12-25T05:06:55.2531687Z       > Could not resolve com.googlecode.juniversalchardet:juniversalchardet:1.0.3.
+2026-12-25T05:06:55.2532804Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/googlecode/juniversalchardet/juniversalchardet/1.0.3/juniversalchardet-1.0.3.pom'.
+2026-12-25T05:06:55.2534251Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/googlecode/juniversalchardet/juniversalchardet/1.0.3/juniversalchardet-1.0.3.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2535604Z       > Could not resolve com.googlecode.juniversalchardet:juniversalchardet:1.0.3.
+2026-12-25T05:06:55.2536605Z          > Could not get resource 'https://plugins.gradle.org/m2/com/googlecode/juniversalchardet/juniversalchardet/1.0.3/juniversalchardet-1.0.3.pom'.
+2026-12-25T05:06:55.2538155Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/googlecode/juniversalchardet/juniversalchardet/1.0.3/juniversalchardet-1.0.3.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2539259Z    > Could not resolve javax.annotation:javax.annotation-api:1.3.2.
+2026-12-25T05:06:55.2539702Z      Required by:
+2026-12-25T05:06:55.2540639Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.utp:android-test-plugin-result-listener-gradle-proto:31.7.3
+2026-12-25T05:06:55.2541762Z       > Could not resolve javax.annotation:javax.annotation-api:1.3.2.
+2026-12-25T05:06:55.2542624Z          > Could not get resource 'https://repo.maven.apache.org/maven2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.pom'.
+2026-12-25T05:06:55.2544007Z             > Could not GET 'https://repo.maven.apache.org/maven2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2545015Z       > Could not resolve javax.annotation:javax.annotation-api:1.3.2.
+2026-12-25T05:06:55.2546088Z          > Could not get resource 'https://plugins.gradle.org/m2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.pom'.
+2026-12-25T05:06:55.2547447Z             > Could not GET 'https://repo.maven.apache.org/maven2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2548527Z    > Could not resolve com.google.auto.value:auto-value-annotations:1.6.2.
+2026-12-25T05:06:55.2549028Z      Required by:
+2026-12-25T05:06:55.2549839Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:bundletool:1.17.1
+2026-12-25T05:06:55.2550777Z       > Could not resolve com.google.auto.value:auto-value-annotations:1.6.2.
+2026-12-25T05:06:55.2551746Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.6.2/auto-value-annotations-1.6.2.pom'.
+2026-12-25T05:06:55.2553138Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.6.2/auto-value-annotations-1.6.2.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2554225Z       > Could not resolve com.google.auto.value:auto-value-annotations:1.6.2.
+2026-12-25T05:06:55.2555183Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/auto/value/auto-value-annotations/1.6.2/auto-value-annotations-1.6.2.pom'.
+2026-12-25T05:06:55.2556693Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.6.2/auto-value-annotations-1.6.2.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2557837Z    > Could not resolve com.google.errorprone:error_prone_annotations:2.3.1.
+2026-12-25T05:06:55.2558315Z      Required by:
+2026-12-25T05:06:55.2559100Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:bundletool:1.17.1
+2026-12-25T05:06:55.2560246Z       > Could not resolve com.google.errorprone:error_prone_annotations:2.3.1.
+2026-12-25T05:06:55.2561199Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.3.1/error_prone_annotations-2.3.1.pom'.
+2026-12-25T05:06:55.2562643Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.3.1/error_prone_annotations-2.3.1.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2563710Z       > Could not resolve com.google.errorprone:error_prone_annotations:2.3.1.
+2026-12-25T05:06:55.2564681Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/errorprone/error_prone_annotations/2.3.1/error_prone_annotations-2.3.1.pom'.
+2026-12-25T05:06:55.2566378Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.3.1/error_prone_annotations-2.3.1.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2567452Z    > Could not resolve com.google.dagger:dagger:2.28.3.
+2026-12-25T05:06:55.2567864Z      Required by:
+2026-12-25T05:06:55.2568641Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:bundletool:1.17.1
+2026-12-25T05:06:55.2569599Z       > Could not resolve com.google.dagger:dagger:2.28.3.
+2026-12-25T05:06:55.2570314Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/dagger/dagger/2.28.3/dagger-2.28.3.pom'.
+2026-12-25T05:06:55.2571384Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/dagger/dagger/2.28.3/dagger-2.28.3.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2572333Z       > Could not resolve com.google.dagger:dagger:2.28.3.
+2026-12-25T05:06:55.2573121Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/dagger/dagger/2.28.3/dagger-2.28.3.pom'.
+2026-12-25T05:06:55.2574258Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/dagger/dagger/2.28.3/dagger-2.28.3.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2575119Z    > Could not resolve org.bitbucket.b_c:jose4j:0.9.6.
+2026-12-25T05:06:55.2575769Z      Required by:
+2026-12-25T05:06:55.2576573Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:bundletool:1.17.1
+2026-12-25T05:06:55.2577442Z       > Could not resolve org.bitbucket.b_c:jose4j:0.9.6.
+2026-12-25T05:06:55.2578205Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.6/jose4j-0.9.6.pom'.
+2026-12-25T05:06:55.2579245Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.6/jose4j-0.9.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2580081Z       > Could not resolve org.bitbucket.b_c:jose4j:0.9.6.
+2026-12-25T05:06:55.2580760Z          > Could not get resource 'https://plugins.gradle.org/m2/org/bitbucket/b_c/jose4j/0.9.6/jose4j-0.9.6.pom'.
+2026-12-25T05:06:55.2581770Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.6/jose4j-0.9.6.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2582806Z    > Could not resolve org.slf4j:slf4j-api:1.7.30.
+2026-12-25T05:06:55.2583205Z      Required by:
+2026-12-25T05:06:55.2583973Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:bundletool:1.17.1
+2026-12-25T05:06:55.2584897Z       > Could not resolve org.slf4j:slf4j-api:1.7.30.
+2026-12-25T05:06:55.2585776Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom'.
+2026-12-25T05:06:55.2587357Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2588131Z       > Could not resolve org.slf4j:slf4j-api:1.7.30.
+2026-12-25T05:06:55.2588744Z          > Could not get resource 'https://plugins.gradle.org/m2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom'.
+2026-12-25T05:06:55.2589812Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2590674Z    > Could not resolve org.jdom:jdom2:2.0.6.1.
+2026-12-25T05:06:55.2591066Z      Required by:
+2026-12-25T05:06:55.2592010Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10
+2026-12-25T05:06:55.2592881Z       > Could not resolve org.jdom:jdom2:2.0.6.1.
+2026-12-25T05:06:55.2593530Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/jdom/jdom2/2.0.6.1/jdom2-2.0.6.1.pom'.
+2026-12-25T05:06:55.2594418Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jdom/jdom2/2.0.6.1/jdom2-2.0.6.1.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2595112Z       > Could not resolve org.jdom:jdom2:2.0.6.1.
+2026-12-25T05:06:55.2595900Z          > Could not get resource 'https://plugins.gradle.org/m2/org/jdom/jdom2/2.0.6.1/jdom2-2.0.6.1.pom'.
+2026-12-25T05:06:55.2596932Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/jdom/jdom2/2.0.6.1/jdom2-2.0.6.1.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2597806Z    > Could not resolve commons-codec:commons-codec:1.10.
+2026-12-25T05:06:55.2598280Z      Required by:
+2026-12-25T05:06:55.2599002Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3
+2026-12-25T05:06:55.2599920Z       > Could not resolve commons-codec:commons-codec:1.10.
+2026-12-25T05:06:55.2600686Z          > Could not get resource 'https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.10/commons-codec-1.10.pom'.
+2026-12-25T05:06:55.2601933Z             > Could not GET 'https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.10/commons-codec-1.10.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2602915Z       > Could not resolve commons-codec:commons-codec:1.10.
+2026-12-25T05:06:55.2603699Z          > Could not get resource 'https://plugins.gradle.org/m2/commons-codec/commons-codec/1.10/commons-codec-1.10.pom'.
+2026-12-25T05:06:55.2604919Z             > Could not GET 'https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.10/commons-codec-1.10.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2606164Z    > Could not resolve com.squareup:javawriter:2.5.0.
+2026-12-25T05:06:55.2606680Z      Required by:
+2026-12-25T05:06:55.2607541Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3
+2026-12-25T05:06:55.2608446Z       > Could not resolve com.squareup:javawriter:2.5.0.
+2026-12-25T05:06:55.2609246Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/squareup/javawriter/2.5.0/javawriter-2.5.0.pom'.
+2026-12-25T05:06:55.2610520Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/squareup/javawriter/2.5.0/javawriter-2.5.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2611642Z       > Could not resolve com.squareup:javawriter:2.5.0.
+2026-12-25T05:06:55.2612441Z          > Could not get resource 'https://plugins.gradle.org/m2/com/squareup/javawriter/2.5.0/javawriter-2.5.0.pom'.
+2026-12-25T05:06:55.2614024Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/squareup/javawriter/2.5.0/javawriter-2.5.0.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2615151Z    > Could not resolve com.google.code.findbugs:jsr305:3.0.2.
+2026-12-25T05:06:55.2615881Z      Required by:
+2026-12-25T05:06:55.2617053Z          project : > com.android.application:com.android.application.gradle.plugin:8.7.3 > com.android.tools.build:gradle:8.7.3 > com.android.tools.build:builder:8.7.3 > com.android.tools.build:apkzlib:8.7.3
+2026-12-25T05:06:55.2618190Z       > Could not resolve com.google.code.findbugs:jsr305:3.0.2.
+2026-12-25T05:06:55.2619006Z          > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom'.
+2026-12-25T05:06:55.2620365Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2621361Z       > Could not resolve com.google.code.findbugs:jsr305:3.0.2.
+2026-12-25T05:06:55.2622141Z          > Could not get resource 'https://plugins.gradle.org/m2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom'.
+2026-12-25T05:06:55.2623326Z             > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom'. Received status code 429 from server: Too Many Requests
+2026-12-25T05:06:55.2624214Z > There are 14 more failures with identical causes.
+2026-12-25T05:06:55.2624508Z 
+2026-12-25T05:06:55.2624660Z * Try:
+2026-12-25T05:06:55.2625012Z > Run with --stacktrace option to get the stack trace.
+2026-12-25T05:06:55.2625784Z > Run with --info or --debug option to get more log output.
+2026-12-25T05:06:55.2626261Z > Run with --scan to get full insights.
+2026-12-25T05:06:55.2626675Z > Get more help at https://help.gradle.org.
+2026-12-25T05:06:55.2626951Z 
+2026-12-25T05:06:55.2627117Z BUILD FAILED in 2m 52s
+2026-12-25T05:06:55.5600375Z ##[error]Process completed with exit code 1.
+2026-12-25T05:06:55.5646329Z ##[group]Run mkdir -p sb19-android-evidence
+2026-12-25T05:06:55.5646701Z [36;1mmkdir -p sb19-android-evidence[0m
+2026-12-25T05:06:55.5647171Z [36;1m(cd sb19-android-evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)[0m
+2026-12-25T05:06:55.5647682Z [36;1mcat sb19-android-evidence/SHA256SUMS[0m
+2026-12-25T05:06:55.5675931Z shell: /usr/bin/bash -e {0}
+2026-12-25T05:06:55.5676207Z env:
+2026-12-25T05:06:55.5676533Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:06:55.5676967Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:06:55.5677341Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-25T05:06:55.5677662Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-25T05:06:55.5677931Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-25T05:06:55.5678227Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-25T05:06:55.5678718Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-25T05:06:55.5679126Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-25T05:06:55.5679432Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-25T05:06:55.5679713Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-25T05:06:55.5679999Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-25T05:06:55.5680266Z ##[endgroup]
+2026-12-25T05:06:55.5780506Z c519f75adc73a13a3a0cea9e35f066e0117ebce2ba88bc96258350be0af27c1d  ./commit.txt
+2026-12-25T05:06:55.5780989Z 7612ebfd63b929ebb6323f715d9127810c73643195a7b6e5a120a1d6f4171520  ./gradle.txt
+2026-12-25T05:06:55.5781404Z 290c788b0ef53c7787706a0dcb153bbe1b7dcfb72f2590b779c9c59fa5d424ea  ./java.txt
+2026-12-25T05:06:55.5827465Z ##[group]Run actions/upload-artifact@v4
+2026-12-25T05:06:55.5827735Z with:
+2026-12-25T05:06:55.5827966Z   name: sb19-android-remediation
+2026-12-25T05:06:55.5828223Z   path: sb19-android-evidence/
+2026-12-25T05:06:55.5828587Z   if-no-files-found: error
+2026-12-25T05:06:55.5828846Z   compression-level: 6
+2026-12-25T05:06:55.5829056Z   overwrite: false
+2026-12-25T05:06:55.5829306Z   include-hidden-files: false
+2026-12-25T05:06:55.5829537Z env:
+2026-12-25T05:06:55.5829882Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:06:55.5830299Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T05:06:55.5830699Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-25T05:06:55.5831006Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-25T05:06:55.5831278Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-25T05:06:55.5831560Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-25T05:06:55.5832038Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-25T05:06:55.5832445Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-25T05:06:55.5832746Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-25T05:06:55.5833035Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-25T05:06:55.5833352Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-25T05:06:55.5833615Z ##[endgroup]
+2026-12-25T05:06:55.7050127Z (node:2661) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T05:06:55.7050735Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T05:06:55.7117660Z With the provided path, there will be 4 files uploaded
+2026-12-25T05:06:55.7118293Z Artifact name is valid!
+2026-12-25T05:06:55.7118626Z Root directory input is valid!
+2026-12-25T05:06:56.1098418Z Beginning upload of artifact content to blob storage
+2026-12-25T05:06:56.1585200Z (node:2661) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-25T05:06:56.4789463Z Uploaded bytes 1239
+2026-12-25T05:06:56.5668950Z Finished uploading artifact content to blob storage!
+2026-12-25T05:06:56.5669487Z SHA256 digest of uploaded artifact zip is 67b48c539a95ac1305c26f3763716666255b7e6a15e62ff490d071c71fc1a3e3
+2026-12-25T05:06:56.5670387Z Finalizing artifact upload
+2026-12-25T05:06:56.9765117Z Artifact sb19-android-remediation.zip successfully finalized. Artifact ID 17825853114
+2026-12-25T05:06:56.9765913Z Artifact sb19-android-remediation has been successfully uploaded! Final size is 1239 bytes. Artifact ID is 17825853114
+2026-12-25T05:06:56.9770850Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51728751815/artifacts/17825853114
+2026-12-25T05:06:56.9938375Z Post job cleanup.
+2026-12-25T05:06:57.1602469Z In post-action step
+2026-12-25T05:06:57.1608177Z Cache is disabled: will not save state for later builds.
+2026-12-25T05:06:57.1611120Z Generating Job Summary
+2026-12-25T05:06:57.1624546Z Completed post-action step
+2026-12-25T05:06:57.1758840Z Post job cleanup.
+2026-12-25T05:06:57.2761503Z (node:2685) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T05:06:57.2762023Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T05:06:57.2884475Z Post job cleanup.
+2026-12-25T05:06:57.3624432Z [command]/usr/bin/git version
+2026-12-25T05:06:57.3654582Z git version 2.56.1
+2026-12-25T05:06:57.3779382Z Temporarily overriding HOME='/home/runner/work/_temp/717ae032-f88b-49b7-9caa-dbc845ad5161' before making global git config changes
+2026-12-25T05:06:57.3780227Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T05:06:57.3780916Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T05:06:57.3782021Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T05:06:57.3783282Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T05:06:57.3943049Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T05:06:57.3973124Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T05:06:57.4205581Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T05:06:57.4227237Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T05:06:57.4520298Z Cleaning up orphan processes
+2026-12-25T05:06:57.4751434Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

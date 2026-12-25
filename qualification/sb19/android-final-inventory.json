@@ -1,0 +1,21 @@
+[
+  {
+    "kind": "android-final",
+    "run": 51728751815,
+    "job": 159912537040,
+    "artifact": 17825853114,
+    "name": "sb19-android-remediation",
+    "conclusion": "failure",
+    "source": "e5372a8d22cf1f16c6c2365ff31b4fe13e72f014",
+    "zip_sha256": "67b48c539a95ac1305c26f3763716666255b7e6a15e62ff490d071c71fc1a3e3",
+    "internal_checksums": 3,
+    "files": {
+      "artifact.zip": "67b48c539a95ac1305c26f3763716666255b7e6a15e62ff490d071c71fc1a3e3",
+      "run.json": "131c88d445bb035c9ff42fdfe03a63e75b03099b7951240d55945339746b28dc",
+      "job.json": "f402ed02494cdb067a1d9fa52f02b4a723ec6d616fe25273ac2f995228de1153",
+      "artifact.json": "00b06e2837514e83dd329d7b346dd2c3e1302e21cf1d4ba0ffe17d070d1e1601",
+      "job.log": "0b0989e1990f19851636edb30db860ab390818b2a4445fcf300beacf789da186",
+      "zip-members.json": "41e16fcb2f224b0a527ebf061aeb648dede887e81b7639f725e3f6b812654eec"
+    }
+  }
+]

@@ -106,36 +106,16 @@ jobs:
                   queue.append(p.parent/imp)
           (dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
           PY
-          forge test --root "$SB19_ROOT" --match-contract '^ShutterBudAttention420Test      - if: always()
-        run: |
-          d="$RUNNER_TEMP/sb19-economics"; mkdir -p "$d"
-          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sb19-economics
-          path: ${{ runner.temp }}/sb19-economics
-          if-no-files-found: error
- --match-test '^(testSB(11|19)|testFuzzSB(11|19))' --fuzz-runs 256 -vv | tee "$d/attention.txt"
+          forge test --root "$SB19_ROOT" --match-contract '^ShutterBudAttention420Test$' --match-test '^(testSB(11|19)|testFuzzSB(11|19))' --fuzz-runs 256 -vv | tee "$d/attention.txt"
           grep -q '\[PASS\] testSB19OperatorSponsorAndFabricatedSubjectDenied' "$d/attention.txt"
           grep -q '\[PASS\] testFuzzSB19FutureObservationRejected' "$d/attention.txt"
-          forge test --root "$SB19_ROOT" --match-contract '^ShutterBudCreatorRewards420Test      - if: always()
-        run: |
-          d="$RUNNER_TEMP/sb19-economics"; mkdir -p "$d"
-          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sb19-economics
-          path: ${{ runner.temp }}/sb19-economics
-          if-no-files-found: error
- --match-test '^(testSB(10|19)|testFuzzSB10)' --fuzz-runs 256 -vv | tee "$d/rewards.txt"
+          forge test --root "$SB19_ROOT" --match-contract '^ShutterBudCreatorRewards420Test$' --match-test '^(testSB(10|19)|testFuzzSB10)' --fuzz-runs 256 -vv | tee "$d/rewards.txt"
           grep -q '\[PASS\] testSB19ReentrantBeneficiaryCannotDrainReservedFunds' "$d/rewards.txt"
           grep -q '\[PASS\] testSB19RejectedReviewAndDuplicateAccrualPreserveLiability' "$d/rewards.txt"
       - if: always()
         run: |
           d="$RUNNER_TEMP/sb19-economics"; mkdir -p "$d"
-          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
       - if: always()
         uses: actions/upload-artifact@v4
         with:

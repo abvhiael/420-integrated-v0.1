@@ -1,0 +1,53 @@
+name: HSM-R07 local merchant resident authority reconciliation
+on:
+  push:
+    branches: ['implementation/hsm-r07-merchant-storefront']
+    paths: ['.github/workflows/hsm-r07-v4-local.yml']
+permissions:
+  contents: read
+jobs:
+  merchant-resident:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/bridge-audit-12/requirements.txt
+      - name: Reconcile exact resident source closure and constructor runtime
+        env:
+          FOUNDRY_PROFILE: pr
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r07-v4
+          git rev-parse HEAD > artifacts/hsm-r07-v4/qualified-candidate.txt
+          git diff --exit-code 28d4b00f8fb3a825e118c0857dae358332fbed96 HEAD -- contracts
+          python3 scripts/verify-genesis-v4-authority-history.py
+          (cd contracts && forge build src/pay src/swap --force --extra-output storageLayout)
+          SOLC="$HOME/.svm/0.8.24/solc-0.8.24"
+          python3 scripts/bridge-audit-12/package.py build --solc "$SOLC" --output "$RUNNER_TEMP/bridge"
+          python3 scripts/bridge-audit-12/materialize_v4_local.py --bridge-package "$RUNNER_TEMP/bridge" --anvil "$(command -v anvil)" --output artifacts/hsm-r07-v4/residents
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('artifacts/hsm-r07-v4/residents/historical-reconciliation.json')
+          r=json.loads(p.read_text())
+          x=r['MerchantRegistry420']
+          assert x['current_source_blob']=='2df858b842b2d4f14cad11d413ccfd36c19e1edb'
+          assert x['immutable_only_transition'] is True
+          assert x['dependency_reconciliation']['approved_source_overrides']['contracts/src/pay/MerchantRegistry420.sol']=='28d4b00f8fb3a825e118c0857dae358332fbed96'
+          print('HSM-R07 merchant resident exact source and unsigned V4 local authority verified')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r07-v4-${{ github.sha }}
+          path: artifacts/hsm-r07-v4
+          retention-days: 30

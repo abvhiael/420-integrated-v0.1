@@ -15,15 +15,21 @@ permissions:
   actions: read
 
 jobs:
+  hsm-r07-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r07-merchant-storefront') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R07:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r07-closeout-scope.yml
   hsm-r04-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: [hsm-r07-scope]
+    if: always() && !cancelled() && (needs.hsm-r07-scope.result == 'skipped' || (needs.hsm-r07-scope.result == 'success' && needs.hsm-r07-scope.outputs.isolated != 'true')) && (((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')))
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r04-closeout-scope.yml
   invoice-builder:
-    needs: hsm-r04-scope
-    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true'
+    needs: [hsm-r04-scope, hsm-r07-scope]
+    if: always() && !cancelled() && (needs.hsm-r07-scope.result == 'skipped' || (needs.hsm-r07-scope.result == 'success' && needs.hsm-r07-scope.outputs.isolated != 'true')) && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

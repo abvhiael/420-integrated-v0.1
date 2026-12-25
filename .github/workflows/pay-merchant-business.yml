@@ -13,7 +13,14 @@ permissions:
   contents: read
 
 jobs:
+  hsm-r07-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r07-merchant-storefront') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R07:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r07-closeout-scope.yml
   merchant-business:
+    if: always() && !cancelled() && (needs.hsm-r07-scope.result == 'skipped' || (needs.hsm-r07-scope.result == 'success' && needs.hsm-r07-scope.outputs.isolated != 'true')) && ((true))
+    needs: [hsm-r07-scope]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

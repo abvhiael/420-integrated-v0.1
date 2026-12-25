@@ -122,7 +122,7 @@ def verify_scope():
     assert all(re.fullmatch(r'[\w-]+',n) for n in owners)
     owner_paths={'.github/workflows/'+n+'.yml' for n in owners}
     admin={'scripts/commerce/archive-hsm-r11.py','scripts/commerce/verify-hsm-r11-closeout.py','scripts/commerce/hsm-r11-scope-owners.json','commerce/qualification/hsm-r11-ci-impact.py','.github/workflows/hsm-r11-closeout-scope.yml','.github/workflows/hsm-r11-archive.yml','docs/commerce/HSM-ACCEPTANCE.json','docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md'}
-    policy_pins={}
+    policy_pins={"scripts/qualification-policy/verify-trigger-isolation.py":"292eee41928d7471c451d589a3722b213c5e17c9","scripts/qualification-policy/test_trigger_isolation.py":"c7fc1c12b3c72ba3a71c9ce43726239c08181f33"}
     admin.update(policy_pins)
     for path,blob in policy_pins.items():assert git('rev-parse',head+':'+path)==blob,path
     assert original<=changed and all(p in original|admin|owner_paths or p.startswith('qualification/hsm-r11/') for p in changed)

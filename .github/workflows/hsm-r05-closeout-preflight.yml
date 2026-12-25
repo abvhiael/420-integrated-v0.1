@@ -1,0 +1,110 @@
+name: HSM-R05 affected consumer security and closeout preflight
+on:
+  push:
+    branches: ['implementation/hsm-r05-refunds']
+    paths: ['.github/workflows/hsm-r05-closeout-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  affected-consumers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify exact candidate and classify PR and main-push triggers
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r05-closeout-preflight
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code c14b7c3710b60c6f2b28584e9156bb4f6bc08314 HEAD -- commerce contracts packages/420-sdk scripts/commerce
+          printf '%s\n' 'c14b7c3710b60c6f2b28584e9156bb4f6bc08314' > artifacts/hsm-r05-closeout-preflight/qualified-candidate.txt
+          git fetch origin main
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          python3 - <<'PY'
+          import pathlib,re,subprocess,json,yaml
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          anchor=git('merge-base','origin/main','HEAD')
+          changed=set(git('diff','--name-only',anchor,'HEAD').splitlines())
+          changed.update(['docs/commerce/HSM-ACCEPTANCE.json','docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md','docs/commerce/HSM-R05-REFUNDS.md','.github/workflows/hsm-r05-final-archive.yml','.github/workflows/hsm-r05-closeout-scope.yml','qualification/hsm-r05/final-dependency/original.zip'])
+          def matches(pattern,value):
+              p=pattern.lstrip('!')
+              p=re.escape(p).replace(r'\*\*/', '(?:.*/)?').replace(r'\*\*','.*').replace(r'\*','[^/]*').replace(r'\?','[^/]')
+              return re.fullmatch(p,value) is not None
+          def select(patterns,value):
+              state=False
+              for pattern in patterns:
+                  if matches(pattern,value):state=not pattern.startswith('!')
+              return state
+          def active(cfg,event,files):
+              cfg=cfg or {}
+              if not isinstance(cfg,dict):return True
+              if 'types' in cfg and event.startswith('pull_request') and not {'opened','synchronize','reopened'}.intersection(cfg['types']):return False
+              if 'branches' in cfg and not select(cfg['branches'],'main'):return False
+              if 'branches-ignore' in cfg and select(cfg['branches-ignore'],'main'):return False
+              if event=='push' and 'tags' in cfg and 'branches' not in cfg:return False
+              if 'paths' in cfg and not any(select(cfg['paths'],p) for p in files):return False
+              if 'paths-ignore' in cfg and all(select(cfg['paths-ignore'],p) for p in files):return False
+              return True
+          workflows=[]
+          for path in sorted(pathlib.Path('.github/workflows').glob('*.y*ml')):
+              d=yaml.safe_load(path.read_text())
+              if not isinstance(d,dict):continue
+              events=d.get('on',d.get(True,{}))
+              if isinstance(events,str):events={events:{}}
+              elif isinstance(events,list):events={e:{} for e in events}
+              if not isinstance(events,dict):continue
+              jobs=d.get('jobs',{})
+              workflows.append((str(path),d.get('name',path.name),events,sorted(jobs),[j.get('uses') for j in jobs.values() if isinstance(j,dict) and j.get('uses')]))
+          def scan(files):
+              result=[]
+              for path,name,events,jobs,uses in workflows:
+                  triggered=[e for e in ('pull_request','pull_request_target','push') if e in events and active(events[e],e,files)]
+                  if triggered:result.append({'path':path,'name':name,'events':triggered,'jobs':jobs,'reusable':uses})
+              return result
+          initial=scan(changed)
+          # A workflow scheduling change can itself match a workflow path filter.
+          planned=changed|{r['path'] for r in initial if r['path'] in {'.github/workflows/resource-protocol-audit.yml','.github/workflows/resource-8a8-capacity-manifest.yml','.github/workflows/420bet-dice-level1.yml','.github/workflows/420bet-poker-ws7-consolidated-adversarial.yml','.github/workflows/contracts-hardening.yml','.github/workflows/420arbitration-consumers.yml','.github/workflows/420arbitration-pre10-whole-stack.yml','.github/workflows/pay-ecosystem.yml','.github/workflows/commerce-builder.yml','.github/workflows/commerce-service.yml','.github/workflows/commerce-security-readiness.yml','.github/workflows/docs-qualify.yml'}}
+          expanded=scan(planned)
+          names={r['name'] for r in expanded}
+          downstream=[{'path':p,'name':n,'config':e['workflow_run']} for p,n,e,j,u in workflows if 'workflow_run' in e and (not isinstance(e['workflow_run'],dict) or not e['workflow_run'].get('workflows') or names.intersection(e['workflow_run']['workflows']))]
+          out={'merge_base':anchor,'candidate':'c14b7c3710b60c6f2b28584e9156bb4f6bc08314','workflow_count':len(workflows),'initial':initial,'after_possible_scheduler_edits':expanded,'downstream':downstream,'changed_paths':sorted(changed),'limitations':'Static conservative path/event prediction; enabled state and mandatory protections are separate. No workflows dispatched by this inventory.'}
+          pathlib.Path('artifacts/hsm-r05-closeout-preflight/ci-impact.json').write_text(json.dumps(out,indent=2)+'\n')
+          print(json.dumps({k:out[k] for k in ('workflow_count','initial','after_possible_scheduler_edits','downstream')},indent=2))
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Additional directly affected shared Commerce consumer regressions
+        run: |
+          set -euo pipefail
+          npm ci --prefix commerce --ignore-scripts
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+          {
+            cd commerce
+            node --test test/com6b-dispute.test.mjs test/arbitration-adapter.test.mjs
+          } 2>&1 | tee artifacts/hsm-r05-closeout-preflight/shared-service.log
+          {
+            cd commerce/web
+            node --test test/arbitration.test.mjs test/buyer-order.test.mjs test/public.test.mjs
+            npx playwright install --with-deps chromium
+            node test/browser.mjs
+          } 2>&1 | tee artifacts/hsm-r05-closeout-preflight/shared-browser.log
+      - name: Scoped backend supply-chain and source secret qualification
+        run: |
+          set -euo pipefail
+          npm audit --prefix commerce --audit-level=moderate --json > artifacts/hsm-r05-closeout-preflight/backend-dependencies.json
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir commerce --redact --report-format json --report-path artifacts/hsm-r05-closeout-preflight/secrets.json
+          git diff --check ae57bf0d384e1388b8ea14ca67aa107ed15a6900 HEAD -- commerce contracts/test/HSMR05RefundRecovery.t.sol scripts/commerce
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r05-closeout-preflight-${{ github.sha }}
+          path: artifacts/hsm-r05-closeout-preflight

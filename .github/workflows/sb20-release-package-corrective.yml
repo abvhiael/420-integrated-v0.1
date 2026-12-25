@@ -1,0 +1,63 @@
+name: SB-20 corrected inactive deployment package, rollback package and native evidence
+on:
+  push:
+    branches: ['feature/shutterbud-sb20']
+    paths: ['.github/workflows/sb20-release-package-corrective.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Strict inactive manifest and policy validation
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-package-corrective"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          node --test shutterbud/qualification/policy.test.mjs | tee "$d/policy.txt"
+      - name: Exact reproducible Linux package and prior rollback package
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-package-corrective"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          bash shutterbud/scripts/package-release.sh "$RUNNER_TEMP/sb20-current-a"
+          bash shutterbud/scripts/package-release.sh "$RUNNER_TEMP/sb20-current-b"
+          cmp "$RUNNER_TEMP/sb20-current-a/shutterbud-linux-amd64.tar.gz" "$RUNNER_TEMP/sb20-current-b/shutterbud-linux-amd64.tar.gz"
+          cp "$RUNNER_TEMP/sb20-current-a/shutterbud-linux-amd64.tar.gz" "$d/current.tar.gz"
+          git worktree add --detach "$RUNNER_TEMP/sb20-rollback-source" 651af48627f50553c40b01a0deefbc16664e6c0f
+          (cd "$RUNNER_TEMP/sb20-rollback-source" && bash "$GITHUB_WORKSPACE/shutterbud/scripts/package-release.sh" "$RUNNER_TEMP/sb20-rollback" --backend-only)
+          cp "$RUNNER_TEMP/sb20-rollback/shutterbud-linux-amd64.tar.gz" "$d/rollback.tar.gz"
+          for kind in current rollback; do
+            mkdir "$RUNNER_TEMP/sb20-extract-$kind"
+            tar -xzf "$d/$kind.tar.gz" -C "$RUNNER_TEMP/sb20-extract-$kind"
+            (cd "$RUNNER_TEMP/sb20-extract-$kind/payload" && sha256sum -c SHA256SUMS && go version -m bin/shutterbud && test -x bin/shutterbud && test -x bin/shutterbud-creative && if [ "$kind" = current ]; then test "$(cat package-scope.txt)" = full && cd web && sha256sum -c SHA256SUMS; else test "$(cat package-scope.txt)" = backend-only && test ! -e web; fi)
+          done | tee "$d/package-readback.txt"
+          echo 'Clean full current packages byte-identical; exact prior backend rollback verified; retain inactive current web on rollback' > "$d/reproducibility.txt"
+      - name: Verify inherited exact native package evidence
+        run: |
+          set -euo pipefail
+          python3 shutterbud/qualification/sb20-native-evidence.py "$RUNNER_TEMP/sb20-package-corrective/native-evidence.json"
+      - if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-package-corrective"; mkdir -p "$d"
+          (cd "$d" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb20-package-corrective
+          path: ${{ runner.temp }}/sb20-package-corrective
+          if-no-files-found: error

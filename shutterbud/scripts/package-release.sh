@@ -2,7 +2,9 @@
 # Build a non-activated release bundle from the exact checked-out source.
 set -euo pipefail
 umask 077
-if [ "$#" -ne 1 ]; then echo "usage: $0 OUTPUT_DIRECTORY" >&2; exit 2; fi
+if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then echo "usage: $0 OUTPUT_DIRECTORY [--backend-only]" >&2; exit 2; fi
+scope=full
+if [ "$#" -eq 2 ]; then test "$2" = --backend-only; scope=backend-only; fi
 dest=$(realpath -m "$1")
 root=$(git rev-parse --show-toplevel)
 cd "$root"
@@ -18,7 +20,8 @@ go build -trimpath -buildvcs=false -ldflags="-buildid=" -o "$work/payload/bin/sh
 cp services/shutterbud/schema.sql services/shutterbud/grants.sql "$work/payload/database/"
 cp services/shutterbud/migrations/*.sql "$work/payload/database/migrations/"
 cp shutterbud/manifest.json "$work/payload/manifest.json"
-node shutterbud/scripts/build.mjs "$work/payload/web"
+if [ "$scope" = full ]; then node shutterbud/scripts/build.mjs "$work/payload/web"; fi
+printf '%s\n' "$scope" > "$work/payload/package-scope.txt"
 go version > "$work/payload/toolchain.txt"
 node --version >> "$work/payload/toolchain.txt"
 printf '%s\n' "$commit" > "$work/payload/source.txt"

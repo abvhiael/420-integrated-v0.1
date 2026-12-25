@@ -118,17 +118,20 @@ export class WalletSession {
       if(!Array.isArray(args))fail('Invalid Arbitration action.');
       const domain=keccak256(toUtf8Bytes('420/arbitration/domain/market/v1')),origin=keccak256(toUtf8Bytes('420/component/market/v1'));
       const caseABI=['function getCase(bytes32) view returns(tuple(address claimant,address respondent,bytes32 domainId,bytes32 originComponentId,bytes32 originObjectId,bytes32 claimHash,bytes32 requestedRemedyHash,address resolver,address appealResolver,uint64 evidenceWindow,uint64 appealWindow,uint64 openedAt,uint64 evidenceDeadline,uint64 appealDeadline,uint8 maxAppeals,uint8 round,uint8 state,bool exists))'];
+      const orderABI=['function getOrder(bytes32) view returns(tuple(bytes32 listingId,uint32 listingRevision,address buyer,address seller,uint256 quantity,address paymentAsset,uint256 totalAmount,bytes32 settlementAdapterId,bytes32 paymentRef,bytes32 fulfillmentHash,bytes32 disputeHash,uint8 status,uint64 createdAt,uint64 updatedAt))'];
       if(method==='openCase'){
         if(plan.state!=='ARBITRATION_WALLET_SUBMISSION_REQUIRED'||args.length!==6||args[0]!==domain||args[1]?.toLowerCase()!==plan.respondent||args[2]!==origin||args[3]!==plan.orderId||args[4]!==plan.claimHash||args[5]!==plan.requestedRemedyHash)fail('Arbitration claim commitment mismatch.');
         const policy=(await v.call(v.addr.router,['function getPolicy(bytes32) view returns(tuple(address resolver,address appealResolver,uint64 evidenceWindow,uint64 appealWindow,uint8 maxAppeals,bool active,bool exists))'],'getPolicy',[domain]))[0];
         if(!policy.exists||!policy.active||policy.resolver.toLowerCase()!==plan.policy.resolver)fail('Arbitration policy changed.');
-        const orderABI=['function getOrder(bytes32) view returns(tuple(bytes32 listingId,uint32 listingRevision,address buyer,address seller,uint256 quantity,address paymentAsset,uint256 totalAmount,bytes32 settlementAdapterId,bytes32 paymentRef,bytes32 fulfillmentHash,bytes32 disputeHash,uint8 status,uint64 createdAt,uint64 updatedAt))'];
         const order=(await v.call(this.config.contracts.OrderRegistry420.address,orderABI,'getOrder',[plan.orderId]))[0];
-        if(Number(order.status)!==6||order.seller.toLowerCase()!==this.address||order.buyer.toLowerCase()!==plan.respondent||order.disputeHash!==plan.claimHash)fail('Market dispute is not finalized for this claim.');
+        if(Number(order.status)!==6||!((order.seller.toLowerCase()===this.address&&order.buyer.toLowerCase()===plan.respondent)||(order.buyer.toLowerCase()===this.address&&order.seller.toLowerCase()===plan.respondent))||this.address===plan.respondent||plan.claimant!==this.address||order.disputeHash!==plan.claimHash)fail('Market dispute is not finalized for this claim.');
       }else{
         if(args[0]!==plan.caseId||plan.action!==method)fail('Arbitration case action changed.');
         const record=(await v.call(v.addr.cases,caseABI,'getCase',[plan.caseId]))[0];
-        if(!record.exists||record.claimant.toLowerCase()!==this.address||record.domainId!==domain||record.originComponentId!==origin)fail('Arbitration case claimant mismatch.');
+        if(!record.exists||![record.claimant.toLowerCase(),record.respondent.toLowerCase()].includes(this.address)||record.claimant.toLowerCase()!==plan.claimant||record.respondent.toLowerCase()!==plan.respondent||record.domainId!==domain||record.originComponentId!==origin||record.originObjectId!==plan.orderId||record.claimHash!==plan.claimHash||record.requestedRemedyHash!==plan.requestedRemedyHash||Number(record.round)!==plan.round)fail('Arbitration case or round mismatch.');
+        const order=(await v.call(this.config.contracts.OrderRegistry420.address,orderABI,'getOrder',[plan.orderId]))[0];
+        const parties=[order.buyer.toLowerCase(),order.seller.toLowerCase()];
+        if(Number(order.status)!==6||order.disputeHash!==plan.claimHash||parties[0]===parties[1]||!parties.includes(plan.claimant)||!parties.includes(plan.respondent))fail('Arbitration origin no longer matches Market.');
         if(method==='submitEvidence'&&(args.length!==2||!/^0x[0-9a-f]{64}$/.test(args[1])||Number(record.state)!==1||BigInt(record.evidenceDeadline)<BigInt(v.blockTimestamp)))fail('Evidence window closed.');
         if(method==='appeal'&&(args.length!==1||Number(record.state)!==2||BigInt(record.appealDeadline)<BigInt(v.blockTimestamp)||Number(record.round)>=Number(record.maxAppeals)))fail('Appeal not authorized.');
       }
@@ -148,7 +151,7 @@ export class WalletSession {
     try {
       if(!proposal||proposal.executed!==false||proposal.state!=='AWAITING_MARKET_WALLET_SUBMISSION')fail('Invalid dispute handoff.');
       const binding=this.config.contracts.OrderRegistry420;
-      if(!binding||proposal.requester!==this.address||!/^0x[0-9a-f]{64}$/.test(proposal.orderId)||!/^0x[0-9a-f]{64}$/.test(proposal.disputeHash))fail('Dispute is not bound to seller and Market.');
+      if(!binding||proposal.requester!==this.address||!/^0x[0-9a-f]{64}$/.test(proposal.orderId)||!/^0x[0-9a-f]{64}$/.test(proposal.disputeHash))fail('Dispute is not bound to an order party and Market.');
       const intent=proposal.intent;
       if(intent?.chainId!==this.config.chainId||intent?.target?.toLowerCase()!==binding.address.toLowerCase()||intent.method!=='disputeOrder'||intent.requiresWalletAuthorization!==true||intent.canonicalAuthority!==false||intent.args?.length!==2||intent.args[0]!==proposal.orderId||intent.args[1]!==proposal.disputeHash)fail('Dispute transaction intent mismatch.');
       const abi=new Interface(['function disputeOrder(bytes32,bytes32)','function getOrder(bytes32) view returns(tuple(bytes32 listingId,uint32 listingRevision,address buyer,address seller,uint256 quantity,address paymentAsset,uint256 totalAmount,bytes32 settlementAdapterId,bytes32 paymentRef,bytes32 fulfillmentHash,bytes32 disputeHash,uint8 status,uint64 createdAt,uint64 updatedAt))']);
@@ -157,7 +160,7 @@ export class WalletSession {
       const read=abi.encodeFunctionData('getOrder',[proposal.orderId]);
       const raw=await this.provider.request({method:'eth_call',params:[{to:binding.address,data:read},checked.tag]});
       const order=abi.decodeFunctionResult('getOrder',raw)[0];
-      if(order.seller.toLowerCase()!==checked.address||![2,3].includes(Number(order.status))||order.disputeHash!=='0x'+'0'.repeat(64))fail('Canonical Market seller or eligibility changed.');
+      if(![order.seller.toLowerCase(),order.buyer.toLowerCase()].includes(checked.address)||![2,3].includes(Number(order.status))||order.disputeHash!=='0x'+'0'.repeat(64))fail('Canonical Market party or eligibility changed.');
       const tx={from:checked.address,to:binding.address,data,value:'0x0'};
       await this.provider.request({method:'eth_call',params:[tx,checked.tag]});
       if(checked.epoch!==this.epoch)fail('Wallet changed.');

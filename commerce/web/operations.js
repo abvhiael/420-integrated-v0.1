@@ -84,10 +84,10 @@ async function load(){
     add(li,'p','Ruling commitment: '+ruling.rulingHash+' · '+(ruling.finalized?'FINALIZED':'APPEAL WINDOW / NOT FINAL')+' · No external remedy executed.');
   }
   if(!COMMERCE_CONFIG?.arbitration){add(li,'p','Arbitration service not approved in deployment manifest. No case or ruling is implied.');continue;}
-  if(dispute.marketDisputed&&!dispute.arbitrationCase){
+  if(dispute.marketDisputed&&dispute.marketStatus==='6'&&!dispute.arbitrationCase){
     const remedyLabel=add(li,'label','Requested remedy commitment (0x + 64 lowercase hex)');
     const remedy=document.createElement('input');remedy.pattern='0x[a-f0-9]{64}';remedy.required=true;remedyLabel.append(remedy);
-    const prepare=add(li,'button','Prepare independent Arbitration case');prepare.type='button';
+    const prepare=add(li,'button','Prepare independent Arbitration case');prepare.type='button';prepare.disabled=dispute.requester!==session.address;
     prepare.addEventListener('click',()=>action(async()=>{
       if(!remedy.checkValidity())throw Error('Valid requested remedy commitment required');
       const plan=await sdk.arbitrationPrepare(id,dispute.attemptId,{remedyHash:remedy.value});
@@ -107,7 +107,7 @@ async function load(){
       await load();
     }));
   }
-  if(dispute.arbitrationCase&&dispute.arbitrationCase.caseState==='OPEN'){
+  if(dispute.marketStatus==='6'&&dispute.arbitrationCase?.caseState==='OPEN'){
     const evidenceLabel=add(li,'label','Evidence commitment (0x + 64 lowercase hex)');
     const evidence=document.createElement('input');evidence.required=true;evidence.pattern='0x[a-f0-9]{64}';evidenceLabel.append(evidence);
     const submit=add(li,'button','Prepare evidence submission');submit.type='button';
@@ -121,7 +121,7 @@ async function load(){
       }));
     }));
   }
-  if(dispute.arbitrationCase&&dispute.arbitrationCase.caseState==='RULED'){
+  if(dispute.marketStatus==='6'&&dispute.arbitrationCase?.caseState==='RULED'){
     const appeal=add(li,'button','Prepare bounded Arbitration appeal');appeal.type='button';
     appeal.addEventListener('click',()=>action(async()=>{
       const plan=await sdk.arbitrationAppeal(id,dispute.attemptId);

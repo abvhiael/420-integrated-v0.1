@@ -44,6 +44,30 @@ async function prepare(){
  message('Order plans prepared; no signature was submitted or inventory reserved.');
 }
 const approvePayment=terms=>window.confirm('CANONICAL PAY TRANSACTION\\nAction: '+terms.action+'\\nChain: '+terms.chainId+'\\nPayer: '+terms.payer+'\\nSeller: '+terms.seller+'\\nRecipient: '+terms.recipient+'\\nAmount (native $420 base units): '+terms.amount+'\\nPay target: '+terms.target+'\\nInvoice: '+terms.invoiceId+'\\nPayment ID: '+terms.paymentId+'\\nBroadcast is NOT proof of settlement.');
+async function buyerDisputeControls(li,id,status){
+ if(!status.orderId||!['PAID','FULFILLED','DISPUTED','REFUND_REPORT_PENDING','REFUNDED','COMPLETED'].includes(status.state))return;
+ const panel=await sdk.buyerDisputeStatus(id);
+ const d=panel.dispute;
+ const current=wallet;
+ const active=()=>{if(!wallet||wallet!==current)throw Error('Wallet changed');};
+ function field(label){const l=add(li,'label',label),input=document.createElement('input');input.pattern='0x[a-f0-9]{64}';input.required=true;l.append(input);return input;}
+ function button(label,fn){const b=add(li,'button',label);b.type='button';b.addEventListener('click',()=>guard(async()=>{active();await fn();}));return b;}
+ function value(input){if(!input.checkValidity()||/^0x0{64}$/.test(input.value))throw Error('Valid nonzero commitment required');return input.value;}
+ async function send(plan,market=false){active();if(!window.confirm('Review '+plan.intent.method+' for order '+(plan.orderId??status.orderId)+'; no financial transfer. Broadcast is not final.'))return;const r=market?await current.sendMarketDispute(plan):await current.sendArbitrationAction(plan);add(li,'p','Broadcast '+r.transactionHash+' · await finality, then refresh.');}
+ if(panel.eligible){const reason=field('Dispute evidence commitment');button('Prepare buyer dispute',async()=>send(await sdk.buyerDisputePrepare(id,{disputeHash:value(reason)}),true));}
+ if(!d)return;
+ add(li,'p',d.state+' · Market dispute '+(d.marketDisputed?'finalized':'not finalized'));
+ if(d.arbitrationCase?.ruling)add(li,'p','Ruling '+d.arbitrationCase.ruling.rulingHash+' · '+(d.arbitrationRulingFinalized?'FINALIZED':'NOT FINAL')+' · no financial remedy implied.');
+ if(!COMMERCE_CONFIG?.arbitration||d.marketStatus!=='6')return;
+ if(!d.arbitrationCase){
+   if(d.requester===current.address){const remedy=field('Requested remedy commitment');button('Prepare independent Arbitration case',async()=>send(await sdk.buyerArbitration(id,'prepare',{remedyHash:value(remedy)})));}
+   const caseId=field('Finalized Arbitration Case ID');button('Verify and bind case',async()=>{await sdk.buyerArbitration(id,'bind',{caseId:value(caseId)});await refresh();});
+ }else if(d.arbitrationCase.caseState==='OPEN'){
+   const evidence=field('Evidence commitment');button('Submit Arbitration evidence',async()=>send(await sdk.buyerArbitration(id,'evidence',{evidenceHash:value(evidence)})));
+ }else if(d.arbitrationCase.caseState==='RULED'){
+   button('Prepare Arbitration appeal',async()=>send(await sdk.buyerArbitration(id,'appeal')));
+ }
+}
 async function refresh(){
  if(!wallet)throw Error('Wallet required');
  $('attempts').replaceChildren();
@@ -74,6 +98,7 @@ async function refresh(){
        add(li,'p','Market reconciliation broadcast '+result.transactionHash+' · refresh after finality.');
      }));
    }
+   await buyerDisputeControls(li,id,status);
    const swap=qualifiedSwapRoute();
    if(!swap.available&&status.paymentAllowed===true)add(li,'p','Swap route unavailable: '+swap.reason);
  }

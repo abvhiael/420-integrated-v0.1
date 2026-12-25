@@ -1,4 +1,4 @@
-name: PT-01 Potopoly corrective artwork and publication
+name: PT-01 Potopoly outstanding artwork and publication
 on:
   push:
     branches: [implementation/pt-01-artwork]
@@ -15,8 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
-      contents: write
-      actions: read
+      contents: read
     outputs:
       source_sha: ${{ steps.correct.outputs.source_sha }}
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
@@ -28,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -47,80 +46,29 @@ jobs:
         run: |
           set -euo pipefail
           npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/pt01/install.log"
-      - name: Recover original sealed failure evidence
-        uses: actions/download-artifact@v4
-        with:
-          name: pt01-artwork-06f7cd071af65fde05f1a8cbd8357660cd792505
-          run-id: 51849408574
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/pt01-original
-      - name: Restore ignored logs and normalize only logo alpha
+      - name: Verify previously committed corrections and permanent original evidence
         id: correct
         run: |
           set -euo pipefail
-          branch=implementation/pt-01-artwork
-          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
-          original="$RUNNER_TEMP/pt01-original"
-          permanent="../../qualification/pt01/run-51849408574"
-          (cd "$original"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = 06f7cd071af65fde05f1a8cbd8357660cd792505)
-          for f in install.log isolated.log; do
-            test ! -e "$permanent/$f"
-            cp "$original/$f" "$permanent/$f"
-          done
-          (cd "$permanent"; sha256sum -c SHA256SUMS)
-          node --input-type=module - <<'JS' | tee "$RUNNER_TEMP/pt01/LOGO-CORRECTION.json"
-          import {readFile,writeFile} from 'node:fs/promises';
-          import {createHash} from 'node:crypto';
-          import assert from 'node:assert/strict';
-          import sharp from 'sharp';
-          const mp='scripts/potopoly-art-manifest.json';
-          const manifest=JSON.parse(await readFile(mp,'utf8'));
-          const name='potopoly-logo.png',p=manifest.root+'/'+name;
-          const old=await readFile(p),pin=manifest.assets[name];
-          const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
-          const sha256=b=>createHash('sha256').update(b).digest('hex');
-          assert.equal(blob(old),'ce75a059ed7a841a27233c0d54009dd66335a668');
-          assert.equal(blob(old),pin.blob);assert.equal(old.length,pin.bytes);
-          const {data,info}=await sharp(old,{failOn:'warning'}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
-          assert.deepEqual([info.width,info.height,info.channels],[1536,1024,4]);
-          const corrected=Buffer.from(data);let min=255,max=0,changed=0,transparent=0;
-          for(let i=3;i<data.length;i+=4){
-           min=Math.min(min,data[i]);max=Math.max(max,data[i]);if(!data[i])transparent++;
-           if(data[i]>=252){corrected[i]=255;changed++;}
-          }
-          assert.equal(min,0);assert.equal(max,254);assert.equal(changed,1053082);assert.equal(transparent,473820);
-          const png=await sharp(corrected,{raw:{width:info.width,height:info.height,channels:4}}).png({compressionLevel:9}).toBuffer();
-          const readback=await sharp(png).ensureAlpha().raw().toBuffer();
-          assert.ok(readback.equals(corrected),'Lossless RGBA encode verification');
-          for(let i=0;i<data.length;i+=4){
-           assert.equal(readback[i],data[i]);assert.equal(readback[i+1],data[i+1]);assert.equal(readback[i+2],data[i+2]);
-           assert.equal(readback[i+3]===0,data[i+3]===0);
-          }
-          const stat=await sharp(png).stats();assert.equal(stat.channels[3].min,0);assert.equal(stat.channels[3].max,255);
-          const delta=png.length-old.length;
-          manifest.assets[name]={...pin,bytes:png.length,blob:blob(png),legacyLogoBlob:pin.blob};
-          manifest.sourceBytes+=delta;manifest.runtimeBytes+=delta;
-          await writeFile(p,png);await writeFile(mp,JSON.stringify(manifest,null,2)+'\n');
-          console.log(JSON.stringify({status:'PASS',originalBlob:pin.blob,correctedBlob:blob(png),sha256:sha256(png),bytes:png.length,dimensions:[1536,1024],oldAlpha:[0,254],newAlpha:[0,255],rgbPixelsUnchanged:true,zeroAlphaMaskUnchanged:true,changedAlphaPixels:changed,transparentPixels:transparent},null,2));
-          JS
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- assets/games/potopoly/potopoly-logo.png scripts/potopoly-art-manifest.json
-          git add -f -- "$permanent/install.log" "$permanent/isolated.log"
-          python3 - <<'PY'
-          import subprocess
-          expected={'bong-goggles/web/assets/games/potopoly/potopoly-logo.png','bong-goggles/web/scripts/potopoly-art-manifest.json','qualification/pt01/run-51849408574/install.log','qualification/pt01/run-51849408574/isolated.log'}
-          assert set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())==expected
-          PY
-          git commit -m "[skip ci] [CF-Pages-Skip] PT-01: normalize logo alpha and recover exact original logs"
-          git push origin "HEAD:refs/heads/$branch"
-          source=$(git rev-parse HEAD)
-          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$source"
-          git archive HEAD qualification/pt01/run-51849408574 | tar -x -C "$RUNNER_TEMP"
-          (cd "$RUNNER_TEMP/qualification/pt01/run-51849408574"; sha256sum -c SHA256SUMS)
+          repo="$(git rev-parse --show-toplevel)"
+          source="$(git rev-parse HEAD)"
+          test "$source" = "$GITHUB_SHA"
           printf '%s\n' "$source" | tee "$RUNNER_TEMP/pt01/SOURCE-SHA"
           printf 'source_sha=%s\n' "$source" >> "$GITHUB_OUTPUT"
           printf 'PT01_SOURCE_SHA=%s\n' "$source" >> "$GITHUB_ENV"
+          test "$(git ls-remote origin refs/heads/implementation/pt-01-artwork | cut -f1)" = "$source"
+          test "$(git -C "$repo" rev-parse HEAD:bong-goggles/web/assets/games/potopoly/potopoly-logo.png)" = 8e2eb1e54e3ade35d02b1a253eff427ffa5a28f1
+          evidence="qualification/pt01/run-51849408574"
+          readback="$RUNNER_TEMP/pt01-original-permanent"
+          mkdir -p "$readback"
+          git -C "$repo" archive HEAD "$evidence" | tar -x -C "$readback"
+          (
+            cd "$readback/$evidence"
+            test "$(cat SOURCE-SHA)" = 06f7cd071af65fde05f1a8cbd8357660cd792505
+            test -f install.log && test -f isolated.log
+            sha256sum -c SHA256SUMS
+          ) | tee "$RUNNER_TEMP/pt01/ORIGINAL-READBACK.log"
+          printf '%s\n' 'Retained corrective commit 1efc2e5cfe629b064b6ca501fa73a0433f3ce02b; no artwork or original evidence modified.' | tee "$RUNNER_TEMP/pt01/RETAINED-CORRECTION.txt"
       - name: Decode exact Potopoly sources and verify isolated publication
         run: |
           set -euo pipefail
@@ -228,6 +176,6 @@ jobs:
           test "$(git rev-parse FETCH_HEAD)" = "$archived"
           readback="$RUNNER_TEMP/pt01-permanent"
           mkdir -p "$readback"
-          git archive FETCH_HEAD "$dest" | tar -x -C "$readback"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$readback"
           (cd "$readback/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$QUALIFIED_SOURCE")
           printf 'PT-01 permanent repository readback: %s\n' "$archived"

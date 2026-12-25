@@ -3,6 +3,9 @@ on:
   push:
     branches: ['implementation/hsm-r06-arbitration']
     paths: ['.github/workflows/hsm-r06-archive.yml']
+concurrency:
+  group: hsm-r06-archive-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
   actions: read

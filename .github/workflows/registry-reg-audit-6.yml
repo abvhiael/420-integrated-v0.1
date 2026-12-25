@@ -21,7 +21,14 @@ on:
   workflow_dispatch:
 
 jobs:
+  hsm-r06-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r06-arbitration') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R06:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r06-closeout-scope.yml
   qualify:
+    if: always() && !failure() && !cancelled() && needs.hsm-r06-scope.outputs.isolated != 'true'
+    needs: [hsm-r06-scope]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

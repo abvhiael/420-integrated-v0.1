@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 jobs:
+  hsm-r06-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r06-arbitration') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R06:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r06-closeout-scope.yml
   hsm-r02-scope:
     if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority'
     permissions:
@@ -18,8 +23,8 @@ jobs:
       actions: read
     uses: ./.github/workflows/hsm-r02-closeout-scope.yml
   authority:
-    needs: hsm-r02-scope
-    if: always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.reuse != 'true'
+    needs: [hsm-r02-scope, hsm-r06-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r06-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r02-scope.outputs.reuse != 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

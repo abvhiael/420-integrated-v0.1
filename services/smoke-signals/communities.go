@@ -19,11 +19,11 @@ import (
 //go:embed communities.sql
 var communitySchema string
 
-type CommunitySource struct { Endpoint, Origin string }
+type CommunitySource struct { Endpoint, Origin, Credential string }
 type CommunityPreview struct { App, ID, Kind, Title, Summary, Path string; Public, Shareable bool; Link string `json:"link,omitempty"` }
 var communityID=regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$`)
 var communityPath=regexp.MustCompile(`^/(#/?[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*|[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*)$`)
-var communityKinds=map[string]string{"bong-goggles":"achievement","doobtube":"video","reefer-review":"publication","events":"event","announcements":"announcement"}
+var communityKinds=map[string]string{"bong-goggles":"achievement","doobtube":"video","reefer-review":"publication","events":"event","announcements":"announcement","shutterbud":"photograph"}
 
 func communityHTTPS(raw string,origin bool)bool{
  u,e:=url.Parse(raw);return e==nil&&u.Scheme=="https"&&u.Hostname()!=""&&u.User==nil&&u.RawQuery==""&&u.Fragment==""&&u.RawPath==""&&(!origin||u.Path=="")&&!strings.HasSuffix(raw,"/")
@@ -35,21 +35,21 @@ func(h *Handler) ConfigureCommunitySources(s map[string]CommunitySource)error{re
 // default configuration uses system trust. TLS verification is never disabled.
 func(h *Handler) ConfigureCommunitySourcesWithRoots(s map[string]CommunitySource,roots *x509.CertPool)error{
  copyMap:=map[string]CommunitySource{}
- for app,c:=range s{if communityKinds[app]==""||!communityHTTPS(c.Endpoint,false)||!communityHTTPS(c.Origin,true){return ErrInvalid};copyMap[app]=c}
+ for app,c:=range s{if communityKinds[app]==""||!communityHTTPS(c.Endpoint,false)||!communityHTTPS(c.Origin,true)||app=="shutterbud"&&(!regexp.MustCompile("^[A-Za-z0-9_-]{43,128}$").MatchString(c.Credential)||c.Origin!="https://shutterbud.420integrated.org")||app!="shutterbud"&&c.Credential!=""{return ErrInvalid};copyMap[app]=c}
  var transport http.RoundTripper
  if roots!=nil{t:=http.DefaultTransport.(*http.Transport).Clone();t.TLSClientConfig=&tls.Config{RootCAs:roots.Clone(),MinVersion:tls.VersionTLS12};transport=t}
  h.communitySources=copyMap;h.communityClient=&http.Client{Transport:transport,Timeout:3*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}};return nil
 }
 func(h *Handler) communityPreview(ctx context.Context,app,id string)(CommunityPreview,error){
  var v CommunityPreview;c,ok:=h.communitySources[app];if !ok||h.communityClient==nil||!communityID.MatchString(id){return v,ErrSignalForbidden}
- req,e:=http.NewRequestWithContext(ctx,http.MethodGet,c.Endpoint+"/"+id,nil);if e!=nil{return v,e};req.Header.Set("Accept","application/json")
+ req,e:=http.NewRequestWithContext(ctx,http.MethodGet,c.Endpoint+"/"+id,nil);if e!=nil{return v,e};req.Header.Set("Accept","application/json");if c.Credential!=""{req.Header.Set("Authorization","Bearer "+c.Credential)}
  resp,e:=h.communityClient.Do(req);if e!=nil{return v,e};defer resp.Body.Close()
  if resp.StatusCode!=200||!strings.HasPrefix(resp.Header.Get("Content-Type"),"application/json"){return v,ErrSignalForbidden}
  raw,e:=io.ReadAll(io.LimitReader(resp.Body,8193));if e!=nil||len(raw)>8192{return v,ErrSignalForbidden}
  d:=json.NewDecoder(strings.NewReader(string(raw)));d.DisallowUnknownFields()
- if d.Decode(&v)!=nil||d.Decode(new(any))!=io.EOF||v.App!=app||v.ID!=id||v.Kind!=communityKinds[app]||!v.Public||!v.Shareable||v.Link!=""||!communityPath.MatchString(v.Path)||!studioText(v.Title,120,false)||!cleanText(v.Summary,500,true){return CommunityPreview{},ErrSignalForbidden}
+ if d.Decode(&v)!=nil||d.Decode(new(any))!=io.EOF||v.App!=app||v.ID!=id||v.Kind!=communityKinds[app]||!v.Public||!v.Shareable||v.Link!=""||!(communityPath.MatchString(v.Path)||app=="shutterbud"&&regexp.MustCompile("^/account#post=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$").MatchString(v.Path))||!studioText(v.Title,120,false)||!cleanText(v.Summary,500,true){return CommunityPreview{},ErrSignalForbidden}
  // SPA routes are bound to the same opaque record, not a source-supplied redirect.
- if app=="doobtube"&&v.Path!="/#/watch/"+id||app=="reefer-review"&&v.Path!="/#article/"+id{return CommunityPreview{},ErrSignalForbidden}
+ if app=="shutterbud"&&!strings.HasPrefix(v.Path,"/account#post="){return CommunityPreview{},ErrSignalForbidden};if app=="doobtube"&&v.Path!="/#/watch/"+id||app=="reefer-review"&&v.Path!="/#article/"+id{return CommunityPreview{},ErrSignalForbidden}
  v.Link=c.Origin+v.Path;return v,nil
 }
 type CommunityView struct { ID,Name,Rules,Visibility,Role,State string }

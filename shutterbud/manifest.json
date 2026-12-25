@@ -66,7 +66,14 @@
     "420Explorer": null,
     "420AppStore": null,
     "Rewards": null,
-    "Cannaseur": null
+    "Cannaseur": null,
+    "SmokeSignals": null,
+    "BongGoggles": null,
+    "420Mail": null,
+    "420BnB": null,
+    "420Travel": null,
+    "DOOBr": null,
+    "LIFTd": null
   },
   "chainId": null,
   "contractAddresses": {},
@@ -77,5 +84,12 @@
     "commercialPayments": "disabled",
     "rates": null,
     "budget": null
+  },
+  "registration": {
+    "descriptor": "contracts/src/shutterbud/ShutterBudApplication420.sol",
+    "serviceIdDomain": "420/service/shutterbud/v1",
+    "approval": "operator-governance-required",
+    "runtimeProjection": "/api/v1/ecosystem",
+    "qualificationOnly": true
   }
 }

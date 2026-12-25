@@ -100,3 +100,9 @@ GRANT EXECUTE ON FUNCTION shutterbud.safety_visible(text,text,text),shutterbud.s
 
 REVOKE EXECUTE ON FUNCTION shutterbud.safety_delete_private(text),shutterbud.safety_prune() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION shutterbud.safety_delete_private(text),shutterbud.safety_prune() TO shutterbud_runtime;
+
+-- SB-17: immutable scope and source identity, revocation only.
+GRANT SELECT,INSERT ON shutterbud.ecosystem_exports,shutterbud.ecosystem_references TO shutterbud_runtime;
+GRANT UPDATE(revoked) ON shutterbud.ecosystem_exports,shutterbud.ecosystem_references TO shutterbud_runtime;
+REVOKE EXECUTE ON FUNCTION shutterbud.ecosystem_export_current(uuid,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION shutterbud.ecosystem_export_current(uuid,text) TO shutterbud_runtime;

@@ -1,9 +1,9 @@
 import {el} from "./shell-components.mjs";
 const base="/api/v1/communities";
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-export const sources=Object.freeze(["bong-goggles","doobtube","reefer-review","events","announcements"]);
+export const sources=Object.freeze(["bong-goggles","doobtube","reefer-review","events","announcements","shutterbud"]);
 export function safeCommunityLink(raw){
- try{const u=new URL(raw);if(u.protocol!=="https:"||u.username||u.password||u.search||!/^\/(?:[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*)?$/.test(u.pathname)||u.hash&&!/^#\/?[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(u.hash))return null;return u.href;}catch{return null;}
+ try{const u=new URL(raw);if(u.protocol!=="https:"||u.username||u.password||u.search||!/^\/(?:[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*)?$/.test(u.pathname)||u.hash&&!/^#\/?[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(u.hash)&&!(u.origin==="https://shutterbud.420integrated.org"&&u.pathname==="/account"&&/^#post=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(u.hash)))return null;return u.href;}catch{return null;}
 }
 export function permissions(v){const member=v?.State==="active",moderator=member&&["owner","moderator"].includes(v.Role);return {member,moderator,owner:member&&v.Role==="owner"};}
 async function api(path="",body,signal){const r=await fetch(base+path,{method:body===undefined?"GET":"POST",body:body===undefined?undefined:JSON.stringify(body),credentials:"same-origin",cache:"no-store",redirect:"error",signal,headers:{Accept:"application/json",...(body===undefined?{}:{"Content-Type":"application/json"})}});if(!r.ok||!r.headers.get("content-type")?.startsWith("application/json"))throw Error("Community request rejected ("+r.status+")");return r.json();}

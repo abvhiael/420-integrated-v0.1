@@ -1,0 +1,20 @@
+{
+  "id": 17800573020,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgwMDU3MzAyMA==",
+  "name": "sb17-registry",
+  "size_in_bytes": 3246,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17800573020",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17800573020/zip",
+  "expired": false,
+  "digest": "sha256:1252aba762b5256a09df78447e6f423d2718736aedcdd98063661f19e3b2fb28",
+  "created_at": "2026-12-24T21:04:46Z",
+  "updated_at": "2026-12-24T21:04:46Z",
+  "expires_at": "2026-12-31T20:59:53Z",
+  "workflow_run": {
+    "id": 51666049894,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb17",
+    "head_sha": "e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": 17800303563,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgwMDMwMzU2Mw==",
+  "name": "sb17-live-wallet-service-corrective",
+  "size_in_bytes": 96809,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17800303563",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17800303563/zip",
+  "expired": false,
+  "digest": "sha256:7e167ccfd1f2709a8709c950540c4e44fd3d9c412fccadd3667d33ac5e4f69fa",
+  "created_at": "2026-12-24T21:10:03Z",
+  "updated_at": "2026-12-24T21:10:03Z",
+  "expires_at": "2026-12-31T21:06:47Z",
+  "workflow_run": {
+    "id": 51667066945,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb17",
+    "head_sha": "d4fa1ae97cf783b0dd370381079f0cfd16d8aa3d"
+  }
+}

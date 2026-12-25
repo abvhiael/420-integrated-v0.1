@@ -1,0 +1,20 @@
+{
+  "id": 17812940168,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgxMjk0MDE2OA==",
+  "name": "sb17-receipt-projection",
+  "size_in_bytes": 1903,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17812940168",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17812940168/zip",
+  "expired": false,
+  "digest": "sha256:cc7304093dcd575e198957cf5bc8ab3c028a132fb9c9867e9d6b5517c157ad87",
+  "created_at": "2026-12-25T00:32:58Z",
+  "updated_at": "2026-12-25T00:32:58Z",
+  "expires_at": "2027-01-01T00:31:11Z",
+  "workflow_run": {
+    "id": 51694452698,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb17",
+    "head_sha": "15013df959f540763513371d37e18e486a502732"
+  }
+}

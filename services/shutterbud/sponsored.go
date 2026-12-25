@@ -43,8 +43,8 @@ type SponsoredConfig struct {
  Assets map[string][]SponsoredAsset
  HTTP *http.Client `json:"-"`
  SourceCredential string
- EngagementKey,SubjectKey []byte
- Identity *sql.DB `json:"-"`
+ EngagementKey []byte
+ Identity WalletBindingClient `json:"-"`
  chain *RewardConfig
 }
 func SponsoredDigest(v SponsoredCreative)string{
@@ -64,7 +64,7 @@ func validSponsoredCreative(v SponsoredCreative)bool{
 }
 func (h *Handler) ConfigureSponsored(c SponsoredConfig)error{return h.ConfigureSponsoredWithRoots(c,nil)}
 func (h *Handler) ConfigureSponsoredWithRoots(c SponsoredConfig,roots *x509.CertPool)error{
- if h==nil||h.sponsored!=nil||c.Identity==nil||!rewardEndpoint(c.RPC)||!rewardQuantity.MatchString(c.ChainID)||c.ChainID=="0x0"||!rewardQuantity.MatchString(c.DeploymentBlock)||!rewardHash.MatchString(c.GenesisHash)||!rewardHash.MatchString(c.ApprovalManifest)||!rewardHash.MatchString(c.HistoryManifest)||len(c.EngagementKey)!=32||len(c.SubjectKey)!=32||hmac.Equal(c.SubjectKey,c.EngagementKey)||len(c.SourceCredential)<32||len(c.SourceCredential)>4096||!regexp.MustCompile("^[!-~]+$").MatchString(c.SourceCredential)||len(c.Creative)>8||len(c.CodeSHA256)!=6{return ErrInvalid}
+ if h==nil||h.sponsored!=nil||!c.Identity.valid()||!rewardEndpoint(c.RPC)||!rewardQuantity.MatchString(c.ChainID)||c.ChainID=="0x0"||!rewardQuantity.MatchString(c.DeploymentBlock)||!rewardHash.MatchString(c.GenesisHash)||!rewardHash.MatchString(c.ApprovalManifest)||!rewardHash.MatchString(c.HistoryManifest)||len(c.EngagementKey)!=32||len(c.SourceCredential)<32||len(c.SourceCredential)>4096||!regexp.MustCompile("^[!-~]+$").MatchString(c.SourceCredential)||len(c.Creative)>8||len(c.CodeSHA256)!=6{return ErrInvalid}
  seen:=map[string]bool{};for _,a:=range []string{c.Campaigns,c.Treasury,c.Proofs,c.Consent,c.Rewards,c.Verifier}{if !rewardAddress.MatchString(a)||seen[a]||a=="0x"+strings.Repeat("0",40)||!regexp.MustCompile("^[0-9a-f]{64}$").MatchString(c.CodeSHA256[a]){return ErrInvalid};seen[a]=true}
  total:=0;creatives:=make([]SponsoredCreative,len(c.Creative))
  for i,v:=range c.Creative{
@@ -77,7 +77,7 @@ func (h *Handler) ConfigureSponsoredWithRoots(c SponsoredConfig,roots *x509.Cert
   }
   if !validSponsoredCreative(v){return ErrInvalid};creatives[i]=v
  };c.Creative=creatives;c.Assets=nil
- pins:=map[string]string{};for a,v:=range c.CodeSHA256{pins[a]=v};c.CodeSHA256=pins;c.SubjectKey=append([]byte(nil),c.SubjectKey...);c.EngagementKey=append([]byte(nil),c.EngagementKey...)
+ pins:=map[string]string{};for a,v:=range c.CodeSHA256{pins[a]=v};c.CodeSHA256=pins;c.EngagementKey=append([]byte(nil),c.EngagementKey...)
  c.chain=&RewardConfig{RPC:c.RPC,ChainID:c.ChainID,GenesisHash:c.GenesisHash,DeploymentBlock:c.DeploymentBlock,client:&http.Client{Timeout:5*time.Second,Transport:&http.Transport{TLSClientConfig:&tls.Config{RootCAs:roots,MinVersion:tls.VersionTLS12}},CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
  if c.HTTP!=nil{cl:=*c.HTTP;cl.Timeout=5*time.Second;cl.CheckRedirect=func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse};cl.Jar=nil;c.chain.client=&cl}
  h.sponsored=&c;return nil
@@ -123,17 +123,7 @@ func(c *SponsoredConfig) view(ctx context.Context,b rewardBlock,id string)(Spons
 }
 // A stable, privately derived central-account commitment is shared by all
 // approved placements. Campaign-local admission aliases cannot reset limits.
-func sponsoredSubject(key []byte,account string)string{
- m:=hmac.New(sha256.New,key);m.Write([]byte("420/ATTENTION/SUBJECT/V1\x00"+account));return "0x"+hex.EncodeToString(m.Sum(nil))
-}
-func(c *SponsoredConfig) identity(ctx context.Context,subject string)(string,string,error){
- chain,_:=new(big.Int).SetString(c.ChainID[2:],16);if chain==nil||!chain.IsInt64(){return "","",ErrInvalid}
- tx,e:=c.Identity.BeginTx(ctx,&sql.TxOptions{ReadOnly:true});if e!=nil{return "","",e};defer tx.Rollback()
- rows,e:=tx.QueryContext(ctx,`SELECT w.wallet_address,a.id::text,w.kind FROM account420.app_subjects s JOIN account420.accounts a ON a.id=s.account_id JOIN account420.wallet_links w ON w.account_id=a.id WHERE s.app_id='shutterbud' AND s.subject_id=$1 AND a.status='active' AND w.unlinked_at IS NULL AND w.chain_id=$2 LIMIT 2`,subject,chain.Int64());if e!=nil{return "","",e};defer rows.Close()
- var wallet,account,kind string;count:=0;for rows.Next(){if e=rows.Scan(&wallet,&account,&kind);e!=nil{return "","",e};count++}
- if rows.Err()!=nil||count!=1||!subjectRE.MatchString(account)||!rewardAddress.MatchString(wallet)||(kind!="eoa"&&kind!="contract"){return "","",ErrInvalid}
- rows.Close();if tx.Commit()!=nil{return "","",ErrInvalid};return wallet,sponsoredSubject(c.SubjectKey,account),nil
-}
+func(c *SponsoredConfig) identity(ctx context.Context,subject string)(string,string,error){return c.Identity.Resolve(ctx,subject,c.ChainID)}
 func(c *SponsoredConfig) wallet(ctx context.Context,subject string)(string,error){w,_,e:=c.identity(ctx,subject);return w,e}
 type sponsoredRevision struct{Local,Specific,Admission int64; App,Global,Key,Audience,CampaignRevision,EligibleAt string}
 func(h *Handler) sponsoredEligibility(ctx context.Context,b rewardBlock,subject,id,wallet string)(sponsoredRevision,error){

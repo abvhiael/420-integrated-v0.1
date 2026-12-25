@@ -6,7 +6,6 @@ import(
  "crypto/sha256"
  "crypto/tls"
  "crypto/x509"
- "database/sql"
  "encoding/hex"
  "fmt"
  "math/big"
@@ -24,7 +23,7 @@ type CommerceConfig struct{
  Registry,Merchant,Invoice,Quote,Router,Payment,Settlement,Refund string
  CodeSHA256 map[string]string
  MaxPriceKief string
- Identity *sql.DB `json:"-"`
+ Identity WalletBindingClient `json:"-"`
  chain *RewardConfig
 }
 func commerceAmount(s string)(*big.Int,error){
@@ -41,7 +40,7 @@ func(c *CommerceConfig) intent(from,to,selector string,value *big.Int,expires in
 }
 func(h *Handler) ConfigureCommerce(c CommerceConfig)error{return h.ConfigureCommerceWithRoots(c,nil)}
 func(h *Handler) ConfigureCommerceWithRoots(c CommerceConfig,roots *x509.CertPool)error{
- if h==nil||h.commerce!=nil||c.Identity==nil||!rewardEndpoint(c.RPC)||!rewardQuantity.MatchString(c.ChainID)||c.ChainID=="0x0"||!rewardQuantity.MatchString(c.DeploymentBlock)||!rewardHash.MatchString(c.GenesisHash)||!rewardHash.MatchString(c.ApprovalManifest)||!rewardHash.MatchString(c.GenesisConfigHash){return ErrInvalid}
+ if h==nil||h.commerce!=nil||!c.Identity.valid()||!rewardEndpoint(c.RPC)||!rewardQuantity.MatchString(c.ChainID)||c.ChainID=="0x0"||!rewardQuantity.MatchString(c.DeploymentBlock)||!rewardHash.MatchString(c.GenesisHash)||!rewardHash.MatchString(c.ApprovalManifest)||!rewardHash.MatchString(c.GenesisConfigHash){return ErrInvalid}
  if _,e:=commerceAmount(c.MaxPriceKief);e!=nil{return e}
  seen:=map[string]bool{};if len(c.CodeSHA256)!=8{return ErrInvalid}
  for _,a:=range []string{c.Registry,c.Merchant,c.Invoice,c.Quote,c.Router,c.Payment,c.Settlement,c.Refund}{if !rewardAddress.MatchString(a)||a=="0x"+strings.Repeat("0",40)||seen[a]||!regexp.MustCompile("^[0-9a-f]{64}$").MatchString(c.CodeSHA256[a]){return ErrInvalid};seen[a]=true}
@@ -74,13 +73,8 @@ func(c *CommerceConfig) snapshot(ctx context.Context,tag string)(commerceBlock,e
  }
  return b,nil
 }
-func(c *CommerceConfig) wallet(ctx context.Context,subject string)(string,error){
- chain:=rewardUint(c.ChainID);if !chain.IsInt64(){return "",ErrInvalid}
- tx,e:=c.Identity.BeginTx(ctx,&sql.TxOptions{ReadOnly:true});if e!=nil{return "",e};defer tx.Rollback()
- rows,e:=tx.QueryContext(ctx,`SELECT w.wallet_address,w.kind FROM account420.app_subjects s JOIN account420.accounts a ON a.id=s.account_id JOIN account420.wallet_links w ON w.account_id=a.id WHERE s.app_id='shutterbud' AND s.subject_id=$1 AND a.status='active' AND w.unlinked_at IS NULL AND w.chain_id=$2 LIMIT 2`,subject,chain.Int64());if e!=nil{return "",e}
- var wallet,kind string;count:=0;for rows.Next(){if e=rows.Scan(&wallet,&kind);e!=nil{rows.Close();return "",e};count++};e=rows.Err();rows.Close()
- if e!=nil||count!=1||!rewardAddress.MatchString(wallet)||(kind!="eoa"&&kind!="contract"){return "",ErrInvalid};if e=tx.Commit();e!=nil{return "",e};return wallet,nil
-}
+func(c *CommerceConfig) wallet(ctx context.Context,subject string)(string,error){w,_,e:=c.Identity.Resolve(ctx,subject,c.ChainID);return w,e}
+
 func(c *CommerceConfig) merchant(ctx context.Context,b commerceBlock,id,owner string)error{
  w,e:=c.chain.words(ctx,b.rewardBlock,c.Merchant,"20003022",id);if e!=nil||len(w)!=6||rewardAddr(w[0])!=owner||!sponsoredTrue(w[4])||rewardUint(w[3]).Sign()<=0{return ErrInvalid}
  p,e:=c.chain.words(ctx,b.rewardBlock,c.Merchant,"10a76edb",id);if e!=nil||len(p)!=3||rewardAddr(p[0])!=owner||rewardUint(p[1]).Sign()<=0||p[2]!=commerceZero{return ErrInvalid};return nil

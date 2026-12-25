@@ -23,21 +23,28 @@ concurrency:
   group: poker-ws7-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 jobs:
+  sb17-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/sb17-closeout-scope.yml
   hsm-r04-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r04-closeout-scope.yml
   hsm-r03-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main')))
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   content-scope:
-    needs: [hsm-r03-scope, hsm-r04-scope]
-    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true')
+    needs: [hsm-r03-scope, hsm-r04-scope, sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true'))
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '394768134'
@@ -150,8 +157,8 @@ jobs:
           path: artifacts/ws7-native/
           if-no-files-found: error
   consolidated-gate:
-    needs: [content-scope, cryptographic-attacks, replay-and-economics]
-    if: always() && needs.content-scope.result == 'success' && needs.content-scope.outputs.required != 'false'
+    needs: [content-scope, cryptographic-attacks, replay-and-economics, sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always() && needs.content-scope.result == 'success' && needs.content-scope.outputs.required != 'false')
     runs-on: ubuntu-latest
     steps:
       - name: Fail closed unless every mandatory attack suite passes

@@ -28,6 +28,15 @@ class WorkflowIsolationTests(unittest.TestCase):
         for altered in (new.replace("echo retained","echo omitted"),new.replace("isolated != 'true'","isolated != 'false'"),old):
             with self.assertRaises(ValueError):
                 module.check(new,altered,"explorer-exp-1-9.yml")
+    def test_exp19_exact_sb17_gate_keeps_hsm_gate_and_qualification_job(self):
+        old = "name: Explorer\non:\n  workflow_dispatch:\n" + module.EXP19_PUSH + "\njobs:\n" + module.EXP19_HSM_R04_GATE + "    runs-on: ubuntu-latest\n    steps:\n      run: echo retained\n"
+        new = old.replace(module.EXP19_HSM_R04_GATE, module.EXP19_SB17_GATE)
+        self.assertNotEqual(old,new)
+        self.assertTrue(module.check(old,new,"explorer-exp-1-9.yml"))
+        self.assertTrue(module.check(new,new,"explorer-exp-1-9.yml"))
+        for altered in (new.replace("echo retained","echo omitted"),new.replace("needs.sb17-scope.outputs.isolated != 'true'","needs.sb17-scope.outputs.isolated != 'false'"),old):
+            with self.assertRaises(ValueError):
+                module.check(new,altered,"explorer-exp-1-9.yml")
     def test_header_change_fails(self):
         with self.assertRaisesRegex(ValueError,"header"):
             module.check(BASE,GOOD.replace("name: expensive","name: unrelated"),"synthetic")

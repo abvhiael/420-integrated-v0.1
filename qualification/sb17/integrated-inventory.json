@@ -1,0 +1,59 @@
+[
+  {
+    "kind": "integrated",
+    "run": 51695280342,
+    "job": 159803329481,
+    "artifact": 17812272804,
+    "name": "sb17-live-integrated",
+    "conclusion": "success",
+    "source": "eea81fdf70c534da0f93ea201602656279b191c7",
+    "zip_sha256": "3c0fc6a721321834d5227ed9d753074846a3b6e5f4d35684e805464a6612b8b7",
+    "internal_checksums": 8,
+    "files": {
+      "artifact.zip": "3c0fc6a721321834d5227ed9d753074846a3b6e5f4d35684e805464a6612b8b7",
+      "run.json": "a7ae6015e6d19e9d5dffcae13c487db15da6b2e0dcaaf9c220cc97317270280a",
+      "job.json": "7d918f8e6ba4a3823a1402aab012bfd2e8e6332c7a4431c1f0e5c9aa9bb360fc",
+      "artifact.json": "f4fa9c484f9ba6ab267b78a88205725c65c9385898a9c685d8e1d5f62620d1b4",
+      "job.log": "eb490ddc5cc5e415dffb87d04c3f988195f06b2ccb994054e0724f977e74a93e",
+      "zip-members.json": "1be12b1cfe4f636b2ed37781824b62232a2578ec6029eaea35c86d769c289a67"
+    }
+  },
+  {
+    "kind": "integrated",
+    "run": 51695280342,
+    "job": 159803329745,
+    "artifact": 17813350379,
+    "name": "sb17-studio-integrated",
+    "conclusion": "success",
+    "source": "eea81fdf70c534da0f93ea201602656279b191c7",
+    "zip_sha256": "9d243c8e9c38ef173ae12a9d6e328bbfadd3b8f62d88f67fe7327d067eea1208",
+    "internal_checksums": 5,
+    "files": {
+      "artifact.zip": "9d243c8e9c38ef173ae12a9d6e328bbfadd3b8f62d88f67fe7327d067eea1208",
+      "run.json": "a7ae6015e6d19e9d5dffcae13c487db15da6b2e0dcaaf9c220cc97317270280a",
+      "job.json": "15b8669d865caff3999b0bb45d24e6fbcf0da4f94533e537ec2e8b8250846691",
+      "artifact.json": "1ab55a79616b49fc4640c1f035f0fa635de36667bb80a6d9c171051a676174db",
+      "job.log": "988edc2e6a453f82ac2b92ab855069601dff60aaf8bb06cae64956d281751c40",
+      "zip-members.json": "20cd688112c1af82790f7d5daba874e0f7017acfbc1a3302005241c7ae8aaa30"
+    }
+  },
+  {
+    "kind": "integrated",
+    "run": 51695280342,
+    "job": 159803329890,
+    "artifact": 17813221533,
+    "name": "sb17-bonggoggles-integrated",
+    "conclusion": "success",
+    "source": "eea81fdf70c534da0f93ea201602656279b191c7",
+    "zip_sha256": "9dba5d565ad2e6e96b82beb5666fbc83fa971e00729d2ab217ecb0fbade75c42",
+    "internal_checksums": 2,
+    "files": {
+      "artifact.zip": "9dba5d565ad2e6e96b82beb5666fbc83fa971e00729d2ab217ecb0fbade75c42",
+      "run.json": "a7ae6015e6d19e9d5dffcae13c487db15da6b2e0dcaaf9c220cc97317270280a",
+      "job.json": "980367484a2dd645c285dfd352f039c8b976bd1ebe2bddb5f64d0aeb959bc657",
+      "artifact.json": "2fb73ff03c524dc7f6979bfea25a25092539a17c1304f08f37665df0c8734a8f",
+      "job.log": "427c517159db448ff554f8790002d9b20ed7e8bc86b58df77f4d94051519ba04",
+      "zip-members.json": "f216b53b1b2e129f97b0256143c20df2567671f367490f65d3359a9c899f6ab6"
+    }
+  }
+]

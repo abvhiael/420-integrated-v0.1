@@ -1,0 +1,92 @@
+{
+  "id": 159809313055,
+  "run_id": 51697087868,
+  "workflow_name": "SB-17 corrective exact closeout preflight",
+  "head_branch": "feature/shutterbud-sb17",
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51697087868",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOUDQ1jc8AAAAlNWCZHw",
+  "head_sha": "b7e383780cd3c53c8b530012b0260a4604303ee3",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/159809313055",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51697087868/job/159809313055",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-25T00:51:21Z",
+  "started_at": "2026-12-25T00:51:28Z",
+  "completed_at": "2026-12-25T00:52:32Z",
+  "name": "preflight",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-25T00:51:29Z",
+      "completed_at": "2026-12-25T00:51:29Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-25T00:51:29Z",
+      "completed_at": "2026-12-25T00:52:29Z"
+    },
+    {
+      "name": "Verify archived evidence and exact preserved owner workflow bodies",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 3,
+      "started_at": "2026-12-25T00:52:29Z",
+      "completed_at": "2026-12-25T00:52:29Z"
+    },
+    {
+      "name": "Determine exact merge delta, dependency drift and potentially triggered workflows",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 4,
+      "started_at": "2026-12-25T00:52:29Z",
+      "completed_at": "2026-12-25T00:52:29Z"
+    },
+    {
+      "name": "Hash exact preflight evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-25T00:52:29Z",
+      "completed_at": "2026-12-25T00:52:29Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-25T00:52:29Z",
+      "completed_at": "2026-12-25T00:52:30Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-25T00:52:30Z",
+      "completed_at": "2026-12-25T00:52:30Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-25T00:52:30Z",
+      "completed_at": "2026-12-25T00:52:30Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/159809313055",
+  "labels": [
+    "ubuntu-latest"
+  ],
+  "runner_id": 1000218912,
+  "runner_name": "GitHub Actions 1000218912",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

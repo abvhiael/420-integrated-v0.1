@@ -1,0 +1,24 @@
+name: SB-17 exact qualified closeout scope
+on:
+  workflow_call:
+    outputs:
+      isolated:
+        value: ${{ jobs.scope.outputs.isolated }}
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      isolated: ${{ steps.check.outputs.isolated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - id: check
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 scripts/qualification-policy/sb17_closeout_scope.py verify "$BASE" "$HEAD"

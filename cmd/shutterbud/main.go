@@ -45,21 +45,19 @@ func main(){
  if path:=os.Getenv("SB_SPONSORED_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>90*1024*1024{log.Fatal("unsafe sponsored configuration")}
   raw,e:=os.ReadFile(path);var c sb.SponsoredConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil{log.Fatal("invalid sponsored configuration")}
-  rawDSN:=required("SB_SPONSORED_IDENTITY_READONLY_DSN");u,e:=url.Parse(rawDSN);if e!=nil||u.User==nil||u.Hostname()==""||u.Path!="/account420"||(u.Scheme!="postgres"&&u.Scheme!="postgresql")||u.Fragment!=""||u.Query().Get("sslmode")!="verify-full"{log.Fatal("unsafe identity reader configuration")}
-  for k,v:=range u.Query(){if len(v)!=1||(k!="sslmode"&&k!="sslrootcert"&&k!="connect_timeout"&&k!="application_name"){log.Fatal("unsafe identity database option")}}
-  reader,e:=sql.Open("postgres",rawDSN);if e!=nil{log.Fatal("identity reader unavailable")};defer reader.Close();reader.SetMaxOpenConns(4);c.Identity=reader
+  c.Identity=sb.WalletBindingClient{Origin:required("SB_IDENTITY_ORIGIN"),Credential:base64.RawURLEncoding.EncodeToString(secret("SB_CLIENT_SECRET"))}
   if h.ConfigureSponsored(c)!=nil{log.Fatal("sponsored configuration rejected")}
  }
  if path:=os.Getenv("SB_COMMERCE_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe commerce configuration")}
   raw,e:=os.ReadFile(path);var c sb.CommerceConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil{log.Fatal("invalid commerce configuration")}
-  dsn:=required("SB_COMMERCE_IDENTITY_READONLY_DSN");u,e:=url.Parse(dsn);if e!=nil||u.User==nil||u.Hostname()==""||u.Path!="/account420"||(u.Scheme!="postgres"&&u.Scheme!="postgresql")||u.Fragment!=""||u.Query().Get("sslmode")!="verify-full"{log.Fatal("unsafe commerce identity reader configuration")}
-  for k,v:=range u.Query(){if len(v)!=1||(k!="sslmode"&&k!="sslrootcert"&&k!="connect_timeout"&&k!="application_name"){log.Fatal("unsafe identity database option")}}
-  reader,e:=sql.Open("postgres",dsn);if e!=nil{log.Fatal("commerce identity reader unavailable")};defer reader.Close();reader.SetMaxOpenConns(4);c.Identity=reader
+  c.Identity=sb.WalletBindingClient{Origin:required("SB_IDENTITY_ORIGIN"),Credential:base64.RawURLEncoding.EncodeToString(secret("SB_CLIENT_SECRET"))}
   if h.ConfigureCommerce(c)!=nil{log.Fatal("commerce configuration rejected")}
  }
  if os.Getenv("SB_LIVE_MODE")=="approved"{path:=required("SB_LIVE_CONFIG");st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe live configuration")};raw,e:=os.ReadFile(path);var c sb.LiveConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil||h.ConfigureLive(c)!=nil{log.Fatal("live configuration rejected")}}
  if path:=os.Getenv("SB_SAFETY_CONFIG");path!=""{st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe safety configuration")};raw,e:=os.ReadFile(path);var c sb.SafetyConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil||h.ConfigureSafety(c)!=nil{log.Fatal("safety configuration rejected")}}
+ if path:=os.Getenv("SB_ECOSYSTEM_REGISTRY_CONFIG");path!=""{st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe ecosystem configuration")};raw,e:=os.ReadFile(path);var c sb.EcosystemRegistryConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil||h.ConfigureEcosystemRegistry(c)!=nil{log.Fatal("ecosystem configuration rejected")}}
+ if path:=os.Getenv("SB_ECOSYSTEM_SHARE_CONFIG");path!=""{st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe ecosystem share configuration")};raw,e:=os.ReadFile(path);var c sb.EcosystemShareConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil||h.ConfigureEcosystemShares(c)!=nil{log.Fatal("ecosystem share configuration rejected")}}
  cancel();listener,e:=net.Listen("tcp","127.0.0.1:10000");if e!=nil{log.Fatal("listener failed")}
  server:=&http.Server{Handler:h,ReadHeaderTimeout:5*time.Second,ReadTimeout:12*time.Second,WriteTimeout:45*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16384}
  go func(){tick:=time.NewTicker(time.Minute);defer tick.Stop();for{c,done:=context.WithTimeout(ctx,10*time.Second);if h.RunDue(c)!=nil{log.Print("publication scheduler unavailable")};if sb.RunVisualRetention(c,db)!=nil{log.Print("visual retention unavailable")};if h.RunLiveRetention(c)!=nil{log.Print("live retention unavailable")};if h.PurgeSafety(c)!=nil{log.Print("safety retention unavailable")};if h.PurgeExperience(c)!=nil{log.Print("experience retention unavailable")};if sb.PurgeSponsored(c,db)!=nil{log.Print("sponsored retention unavailable")};_ =g.Purge(c);done();if os.Getenv("SB_COMMUNICATION_MODE")=="approved"{n,finish:=context.WithTimeout(ctx,20*time.Second);if h.RunNoticeDelivery(n)!=nil{log.Print("notice delivery unavailable")};finish()};select{case <-ctx.Done():return;case <-tick.C:}}}()

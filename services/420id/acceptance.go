@@ -34,6 +34,8 @@ type AcceptanceConfig struct {
  ContractVerifier ContractSignatureVerifier // optional verified finalized-chain EIP-1271 client
  IdentityMode bool // only explicit identity-acceptance with wallet mode
  IdentityReader IdentityNamesReader // independent pinned-finalized contract verifier
+ ShutterBudMessengerDirectoryKey []byte // distinct confidential Messenger owner authority
+ ShutterBudEconomicsKey []byte // independently configured existing attention identity derivation key
  SSOClients []SSOClient // explicit confidential cross-application clients; nil disables SSO
  MonetizationMode bool // AUTH-11: only approved central source with verified wallet linking and SSO
  TrustedTLSProxy bool // only for a TLS-terminating, non-bypassable trusted ingress
@@ -49,6 +51,10 @@ type AcceptanceHandler struct {
  identity *IdentityNamesManager
  sso *SSOManager
  monetization *MonetizationManager
+ shutterBudMessengerDirectoryKey []byte
+ shutterBudMessengerDirectoryChain int64
+ shutterBudEconomicsKey []byte
+ shutterBudEconomicsChain int64
 }
 func NewAcceptanceHandler(auth *Auth,c AcceptanceConfig)(*AcceptanceHandler,error){
  if auth==nil||len(c.Emails)==0||len(c.Emails)>50||len(c.RateKey)!=32{return nil,ErrInvalid}
@@ -57,6 +63,8 @@ func NewAcceptanceHandler(auth *Auth,c AcceptanceConfig)(*AcceptanceHandler,erro
   normalized,e:=normalizeEmail(email);if e!=nil||h.emails[normalized]{return nil,ErrInvalid};h.emails[normalized]=true
  }
  if c.SessionApp!=""{var e error;h.sessions,e=NewSessionManager(auth,c.SessionApp);if e!=nil{return nil,e}}
+ if len(c.ShutterBudMessengerDirectoryKey)!=0{if len(c.ShutterBudMessengerDirectoryKey)!=32||c.WalletChainID<=0{return nil,ErrInvalid};h.shutterBudMessengerDirectoryKey=append([]byte(nil),c.ShutterBudMessengerDirectoryKey...);h.shutterBudMessengerDirectoryChain=c.WalletChainID}
+ if len(c.ShutterBudEconomicsKey)!=0{if len(c.ShutterBudEconomicsKey)!=32||c.WalletChainID<=0||len(c.SSOClients)==0{return nil,ErrInvalid};found:=false;for _,v:=range c.SSOClients{if v.App=="shutterbud"{found=true}};if !found{return nil,ErrInvalid};h.shutterBudEconomicsKey=append([]byte(nil),c.ShutterBudEconomicsKey...);h.shutterBudEconomicsChain=c.WalletChainID}
  if c.ProfileMode&&h.sessions==nil{return nil,ErrInvalid}
  h.profiles=c.ProfileMode
  if c.WalletMode{
@@ -140,6 +148,7 @@ func (h *AcceptanceHandler) ServeHTTP(w http.ResponseWriter,r *http.Request){
   if h.auth.store.db.PingContext(ctx)!=nil{deny(w,503);return};reply(w,200,map[string]bool{"ready":true});return
  }
  if !h.secure(r){deny(w,403);return}
+ if r.URL.Path=="/v1/services/shutterbud-messenger-directory"{h.shutterBudMessengerDirectory(w,r);return}
  if h.sso!=nil&&r.Method=="GET"&&r.URL.Path=="/sso/authorize"{
   if r.URL.RawPath!=""||r.URL.ForceQuery{deny(w,400);return}
   req,e:=parseSSOQuery(r.URL.RawQuery)
@@ -148,7 +157,7 @@ func (h *AcceptanceHandler) ServeHTTP(w http.ResponseWriter,r *http.Request){
   h.serveAsset(w,r,"sso.html","text/html; charset=utf-8");return
  }
  if h.sso!=nil&&r.Method=="POST"&&
- (r.URL.Path=="/v1/sso/token"||r.URL.Path=="/v1/sso/introspect"||r.URL.Path=="/v1/sso/liftd-status"||r.URL.Path=="/v1/sso/revoke"){
+ (r.URL.Path=="/v1/sso/token"||r.URL.Path=="/v1/sso/introspect"||r.URL.Path=="/v1/sso/liftd-status"||r.URL.Path=="/v1/sso/shutterbud-wallet-binding"||r.URL.Path=="/v1/sso/revoke"){
   h.ssoBackendRoute(w,r);return
  }
  if r.Method=="GET"{

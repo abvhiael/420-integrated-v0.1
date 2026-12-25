@@ -1,0 +1,20 @@
+{
+  "id": 17801695164,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgwMTY5NTE2NA==",
+  "name": "sb17-shares",
+  "size_in_bytes": 703,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17801695164",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17801695164/zip",
+  "expired": false,
+  "digest": "sha256:de731ebdb9eef59286a219f7cc2563a0c6d5a538102bac0e8bdce2a040d9bce7",
+  "created_at": "2026-12-24T21:04:37Z",
+  "updated_at": "2026-12-24T21:04:37Z",
+  "expires_at": "2026-12-31T20:59:53Z",
+  "workflow_run": {
+    "id": 51666049894,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb17",
+    "head_sha": "e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d"
+  }
+}

@@ -1,0 +1,76 @@
+name: SB-17 exact integration preflight
+on:
+  push:
+    branches: ['feature/shutterbud-sb17']
+    paths: ['.github/workflows/sb17-integration-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Determine exact merge delta, dependency drift and potentially triggered workflows
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb17-preflight"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          git rev-parse origin/main > "$d/main.txt"
+          git merge-base HEAD origin/main > "$d/base.txt"
+          git diff --name-only "$(cat "$d/base.txt")" origin/main > "$d/main-delta.txt"
+          git diff --name-only "$(cat "$d/base.txt")" HEAD > "$d/branch-delta.txt"
+          git merge-tree --write-tree HEAD origin/main > "$d/merged-tree.txt"
+          git diff --name-only origin/main "$(cat "$d/merged-tree.txt")" > "$d/integration-delta.txt"
+          D="$d" python3 - <<'PY' | tee "$d/workflows.txt"
+          import os, pathlib, re, subprocess, yaml
+          d=pathlib.Path(os.environ['D'])
+          tree=(d/'merged-tree.txt').read_text().strip()
+          paths=(d/'integration-delta.txt').read_text().splitlines()
+          def git(*args):return subprocess.check_output(['git',*args],text=True)
+          def pattern(p,v):
+              regex=''
+              i=0
+              while i<len(p):
+                  c=p[i]
+                  if p[i:i+3]=='**/':regex+='(?:.*/)?';i+=3;continue
+                  if p[i:i+2]=='**':regex+='.*';i+=2;continue
+                  if c=='*':regex+='[^/]*'
+                  elif c=='?':regex+='[^/]'
+                  else:regex+=re.escape(c)
+                  i+=1
+              return re.fullmatch(regex,v) is not None
+          def selected(filters,v):
+              if not filters:return True
+              result=False
+              for f in filters:
+                  if pattern(f.removeprefix('!'),v):result=not f.startswith('!')
+              return result
+          for path in git('ls-tree','-r','--name-only',tree,'.github/workflows').splitlines():
+              if not path.endswith(('.yml','.yaml')):continue
+              data=yaml.load(git('show',tree+':'+path),Loader=yaml.BaseLoader)
+              events=data.get('on',{})
+              if isinstance(events,str):events={events:{}}
+              if isinstance(events,list):events={x:{} for x in events}
+              for event in ['pull_request','pull_request_target','push']:
+                  if event not in events:continue
+                  e=events[event] or {}
+                  if e.get('branches') and not selected(e['branches'],'main'):continue
+                  if e.get('branches-ignore') and selected(e['branches-ignore'],'main'):continue
+                  if event.startswith('pull_request') and e.get('types') and 'opened' not in e['types']:continue
+                  if e.get('paths'):
+                      matched=[p for p in paths if selected(e['paths'],p)]
+                  elif e.get('paths-ignore'):
+                      matched=[p for p in paths if not selected(e['paths-ignore'],p)]
+                  else:matched=paths
+                  if matched:print(event,path,len(matched),','.join(matched[:4]))
+          PY
+          cat "$d/main-delta.txt" | grep -E '^(contracts/src/|services/|cmd/|internal/|indexer/|explorer/|go\.)' || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb17-integration-preflight
+          path: ${{ runner.temp }}/sb17-preflight

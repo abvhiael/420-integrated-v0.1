@@ -36,11 +36,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  sb17-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/sb17-closeout-scope.yml
   # Reuse the actual node420 release gate at this identical git HEAD: pinned
   # patched Geth, authenticated Engine JWT, native RewardController settlement,
   # consensus certified-settlement, TLS-backed protected signer and recovery.
   # Its fixture evidence is NOT approval of the independent V4 ceremony.
   authenticated-node420-settlement:
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     uses: ./.github/workflows/node420-release-gate.yml
 
   # The third job does not replay independent simulations. It imports the
@@ -175,6 +182,8 @@ jobs:
             ${{ runner.temp }}/govpre08-unified-chain-420/consensus/*.json
 
   materialize-replay-recover:
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

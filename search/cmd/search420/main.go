@@ -2,6 +2,7 @@ package main
 
 import (
  "github.com/420integrated/420-integrated/internal/smokeprojection"
+ "github.com/420integrated/420-integrated/internal/shutterprojection"
 	"context"
 	"encoding/json"
 	"errors"
@@ -177,6 +178,8 @@ func newHTTPServer(cfg config) (*http.Server, error) {
 	mux := http.NewServeMux()
  smokeSource,_:=smokeprojection.New(os.Getenv("SMOKE_SIGNALS_SOURCE_ORIGIN"),smokeprojection.ScopeSearch,os.Getenv("SMOKE_SIGNALS_SOURCE_CREDENTIAL"),nil)
  mux.Handle("/v1/discovery/smoke-signals",smokeSource.Handler())
+ shutterSource,_:=shutterprojection.New(os.Getenv("SHUTTERBUD_SOURCE_ORIGIN"),shutterprojection.ScopeSearch,os.Getenv("SHUTTERBUD_SOURCE_CREDENTIAL"),nil)
+ mux.Handle("/v1/discovery/shutterbud",shutterSource.Handler())
 	regional, _ := doobrpresence.FromEnv(os.Getenv) // missing or invalid configuration fails closed on the regional route
 	mux.Handle("/v1/discovery/doobr/", discovery.NewDOOBrIndex(regional))
 	mux.Handle("/v1/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -1,0 +1,10 @@
+{
+  "authenticatedContexts": 2,
+  "roomChat": true,
+  "storedXSSInert": true,
+  "draftPreserved": true,
+  "abandonment": true,
+  "invitationInbox": true,
+  "rematchStarted": true,
+  "errors": []
+}

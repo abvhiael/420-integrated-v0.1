@@ -1,0 +1,38 @@
+{
+  "run": 51851180619,
+  "artifact": 17873729472,
+  "source": "1cd53b6e3fb443413cc16680e96ccf911a7c96be",
+  "conclusion": "success",
+  "sha256": "6bc61386612c4a4e507a2330a48fb051613a848540e20932a28a8c082d472de8",
+  "bytes": 340336,
+  "gitBlob": "99a4e80be697b38270667cbf22475db29abebb30",
+  "members": [
+    "BROWSER.json",
+    "CHANGED-PATHS",
+    "RETAINED.json",
+    "RUN-ID",
+    "SHA256SUMS",
+    "SOURCE-CHECKSUMS",
+    "SOURCE-SHA",
+    "browser.log",
+    "desktop-chat.jpg",
+    "frontend.log",
+    "mobile-chat.jpg",
+    "postgres.log",
+    "publication-scope.log"
+  ],
+  "checksums": {
+    "BROWSER.json": "5c80d3885595d3f7bd8b6c0dba74ba2cec3b860df742a157627d6ec01f2ada5f",
+    "CHANGED-PATHS": "6258e8a25e374eb257ddc6c9a09eba4755010e1d73e6d01bab08d83ad9d25eb7",
+    "RETAINED.json": "8a9eacc06b40568a6c3e20dd2f1769bf9245f1a57ea4fc415268baf2a77f469f",
+    "RUN-ID": "0eb4cb5b923123d18f753bbd9b021208662003fc66a963231f6cd454f7e7de1f",
+    "SOURCE-CHECKSUMS": "52f1abb896e659c3f8c1e74d7b7ff311321e653f5c24bea68d20666aeb3479fb",
+    "SOURCE-SHA": "a9b7903582de063961080b8a7c53e728849c6ae41c606cc1a44c86e701295105",
+    "browser.log": "aaca015bc78c62214ece305680316b2787b48bee755c1dd7edc2e311eef7e7b9",
+    "desktop-chat.jpg": "b69239ecc4f667e5ea2f9c8729a94c565da689d630ed1640471d8b3c7f441cb1",
+    "frontend.log": "5be43f8afdb3bbfdf241d818ae769d41c6be0a8e3ee5dc792efea9554e5cc77f",
+    "mobile-chat.jpg": "6857d045f40a77f4c4a4efdbb3f9e76b0c243e347c119a034001b370e43c419a",
+    "postgres.log": "8aff3df0f0379cf9724860043e0232c8eb9f20bd8a63d3f712c7eb52c015aa0a",
+    "publication-scope.log": "4f9f1eb240e23f2c07c401470d95668c7f7ab9cf157a25c7659351f06eacb60d"
+  }
+}

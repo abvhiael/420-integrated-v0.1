@@ -308,7 +308,7 @@ func (a *RulesAdapter)View(raw json.RawMessage,seat int)(json.RawMessage,error){
 func (a *RulesAdapter)Apply(raw json.RawMessage,seat int,move json.RawMessage)(json.RawMessage,int,bool,*int,error){
  frame,e:=a.decode(raw);if e!=nil{return nil,0,false,nil,e}
  chosen,e:=canonicalRuleAction(move);if e!=nil{return nil,0,false,nil,e}
- if submitted,ok:=a.module.(wordSaladSubmittedAction);ok&&(a.definition.GameID=="scrabble"||a.definition.GameID=="go"&&isCanonicalGoModule(a.module)) {
+ if submitted,ok:=a.module.(wordSaladSubmittedAction);ok&&(a.definition.GameID=="scrabble"||a.definition.GameID=="go"&&isCanonicalGoModule(a.module)||a.definition.GameID==FiveHundredGameID&&isCanonicalFHModule(a.module)) {
   if frame.Terminal||seat<0||seat>=frame.SeatCount{return nil,0,false,nil,ErrForbidden}
   for i:=0;i<2;i++{
    budget:=NewRuleBudget(100000)
@@ -411,6 +411,14 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
   if cap:=time.Now().Add(duration);cap.Before(deadline){deadline=cap}
   if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
  }
+ // Canadian 500 enumerates a bounded legal list and ranks the acting
+ // projection. Preserve an already expired deadline and the outer context;
+ // start the finite policy budget after deterministic authority preparation.
+ if p,ok:=policy.(fhBot);ok&&a.definition.GameID==FiveHundredGameID&&p.level==difficulty&&!deadline.IsZero(){
+  if !isCanonicalFHModule(a.module)||!hrDeadlineLive{return nil,fmt.Errorf("%w: %w",ErrUnavailable,errBotDecisionDeadline)}
+  _,duration,err:=botLimits(difficulty);if err!=nil{return nil,err}
+  deadline=time.Now().Add(duration);if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
+ }
  // Go's active search is bounded separately from verified legal enumeration.
  if p,ok:=policy.(goBot);ok&&a.definition.GameID=="go"&&p.level==difficulty{
   if !isCanonicalGoModule(a.module){return nil,ErrInvalid}
@@ -439,6 +447,7 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
    if e:=submitted.ValidateSubmitted(cloneRuleFrame(frame),seat,canon,check);e!=nil||check.spent<1{return nil,ErrForbidden}
    return canon,nil
   }
+  if submitted,ok:=a.module.(wordSaladSubmittedAction);ok&&a.definition.GameID==FiveHundredGameID&&isCanonicalFHModule(a.module){check:=NewRuleBudget(100000);if e:=submitted.ValidateSubmitted(cloneRuleFrame(frame),seat,canon,check);e!=nil||check.spent<1{return nil,ErrForbidden};return canon,nil}
   for _,legal:=range options{if bytes.Equal(legal,canon){return canon,nil}}
   return nil,ErrForbidden
  }

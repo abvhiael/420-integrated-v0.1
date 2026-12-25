@@ -1,0 +1,122 @@
+name: FH-03 Canadian 500 graphical tabletop
+on:
+  push:
+    branches: [implementation/fh-03-tabletop]
+    paths: ['.github/workflows/fh03-tabletop.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fh03-tabletop
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact candidate and locked engine identity
+        run: |
+          mkdir -p "$RUNNER_TEMP/fh03"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/fh03/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:bong-goggles/web/core/five-hundred-engine.js)" = "$(git rev-parse 4a112a2b65402e6c94b49959af00d2236beace2c:bong-goggles/web/core/five-hundred-engine.js)" || test "$(sha256sum core/five-hundred-engine.js | cut -d' ' -f1)" = af5075443a99a10799a9616242f31d4648e60f5f03f9b251bec049f29c0245aa
+          for f in core/five-hundred-{table,entry}.js scripts/qualify-fh03-browser.mjs scripts/qualify-web.mjs; do node --check "$f"; done
+          sha256sum core/five-hundred-{table.js,table.css,table.html,entry.js,engine.js,art.js,rules.json} scripts/qualify-web.mjs scripts/qualify-fh03-browser.mjs > "$RUNNER_TEMP/fh03/SOURCE-CHECKSUMS"
+      - name: Install locked build dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build actual frontend and qualify publication gates
+        run: |
+          npm run build 2>&1 | tee "$RUNNER_TEMP/fh03/build.log"
+          node scripts/qualify-web.mjs 2>&1 | tee "$RUNNER_TEMP/fh03/publication.log"
+          for f in five-hundred-table.js five-hundred-table.css five-hundred-table.html five-hundred-entry.js five-hundred-engine.js; do cmp "core/$f" "dist/core/$f"; done
+          test ! -e dist/__fh03-fixture.html
+          echo 'Exact published modules verified; fixture harness absent from production output' | tee "$RUNNER_TEMP/fh03/published-identity.log"
+      - name: Install Chromium only
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Execute actual browser gameplay at desktop tablet and mobile widths
+        env:
+          FH03_EVIDENCE: ${{ runner.temp }}/fh03
+        run: node scripts/qualify-fh03-browser.mjs 2>&1 | tee "$RUNNER_TEMP/fh03/browser.log"
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/fh03"
+          cd "$RUNNER_TEMP/fh03"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: fh03-tabletop-${{ github.sha }}
+          path: ${{ runner.temp }}/fh03/
+          if-no-files-found: error
+  archive:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh03
+          sparse-checkout-cone-mode: true
+      - name: Preserve exact original artifact without requalification
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+        run: |
+          set -euo pipefail
+          dest=qualification/fh03/final
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$dest/qualification.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          p=pathlib.Path('qualification/fh03/final')
+          raw=(p/'qualification.zip').read_bytes()
+          digest=hashlib.sha256(raw).hexdigest()
+          assert digest==os.environ['ARTIFACT_DIGEST'].removeprefix('sha256:')
+          with zipfile.ZipFile(p/'qualification.zip') as z:
+              assert z.testzip() is None
+              names=set(z.namelist())
+              assert {'SOURCE-SHA','SOURCE-CHECKSUMS','RUN-ID','build.log','publication.log','published-identity.log','browser.log','BROWSER.json','SHA256SUMS'}<=names
+              assert z.read('SOURCE-SHA').decode().strip()==os.environ['GITHUB_SHA']
+              assert z.read('RUN-ID').decode().strip()==os.environ['GITHUB_RUN_ID']
+              checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./')
+                  assert n in names-{'SHA256SUMS'} and n not in checks
+                  assert hashlib.sha256(z.read(n)).hexdigest()==h
+                  checks[n]=h
+              assert set(checks)==names-{'SHA256SUMS'}
+              summary=json.loads(z.read('BROWSER.json'))
+              assert len(summary['results'])==6
+              assert all(len(x['phases'])==7 for x in summary['results'][:4])
+              (p/'BROWSER.json').write_bytes(z.read('BROWSER.json'))
+              (p/'PROVENANCE.json').write_text(json.dumps({'run':int(os.environ['GITHUB_RUN_ID']),'artifact':int(os.environ['ARTIFACT_ID']),'source':os.environ['GITHUB_SHA'],'sha256':digest,'bytes':len(raw),'members':sorted(names),'checksums':checks},indent=2)+'\n')
+          print('Verified original artifact and all',len(checks),'checksums')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-03 permanently archive qualified graphical tabletop evidence"
+          git push origin HEAD:implementation/fh-03-tabletop

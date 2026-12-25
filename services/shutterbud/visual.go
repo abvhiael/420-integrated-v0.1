@@ -187,5 +187,14 @@ func (h *Handler) serveVisualAsset(w http.ResponseWriter,r *http.Request,ctx con
  if kind=="preview"{field="COALESCE(f.preview,CASE WHEN f.mime='image/png' THEN f.content END),'image/png'"}else if kind=="captions"{field="convert_to(f.captions,'UTF8'),'text/vtt'"}
  e:=h.db.QueryRowContext(ctx,"SELECT "+field+" FROM shutterbud.visual_frames f JOIN shutterbud.visuals v ON v.id=f.visual_id WHERE v.id=$1 AND f.slot=$2 AND ("+q+")",args...).Scan(&data,&mime)
  if e!=nil{dbError(w,e);return};if len(data)==0{deny(w,404);return}
+ if kind=="mobile"{
+  if mime!="video/webm"{deny(w,404);return}
+  converted,e:=mobileVideo(ctx,data);if e!=nil{pubError(w,e);return}
+  current,e:=h.auth.Current(ctx,r);if e!=nil||current!=actor{deny(w,401);return}
+  var still []byte;var stillMIME string
+  e=h.db.QueryRowContext(ctx,"SELECT "+field+" FROM shutterbud.visual_frames f JOIN shutterbud.visuals v ON v.id=f.visual_id WHERE v.id=$1 AND f.slot=$2 AND ("+q+")",args...).Scan(&still,&stillMIME)
+  if e!=nil||stillMIME!=mime||digestVisual(still)!=digestVisual(data){deny(w,404);return}
+  data=converted;mime="video/mp4"
+ }
  w.Header().Set("Content-Type",mime);http.ServeContent(w,r,"",time.Time{},bytes.NewReader(data))
 }

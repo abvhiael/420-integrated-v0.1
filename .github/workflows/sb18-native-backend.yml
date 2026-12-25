@@ -1,0 +1,74 @@
+name: SB-18 native backend scoped qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb18']
+    paths: ['.github/workflows/sb18-native-backend.yml']
+permissions:
+  contents: read
+jobs:
+  native-backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Exact source, isolated databases and media tooling
+        run: |
+          set -euo pipefail
+          mkdir -p sb18-backend-evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > sb18-backend-evidence/source.txt
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          command -v ffmpeg >/dev/null || { sudo apt-get update; sudo apt-get install -y --no-install-recommends ffmpeg; }
+          ffmpeg -version > sb18-backend-evidence/ffmpeg.txt
+      - name: Compile changed application and Notifications executables
+        run: go build ./cmd/shutterbud ./notifications/cmd/notifications420
+      - name: Shared native gateway and app-specific device registry
+        run: |
+          set -euo pipefail
+          go test -race -count=1 -v ./services/420id/app-gateway -run '^TestAUTH13' | tee sb18-backend-evidence/gateway.txt
+          go test -race -count=1 -v ./notifications/runtime -run '^(TestSB18Device|TestSS16Device|TestSB08)' | tee sb18-backend-evidence/devices.txt
+          grep -q -- '--- PASS: TestSB18Device' sb18-backend-evidence/devices.txt
+      - name: Actual native session, upload offset, media playback and push authority
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -v -timeout 10m ./services/420id -run '^TestSB18ActualNativeSessionUploadAndPush$' | tee sb18-backend-evidence/shutterbud.txt
+          grep -q -- '--- PASS: TestSB18ActualNativeSessionUploadAndPush' sb18-backend-evidence/shutterbud.txt
+      - name: Directly affected existing SmokeSignals native session regression
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -v -timeout 10m ./services/420id -run '^TestSS16ActualNativeSessionAndRecovery$' | tee sb18-backend-evidence/smokesignals.txt
+          grep -q -- '--- PASS: TestSS16ActualNativeSessionAndRecovery' sb18-backend-evidence/smokesignals.txt
+      - if: always()
+        run: |
+          mkdir -p sb18-backend-evidence
+          (cd sb18-backend-evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sb18-backend
+          path: sb18-backend-evidence/
+          if-no-files-found: error

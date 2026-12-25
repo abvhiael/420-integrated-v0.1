@@ -269,7 +269,8 @@ func(h *Handler) serveCanonical(w http.ResponseWriter,r *http.Request,ctx contex
 func(h *Handler) canonicalFrame(w http.ResponseWriter,r *http.Request,ctx context.Context,actor,kind,id,highlight string,slot int,rendition string)bool{
  required,e:=canonicalRequired(ctx,h.db);if e!=nil{dbError(w,e);return true};if !required{return false}
  if h.canonical==nil{deny(w,503);return true}
- if rendition=="media"{rendition="main"}
+ mobile:=kind=="visual"&&rendition=="mobile"
+ if rendition=="media"||mobile{rendition="main"}
  // Actual app visibility remains authoritative for delivery, not a caller's
  // claimed wallet, object reference or possession of a canonical identifier.
  q:="SELECT "+journalCols+" FROM shutterbud.canonical_media WHERE kind=$1 AND source_id=$2 AND slot=$3 AND rendition=$4 AND stage='READY' AND NOT withdrawn AND "
@@ -284,5 +285,14 @@ func(h *Handler) canonicalFrame(w http.ResponseWriter,r *http.Request,ctx contex
   return media.ReadAccess(now.Asset,actor,digestVisual([]byte(cookie.Value)))
  }
  data,e:=v.ReadAppProjection(ctx,j.Asset,auth);if e!=nil{canonicalErr(w,e);return true};if uint64(len(data))!=j.Size||digestVisual(data)!=j.SHA{deny(w,409);return true}
- w.Header().Set("Content-Type",j.MIME);w.Header().Set("Cross-Origin-Resource-Policy","same-origin");http.ServeContent(w,r,"",time.Time{},bytes.NewReader(data));return true
+ mime:=j.MIME
+ if mobile{
+  if mime!="video/webm"{deny(w,404);return true}
+  converted,e:=mobileVideo(ctx,data);if e!=nil{pubError(w,e);return true}
+  // Revalidate canonical Rights and app visibility after conversion; a revoked
+  // or replaced asset cannot escape through the compatibility rendition.
+  again,e:=v.ReadAppProjection(ctx,j.Asset,auth);if e!=nil||digestVisual(again)!=j.SHA{deny(w,404);return true}
+  data=converted;mime="video/mp4"
+ }
+ w.Header().Set("Content-Type",mime);w.Header().Set("Cross-Origin-Resource-Policy","same-origin");http.ServeContent(w,r,"",time.Time{},bytes.NewReader(data));return true
 }

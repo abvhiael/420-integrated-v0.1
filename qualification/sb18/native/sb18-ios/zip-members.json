@@ -1,0 +1,14 @@
+{
+  "SHA256SUMS": "ae3d130f8806341b154926e69531a445f37893ce0066af5afaaf461c5e72e9e5",
+  "ShutterBud-device-unsigned.zip": "703a315143470f05a294fc75b5830f42d92461ceb393a67245eb1a15b0cff2ab",
+  "ShutterBud-simulator.zip": "74899c5f43ccf9525daa1723982c2b0f5d5e9cd4b6926bd410d0cdeb3733af8a",
+  "release-content-first.txt": "d6b0bd0237db8480f3159ec4ce5a0b6e5e1e1edafcab7e632c5acd7568b8ecf6",
+  "release-content-repeat.txt": "d6b0bd0237db8480f3159ec4ce5a0b6e5e1e1edafcab7e632c5acd7568b8ecf6",
+  "release.txt": "b26827adbcf955243982875a31c6feff9ad656ea9a25997736944bd0e9346c03",
+  "repeat-build.txt": "497fdb667ba23961af6c6d1487cfb30cd6cec557ba96ca43a3b4abda5202c51f",
+  "simulator-entitlements.plist": "00491886daae07a5296c8bad50f116bf006b0004d7bf7338ad46669fbd903a4a",
+  "simulator.txt": "fad6eed1b7f1d6ce71ab86dfa6f28c064af7090a95981cdd990b710efd14dc99",
+  "source.txt": "2360c0ade8beb9675a58896b450d1323b9536e6d0282bdfb8dab771488f6a12a",
+  "xcode.txt": "a8be4f9af0a29137fe7e59b9928056d4a0df297bb46ba40f80eaa6b0ae982f12",
+  "xcodegen.txt": "caf4d49db8a617f10b543a1000c8cc1be9832493f31e33a51b8156bc752480e6"
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "kind": "native",
+    "run": 51700864674,
+    "job": 159821667305,
+    "artifact": 17814373940,
+    "name": "sb18-android",
+    "conclusion": "success",
+    "source": "f32e92030a11cc67e97365897829246732143572",
+    "zip_sha256": "a1d63a1e8a762b626d96b499a981e3fcf8b15bbc59ee38505f5a5c186b1c7664",
+    "internal_checksums": 11,
+    "files": {
+      "artifact.zip": "a1d63a1e8a762b626d96b499a981e3fcf8b15bbc59ee38505f5a5c186b1c7664",
+      "run.json": "68fef47a2bce0d3da9cbdb910272c130db852508dabfb81b9bcf9b676119d30c",
+      "job.json": "59002a1066c50413478383adb1550ebfd7cbbf47c35f770098251d5e6fb6aa2e",
+      "artifact.json": "ed2cf26c8de5c749f38d894e99c1de54750c6a2ceeef6377bd7c0eee26fb7dae",
+      "job.log": "ca4c7d89b971e9e37e3b6603dffde5852c5b988692d93da4a405beb200ffe723",
+      "zip-members.json": "4d0569bb49242fbed314f8ed9435a74f81fcf777664b68ef2442684e99f10a86"
+    }
+  },
+  {
+    "kind": "native",
+    "run": 51700864620,
+    "job": 159821666972,
+    "artifact": 17815870472,
+    "name": "sb18-ios",
+    "conclusion": "success",
+    "source": "f32e92030a11cc67e97365897829246732143572",
+    "zip_sha256": "3773420ead92ecc6dc1499dc58eb1ad9afaa5f7d01346e79a66632c41e689185",
+    "internal_checksums": 11,
+    "files": {
+      "artifact.zip": "3773420ead92ecc6dc1499dc58eb1ad9afaa5f7d01346e79a66632c41e689185",
+      "run.json": "18ce6f092ab8d8445b2f33b31a74b3fdecb9d87b5dc43ee36f498dc2b758945a",
+      "job.json": "366ed6d9cd1c4ec0e56ce697a5590012dbd03069e35e3eee8b2445cd7b5bb351",
+      "artifact.json": "0f0785ed008528557396c1fc0ec20b646f195d9b2e1bb814490715d2e8b43d19",
+      "job.log": "6cccc5023ed5fa67755d9815e5ddcc470ab54a8bd5c8c145f98b019dba5e41ab",
+      "zip-members.json": "f792b54c3c8b80e0c9707873599ddf3f32a076f5b2cb26ad3a12ec08a6118bbe"
+    }
+  },
+  {
+    "kind": "native",
+    "run": 51700864647,
+    "job": 159821667355,
+    "artifact": 17815910652,
+    "name": "sb18-backend",
+    "conclusion": "success",
+    "source": "f32e92030a11cc67e97365897829246732143572",
+    "zip_sha256": "d77f5af3184bc63edbe573e9c23033e8b4067097c242b2c703b8547ccbbf9e1c",
+    "internal_checksums": 6,
+    "files": {
+      "artifact.zip": "d77f5af3184bc63edbe573e9c23033e8b4067097c242b2c703b8547ccbbf9e1c",
+      "run.json": "65e6faeafac8056b81a7f043bb76dc6008ab1a5e2ff3494597f146c60af6b069",
+      "job.json": "19b1bd9d1d1a140d51c9ccddfd30c9400699b81ffe87b86f4dc6a72b06ed03a5",
+      "artifact.json": "e4b0e929c0a62216a3686087fd1a9af0d1a8ddf9423d3a4e742d84f51209842f",
+      "job.log": "ffb8cd23f0b09bd6f6dd10ee3c3ffe018f6c96638e2abbff268b3584c554a51f",
+      "zip-members.json": "ac31621c40cb3c034616c3da1c3d6e47245a0a44382f95c08890d3756084c539"
+    }
+  }
+]

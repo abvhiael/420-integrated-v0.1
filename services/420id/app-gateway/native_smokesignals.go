@@ -19,6 +19,10 @@ import (
 // system browser. A second, independently proof-bound, one-use handoff is
 // redeemed by the native process. No provider bearer reaches either browser.
 const nativeCallback="org.integrated420.smokesignals://auth/callback"
+func(g *Gateway) nativeEnabled()bool{return g.App.ID=="smoke-signals"||g.App.ID=="shutterbud"}
+func(g *Gateway) nativeCallbackURL()string{if g.App.ID=="shutterbud"{return "org.integrated420.shutterbud://auth/callback"};return nativeCallback}
+func(g *Gateway) nativeDigest(code []byte)[32]byte{if g.App.ID=="shutterbud"{return sha256.Sum256(append([]byte("shutterbud/native-grant/v1\x00"),code...))};return nativeGrantDigest(code)}
+
 func nativeGrantDigest(code []byte)[32]byte{return sha256.Sum256(append([]byte("smokesignals/native-grant/v1\x00"),code...))}
 func(g *Gateway) nativeStart(ctx context.Context,w http.ResponseWriter,r *http.Request){
  q,e:=url.ParseQuery(r.URL.RawQuery)
@@ -31,13 +35,13 @@ func(g *Gateway) finishNative(ctx context.Context,w http.ResponseWriter,r *http.
  proof,e:=decode(challenge);if e!=nil{deny(w,400);return}
  code,e:=rand32();if e!=nil{deny(w,503);return}
  sealed,e:=g.seal([]byte("N2:"+grant.AccessToken+":"+grant.Session.Subject.Sub+":"+strconv.FormatInt(expiry.Unix(),10)));if e!=nil{deny(w,503);return}
- key:=nativeGrantDigest(code)
+ key:=g.nativeDigest(code)
  // Separate digest domain and encrypted record type prevent ordinary SSO
  // callbacks from consuming native grants; a wrong proof consumes nothing.
  _,e=g.db.ExecContext(ctx,`INSERT INTO app420_sso.login_flows(flow_digest,state_digest,verifier_cipher,expires_at) VALUES($1,$2,$3,LEAST($4,clock_timestamp()+interval '90 seconds'))`,key[:],proof,sealed,expiry)
  if e!=nil{deny(w,503);return}
  q:=url.Values{"code":{encode(code)},"state":{state}}
- http.Redirect(w,r,nativeCallback+"?"+q.Encode(),http.StatusSeeOther)
+ http.Redirect(w,r,g.nativeCallbackURL()+"?"+q.Encode(),http.StatusSeeOther)
 }
 func(g *Gateway) nativeRedeem(ctx context.Context,w http.ResponseWriter,r *http.Request){
  if r.URL.RawQuery!=""||r.Header.Get("Cookie")!=""||r.Header.Get("Origin")!=""||r.Header.Get("Content-Type")!="application/json"||r.Header.Get("Content-Encoding")!=""{deny(w,400);return}
@@ -48,7 +52,7 @@ func(g *Gateway) nativeRedeem(ctx context.Context,w http.ResponseWriter,r *http.
  fields:=map[string]string{};for d.More(){k,e:=d.Token();key,ok:=k.(string);if e!=nil||!ok||(key!="code"&&key!="verifier"){deny(w,400);return};if _,ok=fields[key];ok{deny(w,400);return};var value string;if d.Decode(&value)!=nil{deny(w,400);return};fields[key]=value}
  last,e:=d.Token();if e!=nil||last!=json.Delim('}')||d.Decode(new(any))!=io.EOF||len(fields)!=2{deny(w,400);return}
  code,e:=decode(fields["code"]);if e!=nil{deny(w,401);return};if _,e=decode(fields["verifier"]);e!=nil{deny(w,401);return}
- proof:=sha256.Sum256([]byte(fields["verifier"]));key:=nativeGrantDigest(code)
+ proof:=sha256.Sum256([]byte(fields["verifier"]));key:=g.nativeDigest(code)
  tx,e:=g.db.BeginTx(ctx,nil);if e!=nil{deny(w,503);return};defer tx.Rollback()
  var sealed []byte
  e=tx.QueryRowContext(ctx,`DELETE FROM app420_sso.login_flows WHERE flow_digest=$1 AND state_digest=$2 AND expires_at>clock_timestamp() RETURNING verifier_cipher`,key[:],proof[:]).Scan(&sealed)
@@ -69,13 +73,13 @@ func(g *Gateway) nativeRedeem(ctx context.Context,w http.ResponseWriter,r *http.
 // NativeSessionBinding is a private source-side binding. The opaque cookie
 // never reaches 420Notifications. Only a digest of a validated session does.
 func(g *Gateway) NativeSessionBinding(ctx context.Context,r *http.Request)(string,string,error){
- if g.App.ID!="smoke-signals"{return "","",ErrNotAuthenticated}
+ if !g.nativeEnabled(){return "","",ErrNotAuthenticated}
  subject,e:=g.Current(ctx,r);if e!=nil{return "","",e}
  raw,e:=decode(cookie(r,CookieSession));if e!=nil{return "","",ErrNotAuthenticated};d:=digest(raw)
  return subject,hex.EncodeToString(d[:]),nil
 }
 func(g *Gateway) NativeSessionActive(ctx context.Context,subject,binding string)(bool,error){
- if g.App.ID!="smoke-signals"||!subjectPattern.MatchString(subject)||len(binding)!=64{return false,ErrInvalid}
+ if !g.nativeEnabled()||!subjectPattern.MatchString(subject)||len(binding)!=64{return false,ErrInvalid}
  raw,e:=hex.DecodeString(binding);if e!=nil||hex.EncodeToString(raw)!=binding||len(raw)!=32{return false,ErrInvalid}
  var d [32]byte;copy(d[:],raw)
  tx,e:=g.db.BeginTx(ctx,nil);if e!=nil{return false,e};defer tx.Rollback()

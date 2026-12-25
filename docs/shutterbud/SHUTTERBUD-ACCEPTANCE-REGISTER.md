@@ -337,3 +337,22 @@ Permanent original/corrective archive: [inventory](../../qualification/sb17/inve
 Permanent evidence: nine original/corrective ZIPs (33 internal checksums, 54 remote objects; run 51693524633), five supplemental ZIPs (12 internal checksums, 30 remote objects; run 51694941372), and three integrated dependency ZIPs (15 internal checksums, 18 remote objects; run 51696151817). All 17 application qualification ZIPs, 60 internal checksums and 102 archived objects independently verified. Both failed CI preflights (51696303311 and 51697087868) and the successful final corrective preflight (51697710324, exact candidate 38b43d586e01e6df3f28b69fde80e46292443bdf) are permanently archived and independently read back in run 51697791850, archive commit 5924cd8f34f98a269cde67e71ea1eb4b64a02bb7. Total 20 ZIPs, 69 internal checksums and 120 archived objects. Integrated candidate `eea81fdf70c534da0f93ea201602656279b191c7`, run 51695280342: studio/Pay, livestream/Pay and BongGoggles reference all passed. The main dependency changes are retained, with subsequent unrelated 500 artwork commits preserved by clean merge-tree verification. Original failures remain evidence, not successes.
 
 Final corrective preflight 51697710324 passed actual merge-delta, CI trigger isolation and evidence verification. Owner authorized PR creation, merge and formal closure on 2026-12-24 (Saskatchewan local date). No production registration, source consent admission, provider deployment, new Wallet authority or financial activation. Closure is conditional on verified authorized integration into main. SB-18 is next. See [SB-17 implementation specification](SB-17-ECOSYSTEM.md).
+
+
+## SB-18 — Native Android and iOS applications
+
+| Boundary | Repository result |
+|---|---|
+| Android unsigned APK/AAB and clean repeat package comparison | PASS — 51700864674 |
+| Android API 35 emulator instrumentation and launch | PASS — 51700864674 |
+| iOS unsigned device app and clean repeat file hashes | PASS — 51700864620 |
+| iOS simulator unit/UI tests and simulator signing verification | PASS — 51700864620 |
+| Shared gateway, native session redemption, upload recovery and compatibility playback | PASS — 51700864647 |
+| Device authority, consent and revocation, directly affected SmokeSignals regression | PASS — 51700864647 |
+| Permanent evidence retention and remote readback | PASS — 51703783869 |
+
+Exact qualified source `f32e92030a11cc67e97365897829246732143572`. Android 51700864674, iOS 51700864620 and native backend 51700864647 all passed. Permanent evidence in [qualification/sb18](../../qualification/sb18/), archive commit `ac04ef5c81bfb381d7fc9603e382d4a154a4c29d`, independent readback run 51703783869: three original ZIPs, 28 internal SHA-256 checksums and 18 archived Git objects. No executable source changes after qualification; 12 intervening main commits through `8e393c0e29e508da163935e3e7e40c0ef7cde9fb` contain 70 nonoverlapping 500 artwork/placeholder files.
+
+Repository qualification only: Android emulator and iOS simulator tests exercise native launch, handoff policy, encrypted local transfer recovery and secure storage; actual PostgreSQL/420ID backend tests exercise native redemption, server upload offset recovery, media delivery and device consent/revocation. The account workspace embeds first-party web content. No full physical-device end-to-end journey, real background scheduling guarantee, actual camera/permission flow, signed release, verified domain association deployment, live Wallet round-trip, live FCM/APNs delivery or app-store distribution is asserted. Canonical-mode native playback integration, broader native UI and adversarial cases remain for SB-19/SB-20 and operational qualification SB-21/SB-22. No new signing, financial or production authority.
+
+Owner authorized merge and formal closure on 2026-12-24. SB-18 is CLOSED upon verified authorized integration into main within the documented repository qualification scope. SB-19 is next. See [native implementation and build specification](../../shutterbud/mobile/README.md).

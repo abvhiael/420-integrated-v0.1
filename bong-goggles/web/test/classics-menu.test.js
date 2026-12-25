@@ -6,7 +6,7 @@ import {renderGameCatalogue,renderClassicGamePage,renderGamesHub,renderGamesRout
 import {renderClassicsCatalogue} from '../core/classics-ui.js';
 import {renderApplicationShell,navigateWithoutReload} from '../core/app-shell.js';
 
-const numbered=['Cribbage','Labyrinth Cribbage','Chess','Word Salad','Checkers','Backgammon','Dominoes','Crazy Eights','Euchre','Rollin’ Stoned','Go Fish','Hearts','Go','Four-Player Mahjong','Spades','500','Canasta','Tarabish','Forty-Fives (45s)','120s','Hola','Rook','Nines','Kaiser'];
+const numbered=['Cribbage','Labyrinth Cribbage','Chess','Word Salad','Checkers','Backgammon','Dominoes','Crazy Eights','Euchre','Rollin’ Stoned','Go Fish','Hearts','Go','Four-Player Mahjong','Spades','500 — Cinq Cent','Canasta','Tarabish','Forty-Fives (45s)','120s','Hola','Rook','Nines','Kaiser'];
 
 test('BC-0.2 maintains the exact active 24-game order, category and public deep links',()=>{
  assert.equal(CLASSIC_ROADMAP.length,24);
@@ -162,6 +162,7 @@ test('Catalogue games use their own approved catalogue artwork without changing 
   "go": "go/go-logo.png",
   "mahjong": "mahjong/mahjong-logo.png",
   "spades": "spades/spades-logo.png",
+  "500": "500/500-logo.png",
   "cross-country-chaos": "cross-country-chaos/cross-country-chaos-logo.png"
 };
  const tiles=renderGameCatalogue().match(/<article class="games-catalogue__tile">[\s\S]*?<\/article>/g);

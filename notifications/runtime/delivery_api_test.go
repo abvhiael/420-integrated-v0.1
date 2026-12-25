@@ -168,3 +168,22 @@ func TestNativeDeliveryExternalWorkerCannotOverrideTerminalReceipt(t *testing.T)
   t.Fatal("delivered receipt was rewritten")
  }
 }
+
+// Commerce is a separate native delivery tenant, not a gaming schema alias.
+func TestNativeDeliveryCommerceIndependentConsentProvenance(t *testing.T){
+ store,err:=OpenDeliveryStore(filepath.Join(t.TempDir(),"commerce.json"));if err!=nil{t.Fatal(err)};defer store.Close()
+ secret:=strings.Repeat("c",64);principal:=DeliveryPrincipal{ServiceID:"commerce-worker",Tenant:"420commerce"}
+ auth,err:=BearerServiceAuthenticator(secret,principal);if err!=nil{t.Fatal(err)}
+ consent,canonical:=true,true
+ req:=testDelivery();req.Tenant="420commerce";req.Event.Schema="420commerce-notification-v1";req.Event.Kind="OrderCreated";req.Event.Game="commerce-market"
+ api,err:=NewDeliveryAPI(store,auth,func(_ context.Context,p DeliveryPrincipal,r DeliverySubmit)(DeliveryDecision,error){return DeliveryDecision{Owner:p==principal&&r.UserID==req.UserID&&r.Recipient==req.Recipient,Consent:consent},nil},func(_ context.Context,r DeliverySubmit)(bool,error){return canonical&&r.Event==req.Event,nil});if err!=nil{t.Fatal(err)}
+ s,err:=NewService(validConfig(),fakeProbe{chainID:420});if err!=nil{t.Fatal(err)};if err=s.ConfigureDeliveryAPI(api);err!=nil{t.Fatal(err)};if err=s.Qualify(context.Background());err!=nil{t.Fatal(err)}
+ for _,bad:=range []DeliverySubmit{testDelivery(),func()DeliverySubmit{x:=req;x.Event.Schema="420bet-notification-v1";return x}(),func()DeliverySubmit{x:=req;x.Event.Finality="included";return x}(),func()DeliverySubmit{x:=req;x.Event.Kind="marketing";return x}(),func()DeliverySubmit{x:=req;x.UserID="other";return x}()}{if w:=callNative(s,"POST","/v1/deliveries",secret,bad);w.Code!=403{t.Fatalf("foreign event accepted: %d",w.Code)}}
+ consent=false;if w:=callNative(s,"POST","/v1/deliveries",secret,req);w.Code!=403{t.Fatal("missing consent accepted")};consent=true
+ canonical=false;if w:=callNative(s,"POST","/v1/deliveries",secret,req);w.Code!=403{t.Fatal("missing provenance accepted")};canonical=true
+ first:=callNative(s,"POST","/v1/deliveries",secret,req);if first.Code!=201{t.Fatalf("enqueue %d: %s",first.Code,first.Body.String())};r:=readNativeReceipt(t,first);if r.Status!="pending"{t.Fatal("queue claimed delivery")}
+ replay:=callNative(s,"POST","/v1/deliveries",secret,req);if replay.Code!=200||readNativeReceipt(t,replay)!=r{t.Fatal("replay changed receipt")}
+ consent=false;if w:=callNative(s,"POST","/v1/deliveries",secret,req);w.Code!=403{t.Fatal("revoked consent replay accepted")}
+ if w:=callNative(s,"POST","/v1/deliveries/"+r.ID+"/cancel",secret,nil);w.Code!=200||readNativeReceipt(t,w).Status!="cancelled"{t.Fatal("owner cancellation failed")}
+ if _,err=store.MarkDelivered(r.ID);err==nil{t.Fatal("cancelled delivery resurrected")}
+}

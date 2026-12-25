@@ -143,7 +143,8 @@ export class CommerceService {
   }
   async updateStore(actor,storeId,input) {
     keys(input,['version','status','slug','designVersion','categoryVersions']); version(input.version); slug(input.slug); requireThat(['draft','published'].includes(input.status),'invalid_status');
-    await this.access(actor,storeId,'publish');
+    const {store,source,merchant}=await this.access(actor,storeId,'publish');
+    if(input.status==='published'&&this.admission)await this.admission.merchantEligible(source,store.merchant_id,merchant);
     return this.mutate(actor,storeId,'update_store',storeId,() => {
       if(input.designVersion!==undefined)requireThat(this.db.get('SELECT version FROM store_branding WHERE store_id=?',storeId).version===version(input.designVersion),'design_conflict',409);
       if(input.categoryVersions!==undefined){requireThat(Array.isArray(input.categoryVersions),'invalid_categories');const expected=this.db.all('SELECT category_id,version FROM store_categories WHERE store_id=? ORDER BY category_id',storeId);requireThat(JSON.stringify(expected)===JSON.stringify(input.categoryVersions),'design_conflict',409);}
@@ -182,7 +183,12 @@ export class CommerceService {
   }
   publicMedia(mediaId) {
     const row=this.db.get("SELECT m.content,m.content_type FROM media m JOIN stores s ON s.store_id=m.store_id WHERE m.object_id=? AND s.status='published' AND (EXISTS(SELECT 1 FROM store_releases r WHERE r.store_id=s.store_id AND r.version=(SELECT MAX(version) FROM store_releases WHERE store_id=s.store_id) AND (json_extract(r.branding,'$.avatar_object_id')=m.object_id OR json_extract(r.branding,'$.banner_object_id')=m.object_id)) OR EXISTS(SELECT 1 FROM products p,json_each(p.media_manifest) j WHERE p.store_id=s.store_id AND p.publish_state='published' AND j.value=m.object_id))",objectID(mediaId));
-    requireThat(row,'not_found',404); return row;
+    requireThat(row,'not_found',404);
+    if(this.admission){
+      const branding=this.db.get("SELECT 1 FROM store_releases r JOIN media m ON m.store_id=r.store_id WHERE m.object_id=? AND r.version=(SELECT MAX(version) FROM store_releases WHERE store_id=r.store_id) AND (json_extract(r.branding,'$.avatar_object_id')=m.object_id OR json_extract(r.branding,'$.banner_object_id')=m.object_id)",mediaId);
+      if(!branding){const products=this.db.all("SELECT s.merchant_id,p.canonical_listing_id,p.metadata_hash,p.listing_revision,c.payload,c.finalized FROM media m JOIN stores s ON s.store_id=m.store_id JOIN products p ON p.store_id=m.store_id JOIN catalogue_projection c ON c.listing_id=p.canonical_listing_id WHERE m.object_id=? AND p.publish_state='published' AND EXISTS(SELECT 1 FROM json_each(p.media_manifest) j WHERE j.value=m.object_id) LIMIT 1000",mediaId);requireThat(this.projection.health().state!=='halted'&&products.some(p=>{const l=JSON.parse(p.payload);return p.finalized===1&&l.active&&l.metadataHash===p.metadata_hash&&Number(l.revision)===p.listing_revision&&this.admission.approved(p.merchant_id,p.canonical_listing_id,l);}), 'not_found',404);}
+    }
+    return row;
   }
   async category(actor,storeId,input) {
     keys(input,['id','version','slug','parent','globalTaxonomy','order','visibility']); await this.access(actor,storeId,'categories'); slug(input.slug); integer(input.order,0,1000); requireThat(['public','hidden'].includes(input.visibility),'invalid_visibility');
@@ -290,10 +296,10 @@ export class CommerceService {
     const sortSql={default:'p.product_id',name:'p.sku COLLATE NOCASE ASC,p.product_id', 'name-desc':'p.sku COLLATE NOCASE DESC,p.product_id'}[sort];
     const rows=this.db.all("SELECT p.product_id,p.store_id,p.sku,p.description,p.media_manifest,p.canonical_listing_id,p.listing_revision,p.metadata_hash,c.payload,c.block_number,c.block_hash,c.finalized FROM products p JOIN stores s ON s.store_id=p.store_id JOIN store_releases r ON r.store_id=s.store_id AND r.version=(SELECT MAX(version) FROM store_releases WHERE store_id=s.store_id) LEFT JOIN catalogue_projection c ON c.listing_id=p.canonical_listing_id WHERE p.publish_state='published' AND s.status='published' AND (? IS NULL OR p.store_id=?) AND (? IS NULL OR EXISTS (SELECT 1 FROM json_each(r.categories) k WHERE json_extract(k.value,'$.category_id')=p.category_id AND (json_extract(k.value,'$.category_id')=? OR json_extract(k.value,'$.global_taxonomy_id')=?))) AND (? IS NULL OR p.product_id=?) AND instr(lower(p.sku||' '||p.description),lower(?))>0 ORDER BY "+sortSql+" LIMIT ? OFFSET ?",storeId,storeId,category,category,category,productId,productId,query,limit+1,offset);
     const halted=this.projection.health().state==='halted';
-    const items=rows.flatMap(row => {
+    const items=(this.admission?rows.slice(0,limit):rows).flatMap(row => {
       const {payload,...publicData}=row,listing=!halted&&payload?JSON.parse(payload):null;
       const merchantId=this.admission?this.store(row.store_id).merchant_id:null;
-      if(this.admission&&!this.admission.approved(merchantId,row.canonical_listing_id,listing))return [];
+      if(this.admission&&(!row.finalized||!listing?.active||listing.metadataHash!==row.metadata_hash||Number(listing.revision)!==row.listing_revision||!this.admission.approved(merchantId,row.canonical_listing_id,listing)))return [];
       const variants=halted?[]:this.db.all('SELECT v.variant_id,v.variant_sku,v.option_json,v.canonical_listing_id,c.payload,c.finalized FROM product_variants v JOIN catalogue_projection c ON c.listing_id=v.canonical_listing_id WHERE v.product_id=? AND c.finalized=1 ORDER BY v.variant_sku LIMIT 100',row.product_id).flatMap(v=>{
         const projected=JSON.parse(v.payload);if(this.admission&&!this.admission.approved(merchantId,v.canonical_listing_id,projected))return [];return projected.active!==false&&projected.metadataHash===row.metadata_hash&&Number(projected.revision)>0?[{variant_id:v.variant_id,sku:v.variant_sku,options:JSON.parse(v.option_json),listingId:v.canonical_listing_id,revision:Number(projected.revision),listing:projected}]:[];
       });

@@ -38,7 +38,7 @@ export class CommerceAdmission {
   if(p.requireCompliance)requireThat(this.remote,'compliance_not_configured',503);
   for(const e of p.entries){
    keys(e,['listingId','merchantId','controller','generation','category','metadataHash','assetRef','policyId','adapterId','reviewDigest','expiresAt']);
-   requireThat([e.listingId,e.merchantId,e.metadataHash,e.assetRef,e.policyId,e.adapterId].every(word)&&wallet(e.controller)===e.controller&&/^(0|[1-9][0-9]{0,19})$/.test(e.generation)&&Object.hasOwn(supported,e.category)&&digest(e.reviewDigest)&&Number.isSafeInteger(e.expiresAt)&&!this.entries.has(e.listingId),'admission_entry_invalid',503);
+   requireThat([e.listingId,e.merchantId,e.metadataHash,e.assetRef,e.policyId,e.adapterId].every(word)&&wallet(e.controller)===e.controller&&/^(0|[1-9][0-9]{0,19})$/.test(e.generation)&&BigInt(e.generation)<2n**64n&&Object.hasOwn(supported,e.category)&&digest(e.reviewDigest)&&Number.isSafeInteger(e.expiresAt)&&!this.entries.has(e.listingId),'admission_entry_invalid',503);
    this.entries.set(e.listingId,Object.freeze({...e}));
   }
  }
@@ -46,6 +46,11 @@ export class CommerceAdmission {
  approved(merchantId,listingId,l){
   const e=this.entries.get(listingId);
   return !!(e&&e.expiresAt>this.now()&&e.merchantId===merchantId&&l&&typeof l.seller==='string'&&l.seller.toLowerCase()===e.controller&&l.itemClass===supported[e.category]&&l.metadataHash===e.metadataHash&&l.assetRef===e.assetRef&&l.policyId===e.policyId&&l.settlementAdapterId===e.adapterId&&typeof l.quoteAsset==='string'&&l.quoteAsset.toLowerCase()===zero);
+ }
+ async merchantEligible(source,merchantId,merchant){
+  requireThat(merchant.active===true&&Number(merchant.status)===1,'commerce_merchant_ineligible',403);
+  const controller=wallet(merchant.controller),generation=String(await source.merchantGeneration(merchantId));
+  requireThat([...this.entries.values()].some(e=>e.merchantId===merchantId&&e.controller===controller&&e.generation===generation&&e.expiresAt>this.now()),'commerce_merchant_ineligible',403);
  }
  async check(source,merchantId,merchant,listingId,l,operation){
   requireThat(this.approved(merchantId,listingId,l)&&merchant.active===true&&Number(merchant.status)===1,'commerce_admission_denied',403);
@@ -71,7 +76,7 @@ export class SharedServices {
    requireThat(Array.isArray(routes)&&routes.length<=1000,'notification_routes_invalid',503);
    for(const r of routes){
     keys(r,['storeId','controller','generation','subject','subscriptionId','recipient','policyVersion']);
-    requireThat(digest(r.storeId)&&wallet(r.controller)===r.controller&&/^(0|[1-9][0-9]{0,19})$/.test(r.generation)&&[r.subject,r.subscriptionId,r.recipient,r.policyVersion].every(token)&&!this.routes.has(r.storeId),'notification_route_invalid',503);
+    requireThat(digest(r.storeId)&&wallet(r.controller)===r.controller&&/^(0|[1-9][0-9]{0,19})$/.test(r.generation)&&BigInt(r.generation)<2n**64n&&[r.subject,r.subscriptionId,r.recipient,r.policyVersion].every(token)&&!this.routes.has(r.storeId),'notification_route_invalid',503);
     this.routes.set(r.storeId,Object.freeze({...r}));
    }
   }

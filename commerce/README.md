@@ -222,3 +222,48 @@ merchant settlement, inventory or private analytics authority. Missing or
 unavailable services leave local search/analytics usable with explicit status.
 Merchant orders and analytics share a snapshot token across pages; a changed
 canonical block or local attempt population requires a refresh from page one.
+
+### HSM-R11 initial testnet shared-service boundary
+
+The production server uses a SHA-256-pinned operator manifest. Without a reviewed
+`commerceAdmission` manifest, product publication, listing plans, checkout and
+payment review are disabled; draft editing, existing-order readback, cancellation,
+refund and dispute recovery retain their existing authorities. The reviewed
+synthetic policy permits only synthetic ordinary, digital and creative goods,
+registered active merchant/controller/generation bindings, exact listing ID,
+item class, metadata commitment, asset reference, active policy/settlement adapter,
+and native $420. Real regulated products, real services, licences, securities,
+and unreviewed products are excluded. This is a conservative testnet policy,
+not a legal classification of a merchant or a real-world product.
+
+Manifest schema `420-commerce-synthetic-admission-v1` includes chainId, reviewed,
+policyDigest (lowercase SHA-256), requireCompliance, and reviewed entries
+(listingId, merchantId, controller, generation, category, metadataHash, assetRef,
+policyId, adapterId, reviewDigest, expiresAt in epoch milliseconds). Nonlocal
+configuration requires a separately approved 420Compliance binding; /api/v1/evaluate
+receives only policy/facts commitments scoped to the reviewed operation and finalized
+block. An unsigned ALLOW is an assessment only, never a signing or settlement grant.
+Independent authority provisioning and real policy facts remain necessary; absence,
+review-required, wrong digest and service outage deny new order/payment intent.
+
+`sharedServices.verify` is an optional approved v1 420Verify source evidence reader
+for Identity/Names contract address and runtime hash; it is not merchant KYC.
+Optional `identityNames.credentialId` and minimumTrust bind the specific active
+issuer credential to the merchant profile; names remain finalized forward/reverse
+profile claims, not transaction authorization. `sharedServices.notifications` is
+an approved private-delivery-v1 origin with opaque pre-provisioned routes bound to
+store, controller and generation. The separate external consent is disabled by
+default and must be explicitly renewed; local feed reads never enqueue delivery.
+Signed /deliver submits only a finalized scoped event commitment and approved opaque
+route to the existing private Notifications API. That service requires its own
+independent owner/consent/provenance authority and deterministic idempotency; an
+accepted pending receipt is not delivery. External credentials are server-only
+environment variables COMMERCE_COMPLIANCE_TOKEN and COMMERCE_NOTIFICATIONS_TOKEN.
+Run a dedicated Notifications delivery instance with tenant 420commerce and
+qualified independent authority. Live credentials/provider delivery, rechecks of
+consent before provider execution and testnet service publication remain external
+qualification gates. No external push is claimed by local tests.
+
+Swap, Rights, Token, Bridge and ResourceProtocol execution remain disabled; none
+can be authorized by a credential, name, search result, admission assessment or
+notification receipt. Pay/Market/Wallet retain canonical transaction authority.

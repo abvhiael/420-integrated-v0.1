@@ -437,15 +437,59 @@ export class CommerceService {
     integer(offset,0,Number.MAX_SAFE_INTEGER);integer(limit,1,100);
     const {store,source,merchant}=await this.access(actor,storeId,'publish');
     requireThat(wallet(merchant.controller)===wallet(actor),'forbidden',403);
+    const expectedHash=source.blockHash,expectedNumber=source.blockNumber;
     const where='FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=?';
     const count=this.db.get('SELECT COUNT(*) AS count '+where,storeId).count;
     const rows=this.db.all('SELECT a.attempt_id,a.order_id,a.listing_id,a.listing_revision,a.quantity,a.asset,a.total,a.expires_at '+where+' ORDER BY a.attempt_id LIMIT ? OFFSET ?',storeId,limit,offset);
     const items=[];
     for(const row of rows){
-      const status=await this.status(actor,row.attempt_id);
+      const status=await this.status(actor,row.attempt_id,source);
+      requireThat(status.provenance.blockHash===expectedHash&&status.provenance.blockNumber===expectedNumber,'analytics_snapshot_changed',503);
       items.push({...row,...status,canonical:true,merchantId:store.merchant_id});
     }
-    return {items,totalCount:count,nextOffset:offset+rows.length<count?offset+rows.length:null,source:'finalized_market_pay',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    requireThat(source.blockHash===expectedHash&&source.blockNumber===expectedNumber,'analytics_snapshot_changed',503);
+    return {items,offset,limit,totalCount:count,nextOffset:offset+rows.length<count?offset+rows.length:null,source:'finalized_market_pay',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+  }
+  async merchantOrderAction(actor,storeId,attemptId,input) {
+    keys(input,['action','expiresInSeconds','refundWindowSeconds','fulfillmentHash']);
+    actor=wallet(actor);
+    const {store,source,merchant}=await this.access(actor,storeId,'publish');
+    const row=this.db.get('SELECT a.* FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=? AND a.attempt_id=? AND a.network_id=?',storeId,objectID(attemptId),this.chainId);
+    requireThat(row,'not_found',404);
+    requireThat(wallet(merchant.controller)===actor&&row.seller===actor,'order_seller_mismatch',403);
+    const action=input.action;
+    requireThat(['createMerchantInvoice','recordFulfillment','cancelOrder'].includes(action),'invalid_order_action');
+    const status=await this.status(actor,attemptId,source);
+    const order=await source.order(row.order_id);
+    requireThat(Number(order.status)!==0&&wallet(order.seller)===actor,'order_action_ineligible',409);
+    const details={attemptId,orderId:row.order_id,merchantId:store.merchant_id,seller:actor,buyer:row.customer_scope,asset:row.asset,total:row.total,action};
+    if(action==='createMerchantInvoice'){
+      keys(input,['action','expiresInSeconds','refundWindowSeconds']);
+      integer(input.expiresInSeconds,3600,7*86400);integer(input.refundWindowSeconds,0,90*86400);
+      requireThat(status.state==='MERCHANT_INVOICE_PENDING'&&Number(order.status)===1&&row.asset===zeroAddress&&source.checkoutGraph&&source.nativeAcceptedAssetsHash,'invoice_not_eligible',409);
+      const invoiceId=bytes32(await source.invoiceId(row.order_id)),invoice=await source.invoice(invoiceId),paid=await source.invoicePaid(invoiceId);
+      requireThat(await source.guardedOrder(row.order_id,invoiceId,order)&&!invoice.active&&(!invoice.merchant||wallet(invoice.merchant)===zeroAddress)&&paid.amount==='0'&&!paid.closed&&await source.checkoutPayment(invoiceId)==='0x'+'0'.repeat(64),'invoice_not_eligible',409);
+      const assetsHash=bytes32(await source.nativeAcceptedAssetsHash()),zero='0x'+'0'.repeat(64);
+      const expiry=Math.max(Math.floor(this.now()/1000),source.blockTimestamp)+input.expiresInSeconds;
+      const terms=[store.merchant_id,actor,zero,'0x343230',row.total,expiry,expiry+input.refundWindowSeconds,0,1,false,0,assetsHash,zero,zero,true];
+      return this.plan(source,'InvoiceRegistry420',action,[invoiceId,terms],{...details,invoiceId,invoiceExpiresAt:expiry,refundUntil:expiry+input.refundWindowSeconds});
+    }
+    if(action==='recordFulfillment'){
+      keys(input,['action','fulfillmentHash']);const commitment=bytes32(input.fulfillmentHash);
+      requireThat(status.state==='PAID'&&status.paid===true&&status.refundAuthorizedBaseUnits==='0'&&Number(order.status)===2,'order_action_ineligible',409);
+      return this.plan(source,'OrderRegistry420',action,[row.order_id,commitment],{...details,fulfillmentHash:commitment});
+    }
+    keys(input,['action']);
+    requireThat(Number(order.status)===1&&['MERCHANT_INVOICE_PENDING','PAYMENT_SIGNATURE_REQUIRED'].includes(status.state)&&!status.paymentId,'order_action_ineligible',409);
+    const invoiceId=bytes32(await source.invoiceId(row.order_id));
+    requireThat(await source.guardedOrder(row.order_id,invoiceId,order)&&await source.checkoutPayment(invoiceId)==='0x'+'0'.repeat(64),'order_action_ineligible',409);
+    return this.plan(source,'OrderRegistry420',action,[row.order_id],details);
+  }
+  async merchantOrderDelivery(actor,storeId,attemptId) {
+    await this.access(actor,storeId,'delivery');
+    const row=this.db.get('SELECT 1 FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=? AND a.attempt_id=? AND a.network_id=?',storeId,objectID(attemptId),this.chainId);
+    requireThat(row,'not_found',404);
+    return this.readDelivery(actor,attemptId);
   }
   async merchantAnalytics(actor,storeId,{offset=0,limit=100}={}) {
     // Page-local ledger reconciled against finalized Market/Pay, with explicit

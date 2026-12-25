@@ -144,3 +144,33 @@ test('COM-6E supports page offsets beyond five thousand attempts',async t=>{
  assert.equal(end.totalCount,5001);assert.equal(end.totals.orders,1);
  assert.equal(end.nextOffset,null);assert.equal(end.partial,true);
 });
+
+test('HSM-R09 seller invoice intent is exact native Pay terms, immutable and guard-bound',async t=>{
+ const f=setup();t.after(()=>f.close());const {store,attempt,order}=await checkout(f);
+ f.db.run('UPDATE checkout_attempts SET asset=? WHERE attempt_id=?','0x'+'0'.repeat(40),attempt.attemptId);
+ order.paymentAsset='0x'+'0'.repeat(40);f.orders.set(attempt.orderId,order);f.source.nativeAcceptedAssetsHash=async()=>b32(700);
+ const input={action:'createMerchantInvoice',expiresInSeconds:3600,refundWindowSeconds:86400};
+ const plan=await f.service.merchantOrderAction(seller.address,store.store_id,attempt.attemptId,input);
+ assert.equal(plan.intent.contract,'InvoiceRegistry420');assert.equal(plan.intent.method,'createMerchantInvoice');assert.equal(plan.intent.args[0],b32(900));
+ assert.deepEqual(plan.intent.args[1],[b32(1),order.seller,b32(0),'0x343230','100',f.now()/1000+3600,f.now()/1000+90000,0,1,false,0,b32(700),b32(0),b32(0),true]);
+ assert.equal(order.status,'1');assert.equal(f.invoices.size,0);
+ await assert.rejects(()=>f.service.merchantOrderAction(attacker.address,store.store_id,attempt.attemptId,input),e=>e.code==='forbidden');
+ f.source.guardedOrder=async()=>false;await assert.rejects(()=>f.service.merchantOrderAction(seller.address,store.store_id,attempt.attemptId,input),e=>e.code==='invoice_not_eligible');
+ f.source.guardedOrder=async()=>true;f.invoices.set(b32(900),{active:true});await assert.rejects(()=>f.service.merchantOrderAction(seller.address,store.store_id,attempt.attemptId,input),e=>e.code==='invoice_not_eligible');
+});
+test('HSM-R09 merchant cancellation, fulfillment and private delivery are seller-scoped',async t=>{
+ const f=setup();t.after(()=>f.close());const {store,attempt,order}=await checkout(f);f.orders.set(attempt.orderId,order);
+ const cancel=await f.service.merchantOrderAction(seller.address,store.store_id,attempt.attemptId,{action:'cancelOrder'});
+ assert.equal(cancel.intent.method,'cancelOrder');assert.deepEqual(cancel.intent.args,[attempt.orderId]);
+ await assert.rejects(()=>f.service.merchantOrderAction(seller.address,store.store_id,attempt.attemptId,{action:'recordFulfillment',fulfillmentHash:b32(1)}),e=>e.code==='order_action_ineligible');
+ await f.service.putDelivery(buyer.address,attempt.attemptId,{address:'private',contact:'private'});
+ assert.equal((await f.service.merchantOrderDelivery(seller.address,store.store_id,attempt.attemptId)).address,'private');
+ await assert.rejects(()=>f.service.merchantOrderDelivery(attacker.address,store.store_id,attempt.attemptId),e=>e.code==='forbidden');
+ order.status='2';order.paymentRef=b32(901);
+ f.invoices.set(b32(900),{active:true,merchantId:b32(1),merchant:order.seller,amount:'100',currency:'0x343230',mode:'0',acceptance:'1',partialPayments:false,expiresAt:'0'});
+ f.payments.set(b32(901),{invoiceId:b32(900),payer:order.buyer,merchant:order.seller,settlementAsset:order.paymentAsset,settlementAmount:'100',receiptHash:b32(55),status:'5',refundedAmount:'0',tipAmount:'0'});
+ const plan=await f.service.merchantOrderAction(seller.address,store.store_id,attempt.attemptId,{action:'recordFulfillment',fulfillmentHash:b32(70)});
+ assert.deepEqual(plan.intent.args,[attempt.orderId,b32(70)]);assert.equal(order.status,'2');
+ await assert.rejects(()=>f.service.merchantOrderAction(seller.address,store.store_id,attempt.attemptId,{action:'cancelOrder'}),e=>e.code==='order_action_ineligible');
+ f.setController(attacker.address);await assert.rejects(()=>f.service.merchantOrderAction(attacker.address,store.store_id,attempt.attemptId,{action:'recordFulfillment',fulfillmentHash:b32(70)}),e=>e.code==='order_seller_mismatch');
+});

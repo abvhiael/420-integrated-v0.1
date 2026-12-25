@@ -68,12 +68,11 @@ function discard(v,d,n,rng){
 }
 function play(v,d,rng){
  const choices=v.legalCards;if(!choices.length)throw Error('no legal computer card');
- if(d==='easy')return randomChoice(choices,rng);
  const t=v.trump,seat=v.turn,nullo=v.contract==='nullo',isBidder=seat===v.bidder,ally=partner(seat),hard=d==='hard';
  const {voids,unseen}=hard?known(v,t):{voids:null,unseen:[]};
  const current=v.trick.length?trickWinner(v.trick,t,v.lead):-1;
  const last=v.trick.length===(v.inactive<0?3:2);
- const remaining=[];for(let i=1;i<=3-v.trick.length;i++){const s=(seat+i)%4;if(s!==v.inactive)remaining.push(s);}
+ const remaining=[];for(let i=1;remaining.length<(v.inactive<0?4:3)-v.trick.length-1&&i<=3;i++){const s=(seat+i)%4;if(s!==v.inactive)remaining.push(s);}
  const cost=c=>power(c,t)+(joker(c)?10:t!=='no-trump'&&suit(c,t)===t?5:0);
  const rate=x=>{
   const c=x.card,s=suit(c,t),lead=v.lead||x.nominate||s,winning=trickWinner([...v.trick,{seat,card:c,nominate:x.nominate}],t,lead)===seat,p=cost(c),trump=t!=='no-trump'&&s===t;
@@ -108,7 +107,7 @@ function play(v,d,rng){
   }
   return value;
  };
- return sorted(choices,rate)[0];
+ const ranked=sorted(choices,rate);return d==='easy'?randomChoice(ranked.slice(0,Math.min(3,ranked.length)),rng):ranked[0];
 }
 export function chooseComputerCommand(v,d='medium',rng=Math.random){
  check(v,d);const base={version:v.version,seat:v.turn};

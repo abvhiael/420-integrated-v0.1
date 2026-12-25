@@ -59,7 +59,8 @@ var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations
 func migrationDigest(path string)(string,[]byte,error){
  b,e:=assets.ReadFile(path);return fmt.Sprintf("%x",sha256.Sum256(b)),b,e
 }
-func Migrate(ctx context.Context,db *sql.DB)error{
+func Migrate(ctx context.Context,db *sql.DB)error{return migrateSchema(ctx,db,migrationFiles)}
+func migrateSchema(ctx context.Context,db *sql.DB,files []string)error{
  if e:=ownDB(ctx,db);e!=nil{return e}
  if e:=gateway.Migrate(ctx,db);e!=nil{return e}
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
@@ -68,8 +69,8 @@ func Migrate(ctx context.Context,db *sql.DB)error{
  CREATE TABLE IF NOT EXISTS shutterbud.schema_versions(version integer PRIMARY KEY CHECK(version>0),sha256 text NOT NULL CHECK(sha256 ~ '^[0-9a-f]{64}$'
 ),applied_at timestamptz NOT NULL DEFAULT clock_timestamp())`);e!=nil{return e}
  var count,max int
- if e=tx.QueryRowContext(ctx,"SELECT count(*),COALESCE(max(version),0) FROM shutterbud.schema_versions").Scan(&count,&max);e!=nil{return e};if count!=max||max>len(migrationFiles){return ErrInvalid}
- for i,path:=range migrationFiles{
+ if e=tx.QueryRowContext(ctx,"SELECT count(*),COALESCE(max(version),0) FROM shutterbud.schema_versions").Scan(&count,&max);e!=nil{return e};if count!=max||max>len(files){return ErrInvalid}
+ for i,path:=range files{
   hash,body,e:=migrationDigest(path);if e!=nil{return e}
   if i<max{var stored string;if e=tx.QueryRowContext(ctx,"SELECT sha256 FROM shutterbud.schema_versions WHERE version=$1",i+1).Scan(&stored);e!=nil{return e};if stored!=hash{return ErrInvalid};continue}
   if _,e=tx.ExecContext(ctx,string(body));e!=nil{return e}

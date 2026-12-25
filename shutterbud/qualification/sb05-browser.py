@@ -1,5 +1,5 @@
 """SB-05: real scoped 420ID sessions, restricted HTTP backend and PostgreSQL in Chromium."""
-import json, os, struct, zlib
+import json, os, struct, zlib, subprocess, re
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -83,6 +83,47 @@ def main():
                 assert b.locator("html").evaluate("(e)=>e.scrollWidth<=e.clientWidth"),metrics
                 assert not metrics["overflowControls"] and not metrics["gridOverflow"],metrics
                 layouts.append(metrics)
+            # Populate a real 60-photo fixture after authenticated profile creation;
+            # no fake browser response or synthetic DOM is used.
+            if os.getenv("SB20_GALLERY_FIXTURE")=="1":
+                handle=os.environ["SB05_BROWSER_HANDLE_A"]
+                assert re.fullmatch(r"[a-z0-9_]{3,30}",handle)
+                dsn=os.environ["SB03_OPERATOR_DSN"]
+                assert dsn=="postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable"
+                raw=png(40).hex()
+                sql=f"""BEGIN;
+                CREATE TEMP TABLE sb20_fixture AS SELECT gen_random_uuid() id,n,subject FROM shutterbud.profiles CROSS JOIN generate_series(1,60) n WHERE handle='{handle}';
+                INSERT INTO shutterbud.posts(id,owner,state,audience,caption,published_at) SELECT id,subject,'published','public','Gallery fixture',clock_timestamp() FROM sb20_fixture;
+                INSERT INTO shutterbud.post_images(post_id,slot,content,alt) SELECT id,1,decode('{raw}','hex'),'Gallery fixture' FROM sb20_fixture;
+                INSERT INTO shutterbud.galleries(id,owner,kind,title,audience) SELECT 'b0200000-0000-4000-8000-000000004444',subject,'contact-sheet','SB20 pagination fixture','public' FROM sb20_fixture LIMIT 1;
+                INSERT INTO shutterbud.gallery_posts(gallery_id,post_id,position) SELECT 'b0200000-0000-4000-8000-000000004444',id,n FROM sb20_fixture;
+                COMMIT;"""
+                subprocess.run(["psql",dsn,"-v","ON_ERROR_STOP=1","-q"],input=sql,text=True,check=True)
+                b.locator("#publication-mode").select_option("galleries")
+                b.locator("#publication-refresh").click()
+                row=b.locator("#publication-list .network-row").filter(has_text="SB20 pagination fixture")
+                expect(row).to_have_count(1)
+                row.get_by_role("button",name="Open",exact=True).click()
+                detail=b.locator("#publication-detail")
+                expect(detail.locator("img")).to_have_count(25)
+                expect(detail.locator("img").first).to_have_attribute("loading","lazy")
+                seen=set(detail.locator("img").evaluate_all("(xs)=>xs.map(x=>x.src)"))
+                for expected in (25,10):
+                    detail.get_by_role("button",name="Next photographs").click()
+                    expect(detail.locator("img")).to_have_count(expected)
+                    b.wait_for_function("prev=>!prev.includes(document.querySelector('#publication-detail img')?.src)",arg=list(seen))
+                    page=set(detail.locator("img").evaluate_all("(xs)=>xs.map(x=>x.src)"))
+                    assert not seen.intersection(page)
+                    seen.update(page)
+                assert len(seen)==60
+                expect(detail.get_by_role("button",name="Next photographs")).to_have_count(0)
+                for width in (320,390,768,1440):
+                    b.set_viewport_size({"width":width,"height":844})
+                    assert b.locator("html").evaluate("(e)=>e.scrollWidth<=e.clientWidth"),width
+                detail.get_by_role("button",name="First page").click()
+                expect(detail.locator("img")).to_have_count(25)
+                (OUT/"gallery-pagination.json").write_text(json.dumps({"photos":60,"pages":[25,25,10],"widths":[320,390,768,1440],"distinct":len(seen),"lazy":True},indent=2)+"\n")
+                print("SB20 actual authenticated gallery pagination PASS")
             (OUT/"layout.json").write_text(json.dumps(layouts,indent=2)+"\n")
             assert not errors,errors
             ca.close();cb.close()

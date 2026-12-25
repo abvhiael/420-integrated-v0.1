@@ -102,3 +102,19 @@ func TestSB20RestoredDatabase(t *testing.T){
  if _,e=db.Exec("DELETE FROM shutterbud.publication_commands");e==nil{t.Fatal("restore widened grants")}
  t.Log("SB20 restored runtime, durable publication ledger, media and gallery inventory PASS")
 }
+
+func TestSB20PrepareUpgrade(t *testing.T){
+ ctx:=context.Background();db,e:=sql.Open("postgres",os.Getenv("SB03_OPERATOR_DSN"));if e!=nil{t.Fatal(e)};defer db.Close()
+ if e=migrateSchema(ctx,db,migrationFiles[:14]);e!=nil{t.Fatal(e)}
+ if _,e=db.Exec("INSERT INTO shutterbud.profiles(subject,handle,display_name) VALUES($1,'sb20_upgrade','pre-upgrade sentinel')",sb20ID(999));e!=nil{t.Fatal(e)}
+ var n int;if e=db.QueryRow("SELECT max(version) FROM shutterbud.schema_versions").Scan(&n);e!=nil||n!=14{t.Fatal("migration baseline",n,e)}
+}
+func TestSB20Upgrade(t *testing.T){
+ ctx:=context.Background();admin,db:=sb20DB(t)
+ var s string;if e:=admin.QueryRow("SELECT display_name FROM shutterbud.profiles WHERE subject=$1",sb20ID(999)).Scan(&s);e!=nil||s!="pre-upgrade sentinel"{t.Fatal("migration lost previous data",s,e)}
+ if e:=Ready(ctx,db);e!=nil{t.Fatal(e)}
+ // A prior release must reject an upgraded schema rather than quietly
+ // opening it with incompatible assumptions.
+ if e:=migrateSchema(ctx,admin,migrationFiles[:14]);e==nil{t.Fatal("unsafe implicit downgrade")}
+ var n int;if e:=admin.QueryRow("SELECT max(version) FROM shutterbud.schema_versions").Scan(&n);e!=nil||n!=15{t.Fatal("migration upgrade",n,e)}
+}

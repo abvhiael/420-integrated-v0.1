@@ -84,6 +84,8 @@ func publishingReady(ctx context.Context,db *sql.DB)error{
  AND NOT has_column_privilege(current_user,'shutterbud.post_images','post_id','UPDATE')
  AND NOT has_column_privilege(current_user,'shutterbud.collaborators','actor','UPDATE')
  AND has_column_privilege(current_user,'shutterbud.posts','revision','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.posts','schedule_attempts','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.posts','schedule_retry_at','UPDATE')
  AND has_function_privilege(current_user,'shutterbud.post_visible(uuid,text)','EXECUTE') AND has_function_privilege(current_user,'shutterbud.gallery_visible(uuid,text)','EXECUTE')`).Scan(&ok);if e!=nil{return e};if !ok{return ErrInvalid};return nil
 }
 type postState struct{Owner,State string;Revision int64}

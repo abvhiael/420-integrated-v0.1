@@ -1,0 +1,12 @@
+{
+  "archive_run": 51867319890,
+  "artifact": 17875819654,
+  "failed": 0,
+  "job": 160325274998,
+  "qualified_sha": "1a83e3f5bac5f327f82d17c692d787bc5b5b445c",
+  "run": 51857734177,
+  "scope": "Local single-writer SQLite; no application reruns, contracts or browser execution.",
+  "sha256": "51c1458c9819f9d0f7c842c74e60e4bd516a8bf61bbb843ebb002bc83c14c0eb",
+  "skipped": 0,
+  "tests": 6
+}

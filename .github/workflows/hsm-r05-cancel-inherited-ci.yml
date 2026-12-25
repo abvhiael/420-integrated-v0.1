@@ -1,0 +1,40 @@
+name: HSM-R05 cancel inherited unrelated CI
+on:
+  push:
+    branches: [ops/hsm-r05-cancel-inherited-517016]
+    paths: ['.github/workflows/hsm-r05-cancel-inherited-ci.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TARGET_HEAD: cef77283b9fbf4939d80b73fca27aac6db7d5c78
+    steps:
+      - name: Cancel only identified unrelated game jobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = "abvhiael/420-integrated-v0.1"
+          for id in 51701652720 51701652654 51701652771 51701652668 51701652609 51701652597 51701652596 51701652645 51701652663 51701652836; do
+            run=$(gh api "repos/$GH_REPO/actions/runs/$id")
+            test "$(jq -r .head_sha <<< "$run")" = "$TARGET_HEAD"
+            name=$(jq -r .name <<< "$run")
+            case "$name" in
+              "BC-1."*|"BC-2."*) ;;
+              *) echo "Refusing unexpected workflow $name"; exit 1;;
+            esac
+            status=$(jq -r .status <<< "$run")
+            if [[ "$status" != completed ]]; then
+              gh api --method POST "repos/$GH_REPO/actions/runs/$id/cancel" >/dev/null || {
+                test "$(gh api "repos/$GH_REPO/actions/runs/$id" --jq .status)" = completed
+              }
+              echo "Cancellation requested: $id $name"
+            else
+              echo "Already completed: $id $name"
+            fi
+          done

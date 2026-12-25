@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeCart,getPublicProduct,reviewedOrder,receiptLabel} from '../public-core.js';
+import {normalizeCart,getPublicProduct,reviewedOrder,receiptLabel,restoreCart,pendingKey} from '../public-core.js';
 const store='a'.repeat(64),other='b'.repeat(64),listing='0x'+'c'.repeat(64);
 test('cart cannot cross tenant boundaries or accept duplicate listing',()=>{
  let cart=normalizeCart([],{listingId:listing,revision:2,quantity:3,sku:'Test'},store);
@@ -27,4 +27,13 @@ test('order terms require nonreserved, nonpayable exact chain plan',()=>{
 test('paid receipts require finalized canonical status',()=>{
  assert.equal(receiptLabel({state:'PAID',paid:true,provenance:{finalized:true}}),'Canonical payment confirmed');
  for(const status of [{state:'PAID',paid:false},{state:'CREATED',paid:true},{state:'PAID',paid:true,provenance:{finalized:false}}])assert.equal(receiptLabel(status),'Payment not confirmed');
+});
+
+test('HSM-R08 cart restoration validates scope, duplicate IDs and version',()=>{
+ const lines=normalizeCart([],{listingId:listing,revision:1,quantity:1,sku:'test'},store);
+ const valid={lines,clientId:'d'.repeat(64),cartId:'e'.repeat(64),version:1,prepared:true};
+ assert.deepEqual(restoreCart(JSON.stringify(valid)),valid);
+ assert.equal(restoreCart(JSON.stringify({...valid,lines:[...lines,...lines]})),null);
+ assert.equal(restoreCart(JSON.stringify({...valid,version:0})),null);
+ assert.notEqual(pendingKey('420','0x'+'1'.repeat(40),'a'.repeat(64),'payment'),pendingKey('420','0x'+'2'.repeat(40),'a'.repeat(64),'payment'));
 });

@@ -15,6 +15,7 @@ export interface CommerceStore420 { store_id: string; slug: string; theme_id: st
 export interface CommerceCartLine420 { listingId: string; revision: number; quantity: string }
 export interface CommerceOrderPlan420 {
   attemptId: string; orderId: string; state: string; expiresAt: number; paymentAllowed: false; reserved: false;
+  buyer?: string;
   intent: { chainId: string; target: string; method: 'createOrder'; args: readonly unknown[]; requiresWalletAuthorization: true; canonicalAuthority: false };
 }
 export interface CommerceTransactionPlan420 {
@@ -111,10 +112,10 @@ export function createCommerceSdk420(input: {
     schema: COMMERCE_API_SCHEMA_420,
     storefronts: (filters: { query?: string; offset?: number; limit?: number } = {}) => read<CommercePage420<CommerceStore420>>('/v1/storefronts' + query(filters)),
     storefront: (slug: string) => { if (!/^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/.test(slug)) throw new CommerceApiError420('invalid_slug', 0); return read<CommerceStore420>(`/v1/storefronts/${slug}`); },
-    search: (filters: { query?: string; offset?: number; limit?: number; storeId?: string; category?: string } = {}) => read<CommercePage420<CommerceProduct420>>('/v1/search' + query(filters)),
+    search: (filters: { query?: string; offset?: number; limit?: number; storeId?: string; category?: string; sort?: 'default'|'name'|'name-desc' } = {}) => read<CommercePage420<CommerceProduct420>>('/v1/search' + query(filters)),
     product: (productId: string) => read<CommercePage420<CommerceProduct420>>(`/v1/products/${objectId(productId)}`),
     categories: () => read<{ items: { category_id: string; slug: string; parent_id: string | null; sort_order: number }[]; authoritative: false }>('/v1/categories'),
-    availability: (productId: string) => read<{ listingId: string; revision: number; available: string; reservationRequired: true; authority: 'Market.InventoryReservation420'; provenance: { chainId: string; blockHash: string; blockNumber: number; finalized: true } }>(`/v1/products/${objectId(productId)}/availability`),
+    availability: (productId: string,variantId?:string) => read<{ listingId: string; revision: number; available: string; reservationRequired: true; authority: 'Market.InventoryReservation420'; provenance: { chainId: string; blockHash: string; blockNumber: number; finalized: true } }>(`/v1/products/${objectId(productId)}/availability`+query({variantId:variantId?objectId(variantId):undefined})),
     createStore: (merchantId: string, slug: string) => signed<CommerceStore420>('POST', '/v1/merchant/storefronts', { merchantId, slug }),
     merchantIdentity: (merchantId: string) => { if (!/^0x[0-9a-f]{64}$/.test(merchantId)) throw new CommerceApiError420('invalid_id', 0); return signed<{registered: boolean; merchant: Record<string, unknown>; store: Record<string, unknown> | null; display?: {identity:{status:string};names:{status:string}} | null}>('GET', `/v1/merchant/identity/${merchantId}`); },
     registrationPlan: async (change: {merchantId: string; profileId: string; metadataHash: string; payout: string}) => {
@@ -164,7 +165,12 @@ export function createCommerceSdk420(input: {
     saveProduct: (storeId: string, change: { id?: string; version?: number; sku: string; description: string; media: string[]; category?: string; listingId?: string; revision?: number; publishState: 'draft' | 'published' }) => signed('POST', merchantPath(storeId) + '/products', change),
     variant: (storeId: string, productId: string, change: { id?: string; version?: number; options: Record<string, string>; sku: string; listingId?: string }) => signed('POST', merchantPath(storeId) + `/products/${objectId(productId)}/variants`, change),
     upload: (storeId: string, bytes: Uint8Array, mime: 'image/png' | 'image/jpeg' | 'image/webp') => signed<{ objectId: string; contentHash: string; contentType: 'image/png' }>('POST', merchantPath(storeId) + '/media', bytes, mime),
-    cart: (change: { id?: string; version?: number; storeId: string; lines: CommerceCartLine420[] }) => signed<{ cart_id: string; version: number; reserved: false }>('POST', '/v1/carts', change),
+    cart: (change: { id?: string; version?: number; clientId?: string; storeId: string; lines: CommerceCartLine420[] }) => signed<{ cart_id: string; version: number; reserved: false }>('POST', '/v1/carts', change),
+    customerCarts: () => signed<{items:Array<{cart_id:string;version:number;store_id:string;lines:CommerceCartLine420[];prepared:boolean;reserved:false}>;authoritative:false}>('GET','/v1/carts'),
+    customerCart: (cartId:string) => signed<{cart_id:string;version:number;store_id:string;lines:CommerceCartLine420[];prepared:boolean;reserved:false}>('GET','/v1/carts/'+objectId(cartId)),
+    customerOrders: (offset=0,limit=20) => signed<{items:Array<{attemptId:string;orderId:string;expiresAt:number;cartId:string}>;nextOffset:number|null;authoritative:false}>('GET','/v1/checkout/history'+query({offset,limit})),
+    resumeCustomerOrder: (attemptId:string) => signed<CommerceOrderPlan420>('POST','/v1/checkout/'+objectId(attemptId)+'/resume',{}),
+    customerOrderAction: (attemptId:string,action:'cancelOrder'|'completeOrder') => signed<{attemptId:string;orderId:string;buyer:string;action:string;expiresAt:number;intent:CommerceTransactionPlan420['intent']}>('POST','/v1/checkout/'+objectId(attemptId)+'/action',{action}),
     prepareCheckout: async (cartId: string, cartVersion: number, idempotencyKey: string) => {
       const contract = input.host?.contract('OrderRegistry420');
       if (!contract || contract.verified !== true || !/^0x[0-9a-fA-F]{40}$/.test(contract.address) || !contract.version || input.host?.network.chainIdDecimal !== input.chainId) throw new CommerceApiError420('canonical_market_unavailable', 0);

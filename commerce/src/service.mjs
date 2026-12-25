@@ -270,16 +270,27 @@ export class CommerceService {
       this.db.audit('approved-configuration',null,'taxonomy_reconcile',hash(JSON.stringify(items)),this.now());
     });
   }
-  async availability(productId) {
+  async availability(productId,variantId=null) {
     const row=this.db.get("SELECT p.* FROM products p JOIN stores s ON s.store_id=p.store_id WHERE p.product_id=? AND p.publish_state='published' AND s.status='published'",objectID(productId));requireThat(row,'not_found',404);
-    const source=await this.source(),merchant=await source.merchant(this.store(row.store_id).merchant_id),listing=await source.listing(row.canonical_listing_id);
-    requireThat(merchant.active&&listing&&listing.active&&wallet(listing.seller)===wallet(merchant.controller)&&Number(listing.revision)===row.listing_revision&&listing.metadataHash===row.metadata_hash&&listing.policyActive&&listing.adapterActive&&(listing.expiresAt==='0'||BigInt(listing.expiresAt)>BigInt(Math.floor(this.now()/1000))),'listing_unavailable',409);
-    return {listingId:row.canonical_listing_id,revision:row.listing_revision,available:listing.available,inventory:listing.inventory??null,reservationRequired:true,authority:'Market.InventoryReservation420',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    const variant=variantId?this.db.get('SELECT canonical_listing_id FROM product_variants WHERE product_id=? AND variant_id=?',row.product_id,objectID(variantId)):null;
+    if(variantId)requireThat(variant?.canonical_listing_id,'not_found',404);
+    const listingId=variant?.canonical_listing_id??row.canonical_listing_id;
+    const source=await this.source(),merchant=await source.merchant(this.store(row.store_id).merchant_id),listing=await source.listing(listingId);
+    requireThat(merchant.active&&listing&&listing.active&&wallet(listing.seller)===wallet(merchant.controller)&&(variant?Number(listing.revision)>0:Number(listing.revision)===row.listing_revision)&&listing.metadataHash===row.metadata_hash&&listing.policyActive&&listing.adapterActive&&(listing.expiresAt==='0'||BigInt(listing.expiresAt)>BigInt(Math.floor(this.now()/1000))),'listing_unavailable',409);
+    return {listingId,revision:Number(listing.revision),available:listing.available,inventory:listing.inventory??null,reservationRequired:true,authority:'Market.InventoryReservation420',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }
-  search({query='',storeId=null,category=null,offset=0,limit=20,productId=null}={}) {
+  search({query='',storeId=null,category=null,offset=0,limit=20,productId=null,sort='default'}={}) {
     text(query,120); integer(offset,0,100000); integer(limit,1,100); if(storeId)objectID(storeId); if(category)objectID(category); if(productId)objectID(productId);
-    const rows=this.db.all("SELECT p.product_id,p.store_id,p.sku,p.description,p.media_manifest,p.canonical_listing_id,p.listing_revision,p.metadata_hash,c.payload,c.block_number,c.block_hash,c.finalized FROM products p JOIN stores s ON s.store_id=p.store_id LEFT JOIN catalogue_projection c ON c.listing_id=p.canonical_listing_id WHERE p.publish_state='published' AND s.status='published' AND (? IS NULL OR p.store_id=?) AND (? IS NULL OR p.category_id=?) AND (? IS NULL OR p.product_id=?) AND instr(lower(p.sku||' '||p.description),lower(?))>0 ORDER BY p.product_id LIMIT ? OFFSET ?",storeId,storeId,category,category,productId,productId,query,limit+1,offset);
-    const items=rows.map(row => { const {payload,...publicData}=row,listing=payload?JSON.parse(payload):null; return {...publicData,media:JSON.parse(row.media_manifest),listing:listing&&listing.metadataHash===row.metadata_hash&&Number(listing.revision)===row.listing_revision?listing:null,availability:'canonical_reservation_required',authoritative:false}; });
+    requireThat(['default','name','name-desc'].includes(sort),'invalid_sort');
+    const sortSql={default:'p.product_id',name:'p.sku COLLATE NOCASE ASC,p.product_id', 'name-desc':'p.sku COLLATE NOCASE DESC,p.product_id'}[sort];
+    const rows=this.db.all("SELECT p.product_id,p.store_id,p.sku,p.description,p.media_manifest,p.canonical_listing_id,p.listing_revision,p.metadata_hash,c.payload,c.block_number,c.block_hash,c.finalized FROM products p JOIN stores s ON s.store_id=p.store_id JOIN store_releases r ON r.store_id=s.store_id AND r.version=(SELECT MAX(version) FROM store_releases WHERE store_id=s.store_id) LEFT JOIN catalogue_projection c ON c.listing_id=p.canonical_listing_id WHERE p.publish_state='published' AND s.status='published' AND (? IS NULL OR p.store_id=?) AND (? IS NULL OR EXISTS (SELECT 1 FROM json_each(r.categories) k WHERE json_extract(k.value,'$.category_id')=p.category_id AND (json_extract(k.value,'$.category_id')=? OR json_extract(k.value,'$.global_taxonomy_id')=?))) AND (? IS NULL OR p.product_id=?) AND instr(lower(p.sku||' '||p.description),lower(?))>0 ORDER BY "+sortSql+" LIMIT ? OFFSET ?",storeId,storeId,category,category,category,productId,productId,query,limit+1,offset);
+    const items=rows.map(row => {
+      const {payload,...publicData}=row,listing=payload?JSON.parse(payload):null;
+      const variants=this.db.all('SELECT v.variant_id,v.variant_sku,v.option_json,v.canonical_listing_id,c.payload,c.finalized FROM product_variants v JOIN catalogue_projection c ON c.listing_id=v.canonical_listing_id WHERE v.product_id=? AND c.finalized=1 ORDER BY v.variant_sku LIMIT 100',row.product_id).flatMap(v=>{
+        const projected=JSON.parse(v.payload);return projected.active!==false&&projected.metadataHash===row.metadata_hash&&Number(projected.revision)>0?[{variant_id:v.variant_id,sku:v.variant_sku,options:JSON.parse(v.option_json),listingId:v.canonical_listing_id,revision:Number(projected.revision),listing:projected}]:[];
+      });
+      return {...publicData,media:JSON.parse(row.media_manifest),variants,listing:listing&&row.finalized===1&&listing.active!==false&&listing.metadataHash===row.metadata_hash&&Number(listing.revision)===row.listing_revision?listing:null,availability:'canonical_reservation_required',authoritative:false};
+    });
     return this.page(items,offset,limit);
   }
   async draft(actor,storeId) {
@@ -297,29 +308,39 @@ export class CommerceService {
     return {objectId:mediaId,contentType:row.content_type,dataBase64:Buffer.from(row.content).toString('base64')};
   }
   cart(actor,input) {
-    keys(input,['id','version','storeId','lines']); actor=wallet(actor); const store=this.store(input.storeId); requireThat(store.status==='published','store_unpublished');
+    keys(input,['id','version','storeId','lines','clientId']); actor=wallet(actor); const store=this.store(input.storeId); requireThat(store.status==='published','store_unpublished');
     requireThat(Array.isArray(input.lines)&&input.lines.length>0&&input.lines.length<=20,'cart_lines');
     const seen=new Set(); for(const line of input.lines) {keys(line,['listingId','revision','quantity']); bytes32(line.listingId); integer(line.revision,1,2**32-1); quantity(line.quantity); requireThat(!seen.has(line.listingId),'duplicate_cart_line'); seen.add(line.listingId); requireThat(this.db.get("SELECT 1 FROM products WHERE store_id=? AND canonical_listing_id=? AND listing_revision=? AND publish_state='published' UNION SELECT 1 FROM product_variants v JOIN products p ON p.product_id=v.product_id WHERE p.store_id=? AND v.canonical_listing_id=? AND p.publish_state='published'",input.storeId,line.listingId,line.revision,input.storeId,line.listingId),'cart_tenant'); }
-    const cartId=input.id?objectID(input.id):id();
+    requireThat(!(input.id&&input.clientId),'cart_identity');
+    const cartId=input.id?objectID(input.id):input.clientId?hash(JSON.stringify([actor,this.chainId,objectID(input.clientId)])):id();
     return this.mutate(actor,input.storeId,'cart',cartId,() => {
       if(input.id) { version(input.version); requireThat(this.db.run('UPDATE cart_sessions SET expires_at=?,version=version+1 WHERE cart_id=? AND customer_scope=? AND store_id=? AND version=? AND expires_at>?',this.now()+1800000,cartId,actor,input.storeId,input.version,this.now()).changes===1,'cart_conflict',409); this.db.run('DELETE FROM cart_lines WHERE cart_id=?',cartId); }
-      else { requireThat(this.db.get('SELECT COUNT(*) AS n FROM cart_sessions WHERE customer_scope=? AND expires_at>?',actor,this.now()).n<20,'cart_quota',429); this.db.run('INSERT INTO cart_sessions VALUES(?,?,?,?,1)',cartId,actor,input.storeId,this.now()+1800000); }
+      else { const prior=this.db.get('SELECT * FROM cart_sessions WHERE cart_id=?',cartId);if(prior){requireThat(prior.customer_scope===actor&&prior.store_id===input.storeId&&prior.expires_at>this.now(),'cart_conflict',409);const current=this.cartView(prior);requireThat(JSON.stringify(current.lines)===JSON.stringify(input.lines.map(({listingId,revision,quantity})=>({listingId,revision,quantity})).sort((a,b)=>a.listingId.localeCompare(b.listingId))),'cart_conflict',409);return current;} requireThat(this.db.get('SELECT COUNT(*) AS n FROM cart_sessions WHERE customer_scope=? AND expires_at>?',actor,this.now()).n<20,'cart_quota',429); this.db.run('INSERT INTO cart_sessions VALUES(?,?,?,?,1)',cartId,actor,input.storeId,this.now()+1800000); }
       for(const line of input.lines)this.db.run('INSERT INTO cart_lines VALUES(?,?,?,?)',cartId,line.listingId,line.revision,line.quantity);
       return {...this.db.get('SELECT * FROM cart_sessions WHERE cart_id=?',cartId),lines:input.lines,reserved:false};
     });
   }
   ownCart(actor,cartId) { const cart=this.db.get('SELECT * FROM cart_sessions WHERE cart_id=? AND customer_scope=? AND expires_at>?',objectID(cartId),wallet(actor),this.now()); requireThat(cart,'cart_unavailable',404); return cart; }
+  cartView(cart) {const lines=this.db.all('SELECT * FROM cart_lines WHERE cart_id=? ORDER BY listing_id',cart.cart_id);const requestHash=hash(JSON.stringify({cartVersion:cart.version,lines}));const prepared=Boolean(this.db.get('SELECT 1 FROM checkout_attempts WHERE cart_id=? AND customer_scope=? AND network_id=? AND request_hash=?',cart.cart_id,cart.customer_scope,this.chainId,requestHash));return {...cart,lines:lines.map(l=>({listingId:l.listing_id,revision:l.requested_revision,quantity:l.quantity})),prepared,reserved:false};}
+  customerCarts(actor) {actor=wallet(actor);return {items:this.db.all("SELECT c.* FROM cart_sessions c JOIN stores s ON s.store_id=c.store_id WHERE c.customer_scope=? AND c.expires_at>? AND s.status='published' ORDER BY c.rowid DESC LIMIT 20",actor,this.now()).map(c=>this.cartView(c)),authoritative:false};}
+  customerCart(actor,cartId) {return this.cartView(this.ownCart(actor,cartId));}
+  customerOrders(actor,{offset=0,limit=20}={}) {
+    actor=wallet(actor);integer(offset,0,100000);integer(limit,1,50);
+    const rows=this.db.all('SELECT attempt_id,order_id,expires_at,cart_id FROM checkout_attempts WHERE customer_scope=? AND network_id=? ORDER BY rowid DESC LIMIT ? OFFSET ?',actor,this.chainId,limit+1,offset);
+    return {items:rows.slice(0,limit).map(r=>({attemptId:r.attempt_id,orderId:r.order_id,expiresAt:r.expires_at,cartId:r.cart_id})),nextOffset:rows.length>limit?offset+limit:null,authoritative:false};
+  }
   async prepare(actor,input) {
     keys(input,['cartId','cartVersion','idempotencyKey']); actor=wallet(actor); version(input.cartVersion); requireThat(typeof input.idempotencyKey==='string'&&/^[a-zA-Z0-9_-]{16,100}$/.test(input.idempotencyKey),'idempotency_key');
     const cart=this.ownCart(actor,input.cartId),store=this.store(cart.store_id); requireThat(cart.version===input.cartVersion&&store.status==='published','cart_conflict',409);
     const source=await this.source(),merchant=await source.merchant(store.merchant_id); requireThat(merchant.active,'inactive_merchant',403);
-    const lines=this.db.all('SELECT * FROM cart_lines WHERE cart_id=?',cart.cart_id);
+    const lines=this.db.all('SELECT * FROM cart_lines WHERE cart_id=? ORDER BY listing_id',cart.cart_id);
     // Each Market order binds one listing. Multi-line cart orchestration is an
     // explicit list of separately authorized orders, never a synthetic order.
     const requestHash=hash(JSON.stringify({cartVersion:cart.version,lines}));
     const previous=()=>this.db.all('SELECT * FROM checkout_attempts WHERE customer_scope=? AND merchant_id=? AND network_id=? AND substr(idempotency_key,1,?)=?',actor,store.merchant_id,this.chainId,input.idempotencyKey.length+1,input.idempotencyKey+':');
+    const sameCart=()=>this.db.all('SELECT * FROM checkout_attempts WHERE cart_id=? AND customer_scope=? AND network_id=? AND request_hash=? ORDER BY listing_id',cart.cart_id,actor,this.chainId,requestHash);
     const old=previous();
-    if(old.length) requireThat(old.length===lines.length&&old.every(a=>a.request_hash===requestHash&&a.expires_at>this.now()),'idempotency_conflict',409);
+    if(old.length) requireThat(old.length===lines.length&&old.every(a=>a.cart_id===cart.cart_id&&a.request_hash===requestHash&&a.expires_at>this.now()),'idempotency_conflict',409);
     const attempts=[];
     for(const line of lines) {
       const listing=await source.listing(line.listing_id);
@@ -328,20 +349,43 @@ export class CommerceService {
       const total=BigInt(listing.unitPrice)*BigInt(line.quantity); requireThat(total<2n**256n,'amount_overflow');
       attempts.push({attempt_id:id(),cart_id:cart.cart_id,customer_scope:actor,merchant_id:store.merchant_id,network_id:this.chainId,order_id:'0x'+id(),listing_id:line.listing_id,listing_revision:line.requested_revision,quantity:line.quantity,seller:wallet(listing.seller),asset:wallet(listing.quoteAsset),total:total.toString(),payment_id:null,quote_id:null,idempotency_key:input.idempotencyKey+':'+line.listing_id,request_hash:requestHash,state:'ORDER_SIGNATURE_REQUIRED',expires_at:this.now()+120000});
     }
-    const reused=old.length?old:previous();
-    if(reused.length) { requireThat(reused.length===lines.length&&reused.every(a=>a.request_hash===requestHash&&a.expires_at>this.now()),'idempotency_conflict',409);return {attempts:reused.map(a=>this.orderPlan(source,a)),paid:false}; }
+    const keyed=old.length?old:previous();
+    if(keyed.length)requireThat(keyed.every(a=>a.cart_id===cart.cart_id&&a.request_hash===requestHash),'idempotency_conflict',409);
+    const reused=keyed.length?keyed:sameCart();
+    if(reused.length) { requireThat(reused.length===lines.length&&reused.every(a=>a.request_hash===requestHash&&a.expires_at>this.now()),'idempotency_conflict',409);for(const a of reused)requireThat(Number((await source.order(a.order_id)).status)===0,'checkout_already_started',409);return {attempts:reused.map(a=>this.orderPlan(source,a)),paid:false}; }
     this.mutate(actor,store.store_id,'checkout_prepare',cart.cart_id,()=>{
+      requireThat(!sameCart().length,'cart_conflict',409);
       requireThat(this.db.get('SELECT version FROM cart_sessions WHERE cart_id=?',cart.cart_id).version===cart.version,'cart_conflict',409);
       for(const a of attempts) this.db.run('INSERT INTO checkout_attempts VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',...Object.values(a));
     });
     return {attempts:attempts.map(a=>this.orderPlan(source,a)),paid:false};
   }
-  orderPlan(source,a) { return {attemptId:a.attempt_id,orderId:a.order_id,state:a.state,expiresAt:a.expires_at,paymentAllowed:false,reserved:false,intent:source.intent('createOrder',[a.order_id,a.listing_id,a.listing_revision,a.quantity,a.asset,a.total])}; }
+  orderPlan(source,a) { return {attemptId:a.attempt_id,orderId:a.order_id,buyer:a.customer_scope,state:'ORDER_SIGNATURE_REQUIRED',expiresAt:a.expires_at,paymentAllowed:false,reserved:false,intent:source.intent('createOrder',[a.order_id,a.listing_id,a.listing_revision,a.quantity,a.asset,a.total])}; }
+  async resumeCustomerOrder(actor,attemptId) {
+    actor=wallet(actor);const a=this.db.get('SELECT a.*,c.store_id FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE a.attempt_id=? AND a.customer_scope=? AND a.network_id=?',objectID(attemptId),actor,this.chainId);
+    requireThat(a,'not_found',404);
+    const source=await this.source(),order=await source.order(a.order_id);
+    requireThat(Number(order.status)===0,'order_already_exists',409);
+    const store=this.store(a.store_id),merchant=await source.merchant(a.merchant_id),listing=await source.listing(a.listing_id);
+    const published=this.db.get("SELECT metadata_hash FROM products WHERE store_id=? AND canonical_listing_id=? AND listing_revision=? AND publish_state='published' UNION SELECT p.metadata_hash FROM product_variants v JOIN products p ON p.product_id=v.product_id WHERE p.store_id=? AND v.canonical_listing_id=? AND p.publish_state='published'",a.store_id,a.listing_id,a.listing_revision,a.store_id,a.listing_id);
+    requireThat(store.status==='published'&&merchant.active&&published&&listing&&listing.active&&listing.metadataHash===published.metadata_hash&&Number(listing.revision)===a.listing_revision&&wallet(listing.seller)===a.seller&&wallet(merchant.controller)===a.seller&&wallet(listing.quoteAsset)===a.asset&&listing.saleMechanism===fixedPrice&&listing.policyActive&&listing.adapterActive&&listing.reporterActive&&(listing.expiresAt==='0'||BigInt(listing.expiresAt)>BigInt(Math.floor(this.now()/1000)))&&BigInt(listing.available)>=BigInt(a.quantity)&&BigInt(listing.unitPrice)*BigInt(a.quantity)===BigInt(a.total),'listing_unavailable',409);
+    const expiresAt=this.now()+120000;
+    this.mutate(actor,a.store_id,'checkout_resume',a.attempt_id,()=>this.db.run('UPDATE checkout_attempts SET expires_at=? WHERE attempt_id=?',expiresAt,a.attempt_id));
+    return this.orderPlan(source,{...a,expires_at:expiresAt});
+  }
+  async customerOrderAction(actor,attemptId,action) {
+    actor=wallet(actor);const a=this.db.get('SELECT * FROM checkout_attempts WHERE attempt_id=? AND customer_scope=? AND network_id=?',objectID(attemptId),actor,this.chainId);
+    requireThat(a,'not_found',404);
+    requireThat(['cancelOrder','completeOrder'].includes(action),'invalid_order_action');
+    const source=await this.source(),status=await this.status(actor,attemptId,source);
+    requireThat(action==='cancelOrder'?['MERCHANT_INVOICE_PENDING','PAYMENT_SIGNATURE_REQUIRED'].includes(status.state)&&!status.paymentId:status.state==='FULFILLED'&&status.paid===true&&status.refundAuthorizedBaseUnits==='0','order_action_ineligible',409);
+    return this.plan(source,'OrderRegistry420',action,[a.order_id],{attemptId,orderId:a.order_id,buyer:actor,action});
+  }
   async status(actor,attemptId,pinnedSource=null) {
     actor=wallet(actor); const a=this.db.get('SELECT * FROM checkout_attempts WHERE attempt_id=?',objectID(attemptId)); requireThat(a,'not_found',404);
     const source=pinnedSource??await this.source(),merchant=await source.merchant(a.merchant_id); requireThat(actor===a.customer_scope||actor===wallet(merchant.controller)&&merchant.active,'forbidden',403);
     const order=await source.order(a.order_id);
-    if(Number(order.status)===0) return {attemptId,state:'ORDER_SIGNATURE_REQUIRED',paid:false,reserved:false,refundedBaseUnits:'0',refundAuthorizedBaseUnits:'0',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    if(Number(order.status)===0) return {attemptId,orderId:a.order_id,buyer:a.customer_scope,seller:a.seller,asset:a.asset,total:a.total,expiresAt:a.expires_at,state:'ORDER_SIGNATURE_REQUIRED',paymentAllowed:false,paid:false,reserved:false,refundedBaseUnits:'0',refundAuthorizedBaseUnits:'0',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
     requireThat(order.listingId===a.listing_id&&Number(order.listingRevision)===a.listing_revision&&wallet(order.buyer)===a.customer_scope&&wallet(order.seller)===a.seller&&order.quantity===a.quantity&&wallet(order.paymentAsset)===a.asset&&order.totalAmount===a.total,'order_correlation',503);
     let paid=false,invoiceId=null,receiptHash=null,paymentId=null,recoveryIntent=null,financial=null,refundedBaseUnits='0',refundAuthorizedBaseUnits='0',state=orderStates[Number(order.status)]; requireThat(state,'unknown_order_state',503);
     if(state==='CREATED') {
@@ -386,7 +430,7 @@ export class CommerceService {
       paid=state!=='REFUNDED'&&state!=='REFUND_REPORT_PENDING'&&status!==6;
     }
     this.db.run('UPDATE checkout_attempts SET state=?,payment_id=?,quote_id=? WHERE attempt_id=?',state,paymentId,null,attemptId);
-    return {attemptId,orderId:a.order_id,merchantId:a.merchant_id,seller:a.seller,buyer:a.customer_scope,asset:a.asset,total:a.total,state,paid,reserved:['CREATED','PAYMENT_SIGNATURE_REQUIRED','MERCHANT_INVOICE_PENDING','PAYMENT_REPORT_PENDING','REFUND_REPORT_PENDING','PAID','FULFILLED','DISPUTED'].includes(state),invoiceId,paymentId,receiptHash,recoveryIntent,refundedBaseUnits,refundAuthorizedBaseUnits,...(financial??{paymentPrincipalBaseUnits:'0',tipBaseUnits:'0',grossPaidBaseUnits:'0',refundUndeliveredBaseUnits:'0',refundRemainingBaseUnits:'0',refundDeliveryState:'NONE'}),paymentAllowed:state==='PAYMENT_SIGNATURE_REQUIRED',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    return {attemptId,orderId:a.order_id,expiresAt:a.expires_at,fulfillmentHash:order.fulfillmentHash??null,merchantId:a.merchant_id,seller:a.seller,buyer:a.customer_scope,asset:a.asset,total:a.total,state,paid,reserved:['CREATED','PAYMENT_SIGNATURE_REQUIRED','MERCHANT_INVOICE_PENDING','PAYMENT_REPORT_PENDING','REFUND_REPORT_PENDING','PAID','FULFILLED','DISPUTED'].includes(state),invoiceId,paymentId,receiptHash,recoveryIntent,refundedBaseUnits,refundAuthorizedBaseUnits,...(financial??{paymentPrincipalBaseUnits:'0',tipBaseUnits:'0',grossPaidBaseUnits:'0',refundUndeliveredBaseUnits:'0',refundRemainingBaseUnits:'0',refundDeliveryState:'NONE'}),paymentAllowed:state==='PAYMENT_SIGNATURE_REQUIRED',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }
   // COM-6: projections only. Canonical Pay/Market remain financial authorities.
   async merchantOperations(actor,storeId,{offset=0,limit=25}={}) {

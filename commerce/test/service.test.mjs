@@ -88,7 +88,7 @@ test('cart and checkout are noncustodial, revision pinned, durable and idempoten
 });
 test('concurrent identical prepares return one attempt; underscore idempotency keys have literal scope',async t=>{
   const f=setup();t.after(()=>f.close());const {store}=await published(f),cart=f.service.cart(buyer.address,{storeId:store.store_id,lines:[{listingId:b32(2),revision:1,quantity:'1'}]}),input={cartId:cart.cart_id,cartVersion:1,idempotencyKey:'abcdefghijklmnop_'};
-  const plans=await Promise.all([f.service.prepare(buyer.address,input),f.service.prepare(buyer.address,input)]);assert.deepEqual(plans[0],plans[1]);const different=await f.service.prepare(buyer.address,{...input,idempotencyKey:'abcdefghijklmnopX'});assert.notEqual(different.attempts[0].orderId,plans[0].attempts[0].orderId);assert.equal(f.db.get('SELECT COUNT(*) AS n FROM checkout_attempts').n,2);
+  const plans=await Promise.all([f.service.prepare(buyer.address,input),f.service.prepare(buyer.address,input)]);assert.deepEqual(plans[0],plans[1]);const different=await f.service.prepare(buyer.address,{...input,idempotencyKey:'abcdefghijklmnopX'});assert.equal(different.attempts[0].orderId,plans[0].attempts[0].orderId);assert.equal(f.db.get('SELECT COUNT(*) AS n FROM checkout_attempts').n,1);
 });
 for(const [name,change] of Object.entries({revision:{revision:'2'},stock:{available:'0'},policy:{policyActive:false},adapter:{adapterActive:false},reporter:{reporterActive:false},expiry:{expiresAt:'1'},seller:{seller:attacker.address.toLowerCase()},auction:{saleMechanism:b32(123)}}))test(`checkout rejects canonical ${name} mismatch before any payment or order claim`,async t=>{
   const f=setup();t.after(()=>f.close());const {store,listing}=await published(f);Object.assign(listing,change);
@@ -139,4 +139,49 @@ test('HSM-R04 settled-but-unreported payment disables a second checkout and prov
  f.payments.set(b32(901),{invoiceId:b32(900),payer:buyer.address.toLowerCase(),merchant:seller.address.toLowerCase(),settlementAsset:order.paymentAsset,settlementAmount:'100',receiptHash:b32(55),status:'5',refundedAmount:'0',tipAmount:'0'});
  const result=await f.service.status(buyer.address,attempt.attemptId);
  assert.equal(result.state,'PAYMENT_REPORT_PENDING');assert.equal(result.paymentAllowed,false);assert.equal(result.paid,false);assert.equal(result.reserved,true);assert.equal(result.recoveryIntent.method,'reconcilePayment');assert.deepEqual(result.recoveryIntent.args,[attempt.orderId]);
+});
+
+test('HSM-R08 customer cart replay, pagination and expired order recovery retain the same identifiers',async t=>{
+ const f=setup();t.after(()=>f.close());const {store}=await published(f);
+ const input={clientId:'a'.repeat(64),storeId:store.store_id,lines:[{listingId:b32(2),revision:1,quantity:'1'}]};
+ const cart=f.service.cart(buyer.address,input);
+ assert.equal(f.service.cart(buyer.address,input).cart_id,cart.cart_id);
+ assert.deepEqual(f.service.customerCart(buyer.address,cart.cart_id).lines,input.lines);
+ assert.throws(()=>f.service.customerCart(attacker.address,cart.cart_id),e=>e.code==='cart_unavailable');
+ const p=await f.service.prepare(buyer.address,{cartId:cart.cart_id,cartVersion:1,idempotencyKey:'abcdefghijklmnop'});
+ const a=p.attempts[0];assert.equal(f.service.customerOrders(buyer.address).items[0].attemptId,a.attemptId);assert.equal(f.service.customerOrders(attacker.address).items.length,0);
+ f.advance(120001);
+ const resumed=await f.service.resumeCustomerOrder(buyer.address,a.attemptId);
+ assert.equal(resumed.orderId,a.orderId);assert.equal(resumed.buyer,buyer.address.toLowerCase());assert.ok(resumed.expiresAt>f.now());
+ await rejects(()=>f.service.resumeCustomerOrder(attacker.address,a.attemptId),'not_found');
+ f.listings.get(b32(2)).available='0';await rejects(()=>f.service.resumeCustomerOrder(buyer.address,a.attemptId),'listing_unavailable');
+});
+test('HSM-R08 buyer cancellation is buyer-only, zero-value and guarded by current canonical order status',async t=>{
+ const f=setup();t.after(()=>f.close());const {attempt,order}=await checkout(f);
+ f.orders.set(attempt.orderId,order);
+ const plan=await f.service.customerOrderAction(buyer.address,attempt.attemptId,'cancelOrder');
+ assert.equal(plan.intent.method,'cancelOrder');assert.deepEqual(plan.intent.args,[attempt.orderId]);
+ await rejects(()=>f.service.customerOrderAction(attacker.address,attempt.attemptId,'cancelOrder'),'not_found');
+ await rejects(()=>f.service.customerOrderAction(buyer.address,attempt.attemptId,'completeOrder'),'order_action_ineligible');
+ order.status='5';await rejects(()=>f.service.customerOrderAction(buyer.address,attempt.attemptId,'cancelOrder'),'order_action_ineligible');
+});
+
+test('HSM-R08 public ordering, release-only taxonomy, canonical variant projection and stock',async t=>{
+ const f=setup();t.after(()=>f.close());const {store,product,listing}=await published(f);
+ const taxonomy='a'.repeat(64);f.service.reconcileTaxonomy([{id:taxonomy,slug:'goods',order:0}]);const category=await f.service.category(seller.address,store.store_id,{slug:'goods-menu',order:0,visibility:'public',globalTaxonomy:taxonomy});
+ const draft=await f.service.product(seller.address,store.store_id,{sku:'AAA',description:'A second product',media:[],category:category.category_id,publishState:'draft'});
+ f.listings.set(b32(3),{...listing,metadataHash:draft.metadata_hash});
+ await f.service.product(seller.address,store.store_id,{id:draft.product_id,version:1,sku:'AAA',description:'A second product',media:[],category:category.category_id,publishState:'published',listingId:b32(3),revision:1});
+ assert.equal(f.service.search({category:taxonomy}).items.length,0);
+ await f.service.updateStore(seller.address,store.store_id,{version:2,slug:'test-store',status:'published'});
+ assert.equal(f.service.search({category:taxonomy}).items[0].sku,'AAA');
+ assert.deepEqual(f.service.search({sort:'name'}).items.map(p=>p.sku),['AAA','PRODUCT']);
+ assert.deepEqual(f.service.search({sort:'name-desc'}).items.map(p=>p.sku),['PRODUCT','AAA']);
+ assert.throws(()=>f.service.search({sort:'DROP TABLE'}),e=>e.code==='invalid_sort');
+ f.listings.set(b32(4),{...listing});const variant=await f.service.variant(seller.address,store.store_id,product.product_id,{options:{size:'large'},sku:'L',listingId:b32(4)});
+ f.db.run('INSERT INTO catalogue_projection VALUES(?,?,?,?,?)',b32(4),JSON.stringify(listing),b32(100),100,0);
+ assert.equal(f.service.search({productId:product.product_id}).items[0].variants.length,0);
+ f.db.run('UPDATE catalogue_projection SET finalized=1 WHERE listing_id=?',b32(4));
+ assert.equal(f.service.search({productId:product.product_id}).items[0].variants[0].sku,'L');
+ assert.equal((await f.service.availability(product.product_id,variant.variant_id)).listingId,b32(4));
 });

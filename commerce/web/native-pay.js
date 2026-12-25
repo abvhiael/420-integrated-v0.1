@@ -59,6 +59,7 @@ async function verifyInvoiceOrderPayout(session,status,checked,now) {
 async function guardSend(session,checked,transaction) {
  if(checked.epoch!==session.epoch||checked.address!==session.address)fail('wallet_changed');
  await session.provider.request({method:'eth_call',params:[transaction,checked.tag]});
+ await session.provider.request({method:'eth_call',params:[transaction,'latest']});
  if(BigInt(await session.provider.request({method:'eth_chainId'}))!==BigInt(session.config.chainId)||(await session.provider.request({method:'eth_accounts'}))[0]?.toLowerCase()!==checked.address)fail('wallet_changed');
  if(checked.epoch!==session.epoch||checked.address!==session.address)fail('wallet_changed');
  const txHash=await session.provider.request({method:'eth_sendTransaction',params:[transaction]});

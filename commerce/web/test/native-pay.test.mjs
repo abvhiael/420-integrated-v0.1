@@ -7,7 +7,7 @@ const buyer=addr(11),seller=addr(12),recipient=addr(13),mid=word(14),orderId=wor
 const invoice=invoiceABI,order=orderABI,merchant=merchantABI,pay=paymentABI,router=routerABI;
 const quoteId=word(18), guardCode=word(19);
 const status={state:'PAYMENT_SIGNATURE_REQUIRED',paymentAllowed:true,paid:false,reserved:true,orderId,invoiceId,merchantId:mid,seller,buyer,asset:ZERO,total:'420',provenance:{chainId:'420',finalized:true}};
-function mock({invoiceAmount='420',orderStatus=1,payout=recipient,submitted=false,consumed=false,chain='0x1a4',closed=false,guardMismatch=false,quoteMismatch=false}={}){
+function mock({invoiceAmount='420',orderStatus=1,payout=recipient,submitted=false,consumed=false,chain='0x1a4',closed=false,guardMismatch=false,quoteMismatch=false,latestReverted=false}={}){
  const contracts=Object.fromEntries(['InvoiceRegistry420','OrderRegistry420','MerchantRegistry420','PaymentRegistry420','PaymentRouter420','CanonicalPayQuote420','SettlementRouter420','MarketPaySettlementAdapter420'].map((n,i)=>[n,{address:addr(i+30),verified:true,codeHash:guardCode}]));
  const calls=[];
  const provider={request:async({method,params=[]})=>{
@@ -16,7 +16,7 @@ function mock({invoiceAmount='420',orderStatus=1,payout=recipient,submitted=fals
    if(method==='eth_accounts')return [buyer];
    if(method==='eth_sendTransaction')return word(999);
    if(method!=='eth_call')throw Error('unexpected_method');
-   const tx=params[0];const data=tx.data;
+   const tx=params[0];const data=tx.data;if(latestReverted&&params[1]==='latest'&&tx.from)throw Error('latest_state_reverted');
    const adapter=contracts.MarketPaySettlementAdapter420.address;
    if(data.startsWith(invoice.getFunction('guardedInvoices').selector))return invoice.encodeFunctionResult('guardedInvoices',[guardMismatch?addr(999):adapter,guardCode,seller,buyer,ZERO,420]);
    if(data.startsWith(invoice.getFunction('isClosed').selector))return invoice.encodeFunctionResult('isClosed',[closed]);
@@ -85,5 +85,11 @@ test('COM-7 unqualified Swap cannot create a funded transaction under a forged q
   const availability=qualifiedSwapRoute(s,candidate);
   assert.equal(availability.available,false);
  }
+ assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);
+});
+
+test('HSM-R08 a payment mined after finalized quote causes latest-state simulation to reject duplicate submission',async()=>{
+ const {s,calls}=mock({latestReverted:true});
+ await assert.rejects(()=>payNative420Invoice(s,status,{now:()=>now,nonceBytes:nonce,approve:()=>true}),/latest_state_reverted/);
  assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);
 });

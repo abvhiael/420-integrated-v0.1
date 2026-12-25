@@ -35,21 +35,21 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
       let input=null;
       if(raw.length&&!path.endsWith('/media')){requireThat(req.headers['content-type']==='application/json','content_type');try{input=JSON.parse(raw);}catch{throw new Fault('invalid_json');}}
       const pageInteger=(value,min,max)=>{requireThat(typeof value==='string'&&/^(0|[1-9][0-9]*)$/.test(value),'invalid_integer');return integer(Number(value),min,max);};
-      const pagination=()=>{keys(query,['query','offset','limit','storeId','category']); const result={query:query.query??''}; if(query.offset!==undefined)result.offset=pageInteger(query.offset,0,100000);if(query.limit!==undefined)result.limit=pageInteger(query.limit,1,100);if(query.storeId)result.storeId=query.storeId;if(query.category)result.category=query.category;return result;};
+      const pagination=()=>{keys(query,['query','offset','limit','storeId','category','sort']); const result={query:query.query??''}; if(query.offset!==undefined)result.offset=pageInteger(query.offset,0,100000);if(query.limit!==undefined)result.limit=pageInteger(query.limit,1,100);if(query.storeId)result.storeId=query.storeId;if(query.category)result.category=query.category;if(query.sort)result.sort=query.sort;return result;};
       let data;
       if(path==='/v1/auth/challenge'&&method==='POST'){keys(input,['wallet']);data=auth.challenge(input.wallet);}
       else if(path==='/v1/health'&&method==='GET'){keys(query,[]);data=service.projection.health();}
       else if(path==='/v1/storefronts'&&method==='GET')data=service.publicStores(pagination());
       else if(path==='/v1/search'&&method==='GET')data=service.search(pagination());
       else if(path==='/v1/categories'&&method==='GET'){keys(query,[]);data=service.globalCategories();}
-      else if(/^\/v1\/products\/[a-f0-9]{64}\/availability$/.test(path)&&method==='GET'){keys(query,[]);data=await service.availability(path.split('/')[3]);}
+      else if(/^\/v1\/products\/[a-f0-9]{64}\/availability$/.test(path)&&method==='GET'){keys(query,['variantId']);data=await service.availability(path.split('/')[3],query.variantId??null);}
       else if(/^\/v1\/storefronts\/[^/]+$/.test(path)&&method==='GET'){keys(query,[]);data=service.publicStore(path.split('/').at(-1));}
       else if(/^\/v1\/products\/[^/]+$/.test(path)&&method==='GET'){keys(query,[]);data=service.search({productId:path.split('/').at(-1)});requireThat(data.items.length,'not_found',404);}
       else if(/^\/v1\/media\/[^/]+$/.test(path)&&method==='GET'){keys(query,[]);const media=service.publicMedia(path.split('/').at(-1));res.writeHead(200,{...headers,'Content-Type':media.content_type});res.end(Buffer.from(media.content));return;}
       else {
         const notificationFeed=method==='GET'&&/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/notifications$/.test(path);
         const analyticsPage=method==='GET'&&/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/analytics$/.test(path);
-        keys(query,notificationFeed?['limit','cursor']:analyticsPage?['offset','limit']:[]);
+        keys(query,notificationFeed?['limit','cursor']:analyticsPage||path==='/v1/checkout/history'?['offset','limit']:[]);
         const parts=path.split('/'),storeId=parts[4],action=parts[5];
         if(/^\/v1\/merchant\/identity\/0x[a-f0-9]{64}$/.test(path)&&method==='GET')data=await service.identity(actor,parts[4]);
         else if(path==='/v1/merchant/registration'&&method==='POST')data=await service.registration(actor,input);
@@ -86,6 +86,11 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
           else throw new Fault('not_found',404);
         } else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/products\/[a-f0-9]{64}\/variants$/.test(path)&&method==='POST')data=await service.variant(actor,storeId,parts[6],input);
         else if(path==='/v1/carts'&&method==='POST')data=service.cart(actor,input);
+        else if(path==='/v1/carts'&&method==='GET')data=service.customerCarts(actor);
+        else if(/^\/v1\/carts\/[a-f0-9]{64}$/.test(path)&&method==='GET')data=service.customerCart(actor,parts[3]);
+        else if(path==='/v1/checkout/history'&&method==='GET')data=service.customerOrders(actor,{offset:query.offset===undefined?0:pageInteger(query.offset,0,100000),limit:query.limit===undefined?20:pageInteger(query.limit,1,50)});
+        else if(/^\/v1\/checkout\/[a-f0-9]{64}\/resume$/.test(path)&&method==='POST'){keys(input,[]);data=await service.resumeCustomerOrder(actor,parts[3]);}
+        else if(/^\/v1\/checkout\/[a-f0-9]{64}\/action$/.test(path)&&method==='POST'){keys(input,['action']);data=await service.customerOrderAction(actor,parts[3],input.action);}
         else if(path==='/v1/checkout/prepare'&&method==='POST')data=await service.prepare(actor,input);
         else if(path==='/v1/checkout/disputes'&&method==='GET')data=service.buyerDisputeAttempts(actor);
         else if(/^\/v1\/checkout\/[a-f0-9]{64}\/dispute$/.test(path)&&method==='GET')data=await service.buyerDisputeStatus(actor,parts[3]);

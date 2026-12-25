@@ -1,0 +1,50 @@
+{
+  "archive_run": 51818034470,
+  "records": [
+    {
+      "artifact": 17860912394,
+      "disposition": "PASS",
+      "job": 160194875911,
+      "member_count": 2,
+      "name": "abi",
+      "original_conclusion": "success",
+      "qualified_sha": "6632e82bd7467e6d825078dd0b63a19fd3af0e0d",
+      "run": 51816987570,
+      "sha256": "978fc93d8c7270dc6a9c139475c0dd178fdeee038673809144d2f614d8cdbe76"
+    },
+    {
+      "artifact": 17860513987,
+      "disposition": "PASS",
+      "job": 160194875540,
+      "member_count": 3,
+      "name": "service",
+      "original_conclusion": "success",
+      "qualified_sha": "6632e82bd7467e6d825078dd0b63a19fd3af0e0d",
+      "run": 51816987570,
+      "sha256": "8f097c3cd6e1f9787904b2a30db0cb48bbbdb3224600ad2bad54d862f7b03f31"
+    },
+    {
+      "artifact": 17860559124,
+      "disposition": "PASS",
+      "job": 160194875737,
+      "member_count": 3,
+      "name": "browser",
+      "original_conclusion": "success",
+      "qualified_sha": "6632e82bd7467e6d825078dd0b63a19fd3af0e0d",
+      "run": 51816987570,
+      "sha256": "47f8fd4c5aa5791981bb4aca7ba1638a0d7179cc5ab8a0fd62144843806dad63"
+    },
+    {
+      "artifact": 17860626648,
+      "disposition": "PASS",
+      "job": 160194875982,
+      "member_count": 3,
+      "name": "security",
+      "original_conclusion": "success",
+      "qualified_sha": "6632e82bd7467e6d825078dd0b63a19fd3af0e0d",
+      "run": 51816987570,
+      "sha256": "81421d11887379240695eaae9eea326bff3784eae6007363c2323ed67dbbf8bc"
+    }
+  ],
+  "scope": "One original scoped run: new order action ABI only, affected customer service and signed SDK, Chromium customer and existing dispute interaction, changed-source secrets. No Solidity tests or unrelated ResourceProtocol, game, authentication, or infrastructure qualification. Unchanged contracts and lockfiles retain R07 evidence. No compiler or application tests in archival. Exact candidate plus ABI test path compatibility fallback only."
+}

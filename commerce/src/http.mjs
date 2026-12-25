@@ -40,7 +40,7 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
       if(path==='/v1/auth/challenge'&&method==='POST'){keys(input,['wallet']);data=auth.challenge(input.wallet);}
       else if(path==='/v1/health'&&method==='GET'){keys(query,[]);data=service.projection.health();}
       else if(path==='/v1/storefronts'&&method==='GET')data=service.publicStores(pagination());
-      else if(path==='/v1/search'&&method==='GET')data=service.search(pagination());
+      else if(path==='/v1/search'&&method==='GET')data=await service.publicSearch(pagination());
       else if(path==='/v1/categories'&&method==='GET'){keys(query,[]);data=service.globalCategories();}
       else if(/^\/v1\/products\/[a-f0-9]{64}\/availability$/.test(path)&&method==='GET'){keys(query,['variantId']);data=await service.availability(path.split('/')[3],query.variantId??null);}
       else if(/^\/v1\/storefronts\/[^/]+$/.test(path)&&method==='GET'){keys(query,[]);data=service.publicStore(path.split('/').at(-1));}

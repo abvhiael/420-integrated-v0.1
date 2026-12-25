@@ -51,9 +51,9 @@ export class Projection {
     for (const header of headers) {
       integer(header.height, 0, Number.MAX_SAFE_INTEGER); bytes32(header.hash); bytes32(header.parentHash); requireThat(typeof header.finalized === 'boolean', 'invalid_finality');
       if (previous && (header.height !== previous.height + 1 || header.parentHash !== previous.hash || (!previous.finalized&&header.finalized))) return this.halt('unknown_ancestry');
-      if(header.height<=cp.finalized_height&&!header.finalized)return this.halt('finality_regression');
       const old = this.db.get('SELECT * FROM projection_blocks WHERE height=?', header.height);
       if (old && old.hash !== header.hash && (old.finalized || header.height <= cp.finalized_height)) return this.halt('finalized_mismatch');
+      if(header.height<=cp.finalized_height&&!header.finalized)return this.halt('finality_regression');
       previous = header;
     }
     const first = headers[0], parent = this.db.get('SELECT * FROM projection_blocks WHERE height=?', first.height - 1);
@@ -74,17 +74,18 @@ export class Projection {
         this.db.run('DELETE FROM projection_blocks WHERE height>=?', conflict.height);
       }
       for (const h of headers) this.db.run('INSERT INTO projection_blocks VALUES(?,?,?,?) ON CONFLICT(height) DO UPDATE SET finalized=MAX(finalized,excluded.finalized)', h.height, h.hash, h.parentHash, +h.finalized);
+      const affected=new Set();
       for (const event of batch.events) {
-        const p = event.provenance, payload = immutable(event), digest = hash(payload), old = this.db.get('SELECT payload_hash,payload FROM event_inbox WHERE event_id=?', event.id);
+        const p = event.provenance, payload = immutable(event), digest = hash(payload), old = this.db.get('SELECT payload_hash,payload,canonical FROM event_inbox WHERE event_id=?', event.id);
         requireThat(!old || hash(old.payload)===old.payload_hash&&immutable(JSON.parse(old.payload))===payload, 'event_payload_conflict', 409);
         const h = byHeight.get(Number(p.blockNumber));
         this.db.run('INSERT OR IGNORE INTO event_inbox VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,1)', event.id, p.chainId, Number(p.blockNumber), p.blockHash, p.transactionHash, p.transactionIndex, p.logIndex, wallet(p.contractAddress), event.topic, digest, payload, h.finalized ? 'finalized' : 'included', this.now());
         this.db.run("UPDATE event_inbox SET canonical=1,finality=CASE WHEN finality='finalized' OR ?=1 THEN 'finalized' ELSE 'included' END WHERE event_id=?", +h.finalized, event.id);
-        const generation=this.db.get("SELECT value FROM projection_meta WHERE key='generation'").value;
-        this.db.run('INSERT OR IGNORE INTO projection_outbox(id,event_id,operation,payload_ref) VALUES(?,?,?,?)', hash(`${generation}:${event.id}`), event.id, 'projection_changed', event.objectKey ?? event.id);
+        if(!old||!old.canonical){affected.add(event.objectKey);const generation=this.db.get("SELECT value FROM projection_meta WHERE key='generation'").value;
+          this.db.run('INSERT OR IGNORE INTO projection_outbox(id,event_id,operation,payload_ref) VALUES(?,?,?,?)', hash(`${generation}:${event.id}`), event.id, 'projection_changed', event.objectKey ?? event.id);}
       }
       this.db.run("UPDATE event_inbox SET finality='finalized' WHERE canonical=1 AND block_hash IN (SELECT hash FROM projection_blocks WHERE finalized=1)");
-      this.rebuildRows();
+      if(conflict)this.rebuildRows();else{for(const key of affected)this.rebuildObject(key);for(const table of ['catalogue_projection','order_projection'])this.db.run('UPDATE '+table+' SET finalized=1 WHERE finalized=0 AND block_hash IN (SELECT hash FROM projection_blocks WHERE finalized=1)');}
       const last = headers.at(-1), finalized = this.db.get('SELECT MAX(height) AS n FROM projection_blocks WHERE finalized=1').n ?? cp.finalized_height;
       const head = this.db.get('SELECT height,hash FROM projection_blocks ORDER BY height DESC LIMIT 1');
       this.db.run('UPDATE projection_checkpoints SET cursor=?,canonical_block_hash=?,height=?,finalized_height=?,updated_at=? WHERE chain_id=?', batch.nextCursor, head.hash, head.height, finalized, batch.caughtUp===false?0:this.now(), this.chainId);
@@ -120,13 +121,22 @@ export class Projection {
   rebuildRows() {
     this.db.run('DELETE FROM catalogue_projection'); this.db.run('DELETE FROM order_projection');
     // Stream deterministic ordering; do not materialize the whole inbox in JS.
-    for (const row of this.db.iterate('SELECT * FROM event_inbox WHERE canonical=1 ORDER BY block_number,tx_index,log_index')) {
+    for (const row of this.db.iterate('SELECT * FROM event_inbox WHERE canonical=1 ORDER BY block_number,tx_index,log_index'))this.applyRow(row);
+  }
+  rebuildObject(key){
+    const listing=key.startsWith('listingId:');this.db.run(listing?'DELETE FROM catalogue_projection WHERE listing_id=?':'DELETE FROM order_projection WHERE order_id=?',key.slice(key.indexOf(':')+1));
+    for(const row of this.db.iterate("SELECT * FROM event_inbox WHERE canonical=1 AND json_extract(payload,'$.objectKey')=? ORDER BY block_number,tx_index,log_index",key))this.applyRow(row);
+  }
+  applyRow(row){
       requireThat(hash(row.payload)===row.payload_hash, 'inbox_integrity', 503);
       const e = JSON.parse(row.payload), f = e.fields, name = e.eventName;
+      const h=this.db.get('SELECT hash FROM projection_blocks WHERE height=?',row.block_number);requireThat(h&&row.block_hash===h.hash,'inbox_integrity',503);
+      this.validateEvent(e,new Map([[row.block_number,h]]));
       if (name === 'ListingPublished') this.db.run('INSERT INTO catalogue_projection VALUES(?,?,?,?,?) ON CONFLICT(listing_id) DO UPDATE SET payload=excluded.payload,block_hash=excluded.block_hash,block_number=excluded.block_number,finalized=excluded.finalized', f.listingId, JSON.stringify(f), row.block_hash, row.block_number, +(row.finality === 'finalized'));
       else if (name === 'ListingCancelled') {
         const current = this.db.get('SELECT payload FROM catalogue_projection WHERE listing_id=?', f.listingId);
-        if (current) this.db.run('UPDATE catalogue_projection SET payload=?,block_hash=?,block_number=?,finalized=? WHERE listing_id=?', JSON.stringify({ ...JSON.parse(current.payload), active:false }), row.block_hash,row.block_number,+(row.finality === 'finalized'),f.listingId);
+        requireThat(current,'listing_history_incomplete',503);const prior=JSON.parse(current.payload);requireThat(prior.revision===f.revision&&prior.seller===f.seller&&prior.active,'listing_history_conflict',503);
+        this.db.run('UPDATE catalogue_projection SET payload=?,block_hash=?,block_number=?,finalized=? WHERE listing_id=?', JSON.stringify({ ...prior, active:false }), row.block_hash,row.block_number,+(row.finality === 'finalized'),f.listingId);
       } else {
         const current = this.db.get('SELECT payload FROM order_projection WHERE order_id=?', f.orderId);
         const prior=current?JSON.parse(current.payload):null;
@@ -136,7 +146,6 @@ export class Projection {
         requireThat(payload, 'order_history_incomplete', 503);
         this.db.run('INSERT INTO order_projection VALUES(?,?,?,?,?) ON CONFLICT(order_id) DO UPDATE SET payload=excluded.payload,block_hash=excluded.block_hash,block_number=excluded.block_number,finalized=excluded.finalized', f.orderId, JSON.stringify(payload),row.block_hash,row.block_number,+(row.finality === 'finalized'));
       }
-    }
   }
   async rebuild() {
     requireThat(!this.busy,'projection_busy',503);this.busy=true;

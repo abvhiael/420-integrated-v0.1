@@ -217,7 +217,7 @@ async function load(){
  if(refunds.partial)add($('refunds'),'li','Latest 50 refund requests shown; this is not a complete historical refund ledger.');
  $('analytics').textContent='Finalized merchant analytics page ('+analytics.offset+'–'+(analytics.offset+analytics.totals.orders)+' of '+analytics.totalCount+' checkout attempts; not all-time revenue when partial). '+JSON.stringify(analytics.totals)+' · partial='+analytics.partial;
  for(const [asset,amounts] of Object.entries(analytics.assetAccounting??{}))add($('assets'),'li',asset+' · '+JSON.stringify(amounts));
- for(const [name,value] of Object.entries(integrations))if(value&&typeof value==='object'&&'status' in value)add($('integrations'),'li',name+': '+value.status+' · '+value.authority+(value.externalDelivery?' · external delivery: '+value.externalDelivery:''));
+ for(const [name,value] of Object.entries(integrations))if(value&&typeof value==='object'&&'status' in value)add($('integrations'),'li',name+': '+value.status+' · '+value.authority+(value.externalDelivery?' · external delivery: '+value.externalDelivery:'')+(value.external?' · external: '+value.external.status:''));
  $('refresh').disabled=false;status('Verified finalized merchant operations loaded. No settlement, refund or dispute was executed.');
 }
 $('notifySave').addEventListener('click',()=>action(async()=>{if(!sdk||!store)throw Error('Connect merchant Wallet first');await sdk.setMerchantNotificationPreferences(store,$('notifyOptIn').checked);await load();}));

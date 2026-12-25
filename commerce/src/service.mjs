@@ -13,8 +13,8 @@ const word=value=>{requireThat(typeof value==='string'&&/^0x[0-9a-f]{64}$/.test(
 const version = value => integer(value,1,Number.MAX_SAFE_INTEGER);
 const slug = value => { requireThat(typeof value === 'string' && /^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/.test(value), 'invalid_slug'); return value; };
 export class CommerceService {
-  constructor(db, authority, projection, { chainId, deliveryKey, now = Date.now }) {
-    this.db=db; this.authority=authority; this.projection=projection; this.chainId=chainId; this.deliveryKey=deliveryKey; this.now=now; this.activeUploads=0;
+  constructor(db, authority, projection, { chainId, deliveryKey, now = Date.now, externalProjections=null }) {
+    this.db=db; this.authority=authority; this.projection=projection; this.chainId=chainId; this.deliveryKey=deliveryKey; this.now=now; this.activeUploads=0;this.externalProjections=externalProjections;
   }
   async source() {
     requireThat(this.projection.health().state !== 'halted','projection_halted',503);
@@ -294,6 +294,7 @@ export class CommerceService {
     });
     return this.page(items,offset,limit);
   }
+  async publicSearch(filters={}) {const local=this.search(filters);const external=this.externalProjections?await this.externalProjections.search(filters.query,local.items):{status:'NOT_CONFIGURED',authority:'420Search public discovery only',authoritative:false,matchedListingIds:[]};return {...local,externalSearch:external};}
   async draft(actor,storeId) {
     const view=await this.builder(actor,storeId);
     return {...view,releases:view.permissions.includes('branding')?this.db.all('SELECT version,branding,categories,published_at FROM store_releases WHERE store_id=? ORDER BY version DESC LIMIT 50',storeId):[]};
@@ -953,7 +954,8 @@ export class CommerceService {
     const {store,merchant,source}=await this.access(actor,storeId,'publish');
     requireThat(wallet(merchant.controller)===wallet(actor),'forbidden',403);
     const display=source.merchantDisplay?await source.merchantDisplay(merchant):{identity:{status:'NOT_VERIFIED',authority:'420Identity/420Verify'},names:{status:'NOT_VERIFIED',authority:'420Names'}};
-    return {merchantId:store.merchant_id,chainId:this.chainId,identity:display.identity,names:display.names,notifications:{status:'LOCAL_OPT_IN_FEED_ONLY',externalDelivery:'NOT_CONFIGURED',authority:'420Notifications',sideEffects:false},search:{status:'LOCAL_PUBLIC_CATALOGUE',authority:'420Commerce projection; 420Search external integration unverified'},analytics:{status:'LOCAL_FINALIZED_PROJECTION',authority:'420Analytics external integration unverified'},provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    const analyticsExternal=this.externalProjections?await this.externalProjections.analytics():{status:'NOT_CONFIGURED',authoritative:false};
+    return {merchantId:store.merchant_id,chainId:this.chainId,identity:display.identity,names:display.names,notifications:{status:'LOCAL_OPT_IN_FEED_ONLY',externalDelivery:'NOT_CONFIGURED',authority:'420Notifications',sideEffects:false},search:{status:'LOCAL_PUBLIC_CATALOGUE',authority:'420Commerce projection; 420Search public hints only',external:this.externalProjections?.status('search')??{status:'NOT_CONFIGURED'}},analytics:{status:'LOCAL_FINALIZED_PROJECTION',authority:'Pay/Market local accounting; 420Analytics public context only',external:analyticsExternal},provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }
   async putDelivery(actor,attemptId,input) {
     keys(input,['address','contact']); text(input.address,2000); text(input.contact,200); actor=wallet(actor);

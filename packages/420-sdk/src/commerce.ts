@@ -6,9 +6,9 @@ export interface CommerceWallet420 {
 }
 export interface CommerceEnvelope420<T> { schema: typeof COMMERCE_API_SCHEMA_420; data: T }
 export interface CommercePage420<T> {
-  schema: typeof COMMERCE_API_SCHEMA_420; authoritative: false; state: 'ready' | 'empty';
+  schema: typeof COMMERCE_API_SCHEMA_420; authoritative: false; state: 'ready' | 'empty' | 'degraded';
   provenance: { authoritative: false; chainId: string; state: 'ready' | 'stale' | 'halted'; height: number; blockHash: string; finalizedHeight: number; updatedAt: number };
-  items: T[]; nextOffset: number | null;
+  items: T[]; nextOffset: number | null; externalSearch?:{status:string;authority:string;authoritative:false;matchedListingIds:string[]};
 }
 export interface CommerceProduct420 { product_id: string; store_id: string; sku: string; description: string; media: string[]; listing: Record<string, unknown> | null; availability: 'canonical_reservation_required'; authoritative: false }
 export interface CommerceStore420 { store_id: string; slug: string; theme_id: string; public_description: string; avatar_object_id: string | null; banner_object_id: string | null }

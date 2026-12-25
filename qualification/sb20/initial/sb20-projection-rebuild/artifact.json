@@ -1,0 +1,20 @@
+{
+  "id": 17829557297,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgyOTU1NzI5Nw==",
+  "name": "sb20-projection-rebuild",
+  "size_in_bytes": 1940,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17829557297",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17829557297/zip",
+  "expired": false,
+  "digest": "sha256:86617bc7fc84bb368334305362a3af25e7e99f0616fdb3a5a514cfc703f64cb1",
+  "created_at": "2026-12-25T06:06:18Z",
+  "updated_at": "2026-12-25T06:06:18Z",
+  "expires_at": "2027-01-01T06:04:27Z",
+  "workflow_run": {
+    "id": 51736555465,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb20",
+    "head_sha": "a0d71a9fc72aa3f83f3200f63378b6774ee36154"
+  }
+}

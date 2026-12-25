@@ -1,0 +1,96 @@
+./bin/shutterbud: OK
+./bin/shutterbud-creative: OK
+./database/grants.sql: OK
+./database/migrations/002_social.sql: OK
+./database/migrations/003_publishing.sql: OK
+./database/migrations/004_visual.sql: OK
+./database/migrations/005_canonical_media.sql: OK
+./database/migrations/006_social_experience.sql: OK
+./database/migrations/007_creator_rewards.sql: OK
+./database/migrations/008_sponsored_attention.sql: OK
+./database/migrations/009_creator_studio.sql: OK
+./database/migrations/010_darkroom.sql: OK
+./database/migrations/011_communities.sql: OK
+./database/migrations/012_livestream.sql: OK
+./database/migrations/013_safety.sql: OK
+./database/migrations/014_ecosystem.sql: OK
+./database/migrations/015_recovery_performance.sql: OK
+./database/schema.sql: OK
+./manifest.json: OK
+./package-scope.txt: OK
+./source.txt: OK
+./toolchain.txt: OK
+./web/SHA256SUMS: OK
+./web/_headers: OK
+./web/app.mjs: OK
+./web/asset-manifest.json: OK
+./web/assets/botanical.svg: OK
+./web/assets/favicon.svg: OK
+./web/assets/film-icon.svg: OK
+./web/assets/golden-hour.svg: OK
+./web/assets/logo.webp: OK
+./web/assets/mountain-light.svg: OK
+./web/assets/wordmark.svg: OK
+./web/core/policy.mjs: OK
+./web/index.html: OK
+./web/runtime-config.mjs: OK
+./web/styles.css: OK
+bin/shutterbud: go1.26.12
+	path	github.com/420integrated/420-integrated/cmd/shutterbud
+	mod	github.com/420integrated/420-integrated	(devel)	
+	dep	github.com/lib/pq	v1.12.0	h1:mC1zeiNamwKBecjHarAr26c/+d8V5w/u4J0I/yASbJo=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,gotestjsonbuildtext=1,httpcookiemaxnum=0,httpservecontentmaxranges=1,multipathtcp=0,randseednop=0,rsa1024min=0,tlsmlkem=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlmaxqueryparams=0,urlstrictcolons=0,x509rsacrt=0,x509sha256skid=0,x509usepolicies=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+_headers: OK
+app.mjs: OK
+asset-manifest.json: OK
+assets/botanical.svg: OK
+assets/favicon.svg: OK
+assets/film-icon.svg: OK
+assets/golden-hour.svg: OK
+assets/logo.webp: OK
+assets/mountain-light.svg: OK
+assets/wordmark.svg: OK
+core/policy.mjs: OK
+index.html: OK
+runtime-config.mjs: OK
+styles.css: OK
+./bin/shutterbud: OK
+./bin/shutterbud-creative: OK
+./database/grants.sql: OK
+./database/migrations/002_social.sql: OK
+./database/migrations/003_publishing.sql: OK
+./database/migrations/004_visual.sql: OK
+./database/migrations/005_canonical_media.sql: OK
+./database/migrations/006_social_experience.sql: OK
+./database/migrations/007_creator_rewards.sql: OK
+./database/migrations/008_sponsored_attention.sql: OK
+./database/migrations/009_creator_studio.sql: OK
+./database/migrations/010_darkroom.sql: OK
+./database/migrations/011_communities.sql: OK
+./database/migrations/012_livestream.sql: OK
+./database/migrations/013_safety.sql: OK
+./database/migrations/014_ecosystem.sql: OK
+./database/schema.sql: OK
+./manifest.json: OK
+./package-scope.txt: OK
+./source.txt: OK
+./toolchain.txt: OK
+bin/shutterbud: go1.26.12
+	path	github.com/420integrated/420-integrated/cmd/shutterbud
+	mod	github.com/420integrated/420-integrated	(devel)	
+	dep	github.com/lib/pq	v1.12.0	h1:mC1zeiNamwKBecjHarAr26c/+d8V5w/u4J0I/yASbJo=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,gotestjsonbuildtext=1,httpcookiemaxnum=0,httpservecontentmaxranges=1,multipathtcp=0,randseednop=0,rsa1024min=0,tlsmlkem=0,tlssecpmlkem=0,tlssha1=1,updatemaxprocs=0,urlmaxqueryparams=0,urlstrictcolons=0,x509rsacrt=0,x509sha256skid=0,x509usepolicies=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

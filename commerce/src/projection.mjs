@@ -58,6 +58,7 @@ export class Projection {
       if(header.height<=cp.finalized_height&&!header.finalized)return this.halt('finality_regression');
       previous = header;
     }
+    if(headers[0].finalized&&headers[0].height>cp.finalized_height+1)return this.halt('finality_gap');
     const first = headers[0], parent = this.db.get('SELECT * FROM projection_blocks WHERE height=?', first.height - 1);
     const expectedParent = first.height === this.startHeight ? this.startParentHash : first.height - 1 === cp.height ? cp.canonical_block_hash : parent?.hash;
     // Initial seeded checkpoint is also a valid ancestor; unknown ancestor halts.

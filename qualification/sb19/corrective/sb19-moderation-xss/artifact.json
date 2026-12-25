@@ -1,0 +1,20 @@
+{
+  "id": 17816488895,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgxNjQ4ODg5NQ==",
+  "name": "sb19-moderation-xss",
+  "size_in_bytes": 118402,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17816488895",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17816488895/zip",
+  "expired": false,
+  "digest": "sha256:45f14ec793e82d0620bb7e025230be848ac0326fb49699a514e6e29a9959d1d1",
+  "created_at": "2026-12-25T02:05:35Z",
+  "updated_at": "2026-12-25T02:05:35Z",
+  "expires_at": "2027-01-01T02:02:27Z",
+  "workflow_run": {
+    "id": 51706191909,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb19",
+    "head_sha": "990e22c1dad269e07ddb5f20274a3cad9d870c59"
+  }
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "kind": "corrective",
+    "run": 51706539726,
+    "job": 159840184922,
+    "artifact": 17816448724,
+    "name": "sb19-android-remediation",
+    "conclusion": "failure",
+    "source": "037e9e534a51378c54a850ba0ac95f5bc5faca81",
+    "zip_sha256": "9ed5b318ae0c5eb10bfd62d031805cc80e6f502575f80e6ca58bfe10a0aaade8",
+    "internal_checksums": 7,
+    "files": {
+      "android-resolved.json": "b9b6e0f09be0cf5ed14dd901b68de6aec697d111847c5d21928e49ccf1a9a2ff",
+      "osv-results.json": "f3a14f9bb01efec34b06539368028d13194ef97b4be23212ba40594521e79829",
+      "osv-advisories.json": "d754a95327bf7d091fcb2857d809b8dcfd51d10ac453089d28cdcf00528bf46b",
+      "artifact.zip": "9ed5b318ae0c5eb10bfd62d031805cc80e6f502575f80e6ca58bfe10a0aaade8",
+      "run.json": "3b7d2678e22ff05e00c379d99518e36c17ada032187efcda1787f3da04d97e2b",
+      "job.json": "770eacdc2bae2c44fa7adc213c028926ce102ab82a9787fd42db25abfbee0241",
+      "artifact.json": "990103141d036709657f1472739050939133a3221cea0fe75b97b2bbd7c9dd93",
+      "job.log": "5e7d361930a88cef7508ba9c51ef309d6eda97dab9a4a02cedf687c30329b2e9",
+      "zip-members.json": "bf84e339b552e7c81b520b77b37c4d0cec6de1fcbc9ee05d50f24d614a82f188"
+    }
+  },
+  {
+    "kind": "corrective",
+    "run": 51706191909,
+    "job": 159839054603,
+    "artifact": 17816488895,
+    "name": "sb19-moderation-xss",
+    "conclusion": "success",
+    "source": "990e22c1dad269e07ddb5f20274a3cad9d870c59",
+    "zip_sha256": "45f14ec793e82d0620bb7e025230be848ac0326fb49699a514e6e29a9959d1d1",
+    "internal_checksums": 7,
+    "files": {
+      "artifact.zip": "45f14ec793e82d0620bb7e025230be848ac0326fb49699a514e6e29a9959d1d1",
+      "run.json": "74b2a8622348935982a7cac75a91a722e234248faa13d5b7b0017571a6471aec",
+      "job.json": "9fa03094e5a8daa374aa9b2f12deaa6f1bc29101eddb9af3a790728769cf420e",
+      "artifact.json": "d88d926fc719082b9337f36a355af780a98908a6c869c80fdbe10f7ab0de81f1",
+      "job.log": "fd469a6465b27c11f5744840b1580a50270da1aa59bfe682d1d55688db94dab6",
+      "zip-members.json": "bde0608f74bb79e18b54f8710c0f784303ded25332a8ff1d09363d90f3be0b8b"
+    }
+  }
+]

@@ -1,0 +1,461 @@
+﻿2026-12-25T02:05:09.8416651Z Current runner version: '2.338.2'
+2026-12-25T02:05:09.8434598Z ##[group]Runner Image Provisioner
+2026-12-25T02:05:09.8435106Z Hosted Compute Agent
+2026-12-25T02:05:09.8435555Z Version: 20261111.635
+2026-12-25T02:05:09.8435978Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-25T02:05:09.8436731Z Build Date: 2026-11-11T01:49:01Z
+2026-12-25T02:05:09.8437156Z Worker ID: {d576f927-3450-408b-9188-bbe8d483dc1a}
+2026-12-25T02:05:09.8437574Z Region: eastus2
+2026-12-25T02:05:09.8437972Z Cloud: Azure
+2026-12-25T02:05:09.8438585Z ##[endgroup]
+2026-12-25T02:05:09.8439457Z ##[group]Operating System
+2026-12-25T02:05:09.8439832Z Ubuntu
+2026-12-25T02:05:09.8440151Z 24.04.5
+2026-12-25T02:05:09.8440515Z LTS
+2026-12-25T02:05:09.8440866Z ##[endgroup]
+2026-12-25T02:05:09.8441185Z ##[group]Runner Image
+2026-12-25T02:05:09.8441594Z Image: ubuntu-24.04
+2026-12-25T02:05:09.8441939Z Version: 20261129.29.1
+2026-12-25T02:05:09.8442713Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-25T02:05:09.8443596Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-25T02:05:09.8444213Z ##[endgroup]
+2026-12-25T02:05:09.8444884Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T02:05:09.8446298Z Contents: read
+2026-12-25T02:05:09.8446648Z Metadata: read
+2026-12-25T02:05:09.8447032Z ##[endgroup]
+2026-12-25T02:05:09.8448477Z Secret source: Actions
+2026-12-25T02:05:09.8449057Z Cache mode: write
+2026-12-25T02:05:09.8449797Z Prepare workflow directory
+2026-12-25T02:05:09.8692699Z Prepare all required actions
+2026-12-25T02:05:09.8752186Z Getting action download info
+2026-12-25T02:05:10.1741007Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-25T02:05:10.2932093Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-25T02:05:10.5962920Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-25T02:05:11.3958248Z Download action repository 'reactivecircus/android-emulator-runner@v2' (SHA:a421e43855164a8197daf9d8d40fe71c6996bb0d)
+2026-12-25T02:05:11.5359732Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-25T02:05:11.7885601Z Complete job name: android
+2026-12-25T02:05:11.8583210Z ##[group]Run actions/checkout@v4
+2026-12-25T02:05:11.8583877Z with:
+2026-12-25T02:05:11.8584361Z   ref: 037e9e534a51378c54a850ba0ac95f5bc5faca81
+2026-12-25T02:05:11.8584994Z   persist-credentials: false
+2026-12-25T02:05:11.8585567Z   repository: abvhiael/420-integrated-v0.1
+2026-12-25T02:05:11.8589716Z   token: ***
+2026-12-25T02:05:11.8590177Z   ssh-strict: true
+2026-12-25T02:05:11.8590640Z   ssh-user: git
+2026-12-25T02:05:11.8591080Z   clean: true
+2026-12-25T02:05:11.8591557Z   sparse-checkout-cone-mode: true
+2026-12-25T02:05:11.8592108Z   fetch-depth: 1
+2026-12-25T02:05:11.8592569Z   fetch-tags: false
+2026-12-25T02:05:11.8593041Z   show-progress: true
+2026-12-25T02:05:11.8593517Z   lfs: false
+2026-12-25T02:05:11.8593951Z   submodules: false
+2026-12-25T02:05:11.8594421Z   set-safe-directory: true
+2026-12-25T02:05:11.8594956Z   allow-unsafe-pr-checkout: false
+2026-12-25T02:05:11.8595594Z ##[endgroup]
+2026-12-25T02:05:12.0382844Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-25T02:05:12.0385150Z ##[group]Getting Git version info
+2026-12-25T02:05:12.0386201Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T02:05:12.0387769Z [command]/usr/bin/git version
+2026-12-25T02:05:12.0436144Z git version 2.56.1
+2026-12-25T02:05:12.0450392Z ##[endgroup]
+2026-12-25T02:05:12.0461624Z Temporarily overriding HOME='/home/runner/work/_temp/68325f47-125f-47cb-b161-2127f1854420' before making global git config changes
+2026-12-25T02:05:12.0464062Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T02:05:12.0466239Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T02:05:12.0507726Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T02:05:12.0512759Z ##[group]Initializing the repository
+2026-12-25T02:05:12.0516064Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T02:05:12.0624254Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T02:05:12.0625976Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T02:05:12.0627509Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T02:05:12.0628733Z hint: call:
+2026-12-25T02:05:12.0629248Z hint:
+2026-12-25T02:05:12.0629952Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T02:05:12.0630648Z hint:
+2026-12-25T02:05:12.0631413Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T02:05:12.0633068Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T02:05:12.0634473Z hint:
+2026-12-25T02:05:12.0635208Z hint: 	git branch -m <name>
+2026-12-25T02:05:12.0636037Z hint:
+2026-12-25T02:05:12.0637144Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T02:05:12.0639225Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-25T02:05:12.0642522Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T02:05:12.0685667Z ##[endgroup]
+2026-12-25T02:05:12.0687133Z ##[group]Disabling automatic garbage collection
+2026-12-25T02:05:12.0689622Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-25T02:05:12.0724135Z ##[endgroup]
+2026-12-25T02:05:12.0726941Z ##[group]Setting up auth
+2026-12-25T02:05:12.0728426Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T02:05:12.0758839Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T02:05:12.1069602Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T02:05:12.1109900Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T02:05:12.1297803Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T02:05:12.1335204Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T02:05:12.1519810Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T02:05:12.1560168Z ##[endgroup]
+2026-12-25T02:05:12.1561377Z ##[group]Fetching the repository
+2026-12-25T02:05:12.1568982Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 037e9e534a51378c54a850ba0ac95f5bc5faca81
+2026-12-25T02:06:10.7490513Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T02:06:10.7491283Z  * branch              037e9e534a51378c54a850ba0ac95f5bc5faca81 -> FETCH_HEAD
+2026-12-25T02:06:10.7494674Z ##[endgroup]
+2026-12-25T02:06:10.7495078Z ##[group]Determining the checkout info
+2026-12-25T02:06:10.7495403Z ##[endgroup]
+2026-12-25T02:06:10.7495615Z [command]/usr/bin/git sparse-checkout disable
+2026-12-25T02:06:10.7547352Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T02:06:10.7580777Z ##[group]Checking out the ref
+2026-12-25T02:06:10.7584288Z [command]/usr/bin/git checkout --progress --force 037e9e534a51378c54a850ba0ac95f5bc5faca81
+2026-12-25T02:06:12.1061820Z Updating files:  20% (4549/22647)
+2026-12-25T02:06:12.2524138Z Updating files:  21% (4756/22647)
+2026-12-25T02:06:12.5477978Z Updating files:  22% (4983/22647)
+2026-12-25T02:06:12.6025833Z Updating files:  23% (5209/22647)
+2026-12-25T02:06:12.6085095Z Updating files:  24% (5436/22647)
+2026-12-25T02:06:12.6153681Z Updating files:  25% (5662/22647)
+2026-12-25T02:06:12.6373168Z Updating files:  26% (5889/22647)
+2026-12-25T02:06:12.6474899Z Updating files:  27% (6115/22647)
+2026-12-25T02:06:12.6558008Z Updating files:  28% (6342/22647)
+2026-12-25T02:06:12.6660077Z Updating files:  29% (6568/22647)
+2026-12-25T02:06:12.6752990Z Updating files:  30% (6795/22647)
+2026-12-25T02:06:12.6840903Z Updating files:  31% (7021/22647)
+2026-12-25T02:06:12.6912290Z Updating files:  32% (7248/22647)
+2026-12-25T02:06:12.7009106Z Updating files:  33% (7474/22647)
+2026-12-25T02:06:12.7120495Z Updating files:  34% (7700/22647)
+2026-12-25T02:06:12.7471935Z Updating files:  35% (7927/22647)
+2026-12-25T02:06:12.7572859Z Updating files:  36% (8153/22647)
+2026-12-25T02:06:12.7680045Z Updating files:  37% (8380/22647)
+2026-12-25T02:06:12.7954313Z Updating files:  38% (8606/22647)
+2026-12-25T02:06:12.8042140Z Updating files:  38% (8771/22647)
+2026-12-25T02:06:12.8153765Z Updating files:  39% (8833/22647)
+2026-12-25T02:06:12.8249356Z Updating files:  40% (9059/22647)
+2026-12-25T02:06:12.8343367Z Updating files:  41% (9286/22647)
+2026-12-25T02:06:12.8407749Z Updating files:  42% (9512/22647)
+2026-12-25T02:06:12.8487753Z Updating files:  43% (9739/22647)
+2026-12-25T02:06:12.8609011Z Updating files:  44% (9965/22647)
+2026-12-25T02:06:13.2134885Z Updating files:  45% (10192/22647)
+2026-12-25T02:06:13.5562955Z Updating files:  46% (10418/22647)
+2026-12-25T02:06:13.5687941Z Updating files:  47% (10645/22647)
+2026-12-25T02:06:13.5781351Z Updating files:  48% (10871/22647)
+2026-12-25T02:06:13.5931225Z Updating files:  49% (11098/22647)
+2026-12-25T02:06:13.6486609Z Updating files:  50% (11324/22647)
+2026-12-25T02:06:13.6575220Z Updating files:  51% (11550/22647)
+2026-12-25T02:06:13.6660918Z Updating files:  52% (11777/22647)
+2026-12-25T02:06:13.6795661Z Updating files:  53% (12003/22647)
+2026-12-25T02:06:13.6897865Z Updating files:  54% (12230/22647)
+2026-12-25T02:06:13.6995979Z Updating files:  55% (12456/22647)
+2026-12-25T02:06:13.7097883Z Updating files:  56% (12683/22647)
+2026-12-25T02:06:13.7243862Z Updating files:  57% (12909/22647)
+2026-12-25T02:06:13.7336094Z Updating files:  58% (13136/22647)
+2026-12-25T02:06:13.7462295Z Updating files:  59% (13362/22647)
+2026-12-25T02:06:13.7583410Z Updating files:  60% (13589/22647)
+2026-12-25T02:06:13.9528029Z Updating files:  61% (13815/22647)
+2026-12-25T02:06:14.2036942Z Updating files:  61% (13867/22647)
+2026-12-25T02:06:14.2126565Z Updating files:  62% (14042/22647)
+2026-12-25T02:06:14.2485234Z Updating files:  63% (14268/22647)
+2026-12-25T02:06:14.2688681Z Updating files:  64% (14495/22647)
+2026-12-25T02:06:14.3019125Z Updating files:  65% (14721/22647)
+2026-12-25T02:06:14.3109457Z Updating files:  66% (14948/22647)
+2026-12-25T02:06:14.3199887Z Updating files:  67% (15174/22647)
+2026-12-25T02:06:14.3291301Z Updating files:  68% (15400/22647)
+2026-12-25T02:06:14.3413334Z Updating files:  69% (15627/22647)
+2026-12-25T02:06:14.3511445Z Updating files:  70% (15853/22647)
+2026-12-25T02:06:14.3603972Z Updating files:  71% (16080/22647)
+2026-12-25T02:06:14.4143545Z Updating files:  72% (16306/22647)
+2026-12-25T02:06:14.4406532Z Updating files:  73% (16533/22647)
+2026-12-25T02:06:14.4885850Z Updating files:  74% (16759/22647)
+2026-12-25T02:06:14.5045327Z Updating files:  75% (16986/22647)
+2026-12-25T02:06:14.5389262Z Updating files:  76% (17212/22647)
+2026-12-25T02:06:14.5904524Z Updating files:  77% (17439/22647)
+2026-12-25T02:06:14.7212441Z Updating files:  78% (17665/22647)
+2026-12-25T02:06:14.7290858Z Updating files:  79% (17892/22647)
+2026-12-25T02:06:14.7367153Z Updating files:  80% (18118/22647)
+2026-12-25T02:06:14.7987835Z Updating files:  81% (18345/22647)
+2026-12-25T02:06:14.8031750Z Updating files:  81% (18446/22647)
+2026-12-25T02:06:14.8122854Z Updating files:  82% (18571/22647)
+2026-12-25T02:06:14.8207661Z Updating files:  83% (18798/22647)
+2026-12-25T02:06:14.8302123Z Updating files:  84% (19024/22647)
+2026-12-25T02:06:14.8390920Z Updating files:  85% (19250/22647)
+2026-12-25T02:06:14.8475975Z Updating files:  86% (19477/22647)
+2026-12-25T02:06:14.8558565Z Updating files:  87% (19703/22647)
+2026-12-25T02:06:14.8655761Z Updating files:  88% (19930/22647)
+2026-12-25T02:06:14.8745534Z Updating files:  89% (20156/22647)
+2026-12-25T02:06:14.8881826Z Updating files:  90% (20383/22647)
+2026-12-25T02:06:14.8969210Z Updating files:  91% (20609/22647)
+2026-12-25T02:06:14.9060825Z Updating files:  92% (20836/22647)
+2026-12-25T02:06:14.9280894Z Updating files:  93% (21062/22647)
+2026-12-25T02:06:14.9420704Z Updating files:  94% (21289/22647)
+2026-12-25T02:06:14.9527242Z Updating files:  95% (21515/22647)
+2026-12-25T02:06:14.9625091Z Updating files:  96% (21742/22647)
+2026-12-25T02:06:14.9719964Z Updating files:  97% (21968/22647)
+2026-12-25T02:06:15.1898425Z Updating files:  98% (22195/22647)
+2026-12-25T02:06:15.2148629Z Updating files:  99% (22421/22647)
+2026-12-25T02:06:15.2148878Z Updating files: 100% (22647/22647)
+2026-12-25T02:06:15.2149036Z Updating files: 100% (22647/22647), done.
+2026-12-25T02:06:15.2784995Z Note: switching to '037e9e534a51378c54a850ba0ac95f5bc5faca81'.
+2026-12-25T02:06:15.2785373Z 
+2026-12-25T02:06:15.2788580Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-25T02:06:15.2791214Z changes and commit them, and you can discard any commits you make in this
+2026-12-25T02:06:15.2791992Z state without impacting any branches by switching back to a branch.
+2026-12-25T02:06:15.2792253Z 
+2026-12-25T02:06:15.2792416Z If you want to create a new branch to retain commits you create, you may
+2026-12-25T02:06:15.2792821Z do so (now or later) by using -c with the switch command. Example:
+2026-12-25T02:06:15.2793032Z 
+2026-12-25T02:06:15.2793130Z   git switch -c <new-branch-name>
+2026-12-25T02:06:15.2793273Z 
+2026-12-25T02:06:15.2793361Z Or undo this operation with:
+2026-12-25T02:06:15.2793497Z 
+2026-12-25T02:06:15.2793683Z   git switch -
+2026-12-25T02:06:15.2793779Z 
+2026-12-25T02:06:15.2793950Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-25T02:06:15.2794222Z 
+2026-12-25T02:06:15.2794516Z HEAD is now at 037e9e53 SB-19 remediate advisory-backed Android build tooling and record exact static finding review
+2026-12-25T02:06:15.3139766Z ##[endgroup]
+2026-12-25T02:06:15.3185682Z [command]/usr/bin/git log -1 --format=%H
+2026-12-25T02:06:15.3214932Z 037e9e534a51378c54a850ba0ac95f5bc5faca81
+2026-12-25T02:06:15.3223294Z ##[group]Removing auth
+2026-12-25T02:06:15.3226309Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T02:06:15.3260251Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T02:06:15.3469647Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T02:06:15.3497521Z http.https://github.com/.extraheader
+2026-12-25T02:06:15.3503032Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T02:06:15.3889087Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T02:06:15.4102976Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T02:06:15.4136720Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T02:06:15.4345252Z ##[endgroup]
+2026-12-25T02:06:15.4902737Z ##[group]Run actions/setup-java@v4
+2026-12-25T02:06:15.4902885Z with:
+2026-12-25T02:06:15.4903022Z   distribution: temurin
+2026-12-25T02:06:15.4903144Z   java-version: 17
+2026-12-25T02:06:15.4903256Z   java-package: jdk
+2026-12-25T02:06:15.4903372Z   check-latest: false
+2026-12-25T02:06:15.4903627Z   server-id: github
+2026-12-25T02:06:15.4903745Z   server-username: GITHUB_ACTOR
+2026-12-25T02:06:15.4903883Z   server-password: GITHUB_TOKEN
+2026-12-25T02:06:15.4904024Z   overwrite-settings: true
+2026-12-25T02:06:15.4904149Z   job-status: success
+2026-12-25T02:06:15.4905426Z   token: ***
+2026-12-25T02:06:15.4905548Z ##[endgroup]
+2026-12-25T02:06:15.6234478Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-25T02:06:15.6239752Z ##[group]Installed distributions
+2026-12-25T02:06:15.6298259Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-25T02:06:15.6298501Z Setting Java 17.0.21+2 as the default
+2026-12-25T02:06:15.6304080Z (node:2243) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T02:06:15.6304623Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T02:06:15.6306264Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-25T02:06:15.6348703Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-25T02:06:15.6349341Z 
+2026-12-25T02:06:15.6349500Z Java configuration:
+2026-12-25T02:06:15.6349722Z   Distribution: temurin
+2026-12-25T02:06:15.6349927Z   Version: 17.0.21+2
+2026-12-25T02:06:15.6350208Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:06:15.6350448Z 
+2026-12-25T02:06:15.6350689Z ##[endgroup]
+2026-12-25T02:06:15.6365874Z Creating settings.xml with server-id: github
+2026-12-25T02:06:15.6378685Z Writing to /home/runner/.m2/settings.xml
+2026-12-25T02:06:15.7037998Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-12-25T02:06:15.7038315Z with:
+2026-12-25T02:06:15.7038431Z   gradle-version: 8.9
+2026-12-25T02:06:15.7038553Z   cache-disabled: true
+2026-12-25T02:06:15.7038675Z   cache-read-only: true
+2026-12-25T02:06:15.7038801Z   cache-write-only: false
+2026-12-25T02:06:15.7038941Z   cache-overwrite-existing: false
+2026-12-25T02:06:15.7039090Z   cache-cleanup: on-success
+2026-12-25T02:06:15.7039261Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-25T02:06:15.7039439Z   add-job-summary: always
+2026-12-25T02:06:15.7039579Z   add-job-summary-as-pr-comment: never
+2026-12-25T02:06:15.7039734Z   dependency-graph: disabled
+2026-12-25T02:06:15.7039903Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-25T02:06:15.7040101Z   dependency-graph-continue-on-failure: true
+2026-12-25T02:06:15.7040265Z   build-scan-publish: false
+2026-12-25T02:06:15.7040400Z   validate-wrappers: true
+2026-12-25T02:06:15.7040574Z   allow-snapshot-wrappers: false
+2026-12-25T02:06:15.7040726Z   gradle-home-cache-strict-match: false
+2026-12-25T02:06:15.7040882Z   workflow-job-context: null
+2026-12-25T02:06:15.7042251Z   github-token: ***
+2026-12-25T02:06:15.7042372Z env:
+2026-12-25T02:06:15.7042534Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:06:15.7042795Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:06:15.7043000Z ##[endgroup]
+2026-12-25T02:06:17.2186597Z Cache is disabled: will not restore state from previous builds.
+2026-12-25T02:06:17.2272319Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-25T02:06:17.4034748Z ##[group]All Gradle Wrapper jars are valid
+2026-12-25T02:06:17.4035159Z 
+2026-12-25T02:06:17.4035343Z ##[endgroup]
+2026-12-25T02:06:17.4986866Z ##[group]Provision Gradle 8.9
+2026-12-25T02:06:22.1369406Z Downloaded https://services.gradle.org/distributions/gradle-8.9-bin.zip to /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-8.9-bin.zip (size 136114148)
+2026-12-25T02:06:22.1385605Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-8.9-bin.zip
+2026-12-25T02:06:22.8579480Z Extracted Gradle 8.9 to /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.9
+2026-12-25T02:06:22.8580070Z Provisioned Gradle executable /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.9/bin/gradle
+2026-12-25T02:06:22.8581260Z ##[endgroup]
+2026-12-25T02:06:22.8817932Z ##[group]Run set -euo pipefail
+2026-12-25T02:06:22.8818371Z [36;1mset -euo pipefail[0m
+2026-12-25T02:06:22.8818550Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-25T02:06:22.8818746Z [36;1mSDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"[0m
+2026-12-25T02:06:22.8818926Z [36;1mtest -n "$SDK" && test -d "$SDK"[0m
+2026-12-25T02:06:22.8819114Z [36;1mmanager="$SDK/cmdline-tools/latest/bin/sdkmanager"[0m
+2026-12-25T02:06:22.8819298Z [36;1mif [ ! -x "$manager" ]; then[0m
+2026-12-25T02:06:22.8819528Z [36;1m  manager=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)[0m
+2026-12-25T02:06:22.8819753Z [36;1mfi[0m
+2026-12-25T02:06:22.8819883Z [36;1mtest -n "$manager" && test -x "$manager"[0m
+2026-12-25T02:06:22.8820059Z [36;1mecho "Resolved sdkmanager: $manager"[0m
+2026-12-25T02:06:22.8820291Z [36;1m"$manager" --sdk_root="$SDK" --install 'platforms;android-35' 'build-tools;35.0.0'[0m
+2026-12-25T02:06:22.8820576Z [36;1mecho "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"[0m
+2026-12-25T02:06:22.8820761Z [36;1mecho "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"[0m
+2026-12-25T02:06:22.8820946Z [36;1mecho "$(dirname "$manager")" >> "$GITHUB_PATH"[0m
+2026-12-25T02:06:22.8821130Z [36;1mecho "$SDK/platform-tools" >> "$GITHUB_PATH"[0m
+2026-12-25T02:06:22.8821305Z [36;1mmkdir -p sb19-android-evidence[0m
+2026-12-25T02:06:22.8821492Z [36;1mgit rev-parse HEAD > sb19-android-evidence/commit.txt[0m
+2026-12-25T02:06:22.8821703Z [36;1mjava -version 2>sb19-android-evidence/java.txt[0m
+2026-12-25T02:06:22.8821904Z [36;1mgradle --version >sb19-android-evidence/gradle.txt[0m
+2026-12-25T02:06:22.8858775Z shell: /usr/bin/bash -e {0}
+2026-12-25T02:06:22.8858919Z env:
+2026-12-25T02:06:22.8859088Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:06:22.8859356Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:06:22.8859603Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-25T02:06:22.8859774Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-25T02:06:22.8859931Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-25T02:06:22.8860089Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-25T02:06:22.8860322Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-25T02:06:22.8860570Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-25T02:06:22.8860740Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-25T02:06:22.8860883Z ##[endgroup]
+2026-12-25T02:06:22.8952104Z Resolved sdkmanager: /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+2026-12-25T02:06:25.1134978Z Loading package information...                                                  
+2026-12-25T02:06:25.1724569Z Loading local repository...                                                     
+2026-12-25T02:06:25.1726448Z [                                       ] 3% Loading local repository...        
+2026-12-25T02:06:26.3451385Z [                                       ] 3% Fetch remote repository...         
+2026-12-25T02:06:26.6084957Z [=                                      ] 3% Fetch remote repository...         
+2026-12-25T02:06:26.6576641Z [=                                      ] 4% Fetch remote repository...         
+2026-12-25T02:06:26.6872121Z [=                                      ] 5% Fetch remote repository...         
+2026-12-25T02:06:26.7232495Z [==                                     ] 5% Fetch remote repository...         
+2026-12-25T02:06:26.7735769Z [==                                     ] 6% Fetch remote repository...         
+2026-12-25T02:06:26.8849209Z [==                                     ] 7% Fetch remote repository...         
+2026-12-25T02:06:26.8878749Z [==                                     ] 7% Computing updates...               
+2026-12-25T02:06:26.8901604Z [===                                    ] 8% Computing updates...               
+2026-12-25T02:06:26.8951806Z [===                                    ] 10% Computing updates...              
+2026-12-25T02:06:26.8952525Z [=======================================] 100% Computing updates...             
+2026-12-25T02:06:26.8952943Z 
+2026-12-25T02:06:27.3055085Z ##[group]Run set -euo pipefail
+2026-12-25T02:06:27.3055275Z [36;1mset -euo pipefail[0m
+2026-12-25T02:06:27.3055437Z [36;1md="$GITHUB_WORKSPACE/sb19-android-evidence"[0m
+2026-12-25T02:06:27.3055948Z [36;1mgradle -p shutterbud/mobile/android -I "$GITHUB_WORKSPACE/shutterbud/qualification/sb19-gradle-inventory.gradle" :app:sb19DependencyInventory "-Psb19Inventory=$d/android-resolved.json" --no-daemon --no-build-cache[0m
+2026-12-25T02:06:27.3056533Z [36;1mpython3 shutterbud/qualification/sb19-native-vulnerability.py "$d" | tee "$d/scan.txt"[0m
+2026-12-25T02:06:27.3091906Z shell: /usr/bin/bash -e {0}
+2026-12-25T02:06:27.3092089Z env:
+2026-12-25T02:06:27.3092260Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:06:27.3092540Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:06:27.3092772Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-25T02:06:27.3092971Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-25T02:06:27.3093136Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-25T02:06:27.3093297Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-25T02:06:27.3093533Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-25T02:06:27.3093788Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-25T02:06:27.3093960Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-25T02:06:27.3094116Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-25T02:06:27.3094274Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-25T02:06:27.3094426Z ##[endgroup]
+2026-12-25T02:06:27.7289912Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-25T02:06:28.7289244Z Daemon will be stopped at the end of the build 
+2026-12-25T02:07:03.3278729Z 
+2026-12-25T02:07:03.3321517Z > Configure project :app
+2026-12-25T02:07:03.3337659Z w: file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/shutterbud/mobile/android/app/build.gradle.kts:32:68: 'KOTLIN_2_0' is deprecated. Will be removed soon
+2026-12-25T02:07:03.3339117Z w: file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/shutterbud/mobile/android/app/build.gradle.kts:33:63: 'KOTLIN_2_0' is deprecated. Will be removed soon
+2026-12-25T02:07:04.1295069Z w: ⚠️ Deprecated Gradle Version
+2026-12-25T02:07:04.1309248Z The used Gradle version (Gradle 8.9) is deprecated and will not be supported in future Kotlin Gradle Plugin releases.
+2026-12-25T02:07:04.1332022Z The minimum supported Gradle version will become Gradle 8.14.4 in Kotlin 2.5.0.
+2026-12-25T02:07:04.1358368Z 
+2026-12-25T02:07:04.1368860Z This warning can be suppressed in 'gradle.properties':
+2026-12-25T02:07:04.1398884Z     kotlin.suppressGradlePluginWarnings=DeprecatedGradleVersionWarning
+2026-12-25T02:07:04.1401339Z Solution: Please update the Gradle version to at least Gradle 8.14.4.
+2026-12-25T02:07:04.1401607Z 
+2026-12-25T02:07:06.5242708Z 
+2026-12-25T02:07:06.5255568Z > Task :app:sb19DependencyInventory
+2026-12-25T02:07:06.5258918Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798164391513.json
+2026-12-25T02:07:06.5259413Z 
+2026-12-25T02:07:06.5262280Z BUILD SUCCESSFUL in 39s
+2026-12-25T02:07:06.5271869Z 1 actionable task: 1 executed
+2026-12-25T02:07:07.9222799Z Active vulnerability findings require remediation or formal disposition.
+2026-12-25T02:07:07.9223241Z OSV queried 219 exact Maven versions; 1 advisories
+2026-12-25T02:07:07.9301127Z GHSA-j288-q9x7-2f5v Apache Commons Lang is vulnerable to Uncontrolled Recursion when processing long inputs
+2026-12-25T02:07:07.9305122Z ##[error]Process completed with exit code 1.
+2026-12-25T02:07:07.9341589Z ##[group]Run mkdir -p sb19-android-evidence
+2026-12-25T02:07:07.9341808Z [36;1mmkdir -p sb19-android-evidence[0m
+2026-12-25T02:07:07.9342111Z [36;1m(cd sb19-android-evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)[0m
+2026-12-25T02:07:07.9342415Z [36;1mcat sb19-android-evidence/SHA256SUMS[0m
+2026-12-25T02:07:07.9377437Z shell: /usr/bin/bash -e {0}
+2026-12-25T02:07:07.9377573Z env:
+2026-12-25T02:07:07.9377747Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:07:07.9378014Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:07:07.9378333Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-25T02:07:07.9378501Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-25T02:07:07.9378665Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-25T02:07:07.9378832Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-25T02:07:07.9379095Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-25T02:07:07.9379355Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-25T02:07:07.9379532Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-25T02:07:07.9379690Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-25T02:07:07.9379853Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-25T02:07:07.9380009Z ##[endgroup]
+2026-12-25T02:07:07.9480544Z b9b6e0f09be0cf5ed14dd901b68de6aec697d111847c5d21928e49ccf1a9a2ff  ./android-resolved.json
+2026-12-25T02:07:07.9481080Z 3f5902c9833251bd7f8e3bd267c218190e5e975191f744a71927dfbd0f7ff195  ./commit.txt
+2026-12-25T02:07:07.9481380Z 76c497b072cccf2010313ceecf8b14d3e910ae569311aedbc4dc864fb7cc6575  ./gradle.txt
+2026-12-25T02:07:07.9481666Z 290c788b0ef53c7787706a0dcb153bbe1b7dcfb72f2590b779c9c59fa5d424ea  ./java.txt
+2026-12-25T02:07:07.9481980Z d754a95327bf7d091fcb2857d809b8dcfd51d10ac453089d28cdcf00528bf46b  ./osv-advisories.json
+2026-12-25T02:07:07.9482314Z f3a14f9bb01efec34b06539368028d13194ef97b4be23212ba40594521e79829  ./osv-results.json
+2026-12-25T02:07:07.9482606Z e9de259b955e8002f83ff4530069bf62caf701d64e16a53ff158811040078f0c  ./scan.txt
+2026-12-25T02:07:07.9517010Z ##[group]Run actions/upload-artifact@v4
+2026-12-25T02:07:07.9517168Z with:
+2026-12-25T02:07:07.9517293Z   name: sb19-android-remediation
+2026-12-25T02:07:07.9517441Z   path: sb19-android-evidence/
+2026-12-25T02:07:07.9517583Z   if-no-files-found: error
+2026-12-25T02:07:07.9517715Z   compression-level: 6
+2026-12-25T02:07:07.9517839Z   overwrite: false
+2026-12-25T02:07:07.9517960Z   include-hidden-files: false
+2026-12-25T02:07:07.9518491Z env:
+2026-12-25T02:07:07.9518660Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:07:07.9518931Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-25T02:07:07.9519166Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-25T02:07:07.9519336Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-25T02:07:07.9519617Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-25T02:07:07.9519781Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-25T02:07:07.9520033Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-25T02:07:07.9520289Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-25T02:07:07.9520463Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-25T02:07:07.9520618Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-25T02:07:07.9520778Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-25T02:07:07.9520930Z ##[endgroup]
+2026-12-25T02:07:08.0661958Z (node:2662) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T02:07:08.0662580Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T02:07:08.0730182Z With the provided path, there will be 8 files uploaded
+2026-12-25T02:07:08.0742558Z Artifact name is valid!
+2026-12-25T02:07:08.0743203Z Root directory input is valid!
+2026-12-25T02:07:08.2874350Z Beginning upload of artifact content to blob storage
+2026-12-25T02:07:08.3087255Z (node:2662) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-25T02:07:08.3451869Z Uploaded bytes 9031
+2026-12-25T02:07:08.3572995Z Finished uploading artifact content to blob storage!
+2026-12-25T02:07:08.3573518Z SHA256 digest of uploaded artifact zip is 9ed5b318ae0c5eb10bfd62d031805cc80e6f502575f80e6ca58bfe10a0aaade8
+2026-12-25T02:07:08.3574732Z Finalizing artifact upload
+2026-12-25T02:07:08.6704124Z Artifact sb19-android-remediation.zip successfully finalized. Artifact ID 17816448724
+2026-12-25T02:07:08.6704769Z Artifact sb19-android-remediation has been successfully uploaded! Final size is 9031 bytes. Artifact ID is 17816448724
+2026-12-25T02:07:08.6708939Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51706539726/artifacts/17816448724
+2026-12-25T02:07:08.6898868Z Post job cleanup.
+2026-12-25T02:07:08.8412044Z In post-action step
+2026-12-25T02:07:08.8416492Z Cache is disabled: will not save state for later builds.
+2026-12-25T02:07:08.8419204Z Generating Job Summary
+2026-12-25T02:07:08.8431287Z Completed post-action step
+2026-12-25T02:07:08.8620202Z Post job cleanup.
+2026-12-25T02:07:08.9492436Z (node:2687) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T02:07:08.9492840Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T02:07:08.9597013Z Post job cleanup.
+2026-12-25T02:07:09.0328907Z [command]/usr/bin/git version
+2026-12-25T02:07:09.0374920Z git version 2.56.1
+2026-12-25T02:07:09.0413276Z Temporarily overriding HOME='/home/runner/work/_temp/b36d54f7-b56e-40b8-92f9-449902afe281' before making global git config changes
+2026-12-25T02:07:09.0414085Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T02:07:09.0419868Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T02:07:09.0467540Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T02:07:09.0508701Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T02:07:09.0890612Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T02:07:09.0926991Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T02:07:09.1165649Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T02:07:09.1209784Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T02:07:09.1540601Z Cleaning up orphan processes
+2026-12-25T02:07:09.1773064Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -81,13 +81,13 @@ async function load(){
   const li=add($('disputes'),'li',dispute.orderId+' · '+dispute.state+(dispute.arbitrationCase?' · Case '+dispute.arbitrationCase.caseId:''));
   if(dispute.arbitrationCase?.ruling){
     const ruling=dispute.arbitrationCase.ruling;
-    add(li,'p','Ruling commitment: '+ruling.rulingHash+' · '+(ruling.finalized?'FINALIZED':'APPEAL WINDOW / NOT FINAL')+' · No external remedy executed.');
+    add(li,'p','Ruling commitment: '+ruling.rulingHash+' · '+(ruling.finalized?'FINALIZED':'APPEAL WINDOW / NOT FINAL')+' · Ruling alone does not execute a remedy.');
   }
   if(!COMMERCE_CONFIG?.arbitration){add(li,'p','Arbitration service not approved in deployment manifest. No case or ruling is implied.');continue;}
-  if(dispute.marketDisputed&&!dispute.arbitrationCase){
+  if(dispute.marketDisputed&&dispute.marketStatus==='6'&&!dispute.arbitrationCase){
     const remedyLabel=add(li,'label','Requested remedy commitment (0x + 64 lowercase hex)');
     const remedy=document.createElement('input');remedy.pattern='0x[a-f0-9]{64}';remedy.required=true;remedyLabel.append(remedy);
-    const prepare=add(li,'button','Prepare independent Arbitration case');prepare.type='button';
+    const prepare=add(li,'button','Prepare independent Arbitration case');prepare.type='button';prepare.disabled=dispute.requester!==session.address;
     prepare.addEventListener('click',()=>action(async()=>{
       if(!remedy.checkValidity())throw Error('Valid requested remedy commitment required');
       const plan=await sdk.arbitrationPrepare(id,dispute.attemptId,{remedyHash:remedy.value});
@@ -107,7 +107,7 @@ async function load(){
       await load();
     }));
   }
-  if(dispute.arbitrationCase&&dispute.arbitrationCase.caseState==='OPEN'){
+  if(dispute.marketStatus==='6'&&dispute.arbitrationCase?.canSubmitEvidence){
     const evidenceLabel=add(li,'label','Evidence commitment (0x + 64 lowercase hex)');
     const evidence=document.createElement('input');evidence.required=true;evidence.pattern='0x[a-f0-9]{64}';evidenceLabel.append(evidence);
     const submit=add(li,'button','Prepare evidence submission');submit.type='button';
@@ -121,7 +121,7 @@ async function load(){
       }));
     }));
   }
-  if(dispute.arbitrationCase&&dispute.arbitrationCase.caseState==='RULED'){
+  if(dispute.marketStatus==='6'&&dispute.arbitrationCase?.canAppeal){
     const appeal=add(li,'button','Prepare bounded Arbitration appeal');appeal.type='button';
     appeal.addEventListener('click',()=>action(async()=>{
       const plan=await sdk.arbitrationAppeal(id,dispute.attemptId);
@@ -131,6 +131,17 @@ async function load(){
         add(li,'p','Appeal broadcast '+receipt.transactionHash+' · await canonical round update.');
       }));
     }));
+  }
+  if(dispute.marketStatus==='6'&&dispute.arbitrationCase?.canFinalize){
+    const finalize=add(li,'button','Finalize ruling after appeal window');finalize.type='button';
+    finalize.addEventListener('click',()=>action(async()=>{const plan=await sdk.arbitrationFinalize(id,dispute.attemptId);const receipt=await session.sendArbitrationAction(plan);add(li,'p','Finalization broadcast '+receipt.transactionHash+' · await finalized proof.');}));
+  }
+  if(dispute.arbitrationRulingFinalized){
+    if(dispute.remedy)add(li,'p','Pay remedy '+dispute.remedy.refundId+' · '+dispute.remedy.state+' · '+(dispute.remedy.executed?'Funds returned':'No verified delivery'));
+    if(dispute.marketStatus==='6'||dispute.remedy){
+      const label=add(li,'label','Ruling-approved refund amount (base units)'),amount=document.createElement('input');amount.required=true;amount.pattern='[1-9][0-9]{0,77}';amount.value=dispute.remedy?.amount??'';label.append(amount);
+      const request=add(li,'button','Request separately governed refund remedy');request.type='button';request.addEventListener('click',()=>action(async()=>{if(!amount.checkValidity())throw Error('Valid refund amount required');const r=await sdk.arbitrationRefund(id,dispute.attemptId,{amount:amount.value});add(li,'p','Pay request '+r.proposal.refundId+' · '+r.proposal.requestState+' · Independent governance approval required. No funds sent.');}));
+    }
   }
  }
  $('notifyOptIn').checked=preferences.enabled===true;$('notifySave').disabled=false;
@@ -145,7 +156,7 @@ async function load(){
  for(const refund of refunds.items){
    const li=add($('refunds'),'li',refund.refundId+' · '+refund.amount+' base units '+refund.asset+' · '+refund.state);
    add(li,'p',refund.fundsReturned?'FUNDS RETURNED — exact finalized Pay payout verified':'No verified transfer for this request. Payment-level authorized: '+refund.refundAuthorizedBaseUnits+' · Delivered: '+(refund.refundedBaseUnits===null?'UNKNOWN':refund.refundedBaseUnits)+' · Escrow: '+(refund.escrowBaseUnits===null?'UNKNOWN':refund.escrowBaseUnits));
-   if(!refund.fundsReturned&&!refund.requestRecordExists){
+   if(!refund.fundsReturned&&!refund.requestRecordExists&&!refund.arbitrationCaseId){
      const review=add(li,'button','Refresh existing refund handoff');review.type='button';
      review.addEventListener('click',()=>action(async()=>{const request={amount:refund.amount,reasonHash:refund.reasonHash};const result=await sdk.merchantRemedy(id,refund.attemptId,'refund',request);if(result.proposal.refundId!==refund.refundId)throw Error('Refund identity changed');refundControls(li,result.proposal,id,refund.attemptId,request);review.disabled=true;}));
    }

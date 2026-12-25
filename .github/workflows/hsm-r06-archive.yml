@@ -1,0 +1,51 @@
+name: HSM-R06 final evidence archive and independent readback
+on:
+  push:
+    branches: ['implementation/hsm-r06-arbitration']
+    paths: ['.github/workflows/hsm-r06-archive.yml']
+concurrency:
+  group: hsm-r06-archive-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Preserve original four artifacts and verify parser correction without compilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 scripts/commerce/archive-hsm-r06.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/hsm-r06
+          git add docs/commerce/HSM-ACCEPTANCE.json docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md
+          git commit -m 'HSM-R06: archive qualified evidence and reconcile acceptance'
+          git fetch origin main
+          BASE="$(git rev-parse origin/main)" HEAD="$(git rev-parse HEAD)" EVENT=pull_request GITHUB_OUTPUT="$RUNNER_TEMP/scope.out" python3 scripts/commerce/verify-hsm-r06-closeout.py
+          grep -Fx 'isolated=true' "$RUNNER_TEMP/scope.out"
+          git push origin HEAD:refs/heads/implementation/hsm-r06-arbitration
+      - name: Independent repository evidence readback
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/implementation/hsm-r06-arbitration
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          tmp="$(mktemp -d)"
+          git archive FETCH_HEAD qualification/hsm-r06 | tar -xf - -C "$tmp"
+          (cd "$tmp/qualification/hsm-r06" && sha256sum -c SHA256SUMS)
+          git checkout --detach FETCH_HEAD
+          BASE="$(git rev-parse origin/main)" HEAD="$(git rev-parse HEAD)" EVENT=pull_request GITHUB_OUTPUT="$RUNNER_TEMP/readback.out" python3 scripts/commerce/verify-hsm-r06-closeout.py
+          grep -Fx 'isolated=true' "$RUNNER_TEMP/readback.out"
+          echo 'Independent HSM-R06 archive and acceptance readback PASS'

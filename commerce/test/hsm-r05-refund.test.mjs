@@ -48,7 +48,7 @@ test('HSM-R05 delivered request budget is reclaimed durably and a duplicate full
  x.setAccounting('40','40');x.setProof(p);
  assert.equal((await x.refundList()).items[0].state,'PARTIAL_FUNDED_REFUND_FINALIZED');
  const db=new Database(x.f.file);
- try{assert.equal(db.get('SELECT funds_returned FROM refund_reconciliations WHERE request_id=?',p.requestId).funds_returned,1);assert.equal(db.get('SELECT MAX(version) AS version FROM migrations').version,7);}finally{db.close();}
+ try{assert.equal(db.get('SELECT funds_returned FROM refund_reconciliations WHERE request_id=?',p.requestId).funds_returned,1);assert.equal(db.get('SELECT MAX(version) AS version FROM migrations').version,8);}finally{db.close();}
  const second=(await x.remedy('60',b32(405))).proposal;
  assert.notEqual(second.refundId,p.refundId);
  x.setAccounting('100','100');x.setProof(second);

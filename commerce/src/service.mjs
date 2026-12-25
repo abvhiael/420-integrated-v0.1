@@ -1,7 +1,7 @@
 import { keccak256, toUtf8Bytes } from 'ethers';
 import { requireThat, text, wallet, bytes32, integer, quantity, keys, id, hash, safeMedia, encryptDelivery, decryptDelivery } from './security.mjs';
 import { fixedPrice, orderStates } from './authority.mjs';
-import { canonicalRefundProposal, refundAccounting, refundRequestEvidence } from './refund.mjs';
+import { canonicalRefundProposal, refundAccounting, refundRequestEvidence, arbitrationRefundCommitment } from './refund.mjs';
 import {MARKET_ARBITRATION_DOMAIN,MARKET_ORIGIN_COMPONENT,CASE_STATES} from './arbitration.mjs';
 
 const editableScopes = ['branding','catalogue','categories','media'];
@@ -389,6 +389,18 @@ export class CommerceService {
     const status=kind==='refund'?await this.status(actor,attemptId,source):{paymentId:null};
     let proposal=null;
     if(kind==='refund') {
+      proposal=await this.prepareRefundRequest(actor,storeId,attemptId,row,source,status,request);
+    }
+    else {
+      const order=await source.order(bytes32(row.order_id));
+      requireThat(wallet(order.seller)===wallet(actor),'dispute_party_mismatch',403);
+      proposal=this.prepareDispute(actor,storeId,row,order,source,request);
+    }
+    // Governance / Arbitration alone authorizes effects. No fabricated signed transaction.
+    return {kind,orderId:row.order_id,merchantId:store.merchant_id,amount:proposal?.amount??row.total,asset:row.asset,paymentId:status.paymentId??null,proposal,status:'CANONICAL_AUTHORITY_ACTION_REQUIRED',executed:false,refunded:false,disputed:false,authority:kind==='refund'?'Pay.RefundManager420':'Market.OrderRegistry420 / 420Arbitration',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+  }
+  async prepareRefundRequest(actor,storeId,attemptId,row,source,status,request,governed=null) {
+    let proposal;
       requireThat(status.paymentId&&status.receiptHash,'refund_not_authorized',409);
       keys(request,['amount','reasonHash']);bytes32(request.reasonHash);
       requireThat(typeof request.amount==='string'&&/^[1-9][0-9]{0,77}$/.test(request.amount)&&BigInt(request.amount)<2n**256n,'refund_amount_invalid');
@@ -396,6 +408,9 @@ export class CommerceService {
       requireThat(payment.receiptHash===status.receiptHash&&payment.invoiceId===status.invoiceId,'refund_payment_correlation',503);
       const existing=this.db.get('SELECT * FROM refund_requests WHERE payment_id=? AND reason_hash=? AND amount=?',status.paymentId,request.reasonHash,request.amount);
       if(existing){
+        const link=this.db.get('SELECT * FROM arbitration_refund_links WHERE request_id=?',existing.request_id);
+        if(governed)requireThat(link?.case_id===governed.caseId,'arbitration_refund_conflict',409);
+        else requireThat(!link,'arbitration_refund_route_required',409);
         const observation=await this.observeRefund(source,existing);
         this.persistRefund(source,existing,observation);
         proposal=await this.refundPlan(source,existing,payment,status,observation);
@@ -408,55 +423,94 @@ export class CommerceService {
         const recorded=this.mutate(actor,storeId,'refund_request',row.order_id,()=>{
           for(const [r,o] of observations)this.persistRefund(source,r,o);
           const duplicate=this.db.get('SELECT * FROM refund_requests WHERE payment_id=? AND reason_hash=? AND amount=?',status.paymentId,request.reasonHash,request.amount);
-          if(duplicate)return duplicate;
+          if(duplicate){
+            const link=this.db.get('SELECT * FROM arbitration_refund_links WHERE request_id=?',duplicate.request_id);
+            if(governed)requireThat(link?.case_id===governed.caseId,'arbitration_refund_conflict',409);
+            else requireThat(!link,'arbitration_refund_route_required',409);
+            return duplicate;
+          }
+          if(governed)requireThat(!this.db.get('SELECT case_id FROM arbitration_refund_links WHERE case_id=? OR order_id=?',governed.caseId,row.order_id),'arbitration_refund_conflict',409);
           const unresolved=this.db.all('SELECT r.amount FROM refund_requests r LEFT JOIN refund_reconciliations o ON o.request_id=r.request_id WHERE r.payment_id=? AND COALESCE(o.funds_returned,0)=0',status.paymentId);
           requireThat(unresolved.length<50,'refund_request_capacity',409);
           const pending=unresolved.reduce((sum,item)=>sum+BigInt(item.amount),0n);
           // Conservative: cumulative Pay authorization cannot be assigned to a local request.
           requireThat(BigInt(terms.amount)+pending<=BigInt(terms.refundableMaximum)-BigInt(terms.previousRefunded),'refund_pending_exceeds_available',409);
-          const requestId=id();
+          const requestId=governed?governed.refundId.slice(2):id();
           this.db.run('INSERT INTO refund_requests VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',requestId,storeId,attemptId,status.paymentId,row.order_id,terms.amount,terms.settlementAsset,terms.recipient,request.reasonHash,terms.previousRefunded,'PENDING_GOVERNANCE',this.now());
+          if(governed)this.db.run('INSERT INTO arbitration_refund_links(case_id,round,order_id,request_id,ruling_hash,remedy_commitment) VALUES(?,?,?,?,?,?)',governed.caseId,governed.round,row.order_id,requestId,governed.rulingHash,governed.commitment);
           return this.db.get('SELECT * FROM refund_requests WHERE request_id=?',requestId);
         });
         proposal={...terms,...await this.refundPlan(source,recorded,payment,status,null)};
       }
-    }
-    else {
-      keys(request,['disputeHash']);
-      bytes32(request.disputeHash);
-      // Only the Market V1 original buyer or seller may call disputeOrder.
-      // The merchant dashboard acts for the canonical seller, never Arbitration.
-      const canonical=await source.order(bytes32(row.order_id));
-      requireThat(wallet(canonical.seller)===wallet(actor),'dispute_party_mismatch',403);
-      requireThat(['2','3'].includes(String(canonical.status)),'dispute_not_eligible',409);
-      requireThat(canonical.disputeHash===undefined||!canonical.disputeHash||canonical.disputeHash==='0x'+'0'.repeat(64),'dispute_already_committed',409);
-      const requestId=this.mutate(actor,storeId,'dispute_request',row.order_id,()=>{
-        const existing=this.db.get('SELECT * FROM dispute_requests WHERE order_id=?',row.order_id);
-        if(existing) {
-          requireThat(existing.dispute_hash===request.disputeHash&&existing.requester===wallet(actor),'dispute_conflict',409);
-          return existing.request_id;
-        }
-        const requestId=id();
-        this.db.run('INSERT INTO dispute_requests(request_id,store_id,attempt_id,order_id,dispute_hash,requester,state,created_at) VALUES(?,?,?,?,?,?,?,?)',requestId,storeId,attemptId,row.order_id,request.disputeHash,wallet(actor),'AWAITING_MARKET_WALLET_SUBMISSION',this.now());
-        return requestId;
-      });
-      proposal={requestId,orderId:row.order_id,disputeHash:request.disputeHash,requester:wallet(actor),intent:source.intent('disputeOrder',[bytes32(row.order_id),request.disputeHash]),state:'AWAITING_MARKET_WALLET_SUBMISSION',executed:false,arbitrationCaseOpened:false};
-    }
-    // Governance / Arbitration alone authorizes effects. No fabricated signed transaction.
-    return {kind,orderId:row.order_id,merchantId:store.merchant_id,amount:proposal?.amount??row.total,asset:row.asset,paymentId:status.paymentId??null,proposal,status:'CANONICAL_AUTHORITY_ACTION_REQUIRED',executed:false,refunded:false,disputed:false,authority:kind==='refund'?'Pay.RefundManager420':'Market.OrderRegistry420 / 420Arbitration',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    return proposal;
   }
-  async merchantArbitrationPrepare(actor,storeId,attemptId,request={}) {
-    keys(request,['remedyHash']);bytes32(request.remedyHash);
+  // Both original Market parties may use their own signed checkout route; a
+  // merchant controller must also be the original seller, not merely a delegate.
+  async buyerDisputeContext(actor,attemptId) {
+    actor=wallet(actor);
+    const attempt=this.db.get('SELECT a.*,c.store_id FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE a.attempt_id=?',objectID(attemptId));
+    requireThat(attempt&&attempt.customer_scope===actor,'forbidden',403);
+    const source=await this.source(),order=await source.order(bytes32(attempt.order_id));
+    this.assertDisputeOrder(attempt,order);
+    return {actor,attempt,source,order,storeId:attempt.store_id};
+  }
+  assertDisputeOrder(attempt,order) {
+    requireThat(order&&Number(order.status)>0&&order.listingId===attempt.listing_id&&Number(order.listingRevision)===attempt.listing_revision&&wallet(order.buyer)===attempt.customer_scope&&wallet(order.seller)===attempt.seller&&order.quantity===attempt.quantity&&wallet(order.paymentAsset)===attempt.asset&&order.totalAmount===attempt.total,'order_correlation',503);
+  }
+  otherDisputeParty(order,actor) {
+    actor=wallet(actor);
+    const buyer=wallet(order.buyer),seller=wallet(order.seller);
+    requireThat(buyer!==seller&&(actor===buyer||actor===seller),'dispute_party_mismatch',403);
+    return actor===buyer?seller:buyer;
+  }
+  prepareDispute(actor,storeId,attempt,order,source,request) {
+    actor=wallet(actor);
+    keys(request,['disputeHash']);bytes32(request.disputeHash);
+    requireThat(['2','3'].includes(String(order.status)),'dispute_not_eligible',409);
+    this.assertDisputeOrder(attempt,order);this.otherDisputeParty(order,actor);
+    requireThat(!order.disputeHash||order.disputeHash==='0x'+'0'.repeat(64),'dispute_already_committed',409);
+    const requestId=this.mutate(actor,storeId,'dispute_request',attempt.order_id,()=>{
+      const existing=this.db.get('SELECT * FROM dispute_requests WHERE order_id=?',attempt.order_id);
+      if(existing){
+        requireThat(existing.store_id===storeId&&existing.attempt_id===attempt.attempt_id&&existing.dispute_hash===request.disputeHash&&existing.requester===actor,'dispute_conflict',409);
+        return existing.request_id;
+      }
+      const requestId=id();
+      this.db.run('INSERT INTO dispute_requests(request_id,store_id,attempt_id,order_id,dispute_hash,requester,state,created_at) VALUES(?,?,?,?,?,?,?,?)',requestId,storeId,attempt.attempt_id,attempt.order_id,request.disputeHash,actor,'AWAITING_MARKET_WALLET_SUBMISSION',this.now());
+      return requestId;
+    });
+    return {requestId,orderId:attempt.order_id,disputeHash:request.disputeHash,requester:actor,intent:source.intent('disputeOrder',[attempt.order_id,request.disputeHash]),state:'AWAITING_MARKET_WALLET_SUBMISSION',executed:false,arbitrationCaseOpened:false};
+  }
+  async buyerDisputePrepare(actor,attemptId,request) {
+    const c=await this.buyerDisputeContext(actor,attemptId);
+    return this.prepareDispute(c.actor,c.storeId,c.attempt,c.order,c.source,request);
+  }
+  async arbitrationContext(actor,storeId,attemptId,buyerRoute=false) {
+    if(buyerRoute)return this.buyerDisputeContext(actor,attemptId);
     const {source,merchant}=await this.access(actor,storeId,'publish');
-    requireThat(wallet(merchant.controller)===wallet(actor),'forbidden',403);
-    requireThat(source.arbitration,'arbitration_unavailable',503);
+    actor=wallet(actor);
+    requireThat(wallet(merchant.controller)===actor,'forbidden',403);
     const attempt=this.db.get('SELECT a.* FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=? AND a.attempt_id=?',storeId,objectID(attemptId));
     requireThat(attempt,'not_found',404);
-    const dispute=this.db.get('SELECT * FROM dispute_requests WHERE store_id=? AND order_id=?',storeId,attempt.order_id);
-    requireThat(dispute&&dispute.requester===wallet(actor),'dispute_request_required',409);
     const order=await source.order(bytes32(attempt.order_id));
-    requireThat(String(order.status)==='6'&&order.disputeHash===dispute.dispute_hash&&wallet(order.seller)===wallet(actor),'market_dispute_not_finalized',409);
-    requireThat(wallet(order.buyer)!==wallet(actor),'arbitration_same_party',409);
+    requireThat(wallet(order.seller)===actor,'market_dispute_not_finalized',409);
+    this.assertDisputeOrder(attempt,order);
+    return {actor,source,attempt,order,storeId};
+  }
+  validateDisputeCase(order,dispute,record) {
+    const claimant=wallet(dispute.requester),respondent=this.otherDisputeParty(order,claimant);
+    requireThat(record.exists===true&&wallet(record.claimant)===claimant&&wallet(record.respondent)===respondent&&record.domainId===MARKET_ARBITRATION_DOMAIN&&record.originComponentId===MARKET_ORIGIN_COMPONENT&&record.originObjectId===dispute.order_id&&record.claimHash===dispute.dispute_hash&&record.requestedRemedyHash===dispute.arbitration_remedy_hash,'arbitration_case_mismatch',503);
+    return {claimant,respondent};
+  }
+  async merchantArbitrationPrepare(actor,storeId,attemptId,request={},buyerRoute=false) {
+    keys(request,['remedyHash']);bytes32(request.remedyHash);
+    const c=await this.arbitrationContext(actor,storeId,attemptId,buyerRoute);
+    ({actor,storeId}=c);const {source,attempt,order}=c;
+    requireThat(source.arbitration,'arbitration_unavailable',503);
+    const dispute=this.db.get('SELECT * FROM dispute_requests WHERE store_id=? AND order_id=?',storeId,attempt.order_id);
+    requireThat(dispute&&dispute.requester===actor,'dispute_request_required',409);
+    requireThat(String(order.status)==='6'&&order.disputeHash===dispute.dispute_hash,'market_dispute_not_finalized',409);
+    const respondent=this.otherDisputeParty(order,actor);
     const policy=await source.arbitration.policy();
     requireThat(policy.exists===true&&policy.active===true&&wallet(policy.resolver)!=='0x'+'0'.repeat(40),'arbitration_policy_inactive',503);
     requireThat(source.arbitration.domainId===MARKET_ARBITRATION_DOMAIN&&source.arbitration.componentId===MARKET_ORIGIN_COMPONENT,'arbitration_domain_mismatch',503);
@@ -466,65 +520,98 @@ export class CommerceService {
       requireThat(!found.arbitration_remedy_hash||found.arbitration_remedy_hash===request.remedyHash,'arbitration_remedy_conflict',409);
       this.db.run('UPDATE dispute_requests SET arbitration_remedy_hash=? WHERE request_id=?',request.remedyHash,dispute.request_id);
     });
-    const args=[MARKET_ARBITRATION_DOMAIN,wallet(order.buyer),MARKET_ORIGIN_COMPONENT,bytes32(attempt.order_id),dispute.dispute_hash,request.remedyHash];
-    return {requestId:dispute.request_id,orderId:attempt.order_id,claimant:wallet(actor),respondent:wallet(order.buyer),claimHash:dispute.dispute_hash,requestedRemedyHash:request.remedyHash,policy:{resolver:wallet(policy.resolver),appealResolver:policy.appealResolver,evidenceWindow:policy.evidenceWindow,appealWindow:policy.appealWindow,maxAppeals:policy.maxAppeals},intent:source.arbitration.intent('openCase',args),state:'ARBITRATION_WALLET_SUBMISSION_REQUIRED',caseOpened:false,remedyExecuted:false,provenance:{chainId:source.chainId,blockHash:source.blockHash,finalized:true}};
+    const args=[MARKET_ARBITRATION_DOMAIN,respondent,MARKET_ORIGIN_COMPONENT,bytes32(attempt.order_id),dispute.dispute_hash,request.remedyHash];
+    return {requestId:dispute.request_id,orderId:attempt.order_id,claimant:actor,respondent,claimHash:dispute.dispute_hash,requestedRemedyHash:request.remedyHash,policy:{resolver:wallet(policy.resolver),appealResolver:policy.appealResolver,evidenceWindow:policy.evidenceWindow,appealWindow:policy.appealWindow,maxAppeals:policy.maxAppeals},intent:source.arbitration.intent('openCase',args),state:'ARBITRATION_WALLET_SUBMISSION_REQUIRED',caseOpened:false,remedyExecuted:false,provenance:this.provenance(source)};
   }
-  async merchantArbitrationBind(actor,storeId,attemptId,request={}) {
+  async merchantArbitrationBind(actor,storeId,attemptId,request={},buyerRoute=false) {
     keys(request,['caseId']);bytes32(request.caseId);
-    const {source,merchant}=await this.access(actor,storeId,'publish');
-    requireThat(wallet(merchant.controller)===wallet(actor),'forbidden',403);
+    const c=await this.arbitrationContext(actor,storeId,attemptId,buyerRoute);
+    ({actor,storeId}=c);const {source,attempt,order}=c;
     requireThat(source.arbitration,'arbitration_unavailable',503);
-    const attempt=this.db.get('SELECT a.* FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=? AND a.attempt_id=?',storeId,objectID(attemptId));
-    requireThat(attempt,'not_found',404);
     const dispute=this.db.get('SELECT * FROM dispute_requests WHERE store_id=? AND order_id=?',storeId,attempt.order_id);
-    requireThat(dispute?.arbitration_remedy_hash&&dispute.requester===wallet(actor),'arbitration_plan_required',409);
-    const order=await source.order(bytes32(attempt.order_id));
-    requireThat(String(order.status)==='6'&&order.disputeHash===dispute.dispute_hash
-      &&wallet(order.seller)===wallet(actor),'market_dispute_not_finalized',409);
+    requireThat(dispute?.arbitration_remedy_hash,'arbitration_plan_required',409);
+    requireThat(String(order.status)==='6'&&order.disputeHash===dispute.dispute_hash,'market_dispute_not_finalized',409);
     const caseRecord=await source.arbitration.getCase(request.caseId);
-    requireThat(caseRecord.exists===true&&wallet(caseRecord.claimant)===wallet(actor)&&wallet(caseRecord.respondent)===wallet(order.buyer)&&caseRecord.domainId===MARKET_ARBITRATION_DOMAIN&&caseRecord.originComponentId===MARKET_ORIGIN_COMPONENT&&caseRecord.originObjectId===attempt.order_id&&caseRecord.claimHash===dispute.dispute_hash&&caseRecord.requestedRemedyHash===dispute.arbitration_remedy_hash,'arbitration_case_mismatch',503);
+    this.validateDisputeCase(order,dispute,caseRecord);
+    requireThat([1,2,3].includes(Number(caseRecord.state)),'arbitration_state_invalid',503);
     this.mutate(actor,storeId,'arbitration_bind',attempt.order_id,()=>{
       const existing=this.db.get('SELECT arbitration_case_id FROM dispute_requests WHERE request_id=?',dispute.request_id);
       requireThat(!existing.arbitration_case_id||existing.arbitration_case_id===request.caseId,'arbitration_case_conflict',409);
       this.db.run('UPDATE dispute_requests SET arbitration_case_id=? WHERE request_id=?',request.caseId,dispute.request_id);
     });
-    return {orderId:attempt.order_id,caseId:request.caseId,state:CASE_STATES[Number(caseRecord.state)]??'UNKNOWN',finalized:source.finalized,arbitrationCaseOpened:true,remedyExecuted:false};
+    return {orderId:attempt.order_id,caseId:request.caseId,state:CASE_STATES[Number(caseRecord.state)],finalized:source.finalized,arbitrationCaseOpened:true,remedyExecuted:false};
   }
-  async merchantArbitrationAction(actor,storeId,attemptId,action,request={}) {
-    requireThat(['submitEvidence','appeal'].includes(action),'arbitration_action_invalid');
-    const {source,merchant}=await this.access(actor,storeId,'publish');
-    requireThat(wallet(merchant.controller)===wallet(actor),'forbidden',403);
+  async merchantArbitrationAction(actor,storeId,attemptId,action,request={},buyerRoute=false) {
+    requireThat(['submitEvidence','appeal','finalizeRuling'].includes(action),'arbitration_action_invalid');
+    const c=await this.arbitrationContext(actor,storeId,attemptId,buyerRoute);
+    ({actor,storeId}=c);const {source,attempt,order}=c;
     requireThat(source.arbitration,'arbitration_unavailable',503);
-    const attempt=this.db.get('SELECT a.* FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=? AND a.attempt_id=?',storeId,objectID(attemptId));
-    requireThat(attempt,'not_found',404);
     const dispute=this.db.get('SELECT * FROM dispute_requests WHERE store_id=? AND order_id=?',storeId,attempt.order_id);
-    requireThat(dispute?.arbitration_case_id&&dispute.requester===wallet(actor),'arbitration_case_unbound',409);
-    // A stored case ID is a correlation key, never a durable authorization.
-    // Revalidate the original Market dispute and both parties at the same
-    // canonical finalized snapshot as the Arbitration case before each action.
-    const order=await source.order(bytes32(attempt.order_id));
-    requireThat(String(order.status)==='6'&&order.disputeHash===dispute.dispute_hash
-      &&wallet(order.seller)===wallet(actor),'market_dispute_not_finalized',409);
-    const caseRecord=await source.arbitration.getCase(dispute.arbitration_case_id);
-    requireThat(caseRecord.exists===true&&wallet(caseRecord.claimant)===wallet(actor)
-      &&wallet(caseRecord.respondent)===wallet(order.buyer)
-      &&caseRecord.domainId===MARKET_ARBITRATION_DOMAIN
-      &&caseRecord.originComponentId===MARKET_ORIGIN_COMPONENT
-      &&caseRecord.originObjectId===attempt.order_id
-      &&caseRecord.claimHash===dispute.dispute_hash
-      &&caseRecord.requestedRemedyHash===dispute.arbitration_remedy_hash,
-      'arbitration_case_mismatch',503);
+    requireThat(dispute?.arbitration_case_id,'arbitration_case_unbound',409);
+    requireThat(String(order.status)==='6'&&order.disputeHash===dispute.dispute_hash,'market_dispute_not_finalized',409);
+    const record=await source.arbitration.getCase(dispute.arbitration_case_id);
+    const {claimant,respondent}=this.validateDisputeCase(order,dispute,record);
+    requireThat(actor===claimant||actor===respondent,'dispute_party_mismatch',403);
     let args;
     if(action==='submitEvidence'){
       keys(request,['evidenceHash']);bytes32(request.evidenceHash);
-      requireThat(Number(caseRecord.state)===1&&BigInt(caseRecord.evidenceDeadline)>=BigInt(source.blockTimestamp),'arbitration_evidence_closed',409);
+      requireThat(Number(record.state)===1&&BigInt(record.evidenceDeadline)>=BigInt(source.blockTimestamp),'arbitration_evidence_closed',409);
       args=[dispute.arbitration_case_id,request.evidenceHash];
+    }else if(action==='appeal'){
+      keys(request,[]);
+      requireThat(Number(record.state)===2&&BigInt(record.appealDeadline)>=BigInt(source.blockTimestamp)&&Number(record.round)<Number(record.maxAppeals),'arbitration_appeal_closed',409);
+      args=[dispute.arbitration_case_id];
     }else{
       keys(request,[]);
-      requireThat(Number(caseRecord.state)===2&&BigInt(caseRecord.appealDeadline)>=BigInt(source.blockTimestamp)&&Number(caseRecord.round)<Number(caseRecord.maxAppeals),'arbitration_appeal_closed',409);
+      requireThat(Number(record.state)===2&&BigInt(source.blockTimestamp)>BigInt(record.appealDeadline),'arbitration_finalization_unavailable',409);
+      const ruling=await source.arbitration.getRuling(dispute.arbitration_case_id,Number(record.round));
+      requireThat(ruling.exists===true&&wallet(ruling.resolver)===wallet(Number(record.round)===0?record.resolver:record.appealResolver)&&Number(ruling.outcomeCode)>0,'arbitration_ruling_invalid',503);
+      bytes32(ruling.rulingHash);bytes32(ruling.remedyCommitment);
       args=[dispute.arbitration_case_id];
     }
-    return {caseId:dispute.arbitration_case_id,action,requester:wallet(actor),intent:source.arbitration.intent(action,args),executed:false,remedyExecuted:false,provenance:{chainId:source.chainId,blockHash:source.blockHash,finalized:true}};
+    return {caseId:dispute.arbitration_case_id,orderId:attempt.order_id,claimant,respondent,claimHash:dispute.dispute_hash,requestedRemedyHash:dispute.arbitration_remedy_hash,round:Number(record.round),action,requester:actor,intent:source.arbitration.intent(action,args),executed:false,remedyExecuted:false,provenance:this.provenance(source)};
+  }
+  async arbitrationRefund(actor,storeId,attemptId,request={},buyerRoute=false) {
+    keys(request,['amount']);
+    requireThat(typeof request.amount==='string'&&/^[1-9][0-9]{0,77}$/.test(request.amount)&&BigInt(request.amount)<2n**256n,'refund_amount_invalid');
+    const c=await this.arbitrationContext(actor,storeId,attemptId,buyerRoute);
+    ({actor,storeId}=c);const {source,attempt,order}=c;
+    const row=this.db.get('SELECT * FROM dispute_requests WHERE store_id=? AND order_id=?',storeId,attempt.order_id);
+    requireThat(row?.arbitration_case_id&&source.arbitration,'arbitration_binding_unavailable',503);
+    requireThat(['6','7'].includes(String(order.status))&&order.disputeHash===row.dispute_hash,'market_dispute_not_finalized',409);
+    const record=await source.arbitration.getCase(row.arbitration_case_id);
+    this.validateDisputeCase(order,row,record);
+    requireThat(Number(record.state)===3&&BigInt(source.blockTimestamp)>BigInt(record.appealDeadline),'arbitration_ruling_not_final',409);
+    const round=Number(record.round),ruling=await source.arbitration.getRuling(row.arbitration_case_id,round);
+    requireThat(ruling.exists===true&&wallet(ruling.resolver)===wallet(round===0?record.resolver:record.appealResolver)&&Number(ruling.outcomeCode)>0,'arbitration_ruling_invalid',503);
+    bytes32(ruling.rulingHash);bytes32(ruling.remedyCommitment);
+    const status=await this.status(actor,attemptId,source);
+    const terms={chainId:this.chainId,caseId:row.arbitration_case_id,round,orderId:attempt.order_id,paymentId:status.paymentId,recipient:attempt.customer_scope,asset:attempt.asset,amount:request.amount};
+    const commitment=arbitrationRefundCommitment(terms);
+    requireThat(ruling.remedyCommitment===commitment,'arbitration_remedy_commitment_mismatch',409);
+    const existing=this.db.get('SELECT * FROM arbitration_refund_links WHERE case_id=? OR order_id=?',terms.caseId,terms.orderId);
+    const governed={caseId:terms.caseId,round,rulingHash:ruling.rulingHash,commitment,refundId:commitment};
+    requireThat(!existing||(existing.case_id===governed.caseId&&existing.round===round&&existing.ruling_hash===governed.rulingHash&&existing.remedy_commitment===commitment&&existing.request_id===commitment.slice(2)),'arbitration_refund_conflict',409);
+    requireThat(String(order.status)==='6'||existing,'refund_not_authorized',409);
+    const proposal=await this.prepareRefundRequest(actor,storeId,attemptId,attempt,source,status,{amount:request.amount,reasonHash:commitment},governed);
+    return {caseId:terms.caseId,round,rulingHash:ruling.rulingHash,remedyCommitment:commitment,governanceAuthorityRequired:true,arbitrationRulingFinalized:true,proposal:{...proposal,merchantIntent:null,governanceAuthorityRequired:true},executed:false,provenance:this.provenance(source)};
+  }
+  async buyerArbitration(actor,attemptId,action,request={}) {
+    if(action==='prepare')return this.merchantArbitrationPrepare(actor,null,attemptId,request,true);
+    if(action==='bind')return this.merchantArbitrationBind(actor,null,attemptId,request,true);
+    if(action==='refund')return this.arbitrationRefund(actor,null,attemptId,request,true);
+    if(action==='finalize')return this.merchantArbitrationAction(actor,null,attemptId,'finalizeRuling',request,true);
+    return this.merchantArbitrationAction(actor,null,attemptId,action==='evidence'?'submitEvidence':action,request,true);
+  }
+  buyerDisputeAttempts(actor) {
+    actor=wallet(actor);
+    const rows=this.db.all('SELECT attempt_id,order_id FROM checkout_attempts WHERE customer_scope=? ORDER BY expires_at DESC,attempt_id LIMIT 51',actor);
+    return {items:rows.slice(0,50).map(r=>({attemptId:r.attempt_id,orderId:r.order_id})),partial:rows.length>50};
+  }
+  async buyerDisputeStatus(actor,attemptId) {
+    const {source,attempt,order,storeId}=await this.buyerDisputeContext(actor,attemptId);
+    const row=this.db.get('SELECT * FROM dispute_requests WHERE store_id=? AND order_id=?',storeId,attempt.order_id);
+    return {orderId:attempt.order_id,eligible:['2','3'].includes(String(order.status)),dispute:row?await this.disputeSummary(source,row,order):null,provenance:this.provenance(source)};
   }
   async merchantDisputes(actor,storeId) {
     const {source,merchant}=await this.access(actor,storeId,'publish');
@@ -533,30 +620,47 @@ export class CommerceService {
     const items=[];
     for(const row of rows){
       const order=await source.order(bytes32(row.order_id));
-      const marketStatus=String(order.status);
-      const onChain=marketStatus==='6'||marketStatus==='7';
-      const matched=onChain&&order.disputeHash===row.dispute_hash;
-      requireThat(!onChain||matched,'dispute_commitment_mismatch',503);
-      let caseSummary=null,arbitrationRulingFinalized=false;
-      if(row.arbitration_case_id){
-        requireThat(matched&&source.arbitration,'arbitration_binding_unavailable',503);
-        const record=await source.arbitration.getCase(row.arbitration_case_id);
-        requireThat(record.exists===true&&wallet(record.claimant)===wallet(row.requester)&&wallet(record.respondent)===wallet(order.buyer)&&record.domainId===MARKET_ARBITRATION_DOMAIN&&record.originComponentId===MARKET_ORIGIN_COMPONENT&&record.originObjectId===row.order_id&&record.claimHash===row.dispute_hash&&record.requestedRemedyHash===row.arbitration_remedy_hash,'arbitration_case_mismatch',503);
-        const state=CASE_STATES[Number(record.state)];
-        requireThat(state&&state!=='NONE','arbitration_state_invalid',503);
-        let ruling=null;
-        if(['RULED','FINALIZED'].includes(state)){
-          ruling=await source.arbitration.getRuling(row.arbitration_case_id,Number(record.round));
-          const selected=Number(record.round)===0?record.resolver:record.appealResolver;
-          requireThat(ruling.exists===true&&wallet(ruling.resolver)===wallet(selected)&&ruling.rulingHash!=='0x'+'0'.repeat(64)&&ruling.remedyCommitment!=='0x'+'0'.repeat(64),'arbitration_ruling_invalid',503);
-          arbitrationRulingFinalized=state==='FINALIZED';
-        }
-        caseSummary={caseId:row.arbitration_case_id,caseState:state,round:Number(record.round),evidenceDeadline:record.evidenceDeadline,appealDeadline:record.appealDeadline,claimant:record.claimant,respondent:record.respondent,ruling:ruling?{outcomeCode:Number(ruling.outcomeCode),rulingHash:ruling.rulingHash,remedyCommitment:ruling.remedyCommitment,finalized:arbitrationRulingFinalized}:null};
-      }
-      const state=caseSummary?(arbitrationRulingFinalized?'ARBITRATION_FINALIZED_REMEDY_NOT_EXECUTED':'ARBITRATION_'+caseSummary.caseState):matched?(marketStatus==='7'?'MARKET_REFUNDED_NO_ARBITRATION_CASE':'MARKET_DISPUTE_FINALIZED'):'AWAITING_MARKET_WALLET_SUBMISSION';
-      items.push({requestId:row.request_id,attemptId:row.attempt_id,orderId:row.order_id,disputeHash:row.dispute_hash,requester:row.requester,state,marketDisputed:matched,marketStatus,arbitrationCaseOpened:!!caseSummary,arbitrationRulingFinalized,arbitrationCase:caseSummary,remedyExecuted:false});
+      requireThat(wallet(order.seller)===wallet(actor),'dispute_party_mismatch',403);
+      const attempt=this.db.get('SELECT * FROM checkout_attempts WHERE attempt_id=?',row.attempt_id);
+      this.assertDisputeOrder(attempt,order);
+      items.push(await this.disputeSummary(source,row,order));
     }
-    return {items,partial:rows.length===50,authority:source.arbitration?'420Market V1 + ProtocolRegistry-approved independent 420Arbitration':'420Market V1; 420Arbitration unverified/unavailable',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    return {items,partial:rows.length===50,authority:source.arbitration?'420Market V1 + ProtocolRegistry-approved independent 420Arbitration':'420Market V1; 420Arbitration unverified/unavailable',provenance:this.provenance(source)};
+  }
+  async disputeSummary(source,row,order) {
+    const marketStatus=String(order.status);
+    const onChain=marketStatus==='6'||marketStatus==='7';
+    const matched=onChain&&order.disputeHash===row.dispute_hash;
+    requireThat(!onChain||matched,'dispute_commitment_mismatch',503);
+    let caseSummary=null,arbitrationRulingFinalized=false;
+    if(row.arbitration_case_id){
+      requireThat(matched&&source.arbitration,'arbitration_binding_unavailable',503);
+      const record=await source.arbitration.getCase(row.arbitration_case_id);
+      this.validateDisputeCase(order,row,record);
+      const state=CASE_STATES[Number(record.state)];
+      requireThat(state&&state!=='NONE','arbitration_state_invalid',503);
+      let ruling=null;
+      if(['RULED','FINALIZED'].includes(state)){
+        ruling=await source.arbitration.getRuling(row.arbitration_case_id,Number(record.round));
+        const selected=Number(record.round)===0?record.resolver:record.appealResolver;
+        requireThat(ruling.exists===true&&wallet(ruling.resolver)===wallet(selected)&&Number(ruling.outcomeCode)>0,'arbitration_ruling_invalid',503);
+      bytes32(ruling.rulingHash);bytes32(ruling.remedyCommitment);
+        arbitrationRulingFinalized=state==='FINALIZED';
+      }
+      caseSummary={caseId:row.arbitration_case_id,caseState:state,round:Number(record.round),evidenceDeadline:record.evidenceDeadline,appealDeadline:record.appealDeadline,claimant:record.claimant,respondent:record.respondent,canSubmitEvidence:state==='OPEN'&&BigInt(record.evidenceDeadline)>=BigInt(source.blockTimestamp),canAppeal:state==='RULED'&&BigInt(record.appealDeadline)>=BigInt(source.blockTimestamp)&&Number(record.round)<Number(record.maxAppeals),canFinalize:state==='RULED'&&BigInt(source.blockTimestamp)>BigInt(record.appealDeadline),ruling:ruling?{outcomeCode:Number(ruling.outcomeCode),rulingHash:ruling.rulingHash,remedyCommitment:ruling.remedyCommitment,finalized:arbitrationRulingFinalized}:null};
+    }
+    let remedy=null;
+    const link=row.arbitration_case_id?this.db.get('SELECT * FROM arbitration_refund_links WHERE case_id=?',row.arbitration_case_id):null;
+    if(link){
+      requireThat(arbitrationRulingFinalized&&caseSummary.round===link.round&&caseSummary.ruling.rulingHash===link.ruling_hash&&caseSummary.ruling.remedyCommitment===link.remedy_commitment,'arbitration_remedy_binding_mismatch',503);
+      const refund=this.db.get('SELECT * FROM refund_requests WHERE request_id=?',link.request_id);
+      requireThat(refund&&refund.order_id===row.order_id&&refund.reason_hash===link.remedy_commitment,'arbitration_refund_conflict',503);
+      const observed=await this.observeRefund(source,refund);
+      this.persistRefund(source,refund,observed);
+      remedy={refundId:'0x'+refund.request_id,amount:refund.amount,recipient:refund.recipient,asset:refund.asset,commitment:link.remedy_commitment,state:observed.state,executed:observed.fundsReturned===true,governanceAuthorityRequired:true};
+    }
+    const state=caseSummary?(arbitrationRulingFinalized?(remedy?.executed?'ARBITRATION_FINALIZED_REMEDY_EXECUTED':'ARBITRATION_FINALIZED_REMEDY_NOT_EXECUTED'):'ARBITRATION_'+caseSummary.caseState):matched?(marketStatus==='7'?'MARKET_REFUNDED_NO_ARBITRATION_CASE':'MARKET_DISPUTE_FINALIZED'):'AWAITING_MARKET_WALLET_SUBMISSION';
+    return {requestId:row.request_id,attemptId:row.attempt_id,orderId:row.order_id,disputeHash:row.dispute_hash,requester:row.requester,state,marketDisputed:matched,marketStatus,arbitrationCaseOpened:!!caseSummary,arbitrationRulingFinalized,arbitrationCase:caseSummary,remedy,remedyExecuted:remedy?.executed===true};
   }
   async observeRefund(source,request) {
     const payment=await source.payment(bytes32(request.payment_id));
@@ -587,6 +691,7 @@ export class CommerceService {
     const maximum=BigInt(payment.settlementAmount)+BigInt(payment.tipAmount);
     const authorized=BigInt(payment.refundedAmount),amount=BigInt(request.amount);
     const refundId='0x'+request.request_id;
+    const arbitrationLink=this.db.get('SELECT * FROM arbitration_refund_links WHERE request_id=?',request.request_id);
     const complete=authorized+amount===maximum;
     const base={requestId:request.request_id,refundId,requestState:observation?.state??'PENDING_GOVERNANCE',recorded:true,executed:false,transferExecuted:false,paymentId:request.payment_id,orderId:request.order_id,invoiceId:status.invoiceId,merchantId:status.merchantId,seller:status.seller,recipient:request.recipient,settlementAsset:request.asset,amount:request.amount,reasonHash:request.reason_hash,refundableMaximum:maximum.toString(),previousRefunded:authorized.toString(),remainingAfterProposal:(maximum-authorized>=amount?maximum-authorized-amount:0n).toString()};
     if(!source.fundedRefund||!source.refundEscrow||!source.refundRecorded||observation?.fundsReturned||observation?.requestRecordExists)return base;
@@ -600,7 +705,7 @@ export class CommerceService {
     const intents={};
     if([5,7].includes(Number(payment.status))&&amount<=maximum-authorized&&delivered!==null&&BigInt(delivered)===authorized&&unused===0n&&held===0n){
       intents.authorize=source.transaction('PaymentRegistry420','applyRefund',[request.payment_id,request.amount,complete]);
-      if(delivered!==null&&unused===0n&&BigInt(escrow)===0n&&BigInt(invoice.refundUntil??'0')>=BigInt(source.blockTimestamp??Math.floor(this.now()/1000))){
+      if(!arbitrationLink&&delivered!==null&&unused===0n&&BigInt(escrow)===0n&&BigInt(invoice.refundUntil??'0')>=BigInt(source.blockTimestamp??Math.floor(this.now()/1000))){
         intents.merchant=source.transaction('RefundManager420','payMerchantRefund',[refundId,request.payment_id,request.amount,request.reason_hash]);
         intents.merchant.value=request.asset==='0x'+'0'.repeat(40)?request.amount:'0';
       }
@@ -624,7 +729,7 @@ export class CommerceService {
     for(const request of page) {
       const o=await this.observeRefund(source,request);
       this.persistRefund(source,request,o);
-      items.push({requestId:request.request_id,refundId:'0x'+request.request_id,paymentId:request.payment_id,orderId:request.order_id,attemptId:request.attempt_id,amount:request.amount,asset:request.asset,recipient:request.recipient,reasonHash:request.reason_hash,...o});
+      items.push({requestId:request.request_id,refundId:'0x'+request.request_id,paymentId:request.payment_id,orderId:request.order_id,attemptId:request.attempt_id,amount:request.amount,asset:request.asset,recipient:request.recipient,reasonHash:request.reason_hash,arbitrationCaseId:this.db.get('SELECT case_id FROM arbitration_refund_links WHERE request_id=?',request.request_id)?.case_id??null,...o});
     }
     return {items,partial:rows.length>50,refundAuthority:source.fundedRefund?'FINALIZED_REFUND_MANAGER':'UNBOUND_REFUND_MANAGER',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }

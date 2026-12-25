@@ -66,8 +66,8 @@ export async function finalizedArbitrationBinding(config,{send,tag,deadline,now}
   getCase:async caseId=>normalize((await query(addr.cases,linkABIs.cases,'getCase',[bytes32(caseId)]))[0]),
   getRuling:async (caseId,round)=>normalize((await query(addr.rulings,linkABIs.rulings,'getRuling',[bytes32(caseId),Number(round)]))[0]),
   intent:(method,args)=>{
-   requireThat(['openCase','submitEvidence','appeal'].includes(method),'unsupported_arbitration_action');
-   return {chainId:config.chainId,target:addr.cases,contract:'ArbitrationCaseRegistry420',method,args,requiresWalletAuthorization:true,canonicalAuthority:false};
+   requireThat(['openCase','submitEvidence','appeal','finalizeRuling'].includes(method),'unsupported_arbitration_action');
+   return {chainId:config.chainId,target:method==='finalizeRuling'?addr.rulings:addr.cases,contract:method==='finalizeRuling'?'ArbitrationRulingRegistry420':'ArbitrationCaseRegistry420',method,args,requiresWalletAuthorization:true,canonicalAuthority:false};
   }
  };
 }

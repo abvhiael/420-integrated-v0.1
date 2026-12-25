@@ -1,0 +1,124 @@
+{
+  "source": "ea14374b00add381177e868c4c16e8cbf84e0d59",
+  "method": "Direct visual inspection of exact GitHub PNG blobs; token silhouettes contained within canvas; numeric and written currency values match filename.",
+  "tokens": [
+    {
+      "name": "tokens/token-alien.png",
+      "blob": "ff9938f647697393067e4f5f86730cec6ff525f8",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-boombox.png",
+      "blob": "324a23327029ebbe5b68d10d3cf5d30d00556920",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-cheeseburger.png",
+      "blob": "6b69998ad36a65008770930085bc93c8eb1850f0",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-cowboy-boot.png",
+      "blob": "2ef529a33c56d0aec87e3b94ba9de58d6629d4fa",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-flying-saucer.png",
+      "blob": "35e969b51eceea1c6c0da89005063a3508687407",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-garden-gnome.png",
+      "blob": "86675a2d91cee1435c23ef5637e02f230ae30259",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-glass-bong.png",
+      "blob": "0a3baf7c6b06986fa408e47a9875a050b048f89a",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-hippie-van.png",
+      "blob": "0e966e0e1bca55417ca42997da762070d1623254",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-lava-lamp.png",
+      "blob": "44a155335768b95db6f506310f67964cb3557680",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-mushroom.png",
+      "blob": "1e5bbc70b49efdee866f09016ba10929390441ba",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-pink-flamingo.png",
+      "blob": "f5b3632324d391ed26dffc45315ddfa069f81430",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-potted-plant.png",
+      "blob": "17a82121dcf144e290c5956c95b4848b58077b5a",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-racket-raccoon.png",
+      "blob": "c448032b965127166c6a921faf5e1c13d373677d",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-rubber-duck.png",
+      "blob": "d268babe697bb9c512f8176eb12253837ae0ed8c",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-skateboard.png",
+      "blob": "722ded08ba21cf6c8ecc1be86b2a831cef79d329",
+      "visibleSilhouetteClipped": false
+    },
+    {
+      "name": "tokens/token-vw-beetle.png",
+      "blob": "49a8329ffb86bde38363a91a56ed7feca1d0aecf",
+      "visibleSilhouetteClipped": false
+    }
+  ],
+  "currency": [
+    {
+      "name": "currency/money-1.png",
+      "blob": "47dc0538c05d2704d26be7ce34baedd359523507",
+      "denomination": 1,
+      "visibleNumberAndWordsMatch": true
+    },
+    {
+      "name": "currency/money-10.png",
+      "blob": "7baf1ee3261d41c9c573f8ef4cc758ebc5b7aace",
+      "denomination": 10,
+      "visibleNumberAndWordsMatch": true
+    },
+    {
+      "name": "currency/money-100.png",
+      "blob": "5f6210f8cce8ca09852f375bbf9a9e18e593cdf3",
+      "denomination": 100,
+      "visibleNumberAndWordsMatch": true
+    },
+    {
+      "name": "currency/money-25.png",
+      "blob": "0a731365a848b2113b91591e6c1fb3a1e941c123",
+      "denomination": 25,
+      "visibleNumberAndWordsMatch": true
+    },
+    {
+      "name": "currency/money-5.png",
+      "blob": "2db36a6e4a42a4f2d587e010131d254b687dc93a",
+      "denomination": 5,
+      "visibleNumberAndWordsMatch": true
+    },
+    {
+      "name": "currency/money-500.png",
+      "blob": "a95eb1b3ee160bff145c2caad76d7308552d1e50",
+      "denomination": 500,
+      "visibleNumberAndWordsMatch": true
+    }
+  ]
+}

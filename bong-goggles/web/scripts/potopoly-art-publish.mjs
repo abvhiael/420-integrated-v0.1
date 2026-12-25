@@ -57,6 +57,21 @@ async function verified(name,data){
  const isDeed=name.startsWith('cards/property-deeds/');
  const needsAlpha=isDeed||name.startsWith('tokens/')||name==='potopoly-logo.png';
  if(needsAlpha)assert.ok(m.hasAlpha&&alpha.min===0&&alpha.max===255,'Missing meaningful transparency: '+name);
+ let opaqueBounds=null;
+ if(needsAlpha){
+  const {data:rgba,info}=await image.ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  assert.equal(info.channels,4);
+  let left=info.width,top=info.height,right=-1,bottom=-1;
+  for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++)if(rgba[(y*info.width+x)*4+3]>=128){
+   left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+  }
+  assert.ok(right>=left&&bottom>=top,'No visible foreground: '+name);
+  opaqueBounds={left,top,right,bottom};
+  if(name.startsWith('tokens/')){
+   assert.deepEqual([m.width,m.height],[512,512],'Player token canvas: '+name);
+   assert.ok(left>=2&&top>=2&&right<=m.width-3&&bottom<=m.height-3,'Player token visible foreground clips canvas: '+name);
+  }
+ }
  if(isDeed){
   assert.deepEqual([m.width,m.height],manifest.deedDimensions,'Corrected deed dimensions: '+name);
   const {data:rgba,info}=await image.ensureAlpha().raw().toBuffer({resolveWithObject:true});
@@ -65,7 +80,7 @@ async function verified(name,data){
    if(x<5||y<5||x>=info.width-5||y>=info.height-5)assert.equal(rgba[(y*info.width+x)*4+3],0,'Deed transparent safety margin: '+name);
   }
  }
- return {name,bytes:data.length,blob:p.blob,sha256:sha256(data),width:m.width,height:m.height,alpha:!!m.hasAlpha,runtime:p.runtime};
+ return {name,bytes:data.length,blob:p.blob,sha256:sha256(data),width:m.width,height:m.height,alpha:!!m.hasAlpha,opaqueBounds,runtime:p.runtime};
 }
 export async function inventoryPotopoly(root){
  validatePotopolyManifest();

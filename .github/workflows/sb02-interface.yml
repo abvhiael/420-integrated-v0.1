@@ -1,7 +1,7 @@
 name: SB-02 ShutterBud assets and responsive interface
 on:
   push:
-    branches: ['feature/shutterbud-sb02']
+    branches: ['feature/shutterbud-sb02', 'feature/shutterbud-sample-photos']
     paths:
       - 'shutterbud/web/index.html'
       - 'shutterbud/web/app.mjs'

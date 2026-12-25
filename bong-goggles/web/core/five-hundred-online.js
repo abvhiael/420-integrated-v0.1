@@ -19,7 +19,7 @@ function rules(){return '<dialog aria-labelledby="online-rules"><h2 id="online-r
 export function mountFHOnline(root){
  const params=new URLSearchParams(location.search),id=params.get('match'),roomID=params.get('room');
  if(!previewAllowed(location.hostname)||id&&!uid.test(id)||roomID&&!uid.test(roomID)||id&&roomID){root.textContent='Online 500 is not released or the link is invalid.';return {dispose(){}};}
- let live=true,busy=false,timer=null,controller=null,session=null,room=null,viewer=null,selected=[],bid='',nomination='',arranging=false,order=[],notice='',held=null,holdUntil=0,lastSignature='',pending=null,history=null,historyError='',historyBusy=false,social=null,rematchRequest=null;
+ let live=true,busy=false,timer=null,controller=null,session=null,room=null,viewer=null,selected=[],bid='',nomination='',arranging=false,order=[],notice='',held=null,holdUntil=0,lastSignature='',pending=null,history=null,historyError='',historyBusy=false,social=null,rematchRequest=null,actionWaiting=false;
  const key=id?'fh05-pending-'+id:'';
  try{if(id){const x=JSON.parse(sessionStorage.getItem(key)||'null');if(x&&uid.test(x.requestId)&&Number.isSafeInteger(x.expectedSequence)&&(x.action==='move'&&x.move||x.action==='resign'))pending=x;}}catch{}
  function setPending(x){pending=x;try{if(x)sessionStorage.setItem(key,JSON.stringify(x));else sessionStorage.removeItem(key);}catch{}}
@@ -87,16 +87,38 @@ export function mountFHOnline(root){
  }catch(e){if(live){if([401,403,404].includes(e.status)){session=null;room=null;history=null;social?.dispose();social=null;root.innerHTML='<div class="fh-shell">'+header()+'<section class="fh-panel"><p data-notice>'+esc(e.message)+'</p></section>'+rules()+'</div>';}else status(e.message);}}finally{busy=false;controller=null;}}
  async function send(kind,fields={}){if(pending||held||!session||session.status!=='active'||session.turnSeat!==session.viewerSeat)return;
   const request={requestId:crypto.randomUUID(),action:'move',expectedSequence:session.sequence+1,move:{kind,version:session.privateView.version,seat:session.viewerSeat,...fields}};setPending(request);lastSignature='';renderMatch();await refresh();}
- async function lifecycle(action){if(!session||pending||busy)return;if(action==='resign'){if(session.status!=='active'||!confirm('Abandon this match? It will be recorded separately from completed competitive matches.'))return;setPending({requestId:crypto.randomUUID(),action:'resign',expectedSequence:session.sequence+1});lastSignature='';renderMatch();await refresh();return;}
- if(!['finished','resigned','timed_out'].includes(session.status))return;busy=true;try{rematchRequest??=crypto.randomUUID();const r=await post(base+'/'+id+'/rematch',{requestId:rematchRequest});location.assign(route+'?room='+r.room.id);}catch(e){status(e.message);}finally{busy=false;}}
- async function lobbyAct(action,seat){if(busy)return;busy=true;controller=new AbortController();try{
-  if(action==='create'){const r=await post(rooms,{gameId:'500',seatCount:4,visibility:root.querySelector('#fh-visibility').value});location.assign(route+'?room='+r.room.id);return;}
-  if(action==='start'){const r=await post(base,{roomId:room.id});location.assign(route+'?match='+r.session.id);return;}
-  const data={action,seat,expectedRevision:room.revision};
-  if(action==='bot')data.difficulty=root.querySelector('[data-difficulty="'+seat+'"]').value;
-  if(action==='invite')data.target=root.querySelector('[data-friend="'+seat+'"]').value;
-  room=(await post(rooms+'/'+room.id+'/change',data)).room;if(['leave','cancel-room','decline'].includes(action))location.assign(route);
- }catch(e){status(e.message);}finally{busy=false;controller=null;lastSignature='';await refresh();}}
+ // Serialize user intent with background reads instead of silently dropping
+ // clicks during a poll. Rebase unrelated roster changes, not the target seat.
+ async function acquireAction(){if(actionWaiting||!live)return false;actionWaiting=true;const limit=performance.now()+10000;while(busy&&live&&performance.now()<limit)await new Promise(r=>setTimeout(r,25));if(!live||busy){actionWaiting=false;if(live)status('Synchronization busy; retry your action.');return false;}busy=true;controller=new AbortController();return true;}
+ function releaseAction(){busy=false;actionWaiting=false;controller=null;}
+ async function lifecycle(action){if(!session||pending||actionWaiting)return;
+  if(action==='resign'&&(session.status!=='active'||!confirm('Abandon this match? It will be recorded separately from completed competitive matches.')))return;
+  if(!await acquireAction())return;
+  try{
+   if(!session||pending)return;
+   if(action==='resign'){if(session.status!=='active')return;setPending({requestId:crypto.randomUUID(),action:'resign',expectedSequence:session.sequence+1});lastSignature='';renderMatch();return;}
+   if(!['finished','resigned','timed_out'].includes(session.status))return;
+   rematchRequest??=crypto.randomUUID();const r=await post(base+'/'+id+'/rematch',{requestId:rematchRequest});location.assign(route+'?room='+r.room.id);
+  }catch(e){status(e.message);}finally{releaseAction();lastSignature='';await refresh();}}
+ async function lobbyAct(action,seat){if(actionWaiting||!live)return;
+  const displayed=room,original=displayed?.seats?.find(s=>s.index===seat);
+  const visibility=root.querySelector('#fh-visibility')?.value;
+  const difficulty=root.querySelector('[data-difficulty="'+seat+'"]')?.value;
+  const target=root.querySelector('[data-friend="'+seat+'"]')?.value;
+  if(!await acquireAction())return;
+  try{
+   if(action==='create'){const r=await post(rooms,{gameId:'500',seatCount:4,visibility});location.assign(route+'?room='+r.room.id);return;}
+   if(!displayed)throw Error('Room unavailable.');
+   room=(await get(rooms+'/'+displayed.id)).room;
+   if(room.gameId!=='500'||room.id!==displayed.id||!['open','ready'].includes(room.status))throw Error('Room changed; review current state.');
+   if(action==='start'){if(room.status!=='ready')throw Error('Room changed; review current roster.');const r=await post(base,{roomId:room.id});location.assign(route+'?match='+r.session.id);return;}
+   const current=room.seats.find(s=>s.index===seat);
+   if(!original||!current||['controller','subject','difficulty','team'].some(k=>original[k]!==current[k]))throw Error('Seat changed; review current roster.');
+   const data={action,seat,expectedRevision:room.revision};
+   if(action==='bot')data.difficulty=difficulty;
+   if(action==='invite')data.target=target;
+   room=(await post(rooms+'/'+room.id+'/change',data)).room;notice='';if(['leave','cancel-room','decline'].includes(action))location.assign(route);
+  }catch(e){status(e.message);}finally{releaseAction();lastSignature='';await refresh();}}
  function click(e){const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;
   if(a==='rules'){root.querySelector('dialog')?.showModal();return;}if(a==='close'){root.querySelector('dialog')?.close();lastSignature='';return;}if(a==='print'){window.print();return;}if(a==='fullscreen'){if(document.fullscreenElement)document.exitFullscreen?.();else root.requestFullscreen?.();return;}
   if(a==='refresh-history'){void loadHistory();return;}if(a==='resign'||a==='rematch'){void lifecycle(a);return;}if(!id){void lobbyAct(a,Number(b.dataset.seat));return;}if(!session||held||pending)return;const v=session.privateView;

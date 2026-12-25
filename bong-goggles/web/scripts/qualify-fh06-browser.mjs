@@ -12,7 +12,8 @@ try{
  await a.goto(base+path);await action(a,'create').click();await a.waitForURL('**?room=*');const room=idOf(a,'room');
  await b.goto(base+path+'?room='+room);await b.locator('[data-action="join"][data-seat="2"]').click();
  await wait(b,()=>document.querySelector('[data-room-seat="2"]')?.textContent.includes('You'));
- for(const i of [1,3]){await a.locator('[data-action="bot"][data-seat="'+i+'"]').click();await wait(a,i=>document.querySelector('[data-room-seat="'+i+'"]')?.textContent.includes('bot'),i);}
+ for(const i of [1,3]){const changed=a.waitForResponse(r=>r.url().endsWith('/v1/classic-rooms/'+room+'/change')&&r.request().method()==='POST');await a.locator('[data-action="bot"][data-seat="'+i+'"]').click();const response=await changed;assert.equal(response.status(),200,await response.text());await wait(a,i=>document.querySelector('[data-room-seat="'+i+'"]')?.textContent.includes('bot'),i);}
+ await wait(a,()=>document.querySelector('[data-room-seat="2"]')?.textContent.includes('human'));console.log('FH06 LOBBY SYNC PASS');
  const message='<script>window.fh06XSS=true</script> & chat';await a.getByRole('textbox',{name:'Room message'}).fill(message);await a.locator('.fh-chat button').click();
  await b.locator('[data-fh-messages]').getByText(message,{exact:false}).waitFor();assert.equal(await b.evaluate(()=>window.fh06XSS),undefined);
  await action(a,'start').click();await a.waitForURL('**?match=*');const id=idOf(a,'match');await b.goto(base+path+'?match='+id);
@@ -30,4 +31,4 @@ try{
  await b.locator('[data-fh-history] a[href*="'+next+'"]').click();await b.locator('[data-action="accept"][data-seat="2"]').click();await action(a,'start').waitFor();await action(a,'start').click();await a.waitForURL('**?match=*');assert.notEqual(idOf(a,'match'),id);
  assert.deepEqual(errors,[]);
  const result={authenticatedContexts:2,roomChat:true,storedXSSInert:true,draftPreserved:true,abandonment:true,invitationInbox:true,rematchStarted:true,errors};await writeFile(resolve(out,'BROWSER.json'),JSON.stringify(result,null,2)+'\n');console.log('FH06 BROWSER PASS '+JSON.stringify(result));
-}finally{await browser.close();}
+}catch(e){for(let i=0;i<pages.length;i++){const p=pages[i];console.log('FH06 FAILURE VIEW '+i+' '+(await p.locator('body').innerText().catch(()=>'' )).slice(0,1800));await p.screenshot({path:resolve(out,'failure-'+i+'.jpg'),type:'jpeg',fullPage:true}).catch(()=>{});}throw e;}finally{await browser.close();}

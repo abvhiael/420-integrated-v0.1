@@ -1213,7 +1213,70 @@
       "id": "HSM-R09",
       "title": "Merchant operations and fulfilment",
       "scope": "Invoice issue, settlement reporter orchestration, fulfilment commitments, encrypted delivery, order pagination, cancellation and refund UI; end-to-end buyer/seller journey.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+      "archive": "qualification/hsm-r09/",
+      "qualification": {
+        "backend_tests": 62,
+        "sdk_tests": 6,
+        "compiled_abi_checks": 1,
+        "compiler_input_files": 22,
+        "merchant_wallet_tests": 14,
+        "chromium_merchant_scenarios": 3,
+        "retained_merchant_refund_browser": "PASS",
+        "secret_findings": 0,
+        "archive_artifacts": 4,
+        "archive_members": 11,
+        "archive_checksums": 17,
+        "records": [
+          {
+            "name": "abi",
+            "job": 160204835904,
+            "run": 51820107462,
+            "artifact": 17861493539,
+            "sha256": "2474f6cfe05405ff3d1b97f373514d28ada943dc26e9aa68c7b002755a289d43",
+            "qualified_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+            "original_conclusion": "success",
+            "member_count": 2,
+            "disposition": "PASS"
+          },
+          {
+            "name": "service",
+            "job": 160204835420,
+            "run": 51820107462,
+            "artifact": 17862431228,
+            "sha256": "27d1ccb7849be71a36ee51f76984fd6ae2e0f3d1052351daefe612fbb711e2cb",
+            "qualified_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          },
+          {
+            "name": "browser",
+            "job": 160204835774,
+            "run": 51820107462,
+            "artifact": 17862620829,
+            "sha256": "90071dafd6f4dd13d108b560c73c38761d686b4e171e894684ac792597ffbbc8",
+            "qualified_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          },
+          {
+            "name": "security",
+            "job": 160204835883,
+            "run": 51820107462,
+            "artifact": 17861788488,
+            "sha256": "fe616629d84b78715b44f87578aa537d92f6f8327bbd70c5b25bbc47c3bc5014",
+            "qualified_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          }
+        ],
+        "archive_run": 51824959650
+      },
+      "closeout": "Effective only on verified authorized merge. Merchant invoice issuance, reporter reconciliation, protected delivery, seller cancellation and fulfilment, signed paging, native payment, refund controls and buyer completion. Actual HTTP/SQLite/SDK with mocked Wallet/RPC; no live settlement or external delivery claim."
     },
     {
       "id": "HSM-R10",

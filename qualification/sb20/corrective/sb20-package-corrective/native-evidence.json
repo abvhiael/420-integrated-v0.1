@@ -1,0 +1,18 @@
+[
+  {
+    "platform": "ios",
+    "source": "f32e92030a11cc67e97365897829246732143572",
+    "run": 51700864620,
+    "archive_sha256": "3773420ead92ecc6dc1499dc58eb1ad9afaa5f7d01346e79a66632c41e689185",
+    "verified_checksums": 11,
+    "unchanged_native_source": true
+  },
+  {
+    "platform": "android",
+    "source": "7c89ff4e620edd9c0cd9286875ed4dbe86696b99",
+    "run": 51730191533,
+    "archive_sha256": "99a4ad5d50d25c0dd5d48b35e3e56815276067a3e98db3f30e161bbc07d7ec6a",
+    "verified_checksums": 16,
+    "unchanged_native_source": true
+  }
+]

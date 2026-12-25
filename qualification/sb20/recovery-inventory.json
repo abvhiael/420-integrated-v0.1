@@ -1,0 +1,215 @@
+[
+  {
+    "kind": "initial",
+    "run": 51736555605,
+    "job": 159937448936,
+    "artifact": 17829516216,
+    "name": "sb20-browser",
+    "conclusion": "success",
+    "source": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+    "zip_sha256": "02516b0d6b068ea6818249dd71c5121aa5b5444dd9f7dea9b9ae53e688d22b46",
+    "internal_checksums": 5,
+    "files": {
+      "artifact.zip": "02516b0d6b068ea6818249dd71c5121aa5b5444dd9f7dea9b9ae53e688d22b46",
+      "run.json": "e54ed3ce16fb4fbbff23b3af921437c5a0845f9021f3d1c9062a5d3362886ff7",
+      "job.json": "36a60a20d347c7e540d7e769048efec6086ddbde90317b1336b4189738130982",
+      "artifact.json": "9716293036dec4a4b8bc055d13586e4d142e3601905e0db102b3c32e14eb26b8",
+      "job.log": "9243df467cbcbc01eab4e833c5178d01185c8158d9a89317e7e0c4940b118862",
+      "zip-members.json": "60cbb223ae26a57eca1470523016a8b47af7ab330f7cb3af4f46a7c493389751"
+    }
+  },
+  {
+    "kind": "initial",
+    "run": 51736555605,
+    "job": 159937448805,
+    "artifact": 17828844948,
+    "name": "sb20-db",
+    "conclusion": "success",
+    "source": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+    "zip_sha256": "707fb7f6fd24d811baaa56aec5e650f32a6a0a0e5207c43f1d8af8af7f4b85a8",
+    "internal_checksums": 11,
+    "files": {
+      "artifact.zip": "707fb7f6fd24d811baaa56aec5e650f32a6a0a0e5207c43f1d8af8af7f4b85a8",
+      "run.json": "e54ed3ce16fb4fbbff23b3af921437c5a0845f9021f3d1c9062a5d3362886ff7",
+      "job.json": "f7701d04485df29f8c378d994b83e72840a9bbbd45d0c7c8b0d25fb325f6d824",
+      "artifact.json": "a9276a5251d86b71f71b01b4cb7376e875612f8fa8d4b6c7f360d7db380be99b",
+      "job.log": "c575a0ce51f664c0035f63c30fbc672316d43ba6364a96f458b8182323434b45",
+      "zip-members.json": "7aa876161f113095e8908f4f326b3aeefeb94c380594f36da50ae92367719d5e"
+    }
+  },
+  {
+    "kind": "initial",
+    "run": 51736555605,
+    "job": 159937448565,
+    "artifact": 17828264372,
+    "name": "sb20-queue",
+    "conclusion": "failure",
+    "source": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+    "zip_sha256": "2dbf2ac899c33cef280da3878819bd47ab187e6a6a4f45d48447218f9d388386",
+    "internal_checksums": 2,
+    "files": {
+      "artifact.zip": "2dbf2ac899c33cef280da3878819bd47ab187e6a6a4f45d48447218f9d388386",
+      "run.json": "e54ed3ce16fb4fbbff23b3af921437c5a0845f9021f3d1c9062a5d3362886ff7",
+      "job.json": "b643e510ce03b5274235a8c990fbc6d570ef4a7929ba48f445845af51dd0ae18",
+      "artifact.json": "604d1f0ff38e182f11dab8797212214c83886669613424e7865032c9bfa66585",
+      "job.log": "1470c89b5441425dc6b0adb10793feb61f7ee54b42af422e2da7d8fb44ae7506",
+      "zip-members.json": "a525fc149ecc61fa6fe3957c3d926e0d7ade6816c93df05f59cefc9047b6bb57"
+    }
+  },
+  {
+    "kind": "initial",
+    "run": 51736555610,
+    "job": 159937448059,
+    "artifact": 17828359100,
+    "name": "sb20-canonical-recovery",
+    "conclusion": "failure",
+    "source": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+    "zip_sha256": "20d552c0b1ae6f4c601009554dcf0101932bd81865b03cd455ce209a597018bb",
+    "internal_checksums": 4,
+    "files": {
+      "artifact.zip": "20d552c0b1ae6f4c601009554dcf0101932bd81865b03cd455ce209a597018bb",
+      "run.json": "f7355f6179e32eed6dc3e75086a9e58eecf0f29dd0a3b35609cdd67433e13609",
+      "job.json": "4a6d8683dfb7b90c8c431dd271dbff99746d8ebe53c4ce586e9c623b45435d04",
+      "artifact.json": "51393fe84a2dedade8369dd5783f569c40597e1eec74d36572cf0ef2b057a9c7",
+      "job.log": "6ef4499640c2e436a5d7f9fca14a802f2341fa34d16da81fe415efe9fc20a3f4",
+      "zip-members.json": "be18a9ee89bcf5cb4738f9cb66280a71c2cce7f11e0c480c8cf60940138f59e2"
+    }
+  },
+  {
+    "kind": "initial",
+    "run": 51736555480,
+    "job": 159937447880,
+    "artifact": 17829062140,
+    "name": "sb20-package",
+    "conclusion": "success",
+    "source": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+    "zip_sha256": "fc8164539c9e428f3940d2ac278e10ec96b6a8dd836ba978a79c3efc9a92317c",
+    "internal_checksums": 6,
+    "files": {
+      "artifact.zip": "fc8164539c9e428f3940d2ac278e10ec96b6a8dd836ba978a79c3efc9a92317c",
+      "run.json": "ab39695efbffe5312e7de2f65b0405f3b007124048df9b6c43051af33a015c3a",
+      "job.json": "8abecd4f1c1601b15ffb93372dcb22084e7f1decbb94aa2b7f80eba508da0975",
+      "artifact.json": "159d75dd09de2aa50cf3f0850afac0a2fa308af2f88359ca7fe5f2edcd1093b1",
+      "job.log": "378bdc02d58b06e525e60e855231aedf55204750dbedb8c34128b7edccd133d6",
+      "zip-members.json": "b6e24b8dad0c563a19e1f73899e066781e5f8e2326ace97e5d27f99d88d28ab3"
+    }
+  },
+  {
+    "kind": "initial",
+    "run": 51736555465,
+    "job": 159937448015,
+    "artifact": 17829557297,
+    "name": "sb20-projection-rebuild",
+    "conclusion": "success",
+    "source": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+    "zip_sha256": "86617bc7fc84bb368334305362a3af25e7e99f0616fdb3a5a514cfc703f64cb1",
+    "internal_checksums": 4,
+    "files": {
+      "artifact.zip": "86617bc7fc84bb368334305362a3af25e7e99f0616fdb3a5a514cfc703f64cb1",
+      "run.json": "0cddc2db7ffc3a7b676030fe9e6c2e23d406722f610b9705d8e8752b10ae150d",
+      "job.json": "80f4dabe48ee300b484c41a5e36a48684a3b2833a70d075c216361ab10661e37",
+      "artifact.json": "0118842a0dfcca6515d756db0bd0d3139193c7259596425fa0aa443dce6de9c2",
+      "job.log": "20efa24623e465ac19d3b77cfc6c3d5454b54363c4b992aa163a6f251c005b2d",
+      "zip-members.json": "eaa0ca8f4c124b38b95c894002ae9aa418ca8405511f455a905b8a0df816e3ab"
+    }
+  },
+  {
+    "kind": "corrective",
+    "run": 51737407509,
+    "job": 159940156496,
+    "artifact": 17829249838,
+    "name": "sb20-queue-corrective",
+    "conclusion": "success",
+    "source": "f7534e4524f42aada5057c0457501d110ac16bf7",
+    "zip_sha256": "d7538f64423366bc44e23eb3cda8690237dffabea8a23494c615b43bcfec7aa6",
+    "internal_checksums": 2,
+    "files": {
+      "artifact.zip": "d7538f64423366bc44e23eb3cda8690237dffabea8a23494c615b43bcfec7aa6",
+      "run.json": "5850930783b05d144966e89dfd6c097a812998d0a67cfbfded6165f16b1ba769",
+      "job.json": "2d6256885f36fd0b4fa8faeeac27e28b8e42664c8bbf37cc1f0e0416b76ee41b",
+      "artifact.json": "1968177d6acbfec07168f63c888fd6df16bae4d81d74c74b15dc71b4254202d1",
+      "job.log": "b48fc41bad1de5480febc46aae3fac1b119e3f5effe0cb8c877b2badef4caa4e",
+      "zip-members.json": "51242eb02f28c66ce7281243376cec52df8d16ea7a423ee337142a6915dabf7f"
+    }
+  },
+  {
+    "kind": "corrective",
+    "run": 51737407072,
+    "job": 159940154718,
+    "artifact": 17829302596,
+    "name": "sb20-canonical-corrective",
+    "conclusion": "success",
+    "source": "f7534e4524f42aada5057c0457501d110ac16bf7",
+    "zip_sha256": "7374c205156924fe7f49deaef2bc2078bb4cdfb23e820e4556cb55a234e80573",
+    "internal_checksums": 4,
+    "files": {
+      "artifact.zip": "7374c205156924fe7f49deaef2bc2078bb4cdfb23e820e4556cb55a234e80573",
+      "run.json": "d4a6a741f31c6177054994822780ee7a10749b7151763a672af9ff4e525e235e",
+      "job.json": "ca61ebf42c8825c9e4cfad4458d0d25578c00fd4e5d2f735efb96f8643eb41c2",
+      "artifact.json": "cf384a70fd776dd5853edb36edf1eb56e73cf2c263d5269f2db2a5d5ed2a246d",
+      "job.log": "bd2cd52fa53858e1b04103f9b25444c56e9930c3276db0233fc85a51ad5a3457",
+      "zip-members.json": "efdffc491091ce4fd1017a3cbb84521d8b249d41247ce5a2a1f4d946378746c1"
+    }
+  },
+  {
+    "kind": "corrective",
+    "run": 51737492240,
+    "job": 159940434225,
+    "artifact": 17829269725,
+    "name": "sb20-package-final",
+    "conclusion": "failure",
+    "source": "636f7dc7055dd23f9731a8d98a72843590879e66",
+    "zip_sha256": "d8c01efbef7c1a037199cf37b262fe386686c037f73f1c69d0e4f711c89e58f6",
+    "internal_checksums": 2,
+    "files": {
+      "artifact.zip": "d8c01efbef7c1a037199cf37b262fe386686c037f73f1c69d0e4f711c89e58f6",
+      "run.json": "558d6c9c11e940d45048e866e92ca0be97bcff8191ef4f1417db63d1eb3aff9f",
+      "job.json": "b18c66b5a1a39064c774a1a4593488f3b84bba07f069b630b7525ff3e139aa5e",
+      "artifact.json": "72edf6a29c71b397d3d1e974815c52e744a1970ba9d8c25a01f68cd8dc4e202c",
+      "job.log": "3944c3a288fad842e514a3ea03b7394fb3dfe4ac7e90b44f018d5c90b5ee16a1",
+      "zip-members.json": "2bbe9b328ce4569f607ef1d255f9a478a81682e466006e194b0797c3c09589aa"
+    }
+  },
+  {
+    "kind": "supplemental",
+    "run": 51737603085,
+    "job": 159940790108,
+    "artifact": 17829862897,
+    "name": "sb20-media-load",
+    "conclusion": "success",
+    "source": "ae89b74e3384917966464ce0f89c5ba0a97113db",
+    "zip_sha256": "ef6b5ea12d8670ee9a4fed9ed1349589618bbc7d8d46e0ad9ac6e9fafd8db7e2",
+    "internal_checksums": 2,
+    "files": {
+      "artifact.zip": "ef6b5ea12d8670ee9a4fed9ed1349589618bbc7d8d46e0ad9ac6e9fafd8db7e2",
+      "run.json": "fbda6c64eafa6ba94df7a628df03b08493ffae78c0edb8ce57c3fccc07555709",
+      "job.json": "5165c870c34b1b3be865a68f6fd497ca0e53e3a09c8e77cc45675d39759f215c",
+      "artifact.json": "78b156a121e92666d04327f8e16d7971d613e60fb9acb0113b0b3a70c7c1e7e4",
+      "job.log": "2ae36f77c44f5e2d35d512cdbcfa959df860cd5cd31f578d2143f194fd23f122",
+      "zip-members.json": "bc8e6a211c23f3cb789235f7493d988be12fec5eef601172b630638bddb0409c"
+    }
+  },
+  {
+    "kind": "corrective",
+    "run": 51737868292,
+    "job": 159941652679,
+    "artifact": 17829691680,
+    "name": "sb20-package-corrective",
+    "conclusion": "success",
+    "source": "f319c9fd2d9c62d9e80a13122203256f6c848383",
+    "zip_sha256": "32f2895c0fd95f55ca207efe70de247ff257ec7788641df2f49b9cd0323cac9a",
+    "internal_checksums": 7,
+    "files": {
+      "native-evidence.json": "47ab6eedf25f2cd16d634445d89db2d11eb42f700eb9c2533d4f9d25595bdcba",
+      "reproducibility.txt": "2b2437f1280ec69a49f3c1175cdda74e70ad091e8f1bfa869fbe06b79016a15b",
+      "package-readback.txt": "d015c414a8fb7f9e0d87d5140b04a0bc1f3c6d4f7fff8517729e72189d8701f9",
+      "release-candidate.json": "7e9c6b6211e7c6e898787bed4922689d5d96370c6c6dbf52d5fb3c1e67cb1992",
+      "artifact.zip": "32f2895c0fd95f55ca207efe70de247ff257ec7788641df2f49b9cd0323cac9a",
+      "run.json": "4d09de7543aa4e61b1ecc603effb042ac03bbda6766f55b2fef8566b46d5fe14",
+      "job.json": "52e687bf0b21a58fa84456712cc6672e681a0df389d7ee72d63316c4fadfffea",
+      "artifact.json": "c3cb8bbf89dc43f312c897047230e574a40da9368b25b773dcdb5e96231ecd01",
+      "job.log": "1e92ff96bbf836b9610880494a368df9d892cacd195b0adea8e6a024c8dd00d8",
+      "zip-members.json": "e68357d3431450b56bd22b966313e4e4006279a57ee75edfac90c8b4d891a12a"
+    }
+  }
+]

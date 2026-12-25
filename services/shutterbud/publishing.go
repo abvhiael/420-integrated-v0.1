@@ -84,6 +84,8 @@ func publishingReady(ctx context.Context,db *sql.DB)error{
  AND NOT has_column_privilege(current_user,'shutterbud.post_images','post_id','UPDATE')
  AND NOT has_column_privilege(current_user,'shutterbud.collaborators','actor','UPDATE')
  AND has_column_privilege(current_user,'shutterbud.posts','revision','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.posts','schedule_attempts','UPDATE')
+ AND has_column_privilege(current_user,'shutterbud.posts','schedule_retry_at','UPDATE')
  AND has_function_privilege(current_user,'shutterbud.post_visible(uuid,text)','EXECUTE') AND has_function_privilege(current_user,'shutterbud.gallery_visible(uuid,text)','EXECUTE')`).Scan(&ok);if e!=nil{return e};if !ok{return ErrInvalid};return nil
 }
 type postState struct{Owner,State string;Revision int64}
@@ -201,12 +203,37 @@ func applyPublication(ctx context.Context,db *sql.DB,actor string,c pubCommand,c
 // RunDue is a bounded, transactional local scheduler. A restarted process resumes due rows.
 func RunDue(ctx context.Context,db *sql.DB)error{return runDue(ctx,db,nil)}
 func(h *Handler) RunDue(ctx context.Context)error{return runDue(ctx,h.db,h.canonical)}
+// One transaction per due item, with a savepoint for recoverable failures.
+// A broken rendition/provider cannot roll back or starve the entire batch.
+// The same privacy/mutation barrier and completeImages canonical verification
+// remain mandatory before publication.
 func runDue(ctx context.Context,db *sql.DB,config *CanonicalMediaConfig)error{
- tx,e:=socialTx(ctx,db);if e!=nil{return e};defer tx.Rollback()
- rows,e:=tx.QueryContext(ctx,"SELECT p.id::text FROM shutterbud.posts p JOIN shutterbud.profiles a ON a.subject=p.owner AND a.status='active' WHERE p.state='scheduled' AND p.scheduled_at<=clock_timestamp() ORDER BY p.scheduled_at,p.id LIMIT 20");if e!=nil{return e}
- ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return e}
- for _,id:=range ids{if e=completeImages(ctx,tx,id,config);e!=nil{return e};if e=execPub(ctx,tx,"UPDATE shutterbud.posts SET state='published',published_at=clock_timestamp(),scheduled_at=NULL,revision=revision+1 WHERE id=$1",id);e!=nil{return e}}
- return tx.Commit()
+ var failures error
+ for i:=0;i<20;i++{
+  found,e:=runDueOne(ctx,db,config)
+  if e!=nil{failures=errors.Join(failures,e)}
+  if !found||ctx.Err()!=nil{break}
+ }
+ return failures
+}
+func runDueOne(ctx context.Context,db *sql.DB,config *CanonicalMediaConfig)(bool,error){
+ tx,e:=socialTx(ctx,db);if e!=nil{return false,e};defer tx.Rollback()
+ var id string
+ e=tx.QueryRowContext(ctx,`SELECT p.id::text FROM shutterbud.posts p JOIN shutterbud.profiles a ON a.subject=p.owner AND a.status='active'
+ WHERE p.state='scheduled' AND GREATEST(p.scheduled_at,COALESCE(p.schedule_retry_at,p.scheduled_at))<=clock_timestamp()
+ ORDER BY GREATEST(p.scheduled_at,COALESCE(p.schedule_retry_at,p.scheduled_at)),p.id LIMIT 1`).Scan(&id)
+ if errors.Is(e,sql.ErrNoRows){return false,nil};if e!=nil{return false,e}
+ if e=execPub(ctx,tx,"SAVEPOINT due_publication");e!=nil{return false,e}
+ if e=completeImages(ctx,tx,id,config);e!=nil{
+  cause:=e
+  if e=execPub(ctx,tx,"ROLLBACK TO SAVEPOINT due_publication");e!=nil{return false,errors.Join(cause,e)}
+  if e=execPub(ctx,tx,`UPDATE shutterbud.posts SET schedule_attempts=LEAST(schedule_attempts+1,10),
+ schedule_retry_at=clock_timestamp()+make_interval(secs=>LEAST(3600,30*(1<<schedule_attempts))) WHERE id=$1 AND state='scheduled'`,id);e!=nil{return false,errors.Join(cause,e)}
+  if e=tx.Commit();e!=nil{return false,errors.Join(cause,e)}
+  return true,cause
+ }
+ if e=execPub(ctx,tx,"UPDATE shutterbud.posts SET state='published',published_at=clock_timestamp(),scheduled_at=NULL,revision=revision+1 WHERE id=$1",id);e!=nil{return false,e}
+ return true,tx.Commit()
 }
 func pubError(w http.ResponseWriter,e error){if errors.Is(e,errConflict){deny(w,409);return};socialError(w,e)}
 func (h *Handler) postImage(w http.ResponseWriter,r *http.Request,ctx context.Context,actor,id string,slot int){

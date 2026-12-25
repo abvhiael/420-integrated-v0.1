@@ -1,0 +1,135 @@
+name: SB-20 permanent recovery evidence and release freeze
+on:
+  push:
+    branches: ['feature/shutterbud-sb20']
+    paths: ['.github/workflows/sb20-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            qualification/sb20
+      - name: Download exact ZIPs, verify digests and retain job logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, subprocess, zipfile, tarfile
+          root = pathlib.Path("qualification/sb20")
+          root.mkdir(parents=True, exist_ok=True)
+          rows = [["initial",51736555605,159937448936,17829516216,"sb20-browser","success","02516b0d6b068ea6818249dd71c5121aa5b5444dd9f7dea9b9ae53e688d22b46"],["initial",51736555605,159937448805,17828844948,"sb20-db","success","707fb7f6fd24d811baaa56aec5e650f32a6a0a0e5207c43f1d8af8af7f4b85a8"],["initial",51736555605,159937448565,17828264372,"sb20-queue","failure","2dbf2ac899c33cef280da3878819bd47ab187e6a6a4f45d48447218f9d388386"],["initial",51736555610,159937448059,17828359100,"sb20-canonical-recovery","failure","20d552c0b1ae6f4c601009554dcf0101932bd81865b03cd455ce209a597018bb"],["initial",51736555480,159937447880,17829062140,"sb20-package","success","fc8164539c9e428f3940d2ac278e10ec96b6a8dd836ba978a79c3efc9a92317c"],["initial",51736555465,159937448015,17829557297,"sb20-projection-rebuild","success","86617bc7fc84bb368334305362a3af25e7e99f0616fdb3a5a514cfc703f64cb1"],["corrective",51737407509,159940156496,17829249838,"sb20-queue-corrective","success","d7538f64423366bc44e23eb3cda8690237dffabea8a23494c615b43bcfec7aa6"],["corrective",51737407072,159940154718,17829302596,"sb20-canonical-corrective","success","7374c205156924fe7f49deaef2bc2078bb4cdfb23e820e4556cb55a234e80573"],["corrective",51737492240,159940434225,17829269725,"sb20-package-final","failure","d8c01efbef7c1a037199cf37b262fe386686c037f73f1c69d0e4f711c89e58f6"],["supplemental",51737603085,159940790108,17829862897,"sb20-media-load","success","ef6b5ea12d8670ee9a4fed9ed1349589618bbc7d8d46e0ad9ac6e9fafd8db7e2"],["corrective",51737868292,159941652679,17829691680,"sb20-package-corrective","success","32f2895c0fd95f55ca207efe70de247ff257ec7788641df2f49b9cd0323cac9a"]]
+          shas = {"51736555605":"a0d71a9fc72aa3f83f3200f63378b6774ee36154","51736555610":"a0d71a9fc72aa3f83f3200f63378b6774ee36154","51736555480":"a0d71a9fc72aa3f83f3200f63378b6774ee36154","51736555465":"a0d71a9fc72aa3f83f3200f63378b6774ee36154","51737407509":"f7534e4524f42aada5057c0457501d110ac16bf7","51737407072":"f7534e4524f42aada5057c0457501d110ac16bf7","51737492240":"636f7dc7055dd23f9731a8d98a72843590879e66","51737603085":"ae89b74e3384917966464ce0f89c5ba0a97113db","51737868292":"f319c9fd2d9c62d9e80a13122203256f6c848383"}
+          api = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/"
+          def get(route):
+              return subprocess.check_output(["curl","--fail","--silent","--show-error","--location","--retry","2","-H","Authorization: Bearer "+os.environ["GH_TOKEN"],"-H","Accept: application/vnd.github+json","https://api.github.com/"+api+route])
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def save(path, data):
+              path.write_bytes(data)
+              return digest(data)
+          inventory = []
+          for kind, run, job, artifact, name, conclusion, expected in rows:
+              d = root / kind / name
+              d.mkdir(parents=True, exist_ok=True)
+              runraw = get(f"runs/{run}")
+              jobraw = get(f"jobs/{job}")
+              artraw = get(f"artifacts/{artifact}")
+              r, j, a = map(json.loads, (runraw, jobraw, artraw))
+              assert r["id"] == run and r["head_sha"] == shas[str(run)] and r["status"] == "completed", r
+              assert j["id"] == job and j["run_id"] == run and j["conclusion"] == conclusion, j
+              assert a["id"] == artifact and a["name"] == name and a["digest"] == "sha256:" + expected and not a["expired"], a
+              raw = get(f"artifacts/{artifact}/zip")
+              assert digest(raw) == expected, name
+              hashes = {}
+              checks = 0
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None, name
+                  members = [m for m in z.infolist() if not m.is_dir()]
+                  assert len({m.filename for m in members}) == len(members)
+                  for m in members:
+                      p = pathlib.PurePosixPath(m.filename)
+                      assert not p.is_absolute() and ".." not in p.parts, p
+                      hashes[m.filename] = digest(z.read(m))
+                  for m in members:
+                      p = pathlib.PurePosixPath(m.filename)
+                      if p.name == "SHA256SUMS":
+                          for line in z.read(m).decode().splitlines():
+                              if not line.strip(): continue
+                              sha, rel = line.split(maxsplit=1)
+                              rel = rel.lstrip("*")
+                              target = str(p.parent / rel)
+                              assert hashes.get(target) == sha, (name, target, sha)
+                              checks += 1
+                      if p.name in ("source.txt", "source-sha.txt", "commit.txt"):
+                          assert z.read(m).decode().strip() == shas[str(run)], (name, p)
+              assert checks>0, name
+              assert any(pathlib.PurePosixPath(p).name in ("source.txt","source-sha.txt","commit.txt") for p in hashes),name
+              files = {}
+              if name == "sb20-package-corrective":
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      for filename in ("native-evidence.json","reproducibility.txt","package-readback.txt"):
+                          member = next(p for p in hashes if pathlib.PurePosixPath(p).name == filename)
+                          files[filename] = save(d/filename,z.read(member))
+                      packages = {}
+                      for filename, source, scope in (("current.tar.gz",shas[str(run)],"full"),("rollback.tar.gz","651af48627f50553c40b01a0deefbc16664e6c0f","backend-only")):
+                          member = next(p for p in hashes if pathlib.PurePosixPath(p).name == filename)
+                          data = z.read(member)
+                          with tarfile.open(fileobj=io.BytesIO(data),mode="r:gz") as tar:
+                              items = {m.name:tar.extractfile(m).read() for m in tar.getmembers() if m.isfile()}
+                              assert items["payload/source.txt"].decode().strip()==source
+                              assert items["payload/package-scope.txt"].decode().strip()==scope
+                              for line in items["payload/SHA256SUMS"].decode().splitlines():
+                                  sha,rel=line.split(maxsplit=1)
+                                  assert digest(items["payload/"+rel.removeprefix("./")])==sha
+                              m=json.loads(items["payload/manifest.json"])
+                              assert not m["launchEnabled"] and not m["registered"] and m["chainId"] is None
+                              assert not any(m["capabilities"].values()) and not any(m["serviceOrigins"].values())
+                              assert (("payload/web/SHA256SUMS" in items)==(scope=="full"))
+                          packages[filename]={"sha256":digest(data),"source":source,"scope":scope,"zip_member":member}
+                      frozen={"release":"SB-20-pre-testnet-rc","source":shas[str(run)],"schema_version":15,"qualification_only":True,"launch_enabled":False,"registered":False,"operational_gates":["SB-21","SB-22"],"artifact_id":artifact,"artifact_zip_sha256":expected,"artifact_path":str(d/"artifact.zip"),"packages":packages,"native_evidence":json.loads((d/"native-evidence.json").read_text()),"qualification_sources":shas}
+                      files["release-candidate.json"]=save(d/"release-candidate.json",(json.dumps(frozen,sort_keys=True,indent=2)+"\n").encode())
+              for filename, data in (("artifact.zip", raw), ("run.json",runraw), ("job.json",jobraw), ("artifact.json",artraw), ("job.log",get(f"jobs/{job}/logs")), ("zip-members.json",(json.dumps(hashes,sort_keys=True,indent=2)+"\n").encode())):
+                  files[filename] = save(d/filename,data)
+              inventory.append(dict(kind=kind,run=run,job=job,artifact=artifact,name=name,conclusion=conclusion,source=shas[str(run)],zip_sha256=expected,internal_checksums=checks,files=files))
+          (root/"recovery-inventory.json").write_text(json.dumps(inventory,indent=2)+"\n")
+          print("Archived",len(inventory),"exact ZIPs; internal checksums:",sum(x.get("internal_checksums",0) for x in inventory))
+          PY
+      - name: Commit evidence only and verify remote readback
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sb20
+          git commit -m 'SB-20 retain exact recovery qualification archives and frozen release record [skip ci]'
+          published=false
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin refs/heads/feature/shutterbud-sb20
+            if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then git rebase FETCH_HEAD; fi
+            if git push origin HEAD:refs/heads/feature/shutterbud-sb20; then published=true; break; fi
+            sleep 2
+          done
+          test "$published" = true
+          git fetch --no-tags origin refs/heads/feature/shutterbud-sb20
+          git merge-base --is-ancestor HEAD FETCH_HEAD
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path("qualification/sb20")
+          inv=json.loads(subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/"recovery-inventory.json")]))
+          assert len(inv)==11
+          count=0
+          for item in inv:
+              for name, expected in item["files"].items():
+                  path=root/item["kind"]/item["name"]/name
+                  raw=subprocess.check_output(["git","show","FETCH_HEAD:"+str(path)])
+                  assert hashlib.sha256(raw).hexdigest()==expected,path
+                  count+=1
+          print("Verified",count,"archived objects from remote Git commit; 11 exact ZIPs and release freeze metadata.")
+          PY

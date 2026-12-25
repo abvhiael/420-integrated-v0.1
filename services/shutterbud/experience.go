@@ -51,16 +51,26 @@ const feedCondition=`p.state='published' AND shutterbud.post_visible(p.id,$1) AN
 func validFeed(mode,term string)bool{
  switch mode{case "latest","following","discover","viewfinder":return term=="";case "tag":return feedTag.MatchString(term)};return false
 }
+// Serialize snapshots per account; readers share the existing global privacy
+// barrier with each other, while mutations still acquire it exclusively.
+// Acquire the account lock first so waiting same-account readers never hold
+// the global barrier and block unrelated privacy mutations.
+func feedTx(ctx context.Context,db *sql.DB,actor string)(*sql.Tx,error){
+ tx,e:=db.BeginTx(ctx,nil);if e!=nil{return nil,e}
+ if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock(420020,hashtext($1))",actor);e!=nil{tx.Rollback();return nil,e}
+ if _,e=tx.ExecContext(ctx,"SELECT pg_advisory_xact_lock_shared(420004003)");e!=nil{tx.Rollback();return nil,e}
+ return tx,nil
+}
 func(h *Handler) feed(ctx context.Context,actor,mode,term,cursor string,limit int)(FeedPage,error){
  out:=FeedPage{Items:[]json.RawMessage{}}
  if !validFeed(mode,term)||limit<1||limit>50{return out,ErrInvalid}
- tx,e:=socialTx(ctx,h.db);if e!=nil{return out,e};defer tx.Rollback()
+ tx,e:=feedTx(ctx,h.db,actor);if e!=nil{return out,e};defer tx.Rollback()
  if e=active(ctx,tx,actor);e!=nil{return out,e}
  p,e:=feedPreferences(ctx,tx,actor);if e!=nil{return out,e}
  var snapshot string;offset:=0
  if cursor==""{
   // At most eight current snapshots per subject; insertion and pagination
-  // share the same social mutation lock. Membership/ranking are frozen,
+  // share the same social mutation barrier. Membership/ranking are frozen,
   // but privacy and filtering are evaluated anew on every returned page.
   if e=execPub(ctx,tx,"DELETE FROM shutterbud.feed_snapshots WHERE subject=$1 AND (expires_at<=clock_timestamp() OR id IN (SELECT id FROM shutterbud.feed_snapshots WHERE subject=$1 ORDER BY expires_at DESC,id DESC OFFSET 7))",actor);e!=nil{return out,e}
   e=tx.QueryRowContext(ctx,`INSERT INTO shutterbud.feed_snapshots(subject,mode,term,preference_revision,ids)

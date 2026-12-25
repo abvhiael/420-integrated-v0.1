@@ -1,0 +1,20 @@
+{
+  "id": 17829249838,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgyOTI0OTgzOA==",
+  "name": "sb20-queue-corrective",
+  "size_in_bytes": 639,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17829249838",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17829249838/zip",
+  "expired": false,
+  "digest": "sha256:d7538f64423366bc44e23eb3cda8690237dffabea8a23494c615b43bcfec7aa6",
+  "created_at": "2026-12-25T06:12:37Z",
+  "updated_at": "2026-12-25T06:12:37Z",
+  "expires_at": "2027-01-01T06:10:56Z",
+  "workflow_run": {
+    "id": 51737407509,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb20",
+    "head_sha": "f7534e4524f42aada5057c0457501d110ac16bf7"
+  }
+}

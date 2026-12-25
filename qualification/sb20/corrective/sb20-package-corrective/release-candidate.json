@@ -1,0 +1,58 @@
+{
+  "artifact_id": 17829691680,
+  "artifact_path": "qualification/sb20/corrective/sb20-package-corrective/artifact.zip",
+  "artifact_zip_sha256": "32f2895c0fd95f55ca207efe70de247ff257ec7788641df2f49b9cd0323cac9a",
+  "launch_enabled": false,
+  "native_evidence": [
+    {
+      "archive_sha256": "3773420ead92ecc6dc1499dc58eb1ad9afaa5f7d01346e79a66632c41e689185",
+      "platform": "ios",
+      "run": 51700864620,
+      "source": "f32e92030a11cc67e97365897829246732143572",
+      "unchanged_native_source": true,
+      "verified_checksums": 11
+    },
+    {
+      "archive_sha256": "99a4ad5d50d25c0dd5d48b35e3e56815276067a3e98db3f30e161bbc07d7ec6a",
+      "platform": "android",
+      "run": 51730191533,
+      "source": "7c89ff4e620edd9c0cd9286875ed4dbe86696b99",
+      "unchanged_native_source": true,
+      "verified_checksums": 16
+    }
+  ],
+  "operational_gates": [
+    "SB-21",
+    "SB-22"
+  ],
+  "packages": {
+    "current.tar.gz": {
+      "scope": "full",
+      "sha256": "5806a21dc7b82df672e2282b04e51ca9702c8052e89463c71f97f9af92d0d0c9",
+      "source": "f319c9fd2d9c62d9e80a13122203256f6c848383",
+      "zip_member": "current.tar.gz"
+    },
+    "rollback.tar.gz": {
+      "scope": "backend-only",
+      "sha256": "5a01c69d70845de0e38183e4f6a1463d96c7871e72704b3d4ff080c838d9dae1",
+      "source": "651af48627f50553c40b01a0deefbc16664e6c0f",
+      "zip_member": "rollback.tar.gz"
+    }
+  },
+  "qualification_only": true,
+  "qualification_sources": {
+    "51736555465": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+    "51736555480": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+    "51736555605": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+    "51736555610": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+    "51737407072": "f7534e4524f42aada5057c0457501d110ac16bf7",
+    "51737407509": "f7534e4524f42aada5057c0457501d110ac16bf7",
+    "51737492240": "636f7dc7055dd23f9731a8d98a72843590879e66",
+    "51737603085": "ae89b74e3384917966464ce0f89c5ba0a97113db",
+    "51737868292": "f319c9fd2d9c62d9e80a13122203256f6c848383"
+  },
+  "registered": false,
+  "release": "SB-20-pre-testnet-rc",
+  "schema_version": 15,
+  "source": "f319c9fd2d9c62d9e80a13122203256f6c848383"
+}

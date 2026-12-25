@@ -1,0 +1,124 @@
+{
+  "id": 159937448565,
+  "run_id": 51736555605,
+  "workflow_name": "SB-20 scoped PostgreSQL performance, recovery and browser qualification",
+  "head_branch": "feature/shutterbud-sb20",
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51736555605",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOUDQ1jc8AAAAlPQPKdQ",
+  "head_sha": "a0d71a9fc72aa3f83f3200f63378b6774ee36154",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/159937448565",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51736555605/job/159937448565",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-25T06:04:28Z",
+  "started_at": "2026-12-25T06:04:30Z",
+  "completed_at": "2026-12-25T06:06:25Z",
+  "name": "queue",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-25T06:04:31Z",
+      "completed_at": "2026-12-25T06:04:32Z"
+    },
+    {
+      "name": "Initialize containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-25T06:04:32Z",
+      "completed_at": "2026-12-25T06:04:47Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-25T06:04:47Z",
+      "completed_at": "2026-12-25T06:05:40Z"
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-25T06:05:40Z",
+      "completed_at": "2026-12-25T06:05:51Z"
+    },
+    {
+      "name": "Exact source and disposable databases",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-25T06:05:51Z",
+      "completed_at": "2026-12-25T06:05:51Z"
+    },
+    {
+      "name": "Actual feed regression and durable notification delivery restart",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 6,
+      "started_at": "2026-12-25T06:05:51Z",
+      "completed_at": "2026-12-25T06:06:19Z"
+    },
+    {
+      "name": "Run set -euo pipefail",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-25T06:06:19Z",
+      "completed_at": "2026-12-25T06:06:19Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-25T06:06:19Z",
+      "completed_at": "2026-12-25T06:06:20Z"
+    },
+    {
+      "name": "Post Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 14,
+      "started_at": "2026-12-25T06:06:20Z",
+      "completed_at": "2026-12-25T06:06:20Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-25T06:06:20Z",
+      "completed_at": "2026-12-25T06:06:20Z"
+    },
+    {
+      "name": "Stop containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-25T06:06:20Z",
+      "completed_at": "2026-12-25T06:06:22Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-25T06:06:22Z",
+      "completed_at": "2026-12-25T06:06:22Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/159937448565",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "runner_id": 1000219180,
+  "runner_name": "GitHub Actions 1000219180",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

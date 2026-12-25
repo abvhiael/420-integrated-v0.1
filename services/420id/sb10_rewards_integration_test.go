@@ -20,7 +20,7 @@ import(
  sb "github.com/420integrated/420-integrated/services/shutterbud"
 )
 func sb10Cast(t *testing.T,args ...string)string{t.Helper();cmd:=exec.Command("cast",args...);out,e:=cmd.CombinedOutput();if e!=nil{t.Fatalf("local fixture cast %s: %s",args[0],out)};return strings.TrimSpace(string(out))}
-func sb10RewardJourney(t *testing.T,h *sb.Handler,admin *sql.DB,call func(string,string,*http.Cookie,string)*httptest.ResponseRecorder,a,b *http.Cookie,post,actor,accountID,wallet string,created int64,photo []byte,rights *atomic.Bool){
+func sb10RewardJourney(t *testing.T,h *sb.Handler,admin *sql.DB,call func(string,string,*http.Cookie,string)*httptest.ResponseRecorder,a,b *http.Cookie,post,actor,accountID,wallet string,created int64,photo []byte,rights *atomic.Bool,reopen func()*sb.Handler){
  t.Helper();ctx:=context.Background()
  fixture,rpc,key:=os.Getenv("SB10_FIXTURE"),os.Getenv("SB10_ANVIL_RPC"),os.Getenv("SB10_TEST_KEY")
  if len(fixture)!=42||rpc!="http://127.0.0.1:8545"||key==""{t.Fatal("isolated Anvil fixture required")}
@@ -110,5 +110,10 @@ print(json.dumps({"tuple":"("+",".join(map(str,v+[now+90]))+")","keys":"["+",".j
  sb10Cast(t,"rpc","--rpc-url",rpc,"anvil_mine","0x45")
  studioHistory(a,"paid")
  if v:=history(a);len(v)!=1||v[0]["state"]!="paid"{t.Fatal("replayed canonical claim recovery",v)}
+ before:=history(a);h=reopen();if e=h.ConfigureRewards(cfg);e!=nil{t.Fatal(e)}
+ after:=history(a);beforeJSON,_:=json.Marshal(before);afterJSON,_:=json.Marshal(after);if !bytes.Equal(beforeJSON,afterJSON){t.Fatal("reward reconciliation changed across restart",before,after)}
+ studioHistory(a,"paid");view("0","1000000000000000");if len(history(b))!=0{t.Fatal("foreign projection after restart")}
+ if e=admin.QueryRow("SELECT count(*) FROM shutterbud.reward_requests WHERE publication_id=$1",post).Scan(&requests);e!=nil||requests!=1{t.Fatal("durable reward identity",requests,e)}
+ t.Log("SB20 canonical paid reward reconciliation across fresh handler and DB connection PASS")
  _=ctx
 }

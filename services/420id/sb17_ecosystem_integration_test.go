@@ -49,7 +49,7 @@ func sb17ActualEcosystem(t *testing.T, consumerOnly,reciprocalOnly,analyticsOnly
  grants,e:=os.ReadFile("../shutterbud/grants.sql");if e!=nil{t.Fatal(e)};if _,e=admin.Exec(string(grants));e!=nil{t.Fatal(e)}
  if e=sb.Ready(ctx,runtime);e!=nil{t.Fatal(e)}
  if _,e=runtime.Exec("UPDATE shutterbud.sponsored_admissions SET adult_verified=true");e==nil{t.Fatal("runtime can self-admit")}
- var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count!=14{t.Fatal("migration ledger",count,e)}
+ var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count != 15{t.Fatal("migration ledger",count,e)}
  apps:=[]string{"bong-goggles",sb.AppID};if reciprocalOnly{apps=append(apps,ss.AppID)}
  store,e:=NewStore(db,apps);if e!=nil{t.Fatal(e)}
  mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}

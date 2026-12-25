@@ -1,0 +1,9 @@
+{
+  "SHA256SUMS": "8bb8ad4ca27e9ff8325b7c8f2e125cf84e41f97baeac4e572ec6399ed4f7feb0",
+  "current.tar.gz": "34c6ba26c0b0895f18e6a9905bfd19a0188828f07e567b7b4e4a878fc9b4f39b",
+  "native-evidence.json": "47ab6eedf25f2cd16d634445d89db2d11eb42f700eb9c2533d4f9d25595bdcba",
+  "package-readback.txt": "f7d05a2464f9eb585648b6e5ac11356c2296972e97f131db7a6f8d33e5c3c9bf",
+  "reproducibility.txt": "a2d521c7d21d1ae160ebc0077d3c6bb3883464c7fe670146bae6029e5a2ceeae",
+  "rollback.tar.gz": "48e5a93313267340ff8904f66e409693fbe59137b337f67f1e20b734785bc00d",
+  "source.txt": "5267293f4425331d52590a31b8302868a0a7c38da914bd3327b07cbb40895466"
+}

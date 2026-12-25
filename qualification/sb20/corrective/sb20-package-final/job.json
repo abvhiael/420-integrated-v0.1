@@ -1,0 +1,132 @@
+{
+  "id": 159940434225,
+  "run_id": 51737492240,
+  "workflow_name": "SB-20 final worker and deployment package, rollback package and native evidence",
+  "head_branch": "feature/shutterbud-sb20",
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51737492240",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOUDQ1jc8AAAAlPTFZMQ",
+  "head_sha": "636f7dc7055dd23f9731a8d98a72843590879e66",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/159940434225",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51737492240/job/159940434225",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-25T06:11:36Z",
+  "started_at": "2026-12-25T06:11:38Z",
+  "completed_at": "2026-12-25T06:13:22Z",
+  "name": "package",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-25T06:11:38Z",
+      "completed_at": "2026-12-25T06:11:40Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-25T06:11:40Z",
+      "completed_at": "2026-12-25T06:12:30Z"
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-25T06:12:30Z",
+      "completed_at": "2026-12-25T06:12:42Z"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-25T06:12:42Z",
+      "completed_at": "2026-12-25T06:12:42Z"
+    },
+    {
+      "name": "Independent worker deadlines and graceful cancellation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-25T06:12:42Z",
+      "completed_at": "2026-12-25T06:13:05Z"
+    },
+    {
+      "name": "Exact reproducible Linux package and prior rollback package",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 6,
+      "started_at": "2026-12-25T06:13:05Z",
+      "completed_at": "2026-12-25T06:13:19Z"
+    },
+    {
+      "name": "Verify inherited exact native package evidence",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 7,
+      "started_at": "2026-12-25T06:13:19Z",
+      "completed_at": "2026-12-25T06:13:19Z"
+    },
+    {
+      "name": "Run set -euo pipefail",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-25T06:13:19Z",
+      "completed_at": "2026-12-25T06:13:19Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-25T06:13:19Z",
+      "completed_at": "2026-12-25T06:13:20Z"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 16,
+      "started_at": "2026-12-25T06:13:20Z",
+      "completed_at": "2026-12-25T06:13:20Z"
+    },
+    {
+      "name": "Post Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 17,
+      "started_at": "2026-12-25T06:13:20Z",
+      "completed_at": "2026-12-25T06:13:20Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-25T06:13:20Z",
+      "completed_at": "2026-12-25T06:13:20Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-25T06:13:20Z",
+      "completed_at": "2026-12-25T06:13:20Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/159940434225",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "runner_id": 1000219185,
+  "runner_name": "GitHub Actions 1000219185",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

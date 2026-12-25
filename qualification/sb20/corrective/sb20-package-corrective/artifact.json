@@ -1,0 +1,20 @@
+{
+  "id": 17829691680,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgyOTY5MTY4MA==",
+  "name": "sb20-package-corrective",
+  "size_in_bytes": 22763678,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17829691680",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17829691680/zip",
+  "expired": false,
+  "digest": "sha256:32f2895c0fd95f55ca207efe70de247ff257ec7788641df2f49b9cd0323cac9a",
+  "created_at": "2026-12-25T06:16:08Z",
+  "updated_at": "2026-12-25T06:16:08Z",
+  "expires_at": "2027-01-01T06:14:32Z",
+  "workflow_run": {
+    "id": 51737868292,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb20",
+    "head_sha": "f319c9fd2d9c62d9e80a13122203256f6c848383"
+  }
+}

@@ -55,11 +55,12 @@ func ownDB(ctx context.Context,db *sql.DB)error{
  if db==nil{return ErrInvalid};var name string
  if e:=db.QueryRowContext(ctx,"SELECT current_database()").Scan(&name);e!=nil{return e};if name!=databaseName{return ErrInvalid};return nil
 }
-var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql","migrations/004_visual.sql","migrations/005_canonical_media.sql","migrations/006_social_experience.sql","migrations/007_creator_rewards.sql","migrations/008_sponsored_attention.sql","migrations/009_creator_studio.sql","migrations/010_darkroom.sql","migrations/011_communities.sql","migrations/012_livestream.sql","migrations/013_safety.sql","migrations/014_ecosystem.sql"}
+var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql","migrations/004_visual.sql","migrations/005_canonical_media.sql","migrations/006_social_experience.sql","migrations/007_creator_rewards.sql","migrations/008_sponsored_attention.sql","migrations/009_creator_studio.sql","migrations/010_darkroom.sql","migrations/011_communities.sql","migrations/012_livestream.sql","migrations/013_safety.sql","migrations/014_ecosystem.sql","migrations/015_recovery_performance.sql"}
 func migrationDigest(path string)(string,[]byte,error){
  b,e:=assets.ReadFile(path);return fmt.Sprintf("%x",sha256.Sum256(b)),b,e
 }
-func Migrate(ctx context.Context,db *sql.DB)error{
+func Migrate(ctx context.Context,db *sql.DB)error{return migrateSchema(ctx,db,migrationFiles)}
+func migrateSchema(ctx context.Context,db *sql.DB,files []string)error{
  if e:=ownDB(ctx,db);e!=nil{return e}
  if e:=gateway.Migrate(ctx,db);e!=nil{return e}
  tx,e:=db.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
@@ -68,8 +69,8 @@ func Migrate(ctx context.Context,db *sql.DB)error{
  CREATE TABLE IF NOT EXISTS shutterbud.schema_versions(version integer PRIMARY KEY CHECK(version>0),sha256 text NOT NULL CHECK(sha256 ~ '^[0-9a-f]{64}$'
 ),applied_at timestamptz NOT NULL DEFAULT clock_timestamp())`);e!=nil{return e}
  var count,max int
- if e=tx.QueryRowContext(ctx,"SELECT count(*),COALESCE(max(version),0) FROM shutterbud.schema_versions").Scan(&count,&max);e!=nil{return e};if count!=max||max>len(migrationFiles){return ErrInvalid}
- for i,path:=range migrationFiles{
+ if e=tx.QueryRowContext(ctx,"SELECT count(*),COALESCE(max(version),0) FROM shutterbud.schema_versions").Scan(&count,&max);e!=nil{return e};if count!=max||max>len(files){return ErrInvalid}
+ for i,path:=range files{
   hash,body,e:=migrationDigest(path);if e!=nil{return e}
   if i<max{var stored string;if e=tx.QueryRowContext(ctx,"SELECT sha256 FROM shutterbud.schema_versions WHERE version=$1",i+1).Scan(&stored);e!=nil{return e};if stored!=hash{return ErrInvalid};continue}
   if _,e=tx.ExecContext(ctx,string(body));e!=nil{return e}

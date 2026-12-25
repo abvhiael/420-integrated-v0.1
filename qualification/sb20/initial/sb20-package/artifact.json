@@ -1,0 +1,20 @@
+{
+  "id": 17829062140,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgyOTA2MjE0MA==",
+  "name": "sb20-package",
+  "size_in_bytes": 22744444,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17829062140",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17829062140/zip",
+  "expired": false,
+  "digest": "sha256:fc8164539c9e428f3940d2ac278e10ec96b6a8dd836ba978a79c3efc9a92317c",
+  "created_at": "2026-12-25T06:06:37Z",
+  "updated_at": "2026-12-25T06:06:37Z",
+  "expires_at": "2027-01-01T06:04:27Z",
+  "workflow_run": {
+    "id": 51736555480,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb20",
+    "head_sha": "a0d71a9fc72aa3f83f3200f63378b6774ee36154"
+  }
+}

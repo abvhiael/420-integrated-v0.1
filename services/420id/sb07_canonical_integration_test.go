@@ -60,7 +60,7 @@ func sb07CanonicalMedia(t *testing.T,withRewards bool){
  if e=sb.Migrate(ctx,admin);e!=nil{t.Fatal(e)}
  if withRewards{var old bool;if e=admin.QueryRow("SELECT EXISTS(SELECT 1 FROM shutterbud.post_images WHERE original_sha256 IS NULL AND normalized_sha256 IS NULL)").Scan(&old);e!=nil||!old{t.Fatal("legacy provenance incorrectly backfilled",e)}}
  if e=sb.Migrate(ctx,admin);e!=nil{t.Fatal("rerun",e)}
- var versions int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&versions);e!=nil||versions!=14{t.Fatal("version ledger",versions,e)}
+ var versions int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&versions);e!=nil||versions != 15{t.Fatal("version ledger",versions,e)}
  var name string;if e=admin.QueryRow("SELECT display_name FROM shutterbud.profiles WHERE subject=$1",seed).Scan(&name);e!=nil||name!="Legacy"{t.Fatal("legacy profile lost",e)}
  grants,e:=os.ReadFile("../shutterbud/grants.sql");if e!=nil{t.Fatal(e)}
  if _,e=admin.ExecContext(ctx,string(grants));e!=nil{t.Fatal(e)}
@@ -255,7 +255,11 @@ func sb07CanonicalMedia(t *testing.T,withRewards bool){
   if e=centralDB.QueryRow("SELECT a.id::text,w.wallet_address FROM account420.app_subjects s JOIN account420.accounts a ON a.id=s.account_id JOIN account420.wallet_links w ON w.account_id=a.id WHERE s.app_id='shutterbud' AND s.subject_id=$1 AND w.chain_id=31337 AND w.unlinked_at IS NULL",actor).Scan(&accountID,&linked);e!=nil||linked!=wallet{t.Fatal("actual linked beneficiary",e)}
   if _,e=centralDB.Exec("UPDATE account420.accounts SET created_at=clock_timestamp()-interval '8 days' WHERE id=$1",accountID);e!=nil{t.Fatal(e)}
   if e=centralDB.QueryRow("SELECT extract(epoch FROM created_at)::bigint FROM account420.accounts WHERE id=$1",accountID).Scan(&created);e!=nil{t.Fatal(e)}
-  sb10RewardJourney(t,h,admin,call,a,b,post,actor,accountID,linked,created,photo,targets[main].rights)
+  reopen:=func()*sb.Handler{
+   t.Helper();rt,err:=sql.Open("postgres",os.Getenv("SB03_RUNTIME_DSN"));if err!=nil{t.Fatal(err)};t.Cleanup(func(){rt.Close()})
+   config.DB=rt;g,err=gateway.New(config);if err!=nil{t.Fatal(err)};h,err=sb.NewWithCanonicalMedia(ctx,rt,g,cfg);if err!=nil{t.Fatal(err)};return h
+  }
+  sb10RewardJourney(t,h,admin,call,a,b,post,actor,accountID,linked,created,photo,targets[main].rights,reopen)
  }
  // Real Reel, normalized upload, three canonical renditions, range delivery.
  reel:=uid();command(a,"visual","create",obj{"id":reel,"kind":"reel","audience":"public","caption":"Canonical Reel"},200)
@@ -271,7 +275,10 @@ func sb07CanonicalMedia(t *testing.T,withRewards bool){
  complete(videos["main"]);complete(videos["preview"]);command(a,"visual","publish",obj{"visual":reel},409);complete(videos["low"])
  command(a,"visual","publish",obj{"visual":reel},200)
  for _,rend:=range []string{"media","low","preview"}{q:=httptest.NewRequest("GET",sb.Origin+vis+"items/"+reel+"/"+rend+"/1",nil);q.Header.Set("Range","bytes=0-15");q.AddCookie(b);w:=httptest.NewRecorder();h.ServeHTTP(w,q);want(w,206);if w.Body.Len()!=16{t.Fatal("range size",rend)}}
- command(a,"visual","delete",obj{"visual":reel},200);want(call("GET",vis+"items/"+reel+"/media/1",b,""),404)
+ mobile:=call("GET",vis+"items/"+reel+"/mobile/1",b,"");want(mobile,200);if mobile.Header().Get("Content-Type")!="video/mp4"||mobile.Body.Len()<12||string(mobile.Body.Bytes()[4:8])!="ftyp"{t.Fatal("canonical native MP4 compatibility")}
+ targets[videos["main"]].rights.Store(false);want(call("GET",vis+"items/"+reel+"/mobile/1",b,""),503);targets[videos["main"]].rights.Store(true)
+ command(a,"visual","delete",obj{"visual":reel},200);want(call("GET",vis+"items/"+reel+"/media/1",b,""),404);want(call("GET",vis+"items/"+reel+"/mobile/1",b,""),404)
+ t.Log("SB20 canonical-mode native playback and withdrawal PASS")
  command(a,"publishing","delete",obj{"post":post,"revision":rev()},200);want(call("GET",pub+"posts/"+post+"/image/1",b,""),404)
  for id,p:=range targets{
   var withdrawn bool;if e=admin.QueryRow("SELECT withdrawn,stage FROM shutterbud.canonical_media WHERE id=$1",id).Scan(&withdrawn,&stage);e!=nil||!withdrawn||stage!="READY"{t.Fatal("withdrawal",id,e,stage)}

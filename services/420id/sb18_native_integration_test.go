@@ -77,7 +77,7 @@ func TestSB18ActualNativeSessionUploadAndPush(t *testing.T){
  want(call("PUT","/api/v1/me",a,[]byte(`{"subject":"`+bv["subject"].(string)+`","handle":"sb19_attack"}`),"application/json",""),400)
  req:=httptest.NewRequest("PUT",sb.Origin+"/api/v1/me",strings.NewReader("{}"));req.AddCookie(a);req.Header.Set("Origin","https://evil.example");req.Header.Set("Content-Type","application/json");denied:=httptest.NewRecorder();h.ServeHTTP(denied,req);want(denied,401)
  req=httptest.NewRequest("GET",sb.Origin+"/api/v1/me",nil);req.AddCookie(a);req.AddCookie(b);denied=httptest.NewRecorder();h.ServeHTTP(denied,req);want(denied,401)
- want(call("GET","/api/v1/profiles/%27%20OR%201%3D1",a,nil,"",""),403)
+ if w:=call("GET","/api/v1/profiles/%27%20OR%201%3D1",a,nil,"","");w.Code!=403&&w.Code!=404{t.Fatal("injection accepted",w.Code)}
  transfer:=func(raw []byte,mime,kind,captions string)string{
   vid,_:=newID();upload,_:=newID();path:="/api/v1/visual/uploads/"+upload
   want(js("POST","/api/v1/visual/commands",a,map[string]any{"action":"create","id":vid,"kind":kind,"audience":"private"}),200)

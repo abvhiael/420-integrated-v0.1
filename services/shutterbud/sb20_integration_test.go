@@ -68,7 +68,7 @@ func TestSB20ActualPerformanceRecovery(t *testing.T){
  // Concurrent feeds and real command-ledger-backed mutations.
  var wg sync.WaitGroup;errs:=make(chan error,24);start=time.Now()
  for i:=1;i<=12;i++{wg.Add(2);go func(i int){defer wg.Done();p,e:=h.feed(ctx,sb20ID(i),"latest","","",50);if e==nil&&(len(p.Items)!=50||p.Next==""){e=fmt.Errorf("feed page invalid")};errs<-e}(i)
-  go func(i int){defer wg.Done();actor:=sb20ID(i);c:=pubCommand{ID:sb20ID(20000+i),Action:"create",Audience:"public",Caption:"concurrent publication"};e:=applyPublication(ctx,db,actor,c,nil);if e==nil{e=applyPublication(ctx,db,actor,c,nil)};if e==nil{e=applyPublication(ctx,db,actor,pubCommand{ID:sb20ID(21000+i),Action:"like",Post:sb20ID(10100+i)},nil)};errs<-e}(i)}
+  go func(i int){defer wg.Done();actor:=sb20ID(i);c:=pubCommand{ID:sb20ID(20000+i),Action:"create",Audience:"public",Caption:"concurrent publication"};e:=applyPublication(ctx,db,actor,c,nil);if e==nil{e=applyPublication(ctx,db,actor,c,nil)};if e==nil{e=applyPublication(ctx,db,actor,pubCommand{ID:sb20ID(21000+i),Action:"like",Post:sb20ID(10001+(i%12)*100)},nil)};errs<-e}(i)}
  wg.Wait();close(errs);for e:=range errs{if e!=nil{t.Fatal("concurrent workload",e)}}
  if count("SELECT count(*) FROM shutterbud.publication_commands WHERE id BETWEEN $1 AND $2",sb20ID(20001),sb20ID(21012))!=24{t.Fatal("command replay/accounting")}
  if elapsed:=time.Since(start);elapsed>45*time.Second{t.Fatal("performance budget",elapsed)}else{t.Logf("12 feed readers and 24 unique publication/engagement commands: %s",elapsed)}
@@ -94,7 +94,9 @@ func TestSB20ActualPerformanceRecovery(t *testing.T){
  t.Log("SB20 bounded gallery, concurrent feed/publication, authorization, snapshot and scheduler recovery PASS")
 }
 func TestSB20RestoredDatabase(t *testing.T){
- ctx:=context.Background();admin,db:=sb20DB(t)
+ ctx:=context.Background();admin,e:=sql.Open("postgres",os.Getenv("SB03_OPERATOR_DSN"));if e!=nil{t.Fatal(e)};defer admin.Close()
+ db,e:=sql.Open("postgres",os.Getenv("SB03_RUNTIME_DSN"));if e!=nil{t.Fatal(e)};defer db.Close()
+ if e=Ready(ctx,db);e!=nil{t.Fatal("restored grants or schema mismatch before migration/regrant",e)}
  var posts,commands,galleries int
  if e:=admin.QueryRow("SELECT (SELECT count(*) FROM shutterbud.posts),(SELECT count(*) FROM shutterbud.publication_commands),(SELECT count(*) FROM shutterbud.gallery_posts)").Scan(&posts,&commands,&galleries);e!=nil{t.Fatal(e)}
  if posts!=1214||commands!=24||galleries!=100{t.Fatalf("restored durable counts %d %d %d",posts,commands,galleries)}

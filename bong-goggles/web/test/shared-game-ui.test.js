@@ -30,6 +30,10 @@ test('BC-0.3 eight screen routes resolve for all active numbered and catalogue e
    if(game.id==='cross-country-chaos'){
     assert.match(html,/Play against computers/);
     assert.doesNotMatch(html,/New game — not yet available|<fieldset disabled>/);
+    }else if(game.id==='500'){
+    assert.ok(html.includes('data-game-screen="'+screen+'"'),path);
+    assert.doesNotMatch(html,/href="\/games\/500\/(?:play|setup|table|results|history|rematch)(?:["/]|$)/);
+    assert.match(html,/not yet playable|not released/i);
    }else if(game.id==='hearts'&&['play','table'].includes(screen)){
     assert.match(html,/class="hr-fullscreen"/);
     assert.match(html,screen==='play'?/data-hr-local/:/data-hr-preview/);

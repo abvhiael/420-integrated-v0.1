@@ -1,0 +1,55 @@
+name: FH-01 final evidence archival
+on:
+  push:
+    branches: [implementation/fh-01-foundation]
+    paths: ['.github/workflows/fh01-final-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh01
+          sparse-checkout-cone-mode: true
+      - name: Archive and verify existing qualification only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest=qualification/fh01/final
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17830687485/zip" > "$dest/qualification.zip"
+          echo "de773b139d7d5acbcdcf6b44156bae965032eacc41afe6d72871331a4f1d167d  $dest/qualification.zip" | sha256sum -c -
+          test "$(git hash-object "$dest/qualification.zip")" = 2eee44450e9f9449c9f1b6d430721d8baad2ae0e
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile
+          p=pathlib.Path('qualification/fh01/final')
+          z=zipfile.ZipFile(p/'qualification.zip')
+          assert z.testzip() is None
+          names=set(z.namelist())
+          expected={'ARTWORK.json','RUN-ID','SHA256SUMS','SOURCE-SHA','build.log','catalogue.log','foundation.log','install.log','publication.log'}
+          assert names==expected
+          assert z.read('SOURCE-SHA').decode().strip()=='f43c80d3acadb455a53583d6f848e884bf5bcce4'
+          assert z.read('RUN-ID').decode().strip()=='51738672735'
+          checks={}
+          for line in z.read('SHA256SUMS').decode().splitlines():
+              h,n=line.split(maxsplit=1); n=n.removeprefix('./')
+              assert n in expected-{'SHA256SUMS'} and n not in checks
+              assert hashlib.sha256(z.read(n)).hexdigest()==h
+              checks[n]=h
+          assert set(checks)==expected-{'SHA256SUMS'}
+          (p/'PROVENANCE.json').write_text(json.dumps({'run':51738672735,'job':159944221212,'artifact':17830687485,'source':'f43c80d3acadb455a53583d6f848e884bf5bcce4','conclusion':'success','zipBytes':17140,'zipSHA256':'de773b139d7d5acbcdcf6b44156bae965032eacc41afe6d72871331a4f1d167d','zipBlob':'2eee44450e9f9449c9f1b6d430721d8baad2ae0e','members':sorted(names),'checksums':checks},indent=2)+'\n')
+          print('All 8 internal checksums and exact artifact identity verified')
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51738672735" > "$dest/run.json"
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/159944221212/logs" > "$dest/job.log"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-01 permanently archive exact final qualification evidence"
+          git push origin HEAD:implementation/fh-01-foundation

@@ -1,0 +1,17 @@
+{
+  "run": 51735790347,
+  "job": 159935024266,
+  "artifact": 17829811366,
+  "source": "ca9e536caaa51c30295dfae6ad36a83ec843f5fb",
+  "conclusion": "failure",
+  "zipBytes": 4336,
+  "zipSHA256": "679aac89d782652a0a0596c48fb1c78501cb702a7765e16f4ee175de44d193f2",
+  "zipBlob": "91d871987bdd31babaaabba076fc2f16d23a4328",
+  "verifiedInternalChecksums": 7,
+  "retainedPasses": [
+    "5 focused regressions",
+    "frontend build",
+    "148 source PNGs, 127 published assets and 12962888 published bytes"
+  ],
+  "failure": "historical BG-11 growth accounting"
+}

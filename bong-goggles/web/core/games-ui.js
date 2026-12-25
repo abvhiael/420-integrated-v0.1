@@ -1,3 +1,4 @@
+import {FH_LOGO} from './five-hundred-art.js';
 import {MAHJONG_LOGO} from './mahjong-art.js';
 import {renderMahjongTabletop,renderMahjongRules} from './mahjong-tabletop.js';
 import {heartsArt} from './hearts-art.js';
@@ -18,7 +19,7 @@ import {renderGameAccountPanel} from './account-identity.js';
 import {renderCribbageRoute} from './cribbage-ui.js';
 const label=x=>String(x).replaceAll('_',' ').toLowerCase();
 const statusText=game=>game.id==='spades'?'Local play · no wallet':game.id==='mahjong'?'Local computer or four-seat play · no wallet':game.id==='go'?'Playable · no wallet':game.id==='hearts'?'Playable · no wallet':game.id==='go-fish'?'Playable · no wallet':game.id==='rollin-stoned'?'Local play · no wallet':game.id==='euchre'?'Local play · no wallet':game.id==='crazy-eights'?'Local play · no wallet':game.status==='playable'?'Playable · 420ID':game.status==='account'?'Account multiplayer':game.status==='registry'?'Registry only — not yet playable':'Planned — not yet playable';
-const gameLogo=game=>game.id==='mahjong'?'<img class="gf-catalogue-logo" src="'+MAHJONG_LOGO+'" alt="" width="1448" height="1086" decoding="async">':game.id==='go'?'<img class="gf-catalogue-logo" src="'+GO_ART+'go-logo.png" alt="" width="1254" height="1254" decoding="async">':game.id==='hearts'?'<img class="gf-catalogue-logo" src="'+heartsArt('hearts-logo.png')+'" alt="" width="1448" height="1086" decoding="async">':game.id==='go-fish'?'<img class="gf-catalogue-logo" src="'+goFishAsset('go-fish-logo.png')+'" alt="" width="1774" height="887" decoding="async">':'';
+const gameLogo=game=>game.id==='500'?'<img class="gf-catalogue-logo" src="'+FH_LOGO+'" alt="" decoding="async">':game.id==='mahjong'?'<img class="gf-catalogue-logo" src="'+MAHJONG_LOGO+'" alt="" width="1448" height="1086" decoding="async">':game.id==='go'?'<img class="gf-catalogue-logo" src="'+GO_ART+'go-logo.png" alt="" width="1254" height="1254" decoding="async">':game.id==='hearts'?'<img class="gf-catalogue-logo" src="'+heartsArt('hearts-logo.png')+'" alt="" width="1448" height="1086" decoding="async">':game.id==='go-fish'?'<img class="gf-catalogue-logo" src="'+goFishAsset('go-fish-logo.png')+'" alt="" width="1774" height="887" decoding="async">':'';
 // Reuse the exact game artwork already published by the individual art pipelines.
 const catalogueLogos=Object.freeze({
  "cribbage": "cribbage/cribbage-logo.png",
@@ -32,6 +33,7 @@ const catalogueLogos=Object.freeze({
  "euchre": "euchre/logos/euchre-logo.png",
  "rollin-stoned": "rollin-stoned/logos/rollin-stoned-logo.png",
  "spades": "spades/spades-logo.png",
+ "500": "500/500-logo.png",
  "cross-country-chaos": "cross-country-chaos/cross-country-chaos-logo.png"
 });
 const catalogueLogo=game=>Object.hasOwn(catalogueLogos,game.id)?'<img class="gf-catalogue-logo" src="/assets/games/'+catalogueLogos[game.id]+'" alt="" decoding="async">':gameLogo(game);

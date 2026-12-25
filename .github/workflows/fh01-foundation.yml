@@ -1,0 +1,61 @@
+name: FH-01 Canadian 500 foundation
+on:
+  push:
+    branches: [implementation/fh-01-foundation]
+    paths: ['.github/workflows/fh01-foundation.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fh01-foundation
+  cancel-in-progress: false
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and initialize evidence
+        run: |
+          mkdir -p "$RUNNER_TEMP/fh01"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/fh01/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install locked frontend dependency
+        run: npm ci 2>&1 | tee "$RUNNER_TEMP/fh01/install.log"
+      - name: Qualify only revised 500 screen compatibility and Canadian catalogue fixture
+        run: |
+          node --check core/five-hundred-art.js
+          node --check core/classics.js
+          node --check core/games-ui.js
+          node --check core/shared-game-ui.js
+          node --test --test-name-pattern='catalogue and all direct screens remain unreleased' test/five-hundred-foundation.test.js 2>&1 | tee "$RUNNER_TEMP/fh01/foundation.log"
+          node --test --test-name-pattern='Canadian Classics catalogue retains planned/registry boundaries' test/cross-country-chaos.test.js 2>&1 | tee "$RUNNER_TEMP/fh01/catalogue.log"
+      - name: Reconstruct candidate build and finish outstanding publication budget gate
+        run: |
+          npm run build 2>&1 | tee "$RUNNER_TEMP/fh01/build.log"
+          node scripts/qualify-web.mjs 2>&1 | tee "$RUNNER_TEMP/fh01/publication.log"
+          node --input-type=module - <<'JS' > "$RUNNER_TEMP/fh01/ARTWORK.json"
+          import {verifyPublishedFiveHundredArt} from './scripts/five-hundred-art-publish.mjs';
+          console.log(JSON.stringify(await verifyPublishedFiveHundredArt(process.cwd(),process.cwd()+'/dist'),null,2));
+          JS
+      - name: Seal qualification evidence
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/fh01"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fh01-foundation-${{ github.sha }}
+          path: ${{ runner.temp }}/fh01/
+          if-no-files-found: error

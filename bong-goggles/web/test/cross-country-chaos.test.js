@@ -18,9 +18,12 @@ const setDistance=(p,km)=>{p.played=[{type:'mileage',km,uid:123456}];p.km=km;};
 
 test('Canadian Classics catalogue retains planned/registry boundaries without expanding on-chain enum',()=>{
  const group=CLASSIC_COLLECTIONS.find(x=>x.id==='canadian');
- assert.deepEqual(group.games.map(x=>x.title),['Kaiser','Tarabish','Forty-Fives (45s)','120s','Deux Cents (200)','Hola','Rook','Nines','Cross-Country Chaos']);
- assert.equal(group.games.filter(x=>x.status==='account').length,1);
- for(const name of ['Crazy Eights','Euchre','Go Fish','Hearts','Spades','500','Canasta','Rummy','Asshole','Go','Four-Player Mahjong'])
+ assert.deepEqual(group.games.map(x=>x.title),['500 — Cinq Cent','Tarabish','Forty-Fives (45s)','120s','Hola','Rook','Nines','Kaiser']);
+ assert.equal(group.games.filter(x=>x.status==='account').length,0);
+ assert.equal(CLASSIC_COLLECTIONS.find(x=>x.id==='originals').games.find(x=>x.id==='cross-country-chaos').status,'account');
+ assert.equal(group.games[0].status,'planned');
+ assert.equal(group.games[0].players,'4');
+ for(const name of ['Crazy Eights','Euchre','Go Fish','Hearts','Spades','500 — Cinq Cent','Canasta','Rummy','Asshole','Go','Four-Player Mahjong'])
   assert.ok(ALL_CLASSICS.some(x=>x.title===name),name);
  assert.equal(GAME_TYPES.length,7);
  assert.match(renderClassicsCatalogue(),/Planned — not yet playable/);

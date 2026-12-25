@@ -1,6 +1,6 @@
 # FH-02 — Complete Canadian 500 deterministic rules engine
 
-Status: IMPLEMENTED — qualification pending; not released.
+Status: QUALIFIED AND CLOSED (effective upon main merge, 2026-12-25); engine only, not released.
 
 Parent BC-16; depends on closed [FH-01](FH-01-FOUNDATION.md). Preserve the frozen Canadian rules profile. No UI, AI, room authority, transport, wagering or wallet changes in this milestone.
 
@@ -16,11 +16,19 @@ Qualification exercises 30 shared scenarios, including all 25 ordinary contracts
 ## Acceptance
 | Gate | State |
 |---|---|
-| Frozen profile and complete deck, deal, shuffle | Implemented; qualification pending |
-| Auction, kitty, Nullo, trick legality, scoring and match completion | Implemented; qualification pending |
-| Shared JSON vectors and exact actual-engine parity | Implemented; qualification pending |
-| Atomic rejection, private projections, terminal state | Implemented; qualification pending |
-| Isolated frontend publication budget (16 KiB engine module; existing caps unchanged) | Implemented; qualification pending |
-| Permanent qualification evidence and closure | Pending |
+| Frozen profile and complete deck, deal, shuffle | PASS — see final qualification |
+| Auction, kitty, Nullo, trick legality, scoring and match completion | PASS — see final qualification |
+| Shared JSON vectors and exact actual-engine parity | PASS — see final qualification |
+| Atomic rejection, private projections, terminal state | PASS — see final qualification |
+| Isolated frontend publication budget (16 KiB engine module; existing caps unchanged) | PASS — see final qualification |
+| Permanent qualification evidence and closure | PASS — original ZIP independently verified, closure effective on main merge |
 
 Frontend runtime activation remains planned; the full integrated UI/browser/build release qualification is FH-03 and later. No claim of production or multiplayer qualification.
+
+## Final qualification and closure
+
+Exact qualified source: `237a43c0e7a5d32cc7729da45154094db8059308`. [Dedicated FH-02 qualification and archive #51749229130](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51749229130) passed both jobs. Four JavaScript and four Go test groups passed. Across 30 scenarios each engine executed 1,356 legal transitions, rejected 35,901 illegal commands atomically, completed 32 hands and two full matches, rotated on an all-pass redeal and executed 12 no-trump joker nominations. Independent actual-engine comparison matched all 1,386 state records, 5,544 seat projections and 30 case summary records (1,416 total records); canonical trace SHA-256 `21454368703ac9c0f7a6145ddcd74982f968fc912b488940204e113bc663dac6`. Independent expected scoring, trick and legal-choice vectors passed. No external authentication, transport, UI or production release claims.
+
+Scoped source/publication allocation check passed: 9,194 bytes of the isolated 16,384-byte allowance; unchanged existing core-copy path and historical ceilings. The full integrated frontend build and browser qualification belongs to FH-03; no unrelated full web build was executed for this engine-only milestone. FH-01 frozen profile retained; no code changes after qualification.
+
+Permanent [original evidence](../../../qualification/fh02/final/): [artifact 17834107236](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51749229130/artifacts/17834107236), 350,656 bytes, SHA-256 `0123d298ebde19e43f3212a7345f99755e4523f5da0fde21dec779f6dc3ebc89`, Git blob `767f701a51de2a53e38881219fbd4305b4528294`. Both the archive job and independent downloaded-artifact readback verified all ten internal checksums, exact source/run identity and all 1,416 JSONL records; repository readback matched the independently calculated Git blob. Implementation commits used skip-CI; one dedicated workflow was triggered by its own workflow-only commit, with separate qualification and archival jobs. No unrelated run observed. FH-03 through FH-08 remain open. Catalogue remains unreleased. Closure takes effect on merge into main.

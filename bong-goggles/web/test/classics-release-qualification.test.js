@@ -23,7 +23,7 @@ const goodRun=(kind)=>({conclusion:'success',status:'completed',head_sha:sha,
  name:kind==='live'?'BC-0.12 Live Classics Acceptance':'BC-0.12 Classics Test and Release Qualification'});
 const noPlay=html=>/data-game-action="(?:create|play|move|rematch)"|data-classic-quick-play|<button[^>]*>Start game<\/button>/i.test(html);
 
-test('BC-0.12 catalogue release audit covers exact 25 titles, sequence and fail-closed default',async()=>{
+test('BC-0.12 catalogue release audit covers exact 24 active titles, sequence and fail-closed default',async()=>{
  const manifest=await loadReleaseEvidence();
  assert.equal(manifest.schema,'bc-0-12-release-evidence-v1');
  assert.equal(manifest.games['labyrinth-cribbage'].result,'developer-authorized-release');
@@ -35,10 +35,10 @@ test('BC-0.12 catalogue release audit covers exact 25 titles, sequence and fail-
  const result=await auditRelease({manifest,fetchImpl:()=>{throw Error('should not call GitHub without release')}});
  assert.equal(manifest.games['go-fish'].rulesHash,'9e1ea92752e82cd7474ec596fbe2375a45260f0cf1e55fbe082212d270dce845');
  assert.equal(manifest.games['go-fish'].approval,'repository-owner');
- assert.deepEqual(result,{count:25,released:5,locked:20});
+ assert.deepEqual(result,{count:24,released:5,locked:19});
  const cli=execFileSync(process.execPath,[fileURLToPath(new URL('../scripts/classics-release-gate.mjs',import.meta.url)),'--audit'],{encoding:'utf8'});
  assert.match(cli,/BC-0.12 catalogue\/release audit/);
- assert.match(cli,/"locked":20/);
+ assert.match(cli,/"locked":19/);
  const begin=performance.now();
  for(const g of CLASSIC_ROADMAP){
   for(const screen of ['intro','rules','play','setup','table','results','history','rematch']){
@@ -48,7 +48,7 @@ test('BC-0.12 catalogue release audit covers exact 25 titles, sequence and fail-
    if(screen==='setup'&&g.status!=='playable'){if(g.id==='checkers'){assert.match(html,/Online Gameplay not released/);assert.match(html,/data-ck-setup/);assert.match(html,/Start local game/);assert.doesNotMatch(html,/data-game-action=|data-classic-quick-play/);}else assert.match(html,/disabled/);}
   }
  }
- assert.ok(performance.now()-begin<12_000,'bounded 25-title/8-screen smoke exceeded 12 seconds');
+ assert.ok(performance.now()-begin<12_000,'bounded 24-title/8-screen smoke exceeded 12 seconds');
  assert.equal(ALL_CLASSICS.filter(x=>x.status==='account').length,1);
  assert.equal(ALL_CLASSICS.find(x=>x.status==='account')?.id,'cross-country-chaos');
  assert.deepEqual(CLASSIC_ROADMAP.filter(x=>x.status==='playable').map(x=>x.id),['labyrinth-cribbage','chess','scrabble','go-fish'],'only owner-authorized releases');
@@ -58,7 +58,7 @@ test('BC-0.12 seeded property probes reject all altered title order, statuses an
  const next=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return seed>>>0};
  const manifest={schema:'bc-0-12-release-evidence-v1',games:{}};
  for(let i=0;i<512;i++){
-  const index=next()%25;
+  const index=next()%CLASSIC_ROADMAP.length;
   const items=CLASSIC_ROADMAP.map(x=>({...x,status:x.status==='playable'?'registry':x.status}));
   const choice=next()%6;
   if(choice===0)items[index].id='unknown-'+i;
@@ -66,7 +66,7 @@ test('BC-0.12 seeded property probes reject all altered title order, statuses an
   if(choice===2)items[index].milestone='BC-999';
   if(choice===3)items[index].collection='counterfeit';
   if(choice===4)items[index].status='wager';
-  if(choice===5)items[index].id=items[(index+1)%25].id;
+  if(choice===5)items[index].id=items[(index+1)%CLASSIC_ROADMAP.length].id;
   assert.throws(()=>assertCatalogueAndEvidence({manifest,roadmap:items}),/release denied/);
  }
  const released=CLASSIC_ROADMAP.map(g=>({...g,status:g.status==='playable'?'registry':g.status}));

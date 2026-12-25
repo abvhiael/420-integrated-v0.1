@@ -1,0 +1,21 @@
+{
+  "run": 51857695662,
+  "source": "87df72766526a3de42b0ae41344d4ec415b74ba4",
+  "originalRun": 51853175267,
+  "result": "success",
+  "artifact": 17876930658,
+  "sha256": "4a32a8638485264f35a817de556dd127dcd09c7a363bc55ac7ffe9c65c94dc95",
+  "bytes": 946,
+  "gitBlob": "6cbd1a9f13e11e0498c99d7710d0cdd4428ea061",
+  "members": [
+    "RUN-ID",
+    "SHA256SUMS",
+    "SOURCE-SHA",
+    "security.log"
+  ],
+  "checksums": {
+    "RUN-ID": "2b8431a9950a7404da1244f1d01cbf87efa4574aa1223d071cf39221dce8ec72",
+    "SOURCE-SHA": "bb683ad200f4241522f865150096d7f5ac8394e636412ec5c24c7b44d92492b0",
+    "security.log": "9f7dc37987b36e699f383ac393e3fbee410cc5d0a46c403fa4615b524801b3da"
+  }
+}

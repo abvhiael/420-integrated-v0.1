@@ -1,0 +1,367 @@
+﻿2026-12-25T01:53:50.5494401Z Current runner version: '2.338.2'
+2026-12-25T01:53:50.5513604Z ##[group]Runner Image Provisioner
+2026-12-25T01:53:50.5514252Z Hosted Compute Agent
+2026-12-25T01:53:50.5514707Z Version: 20261111.635
+2026-12-25T01:53:50.5515225Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-25T01:53:50.5515877Z Build Date: 2026-11-11T01:49:01Z
+2026-12-25T01:53:50.5516649Z Worker ID: {23362328-b238-44cd-a7f3-c70097c5f7f7}
+2026-12-25T01:53:50.5517186Z Region: us-east-1
+2026-12-25T01:53:50.5517567Z Cloud: AWS
+2026-12-25T01:53:50.5517971Z ##[endgroup]
+2026-12-25T01:53:50.5519081Z ##[group]Operating System
+2026-12-25T01:53:50.5519541Z Ubuntu
+2026-12-25T01:53:50.5519941Z 24.04.5
+2026-12-25T01:53:50.5520313Z LTS
+2026-12-25T01:53:50.5520702Z ##[endgroup]
+2026-12-25T01:53:50.5521124Z ##[group]Runner Image
+2026-12-25T01:53:50.5521565Z Image: ubuntu-24.04
+2026-12-25T01:53:50.5521996Z Version: 20261129.29.1
+2026-12-25T01:53:50.5523137Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-25T01:53:50.5524239Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-25T01:53:50.5524973Z ##[endgroup]
+2026-12-25T01:53:50.5525759Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T01:53:50.5527873Z Contents: read
+2026-12-25T01:53:50.5528298Z Metadata: read
+2026-12-25T01:53:50.5528694Z ##[endgroup]
+2026-12-25T01:53:50.5530296Z Secret source: Actions
+2026-12-25T01:53:50.5530989Z Cache mode: write
+2026-12-25T01:53:50.5531615Z Prepare workflow directory
+2026-12-25T01:53:50.5760287Z Prepare all required actions
+2026-12-25T01:53:50.5812527Z Getting action download info
+2026-12-25T01:53:50.8645619Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-25T01:53:52.2072562Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-25T01:53:52.3684929Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-25T01:53:52.6608388Z Complete job name: economics
+2026-12-25T01:53:52.7362246Z ##[group]Run actions/checkout@v4
+2026-12-25T01:53:52.7363376Z with:
+2026-12-25T01:53:52.7364099Z   persist-credentials: false
+2026-12-25T01:53:52.7365096Z   repository: abvhiael/420-integrated-v0.1
+2026-12-25T01:53:52.7371552Z   token: ***
+2026-12-25T01:53:52.7372342Z   ssh-strict: true
+2026-12-25T01:53:52.7373103Z   ssh-user: git
+2026-12-25T01:53:52.7373808Z   clean: true
+2026-12-25T01:53:52.7374612Z   sparse-checkout-cone-mode: true
+2026-12-25T01:53:52.7375496Z   fetch-depth: 1
+2026-12-25T01:53:52.7376254Z   fetch-tags: false
+2026-12-25T01:53:52.7377265Z   show-progress: true
+2026-12-25T01:53:52.7378073Z   lfs: false
+2026-12-25T01:53:52.7378827Z   submodules: false
+2026-12-25T01:53:52.7379608Z   set-safe-directory: true
+2026-12-25T01:53:52.7380487Z   allow-unsafe-pr-checkout: false
+2026-12-25T01:53:52.7381649Z ##[endgroup]
+2026-12-25T01:53:55.5840925Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-25T01:53:55.5842118Z ##[group]Getting Git version info
+2026-12-25T01:53:55.5842546Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T01:53:55.5843190Z [command]/usr/bin/git version
+2026-12-25T01:53:55.7595984Z git version 2.56.1
+2026-12-25T01:53:55.7611383Z ##[endgroup]
+2026-12-25T01:53:55.7624422Z Temporarily overriding HOME='/home/runner/work/_temp/f7799dd9-bc57-4a32-9e1f-38bce1e06e20' before making global git config changes
+2026-12-25T01:53:55.7625343Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T01:53:55.7629244Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T01:53:55.8012590Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T01:53:55.8015142Z ##[group]Initializing the repository
+2026-12-25T01:53:55.8019293Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T01:53:55.8505398Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T01:53:55.8505887Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T01:53:55.8506499Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T01:53:55.8506887Z hint: call:
+2026-12-25T01:53:55.8507072Z hint:
+2026-12-25T01:53:55.8507355Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T01:53:55.8507641Z hint:
+2026-12-25T01:53:55.8507958Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T01:53:55.8508352Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T01:53:55.8508671Z hint:
+2026-12-25T01:53:55.8508869Z hint: 	git branch -m <name>
+2026-12-25T01:53:55.8509078Z hint:
+2026-12-25T01:53:55.8509375Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T01:53:55.8523798Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-25T01:53:55.8532493Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T01:53:55.8580488Z ##[endgroup]
+2026-12-25T01:53:55.8580902Z ##[group]Disabling automatic garbage collection
+2026-12-25T01:53:55.8583039Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-25T01:53:55.8606068Z ##[endgroup]
+2026-12-25T01:53:55.8606634Z ##[group]Setting up auth
+2026-12-25T01:53:55.8611250Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T01:53:55.8638475Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T01:53:56.1570815Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T01:53:56.1597034Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T01:53:56.1757486Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T01:53:56.1775694Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T01:53:56.1924439Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T01:53:56.1952425Z ##[endgroup]
+2026-12-25T01:53:56.1953023Z ##[group]Fetching the repository
+2026-12-25T01:53:56.1963342Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9c45d5b4625c1e9c179d51047ae2113d63daf4cd:refs/remotes/origin/feature/shutterbud-sb19
+2026-12-25T01:54:42.8062941Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T01:54:42.8063610Z  * [new ref]           9c45d5b4625c1e9c179d51047ae2113d63daf4cd -> origin/feature/shutterbud-sb19
+2026-12-25T01:54:42.8069069Z ##[endgroup]
+2026-12-25T01:54:42.8071503Z ##[group]Determining the checkout info
+2026-12-25T01:54:42.8071962Z ##[endgroup]
+2026-12-25T01:54:42.8073265Z [command]/usr/bin/git sparse-checkout disable
+2026-12-25T01:54:42.8127616Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T01:54:42.8150145Z ##[group]Checking out the ref
+2026-12-25T01:54:42.8154127Z [command]/usr/bin/git checkout --progress --force -B feature/shutterbud-sb19 refs/remotes/origin/feature/shutterbud-sb19
+2026-12-25T01:54:43.8460451Z Updating files:  11% (2652/22589)
+2026-12-25T01:54:43.8899471Z Updating files:  12% (2711/22589)
+2026-12-25T01:54:44.0209282Z Updating files:  13% (2937/22589)
+2026-12-25T01:54:44.0467871Z Updating files:  14% (3163/22589)
+2026-12-25T01:54:44.0945176Z Updating files:  15% (3389/22589)
+2026-12-25T01:54:44.1339407Z Updating files:  16% (3615/22589)
+2026-12-25T01:54:44.1431833Z Updating files:  17% (3841/22589)
+2026-12-25T01:54:44.1512612Z Updating files:  18% (4067/22589)
+2026-12-25T01:54:44.1756178Z Updating files:  19% (4292/22589)
+2026-12-25T01:54:44.6789477Z Updating files:  20% (4518/22589)
+2026-12-25T01:54:44.8386606Z Updating files:  21% (4744/22589)
+2026-12-25T01:54:44.8632630Z Updating files:  21% (4831/22589)
+2026-12-25T01:54:45.3373168Z Updating files:  22% (4970/22589)
+2026-12-25T01:54:45.4154248Z Updating files:  23% (5196/22589)
+2026-12-25T01:54:45.4187887Z Updating files:  24% (5422/22589)
+2026-12-25T01:54:45.4230496Z Updating files:  25% (5648/22589)
+2026-12-25T01:54:45.4480795Z Updating files:  26% (5874/22589)
+2026-12-25T01:54:45.4570236Z Updating files:  27% (6100/22589)
+2026-12-25T01:54:45.4633682Z Updating files:  28% (6325/22589)
+2026-12-25T01:54:45.4715924Z Updating files:  29% (6551/22589)
+2026-12-25T01:54:45.4787923Z Updating files:  30% (6777/22589)
+2026-12-25T01:54:45.4856274Z Updating files:  31% (7003/22589)
+2026-12-25T01:54:45.4906737Z Updating files:  32% (7229/22589)
+2026-12-25T01:54:45.4988286Z Updating files:  33% (7455/22589)
+2026-12-25T01:54:45.5084383Z Updating files:  34% (7681/22589)
+2026-12-25T01:54:45.5552893Z Updating files:  35% (7907/22589)
+2026-12-25T01:54:45.5641421Z Updating files:  36% (8133/22589)
+2026-12-25T01:54:45.5748578Z Updating files:  37% (8358/22589)
+2026-12-25T01:54:45.6208546Z Updating files:  38% (8584/22589)
+2026-12-25T01:54:45.6313111Z Updating files:  39% (8810/22589)
+2026-12-25T01:54:45.6392008Z Updating files:  40% (9036/22589)
+2026-12-25T01:54:45.6478540Z Updating files:  41% (9262/22589)
+2026-12-25T01:54:45.6527474Z Updating files:  42% (9488/22589)
+2026-12-25T01:54:45.6584627Z Updating files:  43% (9714/22589)
+2026-12-25T01:54:45.6701397Z Updating files:  44% (9940/22589)
+2026-12-25T01:54:46.1049356Z Updating files:  45% (10166/22589)
+2026-12-25T01:54:46.1518881Z Updating files:  45% (10307/22589)
+2026-12-25T01:54:46.6111501Z Updating files:  46% (10391/22589)
+2026-12-25T01:54:46.6233119Z Updating files:  47% (10617/22589)
+2026-12-25T01:54:46.6314634Z Updating files:  48% (10843/22589)
+2026-12-25T01:54:46.6466860Z Updating files:  49% (11069/22589)
+2026-12-25T01:54:46.7184348Z Updating files:  50% (11295/22589)
+2026-12-25T01:54:46.7271940Z Updating files:  51% (11521/22589)
+2026-12-25T01:54:46.7331211Z Updating files:  52% (11747/22589)
+2026-12-25T01:54:46.7451063Z Updating files:  53% (11973/22589)
+2026-12-25T01:54:46.7545609Z Updating files:  54% (12199/22589)
+2026-12-25T01:54:46.7635302Z Updating files:  55% (12424/22589)
+2026-12-25T01:54:46.7715377Z Updating files:  56% (12650/22589)
+2026-12-25T01:54:46.7855820Z Updating files:  57% (12876/22589)
+2026-12-25T01:54:46.7943431Z Updating files:  58% (13102/22589)
+2026-12-25T01:54:46.8057298Z Updating files:  59% (13328/22589)
+2026-12-25T01:54:46.8166017Z Updating files:  60% (13554/22589)
+2026-12-25T01:54:46.8510238Z Updating files:  61% (13780/22589)
+2026-12-25T01:54:47.4186646Z Updating files:  61% (13859/22589)
+2026-12-25T01:54:47.4252712Z Updating files:  62% (14006/22589)
+2026-12-25T01:54:47.4714936Z Updating files:  63% (14232/22589)
+2026-12-25T01:54:47.4860544Z Updating files:  64% (14457/22589)
+2026-12-25T01:54:47.5330475Z Updating files:  65% (14683/22589)
+2026-12-25T01:54:47.5390144Z Updating files:  66% (14909/22589)
+2026-12-25T01:54:47.5451749Z Updating files:  67% (15135/22589)
+2026-12-25T01:54:47.5523505Z Updating files:  68% (15361/22589)
+2026-12-25T01:54:47.5632678Z Updating files:  69% (15587/22589)
+2026-12-25T01:54:47.6431489Z Updating files:  70% (15813/22589)
+2026-12-25T01:54:47.6504470Z Updating files:  71% (16039/22589)
+2026-12-25T01:54:47.6955968Z Updating files:  72% (16265/22589)
+2026-12-25T01:54:47.7569207Z Updating files:  73% (16490/22589)
+2026-12-25T01:54:47.8144188Z Updating files:  74% (16716/22589)
+2026-12-25T01:54:47.8387501Z Updating files:  75% (16942/22589)
+2026-12-25T01:54:47.8388121Z Updating files:  75% (17166/22589)
+2026-12-25T01:54:47.8650594Z Updating files:  76% (17168/22589)
+2026-12-25T01:54:47.9625047Z Updating files:  77% (17394/22589)
+2026-12-25T01:54:48.1320002Z Updating files:  78% (17620/22589)
+2026-12-25T01:54:48.1377712Z Updating files:  79% (17846/22589)
+2026-12-25T01:54:48.1440851Z Updating files:  80% (18072/22589)
+2026-12-25T01:54:48.2407532Z Updating files:  81% (18298/22589)
+2026-12-25T01:54:48.2485915Z Updating files:  82% (18523/22589)
+2026-12-25T01:54:48.2559672Z Updating files:  83% (18749/22589)
+2026-12-25T01:54:48.2640173Z Updating files:  84% (18975/22589)
+2026-12-25T01:54:48.2717161Z Updating files:  85% (19201/22589)
+2026-12-25T01:54:48.2783177Z Updating files:  86% (19427/22589)
+2026-12-25T01:54:48.2854466Z Updating files:  87% (19653/22589)
+2026-12-25T01:54:48.2940565Z Updating files:  88% (19879/22589)
+2026-12-25T01:54:48.3019949Z Updating files:  89% (20105/22589)
+2026-12-25T01:54:48.3157255Z Updating files:  90% (20331/22589)
+2026-12-25T01:54:48.3231980Z Updating files:  91% (20556/22589)
+2026-12-25T01:54:48.3311128Z Updating files:  92% (20782/22589)
+2026-12-25T01:54:48.3594588Z Updating files:  93% (21008/22589)
+2026-12-25T01:54:48.3755223Z Updating files:  94% (21234/22589)
+2026-12-25T01:54:48.3849998Z Updating files:  95% (21460/22589)
+2026-12-25T01:54:48.3934455Z Updating files:  96% (21686/22589)
+2026-12-25T01:54:48.4015897Z Updating files:  97% (21912/22589)
+2026-12-25T01:54:48.4419675Z Updating files:  98% (22138/22589)
+2026-12-25T01:54:48.4719141Z Updating files:  99% (22364/22589)
+2026-12-25T01:54:48.4719823Z Updating files: 100% (22589/22589)
+2026-12-25T01:54:48.4720152Z Updating files: 100% (22589/22589), done.
+2026-12-25T01:54:48.5544818Z Switched to a new branch 'feature/shutterbud-sb19'
+2026-12-25T01:54:48.5545493Z branch 'feature/shutterbud-sb19' set up to track 'origin/feature/shutterbud-sb19'.
+2026-12-25T01:54:48.5749754Z ##[endgroup]
+2026-12-25T01:54:48.5788935Z [command]/usr/bin/git log -1 --format=%H
+2026-12-25T01:54:48.5812399Z 9c45d5b4625c1e9c179d51047ae2113d63daf4cd
+2026-12-25T01:54:48.5849936Z ##[group]Removing auth
+2026-12-25T01:54:48.5864809Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T01:54:48.5867642Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T01:54:48.6038705Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T01:54:48.6056561Z http.https://github.com/.extraheader
+2026-12-25T01:54:48.6062595Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T01:54:48.6094700Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T01:54:48.6285848Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T01:54:48.6307082Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T01:54:48.6479595Z ##[endgroup]
+2026-12-25T01:54:48.6674251Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-25T01:54:48.6674474Z with:
+2026-12-25T01:54:48.6674639Z   version: stable
+2026-12-25T01:54:48.6674822Z   network: ethereum
+2026-12-25T01:54:48.6674984Z   cache: true
+2026-12-25T01:54:48.6675198Z   cache-key: economics-9c45d5b4625c1e9c179d51047ae2113d63daf4cd
+2026-12-25T01:54:48.6675462Z   cache-restore-keys: economics-
+2026-12-25T01:54:48.6675643Z ##[endgroup]
+2026-12-25T01:54:48.8019157Z Installing Foundry (version: stable)
+2026-12-25T01:54:48.8021359Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-25T01:54:48.8805336Z Running foundryup installer...
+2026-12-25T01:54:49.7553343Z Running: foundryup 
+2026-12-25T01:54:53.2099992Z Added /home/runner/.foundry/bin to PATH
+2026-12-25T01:54:53.2100580Z Primary key: linux-foundry-chain-fork-economics-9c45d5b4625c1e9c179d51047ae2113d63daf4cd
+2026-12-25T01:54:53.2105357Z Restore keys: linux-foundry-chain-fork-economics-
+2026-12-25T01:54:53.2505673Z Cache not found
+2026-12-25T01:54:53.2505920Z Running: forge --version
+2026-12-25T01:54:53.2564237Z forge Version: 1.11.0
+2026-12-25T01:54:53.2564554Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T01:54:53.2564921Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T01:54:53.2565228Z Build Profile: build
+2026-12-25T01:54:53.2568684Z Running: cast --version
+2026-12-25T01:54:53.2649432Z cast Version: 1.11.0
+2026-12-25T01:54:53.2649749Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T01:54:53.2650363Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T01:54:53.2650683Z Build Profile: build
+2026-12-25T01:54:53.2654592Z Running: anvil --version
+2026-12-25T01:54:53.2687765Z anvil Version: 1.11.0
+2026-12-25T01:54:53.2688077Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T01:54:53.2688473Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T01:54:53.2688850Z Build Profile: build
+2026-12-25T01:54:53.2690108Z Running: chisel --version
+2026-12-25T01:54:53.2721154Z chisel Version: 1.11.0
+2026-12-25T01:54:53.2721496Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T01:54:53.2721888Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T01:54:53.2722223Z Build Profile: build
+2026-12-25T01:54:53.2822462Z ##[group]Run set -euo pipefail
+2026-12-25T01:54:53.2822775Z [36;1mset -euo pipefail[0m
+2026-12-25T01:54:53.2823010Z [36;1md="$RUNNER_TEMP/sb19-economics"; mkdir -p "$d"[0m
+2026-12-25T01:54:53.2823272Z [36;1mgit rev-parse HEAD > "$d/source.txt"[0m
+2026-12-25T01:54:53.2823516Z [36;1mtest "$(cat "$d/source.txt")" = "$GITHUB_SHA"[0m
+2026-12-25T01:54:53.2823771Z [36;1mexport SB19_ROOT="$RUNNER_TEMP/sb19-contracts"[0m
+2026-12-25T01:54:53.2823994Z [36;1mpython3 - <<'PY'[0m
+2026-12-25T01:54:53.2824180Z [36;1mimport os,re,pathlib,shutil[0m
+2026-12-25T01:54:53.2824419Z [36;1msrc=pathlib.Path("contracts").resolve()[0m
+2026-12-25T01:54:53.2824777Z [36;1mdst=pathlib.Path(os.environ["SB19_ROOT"]);dst.mkdir()[0m
+2026-12-25T01:54:53.2825209Z [36;1mqueue=[src/"test"/n for n in ("ShutterBudAttention420.t.sol","ShutterBudCreatorRewards420.t.sol")][0m
+2026-12-25T01:54:53.2825550Z [36;1mseen=set()[0m
+2026-12-25T01:54:53.2825709Z [36;1mwhile queue:[0m
+2026-12-25T01:54:53.2825929Z [36;1m    p=queue.pop().resolve()[0m
+2026-12-25T01:54:53.2826127Z [36;1m    if p in seen: continue[0m
+2026-12-25T01:54:53.2826575Z [36;1m    seen.add(p)[0m
+2026-12-25T01:54:53.2826898Z [36;1m    out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)[0m
+2026-12-25T01:54:53.2827321Z [36;1m    for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):[0m
+2026-12-25T01:54:53.2827633Z [36;1m        queue.append(p.parent/imp)[0m
+2026-12-25T01:54:53.2828134Z [36;1m(dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')[0m
+2026-12-25T01:54:53.2828593Z [36;1mPY[0m
+2026-12-25T01:54:53.2829038Z [36;1mforge test --root "$SB19_ROOT" --match-contract '^ShutterBudAttention420Test$' --match-test '^(testSB(11|19)|testFuzzSB(11|19))' --fuzz-runs 256 -vv | tee "$d/attention.txt"[0m
+2026-12-25T01:54:53.2829652Z [36;1mgrep -q '\[PASS\] testSB19OperatorSponsorAndFabricatedSubjectDenied' "$d/attention.txt"[0m
+2026-12-25T01:54:53.2830071Z [36;1mgrep -q '\[PASS\] testFuzzSB19FutureObservationRejected' "$d/attention.txt"[0m
+2026-12-25T01:54:53.2830657Z [36;1mforge test --root "$SB19_ROOT" --match-contract '^ShutterBudCreatorRewards420Test$' --match-test '^(testSB(10|19)|testFuzzSB10)' --fuzz-runs 256 -vv | tee "$d/rewards.txt"[0m
+2026-12-25T01:54:53.2831259Z [36;1mgrep -q '\[PASS\] testSB19ReentrantBeneficiaryCannotDrainReservedFunds' "$d/rewards.txt"[0m
+2026-12-25T01:54:53.2831736Z [36;1mgrep -q '\[PASS\] testSB19RejectedReviewAndDuplicateAccrualPreserveLiability' "$d/rewards.txt"[0m
+2026-12-25T01:54:53.7935326Z shell: /usr/bin/bash -e {0}
+2026-12-25T01:54:53.7935576Z ##[endgroup]
+2026-12-25T01:54:54.1608424Z Compiling 44 files with Solc 0.8.24
+2026-12-25T01:55:14.9248211Z Solc 0.8.24 finished in 20.76s
+2026-12-25T01:55:14.9315058Z Compiler run successful with warnings:
+2026-12-25T01:55:14.9315521Z Warning (2018): Function state mutability can be restricted to view
+2026-12-25T01:55:14.9315880Z    --> test/AttentionGenesis420.t.sol:177:5:
+2026-12-25T01:55:14.9316205Z     |
+2026-12-25T01:55:14.9316741Z 177 |     function testDelegatedClaimDefaultsDeny() public {
+2026-12-25T01:55:14.9317201Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+2026-12-25T01:55:14.9317520Z 
+2026-12-25T01:55:15.0793344Z 
+2026-12-25T01:55:15.0794089Z Ran 8 tests for test/ShutterBudAttention420.t.sol:ShutterBudAttention420Test
+2026-12-25T01:55:15.0795176Z [PASS] testFuzzSB11ReplayAndBeneficiary(bytes32) (runs: 256, μ: 7203060, ~: 7203194)
+2026-12-25T01:55:15.0796024Z [PASS] testFuzzSB19FutureObservationRejected(uint64) (runs: 256, μ: 5412876, ~: 5336504)
+2026-12-25T01:55:15.0796947Z [PASS] testSB11CrossPlacementReplayAndRollingCaps() (gas: 12243598)
+2026-12-25T01:55:15.0797508Z [PASS] testSB11ExhaustedReservationRollsBackSharedMarkers() (gas: 7372564)
+2026-12-25T01:55:15.0798473Z [PASS] testSB11FullLifecycleAndExactRefund() (gas: 6876112)
+2026-12-25T01:55:15.0798890Z [PASS] testSB11HistorySealAndLegacyBypassDenied() (gas: 6924238)
+2026-12-25T01:55:15.0799281Z [PASS] testSB11IndependentConsentAndExpiry() (gas: 6978715)
+2026-12-25T01:55:15.0799681Z [PASS] testSB19OperatorSponsorAndFabricatedSubjectDenied() (gas: 7160224)
+2026-12-25T01:55:15.0800153Z Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 143.05ms (250.45ms CPU time)
+2026-12-25T01:55:15.0800442Z 
+2026-12-25T01:55:15.0800774Z Ran 1 test suite in 143.46ms (143.05ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)
+2026-12-25T01:55:15.1118585Z Compiling 3 files with Solc 0.8.24
+2026-12-25T01:55:58.8553833Z Solc 0.8.24 finished in 43.74s
+2026-12-25T01:55:58.8593724Z Compiler run successful!
+2026-12-25T01:55:58.9522257Z 
+2026-12-25T01:55:58.9525723Z Ran 11 tests for test/ShutterBudCreatorRewards420.t.sol:ShutterBudCreatorRewards420Test
+2026-12-25T01:55:58.9527015Z [PASS] testFuzzSB10CrossCampaignReplay(bytes32,bytes32) (runs: 256, μ: 1602405, ~: 1585460)
+2026-12-25T01:55:58.9527578Z [PASS] testFuzzSB10InvalidBeneficiaryClaim(uint160) (runs: 256, μ: 1413798, ~: 1413828)
+2026-12-25T01:55:58.9528102Z [PASS] testSB10ClaimsSurvivePauseAndWithdrawal() (gas: 1480868)
+2026-12-25T01:55:58.9528522Z [PASS] testSB10FundedThreeClassesAndExactClaims() (gas: 4822321)
+2026-12-25T01:55:58.9528912Z [PASS] testSB10FundingApprovalAndExactBudget() (gas: 3235706)
+2026-12-25T01:55:58.9529313Z [PASS] testSB10GlobalFingerprintAcrossActualApplications() (gas: 6203645)
+2026-12-25T01:55:58.9529751Z [PASS] testSB10GovernedReplacementHistoryAndOldClaims() (gas: 22924088)
+2026-12-25T01:55:58.9530222Z [PASS] testSB10RevocationMaturityFrequencyAndRollback() (gas: 6959064)
+2026-12-25T01:55:58.9530629Z [PASS] testSB10UnknownAndDirectLegacyBypassRejected() (gas: 1807042)
+2026-12-25T01:55:58.9531071Z [PASS] testSB19ReentrantBeneficiaryCannotDrainReservedFunds() (gas: 1764943)
+2026-12-25T01:55:58.9531559Z [PASS] testSB19RejectedReviewAndDuplicateAccrualPreserveLiability() (gas: 1703105)
+2026-12-25T01:55:58.9532061Z Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 87.68ms (186.94ms CPU time)
+2026-12-25T01:55:58.9532324Z 
+2026-12-25T01:55:58.9532538Z Ran 1 test suite in 88.04ms (87.68ms CPU time): 11 tests passed, 0 failed, 0 skipped (11 total tests)
+2026-12-25T01:55:58.9615678Z ##[group]Run d="$RUNNER_TEMP/sb19-economics"; mkdir -p "$d"
+2026-12-25T01:55:58.9616024Z [36;1md="$RUNNER_TEMP/sb19-economics"; mkdir -p "$d"[0m
+2026-12-25T01:55:58.9617076Z [36;1m(cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)[0m
+2026-12-25T01:55:58.9645404Z shell: /usr/bin/bash -e {0}
+2026-12-25T01:55:58.9645630Z ##[endgroup]
+2026-12-25T01:55:58.9730328Z ./attention.txt: OK
+2026-12-25T01:55:58.9730571Z ./rewards.txt: OK
+2026-12-25T01:55:58.9730778Z ./source.txt: OK
+2026-12-25T01:55:58.9775379Z ##[group]Run actions/upload-artifact@v4
+2026-12-25T01:55:58.9775587Z with:
+2026-12-25T01:55:58.9775739Z   name: sb19-economics
+2026-12-25T01:55:58.9775935Z   path: /home/runner/work/_temp/sb19-economics
+2026-12-25T01:55:58.9776150Z   if-no-files-found: error
+2026-12-25T01:55:58.9776601Z   compression-level: 6
+2026-12-25T01:55:58.9776773Z   overwrite: false
+2026-12-25T01:55:58.9776938Z   include-hidden-files: false
+2026-12-25T01:55:58.9777118Z ##[endgroup]
+2026-12-25T01:55:59.1018463Z (node:2405) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T01:55:59.1018957Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T01:55:59.1097372Z With the provided path, there will be 4 files uploaded
+2026-12-25T01:55:59.1098123Z Artifact name is valid!
+2026-12-25T01:55:59.1098461Z Root directory input is valid!
+2026-12-25T01:55:59.2914363Z Beginning upload of artifact content to blob storage
+2026-12-25T01:55:59.3848047Z (node:2405) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-25T01:55:59.4308888Z Uploaded bytes 1989
+2026-12-25T01:55:59.4490216Z Finished uploading artifact content to blob storage!
+2026-12-25T01:55:59.4490787Z SHA256 digest of uploaded artifact zip is 33b2673bf7b19db5f12427e77e7f7f0efdd2bf49e62ec29fefe7bfc20724310f
+2026-12-25T01:55:59.4491622Z Finalizing artifact upload
+2026-12-25T01:55:59.7709589Z Artifact sb19-economics.zip successfully finalized. Artifact ID 17815719819
+2026-12-25T01:55:59.7710245Z Artifact sb19-economics has been successfully uploaded! Final size is 1989 bytes. Artifact ID is 17815719819
+2026-12-25T01:55:59.7715033Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51705102921/artifacts/17815719819
+2026-12-25T01:55:59.7840010Z Post job cleanup.
+2026-12-25T01:55:59.8909172Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-25T01:56:00.0175452Z Sent 317 of 317 (100.0%), 0.0 MBs/sec
+2026-12-25T01:56:00.1051053Z Cache saved with the key: linux-foundry-chain-fork-economics-9c45d5b4625c1e9c179d51047ae2113d63daf4cd
+2026-12-25T01:56:00.1151793Z Post job cleanup.
+2026-12-25T01:56:00.1809194Z [command]/usr/bin/git version
+2026-12-25T01:56:00.1840012Z git version 2.56.1
+2026-12-25T01:56:00.1865841Z Temporarily overriding HOME='/home/runner/work/_temp/8829eaf2-39e4-4054-9770-66e6a01687be' before making global git config changes
+2026-12-25T01:56:00.1867591Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T01:56:00.1870063Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T01:56:00.1897677Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T01:56:00.1921500Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T01:56:00.2107137Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T01:56:00.2128277Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T01:56:00.2326095Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T01:56:00.2347604Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T01:56:00.2653410Z Cleaning up orphan processes
+2026-12-25T01:56:00.2907441Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,19 @@
+{
+  "thirdPartyPackages": [],
+  "imports": [
+    "AVKit",
+    "BackgroundTasks",
+    "CryptoKit",
+    "Foundation",
+    "PhotosUI",
+    "Security",
+    "ShutterBud",
+    "SwiftUI",
+    "UIKit",
+    "UniformTypeIdentifiers",
+    "UserNotifications",
+    "WebKit",
+    "XCTest"
+  ],
+  "scope": "Apple SDK frameworks; installed OS security patches require device policy"
+}

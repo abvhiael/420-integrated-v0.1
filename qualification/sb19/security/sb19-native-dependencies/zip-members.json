@@ -1,0 +1,10 @@
+{
+  "SHA256SUMS": "d3ae96148ea69be2e6494a1c193e2f8e8e8073e70b40541877f4cee5cd333153",
+  "android-resolved.json": "dc69ac1a1c30f770141ee72b32170899582fe2662da2a9b387d8acd97e09adc4",
+  "gradle-version.txt": "7ff5f3a900be9dd062487645f639cd4408adf2c31cb3d9c479f47d37c953116f",
+  "ios-frameworks.json": "6cc805041018fd17b67d40c688ab218ce2feec5afd28ea8410bac57e5beca69b",
+  "osv-advisories.json": "02052653e5a95d68b7006c821de1ab18bdfcf3c193df721aad8d160f0a878383",
+  "osv-results.json": "44d2f5156314e6d272ba3d200bda2d9755d3d20504f6205b59de2f2246609e81",
+  "scan.txt": "faec2fbade90edeec8b19056593fd3d01b2cf37b450ed4758f4b1f365f84cfc0",
+  "source.txt": "5df54657aa87db4c27fadb5468732d601acf816e5986a0184d17e43f1617e101"
+}

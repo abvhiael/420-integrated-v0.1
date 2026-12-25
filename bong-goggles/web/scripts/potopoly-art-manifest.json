@@ -1,0 +1,1013 @@
+{
+  "schema": 1,
+  "phase": "PT-01",
+  "root": "assets/games/potopoly",
+  "sourceCheckout": "ab130183c25fba9aa6921e44d7b0a6ecea743a4f",
+  "sourceCount": 187,
+  "runtimeCount": 181,
+  "runtimeBytes": 104869902,
+  "sourceBytes": 106778099,
+  "ignoredNonArtwork": [
+    "a",
+    "buildings/a",
+    "cards/good-karma/a",
+    "cards/high-risk/a",
+    "cards/property-deeds/a",
+    "characters/a",
+    "currency/a",
+    "dice/a",
+    "markers/a",
+    "tokens/a",
+    "ui/buttons/a",
+    "ui/decorations/a",
+    "ui/icons/a",
+    "ui/play-aids/a"
+  ],
+  "deedDimensions": [
+    300,
+    400
+  ],
+  "denominations": [
+    1,
+    5,
+    10,
+    25,
+    100,
+    500
+  ],
+  "sourceOnly": [
+    "dice/dice-preview-3.png",
+    "dice/dice-preview-5.png",
+    "ui/decorations/banner-status-game-icons.png",
+    "ui/decorations/banner-ui-master.png",
+    "ui/play-aids/sample-player-reference.png",
+    "ui/play-aids/sample-property-deed-stoner-street-cafe.png"
+  ],
+  "assets": {
+    "buildings/cannabis-complex.png": {
+      "bytes": 333111,
+      "blob": "849692d686560b9e1dca81c55f57f664c15cee2f",
+      "runtime": true
+    },
+    "buildings/grow-room.png": {
+      "bytes": 298065,
+      "blob": "efe1e0a0dad1e420b12943460b729c1bee5589ee",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-01-its-420-somewhere.png": {
+      "bytes": 1226605,
+      "blob": "d70efe7ef41602af3e0dd5ed53607feded0dd420",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-02-legendary-harvest.png": {
+      "bytes": 1361936,
+      "blob": "d0aa67571a121f48e2ce9d6e329b923dc81f98a4",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-03-cannabis-cup-champion.png": {
+      "bytes": 1252666,
+      "blob": "0e1b4f17748e81d4393975313e170f4bc8dd9856",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-04-puff-puff-pass.png": {
+      "bytes": 1268200,
+      "blob": "fa5a425e8983bb1aaaa3ade6fdbe7720fa604fe5",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-05-know-your-rights.png": {
+      "bytes": 1177599,
+      "blob": "a65ec83d98670ad9e4cde67836099fc9110a7558",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-06-the-secret-stash.png": {
+      "bytes": 1241825,
+      "blob": "0f0fea2a9a012d2fafb31db66bc7f4dee349eacc",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-07-the-green-rush.png": {
+      "bytes": 1243423,
+      "blob": "4aa0bebee1243e93a8859fb6670458b9266dfb58",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-08-the-munchies-jackpot.png": {
+      "bytes": 1169090,
+      "blob": "fe4f13e53952df4f24baa8d68653e3b496d5d1ae",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-09-a-beautiful-bud.png": {
+      "bytes": 1095572,
+      "blob": "f2194ecc113976ccf129f935cfc10e9312f91fdf",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-10-free-spirit.png": {
+      "bytes": 1098979,
+      "blob": "fc6823e54f823ca305ede4231e44d8b3e1a87bd4",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-11-the-peoples-plant.png": {
+      "bytes": 1125105,
+      "blob": "712861986e34c7df68c477faf4e1ff08c165bedf",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-12-a-little-help-from-my-friends.png": {
+      "bytes": 1104354,
+      "blob": "91fa78ff938cd384142a93f2930b9db89cdb81a2",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-13-the-perfect-road-trip.png": {
+      "bytes": 1056122,
+      "blob": "fc1b44fdaab27014faccb23597d7fd52f2017e6e",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-14-grandmas-special-cookies.png": {
+      "bytes": 1051478,
+      "blob": "3dce8df1e57f150cc64bedc8bd63dba8da611825",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-15-high-on-life.png": {
+      "bytes": 1068222,
+      "blob": "601a3cabfeeb5f0866672951c48fc932dae02b49",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-16-good-growing-weather.png": {
+      "bytes": 1080540,
+      "blob": "c70f661a1cd191bdb52664d677a86125097e2389",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-17-unexpected-tax-rebate.png": {
+      "bytes": 1170394,
+      "blob": "d0ebed13f8262aaf338d6e30d753928ea7356ded",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-18-the-great-green-giveaway.png": {
+      "bytes": 1254191,
+      "blob": "418153fb07df5b345e26c1e2183c72d5b580c4de",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-19-viral-bonggoggles-post.png": {
+      "bytes": 1182958,
+      "blob": "8cafc806c71e4c423028669d202197d577b92a21",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-20-festival-of-friends.png": {
+      "bytes": 1246489,
+      "blob": "7b23da4c0900b832109e7e913d8aa2135644279a",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-21-the-lucky-leaf.png": {
+      "bytes": 1197885,
+      "blob": "b40f9bd4efcd248e73e50acfbed1457055467855",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-22-the-dude-abides.png": {
+      "bytes": 1195919,
+      "blob": "c825e47b7d8b0a20957313e0f452e8e19589015d",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-23-a-higher-education.png": {
+      "bytes": 1185571,
+      "blob": "de72e29fa2812f81e716a957787e69d9e90e30dd",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-24-harvest-moon.png": {
+      "bytes": 1205084,
+      "blob": "332a6a37437caacf31936aa332135c4f1a972a8e",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-25-green-energy-grant.png": {
+      "bytes": 1070740,
+      "blob": "0b98150a9d1597e8f39a54fda01c3ef710ee3258",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-26-the-high-road.png": {
+      "bytes": 1078504,
+      "blob": "071a73db73f2dac1ec1feebbcf0e08cb46fddd38",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-27-the-bud-brotherhood.png": {
+      "bytes": 1060765,
+      "blob": "bfdc6ec0f99058c174c02741f6f5d02e4feb2560",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-28-cannaseur-of-the-year.png": {
+      "bytes": 1043903,
+      "blob": "0656865089b04d4c41dd503dde2459dd61090989",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-29-hash-bash-hero.png": {
+      "bytes": 954077,
+      "blob": "a39ccce439f63e0383bc37a6e7dbf09951e33560",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-30-a-smoking-hot-investment.png": {
+      "bytes": 970843,
+      "blob": "e902726cf18b905e13972d3509f329df363cf6c4",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-31-the-emerald-invitation.png": {
+      "bytes": 1041246,
+      "blob": "ea63494190d699149e6d2bf756f56944c23b4cf0",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-32-the-spirit-of-420.png": {
+      "bytes": 1058655,
+      "blob": "77bb32502610f6671fe39067a3a8b511bed34d1f",
+      "runtime": true
+    },
+    "cards/good-karma/good-karma-back.png": {
+      "bytes": 1101857,
+      "blob": "c0afacd89a0d28aa33e13d1def9a0078f6fef586",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-01-the-great-bong-disaster.png": {
+      "bytes": 1377499,
+      "blob": "8486d72a3e528859cff831ea9862598d5de8b7b9",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-02-spider-mite-invasion.png": {
+      "bytes": 1400970,
+      "blob": "b75554b428d615cdda2d0dc48f526dba4e6a8fe6",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-03-dude-wheres-my-van.png": {
+      "bytes": 1328717,
+      "blob": "7d7e5b4e50910e907eed3f6f2a155114dfe002a1",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-04-the-midnight-munchies.png": {
+      "bytes": 1328889,
+      "blob": "fc5e5e082524e677cd0489827ff6af7de1ac8229",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-05-busted.png": {
+      "bytes": 1271803,
+      "blob": "62eb7436e0c0f36f92d2a59924599e035b8ff786",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-06-the-great-power-outage.png": {
+      "bytes": 1268392,
+      "blob": "21668c0687f72eb4745bbc3f829a9f0f9731046e",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-07-that-wasnt-a-microdose.png": {
+      "bytes": 1376737,
+      "blob": "e47b11d08bfcb18a1c377f0616f79d1e5f6b83fe",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-08-licensing-nightmare.png": {
+      "bytes": 1267743,
+      "blob": "22db3328d36783c3530e08eaf25a7d77a82c3483",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-09-the-forgotten-brownies.png": {
+      "bytes": 1131549,
+      "blob": "123055596677b7df4f03411e1af5cd89844b63c3",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-10-corporate-buzzkill.png": {
+      "bytes": 1191684,
+      "blob": "0e2bae0c89d4dd34b5518ac9e8cfc2685d5c4db7",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-11-the-wrong-bag.png": {
+      "bytes": 1151163,
+      "blob": "dd76f471bb1b3e47aefe38cc306996a09e8c3724",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-12-the-cottonmouth-catastrophe.png": {
+      "bytes": 1145143,
+      "blob": "b0bb06b92dae55ef6df0da4a468937c32f30d79f",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-13-failed-lab-test.png": {
+      "bytes": 1085000,
+      "blob": "8f51375a1a3eaf5e937bb73772065a23322f227f",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-14-somebody-bogarted-the-joint.png": {
+      "bytes": 1157150,
+      "blob": "4b2e0d9c4f7407aa1608ff673ac3ebaaa3f2df6a",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-15-the-great-greenhouse-flood.png": {
+      "bytes": 1174862,
+      "blob": "2dd34ff0aeb3e8a0eefdcc6f1764268d8da0fe5f",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-16-paranoia-strikes.png": {
+      "bytes": 1030134,
+      "blob": "9402b606e454b25819cd61b3f12a1c7a46e40ba2",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-17-the-permanent-couch-lock.png": {
+      "bytes": 1344111,
+      "blob": "5baac8a7ed45b35c6cdcabd969a106f12d8f9a40",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-18-your-accountant-got-baked.png": {
+      "bytes": 1311545,
+      "blob": "5b7feb3e9c5c8bac8a05568c9b7b2deb43d9f416",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-19-the-hotbox-incident.png": {
+      "bytes": 1288836,
+      "blob": "156f8fe5010d56504efef37ec7658358cdf613d8",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-20-seeds-of-disappointment.png": {
+      "bytes": 1356095,
+      "blob": "838505d04db2711bf5f66b0864921344d018f0dc",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-21-the-great-stash-shortage.png": {
+      "bytes": 1279904,
+      "blob": "584166cfbf25e0c3d92a5a108b4b66eeeaf01750",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-22-wrong-turn-at-420.png": {
+      "bytes": 1275108,
+      "blob": "42fd719a53b68ef37146d05ee135f7a0e617effe",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-23-the-regulatory-raid.png": {
+      "bytes": 1291926,
+      "blob": "15be9e228386834771a4772ce41d7b1a461283e5",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-24-the-great-edible-mix-up.png": {
+      "bytes": 1262933,
+      "blob": "a12f89cbe84b0e7e6835c11c5595fe38344fb64c",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-25-distribution-breakdown.png": {
+      "bytes": 1105902,
+      "blob": "6e306fed29d2e34e976fa6acf5ffd2f354a28e23",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-26-the-skunk-complaint.png": {
+      "bytes": 1169124,
+      "blob": "7be06f87287c08cdbfc02c01cc7974d2e83e289d",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-27-a-very-expensive-high.png": {
+      "bytes": 1165758,
+      "blob": "5955aeef4a3c65b32d33d1f7e14a13f07b7bde26",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-28-the-cannabis-market-crash.png": {
+      "bytes": 1081672,
+      "blob": "74bfc6d12b366dcd7434a20d649294970ab32478",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-29-the-van-needs-repairs-man.png": {
+      "bytes": 1115383,
+      "blob": "178041c567f0c607c4d09e7ccda8892523f29f8f",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-30-the-taxman-cometh.png": {
+      "bytes": 1078769,
+      "blob": "7fb43b65216b9a77b9651050759bf9980370f325",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-31-the-great-festival-washout.png": {
+      "bytes": 1148627,
+      "blob": "d8afc23592d378c94271ccf88ef51427f6ac2ba5",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-32-everybodys-out-of-papers.png": {
+      "bytes": 1120179,
+      "blob": "d24e33d4e3488c1c07caa4797cf1d30cba44ab9a",
+      "runtime": true
+    },
+    "cards/high-risk/high-risk-back.png": {
+      "bytes": 1098448,
+      "blob": "2ebfcf79e6db09e08362873e6d9e347cd9f433d5",
+      "runtime": true
+    },
+    "cards/property-deeds/distribution-network-deed-07-distribution-network-north.png": {
+      "bytes": 191301,
+      "blob": "ef6459aa0a929fd8ca29f8f6f7b15b6129880374",
+      "runtime": true,
+      "legacyBlob": "0cd63e6d459ddb84f841c98c4773f9aa2a01eaa8"
+    },
+    "cards/property-deeds/distribution-network-deed-15-distribution-network-east.png": {
+      "bytes": 216820,
+      "blob": "1e973c1c79a26ecd2241ea9eb51e2b0004da48b1",
+      "runtime": true,
+      "legacyBlob": "485de1c881830533eb5c0829724107c1732090b5"
+    },
+    "cards/property-deeds/distribution-network-deed-23-distribution-network-south.png": {
+      "bytes": 195309,
+      "blob": "1445ce481c1140aeb9e1e50843bd4b30891df9ae",
+      "runtime": true,
+      "legacyBlob": "1fd8905e00e8ef661e5a7d2a8bb7b5dce327eb96"
+    },
+    "cards/property-deeds/distribution-network-deed-27-distribution-network-west.png": {
+      "bytes": 252120,
+      "blob": "2d213c6b1b96c4fed7b70433a535c0f87186fdbf",
+      "runtime": true,
+      "legacyBlob": "2b2046da98228cc8c7038b9c070ed4fa70495405"
+    },
+    "cards/property-deeds/property-deed-01-the-basement-grow.png": {
+      "bytes": 197388,
+      "blob": "ee6ed357acf718b37b353de27b665cc5211bed0b",
+      "runtime": true,
+      "legacyBlob": "0e3a326a322b09b937ee8bb9ead4cea045cbc2c9"
+    },
+    "cards/property-deeds/property-deed-02-the-backyard-grow.png": {
+      "bytes": 193346,
+      "blob": "c142e479a3a909b851dc29ec2afd97e9cc4740f1",
+      "runtime": true,
+      "legacyBlob": "305a2bb2b7ccecffd84da86cfe9efb8c0adc5012"
+    },
+    "cards/property-deeds/property-deed-03-stoner-street-cafe.png": {
+      "bytes": 195662,
+      "blob": "b8fdeb787ae1a4b8de10c6663e135fd29e10e5ee",
+      "runtime": true,
+      "legacyBlob": "e574b66895e9ced60bcbf7a96879a91561a770e5"
+    },
+    "cards/property-deeds/property-deed-04-the-glass-shop.png": {
+      "bytes": 190915,
+      "blob": "cbe35f64957c3782baf44613f46174f6ef8a2592",
+      "runtime": true,
+      "legacyBlob": "a223326ba92badeca5c7ed238bdd600bf8b6bcd8"
+    },
+    "cards/property-deeds/property-deed-05-the-munchie-mart.png": {
+      "bytes": 194411,
+      "blob": "7d887ea6758a909f74d5f5409b752df7128e76ac",
+      "runtime": true,
+      "legacyBlob": "bfafd2156b6b1c9f290a33abbc5d8866ec91016d"
+    },
+    "cards/property-deeds/property-deed-06-rolling-papers-plus.png": {
+      "bytes": 197939,
+      "blob": "7f68e15a2c3ff8aba11bad8afee88011eec51fcd",
+      "runtime": true,
+      "legacyBlob": "4c7d61f63a1d9cedf0a4b51715a185788839b873"
+    },
+    "cards/property-deeds/property-deed-08-the-vinyl-and-hemp-shop.png": {
+      "bytes": 192373,
+      "blob": "830412ae73f258e60d9a7a865c5df66831434bb5",
+      "runtime": true,
+      "legacyBlob": "eb9b915d4fdcec09658bfbe50802f8aeaf5a2f1d"
+    },
+    "cards/property-deeds/property-deed-09-the-cannabis-cafe.png": {
+      "bytes": 193262,
+      "blob": "401091c6f88c3eeee5a63b0c50da0a0f30fd344d",
+      "runtime": true,
+      "legacyBlob": "0aadff43386ef8df39d2312044c169eb777ab382"
+    },
+    "cards/property-deeds/property-deed-10-the-hotbox-lounge.png": {
+      "bytes": 193101,
+      "blob": "776cb57223a4bf628589843015ae91ce9d5c1a7b",
+      "runtime": true,
+      "legacyBlob": "3bfc84816a565b143b20203f350f556cae2f79e4"
+    },
+    "cards/property-deeds/property-deed-12-the-daily-bud.png": {
+      "bytes": 209829,
+      "blob": "dcc71caddf853df99d457b13471c6528b1d3a1f9",
+      "runtime": true,
+      "legacyBlob": "143fea2bf9817e3d8ae36a3287408c8626bc5a9f"
+    },
+    "cards/property-deeds/property-deed-13-the-chronic-collective.png": {
+      "bytes": 212704,
+      "blob": "a4f5c31ff8dde548a4e5e3e488b7eaa82f8f1ca6",
+      "runtime": true,
+      "legacyBlob": "3cb787af1bf958916508d1c043657af1ba796ea0"
+    },
+    "cards/property-deeds/property-deed-14-the-dank-dispensary.png": {
+      "bytes": 211666,
+      "blob": "8c4af7104bbedac6cbbc4b8526df3ecbd84ad0e4",
+      "runtime": true,
+      "legacyBlob": "727fc2c7126b89ba17eafa0c8edbefaa9f6367b2"
+    },
+    "cards/property-deeds/property-deed-16-the-hydroponics-depot.png": {
+      "bytes": 198404,
+      "blob": "2cb2f0d4796ca65e05bba2f7bd02abff39f96b30",
+      "runtime": true,
+      "legacyBlob": "c511b61c2472783a7bd0d98278cb2fa5a4b01a1a"
+    },
+    "cards/property-deeds/property-deed-17-greenhouse.png": {
+      "bytes": 193721,
+      "blob": "ffa908c0631dd2d9e2c6c57616b84a8159d1e1c5",
+      "runtime": true,
+      "legacyBlob": "9b8acf0ea8951e54184c4829ce1ae6e787964c25"
+    },
+    "cards/property-deeds/property-deed-18-seed-bank.png": {
+      "bytes": 195154,
+      "blob": "578dc4aa1f9ce0823295e611176cba5f3b83bb09",
+      "runtime": true,
+      "legacyBlob": "0fb4412902d1eafa773df0d0239dd13b52828069"
+    },
+    "cards/property-deeds/property-deed-20-hash-house.png": {
+      "bytes": 195896,
+      "blob": "b26dc443ea8deb14fe8d672f57ed4369bb2b523e",
+      "runtime": true,
+      "legacyBlob": "87a2a095c84edeed05f1205b2ff13d5e2bdb8888"
+    },
+    "cards/property-deeds/property-deed-21-edibles-factory.png": {
+      "bytes": 198471,
+      "blob": "4375d827bc927758ff1e34e08a0282720884733e",
+      "runtime": true,
+      "legacyBlob": "e768ff90711fc8d39d5fdafd823ccf41c90c3d41"
+    },
+    "cards/property-deeds/property-deed-22-extraction-lab.png": {
+      "bytes": 193495,
+      "blob": "856eab2ff98ac5faeb3139036584d47196de5676",
+      "runtime": true,
+      "legacyBlob": "ba98a0e6c86a44c2fcd608ce0ee42857b14c1f6a"
+    },
+    "cards/property-deeds/property-deed-24-the-cannabis-expo.png": {
+      "bytes": 199208,
+      "blob": "deb8da854a78e5c926d879e0c20da0edf4d05ab7",
+      "runtime": true,
+      "legacyBlob": "eeb6f0ba1a7e49899d49037c62b75bdefdc85a31"
+    },
+    "cards/property-deeds/property-deed-25-hemp-industrial-park.png": {
+      "bytes": 199052,
+      "blob": "f180c83e5e65ba2052b08b3124859ed27cf3ac68",
+      "runtime": true,
+      "legacyBlob": "d8d59c8f02e3189ed5659a62a962245abec1d430"
+    },
+    "cards/property-deeds/property-deed-26-mega-grow.png": {
+      "bytes": 261214,
+      "blob": "c2bbd6eea47c94b3c4c72159bdbd3697892a7bb7",
+      "runtime": true,
+      "legacyBlob": "116dfe03b087bffa8149315c30dbf5110eb197f6"
+    },
+    "cards/property-deeds/property-deed-28-cannabis-world-headquarters.png": {
+      "bytes": 257413,
+      "blob": "28837b9d41c68a524d56e4e8802ebb1fac1984df",
+      "runtime": true,
+      "legacyBlob": "3b3d0af7c419b8658ad4142a46a4733a35b1e701"
+    },
+    "cards/property-deeds/property-deed-29-the-emerald-estate.png": {
+      "bytes": 257328,
+      "blob": "7a22fb62a1b77889884337919abc8545f3edf380",
+      "runtime": true,
+      "legacyBlob": "e7b28aeb76ae99de0d31414a3e18c120f73ec6cd"
+    },
+    "cards/property-deeds/utility-deed-11-grow-light-power-company.png": {
+      "bytes": 220796,
+      "blob": "bc3a0cc3331cc4a96039c71f53da6920516a7d26",
+      "runtime": true,
+      "legacyBlob": "9be1e97fc655cf8eced957bee3e7f800e5378aa2"
+    },
+    "cards/property-deeds/utility-deed-19-hydroponic-water-authority.png": {
+      "bytes": 192830,
+      "blob": "1a3bbfaf3c07bbbf97a6f1c92dcdab56d62b93d0",
+      "runtime": true,
+      "legacyBlob": "68d3144fc660812f56e8c770ff8543d102f7039d"
+    },
+    "characters/character-benny-beaver.png": {
+      "bytes": 91060,
+      "blob": "d839b6bc44ed15c4da9eb0b753fd1695d070f25b",
+      "runtime": true
+    },
+    "characters/character-buddy-badger.png": {
+      "bytes": 74123,
+      "blob": "81ea00939ef281882c23af1a6af167ee802cb533",
+      "runtime": true
+    },
+    "characters/character-fox-mulderp.png": {
+      "bytes": 74052,
+      "blob": "f1201f409dbf783d40be27c871e826f51ff4b302",
+      "runtime": true
+    },
+    "characters/character-marigold-marten.png": {
+      "bytes": 78867,
+      "blob": "9c1f2e83d5697f492966978fd3e426e3954b372c",
+      "runtime": true
+    },
+    "characters/character-molasses-mortimer.png": {
+      "bytes": 87581,
+      "blob": "23a9cb70e5d34d20e90ef6eecc9b53e9d90cff09",
+      "runtime": true
+    },
+    "characters/character-ophelia-opossum.png": {
+      "bytes": 80327,
+      "blob": "133b8dfee246e3e75daf8ef163d046e5e14539cd",
+      "runtime": true
+    },
+    "characters/character-possum-malone.png": {
+      "bytes": 80549,
+      "blob": "b0d836d614508056995a7581bbc10a817f4ddcdd",
+      "runtime": true
+    },
+    "characters/character-prairie-dawn.png": {
+      "bytes": 85585,
+      "blob": "a815aef165d91fe0d109d9c1581af6702795ea2d",
+      "runtime": true
+    },
+    "characters/character-prickly-pete.png": {
+      "bytes": 83641,
+      "blob": "3d526293f16caef9c7e98e38e7e1ce43083e61e1",
+      "runtime": true
+    },
+    "characters/character-racket-raccoon.png": {
+      "bytes": 87462,
+      "blob": "20d18a77bf335958be2eb9a60c6202283c7170e2",
+      "runtime": true
+    },
+    "characters/character-skunky-brewster.png": {
+      "bytes": 77152,
+      "blob": "e4b0fda10ebcf0d237577d75b5b294f3a151b9db",
+      "runtime": true
+    },
+    "currency/money-1.png": {
+      "bytes": 313255,
+      "blob": "47dc0538c05d2704d26be7ce34baedd359523507",
+      "runtime": true
+    },
+    "currency/money-10.png": {
+      "bytes": 322612,
+      "blob": "7baf1ee3261d41c9c573f8ef4cc758ebc5b7aace",
+      "runtime": true
+    },
+    "currency/money-100.png": {
+      "bytes": 310868,
+      "blob": "5f6210f8cce8ca09852f375bbf9a9e18e593cdf3",
+      "runtime": true
+    },
+    "currency/money-25.png": {
+      "bytes": 314775,
+      "blob": "0a731365a848b2113b91591e6c1fb3a1e941c123",
+      "runtime": true
+    },
+    "currency/money-5.png": {
+      "bytes": 314324,
+      "blob": "2db36a6e4a42a4f2d587e010131d254b687dc93a",
+      "runtime": true
+    },
+    "currency/money-500.png": {
+      "bytes": 313066,
+      "blob": "a95eb1b3ee160bff145c2caad76d7308552d1e50",
+      "runtime": true
+    },
+    "dice/dice-preview-3.png": {
+      "bytes": 117797,
+      "blob": "ec4e9aa85fc0b50cf51380349f64c89a322a8c6b",
+      "runtime": false
+    },
+    "dice/dice-preview-5.png": {
+      "bytes": 116302,
+      "blob": "fcd42cd9e3fcedb5dbad7edd5f211831c49a56eb",
+      "runtime": false
+    },
+    "markers/deck-good-karma.png": {
+      "bytes": 158499,
+      "blob": "d8a4acc4ba80056a0be6572c550dabae38486182",
+      "runtime": true
+    },
+    "markers/deck-high-risk.png": {
+      "bytes": 144405,
+      "blob": "2d39786aab3a8d742da8e5a8db5f4aed3e1f7082",
+      "runtime": true
+    },
+    "markers/marker-chill-zone.png": {
+      "bytes": 164626,
+      "blob": "e42570643321fdb064ac2073c47640be39021091",
+      "runtime": true
+    },
+    "markers/marker-distribution-network.png": {
+      "bytes": 169772,
+      "blob": "8e4ccd3a31255df5a08dc221e302c92fd85354c0",
+      "runtime": true
+    },
+    "markers/marker-harvest-day.png": {
+      "bytes": 165337,
+      "blob": "828bb683fb610d19c5ea4c6b069969aff148c46a",
+      "runtime": true
+    },
+    "markers/marker-lockup.png": {
+      "bytes": 156604,
+      "blob": "b3e8e00dd0fdb7b474efdd870dde0090e93993da",
+      "runtime": true
+    },
+    "potopoly-little-critters-board.png": {
+      "bytes": 3215446,
+      "blob": "576a8820012516eb53a68afb7bb47513ae6775f7",
+      "runtime": true
+    },
+    "potopoly-logo.png": {
+      "bytes": 3370681,
+      "blob": "8e2eb1e54e3ade35d02b1a253eff427ffa5a28f1",
+      "runtime": true,
+      "legacyLogoBlob": "ce75a059ed7a841a27233c0d54009dd66335a668"
+    },
+    "potopoly-wallpaper.png": {
+      "bytes": 3596604,
+      "blob": "d7929f535f5d9e8adf269298e00510f6268f0a96",
+      "runtime": true
+    },
+    "tokens/token-alien.png": {
+      "bytes": 257774,
+      "blob": "ff9938f647697393067e4f5f86730cec6ff525f8",
+      "runtime": true
+    },
+    "tokens/token-boombox.png": {
+      "bytes": 290727,
+      "blob": "324a23327029ebbe5b68d10d3cf5d30d00556920",
+      "runtime": true
+    },
+    "tokens/token-cheeseburger.png": {
+      "bytes": 249329,
+      "blob": "6b69998ad36a65008770930085bc93c8eb1850f0",
+      "runtime": true
+    },
+    "tokens/token-cowboy-boot.png": {
+      "bytes": 236185,
+      "blob": "2ef529a33c56d0aec87e3b94ba9de58d6629d4fa",
+      "runtime": true
+    },
+    "tokens/token-flying-saucer.png": {
+      "bytes": 219539,
+      "blob": "35e969b51eceea1c6c0da89005063a3508687407",
+      "runtime": true
+    },
+    "tokens/token-garden-gnome.png": {
+      "bytes": 272934,
+      "blob": "86675a2d91cee1435c23ef5637e02f230ae30259",
+      "runtime": true
+    },
+    "tokens/token-glass-bong.png": {
+      "bytes": 204200,
+      "blob": "0a3baf7c6b06986fa408e47a9875a050b048f89a",
+      "runtime": true
+    },
+    "tokens/token-hippie-van.png": {
+      "bytes": 311622,
+      "blob": "0e966e0e1bca55417ca42997da762070d1623254",
+      "runtime": true
+    },
+    "tokens/token-lava-lamp.png": {
+      "bytes": 171839,
+      "blob": "44a155335768b95db6f506310f67964cb3557680",
+      "runtime": true
+    },
+    "tokens/token-mushroom.png": {
+      "bytes": 247007,
+      "blob": "1e5bbc70b49efdee866f09016ba10929390441ba",
+      "runtime": true
+    },
+    "tokens/token-pink-flamingo.png": {
+      "bytes": 186343,
+      "blob": "f5b3632324d391ed26dffc45315ddfa069f81430",
+      "runtime": true
+    },
+    "tokens/token-potted-plant.png": {
+      "bytes": 252147,
+      "blob": "17a82121dcf144e290c5956c95b4848b58077b5a",
+      "runtime": true
+    },
+    "tokens/token-racket-raccoon.png": {
+      "bytes": 327632,
+      "blob": "c448032b965127166c6a921faf5e1c13d373677d",
+      "runtime": true
+    },
+    "tokens/token-rubber-duck.png": {
+      "bytes": 216133,
+      "blob": "d268babe697bb9c512f8176eb12253837ae0ed8c",
+      "runtime": true
+    },
+    "tokens/token-skateboard.png": {
+      "bytes": 230694,
+      "blob": "722ded08ba21cf6c8ecc1be86b2a831cef79d329",
+      "runtime": true
+    },
+    "tokens/token-vw-beetle.png": {
+      "bytes": 271718,
+      "blob": "49a8329ffb86bde38363a91a56ed7feca1d0aecf",
+      "runtime": true
+    },
+    "ui/buttons/button-back.png": {
+      "bytes": 36965,
+      "blob": "9898e5cc63fab3d2dae523e0e3bc880235d0aeab",
+      "runtime": true
+    },
+    "ui/buttons/button-buy-property.png": {
+      "bytes": 93455,
+      "blob": "22e754d6e4e09dbecd337bb526cd08d45248fba3",
+      "runtime": true
+    },
+    "ui/buttons/button-cancel.png": {
+      "bytes": 42831,
+      "blob": "8651d987ea7d7a3a3eaf84c0e7bdb682e87b4f76",
+      "runtime": true
+    },
+    "ui/buttons/button-close.png": {
+      "bytes": 40025,
+      "blob": "e521ab22b5d5a80017960a3b3fe8eb797ac8de59",
+      "runtime": true
+    },
+    "ui/buttons/button-collect-money.png": {
+      "bytes": 92803,
+      "blob": "ac0a90af435380b2076291382632f72afd6abf74",
+      "runtime": true
+    },
+    "ui/buttons/button-confirm.png": {
+      "bytes": 46052,
+      "blob": "e232edc34ff25dbb9d5296f440d996249166a7d6",
+      "runtime": true
+    },
+    "ui/buttons/button-draw-good-karma.png": {
+      "bytes": 95371,
+      "blob": "c152ba9c6049b164b4ac1a844da91c8d70e3aeb5",
+      "runtime": true
+    },
+    "ui/buttons/button-draw-high-risk.png": {
+      "bytes": 93557,
+      "blob": "3ad05e7483d431d493777f3f06a6624bb8b1bae5",
+      "runtime": true
+    },
+    "ui/buttons/button-end-turn.png": {
+      "bytes": 88207,
+      "blob": "36cff169e1e0b9e117ce31c63735ea66f28085b0",
+      "runtime": true
+    },
+    "ui/buttons/button-help.png": {
+      "bytes": 40053,
+      "blob": "6629a83e31e7d48ba57d600399fd31fc69c1d071",
+      "runtime": true
+    },
+    "ui/buttons/button-mortgage.png": {
+      "bytes": 86635,
+      "blob": "2316aff9207524bf12e31199bad5eedc09d80d0f",
+      "runtime": true
+    },
+    "ui/buttons/button-pay-rent.png": {
+      "bytes": 82709,
+      "blob": "8b5930e8781efb374bf0746e25bda6a441235aea",
+      "runtime": true
+    },
+    "ui/buttons/button-roll-dice.png": {
+      "bytes": 93648,
+      "blob": "60471cbe0d1b0c67765bb3642255956bcd093097",
+      "runtime": true
+    },
+    "ui/buttons/button-settings.png": {
+      "bytes": 51817,
+      "blob": "cdbce74d78e7f7729b71bc44181507ad7036f6e0",
+      "runtime": true
+    },
+    "ui/buttons/button-trade.png": {
+      "bytes": 80094,
+      "blob": "ceefb33c682f3c50f3be91e2c3a62b1aae6b8b6e",
+      "runtime": true
+    },
+    "ui/buttons/button-unmortgage.png": {
+      "bytes": 88195,
+      "blob": "c7cf04d41213e1c92c07e4924256a34cec6a920f",
+      "runtime": true
+    },
+    "ui/decorations/banner-status-game-icons.png": {
+      "bytes": 47893,
+      "blob": "d11cfbab03dc3bd45b555f8b814decebd1909745",
+      "runtime": false
+    },
+    "ui/decorations/banner-ui-master.png": {
+      "bytes": 823366,
+      "blob": "a240886cc1c056fb72787b35a7853e64a3fde861",
+      "runtime": false
+    },
+    "ui/decorations/decor-cannabis-bud.png": {
+      "bytes": 22265,
+      "blob": "009fb34a87003c3a5287fdde06961f0d911d4b41",
+      "runtime": true
+    },
+    "ui/decorations/decor-cannabis-leaf.png": {
+      "bytes": 17431,
+      "blob": "d122d3e93dfd9d1a56fa81ee8068be2f241739ad",
+      "runtime": true
+    },
+    "ui/decorations/decor-cheeseburger.png": {
+      "bytes": 22775,
+      "blob": "0ef59f6641cbc57662d03785a7da2c03ffa6c877",
+      "runtime": true
+    },
+    "ui/decorations/decor-coffee-mug.png": {
+      "bytes": 19611,
+      "blob": "2851f913a687de59035400d192355e444dbf8267",
+      "runtime": true
+    },
+    "ui/decorations/decor-glass-bong.png": {
+      "bytes": 15152,
+      "blob": "3a99000d45fd6520c3d0e777342191804c518fa0",
+      "runtime": true
+    },
+    "ui/decorations/decor-joint.png": {
+      "bytes": 15140,
+      "blob": "e99cefc1736b5aed0b180557bdde2438b3b87e0b",
+      "runtime": true
+    },
+    "ui/decorations/decor-mushroom.png": {
+      "bytes": 24029,
+      "blob": "f5dbde15480b24e793da6b17e89aafff6f77bd3e",
+      "runtime": true
+    },
+    "ui/decorations/decor-pizza.png": {
+      "bytes": 18564,
+      "blob": "baa30b01ef844cc5ef53a0420019ab5df6bf18dc",
+      "runtime": true
+    },
+    "ui/decorations/decor-stash-jar.png": {
+      "bytes": 24114,
+      "blob": "57179c981aae768e18f9d89c26c5fbdf93299290",
+      "runtime": true
+    },
+    "ui/decorations/divider-left.png": {
+      "bytes": 8608,
+      "blob": "11089bc9f150c78a6a81dbca935e3443c4418253",
+      "runtime": true
+    },
+    "ui/decorations/divider-right.png": {
+      "bytes": 8426,
+      "blob": "b4b8e41e2082de8839efbf4063ce2210546a020f",
+      "runtime": true
+    },
+    "ui/decorations/flourish-left.png": {
+      "bytes": 16347,
+      "blob": "93819a28ed683da7b8bc5beb2734750d518b66a3",
+      "runtime": true
+    },
+    "ui/decorations/flourish-right.png": {
+      "bytes": 21979,
+      "blob": "17a2f7d7b31a6ea76e41d37fa9f21dc013ccbcae",
+      "runtime": true
+    },
+    "ui/icons/icon-cannabis-complex.png": {
+      "bytes": 57892,
+      "blob": "1e404daccb0841366ee83bf6f75ed22a4e4b3109",
+      "runtime": true
+    },
+    "ui/icons/icon-chill-zone.png": {
+      "bytes": 47411,
+      "blob": "d3b050aaa1f499601fb7fe0d4f26c5d9ecec9e9c",
+      "runtime": true
+    },
+    "ui/icons/icon-distribution-network.png": {
+      "bytes": 35246,
+      "blob": "9b2ebed19b7268ad6aff71c8cc32394db43fb02f",
+      "runtime": true
+    },
+    "ui/icons/icon-good-karma-deck.png": {
+      "bytes": 42447,
+      "blob": "051079841db27536b7d04b01ce0d2ff7f779de3e",
+      "runtime": true
+    },
+    "ui/icons/icon-grow-room.png": {
+      "bytes": 50060,
+      "blob": "fe2a7466de48a526f930c89390ae24a0fa3f643d",
+      "runtime": true
+    },
+    "ui/icons/icon-harvest-day.png": {
+      "bytes": 43769,
+      "blob": "377d65f7bfaee79daea4d3dc5d1c951216d28cf5",
+      "runtime": true
+    },
+    "ui/icons/icon-high-risk-deck.png": {
+      "bytes": 39836,
+      "blob": "fe49c2ffe09613accf35d3c6d1c5935c6ff554e0",
+      "runtime": true
+    },
+    "ui/icons/icon-lockup.png": {
+      "bytes": 37476,
+      "blob": "a93d312762b242b310074f928a28a3a8db6f05b5",
+      "runtime": true
+    },
+    "ui/icons/icon-money.png": {
+      "bytes": 38793,
+      "blob": "ac4a9bbf407b07e1740a391abb1496c37c312295",
+      "runtime": true
+    },
+    "ui/icons/icon-player-turn.png": {
+      "bytes": 43325,
+      "blob": "1ac54e17a840ae133c0539236e7aa2bdf08f66b9",
+      "runtime": true
+    },
+    "ui/play-aids/bank-cash-tray.png": {
+      "bytes": 467303,
+      "blob": "47076452e802e5b09f0a19829f158093ddb49f45",
+      "runtime": true
+    },
+    "ui/play-aids/marker-rent-due.png": {
+      "bytes": 121149,
+      "blob": "b8040a7c61877a8b0b8738dc38940c84e62ef869",
+      "runtime": true
+    },
+    "ui/play-aids/potopoly-bank.png": {
+      "bytes": 126385,
+      "blob": "4e40dcbf207f504a91665940c45b00cd491226ce",
+      "runtime": true
+    },
+    "ui/play-aids/sample-player-reference.png": {
+      "bytes": 443751,
+      "blob": "b28ed8209add1fcd262326deb5f13652ab31e648",
+      "runtime": false
+    },
+    "ui/play-aids/sample-property-deed-stoner-street-cafe.png": {
+      "bytes": 359088,
+      "blob": "3c8fe6f7334e05047449b54c5218d0b26ce5d9ee",
+      "runtime": false
+    }
+  }
+}

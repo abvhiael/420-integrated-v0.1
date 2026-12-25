@@ -2,6 +2,7 @@ import {compactGoEngine} from './go-publication-code.mjs';
 import {publishMahjongArt} from './mahjong-art-publish.mjs';
 import {publishSpadesArt} from './spades-art-publish.mjs';
 import {publishFiveHundredArt} from './five-hundred-art-publish.mjs';
+import {publishPotopolyArt} from './potopoly-art-publish.mjs';
 import {publishGoArt} from './go-art-publish.mjs';
 import {publishHeartsArt} from './hearts-art-publish.mjs';
 import {publishGoFishArt} from './go-fish-art-publish.mjs';
@@ -174,6 +175,7 @@ await writeFile(resolve(out,'core/go-engine.js'),compactGoEngine(await readFile(
 await publishMahjongArt(root,out);
 await publishSpadesArt(root,out);
 await publishFiveHundredArt(root,out);
+await publishPotopolyArt(root,out);
 // Dedicated wallet-free shell and route-scoped offline cache. Version the cache with the actual published sources.
 const spLocalDir=resolve(out,'games/spades/play');
 await mkdir(spLocalDir,{recursive:true});

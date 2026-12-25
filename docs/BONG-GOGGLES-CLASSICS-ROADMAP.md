@@ -67,6 +67,8 @@ Games are zero-wager and require no blockchain transaction or mandatory 420Walle
 
 - **Main Classics:** Rummy, Baccarat, Parcheesi, Battleship, Othello, Clue (a cannabis-themed murder mystery), Risk.
 - **BongGoggles Games:** Cross-Country Chaos and Asshole retained; Potopoly and A Bud's Life added as planned original games.
+
+**PT-01 Potopoly — artwork inventory and publication integrity: QUALIFIED AND CLOSED (2026-12-25, effective on main merge).** [Acceptance register](games/PT-01-ARTWORK.md), [original evidence](../qualification/pt01/run-51849408574/), [successful evidence](../qualification/pt01/run-51851932818/), [qualification #51851932818](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51851932818). 187/187 source PNGs, 29 corrected deeds, 16 tokens, both 32-card decks and backs, six currency values, logo transparency, 181/181 actual published asset checksums, full frontend static publication and permanent archive readback passed. All 29 original and corrective evidence member SHA-256 checksums independently verified. Qualified implementation `246c7e147c17716c7e9fe83c48e44aa3b36158cc`; 104,869,902 published artwork bytes. Planned catalogue status retained; gameplay, browser interaction, multiplayer and production activation are not qualified by PT-01.
 - Standalone single-row and six-row Five-Dice Scoring listings are removed; Rollin’ Stoned retains its four scorecard formats.
 - No new gameplay or account-room authority is granted by this editorial update.
 

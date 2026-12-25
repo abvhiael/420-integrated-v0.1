@@ -1,0 +1,118 @@
+name: HSM-R09 focused merchant operations qualification
+on:
+  push:
+    branches: ['implementation/hsm-r09-merchant-operations']
+    paths: ['.github/workflows/hsm-r09-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  merchant-abi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Isolated consumed Market and Pay action ABI compatibility
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r09-abi
+          git rev-parse HEAD > artifacts/hsm-r09-abi/qualified-candidate.txt
+          npm ci --prefix commerce
+          python3 scripts/commerce/qualify-hsm-r09-abi.py 2>&1 | tee artifacts/hsm-r09-abi/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r09-abi-${{ github.sha }}
+          path: artifacts/hsm-r09-abi
+  merchant-service-sdk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact candidate and locked dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r09-service
+          git rev-parse HEAD > artifacts/hsm-r09-service/qualified-candidate.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --check ae784f98d569055bf80e190e2bebf551188b2509 HEAD
+          git diff --exit-code ae784f98d569055bf80e190e2bebf551188b2509 HEAD -- contracts commerce/package.json commerce/package-lock.json commerce/web/package.json commerce/web/package-lock.json packages/420-sdk/package.json packages/420-sdk/package-lock.json
+          npm ci --prefix commerce
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Merchant order operations, signed API, retained refund and delivery
+        run: |
+          set -euo pipefail
+          (cd commerce && npm run check && npm run lint && node --test test/com6-merchant-operations.test.mjs test/http-sdk.test.mjs test/hsm-r05-refund.test.mjs test/service.test.mjs) 2>&1 | tee artifacts/hsm-r09-service/backend.log
+          (cd packages/420-sdk && node --test test/commerce-sdk.test.mjs) 2>&1 | tee artifacts/hsm-r09-service/sdk.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r09-service-${{ github.sha }}
+          path: artifacts/hsm-r09-service
+  merchant-chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Locked Commerce frontend and SDK build
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r09-browser
+          git rev-parse HEAD > artifacts/hsm-r09-browser/qualified-candidate.txt
+          npm ci --prefix commerce
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+          (cd commerce/web && npm run build && node --test test/merchant-refund.test.mjs test/native-pay.test.mjs) 2>&1 | tee artifacts/hsm-r09-browser/unit.log
+      - name: Chromium buyer and seller lifecycle plus retained merchant refund
+        run: |
+          set -euo pipefail
+          (cd commerce/web && npx playwright install --with-deps chromium && node test/browser-r09.mjs && node test/browser-r05.mjs) 2>&1 | tee artifacts/hsm-r09-browser/browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r09-browser-${{ github.sha }}
+          path: artifacts/hsm-r09-browser
+  changed-source-security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Incremental secret scan with unchanged dependency locks
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r09-security
+          git rev-parse HEAD > artifacts/hsm-r09-security/qualified-candidate.txt
+          git diff --exit-code ae784f98d569055bf80e190e2bebf551188b2509 HEAD -- commerce/package.json commerce/package-lock.json commerce/web/package.json commerce/web/package-lock.json packages/420-sdk/package.json packages/420-sdk/package-lock.json
+          git show ae784f98d569055bf80e190e2bebf551188b2509:qualification/hsm-r08/CI-ACCOUNTABILITY.json > artifacts/hsm-r09-security/retained-r08.json
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --log-opts="ae784f98d569055bf80e190e2bebf551188b2509..HEAD" --report-format json --report-path artifacts/hsm-r09-security/secrets.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r09-security-${{ github.sha }}
+          path: artifacts/hsm-r09-security

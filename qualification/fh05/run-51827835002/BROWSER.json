@@ -1,0 +1,12 @@
+{
+  "authenticatedContexts": 4,
+  "room": "59ecfcd6-cd2a-401d-96cf-d8f9a157866a",
+  "match": "cdc6c6e4-e8f6-48d8-b290-2ba31814ba20",
+  "sequence": 19,
+  "acceptedCommands": 18,
+  "duplicateResponseLossRecovery": true,
+  "refreshRecovery": true,
+  "privateHands": true,
+  "completedTrickHold": true,
+  "errors": []
+}

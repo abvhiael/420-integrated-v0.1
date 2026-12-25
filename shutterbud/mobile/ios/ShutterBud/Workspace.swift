@@ -17,6 +17,7 @@ import BackgroundTasks
  @Published var showReels=false
  @Published var player:AVPlayer?
  @Published var videoData:Data?
+ private var playbackURL:URL?
  @Published var shareURL:URL?
  private let vault=Vault()
  private var cookie:String?
@@ -24,7 +25,7 @@ import BackgroundTasks
  private var busy=false
  private var pending:String?
  private var foreground=true
- func hide(){foreground=false;epoch+=1;subject=nil;cookie=nil;web?.stopLoading();web=nil;visualID=nil;player?.pause();player=nil;videoData=nil;shareURL=nil;reels=[];showReels=false}
+ func hide(){foreground=false;epoch+=1;subject=nil;cookie=nil;web?.stopLoading();web=nil;visualID=nil;clearPlayback();videoData=nil;shareURL=nil;reels=[];showReels=false}
  func signIn(){guard !busy else{return};do{let flow=try LoginFlow();try vault.put("flow",String(decoding:try JSONEncoder().encode(flow),as:UTF8.self));guard let url=flow.url else{throw NativeFailure.invalid};UIApplication.shared.open(url)}catch{status="Sign-in unavailable"}}
  func receive(_ url:URL){
   if appPage(url){pending=shareID(url);validate();return}
@@ -76,12 +77,16 @@ import BackgroundTasks
    guard let frames=item["frames"] as? [[String:Any]],let frame=frames.first,let slot=frame["slot"] as? Int else{throw NativeFailure.invalid}
    guard e==epoch,foreground else{return};visualID=id
    if frame["mime"] as? String=="video/webm"{
-    let r=try await NativeHTTP.request(visualRoot+"items/"+id+"/media/"+String(slot),cookie:c,media:true)
-    guard r.status==200,r.mime=="video/webm",e==epoch,foreground else{throw NativeFailure.denied}
-    videoData=r.data
+    let r=try await NativeHTTP.request(visualRoot+"items/"+id+"/mobile/"+String(slot),cookie:c,media:true)
+    guard r.status==200,r.mime=="video/mp4",e==epoch,foreground else{throw NativeFailure.denied}
+    clearPlayback();let u=FileManager.default.temporaryDirectory.appendingPathComponent("sb-playback-"+UUID().uuidString+".mp4")
+    try r.data.write(to:u,options:[.atomic,.completeFileProtection]);playbackURL=u
+    player=AVPlayer(url:u);videoData=Data([1])
+    player?.play()
    }else{status=(item["caption"] as? String ?? "Photo exposure")+" — open Account to view"}
   }catch{if e==epoch{status="Visual unavailable"}}}
  }
+ func clearPlayback(){player?.pause();player=nil;if let u=playbackURL{try? FileManager.default.removeItem(at:u)};playbackURL=nil;videoData=nil}
  func share(){
   guard let c=cookie,let s=subject,let id=visualID else{status="Open a public visual before sharing";return};let e=epoch
   Task{do{guard try await NativeHTTP.subject(c)==s else{throw NativeFailure.denied};let v=try await NativeHTTP.request(visualRoot+"items/"+id,cookie:c).object();guard e==epoch,foreground,v["id"] as? String==id,v["audience"] as? String=="public",v["state"] as? String=="published" else{throw NativeFailure.denied};shareURL=URL(string:sbOrigin+"/account#visual/"+id)}catch{if e==epoch{status="Only verified public visuals can be shared"}}}
@@ -111,18 +116,6 @@ struct AccountWeb:UIViewRepresentable{
    decisionHandler(.cancel)
   }
  }
-}
-// WebM is the canonical server rendition. WebKit uses the OS media engine;
-// AVPlayer does not support the required WebM container on all supported iOS versions.
-struct WebMPlayback:UIViewRepresentable{
- let data:Data
- func makeUIView(context:Context)->WKWebView{
-  let config=WKWebViewConfiguration();config.websiteDataStore = .nonPersistent();config.allowsInlineMediaPlayback=true
-  let view=WKWebView(frame:.zero,configuration:config)
-  view.load(data,mimeType:"video/webm",characterEncodingName:"",baseURL:URL(string:"about:blank")!)
-  return view
- }
- func updateUIView(_ view:WKWebView,context:Context){}
 }
 struct ShareSheet:UIViewControllerRepresentable{
  let url:URL
@@ -180,7 +173,7 @@ struct Workspace:View{
   }.sheet(isPresented:$camera){CameraPicker{image in camera=false;guard let image else{return};do{let maxDimension=max(image.size.width,image.size.height);let scale=min(1,1600/maxDimension);let size=CGSize(width:image.size.width*scale,height:image.size.height*scale);let rendered=UIGraphicsImageRenderer(size:size,format:UIGraphicsImageRendererFormat.default()).image{_ in image.draw(in:CGRect(origin:.zero,size:size))};guard let d=rendered.jpegData(compressionQuality:0.75),d.count<=2097152 else{throw NativeFailure.invalid};try select(d,ext:"jpg")}catch{model.status="Camera image too large"}}}
   .fileImporter(isPresented:$importFile,allowedContentTypes:[.jpeg,.png,UTType(filenameExtension:"webm") ?? .movie]){result in do{let u=try result.get();let access=u.startAccessingSecurityScopedResource();defer{if access{u.stopAccessingSecurityScopedResource()}};let ext=u.pathExtension.lowercased();let size=try u.resourceValues(forKeys:[.fileSizeKey]).fileSize ?? 0;guard ["jpg","jpeg","png","webm"].contains(ext),size>0,size<=(ext=="webm" ? 12582912:2097152) else{throw NativeFailure.invalid};try select(Data(contentsOf:u),ext:ext)}catch{model.status="Unsupported or oversized media"}}
   .sheet(isPresented:$model.showReels){NavigationStack{List(model.reels.indices,id:\.self){i in Button(model.reels[i]["caption"] as? String ?? "Reel"){if let id=model.reels[i]["id"] as? String{model.showReels=false;model.openVisual(id)}}}.navigationTitle("Reels")}}
-  .onChange(of:model.videoData){v in showMedia=v != nil}.sheet(isPresented:$showMedia,onDismiss:{model.videoData=nil}){if let d=model.videoData{VStack{Text("Reel").font(.headline);WebMPlayback(data:d).accessibilityLabel("Reel video");Button("Close"){showMedia=false}}}}
+  .onChange(of:model.videoData){v in showMedia=v != nil}.sheet(isPresented:$showMedia,onDismiss:{model.clearPlayback()}){if let p=model.player{VStack{Text("Reel").font(.headline);VideoPlayer(player:p).accessibilityLabel("Reel video");Button("Close"){showMedia=false}}}}
   .onChange(of:model.shareURL){v in showShare=v != nil}.sheet(isPresented:$showShare,onDismiss:{model.shareURL=nil}){if let u=model.shareURL{ShareSheet(url:u)}}
   .onChange(of:model.subject){s in if s==nil{if let u=mediaURL{try? FileManager.default.removeItem(at:u)};mediaURL=nil;alt="";captions=""}}
  }

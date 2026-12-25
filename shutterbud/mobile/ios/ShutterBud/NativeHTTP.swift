@@ -12,7 +12,7 @@ enum NativeHTTP{
  static func request(_ path:String,method:String="GET",cookie:String?=nil,data:Data?=nil,type:String="application/json",offset:Int?=nil,media:Bool=false)async throws->NativeResponse{
   guard path.hasPrefix("/"),!path.hasPrefix("//"),let url=URL(string:sbOrigin+path),canonical(url),cookie==nil||validToken(cookie!) else{throw NativeFailure.invalid}
   var r=URLRequest(url:url,cachePolicy:.reloadIgnoringLocalCacheData,timeoutInterval:95);r.httpMethod=method;r.httpShouldHandleCookies=false
-  r.setValue(media ? "video/webm":"application/json",forHTTPHeaderField:"Accept");r.setValue("no-store",forHTTPHeaderField:"Cache-Control")
+  r.setValue(media ? "video/mp4":"application/json",forHTTPHeaderField:"Accept");r.setValue("no-store",forHTTPHeaderField:"Cache-Control")
   if let cookie{r.setValue(sbCookie+"="+cookie,forHTTPHeaderField:"Cookie")}
   if method != "GET" && path != "/420id-api/native/redeem"{r.setValue(sbOrigin,forHTTPHeaderField:"Origin")}
   if let offset{r.setValue(String(offset),forHTTPHeaderField:"Upload-Offset")}

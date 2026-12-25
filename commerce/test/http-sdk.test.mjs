@@ -165,3 +165,14 @@ test('HSM-R08 signed cart and history endpoints recover buyer scope and deny ano
  await assert.rejects(()=>f.sdk().customerOrders(),e=>e.code==='wallet_required');
  assert.equal((await f.sdk().search({storeId:store.store_id,sort:'name-desc'})).items.length,1);
 });
+
+test('HSM-R09 signed merchant paging and seller action/delivery endpoints',async t=>{
+ const f=await running(t),{store,attempt,order}=await checkout(f),sdk=f.sdk(seller);f.orders.set(attempt.orderId,order);
+ const first=await sdk.merchantOperations(store.store_id,0,1);assert.equal(first.items.length,1);assert.equal(first.offset,0);
+ assert.equal((await sdk.merchantOperations(store.store_id,1,1)).items.length,0);
+ assert.equal((await sdk.merchantOrderAction(store.store_id,attempt.attemptId,{action:'cancelOrder'})).intent.method,'cancelOrder');
+ await f.sdk(buyer).saveDelivery(attempt.attemptId,{address:'private',contact:'private'});
+ assert.equal((await sdk.merchantOrderDelivery(store.store_id,attempt.attemptId)).address,'private');
+ await assert.rejects(()=>f.sdk(attacker).merchantOrderAction(store.store_id,attempt.attemptId,{action:'cancelOrder'}),e=>e.status===403);
+ await assert.rejects(()=>f.sdk(attacker).merchantOrderDelivery(store.store_id,attempt.attemptId),e=>e.status===403);
+});

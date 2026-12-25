@@ -11,3 +11,5 @@
 .market-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.35rem;padding:2.5rem 1rem;margin:0 0 2rem}.market-hero img{display:block;width:min(100%,640px);max-width:640px;height:auto;flex:none;object-fit:contain;margin:0 auto}.market-hero h1{margin:.25rem 0 0}.market-hero p{margin:.5rem 0 0}@media(max-width:600px){.market-hero{display:flex;padding:1.2rem .75rem}.market-hero img{width:min(100%,420px);max-width:100%}}
 
 #refunds, #orders pre{max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+
+#orders input,#orders label{max-width:100%;min-width:0}#orders button{margin:.2rem;max-width:100%;overflow-wrap:anywhere}

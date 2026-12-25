@@ -48,14 +48,16 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
       else if(/^\/v1\/media\/[^/]+$/.test(path)&&method==='GET'){keys(query,[]);const media=service.publicMedia(path.split('/').at(-1));res.writeHead(200,{...headers,'Content-Type':media.content_type});res.end(Buffer.from(media.content));return;}
       else {
         const notificationFeed=method==='GET'&&/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/notifications$/.test(path);
-        const analyticsPage=method==='GET'&&/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/analytics$/.test(path);
+        const analyticsPage=method==='GET'&&/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/(analytics|orders)$/.test(path);
         keys(query,notificationFeed?['limit','cursor']:analyticsPage||path==='/v1/checkout/history'?['offset','limit']:[]);
         const parts=path.split('/'),storeId=parts[4],action=parts[5];
         if(/^\/v1\/merchant\/identity\/0x[a-f0-9]{64}$/.test(path)&&method==='GET')data=await service.identity(actor,parts[4]);
         else if(path==='/v1/merchant/registration'&&method==='POST')data=await service.registration(actor,input);
         else if(/^\/v1\/merchant\/control\/0x[a-f0-9]{64}$/.test(path)&&method==='GET')data=await service.merchantControl(actor,parts[4]);
         else if(/^\/v1\/merchant\/control\/0x[a-f0-9]{64}$/.test(path)&&method==='POST')data=await service.merchantControlPlan(actor,parts[4],input);
-        else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders$/.test(path)&&method==='GET')data=await service.merchantOperations(actor,storeId,{});
+        else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders$/.test(path)&&method==='GET')data=await service.merchantOperations(actor,storeId,{offset:query.offset===undefined?0:pageInteger(query.offset,0,Number.MAX_SAFE_INTEGER),limit:query.limit===undefined?25:pageInteger(query.limit,1,100)});
+        else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/action$/.test(path)&&method==='POST')data=await service.merchantOrderAction(actor,storeId,parts[7],input);
+        else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/delivery$/.test(path)&&method==='GET')data=await service.merchantOrderDelivery(actor,storeId,parts[7]);
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/disputes$/.test(path)&&method==='GET')data=await service.merchantDisputes(actor,storeId);
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/notifications\/preferences$/.test(path)&&method==='GET'){keys(query,[]);data=await service.merchantNotificationPreferences(actor,storeId);}
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/notifications\/preferences$/.test(path)&&method==='POST')data=await service.merchantNotificationPreferences(actor,storeId,input??{});

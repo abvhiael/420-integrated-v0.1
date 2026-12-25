@@ -140,7 +140,9 @@ export function createCommerceSdk420(input: {
       return chainPlan(plan, 'ListingRegistry420', change.method, args);
     },
     merchantListing: (storeId: string, listingId: string) => { if (!/^0x[0-9a-f]{64}$/.test(listingId)) throw new CommerceApiError420('invalid_id', 0); return signed<{listingId: string; listing: Record<string, unknown>; provenance: Record<string, unknown>}>('GET', merchantPath(storeId) + `/listings/${listingId}`); },
-    merchantOperations: (storeId: string) => signed<{items: Array<Record<string, unknown>>;totalCount:number;nextOffset:number|null;provenance:Record<string, unknown>}>('GET', merchantPath(storeId)+'/operations/orders'),
+    merchantOperations: (storeId: string,offset=0,limit=25) => signed<{items: Array<Record<string, unknown>>;offset:number;limit:number;totalCount:number;nextOffset:number|null;provenance:Record<string, unknown>}>('GET', merchantPath(storeId)+'/operations/orders'+query({offset,limit})),
+    merchantOrderAction: (storeId:string,attemptId:string,request:{action:'createMerchantInvoice';expiresInSeconds:number;refundWindowSeconds:number}|{action:'recordFulfillment';fulfillmentHash:string}|{action:'cancelOrder'}) => signed<Record<string,unknown>>('POST',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/action',request),
+    merchantOrderDelivery: (storeId:string,attemptId:string) => signed<{address:string;contact:string}>('GET',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/delivery'),
     arbitrationPrepare: (storeId:string,attemptId:string,request:{remedyHash:string}) => signed<Record<string,unknown>>('POST',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/arbitration/prepare',request),
     arbitrationBind: (storeId:string,attemptId:string,request:{caseId:string}) => signed<Record<string,unknown>>('POST',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/arbitration/bind',request),
     arbitrationEvidence: (storeId:string,attemptId:string,request:{evidenceHash:string}) => signed<Record<string,unknown>>('POST',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/arbitration/evidence',request),

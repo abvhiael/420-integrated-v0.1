@@ -1,0 +1,50 @@
+{
+  "archive_run": 51824959650,
+  "records": [
+    {
+      "artifact": 17861493539,
+      "disposition": "PASS",
+      "job": 160204835904,
+      "member_count": 2,
+      "name": "abi",
+      "original_conclusion": "success",
+      "qualified_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+      "run": 51820107462,
+      "sha256": "2474f6cfe05405ff3d1b97f373514d28ada943dc26e9aa68c7b002755a289d43"
+    },
+    {
+      "artifact": 17862431228,
+      "disposition": "PASS",
+      "job": 160204835420,
+      "member_count": 3,
+      "name": "service",
+      "original_conclusion": "success",
+      "qualified_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+      "run": 51820107462,
+      "sha256": "27d1ccb7849be71a36ee51f76984fd6ae2e0f3d1052351daefe612fbb711e2cb"
+    },
+    {
+      "artifact": 17862620829,
+      "disposition": "PASS",
+      "job": 160204835774,
+      "member_count": 3,
+      "name": "browser",
+      "original_conclusion": "success",
+      "qualified_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+      "run": 51820107462,
+      "sha256": "90071dafd6f4dd13d108b560c73c38761d686b4e171e894684ac792597ffbbc8"
+    },
+    {
+      "artifact": 17861788488,
+      "disposition": "PASS",
+      "job": 160204835883,
+      "member_count": 3,
+      "name": "security",
+      "original_conclusion": "success",
+      "qualified_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+      "run": 51820107462,
+      "sha256": "fe616629d84b78715b44f87578aa537d92f6f8327bbd70c5b25bbc47c3bc5014"
+    }
+  ],
+  "scope": "One original focused merchant run; compiled Market and Pay ABI compatibility, affected signed merchant service and SDK, Chromium buyer/seller and retained refund journey, changed-source secret scan. No Solidity test suites or unrelated application qualification. Unchanged contract and lockfiles retain R08 evidence. Evidence-only archive without compilation or test execution."
+}

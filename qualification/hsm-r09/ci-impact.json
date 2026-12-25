@@ -1,0 +1,315 @@
+{
+  "base": "ae784f98d569055bf80e190e2bebf551188b2509",
+  "changed": [
+    ".github/workflows/hsm-r09-archive.yml",
+    ".github/workflows/hsm-r09-closeout-scope.yml",
+    ".github/workflows/hsm-r09-qualification.yml",
+    "commerce/qualification/hsm-r09-abi.test.mjs",
+    "commerce/qualification/hsm-r09-ci-impact.py",
+    "commerce/src/authority.mjs",
+    "commerce/src/http.mjs",
+    "commerce/src/service.mjs",
+    "commerce/test/com6-merchant-operations.test.mjs",
+    "commerce/test/http-sdk.test.mjs",
+    "commerce/web/merchant-order.js",
+    "commerce/web/operations.html",
+    "commerce/web/operations.js",
+    "commerce/web/public.css",
+    "commerce/web/test/browser-r09.mjs",
+    "docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md",
+    "docs/commerce/HSM-ACCEPTANCE.json",
+    "packages/420-sdk/src/commerce.ts",
+    "qualification/hsm-r09/CI-ACCOUNTABILITY.json",
+    "qualification/hsm-r09/SHA256SUMS",
+    "qualification/hsm-r09/abi/job.log",
+    "qualification/hsm-r09/abi/member-sha256.json",
+    "qualification/hsm-r09/abi/original.zip",
+    "qualification/hsm-r09/artifacts.json",
+    "qualification/hsm-r09/browser/job.log",
+    "qualification/hsm-r09/browser/member-sha256.json",
+    "qualification/hsm-r09/browser/original.zip",
+    "qualification/hsm-r09/ci-impact.json",
+    "qualification/hsm-r09/jobs.json",
+    "qualification/hsm-r09/run.json",
+    "qualification/hsm-r09/security/job.log",
+    "qualification/hsm-r09/security/member-sha256.json",
+    "qualification/hsm-r09/security/original.zip",
+    "qualification/hsm-r09/service/job.log",
+    "qualification/hsm-r09/service/member-sha256.json",
+    "qualification/hsm-r09/service/original.zip",
+    "scripts/commerce/archive-hsm-r09.py",
+    "scripts/commerce/hsm-r09-scope-owners.json",
+    "scripts/commerce/qualify-hsm-r09-abi.py",
+    "scripts/commerce/verify-hsm-r09-closeout.py"
+  ],
+  "matching": [
+    {
+      "path": ".github/workflows/420arbitration-consumers.yml",
+      "name": "420Arbitration ARB-PRE-07 consumer qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "hsm-r04-scope",
+        "hsm-r02-scope",
+        "commerce",
+        "launchpad"
+      ]
+    },
+    {
+      "path": ".github/workflows/420arbitration-pre10-whole-stack.yml",
+      "name": "420Arbitration ARB-PRE-10 whole-stack qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "hsm-r04-scope",
+        "hsm-r02-scope",
+        "full-browser-local-evm",
+        "indexer-api-reorg",
+        "consumer-remedy-accounting",
+        "wallet-session-privacy"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-builder.yml",
+      "name": "Commerce merchant builder fast qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-pay-refunds.yml",
+      "name": "Commerce governed Pay refund qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-security-readiness.yml",
+      "name": "Commerce security review readiness",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "hsm-r02-scope",
+        "scope",
+        "repository-readiness"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-service.yml",
+      "name": "Commerce service fast qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/compute-developer.yml",
+      "name": "Compute Developer Surfaces",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "classify",
+        "sdk",
+        "api",
+        "indexer",
+        "cli",
+        "api-integration",
+        "full-integration",
+        "level3-integration"
+      ]
+    },
+    {
+      "path": ".github/workflows/developer-hub.yml",
+      "name": "420 Developer Hub",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-pages.yml",
+      "name": "420Docs Pages",
+      "events": [
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "build",
+        "deploy"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-qualify.yml",
+      "name": "420Docs Qualification",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r09-archive.yml",
+      "name": "HSM-R09 evidence-only archival and independent readback",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "archive"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r09-qualification.yml",
+      "name": "HSM-R09 focused merchant operations qualification",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "merchant-abi",
+        "merchant-service-sdk",
+        "merchant-chromium",
+        "changed-source-security"
+      ]
+    },
+    {
+      "path": ".github/workflows/pay-ecosystem.yml",
+      "name": "PAY-APP ecosystem qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "hsm-r04-scope",
+        "hsm-r02-scope",
+        "ecosystem"
+      ]
+    },
+    {
+      "path": ".github/workflows/registry-reg-audit-6.yml",
+      "name": "420Registry REG-AUDIT-6",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "custody",
+        "runtime"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-protocol-audit.yml",
+      "name": "420ResourceProtocol Audit Qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "resource-contract-core",
+        "resource-storage",
+        "resource-runtime-sdk",
+        "resource-security"
+      ]
+    },
+    {
+      "path": ".github/workflows/stake-audit-6.yml",
+      "name": "420Stake STAKE-AUDIT-6",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "level-1"
+      ]
+    }
+  ],
+  "limitations": "Conservative static matching; job conditions, reusable jobs, external checks and branch protection assessed before PR creation."
+}

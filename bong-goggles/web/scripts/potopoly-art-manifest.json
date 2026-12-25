@@ -5,8 +5,8 @@
   "sourceCheckout": "ab130183c25fba9aa6921e44d7b0a6ecea743a4f",
   "sourceCount": 187,
   "runtimeCount": 181,
-  "runtimeBytes": 104271076,
-  "sourceBytes": 106179273,
+  "runtimeBytes": 104869902,
+  "sourceBytes": 106778099,
   "ignoredNonArtwork": [
     "a",
     "buildings/a",
@@ -689,9 +689,10 @@
       "runtime": true
     },
     "potopoly-logo.png": {
-      "bytes": 2771855,
-      "blob": "ce75a059ed7a841a27233c0d54009dd66335a668",
-      "runtime": true
+      "bytes": 3370681,
+      "blob": "8e2eb1e54e3ade35d02b1a253eff427ffa5a28f1",
+      "runtime": true,
+      "legacyLogoBlob": "ce75a059ed7a841a27233c0d54009dd66335a668"
     },
     "potopoly-wallpaper.png": {
       "bytes": 3596604,

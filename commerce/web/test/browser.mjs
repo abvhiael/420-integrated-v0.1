@@ -17,7 +17,7 @@ import {stateABIs} from '../core/wallet.js';
 import {fixture} from './fixture.mjs';
 const f=setup(),wf=fixture(),temp=mkdtempSync(join(tmpdir(),'com4-browser-'));let api,browser;const errors=[],checks=[];let rejectTx=false,unmined=null,account=seller.address.toLowerCase(),chain='0x1a4';
 f.service.reconcileTaxonomy([{id:'a'.repeat(64),slug:'app-goods',order:0}]);
-f.source.merchant=async id=>({controller:id===b32(1)?seller.address.toLowerCase():address(0),active:id===b32(1)});
+f.source.merchant=async id=>({controller:id===b32(1)?seller.address.toLowerCase():address(0),active:id===b32(1),status:1,payoutVersion:1});
 const server=createServer((req,res)=>{if(req.url.startsWith('/v1/'))return api.listeners('request')[0](req,res);const path=req.url==='/'?'index.html':req.url.slice(1);if(!['index.html','builder.html','app.js','style.css','public.html','public.js','public.css','operations.html','operations.js','high_street_logo.png'].includes(path)){res.writeHead(404);res.end();return;}res.writeHead(200,{'Content-Type':path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.png')?'image/png':'text/html','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"});res.end(readFileSync(join(temp,'site',path)));});
 try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+server.address().port;
@@ -49,6 +49,15 @@ try{
   await page.goto(origin+'/builder.html');await page.locator('#connect').click();await page.waitForFunction(()=>document.querySelector('#network').textContent.includes('code/Registry verified'));
   await fill('identity-form',{merchantId:b32(1)});await submit('identity-form');assert.match(await page.locator('#identity-result').textContent(),/controller verified/);pass('canonical Wallet/controller onboarding with real signed HTTP');
   await fill('registration-form',{merchantId:b32(9),profileId:b32(8),metadataHash:b32(7),payout:seller.address});await page.locator('#registration-form button').click();await page.locator('#review').waitFor({state:'visible'});assert.match(await page.locator('#review-terms').textContent(),/MerchantRegistry420/);assert.match(await page.locator('#review-terms').textContent(),new RegExp(seller.address.toLowerCase()));await page.locator('#cancel-transaction').click();assert.equal(unmined,null);pass('Pay registration reviews exact controller/payout and cancellation leaves identity untouched');
+  await fill('control-read-form',{merchantId:b32(1)});await submit('control-read-form');
+  assert.match(await page.locator('#control-result').textContent(),/"generation": "0"/);
+  await fill('control-propose-form',{successor:attacker.address});await page.locator('#control-propose-form button').click();await page.locator('#review').waitFor({state:'visible'});
+  assert.match(await page.locator('#review-terms').textContent(),/proposeController/);assert.match(await page.locator('#review-terms').textContent(),/controllerGeneration/);
+  await page.locator('#cancel-transaction').click();assert.equal(unmined,null);
+  await fill('control-payout-form',{payout:attacker.address,planHash:b32(0),activatesAt:Math.floor(f.now()/1000)+86400});
+  await page.locator('#control-payout-form button').click();await page.locator('#review').waitFor({state:'visible'});assert.match(await page.locator('#review-terms').textContent(),/schedulePayoutChecked/);assert.match(await page.locator('#review-terms').textContent(),/payoutVersion/);
+  await page.locator('#cancel-transaction').click();assert.equal(unmined,null);
+  pass('HSM-R07 finalized merchant control and independently reviewed transfer/payout plans through signed HTTP, no broadcast on cancel');
   await fill('store-form',{merchantId:b32(1),slug:'browser-store'});await submit('store-form');assert.equal(await page.locator('#error').isVisible(),false);assert.match(await page.locator('#store-result').textContent(),/browser-store/);
   const png=await sharp({create:{width:8,height:8,channels:3,background:'#123456'}}).png().toBuffer();await page.locator('#upload-form input').setInputFiles({name:'avatar.png',mimeType:'image/png',buffer:png});await submit('upload-form');
   const media=f.db.get('SELECT object_id FROM media').object_id;

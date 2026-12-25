@@ -53,6 +53,8 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
         const parts=path.split('/'),storeId=parts[4],action=parts[5];
         if(/^\/v1\/merchant\/identity\/0x[a-f0-9]{64}$/.test(path)&&method==='GET')data=await service.identity(actor,parts[4]);
         else if(path==='/v1/merchant/registration'&&method==='POST')data=await service.registration(actor,input);
+        else if(/^\/v1\/merchant\/control\/0x[a-f0-9]{64}$/.test(path)&&method==='GET')data=await service.merchantControl(actor,parts[4]);
+        else if(/^\/v1\/merchant\/control\/0x[a-f0-9]{64}$/.test(path)&&method==='POST')data=await service.merchantControlPlan(actor,parts[4],input);
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders$/.test(path)&&method==='GET')data=await service.merchantOperations(actor,storeId,{});
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/disputes$/.test(path)&&method==='GET')data=await service.merchantDisputes(actor,storeId);
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/notifications\/preferences$/.test(path)&&method==='GET'){keys(query,[]);data=await service.merchantNotificationPreferences(actor,storeId);}

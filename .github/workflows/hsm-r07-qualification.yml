@@ -1,0 +1,98 @@
+name: HSM-R07 focused merchant authority and storefront qualification
+on:
+  push:
+    branches: ['implementation/hsm-r07-merchant-storefront']
+    paths: ['.github/workflows/hsm-r07-qualification.yml']
+permissions:
+  contents: read
+concurrency:
+  group: hsm-r07-qualification-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  merchant-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Exact merchant registry and directly dependent Pay and Market tests
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r07-contracts
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > artifacts/hsm-r07-contracts/qualified-candidate.txt
+          python3 scripts/commerce/qualify-hsm-r07.py 2>&1 | tee artifacts/hsm-r07-contracts/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r07-contracts-${{ github.sha }}
+          path: artifacts/hsm-r07-contracts
+  storefront:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact candidate and trigger inventory
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r07-storefront
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > artifacts/hsm-r07-storefront/qualified-candidate.txt
+          git diff --check 35546ae15f0b1c68a5d4320835c9bc9c1e7bd6f0 HEAD
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          python3 commerce/qualification/hsm-r07-ci-impact.py > artifacts/hsm-r07-storefront/ci-impact.json
+      - name: Locked Commerce, SDK and browser dependencies
+        run: |
+          npm ci --prefix commerce
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Scoped tenant, controller, publication, inventory, credential and signed API regressions
+        run: |
+          set -euo pipefail
+          (cd commerce && npm run check && npm run lint && node --test test/builder.test.mjs test/service.test.mjs test/http-sdk.test.mjs test/authority.test.mjs test/com6d-identity-names.test.mjs test/security.test.mjs) 2>&1 | tee artifacts/hsm-r07-storefront/backend.log
+          (cd packages/420-sdk && node --test test/commerce-sdk.test.mjs) 2>&1 | tee artifacts/hsm-r07-storefront/sdk.log
+      - name: Wallet review, merchant builder and Chromium
+        run: |
+          set -euo pipefail
+          (cd commerce/web && npm run lint && node --test test/wallet.test.mjs test/public.test.mjs && npm run build && npx playwright install --with-deps chromium && node test/browser.mjs) 2>&1 | tee artifacts/hsm-r07-storefront/browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r07-storefront-${{ github.sha }}
+          path: artifacts/hsm-r07-storefront
+  changed-source-security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Changed source secrets and retained dependency provenance
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r07-security
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > artifacts/hsm-r07-security/qualified-candidate.txt
+          git diff --exit-code 35546ae15f0b1c68a5d4320835c9bc9c1e7bd6f0 HEAD -- commerce/package.json commerce/package-lock.json commerce/web/package.json commerce/web/package-lock.json packages/420-sdk/package.json packages/420-sdk/package-lock.json
+          git show 35546ae15f0b1c68a5d4320835c9bc9c1e7bd6f0:qualification/hsm-r06/CI-ACCOUNTABILITY.json > artifacts/hsm-r07-security/retained-r06-evidence.json
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --log-opts="35546ae15f0b1c68a5d4320835c9bc9c1e7bd6f0..HEAD" --report-format json --report-path artifacts/hsm-r07-security/secrets.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r07-security-${{ github.sha }}
+          path: artifacts/hsm-r07-security

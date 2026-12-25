@@ -5,7 +5,7 @@ import {validateDisplayBindings,optionalMerchantDisplay} from './identity-names.
 import {authorityLinks,canonicalVersionResult,validateCanonicalBindings,payComponentPreimages} from './authority-spec.mjs';
 
 export const ABIS = {
-  MerchantRegistry420: ['function register(bytes32,bytes32,bytes32,address)', 'function merchants(bytes32) view returns (address controller,bytes32 profileId,bytes32 metadataHash,uint8 status,bool active,uint32 payoutVersion)', 'function currentPayout(bytes32) view returns(address,uint32,bytes32)'],
+  MerchantRegistry420: ['function register(bytes32,bytes32,bytes32,address)', 'function merchants(bytes32) view returns (address controller,bytes32 profileId,bytes32 metadataHash,uint8 status,bool active,uint32 payoutVersion)', 'function currentPayout(bytes32) view returns(address,uint32,bytes32)', 'function proposeController(bytes32,address,uint64)', 'function acceptController(bytes32,address,uint64)', 'function schedulePayoutChecked(bytes32,address,bytes32,uint64,uint32,uint64)', 'function pendingController(bytes32) view returns(address)', 'function controllerGeneration(bytes32) view returns(uint64)'],
   ListingRegistry420: ['function createListing(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)', 'function reviseListing(bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)', 'function getListing(bytes32) view returns(tuple(address seller,bytes32 sellerProfileId,bytes32 itemClass,bytes32 assetRef,bytes32 metadataHash,bytes32 policyId,bytes32 saleMechanism,bytes32 settlementAdapterId,address quoteAsset,uint256 unitPrice,uint256 quantity,uint64 expiresAt,uint32 revision,bool active))'],
   InventoryReservation420: ['function available(bytes32) view returns(uint256)', 'function inventory(bytes32) view returns(uint256 originalOffered,uint256 reserved,uint256 sold,uint256 released,bool initialized)', 'function listingRegistry() view returns(address)', 'function orderRegistry() view returns(address)'],
   MarketPolicyRegistry420: ['function policyActive(bytes32) view returns(bool)', 'function settlementAdapterActive(bytes32) view returns(bool)', 'function isSettlementReporter(bytes32,address) view returns(bool)'],
@@ -125,6 +125,11 @@ export class RpcAuthority {
       return {
         chainId: this.config.chainId, blockHash: block.hash, blockNumber: Number(BigInt(block.number)), blockTimestamp: Number(BigInt(block.timestamp)), finalized: true, expiresAt:deadline, arbitration,
         merchant: async merchantId => record(await read('MerchantRegistry420','merchants',[bytes32(merchantId)])),
+        merchantGeneration: async merchantId => (await read('MerchantRegistry420','controllerGeneration',[bytes32(merchantId)]))[0].toString(),
+        merchantControl: async merchantId => {
+          const id=bytes32(merchantId),payout=await read('MerchantRegistry420','currentPayout',[id]);
+          return {generation:(await read('MerchantRegistry420','controllerGeneration',[id]))[0].toString(),pendingController:wallet((await read('MerchantRegistry420','pendingController',[id]))[0]),payout:{primary:wallet(payout[0]),version:Number(payout[1]),planHash:payout[2]}};
+        },
         merchantDisplay: async merchant => optionalMerchantDisplay(this.config.identityNames,{send,tag,deadline,now:this.now,blockTimestamp:Number(BigInt(block.timestamp))},merchant),
         listing: async listingId => {
           const listing = record((await read('ListingRegistry420','getListing',[bytes32(listingId)]))[0]);

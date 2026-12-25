@@ -29,9 +29,9 @@ export async function optionalMerchantDisplay(config,{send,tag,deadline,now,bloc
   requireThat(code!=='0x'&&keccak256(code)===binding.codeHash,'display_code_mismatch',503);
   requireThat(Number((await call(binding,abi,'protocolVersion'))[0])===3,'display_version_mismatch',503);
  }
- const profileId=bytes32(merchant.profileId),controller=wallet(merchant.controller);
- const profile= (await call(config.identity,profileABI,'profiles',[profileId]));
- const identityValid=profileId!==zero&&profile[6]===true&&wallet(profile[0])===controller;
+ const profileId=merchant.profileId===zero?zero:bytes32(merchant.profileId),controller=wallet(merchant.controller);
+ const profile=profileId===zero?null:await call(config.identity,profileABI,'profiles',[profileId]);
+ const identityValid=profile!==null&&profile[6]===true&&wallet(profile[0])===controller;
  const verifiedCredential=identityValid&&!!config.credentialType&&(await call(config.identity,profileABI,'hasValidCredential',[profileId,config.credentialType]))[0]===true;
  const identity={status:verifiedCredential?'CREDENTIAL_VALID':identityValid?'PROFILE_CONTROLLER_MATCH':'NOT_VERIFIED',authority:'420Identity',profileId:identityValid?profileId:null,credentialType:verifiedCredential?config.credentialType:null,authorizesMerchantActions:false,authorizesPayout:false};
  const labelHash=(await call(config.names,nameABI,'reverseResolve',[controller]))[0];

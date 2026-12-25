@@ -5,6 +5,9 @@ import { canonicalRefundProposal, refundAccounting, refundRequestEvidence, arbit
 import {MARKET_ARBITRATION_DOMAIN,MARKET_ORIGIN_COMPONENT,CASE_STATES} from './arbitration.mjs';
 
 const editableScopes = ['branding','catalogue','categories','media'];
+const zeroAddress='0x'+'0'.repeat(40);
+const uint64word=value=>{requireThat(typeof value==='string'&&/^(0|[1-9][0-9]{0,19})$/.test(value)&&BigInt(value)<2n**64n,'invalid_generation');return value;};
+const delegateBinding=async(source,merchantId,controller)=>wallet(controller)+':'+uint64word(await source.merchantGeneration(merchantId));
 const objectID = value => { requireThat(typeof value === 'string' && /^[a-f0-9]{64}$/.test(value), 'invalid_id'); return value; };
 const word=value=>{requireThat(typeof value==='string'&&/^0x[0-9a-f]{64}$/.test(value),'invalid_bytes32');return value;};
 const version = value => integer(value,1,Number.MAX_SAFE_INTEGER);
@@ -25,25 +28,30 @@ export class CommerceService {
     requireThat(merchant.active && wallet(merchant.controller)!=='0x0000000000000000000000000000000000000000','inactive_merchant',403);
     if (actor !== wallet(merchant.controller)) {
       const delegate=this.db.get('SELECT * FROM delegates WHERE store_id=? AND wallet=?',storeId,actor);
-      requireThat(editableScopes.includes(scope) && delegate && delegate.expires_at>this.now() && delegate.controller_reference===wallet(merchant.controller) && JSON.parse(delegate.scopes).includes(scope),'forbidden',403);
+      requireThat(editableScopes.includes(scope) && delegate && delegate.expires_at>this.now() && delegate.controller_reference===await delegateBinding(source,store.merchant_id,merchant.controller) && JSON.parse(delegate.scopes).includes(scope),'forbidden',403);
     }
     return {store,source,merchant,actor};
   }
   mutate(actor, store, operation, object, fn) { return this.db.transaction(() => { const result=fn(); this.db.audit(actor,store,operation,object,this.now()); return result; }); }
   async builder(actor,storeId) {
     actor=wallet(actor);const store=this.store(storeId),source=await this.source(),merchant=await source.merchant(store.merchant_id);
-    requireThat(merchant.active,'inactive_merchant',403);
+    requireThat(merchant.active&&wallet(merchant.controller)!==zeroAddress,'inactive_merchant',403);
     let permissions;
     if(wallet(merchant.controller)===actor)permissions=[...editableScopes,'publish','delegate'];
-    else {const d=this.db.get('SELECT * FROM delegates WHERE store_id=? AND wallet=?',storeId,actor);requireThat(d&&d.expires_at>this.now()&&d.controller_reference===wallet(merchant.controller),'forbidden',403);permissions=JSON.parse(d.scopes);requireThat(permissions.length,'forbidden',403);}
+    else {const d=this.db.get('SELECT * FROM delegates WHERE store_id=? AND wallet=?',storeId,actor);requireThat(d&&d.expires_at>this.now()&&d.controller_reference===await delegateBinding(source,store.merchant_id,merchant.controller),'forbidden',403);permissions=JSON.parse(d.scopes);requireThat(permissions.length,'forbidden',403);}
     const has=s=>permissions.includes(s);
-    return {store,permissions,branding:has('branding')?this.db.get('SELECT * FROM store_branding WHERE store_id=?',storeId):null,categories:has('categories')?this.db.all('SELECT * FROM store_categories WHERE store_id=?',storeId):[],products:has('catalogue')?this.db.all('SELECT * FROM products WHERE store_id=?',storeId):[],variants:has('catalogue')?this.db.all('SELECT v.* FROM product_variants v JOIN products p ON p.product_id=v.product_id WHERE p.store_id=?',storeId):[],media:has('media')?this.db.all('SELECT object_id,content_hash,content_type FROM media WHERE store_id=?',storeId):[],releases:has('branding')?this.db.all('SELECT version,branding,published_at FROM store_releases WHERE store_id=? ORDER BY version DESC LIMIT 50',storeId):[]};
+    return {store:{...store,controller_reference:wallet(merchant.controller)},permissions,branding:has('branding')?this.db.get('SELECT * FROM store_branding WHERE store_id=?',storeId):null,categories:has('categories')?this.db.all('SELECT * FROM store_categories WHERE store_id=?',storeId):[],products:has('catalogue')?this.db.all('SELECT * FROM products WHERE store_id=?',storeId):[],variants:has('catalogue')?this.db.all('SELECT v.* FROM product_variants v JOIN products p ON p.product_id=v.product_id WHERE p.store_id=?',storeId):[],media:has('media')?this.db.all('SELECT object_id,content_hash,content_type FROM media WHERE store_id=?',storeId):[],releases:has('branding')?this.db.all('SELECT version,branding,published_at FROM store_releases WHERE store_id=? ORDER BY version DESC LIMIT 50',storeId):[]};
   }
   async identity(actor,merchantId) {
     bytes32(merchantId); actor=wallet(actor); const source=await this.source(),merchant=await source.merchant(merchantId);
     const registered=wallet(merchant.controller)!=='0x0000000000000000000000000000000000000000';
     requireThat(!registered || wallet(merchant.controller)===actor,'forbidden',403);
-    return {registered,merchant,store:registered?this.db.get('SELECT * FROM stores WHERE merchant_id=?',merchantId)??null:null,provenance:this.provenance(source)};
+    const store=registered?this.db.get('SELECT * FROM stores WHERE merchant_id=?',merchantId):null;
+    let display=null;
+    if(registered&&source.merchantDisplay){
+      try{display=await source.merchantDisplay(merchant);}catch{display={identity:{status:'UNAVAILABLE',authority:'420Identity/420Verify',authorizesMerchantActions:false,authorizesPayout:false},names:{status:'UNAVAILABLE',authority:'420Names',authorizesMerchantActions:false}};}
+    }
+    return {registered,merchant,store:store?{...store,controller_reference:wallet(merchant.controller)}:null,display,provenance:this.provenance(source)};
   }
   provenance(source) {return {chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true};}
   plan(source,contract,method,args,details) {
@@ -55,6 +63,41 @@ export class CommerceService {
     const args=[bytes32(input.merchantId),word(input.profileId),word(input.metadataHash),wallet(input.payout)],source=await this.source(),merchant=await source.merchant(input.merchantId);
     requireThat(wallet(merchant.controller)==='0x0000000000000000000000000000000000000000','merchant_exists',409);
     return this.plan(source,'MerchantRegistry420','register',args,{merchantId:input.merchantId,controller:actor,payout:args[3]});
+  }
+  async merchantControl(actor,merchantId) {
+    actor=wallet(actor);bytes32(merchantId);
+    const source=await this.source(),merchant=await source.merchant(merchantId);
+    requireThat(merchant.active&&wallet(merchant.controller)!==zeroAddress,'inactive_merchant',403);
+    const control=await source.merchantControl(merchantId);
+    requireThat(actor===wallet(merchant.controller)||actor===wallet(control.pendingController),'forbidden',403);
+    return {merchantId,controller:wallet(merchant.controller),status:Number(merchant.status),payoutVersion:Number(merchant.payoutVersion),...control,provenance:this.provenance(source)};
+  }
+  async merchantControlPlan(actor,merchantId,input) {
+    actor=wallet(actor);bytes32(merchantId);
+    const source=await this.source(),merchant=await source.merchant(merchantId);
+    requireThat(merchant.active&&wallet(merchant.controller)!==zeroAddress,'inactive_merchant',403);
+    const control=await source.merchantControl(merchantId);
+    requireThat(uint64word(input.generation)===control.generation,'stale_controller',409);
+    const previous=wallet(merchant.controller);
+    let args;
+    if(input.method==='proposeController'){
+      keys(input,['method','generation','successor']);requireThat(actor===previous,'forbidden',403);
+      const successor=wallet(input.successor);requireThat(successor!==previous,'invalid_controller');
+      args=[merchantId,successor,input.generation];
+    }else if(input.method==='acceptController'){
+      keys(input,['method','generation','previous']);requireThat(actor===wallet(control.pendingController)&&actor!==previous,'forbidden',403);
+      requireThat(wallet(input.previous)===previous,'stale_controller',409);
+      args=[merchantId,previous,input.generation];
+    }else if(input.method==='schedulePayoutChecked'){
+      keys(input,['method','generation','payout','planHash','activatesAt','payoutVersion']);requireThat(actor===previous,'forbidden',403);
+      const payout=wallet(input.payout);requireThat(payout!==zeroAddress,'invalid_payout');
+      integer(input.payoutVersion,1,2**32-2);requireThat(input.payoutVersion===Number(merchant.payoutVersion),'stale_payout',409);
+      const timestamp=source.blockTimestamp;integer(timestamp,0,Number.MAX_SAFE_INTEGER);
+      const min=timestamp+([2,3].includes(Number(merchant.status))?86400:0);
+      integer(input.activatesAt,min,Number.MAX_SAFE_INTEGER);
+      args=[merchantId,payout,word(input.planHash),input.activatesAt,input.payoutVersion,input.generation];
+    }else requireThat(false,'invalid_control_method');
+    return this.plan(source,'MerchantRegistry420',input.method,args,{merchantId,controller:actor,generation:input.generation});
   }
   async merchantListing(actor,storeId,listingId) {
     const {source,merchant}=await this.access(actor,storeId,'catalogue'),listing=await source.listing(bytes32(listingId));
@@ -105,9 +148,10 @@ export class CommerceService {
     });
   }
   async delegate(actor,storeId,input) {
-    keys(input,['wallet','scopes','expiresAt']); await this.access(actor,storeId,'delegate');
+    keys(input,['wallet','scopes','expiresAt']); const {store,source,merchant}=await this.access(actor,storeId,'delegate');
+    const binding=await delegateBinding(source,store.merchant_id,merchant.controller);
     const target=wallet(input.wallet); requireThat(Array.isArray(input.scopes) && input.scopes.every(s => editableScopes.includes(s)) && new Set(input.scopes).size===input.scopes.length,'invalid_scope'); integer(input.expiresAt,this.now(),this.now()+86400000);
-    return this.mutate(actor,storeId,'delegate',target,() => this.db.run('INSERT INTO delegates VALUES(?,?,?,?,?) ON CONFLICT(store_id,wallet) DO UPDATE SET controller_reference=excluded.controller_reference,scopes=excluded.scopes,expires_at=excluded.expires_at',storeId,target,wallet(actor),JSON.stringify(input.scopes),input.expiresAt));
+    return this.mutate(actor,storeId,'delegate',target,() => this.db.run('INSERT INTO delegates VALUES(?,?,?,?,?) ON CONFLICT(store_id,wallet) DO UPDATE SET controller_reference=excluded.controller_reference,scopes=excluded.scopes,expires_at=excluded.expires_at',storeId,target,binding,JSON.stringify(input.scopes),input.expiresAt));
   }
   mediaReferences(storeId, ids) {
     requireThat(Array.isArray(ids) && ids.length<=12 && new Set(ids).size===ids.length,'invalid_media_manifest');
@@ -156,7 +200,9 @@ export class CommerceService {
   }
   async product(actor,storeId,input) {
     keys(input,['id','version','sku','description','media','category','listingId','revision','publishState']); text(input.sku,80); requireThat(input.sku.length>0,'empty_sku'); text(input.description,8000); requireThat(['draft','published'].includes(input.publishState),'invalid_publish_state');
-    const {source,merchant}=await this.access(actor,storeId,input.publishState==='published' ? 'publish':'catalogue');
+    const existing=input.id?this.db.get('SELECT publish_state,version FROM products WHERE store_id=? AND product_id=?',storeId,objectID(input.id)):null;
+    if(input.id)requireThat(existing&&existing.version===version(input.version),'version_conflict',409);
+    const {source,merchant}=await this.access(actor,storeId,input.publishState==='published'||existing?.publish_state==='published' ? 'publish':'catalogue');
     if(input.category) requireThat(this.db.get('SELECT 1 FROM store_categories WHERE category_id=? AND store_id=?',objectID(input.category),storeId),'category_tenant',403);
     const {metadataHash,manifest}=this.metadata(storeId,input);
     if(input.listingId) bytes32(input.listingId); if(input.revision) integer(input.revision,1,2**32-1);
@@ -176,10 +222,17 @@ export class CommerceService {
   async variant(actor,storeId,productId,input) {
     keys(input,['id','version','options','sku','listingId']); await this.access(actor,storeId,'catalogue'); objectID(productId); text(input.sku,80); requireThat(input.sku.length>0,'empty_sku'); keys(input.options,Object.keys(input.options??{})); requireThat(Object.keys(input.options).length>0 && Object.keys(input.options).length<=8,'variant_options');
     for(const [key,value] of Object.entries(input.options)) { text(key,40); text(value,80); }
-    requireThat(this.db.get('SELECT 1 FROM products WHERE product_id=? AND store_id=?',productId,storeId),'product_tenant',403);
-    if(input.listingId) { bytes32(input.listingId); const {source,merchant}=await this.access(actor,storeId,'publish'),listing=await source.listing(input.listingId); requireThat(wallet(listing.seller)===wallet(merchant.controller)&&listing.active,'variant_listing'); }
+    const parent=this.db.get('SELECT * FROM products WHERE product_id=? AND store_id=?',productId,storeId);
+    requireThat(parent,'product_tenant',403);
+    const previous=input.id?this.db.get('SELECT canonical_listing_id,version FROM product_variants WHERE variant_id=? AND product_id=?',objectID(input.id),productId):null;
+    if(input.id)requireThat(previous&&previous.version===version(input.version),'version_conflict',409);
+    if(input.listingId||previous?.canonical_listing_id||parent.publish_state==='published'){
+      const {source,merchant}=await this.access(actor,storeId,'publish');
+      if(input.listingId){bytes32(input.listingId);const listing=await source.listing(input.listingId);requireThat(listing&&wallet(listing.seller)===wallet(merchant.controller)&&listing.active&&listing.metadataHash===parent.metadata_hash&&listing.policyActive&&listing.adapterActive&&(listing.expiresAt==='0'||BigInt(listing.expiresAt)>BigInt(Math.floor(this.now()/1000))),'variant_listing',409);}
+    }
     const variantId=input.id?objectID(input.id):id();
     return this.mutate(actor,storeId,'variant',variantId,() => {
+      requireThat(this.db.get('SELECT version FROM products WHERE product_id=? AND store_id=?',productId,storeId)?.version===parent.version,'version_conflict',409);
       requireThat(!input.listingId || !this.db.get('SELECT 1 FROM products WHERE canonical_listing_id=?',input.listingId),'variant_stock_alias',409);
       requireThat(this.db.get('SELECT COUNT(*) AS n FROM product_variants WHERE product_id=?',productId).n<100 || input.id,'variant_quota',429);
       if(input.id) { version(input.version); requireThat(this.db.run('UPDATE product_variants SET option_json=?,canonical_listing_id=?,variant_sku=?,version=version+1 WHERE variant_id=? AND product_id=? AND version=?',JSON.stringify(input.options),input.listingId??null,input.sku,variantId,productId,input.version).changes===1,'version_conflict',409); }
@@ -194,7 +247,13 @@ export class CommerceService {
     return this.page(items,offset,limit);
   }
   page(items,offset,limit) { return {schema:'420-commerce-api-v1',authoritative:false,state:items.length?'ready':'empty',provenance:this.projection.health(),items:items.slice(0,limit),nextOffset:items.length>limit?offset+limit:null}; }
-  publicStore(slugValue) { slug(slugValue); const row=this.db.get("SELECT store_id FROM stores WHERE slug=? AND status='published'",slugValue); requireThat(row,'not_found',404); return { ...this.publicStores({query:slugValue}).items.find(s => s.store_id===row.store_id),categories:JSON.parse(this.db.get('SELECT categories FROM store_releases WHERE store_id=? ORDER BY version DESC LIMIT 1',row.store_id).categories),authoritative:false,provenance:this.projection.health() }; }
+  publicStore(slugValue) {
+    slug(slugValue);
+    const row=this.db.get("SELECT s.store_id,s.slug,r.branding,r.categories FROM stores s JOIN store_releases r ON r.store_id=s.store_id AND r.version=(SELECT MAX(version) FROM store_releases WHERE store_id=s.store_id) WHERE s.slug=? AND s.status='published'",slugValue);
+    requireThat(row,'not_found',404);
+    const b=JSON.parse(row.branding);
+    return {store_id:row.store_id,slug:row.slug,theme_id:b.theme_id,public_description:b.public_description,avatar_object_id:b.avatar_object_id,banner_object_id:b.banner_object_id,categories:JSON.parse(row.categories),authoritative:false,provenance:this.projection.health()};
+  }
   globalCategories() { return {items:this.db.all("SELECT category_id,parent_id,slug,sort_order FROM store_categories WHERE store_id IS NULL AND visibility='public' ORDER BY sort_order,category_id"),authoritative:false}; }
   // Operator-approved taxonomy is presentation data; merchant routes cannot
   // modify it. Snapshot replacement is transactionally validated as a full set.
@@ -214,7 +273,7 @@ export class CommerceService {
   async availability(productId) {
     const row=this.db.get("SELECT p.* FROM products p JOIN stores s ON s.store_id=p.store_id WHERE p.product_id=? AND p.publish_state='published' AND s.status='published'",objectID(productId));requireThat(row,'not_found',404);
     const source=await this.source(),merchant=await source.merchant(this.store(row.store_id).merchant_id),listing=await source.listing(row.canonical_listing_id);
-    requireThat(merchant.active&&listing.active&&wallet(listing.seller)===wallet(merchant.controller)&&Number(listing.revision)===row.listing_revision&&listing.metadataHash===row.metadata_hash&&listing.policyActive&&listing.adapterActive&&(listing.expiresAt==='0'||BigInt(listing.expiresAt)>BigInt(Math.floor(this.now()/1000))),'listing_unavailable',409);
+    requireThat(merchant.active&&listing&&listing.active&&wallet(listing.seller)===wallet(merchant.controller)&&Number(listing.revision)===row.listing_revision&&listing.metadataHash===row.metadata_hash&&listing.policyActive&&listing.adapterActive&&(listing.expiresAt==='0'||BigInt(listing.expiresAt)>BigInt(Math.floor(this.now()/1000))),'listing_unavailable',409);
     return {listingId:row.canonical_listing_id,revision:row.listing_revision,available:listing.available,inventory:listing.inventory??null,reservationRequired:true,authority:'Market.InventoryReservation420',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }
   search({query='',storeId=null,category=null,offset=0,limit=20,productId=null}={}) {
@@ -223,7 +282,10 @@ export class CommerceService {
     const items=rows.map(row => { const {payload,...publicData}=row,listing=payload?JSON.parse(payload):null; return {...publicData,media:JSON.parse(row.media_manifest),listing:listing&&listing.metadataHash===row.metadata_hash&&Number(listing.revision)===row.listing_revision?listing:null,availability:'canonical_reservation_required',authoritative:false}; });
     return this.page(items,offset,limit);
   }
-  async draft(actor,storeId) { await this.access(actor,storeId,'catalogue'); return {releases:this.db.all('SELECT version,branding,categories,published_at FROM store_releases WHERE store_id=? ORDER BY version DESC LIMIT 50',storeId),store:this.store(storeId),branding:this.db.get('SELECT * FROM store_branding WHERE store_id=?',storeId),categories:this.db.all('SELECT * FROM store_categories WHERE store_id=?',storeId),products:this.db.all('SELECT * FROM products WHERE store_id=?',storeId),variants:this.db.all('SELECT v.* FROM product_variants v JOIN products p ON p.product_id=v.product_id WHERE p.store_id=?',storeId)}; }
+  async draft(actor,storeId) {
+    const view=await this.builder(actor,storeId);
+    return {...view,releases:view.permissions.includes('branding')?this.db.all('SELECT version,branding,categories,published_at FROM store_releases WHERE store_id=? ORDER BY version DESC LIMIT 50',storeId):[]};
+  }
   async section(actor,storeId,section) {
     const scopes={branding:'branding',categories:'categories',products:'catalogue',media:'media'};requireThat(Object.hasOwn(scopes,section),'not_found',404);await this.access(actor,storeId,scopes[section]);
     if(section==='branding')return this.db.get('SELECT * FROM store_branding WHERE store_id=?',storeId);
@@ -261,7 +323,8 @@ export class CommerceService {
     const attempts=[];
     for(const line of lines) {
       const listing=await source.listing(line.listing_id);
-      requireThat(listing.active&&Number(listing.revision)===line.requested_revision&&wallet(listing.seller)===wallet(merchant.controller)&&listing.saleMechanism===fixedPrice&&listing.policyActive&&listing.adapterActive&&listing.reporterActive&&(listing.expiresAt==='0'||BigInt(listing.expiresAt)>BigInt(Math.floor(this.now()/1000)))&&BigInt(listing.available)>=BigInt(line.quantity)&&BigInt(listing.unitPrice)>0n,'listing_unavailable',409);
+      const published=this.db.get("SELECT metadata_hash FROM products WHERE store_id=? AND canonical_listing_id=? AND listing_revision=? AND publish_state='published' UNION SELECT p.metadata_hash FROM product_variants v JOIN products p ON p.product_id=v.product_id WHERE p.store_id=? AND v.canonical_listing_id=? AND p.publish_state='published'",store.store_id,line.listing_id,line.requested_revision,store.store_id,line.listing_id);
+      requireThat(published&&listing&&listing.metadataHash===published.metadata_hash&&listing.active&&Number(listing.revision)===line.requested_revision&&wallet(listing.seller)===wallet(merchant.controller)&&listing.saleMechanism===fixedPrice&&listing.policyActive&&listing.adapterActive&&listing.reporterActive&&(listing.expiresAt==='0'||BigInt(listing.expiresAt)>BigInt(Math.floor(this.now()/1000)))&&BigInt(listing.available)>=BigInt(line.quantity)&&BigInt(listing.unitPrice)>0n,'listing_unavailable',409);
       const total=BigInt(listing.unitPrice)*BigInt(line.quantity); requireThat(total<2n**256n,'amount_overflow');
       attempts.push({attempt_id:id(),cart_id:cart.cart_id,customer_scope:actor,merchant_id:store.merchant_id,network_id:this.chainId,order_id:'0x'+id(),listing_id:line.listing_id,listing_revision:line.requested_revision,quantity:line.quantity,seller:wallet(listing.seller),asset:wallet(listing.quoteAsset),total:total.toString(),payment_id:null,quote_id:null,idempotency_key:input.idempotencyKey+':'+line.listing_id,request_hash:requestHash,state:'ORDER_SIGNATURE_REQUIRED',expires_at:this.now()+120000});
     }

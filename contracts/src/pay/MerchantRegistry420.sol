@@ -40,7 +40,12 @@ contract MerchantRegistry420 is GenesisResidentAccess420 {
     mapping(bytes32 => mapping(bytes32 => uint64)) private locationGenerations;
     mapping(bytes32 => uint64) private merchantGenerations;
     mapping(bytes32 => mapping(bytes32 => mapping(address => Grant))) private grants;
+    // A controller transfer requires both the current and incoming controller.
+    // The existing generation invalidates every previously issued role grant.
+    mapping(bytes32 => address) public pendingController;
 
+    event ControllerTransferProposed(bytes32 indexed merchantId, address indexed controller, address indexed successor, uint64 generation);
+    event ControllerTransferred(bytes32 indexed merchantId, address indexed previous, address indexed current, uint64 generation);
     event MerchantLocationSet(bytes32 indexed merchantId, bytes32 indexed locationId, bool active);
     event MerchantRoleSet(bytes32 indexed merchantId, bytes32 indexed locationId, address indexed account, Role role);
     event MerchantSet(bytes32 indexed merchantId, address indexed controller, Status status, bool active);
@@ -84,20 +89,58 @@ contract MerchantRegistry420 is GenesisResidentAccess420 {
     function setStatus(bytes32 merchantId, Status status, bool active) external {
         _requireGenesisGovernance(PayIds420.ACTION_CONFIGURE);
         require(merchants[merchantId].controller != address(0), "unknown");
-        if (merchants[merchantId].active && !active) ++merchantGenerations[merchantId];
+        if (merchants[merchantId].active && !active) {
+            ++merchantGenerations[merchantId];
+            delete pendingController[merchantId];
+        }
         merchants[merchantId].status = status;
         merchants[merchantId].active = active;
         emit MerchantSet(merchantId, merchants[merchantId].controller, status, active);
     }
 
+    function controllerGeneration(bytes32 merchantId) external view returns (uint64) {
+        return merchantGenerations[merchantId];
+    }
+
+    function proposeController(bytes32 merchantId, address successor, uint64 expectedGeneration) external {
+        _requireController(merchantId);
+        require(merchantGenerations[merchantId] == expectedGeneration, "controller generation");
+        require(successor != msg.sender, "same controller");
+        pendingController[merchantId] = successor; // zero explicitly cancels
+        emit ControllerTransferProposed(merchantId, msg.sender, successor, expectedGeneration);
+    }
+
+    function acceptController(bytes32 merchantId, address previous, uint64 expectedGeneration) external {
+        _requireOperational(PayIds420.ACTION_CONFIGURE, ISystemSafety420.ActionClass.NORMAL_ONLY, Types420.Direction.INBOUND);
+        Merchant storage m = merchants[merchantId];
+        require(m.active && m.controller == previous && previous != msg.sender, "active controller");
+        require(pendingController[merchantId] == msg.sender && merchantGenerations[merchantId] == expectedGeneration, "pending controller");
+        delete pendingController[merchantId];
+        m.controller = msg.sender;
+        uint64 generation = ++merchantGenerations[merchantId];
+        // Preserve governance status, profile reference and the payout schedule.
+        // Identity verification must independently match the new controller.
+        emit MerchantSet(merchantId, msg.sender, m.status, m.active);
+        emit ControllerTransferred(merchantId, previous, msg.sender, generation);
+    }
+
     function schedulePayout(bytes32 merchantId, address primary, bytes32 planHash, uint64 activatesAt) external {
+        _schedulePayout(merchantId, primary, planHash, activatesAt);
+    }
+
+    function schedulePayoutChecked(bytes32 merchantId, address primary, bytes32 planHash, uint64 activatesAt, uint32 expectedVersion, uint64 expectedGeneration) external {
+        require(merchants[merchantId].payoutVersion == expectedVersion && merchantGenerations[merchantId] == expectedGeneration, "stale payout authority");
+        _schedulePayout(merchantId, primary, planHash, activatesAt);
+    }
+
+    function _schedulePayout(bytes32 merchantId, address primary, bytes32 planHash, uint64 activatesAt) private {
         _requireOperational(
             PayIds420.ACTION_CONFIGURE,
             ISystemSafety420.ActionClass.NORMAL_ONLY,
             Types420.Direction.OUTBOUND
         );
         Merchant storage m = merchants[merchantId];
-        require(m.controller == msg.sender, "controller");
+        require(m.active && m.controller == msg.sender, "controller");
         require(primary != address(0), "payout");
         uint64 minActivation = uint64(block.timestamp);
         if (m.status == Status.CREDENTIALED || m.status == Status.REGULATED) {

@@ -134,3 +134,19 @@ test('HSM-R06 signed buyer dispute through HTTP and SDK; seller observes same re
  const state=await b.buyerDisputeStatus(attempt.attemptId);assert.equal(state.dispute.marketDisputed,true);
  await assert.rejects(()=>b.buyerArbitration(attempt.attemptId,'prepare',{remedyHash:b32(803)}),e=>e.code==='arbitration_unavailable');
 });
+
+test('HSM-R07 signed HTTP/SDK rejects unauthorized rotation, stale versions and grants only reviewed canonical plans',async t=>{
+  const f=await running(t);
+  const make=wallet=>createCommerceSdk420({baseUrl:f.baseUrl,origin:f.origin,chainId:'420',now:f.now,wallet,host:{network:{chainIdDecimal:'420'},contract:name=>({address:f.contracts[name].address,version:'1',verified:true})}});
+  const sdk=make(seller),incoming=make(attacker),merchantId=b32(1);
+  const control=await sdk.merchantControl(merchantId);assert.equal(control.generation,'0');
+  await assert.rejects(()=>incoming.merchantControl(merchantId),e=>e.status===403);
+  const change={method:'proposeController',generation:'0',successor:attacker.address};
+  assert.equal((await sdk.merchantControlPlan(merchantId,change)).intent.method,'proposeController');
+  f.setPending(attacker.address);
+  assert.equal((await incoming.merchantControlPlan(merchantId,{method:'acceptController',generation:'0',previous:seller.address})).intent.method,'acceptController');
+  const payout={method:'schedulePayoutChecked',generation:'0',payout:attacker.address,planHash:b32(0),activatesAt:Math.floor(f.now()/1000)+3600,payoutVersion:1};
+  assert.equal((await sdk.merchantControlPlan(merchantId,payout)).intent.method,payout.method);
+  await assert.rejects(()=>incoming.merchantControlPlan(merchantId,payout),e=>e.status===403);
+  await assert.rejects(()=>sdk.merchantControlPlan(merchantId,{...payout,payoutVersion:2}),e=>e.code==='stale_payout');
+});

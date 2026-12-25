@@ -20,5 +20,37 @@ test('schema-1 published stores backfill releases atomically and retain released
   const {DatabaseSync}=await import('node:sqlite'),{readFileSync,mkdtempSync,rmSync}=await import('node:fs'),{tmpdir}=await import('node:os'),{join}=await import('node:path'),{Database}=await import('../src/database.mjs');
   const dir=mkdtempSync(join(tmpdir(),'commerce-migration-')),file=join(dir,'old.sqlite');t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const old=new DatabaseSync(file);old.exec(readFileSync(new URL('../sql/001-commerce.sql',import.meta.url),'utf8'));old.prepare("INSERT INTO stores VALUES(?,?,?,'existing','published',0,0,2)").run('a'.repeat(64),b32(1),seller.address.toLowerCase());old.prepare("INSERT INTO store_branding VALUES(?,NULL,NULL,'light','Existing public description',3)").run('a'.repeat(64));old.close();
-  const db=new Database(file);assert.equal(db.get('SELECT MAX(version) AS version FROM migrations').version,6);assert.equal(JSON.parse(db.get('SELECT branding FROM store_releases').branding).public_description,'Existing public description');db.close();const reopened=new Database(file);assert.equal(reopened.all('SELECT * FROM store_releases').length,1);reopened.close();
+  const db=new Database(file);assert.equal(db.get('SELECT MAX(version) AS version FROM migrations').version,8);assert.equal(JSON.parse(db.get('SELECT branding FROM store_releases').branding).public_description,'Existing public description');db.close();const reopened=new Database(file);assert.equal(reopened.all('SELECT * FROM store_releases').length,1);reopened.close();
+});
+
+test('catalogue delegates never receive unrelated draft sections or unpublish live catalogue',async t=>{
+  const f=await draft(t);const storeId=f.store.store_id;
+  await f.service.branding(seller.address,storeId,{version:1,theme:'dark',description:'private branding'});
+  await f.service.category(seller.address,storeId,{slug:'secret-category',order:0,visibility:'hidden'});
+  await f.service.delegate(seller.address,storeId,{wallet:attacker.address,scopes:['catalogue'],expiresAt:f.now()+10000});
+  const view=await f.service.draft(attacker.address,storeId);assert.equal(view.branding,null);assert.deepEqual(view.categories,[]);assert.deepEqual(view.releases,[]);
+  const listing={seller:seller.address.toLowerCase(),metadataHash:f.p.metadata_hash,revision:'1',active:true,policyActive:true,adapterActive:true,expiresAt:'0'};
+  f.listings.set(b32(2),listing);f.listings.set(b32(4),{...listing});
+  const p=await f.service.product(seller.address,storeId,{id:f.p.product_id,version:1,sku:'BUILD',description:'private',media:[],publishState:'published',listingId:b32(2),revision:1});
+  const variant=await f.service.variant(seller.address,storeId,p.product_id,{sku:'L',options:{size:'large'},listingId:b32(4)});
+  await assert.rejects(()=>f.service.product(attacker.address,storeId,{id:p.product_id,version:2,sku:'BUILD',description:'private',media:[],publishState:'draft'}),e=>e.code==='forbidden');
+  await assert.rejects(()=>f.service.variant(attacker.address,storeId,p.product_id,{id:variant.variant_id,version:1,sku:'L',options:{size:'large'}}),e=>e.code==='forbidden');
+  f.setController(address(500));f.setController(seller.address);
+  await assert.rejects(()=>f.service.draft(attacker.address,storeId),e=>e.code==='forbidden');
+});
+test('controller and payout plans pin finalized generation, actor and reviewed terms without mutating financial state',async t=>{
+  const f=await draft(t),id=b32(1),generation='0';
+  const control=await f.service.merchantControl(seller.address,id);assert.equal(control.generation,generation);
+  const proposal=await f.service.merchantControlPlan(seller.address,id,{method:'proposeController',generation,successor:attacker.address});
+  assert.equal(new Interface(ABIS.MerchantRegistry420).parseTransaction({data:proposal.intent.data}).name,'proposeController');
+  await assert.rejects(()=>f.service.merchantControlPlan(attacker.address,id,{method:'proposeController',generation,successor:seller.address}),e=>e.code==='forbidden');
+  f.setPending(attacker.address);
+  const acceptance=await f.service.merchantControlPlan(attacker.address,id,{method:'acceptController',generation,previous:seller.address});
+  assert.equal(acceptance.controller,attacker.address.toLowerCase());assert.equal(acceptance.intent.method,'acceptController');
+  const payout={method:'schedulePayoutChecked',generation,payout:attacker.address,planHash:b32(0),activatesAt:Math.floor(f.now()/1000)+3600,payoutVersion:1};
+  const plan=await f.service.merchantControlPlan(seller.address,id,payout);assert.equal(plan.intent.method,payout.method);
+  await assert.rejects(()=>f.service.merchantControlPlan(attacker.address,id,payout),e=>e.code==='forbidden');
+  await assert.rejects(()=>f.service.merchantControlPlan(seller.address,id,{...payout,payoutVersion:2}),e=>e.code==='stale_payout');
+  f.setController(attacker.address);
+  await assert.rejects(()=>f.service.merchantControlPlan(attacker.address,id,payout),e=>e.code==='stale_controller');
 });

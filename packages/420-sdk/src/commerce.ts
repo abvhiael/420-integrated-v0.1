@@ -22,6 +22,14 @@ export interface CommerceTransactionPlan420 {
   provenance: {chainId: string; blockHash: string; blockNumber: number; finalized: true};
   intent: {chainId: string; target: string; contract: string; method: string; args: readonly unknown[]; data: string; requiresWalletAuthorization: true; canonicalAuthority: false};
 }
+export type CommerceMerchantControlChange420 =
+  {method:'proposeController';generation:string;successor:string} |
+  {method:'acceptController';generation:string;previous:string} |
+  {method:'schedulePayoutChecked';generation:string;payout:string;planHash:string;activatesAt:number;payoutVersion:number};
+export interface CommerceMerchantControl420 {
+  merchantId:string;controller:string;status:number;payoutVersion:number;generation:string;pendingController:string;
+  payout:{primary:string;version:number;planHash:string};provenance:{chainId:string;blockHash:string;blockNumber:number;finalized:true};
+}
 export interface CommerceListingChange420 {
   version: number; method: 'createListing' | 'reviseListing'; listingId: string; revision?: number; sellerProfileId?: string; itemClass?: string; assetRef?: string;
   policyId: string; adapterId: string; quoteAsset: string; unitPrice: string; quantity: string; expiresAt: number;
@@ -36,6 +44,9 @@ export class CommerceApiError420 extends Error {
 export function encodeCommerceMerchantTransaction420(method: string, args: readonly unknown[]): string {
   const layout: Record<string, {selector: string; types: string[]}> = {
     register: {selector: '3aa8cd8b', types: ['b32','b32','b32','address']},
+    proposeController: {selector:'9b2d65b3',types:['b32','address','uint64']},
+    acceptController: {selector:'173cc46d',types:['b32','address','uint64']},
+    schedulePayoutChecked: {selector:'5af9d757',types:['b32','address','b32','uint64','uint32','uint64']},
     createListing: {selector: 'fb5ef79a', types: ['b32','b32','b32','b32','b32','b32','b32','b32','address','uint256','uint256','uint64']},
     reviseListing: {selector: '1e81e74f', types: ['b32','b32','b32','b32','b32','address','uint256','uint256','uint64']},
   };
@@ -109,6 +120,16 @@ export function createCommerceSdk420(input: {
     registrationPlan: async (change: {merchantId: string; profileId: string; metadataHash: string; payout: string}) => {
       const plan = await signed<CommerceTransactionPlan420>('POST', '/v1/merchant/registration', change);
       return chainPlan(plan, 'MerchantRegistry420', 'register', [change.merchantId, change.profileId, change.metadataHash, change.payout.toLowerCase()]);
+    },
+    merchantControl: (merchantId:string) => {
+      if (!/^0x[0-9a-f]{64}$/.test(merchantId)) throw new CommerceApiError420('invalid_id',0);
+      return signed<CommerceMerchantControl420>('GET','/v1/merchant/control/'+merchantId);
+    },
+    merchantControlPlan: async (merchantId:string,change:CommerceMerchantControlChange420) => {
+      if (!/^0x[0-9a-f]{64}$/.test(merchantId)) throw new CommerceApiError420('invalid_id',0);
+      const plan=await signed<CommerceTransactionPlan420>('POST','/v1/merchant/control/'+merchantId,change);
+      const args=change.method==='proposeController'?[merchantId,change.successor.toLowerCase(),change.generation]:change.method==='acceptController'?[merchantId,change.previous.toLowerCase(),change.generation]:[merchantId,change.payout.toLowerCase(),change.planHash,change.activatesAt,change.payoutVersion,change.generation];
+      return chainPlan(plan,'MerchantRegistry420',change.method,args);
     },
     listingPlan: async (storeId: string, productId: string, change: CommerceListingChange420, metadataHash: string) => {
       const plan = await signed<CommerceTransactionPlan420>('POST', merchantPath(storeId) + `/products/${objectId(productId)}/listing-plan`, change);

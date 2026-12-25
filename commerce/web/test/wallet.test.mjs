@@ -16,3 +16,14 @@ test('UI binding pins product version/metadata and revise never invents mutable 
 test('concurrent transaction request cannot prompt Wallet twice',async()=>{const f=fixture();await f.session.connect();const original=f.provider.request;let release;const waiting=new Promise(resolve=>release=resolve);f.provider.request=async call=>{if(call.method==='eth_sendTransaction'){await waiting;return b32(900);}return original(call);};const first=f.session.send(plan(f));await assert.rejects(()=>f.session.send(plan(f)),/already awaiting/);release();assert.equal(await first,b32(900));});
 
 test('HSM-R02 Wallet rejects aliased canonical bindings and arbitrary protocol version pins',()=>{const f=fixture();f.config.contracts.ListingRegistry420.address=f.config.contracts.OrderRegistry420.address;assert.throws(()=>validateConfig(f.config));const g=fixture();g.config.contracts.ListingRegistry420.versionResult=g.config.contracts.MarketPolicyRegistry420.versionResult;assert.throws(()=>validateConfig(g.config));});
+
+test('controller and payout Wallet review independently encodes exact methods',async()=>{
+  const f=fixture();await f.session.connect();f.setWrong('control');
+  const base=plan(f),iface=new Interface(writeABIs.MerchantRegistry420);
+  for(const [method,args] of [['proposeController',[b32(1),address(200),'0']],['schedulePayoutChecked',[b32(1),address(200),b32(0),Math.floor(f.now/1000)+3600,1,'0']]]){
+    const intent={...base.intent,method,args,data:iface.encodeFunctionData(method,args)};
+    assert.equal(await f.session.send({...base,intent}),b32(900));
+  }
+  const args=[b32(1),address(200),'1'];
+  await assert.rejects(()=>f.session.send({...base,intent:{...base.intent,method:'proposeController',args,data:iface.encodeFunctionData('proposeController',args)}}),/generation changed/);
+});

@@ -1,0 +1,83 @@
+{
+  "archive_run": 51853242799,
+  "records": [
+    {
+      "artifact": 17874881211,
+      "disposition": "FAILED_RETAINED_SUPERSEDED_BY_CORRECTIVE",
+      "job": 160307770354,
+      "member_count": 2,
+      "name": "abi-original",
+      "original_conclusion": "failure",
+      "qualified_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+      "run": 51852303255,
+      "sha256": "227918fca7b6914987b0418145b2a40a6e7c9177ce44c645e5f77c59116d5538"
+    },
+    {
+      "artifact": 17873847931,
+      "disposition": "PASS",
+      "job": 160307770083,
+      "member_count": 3,
+      "name": "service",
+      "original_conclusion": "success",
+      "qualified_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+      "run": 51852303255,
+      "sha256": "2eda673a9f1f4e1c2dab7e66b5f10e884ebd5e73701cf8206d19bf3bf406f0ac"
+    },
+    {
+      "artifact": 17874860248,
+      "disposition": "PASS",
+      "job": 160307770393,
+      "member_count": 3,
+      "name": "native",
+      "original_conclusion": "success",
+      "qualified_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+      "run": 51852303255,
+      "sha256": "666d67faf06de377e2a12326d1c30147a8892a9a3d12c9a347beb0547ceda93c"
+    },
+    {
+      "artifact": 17874571753,
+      "disposition": "PASS",
+      "job": 160307770431,
+      "member_count": 3,
+      "name": "browser",
+      "original_conclusion": "success",
+      "qualified_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+      "run": 51852303255,
+      "sha256": "5ada112ddb58a7b7c8dbbdef239a00406429a7cd26a85b1ec3584c8716d84e2b"
+    },
+    {
+      "artifact": 17873344245,
+      "disposition": "PASS",
+      "job": 160307770347,
+      "member_count": 3,
+      "name": "security",
+      "original_conclusion": "success",
+      "qualified_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+      "run": 51852303255,
+      "sha256": "bbb01117478f838c0b40624d37ae88cdbdfad39529a7ce300e6a9cf9a1fc9280"
+    },
+    {
+      "artifact": 17874274445,
+      "disposition": "PASS",
+      "job": 160308782748,
+      "member_count": 2,
+      "name": "admission",
+      "original_conclusion": "success",
+      "qualified_sha": "581ceedf49ba89dfcb6ebb54e72a7dfde54374cb",
+      "run": 51852622339,
+      "sha256": "838297bc824d7a87496c85b452c1845c7785294d9d4674731717e9f4cae6e2c3"
+    },
+    {
+      "artifact": 17873854735,
+      "disposition": "PASS",
+      "job": 160309113776,
+      "member_count": 2,
+      "name": "abi-corrective",
+      "original_conclusion": "success",
+      "qualified_sha": "d472bd2dff2845e207ee65886c4656b01847941d",
+      "run": 51852724388,
+      "sha256": "2cfa32af3f4501c0c90e698f1a2e2cbb4ea0e90565cdfa2d9fb05049fabc1408"
+    }
+  ],
+  "scope": "Original 98 passing tests and browser scenarios; failed ABI retained; two supplemental admission/migration tests and one corrective ABI test passed. No passing suite rerun. Evidence-only archival."
+}

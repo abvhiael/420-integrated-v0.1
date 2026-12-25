@@ -1,0 +1,396 @@
+{
+  "base": "a159c20c8ccd1c09f89af2fab1fb98a393525064",
+  "changed": [
+    ".github/workflows/hsm-r11-admission-gates.yml",
+    ".github/workflows/hsm-r11-archive.yml",
+    ".github/workflows/hsm-r11-closeout-scope.yml",
+    ".github/workflows/hsm-r11-qualification.yml",
+    "commerce/README.md",
+    "commerce/qualification/hsm-r11-abi.test.mjs",
+    "commerce/qualification/hsm-r11-ci-impact.py",
+    "commerce/sql/010-notification-consent-generation.sql",
+    "commerce/src/database.mjs",
+    "commerce/src/http.mjs",
+    "commerce/src/identity-names.mjs",
+    "commerce/src/server.mjs",
+    "commerce/src/service.mjs",
+    "commerce/src/shared-services.mjs",
+    "commerce/test/com6d-identity-names.test.mjs",
+    "commerce/test/hsm-r11-policy-gates.test.mjs",
+    "commerce/test/hsm-r11-shared-services.test.mjs",
+    "commerce/test/http-sdk.test.mjs",
+    "commerce/test/service.test.mjs",
+    "commerce/web/operations.html",
+    "commerce/web/operations.js",
+    "commerce/web/public.js",
+    "commerce/web/test/browser-r11.mjs",
+    "docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md",
+    "docs/commerce/HSM-ACCEPTANCE.json",
+    "notifications/cmd/notifications420/main.go",
+    "notifications/runtime/DELIVERY-API.md",
+    "notifications/runtime/delivery_api.go",
+    "notifications/runtime/delivery_api_test.go",
+    "notifications/runtime/delivery_authority.go",
+    "notifications/runtime/delivery_authority_test.go",
+    "packages/420-sdk/src/commerce.ts",
+    "qualification/hsm-r11/CI-ACCOUNTABILITY.json",
+    "qualification/hsm-r11/SHA256SUMS",
+    "qualification/hsm-r11/abi-corrective/job.log",
+    "qualification/hsm-r11/abi-corrective/member-sha256.json",
+    "qualification/hsm-r11/abi-corrective/original.zip",
+    "qualification/hsm-r11/abi-original/job.log",
+    "qualification/hsm-r11/abi-original/member-sha256.json",
+    "qualification/hsm-r11/abi-original/original.zip",
+    "qualification/hsm-r11/admission/job.log",
+    "qualification/hsm-r11/admission/member-sha256.json",
+    "qualification/hsm-r11/admission/original.zip",
+    "qualification/hsm-r11/browser/job.log",
+    "qualification/hsm-r11/browser/member-sha256.json",
+    "qualification/hsm-r11/browser/original.zip",
+    "qualification/hsm-r11/ci-impact.json",
+    "qualification/hsm-r11/corrective/artifacts.json",
+    "qualification/hsm-r11/corrective/jobs.json",
+    "qualification/hsm-r11/corrective/run.json",
+    "qualification/hsm-r11/native/job.log",
+    "qualification/hsm-r11/native/member-sha256.json",
+    "qualification/hsm-r11/native/original.zip",
+    "qualification/hsm-r11/original/artifacts.json",
+    "qualification/hsm-r11/original/jobs.json",
+    "qualification/hsm-r11/original/run.json",
+    "qualification/hsm-r11/security/job.log",
+    "qualification/hsm-r11/security/member-sha256.json",
+    "qualification/hsm-r11/security/original.zip",
+    "qualification/hsm-r11/service/job.log",
+    "qualification/hsm-r11/service/member-sha256.json",
+    "qualification/hsm-r11/service/original.zip",
+    "qualification/hsm-r11/supplemental/artifacts.json",
+    "qualification/hsm-r11/supplemental/jobs.json",
+    "qualification/hsm-r11/supplemental/run.json",
+    "scripts/commerce/archive-hsm-r11.py",
+    "scripts/commerce/hsm-r11-scope-owners.json",
+    "scripts/commerce/qualify-hsm-r11-abi.py",
+    "scripts/commerce/verify-hsm-r11-closeout.py"
+  ],
+  "matching": [
+    {
+      "path": ".github/workflows/420arbitration-consumers.yml",
+      "name": "420Arbitration ARB-PRE-07 consumer qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "hsm-r04-scope",
+        "hsm-r02-scope",
+        "commerce",
+        "launchpad"
+      ]
+    },
+    {
+      "path": ".github/workflows/420arbitration-pre10-whole-stack.yml",
+      "name": "420Arbitration ARB-PRE-10 whole-stack qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "hsm-r04-scope",
+        "hsm-r02-scope",
+        "full-browser-local-evm",
+        "indexer-api-reorg",
+        "consumer-remedy-accounting",
+        "wallet-session-privacy"
+      ]
+    },
+    {
+      "path": ".github/workflows/420notifications-native-api-level1.yml",
+      "name": "420Notifications Native Delivery API Level 1",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "native-delivery-api"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-builder.yml",
+      "name": "Commerce merchant builder fast qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-pay-refunds.yml",
+      "name": "Commerce governed Pay refund qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-security-readiness.yml",
+      "name": "Commerce security review readiness",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "hsm-r02-scope",
+        "scope",
+        "repository-readiness"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-service.yml",
+      "name": "Commerce service fast qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/compute-developer.yml",
+      "name": "Compute Developer Surfaces",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "classify",
+        "sdk",
+        "api",
+        "indexer",
+        "cli",
+        "api-integration",
+        "full-integration",
+        "level3-integration"
+      ]
+    },
+    {
+      "path": ".github/workflows/developer-hub.yml",
+      "name": "420 Developer Hub",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-pages.yml",
+      "name": "420Docs Pages",
+      "events": [
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "build",
+        "deploy"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-qualify.yml",
+      "name": "420Docs Qualification",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r11-admission-gates.yml",
+      "name": "HSM-R11 supplemental admission and migration gates",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "direct-admission"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r11-archive.yml",
+      "name": "HSM-R11 evidence-only archival and independent readback",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "archive"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r11-qualification.yml",
+      "name": "HSM-R11 corrective read-only Identity/Names ABI qualification",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "identity-abi"
+      ]
+    },
+    {
+      "path": ".github/workflows/notifications-audit.yml",
+      "name": "420Notifications Audit Qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "notifications"
+      ]
+    },
+    {
+      "path": ".github/workflows/pay-ecosystem.yml",
+      "name": "PAY-APP ecosystem qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "hsm-r04-scope",
+        "hsm-r02-scope",
+        "ecosystem"
+      ]
+    },
+    {
+      "path": ".github/workflows/registry-reg-audit-6.yml",
+      "name": "420Registry REG-AUDIT-6",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "custody",
+        "runtime"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-protocol-audit.yml",
+      "name": "420ResourceProtocol Audit Qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "resource-contract-core",
+        "resource-storage",
+        "resource-runtime-sdk",
+        "resource-security"
+      ]
+    },
+    {
+      "path": ".github/workflows/stake-audit-6.yml",
+      "name": "420Stake STAKE-AUDIT-6",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "level-1"
+      ]
+    }
+  ],
+  "limitations": "Conservative static matching; job conditions, reusable jobs, external checks and branch protection assessed before PR creation."
+}

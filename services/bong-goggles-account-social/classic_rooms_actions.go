@@ -41,7 +41,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
  // Alternating Go rematches keep the original roster and consent. Ordinary
  // rooms retain the original host-seat policy; a rematch cannot replace a peer.
  goRematch:=false
- if r.GameID=="go"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_match_requests WHERE room_id=$1 AND source_session_id IS NOT NULL)",id).Scan(&goRematch);e!=nil{return empty,e}}
+ if r.GameID=="go"||r.GameID==FiveHundredGameID{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_match_requests WHERE room_id=$1 AND source_session_id IS NOT NULL)",id).Scan(&goRematch);e!=nil{return empty,e}}
  mjRematch:=false
  if r.GameID=="mahjong"{if e=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.mahjong_rematches WHERE room_id=$1)",id).Scan(&mjRematch);e!=nil{return empty,e}}
  if (goRematch||mjRematch)&&x.Action!="accept"&&x.Action!="decline"&&x.Action!="cancel-room"{return empty,ErrForbidden}
@@ -102,7 +102,7 @@ func (c *ClassicRooms) Change(ctx context.Context,viewer,id string,x RoomChange)
    // server-created request, terminal source session, original human roster,
    // game, host and pending invitation; never trust a client-provided flag.
    var priorHearts bool
-   if r.GameID==HeartsGameID||r.GameID=="go"{
+   if r.GameID==HeartsGameID||r.GameID=="go"||r.GameID==FiveHundredGameID{
     e=tx.QueryRowContext(ctx,`SELECT EXISTS(
       SELECT 1 FROM bg_account_social.classic_match_requests m
       JOIN bg_account_social.classic_sessions s ON s.id=m.source_session_id

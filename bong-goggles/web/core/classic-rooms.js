@@ -17,6 +17,7 @@ canasta:[2,4],tarabish:[4,4],'45s':[2,4],'120s':[4,4],
 });
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const id=x=>typeof x==='string'&&UUID.test(x);
+// Historical room projections keep their original identity; new rooms use the active roadmap.
 const title=game=>CLASSIC_ROADMAP.find(g=>g.id===(game==='russian-cribbage'?'labyrinth-cribbage':game))?.title??'Unknown game';
 const limited=x=>typeof x==='string'&&x.length<=80&&x.trim()===x;
 const types=new Set(['empty','invited','human','bot']);
@@ -161,7 +162,7 @@ let submitted=false,failure='';this.mutating=true;
 try{
 let path,body;
 if(action==='create'){
-if((data.gameId==='cribbage'&&Number(data.seatCount)===3)||!validCount(data.gameId,Number(data.seatCount))||!['private','public'].includes(data.visibility))throw Error('Invalid room configuration');
+if(data.gameId==='deux-cents'||(data.gameId==='cribbage'&&Number(data.seatCount)===3)||!validCount(data.gameId,Number(data.seatCount))||!['private','public'].includes(data.visibility))throw Error('Invalid room configuration');
 path='/v1/classic-rooms';body={gameId:data.gameId,seatCount:Number(data.seatCount),visibility:data.visibility};
 if(data.gameId==='labyrinth-cribbage'){
  if(!['individual','partnerships',''].includes(data.format??''))throw Error('Invalid Labyrinth scoring format');

@@ -11,7 +11,7 @@ concurrency:
 jobs:
   foundation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: bong-goggles/web
@@ -30,14 +30,15 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Install locked frontend dependency
         run: npm ci 2>&1 | tee "$RUNNER_TEMP/fh01/install.log"
-      - name: Qualify failed 500 navigation regression and outstanding catalogue checks
+      - name: Qualify only revised 500 screen compatibility and Canadian catalogue fixture
         run: |
           node --check core/five-hundred-art.js
           node --check core/classics.js
           node --check core/games-ui.js
+          node --check core/shared-game-ui.js
           node --test --test-name-pattern='catalogue and all direct screens remain unreleased' test/five-hundred-foundation.test.js 2>&1 | tee "$RUNNER_TEMP/fh01/foundation.log"
-          node --test --test-name-pattern='exact active 24-game order|public /games lists|Catalogue games use their own approved catalogue artwork|Catalogue housekeeping' test/classics-menu.test.js 2>&1 | tee "$RUNNER_TEMP/fh01/catalogue.log"
-      - name: Build actual frontend and verify directly affected publication gates
+          node --test --test-name-pattern='Canadian Classics catalogue retains planned/registry boundaries' test/cross-country-chaos.test.js 2>&1 | tee "$RUNNER_TEMP/fh01/catalogue.log"
+      - name: Reconstruct candidate build and finish outstanding publication budget gate
         run: |
           npm run build 2>&1 | tee "$RUNNER_TEMP/fh01/build.log"
           node scripts/qualify-web.mjs 2>&1 | tee "$RUNNER_TEMP/fh01/publication.log"

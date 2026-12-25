@@ -12,7 +12,7 @@ export function normalizeCart(lines, next, storeId) {
 export function getPublicProduct(row){
   if(!row||!row.product_id||!row.store_id)return null;
   const listing=row.listing;
-  return {id:row.product_id,storeId:row.store_id,sku:String(row.sku??''),description:String(row.description??''),listingId:row.canonical_listing_id,revision:row.listing_revision,price:listing?.unitPrice??null,asset:listing?.quoteAsset??null,canCart:Boolean(listing&&row.canonical_listing_id&&Number(row.listing_revision)>0)};
+  return {id:row.product_id,storeId:row.store_id,sku:String(row.sku??''),description:String(row.description??''),listingId:row.canonical_listing_id,revision:row.listing_revision,price:listing?.unitPrice??null,asset:listing?.quoteAsset??null,canCart:Boolean(listing&&listing.active!==false&&row.canonical_listing_id&&Number(row.listing_revision)>0)};
 }
 export function reviewedOrder(plan,expectedChain,now=Date.now()){
   if(!plan||plan.state!=='ORDER_SIGNATURE_REQUIRED'||plan.paymentAllowed!==false||plan.reserved!==false||plan.expiresAt<=now)throw Error('unsafe_order_plan');
@@ -30,4 +30,17 @@ export function receiptLabel(status){
   if(!status||status.paid!==true)return 'Payment not confirmed';
   if(!['PAID','FULFILLED','COMPLETED','DISPUTED'].includes(status.state)||!status.provenance?.finalized)return 'Payment not confirmed';
   return 'Canonical payment confirmed';
+}
+
+export function restoreCart(raw) {
+ try {
+  const data=JSON.parse(raw);if(!data||!Array.isArray(data.lines)||data.lines.length>20||!(/^[a-f0-9]{64}$/).test(data.clientId??''))return null;
+  let lines=[];for(const line of data.lines){if(lines.some(x=>x.listingId===line.listingId))return null;lines=normalizeCart(lines,line,line.storeId);}
+  if(data.cartId!==undefined&&(!/^[a-f0-9]{64}$/.test(data.cartId)||!Number.isSafeInteger(data.version)||data.version<1))return null;
+  return {lines,clientId:data.clientId,...(data.cartId?{cartId:data.cartId,version:data.version}:{}),prepared:data.prepared===true,...(data.submitted===true?{submitted:true}:{})};
+ }catch{return null;}
+}
+export function pendingKey(chain,account,attempt,action) {
+ if(!/^[0-9]+$/.test(chain)||!/^0x[a-f0-9]{40}$/.test(account)||!(/^[a-f0-9]{64}$/).test(attempt)||!['order','payment','cancelOrder','completeOrder','reconcile'].includes(action))throw Error('invalid_pending_scope');
+ return 'hsm-r08:pending:'+chain+':'+account+':'+attempt+':'+action;
 }

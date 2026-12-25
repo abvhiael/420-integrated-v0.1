@@ -1,0 +1,26 @@
+{
+  "run": 51816631818,
+  "artifact": 17859709616,
+  "source": "a64d9ed0520670900308e1b6ef22450c8b234595",
+  "conclusion": "failure",
+  "sha256": "255f5c871426de976946d834593ce33072caa33ed8d0f3e9c6c40248b42e86f3",
+  "bytes": 3403,
+  "gitBlob": "9e843ddaf2db2af714dde627428fac6ecd1841a4",
+  "members": [
+    "AI.json",
+    "RUN-ID",
+    "SHA256SUMS",
+    "SOURCE-CHECKSUMS",
+    "SOURCE-SHA",
+    "ai.log",
+    "publication-scope.log"
+  ],
+  "checksums": {
+    "AI.json": "d0814fc0515c19d19c096a070453194f4707e338d4da9a84d0ac1eb375ea05a6",
+    "RUN-ID": "a14b8115ea1ccd52ee63c100187e4631833f9493053335c91c8b2c18c16aaac5",
+    "SOURCE-CHECKSUMS": "32102b30a55bb4b7297f37635635f6279dd4481f67b162bfaa70548214e857e7",
+    "SOURCE-SHA": "828a7545c52933856b3385e85cb8f584ed1b808214949e2ed0b88b839b71d1a4",
+    "ai.log": "89b5e45e8b551d9dedbcf946c315ecc77894abd6b39b111de6a0f70ac4f6b2a2",
+    "publication-scope.log": "0d3e0765574110f0395f9034e6a65be91ee37a96edb81af3bb367ff87170cf04"
+  }
+}

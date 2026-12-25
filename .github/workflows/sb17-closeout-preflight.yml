@@ -1,4 +1,4 @@
-name: SB-17 exact closeout preflight
+name: SB-17 corrective exact closeout preflight
 on:
   push:
     branches: ['feature/shutterbud-sb17']
@@ -16,6 +16,8 @@ jobs:
           persist-credentials: false
       - name: Verify archived evidence and exact preserved owner workflow bodies
         run: |
+          python3 scripts/qualification-policy/test_trigger_isolation.py -v
+          python3 scripts/qualification-policy/verify-trigger-isolation.py "$(git rev-parse origin/main)"
           python3 scripts/qualification-policy/sb17_closeout_scope.py require "$(git rev-parse origin/main)" "$(git rev-parse HEAD)"
       - name: Determine exact merge delta, dependency drift and potentially triggered workflows
         run: |
@@ -55,7 +57,7 @@ jobs:
           import sys
           sys.path.insert(0,'scripts/qualification-policy')
           from sb17_closeout_scope import OWNERS
-          allowed=set(OWNERS)|{'.github/workflows/'+n+'.yml' for n in ['420appstore-audit','auth-1-shared-account','420search-audit','analytics-audit','docs-qualify','docs-pages']}
+          allowed=set(OWNERS)|{'.github/workflows/'+n+'.yml' for n in ['420appstore-audit','auth-1-shared-account','420search-audit','analytics-audit','docs-qualify','docs-pages','ci-guard-02-trigger-isolation']}
           unexpected=[]
           for path in git('ls-tree','-r','--name-only',tree,'.github/workflows').splitlines():
               if not path.endswith(('.yml','.yaml')):continue
@@ -80,6 +82,13 @@ jobs:
           assert not unexpected, unexpected
           PY
           cat "$d/main-delta.txt" | grep -E '^(contracts/src/|services/|cmd/|internal/|indexer/|explorer/|go\.)' || true
+      - name: Hash exact preflight evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb17-preflight"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -50,6 +50,18 @@ EXP19_FIXTURE = """          # Validate only the Compose manifest; no external e
 EXP19_HSM_R04_GATE = "  hsm-r04-scope:\n    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')\n    permissions:\n      contents: read\n      actions: read\n    uses: ./.github/workflows/hsm-r04-closeout-scope.yml\n  qualify:\n    needs: hsm-r04-scope\n    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'audit/') || contains(github.head_ref, '-audit-')))\n"
 EXP19_ORIGINAL_QUALIFY = "  qualify:\n    if: github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'audit/') || contains(github.head_ref, '-audit-'))\n"
 
+# Exact SB-17 scheduling wrapper over the retained HSM-R04 gate.
+EXP19_SB17_GATE = "  sb17-scope:\n    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))\n    permissions:\n      contents: read\n    uses: ./.github/workflows/sb17-closeout-scope.yml\n  hsm-r04-scope:\n    needs: [sb17-scope]\n    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main'))\n    permissions:\n      contents: read\n      actions: read\n    uses: ./.github/workflows/hsm-r04-closeout-scope.yml\n  qualify:\n    needs: [hsm-r04-scope, sb17-scope]\n    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'audit/') || contains(github.head_ref, '-audit-'))))\n"
+
+def normalize_exp19_sb17(jobs):
+    if EXP19_SB17_GATE in jobs:
+        if jobs.count(EXP19_SB17_GATE) != 1:
+            fail("duplicate SB-17 Explorer gate")
+        return jobs.replace(EXP19_SB17_GATE, EXP19_HSM_R04_GATE, 1), True
+    if "sb17-scope" in jobs:
+        fail("Explorer SB-17 gate differs from exact evidence scope")
+    return jobs, False
+
 def normalize_exp19_jobs(jobs):
     if EXP19_HSM_R04_GATE in jobs:
         if jobs.count(EXP19_HSM_R04_GATE) != 1:
@@ -72,6 +84,10 @@ def check(before, after, name):
         if EXP19_PUSH not in new_top:
             fail(name + ': missing exact scoped main trigger')
         new_top = new_top.replace(EXP19_PUSH, '', 1)
+        old_jobs, old_sb17 = normalize_exp19_sb17(old_jobs)
+        new_jobs, new_sb17 = normalize_exp19_sb17(new_jobs)
+        if old_sb17 and not new_sb17:
+            fail(name + ': exact SB-17 gate removed')
         old_jobs, old_gate = normalize_exp19_jobs(old_jobs)
         new_jobs, new_gate = normalize_exp19_jobs(new_jobs)
         if old_gate and not new_gate:

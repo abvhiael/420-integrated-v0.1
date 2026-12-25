@@ -360,27 +360,35 @@ permissions:
   actions: read
 
 jobs:
+  sb17-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/sb17-closeout-scope.yml
   hsm-r04-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r04-closeout-scope.yml
   hsm-r03-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main')))
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   hsm-r02-scope:
-    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority'
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority')
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r02-closeout-scope.yml
   content-scope:
-    needs: [hsm-r02-scope, hsm-r03-scope, hsm-r04-scope]
-    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r02-scope.outputs.isolated != 'true')
+    needs: [hsm-r02-scope, hsm-r03-scope, hsm-r04-scope, sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r02-scope.outputs.isolated != 'true'))
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '353734404'

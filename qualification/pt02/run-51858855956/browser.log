@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Planned — not yet playable/. Input:
+
+'PlannedPotopolyAn original cannabis-themed property and trading board game.2â€“6 players Â· Planned â€” not yet playable'
+
+    at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-pt02-browser.mjs:29:164 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'PlannedPotopolyAn original cannabis-themed property and trading board game.2â€“6 players Â· Planned â€” not yet playable',
+  expected: /Planned — not yet playable/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

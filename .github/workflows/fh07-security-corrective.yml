@@ -1,0 +1,107 @@
+name: FH-07 corrective authenticated security and concurrency only
+on:
+  push:
+    branches: [implementation/fh-07-security-corrective]
+    paths: ['.github/workflows/fh07-security-corrective.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fh07-security-corrective
+  cancel-in-progress: false
+env:
+  GOTOOLCHAIN: go1.26.12
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fh07
+          POSTGRES_PASSWORD: fh07_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U fh07 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://fh07:fh07_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Confirm corrective scope and unchanged production sources
+        run: |
+          set -euo pipefail
+          git diff --exit-code 21fac0d660bf3a280dc356962f21ea54c382bec9 HEAD -- ':!services/bong-goggles-account-social/fh07_security_integration_test.go' ':!.github/workflows/fh07-security-corrective.yml'
+          git diff --check 21fac0d660bf3a280dc356962f21ea54c382bec9 HEAD
+      - name: Race-detected authenticated adversarial and concurrent complete matches
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fh07"
+          git rev-parse HEAD > "$RUNNER_TEMP/fh07/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          go test -race -tags 'account420_integration fh05_multiplayer' -count=1 -timeout=28m -v ./services/bong-goggles-account-social -run '^TestFH07AuthenticatedAdversarialConcurrency$' | tee "$RUNNER_TEMP/fh07/security.log"
+          grep -F 'FH07 SECURITY CONCURRENCY PASS' "$RUNNER_TEMP/fh07/security.log"
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/fh07"
+          cd "$RUNNER_TEMP/fh07"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fh07-security-corrective
+          path: ${{ runner.temp }}/fh07/
+          if-no-files-found: error
+  archive:
+    needs: security
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh07
+          sparse-checkout-cone-mode: true
+      - name: Archive corrective security evidence without repeating endurance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SECURITY: ${{ needs.security.result }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile
+          run=os.environ['GITHUB_RUN_ID'];repo=os.environ['GITHUB_REPOSITORY'];sha=os.environ['GITHUB_SHA']
+          dest=pathlib.Path('qualification/fh07/run-'+run);dest.mkdir(parents=True,exist_ok=True)
+          artifacts=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}/artifacts?per_page=100']))['artifacts']
+          assert len(artifacts)==1 and artifacts[0]['name']=='fh07-security-corrective'
+          a=artifacts[0];raw=subprocess.check_output(['gh','api',f'repos/{repo}/actions/artifacts/{a["id"]}/zip'])
+          digest=hashlib.sha256(raw).hexdigest();assert digest==a['digest'].removeprefix('sha256:')
+          p=dest/'fh07-security-corrective.zip';p.write_bytes(raw)
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              names=set(z.namelist());checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./');assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h;checks[n]=h
+              assert set(checks)==names-{'SHA256SUMS'}
+              assert z.read('RUN-ID').decode().strip()==run and z.read('SOURCE-SHA').decode().strip()==sha
+              if os.environ['SECURITY']=='success':assert 'FH07 SECURITY CONCURRENCY PASS' in z.read('security.log').decode()
+          (dest/'PROVENANCE.json').write_text(json.dumps({'run':int(run),'source':sha,'originalRun':51853175267,'result':os.environ['SECURITY'],'artifact':a['id'],'sha256':digest,'bytes':len(raw),'gitBlob':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),'members':sorted(names),'checksums':checks},indent=2)+'\n')
+          print('FH07 corrective archive checksums',len(checks),'result',os.environ['SECURITY'])
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "qualification/fh07/run-$GITHUB_RUN_ID"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-07 permanently archive corrective security evidence"
+          git push origin HEAD:implementation/fh-07-security-corrective

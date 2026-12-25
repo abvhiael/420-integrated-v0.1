@@ -1,4 +1,4 @@
-# BongGoggles Classics — canonical 25-game implementation roadmap
+# BongGoggles Classics — canonical Classics implementation roadmap
 
 **Roadmap ID:** BG-CLASSICS (BC-0 through BC-25)
 **Adopted:** 2026-11-21
@@ -10,7 +10,7 @@
 
 Implement one fully working game at a time, in the exact numbered sequence below. Complete BC-0 first, then BC-1 Cribbage, BC-2 Labyrinth Cribbage, and so on through BC-25 Kaiser. The numbered sequence is planning order, not a release dependency. Each game needs complete UI, server-side rules/scoring, computer opponents at Easy/Medium/Hard, human online multiplayer, mixed bot-human seats as applicable, saved matches, resume, rematch and verified end-to-end deployment. No placeholder or registered ruleset counts as playable.
 
-All 25 games must be individually navigable from the principal BongGoggles **Games** menu; add a dedicated **Canadian Classics** collection. Preserve existing Cross-Country Chaos, Rummy, Asshole and other unrelated catalogue entries without silently folding them into this 25-game sequence.
+All 24 active numbered games must be individually navigable from the principal BongGoggles **Games** menu. The catalogue has three groups: Main Classics, Canadian Classics and BongGoggles Games. BC-21 is withdrawn as duplicate scope consolidated into BC-16 (500); BC-22 through BC-25 retain their existing IDs. New planned catalogue titles are not assigned implementation milestones until their delivery order is approved.
 
 Games are zero-wager and require no blockchain transaction or mandatory 420Wallet for an ordinary authenticated account match. Existing wallet/on-chain BG-15 sessions remain a *separate* canonical mode with their own authority and qualified contracts; never claim an off-chain result is an on-chain result. Wallet-linked sessions are optional only when the specific integration has been qualified. Preserve 420ID authentication and the existing social, privacy, moderation, identity, safety and 420Bet authority boundaries.
 
@@ -63,6 +63,13 @@ Games are zero-wager and require no blockchain transaction or mandatory 420Walle
 - Privacy, integrity, accessibility, desktop/mobile presentation, history and rematch regression suites are green.
 - The release record names the exact repo SHA, ruleset hash/version, tests, environment and deployment/rollback evidence. A green unit build alone is not live release proof.
 
+## Catalogue additions (planned, implementation order not assigned)
+
+- **Main Classics:** Rummy, Baccarat, Parcheesi, Battleship, Othello, Clue (a cannabis-themed murder mystery), Risk.
+- **BongGoggles Games:** Cross-Country Chaos and Asshole retained; Potopoly and A Bud's Life added as planned original games.
+- Standalone single-row and six-row Five-Dice Scoring listings are removed; Rollin’ Stoned retains its four scorecard formats.
+- No new gameplay or account-room authority is granted by this editorial update.
+
 ## Fixed sequence — Main Classics
 
 | Milestone | Game | Seats | Required game-specific scope |
@@ -84,19 +91,18 @@ Games are zero-wager and require no blockchain transaction or mandatory 420Walle
 | BC-13 / GO-1 | Existing artwork repository-qualified; closure OPEN | [GO-1 evidence](games/classics/GO-1-QUALIFICATION.json) | 73 PNGs, 361 intersections, nine star points, publication and checksum PASS; separate logo absent and decorative visual acceptance pending. |
 | BC-14 | **Mahjong** | 4 | Actual four-player draw/discard/meld game, NOT solitaire matching. Select/version a traditional ruleset, including tiles/wall, chi/pon/kan or equivalents, claim priority, winning hands and scoring. |
 | BC-15 | **Spades** | 4 | Partnerships, bids and nil, tricks, spade breaking, bags/penalties, scoring and team AI. |
-| BC-16 | **500** | 3-4 | Three- and four-player rulesets, bidding, no-trump/trump, joker/kitty as applicable, contracts, tricks and scoring. |
 | BC-17 | **Canasta** | 2-4 | Stock and discards, melds, wilds, red/black threes, frozen discard restrictions, canastas, going out and multi-round totals. |
 
 ## Fixed sequence — Canadian Classics
 
-These eight entries appear together under **Canadian Classics** while retaining their numbered build order. Traditional/house-rule ambiguity must be resolved by an explicit ruleset document with sample deals and scoring fixtures. A table selects and locks its variant before play; a match must never change variants mid-game.
+These eight active entries (including BC-16 500) appear together under **Canadian Classics** while retaining their numbered build order. Traditional/house-rule ambiguity must be resolved by an explicit ruleset document with sample deals and scoring fixtures. A table selects and locks its variant before play; a match must never change variants mid-game.
 
 | Milestone | Game | Seats | Required game-specific scope |
 |---|---|---|---|
+| BC-16 | **500** | 3-4 | Three- and four-player rulesets, bidding, no-trump/trump, joker/kitty as applicable, contracts, tricks and scoring. |
 | BC-18 | **Tarabish** | 4 | Cape Breton partnerships, trump, Jass/Manille ranks, runs/declared combinations, tricks and game scoring; include local terminology. |
 | BC-19 | **45s** | 2-4 where qualified | Forty-Fives rank order, trump, play legality, bidding/scoring and explicitly named regional/house variants. |
 | BC-20 | **120s** | 4 default | Newfoundland/Atlantic rules documented and versioned; bids, trump rank, partnership tricks and 120s scoring, optional regional variants. |
-| BC-21 | **Deux Cents** | 4 | French-Canadian partnership rules, bidding, contracts, trump, tricks, declarations and scoring; bilingual labels where useful. |
 | BC-22 | **Hola** | 2 or 4 | Define and lock the selected Hola ruleset, legal plays/captures, equal-rank interactions, scoring and partner mode. |
 | BC-23 | **Rook** | 4 default | Licensed or independently permissible Rook-deck art/identity, cards, kitty, bids, trump, partnerships, tricks and round totals. |
 | BC-24 | **Nines** | 3-4 where qualified | Document and lock regional Nines/Le Neuf rules, deals, trump, bidding if present, tricks, scoring and AI. |
@@ -245,7 +251,6 @@ The main `Games` link must be accessible to logged-out visitors for browsing, 42
 | BC-18 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-19 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-20 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
-| BC-21 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-22 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-23 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
 | BC-24 | NOT STARTED | — | — | Prerequisite milestone and per-game release gate |
@@ -255,6 +260,6 @@ Use explicit status vocabulary `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED`, `QUA
 
 ## Final acceptance
 
-**All 25 games** are individually linked from the primary Games catalogue, have rule-correct and fully interactive frontends, durable authoritative computing backends, three legal/non-cheating computer difficulties, complete human/mixed multiplayer, responsive and accessible game tables, verified game history and resume/rematch, and successful real production or named-release-environment qualification. The eight Canadian Classics are a clearly separated collection. No requirement of a wallet, wager or unqualified blockchain action is introduced for ordinary 420ID game play.
+**All 24 active numbered games** are individually linked from the primary Games catalogue, have rule-correct and fully interactive frontends, durable authoritative computing backends, three legal/non-cheating computer difficulties, complete human/mixed multiplayer, responsive and accessible game tables, verified game history and resume/rematch, and successful real production or named-release-environment qualification. The eight Canadian Classics are a clearly separated collection. No requirement of a wallet, wager or unqualified blockchain action is introduced for ordinary 420ID game play.
 
 | BC-11 / GF-9 | Performance and capacity qualification in progress | [GF-9 architecture and acceptance](games/classics/GF-9-QUALIFICATION.md) | Dedicated resource and browser metrics pending |

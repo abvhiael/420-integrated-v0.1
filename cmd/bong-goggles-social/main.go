@@ -309,7 +309,7 @@ func main(){
   if fiveHundredProduction&&classicSessionWorker!=nil&&classicSessionWorker.Rules!=nil{
    if rule:=classicSessionWorker.Rules(social.FiveHundredGameID);rule!=nil{
     version,hash=rule.Identity();last:=fiveHundredWorkerHealthy.Load();ctx,done:=context.WithTimeout(r.Context(),2*time.Second)
-    ready=version=="v1"&&hash!=""&&last>0&&time.Since(time.Unix(0,last))<40*time.Second&&db.PingContext(ctx)==nil;done()
+    ready=version=="v1"&&hash==fiveHundredRulesHash&&last>0&&time.Since(time.Unix(0,last))<40*time.Second&&db.PingContext(ctx)==nil;done()
    }
   }
   if !ready{w.WriteHeader(http.StatusServiceUnavailable)}

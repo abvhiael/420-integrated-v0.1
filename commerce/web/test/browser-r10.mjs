@@ -116,14 +116,14 @@ try{
  order={listingId:b32(2),listingRevision:'1',buyer:buyer.address.toLowerCase(),seller:seller.address.toLowerCase(),quantity:'1',paymentAsset:zero,totalAmount:'100',settlementAdapterId:listing.settlementAdapterId,status:'1',paymentRef:Z,fulfillmentHash:Z,disputeHash:Z};
  f.orders.set(attempt.order_id,order);
  for(let i=1;i<=25;i++){
-  const attemptId=b32(3000+i),orderId=b32(4000+i);
+  const attemptId=b32(3000+i).slice(2),orderId=b32(4000+i);
   f.db.run('INSERT INTO checkout_attempts SELECT ?,cart_id,customer_scope,merchant_id,network_id,?,listing_id,listing_revision,quantity,seller,asset,total,payment_id,quote_id,?,request_hash,state,expires_at FROM checkout_attempts WHERE attempt_id=?',attemptId,orderId,'r10-'+i,attempt.attempt_id);
   f.orders.set(orderId,{...order});
  }
  await sellerLoad();assert.equal(await page.locator('#orders > li').count(),25);
- await page.locator('#orders-next').click();await page.waitForFunction(()=>document.querySelector('#summary').textContent.includes('offset 25'));await clean();
+ await page.locator('#orders-next').click();await page.waitForFunction(()=>document.querySelector('#summary').textContent.includes('offset 25')&&document.querySelector('#status').textContent.includes('Verified finalized merchant operations loaded'));await clean();
  assert.equal(await page.locator('#orders > li').count(),1);assert.match(await page.locator('#analytics').textContent(),/25–26 of 26/);
- await page.locator('#orders-prev').click();await page.waitForFunction(()=>document.querySelector('#summary').textContent.includes('offset 0'));await clean();
+ await page.locator('#orders-prev').click();await page.waitForFunction(()=>document.querySelector('#summary').textContent.includes('offset 0')&&document.querySelector('#status').textContent.includes('Verified finalized merchant operations loaded'));await clean();
  assert.equal(await page.locator('#orders > li').count(),25);
  f.source.blockHash=b32(101);f.source.blockNumber=101;
  await page.locator('#orders-next').click();await page.locator('#error').waitFor({state:'visible'});assert.match(await page.locator('#error').textContent(),/snapshot/i);

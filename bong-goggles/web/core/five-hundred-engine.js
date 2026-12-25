@@ -8,7 +8,7 @@ const seatOK=s=>Number.isInteger(s)&&s>=0&&s<4;
 const next=s=>(s+1)%4, partner=s=>(s+2)%4;
 export const canonicalDeck=()=>[...deck];
 export function validateDeck(d){assert(Array.isArray(d)&&d.length===46&&new Set(d).size===46&&d.every(c=>ids.has(c)),'invalid deck');return true;}
-export function contractPoints(c){if(c==='nullo')return 500;const m=typeof c==='string'&&/^(6|7|8|9|10)-(spades|clubs|diamonds|hearts|no-trump)$/.exec(c);assert(m,'invalid contract');return 40+100*(Number(m[1])-6)+20*[...SUITS,'no-trump'].indexOf(m[2]);}
+export function contractPoints(c){if(c==='nullo')return 500;const m=typeof c==='string'&&/^(6|7|8|9|10)-(spades|clubs|diamonds|hearts|no-trump)$/.exec(c);assert(m&&m[0]===c,'invalid contract');return 40+100*(Number(m[1])-6)+20*[...SUITS,'no-trump'].indexOf(m[2]);}
 export const CONTRACTS=Object.freeze([...Array.from({length:5},(_,i)=>[...SUITS,'no-trump'].map(s=>(i+6)+'-'+s)).flat(),'nullo'].sort((a,b)=>contractPoints(a)-contractPoints(b)));
 export function uniformIndex(word,n){assert(Number.isInteger(n)&&n>=1&&n<=46,'invalid entropy bound');const limit=4294967296-4294967296%n;for(let i=0;i<1024;i++){const x=word();assert(Number.isInteger(x)&&x>=0&&x<=0xffffffff,'invalid entropy');if(x<limit)return x%n;}throw Error('entropy rejection limit');}
 function fixtureWord(seed){assert(Number.isInteger(seed)&&seed>=0&&seed<=0xffffffff,'invalid seed');let x=seed||0x6d2b79f5;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return x>>>0;};}

@@ -225,7 +225,11 @@
       "contract": "10-no-trump",
       "allPass": false,
       "match": true,
-      "policy": "first"
+      "policy": "first",
+      "expectedScores": [
+        0,
+        1040
+      ]
     },
     {
       "id": "contract-nullo",
@@ -234,7 +238,11 @@
       "contract": "nullo",
       "allPass": false,
       "match": true,
-      "policy": "last"
+      "policy": "last",
+      "expectedScores": [
+        0,
+        1000
+      ]
     },
     {
       "id": "nullo-success",
@@ -292,7 +300,11 @@
         "joker-black",
         "joker-red"
       ],
-      "expectSuccess": true
+      "expectSuccess": true,
+      "expectedScores": [
+        0,
+        500
+      ]
     },
     {
       "id": "nullo-failure",
@@ -350,7 +362,41 @@
         "joker-black",
         "joker-red"
       ],
-      "expectSuccess": false
+      "expectSuccess": false,
+      "expectedScores": [
+        500,
+        0
+      ]
+    },
+    {
+      "id": "competitive-auction",
+      "seed": 79,
+      "dealer": 3,
+      "contract": "10-no-trump",
+      "allPass": false,
+      "match": false,
+      "policy": "last",
+      "auction": [
+        "6-spades",
+        "9-hearts",
+        "nullo",
+        "10-no-trump"
+      ]
+    },
+    {
+      "id": "equal-value-nullo-rejected",
+      "seed": 80,
+      "dealer": 0,
+      "contract": "10-hearts",
+      "allPass": false,
+      "match": false,
+      "policy": "first",
+      "auction": [
+        "10-hearts",
+        "pass",
+        "pass",
+        "pass"
+      ]
     }
   ],
   "scoring": [
@@ -434,6 +480,131 @@
         "diamonds-ace"
       ],
       "winner": 1
+    }
+  ],
+  "legal": [
+    {
+      "id": "left-bower-follow",
+      "trump": "hearts",
+      "lead": "hearts",
+      "hand": [
+        "diamonds-jack",
+        "hearts-4",
+        "joker-red",
+        "spades-ace"
+      ],
+      "leadSuits": [],
+      "choices": [
+        {
+          "card": "diamonds-jack",
+          "nominate": ""
+        },
+        {
+          "card": "hearts-4",
+          "nominate": ""
+        },
+        {
+          "card": "joker-red",
+          "nominate": ""
+        }
+      ]
+    },
+    {
+      "id": "no-trump-joker-cannot-revoke",
+      "trump": "no-trump",
+      "lead": "diamonds",
+      "hand": [
+        "joker-black",
+        "diamonds-4",
+        "clubs-ace"
+      ],
+      "leadSuits": [],
+      "choices": [
+        {
+          "card": "diamonds-4",
+          "nominate": ""
+        }
+      ]
+    },
+    {
+      "id": "no-trump-void",
+      "trump": "no-trump",
+      "lead": "diamonds",
+      "hand": [
+        "joker-black",
+        "clubs-ace"
+      ],
+      "leadSuits": [],
+      "choices": [
+        {
+          "card": "joker-black",
+          "nominate": ""
+        },
+        {
+          "card": "clubs-ace",
+          "nominate": ""
+        }
+      ]
+    },
+    {
+      "id": "no-trump-joker-nominations",
+      "trump": "no-trump",
+      "lead": "",
+      "hand": [
+        "joker-black",
+        "clubs-ace"
+      ],
+      "leadSuits": [
+        "hearts",
+        "clubs"
+      ],
+      "choices": [
+        {
+          "card": "joker-black",
+          "nominate": "hearts"
+        },
+        {
+          "card": "joker-black",
+          "nominate": "clubs"
+        },
+        {
+          "card": "clubs-ace",
+          "nominate": ""
+        }
+      ]
+    },
+    {
+      "id": "no-trump-initial-joker-forbidden",
+      "trump": "no-trump",
+      "lead": "",
+      "hand": [
+        "joker-red",
+        "clubs-ace"
+      ],
+      "leadSuits": [],
+      "choices": [
+        {
+          "card": "clubs-ace",
+          "nominate": ""
+        }
+      ]
+    },
+    {
+      "id": "left-bower-not-original-suit",
+      "trump": "spades",
+      "lead": "clubs",
+      "hand": [
+        "clubs-jack",
+        "clubs-4",
+        "joker-black"
+      ],
+      "leadSuits": [],
+      "choices": [
+        {
+          "card": "clubs-4",
+          "nominate": ""
+        }
+      ]
     }
   ]
 }

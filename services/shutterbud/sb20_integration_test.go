@@ -1,0 +1,96 @@
+//go:build sb20_integration
+
+package shutterbud
+
+import (
+ "context"
+ "database/sql"
+ "encoding/json"
+ "fmt"
+ "net/http/httptest"
+ "os"
+ "sync"
+ "testing"
+ "time"
+)
+
+func sb20ID(n int)string{return fmt.Sprintf("b0200000-0000-4000-8000-%012x",n)}
+func sb20DB(t *testing.T)(*sql.DB,*sql.DB){
+ t.Helper();admin,e:=sql.Open("postgres",os.Getenv("SB03_OPERATOR_DSN"));if e!=nil{t.Fatal(e)}
+ runtime,e:=sql.Open("postgres",os.Getenv("SB03_RUNTIME_DSN"));if e!=nil{t.Fatal(e)}
+ t.Cleanup(func(){runtime.Close();admin.Close()});runtime.SetMaxOpenConns(12)
+ ctx:=context.Background();if e=Migrate(ctx,admin);e!=nil{t.Fatal(e)}
+ grants,e:=os.ReadFile("grants.sql");if e!=nil{t.Fatal(e)};if _,e=admin.Exec(string(grants));e!=nil{t.Fatal(e)}
+ if e=Ready(ctx,runtime);e!=nil{t.Fatal("restricted runtime readiness",e)};return admin,runtime
+}
+
+func TestSB20ActualPerformanceRecovery(t *testing.T){
+ ctx,cancel:=context.WithTimeout(context.Background(),3*time.Minute);defer cancel()
+ admin,db:=sb20DB(t)
+ exec:=func(q string,args ...any){t.Helper();if _,e:=admin.ExecContext(ctx,q,args...);e!=nil{t.Fatal(e)}}
+ count:=func(q string,args ...any)int{t.Helper();var n int;if e:=admin.QueryRowContext(ctx,q,args...).Scan(&n);e!=nil{t.Fatal(e)};return n}
+ // 12 accounts, 1,200 posts, 100-photo gallery, private and blocked content.
+ for i:=1;i<=12;i++{exec("INSERT INTO shutterbud.profiles(subject,handle,display_name,public,discoverable) VALUES($1,$2,'SB20',true,true)",sb20ID(i),fmt.Sprintf("sb20_perf_%02d",i))}
+ for i:=1;i<=1200;i++{
+  owner:=sb20ID((i-1)/100+1);id:=sb20ID(10000+i)
+  exec("INSERT INTO shutterbud.posts(id,owner,state,audience,caption,published_at) VALUES($1,$2,'published','public','performance fixture',clock_timestamp()-make_interval(secs=>$3))",id,owner,i)
+ }
+ owner,viewer:=sb20ID(1),sb20ID(2);gallery:=sb20ID(3000)
+ exec("INSERT INTO shutterbud.galleries(id,owner,kind,title,audience) VALUES($1,$2,'contact-sheet','SB20 gallery','public')",gallery,owner)
+ for i:=1;i<=100;i++{exec("INSERT INTO shutterbud.gallery_posts(gallery_id,post_id,position) VALUES($1,$2,$3)",gallery,sb20ID(10000+i),i)}
+ h:=&Handler{db:db}
+ type page struct{Posts []struct{ID string;Position int};NextPosition int}
+ load:=func(actor string,after int,want int)page{t.Helper();path:=Origin+pubPrefix+"galleries/"+gallery;if after>0{path+=fmt.Sprintf("?afterPosition=%d",after)}
+  w:=httptest.NewRecorder();r:=httptest.NewRequest("GET",path,nil)
+  if !h.servePublishing(w,r,ctx,actor)||w.Code!=want{t.Fatalf("gallery status %d want %d: %s",w.Code,want,w.Body.String())}
+  var p page;if want==200&&json.Unmarshal(w.Body.Bytes(),&p)!=nil{t.Fatal("invalid gallery response")};if len(p.Posts)>25{t.Fatal("unbounded gallery page")};return p}
+ start:=time.Now();after:=0;seen:=map[string]bool{}
+ for j:=0;j<4;j++{p:=load(viewer,after,200);if len(p.Posts)!=25{t.Fatal("gallery page count",len(p.Posts))};for _,x:=range p.Posts{if x.Position<=after||seen[x.ID]{t.Fatal("gallery duplicate or order")};seen[x.ID]=true};after=p.NextPosition}
+ if len(seen)!=100||after!=0{t.Fatal("gallery coverage")}
+ t.Logf("gallery 100 photos, four pages: %s",time.Since(start))
+ exec("UPDATE shutterbud.posts SET audience='private' WHERE id=$1",sb20ID(10026))
+ p:=load(viewer,25,200);if len(p.Posts)!=25||p.Posts[0].Position!=27{t.Fatal("stale gallery authorization")}
+ exec("INSERT INTO shutterbud.controls(actor,target,kind) VALUES($1,$2,'block')",owner,viewer)
+ load(viewer,25,404);exec("DELETE FROM shutterbud.controls WHERE actor=$1 AND target=$2",owner,viewer)
+ for _,query:=range []string{"afterPosition=0","afterPosition=101","afterPosition=1&afterPosition=2","afterPosition=01","afterPosition=-1","unknown=1"}{w:=httptest.NewRecorder();h.servePublishing(w,httptest.NewRequest("GET",Origin+pubPrefix+"galleries/"+gallery+"?"+query,nil),ctx,viewer);if w.Code!=400{t.Fatal("invalid gallery cursor",query,w.Code)}}
+
+ // Prove simultaneous read barriers; writes remain exclusive.
+ one,e:=feedTx(ctx,db,owner);if e!=nil{t.Fatal(e)}
+ short,done:=context.WithTimeout(ctx,2*time.Second)
+ two,e:=feedTx(short,db,viewer);if e!=nil{one.Rollback();done();t.Fatal("independent feed reader serialized",e)}
+ two.Rollback();done()
+ short,done=context.WithTimeout(ctx,100*time.Millisecond)
+ if tx,e:=socialTx(short,db);e==nil{tx.Rollback();one.Rollback();done();t.Fatal("privacy mutation bypassed barrier")};done();one.Rollback()
+ // Concurrent feeds and real command-ledger-backed mutations.
+ var wg sync.WaitGroup;errs:=make(chan error,24);start=time.Now()
+ for i:=1;i<=12;i++{wg.Add(2);go func(i int){defer wg.Done();p,e:=h.feed(ctx,sb20ID(i),"latest","","",50);if e==nil&&(len(p.Items)!=50||p.Next==""){e=fmt.Errorf("feed page invalid")};errs<-e}(i)
+  go func(i int){defer wg.Done();actor:=sb20ID(i);c:=pubCommand{ID:sb20ID(20000+i),Action:"create",Audience:"public",Caption:"concurrent publication"};e:=applyPublication(ctx,db,actor,c,nil);if e==nil{e=applyPublication(ctx,db,actor,c,nil)};if e==nil{e=applyPublication(ctx,db,actor,pubCommand{ID:sb20ID(21000+i),Action:"like",Post:sb20ID(10100+i)},nil)};errs<-e}(i)}
+ wg.Wait();close(errs);for e:=range errs{if e!=nil{t.Fatal("concurrent workload",e)}}
+ if count("SELECT count(*) FROM shutterbud.publication_commands WHERE id BETWEEN $1 AND $2",sb20ID(20001),sb20ID(21012))!=24{t.Fatal("command replay/accounting")}
+ if elapsed:=time.Since(start);elapsed>45*time.Second{t.Fatal("performance budget",elapsed)}else{t.Logf("12 feed readers and 24 unique publication/engagement commands: %s",elapsed)}
+ for i:=0;i<10;i++{p,e:=h.feed(ctx,owner,"latest","","",25);if e!=nil||len(p.Items)!=25{t.Fatal("snapshot",e)}}
+ if n:=count("SELECT count(*) FROM shutterbud.feed_snapshots WHERE subject=$1",owner);n>8{t.Fatal("snapshot bound",n)}
+ page1,e:=h.feed(ctx,viewer,"latest","","",25);if e!=nil{t.Fatal(e)}
+ // A restarted handler must recover an unexpired durable cursor.
+ h=&Handler{db:db};page2,e:=h.feed(ctx,viewer,"latest","",page1.Next,25);if e!=nil||len(page2.Items)!=25{t.Fatal("restart cursor",e)}
+ exec("UPDATE shutterbud.feed_snapshots SET expires_at=clock_timestamp()-interval '1 second' WHERE subject=$1",owner)
+ if e=h.PurgeExperience(ctx);e!=nil{t.Fatal(e)};if count("SELECT count(*) FROM shutterbud.feed_snapshots WHERE subject=$1",owner)!=0{t.Fatal("expired snapshots retained")}
+ // Crash/rollback leaves due work durable. The restarted scheduler processes
+ // the item once; failed publication is not manufactured as success.
+ due:=sb20ID(40000);exec("INSERT INTO shutterbud.posts(id,owner,state,audience,scheduled_at) VALUES($1,$2,'scheduled','public',clock_timestamp()-interval '1 minute')",due,owner)
+ exec("INSERT INTO shutterbud.post_images(post_id,slot,content,alt) VALUES($1,1,decode('89504e47','hex'),'fixture')",due)
+ tx,e:=socialTx(ctx,db);if e!=nil{t.Fatal(e)};if _,e=tx.ExecContext(ctx,"UPDATE shutterbud.posts SET state='published',scheduled_at=NULL,published_at=clock_timestamp() WHERE id=$1",due);e!=nil{t.Fatal(e)};tx.Rollback()
+ if count("SELECT count(*) FROM shutterbud.posts WHERE id=$1 AND state='scheduled'",due)!=1{t.Fatal("lost scheduled item")}
+ if e=RunDue(ctx,db);e!=nil{t.Fatal(e)};if e=RunDue(ctx,db);e!=nil{t.Fatal(e)}
+ if count("SELECT count(*) FROM shutterbud.posts WHERE id=$1 AND state='published' AND revision=2",due)!=1{t.Fatal("scheduler restart/replay")}
+ t.Log("SB20 bounded gallery, concurrent feed/publication, authorization, snapshot and scheduler recovery PASS")
+}
+func TestSB20RestoredDatabase(t *testing.T){
+ ctx:=context.Background();admin,db:=sb20DB(t)
+ var posts,commands,galleries int
+ if e:=admin.QueryRow("SELECT (SELECT count(*) FROM shutterbud.posts),(SELECT count(*) FROM shutterbud.publication_commands),(SELECT count(*) FROM shutterbud.gallery_posts)").Scan(&posts,&commands,&galleries);e!=nil{t.Fatal(e)}
+ if posts!=1213||commands!=24||galleries!=100{t.Fatalf("restored durable counts %d %d %d",posts,commands,galleries)}
+ h:=&Handler{db:db};p,e:=h.feed(ctx,sb20ID(2),"latest","","",25);if e!=nil||len(p.Items)!=25{t.Fatal("restored feed unavailable",e)}
+ if _,e=db.Exec("DELETE FROM shutterbud.publication_commands");e==nil{t.Fatal("restore widened grants")}
+ t.Log("SB20 restored runtime, durable publication ledger, media and gallery inventory PASS")
+}

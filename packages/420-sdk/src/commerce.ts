@@ -116,7 +116,7 @@ export function createCommerceSdk420(input: {
     categories: () => read<{ items: { category_id: string; slug: string; parent_id: string | null; sort_order: number }[]; authoritative: false }>('/v1/categories'),
     availability: (productId: string) => read<{ listingId: string; revision: number; available: string; reservationRequired: true; authority: 'Market.InventoryReservation420'; provenance: { chainId: string; blockHash: string; blockNumber: number; finalized: true } }>(`/v1/products/${objectId(productId)}/availability`),
     createStore: (merchantId: string, slug: string) => signed<CommerceStore420>('POST', '/v1/merchant/storefronts', { merchantId, slug }),
-    merchantIdentity: (merchantId: string) => { if (!/^0x[0-9a-f]{64}$/.test(merchantId)) throw new CommerceApiError420('invalid_id', 0); return signed<{registered: boolean; merchant: Record<string, unknown>; store: Record<string, unknown> | null}>('GET', `/v1/merchant/identity/${merchantId}`); },
+    merchantIdentity: (merchantId: string) => { if (!/^0x[0-9a-f]{64}$/.test(merchantId)) throw new CommerceApiError420('invalid_id', 0); return signed<{registered: boolean; merchant: Record<string, unknown>; store: Record<string, unknown> | null; display?: {identity:{status:string};names:{status:string}} | null}>('GET', `/v1/merchant/identity/${merchantId}`); },
     registrationPlan: async (change: {merchantId: string; profileId: string; metadataHash: string; payout: string}) => {
       const plan = await signed<CommerceTransactionPlan420>('POST', '/v1/merchant/registration', change);
       return chainPlan(plan, 'MerchantRegistry420', 'register', [change.merchantId, change.profileId, change.metadataHash, change.payout.toLowerCase()]);

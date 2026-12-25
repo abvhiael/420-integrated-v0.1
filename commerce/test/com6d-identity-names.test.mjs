@@ -64,3 +64,11 @@ test('COM-6D merchant integration preserves mandatory Pay controller authority',
  assert.equal(display.identity.status,'CREDENTIAL_VALID');
  await assert.rejects(()=>f.service.merchantIntegrations(attacker.address,store.store_id),e=>e.code==='forbidden');
 });
+
+test('HSM-R07 zero profile and transferred controller cannot inherit identity or name credentials',async()=>{
+ const f=fixture();
+ for(const merchant of [{profileId:zero,controller:f.controller},{profileId:f.profileId,controller:attacker.address}]){
+  const result=await optionalMerchantDisplay(f.config,ctx(f),merchant);
+  assert.equal(result.identity.status,'NOT_VERIFIED');assert.equal(result.names.status,'NOT_VERIFIED');assert.equal(result.identity.authorizesPayout,false);
+ }
+});

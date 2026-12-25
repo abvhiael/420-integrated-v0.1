@@ -47,7 +47,7 @@ export class CommerceService {
     const registered=wallet(merchant.controller)!=='0x0000000000000000000000000000000000000000';
     requireThat(!registered || wallet(merchant.controller)===actor,'forbidden',403);
     const store=registered?this.db.get('SELECT * FROM stores WHERE merchant_id=?',merchantId):null;
-    let display=null;
+    let display=registered?{identity:{status:'NOT_VERIFIED',authority:'420Identity/420Verify',authorizesMerchantActions:false,authorizesPayout:false},names:{status:'NOT_VERIFIED',authority:'420Names',authorizesMerchantActions:false}}:null;
     if(registered&&source.merchantDisplay){
       try{display=await source.merchantDisplay(merchant);}catch{display={identity:{status:'UNAVAILABLE',authority:'420Identity/420Verify',authorizesMerchantActions:false,authorizesPayout:false},names:{status:'UNAVAILABLE',authority:'420Names',authorizesMerchantActions:false}};}
     }
@@ -201,8 +201,8 @@ export class CommerceService {
   async product(actor,storeId,input) {
     keys(input,['id','version','sku','description','media','category','listingId','revision','publishState']); text(input.sku,80); requireThat(input.sku.length>0,'empty_sku'); text(input.description,8000); requireThat(['draft','published'].includes(input.publishState),'invalid_publish_state');
     const existing=input.id?this.db.get('SELECT publish_state,version FROM products WHERE store_id=? AND product_id=?',storeId,objectID(input.id)):null;
-    if(input.id)requireThat(existing&&existing.version===version(input.version),'version_conflict',409);
     const {source,merchant}=await this.access(actor,storeId,input.publishState==='published'||existing?.publish_state==='published' ? 'publish':'catalogue');
+    if(input.id)requireThat(existing&&existing.version===version(input.version),'version_conflict',409);
     if(input.category) requireThat(this.db.get('SELECT 1 FROM store_categories WHERE category_id=? AND store_id=?',objectID(input.category),storeId),'category_tenant',403);
     const {metadataHash,manifest}=this.metadata(storeId,input);
     if(input.listingId) bytes32(input.listingId); if(input.revision) integer(input.revision,1,2**32-1);

@@ -1,0 +1,31 @@
+{
+  "run": 51738672735,
+  "job": 159944221212,
+  "artifact": 17830687485,
+  "source": "f43c80d3acadb455a53583d6f848e884bf5bcce4",
+  "conclusion": "success",
+  "zipBytes": 17140,
+  "zipSHA256": "de773b139d7d5acbcdcf6b44156bae965032eacc41afe6d72871331a4f1d167d",
+  "zipBlob": "2eee44450e9f9449c9f1b6d430721d8baad2ae0e",
+  "members": [
+    "ARTWORK.json",
+    "RUN-ID",
+    "SHA256SUMS",
+    "SOURCE-SHA",
+    "build.log",
+    "catalogue.log",
+    "foundation.log",
+    "install.log",
+    "publication.log"
+  ],
+  "checksums": {
+    "ARTWORK.json": "910391d3bec951b03f0030a785fe4031d0e94c453bd7d1c7d2a19f894624a680",
+    "RUN-ID": "916c2cb8daff2353aa67af61ee9ffed322c1e317f43f08dbf19e2077a18b9de5",
+    "SOURCE-SHA": "a778fdd579c2f09046e5ffa053548505865090579304a6bfbe3319fd26700580",
+    "build.log": "bf655853d4a3a0bef7d321b72e28448a9ad1f3f66d72f1d5281b152eae489662",
+    "catalogue.log": "27cbc775141032e3d3a8604a66f0ef7cb61e8282304fd7fa05c49f1d19d23498",
+    "foundation.log": "4936415d9aab5fa0ab152ec3efaf62b9d918607cc35cb390547b383380859329",
+    "install.log": "b8dd0bd185a52b693b0f01c94bb8b271ce15c92c5590125062e47dde7caf32c5",
+    "publication.log": "2135af33a43a1047b5ee79388126a62e3e6e41cb97f19fc1abe793a4731d0c70"
+  }
+}

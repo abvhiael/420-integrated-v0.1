@@ -1,11 +1,28 @@
 # PT-01 — Potopoly artwork inventory and publication integrity
 
-Status: implementation committed; qualification outstanding; not merged or deployed.
+Status: QUALIFIED AND CLOSED (2026-12-25, effective on main merge). Artwork and publication only. Potopoly remains a planned catalogue game.
 
-Original inventory: ab130183c25fba9aa6921e44d7b0a6ecea743a4f. The 187 PNGs include board, wallpaper, logo, 16 tokens, 32 faces and back per deck, 29 numbered deeds (23 properties, four networks, two utilities), six denominations (1, 5, 10, 25, 100, 500), two buildings, 11 characters, two dice previews, six markers, 16 buttons, 15 decorations, 10 icons and five play aids.
+## Acceptance register
 
-Corrective commit ea14374b00add381177e868c4c16e8cbf84e0d59 replaces all 29 deeds, with original heading, illustration and pricing panels on uniform transparent 300 × 400 canvases. Independent repository tree readback matches all 187 pins and lengths, including 29 corrected deed blobs. All six currency images visually match their filename and denomination in both numbers and words. [Repository inventory readback](../../qualification/pt01/repository-inventory.json).
+| ID | Qualification | Result |
+|---|---|---|
+| PT-01.1–2 | 29 corrected property, distribution and utility deeds committed; exact repository blobs | PASS |
+| PT-01.3 | 187/187 PNGs decoded; pinned names, lengths, blobs and inventory | PASS |
+| PT-01.4 | 16 player token identities, 512 × 512 canvases, foreground bounds and alpha | PASS |
+| PT-01.5 | 32 Good Karma and 32 High Risk faces and both backs | PASS |
+| PT-01.6 | 1, 5, 10, 25, 100 and 500 denominations, visual and programmatic | PASS |
+| PT-01.7–8 | Two buildings, eleven characters, six markers, two dice previews, 16 buttons, 15 decorations, ten icons and five play aids | PASS |
+| PT-01.9–10 | Transparent approved logo, board and wallpaper | PASS |
+| PT-01.11–13 | Isolated publication, actual frontend build/static verification and 181/181 independent dist SHA-256 comparisons | PASS |
+| PT-01.14–15 | Permanent original/corrective archival; independent remote-byte readback of all 29 members | PASS |
+| PT-01.16 | Acceptance and canonical roadmaps reconciled | PASS |
+| PT-01.17–18 | Integration and formal closure | Effective only upon successful main merge |
 
-Runtime allowlist: 181 assets, 104271076 bytes. Six composite/sample/preview assets remain source-only. No gameplay, authentication, payment or economic changes. Existing frontend budgets remain unchanged; PT-01 has separately pinned artwork and registry budgets.
+## Provenance and evidence
 
-The candidate incorporates main a159c20c8ccd1c09f89af2fab1fb98a393525064, preserving newer 500 online publication changes. Remaining: full PNG decode/transparency/crop qualification; isolated art publication, full frontend build and static publication verification; evidence archive and readback; roadmap reconciliation, scoped CI controls and merge.
+- Original failed artwork/archival [run #51849408574](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51849408574); [permanent original evidence](../../qualification/pt01/run-51849408574/), five checksums independently verified. Original failures retained.
+- Logo and log recovery [run #51851241061](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51851241061) committed both corrections at `1efc2e5cfe629b064b6ca501fa73a0433f3ce02b`; archive readback path failed subsequently, not the artwork. Corrected logo blob `8e2eb1e54e3ade35d02b1a253eff427ffa5a28f1`; RGB and zero-alpha mask unchanged, maximum alpha normalized from 254 to 255.
+- [Successful run #51851932818](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51851932818): 2/2 jobs passed, exact qualified implementation `246c7e147c17716c7e9fe83c48e44aa3b36158cc`, [permanent corrective evidence](../../qualification/pt01/run-51851932818/), archive commit `7763e1fc2420288b304c7555d7ebd3d7a3118cbe`. All 24 checksummed corrective members independently read back from GitHub and hashed, including visual sheets. Original plus corrective: 29/29.
+- [Repository inventory](../../qualification/pt01/repository-inventory.json) and [visual token/currency review](../../qualification/pt01/visual-token-currency-review.json) retain original independently verified identities. The final isolated and publication JSON records supersede the pre-logo-correction inventory totals.
+
+Source inventory 187, runtime allowlist 181, actual static artwork 104,869,902 bytes. Six source-only reference/preview files excluded. Historical budgets retained; artwork and registry separately accounted for. Latest main `0bc1245e397834fb4e9032cb707b0fc1eb8319bf` includes FH-06's independently qualified Canadian 500 changes. Its two shared verifier line changes (FH module allocation and shared UI growth) compose exactly with the PT-01 delta; all other PT-01 implementation blobs and retained evidence are unchanged. No combined full-build rerun is claimed. Exact integration scope is recorded in [integration receipt](../../qualification/pt01/INTEGRATION.json). No unrelated CI rerun, gameplay activation, live deployment, wallet, economic or backend qualification is claimed.

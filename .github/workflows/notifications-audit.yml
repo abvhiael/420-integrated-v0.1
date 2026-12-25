@@ -22,7 +22,14 @@ permissions:
   contents: read
 
 jobs:
+  hsm-r11-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r11-shared-services') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R11:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r11-closeout-scope.yml
   notifications:
+    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && ((true))
+    needs: [hsm-r11-scope]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout exact qualification head

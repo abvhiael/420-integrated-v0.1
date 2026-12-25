@@ -7,6 +7,7 @@ import { ProjectionWorker } from './worker.mjs';
 import { CommerceService } from './service.mjs';
 import { commerceServer } from './http.mjs';
 import {ExternalProjections} from './external-projections.mjs';
+import {CommerceAdmission,SharedServices} from './shared-services.mjs';
 
 process.umask(0o077);
 const manifest=readFileSync(process.env.COMMERCE_MANIFEST_FILE);
@@ -18,7 +19,9 @@ const deliveryKey=Buffer.from(process.env.COMMERCE_DELIVERY_KEY_HEX,'hex');
 const db=new Database(process.env.COMMERCE_DB_FILE),authority=new RpcAuthority(config);
 const projection=new Projection(db,authority,{...config,contracts:config.contracts}),worker=new ProjectionWorker(projection,authority,config);
 const externalProjections=new ExternalProjections(projection,config);
-const service=new CommerceService(db,authority,projection,{chainId:config.chainId,deliveryKey,externalProjections});
+const admission=new CommerceAdmission(config,{credential:process.env.COMMERCE_COMPLIANCE_TOKEN??''});
+const sharedServices=new SharedServices(config,{notificationsCredential:process.env.COMMERCE_NOTIFICATIONS_TOKEN??''});
+const service=new CommerceService(db,authority,projection,{chainId:config.chainId,deliveryKey,externalProjections,admission,sharedServices});
 service.reconcileTaxonomy(config.globalTaxonomy??[]);
 const auth=new RequestAuth(db,{origin:config.origin,chainId:config.chainId,verifyContractSignature:(...args)=>authority.verifyContractSignature(...args)});
 const server=commerceServer(service,auth,{origin:config.origin});

@@ -6,6 +6,7 @@ import (
  "net/http"
  "net/http/httptest"
  "strings"
+ "sync/atomic"
  "testing"
  "time"
 )
@@ -65,4 +66,17 @@ func TestIndependentDeliveryAuthorityRejectsInsecureOrMissingConfiguration(t *te
  if _,err:=NewHTTPDeliveryAuthority("https://example.com/root",strings.Repeat("s",64),nil);err==nil{
   t.Fatal("unapproved authority path accepted")
  }
+}
+
+func TestIndependentHTTPSDeliveryAuthorityCommerceScope(t *testing.T){
+ d:=testDelivery();d.Tenant="420commerce";d.Event.Schema="420commerce-notification-v1";d.Event.Kind="OrderCreated";d.Event.Game="commerce-market"
+ token:=strings.Repeat("z",64);var wrong atomic.Bool
+ server:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+  var body struct{Principal DeliveryPrincipal `json:"principal"`;Delivery DeliverySubmit `json:"delivery"`};if json.NewDecoder(r.Body).Decode(&body)!=nil||body.Principal.Tenant!="420commerce"||body.Principal.ServiceID!="commerce-worker"||body.Delivery!=d||r.Header.Get("Authorization")!="Bearer "+token{http.Error(w,"denied",403);return}
+  service:=body.Principal.ServiceID;if wrong.Load(){service="bet-worker"};w.Header().Set("Content-Type","application/json");_ =json.NewEncoder(w).Encode(scopedApproval{Approved:true,Tenant:d.Tenant,UserID:d.UserID,SubscriptionID:d.SubscriptionID,Recipient:d.Recipient,PolicyVersion:d.PolicyVersion,EventID:d.Event.EventID,ChainID:d.Event.ChainID,ServiceID:service})
+ }));defer server.Close();client:=server.Client();client.Timeout=3*time.Second
+ a,e:=NewHTTPDeliveryAuthority(server.URL,token,client);if e!=nil{t.Fatal(e)};p:=DeliveryPrincipal{ServiceID:"commerce-worker",Tenant:"420commerce"}
+ if v,e:=a.Consent(context.Background(),p,d);e!=nil||!v.Owner||!v.Consent{t.Fatalf("consent %v %v",v,e)}
+ if v,e:=a.Provenance(context.Background(),d);e!=nil||!v{t.Fatalf("provenance %v %v",v,e)}
+ wrong.Store(true);if v,e:=a.Provenance(context.Background(),d);e==nil||v{t.Fatal("wrong principal approved")}
 }

@@ -1,0 +1,45 @@
+name: HSM-R11 evidence-only archival and independent readback
+on:
+  push:
+    branches: ['implementation/hsm-r11-shared-services']
+    paths: ['.github/workflows/hsm-r11-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Archive retained evidence and record trigger inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          git diff --exit-code d472bd2dff2845e207ee65886c4656b01847941d HEAD -- commerce/src commerce/web packages/420-sdk contracts notifications commerce/sql
+          python3 -m py_compile scripts/commerce/verify-hsm-r11-closeout.py
+          python3 scripts/commerce/archive-hsm-r11.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/hsm-r11
+          git add docs/commerce/HSM-ACCEPTANCE.json docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md
+          git commit -m 'HSM-R11: archive exact qualification and reconcile acceptance'
+          python3 scripts/commerce/verify-hsm-r11-closeout.py --archive-only
+          git push origin HEAD:refs/heads/implementation/hsm-r11-shared-services
+      - name: Independent repository evidence readback
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/implementation/hsm-r11-shared-services
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          tmp="$(mktemp -d)"
+          git archive FETCH_HEAD qualification/hsm-r11 | tar -xf - -C "$tmp"
+          (cd "$tmp/qualification/hsm-r11" && sha256sum -c SHA256SUMS)
+          git checkout --detach FETCH_HEAD
+          python3 scripts/commerce/verify-hsm-r11-closeout.py --archive-only
+          echo 'Independent HSM-R11 archive and acceptance readback PASS'

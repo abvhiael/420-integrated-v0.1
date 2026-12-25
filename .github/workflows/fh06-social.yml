@@ -1,0 +1,203 @@
+name: FH-06 corrective Chromium lobby synchronization
+on:
+  push:
+    branches: [implementation/fh-06-social]
+    paths: ['.github/workflows/fh06-social.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fh06-social
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fh06
+          POSTGRES_PASSWORD: fh06_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U fh06 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://fh06:fh06_ci@localhost:5432/account420_test?sslmode=disable
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - name: Set runner-local qualification paths
+        shell: bash
+        run: |
+          printf 'FH06_DIST=%s/fh06-dist\nFH06_EVIDENCE=%s/fh06\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 14
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact candidate and retained FH-02 through FH-05 source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$FH06_EVIDENCE"
+          git rev-parse HEAD | tee "$FH06_EVIDENCE/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --name-only 4ecbd60d356a429e9c3dbf8bbfe64f5cc490d63a HEAD > "$FH06_EVIDENCE/CHANGED-PATHS"
+          python3 - <<'PY' | tee "$FH06_EVIDENCE/publication-scope.log"
+          import hashlib,json,os,pathlib,shutil,subprocess
+          base='4ecbd60d356a429e9c3dbf8bbfe64f5cc490d63a'
+          p=pathlib.Path('bong-goggles/web');out=pathlib.Path(os.environ['FH06_DIST'])
+          import io,zipfile
+          original='0ab8b45770d6fd53d292916cf395dde73dca0def'
+          archived='qualification/fh06/run-51849042584/'
+          evidence=pathlib.Path(os.environ['FH06_EVIDENCE'])
+          changed=set(subprocess.check_output(['git','diff','--name-only',original,'HEAD'],text=True).splitlines())
+          allowed={'bong-goggles/web/core/five-hundred-online.js','bong-goggles/web/scripts/qualify-fh06-browser.mjs','.github/workflows/fh06-social.yml'}
+          assert {n for n in changed if not n.startswith(archived)}==allowed,changed
+          raw=pathlib.Path(archived+'qualification.zip').read_bytes()
+          assert len(raw)==3974 and hashlib.sha256(raw).hexdigest()=='09d6400991ce0987ab035a7635fac709e7baa4cbbc436f169391a849c5e0c80c'
+          assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()=='69e252bed39254dc2391c4492e2e5c6d531fdd6f'
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None
+              assert z.read('SOURCE-SHA').decode().strip()==original and z.read('RUN-ID').decode().strip()=='51849042584'
+              checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./')
+                  assert hashlib.sha256(z.read(n)).hexdigest()==h
+                  checks[n]=h
+              assert len(checks)==8 and set(checks)==set(z.namelist())-{'SHA256SUMS'}
+              for line in z.read('SOURCE-CHECKSUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1)
+                  prior=subprocess.check_output(['git','show',original+':'+n])
+                  assert hashlib.sha256(prior).hexdigest()==h,n
+                  if n not in allowed:assert pathlib.Path(n).read_bytes()==prior,n
+              db=z.read('postgres.log').decode();front=z.read('frontend.log').decode()
+              assert 'FH06 LIFECYCLE PASS commands=689 hands=15 rematch=true abandonment=true chat=true contracts=true blocked=true' in db
+              assert '# tests 4' in front and '# pass 4' in front and '# fail 0' in front
+              for n in ['postgres.log','frontend.log']:(evidence/n).write_bytes(z.read(n))
+              (evidence/'RETAINED.json').write_text(json.dumps({'run':51849042584,'artifact':17872974546,'source':original,'sha256':hashlib.sha256(raw).hexdigest(),'checksums':checks,'retained':['postgres.log','frontend.log'],'correctiveScope':sorted(allowed)},indent=2)+'\n')
+          print('Retained original 689 commands, 15 hands and four frontend regression tests; all original source digests verified')
+          unchanged=['packages/fivehundred/engine.go','bong-goggles/web/core/five-hundred-engine.js','bong-goggles/web/core/five-hundred-ai.js','bong-goggles/web/core/five-hundred-art.js','bong-goggles/web/core/five-hundred-art.json','bong-goggles/web/core/five-hundred-rules.json','bong-goggles/web/core/five-hundred-table.css','bong-goggles/web/core/five-hundred-table.html','bong-goggles/web/core/five-hundred-entry.js']
+          for n in unchanged:
+              assert pathlib.Path(n).read_bytes()==subprocess.check_output(['git','show',base+':'+n]),n
+          for n in ['bong-goggles/web/core/five-hundred-table.js','packages/fivehundred/restore.go','services/bong-goggles-account-social/classic_five_hundred.go','services/bong-goggles-account-social/classic_five_hundred_bots.go','services/bong-goggles-account-social/classic_rules_framework.go','services/bong-goggles-account-social/classic_sessions_actions.go']:
+              assert pathlib.Path(n).read_bytes()==subprocess.check_output(['git','show',base+':'+n]),n
+          old=subprocess.check_output(['git','show',base+':bong-goggles/web/core/games-ui.js'])
+          assert len((p/'core/games-ui.js').read_bytes())-len(old)==543
+          manifest=json.loads((p/'core/five-hundred-art.json').read_text())
+          count=size=0
+          for n,pin in manifest['assets'].items():
+              if not pin['runtime']:continue
+              raw=(p/manifest['root']/n).read_bytes()
+              assert len(raw)==pin['bytes']
+              assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==pin['blob']
+              target=out/manifest['root']/n
+              target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+              count+=1;size+=len(raw)
+          assert count==127 and size==12962888
+          (out/'core').mkdir(parents=True,exist_ok=True)
+          for src in (p/'core').glob('five-hundred-*'):shutil.copyfile(src,out/'core'/src.name)
+          gate=(p/'scripts/qualify-web.mjs').read_text()
+          assert "'core','_headers'" in (p/'scripts/build.mjs').read_text()
+          caps={'five-hundred-table.js':48*1024,'five-hundred-online.js':32*1024,'five-hundred-online.css':4096,'five-hundred-online.html':2048,'five-hundred-social.js':8192}
+          for n,cap in caps.items():
+              assert (out/'core'/n).stat().st_size<=cap and "'core/"+n+"'" in gate
+          assert "!fhModules.has(normalize(f.path))" in gate and "+fhCodeBytes+" in gate
+          print(json.dumps({'retainedFH02':51749229130,'retainedFH03':51813620803,'retainedFH04':51819477602,'unchangedEngineAIArt':True,'retainedFH05':51827835002,'localTableUnchanged':True,'assetCount':count,'assetBytes':size,'scopedModuleBytes':{n:(out/'core'/n).stat().st_size for n in caps},'fullFrontendBuildRerun':False},indent=2))
+          PY
+          node --check bong-goggles/web/core/five-hundred-online.js
+          node --check bong-goggles/web/core/five-hundred-table.js
+          node --check bong-goggles/web/core/five-hundred-social.js
+          node --check bong-goggles/web/scripts/qualify-fh06-browser.mjs
+          while IFS= read -r path; do sha256sum "$path"; done < "$FH06_EVIDENCE/CHANGED-PATHS" > "$FH06_EVIDENCE/SOURCE-CHECKSUMS"
+      - name: Install only Chromium qualification tooling
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Authenticated Chromium chat, invitation and rematch lifecycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -tags 'account420_integration fh05_multiplayer' -count=1 -timeout=12m -v ./services/bong-goggles-account-social -run '^TestFH06AuthenticatedBrowserSocial$' | tee "$FH06_EVIDENCE/browser.log"
+          grep -F 'FH06 BROWSER PASS' "$FH06_EVIDENCE/browser.log"
+      - name: Seal evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$FH06_EVIDENCE"
+          cd "$FH06_EVIDENCE"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: fh06-social-${{ github.sha }}
+          path: ${{ runner.temp }}/fh06/
+          if-no-files-found: error
+  archive:
+    needs: qualify
+    if: always() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh06
+          sparse-checkout-cone-mode: true
+      - name: Preserve original artifact without requalification
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          dest="qualification/fh06/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$dest/qualification.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          p=pathlib.Path('qualification/fh06/run-'+os.environ['GITHUB_RUN_ID'])
+          raw=(p/'qualification.zip').read_bytes();digest=hashlib.sha256(raw).hexdigest()
+          assert digest==os.environ['ARTIFACT_DIGEST'].removeprefix('sha256:')
+          with zipfile.ZipFile(p/'qualification.zip') as z:
+              assert z.testzip() is None
+              names=set(z.namelist())
+              assert z.read('SOURCE-SHA').decode().strip()==os.environ['GITHUB_SHA']
+              assert z.read('RUN-ID').decode().strip()==os.environ['GITHUB_RUN_ID']
+              checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./')
+                  assert n in names-{'SHA256SUMS'} and n not in checks
+                  assert hashlib.sha256(z.read(n)).hexdigest()==h
+                  checks[n]=h
+              assert set(checks)==names-{'SHA256SUMS'}
+              if os.environ['QUALIFICATION_RESULT']=='success':
+                  db=z.read('postgres.log').decode()
+                  assert 'FH06 LIFECYCLE PASS' in db and 'rematch=true abandonment=true chat=true contracts=true blocked=true' in db
+                  browser=json.loads(z.read('BROWSER.json'))
+                  assert 'FH06 LOBBY SYNC PASS' in z.read('browser.log').decode()
+                  assert browser['authenticatedContexts']==2 and all(browser[k] for k in ['roomChat','storedXSSInert','draftPreserved','abandonment','invitationInbox','rematchStarted']) and not browser['errors']
+                  (p/'BROWSER.json').write_bytes(z.read('BROWSER.json'))
+              (p/'PROVENANCE.json').write_text(json.dumps({'run':int(os.environ['GITHUB_RUN_ID']),'artifact':int(os.environ['ARTIFACT_ID']),'source':os.environ['GITHUB_SHA'],'conclusion':os.environ['QUALIFICATION_RESULT'],'sha256':digest,'bytes':len(raw),'gitBlob':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),'members':sorted(names),'checksums':checks},indent=2)+'\n')
+          print('Verified',len(checks),'original internal checksums')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-06 permanently archive exact qualification evidence"
+          git push origin HEAD:implementation/fh-06-social

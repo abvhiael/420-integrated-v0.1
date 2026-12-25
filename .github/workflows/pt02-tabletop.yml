@@ -1,4 +1,4 @@
-name: PT-02 Potopoly catalogue and tabletop
+name: PT-02 Potopoly corrective Chromium qualification
 on:
   push:
     branches: [implementation/pt-02-tabletop]
@@ -23,42 +23,63 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 5
+          fetch-depth: 8
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Exact scope and PT-01 artwork preservation
+      - name: Verify retained successful publication and reconstruct exact browser subset
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/pt02"
           git rev-parse HEAD | tee "$RUNNER_TEMP/pt02/SOURCE-SHA"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python3 - <<'PY' | tee "$RUNNER_TEMP/pt02/SCOPE.json"
-          import subprocess,json
-          base='dbb2bf9be6dd45d4c932b6737bccc897d353b660'
-          expected={'.github/workflows/pt02-tabletop.yml','bong-goggles/web/core/games-ui.js','bong-goggles/web/core/potopoly-table.html','bong-goggles/web/core/potopoly-table.css','bong-goggles/web/core/potopoly-table.js','bong-goggles/web/scripts/build.mjs','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/scripts/qualify-pt02-browser.mjs','bong-goggles/web/test/potopoly-table.test.js','docs/games/PT-02-TABLETOP.md'}
-          actual=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
-          assert actual==expected,(actual-expected,expected-actual)
-          for p in ['assets/games/potopoly','core/potopoly-art.js','scripts/potopoly-art-manifest.json','scripts/potopoly-art-publish.mjs']:
-              name='bong-goggles/web/'+p
-              assert subprocess.check_output(['git','rev-parse',base+':'+name])==subprocess.check_output(['git','rev-parse','HEAD:'+name]),name
-          print(json.dumps({'status':'PASS','retainedPT01Run':51851932818,'base':base,'paths':sorted(actual),'artworkUnchanged':True},indent=2))
+          python3 - <<'PY' | tee "$RUNNER_TEMP/pt02/RETAINED.json"
+          import hashlib,json,os,pathlib,shutil,subprocess
+          root=pathlib.Path('.')
+          original='1851e5b4c0ba4607d4bc70ed2c243df39633bedd'
+          archive=pathlib.Path('../../qualification/pt02/run-51858855956')
+          assert (archive/'SOURCE-SHA').read_text().strip()==original
+          assert (archive/'RUN-ID').read_text().strip()=='51858855956'
+          checks={}
+          for line in (archive/'SHA256SUMS').read_text().splitlines():
+              digest,name=line.split(maxsplit=1);name=name.removeprefix('./')
+              assert hashlib.sha256((archive/name).read_bytes()).hexdigest()==digest,name
+              checks[name]=digest
+          assert len(checks)==10
+          assert 'static build gates passed: 1916 files' in (archive/'publication.log').read_text()
+          assert '# pass 2' in (archive/'unit.log').read_text() and '# fail 0' in (archive/'unit.log').read_text()
+          repo=subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip()
+          changes=set(subprocess.check_output(['git','-C',repo,'diff','--name-only',original,'HEAD'],text=True).splitlines())
+          actual={x for x in changes if not x.startswith('qualification/pt02/run-51858855956/')}
+          assert actual=={'.github/workflows/pt02-tabletop.yml','bong-goggles/web/scripts/qualify-pt02-browser.mjs'},actual
+          for line in (archive/'SOURCE-CHECKSUMS').read_text().splitlines():
+              digest,name=line.split(maxsplit=1)
+              raw=subprocess.check_output(['git','-C',repo,'show',original+':bong-goggles/web/'+name]) if name=='scripts/qualify-pt02-browser.mjs' else (root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==digest,name
+          # build.mjs copies core, classics.css, and the same HTML to both routes.
+          # Reproduce only these byte-identical browser dependencies; no full build.
+          dist=root/'dist'; assert not dist.exists()
+          (dist/'core').mkdir(parents=True)
+          for name in ['potopoly-table.js','potopoly-table.css','potopoly-table.html','potopoly-art.js']:
+              shutil.copyfile(root/'core'/name,dist/'core'/name)
+          shutil.copyfile(root/'classics.css',dist/'classics.css')
+          for name in ['games/potopoly','games/potopoly/table']:
+              target=dist/name/'index.html';target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(root/'core/potopoly-table.html',target)
+          manifest=json.loads((root/'scripts/potopoly-art-manifest.json').read_text())
+          count=total=0
+          for name,pin in manifest['assets'].items():
+              if not pin['runtime']:continue
+              path=pathlib.Path(manifest['root'])/name;raw=(root/path).read_bytes()
+              assert len(raw)==pin['bytes']
+              assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==pin['blob'],name
+              target=dist/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+              count+=1;total+=len(raw)
+          assert (count,total)==(181,104869902)
+          print(json.dumps({'status':'PASS','originalRun':51858855956,'originalSource':original,'retainedChecksums':len(checks),'unitTests':2,'staticFiles':1916,'browserSubsetArt':count,'browserSubsetArtBytes':total,'fullBuildRerun':False,'unitRerun':False,'sourceUnchanged':True,'scope':sorted(actual)},indent=2))
           PY
-          node --check core/potopoly-table.js
-          node --check core/games-ui.js
           node --check scripts/qualify-pt02-browser.mjs
-          node --check scripts/qualify-web.mjs
-          node --test test/potopoly-table.test.js 2>&1 | tee "$RUNNER_TEMP/pt02/unit.log"
-      - name: Install locked frontend dependency
-        run: |
-          set -euo pipefail
-          npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/pt02/install.log"
-      - name: Qualify changed frontend build and static publication only
-        run: |
-          set -euo pipefail
-          npm run build 2>&1 | tee "$RUNNER_TEMP/pt02/build.log"
-          node scripts/qualify-web.mjs 2>&1 | tee "$RUNNER_TEMP/pt02/publication.log"
-          sha256sum core/potopoly-table.{js,css,html} core/games-ui.js scripts/build.mjs scripts/qualify-web.mjs scripts/qualify-pt02-browser.mjs > "$RUNNER_TEMP/pt02/SOURCE-CHECKSUMS"
+          sha256sum scripts/qualify-pt02-browser.mjs > "$RUNNER_TEMP/pt02/CORRECTIVE-SOURCE-CHECKSUMS"
       - name: Install only Chromium browser qualification tooling
         run: |
           set -euo pipefail

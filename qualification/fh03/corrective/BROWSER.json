@@ -1,0 +1,409 @@
+{
+  "browser": "Chromium",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "ordinary": {
+        "id": "contract-10-no-trump",
+        "commands": 91,
+        "holds": 20,
+        "nominations": 2,
+        "privacy": 92,
+        "durations": [
+          1051.1999999999534,
+          1051.2999999998137,
+          1051.8000000000466,
+          1052.1999999999534,
+          1051.7000000001863,
+          1051,
+          1051.3000000000466,
+          1050.8999999999069,
+          1051.8000000000466,
+          1050.0999999998603,
+          1049.1999999999534,
+          1053.1000000000931,
+          1052.3999999999069,
+          1051.6999999999534,
+          1051.5,
+          1052,
+          1051.5999999998603,
+          1052,
+          1051.5999999998603,
+          1050.3000000000466
+        ],
+        "phases": [
+          "bidding",
+          "kitty-discard",
+          "playing",
+          "hand-complete",
+          "match-complete"
+        ],
+        "scores": [
+          0,
+          1040
+        ]
+      },
+      "nullo": {
+        "id": "nullo-success",
+        "commands": 36,
+        "holds": 10,
+        "nominations": 0,
+        "privacy": 37,
+        "durations": [
+          1051.6999999999534,
+          1051.8000000000466,
+          1051.9000000001397,
+          1052,
+          1050.9000000001397,
+          1051.8999999999069,
+          1051.5,
+          1051.1999999999534,
+          1051.3000000000466,
+          1050.1999999999534
+        ],
+        "phases": [
+          "bidding",
+          "nullo-exchange",
+          "nullo-discard",
+          "playing",
+          "hand-complete"
+        ],
+        "scores": [
+          0,
+          500
+        ]
+      },
+      "phases": [
+        "bidding",
+        "kitty-discard",
+        "playing",
+        "hand-complete",
+        "match-complete",
+        "nullo-exchange",
+        "nullo-discard"
+      ],
+      "settings": "retained from original run",
+      "privacy": true,
+      "artwork": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "ordinary": {
+        "id": "contract-10-no-trump",
+        "commands": 91,
+        "holds": 20,
+        "nominations": 2,
+        "privacy": 92,
+        "durations": [
+          1051.3000000000466,
+          1051.8999999999069,
+          1051.5999999998603,
+          1051.8999999999069,
+          1051.8999999999069,
+          1051.8999999999069,
+          1051.8999999999069,
+          1051.9000000001397,
+          1051.8000000000466,
+          1050.5,
+          1051.8999999999069,
+          1051.6999999999534,
+          1053,
+          1052,
+          1054.6999999999534,
+          1051.8000000000466,
+          1051.7000000001863,
+          1052,
+          1052.5,
+          1050.6999999999534
+        ],
+        "phases": [
+          "bidding",
+          "kitty-discard",
+          "playing",
+          "hand-complete",
+          "match-complete"
+        ],
+        "scores": [
+          0,
+          1040
+        ]
+      },
+      "nullo": {
+        "id": "nullo-success",
+        "commands": 36,
+        "holds": 10,
+        "nominations": 0,
+        "privacy": 37,
+        "durations": [
+          1051.6000000000931,
+          1051.1999999997206,
+          1051.6999999997206,
+          1051.6999999997206,
+          1051.8999999999069,
+          1051.7000000001863,
+          1051.7999999998137,
+          1051.3999999999069,
+          1051.5,
+          1050
+        ],
+        "phases": [
+          "bidding",
+          "nullo-exchange",
+          "nullo-discard",
+          "playing",
+          "hand-complete"
+        ],
+        "scores": [
+          0,
+          500
+        ]
+      },
+      "phases": [
+        "bidding",
+        "kitty-discard",
+        "playing",
+        "hand-complete",
+        "match-complete",
+        "nullo-exchange",
+        "nullo-discard"
+      ],
+      "settings": true,
+      "privacy": true,
+      "artwork": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "ordinary": {
+        "id": "contract-10-no-trump",
+        "commands": 91,
+        "holds": 20,
+        "nominations": 2,
+        "privacy": 92,
+        "durations": [
+          1051.7999999998137,
+          1051.7999999998137,
+          1051.7999999998137,
+          1051.8999999999069,
+          1052,
+          1051.2999999998137,
+          1051.2000000001863,
+          1051.2999999998137,
+          1051.7000000001863,
+          1050.5999999996275,
+          1051.7999999998137,
+          1051.8999999999069,
+          1052,
+          1051.8999999999069,
+          1051.8000000002794,
+          1051.5,
+          1052,
+          1051.8999999999069,
+          1052.1000000000931,
+          1050.5
+        ],
+        "phases": [
+          "bidding",
+          "kitty-discard",
+          "playing",
+          "hand-complete",
+          "match-complete"
+        ],
+        "scores": [
+          0,
+          1040
+        ]
+      },
+      "nullo": {
+        "id": "nullo-success",
+        "commands": 36,
+        "holds": 10,
+        "nominations": 0,
+        "privacy": 37,
+        "durations": [
+          1051.8000000002794,
+          1051.6000000000931,
+          1051.8999999999069,
+          1050.6999999997206,
+          1051.7999999998137,
+          1051.7999999998137,
+          1051.9000000003725,
+          1051.2999999998137,
+          1051.5999999996275,
+          1050
+        ],
+        "phases": [
+          "bidding",
+          "nullo-exchange",
+          "nullo-discard",
+          "playing",
+          "hand-complete"
+        ],
+        "scores": [
+          0,
+          500
+        ]
+      },
+      "phases": [
+        "bidding",
+        "kitty-discard",
+        "playing",
+        "hand-complete",
+        "match-complete",
+        "nullo-exchange",
+        "nullo-discard"
+      ],
+      "settings": true,
+      "privacy": true,
+      "artwork": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "ordinary": {
+        "id": "contract-10-no-trump",
+        "commands": 91,
+        "holds": 20,
+        "nominations": 2,
+        "privacy": 92,
+        "durations": [
+          1051.8999999999069,
+          1051.7999999998137,
+          1051.8999999999069,
+          1051.9000000003725,
+          1051.8000000002794,
+          1051.8999999999069,
+          1052,
+          1052.1000000000931,
+          1051.6999999997206,
+          1050.1000000000931,
+          1053.2000000001863,
+          1051.9000000003725,
+          1053,
+          1052.1999999997206,
+          1052.1000000000931,
+          1051.6000000000931,
+          1052.1000000000931,
+          1052.1000000000931,
+          1051.5,
+          1050
+        ],
+        "phases": [
+          "bidding",
+          "kitty-discard",
+          "playing",
+          "hand-complete",
+          "match-complete"
+        ],
+        "scores": [
+          0,
+          1040
+        ]
+      },
+      "nullo": {
+        "id": "nullo-success",
+        "commands": 36,
+        "holds": 10,
+        "nominations": 0,
+        "privacy": 37,
+        "durations": [
+          1051,
+          1051.8999999999069,
+          1052,
+          1051.8999999999069,
+          1051.7999999998137,
+          1052.7000000001863,
+          1048.2999999998137,
+          1051.1999999997206,
+          1051.3999999999069,
+          1050.0999999996275
+        ],
+        "phases": [
+          "bidding",
+          "nullo-exchange",
+          "nullo-discard",
+          "playing",
+          "hand-complete"
+        ],
+        "scores": [
+          0,
+          500
+        ]
+      },
+      "phases": [
+        "bidding",
+        "kitty-discard",
+        "playing",
+        "hand-complete",
+        "match-complete",
+        "nullo-exchange",
+        "nullo-discard"
+      ],
+      "settings": true,
+      "privacy": true,
+      "artwork": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "case": "all-pass",
+      "id": "contract-6-spades",
+      "commands": 49,
+      "holds": 10,
+      "nominations": 0,
+      "privacy": 50,
+      "durations": [
+        1051.7000000001863,
+        1051.5,
+        1051.8999999999069,
+        1051.8999999999069,
+        1051.8999999999069,
+        1052.7999999998137,
+        1051.8000000002794,
+        1052,
+        1051.5,
+        1050.5
+      ],
+      "phases": [
+        "bidding",
+        "kitty-discard",
+        "playing",
+        "hand-complete"
+      ],
+      "scores": [
+        0,
+        40
+      ]
+    },
+    {
+      "case": "nullo-failure",
+      "id": "nullo-failure",
+      "commands": 9,
+      "holds": 1,
+      "nominations": 0,
+      "privacy": 10,
+      "durations": [
+        1050.3999999999069
+      ],
+      "phases": [
+        "bidding",
+        "nullo-exchange",
+        "nullo-discard",
+        "playing",
+        "hand-complete"
+      ],
+      "scores": [
+        500,
+        0
+      ]
+    }
+  ]
+}

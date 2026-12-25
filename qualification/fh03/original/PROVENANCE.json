@@ -1,0 +1,42 @@
+{
+  "run": 51752042096,
+  "artifact": 17835786592,
+  "source": "538cfa3529f23a4c9cb8c1d8910a9dc969dae464",
+  "conclusion": "failure",
+  "sha256": "5a3d8a672ecbca2ef0cc4f3c5db127c44b9a55f5d9ffffde1a4a304d05a1b943",
+  "bytes": 1374584,
+  "gitBlob": "7eaf91aa00cdad87b1f86e8b37f1db35fa55e951",
+  "members": [
+    "1440-contract-10-no-trump-bidding.jpg",
+    "1440-contract-10-no-trump-completed-trick.jpg",
+    "1440-contract-10-no-trump-hand-complete.jpg",
+    "1440-contract-10-no-trump-kitty-discard.jpg",
+    "1440-contract-10-no-trump-playing.jpg",
+    "1440-rules-fr.jpg",
+    "1440-secure-boot.jpg",
+    "RUN-ID",
+    "SHA256SUMS",
+    "SOURCE-CHECKSUMS",
+    "SOURCE-SHA",
+    "browser.log",
+    "build.log",
+    "publication.log",
+    "published-identity.log"
+  ],
+  "checksums": {
+    "1440-contract-10-no-trump-bidding.jpg": "9e35f12016ec761dd20df45d3ec64faaed528a1d1992afafbc27a59c24d4268d",
+    "1440-contract-10-no-trump-completed-trick.jpg": "b5d57b91250d4f125baa5e0f58673c1ff5ebedce673746b59ea5f84cfb68f5ad",
+    "1440-contract-10-no-trump-hand-complete.jpg": "0b0b3e4f2d34a8d161d516f2a509ed63d8a4a36e0d10955563857aa924c13a83",
+    "1440-contract-10-no-trump-kitty-discard.jpg": "77a4b73d90f0db7ed3c7be8255e439a7a328a888a269bc44be16a4e429c77900",
+    "1440-contract-10-no-trump-playing.jpg": "f1d76caf20f9b42a9653b2a6fb2f42d91a1a2651132b470e48fd0009d3849a56",
+    "1440-rules-fr.jpg": "b5331c2821c71bf7c98cbf8ab5423d197b09a60da8a9a3b7d576017f45e482c9",
+    "1440-secure-boot.jpg": "b9a8b66aa597b383fea879b3075cea39b6d756d947f97dec8856c925acf66d40",
+    "RUN-ID": "c2ec597d71da43b1812f948ccbc2f66b00625ace16b47f876b57399a650c10b3",
+    "SOURCE-CHECKSUMS": "0a0a7dfd648bc8182c8020483250ef19f34e5d85f96cd435e7ca991bfd6873fc",
+    "SOURCE-SHA": "de219ff63cf5686975cbf58732f6ee6a18c50e1d94c9943c6b03860e4e075409",
+    "browser.log": "83f4137da72f02ad5c147429eb1cda6aee474a27bb5335ab3c198fd13f5c4866",
+    "build.log": "bf655853d4a3a0bef7d321b72e28448a9ad1f3f66d72f1d5281b152eae489662",
+    "publication.log": "43d6f1102abaa60d0cdec260d4703a9e0840bbc9d4a59aba6980af2a9da50bc1",
+    "published-identity.log": "9681148ec7443b3dc70368c5b20a9fe6ddc4b4d6ad04371455c5c540a0db849c"
+  }
+}

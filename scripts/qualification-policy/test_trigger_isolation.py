@@ -37,6 +37,15 @@ class WorkflowIsolationTests(unittest.TestCase):
         for altered in (new.replace("echo retained","echo omitted"),new.replace("needs.sb17-scope.outputs.isolated != 'true'","needs.sb17-scope.outputs.isolated != 'false'"),old):
             with self.assertRaises(ValueError):
                 module.check(new,altered,"explorer-exp-1-9.yml")
+    def test_exp19_exact_r09_gate_keeps_previous_gates_and_full_job(self):
+        old = "name: Explorer\non:\n  workflow_dispatch:\n" + module.EXP19_PUSH + "\njobs:\n" + module.EXP19_SB17_GATE + "    runs-on: ubuntu-latest\n    steps:\n      - run: echo retained\n"
+        new = old.replace(module.EXP19_SB17_GATE, module.EXP19_HSM_R09_GATE)
+        self.assertNotEqual(old,new)
+        self.assertTrue(module.check(old,new,"explorer-exp-1-9.yml"))
+        self.assertTrue(module.check(new,new,"explorer-exp-1-9.yml"))
+        for altered in (old,new.replace("echo retained","echo omitted"),new.replace("needs.hsm-r09-scope.outputs.isolated != 'true'","needs.hsm-r09-scope.outputs.isolated != 'false'"),new.replace("needs.sb17-scope.outputs.isolated != 'true'","needs.sb17-scope.outputs.isolated != 'false'"),new.replace("implementation/hsm-r09-merchant-operations","implementation/anything")):
+            with self.assertRaises(ValueError):
+                module.check(new,altered,"explorer-exp-1-9.yml")
     def test_header_change_fails(self):
         with self.assertRaisesRegex(ValueError,"header"):
             module.check(BASE,GOOD.replace("name: expensive","name: unrelated"),"synthetic")

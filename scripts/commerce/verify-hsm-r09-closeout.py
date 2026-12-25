@@ -98,7 +98,7 @@ def verify_scope():
     assert git('rev-parse','HEAD')==head
     git('merge-base','--is-ancestor',CANDIDATE,head)
     anchor=git('merge-base',base,head) if event=='pull_request' else base
-    protected=['commerce','packages/420-sdk','scripts/commerce','docs/commerce','contracts/src/market','contracts/src/pay','contracts/src/interfaces','contracts/src/system','contracts/src/libraries','contracts/foundry.toml']
+    protected=['scripts/qualification-policy','commerce','packages/420-sdk','scripts/commerce','docs/commerce','contracts/src/market','contracts/src/pay','contracts/src/interfaces','contracts/src/system','contracts/src/libraries','contracts/foundry.toml']
     git('diff','--exit-code',BASELINE,base,'--',*protected)
     changed=set(git('diff','--name-only',anchor,head).splitlines())
     original=set(git('diff','--name-only',BASELINE,CANDIDATE).splitlines())
@@ -106,6 +106,9 @@ def verify_scope():
     assert all(re.fullmatch(r'[\w-]+',n) for n in owners)
     owner_paths={'.github/workflows/'+n+'.yml' for n in owners}
     admin={'scripts/commerce/archive-hsm-r09.py','scripts/commerce/verify-hsm-r09-closeout.py','scripts/commerce/hsm-r09-scope-owners.json','commerce/qualification/hsm-r09-ci-impact.py','.github/workflows/hsm-r09-closeout-scope.yml','.github/workflows/hsm-r09-archive.yml','docs/commerce/HSM-ACCEPTANCE.json','docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md'}
+    policy_pins={"scripts/qualification-policy/verify-trigger-isolation.py":"ed05f49cd6f88b162c604fd4f0785da6b32b4e4d","scripts/qualification-policy/test_trigger_isolation.py":"7b2a7fff36c95d19037ecc3f3bb1cc0411410f5a"}
+    admin.update(policy_pins)
+    for path,blob in policy_pins.items():assert git('rev-parse',head+':'+path)==blob,path
     assert original<=changed and all(p in original|admin|owner_paths or p.startswith('qualification/hsm-r09/') for p in changed)
     for p in original:git('diff','--exit-code',CANDIDATE,head,'--',p)
     for p in owner_paths:

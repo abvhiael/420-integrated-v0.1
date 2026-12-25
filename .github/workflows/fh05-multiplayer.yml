@@ -24,12 +24,14 @@ jobs:
         options: --health-cmd "pg_isready -U fh05 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       ACCOUNT420_TEST_DSN: postgres://fh05:fh05_ci@localhost:5432/account420_test?sslmode=disable
-      FH05_DIST: ${{ runner.temp }}/fh05-dist
-      FH05_EVIDENCE: ${{ runner.temp }}/fh05
     outputs:
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
       artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
     steps:
+      - name: Set runner-local qualification paths
+        shell: bash
+        run: |
+          printf 'FH05_DIST=%s/fh05-dist\nFH05_EVIDENCE=%s/fh05\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           persist-credentials: false

@@ -3,6 +3,10 @@
 package shutterbud
 
 import (
+ "bytes"
+ "image"
+ "image/color"
+ "image/png"
  "context"
  "database/sql"
  "encoding/json"
@@ -77,11 +81,15 @@ func TestSB20ActualPerformanceRecovery(t *testing.T){
  if e=h.PurgeExperience(ctx);e!=nil{t.Fatal(e)};if count("SELECT count(*) FROM shutterbud.feed_snapshots WHERE subject=$1",owner)!=0{t.Fatal("expired snapshots retained")}
  // Crash/rollback leaves due work durable. The restarted scheduler processes
  // the item once; failed publication is not manufactured as success.
+ poison:=sb20ID(40001);exec("INSERT INTO shutterbud.posts(id,owner,state,audience,scheduled_at) VALUES($1,$2,'scheduled','public',clock_timestamp()-interval '2 minutes')",poison,owner)
  due:=sb20ID(40000);exec("INSERT INTO shutterbud.posts(id,owner,state,audience,scheduled_at) VALUES($1,$2,'scheduled','public',clock_timestamp()-interval '1 minute')",due,owner)
- exec("INSERT INTO shutterbud.post_images(post_id,slot,content,alt) VALUES($1,1,decode('89504e47','hex'),'fixture')",due)
+ var photo bytes.Buffer;im:=image.NewRGBA(image.Rect(0,0,64,64));im.Set(0,0,color.RGBA{R:128,A:255});if e:=png.Encode(&photo,im);e!=nil{t.Fatal(e)}
+ exec("INSERT INTO shutterbud.post_images(post_id,slot,content,alt,original_sha256,normalized_sha256) VALUES($1,1,$2,'fixture',$3,$3)",due,photo.Bytes(),digestVisual(photo.Bytes()))
  tx,e:=socialTx(ctx,db);if e!=nil{t.Fatal(e)};if _,e=tx.ExecContext(ctx,"UPDATE shutterbud.posts SET state='published',scheduled_at=NULL,published_at=clock_timestamp() WHERE id=$1",due);e!=nil{t.Fatal(e)};tx.Rollback()
  if count("SELECT count(*) FROM shutterbud.posts WHERE id=$1 AND state='scheduled'",due)!=1{t.Fatal("lost scheduled item")}
- if e=RunDue(ctx,db);e!=nil{t.Fatal(e)};if e=RunDue(ctx,db);e!=nil{t.Fatal(e)}
+ if e=RunDue(ctx,db);e==nil{t.Fatal("invalid due post silently accepted")};if e=RunDue(ctx,db);e!=nil{t.Fatal(e)}
+ if count("SELECT count(*) FROM shutterbud.posts WHERE id=$1 AND state='scheduled' AND schedule_attempts=1 AND schedule_retry_at>clock_timestamp()",poison)!=1{t.Fatal("poison work was not durably deferred")}
+ w:=httptest.NewRecorder();h.postImage(w,httptest.NewRequest("GET",Origin+pubPrefix+"posts/"+due+"/image/1",nil),ctx,viewer,due,1);if w.Code!=200||!bytes.Equal(w.Body.Bytes(),photo.Bytes()){t.Fatal("actual media readback",w.Code)}
  if count("SELECT count(*) FROM shutterbud.posts WHERE id=$1 AND state='published' AND revision=2",due)!=1{t.Fatal("scheduler restart/replay")}
  t.Log("SB20 bounded gallery, concurrent feed/publication, authorization, snapshot and scheduler recovery PASS")
 }
@@ -89,7 +97,7 @@ func TestSB20RestoredDatabase(t *testing.T){
  ctx:=context.Background();admin,db:=sb20DB(t)
  var posts,commands,galleries int
  if e:=admin.QueryRow("SELECT (SELECT count(*) FROM shutterbud.posts),(SELECT count(*) FROM shutterbud.publication_commands),(SELECT count(*) FROM shutterbud.gallery_posts)").Scan(&posts,&commands,&galleries);e!=nil{t.Fatal(e)}
- if posts!=1213||commands!=24||galleries!=100{t.Fatalf("restored durable counts %d %d %d",posts,commands,galleries)}
+ if posts!=1214||commands!=24||galleries!=100{t.Fatalf("restored durable counts %d %d %d",posts,commands,galleries)}
  h:=&Handler{db:db};p,e:=h.feed(ctx,sb20ID(2),"latest","","",25);if e!=nil||len(p.Items)!=25{t.Fatal("restored feed unavailable",e)}
  if _,e=db.Exec("DELETE FROM shutterbud.publication_commands");e==nil{t.Fatal("restore widened grants")}
  t.Log("SB20 restored runtime, durable publication ledger, media and gallery inventory PASS")

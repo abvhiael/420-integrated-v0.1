@@ -1,0 +1,30 @@
+{
+  "run": 51849042584,
+  "artifact": 17872974546,
+  "source": "0ab8b45770d6fd53d292916cf395dde73dca0def",
+  "conclusion": "failure",
+  "sha256": "09d6400991ce0987ab035a7635fac709e7baa4cbbc436f169391a849c5e0c80c",
+  "bytes": 3974,
+  "gitBlob": "69e252bed39254dc2391c4492e2e5c6d531fdd6f",
+  "members": [
+    "CHANGED-PATHS",
+    "RUN-ID",
+    "SHA256SUMS",
+    "SOURCE-CHECKSUMS",
+    "SOURCE-SHA",
+    "browser.log",
+    "frontend.log",
+    "postgres.log",
+    "publication-scope.log"
+  ],
+  "checksums": {
+    "CHANGED-PATHS": "5ff0faed5d6d03f29bcde2ca3bc7ce8dfbf76a55f18d144cdb568dafde5734a9",
+    "RUN-ID": "fa84a8d49b4367987ba0067a14ab259d3762014a0f0722706cfda458f113e565",
+    "SOURCE-CHECKSUMS": "b65142783905548f1aa278e5f5f1cdb30ef4c75f0c6d5882148165d33e5e2af5",
+    "SOURCE-SHA": "269e748170625d8f8e125b0991961588f9c3f7673c66c41d9bdaebdaf22a7caa",
+    "browser.log": "0082a581ca2b21ef1aef1dcdbf96caaf8b8fd59afbb51c241bad96066029103a",
+    "frontend.log": "5be43f8afdb3bbfdf241d818ae769d41c6be0a8e3ee5dc792efea9554e5cc77f",
+    "postgres.log": "8aff3df0f0379cf9724860043e0232c8eb9f20bd8a63d3f712c7eb52c015aa0a",
+    "publication-scope.log": "1b25061b4738b0512a2694483794da73f3fcec031b30ac64351469eb14f26f50"
+  }
+}

@@ -24,7 +24,7 @@ gradle.projectsEvaluated {
             if (!results.any {it.scope=='releaseRuntimeClasspath'}) throw new GradleException("Empty runtime graph")
             // Plugin DSL direct coordinates, including the two pinned build tools.
             results.add([scope:'plugin',group:'com.android.tools.build',name:'gradle',version:'8.7.3'])
-            results.add([scope:'plugin',group:'org.jetbrains.kotlin',name:'kotlin-gradle-plugin',version:'2.0.21'])
+            results.add([scope:'plugin',group:'org.jetbrains.kotlin',name:'kotlin-gradle-plugin',version:'2.4.20'])
             def out=new File(app.providers.gradleProperty('sb19Inventory').get())
             out.parentFile.mkdirs()
             out.text=JsonOutput.prettyPrint(JsonOutput.toJson(results.unique().sort { a,b -> (a.scope+':'+a.group+':'+a.name+':'+a.version) <=> (b.scope+':'+b.group+':'+b.name+':'+b.version) }))+'\n'

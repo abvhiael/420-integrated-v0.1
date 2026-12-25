@@ -1,0 +1,113 @@
+name: SB-19 affected Android security remediation and release qualification
+on:
+  push:
+    branches: [feature/shutterbud-sb19]
+    paths: ['.github/workflows/sb19-android-remediation.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+      - name: Pinned SDK and exact source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$SDK" && test -d "$SDK"
+          manager="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$manager" ]; then
+            manager=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)
+          fi
+          test -n "$manager" && test -x "$manager"
+          echo "Resolved sdkmanager: $manager"
+          "$manager" --sdk_root="$SDK" --install 'platforms;android-35' 'build-tools;35.0.0'
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$(dirname "$manager")" >> "$GITHUB_PATH"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          mkdir -p sb19-android-evidence
+          git rev-parse HEAD > sb19-android-evidence/commit.txt
+          java -version 2>sb19-android-evidence/java.txt
+          gradle --version >sb19-android-evidence/gradle.txt
+      - name: Qualify resolved build-tool and release dependency remediation before building
+        run: |
+          set -euo pipefail
+          d="$GITHUB_WORKSPACE/sb19-android-evidence"
+          gradle -p shutterbud/mobile/android -I "$GITHUB_WORKSPACE/shutterbud/qualification/sb19-gradle-inventory.gradle" :app:sb19DependencyInventory "-Psb19Inventory=$d/android-resolved.json" --no-daemon --no-build-cache
+          python3 shutterbud/qualification/sb19-native-vulnerability.py "$d" | tee "$d/scan.txt"
+      - name: Build native APKs and repeat clean unsigned release
+        run: |
+          set -euo pipefail
+          gradle -p shutterbud/mobile/android :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease --no-daemon --no-build-cache
+          cp shutterbud/mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk sb19-android-evidence/ShutterBud-release-unsigned.apk
+          cp shutterbud/mobile/android/app/build/outputs/bundle/release/app-release.aab sb19-android-evidence/ShutterBud-release.aab
+          cp shutterbud/mobile/android/app/build/outputs/apk/debug/app-debug.apk sb19-android-evidence/ShutterBud-debug.apk
+          cp shutterbud/mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk sb19-android-evidence/ShutterBud-test.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree sb19-android-evidence/ShutterBud-release-unsigned.apk AndroidManifest.xml >sb19-android-evidence/manifest.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path("sb19-android-evidence/manifest.txt").read_text()
+          import re
+          for attr in ("usesCleartextTraffic","allowBackup"):
+              assert re.search(r"android:"+attr+r"[^\n]*\(type 0x12\)0x0(?:\s|$)",s),attr
+          assert "ACCESS_BACKGROUND_LOCATION" not in s and "FOREGROUND_SERVICE_LOCATION" not in s
+          PY
+      - name: Compare clean repeat release package bytes
+        run: |
+          set -euo pipefail
+          gradle -p shutterbud/mobile/android :app:clean :app:assembleRelease :app:bundleRelease --no-daemon --no-build-cache
+          cmp sb19-android-evidence/ShutterBud-release-unsigned.apk shutterbud/mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk
+          cmp sb19-android-evidence/ShutterBud-release.aab shutterbud/mobile/android/app/build/outputs/bundle/release/app-release.aab
+          echo 'Clean repeat APK and AAB identical' > sb19-android-evidence/reproducibility.txt
+      - name: Enable KVM
+        run: |
+          test -e /dev/kvm
+          sudo chown "$(id -u):$(id -g)" /dev/kvm
+          sudo chmod 0600 /dev/kvm
+      - name: Android emulator integration
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -no-metrics -cores 2 -memory 3072
+          disable-animations: false
+          script: |
+            set -eu
+            adb wait-for-device
+            adb install -r sb19-android-evidence/ShutterBud-debug.apk
+            adb install -r sb19-android-evidence/ShutterBud-test.apk
+            adb shell am instrument -w -r org.integrated420.shutterbud.test/androidx.test.runner.AndroidJUnitRunner > sb19-android-evidence/instrumentation.txt
+            cat sb19-android-evidence/instrumentation.txt
+            grep -q 'OK (3 tests)' sb19-android-evidence/instrumentation.txt
+            ! grep -q 'FAILURES!!!' sb19-android-evidence/instrumentation.txt
+            adb shell am force-stop org.integrated420.shutterbud
+            adb shell am start -W -n org.integrated420.shutterbud/.MainActivity > sb19-android-evidence/launch.txt
+            grep -q 'Status: ok' sb19-android-evidence/launch.txt
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - if: always()
+        run: |
+          mkdir -p sb19-android-evidence
+          (cd sb19-android-evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          cat sb19-android-evidence/SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sb19-android-remediation
+          path: sb19-android-evidence/
+          if-no-files-found: error

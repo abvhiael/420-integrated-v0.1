@@ -1,0 +1,747 @@
+{
+  "status": "repository-manual-review; deployment bindings and independent external audit remain mandatory; not an owner waiver",
+  "source": "9c45d5b4625c1e9c179d51047ae2113d63daf4cd",
+  "run": 51705102921,
+  "artifact": 17815998813,
+  "artifactSha256": "b335e573734b9ed373ebee3a7f9da9fb4c6f4a4f4862fae2ccba87f02c07b160",
+  "findings": [
+    {
+      "id": "10e1612cd7206727963b074959811fa9588fa16ccc072408e74a3f98a70a688a",
+      "check": "reentrancy-no-eth",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "location": "Reentrancy in RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Bound canonical admission only: ContributionRegistry._publish calls originalWork.admit, which is registry-restricted and consumes original source and fingerprints atomically; RewardDistributor.accrue calls authorizeAccrual, which is distributor-restricted and sets accrued before returning. The call is not to a user-selected receiver; governance binding and deployed code identity are required. Moving accrual bookkeeping before this call would violate the canonical funding invariant checked by the gate. Exact local replay, cap, rollback and unauthorized-accrual tests passed."
+    },
+    {
+      "id": "bd3819dc2a4f243bbf5899771b0f500082f87efe9004d12fd89abd02ff252c89",
+      "check": "reentrancy-no-eth",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "location": "Reentrancy in ContributionRegistry420._publish(bytes32,bytes32,address,bytes32,bytes32,bool) (src/rewards/ContributionRegistry420.sol#78-114):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Bound canonical admission only: ContributionRegistry._publish calls originalWork.admit, which is registry-restricted and consumes original source and fingerprints atomically; RewardDistributor.accrue calls authorizeAccrual, which is distributor-restricted and sets accrued before returning. The call is not to a user-selected receiver; governance binding and deployed code identity are required. Moving accrual bookkeeping before this call would violate the canonical funding invariant checked by the gate. Exact local replay, cap, rollback and unauthorized-accrual tests passed."
+    },
+    {
+      "id": "17772a0f19b781eb0dbbd7ab158e829547de7a6bb24d43cd96c34e34dfa238a6",
+      "check": "uninitialized-local",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._within(OriginalWorkAdmission420.Usage[],uint256).week (src/rewards/OriginalWorkAdmission420.sol#225) is a local variable never initialized",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._within uses uint256 day/week/month local counters with Solidity's defined zero initialization; each is incremented only for matching rolling windows. Rolling cap tests exercise initial and exhausted states."
+    },
+    {
+      "id": "33cd5cea2df2623bf29a814773f81e6c2e8b70019f74976584f6f5daa702d22c",
+      "check": "uninitialized-local",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._within(OriginalWorkAdmission420.Usage[],uint256).day (src/rewards/OriginalWorkAdmission420.sol#225) is a local variable never initialized",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._within uses uint256 day/week/month local counters with Solidity's defined zero initialization; each is incremented only for matching rolling windows. Rolling cap tests exercise initial and exhausted states."
+    },
+    {
+      "id": "695d2844449b506347e78038bb80b04d9ef2e985027a35a031bd436317fcbf17",
+      "check": "uninitialized-local",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._within(OriginalWorkAdmission420.Usage[],uint256).month (src/rewards/OriginalWorkAdmission420.sol#225) is a local variable never initialized",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._within uses uint256 day/week/month local counters with Solidity's defined zero initialization; each is incremented only for matching rolling windows. Rolling cap tests exercise initial and exhausted states."
+    },
+    {
+      "id": "14747b2b99e413a581fe3ca7b4e1133d15589df3dd1576b617b2f18d6cdf764b",
+      "check": "unused-return",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "location": "AttentionProofRegistry420.observationEligible(bytes32,address,uint64) (src/attention/AttentionProofRegistry420.sol#197-202) ignores return value by (optedIn,None,changedAt) = consent.effectiveConsent(account,campaignId) (src/attention/AttentionProofRegistry420.sol#198)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Canonical commitment and settlement calls revert atomically on failure; proof ID return from settlement.accrue is not needed by the caller. Preview functions intentionally omit tuple fields not used in that preview; canonical commit independently checks consent key/revisions, eligibility and observedAt. Successful and denied sponsored settlement tested."
+    },
+    {
+      "id": "3af95c01f32ccf05bfff8c3157cd1b769871b29bc576f0e179ec59606fadb6a7",
+      "check": "unused-return",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "location": "ShutterBudAttentionVerifier420.commit(bytes32,address,bytes32,uint64,bytes32,bytes32,bytes32,uint64,uint64) (src/shutterbud/ShutterBudAttentionVerifier420.sol#79-99) ignores return value by (registered,None,None) = proofs.eligibility(id,account) (src/shutterbud/ShutterBudAttentionVerifier420.sol#82)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Canonical commitment and settlement calls revert atomically on failure; proof ID return from settlement.accrue is not needed by the caller. Preview functions intentionally omit tuple fields not used in that preview; canonical commit independently checks consent key/revisions, eligibility and observedAt. Successful and denied sponsored settlement tested."
+    },
+    {
+      "id": "5951579a2403c5133e3dbe89ab76dcb26ceda2e46f7c89b1c797c4b0b070f956",
+      "check": "unused-return",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "location": "ShutterBudAttentionVerifier420.allowed(bytes32,address) (src/shutterbud/ShutterBudAttentionVerifier420.sol#57-65) ignores return value by (subject,None,enabled) = proofs.eligibility(id,account) (src/shutterbud/ShutterBudAttentionVerifier420.sol#61)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Canonical commitment and settlement calls revert atomically on failure; proof ID return from settlement.accrue is not needed by the caller. Preview functions intentionally omit tuple fields not used in that preview; canonical commit independently checks consent key/revisions, eligibility and observedAt. Successful and denied sponsored settlement tested."
+    },
+    {
+      "id": "853c940d5524bf37b28a7606f3261fb140431a469c0b8aec3dbb6fcda81cba16",
+      "check": "unused-return",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "location": "AttentionProofRegistry420.commitProof(bytes32,address,uint64,uint64,bytes32,bytes32,bytes32,bytes32) (src/attention/AttentionProofRegistry420.sol#147-193) ignores return value by settlement.accrue(proofId) (src/attention/AttentionProofRegistry420.sol#192)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Canonical commitment and settlement calls revert atomically on failure; proof ID return from settlement.accrue is not needed by the caller. Preview functions intentionally omit tuple fields not used in that preview; canonical commit independently checks consent key/revisions, eligibility and observedAt. Successful and denied sponsored settlement tested."
+    },
+    {
+      "id": "9bb42ab15fc8e8add7c76595f00307863161325599b80b61d43818c1fc3debac",
+      "check": "unused-return",
+      "impact": "Medium",
+      "confidence": "Medium",
+      "location": "ShutterBudAttentionVerifier420.ready(bytes32,address) (src/shutterbud/ShutterBudAttentionVerifier420.sol#66-75) ignores return value by (subject,None,None) = proofs.eligibility(id,account) (src/shutterbud/ShutterBudAttentionVerifier420.sol#69)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Canonical commitment and settlement calls revert atomically on failure; proof ID return from settlement.accrue is not needed by the caller. Preview functions intentionally omit tuple fields not used in that preview; canonical commit independently checks consent key/revisions, eligibility and observedAt. Successful and denied sponsored settlement tested."
+    },
+    {
+      "id": "2cba7f9842973e45c1d3bc4111336d2468d1f05e57475e49bf7de25b8a452d82",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "51bebf3981830ec0a5abbe9d80182c124f247bc2de68f4ae2c7650a89276dd97",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "6447c538304aa0a1816e37266fd192408976a00a40caada277472dd8062c0314",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "68b0e569bb6049d9419ab3fe3befc1b59d1058f51cfe02197b35c074ab69ae75",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "6c4ede96841460bd269532ef25c8a0602ccd6df1829ceb7d734a6f80f4c3cf9c",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "75ec5a887f33ba425465b76a51bf7b4854706bcb20ea2f1d4e2f8399659aad2c",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "8c13a6d1ff67c13b51d49955d05941f69255a6efb177e8ef2cadcb070efb301d",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "94e53af81a3430d00aba6ed5e05bc56dda966a5c35729890e3220c3188a8beab",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "9f859247cda93e26b63ebb5acb22b9d8ccdf56a9d56ac3e5df67b5b5f4fa7b4b",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "aa35ff2104df0f62448712e0966482f2fbb129c65fc2368bb6e2242799acccaa",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "b4b69320a0a56627a3f5afcd9e6288566f8b155fee132d6e800d168332686baf",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "c2089a36ece09a7ca758305fd950ae44060a50e8edc454ef07bc6ea0880c6c8f",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "c8d343df5947c7977dbabdda17c91ff93c4579fb7a539b656094e2aabe41940f",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "d001691a8294c15f51d78b3b24cd9febf53732ff10074b29e03cc619af4e4092",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "d124c43fbca314ee20b15ae7b85481a7f08cdfc4ed2422e3c5cf86be0d2196fe",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "d677ecfc3e54d2e2d5a4039caaf766735c8a920dab86ed86b79fffdf8375ae1a",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "da73a8845d4d72685f5ebda0f71919a75953c57f35a962634b68f3696ac7e046",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "ddbe5fa7638c7a96f5464f6949df3d086c1a77a84d588750df609bab2b8a677d",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "e16574d4403276fc320b220239b71c1b0b504d0d43a7bf5f8a69c593dc1dfa35",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "f5378c35363478ba4377f50bf4780290995f007cafdd9c0721fbdaf6ff8e1be1",
+      "check": "calls-loop",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "OriginalWorkAdmission._cutoverReady traverses a fixed three-app predecessor array and separately checks the former SB publisher. Calls are view-only to governed predecessor and authorization; failed or invalid calls revert/return false. Historical cutover test verifies closure of the prior publisher path."
+    },
+    {
+      "id": "2e0c6b699c495a8030cb9af6855318c9a7a24fcf6ad7f3f84b771c46336b6d6e",
+      "check": "reentrancy-benign",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "RewardDistributor.accrue calls the bound admission gate, whose distributor-only authorizeAccrual consumes the contribution before returning. Canonical accounting checks and reserve are atomic. Same-source duplicate and unauthorized accrual regressions passed."
+    },
+    {
+      "id": "13c2de0853ec0390c5024de31410e58135468d460bcede6c7ec28be3388ba0ac",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in AttentionTreasury.releaseReward(bytes32,bytes32,address,uint256) (src/system/AttentionTreasury.sol#95-107):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "35a51753799192dffea261a5c5a363fb2ad0dfc15f7e40661b9b413a22b99486",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in ContributionRegistry420._publish(bytes32,bytes32,address,bytes32,bytes32,bool) (src/rewards/ContributionRegistry420.sol#78-114):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "3e587e24697ac888fd16740140905e16be470816848a05acd837b91fe8abe10d",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in ShutterBudRewardsAdapter420.submit(bytes32) (src/shutterbud/ShutterBudRewardsAdapter420.sol#15-22):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "77a42a80bcdb36240519e9b8fb704c172039b83208da9de22ec5fb09eab092c9",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in RewardDistributor420.claim(bytes32,address) (src/rewards/RewardDistributor420.sol#90-97):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "7f893b63c4f95ab197dd07ecc769e0a70a850bde6dccd91490fa5a691f210a15",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in ShutterBudAttentionVerifier420.commit(bytes32,address,bytes32,uint64,bytes32,bytes32,bytes32,uint64,uint64) (src/shutterbud/ShutterBudAttentionVerifier420.sol#79-99):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "82339f2a3bbf703f0d13fbf7adbc95c3b2c8aa4fd14002af1376d60656d84a07",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in CannaseurCampaignRegistry.close(bytes32) (src/system/CannaseurCampaignRegistry.sol#119-127):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "8360162eafcbec8e9d7758a4a0a9b55fa5014e5ed4b576877e244eca950d8f4a",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in CannaseurCampaignRegistry.createCampaign(bytes32,bytes32,address,uint256,uint256,uint256,uint64,uint64) (src/system/CannaseurCampaignRegistry.sol#60-90):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "84b5b07aa58d150795e20e038e785ecccc5d32824216ff6afd6c80ee12f2b56c",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in AttentionTreasury.treasuryTransfer(address,uint256,bytes32) (src/system/AttentionTreasury.sol#131-137):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "84f3a278967481806f0bcb35036497dae9c22d9424912ce31319cd14e427b204",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in AttentionTreasury.claimUnused(bytes32) (src/system/AttentionTreasury.sol#117-127):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "9ba2c6faf3d30df8b1a740bd0149ca325f6f59ecdd2f8378921eda0ccd8f8258",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in ProtocolTreasury.treasuryTransfer(address,uint256,bytes32) (src/system/ProtocolTreasury.sol#13-23):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "9c4f5a69336750f2978f547ed562d1c8ff920735dc34f402087cf40ffa6680b0",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in CannaseurCampaignRegistry.cancel(bytes32) (src/system/CannaseurCampaignRegistry.sol#129-136):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "ab291b352f3090ce6b3f881a187c21cb61a3c7c1a47fc0818f20f4c23e47c37c",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in RewardPool420.release(bytes32,bytes32,address,uint256) (src/rewards/RewardPool420.sol#68-76):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "ce5fc8cec0b57a3d1365b9c6a2c41540243c58c4998b288b34096acc03051d00",
+      "check": "reentrancy-events",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "Reentrancy in RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Contribution and reward events follow canonical bound gate calls; campaign creation/cancel/close stores nonce/state before treasury call. Claim and release mark payout state and deduct reservations before value transfer. Refund updates refunded/liability before transfer; governance treasury transfers are role restricted and cannot spend reserved campaign liabilities. SB attention commit sets engagement/cooldowns before canonical call; adapter publishes only canonical accepted ID. Events are not standalone authorization. Local exact settlement, duplicate claim, rollback and hostile beneficiary callback tests passed; deployed binding/code identity remains an operational gate."
+    },
+    {
+      "id": "13cc5fe76dd0dfadcec6303206a3b9dbff354b52679bef97e39267e45332df61",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "AttentionProofRegistry420.commitProof(bytes32,address,uint64,uint64,bytes32,bytes32,bytes32,bytes32) (src/attention/AttentionProofRegistry420.sol#147-193) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "18e1e6eb250fc128c27bb9ba166c79e26bf5fcbe75dc74b144078ea7d6bd7d28",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420._within(OriginalWorkAdmission420.Usage[],uint256) (src/rewards/OriginalWorkAdmission420.sol#224-231) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "1a585a0dd79394e206f124493456069ba59b7b221bcc40486ced369133af3a8a",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "CannaseurCampaignRegistry.activate(bytes32) (src/system/CannaseurCampaignRegistry.sol#92-109) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "1fa175087124ee2004f157ef1e05f867b4981d3b58e130b93d4872276686384c",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "ShutterBudAttentionVerifier420.commit(bytes32,address,bytes32,uint64,bytes32,bytes32,bytes32,uint64,uint64) (src/shutterbud/ShutterBudAttentionVerifier420.sol#79-99) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "2a04c9b339830ad2881f72f4e196c23da4a47c0da32b33ccefbcdc90f19becd2",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420.approveCampaign(bytes32,uint256) (src/rewards/OriginalWorkAdmission420.sol#164-174) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "2c0676c4e158457f618150479a1900f7cc5b9889ac5b21cc5571901cb7f1ed6c",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "AttentionProofRegistry420._count(uint64[3]) (src/attention/AttentionProofRegistry420.sol#83-85) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "34a7a15da474b186c3574fd2ba881891d257bf92f9f0b6d08dac7dd3b138c302",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "AttentionProofRegistry420._validObservationTime(uint64,uint256,uint256) (src/attention/AttentionProofRegistry420.sol#204-209) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "36f06f9b31a02707acc3c165218ecfe9e3bfb8da902b1d572203f1cc7ca52fa2",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420.importHistoricalUsage(bytes32,bytes32,address,uint64,uint256) (src/rewards/OriginalWorkAdmission420.sol#126-133) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "37c3613a52efa47aaaf7714ae1752e53276ce384ac8302b1941ad2de20b563dc",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420.admit(bytes32,bytes32,bytes32,address,address,bytes32,bytes32) (src/rewards/OriginalWorkAdmission420.sol#214-223) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "4d0e2faeebb6b0d49e12a7ba47b5e33c9393fc0d12d213dee05e2a8ddc83b6eb",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "AttentionProofRegistry420.observationEligible(bytes32,address,uint64) (src/attention/AttentionProofRegistry420.sol#197-202) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "502e0e49b215d63bc1848cbe88061d983f3af633bd9d147894daabc7aa350429",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "AttentionProofRegistry420.sharedAvailable(bytes32,bytes32,address) (src/attention/AttentionProofRegistry420.sol#86-91) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "64af52f5922ee13dd63501d7c3ddc3b74c8e8ea7a8a45149d6561590305ff331",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420.canFund(bytes32,address,uint256) (src/rewards/OriginalWorkAdmission420.sol#175-182) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "64b878b30d547a9ade828c39ccb53efc80e4970c02fddc7a6e826abea96359a5",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "ShutterBudAttentionVerifier420._count(uint64[3]) (src/shutterbud/ShutterBudAttentionVerifier420.sol#76-78) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "6a8ffdb048d6084c641d16be4582585c62bec7bd7dedc6a283f0cde9220f7ea8",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "AttentionProofRegistry420.importUsage(bytes32,bytes32,bytes32,address,uint64) (src/attention/AttentionProofRegistry420.sol#73-78) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "749f725602047f63016427c61317bedaa8e3b41a055e8d933c5a8cf21bdf1ab3",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "ShutterBudAttentionVerifier420.ready(bytes32,address) (src/shutterbud/ShutterBudAttentionVerifier420.sol#66-75) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "7ad0ec745046f651996ddb3ccc9025dd4ade194c0115fdcb1774121075b32c51",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "7b7625119a1876c47c22b819a9438de061c4f9e82ccd376663ee325c2f515fa0",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "CannaseurCampaignRegistry.acceptsProof(bytes32,uint64) (src/system/CannaseurCampaignRegistry.sol#144-148) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "7febbe2e5fefd9fd074219ec679783211f6fc5f56ce532aaa438a51727d623f2",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420.eligible(bytes32,bytes32,address,uint256) (src/rewards/OriginalWorkAdmission420.sol#232-245) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "95767ec60351d3bd53759132c181171d07ef66595873d96cb7ace0f134996111",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "CannaseurCampaignRegistry.close(bytes32) (src/system/CannaseurCampaignRegistry.sol#119-127) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "a21ef3f16f4b9ce1541fbf9866f32bf38739831d6bdb7c117581f23de5bf2ef8",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "ShutterBudAttentionVerifier420.approve(bytes32) (src/shutterbud/ShutterBudAttentionVerifier420.sol#44-51) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "a5caf3ee9451ad70663839fa04f1e2696c4fd505780f1c6f1bc3ed18e030842b",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420.canActivate(bytes32) (src/rewards/OriginalWorkAdmission420.sol#183-190) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "d418d9ece7b46f7a0a8dd060f5e312b513d27fb83f9ab02eafe1074236bc569e",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420.recordReview(OriginalWorkAdmission420.Review,bytes32[]) (src/rewards/OriginalWorkAdmission420.sol#193-209) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "e426abf3e357b6a7c0ede2a90f0101bb3e7f17fbfcfec171725ab74241d5b0f8",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "ShutterBudContributionVerifier420.verify(bytes32,address) (src/shutterbud/ShutterBudContributionVerifier420.sol#10-14) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "f3fba873c6e539dc6361564103cfd6f123ffdc517faccdd28032b640a751a58c",
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "location": "ShutterBudAttentionVerifier420.allowed(bytes32,address) (src/shutterbud/ShutterBudAttentionVerifier420.sol#57-65) uses timestamp for comparisons",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Timestamp comparisons intentionally implement canonical chain-time campaign windows, cooldowns, review expiry, consent revisions and monotonic observation constraints, not entropy or a sole proof of human attention. Future observation and rolling cap tests passed. Actual timestamp skew, clock and validator assumptions require live-chain review."
+    },
+    {
+      "id": "2deeb8ab2c430047472e84c359080a0607dabaaabdd9e9c77a382c1e4f57bfbd",
+      "check": "costly-loop",
+      "impact": "Informational",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420.importHistory(bytes32[]) (src/rewards/OriginalWorkAdmission420.sol#136-139) has costly operations inside a loop:",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Governance-only, pre-seal history imports are bounded at 128 or 256 elements per transaction; no unbounded user-triggered iteration. Historical seal/cutover qualification passed."
+    },
+    {
+      "id": "3fe6d9bb986d5660000cfe1f5bd28c41a85de4813c82766ae79205dc3783a8d6",
+      "check": "costly-loop",
+      "impact": "Informational",
+      "confidence": "Medium",
+      "location": "AttentionProofRegistry420.importSpent(bytes32[]) (src/attention/AttentionProofRegistry420.sol#65-72) has costly operations inside a loop:",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Governance-only, pre-seal history imports are bounded at 128 or 256 elements per transaction; no unbounded user-triggered iteration. Historical seal/cutover qualification passed."
+    },
+    {
+      "id": "c6f6d02e8c74ef698b6e59644ba1507c53aa3c0ea8959184b94b9e65a0ae0d58",
+      "check": "costly-loop",
+      "impact": "Informational",
+      "confidence": "Medium",
+      "location": "OriginalWorkAdmission420.importHistoricalSources(bytes32,bytes32[]) (src/rewards/OriginalWorkAdmission420.sol#140-147) has costly operations inside a loop:",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Governance-only, pre-seal history imports are bounded at 128 or 256 elements per transaction; no unbounded user-triggered iteration. Historical seal/cutover qualification passed."
+    },
+    {
+      "id": "c85106ae6d3d668102ff519485c854e58482d5b21d9c0f27170803c2eec64ace",
+      "check": "cyclomatic-complexity",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88) has a high cyclomatic complexity (12).",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Canonical proof/distributor functions contain layered independent admission, freshness, replay, cap and reserve checks. Removing branches would weaken guarantees. Adversarial and fuzz tests passed for these paths."
+    },
+    {
+      "id": "e2de0898bb65b85927e306241d4ab4cc9b5866a70ba4edb9f9df51f2cf10ee00",
+      "check": "cyclomatic-complexity",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "AttentionProofRegistry420.commitProof(bytes32,address,uint64,uint64,bytes32,bytes32,bytes32,bytes32) (src/attention/AttentionProofRegistry420.sol#147-193) has a high cyclomatic complexity (15).",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Canonical proof/distributor functions contain layered independent admission, freshness, replay, cap and reserve checks. Removing branches would weaken guarantees. Adversarial and fuzz tests passed for these paths."
+    },
+    {
+      "id": "073919cdc07d2e74b362f9a52ab83172acb908de61363f9977b56494f9882b14",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "Low level call in AttentionTreasury.releaseReward(bytes32,bytes32,address,uint256) (src/system/AttentionTreasury.sol#95-107):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Value calls in RewardPool, AttentionTreasury and ProtocolTreasury explicitly check success and revert on failure. Reward and refund bookkeeping precedes external transfers; treasury-only transfers are governance restricted with liability checks where applicable. Canonical payout and malicious beneficiary tests verify state and conservation."
+    },
+    {
+      "id": "2d27820b8feb582fcbbe8c43ea0cea2c81c7ba268f7b5d5e452ca87bb7199cbb",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "Low level call in AttentionTreasury.treasuryTransfer(address,uint256,bytes32) (src/system/AttentionTreasury.sol#131-137):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Value calls in RewardPool, AttentionTreasury and ProtocolTreasury explicitly check success and revert on failure. Reward and refund bookkeeping precedes external transfers; treasury-only transfers are governance restricted with liability checks where applicable. Canonical payout and malicious beneficiary tests verify state and conservation."
+    },
+    {
+      "id": "79dcbe8f5aa72d87caeaa105c7b841c4f091969d6f1f6ba7d7e0dcb8575eda28",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "Low level call in AttentionTreasury.claimUnused(bytes32) (src/system/AttentionTreasury.sol#117-127):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Value calls in RewardPool, AttentionTreasury and ProtocolTreasury explicitly check success and revert on failure. Reward and refund bookkeeping precedes external transfers; treasury-only transfers are governance restricted with liability checks where applicable. Canonical payout and malicious beneficiary tests verify state and conservation."
+    },
+    {
+      "id": "7ed6495dd162f0faa582c36dbf8b1d986d244438073cd61724fbcec3c28ff19d",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "Low level call in RewardPool420.release(bytes32,bytes32,address,uint256) (src/rewards/RewardPool420.sol#68-76):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Value calls in RewardPool, AttentionTreasury and ProtocolTreasury explicitly check success and revert on failure. Reward and refund bookkeeping precedes external transfers; treasury-only transfers are governance restricted with liability checks where applicable. Canonical payout and malicious beneficiary tests verify state and conservation."
+    },
+    {
+      "id": "a7fc010a233de5c1a5487cdb84e42bd0e303d815e870eb03cba4ddaa7087e546",
+      "check": "low-level-calls",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "Low level call in ProtocolTreasury.treasuryTransfer(address,uint256,bytes32) (src/system/ProtocolTreasury.sol#13-23):",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Value calls in RewardPool, AttentionTreasury and ProtocolTreasury explicitly check success and revert on failure. Reward and refund bookkeeping precedes external transfers; treasury-only transfers are governance restricted with liability checks where applicable. Canonical payout and malicious beneficiary tests verify state and conservation."
+    },
+    {
+      "id": "1e688c8abf52f41f4b729f7aa093596fcc1ff62169913eda2bff1712eace7274",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "CannaseurCampaignRegistry (src/system/CannaseurCampaignRegistry.sol#13-149) should inherit from IAttentionCampaignBudget420 (src/system/AttentionTreasury.sol#7-9)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Structural interface methods exist with matching ABI and are exercised by the compiled canonical consumer paths; no missing runtime implementation. Avoid changing shared contract inheritance solely for stylistic findings."
+    },
+    {
+      "id": "47a17733be462ce57a8836e9e08fd4a8d41ec8fe6bf4e431e78cb594ea1e7f98",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "ShutterBudApplication420 (src/shutterbud/ShutterBudApplication420.sol#7-17) should inherit from I420System (src/interfaces/I420System.sol#5-8)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Structural interface methods exist with matching ABI and are exercised by the compiled canonical consumer paths; no missing runtime implementation. Avoid changing shared contract inheritance solely for stylistic findings."
+    },
+    {
+      "id": "557ffa73d9d6ed662deeb251bc605387af6f38ef24515373e2e742bd25dab600",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "OriginalWorkAdmission420 (src/rewards/OriginalWorkAdmission420.sol#21-259) should inherit from IOriginalCampaignActivation420 (src/rewards/RewardCampaignRegistry420.sol#6)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Structural interface methods exist with matching ABI and are exercised by the compiled canonical consumer paths; no missing runtime implementation. Avoid changing shared contract inheritance solely for stylistic findings."
+    },
+    {
+      "id": "fb3a8885323bd5507ba64440d3b41327f4f1c5d0114b93f426b16e3602327e82",
+      "check": "missing-inheritance",
+      "impact": "Informational",
+      "confidence": "High",
+      "location": "OriginalWorkAdmission420 (src/rewards/OriginalWorkAdmission420.sol#21-259) should inherit from IOriginalFunding420 (src/rewards/RewardPool420.sol#8)",
+      "disposition": "non-blocking in qualified repository scope under stated trust assumptions",
+      "reason": "Structural interface methods exist with matching ABI and are exercised by the compiled canonical consumer paths; no missing runtime implementation. Avoid changing shared contract inheritance solely for stylistic findings."
+    }
+  ]
+}

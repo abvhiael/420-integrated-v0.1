@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
           sparse-checkout: |
             qualification/sb17
       - name: Download exact ZIPs, verify digests and retain job logs
@@ -84,6 +84,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f qualification/sb17
           git commit -m 'SB-17 retain all nine original and corrective qualification archives [skip ci]'
+          git fetch --no-tags origin refs/heads/feature/shutterbud-sb17
+          if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then git rebase FETCH_HEAD; fi
           git push origin HEAD:refs/heads/feature/shutterbud-sb17
           git fetch --no-tags origin refs/heads/feature/shutterbud-sb17
           test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"

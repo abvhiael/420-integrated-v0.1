@@ -29,10 +29,12 @@ import(
  "strconv"
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
  sb "github.com/420integrated/420-integrated/services/shutterbud"
+ ss "github.com/420integrated/420-integrated/services/smoke-signals"
 )
-func TestSB17ActualEcosystem(t *testing.T){ sb17ActualEcosystem(t,false) }
-func TestSB17ActualMessengerConsumer(t *testing.T){ sb17ActualEcosystem(t,true) }
-func sb17ActualEcosystem(t *testing.T, consumerOnly bool){
+func TestSB17ActualEcosystem(t *testing.T){ sb17ActualEcosystem(t,false,false) }
+func TestSB17ActualMessengerConsumer(t *testing.T){ sb17ActualEcosystem(t,true,false) }
+func TestSB17ActualReciprocalSmokeSignals(t *testing.T){ sb17ActualEcosystem(t,false,true) }
+func sb17ActualEcosystem(t *testing.T, consumerOnly,reciprocalOnly bool){
  ctx:=context.Background();db:=sessionDB(t)
  admin,e:=sql.Open("postgres",os.Getenv("SB03_OPERATOR_DSN"));if e!=nil{t.Fatal(e)};defer admin.Close()
  runtime,e:=sql.Open("postgres",os.Getenv("SB03_RUNTIME_DSN"));if e!=nil{t.Fatal(e)};defer runtime.Close()
@@ -47,10 +49,13 @@ func sb17ActualEcosystem(t *testing.T, consumerOnly bool){
  if e=sb.Ready(ctx,runtime);e!=nil{t.Fatal(e)}
  if _,e=runtime.Exec("UPDATE shutterbud.sponsored_admissions SET adult_verified=true");e==nil{t.Fatal("runtime can self-admit")}
  var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count!=14{t.Fatal("migration ledger",count,e)}
- store,e:=NewStore(db,[]string{"bong-goggles",sb.AppID});if e!=nil{t.Fatal(e)}
+ apps:=[]string{"bong-goggles",sb.AppID};if reciprocalOnly{apps=append(apps,ss.AppID)}
+ store,e:=NewStore(db,apps);if e!=nil{t.Fatal(e)}
  mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
  uid1,_:=newID();uid2,_:=newID();uid3,_:=newID();uid4,_:=newID();uid5,_:=newID();uid6,_:=newID();emails:=[]string{uid1+"@example.org",uid2+"@example.org",uid3+"@example.org",uid4+"@example.org",uid5+"@example.org",uid6+"@example.org"};secret:=bytes.Repeat([]byte{42},32)
- central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",WalletChainID:31337,ShutterBudMessengerDirectoryKey:bytes.Repeat([]byte{9},32),ShutterBudEconomicsKey:bytes.Repeat([]byte{8},32),SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ clients:=[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}
+ smokeSecret:=bytes.Repeat([]byte{43},32);if reciprocalOnly{clients=append(clients,SSOClient{App:ss.AppID,Name:"SmokeSignals",RedirectURI:ss.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(smokeSecret)})}
+ central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",WalletChainID:31337,ShutterBudMessengerDirectoryKey:bytes.Repeat([]byte{9},32),ShutterBudEconomicsKey:bytes.Repeat([]byte{8},32),SSOClients:clients});if e!=nil{t.Fatal(e)}
  client:=&http.Client{Transport:sb08Transport(func(r *http.Request)(*http.Response,error){
   q:=httptest.NewRequest(r.Method,testOrigin+r.URL.Path,r.Body);q.Header=r.Header.Clone();q.RemoteAddr="127.0.0.23:12345";w:=httptest.NewRecorder();central.ServeHTTP(w,q);return w.Result(),nil
  })}
@@ -89,6 +94,11 @@ func sb17ActualEcosystem(t *testing.T, consumerOnly bool){
  pc(c,"alt",map[string]any{"post":p,"revision":rev(c,p),"slot":1,"alt":"Test photograph"},200);pc(c,"publish",map[string]any{"post":p,"revision":rev(c,p)},200);return p}
 
 
+ if reciprocalOnly {
+  post:=makePost(owner,"public","SB17 reciprocal photograph")
+  sb17ReciprocalSmoke(t,ctx,central,auth,mail,client,smokeSecret,h,owner,foreign,subject,post,emails[0],uid1)
+  return
+ }
  // Actual Identity directory and wallet-binding routes, with distinct credentials.
  var accountA,accountB string
  for i,s:=range []string{subject,foreignSubject}{var account string;if e=db.QueryRow("SELECT account_id::text FROM account420.app_subjects WHERE subject_id=$1 AND app_id='shutterbud'",s).Scan(&account);e!=nil{t.Fatal(e)};if i==0{accountA=account}else{accountB=account}

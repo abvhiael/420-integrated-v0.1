@@ -50,7 +50,8 @@ try{
  const manifest=join(temp,'manifest.json');writeFileSync(manifest,JSON.stringify(config));
  execFileSync(process.execPath,['scripts/build.mjs'],{cwd:new URL('..',import.meta.url),env:{...process.env,COMMERCE_WEB_TEST_OUTPUT:join(temp,'site'),COMMERCE_WEB_MANIFEST:manifest,COMMERCE_WEB_MANIFEST_SHA256:createHash('sha256').update(readFileSync(manifest)).digest('hex')},stdio:'inherit'});
  browser=await chromium.launch({headless:true,...process.env.COMMERCE_CHROMIUM_PATH?{executablePath:process.env.COMMERCE_CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage']}:{}});
- const page=await browser.newPage({viewport:{width:1280,height:900}});page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ const context=await browser.newContext({viewport:{width:1280,height:900}});
+ const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
  const merchantABI=new Interface(ABIS.MerchantRegistry420);
  await page.exposeFunction('walletRequest',async call=>{
    if(['eth_accounts','eth_requestAccounts'].includes(call.method))return [order.seller];

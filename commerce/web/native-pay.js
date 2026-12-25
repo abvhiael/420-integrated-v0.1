@@ -9,7 +9,7 @@ export const invoiceABI=new Interface(['function getInvoice(bytes32) view return
 export const orderABI=new Interface(['function getOrder(bytes32) view returns(tuple(bytes32 listingId,uint32 listingRevision,address buyer,address seller,uint256 quantity,address paymentAsset,uint256 totalAmount,bytes32 settlementAdapterId,bytes32 paymentRef,bytes32 fulfillmentHash,bytes32 disputeHash,uint8 status,uint64 createdAt,uint64 updatedAt))','function orderGuard(bytes32) view returns(address)']);
 export const merchantABI=new Interface(['function currentPayout(bytes32) view returns(address primary,uint32 version,bytes32 planHash)']);
 export const paymentABI=new Interface([
-  'function derivePaymentId(bytes32,address,address,address,uint256,address,uint256,bytes32,uint256) view returns(bytes32)',
+  'function derivePaymentId(bytes32,address,address,address,uint256,address,uint256,bytes32,uint256) pure returns(bytes32)',
   'function checkoutPaymentForInvoice(bytes32) view returns(bytes32)',
   'function getPayment(bytes32) view returns(tuple(bytes32 invoiceId,address payer,address merchant,address inputAsset,uint256 inputAmount,address settlementAsset,uint256 settlementAmount,bytes32 quoteId,uint256 payerNonce,bytes32 receiptHash,uint256 tipAmount,uint256 refundedAmount,uint8 status))'
 ]);

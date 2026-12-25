@@ -191,3 +191,20 @@ exact configured Host; all existing signature/nonce/tenant checks still apply.
 SDK requests omit cookies. The proxy must preserve Host, enforce HTTPS, and never
 substitute forwarding metadata for Wallet authorization. Same-origin deployments
 are required by the builder's approved manifest and CSP.
+
+## HSM-R05 refund request and evidence reconciliation
+
+SQLite migration 007 preserves the original immutable refund outbox and adds
+finalized observation rows (request ID, block number/hash, accounting, escrow,
+state and exact delivery proof). Repeat requests reuse the same refund ID even
+after full delivery. Pending budget excludes only independently verified executed
+requests. Writes serialize; stale finality and inconsistent evidence fail closed.
+The existing merchant remedy endpoint accepts the same amount and reason fields;
+its response now includes optional exact merchant-funded intent and independent
+unsigned governance handoff proposals when the approved RefundManager is bound.
+Cumulative authorization and escrow cannot establish approval of an individual
+request. A record-only legacy refund is not delivered and must not be reissued
+with another ID to bypass accounting. Per-asset gross is principal plus tip;
+unknown delivery propagates null to refunded/net totals. All financial actions
+remain owned by Pay. No deployed historical state migration or live transfer is
+asserted.

@@ -1,0 +1,94 @@
+name: HSM-R05 targeted web dependency remediation
+on:
+  push:
+    branches: ['implementation/hsm-r05-refunds']
+    paths: ['.github/workflows/hsm-r05-dependency-corrective.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  dependency-corrective:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify archived branch and generate exact patched dependency lock
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r05-dependency-corrective
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          (cd qualification/hsm-r05 && sha256sum -c SHA256SUMS)
+          git diff --exit-code 17a1b0c90b76400770b9f1cc79a703377decc593 HEAD -- contracts packages/420-sdk commerce/src commerce/sql commerce/test commerce/package.json commerce/package-lock.json
+          git diff --exit-code 1a181c4682e612e66ae0023909320f545ddaab35 HEAD -- commerce
+          {
+            npm install --prefix commerce/web --package-lock-only --ignore-scripts --save-exact --no-audit --no-fund ethers@6.18.0
+            npm install --prefix commerce/web --package-lock-only --ignore-scripts --save-exact --save-dev --no-audit --no-fund eslint@10.17.0
+            npm update --prefix commerce/web cross-spawn minimatch --package-lock-only --ignore-scripts --no-audit --no-fund
+            node --input-type=module - <<'JS'
+            import assert from 'node:assert/strict';
+            import {readFileSync} from 'node:fs';
+            const p=JSON.parse(readFileSync('commerce/web/package.json'));
+            const l=JSON.parse(readFileSync('commerce/web/package-lock.json'));
+            assert.equal(p.dependencies.ethers,'6.18.0');
+            assert.equal(p.devDependencies.eslint,'10.17.0');
+            assert.equal(l.packages['node_modules/ethers'].version,'6.18.0');
+            assert.equal(l.packages['node_modules/eslint'].version,'10.17.0');
+            assert.deepEqual(l.packages[''].dependencies,p.dependencies);
+            assert.deepEqual(l.packages[''].devDependencies,p.devDependencies);
+            for(const n of ['ethers','ws','eslint','cross-spawn','minimatch','@eslint/config-array']){
+              for(const [k,v] of Object.entries(l.packages)) if(k.endsWith('node_modules/'+n)) console.log(k,v.version);
+            }
+          JS
+            git diff --stat -- commerce/web/package.json commerce/web/package-lock.json
+            git diff --check -- commerce/web/package.json commerce/web/package-lock.json
+          } 2>&1 | tee artifacts/hsm-r05-dependency-corrective/lock-generation.log
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add commerce/web/package.json commerce/web/package-lock.json
+          git diff --cached --name-only | sort > artifacts/hsm-r05-dependency-corrective/changed-paths.txt
+          printf '%s\n' commerce/web/package-lock.json commerce/web/package.json | diff - artifacts/hsm-r05-dependency-corrective/changed-paths.txt
+          git commit -m 'HSM-R05: upgrade vulnerable Commerce web dependency lock'
+          git push origin HEAD:refs/heads/implementation/hsm-r05-refunds
+          git rev-parse HEAD > artifacts/hsm-r05-dependency-corrective/qualified-candidate.txt
+          git diff --exit-code HEAD -- commerce contracts packages
+      - name: Audit exact full and runtime locked dependency graph
+        run: |
+          set -euo pipefail
+          full=0
+          runtime=0
+          npm audit --prefix commerce/web --audit-level=moderate --json > artifacts/hsm-r05-dependency-corrective/full.json || full=$?
+          npm audit --prefix commerce/web --omit=dev --audit-level=moderate --json > artifacts/hsm-r05-dependency-corrective/runtime.json || runtime=$?
+          printf 'full=%s\nruntime=%s\n' "$full" "$runtime" | tee artifacts/hsm-r05-dependency-corrective/audit-status.txt
+          cat artifacts/hsm-r05-dependency-corrective/full.json artifacts/hsm-r05-dependency-corrective/runtime.json
+          test "$full" -eq 0 && test "$runtime" -eq 0
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Exact affected dependency, ABI, Wallet and browser regressions
+        run: |
+          set -euo pipefail
+          npm ci --prefix commerce --ignore-scripts
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+          python3 scripts/commerce/qualify-hsm-r05-abi.py 2>&1 | tee artifacts/hsm-r05-dependency-corrective/abi.log
+          {
+            cd commerce/web
+            npm run lint
+            node --test test/merchant-refund.test.mjs test/native-pay.test.mjs test/wallet.test.mjs
+            npm run build
+            npx playwright install --with-deps chromium
+            node test/browser-r05.mjs
+          } 2>&1 | tee artifacts/hsm-r05-dependency-corrective/browser.log
+          git diff --exit-code HEAD -- commerce contracts packages
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r05-dependency-corrective-${{ github.sha }}
+          path: artifacts/hsm-r05-dependency-corrective

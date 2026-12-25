@@ -1,0 +1,11 @@
+{
+  "artifact": 17813298943,
+  "conclusion": "success",
+  "head_sha": "2d83bea87b8e18cc0a5b9422bb33e12aa97b036f",
+  "job": 159807889697,
+  "member_count": 8,
+  "name": "dependency-corrective",
+  "qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
+  "run": 51696662967,
+  "sha256": "36a25b16e73682354b1e6a6c3c1e256202e718179a993b51c932196a3803d131"
+}

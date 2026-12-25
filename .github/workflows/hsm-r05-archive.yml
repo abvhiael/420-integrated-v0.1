@@ -1,0 +1,200 @@
+name: HSM-R05 evidence archive and dependency correction
+on:
+  push:
+    branches: ['implementation/hsm-r05-refunds']
+    paths: ['.github/workflows/hsm-r05-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Archive completed original and corrective runs without executing implementation qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile,io
+          repo=os.environ['GITHUB_REPOSITORY']
+          root=pathlib.Path('qualification/hsm-r05')
+          root.mkdir(parents=True,exist_ok=True)
+          specs=[
+              (51669117318,'7fc4ab16cdacda230815ddc71e49de0bc61a6559',{'refund-contract-abi':(159716787176,17802415676,'97d382dfe9edf700ac6fba665d53b7a926cdd673d5533bc3bdb907ff9a963602','failure'),'refund-service':(159716787098,17801553198,'5099b7e2174db4610bf22c29d3985b119f923cb90ceb2505dc14b3586a90f14e','failure'),'refund-wallet-browser':(159716786776,17802121317,'2f03e9973b1ad16ea088358db09980d1c6fcb535b4648047d9a95698ba94e248','failure')}),
+              (51693745060,'17a1b0c90b76400770b9f1cc79a703377decc593',{'refund-contract-abi':(159798244601,17811238782,'76ec9c23b344b0544e631b7aa57e82dfd9013142262473b187722315c11243ce','failure'),'refund-service':(159798245102,17812640321,'02b150baf859ff0480a1746997dac3fa5409a3f7d49a83651f17c59648d28a5e','success'),'refund-wallet-browser':(159798244978,17812635295,'32e1c85392a68ad3ef07570d7b2cdf7aede2dbc42efa9990e38c8e2e1630f2ce','failure')}),
+              (51695736931,'1a181c4682e612e66ae0023909320f545ddaab35',None)
+          ]
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          def get(endpoint):
+              return subprocess.check_output(['gh','api','--allow-escape-sequences',f'repos/{repo}/actions/{endpoint}'])
+          def put(p,b):
+              p.parent.mkdir(parents=True,exist_ok=True)
+              if p.exists():assert p.read_bytes()==b,p
+              else:p.write_bytes(b)
+          def dump(p,v):put(p,(json.dumps(v,indent=2,sort_keys=True)+'\n').encode())
+          records=[]
+          for rid,head,expected in specs:
+              rawrun=get(f'runs/{rid}');run=json.loads(rawrun)
+              assert run['head_sha']==head
+              if run['status']!='completed':
+                  assert expected is None
+                  print(f'Run {rid} still executing; not falsely archived as complete')
+                  continue
+              rawjobs=get(f'runs/{rid}/jobs?per_page=100');jobs=json.loads(rawjobs)['jobs']
+              rawarts=get(f'runs/{rid}/artifacts?per_page=100');arts=json.loads(rawarts)['artifacts']
+              if expected is not None:assert len(jobs)==len(expected) and len(arts)==len(expected)
+              else:assert len(jobs)==len(arts)==3
+              d=root/str(rid)
+              put(d/'run.json',rawrun);put(d/'jobs.json',rawjobs);put(d/'artifacts.json',rawarts)
+              for job in jobs:
+                  name=job['name'];jid=job['id'];conclusion=job['conclusion']
+                  assert job['status']=='completed' and conclusion in ('success','failure')
+                  if expected is not None:
+                      ej,aid,digest,ec=expected[name];assert jid==ej and conclusion==ec
+                      art=next(a for a in arts if a['id']==aid)
+                  else:
+                      prefix={'refund-abi-corrective':'hsm-r05-abi-','refund-wallet-browser':'hsm-r05-browser-','refund-web-dependency-security':'hsm-r05-dependencies-'}[name]
+                      art=next(a for a in arts if a['name']==prefix+head)
+                      aid=art['id'];digest=art['digest'].removeprefix('sha256:')
+                  assert not art['expired'] and art['digest']=='sha256:'+digest
+                  raw=get(f'artifacts/{aid}/zip');assert sha(raw)==digest
+                  jdir=d/name
+                  put(jdir/'original.zip',raw)
+                  put(jdir/'job.log',get(f'jobs/{jid}/logs'))
+                  members={}
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      assert z.testzip() is None
+                      assert z.read('qualified-candidate.txt').decode().strip()==head
+                      for info in z.infolist():
+                          if info.is_dir():continue
+                          n=info.filename
+                          assert not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts and n not in members
+                          members[n]=sha(z.read(n))
+                  dump(jdir/'member-sha256.json',members)
+                  record={'run':rid,'job':jid,'name':name,'head_sha':head,'artifact':aid,'sha256':digest,'conclusion':conclusion,'member_count':len(members)}
+                  dump(jdir/'archive-verification.json',record);records.append(record)
+          (root/'CI-ACCOUNTABILITY.json').write_text(json.dumps({'records':records,'scope':'Original and corrective completed HSM-R05 qualification only; no implementation tests executed by archive'},indent=2)+'\n')
+          (root/'SHA256SUMS').write_text(''.join(sha(p.read_bytes())+'  '+str(p.relative_to(root))+'\n' for p in sorted(root.rglob('*')) if p.is_file() and p!=root/'SHA256SUMS'))
+          print('Verified original ZIPs:',len(records),'members:',sum(r['member_count'] for r in records))
+          PY
+          (cd qualification/hsm-r05 && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/hsm-r05
+          git commit -m 'HSM-R05: archive original and completed corrective qualification evidence'
+          git push origin HEAD:refs/heads/implementation/hsm-r05-refunds
+      - name: Independently read back archive from repository and verify every checksum
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/implementation/hsm-r05-refunds
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          temp="$(mktemp -d)"
+          git archive FETCH_HEAD qualification/hsm-r05 | tar -xf - -C "$temp"
+          cd "$temp/qualification/hsm-r05"
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import pathlib,hashlib,json,zipfile
+          root=pathlib.Path('.')
+          expected={line.split('  ',1)[1] for line in (root/'SHA256SUMS').read_text().splitlines()}
+          assert expected=={str(p) for p in root.rglob('*') if p.is_file() and p.name!='SHA256SUMS'}
+          records=json.loads((root/'CI-ACCOUNTABILITY.json').read_text())['records']
+          for r in records:
+              d=root/str(r['run'])/r['name']
+              assert hashlib.sha256((d/'original.zip').read_bytes()).hexdigest()==r['sha256']
+              with zipfile.ZipFile(d/'original.zip') as z:
+                  actual={i.filename:hashlib.sha256(z.read(i.filename)).hexdigest() for i in z.infolist() if not i.is_dir()}
+                  assert actual==json.loads((d/'member-sha256.json').read_text())
+          print('Independent repository readback passed:',len(records),'ZIP files;',len(expected),'checksums')
+          PY
+  dependency-corrective:
+    needs: archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: implementation/hsm-r05-refunds
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify archived branch and generate exact patched dependency lock
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r05-dependency-corrective
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          git diff --exit-code "$GITHUB_SHA" HEAD -- commerce contracts packages scripts .github/workflows
+          git diff --exit-code 17a1b0c90b76400770b9f1cc79a703377decc593 HEAD -- contracts packages/420-sdk commerce/src commerce/sql commerce/test commerce/package.json commerce/package-lock.json
+          git diff --exit-code 1a181c4682e612e66ae0023909320f545ddaab35 HEAD -- commerce
+          {
+            npm install --prefix commerce/web --package-lock-only --ignore-scripts --save-exact --no-audit --no-fund ethers@6.18.0
+            npm install --prefix commerce/web --package-lock-only --ignore-scripts --save-exact --save-dev --no-audit --no-fund eslint@10.17.0
+            npm update --prefix commerce/web cross-spawn minimatch --package-lock-only --ignore-scripts --no-audit --no-fund
+            node --input-type=module - <<'JS'
+            import assert from 'node:assert/strict';
+            import {readFileSync} from 'node:fs';
+            const p=JSON.parse(readFileSync('commerce/web/package.json'));
+            const l=JSON.parse(readFileSync('commerce/web/package-lock.json'));
+            assert.equal(p.dependencies.ethers,'6.18.0');
+            assert.equal(p.devDependencies.eslint,'10.17.0');
+            assert.equal(l.packages['node_modules/ethers'].version,'6.18.0');
+            assert.equal(l.packages['node_modules/eslint'].version,'10.17.0');
+            assert.deepEqual(l.packages[''].dependencies,p.dependencies);
+            assert.deepEqual(l.packages[''].devDependencies,p.devDependencies);
+            for(const n of ['ethers','ws','eslint','cross-spawn','minimatch','@eslint/config-array']){
+              for(const [k,v] of Object.entries(l.packages)) if(k.endsWith('node_modules/'+n)) console.log(k,v.version);
+            }
+            JS
+            git diff --stat -- commerce/web/package.json commerce/web/package-lock.json
+            git diff --check -- commerce/web/package.json commerce/web/package-lock.json
+          } 2>&1 | tee artifacts/hsm-r05-dependency-corrective/lock-generation.log
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add commerce/web/package.json commerce/web/package-lock.json
+          git diff --cached --name-only | sort > artifacts/hsm-r05-dependency-corrective/changed-paths.txt
+          printf '%s\n' commerce/web/package-lock.json commerce/web/package.json | diff - artifacts/hsm-r05-dependency-corrective/changed-paths.txt
+          git commit -m 'HSM-R05: upgrade vulnerable Commerce web dependency lock'
+          git push origin HEAD:refs/heads/implementation/hsm-r05-refunds
+          git rev-parse HEAD > artifacts/hsm-r05-dependency-corrective/qualified-candidate.txt
+          git diff --exit-code HEAD -- commerce contracts packages
+      - name: Audit exact full and runtime locked dependency graph
+        run: |
+          set -euo pipefail
+          full=0
+          runtime=0
+          npm audit --prefix commerce/web --audit-level=moderate --json > artifacts/hsm-r05-dependency-corrective/full.json || full=$?
+          npm audit --prefix commerce/web --omit=dev --audit-level=moderate --json > artifacts/hsm-r05-dependency-corrective/runtime.json || runtime=$?
+          printf 'full=%s\nruntime=%s\n' "$full" "$runtime" | tee artifacts/hsm-r05-dependency-corrective/audit-status.txt
+          cat artifacts/hsm-r05-dependency-corrective/full.json artifacts/hsm-r05-dependency-corrective/runtime.json
+          test "$full" -eq 0 && test "$runtime" -eq 0
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Exact affected dependency, ABI, Wallet and browser regressions
+        run: |
+          set -euo pipefail
+          npm ci --prefix commerce --ignore-scripts
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+          python3 scripts/commerce/qualify-hsm-r05-abi.py 2>&1 | tee artifacts/hsm-r05-dependency-corrective/abi.log
+          {
+            cd commerce/web
+            npm run lint
+            node --test test/merchant-refund.test.mjs test/native-pay.test.mjs test/wallet.test.mjs
+            npm run build
+            npx playwright install --with-deps chromium
+            node test/browser-r05.mjs
+          } 2>&1 | tee artifacts/hsm-r05-dependency-corrective/browser.log
+          git diff --exit-code HEAD -- commerce contracts packages
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r05-dependency-corrective-${{ github.sha }}
+          path: artifacts/hsm-r05-dependency-corrective

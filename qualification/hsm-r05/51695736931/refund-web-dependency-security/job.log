@@ -1,0 +1,592 @@
+﻿2026-12-25T00:41:07.5701121Z Current runner version: '2.338.2'
+2026-12-25T00:41:07.5725907Z ##[group]Runner Image Provisioner
+2026-12-25T00:41:07.5726759Z Hosted Compute Agent
+2026-12-25T00:41:07.5727419Z Version: 20261111.635
+2026-12-25T00:41:07.5728022Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-25T00:41:07.5728700Z Build Date: 2026-11-11T01:49:01Z
+2026-12-25T00:41:07.5729481Z Worker ID: {dc51daeb-6179-4ea5-83cc-20377c779147}
+2026-12-25T00:41:07.5730165Z Region: westus2
+2026-12-25T00:41:07.5730772Z Cloud: Azure
+2026-12-25T00:41:07.5731281Z ##[endgroup]
+2026-12-25T00:41:07.5732841Z ##[group]Operating System
+2026-12-25T00:41:07.5733476Z Ubuntu
+2026-12-25T00:41:07.5733969Z 24.04.5
+2026-12-25T00:41:07.5734485Z LTS
+2026-12-25T00:41:07.5734988Z ##[endgroup]
+2026-12-25T00:41:07.5735506Z ##[group]Runner Image
+2026-12-25T00:41:07.5736085Z Image: ubuntu-24.04
+2026-12-25T00:41:07.5736611Z Version: 20261129.29.1
+2026-12-25T00:41:07.5737849Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-25T00:41:07.5739301Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-25T00:41:07.5740696Z ##[endgroup]
+2026-12-25T00:41:07.5741948Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T00:41:07.5744239Z Contents: read
+2026-12-25T00:41:07.5744788Z Metadata: read
+2026-12-25T00:41:07.5745327Z ##[endgroup]
+2026-12-25T00:41:07.5747616Z Secret source: Actions
+2026-12-25T00:41:07.5748487Z Cache mode: write
+2026-12-25T00:41:07.5749281Z Prepare workflow directory
+2026-12-25T00:41:07.6060332Z Prepare all required actions
+2026-12-25T00:41:07.6136231Z Getting action download info
+2026-12-25T00:41:08.0548773Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-25T00:41:08.1834341Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-25T00:41:08.3300923Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-25T00:41:08.6059214Z Complete job name: refund-web-dependency-security
+2026-12-25T00:41:08.6848425Z ##[group]Run actions/checkout@v4
+2026-12-25T00:41:08.6849506Z with:
+2026-12-25T00:41:08.6850051Z   ref: 1a181c4682e612e66ae0023909320f545ddaab35
+2026-12-25T00:41:08.6850760Z   repository: abvhiael/420-integrated-v0.1
+2026-12-25T00:41:08.6854929Z   token: ***
+2026-12-25T00:41:08.6855425Z   ssh-strict: true
+2026-12-25T00:41:08.6855924Z   ssh-user: git
+2026-12-25T00:41:08.6856440Z   persist-credentials: true
+2026-12-25T00:41:08.6857010Z   clean: true
+2026-12-25T00:41:08.6857523Z   sparse-checkout-cone-mode: true
+2026-12-25T00:41:08.6858092Z   fetch-depth: 1
+2026-12-25T00:41:08.6858562Z   fetch-tags: false
+2026-12-25T00:41:08.6859083Z   show-progress: true
+2026-12-25T00:41:08.6859603Z   lfs: false
+2026-12-25T00:41:08.6860122Z   submodules: false
+2026-12-25T00:41:08.6860619Z   set-safe-directory: true
+2026-12-25T00:41:08.6861148Z   allow-unsafe-pr-checkout: false
+2026-12-25T00:41:08.6862171Z ##[endgroup]
+2026-12-25T00:41:08.9674951Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-25T00:41:08.9677482Z ##[group]Getting Git version info
+2026-12-25T00:41:08.9678525Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T00:41:08.9679757Z [command]/usr/bin/git version
+2026-12-25T00:41:08.9987158Z git version 2.56.1
+2026-12-25T00:41:09.0009807Z ##[endgroup]
+2026-12-25T00:41:09.0033827Z Temporarily overriding HOME='/home/runner/work/_temp/38329b03-99a8-4d85-b384-da72c91aecac' before making global git config changes
+2026-12-25T00:41:09.0037037Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T00:41:09.0043315Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T00:41:09.0111469Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T00:41:09.0120624Z ##[group]Initializing the repository
+2026-12-25T00:41:09.0122632Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T00:41:09.0261684Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T00:41:09.0263254Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T00:41:09.0264675Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T00:41:09.0265488Z hint: call:
+2026-12-25T00:41:09.0265939Z hint:
+2026-12-25T00:41:09.0266779Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T00:41:09.0267656Z hint:
+2026-12-25T00:41:09.0268645Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T00:41:09.0270093Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T00:41:09.0270898Z hint:
+2026-12-25T00:41:09.0271714Z hint: 	git branch -m <name>
+2026-12-25T00:41:09.0272459Z hint:
+2026-12-25T00:41:09.0273597Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T00:41:09.0275133Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-25T00:41:09.0283341Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T00:41:09.0344595Z ##[endgroup]
+2026-12-25T00:41:09.0345513Z ##[group]Disabling automatic garbage collection
+2026-12-25T00:41:09.0348631Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-25T00:41:09.0387678Z ##[endgroup]
+2026-12-25T00:41:09.0388913Z ##[group]Setting up auth
+2026-12-25T00:41:09.0394718Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T00:41:09.0434190Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T00:41:09.0832515Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T00:41:09.0866344Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T00:41:09.1059429Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T00:41:09.1094578Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T00:41:09.1293131Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T00:41:09.1338375Z ##[endgroup]
+2026-12-25T00:41:09.1339384Z ##[group]Fetching the repository
+2026-12-25T00:41:09.1356600Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 1a181c4682e612e66ae0023909320f545ddaab35
+2026-12-25T00:42:25.4976354Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T00:42:25.5003163Z  * branch              1a181c4682e612e66ae0023909320f545ddaab35 -> FETCH_HEAD
+2026-12-25T00:42:25.5016042Z ##[endgroup]
+2026-12-25T00:42:25.5022188Z ##[group]Determining the checkout info
+2026-12-25T00:42:25.5023575Z ##[endgroup]
+2026-12-25T00:42:25.5024393Z [command]/usr/bin/git sparse-checkout disable
+2026-12-25T00:42:25.5076891Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T00:42:25.5122492Z ##[group]Checking out the ref
+2026-12-25T00:42:25.5129675Z [command]/usr/bin/git checkout --progress --force 1a181c4682e612e66ae0023909320f545ddaab35
+2026-12-25T00:42:26.6696521Z Updating files:  10% (2336/22230)
+2026-12-25T00:42:26.8047847Z Updating files:  11% (2446/22230)
+2026-12-25T00:42:26.9184961Z Updating files:  12% (2668/22230)
+2026-12-25T00:42:27.0288675Z Updating files:  13% (2890/22230)
+2026-12-25T00:42:27.0572458Z Updating files:  14% (3113/22230)
+2026-12-25T00:42:27.1002315Z Updating files:  15% (3335/22230)
+2026-12-25T00:42:27.1528538Z Updating files:  16% (3557/22230)
+2026-12-25T00:42:27.1644530Z Updating files:  17% (3780/22230)
+2026-12-25T00:42:27.1746465Z Updating files:  18% (4002/22230)
+2026-12-25T00:42:27.3121914Z Updating files:  19% (4224/22230)
+2026-12-25T00:42:27.5383232Z Updating files:  20% (4446/22230)
+2026-12-25T00:42:28.0320014Z Updating files:  20% (4518/22230)
+2026-12-25T00:42:28.2198135Z Updating files:  21% (4669/22230)
+2026-12-25T00:42:28.5465269Z Updating files:  22% (4891/22230)
+2026-12-25T00:42:28.6863281Z Updating files:  22% (4974/22230)
+2026-12-25T00:42:28.7813500Z Updating files:  23% (5113/22230)
+2026-12-25T00:42:28.7860537Z Updating files:  24% (5336/22230)
+2026-12-25T00:42:28.7920751Z Updating files:  25% (5558/22230)
+2026-12-25T00:42:28.8256018Z Updating files:  26% (5780/22230)
+2026-12-25T00:42:28.8375238Z Updating files:  27% (6003/22230)
+2026-12-25T00:42:28.8461483Z Updating files:  28% (6225/22230)
+2026-12-25T00:42:28.8580368Z Updating files:  29% (6447/22230)
+2026-12-25T00:42:28.8677569Z Updating files:  30% (6669/22230)
+2026-12-25T00:42:28.8766316Z Updating files:  31% (6892/22230)
+2026-12-25T00:42:28.8837770Z Updating files:  32% (7114/22230)
+2026-12-25T00:42:28.8950784Z Updating files:  33% (7336/22230)
+2026-12-25T00:42:28.9079078Z Updating files:  34% (7559/22230)
+2026-12-25T00:42:28.9652500Z Updating files:  35% (7781/22230)
+2026-12-25T00:42:28.9771640Z Updating files:  36% (8003/22230)
+2026-12-25T00:42:28.9911564Z Updating files:  37% (8226/22230)
+2026-12-25T00:42:29.0511475Z Updating files:  38% (8448/22230)
+2026-12-25T00:42:29.0647129Z Updating files:  39% (8670/22230)
+2026-12-25T00:42:29.0751442Z Updating files:  40% (8892/22230)
+2026-12-25T00:42:29.0872937Z Updating files:  41% (9115/22230)
+2026-12-25T00:42:29.0937531Z Updating files:  42% (9337/22230)
+2026-12-25T00:42:29.1010824Z Updating files:  43% (9559/22230)
+2026-12-25T00:42:29.1164471Z Updating files:  44% (9782/22230)
+2026-12-25T00:42:29.6619462Z Updating files:  45% (10004/22230)
+2026-12-25T00:42:29.7011272Z Updating files:  45% (10180/22230)
+2026-12-25T00:42:30.2707474Z Updating files:  46% (10226/22230)
+2026-12-25T00:42:30.3029549Z Updating files:  47% (10449/22230)
+2026-12-25T00:42:30.3176299Z Updating files:  48% (10671/22230)
+2026-12-25T00:42:30.3276298Z Updating files:  49% (10893/22230)
+2026-12-25T00:42:30.4152733Z Updating files:  50% (11115/22230)
+2026-12-25T00:42:30.4315089Z Updating files:  51% (11338/22230)
+2026-12-25T00:42:30.4379244Z Updating files:  52% (11560/22230)
+2026-12-25T00:42:30.4525644Z Updating files:  53% (11782/22230)
+2026-12-25T00:42:30.4688420Z Updating files:  54% (12005/22230)
+2026-12-25T00:42:30.4834184Z Updating files:  55% (12227/22230)
+2026-12-25T00:42:30.4933523Z Updating files:  56% (12449/22230)
+2026-12-25T00:42:30.5054089Z Updating files:  57% (12672/22230)
+2026-12-25T00:42:30.5243910Z Updating files:  58% (12894/22230)
+2026-12-25T00:42:30.5371831Z Updating files:  59% (13116/22230)
+2026-12-25T00:42:30.5391799Z Updating files:  59% (13331/22230)
+2026-12-25T00:42:30.5523015Z Updating files:  60% (13338/22230)
+2026-12-25T00:42:31.2386064Z Updating files:  61% (13561/22230)
+2026-12-25T00:42:31.2486585Z Updating files:  62% (13783/22230)
+2026-12-25T00:42:31.3026468Z Updating files:  63% (14005/22230)
+2026-12-25T00:42:31.3174846Z Updating files:  64% (14228/22230)
+2026-12-25T00:42:31.3722788Z Updating files:  65% (14450/22230)
+2026-12-25T00:42:31.3951840Z Updating files:  66% (14672/22230)
+2026-12-25T00:42:31.4037939Z Updating files:  67% (14895/22230)
+2026-12-25T00:42:31.4125934Z Updating files:  68% (15117/22230)
+2026-12-25T00:42:31.4219580Z Updating files:  69% (15339/22230)
+2026-12-25T00:42:31.4392422Z Updating files:  70% (15561/22230)
+2026-12-25T00:42:31.4494585Z Updating files:  71% (15784/22230)
+2026-12-25T00:42:31.4579858Z Updating files:  72% (16006/22230)
+2026-12-25T00:42:31.5488871Z Updating files:  73% (16228/22230)
+2026-12-25T00:42:31.5560268Z Updating files:  73% (16382/22230)
+2026-12-25T00:42:31.5947929Z Updating files:  74% (16451/22230)
+2026-12-25T00:42:31.6844824Z Updating files:  75% (16673/22230)
+2026-12-25T00:42:31.7065630Z Updating files:  76% (16895/22230)
+2026-12-25T00:42:31.7929618Z Updating files:  77% (17118/22230)
+2026-12-25T00:42:31.9778517Z Updating files:  78% (17340/22230)
+2026-12-25T00:42:31.9852685Z Updating files:  79% (17562/22230)
+2026-12-25T00:42:31.9944133Z Updating files:  80% (17784/22230)
+2026-12-25T00:42:32.3079759Z Updating files:  81% (18007/22230)
+2026-12-25T00:42:32.3185045Z Updating files:  82% (18229/22230)
+2026-12-25T00:42:32.3287385Z Updating files:  83% (18451/22230)
+2026-12-25T00:42:32.3394265Z Updating files:  84% (18674/22230)
+2026-12-25T00:42:32.3499633Z Updating files:  85% (18896/22230)
+2026-12-25T00:42:32.3589569Z Updating files:  86% (19118/22230)
+2026-12-25T00:42:32.3688639Z Updating files:  87% (19341/22230)
+2026-12-25T00:42:32.3802562Z Updating files:  88% (19563/22230)
+2026-12-25T00:42:32.3906593Z Updating files:  89% (19785/22230)
+2026-12-25T00:42:32.4092200Z Updating files:  90% (20007/22230)
+2026-12-25T00:42:32.4193905Z Updating files:  91% (20230/22230)
+2026-12-25T00:42:32.4298423Z Updating files:  92% (20452/22230)
+2026-12-25T00:42:32.4670879Z Updating files:  93% (20674/22230)
+2026-12-25T00:42:32.4879746Z Updating files:  94% (20897/22230)
+2026-12-25T00:42:32.5040520Z Updating files:  95% (21119/22230)
+2026-12-25T00:42:32.5126092Z Updating files:  96% (21341/22230)
+2026-12-25T00:42:32.5235155Z Updating files:  97% (21564/22230)
+2026-12-25T00:42:32.5370267Z Updating files:  98% (21786/22230)
+2026-12-25T00:42:32.5761678Z Updating files:  98% (21886/22230)
+2026-12-25T00:42:32.6153679Z Updating files:  99% (22008/22230)
+2026-12-25T00:42:32.6154727Z Updating files: 100% (22230/22230)
+2026-12-25T00:42:32.6155393Z Updating files: 100% (22230/22230), done.
+2026-12-25T00:42:32.7013455Z Note: switching to '1a181c4682e612e66ae0023909320f545ddaab35'.
+2026-12-25T00:42:32.7013926Z 
+2026-12-25T00:42:32.7014229Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-25T00:42:32.7014882Z changes and commit them, and you can discard any commits you make in this
+2026-12-25T00:42:32.7015647Z state without impacting any branches by switching back to a branch.
+2026-12-25T00:42:32.7015976Z 
+2026-12-25T00:42:32.7016233Z If you want to create a new branch to retain commits you create, you may
+2026-12-25T00:42:32.7016799Z do so (now or later) by using -c with the switch command. Example:
+2026-12-25T00:42:32.7017062Z 
+2026-12-25T00:42:32.7017244Z   git switch -c <new-branch-name>
+2026-12-25T00:42:32.7017487Z 
+2026-12-25T00:42:32.7017634Z Or undo this operation with:
+2026-12-25T00:42:32.7017857Z 
+2026-12-25T00:42:32.7017973Z   git switch -
+2026-12-25T00:42:32.7018156Z 
+2026-12-25T00:42:32.7018372Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-25T00:42:32.7018788Z 
+2026-12-25T00:42:32.7019216Z HEAD is now at 1a181c46 HSM-R05: align canonical refund ABI and Chromium context; scope corrective qualification and dependency audit
+2026-12-25T00:42:32.7262817Z ##[endgroup]
+2026-12-25T00:42:32.7316359Z [command]/usr/bin/git log -1 --format=%H
+2026-12-25T00:42:32.7343528Z 1a181c4682e612e66ae0023909320f545ddaab35
+2026-12-25T00:42:32.8450341Z ##[group]Run actions/setup-node@v4
+2026-12-25T00:42:32.8450718Z with:
+2026-12-25T00:42:32.8451024Z   node-version: 24
+2026-12-25T00:42:32.8451591Z   always-auth: false
+2026-12-25T00:42:32.8452028Z   check-latest: false
+2026-12-25T00:42:32.8454484Z   token: ***
+2026-12-25T00:42:32.8454785Z ##[endgroup]
+2026-12-25T00:42:32.9995917Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-25T00:42:32.9999801Z (node:2209) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T00:42:33.0000723Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T00:42:33.0002970Z ##[group]Environment details
+2026-12-25T00:42:34.6876040Z node: v24.22.3
+2026-12-25T00:42:34.6876608Z npm: 11.19.1
+2026-12-25T00:42:34.6877151Z yarn: 1.22.22
+2026-12-25T00:42:34.6878700Z ##[endgroup]
+2026-12-25T00:42:34.7129775Z ##[group]Run set -euo pipefail
+2026-12-25T00:42:34.7130520Z [36;1mset -euo pipefail[0m
+2026-12-25T00:42:34.7130918Z [36;1mmkdir -p artifacts/hsm-r05-dependencies[0m
+2026-12-25T00:42:34.7131744Z [36;1mgit rev-parse HEAD > artifacts/hsm-r05-dependencies/qualified-candidate.txt[0m
+2026-12-25T00:42:34.7132300Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-25T00:42:34.7132743Z [36;1mfull=0[0m
+2026-12-25T00:42:34.7133065Z [36;1mruntime=0[0m
+2026-12-25T00:42:34.7133608Z [36;1mnpm audit --prefix commerce/web --audit-level=high --json > artifacts/hsm-r05-dependencies/full.json || full=$?[0m
+2026-12-25T00:42:34.7134512Z [36;1mnpm audit --prefix commerce/web --omit=dev --audit-level=high --json > artifacts/hsm-r05-dependencies/runtime.json || runtime=$?[0m
+2026-12-25T00:42:34.7135316Z [36;1mprintf 'full=%s\nruntime=%s\n' "$full" "$runtime" | tee artifacts/hsm-r05-dependencies/status.txt[0m
+2026-12-25T00:42:34.7136161Z [36;1mcat artifacts/hsm-r05-dependencies/full.json artifacts/hsm-r05-dependencies/runtime.json[0m
+2026-12-25T00:42:34.7136756Z [36;1mtest "$full" -eq 0 && test "$runtime" -eq 0[0m
+2026-12-25T00:42:34.7178917Z shell: /usr/bin/bash -e {0}
+2026-12-25T00:42:34.7179407Z ##[endgroup]
+2026-12-25T00:42:38.3842334Z full=1
+2026-12-25T00:42:38.3842853Z runtime=1
+2026-12-25T00:42:38.3845857Z {
+2026-12-25T00:42:38.3846497Z   "auditReportVersion": 2,
+2026-12-25T00:42:38.3847118Z   "vulnerabilities": {
+2026-12-25T00:42:38.3847599Z     "@eslint/config-array": {
+2026-12-25T00:42:38.3848130Z       "name": "@eslint/config-array",
+2026-12-25T00:42:38.3848712Z       "severity": "moderate",
+2026-12-25T00:42:38.3849181Z       "isDirect": false,
+2026-12-25T00:42:38.3849628Z       "via": [
+2026-12-25T00:42:38.3850031Z         "minimatch"
+2026-12-25T00:42:38.3850511Z       ],
+2026-12-25T00:42:38.3850906Z       "effects": [],
+2026-12-25T00:42:38.3851804Z       "range": "0.23.0 - 0.23.5",
+2026-12-25T00:42:38.3852324Z       "nodes": [
+2026-12-25T00:42:38.3852851Z         "node_modules/@eslint/config-array"
+2026-12-25T00:42:38.3853402Z       ],
+2026-12-25T00:42:38.3853807Z       "fixAvailable": true
+2026-12-25T00:42:38.3854249Z     },
+2026-12-25T00:42:38.3854601Z     "cross-spawn": {
+2026-12-25T00:42:38.3854926Z       "name": "cross-spawn",
+2026-12-25T00:42:38.3855272Z       "severity": "critical",
+2026-12-25T00:42:38.3855609Z       "isDirect": false,
+2026-12-25T00:42:38.3855933Z       "via": [
+2026-12-25T00:42:38.3856243Z         {
+2026-12-25T00:42:38.3856713Z           "source": 1250823,
+2026-12-25T00:42:38.3857106Z           "name": "cross-spawn",
+2026-12-25T00:42:38.3857461Z           "dependency": "cross-spawn",
+2026-12-25T00:42:38.3858063Z           "title": "cross-spawn: Command injection on Windows when spawning batch files",
+2026-12-25T00:42:38.3858676Z           "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+2026-12-25T00:42:38.3859184Z           "severity": "critical",
+2026-12-25T00:42:38.3859518Z           "cwe": [
+2026-12-25T00:42:38.3859812Z             "CWE-78"
+2026-12-25T00:42:38.3860170Z           ],
+2026-12-25T00:42:38.3860466Z           "cvss": {
+2026-12-25T00:42:38.3860828Z             "score": 0,
+2026-12-25T00:42:38.3861167Z             "vectorString": null
+2026-12-25T00:42:38.3861811Z           },
+2026-12-25T00:42:38.3862206Z           "range": ">=7.0.0 <7.1.0"
+2026-12-25T00:42:38.3862541Z         },
+2026-12-25T00:42:38.3862818Z         {
+2026-12-25T00:42:38.3863148Z           "source": 1251546,
+2026-12-25T00:42:38.3863481Z           "name": "cross-spawn",
+2026-12-25T00:42:38.3863910Z           "dependency": "cross-spawn",
+2026-12-25T00:42:38.3864475Z           "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+2026-12-25T00:42:38.3865551Z           "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+2026-12-25T00:42:38.3866062Z           "severity": "high",
+2026-12-25T00:42:38.3866396Z           "cwe": [
+2026-12-25T00:42:38.3866726Z             "CWE-88"
+2026-12-25T00:42:38.3867032Z           ],
+2026-12-25T00:42:38.3867575Z           "cvss": {
+2026-12-25T00:42:38.3868005Z             "score": 0,
+2026-12-25T00:42:38.3868388Z             "vectorString": null
+2026-12-25T00:42:38.3868747Z           },
+2026-12-25T00:42:38.3869070Z           "range": ">=7.0.4 <7.1.0"
+2026-12-25T00:42:38.3869412Z         },
+2026-12-25T00:42:38.3869708Z         {
+2026-12-25T00:42:38.3870025Z           "source": 1251581,
+2026-12-25T00:42:38.3870429Z           "name": "cross-spawn",
+2026-12-25T00:42:38.3870796Z           "dependency": "cross-spawn",
+2026-12-25T00:42:38.3871590Z           "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+2026-12-25T00:42:38.3872404Z           "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+2026-12-25T00:42:38.3872835Z           "severity": "high",
+2026-12-25T00:42:38.3873223Z           "cwe": [
+2026-12-25T00:42:38.3873525Z             "CWE-78"
+2026-12-25T00:42:38.3873872Z           ],
+2026-12-25T00:42:38.3874305Z           "cvss": {
+2026-12-25T00:42:38.3874638Z             "score": 8.1,
+2026-12-25T00:42:38.3875129Z             "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+2026-12-25T00:42:38.3875550Z           },
+2026-12-25T00:42:38.3875874Z           "range": ">=7.0.0 <7.1.1"
+2026-12-25T00:42:38.3876249Z         }
+2026-12-25T00:42:38.3876525Z       ],
+2026-12-25T00:42:38.3876862Z       "effects": [],
+2026-12-25T00:42:38.3877193Z       "range": "7.0.0 - 7.1.0",
+2026-12-25T00:42:38.3877522Z       "nodes": [
+2026-12-25T00:42:38.3877894Z         "node_modules/cross-spawn"
+2026-12-25T00:42:38.3878225Z       ],
+2026-12-25T00:42:38.3878529Z       "fixAvailable": true
+2026-12-25T00:42:38.3878872Z     },
+2026-12-25T00:42:38.3879166Z     "eslint": {
+2026-12-25T00:42:38.3879545Z       "name": "eslint",
+2026-12-25T00:42:38.3879885Z       "severity": "moderate",
+2026-12-25T00:42:38.3880230Z       "isDirect": true,
+2026-12-25T00:42:38.3880530Z       "via": [
+2026-12-25T00:42:38.3880860Z         "minimatch"
+2026-12-25T00:42:38.3881189Z       ],
+2026-12-25T00:42:38.3883106Z       "effects": [],
+2026-12-25T00:42:38.3883486Z       "range": "10.0.0-alpha.0 - 10.14.0",
+2026-12-25T00:42:38.3883834Z       "nodes": [
+2026-12-25T00:42:38.3884174Z         "node_modules/eslint"
+2026-12-25T00:42:38.3884525Z       ],
+2026-12-25T00:42:38.3884805Z       "fixAvailable": {
+2026-12-25T00:42:38.3885133Z         "name": "eslint",
+2026-12-25T00:42:38.3885448Z         "version": "10.17.0",
+2026-12-25T00:42:38.3885771Z         "isSemVerMajor": false
+2026-12-25T00:42:38.3886189Z       }
+2026-12-25T00:42:38.3886462Z     },
+2026-12-25T00:42:38.3886761Z     "ethers": {
+2026-12-25T00:42:38.3887054Z       "name": "ethers",
+2026-12-25T00:42:38.3887345Z       "severity": "high",
+2026-12-25T00:42:38.3887720Z       "isDirect": true,
+2026-12-25T00:42:38.3888055Z       "via": [
+2026-12-25T00:42:38.3888364Z         "ws"
+2026-12-25T00:42:38.3888640Z       ],
+2026-12-25T00:42:38.3888932Z       "effects": [],
+2026-12-25T00:42:38.3889312Z       "range": "6.0.0-beta.1 - 6.17.0",
+2026-12-25T00:42:38.3889651Z       "nodes": [
+2026-12-25T00:42:38.3890016Z         "node_modules/ethers"
+2026-12-25T00:42:38.3890325Z       ],
+2026-12-25T00:42:38.3890621Z       "fixAvailable": {
+2026-12-25T00:42:38.3890963Z         "name": "ethers",
+2026-12-25T00:42:38.3891283Z         "version": "6.18.0",
+2026-12-25T00:42:38.3891794Z         "isSemVerMajor": false
+2026-12-25T00:42:38.3892172Z       }
+2026-12-25T00:42:38.3892453Z     },
+2026-12-25T00:42:38.3892775Z     "minimatch": {
+2026-12-25T00:42:38.3893082Z       "name": "minimatch",
+2026-12-25T00:42:38.3893414Z       "severity": "moderate",
+2026-12-25T00:42:38.3893759Z       "isDirect": false,
+2026-12-25T00:42:38.3894112Z       "via": [
+2026-12-25T00:42:38.3894434Z         {
+2026-12-25T00:42:38.3894721Z           "source": 1244623,
+2026-12-25T00:42:38.3895070Z           "name": "minimatch",
+2026-12-25T00:42:38.3895435Z           "dependency": "minimatch",
+2026-12-25T00:42:38.3896174Z           "title": "minimatch has potential denial of service via globparts amplification",
+2026-12-25T00:42:38.3896952Z           "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+2026-12-25T00:42:38.3897396Z           "severity": "moderate",
+2026-12-25T00:42:38.3897735Z           "cwe": [
+2026-12-25T00:42:38.3898079Z             "CWE-405"
+2026-12-25T00:42:38.3898383Z           ],
+2026-12-25T00:42:38.3898729Z           "cvss": {
+2026-12-25T00:42:38.3899027Z             "score": 0,
+2026-12-25T00:42:38.3899368Z             "vectorString": null
+2026-12-25T00:42:38.3899730Z           },
+2026-12-25T00:42:38.3900043Z           "range": ">=7.0.0 <11.0.1"
+2026-12-25T00:42:38.3900395Z         },
+2026-12-25T00:42:38.3900721Z         {
+2026-12-25T00:42:38.3901011Z           "source": 1251034,
+2026-12-25T00:42:38.3901810Z           "name": "minimatch",
+2026-12-25T00:42:38.3902186Z           "dependency": "minimatch",
+2026-12-25T00:42:38.3902777Z           "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+2026-12-25T00:42:38.3903437Z           "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+2026-12-25T00:42:38.3903888Z           "severity": "moderate",
+2026-12-25T00:42:38.3904249Z           "cwe": [
+2026-12-25T00:42:38.3904550Z             "CWE-116"
+2026-12-25T00:42:38.3904868Z           ],
+2026-12-25T00:42:38.3905150Z           "cvss": {
+2026-12-25T00:42:38.3905500Z             "score": 5.4,
+2026-12-25T00:42:38.3906009Z             "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+2026-12-25T00:42:38.3906437Z           },
+2026-12-25T00:42:38.3906764Z           "range": ">=7.4.0 <=11.0.7"
+2026-12-25T00:42:38.3907091Z         }
+2026-12-25T00:42:38.3907437Z       ],
+2026-12-25T00:42:38.3907730Z       "effects": [
+2026-12-25T00:42:38.3908056Z         "@eslint/config-array",
+2026-12-25T00:42:38.3908404Z         "eslint"
+2026-12-25T00:42:38.3908697Z       ],
+2026-12-25T00:42:38.3908991Z       "range": "7.0.0 - 11.0.7",
+2026-12-25T00:42:38.3909408Z       "nodes": [
+2026-12-25T00:42:38.3909733Z         "node_modules/minimatch"
+2026-12-25T00:42:38.3910069Z       ],
+2026-12-25T00:42:38.3910356Z       "fixAvailable": {
+2026-12-25T00:42:38.3910681Z         "name": "eslint",
+2026-12-25T00:42:38.3911028Z         "version": "10.17.0",
+2026-12-25T00:42:38.3911594Z         "isSemVerMajor": false
+2026-12-25T00:42:38.3911952Z       }
+2026-12-25T00:42:38.3912231Z     },
+2026-12-25T00:42:38.3912522Z     "ws": {
+2026-12-25T00:42:38.3912846Z       "name": "ws",
+2026-12-25T00:42:38.3913155Z       "severity": "high",
+2026-12-25T00:42:38.3913536Z       "isDirect": false,
+2026-12-25T00:42:38.3913853Z       "via": [
+2026-12-25T00:42:38.3914152Z         {
+2026-12-25T00:42:38.3914475Z           "source": 1251030,
+2026-12-25T00:42:38.3914795Z           "name": "ws",
+2026-12-25T00:42:38.3915116Z           "dependency": "ws",
+2026-12-25T00:42:38.3915665Z           "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+2026-12-25T00:42:38.3916250Z           "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+2026-12-25T00:42:38.3916713Z           "severity": "high",
+2026-12-25T00:42:38.3917040Z           "cwe": [
+2026-12-25T00:42:38.3917342Z             "CWE-400",
+2026-12-25T00:42:38.3917710Z             "CWE-770"
+2026-12-25T00:42:38.3918022Z           ],
+2026-12-25T00:42:38.3918335Z           "cvss": {
+2026-12-25T00:42:38.3918639Z             "score": 7.5,
+2026-12-25T00:42:38.3919080Z             "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+2026-12-25T00:42:38.3919505Z           },
+2026-12-25T00:42:38.3919876Z           "range": ">=8.0.0 <8.23.0"
+2026-12-25T00:42:38.3920241Z         }
+2026-12-25T00:42:38.3920523Z       ],
+2026-12-25T00:42:38.3920808Z       "effects": [
+2026-12-25T00:42:38.3921116Z         "ethers"
+2026-12-25T00:42:38.3921827Z       ],
+2026-12-25T00:42:38.3922179Z       "range": "8.0.0 - 8.22.2",
+2026-12-25T00:42:38.3922509Z       "nodes": [
+2026-12-25T00:42:38.3922865Z         "node_modules/ws"
+2026-12-25T00:42:38.3923192Z       ],
+2026-12-25T00:42:38.3923458Z       "fixAvailable": {
+2026-12-25T00:42:38.3923952Z         "name": "ethers",
+2026-12-25T00:42:38.3924365Z         "version": "6.18.0",
+2026-12-25T00:42:38.3924721Z         "isSemVerMajor": false
+2026-12-25T00:42:38.3925124Z       }
+2026-12-25T00:42:38.3925382Z     }
+2026-12-25T00:42:38.3925688Z   },
+2026-12-25T00:42:38.3925962Z   "metadata": {
+2026-12-25T00:42:38.3926351Z     "vulnerabilities": {
+2026-12-25T00:42:38.3926708Z       "info": 0,
+2026-12-25T00:42:38.3927018Z       "low": 0,
+2026-12-25T00:42:38.3927336Z       "moderate": 3,
+2026-12-25T00:42:38.3927630Z       "high": 2,
+2026-12-25T00:42:38.3927950Z       "critical": 1,
+2026-12-25T00:42:38.3928263Z       "total": 6
+2026-12-25T00:42:38.3928545Z     },
+2026-12-25T00:42:38.3928884Z     "dependencies": {
+2026-12-25T00:42:38.3929194Z       "prod": 10,
+2026-12-25T00:42:38.3929515Z       "dev": 110,
+2026-12-25T00:42:38.3929831Z       "optional": 27,
+2026-12-25T00:42:38.3930138Z       "peer": 1,
+2026-12-25T00:42:38.3930458Z       "peerOptional": 0,
+2026-12-25T00:42:38.3930820Z       "total": 119
+2026-12-25T00:42:38.3931140Z     }
+2026-12-25T00:42:38.3931691Z   }
+2026-12-25T00:42:38.3931984Z }
+2026-12-25T00:42:38.3932269Z {
+2026-12-25T00:42:38.3932568Z   "auditReportVersion": 2,
+2026-12-25T00:42:38.3932968Z   "vulnerabilities": {
+2026-12-25T00:42:38.3933288Z     "ethers": {
+2026-12-25T00:42:38.3933588Z       "name": "ethers",
+2026-12-25T00:42:38.3933922Z       "severity": "high",
+2026-12-25T00:42:38.3934243Z       "isDirect": true,
+2026-12-25T00:42:38.3934555Z       "via": [
+2026-12-25T00:42:38.3934918Z         "ws"
+2026-12-25T00:42:38.3935210Z       ],
+2026-12-25T00:42:38.3935510Z       "effects": [],
+2026-12-25T00:42:38.3935846Z       "range": "6.0.0-beta.1 - 6.17.0",
+2026-12-25T00:42:38.3936196Z       "nodes": [
+2026-12-25T00:42:38.3936523Z         "node_modules/ethers"
+2026-12-25T00:42:38.3936877Z       ],
+2026-12-25T00:42:38.3937189Z       "fixAvailable": {
+2026-12-25T00:42:38.3937494Z         "name": "ethers",
+2026-12-25T00:42:38.3937819Z         "version": "6.18.0",
+2026-12-25T00:42:38.3938203Z         "isSemVerMajor": false
+2026-12-25T00:42:38.3938519Z       }
+2026-12-25T00:42:38.3938839Z     },
+2026-12-25T00:42:38.3939129Z     "ws": {
+2026-12-25T00:42:38.3939393Z       "name": "ws",
+2026-12-25T00:42:38.3939727Z       "severity": "high",
+2026-12-25T00:42:38.3940045Z       "isDirect": false,
+2026-12-25T00:42:38.3940354Z       "via": [
+2026-12-25T00:42:38.3940720Z         {
+2026-12-25T00:42:38.3940989Z           "source": 1251030,
+2026-12-25T00:42:38.3941499Z           "name": "ws",
+2026-12-25T00:42:38.3941947Z           "dependency": "ws",
+2026-12-25T00:42:38.3942440Z           "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+2026-12-25T00:42:38.3943047Z           "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+2026-12-25T00:42:38.3943489Z           "severity": "high",
+2026-12-25T00:42:38.3943845Z           "cwe": [
+2026-12-25T00:42:38.3944153Z             "CWE-400",
+2026-12-25T00:42:38.3944465Z             "CWE-770"
+2026-12-25T00:42:38.3944803Z           ],
+2026-12-25T00:42:38.3945111Z           "cvss": {
+2026-12-25T00:42:38.3945449Z             "score": 7.5,
+2026-12-25T00:42:38.3945881Z             "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+2026-12-25T00:42:38.3946302Z           },
+2026-12-25T00:42:38.3946656Z           "range": ">=8.0.0 <8.23.0"
+2026-12-25T00:42:38.3946989Z         }
+2026-12-25T00:42:38.3947311Z       ],
+2026-12-25T00:42:38.3947595Z       "effects": [
+2026-12-25T00:42:38.3947898Z         "ethers"
+2026-12-25T00:42:38.3948227Z       ],
+2026-12-25T00:42:38.3948532Z       "range": "8.0.0 - 8.22.2",
+2026-12-25T00:42:38.3948882Z       "nodes": [
+2026-12-25T00:42:38.3949219Z         "node_modules/ws"
+2026-12-25T00:42:38.3949519Z       ],
+2026-12-25T00:42:38.3949837Z       "fixAvailable": {
+2026-12-25T00:42:38.3950151Z         "name": "ethers",
+2026-12-25T00:42:38.3950491Z         "version": "6.18.0",
+2026-12-25T00:42:38.3950837Z         "isSemVerMajor": false
+2026-12-25T00:42:38.3951197Z       }
+2026-12-25T00:42:38.3951820Z     }
+2026-12-25T00:42:38.3952208Z   },
+2026-12-25T00:42:38.3952507Z   "metadata": {
+2026-12-25T00:42:38.3952811Z     "vulnerabilities": {
+2026-12-25T00:42:38.3953135Z       "info": 0,
+2026-12-25T00:42:38.3953498Z       "low": 0,
+2026-12-25T00:42:38.3953795Z       "moderate": 0,
+2026-12-25T00:42:38.3954118Z       "high": 2,
+2026-12-25T00:42:38.3954410Z       "critical": 0,
+2026-12-25T00:42:38.3954715Z       "total": 2
+2026-12-25T00:42:38.3955031Z     },
+2026-12-25T00:42:38.3955344Z     "dependencies": {
+2026-12-25T00:42:38.3955666Z       "prod": 10,
+2026-12-25T00:42:38.3955961Z       "dev": 110,
+2026-12-25T00:42:38.3956267Z       "optional": 27,
+2026-12-25T00:42:38.3956602Z       "peer": 1,
+2026-12-25T00:42:38.3956901Z       "peerOptional": 0,
+2026-12-25T00:42:38.3957272Z       "total": 119
+2026-12-25T00:42:38.3957564Z     }
+2026-12-25T00:42:38.3957848Z   }
+2026-12-25T00:42:38.3958162Z }
+2026-12-25T00:42:38.3971195Z ##[error]Process completed with exit code 1.
+2026-12-25T00:42:38.4080006Z ##[group]Run actions/upload-artifact@v4
+2026-12-25T00:42:38.4080405Z with:
+2026-12-25T00:42:38.4080919Z   name: hsm-r05-dependencies-1a181c4682e612e66ae0023909320f545ddaab35
+2026-12-25T00:42:38.4081578Z   path: artifacts/hsm-r05-dependencies
+2026-12-25T00:42:38.4081962Z   if-no-files-found: warn
+2026-12-25T00:42:38.4082286Z   compression-level: 6
+2026-12-25T00:42:38.4082588Z   overwrite: false
+2026-12-25T00:42:38.4082988Z   include-hidden-files: false
+2026-12-25T00:42:38.4083311Z ##[endgroup]
+2026-12-25T00:42:38.5774868Z (node:2273) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T00:42:38.5775837Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T00:42:38.5859725Z With the provided path, there will be 4 files uploaded
+2026-12-25T00:42:38.5865702Z Artifact name is valid!
+2026-12-25T00:42:38.5866442Z Root directory input is valid!
+2026-12-25T00:42:38.9594334Z Beginning upload of artifact content to blob storage
+2026-12-25T00:42:38.9858680Z (node:2273) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-25T00:42:39.2908360Z Uploaded bytes 2382
+2026-12-25T00:42:39.3701961Z Finished uploading artifact content to blob storage!
+2026-12-25T00:42:39.3702932Z SHA256 digest of uploaded artifact zip is 965ce50dc83cd169b8e60a254dfb4a227cdf3b049c58c1cfde094dea5852813f
+2026-12-25T00:42:39.3703720Z Finalizing artifact upload
+2026-12-25T00:42:39.7241905Z Artifact hsm-r05-dependencies-1a181c4682e612e66ae0023909320f545ddaab35.zip successfully finalized. Artifact ID 17813003034
+2026-12-25T00:42:39.7247381Z Artifact hsm-r05-dependencies-1a181c4682e612e66ae0023909320f545ddaab35 has been successfully uploaded! Final size is 2382 bytes. Artifact ID is 17813003034
+2026-12-25T00:42:39.7249162Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51695736931/artifacts/17813003034
+2026-12-25T00:42:39.7453845Z Post job cleanup.
+2026-12-25T00:42:39.8304141Z [command]/usr/bin/git version
+2026-12-25T00:42:39.8343984Z git version 2.56.1
+2026-12-25T00:42:39.8382605Z Temporarily overriding HOME='/home/runner/work/_temp/92897783-c495-4d49-9e2c-8e6733ff96eb' before making global git config changes
+2026-12-25T00:42:39.8387072Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T00:42:39.8389601Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T00:42:39.8429295Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T00:42:39.8466586Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T00:42:39.8739058Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T00:42:39.8776409Z http.https://github.com/.extraheader
+2026-12-25T00:42:39.8779003Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T00:42:39.8830825Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T00:42:39.9109106Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T00:42:39.9146302Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T00:42:39.9543092Z Cleaning up orphan processes
+2026-12-25T00:42:39.9856664Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

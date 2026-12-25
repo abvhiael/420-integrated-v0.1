@@ -322,7 +322,7 @@ Limits: deterministic spam and impersonation heuristics, positive adult admissio
 
 Repository implementation on `feature/shutterbud-sb17`. Initial candidate `e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d`, run 51666049894: compile, shares, studio and sponsored passed; Registry/AppStore discovery and live evidence preparation failed. Corrective run 51666984636 (candidate `7b0ea23c9134e9e56592133738c64cbb2aab38ce`) passed the actual Registry/AppStore recovery and scoped Identity/share tests. Live corrective run 51667066945 (candidate `d4fa1ae97cf783b0dd370381079f0cfd16d8aa3d`) passed actual local Media/Pay/Chromium. The original failures are retained and are not represented as successes.
 
-Permanent original/corrective archive: [inventory](../../qualification/sb17/inventory.json), nine original ZIPs, 33 internal checksums, 54 archived objects independently verified against fetched repository bytes by run 51693524633, job 159797500155, archive commit `6160931bb79f1f13eea2246f72f02ae00a9d72b2`. Archive-only failure 51668430295 (raw ANSI log download) and publication race 51693337496 were corrected without repeating application tests.
+Permanent original/corrective archive: [inventory](https://github.com/abvhiael/420-integrated-v0.1/blob/43d55aa42f595ba743a4a8061cde0ef1ff085d76/qualification/sb17/inventory.json), nine original ZIPs, 33 internal checksums, 54 archived objects independently verified against fetched repository bytes by run 51693524633, job 159797500155, archive commit `6160931bb79f1f13eea2246f72f02ae00a9d72b2`. Archive-only failure 51668430295 (raw ANSI log download) and publication race 51693337496 were corrected without repeating application tests.
 
 | Acceptance boundary | Disposition |
 |---|---|

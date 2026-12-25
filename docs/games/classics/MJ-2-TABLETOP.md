@@ -6,7 +6,7 @@ The four-seat presentation uses the approved wallpaper, official logo, exact MJ-
 
 Integration: `/games/mahjong`, `/games/mahjong/table`, `/games/mahjong/play` (preview only) and `/games/mahjong/rules`. Table/play render without the social rail. The existing app shell and publishing budgets are extended only for MJ-2; previous game budgets are preserved. Same-route app refresh preserves current table selection and dialog state.
 
-Implementation commit `a089825d442bc62ba5b1fa045a074ca5b58d7122`. Focused local qualification `node --test test/mahjong-tabletop.test.js`: 8/8 PASS. Exact tested file bytes were verified by their Git blob IDs. [Local qualification record](../../../qualification/mj2/LOCAL.json). Existing MJ-1 evidence remains applicable to unchanged artwork.
+Implementation commit `a089825d442bc62ba5b1fa045a074ca5b58d7122`. Focused local qualification `node --test test/mahjong-tabletop.test.js`: 8/8 PASS. Exact tested file bytes were verified by their Git blob IDs. [Local qualification record](https://github.com/abvhiael/420-integrated-v0.1/blob/f905cdd188c816cb21c2cf44e340cfe6a993f850/qualification/mj2/LOCAL.json). Existing MJ-1 evidence remains applicable to unchanged artwork.
 
 ## Final acceptance register
 

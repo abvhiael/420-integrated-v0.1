@@ -1,0 +1,120 @@
+name: HSM-R05 refund recovery corrective qualification
+on:
+  push:
+    branches: ['implementation/hsm-r05-refunds']
+    paths:
+      - 'commerce/web/native-pay.js'
+      - 'commerce/web/test/browser-r05.mjs'
+      - 'commerce/web/package.json'
+      - 'commerce/web/package-lock.json'
+      - 'commerce/qualification/hsm-r05-abi.mjs'
+      - 'scripts/commerce/qualify-hsm-r05-abi.py'
+      - '.github/workflows/hsm-r05-refunds.yml'
+permissions:
+  contents: read
+jobs:
+  refund-abi-corrective:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify exact candidate and retained evidence applicability
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r05-abi
+          git rev-parse HEAD > artifacts/hsm-r05-abi/qualified-candidate.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          baseline=17a1b0c90b76400770b9f1cc79a703377decc593
+          git merge-base --is-ancestor "$baseline" HEAD
+          git diff --exit-code "$baseline" HEAD -- contracts packages/420-sdk commerce/src commerce/sql commerce/test commerce/package.json commerce/package-lock.json scripts/commerce/qualify-hsm-r05.py
+          git diff --name-only "$baseline" HEAD > artifacts/hsm-r05-abi/changed-paths.txt
+          while IFS= read -r file; do
+            case "$file" in
+              commerce/web/native-pay.js|commerce/web/test/browser-r05.mjs|commerce/web/package.json|commerce/web/package-lock.json|commerce/qualification/hsm-r05-abi.mjs|scripts/commerce/qualify-hsm-r05-abi.py|.github/workflows/hsm-r05-refunds.yml|qualification/hsm-r05/*) ;;
+              *) echo "Unexpected scope change: $file"; exit 1 ;;
+            esac
+          done < artifacts/hsm-r05-abi/changed-paths.txt
+          printf '%s\n' "$baseline" '51693745060: Solidity 18/18; two 100000-run fuzz campaigns; service 51/51' > artifacts/hsm-r05-abi/retained-baseline.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Install ABI dependencies
+        run: |
+          npm ci --prefix commerce --ignore-scripts
+          npm ci --prefix commerce/web --ignore-scripts
+      - name: Exact compiled refund ABI only
+        run: |
+          set -euo pipefail
+          python3 scripts/commerce/qualify-hsm-r05-abi.py 2>&1 | tee artifacts/hsm-r05-abi/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r05-abi-${{ github.sha }}
+          path: artifacts/hsm-r05-abi
+  refund-wallet-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci --prefix commerce
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Affected Wallet binding and Chromium transaction qualification
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r05-browser
+          git rev-parse HEAD > artifacts/hsm-r05-browser/qualified-candidate.txt
+          {
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            cd commerce/web
+            node --test test/merchant-refund.test.mjs test/native-pay.test.mjs test/wallet.test.mjs
+            npm run build
+            npx playwright install --with-deps chromium
+            node test/browser-r05.mjs
+          } 2>&1 | tee artifacts/hsm-r05-browser/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r05-browser-${{ github.sha }}
+          path: artifacts/hsm-r05-browser
+  refund-web-dependency-security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Audit exact web dependency lock including development and runtime separately
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r05-dependencies
+          git rev-parse HEAD > artifacts/hsm-r05-dependencies/qualified-candidate.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          full=0
+          runtime=0
+          npm audit --prefix commerce/web --audit-level=high --json > artifacts/hsm-r05-dependencies/full.json || full=$?
+          npm audit --prefix commerce/web --omit=dev --audit-level=high --json > artifacts/hsm-r05-dependencies/runtime.json || runtime=$?
+          printf 'full=%s\nruntime=%s\n' "$full" "$runtime" | tee artifacts/hsm-r05-dependencies/status.txt
+          cat artifacts/hsm-r05-dependencies/full.json artifacts/hsm-r05-dependencies/runtime.json
+          test "$full" -eq 0 && test "$runtime" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r05-dependencies-${{ github.sha }}
+          path: artifacts/hsm-r05-dependencies

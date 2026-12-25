@@ -45,7 +45,7 @@ test('COM-6 refund and dispute handoff never mutates Pay, Market, receipt, order
  assert.equal(before.refundAuthority,'UNBOUND_REFUND_MANAGER');
  f.source.fundedRefund=async()=>({executed:true,record:{paymentId:b32(901),settlementAsset:order.paymentAsset,recipient:buyer.address.toLowerCase(),amount:'100',reasonHash:b32(404)}});
  await assert.rejects(()=>f.service.merchantRefunds(seller.address,store.store_id),e=>e.code==='refund_pay_correlation');
- f.payments.get(b32(901)).refundedAmount='100';
+ f.payments.get(b32(901)).refundedAmount='100';f.source.deliveredRefund=async()=> '100';
  const completed=await f.service.merchantRefunds(seller.address,store.store_id);
  assert.equal(completed.items[0].fundsReturned,true);
  assert.equal(completed.items[0].state,'FUNDS_RETURNED_MARKET_REPORT_PENDING');
@@ -117,6 +117,7 @@ test('COM-6E reconciles partial Pay refunds and rejects impossible refund amount
  order.status='2';order.paymentRef=b32(901);f.orders.set(attempt.orderId,order);
  f.invoices.set(b32(900),{active:true,merchantId:b32(1),merchant:seller.address.toLowerCase(),amount:'100',currency:'0x343230',mode:'0',acceptance:'1',partialPayments:false,expiresAt:'0'});
  f.payments.set(b32(901),{invoiceId:b32(900),payer:buyer.address.toLowerCase(),merchant:seller.address.toLowerCase(),settlementAsset:order.paymentAsset,settlementAmount:'100',receiptHash:b32(55),status:'5',refundedAmount:'40',tipAmount:'0'});
+ f.source.deliveredRefund=async()=> '40';
  const data=await f.service.merchantAnalytics(seller.address,store.store_id);
  assert.deepEqual(data.byAsset[order.paymentAsset],{paidBaseUnits:'100',refundedBaseUnits:'40',netBaseUnits:'60'});
  assert.equal(data.totals.refunded,1);

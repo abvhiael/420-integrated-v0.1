@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "failed_run": 51700372712,
+  "failed_job": 159820058772,
+  "head": "43d55aa42f595ba743a4a8061cde0ef1ff085d76",
+  "conclusion": "failure",
+  "failed_gate": "strict-mkdocs-build",
+  "warning_count": 2,
+  "warnings": [
+    "2026-12-25T01:18:25.5512802Z WARNING -  Doc file 'games/classics/SP-10-PRODUCTION.md' contains a link '../../../qualification/sp10/corrective/PUBLIC.json', but the target '../qualification/sp10/corrective/PUBLIC.json' is not found among documentation files.",
+    "2026-12-25T01:18:27.3688449Z WARNING -  Doc file 'shutterbud/SHUTTERBUD-ACCEPTANCE-REGISTER.md' contains a link '../../qualification/sb17/inventory.json', but the target '../qualification/sb17/inventory.json' is not found among documentation files."
+  ],
+  "log_sha256": "4d86989e7fb0ae3b16b24a97393fd59033c413f8039072019be3b9a41551adbd",
+  "disposition": "Original 18 warnings absent. Two concurrent SP-10 and SB-17 JSON link warnings corrected with verified immutable repository links; strict validation unchanged. Corrective qualification required.",
+  "qualified_implementation": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314"
+}

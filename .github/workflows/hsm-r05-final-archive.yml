@@ -1,0 +1,134 @@
+name: HSM-R05 final evidence archive and reconciliation
+on:
+  push:
+    branches: ['implementation/hsm-r05-refunds']
+    paths: ['.github/workflows/hsm-r05-final-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Preserve final evidence and reconcile acceptance and roadmap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd qualification/hsm-r05 && sha256sum -c SHA256SUMS)
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile,io
+          repo=os.environ['GITHUB_REPOSITORY']
+          root=pathlib.Path('qualification/hsm-r05')
+          candidate='c14b7c3710b60c6f2b28584e9156bb4f6bc08314'
+          def get(endpoint):
+              return subprocess.check_output(['gh','api','--allow-escape-sequences',f'repos/{repo}/actions/{endpoint}'])
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def put(p,b):
+              p.parent.mkdir(parents=True,exist_ok=True)
+              if p.exists():assert p.read_bytes()==b,p
+              else:p.write_bytes(b)
+          def dump(p,v):put(p,(json.dumps(v,indent=2,sort_keys=True)+'\n').encode())
+          account=json.loads((root/'CI-ACCOUNTABILITY.json').read_text())
+          records=account['records']
+          assert len(records)==9
+          specs=[
+              (51696662967,159807889697,17813298943,'2d83bea87b8e18cc0a5b9422bb33e12aa97b036f','36a25b16e73682354b1e6a6c3c1e256202e718179a993b51c932196a3803d131'),
+              (51697133011,159809462914,17813182410,'4020840e60bc2ddc513df87b9bcc406d76837c41','12ce6e3883fc68b70529d95e2eb91946b8f32394728701ab28fdc42b0ba7bc51')]
+          for rid,jid,aid,head,digest in specs:
+              rawrun=get(f'runs/{rid}');run=json.loads(rawrun)
+              rawjobs=get(f'runs/{rid}/jobs?per_page=100');jobs=json.loads(rawjobs)['jobs']
+              rawarts=get(f'runs/{rid}/artifacts?per_page=100');arts=json.loads(rawarts)['artifacts']
+              assert run['head_sha']==head and run['status']=='completed' and run['conclusion']=='success'
+              job=next(j for j in jobs if j['id']==jid)
+              assert job['status']=='completed' and job['conclusion']=='success'
+              art=next(a for a in arts if a['id']==aid)
+              assert not art['expired'] and art['digest']=='sha256:'+digest
+              raw=get(f'artifacts/{aid}/zip');assert sha(raw)==digest
+              d=root/str(rid);jdir=d/job['name']
+              put(d/'run.json',rawrun);put(d/'jobs.json',rawjobs);put(d/'artifacts.json',rawarts)
+              put(jdir/'original.zip',raw);put(jdir/'job.log',get(f'jobs/{jid}/logs'))
+              members={}
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None and z.read('qualified-candidate.txt').decode().strip()==candidate
+                  for i in z.infolist():
+                      if i.is_dir():continue
+                      n=i.filename
+                      assert not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts and n not in members
+                      members[n]=sha(z.read(n))
+                  if rid==51696662967:
+                      assert 'HSM-R05 exact ABI signatures: 23' in z.read('abi.log').decode()
+                      browser=z.read('browser.log').decode()
+                      assert 'pass 35' in browser and 'fail 0' in browser
+                      assert 'full=0' in z.read('audit-status.txt').decode() and 'runtime=0' in z.read('audit-status.txt').decode()
+                      for n in ('full.json','runtime.json'):
+                          v=json.loads(z.read(n))['metadata']['vulnerabilities']
+                          assert all(v[k]==0 for k in ('moderate','high','critical'))
+                  else:
+                      assert 'pass 10' in z.read('shared-service.log').decode() and 'fail 0' in z.read('shared-service.log').decode()
+                      assert 'pass 11' in z.read('shared-browser.log').decode() and '21 PASS, 0 failed, 0 skipped' in z.read('shared-browser.log').decode()
+                      assert not json.loads(z.read('secrets.json'))
+                      v=json.loads(z.read('backend-dependencies.json'))['metadata']['vulnerabilities']
+                      assert all(v[k]==0 for k in ('moderate','high','critical'))
+                      assert json.loads(z.read('ci-impact.json'))['candidate']==candidate
+              dump(jdir/'member-sha256.json',members)
+              record={'run':rid,'job':jid,'name':job['name'],'head_sha':head,'qualified_sha':candidate,'artifact':aid,'sha256':digest,'conclusion':'success','member_count':len(members)}
+              dump(jdir/'archive-verification.json',record);records.append(record)
+          failures=[]
+          for rid,jid in [(51696028792,159805788441),(51696284430,159807262069)]:
+              rawrun=get(f'runs/{rid}');rawjobs=get(f'runs/{rid}/jobs?per_page=100');job=next(j for j in json.loads(rawjobs)['jobs'] if j['id']==jid)
+              assert job['status']=='completed' and job['conclusion']=='failure'
+              d=root/'orchestration-failures'/str(rid)
+              put(d/'run.json',rawrun);put(d/'jobs.json',rawjobs);put(d/'job.log',get(f'jobs/{jid}/logs'))
+              failures.append({'run':rid,'job':jid,'conclusion':'failure','name':job['name'],'note':'Archive or lock-generator orchestration failure; no qualification credit.'})
+          account['orchestration_failures']=failures
+          account['scope']='Original and corrective HSM-R05 qualification, final patched dependency and affected consumer qualification; archive executes no implementation tests.'
+          (root/'CI-ACCOUNTABILITY.json').write_text(json.dumps(account,indent=2)+'\n')
+          (root/'SHA256SUMS').write_text(''.join(sha(p.read_bytes())+'  '+str(p.relative_to(root))+'\n' for p in sorted(root.rglob('*')) if p.is_file() and p!=root/'SHA256SUMS'))
+          regpath=pathlib.Path('docs/commerce/HSM-ACCEPTANCE.json')
+          reg=json.loads(regpath.read_text())
+          m=next(m for m in reg['milestones'] if m['id']=='HSM-R05')
+          assert m['status']=='OPEN'
+          m.update(status='CLOSED_ON_VERIFIED_MERGE',qualified_sha=candidate,archive='qualification/hsm-r05/',qualification={'contract_tests':18,'contract_fuzz_iterations':200000,'commerce_backend_tests':51,'abi_signatures':23,'abi_dependency_files':34,'browser_wallet_tests':35,'refund_browser':'PASS','supplemental_backend_tests':10,'supplemental_frontend_tests':11,'supplemental_browser_tests':21,'full_and_runtime_web_dependency_findings_moderate_high_critical':0,'backend_dependency_audit':'PASS','redacted_source_secret_scan':'PASS','records':records,'orchestration_failures':failures,'archive_run':int(os.environ['GITHUB_RUN_ID'])},closeout='Effective only upon verified authorized merge. Local mocked Wallet/RPC and real HTTP/SQLite/SDK qualification; no live deployment or live settlement asserted. HSM-R10 analytics remains open.')
+          f=next(f for f in reg['findings'] if f['id']=='HSM-AUD-004')
+          f.update(status='REMEDIATED_QUALIFIED',qualified_sha=candidate,evidence='qualification/hsm-r05/')
+          f=next(f for f in reg['findings'] if f['id']=='HSM-AUD-011')
+          f.update(hsm_r05_status='REMEDIATED_QUALIFIED',hsm_r05_qualified_sha=candidate,hsm_r05_evidence='qualification/hsm-r05/',remaining_scope='HSM-R10 analytics remains open; no unknown delivery treated as zero in qualified HSM-R05 refund path.')
+          regpath.write_text(json.dumps(reg,indent=2)+'\n')
+          road=pathlib.Path('docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md')
+          s=road.read_text()
+          assert s.count('Next: HSM-R05 upon verified HSM-R04 merge.')==1
+          s=s.replace('Next: HSM-R05 upon verified HSM-R04 merge.','Next: HSM-R06 upon verified HSM-R05 merge.')
+          old='## HSM-R05 — Refunds and cancellation recovery\n\n**Status:** OPEN.'
+          assert s.count(old)==1
+          s=s.replace(old,'## HSM-R05 — Refunds and cancellation recovery\n\n**Status:** CLOSED ON VERIFIED MERGE — qualified implementation '+candidate+'. Permanent evidence: qualification/hsm-r05/. HSM-R10 analytics remains open.')
+          road.write_text(s)
+          pathlib.Path('docs/commerce/HSM-R05-REFUNDS.md').write_text('# HSM-R05 — Refunds and cancellation recovery\n\n**Closure:** Effective on verified authorized merge. Qualified implementation '+candidate+'.\n\nMerchant and governance funded refund transfers, request lifecycle, escrow unwind, tips, partial/full delivery, terminal orders, replay, and concurrent accounting qualified locally. Contract: 18 passing tests and two 100,000-iteration fuzz campaigns retained from unchanged contract source. Service: 51 passing tests retained from unchanged service source. Final dependency-corrected candidate: 23 ABI signatures, 35 Wallet tests and refund Chromium acceptance passed. Supplemental affected consumers: 10 backend, 11 frontend and 21 browser checks passed. Full and runtime web audits, backend dependency audit and redacted secret scan passed. No live-chain deployment or live settlement claimed. HSM-AUD-011 HSM-R10 analytics scope remains open.\n\nOriginal failed and successful runs, corrected dependency and consumer evidence, orchestration failures, ZIP/member SHA-256 and metadata: qualification/hsm-r05/. Scope checks permit reuse only for the exact candidate and verified repository evidence; other changes follow ordinary qualification. Documentation checks and publication remain enabled.\n')
+          print('Final evidence:',len(records),'ZIPs',sum(r['member_count'] for r in records),'members')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/hsm-r05
+          git add docs/commerce/HSM-ACCEPTANCE.json docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md docs/commerce/HSM-R05-REFUNDS.md
+          git commit -m 'HSM-R05: archive final qualified evidence and reconcile canonical acceptance'
+          git fetch origin main
+          BASE="$(git rev-parse origin/main)" HEAD="$(git rev-parse HEAD)" EVENT=pull_request GITHUB_OUTPUT="$RUNNER_TEMP/scope.out" python3 scripts/commerce/verify-hsm-r05-closeout.py
+          grep -Fx 'isolated=true' "$RUNNER_TEMP/scope.out"
+          git push origin HEAD:refs/heads/implementation/hsm-r05-refunds
+      - name: Independent repository readback of committed evidence and acceptance
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/implementation/hsm-r05-refunds
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          temp="$(mktemp -d)"
+          git archive FETCH_HEAD qualification/hsm-r05 | tar -xf - -C "$temp"
+          (cd "$temp/qualification/hsm-r05" && sha256sum -c SHA256SUMS)
+          git checkout --detach FETCH_HEAD
+          BASE="$(git rev-parse origin/main)" HEAD="$(git rev-parse HEAD)" EVENT=pull_request GITHUB_OUTPUT="$RUNNER_TEMP/readback.out" python3 scripts/commerce/verify-hsm-r05-closeout.py
+          grep -Fx 'isolated=true' "$RUNNER_TEMP/readback.out"
+          echo "Independent final archive and acceptance readback PASS"

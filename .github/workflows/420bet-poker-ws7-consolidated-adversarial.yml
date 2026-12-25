@@ -23,6 +23,11 @@ concurrency:
   group: poker-ws7-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 jobs:
+  hsm-r05-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r05-refunds') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'HSM-R05'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r05-closeout-scope.yml
   sb17-scope:
     if: (github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))
     permissions:
@@ -43,8 +48,8 @@ jobs:
       actions: read
     uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   content-scope:
-    needs: [hsm-r03-scope, hsm-r04-scope, sb17-scope]
-    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true'))
+    needs: [hsm-r03-scope, hsm-r04-scope, sb17-scope, hsm-r05-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r05-scope.outputs.isolated != 'true' && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true')))
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '394768134'

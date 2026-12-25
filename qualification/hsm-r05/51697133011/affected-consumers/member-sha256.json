@@ -1,0 +1,8 @@
+{
+  "backend-dependencies.json": "1521f0e2dc6e5d44b4b0ed2e07a2c72076dda314025aaf8b8c2d58a05bab1760",
+  "ci-impact.json": "c7d01ab5cb9b46573d48f35566d3c79930df940388aaf6a60069a35b16bc26f0",
+  "qualified-candidate.txt": "7541be52368b4ada8808a3e64f81c26dfebcdab98e7a880b99d1a7e11e0e215f",
+  "secrets.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "shared-browser.log": "a7637f4d2f13b9bfd57f96d218edf56eefe5fc632d44f533ce30c0a95fb08ed7",
+  "shared-service.log": "84a4806d109807db1448e42a0338e54013062be1602c871fa7bd224fa5f3004e"
+}

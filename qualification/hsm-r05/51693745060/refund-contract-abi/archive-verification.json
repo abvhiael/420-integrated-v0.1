@@ -1,0 +1,10 @@
+{
+  "artifact": 17811238782,
+  "conclusion": "failure",
+  "head_sha": "17a1b0c90b76400770b9f1cc79a703377decc593",
+  "job": 159798244601,
+  "member_count": 2,
+  "name": "refund-contract-abi",
+  "run": 51693745060,
+  "sha256": "76ec9c23b344b0544e631b7aa57e82dfd9013142262473b187722315c11243ce"
+}

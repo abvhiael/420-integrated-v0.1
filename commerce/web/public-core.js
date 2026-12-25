@@ -21,6 +21,12 @@ export function reviewedOrder(plan,expectedChain,now=Date.now()){
   return {orderId:plan.orderId,listingId:i.args[1],revision:i.args[2],quantity:String(i.args[3]),asset:i.args[4],total:String(i.args[5]),target:i.target};
 }
 export function receiptLabel(status){
+  if(status?.provenance?.finalized&&status.paymentId&&typeof status.grossPaidBaseUnits==='string'&&/^[1-9][0-9]*$/.test(status.grossPaidBaseUnits)){
+    if(status.refundDeliveryState==='UNKNOWN')return 'Canonical settlement verified — refund delivery unknown';
+    if(['AUTHORIZED_NOT_DELIVERED','PARTIALLY_DELIVERED'].includes(status.refundDeliveryState))return 'Canonical settlement verified — refund authorization is not full delivery';
+    if(status.refundDeliveryState==='DELIVERED'&&status.refundedBaseUnits===status.grossPaidBaseUnits)return status.state==='COMPLETED'?'Funds returned — completed order remains terminal':status.state==='REFUNDED'?'Funds returned — Market refund finalized':'Funds returned — Market reconciliation pending';
+    if(status.state==='PAYMENT_REPORT_PENDING')return 'Canonical Pay settlement verified — Market report pending';
+  }
   if(!status||status.paid!==true)return 'Payment not confirmed';
   if(!['PAID','FULFILLED','COMPLETED','DISPUTED'].includes(status.state)||!status.provenance?.finalized)return 'Payment not confirmed';
   return 'Canonical payment confirmed';

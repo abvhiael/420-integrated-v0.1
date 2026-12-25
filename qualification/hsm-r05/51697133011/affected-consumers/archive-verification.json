@@ -1,0 +1,11 @@
+{
+  "artifact": 17813182410,
+  "conclusion": "success",
+  "head_sha": "4020840e60bc2ddc513df87b9bcc406d76837c41",
+  "job": 159809462914,
+  "member_count": 6,
+  "name": "affected-consumers",
+  "qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
+  "run": 51697133011,
+  "sha256": "12ce6e3883fc68b70529d95e2eb91946b8f32394728701ab28fdc42b0ba7bc51"
+}

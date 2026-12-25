@@ -7,6 +7,11 @@ permissions:
   contents: read
   actions: read
 jobs:
+  hsm-r05-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r05-refunds') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'HSM-R05'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r05-closeout-scope.yml
   hsm-r04-scope:
     if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     permissions:
@@ -26,8 +31,8 @@ jobs:
       actions: read
     uses: ./.github/workflows/hsm-r02-closeout-scope.yml
   scope:
-    needs: [hsm-r03-scope, hsm-r04-scope]
-    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true')
+    needs: [hsm-r03-scope, hsm-r04-scope, hsm-r05-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r05-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true'))
     runs-on: ubuntu-latest
     outputs:
       required: ${{ steps.scope.outputs.required }}
@@ -68,8 +73,8 @@ jobs:
           print("Commerce security runtime qualification required:", required)
           PY
   repository-readiness:
-    needs: [scope, hsm-r02-scope, hsm-r03-scope, hsm-r04-scope]
-    if: always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r02-scope.outputs.reuse != 'true' && needs.scope.outputs.required != 'false')
+    needs: [scope, hsm-r02-scope, hsm-r03-scope, hsm-r04-scope, hsm-r05-scope]
+    if: always() && !failure() && !cancelled() && needs.hsm-r05-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r02-scope.outputs.reuse != 'true' && needs.scope.outputs.required != 'false'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

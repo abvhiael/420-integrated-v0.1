@@ -1,4 +1,4 @@
-name: SB-19 affected Android security remediation and release qualification
+name: SB-19 Android Commons Lang corrective security and release qualification
 on:
   push:
     branches: [feature/shutterbud-sb19]

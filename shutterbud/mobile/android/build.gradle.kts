@@ -7,6 +7,7 @@ buildscript {
    "com.google.protobuf:protobuf-java-util:3.25.5",
    "commons-io:commons-io:2.14.0",
    "org.apache.commons:commons-compress:1.26.0",
+   "org.apache.commons:commons-lang3:3.18.0", // GHSA-j288-q9x7-2f5v
    "org.bitbucket.b_c:jose4j:0.9.6",
    "org.jdom:jdom2:2.0.6.1",
    "io.netty:netty-buffer:4.1.137.Final",

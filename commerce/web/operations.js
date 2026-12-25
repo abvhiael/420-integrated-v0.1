@@ -156,7 +156,7 @@ async function load(){
  for(const refund of refunds.items){
    const li=add($('refunds'),'li',refund.refundId+' · '+refund.amount+' base units '+refund.asset+' · '+refund.state);
    add(li,'p',refund.fundsReturned?'FUNDS RETURNED — exact finalized Pay payout verified':'No verified transfer for this request. Payment-level authorized: '+refund.refundAuthorizedBaseUnits+' · Delivered: '+(refund.refundedBaseUnits===null?'UNKNOWN':refund.refundedBaseUnits)+' · Escrow: '+(refund.escrowBaseUnits===null?'UNKNOWN':refund.escrowBaseUnits));
-   if(!refund.fundsReturned&&!refund.requestRecordExists){
+   if(!refund.fundsReturned&&!refund.requestRecordExists&&!refund.arbitrationCaseId){
      const review=add(li,'button','Refresh existing refund handoff');review.type='button';
      review.addEventListener('click',()=>action(async()=>{const request={amount:refund.amount,reasonHash:refund.reasonHash};const result=await sdk.merchantRemedy(id,refund.attemptId,'refund',request);if(result.proposal.refundId!==refund.refundId)throw Error('Refund identity changed');refundControls(li,result.proposal,id,refund.attemptId,request);review.disabled=true;}));
    }

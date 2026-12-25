@@ -1,0 +1,151 @@
+name: HSM-R06 focused Arbitration and remedies qualification
+on:
+  push:
+    branches: ['implementation/hsm-r06-arbitration']
+    paths: ['.github/workflows/hsm-r06-qualification.yml']
+permissions:
+  contents: read
+concurrency:
+  group: hsm-r06-qualification-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contract-composition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Pin candidate and evidence
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r06-contract
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > artifacts/hsm-r06-contract/qualified-candidate.txt
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Only changed Market and Arbitration remedy composition
+        run: |
+          set -euo pipefail
+          python3 scripts/commerce/qualify-hsm-r06.py 2>&1 | tee artifacts/hsm-r06-contract/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r06-contract-${{ github.sha }}
+          path: artifacts/hsm-r06-contract
+  backend-sdk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Exact candidate and CI trigger inventory
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r06-backend
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > artifacts/hsm-r06-backend/qualified-candidate.txt
+          git diff --check 9e4861cb198e20afaf87992fe4edd79921dce123 HEAD
+          git diff --name-only 9e4861cb198e20afaf87992fe4edd79921dce123 HEAD > artifacts/hsm-r06-backend/changed-paths.txt
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
+          python3 commerce/qualification/hsm-r06-ci-impact.py > artifacts/hsm-r06-backend/ci-impact.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Locked service and SDK dependencies
+        run: |
+          npm ci --prefix commerce
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Only affected service, migration, signed HTTP, SDK and refund regressions
+        run: |
+          set -euo pipefail
+          {
+            cd commerce
+            npm run check
+            npm run lint
+            node --test test/hsm-r06-arbitration.test.mjs test/com6b-dispute.test.mjs test/arbitration-adapter.test.mjs test/http-sdk.test.mjs test/service.test.mjs test/hsm-r05-refund.test.mjs
+          } 2>&1 | tee artifacts/hsm-r06-backend/qualification.log
+          (cd packages/420-sdk && node --test test/commerce-sdk.test.mjs) 2>&1 | tee artifacts/hsm-r06-backend/sdk.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r06-backend-${{ github.sha }}
+          path: artifacts/hsm-r06-backend
+  wallet-chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Pin candidate and evidence
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r06-browser
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > artifacts/hsm-r06-browser/qualified-candidate.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci --prefix commerce
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Wallet, affected buyer and seller controls, Chromium only
+        run: |
+          set -euo pipefail
+          {
+            cd commerce/web
+            npm run lint
+            node --test test/arbitration.test.mjs test/wallet.test.mjs test/buyer-order.test.mjs test/merchant-refund.test.mjs test/public.test.mjs
+            npm run build
+            npx playwright install --with-deps chromium
+            node test/browser-r06.mjs
+            node test/browser-r05.mjs
+          } 2>&1 | tee artifacts/hsm-r06-browser/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r06-browser-${{ github.sha }}
+          path: artifacts/hsm-r06-browser
+  scoped-security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Pin candidate and evidence
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r06-security
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > artifacts/hsm-r06-security/qualified-candidate.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Scoped dependency and changed-source security gates
+        run: |
+          set -euo pipefail
+          rc=0
+          for dir in commerce commerce/web packages/420-sdk; do
+            key=${dir//\//-}
+            npm audit --prefix "$dir" --audit-level=moderate --json > "artifacts/hsm-r06-security/$key-full.json" || rc=1
+            npm audit --prefix "$dir" --omit=dev --audit-level=moderate --json > "artifacts/hsm-r06-security/$key-runtime.json" || rc=1
+          done
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --log-opts="9e4861cb198e20afaf87992fe4edd79921dce123..HEAD" --report-format json --report-path artifacts/hsm-r06-security/secrets.json || rc=1
+          test "$rc" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r06-security-${{ github.sha }}
+          path: artifacts/hsm-r06-security

@@ -54,6 +54,9 @@ func (c *ClassicRooms) Chat(ctx context.Context,viewer,id string,after int64,req
  if requestID==""&&body!=""{return out,ErrInvalid}
  tx,e:=c.Store.DB.BeginTx(ctx,nil);if e!=nil{return out,e};defer tx.Rollback()
  if e=classicChatAuthorize(ctx,tx,viewer,id);e!=nil{return out,e}
+ // Spades uses its dedicated moderated chat; the legacy room message API
+ // must not expose an alternate unmoderated channel for that game.
+ var game string;if e=tx.QueryRowContext(ctx,"SELECT game_id FROM bg_account_social.classic_rooms WHERE id=$1",id).Scan(&game);e!=nil{return out,e};if game=="spades"{return out,ErrNotFound}
  if requestID!=""{
   var existing string
   e=tx.QueryRowContext(ctx,"SELECT body FROM bg_account_social.classic_room_messages WHERE room_id=$1 AND sender=$2 AND request_id=$3",id,viewer,requestID).Scan(&existing)

@@ -1,17 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Interface} from 'ethers';
-import {createNative420Payment,settleNative420Payment,qualifiedSwapRoute} from '../native-pay.js';
+import {payNative420Invoice,reconcileNative420Payment,qualifiedSwapRoute,invoiceABI,orderABI,merchantABI,paymentABI,routerABI,quoteABI,adapterABI} from '../native-pay.js';
 const addr=n=>'0x'+n.toString(16).padStart(40,'0'),word=n=>'0x'+n.toString(16).padStart(64,'0'),ZERO=addr(0),Z32=word(0),now=1800000000000;
 const buyer=addr(11),seller=addr(12),recipient=addr(13),mid=word(14),orderId=word(15),invoiceId=word(16),paymentId=word(17);
-const invoice=new Interface(['function getInvoice(bytes32) view returns(tuple(bytes32 merchantId,address merchant,bytes32 metadataHash,bytes3 currency,uint256 amount,uint64 expiresAt,uint64 refundUntil,uint8 mode,uint8 acceptance,bool partialPayments,uint16 quoteMaxSlippageBps,bytes32 acceptedAssetsHash,bytes32 settlementPlanHash,bytes32 tipPolicyHash,bool active))']);
-const order=new Interface(['function getOrder(bytes32) view returns(tuple(bytes32 listingId,uint32 listingRevision,address buyer,address seller,uint256 quantity,address paymentAsset,uint256 totalAmount,bytes32 settlementAdapterId,bytes32 paymentRef,bytes32 fulfillmentHash,bytes32 disputeHash,uint8 status,uint64 createdAt,uint64 updatedAt))']);
-const merchant=new Interface(['function currentPayout(bytes32) view returns(address primary,uint32 version,bytes32 planHash)']);
-const pay=new Interface(['function derivePaymentId(bytes32,address,address,address,uint256,address,uint256,bytes32,uint256) view returns(bytes32)','function getPayment(bytes32) view returns(tuple(bytes32 invoiceId,address payer,address merchant,address inputAsset,uint256 inputAmount,address settlementAsset,uint256 settlementAmount,bytes32 quoteId,uint256 payerNonce,bytes32 receiptHash,uint256 tipAmount,uint256 refundedAmount,uint8 status))']);
-const router=new Interface(['function consumedPaymentAuthorization(bytes32) view returns(bool)']);
+const invoice=invoiceABI,order=orderABI,merchant=merchantABI,pay=paymentABI,router=routerABI;
+const quoteId=word(18), guardCode=word(19);
 const status={state:'PAYMENT_SIGNATURE_REQUIRED',paymentAllowed:true,paid:false,reserved:true,orderId,invoiceId,merchantId:mid,seller,buyer,asset:ZERO,total:'420',provenance:{chainId:'420',finalized:true}};
-function mock({invoiceAmount='420',orderStatus=1,payout=recipient,submitted=false,consumed=false,chain='0x1a4'}={}){
- const contracts=Object.fromEntries(['InvoiceRegistry420','OrderRegistry420','MerchantRegistry420','PaymentRegistry420','PaymentRouter420'].map((n,i)=>[n,{address:addr(i+30),verified:true}]));
+function mock({invoiceAmount='420',orderStatus=1,payout=recipient,submitted=false,consumed=false,chain='0x1a4',closed=false,guardMismatch=false,quoteMismatch=false}={}){
+ const contracts=Object.fromEntries(['InvoiceRegistry420','OrderRegistry420','MerchantRegistry420','PaymentRegistry420','PaymentRouter420','CanonicalPayQuote420','SettlementRouter420','MarketPaySettlementAdapter420'].map((n,i)=>[n,{address:addr(i+30),verified:true,codeHash:guardCode}]));
  const calls=[];
  const provider={request:async({method,params=[]})=>{
    calls.push({method,params});
@@ -20,6 +17,17 @@ function mock({invoiceAmount='420',orderStatus=1,payout=recipient,submitted=fals
    if(method==='eth_sendTransaction')return word(999);
    if(method!=='eth_call')throw Error('unexpected_method');
    const tx=params[0];const data=tx.data;
+   const adapter=contracts.MarketPaySettlementAdapter420.address;
+   if(data.startsWith(invoice.getFunction('guardedInvoices').selector))return invoice.encodeFunctionResult('guardedInvoices',[guardMismatch?addr(999):adapter,guardCode,seller,buyer,ZERO,420]);
+   if(data.startsWith(invoice.getFunction('isClosed').selector))return invoice.encodeFunctionResult('isClosed',[closed]);
+   if(data.startsWith(invoice.getFunction('paidAmount').selector))return invoice.encodeFunctionResult('paidAmount',[closed?420:0]);
+   if(data.startsWith(order.getFunction('orderGuard').selector))return order.encodeFunctionResult('orderGuard',[adapter]);
+   if(data.startsWith(adapterABI.getFunction('invoiceIdForOrder').selector))return adapterABI.encodeFunctionResult('invoiceIdForOrder',[invoiceId]);
+   if(data.startsWith(adapterABI.getFunction('invoiceOrder').selector))return adapterABI.encodeFunctionResult('invoiceOrder',[orderId]);
+   if(data.startsWith(pay.getFunction('checkoutPaymentForInvoice').selector))return pay.encodeFunctionResult('checkoutPaymentForInvoice',[submitted?paymentId:Z32]);
+   if(data.startsWith(quoteABI.getFunction('nativeAcceptedAssetsHash').selector))return quoteABI.encodeFunctionResult('nativeAcceptedAssetsHash',[word(5)]);
+   if(data.startsWith(quoteABI.getFunction('quoteNative').selector))return quoteABI.encodeFunctionResult('quoteNative',[[quoteId,seller,quoteMismatch?addr(999):payout,420,now/1000+42]]);
+   if(data.startsWith(router.getFunction('usedCheckoutNonces').selector))return router.encodeFunctionResult('usedCheckoutNonces',[consumed]);
    if(data.startsWith(invoice.getFunction('getInvoice').selector))return invoice.encodeFunctionResult('getInvoice',[[mid,seller,Z32,'0x343230',invoiceAmount,BigInt(Math.floor(now/1000)+1000),BigInt(Math.floor(now/1000)+2000),0,1,false,0,word(5),Z32,Z32,true]]);
    if(data.startsWith(order.getFunction('getOrder').selector))return order.encodeFunctionResult('getOrder',[[word(20),1,buyer,seller,1,ZERO,420,word(21),Z32,Z32,Z32,orderStatus,0,0]]);
    if(data.startsWith(merchant.getFunction('currentPayout').selector))return merchant.encodeFunctionResult('currentPayout',[payout,1,Z32]);
@@ -28,40 +36,39 @@ function mock({invoiceAmount='420',orderStatus=1,payout=recipient,submitted=fals
    if(data.startsWith(router.getFunction('consumedPaymentAuthorization').selector))return router.encodeFunctionResult('consumedPaymentAuthorization',[consumed]);
    return '0x';
  }};
- const s={address:buyer,epoch:0,pending:false,provider,config:{chainId:'420',contracts,nativePayment:{approved:true,native420AcceptedAssetsHash:word(5)}},verify:async()=>({epoch:0,address:buyer,tag:{blockHash:word(90),requireCanonical:true}})};
+ const s={address:buyer,epoch:0,pending:false,provider,config:{chainId:'420',contracts,nativePayment:{approved:true,native420AcceptedAssetsHash:word(5)}},verify:async()=>({epoch:0,address:buyer,tag:{blockHash:word(90),requireCanonical:true},blockTimestamp:now/1000})};
  return {s,calls};
 }
 const nonce=new Uint8Array(32).fill(1);
-test('native Pay creation requires reviewed invoice, payout and explicit consent; never asserts paid',async()=>{
+test('atomic native checkout sends exactly one canonical transaction after explicit approval',async()=>{
  const {s,calls}=mock();
- const r=await createNative420Payment(s,status,{now:()=>now,nonceBytes:nonce,approve:()=>true});
- assert.equal(r.paymentId,paymentId);assert.equal(r.paid,false);
- assert.equal(r.state,'PAYMENT_CREATION_BROADCAST_NOT_FINAL');
- assert.equal(calls.filter(x=>x.method==='eth_sendTransaction').length,1);
+ const r=await payNative420Invoice(s,status,{now:()=>now,nonceBytes:nonce,approve:()=>true});
+ assert.equal(r.paymentId,paymentId); assert.equal(r.paid,false); assert.equal(r.state,'NATIVE_CHECKOUT_BROADCAST_NOT_FINAL');
+ const sends=calls.filter(x=>x.method==='eth_sendTransaction');
+ assert.equal(sends.length,1); const tx=sends[0].params[0]; assert.equal(tx.value,'0x1a4');
+ const decoded=routerABI.parseTransaction({data:tx.data}); assert.equal(decoded.name,'payNativeInvoice'); assert.equal(decoded.args[0],invoiceId); assert.equal(decoded.args[3],quoteId);
 });
-test('native creation fails closed for no approved router, wrong order or wrong invoice',async()=>{
- for(const bad of [{invoiceAmount:'421'},{orderStatus:0},{payout:ZERO}]){const {s,calls}=mock(bad);await assert.rejects(()=>createNative420Payment(s,status,{now:()=>now,nonceBytes:nonce,approve:()=>true}));assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);}
- const {s,calls}=mock();delete s.config.contracts.PaymentRouter420;await assert.rejects(()=>createNative420Payment(s,status,{now:()=>now,nonceBytes:nonce,approve:()=>true}));assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);
-});
-test('native creation never sends on buyer rejection',async()=>{
- const {s,calls}=mock();await assert.rejects(()=>createNative420Payment(s,status,{now:()=>now,nonceBytes:nonce,approve:()=>false}),/buyer_cancelled/);assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);
-});
-test('native settlement only after finalized matching registered Pay payment',async()=>{
- const {s,calls}=mock({submitted:true});
- const created={paymentId,payerNonce:BigInt('0x'+Buffer.alloc(32,1).toString('hex')).toString(),orderId,invoiceId,merchantId:mid,payer:buyer,seller,recipient,amount:'420',asset:ZERO};
- const r=await settleNative420Payment(s,status,created,{now:()=>now,approve:()=>true});
- assert.equal(r.paid,false);assert.equal(r.state,'NATIVE_SETTLEMENT_BROADCAST_NOT_FINAL');
- const tx=calls.find(x=>x.method==='eth_sendTransaction').params[0];
- assert.equal(tx.value,'0x1a4');
-});
-test('native settlement denies unsettled registry, replay, changed payout and rejected approval',async()=>{
- const created={paymentId,payerNonce:BigInt('0x'+Buffer.alloc(32,1).toString('hex')).toString(),orderId,invoiceId,merchantId:mid,payer:buyer,seller,recipient,amount:'420',asset:ZERO};
- for(const bad of [{submitted:false},{submitted:true,consumed:true},{submitted:true,payout:addr(99)}]){
-  const {s,calls}=mock(bad);
-  await assert.rejects(()=>settleNative420Payment(s,status,created,{now:()=>now,approve:()=>true}));
-  assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);
+test('checkout fails closed for wrong invoice, order, guard, payout, quote or replay',async()=>{
+ for(const bad of [{invoiceAmount:'421'},{orderStatus:0},{payout:ZERO},{guardMismatch:true},{quoteMismatch:true},{closed:true},{submitted:true},{consumed:true}]){
+  const {s,calls}=mock(bad); await assert.rejects(()=>payNative420Invoice(s,status,{now:()=>now,nonceBytes:nonce,approve:()=>true})); assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);
  }
- const {s,calls}=mock({submitted:true});await assert.rejects(()=>settleNative420Payment(s,status,created,{now:()=>now,approve:()=>false}),/buyer_cancelled/);assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);
+ const {s,calls}=mock(); delete s.config.contracts.CanonicalPayQuote420; await assert.rejects(()=>payNative420Invoice(s,status,{now:()=>now,nonceBytes:nonce,approve:()=>true})); assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);
+});
+test('checkout never sends on buyer rejection',async()=>{
+ const {s,calls}=mock(); await assert.rejects(()=>payNative420Invoice(s,status,{now:()=>now,nonceBytes:nonce,approve:()=>false}),/buyer_cancelled/); assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);
+});
+test('recovery derives canonical payment and submits zero-value reconciliation only',async()=>{
+ const {s,calls}=mock({submitted:true});
+ const recovery={...status,state:'PAYMENT_REPORT_PENDING',paymentAllowed:false,paymentId,recoveryIntent:{chainId:'420',contract:'MarketPaySettlementAdapter420',target:s.config.contracts.MarketPaySettlementAdapter420.address,method:'reconcilePayment',data:adapterABI.encodeFunctionData('reconcilePayment',[orderId]),requiresWalletAuthorization:true,canonicalAuthority:false}};
+ const r=await reconcileNative420Payment(s,recovery,{approve:()=>true});
+ assert.equal(r.paid,false); const tx=calls.find(x=>x.method==='eth_sendTransaction').params[0]; assert.equal(tx.value,'0x0'); assert.equal(adapterABI.parseTransaction({data:tx.data}).name,'reconcilePayment');
+});
+test('recovery denies substituted payment, calldata and missing canonical index',async()=>{
+ for(const bad of ['payment','data','index']){
+  const {s,calls}=mock({submitted:bad!=='index'});
+  const recovery={...status,state:'PAYMENT_REPORT_PENDING',paymentAllowed:false,paymentId:bad==='payment'?word(999):paymentId,recoveryIntent:{chainId:'420',contract:'MarketPaySettlementAdapter420',target:s.config.contracts.MarketPaySettlementAdapter420.address,method:'reconcilePayment',data:adapterABI.encodeFunctionData('reconcilePayment',[bad==='data'?word(999):orderId]),requiresWalletAuthorization:true,canonicalAuthority:false}};
+  await assert.rejects(()=>reconcileNative420Payment(s,recovery,{approve:()=>true})); assert.equal(calls.some(x=>x.method==='eth_sendTransaction'),false);
+ }
 });
 test('Swap is unavailable absent approved executable routing and quote',()=>{assert.equal(qualifiedSwapRoute().available,false)});
 

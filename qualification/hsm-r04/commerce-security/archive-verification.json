@@ -1,0 +1,13 @@
+{
+  "kind": "commerce-security",
+  "run": 51662887842,
+  "job": 159696198416,
+  "head_sha": "0c140871e90b34109c8d1273a5f2a14a1bf33b7a",
+  "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+  "artifact": 17800151067,
+  "sha256": "d2cbe6848c5f98deb361367228259f40411149934e112fb96dd7b4ddb8ce5313",
+  "git_blob": "46b048cae9ecde2fc8896816f239f3ffddab6158",
+  "job_conclusion": "success",
+  "workflow_conclusion": "success",
+  "member_count": 6
+}

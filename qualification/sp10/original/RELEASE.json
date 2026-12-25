@@ -1,0 +1,30 @@
+{
+  "frozen": "5c21c7ecc8738808b5b3fe37e59bfcf100af3e8f",
+  "candidate": "8dcf8df2d3a12b908dfe32419116628f2a9ea5d8",
+  "pins": {
+    "bong-goggles/web/core/spades-art.json": "1c3997a954381248dc9de543cccb250ba51d2909",
+    "docs/games/classics/spades/partnership-spades-bonggoggles-v1.json": "e845b791937c69aca42bb1a358f186f6b01b2b29",
+    "docs/games/classics/spades/spades-v1-parity-vectors.json": "f75ed5a24bd2cd02f1b1865d4bc65c42d54d5eee"
+  },
+  "trees": {
+    "packages/spadesdeck": "a6e473e8e977e17b463bde6033c010865e1ad953",
+    "services/bong-goggles-account-social": "84112ba95318c4ab3e190427ac58c33ff69fc755",
+    "deployments/bong-goggles-spades": "1d91320aed1fb3c23fffda316141c09269d9960c",
+    "docs/games/classics/spades": "cd6372cc7254f441f2977710d114ecb48f2b6ee1",
+    "qualification/sp1": "5fbeb9108b72711b70867bf32a6a1b5b48dce43e",
+    "qualification/sp3.9": "e0d8549a96968b4ed84d99aa45903b0bcee73fd8",
+    "qualification/sp9": "adc2bc42c95d5606b474691c8ddb5f6d7da79894",
+    "bong-goggles/web/assets/games/spades": "2b4e4e724c7df504acbdcdd6ca856c82c568ff23"
+  },
+  "changes": {
+    "cmd/bong-goggles-social/main.go": "6dffb6c8fe85df65b0190bebe8f26bd6bfc2cab7",
+    "cmd/bong-goggles-social/spades_activation.go": "0ce7f70c7c1c59d3c51e31a30a028655186e57ca",
+    "cmd/bong-goggles-social/spades_activation_test.go": "4ef8634eac3f3a401379405b45c520dfa69d3ea9",
+    "bong-goggles/web/core/spades-tabletop.js": "a89b60ed9eeae1619654d68f4ea86a078593dda2",
+    "bong-goggles/web/core/classics.js": "7b5f6863fe437a0ccc546672260e6e94267694f7",
+    "bong-goggles/web/test/spades-sp10-release.test.js": "672da5b2dfc1ff8399ef4aec12951e9232dfcd29",
+    "bong-goggles/web/scripts/sp10-pages.mjs": "1e565704937fb6370d7cbca531e62b42139bbe82",
+    "bong-goggles/web/test/spades-sp10-live.mjs": "ffff353e3c4a07689fa8c7b4d79ba36573b6cfce",
+    "docs/games/classics/SP-10-PRODUCTION.md": "94aff2fb6d2fc978b6f00f71107d312b6f8d2545"
+  }
+}

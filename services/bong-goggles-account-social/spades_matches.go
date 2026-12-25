@@ -44,9 +44,13 @@ func spadesProject(r spadesRecord,viewer string)(SpadesView,error){
 }
 func spadesTurn(m *sp.Match)(int,error){v,e:=m.Project(0);if e!=nil{return -1,e};switch a:=v.Active.(type){case sp.BiddingView:return a.Turn,nil;case sp.TrickView:if a.Turn!=nil{return *a.Turn,nil}};return -1,nil}
 func spadesSchedule(r *spadesRecord,now time.Time)error{seat,e:=spadesTurn(r.engine);if e!=nil{return e};r.work=nil;if seat>=0&&r.seats[seat].Difficulty!=""{d:=now.Add(150*time.Millisecond);r.work=&d};return nil}
-func spadesRead(ctx context.Context,tx *sql.Tx,id string)(spadesRecord,error){
+func spadesRead(ctx context.Context,tx *sql.Tx,id string)(spadesRecord,error){return spadesReadMode(ctx,tx,id,false)}
+// Only the trusted bot worker may skip a contended match; human mutations retain row-lock serialization.
+func spadesReadMode(ctx context.Context,tx *sql.Tx,id string,skipLocked bool)(spadesRecord,error){
  var r spadesRecord;var raw []byte
- e:=tx.QueryRowContext(ctx,`SELECT id,room_id,revision,phase,state,digest,work_at FROM bg_account_social.spades_matches WHERE id=$1 FOR UPDATE`,id).Scan(&r.id,&r.room,&r.rev,&r.phase,&raw,&r.digest,&r.work)
+ q:="SELECT id,room_id,revision,phase,state,digest,work_at FROM bg_account_social.spades_matches WHERE id=$1 FOR UPDATE"
+ if skipLocked{q+=" SKIP LOCKED"}
+ e:=tx.QueryRowContext(ctx,q,id).Scan(&r.id,&r.room,&r.rev,&r.phase,&raw,&r.digest,&r.work)
  if errors.Is(e,sql.ErrNoRows){return r,ErrNotFound};if e!=nil{return r,e}
  if len(raw)>2<<20||json.Unmarshal(raw,&r.state)!=nil||r.state.ID!=id||r.state.Version+1!=r.rev||r.state.Phase!=r.phase{return r,ErrUnavailable}
  _,digest,e:=spadesEncode(r.state);if e!=nil||!bytes.Equal(digest,r.digest){return r,ErrUnavailable}
@@ -125,7 +129,7 @@ func(s *SpadesMatches)Sweep(ctx context.Context)error{
 }
 func(s *SpadesMatches)sweepOne(ctx context.Context,id string)error{
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
- r,e:=spadesRead(ctx,tx,id);if e!=nil{return e};var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return e};if r.work==nil||now.Before(*r.work){return nil}
+ r,e:=spadesReadMode(ctx,tx,id,true);if errors.Is(e,ErrNotFound){return nil};if e!=nil{return e};var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return e};if r.work==nil||now.Before(*r.work){return nil}
  seat,e:=spadesTurn(r.engine);if e!=nil||seat<0||r.seats[seat].Difficulty==""{return ErrUnavailable};v,e:=r.engine.Project(seat);if e!=nil{return e};c,e:=sp.ChooseComputer(v,seat,r.seats[seat].Difficulty);if e!=nil{return e}
  rid,e:=newID();if e!=nil{return e};a:=SpadesAction{RequestID:rid,ExpectedRevision:r.rev,HandNumber:r.state.Ordinal,Action:"play",Card:c.Card,Bid:c.Bid};if c.Bid!=nil{a.Action="bid"};if !validSpadesAction(a){return ErrUnavailable}
  raw,e:=json.Marshal(a);if e!=nil{return e};hash:=sha256.Sum256(raw);if e=spadesAdvance(ctx,tx,&r,a,seat,"computer",hash[:]);e!=nil{return e};return tx.Commit()

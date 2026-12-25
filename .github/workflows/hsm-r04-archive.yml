@@ -1,0 +1,148 @@
+name: HSM-R04 permanent qualification archive
+on:
+  push:
+    branches: ['implementation/hsm-r04-payment']
+    paths: ['.github/workflows/hsm-r04-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify exact qualified sources and affected workflow definitions
+        run: |
+          set -euo pipefail
+          git diff --exit-code c632e6600926064561e7894909ed6806c52c5e15 HEAD -- contracts/src contracts/foundry.toml contracts/test/MarketPaySettlementAdapter420.t.sol contracts/config/commerce/market-pay-adapter.json commerce packages/420-sdk
+          git diff --exit-code ca1f05e9f7f57aa3c5b8b635225f4ac0705816c1 HEAD -- scripts/bridge-audit-12 scripts/token contracts/config/candidates contracts/config/history contracts/artifacts/genesis-residents
+          python3 -m pip install --disable-pip-version-check PyYAML
+          python3 - <<'PY'
+          import pathlib,yaml,subprocess
+          owners={".github/workflows/420arbitration-consumers.yml":"4b1ced8fcca22cdbf34cdeca4db4307246bfc5e6",".github/workflows/420arbitration-pre10-whole-stack.yml":"2e11781508284f08ac106ace7a892e802a6a599b",".github/workflows/420bet-dice-client.yml":"319934d33b768c8a2b98a59327b24b192aa169dd",".github/workflows/420bet-dice-level1.yml":"375a8791180877774800b7cb453339ec2d50ad15",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml":"444f877cc181567bb489dd9ef22217841fb786ca",".github/workflows/420indexer.yml":"a8e4ec7c3971570b69cac912e7fe49f0624e3571",".github/workflows/420token-deployment.yml":"257503f2771c0154d873d6ee732b576a674f7640",".github/workflows/commerce-security-readiness.yml":"be06f2cf357f19d5d6b3ef6aa16334ba0126af4c",".github/workflows/contracts-hardening.yml":"7314db8ec9be35bebcb717b887b954a13d7a35ba",".github/workflows/docs-qualify.yml":"19ebf7807c10b55d4355dc71b0b79ad27aa435fa",".github/workflows/explorer-exp-1-9.yml":"8715b0a4d2d1ce3e6034a569644e6f1413dbe3f6",".github/workflows/explorer-exp-2-1.yml":"fd807a5852de1b6d796d779dd54a528d7505d557",".github/workflows/pay-ecosystem.yml":"5997fb661fdb0cc53198e6afa7ce8247a28ca938",".github/workflows/resource-8a2-artifact-reconciliation.yml":"e310daefb415777a1bff8a7aa0c5b8cc3fd4a9c7",".github/workflows/resource-8a8-capacity-manifest.yml":"86e31893336f2677473998f5c12ad60fb8d99e58",".github/workflows/resource-protocol-audit.yml":"29fa38c9a460b17076db1f2bfefd55456e403c79"}
+          for path,blob in owners.items():
+              assert subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()==blob,path
+          for p in [pathlib.Path(x) for x in owners]+list(pathlib.Path('.github/workflows').glob('hsm-r04-*.yml')):
+              j=yaml.safe_load(p.read_text())
+              assert isinstance(j['jobs'],dict) and (True in j or 'on' in j),p
+          print('Exact scoped workflow identities and YAML verified')
+          PY
+      - name: Archive original, failed and corrective qualification evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,hashlib,subprocess,json,zipfile,os,re
+          candidate='c632e6600926064561e7894909ed6806c52c5e15'
+          specs=[["contract",51658722413,159682400358,"c632e6600926064561e7894909ed6806c52c5e15",17797527210,"eb17088d762dddee716fbe3149a84a80af6b32073f2ebe0b99411869e1e8c52c","success","8d9585534cbabea9d94574f8bf0177789d2638ea"],["commerce-original",51658722413,159682399830,"c632e6600926064561e7894909ed6806c52c5e15",17796419362,"29a3d03a984b755acda765a73cdb2e050cf1c0de86e727e44b56829162f077ff","failure","71c3ba1f461b36c13e13289d1a680be94ee66d9d"],["commerce-corrective",51660021529,159686685069,"339a261c0b754393624ea2d09eaeffe216b7d0da",17797748424,"de288aa025631956c5490dcc88a95275cf119a7616faa349069bd538623dbeb5","success","caf8817938b261de577ed4a5f1b39e05e0ab0403"],["hardening-original",51660021529,159686685474,"339a261c0b754393624ea2d09eaeffe216b7d0da",17797674304,"fb5a3671f2a998f170d971902e7bec5e093ad47e42c4fdcea53ab0581db3ba7c","failure","f72c77324a9a017bbdb6ff068059b94a8b273e46"],["security-review",51662342506,159694392063,"f824d00a34efda7139e87a9d6dc6658c05968463",17800135552,"15974e79a8a1e3992f367084e09757a08d26cdd3f6b415dc95210646e95a580d","success","9346244ee741dc4490d9d1b5d1d99805e4f4cd3f"],["v4-local",51662489519,159694888628,"ca1f05e9f7f57aa3c5b8b635225f4ac0705816c1",17800340556,"0da10f66bc3f050ef1f65935901f11891981aa5208e8b5821145ee5168139b22","success","f7e9f09dea556b8c0f05976230f02ed12e9c9c0b"],["commerce-security",51662887842,159696198416,"0c140871e90b34109c8d1273a5f2a14a1bf33b7a",17800151067,"d2cbe6848c5f98deb361367228259f40411149934e112fb96dd7b4ddb8ce5313","success","46b048cae9ecde2fc8896816f239f3ffddab6158"]]
+          api='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
+          root=pathlib.Path('qualification/hsm-r04')
+          def get(p):return subprocess.check_output(['gh','api','--allow-escape-sequences',api+p])
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def gitblob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          records=[]
+          for kind,runid,jobid,head,aid,digest,conclusion,blob in specs:
+              d=root/kind;d.mkdir(parents=True,exist_ok=True)
+              rawrun=get('runs/'+str(runid));run=json.loads(rawrun)
+              assert run['head_sha']==head and run['status']=='completed'
+              assert run['conclusion']==('failure' if runid in (51658722413,51660021529) else 'success')
+              jobs=get('runs/'+str(runid)+'/jobs')
+              job=next(x for x in json.loads(jobs)['jobs'] if x['id']==jobid)
+              assert job['conclusion']==conclusion
+              meta=get('artifacts/'+str(aid));assert json.loads(meta)['digest']=='sha256:'+digest
+              raw=get('artifacts/'+str(aid)+'/zip')
+              assert sha(raw)==digest and gitblob(raw)==blob
+              (d/'original.zip').write_bytes(raw);(d/'run.json').write_bytes(rawrun)
+              (d/'jobs.json').write_bytes(jobs);(d/'artifact.json').write_bytes(meta)
+              (d/'job.log').write_bytes(get('jobs/'+str(jobid)+'/logs'))
+              with zipfile.ZipFile(d/'original.zip') as z:
+                  assert z.testzip() is None
+                  member='qualified-candidate.txt' if kind in ('contract','commerce-original') else 'qualified-implementation.txt'
+                  assert z.read(member).decode().strip()==candidate
+                  members={}
+                  for info in z.infolist():
+                      if info.is_dir():continue
+                      n=info.filename
+                      assert not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts and n not in members
+                      members[n]=sha(z.read(n))
+                  (d/'member-sha256.json').write_text(json.dumps(members,indent=2,sort_keys=True)+'\n')
+                  if kind=='contract':
+                      l=z.read('qualification.log').decode()
+                      assert '87 tests passed, 0 failed, 0 skipped' in l and 'Affected ABI signatures: 49' in l and 'pass 2' in l
+                  elif kind=='commerce-original':
+                      l=z.read('qualification.log').decode()
+                      assert 'pass 49' in l and 'fail 2' in l and 'COMMERCE_ARTIFACT_DIR required' in l
+                  elif kind=='commerce-corrective':
+                      assert 'pass 2' in z.read('abi.log').decode() and 'fail 0' in z.read('abi.log').decode()
+                      assert 'pass 29' in z.read('browser.log').decode() and 'fail 0' in z.read('browser.log').decode()
+                  elif kind=='hardening-original':
+                      l=z.read('hardening.log').decode()
+                      assert l.count('runs: 100000,')==5 and '5 tests passed, 0 failed, 0 skipped' in l
+                      assert len([x for x in json.loads(z.read('slither.json'))['results']['detectors'] if x['impact']=='High'])==13
+                  elif kind=='security-review':
+                      l=z.read('qualification.log').decode()
+                      assert '3 tests passed, 0 failed, 0 skipped' in l and 'zero unreviewed high diagnostics' in l
+                      assert len(json.loads(z.read('high-review.json')))==13
+                  elif kind=='v4-local':
+                      assert z.read('residents-a/manifest.json')==z.read('residents-b/manifest.json')
+                      assert z.read('residents-a/contracts.json')==z.read('residents-b/contracts.json')
+                      for line in z.read('SHA256SUMS').decode().splitlines():
+                          h,n=line.split('  ',1);assert sha(z.read(n.removeprefix('./')))==h,n
+                  elif kind=='commerce-security':
+                      l=z.read('consumer-recovery.log').decode();assert 'pass 8' in l and 'fail 0' in l
+              record={'kind':kind,'run':runid,'job':jobid,'head_sha':head,'qualified_implementation':candidate,'artifact':aid,'sha256':digest,'git_blob':blob,'job_conclusion':conclusion,'workflow_conclusion':run['conclusion'],'member_count':len(members)}
+              (d/'archive-verification.json').write_text(json.dumps(record,indent=2)+'\n');records.append(record)
+          dice=json.loads(get('runs/51658722312/jobs'))
+          assert any(x['name']=='typecheck' and x['conclusion']=='skipped' for x in dice['jobs'])
+          (root/'CI-ACCOUNTABILITY.json').write_text(json.dumps({'qualified_sha':candidate,'records':records,'dice_scope_run':51658722312,'dice_jobs':[{'name':x['name'],'conclusion':x['conclusion']} for x in dice['jobs']],'scope':'Only changed Pay/Market and Commerce, callback security, and shared unsigned V4 local deployment; no unrelated ResourceProtocol or 8A8 implementation qualification.'},indent=2)+'\n')
+          (root/'SHA256SUMS').write_text(''.join(sha(p.read_bytes())+'  '+str(p.relative_to(root))+'\n' for p in sorted(root.rglob('*')) if p.is_file() and p!=root/'SHA256SUMS'))
+          docs=pathlib.Path('docs/commerce')
+          reg=docs/'HSM-ACCEPTANCE.json';j=json.loads(reg.read_text())
+          r=next(x for x in j['milestones'] if x['id']=='HSM-R04')
+          assert r['status']=='OPEN'
+          r.update(status='CLOSED_ON_VERIFIED_MERGE',qualified_sha=candidate,archive='qualification/hsm-r04/',qualification={'functional_tests':180,'contract_tests':87,'abi_tests':2,'commerce_backend_tests':51,'browser_wallet_tests':29,'callback_tests':3,'consumer_recovery_tests':8,'failed_after_correction':0,'hardening_fuzz_iterations':500000,'raw_high_diagnostics':13,'reviewed_high_diagnostics':13,'unreviewed_high_diagnostics':0,'abi_signatures':49,'solidity_dependency_files':59,'v4_residents':14,'v4_materializations':2,'v4_local_rehearsals':2,'v4_templates_per_rehearsal':8,'records':records,'archive_run':int(os.environ['GITHUB_RUN_ID'])},closeout='Effective only on verified authorized merge. Original failures preserved and corrective evidence qualified; diagnostic review does not claim zero raw Slither findings. V4 unsigned and live release disabled. No pre-existing deployed state migration or live settlement asserted.')
+          f=next(x for x in j['findings'] if x['id']=='HSM-AUD-003')
+          f.update(status='REMEDIATED_QUALIFIED',qualified_sha=candidate,evidence='qualification/hsm-r04/',qualification_scope='New guarded order/invoice checkout and cancellation/recovery; historical or live funds migration not asserted.')
+          reg.write_text(json.dumps(j,indent=2)+'\n')
+          road=docs/'HIGH-STREET-PRE-TESTNET-ROADMAP.md';s=road.read_text()
+          old='## HSM-R04 — Payment and Market settlement\n\n**Status:** OPEN.'
+          new='## HSM-R04 — Payment and Market settlement\n\n**Status:** CLOSED ON VERIFIED MERGE — canonical guarded checkout, payment/cancellation/refund race and recovery qualification; shared unsigned V4 local rehearsal verified. Live deployment remains disabled.'
+          assert s.count(old)==1
+          s=s.replace(old,new).replace('Next: HSM-R04 upon verified HSM-R03 merge.','Next: HSM-R05 upon verified HSM-R04 merge.')
+          s=s.replace('HSM-R04 retains the Pay cancellation/settlement race and remains a pre-launch requirement.','The Pay cancellation/settlement race was subsequently remediated and qualified in HSM-R04 for new guarded orders; no live migration is asserted.')
+          road.write_text(s)
+          (docs/'HSM-R04-PAYMENT-SETTLEMENT.md').write_text("""# HSM-R04 — Payment and Market settlement
+
+          **Closure:** Effective on verified authorized merge. Exact qualified implementation `c632e6600926064561e7894909ed6806c52c5e15`.
+
+          ## Authority and payment lifecycle
+
+          Canonical Pay order creation pins adapter identity and code hash, reserves the derived invoice ID and binds exact merchant, buyer, settlement asset and amount. Guarded invoices require atomic checkout; legacy registration/settlement cannot substitute. Cancellation tombstones the invoice before releasing stock, including cancellation before publication. Paid or in-flight payout cannot be cancelled. Permissionless Market reconciliation derives the canonical payment ID from the finalized checkout index and requires no second transfer. Refund delivery is verified against Pay accounting, and refund or dispute state cannot consume or release stock through the wrong path. The browser uses one native checkout transaction and reports broadcast as non-final. Existing generic Pay paths remain available.
+
+          ## Qualification and static review
+
+          87 direct Solidity tests (12 units, 59-file dependency closure), two ABI tests (49 signatures), 51 Commerce backend tests, 29 browser/Wallet tests, three callback tests and eight consumer/recovery tests passed (180 total). Five separate 100,000-input hardening fuzz campaigns passed. Original Commerce run had two missing compiled artifact failures; its 49 passing tests were retained and only the two failed checks and outstanding browser/build checks were run. Initial hardening run had 13 high Slither diagnostics; the raw report remains intact. Exact per-function/detector review and targeted callback tests passed, zero unreviewed high diagnostics; this is not a claim of zero raw high findings or blanket analyzer suppression. Redacted secret scanning and locked dependency auditing passed.
+
+          ## Shared V4 local deployment
+
+          Exact Pay source closure and resident source blobs reconciled without replacing historical V3 authority evidence or signing V4. All 14 residents independently materialized twice; matching manifests and runtime commitments, two local EVM rehearsals, eight token templates per rehearsal, and checksum verification passed. The native quote source and Market adapter require appropriate approved Registry and governance bindings for live operation. No live deployment, real funds movement, existing deployed state migration, or Genesis release activation is asserted.
+
+          ## Permanent evidence and CI
+
+          Seven original ZIP files, including both failed workflow jobs, are archived with complete job logs, run/job/artifact metadata, member hashes and repository-wide archive checksum manifest under `qualification/hsm-r04/`. The Dice dependency gate passed and its implementation job was skipped. Only affected Pay/Market/Commerce security and V4 qualification is reused at exact source identity; ordinary workflow qualification remains required for unrelated changes. HSM-R05 retains its distinct refund/cancellation scope.
+          """.replace('\n          ','\n'))
+          print('Archived',len(records),'ZIP files and',sum(r['member_count'] for r in records),'ZIP members')
+          PY
+          (cd qualification/hsm-r04 && sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/hsm-r04
+          git add docs/commerce/HSM-ACCEPTANCE.json docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md docs/commerce/HSM-R04-PAYMENT-SETTLEMENT.md
+          git commit -m 'HSM-R04: permanently archive original and corrective qualification; reconcile acceptance'
+          git push origin HEAD:refs/heads/implementation/hsm-r04-payment

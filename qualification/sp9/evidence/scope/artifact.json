@@ -1,0 +1,20 @@
+{
+  "id": 17799131085,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc5OTEzMTA4NQ==",
+  "name": "sp9-exact-scope",
+  "size_in_bytes": 915,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17799131085",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17799131085/zip",
+  "expired": false,
+  "digest": "sha256:f59c9f1678393111cf134cd6a572ed198ed3c748a3d984c06c190c7067519f25",
+  "created_at": "2026-12-24T20:24:47Z",
+  "updated_at": "2026-12-24T20:24:47Z",
+  "expires_at": "2026-12-31T20:23:46Z",
+  "workflow_run": {
+    "id": 51660986450,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feat/spades-sp9-security",
+    "head_sha": "2c9c53ce01f1b85301741fb70d8c39517ae9c3c0"
+  }
+}

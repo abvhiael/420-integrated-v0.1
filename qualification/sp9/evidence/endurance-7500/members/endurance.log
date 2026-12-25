@@ -1,0 +1,31 @@
+=== RUN   TestSP9SeededEndurance
+    sp9_security_test.go:66: SP9 progress seeds=7500..7599 hands=882 plays=45864 heap=280952
+    sp9_security_test.go:66: SP9 progress seeds=7500..7699 hands=1805 plays=93860 heap=290728
+    sp9_security_test.go:66: SP9 progress seeds=7500..7799 hands=2718 plays=141336 heap=292520
+    sp9_security_test.go:66: SP9 progress seeds=7500..7899 hands=3633 plays=188916 heap=287816
+    sp9_security_test.go:66: SP9 progress seeds=7500..7999 hands=4545 plays=236340 heap=290504
+    sp9_security_test.go:66: SP9 progress seeds=7500..8099 hands=5418 plays=281736 heap=296664
+    sp9_security_test.go:66: SP9 progress seeds=7500..8199 hands=6352 plays=330304 heap=302992
+    sp9_security_test.go:66: SP9 progress seeds=7500..8299 hands=7240 plays=376480 heap=297056
+    sp9_security_test.go:66: SP9 progress seeds=7500..8399 hands=8165 plays=424580 heap=296720
+    sp9_security_test.go:66: SP9 progress seeds=7500..8499 hands=9073 plays=471796 heap=298624
+    sp9_security_test.go:66: SP9 progress seeds=7500..8599 hands=10006 plays=520312 heap=292912
+    sp9_security_test.go:66: SP9 progress seeds=7500..8699 hands=10883 plays=565916 heap=302432
+    sp9_security_test.go:66: SP9 progress seeds=7500..8799 hands=11826 plays=614952 heap=299008
+    sp9_security_test.go:66: SP9 progress seeds=7500..8899 hands=12724 plays=661648 heap=298224
+    sp9_security_test.go:66: SP9 progress seeds=7500..8999 hands=13632 plays=708864 heap=293184
+    sp9_security_test.go:66: SP9 progress seeds=7500..9099 hands=14571 plays=757692 heap=295872
+    sp9_security_test.go:66: SP9 progress seeds=7500..9199 hands=15489 plays=805428 heap=297888
+    sp9_security_test.go:66: SP9 progress seeds=7500..9299 hands=16377 plays=851604 heap=298784
+    sp9_security_test.go:66: SP9 progress seeds=7500..9399 hands=17320 plays=900640 heap=298112
+    sp9_security_test.go:66: SP9 progress seeds=7500..9499 hands=18205 plays=946660 heap=299008
+    sp9_security_test.go:66: SP9 progress seeds=7500..9599 hands=19094 plays=992888 heap=295312
+    sp9_security_test.go:66: SP9 progress seeds=7500..9699 hands=20026 plays=1041352 heap=298672
+    sp9_security_test.go:66: SP9 progress seeds=7500..9799 hands=20936 plays=1088672 heap=297216
+    sp9_security_test.go:66: SP9 progress seeds=7500..9899 hands=21838 plays=1135576 heap=299120
+    sp9_security_test.go:66: SP9 progress seeds=7500..9999 hands=22754 plays=1183208 heap=301920
+    sp9_security_test.go:68: insufficient diverse scoring coverage
+--- FAIL: TestSP9SeededEndurance (92.61s)
+FAIL
+FAIL	github.com/420integrated/420-integrated/packages/spadesdeck	92.609s
+FAIL

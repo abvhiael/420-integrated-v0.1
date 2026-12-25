@@ -357,11 +357,14 @@
     {
       "id": "HSM-AUD-003",
       "severity": "CRITICAL",
-      "status": "REPRODUCTION_REQUIRED",
+      "status": "REMEDIATED_QUALIFIED",
       "description": "Pay settlement versus Market cancellation/reporting race; recover paid-but-cancelled orders.",
       "owners": [
         "HSM-R04"
-      ]
+      ],
+      "qualified_sha": "c632e6600926064561e7894909ed6806c52c5e15",
+      "evidence": "qualification/hsm-r04/",
+      "qualification_scope": "New guarded order/invoice checkout and cancellation/recovery; historical or live funds migration not asserted."
     },
     {
       "id": "HSM-AUD-004",
@@ -645,7 +648,181 @@
       "id": "HSM-R04",
       "title": "Payment and Market settlement",
       "scope": "Qualify local EVM native payment, exact invoice/asset/parties, actual balances, cancellation and reporter races, delayed/duplicate/revoked reporting and recoverable reconciliation.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "c632e6600926064561e7894909ed6806c52c5e15",
+      "archive": "qualification/hsm-r04/",
+      "qualification": {
+        "functional_tests": 180,
+        "contract_tests": 87,
+        "abi_tests": 2,
+        "commerce_backend_tests": 51,
+        "browser_wallet_tests": 29,
+        "callback_tests": 3,
+        "consumer_recovery_tests": 8,
+        "failed_after_correction": 0,
+        "hardening_fuzz_iterations": 500000,
+        "raw_high_diagnostics": 13,
+        "reviewed_high_diagnostics": 13,
+        "unreviewed_high_diagnostics": 0,
+        "abi_signatures": 49,
+        "solidity_dependency_files": 59,
+        "v4_residents": 14,
+        "v4_materializations": 2,
+        "v4_local_rehearsals": 2,
+        "v4_templates_per_rehearsal": 8,
+        "records": [
+          {
+            "kind": "contract",
+            "run": 51658722413,
+            "job": 159682400358,
+            "head_sha": "c632e6600926064561e7894909ed6806c52c5e15",
+            "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+            "artifact": 17797527210,
+            "sha256": "eb17088d762dddee716fbe3149a84a80af6b32073f2ebe0b99411869e1e8c52c",
+            "git_blob": "8d9585534cbabea9d94574f8bf0177789d2638ea",
+            "job_conclusion": "success",
+            "workflow_conclusion": "failure",
+            "member_count": 2
+          },
+          {
+            "kind": "commerce-original",
+            "run": 51658722413,
+            "job": 159682399830,
+            "head_sha": "c632e6600926064561e7894909ed6806c52c5e15",
+            "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+            "artifact": 17796419362,
+            "sha256": "29a3d03a984b755acda765a73cdb2e050cf1c0de86e727e44b56829162f077ff",
+            "git_blob": "71c3ba1f461b36c13e13289d1a680be94ee66d9d",
+            "job_conclusion": "failure",
+            "workflow_conclusion": "failure",
+            "member_count": 2
+          },
+          {
+            "kind": "commerce-corrective",
+            "run": 51660021529,
+            "job": 159686685069,
+            "head_sha": "339a261c0b754393624ea2d09eaeffe216b7d0da",
+            "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+            "artifact": 17797748424,
+            "sha256": "de288aa025631956c5490dcc88a95275cf119a7616faa349069bd538623dbeb5",
+            "git_blob": "caf8817938b261de577ed4a5f1b39e05e0ab0403",
+            "job_conclusion": "success",
+            "workflow_conclusion": "failure",
+            "member_count": 5
+          },
+          {
+            "kind": "hardening-original",
+            "run": 51660021529,
+            "job": 159686685474,
+            "head_sha": "339a261c0b754393624ea2d09eaeffe216b7d0da",
+            "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+            "artifact": 17797674304,
+            "sha256": "fb5a3671f2a998f170d971902e7bec5e093ad47e42c4fdcea53ab0581db3ba7c",
+            "git_blob": "f72c77324a9a017bbdb6ff068059b94a8b273e46",
+            "job_conclusion": "failure",
+            "workflow_conclusion": "failure",
+            "member_count": 4
+          },
+          {
+            "kind": "security-review",
+            "run": 51662342506,
+            "job": 159694392063,
+            "head_sha": "f824d00a34efda7139e87a9d6dc6658c05968463",
+            "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+            "artifact": 17800135552,
+            "sha256": "15974e79a8a1e3992f367084e09757a08d26cdd3f6b415dc95210646e95a580d",
+            "git_blob": "9346244ee741dc4490d9d1b5d1d99805e4f4cd3f",
+            "job_conclusion": "success",
+            "workflow_conclusion": "success",
+            "member_count": 5
+          },
+          {
+            "kind": "v4-local",
+            "run": 51662489519,
+            "job": 159694888628,
+            "head_sha": "ca1f05e9f7f57aa3c5b8b635225f4ac0705816c1",
+            "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+            "artifact": 17800340556,
+            "sha256": "0da10f66bc3f050ef1f65935901f11891981aa5208e8b5821145ee5168139b22",
+            "git_blob": "f7e9f09dea556b8c0f05976230f02ed12e9c9c0b",
+            "job_conclusion": "success",
+            "workflow_conclusion": "success",
+            "member_count": 19
+          },
+          {
+            "kind": "commerce-security",
+            "run": 51662887842,
+            "job": 159696198416,
+            "head_sha": "0c140871e90b34109c8d1273a5f2a14a1bf33b7a",
+            "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+            "artifact": 17800151067,
+            "sha256": "d2cbe6848c5f98deb361367228259f40411149934e112fb96dd7b4ddb8ce5313",
+            "git_blob": "46b048cae9ecde2fc8896816f239f3ffddab6158",
+            "job_conclusion": "success",
+            "workflow_conclusion": "success",
+            "member_count": 6
+          }
+        ],
+        "archive_run": 51663967007,
+        "supplemental": {
+          "pay_sdk_tests": 18,
+          "swap_binding_tests": 1,
+          "wallet_pay_consumer_tests": 10,
+          "ci_policy_unit_tests": 6,
+          "records": [
+            {
+              "kind": "pay-sdk",
+              "run": 51664392452,
+              "job": 159701163855,
+              "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+              "conclusion": "success"
+            },
+            {
+              "kind": "swap-binding",
+              "run": 51664392443,
+              "job": 159701164349,
+              "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+              "conclusion": "success",
+              "artifact": 17799818052,
+              "sha256": "244ac68b1e631ed40996cd27318c5f92b371a8cb3e2976f9d52f8679650c0626",
+              "git_blob": "5f088c25569af170873e11ff14bfdc84b07c06e5"
+            },
+            {
+              "kind": "initial-ci-policy",
+              "run": 51664392463,
+              "job": 159701164399,
+              "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+              "conclusion": "failure"
+            },
+            {
+              "kind": "unrelated-liftd",
+              "run": 51664392545,
+              "job": 159701164566,
+              "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+              "conclusion": "failure"
+            },
+            {
+              "kind": "policy-consumer-corrective",
+              "run": 51665065651,
+              "job": 159703386464,
+              "head_sha": "2ca78e0a2dee0eaa14be49532b3be7dce1f5500a",
+              "conclusion": "success",
+              "artifact": 17800746091,
+              "sha256": "e525feded854f5eddf2902b1805e2e6221558c4937e130748314e39a0f83895e",
+              "git_blob": "56f25e02e862e4dc584d91346b4c478794260e65"
+            },
+            {
+              "kind": "ci-policy-pr",
+              "run": 51665076977,
+              "job": 159703425146,
+              "head_sha": "2ca78e0a2dee0eaa14be49532b3be7dce1f5500a",
+              "conclusion": "success"
+            }
+          ],
+          "archive": "qualification/hsm-r04/pr-closeout/"
+        }
+      },
+      "closeout": "Effective only on verified authorized merge. Original failures preserved and corrective evidence qualified; diagnostic review does not claim zero raw Slither findings. V4 unsigned and live release disabled. No pre-existing deployed state migration or live settlement asserted."
     },
     {
       "id": "HSM-R05",

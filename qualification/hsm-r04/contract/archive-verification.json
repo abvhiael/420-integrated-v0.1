@@ -1,0 +1,13 @@
+{
+  "kind": "contract",
+  "run": 51658722413,
+  "job": 159682400358,
+  "head_sha": "c632e6600926064561e7894909ed6806c52c5e15",
+  "qualified_implementation": "c632e6600926064561e7894909ed6806c52c5e15",
+  "artifact": 17797527210,
+  "sha256": "eb17088d762dddee716fbe3149a84a80af6b32073f2ebe0b99411869e1e8c52c",
+  "git_blob": "8d9585534cbabea9d94574f8bf0177789d2638ea",
+  "job_conclusion": "success",
+  "workflow_conclusion": "failure",
+  "member_count": 2
+}

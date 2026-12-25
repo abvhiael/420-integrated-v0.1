@@ -9,14 +9,22 @@ export const ABIS = {
   ListingRegistry420: ['function createListing(bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)', 'function reviseListing(bytes32,bytes32,bytes32,bytes32,bytes32,address,uint256,uint256,uint64)', 'function getListing(bytes32) view returns(tuple(address seller,bytes32 sellerProfileId,bytes32 itemClass,bytes32 assetRef,bytes32 metadataHash,bytes32 policyId,bytes32 saleMechanism,bytes32 settlementAdapterId,address quoteAsset,uint256 unitPrice,uint256 quantity,uint64 expiresAt,uint32 revision,bool active))'],
   InventoryReservation420: ['function available(bytes32) view returns(uint256)', 'function inventory(bytes32) view returns(uint256 originalOffered,uint256 reserved,uint256 sold,uint256 released,bool initialized)', 'function listingRegistry() view returns(address)', 'function orderRegistry() view returns(address)'],
   MarketPolicyRegistry420: ['function policyActive(bytes32) view returns(bool)', 'function settlementAdapterActive(bytes32) view returns(bool)', 'function isSettlementReporter(bytes32,address) view returns(bool)'],
-  OrderRegistry420: ['function getOrder(bytes32) view returns(tuple(bytes32 listingId,uint32 listingRevision,address buyer,address seller,uint256 quantity,address paymentAsset,uint256 totalAmount,bytes32 settlementAdapterId,bytes32 paymentRef,bytes32 fulfillmentHash,bytes32 disputeHash,uint8 status,uint64 createdAt,uint64 updatedAt))', 'function createOrder(bytes32,bytes32,uint32,uint256,address,uint256)', 'function listingRegistry() view returns(address)', 'function policyRegistry() view returns(address)', 'function inventoryReservation() view returns(address)'],
-  PaymentRegistry420: ['function getPayment(bytes32) view returns(tuple(bytes32 invoiceId,address payer,address merchant,address inputAsset,uint256 inputAmount,address settlementAsset,uint256 settlementAmount,bytes32 quoteId,uint256 payerNonce,bytes32 receiptHash,uint256 tipAmount,uint256 refundedAmount,uint8 status))'],
-  InvoiceRegistry420: ['function getInvoice(bytes32) view returns(tuple(bytes32 merchantId,address merchant,bytes32 metadataHash,bytes3 currency,uint256 amount,uint64 expiresAt,uint64 refundUntil,uint8 mode,uint8 acceptance,bool partialPayments,uint16 quoteMaxSlippageBps,bytes32 acceptedAssetsHash,bytes32 settlementPlanHash,bytes32 tipPolicyHash,bool active))', 'function paidAmount(bytes32) view returns(uint256)', 'function isClosed(bytes32) view returns(bool)'],
-  MarketPaySettlementAdapter420: ['function invoiceIdForOrder(bytes32) view returns(bytes32)', 'function orderPayment(bytes32) view returns(bytes32)', 'function refundReported(bytes32) view returns(bool)', 'function orders() view returns(address)', 'function payments() view returns(address)', 'function invoices() view returns(address)', 'function merchants() view returns(address)', 'function deploymentChainId() view returns(uint256)'],
+  OrderRegistry420: ['function getOrder(bytes32) view returns(tuple(bytes32 listingId,uint32 listingRevision,address buyer,address seller,uint256 quantity,address paymentAsset,uint256 totalAmount,bytes32 settlementAdapterId,bytes32 paymentRef,bytes32 fulfillmentHash,bytes32 disputeHash,uint8 status,uint64 createdAt,uint64 updatedAt))', 'function createOrder(bytes32,bytes32,uint32,uint256,address,uint256)', 'function listingRegistry() view returns(address)', 'function policyRegistry() view returns(address)', 'function inventoryReservation() view returns(address)', 'function orderGuard(bytes32) view returns(address)', 'function orderGuardCodeHash(bytes32) view returns(bytes32)'],
+  PaymentRegistry420: ['function getPayment(bytes32) view returns(tuple(bytes32 invoiceId,address payer,address merchant,address inputAsset,uint256 inputAmount,address settlementAsset,uint256 settlementAmount,bytes32 quoteId,uint256 payerNonce,bytes32 receiptHash,uint256 tipAmount,uint256 refundedAmount,uint8 status))', 'function checkoutPaymentForInvoice(bytes32) view returns(bytes32)'],
+  InvoiceRegistry420: ['function getInvoice(bytes32) view returns(tuple(bytes32 merchantId,address merchant,bytes32 metadataHash,bytes3 currency,uint256 amount,uint64 expiresAt,uint64 refundUntil,uint8 mode,uint8 acceptance,bool partialPayments,uint16 quoteMaxSlippageBps,bytes32 acceptedAssetsHash,bytes32 settlementPlanHash,bytes32 tipPolicyHash,bool active))', 'function paidAmount(bytes32) view returns(uint256)', 'function isClosed(bytes32) view returns(bool)', 'function guardedInvoices(bytes32) view returns(address guard,bytes32 codeHash,address merchant,address payer,address asset,uint256 amount)', 'function approvedInvoiceGuards(address) view returns(bytes32)'],
+  MarketPaySettlementAdapter420: ['function invoiceIdForOrder(bytes32) view returns(bytes32)', 'function orderPayment(bytes32) view returns(bytes32)', 'function refundReported(bytes32) view returns(bool)', 'function orders() view returns(address)', 'function payments() view returns(address)', 'function invoices() view returns(address)', 'function merchants() view returns(address)', 'function deploymentChainId() view returns(uint256)', 'function invoiceOrder(bytes32) view returns(bytes32)', 'function reconcilePayment(bytes32) returns(bytes32)', 'function paymentRouter() view returns(address)', 'function quoteSource() view returns(address)', 'function settlementRouter() view returns(address)'],
 };
 export const refundReadABI=['function deliveredByPayment(bytes32) view returns(uint256)','function paymentRegistry() view returns(address)','function fundedRefundExecuted(bytes32) view returns(bool)','function refunds(bytes32) view returns(bytes32 paymentId,address settlementAsset,address recipient,uint256 amount,bytes32 reasonHash,uint64 createdAt)'];
 export const registryABI = ['function component(bytes32) view returns(tuple(bytes32 componentId,address implementation,bytes32 runtimeCodeHash,tuple(uint16 major,uint16 minor,uint16 patch) version,uint8 lifecycle))', 'function isActive(bytes32) view returns(bool)'];
 const hashId=value=>keccak256(toUtf8Bytes(value));
+const optionalPayABIs = {
+ PaymentRouter420: ['function settlementRouter() view returns(address)'],
+ CanonicalPayQuote420: ['function nativeAcceptedAssetsHash() view returns(bytes32)'],
+ SettlementRouter420: ['function paymentRouter() view returns(address)']
+};
+const approvedName=name=>Object.hasOwn(ABIS,name)||Object.hasOwn(optionalPayABIs,name)||name==='RefundManager420';
+const abiFor=name=>name==='RefundManager420'?refundReadABI:ABIS[name]??optionalPayABIs[name];
+const checkoutNames=Object.keys(optionalPayABIs);
 export const payComponents = Object.freeze(Object.fromEntries(Object.entries(payComponentPreimages).map(([name,value])=>[name,hashId(value)])));
 export const orderStates = ['NONE','CREATED','PAID','FULFILLED','COMPLETED','CANCELLED','DISPUTED','REFUNDED'];
 const record = result => Object.fromEntries(Object.keys(result.toObject()).map(key => [key, typeof result[key] === 'bigint' ? result[key].toString() : result[key]]));
@@ -34,9 +42,10 @@ export class RpcAuthority {
     wallet(config.registry.address); bytes32(config.registry.codeHash);
     if(config.arbitration)validateArbitrationBinding(config.arbitration,config.chainId);
     if(config.identityNames)validateDisplayBindings(config.identityNames,config.chainId);
-    requireThat(config.contracts&&Object.keys(config.contracts).every(name=>Object.hasOwn(ABIS,name)||name==='RefundManager420'), 'unknown_binding');
+    requireThat(config.contracts&&Object.keys(config.contracts).every(name=>approvedName(name)), 'unknown_binding');
     validateCanonicalBindings(config,code=>{throw new Fault(code,503);},hashId);
-    for (const name of [...Object.keys(ABIS),...(config.contracts.RefundManager420?['RefundManager420']:[])]) {
+    requireThat(checkoutNames.every(n=>config.contracts[n])||checkoutNames.every(n=>!config.contracts[n]),'incomplete_checkout_graph');
+    for (const name of [...Object.keys(ABIS),...checkoutNames.filter(n=>config.contracts[n]),...(config.contracts.RefundManager420?['RefundManager420']:[])]) {
       const binding = config.contracts[name];
       requireThat(binding && binding.verified === true, 'missing_verified_binding');
       wallet(binding.address); bytes32(binding.codeHash);
@@ -88,7 +97,7 @@ export class RpcAuthority {
       const versionData = new Interface(['function protocolVersion() view returns(uint32)']).encodeFunctionData('protocolVersion');
       requireThat((await send('eth_call',[{to:this.config.registry.address,data:versionData},tag])).toLowerCase()===canonicalVersionResult('Registry'),'registry_protocol_version_mismatch',503);
       for (const [name, binding] of Object.entries(this.config.contracts)) {
-        requireThat(Object.hasOwn(ABIS, name)||name==='RefundManager420', 'unknown_binding', 503);
+        requireThat(approvedName(name), 'unknown_binding', 503);
         await verifyCode(binding);
         // Compare raw encoded bytes: Pay and Market have different version layouts.
         const exactVersion = await send('eth_call', [{ to: binding.address, data: versionData }, tag]);
@@ -98,7 +107,7 @@ export class RpcAuthority {
           requireThat(ref.componentId === binding.componentId && wallet(ref.implementation) === wallet(binding.address) && ref.runtimeCodeHash === binding.codeHash && ref.version.every((v, i) => Number(v) === binding.registryVersion[i]) && (await call(this.config.registry.address, registryABI, 'isActive', [binding.componentId]))[0], 'registry_mismatch', 503);
         }
       }
-      const read = async (name, method, args = []) => (await call(this.config.contracts[name].address, name==='RefundManager420'?refundReadABI:ABIS[name], method, args));
+      const read = async (name, method, args = []) => (await call(this.config.contracts[name].address, abiFor(name), method, args));
       for (const [name,getter,target] of authorityLinks) {
         if(!this.config.contracts[name])continue;
         const expected=target==='Registry'?this.config.registry:this.config.contracts[target];
@@ -106,6 +115,12 @@ export class RpcAuthority {
         requireThat(wallet(actual)===wallet(expected.address),'dependency_mismatch',503);
       }
       requireThat((await read('MarketPaySettlementAdapter420','deploymentChainId'))[0] === BigInt(this.config.chainId), 'adapter_chain_mismatch', 503);
+      const checkoutGraph=checkoutNames.every(n=>this.config.contracts[n]);
+      if(checkoutGraph){
+        for(const [getter,name] of [['paymentRouter','PaymentRouter420'],['quoteSource','CanonicalPayQuote420'],['settlementRouter','SettlementRouter420']]){
+          requireThat(wallet((await read('MarketPaySettlementAdapter420',getter))[0])===wallet(this.config.contracts[name].address),'checkout_dependency_mismatch',503);
+        }
+      }
       const arbitration=await finalizedArbitrationBinding(this.config,{send,tag,deadline,now:this.now});
       return {
         chainId: this.config.chainId, blockHash: block.hash, blockNumber: Number(BigInt(block.number)), blockTimestamp: Number(BigInt(block.timestamp)), finalized: true, expiresAt:deadline, arbitration,
@@ -121,7 +136,7 @@ export class RpcAuthority {
           return listing;
         },
         policy: async (policyId, adapterId) => ({policyActive:(await read('MarketPolicyRegistry420','policyActive',[bytes32(policyId)]))[0],adapterActive:(await read('MarketPolicyRegistry420','settlementAdapterActive',[bytes32(adapterId)]))[0]}),
-        transaction: (contract,method,args) => ({chainId:this.config.chainId,target:this.config.contracts[contract].address,contract,method,args,data:new Interface(ABIS[contract]).encodeFunctionData(method,args),requiresWalletAuthorization:true,canonicalAuthority:false}),
+        transaction: (contract,method,args) => ({chainId:this.config.chainId,target:this.config.contracts[contract].address,contract,method,args,data:new Interface(abiFor(contract)).encodeFunctionData(method,args),requiresWalletAuthorization:true,canonicalAuthority:false}),
         order: async orderId => record((await read('OrderRegistry420','getOrder',[bytes32(orderId)]))[0]),
         payment: async paymentId => record((await read('PaymentRegistry420','getPayment',[bytes32(paymentId)]))[0]),
         deliveredRefund: this.config.contracts.RefundManager420?.componentId ? async paymentId => {
@@ -130,6 +145,21 @@ export class RpcAuthority {
           return (await read('RefundManager420','deliveredByPayment',[bytes32(paymentId)]))[0].toString();
         } : null,
         fundedRefund: this.config.contracts.RefundManager420 ? async refundId => ({executed:(await read('RefundManager420','fundedRefundExecuted',[bytes32(refundId)]))[0],record:record(await read('RefundManager420','refunds',[bytes32(refundId)]))}) : null,
+        checkoutPayment: async invoiceId => (await read('PaymentRegistry420','checkoutPaymentForInvoice',[bytes32(invoiceId)]))[0],
+        guardedOrder: async (orderId,invoiceId,order) => {
+          const a=this.config.contracts.MarketPaySettlementAdapter420;
+          const g=record(await read('InvoiceRegistry420','guardedInvoices',[bytes32(invoiceId)]));
+          const pinned=(await read('OrderRegistry420','orderGuard',[bytes32(orderId)]))[0];
+          const code=(await read('OrderRegistry420','orderGuardCodeHash',[orderId]))[0];
+          const approved=(await read('InvoiceRegistry420','approvedInvoiceGuards',[a.address]))[0];
+          const bound=(await read('MarketPaySettlementAdapter420','invoiceOrder',[invoiceId]))[0];
+          const active=(await read('MarketPolicyRegistry420','isSettlementReporter',[order.settlementAdapterId,a.address]))[0];
+          return active && wallet(pinned)===wallet(a.address) && wallet(g.guard)===wallet(a.address)
+            && code===a.codeHash && g.codeHash===code && approved===code && bound===orderId
+            && wallet(g.merchant)===wallet(order.seller) && wallet(g.payer)===wallet(order.buyer)
+            && wallet(g.asset)===wallet(order.paymentAsset) && g.amount===order.totalAmount;
+        },
+        checkoutGraph,
         invoice: async invoiceId => record((await read('InvoiceRegistry420','getInvoice',[bytes32(invoiceId)]))[0]),
         invoiceId: async orderId => (await read('MarketPaySettlementAdapter420','invoiceIdForOrder',[bytes32(orderId)]))[0],
         boundPayment: async orderId => (await read('MarketPaySettlementAdapter420','orderPayment',[bytes32(orderId)]))[0],

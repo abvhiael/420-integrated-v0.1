@@ -11,6 +11,7 @@ interface VmCommerce420 {
     function expectRevert() external;
     function deal(address account, uint256 amount) external;
     function chainId(uint256) external;
+    function warp(uint256) external;
 }
 
 contract MarketPaySettlementAdapter420Test {
@@ -32,6 +33,11 @@ contract MarketPaySettlementAdapter420Test {
     MerchantRegistry420 merchants;
     RefundManager420 refunds;
     MarketPaySettlementAdapter420 reporter;
+    PaymentRouter420 router;
+    SettlementRouter420 settlement;
+    CanonicalPayQuote420 quotes;
+    address constant PAYOUT = address(0xCAFE);
+    bytes32 constant PAY_SERVICE = keccak256("420/service/pay/v1");
     bytes32 invoiceId;
 
     function setUp() public {
@@ -42,12 +48,20 @@ contract MarketPaySettlementAdapter420Test {
         env.registerResident(address(payments), payments.componentId());
         env.registerResident(address(invoices), invoices.componentId());
         env.registerResident(address(merchants), merchants.componentId());
+        router = new PaymentRouter420(address(this), address(env.registry()), keccak256("genesis"));
+        settlement = new SettlementRouter420(address(this), address(env.registry()), keccak256("genesis"));
+        quotes = new CanonicalPayQuote420(address(this), address(env.registry()), keccak256("genesis"), keccak256("420"));
+        env.registerResident(address(router), router.componentId());
+        env.registerResident(address(settlement), settlement.componentId());
+        env.registerResident(address(quotes), quotes.componentId());
+        router.setSettlementRouter(address(settlement));
+        settlement.setPaymentRouter(address(router));
         refunds = new RefundManager420(address(this), address(env.registry()), keccak256("genesis"));
         env.registerResident(address(refunds), refunds.componentId());
         refunds.setPaymentRegistry(address(payments));
         env.setSettlementAsset(ASSET, keccak256("420"), true);
         vm.prank(SELLER);
-        merchants.register(MERCHANT, bytes32(0), bytes32(0), SELLER);
+        merchants.register(MERCHANT, bytes32(0), bytes32(0), PAYOUT);
         policy = new MarketPolicyRegistry420(address(this));
         listings = new ListingRegistry420(address(policy));
         inventory = new InventoryReservation420(address(this), address(listings));
@@ -57,7 +71,8 @@ contract MarketPaySettlementAdapter420Test {
             address(orders), address(payments), address(invoices), address(merchants)
         );
         policy.setPolicy(keccak256("policy"), bytes32(0), bytes32(0), 0, true);
-        policy.setSettlementAdapter(ADAPTER, address(reporter), keccak256("pay"), bytes32(0), true);
+        invoices.setInvoiceGuard(address(reporter), true);
+        policy.setSettlementAdapter(ADAPTER, address(reporter), PAY_SERVICE, bytes32(0), true);
         vm.prank(SELLER);
         listings.createListing(
             LISTING,
@@ -76,18 +91,41 @@ contract MarketPaySettlementAdapter420Test {
         vm.prank(BUYER);
         orders.createOrder(ORDER, LISTING, 1, 1, ASSET, 100);
         invoiceId = reporter.invoiceIdForOrder(ORDER);
-        InvoiceRegistry420.Invoice memory i;
+        vm.deal(BUYER, 1000);
+        _publish(invoiceId, _terms(100));
+
+    }
+
+    function _terms(uint256 amount) internal view returns (InvoiceRegistry420.Invoice memory i) {
         i.merchantId = MERCHANT;
         i.merchant = SELLER;
         i.currency = bytes3("420");
-        i.amount = 100;
+        i.amount = amount;
         i.expiresAt = uint64(block.timestamp + 1000);
         i.refundUntil = uint64(block.timestamp + 2000);
         i.mode = InvoiceRegistry420.Mode.SINGLE_USE;
         i.acceptance = InvoiceRegistry420.Acceptance.FINALIZED;
         i.acceptedAssetsHash = keccak256("420");
+    }
+    function _publish(bytes32 inv, InvoiceRegistry420.Invoice memory i) internal {
         vm.prank(SELLER);
-        invoices.createInvoice(invoiceId, i);
+        invoices.createInvoice(inv, i);
+    }
+    function _newOrder(bytes32 id) internal returns (bytes32 inv) {
+        vm.prank(BUYER);
+        orders.createOrder(id, LISTING, 1, 1, ASSET, 100);
+        inv = reporter.invoiceIdForOrder(id);
+    }
+    function _checkout(bytes32 inv, uint256 nonce) internal returns (bytes32 id) {
+        uint64 at = uint64(block.timestamp);
+        CanonicalPayQuote420.NativeQuote memory q = quotes.quoteNative(inv, BUYER, nonce, at);
+        uint256 beforeBuyer = BUYER.balance;
+        uint256 beforePayout = PAYOUT.balance;
+        vm.prank(BUYER);
+        id = router.payNativeInvoice{value: q.amount}(inv, nonce, at, q.quoteId);
+        require(beforeBuyer - BUYER.balance == q.amount && PAYOUT.balance - beforePayout == q.amount, "actual balances");
+        require(address(router).balance == 0 && address(settlement).balance == 0, "no residual custody");
+        require(payments.checkoutPaymentForInvoice(inv) == id && invoices.closed(inv) && invoices.paidAmount(inv) == q.amount, "atomic checkout");
     }
 
     function _payment(bytes32 inv, address buyer, address seller, uint256 amount, uint256 nonce)
@@ -103,9 +141,7 @@ contract MarketPaySettlementAdapter420Test {
     }
 
     function _ready() internal returns (bytes32 id) {
-        id = _payment(invoiceId, BUYER, SELLER, 100, 1);
-        _settle(id, invoiceId, 100);
-        invoices.markPaid(invoiceId, 100);
+        id = _checkout(invoiceId, 1);
     }
 
     function _deliverRefund(bytes32 id, uint256 amount) private {
@@ -142,67 +178,57 @@ contract MarketPaySettlementAdapter420Test {
     }
 
     function testRejectUnfinalizedPayment() public {
-        bytes32 id = _payment(invoiceId, BUYER, SELLER, 100, 1);
-        invoices.markPaid(invoiceId, 100);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
+        bytes32 id = _payment(keccak256("unrelated"), BUYER, SELLER, 100, 1);
+        vm.expectRevert(); reporter.reportPayment(ORDER, id);
     }
 
     function testRejectFinalizedButUnsettledPayment() public {
-        bytes32 id = _payment(invoiceId, BUYER, SELLER, 100, 1);
-        payments.recordFinalized(id, invoiceId, keccak256("receipt"), ASSET, 100, 0);
-        invoices.markPaid(invoiceId, 100);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
+        bytes32 inv = keccak256("unrelated");
+        bytes32 id = _payment(inv, BUYER, SELLER, 100, 1);
+        payments.recordFinalized(id, inv, keccak256("receipt"), ASSET, 100, 0);
+        vm.expectRevert(); reporter.reportPayment(ORDER, id);
     }
 
     function testRejectUnpaidInvoice() public {
-        bytes32 id = _payment(invoiceId, BUYER, SELLER, 100, 1);
-        _settle(id, invoiceId, 100);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
+        vm.expectRevert(); invoices.markPaid(invoiceId, 100);
+        vm.expectRevert(); reporter.reconcilePayment(ORDER);
+        require(invoices.paidAmount(invoiceId)==0 && inventory.available(LISTING)==4);
     }
 
     function testRejectWrongBuyer() public {
-        bytes32 id = _payment(invoiceId, address(0xBAD), SELLER, 100, 1);
-        _settle(id, invoiceId, 100);
-        invoices.markPaid(invoiceId, 100);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
+        vm.expectRevert(); quotes.quoteNative(invoiceId, address(0xBAD), 1, uint64(block.timestamp));
     }
 
     function testRejectWrongMerchant() public {
-        bytes32 id = _payment(invoiceId, BUYER, address(0xBAD), 100, 1);
-        _settle(id, invoiceId, 100);
-        invoices.markPaid(invoiceId, 100);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
+        bytes32 inv = _newOrder(keccak256("wrong merchant"));
+        InvoiceRegistry420.Invoice memory i = _terms(100);
+        i.merchant = address(0xBAD);
+        vm.prank(i.merchant); vm.expectRevert(); invoices.createInvoice(inv, i);
     }
 
     function testRejectWrongAmount() public {
-        bytes32 id = _payment(invoiceId, BUYER, SELLER, 99, 1);
-        _settle(id, invoiceId, 99);
-        invoices.markPaid(invoiceId, 100);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
+        bytes32 inv = _newOrder(keccak256("wrong amount"));
+        vm.expectRevert(); _publish(inv, _terms(99));
+        uint64 at = uint64(block.timestamp);
+        CanonicalPayQuote420.NativeQuote memory q = quotes.quoteNative(invoiceId, BUYER, 1, at);
+        vm.prank(BUYER); vm.expectRevert(); router.payNativeInvoice{value:99}(invoiceId,1,at,q.quoteId);
+        require(PAYOUT.balance==0 && BUYER.balance==1000);
     }
 
     function testRejectWrongInvoice() public {
         bytes32 inv = keccak256("wrong");
-        bytes32 id = _payment(inv, BUYER, SELLER, 100, 1);
-        _settle(id, inv, 100);
-        invoices.markPaid(invoiceId, 100);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
+        _publish(inv,_terms(100));
+        bytes32 id = _checkout(inv,1);
+        vm.expectRevert(); reporter.reportPayment(ORDER,id);
     }
 
     function testRevokedReporterRollsBackReplayState() public {
         bytes32 id = _ready();
-        policy.setSettlementAdapter(ADAPTER, address(reporter), bytes32(0), bytes32(0), false);
+        policy.setSettlementAdapter(ADAPTER, address(reporter), PAY_SERVICE, bytes32(0), false);
         vm.expectRevert();
         reporter.reportPayment(ORDER, id);
         require(reporter.orderPayment(ORDER) == bytes32(0) && reporter.paymentOrder(id) == bytes32(0), "rollback");
-        policy.setSettlementAdapter(ADAPTER, address(reporter), bytes32(0), bytes32(0), true);
+        policy.setSettlementAdapter(ADAPTER, address(reporter), PAY_SERVICE, bytes32(0), true);
         reporter.reportPayment(ORDER, id);
     }
 
@@ -219,25 +245,23 @@ contract MarketPaySettlementAdapter420Test {
     }
 
     function testCancelledOrderRejectsPayment() public {
-        bytes32 id = _ready();
-        vm.prank(BUYER);
-        orders.cancelOrder(ORDER);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
-        require(inventory.available(LISTING) == 5, "stock");
+        uint64 at=uint64(block.timestamp);
+        CanonicalPayQuote420.NativeQuote memory q=quotes.quoteNative(invoiceId,BUYER,1,at);
+        vm.prank(BUYER); orders.cancelOrder(ORDER);
+        vm.prank(BUYER); vm.expectRevert(); router.payNativeInvoice{value:100}(invoiceId,1,at,q.quoteId);
+        require(invoices.closed(invoiceId)&&invoices.paidAmount(invoiceId)==0&&inventory.available(LISTING)==5&&PAYOUT.balance==0);
+        vm.expectRevert(); reporter.reconcilePayment(ORDER);
     }
 
     function testInactiveMerchantRejectsPaymentButAllowsRefund() public {
+        merchants.setStatus(MERCHANT, MerchantRegistry420.Status.REGISTERED, false);
+        vm.expectRevert(); quotes.quoteNative(invoiceId,BUYER,1,uint64(block.timestamp));
+        merchants.setStatus(MERCHANT, MerchantRegistry420.Status.REGISTERED, true);
         bytes32 id = _ready();
         merchants.setStatus(MERCHANT, MerchantRegistry420.Status.REGISTERED, false);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
-        merchants.setStatus(MERCHANT, MerchantRegistry420.Status.REGISTERED, true);
-        reporter.reportPayment(ORDER, id);
-        merchants.setStatus(MERCHANT, MerchantRegistry420.Status.REGISTERED, false);
-        payments.applyRefund(id, 100, true);
-        _deliverRefund(id, 100);
-        reporter.reportRefund(ORDER);
+        // A completed real payment must remain recoverable after merchant suspension.
+        reporter.reconcilePayment(ORDER);
+        payments.applyRefund(id,100,true); _deliverRefund(id,100); reporter.reportRefund(ORDER);
     }
 
     function testChainMismatchRejected() public {
@@ -267,73 +291,58 @@ contract MarketPaySettlementAdapter420Test {
     }
 
     function _alternateInvoice(InvoiceRegistry420.Invoice memory i) internal {
-        reporter = new MarketPaySettlementAdapter420(
-            address(orders), address(payments), address(invoices), address(merchants)
-        );
-        policy.setSettlementAdapter(ADAPTER, address(reporter), bytes32(0), bytes32(0), true);
-        invoiceId = reporter.invoiceIdForOrder(ORDER);
-        vm.prank(SELLER);
-        invoices.createInvoice(invoiceId, i);
+        bytes32 inv = _newOrder(keccak256("invalid invoice"));
+        vm.expectRevert(); _publish(inv,i);
     }
 
     function testRejectFastAcceptance() public {
-        InvoiceRegistry420.Invoice memory i = invoices.getInvoice(invoiceId);
+        InvoiceRegistry420.Invoice memory i = _terms(100);
         i.acceptance = InvoiceRegistry420.Acceptance.FAST;
         _alternateInvoice(i);
-        bytes32 id = _ready();
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
     }
 
     function testRejectMultiUseInvoice() public {
-        InvoiceRegistry420.Invoice memory i = invoices.getInvoice(invoiceId);
+        InvoiceRegistry420.Invoice memory i = _terms(100);
         i.mode = InvoiceRegistry420.Mode.MULTI_USE;
         _alternateInvoice(i);
-        bytes32 id = _ready();
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
     }
 
     function testRejectPartialInvoiceMode() public {
-        InvoiceRegistry420.Invoice memory i = invoices.getInvoice(invoiceId);
-        i.mode = InvoiceRegistry420.Mode.PARTIAL_PAYMENT;
-        i.partialPayments = true;
+        InvoiceRegistry420.Invoice memory i = _terms(100);
+        i.mode = InvoiceRegistry420.Mode.PARTIAL_PAYMENT; i.partialPayments = true;
         _alternateInvoice(i);
-        bytes32 id = _ready();
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
     }
 
     function testRejectForeignCurrencyInvoice() public {
-        InvoiceRegistry420.Invoice memory i = invoices.getInvoice(invoiceId);
+        InvoiceRegistry420.Invoice memory i = _terms(100);
         i.currency = bytes3("CAD");
         _alternateInvoice(i);
-        bytes32 id = _ready();
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
     }
 
     function testRejectMissingReceipt() public {
-        bytes32 id = _payment(invoiceId, BUYER, SELLER, 100, 1);
-        payments.recordFinalized(id, invoiceId, bytes32(0), ASSET, 100, 0);
-        payments.recordSettled(id);
-        invoices.markPaid(invoiceId, 100);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
+        bytes32 inv=keccak256("wrong receipt");
+        bytes32 id=_payment(inv,BUYER,SELLER,100,1);
+        payments.recordFinalized(id,inv,bytes32(0),ASSET,100,0); payments.recordSettled(id);
+        vm.expectRevert(); reporter.reportPayment(ORDER,id);
     }
 
     function testTipsMustAlsoBeFullyRefunded() public {
-        bytes32 id = _payment(invoiceId, BUYER, SELLER, 100, 1);
-        payments.recordFinalized(id, invoiceId, keccak256("receipt"), ASSET, 100, 10);
-        payments.recordSettled(id);
-        invoices.markPaid(invoiceId, 100);
-        reporter.reportPayment(ORDER, id);
-        payments.applyRefund(id, 100, false);
-        vm.expectRevert();
-        reporter.reportRefund(ORDER);
-        payments.applyRefund(id, 10, true);
-        _deliverRefund(id, 110);
-        reporter.reportRefund(ORDER);
+        bytes32 other=keccak256("tip order");
+        bytes32 inv=_newOrder(other);
+        InvoiceRegistry420.Invoice memory i=_terms(100);
+        i.tipPolicyHash=quotes.tipCommitment(PAYOUT,10); _publish(inv,i);
+        CanonicalPayQuote420.NativePolicy memory terms;
+        terms.recipients=new address[](1); terms.recipients[0]=PAYOUT;
+        terms.bps=new uint16[](1); terms.bps[0]=10000;
+        terms.tipRecipient=PAYOUT; terms.tipMaximum=10; terms.tip=10;
+        uint64 at=uint64(block.timestamp);
+        CanonicalPayQuote420.NativeQuote memory q=quotes.quoteNativePolicy(inv,BUYER,1,at,terms);
+        vm.prank(BUYER); bytes32 id=router.payNativeInvoiceWithPolicy{value:110}(inv,1,at,q.quoteId,terms);
+        require(PAYOUT.balance==110 && BUYER.balance==890);
+        reporter.reportPayment(other,id); payments.applyRefund(id,100,false);
+        vm.expectRevert(); reporter.reportRefund(other);
+        payments.applyRefund(id,10,true); _deliverRefund(id,110);
+        reporter.reportRefund(other); require(BUYER.balance==1000);
     }
 
     function testUnknownOrderAndEOADependencyRejected() public {
@@ -344,33 +353,19 @@ contract MarketPaySettlementAdapter420Test {
     }
 
     function testSecondPaymentCannotReplaceBinding() public {
-        bytes32 id = _ready();
-        reporter.reportPayment(ORDER, id);
-        bytes32 other = _payment(invoiceId, BUYER, SELLER, 100, 2);
-        _settle(other, invoiceId, 100);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, other);
-        require(reporter.orderPayment(ORDER) == id, "binding");
+        bytes32 id=_ready(); reporter.reportPayment(ORDER,id);
+        vm.expectRevert(); quotes.quoteNative(invoiceId,BUYER,2,uint64(block.timestamp));
+        require(reporter.reconcilePayment(ORDER)==id && PAYOUT.balance==100);
     }
 
     function testWrongSettlementAssetRejected() public {
-        address other = address(0x421);
-        env.setSettlementAsset(other, keccak256("other"), true);
-        bytes32 id = payments.createPayment(invoiceId, BUYER, SELLER, ASSET, 100, other, 100, bytes32(0), 1);
-        payments.recordFinalized(id, invoiceId, keccak256("receipt"), other, 100, 0);
-        payments.recordSettled(id);
-        invoices.markPaid(invoiceId, 100);
-        vm.expectRevert();
-        reporter.reportPayment(ORDER, id);
+        vm.expectRevert(); invoices.validateGuardedCheckout(invoiceId,BUYER,address(0x421),100);
     }
 
     function testSwapInputCanDifferFromPinnedSettlementOutput() public {
-        bytes32 id =
-            payments.createPayment(invoiceId, BUYER, SELLER, address(0xCA420), 250, ASSET, 100, keccak256("quote"), 1);
-        _settle(id, invoiceId, 100);
-        invoices.markPaid(invoiceId, 100);
-        reporter.reportPayment(ORDER, id);
-        require(orders.orderStatus(ORDER) == OrderRegistry420.Status.PAID, "swap output");
+        // Unbacked legacy conversion records cannot substitute for atomic Pay checkout.
+        vm.expectRevert(); payments.createPayment(invoiceId,BUYER,SELLER,address(0xCA420),250,ASSET,100,keccak256("quote"),1);
+        require(inventory.available(LISTING)==4);
     }
 
     function testOtherOrderCannotReusePayment() public {
@@ -392,11 +387,11 @@ contract MarketPaySettlementAdapter420Test {
         orders.disputeOrder(ORDER, keccak256("dispute"));
         payments.applyRefund(id, 100, true);
         _deliverRefund(id, 100);
-        policy.setSettlementAdapter(ADAPTER, address(reporter), bytes32(0), bytes32(0), false);
+        policy.setSettlementAdapter(ADAPTER, address(reporter), PAY_SERVICE, bytes32(0), false);
         vm.expectRevert();
         reporter.reportRefund(ORDER);
         require(!reporter.refundReported(ORDER), "rollback");
-        policy.setSettlementAdapter(ADAPTER, address(reporter), bytes32(0), bytes32(0), true);
+        policy.setSettlementAdapter(ADAPTER, address(reporter), PAY_SERVICE, bytes32(0), true);
         reporter.reportRefund(ORDER);
         require(inventory.conserved(LISTING), "stock");
     }
@@ -413,5 +408,75 @@ contract MarketPaySettlementAdapter420Test {
         _deliverRefund(id, 100);
         reporter.reportRefund(ORDER);
         require(inventory.available(LISTING) == 5 && inventory.conserved(LISTING), "full stock");
+    }
+
+    function testSettledBeforeReportCannotCancelAndPermissionlessRecovery() public {
+        bytes32 id=_ready();
+        vm.prank(BUYER); vm.expectRevert(); orders.cancelOrder(ORDER);
+        vm.prank(SELLER); vm.expectRevert(); orders.cancelOrder(ORDER);
+        vm.prank(SELLER); listings.cancelListing(LISTING);
+        bytes32[] memory batch=new bytes32[](1); batch[0]=ORDER;
+        vm.prank(SELLER); vm.expectRevert(); orders.cancelUnpaidOrders(LISTING,batch);
+        require(inventory.available(LISTING)==4 && orders.orderStatus(ORDER)==OrderRegistry420.Status.CREATED);
+        vm.prank(address(0xABC)); require(reporter.reconcilePayment(ORDER)==id);
+        require(reporter.reconcilePayment(ORDER)==id && orders.orderStatus(ORDER)==OrderRegistry420.Status.PAID);
+        require(PAYOUT.balance==100 && BUYER.balance==900);
+    }
+    function testCancellationBeforeInvoicePublicationTombstonesIdentity() public {
+        bytes32 other=keccak256("before invoice");
+        bytes32 inv=_newOrder(other);
+        vm.prank(SELLER); orders.cancelOrder(other);
+        vm.expectRevert(); _publish(inv,_terms(100));
+        require(invoices.closed(inv) && inventory.available(LISTING)==4);
+    }
+    function testRefundBeforeFirstReportAndBeforeFulfillment() public {
+        bytes32 id=_ready();
+        payments.applyRefund(id,100,true);
+        vm.expectRevert(); reporter.reconcilePayment(ORDER);
+        require(orders.orderStatus(ORDER)==OrderRegistry420.Status.CREATED && inventory.available(LISTING)==4);
+        _deliverRefund(id,100);
+        reporter.reconcilePayment(ORDER);
+        require(orders.orderStatus(ORDER)==OrderRegistry420.Status.REFUNDED && inventory.available(LISTING)==5 && BUYER.balance==1000);
+    }
+    function testRefundBeforeCompletionBlocksStockConsumption() public {
+        bytes32 id=_ready(); reporter.reconcilePayment(ORDER);
+        vm.prank(SELLER); orders.recordFulfillment(ORDER,keccak256("fulfill"));
+        payments.applyRefund(id,100,true);
+        vm.prank(BUYER); vm.expectRevert(); orders.completeOrder(ORDER);
+        _deliverRefund(id,100); reporter.reconcilePayment(ORDER);
+        require(orders.orderStatus(ORDER)==OrderRegistry420.Status.REFUNDED && inventory.available(LISTING)==5);
+    }
+    function testReplacedReporterCannotSettlePinnedOrder() public {
+        bytes32 id=_ready();
+        policy.setSettlementAdapter(ADAPTER,address(0xBAD),PAY_SERVICE,bytes32(0),true);
+        vm.prank(address(0xBAD)); vm.expectRevert(); orders.recordPayment(ORDER,id);
+        vm.expectRevert(); reporter.reconcilePayment(ORDER);
+        policy.setSettlementAdapter(ADAPTER,address(reporter),PAY_SERVICE,bytes32(0),true);
+        reporter.reconcilePayment(ORDER);
+    }
+    function testRevokedPayGuardBlocksCheckoutAndRecoveryUntilRestored() public {
+        uint64 at=uint64(block.timestamp);
+        CanonicalPayQuote420.NativeQuote memory q=quotes.quoteNative(invoiceId,BUYER,1,at);
+        invoices.setInvoiceGuard(address(reporter),false);
+        vm.prank(BUYER); vm.expectRevert(); router.payNativeInvoice{value:100}(invoiceId,1,at,q.quoteId);
+        require(PAYOUT.balance==0 && BUYER.balance==1000 && !invoices.closed(invoiceId));
+        invoices.setInvoiceGuard(address(reporter),true);
+        bytes32 id=_ready();
+        env.registry().setCodeHash(PayIds420.PAYMENT_ROUTER,bytes32(uint256(1)));
+        vm.expectRevert(); reporter.reconcilePayment(ORDER);
+        env.registry().setCodeHash(PayIds420.PAYMENT_ROUTER,address(router).codehash);
+        require(reporter.reconcilePayment(ORDER)==id);
+    }
+    function testLegacyRegistrationCannotPayGuardedInvoice() public {
+        vm.prank(BUYER); vm.expectRevert(); payments.createPayment(invoiceId,BUYER,SELLER,ASSET,100,ASSET,100,bytes32(0),1);
+        vm.expectRevert(); invoices.markPaid(invoiceId,100);
+        require(invoices.paidAmount(invoiceId)==0 && PAYOUT.balance==0);
+    }
+    function testPayoutChangesInvalidateQuoteAndNoFundsMove() public {
+        uint64 at=uint64(block.timestamp);
+        CanonicalPayQuote420.NativeQuote memory q=quotes.quoteNative(invoiceId,BUYER,1,at);
+        vm.prank(SELLER); merchants.schedulePayout(MERCHANT,address(0xABCD),bytes32(0),at);
+        vm.prank(BUYER); vm.expectRevert(); router.payNativeInvoice{value:100}(invoiceId,1,at,q.quoteId);
+        require(BUYER.balance==1000 && PAYOUT.balance==0 && address(0xABCD).balance==0 && !invoices.closed(invoiceId));
     }
 }

@@ -1,0 +1,97 @@
+name: HSM-R04 payment lifecycle qualification
+on:
+  push:
+    branches: ['implementation/hsm-r04-payment']
+    paths:
+      - 'contracts/src/market/MarketPaySettlementAdapter420.sol'
+      - 'contracts/src/market/OrderRegistry420.sol'
+      - 'contracts/src/pay/CanonicalPayQuote420.sol'
+      - 'contracts/src/pay/InvoiceRegistry420.sol'
+      - 'contracts/src/pay/PaymentRegistry420.sol'
+      - 'contracts/src/pay/PaymentRouter420.sol'
+      - 'contracts/test/MarketPaySettlementAdapter420.t.sol'
+      - 'commerce/src/**'
+      - 'commerce/web/**'
+      - 'commerce/test/**'
+      - 'commerce/qualification/hsm-r04-abi.mjs'
+      - 'scripts/commerce/qualify-hsm-r04.py'
+permissions:
+  contents: read
+jobs:
+  contract-and-abi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FOUNDRY_PROFILE: pr
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Exact checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Install ABI dependencies
+        run: |
+          npm ci --prefix commerce --ignore-scripts
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Qualify actual native Pay and Market settlement, affected Pay regressions, compiled ABI
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r04-contract
+          git rev-parse HEAD > artifacts/hsm-r04-contract/qualified-candidate.txt
+          python3 scripts/commerce/qualify-hsm-r04.py 2>&1 | tee artifacts/hsm-r04-contract/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r04-contract-${{ github.sha }}
+          path: artifacts/hsm-r04-contract
+          if-no-files-found: warn
+  commerce-checkout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Exact checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Install affected Commerce dependencies
+        run: |
+          npm ci --prefix commerce
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+      - name: Qualify checkout, authority, operations and browser transaction logic
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r04-commerce
+          git rev-parse HEAD > artifacts/hsm-r04-commerce/qualified-candidate.txt
+          {
+            npm run check --prefix commerce
+            npm run lint --prefix commerce
+            python3 scripts/commerce/qualify-hsm-r04-commerce.py
+            cd commerce/web
+            node --test test/native-pay.test.mjs test/wallet.test.mjs
+            npm run build
+          } 2>&1 | tee artifacts/hsm-r04-commerce/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r04-commerce-${{ github.sha }}
+          path: artifacts/hsm-r04-commerce
+          if-no-files-found: warn

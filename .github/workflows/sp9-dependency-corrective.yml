@@ -1,0 +1,51 @@
+name: SP-9 corrective economic boundary and reachable vulnerability scan
+on:
+  push:
+    branches: [feat/spades-sp9-security]
+    paths: ['.github/workflows/sp9-dependency-corrective.yml']
+permissions:
+  contents: read
+env:
+  GOTOOLCHAIN: go1.26.12
+jobs:
+  dependency-corrective:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+      - name: Verify only qualification tooling changed since original service build
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp9-dependency-corrective
+          git rev-parse HEAD > qualification/sp9-dependency-corrective/source-sha.txt
+          test "$(git rev-parse HEAD^)" = fa56dc9cf2f7c93e736525d5018dbc2d06f0bf04
+          test "$(git rev-parse HEAD:qualification/sp9/verify-economic-boundary.py)" = 7c1e4b29dfc4371ec10bc331422caae1327b27cf
+          git diff --exit-code 2c9c53ce01f1b85301741fb70d8c39517ae9c3c0 HEAD -- ':!.github/workflows/sp9-dependency-corrective.yml' ':!qualification/sp9/verify-economic-boundary.py'
+          git diff --check 2c9c53ce01f1b85301741fb70d8c39517ae9c3c0 HEAD
+          python3 qualification/sp9/verify-economic-boundary.py | tee qualification/sp9-dependency-corrective/boundaries.log
+          sha256sum qualification/sp9/verify-economic-boundary.py .github/workflows/sp9-dependency-corrective.yml > qualification/sp9-dependency-corrective/SOURCE-SHA256SUMS
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Outstanding reachable affected Go vulnerability scan only
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.26.12
+          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          "$(go env GOPATH)/bin/govulncheck" -version | tee qualification/sp9-dependency-corrective/govuln.log
+          "$(go env GOPATH)/bin/govulncheck" ./cmd/bong-goggles-social ./services/bong-goggles-account-social/... ./packages/spadesdeck 2>&1 | tee -a qualification/sp9-dependency-corrective/govuln.log
+      - name: Seal corrective evidence
+        if: always()
+        run: |
+          cd qualification/sp9-dependency-corrective
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sp9-dependency-corrective
+          path: qualification/sp9-dependency-corrective/
+          if-no-files-found: error
+          retention-days: 7

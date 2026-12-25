@@ -1,0 +1,50 @@
+name: SP-9 permanent qualification archive and independent readback
+on:
+  push:
+    branches: [feat/spades-sp9-security]
+    paths: ['.github/workflows/sp9-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+          sparse-checkout: |
+            qualification/sp9
+      - name: Archive and independently verify original and corrective evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root=qualification/sp9/evidence
+          mkdir -p "$root/runs"
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions"
+          get() { curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$1" -o "$2"; }
+          for run in 51660986450 51661467041 51662405770; do
+            get "$api/runs/$run" "$root/runs/$run.json"
+            get "$api/runs/$run/artifacts" "$RUNNER_TEMP/sp9-artifacts-$run.json"
+          done
+          for spec in "scope 51660986450 159689880554 sp9-exact-scope" "security 51660986450 159690386064 sp9-security-concurrency-recovery" "dependencies-original 51660986450 159690386075 sp9-dependency-integrity" "endurance-0 51660986450 159690386232 sp9-endurance-0" "endurance-2500 51660986450 159690386160 sp9-endurance-2500" "endurance-5000 51660986450 159690386087 sp9-endurance-5000" "endurance-7500 51660986450 159690386205 sp9-endurance-7500" "dependencies-corrective 51661467041 159691483438 sp9-dependency-corrective" "scoring-corrective 51662405770 159694604425 sp9-supplemental-scoring"; do
+            read -r kind run job name <<< "$spec"
+            dir="$root/$kind"
+            mkdir -p "$dir"
+            get "$api/jobs/$job" "$dir/job.json"
+            get "$api/jobs/$job/logs" "$dir/job.log"
+            artifact="$(python3 -c 'import json,sys; a=[v for v in json.load(open(sys.argv[1]))["artifacts"] if v["name"]==sys.argv[2] and not v["expired"]]; assert len(a)==1; print(a[0]["id"])' "$RUNNER_TEMP/sp9-artifacts-$run.json" "$name")"
+            get "$api/artifacts/$artifact" "$dir/artifact.json"
+            get "$api/artifacts/$artifact/zip" "$dir/artifact.zip"
+          done
+          python3 qualification/sp9/verify-archive.py extract
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sp9/evidence
+          git commit -m "SP-9 permanently retain all original and corrective qualification evidence [skip ci]"
+          git push origin HEAD:refs/heads/feat/spades-sp9-security
+          git fetch --no-tags origin refs/heads/feat/spades-sp9-security
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 qualification/sp9/verify-archive.py readback FETCH_HEAD

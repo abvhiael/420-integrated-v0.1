@@ -1,0 +1,8 @@
+{
+  "checkout.txt": "d505b330620e9369152724732c7aa3f975a000a21c0d74c0b5dfa4f694a09ffc",
+  "consumer-recovery.log": "97c6672e4fbd67761812f3040582bf8ddf8bf5510813021d7e91221dd95fd7a1",
+  "dependencies.json": "1521f0e2dc6e5d44b4b0ed2e07a2c72076dda314025aaf8b8c2d58a05bab1760",
+  "qualified-implementation.txt": "9e24fefd4c9842cfb9608eea4060214603bcc4f890e75fd099c0ad68f919a13c",
+  "secrets.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "source-provenance.txt": "255aad655af6e7681cce0b5ad7ecf50c7e1723701377cf37c2089825df68b8e8"
+}

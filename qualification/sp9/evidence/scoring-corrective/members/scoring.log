@@ -1,0 +1,18 @@
+=== RUN   TestSP9OriginalCoverageDiagnostic
+    sp9_scoring_coverage_test.go:36: SP9 DIAGNOSTIC PASS start=0 count=2500 hands=22778 plays=1184456 successfulNil=2965 failedNil=958 sets=6795 penalties=0
+    sp9_scoring_coverage_test.go:36: SP9 DIAGNOSTIC PASS start=2500 count=2500 hands=22638 plays=1177176 successfulNil=2783 failedNil=927 sets=6528 penalties=0
+    sp9_scoring_coverage_test.go:36: SP9 DIAGNOSTIC PASS start=5000 count=2500 hands=22763 plays=1183676 successfulNil=2810 failedNil=898 sets=6718 penalties=0
+    sp9_scoring_coverage_test.go:36: SP9 DIAGNOSTIC PASS start=7500 count=2500 hands=22754 plays=1183208 successfulNil=2903 failedNil=949 sets=6743 penalties=0
+--- PASS: TestSP9OriginalCoverageDiagnostic (4.74s)
+=== RUN   TestSP9SupplementalScoring
+    sp9_scoring_coverage_test.go:75: SP9 PENALTY HAND ordinal=1 bid=4 prior=0 bagPoints=9 penalty=0 next=9 score=149
+    sp9_scoring_coverage_test.go:75: SP9 PENALTY HAND ordinal=2 bid=12 prior=9 bagPoints=1 penalty=-100 next=0 score=270
+    sp9_scoring_coverage_test.go:75: SP9 PENALTY HAND ordinal=3 bid=0 prior=0 bagPoints=13 penalty=-100 next=3 score=183
+    sp9_scoring_coverage_test.go:75: SP9 PENALTY HAND ordinal=4 bid=7 prior=3 bagPoints=6 penalty=0 next=9 score=359
+    sp9_scoring_coverage_test.go:75: SP9 PENALTY HAND ordinal=5 bid=0 prior=9 bagPoints=13 penalty=-200 next=2 score=172
+    sp9_scoring_coverage_test.go:75: SP9 PENALTY HAND ordinal=6 bid=13 prior=2 bagPoints=0 penalty=0 next=2 score=402
+    sp9_scoring_coverage_test.go:75: SP9 PENALTY HAND ordinal=7 bid=13 prior=2 bagPoints=0 penalty=0 next=2 score=632
+    sp9_scoring_coverage_test.go:75: SP9 SUPPLEMENTAL SCORING PASS matches=1 hands=7 plays=364 penaltyEvents=3 penaltyUnits=4 finalScores=[632 -140] finalBags=[2 0] restores=7
+--- PASS: TestSP9SupplementalScoring (0.04s)
+PASS
+ok  	github.com/420integrated/420-integrated/packages/spadesdeck	4.783s

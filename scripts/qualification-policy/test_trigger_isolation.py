@@ -20,6 +20,14 @@ class WorkflowIsolationTests(unittest.TestCase):
     def test_loss_of_dispatch_fails(self):
         with self.assertRaisesRegex(ValueError,"dispatch"):
             module.check(BASE,GOOD.replace("  workflow_dispatch:\n",""),"synthetic")
+    def test_exp19_exact_hsm_r04_gate_keeps_qualification_job(self):
+        old = "name: Explorer\non:\n  workflow_dispatch:\n" + module.EXP19_PUSH + "\njobs:\n" + module.EXP19_ORIGINAL_QUALIFY + "    runs-on: ubuntu-latest\n    steps:\n      - run: echo retained\n"
+        new = old.replace(module.EXP19_ORIGINAL_QUALIFY, module.EXP19_HSM_R04_GATE)
+        self.assertTrue(module.check(old,new,"explorer-exp-1-9.yml"))
+        self.assertTrue(module.check(new,new,"explorer-exp-1-9.yml"))
+        for altered in (new.replace("echo retained","echo omitted"),new.replace("isolated != 'true'","isolated != 'false'"),old):
+            with self.assertRaises(ValueError):
+                module.check(new,altered,"explorer-exp-1-9.yml")
     def test_header_change_fails(self):
         with self.assertRaisesRegex(ValueError,"header"):
             module.check(BASE,GOOD.replace("name: expensive","name: unrelated"),"synthetic")

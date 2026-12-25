@@ -1,0 +1,157 @@
+name: FH-02 Canadian 500 engine and actual JS-Go parity
+on:
+  push:
+    branches: [implementation/fh-02-engine]
+    paths: ['.github/workflows/fh02-engine.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fh02-engine
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /go.mod
+            /go.sum
+            /packages/fivehundred/
+            /bong-goggles/web/package.json
+            /bong-goggles/web/core/five-hundred-engine.js
+            /bong-goggles/web/core/five-hundred-rules.json
+            /bong-goggles/web/scripts/build.mjs
+            /bong-goggles/web/scripts/qualify-web.mjs
+            /bong-goggles/web/test/five-hundred-engine.test.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Verify source, frozen rules and exact scoped publication allocation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fh02"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/fh02/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --check bong-goggles/web/core/five-hundred-engine.js
+          node --check bong-goggles/web/scripts/qualify-web.mjs
+          python3 - <<'PY' | tee "$RUNNER_TEMP/fh02/publication-scope.log"
+          from pathlib import Path
+          import hashlib,json
+          base=Path('bong-goggles/web')
+          path=base/'core/five-hundred-engine.js'
+          raw=path.read_bytes()
+          gate=(base/'scripts/qualify-web.mjs').read_text()
+          build=(base/'scripts/build.mjs').read_text()
+          assert 0<len(raw)<=16*1024
+          assert gate.count("['core/five-hundred-engine.js',16*1024]")==1
+          assert "!fhModules.has(normalize(f.path))" in gate and "+fhCodeBytes+" in gate
+          assert "'core','_headers'" in build
+          print(json.dumps({'engineBytes':len(raw),'cap':16*1024,'sha256':hashlib.sha256(raw).hexdigest(),'mode':'isolated module allocation and unchanged existing core publication path; full UI build deferred to FH-03'}))
+          PY
+          sha256sum bong-goggles/web/core/five-hundred-engine.js bong-goggles/web/core/five-hundred-rules.json packages/fivehundred/engine.go packages/fivehundred/testdata/fh02-vectors.json > "$RUNNER_TEMP/fh02/SOURCE-CHECKSUMS"
+      - name: Execute Canadian 500 JavaScript engine and rejection qualification
+        shell: bash
+        env:
+          FH02_JS_TRACE: ${{ runner.temp }}/fh02/js-trace.jsonl
+        run: |
+          set -euo pipefail
+          node --test bong-goggles/web/test/five-hundred-engine.test.js | tee "$RUNNER_TEMP/fh02/javascript.log"
+      - name: Execute independent Canadian 500 Go engine and rejection qualification
+        shell: bash
+        env:
+          FH02_GO_TRACE: ${{ runner.temp }}/fh02/go-trace.jsonl
+          GOWORK: 'off'
+          GOTOOLCHAIN: local
+        run: |
+          set -euo pipefail
+          go test -count=1 -v ./packages/fivehundred | tee "$RUNNER_TEMP/fh02/go.log"
+      - name: Compare every actual accepted state, legal action and private projection
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 packages/fivehundred/testdata/compare.py "$RUNNER_TEMP/fh02/js-trace.jsonl" "$RUNNER_TEMP/fh02/go-trace.jsonl" "$RUNNER_TEMP/fh02/PARITY.json" | tee "$RUNNER_TEMP/fh02/parity.log"
+          sha256sum -c "$RUNNER_TEMP/fh02/SOURCE-CHECKSUMS"
+      - name: Seal qualification evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fh02"
+          cd "$RUNNER_TEMP/fh02"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: fh02-engine-${{ github.sha }}
+          path: ${{ runner.temp }}/fh02/
+          if-no-files-found: error
+  archive:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh02
+          sparse-checkout-cone-mode: true
+      - name: Permanently archive original successful evidence without rerunning qualification
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+        run: |
+          set -euo pipefail
+          dest=qualification/fh02/final
+          mkdir -p "$dest"
+          test -n "$ARTIFACT_ID"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$dest/qualification.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          p=pathlib.Path('qualification/fh02/final')
+          raw=(p/'qualification.zip').read_bytes()
+          digest=hashlib.sha256(raw).hexdigest()
+          assert digest==os.environ['ARTIFACT_DIGEST'].removeprefix('sha256:')
+          with zipfile.ZipFile(p/'qualification.zip') as z:
+              assert z.testzip() is None
+              names=set(z.namelist())
+              required={'SOURCE-SHA','SOURCE-CHECKSUMS','RUN-ID','publication-scope.log','javascript.log','go.log','js-trace.jsonl','go-trace.jsonl','PARITY.json','parity.log','SHA256SUMS'}
+              assert names==required
+              assert z.read('SOURCE-SHA').decode().strip()==os.environ['GITHUB_SHA']
+              assert z.read('RUN-ID').decode().strip()==os.environ['GITHUB_RUN_ID']
+              checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./')
+                  assert n in required-{'SHA256SUMS'} and n not in checks
+                  assert hashlib.sha256(z.read(n)).hexdigest()==h
+                  checks[n]=h
+              assert set(checks)==required-{'SHA256SUMS'}
+              summary=json.loads(z.read('PARITY.json'))
+              assert summary['cases']==30 and summary['accepted']>0 and summary['rejected']>summary['accepted']
+              (p/'PARITY.json').write_bytes(z.read('PARITY.json'))
+              (p/'PROVENANCE.json').write_text(json.dumps({'run':int(os.environ['GITHUB_RUN_ID']),'artifact':int(os.environ['ARTIFACT_ID']),'source':os.environ['GITHUB_SHA'],'sha256':digest,'bytes':len(raw),'members':sorted(names),'checksums':checks,'parity':summary},indent=2)+'\n')
+          print('Verified original artifact digest and all',len(checks),'internal checksums')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-02 archive qualified original engine parity evidence"
+          git push origin HEAD:implementation/fh-02-engine

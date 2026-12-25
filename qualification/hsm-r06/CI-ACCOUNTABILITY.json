@@ -1,0 +1,51 @@
+{
+  "archive_run": 51735595772,
+  "external_checks": "Four unrelated Cloudflare builds failed; external configuration outside GitHub workflow controls.",
+  "qualification_scope": "One exact-head push workflow, four targeted jobs; retain original failed wrapper and successful execution; no application recompilation or requalification. 11 owner workflows gated by exact qualified delta and complete archive. Three legacy Commerce workflows already restrict PR execution to audit branches. Strict documentation validation remains enabled.",
+  "records": [
+    {
+      "artifact": 17826804231,
+      "disposition": "PASS_RETAINED_EXECUTION_PARSER_ONLY_FAILURE",
+      "job": 159919454562,
+      "member_count": 2,
+      "name": "contract-composition",
+      "original_conclusion": "failure",
+      "qualified_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+      "run": 51730900850,
+      "sha256": "277a0683779e4343417ef4aa896371db5fd6630233415c7bf9e29737a4f970f8"
+    },
+    {
+      "artifact": 17826618110,
+      "disposition": "PASS",
+      "job": 159919454765,
+      "member_count": 5,
+      "name": "backend-sdk",
+      "original_conclusion": "success",
+      "qualified_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+      "run": 51730900850,
+      "sha256": "3fe814d1bfd1912225d5bae429536be18b39f0cea7686b288e88f23e9e655828"
+    },
+    {
+      "artifact": 17826889605,
+      "disposition": "PASS",
+      "job": 159919454780,
+      "member_count": 2,
+      "name": "wallet-chromium",
+      "original_conclusion": "success",
+      "qualified_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+      "run": 51730900850,
+      "sha256": "2499638d0b353b7e8c988bc325fa6b83a02d618bb537df73c18cfac11d222833"
+    },
+    {
+      "artifact": 17826738393,
+      "disposition": "PASS",
+      "job": 159919454497,
+      "member_count": 8,
+      "name": "scoped-security",
+      "original_conclusion": "success",
+      "qualified_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+      "run": 51730900850,
+      "sha256": "798ddfe910e1328295761ce81b4ccaf36eaad30d4166b8f8039df84569972b0d"
+    }
+  ]
+}

@@ -989,7 +989,72 @@
       "id": "HSM-R06",
       "title": "Arbitration and remedies",
       "scope": "Buyer/seller dispute, current origin binding, evidence, appeal/finality, separate governed remedy, replay and outage qualification.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+      "archive": "qualification/hsm-r06/",
+      "qualification": {
+        "contract_tests": 1,
+        "contract_dependency_files": 45,
+        "contract_original_wrapper": "FAIL \u2014 result parser only; retained actual Foundry PASS validated without recompilation",
+        "backend_tests": 58,
+        "sdk_tests": 5,
+        "wallet_frontend_tests": 41,
+        "chromium_scenarios": 2,
+        "dependency_audits": 6,
+        "moderate_high_critical_findings": 0,
+        "secret_findings": 0,
+        "archive_artifacts": 4,
+        "archive_members": 17,
+        "archive_checksums": 16,
+        "records": [
+          {
+            "name": "contract-composition",
+            "job": 159919454562,
+            "run": 51730900850,
+            "artifact": 17826804231,
+            "sha256": "277a0683779e4343417ef4aa896371db5fd6630233415c7bf9e29737a4f970f8",
+            "qualified_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+            "original_conclusion": "failure",
+            "member_count": 2,
+            "disposition": "PASS_RETAINED_EXECUTION_PARSER_ONLY_FAILURE"
+          },
+          {
+            "name": "backend-sdk",
+            "job": 159919454765,
+            "run": 51730900850,
+            "artifact": 17826618110,
+            "sha256": "3fe814d1bfd1912225d5bae429536be18b39f0cea7686b288e88f23e9e655828",
+            "qualified_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+            "original_conclusion": "success",
+            "member_count": 5,
+            "disposition": "PASS"
+          },
+          {
+            "name": "wallet-chromium",
+            "job": 159919454780,
+            "run": 51730900850,
+            "artifact": 17826889605,
+            "sha256": "2499638d0b353b7e8c988bc325fa6b83a02d618bb537df73c18cfac11d222833",
+            "qualified_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+            "original_conclusion": "success",
+            "member_count": 2,
+            "disposition": "PASS"
+          },
+          {
+            "name": "scoped-security",
+            "job": 159919454497,
+            "run": 51730900850,
+            "artifact": 17826738393,
+            "sha256": "798ddfe910e1328295761ce81b4ccaf36eaad30d4166b8f8039df84569972b0d",
+            "qualified_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+            "original_conclusion": "success",
+            "member_count": 8,
+            "disposition": "PASS"
+          }
+        ],
+        "archive_run": 51735595772
+      },
+      "closeout": "Effective only upon verified authorized merge. Actual local Market/Arbitration/Pay contract composition and signed HTTP/SQLite/SDK and Chromium with mocked RPC; no live deployment or settlement asserted."
     },
     {
       "id": "HSM-R07",

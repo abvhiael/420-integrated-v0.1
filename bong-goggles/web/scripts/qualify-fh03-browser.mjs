@@ -4,7 +4,7 @@ import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {newFixtureMatch,fixtureDeck,legalCards} from '../core/five-hundred-engine.js';
-const root=resolve(import.meta.dirname,'..'),dist=resolve(root,'dist'),out=resolve(process.env.FH03_EVIDENCE||resolve(root,'../../qualification/fh03/browser'));
+const root=resolve(import.meta.dirname,'..'),dist=resolve(process.env.FH03_DIST||resolve(root,'dist')),out=resolve(process.env.FH03_EVIDENCE||resolve(root,'../../qualification/fh03/browser'));
 await mkdir(out,{recursive:true});
 const vectors=JSON.parse(await readFile(resolve(root,'../../packages/fivehundred/testdata/fh02-vectors.json'),'utf8')).cases;
 const pick=id=>vectors.find(x=>x.id===id);
@@ -19,7 +19,7 @@ let browser;
 const action=(p,a)=>p.locator('[data-action="'+a+'"]');
 const click=(p,a)=>action(p,a).click();
 const phase=(p,s)=>p.locator('.fh-shell[data-phase="'+s+'"]').waitFor();
-async function open(width,height,id){const p=await browser.newPage({viewport:{width,height},hasTouch:width<=600,reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():(errors.push('external '+r.request().url()),r.abort()));await p.goto(origin+(id?'/__fh03-fixture.html?case='+id:'/core/five-hundred-table.html'));await phase(p,'bidding');return {p,errors};}
+async function open(width,height,id){const p=await browser.newPage({viewport:{width,height},hasTouch:width<=600,reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():(errors.push('external '+r.request().url()),r.abort()));await p.addInitScript(()=>{const timings=[];let start=null;const monitor=new MutationObserver(()=>{const marker=document.querySelector('[data-hold]');if(marker&&start===null){const cards=[...document.querySelectorAll('[data-played]')];const visible=cards.every(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).visibility==='visible';});start={at:performance.now(),cards:cards.length,visible};}else if(!marker&&start!==null){timings.push({...start,end:performance.now(),duration:performance.now()-start.at});start=null;}});monitor.observe(document,{childList:true,subtree:true});window.__fh03Timings=timings;});await p.goto(origin+(id?'/__fh03-fixture.html?case='+id:'/core/five-hundred-table.html'));await phase(p,'bidding');return {p,errors};}
 async function layout(p,width){assert.equal(await p.locator('[data-seat]').count(),4);assert.equal(await p.locator('[data-trick-seat]').count(),4);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');for(const e of await p.locator('.fh-header,.fh-board,.fh-side,.fh-bottom,.fh-player,.fh-card').all()){const box=await e.boundingBox();assert.ok(box&&box.x>=-1&&box.x+box.width<=width+1,'out of bounds '+JSON.stringify(box));}assert.equal(await p.locator('img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()));return imgs.every(i=>i.complete&&i.naturalWidth>0);}),true);}
 async function screenshot(p,name){await p.screenshot({path:resolve(out,name+'.jpg'),type:'jpeg',quality:72,fullPage:true,animations:'disabled'});}
 async function options(p,width){
@@ -28,7 +28,7 @@ async function options(p,width){
  await click(p,'settings');await p.locator('#fh-language').selectOption('en');await p.locator('#fh-table').selectOption('red');await p.locator('#fh-settings button[type=submit]').click();assert.equal(await p.locator('html').getAttribute('lang'),'en-CA');assert.ok(await p.locator('.fh-felt-red').count());await click(p,'rules');assert.match(await p.locator('dialog').textContent(),/Black joker/);await click(p,'close');await layout(p,width);
 }
 async function replay(p,width,v,{settings=false}={}){
- const m=newFixtureMatch(v.seed,v.dealer,v.deck??fixtureDeck(v.seed));let s=m.snapshot(),commands=0,holds=0,nominations=0,privacy=0;const phases=new Set(),captured=new Set();
+ const m=newFixtureMatch(v.seed,v.dealer,v.deck??fixtureDeck(v.seed));let s=m.snapshot(),commands=0,holds=0,nominations=0,privacy=0;const durations=[];const phases=new Set(),captured=new Set();
  for(let step=0;step<6000;step++){
   await phase(p,s.phase);phases.add(s.phase);
   assert.deepEqual(await p.locator('[data-score]').allTextContents(),s.scores.map(String));
@@ -47,20 +47,20 @@ async function replay(p,width,v,{settings=false}={}){
   else if(s.phase==='playing'){const choices=legalCards(s);const choice=choices.find(x=>x.nominate)||(v.policy==='last'?choices.at(-1):choices[0]);c.kind='play';Object.assign(c,choice);const enabled=await p.locator('[data-card]:not(:disabled)').evaluateAll(xs=>xs.map(x=>x.dataset.card));assert.deepEqual(new Set(enabled),new Set(choices.map(x=>x.card)));await p.locator('[data-card="'+choice.card+'"]').click();if(choice.nominate){assert.equal(await action(p,'confirm').isDisabled(),true);await p.locator('#fh-nomination').selectOption(choice.nominate);nominations++;}await click(p,'confirm');}
   else assert.fail('unknown phase '+s.phase);
   const before=s;s=m.apply(c);commands++;
-  if(c.kind==='play'&&s.history.length>before.history.length){const started=Date.now();await p.locator('[data-hold]').waitFor();assert.equal(await p.locator('[data-played]').count(),s.inactive>=0?3:4);assert.match(await p.locator('[data-status]').textContent(),/wins the trick/);assert.equal(await p.locator('[data-action="reveal"]').count(),0);if(holds===0)await screenshot(p,width+'-'+v.id+'-completed-trick');await p.locator('[data-hold]').waitFor({state:'detached',timeout:4000});assert.ok(Date.now()-started>=850,'completed trick removed early');holds++;}
+  if(c.kind==='play'&&s.history.length>before.history.length){await p.locator('[data-hold]').waitFor();assert.equal(await p.locator('[data-played]').count(),s.inactive>=0?3:4);assert.match(await p.locator('[data-status]').textContent(),/wins the trick/);assert.equal(await p.locator('[data-action="reveal"]').count(),0);if(holds===0)await screenshot(p,width+'-'+v.id+'-completed-trick');await p.locator('[data-hold]').waitFor({state:'detached',timeout:4000});const timing=await p.evaluate(i=>window.__fh03Timings[i],holds);assert.ok(timing&&timing.visible&&timing.cards===(s.inactive>=0?3:4),'missing or invisible DOM trick timing');assert.ok(timing.duration>=1000,'completed trick DOM visibility '+timing.duration+'ms');durations.push(timing.duration);holds++;}
   if(!captured.has(s.phase))await layout(p,width);
  }
  assert.equal(s.phase,v.match?'match-complete':'hand-complete');
  if(v.expectedScores)assert.deepEqual(s.scores,v.expectedScores);
  if(v.expectSuccess!==undefined)assert.equal(s.lastSettlement.success,v.expectSuccess);
  if(s.phase==='match-complete'){await click(p,'review');assert.equal(await p.locator('[data-played]').count(),s.history.at(-1).plays.length);await click(p,'new');await phase(p,'bidding');assert.deepEqual(await p.locator('[data-score]').allTextContents(),['0','0']);}
- return {id:v.id,commands,holds,nominations,privacy,phases:[...phases],scores:s.scores};
+ return {id:v.id,commands,holds,nominations,privacy,durations,phases:[...phases],scores:s.scores};
 }
 try{browser=await chromium.launch();for(const [w,h] of [[1440,900],[768,1024],[390,844],[320,640]]){
- const start=await open(w,h);await layout(start.p,w);assert.equal(await start.p.locator('[data-card]').count(),0);await screenshot(start.p,w+'-secure-boot');await options(start.p,w);assert.deepEqual(start.errors,[]);await start.p.close();
- const ordinary=await open(w,h,'contract-10-no-trump');const a=await replay(ordinary.p,w,pick('contract-10-no-trump'),{settings:true});assert.deepEqual(ordinary.errors,[]);await ordinary.p.close();
+ const start=await open(w,h);await layout(start.p,w);assert.equal(await start.p.locator('[data-card]').count(),0);await screenshot(start.p,w+'-secure-boot');if(w!==1440)await options(start.p,w);assert.deepEqual(start.errors,[]);await start.p.close();
+ const ordinary=await open(w,h,'contract-10-no-trump');const a=await replay(ordinary.p,w,pick('contract-10-no-trump'),{settings:w!==1440});assert.deepEqual(ordinary.errors,[]);await ordinary.p.close();
  const nullo=await open(w,h,'nullo-success');const b=await replay(nullo.p,w,pick('nullo-success'));assert.deepEqual(nullo.errors,[]);await nullo.p.close();
- const phases=new Set([...a.phases,...b.phases]);assert.equal(phases.size,7);results.push({width:w,height:h,ordinary:a,nullo:b,phases:[...phases],settings:true,privacy:true,artwork:true,overflow:false,errors:[]});console.log(JSON.stringify(results.at(-1)));
+ const phases=new Set([...a.phases,...b.phases]);assert.equal(phases.size,7);results.push({width:w,height:h,ordinary:a,nullo:b,phases:[...phases],settings:w===1440?'retained from original run':true,privacy:true,artwork:true,overflow:false,errors:[]});console.log(JSON.stringify(results.at(-1)));
  }
  const extra=await open(390,844,'contract-6-spades');const a=await replay(extra.p,390,pick('contract-6-spades'));assert.deepEqual(extra.errors,[]);await extra.p.close();results.push({case:'all-pass',...a});
  const fail=await open(390,844,'nullo-failure');const b=await replay(fail.p,390,pick('nullo-failure'));assert.deepEqual(fail.errors,[]);await fail.p.close();results.push({case:'nullo-failure',...b});

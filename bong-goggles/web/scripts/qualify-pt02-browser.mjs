@@ -6,12 +6,12 @@ import {resolve,extname,sep} from 'node:path';
 import {renderGameCatalogue} from '../core/games-ui.js';
 const root=resolve(import.meta.dirname,'..'),dist=resolve(root,'dist'),out=resolve(process.env.PT02_EVIDENCE||resolve(root,'../../qualification/pt02/browser'));
 await mkdir(out,{recursive:true});
-const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.png':'image/png','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
+const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.png':'image/png','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
 const csp="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const server=createServer(async(req,res)=>{try{
  const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
  // A catalogue fixture uses the actual application renderer, with no wallet or live service dependency.
- if(pathname==='/__pt02_catalogue'){res.writeHead(200,{'Content-Type':'text/html','Content-Security-Policy':csp});res.end('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/classics.css"><main>'+renderGameCatalogue()+'</main></html>');return;}
+ if(pathname==='/__pt02_catalogue'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':csp});res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/classics.css"><main>'+renderGameCatalogue()+'</main></html>');return;}
  let p=resolve(dist,'.'+pathname);if(p!==dist&&!p.startsWith(dist+sep))throw Error('path');
  try{if((await stat(p)).isDirectory())p=resolve(p,'index.html');}catch{p=resolve(dist,'index.html');}
  const data=await readFile(p);res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream','Content-Security-Policy':csp});res.end(data);

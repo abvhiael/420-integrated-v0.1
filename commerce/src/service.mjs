@@ -408,7 +408,9 @@ export class CommerceService {
       requireThat(payment.receiptHash===status.receiptHash&&payment.invoiceId===status.invoiceId,'refund_payment_correlation',503);
       const existing=this.db.get('SELECT * FROM refund_requests WHERE payment_id=? AND reason_hash=? AND amount=?',status.paymentId,request.reasonHash,request.amount);
       if(existing){
-        if(governed)requireThat(this.db.get('SELECT * FROM arbitration_refund_links WHERE request_id=?',existing.request_id)?.case_id===governed.caseId,'arbitration_refund_conflict',409);
+        const link=this.db.get('SELECT * FROM arbitration_refund_links WHERE request_id=?',existing.request_id);
+        if(governed)requireThat(link?.case_id===governed.caseId,'arbitration_refund_conflict',409);
+        else requireThat(!link,'arbitration_refund_route_required',409);
         const observation=await this.observeRefund(source,existing);
         this.persistRefund(source,existing,observation);
         proposal=await this.refundPlan(source,existing,payment,status,observation);
@@ -422,7 +424,9 @@ export class CommerceService {
           for(const [r,o] of observations)this.persistRefund(source,r,o);
           const duplicate=this.db.get('SELECT * FROM refund_requests WHERE payment_id=? AND reason_hash=? AND amount=?',status.paymentId,request.reasonHash,request.amount);
           if(duplicate){
-            if(governed)requireThat(this.db.get('SELECT * FROM arbitration_refund_links WHERE request_id=?',duplicate.request_id)?.case_id===governed.caseId,'arbitration_refund_conflict',409);
+            const link=this.db.get('SELECT * FROM arbitration_refund_links WHERE request_id=?',duplicate.request_id);
+            if(governed)requireThat(link?.case_id===governed.caseId,'arbitration_refund_conflict',409);
+            else requireThat(!link,'arbitration_refund_route_required',409);
             return duplicate;
           }
           if(governed)requireThat(!this.db.get('SELECT case_id FROM arbitration_refund_links WHERE case_id=? OR order_id=?',governed.caseId,row.order_id),'arbitration_refund_conflict',409);
@@ -725,7 +729,7 @@ export class CommerceService {
     for(const request of page) {
       const o=await this.observeRefund(source,request);
       this.persistRefund(source,request,o);
-      items.push({requestId:request.request_id,refundId:'0x'+request.request_id,paymentId:request.payment_id,orderId:request.order_id,attemptId:request.attempt_id,amount:request.amount,asset:request.asset,recipient:request.recipient,reasonHash:request.reason_hash,...o});
+      items.push({requestId:request.request_id,refundId:'0x'+request.request_id,paymentId:request.payment_id,orderId:request.order_id,attemptId:request.attempt_id,amount:request.amount,asset:request.asset,recipient:request.recipient,reasonHash:request.reason_hash,arbitrationCaseId:this.db.get('SELECT case_id FROM arbitration_refund_links WHERE request_id=?',request.request_id)?.case_id??null,...o});
     }
     return {items,partial:rows.length>50,refundAuthority:source.fundedRefund?'FINALIZED_REFUND_MANAGER':'UNBOUND_REFUND_MANAGER',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }

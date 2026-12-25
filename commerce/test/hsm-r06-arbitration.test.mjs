@@ -44,6 +44,7 @@ test('HSM-R06 exact finalized remedy, concurrent idempotence, independent govern
  const [a,b]=await Promise.all([buyerRefund('40'),sellerRefund('40')]);const p=a.proposal;
  assert.equal(p.refundId,x.commitment('40'));assert.equal(b.proposal.refundId,p.refundId);
  assert.equal(p.merchantIntent,null);assert.equal(p.governanceIntents.authorize.method,'applyRefund');assert.equal(a.executed,false);
+ await assert.rejects(()=>f.service.merchantRemedy(seller.address,store.store_id,id,'refund',{amount:'40',reasonHash:p.reasonHash}),e=>e.code==='arbitration_refund_route_required');
  assert.equal(f.db.get('SELECT COUNT(*) AS n FROM refund_requests').n,1);assert.equal(f.db.get('SELECT COUNT(*) AS n FROM arbitration_refund_links').n,1);
  await assert.rejects(()=>f.service.buyerArbitration(attacker.address,id,'refund',{amount:'40'}),e=>e.code==='forbidden');
  x.setAccounting('40','0');assert.equal((await buyerRefund('40')).proposal.governanceIntents.fund.method,'fundAuthorizedRefund');

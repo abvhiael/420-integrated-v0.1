@@ -1,7 +1,7 @@
 import {AbiCoder,keccak256,toUtf8Bytes} from 'ethers';
 import {requireThat,bytes32,wallet} from './security.mjs';
 
-// Domain-separated, typed native refund commitment. This specifies a proposed
+// Domain-separated, typed refund commitment. This specifies a proposed
 // remedy, not Pay approval or evidence of delivery. The deterministic refund ID
 // is the exact commitment and is consumed by the existing RefundManager.
 export function arbitrationRefundCommitment({chainId,caseId,round,orderId,paymentId,recipient,asset,amount}) {

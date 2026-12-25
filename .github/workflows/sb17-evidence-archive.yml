@@ -29,7 +29,7 @@ jobs:
           shas = {"51666049894":"e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d","51666984636":"7b0ea23c9134e9e56592133738c64cbb2aab38ce","51667066945":"d4fa1ae97cf783b0dd370381079f0cfd16d8aa3d"}
           api = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/"
           def get(route):
-              return subprocess.check_output(["gh","api",api+route])
+              return subprocess.check_output(["curl","--fail","--silent","--show-error","--location","--retry","2","-H","Authorization: Bearer "+os.environ["GH_TOKEN"],"-H","Accept: application/vnd.github+json","https://api.github.com/"+api+route])
           def digest(data):
               return hashlib.sha256(data).hexdigest()
           def save(path, data):

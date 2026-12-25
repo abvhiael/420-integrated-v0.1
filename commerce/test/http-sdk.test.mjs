@@ -176,3 +176,7 @@ test('HSM-R09 signed merchant paging and seller action/delivery endpoints',async
  await assert.rejects(()=>f.sdk(attacker).merchantOrderAction(store.store_id,attempt.attemptId,{action:'cancelOrder'}),e=>e.status===403);
  await assert.rejects(()=>f.sdk(attacker).merchantOrderDelivery(store.store_id,attempt.attemptId),e=>e.status===403);
 });
+
+test('HSM-R10 public search handles encoded spaces, unicode and reserved punctuation without path normalization',async t=>{
+ const f=await running(t);await published(f);const sdk=f.sdk();assert.equal((await sdk.search({query:'A product'})).items.length,1);assert.equal((await sdk.search({query:'café & tea'})).items.length,0);assert.equal((await sdk.search({query:"' OR 1=1 --"})).items.length,0);assert.equal((await sdk.search()).state,'degraded');assert.equal((await sdk.search()).externalSearch.status,'NOT_CONFIGURED');for(const path of ['/v1/%73earch','/v1/search?query=%ZZ','/v1/search?query=%00','/v1/search?query=a&query=b'])assert.equal((await fetch(f.baseUrl+path)).status,400,path);
+});

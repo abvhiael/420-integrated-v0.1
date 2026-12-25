@@ -1,0 +1,39 @@
+name: HSM-R10 corrective Chromium qualification — retained ABI, service and security evidence
+on:
+  push:
+    branches: ['implementation/hsm-r10-indexer-analytics']
+    paths: ['.github/workflows/hsm-r10-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  projection-chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact retained implementation and locked frontend build
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r10-browser-corrective
+          git rev-parse HEAD > artifacts/hsm-r10-browser-corrective/qualified-candidate.txt
+          git fetch --no-tags origin 259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7
+          git diff --exit-code 259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7 HEAD -- commerce/src commerce/sql packages/420-sdk contracts 420-indexer
+          npm ci --prefix commerce
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+          npm run build --prefix packages/420-sdk
+          (cd commerce/web && npm run build) 2>&1 | tee artifacts/hsm-r10-browser-corrective/unit.log
+      - name: Chromium local discovery and signed merchant snapshot paging
+        run: |
+          set -euo pipefail
+          (cd commerce/web && npx playwright install --with-deps chromium && node test/browser-r10.mjs && node test/browser-r09.mjs) 2>&1 | tee artifacts/hsm-r10-browser-corrective/browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r10-browser-corrective-${{ github.sha }}
+          path: artifacts/hsm-r10-browser-corrective

@@ -1,0 +1,61 @@
+{
+  "archive_run": 51848012368,
+  "records": [
+    {
+      "artifact": 17866500251,
+      "disposition": "PASS",
+      "job": 160237512920,
+      "member_count": 2,
+      "name": "abi",
+      "original_conclusion": "success",
+      "qualified_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+      "run": 51830359558,
+      "sha256": "04312903b40f62cb40d572bede27fd8820c11e1cd4a02689e93a87727b3b4f36"
+    },
+    {
+      "artifact": 17865339251,
+      "disposition": "PASS",
+      "job": 160237513246,
+      "member_count": 3,
+      "name": "service",
+      "original_conclusion": "success",
+      "qualified_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+      "run": 51830359558,
+      "sha256": "cb2295fb8218630eb2fbec52fd232ca7848e9ac5003ab4d4e9253cc279df80fe"
+    },
+    {
+      "artifact": 17866131395,
+      "disposition": "FAILED_RETAINED_SUPERSEDED_BY_CORRECTIVE",
+      "job": 160237513475,
+      "member_count": 3,
+      "name": "browser-original",
+      "original_conclusion": "failure",
+      "qualified_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+      "run": 51830359558,
+      "sha256": "4587603ad3f4a79fd6d762b5ec2f89965be3e5ec496db88ddba9fe48cce89dcd"
+    },
+    {
+      "artifact": 17865014976,
+      "disposition": "PASS",
+      "job": 160237513331,
+      "member_count": 3,
+      "name": "security",
+      "original_conclusion": "success",
+      "qualified_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+      "run": 51830359558,
+      "sha256": "dfbf7801e66c8dff1c17c18a7217309a84bcd83b4f51b3cb6de3c69a7a75ffef"
+    },
+    {
+      "artifact": 17873010939,
+      "disposition": "PASS",
+      "job": 160292443374,
+      "member_count": 3,
+      "name": "browser-corrective",
+      "original_conclusion": "success",
+      "qualified_sha": "302a18713da7c94042a7382e28e45055e9bfb46e",
+      "run": 51847528627,
+      "sha256": "62aaba1904a3aea417b6374f25fb513278d9b05efff50e899e1ffcb54a2545fc"
+    }
+  ],
+  "scope": "Original 109 passing tests, no findings, failed browser evidence retained; corrective Chromium only. No repeat ABI compilation or backend test execution. Browser fixture and workflow changes only; exact application source unchanged. Evidence-only archival."
+}

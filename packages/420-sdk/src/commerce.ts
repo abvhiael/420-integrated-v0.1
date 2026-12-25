@@ -6,9 +6,9 @@ export interface CommerceWallet420 {
 }
 export interface CommerceEnvelope420<T> { schema: typeof COMMERCE_API_SCHEMA_420; data: T }
 export interface CommercePage420<T> {
-  schema: typeof COMMERCE_API_SCHEMA_420; authoritative: false; state: 'ready' | 'empty';
+  schema: typeof COMMERCE_API_SCHEMA_420; authoritative: false; state: 'ready' | 'empty' | 'degraded';
   provenance: { authoritative: false; chainId: string; state: 'ready' | 'stale' | 'halted'; height: number; blockHash: string; finalizedHeight: number; updatedAt: number };
-  items: T[]; nextOffset: number | null;
+  items: T[]; nextOffset: number | null; externalSearch?:{status:string;authority:string;authoritative:false;matchedListingIds:string[]};
 }
 export interface CommerceProduct420 { product_id: string; store_id: string; sku: string; description: string; media: string[]; listing: Record<string, unknown> | null; availability: 'canonical_reservation_required'; authoritative: false }
 export interface CommerceStore420 { store_id: string; slug: string; theme_id: string; public_description: string; avatar_object_id: string | null; banner_object_id: string | null }
@@ -140,7 +140,7 @@ export function createCommerceSdk420(input: {
       return chainPlan(plan, 'ListingRegistry420', change.method, args);
     },
     merchantListing: (storeId: string, listingId: string) => { if (!/^0x[0-9a-f]{64}$/.test(listingId)) throw new CommerceApiError420('invalid_id', 0); return signed<{listingId: string; listing: Record<string, unknown>; provenance: Record<string, unknown>}>('GET', merchantPath(storeId) + `/listings/${listingId}`); },
-    merchantOperations: (storeId: string,offset=0,limit=25) => signed<{items: Array<Record<string, unknown>>;offset:number;limit:number;totalCount:number;nextOffset:number|null;provenance:Record<string, unknown>}>('GET', merchantPath(storeId)+'/operations/orders'+query({offset,limit})),
+    merchantOperations: (storeId: string,offset=0,limit=25,snapshot?:string) => signed<{items: Array<Record<string, unknown>>;offset:number;limit:number;snapshot:string;totalCount:number;nextOffset:number|null;provenance:Record<string, unknown>}>('GET', merchantPath(storeId)+'/operations/orders'+query({offset,limit,snapshot})),
     merchantOrderAction: (storeId:string,attemptId:string,request:{action:'createMerchantInvoice';expiresInSeconds:number;refundWindowSeconds:number}|{action:'recordFulfillment';fulfillmentHash:string}|{action:'cancelOrder'}) => signed<Record<string,unknown>>('POST',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/action',request),
     merchantOrderDelivery: (storeId:string,attemptId:string) => signed<{address:string;contact:string}>('GET',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/delivery'),
     arbitrationPrepare: (storeId:string,attemptId:string,request:{remedyHash:string}) => signed<Record<string,unknown>>('POST',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/arbitration/prepare',request),
@@ -153,7 +153,7 @@ export function createCommerceSdk420(input: {
     merchantNotifications: (storeId:string,limit=25,cursor:string|null=null) => signed<Record<string,unknown>>('GET',merchantPath(storeId)+'/operations/notifications'+(cursor?'?limit='+encodeURIComponent(String(limit))+'&cursor='+encodeURIComponent(cursor):'?limit='+encodeURIComponent(String(limit)))),
     markMerchantNotification: (storeId:string,eventId:string,read:boolean) => signed<Record<string,unknown>>('POST',merchantPath(storeId)+'/operations/notifications/'+objectId(eventId)+'/read',{read}),
     merchantRefunds: (storeId: string) => signed<{items:Array<Record<string, unknown>>;partial:boolean;refundAuthority:string;provenance:Record<string,unknown>}>('GET',merchantPath(storeId)+'/operations/refunds'),
-    merchantAnalytics: (storeId: string, offset=0, limit=100) => signed<{totals:Record<string, unknown>;byAsset:Record<string, unknown>;partial:boolean;totalCount:number;nextOffset:number|null;offset:number;limit:number;provenance:Record<string, unknown>}>('GET',merchantPath(storeId)+'/operations/analytics?offset='+encodeURIComponent(String(offset))+'&limit='+encodeURIComponent(String(limit))),
+    merchantAnalytics: (storeId: string, offset=0, limit=100,snapshot?:string) => signed<{totals:Record<string, unknown>;byAsset:Record<string, unknown>;assetAccounting:Record<string, unknown>;snapshot:string;partial:boolean;totalCount:number;nextOffset:number|null;offset:number;limit:number;provenance:Record<string, unknown>}>('GET',merchantPath(storeId)+'/operations/analytics'+query({offset,limit,snapshot})),
     merchantIntegrations: (storeId: string) => signed<Record<string, unknown>>('GET',merchantPath(storeId)+'/operations/integrations'),
     merchantRemedy: (storeId: string,attemptId: string,kind:'refund'|'dispute',request?:{amount:string;reasonHash:string}|{disputeHash:string}) => signed<Record<string, unknown>>('POST',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/'+kind,request??{}),
     merchantBuilder: (storeId: string) => signed<Record<string, unknown>>('GET', merchantPath(storeId) + '/builder'),

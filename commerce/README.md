@@ -208,3 +208,17 @@ with another ID to bypass accounting. Per-asset gross is principal plus tip;
 unknown delivery propagates null to refunded/net totals. All financial actions
 remain owned by Pay. No deployed historical state migration or live transfer is
 asserted.
+
+### HSM-R10 projection and optional external adapters
+
+Use a positive seeded `startHeight` and its canonical `startParentHash`.
+The Indexer URL is an operator-approved HTTPS origin (loopback HTTP in local
+development). The worker checks the indexed head against canonical RPC before
+and after each page; missing coverage, malformed cursors, or upstream changes
+produce a stale projection, not a false ready checkpoint. Finalized mismatches halt.
+Optional `externalProjections` manifest entries for `search` and `analytics`
+require an approved origin. They are read-only public hints, never a source of
+merchant settlement, inventory or private analytics authority. Missing or
+unavailable services leave local search/analytics usable with explicit status.
+Merchant orders and analytics share a snapshot token across pages; a changed
+canonical block or local attempt population requires a refresh from page one.

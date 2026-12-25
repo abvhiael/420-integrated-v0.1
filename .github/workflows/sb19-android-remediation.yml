@@ -47,7 +47,17 @@ jobs:
         run: |
           set -euo pipefail
           d="$GITHUB_WORKSPACE/sb19-android-evidence"
-          gradle -p shutterbud/mobile/android -I "$GITHUB_WORKSPACE/shutterbud/qualification/sb19-gradle-inventory.gradle" :app:sb19DependencyInventory "-Psb19Inventory=$d/android-resolved.json" --no-daemon --no-build-cache
+          # Retry only upstream throttling, never a dependency or security failure.
+          resolved=false
+          for attempt in 1 2 3; do
+            if gradle -p shutterbud/mobile/android -I "$GITHUB_WORKSPACE/shutterbud/qualification/sb19-gradle-inventory.gradle" :app:sb19DependencyInventory "-Psb19Inventory=$d/android-resolved.json" --no-daemon --no-build-cache 2>&1 | tee "$d/dependency-attempt-$attempt.txt"; then
+              resolved=true
+              break
+            fi
+            grep -Eiq '429|Too Many Requests' "$d/dependency-attempt-$attempt.txt" || exit 1
+            if [ "$attempt" -lt 3 ]; then sleep "$((attempt * 60))"; fi
+          done
+          test "$resolved" = true
           python3 shutterbud/qualification/sb19-native-vulnerability.py "$d" | tee "$d/scan.txt"
       - name: Build native APKs and repeat clean unsigned release
         run: |

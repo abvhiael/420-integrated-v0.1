@@ -339,7 +339,7 @@ func (g *Gateway) callback(ctx context.Context,w http.ResponseWriter,r *http.Req
  if e!=nil{deny(w,401);return}
  verifier,e:=g.open(sealed);if e!=nil{deny(w,503);return}
  nativeChallenge,nativeState:="",""
- if strings.HasPrefix(string(verifier),"N1:"){parts:=strings.Split(string(verifier),":");if g.App.ID!="smoke-signals"||len(parts)!=4||!tokenPattern.MatchString(parts[1])||!tokenPattern.MatchString(parts[2])||!tokenPattern.MatchString(parts[3]){deny(w,401);return};verifier=[]byte(parts[1]);nativeChallenge,nativeState=parts[2],parts[3]}
+ if strings.HasPrefix(string(verifier),"N1:"){parts:=strings.Split(string(verifier),":");if !g.nativeEnabled()||len(parts)!=4||!tokenPattern.MatchString(parts[1])||!tokenPattern.MatchString(parts[2])||!tokenPattern.MatchString(parts[3]){deny(w,401);return};verifier=[]byte(parts[1]);nativeChallenge,nativeState=parts[2],parts[3]}
  if !tokenPattern.MatchString(string(verifier)){deny(w,401);return}
  var grant exchangeResponse
  e=g.upstream(ctx,"/v1/sso/token",map[string]string{
@@ -407,8 +407,8 @@ func (g *Gateway) ServeHTTP(w http.ResponseWriter,r *http.Request){
  ctx,cancel:=context.WithTimeout(r.Context(),8*time.Second);defer cancel()
  switch{
  case r.Method=="GET"&&r.URL.Path==APIPath+"healthz":jsonReply(w,200,map[string]bool{"ready":true})
- case r.Method=="GET"&&r.URL.Path==APIPath+"native/start"&&g.App.ID=="smoke-signals":g.nativeStart(ctx,w,r)
- case r.Method=="POST"&&r.URL.Path==APIPath+"native/redeem"&&g.App.ID=="smoke-signals":g.nativeRedeem(ctx,w,r)
+ case r.Method=="GET"&&r.URL.Path==APIPath+"native/start"&&g.nativeEnabled():g.nativeStart(ctx,w,r)
+ case r.Method=="POST"&&r.URL.Path==APIPath+"native/redeem"&&g.nativeEnabled():g.nativeRedeem(ctx,w,r)
  case r.Method=="GET"&&r.URL.Path==APIPath+"auth/start":g.start(ctx,w,r)
  case r.Method=="GET"&&r.URL.Path==APIPath+"auth/callback":g.callback(ctx,w,r)
  case r.Method=="GET"&&r.URL.Path==APIPath+"auth/session":

@@ -1,0 +1,104 @@
+name: SP-10 corrective live production qualification and permanent evidence
+on:
+  push:
+    branches: [feat/spades-sp10-production]
+    paths: ['.github/workflows/sp10-live-corrective.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  live-corrective:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Recover and verify original evidence and exact published source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/sp10/original qualification/sp10-live
+          gh api repos/${GITHUB_REPOSITORY}/actions/artifacts/17801472398/zip > qualification/sp10/original.zip
+          echo '6f8a074db3152831c77f8e9ab4051813d74d3cf2cbc28fca61e0517e7d56acd1  qualification/sp10/original.zip' | sha256sum -c -
+          unzip -q qualification/sp10/original.zip -d qualification/sp10/original
+          (cd qualification/sp10/original && sha256sum -c SHA256SUMS && test "$(find . -type f | wc -l)" -eq 19 && test "$(wc -l < SHA256SUMS)" -eq 18)
+          test "$(cat qualification/sp10/original/source-sha.txt)" = 8dcf8df2d3a12b908dfe32419116628f2a9ea5d8
+          test "$(cat qualification/sp10/original/production-source.txt)" = da509c79899ace8c4b5427fb45de51439bbfd425
+          git fetch origin main
+          git merge-base --is-ancestor da509c79899ace8c4b5427fb45de51439bbfd425 origin/main
+          git diff --exit-code da509c79899ace8c4b5427fb45de51439bbfd425 HEAD -- bong-goggles/web ':!bong-goggles/web/test/spades-sp10-live-corrective.mjs'
+          git diff --exit-code da509c79899ace8c4b5427fb45de51439bbfd425 HEAD -- cmd/bong-goggles-social services/bong-goggles-account-social packages/spadesdeck deployments/bong-goggles-spades docs/games/classics/spades go.mod go.sum
+          cp qualification/sp10/original/pages-before.json qualification/sp10-live/pages-before.json
+          cat qualification/sp10/original/production-source.txt > qualification/sp10-live/production-source.txt
+          git rev-parse HEAD > qualification/sp10-live/source-sha.txt
+          echo "SP10_DEPLOY_SHA=$(cat qualification/sp10/original/production-source.txt)" >> "$GITHUB_ENV"
+          touch "$RUNNER_TEMP/sp10-original-verified"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify unchanged canonical production deployment and rollback target
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node scripts/sp10-pages.mjs verify
+          cmp ../../qualification/sp10-live/pages-after.json ../../qualification/sp10/original/pages-after.json
+      - name: Live production only - artwork and exact runtime; isolated wallet-free gameplay and gated online
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+          node --check test/spades-sp10-live-corrective.mjs
+          node test/spades-sp10-live-corrective.mjs | tee ../../qualification/sp10-live/public.log
+      - name: Verify final canonical deployment identity after live test
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node scripts/sp10-pages.mjs verify
+          cmp ../../qualification/sp10-live/pages-after.json ../../qualification/sp10/original/pages-after.json
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const r=JSON.parse(await readFile("../../qualification/sp10-live/PUBLIC.json"));assert.equal(r.status,"PASS");assert.equal(r.assets.length,166);assert.equal(r.runtime.length,29);assert.equal(r.network.length,3);for(const n of r.network){assert.deepEqual(n.unexpectedBlocked,[]);assert.ok(n.staticRequests>0)}assert.equal(r.productionMultiplayer,false);'
+          echo 'PASS - exact original production deployment and retained release bytes; no republish' > ../../qualification/sp10-live/FINAL-STATUS.txt
+      - name: Permanently archive original and corrective evidence and independently verify repository readback
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f "$RUNNER_TEMP/sp10-original-verified"
+          test -d qualification/sp10-live
+          mkdir -p qualification/sp10/corrective
+          cp -a qualification/sp10-live/. qualification/sp10/corrective/
+          (cd qualification/sp10/corrective && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+          (cd qualification/sp10 && sha256sum original.zip original/SHA256SUMS corrective/SHA256SUMS > ARCHIVE-SHA256SUMS && sha256sum -c ARCHIVE-SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sp10
+          git commit -m '[skip ci] [CF-Pages-Skip] Archive original SP-10 publication and corrective live qualification evidence'
+          archive_sha=$(git rev-parse HEAD)
+          git push origin HEAD:refs/heads/feat/spades-sp10-production
+          git fetch origin feat/spades-sp10-production
+          test "$(git rev-parse FETCH_HEAD)" = "$archive_sha"
+          mkdir -p "$RUNNER_TEMP/sp10-readback"
+          git archive FETCH_HEAD qualification/sp10 | tar -x -C "$RUNNER_TEMP/sp10-readback"
+          cd "$RUNNER_TEMP/sp10-readback/qualification/sp10"
+          sha256sum -c ARCHIVE-SHA256SUMS
+          (cd original && sha256sum -c SHA256SUMS && test "$(find . -type f | wc -l)" -eq 19)
+          (cd corrective && sha256sum -c SHA256SUMS)
+          echo "Independently verified repository readback at $archive_sha"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sp10-corrective-live-evidence
+          path: qualification/sp10/corrective/
+          if-no-files-found: error
+          retention-days: 7

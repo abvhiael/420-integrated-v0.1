@@ -1,0 +1,1153 @@
+{
+  "status": "PASS",
+  "origin": "https://bonggoggles.420integrated.org",
+  "assets": [
+    {
+      "name": "card-clubs-4.png",
+      "bytes": 59965,
+      "sha256": "c70192d0e51d5737b3522895263fe1e28fd95b7e8776914231b3210e69381dc4",
+      "blob": "179145d7514c887c5190be8976efef4d31341c84"
+    },
+    {
+      "name": "card-clubs-10.png",
+      "bytes": 69754,
+      "sha256": "37bbd5af9dfd48a68d1470c8f4fa147f38026d7eee2646b956f87052a7e87078",
+      "blob": "695dd4a522ab35cdde8692a8d80aa7c8f7c7e95b"
+    },
+    {
+      "name": "card-clubs-2.png",
+      "bytes": 57514,
+      "sha256": "d26b8ccb333b978fa5a7b425b61d8c42e7ed0079e554c8730ee055e1ac45eaaa",
+      "blob": "03baff9ce1560b55f62b770b59ce94070d5f63ff"
+    },
+    {
+      "name": "card-clubs-5.png",
+      "bytes": 62306,
+      "sha256": "e61f2b479649d8d1857c8872430a00a01749dbf6001baa52e8018bd87d005727",
+      "blob": "75c275cb915d703e3f6a57cd5d50e391da217969"
+    },
+    {
+      "name": "card-clubs-7.png",
+      "bytes": 64616,
+      "sha256": "fa30d04f4b635c83a9ffbee0a3e038df3dd1fb98931773ba62c0e8f63738a423",
+      "blob": "498eac4e5a2e3df9932708be2347dd1e76750274"
+    },
+    {
+      "name": "card-clubs-6.png",
+      "bytes": 64037,
+      "sha256": "51a81c6baefbccdaf2f48c476f600b7b25e9baa9f48d41d644a37b2ff20e0ed3",
+      "blob": "8b019371b7110d4c84695250d7786fdbbaf588e0"
+    },
+    {
+      "name": "card-clubs-3.png",
+      "bytes": 59883,
+      "sha256": "d1f43301c5ece9b5d4324c4d3bec312240fb49943bb05b4d107ceab0cce34f6c",
+      "blob": "933459a6a3847f62719e83360a4cb7881b235d5e"
+    },
+    {
+      "name": "card-back.png",
+      "bytes": 203482,
+      "sha256": "55ed8e7fef54e8a46cc7691ab1e097b3d3524f4e9a4330e4ecab7fa98874e775",
+      "blob": "c7fc6a2730b6c45628cf1d62f56702e89231615c"
+    },
+    {
+      "name": "card-clubs-9.png",
+      "bytes": 68854,
+      "sha256": "0e2f2609cfbea98602e10dc84b1119979b4b6b0e0fb76435e011113992786066",
+      "blob": "a133725449f052f7c60f540379e3f7fb20d47cd2"
+    },
+    {
+      "name": "card-clubs-a.png",
+      "bytes": 124340,
+      "sha256": "8aff5e265a8cd8ff63de5de7e35d9d9f076f23e5c6334d48dab4ec5e1dcd256e",
+      "blob": "4bc691bd0f6732b6c7d049b7962cc6a980f1aa98"
+    },
+    {
+      "name": "card-clubs-8.png",
+      "bytes": 67556,
+      "sha256": "7eca6dc571e52c42fd43d4b79d53b44f196b251088abdfd1d48cba31abd3ee7b",
+      "blob": "051fa26ca925bec2eb86260ec964579d28250056"
+    },
+    {
+      "name": "card-clubs-j.png",
+      "bytes": 173871,
+      "sha256": "33aa7d350bf6e38c9862422bf721e4bd5434ba747cef90ca34b555c80b43937e",
+      "blob": "713d084a3df5b3ccda3d0fbbd4a02bb4ada4c763"
+    },
+    {
+      "name": "card-diamonds-2.png",
+      "bytes": 55471,
+      "sha256": "cf6980b2e6cce4024ecbd2ac7ef0629c198b3d39741b669856a42629a22964de",
+      "blob": "062976882f711044361c65f0f8bd6ad2c99c190b"
+    },
+    {
+      "name": "card-clubs-q.png",
+      "bytes": 183201,
+      "sha256": "9dcbdc5a012c462e2a4d0c6e8e00ef6232cda51b9aaf8e796131bcb5571c0e8f",
+      "blob": "0d3005120de112373255d26f60c127ba01b6e7a5"
+    },
+    {
+      "name": "card-clubs-k.png",
+      "bytes": 179398,
+      "sha256": "4b127affcc1b4aabbf241c2009b482148be9a1a3afb09c890bb3e9ea3d888696",
+      "blob": "55d390c812cf9d17e62dc27621191ad56b11f3da"
+    },
+    {
+      "name": "card-diamonds-10.png",
+      "bytes": 64131,
+      "sha256": "21425aef1c9f57db8ab070c73e67b160642c5221dd6264d601dc1a207ea49edb",
+      "blob": "6708d2b21bb2b7f55d03846683591f2f7b3584c8"
+    },
+    {
+      "name": "card-diamonds-8.png",
+      "bytes": 62824,
+      "sha256": "289f2df3b117677536fa0653aa22c90431af9404421959892b32a574e7c0b8a8",
+      "blob": "a524d10b6a227ed27397f7fc3ede0302cdcf421f"
+    },
+    {
+      "name": "card-diamonds-6.png",
+      "bytes": 60398,
+      "sha256": "adb6a4d20d5c281db9c342870120ae81e74e33c6b6165d18c031035891ffb445",
+      "blob": "91cd7e88ee902b4609e145a34733311db702b405"
+    },
+    {
+      "name": "card-diamonds-7.png",
+      "bytes": 60407,
+      "sha256": "5cd489e1535d96ac4326acf292ce437eda5aa58b90798af56a9441e2635973c0",
+      "blob": "96a49b986fb5fb4fc682a23c1b51ce822aacff2d"
+    },
+    {
+      "name": "card-diamonds-4.png",
+      "bytes": 57112,
+      "sha256": "c204af10410dacde0b7aa381dfc27eade5b40ad6724c99a699a5967cf2ae1731",
+      "blob": "ff7878104378ae6b6e51c426357292c532e15b7a"
+    },
+    {
+      "name": "card-diamonds-9.png",
+      "bytes": 63494,
+      "sha256": "349460075263b11f46abcb04a03928b003179b1e448b6760c268cfdc1591a486",
+      "blob": "c8aa3d1379580dbe02c5d1b5197c74934515a740"
+    },
+    {
+      "name": "card-diamonds-5.png",
+      "bytes": 58925,
+      "sha256": "625b3f3fb3f9490fdbfe396f6d9b06d43081a5b5cfb00ece89b8633e88f61d3e",
+      "blob": "20c6a80494a1c50b2de2d7c2c8b23b3e6c97ccc4"
+    },
+    {
+      "name": "card-diamonds-3.png",
+      "bytes": 57299,
+      "sha256": "e0e48d80541f769e802a9be6e982bc5267be226eae0bd7813a9493533110f100",
+      "blob": "cbc00806f0d2c485fbb4aa34d52a48430a0672f4"
+    },
+    {
+      "name": "card-diamonds-a.png",
+      "bytes": 126063,
+      "sha256": "f1fc76659e19cec3723aeadcc647b6973ad98ad787a2bd4a437170c994a3eb22",
+      "blob": "69ae3e88123f99ab3fee580a419d9264a7d0fd48"
+    },
+    {
+      "name": "card-hearts-10.png",
+      "bytes": 66009,
+      "sha256": "1d032f749841d393bcfaf0d56f2d289acfe6a50b4fe96415d37695db0e66aeb5",
+      "blob": "6c04a4712b55049b5c7dd37f331a8ae7f97edb61"
+    },
+    {
+      "name": "card-diamonds-q.png",
+      "bytes": 178143,
+      "sha256": "162a8a92ba33d106a72b3b35e23bd4df9c9fe7c630d06f4c6e426094327b8a22",
+      "blob": "b7105a4cafd65ab86c34c908b36da8d78a4c8a1b"
+    },
+    {
+      "name": "card-diamonds-k.png",
+      "bytes": 180493,
+      "sha256": "e0fddb7f3ab6ed7d3fb629e044d7de385785e6cb01df953750a8d28f248cc0d7",
+      "blob": "43221b1fe258e84ff93b8fb2a08e96ab60004adf"
+    },
+    {
+      "name": "card-hearts-2.png",
+      "bytes": 56325,
+      "sha256": "6d0e010532b24fe7a9d28c76788adad61388ca02dcd289872fa46ac3d100891b",
+      "blob": "cc260fd45151a47b8cc7660746d0aaaa67237d5a"
+    },
+    {
+      "name": "card-hearts-5.png",
+      "bytes": 60181,
+      "sha256": "972bd5578d70cc3e1b25c3090e6798b302757a9c3989e5bbde47cab69aaebbc6",
+      "blob": "cceefc106418c7735ce8efb050c95faedfcd53fc"
+    },
+    {
+      "name": "card-hearts-3.png",
+      "bytes": 58411,
+      "sha256": "d7977e1cc82988ec541c1257f9a1b35531fa76d22663182f04fb13b2d337a6c4",
+      "blob": "83c26ed22fdef88dd6d910dd9400b72643bcc565"
+    },
+    {
+      "name": "card-hearts-4.png",
+      "bytes": 58222,
+      "sha256": "1a00eb773af0a33a5995640b9c78547338b578c0fb26d863d186ce16688e162b",
+      "blob": "e30f27e06bddaaf06c2060e21deb020d01e88e44"
+    },
+    {
+      "name": "card-diamonds-j.png",
+      "bytes": 171060,
+      "sha256": "cf4f852b23c7e7cadf4b8e7c2b78fb79d7b743d248b9d2a30143ab31ab27307a",
+      "blob": "d12177de237446ebb7b65563c68af49d99d95f81"
+    },
+    {
+      "name": "card-hearts-j.png",
+      "bytes": 172855,
+      "sha256": "42eb4f9bc820aeda63db83c45d5e367b666026f019443664ab5c03f70633fc93",
+      "blob": "548f4a6186804d519d04edb75cbe0a8ba152d077"
+    },
+    {
+      "name": "card-hearts-a.png",
+      "bytes": 128848,
+      "sha256": "211191167786ab3e74cb1931a66e3676b5150c8edaf15d3dddaa2f24f327b11b",
+      "blob": "99c0817d4e82c0ebe1be0f6cbc145ddb654763f7"
+    },
+    {
+      "name": "card-hearts-6.png",
+      "bytes": 61782,
+      "sha256": "a29df12333f282e4c6c01560fb77d83b870e6184987e914d5de9ea788bf4e626",
+      "blob": "83b85366626d86df068320efbc8636539f572334"
+    },
+    {
+      "name": "card-hearts-9.png",
+      "bytes": 65473,
+      "sha256": "ea639bf5a1ed5fb415744fa43b4a4f697fbee4a763725880422158aedb700ca3",
+      "blob": "407e349aaf4eeb4337cbd7c23e18d22f5af7c28f"
+    },
+    {
+      "name": "card-hearts-7.png",
+      "bytes": 62026,
+      "sha256": "2ce7eabeffb91dc3925d8f771b1fcf1e40cc4ee322b87c76ead0387b6ebb81b7",
+      "blob": "f7df2214a245ec16fc1654a78b52f21637a0949f"
+    },
+    {
+      "name": "card-hearts-8.png",
+      "bytes": 64569,
+      "sha256": "bbcf7b13451a38c0faec70ffe0846d8e5615b1fd8a17be32972b953a33fb9b06",
+      "blob": "a9e020d7d2fae9885cd59370ce3ec360a4aa6276"
+    },
+    {
+      "name": "card-hearts-q.png",
+      "bytes": 185856,
+      "sha256": "289e687cccca84befff164acde8f1e2f184022e5225c6a6f4134865f1dfe5c89",
+      "blob": "1d3281460e5ac5638950b2b2fb1e8749ffcf3e75"
+    },
+    {
+      "name": "card-hearts-k.png",
+      "bytes": 186666,
+      "sha256": "d8b6d4ddb95c958e985264a89eaf01d721b6e01bf9f5d0eff1715a66ba6887f6",
+      "blob": "ebcb690a0f2b7f64a783e17b4b1b3bc694be135e"
+    },
+    {
+      "name": "card-spades-4.png",
+      "bytes": 58533,
+      "sha256": "47d78a0b7f1c9756ad2e36cff600384ff3beeb64852d50bceeb282497ee075a0",
+      "blob": "73f8637f7f12b7050da064c773b69369a2777d81"
+    },
+    {
+      "name": "card-spades-7.png",
+      "bytes": 62640,
+      "sha256": "74f54731007ccdc9fa3808ae096c155ecb2a9fd857f3945c8808320308459b77",
+      "blob": "c7e9491786310ed3b54de3a94fb0a62806814917"
+    },
+    {
+      "name": "card-spades-10.png",
+      "bytes": 66708,
+      "sha256": "f68ce0e5c66a51deccfca3a743206f8d26f124ce21b7809b09e5b18eea83ae14",
+      "blob": "57d799de0fbbd8f651835a4efb2876171141ba9d"
+    },
+    {
+      "name": "card-spades-3.png",
+      "bytes": 58588,
+      "sha256": "268bfb98e0596c58ba2ff5db5cda15c998987368397fcc86cacb4cb90746b1ee",
+      "blob": "2e2029a4226d715df2046e29dfbc4fbef1a54b01"
+    },
+    {
+      "name": "card-spades-2.png",
+      "bytes": 56461,
+      "sha256": "03b70e814902d3a99eb7978971c97cca6608aa6b156db9da3cdeab9927bd51a5",
+      "blob": "0caf8c9100e7e0ac7bc6e6da2dcac0eca59652b1"
+    },
+    {
+      "name": "card-spades-6.png",
+      "bytes": 62357,
+      "sha256": "d98c16e8d19ece020c0e32750194e5985469b7f647e4fd556949ba33a00178d0",
+      "blob": "889804f2b42d2772d3a9e67b84c2b5251c749a29"
+    },
+    {
+      "name": "card-spades-5.png",
+      "bytes": 60687,
+      "sha256": "fd853ea42b272743283fc4390ff338add16e350fab1e46c9efd5984f548f799a",
+      "blob": "aca71773ff4271b0c5e33629be2bc700f34a1231"
+    },
+    {
+      "name": "card-spades-8.png",
+      "bytes": 65409,
+      "sha256": "f35cc43b4a21c7650035e39cebcd2ebdba9b28393fc6bf090f843e7000178382",
+      "blob": "e83b6416d19f2f7f76a0128e5e6a0b0b3aa6519b"
+    },
+    {
+      "name": "ui/avatar-cannaqueen.png",
+      "bytes": 25476,
+      "sha256": "70980bdd7733ea413c94a50022889aaddf766a6c87c7efb1c89ce95e0f47b933",
+      "blob": "67a77e9f1a840812e3e8f2ada8cb5362614fdab6"
+    },
+    {
+      "name": "card-spades-a.png",
+      "bytes": 121314,
+      "sha256": "91ac090b60acf6645f62c5aee10d13a1f8231672ae56bec62f6385432d8931a4",
+      "blob": "d1db1191fe6b35d4e1fe5a6b0d447fb6b09c6ba0"
+    },
+    {
+      "name": "card-spades-k.png",
+      "bytes": 181441,
+      "sha256": "d25cab2713d96b5df9f3a72b957e13784a9d0e54ca11aea8f9ca280c0ad65299",
+      "blob": "e302d91192cac7b08a02e3febcb9234261177e3e"
+    },
+    {
+      "name": "card-spades-q.png",
+      "bytes": 183451,
+      "sha256": "8bdc28f4a35ee987c7916a053313c5d98e779dbe002a4be81acf214ec7e9729f",
+      "blob": "269ea75cf0c28aab410b787e304ba8b029f719eb"
+    },
+    {
+      "name": "card-spades-9.png",
+      "bytes": 66188,
+      "sha256": "7bda4d2e1f7b625946988c2f53fa152f248d7eb46003a6ac7bf1c50ed8e305bf",
+      "blob": "3c5b6146f06ff2a7f3c3b181c4d9da69895b70c4"
+    },
+    {
+      "name": "card-spades-j.png",
+      "bytes": 176804,
+      "sha256": "779693d309068e53827482d85e9cdffff47970045c30b86a35a3f8d8e2b9a986",
+      "blob": "84bab73b523f45900f9d0f32fcfbe45752e36ed1"
+    },
+    {
+      "name": "spades-wallpaper.png",
+      "bytes": 2544930,
+      "sha256": "f9f741b916884fde36512f81fed39d315185df0e3f91618c67cc582120f8ffb5",
+      "blob": "a455bb934bbb482f5fe28db19252f3296b03705d"
+    },
+    {
+      "name": "spades-logo.png",
+      "bytes": 3311346,
+      "sha256": "c31d90631e1b2d0d72610a83e830eceb335b207ef3dfea6da11d0ea73448455e",
+      "blob": "823c863b41b6049af7f6b7b771e13cd3abb87054"
+    },
+    {
+      "name": "ui/avatar-greenbuddy.png",
+      "bytes": 25401,
+      "sha256": "bd0d7386f3ee9a5b43a334970f9ede6f5915ef2585d6fb178f3422a0356322cc",
+      "blob": "d349553498a0548ababe3e6355719acc17f29048"
+    },
+    {
+      "name": "ui/avatar-player-default.png",
+      "bytes": 25698,
+      "sha256": "a70a51fcd6f7d6af3d0a54b06cb6a344697dc8ac306cd876659d3415a724d9a6",
+      "blob": "f7dc7d8dfbc0c86547b27484f8630ab0eb83c3f3"
+    },
+    {
+      "name": "ui/avatar-frame-offline-silver.png",
+      "bytes": 10394,
+      "sha256": "eff14ba9a95fcc7ba82f66a91eebe14c333fd8ba23d2c8abe54933754fad4f0a",
+      "blob": "781a980ccfcecf4de281f165a0a5bc7d990724b9"
+    },
+    {
+      "name": "ui/avatar-frame-gold.png",
+      "bytes": 10326,
+      "sha256": "cd8340d4cee95fe465744e54ce25ac64e18028192702d4702db5400013332687",
+      "blob": "777636ba9c4affa9bbaacc1a8e842e0f97166709"
+    },
+    {
+      "name": "ui/avatar-frame-opponent-red.png",
+      "bytes": 10680,
+      "sha256": "68c12cc9bba252c4907ebe6a0b441dbb82658bbdb22657fe6d2edd0cf364dbea",
+      "blob": "b3299c6e647ace3a2b9e1f2116127c2faee7c3f7"
+    },
+    {
+      "name": "ui/avatar-frame-active-green.png",
+      "bytes": 10541,
+      "sha256": "c4626a2663526a13338ad6c8ba652bdb7b2ebdbc2bd949c953c53afe566b9192",
+      "blob": "2562bed15ba1a190981835502893ea2e144eb925"
+    },
+    {
+      "name": "ui/avatar-dankdoc.png",
+      "bytes": 24960,
+      "sha256": "1a28339c3f4243a737fbd3838984d6c0a21fef1c7bbc042190631f4cf978a69d",
+      "blob": "98eb32d52cd89692d9a7f66ae5397f66e620b93a"
+    },
+    {
+      "name": "ui/background-chat.png",
+      "bytes": 49638,
+      "sha256": "f14479a5a1726e8d39c11867075fcde2170bb91643086cbf5c448d6db8b135ac",
+      "blob": "09b6ef9250c3de437e80f0f9a5d08ff959242143"
+    },
+    {
+      "name": "ui/background-history.png",
+      "bytes": 43658,
+      "sha256": "308f5e7b501d2c6684d28c75e13d2398d0740d57d8c98f6d5aef7051f748a381",
+      "blob": "af5527a1018c7098304a80ce5698778f2071e41c"
+    },
+    {
+      "name": "ui/background-game-details.png",
+      "bytes": 32525,
+      "sha256": "53d603f415981ea5f70d55e784a58687dbc8122dc7e952239ca8e51f8c4720a5",
+      "blob": "6b66db6f030845152b2fcfc41aedf39e149fb390"
+    },
+    {
+      "name": "ui/badge-ai.png",
+      "bytes": 4354,
+      "sha256": "a55b874114fceddc682ef66d5f738ca408628fedd8c8eddfc749c5e3babd8b6c",
+      "blob": "b9bac87b483521ff446372b13f7502ca97dd4b30"
+    },
+    {
+      "name": "ui/badge-away.png",
+      "bytes": 6117,
+      "sha256": "f517913a11a1145f04e6b306d4fb3a4aed4978098fbd86e911c4d7301c5d2ed3",
+      "blob": "041d73dd4b77806331c10edeed2f3203a06e9327"
+    },
+    {
+      "name": "ui/background-current-hand.png",
+      "bytes": 33429,
+      "sha256": "4053ae1ec0c644819a04c038612d04674f22844024cf78cbeb1dc8475b0e4007",
+      "blob": "94737136d05134f019525f4c9bfb1d9984703661"
+    },
+    {
+      "name": "ui/background-dialog.png",
+      "bytes": 52453,
+      "sha256": "079fbc6615726565c4754dfe3b7473adfa68717ab5908c977743a16094cb90c3",
+      "blob": "0376798a293452d0ea4f8fd54a9d1c53c3967bdf"
+    },
+    {
+      "name": "ui/background-scoreboard.png",
+      "bytes": 39208,
+      "sha256": "4028bfff71aa774c3a722f49e71410d718b0a4838c29bf92b4628752360941fe",
+      "blob": "3c90b66e8d3dfb76aa03ed4729cad1786af7c59a"
+    },
+    {
+      "name": "ui/background-tooltip.png",
+      "bytes": 18110,
+      "sha256": "e084f2d3a05f81fdd980e74d83eda4826b639efcebf6009d42139c729591873e",
+      "blob": "89ac18a948a2eb699b9525c671d1c74dd96d0d85"
+    },
+    {
+      "name": "ui/badge-offline.png",
+      "bytes": 6348,
+      "sha256": "87222cf36ea628c3d4120e44655ea2bbff446bfc5c8d46d91d6244618632ef73",
+      "blob": "28ad935e8126009b1b55184be006ca8a38468484"
+    },
+    {
+      "name": "ui/badge-online.png",
+      "bytes": 6126,
+      "sha256": "993422d4f4a97fcedab66021349e97aa72e4d1e570377f69bda6c6317cc505e2",
+      "blob": "876f3ef6d886b5bea1baba85121ee9b2df79c6ea"
+    },
+    {
+      "name": "ui/banner-partnership.png",
+      "bytes": 39075,
+      "sha256": "8b91ee6e3a01435da4f90c4ab9096d159c4b769ff05087d18fa5789d118e77ec",
+      "blob": "2ce2e96bcd689c38a88a206b2a1fa55c4d1b5de5"
+    },
+    {
+      "name": "ui/button-bid-1.png",
+      "bytes": 2584,
+      "sha256": "1a12a6570d57baa0e7efc85b8cf21b77238d8f3533258b0a20650ea4d47e007b",
+      "blob": "d9aa1b40dd5eb16182c86df861086bb1e024a101"
+    },
+    {
+      "name": "ui/button-bid-0.png",
+      "bytes": 2673,
+      "sha256": "ff01a7d79f15aca733ad3e45d54c27d94383491b546caf708e510d0b75a38da5",
+      "blob": "12fc0b10cdb79ef3b5af0ba1d0b43942488d1505"
+    },
+    {
+      "name": "ui/badge-you.png",
+      "bytes": 4860,
+      "sha256": "d202cbb2e853d67265f16429fa81372b96f78d9b06c0225e6a5ea63f90488d14",
+      "blob": "2dea76482eb20d0b15d4cb3ff8ad6477e4f17b8c"
+    },
+    {
+      "name": "ui/badge-host.png",
+      "bytes": 5393,
+      "sha256": "9a27e94bd8a755ecdfc0bbc295c19e0c2aeda3547960b45806b1b4d6f6d007a6",
+      "blob": "7330c010d5aead3fa71f342c85850ee02156a0d7"
+    },
+    {
+      "name": "ui/badge-partner.png",
+      "bytes": 7062,
+      "sha256": "d2e95318c739af6d84738e407b1d058cf5286bf046fa36577657214354f03009",
+      "blob": "8e2a17d1f28b9f75e659fafc6f796604ea10e68e"
+    },
+    {
+      "name": "ui/button-bid-13.png",
+      "bytes": 2824,
+      "sha256": "865cdc1a5bef218da019e0fdc0a1fe3ab9ce58b13eb6aa601953ce3e4453301e",
+      "blob": "9e25b99fa22255ec5687e77f36205c1a089ca4dd"
+    },
+    {
+      "name": "ui/button-bid-11.png",
+      "bytes": 2679,
+      "sha256": "1ec2bac63474da3e29a7aa82c6042def76672e0b223d0af93a65e550e3a686b4",
+      "blob": "d5942d2f3e9d8713e9e38b24dbd645e47a3ca5c6"
+    },
+    {
+      "name": "ui/button-bid-3.png",
+      "bytes": 2668,
+      "sha256": "78a8a7898f9362e7bc2e286265b4c9bcbf31e4d223b3855fc56cd8019ee2683b",
+      "blob": "6d3e4aa427a23f11afc556e74235b46b763af058"
+    },
+    {
+      "name": "ui/button-bid-12.png",
+      "bytes": 2780,
+      "sha256": "ab7635f8ee6d2677ae935caef5e33e3f4a106f03b1d232d5f1857e3dec56a69c",
+      "blob": "a3f3fe00d0ba00ba6db7b3595425e9892f26ff04"
+    },
+    {
+      "name": "ui/button-bid-10.png",
+      "bytes": 2768,
+      "sha256": "2a30484f79362d405f7713401cc5ad0f2952d05977c380e80011f475c3ef7db4",
+      "blob": "5029ccbb5d98b4699dc72a941240e0bf82dc3d08"
+    },
+    {
+      "name": "ui/button-bid-4.png",
+      "bytes": 2633,
+      "sha256": "ac3ad8447a57b7da84838fa923e911112aacb1dd598e4e8e18292abeb962727b",
+      "blob": "ef6383789d4ee6d642b98bceb94341351e483c7d"
+    },
+    {
+      "name": "ui/button-bid-5.png",
+      "bytes": 2632,
+      "sha256": "3f9e33c0d86bf5b4401a75847f5fd12f9e4ebcd489233612a81f70e932fecb25",
+      "blob": "67fffbbf45b9c4406cbdc38804fb783c8a3b35bc"
+    },
+    {
+      "name": "ui/button-bid-2.png",
+      "bytes": 2655,
+      "sha256": "0362ed744e2fb5985ae8ba3784932ef1137cd4ffdfe27264e033e9f9c822e632",
+      "blob": "e1fde6fc0f12424e7a6744fd9ea5ef7c117319f1"
+    },
+    {
+      "name": "ui/button-bid-disabled.png",
+      "bytes": 11777,
+      "sha256": "1667a6605043ba57de52708f1d55a30001ab93295e5a09331d7c322b14aaad8f",
+      "blob": "b00c3cc00b1fcb9c6ce0f3f008099d6c913e2144"
+    },
+    {
+      "name": "ui/button-bid-9.png",
+      "bytes": 2679,
+      "sha256": "fcd9a6e42d9c455b986b8dce2828c887f3c91ea20407fcfa4494888557a4b3d7",
+      "blob": "f48e2ae057fad4b3a64ec8a06cf8d70992b83f9b"
+    },
+    {
+      "name": "ui/button-bid-hover.png",
+      "bytes": 12639,
+      "sha256": "c5358b29b489d58f20f4c1d96e9d058f0a1d9a70d20a8b9abefd287946e1732f",
+      "blob": "9c4ea16a01beb1456391f3b46228c09c09f0013f"
+    },
+    {
+      "name": "ui/button-bid-gold.png",
+      "bytes": 11781,
+      "sha256": "f498186a1c4ef7e45075ef14cad0f2d94fcad1d8de1297294c24eaa4bedb32e7",
+      "blob": "9497897cd03e81ad2c99ec932d914ace3c7a622d"
+    },
+    {
+      "name": "ui/button-bid-6.png",
+      "bytes": 2744,
+      "sha256": "267dd72621707257e47a874227d7457283226265d1487b9dc01c8488060e406d",
+      "blob": "646ff7fe39bdb60eb4bcaabd81080abb6132a7ab"
+    },
+    {
+      "name": "ui/button-bid-normal.png",
+      "bytes": 12778,
+      "sha256": "0e5f5d9bc214228cc96824bd408775cb5dba2a874c4f526ed1f8fc3a3e1e0984",
+      "blob": "f934cf8a4ca5ff3f8ca15146dc32d9455fe421a5"
+    },
+    {
+      "name": "ui/button-bid-8.png",
+      "bytes": 2681,
+      "sha256": "6ffc128fdcc8334d9b266e8e5169c8a59724e4b69fcc777e850f321a14142ad7",
+      "blob": "aeb472da5278b464adc68e3672a820ad5828fef0"
+    },
+    {
+      "name": "ui/button-bid-7.png",
+      "bytes": 2573,
+      "sha256": "ff0691f2d4bf73ff7b6ffa977d56657dcc352c4be1309979d02809fb63288d48",
+      "blob": "8cf9ccc0f12c3063b3c8fd6c1f2f452591d5dff2"
+    },
+    {
+      "name": "ui/button-hint.png",
+      "bytes": 13388,
+      "sha256": "4eb84ba778f275c03eb0f21dc3edf3c04a952d93f4d2c07ecbeb5c7a59c99866",
+      "blob": "e8c85b5aa3dac3cb1037328be20c6e44390c2023"
+    },
+    {
+      "name": "ui/button-bid-pressed.png",
+      "bytes": 11855,
+      "sha256": "a551e85886db5ad37645ca92bbfda532e9e741834f59a239d34097ad17c91a69",
+      "blob": "c6c4a2d1e2ceaaa4d555a709e8dc3c4aaebf06a7"
+    },
+    {
+      "name": "ui/button-game-summary.png",
+      "bytes": 11045,
+      "sha256": "391564c3adb8eb577235cc60ac487521a3c9fccbb64ed7024076e8349773ba44",
+      "blob": "539081fd102ca9092e88183a324aaa46ba2296ae"
+    },
+    {
+      "name": "ui/button-confirm.png",
+      "bytes": 8457,
+      "sha256": "807e10ee4db6c420c5be5764e3dd7e33d91914548a62932e730a07adc08b40bf",
+      "blob": "e23223f81b289174045544b65dd2ae4afb01f916"
+    },
+    {
+      "name": "ui/button-chat-emoji.png",
+      "bytes": 4117,
+      "sha256": "e2d2e0f264d5ef4ae506a21abed9cb2614a01a4034ebd08c5b24e62b4e06df36",
+      "blob": "301beeca8d3bd2ba835e7a3b1d5a52c09e7f2220"
+    },
+    {
+      "name": "ui/button-chat-send.png",
+      "bytes": 3854,
+      "sha256": "9d032bd686e0723c326190fd3fc58ed2d385d41a627211d3b266ffe1d1fe0cc7",
+      "blob": "03bdab31eb322da3258609eb89d2b394b5f79ac7"
+    },
+    {
+      "name": "ui/button-cancel.png",
+      "bytes": 8118,
+      "sha256": "fcd517723c702d3cbb807cb8e0479fcb1b677ef3668dcd3ef456359fc9a48baf",
+      "blob": "f69568c371c90aa21ae3059967151000e83bb7ec"
+    },
+    {
+      "name": "ui/button-blank-green.png",
+      "bytes": 9413,
+      "sha256": "416899dc5818ba1adcf9af8fedc42f6692ad01531bb2eabfcec72f93de9fc2a2",
+      "blob": "7bf235365f48281c44439a636bc791cb20ec3d10"
+    },
+    {
+      "name": "ui/button-icon-players.png",
+      "bytes": 5073,
+      "sha256": "2cb0dcb7c441b3a62f6689b6d66fd2fe9a183d422c6bd69440aa6a7d582ca866",
+      "blob": "b3ba68c3862d734de3f27157d7b7cc7e587d6332"
+    },
+    {
+      "name": "ui/button-history.png",
+      "bytes": 14120,
+      "sha256": "59b29ea5c6f44e09054194f8e9a564392a8540cf86018ec3f54fe6689503ea33",
+      "blob": "67e8915df516ec300b8b143f9fd1911441d067b3"
+    },
+    {
+      "name": "ui/button-invite.png",
+      "bytes": 13075,
+      "sha256": "3b590626ad9183ebd260ef977a295f96285637c88b162582a1d289f1781394de",
+      "blob": "ae1724b653b1a938b85cbf994fd2198dfde0dd1f"
+    },
+    {
+      "name": "ui/button-icon-help.png",
+      "bytes": 4799,
+      "sha256": "e466c1fb1b1ee3ecb9ccecdf7171de80f5d1597884ee9b7dec3ce608a9e04e2b",
+      "blob": "2891aa51fb3d80adf7a0f3b8ff61a52f54f4e093"
+    },
+    {
+      "name": "ui/button-icon-fullscreen.png",
+      "bytes": 4982,
+      "sha256": "fb81c6a134676e7f95a2d04a5ce0fcb00d0455349b1781823fc2876f97a1373d",
+      "blob": "724e0563a757035a1a64aa55fcb179ff7ca0ff4f"
+    },
+    {
+      "name": "ui/button-icon-close.png",
+      "bytes": 7796,
+      "sha256": "5e2644970d9d7e70ca7f8050b961befb785dade91c8b30f95b045229ffa12d8d",
+      "blob": "9476297f09b328698d9fdba4393dc3f06f23ee04"
+    },
+    {
+      "name": "ui/button-icon-settings.png",
+      "bytes": 5267,
+      "sha256": "ff67bded21d53f34b6a48eaa4f006532110ec31549804327df338b7eb6a843e9",
+      "blob": "4c5900135163e32e7677464739c7978a764b3759"
+    },
+    {
+      "name": "ui/button-leave-table.png",
+      "bytes": 17353,
+      "sha256": "9896625bdb4299dba72d4f2e2e5fbbe9a601ee62359c60e6078f235e30a1d672",
+      "blob": "11fa9912ad888313f355485e0e3588de76b4d29d"
+    },
+    {
+      "name": "ui/button-play-hover.png",
+      "bytes": 13418,
+      "sha256": "39ccfe34bb783a70a51aef9adf7bd161cf886395ab7342799f5370adb8b0a805",
+      "blob": "504a0d739462a28bcf1fad24e2eb34d389f2c268"
+    },
+    {
+      "name": "ui/button-next-hand.png",
+      "bytes": 9909,
+      "sha256": "8bf585abc941ded87ef512a75c2363bbc22379d6024ef1938d3a85a62d550dca",
+      "blob": "59a1623e80aec9ba781a533ec7e400a8d3b3c551"
+    },
+    {
+      "name": "ui/button-play-normal.png",
+      "bytes": 13356,
+      "sha256": "187c0d0805c844f9e2205237693b876f23d5752710c9e0183edab18a74d26b36",
+      "blob": "88b5e55704b175bd1c86c327a181870d8b4b6105"
+    },
+    {
+      "name": "ui/button-play-disabled.png",
+      "bytes": 12823,
+      "sha256": "b44b948d4d5d93f671826c808aeb957d43af40e6e8cb5be87fbc54226dc91f6c",
+      "blob": "8fd7abb865ec0083e5ac629fc013c4406aed40be"
+    },
+    {
+      "name": "ui/button-play-pressed.png",
+      "bytes": 12988,
+      "sha256": "6cf9c987c1b6538e95c5b0a59d96e83ec13e88f8868327b50ef11e55ffc1ae3b",
+      "blob": "72308d646acb68af7d6c3b45e9536286e4cc96d9"
+    },
+    {
+      "name": "ui/button-new-game.png",
+      "bytes": 17509,
+      "sha256": "88799b7a87c1281316fc89b16b19dd7733d0b03183c6b0024dd41ec4739c0c90",
+      "blob": "f7153da53e42289b033201c2d249d92c831a0d6b"
+    },
+    {
+      "name": "ui/button-pass.png",
+      "bytes": 10962,
+      "sha256": "1d3e53b31044c39c890f371f00bceea94842363c556cc9702cfcc827df9a9832",
+      "blob": "89a259e57126eb3161d70111f285cb32f3b3898b"
+    },
+    {
+      "name": "ui/button-rematch.png",
+      "bytes": 16314,
+      "sha256": "8b6f57a46ced2347cf25868a886c50221b9015ead97cdb6a0f2ca43874c15392",
+      "blob": "d6f54a760013ef1a8520ef5ca40a08d9ccea15ac"
+    },
+    {
+      "name": "ui/decor-divider-leaf.png",
+      "bytes": 28546,
+      "sha256": "3395d4899c438ea238ab723d8019c0433c589ebf6eae0cfd1785111dcd78ed5f",
+      "blob": "e6c0f011a3c5cf0a7c98e490ed5cfe0487ecf4c9"
+    },
+    {
+      "name": "ui/button-skin-dark.png",
+      "bytes": 12471,
+      "sha256": "ea166cf78775a2bf5064ea547a9ac7cc69b1c9fc0c3905975ba8a8af0ebf5155",
+      "blob": "e5190e34a02bdbbc9e9d641161ba78c3ed4f0905"
+    },
+    {
+      "name": "ui/decor-divider-scroll.png",
+      "bytes": 22010,
+      "sha256": "7270ea1e060920b0afd370a2347fc50fcce52cec817127538068755b905bbcf9",
+      "blob": "793c918fd93875f99dc066ac4a3cf544d852ba2a"
+    },
+    {
+      "name": "ui/button-skin-red.png",
+      "bytes": 14381,
+      "sha256": "f6f56afd8461e606bfdf0a03af70a93786dfa41aa07103b7acd447368988ab47",
+      "blob": "3d59b4d4f5bcfa03123ad07d5791159dac561cf0"
+    },
+    {
+      "name": "ui/button-rules.png",
+      "bytes": 12188,
+      "sha256": "559ce48ef24de3974c25d0b46a5ff6b365e39bb2683ca0ebd1a8c6610b6ec9bf",
+      "blob": "f02c2f390616369542dae80ed7b76ed9354d9509"
+    },
+    {
+      "name": "ui/chat-input-background.png",
+      "bytes": 6037,
+      "sha256": "49e631e8281dcd3ae99dc05565872c9ad716ee8b40817760e14f752184b2856f",
+      "blob": "5480662ea440b85ce8e0701d7b838081bfd22257"
+    },
+    {
+      "name": "ui/button-settings.png",
+      "bytes": 16040,
+      "sha256": "2a9c34e018afaaa29102ee52fd92ae18fac6161677c8471e0b878d0921b1f5a9",
+      "blob": "1df7923a6cedfa266f8fc3a4a248fa35615f7bc7"
+    },
+    {
+      "name": "ui/button-skin-green.png",
+      "bytes": 13319,
+      "sha256": "f63c0d19ca50b9d91f06ba100119654839d0369c165ce70e438ace0b3d54620c",
+      "blob": "bf43f30827616c010f97babfc500a5e0dded47be"
+    },
+    {
+      "name": "ui/icon-club.png",
+      "bytes": 3975,
+      "sha256": "9c986cf91f5aa9ad609dd8b8298d2f54898ae25082c54e25809b7f9201881823",
+      "blob": "8be661469e75d692d48b0f0cf7e914007e421554"
+    },
+    {
+      "name": "ui/decor-leaf-spray.png",
+      "bytes": 20141,
+      "sha256": "693e1e13f6eca177dea520e32e8e5093306d6f60196a8bd598dd49237de03e2f",
+      "blob": "4acc22a9ad6494f9e63b90b05316a7fdce6b06c5"
+    },
+    {
+      "name": "ui/frame-red.png",
+      "bytes": 14735,
+      "sha256": "54e9442f3153ebad6e40a8bd91a5ca7c6bc40c7736ef11b96f851ee7e76e71e4",
+      "blob": "db8aade3d16d6eee7364c6787751a46063511fc8"
+    },
+    {
+      "name": "ui/frame-green.png",
+      "bytes": 13066,
+      "sha256": "27dd88d9965c26bbb901161920e3b9eeb9917c88ee1e5999360b59d12106c43a",
+      "blob": "daa82f46f32e33307e8cd51a817f908abb5ba29e"
+    },
+    {
+      "name": "ui/icon-chat.png",
+      "bytes": 3968,
+      "sha256": "e57bf5ef16d2eaeda643ab8ec7df99b667abe300ec60bd7c579031b5eca9f0de",
+      "blob": "84fb9359518a5a0cff83050c07941938e6a1ae0e"
+    },
+    {
+      "name": "ui/header-bonggoggles-spades.png",
+      "bytes": 141402,
+      "sha256": "522a5d8911bfb3966caa80606f1098b13ea23c393832a6d7f8f42ece646d3860",
+      "blob": "7ebfe2b53e3645ad3abda50acbb2ab07b3b232f1"
+    },
+    {
+      "name": "ui/frame-dark.png",
+      "bytes": 12339,
+      "sha256": "2b9786aae2da47435fb7a14c23932aa54b79e207fb7e8b8fda863f34aa94478d",
+      "blob": "3e60ab1135c2cf62522490caafe94f258cbb15bb"
+    },
+    {
+      "name": "ui/icon-cannabis-leaf.png",
+      "bytes": 5036,
+      "sha256": "bcf14d56ef44a8ef4058bffca85b0fac237fed1c58472a3cf1f713af2b2e495f",
+      "blob": "3eb64ad6c7c513ad1db0c49df24ef535a8cf57e6"
+    },
+    {
+      "name": "ui/icon-diamond.png",
+      "bytes": 2980,
+      "sha256": "f27ea883864e6ab108dbccf48758b02b66777b95728b0989b9c1705ae5f579d4",
+      "blob": "413f56853ffaf9267c8070c3b83750d90c19a520"
+    },
+    {
+      "name": "ui/icon-computer.png",
+      "bytes": 3886,
+      "sha256": "d35ce30e1b5e5afb1af590584abc7b7d3d90708cab13553f7a07462fa0f2e3ec",
+      "blob": "25112cf7d3e9f4d6693c3692f8ca73c1ac627c57"
+    },
+    {
+      "name": "ui/icon-crown.png",
+      "bytes": 3727,
+      "sha256": "1df68c620d34056cac094714cd4f70f20804e5129acdaca404ebce73b049b7f7",
+      "blob": "13a0f319f9ccf84abfe91ab3a05a11ae50527768"
+    },
+    {
+      "name": "ui/icon-spade.png",
+      "bytes": 3396,
+      "sha256": "310da246a5a13c78efaa86ecfea606c539bd7827e5afc04fe65e15c91d8136c1",
+      "blob": "24c0d2ece5bef213c349fcb0c584572a1a059eb3"
+    },
+    {
+      "name": "ui/icon-heart.png",
+      "bytes": 3495,
+      "sha256": "cace288721e0e50a946e352b6a8b7b5fe91d592e88cba3f1c908f6b00cb668d2",
+      "blob": "9b91d1d20055b1685704530c615e7df6b3030349"
+    },
+    {
+      "name": "ui/icon-history.png",
+      "bytes": 4364,
+      "sha256": "1f64937773087aa15998027931d1cbdc1032c206166dcfd356e98f316a16e8df",
+      "blob": "9aba0f433bfdcea12578c75c359f07d51abbf27e"
+    },
+    {
+      "name": "ui/icon-info.png",
+      "bytes": 3971,
+      "sha256": "f68a88a5798bf4bca706da85e677ab9f751a07d8a41226c2f929c4ba0902be6f",
+      "blob": "af444f1d7452e2c18d168003c142d2711c0f6b6b"
+    },
+    {
+      "name": "ui/icon-partnership.png",
+      "bytes": 4277,
+      "sha256": "5625fc31daf18889f02acdd762b6eed0f1b18c06df7854b1cb2b0578713ea522",
+      "blob": "e4dd0daa395d0e630fb9462a5019b5d8756197b6"
+    },
+    {
+      "name": "ui/notification-error.png",
+      "bytes": 14308,
+      "sha256": "660f5f25cbc97b77d324d1a68d2eea2751d9b093d280c154b1539ac82cc5e4b0",
+      "blob": "3b6225868df22cf5393544a1a0bfd2f43ffd6e8a"
+    },
+    {
+      "name": "ui/notification-warning.png",
+      "bytes": 15189,
+      "sha256": "ab32d1a10f6ed6ce1356b6c1c46ff75af766cf3aa23706fbcaedc4e1930ba030",
+      "blob": "ff424cadb9ff6a99e6b7b6512d2ae9e69d0afd75"
+    },
+    {
+      "name": "ui/notification-info.png",
+      "bytes": 11819,
+      "sha256": "34d4c48b760bea09a15a41fb0830a0fa99370ba8eb790015bf648a180bc38892",
+      "blob": "be448d2c492edb144cfa204904e275d68a193479"
+    },
+    {
+      "name": "ui/notification-success.png",
+      "bytes": 14942,
+      "sha256": "cf2fe7d6d90bc9660fd592dd489dfde15a5b7bd57fa251498fbf53b8b42f0630",
+      "blob": "cab729b347b7805b13725ccab046fb097dfe2d18"
+    },
+    {
+      "name": "ui/panel-chat.png",
+      "bytes": 87783,
+      "sha256": "f340c88e064f133a7c76e3d65edb90f0b89b598ee66e1b52cd6b43f0f8360091",
+      "blob": "d90914ff543ef27bf1367b583d4c2bbb7808ee6f"
+    },
+    {
+      "name": "ui/icon-warning.png",
+      "bytes": 3316,
+      "sha256": "44ee46e2c5136e29099bb8e0c6474b3701da2868769b41f2fc55590a330d4135",
+      "blob": "321e016ac2f8940460486632c9b6a9bdfcc85870"
+    },
+    {
+      "name": "ui/icon-winner-wreath.png",
+      "bytes": 26939,
+      "sha256": "92f57cedf577fb65b35d2f3a2071cad987930e2a8c1277d8f74e1b23a2931f43",
+      "blob": "8267e77eb6e4c8a0162bc29ae8d91a2e7d0d4a53"
+    },
+    {
+      "name": "ui/panel-bid-selector.png",
+      "bytes": 89187,
+      "sha256": "5f05eca8f0e83bd1d386778314bca207b9b2b21d4f060f4024705bde5c932ab1",
+      "blob": "2ba9cc808baea425ad8b228711d7416ab42aeafa"
+    },
+    {
+      "name": "ui/sign-trump-spades.png",
+      "bytes": 35724,
+      "sha256": "c1de8ad4c2f9757ba7f810fdebff13ed5ec0733203c2ec58da059fea3445d63b",
+      "blob": "1e1e5c59d6daae3572a66c429b783ec248e9d378"
+    },
+    {
+      "name": "ui/tab-chat-active.png",
+      "bytes": 10070,
+      "sha256": "bb7798cfb64abe0006d74d338272ca0f5d5211db53872ae7244e2d3ffcc64fdb",
+      "blob": "59b8714345609b27f65991988bc9be632ca1670c"
+    },
+    {
+      "name": "ui/panel-game-details.png",
+      "bytes": 50938,
+      "sha256": "7a9ad0164bddd80bcfb100e8283f8dcb08dec1db7380034d244acc1f006f9789",
+      "blob": "96333ee1b27312878f44e3fc8961bd68e695659c"
+    },
+    {
+      "name": "ui/panel-trick-history.png",
+      "bytes": 57524,
+      "sha256": "5df1c3b0188424250b09de6a9e6c111b0deb52ff0ea3f3262e9d62e546237709",
+      "blob": "d119b99d359a0db2a919cb4500d4fe456af14cb1"
+    },
+    {
+      "name": "ui/panel-hand-complete.png",
+      "bytes": 90217,
+      "sha256": "c347286ae884128e41cba300572c617360ad4bfdcfa139c90fd2f973da43c2f0",
+      "blob": "46d062ba00c0f6ae90acd1f56e670c39f3710190"
+    },
+    {
+      "name": "ui/panel-current-hand.png",
+      "bytes": 51706,
+      "sha256": "8c16d9ec6234ad5a5bed30353fa06cd5bbf78727242fa540c7514193fd77af64",
+      "blob": "dda3892ab5156d1c1d8fb4f05655fc06a25860e0"
+    },
+    {
+      "name": "ui/player-panel-dynamic.png",
+      "bytes": 32940,
+      "sha256": "7785db633f142a976e65f40069cdf0cf2b27c859c6782f4b14ace9f502916404",
+      "blob": "2c49f12339935d6ea89b270416b84de3ea709e7c"
+    },
+    {
+      "name": "ui/panel-scoreboard.png",
+      "bytes": 58811,
+      "sha256": "401d076705991bdbb6d51282e027bd105de8df149fcaad0e468d52bc5eee6cc3",
+      "blob": "47d7e00d1c4d2cabac5f81925fdd488035948826"
+    },
+    {
+      "name": "ui/tab-game-log.png",
+      "bytes": 10629,
+      "sha256": "bec86b287331363515885df42936e313ff43113118fb0fd1480b57e60fa3e190",
+      "blob": "d4b8310a7f44592e266e9e01afac0823207352c3"
+    },
+    {
+      "name": "ui/trick-highlight-illegal-red.png",
+      "bytes": 14856,
+      "sha256": "e16a1d3144dc3c191a8d8ae65bebd392b9e2c4e23f9afc4d95969255f668939b",
+      "blob": "14d03ee2d0de7818adf7c62389a92b4251da707d"
+    },
+    {
+      "name": "ui/trick-highlight-turn-gold.png",
+      "bytes": 14783,
+      "sha256": "70c06a14ec1fdecf397414c0f7f8a02ab6e779e8399e194c406e11caca0a2217",
+      "blob": "03d9db9c51fb9d90f4836f143ec59fc25ad17540"
+    },
+    {
+      "name": "ui/trick-highlight-legal-green.png",
+      "bytes": 14646,
+      "sha256": "d04ab421cdee89a8afbe14071d626a819879d79ec60294aa2d1525521069522a",
+      "blob": "4494d0cd75c26b5329d49026a8e40f685c913699"
+    },
+    {
+      "name": "ui/trick-highlight-neutral.png",
+      "bytes": 13487,
+      "sha256": "ff8872c0e10b0c2913e67f1abbdd79298d7b144b7572605d5961f511ea246e7c",
+      "blob": "4d7e8d4c57b5790a3f157fc2cbff778d8adaf486"
+    },
+    {
+      "name": "ui/table-mat-red.png",
+      "bytes": 208240,
+      "sha256": "28213dd1e997cd62a153d9f59c43fe3a473d4c58ed31ec334bd5f8ccf1a87b4b",
+      "blob": "7ee48e707e6ade8c2695fe753f853e7c22ab88cd"
+    }
+  ],
+  "runtime": [
+    {
+      "path": "core/classics.js",
+      "sha256": "e22cbcf76055cdd16d834e43b662ce0ab3488963660b6f61ceaf1e83c918c303"
+    },
+    {
+      "path": "core/games-ui.js",
+      "sha256": "f01d02ff422996ecc757f52aa9a63111af1319f15b96f4e0ac7d37bad7f34ce9"
+    },
+    {
+      "path": "core/spades-art.json",
+      "sha256": "89f38d3b2abcf65da939b2ef0575f918047e863e4fb6fa0e08d6ea880f9cd9b6"
+    },
+    {
+      "path": "core/spades-art.js",
+      "sha256": "0fdb765437d3bebcd3280047412202b421d80a2e3ab36c40c31aa27414de893e"
+    },
+    {
+      "path": "core/spades-tabletop.js",
+      "sha256": "4b888ddee70796bdecc86cb382ac2996d3f54fe040676d7e477a6f2841229b2b"
+    },
+    {
+      "path": "core/spades.css",
+      "sha256": "f98790eb49f1efaf02aa908a8a346b15bd0997941779cb9d22fca92e16179737"
+    },
+    {
+      "path": "core/spades-network.js",
+      "sha256": "086068023f2268f80cdbf9c6ea2231e8aa30b9e8e436e3977258626c2b931776"
+    },
+    {
+      "path": "core/spades-social.js",
+      "sha256": "c20b018aa8c83e2fb2e1c1093c54d1669d9dd2a4d756dcce926f04171f3bdcf5"
+    },
+    {
+      "path": "core/spades-local.js",
+      "sha256": "c9f31ce66a997a5b8cceaddcee8eb59b353d07027af6870342b658c5d74d3bda"
+    },
+    {
+      "path": "core/spades-local-ui.js",
+      "sha256": "b54a51c0e8db6a2405ef9d50e1ffc21fad5061613378ad840457b495c4bfec1b"
+    },
+    {
+      "path": "core/spades-local-entry.js",
+      "sha256": "46e9aef9470e280cace64b19c0c4681c4f63b10a130d25019f75716dc7e51e4c"
+    },
+    {
+      "path": "core/spades-local-sw.js",
+      "sha256": "b8897ee670dbc298250bec4b3b84e9ee0adc6ed138e64cd466d47957549ba57d"
+    },
+    {
+      "path": "core/spades-ai.js",
+      "sha256": "94f2b80bb88ca8f2b43ac291431fe2d72ee6fe869163a7b21370dd6edbd796ad"
+    },
+    {
+      "path": "core/spades-ai-runtime.js",
+      "sha256": "246ebdc4c28793e4d0183cc495749c0f3d99636b0f7a6f1f357890f5ae3a6ef2"
+    },
+    {
+      "path": "core/spades-ai-worker.js",
+      "sha256": "b6f3652c3b1a6158c125dfba2f0d6bea503faf15249003ac6a4ef1de7bcedf74"
+    },
+    {
+      "path": "core/spades-deck.js",
+      "sha256": "e756476c46be11b5d4015b6adf3c3c99ea06a9c2a52733ccd8893c49c9dde758"
+    },
+    {
+      "path": "core/spades-bidding.js",
+      "sha256": "032d2dbbcb690e16631d9495060d555d262d1f99a1db40ab96e67a6502dabd87"
+    },
+    {
+      "path": "core/spades-trick.js",
+      "sha256": "165ad297bb14d78d464cbcb89ea82439d5ca7ddba9e875c3d7ea7bc47e1ac1cd"
+    },
+    {
+      "path": "core/spades-score.js",
+      "sha256": "85ba895024ca9992ecf131dca54da75c6d916fe8cde1d299ef9126eeb682bdb0"
+    },
+    {
+      "path": "core/spades-settlement.js",
+      "sha256": "fcf9fb0b1f4b37c98b9914dd99b99c28f59faba75481c86c49b3e5b030a969a8"
+    },
+    {
+      "path": "core/spades-match.js",
+      "sha256": "f0dfcd40f9955019f9196b4f0e80249879f2e6808063b00965c0e75eb9886b00"
+    },
+    {
+      "path": "games/spades/play/index.html",
+      "sha256": "06e0e7cb93190a8618958030cc9667598c65bf334218c57eb8bd7ccc81ef6eee"
+    },
+    {
+      "path": "games/spades/play/sw.js",
+      "sha256": "ac05fa2f34f2101b6a013ca5228c004e92d16bad4b181bb3b137525470bf90d7"
+    },
+    {
+      "path": "games/spades/play/ai/spades-ai-worker.js",
+      "sha256": "b6f3652c3b1a6158c125dfba2f0d6bea503faf15249003ac6a4ef1de7bcedf74"
+    },
+    {
+      "path": "games/spades/play/ai/spades-ai.js",
+      "sha256": "94f2b80bb88ca8f2b43ac291431fe2d72ee6fe869163a7b21370dd6edbd796ad"
+    },
+    {
+      "path": "games/spades/play/ai/spades-deck.js",
+      "sha256": "e756476c46be11b5d4015b6adf3c3c99ea06a9c2a52733ccd8893c49c9dde758"
+    },
+    {
+      "path": "games/spades/play/ai/spades-trick.js",
+      "sha256": "165ad297bb14d78d464cbcb89ea82439d5ca7ddba9e875c3d7ea7bc47e1ac1cd"
+    },
+    {
+      "path": "games/spades/play/ai/spades-bidding.js",
+      "sha256": "032d2dbbcb690e16631d9495060d555d262d1f99a1db40ab96e67a6502dabd87"
+    },
+    {
+      "path": "games/spades/play/ai/spades-score.js",
+      "sha256": "85ba895024ca9992ecf131dca54da75c6d916fe8cde1d299ef9126eeb682bdb0"
+    }
+  ],
+  "scenarios": [
+    "166 exact approved PNGs, 29 exact live runtime/catalogue paths and retained runtime configuration",
+    "canonical catalogue logo and actual playable local route",
+    "chromium easy 1440x900 complete 13-trick hand, live computer moves, exact mid-hand and settled refresh, no backend/wallet requests; external analytics blocked",
+    "chromium medium 390x844 complete 13-trick hand, live computer moves, exact mid-hand and settled refresh, no backend/wallet requests; external analytics blocked",
+    "webkit hard 390x844 complete 13-trick hand, live computer moves, exact mid-hand and settled refresh, no backend/wallet requests; external analytics blocked",
+    "canonical printable rules; development preview inaccessible; authenticated production readiness fails closed"
+  ],
+  "errors": [],
+  "productionMultiplayer": false,
+  "network": [
+    {
+      "engine": "chromium",
+      "level": "easy",
+      "analyticsBlocked": [],
+      "unexpectedBlocked": [],
+      "staticRequests": 694
+    },
+    {
+      "engine": "chromium",
+      "level": "medium",
+      "analyticsBlocked": [],
+      "unexpectedBlocked": [],
+      "staticRequests": 757
+    },
+    {
+      "engine": "webkit",
+      "level": "hard",
+      "analyticsBlocked": [],
+      "unexpectedBlocked": [],
+      "staticRequests": 212
+    }
+  ]
+}

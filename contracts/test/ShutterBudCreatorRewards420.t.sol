@@ -9,6 +9,17 @@ import "../src/town/TownRewardsAdapter420.sol";
 import "./BongGogglesRewardsIntegration420.t.sol";
 import "./RewardsCrossDappHardening420.t.sol";
 interface VmSB10 {function warp(uint256) external;function deal(address,uint256) external;function prank(address) external;function expectRevert() external;}
+contract SB19ReentrantBeneficiary {
+    RewardDistributor420 public immutable distributor;
+    bytes32 public rewardId;
+    bool public reentrySucceeded;
+    constructor(RewardDistributor420 d){distributor=d;}
+    function claim(bytes32 id) external {rewardId=id;distributor.claim(id,address(this));}
+    receive() external payable{
+        (bool ok,)=address(distributor).call(abi.encodeCall(distributor.claim,(rewardId,address(this))));
+        reentrySucceeded=ok;
+    }
+}
 contract ShutterBudCreatorRewards420Test {
     VmSB10 constant vm=VmSB10(address(uint160(uint256(keccak256("hevm cheat code")))));
     CapabilityRegistry420 caps;RewardAuthorization420 auth;ContributionRegistry420 registry;RewardCampaignRegistry420 campaigns;
@@ -152,6 +163,17 @@ contract ShutterBudCreatorRewards420Test {
         bytes32 id=keccak256("earned");_photo(id,keccak256("earned fp"),USER);(,bytes32 reward)=_submit(id);
         gate.setPaused(true);vm.prank(USER);gate.setConsent(OriginalWorkIds420.SB,false);
         uint256 prior=USER.balance;vm.prank(USER);distributor.claim(reward,USER);require(USER.balance-prior==0.001 ether);
+    }
+    function testSB19ReentrantBeneficiaryCannotDrainReservedFunds() public {
+        SB19ReentrantBeneficiary receiver=new SB19ReentrantBeneficiary(distributor);
+        vm.prank(address(receiver));gate.setConsent(OriginalWorkIds420.SB,true);
+        bytes32 id=keccak256("SB19 callback source");
+        _photo(id,keccak256("SB19 callback fingerprint"),address(receiver));
+        (,bytes32 reward)=_submit(id);
+        receiver.claim(reward);
+        require(!receiver.reentrySucceeded()&&address(receiver).balance==0.001 ether);
+        require(pool.reserved(campaign)==0&&pool.funded(campaign)==0.049 ether);
+        require(distributor.reward(reward).state==RewardDistributor420.RewardState.PAID);
     }
     function testSB19RejectedReviewAndDuplicateAccrualPreserveLiability() public {
         bytes32 id=keccak256("SB19 reviewed source");bytes32 fp=keccak256("SB19 fingerprint");

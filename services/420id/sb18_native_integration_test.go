@@ -103,6 +103,15 @@ func TestSB18ActualNativeSessionUploadAndPush(t *testing.T){
  imageData:=image.NewRGBA(image.Rect(0,0,640,480));r:=rand.New(rand.NewSource(18));_,_=r.Read(imageData.Pix)
  for i:=3;i<len(imageData.Pix);i+=4{imageData.Pix[i]=255}
  var photo bytes.Buffer;if e=png.Encode(&photo,imageData);e!=nil{t.Fatal(e)};if photo.Len()<=524288{t.Fatal("fixture needs multiple chunks")}
+ // Malformed bytes with a correct digest must still fail decoder validation.
+ malicious:=[]byte("<svg onload=alert(1)>not a PNG</svg>")
+ mid,_:=newID();mu,_:=newID();mp:="/api/v1/visual/uploads/"+mu
+ want(js("POST","/api/v1/visual/commands",a,map[string]any{"action":"create","id":mid,"kind":"exposure","audience":"private"}),200)
+ want(js("POST","/api/v1/visual/commands",a,map[string]any{"action":"upload","id":mu,"visual":mid,"slot":1,"mime":"image/png","total":len(malicious),"sha256":fmt.Sprintf("%x",sha256.Sum256(malicious)),"alt":"Invalid fixture","captions":""}),200)
+ req=httptest.NewRequest("PUT",sb.Origin+mp,bytes.NewReader(malicious));req.AddCookie(a);req.Header.Set("Origin",sb.Origin);req.Header.Set("Content-Type","application/octet-stream");req.Header.Add("Upload-Offset","0");req.Header.Add("Upload-Offset","1");denied=httptest.NewRecorder();h.ServeHTTP(denied,req);want(denied,400)
+ want(call("PUT",mp,a,malicious,"application/octet-stream","0"),200)
+ want(call("POST",mp+"/finish",a,nil,"",""),400)
+ want(call("GET","/api/v1/visual/items/"+mid+"/media/1",a,nil,"",""),404)
  photoID:=transfer(photo.Bytes(),"image/png","exposure","")
  want(call("GET","/api/v1/visual/items/"+photoID+"/mobile/1",a,nil,"",""),404)
  dir:=t.TempDir();if e=os.Chmod(dir,0700);e!=nil{t.Fatal(e)}

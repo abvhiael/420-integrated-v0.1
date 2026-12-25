@@ -1,0 +1,60 @@
+name: SB-20 actual concurrent media publishing and read load
+on:
+  push:
+    branches: ['feature/shutterbud-sb20']
+    paths: ['.github/workflows/sb20-media-load.yml']
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Exact source and disposable databases
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-media-load"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+      - name: Actual concurrent image upload, publish, feed, engagement and readback
+        run: |
+          set -euo pipefail
+          go test -race -tags sb20_integration -count=1 -v -timeout 8m ./services/shutterbud -run '^TestSB20ActualConcurrentMediaPublication$' | tee "$RUNNER_TEMP/sb20-media-load/recovery.txt"
+          grep -q -- '--- PASS: TestSB20ActualConcurrentMediaPublication' "$RUNNER_TEMP/sb20-media-load/recovery.txt"
+      - if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-media-load"; mkdir -p "$d"
+          (cd "$d" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb20-media-load
+          path: ${{ runner.temp }}/sb20-media-load
+          if-no-files-found: error

@@ -18,4 +18,4 @@ Push requires account consent, OS permission and provisioned FCM/APNs configurat
 
 ## Status
 
-Source implementation is in progress toward SB-18 repository qualification. Successful CI results, reproducible artifacts and permanent evidence must be established before declaring SB-18 closed. No production release is enabled.
+All three scoped repository qualification workflows passed against `f32e92030a11cc67e97365897829246732143572`. Permanent evidence: [qualification/sb18](../../qualification/sb18/), three ZIPs, 28 internal checksums and 18 independently verified Git objects, run 51703783869. SB-18 closes upon verified owner-authorized integration; SB-19 is next. No production release is enabled.

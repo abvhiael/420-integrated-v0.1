@@ -1,0 +1,45 @@
+name: SB-17 actual finalized receipt projection
+on:
+  push:
+    branches: ['feature/shutterbud-sb17']
+    paths: ['.github/workflows/sb17-receipt-projection.yml']
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Actual finalized receipt and Indexer/Explorer recovery
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb17-registry"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          export SB17_ANVIL_RPC=http://127.0.0.1:8545
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$d/anvil.txt" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do cast chain-id --rpc-url "$SB17_ANVIL_RPC" && break; sleep 1; done
+          export SB17_REGISTRY_ROOT="$RUNNER_TEMP/sb17-catalogue"
+          export SB17_DEPLOYMENT="$d/deployment.json"
+          python3 shutterbud/integrations/sb17_registry_fixture.py > "$SB17_DEPLOYMENT"
+          go test -race -tags sb17_registry -count=1 -v -timeout 8m ./services/shutterbud -run '^TestSB17ActualFinalizedReceiptProjection$' | tee "$d/catalogue.txt"
+      - name: Hash evidence
+        if: always()
+        run: |
+          d="$RUNNER_TEMP/sb17-registry"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb17-receipt-projection
+          path: ${{ runner.temp }}/sb17-registry

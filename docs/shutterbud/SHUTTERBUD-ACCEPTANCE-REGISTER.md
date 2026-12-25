@@ -318,16 +318,18 @@ Limits: deterministic spam and impersonation heuristics, positive adult admissio
 
 ## SB-17 — Ecosystem integrations and application registration
 
-Implementation in progress on `feature/shutterbud-sb17`. Initial candidate `e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d`, workflow run 51666049894: compile gate passed; actual integration jobs not yet established as passing. Follow-up `900350b8761832eda265d313b243a2fa6a1fd3d7` replaces Messenger participant database access; `82d431fb7e36ba15e333045cc7450affdd4eb7da` adds AppStore metadata and actual Identity denial fixtures. These changes postdate initial candidate and require scoped qualification.
+Repository implementation on `feature/shutterbud-sb17`. Initial candidate `e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d`, run 51666049894: compile, shares, studio and sponsored passed; Registry/AppStore discovery and live evidence preparation failed. Corrective run 51666984636 (candidate `7b0ea23c9134e9e56592133738c64cbb2aab38ce`) passed the actual Registry/AppStore recovery and scoped Identity/share tests. Live corrective run 51667066945 (candidate `d4fa1ae97cf783b0dd370381079f0cfd16d8aa3d`) passed actual local Media/Pay/Chromium. The original failures are retained and are not represented as successes.
+
+Permanent original/corrective archive: [inventory](../../qualification/sb17/inventory.json), nine original ZIPs, 33 internal checksums, 54 archived objects independently verified against fetched repository bytes by run 51693524633, job 159797500155, archive commit `6160931bb79f1f13eea2246f72f02ae00a9d72b2`. Archive-only failure 51668430295 (raw ANSI log download) and publication race 51693337496 were corrected without repeating application tests.
 
 | Acceptance boundary | Disposition |
 |---|---|
-| SB17-A — owner-consented reciprocal SmokeSignals and BongGoggles references | Implemented; actual cross-provider qualification outstanding |
-| SB17-B — authorized BnB/Travel/DOOBr/LIFTd photography | Source-owned signed grants implemented; actual local source test running on initial candidate |
-| SB17-C — Identity/Wallet/Pay/Attention/Cannaseur and Messenger directory | Service clients and confidential Identity routes implemented; economic tests running; Messenger follow-up outstanding |
-| SB17-D — Media/Storage/Notifications/Mail/Trust/Reputation/Arbitration | Existing qualified interfaces retained; exact dependency review outstanding |
-| SB17-E — Search/Analytics privacy and recovery | Projection implementations and controlled source fixture; qualification running |
-| SB17-F — Registry/AppStore/Indexer/Explorer | Immutable descriptor and unsigned proposal, finalized canonical checks and independent projections implemented; local registry job running; exact final candidate and actual receipt verification outstanding |
-| SB17-G — service identity, outage isolation, durable recovery | New scoped fixtures; not accepted until successful logs and permanent evidence verified |
+| SB17-A — owner-consented reciprocal SmokeSignals and BongGoggles references | Actual reciprocal SmokeSignals TLS integration passed run 51693826280 job 159798517311; actual earned BongGoggles achievement and ShutterBud consumer passed run 51694013399 job 159799155029. Supplemental permanent archival in progress. |
+| SB17-B — authorized BnB/Travel/DOOBr/LIFTd photography | Local real source handler instances and signed grants qualified by original shares and corrective shares. Source operator rights and actual deployed provider provisioning remain operational gates. |
+| SB17-C — Identity/Wallet/Pay/Attention/Cannaseur and Messenger directory | Actual directory/Wallet binding and studio/sponsored/live local integration passed original/corrective scope; actual Python Messenger consumer against TLS Identity and active/revoked wallet links passed run 51693431493 job 159797190508. Intervening main Pay contract changes require exact dependency reconciliation. |
+| SB17-D — Media/Storage/Notifications/Mail/Trust/Reputation/Arbitration | Existing qualified interfaces retained; actual local live Media/Pay passed. Exact dependency review and integration reconciliation remain required. |
+| SB17-E — Search/Analytics privacy and recovery | Actual search grant, revocation, scoped authorization and small cohort suppression passed corrective shares. Dedicated positive analytics cohort/rounding qualification initiated (51694514103); result and archival pending. |
+| SB17-F — Registry/AppStore/Indexer/Explorer | Unsigned governance preparation and actual canonical registration/AppStore recovery passed; dedicated actual finalized receipt and persisted Indexer/Explorer TLS recovery qualification initiated (51694452698); result and archival pending. |
+| SB17-G — service identity, outage isolation, durable recovery | Actual scoped grants, app restart, revocation, AppStore outage/recovery, Messenger authorization and reciprocal consumers passed. Final integration evidence reconciliation pending. |
 
-No production registration, source consent admission, provider deployment, new Wallet authority, or financial activation. No acceptance closure or merger is asserted. See [SB-17 implementation specification](SB-17-ECOSYSTEM.md).
+Integration preflight 51694563643 checks actual merge delta and CI trigger impact. No production registration, source consent admission, provider deployment, new Wallet authority or financial activation. No acceptance closure or merger is asserted before final evidence and authorized integration. See [SB-17 implementation specification](SB-17-ECOSYSTEM.md).

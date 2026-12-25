@@ -360,41 +360,47 @@ permissions:
   actions: read
 
 jobs:
+  hsm-r09-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r09-merchant-operations') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R09:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r09-closeout-scope.yml
   sb17-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))
+    needs: [hsm-r09-scope]
+    if: always() && !cancelled() && (needs.hsm-r09-scope.result == 'skipped' || (needs.hsm-r09-scope.result == 'success' && needs.hsm-r09-scope.outputs.isolated != 'true')) && (((github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))))
     permissions:
       contents: read
     uses: ./.github/workflows/sb17-closeout-scope.yml
   hsm-r04-scope:
-    needs: [sb17-scope]
-    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    needs: [sb17-scope, hsm-r09-scope]
+    if: always() && !cancelled() && (needs.hsm-r09-scope.result == 'skipped' || (needs.hsm-r09-scope.result == 'success' && needs.hsm-r09-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r04-payment') || (github.event_name == 'push' && github.ref == 'refs/heads/main')))
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r04-closeout-scope.yml
   hsm-r03-scope:
-    needs: [sb17-scope]
-    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main')))
+    needs: [sb17-scope, hsm-r09-scope]
+    if: always() && !cancelled() && (needs.hsm-r09-scope.result == 'skipped' || (needs.hsm-r09-scope.result == 'success' && needs.hsm-r09-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r03-market') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hsm-r03-market' || github.ref == 'refs/heads/main'))))
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r03-closeout-scope.yml
   hsm-r02-scope:
-    needs: [sb17-scope]
-    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority')
+    needs: [sb17-scope, hsm-r09-scope]
+    if: always() && !cancelled() && (needs.hsm-r09-scope.result == 'skipped' || (needs.hsm-r09-scope.result == 'success' && needs.hsm-r09-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled() && (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r02-authority'))
     permissions:
       contents: read
       actions: read
     uses: ./.github/workflows/hsm-r02-closeout-scope.yml
   content-scope:
-    needs: [hsm-r02-scope, hsm-r03-scope, hsm-r04-scope, sb17-scope]
-    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r02-scope.outputs.isolated != 'true'))
+    needs: [hsm-r02-scope, hsm-r03-scope, hsm-r04-scope, sb17-scope, hsm-r09-scope]
+    if: always() && !cancelled() && (needs.hsm-r09-scope.result == 'skipped' || (needs.hsm-r09-scope.result == 'success' && needs.hsm-r09-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always() && !failure() && !cancelled() && needs.hsm-r04-scope.outputs.isolated != 'true' && (always() && !failure() && !cancelled() && needs.hsm-r03-scope.outputs.isolated != 'true' && needs.hsm-r02-scope.outputs.isolated != 'true')))
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '353734404'
   scope:
-    needs: content-scope
-    if: needs.content-scope.outputs.required != 'false'
+    needs: [content-scope, hsm-r09-scope]
+    if: always() && !cancelled() && (needs.hsm-r09-scope.result == 'skipped' || (needs.hsm-r09-scope.result == 'success' && needs.hsm-r09-scope.outputs.isolated != 'true')) && (needs.content-scope.result == 'success' && (needs.content-scope.outputs.required != 'false'))
     runs-on: ubuntu-latest
     outputs:
       recovery: ${{ steps.paths.outputs.recovery }}
@@ -437,8 +443,8 @@ jobs:
           print(json.dumps({'recovery_only':recovery,'changed_paths':files},indent=2))
           PY_SCOPE
   qualify:
-    needs: [content-scope, scope]
-    if: needs.content-scope.outputs.required != 'false' && (needs.scope.outputs.recovery != 'true')
+    needs: [content-scope, scope, hsm-r09-scope]
+    if: always() && !cancelled() && (needs.hsm-r09-scope.result == 'skipped' || (needs.hsm-r09-scope.result == 'success' && needs.hsm-r09-scope.outputs.isolated != 'true')) && (needs.content-scope.result == 'success' && needs.scope.result == 'success' && (needs.content-scope.outputs.required != 'false' && (needs.scope.outputs.recovery != 'true')))
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -874,8 +880,8 @@ jobs:
           retention-days: 14
 
   stake-recovery:
-    needs: [content-scope, scope]
-    if: needs.content-scope.outputs.required != 'false' && (needs.scope.outputs.recovery == 'true' && needs.scope.outputs.accounting != 'true' && needs.scope.outputs.qualified_tree != 'true')
+    needs: [content-scope, scope, hsm-r09-scope]
+    if: always() && !cancelled() && (needs.hsm-r09-scope.result == 'skipped' || (needs.hsm-r09-scope.result == 'success' && needs.hsm-r09-scope.outputs.isolated != 'true')) && (needs.content-scope.result == 'success' && needs.scope.result == 'success' && (needs.content-scope.outputs.required != 'false' && (needs.scope.outputs.recovery == 'true' && needs.scope.outputs.accounting != 'true' && needs.scope.outputs.qualified_tree != 'true')))
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -939,8 +945,8 @@ jobs:
           retention-days: 14
 
   stake-accounting:
-    needs: [content-scope, scope]
-    if: needs.content-scope.outputs.required != 'false' && (needs.scope.outputs.accounting == 'true' && needs.scope.outputs.qualified_tree != 'true')
+    needs: [content-scope, scope, hsm-r09-scope]
+    if: always() && !cancelled() && (needs.hsm-r09-scope.result == 'skipped' || (needs.hsm-r09-scope.result == 'success' && needs.hsm-r09-scope.outputs.isolated != 'true')) && (needs.content-scope.result == 'success' && needs.scope.result == 'success' && (needs.content-scope.outputs.required != 'false' && (needs.scope.outputs.accounting == 'true' && needs.scope.outputs.qualified_tree != 'true')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

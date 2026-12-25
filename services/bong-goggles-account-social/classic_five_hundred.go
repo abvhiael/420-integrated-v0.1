@@ -58,3 +58,7 @@ func(fhRules)Step(f RuleFrame,seat int,raw json.RawMessage,b *RuleBudget)(RuleFr
 }
 func(r fhRules)ValidateSubmitted(f RuleFrame,seat int,raw json.RawMessage,b *RuleBudget)error{_,e:=r.Step(f,seat,raw,b);return e}
 func isCanonicalFHModule(m RuleModule)bool{_,ok:=m.(fhRules);return ok}
+
+// A committed completed trick is held even across a server restart; the
+// database session updated_at is the authoritative presentation boundary.
+func fhCompletedTrickHold(f RuleFrame)bool{var s fh.State;return json.Unmarshal(f.Data,&s)==nil&&len(s.History)>0&&len(s.Trick)==0&&(s.Phase=="playing"||s.Phase=="hand-complete")}

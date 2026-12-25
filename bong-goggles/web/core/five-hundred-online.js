@@ -64,7 +64,7 @@ export function mountFHOnline(root){
  }
  function adopt(n){if(!acceptsFHSession(session,n,id))throw Error('Invalid or stale seat projection');if(session&&n.sequence===session.sequence)return;
   const prior=session?.privateView,v=n.privateView;
-  if(prior&&prior.dealNumber===v.dealNumber&&v.history.length>prior.history.length){held=v.history.at(-1);holdUntil=performance.now()+1050;}
+  if((prior&&prior.dealNumber===v.dealNumber&&v.history.length>prior.history.length)||(!prior&&v.history.length>0&&v.trick.length===0&&Date.now()-Date.parse(n.updatedAt)<1050)){held=v.history.at(-1);holdUntil=performance.now()+1050;}
   session=n;selected=[];bid='';nomination='';order=order.filter(x=>v.hand.includes(x));
  }
  async function refresh(){if(!live||busy)return;busy=true;controller=new AbortController();try{
@@ -82,7 +82,7 @@ export function mountFHOnline(root){
    const sig=JSON.stringify([viewer,rs.rooms.filter(x=>x.gameId==='500'),matches,room,friends,notice]);if(sig!==lastSignature&&!root.querySelector('dialog[open]')&&!root.contains(document.activeElement?.closest('select'))){lastSignature=sig;renderLobby(rs.rooms,matches,friends);}
   }
  }catch(e){if(live){if([401,403,404].includes(e.status)){session=null;room=null;root.innerHTML='<div class="fh-shell">'+header()+'<section class="fh-panel"><p data-notice>'+esc(e.message)+'</p></section>'+rules()+'</div>';}else status(e.message);}}finally{busy=false;controller=null;}}
- async function send(kind,fields={}){if(busy||pending||held||!session||session.status!=='active'||session.turnSeat!==session.viewerSeat)return;
+ async function send(kind,fields={}){if(pending||held||!session||session.status!=='active'||session.turnSeat!==session.viewerSeat)return;
   const request={requestId:crypto.randomUUID(),action:'move',expectedSequence:session.sequence+1,move:{kind,version:session.privateView.version,seat:session.viewerSeat,...fields}};setPending(request);lastSignature='';renderMatch();await refresh();}
  async function lobbyAct(action,seat){if(busy)return;busy=true;controller=new AbortController();try{
   if(action==='create'){const r=await post(rooms,{gameId:'500',seatCount:4,visibility:root.querySelector('#fh-visibility').value});location.assign(route+'?room='+r.room.id);return;}

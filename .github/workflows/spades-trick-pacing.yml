@@ -1,4 +1,4 @@
-name: Spades browser-only pacing recovery and qualified production publication
+name: Spades bidding fix and focused pacing qualification
 on:
   push:
     branches: [fix/spades-trick-pacing]
@@ -50,10 +50,21 @@ jobs:
           python3 -m zipfile -e ../../qualification/spades-pacing/original.zip ../../qualification/spades-pacing/original
           (cd ../../qualification/spades-pacing/original && sha256sum -c SHA256SUMS && test "$(find . -type f | wc -l)" -eq 5)
           test "$(cat ../../qualification/spades-pacing/original/source-sha.txt)" = e37782f2904ce7197e23bbe4a916ddf53f6b3e91
-          sha256sum -c ../../qualification/spades-pacing/original/SOURCE-SHA256SUMS
-          git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" diff --exit-code e37782f2904ce7197e23bbe4a916ddf53f6b3e91 HEAD -- bong-goggles/web cmd/bong-goggles-social packages/spadesdeck services/bong-goggles-account-social deployments/bong-goggles-spades
+          # Check historical evidence against historical source, not the corrected files.
+          while read -r hash file; do
+            git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" show "e37782f2904ce7197e23bbe4a916ddf53f6b3e91:bong-goggles/web/$file" | sha256sum | grep -Fx "$hash  -"
+          done < ../../qualification/spades-pacing/original/SOURCE-SHA256SUMS
+          git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" diff --exit-code e37782f2904ce7197e23bbe4a916ddf53f6b3e91 HEAD -- bong-goggles/web cmd/bong-goggles-social packages/spadesdeck services/bong-goggles-account-social deployments/bong-goggles-spades ':!bong-goggles/web/core/spades-local-ui.js' ':!bong-goggles/web/core/spades-local-sw.js' ':!bong-goggles/web/scripts/qualify-spades-pacing.mjs'
+          sha256sum core/spades-local-ui.js core/spades-tabletop.js core/spades-local-sw.js scripts/qualify-spades-pacing.mjs > ../../qualification/spades-pacing/CORRECTED-SOURCE-SHA256SUMS
+          mkdir -p ../../qualification/spades-pacing/failed-browser
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17815100639/zip" -o ../../qualification/spades-pacing/failed-browser.zip
+          echo '6627f4959c2acce348ee0f75ec8f77d2183530366480283a81bc022bdade772a  ../../qualification/spades-pacing/failed-browser.zip' | sha256sum -c -
+          python3 -m zipfile -e ../../qualification/spades-pacing/failed-browser.zip ../../qualification/spades-pacing/failed-browser
+          (cd ../../qualification/spades-pacing/failed-browser && sha256sum -c SHA256SUMS && test "$(find . -type f | wc -l)" -eq 12)
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17813528540/zip" -o ../../qualification/spades-pacing/failed-context.zip
+          echo 'df641343a6afb6e2f46afbbb534ec3701164832ba89c7e8ecc89c932d0cef73f  ../../qualification/spades-pacing/failed-context.zip' | sha256sum -c -
           git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" rev-parse HEAD > ../../qualification/spades-pacing/source-sha.txt
-          printf '%s\n' 'Original run 51694765200: regressions/build PASS; browser setup cancelled at dependency-download timeout; original artifact 17812438335 verified.' 'Corrective run 51697297962: container initialization PASS; Git repository context failed (129); browser tests skipped; empty evidence manifest artifact 17813528540, digest df641343a6afb6e2f46afbbb534ec3701164832ba89c7e8ecc89c932d0cef73f; not qualification evidence.' > ../../qualification/spades-pacing/PRIOR-RUNS.txt
+          printf '%s\n' 'Original run 51694765200: regressions/build PASS; browser setup cancelled at dependency-download timeout; original artifact 17812438335 verified.' 'Corrective run 51697297962: container initialization PASS; Git repository context failed (129); browser tests skipped; empty evidence manifest artifact 17813528540, digest df641343a6afb6e2f46afbbb534ec3701164832ba89c7e8ecc89c932d0cef73f; not qualification evidence.' 'Corrective run 51698736619: evidence recovery and browser fixture PASS; first human turn timed out; biddingView lacks tricks, and new play helper accessed active.tricks.length before checking command type. Corrected helper delegates bids immediately. Original 12-member failed-browser archive preserved.' > ../../qualification/spades-pacing/PRIOR-RUNS.txt
       - name: Reconstruct browser fixture only; no regression rerun
         id: fixture
         run: |
@@ -62,7 +73,7 @@ jobs:
           npm run build > ../../qualification/spades-pacing/fixture-build.log
           cmp core/spades-local-ui.js dist/core/spades-local-ui.js
           cmp core/spades-tabletop.js dist/core/spades-tabletop.js
-          cmp core/spades-local-sw.js dist/games/spades/play/sw.js
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";import {createHash} from "node:crypto";const h=createHash("sha256");for(const n of ["spades-ai.js","spades-ai-worker.js","spades-ai-runtime.js","spades-local-entry.js","spades-local-ui.js","spades-local.js","spades-local-page.html","spades-local-sw.js","spades-tabletop.js","spades-match.js","spades-deck.js","spades-bidding.js","spades-trick.js","spades-score.js","spades-settlement.js","spades-art.js","spades.css","spades-art.json"])h.update(await readFile("core/"+n));const expected=(await readFile("core/spades-local-sw.js","utf8")).replace("bonggoggles-spades-local-v1","bonggoggles-spades-local-"+h.digest("hex").slice(0,24));assert.equal(await readFile("dist/games/spades/play/sw.js","utf8"),expected);'
           npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
           node --input-type=module -e 'import {chromium,webkit} from "playwright";import {existsSync} from "node:fs";for(const b of [chromium,webkit]){if(!existsSync(b.executablePath()))throw Error("Pinned browser not installed: "+b.name());console.log(b.name()+" preinstalled");}'
       - name: Outstanding browser qualification only - full trick pacing and winner announcement
@@ -70,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/qualify-spades-pacing.mjs
-          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const r=JSON.parse(await readFile("../../qualification/spades-pacing/REPORT.json"));assert.equal(r.status,"PASS");assert.equal(r.results.length,3);for(const s of r.results){assert.equal(s.holds.length,13);assert.ok(s.minHoldMs>=980);assert.ok(s.minComputerPlayMs>=480);console.log(s.engine,s.level,"minHoldMs",s.minHoldMs,"minComputerPlayMs",s.minComputerPlayMs)}assert.deepEqual(r.unexpected,[]);'
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const r=JSON.parse(await readFile("../../qualification/spades-pacing/REPORT.json"));assert.equal(r.status,"PASS");assert.equal(r.results.length,3);for(const s of r.results){assert.equal(s.holds.length,13);assert.ok(s.minHoldMs>=995);assert.ok(s.minComputerPlayMs>=495);console.log(s.engine,s.level,"minHoldMs",s.minHoldMs,"minComputerPlayMs",s.minComputerPlayMs)}assert.deepEqual(r.unexpected,[]);'
       - name: Seal retained and corrective evidence even if prerequisites fail
         if: always()
         working-directory: ${{ github.workspace }}
@@ -119,7 +130,7 @@ jobs:
           grep -Fx 'Fixture: success' qualification/spades-pacing/EXECUTION-STATUS.txt
           grep -Fx 'Browser: success' qualification/spades-pacing/EXECUTION-STATUS.txt
           node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const r=JSON.parse(await readFile("qualification/spades-pacing/REPORT.json"));assert.equal(r.status,"PASS");assert.equal(r.results.length,3);'
-          (cd bong-goggles/web && sha256sum -c ../../qualification/spades-pacing/original/SOURCE-SHA256SUMS)
+          (cd bong-goggles/web && sha256sum -c ../../qualification/spades-pacing/CORRECTED-SOURCE-SHA256SUMS)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f qualification/spades-pacing
@@ -157,8 +168,8 @@ jobs:
           npm run build
           cmp core/spades-local-ui.js dist/core/spades-local-ui.js
           cmp core/spades-tabletop.js dist/core/spades-tabletop.js
-          cmp core/spades-local-sw.js dist/games/spades/play/sw.js
-          sha256sum -c ../../qualification/spades-pacing/original/SOURCE-SHA256SUMS
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";import {createHash} from "node:crypto";const h=createHash("sha256");for(const n of ["spades-ai.js","spades-ai-worker.js","spades-ai-runtime.js","spades-local-entry.js","spades-local-ui.js","spades-local.js","spades-local-page.html","spades-local-sw.js","spades-tabletop.js","spades-match.js","spades-deck.js","spades-bidding.js","spades-trick.js","spades-score.js","spades-settlement.js","spades-art.js","spades.css","spades-art.json"])h.update(await readFile("core/"+n));const expected=(await readFile("core/spades-local-sw.js","utf8")).replace("bonggoggles-spades-local-v1","bonggoggles-spades-local-"+h.digest("hex").slice(0,24));assert.equal(await readFile("dist/games/spades/play/sw.js","utf8"),expected);'
+          sha256sum -c ../../qualification/spades-pacing/CORRECTED-SOURCE-SHA256SUMS
           node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";assert.deepEqual(JSON.parse(await readFile("dist/runtime-config.json")),JSON.parse(await readFile("../../qualification/sp10-live/previous-runtime.json")),"Production runtime flags must remain unchanged");'
           (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > ../../qualification/sp10-live/package.sha256
       - name: Merge verified source into main and publish exact package

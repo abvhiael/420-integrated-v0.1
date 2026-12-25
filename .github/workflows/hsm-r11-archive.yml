@@ -23,6 +23,7 @@ jobs:
           set -euo pipefail
           python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
           git diff --exit-code d472bd2dff2845e207ee65886c4656b01847941d HEAD -- commerce/src commerce/web packages/420-sdk contracts notifications commerce/sql
+          python3 -m py_compile scripts/commerce/verify-hsm-r11-closeout.py
           python3 scripts/commerce/archive-hsm-r11.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

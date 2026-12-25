@@ -369,11 +369,13 @@
     {
       "id": "HSM-AUD-004",
       "severity": "HIGH",
-      "status": "CONFIRMED_SOURCE_EVOLUTION",
+      "status": "REMEDIATED_QUALIFIED",
       "description": "RefundManager merchant-funded payout and escrow unwind; Market now requires deliveredByPayment; integrate and qualify.",
       "owners": [
         "HSM-R05"
-      ]
+      ],
+      "qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
+      "evidence": "qualification/hsm-r05/"
     },
     {
       "id": "HSM-AUD-005",
@@ -440,7 +442,11 @@
       "owners": [
         "HSM-R05",
         "HSM-R10"
-      ]
+      ],
+      "hsm_r05_status": "REMEDIATED_QUALIFIED",
+      "hsm_r05_qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
+      "hsm_r05_evidence": "qualification/hsm-r05/",
+      "remaining_scope": "HSM-R10 analytics remains open; no unknown delivery treated as zero in qualified HSM-R05 refund path."
     },
     {
       "id": "HSM-AUD-012",
@@ -828,7 +834,156 @@
       "id": "HSM-R05",
       "title": "Refunds and cancellation recovery",
       "scope": "Integrate current merchant and governance funded transfers, request lifecycle, escrow unwind, tips, partial/full delivery, terminal orders, replay and concurrent accounting.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
+      "archive": "qualification/hsm-r05/",
+      "qualification": {
+        "contract_tests": 18,
+        "contract_fuzz_iterations": 200000,
+        "commerce_backend_tests": 51,
+        "abi_signatures": 23,
+        "abi_dependency_files": 34,
+        "browser_wallet_tests": 35,
+        "refund_browser": "PASS",
+        "supplemental_backend_tests": 10,
+        "supplemental_frontend_tests": 11,
+        "supplemental_browser_tests": 21,
+        "full_and_runtime_web_dependency_findings_moderate_high_critical": 0,
+        "backend_dependency_audit": "PASS",
+        "redacted_source_secret_scan": "PASS",
+        "records": [
+          {
+            "run": 51669117318,
+            "job": 159716786776,
+            "name": "refund-wallet-browser",
+            "head_sha": "7fc4ab16cdacda230815ddc71e49de0bc61a6559",
+            "artifact": 17802121317,
+            "sha256": "2f03e9973b1ad16ea088358db09980d1c6fcb535b4648047d9a95698ba94e248",
+            "conclusion": "failure",
+            "member_count": 2
+          },
+          {
+            "run": 51669117318,
+            "job": 159716787098,
+            "name": "refund-service",
+            "head_sha": "7fc4ab16cdacda230815ddc71e49de0bc61a6559",
+            "artifact": 17801553198,
+            "sha256": "5099b7e2174db4610bf22c29d3985b119f923cb90ceb2505dc14b3586a90f14e",
+            "conclusion": "failure",
+            "member_count": 2
+          },
+          {
+            "run": 51669117318,
+            "job": 159716787176,
+            "name": "refund-contract-abi",
+            "head_sha": "7fc4ab16cdacda230815ddc71e49de0bc61a6559",
+            "artifact": 17802415676,
+            "sha256": "97d382dfe9edf700ac6fba665d53b7a926cdd673d5533bc3bdb907ff9a963602",
+            "conclusion": "failure",
+            "member_count": 2
+          },
+          {
+            "run": 51693745060,
+            "job": 159798244601,
+            "name": "refund-contract-abi",
+            "head_sha": "17a1b0c90b76400770b9f1cc79a703377decc593",
+            "artifact": 17811238782,
+            "sha256": "76ec9c23b344b0544e631b7aa57e82dfd9013142262473b187722315c11243ce",
+            "conclusion": "failure",
+            "member_count": 2
+          },
+          {
+            "run": 51693745060,
+            "job": 159798244978,
+            "name": "refund-wallet-browser",
+            "head_sha": "17a1b0c90b76400770b9f1cc79a703377decc593",
+            "artifact": 17812635295,
+            "sha256": "32e1c85392a68ad3ef07570d7b2cdf7aede2dbc42efa9990e38c8e2e1630f2ce",
+            "conclusion": "failure",
+            "member_count": 2
+          },
+          {
+            "run": 51693745060,
+            "job": 159798245102,
+            "name": "refund-service",
+            "head_sha": "17a1b0c90b76400770b9f1cc79a703377decc593",
+            "artifact": 17812640321,
+            "sha256": "02b150baf859ff0480a1746997dac3fa5409a3f7d49a83651f17c59648d28a5e",
+            "conclusion": "success",
+            "member_count": 2
+          },
+          {
+            "run": 51695736931,
+            "job": 159804829175,
+            "name": "refund-web-dependency-security",
+            "head_sha": "1a181c4682e612e66ae0023909320f545ddaab35",
+            "artifact": 17813003034,
+            "sha256": "965ce50dc83cd169b8e60a254dfb4a227cdf3b049c58c1cfde094dea5852813f",
+            "conclusion": "failure",
+            "member_count": 4
+          },
+          {
+            "run": 51695736931,
+            "job": 159804829532,
+            "name": "refund-abi-corrective",
+            "head_sha": "1a181c4682e612e66ae0023909320f545ddaab35",
+            "artifact": 17812008433,
+            "sha256": "d15b531e262684515a9c60334ab037cb80dafb4ca3c642c6b186c51ca55ca34e",
+            "conclusion": "success",
+            "member_count": 4
+          },
+          {
+            "run": 51695736931,
+            "job": 159804829600,
+            "name": "refund-wallet-browser",
+            "head_sha": "1a181c4682e612e66ae0023909320f545ddaab35",
+            "artifact": 17813355774,
+            "sha256": "89cb56937227e5f0ac00d83993c5152762e5a9dd8b7de9397189020ed662de56",
+            "conclusion": "success",
+            "member_count": 2
+          },
+          {
+            "run": 51696662967,
+            "job": 159807889697,
+            "name": "dependency-corrective",
+            "head_sha": "2d83bea87b8e18cc0a5b9422bb33e12aa97b036f",
+            "qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
+            "artifact": 17813298943,
+            "sha256": "36a25b16e73682354b1e6a6c3c1e256202e718179a993b51c932196a3803d131",
+            "conclusion": "success",
+            "member_count": 8
+          },
+          {
+            "run": 51697133011,
+            "job": 159809462914,
+            "name": "affected-consumers",
+            "head_sha": "4020840e60bc2ddc513df87b9bcc406d76837c41",
+            "qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
+            "artifact": 17813182410,
+            "sha256": "12ce6e3883fc68b70529d95e2eb91946b8f32394728701ab28fdc42b0ba7bc51",
+            "conclusion": "success",
+            "member_count": 6
+          }
+        ],
+        "orchestration_failures": [
+          {
+            "run": 51696028792,
+            "job": 159805788441,
+            "conclusion": "failure",
+            "name": "archive",
+            "note": "Archive or lock-generator orchestration failure; no qualification credit."
+          },
+          {
+            "run": 51696284430,
+            "job": 159807262069,
+            "conclusion": "failure",
+            "name": "dependency-corrective",
+            "note": "Archive or lock-generator orchestration failure; no qualification credit."
+          }
+        ],
+        "archive_run": 51698064905
+      },
+      "closeout": "Effective only upon verified authorized merge. Local mocked Wallet/RPC and real HTTP/SQLite/SDK qualification; no live deployment or live settlement asserted. HSM-R10 analytics remains open."
     },
     {
       "id": "HSM-R06",

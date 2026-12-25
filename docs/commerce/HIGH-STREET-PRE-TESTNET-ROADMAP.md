@@ -1,6 +1,6 @@
 # High Street Market — pre-testnet remediation roadmap
 
-Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: HSM-R05 upon verified HSM-R04 merge.
+Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: HSM-R06 upon verified HSM-R05 merge.
 
 ## HSM-R01 — Baseline and historical evidence reconciliation
 
@@ -36,7 +36,7 @@ Acceptance: evidence-backed implementation, affected qualification only, exact S
 
 ## HSM-R05 — Refunds and cancellation recovery
 
-**Status:** OPEN.
+**Status:** CLOSED ON VERIFIED MERGE — qualified implementation c14b7c3710b60c6f2b28584e9156bb4f6bc08314. Permanent evidence: qualification/hsm-r05/. HSM-R10 analytics remains open.
 
 Integrate current merchant and governance funded transfers, request lifecycle, escrow unwind, tips, partial/full delivery, terminal orders, replay and concurrent accounting.
 

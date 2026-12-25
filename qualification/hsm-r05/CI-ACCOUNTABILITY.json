@@ -89,7 +89,45 @@
       "sha256": "89cb56937227e5f0ac00d83993c5152762e5a9dd8b7de9397189020ed662de56",
       "conclusion": "success",
       "member_count": 2
+    },
+    {
+      "run": 51696662967,
+      "job": 159807889697,
+      "name": "dependency-corrective",
+      "head_sha": "2d83bea87b8e18cc0a5b9422bb33e12aa97b036f",
+      "qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
+      "artifact": 17813298943,
+      "sha256": "36a25b16e73682354b1e6a6c3c1e256202e718179a993b51c932196a3803d131",
+      "conclusion": "success",
+      "member_count": 8
+    },
+    {
+      "run": 51697133011,
+      "job": 159809462914,
+      "name": "affected-consumers",
+      "head_sha": "4020840e60bc2ddc513df87b9bcc406d76837c41",
+      "qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
+      "artifact": 17813182410,
+      "sha256": "12ce6e3883fc68b70529d95e2eb91946b8f32394728701ab28fdc42b0ba7bc51",
+      "conclusion": "success",
+      "member_count": 6
     }
   ],
-  "scope": "Original and corrective completed HSM-R05 qualification only; no implementation tests executed by archive"
+  "scope": "Original and corrective HSM-R05 qualification, final patched dependency and affected consumer qualification; archive executes no implementation tests.",
+  "orchestration_failures": [
+    {
+      "run": 51696028792,
+      "job": 159805788441,
+      "conclusion": "failure",
+      "name": "archive",
+      "note": "Archive or lock-generator orchestration failure; no qualification credit."
+    },
+    {
+      "run": 51696284430,
+      "job": 159807262069,
+      "conclusion": "failure",
+      "name": "dependency-corrective",
+      "note": "Archive or lock-generator orchestration failure; no qualification credit."
+    }
+  ]
 }

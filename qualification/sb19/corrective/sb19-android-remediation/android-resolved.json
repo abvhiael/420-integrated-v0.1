@@ -1,0 +1,1658 @@
+[
+    {
+        "scope": "buildscript::",
+        "group": "androidx.databinding",
+        "name": "databinding-common",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "androidx.databinding",
+        "name": "databinding-compiler-common",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.application",
+        "name": "com.android.application.gradle.plugin",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.databinding",
+        "name": "baseLibrary",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.analytics-library",
+        "name": "crash",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.analytics-library",
+        "name": "protos",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.analytics-library",
+        "name": "shared",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.analytics-library",
+        "name": "tracker",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build.jetifier",
+        "name": "jetifier-core",
+        "version": "1.0.0-beta10"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build.jetifier",
+        "name": "jetifier-processor",
+        "version": "1.0.0-beta10"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "aapt2-proto",
+        "version": "8.7.3-12006047"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "aaptcompiler",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "apksig",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "apkzlib",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "builder-model",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "builder-test-api",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "builder",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "bundletool",
+        "version": "1.17.1"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "gradle-api",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "gradle-settings-api",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "gradle",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "manifest-merger",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.build",
+        "name": "transform-api",
+        "version": "2.0.0-deprecated-use-gradle-api"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.ddms",
+        "name": "ddmlib",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.layoutlib",
+        "name": "layoutlib-api",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.lint",
+        "name": "lint-model",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.lint",
+        "name": "lint-typedef-remover",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.utp",
+        "name": "android-device-provider-ddmlib-proto",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.utp",
+        "name": "android-device-provider-gradle-proto",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.utp",
+        "name": "android-device-provider-profile-proto",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.utp",
+        "name": "android-test-plugin-host-additional-test-output-proto",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.utp",
+        "name": "android-test-plugin-host-apk-installer-proto",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.utp",
+        "name": "android-test-plugin-host-coverage-proto",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.utp",
+        "name": "android-test-plugin-host-emulator-control-proto",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.utp",
+        "name": "android-test-plugin-host-logcat-proto",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.utp",
+        "name": "android-test-plugin-host-retention-proto",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools.utp",
+        "name": "android-test-plugin-result-listener-gradle-proto",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools",
+        "name": "annotations",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools",
+        "name": "common",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools",
+        "name": "dvlib",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools",
+        "name": "repository",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools",
+        "name": "sdk-common",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android.tools",
+        "name": "sdklib",
+        "version": "31.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android",
+        "name": "signflinger",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.android",
+        "name": "zipflinger",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.android",
+        "name": "annotations",
+        "version": "4.1.1.4"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.api.grpc",
+        "name": "proto-google-common-protos",
+        "version": "2.17.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.auto.value",
+        "name": "auto-value-annotations",
+        "version": "1.6.2"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.code.findbugs",
+        "name": "jsr305",
+        "version": "3.0.2"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.code.gson",
+        "name": "gson",
+        "version": "2.11.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.crypto.tink",
+        "name": "tink",
+        "version": "1.7.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.dagger",
+        "name": "dagger",
+        "version": "2.28.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.errorprone",
+        "name": "error_prone_annotations",
+        "version": "2.50.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.flatbuffers",
+        "name": "flatbuffers-java",
+        "version": "1.12.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.guava",
+        "name": "failureaccess",
+        "version": "1.0.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.guava",
+        "name": "guava",
+        "version": "33.7.2-jre"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.guava",
+        "name": "listenablefuture",
+        "version": "9999.0-empty-to-avoid-conflict-with-guava"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.j2objc",
+        "name": "j2objc-annotations",
+        "version": "3.1"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.jimfs",
+        "name": "jimfs",
+        "version": "1.1"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.protobuf",
+        "name": "protobuf-java-util",
+        "version": "3.25.5"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.protobuf",
+        "name": "protobuf-java",
+        "version": "3.25.5"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.google.testing.platform",
+        "name": "core-proto",
+        "version": "0.0.9-alpha02"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.googlecode.juniversalchardet",
+        "name": "juniversalchardet",
+        "version": "1.0.3"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.squareup",
+        "name": "javapoet",
+        "version": "1.10.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.squareup",
+        "name": "javawriter",
+        "version": "2.5.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.sun.activation",
+        "name": "javax.activation",
+        "version": "1.2.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.sun.istack",
+        "name": "istack-commons-runtime",
+        "version": "3.0.8"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "com.sun.xml.fastinfoset",
+        "name": "FastInfoset",
+        "version": "1.2.16"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "commons-codec",
+        "name": "commons-codec",
+        "version": "1.11"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "commons-io",
+        "name": "commons-io",
+        "version": "2.14.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "commons-logging",
+        "name": "commons-logging",
+        "version": "1.2"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.grpc",
+        "name": "grpc-api",
+        "version": "1.57.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.grpc",
+        "name": "grpc-context",
+        "version": "1.57.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.grpc",
+        "name": "grpc-core",
+        "version": "1.57.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.grpc",
+        "name": "grpc-netty",
+        "version": "1.57.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.grpc",
+        "name": "grpc-protobuf-lite",
+        "version": "1.57.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.grpc",
+        "name": "grpc-protobuf",
+        "version": "1.57.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.grpc",
+        "name": "grpc-stub",
+        "version": "1.57.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-buffer",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-codec-http2",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-codec-http",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-codec-socks",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-codec",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-common",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-handler-proxy",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-handler",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-resolver",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-transport-native-unix-common",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.netty",
+        "name": "netty-transport",
+        "version": "4.1.137.Final"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "io.perfmark",
+        "name": "perfmark-api",
+        "version": "0.26.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "jakarta.activation",
+        "name": "jakarta.activation-api",
+        "version": "1.2.1"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "jakarta.xml.bind",
+        "name": "jakarta.xml.bind-api",
+        "version": "2.3.2"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "javax.annotation",
+        "name": "javax.annotation-api",
+        "version": "1.3.2"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "javax.inject",
+        "name": "javax.inject",
+        "version": "1"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "net.java.dev.jna",
+        "name": "jna-platform",
+        "version": "5.6.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "net.java.dev.jna",
+        "name": "jna",
+        "version": "5.6.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "net.sf.jopt-simple",
+        "name": "jopt-simple",
+        "version": "4.9"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "net.sf.kxml",
+        "name": "kxml2",
+        "version": "2.3.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.apache.commons",
+        "name": "commons-compress",
+        "version": "1.26.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.apache.commons",
+        "name": "commons-lang3",
+        "version": "3.14.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.apache.httpcomponents",
+        "name": "httpclient",
+        "version": "4.5.14"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.apache.httpcomponents",
+        "name": "httpcore",
+        "version": "4.4.16"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.apache.httpcomponents",
+        "name": "httpmime",
+        "version": "4.5.6"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.bitbucket.b_c",
+        "name": "jose4j",
+        "version": "0.9.6"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.bouncycastle",
+        "name": "bcpkix-jdk18on",
+        "version": "1.85"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.bouncycastle",
+        "name": "bcprov-jdk18on",
+        "version": "1.85"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.bouncycastle",
+        "name": "bcutil-jdk18on",
+        "version": "1.85"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.checkerframework",
+        "name": "checker-qual",
+        "version": "2.5.8"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.codehaus.mojo",
+        "name": "animal-sniffer-annotations",
+        "version": "1.23"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.glassfish.jaxb",
+        "name": "jaxb-runtime",
+        "version": "2.3.2"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.glassfish.jaxb",
+        "name": "txw2",
+        "version": "2.3.2"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jdom",
+        "name": "jdom2",
+        "version": "2.0.6.1"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.intellij.deps",
+        "name": "trove4j",
+        "version": "1.0.20200330"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin.android",
+        "name": "org.jetbrains.kotlin.android.gradle.plugin",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "fus-statistics-gradle-plugin",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-build-statistics",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-build-tools-api",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-compiler-runner",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-daemon-client",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-gradle-plugin-annotations",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-gradle-plugin-api",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-gradle-plugin-idea-proto",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-gradle-plugin-idea",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-gradle-plugin",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-gradle-plugins-bom",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-klib-commonizer-api",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-native-utils",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-reflect",
+        "version": "1.9.23"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib-jdk7",
+        "version": "1.9.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib-jdk8",
+        "version": "1.9.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib",
+        "version": "1.9.23"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-tooling-core",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-util-io",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-util-klib-metadata",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-util-klib",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-core-jvm",
+        "version": "1.8.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jetbrains",
+        "name": "annotations",
+        "version": "13.0"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jspecify",
+        "name": "jspecify",
+        "version": "1.0.1"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.jvnet.staxex",
+        "name": "stax-ex",
+        "version": "1.8.1"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.ow2.asm",
+        "name": "asm-analysis",
+        "version": "9.6"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.ow2.asm",
+        "name": "asm-commons",
+        "version": "9.6"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.ow2.asm",
+        "name": "asm-tree",
+        "version": "9.6"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.ow2.asm",
+        "name": "asm-util",
+        "version": "9.6"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.ow2.asm",
+        "name": "asm",
+        "version": "9.6"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.slf4j",
+        "name": "slf4j-api",
+        "version": "1.7.30"
+    },
+    {
+        "scope": "buildscript::",
+        "group": "org.tensorflow",
+        "name": "tensorflow-lite-metadata",
+        "version": "0.1.0-rc2"
+    },
+    {
+        "scope": "plugin",
+        "group": "com.android.tools.build",
+        "name": "gradle",
+        "version": "8.7.3"
+    },
+    {
+        "scope": "plugin",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-gradle-plugin",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.activity",
+        "name": "activity",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.annotation",
+        "name": "annotation-experimental",
+        "version": "1.4.1"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.annotation",
+        "name": "annotation-jvm",
+        "version": "1.8.1"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.annotation",
+        "name": "annotation",
+        "version": "1.8.1"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.arch.core",
+        "name": "core-common",
+        "version": "2.2.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.arch.core",
+        "name": "core-runtime",
+        "version": "2.2.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.collection",
+        "name": "collection-jvm",
+        "version": "1.4.2"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.collection",
+        "name": "collection",
+        "version": "1.4.2"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.core",
+        "name": "core",
+        "version": "1.15.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.customview",
+        "name": "customview",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.fragment",
+        "name": "fragment",
+        "version": "1.1.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-common",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-livedata-core",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-livedata",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-runtime",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-viewmodel",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.loader",
+        "name": "loader",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.savedstate",
+        "name": "savedstate",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.startup",
+        "name": "startup-runtime",
+        "version": "1.1.1"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.versionedparcelable",
+        "name": "versionedparcelable",
+        "version": "1.1.1"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.viewpager",
+        "name": "viewpager",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.webkit",
+        "name": "webkit",
+        "version": "1.12.1"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.work",
+        "name": "work-runtime-ktx",
+        "version": "2.10.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "androidx.work",
+        "name": "work-runtime",
+        "version": "2.10.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.android.datatransport",
+        "name": "transport-api",
+        "version": "3.1.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.android.datatransport",
+        "name": "transport-backend-cct",
+        "version": "3.1.9"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.android.datatransport",
+        "name": "transport-runtime",
+        "version": "3.1.9"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.android.gms",
+        "name": "play-services-basement",
+        "version": "18.3.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.android.gms",
+        "name": "play-services-tasks",
+        "version": "18.1.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-annotations",
+        "version": "16.2.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-common-ktx",
+        "version": "21.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-common",
+        "version": "21.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-components",
+        "version": "18.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-datatransport",
+        "version": "18.2.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-encoders-json",
+        "version": "18.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-encoders-proto",
+        "version": "16.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-encoders",
+        "version": "17.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-iid-interop",
+        "version": "17.1.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-installations-interop",
+        "version": "17.1.1"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-installations",
+        "version": "17.2.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-measurement-connector",
+        "version": "19.0.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-messaging",
+        "version": "24.1.2"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "com.google.guava",
+        "name": "listenablefuture",
+        "version": "1.0"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "javax.inject",
+        "name": "javax.inject",
+        "version": "1"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib-common",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib-jdk7",
+        "version": "1.8.22"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib-jdk8",
+        "version": "1.8.22"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-android",
+        "version": "1.7.3"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-bom",
+        "version": "1.7.3"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-core-jvm",
+        "version": "1.7.3"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-core",
+        "version": "1.7.3"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-play-services",
+        "version": "1.7.3"
+    },
+    {
+        "scope": "releaseCompileClasspath",
+        "group": "org.jetbrains",
+        "name": "annotations",
+        "version": "23.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.activity",
+        "name": "activity",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.annotation",
+        "name": "annotation-experimental",
+        "version": "1.4.1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.annotation",
+        "name": "annotation-jvm",
+        "version": "1.8.1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.annotation",
+        "name": "annotation",
+        "version": "1.8.1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.arch.core",
+        "name": "core-common",
+        "version": "2.2.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.arch.core",
+        "name": "core-runtime",
+        "version": "2.2.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.collection",
+        "name": "collection-jvm",
+        "version": "1.4.2"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.collection",
+        "name": "collection",
+        "version": "1.4.2"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.concurrent",
+        "name": "concurrent-futures-ktx",
+        "version": "1.1.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.concurrent",
+        "name": "concurrent-futures",
+        "version": "1.1.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.core",
+        "name": "core",
+        "version": "1.15.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.customview",
+        "name": "customview",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.documentfile",
+        "name": "documentfile",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.fragment",
+        "name": "fragment",
+        "version": "1.1.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.interpolator",
+        "name": "interpolator",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.legacy",
+        "name": "legacy-support-core-utils",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-common",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-livedata-core",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-livedata",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-runtime",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-service",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.lifecycle",
+        "name": "lifecycle-viewmodel",
+        "version": "2.6.2"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.loader",
+        "name": "loader",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.localbroadcastmanager",
+        "name": "localbroadcastmanager",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.print",
+        "name": "print",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.profileinstaller",
+        "name": "profileinstaller",
+        "version": "1.3.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.room",
+        "name": "room-common",
+        "version": "2.6.1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.room",
+        "name": "room-ktx",
+        "version": "2.6.1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.room",
+        "name": "room-runtime",
+        "version": "2.6.1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.savedstate",
+        "name": "savedstate",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.sqlite",
+        "name": "sqlite-framework",
+        "version": "2.4.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.sqlite",
+        "name": "sqlite",
+        "version": "2.4.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.startup",
+        "name": "startup-runtime",
+        "version": "1.1.1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.tracing",
+        "name": "tracing-ktx",
+        "version": "1.2.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.tracing",
+        "name": "tracing",
+        "version": "1.2.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.versionedparcelable",
+        "name": "versionedparcelable",
+        "version": "1.1.1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.viewpager",
+        "name": "viewpager",
+        "version": "1.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.webkit",
+        "name": "webkit",
+        "version": "1.12.1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.work",
+        "name": "work-runtime-ktx",
+        "version": "2.10.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "androidx.work",
+        "name": "work-runtime",
+        "version": "2.10.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.android.datatransport",
+        "name": "transport-api",
+        "version": "3.1.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.android.datatransport",
+        "name": "transport-backend-cct",
+        "version": "3.1.9"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.android.datatransport",
+        "name": "transport-runtime",
+        "version": "3.1.9"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.android.gms",
+        "name": "play-services-base",
+        "version": "18.1.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.android.gms",
+        "name": "play-services-basement",
+        "version": "18.3.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.android.gms",
+        "name": "play-services-cloud-messaging",
+        "version": "17.2.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.android.gms",
+        "name": "play-services-stats",
+        "version": "17.0.2"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.android.gms",
+        "name": "play-services-tasks",
+        "version": "18.1.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.errorprone",
+        "name": "error_prone_annotations",
+        "version": "2.26.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-annotations",
+        "version": "16.2.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-common-ktx",
+        "version": "21.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-common",
+        "version": "21.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-components",
+        "version": "18.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-datatransport",
+        "version": "18.2.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-encoders-json",
+        "version": "18.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-encoders-proto",
+        "version": "16.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-encoders",
+        "version": "17.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-iid-interop",
+        "version": "17.1.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-installations-interop",
+        "version": "17.1.1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-installations",
+        "version": "17.2.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-measurement-connector",
+        "version": "19.0.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.firebase",
+        "name": "firebase-messaging",
+        "version": "24.1.2"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "com.google.guava",
+        "name": "listenablefuture",
+        "version": "1.0"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "javax.inject",
+        "name": "javax.inject",
+        "version": "1"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib-common",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib-jdk7",
+        "version": "1.8.22"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib-jdk8",
+        "version": "1.8.22"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "org.jetbrains.kotlin",
+        "name": "kotlin-stdlib",
+        "version": "2.4.20"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-android",
+        "version": "1.7.3"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-bom",
+        "version": "1.7.3"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-core-jvm",
+        "version": "1.7.3"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-core",
+        "version": "1.7.3"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "org.jetbrains.kotlinx",
+        "name": "kotlinx-coroutines-play-services",
+        "version": "1.7.3"
+    },
+    {
+        "scope": "releaseRuntimeClasspath",
+        "group": "org.jetbrains",
+        "name": "annotations",
+        "version": "23.0.0"
+    }
+]

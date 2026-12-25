@@ -1,0 +1,832 @@
+﻿2026-12-25T01:53:51.5468869Z Current runner version: '2.338.2'
+2026-12-25T01:53:51.5493530Z ##[group]Runner Image Provisioner
+2026-12-25T01:53:51.5494402Z Hosted Compute Agent
+2026-12-25T01:53:51.5495064Z Version: 20261111.635
+2026-12-25T01:53:51.5495781Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-25T01:53:51.5496495Z Build Date: 2026-11-11T01:49:01Z
+2026-12-25T01:53:51.5497289Z Worker ID: {cc841b86-40bb-4299-9b62-45fb69e1ed7d}
+2026-12-25T01:53:51.5498017Z Region: westus2
+2026-12-25T01:53:51.5498606Z Cloud: Azure
+2026-12-25T01:53:51.5499373Z ##[endgroup]
+2026-12-25T01:53:51.5500831Z ##[group]Operating System
+2026-12-25T01:53:51.5501617Z Ubuntu
+2026-12-25T01:53:51.5502138Z 24.04.5
+2026-12-25T01:53:51.5502675Z LTS
+2026-12-25T01:53:51.5503244Z ##[endgroup]
+2026-12-25T01:53:51.5503793Z ##[group]Runner Image
+2026-12-25T01:53:51.5504468Z Image: ubuntu-24.04
+2026-12-25T01:53:51.5505028Z Version: 20261129.29.1
+2026-12-25T01:53:51.5506327Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-25T01:53:51.5507851Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-25T01:53:51.5509464Z ##[endgroup]
+2026-12-25T01:53:51.5510564Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T01:53:51.5512775Z Contents: read
+2026-12-25T01:53:51.5513384Z Metadata: read
+2026-12-25T01:53:51.5514000Z ##[endgroup]
+2026-12-25T01:53:51.5516391Z Secret source: Actions
+2026-12-25T01:53:51.5517455Z Cache mode: write
+2026-12-25T01:53:51.5518182Z Prepare workflow directory
+2026-12-25T01:53:51.5877022Z Prepare all required actions
+2026-12-25T01:53:51.5977017Z Getting action download info
+2026-12-25T01:53:52.0804636Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-25T01:53:52.2256413Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-25T01:53:52.4638255Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-25T01:53:52.5423680Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-25T01:53:52.7622178Z Complete job name: static-contracts
+2026-12-25T01:53:52.8486552Z ##[group]Run actions/checkout@v4
+2026-12-25T01:53:52.8487453Z with:
+2026-12-25T01:53:52.8487904Z   persist-credentials: false
+2026-12-25T01:53:52.8488445Z   repository: abvhiael/420-integrated-v0.1
+2026-12-25T01:53:52.8492655Z   token: ***
+2026-12-25T01:53:52.8493083Z   ssh-strict: true
+2026-12-25T01:53:52.8493516Z   ssh-user: git
+2026-12-25T01:53:52.8493926Z   clean: true
+2026-12-25T01:53:52.8494369Z   sparse-checkout-cone-mode: true
+2026-12-25T01:53:52.8494882Z   fetch-depth: 1
+2026-12-25T01:53:52.8495297Z   fetch-tags: false
+2026-12-25T01:53:52.8495732Z   show-progress: true
+2026-12-25T01:53:52.8496176Z   lfs: false
+2026-12-25T01:53:52.8496583Z   submodules: false
+2026-12-25T01:53:52.8497026Z   set-safe-directory: true
+2026-12-25T01:53:52.8497535Z   allow-unsafe-pr-checkout: false
+2026-12-25T01:53:52.8498339Z ##[endgroup]
+2026-12-25T01:53:53.1287522Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-25T01:53:53.1289642Z ##[group]Getting Git version info
+2026-12-25T01:53:53.1290639Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T01:53:53.1291777Z [command]/usr/bin/git version
+2026-12-25T01:53:53.1420443Z git version 2.56.1
+2026-12-25T01:53:53.1454291Z ##[endgroup]
+2026-12-25T01:53:53.1461429Z Temporarily overriding HOME='/home/runner/work/_temp/02823c5a-0144-4bc7-9385-d9b22d7e2685' before making global git config changes
+2026-12-25T01:53:53.1463864Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T01:53:53.1466076Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T01:53:53.1517735Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T01:53:53.1523315Z ##[group]Initializing the repository
+2026-12-25T01:53:53.1527804Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T01:53:53.1662365Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T01:53:53.1663523Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T01:53:53.1664693Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T01:53:53.1665452Z hint: call:
+2026-12-25T01:53:53.1665853Z hint:
+2026-12-25T01:53:53.1666396Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T01:53:53.1667038Z hint:
+2026-12-25T01:53:53.1667642Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T01:53:53.1668617Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T01:53:53.1670071Z hint:
+2026-12-25T01:53:53.1670511Z hint: 	git branch -m <name>
+2026-12-25T01:53:53.1670994Z hint:
+2026-12-25T01:53:53.1671683Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T01:53:53.1678274Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-25T01:53:53.1714670Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T01:53:53.1761364Z ##[endgroup]
+2026-12-25T01:53:53.1762676Z ##[group]Disabling automatic garbage collection
+2026-12-25T01:53:53.1766134Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-25T01:53:53.1830591Z ##[endgroup]
+2026-12-25T01:53:53.1832769Z ##[group]Setting up auth
+2026-12-25T01:53:53.1834675Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T01:53:53.1862883Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T01:53:53.2304617Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T01:53:53.2354748Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T01:53:53.2597790Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T01:53:53.2642992Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T01:53:53.2882101Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T01:53:53.2930740Z ##[endgroup]
+2026-12-25T01:53:53.2931553Z ##[group]Fetching the repository
+2026-12-25T01:53:53.2944141Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9c45d5b4625c1e9c179d51047ae2113d63daf4cd:refs/remotes/origin/feature/shutterbud-sb19
+2026-12-25T01:55:06.7040938Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T01:55:06.7042682Z  * [new ref]           9c45d5b4625c1e9c179d51047ae2113d63daf4cd -> origin/feature/shutterbud-sb19
+2026-12-25T01:55:06.7045309Z ##[endgroup]
+2026-12-25T01:55:06.7046060Z ##[group]Determining the checkout info
+2026-12-25T01:55:06.7046902Z ##[endgroup]
+2026-12-25T01:55:06.7047380Z [command]/usr/bin/git sparse-checkout disable
+2026-12-25T01:55:06.7101156Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T01:55:06.7158050Z ##[group]Checking out the ref
+2026-12-25T01:55:06.7173700Z [command]/usr/bin/git checkout --progress --force -B feature/shutterbud-sb19 refs/remotes/origin/feature/shutterbud-sb19
+2026-12-25T01:55:07.7699911Z Updating files:  11% (2625/22589)
+2026-12-25T01:55:07.8152106Z Updating files:  12% (2711/22589)
+2026-12-25T01:55:07.9393766Z Updating files:  13% (2937/22589)
+2026-12-25T01:55:07.9691198Z Updating files:  14% (3163/22589)
+2026-12-25T01:55:08.0187418Z Updating files:  15% (3389/22589)
+2026-12-25T01:55:08.0609728Z Updating files:  16% (3615/22589)
+2026-12-25T01:55:08.0751424Z Updating files:  17% (3841/22589)
+2026-12-25T01:55:08.0883469Z Updating files:  18% (4067/22589)
+2026-12-25T01:55:08.1210937Z Updating files:  19% (4292/22589)
+2026-12-25T01:55:08.6272566Z Updating files:  20% (4518/22589)
+2026-12-25T01:55:08.7487521Z Updating files:  21% (4744/22589)
+2026-12-25T01:55:08.8315468Z Updating files:  21% (4775/22589)
+2026-12-25T01:55:09.3083541Z Updating files:  22% (4970/22589)
+2026-12-25T01:55:09.3832457Z Updating files:  23% (5196/22589)
+2026-12-25T01:55:09.3917792Z Updating files:  24% (5422/22589)
+2026-12-25T01:55:09.4014289Z Updating files:  25% (5648/22589)
+2026-12-25T01:55:09.4310029Z Updating files:  26% (5874/22589)
+2026-12-25T01:55:09.4452284Z Updating files:  27% (6100/22589)
+2026-12-25T01:55:09.4565697Z Updating files:  28% (6325/22589)
+2026-12-25T01:55:09.4701635Z Updating files:  29% (6551/22589)
+2026-12-25T01:55:09.4827682Z Updating files:  30% (6777/22589)
+2026-12-25T01:55:09.4954177Z Updating files:  31% (7003/22589)
+2026-12-25T01:55:09.5053467Z Updating files:  32% (7229/22589)
+2026-12-25T01:55:09.5188639Z Updating files:  33% (7455/22589)
+2026-12-25T01:55:09.5340505Z Updating files:  34% (7681/22589)
+2026-12-25T01:55:09.5828276Z Updating files:  35% (7907/22589)
+2026-12-25T01:55:09.5971436Z Updating files:  36% (8133/22589)
+2026-12-25T01:55:09.6120085Z Updating files:  37% (8358/22589)
+2026-12-25T01:55:09.6629875Z Updating files:  38% (8584/22589)
+2026-12-25T01:55:09.6809809Z Updating files:  39% (8810/22589)
+2026-12-25T01:55:09.6940387Z Updating files:  40% (9036/22589)
+2026-12-25T01:55:09.7079407Z Updating files:  41% (9262/22589)
+2026-12-25T01:55:09.7176781Z Updating files:  42% (9488/22589)
+2026-12-25T01:55:09.7282091Z Updating files:  43% (9714/22589)
+2026-12-25T01:55:09.7410938Z Updating files:  44% (9940/22589)
+2026-12-25T01:55:09.7450779Z Updating files:  44% (10110/22589)
+2026-12-25T01:55:10.2136218Z Updating files:  45% (10166/22589)
+2026-12-25T01:55:10.6549605Z Updating files:  46% (10391/22589)
+2026-12-25T01:55:10.6775631Z Updating files:  47% (10617/22589)
+2026-12-25T01:55:10.6922277Z Updating files:  48% (10843/22589)
+2026-12-25T01:55:10.7118526Z Updating files:  49% (11069/22589)
+2026-12-25T01:55:10.7800716Z Updating files:  50% (11295/22589)
+2026-12-25T01:55:10.7863743Z Updating files:  50% (11461/22589)
+2026-12-25T01:55:10.7996543Z Updating files:  51% (11521/22589)
+2026-12-25T01:55:10.8104377Z Updating files:  52% (11747/22589)
+2026-12-25T01:55:10.8277215Z Updating files:  53% (11973/22589)
+2026-12-25T01:55:10.8420093Z Updating files:  54% (12199/22589)
+2026-12-25T01:55:10.8561444Z Updating files:  55% (12424/22589)
+2026-12-25T01:55:10.8687932Z Updating files:  56% (12650/22589)
+2026-12-25T01:55:10.8889855Z Updating files:  57% (12876/22589)
+2026-12-25T01:55:10.9028495Z Updating files:  58% (13102/22589)
+2026-12-25T01:55:10.9217807Z Updating files:  59% (13328/22589)
+2026-12-25T01:55:10.9380457Z Updating files:  60% (13554/22589)
+2026-12-25T01:55:11.5374494Z Updating files:  61% (13780/22589)
+2026-12-25T01:55:11.5488470Z Updating files:  62% (14006/22589)
+2026-12-25T01:55:11.5971627Z Updating files:  63% (14232/22589)
+2026-12-25T01:55:11.6161554Z Updating files:  64% (14457/22589)
+2026-12-25T01:55:11.6675459Z Updating files:  65% (14683/22589)
+2026-12-25T01:55:11.6789508Z Updating files:  66% (14909/22589)
+2026-12-25T01:55:11.6902992Z Updating files:  67% (15135/22589)
+2026-12-25T01:55:11.7029972Z Updating files:  68% (15361/22589)
+2026-12-25T01:55:11.8108410Z Updating files:  69% (15587/22589)
+2026-12-25T01:55:11.8129926Z Updating files:  69% (15781/22589)
+2026-12-25T01:55:11.8275196Z Updating files:  70% (15813/22589)
+2026-12-25T01:55:11.8408450Z Updating files:  71% (16039/22589)
+2026-12-25T01:55:11.8902664Z Updating files:  72% (16265/22589)
+2026-12-25T01:55:11.9497663Z Updating files:  73% (16490/22589)
+2026-12-25T01:55:12.0070317Z Updating files:  74% (16716/22589)
+2026-12-25T01:55:12.0337628Z Updating files:  75% (16942/22589)
+2026-12-25T01:55:12.0629887Z Updating files:  76% (17168/22589)
+2026-12-25T01:55:12.1564981Z Updating files:  77% (17394/22589)
+2026-12-25T01:55:12.3351000Z Updating files:  78% (17620/22589)
+2026-12-25T01:55:12.3464043Z Updating files:  79% (17846/22589)
+2026-12-25T01:55:12.3577992Z Updating files:  80% (18072/22589)
+2026-12-25T01:55:12.4505325Z Updating files:  81% (18298/22589)
+2026-12-25T01:55:12.4634482Z Updating files:  82% (18523/22589)
+2026-12-25T01:55:12.4756666Z Updating files:  83% (18749/22589)
+2026-12-25T01:55:12.4889626Z Updating files:  84% (18975/22589)
+2026-12-25T01:55:12.5018278Z Updating files:  85% (19201/22589)
+2026-12-25T01:55:12.5146340Z Updating files:  86% (19427/22589)
+2026-12-25T01:55:12.5265674Z Updating files:  87% (19653/22589)
+2026-12-25T01:55:12.5404837Z Updating files:  88% (19879/22589)
+2026-12-25T01:55:12.5536703Z Updating files:  89% (20105/22589)
+2026-12-25T01:55:12.5723828Z Updating files:  90% (20331/22589)
+2026-12-25T01:55:12.5850930Z Updating files:  91% (20556/22589)
+2026-12-25T01:55:12.5980647Z Updating files:  92% (20782/22589)
+2026-12-25T01:55:12.6289972Z Updating files:  93% (21008/22589)
+2026-12-25T01:55:12.6488178Z Updating files:  94% (21234/22589)
+2026-12-25T01:55:12.6644695Z Updating files:  95% (21460/22589)
+2026-12-25T01:55:12.6787841Z Updating files:  96% (21686/22589)
+2026-12-25T01:55:12.6921704Z Updating files:  97% (21912/22589)
+2026-12-25T01:55:12.7354893Z Updating files:  98% (22138/22589)
+2026-12-25T01:55:12.7413621Z Updating files:  99% (22364/22589)
+2026-12-25T01:55:12.7690690Z Updating files:  99% (22469/22589)
+2026-12-25T01:55:12.7691507Z Updating files: 100% (22589/22589)
+2026-12-25T01:55:12.7691979Z Updating files: 100% (22589/22589), done.
+2026-12-25T01:55:12.9299185Z Switched to a new branch 'feature/shutterbud-sb19'
+2026-12-25T01:55:12.9301501Z branch 'feature/shutterbud-sb19' set up to track 'origin/feature/shutterbud-sb19'.
+2026-12-25T01:55:12.9737098Z ##[endgroup]
+2026-12-25T01:55:12.9800577Z [command]/usr/bin/git log -1 --format=%H
+2026-12-25T01:55:12.9836794Z 9c45d5b4625c1e9c179d51047ae2113d63daf4cd
+2026-12-25T01:55:12.9849501Z ##[group]Removing auth
+2026-12-25T01:55:12.9854259Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T01:55:12.9897996Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T01:55:13.0169977Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T01:55:13.0201590Z http.https://github.com/.extraheader
+2026-12-25T01:55:13.0209719Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T01:55:13.0252591Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T01:55:13.0523209Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T01:55:13.0562380Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T01:55:13.0824561Z ##[endgroup]
+2026-12-25T01:55:13.1075846Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-25T01:55:13.1076173Z with:
+2026-12-25T01:55:13.1076376Z   version: stable
+2026-12-25T01:55:13.1076572Z   network: ethereum
+2026-12-25T01:55:13.1076776Z   cache: true
+2026-12-25T01:55:13.1077082Z   cache-key: static-contracts-9c45d5b4625c1e9c179d51047ae2113d63daf4cd
+2026-12-25T01:55:13.1077479Z   cache-restore-keys: static-contracts-
+2026-12-25T01:55:13.1077738Z ##[endgroup]
+2026-12-25T01:55:13.2419269Z Installing Foundry (version: stable)
+2026-12-25T01:55:13.2422686Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-25T01:55:13.2971719Z Running foundryup installer...
+2026-12-25T01:55:13.5891638Z Running: foundryup 
+2026-12-25T01:55:17.4885040Z Added /home/runner/.foundry/bin to PATH
+2026-12-25T01:55:17.4886714Z Primary key: linux-foundry-chain-fork-static-contracts-9c45d5b4625c1e9c179d51047ae2113d63daf4cd
+2026-12-25T01:55:17.4893059Z Restore keys: linux-foundry-chain-fork-static-contracts-
+2026-12-25T01:55:17.7444830Z Cache not found
+2026-12-25T01:55:17.7445200Z Running: forge --version
+2026-12-25T01:55:17.7526698Z forge Version: 1.11.0
+2026-12-25T01:55:17.7527191Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T01:55:17.7527831Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T01:55:17.7528385Z Build Profile: build
+2026-12-25T01:55:17.7535298Z Running: cast --version
+2026-12-25T01:55:17.7652002Z cast Version: 1.11.0
+2026-12-25T01:55:17.7652454Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T01:55:17.7653067Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T01:55:17.7653437Z Build Profile: build
+2026-12-25T01:55:17.7662886Z Running: anvil --version
+2026-12-25T01:55:17.7714249Z anvil Version: 1.11.0
+2026-12-25T01:55:17.7714732Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T01:55:17.7715383Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T01:55:17.7715995Z Build Profile: build
+2026-12-25T01:55:17.7720226Z Running: chisel --version
+2026-12-25T01:55:17.7775084Z chisel Version: 1.11.0
+2026-12-25T01:55:17.7775556Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T01:55:17.7776105Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T01:55:17.7776432Z Build Profile: build
+2026-12-25T01:55:17.8397295Z ##[group]Run actions/setup-python@v5
+2026-12-25T01:55:17.8397584Z with:
+2026-12-25T01:55:17.8397774Z   python-version: 3.12
+2026-12-25T01:55:17.8397998Z   check-latest: false
+2026-12-25T01:55:17.8401022Z   token: ***
+2026-12-25T01:55:17.8401240Z   update-environment: true
+2026-12-25T01:55:17.8401483Z   allow-prereleases: false
+2026-12-25T01:55:17.8401737Z   freethreaded: false
+2026-12-25T01:55:17.8401946Z ##[endgroup]
+2026-12-25T01:55:17.9792109Z ##[group]Installed versions
+2026-12-25T01:55:17.9896405Z (node:3148) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T01:55:17.9897244Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T01:55:17.9898128Z Successfully set up CPython (3.12.16)
+2026-12-25T01:55:17.9898836Z ##[endgroup]
+2026-12-25T01:55:18.0070037Z ##[group]Run set -euo pipefail
+2026-12-25T01:55:18.0070436Z [36;1mset -euo pipefail[0m
+2026-12-25T01:55:18.0070767Z [36;1md="$RUNNER_TEMP/sb19-static"; mkdir -p "$d"[0m
+2026-12-25T01:55:18.0071124Z [36;1mgit rev-parse HEAD > "$d/source.txt"[0m
+2026-12-25T01:55:18.0071457Z [36;1mtest "$(cat "$d/source.txt")" = "$GITHUB_SHA"[0m
+2026-12-25T01:55:18.0071850Z [36;1mexport SB19_STATIC_ROOT="$RUNNER_TEMP/sb19-static-source"[0m
+2026-12-25T01:55:18.0072212Z [36;1mpython3 - <<'PY'[0m
+2026-12-25T01:55:18.0072480Z [36;1mimport os,re,pathlib,shutil[0m
+2026-12-25T01:55:18.0072785Z [36;1msrc=pathlib.Path("contracts").resolve()[0m
+2026-12-25T01:55:18.0073171Z [36;1mdst=pathlib.Path(os.environ["SB19_STATIC_ROOT"]);dst.mkdir()[0m
+2026-12-25T01:55:18.0073604Z [36;1mqueue=list((src/"src/shutterbud").glob("*.sol")); seen=set()[0m
+2026-12-25T01:55:18.0073942Z [36;1mwhile queue:[0m
+2026-12-25T01:55:18.0074161Z [36;1m    p=queue.pop().resolve()[0m
+2026-12-25T01:55:18.0074442Z [36;1m    if p in seen: continue[0m
+2026-12-25T01:55:18.0074686Z [36;1m    seen.add(p)[0m
+2026-12-25T01:55:18.0075119Z [36;1m    out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)[0m
+2026-12-25T01:55:18.0075758Z [36;1m    for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):[0m
+2026-12-25T01:55:18.0076203Z [36;1m        queue.append(p.parent/imp)[0m
+2026-12-25T01:55:18.0076949Z [36;1m(dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="empty-test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')[0m
+2026-12-25T01:55:18.0078255Z [36;1m(pathlib.Path(os.environ["RUNNER_TEMP"])/"sb19-static"/"source-inventory.txt").write_text("\n".join(sorted(str(p.relative_to(src)) for p in seen))+"\n")[0m
+2026-12-25T01:55:18.0078895Z [36;1mPY[0m
+2026-12-25T01:55:18.0079830Z [36;1mpython -m pip install --disable-pip-version-check slither-analyzer[0m
+2026-12-25T01:55:18.0080296Z [36;1mslither --version > "$d/slither-version.txt"[0m
+2026-12-25T01:55:18.0080944Z [36;1m(cd "$SB19_STATIC_ROOT" && slither . --compile-force-framework foundry --fail-high --json "$d/slither.json") 2>&1 | tee "$d/slither.txt"[0m
+2026-12-25T01:55:18.0148940Z shell: /usr/bin/bash -e {0}
+2026-12-25T01:55:18.0149656Z env:
+2026-12-25T01:55:18.0150186Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:18.0150959Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-25T01:55:18.0151755Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:18.0152403Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:18.0153080Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:18.0153857Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-25T01:55:18.0154579Z ##[endgroup]
+2026-12-25T01:55:18.8231104Z Collecting slither-analyzer
+2026-12-25T01:55:18.8842382Z   Downloading slither_analyzer-0.11.6-py3-none-any.whl.metadata (35 kB)
+2026-12-25T01:55:18.9150278Z Collecting crytic-compile<0.5.0,>=0.4.2 (from slither-analyzer)
+2026-12-25T01:55:18.9233155Z   Downloading crytic_compile-0.4.2-py3-none-any.whl.metadata (3.8 kB)
+2026-12-25T01:55:18.9452157Z Collecting eth-abi>=5.0.1 (from slither-analyzer)
+2026-12-25T01:55:18.9528012Z   Downloading eth_abi-6.0.0-py3-none-any.whl.metadata (2.4 kB)
+2026-12-25T01:55:18.9739730Z Collecting eth-typing>=5.0.0 (from slither-analyzer)
+2026-12-25T01:55:18.9813361Z   Downloading eth_typing-6.0.0-py3-none-any.whl.metadata (3.1 kB)
+2026-12-25T01:55:19.0080793Z Collecting eth-utils>=5.0.0 (from slither-analyzer)
+2026-12-25T01:55:19.0157054Z   Downloading eth_utils-6.0.0-py3-none-any.whl.metadata (5.6 kB)
+2026-12-25T01:55:19.0377487Z Collecting packaging (from slither-analyzer)
+2026-12-25T01:55:19.0449287Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-25T01:55:19.0627029Z Collecting prettytable>=3.10.2 (from slither-analyzer)
+2026-12-25T01:55:19.0709643Z   Downloading prettytable-3.19.0-py3-none-any.whl.metadata (37 kB)
+2026-12-25T01:55:19.1872385Z Collecting pycryptodome>=3.4.6 (from slither-analyzer)
+2026-12-25T01:55:19.1997486Z   Downloading pycryptodome-4.8.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+2026-12-25T01:55:19.2366301Z Collecting web3<8,>=7.10 (from slither-analyzer)
+2026-12-25T01:55:19.2446845Z   Downloading web3-7.16.0-py3-none-any.whl.metadata (5.6 kB)
+2026-12-25T01:55:19.3269768Z Collecting cbor2 (from crytic-compile<0.5.0,>=0.4.2->slither-analyzer)
+2026-12-25T01:55:19.3355560Z   Downloading cbor2-6.3.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.5 kB)
+2026-12-25T01:55:19.3520846Z Collecting solc-select>=1.0.4 (from crytic-compile<0.5.0,>=0.4.2->slither-analyzer)
+2026-12-25T01:55:19.3597884Z   Downloading solc_select-1.2.0-py3-none-any.whl.metadata (47 kB)
+2026-12-25T01:55:19.3893044Z Collecting eth-account>=0.13.6 (from web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:19.3969833Z   Downloading eth_account-0.14.0-py3-none-any.whl.metadata (2.4 kB)
+2026-12-25T01:55:19.4193883Z Collecting eth-hash>=0.5.1 (from eth-hash[pycryptodome]>=0.5.1->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:19.4290704Z   Downloading eth_hash-0.8.0-py3-none-any.whl.metadata (4.1 kB)
+2026-12-25T01:55:19.5131853Z Collecting hexbytes>=1.2.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:19.5205340Z   Downloading hexbytes-2.0.0-py3-none-any.whl.metadata (2.1 kB)
+2026-12-25T01:55:20.0146629Z Collecting aiohttp>=3.7.4.post0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.0229380Z   Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+2026-12-25T01:55:20.1389489Z Collecting pydantic>=2.4.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.1473634Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-25T01:55:20.1886928Z Collecting requests>=2.23.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.1957835Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-25T01:55:20.2196413Z Collecting typing-extensions>=4.0.1 (from web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.2268550Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-25T01:55:20.2579430Z Collecting types-requests>=2.0.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.2658014Z   Downloading types_requests-2.33.0.20261030-py3-none-any.whl.metadata (2.2 kB)
+2026-12-25T01:55:20.3944474Z Collecting websockets<16.0.0,>=10.0.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.4018208Z   Downloading websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+2026-12-25T01:55:20.4196342Z Collecting pyunormalize>=15.0.0 (from web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.4267679Z   Downloading pyunormalize-18.0.0-py3-none-any.whl.metadata (5.5 kB)
+2026-12-25T01:55:20.4478283Z Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.4560969Z   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+2026-12-25T01:55:20.4702685Z Collecting aiosignal>=1.4.0 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.4784080Z   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+2026-12-25T01:55:20.4961572Z Collecting attrs>=17.3.0 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.5033698Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-25T01:55:20.5673151Z Collecting frozenlist>=1.1.1 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.5752298Z   Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+2026-12-25T01:55:20.8416870Z Collecting multidict<8.0,>=4.5 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.8493819Z   Downloading multidict-7.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+2026-12-25T01:55:20.9191435Z Collecting propcache>=0.2.0 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:20.9267342Z   Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+2026-12-25T01:55:21.1837357Z Collecting yarl<2.0,>=1.25.1 (from aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:21.1912697Z   Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+2026-12-25T01:55:21.2267820Z Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp>=3.7.4.post0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:21.2340886Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-25T01:55:21.2673509Z Collecting parsimonious<0.11.0,>=0.10.0 (from eth-abi>=5.0.1->slither-analyzer)
+2026-12-25T01:55:21.2750473Z   Downloading parsimonious-0.10.0-py3-none-any.whl.metadata (25 kB)
+2026-12-25T01:55:21.7618625Z Collecting regex>=2022.3.15 (from parsimonious<0.11.0,>=0.10.0->eth-abi>=5.0.1->slither-analyzer)
+2026-12-25T01:55:21.7708348Z   Downloading regex-2026.12.23-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+2026-12-25T01:55:22.0772795Z Collecting bitarray>=2.4 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:22.0850973Z   Downloading bitarray-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (41 kB)
+2026-12-25T01:55:22.1051174Z Collecting eth-keyfile>=0.10 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:22.1123974Z   Downloading eth_keyfile-0.10.0-py3-none-any.whl.metadata (9.8 kB)
+2026-12-25T01:55:22.1306980Z Collecting eth-keys>=0.5 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:22.1377835Z   Downloading eth_keys-0.8.0-py3-none-any.whl.metadata (12 kB)
+2026-12-25T01:55:22.1542494Z Collecting eth-rlp>=3 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:22.1614487Z   Downloading eth_rlp-3.0.0-py3-none-any.whl.metadata (2.2 kB)
+2026-12-25T01:55:22.2444612Z Collecting rlp>=2 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:22.2516094Z   Downloading rlp-5.0.0-py3-none-any.whl.metadata (2.1 kB)
+2026-12-25T01:55:22.3243423Z Collecting ckzg>=2 (from eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:22.3322342Z   Downloading ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (887 bytes)
+2026-12-25T01:55:22.3427217Z Collecting pycryptodome>=3.4.6 (from slither-analyzer)
+2026-12-25T01:55:22.3499609Z   Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.4 kB)
+2026-12-25T01:55:22.3699733Z Collecting py_ecc>=5.2.0 (from eth-keyfile>=0.10->eth-account>=0.13.6->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:22.3771794Z   Downloading py_ecc-8.0.0-py3-none-any.whl.metadata (3.1 kB)
+2026-12-25T01:55:22.4533635Z Collecting cytoolz>=0.10.1 (from eth-utils>=5.0.0->slither-analyzer)
+2026-12-25T01:55:22.4628384Z   Downloading cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2026-12-25T01:55:22.4987514Z Collecting annotated-types>=0.6.0 (from pydantic>=2.4.0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:22.5077313Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-25T01:55:23.2760119Z Collecting pydantic-core==2.50.5 (from pydantic>=2.4.0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:23.2833468Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-25T01:55:23.3741860Z Collecting typing-inspection>=0.4.4 (from pydantic>=2.4.0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:23.3816729Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-25T01:55:23.4007877Z Collecting toolz>=0.8.0 (from cytoolz>=0.10.1->eth-utils>=5.0.0->slither-analyzer)
+2026-12-25T01:55:23.4078799Z   Downloading toolz-1.2.0-py3-none-any.whl.metadata (5.2 kB)
+2026-12-25T01:55:23.4500034Z Collecting wcwidth>=0.3.5 (from prettytable>=3.10.2->slither-analyzer)
+2026-12-25T01:55:23.4571522Z   Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+2026-12-25T01:55:23.6273841Z Collecting charset_normalizer<4,>=2 (from requests>=2.23.0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:23.6363909Z   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-25T01:55:23.8231066Z Collecting urllib3<3,>=1.26 (from requests>=2.23.0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:23.8305214Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-25T01:55:23.8532684Z Collecting certifi>=2023.5.7 (from requests>=2.23.0->web3<8,>=7.10->slither-analyzer)
+2026-12-25T01:55:23.8604750Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-25T01:55:23.8848216Z Downloading slither_analyzer-0.11.6-py3-none-any.whl (765 kB)
+2026-12-25T01:55:23.9409454Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 765.0/765.0 kB 15.6 MB/s  0:00:00
+2026-12-25T01:55:23.9482240Z Downloading crytic_compile-0.4.2-py3-none-any.whl (96 kB)
+2026-12-25T01:55:23.9600532Z Downloading web3-7.16.0-py3-none-any.whl (1.4 MB)
+2026-12-25T01:55:24.0197705Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 24.3 MB/s  0:00:00
+2026-12-25T01:55:24.0269907Z Downloading websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (182 kB)
+2026-12-25T01:55:24.0415815Z Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+2026-12-25T01:55:24.0922462Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 38.8 MB/s  0:00:00
+2026-12-25T01:55:24.0998825Z Downloading multidict-7.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (548 kB)
+2026-12-25T01:55:24.1127489Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 549.0/549.0 kB 36.9 MB/s  0:00:00
+2026-12-25T01:55:24.1198196Z Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+2026-12-25T01:55:24.1300660Z Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+2026-12-25T01:55:24.1401215Z Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+2026-12-25T01:55:24.1493986Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-25T01:55:24.1588276Z Downloading eth_abi-6.0.0-py3-none-any.whl (53 kB)
+2026-12-25T01:55:24.1681007Z Downloading parsimonious-0.10.0-py3-none-any.whl (48 kB)
+2026-12-25T01:55:24.1771392Z Downloading eth_account-0.14.0-py3-none-any.whl (586 kB)
+2026-12-25T01:55:24.1916278Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 586.3/586.3 kB 42.9 MB/s  0:00:00
+2026-12-25T01:55:24.1970248Z Downloading bitarray-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (410 kB)
+2026-12-25T01:55:24.2118305Z Downloading ckzg-2.1.8-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (176 kB)
+2026-12-25T01:55:24.2219687Z Downloading eth_hash-0.8.0-py3-none-any.whl (8.0 kB)
+2026-12-25T01:55:24.2328509Z Downloading pycryptodome-3.24.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-25T01:55:24.2674445Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 65.9 MB/s  0:00:00
+2026-12-25T01:55:24.2744367Z Downloading eth_keyfile-0.10.0-py3-none-any.whl (9.5 kB)
+2026-12-25T01:55:24.2833121Z Downloading eth_keys-0.8.0-py3-none-any.whl (20 kB)
+2026-12-25T01:55:24.2921659Z Downloading eth_rlp-3.0.0-py3-none-any.whl (15 kB)
+2026-12-25T01:55:24.3012377Z Downloading eth_typing-6.0.0-py3-none-any.whl (19 kB)
+2026-12-25T01:55:24.3214637Z Downloading eth_utils-6.0.0-py3-none-any.whl (102 kB)
+2026-12-25T01:55:24.3313380Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-25T01:55:24.3463464Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-25T01:55:24.3729659Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 85.4 MB/s  0:00:00
+2026-12-25T01:55:24.3799668Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-25T01:55:24.3892731Z Downloading cytoolz-1.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+2026-12-25T01:55:24.4199231Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 102.9 MB/s  0:00:00
+2026-12-25T01:55:24.4273299Z Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+2026-12-25T01:55:24.4371610Z Downloading hexbytes-2.0.0-py3-none-any.whl (18 kB)
+2026-12-25T01:55:24.4460757Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-25T01:55:24.4552012Z Downloading prettytable-3.19.0-py3-none-any.whl (37 kB)
+2026-12-25T01:55:24.4643919Z Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+2026-12-25T01:55:24.4740475Z Downloading py_ecc-8.0.0-py3-none-any.whl (47 kB)
+2026-12-25T01:55:24.4833326Z Downloading pyunormalize-18.0.0-py3-none-any.whl (78 kB)
+2026-12-25T01:55:24.4930293Z Downloading regex-2026.12.23-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (835 kB)
+2026-12-25T01:55:24.5031907Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 835.3/835.3 kB 79.5 MB/s  0:00:00
+2026-12-25T01:55:24.5106116Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-25T01:55:24.5203823Z Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-25T01:55:24.5304533Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-25T01:55:24.5406191Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-25T01:55:24.5503143Z Downloading rlp-5.0.0-py3-none-any.whl (19 kB)
+2026-12-25T01:55:24.5600948Z Downloading solc_select-1.2.0-py3-none-any.whl (36 kB)
+2026-12-25T01:55:24.5693594Z Downloading toolz-1.2.0-py3-none-any.whl (60 kB)
+2026-12-25T01:55:24.5787474Z Downloading types_requests-2.33.0.20261030-py3-none-any.whl (21 kB)
+2026-12-25T01:55:24.5877574Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-25T01:55:24.5971835Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-25T01:55:24.6060592Z Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+2026-12-25T01:55:24.6154113Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 827.3/827.3 kB 79.5 MB/s  0:00:00
+2026-12-25T01:55:24.6226622Z Downloading cbor2-6.3.0-cp312-cp312-manylinux_2_28_x86_64.whl (473 kB)
+2026-12-25T01:55:24.6338583Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-25T01:55:24.9224868Z Installing collected packages: ckzg, websockets, wcwidth, urllib3, typing-extensions, toolz, regex, pyunormalize, pycryptodome, propcache, packaging, multidict, idna, hexbytes, frozenlist, eth-hash, charset_normalizer, certifi, cbor2, bitarray, attrs, annotated-types, aiohappyeyeballs, yarl, typing-inspection, types-requests, requests, pydantic-core, prettytable, parsimonious, eth-typing, cytoolz, aiosignal, solc-select, pydantic, aiohttp, eth-utils, crytic-compile, rlp, py_ecc, eth-keys, eth-abi, eth-rlp, eth-keyfile, eth-account, web3, slither-analyzer
+2026-12-25T01:55:28.4826481Z 
+2026-12-25T01:55:28.4870027Z Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-types-0.8.0 attrs-26.1.0 bitarray-3.13.0 cbor2-6.3.0 certifi-2026.11.20 charset_normalizer-3.5.3 ckzg-2.1.8 crytic-compile-0.4.2 cytoolz-1.2.0 eth-abi-6.0.0 eth-account-0.14.0 eth-hash-0.8.0 eth-keyfile-0.10.0 eth-keys-0.8.0 eth-rlp-3.0.0 eth-typing-6.0.0 eth-utils-6.0.0 frozenlist-1.8.0 hexbytes-2.0.0 idna-3.22 multidict-7.3.0 packaging-26.4 parsimonious-0.10.0 prettytable-3.19.0 propcache-0.5.4 py_ecc-8.0.0 pycryptodome-3.24.1 pydantic-2.14.4 pydantic-core-2.50.5 pyunormalize-18.0.0 regex-2026.12.23 requests-2.34.2 rlp-5.0.0 slither-analyzer-0.11.6 solc-select-1.2.0 toolz-1.2.0 types-requests-2.33.0.20261030 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.1 wcwidth-0.9.6 web3-7.16.0 websockets-15.0.1 yarl-1.25.1
+2026-12-25T01:55:43.7932334Z 
+2026-12-25T01:55:43.7933037Z Detector: reentrancy-no-eth
+2026-12-25T01:55:43.7934462Z Reentrancy in ContributionRegistry420._publish(bytes32,bytes32,address,bytes32,bytes32,bool) (src/rewards/ContributionRegistry420.sol#78-114):
+2026-12-25T01:55:43.7936086Z 	External calls:
+2026-12-25T01:55:43.7937123Z 	- originalWork.admit(contributionId,appId,contributionType,msg.sender,beneficiary,contentHash,nonce) (src/rewards/ContributionRegistry420.sol#100)
+2026-12-25T01:55:43.7938271Z 	State variables written after the call(s):
+2026-12-25T01:55:43.7940535Z 	- _contributions[contributionId] = Contribution({appId:appId,contributionType:contributionType,publisher:msg.sender,beneficiary:beneficiary,contentHash:contentHash,nullifier:nullifier,createdAt:uint64(block.timestamp),exists:true}) (src/rewards/ContributionRegistry420.sol#102-111)
+2026-12-25T01:55:43.7942937Z 	ContributionRegistry420._contributions (src/rewards/ContributionRegistry420.sol#22) can be used in cross function reentrancies:
+2026-12-25T01:55:43.7944136Z 	- ContributionRegistry420._publish(bytes32,bytes32,address,bytes32,bytes32,bool) (src/rewards/ContributionRegistry420.sol#78-114)
+2026-12-25T01:55:43.7944970Z 	- ContributionRegistry420.contribution(bytes32) (src/rewards/ContributionRegistry420.sol#116-118)
+2026-12-25T01:55:43.7945835Z 	- nullifierUsed[nullifier] = true (src/rewards/ContributionRegistry420.sol#101)
+2026-12-25T01:55:43.7946558Z 	ContributionRegistry420.nullifierUsed (src/rewards/ContributionRegistry420.sol#23) can be used in cross function reentrancies:
+2026-12-25T01:55:43.7947464Z 	- ContributionRegistry420._publish(bytes32,bytes32,address,bytes32,bytes32,bool) (src/rewards/ContributionRegistry420.sol#78-114)
+2026-12-25T01:55:43.7948213Z 	- ContributionRegistry420.nullifierUsed (src/rewards/ContributionRegistry420.sol#23)
+2026-12-25T01:55:43.7948876Z Reentrancy in RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88):
+2026-12-25T01:55:43.7949616Z 	External calls:
+2026-12-25T01:55:43.7950067Z 	- admission.authorizeAccrual(contributionId,campaignId,amount) (src/rewards/RewardDistributor420.sol#79)
+2026-12-25T01:55:43.7950598Z 	State variables written after the call(s):
+2026-12-25T01:55:43.7951027Z 	- accruedByCampaign[campaignId] += amount (src/rewards/RewardDistributor420.sol#84)
+2026-12-25T01:55:43.7951759Z 	RewardDistributor420.accruedByCampaign (src/rewards/RewardDistributor420.sol#33) can be used in cross function reentrancies:
+2026-12-25T01:55:43.7952516Z 	- RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88)
+2026-12-25T01:55:43.7953118Z 	- RewardDistributor420.accruedByCampaign (src/rewards/RewardDistributor420.sol#33)
+2026-12-25T01:55:43.7953752Z 	- contributionConsumed[campaignId][contributionId] = true (src/rewards/RewardDistributor420.sol#82)
+2026-12-25T01:55:43.7954549Z 	RewardDistributor420.contributionConsumed (src/rewards/RewardDistributor420.sol#31) can be used in cross function reentrancies:
+2026-12-25T01:55:43.7955308Z 	- RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88)
+2026-12-25T01:55:43.7955914Z 	- RewardDistributor420.contributionConsumed (src/rewards/RewardDistributor420.sol#31)
+2026-12-25T01:55:43.7956627Z 	- earnedByCampaign[campaignId][contribution_.beneficiary] = previous + amount (src/rewards/RewardDistributor420.sol#83)
+2026-12-25T01:55:43.7957469Z 	RewardDistributor420.earnedByCampaign (src/rewards/RewardDistributor420.sol#32) can be used in cross function reentrancies:
+2026-12-25T01:55:43.7958212Z 	- RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88)
+2026-12-25T01:55:43.7959074Z 	- RewardDistributor420.earnedByCampaign (src/rewards/RewardDistributor420.sol#32)
+2026-12-25T01:55:43.7959760Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+2026-12-25T01:55:43.8095146Z 
+2026-12-25T01:55:43.8095537Z Detector: uninitialized-local
+2026-12-25T01:55:43.8096881Z OriginalWorkAdmission420._within(OriginalWorkAdmission420.Usage[],uint256).day (src/rewards/OriginalWorkAdmission420.sol#225) is a local variable never initialized
+2026-12-25T01:55:43.8098376Z OriginalWorkAdmission420._within(OriginalWorkAdmission420.Usage[],uint256).week (src/rewards/OriginalWorkAdmission420.sol#225) is a local variable never initialized
+2026-12-25T01:55:43.8100252Z OriginalWorkAdmission420._within(OriginalWorkAdmission420.Usage[],uint256).month (src/rewards/OriginalWorkAdmission420.sol#225) is a local variable never initialized
+2026-12-25T01:55:43.8101474Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+2026-12-25T01:55:43.8161318Z 
+2026-12-25T01:55:43.8161632Z Detector: unused-return
+2026-12-25T01:55:43.8163433Z AttentionProofRegistry420.commitProof(bytes32,address,uint64,uint64,bytes32,bytes32,bytes32,bytes32) (src/attention/AttentionProofRegistry420.sol#147-193) ignores return value by settlement.accrue(proofId) (src/attention/AttentionProofRegistry420.sol#192)
+2026-12-25T01:55:43.8165873Z AttentionProofRegistry420.observationEligible(bytes32,address,uint64) (src/attention/AttentionProofRegistry420.sol#197-202) ignores return value by (optedIn,None,changedAt) = consent.effectiveConsent(account,campaignId) (src/attention/AttentionProofRegistry420.sol#198)
+2026-12-25T01:55:43.8168406Z ShutterBudAttentionVerifier420.allowed(bytes32,address) (src/shutterbud/ShutterBudAttentionVerifier420.sol#57-65) ignores return value by (subject,None,enabled) = proofs.eligibility(id,account) (src/shutterbud/ShutterBudAttentionVerifier420.sol#61)
+2026-12-25T01:55:43.8170960Z ShutterBudAttentionVerifier420.ready(bytes32,address) (src/shutterbud/ShutterBudAttentionVerifier420.sol#66-75) ignores return value by (subject,None,None) = proofs.eligibility(id,account) (src/shutterbud/ShutterBudAttentionVerifier420.sol#69)
+2026-12-25T01:55:43.8173375Z ShutterBudAttentionVerifier420.commit(bytes32,address,bytes32,uint64,bytes32,bytes32,bytes32,uint64,uint64) (src/shutterbud/ShutterBudAttentionVerifier420.sol#79-99) ignores return value by (registered,None,None) = proofs.eligibility(id,account) (src/shutterbud/ShutterBudAttentionVerifier420.sol#82)
+2026-12-25T01:55:43.8174863Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+2026-12-25T01:55:43.8712621Z 
+2026-12-25T01:55:43.8712948Z Detector: calls-loop
+2026-12-25T01:55:43.8714398Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)
+2026-12-25T01:55:43.8715659Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8716049Z 		OriginalWorkAdmission420.sealHistory(bytes32)
+2026-12-25T01:55:43.8717298Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)
+2026-12-25T01:55:43.8718524Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8718894Z 		OriginalWorkAdmission420.sealHistory(bytes32)
+2026-12-25T01:55:43.8720392Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)
+2026-12-25T01:55:43.8721472Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8721889Z 		OriginalWorkAdmission420.approveCampaign(bytes32,uint256)
+2026-12-25T01:55:43.8723410Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)
+2026-12-25T01:55:43.8724612Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8724977Z 		OriginalWorkAdmission420.approveCampaign(bytes32,uint256)
+2026-12-25T01:55:43.8725905Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)
+2026-12-25T01:55:43.8726758Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8727077Z 		OriginalWorkAdmission420.canFund(bytes32,address,uint256)
+2026-12-25T01:55:43.8728086Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)
+2026-12-25T01:55:43.8729179Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8729495Z 		OriginalWorkAdmission420.canFund(bytes32,address,uint256)
+2026-12-25T01:55:43.8730415Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)
+2026-12-25T01:55:43.8731623Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8732140Z 		OriginalWorkAdmission420.canActivate(bytes32)
+2026-12-25T01:55:43.8733342Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)
+2026-12-25T01:55:43.8734487Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8734771Z 		OriginalWorkAdmission420.canActivate(bytes32)
+2026-12-25T01:55:43.8735659Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)
+2026-12-25T01:55:43.8736510Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8736919Z 		OriginalWorkAdmission420.recordReview(OriginalWorkAdmission420.Review,bytes32[])
+2026-12-25T01:55:43.8738037Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)
+2026-12-25T01:55:43.8739292Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8739728Z 		OriginalWorkAdmission420.recordReview(OriginalWorkAdmission420.Review,bytes32[])
+2026-12-25T01:55:43.8740760Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)
+2026-12-25T01:55:43.8741618Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8742059Z 		OriginalWorkAdmission420.admit(bytes32,bytes32,bytes32,address,address,bytes32,bytes32)
+2026-12-25T01:55:43.8743204Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)
+2026-12-25T01:55:43.8744151Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8744585Z 		OriginalWorkAdmission420.admit(bytes32,bytes32,bytes32,address,address,bytes32,bytes32)
+2026-12-25T01:55:43.8745623Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)
+2026-12-25T01:55:43.8746479Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8746830Z 		OriginalWorkAdmission420.eligible(bytes32,bytes32,address,uint256)
+2026-12-25T01:55:43.8748016Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)
+2026-12-25T01:55:43.8749078Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8749428Z 		OriginalWorkAdmission420.eligible(bytes32,bytes32,address,uint256)
+2026-12-25T01:55:43.8750390Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)
+2026-12-25T01:55:43.8751251Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8751602Z 		OriginalWorkAdmission420.score(bytes32,bytes32,address,bytes32)
+2026-12-25T01:55:43.8752070Z 		OriginalWorkAdmission420.eligible(bytes32,bytes32,address,uint256)
+2026-12-25T01:55:43.8753128Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)
+2026-12-25T01:55:43.8754077Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8754411Z 		OriginalWorkAdmission420.score(bytes32,bytes32,address,bytes32)
+2026-12-25T01:55:43.8754877Z 		OriginalWorkAdmission420.eligible(bytes32,bytes32,address,uint256)
+2026-12-25T01:55:43.8755829Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)
+2026-12-25T01:55:43.8756805Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8757159Z 		OriginalWorkAdmission420.isEligible(bytes32,bytes32,address,uint256)
+2026-12-25T01:55:43.8757640Z 		OriginalWorkAdmission420.eligible(bytes32,bytes32,address,uint256)
+2026-12-25T01:55:43.8758687Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)
+2026-12-25T01:55:43.8759767Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8760120Z 		OriginalWorkAdmission420.isEligible(bytes32,bytes32,address,uint256)
+2026-12-25T01:55:43.8760598Z 		OriginalWorkAdmission420.eligible(bytes32,bytes32,address,uint256)
+2026-12-25T01:55:43.8761552Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior = old.publisherForApp(apps[i]) (src/rewards/OriginalWorkAdmission420.sol#113)
+2026-12-25T01:55:43.8762404Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8762746Z 		OriginalWorkAdmission420.authorizeAccrual(bytes32,bytes32,uint256)
+2026-12-25T01:55:43.8763217Z 		OriginalWorkAdmission420.eligible(bytes32,bytes32,address,uint256)
+2026-12-25T01:55:43.8764269Z OriginalWorkAdmission420._cutoverReady() (src/rewards/OriginalWorkAdmission420.sol#107-119) has external calls inside a loop: prior == address(0) || old.authorization().canPublish(prior,apps[i]) (src/rewards/OriginalWorkAdmission420.sol#114)
+2026-12-25T01:55:43.8765226Z 	Calls stack containing the loop:
+2026-12-25T01:55:43.8765573Z 		OriginalWorkAdmission420.authorizeAccrual(bytes32,bytes32,uint256)
+2026-12-25T01:55:43.8766039Z 		OriginalWorkAdmission420.eligible(bytes32,bytes32,address,uint256)
+2026-12-25T01:55:43.8766609Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+2026-12-25T01:55:43.8767012Z 
+2026-12-25T01:55:43.8767113Z Detector: reentrancy-benign
+2026-12-25T01:55:43.8767589Z Reentrancy in RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88):
+2026-12-25T01:55:43.8768080Z 	External calls:
+2026-12-25T01:55:43.8768534Z 	- admission.authorizeAccrual(contributionId,campaignId,amount) (src/rewards/RewardDistributor420.sol#79)
+2026-12-25T01:55:43.8769191Z 	State variables written after the call(s):
+2026-12-25T01:55:43.8770009Z 	- _rewards[rewardId] = Reward(campaignId,contributionId,contribution_.beneficiary,amount,RewardState.RESERVED) (src/rewards/RewardDistributor420.sol#85)
+2026-12-25T01:55:43.8770929Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+2026-12-25T01:55:43.8783769Z 
+2026-12-25T01:55:43.8783983Z Detector: reentrancy-events
+2026-12-25T01:55:43.8785111Z Reentrancy in ContributionRegistry420._publish(bytes32,bytes32,address,bytes32,bytes32,bool) (src/rewards/ContributionRegistry420.sol#78-114):
+2026-12-25T01:55:43.8785757Z 	External calls:
+2026-12-25T01:55:43.8786406Z 	- originalWork.admit(contributionId,appId,contributionType,msg.sender,beneficiary,contentHash,nonce) (src/rewards/ContributionRegistry420.sol#100)
+2026-12-25T01:55:43.8787133Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8787862Z 	- ContributionPublished(contributionId,appId,contributionType,msg.sender,beneficiary,contentHash,nullifier) (src/rewards/ContributionRegistry420.sol#113)
+2026-12-25T01:55:43.8788827Z Reentrancy in RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88):
+2026-12-25T01:55:43.8789558Z 	External calls:
+2026-12-25T01:55:43.8790006Z 	- admission.authorizeAccrual(contributionId,campaignId,amount) (src/rewards/RewardDistributor420.sol#79)
+2026-12-25T01:55:43.8790665Z 	- pool.reserve(campaignId,rewardId,amount) (src/rewards/RewardDistributor420.sol#86)
+2026-12-25T01:55:43.8791094Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8791670Z 	- RewardAccrued(rewardId,campaignId,contributionId,contribution_.beneficiary,amount) (src/rewards/RewardDistributor420.sol#87)
+2026-12-25T01:55:43.8792709Z Reentrancy in CannaseurCampaignRegistry.cancel(bytes32) (src/system/CannaseurCampaignRegistry.sol#129-136):
+2026-12-25T01:55:43.8793219Z 	External calls:
+2026-12-25T01:55:43.8793615Z 	- attentionTreasury.closeCampaign(campaignId) (src/system/CannaseurCampaignRegistry.sol#134)
+2026-12-25T01:55:43.8794106Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8794493Z 	- CampaignCancelled(campaignId) (src/system/CannaseurCampaignRegistry.sol#135)
+2026-12-25T01:55:43.8795122Z Reentrancy in RewardDistributor420.claim(bytes32,address) (src/rewards/RewardDistributor420.sol#90-97):
+2026-12-25T01:55:43.8795599Z 	External calls:
+2026-12-25T01:55:43.8796019Z 	- pool.release(r.campaignId,rewardId,address(account),r.amount) (src/rewards/RewardDistributor420.sol#95)
+2026-12-25T01:55:43.8796512Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8796903Z 	- RewardClaimed(rewardId,account,r.amount) (src/rewards/RewardDistributor420.sol#96)
+2026-12-25T01:55:43.8797536Z Reentrancy in AttentionTreasury.claimUnused(bytes32) (src/system/AttentionTreasury.sol#117-127):
+2026-12-25T01:55:43.8798003Z 	External calls:
+2026-12-25T01:55:43.8798378Z 	- (ok,None) = address(msg.sender).call{value: amount}() (src/system/AttentionTreasury.sol#124)
+2026-12-25T01:55:43.8798814Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8799359Z 	- CampaignRefunded(campaignId,msg.sender,amount) (src/system/AttentionTreasury.sol#126)
+2026-12-25T01:55:43.8800045Z Reentrancy in CannaseurCampaignRegistry.close(bytes32) (src/system/CannaseurCampaignRegistry.sol#119-127):
+2026-12-25T01:55:43.8800543Z 	External calls:
+2026-12-25T01:55:43.8800937Z 	- attentionTreasury.closeCampaign(campaignId) (src/system/CannaseurCampaignRegistry.sol#125)
+2026-12-25T01:55:43.8801404Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8801780Z 	- CampaignClosed(campaignId) (src/system/CannaseurCampaignRegistry.sol#126)
+2026-12-25T01:55:43.8802707Z Reentrancy in ShutterBudAttentionVerifier420.commit(bytes32,address,bytes32,uint64,bytes32,bytes32,bytes32,uint64,uint64) (src/shutterbud/ShutterBudAttentionVerifier420.sol#79-99):
+2026-12-25T01:55:43.8803496Z 	External calls:
+2026-12-25T01:55:43.8804116Z 	- proof = proofs.commitProof(id,account,observedAt,1,evidence,engagement,engagement,consentKey) (src/shutterbud/ShutterBudAttentionVerifier420.sol#97)
+2026-12-25T01:55:43.8804805Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8805195Z 	- Committed(engagement,proof) (src/shutterbud/ShutterBudAttentionVerifier420.sol#98)
+2026-12-25T01:55:43.8806217Z Reentrancy in CannaseurCampaignRegistry.createCampaign(bytes32,bytes32,address,uint256,uint256,uint256,uint64,uint64) (src/system/CannaseurCampaignRegistry.sol#60-90):
+2026-12-25T01:55:43.8806953Z 	External calls:
+2026-12-25T01:55:43.8807395Z 	- attentionTreasury.registerCampaign(campaignId,msg.sender) (src/system/CannaseurCampaignRegistry.sol#88)
+2026-12-25T01:55:43.8807910Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8808416Z 	- CampaignCreated(campaignId,msg.sender,verifier,declaredBudget) (src/system/CannaseurCampaignRegistry.sol#89)
+2026-12-25T01:55:43.8809304Z Reentrancy in RewardPool420.release(bytes32,bytes32,address,uint256) (src/rewards/RewardPool420.sol#68-76):
+2026-12-25T01:55:43.8809786Z 	External calls:
+2026-12-25T01:55:43.8810105Z 	- (ok,None) = beneficiary.call{value: amount}() (src/rewards/RewardPool420.sol#73)
+2026-12-25T01:55:43.8810495Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8810935Z 	- RewardReleased(campaignId,rewardId,beneficiary,amount) (src/rewards/RewardPool420.sol#75)
+2026-12-25T01:55:43.8811682Z Reentrancy in AttentionTreasury.releaseReward(bytes32,bytes32,address,uint256) (src/system/AttentionTreasury.sol#95-107):
+2026-12-25T01:55:43.8812226Z 	External calls:
+2026-12-25T01:55:43.8812554Z 	- (ok,None) = recipient.call{value: amount}() (src/system/AttentionTreasury.sol#104)
+2026-12-25T01:55:43.8812948Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8813384Z 	- RewardReleased(campaignId,rewardId,recipient,amount) (src/system/AttentionTreasury.sol#106)
+2026-12-25T01:55:43.8814241Z Reentrancy in ShutterBudRewardsAdapter420.submit(bytes32) (src/shutterbud/ShutterBudRewardsAdapter420.sol#15-22):
+2026-12-25T01:55:43.8814760Z 	External calls:
+2026-12-25T01:55:43.8815358Z 	- contribution = contributions.publishOriginal(v.app,v.kind,v.beneficiary,v.evidence,v.source) (src/shutterbud/ShutterBudRewardsAdapter420.sol#19)
+2026-12-25T01:55:43.8816247Z 	- reward = distributor.accrue(v.campaign,contribution) (src/shutterbud/ShutterBudRewardsAdapter420.sol#20)
+2026-12-25T01:55:43.8816752Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8817232Z 	- OriginalRewardSubmitted(source,contribution,reward) (src/shutterbud/ShutterBudRewardsAdapter420.sol#21)
+2026-12-25T01:55:43.8818023Z Reentrancy in AttentionTreasury.treasuryTransfer(address,uint256,bytes32) (src/system/AttentionTreasury.sol#131-137):
+2026-12-25T01:55:43.8818564Z 	External calls:
+2026-12-25T01:55:43.8818869Z 	- (ok,None) = to.call{value: amount}() (src/system/AttentionTreasury.sol#134)
+2026-12-25T01:55:43.8819381Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8819760Z 	- TreasuryTransfer(to,amount,reason) (src/system/AttentionTreasury.sol#136)
+2026-12-25T01:55:43.8820410Z Reentrancy in ProtocolTreasury.treasuryTransfer(address,uint256,bytes32) (src/system/ProtocolTreasury.sol#13-23):
+2026-12-25T01:55:43.8820969Z 	External calls:
+2026-12-25T01:55:43.8821266Z 	- (ok,None) = to.call{value: amount}() (src/system/ProtocolTreasury.sol#20)
+2026-12-25T01:55:43.8821639Z 	Event emitted after the call(s):
+2026-12-25T01:55:43.8821994Z 	- TreasuryTransfer(to,amount,reason) (src/system/ProtocolTreasury.sol#22)
+2026-12-25T01:55:43.8822615Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+2026-12-25T01:55:43.9114054Z 
+2026-12-25T01:55:43.9114286Z Detector: timestamp
+2026-12-25T01:55:43.9115815Z AttentionProofRegistry420.importUsage(bytes32,bytes32,bytes32,address,uint64) (src/attention/AttentionProofRegistry420.sol#73-78) uses timestamp for comparisons
+2026-12-25T01:55:43.9116918Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9118831Z 	- sharedReady || ! sharedMigrating || record == 0 || campaign == 0 || subject == 0 || wallet == address(0) || at == 0 || at > block.timestamp || block.timestamp - at >= 86400 || importedUsage[record] || subjectRecent[subject][2] > at || walletRecent[wallet][2] > at || lastSubject[campaign][subject] > at || lastWallet[campaign][wallet] > at (src/attention/AttentionProofRegistry420.sol#74-75)
+2026-12-25T01:55:43.9121740Z AttentionProofRegistry420._count(uint64[3]) (src/attention/AttentionProofRegistry420.sol#83-85) uses timestamp for comparisons
+2026-12-25T01:55:43.9122610Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9123183Z 	- times[i] != 0 && block.timestamp - times[i] < 86400 (src/attention/AttentionProofRegistry420.sol#84)
+2026-12-25T01:55:43.9124430Z AttentionProofRegistry420.sharedAvailable(bytes32,bytes32,address) (src/attention/AttentionProofRegistry420.sol#86-91) uses timestamp for comparisons
+2026-12-25T01:55:43.9125418Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9126880Z 	- sharedReady && subject != 0 && wallet != address(0) && (lastSubject[campaign][subject] == 0 || block.timestamp - lastSubject[campaign][subject] >= 86400) && (lastWallet[campaign][wallet] == 0 || block.timestamp - lastWallet[campaign][wallet] >= 86400) && _count(subjectRecent[subject]) < 3 && _count(walletRecent[wallet]) < 3 (src/attention/AttentionProofRegistry420.sol#87-90)
+2026-12-25T01:55:43.9128943Z AttentionProofRegistry420.commitProof(bytes32,address,uint64,uint64,bytes32,bytes32,bytes32,bytes32) (src/attention/AttentionProofRegistry420.sol#147-193) uses timestamp for comparisons
+2026-12-25T01:55:43.9129951Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9131627Z 	- ! managedVerifier[msg.sender] || ! independentlyAdmitted[campaignId][account] || attentionUnits != 1 || nullifier != engagementId || sharedEngagementUsed[engagementId] || ! global.enabled || ! specific.enabled || specific.policyHash != c.audiencePolicyHash || observedAt <= consent.globalChangedAt(account) || ! sharedAvailable(campaignId,entry.subject,account) (src/attention/AttentionProofRegistry420.sol#173-175)
+2026-12-25T01:55:43.9133944Z AttentionProofRegistry420.observationEligible(bytes32,address,uint64) (src/attention/AttentionProofRegistry420.sol#197-202) uses timestamp for comparisons
+2026-12-25T01:55:43.9134713Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9135551Z 	- optedIn && entry.enabled && campaigns.acceptsProof(campaignId,observedAt) && _validObservationTime(observedAt,changedAt,entry.enabledAt) (src/attention/AttentionProofRegistry420.sol#200-201)
+2026-12-25T01:55:43.9136840Z AttentionProofRegistry420._validObservationTime(uint64,uint256,uint256) (src/attention/AttentionProofRegistry420.sol#204-209) uses timestamp for comparisons
+2026-12-25T01:55:43.9137549Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9138316Z 	- observedAt <= block.timestamp && block.timestamp - observedAt <= MAX_OBSERVATION_AGE && observedAt > consentChangedAt && observedAt > eligibleAt (src/attention/AttentionProofRegistry420.sol#207-208)
+2026-12-25T01:55:43.9139708Z OriginalWorkAdmission420.importHistoricalUsage(bytes32,bytes32,address,uint64,uint256) (src/rewards/OriginalWorkAdmission420.sol#126-133) uses timestamp for comparisons
+2026-12-25T01:55:43.9140447Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9141278Z 	- ready || ! shutterBudConfigured || accrual == 0 || subjectKey == 0 || wallet == address(0) || amount == 0 || at > block.timestamp || block.timestamp - at >= 2592000 || importedAccrual[accrual] (src/rewards/OriginalWorkAdmission420.sol#127)
+2026-12-25T01:55:43.9142510Z OriginalWorkAdmission420.approveCampaign(bytes32,uint256) (src/rewards/OriginalWorkAdmission420.sol#164-174) uses timestamp for comparisons
+2026-12-25T01:55:43.9143139Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9146413Z 	- ! ready || ! _cutoverReady() || ! _appSupported(c.appId) || approvedCampaign[id].approved || ! c.exists || c.active || block.timestamp >= c.endsAt || RewardDistributor420(distributor).pool().funded(id) != 0 || ! OriginalWorkIds420.supported(c.appId,c.contributionType) || RewardDistributor420(distributor).campaigns().originalAdmission(id) != address(this) || c.scorer != address(this) || c.policy != address(this) || rate == 0 || rate > maxContribution || ((c.appId == OriginalWorkIds420.SS || c.appId == OriginalWorkIds420.SB) && rate != fixedRate[c.contributionType]) || c.maxRewardPerContribution < rate || c.maxRewardPerContribution > maxContribution || c.maxRewardPerAccount < c.maxRewardPerContribution || c.maxRewardPerAccount > maxAccount || c.totalBudget < c.maxRewardPerAccount || c.totalBudget > maxBudget || c.endsAt - c.startsAt < 604800 || c.endsAt - c.startsAt > 2592000 (src/rewards/OriginalWorkAdmission420.sol#166-171)
+2026-12-25T01:55:43.9150043Z OriginalWorkAdmission420.canFund(bytes32,address,uint256) (src/rewards/OriginalWorkAdmission420.sol#175-182) uses timestamp for comparisons
+2026-12-25T01:55:43.9150665Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9152090Z 	- ready && ! paused && _cutoverReady() && address(ContributionRegistry420(registry).originalWork()) == address(this) && d.campaigns().originalAdmission(id) == address(this) && approvedCampaign[id].approved && c.exists && ! c.active && sponsor == c.sponsor && block.timestamp < c.endsAt && amount == c.totalBudget && d.pool().funded(id) == 0 && d.accruedByCampaign(id) == 0 (src/rewards/OriginalWorkAdmission420.sol#178-181)
+2026-12-25T01:55:43.9154691Z OriginalWorkAdmission420.canActivate(bytes32) (src/rewards/OriginalWorkAdmission420.sol#183-190) uses timestamp for comparisons
+2026-12-25T01:55:43.9155306Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9156449Z 	- ready && ! paused && _cutoverReady() && address(ContributionRegistry420(registry).originalWork()) == address(this) && approvedCampaign[id].approved && c.exists && block.timestamp < c.endsAt && reserved <= accrued && d.pool().funded(id) + accrued - reserved == c.totalBudget (src/rewards/OriginalWorkAdmission420.sol#187-189)
+2026-12-25T01:55:43.9158089Z OriginalWorkAdmission420.recordReview(OriginalWorkAdmission420.Review,bytes32[]) (src/rewards/OriginalWorkAdmission420.sol#193-209) uses timestamp for comparisons
+2026-12-25T01:55:43.9159172Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9162856Z 	- ! ready || paused || ! _cutoverReady() || ! _appSupported(v.app) || ! OriginalWorkIds420.supported(v.app,v.kind) || ! authorization.canReviewOriginalWork(msg.sender,v.app) || v.publisher != publisherForApp[v.app] || msg.sender == v.publisher || ! authorization.canPublish(v.publisher,v.app) || ! consent[v.app][v.beneficiary].enabled || v.source == 0 || v.subjectKey == 0 || v.beneficiary == address(0) || v.evidence == 0 || v.expiresAt <= block.timestamp || v.expiresAt > block.timestamp + 120 || v.accountCreatedAt > block.timestamp || block.timestamp - v.accountCreatedAt < 604800 || v.publishedAt > block.timestamp || block.timestamp - v.publishedAt < 86400 || block.timestamp - v.publishedAt > 604800 || fingerprints.length == 0 || fingerprints.length > 32 || (v.app == OriginalWorkIds420.SB && fingerprints.length < 3) (src/rewards/OriginalWorkAdmission420.sol#194-199)
+2026-12-25T01:55:43.9168736Z 	- ! ready || paused || ! _cutoverReady() || ! _appSupported(v.app) || ! OriginalWorkIds420.supported(v.app,v.kind) || ! authorization.canReviewOriginalWork(msg.sender,v.app) || v.publisher != publisherForApp[v.app] || msg.sender == v.publisher || ! authorization.canPublish(v.publisher,v.app) || ! consent[v.app][v.beneficiary].enabled || v.source == 0 || v.subjectKey == 0 || v.beneficiary == address(0) || v.evidence == 0 || v.expiresAt <= block.timestamp || v.expiresAt > block.timestamp + 120 || v.accountCreatedAt > block.timestamp || block.timestamp - v.accountCreatedAt < 604800 || v.publishedAt > block.timestamp || block.timestamp - v.publishedAt < 86400 || block.timestamp - v.publishedAt > 604800 || fingerprints.length == 0 || fingerprints.length > 32 || (v.app == OriginalWorkIds420.SB && fingerprints.length < 2) (src/rewards/OriginalWorkAdmission420.sol#194-199)
+2026-12-25T01:55:43.9172318Z OriginalWorkAdmission420.admit(bytes32,bytes32,bytes32,address,address,bytes32,bytes32) (src/rewards/OriginalWorkAdmission420.sol#214-223) uses timestamp for comparisons
+2026-12-25T01:55:43.9173066Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9174725Z 	- revoked[k] || v.app != app || v.kind != kind || v.publisher != publisher || v.beneficiary != beneficiary || v.evidence != evidence || v.expiresAt <= block.timestamp || publisher != publisherForApp[app] || ! consent[app][beneficiary].enabled || consent[app][beneficiary].revision != reviewedConsent[k] || ! authorization.canReviewOriginalWork(reviewAuthority[k],app) (src/rewards/OriginalWorkAdmission420.sol#218-219)
+2026-12-25T01:55:43.9177038Z OriginalWorkAdmission420._within(OriginalWorkAdmission420.Usage[],uint256) (src/rewards/OriginalWorkAdmission420.sol#224-231) uses timestamp for comparisons
+2026-12-25T01:55:43.9177742Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9178032Z 	- age >= 2592000 (src/rewards/OriginalWorkAdmission420.sol#227)
+2026-12-25T01:55:43.9178434Z 	- age < 604800 (src/rewards/OriginalWorkAdmission420.sol#228)
+2026-12-25T01:55:43.9178825Z 	- age < 86400 (src/rewards/OriginalWorkAdmission420.sol#228)
+2026-12-25T01:55:43.9179759Z OriginalWorkAdmission420.eligible(bytes32,bytes32,address,uint256) (src/rewards/OriginalWorkAdmission420.sol#232-245) uses timestamp for comparisons
+2026-12-25T01:55:43.9180422Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9182344Z 	- ! ready || paused || ! _cutoverReady() || a.reviewKey == 0 || a.accrued || a.campaign != campaign || a.beneficiary != beneficiary || revoked[a.reviewKey] || v.expiresAt <= block.timestamp || ! authorization.canReviewOriginalWork(reviewAuthority[a.reviewKey],v.app) || v.publisher != publisherForApp[v.app] || ! consent[v.app][beneficiary].enabled || consent[v.app][beneficiary].revision != reviewedConsent[a.reviewKey] || ! authorization.canPublish(v.publisher,v.app) || ! p.approved || amount != p.rate || amount == 0 (src/rewards/OriginalWorkAdmission420.sol#234-236)
+2026-12-25T01:55:43.9184970Z 	- ! c.active || block.timestamp < c.startsAt || block.timestamp >= c.endsAt || v.publishedAt < c.startsAt || block.timestamp - v.publishedAt > 604800 || c.scorer != address(this) || c.policy != address(this) (src/rewards/OriginalWorkAdmission420.sol#239-240)
+2026-12-25T01:55:43.9186426Z RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88) uses timestamp for comparisons
+2026-12-25T01:55:43.9186976Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9187398Z 	- block.timestamp < c.startsAt || block.timestamp > c.endsAt (src/rewards/RewardDistributor420.sol#61)
+2026-12-25T01:55:43.9188235Z ShutterBudAttentionVerifier420.approve(bytes32) (src/shutterbud/ShutterBudAttentionVerifier420.sol#44-51) uses timestamp for comparisons
+2026-12-25T01:55:43.9188872Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9190809Z 	- ! proofs.sharedReady() || ! proofs.managedVerifier(address(this)) || c.verifier != address(this) || c.state != CannaseurCampaignRegistry.CampaignState.DRAFT || c.rewardPerUnit == 0 || c.rewardPerUnit > maxRate || c.maxRewardPerAccount < c.rewardPerUnit || c.maxRewardPerAccount > maxAccount || c.declaredBudget < c.maxRewardPerAccount || c.declaredBudget > maxBudget || c.endsAt - c.startsAt < 604800 || c.endsAt - c.startsAt > 2592000 || block.timestamp >= c.endsAt (src/shutterbud/ShutterBudAttentionVerifier420.sol#46-49)
+2026-12-25T01:55:43.9193065Z ShutterBudAttentionVerifier420.allowed(bytes32,address) (src/shutterbud/ShutterBudAttentionVerifier420.sol#57-65) uses timestamp for comparisons
+2026-12-25T01:55:43.9193722Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9195225Z 	- proofs.sharedReady() && proofs.managedVerifier(address(this)) && ! paused && approved[id] && c.verifier == address(this) && c.sponsor != account && ! operators[account] && ! excluded[id][account] && enabled && subject != 0 && proofs.independentlyAdmitted(id,account) && appConsent[account].enabled && g.enabled && s.enabled && s.revision != 0 && s.policyHash == c.audiencePolicyHash (src/shutterbud/ShutterBudAttentionVerifier420.sol#62-64)
+2026-12-25T01:55:43.9197165Z ShutterBudAttentionVerifier420.ready(bytes32,address) (src/shutterbud/ShutterBudAttentionVerifier420.sol#66-75) uses timestamp for comparisons
+2026-12-25T01:55:43.9197815Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9198342Z 	- ! allowed(id,account) || ! campaigns.acceptsProof(id,uint64(block.timestamp)) (src/shutterbud/ShutterBudAttentionVerifier420.sol#67)
+2026-12-25T01:55:43.9200631Z 	- (! proofs.sharedReady() || proofs.sharedAvailable(id,subject,account)) && ! f.closed && f.funded == c.declaredBudget && f.paid + f.reserved + c.rewardPerUnit <= f.funded && (campaignLast[id][subject] == 0 || block.timestamp - campaignLast[id][subject] >= 86400) && (campaignAccountLast[id][account] == 0 || block.timestamp - campaignAccountLast[id][account] >= 86400) && _count(subjectRecent[subject]) < 3 && _count(accountRecent[account]) < 3 (src/shutterbud/ShutterBudAttentionVerifier420.sol#71-74)
+2026-12-25T01:55:43.9202711Z ShutterBudAttentionVerifier420._count(uint64[3]) (src/shutterbud/ShutterBudAttentionVerifier420.sol#76-78) uses timestamp for comparisons
+2026-12-25T01:55:43.9203337Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9203763Z 	- times[i] != 0 && block.timestamp - times[i] < 86400 (src/shutterbud/ShutterBudAttentionVerifier420.sol#77)
+2026-12-25T01:55:43.9204827Z ShutterBudAttentionVerifier420.commit(bytes32,address,bytes32,uint64,bytes32,bytes32,bytes32,uint64,uint64) (src/shutterbud/ShutterBudAttentionVerifier420.sol#79-99) uses timestamp for comparisons
+2026-12-25T01:55:43.9205686Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9206367Z 	- ! operators[msg.sender] || ! allowed(id,account) || engagement == 0 || evidence == 0 || subject == 0 || usedEngagement[engagement] (src/shutterbud/ShutterBudAttentionVerifier420.sol#81)
+2026-12-25T01:55:43.9209096Z 	- registered != subject || a.revision != appRevision || g.revision != globalRevision || observedAt <= a.changedAt || observedAt <= consent.globalChangedAt(account) || observedAt > block.timestamp || block.timestamp - observedAt > 900 || (campaignLast[id][subject] != 0 && block.timestamp - campaignLast[id][subject] < 86400) || (campaignAccountLast[id][account] != 0 && block.timestamp - campaignAccountLast[id][account] < 86400) || _count(subjectRecent[subject]) >= 3 || _count(accountRecent[account]) >= 3 || (proofs.sharedReady() && ! proofs.sharedAvailable(id,subject,account)) (src/shutterbud/ShutterBudAttentionVerifier420.sol#85-89)
+2026-12-25T01:55:43.9211852Z ShutterBudContributionVerifier420.verify(bytes32,address) (src/shutterbud/ShutterBudContributionVerifier420.sol#10-14) uses timestamp for comparisons
+2026-12-25T01:55:43.9212537Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9213887Z 	- ! admission.shutterBudConfigured() || ! admission.ready() || admission.paused() || v.app != OriginalWorkIds420.SB || v.source != source || v.publisher != adapter || v.expiresAt <= block.timestamp || ! OriginalWorkIds420.supported(v.app,v.kind) || v.beneficiary == address(0) || admission.revoked(admission.key(v.app,source)) (src/shutterbud/ShutterBudContributionVerifier420.sol#12-13)
+2026-12-25T01:55:43.9215590Z CannaseurCampaignRegistry.activate(bytes32) (src/system/CannaseurCampaignRegistry.sol#92-109) uses timestamp for comparisons
+2026-12-25T01:55:43.9216173Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9216511Z 	- block.timestamp >= c.endsAt (src/system/CannaseurCampaignRegistry.sol#96)
+2026-12-25T01:55:43.9217205Z CannaseurCampaignRegistry.close(bytes32) (src/system/CannaseurCampaignRegistry.sol#119-127) uses timestamp for comparisons
+2026-12-25T01:55:43.9217770Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9218217Z 	- block.timestamp < c.endsAt && msg.sender != governanceTimelock (src/system/CannaseurCampaignRegistry.sol#123)
+2026-12-25T01:55:43.9219172Z CannaseurCampaignRegistry.acceptsProof(bytes32,uint64) (src/system/CannaseurCampaignRegistry.sol#144-148) uses timestamp for comparisons
+2026-12-25T01:55:43.9219795Z 	Dangerous comparisons:
+2026-12-25T01:55:43.9220525Z 	- c.state == CampaignState.ACTIVE && block.timestamp >= c.startsAt && block.timestamp < c.endsAt && observedAt >= c.startsAt && observedAt < c.endsAt (src/system/CannaseurCampaignRegistry.sol#146-147)
+2026-12-25T01:55:43.9221490Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+2026-12-25T01:55:43.9221867Z 
+2026-12-25T01:55:43.9221958Z Detector: costly-loop
+2026-12-25T01:55:43.9222540Z AttentionProofRegistry420.importSpent(bytes32[]) (src/attention/AttentionProofRegistry420.sol#65-72) has costly operations inside a loop:
+2026-12-25T01:55:43.9223561Z 	- historyDigest = keccak256(bytes)(abi.encode(historyDigest,spent,key)) (src/attention/AttentionProofRegistry420.sol#70)
+2026-12-25T01:55:43.9224460Z OriginalWorkAdmission420.importHistory(bytes32[]) (src/rewards/OriginalWorkAdmission420.sol#136-139) has costly operations inside a loop:
+2026-12-25T01:55:43.9225460Z 	- importedHistoryDigest = keccak256(bytes)(abi.encode(importedHistoryDigest,fingerprint,keys[i])) (src/rewards/OriginalWorkAdmission420.sol#138)
+2026-12-25T01:55:43.9226526Z OriginalWorkAdmission420.importHistoricalSources(bytes32,bytes32[]) (src/rewards/OriginalWorkAdmission420.sol#140-147) has costly operations inside a loop:
+2026-12-25T01:55:43.9227605Z 	- importedHistoryDigest = keccak256(bytes)(abi.encode(importedHistoryDigest,source,app,sources[i])) (src/rewards/OriginalWorkAdmission420.sol#145)
+2026-12-25T01:55:43.9228493Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#costly-operations-inside-a-loop
+2026-12-25T01:55:43.9228915Z 
+2026-12-25T01:55:43.9229114Z Detector: cyclomatic-complexity
+2026-12-25T01:55:43.9229933Z AttentionProofRegistry420.commitProof(bytes32,address,uint64,uint64,bytes32,bytes32,bytes32,bytes32) (src/attention/AttentionProofRegistry420.sol#147-193) has a high cyclomatic complexity (15).
+2026-12-25T01:55:43.9231084Z RewardDistributor420.accrue(bytes32,bytes32) (src/rewards/RewardDistributor420.sol#56-88) has a high cyclomatic complexity (12).
+2026-12-25T01:55:43.9231853Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+2026-12-25T01:55:43.9427344Z 
+2026-12-25T01:55:43.9427622Z Detector: low-level-calls
+2026-12-25T01:55:43.9428684Z Low level call in RewardPool420.release(bytes32,bytes32,address,uint256) (src/rewards/RewardPool420.sol#68-76):
+2026-12-25T01:55:43.9429835Z 	- (ok,None) = beneficiary.call{value: amount}() (src/rewards/RewardPool420.sol#73)
+2026-12-25T01:55:43.9430753Z Low level call in AttentionTreasury.releaseReward(bytes32,bytes32,address,uint256) (src/system/AttentionTreasury.sol#95-107):
+2026-12-25T01:55:43.9431648Z 	- (ok,None) = recipient.call{value: amount}() (src/system/AttentionTreasury.sol#104)
+2026-12-25T01:55:43.9432413Z Low level call in AttentionTreasury.claimUnused(bytes32) (src/system/AttentionTreasury.sol#117-127):
+2026-12-25T01:55:43.9433204Z 	- (ok,None) = address(msg.sender).call{value: amount}() (src/system/AttentionTreasury.sol#124)
+2026-12-25T01:55:43.9434097Z Low level call in AttentionTreasury.treasuryTransfer(address,uint256,bytes32) (src/system/AttentionTreasury.sol#131-137):
+2026-12-25T01:55:43.9434923Z 	- (ok,None) = to.call{value: amount}() (src/system/AttentionTreasury.sol#134)
+2026-12-25T01:55:43.9435751Z Low level call in ProtocolTreasury.treasuryTransfer(address,uint256,bytes32) (src/system/ProtocolTreasury.sol#13-23):
+2026-12-25T01:55:43.9436445Z 	- (ok,None) = to.call{value: amount}() (src/system/ProtocolTreasury.sol#20)
+2026-12-25T01:55:43.9437029Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+2026-12-25T01:55:43.9441524Z 
+2026-12-25T01:55:43.9441725Z Detector: missing-inheritance
+2026-12-25T01:55:43.9442870Z OriginalWorkAdmission420 (src/rewards/OriginalWorkAdmission420.sol#21-259) should inherit from IOriginalCampaignActivation420 (src/rewards/RewardCampaignRegistry420.sol#6)
+2026-12-25T01:55:43.9444128Z OriginalWorkAdmission420 (src/rewards/OriginalWorkAdmission420.sol#21-259) should inherit from IOriginalFunding420 (src/rewards/RewardPool420.sol#8)
+2026-12-25T01:55:43.9445243Z ShutterBudApplication420 (src/shutterbud/ShutterBudApplication420.sol#7-17) should inherit from I420System (src/interfaces/I420System.sol#5-8)
+2026-12-25T01:55:43.9446445Z CannaseurCampaignRegistry (src/system/CannaseurCampaignRegistry.sol#13-149) should inherit from IAttentionCampaignBudget420 (src/system/AttentionTreasury.sol#7-9)
+2026-12-25T01:55:43.9447390Z Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+2026-12-25T01:55:43.9998157Z . analyzed (34 contracts with 102 detectors), 82 result(s) found
+2026-12-25T01:55:44.0294141Z 'forge clean' running (wd: /home/runner/work/_temp/sb19-static-source)
+2026-12-25T01:55:44.0294692Z 'forge config --json' running
+2026-12-25T01:55:44.0295459Z 'forge build --build-info --deny never --skip ./empty-test/** ./script/** --force' running (wd: /home/runner/work/_temp/sb19-static-source)
+2026-12-25T01:55:44.2087456Z ##[group]Run d="$RUNNER_TEMP/sb19-static"; mkdir -p "$d"
+2026-12-25T01:55:44.2087891Z [36;1md="$RUNNER_TEMP/sb19-static"; mkdir -p "$d"[0m
+2026-12-25T01:55:44.2088531Z [36;1m(cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)[0m
+2026-12-25T01:55:44.2133784Z shell: /usr/bin/bash -e {0}
+2026-12-25T01:55:44.2134025Z env:
+2026-12-25T01:55:44.2134285Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:44.2134724Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-25T01:55:44.2135144Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:44.2135515Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:44.2135883Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:44.2136258Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-25T01:55:44.2136618Z ##[endgroup]
+2026-12-25T01:55:44.2276027Z ./slither-version.txt: OK
+2026-12-25T01:55:44.2285701Z ./slither.json: OK
+2026-12-25T01:55:44.2286085Z ./slither.txt: OK
+2026-12-25T01:55:44.2286439Z ./source-inventory.txt: OK
+2026-12-25T01:55:44.2287095Z ./source.txt: OK
+2026-12-25T01:55:44.2338729Z ##[group]Run actions/upload-artifact@v4
+2026-12-25T01:55:44.2339302Z with:
+2026-12-25T01:55:44.2339519Z   name: sb19-static
+2026-12-25T01:55:44.2339760Z   path: /home/runner/work/_temp/sb19-static
+2026-12-25T01:55:44.2340048Z   if-no-files-found: error
+2026-12-25T01:55:44.2340279Z   compression-level: 6
+2026-12-25T01:55:44.2340485Z   overwrite: false
+2026-12-25T01:55:44.2340704Z   include-hidden-files: false
+2026-12-25T01:55:44.2340929Z env:
+2026-12-25T01:55:44.2341178Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:44.2341619Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-25T01:55:44.2342047Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:44.2342429Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:44.2342807Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-25T01:55:44.2343203Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-25T01:55:44.2343557Z ##[endgroup]
+2026-12-25T01:55:44.4010224Z (node:3254) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T01:55:44.4011049Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T01:55:44.4112638Z With the provided path, there will be 6 files uploaded
+2026-12-25T01:55:44.4116128Z Artifact name is valid!
+2026-12-25T01:55:44.4134093Z Root directory input is valid!
+2026-12-25T01:55:44.7982484Z Beginning upload of artifact content to blob storage
+2026-12-25T01:55:44.8593516Z (node:3254) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-25T01:55:45.2803139Z Uploaded bytes 68621
+2026-12-25T01:55:45.3969750Z Finished uploading artifact content to blob storage!
+2026-12-25T01:55:45.3970651Z SHA256 digest of uploaded artifact zip is b335e573734b9ed373ebee3a7f9da9fb4c6f4a4f4862fae2ccba87f02c07b160
+2026-12-25T01:55:45.3972379Z Finalizing artifact upload
+2026-12-25T01:55:45.7718778Z Artifact sb19-static.zip successfully finalized. Artifact ID 17815998813
+2026-12-25T01:55:45.7720378Z Artifact sb19-static has been successfully uploaded! Final size is 68621 bytes. Artifact ID is 17815998813
+2026-12-25T01:55:45.7725729Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51705102921/artifacts/17815998813
+2026-12-25T01:55:45.7958214Z Post job cleanup.
+2026-12-25T01:55:45.9183272Z (node:3268) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T01:55:45.9184117Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T01:55:45.9312337Z Post job cleanup.
+2026-12-25T01:55:46.0908318Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-25T01:55:46.6190998Z Sent 5636 of 5636 (100.0%), 0.0 MBs/sec
+2026-12-25T01:55:46.8872160Z Cache saved with the key: linux-foundry-chain-fork-static-contracts-9c45d5b4625c1e9c179d51047ae2113d63daf4cd
+2026-12-25T01:55:46.9055390Z Post job cleanup.
+2026-12-25T01:55:46.9955166Z [command]/usr/bin/git version
+2026-12-25T01:55:47.0031292Z git version 2.56.1
+2026-12-25T01:55:47.0072832Z Temporarily overriding HOME='/home/runner/work/_temp/3dc940d2-b05b-46f6-80b7-dd702a043a0b' before making global git config changes
+2026-12-25T01:55:47.0074241Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T01:55:47.0078803Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T01:55:47.0124828Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T01:55:47.0171705Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T01:55:47.0493263Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T01:55:47.0536475Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T01:55:47.0849270Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T01:55:47.0895022Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T01:55:47.1337366Z Cleaning up orphan processes
+2026-12-25T01:55:47.1714363Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

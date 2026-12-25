@@ -1,0 +1,148 @@
+[
+  {
+    "kind": "security",
+    "run": 51705049118,
+    "job": 159835349382,
+    "artifact": 17816118094,
+    "name": "sb19-sponsored-http",
+    "conclusion": "success",
+    "source": "7ffdb09d2692e23d12ab07271b7247314d545e9e",
+    "zip_sha256": "9444874c202c22d2bbd020cf2bbb2331c55a42397a3e0c2352700848608a0628",
+    "internal_checksums": 5,
+    "files": {
+      "artifact.zip": "9444874c202c22d2bbd020cf2bbb2331c55a42397a3e0c2352700848608a0628",
+      "run.json": "1a96b462e065d26d396b6da06601a065df0f16072e4522d0794e51e0f931cd75",
+      "job.json": "89ca2a93c25018090b08303c854c53a3cee4fa4212fa494dbfdb1458838a7b48",
+      "artifact.json": "f8ffbf888eb1dd8d804a37d0ada9b2007b9ac7adc50c0744bb761bd5b26bb41f",
+      "job.log": "9189208e6665137f0dee0a63255450bb650e880756b26c5808684bb604590636",
+      "zip-members.json": "ab1f4d7685ac84cb80c66a70fe3677217c724935ade959427678d6b37b77e789"
+    }
+  },
+  {
+    "kind": "security",
+    "run": 51705102921,
+    "job": 159835519367,
+    "artifact": 17815719819,
+    "name": "sb19-economics",
+    "conclusion": "success",
+    "source": "9c45d5b4625c1e9c179d51047ae2113d63daf4cd",
+    "zip_sha256": "33b2673bf7b19db5f12427e77e7f7f0efdd2bf49e62ec29fefe7bfc20724310f",
+    "internal_checksums": 3,
+    "files": {
+      "artifact.zip": "33b2673bf7b19db5f12427e77e7f7f0efdd2bf49e62ec29fefe7bfc20724310f",
+      "run.json": "87e13e6064e8fa3a723205c34c542a100f108930e1ad5f496d413945e82eca87",
+      "job.json": "41cc636b06a9b20bb9b073cea8f516f13e0c83ab8aa41c4d5be45e5cf5d30884",
+      "artifact.json": "44be8764c55d5c2d177e2d5608681fe9216e7c12db5acd60baa0ab4e03bc42a9",
+      "job.log": "50313d2a3e8ecdc2d3433f75e5bf850ddda2f66451486328f7dea9a85bc914e0",
+      "zip-members.json": "86432e2ad7a96e2814cc82d34f6584901eb59dd74c4b921ffcff2784685da0e9"
+    }
+  },
+  {
+    "kind": "security",
+    "run": 51705102921,
+    "job": 159835519640,
+    "artifact": 17815998813,
+    "name": "sb19-static",
+    "conclusion": "success",
+    "source": "9c45d5b4625c1e9c179d51047ae2113d63daf4cd",
+    "zip_sha256": "b335e573734b9ed373ebee3a7f9da9fb4c6f4a4f4862fae2ccba87f02c07b160",
+    "internal_checksums": 5,
+    "files": {
+      "slither.json": "96856094b56f33c06abedba322ce5493839b772435a9c7f7ea70e8b57bf28b9a",
+      "artifact.zip": "b335e573734b9ed373ebee3a7f9da9fb4c6f4a4f4862fae2ccba87f02c07b160",
+      "run.json": "87e13e6064e8fa3a723205c34c542a100f108930e1ad5f496d413945e82eca87",
+      "job.json": "c9c4c65dcd8b50db7f09c050f61c2728735e901588a6735166673c7a10992604",
+      "artifact.json": "2255beb701c1b58d8b35b009d048b0fea9783c08301ef10079d5e510d3f33c63",
+      "job.log": "b58a1bf7d72a505a03859b42c03f34b55322f860f4420a39da58451604b2fe91",
+      "zip-members.json": "3046db53b12dc866ae49e5a05cf9e2728a0685617f2eb6bf22207cb0b3978c0d"
+    }
+  },
+  {
+    "kind": "security",
+    "run": 51705102921,
+    "job": 159835519651,
+    "artifact": 17815889274,
+    "name": "sb19-dependencies",
+    "conclusion": "success",
+    "source": "9c45d5b4625c1e9c179d51047ae2113d63daf4cd",
+    "zip_sha256": "62a08de6fa6c0fde7747d7f534fe727372fea71a5f52c9282af1c65f14e4ae80",
+    "internal_checksums": 6,
+    "files": {
+      "artifact.zip": "62a08de6fa6c0fde7747d7f534fe727372fea71a5f52c9282af1c65f14e4ae80",
+      "run.json": "87e13e6064e8fa3a723205c34c542a100f108930e1ad5f496d413945e82eca87",
+      "job.json": "6fa22176367b1c72c8740a8318784b87a833b822f1326b4eca5660ce8e09b607",
+      "artifact.json": "4c5799d6e758aab35cf24c0ca25efcda3ef2344992243e4b86afc76e8fe11975",
+      "job.log": "b21f59b405a7a5dfa642920972eed479db2c410ee065e7d1ff3f1f65a75626bb",
+      "zip-members.json": "70b0ad3a130822e15b9ff1d25fd805e0493ffca139d65d7cb0c75ce69eee48bd"
+    }
+  },
+  {
+    "kind": "security",
+    "run": 51705102921,
+    "job": 159835519758,
+    "artifact": 17816602182,
+    "name": "sb19-application",
+    "conclusion": "success",
+    "source": "9c45d5b4625c1e9c179d51047ae2113d63daf4cd",
+    "zip_sha256": "1e7a5d5b1afe5134fb141926581ac25c9a808f0530923db638455deaedb71537",
+    "internal_checksums": 6,
+    "files": {
+      "artifact.zip": "1e7a5d5b1afe5134fb141926581ac25c9a808f0530923db638455deaedb71537",
+      "run.json": "87e13e6064e8fa3a723205c34c542a100f108930e1ad5f496d413945e82eca87",
+      "job.json": "422d07381fdabd518eff42c5620a31610ee5fb8dbc6d06f0a9be2e5e76f0da15",
+      "artifact.json": "2912f13bc7a8dc5338789e7a5b3099ec20821980f9e9c6cf1654a5031809e36d",
+      "job.log": "2e990ca1d6bd096a397ed46936cdd3f04b547234ceb858883fa1c9eac2a37989",
+      "zip-members.json": "2ce9e8f6ebe79ff68eadb9307dc9e1ec908379ef06a635c3ba379990fe030436"
+    }
+  },
+  {
+    "kind": "security",
+    "run": 51705301082,
+    "job": 159836166683,
+    "artifact": 17816327770,
+    "name": "sb19-json-corrective",
+    "conclusion": "success",
+    "source": "50c943aed064947e85fa0b015310fc8bf693531a",
+    "zip_sha256": "bd7bbe1c99d635d022d54d74f26e96ac7a9b3c6d3d8b9b1536608b4612ebbc0d",
+    "internal_checksums": 3,
+    "files": {
+      "artifact.zip": "bd7bbe1c99d635d022d54d74f26e96ac7a9b3c6d3d8b9b1536608b4612ebbc0d",
+      "run.json": "2785e9b4cd7890c722df2c48c407115869ed62167b18c51a5a60631dac2292cc",
+      "job.json": "d586f9b10665f69b4819091d0e85206076078651416dce9a0d6cfba7c795efc2",
+      "artifact.json": "f39200bf7bc9ffd0f9600d0d13d56b4ae7a91d18cf332787f87ff03064c1717b",
+      "job.log": "9437b7295b24c4748943662d7da0516b7d42661cd7269d40b5fd6f63925f8698",
+      "zip-members.json": "6b2dcc78941596cd2632212e376ed293e2995818058673b87926131f909641e2"
+    }
+  },
+  {
+    "kind": "security",
+    "run": 51705388288,
+    "job": 159836451039,
+    "artifact": 17816887021,
+    "name": "sb19-native-dependencies",
+    "conclusion": "failure",
+    "source": "14685f59aacc998b7d306552104e043e3a3cc530",
+    "zip_sha256": "f49fd9cdb51fe84de81f633e1916796003e0f1eeb36151e3ea4b1ffc7d832112",
+    "internal_checksums": 7,
+    "files": {
+      "android-resolved.json": "dc69ac1a1c30f770141ee72b32170899582fe2662da2a9b387d8acd97e09adc4",
+      "osv-advisories.json": "02052653e5a95d68b7006c821de1ab18bdfcf3c193df721aad8d160f0a878383",
+      "osv-results.json": "44d2f5156314e6d272ba3d200bda2d9755d3d20504f6205b59de2f2246609e81",
+      "ios-frameworks.json": "6cc805041018fd17b67d40c688ab218ce2feec5afd28ea8410bac57e5beca69b",
+      "artifact.zip": "f49fd9cdb51fe84de81f633e1916796003e0f1eeb36151e3ea4b1ffc7d832112",
+      "run.json": "76de7a36c374cf35f1c91dbd9922a29b5e385ac7d81af8b20aa9187df2d8944d",
+      "job.json": "0f129c1477ea92183457a2b383a60a6c932c23ec1d0b98591ee7a22904ed08db",
+      "artifact.json": "24d1e3f3c21d9e69f7a22aeb82e8d6ab33c012fa271e8c64fa89aa84dac6c43a",
+      "job.log": "ae7479b1838b2fa647c8d3e17441c1c642a8af4e847b16df3e0fb8b69f7d345e",
+      "zip-members.json": "f38e624009a72a5e87294d72db6014438e572733dcc1a5d4de0e1bef6812b24f"
+    }
+  },
+  {
+    "kind": "workflow-validation",
+    "name": ".",
+    "files": {
+      "run.json": "d7a09e205cfbbdcfce63022c9c241de2592fc32ea5d1bc99668dd7b5e0698efa",
+      "jobs.json": "d232081185de70f0bf26e44b5c2a069ca080bf9da48bbc3a067d8670f67d052a"
+    }
+  }
+]

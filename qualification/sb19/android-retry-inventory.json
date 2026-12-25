@@ -1,0 +1,24 @@
+[
+  {
+    "kind": "android-retry",
+    "run": 51730191533,
+    "job": 159917176185,
+    "artifact": 17827131171,
+    "name": "sb19-android-remediation",
+    "conclusion": "success",
+    "source": "7c89ff4e620edd9c0cd9286875ed4dbe86696b99",
+    "zip_sha256": "99a4ad5d50d25c0dd5d48b35e3e56815276067a3e98db3f30e161bbc07d7ec6a",
+    "internal_checksums": 16,
+    "files": {
+      "android-resolved.json": "2bbfac761910b1ceea7fa05dba77070a8dbbf9a50de298f0aa572b54062af5ae",
+      "osv-results.json": "763a915ad8d5ab455c8860e635ba1eb8dd3dc3937fcb8264c564fb4569daaaf0",
+      "osv-advisories.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "artifact.zip": "99a4ad5d50d25c0dd5d48b35e3e56815276067a3e98db3f30e161bbc07d7ec6a",
+      "run.json": "f89a01f01037364222ccb9e669587d534c15909b4bc7c597693fff91df16bdc3",
+      "job.json": "b9a0f2d264f12769a873c80b7c3fd9a3801df59ee8577529d2c8a626f88307b4",
+      "artifact.json": "a395fcadbdaff9fa098ab52c616987068026794087b7cb2cee32ed87528b6ce2",
+      "job.log": "5c12db55803277275291ac7ae01de695ec212203a385100eeef1d85f9d9746c2",
+      "zip-members.json": "21038c00780129eed97856f44ddd804b7985559437a57323a27409824b871776"
+    }
+  }
+]

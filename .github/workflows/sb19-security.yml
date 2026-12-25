@@ -1,0 +1,205 @@
+name: SB-19 affected security and economic integrity
+on:
+  push:
+    branches: ['feature/shutterbud-sb19']
+    paths: ['.github/workflows/sb19-security.yml']
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Prepare exact scoped database and media tooling
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb19-app"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+          command -v ffmpeg >/dev/null || { sudo apt-get update; sudo apt-get install -y --no-install-recommends ffmpeg; }
+      - name: Request security, malformed media, and parser fuzz qualification
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb19-app"
+          go test -race -count=1 -v ./services/shutterbud -run '^(TestSB19StrictJSONBoundary|TestSB03ProfileValidation|TestSB06CaptionsValidation|TestSB11CreativeIntegrity|TestSB11ReelAndMixedStory)$' | tee "$d/strict.txt"
+          grep -q -- '--- PASS: TestSB19StrictJSONBoundary' "$d/strict.txt"
+          go test ./services/shutterbud -run '^$' -fuzz '^FuzzSB19JSONBoundary$' -fuzztime 10s -parallel 2 | tee "$d/fuzz.txt"
+      - name: Actual PostgreSQL linked audience farm and concurrent finish
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb19-app"
+          go test -race -tags sb19_integration -count=1 -v -timeout 5m ./services/shutterbud -run '^TestSB19ActualObservationFarmAndConsent$' | tee "$d/farm.txt"
+          grep -q -- '--- PASS: TestSB19ActualObservationFarmAndConsent' "$d/farm.txt"
+      - name: Actual 420ID authentication, native and upload adversarial qualification
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb19-app"
+          go test -race -tags account420_integration -count=1 -v -timeout 10m ./services/420id -run '^TestSB18ActualNativeSessionUploadAndPush$' | tee "$d/native.txt"
+          grep -q -- '--- PASS: TestSB18ActualNativeSessionUploadAndPush' "$d/native.txt"
+          go test -race -tags account420_integration -count=1 -v -timeout 5m ./services/420id -run '^TestSB03ActualCanonicalAccountLifecycle$' | tee "$d/account.txt"
+          grep -q -- '--- PASS: TestSB03ActualCanonicalAccountLifecycle' "$d/account.txt"
+          go build -o "$RUNNER_TEMP/shutterbud" ./cmd/shutterbud
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/sb19-app"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sb19-application
+          path: ${{ runner.temp }}/sb19-app
+          if-no-files-found: error
+  economics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Actual canonical contract dependency closure only
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb19-economics"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          export SB19_ROOT="$RUNNER_TEMP/sb19-contracts"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path("contracts").resolve()
+          dst=pathlib.Path(os.environ["SB19_ROOT"]);dst.mkdir()
+          queue=[src/"test"/n for n in ("ShutterBudAttention420.t.sol","ShutterBudCreatorRewards420.t.sol")]
+          seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          PY
+          forge test --root "$SB19_ROOT" --match-contract '^ShutterBudAttention420Test$' --match-test '^(testSB(11|19)|testFuzzSB(11|19))' --fuzz-runs 256 -vv | tee "$d/attention.txt"
+          grep -q '\[PASS\] testSB19OperatorSponsorAndFabricatedSubjectDenied' "$d/attention.txt"
+          grep -q '\[PASS\] testFuzzSB19FutureObservationRejected' "$d/attention.txt"
+          forge test --root "$SB19_ROOT" --match-contract '^ShutterBudCreatorRewards420Test$' --match-test '^(testSB(10|19)|testFuzzSB10)' --fuzz-runs 256 -vv | tee "$d/rewards.txt"
+          grep -q '\[PASS\] testSB19ReentrantBeneficiaryCannotDrainReservedFunds' "$d/rewards.txt"
+          grep -q '\[PASS\] testSB19RejectedReviewAndDuplicateAccrualPreserveLiability' "$d/rewards.txt"
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/sb19-economics"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sb19-economics
+          path: ${{ runner.temp }}/sb19-economics
+          if-no-files-found: error
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Audit actual ShutterBud executable dependency reachability
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb19-dependencies"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          go version > "$d/go-version.txt"
+          go list -deps -json ./cmd/shutterbud ./cmd/shutterbud-creative > "$d/dependencies.json"
+          go mod verify | tee "$d/module-integrity.txt"
+          go vet ./cmd/shutterbud ./cmd/shutterbud-creative ./services/shutterbud | tee "$d/vet.txt"
+          GOBIN="$RUNNER_TEMP/sb19-tools" go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          "$RUNNER_TEMP/sb19-tools/govulncheck" ./cmd/shutterbud ./cmd/shutterbud-creative | tee "$d/vulnerabilities.txt"
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/sb19-dependencies"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sb19-dependencies
+          path: ${{ runner.temp }}/sb19-dependencies
+          if-no-files-found: error
+  static-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build exact ShutterBud production dependency closure for static analysis
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb19-static"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          export SB19_STATIC_ROOT="$RUNNER_TEMP/sb19-static-source"
+          python3 - <<'PY'
+          import os,re,pathlib,shutil
+          src=pathlib.Path("contracts").resolve()
+          dst=pathlib.Path(os.environ["SB19_STATIC_ROOT"]);dst.mkdir()
+          queue=list((src/"src/shutterbud").glob("*.sol")); seen=set()
+          while queue:
+              p=queue.pop().resolve()
+              if p in seen: continue
+              seen.add(p)
+              out=dst/p.relative_to(src);out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,out)
+              for imp in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  queue.append(p.parent/imp)
+          (dst/"foundry.toml").write_text('[profile.default]\nsrc="src"\ntest="empty-test"\nsolc_version="0.8.24"\nevm_version="cancun"\noptimizer=true\noptimizer_runs=200\nvia_ir=true\n')
+          (pathlib.Path(os.environ["RUNNER_TEMP"])/"sb19-static"/"source-inventory.txt").write_text("\n".join(sorted(str(p.relative_to(src)) for p in seen))+"\n")
+          PY
+          python -m pip install --disable-pip-version-check slither-analyzer
+          slither --version > "$d/slither-version.txt"
+          (cd "$SB19_STATIC_ROOT" && slither . --compile-force-framework foundry --fail-high --json "$d/slither.json") 2>&1 | tee "$d/slither.txt"
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/sb19-static"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sb19-static
+          path: ${{ runner.temp }}/sb19-static
+          if-no-files-found: error

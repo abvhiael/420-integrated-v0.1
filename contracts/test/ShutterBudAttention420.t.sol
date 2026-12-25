@@ -138,6 +138,25 @@ contract ShutterBudAttention420Test is AttentionGenesis420Test {
   vm.expectRevert(AttentionProofRegistry420.SharedAdmissionDenied.selector);proofs.importSpent(keys);
   _submit(address(sb),id,USER,SUBJECT,keccak256("fresh"));
  }
+ function testSB19OperatorSponsorAndFabricatedSubjectDenied() public {
+  _shared();bytes32 id=_campaign(address(sb),0.1 ether);vm.warp(NOW+1);
+  (,uint64 ar,)=sb.appConsent(USER);AttentionConsentRegistry420.Consent memory g=consent.globalConsent(USER);(,bytes32 ck,)=consent.effectiveConsent(USER,id);
+  bytes32 engagement=keccak256("untrusted");bytes32 evidence=keccak256("review");
+  vm.expectRevert(ShutterBudAttentionVerifier420.Denied.selector);vm.prank(USER);sb.commit(id,USER,SUBJECT,uint64(block.timestamp),engagement,evidence,ck,ar,g.revision);
+  _commit(address(sb),id,USER,OTHER,engagement,uint64(block.timestamp),ShutterBudAttentionVerifier420.Denied.selector);
+  _commit(address(sb),id,USER,SUBJECT,engagement,uint64(block.timestamp+1),ShutterBudAttentionVerifier420.Denied.selector);
+  _opt(SPONSOR);_admit(id,SPONSOR,OTHER);vm.warp(NOW+2);
+  require(!sb.allowed(id,SPONSOR));_commit(address(sb),id,SPONSOR,OTHER,engagement,uint64(block.timestamp),ShutterBudAttentionVerifier420.Denied.selector);
+  require(!sb.usedEngagement(engagement)&&treasury.campaignFunds(id).reserved==0);
+  _submit(address(sb),id,USER,SUBJECT,engagement);
+ }
+ function testFuzzSB19FutureObservationRejected(uint64 future) public {
+  _shared();bytes32 id=_campaign(address(sb),0.1 ether);vm.warp(NOW+1);
+  if(future<=block.timestamp)return;
+  bytes32 e=keccak256(abi.encode(future));
+  _commit(address(sb),id,USER,SUBJECT,e,future,ShutterBudAttentionVerifier420.Denied.selector);
+  require(!sb.usedEngagement(e)&&treasury.campaignFunds(id).reserved==0);
+ }
  function testFuzzSB11ReplayAndBeneficiary(bytes32 engagement) public {
   if(engagement==0)return;
   _shared();bytes32 a=_campaign(address(sb),0.1 ether);bytes32 b=_campaign(address(ss),0.1 ether);vm.warp(NOW+1);

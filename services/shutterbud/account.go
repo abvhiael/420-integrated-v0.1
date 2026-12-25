@@ -2,6 +2,7 @@
 package shutterbud
 
 import (
+ "bytes"
  "context"
  "crypto/sha256"
  "fmt"
@@ -108,9 +109,11 @@ func reply(w http.ResponseWriter,n int,v any){w.Header().Set("Content-Type","app
 func deny(w http.ResponseWriter,n int){reply(w,n,map[string]string{"error":http.StatusText(n)})}
 func dbError(w http.ResponseWriter,e error){var p *pq.Error;if errors.Is(e,sql.ErrNoRows){deny(w,404)}else if errors.As(e,&p)&&p.Code=="23505"{deny(w,409)}else{deny(w,503)}}
 func strict(w http.ResponseWriter,r *http.Request,v any)bool{
+ if len(r.Header.Values("Content-Type"))!=1||len(r.Header.Values("Content-Encoding"))!=0{return false}
  t,params,e:=mime.ParseMediaType(r.Header.Get("Content-Type"))
  if e!=nil||t!="application/json"||(len(params)!=0&&(len(params)!=1||!strings.EqualFold(params["charset"],"utf-8")))||r.Header.Get("Content-Encoding")!=""{return false}
- r.Body=http.MaxBytesReader(w,r.Body,8192);d:=json.NewDecoder(r.Body);d.DisallowUnknownFields();return d.Decode(v)==nil&&d.Decode(&struct{}{})==io.EOF
+ r.Body=http.MaxBytesReader(w,r.Body,8192);raw,e:=io.ReadAll(r.Body);if e!=nil||!utf8.Valid(raw)||!uniqueJSONObject(raw){return false}
+ d:=json.NewDecoder(bytes.NewReader(raw));d.DisallowUnknownFields();return d.Decode(v)==nil&&d.Decode(&struct{}{})==io.EOF
 }
 const projection="handle,display_name,bio,classification,public,discoverable,status"
 func scan(s interface{Scan(...any)error})(Profile,error){var p Profile;e:=s.Scan(&p.Handle,&p.DisplayName,&p.Bio,&p.Classification,&p.Public,&p.Discoverable,&p.Status);return p,e}

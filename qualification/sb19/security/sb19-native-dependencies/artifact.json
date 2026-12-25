@@ -1,0 +1,20 @@
+{
+  "id": 17816887021,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgxNjg4NzAyMQ==",
+  "name": "sb19-native-dependencies",
+  "size_in_bytes": 95043,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17816887021",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17816887021/zip",
+  "expired": false,
+  "digest": "sha256:f49fd9cdb51fe84de81f633e1916796003e0f1eeb36151e3ea4b1ffc7d832112",
+  "created_at": "2026-12-25T01:59:16Z",
+  "updated_at": "2026-12-25T01:59:16Z",
+  "expires_at": "2027-01-01T01:56:06Z",
+  "workflow_run": {
+    "id": 51705388288,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb19",
+    "head_sha": "14685f59aacc998b7d306552104e043e3a3cc530"
+  }
+}

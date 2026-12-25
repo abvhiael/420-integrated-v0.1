@@ -1,0 +1,20 @@
+{
+  "id": 17825853114,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgyNTg1MzExNA==",
+  "name": "sb19-android-remediation",
+  "size_in_bytes": 1239,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17825853114",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17825853114/zip",
+  "expired": false,
+  "digest": "sha256:67b48c539a95ac1305c26f3763716666255b7e6a15e62ff490d071c71fc1a3e3",
+  "created_at": "2026-12-25T05:06:56Z",
+  "updated_at": "2026-12-25T05:06:56Z",
+  "expires_at": "2027-01-01T05:02:19Z",
+  "workflow_run": {
+    "id": 51728751815,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb19",
+    "head_sha": "e5372a8d22cf1f16c6c2365ff31b4fe13e72f014"
+  }
+}

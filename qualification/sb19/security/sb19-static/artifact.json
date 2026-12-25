@@ -1,0 +1,20 @@
+{
+  "id": 17815998813,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgxNTk5ODgxMw==",
+  "name": "sb19-static",
+  "size_in_bytes": 68621,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17815998813",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17815998813/zip",
+  "expired": false,
+  "digest": "sha256:b335e573734b9ed373ebee3a7f9da9fb4c6f4a4f4862fae2ccba87f02c07b160",
+  "created_at": "2026-12-25T01:55:45Z",
+  "updated_at": "2026-12-25T01:55:45Z",
+  "expires_at": "2027-01-01T01:53:48Z",
+  "workflow_run": {
+    "id": 51705102921,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb19",
+    "head_sha": "9c45d5b4625c1e9c179d51047ae2113d63daf4cd"
+  }
+}

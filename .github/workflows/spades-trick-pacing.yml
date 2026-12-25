@@ -1,0 +1,64 @@
+name: Spades focused card pacing and trick winner qualification
+on:
+  push:
+    branches: [fix/spades-trick-pacing]
+    paths: ['.github/workflows/spades-trick-pacing.yml']
+permissions:
+  contents: read
+jobs:
+  pacing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Freeze affected files and unchanged production authority
+        run: |
+          set -euo pipefail
+          mkdir -p ../../qualification/spades-pacing
+          git rev-parse HEAD > ../../qualification/spades-pacing/source-sha.txt
+          git diff --check f9eee3688fcd9398a199706fe0d9154ab2ee37b0 HEAD
+          git diff --exit-code f9eee3688fcd9398a199706fe0d9154ab2ee37b0 HEAD -- . ':!core/spades-local-ui.js' ':!core/spades-tabletop.js' ':!core/spades-local-sw.js' ':!scripts/qualify-spades-pacing.mjs'
+          git diff --exit-code f9eee3688fcd9398a199706fe0d9154ab2ee37b0 HEAD -- ../../cmd/bong-goggles-social ../../packages/spadesdeck ../../services/bong-goggles-account-social ../../deployments/bong-goggles-spades
+          sha256sum core/spades-local-ui.js core/spades-tabletop.js core/spades-local-sw.js scripts/qualify-spades-pacing.mjs > ../../qualification/spades-pacing/SOURCE-SHA256SUMS
+      - name: Scoped local and tabletop regression and production build
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node --check core/spades-local-ui.js
+          node --check core/spades-tabletop.js
+          node --check core/spades-local-sw.js
+          node --check scripts/qualify-spades-pacing.mjs
+          test "$(wc -c < core/spades-tabletop.js)" -le 40960
+          node --test test/spades-local.test.js test/spades-tabletop.test.js | tee ../../qualification/spades-pacing/unit.log
+          npm run build | tee ../../qualification/spades-pacing/build.log
+          cmp core/spades-local-ui.js dist/core/spades-local-ui.js
+          cmp core/spades-tabletop.js dist/core/spades-tabletop.js
+          cmp core/spades-local-sw.js dist/games/spades/play/sw.js
+      - name: Browser qualification of computer pacing and completed tricks
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+          node scripts/qualify-spades-pacing.mjs
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p ../../qualification/spades-pacing
+          cd ../../qualification/spades-pacing
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spades-trick-pacing-evidence
+          path: qualification/spades-pacing/
+          if-no-files-found: error
+          retention-days: 7

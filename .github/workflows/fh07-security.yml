@@ -1,0 +1,281 @@
+name: FH-07 Canadian 500 final endurance and security
+on:
+  push:
+    branches: [implementation/fh-07-security]
+    paths: ['.github/workflows/fh07-security.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fh07-security
+  cancel-in-progress: false
+env:
+  GOTOOLCHAIN: go1.26.12
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+      - name: Exact source and retained qualification integrity
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fh07"
+          git rev-parse HEAD > "$RUNNER_TEMP/fh07/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --name-only 8f035f526cd754793a764303280d7ddfff57cf9f HEAD > "$RUNNER_TEMP/fh07/CHANGED-PATHS"
+          python3 - <<'PY' | tee "$RUNNER_TEMP/fh07/scope.log"
+          import hashlib,json,os,pathlib,zipfile
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'fh07'
+          expected={'.github/workflows/fh07-security.yml','packages/fivehundred/fh07_endurance_test.go','bong-goggles/web/scripts/qualify-fh07-parity.mjs','services/bong-goggles-account-social/fh07_security_integration_test.go','docs/games/classics/FH-07-SECURITY-ENDURANCE.md'}
+          assert set((root/'CHANGED-PATHS').read_text().splitlines())==expected
+          retain={
+            'qualification/fh02/final/qualification.zip':'0123d298ebde19e43f3212a7345f99755e4523f5da0fde21dec779f6dc3ebc89',
+            'qualification/fh03/corrective/qualification.zip':'442e0a40fa001a23441adec6641d0f9a9cf7bc441d04db710845c057d8ca71cb',
+            'qualification/fh04/run-51819477602/qualification.zip':'72fa4fd92268a27a32e89c899f45b96f651b02c4259462d67587cc92c2203c50',
+            'qualification/fh05/run-51827835002/qualification.zip':'09862bb5a9ccb59df72448f86c55027102e1baf075839c9b93c68f8e30ba976f',
+            'qualification/fh06/run-51849042584/qualification.zip':'09d6400991ce0987ab035a7635fac709e7baa4cbbc436f169391a849c5e0c80c',
+            'qualification/fh06/run-51851180619/qualification.zip':'6bc61386612c4a4e507a2330a48fb051613a848540e20932a28a8c082d472de8'}
+          for n,h in retain.items():
+              p=pathlib.Path(n);assert hashlib.sha256(p.read_bytes()).hexdigest()==h,n
+              with zipfile.ZipFile(p) as z:assert z.testzip() is None,n
+          (root/'RETAINED.json').write_text(json.dumps({'baseline':'8f035f526cd754793a764303280d7ddfff57cf9f','runtimeChanges':0,'retained':retain,'responsiveBrowser':'FH-03/FH-04/FH-05/FH-06','coldBackendRestart':'FH-05','originalScenarioParity':'FH-02'},indent=2)+'\n')
+          print('FH07 SCOPE PASS exact qualification-only diff, six retained archives, unchanged runtime')
+          PY
+          while IFS= read -r f; do sha256sum "$f"; done < "$RUNNER_TEMP/fh07/CHANGED-PATHS" > "$RUNNER_TEMP/fh07/SOURCE-CHECKSUMS"
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/fh07"
+          cd "$RUNNER_TEMP/fh07"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fh07-scope
+          path: ${{ runner.temp }}/fh07/
+          if-no-files-found: error
+  endurance:
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [1,2501,5001,7501]
+    env:
+      FH07_START: ${{ matrix.start }}
+      FH07_COUNT: '2500'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Independent scoring oracle and complete seeded matches
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fh07"
+          git rev-parse HEAD > "$RUNNER_TEMP/fh07/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          export FH07_RESULT="$RUNNER_TEMP/fh07/ENDURANCE.json"
+          test "$(go env GOVERSION)" = go1.26.12
+          if [ "$FH07_START" = 1 ]; then
+            go test -count=1 -timeout=5m -v ./packages/fivehundred -run '^TestFH07ExhaustiveSettlementBoundaries$' | tee "$RUNNER_TEMP/fh07/settlement.log"
+          fi
+          go test -count=1 -timeout=39m -v ./packages/fivehundred -run '^TestFH07SeededEndurance$' | tee "$RUNNER_TEMP/fh07/endurance.log"
+          test -s "$FH07_RESULT"
+      - uses: actions/setup-node@v4
+        if: matrix.start == 1
+        with:
+          node-version: '22'
+      - name: Randomized JavaScript full-state parity against Go
+        if: matrix.start == 1
+        run: |
+          set -euo pipefail
+          FH07_GO_RESULT="$RUNNER_TEMP/fh07/ENDURANCE.json" FH07_PARITY_RESULT="$RUNNER_TEMP/fh07/PARITY.json" node bong-goggles/web/scripts/qualify-fh07-parity.mjs | tee "$RUNNER_TEMP/fh07/parity.log"
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/fh07"
+          cd "$RUNNER_TEMP/fh07"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fh07-endurance-${{ matrix.start }}
+          path: ${{ runner.temp }}/fh07/
+          if-no-files-found: error
+  security:
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fh07
+          POSTGRES_PASSWORD: fh07_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U fh07 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://fh07:fh07_ci@localhost:5432/account420_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Race-detected authenticated adversarial and concurrent complete matches
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fh07"
+          git rev-parse HEAD > "$RUNNER_TEMP/fh07/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          go test -race -tags 'account420_integration fh05_multiplayer' -count=1 -timeout=28m -v ./services/bong-goggles-account-social -run '^TestFH07AuthenticatedAdversarialConcurrency$' | tee "$RUNNER_TEMP/fh07/security.log"
+          grep -F 'FH07 SECURITY CONCURRENCY PASS' "$RUNNER_TEMP/fh07/security.log"
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/fh07"
+          cd "$RUNNER_TEMP/fh07"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fh07-security
+          path: ${{ runner.temp }}/fh07/
+          if-no-files-found: error
+  dependencies:
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Exact affected service build and module integrity
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fh07"
+          git rev-parse HEAD > "$RUNNER_TEMP/fh07/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(go env GOVERSION)" = go1.26.12
+          go mod download
+          go mod verify | tee "$RUNNER_TEMP/fh07/modules.log"
+          go list -m all | tee -a "$RUNNER_TEMP/fh07/modules.log"
+          bash cmd/bong-goggles-social/build.sh "$RUNNER_TEMP/fh07-social"
+          go version -m "$RUNNER_TEMP/fh07-social" | tee "$RUNNER_TEMP/fh07/build.log"
+          sha256sum "$RUNNER_TEMP/fh07-social" > "$RUNNER_TEMP/fh07/binary.sha256"
+          go list -deps ./packages/fivehundred | tee "$RUNNER_TEMP/fh07/engine-deps.log"
+          if grep -Ei '(420bet|wager|escrow|wallet|token.transfer)' "$RUNNER_TEMP/fh07/engine-deps.log"; then exit 1; fi
+          python3 - <<'PY' | tee "$RUNNER_TEMP/fh07/boundaries.log"
+          from pathlib import Path
+          import re
+          files=[p for p in Path('packages/fivehundred').glob('*.go') if not p.name.endswith('_test.go')]+list(Path('services/bong-goggles-account-social').glob('classic_five_hundred*.go'))+list(Path('bong-goggles/web/core').glob('five-hundred-*.js'))
+          for p in files:
+              s=p.read_text()
+              if p.suffix=='.go':
+                  imports=re.findall(r'(?m)^\s*(?:import\s+)?(?:\w+\s+)?"([^"\n]+)"\s*$',s)
+              else:
+                  imports=re.findall(r'(?m)^\s*import\s+.*?from\s+[\'"]([^\'"]+)[\'"]',s)
+              assert not any(re.search(r'420bet|wager|escrow|wallet|token-transfer',x,re.I) for x in imports),(p,imports)
+          print('FH07 ECONOMIC BOUNDARY PASS',len(files),'runtime files')
+          PY
+      - name: Reachable affected Go vulnerability scan
+        run: |
+          set -euo pipefail
+          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          "$(go env GOPATH)/bin/govulncheck" -version | tee "$RUNNER_TEMP/fh07/govuln.log"
+          "$(go env GOPATH)/bin/govulncheck" ./cmd/bong-goggles-social ./services/bong-goggles-account-social/... ./packages/fivehundred 2>&1 | tee -a "$RUNNER_TEMP/fh07/govuln.log"
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/fh07"
+          cd "$RUNNER_TEMP/fh07"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fh07-dependencies
+          path: ${{ runner.temp }}/fh07/
+          if-no-files-found: error
+  archive:
+    needs: [scope,endurance,security,dependencies]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh07
+          sparse-checkout-cone-mode: true
+      - name: Permanently archive all original qualification artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCOPE: ${{ needs.scope.result }}
+          ENDURANCE: ${{ needs.endurance.result }}
+          SECURITY: ${{ needs.security.result }}
+          DEPENDENCIES: ${{ needs.dependencies.result }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile
+          run=os.environ['GITHUB_RUN_ID'];repo=os.environ['GITHUB_REPOSITORY'];sha=os.environ['GITHUB_SHA']
+          dest=pathlib.Path('qualification/fh07/run-'+run);dest.mkdir(parents=True,exist_ok=True)
+          artifacts=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}/artifacts?per_page=100']))['artifacts']
+          expected={'fh07-scope','fh07-security','fh07-dependencies','fh07-endurance-1','fh07-endurance-2501','fh07-endurance-5001','fh07-endurance-7501'}
+          assert artifacts and all(a['name'] in expected for a in artifacts)
+          records=[];metrics=[];parity=None
+          for a in artifacts:
+              name=a['name'];raw=subprocess.check_output(['gh','api',f'repos/{repo}/actions/artifacts/{a["id"]}/zip'])
+              digest=hashlib.sha256(raw).hexdigest();assert digest==a['digest'].removeprefix('sha256:')
+              p=dest/(name+'.zip');p.write_bytes(raw)
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  names=set(z.namelist());checks={}
+                  for line in z.read('SHA256SUMS').decode().splitlines():
+                      h,n=line.split(maxsplit=1);n=n.removeprefix('./');assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h;checks[n]=h
+                  assert set(checks)==names-{'SHA256SUMS'}
+                  assert z.read('RUN-ID').decode().strip()==run
+                  if 'SOURCE-SHA' in names:assert z.read('SOURCE-SHA').decode().strip()==sha
+                  if 'ENDURANCE.json' in names:metrics.append(json.loads(z.read('ENDURANCE.json')))
+                  if 'PARITY.json' in names:parity=json.loads(z.read('PARITY.json'))
+                  records.append({'name':name,'artifact':a['id'],'sha256':digest,'bytes':len(raw),'gitBlob':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),'members':sorted(names),'checksums':checks})
+          results={k:os.environ[k] for k in ['SCOPE','ENDURANCE','SECURITY','DEPENDENCIES']}
+          if all(v=='success' for v in results.values()):
+              assert {r['name'] for r in records}==expected
+              assert sorted((x['start'],x['matches']) for x in metrics)==[(1,2500),(2501,2500),(5001,2500),(7501,2500)]
+              assert parity['matches']==128 and len(parity['digests'])==128
+              assert next(x for x in metrics if x['start']==1)['parity']==parity['digests']
+          (dest/'PROVENANCE.json').write_text(json.dumps({'run':int(run),'source':sha,'results':results,'artifacts':records,'endurance':metrics,'parity':parity},indent=2)+'\n')
+          print('FH07 archived artifacts',len(records),'checksums',sum(len(x['checksums']) for x in records),'results',results)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "qualification/fh07/run-$GITHUB_RUN_ID"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-07 permanently archive exact qualification evidence"
+          git push origin HEAD:implementation/fh-07-security

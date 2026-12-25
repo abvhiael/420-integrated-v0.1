@@ -11,9 +11,9 @@
     "retention": "Original remains in owner's Library; published derivative retains selected composition, downsampled to 180x120 with rounded transparent corners. Original bytes not included in repository."
   },
   "budget": {
-    "totalBytes": 32768,
-    "maxAssetBytes": 16384,
-    "publicationBytes": 150000
+    "totalBytes": 8500000,
+    "maxAssetBytes": 3000000,
+    "publicationBytes": 8700000
   },
   "assets": [
     {
@@ -50,28 +50,31 @@
       "role": "Independent derived branding"
     },
     {
-      "file": "golden-hour.svg",
-      "width": 240,
-      "height": 180,
-      "bytes": 453,
+      "file": "golden-hour.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2900171,
+      "sha256": "c51ce8705d8b0aa7ca72eb17ba60b1f079128192628b4c14417a7e9c56b6aea0",
       "transparent": false,
-      "role": "Illustrative sample artwork"
+      "role": "Owner-approved AI-generated sample photography, not a user post"
     },
     {
-      "file": "botanical.svg",
-      "width": 240,
-      "height": 180,
-      "bytes": 619,
+      "file": "botanical.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2698098,
+      "sha256": "1b49e0c07a62d6ca6d92f645572b88000cc9dd8e3f4d2abde356a13165613945",
       "transparent": false,
-      "role": "Illustrative sample artwork"
+      "role": "Owner-approved AI-generated sample photography, not a user post"
     },
     {
-      "file": "mountain-light.svg",
-      "width": 240,
-      "height": 180,
-      "bytes": 480,
+      "file": "mountain-light.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2392069,
+      "sha256": "2d18f40d7c49dc338aa62e98c252be3faaefa54ecd71b33dc43d3a87424c8071",
       "transparent": false,
-      "role": "Illustrative sample artwork"
+      "role": "Owner-approved AI-generated sample photography, not a user post"
     }
   ]
 }

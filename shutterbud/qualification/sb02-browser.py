@@ -21,6 +21,10 @@ with sync_playwright() as p:
         page.goto(origin+"/")
         expect(page.locator("h1")).to_have_text("Your feed")
         assert page.locator("#status").inner_text().startswith("Design preview")
+        expected_photos={"golden-hour.png","botanical.png","mountain-light.png"}
+        page.wait_for_function("Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)")
+        assert set(page.locator(".photo-card .photo").evaluate_all("imgs=>imgs.map(i=>i.src.split('/').pop())"))==expected_photos
+        assert set(page.locator(".story-link img").evaluate_all("imgs=>imgs.map(i=>i.src.split('/').pop())"))==expected_photos
         for mode in ["light","dark"]:
             if mode=="dark": page.locator("#theme").click()
             assert page.locator("html").get_attribute("data-theme")==mode
@@ -34,6 +38,7 @@ with sync_playwright() as p:
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,route,mode)
                 page.wait_for_function("Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)")
                 assert page.evaluate("Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)"),(width,route,mode)
+                assert page.evaluate("Array.from(document.querySelectorAll('.photo,.story-link img')).every(i=>i.src.endsWith('.png')&&i.naturalWidth===1448&&i.naturalHeight===1086)"),(width,route,mode)
                 assert page.locator("main button:not([data-filter]):not([data-frame]):not([disabled])").count()==0
                 if route=="explore":
                     page.get_by_role("button",name="Botanical",exact=True).click()

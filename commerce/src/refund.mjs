@@ -1,4 +1,15 @@
+import {AbiCoder,keccak256,toUtf8Bytes} from 'ethers';
 import {requireThat,bytes32,wallet} from './security.mjs';
+
+// Domain-separated, typed native refund commitment. This specifies a proposed
+// remedy, not Pay approval or evidence of delivery. The deterministic refund ID
+// is the exact commitment and is consumed by the existing RefundManager.
+export function arbitrationRefundCommitment({chainId,caseId,round,orderId,paymentId,recipient,asset,amount}) {
+ requireThat(Number.isInteger(round)&&round>=0&&round<=255,'invalid_arbitration_round');
+ bytes32(caseId);bytes32(orderId);bytes32(paymentId);
+ requireThat(typeof amount==='string'&&/^[1-9][0-9]{0,77}$/.test(amount)&&BigInt(amount)<2n**256n,'refund_amount_invalid');
+ return keccak256(AbiCoder.defaultAbiCoder().encode(['bytes32','uint256','bytes32','uint8','bytes32','bytes32','address','address','uint256'],[keccak256(toUtf8Bytes('420/market/arbitration/refund/v1')),BigInt(chainId),caseId,round,orderId,paymentId,wallet(recipient),wallet(asset),BigInt(amount)]));
+}
 
 // Pure eligibility planning. Merchant-funded Pay checkout or independent governance
 // must execute on-chain; an HTTP request or proposal is never financial authority.

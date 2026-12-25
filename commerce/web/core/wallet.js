@@ -126,7 +126,7 @@ export class WalletSession {
         const order=(await v.call(this.config.contracts.OrderRegistry420.address,orderABI,'getOrder',[plan.orderId]))[0];
         if(Number(order.status)!==6||!((order.seller.toLowerCase()===this.address&&order.buyer.toLowerCase()===plan.respondent)||(order.buyer.toLowerCase()===this.address&&order.seller.toLowerCase()===plan.respondent))||this.address===plan.respondent||plan.claimant!==this.address||order.disputeHash!==plan.claimHash)fail('Market dispute is not finalized for this claim.');
       }else{
-        if(args[0]!==plan.caseId||plan.action!==method)fail('Arbitration case action changed.');
+        if(args[0]!==plan.caseId||plan.action!==method||plan.requester!==this.address)fail('Arbitration case action changed.');
         const record=(await v.call(v.addr.cases,caseABI,'getCase',[plan.caseId]))[0];
         if(!record.exists||![record.claimant.toLowerCase(),record.respondent.toLowerCase()].includes(this.address)||record.claimant.toLowerCase()!==plan.claimant||record.respondent.toLowerCase()!==plan.respondent||record.domainId!==domain||record.originComponentId!==origin||record.originObjectId!==plan.orderId||record.claimHash!==plan.claimHash||record.requestedRemedyHash!==plan.requestedRemedyHash||Number(record.round)!==plan.round)fail('Arbitration case or round mismatch.');
         const order=(await v.call(this.config.contracts.OrderRegistry420.address,orderABI,'getOrder',[plan.orderId]))[0];

@@ -1,0 +1,116 @@
+{
+  "id": 159821666972,
+  "run_id": 51700864620,
+  "workflow_name": "SB-18 iOS native qualification",
+  "head_branch": "feature/shutterbud-sb18",
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51700864620",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOUDQ1jc8AAAAlNh0anA",
+  "head_sha": "f32e92030a11cc67e97365897829246732143572",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/159821666972",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51700864620/job/159821666972",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-25T01:20:32Z",
+  "started_at": "2026-12-25T01:21:11Z",
+  "completed_at": "2026-12-25T01:26:32Z",
+  "name": "ios",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-25T01:21:11Z",
+      "completed_at": "2026-12-25T01:21:12Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-25T01:21:12Z",
+      "completed_at": "2026-12-25T01:22:44Z"
+    },
+    {
+      "name": "Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-25T01:22:44Z",
+      "completed_at": "2026-12-25T01:22:45Z"
+    },
+    {
+      "name": "Generate and build exact iOS source",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-25T01:22:45Z",
+      "completed_at": "2026-12-25T01:23:11Z"
+    },
+    {
+      "name": "Compare clean repeat unsigned app content",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-25T01:23:11Z",
+      "completed_at": "2026-12-25T01:23:19Z"
+    },
+    {
+      "name": "Real iOS simulator qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-25T01:23:19Z",
+      "completed_at": "2026-12-25T01:26:09Z"
+    },
+    {
+      "name": "Run mkdir -p sb18-ios-evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-25T01:26:09Z",
+      "completed_at": "2026-12-25T01:26:10Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-25T01:26:10Z",
+      "completed_at": "2026-12-25T01:26:12Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-25T01:26:12Z",
+      "completed_at": "2026-12-25T01:26:12Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-25T01:26:12Z",
+      "completed_at": "2026-12-25T01:26:13Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-25T01:26:13Z",
+      "completed_at": "2026-12-25T01:26:30Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/159821666972",
+  "labels": [
+    "macos-15"
+  ],
+  "runner_id": 1000219012,
+  "runner_name": "GitHub Actions 1000219012",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

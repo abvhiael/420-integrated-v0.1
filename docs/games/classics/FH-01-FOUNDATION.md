@@ -1,6 +1,6 @@
 # FH-01 — Canadian 500 / Cinq Cent foundation
 
-Status: IMPLEMENTED — qualification pending; not released. Parent BC-16. Eight milestones: FH-01 foundation; FH-02 complete deterministic JS/Go rules engine and parity; FH-03 complete interface, English/Canadian French and permanent Rules button with dismissible printable rules; FH-04 three AI difficulties and complete local play; FH-05 authoritative multiplayer and persistence; FH-06 social/history/statistics/rematches; FH-07 final endurance and security; FH-08 production publication and closure. No sub-milestones or other regional rules.
+Status: QUALIFIED AND CLOSED (effective on merge into main, 2026-12-25); foundation only, not released. Parent BC-16. Eight milestones: FH-01 foundation; FH-02 complete deterministic JS/Go rules engine and parity; FH-03 complete interface, English/Canadian French and permanent Rules button with dismissible printable rules; FH-04 three AI difficulties and complete local play; FH-05 authoritative multiplayer and persistence; FH-06 social/history/statistics/rematches; FH-07 final endurance and security; FH-08 production publication and closure. No sub-milestones or other regional rules.
 
 ## Canonical digital rules (canadian-500 v1.0.0)
 
@@ -22,15 +22,21 @@ References: [Pagat Canadian Five Hundred](https://www.pagat.com/euchre/500.html#
 
 ## Artwork and acceptance
 
-Source checkout 87904f99bd1f79e180db3692a6aa9c2e03bcc263. All 148 uploaded PNGs pinned by Git blob and byte count in [art inventory](../../../bong-goggles/web/core/five-hundred-art.json). The 56 cards include the full 52 faces, two jokers and two backs; lower ranks 2/3 remain artwork only. All cards must decode as RGBA 240 × 336 with meaningful alpha. Reference artwork and Australian-style special bid controls are not published. Avatar 06 differs from the earlier local ZIP; the latest owner-uploaded main version is authoritative and will be decoded/verified rather than overwritten. Source-only art retained. Portrait likeness/licensing and applicable production publication review remain FH-08 release requirements; art is not evidence of endorsement.
+Source checkout 87904f99bd1f79e180db3692a6aa9c2e03bcc263. All 148 uploaded PNGs pinned by Git blob and byte count in [art inventory](../../../bong-goggles/web/core/five-hundred-art.json). The 56 cards include the full 52 faces, two jokers and two backs; lower ranks 2/3 remain artwork only. All cards must decode as RGBA 240 × 336 with meaningful alpha. Reference artwork and Australian-style special bid controls are not published. Avatar 06 differs from the earlier local ZIP; the latest owner-uploaded main version is authoritative and was decoded and verified rather than overwritten. Source-only art retained. Portrait likeness/licensing and applicable production publication review remain FH-08 release requirements; art is not evidence of endorsement.
 
 Build publishes an exact allowlist and independently checks output checksums, PNG geometry, transparency, names, and rejects source drift. Catalogue remains planned with no Play link or gameplay authority. Existing generic room infrastructure is not activated for 500 here; its legacy room projection is not the Canadian gameplay ruleset. FH-05 will enforce the exact four-seat match boundary.
 
 | Acceptance | State |
 |---|---|
-| Uploaded inventory and Git identity | Pinned; qualification pending |
-| Card dimensions, alpha, full PNG decode, source/publication checksums | Qualification pending |
-| Canadian rules and examples | Defined; rules engine/parity in FH-02 |
-| Catalogue and approved logo integration, no gameplay activation | Implemented; qualification pending |
-| Exact source build and scoped regression | Qualification pending |
-| Permanent evidence, independent readback and integration | Pending |
+| Uploaded inventory and Git identity | PASS — 148 pinned PNGs; 127 published |
+| Card dimensions, alpha, full PNG decode, source/publication checksums | PASS — all 56 cards 240 × 336 with alpha; source and publication checksums verified |
+| Canadian rules and examples | PASS — specification and canonical deck/contracts/scoring test; rules engine/parity remains FH-02 |
+| Catalogue and approved logo integration, no gameplay activation | PASS — catalogue, shared-screen compatibility, unreleased links suppressed |
+| Exact source build and scoped regression | PASS — final targeted regression 2/2; prior 5/5; full static publication gate passed |
+| Permanent evidence, independent readback and integration | PASS — original, corrective and final ZIPs independently verified; closure effective on main merge |
+
+## Final qualification and closure record (2026-12-25)
+
+Exact qualified source: `f43c80d3acadb455a53583d6f848e884bf5bcce4`. [Final qualification #51738672735](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51738672735) completed successfully: 2/2 final scoped regressions, all 148 source PNGs and 127 published assets (12,962,888 bytes), static publication and historical frontend budgets. Backgammon remains at 1,339 / 2,610 bytes; its ceilings were not increased. The initial rules check and first corrective 5/5 checks are retained; final source preserves shared-screen compatibility without exposing unreleased gameplay links. No runtime files changed after qualification. This is foundation acceptance only, not game-engine, multiplayer, browser gameplay or production release acceptance.
+
+Permanent [evidence](../../../qualification/fh01/): original failed #51735305013, first corrective #51735790347, final successful #51738672735. All three original ZIPs independently downloaded and verified: 19/19 internal checksum entries; remote repository blob identities match original bytes. Final archive artifact 17830687485, 17,140 bytes, SHA-256 `de773b139d7d5acbcdcf6b44156bae965032eacc41afe6d72871331a4f1d167d`, Git blob `2eee44450e9f9449c9f1b6d430721d8baad2ae0e`. [Archival retry #51741131187](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51741131187) passed; first archive-only attempt #51740857622 verified ZIP checksums but failed on CLI terminal escape sequences, with its job log retained. Original unintended broad web run #51735790359 (1100/1108 passed) is retained separately and not credited as FH-01 qualification. The two identified FH-01 screen/catalogue regressions were corrected and covered by the final targeted run; remaining broad-suite failures are not declared resolved or baseline-qualified. No production deployment or unrelated application retest is claimed. FH-02–FH-08 remain open. FH-01 closure takes effect when this record is merged into main.

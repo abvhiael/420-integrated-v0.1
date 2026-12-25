@@ -1,0 +1,439 @@
+{
+  "schema": "fh02-parity-v1",
+  "ruleset": "canadian-500",
+  "cases": [
+    {
+      "id": "contract-6-spades",
+      "seed": 1,
+      "dealer": 0,
+      "contract": "6-spades",
+      "allPass": true,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-6-clubs",
+      "seed": 2,
+      "dealer": 1,
+      "contract": "6-clubs",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-6-diamonds",
+      "seed": 3,
+      "dealer": 2,
+      "contract": "6-diamonds",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-6-hearts",
+      "seed": 4,
+      "dealer": 3,
+      "contract": "6-hearts",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-6-no-trump",
+      "seed": 5,
+      "dealer": 0,
+      "contract": "6-no-trump",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-7-spades",
+      "seed": 6,
+      "dealer": 1,
+      "contract": "7-spades",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-7-clubs",
+      "seed": 7,
+      "dealer": 2,
+      "contract": "7-clubs",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-7-diamonds",
+      "seed": 8,
+      "dealer": 3,
+      "contract": "7-diamonds",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-7-hearts",
+      "seed": 9,
+      "dealer": 0,
+      "contract": "7-hearts",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-7-no-trump",
+      "seed": 10,
+      "dealer": 1,
+      "contract": "7-no-trump",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-8-spades",
+      "seed": 11,
+      "dealer": 2,
+      "contract": "8-spades",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-8-clubs",
+      "seed": 12,
+      "dealer": 3,
+      "contract": "8-clubs",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-8-diamonds",
+      "seed": 13,
+      "dealer": 0,
+      "contract": "8-diamonds",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-8-hearts",
+      "seed": 14,
+      "dealer": 1,
+      "contract": "8-hearts",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-8-no-trump",
+      "seed": 15,
+      "dealer": 2,
+      "contract": "8-no-trump",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-9-spades",
+      "seed": 16,
+      "dealer": 3,
+      "contract": "9-spades",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-9-clubs",
+      "seed": 17,
+      "dealer": 0,
+      "contract": "9-clubs",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-9-diamonds",
+      "seed": 18,
+      "dealer": 1,
+      "contract": "9-diamonds",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-9-hearts",
+      "seed": 19,
+      "dealer": 2,
+      "contract": "9-hearts",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-9-no-trump",
+      "seed": 20,
+      "dealer": 3,
+      "contract": "9-no-trump",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-10-spades",
+      "seed": 21,
+      "dealer": 0,
+      "contract": "10-spades",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-10-clubs",
+      "seed": 22,
+      "dealer": 1,
+      "contract": "10-clubs",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-10-diamonds",
+      "seed": 23,
+      "dealer": 2,
+      "contract": "10-diamonds",
+      "allPass": false,
+      "match": false,
+      "policy": "first"
+    },
+    {
+      "id": "contract-10-hearts",
+      "seed": 24,
+      "dealer": 3,
+      "contract": "10-hearts",
+      "allPass": false,
+      "match": false,
+      "policy": "last"
+    },
+    {
+      "id": "contract-10-no-trump",
+      "seed": 25,
+      "dealer": 0,
+      "contract": "10-no-trump",
+      "allPass": false,
+      "match": true,
+      "policy": "first"
+    },
+    {
+      "id": "contract-nullo",
+      "seed": 26,
+      "dealer": 1,
+      "contract": "nullo",
+      "allPass": false,
+      "match": true,
+      "policy": "last"
+    },
+    {
+      "id": "nullo-success",
+      "seed": 77,
+      "dealer": 0,
+      "contract": "nullo",
+      "allPass": false,
+      "match": false,
+      "policy": "first",
+      "deck": [
+        "clubs-4",
+        "clubs-5",
+        "clubs-6",
+        "spades-ace",
+        "spades-king",
+        "spades-queen",
+        "clubs-10",
+        "clubs-9",
+        "diamonds-ace",
+        "diamonds-6",
+        "diamonds-5",
+        "diamonds-4",
+        "hearts-7",
+        "hearts-6",
+        "hearts-5",
+        "clubs-7",
+        "clubs-8",
+        "spades-4",
+        "spades-5",
+        "spades-jack",
+        "spades-10",
+        "spades-9",
+        "clubs-ace",
+        "diamonds-king",
+        "diamonds-queen",
+        "diamonds-jack",
+        "diamonds-10",
+        "hearts-ace",
+        "hearts-king",
+        "hearts-queen",
+        "hearts-jack",
+        "spades-6",
+        "spades-7",
+        "spades-8",
+        "clubs-king",
+        "clubs-queen",
+        "clubs-jack",
+        "diamonds-9",
+        "diamonds-8",
+        "diamonds-7",
+        "hearts-10",
+        "hearts-9",
+        "hearts-8",
+        "hearts-4",
+        "joker-black",
+        "joker-red"
+      ],
+      "expectSuccess": true
+    },
+    {
+      "id": "nullo-failure",
+      "seed": 78,
+      "dealer": 0,
+      "contract": "nullo",
+      "allPass": false,
+      "match": false,
+      "policy": "first",
+      "deck": [
+        "hearts-ace",
+        "hearts-king",
+        "hearts-queen",
+        "hearts-4",
+        "spades-ace",
+        "spades-king",
+        "spades-5",
+        "spades-4",
+        "clubs-ace",
+        "clubs-6",
+        "clubs-5",
+        "clubs-4",
+        "diamonds-7",
+        "diamonds-6",
+        "diamonds-5",
+        "hearts-jack",
+        "hearts-10",
+        "hearts-9",
+        "hearts-8",
+        "spades-queen",
+        "spades-jack",
+        "spades-10",
+        "spades-9",
+        "clubs-king",
+        "clubs-queen",
+        "clubs-jack",
+        "clubs-10",
+        "diamonds-ace",
+        "diamonds-king",
+        "diamonds-queen",
+        "diamonds-jack",
+        "hearts-7",
+        "hearts-6",
+        "hearts-5",
+        "spades-8",
+        "spades-7",
+        "spades-6",
+        "clubs-9",
+        "clubs-8",
+        "clubs-7",
+        "diamonds-10",
+        "diamonds-9",
+        "diamonds-8",
+        "diamonds-4",
+        "joker-black",
+        "joker-red"
+      ],
+      "expectSuccess": false
+    }
+  ],
+  "scoring": [
+    [
+      40,
+      60,
+      80,
+      100,
+      120
+    ],
+    [
+      140,
+      160,
+      180,
+      200,
+      220
+    ],
+    [
+      240,
+      260,
+      280,
+      300,
+      320
+    ],
+    [
+      340,
+      360,
+      380,
+      400,
+      420
+    ],
+    [
+      440,
+      460,
+      480,
+      500,
+      520
+    ]
+  ],
+  "tricks": [
+    {
+      "trump": "hearts",
+      "lead": "hearts",
+      "cards": [
+        "diamonds-jack",
+        "hearts-jack",
+        "joker-red",
+        "joker-black"
+      ],
+      "winner": 3
+    },
+    {
+      "trump": "spades",
+      "lead": "clubs",
+      "cards": [
+        "clubs-ace",
+        "clubs-jack",
+        "spades-4",
+        "clubs-king"
+      ],
+      "winner": 1
+    },
+    {
+      "trump": "no-trump",
+      "lead": "diamonds",
+      "cards": [
+        "diamonds-ace",
+        "joker-red",
+        "diamonds-king",
+        "joker-black"
+      ],
+      "winner": 3
+    },
+    {
+      "trump": "clubs",
+      "lead": "hearts",
+      "cards": [
+        "hearts-4",
+        "hearts-ace",
+        "spades-ace",
+        "diamonds-ace"
+      ],
+      "winner": 1
+    }
+  ]
+}

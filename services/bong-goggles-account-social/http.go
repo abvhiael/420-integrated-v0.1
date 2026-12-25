@@ -244,7 +244,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  // process starts. Give this account-bound read a distinct bounded deadline;
  // preserve the standard eight-second deadline for all other requests.
  timeout:=8*time.Second
- if r.Method=="GET"&&r.URL.Path=="/v1/classic-sessions/history-rollin-stoned"{timeout=30*time.Second}
+ if r.Method=="GET"&&(r.URL.Path=="/v1/classic-sessions/history-rollin-stoned"||r.URL.Path=="/v1/classic-sessions/history-500"){timeout=30*time.Second}
  ctx,cancel:=context.WithTimeout(r.Context(),timeout);defer cancel()
  cookie:=getCookie(r,sessionCookieName)
  viewer,e:=h.SignOn.Verify(ctx,cookie)

@@ -91,6 +91,11 @@ func TestSB20ActualPerformanceRecovery(t *testing.T){
  if count("SELECT count(*) FROM shutterbud.posts WHERE id=$1 AND state='scheduled' AND schedule_attempts=1 AND schedule_retry_at>clock_timestamp()",poison)!=1{t.Fatal("poison work was not durably deferred")}
  w:=httptest.NewRecorder();h.postImage(w,httptest.NewRequest("GET",Origin+pubPrefix+"posts/"+due+"/image/1",nil),ctx,viewer,due,1);if w.Code!=200||!bytes.Equal(w.Body.Bytes(),photo.Bytes()){t.Fatal("actual media readback",w.Code)}
  if count("SELECT count(*) FROM shutterbud.posts WHERE id=$1 AND state='published' AND revision=2",due)!=1{t.Fatal("scheduler restart/replay")}
+ // Retain local durable journals through the actual dump/restore rehearsal.
+ exec("INSERT INTO shutterbud.reward_requests(root_kind,publication_id,subject,source_key) VALUES('post',$1,$2,$3)",due,owner,"0x"+digestVisual(photo.Bytes()))
+ exec("INSERT INTO shutterbud.canonical_media(id,subject,kind,source_id,slot,rendition,mime,sha256,size_bytes,source_sha256,scanner,staged) VALUES($1,$2,'post',$3,1,'main','image/png',$4,$5,$4,'SB20 fixture',$6)",sb20ID(50000),owner,due,digestVisual(photo.Bytes()),photo.Len(),photo.Bytes())
+ exec("INSERT INTO shutterbud.notice_events(id,recipient,actor,kind,target) VALUES($1,$2,$3,'like',$4)",sb20ID(50001),owner,viewer,due)
+ exec("INSERT INTO shutterbud.notice_delivery(event_id,channel) VALUES($1,'email')",sb20ID(50001))
  t.Log("SB20 bounded gallery, concurrent feed/publication, authorization, snapshot and scheduler recovery PASS")
 }
 func TestSB20RestoredDatabase(t *testing.T){
@@ -102,6 +107,11 @@ func TestSB20RestoredDatabase(t *testing.T){
  if posts!=1214||commands!=24||galleries!=100{t.Fatalf("restored durable counts %d %d %d",posts,commands,galleries)}
  h:=&Handler{db:db};p,e:=h.feed(ctx,sb20ID(2),"latest","","",25);if e!=nil||len(p.Items)!=25{t.Fatal("restored feed unavailable",e)}
  if _,e=db.Exec("DELETE FROM shutterbud.publication_commands");e==nil{t.Fatal("restore widened grants")}
+ var staged []byte;var digest,stage string
+ if e=admin.QueryRow("SELECT staged,sha256,stage FROM shutterbud.canonical_media WHERE id=$1",sb20ID(50000)).Scan(&staged,&digest,&stage);e!=nil||digestVisual(staged)!=digest||stage!="STAGED"{t.Fatal("restored journal bytes",e)}
+ var source,status string
+ if e=admin.QueryRow("SELECT source_key FROM shutterbud.reward_requests WHERE publication_id=$1",sb20ID(40000)).Scan(&source);e!=nil||source!="0x"+digest{t.Fatal("restored reward request",e)}
+ if e=admin.QueryRow("SELECT status FROM shutterbud.notice_delivery WHERE event_id=$1 AND channel='email'",sb20ID(50001)).Scan(&status);e!=nil||status!="pending"{t.Fatal("restored queue",e)}
  t.Log("SB20 restored runtime, durable publication ledger, media and gallery inventory PASS")
 }
 

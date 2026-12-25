@@ -1,0 +1,199 @@
+name: SB-20 scoped PostgreSQL performance, recovery and browser qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb20']
+    paths: ['.github/workflows/sb20-performance-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Exact source and disposable databases
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-db"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+      - name: Immutable historical migrations and real migration rollback
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-db"
+          git diff --exit-code 651af48627f50553c40b01a0deefbc16664e6c0f HEAD -- services/shutterbud/schema.sql services/shutterbud/migrations/00[2-9]*.sql services/shutterbud/migrations/01[0-4]*.sql
+          pg_dump --version | tee "$d/postgres-version.txt"
+          go test -race -tags sb20_integration -count=1 -v ./services/shutterbud -run '^TestSB20PrepareUpgrade$' | tee "$d/pre-upgrade.txt"
+          pg_dump --format=custom --file="$d/pre-upgrade.dump" "$SB03_OPERATOR_DSN"
+          go test -race -tags sb20_integration -count=1 -v ./services/shutterbud -run '^TestSB20Upgrade$' | tee "$d/upgrade.txt"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "DROP DATABASE shutterbud WITH (FORCE)"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          pg_restore --exit-on-error --dbname="$SB03_OPERATOR_DSN" "$d/pre-upgrade.dump"
+          test "$(psql "$SB03_OPERATOR_DSN" -At -c 'SELECT max(version) FROM shutterbud.schema_versions')" = 14
+          test "$(psql "$SB03_OPERATOR_DSN" -At -c "SELECT display_name FROM shutterbud.profiles WHERE handle='sb20_upgrade'")" = "pre-upgrade sentinel"
+          go test -race -tags sb20_integration -count=1 -v ./services/shutterbud -run '^TestSB20Upgrade$' | tee "$d/re-upgrade.txt"
+          echo 'Actual pre-upgrade database restored, migration 14 verified, migration 15 reapplied' > "$d/rollback.txt"
+      - name: Actual concurrent feed, gallery, scheduler, media and database restoration
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-db"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "DROP DATABASE shutterbud WITH (FORCE)"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          go test -race -tags sb20_integration -count=1 -v -timeout 6m ./services/shutterbud -run '^TestSB20ActualPerformanceRecovery$' | tee "$d/performance.txt"
+          grep -F 'SB20 bounded gallery' "$d/performance.txt"
+          pg_dump --format=custom --file="$d/populated.dump" "$SB03_OPERATOR_DSN"
+          pg_restore --list "$d/populated.dump" > "$d/backup-inventory.txt"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "DROP DATABASE shutterbud WITH (FORCE)"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          pg_restore --exit-on-error --dbname="$SB03_OPERATOR_DSN" "$d/populated.dump"
+          go test -race -tags sb20_integration -count=1 -v ./services/shutterbud -run '^TestSB20RestoredDatabase$' | tee "$d/restore.txt"
+          grep -F 'SB20 restored runtime' "$d/restore.txt"
+      - if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-db"; mkdir -p "$d"
+          (cd "$d" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb20-db
+          path: ${{ runner.temp }}/sb20-db
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Exact source and disposable databases
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-browser"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticated desktop, tablet and mobile gallery qualification
+        run: |
+          set -euo pipefail
+          export SB05_BROWSER_EVIDENCE="$RUNNER_TEMP/sb20-browser"
+          export SB20_GALLERY_FIXTURE=1
+          node --check services/shutterbud/publishing.mjs
+          python -m py_compile shutterbud/qualification/sb05-browser.py
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps --only-shell chromium
+          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSB05ChromiumPublishing$' | tee "$SB05_BROWSER_EVIDENCE/browser.txt"
+          grep -F 'SB20 actual authenticated gallery pagination PASS' "$SB05_BROWSER_EVIDENCE/browser.txt"
+      - if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-browser"; mkdir -p "$d"
+          (cd "$d" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb20-browser
+          path: ${{ runner.temp }}/sb20-browser
+          if-no-files-found: error
+  queue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Exact source and disposable databases
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-queue"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+      - name: Actual feed regression and durable notification delivery restart
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -v -timeout 8m ./services/420id -run '^TestSB08ActualSocialExperience$' | tee "$RUNNER_TEMP/sb20-queue/recovery.txt"
+          grep -q -- '--- PASS: TestSB08ActualSocialExperience' "$RUNNER_TEMP/sb20-queue/recovery.txt"
+      - if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb20-queue"; mkdir -p "$d"
+          (cd "$d" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb20-queue
+          path: ${{ runner.temp }}/sb20-queue
+          if-no-files-found: error

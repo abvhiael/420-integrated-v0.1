@@ -61,7 +61,17 @@ func main(){
  if path:=os.Getenv("SB_ECOSYSTEM_SHARE_CONFIG");path!=""{st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("unsafe ecosystem share configuration")};raw,e:=os.ReadFile(path);var c sb.EcosystemShareConfig;if e!=nil||json.Unmarshal(raw,&c)!=nil||h.ConfigureEcosystemShares(c)!=nil{log.Fatal("ecosystem share configuration rejected")}}
  cancel();listener,e:=net.Listen("tcp","127.0.0.1:10000");if e!=nil{log.Fatal("listener failed")}
  server:=&http.Server{Handler:h,ReadHeaderTimeout:5*time.Second,ReadTimeout:12*time.Second,WriteTimeout:45*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16384}
- go func(){tick:=time.NewTicker(time.Minute);defer tick.Stop();for{c,done:=context.WithTimeout(ctx,10*time.Second);if h.RunDue(c)!=nil{log.Print("publication scheduler unavailable")};if sb.RunVisualRetention(c,db)!=nil{log.Print("visual retention unavailable")};if h.RunLiveRetention(c)!=nil{log.Print("live retention unavailable")};if h.PurgeSafety(c)!=nil{log.Print("safety retention unavailable")};if h.PurgeExperience(c)!=nil{log.Print("experience retention unavailable")};if sb.PurgeSponsored(c,db)!=nil{log.Print("sponsored retention unavailable")};_ =g.Purge(c);done();if os.Getenv("SB_COMMUNICATION_MODE")=="approved"{n,finish:=context.WithTimeout(ctx,20*time.Second);if h.RunNoticeDelivery(n)!=nil{log.Print("notice delivery unavailable")};finish()};select{case <-ctx.Done():return;case <-tick.C:}}}()
+ tasks:=[]maintenanceTask{
+  {"publication scheduler",10*time.Second,h.RunDue},
+  {"visual retention",10*time.Second,func(c context.Context)error{return sb.RunVisualRetention(c,db)}},
+  {"live retention",10*time.Second,h.RunLiveRetention},
+  {"safety retention",10*time.Second,h.PurgeSafety},
+  {"experience retention",10*time.Second,h.PurgeExperience},
+  {"sponsored retention",10*time.Second,func(c context.Context)error{return sb.PurgeSponsored(c,db)}},
+  {"gateway retention",10*time.Second,g.Purge},
+ }
+ if os.Getenv("SB_COMMUNICATION_MODE")=="approved"{tasks=append(tasks,maintenanceTask{"notice delivery",20*time.Second,h.RunNoticeDelivery})}
+ go runMaintenanceWorker(ctx,time.Minute,tasks,func(name string,_ error){log.Print(name+" unavailable")})
  go func(){<-ctx.Done();c,done:=context.WithTimeout(context.Background(),10*time.Second);defer done();_ =server.Shutdown(c)}()
  if e=server.Serve(listener);e!=nil&&e!=http.ErrServerClosed{log.Fatal("listener failed")}
 }

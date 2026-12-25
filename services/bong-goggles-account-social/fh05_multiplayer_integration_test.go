@@ -62,14 +62,14 @@ func TestFH05AuthenticatedPostgresCompositionMatrix(t *testing.T){
    frame,e:=a.decode(raw);if e!=nil{t.Fatal(e)};m,e:=fhRestore(frame);if e!=nil{t.Fatal(e)}
    if mask&(1<<seat)!=0{
     current:=fh05Get(t,h,cookies[seat],match.ID);move:=fh05Choose(t,current)
-    if !hold&&fhCompletedTrickHold(frame){cmd:=bc06Act(t,h,cookies[seat],match.ID,"move",match.Sequence+1,move,bc06ActionID(t));if cmd.Code!=409{t.Fatal("early completed trick advance",cmd.Code)};hold=true}
+    if !hold&&fhCompletedTrickHold(frame){if _,e=store.DB.Exec("UPDATE bg_account_social.classic_sessions SET updated_at=clock_timestamp() WHERE id=$1",match.ID);e!=nil{t.Fatal(e)};cmd:=bc06Act(t,h,cookies[seat],match.ID,"move",match.Sequence+1,move,bc06ActionID(t));if cmd.Code!=409{t.Fatal("early completed trick advance",cmd.Code)};hold=true}
     if _,e=store.DB.Exec("UPDATE bg_account_social.classic_sessions SET updated_at=clock_timestamp()-interval '2 seconds' WHERE id=$1",match.ID);e!=nil{t.Fatal(e)}
     id:=bc06ActionID(t);seq:=match.Sequence+1
     w:=bc06Act(t,h,cookies[seat],match.ID,"move",seq,move,id);if w.Code!=200{t.Fatalf("human mask=%d step=%d phase=%s code=%d %s",mask,step,frame.Phase,w.Code,w.Body.String())}
     var payload struct{Session ClassicSessionView};if json.Unmarshal(w.Body.Bytes(),&payload)!=nil{t.Fatal("response")};match=payload.Session;human++
     if !duplicate{retry:=bc06Act(t,h,cookies[seat],match.ID,"move",seq,move,id);if retry.Code!=200{t.Fatal("duplicate retry",retry.Code)};var ack struct{Session ClassicSessionView};_ =json.Unmarshal(retry.Body.Bytes(),&ack);if ack.Session.Sequence!=seq{t.Fatal("duplicate mutation")};duplicate=true}
    }else{
-    if !botPace{moved,err:=h.Sessions.RunBotTurn(ctx,match.ID);if err!=nil||moved{t.Fatal("early bot",moved,err)};botPace=true}
+    if !botPace{if _,e=store.DB.Exec("UPDATE bg_account_social.classic_sessions SET updated_at=clock_timestamp() WHERE id=$1",match.ID);e!=nil{t.Fatal(e)};moved,err:=h.Sessions.RunBotTurn(ctx,match.ID);if err!=nil||moved{t.Fatal("early bot",moved,err)};botPace=true}
     if _,e=store.DB.Exec("UPDATE bg_account_social.classic_sessions SET updated_at=clock_timestamp()-interval '2 seconds' WHERE id=$1",match.ID);e!=nil{t.Fatal(e)}
     moved,err:=h.Sessions.RunBotTurn(ctx,match.ID);if err!=nil||!moved{t.Fatalf("bot mask=%d step=%d phase=%s %v",mask,step,frame.Phase,err)};computer++;match=fh05Get(t,h,host,match.ID)
    }

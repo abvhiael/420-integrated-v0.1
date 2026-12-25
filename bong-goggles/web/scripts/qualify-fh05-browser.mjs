@@ -42,7 +42,7 @@ try{
   if(!lost){const res=await r.fetch();assert.equal(res.status(),200);lost=body;await r.abort();}else await r.continue();
  });
  await choose(actor,views[s.turnSeat],true);
- await wait(actor,()=>Object.keys(sessionStorage).some(k=>k.startsWith('fh05-pending-')));
+ for(let i=0;!lost&&i<100;i++)await new Promise(r=>setTimeout(r,50));assert.ok(lost,'server did not commit lost response');
  await actor.reload();
  await wait(actor,()=>Number(document.querySelector('[data-sequence]')?.dataset.sequence)>=2);
  assert.ok(lost);assert.ok(requests.length>=2);assert.deepEqual(requests[1],lost);

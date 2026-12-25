@@ -411,6 +411,14 @@ func (a *RulesAdapter)chooseMoveBoundedContext(ctx context.Context,raw json.RawM
   if cap:=time.Now().Add(duration);cap.Before(deadline){deadline=cap}
   if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
  }
+ // Canadian 500 enumerates a bounded legal list and ranks the acting
+ // projection. Preserve an already expired deadline and the outer context;
+ // start the finite policy budget after deterministic authority preparation.
+ if p,ok:=policy.(fhBot);ok&&a.definition.GameID==FiveHundredGameID&&p.level==difficulty&&!deadline.IsZero(){
+  if !isCanonicalFHModule(a.module)||!hrDeadlineLive{return nil,fmt.Errorf("%w: %w",ErrUnavailable,errBotDecisionDeadline)}
+  _,duration,err:=botLimits(difficulty);if err!=nil{return nil,err}
+  deadline=time.Now().Add(duration);if outer,ok:=ctx.Deadline();ok&&outer.Before(deadline){deadline=outer}
+ }
  // Go's active search is bounded separately from verified legal enumeration.
  if p,ok:=policy.(goBot);ok&&a.definition.GameID=="go"&&p.level==difficulty{
   if !isCanonicalGoModule(a.module){return nil,ErrInvalid}

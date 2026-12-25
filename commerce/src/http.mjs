@@ -14,11 +14,12 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
       for(const [k,v] of rates)if(v.window!==window)rates.delete(k);
       requireThat(rates.size<10000||rates.has(key),'rate_capacity',429);
       if(!rate||rate.window!==window)rates.set(key,{window,count:1});else {rate.count++;requireThat(rate.count<=rateLimit,'rate_limit',429);}
-      requireThat(req.url.length<=2048&&!req.url.includes('%')&&!req.url.includes('..'),'invalid_path');
+      const rawPath=req.url.split('?')[0];requireThat(req.url.length<=2048&&/^\/v1\/[A-Za-z0-9/_-]+$/.test(rawPath)&&!rawPath.includes('//')&&!req.url.includes('#')&&!/%(?![0-9a-fA-F]{2})/.test(req.url),'invalid_path');
       const url=new URL(req.url,'http://commerce.internal'),path=url.pathname,method=req.method;
+      requireThat(path===rawPath,'invalid_path');
       requireThat(['GET','POST','PUT','PATCH'].includes(method),'method_not_allowed',405);
       if(req.headers.origin)requireThat(req.headers.origin===origin,'origin_mismatch',403);
-      const query={}; for(const [k,v] of url.searchParams){requireThat(!Object.hasOwn(query,k),'duplicate_query');query[k]=v;}
+      const query=Object.create(null); for(const [k,v] of url.searchParams){requireThat(!Object.hasOwn(query,k)&&/^[A-Za-z][A-Za-z0-9]*$/.test(k)&&!/[\x00-\x1f\x7f\uFFFD]/.test(v),'invalid_query');query[k]=v;}
       let raw=Buffer.alloc(0);
       const maximum=path.endsWith('/media')?5*1024*1024:65536;
       if(req.headers['content-length'])requireThat(Number(req.headers['content-length'])<=maximum,'body_size',413);

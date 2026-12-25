@@ -184,3 +184,12 @@ test('HSM-R10 merchant pages pin chain and local dataset; tips and unknown refun
  f.source.deliveredRefund=async()=> '5';const delivered=await f.service.merchantAnalytics(seller.address,store.store_id,{snapshot:page.snapshot});assert.equal(delivered.assetAccounting[order.paymentAsset].netDeliveredBaseUnits,'105');assert.equal(delivered.assetAccounting[order.paymentAsset].refundUndeliveredBaseUnits,'15');
  f.source.blockHash=b32(600);await assert.rejects(()=>f.service.merchantOperations(seller.address,store.store_id,{snapshot:page.snapshot}),e=>e.code==='merchant_snapshot_changed');
 });
+
+test('HSM-R10 asset-separated ledgers never merge token and native principal or unknown refunds',async t=>{
+ const f=setup();t.after(()=>f.close());const {store,attempt,order}=await checkout(f),otherId=b32(1010),otherAttempt=b32(1011).slice(2),asset='0x'+'0'.repeat(40);order.status='2';order.paymentRef=b32(901);f.orders.set(attempt.orderId,order);
+ f.db.run('INSERT INTO checkout_attempts SELECT ?,cart_id,customer_scope,merchant_id,network_id,?,listing_id,listing_revision,quantity,seller,?,total,payment_id,quote_id,?,request_hash,state,expires_at FROM checkout_attempts WHERE attempt_id=?',otherAttempt,otherId,asset,'r10-second-asset',attempt.attemptId);
+ f.orders.set(otherId,{...order,paymentAsset:asset,paymentRef:b32(903)});
+ f.source.invoiceId=async id=>id===otherId?b32(902):b32(900);f.source.boundPayment=async id=>id===otherId?b32(903):b32(901);f.source.checkoutPayment=async id=>id===b32(902)?b32(903):b32(901);f.source.invoicePaid=async()=>({amount:'100',closed:true});
+ for(const [invoice,payment,settlementAsset,tip,refund] of [[b32(900),b32(901),order.paymentAsset,'10','20'],[b32(902),b32(903),asset,'5','0']]){f.invoices.set(invoice,{active:true,merchantId:b32(1),merchant:order.seller,amount:'100',currency:'0x343230',mode:'0',acceptance:'1',partialPayments:false,expiresAt:'0'});f.payments.set(payment,{invoiceId:invoice,payer:order.buyer,merchant:order.seller,settlementAsset,settlementAmount:'100',receiptHash:b32(55),status:'5',refundedAmount:refund,tipAmount:tip});}
+ const stats=await f.service.merchantAnalytics(seller.address,store.store_id);assert.equal(stats.totals.orders,2);assert.equal(stats.assetAccounting[order.paymentAsset].grossBaseUnits,'110');assert.equal(stats.assetAccounting[order.paymentAsset].netDeliveredBaseUnits,null);assert.equal(stats.assetAccounting[asset].grossBaseUnits,'105');assert.equal(stats.assetAccounting[asset].netDeliveredBaseUnits,'105');assert.equal(Object.keys(stats.assetAccounting).length,2);
+});

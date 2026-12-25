@@ -67,3 +67,7 @@ test('HSM-R10 rejects wrong protocol and incomplete current event ABI; checkpoin
 test('HSM-R10 rebuild refuses checkpoint or canonical inbox/header inconsistency',async t=>{
  const f=setup();t.after(()=>f.close());await f.projection.ingest(batch([listingEvent(f)]),[header()]);f.db.run('UPDATE projection_checkpoints SET canonical_block_hash=?,halted=1',b32(701));await assert.rejects(()=>f.projection.rebuild(),e=>e.code==='rebuild_checkpoint');assert.equal(f.projection.health().state,'halted');
 });
+
+test('HSM-R10 an unrelated nonfinal fork does not duplicate already canonical outbox messages',async t=>{
+ const f=setup();t.after(()=>f.close());const a=listingEvent(f),b=listingEvent(f,{height:2,blockHash:b32(101),revision:'2'});await f.projection.ingest(batch([a,b]),[header(),header(2,b32(101),b32(100))]);await f.projection.deliverOutbox(async()=>{});const replacement=listingEvent(f,{height:2,blockHash:b32(102),revision:'2'});await f.projection.ingest(batch([a,replacement]),[header(),header(2,b32(102),b32(100))]);assert.equal(f.db.get("SELECT COUNT(*) AS n FROM projection_outbox WHERE event_id=? AND operation='projection_changed'",a.id).n,1);const expected=f.db.all('SELECT * FROM catalogue_projection');await f.projection.rebuild();assert.deepEqual(f.db.all('SELECT * FROM catalogue_projection'),expected);
+});

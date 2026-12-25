@@ -41,3 +41,7 @@ test('HSM-R10 unavailable Indexer immediately degrades a previously ready checkp
 test('HSM-R10 empty event page cannot advance past verified Indexer coverage',async t=>{
  const f=setup();t.after(()=>f.close());const x=setupWorker(f,[{items:[],nextCursor:null},{items:[],nextCursor:null}]);for(let h=2;h<=5;h++)x.blocks.set(h,{hash:b32(h+99),parentHash:b32(h+98),number:'0x'+h.toString(16)});x.setFinalized(5);x.setIndexed(1);await x.worker.syncOnce();assert.equal(f.projection.health().height,1);assert.equal(f.projection.health().state,'stale');x.setIndexed(5);await x.worker.syncOnce();assert.equal(f.projection.health().height,5);assert.equal(f.projection.health().state,'ready');
 });
+
+test('HSM-R10 page cursor cannot skip or regress positions',async t=>{
+ const f=setup();t.after(()=>f.close());const x=setupWorker(f,[{items:[dto(listingEvent(f))],nextCursor:encodePositionCursor420({blockNumber:1n,txIndex:0,logIndex:9})}]);await assert.rejects(()=>x.worker.syncOnce(),e=>e.code==='indexer_cursor_mismatch');assert.equal(f.projection.health().height,0);assert.equal(f.db.get('SELECT COUNT(*) AS n FROM event_inbox').n,0);
+});

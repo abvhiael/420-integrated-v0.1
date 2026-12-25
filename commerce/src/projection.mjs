@@ -22,13 +22,15 @@ export class Projection {
   constructor(db, authority, { chainId, contracts, startHeight, startParentHash, now = Date.now }) {
     this.db = db; this.authority = authority; this.chainId = chainId; this.contracts = contracts; this.now = now;
     this.startHeight = startHeight; this.startParentHash = startParentHash; this.busy=false;
-    integer(startHeight, 0, Number.MAX_SAFE_INTEGER); bytes32(startParentHash);
+    integer(startHeight, 1, Number.MAX_SAFE_INTEGER); bytes32(startParentHash);
     requireThat(!this.db.get('SELECT 1 FROM projection_checkpoints WHERE chain_id<>?',chainId),'projection_chain_mismatch',503);
     this.db.run('INSERT OR IGNORE INTO projection_checkpoints VALUES(?,\'v1\',NULL,?,?,?,1,?,0)', chainId, startParentHash, startHeight - 1, startHeight - 1, 0);
+    const cp=this.db.get('SELECT * FROM projection_checkpoints WHERE chain_id=?',chainId),first=this.db.get('SELECT height,parent_hash FROM projection_blocks ORDER BY height LIMIT 1');
+    requireThat(cp.stream_version==='v1'&&cp.schema_version===1&&(first?first.height===startHeight&&first.parent_hash===startParentHash:cp.height===startHeight-1&&cp.canonical_block_hash===startParentHash&&cp.finalized_height===startHeight-1),'projection_seed_mismatch',503);
   }
   health() {
     const row = this.db.get('SELECT * FROM projection_checkpoints WHERE chain_id=?', this.chainId);
-    return { authoritative: false, chainId: this.chainId, blockHash: row.canonical_block_hash, height: row.height, finalizedHeight: row.finalized_height, updatedAt: row.updated_at, state: row.halted ? 'halted' : this.now() - row.updated_at > 120000 ? 'stale' : 'ready' };
+    return { authoritative: false, chainId: this.chainId, blockHash: row.canonical_block_hash, height: row.height, finalizedHeight: row.finalized_height, updatedAt: row.updated_at, state: row.halted ? 'halted' : row.updated_at===0||this.now() - row.updated_at > 120000 ? 'stale' : 'ready' };
   }
   halt(code) {
     this.db.run('UPDATE projection_checkpoints SET halted=1 WHERE chain_id=?', this.chainId);
@@ -67,7 +69,7 @@ export class Projection {
       if (conflict) {
         this.db.run("UPDATE projection_meta SET value=value+1 WHERE key='generation'");
         const generation=this.db.get("SELECT value FROM projection_meta WHERE key='generation'").value;
-        const delivered=this.db.all('SELECT o.* FROM projection_outbox o JOIN event_inbox e ON e.event_id=o.event_id WHERE e.canonical=1 AND e.block_number>=? AND o.attempts>0 AND o.invalidated=0 AND o.operation=\'projection_changed\'',conflict.height);
+        const delivered=this.db.iterate('SELECT o.* FROM projection_outbox o JOIN event_inbox e ON e.event_id=o.event_id WHERE e.canonical=1 AND e.block_number>=? AND o.attempts>0 AND o.invalidated=0 AND o.operation=\'projection_changed\'',conflict.height);
         for(const row of delivered)this.db.run('INSERT OR IGNORE INTO projection_outbox(id,event_id,operation,payload_ref) VALUES(?,?,\'projection_retracted\',?)',hash(`retract:${generation}:${row.id}`),row.event_id,row.payload_ref);
         this.db.run('UPDATE event_inbox SET canonical=0 WHERE block_number>=? AND canonical=1', conflict.height);
         this.db.run('UPDATE projection_outbox SET invalidated=1 WHERE operation=\'projection_changed\' AND event_id IN (SELECT event_id FROM event_inbox WHERE canonical=0)');
@@ -113,7 +115,7 @@ export class Projection {
       else if(k==='expiresAt')uint(f[k],64);
       else if(['unitPrice','quantity','totalAmount'].includes(k))uint(f[k]);
       else if(k==='active')requireThat(typeof f[k]==='boolean','event_fields');
-      else word(f[k]);
+      else {word(f[k]);if(['orderId','listingId','paymentRef','disputeHash','fulfillmentHash'].includes(k))bytes32(f[k]);}
     }
     if(event.eventName==='ListingPublished')requireThat(f.active&&BigInt(f.quantity)>0n,'listing_fields');
     if(event.eventName==='OrderCreated')requireThat(BigInt(f.quantity)>0n&&BigInt(f.totalAmount)>0n,'event_fields');
@@ -132,7 +134,10 @@ export class Projection {
       const e = JSON.parse(row.payload), f = e.fields, name = e.eventName;
       const h=this.db.get('SELECT hash FROM projection_blocks WHERE height=?',row.block_number);requireThat(h&&row.block_hash===h.hash,'inbox_integrity',503);
       this.validateEvent(e,new Map([[row.block_number,h]]));
-      if (name === 'ListingPublished') this.db.run('INSERT INTO catalogue_projection VALUES(?,?,?,?,?) ON CONFLICT(listing_id) DO UPDATE SET payload=excluded.payload,block_hash=excluded.block_hash,block_number=excluded.block_number,finalized=excluded.finalized', f.listingId, JSON.stringify(f), row.block_hash, row.block_number, +(row.finality === 'finalized'));
+      if (name === 'ListingPublished') {
+        const current=this.db.get('SELECT payload FROM catalogue_projection WHERE listing_id=?',f.listingId);if(current){const prior=JSON.parse(current.payload);requireThat(prior.seller===f.seller&&BigInt(f.revision)===BigInt(prior.revision)+1n,'listing_history_conflict',503);}
+        this.db.run('INSERT INTO catalogue_projection VALUES(?,?,?,?,?) ON CONFLICT(listing_id) DO UPDATE SET payload=excluded.payload,block_hash=excluded.block_hash,block_number=excluded.block_number,finalized=excluded.finalized', f.listingId, JSON.stringify(f), row.block_hash, row.block_number, +(row.finality === 'finalized'));
+      }
       else if (name === 'ListingCancelled') {
         const current = this.db.get('SELECT payload FROM catalogue_projection WHERE listing_id=?', f.listingId);
         requireThat(current,'listing_history_incomplete',503);const prior=JSON.parse(current.payload);requireThat(prior.revision===f.revision&&prior.seller===f.seller&&prior.active,'listing_history_conflict',503);

@@ -15,7 +15,7 @@ export async function boundedJson(fetcher,url,maxBytes=256*1024,timeout=3000){
 const word=value=>typeof value==='string'&&/^0x[0-9a-f]{64}$/.test(value);
 export class ExternalProjections {
  constructor(projection,config,{fetcher=fetch}={}){
-  this.projection=projection;this.chainId=projection.chainId;this.fetcher=fetcher;this.bindings={};this.cache={};
+  this.projection=projection;this.chainId=projection.chainId;this.fetcher=fetcher;this.bindings={};
   for(const [name,version] of [['search','420-search-http-v1'],['analytics','v1']]){
    const b=config.externalProjections?.[name];if(!b)continue;
    requireThat(b.verified===true&&b.chainId===this.chainId&&b.apiVersion===version,'unapproved_external_projection',503);
@@ -39,7 +39,8 @@ export class ExternalProjections {
    for(const r of result.results){
     if(r.domain!=='market_listing')continue;
     const p=r.provenance,id=r.sourceKey;requireThat(r.schema==='420-search-result-v1'&&word(id)&&p?.source==='420Market:public'&&p.chainId.toString()===this.chainId&&p.finality==='finalized'&&r.ranking?.canonical===false&&r.sponsorship?.canonical===false&&r.id==='srch_'+hash('420-search-result-v1|market_listing|420Market:public|'+id)&&this.validBlock(p.blockNumber,p.blockHash),'external_search_provenance',503);
-    if(allowed.has(id)&&!matches.includes(id))matches.push(id);
+    const local=this.projection.db.get('SELECT block_hash,block_number,finalized FROM catalogue_projection WHERE listing_id=?',id);
+    if(allowed.has(id)&&local?.block_hash===p.blockHash&&local.block_number===p.blockNumber&&local.finalized===1&&!matches.includes(id))matches.push(id);
    }
    return {status:'VERIFIED_PUBLIC_HINTS',authority:fallback.authority,authoritative:false,matchedListingIds:matches};
   }catch{return {...fallback,matchedListingIds:[]};}

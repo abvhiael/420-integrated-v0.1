@@ -1,5 +1,5 @@
 // Scoped to the dedicated local game route. Never intercept account or other app navigation.
-const CACHE='bonggoggles-spades-local-v2';
+const CACHE='bonggoggles-spades-local-v1';
 const PAGE='/games/spades/play/';
 const CORE=['spades-ai.js','spades-ai-worker.js','spades-ai-runtime.js','spades-local-entry.js','spades-local-ui.js','spades-local.js','spades-tabletop.js','spades-match.js','spades-deck.js','spades-bidding.js','spades-trick.js','spades-score.js','spades-settlement.js','spades-art.js','spades.css','spades-art.json'].map(p=>'/core/'+p);
 const AI=["spades-ai-worker.js","spades-ai.js","spades-deck.js","spades-trick.js","spades-bidding.js","spades-score.js"].map(p=>PAGE+'ai/'+p);

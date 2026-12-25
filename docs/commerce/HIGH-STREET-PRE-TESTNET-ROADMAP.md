@@ -1,6 +1,6 @@
 # High Street Market — pre-testnet remediation roadmap
 
-Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: HSM-R08 upon verified HSM-R07 merge.
+Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: HSM-R09 upon verified HSM-R08 merge.
 
 ## HSM-R01 — Baseline and historical evidence reconciliation
 
@@ -60,7 +60,7 @@ Acceptance: evidence-backed implementation, affected qualification only, exact S
 
 ## HSM-R08 — Customer lifecycle
 
-**Status:** OPEN.
+**Status:** CLOSED ON VERIFIED MERGE — qualified implementation 6632e82bd7467e6d825078dd0b63a19fd3af0e0d. Permanent evidence: qualification/hsm-r08/. 60 backend, 6 SDK, 1 compiled ABI, 23 frontend and 4 new Chromium scenarios passed; retained buyer dispute Chromium regression passed. No live-chain settlement claimed.
 
 Anonymous browsing; persistent authenticated order/cart recovery; reviewed native checkout; buyer cancellation/completion/dispute, delivery and receipt UX.
 

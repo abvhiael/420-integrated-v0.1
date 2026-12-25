@@ -29,8 +29,20 @@ const commentsView=`COALESCE((SELECT jsonb_agg(jsonb_build_object('id',c.id,'han
  FROM shutterbud.post_comments c JOIN shutterbud.profiles v ON v.subject=c.actor AND v.status='active'
  WHERE c.post_id=p.id AND shutterbud.safety_visible('comment',c.id::text,$1) AND NOT shutterbud.safety_hidden('account',c.actor) AND NOT shutterbud.blocked(c.actor,$1) AND NOT shutterbud.blocked(c.actor,p.owner)
  AND (c.parent_id IS NULL OR EXISTS(SELECT 1 FROM shutterbud.post_comments root JOIN shutterbud.profiles rv ON rv.subject=root.actor AND rv.status='active' WHERE root.id=c.parent_id AND shutterbud.safety_visible('comment',root.id::text,$1) AND NOT shutterbud.safety_hidden('account',root.actor) AND NOT shutterbud.blocked(root.actor,$1) AND NOT shutterbud.blocked(root.actor,p.owner)))),'[]'::jsonb)`
-const galleryView=`jsonb_build_object('id',g.id,'owner',a.handle,'owned',g.owner=$1,'kind',g.kind,'title',g.title,'audience',g.audience,
- 'posts',COALESCE((SELECT jsonb_agg(jsonb_build_object('id',x.post_id,'position',x.position) ORDER BY x.position) FROM shutterbud.gallery_posts x JOIN shutterbud.posts p ON p.id=x.post_id WHERE x.gallery_id=g.id AND p.state='published' AND shutterbud.post_visible(p.id,$1)),'[]'::jsonb))`
+// The existing position uniqueness constraint gives a stable keyset while
+// visibility is evaluated on every request. Never aggregate a whole gallery
+// into every gallery card. One extra authorized row determines continuation.
+const galleryPageSize=25
+const galleryBase=`jsonb_build_object('id',g.id,'owner',a.handle,'owned',g.owner=$1,'kind',g.kind,'title',g.title,'audience',g.audience)`
+func galleryPageView(after string)string{
+ return galleryBase+`|| (SELECT jsonb_build_object('posts',COALESCE(jsonb_agg(jsonb_build_object('id',post_id,'position',position) ORDER BY position) FILTER(WHERE n<=25),'[]'::jsonb),'nextPosition',CASE WHEN count(*)>25 THEN COALESCE(max(position) FILTER(WHERE n<=25),0) ELSE 0 END) FROM (SELECT x.post_id,x.position,row_number() OVER(ORDER BY x.position) n FROM shutterbud.gallery_posts x JOIN shutterbud.posts p ON p.id=x.post_id WHERE x.gallery_id=g.id AND x.position>`+after+` AND p.state='published' AND shutterbud.post_visible(p.id,$1) ORDER BY x.position LIMIT 26) visible)`
+}
+var galleryView=galleryPageView("0")
+func galleryAfter(r *http.Request)(int,bool){
+ q,e:=url.ParseQuery(r.URL.RawQuery);if e!=nil{return 0,false};if len(q)==0{return 0,true}
+ if len(q)!=1||len(q["afterPosition"])!=1{return 0,false}
+ raw:=q.Get("afterPosition");n,e:=strconv.Atoi(raw);return n,e==nil&&n>=1&&n<=100&&strconv.Itoa(n)==raw
+}
 const collectionView=`jsonb_build_object('id',c.id,'title',c.title,'posts',COALESCE((SELECT jsonb_agg(x.post_id ORDER BY x.post_id) FROM shutterbud.collection_posts x WHERE x.collection_id=c.id AND shutterbud.post_visible(x.post_id,$1)),'[]'::jsonb))`
 func pageAfter(r *http.Request)(string,bool){
  q,e:=url.ParseQuery(r.URL.RawQuery);if e!=nil{return "",false};if len(q)==0{return "00000000-0000-0000-0000-000000000000",true}
@@ -70,11 +82,11 @@ func (h *Handler) servePublishing(w http.ResponseWriter,r *http.Request,ctx cont
  WHERE c.actor=$1 AND shutterbud.post_visible(p.id,$1) AND p.id>$2::uuid ORDER BY p.id LIMIT 50) page`
   default:deny(w,404);return true
   }
- }else if len(parts)==2&&subjectRE.MatchString(parts[1])&&r.URL.RawQuery==""{
+ }else if len(parts)==2&&subjectRE.MatchString(parts[1])&&(r.URL.RawQuery==""||parts[0]=="galleries"){
   args=append(args,parts[1])
   switch parts[0]{
   case "posts":query="SELECT "+postView+"||jsonb_build_object('comments',"+commentsView+")"+postJoin+"WHERE p.id=$2 AND shutterbud.post_visible(p.id,$1)"
-  case "galleries":query="SELECT "+galleryView+" FROM shutterbud.galleries g JOIN shutterbud.profiles a ON a.subject=g.owner WHERE g.id=$2 AND shutterbud.gallery_visible(g.id,$1)"
+  case "galleries":after,ok:=galleryAfter(r);if !ok{deny(w,400);return true};args=append(args,after);query="SELECT "+galleryPageView("$3")+" FROM shutterbud.galleries g JOIN shutterbud.profiles a ON a.subject=g.owner WHERE g.id=$2 AND shutterbud.gallery_visible(g.id,$1)"
   case "collections":query="SELECT "+collectionView+" FROM shutterbud.collections c WHERE c.id=$2 AND c.owner=$1"
   default:deny(w,404);return true
   }

@@ -55,7 +55,7 @@ func ownDB(ctx context.Context,db *sql.DB)error{
  if db==nil{return ErrInvalid};var name string
  if e:=db.QueryRowContext(ctx,"SELECT current_database()").Scan(&name);e!=nil{return e};if name!=databaseName{return ErrInvalid};return nil
 }
-var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql","migrations/004_visual.sql","migrations/005_canonical_media.sql","migrations/006_social_experience.sql","migrations/007_creator_rewards.sql","migrations/008_sponsored_attention.sql","migrations/009_creator_studio.sql","migrations/010_darkroom.sql","migrations/011_communities.sql","migrations/012_livestream.sql","migrations/013_safety.sql","migrations/014_ecosystem.sql"}
+var migrationFiles=[]string{"schema.sql","migrations/002_social.sql","migrations/003_publishing.sql","migrations/004_visual.sql","migrations/005_canonical_media.sql","migrations/006_social_experience.sql","migrations/007_creator_rewards.sql","migrations/008_sponsored_attention.sql","migrations/009_creator_studio.sql","migrations/010_darkroom.sql","migrations/011_communities.sql","migrations/012_livestream.sql","migrations/013_safety.sql","migrations/014_ecosystem.sql","migrations/015_recovery_performance.sql"}
 func migrationDigest(path string)(string,[]byte,error){
  b,e:=assets.ReadFile(path);return fmt.Sprintf("%x",sha256.Sum256(b)),b,e
 }

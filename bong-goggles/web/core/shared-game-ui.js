@@ -34,8 +34,9 @@ export function authorizedGameView(game,view){
    (p.score==null||numeric(p.score,-10000000,10000000))))return null;
  return view;
 }
+const fhPlanned=game=>game.id==='500'&&game.status==='planned';
 function nav(game,screen){
- return '<nav class="games-screen__nav" aria-label="'+esc(game.title)+' screens">'+GAME_SCREEN_IDS.map(id=>
+ return '<nav class="games-screen__nav" aria-label="'+esc(game.title)+' screens">'+GAME_SCREEN_IDS.filter(id=>!fhPlanned(game)||['intro','rules'].includes(id)).map(id=>
   '<a href="'+esc(link(game,id))+'" data-route="classic-game" aria-current="'+(id===screen?'page':'false')+'">'+
   esc(HEADINGS[id])+'</a>').join('')+'</nav>';
 }
@@ -138,7 +139,8 @@ export function renderSharedGameScreen({game,screen='intro',view=null,labyrinthS
  if(game.id==='labyrinth-cribbage')return '<div class="games-screen" data-game-screen="'+esc(screen)+'">'+
   nav(game,screen)+renderLabyrinthScreen({screen,view:labyrinthState?.view??view,session:labyrinthState?.session??null,selection:labyrinthState?.selection??[],recoverable:labyrinthState?.recoverable??[],sessionError:labyrinthState?.error??null,submitting:labyrinthState?.submitting===true})+
   (['history','rematch','results'].includes(screen)?renderLabyrinthSocial(labyrinthState?.social):'')+'</div>';
- const authorized=authorizedGameView(game,view);
+ if(fhPlanned(game)&&!['intro','rules'].includes(screen))return '<div class="games-screen" data-game-screen="'+esc(screen)+'">'+nav(game,screen)+section(HEADINGS[screen],notice('Game not yet released','Canadian 500 gameplay is not yet playable.'))+'</div>';
+ const authorized=authorizedGameView(game,fhPlanned(game)?null:view);
  const screens={intro,rules,play,setup,table,results,history,rematch};
  const body=screen==='rules'?rules(game,authorized):screen==='play'?play(game):
   screen==='setup'?setup(game):screen==='table'?table(game,authorized):

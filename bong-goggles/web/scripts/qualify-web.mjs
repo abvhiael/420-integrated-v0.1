@@ -125,7 +125,7 @@ const fhArt=await verifyPublishedFiveHundredArt(resolve(root,'..'),root);
  const fhModules=new Map([['core/five-hundred-art.js',8192],['core/five-hundred-art.json',65536],['core/five-hundred-rules.json',4096]]);
  let fhCodeBytes=0;
  for(const [name,cap] of fhModules){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('FH-01 module budget '+name);fhCodeBytes+=f.size;}
- const fhGrowth={"core/classics.js":103,"core/games-ui.js":209};
+ const fhGrowth={"core/classics.js":103,"core/games-ui.js":167,"core/shared-game-ui.js":404};
  let fhIntegrationBytes=0;
  for(const [name,growth] of Object.entries(fhGrowth)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>1024||f.size<=growth)throw Error('FH-01 shared integration '+name);f.size-=growth;fhIntegrationBytes+=growth;}
  console.log('FH-01 exact published art:',fhArt.count,fhArt.total,fhCodeBytes,fhIntegrationBytes);
@@ -327,6 +327,12 @@ for(const [name,growth] of Object.entries({'app.js':512,'core/app-shell.js':768,
 }
 console.log('DM-5 bounded frontend bytes:',dm5Bytes);
 
+// GO-2/GO-10 net catalogue growth: 4614 - 4560 = 54 bytes; SP-10: 4780 - 4724 = 56 bytes.
+// These release changes predate FH-01 and are not Backgammon allocations. Keep their exact additions separate.
+const historicalGoSpCatalogueGrowth=54+56;
+const historicalCatalogueFile=files.find(f=>normalize(f.path)==='core/classics.js');
+if(!historicalCatalogueFile||historicalCatalogueFile.size<=historicalGoSpCatalogueGrowth)throw Error('GO/SP historical catalogue allocation');
+historicalCatalogueFile.size-=historicalGoSpCatalogueGrowth;
 const bg11ReleaseBytes=measureBackgammonReleaseGrowth(files,normalize);
 console.log('BG-11 scoped release growth:',bg11ReleaseBytes,'/',backgammonReleaseLimit);
 const ck61Baselines={"core/checkers-ui.js":2638,"core/checkers-runtime.js":5454,"core/games-ui.js":11499,"core/routes.js":4026,"core/classic-room-bindings.js":2895,"core/classic-rooms.js":22072,"core/app-shell.js":14351,"app.js":36392,"core/runtime-config.js":4198};
@@ -926,7 +932,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=fhArt.total+fhCodeBytes+fhIntegrationBytes+catalogueHousekeepingBytes+spArt.total+spCodeBytes+sp2IntegrationBytes+refreshedCatalogueLogoBytes+cribbageLogoBytes+catalogueLogoIntegrationBytes+mjArtBytes+mjCodeBytes+mjIntegrationBytes+goArtBytes+goCodeBytes+goIntegrationBytes+hrIntegrationBytes+hrCodeBytes+hrArtBytes+gf6Bytes+gf5Bytes+gf4Bytes+gf3Bytes+gfIntegrationBytes+gfArtBytes+gfCodeBytes+rs6Bytes+rs5Bytes+rs4Bytes+rs3Bytes+rsArtBytes+rsCodeBytes+eu5Bytes+euArtBytes+euModuleBytes+ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=historicalGoSpCatalogueGrowth+fhArt.total+fhCodeBytes+fhIntegrationBytes+catalogueHousekeepingBytes+spArt.total+spCodeBytes+sp2IntegrationBytes+refreshedCatalogueLogoBytes+cribbageLogoBytes+catalogueLogoIntegrationBytes+mjArtBytes+mjCodeBytes+mjIntegrationBytes+goArtBytes+goCodeBytes+goIntegrationBytes+hrIntegrationBytes+hrCodeBytes+hrArtBytes+gf6Bytes+gf5Bytes+gf4Bytes+gf3Bytes+gfIntegrationBytes+gfArtBytes+gfCodeBytes+rs6Bytes+rs5Bytes+rs4Bytes+rs3Bytes+rsArtBytes+rsCodeBytes+eu5Bytes+euArtBytes+euModuleBytes+ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

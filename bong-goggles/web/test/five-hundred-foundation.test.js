@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {classicGameById,CLASSIC_ROADMAP} from '../core/classics.js';
+import {renderApplicationShell} from '../core/app-shell.js';
 import {renderGameCatalogue,renderClassicGamePage} from '../core/games-ui.js';
 import {FH_LOGO,FH_AVATARS,FH_ART_NAMES,fiveHundredCard,fiveHundredJoker,fiveHundredAsset} from '../core/five-hundred-art.js';
 const rules=JSON.parse(await readFile(new URL('../core/five-hundred-rules.json',import.meta.url)));
@@ -26,7 +27,13 @@ test('FH-01 catalogue and all direct screens remain unreleased',()=>{
  const html=renderGameCatalogue();const tile=html.match(/<article[^>]*>(?:(?!<\/article>)[\s\S])*?href="\/games\/500"(?:(?!<\/article>)[\s\S])*?<\/article>/)?.[0];
  assert.ok(tile);assert.ok(tile.includes(FH_LOGO));assert.match(tile,/Planned — not yet playable/);assert.doesNotMatch(tile,/\/games\/500\/play/);
  for(const screen of ['intro','table','play','rules','setup','results','history','rematch']){
-  const page=renderClassicGamePage('500',{screen});assert.match(page,/not yet playable|not released/i);assert.doesNotMatch(page,/<button[^>]*>Start game|href="\/games\/500\/(?:play|setup|table|results|history|rematch)(?:["/]|$)/);
+  const page=renderClassicGamePage('500',{screen});assert.ok(page.includes('data-game-screen="'+screen+'"'));assert.match(page,/aria-label="420ID game account"/);assert.match(page,/not yet playable|not released/i);assert.doesNotMatch(page,/<button[^>]*>Start game|href="\/games\/500\/(?:play|setup|table|results|history|rematch)(?:["/]|$)/);
+ }
+ for(const screen of ['intro','table','play','rules','setup','results','history','rematch']){
+  const path='/games/500'+(screen==='intro'?'':'/'+screen);
+  const html=renderApplicationShell({pathname:path,walletView:{connected:false}});
+  assert.ok(html.includes('data-game-screen="'+screen+'"'),path);
+  assert.doesNotMatch(html,/href="\/games\/500\/(?:play|setup|table|results|history|rematch)(?:["/]|$)/);
  }
  assert.throws(()=>fiveHundredAsset('../other.png'));assert.throws(()=>fiveHundredAsset('reference/score-example.png'));assert.throws(()=>fiveHundredCard('spades','bogus'));assert.throws(()=>fiveHundredJoker('green'));
 });

@@ -3,7 +3,7 @@ import json,os,pathlib,subprocess,importlib.util
 spec=importlib.util.spec_from_file_location('verify',pathlib.Path(__file__).with_name('verify-hsm-r12-archive.py'))
 v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
 root=v.ROOT;root.mkdir(parents=True,exist_ok=True);repo=os.environ['GITHUB_REPOSITORY']
-def get(p):return subprocess.check_output(['gh','api',f'repos/{repo}/actions/{p}'])
+def get(p):return subprocess.check_output(['gh','api','--allow-escape-sequences',f'repos/{repo}/actions/{p}'])
 def put(n,b):
     p=root/n
     if p.exists():assert p.read_bytes()==b,n

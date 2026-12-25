@@ -1,4 +1,4 @@
-name: HSM-R12 evidence-only archival and independent readback
+name: HSM-R12 corrective evidence-only archival and independent readback
 on:
   push:
     branches: ['implementation/hsm-r12-persistence-recovery']
@@ -22,6 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           git diff --exit-code 1a83e3f5bac5f327f82d17c692d787bc5b5b445c HEAD -- commerce/src commerce/sql commerce/test commerce/web packages/420-sdk contracts
+          python3 -c 'import yaml' || python3 -m pip install --disable-pip-version-check PyYAML
           python3 scripts/commerce/archive-hsm-r12.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

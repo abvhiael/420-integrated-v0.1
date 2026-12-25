@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   refund-contract-abi:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       FOUNDRY_PROFILE: hardening
@@ -46,7 +46,7 @@ jobs:
           name: hsm-r05-contract-${{ github.sha }}
           path: artifacts/hsm-r05-contract
   refund-service:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -75,7 +75,7 @@ jobs:
           name: hsm-r05-service-${{ github.sha }}
           path: artifacts/hsm-r05-service
   refund-wallet-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4

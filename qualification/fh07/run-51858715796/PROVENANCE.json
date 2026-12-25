@@ -1,0 +1,29 @@
+{
+  "run": 51858715796,
+  "source": "a6fe77b9d502abd16b49f8f1fe20b87cbe21e657",
+  "originalRun": 51853175267,
+  "result": "success",
+  "artifact": 17876818760,
+  "sha256": "57beba9961849324ec38526b51f318d38f2d4dc5ef98dec54bd1634e7e189920",
+  "bytes": 17278,
+  "gitBlob": "6155f7f3a216cd50778f11fda9e8e95d93e3a616",
+  "members": [
+    "ENDURANCE.json",
+    "PARITY.json",
+    "RUN-ID",
+    "SHA256SUMS",
+    "SOURCE-SHA",
+    "endurance.log",
+    "parity.log",
+    "settlement.log"
+  ],
+  "checksums": {
+    "ENDURANCE.json": "718cb286f4ea356bb9f80a9106ebd45d822d24698a9b54742c7d1cf7852f5f81",
+    "PARITY.json": "77d02536ed10e0fcc75dd47cbadbfc264e16f45a31c6084b3ac41a65e435a049",
+    "RUN-ID": "d48c3a11fe11587a75d039a2d9aae79af9ae8497017cc32e1a1ddaf0fd2a8764",
+    "SOURCE-SHA": "8fb866121e94d97ba5193463c7ee6642129b0ea1588452273548bd7b4da04e42",
+    "endurance.log": "12ad556c6d5abbe035e0aaa31912b508e4281a5f2c19c80c16685a69d1e37e1e",
+    "parity.log": "d500e6ff9543d645a5501672eff8de9985793dcf722b69fc57de713ef2497b41",
+    "settlement.log": "86634a7f483f1af69e7d4ffcd708d579139bef53aa936ee32f742a4e21a5c8ca"
+  }
+}

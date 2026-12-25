@@ -1,0 +1,61 @@
+name: SB-17 actual BongGoggles achievement reference qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb17']
+    paths:
+      - '.github/workflows/sb17-bonggoggles-reference.yml'
+permissions:
+  contents: read
+jobs:
+  bonggoggles-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Prepare isolated ShutterBud runtime database
+        run: |
+          set -euo pipefail
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+      - name: Actual earned BongGoggles achievement to ShutterBud TLS reference
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb17"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          go test -race -tags account420_integration -v -count=1 -timeout 5m ./services/bong-goggles-account-social -run '^TestSB17ActualBongGogglesReference$' | tee "$d/http.txt"
+          grep -q -- '--- PASS: TestSB17ActualBongGogglesReference' "$d/http.txt"
+      - name: Hash scoped evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb17"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb17-bonggoggles-reference
+          path: ${{ runner.temp }}/sb17
+          if-no-files-found: error

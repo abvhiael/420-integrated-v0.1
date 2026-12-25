@@ -2,7 +2,7 @@
 """Exact SB-17 evidence-based scheduling; any other delta retains normal jobs."""
 import hashlib, io, json, os, pathlib, re, subprocess, sys, zipfile
 
-BASE="f9eee3688fcd9398a199706fe0d9154ab2ee37b0"
+BASE="78999fcfffd4270927b63c99bfb2c4e5e96e9e11"
 ANCHOR="eea81fdf70c534da0f93ea201602656279b191c7"
 OWNERS=[".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/auth-8-wallet-independent-social.yml",".github/workflows/bc-0-5-classic-rooms.yml",".github/workflows/bc-3-3-chess-bots.yml",".github/workflows/bc-3-4-chess-ui.yml",".github/workflows/bc-3-5-chess-multiplayer.yml",".github/workflows/bc-3-6-chess-history.yml",".github/workflows/bc-3-7-chess-adversarial.yml",".github/workflows/bc-4-2-word-salad.yml",".github/workflows/bg-backgammon-qualification.yml",".github/workflows/bnb-r15-integration.yml",".github/workflows/bnb-runtime.yml",".github/workflows/bonggoggles-memory-qualification.yml",".github/workflows/ccc-account-multiplayer.yml",".github/workflows/ce5-crazy-eights-multiplayer.yml",".github/workflows/ce6-crazy-eights-release.yml",".github/workflows/ck-2-1-checkers-rules.yml",".github/workflows/ck-4-2-checkers-players.yml",".github/workflows/ck-4-3-checkers-accessibility.yml",".github/workflows/contracts-hardening.yml",".github/workflows/dm-dominoes-multiplayer-qualification.yml",".github/workflows/governance-pre-08-step-3.yml",".github/workflows/identity-id-audit-6.yml",".github/workflows/registry-reg-audit-7.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml"]
 GATE="""  sb17-scope:
@@ -57,7 +57,8 @@ def verify(base,head):
     assert base==BASE, "main anchor moved"
     assert git("merge-base",base,head)==base
     assert git("merge-base",ANCHOR,head)==ANCHOR
-    original=set(git("diff","--name-only",base,ANCHOR).splitlines())
+    original=set(git("diff","--name-only","f9eee3688fcd9398a199706fe0d9154ab2ee37b0",ANCHOR).splitlines())
+    assert git("diff","--name-only","f9eee3688fcd9398a199706fe0d9154ab2ee37b0",base).splitlines()==["bong-goggles/web/assets/games/500/500-logo.png","bong-goggles/web/assets/games/500/a"]
     changed=set(git("diff","--name-only",base,head).splitlines())
     extra={
       "scripts/qualification-policy/sb17_closeout_scope.py",

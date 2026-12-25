@@ -1,6 +1,6 @@
 # SB-17 — Ecosystem composition and registration
 
-Status: implementation branch, not repository-qualified or closed.
+Status: repository-qualified; CLOSED upon verified authorized integration. Operational registration, service provisioning and financial activation remain separate.
 
 ## Interfaces
 
@@ -16,4 +16,6 @@ Protected ShutterBud files: `SB_ECOSYSTEM_SHARE_CONFIG`, `SB_ECOSYSTEM_REGISTRY_
 
 ## Qualification
 
-Initial run: 51666049894, exact source e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d. Initial compile gate succeeded. The other five scoped jobs must complete. Follow-up source changes for Messenger and AppStore must be qualified separately and the final exact candidate reconciled. Evidence retention follows current repository qualification policy; no successful historical result may be silently treated as acceptance of newly changed behavior.
+Permanent evidence: nine original/corrective ZIPs (33 internal checksums, 54 remote objects; run 51693524633), five supplemental ZIPs (12 internal checksums, 30 remote objects; run 51694941372), and three integrated dependency ZIPs (15 internal checksums, 18 remote objects; run 51696151817). All 17 ZIPs, 60 internal checksums and 102 archived objects independently verified. Integrated candidate `eea81fdf70c534da0f93ea201602656279b191c7`, run 51695280342: studio/Pay, livestream/Pay and BongGoggles reference all passed. The main dependency changes are retained, with two subsequent unrelated 500 artwork commits preserved. Original failures remain evidence, not successes.
+
+All seven repository acceptance boundaries reconciled. Actual Messenger, reciprocal SmokeSignals, earned BongGoggles, finalized receipt projection, and analytics privacy consumer tests passed; see the acceptance register for exact runs and limitations.

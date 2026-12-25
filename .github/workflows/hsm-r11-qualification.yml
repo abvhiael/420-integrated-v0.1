@@ -1,0 +1,33 @@
+name: HSM-R11 corrective read-only Identity/Names ABI qualification
+on:
+  push:
+    branches: ['implementation/hsm-r11-shared-services']
+    paths: ['.github/workflows/hsm-r11-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  identity-abi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Isolated Identity and Names ABI compatibility
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r11-abi-corrective
+          git rev-parse HEAD > artifacts/hsm-r11-abi-corrective/qualified-candidate.txt
+          npm ci --prefix commerce
+          python3 scripts/commerce/qualify-hsm-r11-abi.py 2>&1 | tee artifacts/hsm-r11-abi-corrective/qualification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r11-abi-corrective-${{ github.sha }}
+          path: artifacts/hsm-r11-abi-corrective

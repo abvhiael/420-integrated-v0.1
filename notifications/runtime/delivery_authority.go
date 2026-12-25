@@ -85,6 +85,7 @@ func (a *HTTPDeliveryAuthority) Consent(ctx context.Context,p DeliveryPrincipal,
  return DeliveryDecision{Owner:true,Consent:consent},nil
 }
 func (a *HTTPDeliveryAuthority) Provenance(ctx context.Context,d DeliverySubmit)(bool,error){
+ service:="bet-worker";if d.Tenant=="420commerce"{service="commerce-worker"}
  return a.check(ctx,"/v1/notifications/provenance",
-  DeliveryPrincipal{ServiceID:"bet-worker",Tenant:d.Tenant},d)
+  DeliveryPrincipal{ServiceID:service,Tenant:d.Tenant},d)
 }

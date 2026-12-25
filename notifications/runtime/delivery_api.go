@@ -80,6 +80,7 @@ var deliveryKind = map[string]bool{
  "fantasy-pool-cancelled":true,"sports-ticket-funded":true,
  "sports-ticket-settled":true,"sports-ticket-finalized":true,
 }
+var commerceDeliveryKind=map[string]bool{"OrderCreated":true,"PaymentRecorded":true,"FulfillmentRecorded":true,"OrderCompleted":true,"OrderCancelled":true,"OrderDisputed":true,"RefundRecorded":true}
 func validateDeliverySubmit(req DeliverySubmit) error {
  for _,s:=range []string{req.Tenant,req.UserID,req.SubscriptionID,req.Recipient,req.IdempotencyKey,req.PolicyVersion} {
   if !deliveryToken.MatchString(s){return errors.New("invalid scoped delivery field")}
@@ -88,7 +89,8 @@ func validateDeliverySubmit(req DeliverySubmit) error {
   return errors.New("invalid deterministic idempotency key")
  }
  e:=req.Event
- if e.Schema!="420bet-notification-v1" || !deliveryKind[e.Kind] ||
+ validScope:=(req.Tenant=="420bet"&&e.Schema=="420bet-notification-v1"&&deliveryKind[e.Kind])||(req.Tenant=="420commerce"&&e.Schema=="420commerce-notification-v1"&&e.Game=="commerce-market"&&commerceDeliveryKind[e.Kind])
+ if !validScope ||
   !deliveryToken.MatchString(e.Game) || !deliveryChain.MatchString(e.ChainID) ||
   !deliveryUint.MatchString(e.BlockNumber) || !deliveryHex.MatchString(e.EventID) ||
   e.Finality!="finalized" {return errors.New("invalid finalized event envelope")}
@@ -230,9 +232,10 @@ func apiReply(w http.ResponseWriter,status int,value any){
  w.Header().Set("X-Content-Type-Options","nosniff")
  w.WriteHeader(status);_ =json.NewEncoder(w).Encode(value)
 }
+func deliveryPrincipalAllowed(p DeliveryPrincipal)bool{return p.Tenant=="420bet"&&p.ServiceID=="bet-worker"||p.Tenant=="420commerce"&&p.ServiceID=="commerce-worker"}
 func (a *DeliveryAPI) ServeHTTP(w http.ResponseWriter,r *http.Request){
  p,err:=a.authenticate(r.Context(),r.Header.Get("Authorization"))
- if err!=nil||!deliveryToken.MatchString(p.ServiceID)||!deliveryToken.MatchString(p.Tenant){
+ if err!=nil||!deliveryToken.MatchString(p.ServiceID)||!deliveryToken.MatchString(p.Tenant)||!deliveryPrincipalAllowed(p){
   apiReply(w,http.StatusUnauthorized,map[string]string{"error":"unauthorized"});return
  }
  if r.URL.RawQuery!=""||r.Header.Get("Cookie")!=""{
@@ -248,7 +251,7 @@ func (a *DeliveryAPI) ServeHTTP(w http.ResponseWriter,r *http.Request){
   if err:=dec.Decode(&req);err!=nil{apiReply(w,400,map[string]string{"error":"invalid_json"});return}
   var extra any
   if err=dec.Decode(&extra);err!=io.EOF{apiReply(w,400,map[string]string{"error":"trailing_json"});return}
-  if req.Tenant!=p.Tenant||validateDeliverySubmit(req)!=nil{
+  if req.Tenant!=p.Tenant||!deliveryPrincipalAllowed(p)||validateDeliverySubmit(req)!=nil{
    apiReply(w,403,map[string]string{"error":"scope_denied"});return
   }
   decision,e:=a.consent(r.Context(),p,req)

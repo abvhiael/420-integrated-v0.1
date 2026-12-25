@@ -36,10 +36,9 @@ func main() {
 	for _, key := range keys { if os.Getenv(key)!="" { present++ } }
 	if present!=0 && present!=len(keys) {log.Fatal("partial native delivery configuration is forbidden")}
 	if present==len(keys) {
-		if os.Getenv("NOTIFICATIONS_DELIVERY_TENANT")!="420bet" {
-			log.Fatal("unsupported delivery tenant")
-		}
-		principal:=notifyruntime.DeliveryPrincipal{ServiceID:"bet-worker",Tenant:"420bet"}
+		tenant:=os.Getenv("NOTIFICATIONS_DELIVERY_TENANT");serviceID:="bet-worker"
+		switch tenant{case "420bet":case "420commerce":serviceID="commerce-worker";default:log.Fatal("unsupported delivery tenant")}
+		principal:=notifyruntime.DeliveryPrincipal{ServiceID:serviceID,Tenant:tenant}
 		auth,e:=notifyruntime.BearerServiceAuthenticator(os.Getenv("NOTIFICATIONS_DELIVERY_API_TOKEN"),principal)
 		if e!=nil {log.Fatal(e)}
 		authority,e:=notifyruntime.NewHTTPDeliveryAuthority(

@@ -11,6 +11,12 @@ func TestSB19StrictJSONBoundary(t *testing.T){
  }
  r:=httptest.NewRequest("PUT",Origin+"/api/v1/me",bytes.NewReader([]byte("{}")));r.Header.Add("Content-Type","application/json");r.Header.Add("Content-Type","text/plain");var v Input;if strict(httptest.NewRecorder(),r,&v){t.Fatal("duplicate content type")}
 }
+func TestSB19UnicodeFoldCollision(t *testing.T){
+ for _,raw:=range []string{`{"scope":"all","ſcope":"other"}`,`{"key":1,"Key":2}`,`{"outer":{"Σ":1,"ς":2}}`}{
+  if uniqueJSONObject([]byte(raw)){t.Fatalf("Unicode-fold duplicate accepted: %s",raw)}
+ }
+ if !uniqueJSONObject([]byte(`{"scope":"all","key":"value"}`)){t.Fatal("unambiguous JSON rejected")}
+}
 func FuzzSB19JSONBoundary(f *testing.F){
  for _,seed:=range []string{`{"a":1}`,`{"x":{"y":[1,2]}}`,`{"a":1,"A":2}`,`{"a":[}`}{f.Add([]byte(seed))}
  f.Fuzz(func(t *testing.T,b []byte){if len(b)>8192{return};if uniqueJSONObject(b)&&!json.Valid(b){t.Fatal("accepted invalid JSON")}})

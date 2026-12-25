@@ -5,6 +5,7 @@ import (
  "encoding/json"
  "io"
  "strings"
+ "unicode"
 )
 
 // Validate the wire representation before decoding into a Go struct. JSON
@@ -22,10 +23,16 @@ func uniqueJSONContainer(d *json.Decoder,kind json.Delim,depth int)bool{
  for d.More(){
   if kind=='{'{
    k,e:=d.Token();key,ok:=k.(string);if e!=nil||!ok{return false}
-   key=strings.ToLower(key);if seen[key]{return false};seen[key]=true
+   key=foldJSONKey(key);if seen[key]{return false};seen[key]=true
   }
   v,e:=d.Token();if e!=nil{return false}
   if k,ok:=v.(json.Delim);ok{if (k!='{'&&k!='[')||!uniqueJSONContainer(d,k,depth+1){return false}}
  }
  end,e:=d.Token();return e==nil&&(kind=='{'&&end==json.Delim('}')||kind=='['&&end==json.Delim(']'))
+}
+
+// Match encoding/json's Unicode simple-fold equivalence, including non-ASCII
+// keys that decode into ASCII fields (for example long-s and Kelvin sign).
+func foldJSONKey(key string)string{
+ return strings.Map(func(r rune)rune{min:=r;for next:=unicode.SimpleFold(r);next!=r;next=unicode.SimpleFold(next){if next<min{min=next}};return min},key)
 }

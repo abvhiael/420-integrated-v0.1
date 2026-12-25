@@ -1,0 +1,38 @@
+name: SB-19 targeted Unicode JSON fold qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb19']
+    paths: ['.github/workflows/sb19-json-corrective.yml']
+permissions:
+  contents: read
+jobs:
+  json-fold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Exact corrected JSON security boundary
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb19-json"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          go test -race -count=1 -v ./services/shutterbud -run '^TestSB19(StrictJSONBoundary|UnicodeFoldCollision)$' | tee "$d/json.txt"
+          grep -q -- '--- PASS: TestSB19UnicodeFoldCollision' "$d/json.txt"
+          go test ./services/shutterbud -run '^$' -fuzz '^FuzzSB19JSONBoundary$' -fuzztime 10s -parallel 2 | tee "$d/fuzz.txt"
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/sb19-json"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb19-json-corrective
+          path: ${{ runner.temp }}/sb19-json
+          if-no-files-found: error

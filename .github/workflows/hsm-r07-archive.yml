@@ -1,4 +1,4 @@
-name: HSM-R07 corrected Registry selector and evidence archive
+name: HSM-R07 evidence-only archival and independent readback
 on:
   push:
     branches: ['implementation/hsm-r07-merchant-storefront']
@@ -15,14 +15,6 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
-      - uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: stable
-      - name: Direct merchant Registry authority regression
-        run: |
-          set -euo pipefail
-          mkdir -p qualification/hsm-r07
-          python3 scripts/commerce/qualify-hsm-r07-registry.py 2>&1 | tee qualification/hsm-r07/registry-authority.log
       - name: Archive actual original and corrective evidence and verify exact reuse
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,7 +25,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f qualification/hsm-r07
-          git add .github/workflows docs/commerce/HSM-ACCEPTANCE.json docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md
+          git add docs/commerce/HSM-ACCEPTANCE.json docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md
           git commit -m 'HSM-R07: archive qualified evidence and reconcile acceptance'
           git fetch origin main
           BASE="$(git rev-parse origin/main)" HEAD="$(git rev-parse HEAD)" EVENT=pull_request GITHUB_OUTPUT="$RUNNER_TEMP/scope.out" python3 scripts/commerce/verify-hsm-r07-closeout.py

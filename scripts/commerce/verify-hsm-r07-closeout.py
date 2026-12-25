@@ -96,7 +96,13 @@ def verify_archive():
     attempt=(ROOT/'archive-attempt-51756234881.log').read_text()
     assert 'no tests match the provided pattern' in attempt and 'AssertionError' in attempt
     registry=(ROOT/'registry-authority.log').read_text()
-    assert 'test_REG_INV_009_registry_publication_grants_no_real_resident_authority' in registry and '1 tests passed, 0 failed, 0 skipped' in registry
+    assert '[PASS] test_REG_INV_009_registry_publication_grants_no_real_resident_authority(' in registry and '1 tests passed, 0 failed, 0 skipped (1 total tests)' in registry
+    rr=json.loads((ROOT/'51756490015/run.json').read_text())
+    assert rr['head_sha']=='bc5f404bc134ca54a49bde0150be7d86cacfafef' and rr['conclusion']=='failure'
+    rj=next(j for j in json.loads((ROOT/'51756490015/jobs.json').read_text())['jobs'] if j['id']==160001359501)
+    assert any(s['name']=='Direct merchant Registry authority regression' and s['conclusion']=='success' for s in rj['steps'])
+    assert 'without `workflows` permission' in registry
+    assert git('diff','--name-only',CANDIDATE,rr['head_sha'],'--','contracts')==''
     assert git('diff','--name-only',ORIGINAL,CORRECTIVE,'--','contracts')==''
     assert git('diff','--name-only',CORRECTIVE,CANDIDATE,'--','commerce','contracts','packages/420-sdk')==''
     return len(manifest)

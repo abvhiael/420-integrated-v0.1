@@ -1,0 +1,13 @@
+{
+  "run": 51735305013,
+  "job": 159933457758,
+  "artifact": 17829191189,
+  "source": "f0a0f24b91dd393e79da3298f1c0aa8acb71ab1e",
+  "conclusion": "failure",
+  "zipBytes": 2530,
+  "zipSHA256": "1c4ba829baf8b090991e9ee88c247c92c7fbf8c947d469d97b30737183fe592a",
+  "zipBlob": "8db60be587fe6b823be140cae076dd60f12f48c4",
+  "verifiedInternalChecksums": 4,
+  "retainedPass": "canonical Canadian deck, contracts and scores",
+  "failure": "unreleased shared gameplay navigation link"
+}

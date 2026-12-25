@@ -1,0 +1,185 @@
+name: FH-05 Canadian 500 authoritative multiplayer
+on:
+  push:
+    branches: [implementation/fh-05-multiplayer]
+    paths: ['.github/workflows/fh05-multiplayer.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fh05-multiplayer
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fh05
+          POSTGRES_PASSWORD: fh05_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U fh05 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://fh05:fh05_ci@localhost:5432/account420_test?sslmode=disable
+      FH05_DIST: ${{ runner.temp }}/fh05-dist
+      FH05_EVIDENCE: ${{ runner.temp }}/fh05
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 10
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact candidate and retained FH-02 through FH-04 source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$FH05_EVIDENCE"
+          git rev-parse HEAD | tee "$FH05_EVIDENCE/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --name-only eeba49460bf5acce6546d43e6e3522208ba80abe HEAD > "$FH05_EVIDENCE/CHANGED-PATHS"
+          python3 - <<'PY' | tee "$FH05_EVIDENCE/publication-scope.log"
+          import hashlib,json,os,pathlib,shutil,subprocess
+          base='eeba49460bf5acce6546d43e6e3522208ba80abe'
+          p=pathlib.Path('bong-goggles/web');out=pathlib.Path(os.environ['FH05_DIST'])
+          unchanged=['packages/fivehundred/engine.go','bong-goggles/web/core/five-hundred-engine.js','bong-goggles/web/core/five-hundred-ai.js','bong-goggles/web/core/five-hundred-art.js','bong-goggles/web/core/five-hundred-art.json','bong-goggles/web/core/five-hundred-rules.json','bong-goggles/web/core/five-hundred-table.css','bong-goggles/web/core/five-hundred-table.html','bong-goggles/web/core/five-hundred-entry.js']
+          for n in unchanged:
+              assert pathlib.Path(n).read_bytes()==subprocess.check_output(['git','show',base+':'+n]),n
+          n='bong-goggles/web/core/five-hundred-table.js'
+          old=subprocess.check_output(['git','show',base+':'+n]).decode()
+          new=pathlib.Path(n).read_text()
+          anchor='<nav><a href="/games">'+ "'+t('back')+'" +'</a>'
+          extra='<a href="/core/five-hundred-online.html">'+ "'+(prefs.lang==='fr'?'En ligne':'Online')+'" +'</a>'
+          assert new==old.replace(anchor,anchor+extra,1)
+          manifest=json.loads((p/'core/five-hundred-art.json').read_text())
+          count=size=0
+          for n,pin in manifest['assets'].items():
+              if not pin['runtime']:continue
+              raw=(p/manifest['root']/n).read_bytes()
+              assert len(raw)==pin['bytes']
+              assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==pin['blob']
+              target=out/manifest['root']/n
+              target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+              count+=1;size+=len(raw)
+          assert count==127 and size==12962888
+          (out/'core').mkdir(parents=True,exist_ok=True)
+          for src in (p/'core').glob('five-hundred-*'):shutil.copyfile(src,out/'core'/src.name)
+          gate=(p/'scripts/qualify-web.mjs').read_text()
+          assert "'core','_headers'" in (p/'scripts/build.mjs').read_text()
+          caps={'five-hundred-table.js':48*1024,'five-hundred-online.js':32*1024,'five-hundred-online.css':4096,'five-hundred-online.html':2048}
+          for n,cap in caps.items():
+              assert (out/'core'/n).stat().st_size<=cap and "'core/"+n+"'" in gate
+          assert "!fhModules.has(normalize(f.path))" in gate and "+fhCodeBytes+" in gate
+          print(json.dumps({'retainedFH02':51749229130,'retainedFH03':51813620803,'retainedFH04':51819477602,'unchangedEngineAIArt':True,'localTableChange':'online navigation link only','assetCount':count,'assetBytes':size,'scopedModuleBytes':{n:(out/'core'/n).stat().st_size for n in caps},'fullFrontendBuildRerun':False},indent=2))
+          PY
+          node --check bong-goggles/web/core/five-hundred-online.js
+          node --check bong-goggles/web/core/five-hundred-table.js
+          node --check bong-goggles/web/scripts/qualify-fh05-browser.mjs
+          while IFS= read -r path; do sha256sum "$path"; done < "$FH05_EVIDENCE/CHANGED-PATHS" > "$FH05_EVIDENCE/SOURCE-CHECKSUMS"
+      - name: Compile and qualify only FH-05 adapter and activation
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -count=1 -timeout=15m -v ./services/bong-goggles-account-social -run '^Test(FH05AdapterReplayAndInformationBoundary|FH05SubmittedDiscardValidation|BC05RoomSeatLimitsAndTeams)$' | tee "$FH05_EVIDENCE/adapter.log"
+          go test -count=1 -timeout=5m -v ./cmd/bong-goggles-social -run '^TestFH05ActivationFailClosed$' | tee "$FH05_EVIDENCE/activation.log"
+      - name: Authenticated PostgreSQL eight-composition full matches and cold restart
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -tags 'account420_integration fh05_multiplayer' -count=1 -timeout=42m -v ./services/bong-goggles-account-social -run '^TestFH05Authenticated(PostgresCompositionMatrix|BackendProcessRestart)$' | tee "$FH05_EVIDENCE/postgres.log"
+          test "$(grep -c 'FH05 MATRIX PASS mask=' "$FH05_EVIDENCE/postgres.log")" = 8
+          grep -F 'FH05 TIMEOUT PASS' "$FH05_EVIDENCE/postgres.log"
+          grep -F 'FH05 PROCESS RESTART PASS' "$FH05_EVIDENCE/postgres.log"
+      - name: Install only Chromium qualification tooling
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Authenticated Chromium multi-client and refresh recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -tags 'account420_integration fh05_multiplayer' -count=1 -timeout=12m -v ./services/bong-goggles-account-social -run '^TestFH05AuthenticatedBrowserRecovery$' | tee "$FH05_EVIDENCE/browser.log"
+          grep -F 'FH05 BROWSER PASS' "$FH05_EVIDENCE/browser.log"
+      - name: Seal evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$FH05_EVIDENCE"
+          cd "$FH05_EVIDENCE"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: fh05-multiplayer-${{ github.sha }}
+          path: ${{ runner.temp }}/fh05/
+          if-no-files-found: error
+  archive:
+    needs: qualify
+    if: always() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh05
+          sparse-checkout-cone-mode: true
+      - name: Preserve original artifact without requalification
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          dest="qualification/fh05/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$dest/qualification.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          p=pathlib.Path('qualification/fh05/run-'+os.environ['GITHUB_RUN_ID'])
+          raw=(p/'qualification.zip').read_bytes();digest=hashlib.sha256(raw).hexdigest()
+          assert digest==os.environ['ARTIFACT_DIGEST'].removeprefix('sha256:')
+          with zipfile.ZipFile(p/'qualification.zip') as z:
+              assert z.testzip() is None
+              names=set(z.namelist())
+              assert z.read('SOURCE-SHA').decode().strip()==os.environ['GITHUB_SHA']
+              assert z.read('RUN-ID').decode().strip()==os.environ['GITHUB_RUN_ID']
+              checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./')
+                  assert n in names-{'SHA256SUMS'} and n not in checks
+                  assert hashlib.sha256(z.read(n)).hexdigest()==h
+                  checks[n]=h
+              assert set(checks)==names-{'SHA256SUMS'}
+              if os.environ['QUALIFICATION_RESULT']=='success':
+                  db=z.read('postgres.log').decode();assert db.count('FH05 MATRIX PASS mask=')==8
+                  assert 'FH05 TIMEOUT PASS' in db and 'FH05 PROCESS RESTART PASS' in db
+                  browser=json.loads(z.read('BROWSER.json'))
+                  assert browser['authenticatedContexts']==4 and browser['duplicateResponseLossRecovery'] and browser['refreshRecovery'] and browser['privateHands']
+                  (p/'BROWSER.json').write_bytes(z.read('BROWSER.json'))
+              (p/'PROVENANCE.json').write_text(json.dumps({'run':int(os.environ['GITHUB_RUN_ID']),'artifact':int(os.environ['ARTIFACT_ID']),'source':os.environ['GITHUB_SHA'],'conclusion':os.environ['QUALIFICATION_RESULT'],'sha256':digest,'bytes':len(raw),'gitBlob':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),'members':sorted(names),'checksums':checks},indent=2)+'\n')
+          print('Verified',len(checks),'original internal checksums')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-05 permanently archive exact qualification evidence"
+          git push origin HEAD:implementation/fh-05-multiplayer

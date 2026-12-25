@@ -58,3 +58,10 @@ test('COM-6C bounded opaque pagination and read-state isolation remain stable un
  assert.equal(reread.items.find(x=>x.id===target).read,true);
  assert.equal(reread.items.filter(x=>x.read).length,1);
 });
+
+test('HSM-R10 notification ingestion materializes at most page+1 rows and fences source chain/height',async t=>{
+ const f=setup();t.after(()=>f.close());const {store,attempt}=await checkout(f);await f.service.merchantNotificationPreferences(seller.address,store.store_id,{enabled:true});
+ for(let i=0;i<220;i++){const x=event(attempt.orderId,1000+i);f.db.run('INSERT INTO event_inbox VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,1)',x.id,'420',1,b32(100),x.provenance.transactionHash,0,0,address(23),x.topic,hash(JSON.stringify(x)),JSON.stringify(x),'finalized',f.now());}
+ const first=await f.service.merchantNotifications(seller.address,store.store_id,{limit:10});assert.equal(first.items.length,10);assert.equal(f.db.get('SELECT COUNT(*) AS n FROM commerce_notification_feed').n,11);const next=await f.service.merchantNotifications(seller.address,store.store_id,{limit:10,cursor:first.nextCursor});assert.equal(next.items.length,10);assert.equal(new Set([...first.items,...next.items].map(x=>x.id)).size,20);assert.equal(f.db.get('SELECT COUNT(*) AS n FROM commerce_notification_feed').n,21);
+ f.source.blockNumber=0;assert.equal((await f.service.merchantNotifications(seller.address,store.store_id)).items.length,0);
+});

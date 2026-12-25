@@ -174,3 +174,13 @@ test('HSM-R09 merchant cancellation, fulfillment and private delivery are seller
  await assert.rejects(()=>f.service.merchantOrderAction(seller.address,store.store_id,attempt.attemptId,{action:'cancelOrder'}),e=>e.code==='order_action_ineligible');
  f.setController(attacker.address);await assert.rejects(()=>f.service.merchantOrderAction(attacker.address,store.store_id,attempt.attemptId,{action:'recordFulfillment',fulfillmentHash:b32(70)}),e=>e.code==='order_seller_mismatch');
 });
+
+test('HSM-R10 merchant pages pin chain and local dataset; tips and unknown refunded delivery remain separate',async t=>{
+ const f=setup();t.after(()=>f.close());const {store,attempt,order}=await checkout(f);f.orders.set(attempt.orderId,order);order.status='2';order.paymentRef=b32(901);
+ f.invoices.set(b32(900),{active:true,merchantId:b32(1),merchant:order.seller,amount:'100',currency:'0x343230',mode:'0',acceptance:'1',partialPayments:false,expiresAt:'0'});
+ f.payments.set(b32(901),{invoiceId:b32(900),payer:order.buyer,merchant:order.seller,settlementAsset:order.paymentAsset,settlementAmount:'100',receiptHash:b32(55),status:'5',refundedAmount:'20',tipAmount:'10'});
+ const page=await f.service.merchantOperations(seller.address,store.store_id,{limit:1});const stats=await f.service.merchantAnalytics(seller.address,store.store_id,{limit:1,snapshot:page.snapshot});
+ assert.equal(stats.snapshot,page.snapshot);assert.deepEqual(stats.assetAccounting[order.paymentAsset],{principalBaseUnits:'100',tipBaseUnits:'10',grossBaseUnits:'110',refundAuthorizedBaseUnits:'20',refundDeliveredBaseUnits:null,refundUndeliveredBaseUnits:null,netDeliveredBaseUnits:null,unknownRefundOrders:1});
+ f.source.deliveredRefund=async()=> '5';const delivered=await f.service.merchantAnalytics(seller.address,store.store_id,{snapshot:page.snapshot});assert.equal(delivered.assetAccounting[order.paymentAsset].netDeliveredBaseUnits,'105');assert.equal(delivered.assetAccounting[order.paymentAsset].refundUndeliveredBaseUnits,'15');
+ f.source.blockHash=b32(600);await assert.rejects(()=>f.service.merchantOperations(seller.address,store.store_id,{snapshot:page.snapshot}),e=>e.code==='merchant_snapshot_changed');
+});

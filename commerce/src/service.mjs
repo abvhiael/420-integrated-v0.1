@@ -246,7 +246,7 @@ export class CommerceService {
     for(const item of items){const release=this.db.get('SELECT branding FROM store_releases WHERE store_id=? ORDER BY version DESC LIMIT 1',item.store_id);requireThat(release,'release_unavailable',503);const b=JSON.parse(release.branding);Object.assign(item,{theme_id:b.theme_id,public_description:b.public_description,avatar_object_id:b.avatar_object_id,banner_object_id:b.banner_object_id});}
     return this.page(items,offset,limit);
   }
-  page(items,offset,limit) { return {schema:'420-commerce-api-v1',authoritative:false,state:items.length?'ready':'empty',provenance:this.projection.health(),items:items.slice(0,limit),nextOffset:items.length>limit?offset+limit:null}; }
+  page(items,offset,limit) { const provenance=this.projection.health();return {schema:'420-commerce-api-v1',authoritative:false,state:provenance.state==='ready'?(items.length?'ready':'empty'):'degraded',provenance,items:items.slice(0,limit),nextOffset:items.length>limit?offset+limit:null}; }
   publicStore(slugValue) {
     slug(slugValue);
     const row=this.db.get("SELECT s.store_id,s.slug,r.branding,r.categories FROM stores s JOIN store_releases r ON r.store_id=s.store_id AND r.version=(SELECT MAX(version) FROM store_releases WHERE store_id=s.store_id) WHERE s.slug=? AND s.status='published'",slugValue);
@@ -284,9 +284,10 @@ export class CommerceService {
     requireThat(['default','name','name-desc'].includes(sort),'invalid_sort');
     const sortSql={default:'p.product_id',name:'p.sku COLLATE NOCASE ASC,p.product_id', 'name-desc':'p.sku COLLATE NOCASE DESC,p.product_id'}[sort];
     const rows=this.db.all("SELECT p.product_id,p.store_id,p.sku,p.description,p.media_manifest,p.canonical_listing_id,p.listing_revision,p.metadata_hash,c.payload,c.block_number,c.block_hash,c.finalized FROM products p JOIN stores s ON s.store_id=p.store_id JOIN store_releases r ON r.store_id=s.store_id AND r.version=(SELECT MAX(version) FROM store_releases WHERE store_id=s.store_id) LEFT JOIN catalogue_projection c ON c.listing_id=p.canonical_listing_id WHERE p.publish_state='published' AND s.status='published' AND (? IS NULL OR p.store_id=?) AND (? IS NULL OR EXISTS (SELECT 1 FROM json_each(r.categories) k WHERE json_extract(k.value,'$.category_id')=p.category_id AND (json_extract(k.value,'$.category_id')=? OR json_extract(k.value,'$.global_taxonomy_id')=?))) AND (? IS NULL OR p.product_id=?) AND instr(lower(p.sku||' '||p.description),lower(?))>0 ORDER BY "+sortSql+" LIMIT ? OFFSET ?",storeId,storeId,category,category,category,productId,productId,query,limit+1,offset);
+    const halted=this.projection.health().state==='halted';
     const items=rows.map(row => {
-      const {payload,...publicData}=row,listing=payload?JSON.parse(payload):null;
-      const variants=this.db.all('SELECT v.variant_id,v.variant_sku,v.option_json,v.canonical_listing_id,c.payload,c.finalized FROM product_variants v JOIN catalogue_projection c ON c.listing_id=v.canonical_listing_id WHERE v.product_id=? AND c.finalized=1 ORDER BY v.variant_sku LIMIT 100',row.product_id).flatMap(v=>{
+      const {payload,...publicData}=row,listing=!halted&&payload?JSON.parse(payload):null;
+      const variants=halted?[]:this.db.all('SELECT v.variant_id,v.variant_sku,v.option_json,v.canonical_listing_id,c.payload,c.finalized FROM product_variants v JOIN catalogue_projection c ON c.listing_id=v.canonical_listing_id WHERE v.product_id=? AND c.finalized=1 ORDER BY v.variant_sku LIMIT 100',row.product_id).flatMap(v=>{
         const projected=JSON.parse(v.payload);return projected.active!==false&&projected.metadataHash===row.metadata_hash&&Number(projected.revision)>0?[{variant_id:v.variant_id,sku:v.variant_sku,options:JSON.parse(v.option_json),listingId:v.canonical_listing_id,revision:Number(projected.revision),listing:projected}]:[];
       });
       return {...publicData,media:JSON.parse(row.media_manifest),variants,listing:listing&&row.finalized===1&&listing.active!==false&&listing.metadataHash===row.metadata_hash&&Number(listing.revision)===row.listing_revision?listing:null,availability:'canonical_reservation_required',authoritative:false};
@@ -433,14 +434,16 @@ export class CommerceService {
     return {attemptId,orderId:a.order_id,expiresAt:a.expires_at,fulfillmentHash:order.fulfillmentHash??null,merchantId:a.merchant_id,seller:a.seller,buyer:a.customer_scope,asset:a.asset,total:a.total,state,paid,reserved:['CREATED','PAYMENT_SIGNATURE_REQUIRED','MERCHANT_INVOICE_PENDING','PAYMENT_REPORT_PENDING','REFUND_REPORT_PENDING','PAID','FULFILLED','DISPUTED'].includes(state),invoiceId,paymentId,receiptHash,recoveryIntent,refundedBaseUnits,refundAuthorizedBaseUnits,...(financial??{paymentPrincipalBaseUnits:'0',tipBaseUnits:'0',grossPaidBaseUnits:'0',refundUndeliveredBaseUnits:'0',refundRemainingBaseUnits:'0',refundDeliveryState:'NONE'}),paymentAllowed:state==='PAYMENT_SIGNATURE_REQUIRED',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }
   // COM-6: projections only. Canonical Pay/Market remain financial authorities.
-  async merchantOperations(actor,storeId,{offset=0,limit=25}={}) {
+  async merchantOperations(actor,storeId,{offset=0,limit=25,snapshot=null}={}) {
     integer(offset,0,Number.MAX_SAFE_INTEGER);integer(limit,1,100);
     const {store,source,merchant}=await this.access(actor,storeId,'publish');
     requireThat(wallet(merchant.controller)===wallet(actor),'forbidden',403);
     const expectedHash=source.blockHash,expectedNumber=source.blockNumber;
-    const where='FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=?';
-    const count=this.db.get('SELECT COUNT(*) AS count '+where,storeId).count;
-    const rows=this.db.all('SELECT a.attempt_id,a.order_id,a.listing_id,a.listing_revision,a.quantity,a.asset,a.total,a.expires_at '+where+' ORDER BY a.attempt_id LIMIT ? OFFSET ?',storeId,limit,offset);
+    const where='FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=? AND a.network_id=?';
+    const dataset=()=>this.db.get('SELECT COUNT(*) AS count,COALESCE(MAX(a.rowid),0) AS last '+where,storeId,this.chainId);
+    const {count,last}=dataset(),token=hash(JSON.stringify([this.chainId,storeId,expectedHash,expectedNumber,count,last]));
+    if(snapshot!==null){objectID(snapshot);requireThat(snapshot===token,'merchant_snapshot_changed',409);}
+    const rows=this.db.all('SELECT a.attempt_id,a.order_id,a.listing_id,a.listing_revision,a.quantity,a.asset,a.total,a.expires_at '+where+' ORDER BY a.attempt_id LIMIT ? OFFSET ?',storeId,this.chainId,limit,offset);
     const items=[];
     for(const row of rows){
       const status=await this.status(actor,row.attempt_id,source);
@@ -448,7 +451,8 @@ export class CommerceService {
       items.push({...row,...status,canonical:true,merchantId:store.merchant_id});
     }
     requireThat(source.blockHash===expectedHash&&source.blockNumber===expectedNumber,'analytics_snapshot_changed',503);
-    return {items,offset,limit,totalCount:count,nextOffset:offset+rows.length<count?offset+rows.length:null,source:'finalized_market_pay',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
+    const after=dataset();requireThat(after.count===count&&after.last===last,'merchant_snapshot_changed',409);
+    return {items,offset,limit,snapshot:token,totalCount:count,nextOffset:offset+rows.length<count?offset+rows.length:null,source:'finalized_market_pay',provenance:{chainId:this.chainId,blockHash:source.blockHash,blockNumber:source.blockNumber,finalized:true}};
   }
   async merchantOrderAction(actor,storeId,attemptId,input) {
     keys(input,['action','expiresInSeconds','refundWindowSeconds','fulfillmentHash']);
@@ -491,23 +495,27 @@ export class CommerceService {
     requireThat(row,'not_found',404);
     return this.readDelivery(actor,attemptId);
   }
-  async merchantAnalytics(actor,storeId,{offset=0,limit=100}={}) {
+  async merchantAnalytics(actor,storeId,{offset=0,limit=100,snapshot=null}={}) {
     // Page-local ledger reconciled against finalized Market/Pay, with explicit
     // partial coverage. Never publish a paginated result as all-time revenue.
     integer(offset,0,Number.MAX_SAFE_INTEGER);integer(limit,1,100);
-    const pinned=await this.source();
-    const expectedHash=pinned.blockHash,expectedNumber=pinned.blockNumber;
-    const page=await this.merchantOperations(actor,storeId,{offset,limit});
-    requireThat(page.provenance.blockHash===expectedHash&&page.provenance.blockNumber===expectedNumber,'analytics_snapshot_changed',503);
+    const page=await this.merchantOperations(actor,storeId,{offset,limit,snapshot});
     const totals={orders:0,paid:0,refunded:0,awaitingPayment:0,unknownRefundDelivery:0};
-    const byAsset={};
+    const byAsset={},assetAccounting={},paymentsSeen=new Set();
     for(const order of page.items) {
       requireThat(order.provenance.blockHash===page.provenance.blockHash&&order.provenance.blockNumber===page.provenance.blockNumber&&order.provenance.finalized,'analytics_snapshot_changed',503);
       totals.orders++;
       if(!byAsset[order.asset])byAsset[order.asset]={paidBaseUnits:'0',refundedBaseUnits:'0',netBaseUnits:'0'};
       const amounts=byAsset[order.asset];
+      const accounting=assetAccounting[order.asset]??={principalBaseUnits:'0',tipBaseUnits:'0',grossBaseUnits:'0',refundAuthorizedBaseUnits:'0',refundDeliveredBaseUnits:'0',refundUndeliveredBaseUnits:'0',netDeliveredBaseUnits:'0',unknownRefundOrders:0};
       const gross=BigInt(order.grossPaidBaseUnits??'0');
       if(order.paymentId&&gross>0n){
+        requireThat(!paymentsSeen.has(order.paymentId),'duplicate_payment_accounting',503);paymentsSeen.add(order.paymentId);
+        const principal=BigInt(order.paymentPrincipalBaseUnits),tip=BigInt(order.tipBaseUnits),authorized=BigInt(order.refundAuthorizedBaseUnits);
+        requireThat(principal>0n&&tip>=0n&&principal+tip===gross&&authorized>=0n&&authorized<=gross,'refund_accounting_mismatch',503);
+        for(const [key,value] of [['principalBaseUnits',principal],['tipBaseUnits',tip],['grossBaseUnits',gross],['refundAuthorizedBaseUnits',authorized]])accounting[key]=(BigInt(accounting[key])+value).toString();
+        if(order.refundedBaseUnits===null){accounting.unknownRefundOrders++;accounting.refundDeliveredBaseUnits=null;accounting.refundUndeliveredBaseUnits=null;accounting.netDeliveredBaseUnits=null;}
+        else if(accounting.refundDeliveredBaseUnits!==null){const delivered=BigInt(order.refundedBaseUnits);requireThat(delivered>=0n&&delivered<=authorized,'refund_delivery_mismatch',503);accounting.refundDeliveredBaseUnits=(BigInt(accounting.refundDeliveredBaseUnits)+delivered).toString();accounting.refundUndeliveredBaseUnits=(BigInt(accounting.refundAuthorizedBaseUnits)-BigInt(accounting.refundDeliveredBaseUnits)).toString();accounting.netDeliveredBaseUnits=(BigInt(accounting.grossBaseUnits)-BigInt(accounting.refundDeliveredBaseUnits)).toString();}
         if(order.paid===true)totals.paid++;
         amounts.paidBaseUnits=(BigInt(amounts.paidBaseUnits)+gross).toString();
         if(order.refundedBaseUnits===null){
@@ -527,7 +535,7 @@ export class CommerceService {
     }
     // Count can change between pages; callers must not combine pages without
     // independently pinning/reconciling finality and local dataset generation.
-    return {totals,byAsset,partial:offset>0||page.nextOffset!==null,totalCount:page.totalCount,nextOffset:page.nextOffset,offset,limit,scope:'finalized_checkout_page_only',assetBreakdownRequired:true,financialAuthority:'Pay/Market',provenance:page.provenance};
+    return {totals,byAsset,assetAccounting,snapshot:page.snapshot,partial:offset>0||page.nextOffset!==null,totalCount:page.totalCount,nextOffset:page.nextOffset,offset,limit,scope:'finalized_checkout_page_only',assetBreakdownRequired:true,financialAuthority:'Pay/Market',provenance:page.provenance};
   }
   async merchantRemedy(actor,storeId,attemptId,kind,request={}) {
     requireThat(['refund','dispute'].includes(kind),'invalid_remedy');
@@ -910,22 +918,20 @@ export class CommerceService {
     if(!setting||setting.controller!==wallet(actor)||setting.enabled!==1){
       return {enabled:false,items:[],nextCursor:null,delivery:'NOT_CONFIGURED',authoritative:false,provenance:{chainId:this.chainId,blockHash:source.blockHash,finalized:true}};
     }
-    // Only finalized canonical events bound to this merchant's actual checkout orders.
-    // Rebuildable feed; a chain reorg or controller change cannot confer authority.
-    const events=this.db.all("SELECT DISTINCT e.event_id,e.payload,e.block_hash,e.block_number,e.finality FROM event_inbox e JOIN checkout_attempts a ON json_extract(e.payload,'$.fields.orderId')=a.order_id JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=? AND e.canonical=1 AND e.finality='finalized' AND e.topic LIKE '420Market.%' ORDER BY e.block_number,e.event_id",storeId);
-    const kinds=new Set(['OrderCreated','PaymentRecorded','FulfillmentRecorded','OrderCompleted','OrderCancelled','OrderDisputed','RefundRecorded']);
-    this.db.transaction(()=>{
-      // Previously visible evidence may be retracted or superseded; remove invalid rows.
-      this.db.run("DELETE FROM commerce_notification_feed WHERE store_id=? AND event_id NOT IN (SELECT event_id FROM event_inbox WHERE canonical=1 AND finality='finalized')",storeId);
-      for(const event of events){
-        const row=JSON.parse(event.payload);
-        if(!kinds.has(row.eventName))continue;
-        this.db.run('INSERT OR IGNORE INTO commerce_notification_feed(store_id,event_id,notification_id,operation,created_at) VALUES(?,?,?,?,?)',storeId,event.event_id,hash(event.event_id),row.eventName,this.now());
-      }
-    });
-    const cursorRow=cursor?this.db.get("SELECT e.block_number,f.event_id FROM commerce_notification_feed f JOIN event_inbox e ON e.event_id=f.event_id WHERE f.store_id=? AND f.notification_id=? AND e.canonical=1 AND e.finality='finalized'",storeId,cursor):null;
+    // Page canonical events directly. Persist read-state only for the displayed
+    // page; never materialize the complete inbox or cross a tenant/network.
+    const scope="FROM event_inbox e JOIN checkout_attempts a ON json_extract(e.payload,'$.fields.orderId')=a.order_id JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=? AND a.network_id=? AND e.chain_id=? AND e.canonical=1 AND e.finality='finalized' AND e.block_number<=? AND e.topic IN ('420Market.OrderCreated','420Market.PaymentRecorded','420Market.FulfillmentRecorded','420Market.OrderCompleted','420Market.OrderCancelled','420Market.OrderDisputed','420Market.RefundRecorded')";
+    const cursorRow=cursor?this.db.get("SELECT e.block_number,e.event_id "+scope+" AND e.event_id=(SELECT event_id FROM commerce_notification_feed WHERE store_id=? AND notification_id=?)",storeId,this.chainId,this.chainId,source.blockNumber,storeId,cursor):null;
     requireThat(cursor===null||cursorRow,'invalid_notification_cursor');
-    const pageRows=this.db.all("SELECT f.*,e.payload,e.block_hash,e.block_number FROM commerce_notification_feed f JOIN event_inbox e ON e.event_id=f.event_id WHERE f.store_id=? AND e.canonical=1 AND e.finality='finalized' AND (? IS NULL OR e.block_number<? OR (e.block_number=? AND f.event_id<?)) ORDER BY e.block_number DESC,f.event_id DESC LIMIT ?",storeId,cursorRow?.block_number??null,cursorRow?.block_number??null,cursorRow?.block_number??null,cursorRow?.event_id??null,limit+1);
+    const events=this.db.all("SELECT e.event_id,e.payload,e.block_hash,e.block_number,e.payload_hash "+scope+" AND (? IS NULL OR e.block_number<? OR (e.block_number=? AND e.event_id<?)) ORDER BY e.block_number DESC,e.event_id DESC LIMIT ?",storeId,this.chainId,this.chainId,source.blockNumber,cursorRow?.block_number??null,cursorRow?.block_number??null,cursorRow?.block_number??null,cursorRow?.event_id??null,limit+1);
+    const pageRows=this.db.transaction(()=>events.map(event=>{
+      requireThat(hash(event.payload)===event.payload_hash,'inbox_integrity',503);
+      const decoded=JSON.parse(event.payload);
+      const notificationId=hash(event.event_id);
+      this.db.run('INSERT OR IGNORE INTO commerce_notification_feed(store_id,event_id,notification_id,operation,created_at) VALUES(?,?,?,?,?)',storeId,event.event_id,notificationId,decoded.eventName,this.now());
+      const row=this.db.get('SELECT read_at,operation,notification_id FROM commerce_notification_feed WHERE store_id=? AND event_id=?',storeId,event.event_id);
+      return {...event,...row};
+    }));
     const more=pageRows.length>limit,page=pageRows.slice(0,limit);
     const items=page.map(row=>{
       const event=JSON.parse(row.payload);
@@ -935,10 +941,10 @@ export class CommerceService {
   }
   async merchantNotificationRead(actor,storeId,eventId,request) {
     keys(request,['read']);requireThat(typeof request.read==='boolean','invalid_read_state');
-    const {merchant}=await this.access(actor,storeId,'publish');
+    const {merchant,source}=await this.access(actor,storeId,'publish');
     requireThat(wallet(merchant.controller)===wallet(actor),'forbidden',403);
     objectID(eventId);
-    const row=this.db.get("SELECT f.event_id FROM commerce_notification_feed f JOIN commerce_notification_preferences p ON p.store_id=f.store_id JOIN event_inbox e ON e.event_id=f.event_id WHERE f.store_id=? AND f.notification_id=? AND p.enabled=1 AND p.controller=? AND e.canonical=1 AND e.finality='finalized'",storeId,eventId,wallet(actor));
+    const row=this.db.get("SELECT f.event_id FROM commerce_notification_feed f JOIN commerce_notification_preferences p ON p.store_id=f.store_id JOIN event_inbox e ON e.event_id=f.event_id WHERE f.store_id=? AND f.notification_id=? AND p.enabled=1 AND p.controller=? AND e.canonical=1 AND e.finality='finalized' AND e.chain_id=? AND e.block_number<=? AND EXISTS (SELECT 1 FROM checkout_attempts a JOIN cart_sessions c ON c.cart_id=a.cart_id WHERE c.store_id=f.store_id AND a.network_id=? AND a.order_id=json_extract(e.payload,'$.fields.orderId'))",storeId,eventId,wallet(actor),this.chainId,source.blockNumber,this.chainId);
     requireThat(row,'notification_not_found',404);
     this.mutate(actor,storeId,'notification_read',eventId,()=>this.db.run('UPDATE commerce_notification_feed SET read_at=? WHERE store_id=? AND event_id=?',request.read?this.now():null,storeId,row.event_id));
     return {id:eventId,read:request.read,authoritative:false};

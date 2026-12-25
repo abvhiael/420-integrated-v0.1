@@ -74,7 +74,18 @@ def verify_zip(path,entry):
             passed('backend.log',79);passed('sdk.log',6)
         elif key=='native':
             assert len(re.findall(r'^--- PASS:',log('native.log'),re.M))==10
-            assert re.search(r'^PASS        return {n:sha(z.read(n)) for n in names}
+            assert re.search(r'^PASS$',log('native.log'),re.M)
+            assert re.search(r'\b[0-9a-f]{64}\b',log('build.sha256'))
+        elif key=='browser':
+            assert 'HSM-R11 Chromium: 3 PASS' in log('browser.log')
+            assert len(re.findall(r'^PASS HSM-R11',log('browser.log'),re.M))==3
+        elif key=='admission':
+            passed('gates.log',2)
+            assert 'real v9 consent migration' in log('gates.log')
+        else:
+            assert json.loads(log('secrets.json'))==[]
+            assert json.loads(log('retained-r10.json'))['archive_run']==51848012368
+        return {n:sha(z.read(n)) for n in names}
 def verify_archive():
     manifest={n:h for h,n in (line.split('  ',1) for line in (ROOT/'SHA256SUMS').read_text().splitlines())}
     assert set(manifest)=={str(p.relative_to(ROOT)) for p in ROOT.rglob('*') if p.is_file() and p.name!='SHA256SUMS'}

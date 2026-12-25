@@ -1,0 +1,20 @@
+{
+  "schema": "fh02-parity-v1",
+  "cases": 30,
+  "states": 1386,
+  "accepted": 1356,
+  "rejected": 35901,
+  "projections": 5544,
+  "phases": {
+    "states": 1386,
+    "bidding": 132,
+    "kitty-discard": 28,
+    "playing": 1186,
+    "hand-complete": 30,
+    "cases": 30,
+    "match-complete": 2,
+    "nullo-exchange": 4,
+    "nullo-discard": 4
+  },
+  "canonicalTraceSHA256": "21454368703ac9c0f7a6145ddcd74982f968fc912b488940204e113bc663dac6"
+}

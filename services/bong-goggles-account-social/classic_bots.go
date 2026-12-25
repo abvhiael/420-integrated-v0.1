@@ -113,7 +113,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   " FROM bg_account_social.classic_sessions WHERE id=$1 FOR UPDATE",id))
  if e!=nil{return false,e}
  if rec.Status!="active"||rec.TurnSeat==nil||roomStatus!="in_game"{return false,nil}
- if (game=="checkers"||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID||game==GoFishGameID||game==HeartsGameID||game=="go")&&rec.Sequence!=expected{return false,nil}
+ if (game=="checkers"||game==CrazyEightsGameID||game==EuchreGameID||game==RollinStonedGameID||game==GoFishGameID||game==HeartsGameID||game==FiveHundredGameID||game=="go")&&rec.Sequence!=expected{return false,nil}
  seat:=*rec.TurnSeat
  // Bilateral acceptance and separate confirmation turns are not active-play turns.
  if game=="go"{
@@ -137,6 +137,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
  if e=s.verifyRulesTx(ctx,tx,rec,adapter);e!=nil{return false,fmt.Errorf("%w: bot journal verification: %v",ErrUnavailable,e)}
  var now time.Time
  if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}
+ if game==FiveHundredGameID&&now.Sub(rec.UpdatedAt)<1500*time.Millisecond{return false,nil}
  if game==RollinStonedGameID&&now.Sub(rec.UpdatedAt)<1250*time.Millisecond{return false,nil}
  if game==EuchreGameID{
   delay,e:=EuchreBotDelay(rec.State);if e!=nil{return false,e};if now.Sub(rec.UpdatedAt)<delay{return false,nil}
@@ -173,7 +174,7 @@ func (s *ClassicSessions) runBotTurn(ctx context.Context,id string,expected int6
   }
   if now.Sub(rec.UpdatedAt)<delay{return false,nil}
  }
- if game==RollinStonedGameID||game==HeartsGameID||goGame{
+ if game==RollinStonedGameID||game==HeartsGameID||game==FiveHundredGameID||goGame{
   // The policy may have been descheduled under the fractional CPU quota.
   // Recheck the database clock before committing the computed action.
   if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return false,e}

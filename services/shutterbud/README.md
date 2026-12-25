@@ -1,2 +1,2 @@
 # ShutterBud backend boundary
-Reserved for subsequent account and persistence milestones. Owns app-scoped authorization, social state, versioned /api/v1 and policy enforcement. No live handlers or databases in SB-01; no shared application storage. See ../../docs/shutterbud/SHUTTERBUD-ARCHITECTURE.md.
+App-scoped authorization, social state, versioned API and policy enforcement. SB-20 adds migration 015, bounded gallery pagination, per-account feed snapshot concurrency with the privacy barrier retained, durable scheduled-publication retry and scoped recovery qualification. The restricted executable and actual local canonical integration fixtures are separate from an operational deployment. See [release/recovery runbook](../../docs/shutterbud/SB-20-READINESS.md).

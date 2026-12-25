@@ -355,7 +355,7 @@ Exact qualified source `f32e92030a11cc67e97365897829246732143572`. Android 51700
 
 Repository qualification only: Android emulator and iOS simulator tests exercise native launch, handoff policy, encrypted local transfer recovery and secure storage; actual PostgreSQL/420ID backend tests exercise native redemption, server upload offset recovery, media delivery and device consent/revocation. The account workspace embeds first-party web content. No full physical-device end-to-end journey, real background scheduling guarantee, actual camera/permission flow, signed release, verified domain association deployment, live Wallet round-trip, live FCM/APNs delivery or app-store distribution is asserted. Canonical-mode native playback integration, broader native UI and adversarial cases remain for SB-19/SB-20 and operational qualification SB-21/SB-22. No new signing, financial or production authority.
 
-Owner authorized merge and formal closure on 2026-12-24. SB-18 is CLOSED upon verified authorized integration into main within the documented repository qualification scope. SB-19 is next. See [native implementation and build specification](../../shutterbud/mobile/README.md).
+Owner authorized merge and formal closure on 2026-12-24. SB-18 is CLOSED upon verified authorized integration into main within the documented repository qualification scope. SB-19 is next. See [native implementation and build specification](https://github.com/abvhiael/420-integrated-v0.1/blob/35546ae15f0b1c68a5d4320835c9bc9c1e7bd6f0/shutterbud/mobile/README.md).
 
 ## SB-19 — Security, economic integrity and adversarial qualification
 

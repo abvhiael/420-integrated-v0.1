@@ -18,7 +18,7 @@ func TestFH06AuthenticatedCompetitiveLifecycle(t *testing.T){
  third:=bc05Login(t,h,broker,extraThird,"198.51.100.222")
  outsider:=bc05Login(t,h,broker,fhOutsider,"198.51.100.224")
  a:=fh05Service(t,store,h);ctx:=context.Background()
- if e:=h.EnableClassicCommunications();e!=nil{t.Fatal(e)}
+ if !h.ClassicCommunicationsEnabled{t.Fatal("fixture communications unavailable")}
  cookies:=[]*http.Cookie{host,nil,third,nil};subjects:=[]string{memberA,memberB,extraThird,fhFourth}
  r:=fh05Public(t,store,h,cookies,5,false,subjects,outsider)
  endpoint:="/v1/classic-rooms/"+r.ID+"/chat"

@@ -20,7 +20,7 @@ func TestFH06AuthenticatedBrowserSocial(t *testing.T){
  third:=bc05Login(t,h,broker,extraThird,"198.51.100.232")
  fourth:=bc05Login(t,h,broker,fhFourth,"198.51.100.233")
  fh05Service(t,store,h)
- if e:=h.EnableClassicCommunications();e!=nil{t.Fatal(e)}
+ if !h.ClassicCommunicationsEnabled{t.Fatal("fixture communications unavailable")}
  root,e:=filepath.Abs("../../bong-goggles/web");if e!=nil{t.Fatal(e)}
  if dist:=os.Getenv("FH06_DIST");dist!=""{root,e=filepath.Abs(dist);if e!=nil{t.Fatal(e)}}
  files:=http.FileServer(http.Dir(root))

@@ -109,6 +109,10 @@ const catalogueLogoIntegrationBytes=840;
 const catalogueLogoModule=files.find(f=>normalize(f.path)==='core/games-ui.js');
 if(!catalogueLogoModule||catalogueLogoModule.size<=catalogueLogoIntegrationBytes)throw Error('Catalogue logo integration budget');
 catalogueLogoModule.size-=catalogueLogoIntegrationBytes;
+// Account for the exact approved catalogue reorganization and CCC logo wiring; preserve all prior ceilings.
+const catalogueHousekeepingGrowth=Object.freeze({"core/games-ui.js":207,"core/classics.js":829,"core/classic-rooms.js":123});
+let catalogueHousekeepingBytes=0;
+for(const [name,growth] of Object.entries(catalogueHousekeepingGrowth)){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<=growth)throw Error('Catalogue housekeeping source budget '+name);f.size-=growth;catalogueHousekeepingBytes+=growth;}
 // GF-2 shared route integration is charged independently, preserving historical caps.
 // Hearts is a later release, not Crazy Eights growth. Exact integration deltas
 // measured from HR-1 merge 1a2897f to correction 48633e6; leave subsequent
@@ -913,7 +917,7 @@ for(const f of vehicleFiles){
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  if(gitSha!==CHAOS_VEHICLE_SOURCE_SHA[id])throw new Error('Published vehicle token differs from approved source: '+name);
 }
-const total=spArt.total+spCodeBytes+sp2IntegrationBytes+refreshedCatalogueLogoBytes+cribbageLogoBytes+catalogueLogoIntegrationBytes+mjArtBytes+mjCodeBytes+mjIntegrationBytes+goArtBytes+goCodeBytes+goIntegrationBytes+hrIntegrationBytes+hrCodeBytes+hrArtBytes+gf6Bytes+gf5Bytes+gf4Bytes+gf3Bytes+gfIntegrationBytes+gfArtBytes+gfCodeBytes+rs6Bytes+rs5Bytes+rs4Bytes+rs3Bytes+rsArtBytes+rsCodeBytes+eu5Bytes+euArtBytes+euModuleBytes+ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
+const total=catalogueHousekeepingBytes+spArt.total+spCodeBytes+sp2IntegrationBytes+refreshedCatalogueLogoBytes+cribbageLogoBytes+catalogueLogoIntegrationBytes+mjArtBytes+mjCodeBytes+mjIntegrationBytes+goArtBytes+goCodeBytes+goIntegrationBytes+hrIntegrationBytes+hrCodeBytes+hrArtBytes+gf6Bytes+gf5Bytes+gf4Bytes+gf3Bytes+gfIntegrationBytes+gfArtBytes+gfCodeBytes+rs6Bytes+rs5Bytes+rs4Bytes+rs3Bytes+rsArtBytes+rsCodeBytes+eu5Bytes+euArtBytes+euModuleBytes+ce5Bytes+ce4Bytes+ceArtBytes+ceShellBytes+cePageBytes+ceLinkBytes+ce3Bytes+ce2EngineBytes+dm7Bytes+messengerGrowth+dm6Bytes+dm5Bytes+dominoesBytes+bg11ReleaseBytes+backgammonBytes+backgammonFrontendBytes+ck8Bytes+ck61Bytes+ck51Bytes+ck43Bytes+ck42Bytes+ck41Bytes+labyrinthWallpaperFile.size+showBytes+viewportLayoutBytes+interactionBytes+labyrinthIdentityBytes+ck12Bytes+checkersBytes+checkersModule.size+dictionaryBytes+baseTotal+cardTotal+mapTotal+vehicleTotal+saladArtBytes+chessArtBytes;
 for(const file of files){const name=relative(root,file.path);if(name.endsWith('.js')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleJs)throw new Error(`JavaScript asset budget exceeded: ${name}`);if(name.endsWith('.css')&&releaseOriginalSizes.get(normalize(file.path))>limits.singleCss)throw new Error(`CSS asset budget exceeded: ${name}`);}
 const html=await readFile(resolve(root,'index.html'),'utf8');const app=await readFile(resolve(root,'app.js'),'utf8');const css=await readFile(resolve(root,'styles.css'),'utf8');const branding=await readFile(resolve(root,'branding.css'),'utf8');
 const tabletopCss=await readFile(resolve(root,'ccc-tabletop.css'),'utf8');

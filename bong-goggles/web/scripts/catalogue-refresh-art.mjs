@@ -20,6 +20,11 @@ const pins=Object.freeze({
   "blob": "47579f95522de01bb3d9baf64c458ffdb23d96d9",
   "alpha": false
  },
+ "assets/games/cross-country-chaos/cross-country-chaos-logo.png": {
+  "bytes": 2750870,
+  "blob": "57c84e1c12ee093f81fd1346077e5c7dfdfe3bed",
+  "alpha": true
+ },
  "assets/games/euchre/logos/euchre-logo.png": {
   "bytes": 2861493,
   "blob": "eee4923759c32c6e203eec2907e9463d264c5037",
@@ -29,7 +34,7 @@ const pins=Object.freeze({
 export const chessLogoSource='assets/games/chess/chess-logo.png';
 export const chessLogoOutput='assets/games/chess/chess-logo.webp';
 export const refreshedCatalogueLogoPaths=new Set(Object.keys(pins).filter(p=>p!==chessLogoSource));
-export const refreshedCatalogueLogoBudget=8261499;
+export const refreshedCatalogueLogoBudget=11012369;
 export async function verifyRefreshedLogo(path,bytes){
  const pin=pins[path];
  if(!Object.hasOwn(pins,path)||bytes.length!==pin.bytes||createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!==pin.blob)throw Error('Invalid or altered refreshed catalogue logo: '+path);

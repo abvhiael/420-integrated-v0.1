@@ -29,8 +29,8 @@ const mock=(overrides={})=>async(url,opts)=>{
 const shell=(pathname,roomsState,enabled=true)=>renderApplicationShell({pathname,walletView:null,
  classicRoomsState:roomsState,classicRoomsEnabled:enabled,accountIdentityState:{status:'guest'},
  accountIdentityEnabled:true});
-test('BC-0.5 canonical 25-game catalogue and strict seat limits are pinned without new game engines',()=>{
- assert.deepEqual(Object.keys(ROOM_LIMITS).sort(),CLASSIC_ROADMAP.map(x=>x.id).sort());
+test('BC-0.5 active catalogue and legacy strict seat limits are pinned without new game engines',()=>{
+ assert.deepEqual(Object.keys(ROOM_LIMITS).sort(),[...CLASSIC_ROADMAP.map(x=>x.id),'deux-cents'].sort());
  assert.deepEqual(ROOM_LIMITS.chess,[2,2]);
  assert.deepEqual(ROOM_LIMITS.kaiser,[4,4]);
  assert.deepEqual(ROOM_LIMITS.hearts,[4,4]);
@@ -70,6 +70,7 @@ test('BC-0.5 room list renders public/private creation and safe game links',()=>
  const html=shell('/games/rooms',{status:'ready',viewer:host,rooms:[bare],friends:friendList,selected:null,notice:''});
  assert.match(html,/Create a private or public room/);
  assert.match(html,/data-classic-room-create/);
+ for(const id of ['deux-cents','baccarat','parcheesi','battleship','othello','clue','risk','potopoly','a-buds-life'])assert.ok(!html.includes('value="'+id+'"'),id);
  assert.match(html,/value="private"/);
  assert.match(html,/value="public"/);
  assert.match(html,/value="chess"/);

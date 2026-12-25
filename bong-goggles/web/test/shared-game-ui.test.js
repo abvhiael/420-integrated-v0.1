@@ -14,7 +14,7 @@ const fixture={gameId:'cribbage',verified:true,source:'qualified-account-games',
  history:[{sequence:1,summary:'North pegged five'}]};
 const finish={...fixture,phase:'finished',winner:'North'};
 
-test('BC-0.3 eight screen routes resolve for all 25 games and legacy entries without a wallet',()=>{
+test('BC-0.3 eight screen routes resolve for all active numbered and catalogue entries without a wallet',()=>{
  assert.deepEqual(GAME_SCREEN_IDS,['intro','rules','play','setup','table','results','history','rematch']);
  assert.equal(GAME_SUBSCREENS.length,7);
  for(const game of ALL_CLASSICS){
@@ -53,7 +53,7 @@ test('BC-0.3 eight screen routes resolve for all 25 games and legacy entries wit
    assert.match(html,/No game|not yet|Game-specific|server|verified|match|Cross-Country Chaos/i);
   }
  }
- assert.equal(CLASSIC_ROADMAP.length,25);
+ assert.equal(CLASSIC_ROADMAP.length,24);
 });
 test('BC-0.3 rejects nested/unknown screen segments and unknown games',()=>{
  for(const path of ['/games/cribbage/intro','/games/cribbage/move','/games/cribbage/table/private',

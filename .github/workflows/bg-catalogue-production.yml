@@ -1,0 +1,100 @@
+name: BongGoggles catalogue production publication
+on:
+  push:
+    branches: [deploy/bg-catalogue-production]
+    paths: ['.github/workflows/bg-catalogue-production.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SP10_DEPLOY_SHA: '87904f99bd1f79e180db3692a6aa9c2e03bcc263'
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '87904f99bd1f79e180db3692a6aa9c2e03bcc263'
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve current production configuration and rollback target
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          mkdir -p ../../qualification/sp10-live
+          node scripts/sp10-pages.mjs prepare
+      - name: Build production frontend and verify catalogue publication inputs
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build
+          cmp core/classics.js dist/core/classics.js
+          cmp core/games-ui.js dist/core/games-ui.js
+          cmp assets/games/cross-country-chaos/cross-country-chaos-logo.png dist/assets/games/cross-country-chaos/cross-country-chaos-logo.png
+          cmp core/spades-local-ui.js dist/core/spades-local-ui.js
+          cmp core/spades-tabletop.js dist/core/spades-tabletop.js
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";assert.deepEqual(JSON.parse(await readFile("dist/runtime-config.json")),JSON.parse(await readFile("../../qualification/sp10-live/previous-runtime.json")));'
+      - name: Publish exact merged frontend to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          # Unrelated main commits do not invalidate this already merged frontend.
+          git fetch origin main
+          git merge-base --is-ancestor "$SP10_DEPLOY_SHA" origin/main
+          git diff --exit-code "$SP10_DEPLOY_SHA" origin/main -- bong-goggles/web services/bong-goggles-account-social/word_salad_dictionary.go services/bong-goggles-account-social/word_salad_lexicon
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 pages deploy ./dist --project-name=bonggoggles --branch=main --commit-hash="$SP10_DEPLOY_SHA" --commit-message="Games catalogue housekeeping and approved CCC logo" | tee ../../qualification/sp10-live/deploy.log
+      - name: Verify canonical deployment and live catalogue assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do if node scripts/sp10-pages.mjs verify; then break; fi; test "$i" -lt 12; sleep 10; done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          const origin='https://bonggoggles.420integrated.org';
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const files=['core/classics.js','core/games-ui.js','assets/games/cross-country-chaos/cross-country-chaos-logo.png','core/spades-local-ui.js','core/spades-tabletop.js','games/spades/play/sw.js','runtime-config.json'];
+          const results=[];
+          for(const path of files){
+            const expected=hash(await readFile('dist/'+path));
+            let observed;
+            for(let attempt=0;attempt<12;attempt++){
+              const response=await fetch(origin+'/'+path+'?release='+process.env.SP10_DEPLOY_SHA+'&attempt='+attempt,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(30000)});
+              assert.equal(response.status,200,path);
+              observed=hash(Buffer.from(await response.arrayBuffer()));
+              if(observed===expected)break;
+              await new Promise(resolve=>setTimeout(resolve,5000));
+            }
+            assert.equal(observed,expected,path);
+            results.push({path,sha256:observed});
+          }
+          const page=await fetch(origin+'/games',{cache:'no-store',signal:AbortSignal.timeout(30000)});
+          assert.equal(page.status,200);
+          assert.equal(hash(Buffer.from(await page.arrayBuffer())),hash(await readFile('dist/index.html')),'/games app shell');
+          await writeFile('../../qualification/sp10-live/CATALOGUE-PUBLICATION.json',JSON.stringify({status:'PASS',source:process.env.SP10_DEPLOY_SHA,route:'/games',results},null,2));
+          console.log('Production catalogue, approved CCC logo, Spades pacing modules and preserved runtime config verified.');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bg-catalogue-production-publication
+          path: qualification/sp10-live/
+          if-no-files-found: warn
+          retention-days: 30

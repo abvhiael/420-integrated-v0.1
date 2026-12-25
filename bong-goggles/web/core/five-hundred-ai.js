@@ -14,7 +14,7 @@ const valid=new Set(deck);
 const compare=(a,b)=>a<b?-1:a>b?1:0;
 const sorted=(xs,score)=>[...xs].sort((a,b)=>score(b)-score(a)||compare(typeof a==='string'?a:a.card+':'+a.nominate,typeof b==='string'?b:b.card+':'+b.nominate));
 const randomChoice=(xs,rng)=>xs[Math.min(xs.length-1,Math.max(0,Math.floor(rng()*xs.length)))];
-function check(v,d){if(!v||!DIFFICULTIES.includes(d)||!Number.isInteger(v.turn)||v.turn<0||v.turn>3||!Array.isArray(v.hand)||v.hand.some(c=>!valid.has(c))||new Set(v.hand).size!==v.hand.length)throw Error('invalid computer projection');for(const k of ['hands','kitty','discards'])if(k in v)throw Error('private table supplied to computer');}
+function check(v,d){if(!v||typeof v!=='object')throw Error('invalid computer projection');for(const k of ['hands','kitty','discards'])if(k in v)throw Error('private table supplied to computer');if(!DIFFICULTIES.includes(d)||!Number.isInteger(v.turn)||v.turn<0||v.turn>3||!Array.isArray(v.hand)||v.hand.some(c=>!valid.has(c))||new Set(v.hand).size!==v.hand.length)throw Error('invalid computer projection');}
 function known(v,t){
  const played=new Set(),voids=Array.from({length:4},()=>new Set());
  for(const h of [...v.history,{lead:v.lead,plays:v.trick}])for(const p of h.plays){played.add(p.card);if(h.lead&&suit(p.card,t)!==h.lead)voids[p.seat].add(h.lead);}

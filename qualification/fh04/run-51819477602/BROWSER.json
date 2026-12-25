@@ -1,0 +1,81 @@
+{
+  "browser": "Chromium",
+  "results": [
+    {
+      "level": "easy",
+      "seed": 29,
+      "width": 1440,
+      "height": 900,
+      "humanCommands": 66,
+      "computerCommands": 204,
+      "commands": 275,
+      "scores": [
+        60,
+        1000
+      ],
+      "winner": 1,
+      "holds": 60,
+      "minHold": 1051.1999999999898,
+      "minComputerDelay": 531.2999999999884,
+      "privacyLeaks": 0,
+      "phases": [
+        "bidding",
+        "kitty-discard",
+        "playing",
+        "hand-complete",
+        "match-complete"
+      ]
+    },
+    {
+      "level": "medium",
+      "seed": 29,
+      "width": 768,
+      "height": 1024,
+      "humanCommands": 66,
+      "computerCommands": 204,
+      "commands": 275,
+      "scores": [
+        100,
+        1000
+      ],
+      "winner": 1,
+      "holds": 60,
+      "minHold": 1051.0999999999913,
+      "minComputerDelay": 531.5999999999767,
+      "privacyLeaks": 0,
+      "phases": [
+        "bidding",
+        "kitty-discard",
+        "playing",
+        "hand-complete",
+        "match-complete"
+      ]
+    },
+    {
+      "level": "hard",
+      "seed": 16,
+      "width": 390,
+      "height": 844,
+      "humanCommands": 58,
+      "computerCommands": 167,
+      "commands": 229,
+      "scores": [
+        1060,
+        0
+      ],
+      "winner": 0,
+      "holds": 50,
+      "minHold": 1051.1999999999825,
+      "minComputerDelay": 531.5,
+      "privacyLeaks": 0,
+      "phases": [
+        "bidding",
+        "kitty-discard",
+        "playing",
+        "hand-complete",
+        "match-complete"
+      ]
+    }
+  ],
+  "modeAndDifficultySelection": true
+}

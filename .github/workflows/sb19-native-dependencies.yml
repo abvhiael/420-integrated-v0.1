@@ -1,0 +1,57 @@
+name: SB-19 native release dependency inventory and vulnerability qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb19']
+    paths: ['.github/workflows/sb19-native-dependencies.yml']
+permissions:
+  contents: read
+jobs:
+  native-dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Inventory release graph without APK compilation
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb19-native-dependencies"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          test "$(cat "$d/source.txt")" = "$GITHUB_SHA"
+          manager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$manager" ]; then manager=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1); fi
+          "$manager" --sdk_root="$ANDROID_HOME" --install 'platforms;android-35' 'build-tools;35.0.0'
+          gradle -p shutterbud/mobile/android -I "$GITHUB_WORKSPACE/shutterbud/qualification/sb19-gradle-inventory.gradle" :app:sb19DependencyInventory "-Psb19Inventory=$d/android-resolved.json" --no-daemon
+          gradle --version > "$d/gradle-version.txt"
+          python3 - <<'PY'
+          import pathlib,json,os,re
+          root=pathlib.Path("shutterbud/mobile/ios")
+          prohibited=[str(p) for p in root.rglob("*") if p.name in {"Package.swift","Package.resolved","Podfile","Podfile.lock","Cartfile","Cartfile.resolved"}]
+          assert not prohibited,prohibited
+          project=(root/"project.yml").read_text()
+          assert not re.search(r'^\s*packages:',project,re.M)
+          imports=sorted({m for p in root.rglob("*.swift") for m in re.findall(r'^\s*(?:@testable\s+)?import\s+([A-Za-z0-9_]+)',p.read_text(),re.M)})
+          pathlib.Path(os.environ["RUNNER_TEMP"],"sb19-native-dependencies","ios-frameworks.json").write_text(json.dumps({"thirdPartyPackages":[],"imports":imports,"scope":"Apple SDK frameworks; installed OS security patches require device policy"},indent=2)+"\n")
+          PY
+      - name: Scan actual resolved Maven versions
+        run: |
+          set -euo pipefail
+          python3 shutterbud/qualification/sb19-native-vulnerability.py "$RUNNER_TEMP/sb19-native-dependencies" | tee "$RUNNER_TEMP/sb19-native-dependencies/scan.txt"
+      - if: always()
+        run: |
+          d="$RUNNER_TEMP/sb19-native-dependencies"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb19-native-dependencies
+          path: ${{ runner.temp }}/sb19-native-dependencies
+          if-no-files-found: error

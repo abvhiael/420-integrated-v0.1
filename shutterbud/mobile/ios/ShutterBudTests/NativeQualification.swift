@@ -1,0 +1,6 @@
+import XCTest
+@testable import ShutterBud
+final class NativeQualification:XCTestCase{
+ func testProofAndLinks()throws{let flow=try LoginFlow();let code=try randomToken();XCTAssertEqual(flow.code(URL(string:sbScheme+"://auth/callback?code="+code+"&state="+flow.state)!),code);XCTAssertNil(flow.code(URL(string:sbScheme+"://auth/callback?code="+code+"&state=wrong")!));XCTAssertFalse(appPage(URL(string:"https://shutterbud.420integrated.org.evil.test/account")!));XCTAssertTrue(appPage(URL(string:sbOrigin+"/account")!));XCTAssertFalse(validPushHint(["event":"private_update","sender":"secret","aps":[:]]))}
+ func testSecureTransferRecovery()throws{let dir=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString);let vault=Vault("sb-test-"+UUID().uuidString);defer{try? vault.clear();try? FileManager.default.removeItem(at:dir)};let store=try TransferStore(vault:vault,directory:dir);let raw=Data(repeating:43,count:524289);let t=try Transfer(subject:UUID().uuidString.lowercased(),mime:"image/png",alt:"Photo",captions:"",raw:raw);try store.save(t,raw);XCTAssertNotEqual(try Data(contentsOf:store.file),raw);let restored=try TransferStore(vault:vault,directory:dir);XCTAssertEqual(try restored.read(),t);XCTAssertEqual(try restored.data(t),raw);try restored.clear();XCTAssertNil(try store.read())}
+}

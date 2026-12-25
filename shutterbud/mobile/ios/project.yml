@@ -1,0 +1,55 @@
+name: ShutterBud
+options:
+  deploymentTarget:
+    iOS: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CURRENT_PROJECT_VERSION: '1'
+    MARKETING_VERSION: '0.1.0'
+targets:
+  ShutterBud:
+    type: application
+    platform: iOS
+    sources: [ShutterBud]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.integrated420.shutterbud
+        INFOPLIST_FILE: ShutterBud/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: ShutterBud/ShutterBud.entitlements
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: ShutterBud/Simulator.entitlements
+  ShutterBudTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [ShutterBudTests]
+    dependencies:
+      - target: ShutterBud
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.integrated420.shutterbud.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/ShutterBud.app/ShutterBud
+        BUNDLE_LOADER: $(TEST_HOST)
+  ShutterBudUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [ShutterBudUITests]
+    dependencies:
+      - target: ShutterBud
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.integrated420.shutterbud.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ShutterBud
+schemes:
+  ShutterBud:
+    build:
+      targets:
+        ShutterBud: all
+    test:
+      targets:
+        - ShutterBudTests
+        - ShutterBudUITests

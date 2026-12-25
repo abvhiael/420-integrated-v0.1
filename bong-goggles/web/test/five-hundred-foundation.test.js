@@ -26,7 +26,7 @@ test('FH-01 catalogue and all direct screens remain unreleased',()=>{
  const html=renderGameCatalogue();const tile=html.match(/<article[^>]*>(?:(?!<\/article>)[\s\S])*?href="\/games\/500"(?:(?!<\/article>)[\s\S])*?<\/article>/)?.[0];
  assert.ok(tile);assert.ok(tile.includes(FH_LOGO));assert.match(tile,/Planned — not yet playable/);assert.doesNotMatch(tile,/\/games\/500\/play/);
  for(const screen of ['intro','table','play','rules','setup','results','history','rematch']){
-  const page=renderClassicGamePage('500',{screen});assert.match(page,/not yet playable|not released/i);assert.doesNotMatch(page,/<button[^>]*>Start game|href="\/games\/500\/play/);
+  const page=renderClassicGamePage('500',{screen});assert.match(page,/not yet playable|not released/i);assert.doesNotMatch(page,/<button[^>]*>Start game|href="\/games\/500\/(?:play|setup|table|results|history|rematch)(?:["/]|$)/);
  }
  assert.throws(()=>fiveHundredAsset('../other.png'));assert.throws(()=>fiveHundredAsset('reference/score-example.png'));assert.throws(()=>fiveHundredCard('spades','bogus'));assert.throws(()=>fiveHundredJoker('green'));
 });

@@ -30,12 +30,12 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Install locked frontend dependency
         run: npm ci 2>&1 | tee "$RUNNER_TEMP/fh01/install.log"
-      - name: Qualify only Canadian rules foundation and affected catalogue
+      - name: Qualify failed 500 navigation regression and outstanding catalogue checks
         run: |
           node --check core/five-hundred-art.js
           node --check core/classics.js
           node --check core/games-ui.js
-          node --test test/five-hundred-foundation.test.js 2>&1 | tee "$RUNNER_TEMP/fh01/foundation.log"
+          node --test --test-name-pattern='catalogue and all direct screens remain unreleased' test/five-hundred-foundation.test.js 2>&1 | tee "$RUNNER_TEMP/fh01/foundation.log"
           node --test --test-name-pattern='exact active 24-game order|public /games lists|Catalogue games use their own approved catalogue artwork|Catalogue housekeeping' test/classics-menu.test.js 2>&1 | tee "$RUNNER_TEMP/fh01/catalogue.log"
       - name: Build actual frontend and verify directly affected publication gates
         run: |

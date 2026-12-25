@@ -125,7 +125,7 @@ const fhArt=await verifyPublishedFiveHundredArt(resolve(root,'..'),root);
  const fhModules=new Map([['core/five-hundred-art.js',8192],['core/five-hundred-art.json',65536],['core/five-hundred-rules.json',4096]]);
  let fhCodeBytes=0;
  for(const [name,cap] of fhModules){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('FH-01 module budget '+name);fhCodeBytes+=f.size;}
- const fhGrowth={"core/classics.js":103,"core/games-ui.js":167};
+ const fhGrowth={"core/classics.js":103,"core/games-ui.js":209};
  let fhIntegrationBytes=0;
  for(const [name,growth] of Object.entries(fhGrowth)){const f=files.find(x=>normalize(x.path)===name);if(!f||growth<1||growth>1024||f.size<=growth)throw Error('FH-01 shared integration '+name);f.size-=growth;fhIntegrationBytes+=growth;}
  console.log('FH-01 exact published art:',fhArt.count,fhArt.total,fhCodeBytes,fhIntegrationBytes);

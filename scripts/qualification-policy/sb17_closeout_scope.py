@@ -24,8 +24,8 @@ def wire(source):
     # Only root jobs and explicit status-dependent jobs receive scope wiring.
     header, body=source.split("\njobs:\n",1)
     parts=re.split(r"(?m)(^  [A-Za-z0-9_-]+:\n)",body)
-    assert not parts[0].strip()
-    out=GATE
+    assert all(not x.strip() or x.lstrip().startswith('#') for x in parts[0].splitlines())
+    out=GATE+(parts[0] if parts[0].strip() else '')
     for i in range(1,len(parts),2):
         title,job=parts[i:i+2]
         assert title.strip()!="sb17-scope:"

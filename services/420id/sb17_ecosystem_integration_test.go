@@ -8,6 +8,8 @@ import(
  "fmt"
  "crypto/sha256"
  "encoding/json"
+ "encoding/pem"
+ "os/exec"
  "net/http"
  "net/http/httptest"
  "net/url"
@@ -28,7 +30,9 @@ import(
  gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
  sb "github.com/420integrated/420-integrated/services/shutterbud"
 )
-func TestSB17ActualEcosystem(t *testing.T){
+func TestSB17ActualEcosystem(t *testing.T){ sb17ActualEcosystem(t,false) }
+func TestSB17ActualMessengerConsumer(t *testing.T){ sb17ActualEcosystem(t,true) }
+func sb17ActualEcosystem(t *testing.T, consumerOnly bool){
  ctx:=context.Background();db:=sessionDB(t)
  admin,e:=sql.Open("postgres",os.Getenv("SB03_OPERATOR_DSN"));if e!=nil{t.Fatal(e)};defer admin.Close()
  runtime,e:=sql.Open("postgres",os.Getenv("SB03_RUNTIME_DSN"));if e!=nil{t.Fatal(e)};defer runtime.Close()
@@ -93,6 +97,53 @@ func TestSB17ActualEcosystem(t *testing.T){
  }
  directoryKey:=base64.RawURLEncoding.EncodeToString(bytes.Repeat([]byte{9},32))
  identityServer:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){r.Host=testRP;central.ServeHTTP(w,r)}));defer identityServer.Close()
+ if consumerOnly {
+  certPath:=filepath.Join(t.TempDir(),"identity-ca.pem")
+  if e=os.WriteFile(certPath,pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE",Bytes:identityServer.Certificate().Raw}),0600);e!=nil{t.Fatal(e)}
+  runConsumer:=func(phase string){
+   t.Helper()
+   script:=`
+import os,sys
+from urllib.error import HTTPError
+from messenger_shutterbud import ShutterBudChain
+a,b,phase=sys.argv[1:]
+chain=object.__new__(ShutterBudChain)
+chain.config={"chain_id":31337}
+def denied(fn, status=None):
+    try: fn()
+    except HTTPError as exc:
+        if status is not None: assert exc.code==status, exc.code
+    except ValueError:
+        assert status is None
+    else: raise AssertionError("unexpected authorization")
+if phase=="active":
+    assert chain.resolve_participants([a,b])=={a:"0x"+"a"*40,b:"0x"+"b"*40}
+    assert chain.resolve_participants([a])=={a:"0x"+"a"*40}
+    denied(lambda:chain.resolve_participants([a,a]))
+    key=os.environ["SB_MESSENGER_DIRECTORY_CREDENTIAL"]
+    os.environ["SB_MESSENGER_DIRECTORY_CREDENTIAL"]=os.environ["SB17_WRONG_KEY"]
+    denied(lambda:chain.resolve_participants([a]),403)
+    os.environ["SB_MESSENGER_DIRECTORY_CREDENTIAL"]=key
+    chain.config["chain_id"]=420
+    denied(lambda:chain.resolve_participants([a]),400)
+    chain.config["chain_id"]=31337
+    url=os.environ["SB_MESSENGER_DIRECTORY_URL"]
+    os.environ["SB_MESSENGER_DIRECTORY_URL"]=url.replace("https://","http://",1)
+    denied(lambda:chain.resolve_participants([a]))
+else:
+    denied(lambda:chain.resolve_participants([a,b]),403)
+print("actual Messenger Python consumer -> TLS -> Identity directory: "+phase+" PASS")
+`
+   ownerPath,e:=filepath.Abs("../420bnb");if e!=nil{t.Fatal(e)}
+   cmd:=exec.CommandContext(ctx,"python3","-c",script,subject,foreignSubject,phase)
+   cmd.Env=append(os.Environ(),"PYTHONPATH="+ownerPath,"SSL_CERT_FILE="+certPath,"SB_MESSENGER_DIRECTORY_URL="+identityServer.URL+"/v1/services/shutterbud-messenger-directory","SB_MESSENGER_DIRECTORY_CREDENTIAL="+directoryKey,"SB17_WRONG_KEY="+encodeBytes(secret))
+   out,e:=cmd.CombinedOutput();if e!=nil{t.Fatalf("Messenger consumer %s: %v: %s",phase,e,out)};t.Log(string(out))
+  }
+  runConsumer("active")
+  if _,e=db.Exec("UPDATE account420.wallet_links SET unlinked_at=clock_timestamp() WHERE account_id=$1",accountB);e!=nil{t.Fatal(e)}
+  runConsumer("revoked")
+  return
+ }
  directory:=func(key string,subjects []string,chain int,want int){t.Helper();raw,_:=json.Marshal(map[string]any{"Subjects":subjects,"ChainID":chain});r,_:=http.NewRequest("POST",identityServer.URL+"/v1/services/shutterbud-messenger-directory",bytes.NewReader(raw));r.Header.Set("Content-Type","application/json");r.Header.Set("Authorization","Bearer "+key);res,e:=identityServer.Client().Do(r);if e!=nil{t.Fatal(e)};defer res.Body.Close();if res.StatusCode!=want{t.Fatal("directory status",res.StatusCode,want)};if want==200{var v struct{Schema string;Participants map[string]string};if e=json.NewDecoder(res.Body).Decode(&v);e!=nil||v.Schema!="shutterbud-messenger-directory/v1"||len(v.Participants)!=len(subjects)||v.Participants[subject]!="0x"+strings.Repeat("a",40){t.Fatal("directory binding",v,e)}}}
  directory(directoryKey,[]string{subject,foreignSubject},31337,200)
  directory(encodeBytes(secret),[]string{subject},31337,403)

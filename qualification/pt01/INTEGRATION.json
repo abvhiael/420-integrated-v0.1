@@ -1,0 +1,744 @@
+{
+  "phase": "PT-01",
+  "base": "0bc1245e397834fb4e9032cb707b0fc1eb8319bf",
+  "qualifiedSource": "246c7e147c17716c7e9fe83c48e44aa3b36158cc",
+  "originalArchiveCommit": "7763e1fc2420288b304c7555d7ebd3d7a3118cbe",
+  "qualifiedRun": 51851932818,
+  "status": "PASS",
+  "policy": "Exact-source one-time integration only. Use [skip ci] and [CF-Pages-Skip] only after verifying complete before/after delta, retained qualification, no unrelated changes and normal merge eligibility. Do not reuse receipt on different base or changed content. No global CI workflow is disabled; future implementation changes qualify normally.",
+  "archives": [
+    {
+      "id": 51849408574,
+      "members": 5
+    },
+    {
+      "id": 51851932818,
+      "members": 24
+    }
+  ],
+  "sourceArt": 187,
+  "runtimeArt": 181,
+  "runtimeBytes": 104869902,
+  "retainedImplementationPaths": [
+    "bong-goggles/web/core/potopoly-art.js",
+    "bong-goggles/web/scripts/build.mjs",
+    "bong-goggles/web/scripts/potopoly-art-manifest.json",
+    "bong-goggles/web/scripts/potopoly-art-publish.mjs",
+    "bong-goggles/web/scripts/pt01-contact-sheets.mjs",
+    "bong-goggles/web/scripts/qualify-potopoly-art.mjs"
+  ],
+  "retainedAssetObjects": 201,
+  "sharedComposition": {
+    "path": "bong-goggles/web/scripts/qualify-web.mjs",
+    "base": "a159c20c8ccd1c09f89af2fab1fb98a393525064",
+    "mainOnlyDelta": [
+      "FH-06 five-hundred-social.js allocation 8192 bytes",
+      "FH-06 games-ui.js growth 167 → 710"
+    ],
+    "proof": "Reversing these two unique line substitutions recovers qualified PT-01 verifier byte-for-byte; other shared build/publisher and PT implementation blobs unchanged. No combined full-build rerun claimed."
+  },
+  "changes": [
+    {
+      "path": ".github/workflows/pt01-artwork.yml",
+      "before": null,
+      "after": [
+        "100644",
+        "0b0d32713d807d834e46d217c7940ee9d4a98d58"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/distribution-network-deed-07-distribution-network-north.png",
+      "before": [
+        "100644",
+        "0cd63e6d459ddb84f841c98c4773f9aa2a01eaa8"
+      ],
+      "after": [
+        "100644",
+        "ef6459aa0a929fd8ca29f8f6f7b15b6129880374"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/distribution-network-deed-15-distribution-network-east.png",
+      "before": [
+        "100644",
+        "485de1c881830533eb5c0829724107c1732090b5"
+      ],
+      "after": [
+        "100644",
+        "1e973c1c79a26ecd2241ea9eb51e2b0004da48b1"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/distribution-network-deed-23-distribution-network-south.png",
+      "before": [
+        "100644",
+        "1fd8905e00e8ef661e5a7d2a8bb7b5dce327eb96"
+      ],
+      "after": [
+        "100644",
+        "1445ce481c1140aeb9e1e50843bd4b30891df9ae"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/distribution-network-deed-27-distribution-network-west.png",
+      "before": [
+        "100644",
+        "2b2046da98228cc8c7038b9c070ed4fa70495405"
+      ],
+      "after": [
+        "100644",
+        "2d213c6b1b96c4fed7b70433a535c0f87186fdbf"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-01-the-basement-grow.png",
+      "before": [
+        "100644",
+        "0e3a326a322b09b937ee8bb9ead4cea045cbc2c9"
+      ],
+      "after": [
+        "100644",
+        "ee6ed357acf718b37b353de27b665cc5211bed0b"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-02-the-backyard-grow.png",
+      "before": [
+        "100644",
+        "305a2bb2b7ccecffd84da86cfe9efb8c0adc5012"
+      ],
+      "after": [
+        "100644",
+        "c142e479a3a909b851dc29ec2afd97e9cc4740f1"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-03-stoner-street-cafe.png",
+      "before": [
+        "100644",
+        "e574b66895e9ced60bcbf7a96879a91561a770e5"
+      ],
+      "after": [
+        "100644",
+        "b8fdeb787ae1a4b8de10c6663e135fd29e10e5ee"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-04-the-glass-shop.png",
+      "before": [
+        "100644",
+        "a223326ba92badeca5c7ed238bdd600bf8b6bcd8"
+      ],
+      "after": [
+        "100644",
+        "cbe35f64957c3782baf44613f46174f6ef8a2592"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-05-the-munchie-mart.png",
+      "before": [
+        "100644",
+        "bfafd2156b6b1c9f290a33abbc5d8866ec91016d"
+      ],
+      "after": [
+        "100644",
+        "7d887ea6758a909f74d5f5409b752df7128e76ac"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-06-rolling-papers-plus.png",
+      "before": [
+        "100644",
+        "4c7d61f63a1d9cedf0a4b51715a185788839b873"
+      ],
+      "after": [
+        "100644",
+        "7f68e15a2c3ff8aba11bad8afee88011eec51fcd"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-08-the-vinyl-and-hemp-shop.png",
+      "before": [
+        "100644",
+        "eb9b915d4fdcec09658bfbe50802f8aeaf5a2f1d"
+      ],
+      "after": [
+        "100644",
+        "830412ae73f258e60d9a7a865c5df66831434bb5"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-09-the-cannabis-cafe.png",
+      "before": [
+        "100644",
+        "0aadff43386ef8df39d2312044c169eb777ab382"
+      ],
+      "after": [
+        "100644",
+        "401091c6f88c3eeee5a63b0c50da0a0f30fd344d"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-10-the-hotbox-lounge.png",
+      "before": [
+        "100644",
+        "3bfc84816a565b143b20203f350f556cae2f79e4"
+      ],
+      "after": [
+        "100644",
+        "776cb57223a4bf628589843015ae91ce9d5c1a7b"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-12-the-daily-bud.png",
+      "before": [
+        "100644",
+        "143fea2bf9817e3d8ae36a3287408c8626bc5a9f"
+      ],
+      "after": [
+        "100644",
+        "dcc71caddf853df99d457b13471c6528b1d3a1f9"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-13-the-chronic-collective.png",
+      "before": [
+        "100644",
+        "3cb787af1bf958916508d1c043657af1ba796ea0"
+      ],
+      "after": [
+        "100644",
+        "a4f5c31ff8dde548a4e5e3e488b7eaa82f8f1ca6"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-14-the-dank-dispensary.png",
+      "before": [
+        "100644",
+        "727fc2c7126b89ba17eafa0c8edbefaa9f6367b2"
+      ],
+      "after": [
+        "100644",
+        "8c4af7104bbedac6cbbc4b8526df3ecbd84ad0e4"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-16-the-hydroponics-depot.png",
+      "before": [
+        "100644",
+        "c511b61c2472783a7bd0d98278cb2fa5a4b01a1a"
+      ],
+      "after": [
+        "100644",
+        "2cb2f0d4796ca65e05bba2f7bd02abff39f96b30"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-17-greenhouse.png",
+      "before": [
+        "100644",
+        "9b8acf0ea8951e54184c4829ce1ae6e787964c25"
+      ],
+      "after": [
+        "100644",
+        "ffa908c0631dd2d9e2c6c57616b84a8159d1e1c5"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-18-seed-bank.png",
+      "before": [
+        "100644",
+        "0fb4412902d1eafa773df0d0239dd13b52828069"
+      ],
+      "after": [
+        "100644",
+        "578dc4aa1f9ce0823295e611176cba5f3b83bb09"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-20-hash-house.png",
+      "before": [
+        "100644",
+        "87a2a095c84edeed05f1205b2ff13d5e2bdb8888"
+      ],
+      "after": [
+        "100644",
+        "b26dc443ea8deb14fe8d672f57ed4369bb2b523e"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-21-edibles-factory.png",
+      "before": [
+        "100644",
+        "e768ff90711fc8d39d5fdafd823ccf41c90c3d41"
+      ],
+      "after": [
+        "100644",
+        "4375d827bc927758ff1e34e08a0282720884733e"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-22-extraction-lab.png",
+      "before": [
+        "100644",
+        "ba98a0e6c86a44c2fcd608ce0ee42857b14c1f6a"
+      ],
+      "after": [
+        "100644",
+        "856eab2ff98ac5faeb3139036584d47196de5676"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-24-the-cannabis-expo.png",
+      "before": [
+        "100644",
+        "eeb6f0ba1a7e49899d49037c62b75bdefdc85a31"
+      ],
+      "after": [
+        "100644",
+        "deb8da854a78e5c926d879e0c20da0edf4d05ab7"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-25-hemp-industrial-park.png",
+      "before": [
+        "100644",
+        "d8d59c8f02e3189ed5659a62a962245abec1d430"
+      ],
+      "after": [
+        "100644",
+        "f180c83e5e65ba2052b08b3124859ed27cf3ac68"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-26-mega-grow.png",
+      "before": [
+        "100644",
+        "116dfe03b087bffa8149315c30dbf5110eb197f6"
+      ],
+      "after": [
+        "100644",
+        "c2bbd6eea47c94b3c4c72159bdbd3697892a7bb7"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-28-cannabis-world-headquarters.png",
+      "before": [
+        "100644",
+        "3b3d0af7c419b8658ad4142a46a4733a35b1e701"
+      ],
+      "after": [
+        "100644",
+        "28837b9d41c68a524d56e4e8802ebb1fac1984df"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/property-deed-29-the-emerald-estate.png",
+      "before": [
+        "100644",
+        "e7b28aeb76ae99de0d31414a3e18c120f73ec6cd"
+      ],
+      "after": [
+        "100644",
+        "7a22fb62a1b77889884337919abc8545f3edf380"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/utility-deed-11-grow-light-power-company.png",
+      "before": [
+        "100644",
+        "9be1e97fc655cf8eced957bee3e7f800e5378aa2"
+      ],
+      "after": [
+        "100644",
+        "bc3a0cc3331cc4a96039c71f53da6920516a7d26"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/cards/property-deeds/utility-deed-19-hydroponic-water-authority.png",
+      "before": [
+        "100644",
+        "68d3144fc660812f56e8c770ff8543d102f7039d"
+      ],
+      "after": [
+        "100644",
+        "1a3bbfaf3c07bbbf97a6f1c92dcdab56d62b93d0"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/assets/games/potopoly/potopoly-logo.png",
+      "before": [
+        "100644",
+        "ce75a059ed7a841a27233c0d54009dd66335a668"
+      ],
+      "after": [
+        "100644",
+        "8e2eb1e54e3ade35d02b1a253eff427ffa5a28f1"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-art.js",
+      "before": null,
+      "after": [
+        "100644",
+        "efcc3221a2bd9617c710b3314929c3e1ed0eade4"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/build.mjs",
+      "before": [
+        "100644",
+        "3cacb98cd591fbf613efd0cc602c99dc30d4d2d3"
+      ],
+      "after": [
+        "100644",
+        "be1693b72e5ba47face528b20aed22bb61f92c73"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/potopoly-art-manifest.json",
+      "before": null,
+      "after": [
+        "100644",
+        "82c9289a9057359a88a088f4e6b9232f530ca7b6"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/potopoly-art-publish.mjs",
+      "before": null,
+      "after": [
+        "100644",
+        "8b752930cfb5e7c67f0db291d630ab550cfe020e"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/pt01-contact-sheets.mjs",
+      "before": null,
+      "after": [
+        "100644",
+        "dba8233afbef59fb65749ae236423cec1f07012a"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-potopoly-art.mjs",
+      "before": null,
+      "after": [
+        "100644",
+        "3f1654d9cf841aa76c5bd135b4bc5e66213828d0"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-web.mjs",
+      "before": [
+        "100644",
+        "b4ea191db981742ca1ddd476e08f2deed2eae8f6"
+      ],
+      "after": [
+        "100644",
+        "2ed30426893a4742547b2e42d8c7a9235f3320e2"
+      ]
+    },
+    {
+      "path": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "before": [
+        "100644",
+        "7d259ae987f828aaa69be41078ee4fa9329a8935"
+      ],
+      "after": [
+        "100644",
+        "00d315722cb1768d7107588bdb0e7672a220248a"
+      ]
+    },
+    {
+      "path": "docs/BONG-GOGGLES-ROADMAP.md",
+      "before": [
+        "100644",
+        "2c3e02a980a709d682056c172296ee7a48cfa096"
+      ],
+      "after": [
+        "100644",
+        "f22652a47bc1a09c0a765e21bcfff7f395dc92cc"
+      ]
+    },
+    {
+      "path": "docs/games/PT-01-ARTWORK.md",
+      "before": null,
+      "after": [
+        "100644",
+        "92673158470528a9e2161f013c75bd022ea997a7"
+      ]
+    },
+    {
+      "path": "qualification/pt01/repository-inventory.json",
+      "before": null,
+      "after": [
+        "100644",
+        "217dc74e691d02a75c73feb0d1db43dde4320a5d"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51849408574/RECEIPT.json",
+      "before": null,
+      "after": [
+        "100644",
+        "21c2fb33dad7d855ab39c4d2edfc383626430fbf"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51849408574/RUN-ID",
+      "before": null,
+      "after": [
+        "100644",
+        "53279ab0236dc1763b6632f22c897636219657e8"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51849408574/SHA256SUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "a3b6591bba9922991843bb8237e067065dff1597"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51849408574/SOURCE-SHA",
+      "before": null,
+      "after": [
+        "100644",
+        "c39da4f059cb945434a63742b56770fc963d4c0a"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51849408574/install.log",
+      "before": null,
+      "after": [
+        "100644",
+        "3debebc03a2f57b990217c6a0a97571cfebd63b3"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51849408574/isolated.log",
+      "before": null,
+      "after": [
+        "100644",
+        "e0e49cd12136c8ba0b34c48d3edf4b6a2b319a5b"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/ISOLATED.json",
+      "before": null,
+      "after": [
+        "100644",
+        "3b57aaff4a9378b1a1d594095c3085c783d43d0d"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/ORIGINAL-READBACK.log",
+      "before": null,
+      "after": [
+        "100644",
+        "6ee5945120ee75dce29b77088108cc54945024e5"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/PUBLICATION.json",
+      "before": null,
+      "after": [
+        "100644",
+        "4e48bc0617f47d16eba25567d39b9803a5421b03"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/RECEIPT.json",
+      "before": null,
+      "after": [
+        "100644",
+        "9a18e4a6b17e13f198fcda3019fa4a7c000020ee"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/RETAINED-CORRECTION.txt",
+      "before": null,
+      "after": [
+        "100644",
+        "264503416f3371fad14459ef6a6398674afc6b5f"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/RUN-ID",
+      "before": null,
+      "after": [
+        "100644",
+        "eef7fc6efcb6ee9a13290ce28e687c6c303a987e"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/SHA256SUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "5d89d3776ef191161e618d43505a285f4d0ed5b1"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/SOURCE-SHA",
+      "before": null,
+      "after": [
+        "100644",
+        "83b612fb25c0045f57a2b291689840171cadd7c3"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/build.log",
+      "before": null,
+      "after": [
+        "100644",
+        "b2c883cdd7acd22329c16a2b6b9f86abe3434d46"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/install.log",
+      "before": null,
+      "after": [
+        "100644",
+        "6a81d5849637c17bf34127b6b97860f2421840c4"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/isolated.log",
+      "before": null,
+      "after": [
+        "100644",
+        "62a9f44d591376f14d8ab58dc284059dbba041bb"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/publication.log",
+      "before": null,
+      "after": [
+        "100644",
+        "9af4aca1e8d36c0daf109198fe68d639f4756f5a"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/CONTACT-SHEETS.json",
+      "before": null,
+      "after": [
+        "100644",
+        "a88aaf00491ce1e4e336510c66d9c981bdcdb5e1"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/board-logo-wallpaper-01.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "03e94839ccf534ba2ac7a14fe9d516d1075569b7"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/characters-markers-dice-01.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "cf9bb03cf2c233a14bed0160ec37861c567b5f6e"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/currency-buildings-01.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "22e3e2a47793c9c3aa75d80e128da2c864d5bd05"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/deeds-01.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "99969507eadedecc548cd6da67f1b97e1e18bf7b"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/deeds-02.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "577d18d388d3e4905ae014398613e822ec423695"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/good-karma-01.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "fecd9ea0753d12c7c7cc162ec2b55218531918d0"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/good-karma-02.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "a384de7f2cd304d9b917ce2e06e27145cf25a400"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/high-risk-01.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "e9d3d66fa12a26033cab51aebfa5b795ccb3db44"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/high-risk-02.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "f269002dbdc8d48183c6132569f517016ba50faf"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/tokens-01.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "71ae6c65a1c4eee90ac0214c9a55c849b75ef48b"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/ui-01.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "e77affa9108025972de70a7285279aefdb593544"
+      ]
+    },
+    {
+      "path": "qualification/pt01/run-51851932818/visual/ui-02.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "e27190fe5615f4d31b494f837b005cc3a189ff1e"
+      ]
+    },
+    {
+      "path": "qualification/pt01/verify-integration.py",
+      "before": null,
+      "after": [
+        "100644",
+        "b9ada932314538a067a565e720112ce774119b4d"
+      ]
+    },
+    {
+      "path": "qualification/pt01/visual-token-currency-review.json",
+      "before": null,
+      "after": [
+        "100644",
+        "d85158ac1a7d493e3258eee4eff363d6579507bf"
+      ]
+    }
+  ]
+}

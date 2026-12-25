@@ -189,6 +189,7 @@ async function refresh(){
      }));
    }
    await buyerDisputeControls(li,id,status);
+   if(status.admissionStatus==='BLOCKED_BY_ADMISSION')add(li,'p','Payment disabled: current Commerce admission is unavailable or denied. Existing cancellation and remedies remain available.');
    const swap=qualifiedSwapRoute();
    if(!swap.available&&status.paymentAllowed===true)add(li,'p','Swap route unavailable: '+swap.reason);
  }

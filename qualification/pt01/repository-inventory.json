@@ -1,0 +1,47 @@
+{
+  "phase": "PT-01",
+  "source": "ea14374b00add381177e868c4c16e8cbf84e0d59",
+  "manifestEntries": 187,
+  "repositoryPNGs": 187,
+  "matchedBlobAndLength": 187,
+  "correctedDeedMatches": 29,
+  "currencyVisualReview": [
+    {
+      "asset": "currency/money-1.png",
+      "blob": "47dc0538c05d2704d26be7ce34baedd359523507",
+      "visualDenomination": 1,
+      "visibleNumberAndWordsMatch": true
+    },
+    {
+      "asset": "currency/money-10.png",
+      "blob": "7baf1ee3261d41c9c573f8ef4cc758ebc5b7aace",
+      "visualDenomination": 10,
+      "visibleNumberAndWordsMatch": true
+    },
+    {
+      "asset": "currency/money-100.png",
+      "blob": "5f6210f8cce8ca09852f375bbf9a9e18e593cdf3",
+      "visualDenomination": 100,
+      "visibleNumberAndWordsMatch": true
+    },
+    {
+      "asset": "currency/money-25.png",
+      "blob": "0a731365a848b2113b91591e6c1fb3a1e941c123",
+      "visualDenomination": 25,
+      "visibleNumberAndWordsMatch": true
+    },
+    {
+      "asset": "currency/money-5.png",
+      "blob": "2db36a6e4a42a4f2d587e010131d254b687dc93a",
+      "visualDenomination": 5,
+      "visibleNumberAndWordsMatch": true
+    },
+    {
+      "asset": "currency/money-500.png",
+      "blob": "a95eb1b3ee160bff145c2caad76d7308552d1e50",
+      "visualDenomination": 500,
+      "visibleNumberAndWordsMatch": true
+    }
+  ],
+  "scope": "Repository tree and six denomination images reviewed; not a full PNG decode or publication qualification."
+}

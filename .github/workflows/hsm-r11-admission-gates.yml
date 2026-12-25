@@ -1,0 +1,32 @@
+name: HSM-R11 supplemental admission and migration gates
+on:
+  push:
+    branches: ['implementation/hsm-r11-shared-services']
+    paths: ['.github/workflows/hsm-r11-admission-gates.yml']
+permissions:
+  contents: read
+jobs:
+  direct-admission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Retain original implementation; exercise only new publication and payment gate scenarios
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r11-admission
+          git rev-parse HEAD > artifacts/hsm-r11-admission/qualified-candidate.txt
+          git diff --exit-code c2c68e19226b6051c5d66b1dee152e76c6c9f983 HEAD -- commerce/src commerce/sql commerce/web packages/420-sdk contracts notifications
+          npm ci --prefix commerce
+          (cd commerce && node --test test/hsm-r11-policy-gates.test.mjs) 2>&1 | tee artifacts/hsm-r11-admission/gates.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r11-admission-${{ github.sha }}
+          path: artifacts/hsm-r11-admission

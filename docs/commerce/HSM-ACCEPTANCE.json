@@ -1362,7 +1362,104 @@
       "id": "HSM-R11",
       "title": "Shared services and conditional compliance",
       "scope": "Local adapters for approved Identity/Verify/Names, Notifications/Search/Analytics, compliance admission; optional Swap/Bridge/Rights/Token/Resource remain gated; no real regulated products.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "d472bd2dff2845e207ee65886c4656b01847941d",
+      "archive": "qualification/hsm-r11/",
+      "qualification": {
+        "original_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+        "backend_tests": 79,
+        "sdk_tests": 6,
+        "native_race_tests": 10,
+        "chromium_scenarios": 3,
+        "supplemental_tests": 2,
+        "compiled_abi_checks": 1,
+        "compiler_input_files": 6,
+        "secret_findings": 0,
+        "archive_artifacts": 7,
+        "archive_members": 18,
+        "archive_checksums": 32,
+        "records": [
+          {
+            "name": "abi-original",
+            "job": 160307770354,
+            "run": 51852303255,
+            "artifact": 17874881211,
+            "sha256": "227918fca7b6914987b0418145b2a40a6e7c9177ce44c645e5f77c59116d5538",
+            "qualified_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+            "original_conclusion": "failure",
+            "member_count": 2,
+            "disposition": "FAILED_RETAINED_SUPERSEDED_BY_CORRECTIVE"
+          },
+          {
+            "name": "service",
+            "job": 160307770083,
+            "run": 51852303255,
+            "artifact": 17873847931,
+            "sha256": "2eda673a9f1f4e1c2dab7e66b5f10e884ebd5e73701cf8206d19bf3bf406f0ac",
+            "qualified_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          },
+          {
+            "name": "native",
+            "job": 160307770393,
+            "run": 51852303255,
+            "artifact": 17874860248,
+            "sha256": "666d67faf06de377e2a12326d1c30147a8892a9a3d12c9a347beb0547ceda93c",
+            "qualified_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          },
+          {
+            "name": "browser",
+            "job": 160307770431,
+            "run": 51852303255,
+            "artifact": 17874571753,
+            "sha256": "5ada112ddb58a7b7c8dbbdef239a00406429a7cd26a85b1ec3584c8716d84e2b",
+            "qualified_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          },
+          {
+            "name": "security",
+            "job": 160307770347,
+            "run": 51852303255,
+            "artifact": 17873344245,
+            "sha256": "bbb01117478f838c0b40624d37ae88cdbdfad39529a7ce300e6a9cf9a1fc9280",
+            "qualified_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          },
+          {
+            "name": "admission",
+            "job": 160308782748,
+            "run": 51852622339,
+            "artifact": 17874274445,
+            "sha256": "838297bc824d7a87496c85b452c1845c7785294d9d4674731717e9f4cae6e2c3",
+            "qualified_sha": "581ceedf49ba89dfcb6ebb54e72a7dfde54374cb",
+            "original_conclusion": "success",
+            "member_count": 2,
+            "disposition": "PASS"
+          },
+          {
+            "name": "abi-corrective",
+            "job": 160309113776,
+            "run": 51852724388,
+            "artifact": 17873854735,
+            "sha256": "2cfa32af3f4501c0c90e698f1a2e2cbb4ea0e90565cdfa2d9fb05049fabc1408",
+            "qualified_sha": "d472bd2dff2845e207ee65886c4656b01847941d",
+            "original_conclusion": "success",
+            "member_count": 2,
+            "disposition": "PASS"
+          }
+        ],
+        "archive_run": 51853242799
+      },
+      "closeout": "Effective only on verified authorized merge. Local synthetic admission, credential and name/source boundaries, generation-bound consent, isolated native notification delivery and disabled optional execution. Live provider, external authority and testnet activation are not claimed."
     },
     {
       "id": "HSM-R12",

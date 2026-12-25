@@ -1,0 +1,181 @@
+name: PT-01 Potopoly outstanding artwork and publication
+on:
+  push:
+    branches: [implementation/pt-01-artwork]
+    paths: ['.github/workflows/pt01-artwork.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pt01-artwork
+  cancel-in-progress: false
+jobs:
+  artwork:
+    if: github.ref == 'refs/heads/implementation/pt-01-artwork'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      source_sha: ${{ steps.correct.outputs.source_sha }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm source and dependency scope
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt01"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --check core/potopoly-art.js
+          node --check scripts/potopoly-art-publish.mjs
+          node --check scripts/pt01-contact-sheets.mjs
+          node --check scripts/qualify-potopoly-art.mjs
+          node --check scripts/build.mjs
+          node --check scripts/qualify-web.mjs
+      - name: Install locked web dependency only
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/pt01/install.log"
+      - name: Verify previously committed corrections and permanent original evidence
+        id: correct
+        run: |
+          set -euo pipefail
+          repo="$(git rev-parse --show-toplevel)"
+          source="$(git rev-parse HEAD)"
+          test "$source" = "$GITHUB_SHA"
+          printf '%s\n' "$source" | tee "$RUNNER_TEMP/pt01/SOURCE-SHA"
+          printf 'source_sha=%s\n' "$source" >> "$GITHUB_OUTPUT"
+          printf 'PT01_SOURCE_SHA=%s\n' "$source" >> "$GITHUB_ENV"
+          test "$(git ls-remote origin refs/heads/implementation/pt-01-artwork | cut -f1)" = "$source"
+          test "$(git -C "$repo" rev-parse HEAD:bong-goggles/web/assets/games/potopoly/potopoly-logo.png)" = 8e2eb1e54e3ade35d02b1a253eff427ffa5a28f1
+          evidence="qualification/pt01/run-51849408574"
+          readback="$RUNNER_TEMP/pt01-original-permanent"
+          mkdir -p "$readback"
+          git -C "$repo" archive HEAD "$evidence" | tar -x -C "$readback"
+          (
+            cd "$readback/$evidence"
+            test "$(cat SOURCE-SHA)" = 06f7cd071af65fde05f1a8cbd8357660cd792505
+            test -f install.log && test -f isolated.log
+            sha256sum -c SHA256SUMS
+          ) | tee "$RUNNER_TEMP/pt01/ORIGINAL-READBACK.log"
+          printf '%s\n' 'Retained corrective commit 1efc2e5cfe629b064b6ca501fa73a0433f3ce02b; no artwork or original evidence modified.' | tee "$RUNNER_TEMP/pt01/RETAINED-CORRECTION.txt"
+      - name: Decode exact Potopoly sources and verify isolated publication
+        run: |
+          set -euo pipefail
+          PT01_EVIDENCE="$RUNNER_TEMP/pt01/ISOLATED.json" node scripts/qualify-potopoly-art.mjs 2>&1 | tee "$RUNNER_TEMP/pt01/isolated.log"
+      - name: Generate visual audit contact sheets
+        run: |
+          set -euo pipefail
+          node scripts/pt01-contact-sheets.mjs "$RUNNER_TEMP/pt01/visual"
+      - name: Build actual BongGoggles frontend and verify static publication
+        run: |
+          set -euo pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/pt01/build.log"
+          node scripts/qualify-web.mjs 2>&1 | tee "$RUNNER_TEMP/pt01/publication.log"
+      - name: Independently compare all actual dist files against qualified source SHA256
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          e=Path(os.environ['RUNNER_TEMP'])/'pt01'
+          source=json.loads((e/'ISOLATED.json').read_text())
+          assert source['status']=='PASS' and len(source['inventory'])==187
+          root=Path('dist/assets/games/potopoly')
+          expected={x['name']:x for x in source['inventory'] if x['runtime']}
+          actual={p.relative_to(root).as_posix():p for p in root.rglob('*') if p.is_file()}
+          assert set(actual)==set(expected) and len(actual)==181
+          records=[]
+          for n,p in sorted(actual.items()):
+              raw=p.read_bytes()
+              sha=hashlib.sha256(raw).hexdigest()
+              assert len(raw)==expected[n]['bytes'] and sha==expected[n]['sha256'],n
+              records.append({'name':n,'bytes':len(raw),'sha256':sha})
+          assert sum(x['bytes'] for x in records)==source['total']
+          result={'status':'PASS','source':os.environ['PT01_SOURCE_SHA'],'count':len(records),'bytes':source['total'],'published':records}
+          (e/'PUBLICATION.json').write_text(json.dumps(result,indent=2)+'\n')
+          print('PT-01 independent dist readback: 181/181 exact SHA256 matches')
+          PY
+      - name: Seal original evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pt01"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always() && steps.correct.outputs.source_sha != ''
+        with:
+          name: pt01-artwork-${{ github.sha }}
+          path: ${{ runner.temp }}/pt01/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: artwork
+    if: always() && !cancelled() && needs.artwork.outputs.artifact_id != '' && needs.artwork.outputs.source_sha != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.artwork.outputs.source_sha }}
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt01-artwork-${{ github.sha }}
+          path: ${{ runner.temp }}/pt01-readback
+      - name: Verify and permanently archive original exact-source evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.artwork.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.artwork.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.artwork.result }}
+          QUALIFIED_SOURCE: ${{ needs.artwork.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-01-artwork
+          src="$RUNNER_TEMP/pt01-readback"
+          dest="qualification/pt01/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$QUALIFIED_SOURCE")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$QUALIFIED_SOURCE"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['QUALIFIED_SOURCE'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          # Reject omissions, including ignored .log files, before publishing.
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged-pt01"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected-pt01"
+          diff -u "$RUNNER_TEMP/expected-pt01" "$RUNNER_TEMP/staged-pt01"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-01 archive original qualification run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          readback="$RUNNER_TEMP/pt01-permanent"
+          mkdir -p "$readback"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$readback"
+          (cd "$readback/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$QUALIFIED_SOURCE")
+          printf 'PT-01 permanent repository readback: %s\n' "$archived"

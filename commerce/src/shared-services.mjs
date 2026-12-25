@@ -53,7 +53,7 @@ export class CommerceAdmission {
   requireThat([...this.entries.values()].some(e=>e.merchantId===merchantId&&e.controller===controller&&e.generation===generation&&e.expiresAt>this.now()),'commerce_merchant_ineligible',403);
  }
  async check(source,merchantId,merchant,listingId,l,operation){
-  requireThat(this.approved(merchantId,listingId,l)&&merchant.active===true&&Number(merchant.status)===1,'commerce_admission_denied',403);
+  requireThat(this.approved(merchantId,listingId,l)&&merchant.active===true&&Number(merchant.status)===1&&(operation==='LISTING_PLAN'||l.active===true&&l.policyActive===true&&l.adapterActive===true&&l.reporterActive===true),'commerce_admission_denied',403);
   const e=this.entries.get(listingId),generation=String(await source.merchantGeneration(merchantId));
   requireThat(wallet(merchant.controller)===e.controller&&generation===e.generation,'commerce_merchant_ineligible',403);
   if(this.remote){

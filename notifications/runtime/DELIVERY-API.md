@@ -65,3 +65,16 @@ The `notifications/cmd/notifications420` binary mounts native delivery routes on
 The authority is **not** yet deployed by this change. It must implement three POST checks, all authenticated with the authority token and all returning scoped JSON decisions: `/v1/notifications/owner`, `/v1/notifications/consent`, and `/v1/notifications/provenance`. Request JSON contains `principal:{ServiceID,Tenant}` (Go field names) and `delivery` (as above). Responses include `approved` plus exact `tenant,userId,subscriptionId,recipient,policyVersion,eventId,chainId,serviceId`. The Go client rejects transport failures, wrong chain/owner/tenant/subscription/version or scope, and unapproved responses. Ownership is independently rechecked for receipt lookup and cancellation. If consent is revoked, the owner may still cancel their already queued notice.
 
 An authenticated POST returning `pending` means **accepted to the private durable queue**, not delivered. Dispatch and external provider settlement remain the separate pre-testnet worker workstream. Activation also requires actual approved upstream identity/consent provenance authority and legitimate provider custody; a local positive fixture alone is not release acceptance.
+
+### Commerce native delivery tenant (HSM-R11)
+
+The private API supports a separately configured `420commerce` tenant and
+`commerce-worker` principal, schema `420commerce-notification-v1`, fixed game
+namespace `commerce-market`, and finalized Market order lifecycle event names.
+The event ID is a deterministic opaque SHA-256 commitment to the canonical event;
+order IDs, buyer identity, balances, delivery addresses and message content are not
+included. Use a dedicated configured tenant/store and independent HTTPS authority
+which resolves the event commitment and verifies controller generation, destination
+ownership, current consent and canonical finality. No 420Bet authorization or event
+schema can be reused. A pending native receipt is not provider delivery. Live
+provider configuration and pre-delivery independent consent recheck remain required.

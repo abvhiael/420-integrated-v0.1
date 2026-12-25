@@ -31,7 +31,8 @@ const catalogueLogos=Object.freeze({
  "crazy-eights": "crazy-eights/logos/crazy-eights-logo.png",
  "euchre": "euchre/logos/euchre-logo.png",
  "rollin-stoned": "rollin-stoned/logos/rollin-stoned-logo.png",
- "spades": "spades/spades-logo.png"
+ "spades": "spades/spades-logo.png",
+ "cross-country-chaos": "cross-country-chaos/cross-country-chaos-logo.png"
 });
 const catalogueLogo=game=>Object.hasOwn(catalogueLogos,game.id)?'<img class="gf-catalogue-logo" src="/assets/games/'+catalogueLogos[game.id]+'" alt="" decoding="async">':gameLogo(game);
 const gameTile=game=>{

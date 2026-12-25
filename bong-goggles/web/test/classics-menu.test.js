@@ -145,7 +145,7 @@ test('BC-2.1 canonical Labyrinth title, URL and legacy deep links',()=>{
 });
 
 // The catalogue must use each approved, published game logo, never a source sheet.
-test('Main Classics use their own approved catalogue artwork without changing links or availability',()=>{
+test('Catalogue games use their own approved catalogue artwork without changing links or availability',()=>{
  const expected={
   "cribbage": "cribbage/cribbage-logo.png",
   "labyrinth-cribbage": "labyrinth-cribbage/labyrinth-cribbage-logo.png",
@@ -161,10 +161,11 @@ test('Main Classics use their own approved catalogue artwork without changing li
   "hearts": "hearts/hearts-logo.png",
   "go": "go/go-logo.png",
   "mahjong": "mahjong/mahjong-logo.png",
-  "spades": "spades/spades-logo.png"
+  "spades": "spades/spades-logo.png",
+  "cross-country-chaos": "cross-country-chaos/cross-country-chaos-logo.png"
 };
  const tiles=renderGameCatalogue().match(/<article class="games-catalogue__tile">[\s\S]*?<\/article>/g);
- for(const game of CLASSIC_ROADMAP){
+ for(const game of ALL_CLASSICS){
   const tile=tiles.find(x=>x.includes('href="/games/'+game.id+'" data-route="classic-game"'));
   assert.ok(tile,game.id);
   const logos=[...tile.matchAll(/<img class="gf-catalogue-logo" src="([^"]+)"/g)].map(x=>x[1]);

@@ -21,13 +21,13 @@ test('FH-01 canonical Canadian deck, contracts and scores',()=>{
  assert.equal(new Set(cards).size,46);assert.ok(cards.every(p=>FH_ART_NAMES.includes(p.split('/500/')[1])));
  assert.equal(FH_AVATARS.length,7);
 });
-test('FH-01 catalogue and all direct screens remain unreleased',()=>{
- const game=classicGameById('500');assert.equal(game.status,'planned');assert.equal(game.players,'4');
+test('FH-08 catalogue and direct screens expose wallet-free local play',()=>{
+ const game=classicGameById('500');assert.equal(game.status,'playable');assert.equal(game.players,'4');
  assert.equal(CLASSIC_ROADMAP.find(g=>g.id==='500').milestone,'BC-16');
  const html=renderGameCatalogue();const tile=html.match(/<article[^>]*>(?:(?!<\/article>)[\s\S])*?href="\/games\/500"(?:(?!<\/article>)[\s\S])*?<\/article>/)?.[0];
- assert.ok(tile);assert.ok(tile.includes(FH_LOGO));assert.match(tile,/Planned — not yet playable/);assert.doesNotMatch(tile,/\/games\/500\/play/);
+ assert.ok(tile);assert.ok(tile.includes(FH_LOGO));assert.match(tile,/Local play · no wallet/);assert.doesNotMatch(tile,/\/games\/500\/play/);
  for(const screen of ['intro','table','play','rules','setup','results','history','rematch']){
-  const page=renderClassicGamePage('500',{screen});assert.ok(page.includes('data-game-screen="'+screen+'"'));assert.match(page,/aria-label="420ID game account"/);assert.match(page,/not yet playable|not released/i);assert.doesNotMatch(page,/<button[^>]*>Start game|href="\/games\/500\/(?:play|setup|table|results|history|rematch)(?:["/]|$)/);
+  const page=renderClassicGamePage('500',{screen});assert.ok(page.includes('data-game-screen="'+screen+'"'));assert.match(page,/aria-label="420ID game account"/);assert.match(page,/without an account or wallet/i);assert.doesNotMatch(page,/<button[^>]*>Start game|href="\/games\/500\/(?:play|setup|table|results|history|rematch)(?:["/]|$)/);
  }
  for(const screen of ['intro','table','play','rules','setup','results','history','rematch']){
   const path='/games/500'+(screen==='intro'?'':'/'+screen);

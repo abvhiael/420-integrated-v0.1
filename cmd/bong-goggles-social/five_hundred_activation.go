@@ -1,8 +1,14 @@
 package main
-import("errors";social "github.com/420integrated/420-integrated/services/bong-goggles-account-social")
+import("errors";"os";"runtime";social "github.com/420integrated/420-integrated/services/bong-goggles-account-social")
+const fiveHundredReleaseEvidence="fh08:cb65a474cea800eb3450b374355c012d22cbb079:a0e5b7dc47ab8bd3d0571bcfff0d09f0b286d0f8"
+func authorizeFiveHundredMode(mode,evidence,toolchain string)error{
+ switch mode{case "","disabled","restricted-acceptance":return nil;case "production":if evidence==fiveHundredReleaseEvidence&&toolchain=="go1.26.12"{return nil}}
+ return errors.New("FH-08 production authorization or qualified toolchain unavailable")
+}
 func configureFiveHundredMultiplayer(mode string,s *social.ClassicSessions,rooms,rules,communications bool)error{
  if mode==""||mode=="disabled"{return nil}
- if mode!="restricted-acceptance"||s==nil||s.Store==nil||s.Rooms==nil||!rooms||!rules||!communications{return errors.New("FH-05 requires restricted authenticated rooms, rules and communications; production not authorized")}
+ if e:=authorizeFiveHundredMode(mode,os.Getenv("SOCIAL420_FIVE_HUNDRED_RELEASE_AUTHORIZATION"),runtime.Version());e!=nil{return e}
+ if s==nil||s.Store==nil||s.Rooms==nil||!rooms||!rules||!communications{return errors.New("FH-08 requires authenticated rooms, rules and communications")}
  adapter,e:=social.NewFiveHundredRulesAdapter();if e!=nil{return e}
  oldRules,oldBots:=s.Rules,s.Bots
  s.Rules=func(game string)social.ClassicRule{if game==social.FiveHundredGameID{return adapter};if oldRules!=nil{return oldRules(game)};return nil}

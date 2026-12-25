@@ -1,0 +1,9 @@
+# FH-08 — Production deployment and formal closure
+
+Status: release preparation; local publication and live verification pending; authenticated production not activated.
+
+Frozen FH-07 integrated baseline `cb65a474cea800eb3450b374355c012d22cbb079`; nine archives, 40 independently verified checksums; rules/engine/AI/art and authoritative game implementation unchanged. Artwork manifest Git blob `a0e5b7dc47ab8bd3d0571bcfff0d09f0b286d0f8`. Production authorization `fh08:cb65a474cea800eb3450b374355c012d22cbb079:a0e5b7dc47ab8bd3d0571bcfff0d09f0b286d0f8` requires patched Go 1.26.12, existing authenticated room/session/replay/communications dependencies, room-chat and rematch schema/grants, working database and successful shared bot sweep. Public local play is wallet-free and independent of backend; online mount requires exact production readiness, never restricted-acceptance on canonical host. No unapproved host release.
+
+## Operational blocker — 2026-12-25
+
+Existing Render service srv-dc0iijm1egvs7382fkag has auto-deployment disabled and live deploy dep-dcip4cmtlv9c738itf3g at 9db4f0635ddf6402c4eb8d74c554c203220012f9. Approved Neon project patient-night-81272367 branch br-dark-cloud-becyw66f is archived (state changed 2026-12-20). Previous GO/MJ/SP operational qualification established quota issues and owner deferred Neon work until after New Year. Do not change billing, restart shared service or activate production game on unavailable database. Live PostgreSQL, Render, authentication and multiplayer remain outstanding, not waived. Resume only after actual connectivity and schema/grant preflight; use exact authorization with merge-only Render variables and preserve rollback target. No separate database or parallel service. Full FH-08 and BC-16 closure requires actual live multiplayer and persistence evidence. Approved artwork retained byte-for-byte; no independent third-party likeness/license clearance claimed.

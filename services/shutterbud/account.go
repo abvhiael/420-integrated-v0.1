@@ -96,7 +96,7 @@ func Ready(ctx context.Context,db *sql.DB)error{
  AND NOT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname='account420')`).Scan(&ok)
  if e!=nil{return e};if !ok{return ErrInvalid};if e=socialReady(ctx,db);e!=nil{return e};if e=publishingReady(ctx,db);e!=nil{return e};if e=visualReady(ctx,db);e!=nil{return e};if e=canonicalMediaReady(ctx,db);e!=nil{return e};if e=MessengerReady(ctx,db);e!=nil{return e};if e=experienceReady(ctx,db);e!=nil{return e};if e=rewardsReady(ctx,db);e!=nil{return e};if e=SponsoredReady(ctx,db);e!=nil{return e};if e=StudioReady(ctx,db);e!=nil{return e};if e=darkroomReady(ctx,db);e!=nil{return e};if e=communityReady(ctx,db);e!=nil{return e};if e=liveReady(ctx,db);e!=nil{return e};if e=safetyReady(ctx,db);e!=nil{return e};return ecosystemReady(ctx,db)
 }
-type Handler struct{db *sql.DB;auth *gateway.Gateway;canonical *CanonicalMediaConfig;messenger *MessengerConfig;communication *CommunicationConfig;rewards *RewardConfig;sponsored *SponsoredConfig;commerce *CommerceConfig;live *LiveConfig;safety *SafetyConfig;ecosystemRegistry *EcosystemRegistryConfig;ecosystemShares *EcosystemShareConfig}
+type Handler struct{db *sql.DB;auth *gateway.Gateway;canonical *CanonicalMediaConfig;messenger *MessengerConfig;communication *CommunicationConfig;rewards *RewardConfig;sponsored *SponsoredConfig;commerce *CommerceConfig;live *LiveConfig;safety *SafetyConfig;ecosystemRegistry *EcosystemRegistryConfig;ecosystemShares *EcosystemShareConfig;mobilePush *MobilePushConfig}
 func New(ctx context.Context,db *sql.DB,auth *gateway.Gateway)(*Handler,error){
  return newHandler(ctx,db,auth,nil)
 }
@@ -125,6 +125,8 @@ func(h *Handler)ServeHTTP(w http.ResponseWriter,r *http.Request){
  if r.URL.Path=="/api/v1/internal/reward-source"{h.serveRewardSource(w,r);return}
  if r.URL.Path=="/api/v1/internal/messenger-source"{h.serveMessengerSource(w,r);return}
  if r.URL.Path=="/api/v1/internal/notice-source"{h.serveNoticeSource(w,r);return}
+ if r.URL.Path=="/api/v1/internal/mobile/push-authority"{h.serveMobilePushAuthority(w,r);return}
+ if r.URL.Path=="/api/v1/mobile/push"{h.serveMobilePush(w,r);return}
  if strings.HasPrefix(r.URL.Path,gateway.APIPath){h.auth.ServeHTTP(w,r);return}
  if r.URL.RawQuery!=""&&r.URL.Path!="/api/v1/discover"&&!strings.HasPrefix(r.URL.Path,"/api/v1/publishing/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/visual/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/canonical-media/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/experience/")&&!strings.HasPrefix(r.URL.Path,"/api/v1/messages")&&!strings.HasPrefix(r.URL.Path,"/api/v1/rewards")&&!strings.HasPrefix(r.URL.Path,"/api/v1/sponsored"){deny(w,400);return}
  if r.Method=="GET"||r.Method=="HEAD"{

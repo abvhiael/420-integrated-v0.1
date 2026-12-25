@@ -73,13 +73,13 @@ func(g *Gateway) nativeRedeem(ctx context.Context,w http.ResponseWriter,r *http.
 // NativeSessionBinding is a private source-side binding. The opaque cookie
 // never reaches 420Notifications. Only a digest of a validated session does.
 func(g *Gateway) NativeSessionBinding(ctx context.Context,r *http.Request)(string,string,error){
- if g.App.ID!="smoke-signals"{return "","",ErrNotAuthenticated}
+ if !g.nativeEnabled(){return "","",ErrNotAuthenticated}
  subject,e:=g.Current(ctx,r);if e!=nil{return "","",e}
  raw,e:=decode(cookie(r,CookieSession));if e!=nil{return "","",ErrNotAuthenticated};d:=digest(raw)
  return subject,hex.EncodeToString(d[:]),nil
 }
 func(g *Gateway) NativeSessionActive(ctx context.Context,subject,binding string)(bool,error){
- if g.App.ID!="smoke-signals"||!subjectPattern.MatchString(subject)||len(binding)!=64{return false,ErrInvalid}
+ if !g.nativeEnabled()||!subjectPattern.MatchString(subject)||len(binding)!=64{return false,ErrInvalid}
  raw,e:=hex.DecodeString(binding);if e!=nil||hex.EncodeToString(raw)!=binding||len(raw)!=32{return false,ErrInvalid}
  var d [32]byte;copy(d[:],raw)
  tx,e:=g.db.BeginTx(ctx,nil);if e!=nil{return false,e};defer tx.Rollback()

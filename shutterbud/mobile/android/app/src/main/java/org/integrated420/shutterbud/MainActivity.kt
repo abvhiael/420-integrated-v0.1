@@ -45,7 +45,7 @@ class MainActivity:Activity(){
  private var permissionRequested=false
  override fun onCreate(state:Bundle?){
   super.onCreate(state);window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-  vault=Vault(this);File(cacheDir,"playback.webm").delete()
+  vault=Vault(this);cacheDir.listFiles()?.filter{it.name.startsWith("playback-")&&it.name.endsWith(".webm")}?.forEach{it.delete()}
   root=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL}
   val title=TextView(this).apply{text="ShutterBud";textSize=24f;setPadding(16,12,16,8);accessibilityHeading(true)}
   root.addView(title);status=TextView(this).apply{text="Checking account";setPadding(16,0,16,8);accessibilityLiveRegion=View.ACCESSIBILITY_LIVE_REGION_POLITE};root.addView(status)
@@ -166,7 +166,7 @@ class MainActivity:Activity(){
   val j=NativeHTTP.request(VISUAL+"items/$id",cookie=c).requireOK().json();val f=j.getJSONArray("frames");require(f.length()>0);val slot=f.getJSONObject(0).getInt("slot")
   val mime=f.getJSONObject(0).getString("mime")
   if(mime!="video/webm"){runOnUiThread{if(active&&verifiedCookie==c){visualID=id;status.text=j.optString("caption").ifBlank{"Photo exposure — open Account to view"}}};return@withSession}
-  val file=File(cacheDir,"playback.webm");file.delete()
+  val file=File(cacheDir,"playback-"+UUID.randomUUID()+".webm")
   val conn=java.net.URL(ORIGIN+VISUAL+"items/$id/media/$slot").openConnection() as javax.net.ssl.HttpsURLConnection
   try{conn.instanceFollowRedirects=false;conn.connectTimeout=10000;conn.readTimeout=30000;conn.setRequestProperty("Cookie","$COOKIE=$c");check(conn.responseCode==200&&conn.contentType?.substringBefore(';')=="video/webm");conn.inputStream.use{input->file.outputStream().use{out->val buf=ByteArray(65536);var n=0;while(true){val k=input.read(buf);if(k<0)break;n+=k;require(n<=12582912);out.write(buf,0,k)}}}}finally{conn.disconnect()}
   runOnUiThread{if(active&&verifiedCookie==c){stopPlayback();playback=file;visualID=id;val video=VideoView(this).apply{setVideoURI(Uri.fromFile(file));contentDescription=f.getJSONObject(0).getString("alt");setMediaController(MediaController(this@MainActivity));setOnErrorListener{_,_,_->status.text="Video playback unavailable";true}};player=video;dialog=AlertDialog.Builder(this).setTitle(j.optString("caption").ifBlank{"Reel"}).setView(video).setPositiveButton("Close",null).create().also{it.setOnDismissListener{stopPlayback()};it.show()};video.start()}else file.delete()}

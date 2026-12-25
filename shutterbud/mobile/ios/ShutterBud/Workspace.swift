@@ -5,6 +5,7 @@ import PhotosUI
 import UniformTypeIdentifiers
 import UserNotifications
 import AVKit
+import BackgroundTasks
 
 @MainActor final class WorkspaceModel:ObservableObject{
  @Published var status="Sign in with 420ID — wallet optional"
@@ -42,7 +43,7 @@ import AVKit
    cookie=c;subject=s;status="Signed in — wallet optional"
    let config=WKWebViewConfiguration();config.websiteDataStore = .nonPersistent();config.preferences.javaScriptCanOpenWindowsAutomatically=false
    let view=WKWebView(frame:.zero,configuration:config)
-   guard let hc=HTTPCookie(properties:[.name:sbCookie,.value:c,.domain:sbHost,.path:"/",.secure:"TRUE","HttpOnly":"TRUE"]) else{throw NativeFailure.invalid}
+   guard let hc=HTTPCookie.cookies(withResponseHeaderFields:["Set-Cookie":sbCookie+"="+c+"; Path=/; Secure; HttpOnly; SameSite=Lax"],for:URL(string:sbOrigin)!).first,hc.isSecure,hc.isHTTPOnly else{throw NativeFailure.invalid}
    await config.websiteDataStore.httpCookieStore.setCookie(hc)
    guard e==epoch,foreground else{return};web=view;view.load(URLRequest(url:URL(string:sbOrigin+"/account")!))
    if (try? TransferStore().read()) != nil{resume()}

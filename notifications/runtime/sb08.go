@@ -40,6 +40,11 @@ func sbNoticePost(ctx context.Context,c *http.Client,endpoint,secret string,in,o
 }
 func sbNoticeSigned(v any,status string)[]byte{raw,_:=json.Marshal(v);return append(raw,[]byte("\n"+status)...)}
 func NewShutterBudNoticeHandler(cfg ShutterBudNoticeConfig,client *http.Client)(http.Handler,error){
+ return NewShutterBudNoticeHandlerWithDevices(cfg,client,nil)
+}
+// If a separately provisioned ShutterBud native device authority is available,
+// use it for push only. Legacy email and external push behavior remain unchanged.
+func NewShutterBudNoticeHandlerWithDevices(cfg ShutterBudNoticeConfig,client *http.Client,devices *ShutterBudDevices)(http.Handler,error){
  if !sbNoticeURL(cfg.SourceURL)||!sbNoticeURL(cfg.ProviderURL)||!sbNoticeURL(cfg.MailURL)||len(cfg.SigningSeed)!=32||len(cfg.ProviderReceiptKey)!=32||len(cfg.MailReceiptKey)!=32{return nil,ErrShutterBudNotice}
  seen:=map[string]bool{};for _,s:=range []string{cfg.Credential,cfg.SourceCredential,cfg.ProviderCredential,cfg.MailCredential}{if !sbNoticeSecret(s)||seen[s]{return nil,ErrShutterBudNotice};seen[s]=true}
  key:=ed25519.NewKeyFromSeed(cfg.SigningSeed);if bytes.Equal(key.Public().(ed25519.PublicKey),cfg.ProviderReceiptKey)||bytes.Equal(key.Public().(ed25519.PublicKey),cfg.MailReceiptKey)||bytes.Equal(cfg.MailReceiptKey,cfg.ProviderReceiptKey){return nil,ErrShutterBudNotice}
@@ -53,7 +58,10 @@ func NewShutterBudNoticeHandler(cfg ShutterBudNoticeConfig,client *http.Client)(
  var a ShutterBudNoticeApproval
  if sbNoticePost(r.Context(),c,cfg.SourceURL,cfg.SourceCredential,q,&a,"")!=nil||a.Request!=q||a.Approved&&!sbNoticeUUID.MatchString(a.Recipient)||!a.Approved&&a.Recipient!=""{w.WriteHeader(503);return}
  status:="suppressed"
- if a.Approved{
+ if a.Approved&&q.Channel=="push"&&devices!=nil{
+  status,e=devices.Deliver(r.Context(),a.Recipient,q.EventID)
+  if e!=nil{w.WriteHeader(503);return}
+ }else if a.Approved{
   // The established Notifications deterministic key binds the event,
   // channel and private recipient. Only the approved provider resolves
   // the actual email or push endpoint; no content or author is forwarded.

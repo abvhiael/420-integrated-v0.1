@@ -1,0 +1,19 @@
+{
+  "SHA256SUMS": "1def79d2c06b99db8d994be1ec24816965342dd22a44f47b64bc2a0527abdc54",
+  "ShutterBud-debug.apk": "1f723230c10e42742e526e9676293aba9823de647035ab046cb901ecfab1b18e",
+  "ShutterBud-release-unsigned.apk": "c5eeb3044f6198e1964906cb37b80462c36bcc4abb7bc1a913bc6179c34150d8",
+  "ShutterBud-release.aab": "6dece000ec2f322d427da44a46a97a6b02b1a3adccbf6a290eef5a0a9088d2c8",
+  "ShutterBud-test.apk": "efb339dc3d6cd613208431f9c79d2314745354b11ae9c5d4dcdff95063659caf",
+  "android-resolved.json": "2bbfac761910b1ceea7fa05dba77070a8dbbf9a50de298f0aa572b54062af5ae",
+  "commit.txt": "5d3f2fde8287fc8a25ea40d6f2b25871692beca2ec54a75b5efdf221b71885b1",
+  "dependency-attempt-1.txt": "220eac70e6dc5e231ac4b1065ffda5a63699c95a0be77b3eeed8401e62be2b45",
+  "gradle.txt": "76c497b072cccf2010313ceecf8b14d3e910ae569311aedbc4dc864fb7cc6575",
+  "instrumentation.txt": "05a76b4b8a4170911e6da10c25f03cf062411e534d6324c0279c3ed19dd82601",
+  "java.txt": "290c788b0ef53c7787706a0dcb153bbe1b7dcfb72f2590b779c9c59fa5d424ea",
+  "launch.txt": "12f0362f765c5654c8807459f3d33c5538094562e55bf1cd271ef729c46a9e71",
+  "manifest.txt": "b3ae6756b7a16fd865f65bfddb47e880bc815f73c4704610ea4b77b94fdab975",
+  "osv-advisories.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "osv-results.json": "763a915ad8d5ab455c8860e635ba1eb8dd3dc3937fcb8264c564fb4569daaaf0",
+  "reproducibility.txt": "cf607b9ad0acb2386748c6c0cc9fa1cb4d2bb392f3aab9d1d06f104056fbe414",
+  "scan.txt": "5b85c0be1b37a028a430daab53df89176f15544ba56d69c608e7ea0725f7b317"
+}

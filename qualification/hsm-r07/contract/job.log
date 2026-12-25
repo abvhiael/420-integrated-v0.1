@@ -1,0 +1,479 @@
+﻿2026-12-25T08:21:31.9242699Z Current runner version: '2.338.2'
+2026-12-25T08:21:31.9259424Z ##[group]Runner Image Provisioner
+2026-12-25T08:21:31.9260035Z Hosted Compute Agent
+2026-12-25T08:21:31.9260491Z Version: 20261111.635
+2026-12-25T08:21:31.9260942Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-25T08:21:31.9261454Z Build Date: 2026-11-11T01:49:01Z
+2026-12-25T08:21:31.9261939Z Worker ID: {9add70b6-5042-4217-9064-6adbea752d59}
+2026-12-25T08:21:31.9262427Z Region: us-west-2
+2026-12-25T08:21:31.9262863Z Cloud: AWS
+2026-12-25T08:21:31.9263280Z ##[endgroup]
+2026-12-25T08:21:31.9264304Z ##[group]Operating System
+2026-12-25T08:21:31.9264743Z Ubuntu
+2026-12-25T08:21:31.9265167Z 24.04.5
+2026-12-25T08:21:31.9265588Z LTS
+2026-12-25T08:21:31.9265963Z ##[endgroup]
+2026-12-25T08:21:31.9266339Z ##[group]Runner Image
+2026-12-25T08:21:31.9266753Z Image: ubuntu-24.04
+2026-12-25T08:21:31.9267146Z Version: 20261129.29.1
+2026-12-25T08:21:31.9268065Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-25T08:21:31.9269361Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-25T08:21:31.9270222Z ##[endgroup]
+2026-12-25T08:21:31.9271040Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T08:21:31.9272694Z Contents: read
+2026-12-25T08:21:31.9273104Z Metadata: read
+2026-12-25T08:21:31.9273549Z ##[endgroup]
+2026-12-25T08:21:31.9275043Z Secret source: Actions
+2026-12-25T08:21:31.9275668Z Cache mode: write
+2026-12-25T08:21:31.9276164Z Prepare workflow directory
+2026-12-25T08:21:31.9499008Z Prepare all required actions
+2026-12-25T08:21:31.9549482Z Getting action download info
+2026-12-25T08:21:32.3755327Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-25T08:21:33.3788287Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+2026-12-25T08:21:33.7546844Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-25T08:21:34.0810541Z Complete job name: merchant-contracts
+2026-12-25T08:21:34.1382901Z ##[group]Run actions/checkout@v4
+2026-12-25T08:21:34.1383379Z with:
+2026-12-25T08:21:34.1383665Z   ref: 28d4b00f8fb3a825e118c0857dae358332fbed96
+2026-12-25T08:21:34.1384047Z   repository: abvhiael/420-integrated-v0.1
+2026-12-25T08:21:34.1386196Z   token: ***
+2026-12-25T08:21:34.1386482Z   ssh-strict: true
+2026-12-25T08:21:34.1386745Z   ssh-user: git
+2026-12-25T08:21:34.1387011Z   persist-credentials: true
+2026-12-25T08:21:34.1387326Z   clean: true
+2026-12-25T08:21:34.1387593Z   sparse-checkout-cone-mode: true
+2026-12-25T08:21:34.1387874Z   fetch-depth: 1
+2026-12-25T08:21:34.1388158Z   fetch-tags: false
+2026-12-25T08:21:34.1388411Z   show-progress: true
+2026-12-25T08:21:34.1388929Z   lfs: false
+2026-12-25T08:21:34.1389210Z   submodules: false
+2026-12-25T08:21:34.1389492Z   set-safe-directory: true
+2026-12-25T08:21:34.1389808Z   allow-unsafe-pr-checkout: false
+2026-12-25T08:21:34.1390236Z ##[endgroup]
+2026-12-25T08:21:35.7327171Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-25T08:21:35.7328786Z ##[group]Getting Git version info
+2026-12-25T08:21:35.7329257Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T08:21:35.7329951Z [command]/usr/bin/git version
+2026-12-25T08:21:35.8951083Z git version 2.56.1
+2026-12-25T08:21:35.8970863Z ##[endgroup]
+2026-12-25T08:21:35.8984510Z Temporarily overriding HOME='/home/runner/work/_temp/a408aa58-9dd8-4b73-9f61-1380bdddc320' before making global git config changes
+2026-12-25T08:21:35.8985428Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T08:21:35.8988242Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T08:21:35.9045272Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T08:21:35.9048026Z ##[group]Initializing the repository
+2026-12-25T08:21:35.9051770Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T08:21:36.0222478Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T08:21:36.0223180Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T08:21:36.0223885Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T08:21:36.0224374Z hint: call:
+2026-12-25T08:21:36.0224643Z hint:
+2026-12-25T08:21:36.0225215Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T08:21:36.0225815Z hint:
+2026-12-25T08:21:36.0226259Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T08:21:36.0226817Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T08:21:36.0227214Z hint:
+2026-12-25T08:21:36.0227563Z hint: 	git branch -m <name>
+2026-12-25T08:21:36.0228122Z hint:
+2026-12-25T08:21:36.0228634Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T08:21:36.0239809Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-25T08:21:36.0247719Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T08:21:36.0298992Z ##[endgroup]
+2026-12-25T08:21:36.0299444Z ##[group]Disabling automatic garbage collection
+2026-12-25T08:21:36.0301504Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-25T08:21:36.0324691Z ##[endgroup]
+2026-12-25T08:21:36.0325143Z ##[group]Setting up auth
+2026-12-25T08:21:36.0329231Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T08:21:36.0357668Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T08:21:36.3646343Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T08:21:36.3672552Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T08:21:36.3823911Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T08:21:36.3849156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T08:21:36.3996886Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T08:21:36.4024300Z ##[endgroup]
+2026-12-25T08:21:36.4024907Z ##[group]Fetching the repository
+2026-12-25T08:21:36.4035290Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 28d4b00f8fb3a825e118c0857dae358332fbed96
+2026-12-25T08:23:00.4208366Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T08:23:00.4209155Z  * branch              28d4b00f8fb3a825e118c0857dae358332fbed96 -> FETCH_HEAD
+2026-12-25T08:23:00.4213699Z ##[endgroup]
+2026-12-25T08:23:00.4214287Z ##[group]Determining the checkout info
+2026-12-25T08:23:00.4215098Z ##[endgroup]
+2026-12-25T08:23:00.4219861Z [command]/usr/bin/git sparse-checkout disable
+2026-12-25T08:23:00.4271757Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T08:23:00.4295351Z ##[group]Checking out the ref
+2026-12-25T08:23:00.4308391Z [command]/usr/bin/git checkout --progress --force 28d4b00f8fb3a825e118c0857dae358332fbed96
+2026-12-25T08:23:01.4896074Z Updating files:  11% (2706/23017)
+2026-12-25T08:23:01.5135182Z Updating files:  12% (2763/23017)
+2026-12-25T08:23:01.6593493Z Updating files:  13% (2993/23017)
+2026-12-25T08:23:01.6849128Z Updating files:  14% (3223/23017)
+2026-12-25T08:23:01.7336382Z Updating files:  15% (3453/23017)
+2026-12-25T08:23:01.7731960Z Updating files:  16% (3683/23017)
+2026-12-25T08:23:01.7827172Z Updating files:  17% (3913/23017)
+2026-12-25T08:23:01.7912550Z Updating files:  18% (4144/23017)
+2026-12-25T08:23:01.8125968Z Updating files:  19% (4374/23017)
+2026-12-25T08:23:02.2986072Z Updating files:  20% (4604/23017)
+2026-12-25T08:23:02.4529222Z Updating files:  21% (4834/23017)
+2026-12-25T08:23:02.5049302Z Updating files:  21% (4875/23017)
+2026-12-25T08:23:02.9816539Z Updating files:  22% (5064/23017)
+2026-12-25T08:23:03.0621288Z Updating files:  23% (5294/23017)
+2026-12-25T08:23:03.0656344Z Updating files:  24% (5525/23017)
+2026-12-25T08:23:03.0698691Z Updating files:  25% (5755/23017)
+2026-12-25T08:23:03.0961097Z Updating files:  26% (5985/23017)
+2026-12-25T08:23:03.1053380Z Updating files:  27% (6215/23017)
+2026-12-25T08:23:03.1118150Z Updating files:  28% (6445/23017)
+2026-12-25T08:23:03.1216015Z Updating files:  29% (6675/23017)
+2026-12-25T08:23:03.1293804Z Updating files:  30% (6906/23017)
+2026-12-25T08:23:03.1357687Z Updating files:  31% (7136/23017)
+2026-12-25T08:23:03.1415633Z Updating files:  32% (7366/23017)
+2026-12-25T08:23:03.1503941Z Updating files:  33% (7596/23017)
+2026-12-25T08:23:03.1601094Z Updating files:  34% (7826/23017)
+2026-12-25T08:23:03.2059548Z Updating files:  35% (8056/23017)
+2026-12-25T08:23:03.2156705Z Updating files:  36% (8287/23017)
+2026-12-25T08:23:03.2346921Z Updating files:  37% (8517/23017)
+2026-12-25T08:23:03.2736256Z Updating files:  38% (8747/23017)
+2026-12-25T08:23:03.2829996Z Updating files:  39% (8977/23017)
+2026-12-25T08:23:03.2918243Z Updating files:  40% (9207/23017)
+2026-12-25T08:23:03.2994264Z Updating files:  41% (9437/23017)
+2026-12-25T08:23:03.3041170Z Updating files:  42% (9668/23017)
+2026-12-25T08:23:03.3126869Z Updating files:  43% (9898/23017)
+2026-12-25T08:23:03.3285021Z Updating files:  44% (10128/23017)
+2026-12-25T08:23:03.7562202Z Updating files:  45% (10358/23017)
+2026-12-25T08:23:03.8070161Z Updating files:  45% (10422/23017)
+2026-12-25T08:23:04.2672457Z Updating files:  46% (10588/23017)
+2026-12-25T08:23:04.2783028Z Updating files:  47% (10818/23017)
+2026-12-25T08:23:04.2871784Z Updating files:  48% (11049/23017)
+2026-12-25T08:23:04.3011128Z Updating files:  49% (11279/23017)
+2026-12-25T08:23:04.3777020Z Updating files:  50% (11509/23017)
+2026-12-25T08:23:04.3827247Z Updating files:  51% (11739/23017)
+2026-12-25T08:23:04.3920794Z Updating files:  52% (11969/23017)
+2026-12-25T08:23:04.4037242Z Updating files:  53% (12200/23017)
+2026-12-25T08:23:04.4135834Z Updating files:  54% (12430/23017)
+2026-12-25T08:23:04.4218925Z Updating files:  55% (12660/23017)
+2026-12-25T08:23:04.4311341Z Updating files:  56% (12890/23017)
+2026-12-25T08:23:04.4452430Z Updating files:  57% (13120/23017)
+2026-12-25T08:23:04.4520466Z Updating files:  58% (13350/23017)
+2026-12-25T08:23:04.4553964Z Updating files:  58% (13523/23017)
+2026-12-25T08:23:04.4663231Z Updating files:  59% (13581/23017)
+2026-12-25T08:23:05.0686775Z Updating files:  60% (13811/23017)
+2026-12-25T08:23:05.0758399Z Updating files:  61% (14041/23017)
+2026-12-25T08:23:05.1185212Z Updating files:  62% (14271/23017)
+2026-12-25T08:23:05.1301050Z Updating files:  63% (14501/23017)
+2026-12-25T08:23:05.1728672Z Updating files:  64% (14731/23017)
+2026-12-25T08:23:05.1913466Z Updating files:  65% (14962/23017)
+2026-12-25T08:23:05.1978085Z Updating files:  66% (15192/23017)
+2026-12-25T08:23:05.2043529Z Updating files:  67% (15422/23017)
+2026-12-25T08:23:05.2149644Z Updating files:  68% (15652/23017)
+2026-12-25T08:23:05.2249273Z Updating files:  69% (15882/23017)
+2026-12-25T08:23:05.2327508Z Updating files:  70% (16112/23017)
+2026-12-25T08:23:05.2782612Z Updating files:  71% (16343/23017)
+2026-12-25T08:23:05.3824312Z Updating files:  72% (16573/23017)
+2026-12-25T08:23:05.4147313Z Updating files:  73% (16803/23017)
+2026-12-25T08:23:05.4531756Z Updating files:  74% (17033/23017)
+2026-12-25T08:23:05.4851594Z Updating files:  74% (17132/23017)
+2026-12-25T08:23:05.5031020Z Updating files:  75% (17263/23017)
+2026-12-25T08:23:05.5667642Z Updating files:  76% (17493/23017)
+2026-12-25T08:23:05.6767388Z Updating files:  77% (17724/23017)
+2026-12-25T08:23:05.8581198Z Updating files:  78% (17954/23017)
+2026-12-25T08:23:05.8663729Z Updating files:  79% (18184/23017)
+2026-12-25T08:23:05.8720726Z Updating files:  80% (18414/23017)
+2026-12-25T08:23:05.9696911Z Updating files:  81% (18644/23017)
+2026-12-25T08:23:05.9774824Z Updating files:  82% (18874/23017)
+2026-12-25T08:23:05.9855326Z Updating files:  83% (19105/23017)
+2026-12-25T08:23:05.9928816Z Updating files:  84% (19335/23017)
+2026-12-25T08:23:06.0008411Z Updating files:  85% (19565/23017)
+2026-12-25T08:23:06.0080994Z Updating files:  86% (19795/23017)
+2026-12-25T08:23:06.0149560Z Updating files:  87% (20025/23017)
+2026-12-25T08:23:06.0236460Z Updating files:  88% (20255/23017)
+2026-12-25T08:23:06.0321635Z Updating files:  89% (20486/23017)
+2026-12-25T08:23:06.0462096Z Updating files:  90% (20716/23017)
+2026-12-25T08:23:06.0536179Z Updating files:  91% (20946/23017)
+2026-12-25T08:23:06.0614604Z Updating files:  92% (21176/23017)
+2026-12-25T08:23:06.1187844Z Updating files:  93% (21406/23017)
+2026-12-25T08:23:06.1465306Z Updating files:  94% (21636/23017)
+2026-12-25T08:23:06.1550229Z Updating files:  95% (21867/23017)
+2026-12-25T08:23:06.1641497Z Updating files:  96% (22097/23017)
+2026-12-25T08:23:06.1726067Z Updating files:  97% (22327/23017)
+2026-12-25T08:23:06.2134399Z Updating files:  98% (22557/23017)
+2026-12-25T08:23:06.2442294Z Updating files:  99% (22787/23017)
+2026-12-25T08:23:06.2443068Z Updating files: 100% (23017/23017)
+2026-12-25T08:23:06.2443483Z Updating files: 100% (23017/23017), done.
+2026-12-25T08:23:06.2692067Z Note: switching to '28d4b00f8fb3a825e118c0857dae358332fbed96'.
+2026-12-25T08:23:06.2692385Z 
+2026-12-25T08:23:06.2692645Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-25T08:23:06.2693272Z changes and commit them, and you can discard any commits you make in this
+2026-12-25T08:23:06.2693807Z state without impacting any branches by switching back to a branch.
+2026-12-25T08:23:06.2694121Z 
+2026-12-25T08:23:06.2694331Z If you want to create a new branch to retain commits you create, you may
+2026-12-25T08:23:06.2695028Z do so (now or later) by using -c with the switch command. Example:
+2026-12-25T08:23:06.2695258Z 
+2026-12-25T08:23:06.2695391Z   git switch -c <new-branch-name>
+2026-12-25T08:23:06.2695540Z 
+2026-12-25T08:23:06.2695668Z Or undo this operation with:
+2026-12-25T08:23:06.2695813Z 
+2026-12-25T08:23:06.2695921Z   git switch -
+2026-12-25T08:23:06.2696030Z 
+2026-12-25T08:23:06.2696261Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-25T08:23:06.2696529Z 
+2026-12-25T08:23:06.2696835Z HEAD is now at 28d4b00f HSM-R07: implement canonical controller and payout rotation, storefront security and focused qualification
+2026-12-25T08:23:06.2910730Z ##[endgroup]
+2026-12-25T08:23:06.2953258Z [command]/usr/bin/git log -1 --format=%H
+2026-12-25T08:23:06.2973348Z 28d4b00f8fb3a825e118c0857dae358332fbed96
+2026-12-25T08:23:06.3211083Z ##[group]Run foundry-rs/foundry-toolchain@v1
+2026-12-25T08:23:06.3211362Z with:
+2026-12-25T08:23:06.3211618Z   version: stable
+2026-12-25T08:23:06.3211833Z   network: ethereum
+2026-12-25T08:23:06.3212057Z   cache: true
+2026-12-25T08:23:06.3212402Z   cache-key: merchant-contracts-28d4b00f8fb3a825e118c0857dae358332fbed96
+2026-12-25T08:23:06.3212801Z   cache-restore-keys: merchant-contracts-
+2026-12-25T08:23:06.3213065Z ##[endgroup]
+2026-12-25T08:23:06.4296955Z Installing Foundry (version: stable)
+2026-12-25T08:23:06.4298772Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+2026-12-25T08:23:06.4900199Z Running foundryup installer...
+2026-12-25T08:23:07.2581686Z Running: foundryup 
+2026-12-25T08:23:10.8053814Z Added /home/runner/.foundry/bin to PATH
+2026-12-25T08:23:10.8054409Z Primary key: linux-foundry-chain-fork-merchant-contracts-28d4b00f8fb3a825e118c0857dae358332fbed96
+2026-12-25T08:23:10.8059122Z Restore keys: linux-foundry-chain-fork-merchant-contracts-
+2026-12-25T08:23:11.0452113Z Cache not found
+2026-12-25T08:23:11.0452350Z Running: forge --version
+2026-12-25T08:23:11.0510604Z forge Version: 1.11.0
+2026-12-25T08:23:11.0510927Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T08:23:11.0511291Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T08:23:11.0511587Z Build Profile: build
+2026-12-25T08:23:11.0515264Z Running: cast --version
+2026-12-25T08:23:11.0611209Z cast Version: 1.11.0
+2026-12-25T08:23:11.0611434Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T08:23:11.0611698Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T08:23:11.0611929Z Build Profile: build
+2026-12-25T08:23:11.0618316Z Running: anvil --version
+2026-12-25T08:23:11.0650516Z anvil Version: 1.11.0
+2026-12-25T08:23:11.0651037Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T08:23:11.0651546Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T08:23:11.0651992Z Build Profile: build
+2026-12-25T08:23:11.0660779Z Running: chisel --version
+2026-12-25T08:23:11.0684301Z chisel Version: 1.11.0
+2026-12-25T08:23:11.0684605Z Commit SHA: a85487150c92bfc121bd8e574288c60373253c0c
+2026-12-25T08:23:11.0684913Z Build Timestamp: 2026-12-17T14:56:51.372708500Z (1797519411)
+2026-12-25T08:23:11.0685161Z Build Profile: build
+2026-12-25T08:23:11.0787857Z ##[group]Run set -euo pipefail
+2026-12-25T08:23:11.0788138Z [36;1mset -euo pipefail[0m
+2026-12-25T08:23:11.0788350Z [36;1mmkdir -p artifacts/hsm-r07-contracts[0m
+2026-12-25T08:23:11.0788897Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-25T08:23:11.0789217Z [36;1mgit rev-parse HEAD > artifacts/hsm-r07-contracts/qualified-candidate.txt[0m
+2026-12-25T08:23:11.0789670Z [36;1mpython3 scripts/commerce/qualify-hsm-r07.py 2>&1 | tee artifacts/hsm-r07-contracts/qualification.log[0m
+2026-12-25T08:23:11.2503996Z shell: /usr/bin/bash -e {0}
+2026-12-25T08:23:11.2504239Z ##[endgroup]
+2026-12-25T08:23:11.3055917Z HSM-R07: 63 isolated Solidity dependency files
+2026-12-25T08:24:45.1531639Z Compiling 63 files with Solc 0.8.24
+2026-12-25T08:24:45.1532070Z Solc 0.8.24 finished in 71.30s
+2026-12-25T08:24:45.1532347Z Compiler run successful!
+2026-12-25T08:24:45.1532543Z 
+2026-12-25T08:24:45.1532797Z Ran 6 tests for test/PayFocusedHardening420.t.sol:PayFocusedHardening420Test
+2026-12-25T08:24:45.1533467Z [PASS] testInvoiceCurrencyAssetAndDomainValidation() (gas: 8264994)
+2026-12-25T08:24:45.1534022Z [PASS] testInvoiceReplayExpiryAndPartialDefaultDeny() (gas: 9619928)
+2026-12-25T08:24:45.1534568Z [PASS] testMerchantAndGasSponsorAuthorityIsolation() (gas: 9343708)
+2026-12-25T08:24:45.1535104Z [PASS] testOracleAdapterAndReentrancyFailClosed() (gas: 10385798)
+2026-12-25T08:24:45.1535648Z [PASS] testPaymentAssetLifecycleAndAccountingConservation() (gas: 9409876)
+2026-12-25T08:24:45.1536248Z [PASS] testSplitRoundingAndRecipientLimitConserveAmount() (gas: 6154208)
+2026-12-25T08:24:45.1536810Z Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 5.53ms (4.93ms CPU time)
+2026-12-25T08:24:45.1537116Z 
+2026-12-25T08:24:45.1537478Z Ran 1 test for test/PayAudit6DeploymentPackage420.t.sol:PayAudit6DeploymentPackage420Test
+2026-12-25T08:24:45.1538039Z [PASS] testPayAudit6DeploymentPublicationAndWiring() (gas: 34919486)
+2026-12-25T08:24:45.1538767Z Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.23ms (4.09ms CPU time)
+2026-12-25T08:24:45.1539092Z 
+2026-12-25T08:24:45.1539371Z Ran 2 tests for test/PayMerchantInvoiceBuilder420.t.sol:PayMerchantInvoiceBuilder420Test
+2026-12-25T08:24:45.1539963Z [PASS] testControllerPublicationPreservesTermsAndLifecycle() (gas: 750196)
+2026-12-25T08:24:45.1540494Z [PASS] testTenantAndInactiveControllersCannotPublish() (gas: 205588)
+2026-12-25T08:24:45.1541357Z Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.17ms (519.34µs CPU time)
+2026-12-25T08:24:45.1541697Z 
+2026-12-25T08:24:45.1541926Z Ran 5 tests for test/PayMerchantBusiness420.t.sol:PayMerchantBusiness420Test
+2026-12-25T08:24:45.1542583Z [PASS] testControllerTransferRequiresAcceptanceAndInvalidatesRolesAcrossReturn() (gas: 921371)
+2026-12-25T08:24:45.1543441Z [PASS] testMerchantDeactivationRevokesDelegation() (gas: 306696)
+2026-12-25T08:24:45.1543970Z [PASS] testOnboardingBindsControllerAndStatusIsGoverned() (gas: 134447)
+2026-12-25T08:24:45.1544604Z [PASS] testPendingTransferCancelledOnDeactivationAndPayoutVersionPinned() (gas: 817458)
+2026-12-25T08:24:45.1545196Z [PASS] testTenantRolesAndLocationRevocation() (gas: 696054)
+2026-12-25T08:24:45.1545689Z Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 2.14ms (1.51ms CPU time)
+2026-12-25T08:24:45.1546007Z 
+2026-12-25T08:24:45.1546281Z Ran 9 tests for test/PayNativeInvoiceCheckout420.t.sol:PayNativeInvoiceCheckout420Test
+2026-12-25T08:24:45.1546954Z [PASS] testCashierPosInvoiceSettlesTipSeparatelyAndBindsCanonicalPayment() (gas: 2612884)
+2026-12-25T08:24:45.1547556Z [PASS] testConversionGatesAndAtomicAccounting() (gas: 11803631)
+2026-12-25T08:24:45.1548089Z [PASS] testExpiredQuoteAndChangedPayoutFailBeforeDelivery() (gas: 1050559)
+2026-12-25T08:24:45.1549101Z [PASS] testMerchantRefundDeliversAndRejectsWrongCallerReplayAndOverRefund() (gas: 6955471)
+2026-12-25T08:24:45.1549804Z [PASS] testPolicyCheckoutSplitsPrincipalAndDeliversTip() (gas: 1836262)
+2026-12-25T08:24:45.1550579Z [PASS] testPolicyRejectsSubstitutionAndRollsBackWhenTipDeliveryFails() (gas: 1909377)
+2026-12-25T08:24:45.1551202Z [PASS] testQuoteAndAtomicCheckoutAtInclusiveDeadline() (gas: 1453713)
+2026-12-25T08:24:45.1551782Z [PASS] testRevertingDeliveryRollsBackInvoiceAndPaymentState() (gas: 1021408)
+2026-12-25T08:24:45.1552369Z [PASS] testReviewedQuoteCannotBeSubmittedByAnotherPayer() (gas: 1440126)
+2026-12-25T08:24:45.1552940Z Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 13.13ms (10.60ms CPU time)
+2026-12-25T08:24:45.1553291Z 
+2026-12-25T08:24:45.1553596Z Ran 37 tests for test/MarketPaySettlementAdapter420.t.sol:MarketPaySettlementAdapter420Test
+2026-12-25T08:24:45.1554288Z [PASS] testCancellationBeforeInvoicePublicationTombstonesIdentity() (gas: 1283012)
+2026-12-25T08:24:45.1554842Z [PASS] testCancelledOrderRejectsPayment() (gas: 1104377)
+2026-12-25T08:24:45.1555312Z [PASS] testCanonicalPaymentAndFullRefundReleaseStock() (gas: 3177417)
+2026-12-25T08:24:45.1555781Z [PASS] testChainMismatchRejected() (gas: 1386791)
+2026-12-25T08:24:45.1556151Z [PASS] testCompletedOrderCannotReleaseStock() (gas: 3400675)
+2026-12-25T08:24:45.1556597Z [PASS] testDisputedOrderRefundsAndRevocationRollsBackRefundFlag() (gas: 3182768)
+2026-12-25T08:24:45.1557155Z [PASS] testDuplicatePaymentAndRefundRejected() (gas: 2865272)
+2026-12-25T08:24:45.1557903Z [PASS] testFuzzPartialRefundConservesReservation(uint8) (runs: 10000, μ: 3269620, ~: 3269620)
+2026-12-25T08:24:45.1558965Z [PASS] testInactiveMerchantRejectsPaymentButAllowsRefund() (gas: 3175048)
+2026-12-25T08:24:45.1559572Z [PASS] testLegacyRegistrationCannotPayGuardedInvoice() (gas: 165774)
+2026-12-25T08:24:45.1560076Z [PASS] testOtherOrderCannotReusePayment() (gas: 2753341)
+2026-12-25T08:24:45.1560526Z [PASS] testPartialRefundNeverReleasesStock() (gas: 3238419)
+2026-12-25T08:24:45.1561052Z [PASS] testPayoutChangesInvalidateQuoteAndNoFundsMove() (gas: 947149)
+2026-12-25T08:24:45.1561609Z [PASS] testRefundBeforeCompletionBlocksStockConsumption() (gas: 3500592)
+2026-12-25T08:24:45.1562186Z [PASS] testRefundBeforeFirstReportAndBeforeFulfillment() (gas: 2996981)
+2026-12-25T08:24:45.1562683Z [PASS] testRefundBeforePaymentRejected() (gas: 33247)
+2026-12-25T08:24:45.1563076Z [PASS] testRejectFastAcceptance() (gas: 936508)
+2026-12-25T08:24:45.1563494Z [PASS] testRejectFinalizedButUnsettledPayment() (gas: 797171)
+2026-12-25T08:24:45.1563938Z [PASS] testRejectForeignCurrencyInvoice() (gas: 936335)
+2026-12-25T08:24:45.1564335Z [PASS] testRejectMissingReceipt() (gas: 904402)
+2026-12-25T08:24:45.1564686Z [PASS] testRejectMultiUseInvoice() (gas: 936996)
+2026-12-25T08:24:45.1565059Z [PASS] testRejectPartialInvoiceMode() (gas: 937111)
+2026-12-25T08:24:45.1565443Z [PASS] testRejectUnfinalizedPayment() (gas: 639750)
+2026-12-25T08:24:45.1565794Z [PASS] testRejectUnpaidInvoice() (gas: 257055)
+2026-12-25T08:24:45.1566307Z [PASS] testRejectWrongAmount() (gas: 1719717)
+2026-12-25T08:24:45.1566645Z [PASS] testRejectWrongBuyer() (gas: 139394)
+2026-12-25T08:24:45.1566996Z [PASS] testRejectWrongInvoice() (gas: 1619235)
+2026-12-25T08:24:45.1567346Z [PASS] testRejectWrongMerchant() (gas: 936151)
+2026-12-25T08:24:45.1567835Z [PASS] testReplacedReporterCannotSettlePinnedOrder() (gas: 2061359)
+2026-12-25T08:24:45.1568605Z [PASS] testRevokedPayGuardBlocksCheckoutAndRecoveryUntilRestored() (gas: 2654232)
+2026-12-25T08:24:45.1569219Z [PASS] testRevokedReporterRollsBackReplayState() (gas: 1998300)
+2026-12-25T08:24:45.1569727Z [PASS] testSecondPaymentCannotReplaceBinding() (gas: 2092612)
+2026-12-25T08:24:45.1570318Z [PASS] testSettledBeforeReportCannotCancelAndPermissionlessRecovery() (gas: 2790029)
+2026-12-25T08:24:45.1570970Z [PASS] testSwapInputCanDifferFromPinnedSettlementOutput() (gas: 165607)
+2026-12-25T08:24:45.1571486Z [PASS] testTipsMustAlsoBeFullyRefunded() (gas: 4598331)
+2026-12-25T08:24:45.1571938Z [PASS] testUnknownOrderAndEOADependencyRejected() (gas: 372560)
+2026-12-25T08:24:45.1572405Z [PASS] testWrongSettlementAssetRejected() (gas: 29184)
+2026-12-25T08:24:45.1572868Z Suite result: ok. 37 passed; 0 failed; 0 skipped; finished in 10.86s (10.88s CPU time)
+2026-12-25T08:24:45.1573308Z 
+2026-12-25T08:24:45.1573501Z Ran 38 tests for test/HSMR06MarketRemedy.t.sol:HSMR06MarketRemedyTest
+2026-12-25T08:24:45.1574062Z [PASS] testCancellationBeforeInvoicePublicationTombstonesIdentity() (gas: 1283007)
+2026-12-25T08:24:45.1574634Z [PASS] testCancelledOrderRejectsPayment() (gas: 1104411)
+2026-12-25T08:24:45.1575085Z [PASS] testCanonicalPaymentAndFullRefundReleaseStock() (gas: 3177446)
+2026-12-25T08:24:45.1575522Z [PASS] testChainMismatchRejected() (gas: 1386825)
+2026-12-25T08:24:45.1575893Z [PASS] testCompletedOrderCannotReleaseStock() (gas: 3400704)
+2026-12-25T08:24:45.1576422Z [PASS] testDisputedOrderRefundsAndRevocationRollsBackRefundFlag() (gas: 3182813)
+2026-12-25T08:24:45.1576971Z [PASS] testDuplicatePaymentAndRefundRejected() (gas: 2865306)
+2026-12-25T08:24:45.1577713Z [PASS] testFuzzPartialRefundConservesReservation(uint8) (runs: 10000, μ: 3269650, ~: 3269650)
+2026-12-25T08:24:45.1578358Z [PASS] testHSMR06BuyerDisputeAppealAndIndependentPayRemedy() (gas: 6538389)
+2026-12-25T08:24:45.1579147Z [PASS] testInactiveMerchantRejectsPaymentButAllowsRefund() (gas: 3175038)
+2026-12-25T08:24:45.1579672Z [PASS] testLegacyRegistrationCannotPayGuardedInvoice() (gas: 165774)
+2026-12-25T08:24:45.1580148Z [PASS] testOtherOrderCannotReusePayment() (gas: 2753375)
+2026-12-25T08:24:45.1580582Z [PASS] testPartialRefundNeverReleasesStock() (gas: 3238442)
+2026-12-25T08:24:45.1581073Z [PASS] testPayoutChangesInvalidateQuoteAndNoFundsMove() (gas: 947183)
+2026-12-25T08:24:45.1581616Z [PASS] testRefundBeforeCompletionBlocksStockConsumption() (gas: 3500625)
+2026-12-25T08:24:45.1582172Z [PASS] testRefundBeforeFirstReportAndBeforeFulfillment() (gas: 2997015)
+2026-12-25T08:24:45.1582648Z [PASS] testRefundBeforePaymentRejected() (gas: 33247)
+2026-12-25T08:24:45.1583026Z [PASS] testRejectFastAcceptance() (gas: 936508)
+2026-12-25T08:24:45.1583425Z [PASS] testRejectFinalizedButUnsettledPayment() (gas: 797171)
+2026-12-25T08:24:45.1583840Z [PASS] testRejectForeignCurrencyInvoice() (gas: 936335)
+2026-12-25T08:24:45.1584199Z [PASS] testRejectMissingReceipt() (gas: 904402)
+2026-12-25T08:24:45.1584549Z [PASS] testRejectMultiUseInvoice() (gas: 936996)
+2026-12-25T08:24:45.1584924Z [PASS] testRejectPartialInvoiceMode() (gas: 937111)
+2026-12-25T08:24:45.1585306Z [PASS] testRejectUnfinalizedPayment() (gas: 639750)
+2026-12-25T08:24:45.1585634Z [PASS] testRejectUnpaidInvoice() (gas: 257055)
+2026-12-25T08:24:45.1585976Z [PASS] testRejectWrongAmount() (gas: 1719753)
+2026-12-25T08:24:45.1586292Z [PASS] testRejectWrongBuyer() (gas: 139430)
+2026-12-25T08:24:45.1586604Z [PASS] testRejectWrongInvoice() (gas: 1619269)
+2026-12-25T08:24:45.1586936Z [PASS] testRejectWrongMerchant() (gas: 936151)
+2026-12-25T08:24:45.1587368Z [PASS] testReplacedReporterCannotSettlePinnedOrder() (gas: 2061393)
+2026-12-25T08:24:45.1588101Z [PASS] testRevokedPayGuardBlocksCheckoutAndRecoveryUntilRestored() (gas: 2654299)
+2026-12-25T08:24:45.1588855Z [PASS] testRevokedReporterRollsBackReplayState() (gas: 1998334)
+2026-12-25T08:24:45.1589339Z [PASS] testSecondPaymentCannotReplaceBinding() (gas: 2092682)
+2026-12-25T08:24:45.1589883Z [PASS] testSettledBeforeReportCannotCancelAndPermissionlessRecovery() (gas: 2790063)
+2026-12-25T08:24:45.1590454Z [PASS] testSwapInputCanDifferFromPinnedSettlementOutput() (gas: 165607)
+2026-12-25T08:24:45.1590932Z [PASS] testTipsMustAlsoBeFullyRefunded() (gas: 4598367)
+2026-12-25T08:24:45.1591380Z [PASS] testUnknownOrderAndEOADependencyRejected() (gas: 372560)
+2026-12-25T08:24:45.1591827Z [PASS] testWrongSettlementAssetRejected() (gas: 29184)
+2026-12-25T08:24:45.1592302Z Suite result: ok. 38 passed; 0 failed; 0 skipped; finished in 22.07s (22.12s CPU time)
+2026-12-25T08:24:45.1592624Z 
+2026-12-25T08:24:45.1592835Z Ran 44 tests for test/HSMR05RefundRecovery.t.sol:HSMR05RefundRecoveryTest
+2026-12-25T08:24:45.1593425Z [PASS] testCancellationBeforeInvoicePublicationTombstonesIdentity() (gas: 1283122)
+2026-12-25T08:24:45.1593944Z [PASS] testCancelledOrderRejectsPayment() (gas: 1104509)
+2026-12-25T08:24:45.1594501Z [PASS] testCanonicalPaymentAndFullRefundReleaseStock() (gas: 3177417)
+2026-12-25T08:24:45.1595260Z [PASS] testChainMismatchRejected() (gas: 1386879)
+2026-12-25T08:24:45.1595798Z [PASS] testCompletedOrderCannotReleaseStock() (gas: 3400697)
+2026-12-25T08:24:45.1596343Z [PASS] testDisputedOrderRefundsAndRevocationRollsBackRefundFlag() (gas: 3182922)
+2026-12-25T08:24:45.1596902Z [PASS] testDuplicatePaymentAndRefundRejected() (gas: 2865404)
+2026-12-25T08:24:45.1597643Z [PASS] testFuzzHSMR05ConcurrentRefundBudget(uint8,uint8) (runs: 10000, μ: 2824088, ~: 2843996)
+2026-12-25T08:24:45.1598409Z [PASS] testFuzzPartialRefundConservesReservation(uint8) (runs: 10000, μ: 3269771, ~: 3269771)
+2026-12-25T08:24:45.1599326Z [PASS] testHSMR05CompletedRefundDoesNotReopenOrReleaseSoldStock() (gas: 4447939)
+2026-12-25T08:24:45.1599987Z [PASS] testHSMR05GovernanceEscrowUnwindAndCrossRouteRace() (gas: 5220432)
+2026-12-25T08:24:45.1600608Z [PASS] testHSMR05MerchantPartialFullDuplicateAndActualBalances() (gas: 4747025)
+2026-12-25T08:24:45.1601272Z [PASS] testHSMR05MerchantWindowRevocationAndGovernedRecovery() (gas: 3423508)
+2026-12-25T08:24:45.1601879Z [PASS] testHSMR05TipInclusiveMerchantRefundAndPreReportRecovery() (gas: 4416384)
+2026-12-25T08:24:45.1602405Z [PASS] testHSMR05TokenMerchantFundingActualConservation() (gas: 3764643)
+2026-12-25T08:24:45.1602919Z [PASS] testInactiveMerchantRejectsPaymentButAllowsRefund() (gas: 3175176)
+2026-12-25T08:24:45.1603806Z [PASS] testLegacyRegistrationCannotPayGuardedInvoice() (gas: 165906)
+2026-12-25T08:24:45.1604650Z [PASS] testOtherOrderCannotReusePayment() (gas: 2753473)
+2026-12-25T08:24:45.1605638Z [PASS] testPartialRefundNeverReleasesStock() (gas: 3238441)
+2026-12-25T08:24:45.1606323Z [PASS] testPayoutChangesInvalidateQuoteAndNoFundsMove() (gas: 947171)
+2026-12-25T08:24:45.1606930Z [PASS] testRefundBeforeCompletionBlocksStockConsumption() (gas: 3500679)
+2026-12-25T08:24:45.1607474Z [PASS] testRefundBeforeFirstReportAndBeforeFulfillment() (gas: 2997069)
+2026-12-25T08:24:45.1607997Z [PASS] testRefundBeforePaymentRejected() (gas: 33379)
+2026-12-25T08:24:45.1608431Z [PASS] testRejectFastAcceptance() (gas: 936530)
+2026-12-25T08:24:45.1609110Z [PASS] testRejectFinalizedButUnsettledPayment() (gas: 797259)
+2026-12-25T08:24:45.1609587Z [PASS] testRejectForeignCurrencyInvoice() (gas: 936357)
+2026-12-25T08:24:45.1609989Z [PASS] testRejectMissingReceipt() (gas: 904490)
+2026-12-25T08:24:45.1610410Z [PASS] testRejectMultiUseInvoice() (gas: 937128)
+2026-12-25T08:24:45.1610833Z [PASS] testRejectPartialInvoiceMode() (gas: 937265)
+2026-12-25T08:24:45.1611221Z [PASS] testRejectUnfinalizedPayment() (gas: 639904)
+2026-12-25T08:24:45.1611612Z [PASS] testRejectUnpaidInvoice() (gas: 257187)
+2026-12-25T08:24:45.1612023Z [PASS] testRejectWrongAmount() (gas: 1719783)
+2026-12-25T08:24:45.1612409Z [PASS] testRejectWrongBuyer() (gas: 139482)
+2026-12-25T08:24:45.1612984Z [PASS] testRejectWrongInvoice() (gas: 1619367)
+2026-12-25T08:24:45.1613340Z [PASS] testRejectWrongMerchant() (gas: 936173)
+2026-12-25T08:24:45.1613805Z [PASS] testReplacedReporterCannotSettlePinnedOrder() (gas: 2061381)
+2026-12-25T08:24:45.1614504Z [PASS] testRevokedPayGuardBlocksCheckoutAndRecoveryUntilRestored() (gas: 2654320)
+2026-12-25T08:24:45.1615091Z [PASS] testRevokedReporterRollsBackReplayState() (gas: 1998432)
+2026-12-25T08:24:45.1615605Z [PASS] testSecondPaymentCannotReplaceBinding() (gas: 2092744)
+2026-12-25T08:24:45.1616194Z [PASS] testSettledBeforeReportCannotCancelAndPermissionlessRecovery() (gas: 2790051)
+2026-12-25T08:24:45.1616828Z [PASS] testSwapInputCanDifferFromPinnedSettlementOutput() (gas: 165739)
+2026-12-25T08:24:45.1617434Z [PASS] testTipsMustAlsoBeFullyRefunded() (gas: 4598358)
+2026-12-25T08:24:45.1617977Z [PASS] testUnknownOrderAndEOADependencyRejected() (gas: 372648)
+2026-12-25T08:24:45.1618855Z [PASS] testWrongSettlementAssetRejected() (gas: 29206)
+2026-12-25T08:24:45.1619638Z Suite result: ok. 44 passed; 0 failed; 0 skipped; finished in 22.10s (22.12s CPU time)
+2026-12-25T08:24:45.1620064Z 
+2026-12-25T08:24:45.1620631Z Ran 8 test suites in 22.10s (55.05s CPU time): 142 tests passed, 0 failed, 0 skipped (142 total tests)
+2026-12-25T08:24:45.1621198Z 
+2026-12-25T08:24:45.1715280Z ##[group]Run actions/upload-artifact@v4
+2026-12-25T08:24:45.1715501Z with:
+2026-12-25T08:24:45.1715719Z   name: hsm-r07-contracts-28d4b00f8fb3a825e118c0857dae358332fbed96
+2026-12-25T08:24:45.1716015Z   path: artifacts/hsm-r07-contracts
+2026-12-25T08:24:45.1716211Z   if-no-files-found: warn
+2026-12-25T08:24:45.1716386Z   compression-level: 6
+2026-12-25T08:24:45.1716547Z   overwrite: false
+2026-12-25T08:24:45.1716760Z   include-hidden-files: false
+2026-12-25T08:24:45.1716952Z ##[endgroup]
+2026-12-25T08:24:45.2998942Z (node:2372) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T08:24:45.2999681Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T08:24:45.3069299Z With the provided path, there will be 2 files uploaded
+2026-12-25T08:24:45.3069884Z Artifact name is valid!
+2026-12-25T08:24:45.3070112Z Root directory input is valid!
+2026-12-25T08:24:45.6896869Z Beginning upload of artifact content to blob storage
+2026-12-25T08:24:45.7797545Z (node:2372) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-25T08:24:46.1035423Z Uploaded bytes 2951
+2026-12-25T08:24:46.1938729Z Finished uploading artifact content to blob storage!
+2026-12-25T08:24:46.1939185Z SHA256 digest of uploaded artifact zip is 6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e
+2026-12-25T08:24:46.1940406Z Finalizing artifact upload
+2026-12-25T08:24:46.5711665Z Artifact hsm-r07-contracts-28d4b00f8fb3a825e118c0857dae358332fbed96.zip successfully finalized. Artifact ID 17836820224
+2026-12-25T08:24:46.5712480Z Artifact hsm-r07-contracts-28d4b00f8fb3a825e118c0857dae358332fbed96 has been successfully uploaded! Final size is 2951 bytes. Artifact ID is 17836820224
+2026-12-25T08:24:46.5717059Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51754438935/artifacts/17836820224
+2026-12-25T08:24:46.5842066Z Post job cleanup.
+2026-12-25T08:24:46.6967664Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/420-integrated-v0.1/420-integrated-v0.1 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-25T08:24:47.2955506Z Sent 274 of 274 (100.0%), 0.0 MBs/sec
+2026-12-25T08:24:47.6172415Z Cache saved with the key: linux-foundry-chain-fork-merchant-contracts-28d4b00f8fb3a825e118c0857dae358332fbed96
+2026-12-25T08:24:47.6264645Z Post job cleanup.
+2026-12-25T08:24:47.6901475Z [command]/usr/bin/git version
+2026-12-25T08:24:47.6931086Z git version 2.56.1
+2026-12-25T08:24:47.6987722Z Temporarily overriding HOME='/home/runner/work/_temp/e72bb069-51f2-4013-818f-3a7b228b409c' before making global git config changes
+2026-12-25T08:24:47.6989084Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T08:24:47.6992057Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T08:24:47.7020276Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T08:24:47.7043858Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T08:24:47.7239416Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T08:24:47.7263300Z http.https://github.com/.extraheader
+2026-12-25T08:24:47.7267699Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T08:24:47.7293886Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T08:24:47.7546461Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T08:24:47.7575287Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T08:24:47.7929118Z Cleaning up orphan processes
+2026-12-25T08:24:47.8155289Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

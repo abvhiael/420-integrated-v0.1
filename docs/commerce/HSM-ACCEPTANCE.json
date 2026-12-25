@@ -1060,7 +1060,85 @@
       "id": "HSM-R07",
       "title": "Merchant onboarding and storefront",
       "scope": "Controller/payout rotation, least privilege, tenant isolation, product/variant/media publication, canonical stock and credential provenance.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "38bfac30e53707ee34808cd80fae1c2d27ee99f7",
+      "archive": "qualification/hsm-r07/",
+      "qualification": {
+        "contract_test_executions": 142,
+        "contract_dependency_files": 63,
+        "registry_authority_tests": 1,
+        "original_backend_passed": 85,
+        "original_backend_failed": 2,
+        "corrective_backend_tests": 61,
+        "compiled_abi_checks": 2,
+        "sdk_tests": 6,
+        "wallet_web_tests": 28,
+        "chromium_scenarios": 22,
+        "local_v4_resident_materialization": "PASS",
+        "secret_findings": 0,
+        "archive_artifacts": 5,
+        "archive_members": 21,
+        "archive_checksums": 29,
+        "records": [
+          {
+            "name": "contract",
+            "job": 159994645536,
+            "run": 51754438935,
+            "artifact": 17836820224,
+            "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e",
+            "qualified_sha": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "original_conclusion": "success",
+            "member_count": 2,
+            "disposition": "PASS"
+          },
+          {
+            "name": "original-storefront",
+            "job": 159994645886,
+            "run": 51754438935,
+            "artifact": 17836253468,
+            "sha256": "779db8f62c355d9ef74f2e21c5deab9210deae8158a98d6717ec59f6d1fa7e84",
+            "qualified_sha": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "original_conclusion": "failure",
+            "member_count": 3,
+            "disposition": "FAIL_MISSING_ABI_ARTIFACTS_CORRECTED"
+          },
+          {
+            "name": "security",
+            "job": 159994645813,
+            "run": 51754438935,
+            "artifact": 17836790840,
+            "sha256": "493b2b669788f62809c18f6325ac34cd5395744c6980faadec6f85fccbcfc4fa",
+            "qualified_sha": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          },
+          {
+            "name": "corrective",
+            "job": 159996959687,
+            "run": 51755130212,
+            "artifact": 17836329313,
+            "sha256": "3504fb8d9a8b47bc1aa1377232f5b7d807b49db5f1874a88ff5acc22b9e81e81",
+            "qualified_sha": "f61b770b7727df0edd52ae1ceb5e348f465fbe3e",
+            "original_conclusion": "success",
+            "member_count": 6,
+            "disposition": "PASS"
+          },
+          {
+            "name": "v4",
+            "job": 159997608862,
+            "run": 51755320597,
+            "artifact": 17835928715,
+            "sha256": "7289f7ab6a9617355a44d3c3ecf52b75b390582f1a6f08cb50a45be85819845f",
+            "qualified_sha": "38bfac30e53707ee34808cd80fae1c2d27ee99f7",
+            "original_conclusion": "success",
+            "member_count": 7,
+            "disposition": "PASS"
+          }
+        ],
+        "archive_run": 51814661206
+      },
+      "closeout": "Effective only on verified authorized merge. Local contracts, real signed HTTP/SQLite/SDK, mocked RPC Chromium, unsigned local V4 constructor runtime only. Historical V3 authority unchanged; no live deployment or settlement asserted. Legacy Commerce delegate bindings without generation require explicit regrant."
     },
     {
       "id": "HSM-R08",

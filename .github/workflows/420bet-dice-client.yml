@@ -9,6 +9,8 @@ on:
       - '!contracts/src/market/OrderRegistry420.sol'
       - '!contracts/src/market/ListingRegistry420.sol'
       - '!contracts/src/market/InventoryReservation420.sol'
+      # Merchant authority is outside the Dice deployment graph.
+      - '!contracts/src/pay/MerchantRegistry420.sol'
       # Original-work admission and creator reward pool are outside the Dice deployment graph.
       - '!contracts/src/rewards/OriginalWorkAdmission420.sol'
       - '!contracts/src/rewards/RewardPool420.sol'
@@ -24,6 +26,8 @@ on:
       - '!contracts/src/market/OrderRegistry420.sol'
       - '!contracts/src/market/ListingRegistry420.sol'
       - '!contracts/src/market/InventoryReservation420.sol'
+      # Merchant authority is outside the Dice deployment graph.
+      - '!contracts/src/pay/MerchantRegistry420.sol'
       # Original-work admission and creator reward pool are outside the Dice deployment graph.
       - '!contracts/src/rewards/OriginalWorkAdmission420.sol'
       - '!contracts/src/rewards/RewardPool420.sol'

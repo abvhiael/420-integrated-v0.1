@@ -1,0 +1,20 @@
+{
+  "id": 17812435408,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgxMjQzNTQwOA==",
+  "name": "sb17-messenger-consumer",
+  "size_in_bytes": 715,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17812435408",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17812435408/zip",
+  "expired": false,
+  "digest": "sha256:d537becfff95f7a871e819735b2876d67eb3b487fac87841a227fb32bbd616eb",
+  "created_at": "2026-12-25T00:25:28Z",
+  "updated_at": "2026-12-25T00:25:28Z",
+  "expires_at": "2027-01-01T00:23:18Z",
+  "workflow_run": {
+    "id": 51693431493,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb17",
+    "head_sha": "54e637a2eb24d4ffefa85d7d39aa6143da022121"
+  }
+}

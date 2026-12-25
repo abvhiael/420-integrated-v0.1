@@ -1,0 +1,20 @@
+{
+  "id": 17812545619,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgxMjU0NTYxOQ==",
+  "name": "sb17-reciprocal-smoke",
+  "size_in_bytes": 724,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17812545619",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17812545619/zip",
+  "expired": false,
+  "digest": "sha256:0781940fbb8704cb1fa2c84f25f6478efb5868748d9ce409208f9a757a3d9b55",
+  "created_at": "2026-12-25T00:28:50Z",
+  "updated_at": "2026-12-25T00:28:50Z",
+  "expires_at": "2027-01-01T00:26:21Z",
+  "workflow_run": {
+    "id": 51693826280,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb17",
+    "head_sha": "32c71862e97a3e3b7b9057b1f06ca8f20e2d0f21"
+  }
+}

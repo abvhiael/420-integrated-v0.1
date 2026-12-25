@@ -1,0 +1,140 @@
+name: PT-02 Potopoly catalogue and tabletop
+on:
+  push:
+    branches: [implementation/pt-02-tabletop]
+    paths: ['.github/workflows/pt02-tabletop.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt02-tabletop
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact scope and PT-01 artwork preservation
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt02"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/pt02/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY' | tee "$RUNNER_TEMP/pt02/SCOPE.json"
+          import subprocess,json
+          base='dbb2bf9be6dd45d4c932b6737bccc897d353b660'
+          expected={'.github/workflows/pt02-tabletop.yml','bong-goggles/web/core/games-ui.js','bong-goggles/web/core/potopoly-table.html','bong-goggles/web/core/potopoly-table.css','bong-goggles/web/core/potopoly-table.js','bong-goggles/web/scripts/build.mjs','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/scripts/qualify-pt02-browser.mjs','bong-goggles/web/test/potopoly-table.test.js','docs/games/PT-02-TABLETOP.md'}
+          actual=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
+          assert actual==expected,(actual-expected,expected-actual)
+          for p in ['assets/games/potopoly','core/potopoly-art.js','scripts/potopoly-art-manifest.json','scripts/potopoly-art-publish.mjs']:
+              name='bong-goggles/web/'+p
+              assert subprocess.check_output(['git','rev-parse',base+':'+name])==subprocess.check_output(['git','rev-parse','HEAD:'+name]),name
+          print(json.dumps({'status':'PASS','retainedPT01Run':51851932818,'base':base,'paths':sorted(actual),'artworkUnchanged':True},indent=2))
+          PY
+          node --check core/potopoly-table.js
+          node --check core/games-ui.js
+          node --check scripts/qualify-pt02-browser.mjs
+          node --check scripts/qualify-web.mjs
+          node --test test/potopoly-table.test.js 2>&1 | tee "$RUNNER_TEMP/pt02/unit.log"
+      - name: Install locked frontend dependency
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/pt02/install.log"
+      - name: Qualify changed frontend build and static publication only
+        run: |
+          set -euo pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/pt02/build.log"
+          node scripts/qualify-web.mjs 2>&1 | tee "$RUNNER_TEMP/pt02/publication.log"
+          sha256sum core/potopoly-table.{js,css,html} core/games-ui.js scripts/build.mjs scripts/qualify-web.mjs scripts/qualify-pt02-browser.mjs > "$RUNNER_TEMP/pt02/SOURCE-CHECKSUMS"
+      - name: Install only Chromium browser qualification tooling
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Qualify Potopoly catalogue, shell, responsive layout, fullscreen and gates
+        run: |
+          set -euo pipefail
+          PT02_EVIDENCE="$RUNNER_TEMP/pt02" node scripts/qualify-pt02-browser.mjs 2>&1 | tee "$RUNNER_TEMP/pt02/browser.log"
+      - name: Seal exact-source evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pt02"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: pt02-tabletop-${{ github.sha }}
+          path: ${{ runner.temp }}/pt02/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt02-tabletop-${{ github.sha }}
+          path: ${{ runner.temp }}/pt02-readback
+      - name: Verify and archive exact-source evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-02-tabletop
+          src="$RUNNER_TEMP/pt02-readback"
+          dest="qualification/pt02/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-02 archive qualification run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt02-permanent"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt02-permanent"
+          (cd "$RUNNER_TEMP/pt02-permanent/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          printf 'PT-02 permanent readback: %s\n' "$archived"

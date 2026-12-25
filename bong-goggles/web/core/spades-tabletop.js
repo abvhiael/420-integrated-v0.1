@@ -16,7 +16,7 @@ const cardIndex=c=>'<span class="sp-card-index'+(['hearts','diamonds'].includes(
 const hand=v=>arr(v.hand).filter(c=>face(c)&&typeof c.id==='string').slice(0,13);
 const player=(v,i)=>arr(v.players).find(p=>p.seat===i)??{};
 const pname=(v,i)=>player(v,i).name??'Seat '+(i+1);
-const statusMessage=v=>v.phase==='match-complete'?'Match complete · '+v.teams.map(t=>t.score).join(' – '):v.phase==='hand-complete'?'Hand complete · '+v.handNumber:v.turn===v.localSeat?'Your turn to '+(v.phase==='bidding'?'bid':'play'):v.turn==null?'Waiting for match update':pname(v,seat(v.turn))+' · '+v.phase;
+const statusMessage=v=>v.trickHold?(v.winner===v.localSeat?'You take the trick!':pname(v,v.winner)+' takes the trick!'):v.phase==='match-complete'?'Match complete · '+v.teams.map(t=>t.score).join(' – '):v.phase==='hand-complete'?'Hand complete · '+v.handNumber:v.turn===v.localSeat?'Your turn to '+(v.phase==='bidding'?'bid':'play'):v.turn==null?'Waiting for match update':pname(v,seat(v.turn))+' · '+v.phase;
 const phases=['bidding','playing','hand-complete','match-complete'];
 export function spadesPreviewView(step=0){
  step=((step%5)+5)%5;
@@ -33,7 +33,7 @@ export function spadesPreviewView(step=0){
  return step===4?settlementPreview(view):view;
 }
 export function spadesActionAllowed(v,c,authority=false){
- if(!authority||v.preview||!phases.includes(v.phase))return false;
+ if(!authority||v.preview||v.trickHold||!phases.includes(v.phase))return false;
  const mine=seat(v.localSeat)===v.turn;
  if(c?.type==='bid')return mine&&v.phase==='bidding'&&Number.isInteger(c.bid)&&c.bid>=0&&c.bid<=13&&arr(v.legalBids).includes(c.bid);
  if(c?.type==='play')return mine&&v.phase==='playing'&&hand(v).some(x=>x.id===c.cardId)&&arr(v.legalCards).includes(c.cardId);
@@ -102,12 +102,12 @@ export function bindSpadesTabletop(root,{initialView=null,onCommand=null,onAvata
  let v=initialView??spadesPreviewView(),selected=null,localAvatar=initialView?.preferences?.avatar??null,mode=initialView?.preferences?.sort??'original',preferences=initialView?.preferences??null,step=0,pending=false,epoch=0,alive=true,bid=null,kind='',reviewView=null,reviewKey='',opener=null;
  const auth=typeof onCommand==='function',doc=host.ownerDocument,w=doc.defaultView;
  const stage=host.querySelector('[data-sp-stage]'),side=host.querySelector('[data-sp-sidebar]'),status=host.querySelector('[data-sp-status]'),dialog=host.querySelector('[data-sp-dialog]'),body=host.querySelector('[data-sp-dialog-body]');
- const say=s=>{if(status.textContent!==s)status.textContent=s;},can=c=>!pending&&spadesActionAllowed(v,c,auth);
+ const say=s=>{if(v.trickHold)s=statusMessage(v);if(status.textContent!==s)status.textContent=s;},can=c=>!pending&&spadesActionAllowed(v,c,auth);
  function orderedHand(){const h=hand(v);if(mode==='original')return h;if(mode!=='manual')return sortSpadesHand(h,mode);const m=preferences?.manual;if(m?.matchId!==v.matchId||m?.handNumber!==v.handNumber)return sortSpadesHand(h,'suit');const by=new Map(h.map(c=>[c.id,c])),ordered=[];for(const id of m.cards){if(by.has(id)){ordered.push(by.get(id));by.delete(id);}}return [...ordered,...by.values()];}
  function savePrefs(p){if(!onPreferences)return false;try{preferences=onPreferences(p);mode=preferences.sort;localAvatar=preferences.avatar;host.classList.toggle('sp-reduced',preferences.reduced);return true;}catch{say('Preferences could not be saved.');return false;}}
  function moveSelected(delta){if(!v.local||!preferences||!selected)return;const h=orderedHand().map(c=>c.id),i=h.indexOf(selected),j=i+delta;if(i<0||j<0||j>=h.length)return;[h[i],h[j]]=[h[j],h[i]];if(savePrefs({...preferences,sort:'manual',manual:{matchId:v.matchId,handNumber:v.handNumber,cards:h}})){refresh();say('Card moved. Game state unchanged.');}}
  function refresh(animation='',collection=null){
-  host.dataset.spPhase=v.phase;host.dataset.spHandNumber=String(v.handNumber);host.dataset.spTurn=v.turn==null?'':String(v.turn);
+  host.dataset.spTrickHold=v.trickHold?'true':'false';host.dataset.spPhase=v.phase;host.dataset.spHandNumber=String(v.handNumber);host.dataset.spTurn=v.turn==null?'':String(v.turn);
   const h=hand(v);if(!h.some(c=>c.id===selected))selected=null;
   const active=doc.activeElement,focus=active?.dataset?.spCard,action=active?.dataset?.spAction,stageFocused=stage.contains(active),sideFocused=side.contains(active),panelFocus=active?.closest('details[data-sp-panel]')?.dataset.spPanel,draft=side.querySelector('input')?.value;
   const closed=new Set(Array.from(side.querySelectorAll('details[data-sp-panel]:not([open])'),d=>d.dataset.spPanel));

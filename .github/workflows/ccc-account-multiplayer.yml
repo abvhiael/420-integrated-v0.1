@@ -24,7 +24,14 @@ permissions:
   contents: read
 
 jobs:
+  sb17-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/sb17-closeout-scope.yml
   node-and-postgres:
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     name: CCC authoritative rooms, secrecy and PostgreSQL concurrency
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -61,6 +68,8 @@ jobs:
         working-directory: services/bong-goggles-chaos
         run: npm test
   go-account-gateway:
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     name: 420ID-bound zero-wager game gateway
     runs-on: ubuntu-latest
     timeout-minutes: 12

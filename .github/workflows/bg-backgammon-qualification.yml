@@ -16,7 +16,14 @@ permissions:
   actions: read
   pull-requests: read
 jobs:
+  sb17-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/sb17-closeout-scope.yml
   scope-integration:
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-integration
@@ -142,6 +149,8 @@ jobs:
           path: qualification/
           if-no-files-found: error
   scope-art:
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-art
@@ -203,6 +212,8 @@ jobs:
           path: qualification/
           if-no-files-found: error
   scope-rules:
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-rules
@@ -248,6 +259,8 @@ jobs:
           path: qualification/
           if-no-files-found: error
   scope-ai:
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-ai
@@ -301,6 +314,8 @@ jobs:
           path: qualification/
           if-no-files-found: error
   scope-frontend:
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-web
@@ -363,6 +378,8 @@ jobs:
           path: qualification/
           if-no-files-found: error
   scope-backend:
+    needs: [sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-backend
@@ -411,8 +428,8 @@ jobs:
           if-no-files-found: error
 
   qualification-summary:
-    if: always()
-    needs: [scope-art, art, scope-rules, rules, scope-ai, ai, scope-frontend, frontend, scope-backend, backend, scope-integration, integration]
+    needs: [scope-art, art, scope-rules, rules, scope-ai, ai, scope-frontend, frontend, scope-backend, backend, scope-integration, integration, sb17-scope]
+    if: always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always())
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

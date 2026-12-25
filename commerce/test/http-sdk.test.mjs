@@ -116,3 +116,21 @@ test('COM-7 bounded HTTP burst rejects overload without leaking internal error b
  f.advance(60001);
  assert.equal((await fetch(f.baseUrl+'/v1/health')).status,200);
 });
+
+test('HSM-R06 signed buyer dispute through HTTP and SDK; seller observes same request; isolation and resume',async t=>{
+ const f=await running(t),{store,attempt,order}=await checkout(f);
+ order.status='2';f.orders.set(attempt.orderId,order);
+ const b=f.sdk(buyer),m=f.sdk(seller);
+ assert.equal((await b.buyerDisputeAttempts()).items[0].attemptId,attempt.attemptId);
+ assert.equal((await f.sdk(attacker).buyerDisputeAttempts()).items.length,0);
+ const prepared=await b.buyerDisputePrepare(attempt.attemptId,{disputeHash:b32(801)});
+ assert.equal(prepared.requester,buyer.address.toLowerCase());
+ assert.equal(prepared.intent.method,'disputeOrder');assert.equal(prepared.executed,false);
+ assert.equal((await m.merchantDisputes(store.store_id)).items[0].requestId,prepared.requestId);
+ await assert.rejects(()=>f.sdk(attacker).buyerDisputeStatus(attempt.attemptId),e=>e.code==='forbidden');
+ await assert.rejects(()=>m.buyerDisputePrepare(attempt.attemptId,{disputeHash:b32(801)}),e=>e.code==='forbidden');
+ await assert.rejects(()=>m.merchantRemedy(store.store_id,attempt.attemptId,'dispute',{disputeHash:b32(802)}),e=>e.code==='dispute_conflict');
+ order.status='6';order.disputeHash=b32(801);
+ const state=await b.buyerDisputeStatus(attempt.attemptId);assert.equal(state.dispute.marketDisputed,true);
+ await assert.rejects(()=>b.buyerArbitration(attempt.attemptId,'prepare',{remedyHash:b32(803)}),e=>e.code==='arbitration_unavailable');
+});

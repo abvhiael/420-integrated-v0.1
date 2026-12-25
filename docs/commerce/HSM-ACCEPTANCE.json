@@ -1282,7 +1282,81 @@
       "id": "HSM-R10",
       "title": "Indexer, search and analytics",
       "scope": "Current envelopes and ABI, canonical rebuild and reorg halt, bounded paging/notification ingestion, asset/tip-aware reporting and unknown amounts, degraded external service state.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "302a18713da7c94042a7382e28e45055e9bfb46e",
+      "archive": "qualification/hsm-r10/",
+      "qualification": {
+        "original_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+        "backend_tests": 102,
+        "sdk_tests": 6,
+        "compiled_abi_checks": 1,
+        "compiler_input_files": 4,
+        "chromium_projection_scenarios": 3,
+        "merchant_regression_scenarios": 3,
+        "secret_findings": 0,
+        "archive_artifacts": 5,
+        "archive_members": 14,
+        "archive_checksums": 23,
+        "records": [
+          {
+            "name": "abi",
+            "job": 160237512920,
+            "run": 51830359558,
+            "artifact": 17866500251,
+            "sha256": "04312903b40f62cb40d572bede27fd8820c11e1cd4a02689e93a87727b3b4f36",
+            "qualified_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+            "original_conclusion": "success",
+            "member_count": 2,
+            "disposition": "PASS"
+          },
+          {
+            "name": "service",
+            "job": 160237513246,
+            "run": 51830359558,
+            "artifact": 17865339251,
+            "sha256": "cb2295fb8218630eb2fbec52fd232ca7848e9ac5003ab4d4e9253cc279df80fe",
+            "qualified_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          },
+          {
+            "name": "browser-original",
+            "job": 160237513475,
+            "run": 51830359558,
+            "artifact": 17866131395,
+            "sha256": "4587603ad3f4a79fd6d762b5ec2f89965be3e5ec496db88ddba9fe48cce89dcd",
+            "qualified_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+            "original_conclusion": "failure",
+            "member_count": 3,
+            "disposition": "FAILED_RETAINED_SUPERSEDED_BY_CORRECTIVE"
+          },
+          {
+            "name": "security",
+            "job": 160237513331,
+            "run": 51830359558,
+            "artifact": 17865014976,
+            "sha256": "dfbf7801e66c8dff1c17c18a7217309a84bcd83b4f51b3cb6de3c69a7a75ffef",
+            "qualified_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          },
+          {
+            "name": "browser-corrective",
+            "job": 160292443374,
+            "run": 51847528627,
+            "artifact": 17873010939,
+            "sha256": "62aaba1904a3aea417b6374f25fb513278d9b05efff50e899e1ffcb54a2545fc",
+            "qualified_sha": "302a18713da7c94042a7382e28e45055e9bfb46e",
+            "original_conclusion": "success",
+            "member_count": 3,
+            "disposition": "PASS"
+          }
+        ],
+        "archive_run": 51848012368
+      },
+      "closeout": "Effective only on verified authorized merge. Canonical Indexer envelopes, replay/reorg/rebuild, signed paging and notification ingestion, asset-separated tip/refund accounting and unknown delivery, optional external public hints and degraded local fallback. Actual HTTP/SQLite/SDK; mocked Wallet/RPC and external DTO responses; no live external service or settlement claim."
     },
     {
       "id": "HSM-R11",

@@ -1,0 +1,10 @@
+{
+  "artifact": 17812640321,
+  "conclusion": "success",
+  "head_sha": "17a1b0c90b76400770b9f1cc79a703377decc593",
+  "job": 159798245102,
+  "member_count": 2,
+  "name": "refund-service",
+  "run": 51693745060,
+  "sha256": "02b150baf859ff0480a1746997dac3fa5409a3f7d49a83651f17c59648d28a5e"
+}

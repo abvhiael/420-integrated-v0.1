@@ -1,0 +1,10 @@
+{
+  "artifact": 17813355774,
+  "conclusion": "success",
+  "head_sha": "1a181c4682e612e66ae0023909320f545ddaab35",
+  "job": 159804829600,
+  "member_count": 2,
+  "name": "refund-wallet-browser",
+  "run": 51695736931,
+  "sha256": "89cb56937227e5f0ac00d83993c5152762e5a9dd8b7de9397189020ed662de56"
+}

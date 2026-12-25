@@ -1,0 +1,373 @@
+﻿2026-12-25T00:25:46.7596643Z Current runner version: '2.338.2'
+2026-12-25T00:25:46.7617273Z ##[group]Runner Image Provisioner
+2026-12-25T00:25:46.7617991Z Hosted Compute Agent
+2026-12-25T00:25:46.7618421Z Version: 20261111.635
+2026-12-25T00:25:46.7618872Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-25T00:25:46.7619421Z Build Date: 2026-11-11T01:49:01Z
+2026-12-25T00:25:46.7619906Z Worker ID: {7831497d-fda7-4fa0-8f77-431cc1150454}
+2026-12-25T00:25:46.7620418Z Region: eastus2
+2026-12-25T00:25:46.7620877Z Cloud: Azure
+2026-12-25T00:25:46.7621266Z ##[endgroup]
+2026-12-25T00:25:46.7622410Z ##[group]Operating System
+2026-12-25T00:25:46.7622879Z Ubuntu
+2026-12-25T00:25:46.7623235Z 24.04.5
+2026-12-25T00:25:46.7623976Z LTS
+2026-12-25T00:25:46.7624378Z ##[endgroup]
+2026-12-25T00:25:46.7624796Z ##[group]Runner Image
+2026-12-25T00:25:46.7625241Z Image: ubuntu-24.04
+2026-12-25T00:25:46.7625690Z Version: 20261129.29.1
+2026-12-25T00:25:46.7626610Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-25T00:25:46.7627633Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-25T00:25:46.7628344Z ##[endgroup]
+2026-12-25T00:25:46.7629406Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T00:25:46.7631659Z Contents: read
+2026-12-25T00:25:46.7632249Z Metadata: read
+2026-12-25T00:25:46.7633087Z ##[endgroup]
+2026-12-25T00:25:46.7635158Z Secret source: Actions
+2026-12-25T00:25:46.7636170Z Cache mode: write
+2026-12-25T00:25:46.7636895Z Prepare workflow directory
+2026-12-25T00:25:46.7888346Z Prepare all required actions
+2026-12-25T00:25:46.7941916Z Getting action download info
+2026-12-25T00:25:47.1306729Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-25T00:25:47.2435651Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-25T00:25:47.3490759Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-25T00:25:47.5568136Z Complete job name: refund-service
+2026-12-25T00:25:47.6207733Z ##[group]Run actions/checkout@v4
+2026-12-25T00:25:47.6208200Z with:
+2026-12-25T00:25:47.6208513Z   ref: 17a1b0c90b76400770b9f1cc79a703377decc593
+2026-12-25T00:25:47.6208896Z   repository: abvhiael/420-integrated-v0.1
+2026-12-25T00:25:47.6213117Z   token: ***
+2026-12-25T00:25:47.6213375Z   ssh-strict: true
+2026-12-25T00:25:47.6213749Z   ssh-user: git
+2026-12-25T00:25:47.6214042Z   persist-credentials: true
+2026-12-25T00:25:47.6215372Z   clean: true
+2026-12-25T00:25:47.6216936Z   sparse-checkout-cone-mode: true
+2026-12-25T00:25:47.6217250Z   fetch-depth: 1
+2026-12-25T00:25:47.6217533Z   fetch-tags: false
+2026-12-25T00:25:47.6218352Z   show-progress: true
+2026-12-25T00:25:47.6218889Z   lfs: false
+2026-12-25T00:25:47.6219140Z   submodules: false
+2026-12-25T00:25:47.6219416Z   set-safe-directory: true
+2026-12-25T00:25:47.6219724Z   allow-unsafe-pr-checkout: false
+2026-12-25T00:25:47.6220118Z ##[endgroup]
+2026-12-25T00:25:47.8301121Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-25T00:25:47.8302840Z ##[group]Getting Git version info
+2026-12-25T00:25:47.8303418Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T00:25:47.8304593Z [command]/usr/bin/git version
+2026-12-25T00:25:47.8390097Z git version 2.56.1
+2026-12-25T00:25:47.8407338Z ##[endgroup]
+2026-12-25T00:25:47.8440597Z Temporarily overriding HOME='/home/runner/work/_temp/b109647f-0a01-44eb-a21b-bae199fab6c1' before making global git config changes
+2026-12-25T00:25:47.8456162Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T00:25:47.8457518Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T00:25:47.8498287Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-25T00:25:47.8502700Z ##[group]Initializing the repository
+2026-12-25T00:25:47.8507391Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T00:25:47.8625389Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-25T00:25:47.8626109Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-25T00:25:47.8626684Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-25T00:25:47.8627138Z hint: call:
+2026-12-25T00:25:47.8627386Z hint:
+2026-12-25T00:25:47.8627825Z hint: 	git config --global init.defaultBranch <name>
+2026-12-25T00:25:47.8628352Z hint:
+2026-12-25T00:25:47.8629035Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-25T00:25:47.8629756Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-25T00:25:47.8630199Z hint:
+2026-12-25T00:25:47.8630454Z hint: 	git branch -m <name>
+2026-12-25T00:25:47.8630746Z hint:
+2026-12-25T00:25:47.8631131Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-25T00:25:47.8638602Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-25T00:25:47.8651043Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T00:25:47.8712102Z ##[endgroup]
+2026-12-25T00:25:47.8712898Z ##[group]Disabling automatic garbage collection
+2026-12-25T00:25:47.8719608Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-25T00:25:47.8768489Z ##[endgroup]
+2026-12-25T00:25:47.8769523Z ##[group]Setting up auth
+2026-12-25T00:25:47.8786906Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T00:25:47.8832583Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T00:25:47.9268548Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T00:25:47.9310557Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T00:25:47.9526096Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T00:25:47.9567745Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T00:25:47.9782283Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-25T00:25:47.9830358Z ##[endgroup]
+2026-12-25T00:25:47.9831018Z ##[group]Fetching the repository
+2026-12-25T00:25:47.9840577Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 17a1b0c90b76400770b9f1cc79a703377decc593
+2026-12-25T00:26:33.3810138Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-25T00:26:33.3814705Z  * branch              17a1b0c90b76400770b9f1cc79a703377decc593 -> FETCH_HEAD
+2026-12-25T00:26:33.3816064Z ##[endgroup]
+2026-12-25T00:26:33.3816417Z ##[group]Determining the checkout info
+2026-12-25T00:26:33.3816803Z ##[endgroup]
+2026-12-25T00:26:33.3820880Z [command]/usr/bin/git sparse-checkout disable
+2026-12-25T00:26:33.3881992Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-25T00:26:33.3934568Z ##[group]Checking out the ref
+2026-12-25T00:26:33.3950483Z [command]/usr/bin/git checkout --progress --force 17a1b0c90b76400770b9f1cc79a703377decc593
+2026-12-25T00:26:34.4290461Z Updating files:  14% (3273/22229)
+2026-12-25T00:26:34.4579207Z Updating files:  15% (3335/22229)
+2026-12-25T00:26:34.4936864Z Updating files:  16% (3557/22229)
+2026-12-25T00:26:34.5046723Z Updating files:  17% (3779/22229)
+2026-12-25T00:26:34.5150996Z Updating files:  18% (4002/22229)
+2026-12-25T00:26:34.5996628Z Updating files:  19% (4224/22229)
+2026-12-25T00:26:35.0099046Z Updating files:  20% (4446/22229)
+2026-12-25T00:26:35.1220716Z Updating files:  21% (4669/22229)
+2026-12-25T00:26:35.3885705Z Updating files:  22% (4891/22229)
+2026-12-25T00:26:35.4440806Z Updating files:  23% (5113/22229)
+2026-12-25T00:26:35.4471937Z Updating files:  23% (5253/22229)
+2026-12-25T00:26:35.4537379Z Updating files:  24% (5335/22229)
+2026-12-25T00:26:35.4611958Z Updating files:  25% (5558/22229)
+2026-12-25T00:26:35.4845377Z Updating files:  26% (5780/22229)
+2026-12-25T00:26:35.4956139Z Updating files:  27% (6002/22229)
+2026-12-25T00:26:35.5044215Z Updating files:  28% (6225/22229)
+2026-12-25T00:26:35.5151413Z Updating files:  29% (6447/22229)
+2026-12-25T00:26:35.5245736Z Updating files:  30% (6669/22229)
+2026-12-25T00:26:35.5338651Z Updating files:  31% (6891/22229)
+2026-12-25T00:26:35.5415225Z Updating files:  32% (7114/22229)
+2026-12-25T00:26:35.5518131Z Updating files:  33% (7336/22229)
+2026-12-25T00:26:35.5635449Z Updating files:  34% (7558/22229)
+2026-12-25T00:26:35.6028357Z Updating files:  35% (7781/22229)
+2026-12-25T00:26:35.6139284Z Updating files:  36% (8003/22229)
+2026-12-25T00:26:35.6255849Z Updating files:  37% (8225/22229)
+2026-12-25T00:26:35.6660027Z Updating files:  38% (8448/22229)
+2026-12-25T00:26:35.6788597Z Updating files:  39% (8670/22229)
+2026-12-25T00:26:35.6892438Z Updating files:  40% (8892/22229)
+2026-12-25T00:26:35.7008347Z Updating files:  41% (9114/22229)
+2026-12-25T00:26:35.7078488Z Updating files:  42% (9337/22229)
+2026-12-25T00:26:35.7157418Z Updating files:  43% (9559/22229)
+2026-12-25T00:26:35.7287770Z Updating files:  44% (9781/22229)
+2026-12-25T00:26:36.1239597Z Updating files:  45% (10004/22229)
+2026-12-25T00:26:36.5103165Z Updating files:  46% (10226/22229)
+2026-12-25T00:26:36.5128149Z Updating files:  46% (10440/22229)
+2026-12-25T00:26:36.5356882Z Updating files:  47% (10448/22229)
+2026-12-25T00:26:36.5482391Z Updating files:  48% (10670/22229)
+2026-12-25T00:26:36.5580422Z Updating files:  49% (10893/22229)
+2026-12-25T00:26:36.6223357Z Updating files:  50% (11115/22229)
+2026-12-25T00:26:36.6356083Z Updating files:  51% (11337/22229)
+2026-12-25T00:26:36.6429604Z Updating files:  52% (11560/22229)
+2026-12-25T00:26:36.6548727Z Updating files:  53% (11782/22229)
+2026-12-25T00:26:36.6673302Z Updating files:  54% (12004/22229)
+2026-12-25T00:26:36.6805730Z Updating files:  55% (12226/22229)
+2026-12-25T00:26:36.6904443Z Updating files:  56% (12449/22229)
+2026-12-25T00:26:36.7020982Z Updating files:  57% (12671/22229)
+2026-12-25T00:26:36.7182394Z Updating files:  58% (12893/22229)
+2026-12-25T00:26:36.7312231Z Updating files:  59% (13116/22229)
+2026-12-25T00:26:36.7427939Z Updating files:  60% (13338/22229)
+2026-12-25T00:26:37.2362291Z Updating files:  61% (13560/22229)
+2026-12-25T00:26:37.2456695Z Updating files:  62% (13782/22229)
+2026-12-25T00:26:37.2810158Z Updating files:  63% (14005/22229)
+2026-12-25T00:26:37.2943158Z Updating files:  64% (14227/22229)
+2026-12-25T00:26:37.3325544Z Updating files:  65% (14449/22229)
+2026-12-25T00:26:37.3497126Z Updating files:  66% (14672/22229)
+2026-12-25T00:26:37.3584932Z Updating files:  67% (14894/22229)
+2026-12-25T00:26:37.3674188Z Updating files:  68% (15116/22229)
+2026-12-25T00:26:37.3767402Z Updating files:  69% (15339/22229)
+2026-12-25T00:26:37.3918110Z Updating files:  70% (15561/22229)
+2026-12-25T00:26:37.4023484Z Updating files:  71% (15783/22229)
+2026-12-25T00:26:37.4121355Z Updating files:  72% (16005/22229)
+2026-12-25T00:26:37.4178734Z Updating files:  73% (16228/22229)
+2026-12-25T00:26:37.4744571Z Updating files:  73% (16238/22229)
+2026-12-25T00:26:37.5006680Z Updating files:  74% (16450/22229)
+2026-12-25T00:26:37.5616160Z Updating files:  75% (16672/22229)
+2026-12-25T00:26:37.5785802Z Updating files:  76% (16895/22229)
+2026-12-25T00:26:37.6308605Z Updating files:  77% (17117/22229)
+2026-12-25T00:26:37.7707537Z Updating files:  78% (17339/22229)
+2026-12-25T00:26:37.7796061Z Updating files:  79% (17561/22229)
+2026-12-25T00:26:37.7890260Z Updating files:  80% (17784/22229)
+2026-12-25T00:26:37.8630268Z Updating files:  81% (18006/22229)
+2026-12-25T00:26:37.8730324Z Updating files:  82% (18228/22229)
+2026-12-25T00:26:37.8825719Z Updating files:  83% (18451/22229)
+2026-12-25T00:26:37.8931831Z Updating files:  84% (18673/22229)
+2026-12-25T00:26:37.9034095Z Updating files:  85% (18895/22229)
+2026-12-25T00:26:37.9127606Z Updating files:  86% (19117/22229)
+2026-12-25T00:26:37.9219607Z Updating files:  87% (19340/22229)
+2026-12-25T00:26:37.9324708Z Updating files:  88% (19562/22229)
+2026-12-25T00:26:37.9425246Z Updating files:  89% (19784/22229)
+2026-12-25T00:26:37.9576166Z Updating files:  90% (20007/22229)
+2026-12-25T00:26:37.9673014Z Updating files:  91% (20229/22229)
+2026-12-25T00:26:37.9773329Z Updating files:  92% (20451/22229)
+2026-12-25T00:26:38.0016522Z Updating files:  93% (20673/22229)
+2026-12-25T00:26:38.0166431Z Updating files:  94% (20896/22229)
+2026-12-25T00:26:38.0309973Z Updating files:  95% (21118/22229)
+2026-12-25T00:26:38.0397501Z Updating files:  96% (21340/22229)
+2026-12-25T00:26:38.0501497Z Updating files:  97% (21563/22229)
+2026-12-25T00:26:38.0842525Z Updating files:  98% (21785/22229)
+2026-12-25T00:26:38.1111306Z Updating files:  99% (22007/22229)
+2026-12-25T00:26:38.1111906Z Updating files: 100% (22229/22229)
+2026-12-25T00:26:38.1112551Z Updating files: 100% (22229/22229), done.
+2026-12-25T00:26:38.1736684Z Note: switching to '17a1b0c90b76400770b9f1cc79a703377decc593'.
+2026-12-25T00:26:38.1737261Z 
+2026-12-25T00:26:38.1737858Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-25T00:26:38.1738325Z changes and commit them, and you can discard any commits you make in this
+2026-12-25T00:26:38.1804558Z state without impacting any branches by switching back to a branch.
+2026-12-25T00:26:38.1804823Z 
+2026-12-25T00:26:38.1804990Z If you want to create a new branch to retain commits you create, you may
+2026-12-25T00:26:38.1805391Z do so (now or later) by using -c with the switch command. Example:
+2026-12-25T00:26:38.1805619Z 
+2026-12-25T00:26:38.1805723Z   git switch -c <new-branch-name>
+2026-12-25T00:26:38.1805906Z 
+2026-12-25T00:26:38.1806000Z Or undo this operation with:
+2026-12-25T00:26:38.2529654Z 
+2026-12-25T00:26:38.2530340Z   git switch -
+2026-12-25T00:26:38.2530530Z 
+2026-12-25T00:26:38.2530764Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-25T00:26:38.2531066Z 
+2026-12-25T00:26:38.2531374Z HEAD is now at 17a1b0c9 HSM-R05: repair scoped qualification syntax, migration regression and runner compatibility
+2026-12-25T00:26:38.2533286Z ##[endgroup]
+2026-12-25T00:26:38.2534080Z [command]/usr/bin/git log -1 --format=%H
+2026-12-25T00:26:38.2534347Z 17a1b0c90b76400770b9f1cc79a703377decc593
+2026-12-25T00:26:38.3957747Z ##[group]Run actions/setup-node@v4
+2026-12-25T00:26:38.3957931Z with:
+2026-12-25T00:26:38.3958060Z   node-version: 24
+2026-12-25T00:26:38.3958198Z   always-auth: false
+2026-12-25T00:26:38.3958334Z   check-latest: false
+2026-12-25T00:26:38.3959715Z   token: ***
+2026-12-25T00:26:38.3959840Z ##[endgroup]
+2026-12-25T00:26:38.5039279Z (node:2055) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T00:26:38.5040031Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T00:26:38.5040472Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-25T00:26:38.5041073Z ##[group]Environment details
+2026-12-25T00:26:38.8448959Z node: v24.22.3
+2026-12-25T00:26:38.8449233Z npm: 11.19.1
+2026-12-25T00:26:38.8449416Z yarn: 1.22.22
+2026-12-25T00:26:38.8450976Z ##[endgroup]
+2026-12-25T00:26:38.8649928Z ##[group]Run npm ci --prefix commerce
+2026-12-25T00:26:38.8650248Z [36;1mnpm ci --prefix commerce[0m
+2026-12-25T00:26:38.8708873Z shell: /usr/bin/bash -e {0}
+2026-12-25T00:26:38.8709052Z ##[endgroup]
+2026-12-25T00:26:40.5329659Z 
+2026-12-25T00:26:40.5337062Z added 95 packages, and audited 96 packages in 2s
+2026-12-25T00:26:40.5337412Z 
+2026-12-25T00:26:40.5337642Z 24 packages are looking for funding
+2026-12-25T00:26:40.5337940Z   run `npm fund` for details
+2026-12-25T00:26:40.5338703Z 
+2026-12-25T00:26:40.5338920Z found 0 vulnerabilities
+2026-12-25T00:26:40.5833477Z ##[group]Run set -euo pipefail
+2026-12-25T00:26:40.5834121Z [36;1mset -euo pipefail[0m
+2026-12-25T00:26:40.5834295Z [36;1mmkdir -p artifacts/hsm-r05-service[0m
+2026-12-25T00:26:40.5834554Z [36;1mgit rev-parse HEAD > artifacts/hsm-r05-service/qualified-candidate.txt[0m
+2026-12-25T00:26:40.5834779Z [36;1m{[0m
+2026-12-25T00:26:40.5834921Z [36;1m  test "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-25T00:26:40.5835114Z [36;1m  npm run check --prefix commerce[0m
+2026-12-25T00:26:40.5835283Z [36;1m  npm run lint --prefix commerce[0m
+2026-12-25T00:26:40.5835441Z [36;1m  cd commerce[0m
+2026-12-25T00:26:40.5835908Z [36;1m  node --test test/hsm-r05-refund.test.mjs test/com6a-refund.test.mjs test/com6-merchant-operations.test.mjs test/service.test.mjs test/com7-persistence-load.test.mjs test/com7-security-ops.test.mjs[0m
+2026-12-25T00:26:40.5836506Z [36;1m  node --test --test-name-pattern='HSM-R02 verifies optional RefundManager' test/authority.test.mjs[0m
+2026-12-25T00:26:40.5836876Z [36;1m} 2>&1 | tee artifacts/hsm-r05-service/qualification.log[0m
+2026-12-25T00:26:40.5874636Z shell: /usr/bin/bash -e {0}
+2026-12-25T00:26:40.5874793Z ##[endgroup]
+2026-12-25T00:26:40.6634165Z 
+2026-12-25T00:26:40.6634911Z > @420/commerce-service@0.1.0 check
+2026-12-25T00:26:40.6635719Z > node --check src/database.mjs && node --check src/security.mjs && node --check src/authority.mjs && node --check src/projection.mjs && node --check src/service.mjs && node --check src/http.mjs && node --check src/worker.mjs && node --check src/server.mjs
+2026-12-25T00:26:40.6636235Z 
+2026-12-25T00:26:40.8940474Z 
+2026-12-25T00:26:40.8941347Z > @420/commerce-service@0.1.0 lint
+2026-12-25T00:26:40.8941623Z > eslint src
+2026-12-25T00:26:40.8941706Z 
+2026-12-25T00:26:44.5406466Z ✔ COM-6 tenant owner can view canonical nonfinancial order projections, but buyer and spoofed merchant cannot (959.560177ms)
+2026-12-25T00:26:44.5415009Z ✔ COM-6 dashboard shows no synthetic settlement or refund on pending order (909.915788ms)
+2026-12-25T00:26:44.5416104Z ✔ COM-6 refund and dispute handoff never mutates Pay, Market, receipt, order or balances (267.297195ms)
+2026-12-25T00:26:44.5417423Z ✔ COM-6 optional identity, names, notifications and external analytics fail closed, without pretending verified credential (161.512777ms)
+2026-12-25T00:26:44.5418416Z ✔ COM-6E aggregates more than 100 attempts without silent preview truncation (282.345792ms)
+2026-12-25T00:26:44.5419243Z ✔ COM-6E fails closed if finalized RPC snapshot changes during aggregation (21.129658ms)
+2026-12-25T00:26:44.5420066Z ✔ COM-6E reconciles partial Pay refunds and rejects impossible refund amounts (44.504747ms)
+2026-12-25T00:26:44.5420862Z ✔ COM-6E rejects invalid page boundaries and other merchant access (15.491474ms)
+2026-12-25T00:26:44.5421598Z ✔ COM-6E supports page offsets beyond five thousand attempts (229.600053ms)
+2026-12-25T00:26:44.5732203Z ✔ COM-6A Pay accounting allows exact remaining refund but does not authorize transfer (1.089855ms)
+2026-12-25T00:26:44.5733399Z ✔ COM-6A rejects duplicate/excessive/zero/overflow/cross-asset/cross-payer/unsettled and accounting corruption (1.042103ms)
+2026-12-25T00:26:44.5734618Z ✔ COM-6A proposal is pure and cannot itself change canonical Pay refunded amount (0.416859ms)
+2026-12-25T00:26:44.5735489Z ✔ COM-7 persisted nonce consumption is exclusive across connections and survives reopen (713.444676ms)
+2026-12-25T00:26:44.5742081Z ✔ COM-7 persistent replay and failed transaction recovery retain checkpoint and outbox (962.40889ms)
+2026-12-25T00:26:44.5743172Z ✔ COM-7 bounded HTTP load preserves health, enforces rate cap and recovers next window (450.966857ms)
+2026-12-25T00:26:44.5744747Z ℹ {"requests":256,"concurrency":16,"elapsedMs":172.7762630000002,"p95Ms":33.79484500000035,"accepted":120,"limited":136,"scope":"local HTTP and persistent SQLite; no production capacity claim"}
+2026-12-25T00:26:44.5745863Z ✔ COM-7 checkout retry burst is idempotent and cannot reserve SQL stock (979.295479ms)
+2026-12-25T00:26:44.5747528Z ✔ COM-7 rotated controller loses read and refund privileges without cached authorization (760.979907ms)
+2026-12-25T00:26:44.5748559Z ✔ COM-7 canonical RPC outage halts sensitive operations without marking payment as completed (117.442768ms)
+2026-12-25T00:26:44.5749642Z ✔ HSM-R05 same durable request ID supports merchant and independently authorized governance path (112.876248ms)
+2026-12-25T00:26:44.5750663Z ✔ HSM-R05 delivered request budget is reclaimed durably and a duplicate full refund cannot create a new ID (34.881506ms)
+2026-12-25T00:26:44.5751785Z ✔ HSM-R05 concurrent duplicate and distinct requests cannot overbook remaining local budget (49.242216ms)
+2026-12-25T00:26:44.5752617Z ✔ HSM-R05 tip-inclusive analytics preserves unknown and authorization-only delivery (21.389479ms)
+2026-12-25T00:26:44.5753745Z ✔ HSM-R05 completed order can receive a full tip-inclusive refund without requesting Market reopening (26.175737ms)
+2026-12-25T00:26:44.5754733Z ✔ HSM-R05 record-only authorization is not delivered, cannot be reissued using the same ID (24.134546ms)
+2026-12-25T00:26:44.5755773Z ✔ HSM-R05 exact proof must match delivery, recipient and finalized block; stale observation rejected (42.081011ms)
+2026-12-25T00:26:44.5808821Z ✔ transactional schema migrates once, survives restart and rolls back all rows on failure (32.641706ms)
+2026-12-25T00:26:44.5809853Z ✔ merchant binding and unique slugs fail closed; fresh controller and active state checked on writes (16.955288ms)
+2026-12-25T00:26:44.5810677Z ✔ tenant IDOR and unknown financial fields cannot cross scope or redirect payout (22.674833ms)
+2026-12-25T00:26:44.5811477Z ✔ delegates have narrow, expiring and controller-bound rights; cannot publish or read PII (42.42884ms)
+2026-12-25T00:26:44.5812291Z ✔ optimistic version race permits one update and rejects stale writers without lost data (19.659439ms)
+2026-12-25T00:26:44.5813122Z ✔ draft/published catalogue, committed metadata and fresh listing revision are distinct (19.957107ms)
+2026-12-25T00:26:44.5820910Z ✔ categories enforce tenant ancestry, global taxonomy separation and bounded tree (24.595653ms)
+2026-12-25T00:26:44.5821493Z ✔ approved global taxonomy remains separate from merchant menus and cannot delete a referenced taxonomy (19.094025ms)
+2026-12-25T00:26:44.5822006Z ✔ fresh inventory API reports Market counts without creating a Commerce reservation (37.002365ms)
+2026-12-25T00:26:44.5822808Z ✔ variants map distinct canonical listings, never share or invent finite stock (28.949107ms)
+2026-12-25T00:26:44.5824107Z ✔ cart and checkout are noncustodial, revision pinned, durable and idempotent (35.757558ms)
+2026-12-25T00:26:44.5825017Z ✔ concurrent identical prepares return one attempt; underscore idempotency keys have literal scope (23.043555ms)
+2026-12-25T00:26:44.5825971Z ✔ checkout rejects canonical revision mismatch before any payment or order claim (14.866019ms)
+2026-12-25T00:26:44.5826738Z ✔ checkout rejects canonical stock mismatch before any payment or order claim (12.456088ms)
+2026-12-25T00:26:44.5827509Z ✔ checkout rejects canonical policy mismatch before any payment or order claim (13.484209ms)
+2026-12-25T00:26:44.5828240Z ✔ checkout rejects canonical adapter mismatch before any payment or order claim (12.201159ms)
+2026-12-25T00:26:44.5828939Z ✔ checkout rejects canonical reporter mismatch before any payment or order claim (14.075747ms)
+2026-12-25T00:26:44.5829665Z ✔ checkout rejects canonical expiry mismatch before any payment or order claim (12.096314ms)
+2026-12-25T00:26:44.5830386Z ✔ checkout rejects canonical seller mismatch before any payment or order claim (12.781765ms)
+2026-12-25T00:26:44.5831062Z ✔ checkout rejects canonical auction mismatch before any payment or order claim (12.781463ms)
+2026-12-25T00:26:44.5831867Z ✔ multi-line cart prepares distinct canonical Market orders without a synthetic aggregate (14.500569ms)
+2026-12-25T00:26:44.5832703Z ✔ reservation failure, included payment, forged receipt and unrelated order never produce paid (14.999947ms)
+2026-12-25T00:26:44.5834261Z ✔ private delivery encrypted, purpose-scoped, audited and physically purged on retention (49.423085ms)
+2026-12-25T00:26:44.5834975Z ✔ unknown ancestry halt blocks all merchant and checkout sensitive writes (33.604794ms)
+2026-12-25T00:26:44.5835834Z ✔ HSM-R04 settled-but-unreported payment disables a second checkout and provides zero-value recovery intent (25.38988ms)
+2026-12-25T00:26:44.5836402Z ℹ tests 50
+2026-12-25T00:26:44.5836595Z ℹ suites 0
+2026-12-25T00:26:44.5836821Z ℹ pass 50
+2026-12-25T00:26:44.5837038Z ℹ fail 0
+2026-12-25T00:26:44.5837312Z ℹ cancelled 0
+2026-12-25T00:26:44.5837518Z ℹ skipped 0
+2026-12-25T00:26:44.5837718Z ℹ todo 0
+2026-12-25T00:26:44.5837983Z ℹ duration_ms 3226.156867
+2026-12-25T00:26:44.8264806Z ✔ HSM-R02 verifies optional RefundManager active component and exact payment registry before exposing evidence (32.114469ms)
+2026-12-25T00:26:44.8459174Z ℹ tests 1
+2026-12-25T00:26:44.8459649Z ℹ suites 0
+2026-12-25T00:26:44.8459853Z ℹ pass 1
+2026-12-25T00:26:44.8461500Z ℹ fail 0
+2026-12-25T00:26:44.8461778Z ℹ cancelled 0
+2026-12-25T00:26:44.8462021Z ℹ skipped 0
+2026-12-25T00:26:44.8462222Z ℹ todo 0
+2026-12-25T00:26:44.8462456Z ℹ duration_ms 234.254867
+2026-12-25T00:26:44.8577328Z ##[group]Run actions/upload-artifact@v4
+2026-12-25T00:26:44.8577498Z with:
+2026-12-25T00:26:44.8577668Z   name: hsm-r05-service-17a1b0c90b76400770b9f1cc79a703377decc593
+2026-12-25T00:26:44.8577877Z   path: artifacts/hsm-r05-service
+2026-12-25T00:26:44.8578033Z   if-no-files-found: warn
+2026-12-25T00:26:44.8578168Z   compression-level: 6
+2026-12-25T00:26:44.8578293Z   overwrite: false
+2026-12-25T00:26:44.8578419Z   include-hidden-files: false
+2026-12-25T00:26:44.8578563Z ##[endgroup]
+2026-12-25T00:26:44.9758711Z (node:2302) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T00:26:44.9759210Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T00:26:44.9807229Z With the provided path, there will be 2 files uploaded
+2026-12-25T00:26:44.9811894Z Artifact name is valid!
+2026-12-25T00:26:44.9818088Z Root directory input is valid!
+2026-12-25T00:26:45.2014693Z Beginning upload of artifact content to blob storage
+2026-12-25T00:26:45.2223345Z (node:2302) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-25T00:26:45.2546786Z Uploaded bytes 2874
+2026-12-25T00:26:45.2697632Z Finished uploading artifact content to blob storage!
+2026-12-25T00:26:45.2698335Z SHA256 digest of uploaded artifact zip is 02b150baf859ff0480a1746997dac3fa5409a3f7d49a83651f17c59648d28a5e
+2026-12-25T00:26:45.2699643Z Finalizing artifact upload
+2026-12-25T00:26:45.5920905Z Artifact hsm-r05-service-17a1b0c90b76400770b9f1cc79a703377decc593.zip successfully finalized. Artifact ID 17812640321
+2026-12-25T00:26:45.5921915Z Artifact hsm-r05-service-17a1b0c90b76400770b9f1cc79a703377decc593 has been successfully uploaded! Final size is 2874 bytes. Artifact ID is 17812640321
+2026-12-25T00:26:45.5926424Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51693745060/artifacts/17812640321
+2026-12-25T00:26:45.6133006Z Post job cleanup.
+2026-12-25T00:26:45.6992081Z (node:2315) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-25T00:26:45.6992636Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-25T00:26:45.7192273Z Post job cleanup.
+2026-12-25T00:26:45.7861657Z [command]/usr/bin/git version
+2026-12-25T00:26:45.7897705Z git version 2.56.1
+2026-12-25T00:26:45.7925857Z Temporarily overriding HOME='/home/runner/work/_temp/68627d1c-5b44-4bf8-9c1c-3a732a03a898' before making global git config changes
+2026-12-25T00:26:45.7926360Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T00:26:45.7929971Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-25T00:26:45.7972644Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T00:26:45.8032399Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T00:26:45.8295265Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T00:26:45.8315958Z http.https://github.com/.extraheader
+2026-12-25T00:26:45.8326550Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T00:26:45.8368838Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T00:26:45.8618530Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T00:26:45.8665896Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T00:26:45.9029895Z Cleaning up orphan processes
+2026-12-25T00:26:45.9316172Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,28 @@
+name: BongGoggles games catalogue housekeeping
+on:
+  push:
+    branches: [fix/bg-games-catalogue-housekeeping]
+    paths: ['.github/workflows/bg-games-catalogue-housekeeping.yml']
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check affected catalogue and room modules
+        run: |
+          node --check core/classics.js
+          node --check core/games-ui.js
+          node --check core/classic-rooms.js
+          node --check scripts/classics-release-gate.mjs
+      - name: Qualify catalogue grouping, retired entries, routes, logos and room options only
+        run: |
+          node --test --test-name-pattern='exact active 24-game order|public /games lists|preserves /classics|Catalogue housekeeping|Main Classics use their own|active catalogue and legacy strict seat limits|room list renders public/private creation|seeded property probes' test/classics-menu.test.js test/classic-rooms.test.js test/classics-release-qualification.test.js

@@ -9,6 +9,9 @@ DOC_PIN="f905cdd188c816cb21c2cf44e340cfe6a993f850"
 DOC_PREFIX="https://github.com/abvhiael/420-integrated-v0.1/blob/f905cdd188c816cb21c2cf44e340cfe6a993f850/"
 SB_DESCRIPTOR="contracts/src/shutterbud/ShutterBudApplication420.sol"
 SB_BLOB="a66b001c44fb535bf5e914541897350cb6555b32"
+DOC_LINKS.update({"docs/games/classics/SP-10-PRODUCTION.md":["qualification/sp10/corrective/PUBLIC.json"],"docs/shutterbud/SHUTTERBUD-ACCEPTANCE-REGISTER.md":["qualification/sb17/inventory.json"]})
+DOC_NEW_PIN="43d55aa42f595ba743a4a8061cde0ef1ff085d76"
+DOC_NEW_TARGETS=["qualification/sp10/corrective/PUBLIC.json","qualification/sb17/inventory.json"]
 ALLOWED.update(DOC_LINKS)
 ROOT=pathlib.Path('qualification/hsm-r05')
 def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
@@ -27,15 +30,17 @@ assert git('rev-parse',anchor+':'+SB_DESCRIPTOR)==SB_BLOB
 assert git('rev-parse',head+':'+SB_DESCRIPTOR)==SB_BLOB
 git('diff','--exit-code',CANDIDATE,head,'--','commerce','contracts','packages/420-sdk','scripts/commerce',':(exclude)scripts/commerce/verify-hsm-r05-closeout.py',':(exclude)'+SB_DESCRIPTOR)
 assert set(DOC_LINKS)<=changes
-assert sum(map(len,DOC_LINKS.values()))==18
+assert sum(map(len,DOC_LINKS.values()))==20
 for p,targets in DOC_LINKS.items():
     expected=subprocess.check_output(['git','show',anchor+':'+p],text=True)
     relative='../'*p.count('/')
     for t in targets:
-        assert git('cat-file','-t',DOC_PIN+':'+t)=='blob',t
+        pin=DOC_NEW_PIN if t in DOC_NEW_TARGETS else DOC_PIN
+        prefix=DOC_PREFIX.replace(DOC_PIN,pin)
+        assert git('cat-file','-t',pin+':'+t)=='blob',t
         old=']('+relative+t+')'
         assert expected.count(old)==1,(p,t)
-        expected=expected.replace(old,']('+DOC_PREFIX+t+')')
+        expected=expected.replace(old,']('+prefix+t+')')
     assert pathlib.Path(p).read_text()==expected,p
 
 for name,jobs in OWNERS.items():

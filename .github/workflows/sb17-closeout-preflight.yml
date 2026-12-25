@@ -1,4 +1,4 @@
-name: SB-17 corrective exact closeout preflight
+name: SB-17 final corrective closeout preflight
 on:
   push:
     branches: ['feature/shutterbud-sb17']
@@ -18,6 +18,15 @@ jobs:
         run: |
           python3 scripts/qualification-policy/test_trigger_isolation.py -v
           python3 scripts/qualification-policy/verify-trigger-isolation.py "$(git rev-parse origin/main)"
+          PYTHONPATH=scripts/qualification-policy python3 - <<'PY'
+          from sb17_closeout_scope import unrelated_artwork
+          assert unrelated_artwork(["bong-goggles/web/assets/games/500/500-wallpaper.png"])
+          assert unrelated_artwork(["bong-goggles/web/assets/games/500/500-logo.png","bong-goggles/web/assets/games/500/a"])
+          assert not unrelated_artwork(["services/shutterbud/account.go"])
+          assert not unrelated_artwork(["bong-goggles/web/assets/games/500/runtime.js"])
+          assert not unrelated_artwork([".github/workflows/420indexer.yml"])
+          print("PASS: narrow unrelated artwork classification and rejection of executable changes")
+          PY
           python3 scripts/qualification-policy/sb17_closeout_scope.py require "$(git rev-parse origin/main)" "$(git rev-parse HEAD)"
       - name: Determine exact merge delta, dependency drift and potentially triggered workflows
         run: |

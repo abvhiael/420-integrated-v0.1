@@ -53,13 +53,30 @@ def wire(source):
         out+=title+"    needs: ["+", ".join(deps+["sb17-scope"])+"]\n    if: "+cond+"\n"+job
     return header+"\njobs:\n"+out
 
+def unrelated_artwork(paths):
+    # Only the already reconciled 500 asset directory, and only inert art files.
+    # The historical placeholder "a" was present before the original closeout.
+    prefix="bong-goggles/web/assets/games/500/"
+    return all(p.startswith(prefix) and (p==prefix+"a" or pathlib.PurePosixPath(p).suffix.lower() in {".png",".jpg",".jpeg",".webp",".gif",".avif"}) for p in paths)
+
+def delta(base,head):
+    return set(git("diff","--no-renames","--name-only",base,head).splitlines())
+
 def verify(base,head):
-    assert base==BASE, "main anchor moved"
-    assert git("merge-base",base,head)==base
+    assert git("merge-base",BASE,base)==BASE, "main history changed"
+    drift=delta("f9eee3688fcd9398a199706fe0d9154ab2ee37b0",base)
+    assert unrelated_artwork(drift), ("main has relevant changes",sorted(drift))
     assert git("merge-base",ANCHOR,head)==ANCHOR
-    original=set(git("diff","--name-only","f9eee3688fcd9398a199706fe0d9154ab2ee37b0",ANCHOR).splitlines())
-    assert git("diff","--name-only","f9eee3688fcd9398a199706fe0d9154ab2ee37b0",base).splitlines()==["bong-goggles/web/assets/games/500/500-logo.png","bong-goggles/web/assets/games/500/a"]
-    changed=set(git("diff","--name-only",base,head).splitlines())
+    common=git("merge-base",base,head)
+    assert git("merge-base",BASE,common)==BASE
+    # Do not introduce unrelated artwork changes onto the feature branch.
+    # The clean merge tree must preserve every current main asset byte.
+    assert not delta(common,head).intersection(drift), "overlapping main artwork changes"
+    merged=git("merge-tree","--write-tree",base,head)
+    assert not delta(base,merged).intersection(drift), "main artwork not preserved"
+    original=delta("f9eee3688fcd9398a199706fe0d9154ab2ee37b0",ANCHOR)
+    changed=delta(base,merged)
+    print("Reconciled unrelated main artwork:", sorted(drift))
     extra={
       "scripts/qualification-policy/sb17_closeout_scope.py",
       ".github/workflows/sb17-closeout-scope.yml",
@@ -74,9 +91,9 @@ def verify(base,head):
           "docs/shutterbud/SB-17-ECOSYSTEM.md","docs/shutterbud/SHUTTERBUD-ACCEPTANCE-REGISTER.md","docs/shutterbud/SHUTTERBUD-ROADMAP.md"}
     assert all(p in original or administrative(p) for p in changed),sorted(changed-original)
     for p in original:
-        if not administrative(p):assert blob(ANCHOR,p)==blob(head,p),p
+        if not administrative(p):assert blob(ANCHOR,p)==blob(merged,p),p
     for p in OWNERS:
-        assert blob(head,p).decode()==wire(blob(base,p).decode()),p
+        assert blob(merged,p).decode()==wire(blob(base,p).decode()),p
     root="qualification/sb17/"
     specs={"inventory.json":9,"supplemental-inventory.json":5,"integrated-inventory.json":3}
     for inventory,count in specs.items():

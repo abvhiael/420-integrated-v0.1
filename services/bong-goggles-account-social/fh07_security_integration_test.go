@@ -20,7 +20,7 @@ func TestFH07AuthenticatedAdversarialConcurrency(t *testing.T){
  third:=bc05Login(t,h,broker,extraThird,"198.51.100.212");fourth:=bc05Login(t,h,broker,fhFourth,"198.51.100.213");outsider:=bc05Login(t,h,broker,fhOutsider,"198.51.100.214")
  cookies:=[]*http.Cookie{host,peer,third,fourth};ids:=[]string{memberA,memberB,extraThird,fhFourth};a:=fh05Service(t,store,h);ctx:=context.Background()
  r:=fh05Public(t,store,h,cookies,15,false,ids,outsider);m:=bc06Start(t,h,host,r.ID);seat:=*m.TurnSeat;base:="/v1/classic-sessions/"+m.ID;path:=base+"/action"
- check:=func(method,path,raw string,c *http.Cookie,want int){t.Helper();w:=request(h,method,path,raw,c);if w.Code!=want{t.Fatalf("%s %s got %d want %d: %s",method,path,w.Code,want,w.Body.String())}}
+ check:=func(method,path,raw string,c *http.Cookie,want int){t.Helper();var w *httptest.ResponseRecorder;if c==nil{w=request(h,method,path,raw)}else{w=request(h,method,path,raw,c)};if w.Code!=want{t.Fatalf("%s %s got %d want %d: %s",method,path,w.Code,want,w.Body.String())}}
  rawState:=func()fh.State{t.Helper();var raw json.RawMessage;if e:=store.DB.QueryRow("SELECT engine_state FROM bg_account_social.classic_sessions WHERE id=$1",m.ID).Scan(&raw);e!=nil{t.Fatal(e)};f,e:=a.decode(raw);if e!=nil{t.Fatal(e)};x,e:=fhRestore(f);if e!=nil{t.Fatal(e)};return x.Snapshot()}
  s:=rawState()
  for i,c:=range cookies{w:=request(h,"GET",base,"",c);if w.Code!=200{t.Fatal(w.Code)};for owner,hand:=range s.Hands{for _,card:=range hand{if bytes.Contains(w.Body.Bytes(),[]byte("\""+card+"\""))!=(owner==i){t.Fatal("hidden card",i,owner,card)}}};for _,card:=range s.Kitty{if bytes.Contains(w.Body.Bytes(),[]byte("\""+card+"\"")){t.Fatal("kitty leak")}}}

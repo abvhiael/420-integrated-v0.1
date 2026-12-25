@@ -18,7 +18,7 @@ const filters=()=>Object.fromEntries(new FormData($('filters')));
 async function search(append=false){const f=filters();if(!append)offset=0;const result=await sdk.search({query:f.query,storeId:f.storeId||undefined,category:f.category||undefined,offset,limit:20});if(!append){page=[];$('products').replaceChildren()}page.push(...result.items);for(const row of result.items){const p=getPublicProduct(row);if(!p)continue;const card=add($('products'),'article','');add(card,'h3',p.sku);add(card,'p',p.description);add(card,'p',p.price===null?'Price unavailable':p.price+' base units · '+p.asset);add(card,'p',p.canCart?'Canonical reservation required':'Listing unavailable');const detail=add(card,'button','Product details');detail.type='button';detail.addEventListener('click',()=>guard(async()=>{const result=await sdk.product(p.id);const latest=getPublicProduct(result.items[0]);if(!latest)throw Error('Product no longer published');message(latest.description+' · '+(latest.price??'Price unavailable')+' · stock must be verified at checkout')}));const button=add(card,'button','Add to cart');button.type='button';button.disabled=!p.canCart;button.addEventListener('click',()=>{try{lines=normalizeCart(lines,{listingId:p.listingId,revision:Number(p.revision),quantity:1,sku:p.sku},p.storeId);renderCart()}catch(e){failure(e)}})}
 offset=result.nextOffset??offset+result.items.length;$('more').hidden=result.nextOffset===null;$('count').textContent=page.length+' products loaded · source is not a live stock guarantee';message('Results loaded')}
 function renderCart(){$('cart').replaceChildren();for(const item of lines){const li=add($('cart'),'li',item.sku+' · '+item.quantity+' · listing '+item.listingId.slice(0,12));const remove=add(li,'button','Remove');remove.type='button';remove.addEventListener('click',()=>{lines=lines.filter(l=>l.listingId!==item.listingId);renderCart()})}$('review').disabled=!wallet||!lines.length||busy;message(lines.length+' cart items (not reserved)')}
-async function connect(){if(!COMMERCE_CONFIG)throw Error('Approved chain manifest required for checkout');if(!window.ethereum)throw Error('Compatible Wallet unavailable');wallet=new WalletSession(window.ethereum,COMMERCE_CONFIG,{onReset:()=>{wallet=null;attempts=[];renderCart()}});await wallet.connect();sdk=createCommerceSdk420({baseUrl:api,origin,chainId:COMMERCE_CONFIG.chainId,wallet:wallet.wallet(),host:wallet.host()});renderCart()}
+async function connect(){if(!COMMERCE_CONFIG)throw Error('Approved chain manifest required for checkout');if(!window.ethereum)throw Error('Compatible Wallet unavailable');wallet=new WalletSession(window.ethereum,COMMERCE_CONFIG,{onReset:()=>{wallet=null;attempts=[];$('attempts').replaceChildren();$('refresh').disabled=true;renderCart()}});await wallet.connect();sdk=createCommerceSdk420({baseUrl:api,origin,chainId:COMMERCE_CONFIG.chainId,wallet:wallet.wallet(),host:wallet.host()});const prior=await sdk.buyerDisputeAttempts();attempts=prior.items.map(x=>x.attemptId);$('refresh').disabled=!attempts.length;renderCart();if(prior.partial)message('Latest 50 checkout attempts available.');}
 async function prepare(){
  if(!wallet||!lines.length)throw Error('Connect verified Wallet and select products');
  const cart=await sdk.cart({storeId:lines[0].storeId,lines:lines.map(({listingId,revision,quantity})=>({listingId,revision,quantity}))});
@@ -26,7 +26,7 @@ async function prepare(){
  const result=await sdk.prepareCheckout(cart.cart_id,cart.version,key);
  for(const a of result.attempts){
    const terms=reviewedOrder(a,COMMERCE_CONFIG.chainId);
-   attempts.push(a.attemptId);
+   if(!attempts.includes(a.attemptId))attempts.push(a.attemptId);
    const li=add($('attempts'),'li','Order '+terms.orderId+' · '+terms.quantity+' units · '+terms.total+' base units · order signature required. No payment has occurred.');
    const confirm=add(li,'button','Review and sign Market order');
    confirm.type='button';
@@ -58,14 +58,20 @@ async function buyerDisputeControls(li,id,status){
  if(!d)return;
  add(li,'p',d.state+' · Market dispute '+(d.marketDisputed?'finalized':'not finalized'));
  if(d.arbitrationCase?.ruling)add(li,'p','Ruling '+d.arbitrationCase.ruling.rulingHash+' · '+(d.arbitrationRulingFinalized?'FINALIZED':'NOT FINAL')+' · no financial remedy implied.');
- if(!COMMERCE_CONFIG?.arbitration||d.marketStatus!=='6')return;
- if(!d.arbitrationCase){
+ if(!COMMERCE_CONFIG?.arbitration||!['6','7'].includes(d.marketStatus))return;
+ if(d.marketStatus==='6'&&!d.arbitrationCase){
    if(d.requester===current.address){const remedy=field('Requested remedy commitment');button('Prepare independent Arbitration case',async()=>send(await sdk.buyerArbitration(id,'prepare',{remedyHash:value(remedy)})));}
    const caseId=field('Finalized Arbitration Case ID');button('Verify and bind case',async()=>{await sdk.buyerArbitration(id,'bind',{caseId:value(caseId)});await refresh();});
- }else if(d.arbitrationCase.caseState==='OPEN'){
+ }else if(d.marketStatus==='6'&&d.arbitrationCase.canSubmitEvidence){
    const evidence=field('Evidence commitment');button('Submit Arbitration evidence',async()=>send(await sdk.buyerArbitration(id,'evidence',{evidenceHash:value(evidence)})));
- }else if(d.arbitrationCase.caseState==='RULED'){
+ }else if(d.marketStatus==='6'&&d.arbitrationCase.canAppeal){
    button('Prepare Arbitration appeal',async()=>send(await sdk.buyerArbitration(id,'appeal')));
+ }
+ if(d.marketStatus==='6'&&d.arbitrationCase?.canFinalize)button('Finalize ruling after appeal window',async()=>send(await sdk.buyerArbitration(id,'finalize')));
+ if(d.arbitrationRulingFinalized){
+   if(d.remedy)add(li,'p','Pay remedy '+d.remedy.refundId+' · '+d.remedy.state+' · '+(d.remedy.executed?'Funds returned':'No verified delivery'));
+   if(d.marketStatus==='6'||d.remedy){const l=add(li,'label','Ruling-approved refund amount (base units)'),amount=document.createElement('input');amount.pattern='[1-9][0-9]{0,77}';amount.required=true;amount.value=d.remedy?.amount??'';l.append(amount);
+     button('Request separately governed refund remedy',async()=>{if(!amount.checkValidity())throw Error('Valid refund amount required');const result=await sdk.buyerArbitration(id,'refund',{amount:amount.value});add(li,'p','Pay request '+result.proposal.refundId+' · '+result.proposal.requestState+' · Governance approval required; no funds sent.');});}
  }
 }
 async function refresh(){

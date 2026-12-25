@@ -110,10 +110,11 @@ export class WalletSession {
     this.pending=true;
     try {
       const intent=plan?.intent,method=intent?.method;
-      if(!['openCase','submitEvidence','appeal'].includes(method)||plan.requester!==this.address&&plan.claimant!==this.address||intent.chainId!==this.config.chainId||intent.contract!=='ArbitrationCaseRegistry420'||intent.requiresWalletAuthorization!==true||intent.canonicalAuthority!==false)fail('Invalid Arbitration Wallet handoff.');
+      if(!['openCase','submitEvidence','appeal','finalizeRuling'].includes(method)||plan.requester!==this.address&&plan.claimant!==this.address||intent.chainId!==this.config.chainId||intent.contract!==(method==='finalizeRuling'?'ArbitrationRulingRegistry420':'ArbitrationCaseRegistry420')||intent.requiresWalletAuthorization!==true||intent.canonicalAuthority!==false)fail('Invalid Arbitration Wallet handoff.');
       const checked=await this.verify(),v=await this._verifiedArbitration(checked);
-      if(intent.target.toLowerCase()!==v.addr.cases.toLowerCase())fail('Arbitration target changed.');
-      const actionABI=new Interface(['function openCase(bytes32,address,bytes32,bytes32,bytes32,bytes32) returns(bytes32)','function submitEvidence(bytes32,bytes32)','function appeal(bytes32)']);
+      const target=method==='finalizeRuling'?v.addr.rulings:v.addr.cases;
+      if(intent.target.toLowerCase()!==target.toLowerCase())fail('Arbitration target changed.');
+      const actionABI=new Interface(['function openCase(bytes32,address,bytes32,bytes32,bytes32,bytes32) returns(bytes32)','function submitEvidence(bytes32,bytes32)','function appeal(bytes32)','function finalizeRuling(bytes32)']);
       let args=intent.args;
       if(!Array.isArray(args))fail('Invalid Arbitration action.');
       const domain=keccak256(toUtf8Bytes('420/arbitration/domain/market/v1')),origin=keccak256(toUtf8Bytes('420/component/market/v1'));
@@ -134,8 +135,13 @@ export class WalletSession {
         if(Number(order.status)!==6||order.disputeHash!==plan.claimHash||parties[0]===parties[1]||!parties.includes(plan.claimant)||!parties.includes(plan.respondent))fail('Arbitration origin no longer matches Market.');
         if(method==='submitEvidence'&&(args.length!==2||!/^0x[0-9a-f]{64}$/.test(args[1])||Number(record.state)!==1||BigInt(record.evidenceDeadline)<BigInt(v.blockTimestamp)))fail('Evidence window closed.');
         if(method==='appeal'&&(args.length!==1||Number(record.state)!==2||BigInt(record.appealDeadline)<BigInt(v.blockTimestamp)||Number(record.round)>=Number(record.maxAppeals)))fail('Appeal not authorized.');
+        if(method==='finalizeRuling'){
+          if(args.length!==1||Number(record.state)!==2||BigInt(record.appealDeadline)>=BigInt(v.blockTimestamp))fail('Ruling finalization not available.');
+          const ruling=(await v.call(v.addr.rulings,['function getRuling(bytes32,uint8) view returns(tuple(uint32 outcomeCode,bytes32 rulingHash,bytes32 remedyCommitment,bytes32 panelCommitment,address resolver,uint64 ruledAt,bool exists))'],'getRuling',[plan.caseId,plan.round]))[0];
+          if(!ruling.exists||Number(ruling.outcomeCode)===0||ruling.resolver.toLowerCase()!==(Number(record.round)===0?record.resolver:record.appealResolver).toLowerCase()||/^0x0{64}$/.test(ruling.rulingHash)||/^0x0{64}$/.test(ruling.remedyCommitment))fail('Invalid current ruling.');
+        }
       }
-      const tx={from:checked.address,to:v.addr.cases,data:actionABI.encodeFunctionData(method,args),value:'0x0'};
+      const tx={from:checked.address,to:target,data:actionABI.encodeFunctionData(method,args),value:'0x0'};
       await this.provider.request({method:'eth_call',params:[tx,checked.tag]});
       if(checked.epoch!==this.epoch||this.now()>checked.deadline)fail('Arbitration authority expired.');
       if(BigInt(await this.provider.request({method:'eth_chainId'}))!==BigInt(this.config.chainId)||(await this.provider.request({method:'eth_accounts'}))[0]?.toLowerCase()!==checked.address)fail('Wallet chain or account changed.');

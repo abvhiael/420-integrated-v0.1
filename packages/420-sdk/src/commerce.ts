@@ -155,9 +155,12 @@ export function createCommerceSdk420(input: {
       }
       return result;
     },
+    arbitrationFinalize: (storeId:string,attemptId:string) => signed<Record<string,unknown>>('POST',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/arbitration/finalize',{}),
+    arbitrationRefund: (storeId:string,attemptId:string,request:{amount:string}) => signed<Record<string,unknown>>('POST',merchantPath(storeId)+'/operations/orders/'+objectId(attemptId)+'/arbitration/refund',request),
+    buyerDisputeAttempts: () => signed<{items:Array<{attemptId:string;orderId:string}>;partial:boolean}>('GET','/v1/checkout/disputes'),
     buyerDisputeStatus: (attemptId:string) => signed<Record<string,unknown>>('GET', '/v1/checkout/'+objectId(attemptId)+'/dispute'),
     buyerDisputePrepare: (attemptId:string,request:{disputeHash:string}) => signed<Record<string,unknown>>('POST','/v1/checkout/'+objectId(attemptId)+'/dispute',request),
-    buyerArbitration: (attemptId:string,action:'prepare'|'bind'|'evidence'|'appeal',request:{remedyHash?:string;caseId?:string;evidenceHash?:string}={}) => signed<Record<string,unknown>>('POST','/v1/checkout/'+objectId(attemptId)+'/arbitration/'+action,request),
+    buyerArbitration: (attemptId:string,action:'prepare'|'bind'|'evidence'|'appeal'|'finalize'|'refund',request:{remedyHash?:string;caseId?:string;evidenceHash?:string;amount?:string}={}) => signed<Record<string,unknown>>('POST','/v1/checkout/'+objectId(attemptId)+'/arbitration/'+action,request),
     checkoutStatus: (attemptId: string) => signed<CommerceStatus420>('GET', `/v1/checkout/${objectId(attemptId)}`),
     saveDelivery: (attemptId: string, value: { address: string; contact: string }) => signed('PUT', `/v1/checkout/${objectId(attemptId)}/delivery`, value),
     delivery: (attemptId: string) => signed<{ address: string; contact: string }>('GET', `/v1/checkout/${objectId(attemptId)}/delivery`),

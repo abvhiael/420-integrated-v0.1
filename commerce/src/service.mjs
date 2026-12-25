@@ -538,7 +538,7 @@ export class CommerceService {
     return {orderId:attempt.order_id,caseId:request.caseId,state:CASE_STATES[Number(caseRecord.state)],finalized:source.finalized,arbitrationCaseOpened:true,remedyExecuted:false};
   }
   async merchantArbitrationAction(actor,storeId,attemptId,action,request={},buyerRoute=false) {
-    requireThat(['submitEvidence','appeal'].includes(action),'arbitration_action_invalid');
+    requireThat(['submitEvidence','appeal','finalizeRuling'].includes(action),'arbitration_action_invalid');
     const c=await this.arbitrationContext(actor,storeId,attemptId,buyerRoute);
     ({actor,storeId}=c);const {source,attempt,order}=c;
     requireThat(source.arbitration,'arbitration_unavailable',503);
@@ -553,9 +553,16 @@ export class CommerceService {
       keys(request,['evidenceHash']);bytes32(request.evidenceHash);
       requireThat(Number(record.state)===1&&BigInt(record.evidenceDeadline)>=BigInt(source.blockTimestamp),'arbitration_evidence_closed',409);
       args=[dispute.arbitration_case_id,request.evidenceHash];
-    }else{
+    }else if(action==='appeal'){
       keys(request,[]);
       requireThat(Number(record.state)===2&&BigInt(record.appealDeadline)>=BigInt(source.blockTimestamp)&&Number(record.round)<Number(record.maxAppeals),'arbitration_appeal_closed',409);
+      args=[dispute.arbitration_case_id];
+    }else{
+      keys(request,[]);
+      requireThat(Number(record.state)===2&&BigInt(source.blockTimestamp)>BigInt(record.appealDeadline),'arbitration_finalization_unavailable',409);
+      const ruling=await source.arbitration.getRuling(dispute.arbitration_case_id,Number(record.round));
+      requireThat(ruling.exists===true&&wallet(ruling.resolver)===wallet(Number(record.round)===0?record.resolver:record.appealResolver)&&Number(ruling.outcomeCode)>0,'arbitration_ruling_invalid',503);
+      bytes32(ruling.rulingHash);bytes32(ruling.remedyCommitment);
       args=[dispute.arbitration_case_id];
     }
     return {caseId:dispute.arbitration_case_id,orderId:attempt.order_id,claimant,respondent,claimHash:dispute.dispute_hash,requestedRemedyHash:dispute.arbitration_remedy_hash,round:Number(record.round),action,requester:actor,intent:source.arbitration.intent(action,args),executed:false,remedyExecuted:false,provenance:this.provenance(source)};
@@ -588,7 +595,14 @@ export class CommerceService {
   async buyerArbitration(actor,attemptId,action,request={}) {
     if(action==='prepare')return this.merchantArbitrationPrepare(actor,null,attemptId,request,true);
     if(action==='bind')return this.merchantArbitrationBind(actor,null,attemptId,request,true);
+    if(action==='refund')return this.arbitrationRefund(actor,null,attemptId,request,true);
+    if(action==='finalize')return this.merchantArbitrationAction(actor,null,attemptId,'finalizeRuling',request,true);
     return this.merchantArbitrationAction(actor,null,attemptId,action==='evidence'?'submitEvidence':action,request,true);
+  }
+  buyerDisputeAttempts(actor) {
+    actor=wallet(actor);
+    const rows=this.db.all('SELECT attempt_id,order_id FROM checkout_attempts WHERE customer_scope=? ORDER BY expires_at DESC,attempt_id LIMIT 51',actor);
+    return {items:rows.slice(0,50).map(r=>({attemptId:r.attempt_id,orderId:r.order_id})),partial:rows.length>50};
   }
   async buyerDisputeStatus(actor,attemptId) {
     const {source,attempt,order,storeId}=await this.buyerDisputeContext(actor,attemptId);
@@ -625,10 +639,11 @@ export class CommerceService {
       if(['RULED','FINALIZED'].includes(state)){
         ruling=await source.arbitration.getRuling(row.arbitration_case_id,Number(record.round));
         const selected=Number(record.round)===0?record.resolver:record.appealResolver;
-        requireThat(ruling.exists===true&&wallet(ruling.resolver)===wallet(selected)&&ruling.rulingHash!=='0x'+'0'.repeat(64)&&ruling.remedyCommitment!=='0x'+'0'.repeat(64),'arbitration_ruling_invalid',503);
+        requireThat(ruling.exists===true&&wallet(ruling.resolver)===wallet(selected)&&Number(ruling.outcomeCode)>0,'arbitration_ruling_invalid',503);
+      bytes32(ruling.rulingHash);bytes32(ruling.remedyCommitment);
         arbitrationRulingFinalized=state==='FINALIZED';
       }
-      caseSummary={caseId:row.arbitration_case_id,caseState:state,round:Number(record.round),evidenceDeadline:record.evidenceDeadline,appealDeadline:record.appealDeadline,claimant:record.claimant,respondent:record.respondent,ruling:ruling?{outcomeCode:Number(ruling.outcomeCode),rulingHash:ruling.rulingHash,remedyCommitment:ruling.remedyCommitment,finalized:arbitrationRulingFinalized}:null};
+      caseSummary={caseId:row.arbitration_case_id,caseState:state,round:Number(record.round),evidenceDeadline:record.evidenceDeadline,appealDeadline:record.appealDeadline,claimant:record.claimant,respondent:record.respondent,canSubmitEvidence:state==='OPEN'&&BigInt(record.evidenceDeadline)>=BigInt(source.blockTimestamp),canAppeal:state==='RULED'&&BigInt(record.appealDeadline)>=BigInt(source.blockTimestamp)&&Number(record.round)<Number(record.maxAppeals),canFinalize:state==='RULED'&&BigInt(source.blockTimestamp)>BigInt(record.appealDeadline),ruling:ruling?{outcomeCode:Number(ruling.outcomeCode),rulingHash:ruling.rulingHash,remedyCommitment:ruling.remedyCommitment,finalized:arbitrationRulingFinalized}:null};
     }
     let remedy=null;
     const link=row.arbitration_case_id?this.db.get('SELECT * FROM arbitration_refund_links WHERE case_id=?',row.arbitration_case_id):null;

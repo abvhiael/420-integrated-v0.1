@@ -66,6 +66,8 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/arbitration\/bind$/.test(path)&&method==='POST')data=await service.merchantArbitrationBind(actor,storeId,parts[7],input??{});
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/arbitration\/evidence$/.test(path)&&method==='POST')data=await service.merchantArbitrationAction(actor,storeId,parts[7],'submitEvidence',input??{});
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/arbitration\/appeal$/.test(path)&&method==='POST')data=await service.merchantArbitrationAction(actor,storeId,parts[7],'appeal',input??{});
+        else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/arbitration\/finalize$/.test(path)&&method==='POST')data=await service.merchantArbitrationAction(actor,storeId,parts[7],'finalizeRuling',input??{});
+        else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/arbitration\/refund$/.test(path)&&method==='POST')data=await service.arbitrationRefund(actor,storeId,parts[7],input??{});
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/operations\/orders\/[a-f0-9]{64}\/(refund|dispute)$/.test(path)&&method==='POST')data=await service.merchantRemedy(actor,storeId,parts[7],parts[8],input??{});
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/listings\/0x[a-f0-9]{64}$/.test(path)&&method==='GET')data=await service.merchantListing(actor,storeId,parts[6]);
         else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/products\/[a-f0-9]{64}\/listing-plan$/.test(path)&&method==='POST')data=await service.listingPlan(actor,storeId,parts[6],input);
@@ -83,9 +85,10 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
         } else if(/^\/v1\/merchant\/storefronts\/[a-f0-9]{64}\/products\/[a-f0-9]{64}\/variants$/.test(path)&&method==='POST')data=await service.variant(actor,storeId,parts[6],input);
         else if(path==='/v1/carts'&&method==='POST')data=service.cart(actor,input);
         else if(path==='/v1/checkout/prepare'&&method==='POST')data=await service.prepare(actor,input);
+        else if(path==='/v1/checkout/disputes'&&method==='GET')data=service.buyerDisputeAttempts(actor);
         else if(/^\/v1\/checkout\/[a-f0-9]{64}\/dispute$/.test(path)&&method==='GET')data=await service.buyerDisputeStatus(actor,parts[3]);
         else if(/^\/v1\/checkout\/[a-f0-9]{64}\/dispute$/.test(path)&&method==='POST')data=await service.buyerDisputePrepare(actor,parts[3],input??{});
-        else if(/^\/v1\/checkout\/[a-f0-9]{64}\/arbitration\/(prepare|bind|evidence|appeal)$/.test(path)&&method==='POST')data=await service.buyerArbitration(actor,parts[3],parts[5],input??{});
+        else if(/^\/v1\/checkout\/[a-f0-9]{64}\/arbitration\/(prepare|bind|evidence|appeal|finalize|refund)$/.test(path)&&method==='POST')data=await service.buyerArbitration(actor,parts[3],parts[5],input??{});
         else if(/^\/v1\/checkout\/[a-f0-9]{64}$/.test(path)&&method==='GET')data=await service.status(actor,parts[3]);
         else if(/^\/v1\/checkout\/[a-f0-9]{64}\/delivery$/.test(path)){if(method==='GET')data=await service.readDelivery(actor,parts[3]);else if(method==='PUT')data=await service.putDelivery(actor,parts[3],input);else throw new Fault('method_not_allowed',405);}
         else throw new Fault('not_found',404);

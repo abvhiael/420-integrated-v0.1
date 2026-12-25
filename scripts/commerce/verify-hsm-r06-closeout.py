@@ -94,13 +94,28 @@ def verify_scope():
     git('merge-base','--is-ancestor',CANDIDATE,head)
     # Check no concurrent changes to qualified dependencies on the target base.
     protected=['commerce','contracts','packages/420-sdk','scripts/commerce','docs/commerce']
-    git('diff','--exit-code',BASELINE,base,'--',*protected)
+    unrelated_tests=['contracts/test/ShutterBudAttention420.t.sol','contracts/test/ShutterBudCreatorRewards420.t.sol']
+    # Establish the precise isolated compiler input closure from the immutable candidate.
+    import posixpath
+    closure=set()
+    def include(source,logical):
+        if logical in closure:return
+        closure.add(logical)
+        content=subprocess.check_output(['git','show',CANDIDATE+':'+source],text=True)
+        for imported in re.findall(r'import\s+(?:[^;]*?from\s+)?["\']([^"\']+)["\']\s*;',content):
+            target=posixpath.normpath(posixpath.join(posixpath.dirname(logical),imported))
+            assert target.startswith('contracts/'),target
+            include(target,target)
+    include('commerce/qualification/HSMR06MarketRemedy.t.sol','contracts/test/HSMR06MarketRemedy.t.sol')
+    assert len(closure)==45 and not closure.intersection(unrelated_tests)
+    excludes=[':(exclude)'+p for p in unrelated_tests]
+    git('diff','--exit-code',BASELINE,base,'--',*protected,*excludes)
     changed=set(git('diff','--name-only',anchor,head).splitlines())
     original=set(git('diff','--name-only',BASELINE,CANDIDATE).splitlines())
     administrative={PARSER,'scripts/commerce/verify-hsm-r06-closeout.py','scripts/commerce/archive-hsm-r06.py','.github/workflows/hsm-r06-closeout-scope.yml','.github/workflows/hsm-r06-archive.yml','docs/commerce/HSM-ACCEPTANCE.json','docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md'}
     allowed=original|administrative|{'.github/workflows/'+n+'.yml' for n in OWNERS}
     assert original<=changed and all(p in allowed or p.startswith('qualification/hsm-r06/') for p in changed),sorted(changed-allowed)
-    git('diff','--exit-code',CANDIDATE,head,'--','commerce','contracts','packages/420-sdk','scripts/commerce',':(exclude)'+PARSER,':(exclude)scripts/commerce/archive-hsm-r06.py',':(exclude)scripts/commerce/verify-hsm-r06-closeout.py','.github/workflows/hsm-r06-qualification.yml')
+    git('diff','--exit-code',CANDIDATE,head,'--','commerce','contracts','packages/420-sdk','scripts/commerce',':(exclude)'+PARSER,':(exclude)scripts/commerce/archive-hsm-r06.py',':(exclude)scripts/commerce/verify-hsm-r06-closeout.py','.github/workflows/hsm-r06-qualification.yml',*excludes)
     for name,jobs in OWNERS.items():
         p='.github/workflows/'+name+'.yml'
         source=subprocess.check_output(['git','show',base+':'+p],text=True)

@@ -31,10 +31,11 @@ import(
  sb "github.com/420integrated/420-integrated/services/shutterbud"
  ss "github.com/420integrated/420-integrated/services/smoke-signals"
 )
-func TestSB17ActualEcosystem(t *testing.T){ sb17ActualEcosystem(t,false,false) }
-func TestSB17ActualMessengerConsumer(t *testing.T){ sb17ActualEcosystem(t,true,false) }
-func TestSB17ActualReciprocalSmokeSignals(t *testing.T){ sb17ActualEcosystem(t,false,true) }
-func sb17ActualEcosystem(t *testing.T, consumerOnly,reciprocalOnly bool){
+func TestSB17ActualEcosystem(t *testing.T){ sb17ActualEcosystem(t,false,false,false) }
+func TestSB17ActualMessengerConsumer(t *testing.T){ sb17ActualEcosystem(t,true,false,false) }
+func TestSB17ActualReciprocalSmokeSignals(t *testing.T){ sb17ActualEcosystem(t,false,true,false) }
+func TestSB17ActualAnalyticsPrivacy(t *testing.T){ sb17ActualEcosystem(t,false,false,true) }
+func sb17ActualEcosystem(t *testing.T, consumerOnly,reciprocalOnly,analyticsOnly bool){
  ctx:=context.Background();db:=sessionDB(t)
  admin,e:=sql.Open("postgres",os.Getenv("SB03_OPERATOR_DSN"));if e!=nil{t.Fatal(e)};defer admin.Close()
  runtime,e:=sql.Open("postgres",os.Getenv("SB03_RUNTIME_DSN"));if e!=nil{t.Fatal(e)};defer runtime.Close()
@@ -93,6 +94,25 @@ func sb17ActualEcosystem(t *testing.T, consumerOnly,reciprocalOnly bool){
  makePost:=func(c *http.Cookie,audience,caption string)string{t.Helper();p:=pc(c,"create",map[string]any{"audience":audience,"caption":caption},200);r:=httptest.NewRequest("PUT",sb.Origin+pub+"posts/"+p+"/image/1",bytes.NewReader(photo.Bytes()));r.Header.Set("Origin",sb.Origin);r.Header.Set("Content-Type","image/png");r.Header.Set("If-Match",strconv.FormatInt(rev(c,p),10));r.AddCookie(c);w:=httptest.NewRecorder();h.ServeHTTP(w,r);if w.Code!=200{t.Fatal("upload",w.Code,w.Body.String())}
  pc(c,"alt",map[string]any{"post":p,"revision":rev(c,p),"slot":1,"alt":"Test photograph"},200);pc(c,"publish",map[string]any{"post":p,"revision":rev(c,p)},200);return p}
 
+
+ if analyticsOnly {
+  cookies:=[]*http.Cookie{owner,foreign}
+  for i,uid:=range []string{uid3,uid4,uid5,uid6}{cookie,_:=signIn(emails[i+2],uid);cookies=append(cookies,cookie)}
+  var posts []string
+  for _,cookie:=range cookies{posts=append(posts,makePost(cookie,"public","Aggregate fixture"))}
+  private:=makePost(owner,"private","Not public")
+  for _,post:=range append(append([]string{},posts...),private){if _,e=admin.Exec("UPDATE shutterbud.posts SET published_at=((statement_timestamp() AT TIME ZONE 'UTC')::date-1)::timestamp AT TIME ZONE 'UTC' WHERE id=$1",post);e!=nil{t.Fatal(e)}}
+  key:=strings.Repeat("a",43)
+  srv:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){r.Host=strings.TrimPrefix(sb.Origin,"https://");h.ServeHTTP(w,r)}));defer srv.Close()
+  roots:=x509.NewCertPool();roots.AddCert(srv.Certificate())
+  if e=h.ConfigureEcosystemSharesWithRoots(sb.EcosystemShareConfig{AnalyticsCredential:key,Sources:map[string]sb.EcosystemSource{}},roots);e!=nil{t.Fatal(e)}
+  client,e:=shutterprojection.New(srv.URL,shutterprojection.ScopeAnalytics,key,roots);if e!=nil{t.Fatal(e)}
+  v,e:=client.Aggregate(ctx);if e!=nil||v.Authors==nil||v.Publications==nil||*v.Authors!=5||*v.Publications!=5{t.Fatal("cohort rounding",v,e)}
+  for _,post:=range posts[4:]{if _,e=admin.Exec("UPDATE shutterbud.posts SET audience='private' WHERE id=$1",post);e!=nil{t.Fatal(e)}}
+  v,e=client.Aggregate(ctx);if e!=nil||v.Authors!=nil||v.Publications!=nil{t.Fatal("small cohort suppression",v,e)}
+  t.Log("actual analytics public-only cohort threshold, rounding and suppression verified")
+  return
+ }
 
  if reciprocalOnly {
   post:=makePost(owner,"public","SB17 reciprocal photograph")

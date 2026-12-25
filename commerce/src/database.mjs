@@ -24,6 +24,7 @@ export class Database {
   }
   get(sql, ...args) { return this.db.prepare(sql).get(...args); }
   all(sql, ...args) { return this.db.prepare(sql).all(...args); }
+  iterate(sql,...args) {return this.db.prepare(sql).iterate(...args);}
   run(sql, ...args) { return this.db.prepare(sql).run(...args); }
   transaction(fn) {
     this.db.exec('BEGIN IMMEDIATE');

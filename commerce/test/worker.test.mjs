@@ -32,3 +32,7 @@ test('worker bounds large empty-block gaps without skipping unseen event positio
 test('worker indexer schema/dependency errors are failures without checkpoint advancement',async t=>{
   const f=setup();t.after(()=>f.close());const worker=new ProjectionWorker(f.projection,{...f.authority,config:{environment:'local'},rpc:{send:async()=>({number:'0x0'})}},{indexerUrl:'http://127.0.0.1',fetcher:async()=>new Response(JSON.stringify({apiVersion:'v0',data:{items:[]}}))});await assert.rejects(()=>worker.syncOnce(),e=>e.code==='indexer_schema');assert.equal(f.projection.health().height,0);
 });
+
+test('HSM-R10 unavailable Indexer immediately degrades a previously ready checkpoint without changing cursor',async t=>{
+ const f=setup();t.after(()=>f.close());const x=setupWorker(f,[{items:[dto(listingEvent(f))],nextCursor:null},{items:[],nextCursor:'nonempty'}]);await x.worker.syncOnce();const cursor=f.db.get('SELECT cursor FROM projection_checkpoints').cursor;await assert.rejects(()=>x.worker.syncOnce(),e=>e.code==='indexer_cursor_stalled');assert.equal(f.projection.health().state,'stale');assert.equal(f.db.get('SELECT cursor FROM projection_checkpoints').cursor,cursor);
+});

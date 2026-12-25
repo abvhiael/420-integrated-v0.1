@@ -57,3 +57,13 @@ test('bounded randomized duplicate replay/reorg sequence converges to the canoni
   const f=setup();t.after(()=>f.close());let value=17;
   for(let n=0;n<100;n++){value=(value*48271)%2147483647;const hash=b32(1000+n),e=listingEvent(f,{blockHash:hash,revision:String(n+1)});await f.projection.ingest(batch([e]),[header(1,hash)]);for(let k=0;k<value%3;k++)await f.projection.ingest(batch([e]),[header(1,hash)]);assert.equal(f.db.get('SELECT COUNT(*) AS n FROM event_inbox WHERE canonical=1').n,1);assert.equal(JSON.parse(f.db.get('SELECT payload FROM catalogue_projection').payload).revision,String(n+1));}
 });
+
+test('HSM-R10 replay ignores mutable lifecycle labels and JSON key ordering, never immutable field changes',async t=>{
+ const f=setup();t.after(()=>f.close());const original=listingEvent(f);await f.projection.ingest(batch([original]),[header()]);const altered={...original,lifecycleState:'ACTIVE',fields:Object.fromEntries(Object.entries(original.fields).reverse())};await f.projection.ingest(batch([altered]),[header()]);assert.equal(f.db.get('SELECT COUNT(*) AS n FROM event_inbox').n,1);assert.equal(f.db.get('SELECT COUNT(*) AS n FROM projection_outbox').n,1);altered.fields.quantity='11';await assert.rejects(()=>f.projection.ingest(batch([altered]),[header()]),e=>e.code==='event_payload_conflict');
+});
+test('HSM-R10 rejects wrong protocol and incomplete current event ABI; checkpoint cannot claim another chain',async t=>{
+ const f=setup();t.after(()=>f.close());const e=listingEvent(f);await assert.rejects(()=>f.projection.ingest(batch([{...e,protocol:'Other',topic:'Other.ListingPublished'}]),[header()]));delete e.fields.saleMechanism;await assert.rejects(()=>f.projection.ingest(batch([e]),[header()]));assert.equal(f.projection.health().height,0);assert.throws(()=>new Projection(f.db,f.authority,{chainId:'421',contracts:f.contracts,startHeight:1,startParentHash:b32(99)}),e=>e.code==='projection_chain_mismatch');
+});
+test('HSM-R10 rebuild refuses checkpoint or canonical inbox/header inconsistency',async t=>{
+ const f=setup();t.after(()=>f.close());await f.projection.ingest(batch([listingEvent(f)]),[header()]);f.db.run('UPDATE projection_checkpoints SET canonical_block_hash=?,halted=1',b32(701));await assert.rejects(()=>f.projection.rebuild(),e=>e.code==='rebuild_checkpoint');assert.equal(f.projection.health().state,'halted');
+});

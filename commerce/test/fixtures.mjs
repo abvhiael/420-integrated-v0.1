@@ -39,7 +39,7 @@ export async function checkout(f) {
   return {...state,cart,plan,attempt,order};
 }
 export function listingEvent(f,{height=1,blockHash=b32(100),revision='1',logIndex=0}={}) {
-  return {streamVersion:'v1',source:'protocol',protocol:'420Market',eventName:'ListingPublished',topic:'420Market.ListingPublished',id:['420evt','v1','420',blockHash,b32(200),String(logIndex)].join(':'),objectKey:'listingId:'+b32(2),lifecycleState:null,fields:{listingId:b32(2),seller:seller.address.toLowerCase(),revision,unitPrice:'100',quantity:'10',metadataHash:b32(3),quoteAsset:address(100),expiresAt:'0',active:true},provenance:{chainId:'420',blockNumber:String(height),blockHash,transactionHash:b32(200),transactionIndex:0,logIndex,contractAddress:f.contracts.ListingRegistry420.address},authoritative:false};
+  return {streamVersion:'v1',source:'protocol',protocol:'420Market',eventName:'ListingPublished',topic:'420Market.ListingPublished',id:['420evt','v1','420',blockHash,b32(200),String(logIndex)].join(':'),objectKey:'listingId:'+b32(2),lifecycleState:null,fields:{listingId:b32(2),seller:seller.address.toLowerCase(),revision,itemClass:b32(12),assetRef:b32(13),policyId:b32(40),saleMechanism:fixedPrice,settlementAdapterId:b32(41),unitPrice:'100',quantity:'10',metadataHash:b32(3),quoteAsset:address(100),expiresAt:'0',active:true},provenance:{chainId:'420',blockNumber:String(height),blockHash,transactionHash:b32(200),transactionIndex:0,logIndex,contractAddress:f.contracts.ListingRegistry420.address},authoritative:false};
 }
 export const batch=events=>({streamVersion:'v1',events,nextCursor:'opaque-cursor',authoritative:false});
 export const header=(height=1,hash=b32(100),parentHash=b32(99),finalized=false)=>({height,hash,parentHash,finalized});

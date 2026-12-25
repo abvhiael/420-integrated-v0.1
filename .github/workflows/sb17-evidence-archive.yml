@@ -1,0 +1,105 @@
+name: SB-17 permanent original and corrective evidence retention
+on:
+  push:
+    branches: ['feature/shutterbud-sb17']
+    paths: ['.github/workflows/sb17-evidence-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            qualification/sb17
+      - name: Download exact ZIPs, verify digests and retain job logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, subprocess, zipfile
+          root = pathlib.Path("qualification/sb17")
+          root.mkdir(parents=True, exist_ok=True)
+          rows = [["original",51666049894,159706710577,17801171247,"sb17-compile","success","858bde61a9c291474e5f17dbddc05ed6d20efe3e50bd5a32c881ec0d865a1b5b"],["original",51666049894,159708091258,17801695164,"sb17-shares","success","de731ebdb9eef59286a219f7cc2563a0c6d5a538102bac0e8bdce2a040d9bce7"],["original",51666049894,159708091254,17800573020,"sb17-registry","failure","1252aba762b5256a09df78447e6f423d2718736aedcdd98063661f19e3b2fb28"],["original",51666049894,159708091296,17801288061,"sb17-studio-wallet-service","success","cb3d79e4815c52813ae817b6164fbdce745bd9c8aa02a478c23a98080846bd64"],["original",51666049894,159708091234,17801625387,"sb17-sponsored-wallet-service","success","f2ce1f3125c20ed1c243bf0f4d7a1a3eb7f313d5e11a1f2f62d0eaefae3828f9"],["original",51666049894,159708091267,17799849012,"sb17-live-wallet-service","failure","ad8e0425682fc51cf73a4f6e77002501177900a0f66af075360f6dc187bde34c"],["corrective",51666984636,159709744768,17801730489,"sb17-registry-corrective","success","476dfa697d76f8cdc9d17d57a67041f607dc4f7fb9585204c9d5a44b1597f2b3"],["corrective",51666984636,159709744378,17800857376,"sb17-shares-directory-corrective","success","eb3f4550937966d5400a9e876abf61e433a9176bf945108e591094a1fe5f7495"],["corrective",51667066945,159710019845,17800303563,"sb17-live-wallet-service-corrective","success","7e167ccfd1f2709a8709c950540c4e44fd3d9c412fccadd3667d33ac5e4f69fa"]]
+          shas = {"51666049894":"e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d","51666984636":"7b0ea23c9134e9e56592133738c64cbb2aab38ce","51667066945":"d4fa1ae97cf783b0dd370381079f0cfd16d8aa3d"}
+          api = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/"
+          def get(route):
+              return subprocess.check_output(["curl","--fail","--silent","--show-error","--location","--retry","2","-H","Authorization: Bearer "+os.environ["GH_TOKEN"],"-H","Accept: application/vnd.github+json","https://api.github.com/"+api+route])
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def save(path, data):
+              path.write_bytes(data)
+              return digest(data)
+          inventory = []
+          for kind, run, job, artifact, name, conclusion, expected in rows:
+              d = root / kind / name
+              d.mkdir(parents=True, exist_ok=True)
+              runraw = get(f"runs/{run}")
+              jobraw = get(f"jobs/{job}")
+              artraw = get(f"artifacts/{artifact}")
+              r, j, a = map(json.loads, (runraw, jobraw, artraw))
+              assert r["id"] == run and r["head_sha"] == shas[str(run)] and r["status"] == "completed", r
+              assert j["id"] == job and j["run_id"] == run and j["conclusion"] == conclusion, j
+              assert a["id"] == artifact and a["name"] == name and a["digest"] == "sha256:" + expected and not a["expired"], a
+              raw = get(f"artifacts/{artifact}/zip")
+              assert digest(raw) == expected, name
+              hashes = {}
+              checks = 0
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None, name
+                  members = [m for m in z.infolist() if not m.is_dir()]
+                  assert len({m.filename for m in members}) == len(members)
+                  for m in members:
+                      p = pathlib.PurePosixPath(m.filename)
+                      assert not p.is_absolute() and ".." not in p.parts, p
+                      hashes[m.filename] = digest(z.read(m))
+                  for m in members:
+                      p = pathlib.PurePosixPath(m.filename)
+                      if p.name == "SHA256SUMS":
+                          for line in z.read(m).decode().splitlines():
+                              if not line.strip(): continue
+                              sha, rel = line.split(maxsplit=1)
+                              rel = rel.lstrip("*")
+                              target = str(p.parent / rel)
+                              assert hashes.get(target) == sha, (name, target, sha)
+                              checks += 1
+                      if p.name in ("source.txt", "source-sha.txt"):
+                          assert z.read(m).decode().strip() == shas[str(run)], (name, p)
+              files = {}
+              for filename, data in (("artifact.zip", raw), ("run.json",runraw), ("job.json",jobraw), ("artifact.json",artraw), ("job.log",get(f"jobs/{job}/logs")), ("zip-members.json",(json.dumps(hashes,sort_keys=True,indent=2)+"\n").encode())):
+                  files[filename] = save(d/filename,data)
+              inventory.append(dict(kind=kind,run=run,job=job,artifact=artifact,name=name,conclusion=conclusion,source=shas[str(run)],zip_sha256=expected,internal_checksums=checks,files=files))
+          (root/"inventory.json").write_text(json.dumps(inventory,indent=2)+"\n")
+          print("Archived",len(inventory),"exact ZIPs; internal checksums:",sum(x["internal_checksums"] for x in inventory))
+          PY
+      - name: Commit evidence only and verify remote readback
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sb17
+          git commit -m 'SB-17 retain all nine original and corrective qualification archives [skip ci]'
+          git fetch --no-tags origin refs/heads/feature/shutterbud-sb17
+          if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then git rebase FETCH_HEAD; fi
+          git push origin HEAD:refs/heads/feature/shutterbud-sb17
+          git fetch --no-tags origin refs/heads/feature/shutterbud-sb17
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path("qualification/sb17")
+          inv=json.loads(subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/"inventory.json")]))
+          assert len(inv)==9
+          count=0
+          for item in inv:
+              for name, expected in item["files"].items():
+                  path=root/item["kind"]/item["name"]/name
+                  raw=subprocess.check_output(["git","show","FETCH_HEAD:"+str(path)])
+                  assert hashlib.sha256(raw).hexdigest()==expected,path
+                  count+=1
+          print("Verified",count,"archived objects from remote Git commit; nine exact ZIPs.")
+          PY

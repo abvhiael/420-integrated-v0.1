@@ -2,7 +2,7 @@
 
 ## Disposition and source
 
-Repository design candidate, 2026-12-22. Audited immutable main source `163b844d0026ca7488c41d3633ae18ebd3a50448`; source paths and Git blob pins are recorded in [the audit inventory](../../smoke-signals/integrations/economics/audit.json). No Genesis changes, chain writes, reward liability, funding, campaign creation, registration, financial activation or service deployment. The design fixes the mechanisms, eligibility, caps and reference valuation; proposed numerical launch ceilings require owner/governance approval and real market/budget review before use. The deliberately inert production profile cannot be enabled by its validator. Native 420 uses integer kief (18 decimals); no fiat conversion, monetary forecast or client balance.
+Repository design candidate, 2026-12-22. Audited immutable main source `163b844d0026ca7488c41d3633ae18ebd3a50448`; source paths and Git blob pins are recorded in [the audit inventory](https://github.com/abvhiael/420-integrated-v0.1/blob/f905cdd188c816cb21c2cf44e340cfe6a993f850/smoke-signals/integrations/economics/audit.json). No Genesis changes, chain writes, reward liability, funding, campaign creation, registration, financial activation or service deployment. The design fixes the mechanisms, eligibility, caps and reference valuation; proposed numerical launch ceilings require owner/governance approval and real market/budget review before use. The deliberately inert production profile cannot be enabled by its validator. Native 420 uses integer kief (18 decimals); no fiat conversion, monetary forecast or client balance.
 
 ## 1. Canonical audit and consequences
 

@@ -175,15 +175,31 @@ export function bindSpadesTabletop(root,{initialView=null,onCommand=null,onAvata
  return {update,dispose(){alive=false;epoch++;clearReview();host.removeEventListener('click',click);host.removeEventListener('keydown',keydown);dialog.removeEventListener('close',restoreDialogFocus);host.removeEventListener('submit',submit);host.removeEventListener('change',change);delete host.dataset.bound;}};
 }
 const mountedRoutes=new WeakMap();
+export const SPADES_RELEASE_EVIDENCE='sp10:5c21c7ecc8738808b5b3fe37e59bfcf100af3e8f:814c7c1c80f743038bfb60098b5812cf951613d4:e845b791937c69aca42bb1a358f186f6b01b2b29';
+export const SPADES_RULESET_BLOB='e845b791937c69aca42bb1a358f186f6b01b2b29';
+export function qualifiedSpadesReadiness(r){return r?.ready===true&&r.spadesProduction===true&&r.workerReady===true&&r.rulesetBlob===SPADES_RULESET_BLOB&&r.releaseAuthorization===SPADES_RELEASE_EVIDENCE&&r.toolchain==='go1.26.12';}
+const loopback=w=>['localhost','127.0.0.1','[::1]'].includes(w.location.hostname);
+export function openQualifiedSpadesOnline(root,w,mount){
+ if(loopback(w))return mount();
+ let alive=true,binding=null;const abort=new AbortController();
+ const show=message=>{root.innerHTML='<main id="main-content" class="sp-fullscreen sp-landing" data-sp-route><h1>Online Spades</h1><p role="status" data-sp-online-readiness></p><a href="/games/spades/play/">Play local Spades</a></main>';root.querySelector('[data-sp-online-readiness]').textContent=message;};
+ const fail=()=>{if(alive)show('Online Spades is not available yet. Wallet-free local gameplay remains available.');};
+ show('Checking authenticated multiplayer readiness…');
+ if(w.location.hostname!=='bonggoggles.420integrated.org'){fail();return {dispose(){alive=false;abort.abort();}};}
+ const timer=w.setTimeout(()=>abort.abort(),6000);
+ w.fetch('/social-api/spades-readiness',{cache:'no-store',credentials:'same-origin',signal:abort.signal}).then(r=>r.ok?r.json():null).then(r=>{if(!alive)return;if(!qualifiedSpadesReadiness(r)){fail();return;}binding=mount();}).catch(fail).finally(()=>w.clearTimeout(timer));
+ return {dispose(){alive=false;abort.abort();w.clearTimeout(timer);binding?.dispose();}};
+}
 export function renderSpadesRoute(root,w){
  const path=w.location.pathname.replace(/\/+$/,'');
  const old=mountedRoutes.get(root);if(old&&old.path!==path){old.binding?.dispose();mountedRoutes.delete(root);delete root.dataset.spRoute;}
  if(!/^\/games\/spades(?:\/(?:table|rules|play|online))?$/.test(path))return false;
  if(root.dataset.spRoute===path&&root.querySelector('[data-sp-route]'))return true;
  root.dataset.spRoute=path;root.dataset.state='ready';
- if(path.endsWith('/online')){root.innerHTML='<main id="main-content" data-sp-route><p>Connecting to online Spades…</p></main>';const record={path,binding:null};mountedRoutes.set(root,record);import('./spades-network.js').then(m=>{if(mountedRoutes.get(root)===record)record.binding=m.mountSpadesOnline(root,w);}).catch(()=>{if(mountedRoutes.get(root)===record)root.textContent='Online Spades could not load.';});}
+ if(path.endsWith('/online')){root.innerHTML='<main id="main-content" data-sp-route><p>Connecting to online Spades…</p></main>';const record={path,binding:null};mountedRoutes.set(root,record);import('./spades-network.js').then(m=>{if(mountedRoutes.get(root)===record)record.binding=openQualifiedSpadesOnline(root,w,()=>m.mountSpadesOnline(root,w));}).catch(()=>{if(mountedRoutes.get(root)===record)root.textContent='Online Spades could not load.';});}
  else if(path.endsWith('/play')){root.innerHTML='<main id="main-content" data-sp-route><p>Opening saved local Spades match…</p></main>';const record={path,binding:null};mountedRoutes.set(root,record);import('./spades-local-ui.js').then(m=>{if(mountedRoutes.get(root)===record)record.binding=m.mountSpadesLocal(root,w);}).catch(()=>{if(mountedRoutes.get(root)===record)root.textContent='Local Spades could not load. Reload to retry.';});}
+ else if(path.endsWith('/table')&&!loopback(w)){mountedRoutes.set(root,{path,binding:null});root.innerHTML='<main id="main-content" class="sp-fullscreen sp-landing" data-sp-route><h1>Spades</h1><p>The full local game is available.</p><a href="/games/spades/play/">Play local Spades</a></main>';}
  else if(path.endsWith('/table')){root.innerHTML='<main id="main-content" class="sp-fullscreen" data-sp-route>'+renderSpadesTabletop()+'</main>';mountedRoutes.set(root,{path,binding:bindSpadesTabletop(root)});}
- else{mountedRoutes.set(root,{path,binding:null});root.innerHTML='<main id="main-content" class="sp-fullscreen sp-landing" data-sp-route><img class="sp-logo" src="'+SPADES_LOGO+'" alt="BongGoggles Spades"><h1>Four-player partnership Spades</h1><nav><a href="/games">All games</a> · <a href="/games/spades">Overview</a> · <a href="/games/spades/play/">Play local Spades</a> · <a href="/games/spades/online">Online rooms (420ID)</a> · <a href="/games/spades/table">Tabletop preview</a> · <a href="/games/spades/rules">Rules</a></nav>'+(path.endsWith('/rules')?renderSpadesRules(true):'<p>Play a complete local match with three computer seats. Choose Easy, Medium or Hard in Settings. Your game and settings are saved in this browser. No account, wallet or blockchain connection required. Online rooms require 420ID and an enabled server.</p>')+'</main>';root.querySelector('[data-sp-action=print]')?.addEventListener('click',()=>w.print());}
+ else{mountedRoutes.set(root,{path,binding:null});root.innerHTML='<main id="main-content" class="sp-fullscreen sp-landing" data-sp-route><img class="sp-logo" src="'+SPADES_LOGO+'" alt="BongGoggles Spades"><h1>Four-player partnership Spades</h1><nav><a href="/games">All games</a> · <a href="/games/spades">Overview</a> · <a href="/games/spades/play/">Play local Spades</a> · <a href="/games/spades/online">Online rooms (420ID)</a>'+(loopback(w)?' · <a href="/games/spades/table">Tabletop preview</a>':'')+' · <a href="/games/spades/rules">Rules</a></nav>'+(path.endsWith('/rules')?renderSpadesRules(true):'<p>Play a complete local match with three computer seats. Choose Easy, Medium or Hard in Settings. Your game and settings are saved in this browser. No account, wallet or blockchain connection required. Online rooms require 420ID and an enabled server.</p>')+'</main>';root.querySelector('[data-sp-action=print]')?.addEventListener('click',()=>w.print());}
  return true;
 }

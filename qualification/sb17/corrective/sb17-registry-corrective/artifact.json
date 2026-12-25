@@ -1,0 +1,20 @@
+{
+  "id": 17801730489,
+  "node_id": "MDg6QXJ0aWZhY3QxNzgwMTczMDQ4OQ==",
+  "name": "sb17-registry-corrective",
+  "size_in_bytes": 1818,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17801730489",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17801730489/zip",
+  "expired": false,
+  "digest": "sha256:476dfa697d76f8cdc9d17d57a67041f607dc4f7fb9585204c9d5a44b1597f2b3",
+  "created_at": "2026-12-24T21:08:17Z",
+  "updated_at": "2026-12-24T21:08:17Z",
+  "expires_at": "2026-12-31T21:06:13Z",
+  "workflow_run": {
+    "id": 51666984636,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb17",
+    "head_sha": "7b0ea23c9134e9e56592133738c64cbb2aab38ce"
+  }
+}

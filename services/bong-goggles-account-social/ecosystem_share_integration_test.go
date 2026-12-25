@@ -16,7 +16,9 @@ import (
  "strings"
  "testing"
 )
-func TestSS13AchievementConsent(t *testing.T){
+func TestSS13AchievementConsent(t *testing.T){ testAchievementConsent(t,false) }
+func TestSB17ActualBongGogglesReference(t *testing.T){ testAchievementConsent(t,true) }
+func testAchievementConsent(t *testing.T, shutterOnly bool){
  ctx:=context.Background();store,h,host,peer,broker:=bc06FixtureWithBroker(t,"198.51.100.219")
  adapter,e:=NewCheckersRulesAdapter();if e!=nil{t.Fatal(e)}
  h.Sessions.Rules=func(game string)ClassicRule{if game=="checkers"{return adapter};return nil}
@@ -47,6 +49,10 @@ func TestSS13AchievementConsent(t *testing.T){
  who,other:=host,peer;if earnedSeat==1{who,other=peer,host}
  issue:=func()string{w:=request(h,"POST",path,body(map[string]string{"Action":"create","Achievement":"first-crown"}),who);if w.Code!=201{t.Fatal("consent",w.Code,w.Body.String())};var out map[string]string;if e:=json.Unmarshal(w.Body.Bytes(),&out);e!=nil||!uuid.MatchString(out["id"]){t.Fatal("id",e)};return out["id"]}
  id:=issue();w:=request(h,"GET",path+"/"+id,"");if w.Code!=200||!strings.Contains(w.Body.String(),"First Crown")||strings.Contains(w.Body.String(),memberA)||strings.Contains(w.Body.String(),memberB){t.Fatal("public projection",w.Code,w.Body.String())}
+ if shutterOnly {
+  sb17AchievementConsumer(t,ctx,h,id,path,func(){w:=request(h,"POST",path,body(map[string]string{"Action":"revoke","ID":id}),who);if w.Code!=200{t.Fatal("revoke",w.Code,w.Body.String())}})
+  return
+ }
  // Compose the actual SmokeSignals HTTP application with the actual
  // achievement service over verified TLS and separate app-scoped identity.
  // Disposable fixture identity is not production identity authorization.

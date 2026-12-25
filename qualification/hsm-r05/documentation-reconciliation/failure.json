@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "failed_run": 51698797125,
+  "failed_job": 159814910752,
+  "head": "f905cdd188c816cb21c2cf44e340cfe6a993f850",
+  "conclusion": "failure",
+  "failed_gate": "strict-mkdocs-build",
+  "warning_count": 18,
+  "warnings": [
+    "2026-12-25T01:06:06.0320147Z WARNING -  Doc file 'BONG-GOGGLES-CLASSICS-ROADMAP.md' contains a link '../qualification/mj3/FINAL-ACCEPTANCE.json', but the target is not found among documentation files.",
+    "2026-12-25T01:06:14.1971365Z WARNING -  Doc file 'games/classics/MJ-2-TABLETOP.md' contains a link '../../../qualification/mj2/LOCAL.json', but the target '../qualification/mj2/LOCAL.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2002884Z WARNING -  Doc file 'games/classics/MJ-3-RULES-ENGINE.md' contains a link '../../../qualification/mj3-1/FINAL-FREEZE.json', but the target '../qualification/mj3-1/FINAL-FREEZE.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2004644Z WARNING -  Doc file 'games/classics/MJ-3-RULES-ENGINE.md' contains a link '../../../qualification/mj3-2/FINAL-ACCEPTANCE.json', but the target '../qualification/mj3-2/FINAL-ACCEPTANCE.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2006521Z WARNING -  Doc file 'games/classics/MJ-3-RULES-ENGINE.md' contains a link '../../../qualification/mj3-3/FINAL-ACCEPTANCE.json', but the target '../qualification/mj3-3/FINAL-ACCEPTANCE.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2008240Z WARNING -  Doc file 'games/classics/MJ-3-RULES-ENGINE.md' contains a link '../../../qualification/mj3-4/FINAL-ACCEPTANCE.json', but the target '../qualification/mj3-4/FINAL-ACCEPTANCE.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2010228Z WARNING -  Doc file 'games/classics/MJ-3-RULES-ENGINE.md' contains a link '../../../qualification/mj3-5/FINAL-ACCEPTANCE.json', but the target '../qualification/mj3-5/FINAL-ACCEPTANCE.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2011864Z WARNING -  Doc file 'games/classics/MJ-3-RULES-ENGINE.md' contains a link '../../../qualification/mj3-6/FINAL-ACCEPTANCE.json', but the target '../qualification/mj3-6/FINAL-ACCEPTANCE.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2013560Z WARNING -  Doc file 'games/classics/MJ-3-RULES-ENGINE.md' contains a link '../../../qualification/mj3-7/FINAL-ACCEPTANCE.json', but the target '../qualification/mj3-7/FINAL-ACCEPTANCE.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2015429Z WARNING -  Doc file 'games/classics/MJ-3-RULES-ENGINE.md' contains a link '../../../qualification/mj3-8/FINAL-ACCEPTANCE.json', but the target '../qualification/mj3-8/FINAL-ACCEPTANCE.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2017081Z WARNING -  Doc file 'games/classics/MJ-3-RULES-ENGINE.md' contains a link '../../../qualification/mj3-9/FINAL-ACCEPTANCE.json', but the target '../qualification/mj3-9/FINAL-ACCEPTANCE.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2019857Z WARNING -  Doc file 'games/classics/MJ-3-RULES-ENGINE.md' contains a link '../../../qualification/mj3/FINAL-ACCEPTANCE.json', but the target '../qualification/mj3/FINAL-ACCEPTANCE.json' is not found among documentation files.",
+    "2026-12-25T01:06:14.2070438Z WARNING -  Doc file 'games/classics/MJ-3.1-RULESET.md' contains a link '../../../qualification/mj3-1/FINAL-FREEZE.json', but the target '../qualification/mj3-1/FINAL-FREEZE.json' is not found among documentation files.",
+    "2026-12-25T01:06:16.2348380Z WARNING -  Doc file 'shutterbud/SB-09-ECONOMICS.md' contains a link '../../shutterbud/integrations/economics/economic-specification.json', but the target '../shutterbud/integrations/economics/economic-specification.json' is not found among documentation files.",
+    "2026-12-25T01:06:16.2350298Z WARNING -  Doc file 'shutterbud/SB-09-ECONOMICS.md' contains a link '../../shutterbud/integrations/economics/audit.json', but the target '../shutterbud/integrations/economics/audit.json' is not found among documentation files.",
+    "2026-12-25T01:06:16.2352200Z WARNING -  Doc file 'shutterbud/SB-09-ECONOMICS.md' contains a link '../../shutterbud/integrations/economics/contract-interfaces.json', but the target '../shutterbud/integrations/economics/contract-interfaces.json' is not found among documentation files.",
+    "2026-12-25T01:06:16.2354000Z WARNING -  Doc file 'shutterbud/SB-09-ECONOMICS.md' contains a link '../../shutterbud/integrations/economics/adversarial-matrix.json', but the target '../shutterbud/integrations/economics/adversarial-matrix.json' is not found among documentation files.",
+    "2026-12-25T01:06:16.3568697Z WARNING -  Doc file 'smoke-signals/SMOKESIGNALS-ECONOMICS.md' contains a link '../../smoke-signals/integrations/economics/audit.json', but the target '../smoke-signals/integrations/economics/audit.json' is not found among documentation files."
+  ],
+  "log_sha256": "e12f112b328d5abd91f591ae440c4cb3f1933277e0f1bb7693184f4cd15ef9a0",
+  "disposition": "Inherited repository-external-to-MkDocs JSON references; verified immutable GitHub blob links substituted. Strict MkDocs validation retained. Corrective documentation qualification required before authorized merge.",
+  "concurrent_main": "c93a0fd6a7d59afcfb2c1c05a053ae1d560cef1f",
+  "qualified_implementation": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314"
+}

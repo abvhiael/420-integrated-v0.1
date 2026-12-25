@@ -40,11 +40,13 @@ func TestSB12ActualStudioAndCommerce(t *testing.T){
  grants,e:=os.ReadFile("../shutterbud/grants.sql");if e!=nil{t.Fatal(e)};if _,e=admin.Exec(string(grants));e!=nil{t.Fatal(e)}
  if e=sb.Ready(ctx,runtime);e!=nil{t.Fatal(e)}
  if _,e=runtime.Exec("UPDATE shutterbud.sponsored_admissions SET adult_verified=true");e==nil{t.Fatal("runtime can self-admit")}
- var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count!=13{t.Fatal("migration ledger",count,e)}
+ var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count!=14{t.Fatal("migration ledger",count,e)}
  store,e:=NewStore(db,[]string{"bong-goggles",sb.AppID});if e!=nil{t.Fatal(e)}
  mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
  uid1,_:=newID();uid2,_:=newID();uid3,_:=newID();uid4,_:=newID();uid5,_:=newID();uid6,_:=newID();emails:=[]string{uid1+"@example.org",uid2+"@example.org",uid3+"@example.org",uid4+"@example.org",uid5+"@example.org",uid6+"@example.org"};secret:=bytes.Repeat([]byte{42},32)
- central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",WalletChainID:31337,ShutterBudEconomicsKey:bytes.Repeat([]byte{8},32),SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ identityTLS:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){r.Host=testRP;central.ServeHTTP(w,r)}));defer identityTLS.Close()
+ binding:=sb.WalletBindingClient{Origin:identityTLS.URL,Credential:encodeBytes(secret),HTTP:identityTLS.Client()}
  client:=&http.Client{Transport:sb08Transport(func(r *http.Request)(*http.Response,error){
   q:=httptest.NewRequest(r.Method,testOrigin+r.URL.Path,r.Body);q.Header=r.Header.Clone();q.RemoteAddr="127.0.0.23:12345";w:=httptest.NewRecorder();central.ServeHTTP(w,q);return w.Result(),nil
  })}
@@ -124,7 +126,7 @@ func TestSB12ActualStudioAndCommerce(t *testing.T){
   if outage.Load(){w.WriteHeader(503);return}
   req,e:=http.NewRequestWithContext(r.Context(),"POST",rpcURL,r.Body);if e!=nil{w.WriteHeader(500);return};req.Header.Set("Content-Type","application/json")
   response,e:=http.DefaultClient.Do(req);if e!=nil{w.WriteHeader(502);return};defer response.Body.Close();w.WriteHeader(response.StatusCode);_,_=io.Copy(w,response.Body)
- }));defer proxy.Close();roots:=x509.NewCertPool();roots.AddCert(proxy.Certificate());cfg.RPC=proxy.URL;cfg.Identity=db
+ }));defer proxy.Close();roots:=x509.NewCertPool();roots.AddCert(proxy.Certificate());cfg.RPC=proxy.URL;cfg.Identity=binding
  if e=h.ConfigureCommerceWithRoots(cfg,roots);e!=nil{t.Fatal("configuration",e)}
  parse:=func(r *httptest.ResponseRecorder,out any){t.Helper();if e=json.Unmarshal(r.Body.Bytes(),out);e!=nil{t.Fatal("decode",e,r.Body.String())}}
  sendIntent:=func(v sb.CommerceIntent,from string){

@@ -1,0 +1,20 @@
+{
+  "id": 17799849012,
+  "node_id": "MDg6QXJ0aWZhY3QxNzc5OTg0OTAxMg==",
+  "name": "sb17-live-wallet-service",
+  "size_in_bytes": 356,
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17799849012",
+  "archive_download_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/artifacts/17799849012/zip",
+  "expired": false,
+  "digest": "sha256:ad8e0425682fc51cf73a4f6e77002501177900a0f66af075360f6dc187bde34c",
+  "created_at": "2026-12-24T21:05:53Z",
+  "updated_at": "2026-12-24T21:05:53Z",
+  "expires_at": "2026-12-31T20:59:53Z",
+  "workflow_run": {
+    "id": 51666049894,
+    "repository_id": 1345598861,
+    "head_repository_id": 1345598861,
+    "head_branch": "feature/shutterbud-sb17",
+    "head_sha": "e9dabb1dbf8820a9f0acc7a3f39d44c6b9a0577d"
+  }
+}

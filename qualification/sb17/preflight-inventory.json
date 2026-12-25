@@ -1,0 +1,59 @@
+[
+  {
+    "kind": "preflight",
+    "run": 51696303311,
+    "job": 159806690428,
+    "artifact": 17812139740,
+    "name": "sb17-closeout-preflight-51696303311",
+    "conclusion": "failure",
+    "source": "795f335a42b2009c266dec19d3cdc4c09e0943a2",
+    "zip_sha256": "98228b950194ac628fa387d99f62fc09fb961b553a53d17dda0bd6c66167cbfb",
+    "internal_checksums": 0,
+    "files": {
+      "artifact.zip": "98228b950194ac628fa387d99f62fc09fb961b553a53d17dda0bd6c66167cbfb",
+      "run.json": "01c22178b155b82049043a6a99d2a49922b95f9d44c9a838cb31f1f4ce0e9588",
+      "job.json": "fb8a27fc3b34e0fe2f13d3aca263d8516ab49a7145d717555b50a76be0efb0c4",
+      "artifact.json": "d270e6f11e0b47ced797bc41a77ae18f6918dc982f62434932e6779fce64951c",
+      "job.log": "5c5b9ee6baa7ffa3524f4130126db526a825394ff41070198871b1f3937cc4f4",
+      "zip-members.json": "e5f2613ea01d2689cef2130a4e97c17650f42fd6fe9f36ded7780e7b71d30d70"
+    }
+  },
+  {
+    "kind": "preflight",
+    "run": 51697087868,
+    "job": 159809313055,
+    "artifact": 17812169652,
+    "name": "sb17-closeout-preflight-51697087868",
+    "conclusion": "failure",
+    "source": "b7e383780cd3c53c8b530012b0260a4604303ee3",
+    "zip_sha256": "96773aba92436ce167e5db5607dc8a1a72f25ab0975d25421ab537561736f942",
+    "internal_checksums": 1,
+    "files": {
+      "artifact.zip": "96773aba92436ce167e5db5607dc8a1a72f25ab0975d25421ab537561736f942",
+      "run.json": "5c94b0289e191620ed5add20cc3c9df239105dab0a8212bb905192b20bf4a860",
+      "job.json": "10ae626600a02ae2569bbd698841281a9174e74360e2a84b19cae985bf1c0dc7",
+      "artifact.json": "bcd0e5c36627f7970454952c69c34d871e08c9ba964cabef8f43716d68175414",
+      "job.log": "3d471c9da0c129dc14e1222d2684529f574f7fff6ee057c0861966746e000cff",
+      "zip-members.json": "74ea283d1dea0de302c6e13444c98be8e0f60605e39774e18e7f5a02663fca98"
+    }
+  },
+  {
+    "kind": "preflight",
+    "run": 51697710324,
+    "job": 159811342796,
+    "artifact": 17814036610,
+    "name": "sb17-closeout-preflight-51697710324",
+    "conclusion": "success",
+    "source": "38b43d586e01e6df3f28b69fde80e46292443bdf",
+    "zip_sha256": "95e536a5cdcf824d5ad4714a6d5f77bdd843461dff512106de5c593f26f91bbd",
+    "internal_checksums": 8,
+    "files": {
+      "artifact.zip": "95e536a5cdcf824d5ad4714a6d5f77bdd843461dff512106de5c593f26f91bbd",
+      "run.json": "341b6c98f3a59edefc5d19e21bbb85468af5d2851f506973288f25ca8f689b05",
+      "job.json": "989f3a2e4d74cfb5113dd9883a05dfa7e0f772d3e0032d3d8efdb9d93f760433",
+      "artifact.json": "76b1d97124e07552a3d93c03ad1e6600482de61058165b1d28340eb9153b3be3",
+      "job.log": "75bfe409f52bd2d1a5a29952d5d10a7d08ac0ce850a172dcd28f108b6c598e58",
+      "zip-members.json": "4daac25b575285b8ac0efd9b17f8ae22c14d2e43b5eb0f0bef18fc6fb51e7377"
+    }
+  }
+]

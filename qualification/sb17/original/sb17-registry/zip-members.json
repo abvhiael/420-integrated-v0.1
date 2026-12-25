@@ -1,0 +1,9 @@
+{
+  "SHA256SUMS": "828761a45fe5bd249f2e43589fa6cfa294d71a32afb2c6cfa833fde3bc5de7b1",
+  "anvil.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "catalogue.txt": "09e97970f6633f2b3746e166ea0e08c666ceadb1c4203ebea87da027b55fa9a9",
+  "deployment.json": "4c8e2f5f347409802b24af0b022b4f6904b1e291bd290442744b32360acbceb9",
+  "source.txt": "4c578bb0e64970b3d8ec06307fba346c6cc9fd5fb8e6415d86ee60438643857c",
+  "unsigned.json": "5832dbf9a8ddbafedf4255e540c645c08fc21292d1a1d2a75c3079ec27bbf394",
+  "unsigned.txt": "ab7ad318cffc768aea8e511dc4cb4960fc909f3075001cc16aba13a279784ae2"
+}

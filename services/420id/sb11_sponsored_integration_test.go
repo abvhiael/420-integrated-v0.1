@@ -42,11 +42,13 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  grants,e:=os.ReadFile("../shutterbud/grants.sql");if e!=nil{t.Fatal(e)};if _,e=admin.Exec(string(grants));e!=nil{t.Fatal(e)}
  if e=sb.Ready(ctx,runtime);e!=nil{t.Fatal(e)}
  if _,e=runtime.Exec("UPDATE shutterbud.sponsored_admissions SET adult_verified=true");e==nil{t.Fatal("runtime can self-admit")}
- var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count!=13{t.Fatal("migration ledger",count,e)}
+ var count int;if e=admin.QueryRow("SELECT count(*) FROM shutterbud.schema_versions").Scan(&count);e!=nil||count!=14{t.Fatal("migration ledger",count,e)}
  store,e:=NewStore(db,[]string{"bong-goggles",sb.AppID});if e!=nil{t.Fatal(e)}
  mail:=&testMailer{};auth,e:=NewAuth(store,mail,testOrigin,testRP);if e!=nil{t.Fatal(e)}
  uid1,_:=newID();uid2,_:=newID();emails:=[]string{uid1+"@example.org",uid2+"@example.org"};secret:=bytes.Repeat([]byte{42},32)
- central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ central,e:=NewAcceptanceHandler(auth,AcceptanceConfig{Emails:emails,RateKey:mustRandom(t),SessionApp:"bong-goggles",WalletChainID:31337,ShutterBudEconomicsKey:bytes.Repeat([]byte{8},32),SSOClients:[]SSOClient{{App:sb.AppID,Name:"ShutterBud",RedirectURI:sb.Origin+gateway.APIPath+"auth/callback",Secret:encodeBytes(secret)}}});if e!=nil{t.Fatal(e)}
+ identityTLS:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){r.Host=testRP;central.ServeHTTP(w,r)}));defer identityTLS.Close()
+ binding:=sb.WalletBindingClient{Origin:identityTLS.URL,Credential:encodeBytes(secret),HTTP:identityTLS.Client()}
  client:=&http.Client{Transport:sb08Transport(func(r *http.Request)(*http.Response,error){
   q:=httptest.NewRequest(r.Method,testOrigin+r.URL.Path,r.Body);q.Header=r.Header.Clone();q.RemoteAddr="127.0.0.23:12345";w:=httptest.NewRecorder();central.ServeHTTP(w,q);return w.Result(),nil
  })}
@@ -86,7 +88,7 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  var accounts []string;if e=json.Unmarshal([]byte(cast("rpc","--rpc-url",rpcURL,"eth_accounts")),&accounts);e!=nil||len(accounts)<3{t.Fatal("local accounts",e)}
  operator,viewer,other:=strings.ToLower(accounts[0]),strings.ToLower(accounts[1]),strings.ToLower(accounts[2])
  read:=func(name,typ string)string{return strings.ToLower(cast("call","--rpc-url",rpcURL,fixture,name+"()("+typ+")"))}
- cfg:=sb.SponsoredConfig{ChainID:"0x7a69",Campaigns:read("campaigns","address"),Treasury:read("treasury","address"),Proofs:read("proofs","address"),Consent:read("consent","address"),Rewards:read("rewards","address"),Verifier:read("gate","address"),DeploymentBlock:"0x0",ApprovalManifest:"0x"+strings.Repeat("f",64),HistoryManifest:read("manifest","bytes32"),CodeSHA256:map[string]string{},SourceCredential:strings.Repeat("v",40),SubjectKey:bytes.Repeat([]byte{8},32),EngagementKey:bytes.Repeat([]byte{7},32),Identity:db}
+ cfg:=sb.SponsoredConfig{ChainID:"0x7a69",Campaigns:read("campaigns","address"),Treasury:read("treasury","address"),Proofs:read("proofs","address"),Consent:read("consent","address"),Rewards:read("rewards","address"),Verifier:read("gate","address"),DeploymentBlock:"0x0",ApprovalManifest:"0x"+strings.Repeat("f",64),HistoryManifest:read("manifest","bytes32"),CodeSHA256:map[string]string{},SourceCredential:strings.Repeat("v",40),EngagementKey:bytes.Repeat([]byte{7},32),Identity:binding}
  id,policy:=read("campaign","bytes32"),read("policy","bytes32")
  var prepared struct{Creative sb.SponsoredCreative;Assets []sb.SponsoredAsset;Metadata string}
  raw,e:=os.ReadFile(os.Getenv("SB11_CREATIVE"));if e!=nil||json.Unmarshal(raw,&prepared)!=nil{t.Fatal("prepared visual fixture",e)}
@@ -106,7 +108,7 @@ func TestSB11ActualSponsoredHTTPAndSettlement(t *testing.T){
  link:=func(subject,wallet string)string{
   t.Helper();var account string;if e=db.QueryRow("SELECT account_id::text FROM account420.app_subjects WHERE subject_id=$1 AND app_id=$2",subject,sb.AppID).Scan(&account);e!=nil{t.Fatal(e)}
   wid,_:=newID();if _,e=db.Exec("INSERT INTO account420.wallet_links(id,account_id,chain_id,wallet_address,kind) VALUES($1,$2,31337,$3,'eoa')",wid,account,wallet);e!=nil{t.Fatal(e)}
-  mac:=hmac.New(sha256.New,cfg.SubjectKey);mac.Write([]byte("420/ATTENTION/SUBJECT/V1\x00"+account));return "0x"+hex.EncodeToString(mac.Sum(nil))
+  mac:=hmac.New(sha256.New,bytes.Repeat([]byte{8},32));mac.Write([]byte("420/ATTENTION/SUBJECT/V1\x00"+account));return "0x"+hex.EncodeToString(mac.Sum(nil))
  }
  key:=link(subjectA,viewer);_ = link(subjectB,other)
  transact:=func(from,to,sig string,args ...string){t.Helper();v:=[]string{"send","--rpc-url",rpcURL,"--unlocked","--from",from,to,sig};cast(append(v,args...)...);cast("rpc","--rpc-url",rpcURL,"anvil_mine","0x45","0x0")}

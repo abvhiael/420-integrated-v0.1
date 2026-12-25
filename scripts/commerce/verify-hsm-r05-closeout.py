@@ -4,6 +4,12 @@ CANDIDATE='c14b7c3710b60c6f2b28584e9156bb4f6bc08314'
 ALLOWED=set([".github/workflows/hsm-r05-archive.yml",".github/workflows/hsm-r05-closeout-preflight.yml",".github/workflows/hsm-r05-dependency-corrective.yml",".github/workflows/hsm-r05-refunds.yml","commerce/README.md","commerce/qualification/hsm-r05-abi.mjs","commerce/sql/007-refund-reconciliation.sql","commerce/src/authority.mjs","commerce/src/database.mjs","commerce/src/refund.mjs","commerce/src/service.mjs","commerce/test/com6-merchant-operations.test.mjs","commerce/test/hsm-r05-refund.test.mjs","commerce/test/service.test.mjs","commerce/web/README.md","commerce/web/core/wallet.js","commerce/web/merchant-refund.js","commerce/web/native-pay.js","commerce/web/operations.js","commerce/web/package-lock.json","commerce/web/package.json","commerce/web/public-core.js","commerce/web/public.css","commerce/web/public.js","commerce/web/test/browser-r05.mjs","commerce/web/test/merchant-refund.test.mjs","contracts/test/HSMR05RefundRecovery.t.sol","scripts/commerce/qualify-hsm-r05-abi.py","scripts/commerce/qualify-hsm-r05.py",".github/workflows/resource-protocol-audit.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/contracts-hardening.yml",".github/workflows/420arbitration-consumers.yml",".github/workflows/420arbitration-pre10-whole-stack.yml",".github/workflows/pay-ecosystem.yml",".github/workflows/commerce-security-readiness.yml","scripts/commerce/verify-hsm-r05-closeout.py",".github/workflows/hsm-r05-closeout-scope.yml",".github/workflows/hsm-r05-final-archive.yml","docs/commerce/HSM-ACCEPTANCE.json","docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md","docs/commerce/HSM-R05-REFUNDS.md"])
 OWNERS={"resource-protocol-audit.yml":["dependency-scope"],"resource-8a8-capacity-manifest.yml":["dependency-scope"],"420bet-dice-level1.yml":["content-scope"],"420bet-poker-ws7-consolidated-adversarial.yml":["content-scope"],"contracts-hardening.yml":["hardening"],"420arbitration-consumers.yml":["commerce","launchpad"],"420arbitration-pre10-whole-stack.yml":["full-browser-local-evm","indexer-api-reorg","consumer-remedy-accounting","wallet-session-privacy"],"pay-ecosystem.yml":["ecosystem"],"commerce-security-readiness.yml":["scope","repository-readiness"]}
 GATE="  hsm-r05-scope:\n    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r05-refunds') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'HSM-R05'))\n    permissions:\n      contents: read\n    uses: ./.github/workflows/hsm-r05-closeout-scope.yml\n"
+DOC_LINKS={"docs/BONG-GOGGLES-CLASSICS-ROADMAP.md":["qualification/mj3/FINAL-ACCEPTANCE.json"],"docs/games/classics/MJ-2-TABLETOP.md":["qualification/mj2/LOCAL.json"],"docs/games/classics/MJ-3-RULES-ENGINE.md":["qualification/mj3-1/FINAL-FREEZE.json","qualification/mj3-2/FINAL-ACCEPTANCE.json","qualification/mj3-3/FINAL-ACCEPTANCE.json","qualification/mj3-4/FINAL-ACCEPTANCE.json","qualification/mj3-5/FINAL-ACCEPTANCE.json","qualification/mj3-6/FINAL-ACCEPTANCE.json","qualification/mj3-7/FINAL-ACCEPTANCE.json","qualification/mj3-8/FINAL-ACCEPTANCE.json","qualification/mj3-9/FINAL-ACCEPTANCE.json","qualification/mj3/FINAL-ACCEPTANCE.json"],"docs/games/classics/MJ-3.1-RULESET.md":["qualification/mj3-1/FINAL-FREEZE.json"],"docs/shutterbud/SB-09-ECONOMICS.md":["shutterbud/integrations/economics/economic-specification.json","shutterbud/integrations/economics/audit.json","shutterbud/integrations/economics/contract-interfaces.json","shutterbud/integrations/economics/adversarial-matrix.json"],"docs/smoke-signals/SMOKESIGNALS-ECONOMICS.md":["smoke-signals/integrations/economics/audit.json"]}
+DOC_PIN="f905cdd188c816cb21c2cf44e340cfe6a993f850"
+DOC_PREFIX="https://github.com/abvhiael/420-integrated-v0.1/blob/f905cdd188c816cb21c2cf44e340cfe6a993f850/"
+SB_DESCRIPTOR="contracts/src/shutterbud/ShutterBudApplication420.sol"
+SB_BLOB="a66b001c44fb535bf5e914541897350cb6555b32"
+ALLOWED.update(DOC_LINKS)
 ROOT=pathlib.Path('qualification/hsm-r05')
 def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -14,10 +20,27 @@ anchor=git('merge-base',base,head) if os.environ['EVENT']=='pull_request' else b
 changes=set(git('diff','--name-only',anchor,head).splitlines())
 assert {'commerce/sql/007-refund-reconciliation.sql','contracts/test/HSMR05RefundRecovery.t.sol'}<=changes
 assert all(p in ALLOWED or p.startswith('qualification/hsm-r05/') for p in changes),sorted(changes-ALLOWED)
-git('diff','--exit-code',CANDIDATE,head,'--','commerce','contracts','packages/420-sdk','scripts/commerce',':(exclude)scripts/commerce/verify-hsm-r05-closeout.py')
+# The only concurrent contract addition is the already-merged immutable SB-17 descriptor.
+# Assert its exact blob identity and presence in the event base; no HSM dependency changes allowed.
+assert SB_DESCRIPTOR not in changes
+assert git('rev-parse',anchor+':'+SB_DESCRIPTOR)==SB_BLOB
+assert git('rev-parse',head+':'+SB_DESCRIPTOR)==SB_BLOB
+git('diff','--exit-code',CANDIDATE,head,'--','commerce','contracts','packages/420-sdk','scripts/commerce',':(exclude)scripts/commerce/verify-hsm-r05-closeout.py',':(exclude)'+SB_DESCRIPTOR)
+assert set(DOC_LINKS)<=changes
+assert sum(map(len,DOC_LINKS.values()))==18
+for p,targets in DOC_LINKS.items():
+    expected=subprocess.check_output(['git','show',anchor+':'+p],text=True)
+    relative='../'*p.count('/')
+    for t in targets:
+        assert git('cat-file','-t',DOC_PIN+':'+t)=='blob',t
+        old=']('+relative+t+')'
+        assert expected.count(old)==1,(p,t)
+        expected=expected.replace(old,']('+DOC_PREFIX+t+')')
+    assert pathlib.Path(p).read_text()==expected,p
+
 for name,jobs in OWNERS.items():
     p='.github/workflows/'+name
-    original=subprocess.check_output(['git','show','4020840e60bc2ddc513df87b9bcc406d76837c41:'+p],text=True)
+    original=subprocess.check_output(['git','show',anchor+':'+p],text=True)
     expected=original.replace('\njobs:\n','\njobs:\n'+GATE,1)
     assert expected!=original,p
     for j in jobs:

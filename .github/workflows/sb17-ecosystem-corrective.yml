@@ -1,0 +1,121 @@
+name: SB-17 corrective catalogue and scoped directory qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb17']
+    paths: ['.github/workflows/sb17-ecosystem-corrective.yml']
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Actual local governance registration and Indexer/AppStore recovery
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb17-registry"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          export SB17_ANVIL_RPC=http://127.0.0.1:8545
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 --silent > "$d/anvil.txt" 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do cast chain-id --rpc-url "$SB17_ANVIL_RPC" && break; sleep 1; done
+          export SB17_REGISTRY_ROOT="$RUNNER_TEMP/sb17-catalogue"
+          export SB17_DEPLOYMENT="$d/deployment.json"
+          python3 shutterbud/integrations/sb17_registry_fixture.py > "$SB17_DEPLOYMENT"
+          go test -race -tags sb17_registry -count=1 -v -timeout 8m ./services/shutterbud -run '^TestSB17ActualRegistryAppStoreRecovery$' | tee "$d/catalogue.txt"
+      - name: Hash evidence
+        if: always()
+        run: |
+          d="$RUNNER_TEMP/sb17-registry"; mkdir -p "$d"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb17-registry-corrective
+          path: ${{ runner.temp }}/sb17-registry
+  shares:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      SB03_OPERATOR_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/shutterbud?sslmode=disable
+      SB03_RUNTIME_DSN: postgres://shutterbud_runtime:local_runtime_only@127.0.0.1:5432/shutterbud?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Verify exact source and immutable prior migration history
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb17"; mkdir -p "$d"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code 0e89513a74ff8a1e8247eacfc9518c54b4edb039 HEAD -- services/shutterbud/schema.sql 'services/shutterbud/migrations/00[2-9]*.sql' services/shutterbud/migrations/010_darkroom.sql services/shutterbud/migrations/011_communities.sql services/shutterbud/migrations/012_livestream.sql
+          git rev-parse HEAD > "$d/source.txt"
+          node --check services/shutterbud/ecosystem.mjs
+          node --check services/shutterbud/account.mjs
+      - name: Compile affected ShutterBud application
+        run: |
+          set -euo pipefail
+          go build ./cmd/shutterbud ./cmd/420id
+          python -m py_compile services/420bnb/messenger_shutterbud.py
+      - name: Prepare disposable isolated database and Chromium
+        run: |
+          set -euo pipefail
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE DATABASE shutterbud"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "CREATE ROLE shutterbud_runtime LOGIN PASSWORD 'local_runtime_only'"
+          psql "$ACCOUNT420_TEST_DSN" -v ON_ERROR_STOP=1 -c "REVOKE CONNECT ON DATABASE account420_test FROM PUBLIC"
+      - name: Actual scoped ecosystem service interfaces
+        run: |
+          set -euo pipefail
+          export SB17_BROWSER_EVIDENCE="$RUNNER_TEMP/sb17"
+          go test -race -tags account420_integration -count=1 -v -timeout 10m ./services/420id -run '^TestSB17ActualEcosystem$' | tee "$RUNNER_TEMP/sb17/http.txt"
+          test "$(grep -c -- '--- PASS: TestSB17ActualEcosystem' "$RUNNER_TEMP/sb17/http.txt")" -eq 1
+      - name: Hash and verify scoped qualification evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sb17"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/source.txt"
+          (cd "$d" && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sb17-shares-directory-corrective
+          path: ${{ runner.temp }}/sb17
+          if-no-files-found: error
+

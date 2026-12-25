@@ -1,0 +1,188 @@
+{
+  "id": 159710019845,
+  "run_id": 51667066945,
+  "workflow_name": "SB-17 live-tip wallet interface corrective qualification",
+  "head_branch": "feature/shutterbud-sb17",
+  "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/51667066945",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOUDQ1jc8AAAAlL3WBBQ",
+  "head_sha": "d4fa1ae97cf783b0dd370381079f0cfd16d8aa3d",
+  "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/159710019845",
+  "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51667066945/job/159710019845",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-24T21:06:47Z",
+  "started_at": "2026-12-24T21:06:49Z",
+  "completed_at": "2026-12-24T21:10:07Z",
+  "name": "live-tip",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-24T21:06:50Z",
+      "completed_at": "2026-12-24T21:06:51Z"
+    },
+    {
+      "name": "Initialize containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-24T21:06:51Z",
+      "completed_at": "2026-12-24T21:07:06Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-24T21:07:06Z",
+      "completed_at": "2026-12-24T21:07:51Z"
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-24T21:07:51Z",
+      "completed_at": "2026-12-24T21:08:02Z"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-24T21:08:02Z",
+      "completed_at": "2026-12-24T21:08:02Z"
+    },
+    {
+      "name": "Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-24T21:08:02Z",
+      "completed_at": "2026-12-24T21:08:02Z"
+    },
+    {
+      "name": "Run foundry-rs/foundry-toolchain@v1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-24T21:08:02Z",
+      "completed_at": "2026-12-24T21:08:06Z"
+    },
+    {
+      "name": "Verify exact source and immutable prior migration history",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-24T21:08:06Z",
+      "completed_at": "2026-12-24T21:08:06Z"
+    },
+    {
+      "name": "Qualify Media spool and compile affected ShutterBud application",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-24T21:08:06Z",
+      "completed_at": "2026-12-24T21:08:18Z"
+    },
+    {
+      "name": "Prepare disposable isolated database and Chromium",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-24T21:08:18Z",
+      "completed_at": "2026-12-24T21:08:52Z"
+    },
+    {
+      "name": "Actual local livestream, registry and Pay",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-24T21:08:52Z",
+      "completed_at": "2026-12-24T21:10:03Z"
+    },
+    {
+      "name": "Hash and verify scoped qualification evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-24T21:10:03Z",
+      "completed_at": "2026-12-24T21:10:03Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-24T21:10:03Z",
+      "completed_at": "2026-12-24T21:10:04Z"
+    },
+    {
+      "name": "Post Run foundry-rs/foundry-toolchain@v1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21,
+      "started_at": "2026-12-24T21:10:04Z",
+      "completed_at": "2026-12-24T21:10:04Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22,
+      "started_at": "2026-12-24T21:10:04Z",
+      "completed_at": "2026-12-24T21:10:04Z"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23,
+      "started_at": "2026-12-24T21:10:04Z",
+      "completed_at": "2026-12-24T21:10:04Z"
+    },
+    {
+      "name": "Post Run actions/setup-go@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 24,
+      "started_at": "2026-12-24T21:10:04Z",
+      "completed_at": "2026-12-24T21:10:04Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 25,
+      "started_at": "2026-12-24T21:10:04Z",
+      "completed_at": "2026-12-24T21:10:04Z"
+    },
+    {
+      "name": "Stop containers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26,
+      "started_at": "2026-12-24T21:10:04Z",
+      "completed_at": "2026-12-24T21:10:05Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 27,
+      "started_at": "2026-12-24T21:10:05Z",
+      "completed_at": "2026-12-24T21:10:05Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/159710019845",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "runner_id": 1000218868,
+  "runner_name": "GitHub Actions 1000218868",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

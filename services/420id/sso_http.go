@@ -74,7 +74,7 @@ func (h *AcceptanceHandler) ssoBackendRoute(w http.ResponseWriter,r *http.Reques
  key:=sha256.Sum256([]byte(r.Header.Get("Authorization")))
  app,secret,ok:=r.BasicAuth()
  client,clientErr:=h.sso.CheckClient(app,secret)
- inspect:=ok&&clientErr==nil&&(r.URL.Path=="/v1/sso/introspect"||r.URL.Path=="/v1/sso/liftd-status")
+ inspect:=ok&&clientErr==nil&&(r.URL.Path=="/v1/sso/introspect"||r.URL.Path=="/v1/sso/liftd-status"||r.URL.Path=="/v1/sso/shutterbud-wallet-binding")
  if !inspect{
   if e=h.limit(ctx,key[:],r.RemoteAddr,false);e!=nil{
    if errors.Is(e,errLimited){deny(w,429)}else{deny(w,503)};return
@@ -115,6 +115,8 @@ func (h *AcceptanceHandler) ssoBackendRoute(w http.ResponseWriter,r *http.Reques
   if e!=nil{deny(w,503);return}
   if !result.Active{reply(w,200,map[string]bool{"active":false});return}
   reply(w,200,result)
+ case "/v1/sso/shutterbud-wallet-binding":
+  h.shutterBudWalletBinding(ctx,w,client,raw)
  case "/v1/sso/revoke":
   var body struct{Token string}
   if !decodeRequest(raw,&body){deny(w,400);return}

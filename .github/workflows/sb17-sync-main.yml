@@ -1,0 +1,32 @@
+name: SB-17 preserve intervening main changes
+on:
+  push:
+    branches: ['feature/shutterbud-sb17']
+    paths: ['.github/workflows/sb17-sync-main.yml']
+permissions:
+  contents: write
+jobs:
+  integrate-main:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge exact main into feature branch without force or main modification
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main feature/shutterbud-sb17
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/feature/shutterbud-sb17)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/main)" = "f9eee3688fcd9398a199706fe0d9154ab2ee37b0"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --no-ff origin/main -m 'SB-17 integrate intervening main changes for dependency requalification [skip ci]'
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          git merge-base --is-ancestor "f9eee3688fcd9398a199706fe0d9154ab2ee37b0" HEAD
+          git diff --exit-code "$GITHUB_SHA" HEAD -- services/shutterbud services/420id services/smoke-signals appstore internal/ecosystemshare internal/shutterprojection
+          git push origin HEAD:refs/heads/feature/shutterbud-sb17
+          git fetch --no-tags origin refs/heads/feature/shutterbud-sb17
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          echo "Verified integration candidate $(git rev-parse HEAD)"

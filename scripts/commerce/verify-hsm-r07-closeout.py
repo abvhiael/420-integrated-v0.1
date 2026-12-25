@@ -93,6 +93,8 @@ def verify_archive():
         a=next(a for a in json.loads((ROOT/str(run)/'artifacts.json').read_text())['artifacts'] if a['id']==aid)
         assert a['digest']=='sha256:'+digest and a['workflow_run']['head_sha']==head
         assert verify_zip(d/'original.zip',entry)==json.loads((d/'members.json').read_text())
+    attempt=(ROOT/'archive-attempt-51756234881.log').read_text()
+    assert 'no tests match the provided pattern' in attempt and 'AssertionError' in attempt
     registry=(ROOT/'registry-authority.log').read_text()
     assert 'test_REG_INV_009_registry_publication_grants_no_real_resident_authority' in registry and '1 tests passed, 0 failed, 0 skipped' in registry
     assert git('diff','--name-only',ORIGINAL,CORRECTIVE,'--','contracts')==''
@@ -114,7 +116,7 @@ def verify_scope():
     for p in original-owners:
         git('diff','--exit-code',CANDIDATE,head,'--',p)
     for p in owners:
-        assert pathlib.Path(p).read_text()==transform(git('show',CANDIDATE+':'+p)+'\n'),p
+        assert pathlib.Path(p).read_text()==transform(subprocess.check_output(['git','show',CANDIDATE+':'+p],text=True)),p
     count=verify_archive()
     m=next(m for m in json.loads(pathlib.Path('docs/commerce/HSM-ACCEPTANCE.json').read_text())['milestones'] if m['id']=='HSM-R07')
     assert m['status']=='CLOSED_ON_VERIFIED_MERGE' and m['qualified_sha']==CANDIDATE and m['archive']=='qualification/hsm-r07/'

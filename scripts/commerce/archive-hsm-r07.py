@@ -13,6 +13,7 @@ def put(p,b):
 def dump(p,x):put(p,(json.dumps(x,indent=2,sort_keys=True)+'\n').encode())
 for run in sorted({x[2] for x in v.SPECS}):
     for n,ep in [('run.json',f'runs/{run}'),('jobs.json',f'runs/{run}/jobs?per_page=100'),('artifacts.json',f'runs/{run}/artifacts?per_page=100')]:put(root/str(run)/n,get(ep))
+put(root/'archive-attempt-51756234881.log',get('jobs/160000539436/logs'))
 records=[]
 for entry in v.SPECS:
     key,job,run,jid,aid,digest,head,status=entry

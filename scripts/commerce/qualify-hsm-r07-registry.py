@@ -12,4 +12,6 @@ with tempfile.TemporaryDirectory(prefix='hsm-r07-registry-') as tmp:
     target=pathlib.Path(tmp);shutil.copy2(contracts/'foundry.toml',target/'foundry.toml')
     for p in files:
         dest=target/p.relative_to(contracts);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest)
-    subprocess.run(['forge','test','--match-contract','RegistryInvariantCoverage420Test','--match-test','^test_REG_INV_009_registry_publication_grants_no_real_resident_authority$','-vv'],cwd=target,check=True)
+    result=subprocess.run(['forge','test','--match-contract','RegistryInvariantCoverage420Test','--match-test','test_REG_INV_009_registry_publication_grants_no_real_resident_authority','-vv'],cwd=target,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    print(result.stdout,flush=True)
+    assert result.returncode==0 and '[PASS] test_REG_INV_009_registry_publication_grants_no_real_resident_authority(' in result.stdout and '1 tests passed, 0 failed, 0 skipped' in result.stdout,'required registry test not executed successfully'

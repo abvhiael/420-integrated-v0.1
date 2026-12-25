@@ -1,4 +1,4 @@
-name: HSM-R07 evidence archive and exact closeout scope
+name: HSM-R07 corrected Registry selector and evidence archive
 on:
   push:
     branches: ['implementation/hsm-r07-merchant-storefront']

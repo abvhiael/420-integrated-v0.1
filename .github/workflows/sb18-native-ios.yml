@@ -1,0 +1,62 @@
+name: SB-18 iOS native qualification
+on:
+  push:
+    branches: ['feature/shutterbud-sb18']
+    paths: ['.github/workflows/sb18-native-ios.yml']
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and build exact iOS source
+        run: |
+          set -euo pipefail
+          mkdir -p sb18-ios-evidence
+          git rev-parse HEAD > sb18-ios-evidence/source.txt
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version > sb18-ios-evidence/xcode.txt
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen --version > sb18-ios-evidence/xcodegen.txt
+          (cd shutterbud/mobile/ios && xcodegen generate)
+          P=shutterbud/mobile/ios/ShutterBud.xcodeproj
+          xcodebuild -project "$P" -scheme ShutterBud -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/sb18-release" CODE_SIGNING_ALLOWED=NO build > sb18-ios-evidence/release.txt 2>&1 || { tail -n 100 sb18-ios-evidence/release.txt; exit 1; }
+          ditto -c -k --keepParent "$RUNNER_TEMP/sb18-release/Build/Products/Release-iphoneos/ShutterBud.app" sb18-ios-evidence/ShutterBud-device-unsigned.zip
+      - name: Compare clean repeat unsigned app content
+        run: |
+          set -euo pipefail
+          P=shutterbud/mobile/ios/ShutterBud.xcodeproj
+          app="$RUNNER_TEMP/sb18-release/Build/Products/Release-iphoneos/ShutterBud.app"
+          (cd "$app" && find . -type f -print0 | sort -z | xargs -0 shasum -a 256) > sb18-ios-evidence/release-content-first.txt
+          xcodebuild -project "$P" -scheme ShutterBud -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/sb18-release" CODE_SIGNING_ALLOWED=NO clean build > sb18-ios-evidence/repeat-build.txt 2>&1 || { tail -n 100 sb18-ios-evidence/repeat-build.txt; exit 1; }
+          (cd "$app" && find . -type f -print0 | sort -z | xargs -0 shasum -a 256) > sb18-ios-evidence/release-content-repeat.txt
+          cmp sb18-ios-evidence/release-content-first.txt sb18-ios-evidence/release-content-repeat.txt
+      - name: Real iOS simulator qualification
+        run: |
+          set -euo pipefail
+          id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(x["udid"] for k,v in json.load(sys.stdin)["devices"].items() if "iOS" in k for x in v if "iPhone" in x["name"]))')
+          xcrun simctl boot "$id" || true
+          xcrun simctl bootstatus "$id" -b
+          xcodebuild -project shutterbud/mobile/ios/ShutterBud.xcodeproj -scheme ShutterBud -configuration Debug -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/sb18-sim" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- test > sb18-ios-evidence/simulator.txt 2>&1 || { tail -n 120 sb18-ios-evidence/simulator.txt; exit 1; }
+          grep -q 'TEST SUCCEEDED' sb18-ios-evidence/simulator.txt
+          app="$RUNNER_TEMP/sb18-sim/Build/Products/Debug-iphonesimulator/ShutterBud.app"
+          codesign --verify --deep --strict "$app"
+          codesign -d --entitlements :- "$app" > sb18-ios-evidence/simulator-entitlements.plist
+          ditto -c -k --keepParent "$app" sb18-ios-evidence/ShutterBud-simulator.zip
+      - if: always()
+        run: |
+          mkdir -p sb18-ios-evidence
+          (cd sb18-ios-evidence && find . -type f ! -name SHA256SUMS -print0 | xargs -0 shasum -a 256 > SHA256SUMS)
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sb18-ios
+          path: sb18-ios-evidence/
+          if-no-files-found: error

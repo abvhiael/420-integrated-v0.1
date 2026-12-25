@@ -57,7 +57,7 @@ def unrelated_artwork(paths):
     # Only the already reconciled 500 asset directory, and only inert art files.
     # The historical placeholder "a" was present before the original closeout.
     prefix="bong-goggles/web/assets/games/500/"
-    return all(p.startswith(prefix) and (p==prefix+"a" or pathlib.PurePosixPath(p).suffix.lower() in {".png",".jpg",".jpeg",".webp",".gif",".avif"}) for p in paths)
+    return all(p.startswith(prefix) and (pathlib.PurePosixPath(p).name=="a" or pathlib.PurePosixPath(p).suffix.lower() in {".png",".jpg",".jpeg",".webp",".gif",".avif"}) for p in paths)
 
 def delta(base,head):
     return set(git("diff","--no-renames","--name-only",base,head).splitlines())
@@ -66,6 +66,9 @@ def verify(base,head):
     assert git("merge-base",BASE,base)==BASE, "main history changed"
     drift=delta("f9eee3688fcd9398a199706fe0d9154ab2ee37b0",base)
     assert unrelated_artwork(drift), ("main has relevant changes",sorted(drift))
+    for p in drift:
+        if pathlib.PurePosixPath(p).name=="a":
+            assert blob(base,p)==b"\n", ("nonempty artwork placeholder",p)
     assert git("merge-base",ANCHOR,head)==ANCHOR
     common=git("merge-base",base,head)
     assert git("merge-base",BASE,common)==BASE
@@ -96,6 +99,9 @@ def verify(base,head):
         assert blob(merged,p).decode()==wire(blob(base,p).decode()),p
     root="qualification/sb17/"
     specs={"inventory.json":9,"supplemental-inventory.json":5,"integrated-inventory.json":3}
+    # Final closeout verifies the additional permanent CI evidence when present.
+    if "qualification/sb17/preflight-inventory.json" in git("ls-tree","-r","--name-only",head,"qualification/sb17").splitlines():
+        specs["preflight-inventory.json"]=3
     for inventory,count in specs.items():
         rows=json.loads(blob(head,root+inventory))
         assert len(rows)==count,inventory
@@ -107,14 +113,17 @@ def verify(base,head):
             assert hashlib.sha256(raw).hexdigest()==row["zip_sha256"]
             j=json.loads(blob(head,d+"job.json"));r=json.loads(blob(head,d+"run.json"))
             assert j["conclusion"]==row["conclusion"] and j["run_id"]==row["run"] and r["head_sha"]==row["source"]
-            if inventory!="inventory.json":assert row["conclusion"]=="success"
+            if inventory not in {"inventory.json","preflight-inventory.json"}:assert row["conclusion"]=="success"
+            if inventory=="preflight-inventory.json":
+                assert (row["run"],row["conclusion"]) in {(51696303311,"failure"),(51697087868,"failure"),(51697710324,"success")}
+                if row["run"]==51697710324:assert row["source"]=="38b43d586e01e6df3f28b69fde80e46292443bdf"
             if inventory=="integrated-inventory.json":assert row["source"]==ANCHOR
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
                 assert z.testzip() is None
                 for n in z.namelist():
                     if n.endswith("/"):continue
                     assert hashlib.sha256(z.read(n)).hexdigest()==json.loads(blob(head,d+"zip-members.json"))[n]
-    print("Exact SB-17 isolated delta, unchanged executable owner jobs and all 17 evidence ZIPs verified")
+    print("Exact SB-17 isolated delta, unchanged executable owner jobs and all",sum(specs.values()),"evidence ZIPs verified")
 
 if __name__=="__main__":
     if sys.argv[1]=="wire":

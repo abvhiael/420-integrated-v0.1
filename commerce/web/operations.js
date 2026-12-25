@@ -4,12 +4,13 @@ import {WalletSession} from './core/wallet.js';
 import {submitMerchantRefund} from './merchant-refund.js';
 import {reconcileNative420Payment} from './native-pay.js';
 import {receiptLabel} from './public-core.js';
+import {submitMerchantOrderAction} from './merchant-order.js';
 const confirmRefund=terms=>window.confirm('Review canonical Pay action: '+JSON.stringify(terms)+' — broadcast is not finalized delivery.');
 const $=id=>document.getElementById(id),add=(node,tag,text)=>{const element=document.createElement(tag);element.textContent=String(text??'');node.append(element);return element;};
-let session=null,sdk=null,store=null,busy=false,epoch=0,notificationCursor=null;
+let session=null,sdk=null,store=null,busy=false,epoch=0,notificationCursor=null,orderOffset=0,nextOrderOffset=null;
 const status=text=>$('status').textContent=text;
 const fail=e=>{$('error').hidden=false;$('error').textContent=e.code??e.message??'Unavailable';$('error').focus();};
-const clean=()=>{epoch++;session=null;sdk=null;store=null;$('orders').replaceChildren();$('assets').replaceChildren();$('integrations').replaceChildren();$('refunds').replaceChildren();$('disputes').replaceChildren();$('notifications').replaceChildren();notificationCursor=null;$('notifySave').disabled=true;$('notifyMore').disabled=true;$('notifyMore').hidden=true;$('notifyOptIn').checked=false;$('summary').textContent='No merchant selected.';$('analytics').textContent='No verified data.';$('refresh').disabled=true;status('Wallet disconnected; merchant data cleared.');};
+const clean=()=>{epoch++;const previous=session;session=null;if(previous)previous.dispose();sdk=null;store=null;orderOffset=0;nextOrderOffset=null;$('orders-prev').disabled=true;$('orders-next').disabled=true;$('orders').replaceChildren();$('assets').replaceChildren();$('integrations').replaceChildren();$('refunds').replaceChildren();$('disputes').replaceChildren();$('notifications').replaceChildren();notificationCursor=null;$('notifySave').disabled=true;$('notifyMore').disabled=true;$('notifyMore').hidden=true;$('notifyOptIn').checked=false;$('summary').textContent='No merchant selected.';$('analytics').textContent='No verified data.';$('refresh').disabled=true;status('Wallet disconnected; merchant data cleared.');};
 async function action(fn){if(busy)return;busy=true;$('error').hidden=true;try{if(!navigator.onLine)throw Error('Offline');await fn();}catch(e){fail(e);}finally{busy=false}}
 function refundControls(li,proposal,id,attemptId,request){
  const merchant=proposal?.merchantIntent;
@@ -30,15 +31,64 @@ function refundControls(li,proposal,id,attemptId,request){
  }
  const pay=add(li,'button','Review and fund refund via Wallet');pay.type='button';pay.addEventListener('click',()=>action(()=>send(false)));
 }
+function merchantControls(li,item,id,current,signed,connected){
+ const active=()=>{if(epoch!==current||store!==id||session!==connected||!connected.address)throw Error('Wallet or merchant store changed');};
+ const pendingKey=action=>'hsm-r09:merchant:'+connected.config.chainId+':'+connected.address+':'+item.orderId+':'+action;
+ const make=(label,actionName,request)=>{
+   const key=pendingKey(actionName),raw=localStorage.getItem(key);
+   if(raw!==null){
+     add(li,'p','Prior '+actionName+' submission unresolved. '+raw+' · Refresh finalized state before retrying.');
+     const recover=add(li,'button','Check pending '+actionName);recover.type='button';recover.addEventListener('click',()=>action(async()=>{
+       active();let hash;try{hash=JSON.parse(raw).hash;}catch{/* keep unresolved */}
+       if(!hash){if(window.confirm('Release only if Wallet activity confirms no transaction was submitted.')){localStorage.removeItem(key);await load();}return;}
+       const receipt=await connected.provider.request({method:'eth_getTransactionReceipt',params:[hash]});active();
+       if(receipt?.status==='0x0'){const finalized=await connected.provider.request({method:'eth_getBlockByNumber',params:['finalized',false]});active();if(finalized?.number&&BigInt(receipt.blockNumber)<=BigInt(finalized.number)){const block=await connected.provider.request({method:'eth_getBlockByNumber',params:[receipt.blockNumber,false]});active();if(block?.hash===receipt.blockHash){localStorage.removeItem(key);await load();return;}}}
+       status('Prior transaction is not confirmed failed at finality.');
+     }));return;
+   }
+   const b=add(li,'button',label);b.type='button';b.addEventListener('click',()=>action(async()=>{
+     active();const input=request();const plan=await signed.merchantOrderAction(id,item.attempt_id,input);active();
+     if(localStorage.getItem(key)!==null)throw Error('Prior submission unresolved');
+     let approved=false;
+     try{
+       const receipt=await submitMerchantOrderAction(connected,plan,{...item,...input},{approve:terms=>{
+         active();if(!window.confirm('Review canonical '+terms.action+': '+JSON.stringify(terms)+' · zero value; broadcast is not final.'))return false;
+         localStorage.setItem(key,JSON.stringify({hash:null}));approved=true;return true;
+       }});
+       localStorage.setItem(key,JSON.stringify({hash:receipt.transactionHash}));active();add(li,'p',receipt.state+' · '+receipt.transactionHash+' · Refresh after finality.');b.disabled=true;
+     }catch(e){if(approved&&e?.code===4001)localStorage.removeItem(key);throw e;}
+   }));
+ };
+ const seller=item.seller===connected.address;
+ if(item.state!=='MERCHANT_INVOICE_PENDING')localStorage.removeItem(pendingKey('createMerchantInvoice'));
+ if(['CANCELLED','PAID','FULFILLED','COMPLETED','DISPUTED','REFUNDED'].includes(item.state))localStorage.removeItem(pendingKey('cancelOrder'));
+ if(['FULFILLED','COMPLETED','REFUNDED','DISPUTED'].includes(item.state))localStorage.removeItem(pendingKey('recordFulfillment'));
+ if(seller&&item.state==='MERCHANT_INVOICE_PENDING'&&item.asset==='0x'+'0'.repeat(40)&&connected.config.nativePayment?.approved){
+   const fields=add(li,'div','');const label=add(fields,'label','Invoice validity (hours)'),hours=document.createElement('input');hours.type='number';hours.min='1';hours.max='168';hours.step='1';hours.value='24';label.append(hours);
+   const refundLabel=add(fields,'label','Refund window after expiry (days)'),days=document.createElement('input');days.type='number';days.min='0';days.max='90';days.step='1';days.value='30';refundLabel.append(days);
+   make('Review and issue guarded Pay invoice','createMerchantInvoice',()=>{if(!hours.checkValidity()||!days.checkValidity()||hours.value===''||days.value==='')throw Error('Valid invoice and refund windows required');return {action:'createMerchantInvoice',expiresInSeconds:Number(hours.value)*3600,refundWindowSeconds:Number(days.value)*86400};});
+ }
+ if(seller&&['MERCHANT_INVOICE_PENDING','PAYMENT_SIGNATURE_REQUIRED'].includes(item.state))make('Review cancellation of unpaid order','cancelOrder',()=>({action:'cancelOrder'}));
+ if(seller&&item.state==='PAID'&&item.paid===true&&item.refundAuthorizedBaseUnits==='0'){
+   const label=add(li,'label','Fulfilment commitment (0x + 64 lowercase hex)'),input=document.createElement('input');input.required=true;input.pattern='0x[a-f0-9]{64}';label.append(input);
+   make('Review and record fulfilment','recordFulfillment',()=>{if(!input.checkValidity()||/^0x0{64}$/.test(input.value))throw Error('Valid nonzero fulfilment commitment required');return {action:'recordFulfillment',fulfillmentHash:input.value};});
+ }
+ if(item.reserved||item.state==='COMPLETED'){
+   const detail=add(li,'div',''),b=add(detail,'button','View private delivery details');b.type='button';const result=add(detail,'div','');b.addEventListener('click',()=>action(async()=>{active();const delivery=await signed.merchantOrderDelivery(id,item.attempt_id);active();result.replaceChildren();add(result,'p','Delivery address: '+delivery.address);add(result,'p','Contact: '+delivery.contact);}));
+   const hide=add(detail,'button','Hide delivery details');hide.type='button';hide.addEventListener('click',()=>result.replaceChildren());
+ }
+}
 async function load(){
  if(!sdk||!store)throw Error('Connect Wallet and select a store');
- const current=epoch,id=store;
- const [orders,analytics,integrations,refunds,disputes,preferences,notifications]=await Promise.all([sdk.merchantOperations(id),sdk.merchantAnalytics(id),sdk.merchantIntegrations(id),sdk.merchantRefunds(id),sdk.merchantDisputes(id),sdk.merchantNotificationPreferences(id),sdk.merchantNotifications(id)]);
+ const current=epoch,id=store,signed=sdk,connected=session;
+ const [orders,analytics,integrations,refunds,disputes,preferences,notifications]=await Promise.all([sdk.merchantOperations(id,orderOffset,25),sdk.merchantAnalytics(id),sdk.merchantIntegrations(id),sdk.merchantRefunds(id),sdk.merchantDisputes(id),sdk.merchantNotificationPreferences(id),sdk.merchantNotifications(id)]);
  if(current!==epoch||id!==store)throw Error('Wallet identity changed');
  $('orders').replaceChildren();$('assets').replaceChildren();$('integrations').replaceChildren();$('refunds').replaceChildren();
- $('summary').textContent=orders.totalCount+' order attempts · '+orders.items.length+' shown · chain '+orders.provenance.chainId+' · finalized block '+orders.provenance.blockNumber;
+ nextOrderOffset=orders.nextOffset;$('orders-prev').disabled=orderOffset===0;$('orders-next').disabled=nextOrderOffset===null;
+ $('summary').textContent=orders.totalCount+' order attempts · '+orders.items.length+' shown · offset '+orderOffset+' · chain '+orders.provenance.chainId+' · finalized block '+orders.provenance.blockNumber;
  for(const item of orders.items){
   const li=add($('orders'),'li','Order '+item.orderId+' · '+item.state+' · amount '+item.total+' base units in '+item.asset+' · '+receiptLabel(item));
+  merchantControls(li,item,id,current,signed,connected);
   if(item.receiptHash&&item.paymentId)add(li,'p','Final Pay receipt commitment: '+item.receiptHash+' · Payment: '+item.paymentId);
   if(item.paymentId)add(li,'p','Gross including tips: '+item.grossPaidBaseUnits+' · Authorized refund: '+item.refundAuthorizedBaseUnits+' · Delivered refund: '+(item.refundedBaseUnits===null?'UNKNOWN':item.refundedBaseUnits)+' · '+item.refundDeliveryState);
   if(item.recoveryIntent){const recover=add(li,'button','Reconcile Market state (zero value)');recover.type='button';recover.addEventListener('click',()=>action(async()=>{const fresh=await sdk.checkoutStatus(item.attempt_id);const sent=await reconcileNative420Payment(session,fresh,{approve:confirmRefund});add(li,'p',sent.state+' · '+sent.transactionHash); }));}
@@ -171,12 +221,14 @@ $('notifySave').addEventListener('click',()=>action(async()=>{if(!sdk||!store)th
 $('notifyMore').addEventListener('click',()=>action(async()=>{if(!sdk||!store||!notificationCursor)throw Error('No older alerts');const current=store,epochBefore=epoch;const result=await sdk.merchantNotifications(store,25,notificationCursor);if(current!==store||epochBefore!==epoch)throw Error('Wallet changed');for(const n of result.items)add($('notifications'),'li',n.eventName+' · Order '+n.orderId+' · finalized block '+n.blockNumber+(n.read?' · Read':' · Unread'));notificationCursor=result.nextCursor;$('notifyMore').hidden=!notificationCursor;$('notifyMore').disabled=!notificationCursor;}));
 $('connect').addEventListener('click',()=>action(async()=>{
  if(!COMMERCE_CONFIG||!window.ethereum)throw Error('Approved Wallet and manifest required');
- clean();session=new WalletSession(window.ethereum,COMMERCE_CONFIG,{onReset:clean});await session.connect();
+ clean();const connected=new WalletSession(window.ethereum,COMMERCE_CONFIG,{onReset:()=>{if(session===connected)clean()}});session=connected;await connected.connect();if(session!==connected||!connected.address)throw Error('Wallet changed');
  sdk=createCommerceSdk420({baseUrl:COMMERCE_CONFIG.apiUrl,origin:location.origin,chainId:COMMERCE_CONFIG.chainId,wallet:session.wallet(),host:session.host()});
  status('Verified Wallet connected. Enter your authorized store ID.');
 }));
 $('open').addEventListener('submit',event=>{event.preventDefault();action(async()=>{
  if(!session||!sdk)throw Error('Connect Wallet first');
- store=new FormData($('open')).get('storeId');await load();
+ store=new FormData($('open')).get('storeId');orderOffset=0;await load();
 });});
 $('refresh').addEventListener('click',()=>action(load));
+$('orders-prev').addEventListener('click',()=>action(async()=>{orderOffset=Math.max(0,orderOffset-25);await load();}));
+$('orders-next').addEventListener('click',()=>action(async()=>{if(nextOrderOffset===null)return;orderOffset=nextOrderOffset;await load();}));

@@ -1,0 +1,3 @@
+Original run 51694765200: regressions/build PASS; browser setup cancelled at dependency-download timeout; original artifact 17812438335 verified.
+Corrective run 51697297962: container initialization PASS; Git repository context failed (129); browser tests skipped; empty evidence manifest artifact 17813528540, digest df641343a6afb6e2f46afbbb534ec3701164832ba89c7e8ecc89c932d0cef73f; not qualification evidence.
+Corrective run 51698736619: evidence recovery and browser fixture PASS; first human turn timed out; biddingView lacks tricks, and new play helper accessed active.tricks.length before checking command type. Corrected helper delegates bids immediately. Original 12-member failed-browser archive preserved.

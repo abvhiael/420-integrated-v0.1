@@ -1,0 +1,2162 @@
+[
+  {
+    "key": "{\"phase\":\"bidding\",\"turn\":\"3\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · bidding\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 108.20000000006985,
+    "phase": "bidding",
+    "turn": "3",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · bidding",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"bidding\",\"turn\":\"0\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to bid\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 412.20000000006985,
+    "phase": "bidding",
+    "turn": "0",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to bid",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"bidding\",\"turn\":\"0\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to bid\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":true}",
+    "time": 504.0999999999767,
+    "phase": "bidding",
+    "turn": "0",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to bid",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": true
+  },
+  {
+    "key": "{\"phase\":\"bidding\",\"turn\":\"0\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting bid…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 610.5999999999767,
+    "phase": "bidding",
+    "turn": "0",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting bid…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"bidding\",\"turn\":\"1\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · bidding\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 614,
+    "phase": "bidding",
+    "turn": "1",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · bidding",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"bidding\",\"turn\":\"2\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · bidding\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 897.0999999999767,
+    "phase": "bidding",
+    "turn": "2",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · bidding",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 1184.5999999999767,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Ace of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 1691.7000000000698,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Ace of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Ace of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"2 of hearts selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 1758.4000000000233,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Ace of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "2 of hearts selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Ace of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 1820.9000000000233,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Ace of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"2 of hearts\"},{\"seat\":3,\"card\":\"Ace of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 1823.8000000000466,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "2 of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "Ace of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"2 of hearts\"},{\"seat\":1,\"card\":\"3 of hearts\"},{\"seat\":3,\"card\":\"Ace of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 2327.8000000000466,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "2 of hearts"
+      },
+      {
+        "seat": 1,
+        "card": "3 of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "Ace of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"2 of hearts\"},{\"seat\":1,\"card\":\"3 of hearts\"},{\"seat\":2,\"card\":\"5 of hearts\"},{\"seat\":3,\"card\":\"Ace of hearts\"}],\"winner\":3,\"winnerName\":\"CannaQueen\",\"status\":\"CannaQueen takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 2835.8000000000466,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "2 of hearts"
+      },
+      {
+        "seat": 1,
+        "card": "3 of hearts"
+      },
+      {
+        "seat": 2,
+        "card": "5 of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "Ace of hearts"
+      }
+    ],
+    "winner": 3,
+    "winnerName": "CannaQueen",
+    "status": "CannaQueen takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 3852.9000000000233,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Ace of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 4360.5,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Ace of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Ace of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"2 of diamonds selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 4437.70000000007,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Ace of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "2 of diamonds selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Ace of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 4506.099999999977,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Ace of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"2 of diamonds\"},{\"seat\":3,\"card\":\"Ace of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 4509,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "2 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "Ace of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"2 of diamonds\"},{\"seat\":1,\"card\":\"5 of diamonds\"},{\"seat\":3,\"card\":\"Ace of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 5013.099999999977,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "2 of diamonds"
+      },
+      {
+        "seat": 1,
+        "card": "5 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "Ace of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"2 of diamonds\"},{\"seat\":1,\"card\":\"5 of diamonds\"},{\"seat\":2,\"card\":\"3 of diamonds\"},{\"seat\":3,\"card\":\"Ace of diamonds\"}],\"winner\":3,\"winnerName\":\"CannaQueen\",\"status\":\"CannaQueen takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 5520.20000000007,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "2 of diamonds"
+      },
+      {
+        "seat": 1,
+        "card": "5 of diamonds"
+      },
+      {
+        "seat": 2,
+        "card": "3 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "Ace of diamonds"
+      }
+    ],
+    "winner": 3,
+    "winnerName": "CannaQueen",
+    "status": "CannaQueen takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 6537.20000000007,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"King of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 7044.5,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "King of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"King of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"8 of hearts selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 7103.599999999977,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "King of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "8 of hearts selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"King of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 7209,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "King of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"8 of hearts\"},{\"seat\":3,\"card\":\"King of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 7211.400000000023,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "8 of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "King of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"8 of hearts\"},{\"seat\":1,\"card\":\"6 of hearts\"},{\"seat\":3,\"card\":\"King of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 7715.5,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "8 of hearts"
+      },
+      {
+        "seat": 1,
+        "card": "6 of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "King of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"8 of hearts\"},{\"seat\":1,\"card\":\"6 of hearts\"},{\"seat\":2,\"card\":\"10 of hearts\"},{\"seat\":3,\"card\":\"King of hearts\"}],\"winner\":3,\"winnerName\":\"CannaQueen\",\"status\":\"CannaQueen takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 8223,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "8 of hearts"
+      },
+      {
+        "seat": 1,
+        "card": "6 of hearts"
+      },
+      {
+        "seat": 2,
+        "card": "10 of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "King of hearts"
+      }
+    ],
+    "winner": 3,
+    "winnerName": "CannaQueen",
+    "status": "CannaQueen takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 9235.70000000007,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Queen of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 9743.300000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Queen of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Queen of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"7 of diamonds selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 9819.800000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Queen of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "7 of diamonds selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Queen of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 9889.900000000023,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Queen of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"7 of diamonds\"},{\"seat\":3,\"card\":\"Queen of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 9892.400000000023,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "7 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "Queen of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"7 of diamonds\"},{\"seat\":1,\"card\":\"6 of diamonds\"},{\"seat\":3,\"card\":\"Queen of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 10396.800000000047,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "7 of diamonds"
+      },
+      {
+        "seat": 1,
+        "card": "6 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "Queen of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"7 of diamonds\"},{\"seat\":1,\"card\":\"6 of diamonds\"},{\"seat\":2,\"card\":\"4 of diamonds\"},{\"seat\":3,\"card\":\"Queen of diamonds\"}],\"winner\":3,\"winnerName\":\"CannaQueen\",\"status\":\"CannaQueen takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 10903.400000000023,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "7 of diamonds"
+      },
+      {
+        "seat": 1,
+        "card": "6 of diamonds"
+      },
+      {
+        "seat": 2,
+        "card": "4 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "Queen of diamonds"
+      }
+    ],
+    "winner": 3,
+    "winnerName": "CannaQueen",
+    "status": "CannaQueen takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 11917.20000000007,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Jack of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 12423.800000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Jack of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Jack of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"2 of clubs selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 12486.800000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Jack of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "2 of clubs selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":3,\"card\":\"Jack of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 12540.300000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 3,
+        "card": "Jack of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"2 of clubs\"},{\"seat\":3,\"card\":\"Jack of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 12542.599999999977,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "2 of clubs"
+      },
+      {
+        "seat": 3,
+        "card": "Jack of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"2 of clubs\"},{\"seat\":1,\"card\":\"Queen of clubs\"},{\"seat\":3,\"card\":\"Jack of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 13047.300000000047,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "2 of clubs"
+      },
+      {
+        "seat": 1,
+        "card": "Queen of clubs"
+      },
+      {
+        "seat": 3,
+        "card": "Jack of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"2 of clubs\"},{\"seat\":1,\"card\":\"Queen of clubs\"},{\"seat\":2,\"card\":\"9 of clubs\"},{\"seat\":3,\"card\":\"Jack of clubs\"}],\"winner\":1,\"winnerName\":\"DankDoc\",\"status\":\"DankDoc takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 13554.300000000047,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "2 of clubs"
+      },
+      {
+        "seat": 1,
+        "card": "Queen of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "9 of clubs"
+      },
+      {
+        "seat": 3,
+        "card": "Jack of clubs"
+      }
+    ],
+    "winner": 1,
+    "winnerName": "DankDoc",
+    "status": "DankDoc takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 14566.099999999977,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"Ace of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 15073,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "Ace of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"Ace of clubs\"},{\"seat\":2,\"card\":\"10 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 15579.800000000047,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "Ace of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "10 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"Ace of clubs\"},{\"seat\":2,\"card\":\"10 of clubs\"},{\"seat\":3,\"card\":\"3 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 16086.300000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "Ace of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "10 of clubs"
+      },
+      {
+        "seat": 3,
+        "card": "3 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"Ace of clubs\"},{\"seat\":2,\"card\":\"10 of clubs\"},{\"seat\":3,\"card\":\"3 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"4 of clubs selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 16152.599999999977,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "Ace of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "10 of clubs"
+      },
+      {
+        "seat": 3,
+        "card": "3 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "4 of clubs selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"Ace of clubs\"},{\"seat\":2,\"card\":\"10 of clubs\"},{\"seat\":3,\"card\":\"3 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 16205,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "Ace of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "10 of clubs"
+      },
+      {
+        "seat": 3,
+        "card": "3 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"4 of clubs\"},{\"seat\":1,\"card\":\"Ace of clubs\"},{\"seat\":2,\"card\":\"10 of clubs\"},{\"seat\":3,\"card\":\"3 of clubs\"}],\"winner\":1,\"winnerName\":\"DankDoc\",\"status\":\"DankDoc takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 16207.099999999977,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "4 of clubs"
+      },
+      {
+        "seat": 1,
+        "card": "Ace of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "10 of clubs"
+      },
+      {
+        "seat": 3,
+        "card": "3 of clubs"
+      }
+    ],
+    "winner": 1,
+    "winnerName": "DankDoc",
+    "status": "DankDoc takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 17229,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 17735.400000000023,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of diamonds\"},{\"seat\":2,\"card\":\"9 of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 18241.70000000007,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of diamonds"
+      },
+      {
+        "seat": 2,
+        "card": "9 of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of diamonds\"},{\"seat\":2,\"card\":\"9 of diamonds\"},{\"seat\":3,\"card\":\"8 of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 18748.900000000023,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of diamonds"
+      },
+      {
+        "seat": 2,
+        "card": "9 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "8 of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of diamonds\"},{\"seat\":2,\"card\":\"9 of diamonds\"},{\"seat\":3,\"card\":\"8 of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"8 of clubs selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 18835.599999999977,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of diamonds"
+      },
+      {
+        "seat": 2,
+        "card": "9 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "8 of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "8 of clubs selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of diamonds\"},{\"seat\":2,\"card\":\"9 of diamonds\"},{\"seat\":3,\"card\":\"8 of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 18904.20000000007,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of diamonds"
+      },
+      {
+        "seat": 2,
+        "card": "9 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "8 of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"8 of clubs\"},{\"seat\":1,\"card\":\"King of diamonds\"},{\"seat\":2,\"card\":\"9 of diamonds\"},{\"seat\":3,\"card\":\"8 of diamonds\"}],\"winner\":1,\"winnerName\":\"DankDoc\",\"status\":\"DankDoc takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 18906.20000000007,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "8 of clubs"
+      },
+      {
+        "seat": 1,
+        "card": "King of diamonds"
+      },
+      {
+        "seat": 2,
+        "card": "9 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "8 of diamonds"
+      }
+    ],
+    "winner": 1,
+    "winnerName": "DankDoc",
+    "status": "DankDoc takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 19925.5,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 20431.70000000007,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of clubs\"},{\"seat\":2,\"card\":\"2 of spades\"}],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 20938.800000000047,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "2 of spades"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of clubs\"},{\"seat\":2,\"card\":\"2 of spades\"},{\"seat\":3,\"card\":\"5 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 21445.5,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "2 of spades"
+      },
+      {
+        "seat": 3,
+        "card": "5 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of clubs\"},{\"seat\":2,\"card\":\"2 of spades\"},{\"seat\":3,\"card\":\"5 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Jack of hearts selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 21519.300000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "2 of spades"
+      },
+      {
+        "seat": 3,
+        "card": "5 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Jack of hearts selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of clubs\"},{\"seat\":2,\"card\":\"2 of spades\"},{\"seat\":3,\"card\":\"5 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 21571.300000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "2 of spades"
+      },
+      {
+        "seat": 3,
+        "card": "5 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"Jack of hearts\"},{\"seat\":1,\"card\":\"King of clubs\"},{\"seat\":2,\"card\":\"2 of spades\"},{\"seat\":3,\"card\":\"5 of clubs\"}],\"winner\":2,\"winnerName\":\"GreenBuddy\",\"status\":\"GreenBuddy takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 21573.5,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "Jack of hearts"
+      },
+      {
+        "seat": 1,
+        "card": "King of clubs"
+      },
+      {
+        "seat": 2,
+        "card": "2 of spades"
+      },
+      {
+        "seat": 3,
+        "card": "5 of clubs"
+      }
+    ],
+    "winner": 2,
+    "winnerName": "GreenBuddy",
+    "status": "GreenBuddy takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 22591.400000000023,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[{\"seat\":2,\"card\":\"Queen of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 23099,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 2,
+        "card": "Queen of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":2,\"card\":\"Queen of hearts\"},{\"seat\":3,\"card\":\"4 of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 23605.800000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 2,
+        "card": "Queen of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "4 of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":2,\"card\":\"Queen of hearts\"},{\"seat\":3,\"card\":\"4 of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"4 of spades selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 23667.800000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 2,
+        "card": "Queen of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "4 of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "4 of spades selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":2,\"card\":\"Queen of hearts\"},{\"seat\":3,\"card\":\"4 of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 23720.800000000047,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 2,
+        "card": "Queen of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "4 of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"4 of spades\"},{\"seat\":2,\"card\":\"Queen of hearts\"},{\"seat\":3,\"card\":\"4 of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 23722.900000000023,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "4 of spades"
+      },
+      {
+        "seat": 2,
+        "card": "Queen of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "4 of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"4 of spades\"},{\"seat\":1,\"card\":\"9 of hearts\"},{\"seat\":2,\"card\":\"Queen of hearts\"},{\"seat\":3,\"card\":\"4 of hearts\"}],\"winner\":0,\"winnerName\":\"You\",\"status\":\"You take the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 24226.800000000047,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "4 of spades"
+      },
+      {
+        "seat": 1,
+        "card": "9 of hearts"
+      },
+      {
+        "seat": 2,
+        "card": "Queen of hearts"
+      },
+      {
+        "seat": 3,
+        "card": "4 of hearts"
+      }
+    ],
+    "winner": 0,
+    "winnerName": "You",
+    "status": "You take the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 25240.099999999977,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"5 of spades selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 25317.400000000023,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "5 of spades selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 25368.900000000023,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"5 of spades\"}],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 25370.5,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "5 of spades"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"5 of spades\"},{\"seat\":1,\"card\":\"7 of spades\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 25875.400000000023,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "5 of spades"
+      },
+      {
+        "seat": 1,
+        "card": "7 of spades"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"5 of spades\"},{\"seat\":1,\"card\":\"7 of spades\"},{\"seat\":2,\"card\":\"10 of spades\"}],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 26381.900000000023,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "5 of spades"
+      },
+      {
+        "seat": 1,
+        "card": "7 of spades"
+      },
+      {
+        "seat": 2,
+        "card": "10 of spades"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"5 of spades\"},{\"seat\":1,\"card\":\"7 of spades\"},{\"seat\":2,\"card\":\"10 of spades\"},{\"seat\":3,\"card\":\"3 of spades\"}],\"winner\":2,\"winnerName\":\"GreenBuddy\",\"status\":\"GreenBuddy takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 26887.70000000007,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "5 of spades"
+      },
+      {
+        "seat": 1,
+        "card": "7 of spades"
+      },
+      {
+        "seat": 2,
+        "card": "10 of spades"
+      },
+      {
+        "seat": 3,
+        "card": "3 of spades"
+      }
+    ],
+    "winner": 2,
+    "winnerName": "GreenBuddy",
+    "status": "GreenBuddy takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 27899.099999999977,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[{\"seat\":2,\"card\":\"Jack of spades\"}],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 28404.900000000023,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 2,
+        "card": "Jack of spades"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":2,\"card\":\"Jack of spades\"},{\"seat\":3,\"card\":\"6 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 28911,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 2,
+        "card": "Jack of spades"
+      },
+      {
+        "seat": 3,
+        "card": "6 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":2,\"card\":\"Jack of spades\"},{\"seat\":3,\"card\":\"6 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"6 of spades selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 28968.099999999977,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 2,
+        "card": "Jack of spades"
+      },
+      {
+        "seat": 3,
+        "card": "6 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "6 of spades selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":2,\"card\":\"Jack of spades\"},{\"seat\":3,\"card\":\"6 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 29020.20000000007,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 2,
+        "card": "Jack of spades"
+      },
+      {
+        "seat": 3,
+        "card": "6 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[{\"seat\":0,\"card\":\"6 of spades\"},{\"seat\":2,\"card\":\"Jack of spades\"},{\"seat\":3,\"card\":\"6 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 29021.70000000007,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "6 of spades"
+      },
+      {
+        "seat": 2,
+        "card": "Jack of spades"
+      },
+      {
+        "seat": 3,
+        "card": "6 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"6 of spades\"},{\"seat\":1,\"card\":\"Queen of spades\"},{\"seat\":2,\"card\":\"Jack of spades\"},{\"seat\":3,\"card\":\"6 of clubs\"}],\"winner\":1,\"winnerName\":\"DankDoc\",\"status\":\"DankDoc takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 29525.70000000007,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "6 of spades"
+      },
+      {
+        "seat": 1,
+        "card": "Queen of spades"
+      },
+      {
+        "seat": 2,
+        "card": "Jack of spades"
+      },
+      {
+        "seat": 3,
+        "card": "6 of clubs"
+      }
+    ],
+    "winner": 1,
+    "winnerName": "DankDoc",
+    "status": "DankDoc takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 30539.099999999977,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of spades\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 31044.800000000047,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of spades"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of spades\"},{\"seat\":2,\"card\":\"10 of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 31550.70000000007,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of spades"
+      },
+      {
+        "seat": 2,
+        "card": "10 of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of spades\"},{\"seat\":2,\"card\":\"10 of diamonds\"},{\"seat\":3,\"card\":\"7 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 32057.099999999977,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of spades"
+      },
+      {
+        "seat": 2,
+        "card": "10 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "7 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of spades\"},{\"seat\":2,\"card\":\"10 of diamonds\"},{\"seat\":3,\"card\":\"7 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"9 of spades selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 32117.400000000023,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of spades"
+      },
+      {
+        "seat": 2,
+        "card": "10 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "7 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "9 of spades selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"King of spades\"},{\"seat\":2,\"card\":\"10 of diamonds\"},{\"seat\":3,\"card\":\"7 of clubs\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 32170.400000000023,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "King of spades"
+      },
+      {
+        "seat": 2,
+        "card": "10 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "7 of clubs"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"9 of spades\"},{\"seat\":1,\"card\":\"King of spades\"},{\"seat\":2,\"card\":\"10 of diamonds\"},{\"seat\":3,\"card\":\"7 of clubs\"}],\"winner\":1,\"winnerName\":\"DankDoc\",\"status\":\"DankDoc takes the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 32171.900000000023,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "9 of spades"
+      },
+      {
+        "seat": 1,
+        "card": "King of spades"
+      },
+      {
+        "seat": 2,
+        "card": "10 of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "7 of clubs"
+      }
+    ],
+    "winner": 1,
+    "winnerName": "DankDoc",
+    "status": "DankDoc takes the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"1\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"DankDoc · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 33187.40000000002,
+    "phase": "playing",
+    "turn": "1",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "DankDoc · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"2\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"8 of spades\"}],\"winner\":null,\"winnerName\":null,\"status\":\"GreenBuddy · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 33693.59999999998,
+    "phase": "playing",
+    "turn": "2",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "8 of spades"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "GreenBuddy · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"3\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"8 of spades\"},{\"seat\":2,\"card\":\"Jack of diamonds\"}],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · playing\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 34199.5,
+    "phase": "playing",
+    "turn": "3",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "8 of spades"
+      },
+      {
+        "seat": 2,
+        "card": "Jack of diamonds"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "CannaQueen · playing",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"8 of spades\"},{\"seat\":2,\"card\":\"Jack of diamonds\"},{\"seat\":3,\"card\":\"7 of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Your turn to play\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 34705.20000000007,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "8 of spades"
+      },
+      {
+        "seat": 2,
+        "card": "Jack of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "7 of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Your turn to play",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"8 of spades\"},{\"seat\":2,\"card\":\"Jack of diamonds\"},{\"seat\":3,\"card\":\"7 of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Ace of spades selected · legal play\",\"playDisabled\":false,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 34750.5,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "8 of spades"
+      },
+      {
+        "seat": 2,
+        "card": "Jack of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "7 of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Ace of spades selected · legal play",
+    "playDisabled": false,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"0\",\"hold\":false,\"cards\":[{\"seat\":1,\"card\":\"8 of spades\"},{\"seat\":2,\"card\":\"Jack of diamonds\"},{\"seat\":3,\"card\":\"7 of hearts\"}],\"winner\":null,\"winnerName\":null,\"status\":\"Submitting play…\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 34803.20000000007,
+    "phase": "playing",
+    "turn": "0",
+    "hold": false,
+    "cards": [
+      {
+        "seat": 1,
+        "card": "8 of spades"
+      },
+      {
+        "seat": 2,
+        "card": "Jack of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "7 of hearts"
+      }
+    ],
+    "winner": null,
+    "winnerName": null,
+    "status": "Submitting play…",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"playing\",\"turn\":\"\",\"hold\":true,\"cards\":[{\"seat\":0,\"card\":\"Ace of spades\"},{\"seat\":1,\"card\":\"8 of spades\"},{\"seat\":2,\"card\":\"Jack of diamonds\"},{\"seat\":3,\"card\":\"7 of hearts\"}],\"winner\":0,\"winnerName\":\"You\",\"status\":\"You take the trick!\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+    "time": 34804.59999999998,
+    "phase": "playing",
+    "turn": "",
+    "hold": true,
+    "cards": [
+      {
+        "seat": 0,
+        "card": "Ace of spades"
+      },
+      {
+        "seat": 1,
+        "card": "8 of spades"
+      },
+      {
+        "seat": 2,
+        "card": "Jack of diamonds"
+      },
+      {
+        "seat": 3,
+        "card": "7 of hearts"
+      }
+    ],
+    "winner": 0,
+    "winnerName": "You",
+    "status": "You take the trick!",
+    "playDisabled": true,
+    "nextDisabled": true,
+    "reviewOpen": false
+  },
+  {
+    "key": "{\"phase\":\"hand-complete\",\"turn\":\"\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"Hand complete · 1\",\"playDisabled\":true,\"nextDisabled\":false,\"reviewOpen\":true}",
+    "time": 35825.20000000007,
+    "phase": "hand-complete",
+    "turn": "",
+    "hold": false,
+    "cards": [],
+    "winner": null,
+    "winnerName": null,
+    "status": "Hand complete · 1",
+    "playDisabled": true,
+    "nextDisabled": false,
+    "reviewOpen": true
+  }
+]

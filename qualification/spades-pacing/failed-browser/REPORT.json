@@ -1,0 +1,23 @@
+{
+  "status": "FAIL",
+  "results": [],
+  "unexpected": [],
+  "error": "TimeoutError: page.waitForFunction: Timeout 60000ms exceeded.",
+  "stack": "page.waitForFunction: Timeout 60000ms exceeded.\n    at waitHuman (/__w/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-spades-pacing.mjs:20:22)\n    at /__w/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-spades-pacing.mjs:39:85",
+  "trace": [
+    {
+      "key": "{\"phase\":\"bidding\",\"turn\":\"3\",\"hold\":false,\"cards\":[],\"winner\":null,\"winnerName\":null,\"status\":\"CannaQueen · bidding\",\"playDisabled\":true,\"nextDisabled\":true,\"reviewOpen\":false}",
+      "time": 54.70000000001164,
+      "phase": "bidding",
+      "turn": "3",
+      "hold": false,
+      "cards": [],
+      "winner": null,
+      "winnerName": null,
+      "status": "CannaQueen · bidding",
+      "playDisabled": true,
+      "nextDisabled": true,
+      "reviewOpen": false
+    }
+  ]
+}

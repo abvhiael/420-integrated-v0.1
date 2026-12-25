@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: SP-4 replay exact match state at bidding, mid-trick, settlement and match completion
+ok 1 - SP-4 replay exact match state at bidding, mid-trick, settlement and match completion
+  ---
+  duration_ms: 417.130179
+  type: 'test'
+  ...
+# Subtest: SP-4 fresh secure local game persists each command, resumes and rejects stale tab
+ok 2 - SP-4 fresh secure local game persists each command, resumes and rejects stale tab
+  ---
+  duration_ms: 3.552602
+  type: 'test'
+  ...
+# Subtest: SP-4 corrupt, forged, incomplete and stale journals reject without overwriting
+ok 3 - SP-4 corrupt, forged, incomplete and stale journals reject without overwriting
+  ---
+  duration_ms: 0.693314
+  type: 'test'
+  ...
+# Subtest: SP-4 sort/manual settings persisted separately and never mutate game state
+ok 4 - SP-4 sort/manual settings persisted separately and never mutate game state
+  ---
+  duration_ms: 1.044644
+  type: 'test'
+  ...
+# Subtest: SP-4 basic opponents choose legal actions using only own seat projections
+ok 5 - SP-4 basic opponents choose legal actions using only own seat projections
+  ---
+  duration_ms: 55.070454
+  type: 'test'
+  ...
+# Subtest: four relative seats, 13-card hand, concealed backs and no real commands in preview
+ok 6 - four relative seats, 13-card hand, concealed backs and no real commands in preview
+  ---
+  duration_ms: 3.1794
+  type: 'test'
+  ...
+# Subtest: authoritative command gating validates turn, phase, card and bid
+ok 7 - authoritative command gating validates turn, phase, card and bid
+  ---
+  duration_ms: 0.272481
+  type: 'test'
+  ...
+# Subtest: chat invitation and rematch require explicit capability and appropriate phase
+ok 8 - chat invitation and rematch require explicit capability and appropriate phase
+  ---
+  duration_ms: 0.22588
+  type: 'test'
+  ...
+# Subtest: projection escapes untrusted values and never renders private opponent hand
+ok 9 - projection escapes untrusted values and never renders private opponent hand
+  ---
+  duration_ms: 0.546614
+  type: 'test'
+  ...
+# Subtest: sorting preserves identities; winner and trump states derive from projection
+ok 10 - sorting preserves identities; winner and trump states derive from projection
+  ---
+  duration_ms: 0.880146
+  type: 'test'
+  ...
+# Subtest: all referenced artwork is registered; rules marked proposed
+ok 11 - all referenced artwork is registered; rules marked proposed
+  ---
+  duration_ms: 53.408771
+  type: 'test'
+  ...
+# Subtest: SP-8 hand indices, accessible names, live region and disclosure controls preserve concealed cards
+ok 12 - SP-8 hand indices, accessible names, live region and disclosure controls preserve concealed cards
+  ---
+  duration_ms: 0.460905
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 558.600786

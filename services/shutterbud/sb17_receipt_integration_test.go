@@ -52,8 +52,8 @@ func TestSB17ActualFinalizedReceiptProjection(t *testing.T) {
  if e=db.PutBundle(bundle.Block,bundle.Transactions,bundle.Receipts,bundle.Logs);e!=nil{t.Fatal(e)}
  reopened,e:=store.NewFileStore(path);if e!=nil{t.Fatal(e)}
  var down atomic.Bool
- actualIndexer:=indexerapi.NewServer(indexerapi.NewStoreBackend(reopened,nil)).Handler()
- indexed:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if down.Load(){http.Error(w,"unavailable",503);return};actualIndexer.ServeHTTP(w,r)}));defer indexed.Close()
+ var actualIndexer atomic.Value;actualIndexer.Store(http.Handler(indexerapi.NewServer(indexerapi.NewStoreBackend(reopened,nil)).Handler()))
+ indexed:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if down.Load(){http.Error(w,"unavailable",503);return};actualIndexer.Load().(http.Handler).ServeHTTP(w,r)}));defer indexed.Close()
  client,e:=indexerclient.NewWithHTTPClient(indexed.URL,indexed.Client());if e!=nil{t.Fatal(e)}
  svc,e:=explorerservice.New(client,31337,time.Minute);if e!=nil{t.Fatal(e)}
  api,e:=explorerapi.NewServer(svc);if e!=nil{t.Fatal(e)}
@@ -66,6 +66,18 @@ func TestSB17ActualFinalizedReceiptProjection(t *testing.T) {
  verify(true)
  down.Store(true);verify(false)
  down.Store(false);verify(true)
+ // Discard the derived index, not the canonical chain. Rebuild its bounded
+ // fixture history from canonical RPC, then compare the projected receipt.
+ rebuilt,e:=store.NewFileStore(filepath.Join(t.TempDir(),"rebuilt.json"));if e!=nil{t.Fatal(e)}
+ actualIndexer.Store(http.Handler(indexerapi.NewServer(indexerapi.NewStoreBackend(rebuilt,nil)).Handler()))
+ verify(false)
+ top:=rewardUint(finalized.Number);if !top.IsUint64()||top.Uint64()>256{t.Fatal("fixture rebuild bound")}
+ for height:=uint64(0);height<=top.Uint64();height++{
+  b,e:=indexerrpc.NewClient(rpc,10*time.Second).BundleByNumber(ctx,31337,height,model.FinalityFinalized,"sb20-rebuild-v1");if e!=nil{t.Fatal("rebuild",height,e)}
+  if e=rebuilt.PutBundle(b.Block,b.Transactions,b.Receipts,b.Logs);e!=nil{t.Fatal("persist rebuild",height,e)}
+ }
+ verify(true)
+ t.Logf("SB20 canonical projection rebuilt from %d finalized blocks",top.Uint64()+1)
  if v,e:=c.verifyTransaction(ctx,finalized,"0x"+strings.Repeat("f",64));e==nil||v.CanonicalReceipt{t.Fatal("fabricated receipt accepted")}
  t.Log("actual finalized receipt, persisted Indexer, Explorer TLS, outage isolation and recovery verified")
 }

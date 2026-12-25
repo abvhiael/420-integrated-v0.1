@@ -16,12 +16,14 @@ with sync_playwright() as p:
         expect(page.locator("#safety-status")).to_contain_text("Safety records refreshed",timeout=30000)
         if role=="REVIEWER":
             expect(page.locator("#safety-queue")).to_be_visible()
-            expect(panel).to_contain_text("Private report detail sentinel")
+            expect(panel).to_contain_text("Private report detail sentinel <img id=\"sb19-injected\" src=\"x\" onerror=\"window.__sb19XSS=1\">")
             expect(panel.get_by_role("button",name="restore",exact=True)).to_be_visible()
         else:
             expect(page.locator("#safety-queue")).to_be_hidden()
             expect(panel).not_to_contain_text("Private report detail sentinel")
             if role=="OWNER":expect(page.locator("#safety-cases")).to_contain_text("appealed")
+        expect(page.locator("#sb19-injected")).to_have_count(0)
+        assert page.evaluate("typeof window.__sb19XSS === 'undefined'"),role
         for width in (320,390,768,1440):
             page.set_viewport_size({"width":width,"height":900})
             assert panel.evaluate("(e)=>e.scrollWidth<=e.clientWidth+2"),(role,width)
@@ -34,3 +36,4 @@ with sync_playwright() as p:
     browser.close()
 (out/"browser.json").write_text(json.dumps(report,indent=2)+"\n")
 print("SB16 actual authenticated moderation browser PASS")
+print("SB19 stored XSS and role visibility PASS")

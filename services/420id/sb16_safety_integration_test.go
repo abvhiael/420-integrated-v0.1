@@ -95,7 +95,7 @@ func TestSB16ActualSafety(t *testing.T){
  report(reporter,"post",private,"other","Unauthorized private target",404)
  report(owner,"post",post,"spam","Cannot report own work",400)
  get(pub+"posts/"+post+"/image/1",reporter,200)
- caseID:=report(reporter,"post",post,"copyright","Private report detail sentinel",200)
+ caseID:=report(reporter,"post",post,"copyright",`Private report detail sentinel <img id="sb19-injected" src="x" onerror="window.__sb19XSS=1">`,200)
  report(reporter,"post",post,"copyright","Duplicate report",409)
  for _,c:=range []*http.Cookie{owner,reporter,foreign}{if strings.Contains(get(safety,c,200).Body.String(),"Private report detail sentinel"){t.Fatal("report detail exposed")}}
  if !strings.Contains(get(safety+"/queue",mod,200).Body.String(),"Private report detail sentinel"){t.Fatal("moderator cannot review")}

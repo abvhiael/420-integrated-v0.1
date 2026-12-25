@@ -1,0 +1,123 @@
+name: SB-19 permanent security evidence retention
+on:
+  push:
+    branches: ['feature/shutterbud-sb19']
+    paths: ['.github/workflows/sb19-security-archive.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            qualification/sb19
+      - name: Download exact ZIPs, verify digests and retain job logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, subprocess, zipfile
+          root = pathlib.Path("qualification/sb19")
+          root.mkdir(parents=True, exist_ok=True)
+          rows = [["security",51705049118,159835349382,17816118094,"sb19-sponsored-http","success","9444874c202c22d2bbd020cf2bbb2331c55a42397a3e0c2352700848608a0628"],["security",51705102921,159835519367,17815719819,"sb19-economics","success","33b2673bf7b19db5f12427e77e7f7f0efdd2bf49e62ec29fefe7bfc20724310f"],["security",51705102921,159835519640,17815998813,"sb19-static","success","b335e573734b9ed373ebee3a7f9da9fb4c6f4a4f4862fae2ccba87f02c07b160"],["security",51705102921,159835519651,17815889274,"sb19-dependencies","success","62a08de6fa6c0fde7747d7f534fe727372fea71a5f52c9282af1c65f14e4ae80"],["security",51705102921,159835519758,17816602182,"sb19-application","success","1e7a5d5b1afe5134fb141926581ac25c9a808f0530923db638455deaedb71537"],["security",51705301082,159836166683,17816327770,"sb19-json-corrective","success","bd7bbe1c99d635d022d54d74f26e96ac7a9b3c6d3d8b9b1536608b4612ebbc0d"],["security",51705388288,159836451039,17816887021,"sb19-native-dependencies","failure","f49fd9cdb51fe84de81f633e1916796003e0f1eeb36151e3ea4b1ffc7d832112"]]
+          shas = {"51705049118":"7ffdb09d2692e23d12ab07271b7247314d545e9e","51705102921":"9c45d5b4625c1e9c179d51047ae2113d63daf4cd","51705301082":"50c943aed064947e85fa0b015310fc8bf693531a","51705388288":"14685f59aacc998b7d306552104e043e3a3cc530"}
+          api = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/"
+          def get(route):
+              return subprocess.check_output(["curl","--fail","--silent","--show-error","--location","--retry","2","-H","Authorization: Bearer "+os.environ["GH_TOKEN"],"-H","Accept: application/vnd.github+json","https://api.github.com/"+api+route])
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def save(path, data):
+              path.write_bytes(data)
+              return digest(data)
+          inventory = []
+          for kind, run, job, artifact, name, conclusion, expected in rows:
+              d = root / kind / name
+              d.mkdir(parents=True, exist_ok=True)
+              runraw = get(f"runs/{run}")
+              jobraw = get(f"jobs/{job}")
+              artraw = get(f"artifacts/{artifact}")
+              r, j, a = map(json.loads, (runraw, jobraw, artraw))
+              assert r["id"] == run and r["head_sha"] == shas[str(run)] and r["status"] == "completed", r
+              assert j["id"] == job and j["run_id"] == run and j["conclusion"] == conclusion, j
+              assert a["id"] == artifact and a["name"] == name and a["digest"] == "sha256:" + expected and not a["expired"], a
+              raw = get(f"artifacts/{artifact}/zip")
+              assert digest(raw) == expected, name
+              hashes = {}
+              checks = 0
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None, name
+                  members = [m for m in z.infolist() if not m.is_dir()]
+                  assert len({m.filename for m in members}) == len(members)
+                  for m in members:
+                      p = pathlib.PurePosixPath(m.filename)
+                      assert not p.is_absolute() and ".." not in p.parts, p
+                      hashes[m.filename] = digest(z.read(m))
+                  for m in members:
+                      p = pathlib.PurePosixPath(m.filename)
+                      if p.name == "SHA256SUMS":
+                          for line in z.read(m).decode().splitlines():
+                              if not line.strip(): continue
+                              sha, rel = line.split(maxsplit=1)
+                              rel = rel.lstrip("*")
+                              target = str(p.parent / rel)
+                              assert hashes.get(target) == sha, (name, target, sha)
+                              checks += 1
+                      if p.name in ("source.txt", "source-sha.txt", "commit.txt"):
+                          assert z.read(m).decode().strip() == shas[str(run)], (name, p)
+              assert checks>0, name
+              assert any(pathlib.PurePosixPath(p).name in ("source.txt","source-sha.txt","commit.txt") for p in hashes),name
+              files = {}
+              if name in ("sb19-static","sb19-native-dependencies"):
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      selected = ("slither.json",) if name=="sb19-static" else ("android-resolved.json","osv-advisories.json","osv-results.json","ios-frameworks.json")
+                      for filename in selected:
+                          member = next(p for p in hashes if pathlib.PurePosixPath(p).name == filename)
+                          files[filename] = save(d/filename,z.read(member))
+              for filename, data in (("artifact.zip", raw), ("run.json",runraw), ("job.json",jobraw), ("artifact.json",artraw), ("job.log",get(f"jobs/{job}/logs")), ("zip-members.json",(json.dumps(hashes,sort_keys=True,indent=2)+"\n").encode())):
+                  files[filename] = save(d/filename,data)
+              inventory.append(dict(kind=kind,run=run,job=job,artifact=artifact,name=name,conclusion=conclusion,source=shas[str(run)],zip_sha256=expected,internal_checksums=checks,files=files))
+          failed = root/"workflow-validation"
+          failed.mkdir(exist_ok=True)
+          r = get("runs/51705047246"); j = get("runs/51705047246/jobs")
+          assert json.loads(r)["conclusion"]=="failure" and json.loads(j)["total_count"]==0
+          inventory.append(dict(kind="workflow-validation",name=".",files={"run.json":save(failed/"run.json",r),"jobs.json":save(failed/"jobs.json",j)}))
+          (root/"security-inventory.json").write_text(json.dumps(inventory,indent=2)+"\n")
+          print("Archived",len(inventory),"exact ZIPs; internal checksums:",sum(x.get("internal_checksums",0) for x in inventory))
+          PY
+      - name: Commit evidence only and verify remote readback
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qualification/sb19/security qualification/sb19/workflow-validation qualification/sb19/security-inventory.json
+          git commit -m 'SB-19 retain initial security qualification archives [skip ci]'
+          published=false
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin refs/heads/feature/shutterbud-sb19
+            if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then git rebase FETCH_HEAD; fi
+            if git push origin HEAD:refs/heads/feature/shutterbud-sb19; then published=true; break; fi
+            sleep 2
+          done
+          test "$published" = true
+          git fetch --no-tags origin refs/heads/feature/shutterbud-sb19
+          git merge-base --is-ancestor HEAD FETCH_HEAD
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          root=pathlib.Path("qualification/sb19")
+          inv=json.loads(subprocess.check_output(["git","show","FETCH_HEAD:"+str(root/"security-inventory.json")]))
+          assert len(inv)==8
+          count=0
+          for item in inv:
+              for name, expected in item["files"].items():
+                  path=root/item["kind"]/item["name"]/name
+                  raw=subprocess.check_output(["git","show","FETCH_HEAD:"+str(path)])
+                  assert hashlib.sha256(raw).hexdigest()==expected,path
+                  count+=1
+          print("Verified",count,"archived objects from remote Git commit; seven exact ZIPs and validation failure metadata.")
+          PY

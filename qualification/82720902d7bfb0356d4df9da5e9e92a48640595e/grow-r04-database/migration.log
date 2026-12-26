@@ -1,0 +1,12 @@
+PASS: exact fifteen-migration manifest
+PASS: real fourteen-migration prefix
+PASS: failed migration leaves committed prefix
+PASS: failed migration rolls back schema DDL
+PASS: concurrent clients apply migration exactly once
+PASS: both concurrent clients verify ordered prefix
+PASS: complete replay verifies all checksums
+PASS: checksum drift rejected
+PASS: non-prefix ledger rejected
+PASS: unknown migration rejected
+PASS: recovered exact ledger
+GROW-R04 migration replay and recovery: PASS

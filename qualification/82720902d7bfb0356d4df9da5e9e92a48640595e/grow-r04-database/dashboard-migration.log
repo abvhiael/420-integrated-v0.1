@@ -1,0 +1,15 @@
+applied migration: 0001_initial
+applied migration: 0002_rooms
+applied migration: 0003_plant_lifecycle
+applied migration: 0004_telemetry
+applied migration: 0005_equipment
+applied migration: 0006_cultivation_history
+applied migration: 0007_harvest_analytics
+applied migration: 0008_harvest_plans
+applied migration: 0009_inventory_ledger
+applied migration: 0010_ai_assistance
+applied migration: 0011_ecosystem_outbox
+applied migration: 0012_dashboard_sessions
+applied migration: 0013_dashboard_certificates
+applied migration: 0014_dashboard_dual_identity
+applied migration: 0015_database_isolation

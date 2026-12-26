@@ -1,0 +1,8 @@
+{"Time":"2026-12-26T21:32:32.407698657Z","Action":"start","Package":"github.com/420integrated/420-integrated/grow/dashboard"}
+{"Time":"2026-12-26T21:32:32.421265445Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation"}
+{"Time":"2026-12-26T21:32:32.421286074Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation","Output":"=== RUN   TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation\n"}
+{"Time":"2026-12-26T21:32:32.579985684Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation","Output":"--- PASS: TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation (0.16s)\n"}
+{"Time":"2026-12-26T21:32:32.580030097Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation","Elapsed":0.16}
+{"Time":"2026-12-26T21:32:32.580046398Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"PASS\n"}
+{"Time":"2026-12-26T21:32:33.582836712Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"ok  \tgithub.com/420integrated/420-integrated/grow/dashboard\t1.175s\n"}
+{"Time":"2026-12-26T21:32:33.582874944Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Elapsed":1.175}

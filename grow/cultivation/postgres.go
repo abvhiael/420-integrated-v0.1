@@ -49,7 +49,7 @@ func (s SQLStore) History(ctx context.Context, tenant, facility, zone, kind stri
 	out := []Event{}
 	err := s.withinTenant(ctx, tenant, func(tx *sql.Tx) error {
 		rows, err := tx.QueryContext(ctx, `SELECT tenant_id::text,event_id::text,facility_id::text,zone_id::text,
-kind,metric,amount::float8,unit,occurred_at,actor_subject,source,idempotency_key,notes
+kind,metric,amount::float8,unit,occurred_at,actor_subject,source,idempotency_key,notes,recorded_at
 FROM grow_private.cultivation_events
 WHERE tenant_id=$1::uuid AND facility_id=$2::uuid AND zone_id=$3::uuid
 AND kind=$4 AND occurred_at >= $5 AND occurred_at < $6
@@ -61,9 +61,11 @@ ORDER BY occurred_at,event_id LIMIT $7`, tenant, facility, zone, kind, from, to,
 		for rows.Next() {
 			var e Event
 			if err := rows.Scan(&e.TenantID, &e.ID, &e.FacilityID, &e.ZoneID, &e.Kind, &e.Metric,
-				&e.Amount, &e.Unit, &e.OccurredAt, &e.Actor, &e.Source, &e.IdempotencyKey, &e.Notes); err != nil {
+				&e.Amount, &e.Unit, &e.OccurredAt, &e.Actor, &e.Source, &e.IdempotencyKey, &e.Notes, &e.RecordedAt); err != nil {
 				return err
 			}
+			e.OccurredAt = e.OccurredAt.UTC()
+			e.RecordedAt = e.RecordedAt.UTC()
 			out = append(out, e)
 		}
 		return rows.Err()

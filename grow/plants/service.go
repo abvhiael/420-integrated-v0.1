@@ -3,8 +3,9 @@ package plants
 import (
 	"context"
 	"errors"
-	"github.com/420integrated/420-integrated/grow/security"
 	"strings"
+
+	"github.com/420integrated/420-integrated/grow/security"
 )
 
 type Stage string
@@ -23,13 +24,13 @@ var ErrInvalid = errors.New("invalid plant transition or lineage")
 var ErrConflict = errors.New("plant revision conflict")
 
 type Plant struct {
-	TenantID, FacilityID, ZoneID, ID, Label, CultivarID string
-	State                                               Stage
-	Revision                                            int64
+	TenantID, FacilityID, ZoneID, ID, Label, CultivarID, CreatedBy string
+	State                                                        Stage
+	Revision                                                     int64
 }
 type Edge struct {
 	TenantID, ChildID, ParentID string
-	Relation                    string
+	Relation, Actor             string
 }
 type Scope struct {
 	Principal  security.Principal
@@ -58,12 +59,13 @@ func valid(p Plant) bool {
 		(p.State == Seed || p.State == Clone || p.State == Vegetative || p.State == Flowering || p.State == Harvested || p.State == Retired)
 }
 func (s Service) Create(ctx context.Context, scope Scope, p Plant) (Plant, error) {
-	if s.store == nil || !valid(p) || p.Revision != 0 {
+	if s.store == nil || !valid(p) || p.Revision != 0 || (p.State != Seed && p.State != Clone) {
 		return Plant{}, ErrInvalid
 	}
 	if !allowed(scope, p, security.PlantWrite) {
 		return Plant{}, ErrDenied
 	}
+	p.CreatedBy = scope.Principal.SubjectID
 	return s.store.Create(ctx, p)
 }
 func (s Service) Get(ctx context.Context, scope Scope, id string) (Plant, error) {
@@ -120,7 +122,8 @@ func (s Service) Link(ctx context.Context, scope Scope, childID, parentID, relat
 	if err != nil || parent.TenantID != child.TenantID {
 		return ErrDenied
 	}
-	if relation == "CLONE_PARENT" && child.State != Clone {
+	if relation == "CLONE_PARENT" && (child.State != Clone || child.CultivarID != parent.CultivarID) ||
+		relation == "SEED_PARENT" && child.State != Seed {
 		return ErrInvalid
 	}
 	ancestors, err := s.store.Ancestors(ctx, scope.TenantID, parentID)
@@ -132,5 +135,47 @@ func (s Service) Link(ctx context.Context, scope Scope, childID, parentID, relat
 			return ErrInvalid
 		}
 	}
-	return s.store.Link(ctx, Edge{TenantID: scope.TenantID, ChildID: childID, ParentID: parentID, Relation: relation})
+	return s.store.Link(ctx, Edge{TenantID: scope.TenantID, ChildID: childID, ParentID: parentID, Relation: relation, Actor: scope.Principal.SubjectID})
+}
+
+type Cultivar struct {
+	TenantID, ID, Name, Description, Actor string
+}
+
+type GeneticsStore interface {
+	RegisterCultivar(context.Context, Cultivar) error
+	CloneFrom(context.Context, Plant, string) (Plant, error)
+}
+
+// RegisterCultivar records a tenant-wide catalog entry, not a genetic test.
+func (s Service) RegisterCultivar(ctx context.Context, scope Scope, c Cultivar) error {
+	store, ok := s.store.(GeneticsStore)
+	if !ok || scope.TenantID != c.TenantID || scope.Membership.FacilityID != "" || scope.Membership.ZoneID != "" ||
+		!security.Authorize(scope.Principal, scope.Membership, security.Resource{TenantID: c.TenantID}, security.PlantWrite) {
+		return ErrDenied
+	}
+	if c.ID == "" || len(c.Name) < 1 || len(c.Name) > 160 || strings.TrimSpace(c.Name) != c.Name || len(c.Description) > 1000 {
+		return ErrInvalid
+	}
+	c.Actor = scope.Principal.SubjectID
+	return store.RegisterCultivar(ctx, c)
+}
+
+// CloneFrom atomically records a new clone and its parent. The store
+// independently rechecks both endpoints and inherits the parent's cultivar.
+func (s Service) CloneFrom(ctx context.Context, scope Scope, child Plant, parentID string) (Plant, error) {
+	store, ok := s.store.(GeneticsStore)
+	if !ok || parentID == "" || parentID == child.ID || child.State != Clone || child.Revision != 0 || !valid(child) {
+		return Plant{}, ErrInvalid
+	}
+	if !allowed(scope, child, security.PlantWrite) {
+		return Plant{}, ErrDenied
+	}
+	parent, err := s.Get(ctx, scope, parentID)
+	if err != nil {
+		return Plant{}, ErrDenied
+	}
+	child.CultivarID = parent.CultivarID
+	child.CreatedBy = scope.Principal.SubjectID
+	return store.CloneFrom(ctx, child, parentID)
 }

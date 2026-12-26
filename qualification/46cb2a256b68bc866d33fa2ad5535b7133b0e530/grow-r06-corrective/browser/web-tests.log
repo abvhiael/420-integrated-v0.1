@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: private browser boundary rejects authority-bearing paths, fields and actions before transport
+ok 1 - private browser boundary rejects authority-bearing paths, fields and actions before transport
+  ---
+  duration_ms: 4.506441
+  type: 'test'
+  ...
+# Subtest: new private actions remain strictly scoped and actor cannot be supplied by client
+ok 2 - new private actions remain strictly scoped and actor cannot be supplied by client
+  ---
+  duration_ms: 3.307138
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74.291051

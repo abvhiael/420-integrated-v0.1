@@ -1,0 +1,23 @@
+diff grow/plants/postgres.go.orig grow/plants/postgres.go
+--- grow/plants/postgres.go.orig
++++ grow/plants/postgres.go
+@@ -36,6 +36,7 @@
+ 	}
+ 	return p, err
+ }
++
+ // All lifecycle writes go through the attested database function, which
+ // rechecks membership and records provenance in the same transaction.
+ func (s SQLStore) write(ctx context.Context, tenant, op, actor, entity, facility, zone, label, stage, cultivar, parent, relation string, expected int64, description string) (int64, error) {
+diff grow/dashboard/projection.go.orig grow/dashboard/projection.go
+--- grow/dashboard/projection.go.orig
++++ grow/dashboard/projection.go
+@@ -137,7 +137,7 @@
+ 		svc := cultivation.New(cultivation.SQLStore{DB: s.DB})
+ 		events, err := svc.History(r.Context(), cultivation.Scope{TenantID: session.TenantID,
+ 			Principal: security.Principal{SubjectID: session.SubjectID, Authenticated: true},
+-			Grant: security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}},
++			Grant:     security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}},
+ 			q.Get("facilityId"), q.Get("zoneId"), q.Get("kind"), from, to, 500)
+ 		if err != nil {
+ 			return nil, err

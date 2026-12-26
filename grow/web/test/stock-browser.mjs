@@ -118,14 +118,14 @@ try{
  const clickNav=section=>evaluate('[...document.querySelectorAll("#workspace-nav button")].find(x=>x.textContent==='+JSON.stringify(section)+').click()');
  await evaluate(`(()=>{for(const [field,value] of Object.entries({facilityId:"f",zoneId:"z",sourceId:"p",amount:"42.125",occurredAt:"2026-12-26T12:00"})){document.getElementById("grow-harvests-record-"+field).value=value;}document.getElementById("grow-harvests-record-amount").form.requestSubmit();return true})()`);
  await awaitValue(()=>submitted);assert.equal(submitted.operation,"record");assert.equal(submitted.amount,42.125);
- await awaitValue(async()=>await evaluate('document.querySelector("#workspace-status").textContent.includes("authorized records")'));
+ await awaitValue(async()=>await evaluate('document.querySelector("#workspace-status")?.textContent.includes("authorized records")&&document.querySelector(".workspace-action")!==null&&![...document.querySelectorAll(".workspace-action button[type=submit]")].some(b=>b.disabled)'));
  submitted=null;
  await evaluate(`(()=>{for(const [field,value] of Object.entries({facilityId:"f",zoneId:"z",sourceId:"p",from:"2026-12-27T12:00",to:"2026-12-28T12:00"})){document.getElementById("grow-harvests-plan-"+field).value=value;}document.getElementById("grow-harvests-plan-from").form.requestSubmit();return true})()`);
  await awaitValue(()=>submitted);assert.equal(submitted.operation,"plan");assert.equal(submitted.from,await evaluate('new Date("2026-12-27T12:00").toISOString()'));
- await awaitValue(async()=>await evaluate('document.querySelector("#workspace-status").textContent.includes("authorized records")'));
+ await awaitValue(async()=>await evaluate('document.querySelector("#workspace-status")?.textContent.includes("authorized records")&&document.querySelector(".workspace-action")!==null&&![...document.querySelectorAll(".workspace-action button[type=submit]")].some(b=>b.disabled)'));
  await evaluate(`(()=>{const form=[...document.querySelectorAll("form")].find(x=>x.textContent.includes("Apply filter"));for(const [field,value] of Object.entries({facilityId:"f",zoneId:"z",kind:"analytics",from:"2026-12-25T00:00",to:"2026-12-27T00:00"})){form.elements.namedItem(field).value=value;}form.requestSubmit();return true})()`);
  await awaitValue(()=>historyQuery);assert.equal(historyQuery.kind,"analytics");
- await awaitValue(async()=>await evaluate('document.querySelector("#workspace-status").textContent.includes("authorized records")'));
+ await awaitValue(async()=>await evaluate('document.querySelector("#workspace-status")?.textContent.includes("authorized records")&&document.querySelector(".workspace-action")!==null&&![...document.querySelectorAll(".workspace-action button[type=submit]")].some(b=>b.disabled)'));
  await clickNav("inventory");
  await awaitValue(async()=>await evaluate('document.getElementById("grow-inventory-transfer-destinationId")!==null'));
  assert.equal(await evaluate('document.querySelectorAll(".workspace-action").length'),5);
@@ -133,7 +133,7 @@ try{
  submitted=null;
  await evaluate(`(()=>{for(const [field,value] of Object.entries({facilityId:"f",zoneId:"z",sourceId:"l1",destinationFacilityId:"f",destinationZoneId:"z",destinationId:"l2",amount:"2",reason:"custody"})){document.getElementById("grow-inventory-transfer-"+field).value=value;}document.getElementById("grow-inventory-transfer-amount").form.requestSubmit();return true})()`);
  await awaitValue(()=>submitted);assert.equal(submitted.operation,"transfer");assert.equal(submitted.destinationId,"l2");assert.equal(submitted.amount,2);
- await awaitValue(async()=>await evaluate('document.querySelector("#workspace-status").textContent.includes("authorized records")'));
+ await awaitValue(async()=>await evaluate('document.querySelector("#workspace-status")?.textContent.includes("authorized records")&&document.querySelector(".workspace-action")!==null&&![...document.querySelectorAll(".workspace-action button[type=submit]")].some(b=>b.disabled)'));
  historyQuery=null;
  await evaluate(`(()=>{const form=[...document.querySelectorAll("form")].find(x=>x.textContent.includes("Apply filter"));for(const [field,value] of Object.entries({facilityId:"f",zoneId:"z",lotId:"l"})){form.elements.namedItem(field).value=value;}form.requestSubmit();return true})()`);
  await awaitValue(()=>historyQuery);assert.equal(historyQuery.lotId,"l");

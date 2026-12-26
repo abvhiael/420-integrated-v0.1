@@ -18,6 +18,9 @@ func(s *CanastaMatches) Rematch(ctx context.Context,viewer,id,requestID string)(
  if r.phase!="match"{return out,ErrConflict}
  if e=s.ensureVerified(ctx,tx,r);e!=nil{return out,e}
  index:=canastaSeat(r,viewer);if index<0{return out,ErrNotFound}
+ humans:=[]string{};for _,seat:=range r.seats{if seat.Subject!=""{humans=append(humans,seat.Subject)}}
+ sort.Strings(humans)
+ for i,a:=range humans{for _,b:=range humans[i+1:]{if e=lockPeerPair(ctx,tx,a,b);e!=nil{return out,e};blocked,err:=blockedBetween(ctx,tx,a,b);if err!=nil{return out,err};if blocked{return out,ErrForbidden}}}
  var prior,source string
  e=tx.QueryRowContext(ctx,"SELECT room_id,source_match_id FROM bg_account_social.canasta_rematches WHERE actor=$1 AND request_id=$2",viewer,requestID).Scan(&prior,&source)
  if e==nil{if source!=id{return out,ErrConflict};tx.Rollback();return (&ClassicRooms{Store:s.Store}).Get(ctx,viewer,prior)}
@@ -29,9 +32,6 @@ func(s *CanastaMatches) Rematch(ctx context.Context,viewer,id,requestID string)(
  if e=reconcileClassicRoomCapacity(ctx,tx,viewer);e!=nil{return out,e}
  var active int
  if e=tx.QueryRowContext(ctx,"SELECT count(*) FROM bg_account_social.classic_rooms WHERE host=$1 AND status IN ('open','ready','in_game')",viewer).Scan(&active);e!=nil{return out,e};if active>=10{return out,ErrConflict}
- humans:=[]string{};for _,seat:=range r.seats{if seat.Subject!=""{humans=append(humans,seat.Subject)}}
- sort.Strings(humans)
- for i,a:=range humans{for _,b:=range humans[:i]{if e=lockPeerPair(ctx,tx,a,b);e!=nil{return out,e};blocked,err:=blockedBetween(ctx,tx,a,b);if err!=nil{return out,err};if blocked{return out,ErrForbidden}}}
  room,e:=newID();if e!=nil{return out,e}
  if _,e=tx.ExecContext(ctx,"INSERT INTO bg_account_social.classic_rooms(id,host,game_id,visibility,seat_count,format) VALUES($1,$2,'canasta','private',$3,'')",room,viewer,len(r.seats));e!=nil{return out,e}
  for i:=range r.seats{

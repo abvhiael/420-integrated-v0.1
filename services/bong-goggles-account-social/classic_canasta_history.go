@@ -94,6 +94,9 @@ func(s *CanastaMatches) History(ctx context.Context,viewer string)(CanastaHistor
  for _,id:=range ids{
   r,e:=canastaRead(ctx,tx,id);if e!=nil{return out,e};if e=s.ensureVerified(ctx,tx,r);e!=nil{return out,e}
   v,e:=canastaHistoryMetrics(ctx,r.state,canastaSeat(r,viewer));if e!=nil{return out,e}
+  var result []byte;var saved map[string]any
+  if e=tx.QueryRowContext(ctx,`SELECT result FROM bg_account_social.canasta_results WHERE match_id=$1 AND revision=$2`,id,r.rev).Scan(&result);e!=nil{return out,e}
+  if json.Unmarshal(result,&saved)!=nil||string(ca.Canonical(saved))!=string(ca.Canonical(map[string]any{"winners":r.state.Winners,"scores":r.state.Scores,"hands":r.state.Hand})){return out,ErrUnavailable}
   v.ID=id;v.Participants=r.seats
   var started time.Time
   if e=tx.QueryRowContext(ctx,`SELECT min(accepted_at),max(accepted_at) FROM bg_account_social.canasta_events WHERE match_id=$1`,id).Scan(&started,&v.CompletedAt);e!=nil{return out,e}

@@ -7,11 +7,18 @@ import (
  "encoding/json"
  "testing"
  "reflect"
+ "net/http"
+ "net/http/httptest"
+ "os"
+ "os/exec"
+ "path/filepath"
+ "strings"
+ "time"
 )
 
 func TestCA06RoomChatAndHistory(t *testing.T){
  store,h,_,ids,cookies:=ca05Fixture(t)
- if e:=h.EnableClassicCommunications();e!=nil{t.Fatal(e)}
+ ca06EnableChat(t,store,h)
  r:=ca05Room(t,h,cookies,2,2)
  endpoint:="/v1/classic-rooms/"+r.ID+"/chat"
  payload:=body(map[string]any{"requestId":bc06ActionID(t),"body":"<b>room message</b>"})
@@ -64,4 +71,40 @@ func TestCA06CompletedHistoryAndRematch(t *testing.T){
  if fresh.ID==match.ID||fresh.Revision!=1{t.Fatal("fresh match",fresh)}
  after,e:=h.Canasta.History(ctx,ids[0]);if e!=nil||!reflect.DeepEqual(after,histories[0]){t.Fatal("history preservation",e,after)}
  t.Log("CA06 COMPLETED HISTORY REMATCH CONSENT RECOVERY PASS")
+}
+
+func ca06EnableChat(t *testing.T,store *Store,h *Handler){
+ t.Helper()
+ sessions,e:=NewClassicSessions(store,h.Rooms,bc06Resolver);if e!=nil{t.Fatal(e)}
+ if e=h.EnableClassicSessions(sessions);e!=nil{t.Fatal(e)}
+ if e=h.EnableClassicCommunications();e!=nil{t.Fatal(e)}
+}
+func TestCA06InvitationExpiry(t *testing.T){
+ store,h,_,ids,cookies:=ca05Fixture(t);ctx:=context.Background()
+ for _,pair:=range [][2]string{{ids[0],ids[1]},{ids[1],ids[0]}}{if e:=store.Relationship(ctx,pair[0],pair[1],"follow",true);e!=nil{t.Fatal(e)}}
+ r:=bc05Create(t,h,cookies[0],"canasta","private",2)
+ if code,_:=bc05Change(t,h,cookies[0],r.ID,r.Revision,1,"invite",map[string]any{"target":ids[4]});code!=403{t.Fatal("nonfriend invitation",code)}
+ code,r:=bc05Change(t,h,cookies[0],r.ID,r.Revision,1,"invite",map[string]any{"target":ids[1]});if code!=200{t.Fatal("friend invitation",code)}
+ if w:=request(h,"GET","/v1/classic-rooms/"+r.ID,"",cookies[1]);w.Code!=200{t.Fatal("private invitation",w.Code)}
+ if _,e:=store.DB.Exec("UPDATE bg_account_social.classic_room_invites SET expires_at=clock_timestamp()-interval '1 second' WHERE room_id=$1",r.ID);e!=nil{t.Fatal(e)}
+ if code,_:=bc05Change(t,h,cookies[1],r.ID,r.Revision,1,"accept",nil);code!=409{t.Fatal("expired invitation",code)}
+ if w:=request(h,"GET","/v1/classic-rooms/"+r.ID,"",cookies[1]);w.Code!=404{t.Fatal("expired room visibility",w.Code)}
+ if code,r=bc05Change(t,h,cookies[0],r.ID,r.Revision,1,"cancel-invite",nil);code!=200{t.Fatal("cancel expired",code)}
+ if e:=store.Relationship(ctx,ids[1],ids[0],"block",true);e!=nil{t.Fatal(e)}
+ if code,_:=bc05Change(t,h,cookies[0],r.ID,r.Revision,1,"invite",map[string]any{"target":ids[1]});code!=403{t.Fatal("blocked invitation",code)}
+ t.Log("CA06 PRIVATE INVITATION EXPIRY BLOCKING PASS")
+}
+func TestCA06AuthenticatedBrowserSocial(t *testing.T){
+ store,h,_,_,cookies:=ca05Fixture(t);ca06EnableChat(t,store,h)
+ r:=ca05Room(t,h,cookies,2,2)
+ match:=ca05Response(t,request(h,"POST",ca05Base,body(map[string]string{"roomId":r.ID}),cookies[0]),201)
+ root,e:=filepath.Abs("../../bong-goggles/web");if e!=nil{t.Fatal(e)}
+ files:=http.FileServer(http.Dir(filepath.Join(root,"dist")))
+ server:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
+  if strings.HasPrefix(r.URL.Path,"/social-api/"){r.URL.Path=strings.TrimPrefix(r.URL.Path,"/social-api");r.Host="bonggoggles.420integrated.org";r.Header.Set("X-Forwarded-Proto","https");if r.Method!="GET"{r.Header.Set("Origin","https://bonggoggles.420integrated.org")};h.ServeHTTP(w,r);return};files.ServeHTTP(w,r)
+ }));defer server.Close()
+ ctx,cancel:=context.WithTimeout(context.Background(),3*time.Minute);defer cancel()
+ cmd:=exec.CommandContext(ctx,"node","scripts/qualify-ca06-browser.mjs");cmd.Dir=root
+ cmd.Env=append(os.Environ(),"CA06_URL="+server.URL,"CA06_MATCH="+match.ID,"CA06_COOKIE_NAME="+cookies[0].Name,"CA06_HOST="+cookies[0].Value,"CA06_PEER="+cookies[1].Value,"CA06_OUTSIDER="+cookies[4].Value)
+ output,e:=cmd.CombinedOutput();if e!=nil{t.Fatalf("browser: %v\n%s",e,output)};t.Logf("%s",output)
 }

@@ -14,13 +14,13 @@ jobs:
     timeout-minutes: 12
     env:
       HEAD: ${{ github.sha }}
-      BASE: 05993daff3df713edf6c03ea439cfe30d351dc2f
+      BASE: 2141cdf4ed1ed1b41d6df0e39880603f085baa49
       ARCHIVE: ae5b09d442d5f1e459b3b6bdc977a37e2f75a3b3
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 16
+          fetch-depth: 20
           persist-credentials: true
           lfs: false
           submodules: false

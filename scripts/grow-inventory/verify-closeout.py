@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Exact Grow R01 PR scope; fails closed on mixed/changed input."""
 import argparse, hashlib, json, os, pathlib, re, subprocess
-BASELINE = "05993daff3df713edf6c03ea439cfe30d351dc2f"
+BASELINE = "2141cdf4ed1ed1b41d6df0e39880603f085baa49"
+PREVIOUS_BASE = "05993daff3df713edf6c03ea439cfe30d351dc2f"
 AUDITED = "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f"
 QUALIFIED = "ad53ed493e5d5d59277df166822eaebeb26ea1ee"
 RECONCILED = "9897abbef20e6a76ffa2096680fc10658ae5622d"
@@ -56,9 +57,9 @@ def verify(head,base):
     require(git("merge-base",base,head)==base,"base not ancestor")
     git("merge-base","--is-ancestor",RECONCILED,head)
     require(changed(base,head)==set(EXPECTED),"unexpected PR paths: "+str(sorted(changed(base,head)^set(EXPECTED))))
-    require(changed(base,RECONCILED)==set(ORIGINAL),"reconciled paths changed")
+    require(changed(PREVIOUS_BASE,RECONCILED)==set(ORIGINAL),"reconciled paths changed")
     delta=changed(AUDITED,base)
-    require(len(delta)==27 and all(p.startswith(("bong-goggles/","docs/games/","docs/BONG-GOGGLES-","qualification/ca03/")) or p in (".github/workflows/bong-goggles-web.yml",".github/workflows/ca03-tabletop.yml") for p in delta),"unexpected concurrent main input")
+    require(len(delta)==335 and all(p.startswith(("bong-goggles/","docs/games/","docs/BONG-GOGGLES-","qualification/ca03/","commerce/web/")) or p in (".github/workflows/bong-goggles-web.yml",".github/workflows/ca03-tabletop.yml",".github/workflows/commerce-security-readiness.yml",".github/workflows/hsm-ux01-archive.yml",".github/workflows/hsm-ux01-closeout-scope.yml",".github/workflows/hsm-ux01-showcase.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/resource-8a8-capacity-manifest.yml") for p in delta),"unexpected concurrent main input")
     require(not any(p.endswith(".go") or re.search(r"(^|/)go\.(mod|sum|work)$",p) for p in delta),"Go graph changed")
     for p in ORIGINAL:
         require(git("rev-parse",RECONCILED+":"+p)==git("rev-parse",head+":"+p),"qualified/admin input changed: "+p)

@@ -1,0 +1,576 @@
+2026-12-26T17:06:22.9452180Z ##[group]Run npm run build --prefix packages/420-sdk 2>&1 | tee "$RUNNER_TEMP/hsm-ux01/sdk-build.log"
+2026-12-26T17:06:22.9452816Z [36;1mnpm run build --prefix packages/420-sdk 2>&1 | tee "$RUNNER_TEMP/hsm-ux01/sdk-build.log"[0m
+2026-12-26T17:06:22.9453258Z [36;1mtest -s packages/420-sdk/dist/commerce.js[0m
+2026-12-26T17:06:22.9475771Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-26T17:06:22.9476110Z ##[endgroup]
+2026-12-26T17:06:23.0486378Z 
+2026-12-26T17:06:23.0486755Z > @420/sdk@0.1.0 build
+2026-12-26T17:06:23.0487311Z > tsc -p tsconfig.json && node scripts/package-bridge-runtime.mjs
+2026-12-26T17:06:23.0487560Z 
+2026-12-26T17:06:24.0367543Z ##[group]Run npm run build --prefix commerce/web 2>&1 | tee "$RUNNER_TEMP/hsm-ux01/publication.log"
+2026-12-26T17:06:24.0368219Z [36;1mnpm run build --prefix commerce/web 2>&1 | tee "$RUNNER_TEMP/hsm-ux01/publication.log"[0m
+2026-12-26T17:06:24.0391533Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-26T17:06:24.0391868Z ##[endgroup]
+2026-12-26T17:06:24.1870432Z 
+2026-12-26T17:06:24.1871174Z > @420/commerce-builder@0.1.0 build
+2026-12-26T17:06:24.1871599Z > node scripts/build.mjs
+2026-12-26T17:06:24.1871765Z 
+2026-12-26T17:06:24.4249827Z Commerce static builder built; approved deployment configuration absent — signing disabled
+2026-12-26T17:06:24.4396941Z ##[group]Run node --input-type=module <<'JS' | tee "$RUNNER_TEMP/hsm-ux01/publication-inventory.json"
+2026-12-26T17:06:24.4397617Z [36;1mnode --input-type=module <<'JS' | tee "$RUNNER_TEMP/hsm-ux01/publication-inventory.json"[0m
+2026-12-26T17:06:24.4398102Z [36;1mimport {readFileSync,readdirSync} from 'node:fs';[0m
+2026-12-26T17:06:24.4398467Z [36;1mimport {createHash} from 'node:crypto';[0m
+2026-12-26T17:06:24.4398814Z [36;1mimport assert from 'node:assert/strict';[0m
+2026-12-26T17:06:24.4399212Z [36;1mconst source='commerce/web/showcase/', output='commerce/web/dist/';[0m
+2026-12-26T17:06:24.4399931Z [36;1mconst m=JSON.parse(readFileSync(source+'assets/manifest.json','utf8'));[0m
+2026-12-26T17:06:24.4400458Z [36;1mconst paths=[m.hero,...m.products.map(x=>x.path),...m.merchants.map(x=>x.path),...m.ui];[0m
+2026-12-26T17:06:24.4400976Z [36;1massert.equal(paths.length,97);assert.equal(new Set(paths).size,97);[0m
+2026-12-26T17:06:24.4401465Z [36;1mconst sha=b=>createHash('sha256').update(b).digest('hex');[0m
+2026-12-26T17:06:24.4402176Z [36;1mconst assets=paths.map(path=>{const a=readFileSync(source+path), b=readFileSync(output+'showcase/'+path);assert.deepEqual(a,b,path);return {path,sha256:sha(b),bytes:b.length};});[0m
+2026-12-26T17:06:24.4403206Z [36;1mconst actual=readdirSync(output+'showcase/assets',{recursive:true,withFileTypes:true}).filter(x=>x.isFile()).map(x=>(x.parentPath+'/'+x.name).split('/showcase/').at(-1)).sort();[0m
+2026-12-26T17:06:24.4404081Z [36;1massert.deepEqual(actual,[...paths,'assets/manifest.json'].sort());[0m
+2026-12-26T17:06:24.4404775Z [36;1mconst html=readFileSync(output+'index.html','utf8');assert.equal(html,readFileSync(output+'demo.html','utf8'));assert.match(html,/Demonstration Marketplace/);[0m
+2026-12-26T17:06:24.4405688Z [36;1mfor(const p of ['public.html','builder.html','operations.html','public.js','app.js','operations.js','_headers'])assert.ok(readFileSync(output+p).length>0,p);[0m
+2026-12-26T17:06:24.4406436Z [36;1mconsole.log(JSON.stringify({assets,root:'demo',canonicalEntrypointsPreserved:true},null,2));[0m
+2026-12-26T17:06:24.4406864Z [36;1mJS[0m
+2026-12-26T17:06:24.4429511Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-26T17:06:24.4429874Z ##[endgroup]
+2026-12-26T17:06:24.5267285Z {
+2026-12-26T17:06:24.5267774Z   "assets": [
+2026-12-26T17:06:24.5268066Z     {
+2026-12-26T17:06:24.5268481Z       "path": "assets/hero.png",
+2026-12-26T17:06:24.5269140Z       "sha256": "acfe5fcc79bc6e6369a3d7c110663a995d3be87ca060bf1fe370172163478179",
+2026-12-26T17:06:24.5269862Z       "bytes": 377153
+2026-12-26T17:06:24.5270190Z     },
+2026-12-26T17:06:24.5270450Z     {
+2026-12-26T17:06:24.5270808Z       "path": "assets/products/botanical-tee.png",
+2026-12-26T17:06:24.5271536Z       "sha256": "7539acc5810185115a062198ec3ba7cccfc85d7efee83235289d73c66edbd024",
+2026-12-26T17:06:24.5272204Z       "bytes": 208799
+2026-12-26T17:06:24.5272528Z     },
+2026-12-26T17:06:24.5272772Z     {
+2026-12-26T17:06:24.5273163Z       "path": "assets/products/forest-hoodie.png",
+2026-12-26T17:06:24.5273908Z       "sha256": "eb9311f47939b18afb448505d77351a92ae8a62933f24457d3f94275e8d16568",
+2026-12-26T17:06:24.5274687Z       "bytes": 220288
+2026-12-26T17:06:24.5275073Z     },
+2026-12-26T17:06:24.5275447Z     {
+2026-12-26T17:06:24.5275876Z       "path": "assets/products/cream-long-sleeve.png",
+2026-12-26T17:06:24.5276628Z       "sha256": "d31a514967e8f9ef14b00ce82e51ef88229f29cd6c44d64d9f6ac78e74f55fb1",
+2026-12-26T17:06:24.5277149Z       "bytes": 231144
+2026-12-26T17:06:24.5277458Z     },
+2026-12-26T17:06:24.5277789Z     {
+2026-12-26T17:06:24.5278164Z       "path": "assets/products/charcoal-crewneck.png",
+2026-12-26T17:06:24.5278752Z       "sha256": "07f24d73f668ca8cacb4eca09e550efa06c0ed1287acc44d1f31f3c03de6c25e",
+2026-12-26T17:06:24.5279257Z       "bytes": 217006
+2026-12-26T17:06:24.5279817Z     },
+2026-12-26T17:06:24.5280097Z     {
+2026-12-26T17:06:24.5280472Z       "path": "assets/products/embroidered-beanie.png",
+2026-12-26T17:06:24.5281343Z       "sha256": "a588c8172283729daf1a412ea7efdccdad62d77d3730909702e3d5fcb8201deb",
+2026-12-26T17:06:24.5281902Z       "bytes": 244933
+2026-12-26T17:06:24.5282198Z     },
+2026-12-26T17:06:24.5282459Z     {
+2026-12-26T17:06:24.5282728Z       "path": "assets/products/botanical-tote.png",
+2026-12-26T17:06:24.5283214Z       "sha256": "4573ec51e44e7c39ccaa66d86f5a72e6b9cb964ac162106cdde54553197c3aaf",
+2026-12-26T17:06:24.5283647Z       "bytes": 226322
+2026-12-26T17:06:24.5283879Z     },
+2026-12-26T17:06:24.5284069Z     {
+2026-12-26T17:06:24.5284451Z       "path": "assets/products/artisan-ceramic-mug.png",
+2026-12-26T17:06:24.5285095Z       "sha256": "88de06d986cc23891ea0a17cd94e4e3ac51a2779601a7331afea291afe6d83c4",
+2026-12-26T17:06:24.5285632Z       "bytes": 214487
+2026-12-26T17:06:24.5285848Z     },
+2026-12-26T17:06:24.5286039Z     {
+2026-12-26T17:06:24.5286290Z       "path": "assets/products/ritual-bowl.png",
+2026-12-26T17:06:24.5286740Z       "sha256": "d9943d2aec19c4bd8ad3450fbaa1e592556474a632ba2fef267a12e84a22f12c",
+2026-12-26T17:06:24.5287121Z       "bytes": 216323
+2026-12-26T17:06:24.5287340Z     },
+2026-12-26T17:06:24.5287530Z     {
+2026-12-26T17:06:24.5287799Z       "path": "assets/products/growers-planter.png",
+2026-12-26T17:06:24.5288247Z       "sha256": "6eb55cd93a7cd5a77f917f8c621913c524ee9ac87bbcb596b921278cfdbb47d9",
+2026-12-26T17:06:24.5288622Z       "bytes": 242578
+2026-12-26T17:06:24.5288837Z     },
+2026-12-26T17:06:24.5289187Z     {
+2026-12-26T17:06:24.5289825Z       "path": "assets/products/lidded-ceramic-jar.png",
+2026-12-26T17:06:24.5290283Z       "sha256": "a0a138bc41fb00062444e6f1d60c0b41c6f81ecb2d9b81e6cfdc47433d71c655",
+2026-12-26T17:06:24.5290668Z       "bytes": 223835
+2026-12-26T17:06:24.5290888Z     },
+2026-12-26T17:06:24.5291078Z     {
+2026-12-26T17:06:24.5291347Z       "path": "assets/products/leaf-luminary.png",
+2026-12-26T17:06:24.5291799Z       "sha256": "1dd176fd671cce4462bf5315df44d53f1b5ded0d934db24e573eba9f6eb5d5aa",
+2026-12-26T17:06:24.5292187Z       "bytes": 211176
+2026-12-26T17:06:24.5292407Z     },
+2026-12-26T17:06:24.5292597Z     {
+2026-12-26T17:06:24.5292861Z       "path": "assets/products/ceramic-gift-set.png",
+2026-12-26T17:06:24.5293325Z       "sha256": "adc8bcb5927c42a6af161dbced2cd48b850ee118be306044aae46a62d3f5d3d0",
+2026-12-26T17:06:24.5293705Z       "bytes": 239781
+2026-12-26T17:06:24.5293920Z     },
+2026-12-26T17:06:24.5294138Z     {
+2026-12-26T17:06:24.5294782Z       "path": "assets/products/herbarium-print.png",
+2026-12-26T17:06:24.5295249Z       "sha256": "63cd4c2077ffa316cefec1711583459dd27dcdb4d3359025b04394347fd8852f",
+2026-12-26T17:06:24.5295625Z       "bytes": 341453
+2026-12-26T17:06:24.5295842Z     },
+2026-12-26T17:06:24.5296037Z     {
+2026-12-26T17:06:24.5296322Z       "path": "assets/products/moonlit-mountain-print.png",
+2026-12-26T17:06:24.5296784Z       "sha256": "e7f01d9f47367c60e9aa703b781085ed4435e114908dd339edaccfa8c1e1e429",
+2026-12-26T17:06:24.5297159Z       "bytes": 400043
+2026-12-26T17:06:24.5297409Z     },
+2026-12-26T17:06:24.5297609Z     {
+2026-12-26T17:06:24.5297864Z       "path": "assets/products/fern-study.png",
+2026-12-26T17:06:24.5298297Z       "sha256": "9a724e82ac563b3cdcf5d0675726bab6850eb1f15499adb674098961bf49b7c8",
+2026-12-26T17:06:24.5298664Z       "bytes": 342401
+2026-12-26T17:06:24.5298887Z     },
+2026-12-26T17:06:24.5299076Z     {
+2026-12-26T17:06:24.5299541Z       "path": "assets/products/sunset-landscape-poster.png",
+2026-12-26T17:06:24.5300233Z       "sha256": "d9c6a74c8cbca710d9015bb5efd48d223e8f4a230eff000d482d6604c3398438",
+2026-12-26T17:06:24.5300783Z       "bytes": 342348
+2026-12-26T17:06:24.5301134Z     },
+2026-12-26T17:06:24.5301362Z     {
+2026-12-26T17:06:24.5301777Z       "path": "assets/products/botanical-greeting-cards.png",
+2026-12-26T17:06:24.5302384Z       "sha256": "1bbf63f3dfbae2a422762d35c199ffc7fce3c8e8ada390b11868f1c7c9f5f3a3",
+2026-12-26T17:06:24.5302768Z       "bytes": 398669
+2026-12-26T17:06:24.5302982Z     },
+2026-12-26T17:06:24.5303176Z     {
+2026-12-26T17:06:24.5303601Z       "path": "assets/products/mini-woodland-print.png",
+2026-12-26T17:06:24.5304061Z       "sha256": "7b51c5bf736841a582e74e0a02e30f7b2066c94fb762feac6254e76d7f6b1598",
+2026-12-26T17:06:24.5304438Z       "bytes": 342232
+2026-12-26T17:06:24.5304657Z     },
+2026-12-26T17:06:24.5304853Z     {
+2026-12-26T17:06:24.5305127Z       "path": "assets/products/garden-starter-kit.png",
+2026-12-26T17:06:24.5305595Z       "sha256": "eefcc88b19f7e25e71d4db081181b10d05c2dc437d95199d27ec8534789b7ee1",
+2026-12-26T17:06:24.5305993Z       "bytes": 378417
+2026-12-26T17:06:24.5306235Z     },
+2026-12-26T17:06:24.5306426Z     {
+2026-12-26T17:06:24.5306687Z       "path": "assets/products/pruning-shears.png",
+2026-12-26T17:06:24.5307140Z       "sha256": "94dff795bcecf59eec04e2861d1d4b612a86b74f3b7f14fc87b287ddec585d4b",
+2026-12-26T17:06:24.5307515Z       "bytes": 321056
+2026-12-26T17:06:24.5307728Z     },
+2026-12-26T17:06:24.5307918Z     {
+2026-12-26T17:06:24.5308186Z       "path": "assets/products/terracotta-pot-set.png",
+2026-12-26T17:06:24.5308635Z       "sha256": "b1d9cb14de86cff518ef566d754a6e13f89f273989414574ba848eccc37e5102",
+2026-12-26T17:06:24.5309029Z       "bytes": 389574
+2026-12-26T17:06:24.5309242Z     },
+2026-12-26T17:06:24.5309574Z     {
+2026-12-26T17:06:24.5309847Z       "path": "assets/products/watering-can.png",
+2026-12-26T17:06:24.5310495Z       "sha256": "3e7ee098f839aa3bbe3cbf4317f62d8c4f3cc5ab915500159ae70681adba56c6",
+2026-12-26T17:06:24.5311044Z       "bytes": 356684
+2026-12-26T17:06:24.5311463Z     },
+2026-12-26T17:06:24.5311710Z     {
+2026-12-26T17:06:24.5312063Z       "path": "assets/products/garden-tool-duo.png",
+2026-12-26T17:06:24.5312689Z       "sha256": "74e0ad929031d2b92c50e2d60c69706e3346d445055cbb3c55bb927d94a0fb83",
+2026-12-26T17:06:24.5313213Z       "bytes": 429051
+2026-12-26T17:06:24.5313508Z     },
+2026-12-26T17:06:24.5313761Z     {
+2026-12-26T17:06:24.5314153Z       "path": "assets/products/wooden-plant-markers.png",
+2026-12-26T17:06:24.5314786Z       "sha256": "20eea655865838b131524676aeff14da5c9643b48885afdb6853b27fc9be1360",
+2026-12-26T17:06:24.5315303Z       "bytes": 419597
+2026-12-26T17:06:24.5315587Z     },
+2026-12-26T17:06:24.5315830Z     {
+2026-12-26T17:06:24.5316187Z       "path": "assets/products/higher-ground-lp.png",
+2026-12-26T17:06:24.5316823Z       "sha256": "8432ccf28b7eaf5ac7c7b5108c3eac3dfbb4e00770973a7c40977b99be74d233",
+2026-12-26T17:06:24.5317361Z       "bytes": 338787
+2026-12-26T17:06:24.5317651Z     },
+2026-12-26T17:06:24.5317903Z     {
+2026-12-26T17:06:24.5318261Z       "path": "assets/products/midnight-static-lp.png",
+2026-12-26T17:06:24.5318899Z       "sha256": "bb74793ccfe8745a2b054ebeeb4118dbfce5182b863b1ca943af23115455dcce",
+2026-12-26T17:06:24.5319564Z       "bytes": 362824
+2026-12-26T17:06:24.5319937Z     },
+2026-12-26T17:06:24.5320177Z     {
+2026-12-26T17:06:24.5320535Z       "path": "assets/products/forest-mornings-lp.png",
+2026-12-26T17:06:24.5321222Z       "sha256": "ae30e92f5afc36aedf65d1c8160dbe57e8c4dbe221f8e1c3868b210e15663dbc",
+2026-12-26T17:06:24.5321810Z       "bytes": 376020
+2026-12-26T17:06:24.5322126Z     },
+2026-12-26T17:06:24.5322403Z     {
+2026-12-26T17:06:24.5322788Z       "path": "assets/products/dive-bar-cassette.png",
+2026-12-26T17:06:24.5323485Z       "sha256": "d81def455c97514c191179e853971992cadaba96a88f08dd8eb759a24e3030b4",
+2026-12-26T17:06:24.5324049Z       "bytes": 306971
+2026-12-26T17:06:24.5324327Z     },
+2026-12-26T17:06:24.5324555Z     {
+2026-12-26T17:06:24.5324997Z       "path": "assets/products/record-slipmat.png",
+2026-12-26T17:06:24.5325751Z       "sha256": "c6d9932c4c843866aeb925cf5c63103184312c3ed10bd0b21ed8520dae118780",
+2026-12-26T17:06:24.5326322Z       "bytes": 457474
+2026-12-26T17:06:24.5326629Z     },
+2026-12-26T17:06:24.5326896Z     {
+2026-12-26T17:06:24.5327305Z       "path": "assets/products/forest-sunset-tote.png",
+2026-12-26T17:06:24.5327946Z       "sha256": "25e5acba5405c4cb2f8bb21fd28c335b6e76f6770d02014d1bcd342dc77d1722",
+2026-12-26T17:06:24.5328457Z       "bytes": 341367
+2026-12-26T17:06:24.5328721Z     },
+2026-12-26T17:06:24.5328941Z     {
+2026-12-26T17:06:24.5333046Z       "path": "assets/products/embroidered-leaf-cap.png",
+2026-12-26T17:06:24.5333558Z       "sha256": "9d2bd83affb43f52c679ba98e4acc6d4d5f92211702f0580dbe6a19ae6feee21",
+2026-12-26T17:06:24.5333928Z       "bytes": 302751
+2026-12-26T17:06:24.5334137Z     },
+2026-12-26T17:06:24.5334319Z     {
+2026-12-26T17:06:24.5334584Z       "path": "assets/products/canvas-field-pouch.png",
+2026-12-26T17:06:24.5335006Z       "sha256": "3862a0252acd68174e8ed7104d07224823126cc6e74a3d64b5af3cbbdf8a5a43",
+2026-12-26T17:06:24.5335376Z       "bytes": 315500
+2026-12-26T17:06:24.5335585Z     },
+2026-12-26T17:06:24.5335768Z     {
+2026-12-26T17:06:24.5336040Z       "path": "assets/products/botanical-sticker-pack.png",
+2026-12-26T17:06:24.5336494Z       "sha256": "b19efb15c36b42e9366feb0ccad66a5df22de30e4d7131bd9a73487a69f72988",
+2026-12-26T17:06:24.5336862Z       "bytes": 451305
+2026-12-26T17:06:24.5337069Z     },
+2026-12-26T17:06:24.5337251Z     {
+2026-12-26T17:06:24.5337510Z       "path": "assets/products/enamel-leaf-pin.png",
+2026-12-26T17:06:24.5337936Z       "sha256": "52d4a5916043322cc66935e458bac8ac62fcc428b4d81173827455a46ad3c9db",
+2026-12-26T17:06:24.5338288Z       "bytes": 311882
+2026-12-26T17:06:24.5338497Z     },
+2026-12-26T17:06:24.5338680Z     {
+2026-12-26T17:06:24.5338943Z       "path": "assets/products/insulated-travel-mug.png",
+2026-12-26T17:06:24.5339571Z       "sha256": "1a9bc54c3c79b659cc13daa073eb76041d88bb645046fd501b5aac3339dc268a",
+2026-12-26T17:06:24.5340057Z       "bytes": 257764
+2026-12-26T17:06:24.5340267Z     },
+2026-12-26T17:06:24.5340452Z     {
+2026-12-26T17:06:24.5340743Z       "path": "assets/products/woodland-lifestyle-gift-set.png",
+2026-12-26T17:06:24.5341206Z       "sha256": "c8cffdf66aac86a3cd6ef3a72584606734a050814dd6fafbf3cfa36256a6cf71",
+2026-12-26T17:06:24.5341578Z       "bytes": 431792
+2026-12-26T17:06:24.5341810Z     },
+2026-12-26T17:06:24.5341997Z     {
+2026-12-26T17:06:24.5342245Z       "path": "assets/products/cedar-candle.png",
+2026-12-26T17:06:24.5342669Z       "sha256": "5368a5666c2c79fcc9a78c5c80e1851549bc46543ce2e79a5d31273797f7704c",
+2026-12-26T17:06:24.5343028Z       "bytes": 374064
+2026-12-26T17:06:24.5343236Z     },
+2026-12-26T17:06:24.5343427Z     {
+2026-12-26T17:06:24.5343685Z       "path": "assets/products/forest-sage-candle.png",
+2026-12-26T17:06:24.5344103Z       "sha256": "182bf593313883e7e8b446b5f2a82a355a152ef3358e2f2c2af15e3ad48ea4ac",
+2026-12-26T17:06:24.5344455Z       "bytes": 343578
+2026-12-26T17:06:24.5344662Z     },
+2026-12-26T17:06:24.5344840Z     {
+2026-12-26T17:06:24.5345127Z       "path": "assets/products/amber-candle-duo.png",
+2026-12-26T17:06:24.5345550Z       "sha256": "94160b7397a8f08b0e257c7c1ab5257bdc89e14fff602e874565c002ccd8498f",
+2026-12-26T17:06:24.5345906Z       "bytes": 400305
+2026-12-26T17:06:24.5346130Z     },
+2026-12-26T17:06:24.5346311Z     {
+2026-12-26T17:06:24.5346557Z       "path": "assets/products/wax-melt-set.png",
+2026-12-26T17:06:24.5346999Z       "sha256": "9b1b760cd33ab5ba201c7162a452b7528869b03828bd1aca0045e61d0dcd3e1a",
+2026-12-26T17:06:24.5347363Z       "bytes": 379850
+2026-12-26T17:06:24.5347571Z     },
+2026-12-26T17:06:24.5347754Z     {
+2026-12-26T17:06:24.5348000Z       "path": "assets/products/candle-snuffer.png",
+2026-12-26T17:06:24.5348438Z       "sha256": "e0c10426e71092167040ddb274daae6c44954cb54b74b0284657aaf87a4e371b",
+2026-12-26T17:06:24.5348795Z       "bytes": 330430
+2026-12-26T17:06:24.5348999Z     },
+2026-12-26T17:06:24.5349179Z     {
+2026-12-26T17:06:24.5349856Z       "path": "assets/products/matches-jar.png",
+2026-12-26T17:06:24.5350301Z       "sha256": "8bab73f34c6d8fbfc1d751a0819d887323ca850dd9c61b2a660f94f673ee3c55",
+2026-12-26T17:06:24.5350709Z       "bytes": 350279
+2026-12-26T17:06:24.5350924Z     },
+2026-12-26T17:06:24.5351124Z     {
+2026-12-26T17:06:24.5351389Z       "path": "assets/products/botanical-notebook.png",
+2026-12-26T17:06:24.5351855Z       "sha256": "6026f873c21c4f70376a55e55fb4f1ee9115c44c9d4bf9b1bc17a324deab375c",
+2026-12-26T17:06:24.5352594Z       "bytes": 417914
+2026-12-26T17:06:24.5353221Z     },
+2026-12-26T17:06:24.5353493Z     {
+2026-12-26T17:06:24.5353892Z       "path": "assets/products/forest-journal.png",
+2026-12-26T17:06:24.5354330Z       "sha256": "2f570ec97a3b9a5607b89fb5a223f751157a8257c912bc55f6bf84ac7cb3d246",
+2026-12-26T17:06:24.5354690Z       "bytes": 395206
+2026-12-26T17:06:24.5354898Z     },
+2026-12-26T17:06:24.5355085Z     {
+2026-12-26T17:06:24.5355332Z       "path": "assets/products/desk-planner.png",
+2026-12-26T17:06:24.5355766Z       "sha256": "334cc0f98c4e4aadfddb1b58833d89aadfdb416bd596498c905032a782e53854",
+2026-12-26T17:06:24.5356138Z       "bytes": 330395
+2026-12-26T17:06:24.5356344Z     },
+2026-12-26T17:06:24.5356526Z     {
+2026-12-26T17:06:24.5356791Z       "path": "assets/products/woodland-bookmarks.png",
+2026-12-26T17:06:24.5357225Z       "sha256": "d34e28751e4fc672eb9ea0e8ad22ac0f88cf03f5ba0081c9ea1c06c06d4692ff",
+2026-12-26T17:06:24.5357590Z       "bytes": 506432
+2026-12-26T17:06:24.5357793Z     },
+2026-12-26T17:06:24.5357973Z     {
+2026-12-26T17:06:24.5358225Z       "path": "assets/products/stationery-set.png",
+2026-12-26T17:06:24.5358655Z       "sha256": "7dd96c59e9013952b2b5a26bf6daf8d8a3045bab6b1f6c3fd3a83d52ade5e818",
+2026-12-26T17:06:24.5359020Z       "bytes": 379125
+2026-12-26T17:06:24.5359223Z     },
+2026-12-26T17:06:24.5359652Z     {
+2026-12-26T17:06:24.5359910Z       "path": "assets/products/note-card-box.png",
+2026-12-26T17:06:24.5360342Z       "sha256": "196783d7ecfd3ce220637962f0ce59422a83c42d60b13291787a5ae5418fad85",
+2026-12-26T17:06:24.5360802Z       "bytes": 369308
+2026-12-26T17:06:24.5361015Z     },
+2026-12-26T17:06:24.5361198Z     {
+2026-12-26T17:06:24.5361443Z       "path": "assets/products/woven-throw.png",
+2026-12-26T17:06:24.5361864Z       "sha256": "8c7e4e1e9a9dab7b1d4103ee77710d3e4622e16cad4b22781947808bb23388e9",
+2026-12-26T17:06:24.5362234Z       "bytes": 254362
+2026-12-26T17:06:24.5362443Z     },
+2026-12-26T17:06:24.5362629Z     {
+2026-12-26T17:06:24.5362896Z       "path": "assets/products/botanical-cushion.png",
+2026-12-26T17:06:24.5363346Z       "sha256": "f6df679779b86004c0cdd35baeb03445e30049fa73c4796bd98ea7ea60845575",
+2026-12-26T17:06:24.5363712Z       "bytes": 250884
+2026-12-26T17:06:24.5363934Z     },
+2026-12-26T17:06:24.5364118Z     {
+2026-12-26T17:06:24.5364382Z       "path": "assets/products/linen-table-runner.png",
+2026-12-26T17:06:24.5364814Z       "sha256": "a2577f26736e97590ee8b57c50c64bb5f41cd1da7e978ee2ca4384c01a25bf45",
+2026-12-26T17:06:24.5365184Z       "bytes": 231540
+2026-12-26T17:06:24.5365395Z     },
+2026-12-26T17:06:24.5365604Z     {
+2026-12-26T17:06:24.5365857Z       "path": "assets/products/woven-coasters.png",
+2026-12-26T17:06:24.5366290Z       "sha256": "8b7fbd0bae8d1fd422b911562420706b7ecb99f22337a5072b01c9faeefbc12d",
+2026-12-26T17:06:24.5366655Z       "bytes": 223619
+2026-12-26T17:06:24.5366866Z     },
+2026-12-26T17:06:24.5367052Z     {
+2026-12-26T17:06:24.5367323Z       "path": "assets/products/cotton-tea-towels.png",
+2026-12-26T17:06:24.5367764Z       "sha256": "fcdfc522942b7742a469835a93b8db7fc39bb918fd195961d1394471ca188aff",
+2026-12-26T17:06:24.5368130Z       "bytes": 246064
+2026-12-26T17:06:24.5368338Z     },
+2026-12-26T17:06:24.5368567Z     {
+2026-12-26T17:06:24.5368825Z       "path": "assets/products/wall-hanging.png",
+2026-12-26T17:06:24.5369639Z       "sha256": "e08361c055d6f447871c9112966eb2386422f8fc3b5d73c68f115bd81f0807b8",
+2026-12-26T17:06:24.5370033Z       "bytes": 252064
+2026-12-26T17:06:24.5370249Z     },
+2026-12-26T17:06:24.5370446Z     {
+2026-12-26T17:06:24.5370729Z       "path": "assets/products/woodland-photo-print.png",
+2026-12-26T17:06:24.5371195Z       "sha256": "03c9dbf37487a28bc68abe31f7e3cb8ce71cea989ac096d56d72943d3bd9c404",
+2026-12-26T17:06:24.5371573Z       "bytes": 219224
+2026-12-26T17:06:24.5371784Z     },
+2026-12-26T17:06:24.5371972Z     {
+2026-12-26T17:06:24.5372235Z       "path": "assets/products/pressed-leaf-frame.png",
+2026-12-26T17:06:24.5372674Z       "sha256": "66e292d4a8f7ce1e58cbebfe40b852a04e995dcad9b0552b309e9cdcef57c691",
+2026-12-26T17:06:24.5373050Z       "bytes": 189290
+2026-12-26T17:06:24.5373337Z     },
+2026-12-26T17:06:24.5373532Z     {
+2026-12-26T17:06:24.5373815Z       "path": "assets/products/wooden-moon-sculpture.png",
+2026-12-26T17:06:24.5374281Z       "sha256": "c61eeb556715e05c1b4cf4d0adbd4d6fd455ca84a6c696d65dbb7b9fa3803f98",
+2026-12-26T17:06:24.5374666Z       "bytes": 184611
+2026-12-26T17:06:24.5374887Z     },
+2026-12-26T17:06:24.5375074Z     {
+2026-12-26T17:06:24.5375338Z       "path": "assets/products/mountain-desk-art.png",
+2026-12-26T17:06:24.5375789Z       "sha256": "5cb3c5c23c86b15272d3569ded541edefb83df8b0ecc0218d23441a21a3ec433",
+2026-12-26T17:06:24.5376161Z       "bytes": 220271
+2026-12-26T17:06:24.5376371Z     },
+2026-12-26T17:06:24.5376563Z     {
+2026-12-26T17:06:24.5376832Z       "path": "assets/products/botanical-wall-tile.png",
+2026-12-26T17:06:24.5377271Z       "sha256": "dc168836d3cba94f9b7a79a41d82529ca65e7d24083417f1340571efc6fe60d3",
+2026-12-26T17:06:24.5377640Z       "bytes": 237015
+2026-12-26T17:06:24.5377850Z     },
+2026-12-26T17:06:24.5378038Z     {
+2026-12-26T17:06:24.5378297Z       "path": "assets/products/incense-dish.png",
+2026-12-26T17:06:24.5378735Z       "sha256": "3c2b66ee1ac9d6dbb434ef17dc081777e69edc5e97232cde3e3fa4ffb7eb3f1c",
+2026-12-26T17:06:24.5379110Z       "bytes": 198854
+2026-12-26T17:06:24.5379544Z     },
+2026-12-26T17:06:24.5379752Z     {
+2026-12-26T17:06:24.5380014Z       "path": "assets/products/canvas-daypack.png",
+2026-12-26T17:06:24.5380538Z       "sha256": "8314280d998a4809db6ecc0d6956dbee00bb7662f42b6bcb51acfe618921ba10",
+2026-12-26T17:06:24.5380911Z       "bytes": 210856
+2026-12-26T17:06:24.5381125Z     },
+2026-12-26T17:06:24.5381312Z     {
+2026-12-26T17:06:24.5381580Z       "path": "assets/products/trail-water-bottle.png",
+2026-12-26T17:06:24.5382040Z       "sha256": "eb6f721b162f62354b2cb0aadaf85ebdf3c9985600a3b38e7566ce37244dccd2",
+2026-12-26T17:06:24.5382415Z       "bytes": 176704
+2026-12-26T17:06:24.5382631Z     },
+2026-12-26T17:06:24.5382819Z     {
+2026-12-26T17:06:24.5383090Z       "path": "assets/products/outdoor-enamel-mug.png",
+2026-12-26T17:06:24.5383528Z       "sha256": "38448c356d6c894d940eb47b7fd47180988f9352d7b655d529d49a9c5c4ac03b",
+2026-12-26T17:06:24.5383895Z       "bytes": 182884
+2026-12-26T17:06:24.5384105Z     },
+2026-12-26T17:06:24.5384292Z     {
+2026-12-26T17:06:24.5384550Z       "path": "assets/products/wool-trail-socks.png",
+2026-12-26T17:06:24.5384996Z       "sha256": "3fc953afc8f6d4a1ab6924a04f17d0b94126acbb0da5f99f0f4a0ce104f29c9c",
+2026-12-26T17:06:24.5385371Z       "bytes": 274006
+2026-12-26T17:06:24.5385590Z     },
+2026-12-26T17:06:24.5385779Z     {
+2026-12-26T17:06:24.5386030Z       "path": "assets/products/utility-roll.png",
+2026-12-26T17:06:24.5386450Z       "sha256": "42529af6203f0e87873a494de427f7a3b148babb9c42e8233733233822d7ae08",
+2026-12-26T17:06:24.5386814Z       "bytes": 246825
+2026-12-26T17:06:24.5387025Z     },
+2026-12-26T17:06:24.5387220Z     {
+2026-12-26T17:06:24.5387475Z       "path": "assets/products/trail-thermos.png",
+2026-12-26T17:06:24.5387913Z       "sha256": "66f0095d291e658367dc30e49cf7573d0e281ef98cc1bec3599f3c5dec3eadcd",
+2026-12-26T17:06:24.5388280Z       "bytes": 174017
+2026-12-26T17:06:24.5388495Z     },
+2026-12-26T17:06:24.5388683Z     {
+2026-12-26T17:06:24.5388949Z       "path": "assets/products/oak-serving-board.png",
+2026-12-26T17:06:24.5389661Z       "sha256": "f03da55aade3dc77f69ae309ad94764ba75ba45fc651e24b87b8be21a7772297",
+2026-12-26T17:06:24.5390069Z       "bytes": 247870
+2026-12-26T17:06:24.5390292Z     },
+2026-12-26T17:06:24.5390484Z     {
+2026-12-26T17:06:24.5390754Z       "path": "assets/products/wooden-coaster-set.png",
+2026-12-26T17:06:24.5391211Z       "sha256": "03c574553561d6080b1c45331b457ddbb14431f25c46dbb7a5da64dc91a8d60b",
+2026-12-26T17:06:24.5391580Z       "bytes": 217803
+2026-12-26T17:06:24.5391789Z     },
+2026-12-26T17:06:24.5391977Z     {
+2026-12-26T17:06:24.5392224Z       "path": "assets/products/desk-tray.png",
+2026-12-26T17:06:24.5392646Z       "sha256": "58f7b64d4d69fd603160d30b2a7924e1886b1a8b9e12470e94827e45eda195b3",
+2026-12-26T17:06:24.5393093Z       "bytes": 198861
+2026-12-26T17:06:24.5393312Z     },
+2026-12-26T17:06:24.5393499Z     {
+2026-12-26T17:06:24.5393753Z       "path": "assets/products/bookend-pair.png",
+2026-12-26T17:06:24.5394454Z       "sha256": "18d2a4f9169a34c4ef85ef540df4710b0453313dae8c6ccc99535b5caa95c163",
+2026-12-26T17:06:24.5394903Z       "bytes": 198228
+2026-12-26T17:06:24.5395171Z     },
+2026-12-26T17:06:24.5395367Z     {
+2026-12-26T17:06:24.5395646Z       "path": "assets/products/botanical-key-rack.png",
+2026-12-26T17:06:24.5396084Z       "sha256": "3a10f59587c711f2e4720bddc02b4fdcb2d34147d5a2e04701080c145e8ec3d6",
+2026-12-26T17:06:24.5396458Z       "bytes": 172472
+2026-12-26T17:06:24.5396671Z     },
+2026-12-26T17:06:24.5396855Z     {
+2026-12-26T17:06:24.5397104Z       "path": "assets/products/wall-shelf.png",
+2026-12-26T17:06:24.5397530Z       "sha256": "1236e9a0a616984b4f54180bd586dcd8d260c9630a86ab0710d6186deb88d879",
+2026-12-26T17:06:24.5397898Z       "bytes": 199664
+2026-12-26T17:06:24.5398110Z     },
+2026-12-26T17:06:24.5398300Z     {
+2026-12-26T17:06:24.5398570Z       "path": "assets/merchants/the-420-collective.png",
+2026-12-26T17:06:24.5399025Z       "sha256": "dbbd8cc05ef53b24041b844a2c7a753d40f9c7afec3df008e3d9ad59f05ee673",
+2026-12-26T17:06:24.5399566Z       "bytes": 833612
+2026-12-26T17:06:24.5399787Z     },
+2026-12-26T17:06:24.5399981Z     {
+2026-12-26T17:06:24.5400253Z       "path": "assets/merchants/the-stoned-potter.png",
+2026-12-26T17:06:24.5400784Z       "sha256": "98576a0b0ac0a7800cc7ecd6d04662c3cd98e257a22157bd068977ad1cd51f9a",
+2026-12-26T17:06:24.5401159Z       "bytes": 808462
+2026-12-26T17:06:24.5401383Z     },
+2026-12-26T17:06:24.5401573Z     {
+2026-12-26T17:06:24.5401832Z       "path": "assets/merchants/higher-art.png",
+2026-12-26T17:06:24.5402269Z       "sha256": "2a361eadb87ee10a354bbe077bd75d83f14687b191b70b1a27bff2d261b73bac",
+2026-12-26T17:06:24.5402642Z       "bytes": 217779
+2026-12-26T17:06:24.5402856Z     },
+2026-12-26T17:06:24.5403050Z     {
+2026-12-26T17:06:24.5403313Z       "path": "assets/merchants/root-and-ritual.png",
+2026-12-26T17:06:24.5403761Z       "sha256": "8be4aa940dea97a760a28e26f8e7c81b5f0d0dbbe710d26e8fa484b82fe09663",
+2026-12-26T17:06:24.5404133Z       "bytes": 337992
+2026-12-26T17:06:24.5404342Z     },
+2026-12-26T17:06:24.5404529Z     {
+2026-12-26T17:06:24.5404813Z       "path": "assets/merchants/underground-records.png",
+2026-12-26T17:06:24.5405264Z       "sha256": "8efeac16a519feabd705cb238bcb13e3502a2693c4b4398a550a67dd5f65c03d",
+2026-12-26T17:06:24.5405638Z       "bytes": 232279
+2026-12-26T17:06:24.5405850Z     },
+2026-12-26T17:06:24.5406038Z     {
+2026-12-26T17:06:24.5406337Z       "path": "assets/merchants/high-street-general-store.png",
+2026-12-26T17:06:24.5406805Z       "sha256": "99a8560b3ed042bf534da000c10453f71df35de00075d56ab5bf2d4f91597456",
+2026-12-26T17:06:24.5407169Z       "bytes": 243577
+2026-12-26T17:06:24.5407382Z     },
+2026-12-26T17:06:24.5407565Z     {
+2026-12-26T17:06:24.5407816Z       "path": "assets/merchants/cedar-hollow.png",
+2026-12-26T17:06:24.5408261Z       "sha256": "854bc0b221daed3233251da799132cfbb75801f005cf3e7db2a7d9c2a3004c5c",
+2026-12-26T17:06:24.5408630Z       "bytes": 279496
+2026-12-26T17:06:24.5408845Z     },
+2026-12-26T17:06:24.5409030Z     {
+2026-12-26T17:06:24.5409466Z       "path": "assets/merchants/paper-and-pine.png",
+2026-12-26T17:06:24.5409944Z       "sha256": "d9867288bd55f8c286635465e5b109c3c7f043ab2a31e733a9cd3d626e99f998",
+2026-12-26T17:06:24.5410338Z       "bytes": 320568
+2026-12-26T17:06:24.5410553Z     },
+2026-12-26T17:06:24.5410747Z     {
+2026-12-26T17:06:24.5411010Z       "path": "assets/merchants/loom-and-leaf.png",
+2026-12-26T17:06:24.5411442Z       "sha256": "ddd6426f47590b384731cf91f6fa7caec48a02054870c543462ebaa4ccd9db4c",
+2026-12-26T17:06:24.5411811Z       "bytes": 372303
+2026-12-26T17:06:24.5412035Z     },
+2026-12-26T17:06:24.5412226Z     {
+2026-12-26T17:06:24.5412495Z       "path": "assets/merchants/northlight-studio.png",
+2026-12-26T17:06:24.5413001Z       "sha256": "79fbce8da0bf7030a7273f040777850b2b596f5dc582b9073134e4882828de98",
+2026-12-26T17:06:24.5413372Z       "bytes": 277410
+2026-12-26T17:06:24.5413594Z     },
+2026-12-26T17:06:24.5413783Z     {
+2026-12-26T17:06:24.5414053Z       "path": "assets/merchants/trailside-supply.png",
+2026-12-26T17:06:24.5414495Z       "sha256": "de46c831d2986a9e6c7d3a9b055fb795a42b2e11bf3f43c783fc595d62e2da17",
+2026-12-26T17:06:24.5414869Z       "bytes": 382252
+2026-12-26T17:06:24.5415081Z     },
+2026-12-26T17:06:24.5415294Z     {
+2026-12-26T17:06:24.5415557Z       "path": "assets/merchants/ember-and-oak.png",
+2026-12-26T17:06:24.5415969Z       "sha256": "7465cf75871283b67d617c6e20e003da41d233e4346be64627dcde78f9a3224e",
+2026-12-26T17:06:24.5416316Z       "bytes": 295693
+2026-12-26T17:06:24.5416521Z     },
+2026-12-26T17:06:24.5416702Z     {
+2026-12-26T17:06:24.5416929Z       "path": "assets/ui/home.png",
+2026-12-26T17:06:24.5417323Z       "sha256": "85268eaec323fd710f1379ba4792a8ad95c1dcb1f8c54e05928cf7a07fccfa8f",
+2026-12-26T17:06:24.5417686Z       "bytes": 2809
+2026-12-26T17:06:24.5417894Z     },
+2026-12-26T17:06:24.5418077Z     {
+2026-12-26T17:06:24.5418298Z       "path": "assets/ui/music.png",
+2026-12-26T17:06:24.5418705Z       "sha256": "63f398ead0aff3e58618c6ffd0bc1a3203671ccc85a6f9fa0e1a56971e03c65e",
+2026-12-26T17:06:24.5419064Z       "bytes": 2640
+2026-12-26T17:06:24.5419333Z     },
+2026-12-26T17:06:24.5419534Z     {
+2026-12-26T17:06:24.5419760Z       "path": "assets/ui/sprout.png",
+2026-12-26T17:06:24.5420221Z       "sha256": "00cdde7c5f32c95aa21115f073537969290426cb283f478c6a997f5da9d1c9df",
+2026-12-26T17:06:24.5420585Z       "bytes": 2369
+2026-12-26T17:06:24.5420781Z     },
+2026-12-26T17:06:24.5420963Z     {
+2026-12-26T17:06:24.5421190Z       "path": "assets/ui/storefront.png",
+2026-12-26T17:06:24.5421593Z       "sha256": "a392eac391b883308a07f9f8c458ceef913e6cfc99263e011b333188006ef99e",
+2026-12-26T17:06:24.5421953Z       "bytes": 2987
+2026-12-26T17:06:24.5422160Z     },
+2026-12-26T17:06:24.5422349Z     {
+2026-12-26T17:06:24.5422587Z       "path": "assets/ui/heart-outline.png",
+2026-12-26T17:06:24.5422996Z       "sha256": "11164187220dba7a64d67e76bf50fc9d3cf890c961f728b64eda34b791aa96de",
+2026-12-26T17:06:24.5423352Z       "bytes": 2661
+2026-12-26T17:06:24.5423553Z     },
+2026-12-26T17:06:24.5423743Z     {
+2026-12-26T17:06:24.5423976Z       "path": "assets/ui/heart-filled.png",
+2026-12-26T17:06:24.5424385Z       "sha256": "5f399f2bde8a9e07439cb6b27a6056ddc7e36efc93824c3c1c97ea904cce6947",
+2026-12-26T17:06:24.5424753Z       "bytes": 2309
+2026-12-26T17:06:24.5424952Z     },
+2026-12-26T17:06:24.5425134Z     {
+2026-12-26T17:06:24.5425358Z       "path": "assets/ui/search.png",
+2026-12-26T17:06:24.5425742Z       "sha256": "5402f931b82319d9e950a1111a50135d0baaad864602cf4d071cdce5be5282ed",
+2026-12-26T17:06:24.5426097Z       "bytes": 2443
+2026-12-26T17:06:24.5426294Z     },
+2026-12-26T17:06:24.5426473Z     {
+2026-12-26T17:06:24.5426704Z       "path": "assets/ui/cannabis-leaf.png",
+2026-12-26T17:06:24.5427133Z       "sha256": "4a8e0fbeefea708f8dedbe1840660798c9870cddf72f6b32022c77fa7f75ad5c",
+2026-12-26T17:06:24.5427494Z       "bytes": 3070
+2026-12-26T17:06:24.5427692Z     },
+2026-12-26T17:06:24.5427870Z     {
+2026-12-26T17:06:24.5428097Z       "path": "assets/ui/shield-check.png",
+2026-12-26T17:06:24.5428500Z       "sha256": "41c8f03750fe4387936f8fbb3c7a7f4c61665f5bf8f71ace32a2691136c00ad9",
+2026-12-26T17:06:24.5428872Z       "bytes": 3033
+2026-12-26T17:06:24.5429069Z     },
+2026-12-26T17:06:24.5429251Z     {
+2026-12-26T17:06:24.5429568Z       "path": "assets/ui/mountains.png",
+2026-12-26T17:06:24.5429972Z       "sha256": "2559df1f4c4b0e9d722cc42c0d46df0aac8e9b95ed436aa9c050292389852512",
+2026-12-26T17:06:24.5430338Z       "bytes": 2530
+2026-12-26T17:06:24.5430549Z     },
+2026-12-26T17:06:24.5430734Z     {
+2026-12-26T17:06:24.5430959Z       "path": "assets/ui/book.png",
+2026-12-26T17:06:24.5431375Z       "sha256": "b444c3ba933bf2e4a45adde06b25a136bbb9e03bef0cf11c0080ce5f4f1deb25",
+2026-12-26T17:06:24.5431755Z       "bytes": 2633
+2026-12-26T17:06:24.5431961Z     },
+2026-12-26T17:06:24.5432221Z     {
+2026-12-26T17:06:24.5432464Z       "path": "assets/ui/shopping-bag.png",
+2026-12-26T17:06:24.5432893Z       "sha256": "dc4d71d99ba840dd5f6ef3bc7ef01aa113830ba8bb8861c3e8e26d4ea0d2696b",
+2026-12-26T17:06:24.5433269Z       "bytes": 2622
+2026-12-26T17:06:24.5433477Z     }
+2026-12-26T17:06:24.5433669Z   ],
+2026-12-26T17:06:24.5433879Z   "root": "demo",
+2026-12-26T17:06:24.5434153Z   "canonicalEntrypointsPreserved": true
+2026-12-26T17:06:24.5434435Z }
+2026-12-26T17:06:24.5462715Z ##[group]Run npx playwright install --with-deps chromium
+2026-12-26T17:06:24.5463116Z [36;1mnpx playwright install --with-deps chromium[0m
+2026-12-26T17:06:24.5484578Z shell: /usr/bin/bash -e {0}
+2026-12-26T17:06:24.5484837Z ##[endgroup]
+2026-12-26T17:06:25.3474552Z BEWARE: your OS is not officially supported by Playwright; installing dependencies for ubuntu26.04-x64 as a fallback.
+2026-12-26T17:06:25.3477977Z Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.58.2!
+2026-12-26T17:06:25.3532475Z Failed to install browsers
+2026-12-26T17:06:25.3533295Z Error: ERROR: Playwright does not support chromium on ubuntu26.04-x64
+2026-12-26T17:06:25.3724104Z ##[error]Process completed with exit code 1.
+2026-12-26T17:06:25.3772428Z ##[group]Run mkdir -p "$RUNNER_TEMP/hsm-ux01"
+2026-12-26T17:06:25.3772786Z [36;1mmkdir -p "$RUNNER_TEMP/hsm-ux01"[0m
+2026-12-26T17:06:25.3773077Z [36;1mcd "$RUNNER_TEMP/hsm-ux01"[0m
+2026-12-26T17:06:25.3773532Z [36;1mfind . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS[0m
+2026-12-26T17:06:25.3774094Z [36;1msha256sum -c SHA256SUMS[0m
+2026-12-26T17:06:25.3796892Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-26T17:06:25.3797240Z ##[endgroup]
+2026-12-26T17:06:25.3937722Z ./CHANGED-PATHS: OK
+2026-12-26T17:06:25.3938235Z ./ORIGINAL.json: OK
+2026-12-26T17:06:25.3938584Z ./SOURCE-SHA: OK
+2026-12-26T17:06:25.3939013Z ./original-catalogue-build.log: OK
+2026-12-26T17:06:25.3939653Z ./publication-inventory.json: OK
+2026-12-26T17:06:25.3940081Z ./publication.log: OK
+2026-12-26T17:06:25.3940435Z ./sdk-build.log: OK
+2026-12-26T17:06:25.4012449Z ##[group]Run actions/upload-artifact@v4
+2026-12-26T17:06:25.4012753Z with:
+2026-12-26T17:06:25.4012995Z   name: hsm-ux01-publication-evidence
+2026-12-26T17:06:25.4013307Z   path: /home/runner/work/_temp/hsm-ux01/
+2026-12-26T17:06:25.4013603Z   if-no-files-found: error
+2026-12-26T17:06:25.4013857Z   retention-days: 30
+2026-12-26T17:06:25.4014102Z   compression-level: 6
+2026-12-26T17:06:25.4014331Z   overwrite: false
+2026-12-26T17:06:25.4014562Z   include-hidden-files: false
+2026-12-26T17:06:25.4014811Z ##[endgroup]
+2026-12-26T17:06:25.5595335Z (node:2455) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T17:06:25.5596100Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T17:06:25.5685463Z With the provided path, there will be 8 files uploaded
+2026-12-26T17:06:25.5686350Z Artifact name is valid!
+2026-12-26T17:06:25.5686758Z Root directory input is valid!
+2026-12-26T17:06:25.5720596Z ##[warning]Retention days cannot be greater than the maximum allowed retention set within the repository. Using 7 instead.
+2026-12-26T17:06:25.8716492Z Beginning upload of artifact content to blob storage
+2026-12-26T17:06:25.8996943Z (node:2455) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-26T17:06:26.0256204Z Uploaded bytes 8669
+2026-12-26T17:06:26.0645162Z Finished uploading artifact content to blob storage!
+2026-12-26T17:06:26.0646172Z SHA256 digest of uploaded artifact zip is 7db1424d5ec0231b672c27be3eb9e02a992d65c642606e2e4a3035450f13626f
+2026-12-26T17:06:26.0647282Z Finalizing artifact upload
+2026-12-26T17:06:26.3872148Z Artifact hsm-ux01-publication-evidence.zip successfully finalized. Artifact ID 17924750481
+2026-12-26T17:06:26.3873482Z Artifact hsm-ux01-publication-evidence has been successfully uploaded! Final size is 8669 bytes. Artifact ID is 17924750481
+2026-12-26T17:06:26.3879085Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51979831191/artifacts/17924750481

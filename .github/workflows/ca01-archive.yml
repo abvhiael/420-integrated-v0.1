@@ -24,7 +24,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = b9e2c8785af04d5d35ca7c3e61fb7ed8a7ad004b
+          test "$(git rev-parse HEAD^)" = 8575dae6920d82b0a458be653558cb79976da801
           test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/ca01-archive.yml
           dest=qualification/ca01/corrective
           mkdir -p "$dest"
@@ -38,7 +38,7 @@ jobs:
           grep -Fx '# fail 0' "$dest/catalogue-regression.log"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add "$dest"
+          git add -f "$dest"
           git commit -m 'CA-01 evidence: permanently archive successful corrective qualification'
           # Independent verification from committed Git objects, rather than the extraction directory.
           readback=$(mktemp -d)

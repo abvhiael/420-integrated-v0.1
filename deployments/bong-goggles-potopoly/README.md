@@ -6,3 +6,24 @@ Apply migration 027 and the updated restricted runtime grants before enabling Po
 
 ## PT-13 durable recovery
 Apply migration 029 (after Canasta migration 028) while the Potopoly worker is stopped, then grant SELECT/INSERT only on checkpoints. Every accepted revision atomically appends a compressed exact private room snapshot and opening/closing financial receipt alongside the event, room update and PT-12 facts. The event digest anchors exact snapshot bytes. A damaged mutable document can be read from its verified checkpoint; inconsistent checkpoint/event/metadata fails closed. Room discovery uses the checkpoint roster and active memberships are prioritized. Prior match snapshots remain after rematch. Existing rooms receive a current-revision anchor only. Checkpoints are server-only; storage grows with accepted revisions, so monitor capacity and maintain PostgreSQL backups. Player bill breakdowns are derived deterministically from balances; the jackpot's actual bill inventory is preserved exactly. Browser pending commands survive reload in tab-scoped session storage; server checks expected subject, revision and request ID. Device switching restores committed state, not unsent drafts. The established 90-second human timeout remains; a human deadline overdue by over 15 seconds receives a fresh recovery window rather than an immediate timeout action. Ordinary legal timeout actions remain. Production activation is not authorized here.
+
+## PT-16 production activation (operational gate)
+
+The production mode is opt-in, with SOCIAL420_POTOPOLY_MODE=production,
+SOCIAL420_POTOPOLY_RELEASE_AUTHORIZATION=pt16:c04b7e17737366debafa4b6d61ea9193c98761a5:52018137729,
+Go 1.26.12, Node 22 and the absolute read-only runner path described above. This
+authorization identifier is an evidence pin, not a secret or a substitute for
+production readiness. Before enabling: confirm the live database identity and
+backup, apply canonical migrations 026–030 in order through the migration operator,
+apply the exact restricted grants, verify the runtime role and Node probe, deploy
+the exact qualified backend, and exercise distinct real authenticated accounts
+through the canonical proxy. Roll back to disabled if readiness or live acceptance
+fails. Never grant schema ownership to the runtime role. Do not enable other games
+or change shared account configuration to release Potopoly.
+
+On 2026-12-26 Neon rejected the production schema inspection with HTTP 402
+(account or project exceeded quota); Render auto-deploy is off and its last live
+social deployment is 9db4f0635ddf6402c4eb8d74c554c203220012f9. No production
+database mutation, backend deployment or multiplayer activation is asserted.
+Wallet-free publication can proceed separately. PT-15 AI ordering and seat
+fairness findings remain documented; no balance changes are included.

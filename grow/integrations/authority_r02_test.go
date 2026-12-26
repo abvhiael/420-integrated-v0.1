@@ -10,10 +10,7 @@ import (
 
 type r02NotificationSpy struct{ calls int }
 
-func (s *r02NotificationSpy) Send(_ context.Context, _ Delivery) error {
-	s.calls++
-	return nil
-}
+func (s *r02NotificationSpy) Send(_ context.Context, _ Delivery) error { s.calls++; return nil }
 
 func TestR02DispatchRejectsAuthorityBearingStoredEvents(t *testing.T) {
 	now := time.Date(2026, 10, 9, 0, 0, 0, 0, time.UTC)

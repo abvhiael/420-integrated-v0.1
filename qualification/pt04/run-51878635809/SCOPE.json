@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "paths": [
+    ".github/workflows/pt04-cards.yml",
+    "bong-goggles/web/core/potopoly-cards.json",
+    "bong-goggles/web/core/potopoly-engine.js",
+    "bong-goggles/web/core/potopoly-rules.json",
+    "bong-goggles/web/scripts/qualify-web.mjs",
+    "bong-goggles/web/test/potopoly-engine.test.js",
+    "docs/games/PT-04-CARDS.md",
+    "packages/potopoly/cards.go",
+    "packages/potopoly/cards.json",
+    "packages/potopoly/engine.go",
+    "packages/potopoly/engine_test.go",
+    "packages/potopoly/rules.json"
+  ],
+  "cardAssets": 64,
+  "goodKarma": 32,
+  "highRisk": 32,
+  "releaseCards": [
+    5,
+    22
+  ],
+  "cardsSHA256": "22615610a472a94296eaf7d82450b382adc1625bccf8904c41ef83265a1e5123",
+  "rulesSHA256": "37a4aa754beffd6b72c8b93533324ad81d9647e564e55eba0a1fd0f00ad829c7",
+  "identicalJSGoRules": true,
+  "priorBoardEconomyUnchanged": true,
+  "pt01PT02Retained": true,
+  "isolatedPublicationAllocation": true,
+  "fullFrontendBuildRerun": false
+}

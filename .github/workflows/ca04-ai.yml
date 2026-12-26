@@ -1,0 +1,267 @@
+name: CA-04 Canasta computer opponents qualification
+on:
+  push:
+    branches: [implementation/ca-04-ai]
+    paths: ['.github/workflows/ca04-ai.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ca04-ai
+  cancel-in-progress: false
+jobs:
+  tactics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            bong-goggles/web/core
+            bong-goggles/web/scripts
+            bong-goggles/web/test
+            packages/canasta
+            qualification/ca02/run-51910582810
+            qualification/ca03/run-51983070270
+            docs/games/classics
+            .github/workflows
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact scope and retained engine and tabletop evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/ca04-tactics"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE"
+          test "$(cat "$dest/SOURCE")" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          base='2141cdf4ed1ed1b41d6df0e39880603f085baa49'
+          expected=set(json.loads('[".github/workflows/bong-goggles-web.yml",".github/workflows/ca04-ai.yml","bong-goggles/web/core/canasta-ai-authority.js","bong-goggles/web/core/canasta-ai.js","bong-goggles/web/core/canasta-local.js","bong-goggles/web/core/canasta-table.html","bong-goggles/web/core/canasta-table.js","bong-goggles/web/scripts/qualify-ca03-browser.mjs","bong-goggles/web/scripts/qualify-ca04-browser.mjs","bong-goggles/web/scripts/qualify-ca04-simulation.mjs","bong-goggles/web/scripts/qualify-ca04-tactics.mjs","bong-goggles/web/scripts/qualify-web.mjs","docs/games/classics/CA-04-AI.md"]'))
+          pins=json.loads('{"bong-goggles/web/core/canasta-ai-authority.js":"d23c1a69faa0d10b00d680f37dcfedc8c9cc74e2","bong-goggles/web/core/canasta-ai.js":"abc70f3db845adf6a0294603a184389e32ce8e7d","bong-goggles/web/core/canasta-local.js":"b6770f296eb5a17d007cb450a24ef27cd9cb3653","bong-goggles/web/core/canasta-table.html":"886b7f04f1df559bf8785e78601e4262693e9deb","bong-goggles/web/core/canasta-table.js":"9209383cdd9a16599a85d64271249bfa63fee3d4","bong-goggles/web/scripts/qualify-ca03-browser.mjs":"59a01c0fc41056af7059c84f90affeaa09efcb38","bong-goggles/web/scripts/qualify-ca04-browser.mjs":"cd3e5294c52d6e19e8449cf5bf04142377d409b1","bong-goggles/web/scripts/qualify-ca04-simulation.mjs":"2ddaa7ad38836b41a747168e03685a5982861849","bong-goggles/web/scripts/qualify-ca04-tactics.mjs":"6dc73bf2de7d3b16b8e9c261088d11a4abbe6ab7","docs/games/classics/CA-04-AI.md":"ea259bcbc541c5f0a41d7df1cb6c522c1844febb",".github/workflows/bong-goggles-web.yml":"4cce7709ec6a1ce94ef0417d62f239e7c5a9d5c1","bong-goggles/web/scripts/qualify-web.mjs":"6ce6d04aad71d70b8c56e71110933d034bc48e40"}')
+          actual=set(subprocess.check_output(['git','diff','--no-renames','--name-only',base,'HEAD'],text=True).splitlines())
+          assert actual==expected,(actual-expected,expected-actual)
+          for p,sha in pins.items():
+              assert subprocess.check_output(['git','rev-parse','HEAD:'+p],text=True).strip()==sha,p
+          assert subprocess.check_output(['git','rev-parse','HEAD:bong-goggles/web/core/canasta-engine.js'],text=True).strip()=='71f0453efb74cfec41ff17583affbacae640a3f4'
+          assert subprocess.check_output(['git','rev-parse','HEAD:bong-goggles/web/core/canasta-rules.js'],text=True).strip()=='dec7dea4f69eeacccfb1b53856e24f2955918bf7'
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          retained={}
+          for name,source in [('ca02/run-51910582810','82a743995679f11e6e715f191f7bea681f9d4a88'),('ca03/run-51983070270','2dd2e0842f9c28bbc7bd8a65bd89854836644b59')]:
+              # Original records were independently verified; confirm unchanged blobs by comparing main and exact current tree.
+              folder=Path('qualification')/name
+              unchanged=0
+              changed=[]
+              for line in (folder/'SOURCE-CHECKSUMS').read_text().splitlines():
+                  digest,p=line.split()
+                  now=subprocess.check_output(['git','show','HEAD:'+p])
+                  if p in expected:
+                      changed.append(p)
+                  else:
+                      assert sha(now)==digest,p
+                      unchanged+=1
+              retained[name]={'unchanged':unchanged,'changedUnderCA04':changed}
+          data={'baseline':base,'paths':sorted(actual),'pins':pins,'retained':retained,'engineUnchanged':True}
+          Path(os.environ['RUNNER_TEMP']+'/ca04-tactics/SCOPE.json').write_text(json.dumps(data,indent=2))
+          print(json.dumps(data))
+          PY
+          sha256sum bong-goggles/web/core/canasta-{ai.js,ai-authority.js,engine.js,rules.js,local.js,table.js,table.html} bong-goggles/web/scripts/qualify-ca04-{tactics,simulation,browser}.mjs > "$dest/SOURCE-CHECKSUMS"
+      - name: Dedicated tactical and private-information qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check bong-goggles/web/core/canasta-ai.js
+          node --check bong-goggles/web/core/canasta-table.js
+          CA04_EVIDENCE="$RUNNER_TEMP/ca04-tactics" node bong-goggles/web/scripts/qualify-ca04-tactics.mjs 2>&1 | tee "$RUNNER_TEMP/ca04-tactics/tactics.log"
+      - name: Seal tactical evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ca04-tactics"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ca04-tactics
+          path: ${{ runner.temp }}/ca04-tactics/
+          if-no-files-found: error
+  simulation:
+    needs: tactics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        players: [2,3,4]
+        shard: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            bong-goggles/web/core
+            bong-goggles/web/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify shard source and execute complete seeded games
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/ca04-sim"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE"
+          test "$(cat "$dest/SOURCE")" = "$GITHUB_SHA"
+          sha256sum bong-goggles/web/core/canasta-{ai.js,ai-authority.js,engine.js,rules.js} bong-goggles/web/scripts/qualify-ca04-simulation.mjs > "$dest/SOURCE-CHECKSUMS"
+          CA04_EVIDENCE="$dest" node bong-goggles/web/scripts/qualify-ca04-simulation.mjs ${{ matrix.players }} ${{ matrix.shard }} 100 2>&1 | tee "$dest/simulation.log"
+      - name: Seal completed shard corpus
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ca04-sim"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ca04-sim-${{ matrix.players }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/ca04-sim/
+          if-no-files-found: error
+  browser:
+    needs: tactics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            bong-goggles/web
+            packages/canasta/testdata
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify changed AI publication
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/ca04-browser"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE"
+          test "$(cat "$dest/SOURCE")" = "$GITHUB_SHA"
+          npm ci --no-audit --no-fund
+          npm run build | tee "$dest/build.log"
+          node scripts/qualify-web.mjs | tee "$dest/publication.log"
+          for f in canasta-ai.js canasta-ai-authority.js canasta-local.js canasta-table.js canasta-table.html; do cmp "core/$f" "dist/core/$f"; done
+          grep -F 'CA-04 bounded AI publication:' "$dest/publication.log"
+      - name: Install Chromium only
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Qualify per-seat difficulty selection and actual computer actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          CA04_EVIDENCE="$RUNNER_TEMP/ca04-browser" node bong-goggles/web/scripts/qualify-ca04-browser.mjs 2>&1 | tee "$RUNNER_TEMP/ca04-browser/browser.log"
+      - name: Seal browser evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ca04-browser"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ca04-browser
+          path: ${{ runner.temp }}/ca04-browser/
+          if-no-files-found: error
+  archive:
+    needs: [tactics, simulation, browser]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/ca04
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ca04-*
+          path: ${{ runner.temp }}/ca04-archive
+      - name: Independently verify and retain full simulation corpus
+        shell: bash
+        env:
+          TACTICS: ${{ needs.tactics.result }}
+          SIMULATION: ${{ needs.simulation.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          set -euo pipefail
+          dest="qualification/ca04/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          cp -a "$RUNNER_TEMP/ca04-archive/." "$dest/"
+          python3 - "$dest" <<'PY'
+          import gzip,hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);counts={str(p):0 for p in (2,3,4)};seeds=set();checks=0;commands=0;errors=0;shards=[]
+          for folder in sorted(d.iterdir()):
+              if not folder.is_dir():continue
+              assert (folder/'SOURCE').read_text().strip()==os.environ['GITHUB_SHA'],folder
+              for line in (folder/'SHA256SUMS').read_text().splitlines():
+                  digest,name=line.split(maxsplit=1)
+                  assert hashlib.sha256((folder/name).read_bytes()).hexdigest()==digest,(folder,name)
+                  checks+=1
+              if folder.name.startswith('ca04-sim-') and (folder/'SUMMARY.json').exists():
+                  s=json.loads((folder/'SUMMARY.json').read_text());local=0;localcommands=0
+                  with gzip.open(folder/'matches.jsonl.gz','rt') as f:
+                      for line in f:
+                          v=json.loads(line);assert v['seed'] not in seeds
+                          seeds.add(v['seed']);assert v['players']==s['players']
+                          assert v['terminal']['version']==len(v['commands'])
+                          localcommands+=len(v['commands'])
+                          if v['error']:errors+=1
+                          else:
+                              assert v['terminal']['phase']=='match' and v['terminal']['winners']
+                              counts[str(v['players'])]+=1;local+=1
+                  assert local==s['completed'] and localcommands==s['commands'],folder
+                  commands+=localcommands;shards.append(s)
+          ok=all(os.environ[k]=='success' for k in ('TACTICS','SIMULATION','BROWSER'))
+          if ok:
+              assert len(shards)==30 and counts=={'2':1000,'3':1000,'4':1000} and len(seeds)==3000 and errors==0
+              assert all(s['illegalActions']==s['privateViolations']==s['deadlocks']==0 for s in shards)
+              assert json.loads((d/'ca04-tactics/TACTICS.json').read_text())['fixtures']>=150
+              assert len(json.loads((d/'ca04-browser/BROWSER.json').read_text()))==3
+          summary={'source':os.environ['GITHUB_SHA'],'run':int(os.environ['GITHUB_RUN_ID']),'qualificationResult':'success' if ok else 'incomplete','results':{k:os.environ[k] for k in ('TACTICS','SIMULATION','BROWSER')},'completed':counts,'uniqueSeeds':len(seeds),'commands':commands,'errors':errors,'archiveChecksums':checks,'shards':shards}
+          (d/'AGGREGATE.json').write_text(json.dumps(summary,indent=2)+'\n')
+          print(json.dumps({k:v for k,v in summary.items() if k!='shards'}))
+          PY
+          (cd "$dest" && find . -type f ! -name ARCHIVE-SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > ARCHIVE-SHA256SUMS && sha256sum -c ARCHIVE-SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$dest"
+          git commit -m "CA-04 evidence: archive run $GITHUB_RUN_ID"
+          readback=$(mktemp -d)
+          git archive HEAD "$dest" | tar -xf - -C "$readback"
+          (cd "$readback/$dest" && sha256sum -c ARCHIVE-SHA256SUMS)
+          git push origin HEAD:refs/heads/implementation/ca-04-ai

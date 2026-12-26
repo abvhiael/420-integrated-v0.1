@@ -1,0 +1,165 @@
+name: PT-13 combined Potopoly and Canasta migration qualification
+on:
+  push:
+    branches: [implementation/pt-13-integration]
+    paths: ['.github/workflows/pt13-integration.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt13-integration
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 8
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact combined source and retained qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/pt13"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE-SHA"
+          test "$(cat "$dest/SOURCE-SHA")" = "$GITHUB_SHA"
+          python3 - <<'PY' | tee "$dest/scope-verification.log"
+          import json, subprocess
+          from pathlib import Path
+          p=Path('qualification/pt13/INTEGRATION.json')
+          record=json.loads(p.read_text())
+          base=record['baseline']
+          assert base=='d70dc2572b464c86347cb223c8ba4525aa399a4e'
+          pins=record['retainedBlobPins']
+          allowed=set(pins)|{'.github/workflows/bong-goggles-web.yml','.github/workflows/ccc-account-multiplayer.yml','.github/workflows/pt13-integration.yml','services/bong-goggles-account-social/store.go','services/bong-goggles-account-social/potopoly_canasta_migration_integration_test.go','deployments/bong-goggles-potopoly/README.md','docs/games/PT-13-RECOVERY.md','qualification/pt13/INTEGRATION.json'}
+          actual=set(subprocess.check_output(['git','diff','--no-renames','--name-only',base,'HEAD'],text=True).splitlines())
+          assert actual==allowed,(actual-allowed,allowed-actual)
+          for path,sha in pins.items():
+              assert subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()==sha,path
+          store='services/bong-goggles-account-social/store.go'
+          old=subprocess.check_output(['git','show',base+':'+store],text=True)
+          expected=old.replace('"migrations/028_canasta_matches.sql"}','"migrations/028_canasta_matches.sql","migrations/029_potopoly_recovery.sql"}')
+          assert expected!=old and Path(store).read_text()==expected
+          assert not Path('services/bong-goggles-account-social/migrations/028_potopoly_recovery.sql').exists()
+          assert Path('services/bong-goggles-account-social/migrations/028_canasta_matches.sql').exists()
+          print('PT13 EXACT SCOPE PASS: %d paths, %d retained blob pins'%(len(actual),len(pins)))
+          PY
+          for run in 52004509208 52008553391; do
+            (cd "qualification/pt13/run-$run" && sha256sum -c SHA256SUMS)
+          done | tee "$dest/retained-archive.log"
+          awk '$2 != ".github/workflows/bong-goggles-web.yml" && $2 != ".github/workflows/ccc-account-multiplayer.yml" && $2 != "services/bong-goggles-account-social/store.go" && $2 != "deployments/bong-goggles-potopoly/README.md" {sub("028_potopoly_recovery.sql","029_potopoly_recovery.sql",$2); print}' qualification/pt13/run-52008553391/SOURCE-CHECKSUMS | sha256sum -c - | tee "$dest/retained-source.log"
+          git diff --name-only d70dc2572b464c86347cb223c8ba4525aa399a4e HEAD > "$dest/SCOPE.txt"
+          xargs sha256sum < "$dest/SCOPE.txt" > "$dest/SOURCE-CHECKSUMS"
+      - name: Compile combined service and verify shared PostgreSQL migration boundary only
+        shell: bash
+        run: |
+          set -euo pipefail
+          go build -trimpath -o "$RUNNER_TEMP/bg-social" ./cmd/bong-goggles-social
+          printf 'Combined service build PASS\n' > "$RUNNER_TEMP/pt13/build.log"
+          go test -tags account420_integration -count=1 -timeout=8m -v -run '^TestPT13CombinedMigration$' ./services/bong-goggles-account-social 2>&1 | tee "$RUNNER_TEMP/pt13/migration.log"
+          grep -F 'PT13 COMBINED MIGRATIONS 028/029 PASS' "$RUNNER_TEMP/pt13/migration.log"
+          sha256sum -c "$RUNNER_TEMP/pt13/SOURCE-CHECKSUMS"
+      - name: Seal evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/pt13"
+          cd "$RUNNER_TEMP/pt13"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always() && !cancelled()
+        with:
+          name: pt13-integration-${{ github.sha }}
+          path: ${{ runner.temp }}/pt13/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/pt13
+          sparse-checkout-cone-mode: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt13-integration-${{ github.sha }}
+          path: ${{ runner.temp }}/pt13-readback
+      - name: Permanently archive and verify qualification evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-13-integration
+          src="$RUNNER_TEMP/pt13-readback"
+          dest="qualification/pt13/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-13 archive integration run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt13-permanent"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt13-permanent"
+          (cd "$RUNNER_TEMP/pt13-permanent/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          printf 'PT-13 permanent readback: %s\n' "$archived"

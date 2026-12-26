@@ -14,12 +14,19 @@ async function request(path,data){
  if(!r.ok){const e=Error(r.status===401?'Sign in with 420ID.':r.status===404?'Online Potopoly is unavailable or not authorized.':r.status===409?'Room changed; refreshing.':r.status===403?'Action not authorized.':r.status===429?'Rate limit reached.':'Request failed.');e.status=r.status;throw e;}return r.json();
 }
 const roomID=()=>new URL(location.href).searchParams.get('room');
+// Account- and room-scoped tab outbox; no private state or session credentials.
+const outboxKey=(subject,id)=>'potopoly:pending:v1:'+subject+':'+id;
+function loadPending(subject,id){try{const raw=sessionStorage.getItem(outboxKey(subject,id));if(!raw)return null;const x=JSON.parse(raw);if(x.expectedSubject!==subject||typeof x.requestId!=='string'||!Number.isSafeInteger(x.expectedRevision)||typeof x.action!=='string')return null;return x;}catch{return null;}}
+function savePending(subject,id,x){try{sessionStorage.setItem(outboxKey(subject,id),JSON.stringify(x));}catch{/* committed state remains server-authoritative */}}
+function clearPending(subject,id){try{sessionStorage.removeItem(outboxKey(subject,id));}catch{}pending=null;}
+const terminal=e=>[400,403,404,409].includes(e.status);
+function clearSession(){viewer=null;room=null;signature='';pending=null;q('pt-online-table').hidden=true;q('pt-room-content').replaceChildren();social.update(null);}
 function navigate(id){const url=new URL(location.href);if(id)url.searchParams.set('room',id);else url.searchParams.delete('room');history.replaceState(null,'',url);room=null;signature='';pending=null;social.update(null);void refresh();}
 function install(next){if(!next||next.id!==roomID()||!Number.isSafeInteger(next.revision)||room&&next.revision<room.revision)return;room=next;if(signature!==String(next.revision)){signature=String(next.revision);renderRoom();social.update(next);}}
 async function change(action,extra={}){
  if(busy||pending||!room)return;
- busy=true;const data={requestId:crypto.randomUUID(),expectedRevision:room.revision,action,...extra};pending=data;
- try{const res=await request(base+'/'+room.id+'/change',data);install(res.room);pending=null;status('Updated.');}catch(e){status(e.message);if(e.status)pending=null;}finally{busy=false;void refresh();}
+ busy=true;const id=room.id,subject=viewer,data={requestId:crypto.randomUUID(),expectedRevision:room.revision,expectedSubject:subject,action,...extra};pending=data;savePending(subject,id,data);
+ try{const res=await request(base+'/'+id+'/change',data);clearPending(subject,id);install(res.room);status('Updated.');}catch(e){status(e.message);if(terminal(e))clearPending(subject,id);if(e.status===401)clearSession();}finally{busy=false;void refresh();}
 }
 function drawBoard(s,seats){
  const c=q('pt-online-canvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
@@ -66,14 +73,14 @@ async function refresh(){
  if(!active||busy)return;busy=true;try{
   if(!viewer){const x=await request('/social-api/v1/me');viewer=x.profile.subject;}
   const id=roomID();if(id){
-   if(pending){try{const res=await request(base+'/'+id+'/change',pending);pending=null;install(res.room);}catch(e){if(e.status)pending=null;else throw e;}}
+   pending=pending??loadPending(viewer,id);if(pending){const subject=viewer;try{const res=await request(base+'/'+id+'/change',pending);clearPending(subject,id);install(res.room);}catch(e){if(terminal(e))clearPending(subject,id);else throw e;}}
    install((await request(base+'/'+id)).room);
   }else{const x=await request(base);q('pt-room-content').replaceChildren(...x.rooms.map(r=>button(r.mode+' · '+r.visibility+' · '+r.status+' · '+r.seats.length+' seats',()=>navigate(r.id))));q('pt-online-table').hidden=true;}
   status('Connected · authenticated · no wallet required.');
- }catch(e){status(e.message);if(e.status===401){viewer=null;social.update(null);}}finally{busy=false;}
+ }catch(e){status(e.message);if(e.status===401)clearSession();}finally{busy=false;}
 }
 q('pt-online-logo').src=PT_LOGO;q('pt-online-board').src=PT_BOARD;
 q('pt-online-create').addEventListener('click',async()=>{if(busy)return;busy=true;try{const x=await request(base,{visibility:q('pt-online-visibility').value,mode:q('pt-online-mode').value,count:Number(q('pt-online-count').value)});navigate(x.room.id);}catch(e){status(e.message);}finally{busy=false;void refresh();}});
 q('pt-online-lobby').addEventListener('click',()=>navigate(null));
 q('pt-online-open').addEventListener('click',()=>{const id=q('pt-online-room-id').value.trim();if(/^[0-9a-f-]{36}$/.test(id))navigate(id);});
-timer=setInterval(()=>void refresh(),1500);addEventListener('pagehide',()=>{active=false;clearInterval(timer);});void refresh();
+timer=setInterval(()=>void refresh(),1500);addEventListener('pagehide',()=>{active=false;clearInterval(timer);});addEventListener('pageshow',e=>{if(e.persisted){active=true;clearInterval(timer);timer=setInterval(()=>void refresh(),1500);clearSession();void refresh();}});void refresh();

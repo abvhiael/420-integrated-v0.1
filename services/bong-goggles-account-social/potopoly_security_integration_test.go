@@ -72,5 +72,33 @@ func TestPT15AuthenticatedSecurity(t *testing.T) {
  if w:=request(h,"POST",chat,body(msg),cookies[0]);w.Code!=200 {t.Fatal("chat",w.Code)}
  msg.Body="changed";if w:=request(h,"POST",chat,body(msg),cookies[0]);w.Code!=409 {t.Fatal("chat duplicate",w.Code)}
  if w:=request(h,"GET",chat,"",cookies[8]);w.Code!=404 {t.Fatal("chat outsider",w.Code)}
- t.Logf("PT15 SECURITY PASS: %d atomic denial probes, hidden projection, exactly-once settlement, chat rejection and replay",denied)
+ // Reach an actual auction through legal server-authoritative commands.
+ for step:=0;step<80;step++ {
+  var state struct{Phase string}
+  if json.Unmarshal(r.State,&state)!=nil {t.Fatal("state")}
+  if state.Phase=="buy" {
+   r=pt11Change(t,p,ids[r.Actor],id,r.Revision,"act",0,func(x *PotopolyChange){x.Intent=pt11Intent("auction",nil)})
+   break
+  }
+  av:=pt11Get(t,p,ids[r.Actor],id)
+  if len(av.Actions)==0 {t.Fatal("missing legal action",state.Phase)}
+  a:=av.Actions[0];fields:=map[string]any{}
+  if a.Kind=="bid" {fields["amount"]=a.Amount}
+  if a.Kind=="use-release" {fields["card"]=a.Card}
+  r=pt11Change(t,p,ids[r.Actor],id,r.Revision,"act",0,func(x *PotopolyChange){x.Intent=pt11Intent(a.Kind,fields)})
+ }
+ var auctionState struct{Phase string}
+ if json.Unmarshal(r.State,&auctionState)!=nil||auctionState.Phase!="auction" {t.Fatal("auction not reached")}
+ actor:=r.Actor;av:=pt11Get(t,p,ids[actor],id);amount:=0
+ for _,a:=range av.Actions {if a.Kind=="bid" {amount=a.Amount}}
+ if amount<1 {t.Fatal("no legal bid")}
+ bid:=PotopolyChange{RequestID:pt11ID(t),ExpectedRevision:r.Revision,Action:"act",Intent:pt11Intent("bid",map[string]any{"amount":amount})}
+ bid2:=bid;bid2.RequestID=pt11ID(t)
+ ch:=make(chan error,2)
+ go func(){_,e:=p.Change(ctx,ids[actor],id,bid);ch<-e}()
+ go func(){_,e:=p.Change(ctx,ids[actor],id,bid2);ch<-e}()
+ success:=0
+ for i:=0;i<2;i++ {e:=<-ch;if e==nil {success++}else if e!=ErrConflict {t.Fatal("auction race",e)}}
+ if success!=1||pt11Get(t,p,ids[actor],id).Revision!=r.Revision+1 {t.Fatal("auction race accepted twice")}
+ t.Logf("PT15 SECURITY PASS: %d atomic denial probes, hidden projection, exactly-once settlement, serialized auction, chat rejection and replay",denied)
 }

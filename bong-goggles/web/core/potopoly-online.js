@@ -1,3 +1,4 @@
+import {mountDisplay,setCanvasResolution} from './potopoly-display.js';
 import {BOARD} from './potopoly-engine.js';
 import {PT_BOARD,PT_TOKENS,PT_LOGO} from './potopoly-art.js';
 import {createPotopolySocial} from './potopoly-social.js';
@@ -8,6 +9,7 @@ const select=(opts,multiple=false)=>{const n=el('select');if(multiple){n.multipl
 const button=(text,fn)=>{const n=el('button',text);n.type='button';n.addEventListener('click',fn);return n;};
 const status=s=>q('pt-online-status').textContent=s;
 let room=null,viewer=null,busy=false,active=true,timer=null,pending=null,signature='';
+const display=mountDisplay(document.getElementById('pt-shell'),()=>{if(room?.state)drawBoard(room.state,room.seats);});
 const social=createPotopolySocial({request,base,getViewer:()=>viewer});
 async function request(path,data){
  const r=await fetch(path,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(10000),...(data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})});
@@ -29,7 +31,7 @@ async function change(action,extra={}){
  try{const res=await request(base+'/'+id+'/change',data);clearPending(subject,id);install(res.room);status('Updated.');}catch(e){status(e.message);if(terminal(e))clearPending(subject,id);if(e.status===401)clearSession();}finally{busy=false;void refresh();}
 }
 function drawBoard(s,seats){
- const c=q('pt-online-canvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+ const c=q('pt-online-canvas'),ctx=setCanvasResolution(c,1254,1254,display.low);ctx.clearRect(0,0,1254,1254);
  for(const b of BOARD){const a=s.assets[b.index];if(a.owner>=0){ctx.fillStyle='#152519';ctx.fillRect(b.x-19,b.y-10,38,20);ctx.fillStyle='#fff';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('P'+(a.owner+1)+(a.mortgaged?' M':a.level?' '+a.level:''),b.x,b.y+5);}}
  for(const [i,p] of s.players.entries()){if(p.bankrupt)continue;const b=BOARD[p.position],x=b.x+(i%4-1.5)*15,y=b.y+(Math.floor(i/4)-.5)*24;
  ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fillStyle=['#ffde59','#53d9f4','#ed86ef','#85ed73','#ff925c','#c1b0ff','#ff6565','#ffffff'][i];ctx.fill();ctx.strokeStyle='#111';ctx.stroke();ctx.fillStyle='#111';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(String(i+1),x,y+3);}

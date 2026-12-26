@@ -1,0 +1,36 @@
+[
+  {
+    "quality": "full",
+    "total": 168000,
+    "bills": [
+      0,
+      1000,
+      2000,
+      1500,
+      0,
+      3000
+    ],
+    "stacks": 32,
+    "texturePixels": 48896,
+    "width": 640,
+    "height": 180,
+    "animations": 0
+  },
+  {
+    "quality": "low",
+    "total": 168000,
+    "bills": [
+      0,
+      1000,
+      2000,
+      1500,
+      0,
+      3000
+    ],
+    "stacks": 32,
+    "texturePixels": 48896,
+    "width": 320,
+    "height": 90,
+    "animations": 0
+  }
+]

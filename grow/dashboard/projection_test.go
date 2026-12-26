@@ -6,10 +6,10 @@ import (
 )
 
 func TestProjectionQueriesAreFixedAllowlistedAndTenantScoped(t *testing.T) {
-	for _, section := range []string{"overview", "facilities", "plants", "environment", "equipment", "cultivation", "harvests", "inventory", "advice", "notifications"} {
+	for _, section := range []string{"overview", "facilities", "plants", "environment", "equipment", "cultivation", "harvests", "inventory", "advice", "notifications", "administration"} {
 		query, err := sectionQuery(section)
 		if err != nil || !strings.Contains(query, "tenant_id=$1::uuid") ||
-			!strings.Contains(query, "LIMIT 100") || !strings.Contains(query, "ORDER BY") {
+			!(strings.Contains(query, "LIMIT 100") || (section == "facilities" || section == "administration") && strings.Contains(query, "LIMIT 501")) || !strings.Contains(query, "ORDER BY") {
 			t.Fatalf("invalid bounded scoped projection %s: %s %v", section, query, err)
 		}
 	}

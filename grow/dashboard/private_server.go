@@ -60,7 +60,9 @@ func verifyCSRF(r *http.Request) bool {
 // A session assertion is a restriction on this set, never a new authority.
 func localAction(section, operation string) bool {
 	switch section + "." + operation {
-	case "facilities.create", "facilities.rename", "plants.create", "plants.transition",
+	case "administration.rename_tenant", "administration.invite", "administration.delegate",
+		"administration.activate", "administration.suspend", "administration.revoke",
+		"facilities.create", "facilities.rename", "plants.create", "plants.transition",
 		"cultivation.record", "harvests.record", "inventory.create", "inventory.adjust",
 		"inventory.export", "advice.review":
 		return true

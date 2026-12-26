@@ -22,6 +22,7 @@ import (
 	_ "github.com/lib/pq"
 
 	"github.com/420integrated/420-integrated/grow/dashboard"
+	"github.com/420integrated/420-integrated/grow/storage"
 	gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
 )
 
@@ -98,6 +99,10 @@ func main() {
 	if err = db.PingContext(pingCtx); err != nil {
 		cancel()
 		log.Fatal("private PostgreSQL unavailable")
+	}
+	if err = storage.VerifyRuntime(pingCtx, db); err != nil {
+		cancel()
+		log.Fatal(err)
 	}
 	cancel()
 

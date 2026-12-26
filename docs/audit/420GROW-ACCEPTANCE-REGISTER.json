@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–GROW-R03 closed; GROW-R04 and subsequent milestones proposed pending implementation authorization",
+  "scope_authorization": "GROW-R01–GROW-R05 closed; GROW-R06 and subsequent milestones proposed pending implementation authorization",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -220,12 +220,219 @@
     {
       "id": "GROW-R04",
       "title": "Database architecture, migrations and isolation",
-      "status": "PROPOSED"
+      "status": "CLOSED",
+      "qualification_status": "PASS",
+      "qualified_sha": "82720902d7bfb0356d4df9da5e9e92a48640595e",
+      "qualification_run": 52011599475,
+      "qualified_on": "2026-12-26",
+      "startup_tests_and_subtests_passed": 7,
+      "postgres_integration_tests_and_subtests_passed": 11,
+      "migration_assertions_passed": 11,
+      "legacy_sql_suites_passed": 6,
+      "evidence_archive": "c3314ccd5ab27cfb2bfb8ac54f15467cec83b3ea",
+      "manifest_entries_verified": 44,
+      "release": "NO_GO",
+      "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_GROW_R16_REQUIRED",
+      "integration": "MERGED_AND_CLOSED",
+      "evidence": {
+        "qualified_entries": 30,
+        "first_attempt_entries": 6,
+        "qualified_path": "qualification/82720902d7bfb0356d4df9da5e9e92a48640595e/grow-r04-database",
+        "first_attempt_path": "qualification/1c89e993b02a6e33cdc542a232838d8684709428/grow-r04-first-attempt"
+      },
+      "ci": {
+        "successful_run": 52011599475,
+        "failed_format_run": 52011001839,
+        "invalid_workflow_runs": [
+          52011301969,
+          52011336452,
+          52011445337
+        ],
+        "unwanted_broad_runs": [
+          52011303847,
+          52011303858,
+          52011339191,
+          52011339267
+        ],
+        "corrective_scope": "Dedicated branch and path trigger; broad Grow push exclusions; no repeated successful database gates",
+        "first_pr_scope_failure": {
+          "reason": "Incorrect manifest count in closeout verifier; no application jobs executed",
+          "runs": [
+            52012150858,
+            52012150821,
+            52012150844,
+            52012150607,
+            52012150692,
+            52012150915,
+            52012150815
+          ]
+        }
+      },
+      "closed_on": "2026-12-26",
+      "merge_sha": "02de0d7dbf498ef98360d2a662446d3fda590afb",
+      "pull_request": 1834,
+      "original_manifest_entries_verified": 36,
+      "pr_manifest_entries_verified": 8,
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-26",
+        "pull_request": 1834,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1834",
+        "merge_sha": "02de0d7dbf498ef98360d2a662446d3fda590afb",
+        "merged_at": "2026-12-26T21:39:45Z",
+        "exact_pr_head": "d0d20b910796a5b95a859b8267ea8f4ddcd705c7",
+        "qualification_base": "d70dc2572b464c86347cb223c8ba4525aa399a4e",
+        "integration_base": "c082540e5a0bb1dab7968b3f8ccbaf5b7e66da13",
+        "qualified_source": "82720902d7bfb0356d4df9da5e9e92a48640595e",
+        "qualification_run": 52011599475,
+        "merged_tree": "0ca88f926cd9cb63d19104f21caee874c858cfea",
+        "merged_tree_exact_combination": true,
+        "concurrent_reconciliation": {
+          "paths": 47,
+          "overlapping_pr_paths": 0,
+          "qualified_dependency_changes": 0,
+          "tree_mismatches": 0,
+          "programme": "PT-13"
+        },
+        "ci": {
+          "exact_pr_changed_paths": 21,
+          "workflow_owners": 7,
+          "scope_jobs_passed": 7,
+          "existing_job_bodies_preserved": 106,
+          "existing_jobs_skipped": 106,
+          "successful_application_tests_repeated": 0,
+          "pr_runs": [
+            52012288838,
+            52012288842,
+            52012288902,
+            52012289003,
+            52012289033,
+            52012288930,
+            52012289101
+          ]
+        },
+        "merge_requirements": {
+          "protected": false,
+          "required_status_checks": 0,
+          "active_rulesets": 0,
+          "mergeable": true,
+          "external_disposition": "Combined legacy commit status pending with no status entries; no enforced checks or ruleset; seven exact scope workflows passed. No live preview or deployment claim."
+        },
+        "evidence": {
+          "original_manifest_entries_verified": 36,
+          "pr_manifest_entries_verified": 8,
+          "total_manifest_entries_verified": 44,
+          "pr_archive_commit": "2692609a571e01bb12359a1a9e9761f391f2c6b1",
+          "pr_archive_path": "qualification/d0d20b910796a5b95a859b8267ea8f4ddcd705c7/grow-r04-pr-closeout",
+          "pr_manifest_sha256": "5540395c469ada8d33bceabc5358110286feb2e024a00e8d432c00f9d9abc24b"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R05",
       "title": "Tenant, membership and facility administration",
-      "status": "PROPOSED"
+      "status": "CLOSED",
+      "qualification_status": "PASS",
+      "qualified_sha": "61a08501d572c715771e56aa28776441fb173d65",
+      "qualified_on": "2026-12-26",
+      "qualification_run": 52015976465,
+      "initial_qualification_sha": "51f94a6401869920b517aec19c734d147e547bf7",
+      "initial_qualification_run": 52015748646,
+      "qualification": {
+        "migration_assertions_passed": 7,
+        "lifecycle_tests_and_subtests_passed": 5,
+        "web_tests_passed": 14,
+        "chromium": "PASS",
+        "go_unit_tests_and_subtests_passed": 48,
+        "affected_dashboard_gateway_tests_and_subtests_passed": 12,
+        "failed_or_skipped_final_tests": 0
+      },
+      "evidence": {
+        "initial_archive": "4edbc35db1ca6071858c983a4db2b500ce6ba595",
+        "initial_entries": 26,
+        "regression_archive": "b99583006bc7bd2c1e2f4bd0865e8710105c77e0",
+        "regression_entries": 17,
+        "manifest_entries_verified": 52,
+        "qualification_manifest_entries_verified": 43,
+        "pr_manifest_entries_verified": 9,
+        "pr_archive_commit": "b6469d3161126d606a43bfde5ff487df3e616d56",
+        "pr_archive_path": "qualification/1ac75e5e3f8ac2744a40f43766956034dab306c4/grow-r05-pr-closeout",
+        "pr_manifest_sha256": "0c2977e33a41974f2c7b5cfce616460b1e934805c5d4f622b1a8176bd5b1894b"
+      },
+      "integration": "MERGED_AND_CLOSED",
+      "release": "NO_GO",
+      "ci": {
+        "initial_regression_failure": "Test import ordering before application tests",
+        "corrective_run": 52015976465,
+        "passing_database_browser_reused": true,
+        "successful_application_tests_repeated": 0,
+        "unrelated_workflow_runs": 0
+      },
+      "closed_on": "2026-12-26",
+      "merge_sha": "7954b15f46a0f7091c7024b550a06fe2de669b6b",
+      "pull_request": 1835,
+      "manifest_entries_verified": 52,
+      "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_GROW_R16_REQUIRED",
+      "original_manifest_entries_verified": 43,
+      "pr_manifest_entries_verified": 9,
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-26",
+        "pull_request": 1835,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1835",
+        "merge_sha": "7954b15f46a0f7091c7024b550a06fe2de669b6b",
+        "merged_at": "2026-12-26T22:17:24Z",
+        "exact_pr_head": "1ac75e5e3f8ac2744a40f43766956034dab306c4",
+        "qualification_base": "0a26427e19e6a295e48ea746c286e7165bb43263",
+        "integration_base": "0a26427e19e6a295e48ea746c286e7165bb43263",
+        "qualified_source": "61a08501d572c715771e56aa28776441fb173d65",
+        "qualification_run": 52015976465,
+        "merged_tree": "778639ca0aaf8bbf856252b6b605a4a56bf7ddd5",
+        "merge_tree_matches_pr_head": true,
+        "concurrent_reconciliation": {
+          "paths": 0,
+          "overlapping_pr_paths": 0,
+          "qualified_dependency_changes": 0,
+          "tree_mismatches": 0
+        },
+        "ci": {
+          "exact_pr_changed_paths": 35,
+          "workflow_owners": 8,
+          "scope_jobs_passed": 8,
+          "existing_job_bodies_preserved": 117,
+          "existing_jobs_skipped": 117,
+          "successful_application_tests_repeated": 0,
+          "unrelated_application_workflows_executed": 0,
+          "manual_dispatches": 0,
+          "pr_runs": [
+            52016471642,
+            52016471520,
+            52016471496,
+            52016471393,
+            52016471276,
+            52016471283,
+            52016471501,
+            52016471285
+          ]
+        },
+        "merge_requirements": {
+          "protected": false,
+          "required_status_checks": 0,
+          "active_rulesets": 0,
+          "mergeable": true,
+          "external_disposition": "Legacy combined status pending with zero status entries; no enforced checks or active ruleset; all eight exact-source GitHub Actions scope runs successful. No live deployment claim."
+        },
+        "evidence": {
+          "original_manifest_entries_verified": 43,
+          "pr_manifest_entries_verified": 9,
+          "total_manifest_entries_verified": 52,
+          "pr_archive_commit": "b6469d3161126d606a43bfde5ff487df3e616d56",
+          "pr_archive_path": "qualification/1ac75e5e3f8ac2744a40f43766956034dab306c4/grow-r05-pr-closeout",
+          "pr_manifest_sha256": "0c2977e33a41974f2c7b5cfce616460b1e934805c5d4f622b1a8176bd5b1894b"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R06",
@@ -342,7 +549,8 @@
         "GROW-R04",
         "GROW-R16"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "r04_disposition": "LOCAL_POSTGRESQL_QUALIFIED_MERGED_AND_CLOSED; live provider provisioning and recovery remain GROW-R16"
     },
     {
       "id": "GROW-AUD-006",
@@ -351,7 +559,9 @@
       "remediation": [
         "GROW-R05"
       ],
-      "status": "OPEN"
+      "status": "CLOSED",
+      "r05_disposition": "LOCAL_ADMINISTRATION_QUALIFIED_MERGED_AND_CLOSED; live operator identity and provider acceptance remain separate programme gates",
+      "closed_on": "2026-12-26"
     },
     {
       "id": "GROW-AUD-007",
@@ -371,7 +581,8 @@
         "GROW-R06",
         "GROW-R09"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "r05_disposition": "TENANT_AND_HIERARCHY_INTERFACE_QUALIFIED_MERGED_AND_CLOSED; remaining R06 and R09"
     },
     {
       "id": "GROW-AUD-009",

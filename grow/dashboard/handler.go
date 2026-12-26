@@ -40,7 +40,7 @@ var known = map[string]bool{
 	"overview": true, "facilities": true, "plants": true,
 	"environment": true, "equipment": true, "cultivation": true,
 	"harvests": true, "inventory": true, "advice": true,
-	"notifications": true,
+	"notifications": true, "administration": true,
 }
 
 func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {

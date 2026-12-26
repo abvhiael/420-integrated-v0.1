@@ -82,6 +82,8 @@ Games are zero-wager and require no blockchain transaction or mandatory 420Walle
 - Standalone single-row and six-row Five-Dice Scoring listings are removed; Rollin’ Stoned retains its four scorecard formats.
 - No new gameplay or account-room authority is granted by this editorial update.
 
+**PT-07 Potopoly — physical currency and jackpot presentation: QUALIFIED AND CLOSED (2026-12-26, effective on main merge; isolated tabletop preview scope).** [Acceptance register](games/PT-07-CURRENCY.md), [permanent evidence](../qualification/pt07/run-51900929302/), [qualification #51900929302](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51900929302). Five automated test groups passed, including 2,000 inventory stress scenarios covering 595,443,000 notes; exact six-denomination reconciliation, large-pile bounds, stale/duplicate handling and no-replay restoration passed. Four Chromium configurations (1440×900, 768×1024, 390×844 and 320×640 reduced motion) passed with zero browser errors, dice overlap or control overlap; $168,000 restored inventory was exact in every viewport. All 22 source SHA-256 checksums passed; all eight archived evidence members independently recomputed and verified, with permanent remote readback. Qualified source `a56847cd8e528db825baf58033ddb5c426ddf43f`; evidence archive commit `0ee8761dae8bc74b9e841bc09b51aa9974b23586`. PT-05 ledger and PT-06 dice authorities unchanged. Scope is the isolated local tabletop preview only: no active match, account/multiplayer integration, production deployment or live game activation claimed.
+
 ## Fixed sequence — Main Classics
 
 | Milestone | Game | Seats | Required game-specific scope |

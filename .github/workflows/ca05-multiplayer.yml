@@ -24,7 +24,6 @@ jobs:
         options: --health-cmd "pg_isready -U ca05 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       ACCOUNT420_TEST_DSN: postgres://ca05:ca05_ci@localhost:5432/account420_test?sslmode=disable
-      CA05_PG_CONTAINER: ${{ job.services.postgres.id }}
       GOTOOLCHAIN: local
       GOFLAGS: -mod=readonly
     outputs:
@@ -78,6 +77,8 @@ jobs:
           go test -count=1 -timeout=10m -v ./cmd/bong-goggles-social -run '^TestCA05ActivationFailClosed$' | tee "$RUNNER_TEMP/ca05/activation.log"
           go test -count=1 -timeout=10m -v ./services/bong-goggles-account-social -run '^TestCA05CommandAndProjectionBoundary$' | tee "$RUNNER_TEMP/ca05/authority.log"
       - name: Authenticated PostgreSQL mixed matches, permission, concurrency and restart
+        env:
+          CA05_PG_CONTAINER: ${{ job.services.postgres.id }}
         shell: bash
         run: |
           set -euo pipefail

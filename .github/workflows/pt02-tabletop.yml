@@ -1,0 +1,180 @@
+name: PT-02 Potopoly corrective Chromium qualification
+on:
+  push:
+    branches: [implementation/pt-02-tabletop]
+    paths: ['.github/workflows/pt02-tabletop.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt02-tabletop
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: bong-goggles/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 24
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify retained successful publication and reconstruct exact browser subset
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt02"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/pt02/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY' | tee "$RUNNER_TEMP/pt02/RETAINED.json"
+          import hashlib,json,os,pathlib,shutil,subprocess
+          root=pathlib.Path('.')
+          original='1851e5b4c0ba4607d4bc70ed2c243df39633bedd'
+          archive=pathlib.Path('../../qualification/pt02/run-51858855956')
+          assert (archive/'SOURCE-SHA').read_text().strip()==original
+          assert (archive/'RUN-ID').read_text().strip()=='51858855956'
+          checks={}
+          for line in (archive/'SHA256SUMS').read_text().splitlines():
+              digest,name=line.split(maxsplit=1);name=name.removeprefix('./')
+              assert hashlib.sha256((archive/name).read_bytes()).hexdigest()==digest,name
+              checks[name]=digest
+          assert len(checks)==10
+          prior=pathlib.Path('../../qualification/pt02/run-51867361504')
+          assert (prior/'SOURCE-SHA').read_text().strip()=='fff1b87d4082874d5d7d56b1bba01a7383a1ba6e'
+          assert (prior/'RUN-ID').read_text().strip()=='51867361504'
+          prior_checks=(prior/'SHA256SUMS').read_text().splitlines()
+          assert len(prior_checks)==4
+          for line in prior_checks:
+              digest,name=line.split(maxsplit=1);name=name.removeprefix('./')
+              assert hashlib.sha256((prior/name).read_bytes()).hexdigest()==digest,name
+          prior_browser=pathlib.Path('../../qualification/pt02/run-51871951197')
+          assert (prior_browser/'SOURCE-SHA').read_text().strip()=='71419206d25f5d668134144c1ae2f9513efa928a'
+          assert (prior_browser/'RUN-ID').read_text().strip()=='51871951197'
+          browser_checks=(prior_browser/'SHA256SUMS').read_text().splitlines()
+          assert len(browser_checks)==6
+          for line in browser_checks:
+              digest,name=line.split(maxsplit=1);name=name.removeprefix('./')
+              assert hashlib.sha256((prior_browser/name).read_bytes()).hexdigest()==digest,name
+          assert json.loads((prior_browser/'RETAINED.json').read_text())['status']=='PASS'
+          assert 'static build gates passed: 1916 files' in (archive/'publication.log').read_text()
+          assert '# pass 2' in (archive/'unit.log').read_text() and '# fail 0' in (archive/'unit.log').read_text()
+          repo=subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip()
+          changes=set(subprocess.check_output(['git','-C',repo,'diff','--name-only',original,'HEAD'],text=True).splitlines())
+          actual={x for x in changes if not x.startswith(('qualification/pt02/run-51858855956/','qualification/pt02/run-51867361504/','qualification/pt02/run-51871951197/'))}
+          assert actual=={'.github/workflows/pt02-tabletop.yml','bong-goggles/web/scripts/qualify-pt02-browser.mjs'},actual
+          for line in (archive/'SOURCE-CHECKSUMS').read_text().splitlines():
+              digest,name=line.split(maxsplit=1)
+              raw=subprocess.check_output(['git','-C',repo,'show',original+':bong-goggles/web/'+name]) if name=='scripts/qualify-pt02-browser.mjs' else (root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==digest,name
+          # build.mjs copies core, classics.css, and the same HTML to both routes.
+          # Reproduce only these byte-identical browser dependencies; no full build.
+          dist=pathlib.Path(os.environ['RUNNER_TEMP'])/'pt02-browser-dist'
+          assert not dist.exists(),str(dist)
+          dist.mkdir()
+          (dist/'core').mkdir(parents=True)
+          for name in ['potopoly-table.js','potopoly-table.css','potopoly-table.html','potopoly-art.js']:
+              shutil.copyfile(root/'core'/name,dist/'core'/name)
+          shutil.copyfile(root/'classics.css',dist/'classics.css')
+          for name in ['games/potopoly','games/potopoly/table']:
+              target=dist/name/'index.html';target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(root/'core/potopoly-table.html',target)
+          manifest=json.loads((root/'scripts/potopoly-art-manifest.json').read_text())
+          count=total=0
+          for name,pin in manifest['assets'].items():
+              if not pin['runtime']:continue
+              path=pathlib.Path(manifest['root'])/name;raw=(root/path).read_bytes()
+              assert len(raw)==pin['bytes']
+              assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==pin['blob'],name
+              target=dist/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+              count+=1;total+=len(raw)
+          assert (count,total)==(181,104869902)
+          print(json.dumps({'status':'PASS','originalRun':51858855956,'originalSource':original,'retainedChecksums':len(checks),'priorCorrectiveChecksums':len(prior_checks)+len(browser_checks),'isolatedBrowserDirectory':True,'unitTests':2,'staticFiles':1916,'browserSubsetArt':count,'browserSubsetArtBytes':total,'fullBuildRerun':False,'unitRerun':False,'sourceUnchanged':True,'scope':sorted(actual)},indent=2))
+          PY
+          node --check scripts/qualify-pt02-browser.mjs
+          sha256sum scripts/qualify-pt02-browser.mjs > "$RUNNER_TEMP/pt02/CORRECTIVE-SOURCE-CHECKSUMS"
+      - name: Install only Chromium browser qualification tooling
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Qualify Potopoly catalogue, shell, responsive layout, fullscreen and gates
+        run: |
+          set -euo pipefail
+          PT02_DIST="$RUNNER_TEMP/pt02-browser-dist" PT02_EVIDENCE="$RUNNER_TEMP/pt02" node scripts/qualify-pt02-browser.mjs 2>&1 | tee "$RUNNER_TEMP/pt02/browser.log"
+      - name: Seal exact-source evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pt02"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: pt02-tabletop-${{ github.sha }}
+          path: ${{ runner.temp }}/pt02/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt02-tabletop-${{ github.sha }}
+          path: ${{ runner.temp }}/pt02-readback
+      - name: Verify and archive exact-source evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-02-tabletop
+          src="$RUNNER_TEMP/pt02-readback"
+          dest="qualification/pt02/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-02 archive qualification run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt02-permanent"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt02-permanent"
+          (cd "$RUNNER_TEMP/pt02-permanent/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          printf 'PT-02 permanent readback: %s\n' "$archived"

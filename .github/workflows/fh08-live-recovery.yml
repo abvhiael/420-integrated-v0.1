@@ -1,0 +1,173 @@
+name: FH-08 live-only canonical redirects and remaining production gameplay
+on:
+  push:
+    branches: [implementation/fh-08-production]
+    paths: ['.github/workflows/fh08-live-recovery.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 5
+        with:
+          fetch-depth: 10
+          sparse-checkout: |
+            qualification/fh08
+            bong-goggles/web/test
+            bong-goggles/web/scripts
+          sparse-checkout-cone-mode: true
+      - name: Verify and reuse exact original publication evidence
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/fh08-live
+          git rev-parse HEAD > qualification/fh08-live/SOURCE-SHA
+          printf '%s\n' "$GITHUB_RUN_ID" > qualification/fh08-live/RUN-ID
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess,zipfile
+          root=pathlib.Path('qualification/fh08-live')
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          allowed={'bong-goggles/web/test/five-hundred-fh08-live.mjs','.github/workflows/fh08-live-recovery.yml'}
+          changed=set(git('diff','--name-only','7c550f023b70fae10fbd6828efc4985486e0e7a1','HEAD').splitlines())
+          assert changed==allowed,changed
+          evidence=[]
+          for run,digest,blob,count,source in [(51867815839,'f1c422e24168575e9e55094178cdd7be1848de0d94097a289f30e07e158e5e35','8ded794ca1a984d2f5ececb999c462adb90ae225',9,'91d8fd9fecbaf6a37862fa8763a474d2e85cd79d'),(51872758912,'de4c8d21b16f3d5364615c38809ab0a6ee898ac0e29d0d471bbabe033bfda902','4b5e53c924bd1e291b64b2dad680fbde914f6396',19,'c3c5d753db4cb901d716dfc3570717ce2782a0ef')]:
+              p=pathlib.Path(f'qualification/fh08/run-{run}/qualification.zip');raw=p.read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==digest and hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==blob
+              assert git('rev-parse','HEAD:'+str(p))==blob
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  checks={}
+                  for line in z.read('SHA256SUMS').decode().splitlines():
+                      h,n=line.split(maxsplit=1);n=n.removeprefix('./');assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h;checks[n]=h
+                  assert len(checks)==count and set(checks)==set(z.namelist())-{'SHA256SUMS'}
+                  assert z.read('SOURCE-SHA').decode().strip()==source and z.read('RUN-ID').decode().strip()==str(run)
+                  if run==51872758912:
+                      report=json.loads(z.read('PUBLIC.json'));pages=json.loads(z.read('pages-after.json'))
+                      assert report['status']=='FAIL' and len(report['assets'])==127 and len(report['runtime'])==9 and not report['scenarios']
+                      assert pages['deployment']=='b92d3be3-ec0b-4930-9815-0754a4f3b2be' and pages['commit']=='c01ed4f10dfec642712593b3404ab1b39a58075b'
+                      assert z.read('production-source.txt').decode().strip()==pages['commit']
+                      pins=dict((n.removeprefix('./'),h) for h,n in (l.split(maxsplit=1) for l in z.read('package.sha256').decode().splitlines()))
+                      assert all(pins[x['path']]==x['sha256'] for x in report['runtime'])
+                      assert all(pins['assets/games/500/'+x['name']]==x['sha256'] for x in report['assets'])
+                      for src,dest in [('PUBLIC.json','RETAINED-PUBLIC.json'),('package.sha256','RETAINED-PACKAGE.sha256'),('pages-after.json','pages-after.json'),('production-source.txt','production-source.txt')]:
+                          (root/dest).write_bytes(z.read(src))
+                  evidence.append({'run':run,'sha256':digest,'gitBlob':blob,'checksums':checks})
+          (root/'RETAINED.json').write_text(json.dumps({'originalArchives':evidence,'assets':127,'runtime':9,'deploymentUnchangedRequired':True,'scope':sorted(changed)},indent=2)+'\n')
+          print('FH08 RETAINED PASS 28 checksums, 127 assets, nine live runtime files, exact deployment and package pins')
+          PY
+          git diff --check 7c550f023b70fae10fbd6828efc4985486e0e7a1 HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify existing canonical Pages deployment before live checks
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          const root='../../qualification/fh08-live',prior=JSON.parse(await readFile(root+'/pages-after.json'));
+          const {token,account}=cloudflareCredentials(),r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)});
+          assert.equal(r.status,200);const j=await r.json();assert.equal(j.success,true);const p=j.result,c=p.canonical_deployment;
+          assert.equal(p.production_branch,'main');assert.ok(p.domains.includes('bonggoggles.420integrated.org'));assert.equal(c.id,prior.deployment);assert.equal(c.deployment_trigger.metadata.commit_hash,prior.commit);assert.equal(c.latest_stage.status,'success');
+          await writeFile(root+'/CANONICAL-BEFORE.json',JSON.stringify({id:c.id,commit:c.deployment_trigger.metadata.commit_hash,status:c.latest_stage.status,domains:p.domains},null,2)+'\n');
+          JS
+      - name: Execute only seven remaining runtime checks and live browser qualification
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node --check test/five-hundred-fh08-live.mjs
+          node test/five-hundred-fh08-live.mjs 2>&1 | tee ../../qualification/fh08-live/public.log
+      - name: Verify same production deployment after browser checks
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          const root='../../qualification/fh08-live',prior=JSON.parse(await readFile(root+'/CANONICAL-BEFORE.json'));
+          const {token,account}=cloudflareCredentials(),r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)});
+          assert.equal(r.status,200);const j=await r.json();assert.equal(j.success,true);const p=j.result,c=p.canonical_deployment;
+          assert.deepEqual({id:c.id,commit:c.deployment_trigger.metadata.commit_hash,status:c.latest_stage.status,domains:p.domains},prior);
+          await writeFile(root+'/CANONICAL-AFTER.json',JSON.stringify(prior,null,2)+'\n');console.log('FH08 CANONICAL DEPLOYMENT UNCHANGED');
+          JS
+      - name: Seal live-only evidence
+        if: always()
+        run: |
+          mkdir -p qualification/fh08-live
+          cd qualification/fh08-live
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: fh08-live-recovery
+          path: qualification/fh08-live/
+          if-no-files-found: error
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+  archive:
+    needs: live
+    if: always() && needs.live.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh08
+          sparse-checkout-cone-mode: true
+      - name: Permanently archive live-only corrective evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.live.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.live.outputs.artifact_digest }}
+          RESULT: ${{ needs.live.result }}
+        run: |
+          set -euo pipefail
+          dest="qualification/fh08/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$dest/qualification.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          run=os.environ['GITHUB_RUN_ID'];p=pathlib.Path('qualification/fh08/run-'+run)
+          raw=(p/'qualification.zip').read_bytes();digest=hashlib.sha256(raw).hexdigest();assert digest==os.environ['ARTIFACT_DIGEST'].removeprefix('sha256:')
+          with zipfile.ZipFile(p/'qualification.zip') as z:
+              assert z.testzip() is None
+              names=set(z.namelist());checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./');assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h;checks[n]=h
+              assert set(checks)==names-{'SHA256SUMS'}
+              if 'SOURCE-SHA' in names:assert z.read('SOURCE-SHA').decode().strip()==os.environ['GITHUB_SHA']
+              if 'RUN-ID' in names:assert z.read('RUN-ID').decode().strip()==run
+              if os.environ['RESULT']=='success':
+                  pub=json.loads(z.read('PUBLIC.json'));pages=json.loads(z.read('pages-after.json'))
+                  assert pub['status']=='PASS' and len(pub['assets'])==127 and len(pub['runtime'])==16 and len(pub['scenarios'])==2 and pub['onlineFailClosed'] and pub['retainedAssets']==127 and pub['retainedRuntime']==9 and len(pub['newRuntime'])==7 and not pub['errors']
+                  assert pages['commit']==z.read('production-source.txt').decode().strip()
+                  (p/'PUBLIC.json').write_bytes(z.read('PUBLIC.json'))
+              (p/'PROVENANCE.json').write_text(json.dumps({'run':int(run),'artifact':int(os.environ['ARTIFACT_ID']),'source':os.environ['GITHUB_SHA'],'result':os.environ['RESULT'],'sha256':digest,'bytes':len(raw),'gitBlob':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),'members':sorted(names),'checksums':checks},indent=2)+'\n')
+          print('FH08 archive checksums',len(checks),'result',os.environ['RESULT'])
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-08 permanently archive recovered live qualification without republishing"
+          git push origin HEAD:implementation/fh-08-production

@@ -36,13 +36,14 @@ export class RequestAuth {
   authenticate(headers, method, path, body, origin) {
     requireThat(origin === this.origin, 'origin_mismatch', 403);
     const nonce = headers['x-commerce-nonce'], address = wallet(headers['x-commerce-wallet']);
-    const record = this.db.get('SELECT * FROM auth_nonces WHERE nonce=?', nonce ?? '');
+    requireThat(typeof nonce==='string' && /^[a-f0-9]{64}$/.test(nonce),'invalid_nonce',401);
+    const record = this.db.get('SELECT * FROM auth_nonces WHERE nonce=?', nonce);
     requireThat(record && !record.used && record.wallet === address && record.expires_at > this.now(), 'invalid_nonce', 401);
     const message = signingMessage({ origin, chainId: this.chainId, address, nonce, expiresAt: record.expires_at, method, path, bodyHash: hash(body) });
     let recovered;
     try { recovered = wallet(verifyMessage(message, headers['x-commerce-signature'])); } catch { recovered = null; }
     const consume = verified => {
-      requireThat(verified, 'invalid_signature', 401);
+      requireThat(verified === true, 'invalid_signature', 401);
       requireThat(this.db.run('UPDATE auth_nonces SET used=1 WHERE nonce=? AND used=0 AND expires_at>?', nonce, this.now()).changes === 1, 'nonce_replay', 401);
       return address;
     };

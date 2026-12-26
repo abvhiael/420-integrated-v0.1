@@ -176,6 +176,11 @@ await publishMahjongArt(root,out);
 await publishSpadesArt(root,out);
 await publishFiveHundredArt(root,out);
 await publishPotopolyArt(root,out);
+// PT-02: public, wallet-free, presentation-only shell; no play or room route.
+for(const dir of ['games/potopoly','games/potopoly/table']){
+ await mkdir(resolve(out,dir),{recursive:true});
+ await cp(resolve(root,'core/potopoly-table.html'),resolve(out,dir,'index.html'));
+}
 // Dedicated wallet-free shell and route-scoped offline cache. Version the cache with the actual published sources.
 const spLocalDir=resolve(out,'games/spades/play');
 await mkdir(spLocalDir,{recursive:true});

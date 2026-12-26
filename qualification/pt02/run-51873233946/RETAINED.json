@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "originalRun": 51858855956,
+  "originalSource": "1851e5b4c0ba4607d4bc70ed2c243df39633bedd",
+  "retainedChecksums": 10,
+  "priorCorrectiveChecksums": 10,
+  "isolatedBrowserDirectory": true,
+  "unitTests": 2,
+  "staticFiles": 1916,
+  "browserSubsetArt": 181,
+  "browserSubsetArtBytes": 104869902,
+  "fullBuildRerun": false,
+  "unitRerun": false,
+  "sourceUnchanged": true,
+  "scope": [
+    ".github/workflows/pt02-tabletop.yml",
+    "bong-goggles/web/scripts/qualify-pt02-browser.mjs"
+  ]
+}

@@ -1,0 +1,911 @@
+{
+  "status": "PASS",
+  "assets": [
+    {
+      "name": "500-logo.png",
+      "bytes": 1187165,
+      "sha256": "763a5556564e7ec0a29251007966be8edb45da0a279fdedd31c0e79afc06bc20",
+      "blob": "8d148e72eafc4b15e113dcdc4cfd592cc5450fbd"
+    },
+    {
+      "name": "avatars/avatar-05.png",
+      "bytes": 36211,
+      "sha256": "d73181add83a7fa0079c414c0c01c4bff9a7fbbf6fea9a8194a85aedc284f12b",
+      "blob": "15e16d8b771ba8a671e56f57827a86faf7385bf9"
+    },
+    {
+      "name": "avatars/avatar-06.png",
+      "bytes": 38101,
+      "sha256": "8f6e1a8d60815f6279e851eb117d97c077a633e53135d62d2027b4adc3829f8d",
+      "blob": "7520351b97008fbf350e049f052666d7f39ead83"
+    },
+    {
+      "name": "avatars/avatar-04.png",
+      "bytes": 36804,
+      "sha256": "4c2e3ef1277bde2e3f94f48e6324239615f066de6146a07841a5b5dfc4fb9059",
+      "blob": "8b23b24e26ed49fe26fc0b12b4c1d1370ddcd3c5"
+    },
+    {
+      "name": "avatars/avatar-03.png",
+      "bytes": 37928,
+      "sha256": "fb050f9caa94292c6f11c449c8049c787b37719499a89586d9cae6241878b820",
+      "blob": "5d597276791e6925224ae4e20835dd7b26107451"
+    },
+    {
+      "name": "avatars/avatar-01.png",
+      "bytes": 39820,
+      "sha256": "9abe3a0a39b6a61fef1cf3eed4cbcb10a2d1f62d6b642f1d34bd560025340c0a",
+      "blob": "1f8b1588ef7c62a097bac14299d30e589f15849e"
+    },
+    {
+      "name": "avatars/avatar-02.png",
+      "bytes": 37458,
+      "sha256": "24010005b2ba362ef3a2fd6a1fb589f00a77ad9977999a271fbdf1444439bd30",
+      "blob": "6c47a3aa058b854cb35cb6b32ff03e940955ff5a"
+    },
+    {
+      "name": "500-wallpaper.png",
+      "bytes": 3608464,
+      "sha256": "91a32aa38f561dc5cf4f0b5bdab0bac20a4ef727419ce66c4bf70638053852a5",
+      "blob": "15f8ba45e1a47f9b469d7ff86b4024468f3e0331"
+    },
+    {
+      "name": "buttons/cancel.png",
+      "bytes": 15664,
+      "sha256": "28519b268f2bd4d497e38a85bd9e400bba375e149843b5a42e34f10fbb1fe38c",
+      "blob": "eada9175a8a732b12c273f5e61ca1da11828efc9"
+    },
+    {
+      "name": "avatars/avatar-07.png",
+      "bytes": 30837,
+      "sha256": "1c294a4cf28601ed479e30fcfa63ba9849f96db332f9677f8a5007471a171cef",
+      "blob": "0579ae62f205172e064d9a458af9ca1e65a1e700"
+    },
+    {
+      "name": "buttons/chat-icon.png",
+      "bytes": 7276,
+      "sha256": "bb16e92d8e9eda7b3cafcd6eebb0fa7b269e2936a42078ff3950a2cdacb9c3eb",
+      "blob": "27d17edf0bd618bc11c28ccd80af3891da319150"
+    },
+    {
+      "name": "buttons/close-dialog.png",
+      "bytes": 6354,
+      "sha256": "1a0b8af3e7aedb6e782ac51a1cfb96eba627cc599f66b3e494adebd0f382ba25",
+      "blob": "258ce10937e8576016bee484967767ceebbf3cbf"
+    },
+    {
+      "name": "buttons/confirm.png",
+      "bytes": 15542,
+      "sha256": "be8e2f7c7a9c8cf752f1625fcd269860efba8fb4c31edf907216fbeb581d5351",
+      "blob": "d602dc2fad0891620c81042c6b6a775c502890c5"
+    },
+    {
+      "name": "buttons/bid-normal.png",
+      "bytes": 18171,
+      "sha256": "f1dfeff31ee8b844e8266298d2ec68891e2b23729e6c5218ea530e2b0a991c1f",
+      "blob": "99538784c266435903c34223253279d09ea18d7a"
+    },
+    {
+      "name": "branding/500-title-banner.png",
+      "bytes": 100607,
+      "sha256": "5c22ecf8911210083193f714b8a773addc702305b4fe3a03b3cafb2bdbe68c90",
+      "blob": "92ebb7e7bc43cbdde947783da63720fa6ce45622"
+    },
+    {
+      "name": "branding/500-cabin-logo-alternate.png",
+      "bytes": 152535,
+      "sha256": "53fc67f33a572dec396effc2089c5417eeb437b05f97ab90a73824335a3fa7ec",
+      "blob": "38b4086c870dcabe0cb7ee676bc6ab4659415dd5"
+    },
+    {
+      "name": "buttons/settings-normal.png",
+      "bytes": 19426,
+      "sha256": "f5f3f069fcd36a5b53d5fd4791765f8cfbbbffaef56c6f39a33d8d0997a7651f",
+      "blob": "d5f1f9b9f682c604d32108a69ad404bac0937542"
+    },
+    {
+      "name": "buttons/home-icon.png",
+      "bytes": 8306,
+      "sha256": "0a55958d5bf82d1cad613ac2c4c4fd8017dd6723be90965f98bdecfec872aa97",
+      "blob": "bdfd4837abf667529bcca3ea4181e904c8faf204"
+    },
+    {
+      "name": "buttons/play-normal.png",
+      "bytes": 18247,
+      "sha256": "1f9a4f7f5d02f72fc1cd8bf8323cf5e9412a57c2c356d288f92e04491aa646b7",
+      "blob": "ec8bce192e4504a36afaf163938ad0fcbb5f7ab9"
+    },
+    {
+      "name": "buttons/pass-normal.png",
+      "bytes": 18894,
+      "sha256": "e34432dc20946f53c55b82c749b0e1a53d42604ae82e06e0a6b64fe2f8d853eb",
+      "blob": "e884d0059778fee34440da1ab79662fa1bba2fd2"
+    },
+    {
+      "name": "buttons/players-icon.png",
+      "bytes": 7818,
+      "sha256": "863fa57d3b84116993889cb3e6df5a103879ee3149f9c79cb2d942d11f0f55a5",
+      "blob": "dc5b2c141242dff7dcb223166790badd4e18c26b"
+    },
+    {
+      "name": "buttons/rules-normal.png",
+      "bytes": 18086,
+      "sha256": "32305683b11b91b3204e64a89cd451f8e8fc9c02b14bfc96432cb5df7782f5d8",
+      "blob": "0361dcb93f170352a9b3604e297c204a8d231cad"
+    },
+    {
+      "name": "buttons/kitty-normal.png",
+      "bytes": 18248,
+      "sha256": "ed2fa46509c80ec60dc413a1dbfdd2c4a0b260148633e625213d6fea99b613ad",
+      "blob": "a8dc0edeee09930f482c6f736946faf3fd672efb"
+    },
+    {
+      "name": "buttons/rematch-icon.png",
+      "bytes": 8195,
+      "sha256": "d40b0cfba0303a753c9fe20b8917174a8b4154a98d1fc5d338b06b1e1c3cca19",
+      "blob": "0654a9baf57e47e99259ca0edc8620a97b1fa5a7"
+    },
+    {
+      "name": "buttons/trophy-icon.png",
+      "bytes": 8932,
+      "sha256": "751c5af870ff056f6a4117e00affcf9c21a44719efcec3092f5fc076155b9b7f",
+      "blob": "1b9c1f8f5a3c941605f5e0f873e0e3544f27c7a7"
+    },
+    {
+      "name": "cards/clubs-2.png",
+      "bytes": 70487,
+      "sha256": "5a8f73827c6e60957311640059c5abcc828d3ecd13b66774d7c27ee42836fa1c",
+      "blob": "af9cd964a2226cc7d44004a3f4c7587429af9bc1"
+    },
+    {
+      "name": "cards/clubs-3.png",
+      "bytes": 72545,
+      "sha256": "61a8bb8730e526cca19e751e38202b73844494d44b376b57116af8bea424d84d",
+      "blob": "c883b78f115d0dd8f0f11350a601df247fd8cfff"
+    },
+    {
+      "name": "cards/clubs-10.png",
+      "bytes": 80618,
+      "sha256": "c45a0801a4f8663405510160a420a825d993d30c86a38d63f8d2344f840df9f3",
+      "blob": "667928246c1c6964051179539d8d3123e0e35192"
+    },
+    {
+      "name": "cards/card-back.png",
+      "bytes": 189983,
+      "sha256": "c493448afda6b29e5e64c84cfb4dd3949d131ed78426db35854d9cb9632f4f34",
+      "blob": "b829a8058a6584d1c92f99643670ffdfefc6f7f8"
+    },
+    {
+      "name": "cards/card-back-alternate.png",
+      "bytes": 189471,
+      "sha256": "1bcabbfb0aa730c3ce11c014d10510e5c6db7564acfbc01488d22a495c9797f0",
+      "blob": "65ea07918dfbfd0562dda5692f060c5a38cf280a"
+    },
+    {
+      "name": "buttons/statistics-icon.png",
+      "bytes": 7441,
+      "sha256": "e03b963e1185655b183d8414ce224b3529de6ade9bb7786f31f4690464920192",
+      "blob": "55cc7797d65401ee82b90bf6810bcedf97e66aee"
+    },
+    {
+      "name": "cards/clubs-4.png",
+      "bytes": 72108,
+      "sha256": "3d2e0ab1ca72694c63c8bdcb781e2c53a433232fd974b4e3769d04ac6756a38f",
+      "blob": "427859b170c6185360e933b2716bf14634b79287"
+    },
+    {
+      "name": "cards/clubs-9.png",
+      "bytes": 78946,
+      "sha256": "35df4aa724fd4febd807427f772392194a9192b5b137321757a56ffc097aad58",
+      "blob": "d75d9e4e0827a9940b637e17af69768ab4b36f87"
+    },
+    {
+      "name": "cards/clubs-5.png",
+      "bytes": 74015,
+      "sha256": "9a96aadac75e03f771b3b9f6014e747ac3af9ca38c0c8c2dd67af3fe3d459364",
+      "blob": "25783bb786076495a89bbe386a884badbbee3ee1"
+    },
+    {
+      "name": "cards/clubs-ace.png",
+      "bytes": 94506,
+      "sha256": "de5d1bc4d0081e2e8f253a6c41505ac9f457a8e1d08729ff5e4775010ab367b6",
+      "blob": "fb2842ad0ff26b58fb6d861666335a2b8ba78878"
+    },
+    {
+      "name": "cards/clubs-8.png",
+      "bytes": 78328,
+      "sha256": "6fda3e5d54e0eeba269d52a688733957f06972ef048dbe0a971731c571f5f39a",
+      "blob": "e1c1012a49d127a4cbd9973190ac06c2e149a297"
+    },
+    {
+      "name": "cards/clubs-6.png",
+      "bytes": 75178,
+      "sha256": "488bade20c1a577c631e7d7402dcbe91b22b2d426320d994fc8dcafae305fb81",
+      "blob": "7e9002a9c71853b81e119aa7a8009f7473ac1f52"
+    },
+    {
+      "name": "cards/clubs-7.png",
+      "bytes": 76165,
+      "sha256": "e1f6561927b53dca29cea2f98f768f78f00700534c553ce9de7ed85ee0bd99de",
+      "blob": "7fb658ab237431a63a29b75ed8b7b177c79ee1e9"
+    },
+    {
+      "name": "cards/clubs-king.png",
+      "bytes": 160854,
+      "sha256": "b983372ea0c7268f0309626a4d1d98074f7ef7589b21c264ccdc43d55903d6c4",
+      "blob": "6e26ba89f75afe9860719c8b19f5541a7dc38b50"
+    },
+    {
+      "name": "cards/clubs-jack.png",
+      "bytes": 172081,
+      "sha256": "34c2849ea20d4f3cbed1fa4e0008a5d3f4e838138eab8637609f55e89ee5735f",
+      "blob": "f005fa3b94124b91a047a74f3db0a6ff5612a9be"
+    },
+    {
+      "name": "cards/diamonds-4.png",
+      "bytes": 69672,
+      "sha256": "60e5dbfabca5be4d2fc8309241968e6dd745b90ee7f73106e97da6d586a50328",
+      "blob": "09d3528f7cf2e058efb3fcec5d82d4ade4113004"
+    },
+    {
+      "name": "cards/diamonds-2.png",
+      "bytes": 68573,
+      "sha256": "cd957b515243aa5716c19fa037fbee40f074cf1f2dcc7a71d9d67de0afb37d21",
+      "blob": "2838be21910f53f47be64bbb3f510e8cb77e203e"
+    },
+    {
+      "name": "cards/diamonds-3.png",
+      "bytes": 69995,
+      "sha256": "891627d5622f58b6fb50a1cb3d86d6dcde74f0ad7258aff2b8ff7c4eef456373",
+      "blob": "7debdf2a444c669e0131ed7ade3339d5f4ced6eb"
+    },
+    {
+      "name": "cards/diamonds-10.png",
+      "bytes": 74980,
+      "sha256": "c3dae0ac18464aac8e129aa4612a6df82e575855ffd722cfe04c3de0e4ec2e29",
+      "blob": "ed585c6431b0e7252e9d9d030aeaa382953d1551"
+    },
+    {
+      "name": "cards/diamonds-7.png",
+      "bytes": 72284,
+      "sha256": "f3fb5c4d041d6fe8756f975936160eafc5ccee5fd7035fdeb14965d755511800",
+      "blob": "16b8f5b39eb34f5ec1967b1f77dcf907d53ae1fc"
+    },
+    {
+      "name": "cards/diamonds-5.png",
+      "bytes": 70885,
+      "sha256": "9c90069273c4557847ff17c3d2842d21475b4fac7ddd8425e6b04652e97e3036",
+      "blob": "8c265f13e9ca1c8dcd8a10a180c21bbf14f1b23d"
+    },
+    {
+      "name": "cards/clubs-queen.png",
+      "bytes": 186276,
+      "sha256": "c2bb1b88833af521f9471d6c03b26cec1dc1a4b0fcae2bf7ee52d9cf24e8bcdf",
+      "blob": "18e2ebbcd1b5477e5c88b06dcfe727ee849cc9ed"
+    },
+    {
+      "name": "cards/diamonds-6.png",
+      "bytes": 71834,
+      "sha256": "62b2d5b389d20d416527b930dd4864244bbb946073eb21d9d05c5fa30f8a58ac",
+      "blob": "1ced2a441e028f9119de90e0713545ae58fda430"
+    },
+    {
+      "name": "cards/diamonds-queen.png",
+      "bytes": 172277,
+      "sha256": "e275c98263450362f901dbcfda435f4cb8c814544978a689f6d4bc504882aee2",
+      "blob": "4b0f2b86d9f599b171e579b05d3d6aaef3c18b91"
+    },
+    {
+      "name": "cards/hearts-10.png",
+      "bytes": 76174,
+      "sha256": "a0287423cf2735cade0c293c910751c1e28591a19f60e78b0c1f75d122c8f664",
+      "blob": "70d5b72150f99712f703cdf1b3bd473c664de7b4"
+    },
+    {
+      "name": "cards/diamonds-9.png",
+      "bytes": 74078,
+      "sha256": "feea2f12c1b96bb0e74b7a0122aa6b16dfd4c8ff5b6075ff877dc969400e5751",
+      "blob": "fe929d9cc1bcc25fdb169fc155956d975adc5b92"
+    },
+    {
+      "name": "cards/diamonds-ace.png",
+      "bytes": 95365,
+      "sha256": "e8162fbd458b4b3a5cb3cb50f77c20b53a689a5a01d050bf90f10e0b8110dba3",
+      "blob": "e74c73e59bd3640fa259f9dac02f6ce90ded280f"
+    },
+    {
+      "name": "cards/diamonds-jack.png",
+      "bytes": 175462,
+      "sha256": "bbfe0072875c55d2735d826159e06821a2991bbc8fcecc1930e175046926818b",
+      "blob": "be978e5bc59fb90f749012df9568d35d4c7699d5"
+    },
+    {
+      "name": "cards/diamonds-8.png",
+      "bytes": 73826,
+      "sha256": "0a35b302cf0b9dec9d330ee98a2e8060b6ebc43c9ba3443a59fd351735602dab",
+      "blob": "74bdbb2589af5e969828a447b6b6ddaa2a814caf"
+    },
+    {
+      "name": "cards/diamonds-king.png",
+      "bytes": 179518,
+      "sha256": "b258568c92b2eb12d97069334ea27978de9190b6b4a033dd4457e14e2210ce59",
+      "blob": "e22755bd5ed9841d48af87f6f4a2ede561996d74"
+    },
+    {
+      "name": "cards/hearts-2.png",
+      "bytes": 69181,
+      "sha256": "742e39606ef6e9f109d33bb8f4d105cb8dac4ebbc087bd17f4a82ec446ed28b4",
+      "blob": "2df311d0be90009260a8f111a081947c9ddc2f71"
+    },
+    {
+      "name": "cards/hearts-6.png",
+      "bytes": 72589,
+      "sha256": "1ab66515f01cfef6ffdf26934d5ea753afc4e5c98af4cca2ad43e08288cf9bca",
+      "blob": "fe909018e01598ddbcba599d373cb60563ef15a2"
+    },
+    {
+      "name": "cards/hearts-4.png",
+      "bytes": 70253,
+      "sha256": "507fa86d917794050949b1fb9a16653c92f984b3aafe7c266650f5c3e07447af",
+      "blob": "e40d067830f29b1c718d0cfe364871429c8db763"
+    },
+    {
+      "name": "cards/hearts-5.png",
+      "bytes": 71722,
+      "sha256": "a3bb6c9a8721884e1f63c106f9fb89f6b22c2048d74e0d58c893f6afdd0d2e9f",
+      "blob": "450ffdee0b28cfadd8c082b54f90b8e647f17fb9"
+    },
+    {
+      "name": "cards/hearts-7.png",
+      "bytes": 73262,
+      "sha256": "48931f24d5c17a7000a898f1e0d480200fffc344843d539f3d63bdbc69112ce7",
+      "blob": "9264825c7165c60e3987ffd8da282976e45869f3"
+    },
+    {
+      "name": "cards/hearts-9.png",
+      "bytes": 75261,
+      "sha256": "7be1037df6f060e72444ee568fc0c215779438daeee7a7cedba75d64037aa92e",
+      "blob": "7a6cca3299f68cc41d36ccbdfcc53e8ac581b7c1"
+    },
+    {
+      "name": "cards/hearts-3.png",
+      "bytes": 70865,
+      "sha256": "71e52d56469fd10ba3c6c3aa75033d659f2992f75353c9c72ca41108f705b839",
+      "blob": "2fbb1827f5a7e539849f0ab9ac780a9d03e23ea3"
+    },
+    {
+      "name": "cards/hearts-ace.png",
+      "bytes": 105398,
+      "sha256": "e7c46f93b25dd575c1c45e69eb5f6e9a0f1f5295175f00e6af7bf7a6a486e496",
+      "blob": "d931dfb7cb94d442b8001ce43a6e8b9cf103545c"
+    },
+    {
+      "name": "cards/hearts-8.png",
+      "bytes": 74964,
+      "sha256": "9c89499f0d6c2878f22e87b692c297927dbeda8f4f9c6e99ab255577bb1e5e38",
+      "blob": "9955d5d93d9e90e3197ca31d6b2b6a7980d05975"
+    },
+    {
+      "name": "cards/spades-3.png",
+      "bytes": 71407,
+      "sha256": "d30b2cba84f58b9c2d81c28350befe5eab352fafa7d8156dffd0376627bab7e0",
+      "blob": "3e897ab6e0219880dfbc533ce654aa6430ccb786"
+    },
+    {
+      "name": "cards/joker-red.png",
+      "bytes": 169957,
+      "sha256": "276e00964bad0c0eb8779034e6b230de63550eff2c3c2c1b647c1f35a03494ec",
+      "blob": "560966c89880fd1035a7549fc95c4e54cff47d1e"
+    },
+    {
+      "name": "cards/hearts-queen.png",
+      "bytes": 188198,
+      "sha256": "eabc8acd017d60fc1ef7a9de1f1abe4c5ed943d2e7559ea6d7650d837951ef39",
+      "blob": "8fc846c4b173046967488063168b42b93d52ab6d"
+    },
+    {
+      "name": "cards/spades-2.png",
+      "bytes": 69649,
+      "sha256": "08c1fdba709827addc79e19690da5b094b1ba7338f68476b1450c40f9bfbaa1a",
+      "blob": "fbaf17629c0e4db7db375f34fc3198253678c228"
+    },
+    {
+      "name": "cards/spades-10.png",
+      "bytes": 78242,
+      "sha256": "213142c684327834c7df5cd824111799c0cd3f4e71913870167f1cbcd15ceafd",
+      "blob": "d70d37e0d292e62e83470c267062aab77e8bf0e3"
+    },
+    {
+      "name": "cards/joker-black.png",
+      "bytes": 180189,
+      "sha256": "5f059fbff6edd55e5a2c80c6e00b9c42f172a7942c520fc58d62c4578ead3a69",
+      "blob": "fb51b540e3381379bbe64183401911913c23172b"
+    },
+    {
+      "name": "cards/hearts-jack.png",
+      "bytes": 190151,
+      "sha256": "357db220e617d8041f5fa6b68ec3d0f1080dbd7c6bd80b0d05a2e195816f9977",
+      "blob": "4efa2dd3a95fc28532c543be09391f6790c28b4e"
+    },
+    {
+      "name": "cards/hearts-king.png",
+      "bytes": 193604,
+      "sha256": "3998b12674861933dac2f17e88ea39c8d8bc7be9e28c2df245648344899f37e3",
+      "blob": "afbb20c42532649edad195eeac1b44c3d95ededb"
+    },
+    {
+      "name": "cards/spades-8.png",
+      "bytes": 76301,
+      "sha256": "e699be30cadb500bb7913546f08467fd8d20d79f0f358e0bfe65d21e216639ba",
+      "blob": "86be625a310c7139d3762582ef7107b46cd10d15"
+    },
+    {
+      "name": "cards/spades-5.png",
+      "bytes": 72597,
+      "sha256": "064078d2d41766641b3387178f763eaf23cb90243aef2ad0984dc5eeb200607d",
+      "blob": "48dcee131411aab9069e450b367e5e19bd529d24"
+    },
+    {
+      "name": "cards/spades-4.png",
+      "bytes": 71025,
+      "sha256": "be71bf24d23ed99b90e0fda3bd8b4b384b8e1cfcc412d482f3a46cf5c05dc1fa",
+      "blob": "31af1a748c82c4c144318dc67adbc30111e91637"
+    },
+    {
+      "name": "cards/spades-6.png",
+      "bytes": 73739,
+      "sha256": "ff125db5b3310dc0261a72ebcf3264c7a4f8bfa5ec6808f16529df4c85d379a6",
+      "blob": "b1a73745f04912d60feb6ee94b5aa04147ed799a"
+    },
+    {
+      "name": "cards/spades-9.png",
+      "bytes": 76939,
+      "sha256": "fc4ef4c3df9968814c281623828dd235339cbdbe0643c7841882a4f51341035e",
+      "blob": "702c9b4c25db8692b6f603438eb9f040a67f70bc"
+    },
+    {
+      "name": "cards/spades-7.png",
+      "bytes": 74450,
+      "sha256": "3eb1385363b48a7efae0ee5c579050b7dc285e850357cca8ea01548f1ab29eaf",
+      "blob": "fdbfa54b97932ac66487b1dfefc0e9173db84523"
+    },
+    {
+      "name": "cards/spades-jack.png",
+      "bytes": 180357,
+      "sha256": "0d912d68799a4736b7c4fe6eaa08a1d48e071cbda2a48948faea2500eceaf883",
+      "blob": "ef7286572cd02a989d4f6dcd07d550e07e4c2a1c"
+    },
+    {
+      "name": "cards/spades-ace.png",
+      "bytes": 101167,
+      "sha256": "01148b25287ff38a71747b28e3b768eb48cd666d44d11996608c7252cee3fa57",
+      "blob": "6db746e3c2a39820d8cb42d6b4a8d0172c4ba473"
+    },
+    {
+      "name": "decor/fleur-de-lis.png",
+      "bytes": 8051,
+      "sha256": "fc4c4ce422eb4741b31d6f845451964ba36411a3b43d7fe292d281d33e149dd3",
+      "blob": "ee276fdf1fba72f335107f989d9b308f6c10a60e"
+    },
+    {
+      "name": "decor/ashtray.png",
+      "bytes": 15640,
+      "sha256": "a3862e26a40b38d834c34677da94a62bcc7e191408b13c16fade5def0a226d31",
+      "blob": "8e000751fb689efa60cddb34800ee437c60de13a"
+    },
+    {
+      "name": "decor/cannabis-leaf.png",
+      "bytes": 10218,
+      "sha256": "40cb2a8c0afa25da14a76268bbfdc8f691d117d68c0a242360f48813cdbc0ae3",
+      "blob": "e77588b0aed97054c914480a4bd07c2836b8bec9"
+    },
+    {
+      "name": "decor/lantern.png",
+      "bytes": 15637,
+      "sha256": "092cb10407a0e94a67ae3831103875b48be86103d49033f2fc07c431ac5c39c3",
+      "blob": "d0b7c651fa69db1d9635a7131e0961d4c506403d"
+    },
+    {
+      "name": "decor/chateau-frontenac.png",
+      "bytes": 28827,
+      "sha256": "967ab0f3a2dc6d8cdc7c8180d250149ffc815def9906ba6825e825705477c0fc",
+      "blob": "773f6498a1cfdfed2267476b18f9d21b33cf3e31"
+    },
+    {
+      "name": "cards/spades-queen.png",
+      "bytes": 176433,
+      "sha256": "22af1adccb306f2f46c3d24bcdc6ebad114e0ccb337b31a094b7839b3b1d9a20",
+      "blob": "5f574d6eab9313eb1ccd05d88d8bba407e9dd204"
+    },
+    {
+      "name": "cards/spades-king.png",
+      "bytes": 181989,
+      "sha256": "7c400015d349618a7a5f29cbf7b3305e350b0ad97d5cc51952b246d3c6687e53",
+      "blob": "18c2dcdff2ba89a4f9f3b5e75d2fccbc8b544bcb"
+    },
+    {
+      "name": "decor/cannabis-jar.png",
+      "bytes": 24349,
+      "sha256": "8077b6f8feb994e96bb63e33ba87c4bece5a8977b8eca667185739e62e5e474a",
+      "blob": "ede4b7cdf13e431143cc3500283387126c2a3f40"
+    },
+    {
+      "name": "decor/maple-leaf.png",
+      "bytes": 7829,
+      "sha256": "4edb6b5dac2649718183284a42d90eb1c2fda0a5b362137645952e2b98415eba",
+      "blob": "a3a754993718ab8c2cdfdad97a6e3f8d2adf9f85"
+    },
+    {
+      "name": "decor/snowy-trees.png",
+      "bytes": 20806,
+      "sha256": "9a2b4178836b990a7886b6ce4225c3af8e3f731f32da1b6a8e0d4f1b51f6d4d1",
+      "blob": "04a57f06829fc62fa9a08ac271a7d89e2a0933a4"
+    },
+    {
+      "name": "decor/steaming-mug.png",
+      "bytes": 15335,
+      "sha256": "887f04d4c54e689ededd9a578314de2b9959e8b2d8fe89694053fe402bcb6b9a",
+      "blob": "099c4648ee4542b6daa550a00ef32b177b618edf"
+    },
+    {
+      "name": "decor/ornament-left.png",
+      "bytes": 23159,
+      "sha256": "62120513fa2b6de4651848062df46155d9e99f38946f05ea6cbbb6714f20f01a",
+      "blob": "ad3dda3fc994bb51da7d5c7a44051853eb96c869"
+    },
+    {
+      "name": "decor/ornament-right.png",
+      "bytes": 22699,
+      "sha256": "fd99b665ae491cc795d266e02b916badf9973d837e1bb8504406945264ea94b2",
+      "blob": "4b206cf78a30d7f90d86a88d2d70251d1bff5294"
+    },
+    {
+      "name": "decor/ornament-fleur-de-lis.png",
+      "bytes": 8986,
+      "sha256": "d87ff0c75c8b6579292ccf0e345b970aeede8a90f4e84e9c1a68fe1eec9752e4",
+      "blob": "8596642a5b56f7b6547e4c1d2431f1982d474368"
+    },
+    {
+      "name": "decor/ornament-cannabis.png",
+      "bytes": 28899,
+      "sha256": "ba3ed87d72b428f169a0e86983b1f6e63f29768a0a18c4aa6b0e312ed9f6138d",
+      "blob": "4d2615a39f80357c64697d34abca2c787d2c57a0"
+    },
+    {
+      "name": "decor/quebec-flag.png",
+      "bytes": 23876,
+      "sha256": "b5c907cedea4027c3931188da0308454e6aa78aa0785ab0210680fbfcc35e2ca",
+      "blob": "14e04dc4feb6bcb7c83ad470a01950b03cf8ce5c"
+    },
+    {
+      "name": "icons/badge-cannabis-leaf.png",
+      "bytes": 8484,
+      "sha256": "aefc56ec5c151473a9590f1c4e14cec44625d805ae59cd030770c2e0ff97923d",
+      "blob": "0defbaf1ddc427bebdca7f6f0bfb57b218c0bd70"
+    },
+    {
+      "name": "icons/badge-crown.png",
+      "bytes": 8917,
+      "sha256": "3a8838ae171921d0e08b730ef5d56a070517b4ed835199014c5286f6cc23278e",
+      "blob": "a45923f9521e6c745487fff3568244827d2d5f3d"
+    },
+    {
+      "name": "decor/winter-cabin.png",
+      "bytes": 39460,
+      "sha256": "5ec8f553cfca80a6958261d8577f703bab3447f4710ec76c85755670aa8e168d",
+      "blob": "c6267f8256ff09e6218de1ddec12046dca21b826"
+    },
+    {
+      "name": "icons/badge-medal.png",
+      "bytes": 9404,
+      "sha256": "c01cf8aeebd17dda55df8a70fd007b373fdb42b353a986e5062ba92ef671343b",
+      "blob": "5d9ea0bc0f8d71710b4bedcd07dce7541e1ca5bf"
+    },
+    {
+      "name": "icons/dealer-marker.png",
+      "bytes": 9927,
+      "sha256": "b46b45932b8c5147e0d51e3fa6c58e04198f929b239ad52db971000a3d65575e",
+      "blob": "c2857513b710c8df8f73f0b2cba829fd8572f4e6"
+    },
+    {
+      "name": "icons/badge-fleur-de-lis.png",
+      "bytes": 9960,
+      "sha256": "426897ae7de76603bde95e40d19df12f2249ddf5debab0502ec3b3e0acf4cdf4",
+      "blob": "d545754f261a0a1ab7e553bbd7a02a5ffe793a39"
+    },
+    {
+      "name": "icons/badge-star.png",
+      "bytes": 8531,
+      "sha256": "e0c01edfe2cfc6956da237c75e21226bdb065b17bd8f3fc5b4637f92c9246bbd",
+      "blob": "c00199aad03655e2cb7ee6972ac2cd30023d3437"
+    },
+    {
+      "name": "icons/badge-maple-leaf.png",
+      "bytes": 8770,
+      "sha256": "7e5fdd833619aba64e27db23d20045c5b62e639df9dc0bb1fbc7bccd0fcc36d2",
+      "blob": "05f799b9cced3ec5a1eb16da29af3afb96f29f42"
+    },
+    {
+      "name": "indicators/status-selected.png",
+      "bytes": 3757,
+      "sha256": "4dcd090e551484919e229070a50187b55254cf764a6fd9f06401df9f65d12fbd",
+      "blob": "60a1d12fb77965b6926d6affe0e6314aa6cdd1fb"
+    },
+    {
+      "name": "indicators/trick-dots-four.png",
+      "bytes": 7657,
+      "sha256": "a4a7e73df01a2a49d26da2b027a673501410d97dc25e4f77fc27ab4f29554ae4",
+      "blob": "bf09a203b8404a35ddff7b80c2041ca31bef4fc9"
+    },
+    {
+      "name": "indicators/status-dealer.png",
+      "bytes": 3830,
+      "sha256": "ac34a4bd7fbe3d22ea0b3cdec5b998a9bd8acd1c0b4a67c549037d5db8e2668e",
+      "blob": "b49bab8f932985fed3a75f89434ab4e5ee5e278b"
+    },
+    {
+      "name": "icons/leader-marker.png",
+      "bytes": 9951,
+      "sha256": "23736f449d5c061cddd376f50cbbb8f1d8e97191f727826267f199297a734140",
+      "blob": "c852be3b004bfe1771476db92cbf21439c6ecfef"
+    },
+    {
+      "name": "indicators/status-leader.png",
+      "bytes": 3957,
+      "sha256": "030c2cd6b99b84bdd5344a1ae5be655385635f290a5827bf65bf99cc621c9bd6",
+      "blob": "62bce65d6d7fa3b9fa55e302056fcc965c5f1ac3"
+    },
+    {
+      "name": "indicators/status-trump.png",
+      "bytes": 4265,
+      "sha256": "245b8719b017511f3ef006f597f6985a81409284b2bcffae715ea5b5f4840875",
+      "blob": "3ea3ab95559cf7001a694dae7defbe941fb03a90"
+    },
+    {
+      "name": "indicators/status-disabled.png",
+      "bytes": 3858,
+      "sha256": "5965bd41db78356fcdc3be030c79ad12182ceb11dfe2eba183e24894377a32a4",
+      "blob": "cfe9b155928f70a17431e8c2285df32072573634"
+    },
+    {
+      "name": "indicators/status-current-turn.png",
+      "bytes": 4107,
+      "sha256": "af39666bfff9930a68c739edd332f95a8872f73d8dad15e9ecf79d0f176b854e",
+      "blob": "6194e6fdbbcf09d256719cfb65aaf58ef3e2079f"
+    },
+    {
+      "name": "panels/player-status-03.png",
+      "bytes": 17137,
+      "sha256": "937c26b821d42f9d8639484fcffcfc0130fcdb28d3641b4c8d380eee4ceb0573",
+      "blob": "ed84c2f84562df2642b194870e1d0aae8e85cdc8"
+    },
+    {
+      "name": "panels/player-status-02.png",
+      "bytes": 16396,
+      "sha256": "bbb9af225dfe49163d09fe44304ce33d8e67b54b24fdb5fed0ad4ff2cb19f74c",
+      "blob": "6b92d7a062371b828a9f501679b7c561a59503e5"
+    },
+    {
+      "name": "indicators/trick-dots-three.png",
+      "bytes": 6253,
+      "sha256": "679d4dd3a4096eff44af08d0c427528ba041da09f1940b56e1b355410e36f6bf",
+      "blob": "6786a7addf73f05f78ab135f8a0a5f01db2be925"
+    },
+    {
+      "name": "panels/chat-input.png",
+      "bytes": 34792,
+      "sha256": "5c77a73337af372b36d170da418c534a7026edd484249d3069fbce3564712d29",
+      "blob": "71589a21816c197546136dc62369615a990ea432"
+    },
+    {
+      "name": "panels/contract-panel.png",
+      "bytes": 48178,
+      "sha256": "ef8adcd950362134a671c8a5b3ee9f42a7d7f3b28acb21f0bb3dbb2fbff2ef26",
+      "blob": "bb39691d9df2c7f8e6c6a407a00c4594accb9256"
+    },
+    {
+      "name": "panels/player-status-04.png",
+      "bytes": 16472,
+      "sha256": "d706ffacf3f16f70a8c5a9ac0b785f8d817f5e32485e2b9bc954bd6c219b102e",
+      "blob": "3feab6d0cc9ec04acfbbcf493904cdd62747a3c0"
+    },
+    {
+      "name": "panels/player-status-01.png",
+      "bytes": 16652,
+      "sha256": "0e81fc3e7c8bfc167a13dd460f5354531d3f5ab92e04e797b55e48dba636db39",
+      "blob": "84f1732dd6a28a4874dc9b6c6b5920edee1d476d"
+    },
+    {
+      "name": "panels/bid-matrix.png",
+      "bytes": 147712,
+      "sha256": "650518c0d452267c2205f6c91b9b62e2ab663010c8b64d935f69dcbfef5a646f",
+      "blob": "1b235dde59677e93f7b8429e5e6384dfdce8b266"
+    },
+    {
+      "name": "panels/timer-panel.png",
+      "bytes": 30553,
+      "sha256": "fec6116e29bd8434f680c8be451f1687778ab8ec538f08ab8ae7032eb2a04c50",
+      "blob": "571d4c8e32b1333b5970d91740fb9ba4079c52b5"
+    },
+    {
+      "name": "table/table-blue.png",
+      "bytes": 184905,
+      "sha256": "3aa76fdbb22594a0f90600d6d23481b6bb46ca4640f8180fa36582009f4092c4",
+      "blob": "43e197ee4b3459b1fdde0b2a7adc02fd6bdf2d2d"
+    },
+    {
+      "name": "table/table-green.png",
+      "bytes": 163445,
+      "sha256": "22beaf8a460db944aa096c4a1389cbcc3e95387a369fa40c5cb154601add1191",
+      "blob": "6203626d9a0622c607ede1f99be9d1da0cb68bc5"
+    },
+    {
+      "name": "panels/rules-dialog.png",
+      "bytes": 186298,
+      "sha256": "35fe4c793d6889bed9c2675ae907a1f063c23ef412d8eef1397ec7f4d58a94cc",
+      "blob": "554eb9eac1f573ba21a84bfd65c0fa7871e6e04c"
+    },
+    {
+      "name": "panels/tricks-panel.png",
+      "bytes": 43969,
+      "sha256": "1efcdbb968d5f8316400ebe6c829da81aeb97dc5a49bd78dacdbb0beb51a6ae7",
+      "blob": "c786cf4048767a2411d67cd1e5412cfbcd65c465"
+    },
+    {
+      "name": "table/table-red.png",
+      "bytes": 149113,
+      "sha256": "b6f0811ef3916251718f405fadb8de9c20dd424776f255b71d7a995429049974",
+      "blob": "e3da418a60e29b9d018119a407384b5c0e85d713"
+    },
+    {
+      "name": "panels/score-panel.png",
+      "bytes": 72964,
+      "sha256": "692d735729a8304bff9df6f5d799f819ba110600838003385e06c5e8a762e86a",
+      "blob": "148becd08b1cb178849b102bd45a711a2e796dfb"
+    }
+  ],
+  "runtime": [
+    {
+      "path": "core/classics.js",
+      "sha256": "808e0291828eaf114608974736765b557a3347f385819c3a790925ed689052d5"
+    },
+    {
+      "path": "core/games-ui.js",
+      "sha256": "cce7bec53ed2467fac719dd4e2551b050dbe75a9a0875a1fa4c12954c96b88dc"
+    },
+    {
+      "path": "core/five-hundred-art.js",
+      "sha256": "1980344fc91442a249a7937594703e4bb41bf85febe476f4dcbc03a4a7714597"
+    },
+    {
+      "path": "core/five-hundred-art.json",
+      "sha256": "4f7791f1673bd11099dc6911a58dd449c2917141d7feaf4ba2f2562f59202009"
+    },
+    {
+      "path": "core/five-hundred-rules.json",
+      "sha256": "95cca46cd34458e15f3f02789731b55eff0676ca160d5fff3b6e28a8a20aec32"
+    },
+    {
+      "path": "core/five-hundred-engine.js",
+      "sha256": "af5075443a99a10799a9616242f31d4648e60f5f03f9b251bec049f29c0245aa"
+    },
+    {
+      "path": "core/five-hundred-ai.js",
+      "sha256": "a1a67040f99c6d694799386007d2053789c8cdf24f312dfead46e924b7a9e1bf"
+    },
+    {
+      "path": "core/five-hundred-table.js",
+      "sha256": "c781d5b92db74374155196f201333c981a3045e9d156fdcfcdb8a811b7f60348"
+    },
+    {
+      "path": "core/five-hundred-entry.js",
+      "sha256": "31e147be4489f55f21dca0771ade5681560b8e8b0e64ac46d2ec2d280c92b81a"
+    },
+    {
+      "path": "core/five-hundred-table.html",
+      "sha256": "b2ee3afffbbdfe651e0dc0fc933d9a40fd2ad93ef3348f0c0deaf58808e0091a"
+    },
+    {
+      "path": "core/five-hundred-table.css",
+      "sha256": "66cb18e15cabd894b14590cf3d06da72989d44e5c0269d50803636af7286d2dd"
+    },
+    {
+      "path": "core/five-hundred-online.js",
+      "sha256": "2816d61963affa0f32c97ac3770254dea15b3fb9037f0d62d3d5bf87397e3937"
+    },
+    {
+      "path": "core/five-hundred-online.html",
+      "sha256": "2e8670ef6cf6cd6c72a8d6501716c65bfcf7ee1649a28d10673a1ce5b3e29360"
+    },
+    {
+      "path": "core/five-hundred-online.css",
+      "sha256": "7221f595f1b3a25d65ea147a8635c80096bc1acc5962f58dcb34c43acd7df7e3"
+    },
+    {
+      "path": "core/five-hundred-social.js",
+      "sha256": "906a771e0ae2ea36616c72ab7d359d7bfe3ac67a8366c23b7a763d9c28915312"
+    },
+    {
+      "path": "runtime-config.json",
+      "sha256": "0c909da0fd52ce5762b07892cb8c0fb42a1cc347c13ab26be1c3c7d3d3d17b15"
+    }
+  ],
+  "retainedAssets": 127,
+  "retainedRuntime": 9,
+  "newRuntime": [
+    {
+      "path": "core/five-hundred-table.html",
+      "sha256": "b2ee3afffbbdfe651e0dc0fc933d9a40fd2ad93ef3348f0c0deaf58808e0091a"
+    },
+    {
+      "path": "core/five-hundred-table.css",
+      "sha256": "66cb18e15cabd894b14590cf3d06da72989d44e5c0269d50803636af7286d2dd"
+    },
+    {
+      "path": "core/five-hundred-online.js",
+      "sha256": "2816d61963affa0f32c97ac3770254dea15b3fb9037f0d62d3d5bf87397e3937"
+    },
+    {
+      "path": "core/five-hundred-online.html",
+      "sha256": "2e8670ef6cf6cd6c72a8d6501716c65bfcf7ee1649a28d10673a1ce5b3e29360"
+    },
+    {
+      "path": "core/five-hundred-online.css",
+      "sha256": "7221f595f1b3a25d65ea147a8635c80096bc1acc5962f58dcb34c43acd7df7e3"
+    },
+    {
+      "path": "core/five-hundred-social.js",
+      "sha256": "906a771e0ae2ea36616c72ab7d359d7bfe3ac67a8366c23b7a763d9c28915312"
+    },
+    {
+      "path": "runtime-config.json",
+      "sha256": "0c909da0fd52ce5762b07892cb8c0fb42a1cc347c13ab26be1c3c7d3d3d17b15"
+    }
+  ],
+  "redirects": [
+    {
+      "path": "core/five-hundred-table.html",
+      "status": 308,
+      "target": "https://bonggoggles.420integrated.org/core/five-hundred-table"
+    },
+    {
+      "path": "core/five-hundred-online.html",
+      "status": 308,
+      "target": "https://bonggoggles.420integrated.org/core/five-hundred-online"
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 390,
+      "height": 844,
+      "humanCommands": 11,
+      "version": 45,
+      "phases": [
+        "bidding",
+        "playing",
+        "hand-complete"
+      ],
+      "walletFree": true,
+      "backendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "humanCommands": 11,
+      "version": 45,
+      "phases": [
+        "bidding",
+        "playing",
+        "hand-complete"
+      ],
+      "walletFree": true,
+      "backendRequests": 0,
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "productionMultiplayer": false,
+  "catalogue": true,
+  "onlineFailClosed": true
+}

@@ -1,0 +1,9 @@
+{
+  "authority.log": "48d754209fff88b57da43a998ac9d066ff39428dd4b58faffafb94847bc44fed",
+  "capacity.log": "533573e255fc20a0ce2c2556cecb7b551eae48682f77a80c911ccb6e37df26d6",
+  "financial-policy.log": "c7176da694d94cc8048f0a3a02a86df2d4b4b8da9a86d5b577c6eb625f7835f1",
+  "http-security.log": "e7093140864f701deee155ed5ae4bccf1879747bf2dc9bc7e7d6ae87abacb959",
+  "qualified-candidate.txt": "3569b07c22bdae6671711b665277b5c0fb9b4ca91093b9ceb94891b68855c178",
+  "service-boundary.log": "b6c86b916b184ca689b75533179c2e5b4f6ab93cb7a4ee207135139104edd516",
+  "source-provenance.txt": "adde2856b0505dd1cc6424d3a8895b2e79544e3fc65f6a1450b741e4a32b5c38"
+}

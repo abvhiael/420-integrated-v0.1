@@ -1,0 +1,7 @@
+=== RUN   TestDefinitions
+--- PASS: TestDefinitions (0.00s)
+=== RUN   TestJSGoParity
+    engine_test.go:39: map[accepted:1647 completedMatches:3 rejected:22 scenarios:41 status:PASS]
+--- PASS: TestJSGoParity (0.35s)
+PASS
+ok  	github.com/420integrated/420-integrated/packages/potopoly	0.357s

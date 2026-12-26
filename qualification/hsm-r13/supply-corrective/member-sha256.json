@@ -1,0 +1,9 @@
+{
+  "build.log": "88857ff10a892b92c6fd6feb8697cfe008b38351dc172ce93f12ab9d354a5858",
+  "build.sha256": "0c3422aef84df989aebed56e1a9ceae1f37607901a2d86a69eca6fd5df24fcec",
+  "lockfiles.sha256": "20e8d2c11ccffc3c2f954f72c8941b856e758a1f578aa15aa9a982e00d2c260f",
+  "qualified-candidate.txt": "3dee0d147f03fc5c7b5d4ed07657b2b7e6cc6e53edcf6402078a7e302ca3ab0a",
+  "secret-disposition.json": "9e24c3f6a7441d01940b2e2c7247dda2097938db66e6607ae90a81946f79f575",
+  "secrets.json": "9be84931fa1786947b1a361259de12a58f7ee76835ef8edb5f36597829b8cace",
+  "toolchain.txt": "b5ddaebac0a53dd5f2ec9e8b5a300fa85f41ec74ff3f1c07b15ffd54af0a47c4"
+}

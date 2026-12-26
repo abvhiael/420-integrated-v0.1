@@ -37,3 +37,7 @@ GROW-R05 is qualified, merged and formally CLOSED through [PR #1835](https://git
 ## R07 external hardware acceptance
 
 The [local GROW-R07 qualification](420GROW-R07-OBSERVATION.md) is CLOSED. The [separate real-hardware acceptance register](420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md) records eight NOT EXECUTED criteria requiring commissioned physical devices, traceable calibration and a verified private deployment. Physical actuation remains prohibited. This is not a testnet GO.
+
+## R08 inventory reconciliation
+
+[Local GROW-R08](420GROW-R08-INVENTORY.md) is CLOSED. Real provider/production data migration and reconciliation remain dependent on R16 acceptance. Forecasts cannot create stock. No release GO is implied.

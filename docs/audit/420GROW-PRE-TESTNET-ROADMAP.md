@@ -11,7 +11,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R05 | Tenant, membership and facility administration | CLOSED |
 | GROW-R06 | Plant lifecycle, genetics and cultivation records | CLOSED |
 | GROW-R07 | Environmental telemetry and equipment observation | CLOSED |
-| GROW-R08 | Harvest, inventory, traceability and analytics | QUALIFIED — INTEGRATION PENDING |
+| GROW-R08 | Harvest, inventory, traceability and analytics | CLOSED |
 | GROW-R09 | Dashboard completeness, accessibility and scaling | PROPOSED |
 | GROW-R10 | 420Location, Registry and public discovery | PROPOSED |
 | GROW-R11 | 420AI, 420Compute and private media | PROPOSED |
@@ -109,3 +109,7 @@ Initial run 52021934145 passed 53 Go tests/subtests, vet, backend build, 15 web 
 ## GROW-R08 qualification evidence
 
 Initial run 52026837543 passed 57 Go tests/subtests, vet, backend build, 12 migration assertions, real PostgreSQL harvest/inventory integration, 12 affected dashboard/gateway tests/subtests, 12 JavaScript tests and static build. The backend's final step identified a single gofmt-only test discrepancy; Chromium's initial fixture raced the page refresh. The exact formatting correction and synchronized browser fixture were committed; corrective run 52027116022 passed Chromium without repeating successful backend or client suites. Permanent archives: `06958f2ee48592b0efd1f29b4c40bdb5490e6a0f` (27 entries) and `1f7d96b4600d949d4de62922c98bd3d6f0963721` (8 entries). Local functional acceptance passed; exact-source integration pending. No live deployment or release authorization; release remains NO_GO.
+
+## GROW-R08 formal closeout — December 26, 2026
+
+[PR #1843](https://github.com/abvhiael/420-integrated-v0.1/pull/1843) merged at `8f2c569fb39ac2afb41bcd37ab6fc6527fea5162`; all 36 PR paths match exact head `85f502c77868b8effc5932fc2a395b04f372b966`, and all 58 concurrent main paths are preserved. Eight final scope checks passed, 139 pre-existing jobs skipped, two existing historical scope slots reused. Initial qualification encountered one fixture-only Go formatting discrepancy and a Chromium refresh race; both corrected. Initial integration passed six scope jobs but two workflow definitions were rejected before any jobs executed; gate reuse corrected the definitions. A subsequent eight scope jobs failed on an escaped-newline verifier counter; corrected without repeating passing application tests. No unrelated application jobs executed. [Permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/08d13cb67c22db1e9b2e1b2bfe1df1c4390e0e24/qualification/85f502c77868b8effc5932fc2a395b04f372b966/grow-r08-pr-closeout) — 9/9 checksum entries independently verified, plus 35/35 original and corrective qualification entries (**44/44 total**). R08 and local finding GROW-AUD-010 CLOSED. Local migration, conservation, concurrency, atomic recovery, traceability, reporting and export qualified. No live provider or production inventory reconciliation claimed. GROW-R09 proposed, not initiated. Release remains NO_GO.

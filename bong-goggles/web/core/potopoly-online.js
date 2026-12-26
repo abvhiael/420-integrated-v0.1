@@ -54,7 +54,7 @@ function renderRoom(){
  }
  if(['roll','end','debt'].includes(s.phase)&&s.trade.from<0){
   const other=select(s.players.map((p,i)=>[i,'Player '+(i+1)]).filter(([i])=>i!==r.seat&&!s.players[i].bankrupt)),give=select([]),take=select([]),giveCash=el('input'),takeCash=el('input'),giveCards=select((r.releaseCards??[]).map(k=>[k,'Release card '+k])),takeCards=select([[5,'Request release card 5'],[22,'Request release card 22']]);
-  for(const n of [give,take,giveCards,takeCards]){n.multiple=true;n.size=3;}for(const n of [giveCash,takeCash]){n.type='number';n.min='0';n.value='0';}
+  for(const n of [give,take,giveCards,takeCards]){n.multiple=true;n.size=3;n.selectedIndex=-1;}for(const n of [giveCash,takeCash]){n.type='number';n.min='0';n.value='0';}
   const fill=()=>{give.replaceChildren(...r.tradeOptions[r.seat].map(k=>{const o=el('option',BOARD[k].name);o.value=k;return o;}));take.replaceChildren(...r.tradeOptions[Number(other.value)].map(k=>{const o=el('option',BOARD[k].name);o.value=k;return o;}));};other.addEventListener('change',fill);fill();
   const picked=n=>[...n.selectedOptions].map(o=>Number(o.value));
   actions.append(el('h3','Trade'),label('Opponent',other),label('Offer cash',giveCash),label('Request cash',takeCash),label('Offer properties',give),label('Request properties',take),label('Offer release cards',giveCards),label('Request release cards (if held)',takeCards),button('Propose trade',()=>act('offer-trade',{other:Number(other.value),giveCash:Number(giveCash.value),takeCash:Number(takeCash.value),give:picked(give),take:picked(take),giveCards:picked(giveCards),takeCards:picked(takeCards)})));

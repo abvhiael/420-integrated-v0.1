@@ -28,19 +28,20 @@ async function waitRevision(c,id,rev){
 // Capture the outbound request before clicking. Never read a page-network
 // response body from CDP: the real UI consumes it and the browser may evict
 // it. Use status plus the independently fetched committed room revision.
-async function emitted(c,locator,path,statusCode){
+async function emitted(c,locator,path,statusCode,expectedIntent){
  for(let k=0;k<8;k++){
   const emitted=c.page.waitForRequest(r=>r.method()==='POST'&&r.url()===origin+path,{timeout:2000}).catch(e=>{if(e.name==='TimeoutError')return null;throw e;});
   await locator.click();const req=await emitted;if(!req)continue;
+  const payload=req.postDataJSON();if(expectedIntent)assert.deepEqual(payload.intent,expectedIntent,'outgoing intent');
   const res=await req.response();assert.ok(res,'No HTTP response for emitted '+path);
-  assert.equal(res.status(),statusCode,'HTTP status for '+path+' / '+req.postDataJSON().action);
-  return req.postDataJSON();
+  assert.equal(res.status(),statusCode,'HTTP status for '+path+' / '+JSON.stringify(payload));
+  return payload;
  }
  throw Error('UI action not emitted: '+path);
 }
-async function act(c,id,locator){
+async function act(c,id,locator,expectedIntent){
  const before=await view(c,id);await waitRevision(c,id,before.revision);
- const sent=await emitted(c,locator,base+'/'+id+'/change',200);
+ const sent=await emitted(c,locator,base+'/'+id+'/change',200,expectedIntent);
  assert.equal(sent.expectedRevision,before.revision);assert.match(sent.requestId,/^[0-9a-f-]{36}$/);
  const next=await waitRevision(c,id,before.revision+1);
  assert.equal(next.revision,before.revision+1);
@@ -66,7 +67,9 @@ try{
  await waitRevision(host,id,r.revision);r=await act(host,id,btn(host,'Start match'));console.log('PT11 eight seats joined and ready; revision '+r.revision);assert.equal(r.status,'active');assert.equal(r.actor,0);
  const original=r.state;for(const c of clients){const v=await waitRevision(c,id,r.revision);assert.equal(v.seat,c.i);assert.deepEqual(v.state,original);assert.equal(v.state.players.length,8);assert.ok(!('decks' in v.state)&&!('releaseOwners' in v.state)&&!('payments' in v.state));assert.equal(await c.page.locator('#pt-online-players li').count(),8);assert.equal(await c.page.locator('#pt-online-table').isVisible(),true);await c.page.waitForFunction(()=>document.querySelector('#pt-online-board').complete&&document.querySelector('#pt-online-board').naturalWidth>0);const pixels=await c.page.locator('#pt-online-canvas').evaluate(e=>e.getContext('2d').getImageData(0,0,e.width,e.height).data.some((v,i)=>i%4===3&&v));assert.ok(pixels);assert.equal(await c.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'viewport overflow '+JSON.stringify(c.viewport));if(c.i!==0)assert.equal(await c.page.locator('#pt-online-actions button').count(),0);}
  // Human-to-human cash settlement through the real UI, with all clients observing.
- await host.page.getByLabel('Offer cash').fill('50');r=await act(host,id,btn(host,'Propose trade'));assert.equal(r.actor,1);await waitRevision(clients[1],id,r.revision);r=await act(clients[1],id,btn(clients[1],'Accept trade'));assert.equal(r.state.players[0].cash,1450);assert.equal(r.state.players[1].cash,1550);console.log('PT11 eight-client trade committed; revision '+r.revision);
+ for(const label of ['Offer properties','Request properties','Offer release cards','Request release cards (if held)'])assert.deepEqual(await host.page.getByLabel(label,{exact:true}).evaluate(e=>[...e.selectedOptions].map(o=>o.value)),[],'no default selection: '+label);
+ const cards=host.page.getByLabel('Request release cards (if held)',{exact:true});await cards.selectOption(['5']);assert.deepEqual(await cards.evaluate(e=>[...e.selectedOptions].map(o=>o.value)),['5']);await cards.selectOption([]);
+ await host.page.getByLabel('Opponent',{exact:true}).selectOption('1');await host.page.getByLabel('Offer cash',{exact:true}).fill('50');r=await act(host,id,btn(host,'Propose trade'),{kind:'offer-trade',other:1,giveCash:50,takeCash:0,give:[],take:[],giveCards:[],takeCards:[]});assert.equal(r.actor,1);await waitRevision(clients[1],id,r.revision);r=await act(clients[1],id,btn(clients[1],'Accept trade'));assert.equal(r.state.players[0].cash,1450);assert.equal(r.state.players[1].cash,1550);console.log('PT11 eight-client trade committed; revision '+r.revision);
  for(const c of clients){const v=await waitRevision(c,id,r.revision);assert.deepEqual(v.state,r.state);}
  // Reconnect in a fresh page/context using the same authenticated identity.
  const returning=clients[7];await returning.page.close();returning.page=await returning.ctx.newPage();observe(returning.page);await open(returning,id);assert.deepEqual((await view(returning,id)).state,r.state);
@@ -77,7 +80,7 @@ try{
  for(let i=0;i<45;i++){const c=clients[r.actor];await waitRevision(c,id,r.revision);if(r.state.phase==='buy'){r=await act(c,id,c.page.getByRole('button',{name:/Send to auction/}));auction=true;break;}const next=(await view(c,id)).actions[0];assert.ok(next,'legal action missing');r=await act(c,id,btn(c,next.label));commands++;}
  assert.ok(auction,'property auction not reached');console.log('PT11 browser auction reached; revision '+r.revision);const bidder=clients[r.actor];await waitRevision(bidder,id,r.revision);r=await act(bidder,id,btn(bidder,'Place bid'));assert.ok(r.state.auction.bid>0);
  const pass=clients[r.actor];await waitRevision(pass,id,r.revision);r=await act(pass,id,btn(pass,'Pass auction'));for(const c of clients){const v=await waitRevision(c,id,r.revision);assert.deepEqual(v.state,r.state);}
- results.push({scenario:'eight-human public room',clients:8,viewports:sizes,trade:true,auction:true,reconnect:true,serverDice:true,commandsBeforeAuction:commands,revision:r.revision});
+ results.push({scenario:'eight-human public room',clients:8,viewports:sizes,trade:true,cashOnlyPayload:true,releaseCardSelectionOptIn:true,auction:true,reconnect:true,serverDice:true,commandsBeforeAuction:commands,revision:r.revision});
  const outsider=await client(8,sizes[0]);const unauth=await client(-1,sizes[3]);assert.equal((await outsider.ctx.request.get(origin+base+'/'+id)).status(),404);assert.equal((await unauth.ctx.request.get(origin+base)).status(),401);
  // Separate private-room UI: invitation and visibility use genuine subject
  // identities and mutual-follow fixture relationships, no fabricated API data.

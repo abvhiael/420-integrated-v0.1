@@ -8,6 +8,7 @@ on:
       - 'implementation/pt-07-currency'
       - 'implementation/pt-08-board'
       - 'implementation/ca-01-foundation'
+      - 'implementation/ca-02-engine' # dedicated engine-only workflow
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"

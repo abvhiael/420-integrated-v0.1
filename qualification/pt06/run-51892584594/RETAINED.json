@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "originalSource": "8b23da41434087c2d4a40c3e8afaa1ba06a5762d",
+  "originalRun": 51891962303,
+  "archiveChecksums": 7,
+  "sourceChecksums": 10,
+  "trajectoryRerun": false,
+  "retained": {
+    "trajectories": 3600,
+    "frames": 738000,
+    "impactEvents": 28849,
+    "uniqueStarts": 3600,
+    "faceMismatches": 0,
+    "escaped": 0,
+    "overlaps": 0,
+    "unsettled": 0
+  },
+  "correctiveScope": [
+    ".github/workflows/bong-goggles-web.yml",
+    ".github/workflows/pt06-dice.yml",
+    "bong-goggles/web/scripts/qualify-pt06-browser.mjs"
+  ]
+}

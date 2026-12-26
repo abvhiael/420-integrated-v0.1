@@ -1,0 +1,16 @@
+.github/workflows/pt13-recovery.yml: OK
+bong-goggles/web/core/potopoly-online.js: OK
+bong-goggles/web/scripts/qualify-pt13-browser.mjs: OK
+deployments/bong-goggles-potopoly/runtime-grants.sql: OK
+qualification/pt13/run-52004509208/RECEIPT.json: OK
+qualification/pt13/run-52004509208/RUN-ID: OK
+qualification/pt13/run-52004509208/SCOPE.txt: OK
+qualification/pt13/run-52004509208/SHA256SUMS: OK
+qualification/pt13/run-52004509208/SOURCE-CHECKSUMS: OK
+qualification/pt13/run-52004509208/SOURCE-SHA: OK
+qualification/pt13/run-52004509208/recovery.log: OK
+services/bong-goggles-account-social/potopoly.go: OK
+services/bong-goggles-account-social/potopoly_browser_test.go: OK
+services/bong-goggles-account-social/potopoly_integration_test.go: OK
+services/bong-goggles-account-social/potopoly_recovery.go: OK
+services/bong-goggles-account-social/potopoly_recovery_integration_test.go: OK

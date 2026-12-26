@@ -10,6 +10,7 @@ func(h *Handler)canastaHTTP(ctx context.Context,w http.ResponseWriter,r *http.Re
   case "POST":var a struct{RoomID string `json:"roomId"`};if strictJSON(r,&a)!=nil{deny(w,400);return};v,e:=s.Start(ctx,viewer,a.RoomID);if e!=nil{classicRoomError(w,e);return};writeJSON(w,201,map[string]any{"match":v})
   default:deny(w,405)};return
  }
+ if r.URL.Path==base+"/history"&&r.Method=="GET"{v,e:=s.History(ctx,viewer);if e!=nil{classicRoomError(w,e);return};writeJSON(w,200,map[string]any{"history":v});return}
  if r.URL.Path==base+"/rooms"&&r.Method=="GET"{v,e:=h.Rooms.ListCanasta(ctx,viewer);if e!=nil{classicRoomError(w,e);return};writeJSON(w,200,map[string]any{"rooms":v});return}
  p:=strings.Split(strings.TrimPrefix(r.URL.Path,base+"/"),"/")
  if len(p)==3&&p[0]=="rooms"&&uuid.MatchString(p[1])&&p[2]=="ready"{

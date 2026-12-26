@@ -63,7 +63,7 @@ func localAction(section, operation string) bool {
 	case "administration.rename_tenant", "administration.invite", "administration.delegate",
 		"administration.activate", "administration.suspend", "administration.revoke",
 		"facilities.create", "facilities.rename", "plants.create", "plants.transition", "plants.clone", "plants.link", "genetics.register",
-		"environment.register", "environment.revoke", "environment.record", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust",
+		"environment.register", "environment.revoke", "environment.record", "cultivation.record", "harvests.record", "harvests.plan", "harvests.export", "inventory.create", "inventory.adjust", "inventory.transfer",
 		"inventory.export", "advice.review":
 		return true
 	default:
@@ -209,7 +209,11 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			w.Header().Set("Content-Type", "text/csv; charset=utf-8")
-			w.Header().Set("Content-Disposition", "attachment; filename=\"grow-inventory.csv\"")
+			filename := "grow-inventory.csv"
+			if section == "harvests" {
+				filename = "grow-harvest.csv"
+			}
+			w.Header().Set("Content-Disposition", "attachment; filename=\""+filename+"\"")
 			_, _ = w.Write(result.CSV)
 			return
 		}

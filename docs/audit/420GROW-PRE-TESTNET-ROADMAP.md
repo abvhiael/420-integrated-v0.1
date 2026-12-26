@@ -11,7 +11,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R05 | Tenant, membership and facility administration | CLOSED |
 | GROW-R06 | Plant lifecycle, genetics and cultivation records | CLOSED |
 | GROW-R07 | Environmental telemetry and equipment observation | CLOSED |
-| GROW-R08 | Harvest, inventory, traceability and analytics | PROPOSED |
+| GROW-R08 | Harvest, inventory, traceability and analytics | QUALIFIED — INTEGRATION PENDING |
 | GROW-R09 | Dashboard completeness, accessibility and scaling | PROPOSED |
 | GROW-R10 | 420Location, Registry and public discovery | PROPOSED |
 | GROW-R11 | 420AI, 420Compute and private media | PROPOSED |
@@ -105,3 +105,7 @@ Initial run 52021934145 passed 53 Go tests/subtests, vet, backend build, 15 web 
 ## GROW-R07 formal closeout — December 26, 2026
 
 [PR #1840](https://github.com/abvhiael/420-integrated-v0.1/pull/1840) merged at `30c096cc88c01b9b95f56875a256dfb968c15ef7`; verified merge tree exactly matches the 38-path PR head `65a33a5d5bc0f3a417a5b1610df1d3b52aa633fb`. All eight scope checks passed, preserving and skipping 133 existing jobs; no successful application suite repeated and no unrelated application jobs executed. [Permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/9b21c4ccd47790b807bdf94f3625434be81af902/qualification/65a33a5d5bc0f3a417a5b1610df1d3b52aa633fb/grow-r07-pr-closeout) — 9/9 checksum entries independently verified, plus 36/36 original and corrective qualification entries (**45/45 total**). GROW-R07 and the local GROW-AUD-009 finding are CLOSED. GROW-R08 is proposed, not initiated. [Separate real-hardware register](420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md) remains NOT EXECUTED (eight criteria); simulated hardware does not certify a physical device, calibration or deployment. Physical actuation is prohibited. Release remains NO_GO and live provider acceptance remains R16-gated.
+
+## GROW-R08 qualification evidence
+
+Initial run 52026837543 passed 57 Go tests/subtests, vet, backend build, 12 migration assertions, real PostgreSQL harvest/inventory integration, 12 affected dashboard/gateway tests/subtests, 12 JavaScript tests and static build. The backend's final step identified a single gofmt-only test discrepancy; Chromium's initial fixture raced the page refresh. The exact formatting correction and synchronized browser fixture were committed; corrective run 52027116022 passed Chromium without repeating successful backend or client suites. Permanent archives: `06958f2ee48592b0efd1f29b4c40bdb5490e6a0f` (27 entries) and `1f7d96b4600d949d4de62922c98bd3d6f0963721` (8 entries). Local functional acceptance passed; exact-source integration pending. No live deployment or release authorization; release remains NO_GO.

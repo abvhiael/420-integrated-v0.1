@@ -9,9 +9,11 @@ const ACTION_FIELDS=Object.freeze({
  "plants.clone":["facilityId","zoneId","label","parentId"],"plants.link":["id","parentId","kind"],"genetics.register":["label","reason"],
  "environment.register":["facilityId","zoneId","sourceId","label","kind","unit","publicKey","reason","calibratedAt","calibrationDueAt","intervalSeconds"],"environment.revoke":["id"],"environment.record":["facilityId","zoneId","label","kind","unit","amount","occurredAt"],
  "cultivation.record":["facilityId","zoneId","kind","metric","unit","amount","occurredAt","reason"],
- "harvests.record":["facilityId","zoneId","sourceId","amount"],
+ "harvests.record":["facilityId","zoneId","sourceId","amount","occurredAt"],
+ "harvests.plan":["facilityId","zoneId","sourceId","from","to"],"harvests.export":["facilityId","zoneId","from","to"],
  "inventory.create":["facilityId","zoneId","kind","unit","label","amount"],
- "inventory.adjust":["facilityId","zoneId","sourceId","kind","amount","reason"],
+ "inventory.adjust":["facilityId","zoneId","sourceId","kind","amount","reason","parentId"],
+ "inventory.transfer":["facilityId","zoneId","sourceId","destinationFacilityId","destinationZoneId","destinationId","amount","reason"],
  "inventory.export":["facilityId","zoneId","sourceId","jurisdiction"],
  "advice.review":["facilityId","zoneId","sourceId","state","reason"]
 });
@@ -24,7 +26,7 @@ const SELECT_VALUES=Object.freeze({
  "cultivation.record.kind":["NUTRIENT","IRRIGATION","ENVIRONMENT"],
  "cultivation.record.metric":["NUTRIENT_EC","NUTRIENT_PH","NUTRIENT_VOLUME","IRRIGATION_VOLUME","ENV_TEMPERATURE","ENV_HUMIDITY"],
  "cultivation.record.unit":["mS/cm","pH","L","C","%"],
- "inventory.create.kind":["SEED","CLONE","INPUT","MATERIAL","EQUIPMENT","HARVEST"],
+ "inventory.create.kind":["SEED","CLONE","INPUT","MATERIAL","EQUIPMENT"],
  "inventory.create.unit":["each","g","kg","L","mL"],
  "inventory.adjust.kind":["RECEIVE","ADJUST_IN","ISSUE","CONSUME","ADJUST_OUT"],
  "inventory.export.jurisdiction":["GENERIC","CA-SK","CA-AB","CA-NS","CA-ON"],
@@ -115,7 +117,7 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
   const prefix="/v1/private/dashboard/";
   if(typeof path!=="string"||!path.startsWith(prefix))throw Error("Private read denied");
   const url=new URL(path,origin),section=url.pathname.slice(prefix.length);
-  if(url.origin!==origin||url.pathname!==path.split("?")[0]||path.includes("#")||!session.sections.includes(section)||url.search&&!["cultivation","lineage","plant_history","environment","equipment"].includes(section))throw Error("Private read denied");
+  if(url.origin!==origin||url.pathname!==path.split("?")[0]||path.includes("#")||!session.sections.includes(section)||url.search&&!["cultivation","lineage","plant_history","environment","equipment","harvests","inventory"].includes(section))throw Error("Private read denied");
   return request(path);
  };
  return {session,request:read,post,logout};
@@ -139,6 +141,9 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   if(!allowed.length)return;
   const group=doc.createElement("section");group.className="workspace-forms";
   const title=doc.createElement("h3");title.textContent="Authorized workflows";group.append(title);
+  if(section==="harvests"||section==="inventory"){
+   const help=doc.createElement("p");help.textContent=section==="harvests"?"Record observed dry weight from a harvested plant; an origin inventory lot is created atomically. Plans and forecasts are estimates, never stock. Reports are internal and unverified.":"Use exact lot and scope IDs. Harvest stock cannot be manually created or mixed with other origins. A positive harvest correction requires the original adjustment-out event ID (parent ID). Paired transfers are for compatible non-harvest lots.";group.append(help);
+  }
   if(section==="environment"){
    const help=doc.createElement("p");help.textContent="Register a sensor with its public Ed25519 key and declared calibration reference. Source ID is an optional existing equipment ID. Record manual readings separately. Revocation is permanent; key replacement requires a new registration. No commands or physical controls are available.";group.append(help);
   }
@@ -162,7 +167,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
      for(const value of values){const opt=doc.createElement("option");opt.value=value;opt.textContent=value;input.append(opt);}
     }else{
      input=doc.createElement("input");
-     input.type=["amount","revision","intervalSeconds"].includes(field)?"number":["occurredAt","calibratedAt","calibrationDueAt"].includes(field)?"datetime-local":"text";
+     input.type=["amount","revision","intervalSeconds"].includes(field)?"number":["occurredAt","calibratedAt","calibrationDueAt","from","to"].includes(field)?"datetime-local":"text";
      if(field==="amount"){if(section!=="cultivation"&&section!=="environment")input.min="0";input.step="any";}
      if(field==="revision"){input.min="1";input.step="1";}
      if(field==="intervalSeconds"){input.min="10";input.max="3600";input.step="1";}
@@ -170,7 +175,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
      input.maxLength=field==="reason"?1000:field==="subjectId"?180:160;
     }
     input.id=id;input.name=field;
-    input.required=!(field==="reason"&&action!=="environment.register"||field==="sourceId"&&action==="environment.register"||field==="cultivarId"||field==="occurredAt"||field==="parentId"&&section==="facilities"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
+    input.required=!(field==="reason"&&action!=="environment.register"&&section!=="inventory"||field==="parentId"&&section==="inventory"||field==="sourceId"&&action==="environment.register"||field==="cultivarId"||field==="occurredAt"||field==="parentId"&&section==="facilities"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
     wrapper.append(input);form.append(wrapper);
    }
    const button=doc.createElement("button");button.type="submit";
@@ -184,7 +189,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
     const data={operation:action.split(".")[1],requestId:win.crypto?.randomUUID?.()};
     for(const field of fields){
      const value=form.elements.namedItem(field)?.value??"";
-     if(value!=="")data[field]=["amount","revision","intervalSeconds"].includes(field)?Number(value):["occurredAt","calibratedAt","calibrationDueAt"].includes(field)?new Date(value).toISOString():value;
+     if(value!=="")data[field]=["amount","revision","intervalSeconds"].includes(field)?Number(value):["occurredAt","calibratedAt","calibrationDueAt","from","to"].includes(field)?new Date(value).toISOString():value;
     }
     try{
      if(!data.requestId)throw Error("Secure request identifier unavailable");
@@ -195,7 +200,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
      if(result.csv){
       const blob=new Blob([result.csv],{type:"text/csv;charset=utf-8"});
       const href=URL.createObjectURL(blob);
-      const link=doc.createElement("a");link.href=href;link.download="grow-inventory-internal.csv";link.click();
+      const link=doc.createElement("a");link.href=href;link.download=section==="harvests"?"grow-harvest-internal.csv":"grow-inventory-internal.csv";link.click();
       URL.revokeObjectURL(href);
      }
      report("Action accepted. Reloading authorized records…");
@@ -209,18 +214,18 @@ export function boot(doc=globalThis.document,win=globalThis.window){
  }
 
  function historyFilter(section,query){
-  if(!["cultivation","lineage","plant_history","environment","equipment"].includes(section))return;
+  if(!["cultivation","lineage","plant_history","environment","equipment","harvests","inventory"].includes(section))return;
   const group=doc.createElement("section");group.className="workspace-forms";
   const form=doc.createElement("form");form.className="workspace-action";
-  const title=doc.createElement("h3");title.textContent=["cultivation","environment"].includes(section)?"Filter recorded history":section==="equipment"?"Observe equipment by device ID":"Filter by plant ID";form.append(title);
+  const title=doc.createElement("h3");title.textContent=["cultivation","environment"].includes(section)?"Filter recorded history":section==="equipment"?"Observe equipment by device ID":section==="harvests"?"Harvest analytics, production or calendar":section==="inventory"?"Trace inventory lot":"Filter by plant ID";form.append(title);
   const prior=new URLSearchParams(query);
-  const fields=["cultivation","environment"].includes(section)?["facilityId","zoneId","kind","from","to"]:section==="equipment"?["deviceId"]:["plantId"];
+  const fields=["cultivation","environment","harvests"].includes(section)?["facilityId","zoneId","kind","from","to"]:section==="equipment"?["deviceId"]:section==="inventory"?["facilityId","zoneId","lotId"]:["plantId"];
   for(const field of fields){
    const label=doc.createElement("label");label.textContent=field.replace(/([A-Z])/g," $1");
    let input;
    if(field==="kind"){
     input=doc.createElement("select");
-    for(const value of section==="environment"?["temperature","humidity","light","ph","conductivity","water_level"]:["NUTRIENT","IRRIGATION","ENVIRONMENT"]){const option=doc.createElement("option");option.value=value;option.textContent=value;input.append(option);}
+    for(const value of section==="environment"?["temperature","humidity","light","ph","conductivity","water_level"]:section==="harvests"?["analytics","production","calendar"]:["NUTRIENT","IRRIGATION","ENVIRONMENT"]){const option=doc.createElement("option");option.value=value;option.textContent=value;input.append(option);}
    }else{input=doc.createElement("input");input.type=field==="from"||field==="to"?"datetime-local":"text";}
    input.name=field;input.required=true;
    if(prior.has(field)){

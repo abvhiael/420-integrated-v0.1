@@ -144,6 +144,10 @@ func TestInventoryBadUnitsRolesAndValues(t *testing.T) {
 	if err := s.Create(ctx, owner("t", security.Technician), l); !errors.Is(err, ErrDenied) {
 		t.Fatal("technician created lot")
 	}
+	if err := s.Create(ctx, scope, l); !errors.Is(err, ErrInvalid) {
+		t.Fatal("manual harvest origin accepted", err)
+	}
+	l.Kind, l.HarvestID = "INPUT", ""
 	if err := s.Create(ctx, scope, l); err != nil {
 		t.Fatal(err)
 	}

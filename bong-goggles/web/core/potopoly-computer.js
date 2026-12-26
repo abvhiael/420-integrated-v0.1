@@ -3,6 +3,7 @@ import {newGame,restoreGame,applyCommand} from './potopoly-engine.js';
 import {actingSeat,publicBotView,createPotopolyPolicy,DIFFICULTIES} from './potopoly-bot.js';
 export function createComputerDriver(levels,rollDice){
  if(!Array.isArray(levels)||levels.length<2||levels.length>6||levels.some(x=>x!==null&&!DIFFICULTIES.includes(x))||typeof rollDice!=='function')throw Error('COMPUTER_CONFIG');
+ levels=[...levels];
  let matchId=null,policies=[],lastSeq=-1;
  const reset=id=>{matchId=id;policies=levels.map(x=>x===null?null:createPotopolyPolicy(x));lastSeq=-1;};
  function step(snapshot){

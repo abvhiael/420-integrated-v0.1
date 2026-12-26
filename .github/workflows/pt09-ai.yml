@@ -1,0 +1,140 @@
+name: PT-09 Potopoly computer gameplay qualification
+on:
+  push:
+    branches: [implementation/pt-09-ai]
+    paths: ['.github/workflows/pt09-ai.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt09-ai
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /bong-goggles/web/core/potopoly-*.js
+            /bong-goggles/web/core/potopoly-*.json
+            /bong-goggles/web/package.json
+            /bong-goggles/web/scripts/qualify-web.mjs
+            /bong-goggles/web/scripts/qualify-pt09-endurance.mjs
+            /bong-goggles/web/test/potopoly-bot.test.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact scope and unchanged prior authorities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt09"
+          git rev-parse HEAD > "$RUNNER_TEMP/pt09/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY' | tee "$RUNNER_TEMP/pt09/SCOPE.json"
+          import json,subprocess
+          from pathlib import Path
+          base='58a5343fa088e74c7e3711000478352c2c19a17a'
+          changed=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
+          allowed={'.github/workflows/bong-goggles-web.yml','.github/workflows/pt09-ai.yml','bong-goggles/web/core/potopoly-bot.js','bong-goggles/web/core/potopoly-computer.js','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/scripts/qualify-pt09-endurance.mjs','bong-goggles/web/test/potopoly-bot.test.js'}
+          assert changed==allowed,(changed,allowed)
+          for p in ['potopoly-engine.js','potopoly-rules.json','potopoly-cards.json','potopoly-dice.js','potopoly-currency.js','potopoly-currency-preview.js','potopoly-board.js','potopoly-board-preview.js','potopoly-table.js','potopoly-art.js']:
+              name='bong-goggles/web/core/'+p
+              assert Path(name).read_bytes()==subprocess.check_output(['git','show',base+':'+name]),name
+          for path,cap in [('core/potopoly-bot.js',16384),('core/potopoly-computer.js',4096)]:
+              assert 0<Path('bong-goggles/web/'+path).stat().st_size<=cap,path
+          print(json.dumps({'status':'PASS','base':base,'changed':sorted(changed),'priorAuthoritiesUnchanged':True,'browserUnchanged':True,'nodeOnly':True},indent=2))
+          PY
+          for f in bong-goggles/web/core/potopoly-{bot,computer}.js bong-goggles/web/scripts/qualify-pt09-endurance.mjs; do node --check "$f"; done
+          sha256sum bong-goggles/web/core/potopoly-{bot.js,computer.js,engine.js,rules.json,cards.json,dice.js,currency.js,currency-preview.js,board.js,board-preview.js,table.js,art.js} bong-goggles/web/test/potopoly-bot.test.js bong-goggles/web/scripts/{qualify-pt09-endurance.mjs,qualify-web.mjs} > "$RUNNER_TEMP/pt09/SOURCE-CHECKSUMS"
+      - name: Qualify three policies and information boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test bong-goggles/web/test/potopoly-bot.test.js 2>&1 | tee "$RUNNER_TEMP/pt09/policy.log"
+      - name: Qualify computer-only endurance and legal victory
+        shell: bash
+        run: |
+          set -euo pipefail
+          PT09_EVIDENCE="$RUNNER_TEMP/pt09" node bong-goggles/web/scripts/qualify-pt09-endurance.mjs 2>&1 | tee "$RUNNER_TEMP/pt09/endurance.log"
+          sha256sum -c "$RUNNER_TEMP/pt09/SOURCE-CHECKSUMS"
+      - name: Seal evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/pt09"
+          cd "$RUNNER_TEMP/pt09"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: pt09-ai-${{ github.sha }}
+          path: ${{ runner.temp }}/pt09/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/pt09
+          sparse-checkout-cone-mode: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt09-ai-${{ github.sha }}
+          path: ${{ runner.temp }}/pt09-readback
+      - name: Permanently archive and verify qualification evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-09-ai
+          src="$RUNNER_TEMP/pt09-readback"
+          dest="qualification/pt09/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-09 archive qualification run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt09-permanent"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt09-permanent"
+          (cd "$RUNNER_TEMP/pt09-permanent/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          printf 'PT-09 permanent readback: %s\n' "$archived"

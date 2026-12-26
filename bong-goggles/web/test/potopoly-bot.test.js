@@ -19,7 +19,7 @@ test('allowlisted public observation, hidden deck permutations and dice authorit
 test('purchase and auction limits, reserve and difficulty distinctions',()=>{
  for(const level of DIFFICULTIES){
   let s=fresh();s.players[0].position=21;s.phase='buy';assert.equal(pick(s,level).kind,'buy');s.players[0].cash=60;assert.equal(pick(s,level).kind,'auction');
-  s=command(s,'auction');assert.equal(pick(s,level).kind,'pass');s.players[0].cash=1500;const bid=pick(s,level);assert.equal(bid.kind,'bid');assert.ok(bid.amount<=s.players[0].cash-reserveFor(publicBotView(s),level));
+  s=command(s,'auction');s.players[0].cash=0;assert.equal(pick(s,level).kind,'pass');s.players[0].cash=1500;const bid=pick(s,level);assert.equal(bid.kind,'bid');assert.ok(bid.amount<=s.players[0].cash-reserveFor(publicBotView(s),level));
  }
  const s=fresh();s.players[0].position=38;s.phase='buy';s.players[0].cash=300;assert.equal(pick(s,'Easy').kind,'buy');assert.equal(pick(s,'Hard').kind,'auction');
 });

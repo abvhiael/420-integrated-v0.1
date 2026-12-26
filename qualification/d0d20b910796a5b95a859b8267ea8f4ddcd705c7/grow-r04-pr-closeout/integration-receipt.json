@@ -1,0 +1,29 @@
+{
+  "pull_request": 1834,
+  "head": "d0d20b910796a5b95a859b8267ea8f4ddcd705c7",
+  "base": "c082540e5a0bb1dab7968b3f8ccbaf5b7e66da13",
+  "qualified_source": "82720902d7bfb0356d4df9da5e9e92a48640595e",
+  "qualification_run": 52011599475,
+  "qualification_archive": "c3314ccd5ab27cfb2bfb8ac54f15467cec83b3ea",
+  "independently_verified_qualification_entries": 36,
+  "scope_checks_passed": 7,
+  "existing_jobs_skipped": 106,
+  "concurrent_disjoint_paths": 47,
+  "failed_scope_attempts": [
+    52012150858,
+    52012150821,
+    52012150844,
+    52012150607,
+    52012150692,
+    52012150915,
+    52012150815
+  ],
+  "failed_scope_attempt_reason": "Incorrect expected manifest count; corrected from 29 to 30 final entries, no application jobs executed",
+  "merge_eligibility": {
+    "mergeable": true,
+    "required_status_checks": [],
+    "active_rulesets": 0,
+    "branch_protected": false
+  },
+  "release": "NO_GO"
+}

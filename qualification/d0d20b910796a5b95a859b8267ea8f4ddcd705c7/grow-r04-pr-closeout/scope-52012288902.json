@@ -1,0 +1,48 @@
+{
+  "workflow_run_id": 52012288902,
+  "job_id": 160817233218,
+  "conclusion": "success",
+  "skipped_jobs": 20,
+  "scope": {
+    "scope": "PASS",
+    "head": "d0d20b910796a5b95a859b8267ea8f4ddcd705c7",
+    "base": "c082540e5a0bb1dab7968b3f8ccbaf5b7e66da13",
+    "qualified_source": "82720902d7bfb0356d4df9da5e9e92a48640595e",
+    "archive": "c3314ccd5ab27cfb2bfb8ac54f15467cec83b3ea",
+    "manifest_entries_verified": 36,
+    "exact_paths": [
+      ".github/workflows/420grow-fast.yml",
+      ".github/workflows/420grow-r04-closeout-scope.yml",
+      ".github/workflows/420grow-r04-database.yml",
+      ".github/workflows/420grow-v2-fast.yml",
+      ".github/workflows/420indexer.yml",
+      ".github/workflows/docs-qualify.yml",
+      ".github/workflows/explorer-exp-2-1.yml",
+      ".github/workflows/resource-8a8-capacity-manifest.yml",
+      ".github/workflows/resource-protocol-audit.yml",
+      "docs/audit/420GROW-ACCEPTANCE-REGISTER.json",
+      "docs/audit/420GROW-PRE-TESTNET-ROADMAP.md",
+      "docs/audit/420GROW-R04-DATABASE-ISOLATION.md",
+      "grow/cmd/private-server/main.go",
+      "grow/storage/migrations/0015_database_isolation.up.sql",
+      "grow/storage/runtime-grants.sql",
+      "grow/storage/runtime.go",
+      "grow/storage/runtime_integration_test.go",
+      "grow/storage/test/r04-fixture.sql",
+      "grow/storage/test/r04-migration.py",
+      "scripts/grow-database/verify-closeout.py",
+      "scripts/grow-v2-migrate.py"
+    ],
+    "unchanged_executable_jobs": 106,
+    "workflow_owners": [
+      ".github/workflows/resource-protocol-audit.yml",
+      ".github/workflows/resource-8a8-capacity-manifest.yml",
+      ".github/workflows/docs-qualify.yml",
+      ".github/workflows/420indexer.yml",
+      ".github/workflows/explorer-exp-2-1.yml",
+      ".github/workflows/420grow-fast.yml",
+      ".github/workflows/420grow-v2-fast.yml"
+    ],
+    "concurrent_disjoint_paths": 47
+  }
+}

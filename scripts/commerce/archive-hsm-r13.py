@@ -19,9 +19,10 @@ for entry in v.SPECS:
     members=v.verify_zip(entry);dump(d/'member-sha256.json',members)
     records.append(dict(name=key,run=v.RUNS[label][0],job=jid,artifact=aid,sha256=digest,qualified_sha=v.RUNS[label][1],conclusion=status,member_count=len(members)))
 with __import__('zipfile').ZipFile(root/'supply-corrective/original.zip') as z:
-    wallet_tests=v.passed(z.read('wallet-security.log').decode())
     secret=json.loads(z.read('secret-disposition.json'))
-receipt=dict(qualified_sha=v.ORIGINAL,supply_chain_sha=v.CANDIDATE,adversarial_tests=52,wallet_tests=wallet_tests,unresolved_secret_findings=secret['unresolved_findings'],reviewed_false_positives=len(secret['accepted_false_positives']),records=records,archive_run=int(os.environ['GITHUB_RUN_ID']),scope='Retained original adversarial result, retained both failed supply attempts and corrective evidence; no application tests during archive.')
+with __import__('zipfile').ZipFile(root/'supply-second-corrective/original.zip') as z:
+    wallet_tests=v.passed(z.read('wallet-security.log').decode(),37)
+receipt=dict(qualified_sha=v.ORIGINAL,supply_chain_sha=v.CANDIDATE,adversarial_tests=52,wallet_tests=wallet_tests,unresolved_secret_findings=secret['unresolved_findings'],reviewed_false_positives=len(secret['accepted_false_positives']),records=records,archive_run=int(os.environ['GITHUB_RUN_ID']),scope='Retained original adversarial result, retained all three failed supply attempts and corrective evidence; no application tests during archive.')
 dump(root/'CI-ACCOUNTABILITY.json',receipt)
 planned=['docs/commerce/HSM-ACCEPTANCE.json','docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md','scripts/commerce/hsm-r13-scope-owners.json','scripts/commerce/verify-hsm-r13-closeout.py','.github/workflows/hsm-r13-closeout-scope.yml',str(root/'ci-impact.json'),str(root/'SHA256SUMS')]+[str(p) for p in root.rglob('*') if p.is_file()]
 put(root/'ci-impact.json',subprocess.check_output(['python3','commerce/qualification/hsm-r13-ci-impact.py',*planned]))

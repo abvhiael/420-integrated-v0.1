@@ -332,10 +332,10 @@ func TestR03RealGatewayTLSRoleAndRevocationMatrix(t *testing.T) {
 				t.Fatal("tenant identity projection mismatch")
 			}
 			wantActionSet := map[string][]string{
-				"OWNER": {"facilities.create", "facilities.rename", "plants.create", "plants.transition", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust", "inventory.export", "advice.review"},
-				"MANAGER": {"facilities.create", "facilities.rename", "plants.create", "plants.transition", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust", "inventory.export", "advice.review"},
+				"OWNER":      {"facilities.create", "facilities.rename", "plants.create", "plants.transition", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust", "inventory.export", "advice.review"},
+				"MANAGER":    {"facilities.create", "facilities.rename", "plants.create", "plants.transition", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust", "inventory.export", "advice.review"},
 				"TECHNICIAN": {"plants.create", "plants.transition", "cultivation.record", "harvests.record", "advice.review"},
-				"REVIEWER": {"inventory.export"},
+				"REVIEWER":   {"inventory.export"},
 				"MAINTAINER": {},
 			}[m.role]
 			wantActions := len(wantActionSet)

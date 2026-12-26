@@ -43,6 +43,7 @@ func databaseURL(raw string) (string, error) {
 	}
 	return raw, nil
 }
+
 const growHost = "grow.420integrated.org"
 
 func confidentialSecret(name string) []byte {

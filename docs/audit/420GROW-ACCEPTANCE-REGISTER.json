@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–GROW-R05 closed; GROW-R06 assigned; subsequent milestones proposed pending implementation authorization",
+  "scope_authorization": "GROW-R01–GROW-R07 closed; GROW-R08 proposed, not initiated; subsequent milestones proposed pending authorization",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -543,7 +543,117 @@
     {
       "id": "GROW-R07",
       "title": "Environmental telemetry and equipment observation",
-      "status": "PROPOSED"
+      "status": "CLOSED",
+      "qualification_status": "PASS",
+      "qualified_sha": "6a684fda5491444da2887d5eeba5c127d6141d14",
+      "qualified_on": "2026-12-26",
+      "qualification_run": 52022221835,
+      "initial_qualification_sha": "ab52b1f5bfc0747bf6208d6371328f9b26f1d659",
+      "initial_qualification_run": 52021934145,
+      "corrective_sha": "31026fe2a634b98032d1b96017abe0109fd3df8e",
+      "qualification": {
+        "migration_assertions_passed": 10,
+        "go_unit_tests_and_subtests_passed": 53,
+        "simulated_device_integration_tests_passed": 1,
+        "dashboard_gateway_tests_and_subtests_passed": 12,
+        "web_tests_passed": 15,
+        "chromium": "PASS",
+        "format_equivalence": "PASS",
+        "physical_actuation": "PROHIBITED",
+        "real_hardware": "NOT_EXECUTED_SEPARATE_REGISTER"
+      },
+      "evidence": {
+        "initial_archive": "de7cb4e570479d142396ebe702a2bab4cfdeeefc",
+        "initial_entries": 21,
+        "corrective_archive": "862d606e84b980981eb6848379f24687d47f197d",
+        "corrective_entries": 15,
+        "manifest_entries_verified": 45,
+        "qualification_manifest_entries_verified": 36,
+        "pr_manifest_entries_verified": 9,
+        "pr_archive_commit": "9b21c4ccd47790b807bdf94f3625434be81af902",
+        "pr_archive_path": "qualification/65a33a5d5bc0f3a417a5b1610df1d3b52aa633fb/grow-r07-pr-closeout",
+        "pr_manifest_sha256": "8d3d1e141913e6b7db696e04e34fd811a133ed6f68c36ad3bd7ff07f9b7a6f24"
+      },
+      "integration": "MERGED_AND_CLOSED",
+      "release": "NO_GO",
+      "ci": {
+        "initial_failure": "missing zone ID in legacy migration fixture",
+        "corrective_failure": "four gofmt-only differences",
+        "successful_application_suites_repeated": 0,
+        "unrelated_workflow_runs": 0
+      },
+      "closed_on": "2026-12-26",
+      "merge_sha": "30c096cc88c01b9b95f56875a256dfb968c15ef7",
+      "pull_request": 1840,
+      "manifest_entries_verified": 45,
+      "original_manifest_entries_verified": 36,
+      "pr_manifest_entries_verified": 9,
+      "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_GROW_R16_REQUIRED",
+      "hardware_acceptance": "NOT_EXECUTED",
+      "hardware_register": "docs/audit/420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md",
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-26",
+        "pull_request": 1840,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1840",
+        "merge_sha": "30c096cc88c01b9b95f56875a256dfb968c15ef7",
+        "merged_at": "2026-12-26T23:10:25Z",
+        "exact_pr_head": "65a33a5d5bc0f3a417a5b1610df1d3b52aa633fb",
+        "qualification_base": "c9ac8d6671537c9aad1a38f7d488d571978e5b91",
+        "integration_base": "c9ac8d6671537c9aad1a38f7d488d571978e5b91",
+        "qualified_source": "6a684fda5491444da2887d5eeba5c127d6141d14",
+        "qualification_run": 52022221835,
+        "merged_tree": "7774abceee9aecb58cb1fd01ec8d8b73c4f56670",
+        "merge_tree_matches_pr_head": true,
+        "concurrent_reconciliation": {
+          "paths": 0,
+          "overlapping_pr_paths": 0,
+          "qualified_dependency_changes": 0,
+          "tree_mismatches": 0
+        },
+        "ci": {
+          "exact_pr_changed_paths": 38,
+          "workflow_owners": 8,
+          "scope_jobs_passed": 8,
+          "existing_job_bodies_preserved": 133,
+          "existing_jobs_skipped": 133,
+          "successful_application_suites_repeated": 0,
+          "unrelated_application_workflows_executed": 0,
+          "manual_dispatches": 0,
+          "pr_runs": [
+            52022692296,
+            52022692539,
+            52022692397,
+            52022692594,
+            52022692447,
+            52022692631,
+            52022692642,
+            52022692666
+          ]
+        },
+        "merge_requirements": {
+          "protected": false,
+          "required_status_checks": 0,
+          "active_rulesets": 0,
+          "mergeable": true,
+          "external_disposition": "Legacy combined status pending with zero status entries; no enforced checks or active ruleset; all eight exact-source GitHub Actions scope runs successful. No live deployment claim."
+        },
+        "evidence": {
+          "original_manifest_entries_verified": 36,
+          "pr_manifest_entries_verified": 9,
+          "total_manifest_entries_verified": 45,
+          "pr_archive_commit": "9b21c4ccd47790b807bdf94f3625434be81af902",
+          "pr_archive_path": "qualification/65a33a5d5bc0f3a417a5b1610df1d3b52aa633fb/grow-r07-pr-closeout",
+          "pr_manifest_sha256": "8d3d1e141913e6b7db696e04e34fd811a133ed6f68c36ad3bd7ff07f9b7a6f24"
+        },
+        "real_hardware": {
+          "status": "NOT_EXECUTED",
+          "criteria": 8,
+          "register": "docs/audit/420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md",
+          "actuation": "PROHIBITED"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R08",
@@ -693,7 +803,8 @@
       "remediation": [
         "GROW-R07"
       ],
-      "status": "OPEN"
+      "status": "CLOSED",
+      "disposition": "LOCAL_OBSERVATION_PIPELINE_SIMULATED_HARDWARE_QUALIFIED_MERGED_AND_CLOSED; separate physical hardware acceptance NOT_EXECUTED, no actuation"
     },
     {
       "id": "GROW-AUD-010",

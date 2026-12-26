@@ -1,0 +1,42 @@
+{
+  "status": "qualified-closure-effective-on-verified-main-merge",
+  "qualifiedSource": "fe76bc8511935568f4b450901b661bb7de5943df",
+  "originalBase": "c9ac8d6671537c9aad1a38f7d488d571978e5b91",
+  "baseline": "482d3d7d50a00c79fc2dae8fa3612a25b71e7bf8",
+  "run": 52021276647,
+  "artifact": 17940714312,
+  "qualifiedPins": {
+    ".github/workflows/ca07-responsive.yml": "ec98b8b0c7b7aa046eb468bfaaefcb61257a39ac",
+    "bong-goggles/web/core/canasta-accessibility.js": "f783f20974bfc036d66b8e6e52b547cd31b37f12",
+    "bong-goggles/web/core/canasta-online.css": "2b556d08eb6582aeec8cbee8fdc57a769951c0b5",
+    "bong-goggles/web/core/canasta-online.html": "d2dfde44d77d595511db4b228b34516bf1589d35",
+    "bong-goggles/web/core/canasta-online.js": "c9092a2bb8e7c30554ec72c41637ea443af0e9b6",
+    "bong-goggles/web/core/canasta-table.css": "f000df2fc0613418f184d781cbf5632b57354a06",
+    "bong-goggles/web/core/canasta-table.html": "034b12d56e5205cc244f13f505b2b8194640c489",
+    "bong-goggles/web/core/canasta-table.js": "5afa62e3cbb0001046d2c3c1fb8c829ab224d9c3",
+    "bong-goggles/web/scripts/qualify-ca07-browser.mjs": "33e4013be6b957142ef565a3be0addf9c1e3275f",
+    "bong-goggles/web/scripts/qualify-ca07-online.mjs": "86f51d0bbefa43b3465b9e51cf866677084bb9b4",
+    "bong-goggles/web/scripts/qualify-web.mjs": "f0631009b693a772b06a644a14fb48ce9748eb48",
+    "services/bong-goggles-account-social/ca07_browser_integration_test.go": "04c980b177e64ba98cf5639c3c71e98e121f9339"
+  },
+  "archiveBlob": "04c2634ddf596ecfb1454f319dcc842fafba5cd8",
+  "archiveSha256": "4321ae76c893237a4d981a22697544aa8d1f7533bdfee26eb405393d9a838ad8",
+  "allowedAdditionalPaths": [
+    ".github/workflows/bong-goggles-web.yml",
+    ".github/workflows/ccc-account-multiplayer.yml",
+    "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+    "docs/BONG-GOGGLES-ROADMAP.md",
+    ".github/workflows/ca07-closeout-scope.yml",
+    "docs/games/classics/CA-07-RESPONSIVE.md",
+    "qualification/ca07/INTEGRATION.json",
+    "qualification/ca07/run-52021276647/SHA256SUMS",
+    "qualification/ca07/run-52021276647/SOURCE",
+    "qualification/ca07/run-52021276647/ZIP-SHA256SUMS",
+    "qualification/ca07/run-52021276647/RECEIPT.json",
+    "qualification/ca07/run-52021276647/original.zip"
+  ],
+  "concurrentPaths": 41,
+  "overlappingPaths": 0,
+  "ciDisposition": "exact-source scope guard; dedicated CA-07 branch exclusions; evidence-only integration [skip ci] [CF-Pages-Skip]; no protection changes; unrelated general web failure retained",
+  "productionActivation": false
+}

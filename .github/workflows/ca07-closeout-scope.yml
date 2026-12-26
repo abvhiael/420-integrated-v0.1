@@ -1,0 +1,64 @@
+name: CA-07 exact-source closeout scope
+on:
+  workflow_call:
+    outputs:
+      isolated:
+        description: Exact passing CA-07 source and archive only
+        value: ${{ jobs.verify.outputs.isolated }}
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      isolated: ${{ steps.scope.outputs.isolated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check exact qualified source and immutable archive
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, hashlib, json, zipfile, io
+          def git(*args):
+              return subprocess.check_output(['git',*args])
+          pins=json.loads('{".github/workflows/ca07-responsive.yml":"ec98b8b0c7b7aa046eb468bfaaefcb61257a39ac","bong-goggles/web/core/canasta-accessibility.js":"f783f20974bfc036d66b8e6e52b547cd31b37f12","bong-goggles/web/core/canasta-online.css":"2b556d08eb6582aeec8cbee8fdc57a769951c0b5","bong-goggles/web/core/canasta-online.html":"d2dfde44d77d595511db4b228b34516bf1589d35","bong-goggles/web/core/canasta-online.js":"c9092a2bb8e7c30554ec72c41637ea443af0e9b6","bong-goggles/web/core/canasta-table.css":"f000df2fc0613418f184d781cbf5632b57354a06","bong-goggles/web/core/canasta-table.html":"034b12d56e5205cc244f13f505b2b8194640c489","bong-goggles/web/core/canasta-table.js":"5afa62e3cbb0001046d2c3c1fb8c829ab224d9c3","bong-goggles/web/scripts/qualify-ca07-browser.mjs":"33e4013be6b957142ef565a3be0addf9c1e3275f","bong-goggles/web/scripts/qualify-ca07-online.mjs":"86f51d0bbefa43b3465b9e51cf866677084bb9b4","bong-goggles/web/scripts/qualify-web.mjs":"f0631009b693a772b06a644a14fb48ce9748eb48","services/bong-goggles-account-social/ca07_browser_integration_test.go":"04c980b177e64ba98cf5639c3c71e98e121f9339"}')
+          expected=set(pins)|set(json.loads('[".github/workflows/bong-goggles-web.yml",".github/workflows/ccc-account-multiplayer.yml","docs/BONG-GOGGLES-CLASSICS-ROADMAP.md","docs/BONG-GOGGLES-ROADMAP.md",".github/workflows/ca07-closeout-scope.yml","docs/games/classics/CA-07-RESPONSIVE.md","qualification/ca07/INTEGRATION.json","qualification/ca07/run-52021276647/SHA256SUMS","qualification/ca07/run-52021276647/SOURCE","qualification/ca07/run-52021276647/ZIP-SHA256SUMS","qualification/ca07/run-52021276647/RECEIPT.json","qualification/ca07/run-52021276647/original.zip"]'))
+          isolated=False
+          if os.environ['EVENT']=='pull_request' and os.environ['BRANCH']=='implementation/ca-07-responsive' and os.environ['BASE']=='482d3d7d50a00c79fc2dae8fa3612a25b71e7bf8':
+              try:
+                  actual=set(git('diff','--no-renames','--name-only',os.environ['BASE'],'HEAD').decode().splitlines())
+                  assert actual==expected,(actual-expected,expected-actual)
+                  for p,h in pins.items():
+                      assert git('rev-parse','HEAD:'+p).decode().strip()==h,p
+                  z=git('show','HEAD:qualification/ca07/run-52021276647/original.zip')
+                  assert hashlib.sha256(z).hexdigest()=='4321ae76c893237a4d981a22697544aa8d1f7533bdfee26eb405393d9a838ad8'
+                  with zipfile.ZipFile(io.BytesIO(z)) as archive:
+                      members=archive.read('SHA256SUMS')
+                      assert members==git('show','HEAD:qualification/ca07/run-52021276647/SHA256SUMS')
+                      assert archive.read('SOURCE').decode().strip()=='fe76bc8511935568f4b450901b661bb7de5943df'
+                      seen=set()
+                      for line in members.decode().splitlines():
+                          digest,name=line.split(maxsplit=1)
+                          name=name.removeprefix('./')
+                          assert hashlib.sha256(archive.read(name)).hexdigest()==digest,name
+                          seen.add(name)
+                      assert len(seen)==13 and seen==set(archive.namelist())-{'SHA256SUMS'}
+                      for line in archive.read('SOURCE-CHECKSUMS').decode().splitlines():
+                          digest,name=line.split(maxsplit=1)
+                          assert hashlib.sha256(git('show','HEAD:'+name.removeprefix('./'))).hexdigest()==digest,name
+                  isolated=True
+              except (AssertionError,ValueError,KeyError,subprocess.CalledProcessError,zipfile.BadZipFile) as e:
+                  print('Not exact CA-07 scope; retain ordinary CI:',e)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write('isolated='+str(isolated).lower()+'\n')
+          print('CA07 exact retained qualification:',isolated)
+          PY

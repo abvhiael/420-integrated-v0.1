@@ -8,7 +8,9 @@ import (
 	"time"
 
 	"github.com/420integrated/420-integrated/grow/cultivation"
+	"github.com/420integrated/420-integrated/grow/equipment"
 	"github.com/420integrated/420-integrated/grow/security"
+	"github.com/420integrated/420-integrated/grow/telemetry"
 )
 
 // SQLReader is an app-private read projection. Database permissions must be the
@@ -62,9 +64,25 @@ func sectionQuery(section string) (string, error) {
  AND ($4='' OR p.plant_id=NULLIF($4,'')::uuid)
  ORDER BY e.occurred_at DESC,e.event_id LIMIT 100`, nil
 	case "environment":
-		return "SELECT observation_id::text,kind,reading::text||' '||unit||' at '||measured_at::text,source FROM grow_private.observations" + where + " ORDER BY measured_at DESC,observation_id LIMIT 100", nil
+		return `SELECT id,title,summary,state FROM (
+ SELECT 'sensor:'||sensor_id::text id,label title,'Sensor ID: '||sensor_id::text||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text||' | Equipment: '||coalesce(equipment_id::text,'None')||' | Metric: '||kind||' ('||unit||') | Declared calibration: '||calibration_reference||' | Due UTC: '||to_char(calibration_due_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"')||' | Interval seconds: '||expected_interval_seconds::text||' | Last received UTC: '||coalesce(to_char(last_received_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"'),'Never') summary,
+ CASE WHEN revoked_at IS NOT NULL THEN 'REVOKED' WHEN calibration_due_at<=clock_timestamp() THEN 'CALIBRATION_EXPIRED'
+ WHEN last_received_at IS NULL THEN 'NO_OBSERVATION' WHEN last_received_at<clock_timestamp()-make_interval(secs=>3*expected_interval_seconds)
+ OR last_measured_at<clock_timestamp()-make_interval(secs=>3*expected_interval_seconds) THEN 'DISCONNECTED' ELSE 'OBSERVATION_FRESH' END state,
+ 0 priority,registered_at stamp FROM grow_private.sensor_registry` + where + `
+ UNION ALL
+ SELECT observation_id::text,kind,reading::text||' '||unit||' | Sensor: '||sensor_id||' | Measured UTC: '||to_char(measured_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')||' | Recorded UTC: '||to_char(recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')||' | Calibration: '||coalesce(calibration_reference,'Unverified')||' | Actor: '||coalesce(actor_subject,'Not recorded'),CASE WHEN registered_sensor_id IS NOT NULL THEN 'SIGNED_OBSERVATION' ELSE 'UNVERIFIED_OBSERVATION' END,1,measured_at
+ FROM grow_private.observations` + where + `
+ ) records ORDER BY priority,stamp DESC,id LIMIT 100`, nil
 	case "equipment":
-		return "SELECT device_id::text,device_type,'Monitored equipment; physical override required','REGISTERED' FROM grow_private.equipment" + where + " ORDER BY device_id LIMIT 100", nil
+		return `SELECT e.device_id::text,e.device_type,'Device ID: '||e.device_id::text||' | Facility: '||e.facility_id::text||' | Zone: '||e.zone_id::text||' | Read-only observation; no physical control'||
+ CASE WHEN s.last_received_at IS NULL THEN '' ELSE ' | Last received UTC: '||to_char(s.last_received_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"') END,
+ CASE WHEN s.sensor_id IS NULL THEN 'NO_REGISTERED_SENSOR' WHEN s.calibration_due_at<=clock_timestamp() THEN 'CALIBRATION_EXPIRED'
+ WHEN s.last_received_at IS NULL THEN 'NO_OBSERVATION' WHEN s.last_received_at<clock_timestamp()-make_interval(secs=>3*s.expected_interval_seconds)
+ OR s.last_measured_at<clock_timestamp()-make_interval(secs=>3*s.expected_interval_seconds) THEN 'DISCONNECTED' ELSE 'OBSERVATION_FRESH' END
+ FROM grow_private.equipment e LEFT JOIN grow_private.sensor_registry s ON s.tenant_id=e.tenant_id AND s.equipment_id=e.device_id AND s.revoked_at IS NULL
+ WHERE e.tenant_id=$1::uuid AND ($2='' OR e.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR e.zone_id=NULLIF($3,'')::uuid)
+ ORDER BY e.device_id LIMIT 100`, nil
 	case "cultivation":
 		return "SELECT event_id::text,metric,amount::text||' '||unit||' | Occurred UTC: '||to_char(occurred_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')||' | Recorded UTC: '||to_char(recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text||' | Actor: '||actor_subject||' | Source: '||source,kind,notes FROM grow_private.cultivation_events" + where + " ORDER BY occurred_at DESC,event_id LIMIT 100", nil
 	case "harvests":
@@ -118,6 +136,53 @@ WHERE tenant_id=$1::uuid AND subject_id=$2 AND state='ACTIVE'`, session.TenantID
 		security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)},
 		security.Resource{TenantID: session.TenantID, FacilityID: facility, ZoneID: zone}, action) {
 		return nil, errors.New("dashboard membership denied")
+	}
+	if section == "equipment" && r.URL.RawQuery != "" {
+		q := r.URL.Query()
+		if len(q) != 1 || len(q["deviceId"]) != 1 || !tenantUUID.MatchString(q.Get("deviceId")) {
+			return nil, errors.New("invalid device query")
+		}
+		if err = tx.Commit(); err != nil {
+			return nil, err
+		}
+		svc := equipment.Service{Store: equipment.SQLStore{DB: s.DB}, Adapter: equipment.ObservationAdapter{DB: s.DB}}
+		o, err := svc.Monitor(r.Context(), equipment.Scope{TenantID: session.TenantID,
+			Principal: security.Principal{SubjectID: session.SubjectID, Authenticated: true},
+			Grant:     security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}}, q.Get("deviceId"))
+		if err != nil {
+			return nil, err
+		}
+		return []Item{{ID: o.DeviceID, TenantID: session.TenantID, Title: o.Kind, State: "OBSERVATION_FRESH",
+			Summary: fmt.Sprintf("%g %s | Measured UTC: %s | Authenticated observation only", o.Value, o.Unit, o.At.Format(time.RFC3339Nano))}}, nil
+	}
+	if section == "environment" && r.URL.RawQuery != "" {
+		q := r.URL.Query()
+		for key, values := range q {
+			if (key != "facilityId" && key != "zoneId" && key != "kind" && key != "from" && key != "to") || len(values) != 1 {
+				return nil, errors.New("invalid observation history query")
+			}
+		}
+		from, e1 := time.Parse(time.RFC3339Nano, q.Get("from"))
+		to, e2 := time.Parse(time.RFC3339Nano, q.Get("to"))
+		if e1 != nil || e2 != nil || !tenantUUID.MatchString(q.Get("facilityId")) || !tenantUUID.MatchString(q.Get("zoneId")) {
+			return nil, errors.New("invalid observation history interval")
+		}
+		if err = tx.Commit(); err != nil {
+			return nil, err
+		}
+		records, err := telemetry.New(telemetry.SQLStore{DB: s.DB}).History(r.Context(), telemetry.Scope{TenantID: session.TenantID,
+			Principal:  security.Principal{SubjectID: session.SubjectID, Authenticated: true},
+			Membership: security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}},
+			q.Get("facilityId"), q.Get("zoneId"), q.Get("kind"), from, to, 500)
+		if err != nil {
+			return nil, err
+		}
+		items := make([]Item, 0, len(records))
+		for _, record := range records {
+			items = append(items, Item{ID: record.ObservationID, TenantID: record.TenantID, Title: record.Kind, State: record.Source,
+				Summary: fmt.Sprintf("%g %s | Measured UTC: %s | Recorded UTC: %s | Sensor: %s | Actor: %s", record.Value, record.Unit, record.MeasuredAt.Format(time.RFC3339Nano), record.RecordedAt.Format(time.RFC3339Nano), record.SensorID, record.Actor)})
+		}
+		return items, nil
 	}
 	if section == "cultivation" && r.URL.RawQuery != "" {
 		q := r.URL.Query()

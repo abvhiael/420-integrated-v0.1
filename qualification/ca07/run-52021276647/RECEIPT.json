@@ -1,0 +1,40 @@
+{
+  "run": 52021276647,
+  "artifact": 17940714312,
+  "qualifiedSource": "fe76bc8511935568f4b450901b661bb7de5943df",
+  "qualificationBaseline": "c9ac8d6671537c9aad1a38f7d488d571978e5b91",
+  "reconciledMain": "482d3d7d50a00c79fc2dae8fa3612a25b71e7bf8",
+  "zipSha256": "4321ae76c893237a4d981a22697544aa8d1f7533bdfee26eb405393d9a838ad8",
+  "zipGitBlob": "04c2634ddf596ecfb1454f319dcc842fafba5cd8",
+  "zipBytes": 8784,
+  "independentlyVerifiedMembers": 13,
+  "independentDigestComparisons": 14,
+  "qualifiedSourcePins": 12,
+  "chromiumScenarios": 8,
+  "firefoxScenarios": 1,
+  "webkitScenarios": 1,
+  "authenticatedChromium": "pass",
+  "matches": 3,
+  "commands": 135,
+  "largeHandCards": 55,
+  "publicationFiles": 2126,
+  "accessibilityBytes": 3515,
+  "accessibilityBudget": 8192,
+  "concurrentPaths": 41,
+  "overlaps": 0,
+  "unrelatedWebRun": {
+    "run": 52021276645,
+    "status": "failure",
+    "pass": 1222,
+    "fail": 8,
+    "failedAreas": [
+      "account identity screen markup",
+      "legacy build configuration",
+      "catalogue navigation and release evidence",
+      "Canadian Classics catalogue status",
+      "Go play route"
+    ],
+    "disposition": "outside CA-07; unchanged direct test inputs; no broader readiness claim"
+  },
+  "productionActivation": false
+}

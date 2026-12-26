@@ -34,6 +34,8 @@ type Device struct {
 }
 type Observation struct {
 	DeviceID string
+	Kind     string
+	Unit     string
 	Value    float64
 	At       time.Time
 	Healthy  bool
@@ -84,7 +86,7 @@ func (s Service) Monitor(ctx context.Context, scope Scope, id string) (Observati
 		return Observation{}, ErrUnavailable
 	}
 	o, err := s.Adapter.Observe(ctx, d)
-	if err != nil || o.DeviceID != id || o.At.IsZero() || math.IsNaN(o.Value) || math.IsInf(o.Value, 0) {
+	if err != nil || o.DeviceID != id || o.At.IsZero() || !o.Healthy || o.At.After(time.Now().Add(30*time.Second)) || o.At.Before(time.Now().Add(-3*time.Hour)) || math.IsNaN(o.Value) || math.IsInf(o.Value, 0) {
 		return Observation{}, ErrUnavailable
 	}
 	return o, nil

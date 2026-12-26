@@ -12,6 +12,7 @@ GRANT USAGE ON SCHEMA grow_private TO grow_v2_test_runtime;
 GRANT EXECUTE ON FUNCTION grow_private.current_tenant() TO grow_v2_test_runtime;
 GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA grow_private TO grow_v2_test_runtime;
 REVOKE ALL ON TABLE grow_private.schema_migrations FROM grow_v2_test_runtime;
+REVOKE INSERT ON grow_private.dashboard_account_bindings FROM grow_v2_test_runtime;
 INSERT INTO grow_private.tenants(tenant_id,name,jurisdiction) VALUES
 ('11111111-1111-4111-8111-111111111111','A','CA-SK'),
 ('22222222-2222-4222-8222-222222222222','B','CA-SK');

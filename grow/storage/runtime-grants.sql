@@ -26,6 +26,7 @@ WHERE n.nspname='grow_private' AND c.relkind IN ('r','v') AND a.attnum>0 AND NOT
 SELECT format('REVOKE ALL ON ALL FUNCTIONS IN SCHEMA grow_private FROM %I', :'runtime_role') \gexec
 SELECT format('GRANT USAGE ON SCHEMA grow_private TO %I', :'runtime_role') \gexec
 SELECT format('GRANT EXECUTE ON FUNCTION grow_private.current_tenant(), grow_private.schema_snapshot() TO %I', :'runtime_role') \gexec
+SELECT format('GRANT EXECUTE ON FUNCTION grow_private.record_cultivation(text,uuid,uuid,uuid,text,text,double precision,text,timestamptz,text,text,text) TO %I', :'runtime_role') \gexec
 SELECT format('GRANT EXECUTE ON FUNCTION grow_private.plant_write(text,text,uuid,uuid,uuid,text,text,uuid,uuid,text,bigint,text) TO %I', :'runtime_role') \gexec
 SELECT format('GRANT EXECUTE ON FUNCTION grow_private.admin_change(text,uuid,text,text,text,uuid,uuid,uuid,text,bigint,uuid) TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.migration_readiness TO %I', :'runtime_role') \gexec
@@ -55,7 +56,6 @@ SELECT format('GRANT SELECT ON grow_private.dashboard_action_requests TO %I', :'
 SELECT format('GRANT INSERT ON grow_private.facilities TO %I', :'runtime_role') \gexec
 SELECT format('GRANT INSERT ON grow_private.rooms TO %I', :'runtime_role') \gexec
 SELECT format('GRANT INSERT ON grow_private.zones TO %I', :'runtime_role') \gexec
-SELECT format('GRANT INSERT ON grow_private.cultivation_events TO %I', :'runtime_role') \gexec
 SELECT format('GRANT INSERT ON grow_private.harvest_records TO %I', :'runtime_role') \gexec
 SELECT format('GRANT INSERT ON grow_private.inventory_ledger_v2 TO %I', :'runtime_role') \gexec
 SELECT format('GRANT INSERT ON grow_private.ai_reviews TO %I', :'runtime_role') \gexec

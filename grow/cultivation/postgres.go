@@ -27,19 +27,14 @@ func (s SQLStore) withinTenant(ctx context.Context, tenant string, fn func(*sql.
 }
 func (s SQLStore) Append(ctx context.Context, e Event) error {
 	return s.withinTenant(ctx, e.TenantID, func(tx *sql.Tx) error {
-		result, err := tx.ExecContext(ctx, `INSERT INTO grow_private.cultivation_events
-(tenant_id,event_id,facility_id,zone_id,kind,metric,amount,unit,occurred_at,actor_subject,source,idempotency_key,notes)
-VALUES($1::uuid,$2::uuid,$3::uuid,$4::uuid,$5,$6,$7,$8,$9,$10,$11,$12,$13)
-ON CONFLICT(tenant_id,idempotency_key) DO NOTHING`,
-			e.TenantID, e.ID, e.FacilityID, e.ZoneID, e.Kind, e.Metric, e.Amount, e.Unit, e.OccurredAt, e.Actor, e.Source, e.IdempotencyKey, e.Notes)
+		var inserted bool
+		err := tx.QueryRowContext(ctx, `SELECT grow_private.record_cultivation(
+$1,$2::uuid,$3::uuid,$4::uuid,$5,$6,$7,$8,$9,$10,$11,$12)`,
+			e.Actor, e.ID, e.FacilityID, e.ZoneID, e.Kind, e.Metric, e.Amount, e.Unit, e.OccurredAt, e.Source, e.IdempotencyKey, e.Notes).Scan(&inserted)
 		if err != nil {
 			return err
 		}
-		count, err := result.RowsAffected()
-		if err != nil {
-			return err
-		}
-		if count != 1 {
+		if !inserted {
 			return ErrConflict
 		}
 		return nil

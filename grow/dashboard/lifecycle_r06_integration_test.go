@@ -190,6 +190,7 @@ func TestR06LifecycleProvenance(t *testing.T) {
 		"UPDATE grow_private.cultivars SET name='rewritten' WHERE tenant_id=$1",
 		"UPDATE grow_private.cultivation_events SET notes='rewritten' WHERE tenant_id=$1",
 		"UPDATE grow_private.plants SET state='SEED',revision=revision+1 WHERE tenant_id=$1 AND state='RETIRED'",
+		"DELETE FROM grow_private.plants WHERE tenant_id=$1 AND state='RETIRED'",
 	} {
 		if _, err = admin.Exec(sqlText, tenantA); err == nil {
 			t.Fatalf("immutable/invalid write admitted: %s", sqlText)

@@ -9,6 +9,8 @@ ALTER TABLE grow_private.plant_lineage ADD COLUMN occurred_at timestamptz;
 CREATE FUNCTION grow_private.reject_plant_provenance_mutation() RETURNS trigger
  LANGUAGE plpgsql SET search_path=pg_catalog AS $guard$
 BEGIN RAISE EXCEPTION 'plant provenance is immutable'; END $guard$;
+CREATE TRIGGER plant_origin_immutable BEFORE DELETE ON grow_private.plants
+ FOR EACH ROW EXECUTE FUNCTION grow_private.reject_plant_provenance_mutation();
 CREATE TRIGGER plant_event_immutable BEFORE UPDATE OR DELETE ON grow_private.plant_events
  FOR EACH ROW EXECUTE FUNCTION grow_private.reject_plant_provenance_mutation();
 CREATE TRIGGER lineage_immutable BEFORE UPDATE OR DELETE ON grow_private.plant_lineage
@@ -128,6 +130,35 @@ BEGIN
   RETURN changed;
  END IF;
 END $write$;
+-- Append-only journal: check the current scoped membership in the same
+-- transaction as the insert, serialized against R05 membership changes.
+CREATE FUNCTION grow_private.record_cultivation(actor text, entity uuid, fid uuid, zid uuid,
+ kind_name text, metric_name text, quantity double precision, unit_name text,
+ occurrence timestamptz, source_name text, idempotency text, note_text text)
+ RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $record$
+DECLARE
+ tenant uuid:=grow_private.current_tenant();
+ caller grow_private.memberships%ROWTYPE;
+ inserted integer;
+BEGIN
+ IF tenant IS NULL OR actor IS NULL OR entity IS NULL OR fid IS NULL OR zid IS NULL THEN
+  RAISE EXCEPTION 'journal mutation denied' USING ERRCODE='42501'; END IF;
+ PERFORM pg_advisory_xact_lock(hashtextextended(tenant::text,420505));
+ SELECT * INTO caller FROM grow_private.memberships WHERE tenant_id=tenant AND subject_id=actor
+ AND state='ACTIVE' AND role IN ('OWNER','MANAGER','TECHNICIAN') FOR SHARE;
+ IF NOT FOUND OR (caller.facility_id IS NOT NULL AND caller.facility_id<>fid)
+ OR (caller.zone_id IS NOT NULL AND caller.zone_id<>zid) THEN
+  RAISE EXCEPTION 'journal scope denied' USING ERRCODE='42501'; END IF;
+ IF quantity='NaN'::float8 OR quantity='Infinity'::float8 OR quantity='-Infinity'::float8 THEN
+  RAISE EXCEPTION 'nonfinite record' USING ERRCODE='23514'; END IF;
+ INSERT INTO grow_private.cultivation_events
+ (tenant_id,event_id,facility_id,zone_id,kind,metric,amount,unit,occurred_at,actor_subject,source,idempotency_key,notes)
+ VALUES(tenant,entity,fid,zid,kind_name,metric_name,quantity,unit_name,occurrence,actor,source_name,idempotency,note_text)
+ ON CONFLICT(tenant_id,idempotency_key) DO NOTHING;
+ GET DIAGNOSTICS inserted=ROW_COUNT;
+ RETURN inserted=1;
+END $record$;
+REVOKE ALL ON FUNCTION grow_private.record_cultivation(text,uuid,uuid,uuid,text,text,double precision,text,timestamptz,text,text,text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION grow_private.reject_plant_provenance_mutation(),grow_private.guard_plant_transition(),grow_private.guard_cultivation_timestamp(),grow_private.plant_write(text,text,uuid,uuid,uuid,text,text,uuid,uuid,text,bigint,text) FROM PUBLIC;
 ALTER TABLE grow_private.schema_attestation DROP CONSTRAINT schema_attestation_version_check;
 DELETE FROM grow_private.schema_attestation WHERE version=16;

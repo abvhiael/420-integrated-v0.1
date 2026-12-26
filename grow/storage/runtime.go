@@ -28,7 +28,7 @@ var migrationNames = []string{
 
 var tablePattern = regexp.MustCompile(`(?i)CREATE TABLE (?:IF NOT EXISTS )?grow_private\.([a-z0-9_]+)`)
 var selectTables = []string{"schema_attestation", "tenants", "memberships", "facilities", "rooms", "zones", "plants", "cultivars", "plant_lineage", "plant_events", "observations", "equipment", "cultivation_events", "harvest_records", "inventory_lots_v2", "inventory_ledger_v2", "ai_recommendations", "ai_reviews", "integration_outbox", "dashboard_sessions", "dashboard_identities", "dashboard_account_bindings", "dashboard_action_requests"}
-var insertTables = []string{"facilities", "rooms", "zones", "cultivation_events", "harvest_records", "inventory_ledger_v2", "ai_reviews", "dashboard_sessions", "dashboard_action_requests"}
+var insertTables = []string{"facilities", "rooms", "zones", "harvest_records", "inventory_ledger_v2", "ai_reviews", "dashboard_sessions", "dashboard_action_requests"}
 var insertColumns = map[string][]string{
 	"inventory_lots_v2": {"tenant_id", "lot_id", "facility_id", "zone_id", "kind", "unit", "label", "harvest_id", "created_by"},
 }
@@ -204,7 +204,7 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 	// are available to the runtime.
 	err = tx.QueryRowContext(ctx, `SELECT coalesce(bool_and(
  p.proowner=n.nspowner AND NOT(o.rolsuper OR o.rolbypassrls OR o.rolcreaterole OR o.rolcreatedb OR o.rolreplication)
- AND has_function_privilege(current_user,p.oid,'EXECUTE')=(p.proname IN ('current_tenant','schema_snapshot','admin_change','plant_write'))
+ AND has_function_privilege(current_user,p.oid,'EXECUTE')=(p.proname IN ('current_tenant','schema_snapshot','admin_change','plant_write','record_cultivation'))
  AND NOT EXISTS (SELECT 1 FROM aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE')),false)
  FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace JOIN pg_roles o ON o.oid=p.proowner
  WHERE n.nspname='grow_private'`).Scan(&safe)

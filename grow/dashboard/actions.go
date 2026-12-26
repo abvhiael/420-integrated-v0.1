@@ -20,30 +20,30 @@ import (
 )
 
 type ActionInput struct {
-	Operation    string  `json:"operation"`
-	FacilityID   string  `json:"facilityId"`
-	ZoneID       string  `json:"zoneId"`
-	ParentID     string  `json:"parentId"`
-	ID           string  `json:"id"`
-	SourceID     string  `json:"sourceId"`
-	Label        string  `json:"label"`
-	Kind         string  `json:"kind"`
-	State        string  `json:"state"`
-	Metric       string  `json:"metric"`
-	Unit         string  `json:"unit"`
-	Amount       float64 `json:"amount"`
-	Reason       string  `json:"reason"`
-	Revision     int64   `json:"revision"`
-	Jurisdiction string  `json:"jurisdiction"`
-	RequestID    string  `json:"requestId"`
-	SubjectID    string  `json:"subjectId"`
-	Role         string  `json:"role"`
-	CultivarID   string  `json:"cultivarId"`
-	OccurredAt   string  `json:"occurredAt"`
-	PublicKey    string  `json:"publicKey"`
-	CalibratedAt string  `json:"calibratedAt"`
-	CalibrationDueAt string `json:"calibrationDueAt"`
-	IntervalSeconds int `json:"intervalSeconds"`
+	Operation        string  `json:"operation"`
+	FacilityID       string  `json:"facilityId"`
+	ZoneID           string  `json:"zoneId"`
+	ParentID         string  `json:"parentId"`
+	ID               string  `json:"id"`
+	SourceID         string  `json:"sourceId"`
+	Label            string  `json:"label"`
+	Kind             string  `json:"kind"`
+	State            string  `json:"state"`
+	Metric           string  `json:"metric"`
+	Unit             string  `json:"unit"`
+	Amount           float64 `json:"amount"`
+	Reason           string  `json:"reason"`
+	Revision         int64   `json:"revision"`
+	Jurisdiction     string  `json:"jurisdiction"`
+	RequestID        string  `json:"requestId"`
+	SubjectID        string  `json:"subjectId"`
+	Role             string  `json:"role"`
+	CultivarID       string  `json:"cultivarId"`
+	OccurredAt       string  `json:"occurredAt"`
+	PublicKey        string  `json:"publicKey"`
+	CalibratedAt     string  `json:"calibratedAt"`
+	CalibrationDueAt string  `json:"calibrationDueAt"`
+	IntervalSeconds  int     `json:"intervalSeconds"`
 }
 
 type SQLActions struct{ DB *sql.DB }

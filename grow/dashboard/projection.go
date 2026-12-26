@@ -9,8 +9,8 @@ import (
 
 	"github.com/420integrated/420-integrated/grow/cultivation"
 	"github.com/420integrated/420-integrated/grow/equipment"
-	"github.com/420integrated/420-integrated/grow/telemetry"
 	"github.com/420integrated/420-integrated/grow/security"
+	"github.com/420integrated/420-integrated/grow/telemetry"
 )
 
 // SQLReader is an app-private read projection. Database permissions must be the
@@ -148,7 +148,7 @@ WHERE tenant_id=$1::uuid AND subject_id=$2 AND state='ACTIVE'`, session.TenantID
 		svc := equipment.Service{Store: equipment.SQLStore{DB: s.DB}, Adapter: equipment.ObservationAdapter{DB: s.DB}}
 		o, err := svc.Monitor(r.Context(), equipment.Scope{TenantID: session.TenantID,
 			Principal: security.Principal{SubjectID: session.SubjectID, Authenticated: true},
-			Grant: security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}}, q.Get("deviceId"))
+			Grant:     security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}}, q.Get("deviceId"))
 		if err != nil {
 			return nil, err
 		}
@@ -171,7 +171,7 @@ WHERE tenant_id=$1::uuid AND subject_id=$2 AND state='ACTIVE'`, session.TenantID
 			return nil, err
 		}
 		records, err := telemetry.New(telemetry.SQLStore{DB: s.DB}).History(r.Context(), telemetry.Scope{TenantID: session.TenantID,
-			Principal: security.Principal{SubjectID: session.SubjectID, Authenticated: true},
+			Principal:  security.Principal{SubjectID: session.SubjectID, Authenticated: true},
 			Membership: security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}},
 			q.Get("facilityId"), q.Get("zoneId"), q.Get("kind"), from, to, 500)
 		if err != nil {

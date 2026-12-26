@@ -14,7 +14,7 @@ import (
 )
 
 type signedFixture struct {
-	key ed25519.PublicKey
+	key   ed25519.PublicKey
 	calls int
 }
 

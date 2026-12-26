@@ -230,7 +230,7 @@ VALUES($1,$2,$3,$4,'Simulated monitor',-50,100)`, tenantA, facilityA, zoneA, equ
 	read(owner, "equipment?deviceId="+equipmentID, 503)
 	third.Sequence++
 	third.ObservationID = requestID(t)
-	third.MeasuredAt = time.Now().UTC().Truncate(time.Microsecond).Add(2*time.Microsecond).Format(time.RFC3339Nano)
+	third.MeasuredAt = time.Now().UTC().Truncate(time.Microsecond).Add(2 * time.Microsecond).Format(time.RFC3339Nano)
 	send(sign(third, priv), 403)
 	post(tech, map[string]any{"operation": "revoke", "id": sid}, 403)
 	post(owner, map[string]any{"operation": "revoke", "id": sid}, 204)

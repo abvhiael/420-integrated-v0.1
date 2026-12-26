@@ -36,6 +36,7 @@ func (s SQLStore) Get(ctx context.Context, tenant, id string) (Plant, error) {
 	}
 	return p, err
 }
+
 // All lifecycle writes go through the attested database function, which
 // rechecks membership and records provenance in the same transaction.
 func (s SQLStore) write(ctx context.Context, tenant, op, actor, entity, facility, zone, label, stage, cultivar, parent, relation string, expected int64, description string) (int64, error) {

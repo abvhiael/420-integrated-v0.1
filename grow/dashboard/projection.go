@@ -137,7 +137,7 @@ WHERE tenant_id=$1::uuid AND subject_id=$2 AND state='ACTIVE'`, session.TenantID
 		svc := cultivation.New(cultivation.SQLStore{DB: s.DB})
 		events, err := svc.History(r.Context(), cultivation.Scope{TenantID: session.TenantID,
 			Principal: security.Principal{SubjectID: session.SubjectID, Authenticated: true},
-			Grant: security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}},
+			Grant:     security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}},
 			q.Get("facilityId"), q.Get("zoneId"), q.Get("kind"), from, to, 500)
 		if err != nil {
 			return nil, err

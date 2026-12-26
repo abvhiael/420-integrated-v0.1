@@ -9,6 +9,7 @@ on:
       - 'implementation/pt-08-board'
       - 'implementation/pt-09-ai'
       - 'implementation/ca-01-foundation'
+      - 'implementation/ca-02-engine' # dedicated engine and integration qualification
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"

@@ -47,7 +47,7 @@ def verify_scope():
     git('merge-base','--is-ancestor',ARCHIVED,head)
     anchor=git('merge-base',base,head) if event=='pull_request' else base
     owners=set(json.loads(pathlib.Path('scripts/commerce/hsm-r16-scope-owners.json').read_text())['owners'])
-    assert owners==set(["docs-pages","docs-qualify","resource-8a8-capacity-manifest","resource-protocol-audit","420indexer","explorer-exp-1-9","explorer-exp-2-1"])
+    assert owners==set(["docs-pages","docs-qualify","resource-8a8-capacity-manifest","resource-protocol-audit","420indexer","explorer-exp-1-9","explorer-exp-2-1","bg-backgammon-qualification"])
     owner_paths={'.github/workflows/'+n+'.yml' for n in owners}
     protected=['commerce','packages','420-indexer','scripts','docs','contracts','wallet','config','deployments','notifications','go.mod','go.sum','verify','services','qualification','.github']
     git('diff','--exit-code',BASELINE,base,'--',*protected)

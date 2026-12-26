@@ -4,6 +4,9 @@ package social
 
 import (
  "context"
+ "crypto/sha256"
+ "encoding/base64"
+ "encoding/pem"
  "encoding/json"
  "net/http"
  "net/http/httptest"
@@ -48,9 +51,17 @@ func TestPT11ChromiumMultiClient(t *testing.T){
  // is already qualified; exercise browser synchronization with human commands.
  type browserUser struct{ID string `json:"id"`; Name string `json:"name"`; Value string `json:"value"`}
  users:=[]browserUser{};for i,id:=range ids{users=append(users,browserUser{id,cookies[i].Name,cookies[i].Value})}
- config,e:=json.Marshal(map[string]any{"origin":server.URL,"users":users,"csp":headers["Content-Security-Policy"]});if e!=nil{t.Fatal(e)}
+ // Trust only the ephemeral test listener's certificate. The browser's
+ // Chromium SPKI exception covers speculative connections; Node API requests
+ // use the PEM trust anchor. No global certificate bypass or production change.
+ cert:=server.Certificate()
+ pin:=sha256.Sum256(cert.RawSubjectPublicKeyInfo)
+ ca:=filepath.Join(t.TempDir(),"pt11-test-ca.pem")
+ if e=os.WriteFile(ca,pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE",Bytes:cert.Raw}),0600);e!=nil{t.Fatal(e)}
+ config,e:=json.Marshal(map[string]any{"origin":server.URL,"users":users,"csp":headers["Content-Security-Policy"],"spki":base64.StdEncoding.EncodeToString(pin[:])});if e!=nil{t.Fatal(e)}
  ctx,cancel:=context.WithTimeout(context.Background(),6*time.Minute);defer cancel()
  command:=exec.CommandContext(ctx,h.Potopoly.Node,filepath.Join(root,"scripts/qualify-pt11-browser.mjs"))
+ command.Env=append(os.Environ(),"NODE_EXTRA_CA_CERTS="+ca)
  command.Stdin=strings.NewReader(string(config));command.Stdout=os.Stdout;command.Stderr=os.Stderr
  if e=command.Run();e!=nil{t.Fatal("Chromium qualification failed",e)}
 }

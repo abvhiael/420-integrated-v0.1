@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: all 40 starts, complete clockwise and reverse traversal
+ok 1 - all 40 starts, complete clockwise and reverse traversal
+  ---
+  duration_ms: 9.438155
+  type: 'test'
+  ...
+# Subtest: six distinct stack slots per square and property label exclusion
+ok 2 - six distinct stack slots per square and property label exclusion
+  ---
+  duration_ms: 9.840232
+  type: 'test'
+  ...
+# Subtest: canonical movement, lockup transfer, release and wrap for all seats
+ok 3 - canonical movement, lockup transfer, release and wrap for all seats
+  ---
+  duration_ms: 36.020257
+  type: 'test'
+  ...
+# Subtest: all token artwork choices, ownership and actual legal development transitions
+ok 4 - all token artwork choices, ownership and actual legal development transitions
+  ---
+  duration_ms: 5.885727
+  type: 'test'
+  ...
+# Subtest: uncommitted result is rejected; third doubles transfer
+ok 5 - uncommitted result is rejected; third doubles transfer
+  ---
+  duration_ms: 0.871649
+  type: 'test'
+  ...
+# Subtest: all 1,440 canonical dice outcomes match each traversed square and committed destination
+ok 6 - all 1,440 canonical dice outcomes match each traversed square and committed destination
+  ---
+  duration_ms: 328.942734
+  type: 'test'
+  ...
+# Subtest: all movement cards from both eligible spaces, including direct and backwards paths
+ok 7 - all movement cards from both eligible spaces, including direct and backwards paths
+  ---
+  duration_ms: 12.660019
+  type: 'test'
+  ...
+# Subtest: failed Lockup roll stays put, forced bail traversal and delayed debt settlement traverse once
+ok 8 - failed Lockup roll stays put, forced bail traversal and delayed debt settlement traverse once
+  ---
+  duration_ms: 2.55059
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 471.38089

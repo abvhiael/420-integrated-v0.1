@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "motion": "no-preference",
+      "tokenOptions": 16,
+      "seats": 6,
+      "properties": 29,
+      "pixels": 9730,
+      "errors": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "motion": "no-preference",
+      "tokenOptions": 16,
+      "seats": 6,
+      "properties": 29,
+      "pixels": 9730,
+      "errors": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "motion": "no-preference",
+      "tokenOptions": 16,
+      "seats": 6,
+      "properties": 29,
+      "pixels": 9730,
+      "errors": 0
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "motion": "reduce",
+      "tokenOptions": 16,
+      "seats": 6,
+      "properties": 29,
+      "pixels": 9730,
+      "errors": 0
+    }
+  ]
+}

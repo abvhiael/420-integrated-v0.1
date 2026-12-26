@@ -64,6 +64,24 @@ class WorkflowIsolationTests(unittest.TestCase):
         for altered in (old,new.replace("echo retained","echo omitted"),new.replace("needs.hsm-r11-scope.outputs.isolated != 'true'","needs.hsm-r11-scope.outputs.isolated != 'false'"),new.replace("needs.hsm-r10-scope.outputs.isolated != 'true'","needs.hsm-r10-scope.outputs.isolated != 'false'"),new.replace("implementation/hsm-r11-shared-services","implementation/anything")):
             with self.assertRaises(ValueError):
                 module.check(new,altered,"explorer-exp-1-9.yml")
+    def test_exp19_exact_r12_gate_retains_all_previous_gates(self):
+        old = "name: Explorer\non:\n  workflow_dispatch:\n" + module.EXP19_PUSH + "\njobs:\n" + module.EXP19_HSM_R11_GATE + "    runs-on: ubuntu-latest\n    steps:\n      - run: echo retained\n"
+        new = old.replace(module.EXP19_HSM_R11_GATE, module.EXP19_HSM_R12_GATE)
+        self.assertNotEqual(old,new)
+        self.assertTrue(module.check(old,new,"explorer-exp-1-9.yml"))
+        self.assertTrue(module.check(new,new,"explorer-exp-1-9.yml"))
+        for altered in (old,new.replace("echo retained","echo omitted"),new.replace("needs.hsm-r12-scope.outputs.isolated != 'true'","needs.hsm-r12-scope.outputs.isolated != 'false'"),new.replace("needs.hsm-r11-scope.outputs.isolated != 'true'","needs.hsm-r11-scope.outputs.isolated != 'false'"),new.replace("implementation/hsm-r12-persistence-recovery","implementation/anything")):
+            with self.assertRaises(ValueError):
+                module.check(new,altered,"explorer-exp-1-9.yml")
+    def test_exp19_exact_r13_gate_retains_all_previous_gates(self):
+        old = "name: Explorer\non:\n  workflow_dispatch:\n" + module.EXP19_PUSH + "\njobs:\n" + module.EXP19_HSM_R12_GATE + "    runs-on: ubuntu-latest\n    steps:\n      - run: echo retained\n"
+        new = old.replace(module.EXP19_HSM_R12_GATE, module.EXP19_HSM_R13_GATE)
+        self.assertNotEqual(old,new)
+        self.assertTrue(module.check(old,new,"explorer-exp-1-9.yml"))
+        self.assertTrue(module.check(new,new,"explorer-exp-1-9.yml"))
+        for altered in (old,new.replace("echo retained","echo omitted"),new.replace("needs.hsm-r13-scope.outputs.isolated != 'true'","needs.hsm-r13-scope.outputs.isolated != 'false'"),new.replace("needs.hsm-r12-scope.outputs.isolated != 'true'","needs.hsm-r12-scope.outputs.isolated != 'false'"),new.replace("implementation/hsm-r13-security-supply-chain","implementation/anything")):
+            with self.assertRaises(ValueError):
+                module.check(new,altered,"explorer-exp-1-9.yml")
     def test_header_change_fails(self):
         with self.assertRaisesRegex(ValueError,"header"):
             module.check(BASE,GOOD.replace("name: expensive","name: unrelated"),"synthetic")

@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "browser": "Chromium",
+  "catalogue": "actual renderer fixture; built route",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "route": true,
+      "artwork": true,
+      "seatCounts": [
+        2,
+        4,
+        6
+      ],
+      "uniqueTokens": true,
+      "nativeDisabled": true,
+      "duplicateRejected": true,
+      "tokenRelease": true,
+      "fullscreen": true,
+      "rules": true,
+      "print": true,
+      "gated": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "route": true,
+      "artwork": true,
+      "seatCounts": [
+        2,
+        4,
+        6
+      ],
+      "uniqueTokens": true,
+      "nativeDisabled": true,
+      "duplicateRejected": true,
+      "tokenRelease": true,
+      "fullscreen": true,
+      "rules": true,
+      "print": true,
+      "gated": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": true,
+      "artwork": true,
+      "seatCounts": [
+        2,
+        4,
+        6
+      ],
+      "uniqueTokens": true,
+      "nativeDisabled": true,
+      "duplicateRejected": true,
+      "tokenRelease": true,
+      "fullscreen": true,
+      "rules": true,
+      "print": true,
+      "gated": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": true,
+      "artwork": true,
+      "seatCounts": [
+        2,
+        4,
+        6
+      ],
+      "uniqueTokens": true,
+      "nativeDisabled": true,
+      "duplicateRejected": true,
+      "tokenRelease": true,
+      "fullscreen": true,
+      "rules": true,
+      "print": true,
+      "gated": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "route": true,
+      "artwork": true,
+      "seatCounts": [
+        2,
+        4,
+        6
+      ],
+      "uniqueTokens": true,
+      "nativeDisabled": true,
+      "duplicateRejected": true,
+      "tokenRelease": true,
+      "fullscreen": true,
+      "rules": true,
+      "print": true,
+      "gated": true,
+      "overflow": false,
+      "errors": []
+    }
+  ]
+}

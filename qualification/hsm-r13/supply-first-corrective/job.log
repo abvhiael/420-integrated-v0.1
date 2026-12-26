@@ -1,0 +1,293 @@
+﻿2026-12-26T00:38:15.5770184Z Current runner version: '2.338.2'
+2026-12-26T00:38:15.5789317Z ##[group]Runner Image Provisioner
+2026-12-26T00:38:15.5789988Z Hosted Compute Agent
+2026-12-26T00:38:15.5790407Z Version: 20261111.635
+2026-12-26T00:38:15.5790879Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-26T00:38:15.5791420Z Build Date: 2026-11-11T01:49:01Z
+2026-12-26T00:38:15.5791904Z Worker ID: {9e7b532e-8699-4b2c-bc20-6943d20064f4}
+2026-12-26T00:38:15.5792433Z Region: us-west-2
+2026-12-26T00:38:15.5792824Z Cloud: AWS
+2026-12-26T00:38:15.5793239Z ##[endgroup]
+2026-12-26T00:38:15.5794162Z ##[group]Operating System
+2026-12-26T00:38:15.5794576Z Ubuntu
+2026-12-26T00:38:15.5794971Z 24.04.5
+2026-12-26T00:38:15.5795332Z LTS
+2026-12-26T00:38:15.5795695Z ##[endgroup]
+2026-12-26T00:38:15.5796169Z ##[group]Runner Image
+2026-12-26T00:38:15.5796592Z Image: ubuntu-24.04
+2026-12-26T00:38:15.5796998Z Version: 20261129.29.1
+2026-12-26T00:38:15.5798131Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-26T00:38:15.5799487Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-26T00:38:15.5800157Z ##[endgroup]
+2026-12-26T00:38:15.5800959Z ##[group]GITHUB_TOKEN Permissions
+2026-12-26T00:38:15.5802717Z Contents: read
+2026-12-26T00:38:15.5803164Z Metadata: read
+2026-12-26T00:38:15.5803555Z ##[endgroup]
+2026-12-26T00:38:15.5805243Z Secret source: Actions
+2026-12-26T00:38:15.5805877Z Cache mode: write
+2026-12-26T00:38:15.5806485Z Prepare workflow directory
+2026-12-26T00:38:15.6041792Z Prepare all required actions
+2026-12-26T00:38:15.6093402Z Getting action download info
+2026-12-26T00:38:16.0849188Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-26T00:38:17.2594238Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-26T00:38:17.4244809Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-26T00:38:17.7009333Z Complete job name: supply-chain
+2026-12-26T00:38:17.7600777Z ##[group]Run actions/checkout@v4
+2026-12-26T00:38:17.7601353Z with:
+2026-12-26T00:38:17.7602133Z   ref: d220148b939eb0ccff98fae8a82d0a4c54544f6b
+2026-12-26T00:38:17.7602501Z   repository: abvhiael/420-integrated-v0.1
+2026-12-26T00:38:17.7604652Z   token: ***
+2026-12-26T00:38:17.7604917Z   ssh-strict: true
+2026-12-26T00:38:17.7605223Z   ssh-user: git
+2026-12-26T00:38:17.7605496Z   persist-credentials: true
+2026-12-26T00:38:17.7605789Z   clean: true
+2026-12-26T00:38:17.7606077Z   sparse-checkout-cone-mode: true
+2026-12-26T00:38:17.7606378Z   fetch-depth: 1
+2026-12-26T00:38:17.7606649Z   fetch-tags: false
+2026-12-26T00:38:17.7606926Z   show-progress: true
+2026-12-26T00:38:17.7607176Z   lfs: false
+2026-12-26T00:38:17.7607457Z   submodules: false
+2026-12-26T00:38:17.7607931Z   set-safe-directory: true
+2026-12-26T00:38:17.7608312Z   allow-unsafe-pr-checkout: false
+2026-12-26T00:38:17.7608756Z ##[endgroup]
+2026-12-26T00:38:19.5252532Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-26T00:38:19.5253908Z ##[group]Getting Git version info
+2026-12-26T00:38:19.5254400Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T00:38:19.5255036Z [command]/usr/bin/git version
+2026-12-26T00:38:19.6286878Z git version 2.56.1
+2026-12-26T00:38:19.6301033Z ##[endgroup]
+2026-12-26T00:38:19.6311970Z Temporarily overriding HOME='/home/runner/work/_temp/a573e676-6874-45e5-a05f-7954190424c5' before making global git config changes
+2026-12-26T00:38:19.6313044Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T00:38:19.6316169Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T00:38:19.6699665Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T00:38:19.6702407Z ##[group]Initializing the repository
+2026-12-26T00:38:19.6706215Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T00:38:19.7003816Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-26T00:38:19.7004464Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-26T00:38:19.7005008Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-26T00:38:19.7005405Z hint: call:
+2026-12-26T00:38:19.7006164Z hint:
+2026-12-26T00:38:19.7006594Z hint: 	git config --global init.defaultBranch <name>
+2026-12-26T00:38:19.7006962Z hint:
+2026-12-26T00:38:19.7007298Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-26T00:38:19.7007931Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-26T00:38:19.7008362Z hint:
+2026-12-26T00:38:19.7008634Z hint: 	git branch -m <name>
+2026-12-26T00:38:19.7008927Z hint:
+2026-12-26T00:38:19.7009354Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-26T00:38:19.7014339Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-26T00:38:19.7021455Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T00:38:19.7062361Z ##[endgroup]
+2026-12-26T00:38:19.7062815Z ##[group]Disabling automatic garbage collection
+2026-12-26T00:38:19.7064852Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-26T00:38:19.7087027Z ##[endgroup]
+2026-12-26T00:38:19.7087481Z ##[group]Setting up auth
+2026-12-26T00:38:19.7092757Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T00:38:19.7118102Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T00:38:19.9175045Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T00:38:19.9200627Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T00:38:19.9353760Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T00:38:19.9378935Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T00:38:19.9526869Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-26T00:38:19.9553352Z ##[endgroup]
+2026-12-26T00:38:19.9553845Z ##[group]Fetching the repository
+2026-12-26T00:38:19.9563214Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin d220148b939eb0ccff98fae8a82d0a4c54544f6b
+2026-12-26T00:39:31.5971770Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T00:39:31.5972597Z  * branch              d220148b939eb0ccff98fae8a82d0a4c54544f6b -> FETCH_HEAD
+2026-12-26T00:39:31.5979142Z ##[endgroup]
+2026-12-26T00:39:31.5979606Z ##[group]Determining the checkout info
+2026-12-26T00:39:31.5980249Z ##[endgroup]
+2026-12-26T00:39:31.5983833Z [command]/usr/bin/git sparse-checkout disable
+2026-12-26T00:39:31.6049520Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-26T00:39:31.6056085Z ##[group]Checking out the ref
+2026-12-26T00:39:31.6059400Z [command]/usr/bin/git checkout --progress --force d220148b939eb0ccff98fae8a82d0a4c54544f6b
+2026-12-26T00:39:32.6479013Z Updating files:  11% (2759/23539)
+2026-12-26T00:39:32.6930015Z Updating files:  12% (2825/23539)
+2026-12-26T00:39:32.8162317Z Updating files:  13% (3061/23539)
+2026-12-26T00:39:32.9108397Z Updating files:  14% (3296/23539)
+2026-12-26T00:39:32.9662917Z Updating files:  15% (3531/23539)
+2026-12-26T00:39:33.0098901Z Updating files:  16% (3767/23539)
+2026-12-26T00:39:33.0540549Z Updating files:  17% (4002/23539)
+2026-12-26T00:39:33.0632009Z Updating files:  18% (4238/23539)
+2026-12-26T00:39:33.0712473Z Updating files:  19% (4473/23539)
+2026-12-26T00:39:33.1790062Z Updating files:  20% (4708/23539)
+2026-12-26T00:39:33.6369895Z Updating files:  21% (4944/23539)
+2026-12-26T00:39:33.7590737Z Updating files:  21% (5112/23539)
+2026-12-26T00:39:34.0410939Z Updating files:  22% (5179/23539)
+2026-12-26T00:39:34.2586243Z Updating files:  23% (5414/23539)
+2026-12-26T00:39:34.3321060Z Updating files:  24% (5650/23539)
+2026-12-26T00:39:34.3355457Z Updating files:  25% (5885/23539)
+2026-12-26T00:39:34.3495236Z Updating files:  26% (6121/23539)
+2026-12-26T00:39:34.3685510Z Updating files:  27% (6356/23539)
+2026-12-26T00:39:34.3779742Z Updating files:  28% (6591/23539)
+2026-12-26T00:39:34.3855138Z Updating files:  29% (6827/23539)
+2026-12-26T00:39:34.3934931Z Updating files:  30% (7062/23539)
+2026-12-26T00:39:34.4012644Z Updating files:  31% (7298/23539)
+2026-12-26T00:39:34.4067904Z Updating files:  32% (7533/23539)
+2026-12-26T00:39:34.4145766Z Updating files:  33% (7768/23539)
+2026-12-26T00:39:34.4240158Z Updating files:  34% (8004/23539)
+2026-12-26T00:39:34.4332494Z Updating files:  35% (8239/23539)
+2026-12-26T00:39:34.4822167Z Updating files:  36% (8475/23539)
+2026-12-26T00:39:34.4910547Z Updating files:  37% (8710/23539)
+2026-12-26T00:39:34.5386308Z Updating files:  38% (8945/23539)
+2026-12-26T00:39:34.5499508Z Updating files:  39% (9181/23539)
+2026-12-26T00:39:34.5579566Z Updating files:  40% (9416/23539)
+2026-12-26T00:39:34.5669378Z Updating files:  41% (9651/23539)
+2026-12-26T00:39:34.5719149Z Updating files:  42% (9887/23539)
+2026-12-26T00:39:34.5789795Z Updating files:  43% (10122/23539)
+2026-12-26T00:39:34.5911138Z Updating files:  44% (10358/23539)
+2026-12-26T00:39:35.0257482Z Updating files:  45% (10593/23539)
+2026-12-26T00:39:35.0764230Z Updating files:  45% (10702/23539)
+2026-12-26T00:39:35.5346618Z Updating files:  46% (10828/23539)
+2026-12-26T00:39:35.5466201Z Updating files:  47% (11064/23539)
+2026-12-26T00:39:35.5564427Z Updating files:  48% (11299/23539)
+2026-12-26T00:39:35.5705852Z Updating files:  49% (11535/23539)
+2026-12-26T00:39:35.6329045Z Updating files:  50% (11770/23539)
+2026-12-26T00:39:35.6434092Z Updating files:  50% (11856/23539)
+2026-12-26T00:39:35.6483139Z Updating files:  51% (12005/23539)
+2026-12-26T00:39:35.6579863Z Updating files:  52% (12241/23539)
+2026-12-26T00:39:35.6695134Z Updating files:  53% (12476/23539)
+2026-12-26T00:39:35.6797570Z Updating files:  54% (12712/23539)
+2026-12-26T00:39:35.6877690Z Updating files:  55% (12947/23539)
+2026-12-26T00:39:35.6974436Z Updating files:  56% (13182/23539)
+2026-12-26T00:39:35.7123482Z Updating files:  57% (13418/23539)
+2026-12-26T00:39:35.7245697Z Updating files:  58% (13653/23539)
+2026-12-26T00:39:35.7347402Z Updating files:  59% (13889/23539)
+2026-12-26T00:39:36.3232618Z Updating files:  60% (14124/23539)
+2026-12-26T00:39:36.3302716Z Updating files:  61% (14359/23539)
+2026-12-26T00:39:36.3764743Z Updating files:  62% (14595/23539)
+2026-12-26T00:39:36.3861172Z Updating files:  63% (14830/23539)
+2026-12-26T00:39:36.4386121Z Updating files:  64% (15065/23539)
+2026-12-26T00:39:36.4447908Z Updating files:  65% (15301/23539)
+2026-12-26T00:39:36.4511974Z Updating files:  66% (15536/23539)
+2026-12-26T00:39:36.4588729Z Updating files:  67% (15772/23539)
+2026-12-26T00:39:36.4701792Z Updating files:  68% (16007/23539)
+2026-12-26T00:39:36.4786829Z Updating files:  69% (16242/23539)
+2026-12-26T00:39:36.4861781Z Updating files:  70% (16478/23539)
+2026-12-26T00:39:36.5444054Z Updating files:  71% (16713/23539)
+2026-12-26T00:39:36.5969882Z Updating files:  72% (16949/23539)
+2026-12-26T00:39:36.6241536Z Updating files:  73% (17184/23539)
+2026-12-26T00:39:36.6357026Z Updating files:  73% (17367/23539)
+2026-12-26T00:39:36.7782514Z Updating files:  74% (17419/23539)
+2026-12-26T00:39:36.8179856Z Updating files:  75% (17655/23539)
+2026-12-26T00:39:36.8419412Z Updating files:  76% (17890/23539)
+2026-12-26T00:39:36.9694857Z Updating files:  77% (18126/23539)
+2026-12-26T00:39:37.0993753Z Updating files:  78% (18361/23539)
+2026-12-26T00:39:37.1758800Z Updating files:  79% (18596/23539)
+2026-12-26T00:39:37.1813193Z Updating files:  80% (18832/23539)
+2026-12-26T00:39:37.2784700Z Updating files:  81% (19067/23539)
+2026-12-26T00:39:37.2855742Z Updating files:  82% (19302/23539)
+2026-12-26T00:39:37.2939603Z Updating files:  83% (19538/23539)
+2026-12-26T00:39:37.3016565Z Updating files:  84% (19773/23539)
+2026-12-26T00:39:37.3093946Z Updating files:  85% (20009/23539)
+2026-12-26T00:39:37.3174615Z Updating files:  86% (20244/23539)
+2026-12-26T00:39:37.3255716Z Updating files:  87% (20479/23539)
+2026-12-26T00:39:37.3327959Z Updating files:  88% (20715/23539)
+2026-12-26T00:39:37.3425078Z Updating files:  89% (20950/23539)
+2026-12-26T00:39:37.3574436Z Updating files:  90% (21186/23539)
+2026-12-26T00:39:37.3642172Z Updating files:  91% (21421/23539)
+2026-12-26T00:39:37.3730178Z Updating files:  92% (21656/23539)
+2026-12-26T00:39:37.4205619Z Updating files:  93% (21892/23539)
+2026-12-26T00:39:37.4596138Z Updating files:  94% (22127/23539)
+2026-12-26T00:39:37.4678812Z Updating files:  95% (22363/23539)
+2026-12-26T00:39:37.4773103Z Updating files:  96% (22598/23539)
+2026-12-26T00:39:37.4858708Z Updating files:  97% (22833/23539)
+2026-12-26T00:39:37.5267959Z Updating files:  98% (23069/23539)
+2026-12-26T00:39:37.5571378Z Updating files:  99% (23304/23539)
+2026-12-26T00:39:37.5572905Z Updating files: 100% (23539/23539)
+2026-12-26T00:39:37.5573580Z Updating files: 100% (23539/23539), done.
+2026-12-26T00:39:37.5777180Z Note: switching to 'd220148b939eb0ccff98fae8a82d0a4c54544f6b'.
+2026-12-26T00:39:37.5777482Z 
+2026-12-26T00:39:37.5777708Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-26T00:39:37.5778431Z changes and commit them, and you can discard any commits you make in this
+2026-12-26T00:39:37.5778883Z state without impacting any branches by switching back to a branch.
+2026-12-26T00:39:37.5779115Z 
+2026-12-26T00:39:37.5779329Z If you want to create a new branch to retain commits you create, you may
+2026-12-26T00:39:37.5779997Z do so (now or later) by using -c with the switch command. Example:
+2026-12-26T00:39:37.5780237Z 
+2026-12-26T00:39:37.5780356Z   git switch -c <new-branch-name>
+2026-12-26T00:39:37.5780522Z 
+2026-12-26T00:39:37.5780655Z Or undo this operation with:
+2026-12-26T00:39:37.5780795Z 
+2026-12-26T00:39:37.5780935Z   git switch -
+2026-12-26T00:39:37.5781083Z 
+2026-12-26T00:39:37.5781271Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-26T00:39:37.5781534Z 
+2026-12-26T00:39:37.5781848Z HEAD is now at d220148b HSM-R13: disposition exact public schema false positive; run outstanding supply-chain checks only
+2026-12-26T00:39:37.6002664Z ##[endgroup]
+2026-12-26T00:39:37.6037618Z [command]/usr/bin/git log -1 --format=%H
+2026-12-26T00:39:37.6062074Z d220148b939eb0ccff98fae8a82d0a4c54544f6b
+2026-12-26T00:39:37.6273922Z ##[group]Run actions/setup-node@v4
+2026-12-26T00:39:37.6274228Z with:
+2026-12-26T00:39:37.6274450Z   node-version: 24
+2026-12-26T00:39:37.6274682Z   always-auth: false
+2026-12-26T00:39:37.6274933Z   check-latest: false
+2026-12-26T00:39:37.6276833Z   token: ***
+2026-12-26T00:39:37.6277052Z ##[endgroup]
+2026-12-26T00:39:37.8192289Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-26T00:39:37.8196113Z (node:2161) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T00:39:37.8196897Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T00:39:37.8198354Z ##[group]Environment details
+2026-12-26T00:39:40.3389967Z node: v24.22.3
+2026-12-26T00:39:40.3390431Z npm: 11.19.1
+2026-12-26T00:39:40.3390835Z yarn: 1.22.22
+2026-12-26T00:39:40.3392118Z ##[endgroup]
+2026-12-26T00:39:40.3531750Z ##[group]Run set -euo pipefail
+2026-12-26T00:39:40.3532265Z [36;1mset -euo pipefail[0m
+2026-12-26T00:39:40.3532575Z [36;1mmkdir -p artifacts/hsm-r13-supply-chain[0m
+2026-12-26T00:39:40.3533037Z [36;1mgit rev-parse HEAD > artifacts/hsm-r13-supply-chain/qualified-candidate.txt[0m
+2026-12-26T00:39:40.3533910Z [36;1mgit diff --exit-code c66ac46753fbd95a0624be79784f1d8f8b0f17e2 HEAD -- commerce packages/420-sdk contracts[0m
+2026-12-26T00:39:40.3534680Z [36;1msha256sum commerce/package-lock.json commerce/web/package-lock.json packages/420-sdk/package-lock.json > artifacts/hsm-r13-supply-chain/lockfiles.sha256[0m
+2026-12-26T00:39:40.3535316Z [36;1mnode --version > artifacts/hsm-r13-supply-chain/toolchain.txt[0m
+2026-12-26T00:39:40.3535705Z [36;1mnpm --version >> artifacts/hsm-r13-supply-chain/toolchain.txt[0m
+2026-12-26T00:39:40.3536419Z [36;1mcurl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz[0m
+2026-12-26T00:39:40.3537141Z [36;1mecho "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -[0m
+2026-12-26T00:39:40.3537941Z [36;1mtar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks[0m
+2026-12-26T00:39:40.3538347Z [36;1mmkdir -p "$RUNNER_TEMP/hsm-r13-source"[0m
+2026-12-26T00:39:40.3539202Z [36;1mgit archive HEAD commerce packages/420-sdk docs/commerce/HSM-R13-THREAT-RECONCILIATION.md .github/workflows/hsm-r13-qualification.yml .github/workflows/hsm-r13-supply-corrective.yml scripts/commerce/review-hsm-r13-secrets.py | tar -xf - -C "$RUNNER_TEMP/hsm-r13-source"[0m
+2026-12-26T00:39:40.3540040Z [36;1mresult=0[0m
+2026-12-26T00:39:40.3540542Z [36;1m"$RUNNER_TEMP/gitleaks" dir "$RUNNER_TEMP/hsm-r13-source" --redact --report-format json --report-path artifacts/hsm-r13-supply-chain/secrets.json || result=$?[0m
+2026-12-26T00:39:40.3541369Z [36;1mpython3 scripts/commerce/review-hsm-r13-secrets.py "$RUNNER_TEMP/hsm-r13-source" artifacts/hsm-r13-supply-chain/secrets.json "$result"[0m
+2026-12-26T00:39:40.9135603Z shell: /usr/bin/bash -e {0}
+2026-12-26T00:39:40.9136084Z ##[endgroup]
+2026-12-26T00:39:40.9285309Z fatal: bad object c66ac46753fbd95a0624be79784f1d8f8b0f17e2
+2026-12-26T00:39:40.9294244Z ##[error]Process completed with exit code 128.
+2026-12-26T00:39:40.9385291Z ##[group]Run actions/upload-artifact@v4
+2026-12-26T00:39:40.9385561Z with:
+2026-12-26T00:39:40.9385848Z   name: hsm-r13-supply-chain-d220148b939eb0ccff98fae8a82d0a4c54544f6b
+2026-12-26T00:39:40.9386246Z   path: artifacts/hsm-r13-supply-chain
+2026-12-26T00:39:40.9386512Z   if-no-files-found: error
+2026-12-26T00:39:40.9386754Z   compression-level: 6
+2026-12-26T00:39:40.9386990Z   overwrite: false
+2026-12-26T00:39:40.9387210Z   include-hidden-files: false
+2026-12-26T00:39:40.9387475Z ##[endgroup]
+2026-12-26T00:39:41.0622069Z (node:2196) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T00:39:41.0623163Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T00:39:41.0699167Z With the provided path, there will be 1 file uploaded
+2026-12-26T00:39:41.0700965Z Artifact name is valid!
+2026-12-26T00:39:41.0701659Z Root directory input is valid!
+2026-12-26T00:39:41.4395599Z Beginning upload of artifact content to blob storage
+2026-12-26T00:39:41.5186415Z (node:2196) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-26T00:39:41.8574143Z Uploaded bytes 202
+2026-12-26T00:39:41.9556808Z Finished uploading artifact content to blob storage!
+2026-12-26T00:39:41.9557910Z SHA256 digest of uploaded artifact zip is 13f27f2fb41f57dd7813743813565aa8d8f94515a94c739d0aa23907059413a9
+2026-12-26T00:39:41.9558581Z Finalizing artifact upload
+2026-12-26T00:39:42.3187357Z Artifact hsm-r13-supply-chain-d220148b939eb0ccff98fae8a82d0a4c54544f6b.zip successfully finalized. Artifact ID 17882166164
+2026-12-26T00:39:42.3188613Z Artifact hsm-r13-supply-chain-d220148b939eb0ccff98fae8a82d0a4c54544f6b has been successfully uploaded! Final size is 202 bytes. Artifact ID is 17882166164
+2026-12-26T00:39:42.3191830Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51871995067/artifacts/17882166164
+2026-12-26T00:39:42.3343063Z Post job cleanup.
+2026-12-26T00:39:42.4004572Z [command]/usr/bin/git version
+2026-12-26T00:39:42.4043337Z git version 2.56.1
+2026-12-26T00:39:42.4074326Z Temporarily overriding HOME='/home/runner/work/_temp/c6480420-4c32-49d2-a47f-810fcf872f90' before making global git config changes
+2026-12-26T00:39:42.4075059Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T00:39:42.4078339Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T00:39:42.4110987Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T00:39:42.4138364Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T00:39:42.4338184Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T00:39:42.4355296Z http.https://github.com/.extraheader
+2026-12-26T00:39:42.4370995Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-26T00:39:42.4393740Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T00:39:42.4567656Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T00:39:42.4589016Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T00:39:42.4884510Z Cleaning up orphan processes
+2026-12-26T00:39:42.5111791Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

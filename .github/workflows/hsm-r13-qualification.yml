@@ -1,0 +1,101 @@
+name: HSM-R13 scoped security adversarial and supply-chain qualification
+on:
+  push:
+    branches: ['implementation/hsm-r13-security-supply-chain']
+    paths: ['.github/workflows/hsm-r13-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  adversarial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact source and retained authority evidence
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r13-adversarial
+          git rev-parse HEAD > artifacts/hsm-r13-adversarial/qualified-candidate.txt
+          git diff --exit-code cba541247c0e92a3b03626e7bfcb1e2c74679bd5 HEAD -- contracts packages/420-sdk commerce/web commerce/sql commerce/src/authority.mjs commerce/src/service.mjs commerce/src/refund.mjs commerce/src/arbitration.mjs commerce/src/projection.mjs commerce/src/recovery.mjs qualification/hsm-r01 qualification/hsm-r02 qualification/hsm-r03 qualification/hsm-r04 qualification/hsm-r05 qualification/hsm-r06 qualification/hsm-r07 qualification/hsm-r08 qualification/hsm-r09 qualification/hsm-r10 qualification/hsm-r11 qualification/hsm-r12
+          git ls-tree -r HEAD commerce/src commerce/sql commerce/web/core packages/420-sdk/src contracts/src/market contracts/src/pay > artifacts/hsm-r13-adversarial/source-provenance.txt
+      - name: Locked runtime dependencies and SDK required by actual HTTP routes
+        run: |
+          npm ci --prefix commerce --ignore-scripts --no-audit
+          npm ci --prefix packages/420-sdk --ignore-scripts --no-audit
+          npm run build --prefix packages/420-sdk
+      - name: Scoped HTTP signature, adversarial and authority regressions
+        run: |
+          set -euo pipefail
+          node --test commerce/test/security.test.mjs commerce/test/http-sdk.test.mjs commerce/test/hsm-r13-adversarial.test.mjs commerce/test/com7-security-ops.test.mjs 2>&1 | tee artifacts/hsm-r13-adversarial/http-security.log
+          node --test --test-name-pattern='production RPC|missing manifests|production contract-wallet|canonical snapshot|HSM-R02' commerce/test/authority.test.mjs 2>&1 | tee artifacts/hsm-r13-adversarial/authority.log
+          node --test --test-name-pattern='tenant IDOR|delegates have narrow|concurrent identical|reservation failure|private delivery|unknown ancestry|settled-but-unreported|buyer cancellation' commerce/test/service.test.mjs 2>&1 | tee artifacts/hsm-r13-adversarial/service-boundary.log
+          node --test --test-name-pattern='concurrent duplicate|exact proof|exact finalized remedy|origin drift|actual storefront' commerce/test/hsm-r05-refund.test.mjs commerce/test/hsm-r06-arbitration.test.mjs commerce/test/hsm-r11-policy-gates.test.mjs 2>&1 | tee artifacts/hsm-r13-adversarial/financial-policy.log
+          node --test --test-name-pattern='bounded HTTP load' commerce/test/com7-persistence-load.test.mjs 2>&1 | tee artifacts/hsm-r13-adversarial/capacity.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r13-adversarial-${{ github.sha }}
+          path: artifacts/hsm-r13-adversarial
+          if-no-files-found: error
+  supply-chain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact lockfiles and pinned secret scanner
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r13-supply-chain
+          git rev-parse HEAD > artifacts/hsm-r13-supply-chain/qualified-candidate.txt
+          sha256sum commerce/package-lock.json commerce/web/package-lock.json packages/420-sdk/package-lock.json > artifacts/hsm-r13-supply-chain/lockfiles.sha256
+          node --version > artifacts/hsm-r13-supply-chain/toolchain.txt
+          npm --version >> artifacts/hsm-r13-supply-chain/toolchain.txt
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          mkdir -p "$RUNNER_TEMP/hsm-r13-source"
+          git archive HEAD commerce packages/420-sdk docs/commerce/HSM-R13-THREAT-RECONCILIATION.md .github/workflows/hsm-r13-qualification.yml | tar -xf - -C "$RUNNER_TEMP/hsm-r13-source"
+          "$RUNNER_TEMP/gitleaks" dir "$RUNNER_TEMP/hsm-r13-source" --redact --report-format json --report-path artifacts/hsm-r13-supply-chain/secrets.json
+      - name: Dependency advisories on exact lockfiles
+        run: |
+          set -euo pipefail
+          result=0
+          for entry in commerce:backend commerce/web:web packages/420-sdk:sdk; do
+            path="${entry%:*}"; label="${entry#*:}"
+            npm audit --prefix "$path" --audit-level=moderate --json > "artifacts/hsm-r13-supply-chain/audit-$label.json" || result=1
+          done
+          test "$result" -eq 0
+      - name: Static checks and Wallet security build integrity
+        run: |
+          set -euo pipefail
+          npm ci --prefix commerce --ignore-scripts --no-audit
+          npm ci --prefix commerce/web --ignore-scripts --no-audit
+          npm run check --prefix commerce
+          npm run lint --prefix commerce
+          node --check commerce/src/recovery.mjs
+          node --check commerce/src/recovery-cli.mjs
+          npm run lint --prefix commerce/web
+          node --test commerce/web/test/wallet.test.mjs commerce/web/test/native-pay.test.mjs commerce/web/test/public.test.mjs 2>&1 | tee artifacts/hsm-r13-supply-chain/wallet-security.log
+          npm run build --prefix commerce/web 2>&1 | tee artifacts/hsm-r13-supply-chain/build.log
+          grep -F "absent — signing disabled" artifacts/hsm-r13-supply-chain/build.log
+          (cd commerce/web/dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/hsm-r13-supply-chain/build.sha256
+          grep -F "default-src 'none'" commerce/web/dist/_headers
+          sha256sum -c artifacts/hsm-r13-supply-chain/lockfiles.sha256
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r13-supply-chain-${{ github.sha }}
+          path: artifacts/hsm-r13-supply-chain
+          if-no-files-found: error

@@ -1,0 +1,58 @@
+name: HSM-R13 final secret review and build integrity only
+on:
+  push:
+    branches: ['implementation/hsm-r13-security-supply-chain']
+    paths: ['.github/workflows/hsm-r13-final-supply.yml']
+permissions:
+  contents: read
+jobs:
+  final-supply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Bind retained source and lockfiles
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r13-final-supply
+          git rev-parse HEAD > artifacts/hsm-r13-final-supply/qualified-candidate.txt
+          git diff --exit-code c66ac46753fbd95a0624be79784f1d8f8b0f17e2 HEAD -- commerce/src commerce/test commerce/web packages/420-sdk contracts
+          sha256sum commerce/package-lock.json commerce/web/package-lock.json packages/420-sdk/package-lock.json > artifacts/hsm-r13-final-supply/lockfiles.sha256
+          node --version > artifacts/hsm-r13-final-supply/toolchain.txt
+          npm --version >> artifacts/hsm-r13-final-supply/toolchain.txt
+      - name: Exact redacted secret scan and narrow public-identifier review
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          mkdir -p "$RUNNER_TEMP/hsm-r13-source"
+          git archive HEAD commerce packages/420-sdk docs/commerce/HSM-R13-THREAT-RECONCILIATION.md .github/workflows/hsm-r13-qualification.yml .github/workflows/hsm-r13-supply-corrective.yml .github/workflows/hsm-r13-final-supply.yml scripts/commerce/review-hsm-r13-secrets.py | tar -xf - -C "$RUNNER_TEMP/hsm-r13-source"
+          result=0
+          "$RUNNER_TEMP/gitleaks" dir "$RUNNER_TEMP/hsm-r13-source" --redact --report-format json --report-path artifacts/hsm-r13-final-supply/secrets.json || result=$?
+          python3 scripts/commerce/review-hsm-r13-secrets.py "$RUNNER_TEMP/hsm-r13-source" artifacts/hsm-r13-final-supply/secrets.json "$result"
+      - name: Build with required compiled SDK and verify integrity
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          npm ci --prefix packages/420-sdk --ignore-scripts --no-audit
+          npm run build --prefix packages/420-sdk
+          npm ci --prefix commerce/web --ignore-scripts --no-audit
+          npm run build --prefix commerce/web 2>&1 | tee artifacts/hsm-r13-final-supply/build.log
+          grep -F "absent — signing disabled" artifacts/hsm-r13-final-supply/build.log
+          (cd commerce/web/dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/hsm-r13-final-supply/build.sha256
+          grep -F "default-src 'none'" commerce/web/dist/_headers
+          sha256sum -c artifacts/hsm-r13-final-supply/lockfiles.sha256
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r13-final-supply-${{ github.sha }}
+          path: artifacts/hsm-r13-final-supply
+          if-no-files-found: error

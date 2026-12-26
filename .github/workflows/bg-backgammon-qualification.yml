@@ -16,26 +16,38 @@ permissions:
   actions: read
   pull-requests: read
 jobs:
+  hsm-r13-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r13-security-supply-chain') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R13:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r13-closeout-scope.yml
+  hsm-r12-scope:
+    needs: [hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r12-persistence-recovery') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R12:'))))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r12-closeout-scope.yml
   hsm-r11-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r11-shared-services') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R11:'))
+    needs: [hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r11-shared-services') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R11:')))))
     permissions:
       contents: read
     uses: ./.github/workflows/hsm-r11-closeout-scope.yml
   sb17-scope:
-    needs: [hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (((github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))))
+    needs: [hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (((github.event_name == 'pull_request' && github.head_ref == 'feature/shutterbud-sb17') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'SB-17 closeout'))))))
     permissions:
       contents: read
     uses: ./.github/workflows/sb17-closeout-scope.yml
   scope-integration:
-    needs: [sb17-scope, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())
+    needs: [sb17-scope, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())))
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-integration
   integration:
-    needs: [scope-integration, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-integration.result == 'success' && (needs.scope-integration.outputs.required == 'true'))
+    needs: [scope-integration, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-integration.result == 'success' && (needs.scope-integration.outputs.required == 'true'))))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     services:
@@ -155,14 +167,14 @@ jobs:
           path: qualification/
           if-no-files-found: error
   scope-art:
-    needs: [sb17-scope, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())
+    needs: [sb17-scope, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())))
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-art
   art:
-    needs: [scope-art, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-art.result == 'success' && (needs.scope-art.outputs.required == 'true'))
+    needs: [scope-art, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-art.result == 'success' && (needs.scope-art.outputs.required == 'true'))))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -218,14 +230,14 @@ jobs:
           path: qualification/
           if-no-files-found: error
   scope-rules:
-    needs: [sb17-scope, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())
+    needs: [sb17-scope, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())))
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-rules
   rules:
-    needs: [scope-rules, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-rules.result == 'success' && (needs.scope-rules.outputs.required == 'true'))
+    needs: [scope-rules, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-rules.result == 'success' && (needs.scope-rules.outputs.required == 'true'))))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -265,14 +277,14 @@ jobs:
           path: qualification/
           if-no-files-found: error
   scope-ai:
-    needs: [sb17-scope, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())
+    needs: [sb17-scope, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())))
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-ai
   ai:
-    needs: [scope-ai, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-ai.result == 'success' && (needs.scope-ai.outputs.required == 'true'))
+    needs: [scope-ai, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-ai.result == 'success' && (needs.scope-ai.outputs.required == 'true'))))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -320,14 +332,14 @@ jobs:
           path: qualification/
           if-no-files-found: error
   scope-frontend:
-    needs: [sb17-scope, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())
+    needs: [sb17-scope, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())))
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-web
   frontend:
-    needs: [scope-frontend, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-frontend.result == 'success' && (needs.scope-frontend.outputs.required == 'true'))
+    needs: [scope-frontend, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-frontend.result == 'success' && (needs.scope-frontend.outputs.required == 'true'))))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -384,14 +396,14 @@ jobs:
           path: qualification/
           if-no-files-found: error
   scope-backend:
-    needs: [sb17-scope, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())
+    needs: [sb17-scope, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled())))
     uses: ./.github/workflows/qualification-dependency-scope.yml
     with:
       scope: backgammon-backend
   backend:
-    needs: [scope-backend, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-backend.result == 'success' && (needs.scope-backend.outputs.required == 'true'))
+    needs: [scope-backend, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (needs.scope-backend.result == 'success' && (needs.scope-backend.outputs.required == 'true'))))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -434,8 +446,8 @@ jobs:
           if-no-files-found: error
 
   qualification-summary:
-    needs: [scope-art, art, scope-rules, rules, scope-ai, ai, scope-frontend, frontend, scope-backend, backend, scope-integration, integration, sb17-scope, hsm-r11-scope]
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always()))
+    needs: [scope-art, art, scope-rules, rules, scope-ai, ai, scope-frontend, frontend, scope-backend, backend, scope-integration, integration, sb17-scope, hsm-r11-scope, hsm-r12-scope, hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && (always() && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && (always()))))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

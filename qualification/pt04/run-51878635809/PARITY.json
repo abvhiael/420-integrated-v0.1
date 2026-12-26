@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "accepted": 1945,
+  "rejected": 159,
+  "scenarios": 123,
+  "completedMatches": 3,
+  "cards": 64,
+  "fullStateSHA256Parity": true,
+  "all64CardEffects": true,
+  "serializedStateRecoveryParity": true,
+  "completedSeatCounts": [
+    2,
+    4,
+    6
+  ]
+}

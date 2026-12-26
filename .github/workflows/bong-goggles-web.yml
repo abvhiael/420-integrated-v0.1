@@ -15,6 +15,8 @@ on:
       - 'implementation/ca-02-engine' # dedicated engine and integration qualification
       - 'implementation/ca-03-tabletop' # dedicated local tabletop qualification
       - 'implementation/ca-04-ai' # dedicated Canasta AI qualification
+      - 'implementation/ca-05-multiplayer' # dedicated Canasta multiplayer qualification
+      - 'implementation/ca-05-integration' # combined migration and publication qualification
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"

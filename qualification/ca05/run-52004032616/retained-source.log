@@ -1,0 +1,17 @@
+.github/workflows/ca05-multiplayer.yml: OK
+bong-goggles/web/core/canasta-online.css: OK
+bong-goggles/web/core/canasta-online.html: OK
+bong-goggles/web/core/canasta-online.js: OK
+bong-goggles/web/scripts/qualify-ca05-browser.mjs: OK
+cmd/bong-goggles-social/canasta_activation.go: OK
+cmd/bong-goggles-social/canasta_activation_test.go: OK
+cmd/bong-goggles-social/main.go: OK
+deployments/bong-goggles-canasta/runtime-grants.sql: OK
+services/bong-goggles-account-social/canasta_http.go: OK
+services/bong-goggles-account-social/classic_canasta_bots.go: OK
+services/bong-goggles-account-social/classic_canasta_integration_test.go: OK
+services/bong-goggles-account-social/classic_canasta_matches.go: OK
+services/bong-goggles-account-social/classic_canasta_test.go: OK
+services/bong-goggles-account-social/classic_rooms.go: OK
+services/bong-goggles-account-social/classic_rooms_actions.go: OK
+services/bong-goggles-account-social/migrations/028_canasta_matches.sql: OK

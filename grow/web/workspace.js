@@ -1,12 +1,13 @@
-const SECTIONS=Object.freeze(["overview","facilities","plants","environment","equipment","cultivation","harvests","inventory","advice","notifications","administration"]);
+const SECTIONS=Object.freeze(["overview","facilities","plants","genetics","lineage","plant_history","environment","equipment","cultivation","harvests","inventory","advice","notifications","administration"]);
 const MAX=500;
 const ACTION_FIELDS=Object.freeze({
  "facilities.create":["kind","label","parentId","facilityId"],"facilities.rename":["kind","id","label","revision","facilityId"],
  "administration.rename_tenant":["label","revision"],"administration.invite":["subjectId","role","facilityId","zoneId"],
  "administration.delegate":["subjectId","role","facilityId","zoneId","revision"],"administration.activate":["subjectId","revision"],
  "administration.suspend":["subjectId","revision"],"administration.revoke":["subjectId","revision"],
- "plants.create":["facilityId","zoneId","label","state"],"plants.transition":["id","state","revision"],
- "cultivation.record":["facilityId","zoneId","kind","metric","unit","amount","reason"],
+ "plants.create":["facilityId","zoneId","label","state","cultivarId"],"plants.transition":["id","state","revision"],
+ "plants.clone":["facilityId","zoneId","label","parentId"],"plants.link":["id","parentId","kind"],"genetics.register":["label","reason"],
+ "cultivation.record":["facilityId","zoneId","kind","metric","unit","amount","occurredAt","reason"],
  "harvests.record":["facilityId","zoneId","sourceId","amount"],
  "inventory.create":["facilityId","zoneId","kind","unit","label","amount"],
  "inventory.adjust":["facilityId","zoneId","sourceId","kind","amount","reason"],
@@ -16,7 +17,7 @@ const ACTION_FIELDS=Object.freeze({
 const SELECT_VALUES=Object.freeze({
  "facilities.create.kind":["FACILITY","ROOM","ZONE"],"facilities.rename.kind":["FACILITY","ROOM","ZONE"],
  "administration.invite.role":["OWNER","MANAGER","TECHNICIAN","REVIEWER","MAINTAINER"],"administration.delegate.role":["OWNER","MANAGER","TECHNICIAN","REVIEWER","MAINTAINER"],
- "plants.create.state":["SEED","CLONE"],"plants.transition.state":["VEGETATIVE","FLOWERING","HARVESTED","RETIRED"],
+ "plants.link.kind":["CLONE_PARENT","SEED_PARENT"],"plants.create.state":["SEED","CLONE"],"plants.transition.state":["VEGETATIVE","FLOWERING","HARVESTED","RETIRED"],
  "cultivation.record.kind":["NUTRIENT","IRRIGATION","ENVIRONMENT"],
  "cultivation.record.metric":["NUTRIENT_EC","NUTRIENT_PH","NUTRIENT_VOLUME","IRRIGATION_VOLUME","ENV_TEMPERATURE","ENV_HUMIDITY"],
  "cultivation.record.unit":["mS/cm","pH","L","C","%"],
@@ -54,9 +55,10 @@ export function validatePage(payload,section,session){
  !Array.isArray(payload.items)||payload.items.length>MAX||
  !payload.items.every(x=>x&&typeof x.id==="string"&&x.id&&typeof x.title==="string"&&x.title.length<=160&&
  typeof x.summary==="string"&&x.summary.length<=1000&&x.tenantId===session.tenantId&&
- (x.state===undefined||typeof x.state==="string"&&x.state.length<=60)))throw Error("Private response rejected");
+ (x.state===undefined||typeof x.state==="string"&&x.state.length<=60)&&
+ (x.detail===undefined||typeof x.detail==="string"&&x.detail.length<=2000)))throw Error("Private response rejected");
  if(new Set(payload.items.map(x=>x.id)).size!==payload.items.length)throw Error("Duplicate private records");
- return payload.items.map(x=>({id:x.id,title:x.title,summary:x.summary,state:x.state||""}));
+ return payload.items.map(x=>({id:x.id,title:x.title,summary:x.summary,state:x.state||"",detail:x.detail||""}));
 }
 export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
  const origin=endpoint(config,pageOrigin);
@@ -108,7 +110,9 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
  };
  const read=async path=>{
   const prefix="/v1/private/dashboard/";
-  if(typeof path!=="string"||!path.startsWith(prefix)||!session.sections.includes(path.slice(prefix.length)))throw Error("Private read denied");
+  if(typeof path!=="string"||!path.startsWith(prefix))throw Error("Private read denied");
+  const url=new URL(path,origin),section=url.pathname.slice(prefix.length);
+  if(url.origin!==origin||url.hash||!session.sections.includes(section)||url.search&&!["cultivation","lineage","plant_history"].includes(section))throw Error("Private read denied");
   return request(path);
  };
  return {session,request:read,post,logout};
@@ -120,7 +124,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
  refresh=doc.getElementById("workspace-refresh"),logoutButton=doc.getElementById("workspace-logout"),
  loginButton=doc.getElementById("workspace-login"),accountLogin=doc.getElementById("workspace-account-login");
  if(!root||!status||!nav||!heading||!refresh)return;
- let api=null,selected="",generation=0,signingOut=false,expiryTimer;
+ let api=null,selected="",generation=0,signingOut=false,expiryTimer,selectedQuery="";
  const report=text=>{status.textContent=text;};
  function lock(text){
   generation++;clearTimeout(expiryTimer);api=null;selected="";if(logoutButton)logoutButton.hidden=true;if(loginButton)loginButton.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);if(accountLogin)accountLogin.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);nav.replaceChildren();root.replaceChildren();heading.textContent="Private workspace";refresh.disabled=true;report(text);
@@ -132,6 +136,9 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   if(!allowed.length)return;
   const group=doc.createElement("section");group.className="workspace-forms";
   const title=doc.createElement("h3");title.textContent="Authorized workflows";group.append(title);
+  if(section==="plants"||section==="genetics"||section==="cultivation"){
+   const help=doc.createElement("p");help.textContent=section==="plants"?"Register an initial record, link existing parent records, or register a clone with its inherited cultivar. Use the plant IDs and revisions displayed above.":section==="genetics"?"Register reported cultivar identity, not independently verified genetic traits. Catalogue entries are immutable.":"Record observed or manually reported values only. Optional occurrence time is interpreted in your browser’s local timezone and stored in UTC. Blank uses server time. No equipment commands are issued.";group.append(help);
+  }
   if(section==="administration"||section==="facilities"){
    const help=doc.createElement("p");help.textContent=section==="administration"?"Invite creates a suspended membership. An authorized offline operator must enroll both identity bindings before activation. Copy the subject and revision from its record. Leave scope blank for tenant-wide delegation; a zone requires its facility. Revocation is permanent.":"Use the IDs and revision shown in the hierarchy. For rooms, parent ID is the facility; for zones, parent ID is the room and facility ID is required. Rename a zone with its facility ID.";group.append(help);
   }
@@ -149,13 +156,13 @@ export function boot(doc=globalThis.document,win=globalThis.window){
      for(const value of values){const opt=doc.createElement("option");opt.value=value;opt.textContent=value;input.append(opt);}
     }else{
      input=doc.createElement("input");
-     input.type=field==="amount"||field==="revision"?"number":"text";
-     if(field==="amount"){input.min="0";input.step="any";}
+     input.type=field==="amount"||field==="revision"?"number":field==="occurredAt"?"datetime-local":"text";
+     if(field==="amount"){if(section!=="cultivation")input.min="0";input.step="any";}
      if(field==="revision"){input.min="1";input.step="1";}
      input.maxLength=field==="reason"?1000:field==="subjectId"?180:160;
     }
     input.id=id;input.name=field;
-    input.required=!(field==="reason"||field==="parentId"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
+    input.required=!(field==="reason"||field==="cultivarId"||field==="occurredAt"||field==="parentId"&&section==="facilities"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
     wrapper.append(input);form.append(wrapper);
    }
    const button=doc.createElement("button");button.type="submit";
@@ -168,7 +175,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
     const data={operation:action.split(".")[1],requestId:win.crypto?.randomUUID?.()};
     for(const field of fields){
      const value=form.elements.namedItem(field)?.value??"";
-     if(value!=="")data[field]=field==="amount"||field==="revision"?Number(value):value;
+     if(value!=="")data[field]=field==="amount"||field==="revision"?Number(value):field==="occurredAt"?new Date(value).toISOString():value;
     }
     try{
      if(!data.requestId)throw Error("Secure request identifier unavailable");
@@ -183,7 +190,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
       URL.revokeObjectURL(href);
      }
      report("Action accepted. Reloading authorized records…");
-     await display(section);
+     await display(section,selectedQuery);
     }catch{report("Action denied or unavailable. No mutation was confirmed.");}
     finally{button.disabled=false;}
    });
@@ -192,20 +199,53 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   root.append(group);
  }
 
- async function display(section){
-  const current=++generation;selected=section;
+ function historyFilter(section,query){
+  if(!["cultivation","lineage","plant_history"].includes(section))return;
+  const group=doc.createElement("section");group.className="workspace-forms";
+  const form=doc.createElement("form");form.className="workspace-action";
+  const title=doc.createElement("h3");title.textContent=section==="cultivation"?"Filter recorded history":"Filter by plant ID";form.append(title);
+  const prior=new URLSearchParams(query);
+  const fields=section==="cultivation"?["facilityId","zoneId","kind","from","to"]:["plantId"];
+  for(const field of fields){
+   const label=doc.createElement("label");label.textContent=field.replace(/([A-Z])/g," $1");
+   let input;
+   if(field==="kind"){
+    input=doc.createElement("select");
+    for(const value of ["NUTRIENT","IRRIGATION","ENVIRONMENT"]){const option=doc.createElement("option");option.value=value;option.textContent=value;input.append(option);}
+   }else{input=doc.createElement("input");input.type=field==="from"||field==="to"?"datetime-local":"text";}
+   input.name=field;input.required=true;
+   if(prior.has(field)){
+    if(input.type==="datetime-local"){const date=new Date(prior.get(field));if(Number.isFinite(date.getTime()))input.value=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);}
+    else input.value=prior.get(field);
+   }
+   label.append(input);form.append(label);
+  }
+  const apply=doc.createElement("button");apply.type="submit";apply.textContent="Apply filter";form.append(apply);
+  const clear=doc.createElement("button");clear.type="button";clear.textContent="Clear filter";clear.addEventListener("click",()=>display(section));form.append(clear);
+  form.addEventListener("submit",event=>{
+   event.preventDefault();const params=new URLSearchParams();
+   try{for(const field of fields){let value=form.elements.namedItem(field).value;if(field==="from"||field==="to")value=new Date(value).toISOString();params.set(field,value);}
+    void display(section,"?"+params.toString());
+   }catch{report("Invalid history date or scope.");}
+  });
+  group.append(form);root.append(group);
+ }
+ async function display(section,query=""){
+  const current=++generation;selected=section;selectedQuery=query;
   root.replaceChildren();heading.textContent=section[0].toUpperCase()+section.slice(1);report("Loading authorized records…");
   try{
    if(!api||!api.session.sections.includes(section))throw Error("Section not authorized");
    const instance=api;
-   const records=validatePage(await instance.request("/v1/private/dashboard/"+encodeURIComponent(section)),section,instance.session);
+   const records=validatePage(await instance.request("/v1/private/dashboard/"+encodeURIComponent(section)+query),section,instance.session);
    if(current!==generation)return;
+   historyFilter(section,query);
    if(!records.length){report("No records available for this section.");forms(section);return;}
    for(const record of records){
     const card=doc.createElement("article");card.className="workspace-card";
     const h=doc.createElement("h3");h.textContent=record.title;
     const p=doc.createElement("p");p.textContent=record.summary;
     card.append(h,p);
+    if(record.detail){const detail=doc.createElement("p");detail.textContent=record.detail;card.append(detail);}
     if(record.state){const small=doc.createElement("small");small.textContent=record.state;card.append(small);}
     root.append(card);
    }
@@ -235,7 +275,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
    else report("Your account has no authorized dashboard sections.");
   }catch{if(current===generation)lock("Private workspace unavailable. No public directory identity grants access to cultivation data.");}
  }
- refresh.addEventListener("click",()=>selected?display(selected):connect());
+ refresh.addEventListener("click",()=>selected?display(selected,selectedQuery):connect());
  if(loginButton)loginButton.addEventListener("click",async()=>{
   loginButton.disabled=true;
   try{

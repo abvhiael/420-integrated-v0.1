@@ -185,7 +185,7 @@ AND s.revoked_at IS NULL AND s.expires_at>clock_timestamp() AND m.state='ACTIVE'
 	if role != "OWNER" && role != "MANAGER" && role != "TECHNICIAN" && role != "REVIEWER" && role != "MAINTAINER" {
 		return Session{}, errors.New("unknown membership role")
 	}
-	s.Sections = []string{"overview", "facilities", "plants", "environment", "cultivation", "harvests", "inventory", "advice", "notifications"}
+	s.Sections = []string{"overview", "facilities", "plants", "genetics", "lineage", "plant_history", "environment", "cultivation", "harvests", "inventory", "advice", "notifications"}
 	if role == "MAINTAINER" {
 		s.Sections = []string{"equipment"}
 	} else {
@@ -194,14 +194,17 @@ AND s.revoked_at IS NULL AND s.expires_at>clock_timestamp() AND m.state='ACTIVE'
 		}
 		switch role {
 		case "OWNER", "MANAGER":
-			s.Actions = []string{"facilities.create", "facilities.rename", "plants.create", "plants.transition",
+			s.Actions = []string{"facilities.create", "facilities.rename", "plants.create", "plants.transition", "plants.clone", "plants.link",
 				"cultivation.record", "harvests.record", "inventory.create", "inventory.adjust",
 				"inventory.export", "advice.review"}
 		case "TECHNICIAN":
-			s.Actions = []string{"plants.create", "plants.transition", "cultivation.record", "harvests.record", "advice.review"}
+			s.Actions = []string{"plants.create", "plants.transition", "plants.clone", "plants.link", "cultivation.record", "harvests.record", "advice.review"}
 		case "REVIEWER":
 			s.Actions = []string{"inventory.export"}
 		}
+	}
+	if (role == "OWNER" || role == "MANAGER" || role == "TECHNICIAN") && !facility.Valid && !zone.Valid {
+		s.Actions = append(s.Actions, "genetics.register")
 	}
 	if role == "OWNER" && !facility.Valid && !zone.Valid {
 		s.Sections = append(s.Sections, "administration")

@@ -28,47 +28,52 @@ func (s SQLStore) transaction(ctx context.Context, tenant string, fn func(*sql.T
 func (s SQLStore) Get(ctx context.Context, tenant, id string) (Plant, error) {
 	var p Plant
 	err := s.transaction(ctx, tenant, func(tx *sql.Tx) error {
-		return tx.QueryRowContext(ctx, "SELECT tenant_id::text,plant_id::text,facility_id::text,zone_id::text,label,state,revision,coalesce(cultivar_id::text,'') FROM grow_private.plants WHERE tenant_id=$1::uuid AND plant_id=$2::uuid", tenant, id).
-			Scan(&p.TenantID, &p.ID, &p.FacilityID, &p.ZoneID, &p.Label, &p.State, &p.Revision, &p.CultivarID)
+		return tx.QueryRowContext(ctx, "SELECT tenant_id::text,plant_id::text,facility_id::text,zone_id::text,label,state,revision,coalesce(cultivar_id::text,''),created_by FROM grow_private.plants WHERE tenant_id=$1::uuid AND plant_id=$2::uuid", tenant, id).
+			Scan(&p.TenantID, &p.ID, &p.FacilityID, &p.ZoneID, &p.Label, &p.State, &p.Revision, &p.CultivarID, &p.CreatedBy)
 	})
 	if errors.Is(err, sql.ErrNoRows) {
 		return Plant{}, ErrDenied
 	}
 	return p, err
 }
-func (s SQLStore) Create(ctx context.Context, p Plant) (Plant, error) {
-	err := s.transaction(ctx, p.TenantID, func(tx *sql.Tx) error {
-		_, err := tx.ExecContext(ctx, "INSERT INTO grow_private.plants(tenant_id,plant_id,facility_id,zone_id,label,state,cultivar_id) VALUES ($1::uuid,$2::uuid,$3::uuid,$4::uuid,$5,$6,NULLIF($7,'')::uuid)", p.TenantID, p.ID, p.FacilityID, p.ZoneID, p.Label, p.State, p.CultivarID)
-		return err
+
+// All lifecycle writes go through the attested database function, which
+// rechecks membership and records provenance in the same transaction.
+func (s SQLStore) write(ctx context.Context, tenant, op, actor, entity, facility, zone, label, stage, cultivar, parent, relation string, expected int64, description string) (int64, error) {
+	var revision int64
+	err := s.transaction(ctx, tenant, func(tx *sql.Tx) error {
+		return tx.QueryRowContext(ctx, `SELECT grow_private.plant_write(
+$1,$2,$3::uuid,NULLIF($4,'')::uuid,NULLIF($5,'')::uuid,$6,$7,NULLIF($8,'')::uuid,NULLIF($9,'')::uuid,$10,$11,$12)`,
+			op, actor, entity, facility, zone, label, stage, cultivar, parent, relation, expected, description).Scan(&revision)
 	})
+	return revision, err
+}
+func (s SQLStore) Create(ctx context.Context, p Plant) (Plant, error) {
+	revision, err := s.write(ctx, p.TenantID, "create", p.CreatedBy, p.ID, p.FacilityID, p.ZoneID, p.Label, string(p.State), p.CultivarID, "", "", 0, "")
 	if err != nil {
 		return Plant{}, err
 	}
-	p.Revision = 1
+	p.Revision = revision
 	return p, nil
 }
 func (s SQLStore) ChangeStage(ctx context.Context, p Plant, expected int64, actor string) (Plant, error) {
-	err := s.transaction(ctx, p.TenantID, func(tx *sql.Tx) error {
-		var old Stage
-		err := tx.QueryRowContext(ctx, "SELECT state FROM grow_private.plants WHERE tenant_id=$1::uuid AND plant_id=$2::uuid AND revision=$3 FOR UPDATE", p.TenantID, p.ID, expected).Scan(&old)
-		if errors.Is(err, sql.ErrNoRows) {
-			return ErrConflict
-		}
-		if err != nil {
-			return err
-		}
-		if !canMove(old, p.State) {
-			return ErrInvalid
-		}
-		if err = tx.QueryRowContext(ctx, "UPDATE grow_private.plants SET state=$1,revision=revision+1 WHERE tenant_id=$2::uuid AND plant_id=$3::uuid AND revision=$4 RETURNING revision", p.State, p.TenantID, p.ID, expected).Scan(&p.Revision); err != nil {
-			return err
-		}
-		_, err = tx.ExecContext(ctx, "INSERT INTO grow_private.plant_events(tenant_id,event_id,plant_id,actor_subject,from_state,to_state,expected_revision) VALUES ($1::uuid,gen_random_uuid(),$2::uuid,$3,$4,$5,$6)", p.TenantID, p.ID, actor, old, p.State, expected)
-		return err
-	})
+	revision, err := s.write(ctx, p.TenantID, "transition", actor, p.ID, "", "", "", string(p.State), "", "", "", expected, "")
 	if err != nil {
 		return Plant{}, err
 	}
+	p.Revision = revision
+	return p, nil
+}
+func (s SQLStore) RegisterCultivar(ctx context.Context, c Cultivar) error {
+	_, err := s.write(ctx, c.TenantID, "cultivar", c.Actor, c.ID, "", "", c.Name, "", "", "", "", 0, c.Description)
+	return err
+}
+func (s SQLStore) CloneFrom(ctx context.Context, p Plant, parent string) (Plant, error) {
+	revision, err := s.write(ctx, p.TenantID, "clone", p.CreatedBy, p.ID, p.FacilityID, p.ZoneID, p.Label, string(Clone), "", parent, "", 0, "")
+	if err != nil {
+		return Plant{}, err
+	}
+	p.Revision = revision
 	return p, nil
 }
 func (s SQLStore) Ancestors(ctx context.Context, tenant, id string) ([]string, error) {
@@ -94,8 +99,6 @@ UNION SELECT l.parent_id FROM grow_private.plant_lineage l JOIN ancestors a ON a
 	return ids, err
 }
 func (s SQLStore) Link(ctx context.Context, e Edge) error {
-	return s.transaction(ctx, e.TenantID, func(tx *sql.Tx) error {
-		_, err := tx.ExecContext(ctx, "INSERT INTO grow_private.plant_lineage(tenant_id,child_id,parent_id,relation) VALUES ($1::uuid,$2::uuid,$3::uuid,$4)", e.TenantID, e.ChildID, e.ParentID, e.Relation)
-		return err
-	})
+	_, err := s.write(ctx, e.TenantID, "link", e.Actor, e.ChildID, "", "", "", "", "", e.ParentID, e.Relation, 0, "")
+	return err
 }

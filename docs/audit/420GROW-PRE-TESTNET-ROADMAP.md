@@ -9,7 +9,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R03 | Identity, authentication and session security | CLOSED |
 | GROW-R04 | Database architecture, migrations and isolation | CLOSED |
 | GROW-R05 | Tenant, membership and facility administration | CLOSED |
-| GROW-R06 | Plant lifecycle, genetics and cultivation records | PROPOSED |
+| GROW-R06 | Plant lifecycle, genetics and cultivation records | QUALIFIED — INTEGRATION PENDING |
 | GROW-R07 | Environmental telemetry and equipment observation | PROPOSED |
 | GROW-R08 | Harvest, inventory, traceability and analytics | PROPOSED |
 | GROW-R09 | Dashboard completeness, accessibility and scaling | PROPOSED |
@@ -89,3 +89,7 @@ Seven exact-source scope jobs passed on PR head `d0d20b910796a5b95a859b8267ea8f4
 **CLOSED — qualified and merged.** [PR #1835](https://github.com/abvhiael/420-integrated-v0.1/pull/1835) merged at `7954b15f46a0f7091c7024b550a06fe2de669b6b`; exact PR head `1ac75e5e3f8ac2744a40f43766956034dab306c4`, main baseline `0a26427e19e6a295e48ea746c286e7165bb43263`, merge tree `778639ca0aaf8bbf856252b6b605a4a56bf7ddd5`. All 35 changed paths match the exact PR tree, with no concurrent main changes. All eight exact-source PR scope jobs passed; 117 pre-existing jobs were skipped without changing their executable bodies. No successful application qualification was repeated. The first regression attempt stopped at import ordering before tests; the corrective run retained the passing database/browser evidence and executed only outstanding regression checks.
 
 [Permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/b6469d3161126d606a43bfde5ff487df3e616d56/qualification/1ac75e5e3f8ac2744a40f43766956034dab306c4/grow-r05-pr-closeout) — 9/9 SHA-256 entries independently verified, in addition to 43/43 initial and corrective qualification manifest entries (**52/52 total**). GROW-AUD-006 local implementation finding is closed; GROW-AUD-008 remains OPEN for R06/R09. GROW-R06 is next proposed, not initiated. Offline operator verification of certificate and central account remains required; no live provider, certificate issuance or central account provisioning is claimed. GROW-V2-16 and live testnet acceptance remain blocked; release disposition NO_GO.
+
+## Qualification evidence
+
+Initial run 52018735663 passed 52 Go unit tests/subtests, nine migration assertions, real lifecycle and private dashboard regression. Corrective run 52019015584 passed the isolated gateway matrix, corrected browser contract, build and Chromium. Two formatting-only changes are independently checked against gofmt during integration. Permanent archives: `63164d1076452552132fdca0521d05cfb4d22b35` (24 entries) and `603aff8160bcde07eaa60ecb2f04843898851221` (23 entries). Initial failures and corrective evidence retained; no successful application suite rerun. Release remains NO_GO pending live R16 and subsequent acceptance.

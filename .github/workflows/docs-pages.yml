@@ -79,14 +79,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  hsm-r13-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r13-security-supply-chain') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R13:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r13-closeout-scope.yml
   hsm-r12-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r12-persistence-recovery') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R12:'))
+    needs: [hsm-r13-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r12-persistence-recovery') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R12:'))))
     permissions:
       contents: read
     uses: ./.github/workflows/hsm-r12-closeout-scope.yml
   build:
-    if: always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && ((true))
-    needs: [hsm-r12-scope]
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && ((true)))
+    needs: [hsm-r12-scope, hsm-r13-scope]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -139,12 +145,12 @@ jobs:
           path: site
 
   deploy:
-    if: always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (needs.build.result == 'success' && (true))
+    if: always() && !cancelled() && (needs.hsm-r13-scope.result == 'skipped' || (needs.hsm-r13-scope.result == 'success' && needs.hsm-r13-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r12-scope.result == 'skipped' || (needs.hsm-r12-scope.result == 'success' && needs.hsm-r12-scope.outputs.isolated != 'true')) && (needs.build.result == 'success' && (true)))
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: [build, hsm-r12-scope]
+    needs: [build, hsm-r12-scope, hsm-r13-scope]
     steps:
       - name: Checkout
         uses: actions/checkout@v4

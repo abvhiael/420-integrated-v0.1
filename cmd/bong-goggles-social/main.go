@@ -91,6 +91,16 @@ func main(){
  if e!=nil{log.Fatal("Unsafe central 420ID client configuration")}
  sso,e:=social.NewSignOn(store,broker,key);if e!=nil{log.Fatal(e)}
  handler,e:=social.NewHandler(store,sso,required("SOCIAL420_ORIGIN"));if e!=nil{log.Fatal(e)}
+ // PT-11 remains opt-in and fails closed if the dedicated authority is unavailable.
+ switch os.Getenv("SOCIAL420_POTOPOLY_MODE"){
+ case "","disabled":
+ case "restricted-acceptance":
+  ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
+  e=handler.EnablePotopoly(ctx,required("SOCIAL420_POTOPOLY_NODE"),required("SOCIAL420_POTOPOLY_RUNNER"));done()
+  if e!=nil{log.Fatal("PT-11 Potopoly runtime unavailable")}
+  go handler.Potopoly.Run(context.Background())
+ default:log.Fatal("Unrecognized Potopoly activation mode")
+ }
  // Optional independent Cloudflare Worker proxy credential. Without it,
  // direct requests addressed to the Render hostname remain forbidden.
  if edgeKey:=os.Getenv("SOCIAL420_EDGE_SECRET");edgeKey!=""{

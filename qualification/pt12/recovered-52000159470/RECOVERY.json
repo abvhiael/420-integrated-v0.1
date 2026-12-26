@@ -1,0 +1,16 @@
+{
+  "run": 52000159470,
+  "job": 160778266036,
+  "source": "e389aa828e44667bfa92d4d4529119a4d7fe1d73",
+  "base": "2c6a3287412458ae10e22c0a0665337200e5943d",
+  "qualificationSteps": "success",
+  "workflowConclusion": "failure",
+  "upload": "failed: wrong path",
+  "artifactCount": 0,
+  "originalArtifactRecovered": false,
+  "method": "Timestamped selected lines from retained GitHub Actions job log; parsed browser result from logged JSON; scope from exact commit diff; reconstructed SHA-256 manifest from immutable source bytes. Original runner manifest digests not printed and not recoverable. Runner logged all 22 source and seven evidence checks OK; newly sealed archive is not the original artifact.",
+  "sourceCheckConfirmations": 22,
+  "originalEvidenceSealConfirmations": 7,
+  "passingTestGroups": 3,
+  "testsRepeated": 0
+}

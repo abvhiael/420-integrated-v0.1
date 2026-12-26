@@ -22,7 +22,9 @@ import (
 // The browser uses genuine fixture-broker session cookies and the real
 // authenticated handler, not a mocked API. Only the test listener origin
 // changes; no production host/authentication checks are weakened.
-func TestPT11ChromiumMultiClient(t *testing.T){
+func TestPT11ChromiumMultiClient(t *testing.T){ptBrowser(t,"qualify-pt11-browser.mjs")}
+func TestPT12ChromiumSocial(t *testing.T){ptBrowser(t,"qualify-pt12-browser.mjs")}
+func ptBrowser(t *testing.T,script string){
  store,h,ids,cookies:=pt11Fixture(t)
  if e:=store.Relationship(context.Background(),ids[0],ids[1],"follow",true);e!=nil{t.Fatal(e)}
  if e:=store.Relationship(context.Background(),ids[1],ids[0],"follow",true);e!=nil{t.Fatal(e)}
@@ -60,7 +62,7 @@ func TestPT11ChromiumMultiClient(t *testing.T){
  if e=os.WriteFile(ca,pem.EncodeToMemory(&pem.Block{Type:"CERTIFICATE",Bytes:cert.Raw}),0600);e!=nil{t.Fatal(e)}
  config,e:=json.Marshal(map[string]any{"origin":server.URL,"users":users,"csp":headers["Content-Security-Policy"],"spki":base64.StdEncoding.EncodeToString(pin[:])});if e!=nil{t.Fatal(e)}
  ctx,cancel:=context.WithTimeout(context.Background(),6*time.Minute);defer cancel()
- command:=exec.CommandContext(ctx,h.Potopoly.Node,filepath.Join(root,"scripts/qualify-pt11-browser.mjs"))
+ command:=exec.CommandContext(ctx,h.Potopoly.Node,filepath.Join(root,"scripts",script))
  command.Env=append(os.Environ(),"NODE_EXTRA_CA_CERTS="+ca)
  command.Stdin=strings.NewReader(string(config));command.Stdout=os.Stdout;command.Stderr=os.Stderr
  if e=command.Run();e!=nil{t.Fatal("Chromium qualification failed",e)}

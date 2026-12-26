@@ -10,7 +10,7 @@ test("private endpoint is fail closed and never inherits public directory config
  assert.equal(endpoint({...base,privateApiBaseUrl:"https://user:pass@grow.example/"},"https://grow.example"),null);
  assert.equal(endpoint({...base,privateApiBaseUrl:"https://grow.example/secret"},"https://grow.example"),null);
  assert.equal(endpoint(base,"https://grow.example"),null);
- assert.equal(endpoint({...base,crossOriginApproved:true},"https://grow.example"),"https://private.example");
+ assert.equal(endpoint({...base,crossOriginApproved:true},"https://grow.example"),null);
 });
 test("expired, anonymous, malformed, or duplicate-scope sessions denied",()=>{
  const s=session();
@@ -35,16 +35,16 @@ test("private session fetch is credentialed but never follows redirects or cache
   calls.push({url,opts});
   return{ok:true,headers:{get:()=> "application/json"},text:async()=>JSON.stringify(session())};
  };
- const value=await fetchPrivate({...base,crossOriginApproved:true},"https://grow.example",fetcher);
+ const value=await fetchPrivate(base,"https://private.example",fetcher);
  assert.equal(value.session.tenantId,"tenant-a");
  assert.equal(calls[0].url,"https://private.example/v1/private/session");
- assert.equal(calls[0].opts.credentials,"include");
+ assert.equal(calls[0].opts.credentials,"same-origin");
  assert.equal(calls[0].opts.redirect,"error");
  assert.equal(calls[0].opts.cache,"no-store");
 });
 test("private client fails closed when source is unconfigured or server response is untrusted",async()=>{
  await assert.rejects(fetchPrivate({enabled:false},"https://grow.example",()=>{throw Error("fetch used")}));
- await assert.rejects(fetchPrivate({...base,crossOriginApproved:true},"https://grow.example",async()=>({ok:false,headers:{get:()=> "text/html"}})));
+ await assert.rejects(fetchPrivate(base,"https://private.example",async()=>({ok:false,headers:{get:()=> "text/html"}})));
 });
 
 test("authorized POST requests are CSRF bound and never cached or redirected",async()=>{
@@ -53,18 +53,20 @@ test("authorized POST requests are CSRF bound and never cached or redirected",as
   calls.push({url,opts});
   if(url.endsWith("/v1/private/session"))
    return {ok:true,headers:{get:()=> "application/json"},text:async()=>JSON.stringify(session())};
+  if(url.endsWith("/420id-api/auth/logout"))return {ok:true,status:200,headers:{get:()=>"application/json"},json:async()=>({signedOut:true})};
   return {ok:true,status:204,headers:{get:()=>null}};
  };
- const api=await fetchPrivate({...base,crossOriginApproved:true},"https://grow.example",fetcher);
+ const api=await fetchPrivate(base,"https://private.example",fetcher);
  assert.deepEqual(api.session.actions,["plants.create","plants.transition"]);
  const out=await api.post("/v1/private/action/plants",{operation:"create",label:"test"});
  assert.equal(out.success,true);
  assert.equal(calls[1].opts.method,"POST");
  assert.equal(calls[1].opts.headers["X-CSRF-Token"],"a".repeat(64));
- assert.equal(calls[1].opts.credentials,"include");
+ assert.equal(calls[1].opts.credentials,"same-origin");
  assert.equal(calls[1].opts.redirect,"error");
  assert.equal(calls[1].opts.cache,"no-store");
- await api.logout();
+ assert.deepEqual(await api.logout(),{ok:true,local:true,account:true});
+ assert.equal(calls[3].url,"https://private.example/420id-api/auth/logout");
  assert.equal(calls[2].url,"https://private.example/v1/private/logout");
  assert.equal(calls[2].opts.headers["X-CSRF-Token"],"a".repeat(64));
 });
@@ -74,6 +76,18 @@ test("failed mutations never report success",async()=>{
    return {ok:true,headers:{get:()=> "application/json"},text:async()=>JSON.stringify(session())};
   return {ok:false,status:403,headers:{get:()=> "application/json"},text:async()=> "denied"};
  };
- const api=await fetchPrivate({...base,crossOriginApproved:true},"https://grow.example",fetcher);
+ const api=await fetchPrivate(base,"https://private.example",fetcher);
  await assert.rejects(api.post("/v1/private/action/plants",{operation:"create"}),/denied/);
+});
+
+test("R03 attempts account revocation even if the private session has expired",async()=>{
+ const calls=[];
+ const api=await fetchPrivate(base,"https://private.example",async(url)=>{
+  calls.push(url);
+  if(url.endsWith("/v1/private/session"))return {ok:true,headers:{get:()=>"application/json"},text:async()=>JSON.stringify(session())};
+  if(url.endsWith("/v1/private/logout"))return {status:401};
+  return {status:200,headers:{get:()=>"application/json"},json:async()=>({signedOut:true})};
+ });
+ assert.deepEqual(await api.logout(),{ok:false,local:false,account:true});
+ assert.equal(calls.length,3);
 });

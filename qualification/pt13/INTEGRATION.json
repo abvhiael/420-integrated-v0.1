@@ -9,7 +9,7 @@
   "archiveChecksumsVerified": 14,
   "migration": "029_potopoly_recovery.sql",
   "retainedCanastaMigration": "028_canasta_matches.sql",
-  "status": "integration-pending",
+  "status": "qualified-closure-effective-on-verified-main-merge",
   "productionActivation": false,
   "retainedBlobPins": {
     ".github/workflows/pt13-recovery.yml": "5e68815f46a4db0155eedbdb5ffcf5b2f6ab3a3e",
@@ -38,5 +38,15 @@
     "services/bong-goggles-account-social/potopoly_integration_test.go": "b682b68160751de4974624cb2dc16adce7ab2078",
     "services/bong-goggles-account-social/potopoly_recovery.go": "c28710f2fb4688fe101a2cc3c6d58a89bb6eef8f",
     "services/bong-goggles-account-social/potopoly_recovery_integration_test.go": "ffcda9188e15f01194335fc25d4d078bfc252675"
-  }
+  },
+  "integrationRun": 52009992197,
+  "qualifiedIntegrationSource": "25774c23163a634b6c9eeda7a08fd9cc8b6b79bf",
+  "integrationArchive": "1b5e9e06826ed2c70686997e578469262679ca9b",
+  "finalIntegrationChecksumsVerified": 10,
+  "totalArchiveChecksumsVerified": 24,
+  "verifiedIntegrationPaths": 34,
+  "verifiedRetainedBlobPins": 26,
+  "artifactId": 17936725214,
+  "artifactDigest": "sha256:cdd40f402098154cfd529a472b269818a599011445ff082b8ce20d7644bde8d4",
+  "ciDisposition": "Evidence-only administrative closeout after exact-source qualification; preserve [skip ci] [CF-Pages-Skip]; no protection changes."
 }

@@ -1,6 +1,6 @@
 # CA-04 — Differentiated Canasta computer opponents
 
-Status: QUALIFIED AND CLOSED, effective upon verified integration into main (2026-12-26). CA-05 is next. No production activation.
+Status: QUALIFIED AND CLOSED, effective upon verified integration into main (2026-12-26). CA-05 is qualified in the [multiplayer acceptance register](CA-05-MULTIPLAYER.md). No production activation.
 
 ## Strategy and trust boundary
 
@@ -40,4 +40,4 @@ Original run 51986655289 retained 2,999 completed games and one deadlock trace, 
 - Integration against `daa9e02727738a9dbd824f2553b0b1bfcd52f1c8` retains 21 nonoverlapping concurrent 420Grow/HSM changes; no change to qualified Canasta runtime, test inputs or archived evidence.
 - Original failed results remain permanently retained, not overwritten. No additional simulation or application tests are necessary for this integration. Strategy differentiation is established; monotonic difficulty win-rate superiority is not claimed.
 
-CA-05 is next: authenticated authoritative multiplayer, seat-bound commands, private projections, persistent match state and trusted permission deadlines. CA-06–CA-10 remain gated. BC-17 remains open.
+CA-05 has qualified authenticated authoritative multiplayer, seat-bound commands, private projections, persistent match state and trusted permission deadlines. See [CA-05](CA-05-MULTIPLAYER.md). CA-06–CA-10 remain gated. BC-17 remains open.

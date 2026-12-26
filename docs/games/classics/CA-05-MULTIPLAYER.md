@@ -1,6 +1,6 @@
 # CA-05 — Authenticated authoritative Canasta multiplayer
 
-Status: technically qualified; combined PT-12 integration qualification pending, 2026-12-26.
+Status: QUALIFIED AND CLOSED, effective upon verified integration into main (2026-12-26). Restricted acceptance only; CA-06 next.
 
 Original baseline: `5d7a7ab8d1e194c88b191693ee7a158d1f823386`; integrated against PT-11 baseline `2c6a3287412458ae10e22c0a0665337200e5943d`. CA-01–CA-04 closed. The corrected Go Canasta engine is the authority for network gameplay; CA-04's local JavaScript strategies and original/corrective simulation evidence are retained. Do not expose a live public route or deploy production. Wallet-free local mode remains independent and 420ID is required for authenticated network play, not a wallet.
 
@@ -24,10 +24,10 @@ Original baseline: `5d7a7ab8d1e194c88b191693ee7a158d1f823386`; integrated agains
 7. Wire authenticated Canasta gameplay and computer-seat behavior through server authority; preserve local mode and keep release visibility gated. Use existing 420ID session authority; no wallet, wagers, or reward paths.
 8. Qualify room/session creation for each profile, actor and privacy isolation, stale/duplicate/racing requests, rejected atomic transitions, partnership and permission outcomes, timeout/reconnect, persisted cold restart, complete games, projection and journal integrity, and affected browser integration. Use scoped PostgreSQL-backed qualification rather than broad unrelated suites. Retain CA-04 corpus for CA-08.
 
-CA-06 remains responsible for additional social/history/rematch scope; CA-09/10 publication and production activation remain gated. This initiation record is not technical qualification or an implementation claim.
+CA-06 remains responsible for additional social/history/rematch scope; CA-09/10 publication and production activation remain gated. The preceding inventory is the historical initiation baseline; final qualification is recorded below.
 
 
-## Implemented candidate
+## Qualified implementation
 
 - Reuses the established 420ID-authenticated same-origin HTTP handler, public/private classic room discovery, invitations and roster operations, PostgreSQL room locks and restricted Render service. Canasta has its own typed match adapter and additive migration 028 in the existing service, as Spades/Mahjong do; migrations 026 and 027 remain Potopoly's.
 - Endpoints: `/v1/canasta-matches`, `/v1/canasta-matches/rooms`, `/v1/canasta-matches/rooms/{room}/ready`, `/v1/canasta-matches/{match}`, and `/v1/canasta-matches/{match}/action`. Human consent is bound to the exact room revision; selectable avatar and immutable authenticated seat roster are copied into the match.
@@ -47,4 +47,27 @@ The dedicated workflow compiles only the affected authority/service and startup 
 
 [Run 52001622111](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52001622111) qualified the exact source `fc301f1a0540a40fe238bf4222e4168681b6692c`: three mixed complete matches (17 hands, 1,531 commands, 963 human and 568 computer commands), private room consent, concurrent command admission, permission timeout, cold database/backend restart, restricted grants, three authenticated browser recovery/isolation scenarios and 2,120 published files. All 14 archived evidence files plus original ZIP independently rehashed successfully from commit `22684e9ac8723d97e054b25a6eefc362e33698b0`. Original failed run evidence also retained. [Successful archive](../../../qualification/ca05/run-52001622111/).
 
-Current main `00d95a97c6ad55747a5a00b39631c641151876ef` contains PT-12 changes to the shared HTTP handler, migration registry and publication verifier. Preserve PT-12, renumber the unchanged Canasta migration bytes to 028, combine the independent publication allocations, and qualify the combined database/HTTP/publication boundary without repeating complete match simulations. Live 420ID production smoke remains outside restricted-acceptance scope; its main and manual triggers are preserved.
+Final main baseline `00d95a97c6ad55747a5a00b39631c641151876ef` contains PT-12 changes to the shared HTTP handler, migration registry and publication verifier. Preserved PT-12, renumbered the unchanged Canasta migration bytes to 028, combined the independent publication allocations, and qualified the combined database/HTTP/publication boundary without repeating complete match simulations. Live 420ID production smoke remains outside restricted-acceptance scope; its main and manual triggers are preserved.
+
+
+## Final acceptance register
+
+| Checkpoint | Verified outcome |
+| --- | --- |
+| CA-05.1 — Server authority | PASS — restricted activation and canonical Go authority, 2/3/4 seat profiles |
+| CA-05.2 — Command authorization | PASS — authenticated seat binding, stale/duplicate rejection and concurrent expected-revision serialization |
+| CA-05.3 — Privacy | PASS — private projections and outsider isolation |
+| CA-05.4 — Persistence | PASS — append-only journal, settlement and exact cold process/database recovery |
+| CA-05.5 — Complete games | PASS — three mixed complete games, 17 hands, 1,531 commands, canonical terminal results |
+| CA-05.6 — Permission and reconnection | PASS — acceptance, trusted timeout refusal and between-hand recovery |
+| CA-05.7 — Browser and publication | PASS — three authenticated Chromium recovery/isolation scenarios on each qualified baseline; final 2,121 files, 3 exact assets, 18,305/40,960 bytes |
+| CA-05.8 — Combined integration | PASS — migration 028, private consent, restricted grants, both applications' retained routes and budgets, exact-source scope |
+| Evidence custody | PASS — 15 original successful and 13 integration independent digest comparisons; failed-run archive retained |
+
+- [Combined qualification run 52004032616](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52004032616).
+- [Permanent integration evidence](../../../qualification/ca05/run-52004032616/), artifact 17934251197; original ZIP SHA-256 `6caf506e6268805bb42b5bcbf10461e9d315985320565b1eb02e9676d8cdadce`.
+- Exact integration source `2734f1751db05fa4d0b68cb12e6536e773320d61`; archive commit `d4314cb9996d4706cc7fa921ff4e38ee5cd17280`; main baseline `00d95a97c6ad55747a5a00b39631c641151876ef`.
+- Independently recalculated all 12 integration artifact-member SHA-256 digests and the original ZIP digest from committed repository bytes. No mismatches.
+- Previous complete matches and CA-04 simulation evidence retained. No repeat full-match simulations, no production deployment, no live database migration. The 30-second human permission deadline and bounded server persistence are restricted-acceptance policy; server AI policy is not claimed identical to the qualified local JavaScript policy.
+
+CA-06 (social integration, history and rematches) is next. CA-07–CA-10 remain planned; BC-17 remains open.

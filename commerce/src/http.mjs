@@ -1,17 +1,19 @@
 import { createServer } from 'node:http';
 import { Fault, requireThat, integer, keys } from './security.mjs';
 
-export function commerceServer(service, auth, { origin, now = Date.now, rateLimit = 120 } = {}) {
-  const rates=new Map(); let active=0;
+export function commerceServer(service, auth, { origin, now = Date.now, rateLimit = 120, bodyTimeoutMs = 10000 } = {}) {
+  const rates=new Map(); let active=0,rateWindow=null;
+  requireThat(Number.isSafeInteger(bodyTimeoutMs)&&bodyTimeoutMs>0&&bodyTimeoutMs<=10000,'invalid_body_timeout');
   const server=createServer(async (req,res)=>{
     const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",'X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()','Referrer-Policy':'no-referrer',...(origin.startsWith('https:')?{'Strict-Transport-Security':'max-age=31536000'}:{})};
     let counted=false;
-    const send=(status,value)=>{if(!res.writableEnded){res.writeHead(status,headers);res.end(JSON.stringify({schema:'420-commerce-api-v1',...value}));}};
+    const send=(status,value)=>{if(!res.writableEnded&&!res.destroyed&&!res.headersSent){res.writeHead(status,req.complete?headers:{...headers,Connection:'close'});res.end(JSON.stringify({schema:'420-commerce-api-v1',...value}));}};
     try {
       requireThat(active<32,'service_capacity',429); active++; counted=true;
       // Reverse proxy must NOT rewrite this using untrusted X-Forwarded-For.
-      const key=req.socket.remoteAddress, window=Math.floor(now()/60000), rate=rates.get(key);
-      for(const [k,v] of rates)if(v.window!==window)rates.delete(k);
+      const key=req.socket.remoteAddress, window=Math.floor(now()/60000);
+      if(rateWindow!==window){rates.clear();rateWindow=window;}
+      const rate=rates.get(key);
       requireThat(rates.size<10000||rates.has(key),'rate_capacity',429);
       if(!rate||rate.window!==window)rates.set(key,{window,count:1});else {rate.count++;requireThat(rate.count<=rateLimit,'rate_limit',429);}
       const rawPath=req.url.split('?')[0];requireThat(req.url.length<=2048&&/^\/v1\/[A-Za-z0-9/_-]+$/.test(rawPath)&&!rawPath.includes('//')&&!req.url.includes('#')&&!/%(?![0-9a-fA-F]{2})/.test(req.url),'invalid_path');
@@ -23,7 +25,17 @@ export function commerceServer(service, auth, { origin, now = Date.now, rateLimi
       let raw=Buffer.alloc(0);
       const maximum=path.endsWith('/media')?5*1024*1024:65536;
       if(req.headers['content-length'])requireThat(Number(req.headers['content-length'])<=maximum,'body_size',413);
-      for await(const chunk of req){requireThat(raw.length+chunk.length<=maximum,'body_size',413);raw=Buffer.concat([raw,chunk]);}
+      // Bound wall-clock body admission and avoid quadratic copying on fragmented input.
+      let received=0;
+      const bodyTimer=setTimeout(()=>req.destroy(),bodyTimeoutMs);
+      try {
+        for await(const chunk of req.iterator({destroyOnReturn:false})){
+          const next=received+chunk.length;requireThat(next<=maximum,'body_size',413);
+          if(next>raw.length){const grown=Buffer.allocUnsafe(Math.min(maximum,Math.max(next,raw.length*2,4096)));raw.copy(grown,0,0,received);raw=grown;}
+          chunk.copy(raw,received);received=next;
+        }
+      } finally { clearTimeout(bodyTimer); }
+      raw=raw.subarray(0,received);
       if(method==='GET')requireThat(raw.length===0,'get_body');
       const publicPath=['/v1/health','/v1/storefronts','/v1/search','/v1/categories'].includes(path)||/^\/v1\/(storefronts|products|media)\/[^/]+$/.test(path)||/^\/v1\/products\/[a-f0-9]{64}\/availability$/.test(path);
       let actor=null;

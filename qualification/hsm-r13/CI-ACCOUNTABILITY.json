@@ -1,0 +1,62 @@
+{
+  "adversarial_tests": 52,
+  "archive_run": 51874265917,
+  "qualified_sha": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+  "records": [
+    {
+      "artifact": 17881712940,
+      "conclusion": "success",
+      "job": 160366729106,
+      "member_count": 7,
+      "name": "adversarial",
+      "qualified_sha": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+      "run": 51870630988,
+      "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2"
+    },
+    {
+      "artifact": 17881618055,
+      "conclusion": "failure",
+      "job": 160366729391,
+      "member_count": 4,
+      "name": "supply-original",
+      "qualified_sha": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+      "run": 51870630988,
+      "sha256": "3c16b8b69250c560657a74a7c5c4a182cecde787c5f01bd8822049d220b5fe5f"
+    },
+    {
+      "artifact": 17882166164,
+      "conclusion": "failure",
+      "job": 160371155791,
+      "member_count": 1,
+      "name": "supply-first-corrective",
+      "qualified_sha": "d220148b939eb0ccff98fae8a82d0a4c54544f6b",
+      "run": 51871995067,
+      "sha256": "13f27f2fb41f57dd7813743813565aa8d8f94515a94c739d0aa23907059413a9"
+    },
+    {
+      "artifact": 17882761246,
+      "conclusion": "failure",
+      "job": 160373093245,
+      "member_count": 9,
+      "name": "supply-second-corrective",
+      "qualified_sha": "3b43dd37e44ec46584b485e9cbac7a20b1c88753",
+      "run": 51872595635,
+      "sha256": "6fbb42845fc91489a7358f3415a7621129e52534fbaa300dc1615cfb4bbb47e0"
+    },
+    {
+      "artifact": 17882945313,
+      "conclusion": "success",
+      "job": 160374168271,
+      "member_count": 7,
+      "name": "supply-corrective",
+      "qualified_sha": "d75fd52b50ad9adc54a923b9a6138d0332cfcbb8",
+      "run": 51872937121,
+      "sha256": "7cecb9c5db76687c91f9ccc82917f42e1cb6a9ca5f7197dbb6e386a5697cda73"
+    }
+  ],
+  "reviewed_false_positives": 1,
+  "scope": "Retained original adversarial result, retained all three failed supply attempts and corrective evidence; no application tests during archive.",
+  "supply_chain_sha": "d75fd52b50ad9adc54a923b9a6138d0332cfcbb8",
+  "unresolved_secret_findings": 0,
+  "wallet_tests": 37
+}

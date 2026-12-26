@@ -67,6 +67,11 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
  };
  const session=validateSession(await request("/v1/private/session"));
  const post=async(path,payload)=>{
+  const prefix="/v1/private/action/";
+  if(typeof path!=="string"||!path.startsWith(prefix)||!payload||typeof payload!=="object"||Array.isArray(payload))throw Error("Private action denied");
+  const section=path.slice(prefix.length), action=section+"."+payload.operation;
+  if(!session.sections.includes(section)||!session.actions.includes(action)||!Object.hasOwn(ACTION_FIELDS,action)||
+     Object.keys(payload).some(key=>key!=="operation"&&key!=="requestId"&&!ACTION_FIELDS[action].includes(key)))throw Error("Private action denied");
   const response=await fetcher(origin+path,{method:"POST",credentials:"include",mode:"cors",redirect:"error",cache:"no-store",
    headers:{"Content-Type":"application/json","X-CSRF-Token":session.csrf,Accept:"text/csv, application/json"},
    body:JSON.stringify(payload),signal:AbortSignal.timeout(10000)});
@@ -82,7 +87,12 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
  const logout=async()=>fetcher(origin+"/v1/private/logout",{method:"POST",credentials:"include",
   mode:"cors",redirect:"error",cache:"no-store",headers:{"X-CSRF-Token":session.csrf},
   signal:AbortSignal.timeout(10000)});
- return {session,request,post,logout};
+ const read=async path=>{
+  const prefix="/v1/private/dashboard/";
+  if(typeof path!=="string"||!path.startsWith(prefix)||!session.sections.includes(path.slice(prefix.length)))throw Error("Private read denied");
+  return request(path);
+ };
+ return {session,request:read,post,logout};
 }
 export function boot(doc=globalThis.document,win=globalThis.window){
  if(!doc||!win)return;

@@ -72,6 +72,17 @@ func permitted(s Scope, facility, zone string, action security.Action) bool {
 		}, action)
 }
 
+// allowedKind is checked on both sides of the persistence boundary. A worker
+// or store cannot turn an existing private notification into an authority-bearing event.
+func allowedKind(kind string) bool {
+	switch kind {
+	case "HARVEST_RECORDED", "EQUIPMENT_ALERT", "AI_REVIEW_READY":
+		return true
+	default:
+		return false
+	}
+}
+
 // Queue accepts an allowlisted source reference, never a sensitive payload.
 func (s Service) Queue(ctx context.Context, scope Scope, event Event, now time.Time) error {
 	if s.Store == nil || event.TenantID != scope.TenantID ||
@@ -83,9 +94,7 @@ func (s Service) Queue(ctx context.Context, scope Scope, event Event, now time.T
 		event.CreatedAt.Before(now.Add(-24*time.Hour)) {
 		return ErrInvalid
 	}
-	switch event.Kind {
-	case "HARVEST_RECORDED", "EQUIPMENT_ALERT", "AI_REVIEW_READY":
-	default:
+	if !allowedKind(event.Kind) {
 		return ErrInvalid
 	}
 	return s.Store.Queue(ctx, event, scope.Principal.SubjectID)
@@ -105,7 +114,7 @@ func (s Service) Dispatch(ctx context.Context, tenant, worker string, now time.T
 		return err
 	}
 	if delivery.TenantID != tenant || delivery.EventID == "" || delivery.FacilityID == "" ||
-		delivery.ZoneID == "" || delivery.SourceID == "" {
+		delivery.ZoneID == "" || delivery.SourceID == "" || !allowedKind(delivery.Kind) {
 		return ErrDenied
 	}
 	err = s.Notifier.Send(ctx, delivery)

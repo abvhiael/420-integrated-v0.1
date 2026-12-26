@@ -5,7 +5,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | Step | Scope | State |
 | --- | --- | --- |
 | GROW-R01 | Canonical inventory and exact-source reconciliation | CLOSED |
-| GROW-R02 | Protocol contracts and authority isolation | PROPOSED |
+| GROW-R02 | Protocol contracts and authority isolation | IN PROGRESS |
 | GROW-R03 | Identity, authentication and session security | PROPOSED |
 | GROW-R04 | Database architecture, migrations and isolation | PROPOSED |
 | GROW-R05 | Tenant, membership and facility administration | PROPOSED |

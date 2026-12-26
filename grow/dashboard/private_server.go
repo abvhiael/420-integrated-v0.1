@@ -5,6 +5,7 @@ import (
 	"crypto/subtle"
 	"encoding/hex"
 	"encoding/json"
+	"io"
 	"net/http"
 	"strings"
 	"time"
@@ -47,6 +48,31 @@ func verifyCSRF(r *http.Request) bool {
 	want, _ := hex.DecodeString(csrfToken(cookie.Value))
 	return subtle.ConstantTimeCompare(header, want) == 1
 }
+// Only these application-local operations may be delegated to an Actions adapter.
+// A session assertion is a restriction on this set, never a new authority.
+func localAction(section, operation string) bool {
+	switch section + "." + operation {
+	case "facilities.create", "facilities.rename", "plants.create", "plants.transition",
+		"cultivation.record", "harvests.record", "inventory.create", "inventory.adjust",
+		"inventory.export", "advice.review":
+		return true
+	default:
+		return false
+	}
+}
+
+func localSessionActions(session Session) bool {
+	seen := make(map[string]bool, len(session.Actions))
+	for _, action := range session.Actions {
+		section, operation, ok := strings.Cut(action, ".")
+		if !ok || !localAction(section, operation) || seen[action] {
+			return false
+		}
+		seen[action] = true
+	}
+	return true
+}
+
 func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store, private")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
@@ -100,7 +126,7 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		session, err := s.Handler.Auth.Verify(r)
-		if err != nil || session.SubjectID == "" || !session.ExpiresAt.After(time.Now()) {
+		if err != nil || session.TenantID == "" || session.SubjectID == "" || !session.ExpiresAt.After(time.Now()) {
 			http.Error(w, "unauthorized", http.StatusUnauthorized)
 			return
 		}
@@ -122,19 +148,23 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		r.Body = http.MaxBytesReader(w, r.Body, 8192)
 		var body json.RawMessage
-		if err = json.NewDecoder(r.Body).Decode(&body); err != nil || len(body) == 0 {
+		decoder := json.NewDecoder(r.Body)
+		if err = decoder.Decode(&body); err != nil || len(body) == 0 || decoder.Decode(new(any)) != io.EOF {
 			http.Error(w, "invalid request", http.StatusBadRequest)
 			return
 		}
-		var request struct {
-			Operation string `json:"operation"`
-		}
-		if json.Unmarshal(body, &request) != nil {
+		// Validate the complete request before an adapter sees it. Unknown fields
+		// (such as wallet, signature, public visibility or settlement payloads)
+		// cannot be smuggled through an otherwise permitted local operation.
+		var request ActionInput
+		input := json.NewDecoder(strings.NewReader(string(body)))
+		input.DisallowUnknownFields()
+		if input.Decode(&request) != nil || request.Operation == "" {
 			http.Error(w, "invalid request", http.StatusBadRequest)
 			return
 		}
-		if request.Operation == "" {
-			http.Error(w, "invalid operation", http.StatusBadRequest)
+		if !localSessionActions(session) || !localAction(section, request.Operation) {
+			http.Error(w, "action not authorized", http.StatusForbidden)
 			return
 		}
 		allowedAction := false
@@ -174,8 +204,12 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		session, err := s.Handler.Auth.Verify(r)
-		if err != nil {
+		if err != nil || session.TenantID == "" || session.SubjectID == "" || !session.ExpiresAt.After(time.Now()) {
 			http.Error(w, "unauthorized", 401)
+			return
+		}
+		if !localSessionActions(session) {
+			http.Error(w, "invalid session", 403)
 			return
 		}
 		cookie, err := r.Cookie(CookieName)

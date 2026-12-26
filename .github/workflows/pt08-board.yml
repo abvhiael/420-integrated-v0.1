@@ -1,0 +1,152 @@
+name: PT-08 Potopoly token movement and property visualization qualification
+on:
+  push:
+    branches: [implementation/pt-08-board]
+    paths: ['.github/workflows/pt08-board.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt08-board
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /bong-goggles/web/core/
+            /bong-goggles/web/assets/games/potopoly/
+            /bong-goggles/web/package.json
+            /bong-goggles/web/_headers
+            /bong-goggles/web/scripts/build.mjs
+            /bong-goggles/web/scripts/qualify-web.mjs
+            /bong-goggles/web/scripts/potopoly-art-manifest.json
+            /bong-goggles/web/scripts/qualify-pt08-browser.mjs
+            /bong-goggles/web/test/potopoly-board.test.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact scope and unchanged prior authorities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt08"
+          git rev-parse HEAD > "$RUNNER_TEMP/pt08/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY' | tee "$RUNNER_TEMP/pt08/SCOPE.json"
+          import json,subprocess
+          from pathlib import Path
+          base='ac15c0730705bf29886ca763a9ed3f061246e080'
+          changed=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
+          allowed={'.github/workflows/bong-goggles-web.yml','.github/workflows/pt08-board.yml','bong-goggles/web/core/potopoly-board.js','bong-goggles/web/core/potopoly-board-preview.js','bong-goggles/web/core/potopoly-table.js','bong-goggles/web/core/potopoly-table.css','bong-goggles/web/core/potopoly-table.html','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/scripts/qualify-pt08-browser.mjs','bong-goggles/web/test/potopoly-board.test.js'}
+          assert changed==allowed,(changed,allowed)
+          for p in ['potopoly-engine.js','potopoly-rules.json','potopoly-cards.json','potopoly-dice.js','potopoly-currency.js','potopoly-currency-preview.js','potopoly-art.js']:
+              name='bong-goggles/web/core/'+p
+              assert Path(name).read_bytes()==subprocess.check_output(['git','show',base+':'+name]),name
+          assets=list(Path('bong-goggles/web/assets/games/potopoly/tokens').glob('*.png'))+list(Path('bong-goggles/web/assets/games/potopoly/buildings').glob('*.png'))+[Path('bong-goggles/web/assets/games/potopoly/potopoly-little-critters-board.png')]
+          assert len(assets)==19,len(assets)
+          for name in assets:
+              assert name.read_bytes()==subprocess.check_output(['git','show',base+':'+str(name)]),name
+          for path,cap in [('core/potopoly-board.js',16384),('core/potopoly-board-preview.js',4096),('core/potopoly-table.js',16384),('core/potopoly-table.css',12288),('core/potopoly-table.html',8192)]:
+              assert 0<Path('bong-goggles/web/'+path).stat().st_size<=cap,path
+          print(json.dumps({'status':'PASS','base':base,'changed':sorted(changed),'assetIdentities':len(assets),'engineUnchanged':True,'diceUnchanged':True,'currencyUnchanged':True},indent=2))
+          PY
+          for f in bong-goggles/web/core/potopoly-{board.js,board-preview.js,table.js} bong-goggles/web/scripts/qualify-pt08-browser.mjs; do node --check "$f"; done
+          sha256sum bong-goggles/web/core/potopoly-{board.js,board-preview.js,table.js,table.css,table.html,engine.js,rules.json,cards.json,dice.js,currency.js,currency-preview.js,art.js} bong-goggles/web/test/potopoly-board.test.js bong-goggles/web/scripts/{qualify-pt08-browser.mjs,qualify-web.mjs,build.mjs,potopoly-art-manifest.json} bong-goggles/web/_headers bong-goggles/web/assets/games/potopoly/tokens/*.png bong-goggles/web/assets/games/potopoly/buildings/*.png bong-goggles/web/assets/games/potopoly/potopoly-little-critters-board.png > "$RUNNER_TEMP/pt08/SOURCE-CHECKSUMS"
+      - name: Qualify exact token paths, stack slots and property transitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test bong-goggles/web/test/potopoly-board.test.js 2>&1 | tee "$RUNNER_TEMP/pt08/board.log"
+      - name: Install Chromium only
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Qualify actual responsive board, retained dice and currency smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          PT08_EVIDENCE="$RUNNER_TEMP/pt08" node bong-goggles/web/scripts/qualify-pt08-browser.mjs 2>&1 | tee "$RUNNER_TEMP/pt08/browser.log"
+          sha256sum -c "$RUNNER_TEMP/pt08/SOURCE-CHECKSUMS"
+      - name: Seal evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/pt08"
+          cd "$RUNNER_TEMP/pt08"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: pt08-board-${{ github.sha }}
+          path: ${{ runner.temp }}/pt08/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/pt08
+          sparse-checkout-cone-mode: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt08-board-${{ github.sha }}
+          path: ${{ runner.temp }}/pt08-readback
+      - name: Permanently archive and verify qualification evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-08-board
+          src="$RUNNER_TEMP/pt08-readback"
+          dest="qualification/pt08/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-08 archive qualification run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt08-permanent"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt08-permanent"
+          (cd "$RUNNER_TEMP/pt08-permanent/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          printf 'PT-08 permanent readback: %s\n' "$archived"

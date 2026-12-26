@@ -6,6 +6,7 @@ on:
     branches-ignore:
       - 'implementation/pt-06-dice'
       - 'implementation/pt-07-currency'
+      - 'implementation/pt-08-board'
       - 'implementation/ca-01-foundation'
     paths:
       - "bong-goggles/web/**"

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "base": "ac15c0730705bf29886ca763a9ed3f061246e080",
+  "changed": [
+    ".github/workflows/bong-goggles-web.yml",
+    ".github/workflows/pt08-board.yml",
+    "bong-goggles/web/core/potopoly-board-preview.js",
+    "bong-goggles/web/core/potopoly-board.js",
+    "bong-goggles/web/core/potopoly-table.css",
+    "bong-goggles/web/core/potopoly-table.html",
+    "bong-goggles/web/core/potopoly-table.js",
+    "bong-goggles/web/scripts/qualify-pt08-browser.mjs",
+    "bong-goggles/web/scripts/qualify-web.mjs",
+    "bong-goggles/web/test/potopoly-board.test.js"
+  ],
+  "assetIdentities": 19,
+  "engineUnchanged": true,
+  "diceUnchanged": true,
+  "currencyUnchanged": true
+}

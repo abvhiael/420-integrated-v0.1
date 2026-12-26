@@ -1,0 +1,57 @@
+{
+  "milestone": "PT-08",
+  "status": "qualified; closure effective on main merge",
+  "qualifiedSource": "59ff9eaef87cac614716cb8491448e2401c2f834",
+  "archiveHead": "c226234f95c35a488e68a199739e293c03a35978",
+  "originalBase": "ac15c0730705bf29886ca763a9ed3f061246e080",
+  "reconciledMain": "49d73e6f5af5d9f39c8d76cbbaa4afac1bfca220",
+  "run": 51907943658,
+  "artifact": 17896855281,
+  "archiveChecksums": {
+    "independent": 8,
+    "matched": 8,
+    "remoteReadback": "pass"
+  },
+  "sourceChecksums": {
+    "qualified": 37,
+    "passed": 37,
+    "integratedExactBlobs": 35,
+    "sharedReconciled": [
+      "bong-goggles/web/scripts/qualify-web.mjs",
+      "bong-goggles/web/scripts/build.mjs"
+    ]
+  },
+  "sharedFiles": {
+    ".github/workflows/bong-goggles-web.yml": {
+      "mainBlob": "758a93815dcce2a1d113c3b2bfdca2c78ee0d691",
+      "qualifiedBlob": "a9769812100511bd11d2b814a141cfdc856b5a67",
+      "change": "insert PT-08 branch exclusion only"
+    },
+    "bong-goggles/web/scripts/qualify-web.mjs": {
+      "mainBlob": "3704a0b4a8554c51b8bab5f04912af63aa863846",
+      "qualifiedBlob": "6920147637718c04893d7dcff6f4a6b8dc83473d",
+      "change": "replace only pt02Modules line with qualified line"
+    },
+    "bong-goggles/web/scripts/build.mjs": {
+      "mainBlob": "907c3582874883d6c219bde0a8e0eb29d72c6117",
+      "change": "retain five CA-01-only additions, no Potopoly contract change",
+      "addedLines": [
+        "import {publishCanastaArt,caPrintPath} from './canasta-art-publish.mjs';",
+        "import {canastaRulesHTML} from '../core/canasta-rules.js';",
+        "await publishCanastaArt(root,out);",
+        "await mkdir(dirname(resolve(out,caPrintPath)),{recursive:true});",
+        "await writeFile(resolve(out,caPrintPath),'<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"><title>Classic Canasta printable rules</title><body>'+canastaRulesHTML()+'</body></html>');"
+      ]
+    }
+  },
+  "qualification": {
+    "automatedGroups": 8,
+    "pathScenarios": 3200,
+    "diceOutcomes": 1440,
+    "cardScenarios": 28,
+    "viewports": 4,
+    "browserErrors": 0
+  },
+  "noApplicationRerun": true,
+  "productionActivation": false
+}

@@ -1,4 +1,5 @@
 name: GROW-R05 exact administration qualification
+# Focused initial qualification: database lifecycle, affected dashboard regression and private administration UI only.
 on:
   push:
     branches: ['implementation/grow-r05-administration']

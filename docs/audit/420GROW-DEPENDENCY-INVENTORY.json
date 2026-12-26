@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "milestone": "GROW-R01",
-  "status": "INVENTORY_QUALIFIED_INTEGRATION_PENDING",
+  "status": "INVENTORY_QUALIFIED_R01_CLOSED",
   "repository": "abvhiael/420-integrated-v0.1",
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "baseline_tree": "848747da7c7ad8aae696fb914cba558470e63030",
@@ -1961,7 +1961,7 @@
     ],
     "ci_preflight": "Inventory-only records; no runtime, test, workflow, config or dependency modifications. ResourceProtocol and Resource 8A8 are unrelated. Broad PR trigger risk and branch protection read HTTP 403; do not create PR or merge until required checks and safe trigger classification are established.",
     "correction": {
-      "state": "PASS_GROW_SCOPE_STATIC_QUALIFICATION",
+      "state": "PASS_GROW_AND_EXACT_PR_SCOPE_MERGED",
       "scope_classifier": "scripts/grow-inventory/qualify.py",
       "original_runtime_paths": [
         "scripts/verify-grow-01.py",
@@ -2038,8 +2038,31 @@
         "docs/audit/420GROW-GROW-01-PRODUCT-DEFINITION.md"
       ],
       "policy": "Symmetric push/PR paths; static checks for canonical docs; no application test on evidence/CI-only changes; fail closed on unknown diff; manual full suite retained. Shared public SDK/event/location dependencies added.",
-      "pr_warning": "Grow scope isolated push verified. Repository-wide ResourceProtocol and Resource 8A8 broad PR path risk and mandatory PR checks require integration-specific resolution before PR creation.",
-      "qualification_run": 51983811933
+      "pr_warning": "RESOLVED_FOR_EXACT_GROW_R01_INTEGRATION; GENERAL_SECURITY_AND_APPLICATION_QUALIFICATION_RETAINED",
+      "qualification_run": 51983811933,
+      "pr_closeout": {
+        "exact_changed_paths": 20,
+        "shared_workflow_owners": 5,
+        "original_job_bodies_preserved": 83,
+        "actual_pr_workflows_success": 7,
+        "scope_jobs_success": 7,
+        "skipped_jobs": 85,
+        "app_qualification_jobs_executed": 0,
+        "pr_runs": [
+          51986343093,
+          51986343158,
+          51986343316,
+          51986343292,
+          51986343468,
+          51986343369,
+          51986343403
+        ],
+        "preliminary_preflight_runs": [
+          51985600198,
+          51985999302
+        ],
+        "preflight_disposition": "SUPERSEDED_BY_ACTUAL_PR_EXACT_HEAD_SCOPE_SUCCESS_NO_CREDIT_FOR_INCOMPLETE_PREFLIGHTS"
+      }
     }
   },
   "historical_evidence": [
@@ -3117,7 +3140,7 @@
     "receipt_entries_verified": 6,
     "scope": "GROW-R01 inventory, exact-baseline AST, canonical-record and Grow-specific CI scope; no application, database, browser or contract qualification",
     "historical_credit": "No current-source credit for six unavailable original historical receipts",
-    "integration": "PENDING_PR_SCOPE_AND_REQUIRED_CHECKS",
+    "integration": "MERGED_AND_CLOSED",
     "ast": "PASS",
     "documentation": "PASS",
     "excluded_go": [
@@ -3321,6 +3344,71 @@
       "github.com/420integrated/420-integrated/tools/comp-r02"
     ],
     "test_packages": 244,
-    "tracked_go": 2260
+    "tracked_go": 2260,
+    "closeout": {
+      "status": "CLOSED",
+      "closed_on": "2026-12-26",
+      "pull_request": 1826,
+      "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1826",
+      "merge_sha": "ea0dc269fe662bdc985bc84cc7ff6828bbdae0e2",
+      "merged_at": "2026-12-26T18:03:30Z",
+      "exact_pr_head": "cc28d26b849ed9e805512fafc1b472788a7a6a9d",
+      "integration_base": "2141cdf4ed1ed1b41d6df0e39880603f085baa49",
+      "qualified_ast_source": "ad53ed493e5d5d59277df166822eaebeb26ea1ee",
+      "audited_ast_baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
+      "merge_tree_matches_pr_head": true,
+      "concurrent_main_changes": {
+        "paths_since_ast_baseline": 335,
+        "go_or_grow_dependency_changes": 0,
+        "retained_programmes": [
+          "CA-03",
+          "HSM-UX01"
+        ],
+        "scheduler_overlap_reconciled": [
+          "resource-protocol-audit.yml",
+          "resource-8a8-capacity-manifest.yml"
+        ]
+      },
+      "scope": {
+        "exact_changed_paths": 20,
+        "shared_workflow_owners": 5,
+        "original_job_bodies_preserved": 83,
+        "actual_pr_workflows_success": 7,
+        "scope_jobs_success": 7,
+        "skipped_jobs": 85,
+        "app_qualification_jobs_executed": 0,
+        "pr_runs": [
+          51986343093,
+          51986343158,
+          51986343316,
+          51986343292,
+          51986343468,
+          51986343369,
+          51986343403
+        ],
+        "preliminary_preflight_runs": [
+          51985600198,
+          51985999302
+        ],
+        "preflight_disposition": "SUPERSEDED_BY_ACTUAL_PR_EXACT_HEAD_SCOPE_SUCCESS_NO_CREDIT_FOR_INCOMPLETE_PREFLIGHTS"
+      },
+      "merge_requirements": {
+        "protected": false,
+        "required_status_checks": 0,
+        "active_rulesets": 0,
+        "mergeable": true,
+        "cloudflare_unrelated_nonrequired_checks_failed": 5,
+        "cloudflare_disposition": "Outside Grow scope; no production deployment or successful preview claimed; not rerun."
+      },
+      "archive": {
+        "commit": "62a858a99f04c886016a2f9ee2131b9d58d3fdfa",
+        "path": "qualification/cc28d26b849ed9e805512fafc1b472788a7a6a9d/grow-r01-pr-closeout",
+        "manifest_sha256": "18e37934196cb9c62db2a6a3f5f5e2e0f23ecb1b83a1750e605b3429405df364",
+        "pr_manifest_entries_verified": 12,
+        "original_manifest_entries_verified": 17,
+        "total_manifest_entries_verified": 29
+      },
+      "release": "NO_GO_GROW_V2_16_LIVE_ACCEPTANCE_STILL_BLOCKED"
+    }
   }
 }

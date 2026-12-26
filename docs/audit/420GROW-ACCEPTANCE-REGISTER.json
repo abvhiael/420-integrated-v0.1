@@ -9,8 +9,11 @@
     {
       "id": "GROW-R01",
       "title": "Canonical inventory and exact-source reconciliation",
-      "status": "IN_PROGRESS",
-      "qualification_status": "PASS_INTEGRATION_PENDING"
+      "status": "CLOSED",
+      "qualification_status": "PASS",
+      "closed_on": "2026-12-26",
+      "merge_sha": "ea0dc269fe662bdc985bc84cc7ff6828bbdae0e2",
+      "pull_request": 1826
     },
     {
       "id": "GROW-R02",
@@ -281,7 +284,7 @@
     "reverse_closure": "PASS_EXACT_BASELINE_AST_ALL_TRACKED_GO_ACCOUNTED_FOR",
     "historical_disposition": "FINAL_DISPOSITION_RETAIN_HISTORICAL_PASS_NO_INDEPENDENT_RECEIPTS_NO_CURRENT_QUALIFICATION_CREDIT",
     "approved_scope": "R01_ONLY",
-    "ci_restrictions": "PASS_GROW_SCOPE_PATH_PARITY_EXACT_CHECKOUT_ISOLATED_PUSH; PR_WIDE_SCOPE_AND_REQUIRED_CHECKS_PENDING",
+    "ci_restrictions": "PASS_EXACT_GROW_SCOPE_AND_PR_SCHEDULER_GATES_7_SUCCESS_85_SKIPPED",
     "release_qualification": "NOT_ESTABLISHED",
     "local_inventory_verifier": "PASS_SYNTHETIC_GIT_FIXTURE_EXACT_BLOB_BYTES",
     "ci_observation": "FIRST_INVENTORY_COMMIT_ZERO_ACTIONS_RUNS_FIVE_CLOUDFLARE_CHECKS_SKIPPED",
@@ -293,13 +296,13 @@
       "all_three_archive_files_byte_matched": true
     },
     "documentation_and_register": "PASS_EXACT_BASELINE_AND_CANONICAL_CORRESPONDENCE",
-    "evidence": "PASS_11_AST_SCOPE_FILES_AND_6_RECEIPT_FILES_INDEPENDENTLY_VERIFIED",
+    "evidence": "PASS_29_MANIFEST_ENTRIES_INDEPENDENTLY_VERIFIED",
     "qualification": {
       "Q01": "PASS",
       "Q02": "PASS",
       "Q03": "COMPLETE_HISTORICAL_ONLY",
       "Q04": "PASS",
-      "Q05": "PASS_GROW_SCOPE_PR_INTEGRATION_RESTRICTIONS_PENDING",
+      "Q05": "PASS_EXACT_PR_SCOPE_AND_MERGE",
       "Q06": "PASS",
       "qualified_source": "ad53ed493e5d5d59277df166822eaebeb26ea1ee",
       "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
@@ -319,7 +322,72 @@
       "receipt_entries_verified": 6,
       "scope": "GROW-R01 inventory, exact-baseline AST, canonical-record and Grow-specific CI scope; no application, database, browser or contract qualification",
       "historical_credit": "No current-source credit for six unavailable original historical receipts",
-      "integration": "PENDING_PR_SCOPE_AND_REQUIRED_CHECKS"
+      "integration": "MERGED_AND_CLOSED"
+    },
+    "closeout": {
+      "status": "CLOSED",
+      "closed_on": "2026-12-26",
+      "pull_request": 1826,
+      "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1826",
+      "merge_sha": "ea0dc269fe662bdc985bc84cc7ff6828bbdae0e2",
+      "merged_at": "2026-12-26T18:03:30Z",
+      "exact_pr_head": "cc28d26b849ed9e805512fafc1b472788a7a6a9d",
+      "integration_base": "2141cdf4ed1ed1b41d6df0e39880603f085baa49",
+      "qualified_ast_source": "ad53ed493e5d5d59277df166822eaebeb26ea1ee",
+      "audited_ast_baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
+      "merge_tree_matches_pr_head": true,
+      "concurrent_main_changes": {
+        "paths_since_ast_baseline": 335,
+        "go_or_grow_dependency_changes": 0,
+        "retained_programmes": [
+          "CA-03",
+          "HSM-UX01"
+        ],
+        "scheduler_overlap_reconciled": [
+          "resource-protocol-audit.yml",
+          "resource-8a8-capacity-manifest.yml"
+        ]
+      },
+      "scope": {
+        "exact_changed_paths": 20,
+        "shared_workflow_owners": 5,
+        "original_job_bodies_preserved": 83,
+        "actual_pr_workflows_success": 7,
+        "scope_jobs_success": 7,
+        "skipped_jobs": 85,
+        "app_qualification_jobs_executed": 0,
+        "pr_runs": [
+          51986343093,
+          51986343158,
+          51986343316,
+          51986343292,
+          51986343468,
+          51986343369,
+          51986343403
+        ],
+        "preliminary_preflight_runs": [
+          51985600198,
+          51985999302
+        ],
+        "preflight_disposition": "SUPERSEDED_BY_ACTUAL_PR_EXACT_HEAD_SCOPE_SUCCESS_NO_CREDIT_FOR_INCOMPLETE_PREFLIGHTS"
+      },
+      "merge_requirements": {
+        "protected": false,
+        "required_status_checks": 0,
+        "active_rulesets": 0,
+        "mergeable": true,
+        "cloudflare_unrelated_nonrequired_checks_failed": 5,
+        "cloudflare_disposition": "Outside Grow scope; no production deployment or successful preview claimed; not rerun."
+      },
+      "archive": {
+        "commit": "62a858a99f04c886016a2f9ee2131b9d58d3fdfa",
+        "path": "qualification/cc28d26b849ed9e805512fafc1b472788a7a6a9d/grow-r01-pr-closeout",
+        "manifest_sha256": "18e37934196cb9c62db2a6a3f5f5e2e0f23ecb1b83a1750e605b3429405df364",
+        "pr_manifest_entries_verified": 12,
+        "original_manifest_entries_verified": 17,
+        "total_manifest_entries_verified": 29
+      },
+      "release": "NO_GO_GROW_V2_16_LIVE_ACCEPTANCE_STILL_BLOCKED"
     }
   },
   "initial_baseline": "df33444f6755b32fc1f38735eba42f1a20a0f787"

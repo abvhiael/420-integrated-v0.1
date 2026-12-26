@@ -22,3 +22,5 @@
 See [GROW-R01–R18 programme](420GROW-PRE-TESTNET-ROADMAP.md). Later V2-15 records a historical reconciled Level 3 pass, not a retroactive pass for the failed original GROW-L3-SOL runs. Current-source evidence and live acceptance remain open.
 
 GROW-R01 exact inventory qualification passed at `ad53ed493e5d5d59277df166822eaebeb26ea1ee`. Historical evidence disposition and immutable archive references are recorded in the [pre-testnet remediation programme](420GROW-PRE-TESTNET-ROADMAP.md); live acceptance remains blocked.
+
+GROW-R01 formally closed through [PR #1826](https://github.com/abvhiael/420-integrated-v0.1/pull/1826) at merge `ea0dc269fe662bdc985bc84cc7ff6828bbdae0e2`. Current-source inventory and integration scope are qualified; the separate live and comprehensive release acceptance gates above remain blocked.

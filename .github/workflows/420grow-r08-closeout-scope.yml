@@ -39,3 +39,4 @@ jobs:
           esac
 # PR-only scope and permanent evidence readback; no runtime suite repetition.
 # Activate exact-source pull-request scope; no application tests are repeated.
+# Verify the corrected bounded gate topology on the exact pull-request head.

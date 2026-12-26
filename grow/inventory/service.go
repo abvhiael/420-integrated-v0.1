@@ -182,7 +182,7 @@ func (s Service) Export(ctx context.Context, scope Scope, facility, zone, lot, j
 	}
 	for _, row := range [][]string{
 		{"record_type", "jurisdiction_template", "lot_id", "kind", "unit", "balance", "event_id", "event_type", "quantity", "reason", "actor", "source", "occurred_at_utc", "reference_id", "harvest_id", "audit_status", "schema_version", "lot_created_at_utc", "lot_created_by", "plant_id", "cultivar_id", "observed_harvest_grams", "recorded_at_utc"},
-		{"BALANCE", jurisdiction, snap.Lot.ID, snap.Lot.Kind, snap.Lot.Unit, balance, "", "", "", "", "", "", "", "", snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-V2-10-1", createdAt, cell(snap.Lot.CreatedBy), cell(snap.Lot.PlantID), cell(snap.Lot.CultivarID), snap.Lot.HarvestWeightText, ""},
+		{"BALANCE", jurisdiction, snap.Lot.ID, snap.Lot.Kind, snap.Lot.Unit, balance, "", "", "", "", "", "", "", "", snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-R08-1", createdAt, cell(snap.Lot.CreatedBy), cell(snap.Lot.PlantID), cell(snap.Lot.CultivarID), snap.Lot.HarvestWeightText, ""},
 	} {
 		if err = w.Write(row); err != nil {
 			return Export{}, err
@@ -199,7 +199,7 @@ func (s Service) Export(ctx context.Context, scope Scope, facility, zone, lot, j
 		}
 		row := []string{"LEDGER", jurisdiction, lot, snap.Lot.Kind, snap.Lot.Unit, "", e.ID, e.Kind,
 			quantity, cell(e.Reason), cell(e.Actor), cell(e.Source),
-			e.OccurredAt.UTC().Format(time.RFC3339Nano), cell(e.ReferenceID), snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-V2-10-1", createdAt, cell(snap.Lot.CreatedBy), cell(snap.Lot.PlantID), cell(snap.Lot.CultivarID), snap.Lot.HarvestWeightText, recorded}
+			e.OccurredAt.UTC().Format(time.RFC3339Nano), cell(e.ReferenceID), snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-R08-1", createdAt, cell(snap.Lot.CreatedBy), cell(snap.Lot.PlantID), cell(snap.Lot.CultivarID), snap.Lot.HarvestWeightText, recorded}
 		if err = w.Write(row); err != nil {
 			return Export{}, err
 		}
@@ -208,7 +208,7 @@ func (s Service) Export(ctx context.Context, scope Scope, facility, zone, lot, j
 	if err = w.Error(); err != nil {
 		return Export{}, fmt.Errorf("inventory export: %w", err)
 	}
-	return Export{Jurisdiction: jurisdiction, Filename: "grow-inventory-" + lot + ".csv", SchemaVersion: "GROW-V2-10-1", Certified: false, CSV: []byte(output.String())}, nil
+	return Export{Jurisdiction: jurisdiction, Filename: "grow-inventory-" + lot + ".csv", SchemaVersion: "GROW-R08-1", Certified: false, CSV: []byte(output.String())}, nil
 }
 
 var _ io.Writer = (*strings.Builder)(nil)

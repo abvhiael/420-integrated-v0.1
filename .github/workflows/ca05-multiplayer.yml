@@ -1,0 +1,171 @@
+name: CA-05 Canasta authenticated multiplayer qualification
+on:
+  push:
+    branches: [implementation/ca-05-multiplayer]
+    paths: ['.github/workflows/ca05-multiplayer.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ca05-multiplayer
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ca05
+          POSTGRES_PASSWORD: ca05_ci
+          POSTGRES_DB: account420_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U ca05 -d account420_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://ca05:ca05_ci@localhost:5432/account420_test?sslmode=disable
+      CA05_PG_CONTAINER: ${{ job.services.postgres.id }}
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 10
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source and retained CA-04 authority reconciliation
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/ca05"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE"
+          test "$(cat "$dest/SOURCE")" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          base='2c6a3287412458ae10e22c0a0665337200e5943d'
+          expected=set(json.loads('[".github/workflows/bong-goggles-web.yml",".github/workflows/ca05-multiplayer.yml",".github/workflows/ccc-account-multiplayer.yml","bong-goggles/web/core/canasta-online.css","bong-goggles/web/core/canasta-online.html","bong-goggles/web/core/canasta-online.js","bong-goggles/web/scripts/qualify-ca05-browser.mjs","bong-goggles/web/scripts/qualify-web.mjs","cmd/bong-goggles-social/canasta_activation.go","cmd/bong-goggles-social/canasta_activation_test.go","cmd/bong-goggles-social/main.go","deployments/bong-goggles-canasta/runtime-grants.sql","docs/games/classics/CA-05-MULTIPLAYER.md","services/bong-goggles-account-social/canasta_http.go","services/bong-goggles-account-social/classic_canasta_bots.go","services/bong-goggles-account-social/classic_canasta_integration_test.go","services/bong-goggles-account-social/classic_canasta_matches.go","services/bong-goggles-account-social/classic_canasta_test.go","services/bong-goggles-account-social/classic_rooms.go","services/bong-goggles-account-social/classic_rooms_actions.go","services/bong-goggles-account-social/http.go","services/bong-goggles-account-social/migrations/027_canasta_matches.sql","services/bong-goggles-account-social/store.go"]'))
+          pins=json.loads('{".github/workflows/bong-goggles-web.yml":"0d1713070b9cae511101bb460e829ffeae537110",".github/workflows/ccc-account-multiplayer.yml":"6a27ceb0e046052cacff206b0b45d9080f75bdaa","bong-goggles/web/core/canasta-online.css":"bd7d6b43bdba9747369958ab474531fa21b3cbc5","bong-goggles/web/core/canasta-online.html":"d9865fd9797c6d965f0b510b630f5b2c54efd1c4","bong-goggles/web/core/canasta-online.js":"9b2df0d301562262a387fadb910d1ea52c19f151","bong-goggles/web/scripts/qualify-ca05-browser.mjs":"03f77ab6e345c7f702bac8b6c673aee57d59a35d","bong-goggles/web/scripts/qualify-web.mjs":"25599e4b1a7d2d582408069009c367e7717ca4b9","cmd/bong-goggles-social/canasta_activation.go":"9cb184eef7f4ad4815478773ffbfc61433b98bc7","cmd/bong-goggles-social/canasta_activation_test.go":"5a0fb1ec436dd160699937192f30c265fb53a26b","cmd/bong-goggles-social/main.go":"cedd1934c1002bbfbf998f97d73cb709fdcbed9d","deployments/bong-goggles-canasta/runtime-grants.sql":"6ead723fe69f0a1e2e35beca764c3d9f89328751","docs/games/classics/CA-05-MULTIPLAYER.md":"e2522a5c92c358ed2c742fb887eaa37e49f70470","services/bong-goggles-account-social/canasta_http.go":"38802fee8f08c9787d5b7898a3dbe1e503043b79","services/bong-goggles-account-social/classic_canasta_bots.go":"156bf486fd06be0965f9b1cc9f9dd478301c2db9","services/bong-goggles-account-social/classic_canasta_integration_test.go":"314c203541ee24abecd9099bb4ef7b2adccfbe67","services/bong-goggles-account-social/classic_canasta_matches.go":"6a944198182c4f3e2962691e4332cbc95f80ef3e","services/bong-goggles-account-social/classic_canasta_test.go":"a2d3406aee8fec8f6956b750925c89dc8704e30c","services/bong-goggles-account-social/classic_rooms.go":"efd06438b044e7cc1f722165f765ffed6885e1d9","services/bong-goggles-account-social/classic_rooms_actions.go":"5ff9217903cb36d692e209d9a774d9b47283012f","services/bong-goggles-account-social/http.go":"897b90e8ff40e11cc9d7b167744020fffb5db374","services/bong-goggles-account-social/migrations/027_canasta_matches.sql":"79231f60bbd546759cc68382f35ee7bf79668fae","services/bong-goggles-account-social/store.go":"f412a225ebe453375d80b67af529492274b401ef"}')
+          actual=set(subprocess.check_output(['git','diff','--no-renames','--name-only',base,'HEAD'],text=True).splitlines())
+          assert actual==expected,(actual-expected,expected-actual)
+          for p,sha in pins.items():
+              assert subprocess.check_output(['git','rev-parse','HEAD:'+p],text=True).strip()==sha,p
+          assert not any(p.startswith('packages/canasta/') or p.startswith('qualification/ca04/') for p in actual)
+          for p in ['services/bong-goggles-account-social/migrations/026_potopoly_rooms.sql','services/bong-goggles-account-social/potopoly.go','bong-goggles/web/core/potopoly-online.js','bong-goggles/web/scripts/build.mjs']:
+              assert subprocess.check_output(['git','rev-parse',base+':'+p])==subprocess.check_output(['git','rev-parse','HEAD:'+p]),p
+          Path(os.environ['RUNNER_TEMP']+'/ca05/SCOPE.json').write_text(json.dumps({'baseline':base,'paths':sorted(actual),'pins':pins,'retainedCA04Authority':True,'retainedPT11':True,'productionActivation':False},indent=2))
+          PY
+          sha256sum -c qualification/ca04/corrective-51988135566/ca04-corrective-parity/SOURCE-CHECKSUMS | tee "$dest/retained-parity-source.log"
+          sha256sum -c qualification/ca04/corrective-51988135566/ca04-corrective-recovery/SOURCE-CHECKSUMS | tee "$dest/retained-ai-source.log"
+          git diff --name-only -z 2c6a3287412458ae10e22c0a0665337200e5943d HEAD | sort -z | xargs -0 sha256sum > "$dest/SOURCE-CHECKSUMS"
+          node --check bong-goggles/web/core/canasta-online.js
+          node --check bong-goggles/web/scripts/qualify-ca05-browser.mjs
+      - name: Compile and qualify only Canasta authority and restricted activation
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -count=1 -timeout=10m -v ./cmd/bong-goggles-social -run '^TestCA05ActivationFailClosed$' | tee "$RUNNER_TEMP/ca05/activation.log"
+          go test -count=1 -timeout=10m -v ./services/bong-goggles-account-social -run '^TestCA05CommandAndProjectionBoundary$' | tee "$RUNNER_TEMP/ca05/authority.log"
+      - name: Authenticated PostgreSQL mixed matches, permission, concurrency and restart
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -tags account420_integration -count=1 -timeout=40m -v ./services/bong-goggles-account-social -run '^TestCA05(AuthenticatedMatrix|PrivateRoomConsent|PermissionDeadline|ColdProcessRecovery|RestrictedGrants)$' 2>&1 | tee "$RUNNER_TEMP/ca05/postgres.log"
+          test "$(grep -c 'CA05 MATRIX PASS players=' "$RUNNER_TEMP/ca05/postgres.log")" = 3
+          grep -F 'CA05 PRIVATE ROOM CONSENT PASS' "$RUNNER_TEMP/ca05/postgres.log"
+          grep -F 'CA05 PERMISSION ACCEPTANCE TIMEOUT AND BETWEEN-HAND RECOVERY PASS' "$RUNNER_TEMP/ca05/postgres.log"
+          grep -F 'CA05 COLD PROCESS AND DATABASE RESTART PASS' "$RUNNER_TEMP/ca05/postgres.log"
+          grep -F 'CA05 RESTRICTED GRANTS FAIL-CLOSED PASS' "$RUNNER_TEMP/ca05/postgres.log"
+      - name: Build and verify static publication once
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build | tee "$RUNNER_TEMP/ca05/build.log"
+          node scripts/qualify-web.mjs | tee "$RUNNER_TEMP/ca05/publication.log"
+          for f in canasta-online.js canasta-online.css canasta-online.html; do cmp "core/$f" "dist/core/$f"; done
+          grep -F 'CA-05 bounded multiplayer publication:' "$RUNNER_TEMP/ca05/publication.log"
+      - name: Install Chromium only
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Actual authenticated Chromium recovery and isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -tags account420_integration -count=1 -timeout=12m -v ./services/bong-goggles-account-social -run '^TestCA05AuthenticatedBrowserRecovery$' 2>&1 | tee "$RUNNER_TEMP/ca05/browser.log"
+          grep -F 'CA05 BROWSER CAPTURE LOST RESPONSE RETRY PASS' "$RUNNER_TEMP/ca05/browser.log"
+          grep -F 'CA05 BROWSER PERMISSION RECONNECT PASS' "$RUNNER_TEMP/ca05/browser.log"
+          grep -F 'CA05 BROWSER OUTSIDER ISOLATION PASS' "$RUNNER_TEMP/ca05/browser.log"
+          sha256sum -c "$RUNNER_TEMP/ca05/SOURCE-CHECKSUMS"
+      - name: Seal available evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ca05"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always() && !cancelled()
+        with:
+          name: ca05-multiplayer-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/ca05/
+          if-no-files-found: error
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/ca05
+      - name: Archive and independently verify committed evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          RESULT: ${{ needs.qualify.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="qualification/ca05/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$dest/original.zip"
+          printf '%s  original.zip\n' "${ARTIFACT_DIGEST#sha256:}" > "$dest/ZIP-SHA256SUMS"
+          (cd "$dest" && sha256sum -c ZIP-SHA256SUMS && unzip -q original.zip && sha256sum -c SHA256SUMS)
+          test "$(cat "$dest/SOURCE")" = "$GITHUB_SHA"
+          python3 - "$dest" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          p.joinpath('RECEIPT.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':int(os.environ['GITHUB_RUN_ID']),'artifact':int(os.environ['ARTIFACT_ID']),'digest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['RESULT'],'checksums':len(p.joinpath('SHA256SUMS').read_text().splitlines())},indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$dest"
+          git commit -m "CA-05 evidence: archive run $GITHUB_RUN_ID"
+          readback=$(mktemp -d)
+          git archive HEAD "$dest" | tar -xf - -C "$readback"
+          (cd "$readback/$dest" && sha256sum -c ZIP-SHA256SUMS && sha256sum -c SHA256SUMS)
+          git push origin HEAD:refs/heads/implementation/ca-05-multiplayer

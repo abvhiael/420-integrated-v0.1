@@ -1,8 +1,8 @@
 # CA-05 — Authenticated authoritative Canasta multiplayer
 
-Status: INITIATED — implementation and qualification pending, 2026-12-26.
+Status: IMPLEMENTATION CANDIDATE — dedicated qualification pending, 2026-12-26.
 
-Baseline: `5d7a7ab8d1e194c88b191693ee7a158d1f823386`. CA-01–CA-04 closed. The corrected Go Canasta engine is the authority for network gameplay; CA-04's local JavaScript strategies and original/corrective simulation evidence are retained. Do not expose a live public route or deploy production. Wallet-free local mode remains independent and 420ID is required for authenticated network play, not a wallet.
+Original baseline: `5d7a7ab8d1e194c88b191693ee7a158d1f823386`; integrated against PT-11 baseline `2c6a3287412458ae10e22c0a0665337200e5943d`. CA-01–CA-04 closed. The corrected Go Canasta engine is the authority for network gameplay; CA-04's local JavaScript strategies and original/corrective simulation evidence are retained. Do not expose a live public route or deploy production. Wallet-free local mode remains independent and 420ID is required for authenticated network play, not a wallet.
 
 ## Verified integration boundaries
 
@@ -25,3 +25,19 @@ Baseline: `5d7a7ab8d1e194c88b191693ee7a158d1f823386`. CA-01–CA-04 closed. The 
 8. Qualify room/session creation for each profile, actor and privacy isolation, stale/duplicate/racing requests, rejected atomic transitions, partnership and permission outcomes, timeout/reconnect, persisted cold restart, complete games, projection and journal integrity, and affected browser integration. Use scoped PostgreSQL-backed qualification rather than broad unrelated suites. Retain CA-04 corpus for CA-08.
 
 CA-06 remains responsible for additional social/history/rematch scope; CA-09/10 publication and production activation remain gated. This initiation record is not technical qualification or an implementation claim.
+
+
+## Implemented candidate
+
+- Reuses the established 420ID-authenticated same-origin HTTP handler, public/private classic room discovery, invitations and roster operations, PostgreSQL room locks and restricted Render service. Canasta has its own typed match adapter and additive migration 027 in the existing service, as Spades/Mahjong do; migration 026 remains Potopoly's.
+- Endpoints: `/v1/canasta-matches`, `/v1/canasta-matches/rooms`, `/v1/canasta-matches/rooms/{room}/ready`, `/v1/canasta-matches/{match}`, and `/v1/canasta-matches/{match}/action`. Human consent is bound to the exact room revision; selectable avatar and immutable authenticated seat roster are copied into the match.
+- Canonical commands use the existing engine's draw, capture, meld (opening/creating/extending), discard, ask, respond, out and next variants. Commands bind request UUID, match revision, engine version and authenticated seat, reject duplicate fields, malformed/mismatched payloads and illegal actions; arbitrary legal multi-card submissions go through the canonical Go authority rather than witness membership.
+- Snapshots, append-only command/digest journal, settlement and all-winner terminal result commit in one transaction. Boundaries: 12,000 committed transitions, 200 hands, 8 MiB snapshot. A fresh service verifies the entire journal and each historical replay digest before trusting the snapshot, with a bounded 128-match verified-tip cache.
+- Trusted work scheduler advances a computer seat after 500 ms and refuses an unanswered human partner permission after 30 seconds. The latter is a candidate server policy choice, not a new canonical game rule or match forfeiture. SQL row locking and version checks serialize timeout/response/duplicate races.
+- Server computer policy receives only a private seat projection and canonical legal witnesses; it distinguishes easy/medium/hard discard/meld preferences. This Go policy is not asserted to be byte-for-byte equivalent to CA-04's more elaborate JavaScript heuristic. Local CA-04 remains unchanged; extended comparative AI/endurance qualification belongs to CA-08.
+- Restricted client preview at `/core/canasta-online.html` supports discovery, setup, private invitations, ready/avatars, private cards, arbitrary selected melds and exit construction, partner responses, scores and revision-monotonic polling. The exact in-flight request is retained per authenticated subject and match in session storage for idempotent retry after refresh/network loss. No client sends a deck or full state; the public catalogue is not activated.
+- The only startup mode accepted is empty (disabled) or restricted-acceptance with authenticated classic rooms and least-privilege schema grants. Production is explicitly rejected. No live database migration, credential changes or deployment performed.
+
+## Focused qualification
+
+The dedicated workflow compiles only the affected authority/service and startup boundary, checks exact retained CA-04 engine/AI source, qualifies mixed complete PostgreSQL matches for each seat count, private room consent, authenticated seat isolation, concurrent expected-revision commands, permission response/timeout and between-hand recovery, actual PostgreSQL/container and backend-process restart, least-privilege grants, static publication, and Chromium capture-lost-response/refresh and partner reconnection. Existing engine, local tabletop, other games and unrelated authentication suites are not repeated. Original CA-04 journals are reused for deterministic capture recovery.

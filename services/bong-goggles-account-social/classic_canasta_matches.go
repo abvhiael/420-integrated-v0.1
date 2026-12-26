@@ -35,13 +35,13 @@ func(s *Store)ReadyCanasta(ctx context.Context)error{
 func canastaEncode(s *ca.State)([]byte,[]byte,error){b,e:=json.Marshal(s);if e!=nil{return nil,nil,e};h:=sha256.Sum256(b);return b,h[:],nil}
 func canastaSeat(r canastaRecord,viewer string)int{for _,s:=range r.seats{if viewer!=""&&s.Subject==viewer{return s.Seat}};return -1}
 func validCanastaSeats(seats []CanastaSeat)bool{
- if len(seats)<2||len(seats)>4{return false};seen:=map[string]bool{};for i,s:=range seats{if i!=s.Seat{return false};if s.Subject!=""{if !uuid.MatchString(s.Subject)||seen[s.Subject]||s.Difficulty!=""{return false};seen[s.Subject]=true}else if s.Difficulty!="easy"&&s.Difficulty!="medium"&&s.Difficulty!="hard"{return false}}
+ if len(seats)<2||len(seats)>4{return false};seen:=map[string]bool{};for i,s:=range seats{if i!=s.Seat||!validCanastaAvatar(s.Avatar){return false};if s.Subject!=""{if !uuid.MatchString(s.Subject)||seen[s.Subject]||s.Difficulty!=""{return false};seen[s.Subject]=true}else if s.Difficulty!="easy"&&s.Difficulty!="medium"&&s.Difficulty!="hard"{return false}}
  return len(seen)>0
 }
 func canastaProject(r canastaRecord,viewer string)(CanastaView,error){
  seat:=canastaSeat(r,viewer);if seat<0{return CanastaView{},ErrNotFound}
  v,e:=ca.Project(r.state,seat);if e!=nil{return CanastaView{},ErrUnavailable}
- v["legalWitnesses"]=ca.LegalMoves(r.state,seat);return CanastaView{ID:r.id,RoomID:r.room,Revision:r.rev,Seat:seat,Seats:r.seats,State:v,Deadline:r.work},nil
+ v["legalWitnesses"]=ca.LegalMoves(r.state,seat);v["actingSeat"]=canastaTurn(r.state);return CanastaView{ID:r.id,RoomID:r.room,Revision:r.rev,Seat:seat,Seats:r.seats,State:v,Deadline:r.work},nil
 }
 // Only the permission respondent acts during the permission phase.
 func canastaTurn(s *ca.State)int{if s.Phase=="match"{return -1};if s.Phase=="permission"{for i:=0;i<s.Players;i++{if len(ca.LegalMoves(s,i))>0{return i}};return -1};return s.Turn}
@@ -57,7 +57,7 @@ func canastaReadMode(ctx context.Context,tx *sql.Tx,id string,skipLocked bool)(c
  if len(raw)>8<<20||json.Unmarshal(raw,&r.state)!=nil||r.state==nil||int64(r.state.Version)+1!=r.rev||r.state.Phase!=r.phase||len(r.state.Events)!=int(r.rev)||ca.Validate(r.state)!=nil{return r,ErrUnavailable}
  _,digest,e:=canastaEncode(r.state);if e!=nil||!bytes.Equal(digest,r.digest){return r,ErrUnavailable}
  
- var last []byte;if e=tx.QueryRowContext(ctx,`SELECT after_digest FROM bg_account_social.canasta_events WHERE match_id=$1 AND revision=$2`,id,r.rev).Scan(&last);e!=nil||!bytes.Equal(last,r.digest){return r,ErrUnavailable}
+ var last []byte;var event []byte;if e=tx.QueryRowContext(ctx,`SELECT after_digest,command FROM bg_account_social.canasta_events WHERE match_id=$1 AND revision=$2`,id,r.rev).Scan(&last,&event);e!=nil||!bytes.Equal(last,r.digest){return r,ErrUnavailable};var stored map[string]any;if json.Unmarshal(event,&stored)!=nil||!bytes.Equal(ca.Canonical(stored),ca.Canonical(r.state.Events[len(r.state.Events)-1])){return r,ErrUnavailable}
  rows,e:=tx.QueryContext(ctx,`SELECT seat,subject,difficulty,avatar FROM bg_account_social.canasta_seats WHERE match_id=$1 ORDER BY seat`,id);if e!=nil{return r,e}
  for rows.Next(){var s CanastaSeat;var sub,diff sql.NullString;if e=rows.Scan(&s.Seat,&sub,&diff,&s.Avatar);e!=nil{rows.Close();return r,e};s.Subject=sub.String;s.Difficulty=diff.String;r.seats=append(r.seats,s)};e=rows.Err();rows.Close();if e!=nil{return r,e};if !validCanastaSeats(r.seats){return r,ErrUnavailable}
  if len(r.seats)!=r.state.Players{return r,ErrUnavailable};turn:=canastaTurn(r.state);if (r.work!=nil)!=(turn>=0&&(r.seats[turn].Difficulty!=""||r.state.Phase=="permission")){return r,ErrUnavailable};return r,nil
@@ -107,12 +107,12 @@ func canastaCommand(raw []byte)(ca.Command,error){
  case "out","ask":allowed["melds"]=true;allowed["discard"]=true;allowed["concealed"]=true
  case "respond":allowed["accept"]=true;if c.Accept==nil{return c,ErrInvalid}
  default:return c,ErrInvalid}
- for k:=range fields{if !allowed[k]{return c,ErrInvalid}}
+ for k,v:=range fields{if !allowed[k]||bytes.Equal(bytes.TrimSpace(v),[]byte("null")){return c,ErrInvalid}};if rawMelds,ok:=fields["melds"];ok{var groups []map[string]json.RawMessage;if json.Unmarshal(rawMelds,&groups)!=nil{return c,ErrInvalid};for _,g:=range groups{if len(g)!=2||g["rank"]==nil||g["cards"]==nil{return c,ErrInvalid}}}
  return c,nil
 }
 func canastaAdvance(ctx context.Context,tx *sql.Tx,r *canastaRecord,a CanastaAction,seat int,kind string,hash []byte)error{
  if r.rev!=a.ExpectedRevision||r.rev>=12001||r.state.Hand>200{return ErrConflict}
- c,e:=canastaCommand(a.Command);if e!=nil{return e};if c.Seat!=seat{return ErrForbidden};if c.Version!=r.state.Version||canastaTurn(r.state)!=seat{return ErrConflict}
+ c,e:=canastaCommand(a.Command);if e!=nil{return e};if c.Seat!=seat{return ErrForbidden};if c.Version!=r.state.Version||canastaTurn(r.state)!=seat||c.Type=="next"&&r.state.Hand>=200{return ErrConflict}
  var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return e}
  if kind=="human"&&r.state.Phase=="permission"&&r.work!=nil&&!now.Before(*r.work){return ErrConflict}
  before:=r.digest;previous:=len(r.state.History);res:=ca.Apply(r.state,c,nil);if !res.OK{return ErrConflict}

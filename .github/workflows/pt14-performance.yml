@@ -30,7 +30,6 @@ jobs:
       ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
       GOTOOLCHAIN: local
       GOFLAGS: -mod=readonly
-      PT14_EVIDENCE: ${{ runner.temp }}/pt14
     outputs:
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
       artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
@@ -51,6 +50,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export PT14_EVIDENCE="$RUNNER_TEMP/pt14"
+          echo "PT14_EVIDENCE=$PT14_EVIDENCE" >> "$GITHUB_ENV"
           mkdir -p "$PT14_EVIDENCE"
           git rev-parse HEAD > "$PT14_EVIDENCE/SOURCE-SHA"
           test "$(cat "$PT14_EVIDENCE/SOURCE-SHA")" = "$GITHUB_SHA"
@@ -88,7 +89,7 @@ jobs:
           set -euo pipefail
           node bong-goggles/web/scripts/qualify-pt14-browser.mjs 2>&1 | tee "$PT14_EVIDENCE/browser.log"
       - name: Actual authenticated Chromium desktop tablet mobile display
-        if: '!cancelled() && steps.browsers.outcome == ''success'''
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -99,6 +100,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          PT14_EVIDENCE="$RUNNER_TEMP/pt14"
           mkdir -p "$PT14_EVIDENCE"
           cd "$PT14_EVIDENCE"
           printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID

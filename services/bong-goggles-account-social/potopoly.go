@@ -147,6 +147,7 @@ func (p *PotopolyService) Change(ctx context.Context,viewer,id string,x Potopoly
  }else if x.Action=="start"||x.Action=="rematch"{
   if !host||x.Action=="start"&&r.Status!="open"||x.Action=="rematch"&&r.Status!="complete"{return nil,ErrForbidden}
   for _,s:=range r.Seats{if s.Subject==""&&s.Level==""||s.Subject!=""&&!s.Ready{return nil,ErrConflict}}
+  if x.Action=="rematch"{peers:=[]string{};for _,s:=range r.Seats{if s.Subject!=""{peers=append(peers,s.Subject)}};sort.Strings(peers);for i,a:=range peers{for _,b:=range peers[i+1:]{if e=lockPeerPair(ctx,tx,a,b);e!=nil{return nil,e};blocked,err:=blockedBetween(ctx,tx,a,b);if err!=nil{return nil,err};if blocked{return nil,ErrForbidden}}}}
   r.MatchID,e=newID();if e!=nil{return nil,e};command,e=p.transition(ctx,&r,"new",nil);if e!=nil{return nil,e}
   for i:=range r.Seats{r.Seats[i].Ready=false}
  }else if x.Action=="ready"&&r.Status=="complete"&&seat>=0{r.Seats[seat].Ready=true

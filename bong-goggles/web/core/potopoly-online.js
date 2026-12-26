@@ -15,7 +15,7 @@ const roomID=()=>new URL(location.href).searchParams.get('room');
 function navigate(id){const url=new URL(location.href);if(id)url.searchParams.set('room',id);else url.searchParams.delete('room');history.replaceState(null,'',url);room=null;signature='';pending=null;void refresh();}
 function install(next){if(!next||next.id!==roomID()||!Number.isSafeInteger(next.revision)||room&&next.revision<room.revision)return;room=next;if(signature!==String(next.revision)){signature=String(next.revision);renderRoom();}}
 async function change(action,extra={}){
- if(busy||!room)return;
+ if(busy||pending||!room)return;
  busy=true;const data={requestId:crypto.randomUUID(),expectedRevision:room.revision,action,...extra};pending=data;
  try{const res=await request(base+'/'+room.id+'/change',data);install(res.room);pending=null;status('Updated.');}catch(e){status(e.message);if(e.status)pending=null;}finally{busy=false;void refresh();}
 }

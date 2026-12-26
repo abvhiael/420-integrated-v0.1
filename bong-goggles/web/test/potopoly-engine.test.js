@@ -235,3 +235,12 @@ test('PT-04 full-match replay with actual cards and invariant coverage',()=>{
  assert.equal(counts.completedMatches,3,'all three full-card matches must complete');console.log(JSON.stringify({outcomes,...counts}));
 });
 test.after(()=>{if(process.env.PT05_TRACE)writeFileSync(process.env.PT05_TRACE,trace.map(x=>JSON.stringify(x)).join('\n')+'\n');if(process.env.PT05_SUMMARY)writeFileSync(process.env.PT05_SUMMARY,JSON.stringify(counts,null,2)+'\n');});
+
+test('PT-11 eight seats and queued card debt preserve canonical financial authority',()=>{
+ for(let n=2;n<=8;n++){const s=newGame(n,197,'eight-seat-'+n);assert.equal(s.players.length,n);assert.equal(s.auction.passed.length,n);assert.deepEqual(restoreGame(s),s);}
+ const s=newGame(8,197,'eight-seat-obligations'),c=CARDS.find(c=>c.effect==='pay-each');assert.ok(c);
+ s.players[0].position=c.deck==='good-karma'?16:11;s.phase='card';s.deck=c.deck;const d=c.deck==='good-karma'?0:1;
+ s.decks[d]=[c.id,...s.decks[d].filter(x=>x!==c.id)];s.players[0].cash=0;s.assets[1].owner=0;
+ const next=applyCommand(s,{kind:'draw-card',actor:0,matchId:s.matchId,seq:s.seq});
+ assert.equal(next.phase,'debt');assert.equal(next.payments.length,6);assert.deepEqual(restoreGame(next),next);
+});

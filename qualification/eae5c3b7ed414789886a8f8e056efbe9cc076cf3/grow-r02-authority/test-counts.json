@@ -1,0 +1,48 @@
+{
+  "go-tests.jsonl": {
+    "pass": 76,
+    "fail": 0,
+    "skip": 0,
+    "package_results": [
+      {
+        "package": "github.com/420integrated/420-integrated/grow/assistance",
+        "result": "pass"
+      },
+      {
+        "package": "github.com/420integrated/420-integrated/grow/integrations",
+        "result": "pass"
+      },
+      {
+        "package": "github.com/420integrated/420-integrated/grow/dashboard",
+        "result": "pass"
+      },
+      {
+        "package": "github.com/420integrated/420-integrated/grow/security",
+        "result": "pass"
+      },
+      {
+        "package": "github.com/420integrated/420-integrated/grow/service",
+        "result": "pass"
+      },
+      {
+        "package": "github.com/420integrated/420-integrated/grow/location",
+        "result": "pass"
+      },
+      {
+        "package": "github.com/420integrated/420-integrated/genesis/svc2/sdk",
+        "result": "pass"
+      }
+    ]
+  },
+  "sql-boundary.jsonl": {
+    "pass": 1,
+    "fail": 0,
+    "skip": 0,
+    "package_results": [
+      {
+        "package": "github.com/420integrated/420-integrated/grow/dashboard",
+        "result": "pass"
+      }
+    ]
+  }
+}

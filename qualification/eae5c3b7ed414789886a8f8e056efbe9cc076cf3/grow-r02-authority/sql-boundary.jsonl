@@ -1,0 +1,8 @@
+{"Time":"2026-12-26T19:25:19.921745501Z","Action":"start","Package":"github.com/420integrated/420-integrated/grow/dashboard"}
+{"Time":"2026-12-26T19:25:19.924782228Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateSQLAuthorityBoundary"}
+{"Time":"2026-12-26T19:25:19.924801407Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateSQLAuthorityBoundary","Output":"=== RUN   TestR02PrivateSQLAuthorityBoundary\n"}
+{"Time":"2026-12-26T19:25:19.945742928Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateSQLAuthorityBoundary","Output":"--- PASS: TestR02PrivateSQLAuthorityBoundary (0.02s)\n"}
+{"Time":"2026-12-26T19:25:19.945785682Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateSQLAuthorityBoundary","Elapsed":0.02}
+{"Time":"2026-12-26T19:25:19.945796529Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"PASS\n"}
+{"Time":"2026-12-26T19:25:19.946553486Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"ok  \tgithub.com/420integrated/420-integrated/grow/dashboard\t0.025s\n"}
+{"Time":"2026-12-26T19:25:19.946574688Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Elapsed":0.025}

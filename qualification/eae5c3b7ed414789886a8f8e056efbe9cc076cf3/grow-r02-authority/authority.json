@@ -1,0 +1,158 @@
+{
+  "dependency_boundary": {
+    "grow_packages": [
+      "github.com/420integrated/420-integrated/grow/assistance",
+      "github.com/420integrated/420-integrated/grow/cmd/private-server",
+      "github.com/420integrated/420-integrated/grow/cmd/server",
+      "github.com/420integrated/420-integrated/grow/cultivation",
+      "github.com/420integrated/420-integrated/grow/dashboard",
+      "github.com/420integrated/420-integrated/grow/equipment",
+      "github.com/420integrated/420-integrated/grow/facility",
+      "github.com/420integrated/420-integrated/grow/harvest",
+      "github.com/420integrated/420-integrated/grow/integrations",
+      "github.com/420integrated/420-integrated/grow/inventory",
+      "github.com/420integrated/420-integrated/grow/location",
+      "github.com/420integrated/420-integrated/grow/plants",
+      "github.com/420integrated/420-integrated/grow/security",
+      "github.com/420integrated/420-integrated/grow/service",
+      "github.com/420integrated/420-integrated/grow/telemetry"
+    ],
+    "nonstdlib_production_imports": {
+      "github.com/420integrated/420-integrated/grow/assistance": [
+        "github.com/420integrated/420-integrated/grow/security"
+      ],
+      "github.com/420integrated/420-integrated/grow/cmd/private-server": [
+        "github.com/420integrated/420-integrated/grow/dashboard",
+        "github.com/lib/pq"
+      ],
+      "github.com/420integrated/420-integrated/grow/cmd/server": [
+        "github.com/420integrated/420-integrated/genesis/svc2/sdk",
+        "github.com/420integrated/420-integrated/grow/service"
+      ],
+      "github.com/420integrated/420-integrated/grow/cultivation": [
+        "github.com/420integrated/420-integrated/grow/security"
+      ],
+      "github.com/420integrated/420-integrated/grow/dashboard": [
+        "github.com/420integrated/420-integrated/grow/assistance",
+        "github.com/420integrated/420-integrated/grow/cultivation",
+        "github.com/420integrated/420-integrated/grow/facility",
+        "github.com/420integrated/420-integrated/grow/harvest",
+        "github.com/420integrated/420-integrated/grow/inventory",
+        "github.com/420integrated/420-integrated/grow/plants",
+        "github.com/420integrated/420-integrated/grow/security"
+      ],
+      "github.com/420integrated/420-integrated/grow/equipment": [
+        "github.com/420integrated/420-integrated/grow/security"
+      ],
+      "github.com/420integrated/420-integrated/grow/facility": [
+        "github.com/420integrated/420-integrated/grow/security"
+      ],
+      "github.com/420integrated/420-integrated/grow/harvest": [
+        "github.com/420integrated/420-integrated/grow/security"
+      ],
+      "github.com/420integrated/420-integrated/grow/integrations": [
+        "github.com/420integrated/420-integrated/grow/security"
+      ],
+      "github.com/420integrated/420-integrated/grow/inventory": [
+        "github.com/420integrated/420-integrated/grow/security"
+      ],
+      "github.com/420integrated/420-integrated/grow/location": [
+        "github.com/420integrated/420-integrated/genesis/svc2/sdk",
+        "github.com/420integrated/420-integrated/location/model",
+        "github.com/420integrated/420-integrated/location/uikit"
+      ],
+      "github.com/420integrated/420-integrated/grow/plants": [
+        "github.com/420integrated/420-integrated/grow/security"
+      ],
+      "github.com/420integrated/420-integrated/grow/security": [],
+      "github.com/420integrated/420-integrated/grow/service": [
+        "github.com/420integrated/420-integrated/grow/location",
+        "github.com/420integrated/420-integrated/location/model",
+        "github.com/420integrated/420-integrated/location/uikit"
+      ],
+      "github.com/420integrated/420-integrated/grow/telemetry": [
+        "github.com/420integrated/420-integrated/grow/security"
+      ]
+    },
+    "private_nonstdlib": [
+      "github.com/420integrated/420-integrated/grow/assistance",
+      "github.com/420integrated/420-integrated/grow/cmd/private-server",
+      "github.com/420integrated/420-integrated/grow/cultivation",
+      "github.com/420integrated/420-integrated/grow/dashboard",
+      "github.com/420integrated/420-integrated/grow/facility",
+      "github.com/420integrated/420-integrated/grow/harvest",
+      "github.com/420integrated/420-integrated/grow/inventory",
+      "github.com/420integrated/420-integrated/grow/plants",
+      "github.com/420integrated/420-integrated/grow/security",
+      "github.com/lib/pq",
+      "github.com/lib/pq/internal/pgpass",
+      "github.com/lib/pq/internal/pgservice",
+      "github.com/lib/pq/internal/pqsql",
+      "github.com/lib/pq/internal/pqtime",
+      "github.com/lib/pq/internal/pqutil",
+      "github.com/lib/pq/internal/proto",
+      "github.com/lib/pq/oid",
+      "github.com/lib/pq/pqerror",
+      "github.com/lib/pq/scram"
+    ],
+    "public_nonstdlib": [
+      "github.com/420integrated/420-integrated/events/discovery",
+      "github.com/420integrated/420-integrated/events/model",
+      "github.com/420integrated/420-integrated/events/recurrence",
+      "github.com/420integrated/420-integrated/events/uikit",
+      "github.com/420integrated/420-integrated/genesis/svc2/sdk",
+      "github.com/420integrated/420-integrated/grow/cmd/server",
+      "github.com/420integrated/420-integrated/grow/location",
+      "github.com/420integrated/420-integrated/grow/service",
+      "github.com/420integrated/420-integrated/location/model",
+      "github.com/420integrated/420-integrated/location/uikit"
+    ],
+    "unauthorized_dependencies": []
+  },
+  "namespace": {
+    "canonical_artifact_blobs": {
+      "config/420location-events-genesis.json": "8c66284d0dd9172462efea0ab27c4a0d404bbde0",
+      "config/extended-system-addresses.json": "927d61d7232e45382c52a08231e35cd3b6a284a4",
+      "config/genesis-applications.json": "73a24bfe46787f3c2af043adc1de12eea1f456ab",
+      "config/genesis-consumer-services.json": "c7a2041908e8acf11ea63f80169ae44aef50b45b",
+      "config/system-addresses.json": "b3db3f81bd2464b1f3892de293c8da7c64b564c0",
+      "contracts/artifacts/ProtocolRegistry.json": "2feb3550f99fba73e70151654db39fc3db71cd9f",
+      "contracts/config/420registry-genesis.json": "f9668b23a243fd2dbe2351a41e39de2072ac2649",
+      "contracts/config/deployment-manifest.json": "b99ac441bb9ebc9a9aa9c74591f56cee2eb12c93",
+      "contracts/config/genesis-address-namespace.json": "d9c40056db30513c0445f0c341d261b63dc6a1a5",
+      "contracts/config/genesis-canonical-addresses.json": "d3cd528d62ac2ccd02ec5effc65fa225d8b82c58",
+      "contracts/config/genesis-dapp-contract-map.json": "0374253669513e4817209cf332285fceaa395f91",
+      "contracts/config/predeploy/ProtocolRegistry-predeploy-state.json": "52c48315545246edd72e2820c438f87dc9152acf",
+      "contracts/config/predeploy/predeploy-plan.json": "cd452eb5e5dc6f0ebc29f106f226dfb15a7bc58b",
+      "contracts/config/system-addresses.json": "b3db3f81bd2464b1f3892de293c8da7c64b564c0",
+      "contracts/src/apps/ProtocolRegistry.sol": "9ab3d53a68b6533978f41e0202e5268f1d615c19",
+      "contracts/src/interfaces/genesis/IProtocolRegistry420.sol": "0bf0a597fa2c6956b48acb0891beb4d0f57d25db",
+      "contracts/src/libraries/ServiceIds420.sol": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd",
+      "wallet/web/core/genesis-app-catalog.js": "80d1b30f1ee9fc6fed4a5edbee9c496a9e251b21"
+    },
+    "canonical_service_ids": 44,
+    "consumer_service_count": 14,
+    "fixed_assignments": 29,
+    "genesis_app_count": 22,
+    "grow_contract_artifacts": [],
+    "registry_mutation_methods_not_available_to_grow": [
+      "approveServiceId",
+      "deprecateService",
+      "publishRegisteredService",
+      "publishService",
+      "registerComponent",
+      "setComponentLifecycle",
+      "setService"
+    ],
+    "registry_read_abi": [
+      "component",
+      "isActive",
+      "resolve",
+      "runtimeCodeHash",
+      "supportsVersion"
+    ],
+    "wallet_grow_status": "NO_CANONICAL_SERVICE_ID"
+  },
+  "source": "eae5c3b7ed414789886a8f8e056efbe9cc076cf3",
+  "status": "PASS"
+}

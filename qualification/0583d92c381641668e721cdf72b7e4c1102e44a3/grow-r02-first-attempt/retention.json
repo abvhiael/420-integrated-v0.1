@@ -1,0 +1,13 @@
+{
+  "source": "0583d92c381641668e721cdf72b7e4c1102e44a3",
+  "run": 51996198564,
+  "job": 160765514962,
+  "identity_guard": "PASS",
+  "contract_guard": "PASS",
+  "new_dependency_verifier": "FAIL_CGO_PSEUDO_IMPORT",
+  "go_tests": "NOT_RUN",
+  "postgres": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "corrected_by": "a15d19a358c666085a7563ce26a0fc255a27c946",
+  "original_receipts_preserved": true
+}

@@ -5,16 +5,16 @@ import {resolveRoute} from '../core/routes.js';
 import {ROOM_LIMITS} from '../core/classic-rooms.js';
 import {PT_LOGO,PT_TOKENS,potopolyAsset} from '../core/potopoly-art.js';
 import {createPreviewSeats,previewActions} from '../core/potopoly-table.js';
-test('Potopoly catalogue and direct navigation remain presentation-only',()=>{
- assert.equal(classicGameById('potopoly').status,'planned');
+test('Potopoly catalogue and direct navigation enable local play but not multiplayer',()=>{
+ assert.equal(classicGameById('potopoly').status,'local');
  assert.ok(CLASSIC_COLLECTIONS.find(x=>x.id==='originals').games.some(x=>x.id==='potopoly'));
  const tile=renderGameCatalogue().match(/<article[^>]*>(?:(?!<\/article>)[\s\S])*?href="\/games\/potopoly\/"(?:(?!<\/article>)[\s\S])*?<\/article>/)?.[0];
- assert.ok(tile?.includes(PT_LOGO));assert.match(tile,/Planned — not yet playable/);assert.doesNotMatch(tile,/potopoly\/play|data-route="classic-game"/);
+ assert.ok(tile?.includes(PT_LOGO));assert.match(tile,/Local play · no wallet/);assert.doesNotMatch(tile,/potopoly\/play|data-route="classic-game"/);
  for(const screen of ['intro','table','rules','play','setup','results','history','rematch']){
   const path='/games/potopoly'+(screen==='intro'?'':'/'+screen);
   assert.equal(resolveRoute(path).gameId,'potopoly');
   const html=renderClassicGamePage('potopoly',{screen});
-  assert.match(html,/preview only/);assert.doesNotMatch(html,/href="\/games\/potopoly\/play|Start game/);
+  assert.match(html,/Local Classic or Quick Hit/);assert.match(html,/Online multiplayer is not released/);assert.doesNotMatch(html,/href="\/games\/potopoly\/play|Start game/);
  }
  assert.equal(Object.hasOwn(ROOM_LIMITS,'potopoly'),false);
  assert.equal(resolveRoute('/games/rooms/potopoly').id,'not-found');

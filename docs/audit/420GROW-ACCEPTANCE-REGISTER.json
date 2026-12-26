@@ -277,10 +277,12 @@
     "source_inventory": "PASS_COMPLETE_GROW_SUBTREE",
     "baseline_sha": "PASS_VERIFIED_MAIN_REF",
     "forward_import_inventory": "SOURCE_INSPECTED_NONSTDLIB",
-    "reverse_closure": "PARTIAL_INDEXED_SEARCH_NOT_AST",
-    "historical_disposition": "RECORDED_PASS_RECEIPTS_UNAVAILABLE_HTTP_404",
+    "reverse_closure": "PARTIAL_SHARED_REVERSE_INDEXED_RESULTS_VERIFIED_AGAINST_TREE_AST_SCANNER_IMPLEMENTED_FIXTURE_PASS_FULL_SCAN_NOT_RUN",
+    "historical_disposition": "RECORDED_PASS_RUNS_HTTP_404_ARCHIVE_BRANCH_EXACT_PATH_HTTP_404_NO_MATCHING_ARCHIVE_PATHS",
     "approved_scope": "R01_ONLY",
     "ci_restrictions": "OPEN_NO_PR_OR_MERGE_UNTIL_SAFE_SCOPE_AND_REQUIRED_CHECKS",
-    "release_qualification": "NOT_ESTABLISHED"
+    "release_qualification": "NOT_ESTABLISHED",
+    "local_inventory_verifier": "PASS_SYNTHETIC_GIT_FIXTURE_EXACT_BLOB_BYTES",
+    "ci_observation": "FIRST_INVENTORY_COMMIT_ZERO_ACTIONS_RUNS_FIVE_CLOUDFLARE_CHECKS_SKIPPED"
   }
 }

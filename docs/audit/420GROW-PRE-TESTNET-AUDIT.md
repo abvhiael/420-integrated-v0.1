@@ -43,3 +43,13 @@ Existing Grow path triggers include audit documents; V2 push omits plants, telem
 | GROW-AUD-018 | P1 | Historical evidence retention and lineage | R01/R18 |
 
 See [machine-readable inventory](420GROW-DEPENDENCY-INVENTORY.json), [register](420GROW-ACCEPTANCE-REGISTER.json) and [roadmap](420GROW-PRE-TESTNET-ROADMAP.md). This does not alter historical qualification or enable live release.
+
+## Follow-up source verification and preservation
+
+Indexed reverse-import queries for seven shared Go packages identified Travel/Doobr, public-feed, Location, Event, Search, Compliance and SmokeSignals test consumers. Every returned Go path was reconciled against the exact baseline Git tree and is retained with its blob ID in the inventory. This demonstrates why shared changes cannot be treated as Grow-only, but does not replace a complete AST scan.
+
+Implemented a standard-library-only exact-Git-tree Go AST inventory verifier at `scripts/grow-inventory/main.go` with a regression test. Local `GO111MODULE=off go test -v .` passed `TestExactTreeAndClosures` using a real synthetic Git repository, including nested modules, production/test reverse edges, ignored testdata, and working-tree independence. The GitHub blobs exactly match the locally tested Git blob IDs. Full repository invocation remains unexecuted because the local execution environment cannot resolve GitHub and the connector has no checkout or workflow-dispatch operation. Run the verifier against the pinned baseline without dispatching application suites; evaluate its whole-repository graph and retain exact source evidence before closing R01.
+
+Historical evidence recovery also inspected the complete untruncated `qualification-evidence` tree (20,878 entries) at `28bd6e9cb8331bb587da21809501f49fb7cfe690` and the current main tree. No Grow or candidate-named archive path was found in the checked archive namespaces; the policy-standard exact-candidate directory returned HTTP 404. Original receipts remain unavailable from these checked sources. The historical ledger is not overwritten.
+
+The first inventory-only preservation commit `1f72a510b120349d7dcf75d4154a9f80214599a2` produced zero GitHub Actions runs and five skipped Cloudflare checks, not completed builds. The scanner and fixture are the only new executable source in the follow-up; unrelated application tests are not relevant. Do not open or merge a PR until mandatory protections and trigger-safe exact scope are established.

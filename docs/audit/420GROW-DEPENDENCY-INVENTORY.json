@@ -1843,7 +1843,8 @@
     "query": "github.com/420integrated/420-integrated/grow/",
     "matches": 28,
     "external_hits": 0,
-    "limitations": "Default-branch indexed search only; not a complete AST-validated reverse closure. Non-Go consumers separately recorded."
+    "limitations": "Default-branch indexed search only; not a complete AST-validated reverse closure. Non-Go consumers separately recorded.",
+    "archive_note": "All returned shared consumer paths independently matched the pinned tree; index search remains non-exhaustive."
   },
   "migrations": [
     "grow/storage/migrations/0001_initial.up.sql",
@@ -2015,5 +2016,890 @@
       "independent_receipt": "HTTP_404",
       "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
     }
-  ]
+  ],
+  "shared_reverse_indexed_search": {
+    "genesis/svc2/sdk": {
+      "returned": 19,
+      "go_paths": [
+        "genesis/svc2/consumers/public_feed.go",
+        "genesis/svc2/consumers/public_feed_test.go",
+        "genesis/svc2/httpapi/events_e2e_test.go",
+        "genesis/svc2/integration/location_e2e_test.go",
+        "genesis/svc3/travelapp/deployment_readiness.go",
+        "genesis/svc3/travelapp/discovery_test.go",
+        "genesis/svc3/travelapp/doobr_rm08_test.go",
+        "genesis/svc3/travelapp/events.go",
+        "genesis/svc3/travelapp/handler.go",
+        "genesis/svc3/travelapp/privacy.go",
+        "genesis/svc3/travelapp/privacy_test.go",
+        "genesis/svc3/travelapp/public_entrypoint.go",
+        "genesis/svc3/travelapp/public_journeys.go",
+        "genesis/svc3/travelapp/public_json.go",
+        "genesis/svc3/travelapp/published_trip_verifier.go",
+        "grow/cmd/server/main.go",
+        "grow/location/consumer.go",
+        "grow/location/consumer_test.go",
+        "location/doobrpresence/reader.go"
+      ],
+      "paths_at_baseline": [
+        {
+          "path": "genesis/svc2/consumers/public_feed.go",
+          "blob_sha": "69c352d1b907809098e774e23e7e42ce041f86fc"
+        },
+        {
+          "path": "genesis/svc2/consumers/public_feed_test.go",
+          "blob_sha": "f96a0828c520af20b119be5191639a86b99c76dd"
+        },
+        {
+          "path": "genesis/svc2/httpapi/events_e2e_test.go",
+          "blob_sha": "92277bbb3907c9c7868407d89d2c0fa56b1e1e0e"
+        },
+        {
+          "path": "genesis/svc2/integration/location_e2e_test.go",
+          "blob_sha": "50edc046c10305fe7e9e48679bbc54c78a9b2eb9"
+        },
+        {
+          "path": "genesis/svc3/travelapp/deployment_readiness.go",
+          "blob_sha": "67a31ececc3ec9b7ca3da72a1d7adae4cc68b6a0"
+        },
+        {
+          "path": "genesis/svc3/travelapp/discovery_test.go",
+          "blob_sha": "d7283096361280174df7eef7faf150be3f7083f8"
+        },
+        {
+          "path": "genesis/svc3/travelapp/doobr_rm08_test.go",
+          "blob_sha": "0224441c99f0d34a083c508ca652466c4cf36b19"
+        },
+        {
+          "path": "genesis/svc3/travelapp/events.go",
+          "blob_sha": "8e38fa4d1b1bbdb68ddb921190d773ecf46fc03e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/handler.go",
+          "blob_sha": "81dd327ba2adacbabced6f471a3e48a212f6264c"
+        },
+        {
+          "path": "genesis/svc3/travelapp/privacy.go",
+          "blob_sha": "ec46c35c9825985fe71db17a08ca96e9fce2fe55"
+        },
+        {
+          "path": "genesis/svc3/travelapp/privacy_test.go",
+          "blob_sha": "c446f6ca2d879170a5747d448a12f78b76bb28e3"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_entrypoint.go",
+          "blob_sha": "8479fda5cc18d9cd969f43089e9d09432ddd988f"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_journeys.go",
+          "blob_sha": "8c829143a8a5b9c18b1cbb319aeeab5e786a1d1e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_json.go",
+          "blob_sha": "9b0bc7464f9732ee4f9fafba705a3cbcba9afa2a"
+        },
+        {
+          "path": "genesis/svc3/travelapp/published_trip_verifier.go",
+          "blob_sha": "40307601d49a0ab6c3d5b94105fb5a265edd4f91"
+        },
+        {
+          "path": "grow/cmd/server/main.go",
+          "blob_sha": "47e2f4e486bc7075093a9e04d2b8f82bbb6c0cd6"
+        },
+        {
+          "path": "grow/location/consumer.go",
+          "blob_sha": "111069bc40a51fb21555e0db59b0317f23ffab3d"
+        },
+        {
+          "path": "grow/location/consumer_test.go",
+          "blob_sha": "5e3dc40a5459e59d5a6bdc419f371c296de9d57c"
+        },
+        {
+          "path": "location/doobrpresence/reader.go",
+          "blob_sha": "fd7dc34a520c3d16876e51b9bc41a8870a5ad19b"
+        }
+      ]
+    },
+    "location/model": {
+      "returned": 56,
+      "go_paths": [
+        "events/discovery/index_test.go",
+        "events/model/model.go",
+        "events/notifications/adapter_test.go",
+        "events/recurrence/recurrence_test.go",
+        "events/repository/file_store.go",
+        "events/repository/file_store_test.go",
+        "events/service/service.go",
+        "events/service/service_test.go",
+        "events/uikit/events_test.go",
+        "genesis/svc2/consumers/public_feed_test.go",
+        "genesis/svc2/deployment/compliance.go",
+        "genesis/svc2/deployment/compliance_test.go",
+        "genesis/svc2/httpapi/events_e2e_test.go",
+        "genesis/svc2/httpapi/handler.go",
+        "genesis/svc2/httpapi/handler_test.go",
+        "genesis/svc2/httpapi/security_integration_test.go",
+        "genesis/svc2/integration/location_e2e_test.go",
+        "genesis/svc2/publisher/canonical.go",
+        "genesis/svc2/publisher/canonical_recovery.go",
+        "genesis/svc2/publisher/canonical_recovery_test.go",
+        "genesis/svc2/publisher/canonical_test.go",
+        "genesis/svc3/travelapp/attributes.go",
+        "genesis/svc3/travelapp/attributes_test.go",
+        "genesis/svc3/travelapp/doobr_rm08_deployment_test.go",
+        "genesis/svc3/travelapp/doobr_rm08_test.go",
+        "grow/location/consumer.go",
+        "grow/location/consumer_test.go",
+        "grow/service/handler.go",
+        "grow/service/handler_test.go",
+        "location/doobrpresence/reader.go",
+        "location/geo/index.go",
+        "location/geo/index_test.go",
+        "location/geo/route.go",
+        "location/geo/route_test.go",
+        "location/privacy/policy.go",
+        "location/privacy/policy_test.go",
+        "location/privacy/projection_test.go",
+        "location/providerswap/reconcile.go",
+        "location/providerswap/reconcile_test.go",
+        "location/registry/adapter.go",
+        "location/registry/adapter_test.go",
+        "location/repository/file_store.go",
+        "location/repository/file_store_test.go",
+        "location/service/publication_read.go",
+        "location/service/publication_write.go",
+        "location/service/publication_write_test.go",
+        "location/service/service.go",
+        "location/service/service_test.go",
+        "location/uikit/map.go",
+        "location/uikit/map_test.go",
+        "location/verify/adapter.go",
+        "location/verify/adapter_test.go",
+        "search/discovery/events_test.go",
+        "services/complianceauth/r08_services.go",
+        "services/complianceauth/r10_consumer.go",
+        "services/smoke-signals/ecosystem_sources_integration_test.go"
+      ],
+      "paths_at_baseline": [
+        {
+          "path": "events/discovery/index_test.go",
+          "blob_sha": "3a11d910f1e2784e1a6f7265e9c51b18ec49b353"
+        },
+        {
+          "path": "events/model/model.go",
+          "blob_sha": "be2faebd77e8396b8c8b24a37992b23539d58b9b"
+        },
+        {
+          "path": "events/notifications/adapter_test.go",
+          "blob_sha": "68f60b63670007a6ce210a4e97e3f67029e907dd"
+        },
+        {
+          "path": "events/recurrence/recurrence_test.go",
+          "blob_sha": "325388ca85c46fa8fd4165cca3f769e46abd3aec"
+        },
+        {
+          "path": "events/repository/file_store.go",
+          "blob_sha": "5f277040a05911f324c3c3c925bdb3351e1f6dc1"
+        },
+        {
+          "path": "events/repository/file_store_test.go",
+          "blob_sha": "167923bc1ca4fa90ddaf25188925cd765ce8e794"
+        },
+        {
+          "path": "events/service/service.go",
+          "blob_sha": "f40845a70866f3b08950c2af0ccc759893a2e2da"
+        },
+        {
+          "path": "events/service/service_test.go",
+          "blob_sha": "8ed97238a40d2e62c0145c6ecab381ad866e4d06"
+        },
+        {
+          "path": "events/uikit/events_test.go",
+          "blob_sha": "078ab50c3b8bf0e4baf5b3823db5297816ae856c"
+        },
+        {
+          "path": "genesis/svc2/consumers/public_feed_test.go",
+          "blob_sha": "f96a0828c520af20b119be5191639a86b99c76dd"
+        },
+        {
+          "path": "genesis/svc2/deployment/compliance.go",
+          "blob_sha": "dd2295b81ed8c13de4e249fe66e19eb009a9201c"
+        },
+        {
+          "path": "genesis/svc2/deployment/compliance_test.go",
+          "blob_sha": "8320ded624a1da20087dbe2c6d5d659a3b62ba4d"
+        },
+        {
+          "path": "genesis/svc2/httpapi/events_e2e_test.go",
+          "blob_sha": "92277bbb3907c9c7868407d89d2c0fa56b1e1e0e"
+        },
+        {
+          "path": "genesis/svc2/httpapi/handler.go",
+          "blob_sha": "fd188f40a1330934adaa2ab0c46c3cd6ab3d8a02"
+        },
+        {
+          "path": "genesis/svc2/httpapi/handler_test.go",
+          "blob_sha": "a4a3a77876200ac74d88277e4c95dd7c573de401"
+        },
+        {
+          "path": "genesis/svc2/httpapi/security_integration_test.go",
+          "blob_sha": "c61b7b2d00e554c8b9e1f988a14f96e537dee206"
+        },
+        {
+          "path": "genesis/svc2/integration/location_e2e_test.go",
+          "blob_sha": "50edc046c10305fe7e9e48679bbc54c78a9b2eb9"
+        },
+        {
+          "path": "genesis/svc2/publisher/canonical.go",
+          "blob_sha": "efafb5d992ffe142f7f0695ffc08d225cc63fa23"
+        },
+        {
+          "path": "genesis/svc2/publisher/canonical_recovery.go",
+          "blob_sha": "960f2ccc82f683e091cf39576ebe4a089af08867"
+        },
+        {
+          "path": "genesis/svc2/publisher/canonical_recovery_test.go",
+          "blob_sha": "07d8990423b8f1fddba2794c220174f787ba8689"
+        },
+        {
+          "path": "genesis/svc2/publisher/canonical_test.go",
+          "blob_sha": "ffd4d7703e41c07d20f6fa4c45b0aee806016468"
+        },
+        {
+          "path": "genesis/svc3/travelapp/attributes.go",
+          "blob_sha": "7075d7f62db7fa6e361ebe1edf14d6c7e0a09ec4"
+        },
+        {
+          "path": "genesis/svc3/travelapp/attributes_test.go",
+          "blob_sha": "6a209babf97fba8e0c2420cb384e6f2de7fd454e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/doobr_rm08_deployment_test.go",
+          "blob_sha": "8fb2608883505722fbc5aadca2f8f63a69e11591"
+        },
+        {
+          "path": "genesis/svc3/travelapp/doobr_rm08_test.go",
+          "blob_sha": "0224441c99f0d34a083c508ca652466c4cf36b19"
+        },
+        {
+          "path": "grow/location/consumer.go",
+          "blob_sha": "111069bc40a51fb21555e0db59b0317f23ffab3d"
+        },
+        {
+          "path": "grow/location/consumer_test.go",
+          "blob_sha": "5e3dc40a5459e59d5a6bdc419f371c296de9d57c"
+        },
+        {
+          "path": "grow/service/handler.go",
+          "blob_sha": "36d0d846a90d1d4bdcf3f79a8221b5bbf89b40da"
+        },
+        {
+          "path": "grow/service/handler_test.go",
+          "blob_sha": "ee67ca3ad10a29c5b2c78f26e6a11060e82a2929"
+        },
+        {
+          "path": "location/doobrpresence/reader.go",
+          "blob_sha": "fd7dc34a520c3d16876e51b9bc41a8870a5ad19b"
+        },
+        {
+          "path": "location/geo/index.go",
+          "blob_sha": "f15944dbd78903f560c953773c5939e22bacd4d4"
+        },
+        {
+          "path": "location/geo/index_test.go",
+          "blob_sha": "7974bb34281e8c999b1fb440caa5ac8abb493317"
+        },
+        {
+          "path": "location/geo/route.go",
+          "blob_sha": "f9230fab215d196425e46b114c1cb0ce060dd658"
+        },
+        {
+          "path": "location/geo/route_test.go",
+          "blob_sha": "82a99227b7eaf6d8c9e4c2518b233553945a26d7"
+        },
+        {
+          "path": "location/privacy/policy.go",
+          "blob_sha": "1e776158b04ef71d34c5574b1f3dffe4e7d3c0ba"
+        },
+        {
+          "path": "location/privacy/policy_test.go",
+          "blob_sha": "a0359d1112bab09c67ff5acb0e700b7cb180f1d3"
+        },
+        {
+          "path": "location/privacy/projection_test.go",
+          "blob_sha": "f1fa9560ec5f1417421a994f3c96b752aede8211"
+        },
+        {
+          "path": "location/providerswap/reconcile.go",
+          "blob_sha": "d1a2ee9908d9d92793c23a6ec73e8150ceaa3457"
+        },
+        {
+          "path": "location/providerswap/reconcile_test.go",
+          "blob_sha": "4d2515c7efe3168d514026fa8a99b71d5e7c3c67"
+        },
+        {
+          "path": "location/registry/adapter.go",
+          "blob_sha": "7632fa58e7b0c71f1416a47dbc100441e5ef7382"
+        },
+        {
+          "path": "location/registry/adapter_test.go",
+          "blob_sha": "a5f563502e43e37c9fcb91e4601d61ce93d69904"
+        },
+        {
+          "path": "location/repository/file_store.go",
+          "blob_sha": "eb3a2bed623b77122c729937a2e2254d88c7922c"
+        },
+        {
+          "path": "location/repository/file_store_test.go",
+          "blob_sha": "9ca25098dbb5738b8b335fce8faa20a8777414da"
+        },
+        {
+          "path": "location/service/publication_read.go",
+          "blob_sha": "51cddde8d2a2fc1b3f468536fa028597f8ff44de"
+        },
+        {
+          "path": "location/service/publication_write.go",
+          "blob_sha": "f2b937aff6203420de53b61463f518ad56ce12ca"
+        },
+        {
+          "path": "location/service/publication_write_test.go",
+          "blob_sha": "d3ddab1fcd08623d4724f2ab32718c75c3e54ac4"
+        },
+        {
+          "path": "location/service/service.go",
+          "blob_sha": "4436960f0e822ae54ea6d626b8fdffdb2875f9cb"
+        },
+        {
+          "path": "location/service/service_test.go",
+          "blob_sha": "20c0ed82f3766beb374944004109098e520a85fd"
+        },
+        {
+          "path": "location/uikit/map.go",
+          "blob_sha": "0658e80f3131820ed733ac43c1b4714fad359cc0"
+        },
+        {
+          "path": "location/uikit/map_test.go",
+          "blob_sha": "604d89b12051b7aac5814d45decaf7fd24b36ceb"
+        },
+        {
+          "path": "location/verify/adapter.go",
+          "blob_sha": "e1b3a4efdbef906e0afe84812aecf188f470513c"
+        },
+        {
+          "path": "location/verify/adapter_test.go",
+          "blob_sha": "7b1a01b35ca1fc0ab1a0cecacc78dad8985ed28b"
+        },
+        {
+          "path": "search/discovery/events_test.go",
+          "blob_sha": "fb41dbf4b237322bdbbab48236a6cbc381addd7c"
+        },
+        {
+          "path": "services/complianceauth/r08_services.go",
+          "blob_sha": "b960e9388f33ed83c405c2a6a258553b63f7ed7f"
+        },
+        {
+          "path": "services/complianceauth/r10_consumer.go",
+          "blob_sha": "1b04b5aec42794ae9806279caa630c93a97a3d01"
+        },
+        {
+          "path": "services/smoke-signals/ecosystem_sources_integration_test.go",
+          "blob_sha": "bf57f677b0d3b5ed70b6d58e9664746f464d8965"
+        }
+      ]
+    },
+    "location/uikit": {
+      "returned": 36,
+      "go_paths": [
+        "genesis/svc2/consumers/public_feed.go",
+        "genesis/svc2/consumers/public_feed_test.go",
+        "genesis/svc2/deployment/compliance.go",
+        "genesis/svc2/httpapi/handler.go",
+        "genesis/svc2/httpapi/security_integration_test.go",
+        "genesis/svc2/sdk/client.go",
+        "genesis/svc3/travelapp/attributes_test.go",
+        "genesis/svc3/travelapp/authenticated_journeys_test.go",
+        "genesis/svc3/travelapp/discovery_test.go",
+        "genesis/svc3/travelapp/doobr_coverage.go",
+        "genesis/svc3/travelapp/doobr_rm08_deployment_test.go",
+        "genesis/svc3/travelapp/doobr_rm08_test.go",
+        "genesis/svc3/travelapp/events.go",
+        "genesis/svc3/travelapp/events_test.go",
+        "genesis/svc3/travelapp/integrated_journeys_test.go",
+        "genesis/svc3/travelapp/map_journey.go",
+        "genesis/svc3/travelapp/map_journey_test.go",
+        "genesis/svc3/travelapp/privacy_test.go",
+        "genesis/svc3/travelapp/public_journeys.go",
+        "genesis/svc3/travelapp/public_journeys_test.go",
+        "genesis/svc3/travelapp/public_json.go",
+        "genesis/svc3/travelapp/public_json_test.go",
+        "genesis/svc3/travelapp/public_save_links_test.go",
+        "genesis/svc3/travelapp/published_trip_verifier_test.go",
+        "genesis/svc3/travelapp/qualification_test.go",
+        "genesis/svc3/travelapp/qualified_journeys_test.go",
+        "genesis/svc3/travelapp/review_journey_test.go",
+        "genesis/svc3/travelapp/save_catalog_test.go",
+        "genesis/svc3/travelapp/save_links_test.go",
+        "genesis/svc3/travelapp/save_to_trip_test.go",
+        "genesis/svc3/travelapp/trip_saved_items_test.go",
+        "grow/location/consumer.go",
+        "grow/location/consumer_test.go",
+        "grow/service/handler.go",
+        "grow/service/handler_test.go",
+        "location/doobrpresence/reader.go"
+      ],
+      "paths_at_baseline": [
+        {
+          "path": "genesis/svc2/consumers/public_feed.go",
+          "blob_sha": "69c352d1b907809098e774e23e7e42ce041f86fc"
+        },
+        {
+          "path": "genesis/svc2/consumers/public_feed_test.go",
+          "blob_sha": "f96a0828c520af20b119be5191639a86b99c76dd"
+        },
+        {
+          "path": "genesis/svc2/deployment/compliance.go",
+          "blob_sha": "dd2295b81ed8c13de4e249fe66e19eb009a9201c"
+        },
+        {
+          "path": "genesis/svc2/httpapi/handler.go",
+          "blob_sha": "fd188f40a1330934adaa2ab0c46c3cd6ab3d8a02"
+        },
+        {
+          "path": "genesis/svc2/httpapi/security_integration_test.go",
+          "blob_sha": "c61b7b2d00e554c8b9e1f988a14f96e537dee206"
+        },
+        {
+          "path": "genesis/svc2/sdk/client.go",
+          "blob_sha": "e8dd6654bc13cdc8cc20d682dbeb3afee41414f0"
+        },
+        {
+          "path": "genesis/svc3/travelapp/attributes_test.go",
+          "blob_sha": "6a209babf97fba8e0c2420cb384e6f2de7fd454e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/authenticated_journeys_test.go",
+          "blob_sha": "9e056614f957d78a1de879eb1950e5c62a7ce0a5"
+        },
+        {
+          "path": "genesis/svc3/travelapp/discovery_test.go",
+          "blob_sha": "d7283096361280174df7eef7faf150be3f7083f8"
+        },
+        {
+          "path": "genesis/svc3/travelapp/doobr_coverage.go",
+          "blob_sha": "96c79bb9b1927fd39ae6e26cb2e9a67ab97d7201"
+        },
+        {
+          "path": "genesis/svc3/travelapp/doobr_rm08_deployment_test.go",
+          "blob_sha": "8fb2608883505722fbc5aadca2f8f63a69e11591"
+        },
+        {
+          "path": "genesis/svc3/travelapp/doobr_rm08_test.go",
+          "blob_sha": "0224441c99f0d34a083c508ca652466c4cf36b19"
+        },
+        {
+          "path": "genesis/svc3/travelapp/events.go",
+          "blob_sha": "8e38fa4d1b1bbdb68ddb921190d773ecf46fc03e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/events_test.go",
+          "blob_sha": "d24d190df26e258e4a8315f2952b3c09621ed26d"
+        },
+        {
+          "path": "genesis/svc3/travelapp/integrated_journeys_test.go",
+          "blob_sha": "e996502d45041c78e10461a753f3f45c828b4397"
+        },
+        {
+          "path": "genesis/svc3/travelapp/map_journey.go",
+          "blob_sha": "77e2429d606e9dd6f7c6e70a5e3b462ae251e9bf"
+        },
+        {
+          "path": "genesis/svc3/travelapp/map_journey_test.go",
+          "blob_sha": "51cc35ddb4ec16a242f87fb2a331a3f148c2131d"
+        },
+        {
+          "path": "genesis/svc3/travelapp/privacy_test.go",
+          "blob_sha": "c446f6ca2d879170a5747d448a12f78b76bb28e3"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_journeys.go",
+          "blob_sha": "8c829143a8a5b9c18b1cbb319aeeab5e786a1d1e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_journeys_test.go",
+          "blob_sha": "9257cd38bab0a7cf83d8bf1dcf6d9570547ec60e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_json.go",
+          "blob_sha": "9b0bc7464f9732ee4f9fafba705a3cbcba9afa2a"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_json_test.go",
+          "blob_sha": "807c9a45bd3e4cdc3416528fb673d40d89c71f0a"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_save_links_test.go",
+          "blob_sha": "3779b0798cd6af71bcaa4bcdd96395a78e038421"
+        },
+        {
+          "path": "genesis/svc3/travelapp/published_trip_verifier_test.go",
+          "blob_sha": "908e303bb76f367db924f9dc390044ef8d808d65"
+        },
+        {
+          "path": "genesis/svc3/travelapp/qualification_test.go",
+          "blob_sha": "192276304fee716db35e6ab6559a5db8b5f81e91"
+        },
+        {
+          "path": "genesis/svc3/travelapp/qualified_journeys_test.go",
+          "blob_sha": "afc20a93dde1a38791db118164b176f29f74c3ef"
+        },
+        {
+          "path": "genesis/svc3/travelapp/review_journey_test.go",
+          "blob_sha": "b84e819dff9ae2cb4ba006df8d23a8d3a3b59ccd"
+        },
+        {
+          "path": "genesis/svc3/travelapp/save_catalog_test.go",
+          "blob_sha": "48bf7f93a27247e52a92adb22ec09349b4886958"
+        },
+        {
+          "path": "genesis/svc3/travelapp/save_links_test.go",
+          "blob_sha": "6f3b8d9bf85920223d6b98293cc05ec5d24077b9"
+        },
+        {
+          "path": "genesis/svc3/travelapp/save_to_trip_test.go",
+          "blob_sha": "9d49d454dea4c8e7f6d7dec2244b523a4c837e8e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/trip_saved_items_test.go",
+          "blob_sha": "05eacfaf4692f559f6b7791b6fcf5dd9390a7b63"
+        },
+        {
+          "path": "grow/location/consumer.go",
+          "blob_sha": "111069bc40a51fb21555e0db59b0317f23ffab3d"
+        },
+        {
+          "path": "grow/location/consumer_test.go",
+          "blob_sha": "5e3dc40a5459e59d5a6bdc419f371c296de9d57c"
+        },
+        {
+          "path": "grow/service/handler.go",
+          "blob_sha": "36d0d846a90d1d4bdcf3f79a8221b5bbf89b40da"
+        },
+        {
+          "path": "grow/service/handler_test.go",
+          "blob_sha": "ee67ca3ad10a29c5b2c78f26e6a11060e82a2929"
+        },
+        {
+          "path": "location/doobrpresence/reader.go",
+          "blob_sha": "fd7dc34a520c3d16876e51b9bc41a8870a5ad19b"
+        }
+      ]
+    },
+    "events/uikit": {
+      "returned": 15,
+      "go_paths": [
+        "genesis/svc2/consumers/public_feed.go",
+        "genesis/svc2/httpapi/handler.go",
+        "genesis/svc2/sdk/client.go",
+        "genesis/svc3/travelapp/attributes_test.go",
+        "genesis/svc3/travelapp/discovery_test.go",
+        "genesis/svc3/travelapp/events_test.go",
+        "genesis/svc3/travelapp/privacy_test.go",
+        "genesis/svc3/travelapp/public_journeys_test.go",
+        "genesis/svc3/travelapp/public_json_test.go",
+        "genesis/svc3/travelapp/public_save_links_test.go",
+        "genesis/svc3/travelapp/published_trip_verifier_test.go",
+        "genesis/svc3/travelapp/qualification_test.go",
+        "genesis/svc3/travelapp/save_catalog_test.go",
+        "genesis/svc3/travelapp/save_to_trip_test.go",
+        "genesis/svc3/travelapp/trip_saved_items_test.go"
+      ],
+      "paths_at_baseline": [
+        {
+          "path": "genesis/svc2/consumers/public_feed.go",
+          "blob_sha": "69c352d1b907809098e774e23e7e42ce041f86fc"
+        },
+        {
+          "path": "genesis/svc2/httpapi/handler.go",
+          "blob_sha": "fd188f40a1330934adaa2ab0c46c3cd6ab3d8a02"
+        },
+        {
+          "path": "genesis/svc2/sdk/client.go",
+          "blob_sha": "e8dd6654bc13cdc8cc20d682dbeb3afee41414f0"
+        },
+        {
+          "path": "genesis/svc3/travelapp/attributes_test.go",
+          "blob_sha": "6a209babf97fba8e0c2420cb384e6f2de7fd454e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/discovery_test.go",
+          "blob_sha": "d7283096361280174df7eef7faf150be3f7083f8"
+        },
+        {
+          "path": "genesis/svc3/travelapp/events_test.go",
+          "blob_sha": "d24d190df26e258e4a8315f2952b3c09621ed26d"
+        },
+        {
+          "path": "genesis/svc3/travelapp/privacy_test.go",
+          "blob_sha": "c446f6ca2d879170a5747d448a12f78b76bb28e3"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_journeys_test.go",
+          "blob_sha": "9257cd38bab0a7cf83d8bf1dcf6d9570547ec60e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_json_test.go",
+          "blob_sha": "807c9a45bd3e4cdc3416528fb673d40d89c71f0a"
+        },
+        {
+          "path": "genesis/svc3/travelapp/public_save_links_test.go",
+          "blob_sha": "3779b0798cd6af71bcaa4bcdd96395a78e038421"
+        },
+        {
+          "path": "genesis/svc3/travelapp/published_trip_verifier_test.go",
+          "blob_sha": "908e303bb76f367db924f9dc390044ef8d808d65"
+        },
+        {
+          "path": "genesis/svc3/travelapp/qualification_test.go",
+          "blob_sha": "192276304fee716db35e6ab6559a5db8b5f81e91"
+        },
+        {
+          "path": "genesis/svc3/travelapp/save_catalog_test.go",
+          "blob_sha": "48bf7f93a27247e52a92adb22ec09349b4886958"
+        },
+        {
+          "path": "genesis/svc3/travelapp/save_to_trip_test.go",
+          "blob_sha": "9d49d454dea4c8e7f6d7dec2244b523a4c837e8e"
+        },
+        {
+          "path": "genesis/svc3/travelapp/trip_saved_items_test.go",
+          "blob_sha": "05eacfaf4692f559f6b7791b6fcf5dd9390a7b63"
+        }
+      ]
+    },
+    "events/model": {
+      "returned": 22,
+      "go_paths": [
+        "events/discovery/index.go",
+        "events/discovery/index_test.go",
+        "events/notifications/adapter.go",
+        "events/notifications/adapter_test.go",
+        "events/recurrence/event.go",
+        "events/recurrence/event_test.go",
+        "events/recurrence/recurrence.go",
+        "events/recurrence/recurrence_test.go",
+        "events/repository/file_store.go",
+        "events/repository/file_store_test.go",
+        "events/service/ecosystem_share.go",
+        "events/service/service.go",
+        "events/service/service_test.go",
+        "events/uikit/events.go",
+        "events/uikit/events_test.go",
+        "genesis/svc2/consumers/public_feed_test.go",
+        "genesis/svc2/httpapi/events_e2e_test.go",
+        "genesis/svc2/httpapi/handler_test.go",
+        "genesis/svc2/httpapi/security_integration_test.go",
+        "genesis/svc2/publisher/canonical.go",
+        "search/discovery/events_test.go",
+        "services/smoke-signals/ecosystem_sources_integration_test.go"
+      ],
+      "paths_at_baseline": [
+        {
+          "path": "events/discovery/index.go",
+          "blob_sha": "bf5b9096f186e23370fb7a1bc2c47bf96671e6f4"
+        },
+        {
+          "path": "events/discovery/index_test.go",
+          "blob_sha": "3a11d910f1e2784e1a6f7265e9c51b18ec49b353"
+        },
+        {
+          "path": "events/notifications/adapter.go",
+          "blob_sha": "b31f902186181fbcfc95b6a59a603239c123cf16"
+        },
+        {
+          "path": "events/notifications/adapter_test.go",
+          "blob_sha": "68f60b63670007a6ce210a4e97e3f67029e907dd"
+        },
+        {
+          "path": "events/recurrence/event.go",
+          "blob_sha": "112ffa7be24bcba73d5d87dff5a2f1eddce355f6"
+        },
+        {
+          "path": "events/recurrence/event_test.go",
+          "blob_sha": "971ac09734864b0c66275b5f93b68929cd3e355b"
+        },
+        {
+          "path": "events/recurrence/recurrence.go",
+          "blob_sha": "ef854a59e008922ac72a4666b741bdab1806df14"
+        },
+        {
+          "path": "events/recurrence/recurrence_test.go",
+          "blob_sha": "325388ca85c46fa8fd4165cca3f769e46abd3aec"
+        },
+        {
+          "path": "events/repository/file_store.go",
+          "blob_sha": "5f277040a05911f324c3c3c925bdb3351e1f6dc1"
+        },
+        {
+          "path": "events/repository/file_store_test.go",
+          "blob_sha": "167923bc1ca4fa90ddaf25188925cd765ce8e794"
+        },
+        {
+          "path": "events/service/ecosystem_share.go",
+          "blob_sha": "220b81417f21c113812db0b188eebfc3efdcb6c9"
+        },
+        {
+          "path": "events/service/service.go",
+          "blob_sha": "f40845a70866f3b08950c2af0ccc759893a2e2da"
+        },
+        {
+          "path": "events/service/service_test.go",
+          "blob_sha": "8ed97238a40d2e62c0145c6ecab381ad866e4d06"
+        },
+        {
+          "path": "events/uikit/events.go",
+          "blob_sha": "1b78322ec3431da3635f8fb125e7dfb8910dd763"
+        },
+        {
+          "path": "events/uikit/events_test.go",
+          "blob_sha": "078ab50c3b8bf0e4baf5b3823db5297816ae856c"
+        },
+        {
+          "path": "genesis/svc2/consumers/public_feed_test.go",
+          "blob_sha": "f96a0828c520af20b119be5191639a86b99c76dd"
+        },
+        {
+          "path": "genesis/svc2/httpapi/events_e2e_test.go",
+          "blob_sha": "92277bbb3907c9c7868407d89d2c0fa56b1e1e0e"
+        },
+        {
+          "path": "genesis/svc2/httpapi/handler_test.go",
+          "blob_sha": "a4a3a77876200ac74d88277e4c95dd7c573de401"
+        },
+        {
+          "path": "genesis/svc2/httpapi/security_integration_test.go",
+          "blob_sha": "c61b7b2d00e554c8b9e1f988a14f96e537dee206"
+        },
+        {
+          "path": "genesis/svc2/publisher/canonical.go",
+          "blob_sha": "efafb5d992ffe142f7f0695ffc08d225cc63fa23"
+        },
+        {
+          "path": "search/discovery/events_test.go",
+          "blob_sha": "fb41dbf4b237322bdbbab48236a6cbc381addd7c"
+        },
+        {
+          "path": "services/smoke-signals/ecosystem_sources_integration_test.go",
+          "blob_sha": "bf57f677b0d3b5ed70b6d58e9664746f464d8965"
+        }
+      ]
+    },
+    "events/discovery": {
+      "returned": 10,
+      "go_paths": [
+        "events/uikit/events.go",
+        "events/uikit/events_test.go",
+        "genesis/svc2/consumers/public_feed_test.go",
+        "genesis/svc2/deployment/public.go",
+        "genesis/svc2/httpapi/events_e2e_test.go",
+        "genesis/svc2/httpapi/handler.go",
+        "genesis/svc2/httpapi/handler_test.go",
+        "genesis/svc2/httpapi/security_integration_test.go",
+        "search/discovery/events.go",
+        "search/discovery/events_test.go"
+      ],
+      "paths_at_baseline": [
+        {
+          "path": "events/uikit/events.go",
+          "blob_sha": "1b78322ec3431da3635f8fb125e7dfb8910dd763"
+        },
+        {
+          "path": "events/uikit/events_test.go",
+          "blob_sha": "078ab50c3b8bf0e4baf5b3823db5297816ae856c"
+        },
+        {
+          "path": "genesis/svc2/consumers/public_feed_test.go",
+          "blob_sha": "f96a0828c520af20b119be5191639a86b99c76dd"
+        },
+        {
+          "path": "genesis/svc2/deployment/public.go",
+          "blob_sha": "d42e322399346bbca72c0b7ae0b5e4eced10daa6"
+        },
+        {
+          "path": "genesis/svc2/httpapi/events_e2e_test.go",
+          "blob_sha": "92277bbb3907c9c7868407d89d2c0fa56b1e1e0e"
+        },
+        {
+          "path": "genesis/svc2/httpapi/handler.go",
+          "blob_sha": "fd188f40a1330934adaa2ab0c46c3cd6ab3d8a02"
+        },
+        {
+          "path": "genesis/svc2/httpapi/handler_test.go",
+          "blob_sha": "a4a3a77876200ac74d88277e4c95dd7c573de401"
+        },
+        {
+          "path": "genesis/svc2/httpapi/security_integration_test.go",
+          "blob_sha": "c61b7b2d00e554c8b9e1f988a14f96e537dee206"
+        },
+        {
+          "path": "search/discovery/events.go",
+          "blob_sha": "8b627059b07c48f8c38001ff84939307068b2935"
+        },
+        {
+          "path": "search/discovery/events_test.go",
+          "blob_sha": "fb41dbf4b237322bdbbab48236a6cbc381addd7c"
+        }
+      ]
+    },
+    "events/recurrence": {
+      "returned": 2,
+      "go_paths": [
+        "events/discovery/index.go",
+        "events/notifications/adapter.go"
+      ],
+      "paths_at_baseline": [
+        {
+          "path": "events/discovery/index.go",
+          "blob_sha": "bf5b9096f186e23370fb7a1bc2c47bf96671e6f4"
+        },
+        {
+          "path": "events/notifications/adapter.go",
+          "blob_sha": "b31f902186181fbcfc95b6a59a603239c123cf16"
+        }
+      ]
+    }
+  },
+  "ast_verifier": {
+    "path": "scripts/grow-inventory/main.go",
+    "git_blob_sha": "b81d24b9d83e0720eb152011cc29db9012b61482",
+    "test_path": "scripts/grow-inventory/main_test.go",
+    "test_blob_sha": "1dc8d3cf2579f4c901d0be86b0d1c0a8d843afd0",
+    "local_test": {
+      "command": "GO111MODULE=off go test -v .",
+      "test": "TestExactTreeAndClosures",
+      "result": "PASS",
+      "go_version": "go1.23.2",
+      "scope": "synthetic local Git fixture only; exact tested bytes matched GitHub blob IDs"
+    },
+    "full_repository_scan": "NOT_RUN_LOCAL_GITHUB_DNS_UNAVAILABLE",
+    "command": "go run ./scripts/grow-inventory -ref df33444f6755b32fc1f38735eba42f1a20a0f787 > grow-r01-ast-inventory.json"
+  },
+  "historical_archive_discovery": {
+    "branch": "qualification-evidence",
+    "commit": "28bd6e9cb8331bb587da21809501f49fb7cfe690",
+    "tree_entries": 20878,
+    "truncated": false,
+    "exact_candidate_directory": "HTTP_404",
+    "grow_or_candidate_named_archive_matches": 0,
+    "main_archive_matches": 0,
+    "disposition": "Preserve recorded historical PASS; original receipts not found in checked locations; do not claim independently verified."
+  },
+  "ci_observation": {
+    "inventory_commit": "1f72a510b120349d7dcf75d4154a9f80214599a2",
+    "actions_runs": 0,
+    "cloudflare_checks": {
+      "skipped": 5,
+      "executed_builds_observed": 0
+    },
+    "scope": "observed at inspection; no manual dispatch"
+  }
 }

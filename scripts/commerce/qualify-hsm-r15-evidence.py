@@ -56,9 +56,11 @@ def records():
             for p in sorted(d.rglob('original.zip')):
                 with zipfile.ZipFile(p) as z:
                     h=sha(p.read_bytes())
-                    candidate=z.read('qualified-candidate.txt').decode().strip()
+                    candidate=(p.parent/'qualified-candidate.txt').read_text().strip()
+                    assert checks[str(p.parent/'qualified-candidate.txt')]==sha((p.parent/'qualified-candidate.txt').read_bytes())
                     j=json.loads((p.parent/'job.json').read_text())
                     a=json.loads((p.parent/'artifact.json').read_text())
+                    assert a['workflow_run']['head_sha']==candidate and a['digest']=='sha256:'+h
                     rs.append(dict(sha256=h,qualified_sha=candidate,artifact=a['id'],job=j['id'],conclusion=j['conclusion'],name=str(p.parent)))
         for rec in rs:
             digest=rec.get('sha256','').removeprefix('sha256:')
@@ -103,7 +105,11 @@ def js_closure(p,seen=None):
         q=(p.parent/name).resolve()
         if '/dist/' in str(q):
             q=pathlib.Path(str(q).replace('/dist/','/src/' if '/packages/420-sdk/' in str(q) else '/')).with_suffix('.ts')
-        if not q.exists() and q.suffix=='.js':q=q.with_suffix('.ts')
+        if not q.exists() and q.suffix=='.js':
+            if q.name in ('bridge-runtime.js','treasury-runtime.js') and 'packages/420-sdk/src/' in str(q):
+                declaration=q.with_suffix('.d.ts');assert declaration.is_file();js_closure(declaration,seen)
+                q=ROOT/'wallet/web/core'/({'bridge-runtime.js':'bridge-client.js','treasury-runtime.js':'treasury-client.js'}[q.name])
+            else:q=q.with_suffix('.ts')
         if q.is_file() and q.suffix in ('.js','.mjs','.ts'):js_closure(q,seen)
         elif not q.exists():raise AssertionError(f'unresolved source import {p}: {name}')
     return seen

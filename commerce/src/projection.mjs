@@ -21,7 +21,7 @@ const fieldsByEvent={
 export class Projection {
   constructor(db, authority, { chainId, contracts, startHeight, startParentHash, now = Date.now }) {
     this.db = db; this.authority = authority; this.chainId = chainId; this.contracts = contracts; this.now = now;
-    this.startHeight = startHeight; this.startParentHash = startParentHash; this.busy=false;
+    this.startHeight = startHeight; this.startParentHash = startParentHash; this.busy=false; this.outboxBusy=false;
     integer(startHeight, 1, Number.MAX_SAFE_INTEGER); bytes32(startParentHash);
     requireThat(!this.db.get('SELECT 1 FROM projection_checkpoints WHERE chain_id<>?',chainId),'projection_chain_mismatch',503);
     this.db.run('INSERT OR IGNORE INTO projection_checkpoints VALUES(?,\'v1\',NULL,?,?,?,1,?,0)', chainId, startParentHash, startHeight - 1, startHeight - 1, 0);
@@ -169,11 +169,15 @@ export class Projection {
   }
   async deliverOutbox(sink) {
     requireThat(this.health().state === 'ready','projection_unavailable',503);
+    requireThat(!this.outboxBusy,'outbox_busy',503);
+    this.outboxBusy=true;
+    try {
     for (const row of this.db.all('SELECT * FROM projection_outbox WHERE delivered_at IS NULL AND invalidated=0 ORDER BY rowid LIMIT 100')) {
-      if(this.db.run('UPDATE projection_outbox SET attempts=attempts+1 WHERE id=? AND invalidated=0',row.id).changes!==1)continue;
+      if(this.db.run('UPDATE projection_outbox SET attempts=attempts+1 WHERE id=? AND invalidated=0 AND delivered_at IS NULL',row.id).changes!==1)continue;
       // Sink must deduplicate the stable key. A crash after send before commit is replayable.
       await sink({ idempotencyKey:row.id,eventId:row.event_id,operation:row.operation,objectId:row.payload_ref,authoritative:false });
-      this.db.run('UPDATE projection_outbox SET delivered_at=? WHERE id=? AND invalidated=0',this.now(),row.id);
+      this.db.run('UPDATE projection_outbox SET delivered_at=? WHERE id=? AND invalidated=0 AND delivered_at IS NULL',this.now(),row.id);
     }
+    } finally { this.outboxBusy=false; }
   }
 }

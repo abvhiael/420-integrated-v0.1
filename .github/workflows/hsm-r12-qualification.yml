@@ -1,0 +1,33 @@
+name: HSM-R12 focused persistence privacy and recovery qualification
+on:
+  push:
+    branches: ['implementation/hsm-r12-persistence-recovery']
+    paths: ['.github/workflows/hsm-r12-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  persistence-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Record exact candidate and targeted qualification
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r12
+          git rev-parse HEAD > artifacts/hsm-r12/qualified-candidate.txt
+          npm ci --prefix commerce
+          cd commerce
+          node --check src/server.mjs
+          node --check src/recovery-cli.mjs
+          node --test test/hsm-r12-recovery.test.mjs 2>&1 | tee ../artifacts/hsm-r12/recovery.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r12-recovery-${{ github.sha }}
+          path: artifacts/hsm-r12

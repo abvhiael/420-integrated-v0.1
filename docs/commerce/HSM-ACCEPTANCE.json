@@ -1465,7 +1465,25 @@
       "id": "HSM-R12",
       "title": "Persistence, privacy and recovery",
       "scope": "All migrations, single-writer SQLite, restart/rollback, backup restore, key rotation, retention, redaction, idempotent outbox; multi-instance only if explicitly approved and qualified.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "1a83e3f5bac5f327f82d17c692d787bc5b5b445c",
+      "archive": "qualification/hsm-r12/",
+      "qualification": {
+        "qualified_sha": "1a83e3f5bac5f327f82d17c692d787bc5b5b445c",
+        "run": 51857734177,
+        "job": 160325274998,
+        "artifact": 17875819654,
+        "sha256": "51c1458c9819f9d0f7c842c74e60e4bd516a8bf61bbb843ebb002bc83c14c0eb",
+        "archive_run": 51867319890,
+        "tests": 6,
+        "failed": 0,
+        "skipped": 0,
+        "scope": "Local single-writer SQLite; no application reruns, contracts or browser execution.",
+        "archive_artifacts": 1,
+        "archive_members": 2,
+        "archive_checksums": 8
+      },
+      "closeout": "Effective on verified authorized merge. Local single-writer SQLite, new-file backup/restore, transaction and process interruption, key rotation, retention and at-least-once idempotent outbox. Multi-instance, live cloud backups, physical snapshot erasure and exactly-once remote delivery are not qualified."
     },
     {
       "id": "HSM-R13",

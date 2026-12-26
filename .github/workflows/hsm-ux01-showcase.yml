@@ -30,13 +30,14 @@ jobs:
           mkdir -p "$RUNNER_TEMP/hsm-ux01"
           printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/hsm-ux01/SOURCE-SHA"
           git diff --name-only 8009b780e12ce5071dd3c20dbe484ab37412ffdd HEAD > "$RUNNER_TEMP/hsm-ux01/CHANGED-PATHS"
-          if grep -Ev '^([.]github/workflows/hsm-ux01-showcase[.]yml|commerce/web/showcase/qualification/.*)$' "$RUNNER_TEMP/hsm-ux01/CHANGED-PATHS"; then
+          if grep -Ev '^([.]github/workflows/hsm-ux01-showcase[.]yml|commerce/web/showcase/(qualification/.*|showcase[.]js|showcase[.]css|browser[.]mjs))$' "$RUNNER_TEMP/hsm-ux01/CHANGED-PATHS"; then
             echo 'Retained catalogue qualification no longer applies; unexpected source changes' >&2
             exit 1
           fi
           git diff --exit-code 8009b780e12ce5071dd3c20dbe484ab37412ffdd HEAD -- commerce/web/showcase/catalog.js commerce/web/showcase/catalog.test.js commerce/web/showcase/assets commerce/web/scripts/build.mjs commerce/web/package-lock.json packages/420-sdk
           cp commerce/web/showcase/qualification/original/* "$RUNNER_TEMP/hsm-ux01/"
           cp commerce/web/showcase/qualification/build-pass/* "$RUNNER_TEMP/hsm-ux01/"
+          cp commerce/web/showcase/qualification/browser-original/* "$RUNNER_TEMP/hsm-ux01/"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

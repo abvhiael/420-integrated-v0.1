@@ -59,7 +59,7 @@ export async function mountLocalPotopoly(root){
   q('pt-current').textContent=e.result?'Match complete':label+' · '+s.phase+(s.phase==='debt'?' · debt '+money(s.debt.amount):s.phase==='auction'?' · '+BOARD[s.auction.space].name+' · high bid '+money(s.auction.bid):s.trade.from>=0?' · trade response':'');
   q('pt-pause').textContent=paused?'Continue':'Pause';q('pt-pause').disabled=!!e.result||conflicted;q('pt-step').disabled=busy||paused||conflicted||!!e.result||!!e.reveal||actor<0||e.seats[actor].level===null;
   const actions=q('pt-actions');actions.replaceChildren();q('pt-management').replaceChildren();q('pt-bid-tools').hidden=true;q('pt-trade-tools').hidden=true;q('pt-trade-summary').textContent='';
-  if(e.result){if(!busy&&!e.reveal&&!conflicted)showVictory(e);return;}
+  if(e.result){if(!thinking)closeWorker();if(!busy&&!e.reveal&&!conflicted)showVictory(e);return;}
   if(s.trade.from>=0){const t=s.trade,describe=(cash,spaces,cards)=>[money(cash),...spaces.map(k=>BOARD[k].name),...cards.map(k=>CARDS[k-1].title)].join(' + ');q('pt-trade-summary').textContent=e.seats[t.from].name+' offers '+describe(t.giveCash,t.give,t.giveCards)+' for '+describe(t.takeCash,t.take,t.takeCards)+' from '+e.seats[t.to].name;}
   for(const x of availableActions(s)){if(x.kind==='bid'){q('pt-bid-tools').hidden=false;const b=q('pt-bid');b.min=String(x.amount);b.max=String(s.players[actor].cash);b.value=String(x.amount);b.disabled=!human;q('pt-bid-submit').disabled=!human;continue;}const b=button(x.label,x.kind,x);b.disabled=!human;actions.append(b);}
   for(const x of managementOptions(s,actor)){const b=button(x.label,x.kind,{space:x.space});b.disabled=!human;q('pt-management').append(b);}

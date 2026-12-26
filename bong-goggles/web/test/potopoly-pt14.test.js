@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createLocalSession,newEnvelope} from '../core/potopoly-local.js';
 import {createPotopolyPolicy,publicBotView,actingSeat} from '../core/potopoly-bot.js';
 import {layoutCash,MAX_STACKS} from '../core/potopoly-currency.js';
-import {createDicePresenter} from '../core/potopoly-dice.js';
+import {DENOMINATIONS} from '../core/potopoly-engine.js';
 import {lowDevice} from '../core/potopoly-display.js';
 const seats=[{name:'A',token:0,level:'Hard'},{name:'B',token:1,level:'Medium'}];
 const storage={setItem(){}};
@@ -25,7 +25,7 @@ test('PT14 worker intents preserve canonical sequence, dice and policy decisions
 test('PT14 bounded jackpot and automatic device-quality thresholds',()=>{
  const bills=[100000000,200000000,30000000,40000000,5000000,6000000],stacks=layoutCash('pt14-huge',bills);
  assert.equal(stacks.length,MAX_STACKS);
- assert.deepEqual([1,5,10,25,100,500].map(d=>stacks.filter(s=>s.value===d).reduce((a,s)=>a+s.count,0)),bills);
+ assert.deepEqual(DENOMINATIONS.map(d=>stacks.filter(s=>s.value===d).reduce((a,s)=>a+s.count,0)),bills);
  assert.equal(lowDevice({navigator:{deviceMemory:4,hardwareConcurrency:8}}),true);
  assert.equal(lowDevice({navigator:{hardwareConcurrency:2}}),true);
  assert.equal(lowDevice({navigator:{deviceMemory:8,hardwareConcurrency:8}}),false);

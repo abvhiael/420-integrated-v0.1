@@ -24,7 +24,7 @@ const publication={artwork:inventory.filter(x=>x.runtime).length,bytes:inventory
 await writeFile(resolve(evidence,'PUBLICATION.json'),JSON.stringify(publication,null,2)+'\n');
 const headers=Object.fromEntries((await readFile(resolve(out,'_headers'),'utf8')).split('\n\n')[0].split('\n').slice(1).filter(l=>l.trim()).map(l=>{const i=l.indexOf(':');return [l.slice(0,i).trim(),l.slice(i+1).trim()];}));
 const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.png':'image/png','.json':'application/json'};
-const server=createServer(async(req,res)=>{try{let p=new URL(req.url,'http://localhost').pathname;if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}if(p.endsWith('/'))p+='index.html';const f=resolve(out,'.'+p);if(!f.startsWith(out+sep))throw Error('path');res.writeHead(200,{...headers,'Content-Type':mime[extname(f)]||'application/octet-stream'});res.end(await readFile(f));}catch{if(!res.headersSent)res.writeHead(404);res.end();}});
+const server=createServer(async(req,res)=>{try{let p=new URL(req.url,'http://localhost').pathname;if(p==='/favicon.ico'){res.writeHead(204);res.end();return;}if(p.endsWith('/'))p+='index.html';const f=resolve(out,'.'+p);if(!f.startsWith(out+sep))throw Error('path');const bytes=await readFile(f);res.writeHead(200,{...headers,'Content-Type':mime[extname(f)]||'application/octet-stream'});res.end(bytes);}catch{if(!res.headersSent)res.writeHead(404);res.end();}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
 const results=[];
 async function setup(browser,width,height,reducedMotion='no-preference'){
@@ -80,6 +80,18 @@ async function humanScenario(browser,width,height,reduced,engine){
   await verifyAssets(c);results.push({engine,width,height,reduced,fit,fps,baseline,worker:true,zeroMissing:true});
  }finally{await p.close();}
 }
+async function largeJackpot(browser){
+ const c=await setup(browser,390,844,'reduce'),p=c.page;
+ try{
+  const expected=await p.evaluate(async()=>{const {newEnvelope,LOCAL_KEY}=await import('/core/potopoly-local.js'),{denominations,restoreGame}=await import('/core/potopoly-engine.js');const e=newEnvelope({mode:'Classic',seats:[{name:'A',token:0,level:null},{name:'B',token:1,level:null}]},{seed:420,matchId:'pt14-large-jackpot'}),s=e.state;
+   for(let i=0;i<2000;i++){const amount=[150,149,1,36][i%4],seq=++s.seq,bills=denominations(amount);s.pot+=amount;s.potBills=s.potBills.map((n,j)=>n+bills[j]);s.ledger.push({id:s.matchId+':'+seq+':licensing:2',seq,origin:seq,actor:0,reason:'licensing',source:2,amount,due:150,writeOff:150-amount,balance:s.pot,bills,status:amount===150?'paid':'bankrupt'});}
+   e.state=restoreGame(s);localStorage.setItem(LOCAL_KEY,JSON.stringify(e));return {total:s.pot,bills:s.potBills};});
+  await p.reload();await p.waitForFunction(()=>!document.querySelector('#pt-resume').disabled,null,{timeout:30000});await p.locator('#pt-resume').click();
+  const canvas=p.locator('#pt-cash-canvas');const measurements=[];
+  for(const quality of ['full','low']){await p.locator('#pt-render-quality').selectOption(quality);const result=await canvas.evaluate(e=>({total:Number(e.dataset.total),bills:e.dataset.inventory.split(',').map(Number),stacks:Number(e.dataset.stacks),texturePixels:Number(e.dataset.texturePixels),width:e.width,height:e.height,animations:Number(e.dataset.animations)}));assert.equal(result.total,expected.total);assert.deepEqual(result.bills,expected.bills);assert.ok(result.stacks<=48&&result.texturePixels<=6*128*128);assert.equal(result.width,quality==='full'?640:320);assert.equal(result.animations,0);measurements.push({quality,...result});}
+  await verifyAssets(c);await writeFile(resolve(evidence,'JACKPOT.json'),JSON.stringify(measurements,null,2)+'\n');
+ }finally{await p.close();}
+}
 async function endurance(browser){
  const c=await setup(browser,390,844,'reduce'),p=c.page,cdp=await p.context().newCDPSession(p),samples=[];
  async function measure(){await cdp.send('HeapProfiler.collectGarbage');const heap=await cdp.send('Runtime.getHeapUsage'),dom=await cdp.send('Memory.getDOMCounters');return {heap:heap.usedSize,nodes:dom.nodes,listeners:dom.jsEventListeners,workers:p.workers().length};}
@@ -89,11 +101,9 @@ async function endurance(browser){
   for(let run=0;run<3;run++){
    await p.locator('#pt-start').click();await p.locator('#pt-render-quality').selectOption('low');
    await p.waitForFunction(()=>Number(document.querySelector('#pt-shell').dataset.seq)>=150||document.querySelector('#pt-shell').dataset.phase==='complete',null,{timeout:90000});
-   const seq=Number(await p.locator('#pt-shell').getAttribute('data-seq'));assert.ok(seq>=100);assert.ok(p.workers().length<=1);
-   const state=await p.evaluate(()=>JSON.parse(localStorage.getItem('bonggoggles.potopoly.local.v1')).state);assert.equal(state.seq,seq);
-   const stacks=Number(await p.locator('#pt-cash-canvas').getAttribute('data-stacks'));assert.ok(stacks<=48);
-   if(await p.locator('#pt-victory').evaluate(e=>e.open))await p.locator('#pt-victory-close').click();
-   else{if(await p.locator('#pt-card-dialog').evaluate(e=>e.open))await p.locator('#pt-card-continue').click();await p.locator('#pt-back').click();}
+   assert.ok(p.workers().length<=1);
+   const {seq,state,stacks}=await p.evaluate(()=>{const seq=Number(document.querySelector('#pt-shell').dataset.seq),state=JSON.parse(localStorage.getItem('bonggoggles.potopoly.local.v1')).state,stacks=Number(document.querySelector('#pt-cash-canvas').dataset.stacks);document.querySelector('#pt-back').click();return {seq,state,stacks};});
+   assert.ok(seq>=100);assert.equal(state.seq,seq);assert.ok(stacks<=48);
    await p.waitForFunction(()=>!document.querySelector('#pt-setup').hidden);
    await p.waitForTimeout(150);const sample=await measure();assert.equal(sample.workers,0);samples.push({...sample,seq,ledger:state.ledger.length,stacks});
   }
@@ -104,7 +114,7 @@ async function endurance(browser){
  }finally{await p.close();}
 }
 try{
- const b=await chromium.launch();try{for(const [w,h,m] of [[1440,900,'no-preference'],[768,1024,'no-preference'],[390,844,'no-preference'],[320,640,'reduce']])await humanScenario(b,w,h,m,'chromium');await endurance(b);}finally{await b.close();}
+ const b=await chromium.launch();try{for(const [w,h,m] of [[1440,900,'no-preference'],[768,1024,'no-preference'],[390,844,'no-preference'],[320,640,'reduce']])await humanScenario(b,w,h,m,'chromium');await largeJackpot(b);await endurance(b);}finally{await b.close();}
  // Narrow final compatibility smoke: same production files, one actual worker and roll per engine.
  for(const [name,type] of [['firefox',firefox],['webkit',webkit]]){const b=await type.launch();try{await humanScenario(b,390,844,'reduce',name);}finally{await b.close();}}
  await writeFile(resolve(evidence,'BROWSERS.json'),JSON.stringify(results,null,2)+'\n');console.log(JSON.stringify({status:'PASS',publication,browsers:results},null,2));

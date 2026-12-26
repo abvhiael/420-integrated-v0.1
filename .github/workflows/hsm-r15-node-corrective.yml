@@ -2,7 +2,7 @@ name: HSM-R15 corrective Commerce and browser qualification
 on:
   push:
     branches: ['implementation/hsm-r15-unified-qualification']
-    paths: ['.github/workflows/hsm-r15-node-corrective.yml','commerce/test/builder.test.mjs']
+    paths: ['.github/workflows/hsm-r15-node-corrective.yml','commerce/test/builder.test.mjs','commerce/test/hsm-r05-refund.test.mjs']
 permissions:
   contents: read
   actions: read
@@ -21,8 +21,8 @@ jobs:
       - name: Retrieve already successful Foundry qualification evidence
         uses: actions/download-artifact@v4
         with:
-          name: hsm-r15-node-corrective-3479897cd1efc2a2447fadcc51d5afddc18c58f5
-          run-id: 51885776019
+          name: hsm-r15-node-corrective-488c7bb9e3dbad431311ae2ad94479e1f92d0269
+          run-id: 51886312429
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           path: artifacts/hsm-r15-prior
@@ -37,9 +37,10 @@ jobs:
           cp artifacts/hsm-r15-prior/abi-replacement.log artifacts/hsm-r15/
           cp artifacts/hsm-r15-prior/node-commerce_test_arbitration-adapter.test.mjs.log artifacts/hsm-r15/
           cp artifacts/hsm-r15-prior/node-commerce_test_authority.test.mjs.log artifacts/hsm-r15/prior-authority-abi-correction.log
-          cp artifacts/hsm-r15-prior/node-commerce_test_builder.test.mjs.log artifacts/hsm-r15/prior-builder-stale-migration-count.log
+          cp artifacts/hsm-r15-prior/node-commerce_test_builder.test.mjs.log artifacts/hsm-r15/prior-builder-schema-1-to-10-pass.log
+          cp artifacts/hsm-r15-prior/node-commerce_test_hsm-r05-refund.test.mjs.log artifacts/hsm-r15/prior-r05-refund-stale-migration-count.log
           cp artifacts/hsm-r15-prior/service-abi-build.log artifacts/hsm-r15/prior-service-abi-build.log
-          cp artifacts/hsm-r15-prior/node-replacement.log artifacts/hsm-r15/prior-node-replacement-builder-failure.log
+          cp artifacts/hsm-r15-prior/node-replacement.log artifacts/hsm-r15/prior-node-replacement-r05-migration-failure.log
           python3 -m py_compile scripts/commerce/qualify-hsm-r15-evidence.py
           python3 scripts/commerce/qualify-hsm-r15-evidence.py plan 2>&1 | tee artifacts/hsm-r15/evidence-plan.log
       - name: Install locked dependencies and build consumed SDK and Indexer packages

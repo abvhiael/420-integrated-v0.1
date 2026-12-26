@@ -84,11 +84,11 @@ export async function mountLocalPotopoly(root){
  q('pt-card-continue').addEventListener('click',acknowledge);q('pt-card-dialog').addEventListener('cancel',e=>{e.preventDefault();acknowledge();});
  async function present(x){
   const token=generation;try{
-   if(x.command.kind==='roll'){dice.play(x.state,random32());await waitUntil(()=>!dice.rolling,2500,token);dice.finish();}
+   if(x.command.kind==='roll'){dice.play(x.state,random32());await waitUntil(()=>!dice.rolling,2500,token);if(token!==generation)return;dice.finish();}
    if(token!==generation)return;
-   board.present(x.before,x.command,x.state);await waitUntil(()=>q('pt-token-canvas').dataset.moving!=='true',5500,token);board.finish();
+   board.present(x.before,x.command,x.state);await waitUntil(()=>q('pt-token-canvas').dataset.moving!=='true',5500,token);if(token!==generation)return;board.finish();
    if(token!==generation)return;
-   jackpot.update(x.state);await waitUntil(()=>q('pt-cash-canvas').dataset.animating!=='true',1600,token);jackpot.finish();
+   jackpot.update(x.state);await waitUntil(()=>q('pt-cash-canvas').dataset.animating!=='true',1600,token);if(token!==generation)return;jackpot.finish();
   }catch(err){if(token!==generation)return;board.restore(x.state,session.value.seats);jackpot.restore(x.state);status('Committed match saved; presentation recovered: '+String(err.message).slice(0,100));}
   if(token!==generation)return;busy=false;if(x.reveal&&!conflicted){showCard(x.reveal);}render();
  }

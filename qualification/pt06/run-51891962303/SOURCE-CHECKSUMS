@@ -1,0 +1,10 @@
+78c3ba3f274b900bbd1faadaf7ca4cb89eb7ab0cfc13a5a7a5362ebf777be0dd  bong-goggles/web/core/potopoly-dice.js
+c992ad25ad52c757d1e7a5155839386877c22ef60a649f148365113c0818dbc2  bong-goggles/web/core/potopoly-table.js
+d37a00a2d332242ad29de30ce7b700e2dc0c9b0a4fd438b26fbc2e560643cd15  bong-goggles/web/core/potopoly-table.css
+fbb1944fdc1e41deeae1780d89bcbde81c6b7cb9d604cfe0188ab71412973f15  bong-goggles/web/core/potopoly-table.html
+3e5846e7f89c180e873b858078818ba7eb4b20c5da179b02ebae1bcb7c366887  bong-goggles/web/core/potopoly-engine.js
+dd73a2b92e969a02a5c61a5c02c4d2b30040e57eadd7ded79da47e28ce4e945d  bong-goggles/web/core/potopoly-rules.json
+22615610a472a94296eaf7d82450b382adc1625bccf8904c41ef83265a1e5123  bong-goggles/web/core/potopoly-cards.json
+02299120b5e5e2b972014763889b67af570c87cee3ae15f9dfb3ba21f4a67dbd  bong-goggles/web/test/potopoly-dice.test.js
+bf152d817a0ca017d6475a19d55c9a4b58ea859970cac46c3492fae283e80764  bong-goggles/web/scripts/qualify-pt06-browser.mjs
+205ef1768f67f693a035ed8cdd0167f651f08a1fe0cde4203d1bcdd26267f192  bong-goggles/web/scripts/qualify-web.mjs

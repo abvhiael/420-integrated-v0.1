@@ -1,0 +1,65 @@
+{
+  "milestone": "PT-06",
+  "status": "qualified; closure effective on main merge",
+  "qualifiedSource": "e72360792f4767d09eb1f8e97a078e00841c59dc",
+  "archiveHead": "27cf64f63f017d82b3c1144f6c8544e49b37c799",
+  "reviewedMain": "216901efe73ee2e1df65fb29bc4bd670b43cbd45",
+  "commonBase": "0a014b26e2bb0ac691cdf5e464faa041828e1901",
+  "interveningMainFiles": 238,
+  "overlappingFiles": [],
+  "qualifiedDependencyConflicts": [],
+  "runs": [
+    {
+      "id": 51891962303,
+      "source": "8b23da41434087c2d4a40c3e8afaa1ba06a5762d",
+      "archiveChecksums": 7,
+      "sourceChecksums": 10,
+      "result": "physics pass; browser failure"
+    },
+    {
+      "id": 51892584594,
+      "source": "d9789e6946f3d20a9141aa1fb8d5560e7f5e7bd0",
+      "archiveChecksums": 6,
+      "sourceChecksums": 10,
+      "result": "CSP diagnosis; browser failure"
+    },
+    {
+      "id": 51893755426,
+      "source": "e72360792f4767d09eb1f8e97a078e00841c59dc",
+      "archiveChecksums": 7,
+      "sourceChecksums": 12,
+      "result": "success"
+    }
+  ],
+  "independentVerification": {
+    "archiveChecksums": 20,
+    "sourceChecksums": 32,
+    "allMatched": true
+  },
+  "retained": {
+    "testGroups": 4,
+    "trajectories": 3600,
+    "frames": 738000,
+    "impactEvents": 28849,
+    "faceMismatches": 0,
+    "escapes": 0,
+    "overlaps": 0,
+    "unsettled": 0
+  },
+  "browser": {
+    "viewports": 4,
+    "rollExercises": 20,
+    "errors": 0,
+    "controlsOverlap": 0,
+    "externalBlocked": true,
+    "sameOriginJson": 2
+  },
+  "trajectoryRerun": false,
+  "productionActivation": false,
+  "unrelatedWebRun": {
+    "id": 51891962288,
+    "pass": 1129,
+    "fail": 10,
+    "disposition": "separate reconciliation; not claimed fixed"
+  }
+}

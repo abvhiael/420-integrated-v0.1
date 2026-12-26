@@ -1,0 +1,107 @@
+TAP version 13
+# Subtest: private browser boundary rejects authority-bearing paths, fields and actions before transport
+not ok 1 - private browser boundary rejects authority-bearing paths, fields and actions before transport
+  ---
+  duration_ms: 4.901345
+  type: 'test'
+  location: '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/grow/web/test/authority-r02.test.js:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Private read denied/. Input:
+    
+    'Error: Private API unavailable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'Private API unavailable'
+  stack: |-
+    request (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/grow/web/workspace.js:69:96)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/grow/web/test/authority-r02.test.js:28:125)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 420ID display does not convey Grow financial or API authority
+ok 2 - 420ID display does not convey Grow financial or API authority
+  ---
+  duration_ms: 0.708544
+  type: 'test'
+  ...
+# Subtest: public discovery does not carry private credentials or promote registry ownership
+ok 3 - public discovery does not carry private credentials or promote registry ownership
+  ---
+  duration_ms: 0.570998
+  type: 'test'
+  ...
+# Subtest: new private actions remain strictly scoped and actor cannot be supplied by client
+ok 4 - new private actions remain strictly scoped and actor cannot be supplied by client
+  ---
+  duration_ms: 2.266566
+  type: 'test'
+  ...
+# Subtest: provenance notes are bounded and cross tenant history rejected
+ok 5 - provenance notes are bounded and cross tenant history rejected
+  ---
+  duration_ms: 0.437818
+  type: 'test'
+  ...
+# Subtest: private endpoint is fail closed and never inherits public directory configuration
+ok 6 - private endpoint is fail closed and never inherits public directory configuration
+  ---
+  duration_ms: 2.257753
+  type: 'test'
+  ...
+# Subtest: expired, anonymous, malformed, or duplicate-scope sessions denied
+ok 7 - expired, anonymous, malformed, or duplicate-scope sessions denied
+  ---
+  duration_ms: 1.067774
+  type: 'test'
+  ...
+# Subtest: server-projected scoped items reject cross-tenant records and unsafe shapes
+ok 8 - server-projected scoped items reject cross-tenant records and unsafe shapes
+  ---
+  duration_ms: 0.731499
+  type: 'test'
+  ...
+# Subtest: private session fetch is credentialed but never follows redirects or caches
+ok 9 - private session fetch is credentialed but never follows redirects or caches
+  ---
+  duration_ms: 0.802646
+  type: 'test'
+  ...
+# Subtest: private client fails closed when source is unconfigured or server response is untrusted
+ok 10 - private client fails closed when source is unconfigured or server response is untrusted
+  ---
+  duration_ms: 0.447172
+  type: 'test'
+  ...
+# Subtest: authorized POST requests are CSRF bound and never cached or redirected
+ok 11 - authorized POST requests are CSRF bound and never cached or redirected
+  ---
+  duration_ms: 1.553324
+  type: 'test'
+  ...
+# Subtest: failed mutations never report success
+ok 12 - failed mutations never report success
+  ---
+  duration_ms: 0.719861
+  type: 'test'
+  ...
+# Subtest: R03 attempts account revocation even if the private session has expired
+ok 13 - R03 attempts account revocation even if the private session has expired
+  ---
+  duration_ms: 0.574132
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 12
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.878047

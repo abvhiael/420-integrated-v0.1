@@ -1,0 +1,9 @@
+PASS: ordered seventeen-migration manifest
+PASS: real R05 prefix
+PASS: failed migration leaves exact prefix
+PASS: failed migration preserves R05 attestation
+PASS: upgraded attestation matches catalog
+PASS: existing tenant survives upgrade
+PASS: legacy origins retained without fabricated actors
+PASS: legacy lineage retained without fabricated timestamp
+PASS: exact replay verifies seventeen checksums

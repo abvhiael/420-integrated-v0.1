@@ -1,0 +1,9 @@
+{"Time":"2026-12-26T22:34:04.445337048Z","Action":"start","Package":"github.com/420integrated/420-integrated/grow/dashboard"}
+{"Time":"2026-12-26T22:34:04.454266416Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR06LifecycleProvenance"}
+{"Time":"2026-12-26T22:34:04.454320563Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR06LifecycleProvenance","Output":"=== RUN   TestR06LifecycleProvenance\n"}
+{"Time":"2026-12-26T22:34:04.724631805Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR06LifecycleProvenance","Output":"GROW-R06 real lifecycle, genetics, clone, graph, role scope, history, UTC and immutable provenance PASS\n"}
+{"Time":"2026-12-26T22:34:04.724888893Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR06LifecycleProvenance","Output":"--- PASS: TestR06LifecycleProvenance (0.27s)\n"}
+{"Time":"2026-12-26T22:34:04.724896619Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR06LifecycleProvenance","Elapsed":0.27}
+{"Time":"2026-12-26T22:34:04.724902554Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"PASS\n"}
+{"Time":"2026-12-26T22:34:05.72722537Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"ok  \tgithub.com/420integrated/420-integrated/grow/dashboard\t1.282s\n"}
+{"Time":"2026-12-26T22:34:05.727272415Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Elapsed":1.282}

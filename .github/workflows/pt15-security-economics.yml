@@ -1,0 +1,226 @@
+name: PT-15 Potopoly security and 10000-match economic qualification
+on:
+  push:
+    branches: [implementation/pt-15-security-balance]
+    paths: ['.github/workflows/pt15-security-economics.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt15-security-economics
+  cancel-in-progress: false
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 12
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Exact PT-15 scope and retained acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/pt15-security"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE-SHA"
+          test "$(cat "$dest/SOURCE-SHA")" = "$GITHUB_SHA"
+          python3 - <<'PY' | tee "$dest/scope.log"
+          import json,subprocess
+          from pathlib import Path
+          base='9e704eff4d97faeb2ac275df2480d68d8d8403b2'
+          allowed=set(json.loads('[".github/workflows/bong-goggles-web.yml",".github/workflows/ccc-account-multiplayer.yml",".github/workflows/pt15-security-economics.yml","bong-goggles/web/scripts/qualify-pt15-economics.mjs","bong-goggles/web/scripts/qualify-pt15-summary.mjs","bong-goggles/web/test/potopoly-pt15.test.js","docs/games/PT-15-SECURITY-ECONOMICS.md","services/bong-goggles-account-social/potopoly.go","services/bong-goggles-account-social/potopoly_intent.go","services/bong-goggles-account-social/potopoly_intent_test.go","services/bong-goggles-account-social/potopoly_security_integration_test.go"]'))
+          actual=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
+          assert actual==allowed,(actual-allowed,allowed-actual)
+          unchanged=['bong-goggles/web/core/potopoly-engine.js','bong-goggles/web/core/potopoly-bot.js','bong-goggles/web/core/potopoly-rules.json','bong-goggles/web/core/potopoly-cards.json','bong-goggles/web/core/potopoly-local.js','bong-goggles/web/core/potopoly-policy-classic.js','bong-goggles/web/core/potopoly-worker-client.js','bong-goggles/web/core/potopoly-online.js','bong-goggles/web/core/potopoly-social.js','services/bong-goggles-account-social/potopoly-engine-runner.mjs','services/bong-goggles-account-social/potopoly_recovery.go','services/bong-goggles-account-social/potopoly_social_chat.go','services/bong-goggles-account-social/potopoly_http.go']
+          for p in unchanged:
+              assert subprocess.check_output(['git','rev-parse',base+':'+p])==subprocess.check_output(['git','rev-parse','HEAD:'+p]),p
+          print('PT15 exact scope PASS',len(actual),'paths;',len(unchanged),'canonical and previously qualified dependency pins')
+          PY
+          for dir in qualification/pt14/run-52012760557 qualification/pt14/run-52014746589 qualification/pt13/run-52009992197 qualification/pt11/run-51982453614; do
+            (cd "$dir"; sha256sum -c SHA256SUMS)
+          done | tee "$dest/retained.log"
+          git diff --name-only 9e704eff4d97faeb2ac275df2480d68d8d8403b2 HEAD > "$dest/SCOPE.txt"
+          xargs sha256sum < "$dest/SCOPE.txt" > "$dest/SOURCE-CHECKSUMS"
+          while read -r p; do case "$p" in *.js|*.mjs) node --check "$p";; esac; done < "$dest/SCOPE.txt"
+      - name: Focused canonical state and jackpot attack tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test bong-goggles/web/test/potopoly-pt15.test.js 2>&1 | tee "$RUNNER_TEMP/pt15-security/engine.log"
+      - name: Authenticated PostgreSQL security and race qualification
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -race -tags account420_integration -count=1 -timeout=10m -v -run '^TestPT15(IntentBoundary|AuthenticatedSecurity)$' ./services/bong-goggles-account-social 2>&1 | tee "$RUNNER_TEMP/pt15-security/security.log"
+      - name: Seal security evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/pt15-security"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE-SHA"
+          cd "$dest"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: pt15-security
+          path: ${{ runner.temp }}/pt15-security/
+          if-no-files-found: error
+          retention-days: 30
+  economics:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    name: Economics shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /bong-goggles/web/core/potopoly-*
+            /bong-goggles/web/package.json
+            /bong-goggles/web/scripts/qualify-pt15-economics.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute 1000 matched seed pairs at one seat count
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/pt15-shard"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE-SHA"
+          test "$(cat "$dest/SOURCE-SHA")" = "$GITHUB_SHA"
+          sha256sum bong-goggles/web/core/potopoly-{engine.js,bot.js,rules.json,cards.json,local.js,computer.js} bong-goggles/web/scripts/qualify-pt15-economics.mjs > "$dest/SOURCE-CHECKSUMS"
+          node bong-goggles/web/scripts/qualify-pt15-economics.mjs "$SHARD" "$dest/MATCHES.json" 2>&1 | tee "$dest/simulation.log"
+          sha256sum -c "$dest/SOURCE-CHECKSUMS"
+      - name: Seal shard evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/pt15-shard"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE-SHA"
+          cd "$dest"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: pt15-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/pt15-shard/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: [security, economics]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qualification/pt15/
+            /bong-goggles/web/scripts/qualify-pt15-summary.mjs
+            /bong-goggles/web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pt15-*
+          path: ${{ runner.temp }}/pt15-download
+      - name: Verify all available artifacts and aggregate complete study
+        shell: bash
+        env:
+          ECONOMICS: ${{ needs.economics.result }}
+          SECURITY: ${{ needs.security.result }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/pt15-download"
+          dest="qualification/pt15/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          for dir in "$src"/pt15-*; do
+            (cd "$dir"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+            name=$(basename "$dir")
+            cp -a "$dir" "$dest/${name#pt15-}"
+          done
+          if test "$ECONOMICS" = success; then
+            node bong-goggles/web/scripts/qualify-pt15-summary.mjs "$dest" "$dest/ECONOMICS.json" | tee "$dest/summary.log"
+          fi
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'security':os.environ['SECURITY'],'economics':os.environ['ECONOMICS']},indent=2)+'\n')
+          PY
+      - name: Permanently archive all available evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-15-security-balance
+          dest="qualification/pt15/run-$GITHUB_RUN_ID"
+          test -d "$dest"
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          (cd "$dest"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-15 archive qualification run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt15-permanent"
+          git archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt15-permanent"
+          (cd "$RUNNER_TEMP/pt15-permanent/$dest"; sha256sum -c SHA256SUMS)
+          printf 'PT-15 permanent readback: %s\n' "$archived"

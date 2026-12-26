@@ -26,7 +26,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('risk','Risk','2–6','planned','Territory conquest, alliances and strategic battles.')
  ])}),
  Object.freeze({id:'canadian',title:'Canadian Classics',games:Object.freeze([
-  item('500','500 — Cinq Cent','4','planned','Québécois partnership 500: two jokers, six-card veuve and 1,000-point matches.'),
+  item('500','500 — Cinq Cent','4','playable','Québécois partnership 500: local computer or four-seat play, no wallet required.'),
   item('tarabish','Tarabish','4','planned','Cape Breton partnership card tradition.'),
   item('45s','Forty-Fives (45s)','2–4','planned','Maritime trick-taking tradition; selectable local rules planned.'),
   item('120s','120s','4','planned','Newfoundland tradition; variant rules to be specified.'),

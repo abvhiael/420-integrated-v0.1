@@ -201,6 +201,11 @@ func main(){
   if err:=configureRollinStonedMultiplayer(os.Getenv("SOCIAL420_ROLLIN_STONED_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
   if err:=configureGoFishMultiplayer(os.Getenv("SOCIAL420_GO_FISH_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
   if err:=configureHeartsMultiplayer(os.Getenv("SOCIAL420_HEARTS_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
+  if os.Getenv("SOCIAL420_FIVE_HUNDRED_MODE")=="production"{
+   ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
+   if e:=store.ReadyClassicRoomChat(ctx);e!=nil{done();log.Fatal("FH-08 room chat schema/grants unavailable")}
+   if e:=store.ReadyClassicMatchRequests(ctx);e!=nil{done();log.Fatal("FH-08 rematch schema/grants unavailable")};done()
+  }
   if err:=configureFiveHundredMultiplayer(os.Getenv("SOCIAL420_FIVE_HUNDRED_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
   if err:=configureGoMultiplayer(os.Getenv("SOCIAL420_GO_MODE"),classicSessionWorker,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_RULES")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance");err!=nil{log.Fatal(err)}
  if err:=configureChess(os.Getenv("SOCIAL420_CHESS_MODE"),classicSessionWorker,
@@ -257,6 +262,8 @@ func main(){
  // GO-10: the readiness gate is explicit and checks the same runtime DB,
  // canonical rules registry and bounded Go worker used by production matches.
  var goWorkerHealthy atomic.Int64
+ var fiveHundredWorkerHealthy atomic.Int64
+ fiveHundredProduction:=os.Getenv("SOCIAL420_FIVE_HUNDRED_MODE")=="production"
  if os.Getenv("SOCIAL420_ECOSYSTEM_SHARES")=="enabled"{ctx,cancel:=context.WithTimeout(context.Background(),8*time.Second);e:=handler.EnableEcosystemShares(ctx);cancel();if e!=nil{log.Fatal("ecosystem shares grants unavailable")}}
  goProduction:=os.Getenv("SOCIAL420_GO_MODE")=="production"
  if goProduction{
@@ -294,6 +301,19 @@ func main(){
   }
   if !ready{w.WriteHeader(http.StatusServiceUnavailable)}
   _=json.NewEncoder(w).Encode(map[string]any{"ready":ready,"mahjongProduction":mahjongProduction,"rulesetBlob":mahjongRulesetBlob,"toolchain":runtime.Version(),"workerReady":ready,"releaseAuthorization":mahjongReleaseEvidence})
+ })
+ mux.HandleFunc("/social-api/five-hundred-readiness",func(w http.ResponseWriter,r *http.Request){
+  if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}
+  w.Header().Set("Cache-Control","no-store");w.Header().Set("Content-Type","application/json")
+  ready:=false;version,hash:="",""
+  if fiveHundredProduction&&classicSessionWorker!=nil&&classicSessionWorker.Rules!=nil{
+   if rule:=classicSessionWorker.Rules(social.FiveHundredGameID);rule!=nil{
+    version,hash=rule.Identity();last:=fiveHundredWorkerHealthy.Load();ctx,done:=context.WithTimeout(r.Context(),2*time.Second)
+    ready=version=="v1"&&hash==fiveHundredRulesHash&&last>0&&time.Since(time.Unix(0,last))<40*time.Second&&db.PingContext(ctx)==nil;done()
+   }
+  }
+  if !ready{w.WriteHeader(http.StatusServiceUnavailable)}
+  _=json.NewEncoder(w).Encode(map[string]any{"ready":ready,"fiveHundredProduction":fiveHundredProduction,"rulesVersion":version,"rulesHash":hash,"toolchain":runtime.Version(),"workerReady":ready,"releaseAuthorization":fiveHundredReleaseEvidence})
  })
  mux.HandleFunc("/social-api/go-readiness",func(w http.ResponseWriter,r *http.Request){
   if r.Method!="GET"{w.WriteHeader(http.StatusMethodNotAllowed);return}
@@ -344,7 +364,7 @@ func main(){
   go func(){ticker:=time.NewTicker(time.Second);defer ticker.Stop()
    for{select{case <-ctxServer.Done():return;case <-ticker.C:
     ctx,done:=context.WithTimeout(ctxServer,20*time.Second)
-    if _,e:=classicSessionWorker.SweepBots(ctx);e!=nil{log.Print("BC-0.8 bot worker unavailable: ",e)}
+    if _,e:=classicSessionWorker.SweepBots(ctx);e!=nil{fiveHundredWorkerHealthy.Store(0);log.Print("BC-0.8 bot worker unavailable: ",e)}else{fiveHundredWorkerHealthy.Store(time.Now().UnixNano())}
     done()
    }}
   }()

@@ -1,6 +1,6 @@
 import {FH_LOGO,FH_BACK,FH_AVATARS,fiveHundredAsset} from './five-hundred-art.js';
 import {renderFHHistory,createFHSocial} from './five-hundred-social.js';
-import {previewAllowed} from './five-hundred-table.js';
+import {previewAllowed,productionHost} from './five-hundred-table.js';
 import {canonicalDeck,contractPoints,SUITS} from './five-hundred-engine.js';
 const base='/v1/classic-sessions',rooms='/v1/classic-rooms',route='/core/five-hundred-online.html';
 const uid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -16,9 +16,12 @@ function link(label,id,key){return '<a href="'+route+'?'+key+'='+encodeURICompon
 function button(action,label,disabled=false,attrs=''){return '<button type="button" data-action="'+action+'" '+(disabled?'disabled ':'')+attrs+'>'+esc(label)+'</button>';}
 function header(){return '<header class="fh-header"><img class="fh-logo" src="'+FH_LOGO+'" alt=""><div class="fh-title"><h1>500 — Cinq Cent</h1><span>Authenticated Canadian 500 · no wallet required</span></div><nav><a href="'+route+'">Rooms</a><a href="/core/five-hundred-table.html">Local play</a><a href="/social-api/auth/start">Sign in</a>'+button('rules','Rules')+button('fullscreen','Full screen')+'</nav></header>';}
 function rules(){return '<dialog aria-labelledby="online-rules"><h2 id="online-rules">Canadian 500 — Rules</h2><p>Four opposite-seat partners, 46 cards (four through ace and two jokers). Each player receives ten cards; six form the veuve. One bid or pass per seat; four passes redeal. Six through ten tricks, ordered spades, clubs, diamonds, hearts, no trump. Nullo equals ten hearts; only ten no trump outranks it.</p><p>The bidder takes the veuve and discards six, then leads. Follow effective suit; in trump contracts the black joker, red joker, right bower and left bower are highest. No-trump jokers are suitless; a follower may play one only when void. A joker lead nominates a suit previously led by the bidder with an ordinary card.</p><p>Nullo: partner gives one private card and sits out; bidder discards one without taking the veuve. The bidder must lose all ten tricks; any trick won fails the contract. The bidding team earns the contract value on success; otherwise the opposing team earns it. Nullo = 500. First team to 1,000 wins. No wagers.</p><table class="fh-score-table"><thead><tr><th>Tricks</th>'+[...SUITS,'no-trump'].map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+[6,7,8,9,10].map(n=>'<tr><th>'+n+'</th>'+[...SUITS,'no-trump'].map(s=>'<td>'+contractPoints(n+'-'+s)+'</td>').join('')+'</tr>').join('')+'</tbody></table><footer>'+button('print','Print')+button('close','Close')+'</footer></dialog>';}
+const FH08_EVIDENCE='fh08:cb65a474cea800eb3450b374355c012d22cbb079:a0e5b7dc47ab8bd3d0571bcfff0d09f0b286d0f8';
+export function acceptsFHReadiness(v){return v?.ready===true&&v.fiveHundredProduction===true&&v.workerReady===true&&v.rulesVersion==='v1'&&v.rulesHash==='c5d57590120c4b59936cd507ae34ed67994ece4b869d5f3e8aeb539c1cf134f6'&&v.toolchain==='go1.26.12'&&v.releaseAuthorization===FH08_EVIDENCE;}
+let authorizedProduction=false;
 export function mountFHOnline(root){
  const params=new URLSearchParams(location.search),id=params.get('match'),roomID=params.get('room');
- if(!previewAllowed(location.hostname)||id&&!uid.test(id)||roomID&&!uid.test(roomID)||id&&roomID){root.textContent='Online 500 is not released or the link is invalid.';return {dispose(){}};}
+ if(!(previewAllowed(location.hostname)||productionHost(location.hostname)&&authorizedProduction)||id&&!uid.test(id)||roomID&&!uid.test(roomID)||id&&roomID){root.textContent='Online 500 is not released or the link is invalid.';return {dispose(){}};}
  let live=true,busy=false,timer=null,controller=null,session=null,room=null,viewer=null,selected=[],bid='',nomination='',arranging=false,order=[],notice='',held=null,holdUntil=0,lastSignature='',pending=null,history=null,historyError='',historyBusy=false,social=null,rematchRequest=null,actionWaiting=false;
  const key=id?'fh05-pending-'+id:'';
  try{if(id){const x=JSON.parse(sessionStorage.getItem(key)||'null');if(x&&uid.test(x.requestId)&&Number.isSafeInteger(x.expectedSequence)&&(x.action==='move'&&x.move||x.action==='resign'))pending=x;}}catch{}
@@ -134,4 +137,11 @@ export function mountFHOnline(root){
  const tick=async()=>{await refresh();if(live)timer=setTimeout(tick,id?1000:3000);};void tick();
  return {dispose(){live=false;clearTimeout(timer);controller?.abort();social?.dispose();root.removeEventListener('click',click);root.removeEventListener('change',change);root.replaceChildren();}};
 }
-const root=document.querySelector('#fh-online');if(root)mountFHOnline(root);
+const root=typeof document==='undefined'?null:document.querySelector('#fh-online');
+if(root){
+ if(previewAllowed(location.hostname))mountFHOnline(root);
+ else if(productionHost(location.hostname)){
+  root.innerHTML='<p role="status">Checking online availability…</p><a href="/core/five-hundred-table.html">Play local 500 — no wallet</a>';
+  void (async()=>{try{const r=await fetch('/social-api/five-hundred-readiness',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});authorizedProduction=r.ok&&acceptsFHReadiness(await r.json());}catch{}if(authorizedProduction)mountFHOnline(root);else root.querySelector('[role=status]').textContent='Online 500 is not available yet. Local play is available.';})();
+ }else root.textContent='Online 500 is not available on this host.';
+}

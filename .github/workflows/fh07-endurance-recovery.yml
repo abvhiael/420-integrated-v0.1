@@ -1,0 +1,121 @@
+name: FH-07 recovery of cancelled endurance shard and parity
+on:
+  push:
+    branches: [implementation/fh-07-security-corrective]
+    paths: ['.github/workflows/fh07-endurance-recovery.yml']
+permissions:
+  contents: read
+concurrency:
+  group: fh07-endurance-recovery
+  cancel-in-progress: false
+env:
+  GOTOOLCHAIN: go1.26.12
+jobs:
+  endurance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      FH07_START: '1'
+      FH07_COUNT: '2500'
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 8
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+          sparse-checkout: |
+            packages/fivehundred
+            bong-goggles/web/core
+            bong-goggles/web/scripts
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - name: Verify unchanged endurance and parity sources
+        run: |
+          set -euo pipefail
+          git diff --exit-code 21fac0d660bf3a280dc356962f21ea54c382bec9 HEAD -- packages/fivehundred bong-goggles/web/core bong-goggles/web/scripts/qualify-fh07-parity.mjs go.mod go.sum
+          git diff --name-only 21fac0d660bf3a280dc356962f21ea54c382bec9 HEAD | python3 -c 'import sys; p=set(sys.stdin.read().splitlines()); allowed={".github/workflows/fh07-security-corrective.yml",".github/workflows/fh07-endurance-recovery.yml","services/bong-goggles-account-social/fh07_security_integration_test.go"}; assert {x for x in p if not x.startswith("qualification/fh07/")} == allowed,p'
+      - name: Independent scoring oracle and complete seeded matches
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fh07"
+          git rev-parse HEAD > "$RUNNER_TEMP/fh07/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          export FH07_RESULT="$RUNNER_TEMP/fh07/ENDURANCE.json"
+          test "$(go env GOVERSION)" = go1.26.12
+          if [ "$FH07_START" = 1 ]; then
+            go test -count=1 -timeout=5m -v ./packages/fivehundred -run '^TestFH07ExhaustiveSettlementBoundaries$' | tee "$RUNNER_TEMP/fh07/settlement.log"
+          fi
+          go test -count=1 -timeout=39m -v ./packages/fivehundred -run '^TestFH07SeededEndurance$' | tee "$RUNNER_TEMP/fh07/endurance.log"
+          test -s "$FH07_RESULT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Randomized JavaScript full-state parity against Go
+        run: |
+          set -euo pipefail
+          FH07_GO_RESULT="$RUNNER_TEMP/fh07/ENDURANCE.json" FH07_PARITY_RESULT="$RUNNER_TEMP/fh07/PARITY.json" node bong-goggles/web/scripts/qualify-fh07-parity.mjs | tee "$RUNNER_TEMP/fh07/parity.log"
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/fh07"
+          cd "$RUNNER_TEMP/fh07"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fh07-endurance-recovery-1
+          path: ${{ runner.temp }}/fh07/
+          if-no-files-found: error
+  archive:
+    needs: endurance
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh07
+          sparse-checkout-cone-mode: true
+      - name: Archive recovered shard without repeating successful qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENDURANCE: ${{ needs.endurance.result }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,zipfile
+          run=os.environ['GITHUB_RUN_ID'];repo=os.environ['GITHUB_REPOSITORY'];sha=os.environ['GITHUB_SHA']
+          dest=pathlib.Path('qualification/fh07/run-'+run);dest.mkdir(parents=True,exist_ok=True)
+          artifacts=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}/artifacts?per_page=100']))['artifacts']
+          assert len(artifacts)==1 and artifacts[0]['name']=='fh07-endurance-recovery-1'
+          a=artifacts[0];raw=subprocess.check_output(['gh','api',f'repos/{repo}/actions/artifacts/{a["id"]}/zip'])
+          digest=hashlib.sha256(raw).hexdigest();assert digest==a['digest'].removeprefix('sha256:')
+          p=dest/'fh07-endurance-recovery-1.zip';p.write_bytes(raw)
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              names=set(z.namelist());checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./');assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h;checks[n]=h
+              assert set(checks)==names-{'SHA256SUMS'}
+              assert z.read('RUN-ID').decode().strip()==run and z.read('SOURCE-SHA').decode().strip()==sha
+              if os.environ['ENDURANCE']=='success':
+                  metrics=json.loads(z.read('ENDURANCE.json'));parity=json.loads(z.read('PARITY.json'))
+                  assert metrics['start']==1 and metrics['matches']==2500
+                  assert 'FH07 SETTLEMENT PASS cases=2288 contracts=26 synthetic=true' in z.read('settlement.log').decode()
+                  assert parity['matches']==128 and len(parity['digests'])==128 and metrics['parity']==parity['digests']
+                  assert 'FH07 RANDOM PARITY PASS' in z.read('parity.log').decode()
+          (dest/'PROVENANCE.json').write_text(json.dumps({'run':int(run),'source':sha,'originalRun':51853175267,'result':os.environ['ENDURANCE'],'artifact':a['id'],'sha256':digest,'bytes':len(raw),'gitBlob':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),'members':sorted(names),'checksums':checks},indent=2)+'\n')
+          print('FH07 corrective archive checksums',len(checks),'result',os.environ['ENDURANCE'])
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "qualification/fh07/run-$GITHUB_RUN_ID"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-07 permanently archive recovered endurance and parity evidence"
+          git push origin HEAD:implementation/fh-07-security-corrective

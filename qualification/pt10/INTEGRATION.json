@@ -1,0 +1,70 @@
+{
+  "milestone": "PT-10",
+  "status": "qualified; closure effective on main merge",
+  "base": "df33444f6755b32fc1f38735eba42f1a20a0f787",
+  "originalSource": "24dc4164ce0b360f980fffdf4433dbc745dbaf5f",
+  "qualifiedSource": "ac3d9854ef046c52c74582af8ae284128deda9d3",
+  "archiveHead": "7936eef580e5c82db3f8186191d21d5e7283372f",
+  "runs": [
+    {
+      "id": 51979900463,
+      "qualification": "failure (incorrect mortgage fixture expectation)",
+      "archive": "success",
+      "artifact": 17924656795,
+      "independentArchiveChecksums": 8,
+      "independentSourceChecksums": 23
+    },
+    {
+      "id": 51980325316,
+      "qualification": "success",
+      "archive": "success",
+      "artifact": 17923873741,
+      "independentArchiveChecksums": 8,
+      "independentSourceChecksums": 24
+    }
+  ],
+  "verification": {
+    "totalIndependentComparisons": 63,
+    "allMatched": true,
+    "originalGroupsRetained": 9,
+    "correctiveGroups": 1,
+    "remoteReadback": "pass"
+  },
+  "qualification": {
+    "controllerMatches": [
+      {
+        "mode": "Classic",
+        "commands": 460,
+        "reason": "last-solvent"
+      },
+      {
+        "mode": "Quick Hit",
+        "commands": 327,
+        "rounds": 20,
+        "reason": "round-limit"
+      }
+    ],
+    "browserViewports": 4,
+    "browserErrors": 0,
+    "externalRequests": 0,
+    "browserMatches": [
+      {
+        "mode": "Classic",
+        "commands": 306,
+        "rounds": 17,
+        "reason": "last-solvent"
+      },
+      {
+        "mode": "Quick Hit",
+        "commands": 361,
+        "rounds": 20,
+        "reason": "round-limit"
+      }
+    ]
+  },
+  "priorAuthoritiesUnchanged": true,
+  "applicationRerun": false,
+  "scope": "wallet-free local play",
+  "productionDeployment": false,
+  "authenticatedMultiplayer": false
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "paths": [
+    ".github/workflows/pt03-engine.yml",
+    "bong-goggles/web/core/potopoly-engine.js",
+    "bong-goggles/web/core/potopoly-rules.json",
+    "bong-goggles/web/scripts/qualify-web.mjs",
+    "bong-goggles/web/test/potopoly-engine.test.js",
+    "docs/games/PT-03-ENGINE.md",
+    "packages/potopoly/engine.go",
+    "packages/potopoly/engine_test.go",
+    "packages/potopoly/rules.json"
+  ],
+  "boardSpaces": 40,
+  "deedBlobs": 29,
+  "boardBlob": "576a8820012516eb53a68afb7bb47513ae6775f7",
+  "rulesSHA256": "753e83334e3e86602f85c17428dbb86e48091d700084108701a262964c1acf26",
+  "identicalJSGoRules": true,
+  "pt01PT02Retained": true,
+  "isolatedPublicationAllocation": true,
+  "fullFrontendBuildRerun": false
+}

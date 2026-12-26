@@ -1,0 +1,360 @@
+﻿2026-12-26T20:52:10.8583545Z Current runner version: '2.338.2'
+2026-12-26T20:52:10.8611026Z ##[group]Runner Image Provisioner
+2026-12-26T20:52:10.8611999Z Hosted Compute Agent
+2026-12-26T20:52:10.8612740Z Version: 20261111.635
+2026-12-26T20:52:10.8613389Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-26T20:52:10.8614111Z Build Date: 2026-11-11T01:49:01Z
+2026-12-26T20:52:10.8614883Z Worker ID: {4b76e0c6-5803-40f3-81f8-f93db347453a}
+2026-12-26T20:52:10.8615686Z Region: westus
+2026-12-26T20:52:10.8616306Z Cloud: Azure
+2026-12-26T20:52:10.8617350Z ##[endgroup]
+2026-12-26T20:52:10.8619040Z ##[group]Operating System
+2026-12-26T20:52:10.8619825Z Ubuntu
+2026-12-26T20:52:10.8620402Z 24.04.5
+2026-12-26T20:52:10.8620961Z LTS
+2026-12-26T20:52:10.8621532Z ##[endgroup]
+2026-12-26T20:52:10.8622128Z ##[group]Runner Image
+2026-12-26T20:52:10.8623267Z Image: ubuntu-24.04
+2026-12-26T20:52:10.8623916Z Version: 20261129.29.1
+2026-12-26T20:52:10.8625318Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-26T20:52:10.8627412Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-26T20:52:10.8628569Z ##[endgroup]
+2026-12-26T20:52:10.8629814Z ##[group]GITHUB_TOKEN Permissions
+2026-12-26T20:52:10.8632199Z Actions: read
+2026-12-26T20:52:10.8632831Z Contents: write
+2026-12-26T20:52:10.8633476Z Metadata: read
+2026-12-26T20:52:10.8634103Z ##[endgroup]
+2026-12-26T20:52:10.8636900Z Secret source: Actions
+2026-12-26T20:52:10.8638033Z Cache mode: write
+2026-12-26T20:52:10.8638769Z Prepare workflow directory
+2026-12-26T20:52:10.9025215Z Prepare all required actions
+2026-12-26T20:52:10.9102841Z Getting action download info
+2026-12-26T20:52:11.3916502Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-26T20:52:11.5858219Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-26T20:52:12.2327540Z Complete job name: archive
+2026-12-26T20:52:12.3390803Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-26T20:52:12.3392084Z with:
+2026-12-26T20:52:12.3392625Z   ref: qualification-evidence
+2026-12-26T20:52:12.3393215Z   fetch-depth: 1
+2026-12-26T20:52:12.3393713Z   persist-credentials: true
+2026-12-26T20:52:12.3394255Z   lfs: false
+2026-12-26T20:52:12.3394716Z   submodules: false
+2026-12-26T20:52:12.3395895Z   sparse-checkout: /qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/
+/qualification/d01e6c3550874e61c59ec425b141861d3ae98378/
+
+2026-12-26T20:52:12.3397523Z   sparse-checkout-cone-mode: false
+2026-12-26T20:52:12.3398156Z   repository: abvhiael/420-integrated-v0.1
+2026-12-26T20:52:12.3402931Z   token: ***
+2026-12-26T20:52:12.3403424Z   ssh-strict: true
+2026-12-26T20:52:12.3403912Z   ssh-user: git
+2026-12-26T20:52:12.3404390Z   clean: true
+2026-12-26T20:52:12.3404880Z   fetch-tags: false
+2026-12-26T20:52:12.3405362Z   show-progress: true
+2026-12-26T20:52:12.3405903Z   set-safe-directory: true
+2026-12-26T20:52:12.3406582Z   allow-unsafe-pr-checkout: false
+2026-12-26T20:52:12.3408106Z ##[endgroup]
+2026-12-26T20:52:12.6699867Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-26T20:52:12.6703175Z ##[group]Getting Git version info
+2026-12-26T20:52:12.6704800Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T20:52:12.6707362Z [command]/usr/bin/git version
+2026-12-26T20:52:12.6801792Z git version 2.56.1
+2026-12-26T20:52:12.6825905Z ##[endgroup]
+2026-12-26T20:52:12.6842121Z Temporarily overriding HOME='/home/runner/work/_temp/d029e5cf-f290-415c-9ce0-df81264d52a4' before making global git config changes
+2026-12-26T20:52:12.6844989Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T20:52:12.6850196Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T20:52:12.6915015Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T20:52:12.6919315Z ##[group]Determining repository object format
+2026-12-26T20:52:12.9861676Z ##[endgroup]
+2026-12-26T20:52:12.9863792Z ##[group]Initializing the repository
+2026-12-26T20:52:12.9872214Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T20:52:13.0012316Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-26T20:52:13.0014329Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-26T20:52:13.0016120Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-26T20:52:13.0017643Z hint: call:
+2026-12-26T20:52:13.0018328Z hint:
+2026-12-26T20:52:13.0019268Z hint: 	git config --global init.defaultBranch <name>
+2026-12-26T20:52:13.0020377Z hint:
+2026-12-26T20:52:13.0021515Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-26T20:52:13.0023424Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-26T20:52:13.0024915Z hint:
+2026-12-26T20:52:13.0025702Z hint: 	git branch -m <name>
+2026-12-26T20:52:13.0026603Z hint:
+2026-12-26T20:52:13.0027957Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-26T20:52:13.0030707Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-26T20:52:13.0038476Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T20:52:13.0122872Z ##[endgroup]
+2026-12-26T20:52:13.0124479Z ##[group]Disabling automatic garbage collection
+2026-12-26T20:52:13.0128619Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-26T20:52:13.0189797Z ##[endgroup]
+2026-12-26T20:52:13.0191403Z ##[group]Setting up auth
+2026-12-26T20:52:13.0192611Z Removing SSH command configuration
+2026-12-26T20:52:13.0198060Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T20:52:13.0273655Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T20:52:13.0695350Z Removing HTTP extra header
+2026-12-26T20:52:13.0702363Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T20:52:13.0762729Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T20:52:13.1035837Z Removing includeIf entries pointing to credentials config files
+2026-12-26T20:52:13.1042549Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T20:52:13.1103721Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T20:52:13.1398325Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-7e70cd18-7856-4a98-b386-c4d805945842.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-26T20:52:13.1465276Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path /home/runner/work/_temp/git-credentials-7e70cd18-7856-4a98-b386-c4d805945842.config
+2026-12-26T20:52:13.1523493Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7e70cd18-7856-4a98-b386-c4d805945842.config
+2026-12-26T20:52:13.1579657Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7e70cd18-7856-4a98-b386-c4d805945842.config
+2026-12-26T20:52:13.1635475Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7e70cd18-7856-4a98-b386-c4d805945842.config
+2026-12-26T20:52:13.1689248Z ##[endgroup]
+2026-12-26T20:52:13.1690760Z ##[group]Fetching the repository
+2026-12-26T20:52:13.1701578Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +refs/heads/qualification-evidence*:refs/remotes/origin/qualification-evidence* +refs/tags/qualification-evidence*:refs/tags/qualification-evidence*
+2026-12-26T20:52:13.7383826Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T20:52:13.7385934Z  * [new branch]      qualification-evidence -> origin/qualification-evidence
+2026-12-26T20:52:13.7390455Z ##[endgroup]
+2026-12-26T20:52:13.7391674Z ##[group]Determining the checkout info
+2026-12-26T20:52:13.7397474Z [command]/usr/bin/git branch --list --remote origin/qualification-evidence
+2026-12-26T20:52:13.7454440Z   origin/qualification-evidence
+2026-12-26T20:52:13.7465903Z ##[endgroup]
+2026-12-26T20:52:13.7467369Z ##[group]Setting up sparse checkout
+2026-12-26T20:52:13.7470526Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-26T20:52:13.7529149Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-26T20:52:13.7576275Z .git/info/sparse-checkout
+2026-12-26T20:52:13.7585785Z ##[endgroup]
+2026-12-26T20:52:13.7588371Z ##[group]Checking out the ref
+2026-12-26T20:52:13.7594030Z [command]/usr/bin/git checkout --progress --force -B qualification-evidence refs/remotes/origin/qualification-evidence
+2026-12-26T20:52:13.8320370Z Switched to a new branch 'qualification-evidence'
+2026-12-26T20:52:13.8325343Z branch 'qualification-evidence' set up to track 'origin/qualification-evidence'.
+2026-12-26T20:52:13.8338954Z ##[endgroup]
+2026-12-26T20:52:13.8411220Z [command]/usr/bin/git log -1 --format=%H
+2026-12-26T20:52:13.8462636Z 954a147e463d9e11c2e6db6a4434d67de9037cbd
+2026-12-26T20:52:13.8846269Z ##[group]Run actions/download-artifact@v4
+2026-12-26T20:52:13.8847828Z with:
+2026-12-26T20:52:13.8849068Z   name: grow-r03-identity-6ed6ccf79bcda544918aea3f5753c5bdcec212d2
+2026-12-26T20:52:13.8850743Z   path: /tmp/grow-r03-retain
+2026-12-26T20:52:13.8851790Z   merge-multiple: false
+2026-12-26T20:52:13.8852829Z   repository: abvhiael/420-integrated-v0.1
+2026-12-26T20:52:13.8854026Z   run-id: 52006893496
+2026-12-26T20:52:13.8854894Z ##[endgroup]
+2026-12-26T20:52:14.0659635Z Downloading single artifact
+2026-12-26T20:52:14.0844831Z (node:2284) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T20:52:14.0849862Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T20:52:14.3754070Z Preparing to download the following artifacts:
+2026-12-26T20:52:14.3760643Z - grow-r03-identity-6ed6ccf79bcda544918aea3f5753c5bdcec212d2 (ID: 17934462632, Size: 14462, Expected Digest: sha256:ae68a5c9bd472c55bf2a23cf1b1a43906c134bfcd05d6c41a267b8a43efc893c)
+2026-12-26T20:52:14.6773998Z Redirecting to blob download url: https://productionresultssa3.blob.core.windows.net/actions-results/02185070-d63d-839d-9050-7376318510e0/workflow-job-run-64588fc3-1ead-5155-8fbc-603f75e5ba83/artifacts/6a6c0940fe50c9c1b12a3d18a57219a317828b99eace2189667ed12f692c1c74.zip
+2026-12-26T20:52:14.6783601Z Starting download of artifact to: /tmp/grow-r03-retain
+2026-12-26T20:52:14.9563261Z (node:2284) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-26T20:52:14.9798568Z SHA256 digest of downloaded artifact is ae68a5c9bd472c55bf2a23cf1b1a43906c134bfcd05d6c41a267b8a43efc893c
+2026-12-26T20:52:14.9800281Z Artifact download completed successfully.
+2026-12-26T20:52:14.9801169Z Total of 1 artifact(s) downloaded
+2026-12-26T20:52:14.9806412Z Download artifact has finished successfully
+2026-12-26T20:52:15.0027820Z ##[group]Run actions/download-artifact@v4
+2026-12-26T20:52:15.0028210Z with:
+2026-12-26T20:52:15.0028536Z   name: grow-r03-identity-d01e6c3550874e61c59ec425b141861d3ae98378
+2026-12-26T20:52:15.0029254Z   run-id: 52006194072
+2026-12-26T20:52:15.0032611Z   github-token: ***
+2026-12-26T20:52:15.0032881Z   path: /tmp/grow-r03-prior
+2026-12-26T20:52:15.0033152Z   merge-multiple: false
+2026-12-26T20:52:15.0033449Z   repository: abvhiael/420-integrated-v0.1
+2026-12-26T20:52:15.0033782Z ##[endgroup]
+2026-12-26T20:52:15.1782306Z Downloading single artifact
+2026-12-26T20:52:15.1898528Z (node:2296) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T20:52:15.1899393Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T20:52:15.2124033Z (node:2296) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-26T20:52:15.4489817Z Preparing to download the following artifacts:
+2026-12-26T20:52:15.4492064Z - grow-r03-identity-d01e6c3550874e61c59ec425b141861d3ae98378 (ID: 17934358341, Size: 9999, Expected Digest: sha256:25de35c03a252f223b4b74a1e6d7953aecb438f456f95a46f448717ad1a4c9db)
+2026-12-26T20:52:15.4552343Z Downloading artifact '17934358341' from 'abvhiael/420-integrated-v0.1'
+2026-12-26T20:52:15.7039807Z Redirecting to blob download url: https://productionresultssa19.blob.core.windows.net/actions-results/874d70a2-8ea9-8886-a796-da030f6777b6/workflow-job-run-a79bc048-537f-53cc-ab39-13c3e2bbcfee/artifacts/47500a7e8c1a9221b9565f6d9c88256e247bffab5502013ba9c5e094629d3071.zip
+2026-12-26T20:52:15.7042568Z Starting download of artifact to: /tmp/grow-r03-prior
+2026-12-26T20:52:15.9677122Z (node:2296) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-26T20:52:15.9809972Z SHA256 digest of downloaded artifact is 25de35c03a252f223b4b74a1e6d7953aecb438f456f95a46f448717ad1a4c9db
+2026-12-26T20:52:15.9810942Z Artifact download completed successfully.
+2026-12-26T20:52:15.9811678Z Total of 1 artifact(s) downloaded
+2026-12-26T20:52:15.9815997Z Download artifact has finished successfully
+2026-12-26T20:52:15.9990324Z ##[group]Run set -euo pipefail
+2026-12-26T20:52:15.9990868Z [36;1mset -euo pipefail[0m
+2026-12-26T20:52:15.9991226Z [36;1mcd /tmp/grow-r03-retain[0m
+2026-12-26T20:52:15.9991543Z [36;1msha256sum -c SHA256SUMS[0m
+2026-12-26T20:52:15.9991887Z [36;1mtest "$(cat SOURCE)" = "$GITHUB_SHA"[0m
+2026-12-26T20:52:15.9992268Z [36;1mif [ 'success' = success ]; then[0m
+2026-12-26T20:52:15.9992612Z [36;1mpython3 - <<'PY'[0m
+2026-12-26T20:52:15.9992901Z [36;1mimport json,pathlib[0m
+2026-12-26T20:52:15.9993254Z [36;1mcounts=json.load(open("test-counts.json"))[0m
+2026-12-26T20:52:15.9993705Z [36;1mfor f in ("go-tests.jsonl","integration.jsonl"):[0m
+2026-12-26T20:52:15.9994261Z [36;1m    assert counts[f]["pass"]>0 and counts[f]["fail"]==0 and counts[f]["skip"]==0[0m
+2026-12-26T20:52:15.9994881Z [36;1massert "# fail 0" in pathlib.Path("browser.log").read_text()[0m
+2026-12-26T20:52:15.9995813Z [36;1massert "R03 legacy session invalidation and irreversible revocation: PASS" in pathlib.Path("upgrade-check.log").read_text()[0m
+2026-12-26T20:52:15.9996535Z [36;1mPY[0m
+2026-12-26T20:52:15.9997020Z [36;1mfi[0m
+2026-12-26T20:52:15.9997261Z [36;1mcd /tmp/grow-r03-prior[0m
+2026-12-26T20:52:15.9997557Z [36;1msha256sum -c SHA256SUMS[0m
+2026-12-26T20:52:15.9997952Z [36;1mtest "$(cat SOURCE)" = d01e6c3550874e61c59ec425b141861d3ae98378[0m
+2026-12-26T20:52:15.9998370Z [36;1mcd "$GITHUB_WORKSPACE"[0m
+2026-12-26T20:52:15.9998892Z [36;1mprior="qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial"[0m
+2026-12-26T20:52:15.9999452Z [36;1mmkdir -p "$prior"[0m
+2026-12-26T20:52:15.9999747Z [36;1mfor src in /tmp/grow-r03-prior/*; do[0m
+2026-12-26T20:52:16.0000096Z [36;1m  target="$prior/$(basename "$src")"[0m
+2026-12-26T20:52:16.0000571Z [36;1m  if test -e "$target"; then cmp -s "$src" "$target"; else cp "$src" "$target"; fi[0m
+2026-12-26T20:52:16.0001290Z [36;1m  git add -f -- "$target"[0m
+2026-12-26T20:52:16.0001572Z [36;1mdone[0m
+2026-12-26T20:52:16.0001877Z [36;1mdest="qualification/$GITHUB_SHA/grow-r03-identity"[0m
+2026-12-26T20:52:16.0002350Z [36;1mif [ 'success' != success ]; then dest="$dest-partial"; fi[0m
+2026-12-26T20:52:16.0002747Z [36;1mmkdir -p "$dest"[0m
+2026-12-26T20:52:16.0003037Z [36;1mfor src in /tmp/grow-r03-retain/*; do[0m
+2026-12-26T20:52:16.0003382Z [36;1m  target="$dest/$(basename "$src")"[0m
+2026-12-26T20:52:16.0003710Z [36;1m  if test -e "$target"; then[0m
+2026-12-26T20:52:16.0004136Z [36;1m    cmp -s "$src" "$target" || { echo "Archive conflict: $target"; exit 1; }[0m
+2026-12-26T20:52:16.0004564Z [36;1m  else[0m
+2026-12-26T20:52:16.0004790Z [36;1m    cp "$src" "$target"[0m
+2026-12-26T20:52:16.0005058Z [36;1m  fi[0m
+2026-12-26T20:52:16.0005290Z [36;1m  git add -f -- "$target"[0m
+2026-12-26T20:52:16.0005574Z [36;1mdone[0m
+2026-12-26T20:52:16.0005811Z [36;1mif ! git diff --cached --quiet; then[0m
+2026-12-26T20:52:16.0006713Z [36;1m  git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "[skip ci] [CF-Pages-Skip] GROW-R03 exact dual identity qualification"[0m
+2026-12-26T20:52:16.0007790Z [36;1m  git push origin HEAD:refs/heads/qualification-evidence[0m
+2026-12-26T20:52:16.0008129Z [36;1mfi[0m
+2026-12-26T20:52:16.0008339Z [36;1marchive="$(git rev-parse HEAD)"[0m
+2026-12-26T20:52:16.0008679Z [36;1mgit fetch origin refs/heads/qualification-evidence[0m
+2026-12-26T20:52:16.0009077Z [36;1mgit merge-base --is-ancestor "$archive" FETCH_HEAD[0m
+2026-12-26T20:52:16.0009410Z [36;1mwhile read -r digest name; do[0m
+2026-12-26T20:52:16.0009683Z [36;1m  name="${name#./}"[0m
+2026-12-26T20:52:16.0010041Z [36;1m  actual="$(git show "$archive:$dest/$name" | sha256sum | cut -d' ' -f1)"[0m
+2026-12-26T20:52:16.0010444Z [36;1m  test "$actual" = "$digest"[0m
+2026-12-26T20:52:16.0010748Z [36;1m  printf '%s  %s\n' "$actual" "$dest/$name"[0m
+2026-12-26T20:52:16.0011089Z [36;1mdone < /tmp/grow-r03-retain/SHA256SUMS[0m
+2026-12-26T20:52:16.0011617Z [36;1mwhile read -r digest name; do[0m
+2026-12-26T20:52:16.0011899Z [36;1m  name="${name#./}"[0m
+2026-12-26T20:52:16.0012252Z [36;1m  actual="$(git show "$archive:$prior/$name" | sha256sum | cut -d' ' -f1)"[0m
+2026-12-26T20:52:16.0012638Z [36;1m  test "$actual" = "$digest"[0m
+2026-12-26T20:52:16.0012933Z [36;1mdone < /tmp/grow-r03-prior/SHA256SUMS[0m
+2026-12-26T20:52:16.0013237Z [36;1mecho "GROW-R03_ARCHIVE=$archive"[0m
+2026-12-26T20:52:16.0064389Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-26T20:52:16.0064789Z ##[endgroup]
+2026-12-26T20:52:16.0183186Z ./RUN-ID: OK
+2026-12-26T20:52:16.0183696Z ./SOURCE: OK
+2026-12-26T20:52:16.0184107Z ./TREE: OK
+2026-12-26T20:52:16.0184375Z ./account-fixture.log: OK
+2026-12-26T20:52:16.0184696Z ./browser.log: OK
+2026-12-26T20:52:16.0186455Z ./build.log: OK
+2026-12-26T20:52:16.0187193Z ./dashboard-fixture.log: OK
+2026-12-26T20:52:16.0187716Z ./format.log: OK
+2026-12-26T20:52:16.0188113Z ./go-tests.jsonl: OK
+2026-12-26T20:52:16.0188502Z ./go-version.txt: OK
+2026-12-26T20:52:16.0188922Z ./grow-fixture.log: OK
+2026-12-26T20:52:16.0189309Z ./integration.jsonl: OK
+2026-12-26T20:52:16.0189727Z ./legacy-fixture.log: OK
+2026-12-26T20:52:16.0190194Z ./migrations-previous.log: OK
+2026-12-26T20:52:16.0190672Z ./migrations-replay.log: OK
+2026-12-26T20:52:16.0191133Z ./migrations-upgrade.log: OK
+2026-12-26T20:52:16.0191602Z ./node-version.txt: OK
+2026-12-26T20:52:16.0192025Z ./retained-go-receipt.txt: OK
+2026-12-26T20:52:16.0192490Z ./source-blobs.txt: OK
+2026-12-26T20:52:16.0192918Z ./test-counts.json: OK
+2026-12-26T20:52:16.0193326Z ./upgrade-check.log: OK
+2026-12-26T20:52:16.0193693Z ./vet.log: OK
+2026-12-26T20:52:16.0527338Z ./RUN-ID: OK
+2026-12-26T20:52:16.0527827Z ./SOURCE: OK
+2026-12-26T20:52:16.0528263Z ./TREE: OK
+2026-12-26T20:52:16.0528659Z ./format.log: OK
+2026-12-26T20:52:16.0529094Z ./go-tests.jsonl: OK
+2026-12-26T20:52:16.0529870Z ./go-version.txt: OK
+2026-12-26T20:52:16.0530301Z ./legacy-fixture.log: OK
+2026-12-26T20:52:16.0530767Z ./migrations-previous.log: OK
+2026-12-26T20:52:16.0531092Z ./migrations-upgrade.log: OK
+2026-12-26T20:52:16.0531405Z ./source-blobs.txt: OK
+2026-12-26T20:52:16.0531683Z ./test-counts.json: OK
+2026-12-26T20:52:16.0531934Z ./vet.log: OK
+2026-12-26T20:52:17.1610064Z [qualification-evidence e561f1f] [skip ci] [CF-Pages-Skip] GROW-R03 exact dual identity qualification
+2026-12-26T20:52:17.1610914Z  36 files changed, 1016 insertions(+)
+2026-12-26T20:52:17.1611795Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/RUN-ID
+2026-12-26T20:52:17.1612904Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/SHA256SUMS
+2026-12-26T20:52:17.1614043Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/SOURCE
+2026-12-26T20:52:17.1615096Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/TREE
+2026-12-26T20:52:17.1616963Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/account-fixture.log
+2026-12-26T20:52:17.1619323Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/browser.log
+2026-12-26T20:52:17.1620758Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/build.log
+2026-12-26T20:52:17.1622018Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/dashboard-fixture.log
+2026-12-26T20:52:17.1623290Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/format.log
+2026-12-26T20:52:17.1624499Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/go-tests.jsonl
+2026-12-26T20:52:17.1625729Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/go-version.txt
+2026-12-26T20:52:17.1627251Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/grow-fixture.log
+2026-12-26T20:52:17.1628698Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/integration.jsonl
+2026-12-26T20:52:17.1629626Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/legacy-fixture.log
+2026-12-26T20:52:17.1630578Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/migrations-previous.log
+2026-12-26T20:52:17.1631553Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/migrations-replay.log
+2026-12-26T20:52:17.1632495Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/migrations-upgrade.log
+2026-12-26T20:52:17.1633412Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/node-version.txt
+2026-12-26T20:52:17.1634343Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/retained-go-receipt.txt
+2026-12-26T20:52:17.1635270Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/source-blobs.txt
+2026-12-26T20:52:17.1636347Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/test-counts.json
+2026-12-26T20:52:17.1637454Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/upgrade-check.log
+2026-12-26T20:52:17.1638276Z  create mode 100644 qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/vet.log
+2026-12-26T20:52:17.1639015Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/RUN-ID
+2026-12-26T20:52:17.1639791Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/SHA256SUMS
+2026-12-26T20:52:17.1640683Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/SOURCE
+2026-12-26T20:52:17.1641637Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/TREE
+2026-12-26T20:52:17.1642516Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/format.log
+2026-12-26T20:52:17.1643323Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/go-tests.jsonl
+2026-12-26T20:52:17.1644138Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/go-version.txt
+2026-12-26T20:52:17.1644971Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/legacy-fixture.log
+2026-12-26T20:52:17.1645838Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/migrations-previous.log
+2026-12-26T20:52:17.1646914Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/migrations-upgrade.log
+2026-12-26T20:52:17.1647869Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/source-blobs.txt
+2026-12-26T20:52:17.1648674Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/test-counts.json
+2026-12-26T20:52:17.1649454Z  create mode 100644 qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial/vet.log
+2026-12-26T20:52:18.6789312Z To https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T20:52:18.6790024Z    954a147..e561f1f  HEAD -> qualification-evidence
+2026-12-26T20:52:19.0261440Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T20:52:19.0262217Z  * branch            qualification-evidence -> FETCH_HEAD
+2026-12-26T20:52:19.0374496Z 5562d964dbc45a45795cb1c1166406111f9012e4c5561628290ed248252bd889  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/RUN-ID
+2026-12-26T20:52:19.0409409Z b8e976300895bc9b435961424e8e64abcb7587b931d68c6c2f291310b7df4ac0  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/SOURCE
+2026-12-26T20:52:19.0447444Z 70a53bdab9a10236b777b2673669948a6ce4a5e3ce227a38c72d18e3aa2005f1  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/TREE
+2026-12-26T20:52:19.0481081Z 08b83eb4089d293fbd8cc1ffd2f231d82977a115c7f9ba9431cdaa6f0340159d  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/account-fixture.log
+2026-12-26T20:52:19.0515755Z 392234b7002d3051c48f6522369b086542dfebac04f837e394868231fd71c1c0  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/browser.log
+2026-12-26T20:52:19.0552303Z 0dd54664fab994c63e5084d6afed9f96476474870bd83cebe5c7774f4a88fb2d  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/build.log
+2026-12-26T20:52:19.0589434Z 10bb0da5903ba076e56960a1137e4634b48b74a47ecffbbb53f483e3e9212b2b  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/dashboard-fixture.log
+2026-12-26T20:52:19.0625717Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/format.log
+2026-12-26T20:52:19.0665063Z a8affe8df1576da2e27da496f4d17643de86815d606433350683d0a87e8df60a  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/go-tests.jsonl
+2026-12-26T20:52:19.0703702Z 9f161eff18f3e12a2e622b6f0fd90d1f36e4b9b89d8516cfc67ce4442c478c6a  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/go-version.txt
+2026-12-26T20:52:19.0741597Z f5c38492a06ccd667978c2468e9c770d0670f3e57333a953a17193cdb9248250  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/grow-fixture.log
+2026-12-26T20:52:19.0780340Z e118a799350f9a2540227397324a79828e11a1868f343ff94e0553a7adaff344  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/integration.jsonl
+2026-12-26T20:52:19.0816012Z c0229384c93c61fa41fd7b359b5d7f1fc065d1f7bdb4fe0e87d0b9c67d32bf02  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/legacy-fixture.log
+2026-12-26T20:52:19.0854699Z b6491004fb6d5c7f7eaac7c6cd1d3742d65d8ccac198479b8c97c124edbfce11  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/migrations-previous.log
+2026-12-26T20:52:19.0891304Z ac00737e99fbb9a7833503e5a34371fb1bcdbdf93dbc3eed3ae810bfd19ee9a6  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/migrations-replay.log
+2026-12-26T20:52:19.0925554Z 7d2002944d80c08bb425ae0037c3a8d4a3b7c6b9f6c34a9304bc595b76eb7f79  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/migrations-upgrade.log
+2026-12-26T20:52:19.0960442Z 17e666b140e321b57eec7d7066da9f774ad2457620dc275d6386b5224ab416ac  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/node-version.txt
+2026-12-26T20:52:19.0994758Z cfa5be45de4a18011e7a18ee287ba687dee34eab031df422491048167e013a4b  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/retained-go-receipt.txt
+2026-12-26T20:52:19.1029947Z c352c25d81be82e63742be6d38732eb6ff95fec96b25c1a900576529e92b71af  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/source-blobs.txt
+2026-12-26T20:52:19.1065164Z eae92753152c733fc608e293e3cb1280312a08f0b00f52cbc20ae99a0017d0a4  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/test-counts.json
+2026-12-26T20:52:19.1100566Z e0793fd69804f774c1d5195871699e48301b99f260a97d768752b9c145f3f721  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/upgrade-check.log
+2026-12-26T20:52:19.1137853Z e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  qualification/6ed6ccf79bcda544918aea3f5753c5bdcec212d2/grow-r03-identity/vet.log
+2026-12-26T20:52:19.1552318Z GROW-R03_ARCHIVE=e561f1f310fa3ac8002edb5d0fe629a8d6849f51
+2026-12-26T20:52:19.1666948Z Post job cleanup.
+2026-12-26T20:52:19.2674597Z [command]/usr/bin/git version
+2026-12-26T20:52:19.2735951Z git version 2.56.1
+2026-12-26T20:52:19.2784391Z Temporarily overriding HOME='/home/runner/work/_temp/f2cf535f-936e-48db-81a3-a3e8850fa55d' before making global git config changes
+2026-12-26T20:52:19.2786133Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T20:52:19.2792063Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T20:52:19.2853289Z Removing SSH command configuration
+2026-12-26T20:52:19.2855371Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T20:52:19.2910736Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T20:52:19.3313388Z Removing HTTP extra header
+2026-12-26T20:52:19.3321206Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T20:52:19.3380883Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T20:52:19.3819443Z Removing includeIf entries pointing to credentials config files
+2026-12-26T20:52:19.3827953Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T20:52:19.3878931Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-26T20:52:19.3888321Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-26T20:52:19.3898303Z includeif.gitdir:/github/workspace/.git.path
+2026-12-26T20:52:19.3899069Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-26T20:52:19.3901075Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-26T20:52:19.3946207Z /home/runner/work/_temp/git-credentials-7e70cd18-7856-4a98-b386-c4d805945842.config
+2026-12-26T20:52:19.3962613Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-7e70cd18\-7856\-4a98\-b386\-c4d805945842\.config
+2026-12-26T20:52:19.4064712Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-26T20:52:19.4119997Z /home/runner/work/_temp/git-credentials-7e70cd18-7856-4a98-b386-c4d805945842.config
+2026-12-26T20:52:19.4135258Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-7e70cd18\-7856\-4a98\-b386\-c4d805945842\.config
+2026-12-26T20:52:19.4207110Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-26T20:52:19.4255556Z /github/runner_temp/git-credentials-7e70cd18-7856-4a98-b386-c4d805945842.config
+2026-12-26T20:52:19.4268783Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-7e70cd18\-7856\-4a98\-b386\-c4d805945842\.config
+2026-12-26T20:52:19.4328713Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-26T20:52:19.4373707Z /github/runner_temp/git-credentials-7e70cd18-7856-4a98-b386-c4d805945842.config
+2026-12-26T20:52:19.4384493Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-7e70cd18\-7856\-4a98\-b386\-c4d805945842\.config
+2026-12-26T20:52:19.4443886Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T20:52:19.4755645Z Removing credentials config '/home/runner/work/_temp/git-credentials-7e70cd18-7856-4a98-b386-c4d805945842.config'
+2026-12-26T20:52:19.4949425Z Cleaning up orphan processes
+2026-12-26T20:52:19.5403860Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

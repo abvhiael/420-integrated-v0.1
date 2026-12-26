@@ -1,0 +1,15 @@
+{
+  "qualified_source": "6ed6ccf79bcda544918aea3f5753c5bdcec212d2",
+  "archive_commit": "e561f1f310fa3ac8002edb5d0fe629a8d6849f51",
+  "final_manifest_sha256": "ad03ef97e383c5be1579ac3fdbdcb46a1113191f6c70e5c6bbdbd7585f9de8fa",
+  "final_entries_verified": 22,
+  "prior_manifest_sha256": "625d2c5efb580a7e87df3fd192f0acdbd65f153fd800f879ad1dc489335fc451",
+  "prior_entries_verified": 12,
+  "first_attempt_archive": "954a147e463d9e11c2e6db6a4434d67de9037cbd",
+  "first_attempt_entries_verified": 5,
+  "go_reused": 48,
+  "integration_pass": 14,
+  "browser_pass": 11,
+  "failed_tests": 0,
+  "release": "NO_GO"
+}

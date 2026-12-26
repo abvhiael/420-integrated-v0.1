@@ -1,0 +1,850 @@
+﻿2026-12-26T20:45:11.0583256Z Current runner version: '2.338.2'
+2026-12-26T20:45:11.0604744Z ##[group]Runner Image Provisioner
+2026-12-26T20:45:11.0605556Z Hosted Compute Agent
+2026-12-26T20:45:11.0606032Z Version: 20261111.635
+2026-12-26T20:45:11.0606643Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-26T20:45:11.0607276Z Build Date: 2026-11-11T01:49:01Z
+2026-12-26T20:45:11.0607860Z Worker ID: {9e92fa37-3fd7-45ee-a2a5-150943aa7304}
+2026-12-26T20:45:11.0608452Z Region: westus2
+2026-12-26T20:45:11.0608914Z Cloud: Azure
+2026-12-26T20:45:11.0609426Z ##[endgroup]
+2026-12-26T20:45:11.0610617Z ##[group]Operating System
+2026-12-26T20:45:11.0611217Z Ubuntu
+2026-12-26T20:45:11.0611673Z 24.04.5
+2026-12-26T20:45:11.0612109Z LTS
+2026-12-26T20:45:11.0612578Z ##[endgroup]
+2026-12-26T20:45:11.0613072Z ##[group]Runner Image
+2026-12-26T20:45:11.0613550Z Image: ubuntu-24.04
+2026-12-26T20:45:11.0614079Z Version: 20261129.29.1
+2026-12-26T20:45:11.0615360Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-26T20:45:11.0616706Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-26T20:45:11.0617490Z ##[endgroup]
+2026-12-26T20:45:11.0618475Z ##[group]GITHUB_TOKEN Permissions
+2026-12-26T20:45:11.0619989Z Contents: read
+2026-12-26T20:45:11.0620573Z Metadata: read
+2026-12-26T20:45:11.0621080Z ##[endgroup]
+2026-12-26T20:45:11.0622829Z Secret source: Actions
+2026-12-26T20:45:11.0623635Z Cache mode: write
+2026-12-26T20:45:11.0624239Z Prepare workflow directory
+2026-12-26T20:45:11.0994062Z Prepare all required actions
+2026-12-26T20:45:11.1071924Z Getting action download info
+2026-12-26T20:45:11.5411768Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-26T20:45:11.8354655Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-26T20:45:12.0939010Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-26T20:45:12.3055726Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-26T20:45:12.7345112Z Complete job name: identity
+2026-12-26T20:45:12.7943001Z ##[group]Checking docker version
+2026-12-26T20:45:12.7954225Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-26T20:45:13.3249709Z '1.48'
+2026-12-26T20:45:13.3263737Z Docker daemon API version: '1.48'
+2026-12-26T20:45:13.3265199Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-26T20:45:13.3424377Z '1.48'
+2026-12-26T20:45:13.3440420Z Docker client API version: '1.48'
+2026-12-26T20:45:13.3446422Z ##[endgroup]
+2026-12-26T20:45:13.3449321Z ##[group]Clean up resources from previous jobs
+2026-12-26T20:45:13.3454311Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=57df26"
+2026-12-26T20:45:13.3607862Z ##[command]/usr/bin/docker network prune --force --filter "label=57df26"
+2026-12-26T20:45:13.3762566Z ##[endgroup]
+2026-12-26T20:45:13.3763392Z ##[group]Create local container network
+2026-12-26T20:45:13.3773041Z ##[command]/usr/bin/docker network create --label 57df26 github_network_ae24bc8438a741768f3e9f58afcb8c19
+2026-12-26T20:45:13.5922750Z 89c1a9cbb1cb03a1f68829565c6b4053a18d723cd99c19f7a42734f0a2f6efdf
+2026-12-26T20:45:13.5946212Z ##[endgroup]
+2026-12-26T20:45:13.5968711Z ##[group]Starting postgres service container
+2026-12-26T20:45:13.5986982Z ##[command]/usr/bin/docker pull postgres:16
+2026-12-26T20:45:14.6390971Z 16: Pulling from library/postgres
+2026-12-26T20:45:14.8947805Z 95e67d9a68c4: Pulling fs layer
+2026-12-26T20:45:14.8948318Z 0347c1bf629e: Pulling fs layer
+2026-12-26T20:45:14.8948727Z 1ad96e3d26bb: Pulling fs layer
+2026-12-26T20:45:14.8949116Z dac87e3a267d: Pulling fs layer
+2026-12-26T20:45:14.8949502Z 3bf7f1cb790c: Pulling fs layer
+2026-12-26T20:45:14.8949903Z d80ce70e3038: Pulling fs layer
+2026-12-26T20:45:14.8950231Z fb4ee8d51eaf: Pulling fs layer
+2026-12-26T20:45:14.8950992Z 46f3d694b4cd: Pulling fs layer
+2026-12-26T20:45:14.8951260Z 457ef333867d: Pulling fs layer
+2026-12-26T20:45:14.8951595Z 7180a4f6598d: Pulling fs layer
+2026-12-26T20:45:14.8951847Z c00221385dfd: Pulling fs layer
+2026-12-26T20:45:14.8952158Z bae90a3284fe: Pulling fs layer
+2026-12-26T20:45:14.8952480Z 2189c7097eed: Pulling fs layer
+2026-12-26T20:45:14.8952774Z 46f3d694b4cd: Waiting
+2026-12-26T20:45:14.8953130Z 457ef333867d: Waiting
+2026-12-26T20:45:14.8953369Z 7180a4f6598d: Waiting
+2026-12-26T20:45:14.8953596Z c00221385dfd: Waiting
+2026-12-26T20:45:14.8953878Z bae90a3284fe: Waiting
+2026-12-26T20:45:14.8954116Z 2189c7097eed: Waiting
+2026-12-26T20:45:14.8954344Z dac87e3a267d: Waiting
+2026-12-26T20:45:14.8954741Z 3bf7f1cb790c: Waiting
+2026-12-26T20:45:14.8954964Z d80ce70e3038: Waiting
+2026-12-26T20:45:14.8955183Z fb4ee8d51eaf: Waiting
+2026-12-26T20:45:15.1416579Z 0347c1bf629e: Verifying Checksum
+2026-12-26T20:45:15.1417376Z 0347c1bf629e: Download complete
+2026-12-26T20:45:15.2045336Z 1ad96e3d26bb: Verifying Checksum
+2026-12-26T20:45:15.2050289Z 1ad96e3d26bb: Download complete
+2026-12-26T20:45:15.2664129Z 95e67d9a68c4: Verifying Checksum
+2026-12-26T20:45:15.2664737Z 95e67d9a68c4: Download complete
+2026-12-26T20:45:15.4125662Z dac87e3a267d: Verifying Checksum
+2026-12-26T20:45:15.4126560Z dac87e3a267d: Download complete
+2026-12-26T20:45:15.5079268Z 3bf7f1cb790c: Verifying Checksum
+2026-12-26T20:45:15.5081205Z 3bf7f1cb790c: Download complete
+2026-12-26T20:45:15.5435996Z d80ce70e3038: Verifying Checksum
+2026-12-26T20:45:15.5442461Z d80ce70e3038: Download complete
+2026-12-26T20:45:15.6459065Z fb4ee8d51eaf: Verifying Checksum
+2026-12-26T20:45:15.6464805Z fb4ee8d51eaf: Download complete
+2026-12-26T20:45:15.7397711Z 46f3d694b4cd: Verifying Checksum
+2026-12-26T20:45:15.7398036Z 46f3d694b4cd: Download complete
+2026-12-26T20:45:15.8719385Z 7180a4f6598d: Verifying Checksum
+2026-12-26T20:45:15.8720499Z 7180a4f6598d: Download complete
+2026-12-26T20:45:15.9743397Z c00221385dfd: Download complete
+2026-12-26T20:45:16.1039576Z bae90a3284fe: Verifying Checksum
+2026-12-26T20:45:16.1052668Z bae90a3284fe: Download complete
+2026-12-26T20:45:16.1355536Z 457ef333867d: Verifying Checksum
+2026-12-26T20:45:16.1355892Z 457ef333867d: Download complete
+2026-12-26T20:45:16.2070058Z 2189c7097eed: Verifying Checksum
+2026-12-26T20:45:16.2070524Z 2189c7097eed: Download complete
+2026-12-26T20:45:16.2759985Z 95e67d9a68c4: Pull complete
+2026-12-26T20:45:17.9215054Z 0347c1bf629e: Pull complete
+2026-12-26T20:45:18.2684162Z 1ad96e3d26bb: Pull complete
+2026-12-26T20:45:18.5061764Z dac87e3a267d: Pull complete
+2026-12-26T20:45:19.3236306Z 3bf7f1cb790c: Pull complete
+2026-12-26T20:45:19.4148232Z d80ce70e3038: Pull complete
+2026-12-26T20:45:19.4240008Z fb4ee8d51eaf: Pull complete
+2026-12-26T20:45:19.5745911Z 46f3d694b4cd: Pull complete
+2026-12-26T20:45:23.6026290Z 457ef333867d: Pull complete
+2026-12-26T20:45:23.7043353Z 7180a4f6598d: Pull complete
+2026-12-26T20:45:23.7136918Z c00221385dfd: Pull complete
+2026-12-26T20:45:23.7224734Z bae90a3284fe: Pull complete
+2026-12-26T20:45:23.7295073Z 2189c7097eed: Pull complete
+2026-12-26T20:45:23.7370481Z Digest: sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+2026-12-26T20:45:23.7383125Z Status: Downloaded newer image for postgres:16
+2026-12-26T20:45:23.7411706Z docker.io/library/postgres:16
+2026-12-26T20:45:23.7473955Z ##[command]/usr/bin/docker create --name 0ffd30f9fe70408fa4138b782342bb78_postgres16_29a625 --label 57df26 --network github_network_ae24bc8438a741768f3e9f58afcb8c19 --network-alias postgres -p 5432:5432 --health-cmd "pg_isready -U growci -d growtest" --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_USER=growci" -e "POSTGRES_PASSWORD=growci" -e "POSTGRES_DB=growtest" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+2026-12-26T20:45:24.1886516Z 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613
+2026-12-26T20:45:24.1911841Z ##[command]/usr/bin/docker start 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613
+2026-12-26T20:45:25.5773023Z 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613
+2026-12-26T20:45:25.5796574Z ##[command]/usr/bin/docker ps --all --filter id=970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-26T20:45:25.5943222Z 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613 Up 1 second (health: starting)
+2026-12-26T20:45:25.5964879Z ##[command]/usr/bin/docker port 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613
+2026-12-26T20:45:25.6099224Z 5432/tcp -> 0.0.0.0:5432
+2026-12-26T20:45:25.6099817Z 5432/tcp -> [::]:5432
+2026-12-26T20:45:25.6144295Z ##[endgroup]
+2026-12-26T20:45:25.6151518Z ##[group]Waiting for all services to be ready
+2026-12-26T20:45:25.6162405Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613
+2026-12-26T20:45:25.6307087Z starting
+2026-12-26T20:45:25.6329449Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-26T20:45:27.6334910Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613
+2026-12-26T20:45:27.6461981Z starting
+2026-12-26T20:45:27.6477415Z postgres service is starting, waiting 4 seconds before checking again.
+2026-12-26T20:45:31.9136820Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613
+2026-12-26T20:45:31.9262723Z healthy
+2026-12-26T20:45:31.9280462Z postgres service is healthy.
+2026-12-26T20:45:31.9280847Z ##[endgroup]
+2026-12-26T20:45:31.9508107Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-26T20:45:31.9508597Z with:
+2026-12-26T20:45:31.9508787Z   ref: d01e6c3550874e61c59ec425b141861d3ae98378
+2026-12-26T20:45:31.9509019Z   fetch-depth: 50
+2026-12-26T20:45:31.9509232Z   persist-credentials: false
+2026-12-26T20:45:31.9509443Z   lfs: false
+2026-12-26T20:45:31.9509606Z   submodules: false
+2026-12-26T20:45:31.9510102Z   sparse-checkout: /go.mod
+/go.sum
+/grow/
+/scripts/grow-identity/
+/scripts/grow-v2-migrate.py
+/services/420id/app-gateway/
+/services/420id/internal/browserorigin/
+
+2026-12-26T20:45:31.9510641Z   sparse-checkout-cone-mode: false
+2026-12-26T20:45:31.9510873Z   repository: abvhiael/420-integrated-v0.1
+2026-12-26T20:45:31.9512857Z   token: ***
+2026-12-26T20:45:31.9513040Z   ssh-strict: true
+2026-12-26T20:45:31.9513208Z   ssh-user: git
+2026-12-26T20:45:31.9513368Z   clean: true
+2026-12-26T20:45:31.9513523Z   fetch-tags: false
+2026-12-26T20:45:31.9513692Z   show-progress: true
+2026-12-26T20:45:31.9513920Z   set-safe-directory: true
+2026-12-26T20:45:31.9514122Z   allow-unsafe-pr-checkout: false
+2026-12-26T20:45:31.9514646Z env:
+2026-12-26T20:45:31.9515033Z   GROW_MIGRATION_DATABASE_URL: ***127.0.0.1:5432/growtest
+2026-12-26T20:45:31.9515522Z   GROW_DASHBOARD_TEST_DSN: ***127.0.0.1:5432/growtest?sslmode=disable
+2026-12-26T20:45:31.9516018Z   GROW_420ID_TEST_DSN: ***127.0.0.1:5432/growaccounttest?sslmode=disable
+2026-12-26T20:45:31.9516293Z   GOTOOLCHAIN: local
+2026-12-26T20:45:31.9516475Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-26T20:45:31.9516663Z ##[endgroup]
+2026-12-26T20:45:33.2072848Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-26T20:45:33.2073955Z ##[group]Getting Git version info
+2026-12-26T20:45:33.2074296Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T20:45:33.2075158Z [command]/usr/bin/git version
+2026-12-26T20:45:33.3125398Z git version 2.56.1
+2026-12-26T20:45:33.3146687Z ##[endgroup]
+2026-12-26T20:45:33.3157001Z Temporarily overriding HOME='/home/runner/work/_temp/d866d631-7c83-4dfe-9890-0467ef9a5fac' before making global git config changes
+2026-12-26T20:45:33.3157876Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T20:45:33.3162669Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T20:45:33.3214886Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T20:45:33.3218019Z ##[group]Determining repository object format
+2026-12-26T20:45:33.3219392Z ##[endgroup]
+2026-12-26T20:45:33.3219877Z ##[group]Initializing the repository
+2026-12-26T20:45:33.3224129Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T20:45:33.4075259Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-26T20:45:33.4075907Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-26T20:45:33.4076537Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-26T20:45:33.4076981Z hint: call:
+2026-12-26T20:45:33.4077140Z hint:
+2026-12-26T20:45:33.4077376Z hint: 	git config --global init.defaultBranch <name>
+2026-12-26T20:45:33.4077654Z hint:
+2026-12-26T20:45:33.4077887Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-26T20:45:33.4078258Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-26T20:45:33.4078547Z hint:
+2026-12-26T20:45:33.4078725Z hint: 	git branch -m <name>
+2026-12-26T20:45:33.4078904Z hint:
+2026-12-26T20:45:33.4079149Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-26T20:45:33.4098711Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-26T20:45:33.4109385Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T20:45:33.4171986Z ##[endgroup]
+2026-12-26T20:45:33.4172551Z ##[group]Disabling automatic garbage collection
+2026-12-26T20:45:33.4175551Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-26T20:45:33.4215526Z ##[endgroup]
+2026-12-26T20:45:33.4215965Z ##[group]Setting up auth
+2026-12-26T20:45:33.4216372Z Removing SSH command configuration
+2026-12-26T20:45:33.4221309Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T20:45:33.4263070Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T20:45:33.7124255Z Removing HTTP extra header
+2026-12-26T20:45:33.7129305Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T20:45:33.7176252Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T20:45:33.7391719Z Removing includeIf entries pointing to credentials config files
+2026-12-26T20:45:33.7392377Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T20:45:33.7440574Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T20:45:33.7656019Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8c9ab878-0d8f-415a-b241-d466cd0ec03e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-26T20:45:33.7700488Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path /home/runner/work/_temp/git-credentials-8c9ab878-0d8f-415a-b241-d466cd0ec03e.config
+2026-12-26T20:45:33.7738747Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8c9ab878-0d8f-415a-b241-d466cd0ec03e.config
+2026-12-26T20:45:33.7777461Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8c9ab878-0d8f-415a-b241-d466cd0ec03e.config
+2026-12-26T20:45:33.7815728Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8c9ab878-0d8f-415a-b241-d466cd0ec03e.config
+2026-12-26T20:45:33.7850495Z ##[endgroup]
+2026-12-26T20:45:33.7850801Z ##[group]Fetching the repository
+2026-12-26T20:45:33.7856484Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=50 origin d01e6c3550874e61c59ec425b141861d3ae98378
+2026-12-26T20:45:34.9428841Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T20:45:34.9429406Z  * branch            d01e6c3550874e61c59ec425b141861d3ae98378 -> FETCH_HEAD
+2026-12-26T20:45:34.9437770Z [command]/usr/bin/git rev-parse --verify --quiet d01e6c3550874e61c59ec425b141861d3ae98378^{object}
+2026-12-26T20:45:34.9475743Z d01e6c3550874e61c59ec425b141861d3ae98378
+2026-12-26T20:45:34.9479626Z ##[endgroup]
+2026-12-26T20:45:34.9479930Z ##[group]Determining the checkout info
+2026-12-26T20:45:34.9482071Z ##[endgroup]
+2026-12-26T20:45:34.9482417Z ##[group]Setting up sparse checkout
+2026-12-26T20:45:34.9486053Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-26T20:45:34.9530912Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-26T20:45:34.9562583Z .git/info/sparse-checkout
+2026-12-26T20:45:34.9569120Z ##[endgroup]
+2026-12-26T20:45:34.9569458Z ##[group]Checking out the ref
+2026-12-26T20:45:34.9574817Z [command]/usr/bin/git checkout --progress --force d01e6c3550874e61c59ec425b141861d3ae98378
+2026-12-26T20:45:35.8967722Z Note: switching to 'd01e6c3550874e61c59ec425b141861d3ae98378'.
+2026-12-26T20:45:35.8967995Z 
+2026-12-26T20:45:35.8968661Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-26T20:45:35.8969166Z changes and commit them, and you can discard any commits you make in this
+2026-12-26T20:45:35.8969664Z state without impacting any branches by switching back to a branch.
+2026-12-26T20:45:35.8969955Z 
+2026-12-26T20:45:35.8970176Z If you want to create a new branch to retain commits you create, you may
+2026-12-26T20:45:35.8970640Z do so (now or later) by using -c with the switch command. Example:
+2026-12-26T20:45:35.8970920Z 
+2026-12-26T20:45:35.8971081Z   git switch -c <new-branch-name>
+2026-12-26T20:45:35.8971249Z 
+2026-12-26T20:45:35.8971402Z Or undo this operation with:
+2026-12-26T20:45:35.8971589Z 
+2026-12-26T20:45:35.8971688Z   git switch -
+2026-12-26T20:45:35.8971824Z 
+2026-12-26T20:45:35.8972045Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-26T20:45:35.8972386Z 
+2026-12-26T20:45:35.8972786Z HEAD is now at d01e6c3 [CF-Pages-Skip] GROW-R03: qualify corrected formatting and outstanding dual-authentication paths
+2026-12-26T20:45:35.8982165Z ##[endgroup]
+2026-12-26T20:45:35.9040541Z [command]/usr/bin/git log -1 --format=%H
+2026-12-26T20:45:35.9074615Z d01e6c3550874e61c59ec425b141861d3ae98378
+2026-12-26T20:45:35.9083038Z ##[group]Removing auth
+2026-12-26T20:45:35.9083374Z Removing SSH command configuration
+2026-12-26T20:45:35.9087751Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T20:45:35.9127754Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T20:45:35.9375624Z Removing HTTP extra header
+2026-12-26T20:45:35.9379802Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T20:45:35.9422324Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T20:45:35.9661656Z Removing includeIf entries pointing to credentials config files
+2026-12-26T20:45:35.9665827Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T20:45:35.9703067Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-26T20:45:35.9703842Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-26T20:45:35.9704429Z includeif.gitdir:/github/workspace/.git.path
+2026-12-26T20:45:35.9704963Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-26T20:45:35.9726242Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-26T20:45:35.9747233Z /home/runner/work/_temp/git-credentials-8c9ab878-0d8f-415a-b241-d466cd0ec03e.config
+2026-12-26T20:45:35.9756986Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-8c9ab878\-0d8f\-415a\-b241\-d466cd0ec03e\.config
+2026-12-26T20:45:35.9798559Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-26T20:45:35.9833954Z /home/runner/work/_temp/git-credentials-8c9ab878-0d8f-415a-b241-d466cd0ec03e.config
+2026-12-26T20:45:35.9842805Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-8c9ab878\-0d8f\-415a\-b241\-d466cd0ec03e\.config
+2026-12-26T20:45:35.9885906Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-26T20:45:35.9916842Z /github/runner_temp/git-credentials-8c9ab878-0d8f-415a-b241-d466cd0ec03e.config
+2026-12-26T20:45:35.9944929Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-8c9ab878\-0d8f\-415a\-b241\-d466cd0ec03e\.config
+2026-12-26T20:45:35.9967887Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-26T20:45:35.9998054Z /github/runner_temp/git-credentials-8c9ab878-0d8f-415a-b241-d466cd0ec03e.config
+2026-12-26T20:45:36.0004639Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8c9ab878\-0d8f\-415a\-b241\-d466cd0ec03e\.config
+2026-12-26T20:45:36.0046980Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T20:45:36.2927709Z Removing credentials config '/home/runner/work/_temp/git-credentials-8c9ab878-0d8f-415a-b241-d466cd0ec03e.config'
+2026-12-26T20:45:36.2938131Z ##[endgroup]
+2026-12-26T20:45:36.3211639Z ##[group]Run set -euo pipefail
+2026-12-26T20:45:36.3211962Z [36;1mset -euo pipefail[0m
+2026-12-26T20:45:36.3212213Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-26T20:45:36.3212487Z [36;1mmkdir -p /tmp/grow-r03-evidence[0m
+2026-12-26T20:45:36.3212775Z [36;1mprintf '%s\n' "$GITHUB_SHA" > /tmp/grow-r03-evidence/SOURCE[0m
+2026-12-26T20:45:36.3213135Z [36;1mprintf '%s\n' "$GITHUB_RUN_ID" > /tmp/grow-r03-evidence/RUN-ID[0m
+2026-12-26T20:45:36.3213485Z [36;1mgit rev-parse HEAD^{tree} > /tmp/grow-r03-evidence/TREE[0m
+2026-12-26T20:45:36.3214004Z [36;1mgit diff --exit-code 00d95a97c6ad55747a5a00b39631c641151876ef HEAD -- services/420id contracts config genesis wallet go.mod go.sum[0m
+2026-12-26T20:45:36.3215054Z [36;1mgit ls-tree -r HEAD -- grow scripts/grow-identity scripts/grow-v2-migrate.py services/420id/app-gateway services/420id/internal/browserorigin > /tmp/grow-r03-evidence/source-blobs.txt[0m
+2026-12-26T20:45:36.3257489Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-26T20:45:36.3257766Z env:
+2026-12-26T20:45:36.3258254Z   GROW_MIGRATION_DATABASE_URL: ***127.0.0.1:5432/growtest
+2026-12-26T20:45:36.3258777Z   GROW_DASHBOARD_TEST_DSN: ***127.0.0.1:5432/growtest?sslmode=disable
+2026-12-26T20:45:36.3259316Z   GROW_420ID_TEST_DSN: ***127.0.0.1:5432/growaccounttest?sslmode=disable
+2026-12-26T20:45:36.3259784Z   GOTOOLCHAIN: local
+2026-12-26T20:45:36.3259980Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-26T20:45:36.3260178Z ##[endgroup]
+2026-12-26T20:45:36.3484965Z ##[group]Run actions/setup-go@v5
+2026-12-26T20:45:36.3485277Z with:
+2026-12-26T20:45:36.3485450Z   go-version-file: go.mod
+2026-12-26T20:45:36.3485646Z   cache: false
+2026-12-26T20:45:36.3485813Z   check-latest: false
+2026-12-26T20:45:36.3487702Z   token: ***
+2026-12-26T20:45:36.3487866Z env:
+2026-12-26T20:45:36.3488177Z   GROW_MIGRATION_DATABASE_URL: ***127.0.0.1:5432/growtest
+2026-12-26T20:45:36.3488660Z   GROW_DASHBOARD_TEST_DSN: ***127.0.0.1:5432/growtest?sslmode=disable
+2026-12-26T20:45:36.3489148Z   GROW_420ID_TEST_DSN: ***127.0.0.1:5432/growaccounttest?sslmode=disable
+2026-12-26T20:45:36.3489432Z   GOTOOLCHAIN: local
+2026-12-26T20:45:36.3489628Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-26T20:45:36.3489825Z ##[endgroup]
+2026-12-26T20:45:36.4600329Z Setup go version spec 1.23
+2026-12-26T20:45:36.4640072Z Attempting to download 1.23...
+2026-12-26T20:45:36.6862779Z (node:2613) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T20:45:36.6863644Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T20:45:37.1776084Z matching 1.23...
+2026-12-26T20:45:37.1802672Z Acquiring 1.23.12 from https://github.com/actions/go-versions/releases/download/1.23.12-16792118003/go-1.23.12-linux-x64.tar.gz
+2026-12-26T20:45:37.7943866Z Extracting Go...
+2026-12-26T20:45:37.8049972Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/2c9ca6ca-0db9-417d-9640-6db9fbdd262d -f /home/runner/work/_temp/f9fd196f-a58e-490c-a0d3-4a3938a3e959
+2026-12-26T20:45:39.2427524Z Successfully extracted go to /home/runner/work/_temp/2c9ca6ca-0db9-417d-9640-6db9fbdd262d
+2026-12-26T20:45:39.2428058Z Adding to the cache ...
+2026-12-26T20:45:44.1997350Z Successfully cached go to /opt/hostedtoolcache/go/1.23.12/x64
+2026-12-26T20:45:44.1998942Z Added go to the path
+2026-12-26T20:45:44.2001131Z Successfully set up Go version 1.23
+2026-12-26T20:45:44.2216822Z go version go1.23.12 linux/amd64
+2026-12-26T20:45:44.2217124Z 
+2026-12-26T20:45:44.2217475Z ##[group]go env
+2026-12-26T20:45:44.4919641Z GO111MODULE=''
+2026-12-26T20:45:44.4919947Z GOARCH='amd64'
+2026-12-26T20:45:44.4920208Z GOBIN=''
+2026-12-26T20:45:44.4920466Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-26T20:45:44.4920807Z GOENV='/home/runner/.config/go/env'
+2026-12-26T20:45:44.4921103Z GOEXE=''
+2026-12-26T20:45:44.4921328Z GOEXPERIMENT=''
+2026-12-26T20:45:44.4921557Z GOFLAGS=''
+2026-12-26T20:45:44.4921792Z GOHOSTARCH='amd64'
+2026-12-26T20:45:44.4922033Z GOHOSTOS='linux'
+2026-12-26T20:45:44.4922265Z GOINSECURE=''
+2026-12-26T20:45:44.4922516Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-26T20:45:44.4922822Z GONOPROXY=''
+2026-12-26T20:45:44.4923045Z GONOSUMDB=''
+2026-12-26T20:45:44.4923254Z GOOS='linux'
+2026-12-26T20:45:44.4923489Z GOPATH='/home/runner/go'
+2026-12-26T20:45:44.4923746Z GOPRIVATE=''
+2026-12-26T20:45:44.4924079Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-26T20:45:44.4924635Z GOROOT='/opt/hostedtoolcache/go/1.23.12/x64'
+2026-12-26T20:45:44.4924994Z GOSUMDB='sum.golang.org'
+2026-12-26T20:45:44.4925247Z GOTMPDIR=''
+2026-12-26T20:45:44.4925475Z GOTOOLCHAIN='local'
+2026-12-26T20:45:44.4925846Z GOTOOLDIR='/opt/hostedtoolcache/go/1.23.12/x64/pkg/tool/linux_amd64'
+2026-12-26T20:45:44.4926246Z GOVCS=''
+2026-12-26T20:45:44.4926515Z GOVERSION='go1.23.12'
+2026-12-26T20:45:44.4926747Z GODEBUG=''
+2026-12-26T20:45:44.4926975Z GOTELEMETRY='local'
+2026-12-26T20:45:44.4927287Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-26T20:45:44.4927666Z GCCGO='gccgo'
+2026-12-26T20:45:44.4927891Z GOAMD64='v1'
+2026-12-26T20:45:44.4928112Z AR='ar'
+2026-12-26T20:45:44.4928311Z CC='gcc'
+2026-12-26T20:45:44.4928541Z CXX='g++'
+2026-12-26T20:45:44.4928910Z CGO_ENABLED='1'
+2026-12-26T20:45:44.4929317Z GOMOD='/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod'
+2026-12-26T20:45:44.4929738Z GOWORK=''
+2026-12-26T20:45:44.4930230Z CGO_CFLAGS='-O2 -g'
+2026-12-26T20:45:44.4930477Z CGO_CPPFLAGS=''
+2026-12-26T20:45:44.4930917Z CGO_CXXFLAGS='-O2 -g'
+2026-12-26T20:45:44.4931189Z CGO_FFLAGS='-O2 -g'
+2026-12-26T20:45:44.4931435Z CGO_LDFLAGS='-O2 -g'
+2026-12-26T20:45:44.4931704Z PKG_CONFIG='pkg-config'
+2026-12-26T20:45:44.4932542Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1991849615=/tmp/go-build -gno-record-gcc-switches'
+2026-12-26T20:45:44.4933240Z 
+2026-12-26T20:45:44.4933653Z ##[endgroup]
+2026-12-26T20:45:44.5141406Z ##[group]Run actions/setup-node@v4
+2026-12-26T20:45:44.5141643Z with:
+2026-12-26T20:45:44.5141803Z   node-version: 22
+2026-12-26T20:45:44.5141981Z   always-auth: false
+2026-12-26T20:45:44.5142179Z   check-latest: false
+2026-12-26T20:45:44.5144050Z   token: ***
+2026-12-26T20:45:44.5144217Z env:
+2026-12-26T20:45:44.5144865Z   GROW_MIGRATION_DATABASE_URL: ***127.0.0.1:5432/growtest
+2026-12-26T20:45:44.5145513Z   GROW_DASHBOARD_TEST_DSN: ***127.0.0.1:5432/growtest?sslmode=disable
+2026-12-26T20:45:44.5146020Z   GROW_420ID_TEST_DSN: ***127.0.0.1:5432/growaccounttest?sslmode=disable
+2026-12-26T20:45:44.5146300Z   GOTOOLCHAIN: local
+2026-12-26T20:45:44.5146494Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-26T20:45:44.5146690Z ##[endgroup]
+2026-12-26T20:45:44.6411366Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-26T20:45:44.6415744Z (node:2693) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T20:45:44.6416552Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T20:45:44.6417829Z ##[group]Environment details
+2026-12-26T20:45:47.6441768Z node: v22.23.5
+2026-12-26T20:45:47.6442112Z npm: 10.9.9
+2026-12-26T20:45:47.6442342Z yarn: 1.22.22
+2026-12-26T20:45:47.6442890Z ##[endgroup]
+2026-12-26T20:45:47.6561860Z ##[group]Run set -euo pipefail
+2026-12-26T20:45:47.6562124Z [36;1mset -euo pipefail[0m
+2026-12-26T20:45:47.6562377Z [36;1mgo version | tee /tmp/grow-r03-evidence/go-version.txt[0m
+2026-12-26T20:45:47.6562913Z [36;1mmapfile -t files < <(git diff --name-only 00d95a97c6ad55747a5a00b39631c641151876ef HEAD -- 'grow/*.go' 'grow/**/*.go' | sort -u)[0m
+2026-12-26T20:45:47.6563380Z [36;1mtest "${#files[@]}" -gt 0[0m
+2026-12-26T20:45:47.6563663Z [36;1mgofmt -d "${files[@]}" | tee /tmp/grow-r03-evidence/format.log[0m
+2026-12-26T20:45:47.6563959Z [36;1mtest -z "$(gofmt -l "${files[@]}")"[0m
+2026-12-26T20:45:47.6710241Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-26T20:45:47.6710523Z env:
+2026-12-26T20:45:47.6710972Z   GROW_MIGRATION_DATABASE_URL: ***127.0.0.1:5432/growtest
+2026-12-26T20:45:47.6711465Z   GROW_DASHBOARD_TEST_DSN: ***127.0.0.1:5432/growtest?sslmode=disable
+2026-12-26T20:45:47.6712003Z   GROW_420ID_TEST_DSN: ***127.0.0.1:5432/growaccounttest?sslmode=disable
+2026-12-26T20:45:47.6712295Z   GOTOOLCHAIN: local
+2026-12-26T20:45:47.6712486Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-26T20:45:47.6712686Z ##[endgroup]
+2026-12-26T20:45:47.6804720Z go version go1.23.12 linux/amd64
+2026-12-26T20:45:47.6986030Z ##[group]Run set -euo pipefail
+2026-12-26T20:45:47.6986294Z [36;1mset -euo pipefail[0m
+2026-12-26T20:45:47.6986699Z [36;1mgo test -race -json -count=1 ./grow/dashboard ./grow/cmd/private-server | tee /tmp/grow-r03-evidence/go-tests.jsonl[0m
+2026-12-26T20:45:47.6987239Z [36;1mgo vet ./grow/dashboard ./grow/cmd/private-server 2>&1 | tee /tmp/grow-r03-evidence/vet.log[0m
+2026-12-26T20:45:47.7025679Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-26T20:45:47.7025954Z env:
+2026-12-26T20:45:47.7026346Z   GROW_MIGRATION_DATABASE_URL: ***127.0.0.1:5432/growtest
+2026-12-26T20:45:47.7026851Z   GROW_DASHBOARD_TEST_DSN: ***127.0.0.1:5432/growtest?sslmode=disable
+2026-12-26T20:45:47.7027340Z   GROW_420ID_TEST_DSN: ***127.0.0.1:5432/growaccounttest?sslmode=disable
+2026-12-26T20:45:47.7027621Z   GOTOOLCHAIN: local
+2026-12-26T20:45:47.7027812Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-26T20:45:47.7028011Z ##[endgroup]
+2026-12-26T20:45:47.7161169Z go: downloading github.com/lib/pq v1.12.0
+2026-12-26T20:46:02.4924209Z {"Time":"2026-12-26T20:46:02.492112584Z","Action":"start","Package":"github.com/420integrated/420-integrated/grow/dashboard"}
+2026-12-26T20:46:02.4925631Z {"Time":"2026-12-26T20:46:02.492261393Z","Action":"start","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server"}
+2026-12-26T20:46:02.5061366Z {"Time":"2026-12-26T20:46:02.505743585Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders"}
+2026-12-26T20:46:02.5063681Z {"Time":"2026-12-26T20:46:02.505781422Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders","Output":"=== RUN   TestR03NativeOriginDoesNotTrustProxyHeaders\n"}
+2026-12-26T20:46:02.5066513Z {"Time":"2026-12-26T20:46:02.505837397Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/native_Grow_TLS"}
+2026-12-26T20:46:02.5069097Z {"Time":"2026-12-26T20:46:02.505847202Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/native_Grow_TLS","Output":"=== RUN   TestR03NativeOriginDoesNotTrustProxyHeaders/native_Grow_TLS\n"}
+2026-12-26T20:46:02.5071409Z {"Time":"2026-12-26T20:46:02.505860872Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestPrivateSessionRequiresTLSAndConfiguredDatabase"}
+2026-12-26T20:46:02.5073664Z {"Time":"2026-12-26T20:46:02.505870417Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestPrivateSessionRequiresTLSAndConfiguredDatabase","Output":"=== RUN   TestPrivateSessionRequiresTLSAndConfiguredDatabase\n"}
+2026-12-26T20:46:02.5076132Z {"Time":"2026-12-26T20:46:02.50605148Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestPrivateSessionRequiresTLSAndConfiguredDatabase","Output":"--- PASS: TestPrivateSessionRequiresTLSAndConfiguredDatabase (0.00s)\n"}
+2026-12-26T20:46:02.5078109Z {"Time":"2026-12-26T20:46:02.506104761Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestPrivateSessionRequiresTLSAndConfiguredDatabase","Elapsed":0}
+2026-12-26T20:46:02.5079614Z {"Time":"2026-12-26T20:46:02.506146404Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary"}
+2026-12-26T20:46:02.5081346Z {"Time":"2026-12-26T20:46:02.506171071Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary","Output":"=== RUN   TestR02PrivateAuthorityBoundary\n"}
+2026-12-26T20:46:02.5083223Z {"Time":"2026-12-26T20:46:02.506198623Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/valid_local_action"}
+2026-12-26T20:46:02.5086143Z {"Time":"2026-12-26T20:46:02.50622303Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/valid_local_action","Output":"=== RUN   TestR02PrivateAuthorityBoundary/valid_local_action\n"}
+2026-12-26T20:46:02.5089037Z {"Time":"2026-12-26T20:46:02.506369641Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/native_Grow_TLS","Output":"--- PASS: TestR03NativeOriginDoesNotTrustProxyHeaders/native_Grow_TLS (0.00s)\n"}
+2026-12-26T20:46:02.5091646Z {"Time":"2026-12-26T20:46:02.506471685Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/native_Grow_TLS","Elapsed":0}
+2026-12-26T20:46:02.5094205Z {"Time":"2026-12-26T20:46:02.506594391Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/valid_local_action","Output":"--- PASS: TestR02PrivateAuthorityBoundary/valid_local_action (0.00s)\n"}
+2026-12-26T20:46:02.5096830Z {"Time":"2026-12-26T20:46:02.506602002Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/valid_local_action","Elapsed":0}
+2026-12-26T20:46:02.5098620Z {"Time":"2026-12-26T20:46:02.506615282Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/claim"}
+2026-12-26T20:46:02.5100667Z {"Time":"2026-12-26T20:46:02.506618157Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/claim","Output":"=== RUN   TestR02PrivateAuthorityBoundary/claim\n"}
+2026-12-26T20:46:02.5102727Z {"Time":"2026-12-26T20:46:02.506625568Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/proxy_spoof"}
+2026-12-26T20:46:02.5104264Z {"Time":"2026-12-26T20:46:02.506631146Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/proxy_spoof","Output":"=== RUN   TestR03NativeOriginDoesNotTrustProxyHeaders/proxy_spoof\n"}
+2026-12-26T20:46:02.5106245Z {"Time":"2026-12-26T20:46:02.50748358Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/proxy_spoof","Output":"--- PASS: TestR03NativeOriginDoesNotTrustProxyHeaders/proxy_spoof (0.00s)\n"}
+2026-12-26T20:46:02.5107664Z {"Time":"2026-12-26T20:46:02.507496149Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/proxy_spoof","Elapsed":0}
+2026-12-26T20:46:02.5108815Z {"Time":"2026-12-26T20:46:02.507500615Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/TLS_1.2"}
+2026-12-26T20:46:02.5110185Z {"Time":"2026-12-26T20:46:02.50750372Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/TLS_1.2","Output":"=== RUN   TestR03NativeOriginDoesNotTrustProxyHeaders/TLS_1.2\n"}
+2026-12-26T20:46:02.5111784Z {"Time":"2026-12-26T20:46:02.507506915Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/TLS_1.2","Output":"--- PASS: TestR03NativeOriginDoesNotTrustProxyHeaders/TLS_1.2 (0.00s)\n"}
+2026-12-26T20:46:02.5113133Z {"Time":"2026-12-26T20:46:02.507509779Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/TLS_1.2","Elapsed":0}
+2026-12-26T20:46:02.5114655Z {"Time":"2026-12-26T20:46:02.507512403Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/other_application"}
+2026-12-26T20:46:02.5116982Z {"Time":"2026-12-26T20:46:02.507515798Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/other_application","Output":"=== RUN   TestR03NativeOriginDoesNotTrustProxyHeaders/other_application\n"}
+2026-12-26T20:46:02.5120172Z {"Time":"2026-12-26T20:46:02.507524111Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/other_application","Output":"--- PASS: TestR03NativeOriginDoesNotTrustProxyHeaders/other_application (0.00s)\n"}
+2026-12-26T20:46:02.5121798Z {"Time":"2026-12-26T20:46:02.507528347Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/other_application","Elapsed":0}
+2026-12-26T20:46:02.5123181Z {"Time":"2026-12-26T20:46:02.507532203Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/host_injection"}
+2026-12-26T20:46:02.5124936Z {"Time":"2026-12-26T20:46:02.507535148Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/host_injection","Output":"=== RUN   TestR03NativeOriginDoesNotTrustProxyHeaders/host_injection\n"}
+2026-12-26T20:46:02.5126887Z {"Time":"2026-12-26T20:46:02.507538853Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/host_injection","Output":"--- PASS: TestR03NativeOriginDoesNotTrustProxyHeaders/host_injection (0.00s)\n"}
+2026-12-26T20:46:02.5128361Z {"Time":"2026-12-26T20:46:02.507546755Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders/host_injection","Elapsed":0}
+2026-12-26T20:46:02.5130022Z {"Time":"2026-12-26T20:46:02.507550371Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders","Output":"--- PASS: TestR03NativeOriginDoesNotTrustProxyHeaders (0.00s)\n"}
+2026-12-26T20:46:02.5131530Z {"Time":"2026-12-26T20:46:02.507554016Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03NativeOriginDoesNotTrustProxyHeaders","Elapsed":0}
+2026-12-26T20:46:02.5132937Z {"Time":"2026-12-26T20:46:02.507557281Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03DatabaseURLRejectsTLSOverride"}
+2026-12-26T20:46:02.5134959Z {"Time":"2026-12-26T20:46:02.507560696Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03DatabaseURLRejectsTLSOverride","Output":"=== RUN   TestR03DatabaseURLRejectsTLSOverride\n"}
+2026-12-26T20:46:02.5137408Z {"Time":"2026-12-26T20:46:02.507564812Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03DatabaseURLRejectsTLSOverride","Output":"--- PASS: TestR03DatabaseURLRejectsTLSOverride (0.00s)\n"}
+2026-12-26T20:46:02.5139448Z {"Time":"2026-12-26T20:46:02.507568057Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Test":"TestR03DatabaseURLRejectsTLSOverride","Elapsed":0}
+2026-12-26T20:46:02.5140988Z {"Time":"2026-12-26T20:46:02.507571042Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Output":"PASS\n"}
+2026-12-26T20:46:02.5143256Z {"Time":"2026-12-26T20:46:02.507581508Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/claim","Output":"--- PASS: TestR02PrivateAuthorityBoundary/claim (0.00s)\n"}
+2026-12-26T20:46:02.5145328Z {"Time":"2026-12-26T20:46:02.507585614Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/claim","Elapsed":0}
+2026-12-26T20:46:02.5146993Z {"Time":"2026-12-26T20:46:02.507589019Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/chain_write"}
+2026-12-26T20:46:02.5148954Z {"Time":"2026-12-26T20:46:02.507593746Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/chain_write","Output":"=== RUN   TestR02PrivateAuthorityBoundary/chain_write\n"}
+2026-12-26T20:46:02.5150399Z {"Time":"2026-12-26T20:46:02.507597302Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/chain_write","Output":"--- PASS: TestR02PrivateAuthorityBoundary/chain_write (0.00s)\n"}
+2026-12-26T20:46:02.5151783Z {"Time":"2026-12-26T20:46:02.507600847Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/chain_write","Elapsed":0}
+2026-12-26T20:46:02.5152806Z {"Time":"2026-12-26T20:46:02.507603871Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/settlement"}
+2026-12-26T20:46:02.5154019Z {"Time":"2026-12-26T20:46:02.507606796Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/settlement","Output":"=== RUN   TestR02PrivateAuthorityBoundary/settlement\n"}
+2026-12-26T20:46:02.5156078Z {"Time":"2026-12-26T20:46:02.507610501Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/settlement","Output":"--- PASS: TestR02PrivateAuthorityBoundary/settlement (0.00s)\n"}
+2026-12-26T20:46:02.5158082Z {"Time":"2026-12-26T20:46:02.507613836Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/settlement","Elapsed":0}
+2026-12-26T20:46:02.5159769Z {"Time":"2026-12-26T20:46:02.507618994Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/publication"}
+2026-12-26T20:46:02.5161877Z {"Time":"2026-12-26T20:46:02.507621748Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/publication","Output":"=== RUN   TestR02PrivateAuthorityBoundary/publication\n"}
+2026-12-26T20:46:02.5164348Z {"Time":"2026-12-26T20:46:02.507625334Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/publication","Output":"--- PASS: TestR02PrivateAuthorityBoundary/publication (0.00s)\n"}
+2026-12-26T20:46:02.5166625Z {"Time":"2026-12-26T20:46:02.507628579Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/publication","Elapsed":0}
+2026-12-26T20:46:02.5168416Z {"Time":"2026-12-26T20:46:02.507631964Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/advice_execution"}
+2026-12-26T20:46:02.5169932Z {"Time":"2026-12-26T20:46:02.507634778Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/advice_execution","Output":"=== RUN   TestR02PrivateAuthorityBoundary/advice_execution\n"}
+2026-12-26T20:46:02.5171432Z {"Time":"2026-12-26T20:46:02.507639245Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/advice_execution","Output":"--- PASS: TestR02PrivateAuthorityBoundary/advice_execution (0.00s)\n"}
+2026-12-26T20:46:02.5173522Z {"Time":"2026-12-26T20:46:02.507642971Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/advice_execution","Elapsed":0}
+2026-12-26T20:46:02.5175458Z {"Time":"2026-12-26T20:46:02.507646967Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/wallet_payload"}
+2026-12-26T20:46:02.5177593Z {"Time":"2026-12-26T20:46:02.50764901Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/wallet_payload","Output":"=== RUN   TestR02PrivateAuthorityBoundary/wallet_payload\n"}
+2026-12-26T20:46:02.5180170Z {"Time":"2026-12-26T20:46:02.507651744Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/wallet_payload","Output":"--- PASS: TestR02PrivateAuthorityBoundary/wallet_payload (0.00s)\n"}
+2026-12-26T20:46:02.5182435Z {"Time":"2026-12-26T20:46:02.507654207Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/wallet_payload","Elapsed":0}
+2026-12-26T20:46:02.5184652Z {"Time":"2026-12-26T20:46:02.507657673Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/signature_payload"}
+2026-12-26T20:46:02.5186882Z {"Time":"2026-12-26T20:46:02.507660607Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/signature_payload","Output":"=== RUN   TestR02PrivateAuthorityBoundary/signature_payload\n"}
+2026-12-26T20:46:02.5189074Z {"Time":"2026-12-26T20:46:02.507906168Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/signature_payload","Output":"--- PASS: TestR02PrivateAuthorityBoundary/signature_payload (0.00s)\n"}
+2026-12-26T20:46:02.5190375Z {"Time":"2026-12-26T20:46:02.507958988Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/signature_payload","Elapsed":0}
+2026-12-26T20:46:02.5191432Z {"Time":"2026-12-26T20:46:02.507999309Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/public_payload"}
+2026-12-26T20:46:02.5192695Z {"Time":"2026-12-26T20:46:02.50800658Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/public_payload","Output":"=== RUN   TestR02PrivateAuthorityBoundary/public_payload\n"}
+2026-12-26T20:46:02.5194158Z {"Time":"2026-12-26T20:46:02.508157518Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/public_payload","Output":"--- PASS: TestR02PrivateAuthorityBoundary/public_payload (0.00s)\n"}
+2026-12-26T20:46:02.5195675Z {"Time":"2026-12-26T20:46:02.508168314Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/public_payload","Elapsed":0}
+2026-12-26T20:46:02.5196738Z {"Time":"2026-12-26T20:46:02.508214775Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/ownership_payload"}
+2026-12-26T20:46:02.5198007Z {"Time":"2026-12-26T20:46:02.508244019Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/ownership_payload","Output":"=== RUN   TestR02PrivateAuthorityBoundary/ownership_payload\n"}
+2026-12-26T20:46:02.5199499Z {"Time":"2026-12-26T20:46:02.508348487Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/ownership_payload","Output":"--- PASS: TestR02PrivateAuthorityBoundary/ownership_payload (0.00s)\n"}
+2026-12-26T20:46:02.5200937Z {"Time":"2026-12-26T20:46:02.508382097Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/ownership_payload","Elapsed":0}
+2026-12-26T20:46:02.5202022Z {"Time":"2026-12-26T20:46:02.508408097Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/settlement_payload"}
+2026-12-26T20:46:02.5203299Z {"Time":"2026-12-26T20:46:02.508427656Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/settlement_payload","Output":"=== RUN   TestR02PrivateAuthorityBoundary/settlement_payload\n"}
+2026-12-26T20:46:02.5204980Z {"Time":"2026-12-26T20:46:02.508567958Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/settlement_payload","Output":"--- PASS: TestR02PrivateAuthorityBoundary/settlement_payload (0.00s)\n"}
+2026-12-26T20:46:02.5206275Z {"Time":"2026-12-26T20:46:02.508604323Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/settlement_payload","Elapsed":0}
+2026-12-26T20:46:02.5207452Z {"Time":"2026-12-26T20:46:02.508630202Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/trailing_JSON"}
+2026-12-26T20:46:02.5208685Z {"Time":"2026-12-26T20:46:02.508649121Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/trailing_JSON","Output":"=== RUN   TestR02PrivateAuthorityBoundary/trailing_JSON\n"}
+2026-12-26T20:46:02.5210123Z {"Time":"2026-12-26T20:46:02.508746748Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/trailing_JSON","Output":"--- PASS: TestR02PrivateAuthorityBoundary/trailing_JSON (0.00s)\n"}
+2026-12-26T20:46:02.5211364Z {"Time":"2026-12-26T20:46:02.508779598Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/trailing_JSON","Elapsed":0}
+2026-12-26T20:46:02.5212394Z {"Time":"2026-12-26T20:46:02.508802643Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/overbroad_session"}
+2026-12-26T20:46:02.5213665Z {"Time":"2026-12-26T20:46:02.508806689Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/overbroad_session","Output":"=== RUN   TestR02PrivateAuthorityBoundary/overbroad_session\n"}
+2026-12-26T20:46:02.5215252Z {"Time":"2026-12-26T20:46:02.508931407Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/overbroad_session","Output":"--- PASS: TestR02PrivateAuthorityBoundary/overbroad_session (0.00s)\n"}
+2026-12-26T20:46:02.5216528Z {"Time":"2026-12-26T20:46:02.508967973Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary/overbroad_session","Elapsed":0}
+2026-12-26T20:46:02.5217751Z {"Time":"2026-12-26T20:46:02.508994983Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary","Output":"--- PASS: TestR02PrivateAuthorityBoundary (0.00s)\n"}
+2026-12-26T20:46:02.5218868Z {"Time":"2026-12-26T20:46:02.509016366Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02PrivateAuthorityBoundary","Elapsed":0}
+2026-12-26T20:46:02.5219876Z {"Time":"2026-12-26T20:46:02.509041694Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02SessionDoesNotAdvertiseProtocolAuthority"}
+2026-12-26T20:46:02.5221153Z {"Time":"2026-12-26T20:46:02.509069626Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02SessionDoesNotAdvertiseProtocolAuthority","Output":"=== RUN   TestR02SessionDoesNotAdvertiseProtocolAuthority\n"}
+2026-12-26T20:46:02.5222766Z {"Time":"2026-12-26T20:46:02.509153944Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02SessionDoesNotAdvertiseProtocolAuthority","Output":"--- PASS: TestR02SessionDoesNotAdvertiseProtocolAuthority (0.00s)\n"}
+2026-12-26T20:46:02.5224059Z {"Time":"2026-12-26T20:46:02.509186052Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR02SessionDoesNotAdvertiseProtocolAuthority","Elapsed":0}
+2026-12-26T20:46:02.5225278Z {"Time":"2026-12-26T20:46:02.50921137Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestDashboardRejectsAnonymousExpiredCrossTenantAndMissingBackend"}
+2026-12-26T20:46:02.5226773Z {"Time":"2026-12-26T20:46:02.50923091Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestDashboardRejectsAnonymousExpiredCrossTenantAndMissingBackend","Output":"=== RUN   TestDashboardRejectsAnonymousExpiredCrossTenantAndMissingBackend\n"}
+2026-12-26T20:46:02.5228651Z {"Time":"2026-12-26T20:46:02.509805078Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestDashboardRejectsAnonymousExpiredCrossTenantAndMissingBackend","Output":"--- PASS: TestDashboardRejectsAnonymousExpiredCrossTenantAndMissingBackend (0.00s)\n"}
+2026-12-26T20:46:02.5230127Z {"Time":"2026-12-26T20:46:02.509851558Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestDashboardRejectsAnonymousExpiredCrossTenantAndMissingBackend","Elapsed":0}
+2026-12-26T20:46:02.5231198Z {"Time":"2026-12-26T20:46:02.509873391Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix"}
+2026-12-26T20:46:02.5232317Z {"Time":"2026-12-26T20:46:02.509891228Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix","Output":"=== RUN   TestR03CertificateIdentityMatrix\n"}
+2026-12-26T20:46:02.5233427Z {"Time":"2026-12-26T20:46:02.50991281Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/verified_leaf"}
+2026-12-26T20:46:02.5234754Z {"Time":"2026-12-26T20:46:02.509930066Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/verified_leaf","Output":"=== RUN   TestR03CertificateIdentityMatrix/verified_leaf\n"}
+2026-12-26T20:46:02.5236227Z {"Time":"2026-12-26T20:46:02.510056748Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/verified_leaf","Output":"--- PASS: TestR03CertificateIdentityMatrix/verified_leaf (0.00s)\n"}
+2026-12-26T20:46:02.5237459Z {"Time":"2026-12-26T20:46:02.510093934Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/verified_leaf","Elapsed":0}
+2026-12-26T20:46:02.5238465Z {"Time":"2026-12-26T20:46:02.510119533Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/no_TLS"}
+2026-12-26T20:46:02.5239643Z {"Time":"2026-12-26T20:46:02.510138461Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/no_TLS","Output":"=== RUN   TestR03CertificateIdentityMatrix/no_TLS\n"}
+2026-12-26T20:46:02.5241003Z {"Time":"2026-12-26T20:46:02.510188592Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/no_TLS","Output":"--- PASS: TestR03CertificateIdentityMatrix/no_TLS (0.00s)\n"}
+2026-12-26T20:46:02.5242168Z {"Time":"2026-12-26T20:46:02.51022695Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/no_TLS","Elapsed":0}
+2026-12-26T20:46:02.5243288Z {"Time":"2026-12-26T20:46:02.51026679Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/TLS_1.2"}
+2026-12-26T20:46:02.5244548Z {"Time":"2026-12-26T20:46:02.510272008Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/TLS_1.2","Output":"=== RUN   TestR03CertificateIdentityMatrix/TLS_1.2\n"}
+2026-12-26T20:46:02.5245909Z {"Time":"2026-12-26T20:46:02.510424118Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/TLS_1.2","Output":"--- PASS: TestR03CertificateIdentityMatrix/TLS_1.2 (0.00s)\n"}
+2026-12-26T20:46:02.5247081Z {"Time":"2026-12-26T20:46:02.510479261Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/TLS_1.2","Elapsed":0}
+2026-12-26T20:46:02.5248158Z {"Time":"2026-12-26T20:46:02.510526222Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/no_certificate"}
+2026-12-26T20:46:02.5249505Z {"Time":"2026-12-26T20:46:02.5105313Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/no_certificate","Output":"=== RUN   TestR03CertificateIdentityMatrix/no_certificate\n"}
+2026-12-26T20:46:02.5250986Z {"Time":"2026-12-26T20:46:02.510639012Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/no_certificate","Output":"--- PASS: TestR03CertificateIdentityMatrix/no_certificate (0.00s)\n"}
+2026-12-26T20:46:02.5252226Z {"Time":"2026-12-26T20:46:02.510678512Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/no_certificate","Elapsed":0}
+2026-12-26T20:46:02.5253282Z {"Time":"2026-12-26T20:46:02.510713415Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/unverified_certificate"}
+2026-12-26T20:46:02.5254697Z {"Time":"2026-12-26T20:46:02.510718643Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/unverified_certificate","Output":"=== RUN   TestR03CertificateIdentityMatrix/unverified_certificate\n"}
+2026-12-26T20:46:02.5256257Z {"Time":"2026-12-26T20:46:02.510813907Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/unverified_certificate","Output":"--- PASS: TestR03CertificateIdentityMatrix/unverified_certificate (0.00s)\n"}
+2026-12-26T20:46:02.5257582Z {"Time":"2026-12-26T20:46:02.510849651Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/unverified_certificate","Elapsed":0}
+2026-12-26T20:46:02.5258661Z {"Time":"2026-12-26T20:46:02.510892415Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/wrong_verified_leaf"}
+2026-12-26T20:46:02.5259951Z {"Time":"2026-12-26T20:46:02.510898274Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/wrong_verified_leaf","Output":"=== RUN   TestR03CertificateIdentityMatrix/wrong_verified_leaf\n"}
+2026-12-26T20:46:02.5261461Z {"Time":"2026-12-26T20:46:02.511004454Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/wrong_verified_leaf","Output":"--- PASS: TestR03CertificateIdentityMatrix/wrong_verified_leaf (0.00s)\n"}
+2026-12-26T20:46:02.5262747Z {"Time":"2026-12-26T20:46:02.511044405Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/wrong_verified_leaf","Elapsed":0}
+2026-12-26T20:46:02.5263971Z {"Time":"2026-12-26T20:46:02.511073399Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/expired"}
+2026-12-26T20:46:02.5265273Z {"Time":"2026-12-26T20:46:02.511078376Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/expired","Output":"=== RUN   TestR03CertificateIdentityMatrix/expired\n"}
+2026-12-26T20:46:02.5266672Z {"Time":"2026-12-26T20:46:02.511197576Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/expired","Output":"--- PASS: TestR03CertificateIdentityMatrix/expired (0.00s)\n"}
+2026-12-26T20:46:02.5267876Z {"Time":"2026-12-26T20:46:02.511235914Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/expired","Elapsed":0}
+2026-12-26T20:46:02.5268892Z {"Time":"2026-12-26T20:46:02.511271047Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/not_yet_valid"}
+2026-12-26T20:46:02.5270236Z {"Time":"2026-12-26T20:46:02.511276385Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/not_yet_valid","Output":"=== RUN   TestR03CertificateIdentityMatrix/not_yet_valid\n"}
+2026-12-26T20:46:02.5271681Z {"Time":"2026-12-26T20:46:02.511377228Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/not_yet_valid","Output":"--- PASS: TestR03CertificateIdentityMatrix/not_yet_valid (0.00s)\n"}
+2026-12-26T20:46:02.5272922Z {"Time":"2026-12-26T20:46:02.511418931Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/not_yet_valid","Elapsed":0}
+2026-12-26T20:46:02.5273952Z {"Time":"2026-12-26T20:46:02.511470068Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/CA_used_as_leaf"}
+2026-12-26T20:46:02.5275323Z {"Time":"2026-12-26T20:46:02.511475957Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/CA_used_as_leaf","Output":"=== RUN   TestR03CertificateIdentityMatrix/CA_used_as_leaf\n"}
+2026-12-26T20:46:02.5276791Z {"Time":"2026-12-26T20:46:02.511576268Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/CA_used_as_leaf","Output":"--- PASS: TestR03CertificateIdentityMatrix/CA_used_as_leaf (0.00s)\n"}
+2026-12-26T20:46:02.5278036Z {"Time":"2026-12-26T20:46:02.511617881Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/CA_used_as_leaf","Elapsed":0}
+2026-12-26T20:46:02.5279087Z {"Time":"2026-12-26T20:46:02.511667406Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/another_application"}
+2026-12-26T20:46:02.5280389Z {"Time":"2026-12-26T20:46:02.511672764Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/another_application","Output":"=== RUN   TestR03CertificateIdentityMatrix/another_application\n"}
+2026-12-26T20:46:02.5281907Z {"Time":"2026-12-26T20:46:02.51178926Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/another_application","Output":"--- PASS: TestR03CertificateIdentityMatrix/another_application (0.00s)\n"}
+2026-12-26T20:46:02.5283198Z {"Time":"2026-12-26T20:46:02.511837193Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/another_application","Elapsed":0}
+2026-12-26T20:46:02.5284240Z {"Time":"2026-12-26T20:46:02.51188188Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/ambiguous_SAN"}
+2026-12-26T20:46:02.5285705Z {"Time":"2026-12-26T20:46:02.511887078Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/ambiguous_SAN","Output":"=== RUN   TestR03CertificateIdentityMatrix/ambiguous_SAN\n"}
+2026-12-26T20:46:02.5287156Z {"Time":"2026-12-26T20:46:02.511983794Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/ambiguous_SAN","Output":"--- PASS: TestR03CertificateIdentityMatrix/ambiguous_SAN (0.00s)\n"}
+2026-12-26T20:46:02.5288402Z {"Time":"2026-12-26T20:46:02.512022022Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/ambiguous_SAN","Elapsed":0}
+2026-12-26T20:46:02.5289423Z {"Time":"2026-12-26T20:46:02.512052789Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/query_SAN"}
+2026-12-26T20:46:02.5290723Z {"Time":"2026-12-26T20:46:02.512058367Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/query_SAN","Output":"=== RUN   TestR03CertificateIdentityMatrix/query_SAN\n"}
+2026-12-26T20:46:02.5292106Z {"Time":"2026-12-26T20:46:02.512157286Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/query_SAN","Output":"--- PASS: TestR03CertificateIdentityMatrix/query_SAN (0.00s)\n"}
+2026-12-26T20:46:02.5293309Z {"Time":"2026-12-26T20:46:02.512194713Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/query_SAN","Elapsed":0}
+2026-12-26T20:46:02.5294313Z {"Time":"2026-12-26T20:46:02.512233351Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/encoded_SAN"}
+2026-12-26T20:46:02.5295632Z {"Time":"2026-12-26T20:46:02.512238449Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/encoded_SAN","Output":"=== RUN   TestR03CertificateIdentityMatrix/encoded_SAN\n"}
+2026-12-26T20:46:02.5297071Z {"Time":"2026-12-26T20:46:02.512360033Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/encoded_SAN","Output":"--- PASS: TestR03CertificateIdentityMatrix/encoded_SAN (0.00s)\n"}
+2026-12-26T20:46:02.5298304Z {"Time":"2026-12-26T20:46:02.51239786Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix/encoded_SAN","Elapsed":0}
+2026-12-26T20:46:02.5299694Z {"Time":"2026-12-26T20:46:02.5124441Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix","Output":"--- PASS: TestR03CertificateIdentityMatrix (0.00s)\n"}
+2026-12-26T20:46:02.5300950Z {"Time":"2026-12-26T20:46:02.512921987Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03CertificateIdentityMatrix","Elapsed":0}
+2026-12-26T20:46:02.5302244Z {"Time":"2026-12-26T20:46:02.512983691Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03DuplicateCredentialsAndCSRF"}
+2026-12-26T20:46:02.5303597Z {"Time":"2026-12-26T20:46:02.512990881Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03DuplicateCredentialsAndCSRF","Output":"=== RUN   TestR03DuplicateCredentialsAndCSRF\n"}
+2026-12-26T20:46:02.5305147Z {"Time":"2026-12-26T20:46:02.512996991Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03DuplicateCredentialsAndCSRF","Output":"--- PASS: TestR03DuplicateCredentialsAndCSRF (0.00s)\n"}
+2026-12-26T20:46:02.5306543Z {"Time":"2026-12-26T20:46:02.513000736Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR03DuplicateCredentialsAndCSRF","Elapsed":0}
+2026-12-26T20:46:02.5307721Z {"Time":"2026-12-26T20:46:02.513005093Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestProjectionQueriesAreFixedAllowlistedAndTenantScoped"}
+2026-12-26T20:46:02.5309299Z {"Time":"2026-12-26T20:46:02.513008328Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestProjectionQueriesAreFixedAllowlistedAndTenantScoped","Output":"=== RUN   TestProjectionQueriesAreFixedAllowlistedAndTenantScoped\n"}
+2026-12-26T20:46:02.5311105Z {"Time":"2026-12-26T20:46:02.513014247Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestProjectionQueriesAreFixedAllowlistedAndTenantScoped","Output":"--- PASS: TestProjectionQueriesAreFixedAllowlistedAndTenantScoped (0.00s)\n"}
+2026-12-26T20:46:02.5312677Z {"Time":"2026-12-26T20:46:02.513020326Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestProjectionQueriesAreFixedAllowlistedAndTenantScoped","Elapsed":0}
+2026-12-26T20:46:02.5313934Z {"Time":"2026-12-26T20:46:02.513028488Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes"}
+2026-12-26T20:46:02.5315224Z {"Time":"2026-12-26T20:46:02.513031393Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes","Output":"=== RUN   TestV214FailClosedPrivateRoutes\n"}
+2026-12-26T20:46:02.5329936Z {"Time":"2026-12-26T20:46:02.513035579Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/missing_authority"}
+2026-12-26T20:46:02.5331569Z {"Time":"2026-12-26T20:46:02.513038884Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/missing_authority","Output":"=== RUN   TestV214FailClosedPrivateRoutes/missing_authority\n"}
+2026-12-26T20:46:02.5333137Z {"Time":"2026-12-26T20:46:02.513220038Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/missing_authority","Output":"--- PASS: TestV214FailClosedPrivateRoutes/missing_authority (0.00s)\n"}
+2026-12-26T20:46:02.5334433Z {"Time":"2026-12-26T20:46:02.513229863Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/missing_authority","Elapsed":0}
+2026-12-26T20:46:02.5335705Z {"Time":"2026-12-26T20:46:02.513233788Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/missing_DB"}
+2026-12-26T20:46:02.5336923Z {"Time":"2026-12-26T20:46:02.513237053Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/missing_DB","Output":"=== RUN   TestV214FailClosedPrivateRoutes/missing_DB\n"}
+2026-12-26T20:46:02.5338332Z {"Time":"2026-12-26T20:46:02.513269532Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/missing_DB","Output":"--- PASS: TestV214FailClosedPrivateRoutes/missing_DB (0.00s)\n"}
+2026-12-26T20:46:02.5339624Z {"Time":"2026-12-26T20:46:02.513278706Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/missing_DB","Elapsed":0}
+2026-12-26T20:46:02.5340661Z {"Time":"2026-12-26T20:46:02.513306889Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/unauthenticated"}
+2026-12-26T20:46:02.5341919Z {"Time":"2026-12-26T20:46:02.513310474Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/unauthenticated","Output":"=== RUN   TestV214FailClosedPrivateRoutes/unauthenticated\n"}
+2026-12-26T20:46:02.5343554Z {"Time":"2026-12-26T20:46:02.513399849Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/unauthenticated","Output":"--- PASS: TestV214FailClosedPrivateRoutes/unauthenticated (0.00s)\n"}
+2026-12-26T20:46:02.5345023Z {"Time":"2026-12-26T20:46:02.513412659Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/unauthenticated","Elapsed":0}
+2026-12-26T20:46:02.5346046Z {"Time":"2026-12-26T20:46:02.513443015Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/expired"}
+2026-12-26T20:46:02.5347276Z {"Time":"2026-12-26T20:46:02.513464928Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/expired","Output":"=== RUN   TestV214FailClosedPrivateRoutes/expired\n"}
+2026-12-26T20:46:02.5348699Z {"Time":"2026-12-26T20:46:02.513559811Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/expired","Output":"--- PASS: TestV214FailClosedPrivateRoutes/expired (0.00s)\n"}
+2026-12-26T20:46:02.5350105Z {"Time":"2026-12-26T20:46:02.513586256Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/expired","Elapsed":0}
+2026-12-26T20:46:02.5351117Z {"Time":"2026-12-26T20:46:02.513649551Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/DB_outage"}
+2026-12-26T20:46:02.5352341Z {"Time":"2026-12-26T20:46:02.513654369Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/DB_outage","Output":"=== RUN   TestV214FailClosedPrivateRoutes/DB_outage\n"}
+2026-12-26T20:46:02.5353759Z {"Time":"2026-12-26T20:46:02.513789903Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/DB_outage","Output":"--- PASS: TestV214FailClosedPrivateRoutes/DB_outage (0.00s)\n"}
+2026-12-26T20:46:02.5355142Z {"Time":"2026-12-26T20:46:02.513830835Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/DB_outage","Elapsed":0}
+2026-12-26T20:46:02.5356160Z {"Time":"2026-12-26T20:46:02.513864786Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/cross-tenant"}
+2026-12-26T20:46:02.5357392Z {"Time":"2026-12-26T20:46:02.513869714Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/cross-tenant","Output":"=== RUN   TestV214FailClosedPrivateRoutes/cross-tenant\n"}
+2026-12-26T20:46:02.5358820Z {"Time":"2026-12-26T20:46:02.514000111Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/cross-tenant","Output":"--- PASS: TestV214FailClosedPrivateRoutes/cross-tenant (0.00s)\n"}
+2026-12-26T20:46:02.5360054Z {"Time":"2026-12-26T20:46:02.514040943Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes/cross-tenant","Elapsed":0}
+2026-12-26T20:46:02.5361254Z {"Time":"2026-12-26T20:46:02.514083617Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes","Output":"--- PASS: TestV214FailClosedPrivateRoutes (0.00s)\n"}
+2026-12-26T20:46:02.5362386Z {"Time":"2026-12-26T20:46:02.514124659Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214FailClosedPrivateRoutes","Elapsed":0}
+2026-12-26T20:46:02.5363384Z {"Time":"2026-12-26T20:46:02.514153302Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214CSRFSpoofingMethodAndOriginBoundaries"}
+2026-12-26T20:46:02.5364916Z {"Time":"2026-12-26T20:46:02.5141582Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214CSRFSpoofingMethodAndOriginBoundaries","Output":"=== RUN   TestV214CSRFSpoofingMethodAndOriginBoundaries\n"}
+2026-12-26T20:46:02.5366447Z {"Time":"2026-12-26T20:46:02.514486762Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214CSRFSpoofingMethodAndOriginBoundaries","Output":"--- PASS: TestV214CSRFSpoofingMethodAndOriginBoundaries (0.00s)\n"}
+2026-12-26T20:46:02.5367715Z {"Time":"2026-12-26T20:46:02.514520337Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestV214CSRFSpoofingMethodAndOriginBoundaries","Elapsed":0}
+2026-12-26T20:46:02.5368648Z {"Time":"2026-12-26T20:46:02.514533727Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"PASS\n"}
+2026-12-26T20:46:03.5099505Z {"Time":"2026-12-26T20:46:03.509627472Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Output":"ok  \tgithub.com/420integrated/420-integrated/grow/cmd/private-server\t1.017s\n"}
+2026-12-26T20:46:03.5101580Z {"Time":"2026-12-26T20:46:03.509657737Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/cmd/private-server","Elapsed":1.017}
+2026-12-26T20:46:03.5169175Z {"Time":"2026-12-26T20:46:03.516653738Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"ok  \tgithub.com/420integrated/420-integrated/grow/dashboard\t1.024s\n"}
+2026-12-26T20:46:03.5170785Z {"Time":"2026-12-26T20:46:03.516678025Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Elapsed":1.025}
+2026-12-26T20:46:14.5596348Z ##[group]Run set -euo pipefail
+2026-12-26T20:46:14.5596644Z [36;1mset -euo pipefail[0m
+2026-12-26T20:46:14.5597011Z [36;1mmkdir -p /tmp/grow-r03-previous/scripts /tmp/grow-r03-previous/grow/storage/migrations[0m
+2026-12-26T20:46:14.5597659Z [36;1mgit show 00d95a97c6ad55747a5a00b39631c641151876ef:scripts/grow-v2-migrate.py > /tmp/grow-r03-previous/scripts/grow-v2-migrate.py[0m
+2026-12-26T20:46:14.5598584Z [36;1mwhile read -r file; do git show "00d95a97c6ad55747a5a00b39631c641151876ef:$file" > "/tmp/grow-r03-previous/$file"; done < <(git ls-tree -r --name-only 00d95a97c6ad55747a5a00b39631c641151876ef grow/storage/migrations)[0m
+2026-12-26T20:46:14.5599501Z [36;1mpython3 /tmp/grow-r03-previous/scripts/grow-v2-migrate.py | tee /tmp/grow-r03-evidence/migrations-previous.log[0m
+2026-12-26T20:46:14.5600215Z [36;1mpsql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -f scripts/grow-identity/legacy.sql | tee /tmp/grow-r03-evidence/legacy-fixture.log[0m
+2026-12-26T20:46:14.5600879Z [36;1mpython3 scripts/grow-v2-migrate.py | tee /tmp/grow-r03-evidence/migrations-upgrade.log[0m
+2026-12-26T20:46:14.5601375Z [36;1mpython3 scripts/grow-v2-migrate.py | tee /tmp/grow-r03-evidence/migrations-replay.log[0m
+2026-12-26T20:46:14.5602013Z [36;1mpsql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -f scripts/grow-identity/verify-upgrade.sql | tee /tmp/grow-r03-evidence/upgrade-check.log[0m
+2026-12-26T20:46:14.5602764Z [36;1mpsql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -f scripts/grow-identity/fixture.sql | tee /tmp/grow-r03-evidence/grow-fixture.log[0m
+2026-12-26T20:46:14.5603488Z [36;1mpsql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -f grow/dashboard/qualify.sql | tee /tmp/grow-r03-evidence/dashboard-fixture.log[0m
+2026-12-26T20:46:14.5604787Z [36;1mpsql -X -v ON_ERROR_STOP=1 ***127.0.0.1:5432/growaccounttest -f services/420id/app-gateway/schema.sql -f scripts/grow-identity/account-grants.sql | tee /tmp/grow-r03-evidence/account-fixture.log[0m
+2026-12-26T20:46:14.5644852Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-26T20:46:14.5645143Z env:
+2026-12-26T20:46:14.5645558Z   GROW_MIGRATION_DATABASE_URL: ***127.0.0.1:5432/growtest
+2026-12-26T20:46:14.5646108Z   GROW_DASHBOARD_TEST_DSN: ***127.0.0.1:5432/growtest?sslmode=disable
+2026-12-26T20:46:14.5646638Z   GROW_420ID_TEST_DSN: ***127.0.0.1:5432/growaccounttest?sslmode=disable
+2026-12-26T20:46:14.5646940Z   GOTOOLCHAIN: local
+2026-12-26T20:46:14.5647147Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-26T20:46:14.5647351Z ##[endgroup]
+2026-12-26T20:46:16.6321234Z applied migration: 0001_initial
+2026-12-26T20:46:16.6321802Z applied migration: 0002_rooms
+2026-12-26T20:46:16.6322264Z applied migration: 0003_plant_lifecycle
+2026-12-26T20:46:16.6322801Z applied migration: 0004_telemetry
+2026-12-26T20:46:16.6323226Z applied migration: 0005_equipment
+2026-12-26T20:46:16.6323657Z applied migration: 0006_cultivation_history
+2026-12-26T20:46:16.6324121Z applied migration: 0007_harvest_analytics
+2026-12-26T20:46:16.6324791Z applied migration: 0008_harvest_plans
+2026-12-26T20:46:16.6325122Z applied migration: 0009_inventory_ledger
+2026-12-26T20:46:16.6325420Z applied migration: 0010_ai_assistance
+2026-12-26T20:46:16.6325976Z applied migration: 0011_ecosystem_outbox
+2026-12-26T20:46:16.6326291Z applied migration: 0012_dashboard_sessions
+2026-12-26T20:46:16.6326616Z applied migration: 0013_dashboard_certificates
+2026-12-26T20:46:16.6737127Z INSERT 0 1
+2026-12-26T20:46:16.6748236Z INSERT 0 1
+2026-12-26T20:46:16.6765049Z INSERT 0 1
+2026-12-26T20:46:16.6782356Z INSERT 0 1
+2026-12-26T20:46:17.6662004Z verified migration: 0001_initial
+2026-12-26T20:46:17.6662500Z verified migration: 0002_rooms
+2026-12-26T20:46:17.6662909Z verified migration: 0003_plant_lifecycle
+2026-12-26T20:46:17.6663328Z verified migration: 0004_telemetry
+2026-12-26T20:46:17.6663719Z verified migration: 0005_equipment
+2026-12-26T20:46:17.6664135Z verified migration: 0006_cultivation_history
+2026-12-26T20:46:17.6665011Z verified migration: 0007_harvest_analytics
+2026-12-26T20:46:17.6665471Z verified migration: 0008_harvest_plans
+2026-12-26T20:46:17.6665904Z verified migration: 0009_inventory_ledger
+2026-12-26T20:46:17.6666332Z verified migration: 0010_ai_assistance
+2026-12-26T20:46:17.6666738Z verified migration: 0011_ecosystem_outbox
+2026-12-26T20:46:17.6667144Z verified migration: 0012_dashboard_sessions
+2026-12-26T20:46:17.6667589Z verified migration: 0013_dashboard_certificates
+2026-12-26T20:46:17.6668137Z Grow database migration/inspection failed
+2026-12-26T20:46:17.6730759Z ##[error]Process completed with exit code 1.
+2026-12-26T20:46:17.6780848Z ##[group]Run set -euo pipefail
+2026-12-26T20:46:17.6781124Z [36;1mset -euo pipefail[0m
+2026-12-26T20:46:17.6781340Z [36;1mcd /tmp/grow-r03-evidence[0m
+2026-12-26T20:46:17.6781554Z [36;1mpython3 - <<'PY'[0m
+2026-12-26T20:46:17.6781747Z [36;1mimport json,pathlib[0m
+2026-12-26T20:46:17.6781936Z [36;1mreport={}[0m
+2026-12-26T20:46:17.6782185Z [36;1mfor filename in ("go-tests.jsonl","integration.jsonl"):[0m
+2026-12-26T20:46:17.6782471Z [36;1m    p=pathlib.Path(filename)[0m
+2026-12-26T20:46:17.6782692Z [36;1m    if p.exists():[0m
+2026-12-26T20:46:17.6782946Z [36;1m        rows=[json.loads(l) for l in p.read_text().splitlines()][0m
+2026-12-26T20:46:17.6783408Z [36;1m        report[filename]={k:sum(1 for x in rows if x.get("Action")==k and "Test" in x) for k in ("pass","fail","skip")}[0m
+2026-12-26T20:46:17.6784099Z [36;1m        report[filename]["packages"]=[{"package":x.get("Package"),"result":x.get("Action")} for x in rows if "Test" not in x and x.get("Action") in ("pass","fail","skip")][0m
+2026-12-26T20:46:17.6784918Z [36;1mpathlib.Path("test-counts.json").write_text(json.dumps(report,indent=2)+"\n")[0m
+2026-12-26T20:46:17.6785263Z [36;1mprint(json.dumps(report,indent=2))[0m
+2026-12-26T20:46:17.6785482Z [36;1mPY[0m
+2026-12-26T20:46:17.6785801Z [36;1mfind . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS[0m
+2026-12-26T20:46:17.6786165Z [36;1msha256sum -c SHA256SUMS[0m
+2026-12-26T20:46:17.6824152Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-26T20:46:17.6824412Z env:
+2026-12-26T20:46:17.6824989Z   GROW_MIGRATION_DATABASE_URL: ***127.0.0.1:5432/growtest
+2026-12-26T20:46:17.6825488Z   GROW_DASHBOARD_TEST_DSN: ***127.0.0.1:5432/growtest?sslmode=disable
+2026-12-26T20:46:17.6825973Z   GROW_420ID_TEST_DSN: ***127.0.0.1:5432/growaccounttest?sslmode=disable
+2026-12-26T20:46:17.6826251Z   GOTOOLCHAIN: local
+2026-12-26T20:46:17.6826450Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-26T20:46:17.6826665Z ##[endgroup]
+2026-12-26T20:46:17.7106238Z {
+2026-12-26T20:46:17.7106594Z   "go-tests.jsonl": {
+2026-12-26T20:46:17.7106944Z     "pass": 48,
+2026-12-26T20:46:17.7107232Z     "fail": 0,
+2026-12-26T20:46:17.7107465Z     "skip": 0,
+2026-12-26T20:46:17.7107705Z     "packages": [
+2026-12-26T20:46:17.7107967Z       {
+2026-12-26T20:46:17.7108614Z         "package": "github.com/420integrated/420-integrated/grow/cmd/private-server",
+2026-12-26T20:46:17.7109150Z         "result": "pass"
+2026-12-26T20:46:17.7109421Z       },
+2026-12-26T20:46:17.7109648Z       {
+2026-12-26T20:46:17.7110232Z         "package": "github.com/420integrated/420-integrated/grow/dashboard",
+2026-12-26T20:46:17.7111268Z         "result": "pass"
+2026-12-26T20:46:17.7111530Z       }
+2026-12-26T20:46:17.7111741Z     ]
+2026-12-26T20:46:17.7111952Z   }
+2026-12-26T20:46:17.7112159Z }
+2026-12-26T20:46:17.7203367Z ./RUN-ID: OK
+2026-12-26T20:46:17.7203695Z ./SOURCE: OK
+2026-12-26T20:46:17.7203959Z ./TREE: OK
+2026-12-26T20:46:17.7204202Z ./format.log: OK
+2026-12-26T20:46:17.7204919Z ./go-tests.jsonl: OK
+2026-12-26T20:46:17.7205244Z ./go-version.txt: OK
+2026-12-26T20:46:17.7205528Z ./legacy-fixture.log: OK
+2026-12-26T20:46:17.7205811Z ./migrations-previous.log: OK
+2026-12-26T20:46:17.7206043Z ./migrations-upgrade.log: OK
+2026-12-26T20:46:17.7206254Z ./source-blobs.txt: OK
+2026-12-26T20:46:17.7206452Z ./test-counts.json: OK
+2026-12-26T20:46:17.7206626Z ./vet.log: OK
+2026-12-26T20:46:17.7266554Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-26T20:46:17.7266878Z with:
+2026-12-26T20:46:17.7267113Z   name: grow-r03-identity-d01e6c3550874e61c59ec425b141861d3ae98378
+2026-12-26T20:46:17.7267427Z   path: /tmp/grow-r03-evidence/
+2026-12-26T20:46:17.7267641Z   if-no-files-found: error
+2026-12-26T20:46:17.7267828Z   retention-days: 30
+2026-12-26T20:46:17.7268004Z   compression-level: 6
+2026-12-26T20:46:17.7268177Z   overwrite: false
+2026-12-26T20:46:17.7268359Z   include-hidden-files: false
+2026-12-26T20:46:17.7268552Z   archive: true
+2026-12-26T20:46:17.7268711Z env:
+2026-12-26T20:46:17.7269096Z   GROW_MIGRATION_DATABASE_URL: ***127.0.0.1:5432/growtest
+2026-12-26T20:46:17.7269611Z   GROW_DASHBOARD_TEST_DSN: ***127.0.0.1:5432/growtest?sslmode=disable
+2026-12-26T20:46:17.7270121Z   GROW_420ID_TEST_DSN: ***127.0.0.1:5432/growaccounttest?sslmode=disable
+2026-12-26T20:46:17.7270416Z   GOTOOLCHAIN: local
+2026-12-26T20:46:17.7270656Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-26T20:46:17.7270851Z ##[endgroup]
+2026-12-26T20:46:17.8557928Z With the provided path, there will be 13 files uploaded
+2026-12-26T20:46:17.8562356Z Artifact name is valid!
+2026-12-26T20:46:17.8562782Z Root directory input is valid!
+2026-12-26T20:46:17.8593052Z ##[warning]Retention days cannot be greater than the maximum allowed retention set within the repository. Using 7 instead.
+2026-12-26T20:46:18.2105309Z Uploading artifact: grow-r03-identity-d01e6c3550874e61c59ec425b141861d3ae98378.zip
+2026-12-26T20:46:18.2136271Z Beginning upload of artifact content to blob storage
+2026-12-26T20:46:18.5544882Z Uploaded bytes 9999
+2026-12-26T20:46:18.6340142Z Finished uploading artifact content to blob storage!
+2026-12-26T20:46:18.6340886Z SHA256 digest of uploaded artifact is 25de35c03a252f223b4b74a1e6d7953aecb438f456f95a46f448717ad1a4c9db
+2026-12-26T20:46:18.6341586Z Finalizing artifact upload
+2026-12-26T20:46:19.1391909Z Artifact grow-r03-identity-d01e6c3550874e61c59ec425b141861d3ae98378 successfully finalized. Artifact ID 17934358341
+2026-12-26T20:46:19.1392922Z Artifact grow-r03-identity-d01e6c3550874e61c59ec425b141861d3ae98378 has been successfully uploaded! Final size is 9999 bytes. Artifact ID is 17934358341
+2026-12-26T20:46:19.1395157Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52006194072/artifacts/17934358341
+2026-12-26T20:46:19.1590569Z Post job cleanup.
+2026-12-26T20:46:19.2383309Z [command]/usr/bin/git version
+2026-12-26T20:46:19.2456077Z git version 2.56.1
+2026-12-26T20:46:19.2486816Z Temporarily overriding HOME='/home/runner/work/_temp/dd8d74ca-96c7-43a8-89cf-1a57f8eaf358' before making global git config changes
+2026-12-26T20:46:19.2488025Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T20:46:19.2491825Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T20:46:19.2528422Z Removing SSH command configuration
+2026-12-26T20:46:19.2533841Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T20:46:19.2570752Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T20:46:19.2852151Z Removing HTTP extra header
+2026-12-26T20:46:19.2857251Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T20:46:19.2896154Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T20:46:19.3170857Z Removing includeIf entries pointing to credentials config files
+2026-12-26T20:46:19.3177347Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T20:46:19.3224326Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T20:46:19.3596786Z Print service container logs: 0ffd30f9fe70408fa4138b782342bb78_postgres16_29a625
+2026-12-26T20:46:19.3600716Z ##[command]/usr/bin/docker logs --details 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613
+2026-12-26T20:46:19.3732508Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-26T20:46:19.3733196Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-26T20:46:19.3733725Z  This user must also own the server process.
+2026-12-26T20:46:19.3734052Z  
+2026-12-26T20:46:19.3734390Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-26T20:46:19.3735116Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-26T20:46:19.3735627Z  The default text search configuration will be set to "english".
+2026-12-26T20:46:19.3736006Z  
+2026-12-26T20:46:19.3736222Z  Data page checksums are disabled.
+2026-12-26T20:46:19.3736512Z  
+2026-12-26T20:46:19.3736921Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-26T20:46:19.3737374Z  creating subdirectories ... ok
+2026-12-26T20:46:19.3737732Z  selecting dynamic shared memory implementation ... posix
+2026-12-26T20:46:19.3738178Z  selecting default max_connections ... 100
+2026-12-26T20:46:19.3738523Z  selecting default shared_buffers ... 128MB
+2026-12-26T20:46:19.3738859Z  selecting default time zone ... Etc/UTC
+2026-12-26T20:46:19.3739201Z  creating configuration files ... ok
+2026-12-26T20:46:19.3739523Z  running bootstrap script ... ok
+2026-12-26T20:46:19.3739869Z  performing post-bootstrap initialization ... ok
+2026-12-26T20:46:19.3740229Z  syncing data to disk ... ok
+2026-12-26T20:46:19.3740514Z  
+2026-12-26T20:46:19.3740715Z  
+2026-12-26T20:46:19.3740987Z  Success. You can now start the database server using:
+2026-12-26T20:46:19.3741347Z  
+2026-12-26T20:46:19.3741627Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-26T20:46:19.3741974Z  
+2026-12-26T20:46:19.3742746Z  waiting for server to start....2026-12-26 20:45:26.678 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-26T20:46:19.3743850Z  2026-12-26 20:45:26.678 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-26T20:46:19.3744662Z  2026-12-26 20:45:26.683 UTC [51] LOG:  database system was shut down at 2026-12-26 20:45:26 UTC
+2026-12-26T20:46:19.3745294Z  2026-12-26 20:45:26.686 UTC [48] LOG:  database system is ready to accept connections
+2026-12-26T20:46:19.3745741Z   done
+2026-12-26T20:46:19.3745938Z  server started
+2026-12-26T20:46:19.3746141Z  CREATE DATABASE
+2026-12-26T20:46:19.3746348Z  
+2026-12-26T20:46:19.3746553Z  
+2026-12-26T20:46:19.3746876Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-26T20:46:19.3747276Z  
+2026-12-26T20:46:19.3747568Z  2026-12-26 20:45:26.859 UTC [48] LOG:  received fast shutdown request
+2026-12-26T20:46:19.3748170Z  waiting for server to shut down....2026-12-26 20:45:26.859 UTC [48] LOG:  aborting any active transactions
+2026-12-26T20:46:19.3748962Z  2026-12-26 20:45:26.861 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-26T20:46:19.3749808Z  2026-12-26 20:45:26.862 UTC [49] LOG:  shutting down
+2026-12-26T20:46:19.3750193Z  2026-12-26 20:45:26.862 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-26T20:46:19.3751268Z  2026-12-26 20:45:26.949 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.082 s, sync=0.005 s, total=0.088 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943088, redo lsn=0/1943088
+2026-12-26T20:46:19.3752319Z  2026-12-26 20:45:26.956 UTC [48] LOG:  database system is shut down
+2026-12-26T20:46:19.3752717Z   done
+2026-12-26T20:46:19.3752943Z  server stopped
+2026-12-26T20:46:19.3753178Z  
+2026-12-26T20:46:19.3753711Z  PostgreSQL init process complete; ready for start up.
+2026-12-26T20:46:19.3754062Z  
+2026-12-26T20:46:19.3755383Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-26T20:46:19.3756528Z  2026-12-26 20:45:26.978 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-26T20:46:19.3757134Z  2026-12-26 20:45:26.978 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-26T20:46:19.3757500Z  2026-12-26 20:45:26.978 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-26T20:46:19.3757915Z  2026-12-26 20:45:26.979 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-26T20:46:19.3758341Z  2026-12-26 20:45:26.983 UTC [64] LOG:  database system was shut down at 2026-12-26 20:45:26 UTC
+2026-12-26T20:46:19.3758729Z  2026-12-26 20:45:26.988 UTC [1] LOG:  database system is ready to accept connections
+2026-12-26T20:46:19.3759121Z  2026-12-26 20:46:17.663 UTC [216] ERROR:  syntax error at or near "$" at character 99
+2026-12-26T20:46:19.3759666Z  2026-12-26 20:46:17.663 UTC [216] STATEMENT:  CREATE FUNCTION grow_private.prevent_dashboard_unrevocation() RETURNS trigger LANGUAGE plpgsql AS $
+2026-12-26T20:46:19.3760117Z  	BEGIN
+2026-12-26T20:46:19.3760399Z  	 IF OLD.revoked_at IS NOT NULL AND NEW.revoked_at IS DISTINCT FROM OLD.revoked_at THEN
+2026-12-26T20:46:19.3760827Z  	  RAISE EXCEPTION 'retired Grow session cannot be revived' USING ERRCODE='23514';
+2026-12-26T20:46:19.3761151Z  	 END IF;
+2026-12-26T20:46:19.3765467Z Stop and remove container: 0ffd30f9fe70408fa4138b782342bb78_postgres16_29a625
+2026-12-26T20:46:19.3769530Z ##[command]/usr/bin/docker rm --force 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613
+2026-12-26T20:46:20.6885264Z 970be53fd0867d08c88a0539c76571b518d4de3c687d73ffbbdc197545ee7613
+2026-12-26T20:46:20.6919118Z Remove container network: github_network_ae24bc8438a741768f3e9f58afcb8c19
+2026-12-26T20:46:20.6922507Z ##[command]/usr/bin/docker network rm github_network_ae24bc8438a741768f3e9f58afcb8c19
+2026-12-26T20:46:20.7818283Z github_network_ae24bc8438a741768f3e9f58afcb8c19
+2026-12-26T20:46:20.7896647Z Cleaning up orphan processes
+2026-12-26T20:46:20.8225408Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-go@v5, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

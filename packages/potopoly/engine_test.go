@@ -1,0 +1,41 @@
+package potopoly
+
+import (
+ "bufio"
+ "crypto/sha256"
+ "encoding/hex"
+ "encoding/json"
+ "os"
+ "testing"
+)
+
+func digestState(t *testing.T,s State)string{t.Helper();b,e:=json.Marshal(s);if e!=nil{t.Fatal(e)};var obj any;if e=json.Unmarshal(b,&obj);e!=nil{t.Fatal(e)};b,e=json.Marshal(obj);if e!=nil{t.Fatal(e)};h:=sha256.Sum256(b);return hex.EncodeToString(h[:])}
+func TestDefinitions(t *testing.T){
+ r:=Rules();if len(r.Board)!=40||r.Board[r.Start].Kind!="chill"||r.Board[r.Harvest].Kind!="harvest"||r.Board[r.Lockup].Kind!="lockup"{t.Fatal("board corners")}
+ kinds:=map[string]int{};seen:=map[int]bool{};for i,b:=range r.Board{if b.Index!=i{t.Fatal("position")};kinds[b.Kind]++;if b.ID>0{if seen[b.ID]{t.Fatal("duplicate deed")};seen[b.ID]=true}}
+ if len(seen)!=29||kinds["property"]!=23||kinds["network"]!=4||kinds["utility"]!=2{t.Fatal("board inventory")}
+ for i:=2;i<=6;i++{s,e:=New(i);if e!=nil||Validate(s)!=nil{t.Fatal("new state",i,e)}}
+ if _,e:=New(7);e==nil{t.Fatal("accepted invalid seat count")}
+}
+type traceRow struct {
+ Scenario string `json:"scenario"`
+ Count int `json:"count"`
+ Initial *State `json:"initial"`
+ Digest string `json:"digest"`
+ Command *Command `json:"command"`
+ Error string `json:"error"`
+}
+func TestJSGoParity(t *testing.T){
+ path:=os.Getenv("PT03_TRACE");if path==""{t.Fatal("PT03_TRACE must point to actual JS transition trace")}
+ f,e:=os.Open(path);if e!=nil{t.Fatal(e)};defer f.Close();sc:=bufio.NewScanner(f);sc.Buffer(make([]byte,65536),1024*1024)
+ var s State;name:="";accepted,rejected,scenarios,completed:=0,0,0,0
+ for sc.Scan(){var r traceRow;if e:=json.Unmarshal(sc.Bytes(),&r);e!=nil{t.Fatal(e)}
+  if r.Scenario!=""{name=r.Scenario;scenarios++;s,e=New(r.Count);if e!=nil{t.Fatal(e)};if r.Initial!=nil{s=*r.Initial};if e=Validate(s);e!=nil{t.Fatalf("%s invalid initial: %v",name,e)};if digestState(t,s)!=r.Digest{t.Fatalf("%s initial digest",name)};continue}
+  if r.Command==nil||name==""{t.Fatal("malformed trace")};before:=digestState(t,s);n,e:=Apply(s,*r.Command);if digestState(t,s)!=before{t.Fatal("Go input mutation")}
+  if r.Error!=""{rejected++;if e==nil||e.Error()!=r.Error||digestState(t,n)!=before{t.Fatalf("%s seq %d expected rejection %s got %v",name,s.Seq,r.Error,e)}}else{accepted++;if e!=nil{t.Fatalf("%s seq %d %s rejected: %v",name,s.Seq,r.Command.Kind,e)};if err:=Validate(n);err!=nil{t.Fatalf("%s seq %d invalid result: %v",name,n.Seq,err)};if n.Phase=="complete"&&s.Phase!="complete"&&len(name)>=6&&name[:6]=="match-"{completed++};s=n}
+  if got:=digestState(t,n);got!=r.Digest{t.Fatalf("%s seq %d %s mismatch: got %s expected %s",name,n.Seq,r.Command.Kind,got,r.Digest)}
+ }
+ if e:=sc.Err();e!=nil{t.Fatal(e)};if accepted<100||rejected<10||scenarios<20||completed<1{t.Fatalf("insufficient parity %d %d %d %d",accepted,rejected,scenarios,completed)}
+ summary:=map[string]any{"status":"PASS","accepted":accepted,"rejected":rejected,"scenarios":scenarios,"completedMatches":completed};t.Logf("%+v",summary)
+ if p:=os.Getenv("PT03_GO_SUMMARY");p!=""{b,_:=json.MarshalIndent(summary,"","  ");if e:=os.WriteFile(p,append(b,'\n'),0644);e!=nil{t.Fatal(e)}}
+}

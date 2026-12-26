@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–GROW-R03 closed; GROW-R04 and subsequent milestones proposed pending implementation authorization",
+  "scope_authorization": "GROW-R01–GROW-R03 closed; GROW-R04 assigned; subsequent milestones proposed pending implementation authorization",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -220,7 +220,54 @@
     {
       "id": "GROW-R04",
       "title": "Database architecture, migrations and isolation",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "qualified_sha": "82720902d7bfb0356d4df9da5e9e92a48640595e",
+      "qualification_run": 52011599475,
+      "qualified_on": "2026-12-26",
+      "startup_tests_and_subtests_passed": 7,
+      "postgres_integration_tests_and_subtests_passed": 11,
+      "migration_assertions_passed": 11,
+      "legacy_sql_suites_passed": 6,
+      "evidence_archive": "c3314ccd5ab27cfb2bfb8ac54f15467cec83b3ea",
+      "manifest_entries_verified": 36,
+      "release": "NO_GO",
+      "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_GROW_R16_REQUIRED",
+      "integration": "PENDING_EXACT_PR_SCOPE",
+      "evidence": {
+        "qualified_entries": 30,
+        "first_attempt_entries": 6,
+        "qualified_path": "qualification/82720902d7bfb0356d4df9da5e9e92a48640595e/grow-r04-database",
+        "first_attempt_path": "qualification/1c89e993b02a6e33cdc542a232838d8684709428/grow-r04-first-attempt"
+      },
+      "ci": {
+        "successful_run": 52011599475,
+        "failed_format_run": 52011001839,
+        "invalid_workflow_runs": [
+          52011301969,
+          52011336452,
+          52011445337
+        ],
+        "unwanted_broad_runs": [
+          52011303847,
+          52011303858,
+          52011339191,
+          52011339267
+        ],
+        "corrective_scope": "Dedicated branch and path trigger; broad Grow push exclusions; no repeated successful database gates",
+        "first_pr_scope_failure": {
+          "reason": "Incorrect manifest count in closeout verifier; no application jobs executed",
+          "runs": [
+            52012150858,
+            52012150821,
+            52012150844,
+            52012150607,
+            52012150692,
+            52012150915,
+            52012150815
+          ]
+        }
+      }
     },
     {
       "id": "GROW-R05",
@@ -342,7 +389,8 @@
         "GROW-R04",
         "GROW-R16"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "r04_disposition": "LOCAL_POSTGRESQL_QUALIFIED_INTEGRATION_PENDING; live provider provisioning and recovery remain GROW-R16"
     },
     {
       "id": "GROW-AUD-006",

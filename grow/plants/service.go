@@ -25,8 +25,8 @@ var ErrConflict = errors.New("plant revision conflict")
 
 type Plant struct {
 	TenantID, FacilityID, ZoneID, ID, Label, CultivarID, CreatedBy string
-	State                                                        Stage
-	Revision                                                     int64
+	State                                                          Stage
+	Revision                                                       int64
 }
 type Edge struct {
 	TenantID, ChildID, ParentID string

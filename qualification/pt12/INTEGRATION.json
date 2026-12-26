@@ -1,0 +1,36 @@
+{
+  "milestone": "PT-12",
+  "status": "qualified; closure effective on verified main merge",
+  "base": "2c6a3287412458ae10e22c0a0665337200e5943d",
+  "qualifiedSource": "e389aa828e44667bfa92d4d4529119a4d7fe1d73",
+  "archiveCommit": "e719101d8a1726443e5f5cabaee2e812c5376e88",
+  "run": 52000159470,
+  "job": 160778266036,
+  "workflowConclusion": "failure (artifact path only)",
+  "functionalQualification": "success",
+  "artifactCount": 0,
+  "archiveKind": "recovered from retained logs and exact repository source",
+  "originalArtifactRecovered": false,
+  "originalManifestDigestsAvailable": false,
+  "verification": {
+    "recoveredArchiveMembers": 10,
+    "exactSourceEntries": 22,
+    "total": 32,
+    "allMatched": true,
+    "runnerSourceChecks": 22,
+    "runnerSealChecks": 7,
+    "testsRepeated": 0,
+    "testGroups": 3,
+    "achievementRules": 15,
+    "browserClients": 3,
+    "browserWidths": [
+      1440,
+      390,
+      320
+    ],
+    "browserErrors": 0,
+    "externalRequests": 0
+  },
+  "correction": "PT-12 upload directory and manifest logging only; application blobs unchanged from qualified source",
+  "productionActivation": false
+}

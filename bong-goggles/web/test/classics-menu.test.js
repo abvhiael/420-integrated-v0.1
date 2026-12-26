@@ -163,11 +163,14 @@ test('Catalogue games use their own approved catalogue artwork without changing 
   "mahjong": "mahjong/mahjong-logo.png",
   "spades": "spades/spades-logo.png",
   "500": "500/500-logo.png",
+  "canasta": "canasta/canasta-logo.png",
+  "potopoly": "potopoly/potopoly-logo.png",
   "cross-country-chaos": "cross-country-chaos/cross-country-chaos-logo.png"
 };
  const tiles=renderGameCatalogue().match(/<article class="games-catalogue__tile">[\s\S]*?<\/article>/g);
  for(const game of ALL_CLASSICS){
-  const tile=tiles.find(x=>x.includes('href="/games/'+game.id+'" data-route="classic-game"'));
+  const link=game.id==='potopoly'?'href="/games/potopoly/"':'href="/games/'+game.id+'" data-route="classic-game"';
+  const tile=tiles.find(x=>x.includes(link));
   assert.ok(tile,game.id);
   const logos=[...tile.matchAll(/<img class="gf-catalogue-logo" src="([^"]+)"/g)].map(x=>x[1]);
   assert.deepEqual(logos,Object.hasOwn(expected,game.id)?['/assets/games/'+expected[game.id]]:[],game.id);

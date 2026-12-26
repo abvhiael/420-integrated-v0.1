@@ -1,0 +1,14 @@
+{
+  "source": "4579a2dc0c19e68db35440c90c1accf09dc733c5",
+  "run": 51894888826,
+  "artifact": 17890454105,
+  "result": "failure",
+  "preserved": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "failure": "shared catalogue regression: stale Potopoly route expectation",
+  "zipSha256": "3f3c084eef30917c19036c994e1ee1d1d4171abe4cf07f4ded5da85f110ff308",
+  "members": 3
+}

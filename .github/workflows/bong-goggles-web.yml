@@ -6,6 +6,7 @@ on:
     # The dedicated branch is not an integration or production deployment branch.
     branches-ignore:
       - 'implementation/pt-06-dice'
+      - 'implementation/pt-07-currency'
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"

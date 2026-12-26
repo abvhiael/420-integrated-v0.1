@@ -32,10 +32,14 @@ var insertColumns = map[string][]string{
 	"inventory_lots_v2": {"tenant_id", "lot_id", "facility_id", "zone_id", "kind", "unit", "label", "harvest_id", "created_by"},
 }
 var updateColumns = map[string][]string{
-	"facilities":         {"name", "revision"},
-	"rooms":              {"name", "revision"},
-	"zones":              {"name", "revision"},
-	"plants":             {"state", "revision"},
+	"facilities": {"name", "revision"},
+
+	"rooms": {"name", "revision"},
+
+	"zones": {"name", "revision"},
+
+	"plants": {"state", "revision"},
+
 	"dashboard_sessions": {"revoked_at"},
 }
 

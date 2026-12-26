@@ -28,7 +28,7 @@ export function endpoint(config,pageOrigin){
  try{
   const url=new URL(config.privateApiBaseUrl);
   if(url.protocol!=="https:"||url.username||url.password||url.search||url.hash||url.pathname!=="/")return null;
-  if(url.origin!==pageOrigin&&!config.crossOriginApproved)return null;
+  if(url.origin!==pageOrigin)return null;
   return url.origin;
  }catch{return null;}
 }
@@ -58,7 +58,7 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
  const origin=endpoint(config,pageOrigin);
  if(!origin)throw Error("Private API not configured");
  const request=async path=>{
-  const r=await fetcher(origin+path,{method:"GET",credentials:"include",mode:"cors",redirect:"error",cache:"no-store",
+  const r=await fetcher(origin+path,{method:"GET",credentials:"same-origin",mode:"same-origin",redirect:"error",cache:"no-store",
    headers:{Accept:"application/json"},signal:AbortSignal.timeout(10000)});
   if(!r.ok||!r.headers.get("content-type")?.toLowerCase().startsWith("application/json"))throw Error("Private API unavailable");
   const text=await r.text();
@@ -72,7 +72,7 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
   const section=path.slice(prefix.length), action=section+"."+payload.operation;
   if(!session.sections.includes(section)||!session.actions.includes(action)||!Object.hasOwn(ACTION_FIELDS,action)||
      Object.keys(payload).some(key=>key!=="operation"&&key!=="requestId"&&!ACTION_FIELDS[action].includes(key)))throw Error("Private action denied");
-  const response=await fetcher(origin+path,{method:"POST",credentials:"include",mode:"cors",redirect:"error",cache:"no-store",
+  const response=await fetcher(origin+path,{method:"POST",credentials:"same-origin",mode:"same-origin",redirect:"error",cache:"no-store",
    headers:{"Content-Type":"application/json","X-CSRF-Token":session.csrf,Accept:"text/csv, application/json"},
    body:JSON.stringify(payload),signal:AbortSignal.timeout(10000)});
   if(!response.ok)throw Error("Private action denied");
@@ -84,9 +84,24 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
   }
   throw Error("Unexpected action result");
  };
- const logout=async()=>fetcher(origin+"/v1/private/logout",{method:"POST",credentials:"include",
-  mode:"cors",redirect:"error",cache:"no-store",headers:{"X-CSRF-Token":session.csrf},
-  signal:AbortSignal.timeout(10000)});
+ const logout=async()=>{
+  let local=false, account=false;
+  try{
+   const result=await fetcher(origin+"/v1/private/logout",{method:"POST",credentials:"same-origin",
+    mode:"same-origin",redirect:"error",cache:"no-store",headers:{"X-CSRF-Token":session.csrf},
+    signal:AbortSignal.timeout(10000)});
+   local=result.status===204;
+  }catch{}
+  // Revoke the independent app account session even when local revocation
+  // cannot be confirmed. Never report successful revocation on error.
+  try{
+   const result=await fetcher(origin+"/420id-api/auth/logout",{method:"POST",credentials:"same-origin",
+    mode:"same-origin",redirect:"error",cache:"no-store",headers:{Accept:"application/json"},
+    signal:AbortSignal.timeout(10000)});
+   account=result.status===200&&result.headers.get("content-type")?.startsWith("application/json")&&(await result.json()).signedOut===true;
+  }catch{}
+  return {ok:local&&account,local,account};
+ };
  const read=async path=>{
   const prefix="/v1/private/dashboard/";
   if(typeof path!=="string"||!path.startsWith(prefix)||!session.sections.includes(path.slice(prefix.length)))throw Error("Private read denied");
@@ -99,12 +114,12 @@ export function boot(doc=globalThis.document,win=globalThis.window){
  const root=doc.getElementById("workspace"),status=doc.getElementById("workspace-status"),
  nav=doc.getElementById("workspace-nav"),heading=doc.getElementById("section-heading"),
  refresh=doc.getElementById("workspace-refresh"),logoutButton=doc.getElementById("workspace-logout"),
- loginButton=doc.getElementById("workspace-login");
+ loginButton=doc.getElementById("workspace-login"),accountLogin=doc.getElementById("workspace-account-login");
  if(!root||!status||!nav||!heading||!refresh)return;
- let api=null,selected="",generation=0;
+ let api=null,selected="",generation=0,signingOut=false,expiryTimer;
  const report=text=>{status.textContent=text;};
  function lock(text){
-  generation++;api=null;selected="";if(logoutButton)logoutButton.hidden=true;if(loginButton)loginButton.hidden=false;nav.replaceChildren();root.replaceChildren();heading.textContent="Private workspace";refresh.disabled=true;report(text);
+  generation++;clearTimeout(expiryTimer);api=null;selected="";if(logoutButton)logoutButton.hidden=true;if(loginButton)loginButton.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);if(accountLogin)accountLogin.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);nav.replaceChildren();root.replaceChildren();heading.textContent="Private workspace";refresh.disabled=true;report(text);
  }
 
  function forms(section){
@@ -148,7 +163,10 @@ export function boot(doc=globalThis.document,win=globalThis.window){
     }
     try{
      if(!data.requestId)throw Error("Secure request identifier unavailable");
-     const result=await api.post("/v1/private/action/"+section,data);
+     const instance=api, current=generation;
+     if(!instance)throw Error("Session unavailable");
+     const result=await instance.post("/v1/private/action/"+section,data);
+     if(current!==generation||api!==instance)return;
      if(result.csv){
       const blob=new Blob([result.csv],{type:"text/csv;charset=utf-8"});
       const href=URL.createObjectURL(blob);
@@ -170,7 +188,8 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   root.replaceChildren();heading.textContent=section[0].toUpperCase()+section.slice(1);report("Loading authorized records…");
   try{
    if(!api||!api.session.sections.includes(section))throw Error("Section not authorized");
-   const records=validatePage(await api.request("/v1/private/dashboard/"+encodeURIComponent(section)),section,api.session);
+   const instance=api;
+   const records=validatePage(await instance.request("/v1/private/dashboard/"+encodeURIComponent(section)),section,instance.session);
    if(current!==generation)return;
    if(!records.length){report("No records available for this section.");forms(section);return;}
    for(const record of records){
@@ -189,10 +208,15 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   }
  }
  async function connect(){
+  if(signingOut)return;
   lock("Checking private API and session…");
+  const current=generation;
   try{
    const instance=await fetchPrivate(win.GROW420_PRIVATE_CONFIG,win.location.origin);
-   api=instance;if(logoutButton)logoutButton.hidden=false;if(loginButton)loginButton.hidden=true;nav.replaceChildren();
+   if(current!==generation)return;
+   api=instance;
+   expiryTimer=setTimeout(()=>lock("Private session expired. Sign in again."),Math.max(0,Date.parse(api.session.expiresAt)-Date.now()));
+   if(logoutButton)logoutButton.hidden=false;if(loginButton)loginButton.hidden=true;if(accountLogin)accountLogin.hidden=true;nav.replaceChildren();
    for(const section of api.session.sections){
     const button=doc.createElement("button");button.type="button";button.textContent=section;
     button.addEventListener("click",()=>display(section));nav.append(button);
@@ -200,7 +224,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
    refresh.disabled=false;
    if(api.session.sections.length)await display(api.session.sections[0]);
    else report("Your account has no authorized dashboard sections.");
-  }catch{lock("Private workspace unavailable. No public directory identity grants access to cultivation data.");}
+  }catch{if(current===generation)lock("Private workspace unavailable. No public directory identity grants access to cultivation data.");}
  }
  refresh.addEventListener("click",()=>selected?display(selected):connect());
  if(loginButton)loginButton.addEventListener("click",async()=>{
@@ -208,17 +232,24 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   try{
    const origin=endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);
    if(!origin||origin!==win.location.origin)throw Error("Same-origin TLS required");
-   const result=await win.fetch(origin+"/v1/private/login",{method:"POST",credentials:"include",redirect:"error",cache:"no-store"});
+   const result=await win.fetch(origin+"/v1/private/login",{method:"POST",credentials:"same-origin",mode:"same-origin",redirect:"error",cache:"no-store"});
    if(!result.ok)throw Error("Certificate not approved");
    await connect();
-  }catch{lock("Certificate login unavailable. Enroll a verified identity with the operator.");}
+  }catch{lock("Private sign-in unavailable. Sign in with 420ID first and use your enrolled client certificate.");}
   finally{loginButton.disabled=false;}
  });
  if(logoutButton)logoutButton.addEventListener("click",async()=>{
-  const current=api;lock("Signing out…");
+  if(signingOut)return;
+  signingOut=true;const current=api;lock("Signing out…");
   try{if(!current)throw Error("No session");const response=await current.logout();
-   if(!response.ok)throw Error("Logout not confirmed");report("Signed out. Private session revoked.");
-  }catch{report("Private workspace locked; server-side session revocation could not be confirmed.");}
+   if(!response.ok)throw Error("Logout not confirmed");report("Signed out. Both Grow sessions revoked.");
+  }catch{report("Private workspace locked; one or both server-side revocations could not be confirmed.");}
+  finally{signingOut=false;}
+ });
+ win.addEventListener?.("pagehide",()=>lock("Private workspace locked."));
+ doc.addEventListener?.("visibilitychange",()=>{
+  if(doc.visibilityState==="hidden")lock("Private workspace locked.");
+  else void connect();
  });
  connect();
 }

@@ -8,12 +8,15 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"database/sql"
+	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"os"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -43,13 +46,46 @@ func integrationDB(t *testing.T) *sql.DB {
 	return db
 }
 
+var fixtureSubjects = map[string]string{
+	"ci-owner":    "11111111-1111-4111-8111-111111111111",
+	"ci-zone":     "22222222-2222-4222-8222-222222222222",
+	"ci-reviewer": "33333333-3333-4333-8333-333333333333",
+	"ci-other":    "44444444-4444-4444-8444-444444444444",
+}
+
+type fixtureAccountVerifier struct{}
+
+func fixtureAccountCookie(subject string) *http.Cookie {
+	digest := sha256.Sum256([]byte("grow-ci-app-cookie:" + subject))
+	return &http.Cookie{Name: accountCookie, Value: base64.RawURLEncoding.EncodeToString(digest[:])}
+}
+
+func (fixtureAccountVerifier) Current(_ context.Context, r *http.Request) (string, error) {
+	cookie, err := singleCookie(r, accountCookie)
+	if err == nil {
+		for subject, scoped := range fixtureSubjects {
+			if fixtureAccountCookie(subject).Value == cookie.Value {
+				return scoped, nil
+			}
+		}
+	}
+	return "", errors.New("invalid fixture account")
+}
+
+type fixtureCredentials struct {
+	tlsState *tls.ConnectionState
+	account  *http.Cookie
+}
+
+var fixtureSessions sync.Map
+
 func verifiedCertificateRequest(subject, tenant string) (*http.Request, []byte) {
 	raw := []byte("grow-ci-cert-" + strings.TrimPrefix(subject, "ci-"))
 	uri, _ := url.Parse("spiffe://420integrated.org/grow/tenants/" + tenant + "/subjects/" + subject)
-	cert := &x509.Certificate{Raw: raw, URIs: []*url.URL{uri}}
+	cert := &x509.Certificate{Raw: raw, URIs: []*url.URL{uri}, NotBefore: time.Now().Add(-time.Hour), NotAfter: time.Now().Add(time.Hour)}
 	r := httptest.NewRequest(http.MethodPost, "https://grow.example/v1/private/login", nil)
 	r.Header.Set("Origin", "https://grow.example")
-	r.TLS = &tls.ConnectionState{PeerCertificates: []*x509.Certificate{cert},
+	r.TLS = &tls.ConnectionState{Version: tls.VersionTLS13, PeerCertificates: []*x509.Certificate{cert},
 		VerifiedChains: [][]*x509.Certificate{{cert}}}
 	return r, raw
 }
@@ -68,7 +104,9 @@ func makeSession(t *testing.T, db *sql.DB, subject, tenant string) (*http.Cookie
 	if err != nil {
 		t.Fatal(err)
 	}
-	cookie, err := (SQLAuthenticator{DB: db}).Issue(req.Context(), tenant, subject, id, time.Now(), fp)
+	account := fixtureAccountCookie(subject)
+	req.AddCookie(account)
+	cookie, err := (SQLAuthenticator{DB: db, account: fixtureAccountVerifier{}}).Issue(req, id, time.Now())
 	if err != nil {
 		t.Fatalf("session issuance: %v", err)
 	}
@@ -76,9 +114,10 @@ func makeSession(t *testing.T, db *sql.DB, subject, tenant string) (*http.Cookie
 		t.Fatal("insecure dashboard session cookie")
 	}
 	mux := http.NewServeMux()
-	if err := MountPrivate(mux, db); err != nil {
+	if err := mountPrivate(mux, db, fixtureAccountVerifier{}); err != nil {
 		t.Fatal(err)
 	}
+	fixtureSessions.Store(cookie.Value, fixtureCredentials{tlsState: req.TLS, account: account})
 	return cookie, mux
 }
 func api(t *testing.T, mux *http.ServeMux, cookie *http.Cookie, method, path string, body any, csrf bool) *httptest.ResponseRecorder {
@@ -95,6 +134,11 @@ func api(t *testing.T, mux *http.ServeMux, cookie *http.Cookie, method, path str
 	}
 	req := httptest.NewRequest(method, "https://grow.example"+path, payload)
 	req.AddCookie(cookie)
+	if credentials, ok := fixtureSessions.Load(cookie.Value); ok {
+		identity := credentials.(fixtureCredentials)
+		req.TLS = identity.tlsState
+		req.AddCookie(identity.account)
+	}
 	if method == http.MethodPost {
 		req.Header.Set("Origin", "https://grow.example")
 		if csrf {

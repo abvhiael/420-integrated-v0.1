@@ -10,12 +10,14 @@ VALUES('aaaaaaaa-1111-4111-8111-111111111111','operator','OWNER','ACTIVE')
 ON CONFLICT(tenant_id,subject_id) DO NOTHING;
 INSERT INTO grow_private.dashboard_identities(tenant_id,subject_id,cert_fingerprint,enabled)
 VALUES('aaaaaaaa-1111-4111-8111-111111111111','operator',decode(repeat('cc',32),'hex'),true);
-INSERT INTO grow_private.dashboard_sessions(tenant_id,session_id,token_hash,subject_id,expires_at,identity_fingerprint)
-VALUES('aaaaaaaa-1111-4111-8111-111111111111','aaaaaaaa-0000-4000-8000-000000000301',decode(repeat('aa',32),'hex'),'operator',now()+interval '1 hour',decode(repeat('cc',32),'hex'));
+INSERT INTO grow_private.dashboard_account_bindings(tenant_id,subject_id,app_subject)
+VALUES('aaaaaaaa-1111-4111-8111-111111111111','operator','55555555-5555-4555-8555-555555555555');
+INSERT INTO grow_private.dashboard_sessions(tenant_id,session_id,token_hash,subject_id,expires_at,identity_fingerprint,account_subject,account_session_hash)
+VALUES('aaaaaaaa-1111-4111-8111-111111111111','aaaaaaaa-0000-4000-8000-000000000301',decode(repeat('aa',32),'hex'),'operator',now()+interval '1 hour',decode(repeat('cc',32),'hex'),'55555555-5555-4555-8555-555555555555',decode(repeat('ee',32),'hex'));
 DO $$ BEGIN
  BEGIN
-  INSERT INTO grow_private.dashboard_sessions(tenant_id,session_id,token_hash,subject_id,expires_at,identity_fingerprint)
-  VALUES('aaaaaaaa-1111-4111-8111-111111111111','aaaaaaaa-0000-4000-8000-000000000302',decode(repeat('bb',32),'hex'),'operator',now()+interval '2 days',decode(repeat('cc',32),'hex'));
+  INSERT INTO grow_private.dashboard_sessions(tenant_id,session_id,token_hash,subject_id,expires_at,identity_fingerprint,account_subject,account_session_hash)
+  VALUES('aaaaaaaa-1111-4111-8111-111111111111','aaaaaaaa-0000-4000-8000-000000000302',decode(repeat('bb',32),'hex'),'operator',now()+interval '2 days',decode(repeat('cc',32),'hex'),'55555555-5555-4555-8555-555555555555',decode(repeat('ee',32),'hex'));
   RAISE EXCEPTION 'unbounded dashboard session accepted';
  EXCEPTION WHEN check_violation THEN NULL;
  END;
@@ -24,7 +26,7 @@ UPDATE grow_private.dashboard_sessions SET revoked_at=now()
 WHERE tenant_id='aaaaaaaa-1111-4111-8111-111111111111'
 AND session_id='aaaaaaaa-0000-4000-8000-000000000301';
 DO $$ BEGIN
- IF (SELECT count(*) FROM grow_private.dashboard_sessions WHERE revoked_at IS NOT NULL)<>1 THEN
+ IF (SELECT count(*) FROM grow_private.dashboard_sessions WHERE session_id='aaaaaaaa-0000-4000-8000-000000000301' AND revoked_at IS NOT NULL)<>1 THEN
  RAISE EXCEPTION 'session revocation not durable';
  END IF;
 END $$;
@@ -94,6 +96,11 @@ VALUES
 ('aaaaaaaa-1111-4111-8111-111111111111','ci-zone',sha256(convert_to('grow-ci-cert-zone','UTF8'))),
 ('aaaaaaaa-1111-4111-8111-111111111111','ci-reviewer',sha256(convert_to('grow-ci-cert-reviewer','UTF8'))),
 ('bbbbbbbb-2222-4222-8222-222222222222','ci-other',sha256(convert_to('grow-ci-cert-other','UTF8')));
+INSERT INTO grow_private.dashboard_account_bindings(tenant_id,subject_id,app_subject) VALUES
+('aaaaaaaa-1111-4111-8111-111111111111','ci-owner','11111111-1111-4111-8111-111111111111'),
+('aaaaaaaa-1111-4111-8111-111111111111','ci-zone','22222222-2222-4222-8222-222222222222'),
+('aaaaaaaa-1111-4111-8111-111111111111','ci-reviewer','33333333-3333-4333-8333-333333333333'),
+('bbbbbbbb-2222-4222-8222-222222222222','ci-other','44444444-4444-4444-8444-444444444444');
 INSERT INTO grow_private.inventory_lots_v2
 (tenant_id,lot_id,facility_id,zone_id,kind,unit,label,created_by)
 VALUES('aaaaaaaa-1111-4111-8111-111111111111','aaaaaaaa-0000-4000-8000-000000000321',
@@ -122,3 +129,6 @@ COMMIT;
 -- V2-14: second facility for same tenant must not be enumerable by zone-scoped staff.
 INSERT INTO grow_private.facilities(tenant_id,facility_id,name)
 VALUES('aaaaaaaa-1111-4111-8111-111111111111','aaaaaaaa-3333-4333-8333-333333333334','Restricted other facility');
+
+-- The dashboard runtime may read identity enrollment but cannot create or change it.
+REVOKE INSERT ON grow_private.memberships, grow_private.dashboard_identities, grow_private.dashboard_account_bindings FROM grow_v2_test_runtime;

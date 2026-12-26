@@ -1,0 +1,234 @@
+name: GROW-R03 exact dual identity qualification
+# Corrected canonical Go formatting; first attempt ran no application tests.
+on:
+  push:
+    branches: ['implementation/grow-r03-identity-security']
+    paths: ['.github/workflows/420grow-r03-identity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: grow-r03-identity-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: growci
+          POSTGRES_PASSWORD: growci
+          POSTGRES_DB: growtest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U growci -d growtest"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      GROW_MIGRATION_DATABASE_URL: postgresql://growci:growci@127.0.0.1:5432/growtest
+      GROW_DASHBOARD_TEST_DSN: postgresql://grow_v2_dashboard_ci:ci-private-only@127.0.0.1:5432/growtest?sslmode=disable
+      GROW_420ID_TEST_DSN: postgresql://grow_r03_account:ci-account-only@127.0.0.1:5432/growaccounttest?sslmode=disable
+      GOTOOLCHAIN: local
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 50
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            /go.mod
+            /go.sum
+            /grow/
+            /scripts/grow-identity/
+            /scripts/grow-v2-migrate.py
+            /services/420id/app-gateway/
+            /services/420id/internal/browserorigin/
+          sparse-checkout-cone-mode: false
+      - name: Verify exact source and unchanged shared authority
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p /tmp/grow-r03-evidence
+          printf '%s\n' "$GITHUB_SHA" > /tmp/grow-r03-evidence/SOURCE
+          printf '%s\n' "$GITHUB_RUN_ID" > /tmp/grow-r03-evidence/RUN-ID
+          git rev-parse HEAD^{tree} > /tmp/grow-r03-evidence/TREE
+          git diff --exit-code 00d95a97c6ad55747a5a00b39631c641151876ef HEAD -- services/420id contracts config genesis wallet go.mod go.sum
+          git ls-tree -r HEAD -- grow scripts/grow-identity scripts/grow-v2-migrate.py services/420id/app-gateway services/420id/internal/browserorigin > /tmp/grow-r03-evidence/source-blobs.txt
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download successful unchanged Go qualification
+        uses: actions/download-artifact@v4
+        with:
+          name: grow-r03-identity-d01e6c3550874e61c59ec425b141861d3ae98378
+          run-id: 52006194072
+          github-token: ${{ github.token }}
+          path: /tmp/grow-r03-prior
+      - name: Verify and reuse unchanged Go qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code d01e6c3550874e61c59ec425b141861d3ae98378 HEAD -- '*.go' go.mod go.sum
+          cd /tmp/grow-r03-prior
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = d01e6c3550874e61c59ec425b141861d3ae98378
+          test "$(cat RUN-ID)" = 52006194072
+          python3 -c 'import json; c=json.load(open("test-counts.json"))["go-tests.jsonl"]; assert c["pass"] == 48 and c["fail"] == 0 and c["skip"] == 0 and all(p["result"] == "pass" for p in c["packages"])'
+          for f in go-tests.jsonl vet.log format.log go-version.txt; do cp "$f" /tmp/grow-r03-evidence/; done
+          printf '%s\n' 'Go qualification carried forward from run 52006194072, source d01e6c3550874e61c59ec425b141861d3ae98378; all Go blobs and module manifests unchanged.' > /tmp/grow-r03-evidence/retained-go-receipt.txt
+      - name: Upgrade real PostgreSQL from thirteen migrations and verify irreversible retirement
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/grow-r03-previous/scripts /tmp/grow-r03-previous/grow/storage/migrations
+          git show 00d95a97c6ad55747a5a00b39631c641151876ef:scripts/grow-v2-migrate.py > /tmp/grow-r03-previous/scripts/grow-v2-migrate.py
+          while read -r file; do git show "00d95a97c6ad55747a5a00b39631c641151876ef:$file" > "/tmp/grow-r03-previous/$file"; done < <(git ls-tree -r --name-only 00d95a97c6ad55747a5a00b39631c641151876ef grow/storage/migrations)
+          python3 /tmp/grow-r03-previous/scripts/grow-v2-migrate.py | tee /tmp/grow-r03-evidence/migrations-previous.log
+          psql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -f scripts/grow-identity/legacy.sql | tee /tmp/grow-r03-evidence/legacy-fixture.log
+          python3 scripts/grow-v2-migrate.py | tee /tmp/grow-r03-evidence/migrations-upgrade.log
+          python3 scripts/grow-v2-migrate.py | tee /tmp/grow-r03-evidence/migrations-replay.log
+          psql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -f scripts/grow-identity/verify-upgrade.sql | tee /tmp/grow-r03-evidence/upgrade-check.log
+          psql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -f scripts/grow-identity/fixture.sql | tee /tmp/grow-r03-evidence/grow-fixture.log
+          psql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -f grow/dashboard/qualify.sql | tee /tmp/grow-r03-evidence/dashboard-fixture.log
+          psql -X -v ON_ERROR_STOP=1 postgresql://growci:growci@127.0.0.1:5432/growaccounttest -f services/420id/app-gateway/schema.sql -f scripts/grow-identity/account-grants.sql | tee /tmp/grow-r03-evidence/account-fixture.log
+      - name: Qualify actual TLS, confidential gateway, SQL role and revocation matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -race -json -tags 'grow_integration grow_identity_integration' -count=1 -run '^(TestR02PrivateSQLAuthorityBoundary|TestMutualTLSIdentitySessionAndCertificateRevocation|TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation|TestR03RealGatewayTLSRoleAndRevocationMatrix)$' ./grow/dashboard | tee /tmp/grow-r03-evidence/integration.jsonl
+      - name: Qualify private browser transport and logout recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version | tee /tmp/grow-r03-evidence/node-version.txt
+          node --test grow/web/test/workspace.test.js grow/web/test/authority-r02.test.js | tee /tmp/grow-r03-evidence/browser.log
+          node grow/web/scripts/build.mjs | tee /tmp/grow-r03-evidence/build.log
+      - name: Hash original qualification evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/grow-r03-evidence
+          python3 - <<'PY'
+          import json,pathlib
+          report={}
+          for filename in ("go-tests.jsonl","integration.jsonl"):
+              p=pathlib.Path(filename)
+              if p.exists():
+                  rows=[json.loads(l) for l in p.read_text().splitlines()]
+                  report[filename]={k:sum(1 for x in rows if x.get("Action")==k and "Test" in x) for k in ("pass","fail","skip")}
+                  report[filename]["packages"]=[{"package":x.get("Package"),"result":x.get("Action")} for x in rows if "Test" not in x and x.get("Action") in ("pass","fail","skip")]
+          pathlib.Path("test-counts.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          PY
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: grow-r03-identity-${{ github.sha }}
+          path: /tmp/grow-r03-evidence/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: identity
+    if: always() && github.ref == 'refs/heads/implementation/grow-r03-identity-security'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+          persist-credentials: true
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            /qualification/${{ github.sha }}/
+            /qualification/d01e6c3550874e61c59ec425b141861d3ae98378/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: grow-r03-identity-${{ github.sha }}
+          path: /tmp/grow-r03-retain
+      - uses: actions/download-artifact@v4
+        with:
+          name: grow-r03-identity-d01e6c3550874e61c59ec425b141861d3ae98378
+          run-id: 52006194072
+          github-token: ${{ github.token }}
+          path: /tmp/grow-r03-prior
+      - name: Retain exact-source qualification and verify archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/grow-r03-retain
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = "$GITHUB_SHA"
+          if [ '${{ needs.identity.result }}' = success ]; then
+          python3 - <<'PY'
+          import json,pathlib
+          counts=json.load(open("test-counts.json"))
+          for f in ("go-tests.jsonl","integration.jsonl"):
+              assert counts[f]["pass"]>0 and counts[f]["fail"]==0 and counts[f]["skip"]==0
+          assert "# fail 0" in pathlib.Path("browser.log").read_text()
+          assert "R03 legacy session invalidation and irreversible revocation: PASS" in pathlib.Path("upgrade-check.log").read_text()
+          PY
+          fi
+          cd /tmp/grow-r03-prior
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE)" = d01e6c3550874e61c59ec425b141861d3ae98378
+          cd "$GITHUB_WORKSPACE"
+          prior="qualification/d01e6c3550874e61c59ec425b141861d3ae98378/grow-r03-identity-partial"
+          mkdir -p "$prior"
+          for src in /tmp/grow-r03-prior/*; do
+            target="$prior/$(basename "$src")"
+            if test -e "$target"; then cmp -s "$src" "$target"; else cp "$src" "$target"; fi
+            git add -f -- "$target"
+          done
+          dest="qualification/$GITHUB_SHA/grow-r03-identity"
+          if [ '${{ needs.identity.result }}' != success ]; then dest="$dest-partial"; fi
+          mkdir -p "$dest"
+          for src in /tmp/grow-r03-retain/*; do
+            target="$dest/$(basename "$src")"
+            if test -e "$target"; then
+              cmp -s "$src" "$target" || { echo "Archive conflict: $target"; exit 1; }
+            else
+              cp "$src" "$target"
+            fi
+            git add -f -- "$target"
+          done
+          if ! git diff --cached --quiet; then
+            git -c user.name=qualification-evidence -c user.email=qualification-evidence@users.noreply.github.com commit -m "[skip ci] [CF-Pages-Skip] GROW-R03 exact dual identity qualification"
+            git push origin HEAD:refs/heads/qualification-evidence
+          fi
+          archive="$(git rev-parse HEAD)"
+          git fetch origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor "$archive" FETCH_HEAD
+          while read -r digest name; do
+            name="${name#./}"
+            actual="$(git show "$archive:$dest/$name" | sha256sum | cut -d' ' -f1)"
+            test "$actual" = "$digest"
+            printf '%s  %s\n' "$actual" "$dest/$name"
+          done < /tmp/grow-r03-retain/SHA256SUMS
+          while read -r digest name; do
+            name="${name#./}"
+            actual="$(git show "$archive:$prior/$name" | sha256sum | cut -d' ' -f1)"
+            test "$actual" = "$digest"
+          done < /tmp/grow-r03-prior/SHA256SUMS
+          echo "GROW-R03_ARCHIVE=$archive"

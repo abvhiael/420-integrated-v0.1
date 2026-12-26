@@ -1,32 +1,43 @@
 package dashboard
 
 import (
+	"context"
 	"database/sql"
 	"errors"
 	"net/http"
 	"strings"
 	"time"
+
+	gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
 )
 
 // MountPrivate installs the private API in a dedicated mux. It cannot be enabled
 // without an explicitly supplied unprivileged PostgreSQL pool and server-side
 // authenticated session authority. This never mounts on anonymous 420Location.
-func MountPrivate(mux *http.ServeMux, db *sql.DB) error {
-	if mux == nil || db == nil {
+func MountPrivate(mux *http.ServeMux, db *sql.DB, account *gateway.Gateway) error {
+	if account == nil || account.App.ID != "420grow" || account.App.Origin != "https://grow.420integrated.org" {
+		return errors.New("Grow-specific confidential 420ID authority required")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+	defer cancel()
+	if err := VerifyIdentityPrivileges(ctx, db); err != nil {
+		return err
+	}
+	return mountPrivate(mux, db, account)
+}
+
+func mountPrivate(mux *http.ServeMux, db *sql.DB, account accountVerifier) error {
+	if mux == nil || db == nil || account == nil {
 		return errors.New("private API requires its database and router")
 	}
-	auth := SQLAuthenticator{DB: db}
+	auth := SQLAuthenticator{DB: db, account: account}
 	service := PrivateServer{
 		Login: func(w http.ResponseWriter, r *http.Request) error {
-			tenant, subject, fingerprint, err := (CertificateIdentity{DB: db}).Authenticate(r)
-			if err != nil {
-				return err
-			}
 			id, err := uuidV4()
 			if err != nil {
 				return err
 			}
-			cookie, err := auth.Issue(r.Context(), tenant, subject, id, time.Now().UTC(), fingerprint)
+			cookie, err := auth.Issue(r, id, time.Now().UTC())
 			if err != nil {
 				return err
 			}
@@ -36,7 +47,7 @@ func MountPrivate(mux *http.ServeMux, db *sql.DB) error {
 		Handler: Handler{Auth: auth, Reader: SQLReader{DB: db}},
 		Actions: SQLActions{DB: db},
 		Revoke: func(r *http.Request, session Session) error {
-			c, err := r.Cookie(CookieName)
+			c, err := singleCookie(r, CookieName)
 			if err != nil {
 				return err
 			}

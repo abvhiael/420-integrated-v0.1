@@ -74,7 +74,7 @@ VALUES($1::uuid,'ci-owner',$2,true)`, tenantA, fp[:])
 	}
 
 	mux := http.NewServeMux()
-	if err = MountPrivate(mux, db); err != nil {
+	if err = mountPrivate(mux, db, fixtureAccountVerifier{}); err != nil {
 		t.Fatal(err)
 	}
 	srv := httptest.NewUnstartedServer(mux)
@@ -94,6 +94,7 @@ VALUES($1::uuid,'ci-owner',$2,true)`, tenantA, fp[:])
 		t.Fatal(err)
 	}
 	request.Header.Set("Origin", srv.URL)
+	request.AddCookie(fixtureAccountCookie("ci-owner"))
 	resp, err := client.Do(request)
 	if err != nil {
 		t.Fatal(err)
@@ -109,6 +110,7 @@ VALUES($1::uuid,'ci-owner',$2,true)`, tenantA, fp[:])
 			return 0, e
 		}
 		r.AddCookie(cookie)
+		r.AddCookie(fixtureAccountCookie("ci-owner"))
 		response, e := client.Do(r)
 		if e != nil {
 			return 0, e
@@ -119,6 +121,11 @@ VALUES($1::uuid,'ci-owner',$2,true)`, tenantA, fp[:])
 	status, err := visit(client)
 	if err != nil || status != 200 {
 		t.Fatalf("mTLS session read %d %v", status, err)
+	}
+
+	// The same cookie and app account over ordinary TLS cannot impersonate the client certificate.
+	if status, err := visit(srv.Client()); err != nil || status != 401 {
+		t.Fatalf("stolen cookie accepted without client certificate: %d %v", status, err)
 	}
 
 	// Forged identity headers and a subject string alone are never accepted.

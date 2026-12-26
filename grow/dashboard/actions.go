@@ -115,6 +115,23 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 	if err != nil {
 		return ActionResult{}, err
 	}
+	// Consume the client request ID durably before any action. A lost response
+	// must be reconciled by reading state, never automatically replayed.
+	tx, err := a.DB.BeginTx(r.Context(), nil)
+	if err != nil {
+		return ActionResult{}, err
+	}
+	defer tx.Rollback()
+	if _, err = tx.ExecContext(r.Context(), "SELECT set_config('grow.tenant_id',$1,true)", session.TenantID); err != nil {
+		return ActionResult{}, err
+	}
+	if _, err = tx.ExecContext(r.Context(), `INSERT INTO grow_private.dashboard_action_requests
+(tenant_id,subject_id,request_id) VALUES($1::uuid,$2,$3::uuid)`, session.TenantID, session.SubjectID, in.RequestID); err != nil {
+		return ActionResult{}, errors.New("duplicate or unavailable request")
+	}
+	if err = tx.Commit(); err != nil {
+		return ActionResult{}, err
+	}
 	scope := security.Principal{SubjectID: session.SubjectID, Authenticated: true}
 	ctx := r.Context()
 	now := time.Now().UTC()

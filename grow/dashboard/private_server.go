@@ -33,11 +33,18 @@ func csrfToken(cookieValue string) string {
 	digest := sha256.Sum256([]byte("420grow-private-csrf-v1:" + cookieValue))
 	return hex.EncodeToString(digest[:])
 }
+func samePrivateOrigin(r *http.Request) bool {
+	return r.TLS != nil && r.Host != "" && len(r.Header.Values("Origin")) == 1 &&
+		r.Header.Get("Origin") == "https://"+r.Host &&
+		(len(r.Header.Values("Sec-Fetch-Site")) == 0 ||
+			len(r.Header.Values("Sec-Fetch-Site")) == 1 && r.Header.Get("Sec-Fetch-Site") == "same-origin")
+}
+
 func verifyCSRF(r *http.Request) bool {
-	if r.TLS == nil || r.Host == "" || r.Header.Get("Origin") != "https://"+r.Host {
+	if !samePrivateOrigin(r) || len(r.Header.Values("X-CSRF-Token")) != 1 {
 		return false
 	}
-	cookie, err := r.Cookie(CookieName)
+	cookie, err := singleCookie(r, CookieName)
 	if err != nil {
 		return false
 	}
@@ -89,7 +96,7 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	if r.URL.Path == "/v1/private/login" {
-		if r.Method != "POST" || r.TLS == nil || r.Header.Get("Origin") != "https://"+r.Host {
+		if r.Method != "POST" || !samePrivateOrigin(r) {
 			http.Error(w, "private login forbidden", http.StatusForbidden)
 			return
 		}
@@ -114,7 +121,7 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		session, err := s.Handler.Auth.Verify(r)
-		if err != nil || session.SubjectID == "" {
+		if err != nil || session.TenantID == "" || session.SubjectID == "" || !session.ExpiresAt.After(time.Now()) {
 			http.Error(w, "unauthorized", http.StatusUnauthorized)
 			return
 		}
@@ -223,7 +230,7 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "invalid session", 403)
 			return
 		}
-		cookie, err := r.Cookie(CookieName)
+		cookie, err := singleCookie(r, CookieName)
 		if err != nil {
 			http.Error(w, "unauthorized", 401)
 			return

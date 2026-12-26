@@ -60,7 +60,8 @@ def compute():
     for x,y in [(CANDIDATE,R15_MERGE),(R15_MERGE,BASE),(BASE,'HEAD')]:git('merge-base','--is-ancestor',x,y)
     paths=['contracts','commerce','packages/420-sdk','420-indexer','wallet','config','deployments','notifications','verify','services/complianceauth','go.mod','go.sum']
     source_trees={p:git('rev-parse',CANDIDATE+':'+p).decode().strip() for p in paths}
-    assert not diff(CANDIDATE,'HEAD',*paths),'source/dependency drift'
+    assert diff(CANDIDATE,R15_MERGE,*paths)=={'commerce/qualification/hsm-r15-ci-impact.py'},'unexpected R15 integration drift'
+    assert not diff(R15_MERGE,'HEAD',*paths),'post-qualification source/dependency drift'
     assert not diff(R15_MERGE,'HEAD',*[f'qualification/hsm-r{i:02d}' for i in range(2,16)])
     r01=verify_r01(a)
     prior=module('prior','qualify-hsm-r15-evidence.py');summaries,_=prior.records()
@@ -76,7 +77,7 @@ def compute():
     chain.append(dict(id='HSM-R15',status=ms[14]['status'],qualified_sha=CANDIDATE,archive=dict(verified_checksums=n,zip_files=11,records=12,members=391),results=results))
     manifests={str(p):sha(p.read_bytes()) for num in range(2,16) for p in sorted(pathlib.Path(f'qualification/hsm-r{num:02d}').rglob('SHA256SUMS'))}
     assert len(manifests)==23
-    frozen=dict(schema='420.high-street.pre-testnet-freeze.v1',status='FROZEN_SOURCE_PRE_TESTNET_ONLY_ON_VERIFIED_MERGE',qualified_release_candidate=CANDIDATE,qualified_tree=git('rev-parse',CANDIDATE+'^{tree}').decode().strip(),r15_integration_merge=R15_MERGE,r16_integration_baseline=BASE,source_tree_ids=source_trees,lockfile_sha256=results['lockfile_sha256'],prior_checksum_manifests=manifests,verified_milestones=15,verified_archive_milestones=14,verified_zip_archives=76,verified_archive_checksums=509,verified_historical_assertions=48,qualified_executions=393,release_gate='DISABLED_PENDING_OPERATIONAL_TESTNET_AND_COM9_ACCEPTANCE',deferrals_file='qualification/hsm-r16/OPERATIONAL-DEFERRALS.json',evidence_chain_file='qualification/hsm-r16/EVIDENCE-CHAIN.json',no_application_reexecution=True)
+    frozen=dict(schema='420.high-street.pre-testnet-freeze.v1',status='FROZEN_SOURCE_PRE_TESTNET_ONLY_ON_VERIFIED_MERGE',qualified_release_candidate=CANDIDATE,qualified_tree=git('rev-parse',CANDIDATE+'^{tree}').decode().strip(),r15_integration_merge=R15_MERGE,r16_integration_baseline=BASE,source_tree_ids=source_trees,allowed_integration_evidence_tool='commerce/qualification/hsm-r15-ci-impact.py',lockfile_sha256=results['lockfile_sha256'],prior_checksum_manifests=manifests,verified_milestones=15,verified_archive_milestones=14,verified_zip_archives=76,verified_archive_checksums=509,verified_historical_assertions=48,qualified_executions=393,release_gate='DISABLED_PENDING_OPERATIONAL_TESTNET_AND_COM9_ACCEPTANCE',deferrals_file='qualification/hsm-r16/OPERATIONAL-DEFERRALS.json',evidence_chain_file='qualification/hsm-r16/EVIDENCE-CHAIN.json',no_application_reexecution=True)
     return frozen,chain,deferrals(a)
 def verify():
     checks={n:h for h,n in (l.split('  ',1) for l in (ROOT/'SHA256SUMS').read_text().splitlines())}

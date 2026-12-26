@@ -74,7 +74,14 @@ on:
 permissions:
   contents: read
 jobs:
+  grow-r02-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/grow-r02-authority-isolation'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/420grow-r02-closeout-scope.yml
   scope:
+    if: always() && !cancelled() && (needs.grow-r02-scope.result == 'skipped' || (needs.grow-r02-scope.result == 'success' && needs.grow-r02-scope.outputs.isolated != 'true')) && ((true))
+    needs: [grow-r02-scope]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -104,8 +111,8 @@ jobs:
           python3 scripts/verify-grow-09.py
           python3 scripts/verify-grow-10.py
   canonical-definition:
-    needs: scope
-    if: needs.scope.outputs.runtime == 'true'
+    needs: [scope, grow-r02-scope]
+    if: always() && !cancelled() && (needs.grow-r02-scope.result == 'skipped' || (needs.grow-r02-scope.result == 'success' && needs.grow-r02-scope.outputs.isolated != 'true')) && (needs.scope.result == 'success' && (needs.scope.outputs.runtime == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

@@ -23,11 +23,11 @@ var migrationNames = []string{
 	"0008_harvest_plans", "0009_inventory_ledger", "0010_ai_assistance",
 	"0011_ecosystem_outbox", "0012_dashboard_sessions",
 	"0013_dashboard_certificates", "0014_dashboard_dual_identity", "0015_database_isolation",
-	"0016_tenant_administration", "0017_lifecycle_provenance",
+	"0016_tenant_administration", "0017_lifecycle_provenance", "0018_authenticated_observations",
 }
 
 var tablePattern = regexp.MustCompile(`(?i)CREATE TABLE (?:IF NOT EXISTS )?grow_private\.([a-z0-9_]+)`)
-var selectTables = []string{"schema_attestation", "tenants", "memberships", "facilities", "rooms", "zones", "plants", "cultivars", "plant_lineage", "plant_events", "observations", "equipment", "cultivation_events", "harvest_records", "inventory_lots_v2", "inventory_ledger_v2", "ai_recommendations", "ai_reviews", "integration_outbox", "dashboard_sessions", "dashboard_identities", "dashboard_account_bindings", "dashboard_action_requests"}
+var selectTables = []string{"schema_attestation", "tenants", "memberships", "facilities", "rooms", "zones", "plants", "cultivars", "plant_lineage", "plant_events", "observations", "sensor_registry", "equipment", "cultivation_events", "harvest_records", "inventory_lots_v2", "inventory_ledger_v2", "ai_recommendations", "ai_reviews", "integration_outbox", "dashboard_sessions", "dashboard_identities", "dashboard_account_bindings", "dashboard_action_requests"}
 var insertTables = []string{"facilities", "rooms", "zones", "harvest_records", "inventory_ledger_v2", "ai_reviews", "dashboard_sessions", "dashboard_action_requests"}
 var insertColumns = map[string][]string{
 	"inventory_lots_v2": {"tenant_id", "lot_id", "facility_id", "zone_id", "kind", "unit", "label", "harvest_id", "created_by"},
@@ -133,7 +133,7 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 		return errors.New("unsafe Grow migration readiness view grants")
 	}
 	var current, recorded string
-	err = tx.QueryRowContext(ctx, "SELECT fingerprint,grow_private.schema_snapshot() FROM grow_private.schema_attestation WHERE version=17").Scan(&recorded, &current)
+	err = tx.QueryRowContext(ctx, "SELECT fingerprint,grow_private.schema_snapshot() FROM grow_private.schema_attestation WHERE version=18").Scan(&recorded, &current)
 	if err != nil || recorded == "" || recorded != current {
 		return errors.New("Grow schema fingerprint mismatch")
 	}
@@ -204,7 +204,7 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 	// are available to the runtime.
 	err = tx.QueryRowContext(ctx, `SELECT coalesce(bool_and(
  p.proowner=n.nspowner AND NOT(o.rolsuper OR o.rolbypassrls OR o.rolcreaterole OR o.rolcreatedb OR o.rolreplication)
- AND has_function_privilege(current_user,p.oid,'EXECUTE')=(p.proname IN ('current_tenant','schema_snapshot','admin_change','plant_write','record_cultivation'))
+ AND has_function_privilege(current_user,p.oid,'EXECUTE')=(p.proname IN ('current_tenant','schema_snapshot','admin_change','plant_write','record_cultivation','sensor_change','record_signed_observation','record_manual_observation'))
  AND NOT EXISTS (SELECT 1 FROM aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE')),false)
  FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace JOIN pg_roles o ON o.oid=p.proowner
  WHERE n.nspname='grow_private'`).Scan(&safe)

@@ -149,3 +149,4 @@ jobs:
             done < "$directory/SHA256SUMS"
           done
           echo "GROW-R08_ARCHIVE=$archive"
+# Run only outstanding Chromium; preserve all successful backend and client qualification.

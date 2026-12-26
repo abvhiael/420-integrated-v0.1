@@ -1,0 +1,22 @@
+{
+  "run": 51876204400,
+  "artifact": 17882938665,
+  "source": "82ffcb1bedb7225ccc05471964e64dc758440247",
+  "result": "failure",
+  "sha256": "de734313d4d6e9b3abeb449ac432e369f6966d27d8414319a8b19e300fddc840",
+  "bytes": 88643,
+  "gitBlob": "f1adff7a22487ce1285c14608d93964fe953a349",
+  "members": [
+    "PRIOR-PACKAGE.sha256",
+    "RUN-ID",
+    "SCOPE.json",
+    "SHA256SUMS",
+    "SOURCE-SHA"
+  ],
+  "checksums": {
+    "PRIOR-PACKAGE.sha256": "3823f9ca4641efaaf7b56d57c89c590afeb5bcb6be35881b0d476ed4f1d3fd49",
+    "RUN-ID": "71c974d69e57bae88fa337556f2417e3f7e0df2730982e69e7a977eadda1de48",
+    "SCOPE.json": "f01f2332bafa7728a674a23a574203eaa3ddd718181a0bde27da386eb67bda17",
+    "SOURCE-SHA": "d328f96ac422df21c11c387cc411f78b32e1c92c193cacd399925df0abb5346f"
+  }
+}

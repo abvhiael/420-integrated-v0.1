@@ -4,7 +4,7 @@
   "boardBlob": "576a8820012516eb53a68afb7bb47513ae6775f7",
   "boardSize": 1254,
   "minPlayers": 2,
-  "maxPlayers": 6,
+  "maxPlayers":8,
   "start": 0,
   "harvest": 20,
   "lockup": 30,

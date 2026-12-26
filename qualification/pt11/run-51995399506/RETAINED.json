@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "retainedBackendRun": 51982453614,
+  "archiveChecksums": 7,
+  "sourceChecksums": 22,
+  "failedBrowserArchiveChecksums": 18,
+  "backendTestsRepeated": 0,
+  "changes": [
+    ".github/workflows/pt11-browser.yml",
+    "bong-goggles/web/core/potopoly-online.js",
+    "bong-goggles/web/scripts/qualify-pt11-browser.mjs"
+  ]
+}

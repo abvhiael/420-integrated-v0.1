@@ -1,0 +1,187 @@
+name: PT-11 Potopoly authenticated multi-client Chromium qualification
+on:
+  push:
+    branches: [implementation/pt-11-multiplayer]
+    paths: ['.github/workflows/pt11-browser.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt11-browser
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 16
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify retained backend evidence and browser-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt11"
+          git rev-parse HEAD > "$RUNNER_TEMP/pt11/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY' | tee "$RUNNER_TEMP/pt11/RETAINED.json"
+          import hashlib,json,subprocess
+          from pathlib import Path
+          prior=Path('qualification/pt11/run-51982453614')
+          src='1f44474af8c403e7c1a9ce2a0fa91d5c9eb19007'
+          receipt=json.loads((prior/'RECEIPT.json').read_text())
+          assert receipt['source']==src and receipt['qualificationResult']=='success'
+          def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          counts=[]
+          for manifest,prefix in [('SHA256SUMS',prior),('SOURCE-CHECKSUMS',Path('.'))]:
+              n=0
+              for line in (prior/manifest).read_text().splitlines():
+                  expected,name=line.split()
+                  if manifest=='SOURCE-CHECKSUMS' and name=='bong-goggles/web/core/potopoly-online.js':
+                      assert hashlib.sha256(subprocess.check_output(['git','show',src+':'+name])).hexdigest()==expected,name
+                  else: assert digest(prefix/name)==expected,name
+                  n+=1
+              counts.append(n)
+          assert counts==[7,22],counts
+          failed=Path('qualification/pt11/run-51983923166')
+          failedReceipt=json.loads((failed/'RECEIPT.json').read_text())
+          assert failedReceipt['source']=='bdd12030eeee65bb57756554913b706ed31ad81d' and failedReceipt['qualificationResult']=='failure'
+          failedCount=0
+          for line in (failed/'SHA256SUMS').read_text().splitlines():
+              expected,name=line.split()
+              assert digest(failed/name)==expected,name
+              failedCount+=1
+          assert failedCount==6
+          second=Path('qualification/pt11/run-51985134279')
+          assert json.loads((second/'RECEIPT.json').read_text())['source']=='510722f459d4c033e46c2210b0631429458b52da'
+          secondCount=0
+          for line in (second/'SHA256SUMS').read_text().splitlines():
+              expected,name=line.split()
+              assert digest(second/name)==expected,name
+              secondCount+=1
+          assert secondCount==6
+          third=Path('qualification/pt11/run-51986520022')
+          assert json.loads((third/'RECEIPT.json').read_text())['source']=='79f7bd7c165fa1da19349c1dcc5f0d3ea45832f0'
+          thirdCount=0
+          for line in (third/'SHA256SUMS').read_text().splitlines():
+              expected,name=line.split()
+              assert digest(third/name)==expected,name
+              thirdCount+=1
+          assert thirdCount==6
+          changes=set(subprocess.check_output(['git','diff','--name-only','cbd120d806f3f7fbc16cb9c9b8132363185d8052','HEAD'],text=True).splitlines())
+          assert changes=={'.github/workflows/pt11-browser.yml','bong-goggles/web/core/potopoly-online.js','bong-goggles/web/scripts/qualify-pt11-browser.mjs'},changes
+          assert 'n.selectedIndex=-1' in Path('bong-goggles/web/core/potopoly-online.js').read_text()
+          print(json.dumps({'status':'PASS','retainedBackendRun':51982453614,'archiveChecksums':7,'sourceChecksums':22,'failedBrowserArchiveChecksums':failedCount+secondCount+thirdCount,'backendTestsRepeated':0,'changes':sorted(changes)},indent=2))
+          PY
+          node --check bong-goggles/web/core/potopoly-online.js
+          node --check bong-goggles/web/scripts/qualify-pt11-browser.mjs
+          sha256sum .github/workflows/pt11-browser.yml services/bong-goggles-account-social/potopoly_browser_test.go bong-goggles/web/scripts/qualify-pt11-browser.mjs bong-goggles/web/core/potopoly-online.{js,html} bong-goggles/web/core/potopoly-{engine.js,rules.json,table.css,art.js} bong-goggles/web/scripts/build.mjs bong-goggles/web/_headers > "$RUNNER_TEMP/pt11/SOURCE-CHECKSUMS"
+      - name: Install Chromium only
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Actual authenticated multi-client Chromium
+        shell: bash
+        env:
+          ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+        run: |
+          set -euo pipefail
+          PT11_EVIDENCE="$RUNNER_TEMP/pt11" go test -timeout=8m -tags account420_integration -count=1 -v -run '^TestPT11ChromiumMultiClient$' ./services/bong-goggles-account-social 2>&1 | tee "$RUNNER_TEMP/pt11/browser.log"
+          sha256sum -c "$RUNNER_TEMP/pt11/SOURCE-CHECKSUMS"
+      - name: Seal evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/pt11"
+          cd "$RUNNER_TEMP/pt11"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: pt11-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/pt11/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/pt11
+          sparse-checkout-cone-mode: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt11-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/pt11-readback
+      - name: Permanently archive and verify qualification evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-11-multiplayer
+          src="$RUNNER_TEMP/pt11-readback"
+          dest="qualification/pt11/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-11 archive qualification run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt11-permanent"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt11-permanent"
+          (cd "$RUNNER_TEMP/pt11-permanent/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          printf 'PT-11 permanent readback: %s\n' "$archived"

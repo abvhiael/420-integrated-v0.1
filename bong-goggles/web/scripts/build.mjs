@@ -186,6 +186,8 @@ for(const dir of ['games/potopoly','games/potopoly/table']){
  await mkdir(resolve(out,dir),{recursive:true});
  await cp(resolve(root,'core/potopoly-table.html'),resolve(out,dir,'index.html'));
 }
+await mkdir(resolve(out,'games/potopoly/online'),{recursive:true});
+await cp(resolve(root,'core/potopoly-online.html'),resolve(out,'games/potopoly/online/index.html'));
 // Dedicated wallet-free shell and route-scoped offline cache. Version the cache with the actual published sources.
 const spLocalDir=resolve(out,'games/spades/play');
 await mkdir(spLocalDir,{recursive:true});

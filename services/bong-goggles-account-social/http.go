@@ -25,6 +25,7 @@ type Handler struct{
  Sessions *ClassicSessions
  Mahjong *MahjongMatches
  Spades *SpadesMatches
+ Potopoly *PotopolyService
  EcosystemSharesEnabled bool
  ClassicCommunicationsEnabled bool
  classicMatchSocialEnabled bool
@@ -254,6 +255,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
  // consume the generic social-write budget used by posts, chats or moves.
  rateKey:=r.URL.Path
  if strings.HasPrefix(rateKey,"/v1/mahjong-matches/"){rateKey="mahjong-command"}
+ if rateKey=="/v1/potopoly-rooms"||strings.HasPrefix(rateKey,"/v1/potopoly-rooms/"){rateKey="potopoly-command";if r.Method=="GET"&&!h.rate(ctx,"potopoly-read",viewer,180){deny(w,429);return}}
  if rateKey=="/v1/spades-matches"||strings.HasPrefix(rateKey,"/v1/spades-matches/"){
   rateKey="spades-command"
   if r.Method=="GET"{
@@ -278,6 +280,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter,r *http.Request){
 func (h *Handler) api(ctx context.Context,w http.ResponseWriter,r *http.Request,viewer string){
  path:=r.URL.Path
  if path=="/v1/ecosystem-shares"{h.achievementShareCommand(ctx,w,r,viewer);return}
+ if path=="/v1/potopoly-rooms"||strings.HasPrefix(path,"/v1/potopoly-rooms/"){h.potopolyHTTP(ctx,w,r,viewer);return}
  if path=="/v1/spades-matches"||strings.HasPrefix(path,"/v1/spades-matches/"){h.spadesHTTP(ctx,w,r,viewer);return}
  if path=="/v1/mahjong-matches"||strings.HasPrefix(path,"/v1/mahjong-matches/"){h.mahjongHTTP(ctx,w,r,viewer);return}
  if path=="/v1/classic-sessions"||strings.HasPrefix(path,"/v1/classic-sessions/"){

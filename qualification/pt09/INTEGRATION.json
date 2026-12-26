@@ -1,0 +1,35 @@
+{
+  "milestone": "PT-09",
+  "status": "qualified; closure effective on main merge",
+  "base": "58a5343fa088e74c7e3711000478352c2c19a17a",
+  "qualifiedSource": "e87fcf8f9081b4cf3cc9025a9b381710b89a9cb1",
+  "archiveHead": "4bdf5db5c76ceab9ea8b20fe52a8b8238986812c",
+  "run": 51910331195,
+  "artifact": 17896903884,
+  "artifactDigest": "6605019be58656208c6baf2ae3bbc3d25237ee0b30b74fab16588ce4902ce85f",
+  "verification": {
+    "independentArchiveChecksums": 8,
+    "independentSourceChecksums": 15,
+    "allMatched": true,
+    "remoteReadback": "pass"
+  },
+  "qualification": {
+    "automatedGroups": 4,
+    "matches": 18,
+    "commands": 10519,
+    "maxAuction": 19,
+    "maxRound": 25,
+    "longestMatch": 1079,
+    "stalledMatches": 0,
+    "wins": {
+      "Easy": 10,
+      "Medium": 3,
+      "Hard": 5
+    },
+    "strengthOrderingEstablished": false
+  },
+  "priorAuthoritiesUnchanged": true,
+  "scope": "reusable local computer controller; not live tabletop activation",
+  "applicationRerun": false,
+  "productionDeployment": false
+}

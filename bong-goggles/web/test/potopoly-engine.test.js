@@ -2,26 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {writeFileSync} from 'node:fs';
-import {RULES,BOARD,CARDS,newGame,applyCommand,rentDue,shuffleDecks,restoreGame,validateCardState} from '../core/potopoly-engine.js';
+import {RULES,BOARD,CARDS,newGame,applyCommand,rentDue,shuffleDecks,restoreGame,validateCardState,validateLedger,denominations,DENOMINATIONS} from '../core/potopoly-engine.js';
 
-const trace=[],counts={accepted:0,rejected:0,scenarios:0,completedMatches:0,cards:0};
+const trace=[],counts={accepted:0,rejected:0,scenarios:0,completedMatches:0,cards:0,ledgerEntries:0,contributions:0,collections:0,writeOffs:0};
 const canonical=x=>Array.isArray(x)?'['+x.map(canonical).join(',')+']':x!==null&&typeof x==='object'?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}':JSON.stringify(x);
 const digest=s=>createHash('sha256').update(canonical(s)).digest('hex');
 const idx=id=>BOARD.find(b=>b.id===id).index;
 const own=(s,i,...ids)=>{for(const id of ids)s.assets[idx(id)].owner=i;};
 const stateCheck=s=>{
- assert.equal(validateCardState(s),true);
+ assert.equal(validateCardState(s),true);assert.equal(validateLedger(s),true);
  assert.ok(s.players.every(p=>Number.isSafeInteger(p.cash)&&p.cash>=0&&p.position>=0&&p.position<40&&(!p.locked||p.position===RULES.lockup)));
  assert.ok(s.pot>=0&&Number.isSafeInteger(s.pot));assert.ok(s.players[s.turn]&&!s.players[s.turn].bankrupt);
  for(const b of BOARD){const a=s.assets[b.index];assert.ok(a.owner>=-1&&a.owner<s.players.length);if(a.owner===-1)assert.ok(!a.mortgaged&&a.level===0);else{assert.ok(b.id>0&&!s.players[a.owner].bankrupt);if(a.level){assert.ok(!a.mortgaged&&b.kind==='property');const group=BOARD.filter(x=>x.group===b.group);assert.ok(group.every(x=>s.assets[x.index].owner===a.owner&&!s.assets[x.index].mortgaged));assert.ok(Math.max(...group.map(x=>s.assets[x.index].level))-Math.min(...group.map(x=>s.assets[x.index].level))<=1);}}}
  if(s.phase==='complete'){assert.equal(s.players.filter(p=>!p.bankrupt).length,1);assert.equal(s.winner,s.turn);}else assert.equal(s.winner,-1);
 };
 function scenario(name,count=2,fixture=null,seed=0x4202026){
- let s=newGame(count,seed);if(fixture)fixture(s);stateCheck(s);
- trace.push({scenario:name,count,seed,initial:fixture?s:null,digest:digest(s)});counts.scenarios++;
- return {get s(){return s},do(kind,args={},expected=null){const c={seq:s.seq,actor:s.phase==='auction'?s.auction.actor:s.phase==='debt'?s.debt.from:s.turn,kind,...args};const before=digest(s);
+ let s=newGame(count,seed,name);if(fixture)fixture(s);stateCheck(s);
+ trace.push({scenario:name,count,seed,matchId:s.matchId,initial:fixture?s:null,digest:digest(s)});counts.scenarios++;
+ return {get s(){return s},do(kind,args={},expected=null){const c={matchId:s.matchId,seq:s.seq,actor:s.phase==='auction'?s.auction.actor:s.phase==='debt'?s.debt.from:s.turn,kind,...args};const before=digest(s);
   if(expected){assert.throws(()=>applyCommand(s,c),e=>e.message===expected,name+' '+kind);assert.equal(digest(s),before);counts.rejected++;trace.push({command:c,error:expected,digest:before});return s;}
-  const n=applyCommand(s,c);assert.equal(digest(s),before,name+' mutated input');assert.equal(n.seq,s.seq+1);stateCheck(n);s=n;counts.accepted++;trace.push({command:c,error:'',digest:digest(s)});return s;
+  const n=applyCommand(s,c);assert.equal(digest(s),before,name+' mutated input');assert.equal(n.seq,s.seq+1);stateCheck(n);assert.deepEqual(n.ledger.slice(0,s.ledger.length),s.ledger);for(const e of n.ledger.slice(s.ledger.length)){counts.ledgerEntries++;if(e.reason==='chill')counts.collections++;else counts.contributions++;if(e.writeOff>0)counts.writeOffs++;}s=n;counts.accepted++;trace.push({command:c,error:'',digest:digest(s)});return s;
  }};
 }
 test('PT-03.1–.3 canonical board, player state, dice and sequencing',()=>{
@@ -37,7 +37,7 @@ test('PT-03.1–.3 canonical board, player state, dice and sequencing',()=>{
 test('PT-03.4 corners, pot, crossing Harvest Day and card landing',()=>{
  const t=scenario('harvest-cross',2,s=>s.players[0].position=18);t.do('roll',{d1:1,d2:2});assert.equal(t.s.players[0].cash,1700);assert.equal(t.s.players[0].position,21);t.do('buy');assert.equal(t.s.players[0].cash,1640);
  const h=scenario('harvest-land',2,s=>s.players[0].position=17);h.do('roll',{d1:1,d2:2});assert.equal(h.s.players[0].position,20);assert.equal(h.s.players[0].cash,1700);
- const p=scenario('pot-payout',2,s=>{s.players[0].position=37;s.pot=550;});p.do('roll',{d1:1,d2:2});assert.equal(p.s.players[0].position,0);assert.equal(p.s.players[0].cash,2050);assert.equal(p.s.pot,0);
+ const p=scenario('pot-payout',2,s=>{s.players[0].position=37;seedPot(s,[150,200,200]);});p.do('roll',{d1:1,d2:2});assert.equal(p.s.players[0].position,0);assert.equal(p.s.players[0].cash,2050);assert.equal(p.s.pot,0);
  const w=scenario('wrap-no-harvest',2,s=>s.players[0].position=39);w.do('roll',{d1:1,d2:2});assert.equal(w.s.players[0].cash,1350);assert.equal(w.s.pot,150);
  const b=scenario('busted',2,s=>s.players[0].position=7);b.do('roll',{d1:1,d2:2});assert.equal(b.s.players[0].position,30);assert.equal(b.s.players[0].locked,true);assert.equal(b.s.extra,false);
  const v=scenario('visit-lockup',2,s=>s.players[0].position=27);v.do('roll',{d1:1,d2:2});assert.equal(v.s.players[0].position,30);assert.equal(v.s.players[0].locked,false);
@@ -96,7 +96,7 @@ test('PT-04 every individual card matches the original 64 effect specifications'
  assert.equal(CARDS.length,64);assert.equal(new Set(CARDS.map(c=>c.asset)).size,64);
  for(let id=1;id<=64;id++){
   const [effect,value]=expectedCards[id-1];
-  const t=scenario('card-'+id,3,s=>{cardFixture(s,id);s.pot=75;own(s,0,1,2,3);
+  const t=scenario('card-'+id,3,s=>{cardFixture(s,id);seedPot(s,[75]);own(s,0,1,2,3);
    s.assets[idx(1)].level=3;s.assets[idx(2)].level=3;s.assets[idx(3)].level=4;
   });
   const d=id<=32?0:1;const before=t.s.players.map(p=>p.cash);const oldPos=t.s.players[0].position;
@@ -120,6 +120,7 @@ test('PT-04 every individual card matches the original 64 effect specifications'
   if(effect==='lock'){assert.equal(p.position,30);assert.equal(p.locked,true);assert.equal(p.cash,before[0]);}
   if(effect==='skip'){assert.equal(p.skip,1);assert.equal(p.cash,before[0]);}
   if(effect==='extra'){assert.equal(s.cardExtra,1);assert.equal(p.cash,before[0]);}
+  if(effect==='pay'){assert.equal(last(s).reason,'high-risk');assert.equal(last(s).source,id);assert.equal(last(s).amount,value);}else if(effect==='tax'){assert.equal(last(s).reason,'tax');assert.equal(last(s).source,29);}else if(effect==='move'&&p.position===0){assert.equal(last(s).reason,'chill');assert.equal(last(s).amount,75);}else assert.equal(s.ledger.length,1);
   assert.deepEqual(restoreGame(JSON.parse(JSON.stringify(s))),s);counts.cards++;
  }
 });
@@ -136,14 +137,14 @@ test('PT-04 seeded shuffle, retained cards, release transfer and replay rejectio
  const h=scenario('held-card-bankruptcy',2,s=>{hold(s,5,0);cardFixture(s,33);s.players[0].cash=5;});h.do('draw-card');h.do('bankrupt');assert.equal(h.s.winner,1);assert.equal(h.s.releaseOwners[0],-1);assert.equal(h.s.decks[0].at(-1),5);
  const k=scenario('held-card-creditor-bankruptcy',3,s=>{hold(s,22,0);cardFixture(s,46);s.players[0].cash=5;});k.do('draw-card');k.do('bankrupt');assert.equal(k.s.releaseOwners[1],1);assert.equal(k.s.turn,1);assert.equal(k.s.payments.length,0);
  const bad=newGame(2);bad.decks[0][0]=bad.decks[0][1];assert.throws(()=>restoreGame(bad),/CARD_STATE/);
- const oldState=newGame(2);oldState.version=1;assert.throws(()=>restoreGame(oldState),/CARD_STATE/);
+ const oldState=newGame(2);oldState.version=2;assert.throws(()=>restoreGame(oldState),/CARD_STATE/);
 });
 test('PT-04 chained movement into purchase, auction, rent, taxes and Harvest',()=>{
  const u=scenario('move-utility-purchase',3,s=>cardFixture(s,48,11));u.do('draw-card');assert.equal(u.s.players[0].position,6);assert.equal(u.s.phase,'buy');u.do('auction');u.do('bid',{amount:10});u.do('pass');u.do('pass');assert.equal(u.s.assets[6].owner,0);
  const c=scenario('move-network-purchase',2,s=>cardFixture(s,26,34));c.do('draw-card');assert.equal(c.s.players[0].position,39);assert.equal(c.s.phase,'buy');c.do('buy');assert.equal(c.s.assets[39].owner,0);
  const t=scenario('backwards-harvest',3,s=>cardFixture(s,54,24));t.do('draw-card');assert.equal(t.s.players[0].position,20);assert.equal(t.s.players[0].cash,1500);
  const n=scenario('network-rent-after-move',3,s=>{cardFixture(s,13,16);own(s,1,7,15);});n.do('draw-card');assert.equal(n.s.players[0].position,28);assert.equal(n.s.players[0].cash,1650);assert.equal(n.s.players[1].cash,1550);
- const w=scenario('chill-with-crossing',2,s=>{cardFixture(s,10,16);s.pot=300;});w.do('draw-card');assert.equal(w.s.players[0].cash,2000);assert.equal(w.s.pot,0);
+ const w=scenario('chill-with-crossing',2,s=>{cardFixture(s,10,16);seedPot(s,[150,150]);});w.do('draw-card');assert.equal(w.s.players[0].cash,2000);assert.equal(w.s.pot,0);
  const debt=scenario('movement-tax-debt',2,s=>{cardFixture(s,62,24);s.players[0].cash=5;own(s,0,29);});debt.do('draw-card');assert.equal(debt.s.players[0].position,29);assert.equal(debt.s.debt.amount,200);debt.do('mortgage',{space:idx(29)});debt.do('settle');assert.equal(debt.s.pot,200);assert.equal(debt.s.players[0].cash,5);
  const rd=scenario('movement-rent-debt',2,s=>{cardFixture(s,44,24);s.players[0].cash=1;own(s,1,19,11);own(s,0,7);});rd.do('draw-card');assert.equal(rd.s.debt.from,0);assert.equal(rd.s.debt.to,1);assert.equal(rd.s.debt.amount,30);rd.do('mortgage',{space:idx(7)});rd.do('settle');assert.equal(rd.s.players[1].cash,1530);
 });
@@ -155,6 +156,49 @@ test('PT-04 recoverable card obligations, bankruptcy and turn control',()=>{
  const e=scenario('extra-turn-control',3,s=>{cardFixture(s,15);s.extra=true;s.streak=1;});e.do('draw-card');e.do('end');assert.equal(e.s.turn,0);assert.equal(e.s.cardExtra,1);e.do('roll',{d1:1,d2:2});e.do('buy');e.do('end');assert.equal(e.s.turn,0);assert.equal(e.s.cardExtra,0);assert.equal(e.s.streak,0);
  const skip=scenario('skip-next-turn',2,s=>cardFixture(s,39,24));skip.do('draw-card');skip.do('end');assert.equal(skip.s.turn,1);skip.do('roll',{d1:1,d2:2});skip.do('buy');skip.do('end');assert.equal(skip.s.turn,1);assert.equal(skip.s.players[0].skip,0);
  const zero=scenario('zero-development-penalty',2,s=>cardFixture(s,38));zero.do('draw-card');assert.equal(zero.s.pot,0);assert.equal(zero.s.phase,'end');
+});
+
+
+ // Preloaded pots in existing isolated fixtures represent already-posted historical
+ // entries, not a production setter. New live matches always start with zero.
+function seedPot(s,amounts){for(const amount of amounts){const reason=amount===75?'high-risk':amount===150?'licensing':'tax',source=amount===75?41:amount===150?2:17;const seq=++s.seq,bills=denominations(amount);s.pot+=amount;s.potBills=s.potBills.map((n,i)=>n+bills[i]);s.ledger.push({id:s.matchId+':'+seq+':'+reason+':'+source,seq,origin:seq,actor:0,reason,source,amount,due:amount,writeOff:0,balance:s.pot,bills,status:'paid'});}}
+const last=s=>s.ledger.at(-1);
+test('PT-05.1–.6 exact denomination and contribution ledger',()=>{
+ assert.deepEqual(DENOMINATIONS,[500,100,25,10,5,1]);assert.deepEqual(denominations(42),[0,0,1,1,1,2]);assert.deepEqual(denominations(550),[1,0,2,0,0,0]);
+ for(const n of [...Array.from({length:5001},(_,i)=>i),999999,Number.MAX_SAFE_INTEGER]){
+  const b=denominations(n);assert.ok(b.every(x=>Number.isSafeInteger(x)&&x>=0));assert.equal(b.reduce((sum,x,i)=>sum+x*DENOMINATIONS[i],0),n);
+ }
+ for(const n of [-1,0.5,Infinity,Number.MAX_SAFE_INTEGER+1])assert.throws(()=>denominations(n),/AMOUNT/);
+ assert.throws(()=>newGame(2,123,'../bad'),/MATCH/);
+ const t=scenario('ledger-licensing',3);const initial=t.s.seq;t.do('roll',{matchId:'another-match',d1:1,d2:1},'MATCH');t.do('roll',{d1:1,d2:1});
+ assert.equal(last(t.s).reason,'licensing');assert.equal(last(t.s).source,2);assert.equal(last(t.s).due,150);assert.equal(last(t.s).amount,150);assert.equal(last(t.s).actor,0);assert.equal(last(t.s).origin,1);assert.equal(last(t.s).seq,1);assert.deepEqual(t.s.potBills,[0,1,2,0,0,0]);
+ t.do('roll',{seq:initial,d1:1,d2:1},'STALE');t.do('roll',{d1:1,d2:1},'PHASE');assert.equal(t.s.ledger.length,1);
+ for(const [pos,source] of [[14,17],[26,29]]){const p=scenario('ledger-tax-'+source,2,s=>s.players[0].position=pos);p.do('roll',{d1:1,d2:2});assert.equal(last(p.s).reason,'tax');assert.equal(last(p.s).source,source);assert.equal(last(p.s).amount,200);}
+ const b=scenario('ledger-voluntary-bail',2,s=>{s.players[0].locked=true;s.players[0].position=30;});b.do('bail');assert.equal(last(b.s).reason,'bail');assert.equal(last(b.s).amount,50);b.do('bail',{},'PHASE');assert.equal(b.s.ledger.length,1);
+ const c=scenario('ledger-card-fixed',2,s=>cardFixture(s,33));c.do('draw-card');assert.equal(last(c.s).reason,'high-risk');assert.equal(last(c.s).source,33);assert.equal(last(c.s).amount,50);c.do('draw-card',{seq:0},'STALE');
+ const opp=scenario('ledger-opponent-excluded',3,s=>cardFixture(s,46));opp.do('draw-card');assert.equal(opp.s.ledger.length,0);assert.equal(opp.s.pot,0);
+ const zero=scenario('ledger-zero-development',2,s=>cardFixture(s,38));zero.do('draw-card');assert.equal(zero.s.ledger.length,0);
+});
+test('PT-05.7–.8 landing, exact inventory and atomic collection',()=>{
+ const t=scenario('ledger-bail-and-payout',2,s=>{seedPot(s,[150,200]);s.players[0].position=30;s.players[0].locked=true;s.players[0].attempts=2;});
+ const old=t.s.seq;t.do('roll',{d1:4,d2:6});assert.equal(t.s.players[0].position,0);assert.equal(t.s.players[0].cash,1850);assert.equal(t.s.pot,0);assert.deepEqual(t.s.potBills,[0,0,0,0,0,0]);
+ const entries=t.s.ledger.slice(-2);assert.equal(entries[0].reason,'bail');assert.equal(entries[0].amount,50);assert.equal(entries[1].reason,'chill');assert.equal(entries[1].amount,400);assert.equal(entries[0].seq,entries[1].seq);assert.notEqual(entries[0].id,entries[1].id);assert.deepEqual(entries[1].bills,[0,3,4,0,0,0]);
+ t.do('roll',{seq:old,d1:4,d2:6},'STALE');t.do('collect',{},'COMMAND');assert.equal(t.s.ledger.length,4);assert.deepEqual(restoreGame(JSON.parse(JSON.stringify(t.s))),t.s);
+ const p=scenario('ledger-pass-chill',2,s=>{seedPot(s,[150]);s.players[0].position=38;});p.do('roll',{d1:1,d2:2});assert.equal(p.s.players[0].position,1);assert.equal(p.s.pot,150);assert.equal(p.s.ledger.length,1);
+ const e=scenario('ledger-empty-landing',2,s=>s.players[0].position=37);e.do('roll',{d1:1,d2:2});assert.equal(last(e.s).reason,'chill');assert.equal(last(e.s).amount,0);assert.equal(e.s.players[0].cash,1500);
+ const g=scenario('ledger-card-chill',2,s=>{seedPot(s,[150,150]);cardFixture(s,10,16);});g.do('draw-card');assert.equal(last(g.s).amount,300);assert.deepEqual(last(g.s).bills,[0,2,4,0,0,0]);assert.equal(g.s.players[0].cash,2000);assert.equal(g.s.pot,0);
+});
+test('PT-05.9–.10 deferred settlement, actual cash write-off, persisted state and replay rejection',()=>{
+ const t=scenario('ledger-deferred-tax',3,s=>{s.players[0].cash=20;own(s,0,29);});t.do('roll',{d1:1,d2:1});assert.equal(t.s.ledger.length,0);assert.equal(t.s.debt.origin,1);assert.equal(t.s.debt.reason,'licensing');assert.equal(t.s.pot,0);
+ assert.deepEqual(restoreGame(JSON.parse(JSON.stringify(t.s))),t.s);t.do('settle',{},'FUNDS');t.do('mortgage',{space:idx(29)});const seq=t.s.seq;t.do('settle');assert.equal(last(t.s).origin,1);assert.equal(last(t.s).seq,seq+1);assert.equal(last(t.s).amount,150);assert.equal(t.s.players[0].cash,70);t.do('settle',{seq},'STALE');t.do('settle',{},'PHASE');
+ const b=scenario('ledger-partial-bankruptcy',3,s=>{s.players[0].cash=10;own(s,0,1);});b.do('roll',{d1:1,d2:1});b.do('bankrupt',{},'LIQUIDATE_FIRST');b.do('mortgage',{space:idx(1)});b.do('bankrupt');assert.equal(last(b.s).amount,40);assert.equal(last(b.s).due,150);assert.equal(last(b.s).writeOff,110);assert.equal(last(b.s).status,'bankrupt');assert.equal(b.s.pot,40);assert.equal(b.s.players[0].cash,0);
+ const z=scenario('ledger-zero-bankruptcy',2,s=>s.players[0].cash=0);z.do('roll',{d1:1,d2:1});z.do('bankrupt');assert.equal(last(z.s).amount,0);assert.equal(last(z.s).writeOff,150);assert.equal(z.s.pot,0);
+ const h=scenario('ledger-high-risk-debt',3,s=>{cardFixture(s,33);s.players[0].cash=4;own(s,0,7);});h.do('draw-card');assert.equal(h.s.ledger.length,0);assert.equal(h.s.debt.reason,'high-risk');assert.equal(h.s.debt.source,33);h.do('mortgage',{space:idx(7)});h.do('settle');assert.equal(last(h.s).origin,1);assert.equal(last(h.s).source,33);assert.equal(h.s.pot,50);
+ const j=scenario('ledger-bail-deferred',3,s=>{s.players[0].position=30;s.players[0].locked=true;s.players[0].attempts=2;s.players[0].cash=10;own(s,0,7);});j.do('roll',{d1:4,d2:6});assert.equal(j.s.debt.reason,'bail');assert.equal(j.s.ledger.length,0);j.do('mortgage',{space:idx(7)});j.do('settle');assert.deepEqual(j.s.ledger.map(e=>e.reason),['bail','chill']);assert.equal(j.s.ledger[0].origin,1);assert.equal(j.s.ledger[1].amount,50);assert.equal(j.s.players[0].cash,110);assert.equal(j.s.pot,0);
+ for(const tamper of [s=>s.pot++,s=>s.potBills[5]++,s=>s.ledger[0].balance++,s=>s.ledger[0].id+='x',s=>s.ledger.push({...s.ledger[0]}),s=>s.matchId='other',s=>s.ledger[0].source=29]){
+  const bad=JSON.parse(JSON.stringify(t.s));tamper(bad);assert.throws(()=>restoreGame(bad),/LEDGER/);
+ }
+ const pending=scenario('ledger-false-paid-debt',2,s=>{s.players[0].cash=0;});pending.do('roll',{d1:1,d2:1});const bad=JSON.parse(JSON.stringify(pending.s));bad.debt.origin=0;assert.throws(()=>restoreGame(bad),/LEDGER/);
 });
 
 function random(seed){return n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n;};}
@@ -190,4 +234,4 @@ test('PT-04 full-match replay with actual cards and invariant coverage',()=>{
  for(const [n,seed] of [[2,17],[4,197],[6,613]]){const t=scenario('match-'+n,n),rng=random(seed);let i=0;for(;i<12000&&t.s.phase!=='complete';i++)policy(t,rng);const done=t.s.phase==='complete';if(done)counts.completedMatches++;outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});}
  assert.equal(counts.completedMatches,3,'all three full-card matches must complete');console.log(JSON.stringify({outcomes,...counts}));
 });
-test.after(()=>{if(process.env.PT04_TRACE||process.env.PT03_TRACE)writeFileSync(process.env.PT04_TRACE||process.env.PT03_TRACE,trace.map(x=>JSON.stringify(x)).join('\n')+'\n');if(process.env.PT04_SUMMARY||process.env.PT03_SUMMARY)writeFileSync(process.env.PT04_SUMMARY||process.env.PT03_SUMMARY,JSON.stringify(counts,null,2)+'\n');});
+test.after(()=>{if(process.env.PT05_TRACE)writeFileSync(process.env.PT05_TRACE,trace.map(x=>JSON.stringify(x)).join('\n')+'\n');if(process.env.PT05_SUMMARY)writeFileSync(process.env.PT05_SUMMARY,JSON.stringify(counts,null,2)+'\n');});

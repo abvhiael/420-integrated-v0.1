@@ -196,7 +196,7 @@ func complete(s *State)bool{
 func end(s *State){
  if complete(s){return};p:=&s.Players[s.Turn]
  if !p.Bankrupt&&!p.Locked&&s.Extra{s.Extra=false;s.Phase="roll";return}
- if !p.Bankrupt&&!p.Locked&&s.CardExtra>0{s.CardExtra--;s.Extra=false;s.Streak=0;s.Dice=[2]int{};s.Round++;if p.Skip>0{p.Skip--;end(s)}else{s.Phase="roll"};return}
+ for !p.Bankrupt&&!p.Locked&&s.CardExtra>0{s.CardExtra--;s.Extra=false;s.Streak=0;s.Dice=[2]int{};s.Round++;if p.Skip>0{p.Skip--;continue};s.Phase="roll";return}
  s.CardExtra=0;for{s.Turn=next(s,s.Turn,nil);s.Round++;n:=&s.Players[s.Turn];if n.Skip==0{break};n.Skip--}
  s.Phase="roll";s.Extra=false;s.Streak=0;s.Dice=[2]int{}
 }
@@ -269,6 +269,7 @@ func Apply(previous State,c Command)(result State,err error){
 func Validate(s State)error{
  if s.Version!=rules.Version||!between(len(s.Players),rules.MinPlayers,rules.MaxPlayers)||len(s.Assets)!=len(rules.Board)||len(s.Auction.Passed)!=len(s.Players)||s.Seq<0||s.Round<1||s.Pot<0{return fmt.Errorf("invalid state shape")}
  if !seat(&s,s.Turn){return fmt.Errorf("invalid turn")}
+ switch s.Phase{case "roll","end","buy","auction","card","debt","complete":default:return fmt.Errorf("invalid phase")}
  for i,p:=range s.Players{if p.Cash<0||!between(p.Position,0,len(rules.Board)-1)||p.Attempts<0||p.Attempts>rules.MaxLockupAttempts||p.Locked&&p.Position!=rules.Lockup||p.Bankrupt&&(p.Cash!=0||p.Locked){return fmt.Errorf("invalid player %d",i)}}
  for k,a:=range s.Assets{b:=rules.Board[k];if a.Owner<Bank||a.Owner>=len(s.Players)||a.Owner>=0&&(!seat(&s,a.Owner)||b.ID==0)||a.Owner==Bank&&(a.Mortgaged||a.Level!=0)||!between(a.Level,0,rules.MaxDevelopment)||a.Level>0&&(!ownGroup(&s,a.Owner,k)||a.Mortgaged){return fmt.Errorf("invalid asset %d",k)}}
  if s.Phase=="complete"{if len(active(&s))!=1||s.Winner!=s.Turn{return fmt.Errorf("invalid winner")}}else if s.Winner!=-1||len(active(&s))<2{return fmt.Errorf("invalid active match")}

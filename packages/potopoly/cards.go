@@ -79,6 +79,10 @@ func validateCardState(s State)error{
  obligation:=func(p Payment)bool{return seat(&s,p.From)&&(p.To==Bank||p.To==Pot||seat(&s,p.To))&&p.From!=p.To&&between(p.Amount,1,1000000)}
  if s.Phase=="debt"{d:=s.Debt;if !obligation(Payment{From:d.From,To:d.To,Amount:d.Amount})||(d.Resume!="end"&&d.Resume!="cards")||!between(d.Move,0,12)||d.Resume=="cards"&&d.Move!=0||d.Resume=="end"&&d.From!=s.Turn{return invalid}}else if s.Debt.Amount!=0||s.Debt.From!=-1{return invalid}
  if len(s.Payments)>0&&(s.Phase!="debt"||s.Debt.Resume!="cards"){return invalid};for _,p:=range s.Payments{if !obligation(p){return invalid}}
+ if s.Phase=="debt"&&s.Debt.Resume=="cards"{
+  if !between(s.LastCard,1,64){return invalid};c:=cards[s.LastCard-1];q:=append([]Payment{{From:s.Debt.From,To:s.Debt.To,Amount:s.Debt.Amount}},s.Payments...)
+  if c.Effect=="collect-each"||c.Effect=="pay-each"{collect:=c.Effect=="collect-each";prev:=0;for _,p:=range q{other:=p.To;if collect{other=p.From};distance:=(other-s.Turn+len(s.Players))%len(s.Players);if collect&&p.To!=s.Turn||!collect&&p.From!=s.Turn||!seat(&s,other)||distance<=prev||p.Amount!=c.Amount{return invalid};prev=distance}} else if (c.Effect!="pay"&&c.Effect!="pay-development"&&c.Effect!="pay-property")||len(q)!=1||s.Debt.From!=s.Turn||s.Debt.To!=Pot||c.Effect=="pay"&&s.Debt.Amount!=c.Amount{return invalid}
+ }
  return nil
 }
 // Restore validates a serialized authoritative state. Authentication and storage

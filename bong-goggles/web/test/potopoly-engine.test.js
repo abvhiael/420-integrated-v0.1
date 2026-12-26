@@ -16,9 +16,9 @@ const stateCheck=s=>{
  for(const b of BOARD){const a=s.assets[b.index];assert.ok(a.owner>=-1&&a.owner<s.players.length);if(a.owner===-1)assert.ok(!a.mortgaged&&a.level===0);else{assert.ok(b.id>0&&!s.players[a.owner].bankrupt);if(a.level){assert.ok(!a.mortgaged&&b.kind==='property');const group=BOARD.filter(x=>x.group===b.group);assert.ok(group.every(x=>s.assets[x.index].owner===a.owner&&!s.assets[x.index].mortgaged));assert.ok(Math.max(...group.map(x=>s.assets[x.index].level))-Math.min(...group.map(x=>s.assets[x.index].level))<=1);}}}
  if(s.phase==='complete'){assert.equal(s.players.filter(p=>!p.bankrupt).length,1);assert.equal(s.winner,s.turn);}else assert.equal(s.winner,-1);
 };
-function scenario(name,count=2,fixture=null){
- let s=newGame(count);if(fixture)fixture(s);stateCheck(s);
- trace.push({scenario:name,count,initial:fixture?s:null,digest:digest(s)});counts.scenarios++;
+function scenario(name,count=2,fixture=null,seed=0x4202026){
+ let s=newGame(count,seed);if(fixture)fixture(s);stateCheck(s);
+ trace.push({scenario:name,count,seed,initial:fixture?s:null,digest:digest(s)});counts.scenarios++;
  return {get s(){return s},do(kind,args={},expected=null){const c={seq:s.seq,actor:s.phase==='auction'?s.auction.actor:s.phase==='debt'?s.debt.from:s.turn,kind,...args};const before=digest(s);
   if(expected){assert.throws(()=>applyCommand(s,c),e=>e.message===expected,name+' '+kind);assert.equal(digest(s),before);counts.rejected++;trace.push({command:c,error:expected,digest:before});return s;}
   const n=applyCommand(s,c);assert.equal(digest(s),before,name+' mutated input');assert.equal(n.seq,s.seq+1);stateCheck(n);s=n;counts.accepted++;trace.push({command:c,error:'',digest:digest(s)});return s;
@@ -125,6 +125,10 @@ test('PT-04 every individual card matches the original 64 effect specifications'
 });
 test('PT-04 seeded shuffle, retained cards, release transfer and replay rejection',()=>{
  const a=shuffleDecks(123),b=shuffleDecks(123),c=shuffleDecks(456);assert.deepEqual(a,b);assert.notDeepEqual(a,c);assert.throws(()=>newGame(2,0),/SEED/);assert.equal(new Set([...a[0],...a[1]]).size,64);
+ const seeded=scenario('alternate-seed-123',2,null,123);assert.deepEqual(seeded.s.decks,a);
+ const seeded2=scenario('alternate-seed-456',6,null,456);assert.deepEqual(seeded2.s.decks,c);
+ const d=scenario('deck-cycle-withheld-release',2,s=>{hold(s,5,0);hold(s,22,1);cardFixture(s,1);});
+ d.do('draw-card');assert.equal(d.s.decks[0].length,30);assert.equal(d.s.decks[0].at(-1),1);assert.ok(!d.s.decks[0].includes(5)&&!d.s.decks[0].includes(22));
  const t=scenario('release-trade-use',3,s=>{hold(s,5,0);hold(s,22,1);s.players[1].position=30;s.players[1].locked=true;});
  t.do('offer-trade',{other:1,giveCards:[22]},'TRADE_CARD');t.do('offer-trade',{other:1,giveCards:[5,5]},'TRADE_CARD');
  t.do('offer-trade',{other:1,giveCards:[5],takeCards:[22]});t.do('accept-trade',{actor:2},'ACTOR');t.do('accept-trade',{actor:1});assert.deepEqual(t.s.releaseOwners,[1,0]);t.do('roll',{d1:1,d2:2});t.do('buy');t.do('end');
@@ -147,7 +151,7 @@ test('PT-04 recoverable card obligations, bankruptcy and turn control',()=>{
  const p=scenario('penalty-debt',3,s=>{cardFixture(s,33);s.players[0].cash=10;own(s,0,7);});p.do('draw-card');assert.equal(p.s.debt.from,0);assert.equal(p.s.debt.to,-2);assert.equal(p.s.pot,0);assert.deepEqual(restoreGame(JSON.parse(JSON.stringify(p.s))),p.s);
  p.do('settle',{},'FUNDS');p.do('mortgage',{space:idx(7)});p.do('settle');assert.equal(p.s.pot,50);assert.equal(p.s.players[0].cash,60);assert.equal(p.s.lastCard,33);p.do('draw-card',{},'PHASE');
  const c=scenario('opponent-debt-queue',4,s=>{cardFixture(s,11);s.players[1].cash=5;s.players[2].cash=2;own(s,1,7);hold(s,5,2);});
- c.do('draw-card');assert.equal(c.s.turn,0);assert.equal(c.s.debt.from,1);assert.equal(c.s.payments.length,2);c.do('settle',{actor:0},'ACTOR');c.do('mortgage',{space:idx(7)});c.do('settle');assert.equal(c.s.debt.from,2);assert.equal(c.s.players[0].cash,1525);assert.deepEqual(restoreGame(JSON.parse(JSON.stringify(c.s))),c.s);c.do('bankrupt');assert.equal(c.s.players[2].bankrupt,true);assert.equal(c.s.releaseOwners[0],0);assert.equal(c.s.players[0].cash,1552);assert.equal(c.s.phase,'end');assert.equal(c.s.turn,0);c.do('end');assert.equal(c.s.turn,1);
+ c.do('draw-card');assert.equal(c.s.turn,0);assert.equal(c.s.debt.from,1);assert.equal(c.s.payments.length,2);c.do('settle',{actor:0},'ACTOR');c.do('mortgage',{space:idx(7)});c.do('settle');assert.equal(c.s.debt.from,2);assert.equal(c.s.players[0].cash,1525);assert.deepEqual(restoreGame(JSON.parse(JSON.stringify(c.s))),c.s);const corrupt=JSON.parse(JSON.stringify(c.s));corrupt.payments[0].amount=1;assert.throws(()=>restoreGame(corrupt),/CARD_STATE/);c.do('bankrupt');assert.equal(c.s.players[2].bankrupt,true);assert.equal(c.s.releaseOwners[0],0);assert.equal(c.s.players[0].cash,1552);assert.equal(c.s.phase,'end');assert.equal(c.s.turn,0);c.do('end');assert.equal(c.s.turn,1);
  const e=scenario('extra-turn-control',3,s=>{cardFixture(s,15);s.extra=true;s.streak=1;});e.do('draw-card');e.do('end');assert.equal(e.s.turn,0);assert.equal(e.s.cardExtra,1);e.do('roll',{d1:1,d2:2});e.do('buy');e.do('end');assert.equal(e.s.turn,0);assert.equal(e.s.cardExtra,0);assert.equal(e.s.streak,0);
  const skip=scenario('skip-next-turn',2,s=>cardFixture(s,39,24));skip.do('draw-card');skip.do('end');assert.equal(skip.s.turn,1);skip.do('roll',{d1:1,d2:2});skip.do('buy');skip.do('end');assert.equal(skip.s.turn,1);assert.equal(skip.s.players[0].skip,0);
  const zero=scenario('zero-development-penalty',2,s=>cardFixture(s,38));zero.do('draw-card');assert.equal(zero.s.pot,0);assert.equal(zero.s.phase,'end');

@@ -46,7 +46,7 @@ function advance(s,steps){const p=s.players[s.turn],old=p.position;for(let i=1;i
 function complete(s){const alive=active(s);if(alive.length!==1)return false;s.winner=alive[0];s.turn=alive[0];s.phase='complete';s.extra=false;s.cardExtra=0;s.streak=0;s.debt=emptyDebt();s.payments=[];s.deck='';return true;}
 function end(s){if(complete(s))return;const p=s.players[s.turn];
  if(!p.bankrupt&&!p.locked&&s.extra){s.extra=false;s.phase='roll';return;}
- if(!p.bankrupt&&!p.locked&&s.cardExtra>0){s.cardExtra--;s.extra=false;s.streak=0;s.dice=[0,0];s.round++;if(p.skip>0){p.skip--;end(s);}else s.phase='roll';return;}
+ while(!p.bankrupt&&!p.locked&&s.cardExtra>0){s.cardExtra--;s.extra=false;s.streak=0;s.dice=[0,0];s.round++;if(p.skip>0){p.skip--;continue;}s.phase='roll';return;}
  s.cardExtra=0;do{s.turn=next(s,s.turn);s.round++;const n=s.players[s.turn];if(!n.skip)break;n.skip--;}while(true);
  s.phase='roll';s.extra=false;s.streak=0;s.dice=[0,0];}
 function auctionStep(s){const a=s.auction,candidates=active(s).filter(i=>!a.passed[i]&&i!==a.high);
@@ -150,7 +150,7 @@ function drawCard(s){
 // Only authoritative persisted snapshots may be restored; this validates card/debt invariants,
 // not identity or authorization. The exact deck order, held cards and unpaid queue are durable.
 export function validateCardState(s){
- require(s.version===RULES.version&&Array.isArray(s.decks)&&s.decks.length===2&&Array.isArray(s.releaseOwners)&&s.releaseOwners.length===2&&Array.isArray(s.payments)&&s.payments.length<=5,'CARD_STATE');
+ require(s&&s.version===RULES.version&&Array.isArray(s.players)&&integer(s.players.length,RULES.minPlayers,RULES.maxPlayers)&&seat(s,s.turn)&&Array.isArray(s.decks)&&s.decks.length===2&&Array.isArray(s.releaseOwners)&&s.releaseOwners.length===2&&Array.isArray(s.payments)&&s.payments.length<=5,'CARD_STATE');
  const seen=new Set();for(let d=0;d<2;d++){require(Array.isArray(s.decks[d]),'CARD_STATE');for(const id of s.decks[d]){require(integer(id,d*32+1,d*32+32)&&!seen.has(id),'CARD_STATE');seen.add(id);}}
  for(const id of [5,22]){const owner=s.releaseOwners[releaseSlot(id)];require(owner===-1||seat(s,owner),'CARD_STATE');if(owner>=0){require(!seen.has(id),'CARD_STATE');seen.add(id);}}require(seen.size===64,'CARD_STATE');
  require(integer(s.lastCard,0,64)&&integer(s.cardExtra,0,1000000)&&Array.isArray(s.draws)&&s.draws.length===2&&s.draws.every(n=>integer(n,0,Number.MAX_SAFE_INTEGER))&&s.players.every(p=>integer(p.skip,0,1000000)&&(!p.bankrupt||p.skip===0)),'CARD_STATE');
@@ -158,6 +158,24 @@ export function validateCardState(s){
  const obligation=p=>seat(s,p.from)&&(p.to===POT||p.to===BANK||seat(s,p.to))&&p.from!==p.to&&integer(p.amount,1,1000000);
  require(s.phase==='debt'?obligation(s.debt)&&['end','cards'].includes(s.debt.resume)&&integer(s.debt.move,0,12)&&(s.debt.resume==='cards'?s.debt.move===0:s.debt.from===s.turn):s.debt.amount===0&&s.debt.from===-1,'CARD_STATE');
  require((!s.payments.length||s.phase==='debt'&&s.debt.resume==='cards')&&s.payments.every(obligation),'CARD_STATE');
+ // Queued payments are tied to the resolved card and its original turn. A saved
+ // queue cannot impersonate another debtor, duplicate a creditor, or repeat a payment.
+ if(s.phase==='debt'&&s.debt.resume==='cards'){
+  const c=CARDS[s.lastCard-1],queue=[s.debt,...s.payments];require(c,'CARD_STATE');
+  if(c.effect==='collect-each'||c.effect==='pay-each'){
+   const collect=c.effect==='collect-each';let prev=0;
+   for(const q of queue){const other=collect?q.from:q.to;const distance=(other-s.turn+s.players.length)%s.players.length;
+    require((collect?q.to===s.turn:q.from===s.turn)&&seat(s,other)&&distance>prev&&q.amount===c.amount,'CARD_STATE');prev=distance;}
+  }else require(['pay','pay-development','pay-property'].includes(c.effect)&&queue.length===1&&s.debt.from===s.turn&&s.debt.to===POT&&(c.effect!=='pay'||s.debt.amount===c.amount),'CARD_STATE');
+ }
  return true;
 }
-export function restoreGame(snapshot){const s=structuredClone(snapshot);validateCardState(s);return s;}
+export function restoreGame(snapshot){
+ const s=structuredClone(snapshot);validateCardState(s);
+ require(Array.isArray(s.assets)&&s.assets.length===N&&integer(s.seq,0,Number.MAX_SAFE_INTEGER)&&integer(s.round,1,Number.MAX_SAFE_INTEGER)&&integer(s.pot,0,Number.MAX_SAFE_INTEGER)&&['roll','end','buy','auction','card','debt','complete'].includes(s.phase),'STATE');
+ require(s.players.every(p=>integer(p.cash,0,Number.MAX_SAFE_INTEGER)&&integer(p.position,0,N-1)&&integer(p.attempts,0,RULES.maxLockupAttempts)&&typeof p.locked==='boolean'&&typeof p.bankrupt==='boolean'&&(!p.locked||p.position===RULES.lockup)&&(!p.bankrupt||(p.cash===0&&!p.locked))),'STATE');
+ for(let k=0;k<N;k++){const a=s.assets[k];require(a&&integer(a.owner,-1,s.players.length-1)&&typeof a.mortgaged==='boolean'&&integer(a.level,0,RULES.maxDevelopment)&&(a.owner===BANK?!a.mortgaged&&a.level===0:seat(s,a.owner)&&BOARD[k].id>0)&&(!a.level||ownGroup(s,a.owner,k)),'STATE');}
+ require(s.phase==='complete'?active(s).length===1&&s.winner===s.turn:active(s).length>=2&&s.winner===-1,'STATE');
+ require(s.trade&&Array.isArray(s.trade.giveCards)&&Array.isArray(s.trade.takeCards),'STATE');if(s.trade.from>=0)validTrade(s,s.trade.from,s.trade.to,s.trade.giveCash,s.trade.takeCash,s.trade.give,s.trade.take,s.trade.giveCards,s.trade.takeCards);
+ return s;
+}

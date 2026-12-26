@@ -1,4 +1,5 @@
 name: GROW-R04 exact PostgreSQL isolation and recovery
+# Corrected workflow: dedicated branch-only qualification; previous runs did not reach database tests.
 on:
   push:
     branches: ['implementation/grow-r04-database-isolation']

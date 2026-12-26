@@ -15,3 +15,6 @@ All 12 merchants and 72 products retained as counts. The fictional product selec
 - mini-gallery-set → incense-dish
 - trail-cap → trail-thermos
 - oak-keepsake-box → wall-shelf
+
+## Public Worker publication
+Repository implementation merged in PR #1824 at `2141cdf4ed1ed1b41d6df0e39880603f085baa49`. All four integration scope checks passed; 56 unrelated jobs skipped. The existing public Worker is `highstreet`, serving `https://highstreet.420integrated.org/`; do not confuse it with the separate approved-manifest Pages testnet configuration. The unconfigured build publishes the fictional showcase at the root and `/demo.html`; canonical entrypoints remain available. GitHub merge is not Cloudflare deployment evidence. The dashboard showed production builds disabled, with the previous live deployment approximately one month old. This documentation-only publication reconciliation is also a fresh watched-path push to `main` for the existing Git integration after builds are enabled. No new qualification suites are required or requested. Verify the actual Cloudflare build/deployment and live content before closing external publication.

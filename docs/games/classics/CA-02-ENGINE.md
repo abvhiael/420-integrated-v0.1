@@ -26,8 +26,12 @@ Canonical output SHA-256 (both engines): `77586e6b3d08f17cfd63c633224934f2fbd07a
 - Integrated source `f5b98f0654a50f0d0f878377efa0aed05bac43af` on PT-09 baseline `df33444f6755b32fc1f38735eba42f1a20a0f787`; [integration-only qualification](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51979142432), [permanent integration evidence](../../../qualification/ca02/integration/).
 - No repeated engine tests, no unrelated application qualification, and no production deployment.
 
-CA-03 is tracked in the [tabletop acceptance register](CA-03-TABLETOP.md); CA-04–CA-10 remain gated. CA-05 remains responsible for authenticated seat binding, persistence and scheduling trusted permission deadlines; the CA-02 engine is not a deployed multiplayer service. BC-17 remains open.
+CA-03 is tracked in the [tabletop acceptance register](CA-03-TABLETOP.md); CA-04 is qualified in the [AI acceptance register](CA-04-AI.md); CA-05–CA-10 remain gated. CA-05 remains responsible for authenticated seat binding, persistence and scheduling trusted permission deadlines; the CA-02 engine is not a deployed multiplayer service. BC-17 remains open.
 
 ## Final concurrent-main reconciliation
 
 PT-10 merged during the first merge attempt. Reconciled against `8612b4020cf3a86062d20aab44b3b40da2274776`: retained the exact CA-02 publication allocation and PT-10 independent module and catalogue allocations, both workflow exclusions, both roadmap histories, and all qualified engine sources and archives. The static publication qualification above is for the prior integrated candidate, not a fresh combined PT-10 build. No redundant engine tests or production deployment.
+
+## CA-04 authority correction
+
+The CA-04 simulation uncovered a capture boundary that could strand the acting seat with one card and no legal exit. Corrected in both JS and Go with two shared fixtures; corrective parity (51 vectors, 204 transitions, 830 projections) and 2,999 retained terminal hashes plus one recovered seed passed on `6b19cdcaef7aee507c0d63e0e6d06f06cdca93c3`. [Corrective evidence](../../../qualification/ca04/corrective-51988135566/). Original CA-02 source and evidence remain historical records.

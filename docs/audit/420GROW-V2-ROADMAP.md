@@ -24,3 +24,11 @@
 | GROW-V2-16 | Live production-equivalent testnet deployment and acceptance | BLOCKED / Testnet |
 
 **Required qualification policy:** Step-specific Level 1 on each exact implementation SHA; Level 2 only at V2-05 and V2-10 or material shared boundaries; Level 3 at V2-15 once on reconciled exact implementation SHA. Solidity Contracts owns canonical full Foundry inventory, Genesis owns address authority without duplicate full Foundry, Docs and 420 Integrated each keep distinct ownership. Do not treat skipped/failed CI as passed. Evidence-only commits inherit only when no requirements/tests/workflow/runtime/config changed. Release evidence must not be invented.
+
+## Pre-testnet remediation reconciliation
+
+See [GROW-R01–R18 programme](420GROW-PRE-TESTNET-ROADMAP.md) and [acceptance register](420GROW-ACCEPTANCE-REGISTER.json). GROW-R01 is closed; historical V2-15 qualification is preserved and V2-16 remains blocked.
+
+GROW-R01 exact inventory qualification passed at `ad53ed493e5d5d59277df166822eaebeb26ea1ee`; integration completed through PR #1826. See [pre-testnet remediation programme](420GROW-PRE-TESTNET-ROADMAP.md). V2-16 remains blocked.
+
+GROW-R01 formally closed following exact verified merge `ea0dc269fe662bdc985bc84cc7ff6828bbdae0e2`. The pre-testnet inventory closure is not a release qualification.

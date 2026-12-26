@@ -2,7 +2,6 @@ name: 420Grow V2 fast qualification
 on:
   pull_request:
     paths:
-      - 'docs/audit/420GROW-V2-*.md'
       - 'scripts/verify-grow-v2-*.py'
       - 'grow/security/**'
       - 'grow/facility/**'
@@ -17,34 +16,99 @@ on:
       - 'grow/web/**'
       - 'grow/dashboard/**'
       - 'grow/cmd/private-server/**'
+      - 'grow/service/handler.go'
       - 'go.mod'
       - 'go.sum'
       - 'grow/storage/**'
       - 'scripts/grow-v2-migrate.py'
+      - 'docs/audit/420GROW-V2-01-EXPANDED-PRODUCT-DECISION.md'
+      - 'docs/audit/420GROW-V2-02-ARCHITECTURE-TENANCY-SECURITY.md'
+      - 'docs/audit/420GROW-V2-03-PERSISTENCE-SCHEMA-MIGRATIONS.md'
+      - 'docs/audit/420GROW-V2-04-FACILITY-ROOM-ZONE.md'
+      - 'docs/audit/420GROW-V2-05-PLANT-LIFECYCLE-GENETICS.md'
+      - 'docs/audit/420GROW-V2-06-TELEMETRY-HISTORY.md'
+      - 'docs/audit/420GROW-V2-07-EQUIPMENT-SAFETY.md'
+      - 'docs/audit/420GROW-V2-08-NUTRIENTS-IRRIGATION-HISTORY.md'
+      - 'docs/audit/420GROW-V2-09-HARVEST-ANALYTICS.md'
+      - 'docs/audit/420GROW-V2-10-INVENTORY-TRACEABILITY-EXPORTS.md'
+      - 'docs/audit/420GROW-V2-11-AI-ASSISTANCE.md'
+      - 'docs/audit/420GROW-V2-12-ECOSYSTEM-INTEGRATIONS.md'
+      - 'docs/audit/420GROW-V2-13-DASHBOARD-GAP-REGISTER.md'
+      - 'docs/audit/420GROW-V2-16-SECURE-TESTNET-ACCEPTANCE.md'
+      - 'docs/audit/420GROW-V2-ROADMAP.md'
+      - 'docs/audit/420GROW-GROW-01-PRODUCT-DEFINITION.md'
       - '.github/workflows/420grow-v2-fast.yml'
+      - 'scripts/grow-inventory/qualify.py'
   push:
     paths:
-      - 'docs/audit/420GROW-V2-*.md'
       - 'scripts/verify-grow-v2-*.py'
       - 'grow/security/**'
-      - 'grow/storage/**'
+      - 'grow/facility/**'
+      - 'grow/plants/**'
+      - 'grow/telemetry/**'
+      - 'grow/equipment/**'
+      - 'grow/cultivation/**'
       - 'grow/harvest/**'
       - 'grow/inventory/**'
       - 'grow/assistance/**'
       - 'grow/integrations/**'
-      - 'grow/facility/**'
+      - 'grow/web/**'
       - 'grow/dashboard/**'
       - 'grow/cmd/private-server/**'
-      - 'grow/web/**'
+      - 'grow/service/handler.go'
       - 'go.mod'
       - 'go.sum'
+      - 'grow/storage/**'
       - 'scripts/grow-v2-migrate.py'
+      - 'docs/audit/420GROW-V2-01-EXPANDED-PRODUCT-DECISION.md'
+      - 'docs/audit/420GROW-V2-02-ARCHITECTURE-TENANCY-SECURITY.md'
+      - 'docs/audit/420GROW-V2-03-PERSISTENCE-SCHEMA-MIGRATIONS.md'
+      - 'docs/audit/420GROW-V2-04-FACILITY-ROOM-ZONE.md'
+      - 'docs/audit/420GROW-V2-05-PLANT-LIFECYCLE-GENETICS.md'
+      - 'docs/audit/420GROW-V2-06-TELEMETRY-HISTORY.md'
+      - 'docs/audit/420GROW-V2-07-EQUIPMENT-SAFETY.md'
+      - 'docs/audit/420GROW-V2-08-NUTRIENTS-IRRIGATION-HISTORY.md'
+      - 'docs/audit/420GROW-V2-09-HARVEST-ANALYTICS.md'
+      - 'docs/audit/420GROW-V2-10-INVENTORY-TRACEABILITY-EXPORTS.md'
+      - 'docs/audit/420GROW-V2-11-AI-ASSISTANCE.md'
+      - 'docs/audit/420GROW-V2-12-ECOSYSTEM-INTEGRATIONS.md'
+      - 'docs/audit/420GROW-V2-13-DASHBOARD-GAP-REGISTER.md'
+      - 'docs/audit/420GROW-V2-16-SECURE-TESTNET-ACCEPTANCE.md'
+      - 'docs/audit/420GROW-V2-ROADMAP.md'
+      - 'docs/audit/420GROW-GROW-01-PRODUCT-DEFINITION.md'
       - '.github/workflows/420grow-v2-fast.yml'
+      - 'scripts/grow-inventory/qualify.py'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      runtime: ${{ steps.classify.outputs.runtime }}
+      docs: ${{ steps.classify.outputs.docs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact checkout and classify changed paths
+        id: classify
+        env:
+          EVENT: ${{ github.event_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 scripts/grow-inventory/qualify.py scope --mode v2
+      - name: Qualify canonical document changes without application tests
+        if: steps.classify.outputs.docs == 'true'
+        run: |
+          python3 scripts/verify-grow-v2-01.py
+          python3 scripts/verify-grow-v2-02.py
   v2-app-qualification:
+    needs: scope
+    if: needs.scope.outputs.runtime == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -65,6 +129,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - name: Verify exact checkout
         shell: bash
         env:

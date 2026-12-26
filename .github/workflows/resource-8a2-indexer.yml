@@ -14,13 +14,20 @@ permissions:
   actions: read
   contents: read
 jobs:
+  hsm-r15-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r15-unified-qualification') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R15:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r15-closeout-scope.yml
   content-scope:
+    if: always() && !cancelled() && (needs.hsm-r15-scope.result == 'skipped' || (needs.hsm-r15-scope.result == 'success' && needs.hsm-r15-scope.outputs.isolated != 'true')) && ((true))
+    needs: [hsm-r15-scope]
     uses: ./.github/workflows/qualification-content-inheritance.yml
     with:
       workflow: '431172336'
   resource-postgres:
-    needs: content-scope
-    if: needs.content-scope.outputs.required != 'false'
+    needs: [content-scope, hsm-r15-scope]
+    if: always() && !cancelled() && (needs.hsm-r15-scope.result == 'skipped' || (needs.hsm-r15-scope.result == 'success' && needs.hsm-r15-scope.outputs.isolated != 'true')) && (needs.content-scope.result == 'success' && (needs.content-scope.outputs.required != 'false'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:

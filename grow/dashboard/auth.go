@@ -203,6 +203,10 @@ AND s.revoked_at IS NULL AND s.expires_at>clock_timestamp() AND m.state='ACTIVE'
 			s.Actions = []string{"inventory.export"}
 		}
 	}
+	if role == "OWNER" && !facility.Valid && !zone.Valid {
+		s.Sections = append(s.Sections, "administration")
+		s.Actions = append(s.Actions, "administration.rename_tenant", "administration.invite", "administration.delegate", "administration.activate", "administration.suspend", "administration.revoke")
+	}
 	if err = tx.Commit(); err != nil {
 		return Session{}, err
 	}

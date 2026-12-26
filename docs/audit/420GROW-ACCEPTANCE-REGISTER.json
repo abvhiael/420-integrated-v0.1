@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–GROW-R04 closed; GROW-R05 and subsequent milestones proposed pending implementation authorization",
+  "scope_authorization": "GROW-R01–GROW-R04 closed; GROW-R05 assigned; subsequent milestones proposed pending implementation authorization",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -332,7 +332,38 @@
     {
       "id": "GROW-R05",
       "title": "Tenant, membership and facility administration",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "qualified_sha": "61a08501d572c715771e56aa28776441fb173d65",
+      "qualified_on": "2026-12-26",
+      "qualification_run": 52015976465,
+      "initial_qualification_sha": "51f94a6401869920b517aec19c734d147e547bf7",
+      "initial_qualification_run": 52015748646,
+      "qualification": {
+        "migration_assertions_passed": 7,
+        "lifecycle_tests_and_subtests_passed": 5,
+        "web_tests_passed": 14,
+        "chromium": "PASS",
+        "go_unit_tests_and_subtests_passed": 48,
+        "affected_dashboard_gateway_tests_and_subtests_passed": 12,
+        "failed_or_skipped_final_tests": 0
+      },
+      "evidence": {
+        "initial_archive": "4edbc35db1ca6071858c983a4db2b500ce6ba595",
+        "initial_entries": 26,
+        "regression_archive": "b99583006bc7bd2c1e2f4bd0865e8710105c77e0",
+        "regression_entries": 17,
+        "manifest_entries_verified": 43
+      },
+      "integration": "PENDING_EXACT_PR_SCOPE",
+      "release": "NO_GO",
+      "ci": {
+        "initial_regression_failure": "Test import ordering before application tests",
+        "corrective_run": 52015976465,
+        "passing_database_browser_reused": true,
+        "successful_application_tests_repeated": 0,
+        "unrelated_workflow_runs": 0
+      }
     },
     {
       "id": "GROW-R06",
@@ -459,7 +490,8 @@
       "remediation": [
         "GROW-R05"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "r05_disposition": "LOCAL_ADMINISTRATION_QUALIFIED_INTEGRATION_PENDING"
     },
     {
       "id": "GROW-AUD-007",
@@ -479,7 +511,8 @@
         "GROW-R06",
         "GROW-R09"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "r05_disposition": "TENANT_AND_HIERARCHY_INTERFACE_QUALIFIED_INTEGRATION_PENDING; remaining R06 and R09"
     },
     {
       "id": "GROW-AUD-009",

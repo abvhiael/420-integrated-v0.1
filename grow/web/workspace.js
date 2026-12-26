@@ -1,7 +1,10 @@
-const SECTIONS=Object.freeze(["overview","facilities","plants","environment","equipment","cultivation","harvests","inventory","advice","notifications"]);
+const SECTIONS=Object.freeze(["overview","facilities","plants","environment","equipment","cultivation","harvests","inventory","advice","notifications","administration"]);
 const MAX=500;
 const ACTION_FIELDS=Object.freeze({
- "facilities.create":["kind","label","parentId","facilityId"],"facilities.rename":["kind","id","label","revision"],
+ "facilities.create":["kind","label","parentId","facilityId"],"facilities.rename":["kind","id","label","revision","facilityId"],
+ "administration.rename_tenant":["label","revision"],"administration.invite":["subjectId","role","facilityId","zoneId"],
+ "administration.delegate":["subjectId","role","facilityId","zoneId","revision"],"administration.activate":["subjectId","revision"],
+ "administration.suspend":["subjectId","revision"],"administration.revoke":["subjectId","revision"],
  "plants.create":["facilityId","zoneId","label","state"],"plants.transition":["id","state","revision"],
  "cultivation.record":["facilityId","zoneId","kind","metric","unit","amount","reason"],
  "harvests.record":["facilityId","zoneId","sourceId","amount"],
@@ -12,6 +15,7 @@ const ACTION_FIELDS=Object.freeze({
 });
 const SELECT_VALUES=Object.freeze({
  "facilities.create.kind":["FACILITY","ROOM","ZONE"],"facilities.rename.kind":["FACILITY","ROOM","ZONE"],
+ "administration.invite.role":["OWNER","MANAGER","TECHNICIAN","REVIEWER","MAINTAINER"],"administration.delegate.role":["OWNER","MANAGER","TECHNICIAN","REVIEWER","MAINTAINER"],
  "plants.create.state":["SEED","CLONE"],"plants.transition.state":["VEGETATIVE","FLOWERING","HARVESTED","RETIRED"],
  "cultivation.record.kind":["NUTRIENT","IRRIGATION","ENVIRONMENT"],
  "cultivation.record.metric":["NUTRIENT_EC","NUTRIENT_PH","NUTRIENT_VOLUME","IRRIGATION_VOLUME","ENV_TEMPERATURE","ENV_HUMIDITY"],
@@ -128,6 +132,9 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   if(!allowed.length)return;
   const group=doc.createElement("section");group.className="workspace-forms";
   const title=doc.createElement("h3");title.textContent="Authorized workflows";group.append(title);
+  if(section==="administration"||section==="facilities"){
+   const help=doc.createElement("p");help.textContent=section==="administration"?"Invite creates a suspended membership. An authorized offline operator must enroll both identity bindings before activation. Copy the subject and revision from its record. Leave scope blank for tenant-wide delegation; a zone requires its facility. Revocation is permanent.":"Use the IDs and revision shown in the hierarchy. For rooms, parent ID is the facility; for zones, parent ID is the room and facility ID is required. Rename a zone with its facility ID.";group.append(help);
+  }
   for(const action of allowed){
    const fields=ACTION_FIELDS[action];if(!fields)continue;
    const form=doc.createElement("form");form.className="workspace-action";
@@ -145,17 +152,19 @@ export function boot(doc=globalThis.document,win=globalThis.window){
      input.type=field==="amount"||field==="revision"?"number":"text";
      if(field==="amount"){input.min="0";input.step="any";}
      if(field==="revision"){input.min="1";input.step="1";}
-     input.maxLength=field==="reason"?1000:160;
+     input.maxLength=field==="reason"?1000:field==="subjectId"?180:160;
     }
     input.id=id;input.name=field;
-    input.required=!(field==="reason"||field==="parentId"||field==="facilityId"&&action==="facilities.create");
+    input.required=!(field==="reason"||field==="parentId"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
     wrapper.append(input);form.append(wrapper);
    }
    const button=doc.createElement("button");button.type="submit";
    button.textContent=action.endsWith(".export")?"Generate internal CSV":"Submit "+action.split(".")[1];
    form.append(button);
    form.addEventListener("submit",async event=>{
-    event.preventDefault();button.disabled=true;
+    event.preventDefault();
+    if(action==="administration.revoke"&&!win.confirm("Permanently revoke this membership? This cannot be reversed."))return;
+    button.disabled=true;
     const data={operation:action.split(".")[1],requestId:win.crypto?.randomUUID?.()};
     for(const field of fields){
      const value=form.elements.namedItem(field)?.value??"";

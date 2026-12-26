@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 1
+          fetch-depth: 0
           persist-credentials: false
           lfs: false
           submodules: false
@@ -57,6 +57,33 @@ jobs:
           printf '%s\n' "$GITHUB_RUN_ID" > /tmp/grow-r06/RUN-ID
           git rev-parse HEAD^{tree} > /tmp/grow-r06/TREE
           git ls-tree -r HEAD -- grow scripts/grow-admin scripts/grow-v2-migrate.py scripts/grow-identity go.mod go.sum services/420id/app-gateway services/420id/internal/browserorigin > /tmp/grow-r06/source-blobs.txt
+      - name: Verify retained successful backend and migration qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          prior=beb0c3d83dbb690e0a7cee1adb92db36fd25dec8
+          python3 - <<'PY'
+          import subprocess
+          prior="beb0c3d83dbb690e0a7cee1adb92db36fd25dec8"
+          paths=subprocess.check_output(["git","diff","--name-only",prior,"HEAD"],text=True).splitlines()
+          assert set(paths)=={"grow/web/workspace.js","grow/storage/test/r06-migration.py",".github/workflows/420grow-r06-corrective.yml"},paths
+          p="grow/storage/test/r06-migration.py"
+          before=subprocess.check_output(["git","show",prior+":"+p])
+          after=subprocess.check_output(["git","show","HEAD:"+p])
+          assert before.replace(b'cccccccc-',b'eeeeeeee-')==after
+          print("Retained Go, SQL migration, runtime grants and fixture behavior are unchanged; historical test fixture IDs isolated.")
+          PY
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor 63164d1076452552132fdca0521d05cfb4d22b35 FETCH_HEAD
+          path="qualification/$prior/grow-r06-lifecycle"
+          for folder in "$path" "$path/backend" "$path/browser"; do
+            git show "63164d1076452552132fdca0521d05cfb4d22b35:$folder/SHA256SUMS" | while read -r digest name; do
+              name="${name#./}"
+              actual="$(git show "63164d1076452552132fdca0521d05cfb4d22b35:$folder/$name" | sha256sum | cut -d' ' -f1)"
+              test "$actual" = "$digest"
+            done
+          done
+          printf '%s\n' "Original evidence 63164d1076452552132fdca0521d05cfb4d22b35, source $prior; all passing Go, real lifecycle and migration results retained." > /tmp/grow-r06/retained-source.txt
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod

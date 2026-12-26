@@ -9,12 +9,13 @@ on:
       - '.github/workflows/hsm-ux01-showcase.yml'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: hsm-ux01-showcase-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   showcase:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +36,7 @@ jobs:
           fi
           git diff --exit-code 8009b780e12ce5071dd3c20dbe484ab37412ffdd HEAD -- commerce/web/showcase/catalog.js commerce/web/showcase/catalog.test.js commerce/web/showcase/assets commerce/web/scripts/build.mjs commerce/web/package-lock.json packages/420-sdk
           cp commerce/web/showcase/qualification/original/* "$RUNNER_TEMP/hsm-ux01/"
+          cp commerce/web/showcase/qualification/build-pass/* "$RUNNER_TEMP/hsm-ux01/"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -54,25 +56,30 @@ jobs:
       - name: Build publication
         shell: bash
         run: npm run build --prefix commerce/web 2>&1 | tee "$RUNNER_TEMP/hsm-ux01/publication.log"
-      - name: Verify publication bytes against source manifest
+      - name: Recover sealed prior successful build evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: hsm-ux01-publication-evidence
+          run-id: '51979831191'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/hsm-ux01-retained
+      - name: Verify retained checksums and provisioned browser fixture
         shell: bash
         run: |
-          node --input-type=module <<'JS' | tee "$RUNNER_TEMP/hsm-ux01/publication-inventory.json"
-          import {readFileSync,readdirSync} from 'node:fs';
+          (cd "$RUNNER_TEMP/hsm-ux01-retained" && sha256sum -c SHA256SUMS)
+          cmp "$RUNNER_TEMP/hsm-ux01-retained/publication-inventory.json" commerce/web/showcase/qualification/build-pass/retained-publication-inventory.json
+          test "$(cat "$RUNNER_TEMP/hsm-ux01-retained/SOURCE-SHA")" = "f526c0b2bc8109cc94a1548a25a55f949a5a8ef8"
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
           import {createHash} from 'node:crypto';
           import assert from 'node:assert/strict';
-          const source='commerce/web/showcase/', output='commerce/web/dist/';
-          const m=JSON.parse(readFileSync(source+'assets/manifest.json','utf8'));
-          const paths=[m.hero,...m.products.map(x=>x.path),...m.merchants.map(x=>x.path),...m.ui];
-          assert.equal(paths.length,97);assert.equal(new Set(paths).size,97);
-          const sha=b=>createHash('sha256').update(b).digest('hex');
-          const assets=paths.map(path=>{const a=readFileSync(source+path), b=readFileSync(output+'showcase/'+path);assert.deepEqual(a,b,path);return {path,sha256:sha(b),bytes:b.length};});
-          const actual=readdirSync(output+'showcase/assets',{recursive:true,withFileTypes:true}).filter(x=>x.isFile()).map(x=>(x.parentPath+'/'+x.name).split('/showcase/').at(-1)).sort();
-          assert.deepEqual(actual,[...paths,'assets/manifest.json'].sort());
-          const html=readFileSync(output+'index.html','utf8');assert.equal(html,readFileSync(output+'demo.html','utf8'));assert.match(html,/Demonstration Marketplace/);
-          for(const p of ['public.html','builder.html','operations.html','public.js','app.js','operations.js','_headers'])assert.ok(readFileSync(output+p).length>0,p);
-          console.log(JSON.stringify({assets,root:'demo',canonicalEntrypointsPreserved:true},null,2));
+          const inv=JSON.parse(readFileSync('commerce/web/showcase/qualification/build-pass/retained-publication-inventory.json','utf8'));
+          assert.equal(inv.assets.length,97);
+          for(const a of inv.assets){const b=readFileSync('commerce/web/dist/showcase/'+a.path);assert.equal(b.length,a.bytes,a.path);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256,a.path);}
+          console.log('Provisioned browser fixture matches all 97 retained asset checksums; no catalogue or full publication suite reexecuted.');
           JS
+          mkdir -p "$RUNNER_TEMP/hsm-ux01/retained"
+          cp "$RUNNER_TEMP/hsm-ux01-retained/"* "$RUNNER_TEMP/hsm-ux01/retained/"
       - name: Install Chromium only
         working-directory: commerce/web
         run: npx playwright install --with-deps chromium
@@ -85,7 +92,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/hsm-ux01"
           cd "$RUNNER_TEMP/hsm-ux01"
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()

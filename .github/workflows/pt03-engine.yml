@@ -1,0 +1,188 @@
+name: PT-03 Potopoly canonical board and rules parity
+on:
+  push:
+    branches: [implementation/pt-03-engine]
+    paths: ['.github/workflows/pt03-engine.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt03-engine
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 20
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /go.mod
+            /go.sum
+            /packages/potopoly/
+            /bong-goggles/web/package.json
+            /bong-goggles/web/core/potopoly-engine.js
+            /bong-goggles/web/core/potopoly-rules.json
+            /bong-goggles/web/scripts/potopoly-art-manifest.json
+            /bong-goggles/web/scripts/build.mjs
+            /bong-goggles/web/scripts/qualify-web.mjs
+            /bong-goggles/web/test/potopoly-engine.test.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Verify exact scope, canonical data and bounded frontend allocation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt03"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/pt03/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --check bong-goggles/web/core/potopoly-engine.js
+          node --check bong-goggles/web/test/potopoly-engine.test.js
+          node --check bong-goggles/web/scripts/qualify-web.mjs
+          python3 - <<'PY' | tee "$RUNNER_TEMP/pt03/SCOPE.json"
+          import hashlib,json,subprocess
+          from pathlib import Path
+          base='2df510d3360c40b215d38c413d0b9ed83a148cd2'
+          expected={'.github/workflows/pt03-engine.yml','bong-goggles/web/core/potopoly-engine.js','bong-goggles/web/core/potopoly-rules.json','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/test/potopoly-engine.test.js','packages/potopoly/engine.go','packages/potopoly/engine_test.go','packages/potopoly/rules.json','docs/games/PT-03-ENGINE.md'}
+          actual=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
+          assert actual==expected,(actual-expected,expected-actual)
+          web=Path('bong-goggles/web')
+          rules=(web/'core/potopoly-rules.json').read_bytes()
+          assert rules==Path('packages/potopoly/rules.json').read_bytes()
+          d=json.loads(rules);board=d['board']
+          manifest=json.loads((web/'scripts/potopoly-art-manifest.json').read_text())
+          prefix='bong-goggles/web/'+manifest['root']+'/'
+          assert len(board)==40 and [b['index'] for b in board]==list(range(40))
+          assert len({(b['x'],b['y']) for b in board})==40
+          assert [b['kind'] for b in board if b['index'] in [0,10,20,30]]==['chill','busted','harvest','lockup']
+          assert set(b['id'] for b in board if b['id'])==set(range(1,30))
+          names={b['asset'] for b in board if b['id']}
+          assert names=={x for x in manifest['assets'] if x.startswith('cards/property-deeds/')}
+          for name in names|{d['boardImage']}:
+              pin=manifest['assets'][name]
+              assert subprocess.check_output(['git','rev-parse','HEAD:'+prefix+name],text=True).strip()==pin['blob'],name
+          assert d['boardBlob']==manifest['assets'][d['boardImage']]['blob']
+          for name in ['assets/games/potopoly','core/potopoly-art.js','core/potopoly-table.js','core/potopoly-table.html','core/potopoly-table.css','scripts/build.mjs','scripts/potopoly-art-manifest.json']:
+              name='bong-goggles/web/'+name
+              assert subprocess.check_output(['git','rev-parse',base+':'+name])==subprocess.check_output(['git','rev-parse','HEAD:'+name]),name
+          gate=(web/'scripts/qualify-web.mjs').read_text()
+          old=subprocess.check_output(['git','show',base+':bong-goggles/web/scripts/qualify-web.mjs'],text=True)
+          assert gate==old.replace("const pt02Modules=new Map([","const pt02Modules=new Map([['core/potopoly-engine.js',32*1024],['core/potopoly-rules.json',32*1024],")
+          assert "'core','_headers'" in (web/'scripts/build.mjs').read_text()
+          for name in ['potopoly-rules.json','potopoly-engine.js']:assert 0<(web/'core'/name).stat().st_size<=32*1024
+          print(json.dumps({'status':'PASS','paths':sorted(actual),'boardSpaces':40,'deedBlobs':29,'boardBlob':d['boardBlob'],'rulesSHA256':hashlib.sha256(rules).hexdigest(),'identicalJSGoRules':True,'pt01PT02Retained':True,'isolatedPublicationAllocation':True,'fullFrontendBuildRerun':False},indent=2))
+          PY
+          sha256sum bong-goggles/web/core/potopoly-{engine.js,rules.json} bong-goggles/web/scripts/qualify-web.mjs bong-goggles/web/test/potopoly-engine.test.js packages/potopoly/{engine.go,engine_test.go,rules.json} > "$RUNNER_TEMP/pt03/SOURCE-CHECKSUMS"
+      - name: Run only Potopoly JavaScript rule and rejection tests
+        shell: bash
+        env:
+          PT03_TRACE: ${{ runner.temp }}/pt03/trace.jsonl
+          PT03_SUMMARY: ${{ runner.temp }}/pt03/JS.json
+        run: |
+          set -euo pipefail
+          node --test bong-goggles/web/test/potopoly-engine.test.js | tee "$RUNNER_TEMP/pt03/javascript.log"
+      - name: Run independent Go rule engine and compare every command outcome and state digest
+        shell: bash
+        env:
+          PT03_TRACE: ${{ runner.temp }}/pt03/trace.jsonl
+          PT03_GO_SUMMARY: ${{ runner.temp }}/pt03/GO.json
+          GOWORK: 'off'
+          GOTOOLCHAIN: local
+        run: |
+          set -euo pipefail
+          go test -count=1 -v ./packages/potopoly | tee "$RUNNER_TEMP/pt03/go.log"
+          python3 - <<'PY' | tee "$RUNNER_TEMP/pt03/PARITY.json"
+          import os,json
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'pt03'
+          js=json.loads((p/'JS.json').read_text());go=json.loads((p/'GO.json').read_text())
+          assert go['status']=='PASS'
+          assert all(js[k]==go[k] for k in ('accepted','rejected','scenarios','completedMatches'))
+          assert js['completedMatches']==3 and js['accepted']>=100 and js['rejected']>=10
+          print(json.dumps({'status':'PASS',**js,'fullStateSHA256Parity':True,'cardEffectsScope':'PT-04 deferred; explicit core-only acknowledgement','completedSeatCounts':[2,4,6]},indent=2))
+          PY
+          sha256sum -c "$RUNNER_TEMP/pt03/SOURCE-CHECKSUMS"
+      - name: Seal exact-source evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt03"
+          cd "$RUNNER_TEMP/pt03"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: pt03-engine-${{ github.sha }}
+          path: ${{ runner.temp }}/pt03/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/pt03
+          sparse-checkout-cone-mode: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt03-engine-${{ github.sha }}
+          path: ${{ runner.temp }}/pt03-readback
+      - name: Permanently archive and verify original qualification evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-03-engine
+          src="$RUNNER_TEMP/pt03-readback"
+          dest="qualification/pt03/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-03 archive qualification run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt03-permanent"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt03-permanent"
+          (cd "$RUNNER_TEMP/pt03-permanent/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          printf 'PT-03 permanent readback: %s\n' "$archived"

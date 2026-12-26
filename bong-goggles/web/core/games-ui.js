@@ -1,3 +1,4 @@
+import {renderCanastaFoundation} from './canasta-rules.js';
 import {FH_LOGO} from './five-hundred-art.js';
 import {MAHJONG_LOGO} from './mahjong-art.js';
 import {renderMahjongTabletop,renderMahjongRules} from './mahjong-tabletop.js';
@@ -23,6 +24,7 @@ const statusText=game=>game.id==='500'?'Local play · no wallet':game.id==='spad
 const gameLogo=game=>game.id==='500'?'<img class="gf-catalogue-logo" src="'+FH_LOGO+'" alt="" decoding="async">':game.id==='mahjong'?'<img class="gf-catalogue-logo" src="'+MAHJONG_LOGO+'" alt="" width="1448" height="1086" decoding="async">':game.id==='go'?'<img class="gf-catalogue-logo" src="'+GO_ART+'go-logo.png" alt="" width="1254" height="1254" decoding="async">':game.id==='hearts'?'<img class="gf-catalogue-logo" src="'+heartsArt('hearts-logo.png')+'" alt="" width="1448" height="1086" decoding="async">':game.id==='go-fish'?'<img class="gf-catalogue-logo" src="'+goFishAsset('go-fish-logo.png')+'" alt="" width="1774" height="887" decoding="async">':'';
 // Reuse the exact game artwork already published by the individual art pipelines.
 const catalogueLogos=Object.freeze({
+ "canasta": "canasta/canasta-logo.png",
  "cribbage": "cribbage/cribbage-logo.png",
  "labyrinth-cribbage": "labyrinth-cribbage/labyrinth-cribbage-logo.png",
  "chess": "chess/chess-logo.webp",
@@ -58,6 +60,7 @@ renderGameAccountPanel(accountIdentityState,{enabled:accountIdentityEnabled})+
 export function renderClassicGamePage(gameId,{screen='intro',view=null,cribbageState=null,labyrinthState=null,chessState=null,checkersEnabled=false,accountIdentityState=null,accountIdentityEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,goFishEnabled=false,heartsEnabled=false,goEnabled=false}={}){
 const game=classicGameById(gameId);
 if(!game)return card({title:'Game unavailable',body:emptyState({title:'Game not found',message:'Choose a title from the Games catalogue.'})});
+if(game.id==='canasta')return renderCanastaFoundation(screen);
 if(game.id==='potopoly')return '<section data-game-screen="'+escapeHtml(screen)+'"><h1>Potopoly</h1><p role="status">Tabletop preview only — gameplay and multiplayer not yet released.</p><a href="/games/potopoly/">Open Potopoly tabletop</a> · <a href="/games/potopoly/#rules">Preview rules</a> · <a href="/games" data-route="games">All Games</a></section>';
 if(game.id==='mahjong'&&['table','play'].includes(screen))return renderMahjongTabletop();
 if(game.id==='mahjong'&&screen==='rules')return '<section><nav><a href="/games/mahjong" data-route="classic-game">Mahjong overview</a> · <a href="/games/mahjong/play" data-route="classic-game">Play local Mahjong</a></nav>'+renderMahjongRules()+'</section>';

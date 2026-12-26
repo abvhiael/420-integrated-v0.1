@@ -273,3 +273,6 @@ Use explicit status vocabulary `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED`, `QUA
 **All 24 active numbered games** are individually linked from the primary Games catalogue, have rule-correct and fully interactive frontends, durable authoritative computing backends, three legal/non-cheating computer difficulties, complete human/mixed multiplayer, responsive and accessible game tables, verified game history and resume/rematch, and successful real production or named-release-environment qualification. The eight Canadian Classics are a clearly separated collection. No requirement of a wallet, wager or unqualified blockchain action is introduced for ordinary 420ID game play.
 
 | BC-11 / GF-9 | Performance and capacity qualification in progress | [GF-9 architecture and acceptance](games/classics/GF-9-QUALIFICATION.md) | Dedicated resource and browser metrics pending |
+
+
+**BC-17 / CA-01 — IMPLEMENTATION CANDIDATE; not qualified or closed.** [Foundation acceptance](games/classics/CA-01-FOUNDATION.md). Canasta remains planned, with artwork and canonical rules foundation only. CA-02 engine through CA-10 authenticated operational qualification remain open.

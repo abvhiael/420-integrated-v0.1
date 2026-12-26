@@ -1,0 +1,3 @@
+# Approved Canasta assets
+
+Source: b156c5bbabfb933e584021642a602abea77a89a5. 203 PNGs including logo and wallpaper. Source masters retained; runtime publisher corrects queen of clubs suit and jack of spades rank using the original deck's club jack glyphs, and removes a neighbouring extraction sliver from the player tile. See asset-manifest.json for exact Git blob identities, byte lengths, runtime allowlist and checksum-list digest. The twelve directory marker files and all reference-only artwork are not published. A single emerald back is used; scoreboards and melds must be dynamic. All 64 card art files are 180 × 252. Four decorative sprites have partial peak opacity. No duplicate PNG blobs. No gameplay or wagering authority.

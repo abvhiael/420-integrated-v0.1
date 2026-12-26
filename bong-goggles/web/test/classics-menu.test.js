@@ -163,6 +163,7 @@ test('Catalogue games use their own approved catalogue artwork without changing 
   "mahjong": "mahjong/mahjong-logo.png",
   "spades": "spades/spades-logo.png",
   "500": "500/500-logo.png",
+  "canasta": "canasta/canasta-logo.png",
   "cross-country-chaos": "cross-country-chaos/cross-country-chaos-logo.png"
 };
  const tiles=renderGameCatalogue().match(/<article class="games-catalogue__tile">[\s\S]*?<\/article>/g);

@@ -1,0 +1,35 @@
+{
+  "main": "f7a3d41b73eba8208a3676057f4cb36005930916",
+  "protected": false,
+  "protection": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [],
+      "checks": []
+    }
+  },
+  "rulesets": [
+    {
+      "id": 26166695,
+      "name": "Mandatory Qualification Preflight",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "abvhiael/420-integrated-v0.1",
+      "enforcement": "disabled",
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5QNDWNzgGPRac",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/rulesets/26166695"
+        },
+        "html": {
+          "href": "https://github.com/abvhiael/420-integrated-v0.1/rules/26166695"
+        }
+      },
+      "created_at": "2026-10-29T16:20:22.595-06:00",
+      "updated_at": "2026-10-29T17:18:45.188-06:00"
+    }
+  ],
+  "mergeable": true,
+  "mergeable_state": "unstable"
+}

@@ -1,0 +1,152 @@
+{
+  "pr": 1830,
+  "head": "eeab7ce03f688c1a85f2ca620ca9ae507d21de1d",
+  "base": "f7a3d41b73eba8208a3676057f4cb36005930916",
+  "qualified_source": "eae5c3b7ed414789886a8f8e056efbe9cc076cf3",
+  "success": [
+    {
+      "id": 160786451654,
+      "name": "grow-r02-scope / scope"
+    },
+    {
+      "id": 160786451070,
+      "name": "grow-r02-scope / scope"
+    },
+    {
+      "id": 160786450302,
+      "name": "grow-r02-scope / scope"
+    },
+    {
+      "id": 160786450326,
+      "name": "grow-r02-scope / scope"
+    },
+    {
+      "id": 160786452087,
+      "name": "grow-r02-scope / scope"
+    },
+    {
+      "id": 160786450724,
+      "name": "grow-r02-scope / scope"
+    },
+    {
+      "id": 160786451901,
+      "name": "grow-r02-scope / scope"
+    },
+    {
+      "id": 160786450750,
+      "name": "grow-r02-scope / scope"
+    }
+  ],
+  "skipped": 94,
+  "go_format_files": 7,
+  "retained_original_tests": 93,
+  "retained_original_manifest_entries": 25,
+  "changed_paths": 25,
+  "retained_job_bodies": 94,
+  "superseded_runs": [
+    {
+      "id": 52002572368,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "head": "d816231d4837e6c1e920735a5ffaff3adb6fafe2",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002572287,
+      "name": "420ResourceProtocol Audit Qualification",
+      "head": "d816231d4837e6c1e920735a5ffaff3adb6fafe2",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002572186,
+      "name": "420Docs Qualification",
+      "head": "d816231d4837e6c1e920735a5ffaff3adb6fafe2",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002572127,
+      "name": "420Grow V2 fast qualification",
+      "head": "d816231d4837e6c1e920735a5ffaff3adb6fafe2",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002572170,
+      "name": "420Grow fast qualification",
+      "head": "d816231d4837e6c1e920735a5ffaff3adb6fafe2",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002572202,
+      "name": "420Indexer",
+      "head": "d816231d4837e6c1e920735a5ffaff3adb6fafe2",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002572242,
+      "name": "420Explorer EXP-2.1",
+      "head": "d816231d4837e6c1e920735a5ffaff3adb6fafe2",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002572122,
+      "name": "AUTH-13 Ecosystem 420ID Application Integration",
+      "head": "d816231d4837e6c1e920735a5ffaff3adb6fafe2",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002354249,
+      "name": "420Grow fast qualification",
+      "head": "e44ab065b4c61cb66dc96b56a0267dac69cfeebc",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002354384,
+      "name": "420ResourceProtocol Audit Qualification",
+      "head": "e44ab065b4c61cb66dc96b56a0267dac69cfeebc",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002354154,
+      "name": "AUTH-13 Ecosystem 420ID Application Integration",
+      "head": "e44ab065b4c61cb66dc96b56a0267dac69cfeebc",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002354460,
+      "name": "420Docs Qualification",
+      "head": "e44ab065b4c61cb66dc96b56a0267dac69cfeebc",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002354510,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "head": "e44ab065b4c61cb66dc96b56a0267dac69cfeebc",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002354469,
+      "name": "420Indexer",
+      "head": "e44ab065b4c61cb66dc96b56a0267dac69cfeebc",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002354186,
+      "name": "420Grow V2 fast qualification",
+      "head": "e44ab065b4c61cb66dc96b56a0267dac69cfeebc",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52002354388,
+      "name": "420Explorer EXP-2.1",
+      "head": "e44ab065b4c61cb66dc96b56a0267dac69cfeebc",
+      "conclusion": "failure"
+    }
+  ],
+  "disposition": "Two failed scope-only formatting attempts corrected; all substantive tests retained; no broader jobs executed.",
+  "external_checks": [
+    {
+      "name": "Workers Builds: 420-integrated-explorer",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ]
+}

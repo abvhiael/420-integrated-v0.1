@@ -1,0 +1,11 @@
+{
+  "qualified_source": "ad53ed493e5d5d59277df166822eaebeb26ea1ee",
+  "archive_commit": "d2390defe1449027a768a26887b6fa72be4554e7",
+  "run_id": 51983811933,
+  "manifest_entries_independently_verified": 11,
+  "manifest_sha256": "cee773651f2280ac938306b981a1e344ddc69f01d8c9d6231bc4b8f9aab97f94",
+  "qualification": "PASS",
+  "historical_receipts": "Unavailable; preserved historical pass records, no current-source credit",
+  "artifact_id": 17925583248,
+  "artifact_digest": "sha256:6e1d3df5ef91123dec8df095ca80d0238d476965488ba6ede33bc162192605dd"
+}

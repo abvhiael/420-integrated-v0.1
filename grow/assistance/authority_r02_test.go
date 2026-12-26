@@ -9,6 +9,7 @@ import (
 )
 
 type r02AdvisorySpy struct{ calls int }
+
 func (s *r02AdvisorySpy) Analyze(context.Context, MinimalInput) (Recommendation, error) { s.calls++; return Recommendation{}, ErrInvalid }
 
 func TestR02AdvisoryRejectsPrivateAndAuthorityBearingProjection(t *testing.T) {

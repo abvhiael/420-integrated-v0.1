@@ -9,6 +9,7 @@ import (
 )
 
 type r02NotificationSpy struct{ calls int }
+
 func (s *r02NotificationSpy) Send(_ context.Context, _ Delivery) error { s.calls++; return nil }
 
 func TestR02DispatchRejectsAuthorityBearingStoredEvents(t *testing.T) {

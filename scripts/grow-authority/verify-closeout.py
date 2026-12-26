@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify exact GROW-R02 PR integration; no test reexecution or blanket bypass."""
-import json, os, re, subprocess
+import difflib, json, os, re, subprocess
 BASELINE="2c6a3287412458ae10e22c0a0665337200e5943d"
 AUDITED="daa9e02727738a9dbd824f2553b0b1bfcd52f1c8"
 QUALIFIED="eae5c3b7ed414789886a8f8e056efbe9cc076cf3"
@@ -55,6 +55,8 @@ def main():
         actual=raw("show",head+":"+p)
         if p in GOFILES:
             canonical=subprocess.check_output(["gofmt"],input=raw("show",QUALIFIED+":"+p))
+            if actual != canonical:
+                print("".join(difflib.unified_diff(actual.decode().splitlines(True),canonical.decode().splitlines(True),fromfile=p,tofile="gofmt/"+p)),flush=True)
             require(actual==canonical,"gofmt-only comparison failed: "+p)
             require(actual==subprocess.check_output(["gofmt"],input=actual),"not gofmt clean: "+p)
         else:

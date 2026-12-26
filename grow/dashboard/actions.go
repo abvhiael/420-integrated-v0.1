@@ -191,6 +191,10 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 		case "revoke":
 			err = store.RevokeSensor(ctx, s, in.ID)
 		case "record":
+			if len(in.Label) == 0 || len(in.Label) > 121 {
+				err = telemetry.ErrInvalid
+				break
+			}
 			occurred := now
 			if in.OccurredAt != "" {
 				occurred, err = time.Parse(time.RFC3339Nano, in.OccurredAt)

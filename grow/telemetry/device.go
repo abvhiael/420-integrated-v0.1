@@ -66,7 +66,7 @@ func SigningPayload(p DevicePacket) ([]byte, error) {
 	}
 	stamp, err := p.timestamp()
 	if err != nil || p.Sequence < 1 || allowedUnits[p.Kind] == "" || allowedUnits[p.Kind] != p.Unit ||
-		math.IsNaN(p.Value) || math.IsInf(p.Value, 0) {
+		math.IsNaN(p.Value) || math.IsInf(p.Value, 0) || (p.Value == 0 && math.Signbit(p.Value)) {
 		return nil, ErrInvalid
 	}
 	return []byte(fmt.Sprintf("420Grow-observation-v1\n%s\n%s\n%s\n%s\n%s\n%d\n%s\n%s\n%016x\n%s\n",
@@ -149,8 +149,8 @@ func (h DeviceHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, 4096)
 	decoder := json.NewDecoder(r.Body)
 	decoder.DisallowUnknownFields()
-	var p DevicePacket
-	if decoder.Decode(&p) != nil || decoder.Decode(new(any)) != io.EOF {
+	p, err := decodeDevicePacket(decoder)
+	if err != nil {
 		http.Error(w, "invalid device request", http.StatusBadRequest)
 		return
 	}
@@ -159,4 +159,41 @@ func (h DeviceHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
+}
+
+// Every signed field must be present exactly once; null, unknown or duplicate
+// fields cannot silently acquire a zero value or a different interpretation.
+func decodeDevicePacket(decoder *json.Decoder) (DevicePacket, error) {
+	var p DevicePacket
+	token, err := decoder.Token()
+	if err != nil || token != json.Delim('{') {
+		return p, ErrInvalid
+	}
+	fields := map[string]json.RawMessage{}
+	for decoder.More() {
+		token, err = decoder.Token()
+		key, ok := token.(string)
+		if err != nil || !ok || fields[key] != nil {
+			return p, ErrInvalid
+		}
+		var raw json.RawMessage
+		if decoder.Decode(&raw) != nil || string(raw) == "null" {
+			return p, ErrInvalid
+		}
+		fields[key] = raw
+	}
+	token, err = decoder.Token()
+	if err != nil || token != json.Delim('}') || decoder.Decode(new(any)) != io.EOF || len(fields) != 11 {
+		return p, ErrInvalid
+	}
+	for _, key := range []string{"tenantId", "facilityId", "zoneId", "sensorId", "observationId", "sequence", "kind", "unit", "value", "measuredAt", "signature"} {
+		if fields[key] == nil {
+			return p, ErrInvalid
+		}
+	}
+	raw, err := json.Marshal(fields)
+	if err != nil || json.Unmarshal(raw, &p) != nil {
+		return p, ErrInvalid
+	}
+	return p, nil
 }

@@ -37,7 +37,7 @@ EXISTS(SELECT 1 FROM grow_private.sensor_registry s WHERE s.tenant_id=e.tenant_i
  AND s.revoked_at IS NULL AND s.calibration_due_at>clock_timestamp()
  AND s.last_received_at>=clock_timestamp()-make_interval(secs=>3*s.expected_interval_seconds)
  AND s.last_measured_at>=clock_timestamp()-make_interval(secs=>3*s.expected_interval_seconds)),
-interlock_ok,manual_override,control_signing_key
+interlock_ok,manual_override,coalesce(control_signing_key,''::bytea)
 FROM grow_private.equipment e WHERE tenant_id=$1::uuid AND device_id=$2::uuid`, tenant, id).Scan(
 			&d.TenantID, &d.FacilityID, &d.ZoneID, &d.ID, &d.Type, &d.SafeMinimum, &d.SafeMaximum,
 			&d.Online, &d.InterlockOK, &d.ManualOverride, &d.ControlSigningKey)

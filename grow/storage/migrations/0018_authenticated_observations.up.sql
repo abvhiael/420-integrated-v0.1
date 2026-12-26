@@ -112,7 +112,7 @@ BEGIN
  PERFORM pg_advisory_xact_lock(hashtextextended(tenant::text,420505));
  SELECT * INTO caller FROM grow_private.memberships WHERE tenant_id=tenant AND subject_id=actor AND state='ACTIVE' AND role IN ('OWNER','MANAGER','TECHNICIAN') FOR SHARE;
  stamp:=clock_timestamp();
- IF NOT FOUND OR (caller.facility_id IS NOT NULL AND caller.facility_id<>fid) OR (caller.zone_id IS NOT NULL AND caller.zone_id<>zid)
+ IF NOT FOUND OR fid IS NULL OR zid IS NULL OR (caller.facility_id IS NOT NULL AND caller.facility_id<>fid) OR (caller.zone_id IS NOT NULL AND caller.zone_id<>zid)
  THEN RAISE EXCEPTION 'manual observation denied' USING ERRCODE='42501'; END IF;
  IF measured IS NULL OR measured>stamp+interval '5 minutes' OR measured<stamp-interval '2 years'
  OR val IS NULL OR val='NaN'::float8 OR val='Infinity'::float8 OR val='-Infinity'::float8 THEN RAISE EXCEPTION 'invalid manual observation' USING ERRCODE='23514'; END IF;

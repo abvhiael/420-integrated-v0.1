@@ -165,6 +165,8 @@ export function boot(doc=globalThis.document,win=globalThis.window){
      input.type=["amount","revision","intervalSeconds"].includes(field)?"number":["occurredAt","calibratedAt","calibrationDueAt"].includes(field)?"datetime-local":"text";
      if(field==="amount"){if(section!=="cultivation"&&section!=="environment")input.min="0";input.step="any";}
      if(field==="revision"){input.min="1";input.step="1";}
+     if(field==="intervalSeconds"){input.min="10";input.max="3600";input.step="1";}
+     if(field==="publicKey"){input.pattern="[a-f0-9]{64}";input.autocomplete="off";}
      input.maxLength=field==="reason"?1000:field==="subjectId"?180:160;
     }
     input.id=id;input.name=field;
@@ -177,6 +179,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
    form.addEventListener("submit",async event=>{
     event.preventDefault();
     if(action==="administration.revoke"&&!win.confirm("Permanently revoke this membership? This cannot be reversed."))return;
+    if(action==="environment.revoke"&&!win.confirm("Permanently revoke this sensor registration? This cannot be reversed."))return;
     button.disabled=true;
     const data={operation:action.split(".")[1],requestId:win.crypto?.randomUUID?.()};
     for(const field of fields){

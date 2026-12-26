@@ -28,3 +28,8 @@ GROW-R01 formally closed through [PR #1826](https://github.com/abvhiael/420-inte
 GROW-R02 formally closed through [PR #1830](https://github.com/abvhiael/420-integrated-v0.1/pull/1830) at `9875477c1005494b0a577339da7ca207fcb17f26`. Authority isolation is qualified; the separate live acceptance and release gates remain blocked. See [pre-testnet remediation programme](420GROW-PRE-TESTNET-ROADMAP.md).
 
 GROW-R04 formally closed through [PR #1834](https://github.com/abvhiael/420-integrated-v0.1/pull/1834) at `02de0d7dbf498ef98360d2a662446d3fda590afb`. The exact local PostgreSQL migration, role/isolation and restore qualification passed with 44 independently verified evidence entries including integration receipts. Live database provisioning and recovery remain GROW-R16 requirements; GROW-AUD-005 remains OPEN and GROW-V2-16 remains blocked. See [pre-testnet remediation programme](420GROW-PRE-TESTNET-ROADMAP.md).
+
+
+### GROW-R05 local administration closeout — December 26, 2026
+
+GROW-R05 is qualified, merged and formally CLOSED through [PR #1835](https://github.com/abvhiael/420-integrated-v0.1/pull/1835), merge `7954b15f46a0f7091c7024b550a06fe2de669b6b`; 52 independently verified manifest entries and eight passing scope checks. See [canonical acceptance register](420GROW-ACCEPTANCE-REGISTER.json), [pre-testnet roadmap](420GROW-PRE-TESTNET-ROADMAP.md) and [administration implementation and qualification](420GROW-R05-ADMINISTRATION.md). GROW-AUD-006 local implementation is closed; remaining coverage and live acceptance gates are unchanged. Release NO_GO.

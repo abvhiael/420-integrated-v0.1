@@ -136,3 +136,28 @@ test('R14 manifest pair and public build validation reject backend secret fields
  assert.notEqual(exec('verify-manifest-pair.mjs',[ap,bp],{...env,COMMERCE_EXPECTED_CHAIN_ID:'421'}).status,0);
  writeFileSync(bp,JSON.stringify({...b,rpcUrl:'https://private.invalid'}));assert.notEqual(exec('validate-web-manifest.mjs',[],{...env,COMMERCE_WEB_MANIFEST_SHA256:digest(readFileSync(bp))}).status,0);
 });
+
+test('R14 monitor refuses stale, halted, wrong-network, oversized and unavailable health responses',async()=>{
+ const {probeHealth}=await import('../deploy/monitor.mjs');
+ const env={COMMERCE_PUBLIC_ORIGIN:'https://commerce.example.invalid',COMMERCE_EXPECTED_CHAIN_ID:'420'},clock=Date.now();
+ const healthy={chainId:'420',authoritative:false,state:'ready',updatedAt:clock};
+ const probe=(data,status=200)=>probeHealth(env,async(url,init)=>{assert.equal(url.href,env.COMMERCE_PUBLIC_ORIGIN+'/v1/health');assert.equal(init.redirect,'error');return new Response(JSON.stringify({data}),{status});},()=>clock);
+ assert.equal(await probe(healthy),true);
+ for(const data of [{...healthy,state:'halted'},{...healthy,state:'stale'},{...healthy,chainId:'421'},{...healthy,authoritative:true},{...healthy,updatedAt:clock-120001},{...healthy,updatedAt:clock+5001},{...healthy,extra:'x'.repeat(17000)}])assert.equal(await probe(data),false);
+ assert.equal(await probe(healthy,503),false);
+ assert.equal(await probeHealth(env,async()=>{throw Error('offline');}),false);
+});
+test('R14 packaged Pages routing and public/backend manifest templates are separated',()=>{
+ const pages=join(root,'.hsm-deploy/pages');
+ assert.deepEqual(JSON.parse(readFileSync(join(pages,'dist/_routes.json'))),{version:1,include:['/v1/*'],exclude:[]});
+ assert.ok(existsSync(join(pages,'functions/v1/[[path]].js')));
+ assert.match(readFileSync(join(pages,'wrangler.toml'),'utf8'),/pages_build_output_dir = ".\/dist"/);
+ for(const environment of ['local','testnet']){
+   const backend=JSON.parse(readFileSync(join(root,'commerce/deploy','backend-'+environment+'.template.json')));
+   const web=JSON.parse(readFileSync(join(root,'commerce/deploy','web-'+environment+'.template.json')));
+   assert.equal(backend.environment,environment);assert.equal(web.environment,environment);
+   assert.equal(backend.chainId,null);assert.equal(web.chainId,null);
+   assert.equal(Object.hasOwn(web,'rpcUrl'),false);assert.equal(Object.hasOwn(web,'indexerUrl'),false);
+   assert.ok(Object.values(backend.contracts).every(b=>b.verified===false&&b.address===null));
+ }
+});

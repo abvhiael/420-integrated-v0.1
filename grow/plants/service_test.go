@@ -3,8 +3,9 @@ package plants
 import (
 	"context"
 	"errors"
-	"github.com/420integrated/420-integrated/grow/security"
 	"testing"
+
+	"github.com/420integrated/420-integrated/grow/security"
 )
 
 type fakeStore struct {
@@ -66,15 +67,29 @@ func TestPlantLifecycleGeneticsAndTenantSafety(t *testing.T) {
 	db := &fakeStore{plants: map[string]Plant{}, lineage: map[string][]string{}}
 	svc := New(db)
 	owner := scope("a", security.Owner)
-	for _, p := range []Plant{{TenantID: "a", FacilityID: "f", ZoneID: "z", ID: "parent", Label: "Mother", State: Vegetative}, {TenantID: "a", FacilityID: "f", ZoneID: "z", ID: "clone", Label: "Cutting", State: Clone}} {
+	for _, p := range []Plant{{TenantID: "a", FacilityID: "f", ZoneID: "z", ID: "parent", Label: "Mother", State: Seed}, {TenantID: "a", FacilityID: "f", ZoneID: "z", ID: "clone", Label: "Cutting", State: Clone}} {
 		if _, err := svc.Create(ctx, owner, p); err != nil {
 			t.Fatal(err)
 		}
 	}
+	if _, err := svc.Transition(ctx, owner, "parent", Vegetative, 1); err != nil {
+		t.Fatal(err)
+	}
 	if err := svc.Link(ctx, owner, "clone", "parent", "CLONE_PARENT"); err != nil {
 		t.Fatal(err)
 	}
-	if err := svc.Link(ctx, owner, "parent", "clone", "SEED_PARENT"); !errors.Is(err, ErrInvalid) {
+	for _, id := range []string{"a", "b", "c"} {
+		if _, err := svc.Create(ctx, owner, Plant{TenantID: "a", FacilityID: "f", ZoneID: "z", ID: id, Label: id, State: Seed}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := svc.Link(ctx, owner, "a", "b", "SEED_PARENT"); err != nil {
+		t.Fatal(err)
+	}
+	if err := svc.Link(ctx, owner, "b", "c", "SEED_PARENT"); err != nil {
+		t.Fatal(err)
+	}
+	if err := svc.Link(ctx, owner, "c", "a", "SEED_PARENT"); !errors.Is(err, ErrInvalid) {
 		t.Fatal("cycle allowed", err)
 	}
 	if _, err := svc.Get(ctx, scope("b", security.Owner), "parent"); !errors.Is(err, ErrDenied) {

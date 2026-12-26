@@ -37,6 +37,8 @@ type ActionInput struct {
 	RequestID    string  `json:"requestId"`
 	SubjectID    string  `json:"subjectId"`
 	Role         string  `json:"role"`
+	CultivarID   string  `json:"cultivarId"`
+	OccurredAt   string  `json:"occurredAt"`
 }
 
 type SQLActions struct{ DB *sql.DB }
@@ -147,22 +149,42 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 		switch in.Operation {
 		case "create":
 			_, err = svc.Create(ctx, s, plants.Plant{TenantID: session.TenantID, FacilityID: in.FacilityID,
-				ZoneID: in.ZoneID, ID: id, Label: in.Label, State: plants.Stage(in.State)})
+				ZoneID: in.ZoneID, ID: id, Label: in.Label, State: plants.Stage(in.State), CultivarID: in.CultivarID})
 		case "transition":
 			_, err = svc.Transition(ctx, s, in.ID, plants.Stage(in.State), in.Revision)
+		case "clone":
+			_, err = svc.CloneFrom(ctx, s, plants.Plant{TenantID: session.TenantID, FacilityID: in.FacilityID,
+				ZoneID: in.ZoneID, ID: id, Label: in.Label, State: plants.Clone}, in.ParentID)
+		case "link":
+			err = svc.Link(ctx, s, in.ID, in.ParentID, in.Kind)
 		default:
 			err = errors.New("unsupported plant action")
 		}
+	case "genetics":
+		if in.Operation != "register" {
+			err = errors.New("unsupported genetics action")
+			break
+		}
+		svc := plants.New(plants.SQLStore{DB: a.DB})
+		err = svc.RegisterCultivar(ctx, plants.Scope{TenantID: session.TenantID, Principal: scope, Membership: grant},
+			plants.Cultivar{TenantID: session.TenantID, ID: id, Name: in.Label, Description: in.Reason})
 	case "cultivation":
 		if in.Operation != "record" {
 			err = errors.New("unsupported cultivation action")
 			break
 		}
+		occurred := now
+		if in.OccurredAt != "" {
+			occurred, err = time.Parse(time.RFC3339Nano, in.OccurredAt)
+			if err != nil {
+				break
+			}
+		}
 		svc := cultivation.New(cultivation.SQLStore{DB: a.DB})
 		err = svc.Append(ctx, cultivation.Scope{TenantID: session.TenantID, Principal: scope, Grant: grant},
 			cultivation.Event{TenantID: session.TenantID, FacilityID: in.FacilityID, ZoneID: in.ZoneID,
 				ID: id, Kind: in.Kind, Metric: in.Metric, Unit: in.Unit, Amount: in.Amount, Notes: in.Reason,
-				Actor: session.SubjectID, Source: "dashboard-web", IdempotencyKey: in.RequestID, OccurredAt: now}, now)
+				Actor: session.SubjectID, Source: "dashboard-web", IdempotencyKey: in.RequestID, OccurredAt: occurred}, now)
 	case "harvests":
 		if in.Operation != "record" {
 			err = errors.New("unsupported harvest action")

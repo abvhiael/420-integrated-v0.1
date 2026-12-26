@@ -37,7 +37,21 @@ try{
   await page.getByRole('textbox',{name:'Player 1 name'}).fill('<Preview & player name>');assert.equal(await page.locator('[data-seat="1"] strong').textContent(),'<Preview & player name>');
   await page.getByRole('combobox',{name:'Player 1 token'}).selectOption('10');
   assert.match(await page.locator('[data-seat="1"] img').getAttribute('src'),/pink-flamingo/);
-  assert.equal(await page.getByRole('combobox',{name:'Player 2 token'}).locator('option[value="10"]').isDisabled(),true);
+  // Native HTML option semantics, not Playwright's generic element-enabled classifier.
+  const p2=page.getByRole('combobox',{name:'Player 2 token'});
+  const before=await p2.inputValue();
+  const excluded=await p2.locator('option[value="10"]').evaluate(o=>({disabled:o.disabled,attribute:o.hasAttribute('disabled'),native:o.matches(':disabled')}));
+  assert.deepEqual(excluded,{disabled:true,attribute:true,native:true},'occupied token must be natively disabled');
+  // A synthetic change bypasses native selection UI; the actual handler must reject it.
+  await p2.evaluate(el=>{el.value='10';el.dispatchEvent(new Event('change',{bubbles:true}));});
+  assert.equal(await p2.inputValue(),before,'duplicate-token change was not rejected');
+  const chosen=await page.locator('.pt-player select').evaluateAll(xs=>xs.map(x=>x.value));
+  assert.equal(new Set(chosen).size,chosen.length,'unique preview token assignments');
+  await page.getByRole('combobox',{name:'Player 1 token'}).selectOption('0');
+  assert.equal(await p2.locator('option[value="10"]').evaluate(o=>o.disabled),false,'released token remains disabled');
+  await page.getByRole('combobox',{name:'Player 1 token'}).selectOption('10');
+  assert.equal(await p2.locator('option[value="10"]').evaluate(o=>o.disabled),true);
+  console.log(JSON.stringify({viewport:width,checkpoint:'token exclusion',native:excluded,duplicateRejected:true,released:true}));
   await page.locator('#pt-count').selectOption('2');assert.equal(await page.locator('.pt-player').count(),2);await page.locator('#pt-count').selectOption('6');assert.equal(await page.getByRole('textbox',{name:'Player 1 name'}).inputValue(),'<Preview & player name>');
   assert.equal(await page.locator('[data-game-action]').count(),10);assert.equal(await page.locator('[data-game-action]:enabled').count(),0);assert.ok(await page.locator('#pt-message').isDisabled());assert.ok(await page.getByRole('button',{name:'Send',exact:true}).isDisabled());
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'horizontal overflow '+width);
@@ -46,11 +60,11 @@ try{
   await page.getByRole('button',{name:'Rules',exact:true}).click();assert.ok(await page.locator('dialog').isVisible());
   await page.evaluate(()=>{window.__ptPrint=0;window.print=()=>window.__ptPrint++;});await page.getByRole('button',{name:'Print rules'}).click();assert.equal(await page.evaluate(()=>window.__ptPrint),1);
   await page.emulateMedia({media:'print'});assert.equal(await page.locator('.pt-layout').isVisible(),false);assert.ok(await page.locator('#pt-rule-sheet').isVisible());await page.pdf({path:resolve(out,width+'-rules.pdf'),format:'A4'});await page.emulateMedia({media:'screen'});
-  await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').isVisible(),false);assert.equal(await page.locator('#pt-rules').evaluate(el=>el===document.activeElement),true);
+  await page.keyboard.press('Escape');await page.locator('dialog').waitFor({state:'hidden'});await page.waitForFunction(()=>document.activeElement===document.querySelector('#pt-rules'));
   await page.screenshot({path:resolve(out,width+'-table.jpg'),fullPage:true,type:'jpeg',quality:80});
-  await page.goto(origin+'/games/potopoly/table/#rules');assert.ok(await page.locator('dialog').isVisible());await page.getByRole('button',{name:'Close rules'}).click();assert.equal(await page.locator('[data-game-action]:enabled').count(),0);
+  await page.goto(origin+'/games/potopoly/table/#rules');await page.locator('dialog').waitFor({state:'visible'});await page.getByRole('button',{name:'Close rules'}).click();assert.equal(await page.locator('[data-game-action]:enabled').count(),0);
   assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);assert.deepEqual(unexpected,[]);
-  results.push({width,height,route:true,artwork:true,seatCounts:[2,4,6],uniqueTokens:true,fullscreen:true,rules:true,print:true,gated:true,overflow:false,errors});await page.close();
+  results.push({width,height,route:true,artwork:true,seatCounts:[2,4,6],uniqueTokens:true,nativeDisabled:true,duplicateRejected:true,tokenRelease:true,fullscreen:true,rules:true,print:true,gated:true,overflow:false,errors});console.log(JSON.stringify(results.at(-1)));await page.close();
  }
  await writeFile(resolve(out,'BROWSER.json'),JSON.stringify({status:'PASS',browser:'Chromium',catalogue:'actual renderer fixture; built route',results},null,2)+'\n');
  console.log('PT-02 Chromium: '+results.length+' responsive configurations passed');

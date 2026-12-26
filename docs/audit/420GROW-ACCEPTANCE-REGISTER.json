@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–GROW-R04 closed; GROW-R05 and subsequent milestones proposed pending implementation authorization",
+  "scope_authorization": "GROW-R01–GROW-R04 closed; GROW-R05 assigned; subsequent milestones proposed pending implementation authorization",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -332,7 +332,8 @@
     {
       "id": "GROW-R05",
       "title": "Tenant, membership and facility administration",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PENDING"
     },
     {
       "id": "GROW-R06",

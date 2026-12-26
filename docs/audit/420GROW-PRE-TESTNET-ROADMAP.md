@@ -8,7 +8,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R02 | Protocol contracts and authority isolation | CLOSED |
 | GROW-R03 | Identity, authentication and session security | CLOSED |
 | GROW-R04 | Database architecture, migrations and isolation | CLOSED |
-| GROW-R05 | Tenant, membership and facility administration | PROPOSED |
+| GROW-R05 | Tenant, membership and facility administration | IN PROGRESS |
 | GROW-R06 | Plant lifecycle, genetics and cultivation records | PROPOSED |
 | GROW-R07 | Environmental telemetry and equipment observation | PROPOSED |
 | GROW-R08 | Harvest, inventory, traceability and analytics | PROPOSED |

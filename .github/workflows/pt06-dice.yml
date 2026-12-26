@@ -1,4 +1,4 @@
-name: PT-06 Potopoly corrective Chromium qualification
+name: PT-06 Potopoly CSP and Chromium qualification
 on:
   push:
     branches: [implementation/pt-06-dice]
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 8
+          fetch-depth: 12
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /bong-goggles/web/core/
@@ -29,6 +29,9 @@ jobs:
             /bong-goggles/web/scripts/qualify-web.mjs
             /bong-goggles/web/test/potopoly-dice.test.js
             /qualification/pt06/run-51891962303/
+            /qualification/pt06/run-51892584594/
+            /bong-goggles/web/_headers
+            /bong-goggles/web/scripts/build.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -53,9 +56,25 @@ jobs:
           for line in checks:
               digest,name=line.split(maxsplit=1)
               assert hashlib.sha256((prior/name).read_bytes()).hexdigest()==digest,name
+          previous=Path('qualification/pt06/run-51892584594')
+          assert (previous/'SOURCE-SHA').read_text().strip()=='d9789e6946f3d20a9141aa1fb8d5560e7f5e7bd0'
+          assert (previous/'RUN-ID').read_text().strip()=='51892584594'
+          prior_receipt=json.loads((previous/'RECEIPT.json').read_text())
+          assert prior_receipt['source']=='d9789e6946f3d20a9141aa1fb8d5560e7f5e7bd0' and prior_receipt['qualificationResult']=='failure'
+          previous_checks=(previous/'SHA256SUMS').read_text().splitlines()
+          assert len(previous_checks)==6
+          for line in previous_checks:
+              digest,name=line.split(maxsplit=1)
+              assert hashlib.sha256((previous/name).read_bytes()).hexdigest()==digest,name
+          retained=json.loads((previous/'RETAINED.json').read_text())
+          assert retained['status']=='PASS' and retained['trajectoryRerun']==False
+          assert "connect-src 'none'" in (previous/'browser.log').read_text()
+          for line in (previous/'SOURCE-CHECKSUMS').read_text().splitlines():
+              digest,name=line.split(maxsplit=1)
+              assert hashlib.sha256(subprocess.check_output(['git','show','d9789e6946f3d20a9141aa1fb8d5560e7f5e7bd0:'+name])).hexdigest()==digest,name
           paths=set(subprocess.check_output(['git','diff','--name-only',original,'HEAD'],text=True).splitlines())
-          changed={p for p in paths if not p.startswith(str(prior)+'/')}
-          allowed={'.github/workflows/pt06-dice.yml','.github/workflows/bong-goggles-web.yml','bong-goggles/web/scripts/qualify-pt06-browser.mjs'}
+          changed={p for p in paths if not p.startswith((str(prior)+'/',str(previous)+'/'))}
+          allowed={'.github/workflows/pt06-dice.yml','.github/workflows/bong-goggles-web.yml','bong-goggles/web/scripts/qualify-pt06-browser.mjs','bong-goggles/web/core/potopoly-table.html'}
           assert changed==allowed,(changed,allowed)
           source_checks=(prior/'SOURCE-CHECKSUMS').read_text().splitlines()
           assert len(source_checks)==10
@@ -65,14 +84,20 @@ jobs:
               assert hashlib.sha256(raw).hexdigest()==digest,name
               if name not in allowed:
                   assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest,name
+          page='bong-goggles/web/core/potopoly-table.html'
+          old=subprocess.check_output(['git','show',original+':'+page])
+          assert old.count(b"connect-src 'none'")==1
+          assert Path(page).read_bytes()==old.replace(b"connect-src 'none'",b"connect-src 'self'"),'only CSP meta may change'
+          for name in ['bong-goggles/web/_headers','bong-goggles/web/scripts/build.mjs']:
+              assert Path(name).read_bytes()==subprocess.check_output(['git','show',original+':'+name]),name
           log=(prior/'trajectories.log').read_text()
           assert '# pass 4' in log and '# fail 0' in log
           stats=json.loads(re.search(r'# (\{"trajectories".*\})',log).group(1))
           assert stats=={'trajectories':3600,'frames':738000,'impactEvents':28849,'uniqueStarts':3600,'faceMismatches':0,'escaped':0,'overlaps':0,'unsettled':0},stats
-          print(json.dumps({'status':'PASS','originalSource':original,'originalRun':51891962303,'archiveChecksums':len(checks),'sourceChecksums':len(source_checks),'trajectoryRerun':False,'retained':stats,'correctiveScope':sorted(changed)},indent=2))
+          print(json.dumps({'status':'PASS','originalSource':original,'originalRun':51891962303,'archiveChecksums':len(checks)+len(previous_checks),'previousRun':51892584594,'sourceChecksums':len(source_checks),'trajectoryRerun':False,'retained':stats,'correctiveScope':sorted(changed)},indent=2))
           PY
           node --check bong-goggles/web/scripts/qualify-pt06-browser.mjs
-          sha256sum bong-goggles/web/core/potopoly-{dice.js,table.js,table.css,table.html,engine.js,rules.json,cards.json} bong-goggles/web/test/potopoly-dice.test.js bong-goggles/web/scripts/{qualify-pt06-browser.mjs,qualify-web.mjs} > "$RUNNER_TEMP/pt06/SOURCE-CHECKSUMS"
+          sha256sum bong-goggles/web/core/potopoly-{dice.js,table.js,table.css,table.html,engine.js,rules.json,cards.json} bong-goggles/web/test/potopoly-dice.test.js bong-goggles/web/scripts/{qualify-pt06-browser.mjs,qualify-web.mjs,build.mjs} bong-goggles/web/_headers > "$RUNNER_TEMP/pt06/SOURCE-CHECKSUMS"
       - name: Install only Chromium tooling
         working-directory: bong-goggles/web
         run: |

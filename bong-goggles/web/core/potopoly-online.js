@@ -1,5 +1,6 @@
 import {BOARD} from './potopoly-engine.js';
 import {PT_BOARD,PT_TOKENS,PT_LOGO} from './potopoly-art.js';
+import {createPotopolySocial} from './potopoly-social.js';
 const base='/social-api/v1/potopoly-rooms',q=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 const label=(text,control,id)=>{const n=el('label',text+' ');control.id=id;control.setAttribute('aria-label',text);n.htmlFor=id;n.append(control);return n;};
@@ -7,13 +8,14 @@ const select=(opts,multiple=false)=>{const n=el('select');if(multiple){n.multipl
 const button=(text,fn)=>{const n=el('button',text);n.type='button';n.addEventListener('click',fn);return n;};
 const status=s=>q('pt-online-status').textContent=s;
 let room=null,viewer=null,busy=false,active=true,timer=null,pending=null,signature='';
+const social=createPotopolySocial({request,base,getViewer:()=>viewer});
 async function request(path,data){
  const r=await fetch(path,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(10000),...(data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})});
  if(!r.ok){const e=Error(r.status===401?'Sign in with 420ID.':r.status===404?'Online Potopoly is unavailable or not authorized.':r.status===409?'Room changed; refreshing.':r.status===403?'Action not authorized.':r.status===429?'Rate limit reached.':'Request failed.');e.status=r.status;throw e;}return r.json();
 }
 const roomID=()=>new URL(location.href).searchParams.get('room');
-function navigate(id){const url=new URL(location.href);if(id)url.searchParams.set('room',id);else url.searchParams.delete('room');history.replaceState(null,'',url);room=null;signature='';pending=null;void refresh();}
-function install(next){if(!next||next.id!==roomID()||!Number.isSafeInteger(next.revision)||room&&next.revision<room.revision)return;room=next;if(signature!==String(next.revision)){signature=String(next.revision);renderRoom();}}
+function navigate(id){const url=new URL(location.href);if(id)url.searchParams.set('room',id);else url.searchParams.delete('room');history.replaceState(null,'',url);room=null;signature='';pending=null;social.update(null);void refresh();}
+function install(next){if(!next||next.id!==roomID()||!Number.isSafeInteger(next.revision)||room&&next.revision<room.revision)return;room=next;if(signature!==String(next.revision)){signature=String(next.revision);renderRoom();social.update(next);}}
 async function change(action,extra={}){
  if(busy||pending||!room)return;
  busy=true;const data={requestId:crypto.randomUUID(),expectedRevision:room.revision,action,...extra};pending=data;
@@ -68,7 +70,7 @@ async function refresh(){
    install((await request(base+'/'+id)).room);
   }else{const x=await request(base);q('pt-room-content').replaceChildren(...x.rooms.map(r=>button(r.mode+' · '+r.visibility+' · '+r.status+' · '+r.seats.length+' seats',()=>navigate(r.id))));q('pt-online-table').hidden=true;}
   status('Connected · authenticated · no wallet required.');
- }catch(e){status(e.message);if(e.status===401)viewer=null;}finally{busy=false;}
+ }catch(e){status(e.message);if(e.status===401){viewer=null;social.update(null);}}finally{busy=false;}
 }
 q('pt-online-logo').src=PT_LOGO;q('pt-online-board').src=PT_BOARD;
 q('pt-online-create').addEventListener('click',async()=>{if(busy)return;busy=true;try{const x=await request(base,{visibility:q('pt-online-visibility').value,mode:q('pt-online-mode').value,count:Number(q('pt-online-count').value)});navigate(x.room.id);}catch(e){status(e.message);}finally{busy=false;void refresh();}});

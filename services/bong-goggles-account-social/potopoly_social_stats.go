@@ -29,9 +29,9 @@ func pt12Observe(before,after pt12State,kind string) ([]pt12Fact,error) {
  out:=make([]pt12Fact,n)
  for i,p:=range after.Players{
   if p.Cash<0{return nil,ErrUnavailable}
-  f:=&out[i];f.LowCash=p.Cash<100
-  f.Networks=true;for _,k:=range []int{1,12,28,39}{f.Networks=f.Networks&&after.Assets[k].Owner==i}
-  f.Utilities=after.Assets[6].Owner==i&&after.Assets[35].Owner==i
+  f:=&out[i];f.LowCash=p.Cash<100&&before.Players[i].Cash>=100
+  f.Networks=true;previousNetworks:=true;for _,k:=range []int{1,12,28,39}{f.Networks=f.Networks&&after.Assets[k].Owner==i;previousNetworks=previousNetworks&&before.Assets[k].Owner==i};f.Networks=f.Networks&&!previousNetworks
+  f.Utilities=after.Assets[6].Owner==i&&after.Assets[35].Owner==i&&!(before.Assets[6].Owner==i&&before.Assets[35].Owner==i)
   for k,a:=range after.Assets{b:=before.Assets[k];if a.Owner!=i{continue};if b.Owner==-1&&(kind=="buy"||before.Assets[k].Owner!=a.Owner&&(kind=="bid"||kind=="pass")){f.Purchases++};if kind=="develop"&&b.Owner==i&&a.Level>b.Level{if a.Level==4{f.Complexes++}else{f.GrowRooms++}}}
   if !before.Players[i].Bankrupt&&p.Bankrupt&&kind=="bankrupt"&&before.Debt.To>=0&&before.Debt.To<n&&before.Debt.To!=i{out[before.Debt.To].Eliminations++}
  }

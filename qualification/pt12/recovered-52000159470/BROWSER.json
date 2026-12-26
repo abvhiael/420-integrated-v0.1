@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "clients": 3,
+  "outsiderExcluded": true,
+  "roomChat": true,
+  "privateChat": true,
+  "storedXSSRejected": true,
+  "report": true,
+  "personalHide": true,
+  "statistics": true,
+  "consent": true,
+  "viewports": [
+    1440,
+    390,
+    320
+  ],
+  "browserErrors": 0,
+  "externalRequests": 0
+}

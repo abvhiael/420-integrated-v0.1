@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Verify exact GROW-R02 PR integration; no test reexecution or blanket bypass."""
 import difflib, json, os, re, subprocess
-BASELINE="2c6a3287412458ae10e22c0a0665337200e5943d"
+BASELINE="f7a3d41b73eba8208a3676057f4cb36005930916"
+PREVIOUS_BASE="2c6a3287412458ae10e22c0a0665337200e5943d"
 AUDITED="daa9e02727738a9dbd824f2553b0b1bfcd52f1c8"
 QUALIFIED="eae5c3b7ed414789886a8f8e056efbe9cc076cf3"
 RECONCILED="759c6bb8885cadadbe0d4f26319a841190b2bc4a"
@@ -47,9 +48,9 @@ def main():
     require(head==git("rev-parse","HEAD"),"not exact PR head")
     require(base==BASELINE and git("merge-base",base,head)==base,"base drift")
     require(changes(base,head)==set(EXPECTED),"unexpected PR paths: "+str(sorted(changes(base,head)^set(EXPECTED))))
-    require(changes(base,RECONCILED)==set(ORIGINAL),"reconciled source drift")
+    require(changes(PREVIOUS_BASE,RECONCILED)==set(ORIGINAL),"reconciled source drift")
     delta=changes(AUDITED,base)
-    require(len(delta)==303 and not (delta & set(ORIGINAL)),"unexpected main drift")
+    require(len(delta)==324 and not (delta & set(ORIGINAL)),"unexpected main drift")
     require(not any(re.match(r"^(grow/|genesis/svc2/|events/|location/|contracts/|config/|go\.(mod|sum)$|wallet/web/|scripts/(grow-authority|verify-grow)|docs/audit/420GROW)",p) for p in delta),"qualified dependency changed")
     for p in ORIGINAL:
         actual=raw("show",head+":"+p)

@@ -27,3 +27,7 @@ Canonical output SHA-256 (both engines): `77586e6b3d08f17cfd63c633224934f2fbd07a
 - No repeated engine tests, no unrelated application qualification, and no production deployment.
 
 CA-03–CA-10 remain gated. CA-05 remains responsible for authenticated seat binding, persistence and scheduling trusted permission deadlines; the CA-02 engine is not a deployed multiplayer service. BC-17 remains open.
+
+## Final concurrent-main reconciliation
+
+PT-10 merged during the first merge attempt. Reconciled against `8612b4020cf3a86062d20aab44b3b40da2274776`: retained the exact CA-02 publication allocation and PT-10 independent module and catalogue allocations, both workflow exclusions, both roadmap histories, and all qualified engine sources and archives. The static publication qualification above is for the prior integrated candidate, not a fresh combined PT-10 build. No redundant engine tests or production deployment.

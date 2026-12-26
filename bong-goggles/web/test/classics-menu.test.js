@@ -185,17 +185,22 @@ test('Catalogue housekeeping: three groups, additions planned, retired routes re
  assert.deepEqual(sections.map(x=>x[1]),['main-classics','canadian-classics','other-games']);
  for(const [i,g] of Object.keys(expected).entries()){
   const links=[...sections[i][0].matchAll(/href="\/games\/([^"/]+)" data-route="classic-game"/g)].map(x=>x[1]);
-  assert.deepEqual(links,expected[g]);
+  assert.deepEqual(links,expected[g].filter(id=>id!=='potopoly'));
  }
- for(const id of ['rummy','baccarat','parcheesi','battleship','othello','clue','risk','potopoly','a-buds-life']){
+ for(const id of ['rummy','baccarat','parcheesi','battleship','othello','clue','risk','a-buds-life']){
   assert.equal(classicGameById(id).status,'planned');
   const route=resolveRoute('/games/'+id);
   assert.equal(route.id,'classic-game');assert.equal(route.requiresSession,false);
   const tile=html.match(/<article class="games-catalogue__tile">[\s\S]*?<\/article>/g).find(x=>x.includes('href="/games/'+id+'"'));
   assert.match(tile,/Planned — not yet playable/);assert.doesNotMatch(tile,/href="[^"]*\/play/);
  }
+ assert.equal(classicGameById('potopoly').status,'local');assert.match(html,/Local play · no wallet/);assert.ok(html.includes('href="/games/potopoly/"'));
  for(const id of ['deux-cents','five-dice-one','five-dice-six']){assert.equal(classicGameById(id),null);assert.equal(resolveRoute('/games/'+id).id,'not-found');assert.ok(!html.includes('/games/'+id));}
  assert.equal(CLASSIC_ROADMAP.find(x=>x.id==='500').milestone,'BC-16');
  assert.equal(CLASSIC_ROADMAP.find(x=>x.id==='hola').milestone,'BC-22');
  assert.match(renderClassicGamePage('rollin-stoned'),/1, 2, 3 or 6 rows/);
  });
+
+test('PT-10 legacy Classics catalogue identifies Potopoly local play',()=>{
+ const tile=renderClassicsCatalogue().match(/<article class="ccc-game-tile"><h3>Potopoly<\/h3>[\s\S]*?<\/article>/)?.[0];assert.ok(tile);assert.match(tile,/Local play · no wallet/);assert.match(tile,/href="\/games\/potopoly"/);assert.doesNotMatch(tile,/Planned — not yet playable|Playable · 420ID/);
+});

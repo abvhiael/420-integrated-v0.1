@@ -39,5 +39,17 @@
     "requiredStatusChecks": [],
     "productionDeployment": false
   },
-  "gameplayActivation": false
+  "gameplayActivation": false,
+  "finalReconciliation": {
+    "baseline": "8612b4020cf3a86062d20aab44b3b40da2274776",
+    "priorQualifiedIntegration": "f5b98f0654a50f0d0f878377efa0aed05bac43af",
+    "changedSharedPaths": [
+      "bong-goggles/web/scripts/qualify-web.mjs",
+      ".github/workflows/bong-goggles-web.yml",
+      "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "docs/BONG-GOGGLES-ROADMAP.md"
+    ],
+    "method": "Exact disjoint insertion reconciliation; both independent publication allocations preserved. PT-10 changes outside CA-02 source checksum corpus. No combined publication rerun or production deployment.",
+    "priorAuthoritiesUnchanged": true
+  }
 }

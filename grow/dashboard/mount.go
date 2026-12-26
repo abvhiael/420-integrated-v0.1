@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/420integrated/420-integrated/grow/telemetry"
 	gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
 )
 
@@ -58,6 +59,7 @@ func mountPrivate(mux *http.ServeMux, db *sql.DB, account accountVerifier) error
 			return auth.Revoke(r.Context(), session.TenantID, parts[1], session.SubjectID)
 		},
 	}
+	mux.Handle("/v1/private/telemetry/ingest", telemetry.DeviceHandler{Store: telemetry.SQLStore{DB: db}})
 	mux.Handle("/v1/private/", service)
 	return nil
 }

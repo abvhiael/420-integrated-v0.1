@@ -10,7 +10,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R04 | Database architecture, migrations and isolation | CLOSED |
 | GROW-R05 | Tenant, membership and facility administration | CLOSED |
 | GROW-R06 | Plant lifecycle, genetics and cultivation records | CLOSED |
-| GROW-R07 | Environmental telemetry and equipment observation | PROPOSED |
+| GROW-R07 | Environmental telemetry and equipment observation | CLOSED |
 | GROW-R08 | Harvest, inventory, traceability and analytics | PROPOSED |
 | GROW-R09 | Dashboard completeness, accessibility and scaling | PROPOSED |
 | GROW-R10 | 420Location, Registry and public discovery | PROPOSED |
@@ -97,3 +97,11 @@ Initial run 52018735663 passed 52 Go unit tests/subtests, nine migration asserti
 ## GROW-R06 formal closeout — December 26, 2026
 
 [PR #1838](https://github.com/abvhiael/420-integrated-v0.1/pull/1838) merged at `c6daff0caed6d4a4fa0bd6917d3e39550667a217`; verified merge tree exactly matches the 36-path PR head `d5a720e7996cf580e7ecefc5986b013d4792c343`. All eight scope checks passed, preserving and skipping 125 existing jobs; no successful application suite repeated and no unrelated application jobs executed. [Permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/d6791dbcf2d3dceba996c2f5ce1e3881400e30f2/qualification/d5a720e7996cf580e7ecefc5986b013d4792c343/grow-r06-pr-closeout) — 9/9 checksum entries independently verified, plus 47/47 original and corrective qualification entries (**56/56 total**). R06 is CLOSED. GROW-AUD-008 remains OPEN for R09 pagination and remaining service/API/UI coverage. R07 is proposed, not initiated. No live deployment, genetic verification, equipment actuation or release authorization; release remains NO_GO.
+
+## GROW-R07 qualification evidence
+
+Initial run 52021934145 passed 53 Go tests/subtests, vet, backend build, 15 web tests, static build and Chromium; the historical fixture failed before migration 0018 because its zone ID was omitted. Corrective run 52022221835 passed ten migration assertions, signed-device TLS/real PostgreSQL integration and 12 affected dashboard/gateway tests/subtests. Four exact gofmt corrections are independently checked during integration. Permanent archives: `de7cb4e570479d142396ebe702a2bab4cfdeeefc` (21 entries) and `862d606e84b980981eb6848379f24687d47f197d` (15 entries). No successful application suite rerun. Simulated device qualification is distinct from [physical hardware acceptance](420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md); all eight physical criteria remain NOT EXECUTED. No actuation or live deployment is authorized. Release remains NO_GO.
+
+## GROW-R07 formal closeout — December 26, 2026
+
+[PR #1840](https://github.com/abvhiael/420-integrated-v0.1/pull/1840) merged at `30c096cc88c01b9b95f56875a256dfb968c15ef7`; verified merge tree exactly matches the 38-path PR head `65a33a5d5bc0f3a417a5b1610df1d3b52aa633fb`. All eight scope checks passed, preserving and skipping 133 existing jobs; no successful application suite repeated and no unrelated application jobs executed. [Permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/9b21c4ccd47790b807bdf94f3625434be81af902/qualification/65a33a5d5bc0f3a417a5b1610df1d3b52aa633fb/grow-r07-pr-closeout) — 9/9 checksum entries independently verified, plus 36/36 original and corrective qualification entries (**45/45 total**). GROW-R07 and the local GROW-AUD-009 finding are CLOSED. GROW-R08 is proposed, not initiated. [Separate real-hardware register](420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md) remains NOT EXECUTED (eight criteria); simulated hardware does not certify a physical device, calibration or deployment. Physical actuation is prohibited. Release remains NO_GO and live provider acceptance remains R16-gated.

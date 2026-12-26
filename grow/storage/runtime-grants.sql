@@ -40,6 +40,10 @@ SELECT format('GRANT SELECT ON grow_private.plants TO %I', :'runtime_role') \gex
 SELECT format('GRANT SELECT ON grow_private.cultivars TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.plant_lineage TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.plant_events TO %I', :'runtime_role') \gexec
+SELECT format('GRANT EXECUTE ON FUNCTION grow_private.sensor_change(text,text,uuid,uuid,uuid,uuid,text,text,text,bytea,text,timestamptz,timestamptz,integer) TO %I', :'runtime_role') \gexec
+SELECT format('GRANT EXECUTE ON FUNCTION grow_private.record_signed_observation(uuid,uuid,uuid,uuid,bigint,text,text,double precision,timestamptz,bytea,bytea) TO %I', :'runtime_role') \gexec
+SELECT format('GRANT EXECUTE ON FUNCTION grow_private.record_manual_observation(text,uuid,uuid,uuid,text,text,text,double precision,timestamptz) TO %I', :'runtime_role') \gexec
+SELECT format('GRANT SELECT ON grow_private.sensor_registry TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.observations TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.equipment TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.cultivation_events TO %I', :'runtime_role') \gexec

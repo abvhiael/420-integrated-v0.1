@@ -2,7 +2,7 @@ name: Bong Goggles CCC Account Multiplayer
 
 on:
   push:
-    branches-ignore: ['implementation/pt-11-multiplayer', 'implementation/pt-12-social']
+    branches-ignore: ['implementation/pt-11-multiplayer', 'implementation/pt-12-social', 'implementation/pt-13-recovery']
     paths:
       - 'services/bong-goggles-chaos/**'
       - 'services/bong-goggles-account-social/**'

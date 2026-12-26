@@ -1,0 +1,14 @@
+verified migration: 0001_initial
+verified migration: 0002_rooms
+verified migration: 0003_plant_lifecycle
+verified migration: 0004_telemetry
+verified migration: 0005_equipment
+verified migration: 0006_cultivation_history
+verified migration: 0007_harvest_analytics
+verified migration: 0008_harvest_plans
+verified migration: 0009_inventory_ledger
+verified migration: 0010_ai_assistance
+verified migration: 0011_ecosystem_outbox
+verified migration: 0012_dashboard_sessions
+verified migration: 0013_dashboard_certificates
+applied migration: 0014_dashboard_dual_identity

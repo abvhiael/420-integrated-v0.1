@@ -1,0 +1,17 @@
+{
+  "go-tests.jsonl": {
+    "pass": 48,
+    "fail": 0,
+    "skip": 0,
+    "packages": [
+      {
+        "package": "github.com/420integrated/420-integrated/grow/cmd/private-server",
+        "result": "pass"
+      },
+      {
+        "package": "github.com/420integrated/420-integrated/grow/dashboard",
+        "result": "pass"
+      }
+    ]
+  }
+}

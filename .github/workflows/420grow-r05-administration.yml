@@ -1,0 +1,332 @@
+name: GROW-R05 exact administration qualification
+on:
+  push:
+    branches: ['implementation/grow-r05-administration']
+    paths: ['.github/workflows/420grow-r05-administration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: grow-r05-administration-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: growci
+          POSTGRES_PASSWORD: growci
+          POSTGRES_DB: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U growci -d postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      GROW_BOOTSTRAP_DSN: postgresql://growci:growci@127.0.0.1:5432/postgres?sslmode=disable
+      GOTOOLCHAIN: local
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            /go.mod
+            /go.sum
+            /grow/
+            /scripts/grow-v2-migrate.py
+            /scripts/grow-admin/
+            /scripts/grow-identity/
+            /services/420id/app-gateway/
+            /services/420id/internal/browserorigin/
+          sparse-checkout-cone-mode: false
+      - name: Exact source and evidence identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p /tmp/grow-r05
+          printf '%s\n' "$GITHUB_SHA" > /tmp/grow-r05/SOURCE
+          printf '%s\n' "$GITHUB_RUN_ID" > /tmp/grow-r05/RUN-ID
+          git rev-parse HEAD^{tree} > /tmp/grow-r05/TREE
+          git ls-tree -r HEAD -- grow scripts/grow-admin scripts/grow-v2-migrate.py scripts/grow-identity go.mod go.sum services/420id/app-gateway services/420id/internal/browserorigin > /tmp/grow-r05/source-blobs.txt
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Provision nonprivileged offline owner and isolated PostgreSQL database
+        shell: bash
+        run: |
+          set -euo pipefail
+          owner_password="$(openssl rand -hex 24)"
+          echo "::add-mask::$owner_password"
+          psql -X -v ON_ERROR_STOP=1 "$GROW_BOOTSTRAP_DSN" -v owner_password="$owner_password" <<'SQL'
+          CREATE ROLE grow_r05_owner LOGIN PASSWORD :'owner_password' NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB NOREPLICATION;
+          CREATE DATABASE growr05 OWNER grow_r05_owner;
+          SQL
+          echo "GROW_MIGRATION_DATABASE_URL=postgresql://grow_r05_owner:$owner_password@127.0.0.1:5432/growr05?sslmode=disable" >> "$GITHUB_ENV"
+          psql -X -At "$GROW_BOOTSTRAP_DSN" -c 'SHOW server_version;' > /tmp/grow-r05/postgres-version.txt
+      - name: Real migration upgrade, rollback and exact replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/grow-v2-migrate.py scripts/grow-admin/onboard.py grow/storage/test/r05-migration.py
+          python3 grow/storage/test/r05-migration.py | tee /tmp/grow-r05/migration.log
+      - name: Restricted runtime grant and real tenant lifecycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime_password="$(openssl rand -hex 24)"
+          echo "::add-mask::$runtime_password"
+          psql -X -v ON_ERROR_STOP=1 "$GROW_BOOTSTRAP_DSN" -v runtime_password="$runtime_password" <<'SQL'
+          CREATE ROLE grow_r05_runtime LOGIN PASSWORD :'runtime_password' NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB NOREPLICATION;
+          SQL
+          psql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -v runtime_role=grow_r05_runtime -f grow/storage/runtime-grants.sql | tee /tmp/grow-r05/grants.log
+          GROW_DASHBOARD_TEST_DSN="postgresql://grow_r05_runtime:$runtime_password@127.0.0.1:5432/growr05?sslmode=disable" go test -race -json -tags grow_integration -count=1 -run '^TestR05TenantAdministrationLifecycle$' ./grow/dashboard | tee /tmp/grow-r05/lifecycle.jsonl
+      - name: Seal exact job evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/grow-r05
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: grow-r05-database-${{ github.sha }}
+          path: /tmp/grow-r05/
+          if-no-files-found: error
+          retention-days: 7
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: growci
+          POSTGRES_PASSWORD: growci
+          POSTGRES_DB: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U growci -d postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      GROW_BOOTSTRAP_DSN: postgresql://growci:growci@127.0.0.1:5432/postgres?sslmode=disable
+      GOTOOLCHAIN: local
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            /go.mod
+            /go.sum
+            /grow/
+            /scripts/grow-v2-migrate.py
+            /scripts/grow-admin/
+            /scripts/grow-identity/
+            /services/420id/app-gateway/
+            /services/420id/internal/browserorigin/
+          sparse-checkout-cone-mode: false
+      - name: Exact source and evidence identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p /tmp/grow-r05
+          printf '%s\n' "$GITHUB_SHA" > /tmp/grow-r05/SOURCE
+          printf '%s\n' "$GITHUB_RUN_ID" > /tmp/grow-r05/RUN-ID
+          git rev-parse HEAD^{tree} > /tmp/grow-r05/TREE
+          git ls-tree -r HEAD -- grow scripts/grow-admin scripts/grow-v2-migrate.py scripts/grow-identity go.mod go.sum services/420id/app-gateway services/420id/internal/browserorigin > /tmp/grow-r05/source-blobs.txt
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Verify changed Go formatting, dashboard unit tests and startup build
+        shell: bash
+        run: |
+          set -euo pipefail
+          go version | tee /tmp/grow-r05/go-version.txt
+          gofmt -d grow/dashboard/actions.go grow/dashboard/administration.go grow/dashboard/administration_r05_integration_test.go grow/dashboard/auth.go grow/dashboard/private_server.go grow/dashboard/handler.go grow/dashboard/projection.go grow/dashboard/projection_test.go grow/dashboard/identity_r03_integration_test.go grow/storage/runtime.go | tee /tmp/grow-r05/format.log
+          test ! -s /tmp/grow-r05/format.log
+          go vet ./grow/dashboard ./grow/storage ./grow/cmd/private-server 2>&1 | tee /tmp/grow-r05/vet.log
+          go test -json -count=1 ./grow/dashboard ./grow/cmd/private-server | tee /tmp/grow-r05/unit.jsonl
+          go build ./grow/cmd/private-server
+          printf '%s\n' PASS > /tmp/grow-r05/startup-build.txt
+      - name: Provision nonprivileged offline owner and isolated PostgreSQL database
+        shell: bash
+        run: |
+          set -euo pipefail
+          owner_password="$(openssl rand -hex 24)"
+          echo "::add-mask::$owner_password"
+          psql -X -v ON_ERROR_STOP=1 "$GROW_BOOTSTRAP_DSN" -v owner_password="$owner_password" <<'SQL'
+          CREATE ROLE grow_r05_owner LOGIN PASSWORD :'owner_password' NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB NOREPLICATION;
+          CREATE DATABASE growr05 OWNER grow_r05_owner;
+          SQL
+          echo "GROW_MIGRATION_DATABASE_URL=postgresql://grow_r05_owner:$owner_password@127.0.0.1:5432/growr05?sslmode=disable" >> "$GITHUB_ENV"
+          psql -X -At "$GROW_BOOTSTRAP_DSN" -c 'SHOW server_version;' > /tmp/grow-r05/postgres-version.txt
+      - name: Provision historical dashboard fixtures under current runtime grants
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/grow-v2-migrate.py | tee /tmp/grow-r05/migration.log
+          admin="postgresql://growci:growci@127.0.0.1:5432/growr05?sslmode=disable"
+          psql -X -v ON_ERROR_STOP=1 "$admin" -f scripts/grow-identity/fixture.sql -f grow/dashboard/qualify.sql | tee /tmp/grow-r05/fixture.log
+          psql -X -v ON_ERROR_STOP=1 "$admin" -c 'REVOKE grow_v2_test_runtime FROM grow_v2_dashboard_ci'
+          psql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -v runtime_role=grow_v2_dashboard_ci -f grow/storage/runtime-grants.sql | tee /tmp/grow-r05/grants.log
+          psql -X -v ON_ERROR_STOP=1 postgresql://growci:growci@127.0.0.1:5432/growaccounttest -f services/420id/app-gateway/schema.sql -f scripts/grow-identity/account-grants.sql | tee /tmp/grow-r05/account-fixture.log
+          echo "GROW_MIGRATION_DATABASE_URL=$admin" >> "$GITHUB_ENV"
+          echo "GROW_DASHBOARD_TEST_DSN=postgresql://grow_v2_dashboard_ci:ci-private-only@127.0.0.1:5432/growr05?sslmode=disable" >> "$GITHUB_ENV"
+          echo "GROW_420ID_TEST_DSN=postgresql://grow_r03_account:ci-account-only@127.0.0.1:5432/growaccounttest?sslmode=disable" >> "$GITHUB_ENV"
+      - name: Requalify affected real dashboard and gateway authorization matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -race -json -tags 'grow_integration grow_identity_integration' -count=1 -run '^(TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation|TestR03RealGatewayTLSRoleAndRevocationMatrix)$' ./grow/dashboard | tee /tmp/grow-r05/dashboard-regression.jsonl
+      - name: Seal exact job evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/grow-r05
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: grow-r05-regression-${{ github.sha }}
+          path: /tmp/grow-r05/
+          if-no-files-found: error
+          retention-days: 7
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            /go.mod
+            /go.sum
+            /grow/
+            /scripts/grow-v2-migrate.py
+            /scripts/grow-admin/
+            /scripts/grow-identity/
+            /services/420id/app-gateway/
+            /services/420id/internal/browserorigin/
+          sparse-checkout-cone-mode: false
+      - name: Exact source and evidence identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p /tmp/grow-r05
+          printf '%s\n' "$GITHUB_SHA" > /tmp/grow-r05/SOURCE
+          printf '%s\n' "$GITHUB_RUN_ID" > /tmp/grow-r05/RUN-ID
+          git rev-parse HEAD^{tree} > /tmp/grow-r05/TREE
+          git ls-tree -r HEAD -- grow scripts/grow-admin scripts/grow-v2-migrate.py scripts/grow-identity go.mod go.sum services/420id/app-gateway services/420id/internal/browserorigin > /tmp/grow-r05/source-blobs.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Private client contract and static publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version > /tmp/grow-r05/node-version.txt
+          node --check grow/web/workspace.js
+          node --test grow/web/test/administration-r05.test.js grow/web/test/workspace.test.js grow/web/test/authority-r02.test.js | tee /tmp/grow-r05/web-tests.log
+          node grow/web/scripts/build.mjs | tee /tmp/grow-r05/build.log
+      - name: Chromium owner administration and manager hierarchy
+        shell: bash
+        run: |
+          set -euo pipefail
+          node grow/web/test/administration-browser.mjs | tee /tmp/grow-r05/chromium.log
+      - name: Seal exact job evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/grow-r05
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: grow-r05-browser-${{ github.sha }}
+          path: /tmp/grow-r05/
+          if-no-files-found: error
+          retention-days: 7
+  archive:
+    needs: [database, regression, browser]
+    if: always() && !cancelled() && github.ref == 'refs/heads/implementation/grow-r05-administration'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+          persist-credentials: true
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            /qualification/${{ github.sha }}/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grow-r05-*-${{ github.sha }}
+          path: /tmp/grow-r05-retain
+          merge-multiple: false
+      - name: Permanently archive and verify exact-source job evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="qualification/$GITHUB_SHA/grow-r05-administration"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          for job in database regression browser; do
+            src="/tmp/grow-r05-retain/grow-r05-$job-$GITHUB_SHA"
+            (cd "$src" && sha256sum -c SHA256SUMS && test "$(cat SOURCE)" = "$GITHUB_SHA" && test "$(cat RUN-ID)" = "$GITHUB_RUN_ID")
+            cp -a "$src" "$dest/$job"
+          done
+          printf '%s\n' '{"database":"${{ needs.database.result }}","regression":"${{ needs.regression.result }}","browser":"${{ needs.browser.result }}"}' > "$dest/RESULTS.json"
+          (cd "$dest" && sha256sum RESULTS.json */SHA256SUMS > SHA256SUMS)
+          git add -f "$dest"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "[skip ci] [CF-Pages-Skip] Archive GROW-R05 exact administration evidence $GITHUB_SHA"
+          git push origin HEAD:qualification-evidence || {
+            git fetch --depth=1 origin qualification-evidence
+            git rebase FETCH_HEAD
+            git push origin HEAD:qualification-evidence
+          }
+          archive="$(git rev-parse HEAD)"
+          git fetch origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor "$archive" FETCH_HEAD
+          for directory in "$dest" "$dest/database" "$dest/regression" "$dest/browser"; do
+            while read -r digest name; do
+              name="${name#./}"
+              actual="$(git show "$archive:$directory/$name" | sha256sum | cut -d' ' -f1)"
+              test "$actual" = "$digest"
+            done < "$directory/SHA256SUMS"
+          done
+          echo "GROW-R05_ARCHIVE=$archive"

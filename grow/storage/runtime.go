@@ -23,6 +23,7 @@ var migrationNames = []string{
 	"0008_harvest_plans", "0009_inventory_ledger", "0010_ai_assistance",
 	"0011_ecosystem_outbox", "0012_dashboard_sessions",
 	"0013_dashboard_certificates", "0014_dashboard_dual_identity", "0015_database_isolation",
+	"0016_tenant_administration",
 }
 
 var tablePattern = regexp.MustCompile(`(?i)CREATE TABLE (?:IF NOT EXISTS )?grow_private\.([a-z0-9_]+)`)
@@ -134,7 +135,7 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 		return errors.New("unsafe Grow migration readiness view grants")
 	}
 	var current, recorded string
-	err = tx.QueryRowContext(ctx, "SELECT fingerprint,grow_private.schema_snapshot() FROM grow_private.schema_attestation WHERE version=15").Scan(&recorded, &current)
+	err = tx.QueryRowContext(ctx, "SELECT fingerprint,grow_private.schema_snapshot() FROM grow_private.schema_attestation WHERE version=16").Scan(&recorded, &current)
 	if err != nil || recorded == "" || recorded != current {
 		return errors.New("Grow schema fingerprint mismatch")
 	}
@@ -201,11 +202,11 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 	if err != nil {
 		return errors.New("Grow column grant inspection failed")
 	}
-	// A trusted migration owner and only the two read-only functions are
-	// available to the runtime, including the inventory trigger definer owner.
+	// Only attested read helpers and the constrained administration function
+	// are available to the runtime.
 	err = tx.QueryRowContext(ctx, `SELECT coalesce(bool_and(
  p.proowner=n.nspowner AND NOT(o.rolsuper OR o.rolbypassrls OR o.rolcreaterole OR o.rolcreatedb OR o.rolreplication)
- AND has_function_privilege(current_user,p.oid,'EXECUTE')=(p.proname IN ('current_tenant','schema_snapshot'))
+ AND has_function_privilege(current_user,p.oid,'EXECUTE')=(p.proname IN ('current_tenant','schema_snapshot','admin_change'))
  AND NOT EXISTS (SELECT 1 FROM aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE')),false)
  FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace JOIN pg_roles o ON o.oid=p.proowner
  WHERE n.nspname='grow_private'`).Scan(&safe)

@@ -26,6 +26,7 @@ WHERE n.nspname='grow_private' AND c.relkind IN ('r','v') AND a.attnum>0 AND NOT
 SELECT format('REVOKE ALL ON ALL FUNCTIONS IN SCHEMA grow_private FROM %I', :'runtime_role') \gexec
 SELECT format('GRANT USAGE ON SCHEMA grow_private TO %I', :'runtime_role') \gexec
 SELECT format('GRANT EXECUTE ON FUNCTION grow_private.current_tenant(), grow_private.schema_snapshot() TO %I', :'runtime_role') \gexec
+SELECT format('GRANT EXECUTE ON FUNCTION grow_private.admin_change(text,uuid,text,text,text,uuid,uuid,uuid,text,bigint,uuid) TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.migration_readiness TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.schema_attestation TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.tenants TO %I', :'runtime_role') \gexec

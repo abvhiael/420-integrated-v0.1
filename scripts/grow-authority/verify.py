@@ -108,7 +108,11 @@ def packages():
             if p in seen:continue
             require(p in pkgs,"missing dependency "+p)
             seen.add(p)
-            todo.extend(pkgs[p].get("Imports",[]))
+            for dependency in pkgs[p].get("Imports",[]):
+                if dependency == "C":
+                    require(pkgs[p].get("Standard"), "non-stdlib cgo import outside authority boundary: "+p)
+                    continue
+                todo.append(dependency)
         return seen
     public=closure(MODULE+"grow/cmd/server")
     private=closure(MODULE+"grow/cmd/private-server")

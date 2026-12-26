@@ -4,6 +4,7 @@ on:
     branches: ['implementation/hsm-ux01-showcase']
     paths:
       - 'commerce/web/showcase/**'
+      - '!commerce/web/showcase/qualification/**'
       - 'commerce/web/scripts/build.mjs'
       - '.github/workflows/hsm-ux01-showcase.yml'
 permissions:
@@ -14,27 +15,82 @@ concurrency:
 jobs:
   showcase:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
-      - name: Verify exact source
-        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify exact source and retained qualification boundary
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$RUNNER_TEMP/hsm-ux01"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/hsm-ux01/SOURCE-SHA"
+          git diff --name-only 8009b780e12ce5071dd3c20dbe484ab37412ffdd HEAD > "$RUNNER_TEMP/hsm-ux01/CHANGED-PATHS"
+          if grep -Ev '^([.]github/workflows/hsm-ux01-showcase[.]yml|commerce/web/showcase/qualification/.*)$' "$RUNNER_TEMP/hsm-ux01/CHANGED-PATHS"; then
+            echo 'Retained catalogue qualification no longer applies; unexpected source changes' >&2
+            exit 1
+          fi
+          git diff --exit-code 8009b780e12ce5071dd3c20dbe484ab37412ffdd HEAD -- commerce/web/showcase/catalog.js commerce/web/showcase/catalog.test.js commerce/web/showcase/assets commerce/web/scripts/build.mjs commerce/web/package-lock.json packages/420-sdk
+          cp commerce/web/showcase/qualification/original/* "$RUNNER_TEMP/hsm-ux01/"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: commerce/web/package-lock.json
-      - name: Install locked web dependencies
-        run: npm ci --prefix commerce/web
-      - name: Verify catalogue and PNG inventory
-        run: node --test commerce/web/showcase/catalog.test.js
+          cache-dependency-path: |
+            commerce/web/package-lock.json
+            packages/420-sdk/package-lock.json
+      - name: Install locked web and SDK dependencies
+        run: |
+          npm ci --prefix commerce/web --ignore-scripts
+          npm ci --prefix packages/420-sdk --ignore-scripts
+      - name: Compile required Commerce SDK
+        shell: bash
+        run: |
+          npm run build --prefix packages/420-sdk 2>&1 | tee "$RUNNER_TEMP/hsm-ux01/sdk-build.log"
+          test -s packages/420-sdk/dist/commerce.js
       - name: Build publication
-        run: npm run build --prefix commerce/web
+        shell: bash
+        run: npm run build --prefix commerce/web 2>&1 | tee "$RUNNER_TEMP/hsm-ux01/publication.log"
+      - name: Verify publication bytes against source manifest
+        shell: bash
+        run: |
+          node --input-type=module <<'JS' | tee "$RUNNER_TEMP/hsm-ux01/publication-inventory.json"
+          import {readFileSync,readdirSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const source='commerce/web/showcase/', output='commerce/web/dist/';
+          const m=JSON.parse(readFileSync(source+'assets/manifest.json','utf8'));
+          const paths=[m.hero,...m.products.map(x=>x.path),...m.merchants.map(x=>x.path),...m.ui];
+          assert.equal(paths.length,97);assert.equal(new Set(paths).size,97);
+          const sha=b=>createHash('sha256').update(b).digest('hex');
+          const assets=paths.map(path=>{const a=readFileSync(source+path), b=readFileSync(output+'showcase/'+path);assert.deepEqual(a,b,path);return {path,sha256:sha(b),bytes:b.length};});
+          const actual=readdirSync(output+'showcase/assets',{recursive:true,withFileTypes:true}).filter(x=>x.isFile()).map(x=>(x.parentPath+'/'+x.name).split('/showcase/').at(-1)).sort();
+          assert.deepEqual(actual,[...paths,'assets/manifest.json'].sort());
+          const html=readFileSync(output+'index.html','utf8');assert.equal(html,readFileSync(output+'demo.html','utf8'));assert.match(html,/Demonstration Marketplace/);
+          for(const p of ['public.html','builder.html','operations.html','public.js','app.js','operations.js','_headers'])assert.ok(readFileSync(output+p).length>0,p);
+          console.log(JSON.stringify({assets,root:'demo',canonicalEntrypointsPreserved:true},null,2));
+          JS
       - name: Install Chromium only
         working-directory: commerce/web
         run: npx playwright install --with-deps chromium
       - name: Verify published demo at desktop tablet and mobile sizes
-        run: node commerce/web/showcase/browser.mjs
+        shell: bash
+        run: node commerce/web/showcase/browser.mjs 2>&1 | tee "$RUNNER_TEMP/hsm-ux01/browser.log"
+      - name: Seal qualification evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/hsm-ux01"
+          cd "$RUNNER_TEMP/hsm-ux01"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-ux01-publication-evidence
+          path: ${{ runner.temp }}/hsm-ux01/
+          if-no-files-found: error
+          retention-days: 30

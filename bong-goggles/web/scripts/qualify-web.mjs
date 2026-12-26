@@ -158,6 +158,8 @@ const pt02Catalogue=files.find(f=>normalize(f.path)==='core/games-ui.js');
 const pt02Growth=518;
 if(!pt02Catalogue||pt02Catalogue.size<=pt02Growth||pt02Growth>1024)throw Error('PT-02 catalogue allocation');
 pt02Catalogue.size-=pt02Growth;pt02Bytes+=pt02Growth;
+// PT-16 explicit local catalogue links and accurate availability description.
+for(const [name,growth] of Object.entries({'core/games-ui.js':166,'core/classics.js':87})){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<=growth)throw Error('PT-16 catalogue budget '+name);f.size-=growth;pt02Bytes+=growth;}
 const pt10LegacyCatalogue=files.find(f=>normalize(f.path)==='core/classics-ui.js');
 const pt10LegacyGrowth=11;
 if(!pt10LegacyCatalogue||pt10LegacyCatalogue.size<=pt10LegacyGrowth||pt10LegacyGrowth>64)throw Error('PT-10 legacy catalogue allocation');

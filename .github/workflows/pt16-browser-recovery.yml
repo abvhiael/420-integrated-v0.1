@@ -1,0 +1,184 @@
+name: PT-16 recover exact qualified package and outstanding Chromium
+on:
+  push:
+    branches: [implementation/pt-16-production]
+    paths: ['.github/workflows/pt16-browser-recovery.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 10
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify retained original success and exact corrective scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=qualification/pt16/run-52021756863
+          dest=qualification/pt16-live
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE-SHA"
+          test "$(cat "$dest/SOURCE-SHA")" = "$GITHUB_SHA"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(wc -l < SHA256SUMS)" -eq 18) | tee "$dest/retained.log"
+          python3 - <<'PY' | tee -a "$dest/retained.log"
+          import json,subprocess
+          from pathlib import Path
+          a=Path('qualification/pt16/run-52021756863')
+          original='8f020d200e6bee64c094131da78120a4ddbfda2f'
+          archive='f1a0e068e293959ccc84d88e2911a2202a92c6d2'
+          allowed={'.github/workflows/pt16-browser-recovery.yml','bong-goggles/web/test/potopoly-pt16-live.mjs'}
+          def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
+          assert set(git('diff','--name-only',archive,'HEAD').splitlines())==allowed
+          assert all(p.startswith(str(a)+'/') for p in git('diff','--name-only',original,archive).splitlines())
+          assert (a/'SOURCE-SHA').read_text().strip()==original
+          assert json.loads((a/'RECEIPT.json').read_text())['candidate']=='failure'
+          p=json.loads((a/'PACKAGE.json').read_text());assert p['status']=='PASS' and p['artwork']==181 and len(p['runtime'])==28
+          assert '--- PASS: TestPT16ReleaseAuthorization' in (a/'backend-activation.log').read_text()
+          assert '--- PASS: TestPT13CombinedMigration' in (a/'migration.log').read_text()
+          assert '# pass 1' in (a/'frontend.log').read_text()
+          assert 'go1.26.12' in (a/'backend-build.txt').read_text()
+          assert json.loads((a/'PACKAGE-RECEIPT.json').read_text())['artifact']==''
+          print('PT16 retained backend, migration, catalogue, 181 artwork and 28 runtime checks; only browser and package recovery authorized')
+          PY
+          git diff --check f1a0e068e293959ccc84d88e2911a2202a92c6d2 HEAD
+          cp "$src/PACKAGE.json" "$src/package.sha256" "$src/previous-runtime.json" "$src/pages-before.json" "$dest/"
+          git diff --name-only f1a0e068e293959ccc84d88e2911a2202a92c6d2 HEAD > "$dest/SCOPE.txt"
+          xargs sha256sum < "$dest/SCOPE.txt" > "$dest/SOURCE-CHECKSUMS"
+          node --check bong-goggles/web/test/potopoly-pt16-live.mjs
+      - name: Recover production build environment without changing deployment
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node scripts/pt16-pages.mjs prepare
+          cmp ../../qualification/pt16-live/previous-runtime.json ../../qualification/pt16/run-52021756863/previous-runtime.json
+          cmp ../../qualification/pt16-live/pages-before.json ../../qualification/pt16/run-52021756863/pages-before.json
+      - name: Reconstruct missing package only and verify entire original checksum manifest
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build 2>&1 | tee ../../qualification/pt16-live/package-recovery.log
+          (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > ../../qualification/pt16-live/recovered-package.sha256
+          cmp ../../qualification/pt16-live/package.sha256 ../../qualification/pt16-live/recovered-package.sha256
+          (cd dist; sha256sum -c ../../../qualification/pt16-live/package.sha256) > ../../qualification/pt16-live/package-readback.log
+          echo "PT16 exact full package reconstructed; no backend, catalogue or independent artwork requalification" | tee -a ../../qualification/pt16-live/package-recovery.log
+      - uses: actions/upload-artifact@v4
+        id: package
+        with:
+          name: pt16-recovered-exact-pages-package
+          path: bong-goggles/web/dist/
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 7
+      - name: Execute only outstanding desktop and mobile Chromium with image lifecycle diagnostics
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 18765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/pt16-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:18765/games/potopoly/ >/dev/null; then break; fi; sleep 1; done
+          PT16_ORIGIN=http://127.0.0.1:18765 node test/potopoly-pt16-live.mjs 2>&1 | tee ../../qualification/pt16-live/staged-browser.log
+      - name: Seal available recovery evidence
+        if: always() && !cancelled()
+        shell: bash
+        env:
+          PACKAGE_ID: ${{ steps.package.outputs.artifact-id }}
+          PACKAGE_DIGEST: ${{ steps.package.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          dest=qualification/pt16-live
+          mkdir -p "$dest"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$dest/RUN-ID"
+          printf '%s\n' "$GITHUB_SHA" > "$dest/SOURCE-SHA"
+          python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          Path('qualification/pt16-live/PACKAGE-RECEIPT.json').write_text(json.dumps({'artifact':os.environ.get('PACKAGE_ID'),'digest':os.environ.get('PACKAGE_DIGEST'),'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'originalSource':'8f020d200e6bee64c094131da78120a4ddbfda2f'},indent=2)+'\n')
+          PY
+          (cd "$dest"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        id: evidence
+        if: always() && !cancelled()
+        with:
+          name: pt16-browser-recovery-evidence
+          path: qualification/pt16-live/
+          if-no-files-found: error
+          retention-days: 30
+    outputs:
+      evidence_id: ${{ steps.evidence.outputs.artifact-id }}
+      package_id: ${{ steps.package.outputs.artifact-id }}
+      package_digest: ${{ steps.package.outputs.artifact-digest }}
+  archive:
+    needs: recover
+    if: always() && !cancelled() && needs.recover.outputs.evidence_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qualification/pt16/
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt16-browser-recovery-evidence
+          path: ${{ runner.temp }}/pt16-evidence
+      - name: Permanently archive and verify exact recovery evidence
+        shell: bash
+        env:
+          RESULT: ${{ needs.recover.result }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/pt16-evidence"
+          dest="qualification/pt16/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import os,json,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'recovery':os.environ['RESULT'],'productionMultiplayer':False},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          branch=implementation/pt-16-production
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-16 archive browser/package recovery $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt16-readback"
+          git archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt16-readback"
+          (cd "$RUNNER_TEMP/pt16-readback/$dest"; sha256sum -c SHA256SUMS)
+          printf 'PT16 permanent recovery readback: %s\n' "$archived"
+    outputs:
+      package_id: ${{ needs.recover.outputs.package_id }}
+      package_digest: ${{ needs.recover.outputs.package_digest }}

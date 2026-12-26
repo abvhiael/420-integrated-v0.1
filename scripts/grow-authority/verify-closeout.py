@@ -72,6 +72,7 @@ def main():
     q=reg["milestones"][1]
     require(reg["release"]=="NO_GO" and q["status"]=="IN_PROGRESS" and q["qualification_status"]=="PASS_INTEGRATION_PENDING","acceptance drift")
     require(q["qualified_sha"]==QUALIFIED and q["qualification_run"]==51996675276 and q["manifest_entries_verified"]==25 and q["go_tests_and_subtests_passed"]==76 and q["postgres_integration_passed"]==1 and q["browser_interface_tests_passed"]==16,"qualification drift")
+    print("GROW-R02 exact qualified source and canonical formatting verified", flush=True)
     print(json.dumps({"scope":"PASS","head":head,"base":base,"qualified_source":QUALIFIED,"exact_paths":sorted(EXPECTED),"gofmt_verified":GOFILES,"unchanged_executable_jobs":count,"workflow_owners":OWNERS,"retained_tests":93,"retained_evidence":25},indent=2))
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write("isolated=true\n")

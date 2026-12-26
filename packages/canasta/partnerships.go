@@ -1,0 +1,2 @@
+package canasta
+func form(s *State,i int,strict bool){if s.Players!=3||s.Solo!=-1{return};s.Solo=i;a:=[]int{};for _,j:=range seats(s){if j!=i{a=append(a,j)}};dst:=s.Melds[a[0]];for _,m:=range s.Melds[a[1]]{k:=meldIndex(dst,m.Rank);if k<0{dst=append(dst,m);continue};combined:=concat(dst[k].Cards,m.Cards);if count(combined,wild)>3{require(!strict,"partnership-wild-cap");dst=append(dst,m)}else{dst[k].Cards=sorted(combined)}};s.Melds[a[1]]=[]Meld{};sortMelds(dst);s.Melds[a[0]]=dst}

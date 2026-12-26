@@ -1,0 +1,2019 @@
+{
+  "schema_version": 1,
+  "milestone": "GROW-R01",
+  "status": "PARTIAL_PENDING_INDEPENDENT_REVERSE_DEPENDENCY_AND_EVIDENCE_QUALIFICATION",
+  "repository": "abvhiael/420-integrated-v0.1",
+  "baseline": "df33444f6755b32fc1f38735eba42f1a20a0f787",
+  "baseline_tree": "2115524939e9ac0c63334b3be9f9be4b0e3571bd",
+  "previous_qualified_candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
+  "previous_tree": "7619b62fa5d058d4c56187eff1c2a1b6667ccf7e",
+  "tree_entries": 26669,
+  "previous_tree_entries": 7939,
+  "tree_truncated": false,
+  "grow_files": [
+    {
+      "path": "grow/assistance/orchestrator.go",
+      "git_blob_sha": "f8ab1688262a76616910c995d1f905863bc4a064",
+      "mode": "100644",
+      "bytes": 2815,
+      "previous_blob_sha": "f8ab1688262a76616910c995d1f905863bc4a064",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/assistance/orchestrator_test.go",
+      "git_blob_sha": "03fcbf9ba6b750e944612b78f2ac842ede047ffd",
+      "mode": "100644",
+      "bytes": 3164,
+      "previous_blob_sha": "03fcbf9ba6b750e944612b78f2ac842ede047ffd",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/assistance/postgres.go",
+      "git_blob_sha": "94df020beefe11798a81d7b4a338601a845d5fb0",
+      "mode": "100644",
+      "bytes": 7738,
+      "previous_blob_sha": "94df020beefe11798a81d7b4a338601a845d5fb0",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/assistance/qualify.sql",
+      "git_blob_sha": "8a27bafd6aa530155d98338e4323a4a5213dd28f",
+      "mode": "100644",
+      "bytes": 6013,
+      "previous_blob_sha": "8a27bafd6aa530155d98338e4323a4a5213dd28f",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/assistance/service.go",
+      "git_blob_sha": "7ff113cf87b1ed2c16b30c64000d427ddab968f0",
+      "mode": "100644",
+      "bytes": 5858,
+      "previous_blob_sha": "7ff113cf87b1ed2c16b30c64000d427ddab968f0",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/assistance/service_test.go",
+      "git_blob_sha": "6120734a8bf01c120f5b3b057d8cafa12ba7749b",
+      "mode": "100644",
+      "bytes": 5364,
+      "previous_blob_sha": "6120734a8bf01c120f5b3b057d8cafa12ba7749b",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/cmd/private-server/main.go",
+      "git_blob_sha": "41237866ad81a09dc55f0a12a6bc7c456ccbf313",
+      "mode": "100644",
+      "bytes": 5094,
+      "previous_blob_sha": "41237866ad81a09dc55f0a12a6bc7c456ccbf313",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/cmd/server/main.go",
+      "git_blob_sha": "47e2f4e486bc7075093a9e04d2b8f82bbb6c0cd6",
+      "mode": "100644",
+      "bytes": 1549,
+      "previous_blob_sha": "47e2f4e486bc7075093a9e04d2b8f82bbb6c0cd6",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/cultivation/postgres.go",
+      "git_blob_sha": "d6b021c7bee05cf601093a991ad36d1a19ebcaf6",
+      "mode": "100644",
+      "bytes": 2340,
+      "previous_blob_sha": "d6b021c7bee05cf601093a991ad36d1a19ebcaf6",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/cultivation/qualify.sql",
+      "git_blob_sha": "1d6b7b8ffcd1792ef7c3a4210549f4bdafd75eec",
+      "mode": "100644",
+      "bytes": 3237,
+      "previous_blob_sha": "1d6b7b8ffcd1792ef7c3a4210549f4bdafd75eec",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/cultivation/service.go",
+      "git_blob_sha": "0a4acac8afac6e371acdfc61dbabb816b41b1e21",
+      "mode": "100644",
+      "bytes": 3418,
+      "previous_blob_sha": "0a4acac8afac6e371acdfc61dbabb816b41b1e21",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/cultivation/service_test.go",
+      "git_blob_sha": "a068d2584cddcb9e5b29d4cabe4afe723ef0c8fa",
+      "mode": "100644",
+      "bytes": 3986,
+      "previous_blob_sha": "a068d2584cddcb9e5b29d4cabe4afe723ef0c8fa",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/actions.go",
+      "git_blob_sha": "a7adeb8142473f02c5afc07698bf8c902348ec08",
+      "mode": "100644",
+      "bytes": 7810,
+      "previous_blob_sha": "a7adeb8142473f02c5afc07698bf8c902348ec08",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/auth.go",
+      "git_blob_sha": "3dc0a2f96fb6a56dae5c6a0ffa90a5c2b367f9e8",
+      "mode": "100644",
+      "bytes": 5549,
+      "previous_blob_sha": "3dc0a2f96fb6a56dae5c6a0ffa90a5c2b367f9e8",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/auth_test.go",
+      "git_blob_sha": "0f51da7da0652afe6b8bab2c6e8ec58220257d93",
+      "mode": "100644",
+      "bytes": 754,
+      "previous_blob_sha": "0f51da7da0652afe6b8bab2c6e8ec58220257d93",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/certificate.go",
+      "git_blob_sha": "b2fadd34f88dfde50898554c7d3c4704587d7cc6",
+      "mode": "100644",
+      "bytes": 2440,
+      "previous_blob_sha": "b2fadd34f88dfde50898554c7d3c4704587d7cc6",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/certificate_integration_test.go",
+      "git_blob_sha": "a9de70b45cc7e9c16d1b753a13956f3807547556",
+      "mode": "100644",
+      "bytes": 4463,
+      "previous_blob_sha": "a9de70b45cc7e9c16d1b753a13956f3807547556",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/handler.go",
+      "git_blob_sha": "61c6bcd1d429a3b54ab604b97a5d62b1a5a548f1",
+      "mode": "100644",
+      "bytes": 3786,
+      "previous_blob_sha": "61c6bcd1d429a3b54ab604b97a5d62b1a5a548f1",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/handler_test.go",
+      "git_blob_sha": "9753178da8c6237c02165090880ea636021e6f25",
+      "mode": "100644",
+      "bytes": 2186,
+      "previous_blob_sha": "9753178da8c6237c02165090880ea636021e6f25",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/integration_test.go",
+      "git_blob_sha": "9867bc2d076f6eedd161a92dca5e4a47e0d5d4c4",
+      "mode": "100644",
+      "bytes": 10089,
+      "previous_blob_sha": "9867bc2d076f6eedd161a92dca5e4a47e0d5d4c4",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/mount.go",
+      "git_blob_sha": "14e23e96d473e7ec6cb61d8860ac4a53297c34ae",
+      "mode": "100644",
+      "bytes": 1489,
+      "previous_blob_sha": "14e23e96d473e7ec6cb61d8860ac4a53297c34ae",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/private_server.go",
+      "git_blob_sha": "1c3b0b0dd0dcc96ba39c3c7c5eb0f8101d0f97db",
+      "mode": "100644",
+      "bytes": 6208,
+      "previous_blob_sha": "1c3b0b0dd0dcc96ba39c3c7c5eb0f8101d0f97db",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/projection.go",
+      "git_blob_sha": "160f00a83c310bf1035f4fcd87119e00c4310f77",
+      "mode": "100644",
+      "bytes": 4595,
+      "previous_blob_sha": "160f00a83c310bf1035f4fcd87119e00c4310f77",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/projection_test.go",
+      "git_blob_sha": "0a4a5ab65b616db164b348e73423c31f90d6601a",
+      "mode": "100644",
+      "bytes": 815,
+      "previous_blob_sha": "0a4a5ab65b616db164b348e73423c31f90d6601a",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/qualify.sql",
+      "git_blob_sha": "664b3f314ba3f23452fa4f452f2a575ce1f3ec33",
+      "mode": "100644",
+      "bytes": 7270,
+      "previous_blob_sha": "664b3f314ba3f23452fa4f452f2a575ce1f3ec33",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/dashboard/security_v214_test.go",
+      "git_blob_sha": "8fdad2ee8a749a58d1eb83172ea1d6809aadc210",
+      "mode": "100644",
+      "bytes": 3569,
+      "previous_blob_sha": "8fdad2ee8a749a58d1eb83172ea1d6809aadc210",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/equipment/postgres.go",
+      "git_blob_sha": "542e400344f2c664bf2fdc19351f9f39f284d514",
+      "mode": "100644",
+      "bytes": 2115,
+      "previous_blob_sha": "542e400344f2c664bf2fdc19351f9f39f284d514",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/equipment/qualify.sql",
+      "git_blob_sha": "2dddc3991d418bc9164e6d9c092eab2f1cc5fdc6",
+      "mode": "100644",
+      "bytes": 2650,
+      "previous_blob_sha": "2dddc3991d418bc9164e6d9c092eab2f1cc5fdc6",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/equipment/service.go",
+      "git_blob_sha": "d9728e849b33bfa973d1024eeef4c58ca0c77d64",
+      "mode": "100644",
+      "bytes": 5115,
+      "previous_blob_sha": "d9728e849b33bfa973d1024eeef4c58ca0c77d64",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/equipment/service_test.go",
+      "git_blob_sha": "4b28fb76be0d83e71ee5bfdc6d377c6490591f1b",
+      "mode": "100644",
+      "bytes": 4379,
+      "previous_blob_sha": "4b28fb76be0d83e71ee5bfdc6d377c6490591f1b",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/facility/postgres.go",
+      "git_blob_sha": "f072bd47db7982a36e33dbd417edebde88b43e89",
+      "mode": "100644",
+      "bytes": 5023,
+      "previous_blob_sha": "f072bd47db7982a36e33dbd417edebde88b43e89",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/facility/qualify.sql",
+      "git_blob_sha": "a7f47ed6f75a5723f4a62ca7f2206e4b6d81e251",
+      "mode": "100644",
+      "bytes": 2477,
+      "previous_blob_sha": "a7f47ed6f75a5723f4a62ca7f2206e4b6d81e251",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/facility/service.go",
+      "git_blob_sha": "6d8645a3ebeb37afe2820d0884cbad7d73067739",
+      "mode": "100644",
+      "bytes": 5716,
+      "previous_blob_sha": "6d8645a3ebeb37afe2820d0884cbad7d73067739",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/facility/service_test.go",
+      "git_blob_sha": "a9863113a29bbaa9ba7a9b529d92fec7905b6235",
+      "mode": "100644",
+      "bytes": 5219,
+      "previous_blob_sha": "a9863113a29bbaa9ba7a9b529d92fec7905b6235",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/harvest/planning_postgres.go",
+      "git_blob_sha": "8ac8998bac6421f0b2971a1d3eaee38ef7ac8737",
+      "mode": "100644",
+      "bytes": 1978,
+      "previous_blob_sha": "8ac8998bac6421f0b2971a1d3eaee38ef7ac8737",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/harvest/postgres.go",
+      "git_blob_sha": "2b1d4a8900557e8180d0694bb74e2160b62ecff1",
+      "mode": "100644",
+      "bytes": 2541,
+      "previous_blob_sha": "2b1d4a8900557e8180d0694bb74e2160b62ecff1",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/harvest/qualify.sql",
+      "git_blob_sha": "2d960040ff68662db14dec25e06cd5a9063505ed",
+      "mode": "100644",
+      "bytes": 4586,
+      "previous_blob_sha": "2d960040ff68662db14dec25e06cd5a9063505ed",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/harvest/report.go",
+      "git_blob_sha": "1727eca0fee61ea12b9d17406d10d6e958e03208",
+      "mode": "100644",
+      "bytes": 6119,
+      "previous_blob_sha": "1727eca0fee61ea12b9d17406d10d6e958e03208",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/harvest/report_test.go",
+      "git_blob_sha": "41e865dd52f8d24061e6299d5e894fbb26115de0",
+      "mode": "100644",
+      "bytes": 3127,
+      "previous_blob_sha": "41e865dd52f8d24061e6299d5e894fbb26115de0",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/harvest/service.go",
+      "git_blob_sha": "12dd9cfd71637048d42a4b5b79346662b304e6f2",
+      "mode": "100644",
+      "bytes": 4847,
+      "previous_blob_sha": "12dd9cfd71637048d42a4b5b79346662b304e6f2",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/harvest/service_test.go",
+      "git_blob_sha": "a856beafc2607fa603126b2510697c39df0f3881",
+      "mode": "100644",
+      "bytes": 5538,
+      "previous_blob_sha": "a856beafc2607fa603126b2510697c39df0f3881",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/integrations/postgres.go",
+      "git_blob_sha": "be4dda58d402331b63d7ee3eb4877611e8de0be9",
+      "mode": "100644",
+      "bytes": 4001,
+      "previous_blob_sha": "be4dda58d402331b63d7ee3eb4877611e8de0be9",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/integrations/qualify.sql",
+      "git_blob_sha": "67aa1c883a1c8a57f224d2276e3dd9e1d7ae63d5",
+      "mode": "100644",
+      "bytes": 3144,
+      "previous_blob_sha": "67aa1c883a1c8a57f224d2276e3dd9e1d7ae63d5",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/integrations/service.go",
+      "git_blob_sha": "35d49e7bfb779b8eecfba7a440a3c02c6ac6b9c4",
+      "mode": "100644",
+      "bytes": 3599,
+      "previous_blob_sha": "35d49e7bfb779b8eecfba7a440a3c02c6ac6b9c4",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/integrations/service_test.go",
+      "git_blob_sha": "d1a56a3feed00ab21474b6348d498245329fecb1",
+      "mode": "100644",
+      "bytes": 4588,
+      "previous_blob_sha": "d1a56a3feed00ab21474b6348d498245329fecb1",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/inventory/postgres.go",
+      "git_blob_sha": "2c03104226da08552141f0250081be643c60030b",
+      "mode": "100644",
+      "bytes": 7093,
+      "previous_blob_sha": "2c03104226da08552141f0250081be643c60030b",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/inventory/qualify.sql",
+      "git_blob_sha": "0d3beec5f29c65190eb9858984c11b4270b52a31",
+      "mode": "100644",
+      "bytes": 8216,
+      "previous_blob_sha": "0d3beec5f29c65190eb9858984c11b4270b52a31",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/inventory/service.go",
+      "git_blob_sha": "74de36f8075f3109cdba1f35e642018568378fb3",
+      "mode": "100644",
+      "bytes": 9219,
+      "previous_blob_sha": "74de36f8075f3109cdba1f35e642018568378fb3",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/inventory/service_test.go",
+      "git_blob_sha": "9abaf7b128248e3097dd31369137bbcb9edfa2d7",
+      "mode": "100644",
+      "bytes": 7566,
+      "previous_blob_sha": "9abaf7b128248e3097dd31369137bbcb9edfa2d7",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/location/consumer.go",
+      "git_blob_sha": "111069bc40a51fb21555e0db59b0317f23ffab3d",
+      "mode": "100644",
+      "bytes": 4391,
+      "previous_blob_sha": "111069bc40a51fb21555e0db59b0317f23ffab3d",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/location/consumer_test.go",
+      "git_blob_sha": "5e3dc40a5459e59d5a6bdc419f371c296de9d57c",
+      "mode": "100644",
+      "bytes": 6049,
+      "previous_blob_sha": "5e3dc40a5459e59d5a6bdc419f371c296de9d57c",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/plants/postgres.go",
+      "git_blob_sha": "587b3a977534ee05cc2e26cb59a49b72159ff9f9",
+      "mode": "100644",
+      "bytes": 3831,
+      "previous_blob_sha": "587b3a977534ee05cc2e26cb59a49b72159ff9f9",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/plants/qualify.sql",
+      "git_blob_sha": "b1dbdf650321eb1027cbe22b8d2b3a88335ba275",
+      "mode": "100644",
+      "bytes": 2892,
+      "previous_blob_sha": "b1dbdf650321eb1027cbe22b8d2b3a88335ba275",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/plants/service.go",
+      "git_blob_sha": "8d19ce5b7ecabb5febceafb1dee7c0867e0db42b",
+      "mode": "100644",
+      "bytes": 4504,
+      "previous_blob_sha": "8d19ce5b7ecabb5febceafb1dee7c0867e0db42b",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/plants/service_test.go",
+      "git_blob_sha": "0594102563ba2110e2a1cb1f446edfe89016f612",
+      "mode": "100644",
+      "bytes": 4165,
+      "previous_blob_sha": "0594102563ba2110e2a1cb1f446edfe89016f612",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/security/policy.go",
+      "git_blob_sha": "285f6a6971c6b13096bdbd590a11df23e72fd04d",
+      "mode": "100644",
+      "bytes": 3135,
+      "previous_blob_sha": "285f6a6971c6b13096bdbd590a11df23e72fd04d",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/security/policy_test.go",
+      "git_blob_sha": "b0f7cb399ee8a6fc97c2b8ac46767984e22a09bf",
+      "mode": "100644",
+      "bytes": 3180,
+      "previous_blob_sha": "b0f7cb399ee8a6fc97c2b8ac46767984e22a09bf",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/service/handler.go",
+      "git_blob_sha": "36d0d846a90d1d4bdcf3f79a8221b5bbf89b40da",
+      "mode": "100644",
+      "bytes": 4132,
+      "previous_blob_sha": "36d0d846a90d1d4bdcf3f79a8221b5bbf89b40da",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/service/handler_test.go",
+      "git_blob_sha": "ee67ca3ad10a29c5b2c78f26e6a11060e82a2929",
+      "mode": "100644",
+      "bytes": 5427,
+      "previous_blob_sha": "ee67ca3ad10a29c5b2c78f26e6a11060e82a2929",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0001_initial.up.sql",
+      "git_blob_sha": "dd90e8446aa006cc3cdf2a4e353f1864dfc14297",
+      "mode": "100644",
+      "bytes": 7587,
+      "previous_blob_sha": "dd90e8446aa006cc3cdf2a4e353f1864dfc14297",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0002_rooms.up.sql",
+      "git_blob_sha": "f12f69c7ab0863a344bdabab67cd5754fa02577f",
+      "mode": "100644",
+      "bytes": 1078,
+      "previous_blob_sha": "f12f69c7ab0863a344bdabab67cd5754fa02577f",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0003_plant_lifecycle.up.sql",
+      "git_blob_sha": "e5a1b28408ddf923ac3fe1e7050b4525622cf592",
+      "mode": "100644",
+      "bytes": 2910,
+      "previous_blob_sha": "e5a1b28408ddf923ac3fe1e7050b4525622cf592",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0004_telemetry.up.sql",
+      "git_blob_sha": "acb547af7a53d29c55f7706a84c20fdf650ff144",
+      "mode": "100644",
+      "bytes": 965,
+      "previous_blob_sha": "acb547af7a53d29c55f7706a84c20fdf650ff144",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0005_equipment.up.sql",
+      "git_blob_sha": "56d7aaacae005efd0505ff7b09a58599a73c7a40",
+      "mode": "100644",
+      "bytes": 1817,
+      "previous_blob_sha": "56d7aaacae005efd0505ff7b09a58599a73c7a40",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0006_cultivation_history.up.sql",
+      "git_blob_sha": "fd36e0fe92c15291ecb50245e268db240f0db95e",
+      "mode": "100644",
+      "bytes": 2550,
+      "previous_blob_sha": "fd36e0fe92c15291ecb50245e268db240f0db95e",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0007_harvest_analytics.up.sql",
+      "git_blob_sha": "5de6e949c3f634419306ddde49820d425ae984ec",
+      "mode": "100644",
+      "bytes": 1731,
+      "previous_blob_sha": "5de6e949c3f634419306ddde49820d425ae984ec",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0008_harvest_plans.up.sql",
+      "git_blob_sha": "c8e58cff97809e1befb2fb3aed8ef822ed33ecee",
+      "mode": "100644",
+      "bytes": 3193,
+      "previous_blob_sha": "c8e58cff97809e1befb2fb3aed8ef822ed33ecee",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0009_inventory_ledger.up.sql",
+      "git_blob_sha": "466ac6bf2b1629725e1837568154e067b186a1f1",
+      "mode": "100644",
+      "bytes": 6596,
+      "previous_blob_sha": "466ac6bf2b1629725e1837568154e067b186a1f1",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0010_ai_assistance.up.sql",
+      "git_blob_sha": "57f313ff0cf8cbbab29d7683f5814981edeb2e78",
+      "mode": "100644",
+      "bytes": 8285,
+      "previous_blob_sha": "57f313ff0cf8cbbab29d7683f5814981edeb2e78",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0011_ecosystem_outbox.up.sql",
+      "git_blob_sha": "8f0d9383ceff11911cf0fb925a98b6d0f326753d",
+      "mode": "100644",
+      "bytes": 4160,
+      "previous_blob_sha": "8f0d9383ceff11911cf0fb925a98b6d0f326753d",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0012_dashboard_sessions.up.sql",
+      "git_blob_sha": "bdbcf23b71a35c7f5731980edf4acac5707d8a9c",
+      "mode": "100644",
+      "bytes": 1154,
+      "previous_blob_sha": "bdbcf23b71a35c7f5731980edf4acac5707d8a9c",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/migrations/0013_dashboard_certificates.up.sql",
+      "git_blob_sha": "d8f1bf1112a60c226003a718ee4a4c8107ada6c1",
+      "mode": "100644",
+      "bytes": 1482,
+      "previous_blob_sha": "d8f1bf1112a60c226003a718ee4a4c8107ada6c1",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/test/negative.sql",
+      "git_blob_sha": "134fde7671b1f5fddb33a00ec550552421763da4",
+      "mode": "100644",
+      "bytes": 951,
+      "previous_blob_sha": "134fde7671b1f5fddb33a00ec550552421763da4",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/storage/test/qualify.sh",
+      "git_blob_sha": "46ff2f7948d3efba3992964552ad5af82890fb1d",
+      "mode": "100644",
+      "bytes": 2302,
+      "previous_blob_sha": "46ff2f7948d3efba3992964552ad5af82890fb1d",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/telemetry/chart.mjs",
+      "git_blob_sha": "1c63aec4f101cde8faf1113e8622f3d5d07e8975",
+      "mode": "100644",
+      "bytes": 2019,
+      "previous_blob_sha": "1c63aec4f101cde8faf1113e8622f3d5d07e8975",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/telemetry/chart.test.mjs",
+      "git_blob_sha": "2614b6312525417e27fee3964ee7aad1f755f693",
+      "mode": "100644",
+      "bytes": 1099,
+      "previous_blob_sha": "2614b6312525417e27fee3964ee7aad1f755f693",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/telemetry/postgres.go",
+      "git_blob_sha": "2b9c253e610cd63c8a6ea3465ff7293ebb4bb60c",
+      "mode": "100644",
+      "bytes": 2146,
+      "previous_blob_sha": "2b9c253e610cd63c8a6ea3465ff7293ebb4bb60c",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/telemetry/qualify.sql",
+      "git_blob_sha": "59cb1dce0ae0780c918861e5fbceedf5bb3ec801",
+      "mode": "100644",
+      "bytes": 2400,
+      "previous_blob_sha": "59cb1dce0ae0780c918861e5fbceedf5bb3ec801",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/telemetry/service.go",
+      "git_blob_sha": "3122a66641345f720507fb7bc93ac3682b02a358",
+      "mode": "100644",
+      "bytes": 3494,
+      "previous_blob_sha": "3122a66641345f720507fb7bc93ac3682b02a358",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/telemetry/service_test.go",
+      "git_blob_sha": "b45c9866fa19b9075d7299227cbb0154fa176ba6",
+      "mode": "100644",
+      "bytes": 3737,
+      "previous_blob_sha": "b45c9866fa19b9075d7299227cbb0154fa176ba6",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/web/420id-client.mjs",
+      "git_blob_sha": "dc0a6d32607b7225581a388e13f9a207ef9ae8ee",
+      "mode": "100644",
+      "bytes": 5288,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "grow/web/README.md",
+      "git_blob_sha": "30ff49f362903b3de222fff02ca4c448bf871751",
+      "mode": "100644",
+      "bytes": 5582,
+      "previous_blob_sha": "26730c62a59d58cdd903c1505e62645f1e644477",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "grow/web/_headers",
+      "git_blob_sha": "237ec7e5fae12a98e843593749fb7ee38127bcc9",
+      "mode": "100644",
+      "bytes": 379,
+      "previous_blob_sha": "237ec7e5fae12a98e843593749fb7ee38127bcc9",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/web/app.js",
+      "git_blob_sha": "957659aacb9b53e9165668ceab17e1a02e841968",
+      "mode": "100644",
+      "bytes": 8101,
+      "previous_blob_sha": "957659aacb9b53e9165668ceab17e1a02e841968",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/web/brand-logo.svg",
+      "git_blob_sha": "c8d9233d0d217712401a1ff482b2233fe1a4109a",
+      "mode": "100644",
+      "bytes": 2668,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "grow/web/favicon.svg",
+      "git_blob_sha": "d6204433b95279d566fb58f48f4984709acc16af",
+      "mode": "100644",
+      "bytes": 792,
+      "previous_blob_sha": "f771e7298386598103c4b682915b10a7571f6021",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "grow/web/index.html",
+      "git_blob_sha": "10ae391709118bfc247c81fde185ab61517cc611",
+      "mode": "100644",
+      "bytes": 4439,
+      "previous_blob_sha": "e3272e0044990982ee3440a0bf6be2b4a92f47e8",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "grow/web/package.json",
+      "git_blob_sha": "70e9986e6c4cb5c44a5ef7cbf6046d9248223fdf",
+      "mode": "100644",
+      "bytes": 257,
+      "previous_blob_sha": "70e9986e6c4cb5c44a5ef7cbf6046d9248223fdf",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/web/runtime-config.js",
+      "git_blob_sha": "8226f7ca66e55ceb254ff41bb59053a30a3c6244",
+      "mode": "100644",
+      "bytes": 497,
+      "previous_blob_sha": "8226f7ca66e55ceb254ff41bb59053a30a3c6244",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/web/scripts/build.mjs",
+      "git_blob_sha": "d58ece387335a28de78c70cdc9f90a53d4f40ecf",
+      "mode": "100644",
+      "bytes": 579,
+      "previous_blob_sha": "f5ef22a78984916cc7d771e083c38b904f202cba",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "grow/web/styles.css",
+      "git_blob_sha": "71d9bd822a12117339e18256373e97bfc4d13e97",
+      "mode": "100644",
+      "bytes": 6203,
+      "previous_blob_sha": "626f13eaf527e16201f72678c665fb88ef0c6b92",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "grow/web/test/browser-smoke.mjs",
+      "git_blob_sha": "bd28a5b47ae31468ba9b6d4ea2e3c2c5b3186262",
+      "mode": "100644",
+      "bytes": 8643,
+      "previous_blob_sha": "bd28a5b47ae31468ba9b6d4ea2e3c2c5b3186262",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/web/test/ui.test.js",
+      "git_blob_sha": "04f0a5fd69dfcdb3fec76532514d311278aa117b",
+      "mode": "100644",
+      "bytes": 3329,
+      "previous_blob_sha": "04f0a5fd69dfcdb3fec76532514d311278aa117b",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/web/test/workspace.test.js",
+      "git_blob_sha": "829408150050f778c5538f4bc957e64c9491bd8e",
+      "mode": "100644",
+      "bytes": 5234,
+      "previous_blob_sha": "829408150050f778c5538f4bc957e64c9491bd8e",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/web/workspace.css",
+      "git_blob_sha": "4e32da750786afbb11cdf3ed098bdfe5e3eb0b62",
+      "mode": "100644",
+      "bytes": 3421,
+      "previous_blob_sha": "4e32da750786afbb11cdf3ed098bdfe5e3eb0b62",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "grow/web/workspace.html",
+      "git_blob_sha": "6464a5a4dd57c3bfd34db32ff921ef9334a94ab1",
+      "mode": "100644",
+      "bytes": 2587,
+      "previous_blob_sha": "55f2958a5f799cc13614f73fc5767e71d05c6f8d",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "grow/web/workspace.js",
+      "git_blob_sha": "21fac957446964ebdd749ad9cd982dd18b1f5218",
+      "mode": "100644",
+      "bytes": 12642,
+      "previous_blob_sha": "21fac957446964ebdd749ad9cd982dd18b1f5218",
+      "disposition": "IDENTICAL"
+    }
+  ],
+  "shared_and_integration_inventory": [
+    {
+      "path": ".github/workflows/420grow-fast.yml",
+      "git_blob_sha": "e02444728614c1d8d8be0c46be70c609f03c6f0c",
+      "mode": "100644",
+      "bytes": 4184,
+      "previous_blob_sha": "e02444728614c1d8d8be0c46be70c609f03c6f0c",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": ".github/workflows/420grow-v2-fast.yml",
+      "git_blob_sha": "472bf59e8390061f7764322699e755a04757fa18",
+      "mode": "100644",
+      "bytes": 9331,
+      "previous_blob_sha": "472bf59e8390061f7764322699e755a04757fa18",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": ".github/workflows/auth-13-ecosystem.yml",
+      "git_blob_sha": "8d65bbd000df7bbe2f07f9f7ef33362a80f772e5",
+      "mode": "100644",
+      "bytes": 4547,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "cmd/420id-app-gateway/main.go",
+      "git_blob_sha": "6aa1cf474fa890bb35bfac7ff5a2e91a39a967e2",
+      "mode": "100644",
+      "bytes": 4049,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "config/420location-events-genesis.json",
+      "git_blob_sha": "8c66284d0dd9172462efea0ab27c4a0d404bbde0",
+      "mode": "100644",
+      "bytes": 4331,
+      "previous_blob_sha": "8c66284d0dd9172462efea0ab27c4a0d404bbde0",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "config/genesis-applications.json",
+      "git_blob_sha": "73a24bfe46787f3c2af043adc1de12eea1f456ab",
+      "mode": "100644",
+      "bytes": 10983,
+      "previous_blob_sha": "c8d3697a02dbc7b4fbd6e3713f5ac4a0e6611806",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "config/genesis-consumer-services.json",
+      "git_blob_sha": "c7a2041908e8acf11ea63f80169ae44aef50b45b",
+      "mode": "100644",
+      "bytes": 7085,
+      "previous_blob_sha": "c7a2041908e8acf11ea63f80169ae44aef50b45b",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "contracts/src/libraries/ServiceIds420.sol",
+      "git_blob_sha": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd",
+      "mode": "100644",
+      "bytes": 4965,
+      "previous_blob_sha": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "docs/420WALLET-W14.5-APP-CATALOG.md",
+      "git_blob_sha": "f23afb1fdab3e108701660297a874169662f452b",
+      "mode": "100644",
+      "bytes": 4992,
+      "previous_blob_sha": "77d0dfc7a7e85f52208bcb17bfeecdcc5191ee43",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "events/discovery/index.go",
+      "git_blob_sha": "bf5b9096f186e23370fb7a1bc2c47bf96671e6f4",
+      "mode": "100644",
+      "bytes": 3825,
+      "previous_blob_sha": "bf5b9096f186e23370fb7a1bc2c47bf96671e6f4",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "events/discovery/index_test.go",
+      "git_blob_sha": "3a11d910f1e2784e1a6f7265e9c51b18ec49b353",
+      "mode": "100644",
+      "bytes": 4371,
+      "previous_blob_sha": "3a11d910f1e2784e1a6f7265e9c51b18ec49b353",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "events/model/model.go",
+      "git_blob_sha": "be2faebd77e8396b8c8b24a37992b23539d58b9b",
+      "mode": "100644",
+      "bytes": 4199,
+      "previous_blob_sha": "be2faebd77e8396b8c8b24a37992b23539d58b9b",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "events/model/recurrence.go",
+      "git_blob_sha": "3b59fa00293d016c47bad7c242b4b85ae6b85b00",
+      "mode": "100644",
+      "bytes": 1658,
+      "previous_blob_sha": "3b59fa00293d016c47bad7c242b4b85ae6b85b00",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "events/recurrence/event.go",
+      "git_blob_sha": "112ffa7be24bcba73d5d87dff5a2f1eddce355f6",
+      "mode": "100644",
+      "bytes": 710,
+      "previous_blob_sha": "112ffa7be24bcba73d5d87dff5a2f1eddce355f6",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "events/recurrence/event_test.go",
+      "git_blob_sha": "971ac09734864b0c66275b5f93b68929cd3e355b",
+      "mode": "100644",
+      "bytes": 1793,
+      "previous_blob_sha": "971ac09734864b0c66275b5f93b68929cd3e355b",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "events/recurrence/recurrence.go",
+      "git_blob_sha": "ef854a59e008922ac72a4666b741bdab1806df14",
+      "mode": "100644",
+      "bytes": 6012,
+      "previous_blob_sha": "ef854a59e008922ac72a4666b741bdab1806df14",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "events/recurrence/recurrence_test.go",
+      "git_blob_sha": "325388ca85c46fa8fd4165cca3f769e46abd3aec",
+      "mode": "100644",
+      "bytes": 3609,
+      "previous_blob_sha": "325388ca85c46fa8fd4165cca3f769e46abd3aec",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "events/uikit/events.go",
+      "git_blob_sha": "1b78322ec3431da3635f8fb125e7dfb8910dd763",
+      "mode": "100644",
+      "bytes": 3004,
+      "previous_blob_sha": "1b78322ec3431da3635f8fb125e7dfb8910dd763",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "events/uikit/events.js",
+      "git_blob_sha": "2cc79c58f01d0c42d4424b8139dfd03d002a723b",
+      "mode": "100644",
+      "bytes": 3696,
+      "previous_blob_sha": "2cc79c58f01d0c42d4424b8139dfd03d002a723b",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "events/uikit/events_test.go",
+      "git_blob_sha": "078ab50c3b8bf0e4baf5b3823db5297816ae856c",
+      "mode": "100644",
+      "bytes": 3346,
+      "previous_blob_sha": "078ab50c3b8bf0e4baf5b3823db5297816ae856c",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/CLOSEOUT.md",
+      "git_blob_sha": "0100ee00cb32cdfa251f14029e98102b8f7d721d",
+      "mode": "100644",
+      "bytes": 4004,
+      "previous_blob_sha": "0100ee00cb32cdfa251f14029e98102b8f7d721d",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/CROSS-APP-QUALIFICATION.md",
+      "git_blob_sha": "9c64f2429dc122e8f905f24c594316c42f78c66f",
+      "mode": "100644",
+      "bytes": 2552,
+      "previous_blob_sha": "9c64f2429dc122e8f905f24c594316c42f78c66f",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/SECURITY-QUALIFICATION.md",
+      "git_blob_sha": "d906986b27f1ce832ec2c3542b0c97afcb65d871",
+      "mode": "100644",
+      "bytes": 3292,
+      "previous_blob_sha": "d906986b27f1ce832ec2c3542b0c97afcb65d871",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/consumers/public_feed.go",
+      "git_blob_sha": "69c352d1b907809098e774e23e7e42ce041f86fc",
+      "mode": "100644",
+      "bytes": 2782,
+      "previous_blob_sha": "69c352d1b907809098e774e23e7e42ce041f86fc",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/consumers/public_feed_test.go",
+      "git_blob_sha": "f96a0828c520af20b119be5191639a86b99c76dd",
+      "mode": "100644",
+      "bytes": 6040,
+      "previous_blob_sha": "f96a0828c520af20b119be5191639a86b99c76dd",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/deployment/RAILWAY.md",
+      "git_blob_sha": "26795caf466dc0f3c20dfe9c00ca8e9eae31aca9",
+      "mode": "100644",
+      "bytes": 3353,
+      "previous_blob_sha": "26795caf466dc0f3c20dfe9c00ca8e9eae31aca9",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/deployment/compliance.go",
+      "git_blob_sha": "dd2295b81ed8c13de4e249fe66e19eb009a9201c",
+      "mode": "100644",
+      "bytes": 3945,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "genesis/svc2/deployment/compliance_test.go",
+      "git_blob_sha": "8320ded624a1da20087dbe2c6d5d659a3b62ba4d",
+      "mode": "100644",
+      "bytes": 2607,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "genesis/svc2/deployment/public.go",
+      "git_blob_sha": "d42e322399346bbca72c0b7ae0b5e4eced10daa6",
+      "mode": "100644",
+      "bytes": 4334,
+      "previous_blob_sha": "ea2cac1257830340e2730e28552cf1014486f032",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "genesis/svc2/deployment/public_test.go",
+      "git_blob_sha": "893eb25afe78eb71509eb0a36cbff9906a9d3fe9",
+      "mode": "100644",
+      "bytes": 2425,
+      "previous_blob_sha": "893eb25afe78eb71509eb0a36cbff9906a9d3fe9",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/httpapi/events_e2e_test.go",
+      "git_blob_sha": "92277bbb3907c9c7868407d89d2c0fa56b1e1e0e",
+      "mode": "100644",
+      "bytes": 6514,
+      "previous_blob_sha": "92277bbb3907c9c7868407d89d2c0fa56b1e1e0e",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/httpapi/handler.go",
+      "git_blob_sha": "fd188f40a1330934adaa2ab0c46c3cd6ab3d8a02",
+      "mode": "100644",
+      "bytes": 4108,
+      "previous_blob_sha": "a94a87074ffdddf9b41680375d72efb3614938ce",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "genesis/svc2/httpapi/handler_test.go",
+      "git_blob_sha": "a4a3a77876200ac74d88277e4c95dd7c573de401",
+      "mode": "100644",
+      "bytes": 2638,
+      "previous_blob_sha": "a4a3a77876200ac74d88277e4c95dd7c573de401",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/httpapi/security_integration_test.go",
+      "git_blob_sha": "c61b7b2d00e554c8b9e1f988a14f96e537dee206",
+      "mode": "100644",
+      "bytes": 6268,
+      "previous_blob_sha": "c61b7b2d00e554c8b9e1f988a14f96e537dee206",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/integration/location_e2e_test.go",
+      "git_blob_sha": "50edc046c10305fe7e9e48679bbc54c78a9b2eb9",
+      "mode": "100644",
+      "bytes": 4687,
+      "previous_blob_sha": "50edc046c10305fe7e9e48679bbc54c78a9b2eb9",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/authority.go",
+      "git_blob_sha": "ff7c4f2ec15940b9ae80f62e7b652bc6b20b0107",
+      "mode": "100644",
+      "bytes": 5992,
+      "previous_blob_sha": "ff7c4f2ec15940b9ae80f62e7b652bc6b20b0107",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/authority_security_test.go",
+      "git_blob_sha": "94c65e0e282dc119fea6888cfdae92ca1d77f806",
+      "mode": "100644",
+      "bytes": 1536,
+      "previous_blob_sha": "94c65e0e282dc119fea6888cfdae92ca1d77f806",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/authority_test.go",
+      "git_blob_sha": "2724e4b1122a8d2fd6d46a94e3daa3796a2f0ca8",
+      "mode": "100644",
+      "bytes": 4392,
+      "previous_blob_sha": "2724e4b1122a8d2fd6d46a94e3daa3796a2f0ca8",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/canonical.go",
+      "git_blob_sha": "efafb5d992ffe142f7f0695ffc08d225cc63fa23",
+      "mode": "100644",
+      "bytes": 4882,
+      "previous_blob_sha": "efafb5d992ffe142f7f0695ffc08d225cc63fa23",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/canonical_recovery.go",
+      "git_blob_sha": "960f2ccc82f683e091cf39576ebe4a089af08867",
+      "mode": "100644",
+      "bytes": 2268,
+      "previous_blob_sha": "960f2ccc82f683e091cf39576ebe4a089af08867",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/canonical_recovery_test.go",
+      "git_blob_sha": "07d8990423b8f1fddba2794c220174f787ba8689",
+      "mode": "100644",
+      "bytes": 2431,
+      "previous_blob_sha": "07d8990423b8f1fddba2794c220174f787ba8689",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/canonical_test.go",
+      "git_blob_sha": "ffd4d7703e41c07d20f6fa4c45b0aee806016468",
+      "mode": "100644",
+      "bytes": 2889,
+      "previous_blob_sha": "ffd4d7703e41c07d20f6fa4c45b0aee806016468",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/checkpoint.go",
+      "git_blob_sha": "28c95d8e742c27888908bd645ecf1eb8373bc75c",
+      "mode": "100644",
+      "bytes": 4180,
+      "previous_blob_sha": "28c95d8e742c27888908bd645ecf1eb8373bc75c",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/checkpoint_test.go",
+      "git_blob_sha": "3130d60319e0f43ab873e6dc80b3a6e84149dab0",
+      "mode": "100644",
+      "bytes": 2640,
+      "previous_blob_sha": "3130d60319e0f43ab873e6dc80b3a6e84149dab0",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/deployment_trust.go",
+      "git_blob_sha": "16ec69b615eb0fbb5c2818a0d4de576ee7383d77",
+      "mode": "100644",
+      "bytes": 3962,
+      "previous_blob_sha": "16ec69b615eb0fbb5c2818a0d4de576ee7383d77",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/deployment_trust_test.go",
+      "git_blob_sha": "e48b0b16c3d6dcfa12c8893e7099d2a8e04cafe1",
+      "mode": "100644",
+      "bytes": 3045,
+      "previous_blob_sha": "e48b0b16c3d6dcfa12c8893e7099d2a8e04cafe1",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/durable.go",
+      "git_blob_sha": "95f227d2be19910ed6e82106bc8322687135823a",
+      "mode": "100644",
+      "bytes": 6143,
+      "previous_blob_sha": "95f227d2be19910ed6e82106bc8322687135823a",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/durable_test.go",
+      "git_blob_sha": "c595ec765e8a32269b9e2a1f0e6fafaf97e06f50",
+      "mode": "100644",
+      "bytes": 4124,
+      "previous_blob_sha": "c595ec765e8a32269b9e2a1f0e6fafaf97e06f50",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/operations.go",
+      "git_blob_sha": "abdc68f2a4f64c922ede3b867410f1a2f052fe2f",
+      "mode": "100644",
+      "bytes": 5693,
+      "previous_blob_sha": "abdc68f2a4f64c922ede3b867410f1a2f052fe2f",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/operations_test.go",
+      "git_blob_sha": "9843ca7331306bb0db5a58b7f4860fde7126cc09",
+      "mode": "100644",
+      "bytes": 2322,
+      "previous_blob_sha": "9843ca7331306bb0db5a58b7f4860fde7126cc09",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/trust.go",
+      "git_blob_sha": "e1fcf56cf3cd9ac2a310565204ceb3792f042457",
+      "mode": "100644",
+      "bytes": 2663,
+      "previous_blob_sha": "e1fcf56cf3cd9ac2a310565204ceb3792f042457",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/vancouver_parks.go",
+      "git_blob_sha": "27ac6900c6bdaae51e57f0f164f30329122246bb",
+      "mode": "100644",
+      "bytes": 3532,
+      "previous_blob_sha": "27ac6900c6bdaae51e57f0f164f30329122246bb",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/vancouver_parks_raw.go",
+      "git_blob_sha": "4e998f432d1ce784e3236b9fc2bc37002b3b03bc",
+      "mode": "100644",
+      "bytes": 3976,
+      "previous_blob_sha": "4e998f432d1ce784e3236b9fc2bc37002b3b03bc",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/vancouver_parks_raw_test.go",
+      "git_blob_sha": "decdc0aa266eb0a7c2c87f951bcdb4b6e9642d39",
+      "mode": "100644",
+      "bytes": 3660,
+      "previous_blob_sha": "decdc0aa266eb0a7c2c87f951bcdb4b6e9642d39",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/vancouver_parks_test.go",
+      "git_blob_sha": "48134398aee491efd3c14b63a4b4ae8e609d6f40",
+      "mode": "100644",
+      "bytes": 2926,
+      "previous_blob_sha": "48134398aee491efd3c14b63a4b4ae8e609d6f40",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/vancouver_parks_verified_intake.go",
+      "git_blob_sha": "ecc0de520e29ec5b4eeb7e8d8c1af5f3197337b1",
+      "mode": "100644",
+      "bytes": 3714,
+      "previous_blob_sha": "ecc0de520e29ec5b4eeb7e8d8c1af5f3197337b1",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/publisher/vancouver_parks_verified_intake_test.go",
+      "git_blob_sha": "30508872c7d42c8477376b655cb738950f123739",
+      "mode": "100644",
+      "bytes": 3664,
+      "previous_blob_sha": "30508872c7d42c8477376b655cb738950f123739",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/sdk/client.go",
+      "git_blob_sha": "e8dd6654bc13cdc8cc20d682dbeb3afee41414f0",
+      "mode": "100644",
+      "bytes": 3474,
+      "previous_blob_sha": "e8dd6654bc13cdc8cc20d682dbeb3afee41414f0",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "genesis/svc2/sdk/client_test.go",
+      "git_blob_sha": "d4d0ca59b14cf8e193fcc05a9f56acad1a726bbb",
+      "mode": "100644",
+      "bytes": 1984,
+      "previous_blob_sha": "d4d0ca59b14cf8e193fcc05a9f56acad1a726bbb",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "go.mod",
+      "git_blob_sha": "e25640c23d70ab0ec75fda818b64cd799b26f8db",
+      "mode": "100644",
+      "bytes": 138,
+      "previous_blob_sha": "cf31ee4880c6c0eea65bdf2f907ff1684ae4842e",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "go.sum",
+      "git_blob_sha": "a3b1f24572f080c37de0d51cc5950e575dd82c8e",
+      "mode": "100644",
+      "bytes": 334,
+      "previous_blob_sha": "7d4d2accbc813061e28a7696be2dfd3975e2befa",
+      "disposition": "CHANGED"
+    },
+    {
+      "path": "location/doobrpresence/reader.go",
+      "git_blob_sha": "fd7dc34a520c3d16876e51b9bc41a8870a5ad19b",
+      "mode": "100644",
+      "bytes": 7333,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "location/geo/index.go",
+      "git_blob_sha": "f15944dbd78903f560c953773c5939e22bacd4d4",
+      "mode": "100644",
+      "bytes": 6718,
+      "previous_blob_sha": "f15944dbd78903f560c953773c5939e22bacd4d4",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/geo/index_test.go",
+      "git_blob_sha": "7974bb34281e8c999b1fb440caa5ac8abb493317",
+      "mode": "100644",
+      "bytes": 4881,
+      "previous_blob_sha": "7974bb34281e8c999b1fb440caa5ac8abb493317",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/geo/route.go",
+      "git_blob_sha": "f9230fab215d196425e46b114c1cb0ce060dd658",
+      "mode": "100644",
+      "bytes": 2918,
+      "previous_blob_sha": "f9230fab215d196425e46b114c1cb0ce060dd658",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/geo/route_test.go",
+      "git_blob_sha": "82a99227b7eaf6d8c9e4c2518b233553945a26d7",
+      "mode": "100644",
+      "bytes": 3849,
+      "previous_blob_sha": "82a99227b7eaf6d8c9e4c2518b233553945a26d7",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/model/model.go",
+      "git_blob_sha": "86716520ddb8d67dd8f9cf5aa6d380744e63b59a",
+      "mode": "100644",
+      "bytes": 3034,
+      "previous_blob_sha": "86716520ddb8d67dd8f9cf5aa6d380744e63b59a",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/model/place.go",
+      "git_blob_sha": "62a44e90abf624026bb80e7ac5953f70a4a55fd9",
+      "mode": "100644",
+      "bytes": 3674,
+      "previous_blob_sha": "62a44e90abf624026bb80e7ac5953f70a4a55fd9",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/privacy/policy.go",
+      "git_blob_sha": "1e776158b04ef71d34c5574b1f3dffe4e7d3c0ba",
+      "mode": "100644",
+      "bytes": 2597,
+      "previous_blob_sha": "1e776158b04ef71d34c5574b1f3dffe4e7d3c0ba",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/privacy/policy_test.go",
+      "git_blob_sha": "a0359d1112bab09c67ff5acb0e700b7cb180f1d3",
+      "mode": "100644",
+      "bytes": 3109,
+      "previous_blob_sha": "a0359d1112bab09c67ff5acb0e700b7cb180f1d3",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/privacy/projection_test.go",
+      "git_blob_sha": "f1fa9560ec5f1417421a994f3c96b752aede8211",
+      "mode": "100644",
+      "bytes": 1334,
+      "previous_blob_sha": "f1fa9560ec5f1417421a994f3c96b752aede8211",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/providers/adapter.go",
+      "git_blob_sha": "5dd4d22315a33c53c362c0409662edc2a2997983",
+      "mode": "100644",
+      "bytes": 3324,
+      "previous_blob_sha": "5dd4d22315a33c53c362c0409662edc2a2997983",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/providers/osm/provider.go",
+      "git_blob_sha": "128e7b6b8f6bf7664e4ea8881b84cfe2129d47ef",
+      "mode": "100644",
+      "bytes": 18195,
+      "previous_blob_sha": "128e7b6b8f6bf7664e4ea8881b84cfe2129d47ef",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/providers/osm/provider_test.go",
+      "git_blob_sha": "275786a9c26a509a83c02b2fd429a9bd4673456e",
+      "mode": "100644",
+      "bytes": 5752,
+      "previous_blob_sha": "275786a9c26a509a83c02b2fd429a9bd4673456e",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/providers/provider.go",
+      "git_blob_sha": "4944e817e417b7b2b5550c944bef6c5bfabf42fb",
+      "mode": "100644",
+      "bytes": 3949,
+      "previous_blob_sha": "4944e817e417b7b2b5550c944bef6c5bfabf42fb",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/providers/provider_test.go",
+      "git_blob_sha": "d65c044f8c1ad74568a65256bb676658460512ac",
+      "mode": "100644",
+      "bytes": 3664,
+      "previous_blob_sha": "d65c044f8c1ad74568a65256bb676658460512ac",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/providerswap/reconcile.go",
+      "git_blob_sha": "d1a2ee9908d9d92793c23a6ec73e8150ceaa3457",
+      "mode": "100644",
+      "bytes": 4273,
+      "previous_blob_sha": "d1a2ee9908d9d92793c23a6ec73e8150ceaa3457",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/providerswap/reconcile_test.go",
+      "git_blob_sha": "4d2515c7efe3168d514026fa8a99b71d5e7c3c67",
+      "mode": "100644",
+      "bytes": 4771,
+      "previous_blob_sha": "4d2515c7efe3168d514026fa8a99b71d5e7c3c67",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/registry/adapter.go",
+      "git_blob_sha": "7632fa58e7b0c71f1416a47dbc100441e5ef7382",
+      "mode": "100644",
+      "bytes": 3035,
+      "previous_blob_sha": "7632fa58e7b0c71f1416a47dbc100441e5ef7382",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/registry/adapter_test.go",
+      "git_blob_sha": "a5f563502e43e37c9fcb91e4601d61ce93d69904",
+      "mode": "100644",
+      "bytes": 4197,
+      "previous_blob_sha": "a5f563502e43e37c9fcb91e4601d61ce93d69904",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/repository/file_store.go",
+      "git_blob_sha": "eb3a2bed623b77122c729937a2e2254d88c7922c",
+      "mode": "100644",
+      "bytes": 7663,
+      "previous_blob_sha": "eb3a2bed623b77122c729937a2e2254d88c7922c",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/repository/file_store_test.go",
+      "git_blob_sha": "9ca25098dbb5738b8b335fce8faa20a8777414da",
+      "mode": "100644",
+      "bytes": 5170,
+      "previous_blob_sha": "9ca25098dbb5738b8b335fce8faa20a8777414da",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/service/publication_read.go",
+      "git_blob_sha": "51cddde8d2a2fc1b3f468536fa028597f8ff44de",
+      "mode": "100644",
+      "bytes": 523,
+      "previous_blob_sha": "51cddde8d2a2fc1b3f468536fa028597f8ff44de",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/service/publication_write.go",
+      "git_blob_sha": "f2b937aff6203420de53b61463f518ad56ce12ca",
+      "mode": "100644",
+      "bytes": 3358,
+      "previous_blob_sha": "f2b937aff6203420de53b61463f518ad56ce12ca",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/service/publication_write_test.go",
+      "git_blob_sha": "d3ddab1fcd08623d4724f2ab32718c75c3e54ac4",
+      "mode": "100644",
+      "bytes": 2241,
+      "previous_blob_sha": "d3ddab1fcd08623d4724f2ab32718c75c3e54ac4",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/service/service.go",
+      "git_blob_sha": "4436960f0e822ae54ea6d626b8fdffdb2875f9cb",
+      "mode": "100644",
+      "bytes": 2884,
+      "previous_blob_sha": "4436960f0e822ae54ea6d626b8fdffdb2875f9cb",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/service/service_test.go",
+      "git_blob_sha": "20c0ed82f3766beb374944004109098e520a85fd",
+      "mode": "100644",
+      "bytes": 2637,
+      "previous_blob_sha": "20c0ed82f3766beb374944004109098e520a85fd",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/uikit/map.go",
+      "git_blob_sha": "0658e80f3131820ed733ac43c1b4714fad359cc0",
+      "mode": "100644",
+      "bytes": 2552,
+      "previous_blob_sha": "0658e80f3131820ed733ac43c1b4714fad359cc0",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/uikit/map.js",
+      "git_blob_sha": "58a55b945d4971df76aa0feab96d66d3218c9023",
+      "mode": "100644",
+      "bytes": 3898,
+      "previous_blob_sha": "58a55b945d4971df76aa0feab96d66d3218c9023",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/uikit/map_test.go",
+      "git_blob_sha": "604d89b12051b7aac5814d45decaf7fd24b36ceb",
+      "mode": "100644",
+      "bytes": 2287,
+      "previous_blob_sha": "604d89b12051b7aac5814d45decaf7fd24b36ceb",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/verify/adapter.go",
+      "git_blob_sha": "e1b3a4efdbef906e0afe84812aecf188f470513c",
+      "mode": "100644",
+      "bytes": 3359,
+      "previous_blob_sha": "e1b3a4efdbef906e0afe84812aecf188f470513c",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "location/verify/adapter_test.go",
+      "git_blob_sha": "7b1a01b35ca1fc0ab1a0cecacc78dad8985ed28b",
+      "mode": "100644",
+      "bytes": 3968,
+      "previous_blob_sha": "7b1a01b35ca1fc0ab1a0cecacc78dad8985ed28b",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "scripts/grow-v2-migrate.py",
+      "git_blob_sha": "5b7d33212db0655c790b4fb70d6bd2f7aad6f57a",
+      "mode": "100644",
+      "bytes": 2767,
+      "previous_blob_sha": "5b7d33212db0655c790b4fb70d6bd2f7aad6f57a",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "scripts/verify-grow-01.py",
+      "git_blob_sha": "204ff7d8fc79b73638261562a1c876bd13bd3190",
+      "mode": "100644",
+      "bytes": 2525,
+      "previous_blob_sha": "204ff7d8fc79b73638261562a1c876bd13bd3190",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "scripts/verify-grow-02.py",
+      "git_blob_sha": "51c01ccd5b8f18db0f08bf42f58e499f70eaa304",
+      "mode": "100644",
+      "bytes": 2517,
+      "previous_blob_sha": "51c01ccd5b8f18db0f08bf42f58e499f70eaa304",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "scripts/verify-grow-06.py",
+      "git_blob_sha": "431caaa023006728f883f14f4c967bbf91ca0a01",
+      "mode": "100644",
+      "bytes": 2045,
+      "previous_blob_sha": "431caaa023006728f883f14f4c967bbf91ca0a01",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "scripts/verify-grow-07.py",
+      "git_blob_sha": "2e5511e6192fdb8eee013657fc986c29b005e28d",
+      "mode": "100644",
+      "bytes": 2309,
+      "previous_blob_sha": "2e5511e6192fdb8eee013657fc986c29b005e28d",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "scripts/verify-grow-08.py",
+      "git_blob_sha": "787552907e47ec1de77936aef0a67b8a2d3a07c2",
+      "mode": "100644",
+      "bytes": 2239,
+      "previous_blob_sha": "787552907e47ec1de77936aef0a67b8a2d3a07c2",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "scripts/verify-grow-09.py",
+      "git_blob_sha": "b591bb09ed93f5f9daaf2d5723e123dee2392f1a",
+      "mode": "100644",
+      "bytes": 1437,
+      "previous_blob_sha": "b591bb09ed93f5f9daaf2d5723e123dee2392f1a",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "scripts/verify-grow-10.py",
+      "git_blob_sha": "0f87be8f0c34a8b69500678efd94fff3540bfdac",
+      "mode": "100644",
+      "bytes": 1507,
+      "previous_blob_sha": "0f87be8f0c34a8b69500678efd94fff3540bfdac",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "scripts/verify-grow-v2-01.py",
+      "git_blob_sha": "f9ad5c0ab1d0948847590fe23bb3892ed57e33c7",
+      "mode": "100644",
+      "bytes": 1215,
+      "previous_blob_sha": "f9ad5c0ab1d0948847590fe23bb3892ed57e33c7",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "scripts/verify-grow-v2-02.py",
+      "git_blob_sha": "a7cfe597a949ee3a54bdbe22e6d621c9467c6034",
+      "mode": "100644",
+      "bytes": 1845,
+      "previous_blob_sha": "a7cfe597a949ee3a54bdbe22e6d621c9467c6034",
+      "disposition": "IDENTICAL"
+    },
+    {
+      "path": "services/420id/app-gateway/README.md",
+      "git_blob_sha": "785bb66af529ad70952c673bd328198243156d75",
+      "mode": "100644",
+      "bytes": 6747,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "services/420id/app-gateway/catalogue.json",
+      "git_blob_sha": "be90d387789d3ea16cb57df11230d2f54c1a9a48",
+      "mode": "100644",
+      "bytes": 1715,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "services/420id/app-gateway/client.mjs",
+      "git_blob_sha": "dc0a6d32607b7225581a388e13f9a207ef9ae8ee",
+      "mode": "100644",
+      "bytes": 5288,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "services/420id/app-gateway/client.test.mjs",
+      "git_blob_sha": "1d983ca7bac2e00b700e3cc6615450a776e67a77",
+      "mode": "100644",
+      "bytes": 7327,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "services/420id/app-gateway/gateway.go",
+      "git_blob_sha": "2d31e01b40abc71f77a2619367bc7a232f51b79f",
+      "mode": "100644",
+      "bytes": 20640,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "services/420id/app-gateway/gateway_integration_test.go",
+      "git_blob_sha": "89ca8ed283437b91f4a7c24a4d599ca330284a26",
+      "mode": "100644",
+      "bytes": 12959,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "services/420id/app-gateway/gateway_test.go",
+      "git_blob_sha": "3aaa909d53700b8e87674439722c3dd6246f5aeb",
+      "mode": "100644",
+      "bytes": 5620,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "services/420id/app-gateway/native_smokesignals.go",
+      "git_blob_sha": "7de4fcdcad665e26c8f251a51f0575bd5697de5b",
+      "mode": "100644",
+      "bytes": 6955,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "services/420id/app-gateway/schema.sql",
+      "git_blob_sha": "063dca6fd31e3efa4a86d372fd0bb8050ee26f35",
+      "mode": "100644",
+      "bytes": 1781,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    },
+    {
+      "path": "wallet/web/core/ecosystem-websites.js",
+      "git_blob_sha": "9e8eeb428980c417a9c78460e014e276b8ff1726",
+      "mode": "100644",
+      "bytes": 3114,
+      "previous_blob_sha": null,
+      "disposition": "ADDED"
+    }
+  ],
+  "go_package_production_imports_nonstdlib": {
+    "grow/assistance": [
+      "grow/security"
+    ],
+    "grow/cmd/private-server": [
+      "grow/dashboard",
+      "github.com/lib/pq"
+    ],
+    "grow/cmd/server": [
+      "genesis/svc2/sdk",
+      "grow/service"
+    ],
+    "grow/cultivation": [
+      "grow/security"
+    ],
+    "grow/dashboard": [
+      "grow/assistance",
+      "grow/cultivation",
+      "grow/facility",
+      "grow/harvest",
+      "grow/inventory",
+      "grow/plants",
+      "grow/security"
+    ],
+    "grow/equipment": [
+      "grow/security"
+    ],
+    "grow/facility": [
+      "grow/security"
+    ],
+    "grow/harvest": [
+      "grow/security"
+    ],
+    "grow/integrations": [
+      "grow/security"
+    ],
+    "grow/inventory": [
+      "grow/security"
+    ],
+    "grow/location": [
+      "genesis/svc2/sdk",
+      "location/model",
+      "location/uikit"
+    ],
+    "grow/plants": [
+      "grow/security"
+    ],
+    "grow/security": [],
+    "grow/service": [
+      "grow/location",
+      "location/model",
+      "location/uikit"
+    ],
+    "grow/telemetry": [
+      "grow/security"
+    ],
+    "genesis/svc2/sdk": [
+      "events/uikit",
+      "location/uikit"
+    ],
+    "location/model": [],
+    "location/uikit": [
+      "location/model"
+    ],
+    "events/uikit": [
+      "events/discovery",
+      "events/model"
+    ],
+    "events/model": [
+      "location/model"
+    ],
+    "events/discovery": [
+      "events/model",
+      "events/recurrence"
+    ],
+    "events/recurrence": [
+      "events/model"
+    ]
+  },
+  "reverse_edges_within_graph": {
+    "grow/security": [
+      "grow/assistance",
+      "grow/cultivation",
+      "grow/dashboard",
+      "grow/equipment",
+      "grow/facility",
+      "grow/harvest",
+      "grow/integrations",
+      "grow/inventory",
+      "grow/plants",
+      "grow/telemetry"
+    ],
+    "grow/dashboard": [
+      "grow/cmd/private-server"
+    ],
+    "github.com/lib/pq": [
+      "grow/cmd/private-server"
+    ],
+    "genesis/svc2/sdk": [
+      "grow/cmd/server",
+      "grow/location"
+    ],
+    "grow/service": [
+      "grow/cmd/server"
+    ],
+    "grow/assistance": [
+      "grow/dashboard"
+    ],
+    "grow/cultivation": [
+      "grow/dashboard"
+    ],
+    "grow/facility": [
+      "grow/dashboard"
+    ],
+    "grow/harvest": [
+      "grow/dashboard"
+    ],
+    "grow/inventory": [
+      "grow/dashboard"
+    ],
+    "grow/plants": [
+      "grow/dashboard"
+    ],
+    "location/model": [
+      "grow/location",
+      "grow/service",
+      "location/uikit",
+      "events/model"
+    ],
+    "location/uikit": [
+      "grow/location",
+      "grow/service",
+      "genesis/svc2/sdk"
+    ],
+    "grow/location": [
+      "grow/service"
+    ],
+    "events/uikit": [
+      "genesis/svc2/sdk"
+    ],
+    "events/discovery": [
+      "events/uikit"
+    ],
+    "events/model": [
+      "events/uikit",
+      "events/discovery",
+      "events/recurrence"
+    ],
+    "events/recurrence": [
+      "events/discovery"
+    ]
+  },
+  "go_import_method": "Lexical inspection of all 33 Grow production Go files and shared SDK/events/location production package sources; not compiler/AST or exhaustive repository reverse scan.",
+  "reverse_search": {
+    "query": "github.com/420integrated/420-integrated/grow/",
+    "matches": 28,
+    "external_hits": 0,
+    "limitations": "Default-branch indexed search only; not a complete AST-validated reverse closure. Non-Go consumers separately recorded."
+  },
+  "migrations": [
+    "grow/storage/migrations/0001_initial.up.sql",
+    "grow/storage/migrations/0002_rooms.up.sql",
+    "grow/storage/migrations/0003_plant_lifecycle.up.sql",
+    "grow/storage/migrations/0004_telemetry.up.sql",
+    "grow/storage/migrations/0005_equipment.up.sql",
+    "grow/storage/migrations/0006_cultivation_history.up.sql",
+    "grow/storage/migrations/0007_harvest_analytics.up.sql",
+    "grow/storage/migrations/0008_harvest_plans.up.sql",
+    "grow/storage/migrations/0009_inventory_ledger.up.sql",
+    "grow/storage/migrations/0010_ai_assistance.up.sql",
+    "grow/storage/migrations/0011_ecosystem_outbox.up.sql",
+    "grow/storage/migrations/0012_dashboard_sessions.up.sql",
+    "grow/storage/migrations/0013_dashboard_certificates.up.sql"
+  ],
+  "api": {
+    "public": [
+      "GET /v1/grow/places",
+      "upstream GET /v1/places"
+    ],
+    "private": [
+      "POST /v1/private/login",
+      "POST /v1/private/logout",
+      "GET /v1/private/session",
+      "GET /v1/private/dashboard/{section}",
+      "POST /v1/private/action/{section}"
+    ],
+    "browser_identity": [
+      "/420id-api/auth/start",
+      "GET /420id-api/auth/session",
+      "POST /420id-api/auth/logout"
+    ],
+    "sections": [
+      "overview",
+      "facilities",
+      "plants",
+      "environment",
+      "equipment",
+      "cultivation",
+      "harvests",
+      "inventory",
+      "advice",
+      "notifications"
+    ],
+    "actions": [
+      "facilities.create",
+      "facilities.rename",
+      "plants.create",
+      "plants.transition",
+      "cultivation.record",
+      "harvests.record",
+      "inventory.create",
+      "inventory.adjust",
+      "inventory.export",
+      "advice.review"
+    ],
+    "note": "420ID client is disabled in public HTML; private workspace remains separately certificate-authenticated."
+  },
+  "browser_build_assets": [
+    "index.html",
+    "styles.css",
+    "app.js",
+    "420id-client.mjs",
+    "runtime-config.js",
+    "favicon.svg",
+    "brand-logo.svg",
+    "_headers",
+    "workspace.html",
+    "workspace.css",
+    "workspace.js"
+  ],
+  "external_interfaces": {
+    "required": [
+      "420Location public SDK and HTTP source",
+      "private PostgreSQL verify-full",
+      "native TLS 1.3 and operator CA"
+    ],
+    "conditional": [
+      "420ID app gateway and subject mapping",
+      "Wallet HTTPS navigation",
+      "Registry public provenance",
+      "Verify",
+      "Notifications recipient/consent delivery",
+      "AI/Compute provider",
+      "Media/Storage"
+    ],
+    "excluded": [
+      "Grow-owned Solidity",
+      "Genesis service promotion",
+      "wallet signing",
+      "payments",
+      "physical actuation",
+      "publication of private records"
+    ]
+  },
+  "workflow_inventory": {
+    "repository_count": 1053,
+    "app": [
+      ".github/workflows/420grow-fast.yml",
+      ".github/workflows/420grow-v2-fast.yml"
+    ],
+    "shared": [
+      ".github/workflows/auth-13-ecosystem.yml",
+      ".github/workflows/docs-qualify.yml",
+      ".github/workflows/qualification.yml",
+      ".github/workflows/contracts-foundry.yml",
+      ".github/workflows/genesis-address-authority.yml",
+      ".github/workflows/resource-protocol-audit.yml",
+      ".github/workflows/resource-8a8-capacity-manifest.yml"
+    ],
+    "observed_defects": [
+      "Grow documentation path triggers app qualification; V2 push paths omit plants, telemetry, equipment, cultivation; original Grow checkout is not explicitly SHA-verified."
+    ],
+    "ci_preflight": "Inventory-only records; no runtime, test, workflow, config or dependency modifications. ResourceProtocol and Resource 8A8 are unrelated. Broad PR trigger risk and branch protection read HTTP 403; do not create PR or merge until required checks and safe trigger classification are established."
+  },
+  "historical_evidence": [
+    {
+      "workflow": "contracts-foundry.yml",
+      "run_id": 37894345957,
+      "recorded_result": "PASS",
+      "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
+      "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
+      "independent_receipt": "HTTP_404",
+      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+    },
+    {
+      "workflow": "genesis-address-authority.yml",
+      "run_id": 37894383829,
+      "recorded_result": "PASS",
+      "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
+      "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
+      "independent_receipt": "HTTP_404",
+      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+    },
+    {
+      "workflow": "qualification.yml",
+      "run_id": 37894412174,
+      "recorded_result": "PASS",
+      "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
+      "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
+      "independent_receipt": "HTTP_404",
+      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+    },
+    {
+      "workflow": "docs-qualify.yml",
+      "run_id": 37894493542,
+      "recorded_result": "PASS",
+      "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
+      "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
+      "independent_receipt": "HTTP_404",
+      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+    },
+    {
+      "workflow": "420grow-v2-fast.yml",
+      "run_id": 37894293237,
+      "recorded_result": "PASS",
+      "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
+      "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
+      "independent_receipt": "HTTP_404",
+      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+    },
+    {
+      "workflow": "420grow-fast.yml",
+      "run_id": 37898098482,
+      "recorded_result": "PASS",
+      "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
+      "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
+      "independent_receipt": "HTTP_404",
+      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+    }
+  ]
+}

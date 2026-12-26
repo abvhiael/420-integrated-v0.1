@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "programme": "GROW-R01–GROW-R18",
+  "baseline": "df33444f6755b32fc1f38735eba42f1a20a0f787",
+  "status": "OPEN",
+  "release": "NO_GO",
+  "scope_authorization": "GROW-R01 assigned; subsequent milestones proposed pending implementation authorization",
+  "milestones": [
+    {
+      "id": "GROW-R01",
+      "title": "Canonical inventory and exact-source reconciliation",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "GROW-R02",
+      "title": "Protocol contracts and authority isolation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R03",
+      "title": "Identity, authentication and session security",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R04",
+      "title": "Database architecture, migrations and isolation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R05",
+      "title": "Tenant, membership and facility administration",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R06",
+      "title": "Plant lifecycle, genetics and cultivation records",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R07",
+      "title": "Environmental telemetry and equipment observation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R08",
+      "title": "Harvest, inventory, traceability and analytics",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R09",
+      "title": "Dashboard completeness, accessibility and scaling",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R10",
+      "title": "420Location, Registry and public discovery",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R11",
+      "title": "420AI, 420Compute and private media",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R12",
+      "title": "420Notifications and durable event delivery",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R13",
+      "title": "Ecosystem-wide interaction and privacy qualification",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R14",
+      "title": "Security hardening and supply-chain qualification",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R15",
+      "title": "Reliability, concurrency and recovery",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R16",
+      "title": "Testnet deployment and infrastructure qualification",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R17",
+      "title": "Unified exact-source pre-testnet qualification",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "GROW-R18",
+      "title": "Final freeze and formal remediation closeout",
+      "status": "PROPOSED"
+    }
+  ],
+  "findings": [
+    {
+      "id": "GROW-AUD-001",
+      "priority": "P0",
+      "title": "Exact source divergence",
+      "remediation": [
+        "GROW-R01",
+        "GROW-R17"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-002",
+      "priority": "P0",
+      "title": "Native TLS ingress incompatibility",
+      "remediation": [
+        "GROW-R03",
+        "GROW-R16"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-003",
+      "priority": "P0",
+      "title": "420ID/private identity reconciliation",
+      "remediation": [
+        "GROW-R03",
+        "GROW-R13"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-004",
+      "priority": "P1",
+      "title": "Certificate-bound session enforcement discrepancy",
+      "remediation": [
+        "GROW-R03",
+        "GROW-R14"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-005",
+      "priority": "P0",
+      "title": "Live database role/isolation/recovery",
+      "remediation": [
+        "GROW-R04",
+        "GROW-R16"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-006",
+      "priority": "P1",
+      "title": "Tenant administration/provisioning",
+      "remediation": [
+        "GROW-R05"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-007",
+      "priority": "P1",
+      "title": "Public directory live source/scaling",
+      "remediation": [
+        "GROW-R10"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-008",
+      "priority": "P1",
+      "title": "Service/API/UI coverage",
+      "remediation": [
+        "GROW-R05",
+        "GROW-R06",
+        "GROW-R09"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-009",
+      "priority": "P1",
+      "title": "Sensor and equipment observation integration",
+      "remediation": [
+        "GROW-R07"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-010",
+      "priority": "P1",
+      "title": "Harvest and inventory reconciliation",
+      "remediation": [
+        "GROW-R08"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-011",
+      "priority": "P1",
+      "title": "AI provider integration",
+      "remediation": [
+        "GROW-R11"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-012",
+      "priority": "P1",
+      "title": "Notification delivery adapter",
+      "remediation": [
+        "GROW-R12"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-013",
+      "priority": "P1",
+      "title": "Notification lease completion time",
+      "remediation": [
+        "GROW-R12"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-014",
+      "priority": "P2",
+      "title": "Pagination and capacity",
+      "remediation": [
+        "GROW-R09",
+        "GROW-R15"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-015",
+      "priority": "P1",
+      "title": "CI exact-source and path triggers",
+      "remediation": [
+        "GROW-R01",
+        "GROW-R17"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-016",
+      "priority": "P1",
+      "title": "Current supply-chain and vulnerability scan",
+      "remediation": [
+        "GROW-R14"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-017",
+      "priority": "P0",
+      "title": "Live operational acceptance",
+      "remediation": [
+        "GROW-R15",
+        "GROW-R16",
+        "GROW-R18"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "GROW-AUD-018",
+      "priority": "P1",
+      "title": "Historical evidence retention and lineage",
+      "remediation": [
+        "GROW-R01",
+        "GROW-R18"
+      ],
+      "status": "OPEN"
+    }
+  ],
+  "r01_acceptance": {
+    "source_inventory": "PASS_COMPLETE_GROW_SUBTREE",
+    "baseline_sha": "PASS_VERIFIED_MAIN_REF",
+    "forward_import_inventory": "SOURCE_INSPECTED_NONSTDLIB",
+    "reverse_closure": "PARTIAL_INDEXED_SEARCH_NOT_AST",
+    "historical_disposition": "RECORDED_PASS_RECEIPTS_UNAVAILABLE_HTTP_404",
+    "approved_scope": "R01_ONLY",
+    "ci_restrictions": "OPEN_NO_PR_OR_MERGE_UNTIL_SAFE_SCOPE_AND_REQUIRED_CHECKS",
+    "release_qualification": "NOT_ESTABLISHED"
+  }
+}

@@ -21,6 +21,10 @@ ALTER TABLE grow_private.ai_advice_jobs ADD CONSTRAINT ai_job_consent_scope_fk
  FOREIGN KEY(tenant_id,consent_id,facility_id,zone_id)
  REFERENCES grow_private.ai_consents(tenant_id,consent_id,facility_id,zone_id);
 
+-- Expose only immutable version/checksum metadata, not the private migration ledger.
+CREATE VIEW grow_private.migration_readiness WITH (security_barrier=true) AS
+ SELECT DISTINCT version,checksum FROM grow_private.schema_migrations;
+
 -- Operator-owned metadata, never tenant records; runtime read only.
 CREATE TABLE grow_private.schema_attestation(
  version integer PRIMARY KEY CHECK(version=15),
@@ -36,6 +40,8 @@ CREATE FUNCTION grow_private.schema_snapshot() RETURNS text
   WHERE n.nspname='grow_private' AND c.relkind IN ('r','p','v','m','f','S')
  ), objects AS (
   SELECT jsonb_build_array('relation',relname,relkind,relrowsecurity,relforcerowsecurity,relpersistence)::text AS item FROM relations
+  UNION ALL
+  SELECT jsonb_build_array('view',r.relname,pg_get_viewdef(r.oid,false),r.reloptions)::text FROM relations r WHERE r.relkind='v'
   UNION ALL
   SELECT jsonb_build_array('column',r.relname,a.attnum,a.attname,format_type(a.atttypid,a.atttypmod),
    a.attnotnull,a.attidentity,a.attgenerated,pg_get_expr(d.adbin,d.adrelid))::text

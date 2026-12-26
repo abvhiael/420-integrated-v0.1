@@ -81,6 +81,7 @@ func TestR04AttestationIsolationAndRollback(t *testing.T) {
 			{"CREATE POLICY extra_open ON grow_private.facilities USING(true)", "DROP POLICY extra_open ON grow_private.facilities"},
 			{"ALTER TABLE grow_private.harvest_records DROP CONSTRAINT harvest_plant_scope_fk", "ALTER TABLE grow_private.harvest_records ADD CONSTRAINT harvest_plant_scope_fk FOREIGN KEY(tenant_id,plant_id,facility_id,zone_id) REFERENCES grow_private.plants(tenant_id,plant_id,facility_id,zone_id)"},
 			{"GRANT UPDATE(balance) ON grow_private.inventory_lots_v2 TO grow_r04_runtime", "REVOKE UPDATE(balance) ON grow_private.inventory_lots_v2 FROM grow_r04_runtime"},
+			{"GRANT SELECT ON grow_private.schema_migrations TO grow_r04_runtime", "REVOKE SELECT ON grow_private.schema_migrations FROM grow_r04_runtime"},
 			{"GRANT INSERT ON grow_private.memberships TO grow_r04_runtime", "REVOKE INSERT ON grow_private.memberships FROM grow_r04_runtime"},
 			{"GRANT EXECUTE ON FUNCTION grow_private.apply_inventory_ledger_v2() TO grow_r04_runtime", "REVOKE EXECUTE ON FUNCTION grow_private.apply_inventory_ledger_v2() FROM grow_r04_runtime"},
 		} {
@@ -202,6 +203,7 @@ func TestR04AttestationIsolationAndRollback(t *testing.T) {
 			"INSERT INTO grow_private.inventory_lots_v2(tenant_id,lot_id,balance) VALUES(gen_random_uuid(),gen_random_uuid(),99)",
 			"UPDATE grow_private.memberships SET role='OWNER'",
 			"INSERT INTO grow_private.dashboard_account_bindings(tenant_id,subject_id,app_subject) VALUES(gen_random_uuid(),'forged',gen_random_uuid())",
+			"SELECT * FROM grow_private.schema_migrations",
 			"UPDATE grow_private.schema_migrations SET checksum='forged'",
 			"UPDATE grow_private.schema_attestation SET fingerprint=repeat('a',64)",
 			"DELETE FROM grow_private.inventory_ledger_v2",

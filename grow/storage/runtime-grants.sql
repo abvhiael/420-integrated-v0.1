@@ -21,11 +21,11 @@ SELECT format('REVOKE ALL ON ALL TABLES IN SCHEMA grow_private FROM %I', :'runti
 -- Table REVOKE alone does not remove existing column-specific grants.
 SELECT format('REVOKE ALL (%s) ON grow_private.%I FROM %I',string_agg(quote_ident(a.attname),',' ORDER BY a.attnum),c.relname, :'runtime_role')
 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_attribute a ON a.attrelid=c.oid
-WHERE n.nspname='grow_private' AND c.relkind='r' AND a.attnum>0 AND NOT a.attisdropped GROUP BY c.relname \gexec
+WHERE n.nspname='grow_private' AND c.relkind IN ('r','v') AND a.attnum>0 AND NOT a.attisdropped GROUP BY c.relname \gexec
 SELECT format('REVOKE ALL ON ALL FUNCTIONS IN SCHEMA grow_private FROM %I', :'runtime_role') \gexec
 SELECT format('GRANT USAGE ON SCHEMA grow_private TO %I', :'runtime_role') \gexec
 SELECT format('GRANT EXECUTE ON FUNCTION grow_private.current_tenant(), grow_private.schema_snapshot() TO %I', :'runtime_role') \gexec
-SELECT format('GRANT SELECT ON grow_private.schema_migrations TO %I', :'runtime_role') \gexec
+SELECT format('GRANT SELECT ON grow_private.migration_readiness TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.schema_attestation TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.tenants TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.memberships TO %I', :'runtime_role') \gexec

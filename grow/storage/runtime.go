@@ -26,7 +26,7 @@ var migrationNames = []string{
 }
 
 var tablePattern = regexp.MustCompile(`(?i)CREATE TABLE (?:IF NOT EXISTS )?grow_private\.([a-z0-9_]+)`)
-var selectTables = []string{"schema_migrations", "schema_attestation", "tenants", "memberships", "facilities", "rooms", "zones", "plants", "cultivars", "plant_events", "observations", "equipment", "cultivation_events", "harvest_records", "inventory_lots_v2", "inventory_ledger_v2", "ai_recommendations", "ai_reviews", "integration_outbox", "dashboard_sessions", "dashboard_identities", "dashboard_account_bindings", "dashboard_action_requests"}
+var selectTables = []string{"schema_attestation", "tenants", "memberships", "facilities", "rooms", "zones", "plants", "cultivars", "plant_events", "observations", "equipment", "cultivation_events", "harvest_records", "inventory_lots_v2", "inventory_ledger_v2", "ai_recommendations", "ai_reviews", "integration_outbox", "dashboard_sessions", "dashboard_identities", "dashboard_account_bindings", "dashboard_action_requests"}
 var insertTables = []string{"facilities", "rooms", "zones", "plants", "plant_events", "cultivation_events", "harvest_records", "inventory_ledger_v2", "ai_reviews", "dashboard_sessions", "dashboard_action_requests"}
 var insertColumns = map[string][]string{
 	"inventory_lots_v2": {"tenant_id", "lot_id", "facility_id", "zone_id", "kind", "unit", "label", "harvest_id", "created_by"},
@@ -100,7 +100,7 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 	if err != nil {
 		return err
 	}
-	rows, err := tx.QueryContext(ctx, "SELECT version,checksum FROM grow_private.schema_migrations")
+	rows, err := tx.QueryContext(ctx, "SELECT version,checksum FROM grow_private.migration_readiness")
 	if err != nil {
 		return errors.New("Grow migration ledger unavailable")
 	}
@@ -116,6 +116,16 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 	rows.Close()
 	if err != nil || len(ledger) != 0 {
 		return errors.New("Grow migration prefix incomplete")
+	}
+	err = tx.QueryRowContext(ctx, `SELECT c.relkind='v' AND c.relowner=n.nspowner
+ AND NOT pg_has_role(current_user,c.relowner,'MEMBER')
+ AND has_table_privilege(current_user,c.oid,'SELECT')
+ AND NOT has_any_column_privilege(current_user,c.oid,'INSERT,UPDATE,REFERENCES')
+ AND NOT has_table_privilege(current_user,c.oid,'DELETE,TRUNCATE,TRIGGER')
+ FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+ WHERE n.nspname='grow_private' AND c.relname='migration_readiness'`).Scan(&safe)
+	if err != nil || !safe {
+		return errors.New("unsafe Grow migration readiness view grants")
 	}
 	var current, recorded string
 	err = tx.QueryRowContext(ctx, "SELECT fingerprint,grow_private.schema_snapshot() FROM grow_private.schema_attestation WHERE version=15").Scan(&recorded, &current)

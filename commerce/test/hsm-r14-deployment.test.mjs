@@ -9,7 +9,7 @@ import {once} from 'node:events';
 import {createHash,randomBytes} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {createRequire} from 'node:module';
-import {proxy} from '../web/functions/v1/[[path]].js';
+const {proxy}=await import(new URL('../../.hsm-deploy/pages/functions/v1/[[path]].js',import.meta.url));
 const root=resolve(import.meta.dirname,'../..'),pkg=join(root,'.hsm-deploy/backend');
 const require=createRequire(join(pkg,'commerce/package.json'));
 const {Interface,keccak256,Wallet}=require('ethers');
@@ -83,6 +83,8 @@ test('R14 packaged backend real process, approved edge, signed same-origin GET, 
  assert.equal((await fetch(backend+'/readyz')).status,403);
  assert.equal((await fetch(backend+'/readyz',{headers:{'x-commerce-proxy-token':env.COMMERCE_PROXY_TOKEN}})).status,200);
  assert.equal((await fetch(backend+'/v1/health')).status,403);
+ assert.equal((await fetch(backend+'/v1/health',{headers:{'x-commerce-proxy-token':'é'.repeat(64)}})).status,403);
+ assert.equal((await fetch(backend+'/healthz')).status,200);
  const health=await route('/v1/health');assert.equal(health.status,200);assert.equal((await health.json()).data.state,'ready');
  const buyer=Wallet.createRandom(),challenge=await route('/v1/auth/challenge',{method:'POST',headers:{Origin:front,'Content-Type':'application/json','x-commerce-proxy-token':'untrusted'},body:JSON.stringify({wallet:buyer.address})});assert.equal(challenge.status,200);
  const c=(await challenge.json()).data,path='/v1/checkout/history';
@@ -105,6 +107,11 @@ test('R14 packaged backend real process, approved edge, signed same-origin GET, 
  outage=false;child=await start(env);assert.equal((await (await route('/v1/health')).json()).data.state,'ready');
  assert.equal((await route(path,{headers})).status,401);
  assert.deepEqual(await child.stop(),[0,null]);
+ const backup=join(dir,'backup.sqlite'),restored=join(dir,'restored.sqlite');
+ const maintenance=(source,command,dest)=>spawnSync(process.execPath,[join(pkg,'commerce/src/recovery-cli.mjs'),command,dest],{env:{...env,COMMERCE_DB_FILE:source},encoding:'utf8'});
+ assert.equal(maintenance(env.COMMERCE_DB_FILE,'backup',backup).status,0);
+ assert.equal(maintenance(backup,'restore',restored).status,0);
+ const snapshot=new DatabaseSync(restored,{readOnly:true});assert.equal(snapshot.prepare('SELECT used FROM auth_nonces WHERE nonce=?').get(c.nonce).used,1);assert.equal(snapshot.prepare('PRAGMA integrity_check').get().integrity_check,'ok');snapshot.close();
 });
 test('R14 startup rejects wrong digest, network/profile, missing key, wrong listener and unavailable storage without leaking secret',{timeout:45000},async t=>{
  const dir=mkdtempSync(join(tmpdir(),'hsm-r14-invalid-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));

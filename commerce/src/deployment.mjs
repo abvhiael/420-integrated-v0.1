@@ -7,7 +7,7 @@ const hex=v=>typeof v==='string'&&/^[a-fA-F0-9]{64}$/.test(v);
 const network=v=>typeof v==='string'&&/^[1-9][0-9]{0,19}$/.test(v);
 const safeOrigin=(value,local)=>{
   const u=new URL(value);
-  requireThat(u.origin===value&&!u.username&&!u.password&&(u.protocol==='https:'||local&&u.protocol==='http:'&&u.hostname==='127.0.0.1'),'invalid_deployment_origin',503);
+  requireThat(u.origin===value&&!u.username&&!u.password&&(local?u.hostname==='127.0.0.1'&&['http:','https:'].includes(u.protocol):u.protocol==='https:'),'invalid_deployment_origin',503);
   return u.origin;
 };
 export function readDeployment(env=process.env){
@@ -26,6 +26,10 @@ export function readDeployment(env=process.env){
   requireThat(/^[1-9][0-9]{0,4}$/.test(String(env.PORT??8080))&&port<=65535,'invalid_port',503);
   const root=env.COMMERCE_STORAGE_ROOT;
   requireThat(typeof root==='string'&&isAbsolute(root)&&resolve(root)===root&&root!==dirname(root)&&(local||root.startsWith('/var/data/')),'invalid_persistent_storage',503);
+  if(!local){
+    const mounts=readFileSync('/proc/self/mountinfo','utf8').split('\n');
+    requireThat(mounts.some(line=>line.split(' ')[4]==='/var/data'),'persistent_disk_not_mounted',503);
+  }
   const path=join(root,environment+'-'+chainId+'.sqlite');
   requireThat(env.COMMERCE_DB_FILE===path,'database_network_path_mismatch',503);
   // Never silently create a replacement volume if the configured mount is absent.
@@ -50,7 +54,7 @@ export function readDeployment(env=process.env){
 export function installDeploymentBoundary(server,projection,proxyToken){
   const handler=server.listeners('request')[0];
   server.removeListener('request',handler);
-  const authorized=value=>!proxyToken||typeof value==='string'&&value.length===proxyToken.length&&timingSafeEqual(Buffer.from(value),Buffer.from(proxyToken));
+  const authorized=value=>!proxyToken||hex(value)&&timingSafeEqual(Buffer.from(value),Buffer.from(proxyToken));
   server.on('request',(req,res)=>{
     const send=(status,state)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(!req.complete?{Connection:'close'}:{})});res.end(JSON.stringify({status:state}));};
     if(req.method==='GET'&&req.url==='/healthz')return send(200,'alive');

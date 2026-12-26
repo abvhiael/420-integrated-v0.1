@@ -16,4 +16,5 @@ function check(value){
  if(value&&typeof value==='object')for(const [k,v] of Object.entries(value)){if(/secret|private|password|credential|token|rpcurl|indexerurl/i.test(k))throw Error('server-only manifest field');check(v);}
 }
 check(c);
+const origin=new URL(c.origin);if(origin.origin!==c.origin||(mode==='local'?origin.hostname!=='127.0.0.1'||!['http:','https:'].includes(origin.protocol):origin.protocol!=='https:'))throw Error('public origin mismatch');
 console.log('Public manifest profile and digest verified');

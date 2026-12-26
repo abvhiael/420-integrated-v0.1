@@ -39,7 +39,9 @@ build_pages(){
     printf '%s\n' '{"version":1,"include":["/v1/*"],"exclude":[]}' > commerce/web/dist/_routes.json
   )
   if [[ -n "$manifest_tmp" ]]; then unset COMMERCE_WEB_MANIFEST; fi
-  tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --format=gnu -C commerce/web/dist -cf - . | gzip -n > "$out/pages.tar.gz"
+  rm -rf "$out/pages"; mkdir -p "$out/pages"
+  cp -a commerce/web/dist commerce/web/functions commerce/web/wrangler.toml commerce/web/.node-version commerce/web/package.json "$out/pages/"
+  tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --format=gnu -C "$out/pages" -cf - . | gzip -n > "$out/pages.tar.gz"
 }
 if [[ "$mode" != pages ]]; then
   rm -rf "$out/backend"

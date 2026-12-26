@@ -1,4 +1,5 @@
 name: GROW-R03 exact dual identity qualification
+# Corrected canonical Go formatting; first attempt ran no application tests.
 on:
   push:
     branches: ['implementation/grow-r03-identity-security']

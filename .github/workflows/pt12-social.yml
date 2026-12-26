@@ -84,12 +84,13 @@ jobs:
           printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
           find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
+          cat SOURCE-CHECKSUMS SHA256SUMS
       - uses: actions/upload-artifact@v4
         id: upload
         if: always()
         with:
           name: pt12-social-${{ github.sha }}
-          path: ${{ runner.temp }}/pt11/
+          path: ${{ runner.temp }}/pt12/
           if-no-files-found: error
           retention-days: 30
   archive:

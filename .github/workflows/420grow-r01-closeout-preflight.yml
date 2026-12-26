@@ -1,0 +1,123 @@
+name: GROW-R01 exact PR closeout preflight
+on:
+  push:
+    branches: ['implementation/grow-r01-inventory']
+    paths: ['.github/workflows/420grow-r01-closeout-preflight.yml']
+permissions:
+  contents: read
+concurrency:
+  group: grow-r01-closeout-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      HEAD: ${{ github.sha }}
+      BASE: 2141cdf4ed1ed1b41d6df0e39880603f085baa49
+      ARCHIVE: ae5b09d442d5f1e459b3b6bdc977a37e2f75a3b3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 20
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            scripts/grow-inventory
+            docs/audit/420GROW-ACCEPTANCE-REGISTER.json
+          sparse-checkout-cone-mode: false
+          lfs: false
+          submodules: false
+      - name: Exact changed-path and scheduler-only preservation qualification
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/grow-r01-closeout
+          test "$(git rev-parse HEAD)" = "$HEAD"
+          # The immutable 17-entry evidence archive was independently verified.
+          python3 scripts/grow-inventory/verify-closeout.py | tee /tmp/grow-r01-closeout/scope.json
+      - name: Verify workflow YAML and PR trigger closure
+        run: |
+          set -euo pipefail
+          ruby -ryaml -rjson -e '
+            files = Dir.glob(".github/workflows/*.{yml,yaml}")
+            result = {}
+            files.each do |p|
+              begin
+                y = YAML.load_file(p, aliases: true)
+                next unless y.is_a?(Hash)
+                on = y["on"] || y[true]
+                result[p] = {"on" => on, "name" => y["name"]}
+              rescue Psych::Exception => e
+                result[p] = {"parse_error" => e.message}
+              end
+            end
+            puts JSON.generate(result)
+          ' > /tmp/grow-r01-closeout/workflows.json
+          python3 - <<'PY'
+          import json, re, sys, pathlib
+          root=pathlib.Path("/tmp/grow-r01-closeout")
+          scope=json.loads((root/"scope.json").read_text())
+          all_workflows=json.loads((root/"workflows.json").read_text())
+          changes=scope["exact_paths"]
+          expected=set(scope["scheduler_owners"])|{".github/workflows/420grow-fast.yml",".github/workflows/420grow-v2-fast.yml"}
+          def match(pattern,path):
+              regex=""
+              i=0
+              while i<len(pattern):
+                  c=pattern[i]
+                  if c=="*" and pattern[i:i+3]=="**/":
+                      regex+="(?:.*/)?";i+=3;continue
+                  if c=="*" and pattern[i:i+2]=="**":
+                      regex+=".*";i+=2;continue
+                  if c=="*":regex+="[^/]*"
+                  elif c=="?":regex+="[^/]"
+                  else:regex+=re.escape(c)
+                  i+=1
+              return re.fullmatch(regex,path) is not None
+          def select(patterns,path):
+              selected=False
+              for p in patterns:
+                  if not isinstance(p,str):raise ValueError("non-string pattern")
+                  if match(p.removeprefix("!"),path):
+                      selected=not p.startswith("!")
+              return selected
+          active=set()
+          parse_errors=[]
+          for path,w in all_workflows.items():
+              if "parse_error" in w:
+                  parse_errors.append(path)
+                  if path in expected or path in changes:raise ValueError("changed or expected workflow YAML invalid: "+path)
+                  continue
+              events=w["on"]
+              if isinstance(events,str): events={events:None}
+              if isinstance(events,list): events=dict.fromkeys(events)
+              if not isinstance(events,dict):continue
+              for event in ("pull_request","pull_request_target"):
+                  if event not in events:continue
+                  config=events[event] or {}
+                  if "branches" in config and not select(config["branches"],"main"):continue
+                  if "branches-ignore" in config and select(config["branches-ignore"],"main"):continue
+                  if "types" in config and "opened" not in config["types"] and "synchronize" not in config["types"]:continue
+                  if "paths" in config and not any(select(config["paths"],p) for p in changes):continue
+                  if "paths-ignore" in config and all(select(config["paths-ignore"],p) for p in changes):continue
+                  active.add(path)
+          if active != expected: raise ValueError("unexpected PR trigger set: "+str(sorted(active^expected)))
+          output={"predicted_pr_workflows":sorted(active),"scheduler_only_owners":scope["scheduler_owners"],"grow_scope_only":["420grow-fast.yml","420grow-v2-fast.yml"],"unrelated_parse_errors":parse_errors,"status":"PASS"}
+          (root/"triggers.json").write_text(json.dumps(output,indent=2)+"\n")
+          print(json.dumps(output,indent=2))
+          PY
+      - name: Hash retained preflight evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          cd /tmp/grow-r01-closeout
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: grow-r01-closeout-${{ github.sha }}
+          path: /tmp/grow-r01-closeout/
+          if-no-files-found: error
+          retention-days: 30

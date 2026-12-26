@@ -1,0 +1,11 @@
+{"players":4,"shard":1,"processed":10,"completed":10,"commands":4678,"failures":0}
+{"players":4,"shard":1,"processed":20,"completed":20,"commands":9126,"failures":0}
+{"players":4,"shard":1,"processed":30,"completed":30,"commands":13807,"failures":0}
+{"players":4,"shard":1,"processed":40,"completed":40,"commands":18440,"failures":0}
+{"players":4,"shard":1,"processed":50,"completed":50,"commands":23090,"failures":0}
+{"players":4,"shard":1,"processed":60,"completed":60,"commands":27686,"failures":0}
+{"players":4,"shard":1,"processed":70,"completed":70,"commands":32767,"failures":0}
+{"players":4,"shard":1,"processed":80,"completed":80,"commands":37644,"failures":0}
+{"players":4,"shard":1,"processed":90,"completed":90,"commands":42365,"failures":0}
+{"players":4,"shard":1,"processed":100,"completed":100,"commands":46900,"failures":0}
+{"players":4,"shard":1,"requested":100,"completed":100,"commands":46900,"hands":657,"illegalActions":0,"privateViolations":0,"deadlocks":0,"failures":0,"fallbacks":0,"rejectedProposals":640,"maxEvaluated":45,"maxDecisionMs":138.45417700000002,"maxCommands":688,"levels":{"Easy":{"decisions":16015,"winners":66,"seats":133,"scoreTotal":630850,"actions":{"draw":5651,"meld":2019,"discard":6678,"capture":1253,"out":224,"next":190}},"Medium":{"decisions":15207,"winners":68,"seats":134,"scoreTotal":627075,"actions":{"draw":5380,"meld":2058,"discard":6281,"capture":1108,"out":203,"next":177}},"Hard":{"decisions":15678,"winners":66,"seats":133,"scoreTotal":625095,"actions":{"draw":5515,"discard":6399,"meld":2244,"out":222,"next":190,"capture":1108}}},"mixedMatches":25}

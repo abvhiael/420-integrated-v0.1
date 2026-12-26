@@ -1,0 +1,5 @@
+
+> @420/commerce-builder@0.1.0 build
+> node scripts/build.mjs
+
+Commerce static builder built; approved deployment configuration absent — signing disabled

@@ -1,0 +1,30 @@
+name: HSM-UX01 exact qualified source and evidence integration scope
+on:
+  workflow_call:
+    outputs:
+      isolated:
+        value: ${{ jobs.scope.outputs.isolated }}
+  pull_request:
+    paths: ['.github/workflows/hsm-ux01-closeout-scope.yml']
+permissions:
+  contents: read
+jobs:
+  scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-ux01-showcase') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-UX01:'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      isolated: ${{ steps.verify.outputs.isolated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact qualified source, restricted workflow delta and archived evidence
+        id: verify
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: python3 commerce/web/showcase/qualification/verify-integration.py

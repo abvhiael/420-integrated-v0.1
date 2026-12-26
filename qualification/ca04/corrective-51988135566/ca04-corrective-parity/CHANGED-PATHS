@@ -1,0 +1,7 @@
+.github/workflows/ca04-corrective.yml
+bong-goggles/web/core/canasta-engine.js
+bong-goggles/web/scripts/qualify-ca04-replay.mjs
+bong-goggles/web/scripts/qualify-ca04-simulation.mjs
+docs/games/classics/CA-04-AI.md
+packages/canasta/discard.go
+packages/canasta/testdata/discard-pile-vectors.json

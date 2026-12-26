@@ -1,0 +1,13 @@
+.github/workflows/hsm-ux01-showcase.yml
+commerce/web/showcase/browser.mjs
+commerce/web/showcase/qualification/browser-corrective-01/BROWSER-CORRECTIVE-01.json
+commerce/web/showcase/qualification/browser-corrective-01/browser-notice-failure.log
+commerce/web/showcase/qualification/browser-original/BROWSER-ORIGINAL.json
+commerce/web/showcase/qualification/browser-original/browser-failure.log
+commerce/web/showcase/qualification/build-pass/BUILD-PASS.json
+commerce/web/showcase/qualification/build-pass/retained-build-and-runner.log
+commerce/web/showcase/qualification/build-pass/retained-publication-inventory.json
+commerce/web/showcase/qualification/original/ORIGINAL.json
+commerce/web/showcase/qualification/original/original-catalogue-build.log
+commerce/web/showcase/showcase.css
+commerce/web/showcase/showcase.js

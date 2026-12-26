@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: local profiles and avatar selection, isolated persisted schema
+ok 1 - local profiles and avatar selection, isolated persisted schema
+  ---
+  duration_ms: 5.209836
+  type: 'test'
+  ...
+# Subtest: physical card mapping and 50+ hand ordering, multi-selection, capture, conservation
+ok 2 - physical card mapping and 50+ hand ordering, multi-selection, capture, conservation
+  ---
+  duration_ms: 150.137163
+  type: 'test'
+  ...
+# Subtest: mixed canasta effects, rank assignment, atomic rejection
+ok 3 - mixed canasta effects, rank assignment, atomic rejection
+  ---
+  duration_ms: 0.948861
+  type: 'test'
+  ...
+# Subtest: schema recovery, replay validation, corrupt quarantine and export import
+ok 4 - schema recovery, replay validation, corrupt quarantine and export import
+  ---
+  duration_ms: 36.513251
+  type: 'test'
+  ...
+# Subtest: presentation speed and reduced motion never alter committed state
+ok 5 - presentation speed and reduced motion never alter committed state
+  ---
+  duration_ms: 13.582559
+  type: 'test'
+  ...
+# Subtest: complete local match journals, history, rematch independence for 2/3/4 players
+ok 6 - complete local match journals, history, rematch independence for 2/3/4 players
+  ---
+  duration_ms: 69.093115
+  type: 'test'
+  ...
+# Subtest: computer controller uses legal engine witnesses and private projection
+ok 7 - computer controller uses legal engine witnesses and private projection
+  ---
+  duration_ms: 0.54918
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 396.26905

@@ -1,0 +1,12 @@
+{
+  "source": "f526c0b2bc8109cc94a1548a25a55f949a5a8ef8",
+  "run": 51979831191,
+  "job": 160713491166,
+  "artifact": 17924750481,
+  "artifactSha256": "7db1424d5ec0231b672c27be3eb9e02a992d65c642606e2e4a3035450f13626f",
+  "sdk": "PASS",
+  "publication": "PASS",
+  "assetsVerified": 97,
+  "browser": "not executed: ubuntu26.04 incompatible with Playwright 1.58.2",
+  "seal": "7 files passed in original runner"
+}

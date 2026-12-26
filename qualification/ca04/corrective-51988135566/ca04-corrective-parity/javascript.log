@@ -1,0 +1,335 @@
+TAP version 13
+# Subtest: CA-02 independent JSON fixtures and actual transition parity output
+    # Subtest: canasta-vectors.json/extend-clean-to-mixed
+    ok 1 - canasta-vectors.json/extend-clean-to-mixed
+      ---
+      duration_ms: 11.774465
+      type: 'test'
+      ...
+    # Subtest: deck-vectors.json/ordered-deck-2
+    ok 2 - deck-vectors.json/ordered-deck-2
+      ---
+      duration_ms: 1.533376
+      type: 'test'
+      ...
+    # Subtest: deck-vectors.json/ordered-deck-3
+    ok 3 - deck-vectors.json/ordered-deck-3
+      ---
+      duration_ms: 1.683926
+      type: 'test'
+      ...
+    # Subtest: deck-vectors.json/ordered-deck-4
+    ok 4 - deck-vectors.json/ordered-deck-4
+      ---
+      duration_ms: 1.520525
+      type: 'test'
+      ...
+    # Subtest: discard-pile-vectors.json/frozen-natural-pair-capture
+    ok 5 - discard-pile-vectors.json/frozen-natural-pair-capture
+      ---
+      duration_ms: 4.991792
+      type: 'test'
+      ...
+    # Subtest: discard-pile-vectors.json/unfrozen-existing-capture
+    ok 6 - discard-pile-vectors.json/unfrozen-existing-capture
+      ---
+      duration_ms: 2.380463
+      type: 'test'
+      ...
+    # Subtest: discard-pile-vectors.json/blocked-wild
+    ok 7 - discard-pile-vectors.json/blocked-wild
+      ---
+      duration_ms: 1.924699
+      type: 'test'
+      ...
+    # Subtest: discard-pile-vectors.json/blocked-black-three
+    ok 8 - discard-pile-vectors.json/blocked-black-three
+      ---
+      duration_ms: 1.999628
+      type: 'test'
+      ...
+    # Subtest: discard-pile-vectors.json/single-card-restriction
+    ok 9 - discard-pile-vectors.json/single-card-restriction
+      ---
+      duration_ms: 1.627522
+      type: 'test'
+      ...
+    # Subtest: discard-pile-vectors.json/black-three-covered-unfrozen
+    ok 10 - discard-pile-vectors.json/black-three-covered-unfrozen
+      ---
+      duration_ms: 2.250747
+      type: 'test'
+      ...
+    # Subtest: discard-pile-vectors.json/buried-wild-preserves-freeze
+    ok 11 - discard-pile-vectors.json/buried-wild-preserves-freeze
+      ---
+      duration_ms: 1.395017
+      type: 'test'
+      ...
+    # Subtest: discard-pile-vectors.json/buried-cards-cannot-fund-opening
+    ok 12 - discard-pile-vectors.json/buried-cards-cannot-fund-opening
+      ---
+      duration_ms: 1.886844
+      type: 'test'
+      ...
+    # Subtest: discard-pile-vectors.json/capture-must-not-strand-one-card
+    ok 13 - discard-pile-vectors.json/capture-must-not-strand-one-card
+      ---
+      duration_ms: 4.481132
+      type: 'test'
+      ...
+    # Subtest: discard-pile-vectors.json/capture-one-card-can-complete-canasta
+    ok 14 - discard-pile-vectors.json/capture-one-card-can-complete-canasta
+      ---
+      duration_ms: 3.740431
+      type: 'test'
+      ...
+    # Subtest: going-out-vectors.json/concealed-stock-opening-waiver
+    ok 15 - going-out-vectors.json/concealed-stock-opening-waiver
+      ---
+      duration_ms: 3.013549
+      type: 'test'
+      ...
+    # Subtest: going-out-vectors.json/partner-refusal
+    ok 16 - going-out-vectors.json/partner-refusal
+      ---
+      duration_ms: 4.920024
+      type: 'test'
+      ...
+    # Subtest: going-out-vectors.json/partner-acceptance
+    ok 17 - going-out-vectors.json/partner-acceptance
+      ---
+      duration_ms: 4.948596
+      type: 'test'
+      ...
+    # Subtest: going-out-vectors.json/two-player-requires-two-canastas
+    ok 18 - going-out-vectors.json/two-player-requires-two-canastas
+      ---
+      duration_ms: 1.530614
+      type: 'test'
+      ...
+    # Subtest: going-out-vectors.json/concealed-capture-cannot-waive
+    ok 19 - going-out-vectors.json/concealed-capture-cannot-waive
+      ---
+      duration_ms: 3.105624
+      type: 'test'
+      ...
+    # Subtest: match-lifecycle-vectors.json/complete-2
+    ok 20 - match-lifecycle-vectors.json/complete-2
+      ---
+      duration_ms: 2.512545
+      type: 'test'
+      ...
+    # Subtest: match-lifecycle-vectors.json/complete-3
+    ok 21 - match-lifecycle-vectors.json/complete-3
+      ---
+      duration_ms: 2.738192
+      type: 'test'
+      ...
+    # Subtest: match-lifecycle-vectors.json/complete-4
+    ok 22 - match-lifecycle-vectors.json/complete-4
+      ---
+      duration_ms: 2.680349
+      type: 'test'
+      ...
+    # Subtest: match-lifecycle-vectors.json/next-hand-rotation
+    ok 23 - match-lifecycle-vectors.json/next-hand-rotation
+      ---
+      duration_ms: 2.53485
+      type: 'test'
+      ...
+    # Subtest: match-lifecycle-vectors.json/complete-from-zero-2
+    ok 24 - match-lifecycle-vectors.json/complete-from-zero-2
+      ---
+      duration_ms: 51.542344
+      type: 'test'
+      ...
+    # Subtest: match-lifecycle-vectors.json/complete-from-zero-3
+    ok 25 - match-lifecycle-vectors.json/complete-from-zero-3
+      ---
+      duration_ms: 251.768373
+      type: 'test'
+      ...
+    # Subtest: match-lifecycle-vectors.json/complete-from-zero-4
+    ok 26 - match-lifecycle-vectors.json/complete-from-zero-4
+      ---
+      duration_ms: 201.18603
+      type: 'test'
+      ...
+    # Subtest: match-lifecycle-vectors.json/joint-winners-terminal-tie
+    ok 27 - match-lifecycle-vectors.json/joint-winners-terminal-tie
+      ---
+      duration_ms: 1.259259
+      type: 'test'
+      ...
+    # Subtest: meld-vectors.json/all-ranks-valid
+    ok 28 - meld-vectors.json/all-ranks-valid
+      ---
+      duration_ms: 33.558617
+      type: 'test'
+      ...
+    # Subtest: meld-vectors.json/illegal-melds
+    ok 29 - meld-vectors.json/illegal-melds
+      ---
+      duration_ms: 21.951916
+      type: 'test'
+      ...
+    # Subtest: opening-meld-vectors.json/atomic-50-opening
+    ok 30 - opening-meld-vectors.json/atomic-50-opening
+      ---
+      duration_ms: 2.795886
+      type: 'test'
+      ...
+    # Subtest: opening-meld-vectors.json/multiple-meld-opening
+    ok 31 - opening-meld-vectors.json/multiple-meld-opening
+      ---
+      duration_ms: 2.036816
+      type: 'test'
+      ...
+    # Subtest: opening-meld-vectors.json/threshold--5
+    ok 32 - opening-meld-vectors.json/threshold--5
+      ---
+      duration_ms: 2.027473
+      type: 'test'
+      ...
+    # Subtest: opening-meld-vectors.json/threshold-0
+    ok 33 - opening-meld-vectors.json/threshold-0
+      ---
+      duration_ms: 1.9913
+      type: 'test'
+      ...
+    # Subtest: opening-meld-vectors.json/threshold-1495
+    ok 34 - opening-meld-vectors.json/threshold-1495
+      ---
+      duration_ms: 2.228464
+      type: 'test'
+      ...
+    # Subtest: opening-meld-vectors.json/threshold-1500
+    ok 35 - opening-meld-vectors.json/threshold-1500
+      ---
+      duration_ms: 2.125866
+      type: 'test'
+      ...
+    # Subtest: opening-meld-vectors.json/threshold-2995
+    ok 36 - opening-meld-vectors.json/threshold-2995
+      ---
+      duration_ms: 1.365995
+      type: 'test'
+      ...
+    # Subtest: opening-meld-vectors.json/threshold-3000
+    ok 37 - opening-meld-vectors.json/threshold-3000
+      ---
+      duration_ms: 1.034907
+      type: 'test'
+      ...
+    # Subtest: opening-meld-vectors.json/opening-90-exact
+    ok 38 - opening-meld-vectors.json/opening-90-exact
+      ---
+      duration_ms: 1.121362
+      type: 'test'
+      ...
+    # Subtest: opening-meld-vectors.json/opening-120-exact
+    ok 39 - opening-meld-vectors.json/opening-120-exact
+      ---
+      duration_ms: 1.59232
+      type: 'test'
+      ...
+    # Subtest: scoring-vectors.json/four-red-three-bonus
+    ok 40 - scoring-vectors.json/four-red-three-bonus
+      ---
+      duration_ms: 1.531564
+      type: 'test'
+      ...
+    # Subtest: scoring-vectors.json/unopened-red-three-penalty
+    ok 41 - scoring-vectors.json/unopened-red-three-penalty
+      ---
+      duration_ms: 0.989732
+      type: 'test'
+      ...
+    # Subtest: special-card-vectors.json/red-three-replacement
+    ok 42 - special-card-vectors.json/red-three-replacement
+      ---
+      duration_ms: 2.365553
+      type: 'test'
+      ...
+    # Subtest: special-card-vectors.json/black-threes-exit
+    ok 43 - special-card-vectors.json/black-threes-exit
+      ---
+      duration_ms: 1.829914
+      type: 'test'
+      ...
+    # Subtest: stock-exhaustion-vectors.json/mandatory-unfrozen-capture
+    ok 44 - stock-exhaustion-vectors.json/mandatory-unfrozen-capture
+      ---
+      duration_ms: 2.361225
+      type: 'test'
+      ...
+    # Subtest: stock-exhaustion-vectors.json/one-card-two-draw
+    ok 45 - stock-exhaustion-vectors.json/one-card-two-draw
+      ---
+      duration_ms: 1.033935
+      type: 'test'
+      ...
+    # Subtest: stock-exhaustion-vectors.json/last-red-three
+    ok 46 - stock-exhaustion-vectors.json/last-red-three
+      ---
+      duration_ms: 1.298991
+      type: 'test'
+      ...
+    # Subtest: stock-exhaustion-vectors.json/optional-capture-declined
+    ok 47 - stock-exhaustion-vectors.json/optional-capture-declined
+      ---
+      duration_ms: 1.659024
+      type: 'test'
+      ...
+    # Subtest: three-player-vectors.json/first-capture-forms-partners
+    ok 48 - three-player-vectors.json/first-capture-forms-partners
+      ---
+      duration_ms: 2.060041
+      type: 'test'
+      ...
+    # Subtest: three-player-vectors.json/stock-end-before-partnership
+    ok 49 - three-player-vectors.json/stock-end-before-partnership
+      ---
+      duration_ms: 1.73738
+      type: 'test'
+      ...
+    # Subtest: three-player-vectors.json/partnership-wild-cap-collision
+    ok 50 - three-player-vectors.json/partnership-wild-cap-collision
+      ---
+      duration_ms: 2.922632
+      type: 'test'
+      ...
+    # Subtest: three-player-vectors.json/individual-red-three-settlement
+    ok 51 - three-player-vectors.json/individual-red-three-settlement
+      ---
+      duration_ms: 1.324278
+      type: 'test'
+      ...
+    1..51
+ok 1 - CA-02 independent JSON fixtures and actual transition parity output
+  ---
+  duration_ms: 734.273278
+  type: 'test'
+  ...
+# Subtest: secure shuffle, physical identities and frozen CA-01 contract
+ok 2 - secure shuffle, physical identities and frozen CA-01 contract
+  ---
+  duration_ms: 2.100158
+  type: 'test'
+  ...
+# Subtest: trusted permission expiry is version-bound and reuses refusal transition
+ok 3 - trusted permission expiry is version-bound and reuses refusal transition
+  ---
+  duration_ms: 0.52916
+  type: 'test'
+  ...
+1..3
+# tests 54
+# suites 0
+# pass 54
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 788.291947

@@ -1,0 +1,11 @@
+{
+  "source": "2a19ae861ff302f5f1ebc8fab1d685fa4c34f6bf",
+  "run": 51980930479,
+  "job": 160716974499,
+  "artifact": 17924823136,
+  "artifactSha256": "878ff912c9800d2f905821710e50400b7900c4b83a7df8437663d3f3b4f2d702",
+  "sealCount": 20,
+  "retainedQualification": "PASS",
+  "browser": "FAIL product notice immediate count",
+  "cause": "prior heading selector could match the catalogue card h3 before the hash route rendered; exact level-one heading plus route and scoped notice required"
+}

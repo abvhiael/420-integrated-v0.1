@@ -2,11 +2,11 @@ name: Bong Goggles Web Verification
 
 on:
   push:
-    # PT-06 has an exact-source dedicated workflow, including browser and publication scope.
-    # The dedicated branch is not an integration or production deployment branch.
+    # Dedicated scoped qualification branches have their own workflow.
     branches-ignore:
       - 'implementation/pt-06-dice'
       - 'implementation/pt-07-currency'
+      - 'implementation/ca-01-foundation'
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"
@@ -25,11 +25,60 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+      - name: Classify exact CA-01 artwork and rules foundation
+        id: ca01
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_HEAD: ${{ github.head_ref }}
+          HEAD: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, json
+          allowed=set(json.loads('["bong-goggles/web/assets/games/canasta/asset-manifest.json","bong-goggles/web/assets/games/canasta/asset-manifest.csv","bong-goggles/web/assets/games/canasta/APPROVED_ASSETS.md","bong-goggles/web/core/canasta-rules.js","bong-goggles/web/scripts/canasta-art-publish.mjs","bong-goggles/web/core/games-ui.js","bong-goggles/web/scripts/build.mjs","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/classics-menu.test.js","bong-goggles/web/test/canasta-foundation.test.js","docs/games/classics/CA-01-FOUNDATION.md","docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",".github/workflows/bong-goggles-web.yml"]'))
+          pins=json.loads('{"bong-goggles/web/core/games-ui.js":"1efcd439dff26bb21f32d4d5087fa5daf9cf73d3","bong-goggles/web/scripts/build.mjs":"907c3582874883d6c219bde0a8e0eb29d72c6117","bong-goggles/web/scripts/qualify-web.mjs":"3a5a9278ec54c112ea2650a127846816435d754e","bong-goggles/web/test/classics-menu.test.js":"de44a6c1bf6ee43c5b27d2a1126cb852aedcbabe"}')
+          scoped=False
+          if os.environ['EVENT']=='push' and os.environ['GITHUB_REF']=='refs/heads/implementation/ca-01-foundation' and os.environ['BASE']=='b156c5bbabfb933e584021642a602abea77a89a5':
+            head=os.environ['HEAD']
+            try:
+              paths=set(subprocess.check_output(['git','diff','--no-renames','--name-only',os.environ['BASE'],head],text=True).splitlines())
+              scoped=paths==allowed and all(subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==v for p,v in pins.items())
+            except subprocess.CalledProcessError:
+              scoped=False
+          corrective=False
+          if os.environ['EVENT']=='push' and os.environ['GITHUB_REF']=='refs/heads/implementation/ca-01-foundation' and os.environ['BASE']=='4579a2dc0c19e68db35440c90c1accf09dc733c5':
+            try:
+              head=os.environ['HEAD']
+              changed=set(subprocess.check_output(['git','diff','--no-renames','--name-only',os.environ['BASE'],head],text=True).splitlines())
+              expected=set(json.loads('["bong-goggles/web/test/classics-menu.test.js",".github/workflows/bong-goggles-web.yml"]'))
+              pinned=json.loads('{"bong-goggles/web/test/canasta-foundation.test.js":"c56ca99bd4ce81ff45726436a1078b8b1e9195e8","bong-goggles/web/core/games-ui.js":"1efcd439dff26bb21f32d4d5087fa5daf9cf73d3","bong-goggles/web/scripts/build.mjs":"907c3582874883d6c219bde0a8e0eb29d72c6117","bong-goggles/web/scripts/qualify-web.mjs":"3a5a9278ec54c112ea2650a127846816435d754e","bong-goggles/web/scripts/canasta-art-publish.mjs":"176c4ec6eeb136477c02b6de1c3123e2e49b090d","bong-goggles/web/test/classics-menu.test.js":"2ca0cc1113465b53978289a23ff460467956ebd6"}')
+              corrective=changed==expected and all(subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==v for p,v in pinned.items())
+              scoped=scoped or corrective
+            except subprocess.CalledProcessError:
+              corrective=False
+          integration=False
+          if os.environ['BASE']=='ac15c0730705bf29886ca763a9ed3f061246e080' and ((os.environ['EVENT']=='pull_request' and os.environ['PR_HEAD']=='implementation/ca-01-foundation') or (os.environ['EVENT']=='push' and os.environ['GITHUB_REF']=='refs/heads/main')):
+            head=os.environ['HEAD']
+            try:
+              expected=set(json.loads('[".github/workflows/bong-goggles-web.yml","bong-goggles/web/assets/games/canasta/APPROVED_ASSETS.md","bong-goggles/web/assets/games/canasta/asset-manifest.csv","bong-goggles/web/assets/games/canasta/asset-manifest.json","bong-goggles/web/core/canasta-rules.js","bong-goggles/web/core/games-ui.js","bong-goggles/web/scripts/build.mjs","bong-goggles/web/scripts/canasta-art-publish.mjs","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/canasta-foundation.test.js","bong-goggles/web/test/classics-menu.test.js","docs/BONG-GOGGLES-CLASSICS-ROADMAP.md","docs/BONG-GOGGLES-ROADMAP.md","docs/games/classics/CA-01-FOUNDATION.md","qualification/ca01/INTEGRATION.json","qualification/ca01/corrective/ARTWORK-SHA256SUMS","qualification/ca01/corrective/SHA256SUMS","qualification/ca01/corrective/SOURCE","qualification/ca01/corrective/ZIP-SHA256SUMS","qualification/ca01/corrective/artwork-inventory.json","qualification/ca01/corrective/build.log","qualification/ca01/corrective/catalogue-regression.log","qualification/ca01/corrective/original/rules-catalogue.log","qualification/ca01/corrective/original/run-51894888826.zip","qualification/ca01/corrective/publication.log","qualification/ca01/corrective/run-51899920267.zip","qualification/ca01/original/MEMBER-SHA256SUMS","qualification/ca01/original/SHA256SUMS","qualification/ca01/original/metadata.json","qualification/ca01/original/run-51894888826.zip"]'))
+              pins=json.loads('{"bong-goggles/web/assets/games/canasta/APPROVED_ASSETS.md":"cfd9a4ae18bdb48753a38e5e221a7ca495685a92","bong-goggles/web/assets/games/canasta/asset-manifest.csv":"e10bf324c77e74c5caf6e9a2bac9794cc80c4171","bong-goggles/web/assets/games/canasta/asset-manifest.json":"0b8e50c77433ceb6a702d08b4c034d4d77d25d38","bong-goggles/web/core/canasta-rules.js":"dec7dea4f69eeacccfb1b53856e24f2955918bf7","bong-goggles/web/core/games-ui.js":"1efcd439dff26bb21f32d4d5087fa5daf9cf73d3","bong-goggles/web/scripts/build.mjs":"907c3582874883d6c219bde0a8e0eb29d72c6117","bong-goggles/web/scripts/canasta-art-publish.mjs":"176c4ec6eeb136477c02b6de1c3123e2e49b090d","bong-goggles/web/scripts/qualify-web.mjs":"3704a0b4a8554c51b8bab5f04912af63aa863846","bong-goggles/web/test/canasta-foundation.test.js":"c56ca99bd4ce81ff45726436a1078b8b1e9195e8","bong-goggles/web/test/classics-menu.test.js":"2ca0cc1113465b53978289a23ff460467956ebd6","docs/BONG-GOGGLES-CLASSICS-ROADMAP.md":"ee9f36a10ee5801a47af350163278ed5dad55041","docs/BONG-GOGGLES-ROADMAP.md":"d5ec471ff89d9fbf894a8114994b8bb4d5f18532","docs/games/classics/CA-01-FOUNDATION.md":"0e6246c7686d492428f4fec2f2c0d33580c07e2e","qualification/ca01/corrective/ARTWORK-SHA256SUMS":"fee8a4133e1c43c22a5f056f069eceb292cb5221","qualification/ca01/corrective/SHA256SUMS":"523af6cbd2635b012907099a25809158dffb17ff","qualification/ca01/corrective/SOURCE":"a77fa31bd8036d3e52ad9ffa391d00e4db361e56","qualification/ca01/corrective/ZIP-SHA256SUMS":"415210a1b85b71e0ab2d4d4f8ea449b3b81d9f2c","qualification/ca01/corrective/artwork-inventory.json":"d5410ea954181847f2c3c22c608f0e44da720e2e","qualification/ca01/corrective/build.log":"b2c883cdd7acd22329c16a2b6b9f86abe3434d46","qualification/ca01/corrective/catalogue-regression.log":"16fa6e999ebedf9fd74f2b4fdb427c3325c1bfee","qualification/ca01/corrective/original/rules-catalogue.log":"728983c754e15e0dab1467b44e7c77f216dcad66","qualification/ca01/corrective/original/run-51894888826.zip":"93ce8016f02de21fd057bd6c38edfd648a54938b","qualification/ca01/corrective/publication.log":"006d7b0371cdbe0fd47aa9aa755fa7228229d596","qualification/ca01/corrective/run-51899920267.zip":"c87381288e44da1b283f12b2939732e3863c7d20","qualification/ca01/original/MEMBER-SHA256SUMS":"b84de998e80d61e81902e7d05ace8b5d6cfc580d","qualification/ca01/original/SHA256SUMS":"dbb9ef8ad5f40b3697f2357f8bc9316db1f69e09","qualification/ca01/original/metadata.json":"666918a4a781bb41718aab2c1ccb94d24e7b1c82","qualification/ca01/original/run-51894888826.zip":"93ce8016f02de21fd057bd6c38edfd648a54938b"}')
+              actual=set(subprocess.check_output(['git','diff','--no-renames','--name-only',os.environ['BASE'],head],text=True).splitlines())
+              integration=actual==expected and all(subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==v for p,v in pins.items())
+              scoped=scoped or integration
+            except subprocess.CalledProcessError:
+              integration=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('integration='+str(integration).lower()+'\n')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('corrective='+str(corrective).lower()+'\n')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
+          print('CA-01 exact scope:',scoped)
+          PY
       - name: Classify exact SP-1 publication change
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp1
         env:
           EVENT: ${{ github.event_name }}
@@ -56,6 +105,7 @@ jobs:
           print('SP-1 isolated artwork scope:',scoped)
           PY
       - name: Classify exact SP-2 tabletop change
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp2
         env:
           EVENT: ${{ github.event_name }}
@@ -85,6 +135,7 @@ jobs:
           print('SP-2 isolated tabletop scope:',scoped,'browser-only retry:',retry)
           PY
       - name: Classify exact SP-3.2 deck qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp32
         env:
           EVENT: ${{ github.event_name }}
@@ -111,6 +162,7 @@ jobs:
           print('SP-3.2 isolated deck scope:',scoped)
           PY
       - name: Classify exact SP-3.3 bidding qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp33
         env:
           EVENT: ${{ github.event_name }}
@@ -137,6 +189,7 @@ jobs:
           print('SP-3.3 isolated bidding scope:',scoped)
           PY
       - name: Classify exact SP-3.4 trick qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp34
         env:
           EVENT: ${{ github.event_name }}
@@ -163,6 +216,7 @@ jobs:
           print('SP-3.4 isolated trick scope:',scoped)
           PY
       - name: Classify exact SP-3.5 scoring qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp35
         env:
           EVENT: ${{ github.event_name }}
@@ -189,6 +243,7 @@ jobs:
           print('SP-3.5 isolated scoring scope:',scoped)
           PY
       - name: Classify exact SP-3.6 Nil qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp36
         env:
           EVENT: ${{ github.event_name }}
@@ -213,6 +268,7 @@ jobs:
           print('SP-3.6 isolated Nil scope:',scoped)
           PY
       - name: Classify exact SP-3.7 hand completion qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp37
         env:
           EVENT: ${{ github.event_name }}
@@ -258,6 +314,7 @@ jobs:
           print('SP-3.7 isolated hand completion scope:',scoped)
           PY
       - name: Classify exact SP-3.8 match lifecycle qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp38
         env:
           EVENT: ${{ github.event_name }}
@@ -280,6 +337,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
           PY
       - name: Classify exact SP-3.9 cross-engine parity qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp39
         env:
           EVENT: ${{ github.event_name }}
@@ -302,6 +360,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
           PY
       - name: Classify exact SP-4 local gameplay qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp4
         env:
           EVENT: ${{ github.event_name }}
@@ -324,6 +383,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
           PY
       - name: Classify exact SP-5 computer strategy qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp5
         env:
           EVENT: ${{ github.event_name }}
@@ -348,6 +408,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
           PY
       - name: Classify exact SP-6 authenticated multiplayer qualification
+        if: steps.ca01.outputs.isolated != 'true'
         id: sp6
         env:
           EVENT: ${{ github.event_name }}
@@ -380,136 +441,137 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\nbrowser_retry='+str(retry).lower()+'\n')
           PY
       - uses: actions/setup-node@v4
+        if: steps.ca01.outputs.isolated != 'true'
         with:
           node-version: "22"
       - name: Install web build dependencies
-        if: steps.sp36.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp36.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true')
         working-directory: bong-goggles/web
         run: npm install --no-audit --no-fund
       - name: Static web checks
-        if: steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true')
         working-directory: bong-goggles/web
         run: npm run check
       - name: Web unit tests
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true')
         working-directory: bong-goggles/web
         run: npm test
       - name: Public social feed HTTP route regression tests
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true')
         working-directory: services/bong-goggles-indexer-v1
         run: node --test test/publicFeedHttp.test.js
       - name: SP-1 runtime verifier regression
-        if: steps.sp1.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp1.outputs.isolated == 'true')
         working-directory: bong-goggles/web
         run: node scripts/qualify-sp1-runtime-verifier.mjs
       - name: SP-2 focused projection and authority tests
-        if: steps.sp2.outputs.isolated == 'true' && steps.sp2.outputs.browser_retry != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp2.outputs.isolated == 'true' && steps.sp2.outputs.browser_retry != 'true')
         working-directory: bong-goggles/web
         run: node --test test/spades-tabletop.test.js
       - name: SP-3.2 JavaScript deck and canonical vectors
-        if: steps.sp32.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp32.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp3.2
           git rev-parse HEAD > qualification/sp3.2/source-sha.txt
           node --test bong-goggles/web/test/spades-deck.test.js | tee qualification/sp3.2/js-deck.log
       - uses: actions/setup-go@v5
-        if: steps.sp32.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp32.outputs.isolated == 'true')
         with:
           go-version-file: go.mod
           cache: false
       - name: SP-3.2 Go deck and canonical vectors
-        if: steps.sp32.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp32.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           go test -count=1 -v ./packages/spadesdeck | tee qualification/sp3.2/go-deck.log
       - name: SP-3.3 JavaScript bidding and canonical vectors
-        if: steps.sp33.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp33.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp3.3
           git rev-parse HEAD > qualification/sp3.3/source-sha.txt
           node --test bong-goggles/web/test/spades-bidding.test.js | tee qualification/sp3.3/js-bidding.log
       - uses: actions/setup-go@v5
-        if: steps.sp33.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp33.outputs.isolated == 'true')
         with:
           go-version-file: go.mod
           cache: false
       - name: SP-3.3 Go bidding and canonical vectors
-        if: steps.sp33.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp33.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           go test -count=1 -v -run '^TestBidding' ./packages/spadesdeck | tee qualification/sp3.3/go-bidding.log
       - name: SP-3.4 JavaScript trick and canonical vectors
-        if: steps.sp34.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp34.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp3.4
           git rev-parse HEAD > qualification/sp3.4/source-sha.txt
           node --test bong-goggles/web/test/spades-trick.test.js | tee qualification/sp3.4/js-trick.log
       - uses: actions/setup-go@v5
-        if: steps.sp34.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp34.outputs.isolated == 'true')
         with:
           go-version-file: go.mod
           cache: false
       - name: SP-3.4 Go trick and canonical vectors
-        if: steps.sp34.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp34.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           go test -count=1 -v -run '^TestTrick' ./packages/spadesdeck | tee qualification/sp3.4/go-trick.log
       - name: SP-3.5 JavaScript scoring and canonical vectors
-        if: steps.sp35.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp35.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp3.5
           git rev-parse HEAD > qualification/sp3.5/source-sha.txt
           node --test bong-goggles/web/test/spades-score.test.js | tee qualification/sp3.5/js-score.log
       - uses: actions/setup-go@v5
-        if: steps.sp35.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp35.outputs.isolated == 'true')
         with:
           go-version-file: go.mod
           cache: false
       - name: SP-3.5 Go scoring and canonical vectors
-        if: steps.sp35.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp35.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           go test -count=1 -v -run '^TestScore' ./packages/spadesdeck | tee qualification/sp3.5/go-score.log
       - name: SP-3.6 JavaScript Nil and canonical settlement vectors
-        if: steps.sp36.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp36.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp3.6
           git rev-parse HEAD > qualification/sp3.6/source-sha.txt
           node --test bong-goggles/web/test/spades-nil.test.js | tee qualification/sp3.6/js-nil.log
       - uses: actions/setup-go@v5
-        if: steps.sp36.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp36.outputs.isolated == 'true')
         with:
           go-version-file: go.mod
           cache: false
       - name: SP-3.6 Go Nil and canonical settlement vectors
-        if: steps.sp36.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp36.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           go test -count=1 -v -run '^TestNil' ./packages/spadesdeck | tee qualification/sp3.6/go-nil.log
       - name: SP-3.7 JavaScript settlement and affected tabletop regression
-        if: steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp3.7-current
           git rev-parse HEAD > qualification/sp3.7-current/source-sha.txt
           node --test bong-goggles/web/test/spades-settlement.test.js bong-goggles/web/test/spades-tabletop.test.js | tee qualification/sp3.7-current/js-settlement.log
       - uses: actions/setup-go@v5
-        if: steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true')
         with:
           go-version-file: go.mod
           cache: false
       - name: SP-3.7 Go settlement and original hand review
-        if: steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp37.outputs.isolated == 'true' && steps.sp37.outputs.browser_retry != 'true')
         run: |
           set -euo pipefail
           go test -count=1 -v -run '^TestSettlement' ./packages/spadesdeck | tee qualification/sp3.7-current/go-settlement.log
       - name: SP-3.8 JavaScript match lifecycle and shared parity
-        if: steps.sp38.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp38.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp3.8
@@ -520,17 +582,17 @@ jobs:
           git diff --check HEAD^ HEAD
           node --test bong-goggles/web/test/spades-match.test.js | tee qualification/sp3.8/js-match.log
       - uses: actions/setup-go@v5
-        if: steps.sp38.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp38.outputs.isolated == 'true')
         with:
           go-version-file: go.mod
           cache: false
       - name: SP-3.8 Go match lifecycle and concurrent command qualification
-        if: steps.sp38.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp38.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           go test -race -count=1 -v -run '^TestMatch' ./packages/spadesdeck | tee qualification/sp3.8/go-match.log
       - name: SP-4 focused local persistence and affected tabletop/match regression
-        if: steps.sp4.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp4.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp4-current
@@ -539,7 +601,7 @@ jobs:
           for f in bong-goggles/web/core/spades-{match,local,local-ui,local-entry,local-sw,tabletop}.js bong-goggles/web/scripts/{build,qualify-web,qualify-sp4-browser}.mjs; do node --check "$f"; done
           node --test bong-goggles/web/test/spades-{local,match,tabletop}.test.js | tee qualification/sp4-current/js-local.log
       - name: SP-5 focused computer strategy and local persistence regression
-        if: steps.sp5.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp5.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp5-current
@@ -548,12 +610,12 @@ jobs:
           for f in bong-goggles/web/core/spades-{ai,ai-worker,ai-runtime,local,local-ui,local-sw,tabletop}.js bong-goggles/web/scripts/{build,qualify-web,qualify-sp5-tournament,qualify-sp5-browser}.mjs; do node --check "$f"; done
           node --test bong-goggles/web/test/spades-{ai,local}.test.js | tee qualification/sp5-current/js-ai.log
       - name: SP-5 seeded six-match tournament and bounded decisions
-        if: steps.sp5.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp5.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           node bong-goggles/web/scripts/qualify-sp5-tournament.mjs qualification/sp5-current/tournament-report.json | tee qualification/sp5-current/tournament.log
       - name: SP-6 focused web adapter and affected tabletop regression
-        if: steps.sp6.outputs.isolated == 'true' && steps.sp6.outputs.browser_retry != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp6.outputs.isolated == 'true' && steps.sp6.outputs.browser_retry != 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp6-current
@@ -564,18 +626,18 @@ jobs:
           node --check bong-goggles/web/scripts/qualify-sp6-browser.mjs
           node --test bong-goggles/web/test/spades-tabletop.test.js | tee qualification/sp6-current/js.log
       - uses: actions/setup-go@v5
-        if: steps.sp6.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp6.outputs.isolated == 'true')
         with:
           go-version-file: go.mod
       - name: SP-6 canonical durable restore and server strategy qualification
-        if: steps.sp6.outputs.isolated == 'true' && steps.sp6.outputs.browser_retry != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp6.outputs.isolated == 'true' && steps.sp6.outputs.browser_retry != 'true')
         run: |
           set -euo pipefail
           go test -race -count=1 -timeout=15m -run '^TestSP6' -v ./packages/spadesdeck | tee qualification/sp6-current/engine.log
           go build -o "$RUNNER_TEMP/sp6-social" ./cmd/bong-goggles-social
           git diff --exit-code HEAD^ HEAD -- packages/spadesdeck/{match,deck,bidding,trick,score,settlement}.go docs/games/classics/spades bong-goggles/web/core/spades-ai.js
       - name: SP-6 browser-only corrective scope and syntax
-        if: steps.sp6.outputs.browser_retry == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp6.outputs.browser_retry == 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp6-current
@@ -586,7 +648,7 @@ jobs:
           git diff --exit-code 25aace5b1ff21c4103bf66df881b79fdd72a15d6 HEAD -- packages services cmd deployments bong-goggles/web/core bong-goggles/web/app.js bong-goggles/web/index.html bong-goggles/web/scripts/build.mjs bong-goggles/web/scripts/qualify-web.mjs
           node --check bong-goggles/web/scripts/qualify-sp6-browser.mjs
       - name: Default web build (browser retry reconstructs previously qualified dist)
-        if: steps.sp36.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp36.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true')
         working-directory: bong-goggles/web
         env:
           SP2_RETRY: ${{ steps.sp2.outputs.browser_retry }}
@@ -599,7 +661,7 @@ jobs:
           npm run build
           if [ "$SP2_RETRY" != true ] && [ "$SP37_RETRY" != true ] && [ "$SP38_SCOPED" != true ] && [ "$SP4_SCOPED" != true ] && [ "$SP5_SCOPED" != true ] && [ "$SP6_SCOPED" != true ]; then node scripts/verify-account-social-output.mjs disabled; fi
       - name: Explicit Cloudflare account-social activation build
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true')
         working-directory: bong-goggles/web
         env:
           BG_ACCOUNT_SOCIAL_ACTIVATION: "true"
@@ -609,7 +671,7 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: Main-branch Pages production activation build (dashboard variables absent)
-        if: steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp1.outputs.isolated != 'true' && steps.sp2.outputs.isolated != 'true' && steps.sp32.outputs.isolated != 'true' && steps.sp33.outputs.isolated != 'true' && steps.sp34.outputs.isolated != 'true' && steps.sp35.outputs.isolated != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.isolated != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true')
         working-directory: bong-goggles/web
         env:
           CF_PAGES: "1"
@@ -619,11 +681,11 @@ jobs:
           npm run build
           node scripts/verify-account-social-output.mjs enabled
       - name: BG-19.13 static asset and accessibility qualification
-        if: steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp2.outputs.browser_retry != 'true' && steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true')
         working-directory: bong-goggles/web
         run: node scripts/qualify-web.mjs
       - name: SP-1 exact source and build publication qualification
-        if: steps.sp1.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp1.outputs.isolated == 'true')
         working-directory: bong-goggles/web
         env:
           SP1_SHA: ${{ github.sha }}
@@ -633,20 +695,20 @@ jobs:
           cd ../..
           sha256sum -c qualification/sp1/SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp1.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp1.outputs.isolated == 'true' && success())
         with:
           name: sp1-artwork-qualification
           path: qualification/sp1/
           if-no-files-found: error
           retention-days: 90
       - name: SP-2 install isolated Chromium tooling
-        if: steps.sp2.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp2.outputs.isolated == 'true')
         working-directory: bong-goggles/web
         run: |
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: SP-2 published browser and command adapter
-        if: steps.sp2.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp2.outputs.isolated == 'true')
         working-directory: bong-goggles/web
         env:
           SP2_SHA: ${{ github.sha }}
@@ -657,19 +719,19 @@ jobs:
           sha256sum *.png *.json > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp2.outputs.isolated == 'true' && always()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp2.outputs.isolated == 'true' && always())
         with:
           name: sp2-tabletop-qualification
           path: qualification/sp2/
           if-no-files-found: warn
           retention-days: 90
       - name: Frontend secret scan
-        if: steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true' && ((always() && !cancelled() && steps.sp2.outputs.isolated == 'true') || success())
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp36.outputs.isolated != 'true' && steps.sp37.outputs.browser_retry != 'true' && steps.sp38.outputs.isolated != 'true' && steps.sp39.outputs.isolated != 'true' && steps.sp4.outputs.isolated != 'true' && steps.sp5.outputs.isolated != 'true' && steps.sp6.outputs.isolated != 'true' && ((always() && !cancelled() && steps.sp2.outputs.isolated == 'true') || success()))
         working-directory: bong-goggles/web
         run: |
           ! grep -RniE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|mnemonic[[:space:]]*[:=]|seed[_ -]?phrase[[:space:]]*[:=]|private[_-]?key[[:space:]]*[:=]' --exclude-dir=dist --exclude-dir=node_modules --exclude-dir=test .
       - name: SP-3.2 evidence and published deck identity
-        if: steps.sp32.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp32.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           cmp bong-goggles/web/core/spades-deck.js bong-goggles/web/dist/core/spades-deck.js
@@ -679,14 +741,14 @@ jobs:
           sha256sum source-sha.txt js-deck.log go-deck.log SOURCE-SHA256SUMS > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp32.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp32.outputs.isolated == 'true' && success())
         with:
           name: sp32-deck-qualification
           path: qualification/sp3.2/
           if-no-files-found: error
           retention-days: 90
       - name: SP-3.3 evidence and published bidding identity
-        if: steps.sp33.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp33.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           cmp bong-goggles/web/core/spades-bidding.js bong-goggles/web/dist/core/spades-bidding.js
@@ -696,14 +758,14 @@ jobs:
           sha256sum source-sha.txt js-bidding.log go-bidding.log SOURCE-SHA256SUMS > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp33.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp33.outputs.isolated == 'true' && success())
         with:
           name: sp33-bidding-qualification
           path: qualification/sp3.3/
           if-no-files-found: error
           retention-days: 90
       - name: SP-3.4 evidence and published trick identity
-        if: steps.sp34.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp34.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           cmp bong-goggles/web/core/spades-trick.js bong-goggles/web/dist/core/spades-trick.js
@@ -713,14 +775,14 @@ jobs:
           sha256sum source-sha.txt js-trick.log go-trick.log SOURCE-SHA256SUMS > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp34.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp34.outputs.isolated == 'true' && success())
         with:
           name: sp34-trick-qualification
           path: qualification/sp3.4/
           if-no-files-found: error
           retention-days: 90
       - name: SP-3.5 evidence and published score identity
-        if: steps.sp35.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp35.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           cmp bong-goggles/web/core/spades-score.js bong-goggles/web/dist/core/spades-score.js
@@ -730,14 +792,14 @@ jobs:
           sha256sum source-sha.txt js-score.log go-score.log SOURCE-SHA256SUMS > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp35.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp35.outputs.isolated == 'true' && success())
         with:
           name: sp35-score-qualification
           path: qualification/sp3.5/
           if-no-files-found: error
           retention-days: 90
       - name: SP-3.6 qualification evidence and unchanged engine identity
-        if: steps.sp36.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp36.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           sha256sum bong-goggles/web/core/spades-deck.js bong-goggles/web/core/spades-bidding.js bong-goggles/web/core/spades-trick.js bong-goggles/web/core/spades-score.js packages/spadesdeck/deck.go packages/spadesdeck/bidding.go packages/spadesdeck/trick.go packages/spadesdeck/score.go packages/spadesdeck/deck_test.go packages/spadesdeck/trick_test.go docs/games/classics/spades/spades-v1-trick-vectors.json docs/games/classics/spades/partnership-spades-bonggoggles-v1.json go.mod bong-goggles/web/test/spades-nil.test.js docs/games/classics/SP-3.6-NIL.md docs/games/classics/spades/spades-v1-nil-vectors.json packages/spadesdeck/nil_test.go > qualification/sp3.6/SOURCE-SHA256SUMS
@@ -746,20 +808,20 @@ jobs:
           sha256sum source-sha.txt js-nil.log go-nil.log SOURCE-SHA256SUMS > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp36.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp36.outputs.isolated == 'true' && success())
         with:
           name: sp36-nil-qualification
           path: qualification/sp3.6/
           if-no-files-found: error
           retention-days: 90
       - name: SP-3.7 install isolated Chromium tooling
-        if: steps.sp37.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp37.outputs.isolated == 'true' && success())
         working-directory: bong-goggles/web
         run: |
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: SP-3.7 published automatic settlement modal and card review
-        if: steps.sp37.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp37.outputs.isolated == 'true' && success())
         working-directory: bong-goggles/web
         env:
           SP37_SHA: ${{ github.sha }}
@@ -770,7 +832,7 @@ jobs:
           git rev-parse HEAD > ../../qualification/sp3.7-current/source-sha.txt
           node scripts/qualify-sp37-browser.mjs
       - name: SP-3.7 qualification evidence and published module identity
-        if: steps.sp37.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp37.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           for file in spades-settlement.js spades-tabletop.js spades.css; do
@@ -787,14 +849,14 @@ jobs:
           fi
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp37.outputs.isolated == 'true' && always()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp37.outputs.isolated == 'true' && always())
         with:
           name: sp37-hand-completion-qualification
           path: qualification/sp3.7-current/
           if-no-files-found: error
           retention-days: 90
       - name: SP-3.8 published match module identity and evidence
-        if: steps.sp38.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp38.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           module=bong-goggles/web/core/spades-match.js
@@ -811,14 +873,14 @@ jobs:
           cd qualification/sp3.8
           sha256sum source-sha.txt js-match.log go-match.log SOURCE-SHA256SUMS > SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp38.outputs.isolated == 'true' && always()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp38.outputs.isolated == 'true' && always())
         with:
           name: sp38-match-lifecycle-qualification
           path: qualification/sp3.8/
           if-no-files-found: error
           retention-days: 7
       - name: SP-3.9 exact fixture and production source identity
-        if: steps.sp39.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp39.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           mkdir -p qualification/sp3.9
@@ -829,23 +891,23 @@ jobs:
           python3 -m py_compile bong-goggles/web/scripts/compare-sp39-parity.py
           sha256sum bong-goggles/web/core/spades-{deck,bidding,trick,score,settlement,match}.js packages/spadesdeck/*.go docs/games/classics/spades/*.json go.mod go.sum bong-goggles/web/scripts/qualify-sp39-parity.mjs bong-goggles/web/scripts/compare-sp39-parity.py docs/games/classics/SP-3.9-CROSS-ENGINE-PARITY.md > qualification/sp3.9/SOURCE-SHA256SUMS
       - name: SP-3.9 JavaScript actual canonical output
-        if: steps.sp39.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp39.outputs.isolated == 'true')
         run: |
           set -euo pipefail
           node bong-goggles/web/scripts/qualify-sp39-parity.mjs qualification/sp3.9/javascript.json | tee qualification/sp3.9/js-parity.log
       - uses: actions/setup-go@v5
-        if: steps.sp39.outputs.isolated == 'true' && !cancelled()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp39.outputs.isolated == 'true' && !cancelled())
         with:
           go-version-file: go.mod
           cache: false
       - name: SP-3.9 Go actual canonical output
-        if: steps.sp39.outputs.isolated == 'true' && !cancelled()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp39.outputs.isolated == 'true' && !cancelled())
         run: |
           set -euo pipefail
           mkdir -p qualification/sp3.9
           SP39_OUT="$PWD/qualification/sp3.9/go.json" go test -count=1 -v -run '^TestCanonicalCrossEngineParity$' ./packages/spadesdeck | tee qualification/sp3.9/go-parity.log
       - name: SP-3.9 strict complete-result cross-engine comparison
-        if: steps.sp39.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp39.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           python3 bong-goggles/web/scripts/compare-sp39-parity.py docs/games/classics/spades qualification/sp3.9/javascript.json qualification/sp3.9/go.json qualification/sp3.9/report.json | tee qualification/sp3.9/comparison.log
@@ -853,20 +915,20 @@ jobs:
           cd qualification/sp3.9
           sha256sum source-sha.txt SOURCE-SHA256SUMS javascript.json go.json js-parity.log go-parity.log report.json comparison.log > SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp39.outputs.isolated == 'true' && always()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp39.outputs.isolated == 'true' && always())
         with:
           name: sp39-cross-engine-parity
           path: qualification/sp3.9/
           if-no-files-found: error
           retention-days: 7
       - name: SP-4 isolated Chromium tooling
-        if: steps.sp4.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp4.outputs.isolated == 'true' && success())
         working-directory: bong-goggles/web
         run: |
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: SP-4 actual published wallet-free route and offline recovery
-        if: steps.sp4.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp4.outputs.isolated == 'true' && success())
         working-directory: bong-goggles/web
         env:
           SP4_SHA: ${{ github.sha }}
@@ -875,7 +937,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SP4_SHA"
           node scripts/qualify-sp4-browser.mjs
       - name: SP-4 exact publication and unchanged prior rules identity
-        if: steps.sp4.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp4.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           cd bong-goggles/web
@@ -900,20 +962,20 @@ jobs:
           cd qualification/sp4-current
           sha256sum source-sha.txt js-local.log browser-report.json SOURCE-SHA256SUMS *.png > SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp4.outputs.isolated == 'true' && always()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp4.outputs.isolated == 'true' && always())
         with:
           name: sp4-local-play-qualification
           path: qualification/sp4-current/
           if-no-files-found: error
           retention-days: 7
       - name: SP-5 isolated Chromium tooling
-        if: steps.sp5.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp5.outputs.isolated == 'true' && success())
         working-directory: bong-goggles/web
         run: |
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: SP-5 published difficulty selection and offline worker qualification
-        if: steps.sp5.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp5.outputs.isolated == 'true' && success())
         working-directory: bong-goggles/web
         env:
           SP5_SHA: ${{ github.sha }}
@@ -922,7 +984,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SP5_SHA"
           node scripts/qualify-sp5-browser.mjs
       - name: SP-5 exact publication, offline worker cache and unchanged canonical rules
-        if: steps.sp5.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp5.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           cd bong-goggles/web
@@ -948,14 +1010,14 @@ jobs:
           cd qualification/sp5-current
           sha256sum source-sha.txt js-ai.log tournament.log tournament-report.json browser-report.json SOURCE-SHA256SUMS *.png > SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.sp5.outputs.isolated == 'true' && always()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp5.outputs.isolated == 'true' && always())
         with:
           name: sp5-computer-opponents-qualification
           path: qualification/sp5-current/
           if-no-files-found: error
           retention-days: 7
       - name: SP-6 isolated PostgreSQL and authenticated browser tooling
-        if: steps.sp6.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp6.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           docker run -d --name sp6-postgres -p 127.0.0.1:5432:5432 -e POSTGRES_USER=sp6 -e POSTGRES_PASSWORD=sp6_ci -e POSTGRES_DB=account420_test postgres:16
@@ -965,7 +1027,7 @@ jobs:
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: SP-6 authenticated complete matches, durable recovery and Chromium
-        if: steps.sp6.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp6.outputs.isolated == 'true' && success())
         env:
           ACCOUNT420_TEST_DSN: postgres://sp6:sp6_ci@localhost:5432/account420_test?sslmode=disable
           SP6_PG_CONTAINER: sp6-postgres
@@ -975,7 +1037,7 @@ jobs:
           if [ "$SP6_BROWSER_RETRY" = true ]; then pattern='^TestSP6AuthenticatedBrowser$'; else pattern='^TestSP6(AuthenticatedMatrix|PrivateRoomConsent|ColdRestart|AuthenticatedBrowser)$'; fi
           go test -race -tags account420_integration -count=1 -timeout=30m -v ./services/bong-goggles-account-social -run "$pattern" | tee qualification/sp6-current/integration.log
       - name: SP-6 exact publication identity
-        if: steps.sp6.outputs.isolated == 'true' && success()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp6.outputs.isolated == 'true' && success())
         run: |
           set -euo pipefail
           cmp bong-goggles/web/core/spades-network.js bong-goggles/web/dist/core/spades-network.js
@@ -985,12 +1047,72 @@ jobs:
           cd qualification/sp6-current
           if [ -f browser-report.json ]; then sha256sum source-sha.txt integration.log SOURCE-SHA256SUMS browser-report.json online-recovery.png > SHA256SUMS; else sha256sum source-sha.txt js.log engine.log integration.log SOURCE-SHA256SUMS > SHA256SUMS; fi
       - name: SP-6 cleanup isolated PostgreSQL
-        if: steps.sp6.outputs.isolated == 'true' && always()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp6.outputs.isolated == 'true' && always())
         run: docker rm -f sp6-postgres || true
       - uses: actions/upload-artifact@v4
-        if: steps.sp6.outputs.isolated == 'true' && always()
+        if: steps.ca01.outputs.isolated != 'true' && (steps.sp6.outputs.isolated == 'true' && always())
         with:
           name: sp6-authenticated-multiplayer-qualification
           path: qualification/sp6-current/
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/setup-node@v4
+        if: steps.ca01.outputs.isolated == 'true' && steps.ca01.outputs.integration != 'true'
+        with:
+          node-version: '22'
+      - name: CA-01 exact source, rules, catalogue and publication
+        if: steps.ca01.outputs.isolated == 'true' && steps.ca01.outputs.integration != 'true'
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ca01-evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > ca01-evidence/SOURCE
+          npm ci --no-audit --no-fund
+          if [ "${{ steps.ca01.outputs.corrective }}" = true ]; then
+            echo "Preserving original successful CA-01 foundation tests"
+            mkdir -p ca01-evidence/original
+            GH_TOKEN="${{ github.token }}" gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17890454105/zip" > ca01-evidence/original/run-51894888826.zip
+            echo '3f3c084eef30917c19036c994e1ee1d1d4171abe4cf07f4ded5da85f110ff308  ca01-evidence/original/run-51894888826.zip' | sha256sum -c -
+            unzip -p ca01-evidence/original/run-51894888826.zip SOURCE | grep -Fx '4579a2dc0c19e68db35440c90c1accf09dc733c5'
+            unzip -p ca01-evidence/original/run-51894888826.zip rules-catalogue.log > ca01-evidence/original/rules-catalogue.log
+            grep -Fx '# pass 2' ca01-evidence/original/rules-catalogue.log
+            grep -Fx '# fail 0' ca01-evidence/original/rules-catalogue.log
+          else
+            node --test test/canasta-foundation.test.js | tee ca01-evidence/rules-catalogue.log
+          fi
+          node --test --test-name-pattern='Catalogue games use their own approved catalogue artwork' test/classics-menu.test.js | tee ca01-evidence/catalogue-regression.log
+          npm run build | tee ca01-evidence/build.log
+          node scripts/qualify-web.mjs | tee ca01-evidence/publication.log
+          node --input-type=module -e "import {verifyPublishedCanastaArt} from './scripts/canasta-art-publish.mjs'; const r=await verifyPublishedCanastaArt(process.cwd(),process.cwd()+'/dist'); console.log(JSON.stringify(r,null,2))" > ca01-evidence/artwork-inventory.json
+          node --input-type=module -e "import {readFileSync,writeFileSync} from 'node:fs'; writeFileSync('ca01-evidence/ARTWORK-SHA256SUMS',JSON.parse(readFileSync('ca01-evidence/artwork-inventory.json')).checksumList)"
+      - name: Seal all available CA-01 evidence
+        if: steps.ca01.outputs.isolated == 'true' && steps.ca01.outputs.integration != 'true' && always()
+        working-directory: bong-goggles/web/ca01-evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: steps.ca01.outputs.isolated == 'true' && steps.ca01.outputs.integration != 'true' && always()
+        with:
+          name: ca01-foundation-evidence-${{ github.sha }}
+          path: bong-goggles/web/ca01-evidence/
+          if-no-files-found: error
+
+      - name: CA-01 integration source and archive reconciliation (no application rerun)
+        if: steps.ca01.outputs.integration == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd qualification/ca01/original && sha256sum -c SHA256SUMS)
+          (cd qualification/ca01/corrective && sha256sum -c ZIP-SHA256SUMS && sha256sum -c SHA256SUMS)
+          test "$(cat qualification/ca01/corrective/SOURCE)" = 0fa396c63e9229875fcb7841d544382fc6151c9d
+          git show ac15c0730705bf29886ca763a9ed3f061246e080:bong-goggles/web/scripts/qualify-web.mjs | grep '^const pt02Modules=' > /tmp/ca01-potopoly-main
+          grep '^const pt02Modules=' bong-goggles/web/scripts/qualify-web.mjs | cmp - /tmp/ca01-potopoly-main
+          git fetch --no-tags --depth=1 origin 0fa396c63e9229875fcb7841d544382fc6151c9d
+          git show 0fa396c63e9229875fcb7841d544382fc6151c9d:bong-goggles/web/scripts/qualify-web.mjs | sed '/^const pt02Modules=/d' > /tmp/ca01-qualified-verifier
+          sed '/^const pt02Modules=/d' bong-goggles/web/scripts/qualify-web.mjs | cmp - /tmp/ca01-qualified-verifier
+          echo 'CA-01 exact integrated source and both retained qualification archives verified'

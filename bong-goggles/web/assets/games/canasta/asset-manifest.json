@@ -1,0 +1,1253 @@
+{
+  "version": 1,
+  "root": "assets/games/canasta",
+  "sourceCommit": "b156c5bbabfb933e584021642a602abea77a89a5",
+  "sourceChecksumListSHA256": "5edb112d8e74b5a113f6c483e81bb39085d907dc6486bad68716689d12544176",
+  "cardDimensions": [
+    180,
+    252
+  ],
+  "runtimeCount": 177,
+  "sourceBytes": 13687947,
+  "ignoredNonArtwork": [
+    "a",
+    "avatars/a",
+    "badges/a",
+    "branding/a",
+    "buttons/a",
+    "cards/a",
+    "cards/alternates/a",
+    "decorations/a",
+    "icons/a",
+    "panels/a",
+    "tabletop/a",
+    "tokens/a"
+  ],
+  "assets": [
+    {
+      "path": "avatars/avatar-01-nameplate.png",
+      "blob": "1cd09c4c7eab9196ab85729080c2c2fc1185073b",
+      "bytes": 40742,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-01.png",
+      "blob": "33bbd8cc4fbb2b2bd5dd714c7ced7a7261315e07",
+      "bytes": 33353,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-02-nameplate.png",
+      "blob": "01ba4ffa01fb7c5882c8b5dd041a6ffcd9e5547a",
+      "bytes": 38223,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-02.png",
+      "blob": "af322504d6bf569ac6fcc580c2b1f6d1e338f225",
+      "bytes": 31116,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-03-nameplate.png",
+      "blob": "ba3ced72241b5ee2f98c01dc241db1e7ec0b46c4",
+      "bytes": 39882,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-03.png",
+      "blob": "ffdf5e7ddda3c6482fc8c499513d9f2d30f2aae8",
+      "bytes": 32466,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-04-nameplate.png",
+      "blob": "e8ac387e1d3470f1b4933465d4896009a4034d77",
+      "bytes": 39909,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-04.png",
+      "blob": "d01aaa4e5d63ee03a8251b1edfd7dc5d7c4e86ec",
+      "bytes": 33537,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-05.png",
+      "blob": "65b2862267b4296df770acac1a60c1724aa6ede5",
+      "bytes": 33130,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-06.png",
+      "blob": "dd368ca094c2b0cba2ec20f1e4455f108f05e52d",
+      "bytes": 31371,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-07.png",
+      "blob": "ab65c3dba6cd428fcbf7b4dd32ae3f77e8783c6b",
+      "bytes": 32559,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-08.png",
+      "blob": "c845f620a2400525817df74ecae541c402893c3a",
+      "bytes": 32591,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-09.png",
+      "blob": "9123c38d98dd5b97040deefadee815c8b68b7678",
+      "bytes": 32539,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-10.png",
+      "blob": "5192f0d60569c4fe40c0d07733666bf43bc9cca4",
+      "bytes": 33138,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-11.png",
+      "blob": "f2ddaf672b0fe6eba1d3964ccbf1ca3cbc1d1455",
+      "bytes": 32707,
+      "runtime": true
+    },
+    {
+      "path": "avatars/avatar-12.png",
+      "blob": "fd5a5071438156e936c783757904b5e277bd8675",
+      "bytes": 32758,
+      "runtime": true
+    },
+    {
+      "path": "badges/blocked-square.png",
+      "blob": "df4c3c541e9c746fe01c47c2b7b167244f202847",
+      "bytes": 19634,
+      "runtime": true
+    },
+    {
+      "path": "badges/blocked.png",
+      "blob": "735333994cac3df6607fa6d0fae3b1189f2092c3",
+      "bytes": 24169,
+      "runtime": true
+    },
+    {
+      "path": "badges/clean-canasta.png",
+      "blob": "6ad655507827b59bc3b405756378216cb70aa4af",
+      "bytes": 37984,
+      "runtime": true
+    },
+    {
+      "path": "badges/concealed-100.png",
+      "blob": "d9ba7700d40161c2681a67cc786eda430b500637",
+      "bytes": 21206,
+      "runtime": true
+    },
+    {
+      "path": "badges/dirty-canasta.png",
+      "blob": "688d3f228be8cdf1b822dd7d0e31bfedfa98f884",
+      "bytes": 36027,
+      "runtime": true
+    },
+    {
+      "path": "badges/frozen-pile-square.png",
+      "blob": "59ab5099f3418e556a193b358609262e1ebd50ae",
+      "bytes": 21015,
+      "runtime": true
+    },
+    {
+      "path": "badges/frozen-pile.png",
+      "blob": "24f97337c99b975f50b902b3b83fb04861657518",
+      "bytes": 26593,
+      "runtime": true
+    },
+    {
+      "path": "badges/going-out.png",
+      "blob": "ea563346def4944f9e0f96bf500bdece4295be1d",
+      "bytes": 18995,
+      "runtime": true
+    },
+    {
+      "path": "badges/meld.png",
+      "blob": "ca3f1855aa3086efda0cc0dcc55f4f1d34e5f8cd",
+      "bytes": 32864,
+      "runtime": true
+    },
+    {
+      "path": "badges/mixed-canasta-300.png",
+      "blob": "cf091f80736a9f705f1fdea43f7922054a3d6583",
+      "bytes": 33398,
+      "runtime": true
+    },
+    {
+      "path": "badges/natural-canasta-500.png",
+      "blob": "ae3e4960171b61b70cc58f8abefcbf611aa0863f",
+      "bytes": 37958,
+      "runtime": true
+    },
+    {
+      "path": "badges/opening-meld.png",
+      "blob": "fb89e67d115bb8674ccd5867643fb5459f66903f",
+      "bytes": 19507,
+      "runtime": true
+    },
+    {
+      "path": "badges/red-threes-100.png",
+      "blob": "c62c401f79ad47ac527484581b0081b68c18a23d",
+      "bytes": 27561,
+      "runtime": true
+    },
+    {
+      "path": "branding/crest-aces.png",
+      "blob": "347f09811a61a9f28c6a191366d7087630d6586a",
+      "bytes": 102571,
+      "runtime": false
+    },
+    {
+      "path": "branding/crest-bonggoggles.png",
+      "blob": "695c58add4730f721ebc035589688f1ec04c9d71",
+      "bytes": 76885,
+      "runtime": false
+    },
+    {
+      "path": "branding/crest-emerald.png",
+      "blob": "bf18387e708cf5e6d8457a39bfc5f79be760720f",
+      "bytes": 86246,
+      "runtime": false
+    },
+    {
+      "path": "branding/crest-floral.png",
+      "blob": "9daf6571ba57219801ee0475939d3ec63db44175",
+      "bytes": 106359,
+      "runtime": false
+    },
+    {
+      "path": "branding/crest-ivory.png",
+      "blob": "a110be4c42731f703a0ae9abc04998bec07bbaa1",
+      "bytes": 145479,
+      "runtime": false
+    },
+    {
+      "path": "branding/crest-sunburst.png",
+      "blob": "06495cdfd440056d8d58c9bf8b2a669208bbef18",
+      "bytes": 48533,
+      "runtime": false
+    },
+    {
+      "path": "branding/emblem-cannabis.png",
+      "blob": "7aa6ff70c21f35d0e1152880d59a3c10e4b84cfb",
+      "bytes": 48969,
+      "runtime": false
+    },
+    {
+      "path": "buttons/discard-icon.png",
+      "blob": "d46981df5c7c42d7fb64a84bef3aa987dc2b67bd",
+      "bytes": 14799,
+      "runtime": true
+    },
+    {
+      "path": "buttons/discard.png",
+      "blob": "f0afcac435f5d5f8ba9f2b06e0624f9478fda9ea",
+      "bytes": 16366,
+      "runtime": true
+    },
+    {
+      "path": "buttons/draw-icon.png",
+      "blob": "28f4a31c6fabfb8aee5002bbaa61d37309f2247e",
+      "bytes": 14938,
+      "runtime": true
+    },
+    {
+      "path": "buttons/draw.png",
+      "blob": "8c53c40edfaa0b95740c1bdc0100a96692010db3",
+      "bytes": 15060,
+      "runtime": true
+    },
+    {
+      "path": "buttons/go-out.png",
+      "blob": "214adbd95b1b6060ef18f8225a829e5ed5c20318",
+      "bytes": 14908,
+      "runtime": true
+    },
+    {
+      "path": "buttons/history.png",
+      "blob": "a55c30d1a5359eae1e9b4ea13a1d0c528e45e550",
+      "bytes": 11965,
+      "runtime": true
+    },
+    {
+      "path": "buttons/meld-icon.png",
+      "blob": "534812a090c39e89e744c79868bffef261f3f41a",
+      "bytes": 12673,
+      "runtime": true
+    },
+    {
+      "path": "buttons/meld.png",
+      "blob": "9fd2422688180bcea13ad48fac175cbd96f234cb",
+      "bytes": 14479,
+      "runtime": true
+    },
+    {
+      "path": "buttons/new-game.png",
+      "blob": "8ac0760c1821a2e8aeedb5d5c8618cf116201d4b",
+      "bytes": 12734,
+      "runtime": true
+    },
+    {
+      "path": "buttons/options.png",
+      "blob": "568f95b1e421a4e66d85fed413c682ce59209366",
+      "bytes": 11498,
+      "runtime": true
+    },
+    {
+      "path": "buttons/pass-icon.png",
+      "blob": "6ec35257a1d11e1d649031aad27a76576604789b",
+      "bytes": 14578,
+      "runtime": true
+    },
+    {
+      "path": "buttons/rematch.png",
+      "blob": "256d2d3b864e664c78f87f863063337e95111381",
+      "bytes": 11750,
+      "runtime": true
+    },
+    {
+      "path": "buttons/rules.png",
+      "blob": "c6e89f4a6060e7bff92b72c2de7ca3fa301bb396",
+      "bytes": 10602,
+      "runtime": true
+    },
+    {
+      "path": "buttons/scores.png",
+      "blob": "a710ca545bda5a1b792c95acb127cd03ef364fbb",
+      "bytes": 11653,
+      "runtime": true
+    },
+    {
+      "path": "buttons/take-pile-icon.png",
+      "blob": "b4c81b523653c4d9868c2383a693691b140178c2",
+      "bytes": 17235,
+      "runtime": true
+    },
+    {
+      "path": "buttons/take-pile.png",
+      "blob": "b6492720846b6d446be2a15daa523cb902afa70c",
+      "bytes": 15882,
+      "runtime": true
+    },
+    {
+      "path": "canasta-logo.png",
+      "blob": "8df12d75cb77e810e52908fa226bd7ca4c3c850e",
+      "bytes": 2056102,
+      "runtime": true
+    },
+    {
+      "path": "canasta-wallpaper.png",
+      "blob": "81d4cb2b5206fb0676e8e39303411de59bec7523",
+      "bytes": 2881060,
+      "runtime": true
+    },
+    {
+      "path": "cards/alternates/clubs-2-alternate.png",
+      "blob": "65b7a2cf35bdcbc25a76064aba64a24bc55065bf",
+      "bytes": 73437,
+      "runtime": false
+    },
+    {
+      "path": "cards/alternates/clubs-3-alternate.png",
+      "blob": "39011f28fdd9f5203ce758244b87d95441a24db4",
+      "bytes": 70653,
+      "runtime": false
+    },
+    {
+      "path": "cards/alternates/diamonds-2-alternate.png",
+      "blob": "91eccec0c24eb95a88ffb3de20098fd87db89a8b",
+      "bytes": 72657,
+      "runtime": false
+    },
+    {
+      "path": "cards/alternates/diamonds-3-alternate.png",
+      "blob": "c44efc5cab2bd1572fd3c1b4f88af47078dc1dcf",
+      "bytes": 69070,
+      "runtime": false
+    },
+    {
+      "path": "cards/alternates/hearts-2-alternate.png",
+      "blob": "2b78881c2d77d1864916d462ba29cab8bed7e9ea",
+      "bytes": 72434,
+      "runtime": false
+    },
+    {
+      "path": "cards/alternates/hearts-3-alternate.png",
+      "blob": "52572bd3269385a74888befc91ef21eac94a2157",
+      "bytes": 70316,
+      "runtime": false
+    },
+    {
+      "path": "cards/alternates/spades-2-alternate.png",
+      "blob": "ff7da03bd9bea54d8ccf0b5102ac93c2283afdce",
+      "bytes": 71999,
+      "runtime": false
+    },
+    {
+      "path": "cards/alternates/spades-3-alternate.png",
+      "blob": "03d8bd95bf4c917822b30bf0395605b004560e44",
+      "bytes": 72572,
+      "runtime": false
+    },
+    {
+      "path": "cards/back-emerald.png",
+      "blob": "04b6931e2047390c7caa465bc4286f06181d76f0",
+      "bytes": 108802,
+      "runtime": true
+    },
+    {
+      "path": "cards/back-ivory.png",
+      "blob": "ba61275997aa2af4ba8b1579ec6783b0788a766e",
+      "bytes": 108541,
+      "runtime": false
+    },
+    {
+      "path": "cards/clubs-10.png",
+      "blob": "8c4779be5f45d3174e49e6592f3d9a34a8abf3fa",
+      "bytes": 71461,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-2.png",
+      "blob": "f5c4854e5c6745661a438645b700ce1cbec95efa",
+      "bytes": 77625,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-3.png",
+      "blob": "323ddb7f47052f4d0712441b64a9a60eb129607d",
+      "bytes": 82647,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-4.png",
+      "blob": "48adc62cfa82549e5e70df81ff357c9fc0d1202e",
+      "bytes": 76099,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-5.png",
+      "blob": "f501b37dd6c32b8c7124419ddbdaa1f05300acb7",
+      "bytes": 79398,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-6.png",
+      "blob": "7f6594cf12dab57200b59873199cf7fb405b1607",
+      "bytes": 79846,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-7.png",
+      "blob": "32a7cc3d0761c13defd8ca99a363b60a457ee19c",
+      "bytes": 77701,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-8.png",
+      "blob": "96258d63347a7f7ce01b460cd9a29ae17ceb67d0",
+      "bytes": 81766,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-9.png",
+      "blob": "411c9f952387824d994ae66a6628a1bdc92f5749",
+      "bytes": 80599,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-a.png",
+      "blob": "292ac9f4fc08bca9b75a0b15331f763a0861fad9",
+      "bytes": 70361,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-j.png",
+      "blob": "f593520bf022037f381f17bb5e3b60ab8e0132f5",
+      "bytes": 91854,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-k.png",
+      "blob": "3134ccf0e4f9a1d4ac1e1e040cdb0b037bba7808",
+      "bytes": 96327,
+      "runtime": true
+    },
+    {
+      "path": "cards/clubs-q.png",
+      "blob": "2468ab2637763087128ffc039458c5eca0a9b3ea",
+      "bytes": 85537,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-10.png",
+      "blob": "e60a0f1385000de776d700ce1094d8ab604df1ee",
+      "bytes": 72997,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-2.png",
+      "blob": "30605636b3156cade436c205cd816629ae6501b5",
+      "bytes": 78212,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-3.png",
+      "blob": "fef905e4586e3f40f5026b8a8aae50c79236fae0",
+      "bytes": 74708,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-4.png",
+      "blob": "2866165096fd0948d0966b0c26755d36c529c424",
+      "bytes": 75629,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-5.png",
+      "blob": "ef42b0a831aa58af6f322b1993852fe42f5dd18d",
+      "bytes": 73862,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-6.png",
+      "blob": "fb4c9d3f70aaf1d0b91d84cc2efdb14fe71e3c37",
+      "bytes": 76982,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-7.png",
+      "blob": "edd6511fc8e5caf337d2d74ca6067e3b8b59a1bd",
+      "bytes": 73766,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-8.png",
+      "blob": "b08e32de7a0884d4020ad7e69c98e0be4cdd23fa",
+      "bytes": 74666,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-9.png",
+      "blob": "46fd41521d634ae8230dbaf9934d1d45587d569c",
+      "bytes": 75191,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-a.png",
+      "blob": "934b0be9434dee9d0274b7dab700c94960f27d50",
+      "bytes": 72198,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-j.png",
+      "blob": "d6bc3f4381a2cdc1440d16b002328d8808eb7e0c",
+      "bytes": 91509,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-k.png",
+      "blob": "2420b6f4aa798c4716d6b8f81c388bc3ed2cf5f4",
+      "bytes": 94140,
+      "runtime": true
+    },
+    {
+      "path": "cards/diamonds-q.png",
+      "blob": "2baa028cb9261677b50630f03144e09725c4bbc8",
+      "bytes": 88365,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-10.png",
+      "blob": "66bbefd41d0e0dec3d4f19a5070614e765337598",
+      "bytes": 75144,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-2.png",
+      "blob": "fbdb4e990db2687b07fb2c2528aad9b5038a664f",
+      "bytes": 77165,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-3.png",
+      "blob": "f30b78a9dedbdf99df822d52f13f3af95fef9778",
+      "bytes": 75130,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-4.png",
+      "blob": "cb1df53f50921a20f896bd3199ddc5224bd30ce5",
+      "bytes": 76623,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-5.png",
+      "blob": "f0a951f051b59a18bcbbb9b6a8b428bdaa9b8760",
+      "bytes": 75777,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-6.png",
+      "blob": "7a0bd56521b63199da19fd04d2b10c0710c34d9d",
+      "bytes": 76522,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-7.png",
+      "blob": "2d71284f652fb5e76c4415b12ffe35be968eedfd",
+      "bytes": 75426,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-8.png",
+      "blob": "195c151425c86eda8f6549e7d978683a1335c0d5",
+      "bytes": 79476,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-9.png",
+      "blob": "8ed844f38584798d5b6d00ca9c70cdb1dbec5722",
+      "bytes": 77239,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-a.png",
+      "blob": "9ff53bd1b17e980a110eda283fc07cee2fa1214b",
+      "bytes": 72854,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-j.png",
+      "blob": "39ca04aea89caa218c325a8a0049a9bc473d79bd",
+      "bytes": 89551,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-k.png",
+      "blob": "b0252e557f852a483ca6908bdad3f3ec587d93d9",
+      "bytes": 95860,
+      "runtime": true
+    },
+    {
+      "path": "cards/hearts-q.png",
+      "blob": "5c662300494405fec99de4fb83352733e4a09bd3",
+      "bytes": 87572,
+      "runtime": true
+    },
+    {
+      "path": "cards/joker-botanical.png",
+      "blob": "472322329ea26b21bbe8c66d75afd18d0b345745",
+      "bytes": 98821,
+      "runtime": true
+    },
+    {
+      "path": "cards/joker-jester.png",
+      "blob": "d8f793fd8c6448316354e299bd2c167210d0fec3",
+      "bytes": 103839,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-10.png",
+      "blob": "f0e8e5dcae18517fd4236a025cffdd2d0ecec6f7",
+      "bytes": 72044,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-2.png",
+      "blob": "4bdfc2938cfb8bb537ea8785e4fe6bfada628ed1",
+      "bytes": 78550,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-3.png",
+      "blob": "0ada0e9027326745d97d2745ebe8603ffd30df44",
+      "bytes": 80485,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-4.png",
+      "blob": "163c96e5a7c04b83f78e80a00cb8431148f3847d",
+      "bytes": 78442,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-5.png",
+      "blob": "549814763c6e2191f919e344877c4754208ce3be",
+      "bytes": 79460,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-6.png",
+      "blob": "1495f67e57e488e6546a7b89dc353a45dfa158ac",
+      "bytes": 81220,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-7.png",
+      "blob": "6a2264e5e08beac11ecf691fe54b4ea66d615c0e",
+      "bytes": 78611,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-8.png",
+      "blob": "52e9295db1f97f36fd34a822effdf212b2e8dc9e",
+      "bytes": 81535,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-9.png",
+      "blob": "5c157ae84654ea482a8cf598759a3bf55c68bc38",
+      "bytes": 80250,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-a.png",
+      "blob": "adcc77465ac25ce719c2f11cfc06beea90375c57",
+      "bytes": 70599,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-j.png",
+      "blob": "6ae6644b0aac69135a8ef9bd2db6031b50a19ffd",
+      "bytes": 95112,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-k.png",
+      "blob": "991470017ac3c3b52c2a0c86f9952d3da1680700",
+      "bytes": 97277,
+      "runtime": true
+    },
+    {
+      "path": "cards/spades-q.png",
+      "blob": "6484348349af87252c25e95b3964bbf2523e9356",
+      "bytes": 87199,
+      "runtime": true
+    },
+    {
+      "path": "decorations/banner-botanical.png",
+      "blob": "2bf55d9c236862778ce15fdcd369e3843d9c8d1f",
+      "bytes": 56446,
+      "runtime": true
+    },
+    {
+      "path": "decorations/border-botanical.png",
+      "blob": "ee74caf8dcda3bb3c17c974e27add496aaa00614",
+      "bytes": 196637,
+      "runtime": true
+    },
+    {
+      "path": "decorations/corner-botanical.png",
+      "blob": "5a165ab51648e57e638c14a01f8fa68d0f8f34a1",
+      "bytes": 8809,
+      "runtime": true
+    },
+    {
+      "path": "decorations/corner-deco-left.png",
+      "blob": "0e96422aabc62de37d0d19e22785a66acacb11e5",
+      "bytes": 6531,
+      "runtime": true
+    },
+    {
+      "path": "decorations/corner-deco-right.png",
+      "blob": "a91bb91eb3a0823a06f3470b4a384e295661c365",
+      "bytes": 5969,
+      "runtime": true
+    },
+    {
+      "path": "decorations/divider-botanical.png",
+      "blob": "eb5f39caef16a30d1f5da9a9838baa0f7cc1a200",
+      "bytes": 33460,
+      "runtime": true
+    },
+    {
+      "path": "decorations/divider-diamond-wide-alt.png",
+      "blob": "707e97782dde9f63746536fc26de954de61e6ac1",
+      "bytes": 11641,
+      "runtime": true
+    },
+    {
+      "path": "decorations/divider-diamond-wide.png",
+      "blob": "4c6fbc02c7f65c45cd27a287855dce52878611b4",
+      "bytes": 11751,
+      "runtime": true
+    },
+    {
+      "path": "decorations/divider-diamond.png",
+      "blob": "c7ef1be739f9bf901b7e9e460876844340ecd800",
+      "bytes": 8940,
+      "runtime": true
+    },
+    {
+      "path": "decorations/divider-leaf.png",
+      "blob": "1acb58ad632107702fd6b0f8fb9b131be4f5c9e5",
+      "bytes": 20827,
+      "runtime": true
+    },
+    {
+      "path": "decorations/divider-sunburst.png",
+      "blob": "e1fa359a9a0fe0823085873b0cadd53287402a9e",
+      "bytes": 15757,
+      "runtime": true
+    },
+    {
+      "path": "decorations/fan-corner.png",
+      "blob": "31f874e75159b167b446e89a15d6c832c46e7cab",
+      "bytes": 15820,
+      "runtime": true
+    },
+    {
+      "path": "decorations/fan-left.png",
+      "blob": "94831732c84d8cba834fc46efed2b839f28f7fc6",
+      "bytes": 18014,
+      "runtime": true
+    },
+    {
+      "path": "decorations/fan-right.png",
+      "blob": "62e8e0236af6aa2d11186f94fa5ea3d95998d108",
+      "bytes": 17745,
+      "runtime": true
+    },
+    {
+      "path": "decorations/ornament-sunburst.png",
+      "blob": "433524fc1c125db1cca0b1d1536cba77e984f955",
+      "bytes": 19066,
+      "runtime": true
+    },
+    {
+      "path": "decorations/sprig-left.png",
+      "blob": "fd41a4b15f13e54955031a2f9e4b99e315a6f5d4",
+      "bytes": 7495,
+      "runtime": true
+    },
+    {
+      "path": "decorations/sprig-right.png",
+      "blob": "f509db949aafd1fb87f364b61eefa7d59c433b99",
+      "bytes": 8418,
+      "runtime": true
+    },
+    {
+      "path": "icons/add-player.png",
+      "blob": "1e9e74959ef2dc2ef4422d6760ad3b897e74d459",
+      "bytes": 6450,
+      "runtime": true
+    },
+    {
+      "path": "icons/arrow-right.png",
+      "blob": "f5c96e4e6b84b35a14e4b7baec73b7449004ba85",
+      "bytes": 4630,
+      "runtime": true
+    },
+    {
+      "path": "icons/calendar.png",
+      "blob": "a5a6f2a0595a271cac3e0c087dbed9170c6e1c84",
+      "bytes": 5931,
+      "runtime": true
+    },
+    {
+      "path": "icons/cancel.png",
+      "blob": "65b1bc3b7feaeb53b6eea5a9d8412657af7acdf3",
+      "bytes": 5891,
+      "runtime": true
+    },
+    {
+      "path": "icons/chat-round.png",
+      "blob": "dc64a6f76090f77f7e3d8cd2faab65d310c78c0c",
+      "bytes": 5159,
+      "runtime": true
+    },
+    {
+      "path": "icons/chat-wide.png",
+      "blob": "75b1d25d6f351a02af428c97808dc55fbfcdb5b2",
+      "bytes": 8302,
+      "runtime": true
+    },
+    {
+      "path": "icons/close-round.png",
+      "blob": "817ece1c15942123097b60d9e8913490abdf1730",
+      "bytes": 5252,
+      "runtime": true
+    },
+    {
+      "path": "icons/confirm.png",
+      "blob": "9c9ad22f07a5910dba77214d953af9d5fc2a0b53",
+      "bytes": 5676,
+      "runtime": true
+    },
+    {
+      "path": "icons/crown.png",
+      "blob": "c159bb752866ba36a2929f948689f2b2b6a9b091",
+      "bytes": 4798,
+      "runtime": true
+    },
+    {
+      "path": "icons/fullscreen.png",
+      "blob": "52e3542b35c0b5376b7511d448000e9b22b0adac",
+      "bytes": 5935,
+      "runtime": true
+    },
+    {
+      "path": "icons/group.png",
+      "blob": "6575dd661ff03958aa527073cca077c733e52b9c",
+      "bytes": 7092,
+      "runtime": true
+    },
+    {
+      "path": "icons/help-round.png",
+      "blob": "b0a5108a075ba484fa27de6f3561a3c528b91277",
+      "bytes": 5020,
+      "runtime": true
+    },
+    {
+      "path": "icons/help.png",
+      "blob": "c76ed911dc683dcbba09ded7430f70829011af9d",
+      "bytes": 4726,
+      "runtime": true
+    },
+    {
+      "path": "icons/info.png",
+      "blob": "57879cf9483c2a9282b191a670e7a6f8dce30e32",
+      "bytes": 4424,
+      "runtime": true
+    },
+    {
+      "path": "icons/medallion-cannabis.png",
+      "blob": "d9d4a4dbfb05d0f618c00510b0424ebc17b2f404",
+      "bytes": 16421,
+      "runtime": true
+    },
+    {
+      "path": "icons/medallion-club.png",
+      "blob": "d6edf90b88fe601bfd71716e25ebcb358f38786c",
+      "bytes": 11537,
+      "runtime": true
+    },
+    {
+      "path": "icons/medallion-crown.png",
+      "blob": "a5985c54297563f2c924d04837b3381eb798eab3",
+      "bytes": 11183,
+      "runtime": true
+    },
+    {
+      "path": "icons/medallion-diamond.png",
+      "blob": "26ce101245803e916fbc442400942c45e6ee7edd",
+      "bytes": 10910,
+      "runtime": true
+    },
+    {
+      "path": "icons/medallion-heart.png",
+      "blob": "1d9e6a66fc4757cf46f17800a7f708e9adbccecb",
+      "bytes": 10759,
+      "runtime": true
+    },
+    {
+      "path": "icons/medallion-partner.png",
+      "blob": "5b5ec1f801a2be73deddcca7ab8832b681e5771e",
+      "bytes": 11741,
+      "runtime": true
+    },
+    {
+      "path": "icons/medallion-spade.png",
+      "blob": "c1c33bb1c7cb60e536c7f19b2f1ab1635f6868c3",
+      "bytes": 11333,
+      "runtime": true
+    },
+    {
+      "path": "icons/menu-round.png",
+      "blob": "66efd2753d133c35b579963e50e6dd5064efd0c4",
+      "bytes": 4906,
+      "runtime": true
+    },
+    {
+      "path": "icons/next.png",
+      "blob": "d5100a62f5037a6a03230419592cb7536cc37f7e",
+      "bytes": 5213,
+      "runtime": true
+    },
+    {
+      "path": "icons/pause.png",
+      "blob": "9071ea692e89e554c20b422f1aa3777ae14f38e7",
+      "bytes": 5516,
+      "runtime": true
+    },
+    {
+      "path": "icons/previous.png",
+      "blob": "6f48d02960dedfb3242616b02289ae46548c7ae4",
+      "bytes": 5150,
+      "runtime": true
+    },
+    {
+      "path": "icons/settings-round.png",
+      "blob": "2145e644c6d0e72078cfb077142594ae7bd26bc9",
+      "bytes": 5291,
+      "runtime": true
+    },
+    {
+      "path": "icons/settings.png",
+      "blob": "ca83afbbc112b9d7ba036cea46c0882d4cf838c4",
+      "bytes": 6166,
+      "runtime": true
+    },
+    {
+      "path": "icons/sound-off.png",
+      "blob": "bd3fbf7d7f8064fa760b789db71cec0eaa60a5da",
+      "bytes": 5917,
+      "runtime": true
+    },
+    {
+      "path": "icons/sound-on.png",
+      "blob": "3733509c4bda0b0c5494efbbbd75850793d19a85",
+      "bytes": 5994,
+      "runtime": true
+    },
+    {
+      "path": "icons/star.png",
+      "blob": "29952ddeb4b74cf512964539f014647cd324d7e2",
+      "bytes": 4861,
+      "runtime": true
+    },
+    {
+      "path": "icons/statistics-round.png",
+      "blob": "4df39723bc2eecde85ce42b1ebd3d4913d018529",
+      "bytes": 5065,
+      "runtime": true
+    },
+    {
+      "path": "icons/statistics.png",
+      "blob": "8a17b1ba3a4f5ed5b2cbd74c1140e71767dac42f",
+      "bytes": 5327,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-black-three.png",
+      "blob": "e8128ed259d794016e635f028e7b41355107869c",
+      "bytes": 5806,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-cannabis.png",
+      "blob": "bbe31360b1124a1e9411f1430408abbc41aee8c3",
+      "bytes": 7194,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-cards.png",
+      "blob": "c9f92bebe34454d134ac0088379294b652598abc",
+      "bytes": 8484,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-chat.png",
+      "blob": "6bf48ec76551115923ec868c87b1aef0df79c65c",
+      "bytes": 5998,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-club.png",
+      "blob": "5156008afb81d4eafd6a3d54fbf9c299bfedfa9b",
+      "bytes": 6623,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-diamond.png",
+      "blob": "ea5f15872172df49aaae0f283c75430404f59c8f",
+      "bytes": 6542,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-fan.png",
+      "blob": "659c1e7a5066a5a96b612f1a715c9362b59c7bcc",
+      "bytes": 8631,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-heart.png",
+      "blob": "62bee52ef41c9c4ddf19da1fda1ee19321989e1b",
+      "bytes": 6553,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-partner.png",
+      "blob": "4a799b54cf035bb3cdfac42791852bdf9937ddee",
+      "bytes": 7381,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-player.png",
+      "blob": "e1c73c75919ae7e5b19943a09a8ce2bec2584d2d",
+      "bytes": 6364,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-red-three.png",
+      "blob": "9f61d260bdfe78bff38fcfc63fc2752a86e44a3b",
+      "bytes": 5451,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-refresh.png",
+      "blob": "9ea3ff47bd0a1d72dfc7bf88ecae2b89aa05f84e",
+      "bytes": 6884,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-spade.png",
+      "blob": "cf9168ca5c962f861ac89596801b923f29810731",
+      "bytes": 6545,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-stock.png",
+      "blob": "04854caf2d34812ab0392cf8cf14e4d2af999717",
+      "bytes": 8579,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-two.png",
+      "blob": "33edc387427d5d61f6135bb3be43e15cf2e572c8",
+      "bytes": 5675,
+      "runtime": true
+    },
+    {
+      "path": "icons/tile-wild.png",
+      "blob": "f9ab01f73b57516b34d508cbaec92447d4ec2009",
+      "bytes": 6302,
+      "runtime": true
+    },
+    {
+      "path": "icons/trophy.png",
+      "blob": "67799151dbb29c22e2692f383269dc80c71a6a37",
+      "bytes": 4885,
+      "runtime": true
+    },
+    {
+      "path": "panels/dialog-ivory.png",
+      "blob": "2b81e6382ecad6651675d882cfe1583eb5a48cac",
+      "bytes": 95269,
+      "runtime": true
+    },
+    {
+      "path": "panels/end-of-hand-reference.png",
+      "blob": "1d8b712ae4671a6372b3a89795c07471024ec994",
+      "bytes": 116769,
+      "runtime": false
+    },
+    {
+      "path": "panels/options-reference.png",
+      "blob": "0de362890fc423371a2b928477b9ce50033287a6",
+      "bytes": 82705,
+      "runtime": false
+    },
+    {
+      "path": "panels/panel-felt.png",
+      "blob": "3a15f873bac45c7a1e1fe0aca57c4a7c132a23d1",
+      "bytes": 139163,
+      "runtime": true
+    },
+    {
+      "path": "panels/progress-bar-reference.png",
+      "blob": "4385344f4dbcf19b27fc1a8e9bbecbf29ade463e",
+      "bytes": 21550,
+      "runtime": false
+    },
+    {
+      "path": "panels/rules-reference.png",
+      "blob": "6ab05f4975041acef0818cbf493875d8b7221a13",
+      "bytes": 81505,
+      "runtime": false
+    },
+    {
+      "path": "panels/score-opponents-reference.png",
+      "blob": "278905f9e5aaa8a3074b992756a8f72e44ea271d",
+      "bytes": 47262,
+      "runtime": false
+    },
+    {
+      "path": "panels/score-your-team-reference.png",
+      "blob": "316be20ed1e4caeb46486ea3f446fbc8db048791",
+      "bytes": 47805,
+      "runtime": false
+    },
+    {
+      "path": "panels/target-5000.png",
+      "blob": "9b770a2a3a24697fddc36fe02ab67985ebe4ea4b",
+      "bytes": 18841,
+      "runtime": true
+    },
+    {
+      "path": "tabletop/canasta-display-reference.png",
+      "blob": "3d14871141bea53bb61aefd0ee7a6282292868ee",
+      "bytes": 108127,
+      "runtime": false
+    },
+    {
+      "path": "tabletop/discard-pile-reference.png",
+      "blob": "00f55535914b0c27004545eeeb0cc291a10d9201",
+      "bytes": 55272,
+      "runtime": false
+    },
+    {
+      "path": "tabletop/draw-pile-reference.png",
+      "blob": "52b613ae3eb78b953c9ac210418b42e4f903b207",
+      "bytes": 65873,
+      "runtime": false
+    },
+    {
+      "path": "tabletop/meld-display-reference.png",
+      "blob": "8f0346c283f4eddea0aa5440da251e54dd8a5d3e",
+      "bytes": 85212,
+      "runtime": false
+    },
+    {
+      "path": "tokens/points-10.png",
+      "blob": "6627f5f7dadf9474c17a15fc192fd3fff6bfbfa8",
+      "bytes": 13235,
+      "runtime": true
+    },
+    {
+      "path": "tokens/points-100.png",
+      "blob": "39b1f258903cf546e2f0081285efb49cba89183a",
+      "bytes": 13366,
+      "runtime": true
+    },
+    {
+      "path": "tokens/points-20.png",
+      "blob": "86f37ef0449ce6e64148985947f7da2b32533096",
+      "bytes": 13110,
+      "runtime": true
+    },
+    {
+      "path": "tokens/points-5.png",
+      "blob": "7b596253bb5d31713c29ec94cfe575d439573ca6",
+      "bytes": 13678,
+      "runtime": true
+    },
+    {
+      "path": "tokens/points-50.png",
+      "blob": "7a7c6e6ce31920c8a5ea2e811d1a0f23060d0d92",
+      "bytes": 13528,
+      "runtime": true
+    },
+    {
+      "path": "tokens/points-500.png",
+      "blob": "61451e78e5c7885778668678226566072d8cc56d",
+      "bytes": 13912,
+      "runtime": true
+    }
+  ],
+  "corrections": {
+    "cards/clubs-q.png": "Replace erroneous spade suit with club glyph from clubs-j.png.",
+    "cards/spades-j.png": "Replace malformed J rank with J from clubs-j.png.",
+    "icons/tile-player.png": "Remove adjoining extraction sliver at right edge; retain original dimensions."
+  },
+  "dynamicPanels": "Reference artwork with baked values is never published; render current scores and melds from state.",
+  "cardBack": "cards/back-emerald.png"
+}

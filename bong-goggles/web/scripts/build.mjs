@@ -1,3 +1,5 @@
+import {publishCanastaArt,caPrintPath} from './canasta-art-publish.mjs';
+import {canastaRulesHTML} from '../core/canasta-rules.js';
 import {compactGoEngine} from './go-publication-code.mjs';
 import {publishMahjongArt} from './mahjong-art-publish.mjs';
 import {publishSpadesArt} from './spades-art-publish.mjs';
@@ -176,6 +178,9 @@ await publishMahjongArt(root,out);
 await publishSpadesArt(root,out);
 await publishFiveHundredArt(root,out);
 await publishPotopolyArt(root,out);
+await publishCanastaArt(root,out);
+await mkdir(dirname(resolve(out,caPrintPath)),{recursive:true});
+await writeFile(resolve(out,caPrintPath),'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Classic Canasta printable rules</title><body>'+canastaRulesHTML()+'</body></html>');
 // PT-02: public, wallet-free, presentation-only shell; no play or room route.
 for(const dir of ['games/potopoly','games/potopoly/table']){
  await mkdir(resolve(out,dir),{recursive:true});

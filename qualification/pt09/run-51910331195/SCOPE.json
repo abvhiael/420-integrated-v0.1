@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "base": "58a5343fa088e74c7e3711000478352c2c19a17a",
+  "changed": [
+    ".github/workflows/bong-goggles-web.yml",
+    ".github/workflows/pt09-ai.yml",
+    "bong-goggles/web/core/potopoly-bot.js",
+    "bong-goggles/web/core/potopoly-computer.js",
+    "bong-goggles/web/scripts/qualify-pt09-endurance.mjs",
+    "bong-goggles/web/scripts/qualify-web.mjs",
+    "bong-goggles/web/test/potopoly-bot.test.js"
+  ],
+  "priorAuthoritiesUnchanged": true,
+  "browserUnchanged": true,
+  "nodeOnly": true
+}

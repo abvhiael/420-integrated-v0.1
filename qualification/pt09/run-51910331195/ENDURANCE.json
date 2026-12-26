@@ -1,0 +1,331 @@
+{
+  "status": "PASS",
+  "matches": 18,
+  "commands": 10519,
+  "maxAuction": 19,
+  "maxRound": 25,
+  "counts": {
+    "roll": 3049,
+    "end": 2995,
+    "buy": 403,
+    "bail": 70,
+    "draw-card": 256,
+    "offer-trade": 134,
+    "accept-trade": 125,
+    "auction": 107,
+    "bid": 902,
+    "pass": 255,
+    "develop": 995,
+    "mortgage": 443,
+    "settle": 168,
+    "unmortgage": 207,
+    "sell-development": 342,
+    "bankrupt": 54,
+    "use-release": 5,
+    "cancel-trade": 9
+  },
+  "byLevel": {
+    "Easy": {
+      "wins": 10,
+      "commands": 3375
+    },
+    "Medium": {
+      "wins": 3,
+      "commands": 3903
+    },
+    "Hard": {
+      "wins": 5,
+      "commands": 3241
+    }
+  },
+  "outcomes": [
+    {
+      "id": 0,
+      "seats": 2,
+      "seed": 279,
+      "levels": [
+        "Easy",
+        "Medium"
+      ],
+      "commands": 460,
+      "phase": "complete",
+      "winner": 0,
+      "round": 126,
+      "jackpot": 600
+    },
+    {
+      "id": 1,
+      "seats": 2,
+      "seed": 1276,
+      "levels": [
+        "Medium",
+        "Hard"
+      ],
+      "commands": 662,
+      "phase": "complete",
+      "winner": 1,
+      "round": 181,
+      "jackpot": 575
+    },
+    {
+      "id": 2,
+      "seats": 2,
+      "seed": 2273,
+      "levels": [
+        "Hard",
+        "Easy"
+      ],
+      "commands": 377,
+      "phase": "complete",
+      "winner": 1,
+      "round": 93,
+      "jackpot": 1280
+    },
+    {
+      "id": 3,
+      "seats": 3,
+      "seed": 410,
+      "levels": [
+        "Easy",
+        "Medium",
+        "Hard"
+      ],
+      "commands": 508,
+      "phase": "complete",
+      "winner": 0,
+      "round": 126,
+      "jackpot": 400
+    },
+    {
+      "id": 4,
+      "seats": 3,
+      "seed": 1407,
+      "levels": [
+        "Medium",
+        "Hard",
+        "Easy"
+      ],
+      "commands": 653,
+      "phase": "complete",
+      "winner": 0,
+      "round": 158,
+      "jackpot": 525
+    },
+    {
+      "id": 5,
+      "seats": 3,
+      "seed": 2404,
+      "levels": [
+        "Hard",
+        "Easy",
+        "Medium"
+      ],
+      "commands": 239,
+      "phase": "complete",
+      "winner": 1,
+      "round": 48,
+      "jackpot": 0
+    },
+    {
+      "id": 6,
+      "seats": 4,
+      "seed": 541,
+      "levels": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Easy"
+      ],
+      "commands": 617,
+      "phase": "complete",
+      "winner": 0,
+      "round": 160,
+      "jackpot": 250
+    },
+    {
+      "id": 7,
+      "seats": 4,
+      "seed": 1538,
+      "levels": [
+        "Medium",
+        "Hard",
+        "Easy",
+        "Medium"
+      ],
+      "commands": 640,
+      "phase": "complete",
+      "winner": 3,
+      "round": 141,
+      "jackpot": 600
+    },
+    {
+      "id": 8,
+      "seats": 4,
+      "seed": 2535,
+      "levels": [
+        "Hard",
+        "Easy",
+        "Medium",
+        "Hard"
+      ],
+      "commands": 465,
+      "phase": "complete",
+      "winner": 3,
+      "round": 113,
+      "jackpot": 1150
+    },
+    {
+      "id": 9,
+      "seats": 5,
+      "seed": 672,
+      "levels": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Easy",
+        "Medium"
+      ],
+      "commands": 570,
+      "phase": "complete",
+      "winner": 0,
+      "round": 127,
+      "jackpot": 0
+    },
+    {
+      "id": 10,
+      "seats": 5,
+      "seed": 1669,
+      "levels": [
+        "Medium",
+        "Hard",
+        "Easy",
+        "Medium",
+        "Hard"
+      ],
+      "commands": 706,
+      "phase": "complete",
+      "winner": 2,
+      "round": 176,
+      "jackpot": 150
+    },
+    {
+      "id": 11,
+      "seats": 5,
+      "seed": 2666,
+      "levels": [
+        "Hard",
+        "Easy",
+        "Medium",
+        "Hard",
+        "Easy"
+      ],
+      "commands": 688,
+      "phase": "complete",
+      "winner": 1,
+      "round": 164,
+      "jackpot": 400
+    },
+    {
+      "id": 12,
+      "seats": 6,
+      "seed": 803,
+      "levels": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Easy",
+        "Medium",
+        "Hard"
+      ],
+      "commands": 696,
+      "phase": "complete",
+      "winner": 5,
+      "round": 167,
+      "jackpot": 0
+    },
+    {
+      "id": 13,
+      "seats": 6,
+      "seed": 1800,
+      "levels": [
+        "Medium",
+        "Hard",
+        "Easy",
+        "Medium",
+        "Hard",
+        "Easy"
+      ],
+      "commands": 643,
+      "phase": "complete",
+      "winner": 1,
+      "round": 170,
+      "jackpot": 1000
+    },
+    {
+      "id": 14,
+      "seats": 6,
+      "seed": 2797,
+      "levels": [
+        "Hard",
+        "Easy",
+        "Medium",
+        "Hard",
+        "Easy",
+        "Medium"
+      ],
+      "commands": 629,
+      "phase": "complete",
+      "winner": 1,
+      "round": 157,
+      "jackpot": 500
+    },
+    {
+      "id": 15,
+      "seats": 4,
+      "seed": 8131,
+      "levels": [
+        "Easy",
+        "Easy",
+        "Easy",
+        "Easy"
+      ],
+      "commands": 460,
+      "phase": "complete",
+      "winner": 2,
+      "round": 113,
+      "jackpot": 600
+    },
+    {
+      "id": 16,
+      "seats": 4,
+      "seed": 9128,
+      "levels": [
+        "Medium",
+        "Medium",
+        "Medium",
+        "Medium"
+      ],
+      "commands": 1079,
+      "phase": "complete",
+      "winner": 2,
+      "round": 293,
+      "jackpot": 400
+    },
+    {
+      "id": 17,
+      "seats": 4,
+      "seed": 10125,
+      "levels": [
+        "Hard",
+        "Hard",
+        "Hard",
+        "Hard"
+      ],
+      "commands": 427,
+      "phase": "complete",
+      "winner": 1,
+      "round": 106,
+      "jackpot": 450
+    }
+  ]
+}

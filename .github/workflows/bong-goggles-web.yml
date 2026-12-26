@@ -7,6 +7,7 @@ on:
       - 'implementation/pt-06-dice'
       - 'implementation/pt-07-currency'
       - 'implementation/pt-08-board'
+      - 'implementation/pt-09-ai'
       - 'implementation/ca-01-foundation'
     paths:
       - "bong-goggles/web/**"

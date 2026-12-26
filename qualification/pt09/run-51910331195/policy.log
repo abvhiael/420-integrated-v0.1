@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: allowlisted public observation, hidden deck permutations and dice authority
+ok 1 - allowlisted public observation, hidden deck permutations and dice authority
+  ---
+  duration_ms: 5.817824
+  type: 'test'
+  ...
+# Subtest: purchase and auction limits, reserve and difficulty distinctions
+ok 2 - purchase and auction limits, reserve and difficulty distinctions
+  ---
+  duration_ms: 0.828346
+  type: 'test'
+  ...
+# Subtest: even building, unmortgage, group acquisition and finite negotiation
+ok 3 - even building, unmortgage, group acquisition and finite negotiation
+  ---
+  duration_ms: 2.530306
+  type: 'test'
+  ...
+# Subtest: jackpot-sensitive reserves, lockup release, debt liquidation, bankruptcy and victory
+ok 4 - jackpot-sensitive reserves, lockup release, debt liquidation, bankruptcy and victory
+  ---
+  duration_ms: 3.616104
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.541989

@@ -1,0 +1,20 @@
+{
+  "status": "PARTIAL_EVIDENCE_NOT_RELEASE_QUALIFICATION",
+  "milestone": "GROW-R01",
+  "candidate": "4027380555b06d8d3212514247cc3b871a444e4f",
+  "baseline": "df33444f6755b32fc1f38735eba42f1a20a0f787",
+  "command": "GO111MODULE=off go test -v .",
+  "go_version": "go1.23.2",
+  "test": "TestExactTreeAndClosures",
+  "result": "PASS",
+  "scope": "synthetic local Git fixture only",
+  "full_repository_scan": "NOT_RUN_LOCAL_GITHUB_DNS_UNAVAILABLE",
+  "source_blob_ids": {
+    "scripts/grow-inventory/main.go": "b81d24b9d83e0720eb152011cc29db9012b61482",
+    "scripts/grow-inventory/main_test.go": "1dc8d3cf2579f4c901d0be86b0d1c0a8d843afd0"
+  },
+  "observed_candidate_actions_runs": 0,
+  "observed_cloudflare_checks_skipped": 5,
+  "historical_run_lookup": "six HTTP 404 responses; exact historical archive directory HTTP 404; no candidate/Grow-named paths found in checked archive namespaces",
+  "limitations": "No full repository AST scan, no PR qualification, no release acceptance, no original historical receipts verified."
+}

@@ -1,0 +1,5 @@
+Observed local tool output (transcribed; original command stdout was not separately redirected):
+=== RUN   TestExactTreeAndClosures
+--- PASS: TestExactTreeAndClosures (0.10s)
+PASS
+ok   _/mnt/data/grow-r01-verifier 0.122s

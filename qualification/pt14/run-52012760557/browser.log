@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: WORKER_FAILED
+createWorkerPolicy/<@http://127.0.0.1:35691/core/potopoly-worker-client.js:11:63
+EventListener.handleEvent*createWorkerPolicy@http://127.0.0.1:35691/core/potopoly-worker-client.js:11:9
+@debugger eval code line 290 > eval:3:34
+async*evaluate@debugger eval code:292:16
+@debugger eval code:1:44
+
+    at workerSmoke (/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-pt14-browser.mjs:52:23)
+    at humanScenario (/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-pt14-browser.mjs:63:49)
+    at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-pt14-browser.mjs:119:100 {
+  name: 'Error'
+}
+
+Node.js v22.23.5

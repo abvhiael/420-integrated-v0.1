@@ -1,0 +1,11 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestPT13DurableSettlementRecovery
+2026/12/26 21:07:44 potopoly: recovered exact checkpoint for room 1d6aeace-82f6-4a9b-a1bd-f6fb0a0e7a60 revision 7
+2026/12/26 21:07:44 potopoly: recovered exact checkpoint for room 1d6aeace-82f6-4a9b-a1bd-f6fb0a0e7a60 revision 7
+2026/12/26 21:07:44 potopoly: recovered exact checkpoint for room 1d6aeace-82f6-4a9b-a1bd-f6fb0a0e7a60 revision 7
+    potopoly_recovery_integration_test.go:56: PT13 recovered 193 committed revisions; canonical phases map[auction:true buy:true card:true end:true roll:true]
+--- PASS: TestPT13DurableSettlementRecovery (24.50s)
+=== RUN   TestPT13SnapshotBounds
+--- PASS: TestPT13SnapshotBounds (0.01s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	25.548s

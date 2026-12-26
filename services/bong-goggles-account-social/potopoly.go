@@ -8,6 +8,7 @@ import (
  "encoding/json"
  "errors"
  "io"
+ "log"
  "os/exec"
  "path/filepath"
  "sort"
@@ -30,6 +31,7 @@ type potopolyRoom struct {
 type PotopolyChange struct {
  RequestID string `json:"requestId"`; ExpectedRevision int64 `json:"expectedRevision"`; Action string `json:"action"`
  Seat int `json:"seat,omitempty"`; Token *int `json:"token,omitempty"`; Target string `json:"target,omitempty"`; Level string `json:"level,omitempty"`
+ ExpectedSubject string `json:"expectedSubject,omitempty"`
  Intent json.RawMessage `json:"intent,omitempty"`
 }
 type potopolyEngineResult struct { OK bool `json:"ok"`; State json.RawMessage `json:"state"`; Command json.RawMessage `json:"command"`; Management int `json:"management"`; Offered bool `json:"offered"`; View *potopolyProjection `json:"view"` }
@@ -57,6 +59,7 @@ func (h *Handler) EnablePotopoly(ctx context.Context,node,runner string)error{
  has_table_privilege(current_user,'bg_account_social.potopoly_events','SELECT') AND has_table_privilege(current_user,'bg_account_social.potopoly_events','INSERT') AND NOT has_any_column_privilege(current_user,'bg_account_social.potopoly_events','UPDATE') AND NOT has_table_privilege(current_user,'bg_account_social.potopoly_events','DELETE,TRUNCATE')`).Scan(&ready)
  if e!=nil||!ready{return ErrUnavailable}
  if e=h.Store.ReadyPotopolySocial(ctx);e!=nil{return e}
+ if e=h.Store.ReadyPotopolyRecovery(ctx);e!=nil{return e}
  p:=&PotopolyService{h.Store,node,runner,make(chan struct{},4)}
  if _,e=p.engine(ctx,map[string]string{"op":"probe"});e!=nil{return e};h.Potopoly=p;return nil
 }
@@ -79,8 +82,9 @@ func ptRead(ctx context.Context,tx *sql.Tx,id string,lock bool)(potopolyRoom,[]b
  q:=`SELECT document,digest,revision,host,visibility,status FROM bg_account_social.potopoly_rooms WHERE id=$1`;if lock{q+=" FOR UPDATE"}
  e:=tx.QueryRowContext(ctx,q,id).Scan(&raw,&digest,&revision,&host,&visibility,&status)
  if errors.Is(e,sql.ErrNoRows){return r,nil,ErrNotFound};if e!=nil{return r,nil,e}
- if len(raw)>4<<20||!bytes.Equal(ptDigest(raw),digest)||json.Unmarshal(raw,&r)!=nil||r.ID!=id||r.Revision!=revision||r.Host!=host||r.Visibility!=visibility||r.Status!=status||len(r.Seats)<2||len(r.Seats)>8{return r,nil,ErrUnavailable}
  if e=tx.QueryRowContext(ctx,`SELECT after_digest FROM bg_account_social.potopoly_events WHERE room_id=$1 AND revision=$2`,id,revision).Scan(&last);e!=nil||!bytes.Equal(last,digest){return r,nil,ErrUnavailable}
+ raw,e=pt13Checkpoint(ctx,tx,id,revision,digest,raw);if e!=nil{return r,nil,e}
+ if json.Unmarshal(raw,&r)!=nil||r.ID!=id||r.Revision!=revision||r.Host!=host||r.Visibility!=visibility||r.Status!=status||len(r.Seats)<2||len(r.Seats)>8{return r,nil,ErrUnavailable}
  return r,digest,nil
 }
 func ptAllowed(ctx context.Context,tx *sql.Tx,r *potopolyRoom,viewer string,lock bool)error{
@@ -92,12 +96,12 @@ func ptAllowed(ctx context.Context,tx *sql.Tx,r *potopolyRoom,viewer string,lock
  for _,peer:=range peers{if lock{if e:=lockPeerPair(ctx,tx,peer,viewer);e!=nil{return e}};b,e:=blockedBetween(ctx,tx,peer,viewer);if e!=nil{return e};if b{return ErrNotFound}}
  return nil
 }
-func ptWrite(ctx context.Context,tx *sql.Tx,r potopolyRoom,prior []byte,request,viewer string,reqDigest,event []byte)error{
+func ptWrite(ctx context.Context,tx *sql.Tx,r potopolyRoom,prior []byte,request,viewer string,reqDigest,event []byte,previous json.RawMessage)error{
  raw,e:=json.Marshal(r);if e!=nil||len(raw)>4<<20{return ErrUnavailable};digest:=ptDigest(raw)
  if prior==nil{_,e=tx.ExecContext(ctx,`INSERT INTO bg_account_social.potopoly_rooms(id,host,visibility,revision,status,document,digest,work_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8)`,r.ID,r.Host,r.Visibility,r.Revision,r.Status,raw,digest,r.Deadline)
  }else{_,e=tx.ExecContext(ctx,`UPDATE bg_account_social.potopoly_rooms SET revision=$2,status=$3,document=$4,digest=$5,work_at=$6,updated_at=clock_timestamp() WHERE id=$1`,r.ID,r.Revision,r.Status,raw,digest,r.Deadline)}
  if e!=nil{return e};var subject any;if viewer!=""{subject=viewer}
- _,e=tx.ExecContext(ctx,`INSERT INTO bg_account_social.potopoly_events(room_id,revision,request_id,subject,request_digest,before_digest,after_digest,event) VALUES($1,$2,$3,$4,$5,$6,$7,$8)`,r.ID,r.Revision,request,subject,reqDigest,prior,digest,event);return e
+ _,e=tx.ExecContext(ctx,`INSERT INTO bg_account_social.potopoly_events(room_id,revision,request_id,subject,request_digest,before_digest,after_digest,event) VALUES($1,$2,$3,$4,$5,$6,$7,$8)`,r.ID,r.Revision,request,subject,reqDigest,prior,digest,event);if e!=nil{return e};return pt13Write(ctx,tx,r,raw,digest,previous)
 }
 func (p *PotopolyService) Create(ctx context.Context,viewer,visibility,mode string,count int)(map[string]any,error){
  if !uuid.MatchString(viewer)||count<2||count>8||(visibility!="public"&&visibility!="private")||(mode!="Classic"&&mode!="Quick Hit"){return nil,ErrInvalid}
@@ -108,7 +112,7 @@ func (p *PotopolyService) Create(ctx context.Context,viewer,visibility,mode stri
  var n int;if e=tx.QueryRowContext(ctx,`SELECT count(*) FROM bg_account_social.potopoly_rooms WHERE host=$1 AND status IN ('open','active')`,viewer).Scan(&n);e!=nil{return nil,e};if n>=5{return nil,ErrConflict}
  r:=potopolyRoom{ID:id,Host:viewer,Visibility:visibility,Revision:1,Status:"open",Mode:mode,Seats:make([]PotopolySeat,count)}
  for i:=range r.Seats{r.Seats[i].Token=i};r.Seats[0].Subject=viewer
- event:=[]byte(`{"kind":"create"}`);if e=ptWrite(ctx,tx,r,nil,request,viewer,ptDigest(event),event);e!=nil{return nil,e};if e=tx.Commit();e!=nil{return nil,e};return ptView(r,viewer),nil
+ event:=[]byte(`{"kind":"create"}`);if e=ptWrite(ctx,tx,r,nil,request,viewer,ptDigest(event),event,nil);e!=nil{return nil,e};if e=tx.Commit();e!=nil{return nil,e};return ptView(r,viewer),nil
 }
 func (p *PotopolyService) Get(ctx context.Context,viewer,id string)(map[string]any,error){
  tx,e:=p.Store.DB.BeginTx(ctx,&sql.TxOptions{Isolation:sql.LevelRepeatableRead,ReadOnly:true});if e!=nil{return nil,e};defer tx.Rollback()
@@ -116,7 +120,7 @@ func (p *PotopolyService) Get(ctx context.Context,viewer,id string)(map[string]a
 }
 func (p *PotopolyService) List(ctx context.Context,viewer string)([]map[string]any,error){
  tx,e:=p.Store.DB.BeginTx(ctx,&sql.TxOptions{Isolation:sql.LevelRepeatableRead,ReadOnly:true});if e!=nil{return nil,e};defer tx.Rollback()
- rows,e:=tx.QueryContext(ctx,`SELECT id FROM bg_account_social.potopoly_rooms WHERE (status='open' AND visibility='public') OR host=$1 OR convert_from(document,'UTF8')::jsonb->'seats' @> jsonb_build_array(jsonb_build_object('subject',$1::text)) OR (status='open' AND convert_from(document,'UTF8')::jsonb->'seats' @> jsonb_build_array(jsonb_build_object('invite',$1::text))) ORDER BY updated_at DESC LIMIT 100`,viewer);if e!=nil{return nil,e}
+ rows,e:=tx.QueryContext(ctx,`SELECT r.id FROM bg_account_social.potopoly_rooms r JOIN bg_account_social.potopoly_checkpoints c ON c.room_id=r.id AND c.revision=r.revision WHERE (r.status='open' AND r.visibility='public') OR r.host=$1 OR c.roster @> jsonb_build_array(jsonb_build_object('subject',$1::text)) OR (r.status='open' AND c.roster @> jsonb_build_array(jsonb_build_object('invite',$1::text))) ORDER BY CASE WHEN r.status='active' AND c.roster @> jsonb_build_array(jsonb_build_object('subject',$1::text)) THEN 0 ELSE 1 END,r.updated_at DESC LIMIT 100`,viewer);if e!=nil{return nil,e}
  ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return nil,e}
  out:=[]map[string]any{};for _,id:=range ids{r,_,e:=ptRead(ctx,tx,id,false);if e!=nil{return nil,e};if e=ptAllowed(ctx,tx,&r,viewer,false);e==nil{out=append(out,ptView(r,viewer))}else if !errors.Is(e,ErrNotFound){return nil,e}}
  return out,tx.Commit()
@@ -134,6 +138,7 @@ func (p *PotopolyService) transition(ctx context.Context,r *potopolyRoom,op stri
 }
 func (p *PotopolyService) Change(ctx context.Context,viewer,id string,x PotopolyChange)(map[string]any,error){
  if !uuid.MatchString(id)||!uuid.MatchString(x.RequestID)||x.ExpectedRevision<1{return nil,ErrInvalid}
+ if x.ExpectedSubject!=""&&x.ExpectedSubject!=viewer{return nil,ErrForbidden}
  req,_:=json.Marshal(x);digest:=ptDigest(req);tx,e:=p.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback()
  r,prior,e:=ptRead(ctx,tx,id,true);if e!=nil{return nil,e};if e=ptAllowed(ctx,tx,&r,viewer,true);e!=nil{return nil,e}
  var existing []byte;var subject sql.NullString
@@ -180,16 +185,21 @@ func (p *PotopolyService) Change(ctx context.Context,viewer,id string,x Potopoly
   if x.Action!="ready"{for i:=range r.Seats{r.Seats[i].Ready=false}}
  }
  r.Revision++;event,_:=json.Marshal(map[string]any{"action":x.Action,"request":x,"command":command})
- if e=ptWrite(ctx,tx,r,prior,x.RequestID,viewer,digest,event);e!=nil{return nil,e};if x.Action=="act"{if e=pt12Record(ctx,tx,r,previousState,command);e!=nil{return nil,e}};if e=tx.Commit();e!=nil{return nil,e};return ptView(r,viewer),nil
+ if e=ptWrite(ctx,tx,r,prior,x.RequestID,viewer,digest,event,previousState);e!=nil{return nil,e};if x.Action=="act"{if e=pt12Record(ctx,tx,r,previousState,command);e!=nil{return nil,e}};if e=tx.Commit();e!=nil{return nil,e};return ptView(r,viewer),nil
 }
 // A durable deadline belongs to the acting seat. A disconnected human uses
 // conservative legal timeout actions; bots use the public-state policy.
 func (p *PotopolyService) Work(ctx context.Context)error{
  tx,e:=p.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
- var id string;e=tx.QueryRowContext(ctx,`SELECT id FROM bg_account_social.potopoly_rooms WHERE status='active' AND work_at<=clock_timestamp() ORDER BY work_at,id LIMIT 1 FOR UPDATE SKIP LOCKED`).Scan(&id);if errors.Is(e,sql.ErrNoRows){return nil};if e!=nil{return e}
- r,prior,e:=ptRead(ctx,tx,id,true);if e!=nil{return e};previousState:=r.State;command,e:=p.transition(ctx,&r,"worker",nil);if e!=nil{return e};r.Revision++
- request,e:=newID();if e!=nil{return e};event,_:=json.Marshal(map[string]any{"action":"worker","command":command})
- if e=ptWrite(ctx,tx,r,prior,request,"",ptDigest(event),event);e!=nil{return e};if e=pt12Record(ctx,tx,r,previousState,command);e!=nil{return e};return tx.Commit()
+ var id string;var scheduled time.Time;e=tx.QueryRowContext(ctx,`SELECT id,work_at FROM bg_account_social.potopoly_rooms WHERE status='active' AND work_at<=clock_timestamp() ORDER BY work_at,id LIMIT 1 FOR UPDATE SKIP LOCKED`).Scan(&id,&scheduled);if errors.Is(e,sql.ErrNoRows){return nil};if e!=nil{return e}
+ r,prior,e:=ptRead(ctx,tx,id,true);if e!=nil{return e};previousState:=r.State
+ var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return e}
+ var command json.RawMessage
+ action:="worker"
+ // A substantially overdue human deadline gets a recovery window, not an immediate timeout action.
+ if r.Deadline!=nil&&r.View!=nil&&r.View.Actor>=0&&r.View.Actor<len(r.Seats)&&r.Seats[r.View.Actor].Subject!=""&&now.Sub(scheduled)>15*time.Second{ptSchedule(&r,now);action="recovery-grace"}else{command,e=p.transition(ctx,&r,"worker",nil);if e!=nil{return e}};r.Revision++
+ request,e:=newID();if e!=nil{return e};event,_:=json.Marshal(map[string]any{"action":action,"command":command})
+ if e=ptWrite(ctx,tx,r,prior,request,"",ptDigest(event),event,previousState);e!=nil{return e};if action=="worker"{if e=pt12Record(ctx,tx,r,previousState,command);e!=nil{return e}};return tx.Commit()
 }
-func (p *PotopolyService) Run(ctx context.Context){ticker:=time.NewTicker(250*time.Millisecond);defer ticker.Stop();for{select{case <-ctx.Done():return;case <-ticker.C:step,cancel:=context.WithTimeout(ctx,6*time.Second);_ = p.Work(step);cancel()}}}
+func (p *PotopolyService) Run(ctx context.Context){ticker:=time.NewTicker(250*time.Millisecond);defer ticker.Stop();for{select{case <-ctx.Done():return;case <-ticker.C:step,cancel:=context.WithTimeout(ctx,6*time.Second);if e:=p.Work(step);e!=nil&&ctx.Err()==nil{log.Printf("potopoly worker: %v",e)};cancel()}}}
 

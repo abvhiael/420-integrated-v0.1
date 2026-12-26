@@ -27,7 +27,7 @@ func pt11Fixture(t *testing.T)(*Store,*Handler,[]string,[]*http.Cookie){
  h.Potopoly=&PotopolyService{store,node,runner,make(chan struct{},4)}
  return store,h,ids,cookies
 }
-func pt11Cleanup(t *testing.T,s *Store,id string){t.Helper();t.Cleanup(func(){for _,table:=range []string{"potopoly_chat_reports","potopoly_chat_hidden","potopoly_chat","potopoly_social_facts","potopoly_results"}{_,_=s.DB.Exec("DELETE FROM bg_account_social."+table+" WHERE room_id=$1",id)};_,_=s.DB.Exec("DELETE FROM bg_account_social.potopoly_events WHERE room_id=$1",id);_,_=s.DB.Exec("DELETE FROM bg_account_social.potopoly_rooms WHERE id=$1",id)})}
+func pt11Cleanup(t *testing.T,s *Store,id string){t.Helper();t.Cleanup(func(){for _,table:=range []string{"potopoly_chat_reports","potopoly_chat_hidden","potopoly_chat","potopoly_social_facts","potopoly_results","potopoly_checkpoints"}{_,_=s.DB.Exec("DELETE FROM bg_account_social."+table+" WHERE room_id=$1",id)};_,_=s.DB.Exec("DELETE FROM bg_account_social.potopoly_events WHERE room_id=$1",id);_,_=s.DB.Exec("DELETE FROM bg_account_social.potopoly_rooms WHERE id=$1",id)})}
 func pt11Change(t *testing.T,p *PotopolyService,viewer,id string,revision int64,action string,seat int,extra func(*PotopolyChange))pt11View{
  t.Helper();x:=PotopolyChange{RequestID:pt11ID(t),ExpectedRevision:revision,Action:action,Seat:seat};if extra!=nil{extra(&x)};v,e:=p.Change(context.Background(),viewer,id,x);if e!=nil{t.Fatalf("%s %d: %v",action,revision,e)};return pt11Decode(t,v)
 }

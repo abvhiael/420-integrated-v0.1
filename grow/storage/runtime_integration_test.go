@@ -72,6 +72,36 @@ func TestR04AttestationIsolationAndRollback(t *testing.T) {
 			}
 		})
 	}
+	t.Run("unsafe role and dirty connection", func(t *testing.T) {
+		for _, change := range []struct{ do, undo string }{
+			{"ALTER ROLE grow_r04_runtime BYPASSRLS", "ALTER ROLE grow_r04_runtime NOBYPASSRLS"},
+			{"ALTER ROLE grow_r04_runtime CREATEDB", "ALTER ROLE grow_r04_runtime NOCREATEDB"},
+			{"GRANT grow_r04_owner TO grow_r04_runtime", "REVOKE grow_r04_owner FROM grow_r04_runtime"},
+		} {
+			if _, err := admin.Exec(change.do); err != nil {
+				t.Fatal(err)
+			}
+			err := VerifyRuntime(ctx, db)
+			if _, restore := admin.Exec(change.undo); restore != nil {
+				t.Fatal(restore)
+			}
+			if err == nil {
+				t.Fatalf("unsafe runtime admitted: %s", change.do)
+			}
+		}
+		db.SetMaxOpenConns(1)
+		db.SetMaxIdleConns(1)
+		if _, err := db.Exec("SELECT set_config('grow.tenant_id',$1,false)", tenantA); err != nil {
+			t.Fatal(err)
+		}
+		err := VerifyRuntime(ctx, db)
+		if _, reset := db.Exec("RESET grow.tenant_id"); reset != nil {
+			t.Fatal(reset)
+		}
+		if err == nil {
+			t.Fatal("dirty pooled startup connection accepted")
+		}
+	})
 	t.Run("ledger and catalog tampering", func(t *testing.T) {
 		for _, change := range []struct {
 			do, undo string

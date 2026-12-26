@@ -32,10 +32,10 @@ var insertColumns = map[string][]string{
 	"inventory_lots_v2": {"tenant_id", "lot_id", "facility_id", "zone_id", "kind", "unit", "label", "harvest_id", "created_by"},
 }
 var updateColumns = map[string][]string{
-	"facilities": {"name", "revision"},
-	"rooms": {"name", "revision"},
-	"zones": {"name", "revision"},
-	"plants": {"state", "revision"},
+	"facilities":         {"name", "revision"},
+	"rooms":              {"name", "revision"},
+	"zones":              {"name", "revision"},
+	"plants":             {"state", "revision"},
 	"dashboard_sessions": {"revoked_at"},
 }
 
@@ -91,6 +91,8 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
  AND NOT has_schema_privilege(current_user,'grow_private','CREATE')
  AND NOT has_schema_privilege(current_user,'public','CREATE')
  AND has_schema_privilege(current_user,'grow_private','USAGE')
+ AND has_database_privilege(current_user,current_database(),'CONNECT')
+ AND NOT EXISTS(SELECT 1 FROM pg_namespace n CROSS JOIN LATERAL aclexplode(coalesce(n.nspacl,acldefault('n',n.nspowner))) a WHERE n.nspname='grow_private' AND a.grantee=0)
  AND nullif(current_setting('grow.tenant_id',true),'') IS NULL
  FROM pg_roles r WHERE r.rolname=current_user`).Scan(&safe)
 	if err != nil || !safe {
@@ -134,12 +136,14 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 	}
 	rows, err = tx.QueryContext(ctx, `SELECT c.relname,c.relrowsecurity,c.relforcerowsecurity,
  c.relowner=n.nspowner AND NOT (o.rolsuper OR o.rolbypassrls OR o.rolcreaterole OR o.rolcreatedb OR o.rolreplication)
- AND NOT pg_has_role(current_user,c.relowner,'MEMBER'),
+ AND NOT pg_has_role(current_user,c.relowner,'MEMBER')
+ AND NOT EXISTS(SELECT 1 FROM pg_auth_members WHERE member=o.oid),
  has_table_privilege(current_user,c.oid,'SELECT'),
  has_table_privilege(current_user,c.oid,'INSERT'),
  has_table_privilege(current_user,c.oid,'UPDATE'),
  has_table_privilege(current_user,c.oid,'DELETE') OR has_table_privilege(current_user,c.oid,'TRUNCATE')
  OR has_table_privilege(current_user,c.oid,'REFERENCES') OR has_table_privilege(current_user,c.oid,'TRIGGER')
+ OR EXISTS(SELECT 1 FROM aclexplode(coalesce(c.relacl,acldefault('r',c.relowner))) a WHERE a.grantee=0)
  FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_roles o ON o.oid=c.relowner
  WHERE n.nspname='grow_private' AND c.relkind='r'`)
 	if err != nil {
@@ -171,6 +175,7 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
  has_column_privilege(current_user,c.oid,a.attnum,'INSERT'),
  has_column_privilege(current_user,c.oid,a.attnum,'UPDATE'),
  has_column_privilege(current_user,c.oid,a.attnum,'REFERENCES')
+ OR EXISTS(SELECT 1 FROM aclexplode(a.attacl) acl WHERE acl.grantee=0)
  FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_attribute a ON a.attrelid=c.oid
  WHERE n.nspname='grow_private' AND c.relkind='r' AND a.attnum>0 AND NOT a.attisdropped`)
 	if err != nil {

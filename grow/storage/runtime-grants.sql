@@ -12,8 +12,9 @@ BEGIN
  AND NOT pg_has_role(target,current_user,'MEMBER'))
  OR target=current_user THEN RAISE EXCEPTION 'unsafe dedicated Grow runtime role'; END IF;
 END $grant$;
-SELECT format('REVOKE CREATE,TEMPORARY ON DATABASE %I FROM PUBLIC',current_database()) \gexec
+SELECT format('REVOKE CREATE,TEMPORARY,CONNECT ON DATABASE %I FROM PUBLIC',current_database()) \gexec
 SELECT format('REVOKE CREATE,TEMPORARY ON DATABASE %I FROM %I',current_database(), :'runtime_role') \gexec
+SELECT format('GRANT CONNECT ON DATABASE %I TO %I',current_database(), :'runtime_role') \gexec
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 REVOKE ALL ON SCHEMA grow_private FROM PUBLIC;
 SELECT format('REVOKE ALL ON SCHEMA grow_private FROM %I', :'runtime_role') \gexec

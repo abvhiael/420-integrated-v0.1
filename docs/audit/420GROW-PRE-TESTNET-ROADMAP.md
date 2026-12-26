@@ -11,7 +11,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R05 | Tenant, membership and facility administration | CLOSED |
 | GROW-R06 | Plant lifecycle, genetics and cultivation records | CLOSED |
 | GROW-R07 | Environmental telemetry and equipment observation | CLOSED |
-| GROW-R08 | Harvest, inventory, traceability and analytics | PROPOSED |
+| GROW-R08 | Harvest, inventory, traceability and analytics | IN PROGRESS |
 | GROW-R09 | Dashboard completeness, accessibility and scaling | PROPOSED |
 | GROW-R10 | 420Location, Registry and public discovery | PROPOSED |
 | GROW-R11 | 420AI, 420Compute and private media | PROPOSED |

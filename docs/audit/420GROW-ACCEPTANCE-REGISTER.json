@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–GROW-R07 closed; GROW-R08 proposed, not initiated; subsequent milestones proposed pending authorization",
+  "scope_authorization": "GROW-R01–R07 closed; GROW-R08 assigned",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -658,7 +658,8 @@
     {
       "id": "GROW-R08",
       "title": "Harvest, inventory, traceability and analytics",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PENDING"
     },
     {
       "id": "GROW-R09",

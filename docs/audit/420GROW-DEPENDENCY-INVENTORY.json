@@ -1959,7 +1959,87 @@
     "observed_defects": [
       "Grow documentation path triggers app qualification; V2 push paths omit plants, telemetry, equipment, cultivation; original Grow checkout is not explicitly SHA-verified."
     ],
-    "ci_preflight": "Inventory-only records; no runtime, test, workflow, config or dependency modifications. ResourceProtocol and Resource 8A8 are unrelated. Broad PR trigger risk and branch protection read HTTP 403; do not create PR or merge until required checks and safe trigger classification are established."
+    "ci_preflight": "Inventory-only records; no runtime, test, workflow, config or dependency modifications. ResourceProtocol and Resource 8A8 are unrelated. Broad PR trigger risk and branch protection read HTTP 403; do not create PR or merge until required checks and safe trigger classification are established.",
+    "correction": {
+      "state": "IMPLEMENTED_PENDING_SCOPED_QUALIFICATION",
+      "scope_classifier": "scripts/grow-inventory/qualify.py",
+      "original_runtime_paths": [
+        "scripts/verify-grow-01.py",
+        "scripts/verify-grow-02.py",
+        "scripts/verify-grow-06.py",
+        "scripts/verify-grow-07.py",
+        "scripts/verify-grow-08.py",
+        "scripts/verify-grow-09.py",
+        "scripts/verify-grow-10.py",
+        "grow/**",
+        "genesis/svc2/**",
+        "location/**",
+        "events/model/**",
+        "events/uikit/**",
+        "events/discovery/**",
+        "events/recurrence/**",
+        "go.mod",
+        "go.sum",
+        "config/genesis-applications.json",
+        "config/genesis-consumer-services.json",
+        "config/420location-events-genesis.json",
+        "contracts/src/libraries/ServiceIds420.sol"
+      ],
+      "v2_runtime_paths": [
+        "scripts/verify-grow-v2-*.py",
+        "grow/security/**",
+        "grow/facility/**",
+        "grow/plants/**",
+        "grow/telemetry/**",
+        "grow/equipment/**",
+        "grow/cultivation/**",
+        "grow/harvest/**",
+        "grow/inventory/**",
+        "grow/assistance/**",
+        "grow/integrations/**",
+        "grow/web/**",
+        "grow/dashboard/**",
+        "grow/cmd/private-server/**",
+        "grow/service/handler.go",
+        "go.mod",
+        "go.sum",
+        "grow/storage/**",
+        "scripts/grow-v2-migrate.py"
+      ],
+      "original_canonical_docs": [
+        "docs/audit/420GROW-GROW-01-PRODUCT-DEFINITION.md",
+        "docs/audit/420GROW-GROW-02-IDENTITY-DECISION.md",
+        "docs/audit/420GROW-GROW-03-LOCATION-CONSUMER.md",
+        "docs/audit/420GROW-GROW-04-UX.md",
+        "docs/audit/420GROW-GROW-05-SERVICE.md",
+        "docs/audit/420GROW-GROW-06-CONTRACT-DECISION.md",
+        "docs/audit/420GROW-GROW-07-CROSS-APP-MATRIX.md",
+        "docs/audit/420GROW-GROW-09-OPERATIONS-AND-USER-GUIDE.md",
+        "docs/audit/420GROW-GROW-10-STAGE-QUALIFICATION.md",
+        "docs/audit/420GROW-INITIAL-AUDIT-AND-REMEDIATION-ROADMAP.md",
+        "docs/420WALLET-W14.5-APP-CATALOG.md"
+      ],
+      "v2_canonical_docs": [
+        "docs/audit/420GROW-V2-01-EXPANDED-PRODUCT-DECISION.md",
+        "docs/audit/420GROW-V2-02-ARCHITECTURE-TENANCY-SECURITY.md",
+        "docs/audit/420GROW-V2-03-PERSISTENCE-SCHEMA-MIGRATIONS.md",
+        "docs/audit/420GROW-V2-04-FACILITY-ROOM-ZONE.md",
+        "docs/audit/420GROW-V2-05-PLANT-LIFECYCLE-GENETICS.md",
+        "docs/audit/420GROW-V2-06-TELEMETRY-HISTORY.md",
+        "docs/audit/420GROW-V2-07-EQUIPMENT-SAFETY.md",
+        "docs/audit/420GROW-V2-08-NUTRIENTS-IRRIGATION-HISTORY.md",
+        "docs/audit/420GROW-V2-09-HARVEST-ANALYTICS.md",
+        "docs/audit/420GROW-V2-10-INVENTORY-TRACEABILITY-EXPORTS.md",
+        "docs/audit/420GROW-V2-11-AI-ASSISTANCE.md",
+        "docs/audit/420GROW-V2-12-ECOSYSTEM-INTEGRATIONS.md",
+        "docs/audit/420GROW-V2-13-DASHBOARD-GAP-REGISTER.md",
+        "docs/audit/420GROW-V2-16-SECURE-TESTNET-ACCEPTANCE.md",
+        "docs/audit/420GROW-V2-ROADMAP.md",
+        "docs/audit/420GROW-GROW-01-PRODUCT-DEFINITION.md"
+      ],
+      "policy": "Symmetric push/PR paths; static checks for canonical docs; no application test on evidence/CI-only changes; fail closed on unknown diff; manual full suite retained. Shared public SDK/event/location dependencies added.",
+      "pr_warning": "ResourceProtocol and Resource 8A8 have broad PR paths scripts/** and .github/workflows/**. They have no push triggers. Do not open PR without appropriate narrow integration gate."
+    }
   },
   "historical_evidence": [
     {
@@ -1969,7 +2049,7 @@
       "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
       "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
       "independent_receipt": "HTTP_404",
-      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+      "current_disposition": "RETAIN_RECORDED_HISTORICAL_PASS_ORIGINAL_RECEIPT_UNAVAILABLE_NO_CURRENT_QUALIFICATION_CREDIT"
     },
     {
       "workflow": "genesis-address-authority.yml",
@@ -1978,7 +2058,7 @@
       "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
       "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
       "independent_receipt": "HTTP_404",
-      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+      "current_disposition": "RETAIN_RECORDED_HISTORICAL_PASS_ORIGINAL_RECEIPT_UNAVAILABLE_NO_CURRENT_QUALIFICATION_CREDIT"
     },
     {
       "workflow": "qualification.yml",
@@ -1987,7 +2067,7 @@
       "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
       "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
       "independent_receipt": "HTTP_404",
-      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+      "current_disposition": "RETAIN_RECORDED_HISTORICAL_PASS_ORIGINAL_RECEIPT_UNAVAILABLE_NO_CURRENT_QUALIFICATION_CREDIT"
     },
     {
       "workflow": "docs-qualify.yml",
@@ -1996,7 +2076,7 @@
       "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
       "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
       "independent_receipt": "HTTP_404",
-      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+      "current_disposition": "RETAIN_RECORDED_HISTORICAL_PASS_ORIGINAL_RECEIPT_UNAVAILABLE_NO_CURRENT_QUALIFICATION_CREDIT"
     },
     {
       "workflow": "420grow-v2-fast.yml",
@@ -2005,7 +2085,7 @@
       "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
       "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
       "independent_receipt": "HTTP_404",
-      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+      "current_disposition": "RETAIN_RECORDED_HISTORICAL_PASS_ORIGINAL_RECEIPT_UNAVAILABLE_NO_CURRENT_QUALIFICATION_CREDIT"
     },
     {
       "workflow": "420grow-fast.yml",
@@ -2014,7 +2094,7 @@
       "record_source": "docs/audit/420GROW-V2-15-LEVEL-3-GATE-AND-RECONCILIATION.md",
       "candidate": "d949475124c6fa07f11ec47ac8b5604e99cbab56",
       "independent_receipt": "HTTP_404",
-      "current_disposition": "HISTORICAL_ONLY_PENDING_DEPENDENCY_EQUIVALENCE"
+      "current_disposition": "RETAIN_RECORDED_HISTORICAL_PASS_ORIGINAL_RECEIPT_UNAVAILABLE_NO_CURRENT_QUALIFICATION_CREDIT"
     }
   ],
   "shared_reverse_indexed_search": {

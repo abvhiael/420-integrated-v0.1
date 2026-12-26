@@ -128,6 +128,11 @@ func main(){
  }else if os.Getenv("SOCIAL420_CLASSIC_ROOMS")!=""&&os.Getenv("SOCIAL420_CLASSIC_ROOMS")!="disabled"{
   log.Fatal("Unrecognized BC-0.5 room activation mode")
  }
+ canastaMode:=os.Getenv("SOCIAL420_CANASTA_MODE")
+ if e=authorizeCanastaMode(canastaMode,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
+ if canastaMode=="restricted-acceptance"{
+  ctx,done:=context.WithTimeout(context.Background(),10*time.Second);if e=handler.EnableCanasta(ctx);e!=nil{done();log.Fatal("CA-05 schema/grants or room authority unavailable")};done()
+ }
  spadesMode:=os.Getenv("SOCIAL420_SPADES_MODE")
  if e=authorizeSpadesMode(spadesMode,os.Getenv("SOCIAL420_SPADES_RELEASE_AUTHORIZATION"),os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance",os.Getenv("SOCIAL420_CLASSIC_COMMUNICATIONS")=="restricted-acceptance",runtime.Version());e!=nil{log.Fatal(e)}
  spadesProduction:=spadesMode=="production"
@@ -346,6 +351,7 @@ func main(){
  server:=&http.Server{Addr:":"+port,Handler:mux,ReadHeaderTimeout:5*time.Second,
   ReadTimeout:10*time.Second,WriteTimeout:20*time.Second,IdleTimeout:30*time.Second,MaxHeaderBytes:16*1024}
  ctxServer,cancel:=signal.NotifyContext(context.Background(),syscall.SIGINT,syscall.SIGTERM);defer cancel()
+ if handler.Canasta!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Canasta.Sweep(ctx);e!=nil{log.Print("CA-05 work sweep unavailable")};done()}}}()}
  if handler.Spades!=nil{go func(){ticker:=time.NewTicker(500*time.Millisecond);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Spades.Sweep(ctx);e!=nil{spadesWorkerHealthy.Store(0);log.Print("SP-10 work sweep unavailable")}else{spadesWorkerHealthy.Store(time.Now().UnixNano())};done()}}}()}
  if handler.Mahjong!=nil{go func(){ticker:=time.NewTicker(time.Second);defer ticker.Stop();for{select{case <-ctxServer.Done():return;case <-ticker.C:ctx,done:=context.WithTimeout(ctxServer,8*time.Second);if e:=handler.Mahjong.Sweep(ctx);e!=nil{mahjongWorkerHealthy.Store(0);log.Print("MJ-10 work sweep unavailable")}else{mahjongWorkerHealthy.Store(time.Now().UnixNano())};done()}}}()}
  go func(){ticker:=time.NewTicker(time.Minute);defer ticker.Stop();for{

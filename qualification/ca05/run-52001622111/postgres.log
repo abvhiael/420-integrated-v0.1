@@ -1,0 +1,25 @@
+=== RUN   TestCA05AuthenticatedMatrix
+=== RUN   TestCA05AuthenticatedMatrix/2-seats
+    classic_canasta_integration_test.go:82: CA05 MATRIX PASS players=2 humans=1 hands=4 commands=434 human=211 computer=223 scores=[5790 5935] winners=[1]
+=== RUN   TestCA05AuthenticatedMatrix/3-seats
+    classic_canasta_integration_test.go:82: CA05 MATRIX PASS players=3 humans=2 hands=8 commands=619 human=407 computer=212 scores=[8400 7625 6890] winners=[0]
+=== RUN   TestCA05AuthenticatedMatrix/4-seats
+    classic_canasta_integration_test.go:82: CA05 MATRIX PASS players=4 humans=3 hands=5 commands=478 human=345 computer=133 scores=[3085 6220 3085 6220] winners=[1 3]
+--- PASS: TestCA05AuthenticatedMatrix (20.84s)
+    --- PASS: TestCA05AuthenticatedMatrix/2-seats (4.78s)
+    --- PASS: TestCA05AuthenticatedMatrix/3-seats (9.86s)
+    --- PASS: TestCA05AuthenticatedMatrix/4-seats (5.96s)
+=== RUN   TestCA05PrivateRoomConsent
+    classic_canasta_integration_test.go:119: CA05 PRIVATE ROOM CONSENT PASS
+--- PASS: TestCA05PrivateRoomConsent (0.08s)
+=== RUN   TestCA05PermissionDeadline
+    classic_canasta_integration_test.go:143: CA05 PERMISSION ACCEPTANCE TIMEOUT AND BETWEEN-HAND RECOVERY PASS
+--- PASS: TestCA05PermissionDeadline (0.17s)
+=== RUN   TestCA05ColdProcessRecovery
+    classic_canasta_integration_test.go:168: CA05 COLD PROCESS AND DATABASE RESTART PASS revision=6 capture
+--- PASS: TestCA05ColdProcessRecovery (0.72s)
+=== RUN   TestCA05RestrictedGrants
+    classic_canasta_integration_test.go:205: CA05 RESTRICTED GRANTS FAIL-CLOSED PASS
+--- PASS: TestCA05RestrictedGrants (0.05s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	21.856s

@@ -142,6 +142,9 @@ console.log('CA-03 bounded tabletop publication:',JSON.stringify({bytes:ca03Byte
 const ca04Caps=new Map([['core/canasta-ai.js',24*1024],['core/canasta-ai-authority.js',12*1024]]);
 let ca04Bytes=0;for(const [name,cap] of ca04Caps){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap||!(await readFile(f.path)).equals(await readFile(resolve(root,'..',name))))throw Error('CA-04 published AI identity/budget '+name);caFiles.add(name);caBytes+=f.size;ca04Bytes+=f.size;}
 console.log('CA-04 bounded AI publication:',JSON.stringify({bytes:ca04Bytes,limit:36*1024,files:ca04Caps.size,identity:true}));
+const ca05Caps=new Map([['core/canasta-online.js',32*1024],['core/canasta-online.css',4*1024],['core/canasta-online.html',4*1024]]);
+let ca05Bytes=0;for(const [name,cap] of ca05Caps){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap||!(await readFile(f.path)).equals(await readFile(resolve(root,'..',name))))throw Error('CA-05 published multiplayer identity/budget '+name);caFiles.add(name);caBytes+=f.size;ca05Bytes+=f.size;}
+console.log('CA-05 bounded multiplayer publication:',JSON.stringify({bytes:ca05Bytes,limit:40*1024,files:ca05Caps.size,identity:true}));
 const caShared=files.find(x=>normalize(x.path)==='core/games-ui.js');if(!caShared||caShared.size<=163)throw Error('CA-01 shared module budget');caShared.size-=163;
 const ptModule=files.find(f=>normalize(f.path)==='core/potopoly-art.js');
 if(!ptModule||ptModule.size<1||ptModule.size>16*1024||!(await readFile(ptModule.path)).equals(await readFile(resolve(root,'../core/potopoly-art.js'))))throw Error('PT-01 independent artwork module budget or identity');

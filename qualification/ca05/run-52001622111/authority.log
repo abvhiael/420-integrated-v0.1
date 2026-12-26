@@ -1,0 +1,4 @@
+=== RUN   TestCA05CommandAndProjectionBoundary
+--- PASS: TestCA05CommandAndProjectionBoundary (0.01s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	0.010s

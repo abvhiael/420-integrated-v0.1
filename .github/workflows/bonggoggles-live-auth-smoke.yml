@@ -2,6 +2,8 @@ name: BongGoggles live 420ID sign-in smoke
 on:
   workflow_dispatch:
   push:
+    # Restricted-acceptance branches do not deploy the live service; their authenticated tests are local.
+    branches-ignore: ['implementation/ca-05-integration']
     paths:
       - .github/workflows/bonggoggles-live-auth-smoke.yml
       - services/bong-goggles-account-social/bridge.go

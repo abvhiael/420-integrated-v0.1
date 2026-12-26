@@ -1,0 +1,11 @@
+{
+  "archive-validation-errors.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "archives.json": "220f8d6e56bff6033fbf69ba649c96b9e9caa8a633237612b780194a30fbc2f6",
+  "contract-replacement.log": "6277d9989e3c35ac7c197f566c55e587aeb1c89ab12e9c91b6a48754d46537ec",
+  "evidence-plan.log": "87709a9f4ff7c2a7ed88ec7021e8f912009788c605948fa03fbf0effaa59acb7",
+  "historical-assertions.json": "35e6959b53def0b6cd3b5fb9a0782062ab0c7aceb0d676c17de1dbccdc6ec898",
+  "lockfiles.sha256": "5ebc8df344054a8d6886f15b3a2ba61feabd2cc685f33bf1bf17231616d0c64b",
+  "qualification-plan.json": "c805fcab037298decc5bc6992a6435d448ba7e9ff6d0ee7659bc31321b1f067e",
+  "qualified-candidate.txt": "2ec32074495ff50f35f9ee3d4e223992400a2e6e914f18f3c07e3497ad7e6357",
+  "sol-InvoiceRegistry420Fuzz.t.log": "9c7f9e5fe2af9b354877ab6c2ad8072a5b77204b8b6a694e8c3ea4c2a1ad05e1"
+}

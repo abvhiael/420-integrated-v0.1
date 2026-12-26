@@ -44,7 +44,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  hsm-r15-scope:
+    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r15-unified-qualification') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R15:'))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hsm-r15-closeout-scope.yml
   qualify:
+    if: always() && !cancelled() && (needs.hsm-r15-scope.result == 'skipped' || (needs.hsm-r15-scope.result == 'success' && needs.hsm-r15-scope.outputs.isolated != 'true')) && ((true))
+    needs: [hsm-r15-scope]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:

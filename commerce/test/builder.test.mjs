@@ -20,7 +20,7 @@ test('schema-1 published stores backfill releases atomically and retain released
   const {DatabaseSync}=await import('node:sqlite'),{readFileSync,mkdtempSync,rmSync}=await import('node:fs'),{tmpdir}=await import('node:os'),{join}=await import('node:path'),{Database}=await import('../src/database.mjs');
   const dir=mkdtempSync(join(tmpdir(),'commerce-migration-')),file=join(dir,'old.sqlite');t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const old=new DatabaseSync(file);old.exec(readFileSync(new URL('../sql/001-commerce.sql',import.meta.url),'utf8'));old.prepare("INSERT INTO stores VALUES(?,?,?,'existing','published',0,0,2)").run('a'.repeat(64),b32(1),seller.address.toLowerCase());old.prepare("INSERT INTO store_branding VALUES(?,NULL,NULL,'light','Existing public description',3)").run('a'.repeat(64));old.close();
-  const db=new Database(file);assert.equal(db.get('SELECT MAX(version) AS version FROM migrations').version,8);assert.equal(JSON.parse(db.get('SELECT branding FROM store_releases').branding).public_description,'Existing public description');db.close();const reopened=new Database(file);assert.equal(reopened.all('SELECT * FROM store_releases').length,1);reopened.close();
+  const db=new Database(file);assert.deepEqual(db.all('SELECT version FROM migrations ORDER BY version').map(row=>row.version),[1,2,3,4,5,6,7,8,9,10]);assert.equal(JSON.parse(db.get('SELECT branding FROM store_releases').branding).public_description,'Existing public description');db.close();const reopened=new Database(file);assert.equal(reopened.all('SELECT * FROM store_releases').length,1);reopened.close();
 });
 
 test('catalogue delegates never receive unrelated draft sections or unpublish live catalogue',async t=>{

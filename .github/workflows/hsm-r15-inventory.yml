@@ -1,0 +1,29 @@
+name: HSM-R15 complete legacy archive metadata reconciliation
+on:
+  push:
+    branches: ['implementation/hsm-r15-unified-qualification']
+    paths: ['.github/workflows/hsm-r15-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  evidence-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify all R02-R14 archive layouts, metadata and replacement plan
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r15
+          git rev-parse HEAD > artifacts/hsm-r15/qualified-candidate.txt
+          python3 -m py_compile scripts/commerce/qualify-hsm-r15-evidence.py
+          python3 scripts/commerce/qualify-hsm-r15-evidence.py plan 2>&1 | tee artifacts/hsm-r15/evidence-plan.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r15-evidence-preflight-${{ github.sha }}
+          path: artifacts/hsm-r15
+          if-no-files-found: error

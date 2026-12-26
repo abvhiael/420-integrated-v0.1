@@ -1,0 +1,456 @@
+{
+  "base": "0b3803a73eb67e8cc1eadffe29426e7c311f2585",
+  "changed": [
+    ".github/workflows/hsm-r15-archive.yml",
+    ".github/workflows/hsm-r15-closeout-scope.yml",
+    ".github/workflows/hsm-r15-corrective.yml",
+    ".github/workflows/hsm-r15-indexer-dependency-fix.yml",
+    ".github/workflows/hsm-r15-inventory.yml",
+    ".github/workflows/hsm-r15-node-corrective.yml",
+    ".github/workflows/hsm-r15-qualification.yml",
+    "420-indexer/package-lock.json",
+    "commerce/deploy/README.md",
+    "commerce/deploy/validate-web-manifest.mjs",
+    "commerce/deploy/verify-manifest-pair.mjs",
+    "commerce/qualification/hsm-r15-ci-impact.py",
+    "commerce/test/builder.test.mjs",
+    "commerce/test/hsm-r05-refund.test.mjs",
+    "commerce/test/hsm-r15-capacity.test.mjs",
+    "commerce/test/hsm-r15-manifest.test.mjs",
+    "commerce/web/test/browser-r08.mjs",
+    "commerce/web/test/browser-r09.mjs",
+    "commerce/web/test/browser.mjs",
+    "commerce/web/test/r15-proxy-fixture.mjs",
+    "docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md",
+    "docs/commerce/HSM-ACCEPTANCE.json",
+    "docs/commerce/HSM-R15-QUALIFICATION.md",
+    "qualification/hsm-r15/01-original/artifacts.json",
+    "qualification/hsm-r15/01-original/job.log",
+    "qualification/hsm-r15/01-original/jobs.json",
+    "qualification/hsm-r15/01-original/member-sha256.json",
+    "qualification/hsm-r15/01-original/original.zip",
+    "qualification/hsm-r15/01-original/run.json",
+    "qualification/hsm-r15/02-legacy-correction/artifacts.json",
+    "qualification/hsm-r15/02-legacy-correction/job.log",
+    "qualification/hsm-r15/02-legacy-correction/jobs.json",
+    "qualification/hsm-r15/02-legacy-correction/member-sha256.json",
+    "qualification/hsm-r15/02-legacy-correction/original.zip",
+    "qualification/hsm-r15/02-legacy-correction/run.json",
+    "qualification/hsm-r15/03-inventory/artifacts.json",
+    "qualification/hsm-r15/03-inventory/job.log",
+    "qualification/hsm-r15/03-inventory/jobs.json",
+    "qualification/hsm-r15/03-inventory/member-sha256.json",
+    "qualification/hsm-r15/03-inventory/original.zip",
+    "qualification/hsm-r15/03-inventory/run.json",
+    "qualification/hsm-r15/04-fuzz-matcher/artifacts.json",
+    "qualification/hsm-r15/04-fuzz-matcher/job.log",
+    "qualification/hsm-r15/04-fuzz-matcher/jobs.json",
+    "qualification/hsm-r15/04-fuzz-matcher/member-sha256.json",
+    "qualification/hsm-r15/04-fuzz-matcher/original.zip",
+    "qualification/hsm-r15/04-fuzz-matcher/run.json",
+    "qualification/hsm-r15/05-foundry/artifacts.json",
+    "qualification/hsm-r15/05-foundry/job.log",
+    "qualification/hsm-r15/05-foundry/jobs.json",
+    "qualification/hsm-r15/05-foundry/member-sha256.json",
+    "qualification/hsm-r15/05-foundry/original.zip",
+    "qualification/hsm-r15/05-foundry/run.json",
+    "qualification/hsm-r15/06-abi-parser/artifacts.json",
+    "qualification/hsm-r15/06-abi-parser/job.log",
+    "qualification/hsm-r15/06-abi-parser/jobs.json",
+    "qualification/hsm-r15/06-abi-parser/member-sha256.json",
+    "qualification/hsm-r15/06-abi-parser/original.zip",
+    "qualification/hsm-r15/06-abi-parser/run.json",
+    "qualification/hsm-r15/07-abi-import/artifacts.json",
+    "qualification/hsm-r15/07-abi-import/job.log",
+    "qualification/hsm-r15/07-abi-import/jobs.json",
+    "qualification/hsm-r15/07-abi-import/member-sha256.json",
+    "qualification/hsm-r15/07-abi-import/original.zip",
+    "qualification/hsm-r15/07-abi-import/run.json",
+    "qualification/hsm-r15/08-builder/artifacts.json",
+    "qualification/hsm-r15/08-builder/job.log",
+    "qualification/hsm-r15/08-builder/jobs.json",
+    "qualification/hsm-r15/08-builder/member-sha256.json",
+    "qualification/hsm-r15/08-builder/original.zip",
+    "qualification/hsm-r15/08-builder/run.json",
+    "qualification/hsm-r15/09-copy-failure/artifacts.json",
+    "qualification/hsm-r15/09-copy-failure/job.log",
+    "qualification/hsm-r15/09-copy-failure/jobs.json",
+    "qualification/hsm-r15/09-copy-failure/member-sha256.json",
+    "qualification/hsm-r15/09-copy-failure/run.json",
+    "qualification/hsm-r15/10-refund/artifacts.json",
+    "qualification/hsm-r15/10-refund/job.log",
+    "qualification/hsm-r15/10-refund/jobs.json",
+    "qualification/hsm-r15/10-refund/member-sha256.json",
+    "qualification/hsm-r15/10-refund/original.zip",
+    "qualification/hsm-r15/10-refund/run.json",
+    "qualification/hsm-r15/11-node-browser/artifacts.json",
+    "qualification/hsm-r15/11-node-browser/job.log",
+    "qualification/hsm-r15/11-node-browser/jobs.json",
+    "qualification/hsm-r15/11-node-browser/member-sha256.json",
+    "qualification/hsm-r15/11-node-browser/original.zip",
+    "qualification/hsm-r15/11-node-browser/run.json",
+    "qualification/hsm-r15/12-indexer-remediation/artifacts.json",
+    "qualification/hsm-r15/12-indexer-remediation/job.log",
+    "qualification/hsm-r15/12-indexer-remediation/jobs.json",
+    "qualification/hsm-r15/12-indexer-remediation/member-sha256.json",
+    "qualification/hsm-r15/12-indexer-remediation/original.zip",
+    "qualification/hsm-r15/12-indexer-remediation/run.json",
+    "qualification/hsm-r15/CI-ACCOUNTABILITY.json",
+    "qualification/hsm-r15/FINAL-RECONCILIATION.json",
+    "qualification/hsm-r15/HSM-AUD-015.json",
+    "qualification/hsm-r15/SHA256SUMS",
+    "qualification/hsm-r15/ci-impact.json",
+    "scripts/commerce/archive-hsm-r15.py",
+    "scripts/commerce/build-hsm-r15-service-abi.py",
+    "scripts/commerce/hsm-r15-archive-spec.json",
+    "scripts/commerce/hsm-r15-scope-owners.json",
+    "scripts/commerce/qualify-hsm-r15-evidence.py",
+    "scripts/commerce/verify-hsm-r15-archive.py",
+    "scripts/commerce/verify-hsm-r15-closeout.py"
+  ],
+  "matching": [
+    {
+      "path": ".github/workflows/420appstore-audit.yml",
+      "name": "420AppStore Audit Qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "exact-head"
+      ]
+    },
+    {
+      "path": ".github/workflows/420attention-audit-7.yml",
+      "name": "420Attention AUDIT-7 Qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "service-level-1",
+        "app-integration-level-2"
+      ]
+    },
+    {
+      "path": ".github/workflows/420indexer.yml",
+      "name": "420Indexer",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "hsm-r02-scope",
+        "content-scope",
+        "scope",
+        "qualify",
+        "stake-recovery",
+        "stake-accounting"
+      ]
+    },
+    {
+      "path": ".github/workflows/420search-audit.yml",
+      "name": "420Search audit qualification",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/analytics-audit.yml",
+      "name": "420Analytics Audit Qualification",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-builder.yml",
+      "name": "Commerce merchant builder fast qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-security-readiness.yml",
+      "name": "Commerce security review readiness",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "hsm-r02-scope",
+        "scope",
+        "repository-readiness"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-service.yml",
+      "name": "Commerce service fast qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/devcomp-indexer-receipts.yml",
+      "name": "DEVCOMP Indexer receipt qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "receipt-recovery"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-pages.yml",
+      "name": "420Docs Pages",
+      "events": [
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "build",
+        "deploy"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-qualify.yml",
+      "name": "420Docs Qualification",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/explorer-exp-1-9.yml",
+      "name": "EXP-1.9 CI Qualification Automation",
+      "events": [
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/governance-rec-5.yml",
+      "name": "420Governance GOV-REC-5 Wallet and Ecosystem Requalification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "ecosystem"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r15-archive.yml",
+      "name": "HSM-R15 corrective evidence-only archival and independent readback",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "archive"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r15-corrective.yml",
+      "name": "HSM-R15 corrective evidence planning and outstanding unified qualification",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "unified"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r15-indexer-dependency-fix.yml",
+      "name": "HSM-R15 Indexer dependency remediation and scoped requalification",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "fix"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r15-inventory.yml",
+      "name": "HSM-R15 complete legacy archive metadata reconciliation",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "evidence-preflight"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r15-node-corrective.yml",
+      "name": "HSM-R15 corrective Commerce and browser qualification",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "corrective"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r15-qualification.yml",
+      "name": "HSM-R15 unified exact-source pre-testnet qualification",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "unified"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-8a2-indexer.yml",
+      "name": "Resource 8A2 Indexer durable qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "content-scope",
+        "resource-postgres"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "custody",
+        "runtime"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-protocol-audit.yml",
+      "name": "420ResourceProtocol Audit Qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "resource-contract-core",
+        "resource-storage",
+        "resource-runtime-sdk",
+        "resource-security"
+      ]
+    },
+    {
+      "path": ".github/workflows/treasury-rec7-qualification.yml",
+      "name": "Treasury REC-7 qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify",
+        "runtime"
+      ]
+    }
+  ],
+  "limitations": "Conservative static matching; job conditions, reusable jobs, external checks and branch protection assessed before PR creation."
+}

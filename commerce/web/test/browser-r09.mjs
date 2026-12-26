@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {startProxy,buildApproved,responsive} from './r15-proxy-fixture.mjs';
+let edge;
 import {createServer} from 'node:http';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -24,7 +26,7 @@ f.db.run('INSERT INTO catalogue_projection VALUES(?,?,?,?,?)',b32(2),JSON.string
 const temp=mkdtempSync(join(tmpdir(),'com4-browser-r09-'));
 let api,browser,account=buyer,errors=[],broadcasts=[],walletCalls=0,attempt=null,order=null,invoice=null,payment=null;
 const server=createServer((req,res)=>{
- if(req.url.startsWith('/v1/'))return api.listeners('request')[0](req,res);
+ if(req.url.startsWith('/v1/'))return edge?edge.serve(req,res):api.listeners('request')[0](req,res);
  const path=req.url==='/'?'index.html':req.url.slice(1);
  if(!['index.html','public.html','public.js','public.css','operations.html','operations.js','high_street_logo.png'].includes(path)){res.writeHead(404);res.end();return;}
  res.writeHead(200,{'Content-Type':path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.png')?'image/png':'text/html','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"});
@@ -33,12 +35,13 @@ const server=createServer((req,res)=>{
 try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  api=commerceServer(f.service,new RequestAuth(f.db,{origin,chainId:'420',now:f.now}),{origin,now:f.now,rateLimit:10000});
+  if(process.env.HSM_R15_PROXY==='1')edge=await startProxy(api,f.projection,origin);
  for(const [i,name] of ['PaymentRouter420','CanonicalPayQuote420','SettlementRouter420'].entries())wf.config.contracts[name]={address:address(80+i),verified:true,version:'1',versionResult:canonicalVersionResult(name),codeHash:keccak256('0x6000'),componentId:keccak256(toUtf8Bytes(payComponentPreimages[name])),registryVersion:[1,0,0]};
  const config={...wf.config,origin,apiUrl:origin+'/',nativePayment:{approved:true,native420AcceptedAssetsHash:assetHash}};
  f.source.intent=(method,args)=>({chainId:'420',target:config.contracts.OrderRegistry420.address,method,args,requiresWalletAuthorization:true,canonicalAuthority:false});
  f.source.transaction=(contract,method,args)=>({contract,method,args,chainId:'420',target:config.contracts[contract].address,data:new Interface(ABIS[contract]).encodeFunctionData(method,args),canonicalAuthority:false,requiresWalletAuthorization:true});
  const manifest=join(temp,'manifest.json');writeFileSync(manifest,JSON.stringify(config));
- execFileSync(process.execPath,['scripts/build.mjs'],{cwd:new URL('..',import.meta.url),env:{...process.env,COMMERCE_WEB_TEST_OUTPUT:join(temp,'site'),COMMERCE_WEB_MANIFEST:manifest,COMMERCE_WEB_MANIFEST_SHA256:createHash('sha256').update(readFileSync(manifest)).digest('hex')},stdio:'inherit'});
+ execFileSync(process.execPath,['scripts/build.mjs'],{cwd:new URL('..',import.meta.url),env:{...(edge?buildApproved(manifest,origin):process.env),COMMERCE_WEB_TEST_OUTPUT:join(temp,'site'),COMMERCE_WEB_MANIFEST:manifest,COMMERCE_WEB_MANIFEST_SHA256:createHash('sha256').update(readFileSync(manifest)).digest('hex')},stdio:'inherit'});
  browser=await chromium.launch({headless:true,...process.env.COMMERCE_CHROMIUM_PATH?{executablePath:process.env.COMMERCE_CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage']}:{}});const context=await browser.newContext({viewport:{width:1280,height:900}}),page=await context.newPage();
  page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
  const registry=new Interface(['function component(bytes32) view returns(tuple(bytes32 componentId,address implementation,bytes32 runtimeCodeHash,tuple(uint16 major,uint16 minor,uint16 patch) version,uint8 lifecycle))','function isActive(bytes32) view returns(bool)']);
@@ -124,6 +127,8 @@ try{
  await sellerLoad();await page.getByRole('button',{name:'View private delivery details'}).click();await page.getByText('Delivery address: Private delivery').waitFor();
  account=attacker;await page.evaluate(()=>window.emitWallet('accountsChanged'));assert.equal(await page.locator('#orders li').count(),0);assert.equal(await page.getByText('Delivery address: Private delivery').count(),0);
  assert.deepEqual(errors,[]);await sellerLoad();await page.setViewportSize({width:320,height:740});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);assert.deepEqual((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations,[]);
+ if(edge)await responsive(page,'merchant operations');
  console.log('PASS HSM-R09 merchant Wallet isolation and responsive accessibility');
  console.log('HSM-R09 Chromium merchant/customer lifecycle: 3 PASS, 0 failed, 0 skipped; actual HTTP/SQLite/SDK and mocked Wallet/RPC; no live settlement claim');
-}finally{if(browser)await browser.close();await new Promise(r=>server.close(r));f.close();rmSync(temp,{recursive:true,force:true});}
+  if(edge){assert.ok(edge.requests()>0);console.log('PASS HSM-R15 real authenticated Pages proxy hop');}
+}finally{if(browser)await browser.close();await new Promise(r=>server.close(r));if(edge)await edge.close();f.close();rmSync(temp,{recursive:true,force:true});}

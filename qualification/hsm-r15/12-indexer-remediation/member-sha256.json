@@ -1,0 +1,7 @@
+{
+  "dependencies-indexer.json": "0b121d2d3d8406a79c86ebf4040b32d9921edf7f53085e76d91bb6eb44bfadff",
+  "indexer-lockfile.sha256": "0169cf5bd6da1dd9470419d9191489be96fa52a4fa9f97e13e41a0138fa326af",
+  "indexer-package-lock.readback.json": "cc8171964d9771058ec03e58295246e39795a1ebc345bb481115bf15a8863c36",
+  "indexer-tests.log": "a89916c0aeafe4d388ebb66094b6b10f740d822cbf78c44dc74fc58f92b5c589",
+  "resolved-dependencies.txt": "65ba9d3783df4d7b48753d4bfbd5c7e3fb4028b23be4a08e2083153ad7fff8e8"
+}

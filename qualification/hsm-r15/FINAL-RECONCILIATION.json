@@ -1,0 +1,24 @@
+{
+  "browser": 29,
+  "candidate": "51c2b6a69523179495f4d602facc576b04caf59b",
+  "compiled_abi": 1,
+  "dependency_findings": 0,
+  "foundry_candidate": "503d2156640ea90e105f97185c99a891fd527e58",
+  "indexer_requalification": 77,
+  "lockfile_sha256": {
+    "420-indexer/package-lock.json": "cc8171964d9771058ec03e58295246e39795a1ebc345bb481115bf15a8863c36",
+    "commerce/package-lock.json": "de47ff7f9436762f2c397cbb98dffb4e59c8a748feb9c16cddb6fa986af78ec0",
+    "commerce/web/package-lock.json": "b576b4e41851eef1693e925b7f0d2a089d5c79116d873671f129fbf63fdbc446",
+    "packages/420-sdk/package-lock.json": "85d60ce8ebc68b2a96ccfb426e1c08684d0c1e99e370d79fa81e901b30c4b020"
+  },
+  "node": 224,
+  "node_browser_candidate": "31e0cde0d28ab086ab4b3df9dc0f27964b734cdf",
+  "prior_checksums": 434,
+  "prior_milestones": 13,
+  "prior_zip_count": 65,
+  "replaced_historical": 18,
+  "retained_historical": 30,
+  "secret_findings": 0,
+  "solidity": 62,
+  "unresolved_historical": 0
+}

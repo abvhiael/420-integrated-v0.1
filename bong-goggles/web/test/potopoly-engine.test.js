@@ -114,6 +114,6 @@ function policy(t,rng){
 test('PT-03.14 deterministic full-match core replay and invariant coverage',()=>{
  const outcomes=[];
  for(const [n,seed] of [[2,17],[4,197],[6,613]]){const t=scenario('match-'+n,n),rng=random(seed);let i=0;for(;i<5000&&t.s.phase!=='complete';i++)policy(t,rng);const done=t.s.phase==='complete';if(done)counts.completedMatches++;outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});}
- assert.ok(counts.completedMatches>=1,'no completed core match');console.log(JSON.stringify({outcomes,...counts}));
+ assert.equal(counts.completedMatches,3,'all three core matches must complete');console.log(JSON.stringify({outcomes,...counts}));
 });
 test.after(()=>{if(process.env.PT03_TRACE)writeFileSync(process.env.PT03_TRACE,trace.map(x=>JSON.stringify(x)).join('\n')+'\n');if(process.env.PT03_SUMMARY)writeFileSync(process.env.PT03_SUMMARY,JSON.stringify(counts,null,2)+'\n');});

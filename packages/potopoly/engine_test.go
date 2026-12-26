@@ -35,7 +35,7 @@ func TestJSGoParity(t *testing.T){
   if r.Error!=""{rejected++;if e==nil||e.Error()!=r.Error||digestState(t,n)!=before{t.Fatalf("%s seq %d expected rejection %s got %v",name,s.Seq,r.Error,e)}}else{accepted++;if e!=nil{t.Fatalf("%s seq %d %s rejected: %v",name,s.Seq,r.Command.Kind,e)};if err:=Validate(n);err!=nil{t.Fatalf("%s seq %d invalid result: %v",name,n.Seq,err)};if n.Phase=="complete"&&s.Phase!="complete"&&len(name)>=6&&name[:6]=="match-"{completed++};s=n}
   if got:=digestState(t,n);got!=r.Digest{t.Fatalf("%s seq %d %s mismatch: got %s expected %s",name,n.Seq,r.Command.Kind,got,r.Digest)}
  }
- if e:=sc.Err();e!=nil{t.Fatal(e)};if accepted<100||rejected<10||scenarios<20||completed<1{t.Fatalf("insufficient parity %d %d %d %d",accepted,rejected,scenarios,completed)}
+ if e:=sc.Err();e!=nil{t.Fatal(e)};if accepted<100||rejected<10||scenarios<20||completed!=3{t.Fatalf("insufficient parity %d %d %d %d",accepted,rejected,scenarios,completed)}
  summary:=map[string]any{"status":"PASS","accepted":accepted,"rejected":rejected,"scenarios":scenarios,"completedMatches":completed};t.Logf("%+v",summary)
  if p:=os.Getenv("PT03_GO_SUMMARY");p!=""{b,_:=json.MarshalIndent(summary,"","  ");if e:=os.WriteFile(p,append(b,'\n'),0644);e!=nil{t.Fatal(e)}}
 }

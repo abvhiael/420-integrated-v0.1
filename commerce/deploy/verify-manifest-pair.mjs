@@ -12,4 +12,9 @@ const names=Object.keys(a.contracts).sort();
 if(JSON.stringify(names)!==JSON.stringify(Object.keys(b.contracts).sort()))throw Error('binding inventory mismatch');
 for(const name of names)binding(a.contracts[name],b.contracts[name]);
 if(JSON.stringify(a.arbitration??null)!==JSON.stringify(b.arbitration??null))throw Error('arbitration binding mismatch');
+if(JSON.stringify(a.nativePayment??null)!==JSON.stringify(b.nativePayment??null))throw Error('native payment policy mismatch');
+if(Object.hasOwn(b,'nativePayment')){
+ const p=b.nativePayment;
+ if(!p||Object.keys(p).sort().join(',')!=='approved,native420AcceptedAssetsHash'||p.approved!==true||!/^0x[0-9a-f]{64}$/.test(p.native420AcceptedAssetsHash)||/^0x0{64}$/.test(p.native420AcceptedAssetsHash)||!['PaymentRouter420','CanonicalPayQuote420','SettlementRouter420'].every(name=>b.contracts?.[name]?.verified===true))throw Error('unapproved native payment policy');
+}
 console.log('Approved backend/public manifest pair agrees; no live authority assertion');

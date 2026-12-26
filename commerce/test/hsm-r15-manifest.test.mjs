@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {fixture} from '../web/test/fixture.mjs';
+import {canonicalVersionResult,payComponentPreimages} from '../src/authority-spec.mjs';
+import {keccak256,toUtf8Bytes} from 'ethers';
+import {address,b32} from './fixtures.mjs';
+test('HSM-R15 approved native payment policy survives public manifest validation and pair reconciliation, rejects mismatches and embedded credentials',t=>{
+ const d=mkdtempSync(join(tmpdir(),'hsm-r15-manifest-'));t.after(()=>rmSync(d,{recursive:true,force:true}));
+ const config=fixture().config;
+ for(const [i,name] of ['PaymentRouter420','CanonicalPayQuote420','SettlementRouter420'].entries())config.contracts[name]={address:address(80+i),verified:true,version:'1',versionResult:canonicalVersionResult(name),codeHash:keccak256('0x6000'),componentId:keccak256(toUtf8Bytes(payComponentPreimages[name])),registryVersion:[1,0,0]};
+ config.nativePayment={approved:true,native420AcceptedAssetsHash:b32(903)};
+ const a=join(d,'backend.json'),b=join(d,'public.json');
+ const invoke=(backend,web,script)=>{
+  const x=JSON.stringify(backend),y=JSON.stringify(web);writeFileSync(a,x);writeFileSync(b,y);
+  const sha=x=>createHash('sha256').update(x).digest('hex');
+  return spawnSync(process.execPath,[new URL('../deploy/'+script,import.meta.url).pathname,...script.startsWith('verify')?[a,b]:[]],{env:{...process.env,COMMERCE_DEPLOYMENT_ENV:'local',COMMERCE_EXPECTED_CHAIN_ID:'420',COMMERCE_PUBLIC_ORIGIN:config.origin,COMMERCE_MANIFEST_SHA256:sha(x),COMMERCE_WEB_MANIFEST:b,COMMERCE_WEB_MANIFEST_SHA256:sha(y)},encoding:'utf8'});
+ };
+ const backend={...config,rpcUrl:'http://127.0.0.1:9001',indexerUrl:'http://127.0.0.1:9002'};
+ assert.equal(invoke(backend,config,'validate-web-manifest.mjs').status,0);
+ assert.equal(invoke(backend,config,'verify-manifest-pair.mjs').status,0);
+ for(const policy of [{approved:false,native420AcceptedAssetsHash:b32(903)},{approved:true,native420AcceptedAssetsHash:b32(0)},{...config.nativePayment,secret:'synthetic'},{...config.nativePayment,extra:true}])assert.notEqual(invoke(backend,{...config,nativePayment:policy},'validate-web-manifest.mjs').status,0);
+ assert.notEqual(invoke(backend,{...config,nativePayment:{approved:true,native420AcceptedAssetsHash:b32(904)}},'verify-manifest-pair.mjs').status,0);
+ const graph=structuredClone(config);delete graph.contracts.PaymentRouter420;
+ assert.notEqual(invoke(backend,graph,'validate-web-manifest.mjs').status,0);
+});

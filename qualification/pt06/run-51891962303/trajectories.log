@@ -1,0 +1,35 @@
+TAP version 13
+# {"trajectories":3600,"frames":738000,"impactEvents":28849,"uniqueStarts":3600,"faceMismatches":0,"escaped":0,"overlaps":0,"unsettled":0}
+# Subtest: all face textures and opposite faces are correct
+ok 1 - all face textures and opposite faces are correct
+  ---
+  duration_ms: 2.634873
+  type: 'test'
+  ...
+# Subtest: 3600 physical trajectories: exact committed faces, bounded motion, no overlap, finite settle
+ok 2 - 3600 physical trajectories: exact committed faces, bounded motion, no overlap, finite settle
+  ---
+  duration_ms: 2627.622086
+  type: 'test'
+  ...
+# Subtest: reject malformed commitments and snapshot the result
+ok 3 - reject malformed commitments and snapshot the result
+  ---
+  duration_ms: 0.251786
+  type: 'test'
+  ...
+# Subtest: presenter completes reduced motion, duplicate, supersession and cancellation
+ok 4 - presenter completes reduced motion, duplicate, supersession and cancellation
+  ---
+  duration_ms: 3.961753
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2683.462148

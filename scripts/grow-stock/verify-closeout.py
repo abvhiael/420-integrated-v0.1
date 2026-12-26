@@ -87,7 +87,8 @@ def main():
             expected=prior.replace("grow-r07-scope","grow-r08-scope").replace("420grow-r07-closeout-scope.yml","420grow-r08-closeout-scope.yml",1).replace(old_gate,new_gate,1)
             restored=expected.replace(new_gate,old_gate,1).replace("420grow-r08-closeout-scope.yml","420grow-r07-closeout-scope.yml",1).replace("grow-r08-scope","grow-r07-scope")
             require(restored==prior,"historical scheduler transformation not reversible")
-            n=len(re.findall(r"^  [\\w-]+:\\n",prior.split("\\njobs:\\n")[1],re.M))-1
+            lines=prior.splitlines()
+            n=sum(line.startswith("  ") and not line.startswith("   ") and line.endswith(":") for line in lines[lines.index("jobs:")+1:])-1
         else:
             expected,n=transform(prior)
         require(raw("show",head+":"+p).decode()==expected,"scheduler-only transform mismatch: "+p)

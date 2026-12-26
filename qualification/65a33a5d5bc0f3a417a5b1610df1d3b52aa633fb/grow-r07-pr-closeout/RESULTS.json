@@ -1,0 +1,14 @@
+{
+  "pr": 1840,
+  "head": "65a33a5d5bc0f3a417a5b1610df1d3b52aa633fb",
+  "base": "c9ac8d6671537c9aad1a38f7d488d571978e5b91",
+  "scope_jobs_passed": 8,
+  "existing_jobs_skipped": 133,
+  "qualified_source": "6a684fda5491444da2887d5eeba5c127d6141d14",
+  "qualification_manifest_entries": 36,
+  "unrelated_application_workflows_executed": 0,
+  "successful_application_suites_repeated": 0,
+  "release": "NO_GO",
+  "real_hardware": "NOT_EXECUTED",
+  "actuation": "PROHIBITED"
+}

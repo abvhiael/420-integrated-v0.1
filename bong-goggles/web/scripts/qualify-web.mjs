@@ -134,6 +134,10 @@ const ca02Engine=files.find(x=>normalize(x.path)===ca02EnginePath);
 if(!ca02Engine||ca02Engine.size<1||ca02Engine.size>32*1024||!(await readFile(ca02Engine.path)).equals(await readFile(resolve(root,'..',ca02EnginePath))))throw Error('CA-02 published engine identity/budget');
 caFiles.add(ca02EnginePath);caBytes+=ca02Engine.size;
 console.log('CA-02 bounded engine publication:',JSON.stringify({bytes:ca02Engine.size,limit:32*1024,identity:true}));
+// CA-03 independent local-tabletop publication budget; prior application allocations unchanged.
+const ca03Caps=new Map([['core/canasta-local.js',16*1024],['core/canasta-table.js',40*1024],['core/canasta-table.css',16*1024],['core/canasta-table.html',8*1024]]);
+let ca03Bytes=0;for(const [name,cap] of ca03Caps){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap||!(await readFile(f.path)).equals(await readFile(resolve(root,'..',name))))throw Error('CA-03 published tabletop identity/budget '+name);caFiles.add(name);caBytes+=f.size;ca03Bytes+=f.size;}
+console.log('CA-03 bounded tabletop publication:',JSON.stringify({bytes:ca03Bytes,limit:80*1024,files:ca03Caps.size,identity:true}));
 const caShared=files.find(x=>normalize(x.path)==='core/games-ui.js');if(!caShared||caShared.size<=163)throw Error('CA-01 shared module budget');caShared.size-=163;
 const ptModule=files.find(f=>normalize(f.path)==='core/potopoly-art.js');
 if(!ptModule||ptModule.size<1||ptModule.size>16*1024||!(await readFile(ptModule.path)).equals(await readFile(resolve(root,'../core/potopoly-art.js'))))throw Error('PT-01 independent artwork module budget or identity');

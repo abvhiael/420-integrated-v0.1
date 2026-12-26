@@ -19,7 +19,9 @@ CREATE POLICY tenant_scoped ON grow_private.dashboard_account_bindings
 ALTER TABLE grow_private.dashboard_sessions ADD COLUMN account_subject uuid;
 ALTER TABLE grow_private.dashboard_sessions ADD COLUMN account_session_hash bytea CHECK(octet_length(account_session_hash)=32);
 -- Invalidate pre-R03 cookies; no automatic conversion from certificate-only sessions.
+ALTER TABLE grow_private.dashboard_sessions NO FORCE ROW LEVEL SECURITY;
 UPDATE grow_private.dashboard_sessions SET revoked_at=clock_timestamp() WHERE revoked_at IS NULL;
+ALTER TABLE grow_private.dashboard_sessions FORCE ROW LEVEL SECURITY;
 ALTER TABLE grow_private.dashboard_sessions ADD CONSTRAINT dashboard_dual_session_required
  CHECK(revoked_at IS NOT NULL OR (identity_fingerprint IS NOT NULL AND account_subject IS NOT NULL AND account_session_hash IS NOT NULL));
 CREATE TABLE grow_private.dashboard_action_requests (

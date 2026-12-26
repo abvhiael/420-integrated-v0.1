@@ -96,7 +96,7 @@ func (a SQLAuthenticator) Issue(r *http.Request, sessionID string, now time.Time
 		return nil, err
 	}
 	// Serialize issuance and local enrollment/state changes for this member.
-	if _, err = tx.ExecContext(ctx, "SELECT pg_advisory_xact_lock(hashtextextended($1 || ':' || $2,420303))", tenant, subject); err != nil {
+	if _, err = tx.ExecContext(ctx, "SELECT pg_advisory_xact_lock(hashtextextended($1::text || ':' || $2::text,420303))", tenant, subject); err != nil {
 		return nil, err
 	}
 	var active bool

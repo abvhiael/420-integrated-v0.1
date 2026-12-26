@@ -1,0 +1,75 @@
+{
+  "schema": "420-commerce-web-v1",
+  "environment": "testnet",
+  "chainId": null,
+  "origin": null,
+  "apiUrl": null,
+  "registry": {
+    "address": null,
+    "codeHash": null
+  },
+  "contracts": {
+    "MerchantRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "componentId": null,
+      "registryVersion": null,
+      "version": null
+    },
+    "ListingRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "version": null
+    },
+    "InventoryReservation420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "version": null
+    },
+    "MarketPolicyRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "version": null
+    },
+    "OrderRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "version": null
+    },
+    "PaymentRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "componentId": null,
+      "registryVersion": null,
+      "version": null
+    },
+    "InvoiceRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "componentId": null,
+      "registryVersion": null,
+      "version": null
+    },
+    "MarketPaySettlementAdapter420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "version": null
+    }
+  }
+}

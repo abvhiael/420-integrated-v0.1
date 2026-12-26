@@ -1,0 +1,70 @@
+{
+  "environment": "testnet",
+  "chainId": null,
+  "origin": null,
+  "rpcUrl": null,
+  "indexerUrl": null,
+  "startHeight": null,
+  "startParentHash": null,
+  "registry": {
+    "address": null,
+    "codeHash": null
+  },
+  "contracts": {
+    "MerchantRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "componentId": null,
+      "registryVersion": null
+    },
+    "ListingRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null
+    },
+    "InventoryReservation420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null
+    },
+    "MarketPolicyRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null
+    },
+    "OrderRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null
+    },
+    "PaymentRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "componentId": null,
+      "registryVersion": null
+    },
+    "InvoiceRegistry420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null,
+      "componentId": null,
+      "registryVersion": null
+    },
+    "MarketPaySettlementAdapter420": {
+      "address": null,
+      "codeHash": null,
+      "verified": false,
+      "versionResult": null
+    }
+  },
+  "globalTaxonomy": []
+}

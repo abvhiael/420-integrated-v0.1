@@ -1563,7 +1563,49 @@
       "id": "HSM-R14",
       "title": "Deployment packaging",
       "scope": "Reproducible Node24/SDK/Indexer build; Cloudflare Pages and backend packaging, proxy/listener/health, persistent storage, separated manifests, monitoring and rollback; locally exercise.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "1df55604fff130827d075d9ab3cce3d5caebd026",
+      "archive": "qualification/hsm-r14/",
+      "qualification": {
+        "qualified_sha": "1df55604fff130827d075d9ab3cce3d5caebd026",
+        "records": [
+          {
+            "name": "original",
+            "run": 51875652965,
+            "job": 160382862894,
+            "artifact": 17882879287,
+            "sha256": "9cde2f397831549bc01b42c227c92a9c534b6421139033ba16a5a6f106e3ecc4",
+            "qualified_sha": "02db79b2dfb05beb4afdd35d46e417598146e123",
+            "tests": 3,
+            "member_count": 7,
+            "package_sha256": {
+              "backend.tar.gz": "57bac487054d6569bfccc59960344244e11f318152b904888f3db0962f55d4fb",
+              "pages.tar.gz": "220d71c8fe60f59040f4d776ad2e89d170494793a57d6ec15f8bd463e5f52409"
+            }
+          },
+          {
+            "name": "corrective",
+            "run": 51875965440,
+            "job": 160383863470,
+            "artifact": 17884145780,
+            "sha256": "c939337cfdf0323fd249691f568aa5117c32ccf6ffd008d25a8153e4f5078462",
+            "qualified_sha": "1df55604fff130827d075d9ab3cce3d5caebd026",
+            "tests": 5,
+            "member_count": 7,
+            "package_sha256": {
+              "backend.tar.gz": "199a5f68092bd55f05f93231305df08007b786b7647810fedacbeaa144231fbe",
+              "pages.tar.gz": "8467d44d44e0fdc7f3a7daac82363ba0d62f3b27e6e7bab29b984297ecbf44bc"
+            }
+          }
+        ],
+        "archive_run": 51877608911,
+        "scope": "Exact Node24 reproducible local deployment packages; original and final affected qualification retained; no live provider activation, external alert delivery or deployment claim.",
+        "archive_artifacts": 2,
+        "archive_members": 14,
+        "archive_checksums": 14,
+        "final_operational_tests": 5
+      },
+      "closeout": "Effective only on verified authorized merge. Local package reproducibility, process/proxy, configuration, restart, recovery and monitoring qualified; Render/Cloudflare provisioning, real manifest authority and live monitoring activation are not claimed."
     },
     {
       "id": "HSM-R15",

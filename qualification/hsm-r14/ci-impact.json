@@ -1,0 +1,231 @@
+{
+  "base": "2df510d3360c40b215d38c413d0b9ed83a148cd2",
+  "changed": [
+    ".github/workflows/hsm-r14-archive.yml",
+    ".github/workflows/hsm-r14-closeout-scope.yml",
+    ".github/workflows/hsm-r14-corrective.yml",
+    ".github/workflows/hsm-r14-qualification.yml",
+    "commerce/deploy/.gitignore",
+    "commerce/deploy/README.md",
+    "commerce/deploy/backend-local.template.json",
+    "commerce/deploy/backend-testnet.template.json",
+    "commerce/deploy/build.sh",
+    "commerce/deploy/local.env.example",
+    "commerce/deploy/monitor.mjs",
+    "commerce/deploy/pages-preview.env.example",
+    "commerce/deploy/pages-testnet.env.example",
+    "commerce/deploy/render.yaml",
+    "commerce/deploy/validate-web-manifest.mjs",
+    "commerce/deploy/verify-manifest-pair.mjs",
+    "commerce/deploy/web-local.template.json",
+    "commerce/deploy/web-testnet.template.json",
+    "commerce/qualification/hsm-r14-ci-impact.py",
+    "commerce/src/deployment.mjs",
+    "commerce/src/server.mjs",
+    "commerce/test/hsm-r14-deployment.test.mjs",
+    "commerce/web/.node-version",
+    "commerce/web/functions/v1/[[path]].js",
+    "commerce/web/wrangler.toml",
+    "docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md",
+    "docs/commerce/HSM-ACCEPTANCE.json",
+    "qualification/hsm-r14/CI-ACCOUNTABILITY.json",
+    "qualification/hsm-r14/SHA256SUMS",
+    "qualification/hsm-r14/ci-impact.json",
+    "qualification/hsm-r14/corrective/artifacts.json",
+    "qualification/hsm-r14/corrective/job.log",
+    "qualification/hsm-r14/corrective/jobs.json",
+    "qualification/hsm-r14/corrective/member-sha256.json",
+    "qualification/hsm-r14/corrective/original.zip",
+    "qualification/hsm-r14/corrective/run.json",
+    "qualification/hsm-r14/original/artifacts.json",
+    "qualification/hsm-r14/original/job.log",
+    "qualification/hsm-r14/original/jobs.json",
+    "qualification/hsm-r14/original/member-sha256.json",
+    "qualification/hsm-r14/original/original.zip",
+    "qualification/hsm-r14/original/run.json",
+    "scripts/commerce/archive-hsm-r14.py",
+    "scripts/commerce/hsm-r14-scope-owners.json",
+    "scripts/commerce/verify-hsm-r14-archive.py",
+    "scripts/commerce/verify-hsm-r14-closeout.py"
+  ],
+  "matching": [
+    {
+      "path": ".github/workflows/commerce-builder.yml",
+      "name": "Commerce merchant builder fast qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-pay-refunds.yml",
+      "name": "Commerce governed Pay refund qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-security-readiness.yml",
+      "name": "Commerce security review readiness",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "hsm-r02-scope",
+        "scope",
+        "repository-readiness"
+      ]
+    },
+    {
+      "path": ".github/workflows/commerce-service.yml",
+      "name": "Commerce service fast qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-pages.yml",
+      "name": "420Docs Pages",
+      "events": [
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "build",
+        "deploy"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-qualify.yml",
+      "name": "420Docs Qualification",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r14-archive.yml",
+      "name": "HSM-R14 corrective evidence-only archival and independent readback",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "archive"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r14-corrective.yml",
+      "name": "HSM-R14 final deployment package boundary and operational qualification",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "deployment-package"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r14-qualification.yml",
+      "name": "HSM-R14 focused deployment packaging and local operational readiness",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "deployment-package"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "custody",
+        "runtime"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-protocol-audit.yml",
+      "name": "420ResourceProtocol Audit Qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "resource-contract-core",
+        "resource-storage",
+        "resource-runtime-sdk",
+        "resource-security"
+      ]
+    }
+  ],
+  "limitations": "Conservative static matching; job conditions, reusable jobs, external checks and branch protection assessed before PR creation."
+}

@@ -1,4 +1,5 @@
 // PT-07: presentation of committed PT-05 currency, never a second accounting authority.
+import {setCanvasResolution,boundedTexture} from './potopoly-display.js';
 import {DENOMINATIONS,restoreGame} from './potopoly-engine.js';
 import {potopolyMoney} from './potopoly-art.js';
 export const CASH_WIDTH=640,CASH_HEIGHT=180,STACKS_PER_VALUE=8,MAX_STACKS=48,MAX_FLIGHTS=12;
@@ -47,11 +48,12 @@ export function createJackpotController({render,animate=()=>{},finish=()=>{}}){
  return {restore,update,finish,get snapshot(){return current?structuredClone(current):null;}};
 }
 const fmt=n=>n.toLocaleString('en-CA');
-export async function mountJackpot({canvas,total,inventory,status,window:win=globalThis,motion=()=>false}){
- const ctx=canvas.getContext('2d');if(!ctx)throw Error('CASH_CANVAS');
- const sprites=new Map(await Promise.all(DENOMINATIONS.map(async value=>{const img=new win.Image();img.src=potopolyMoney(value);await img.decode();return [value,img];})));
+export async function mountJackpot({canvas,total,inventory,status,window:win=globalThis,motion=()=>false,low=false}){
+ const ctx=setCanvasResolution(canvas,CASH_WIDTH,CASH_HEIGHT,low);if(!ctx)throw Error('CASH_CANVAS');
+ const sprites=new Map(await Promise.all(DENOMINATIONS.map(async value=>{const img=new win.Image();img.src=potopolyMoney(value);await img.decode();return [value,boundedTexture(win,img)];})));
+ canvas.dataset.texturePixels=String([...sprites.values()].reduce((n,i)=>n+i.width*i.height,0));
  let view=null,raf=0,serial=0,active=false;
- function sprite(s,alpha=1){const img=sprites.get(s.value);ctx.save();ctx.globalAlpha=alpha;ctx.translate(s.x,s.y);ctx.rotate(s.angle);const scale=Math.min(68/img.naturalWidth,23/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+ function sprite(s,alpha=1){const img=sprites.get(s.value);ctx.save();ctx.globalAlpha=alpha;ctx.translate(s.x,s.y);ctx.rotate(s.angle);const scale=Math.min(68/img.width,23/img.height),w=img.width*scale,h=img.height*scale;
   for(let i=Math.min(3,s.count-1);i>=0;i--)ctx.drawImage(img,-w/2+i*1.5,-h/2-i*1.5,w,h);
   if(s.count>1){const label='×'+fmt(s.count);ctx.font='bold 10px system-ui';const tw=ctx.measureText(label).width;ctx.fillStyle='#172117';ctx.fillRect(-tw/2-2,h/2-4,tw+4,13);ctx.fillStyle='#fff5d5';ctx.textAlign='center';ctx.fillText(label,0,h/2+6);}
   ctx.restore();
@@ -71,5 +73,5 @@ export async function mountJackpot({canvas,total,inventory,status,window:win=glo
   raf=win.requestAnimationFrame(tick);
  }
  canvas.dataset.animations='0';canvas.dataset.animating='false';
- return createJackpotController({render,animate,finish});
+ return Object.assign(createJackpotController({render,animate,finish}),{setQuality(low){setCanvasResolution(canvas,CASH_WIDTH,CASH_HEIGHT,low);finish();}});
 }

@@ -1,3 +1,5 @@
+import {mountDisplay} from './potopoly-display.js';
+import {createWorkerPolicy} from './potopoly-worker-client.js';
 import {BOARD,RULES,CARDS} from './potopoly-engine.js';
 import {actingSeat,DIFFICULTIES} from './potopoly-bot.js';
 import {mountBoard} from './potopoly-board.js';
@@ -9,8 +11,10 @@ export async function mountLocalPotopoly(root){
  const doc=root.ownerDocument,win=doc.defaultView,q=id=>root.querySelector('#'+id),make=(tag,props={},text)=>{const e=doc.createElement(tag);Object.assign(e,props);if(text!==undefined)e.textContent=text;return e;};
  const money=n=>'$'+n.toLocaleString('en-CA'),media=win.matchMedia('(prefers-reduced-motion: reduce)');
  const storage={getItem:k=>win.localStorage.getItem(k),setItem:(k,v)=>win.localStorage.setItem(k,v)};
- let stored=readLocal(storage),conflicted=false,session=null,preferences=stored.value?.preferences??{...DEFAULT_SETTINGS},paused=false,busy=false,timer=0,generation=0,cardTimer=0,board,jackpot,ready=false;
- const motion=()=>media.matches||preferences.motion==='reduce'||preferences.speed==='fast';
+ let stored=readLocal(storage),conflicted=false,session=null,preferences=stored.value?.preferences??{...DEFAULT_SETTINGS},paused=false,busy=false,timer=0,generation=0,cardTimer=0,board,jackpot,ready=false,worker=null,thinking=false;
+ const display=mountDisplay(root,low=>{if(low)finish();board?.setQuality(low);jackpot?.setQuality(low);});
+ function closeWorker(){worker?.close();worker=null;root.dataset.aiWorker='idle';}
+ const motion=()=>display.low||media.matches||preferences.motion==='reduce'||preferences.speed==='fast';
  const audio=createDiceSound(win),dice=createDicePresenter(q('pt-dice-canvas'),q('pt-dice-result'),{window:win,motion,sound:()=>{if(preferences.sound)audio.hit();}});
  const random32=()=>win.crypto.getRandomValues(new Uint32Array(1))[0];
  const die=()=>{let n;do{n=random32();}while(n>=4294967292);return n%6+1;};
@@ -39,7 +43,7 @@ export async function mountLocalPotopoly(root){
  syncSettings();
  function finish(){dice.finish();board?.finish();jackpot?.finish();}
  function stop(){win.clearTimeout(timer);win.clearTimeout(cardTimer);timer=0;cardTimer=0;}
- function waitUntil(done,ms){return new Promise(resolve=>{const start=Date.now();function poll(){if(done()||Date.now()-start>=ms){resolve();return;}win.setTimeout(poll,25);}poll();});}
+ function waitUntil(done,ms,token){return new Promise(resolve=>{const start=Date.now();function poll(){if(token!==generation||done()||Date.now()-start>=ms){resolve();return;}win.setTimeout(poll,25);}poll();});}
  function resumeButton(){q('pt-resume').disabled=!ready||!stored.value;q('pt-start').disabled=!ready;q('pt-save-note').textContent=stored.error|| (stored.value?'Saved '+stored.value.mode+' match · '+stored.value.state.seq+' commands'+(stored.value.result?' · completed':''):'No saved match.');}
  function statText(stats){return stats.completed+' completed · '+stats.classic+' Classic · '+stats.quick+' Quick Hit · '+stats.commands+' commands · '+stats.humanWins+' human wins · '+stats.computerWins+' computer wins';}
  function renderStats(){q('pt-stats').textContent=statText(session?.value.stats??stored.value?.stats??{completed:0,classic:0,quick:0,commands:0,humanWins:0,computerWins:0});}
@@ -80,32 +84,40 @@ export async function mountLocalPotopoly(root){
  q('pt-card-continue').addEventListener('click',acknowledge);q('pt-card-dialog').addEventListener('cancel',e=>{e.preventDefault();acknowledge();});
  async function present(x){
   const token=generation;try{
-   if(x.command.kind==='roll'){dice.play(x.state,random32());await waitUntil(()=>!dice.rolling,2500);dice.finish();}
+   if(x.command.kind==='roll'){dice.play(x.state,random32());await waitUntil(()=>!dice.rolling,2500,token);dice.finish();}
    if(token!==generation)return;
-   board.present(x.before,x.command,x.state);await waitUntil(()=>q('pt-token-canvas').dataset.moving!=='true',5500);board.finish();
+   board.present(x.before,x.command,x.state);await waitUntil(()=>q('pt-token-canvas').dataset.moving!=='true',5500,token);board.finish();
    if(token!==generation)return;
-   jackpot.update(x.state);await waitUntil(()=>q('pt-cash-canvas').dataset.animating!=='true',1600);jackpot.finish();
+   jackpot.update(x.state);await waitUntil(()=>q('pt-cash-canvas').dataset.animating!=='true',1600,token);jackpot.finish();
   }catch(err){if(token!==generation)return;board.restore(x.state,session.value.seats);jackpot.restore(x.state);status('Committed match saved; presentation recovered: '+String(err.message).slice(0,100));}
   if(token!==generation)return;busy=false;if(x.reveal&&!conflicted){showCard(x.reveal);}render();
  }
  function act(kind,fields){if(!session||busy||paused||conflicted)return;stop();try{const x=session.human(kind,fields);busy=true;status(session.value.seats[x.command.actor].name+' · '+kind.replaceAll('-',' '));render();void present(x);}catch(e){status('Action rejected: '+e.message);render();}}
- function computer(){if(!session||busy||paused||conflicted||session.value.result||session.value.reveal)return;stop();try{const x=session.computer();busy=true;status(session.value.seats[x.command.actor].name+' · '+x.command.kind.replaceAll('-',' '));render();void present(x);}catch(e){paused=true;status('Computer stopped: '+e.message);render();}}
+ async function computer(){
+  if(!session||busy||paused||conflicted||session.value.result||session.value.reveal)return;stop();const token=generation,current=session;
+  try{const observation=current.computerObservation();busy=true;thinking=true;root.dataset.aiWorker='pending';render();
+   worker??=createWorkerPolicy(win);const intent=await worker.decide(observation.view,observation.level);
+   if(token!==generation||current!==session)return;thinking=false;root.dataset.aiWorker='ready';
+   if(paused||conflicted){busy=false;closeWorker();render();return;}
+   const x=current.computerFromIntent(observation,intent);status(current.value.seats[x.command.actor].name+' · '+x.command.kind.replaceAll('-',' '));render();void present(x);
+  }catch(e){if(token!==generation||current!==session)return;thinking=false;busy=false;closeWorker();if(!paused&&!conflicted){paused=true;status('Computer stopped: '+e.message);}render();}
+ }
  function schedule(){if(!timer)timer=win.setTimeout(()=>{timer=0;computer();},preferences.speed==='fast'?0:250);}
  q('pt-step').addEventListener('click',computer);
- q('pt-pause').addEventListener('click',()=>{if(conflicted)return;paused=!paused;stop();if(paused)finish();render();if(!paused&&session.value.reveal)showCard(session.value.reveal);});
- function activate(e){stop();generation++;busy=false;paused=false;conflicted=false;session=createLocalSession(e,{rollDice,storage});preferences=session.value.preferences;syncSettings();session.save();stored={value:session.value,error:null};q('pt-setup').hidden=true;q('pt-game').hidden=false;finish();dice.destroy();q('pt-dice-canvas').getContext('2d').clearRect(0,0,320,240);q('pt-dice-result').textContent='Ready to roll';if(e.state.dice.every(n=>n>=1&&n<=6)&&e.state.seq>0){dice.play(e.state,1);dice.finish();}board.restore(e.state,e.seats);jackpot.restore(e.state);status('Local '+e.mode+' match — no account or wallet required.');if(e.reveal)showCard(e.reveal);render();}
+ q('pt-pause').addEventListener('click',()=>{if(conflicted)return;paused=!paused;stop();if(paused){if(thinking)closeWorker();finish();}render();if(!paused&&session.value.reveal)showCard(session.value.reveal);});
+ function activate(e){stop();generation++;closeWorker();thinking=false;busy=false;paused=false;conflicted=false;session=createLocalSession(e,{rollDice,storage});preferences=session.value.preferences;syncSettings();session.save();stored={value:session.value,error:null};q('pt-setup').hidden=true;q('pt-game').hidden=false;finish();dice.destroy();q('pt-dice-canvas').getContext('2d').clearRect(0,0,320,240);q('pt-dice-result').textContent='Ready to roll';if(e.state.dice.every(n=>n>=1&&n<=6)&&e.state.seq>0){dice.play(e.state,1);dice.finish();}board.restore(e.state,e.seats);jackpot.restore(e.state);status('Local '+e.mode+' match — no account or wallet required.');if(e.reveal)showCard(e.reveal);render();}
  q('pt-start').addEventListener('click',()=>{if(!ready)return;try{if(stored.value&&!stored.value.result&&!win.confirm('Replace the saved match?'))return;const config={mode:q('pt-mode').value,seats:draft.slice(0,Number(q('pt-count').value)).map((s,i)=>({...s,name:s.name.trim()||'Player '+(i+1)}))};activate(newEnvelope(config,{seed:random32()||1,matchId:'local-'+win.crypto.randomUUID(),priorStats:stored.value?.stats,preferences}));}catch(e){status('Cannot start: '+e.message);}});
  q('pt-resume').addEventListener('click',()=>{if(stored.value)activate(stored.value);});
- function back(){stop();generation++;finish();if(q('pt-card-dialog').open)q('pt-card-dialog').close();if(q('pt-victory').open)q('pt-victory').close();if(conflicted){stored=readLocal(storage);}else if(session){stored={value:session.value,error:session.saved?null:'Browser storage unavailable.'};}session=null;busy=false;q('pt-game').hidden=true;q('pt-setup').hidden=false;resumeButton();renderStats();status('Start or resume a local match.');}
+ function back(){stop();generation++;closeWorker();thinking=false;finish();if(q('pt-card-dialog').open)q('pt-card-dialog').close();if(q('pt-victory').open)q('pt-victory').close();if(conflicted){stored=readLocal(storage);}else if(session){stored={value:session.value,error:session.saved?null:'Browser storage unavailable.'};}session=null;busy=false;q('pt-game').hidden=true;q('pt-setup').hidden=false;resumeButton();renderStats();status('Start or resume a local match.');}
  q('pt-back').addEventListener('click',back);q('pt-victory-close').addEventListener('click',back);q('pt-victory').addEventListener('cancel',e=>{e.preventDefault();back();});
  function changeSettings(){preferences={sound:q('pt-sound').checked,motion:q('pt-motion').value,speed:q('pt-speed').value};if(preferences.sound)audio.enable();stop();if(motion())finish();if(session&&!conflicted){session.setPreferences(preferences);render();if(session.value.reveal)showCard(session.value.reveal);}else if(!session&&stored.value){stored.value={...stored.value,preferences};try{storage.setItem(LOCAL_KEY,JSON.stringify(stored.value));}catch{stored.error='Browser storage unavailable.';}resumeButton();}}
  for(const id of ['pt-sound','pt-motion','pt-speed'])q(id).addEventListener('change',changeSettings);
- media.addEventListener('change',()=>{if(motion())finish();});doc.addEventListener('visibilitychange',()=>{if(doc.hidden){stop();paused=true;finish();if(session)render();}});win.addEventListener('pagehide',()=>{stop();finish();audio.close();});
- win.addEventListener('storage',e=>{if(e.key===LOCAL_KEY&&session){conflicted=true;paused=true;stop();finish();if(q('pt-card-dialog').open)q('pt-card-dialog').close();if(q('pt-victory').open)q('pt-victory').close();render();status('Another tab updated the save. Return to setup and reload before continuing.');q('pt-pause').disabled=true;q('pt-step').disabled=true;}});
+ media.addEventListener('change',()=>{if(motion())finish();});doc.addEventListener('visibilitychange',()=>{if(doc.hidden){stop();paused=true;if(thinking)closeWorker();finish();if(session)render();}});win.addEventListener('pagehide',()=>{stop();generation++;closeWorker();thinking=false;busy=false;paused=true;finish();audio.close();});win.addEventListener('pageshow',e=>{if(e.persisted&&session)render();});
+ win.addEventListener('storage',e=>{if(e.key===LOCAL_KEY&&session){conflicted=true;paused=true;stop();if(thinking)closeWorker();finish();if(q('pt-card-dialog').open)q('pt-card-dialog').close();if(q('pt-victory').open)q('pt-victory').close();render();status('Another tab updated the save. Return to setup and reload before continuing.');q('pt-pause').disabled=true;q('pt-step').disabled=true;}});
  q('pt-property-select').addEventListener('change',()=>{const b=BOARD[Number(q('pt-property-select').value)];if(b?.id){q('pt-deed').src=potopolyDeed(b.id);q('pt-deed').alt=b.name+' deed';}});
  const rules=q('pt-rule-dialog');q('pt-rules').addEventListener('click',()=>rules.showModal());q('pt-close').addEventListener('click',()=>rules.close());q('pt-print').addEventListener('click',()=>win.print());if(win.location.hash==='#rules')rules.showModal();
  q('pt-fullscreen').addEventListener('click',async()=>{try{if(doc.fullscreenElement===root)await doc.exitFullscreen();else if(root.classList.contains('pt-expanded'))root.classList.remove('pt-expanded');else if(root.requestFullscreen)await root.requestFullscreen();else root.classList.add('pt-expanded');}catch{root.classList.toggle('pt-expanded');}});
  doc.addEventListener('fullscreenchange',()=>q('pt-fullscreen').setAttribute('aria-pressed',String(doc.fullscreenElement===root)));
- try{[board,jackpot]=await Promise.all([mountBoard({canvas:q('pt-token-canvas'),seatList:q('pt-board-seats'),propertySelect:q('pt-property-select'),propertyInfo:q('pt-property-info'),status:q('pt-board-result'),window:win,motion}),mountJackpot({canvas:q('pt-cash-canvas'),total:q('pt-cash-total'),inventory:q('pt-cash-inventory'),status:q('pt-cash-status'),window:win,motion})]);q('pt-property-select').dispatchEvent(new win.Event('change'));ready=true;resumeButton();renderStats();status('Ready — choose a local match.');}catch(e){status('Cannot load approved game artwork: '+e.message);}
+ try{[board,jackpot]=await Promise.all([mountBoard({canvas:q('pt-token-canvas'),seatList:q('pt-board-seats'),propertySelect:q('pt-property-select'),propertyInfo:q('pt-property-info'),status:q('pt-board-result'),window:win,motion,low:display.low}),mountJackpot({canvas:q('pt-cash-canvas'),total:q('pt-cash-total'),inventory:q('pt-cash-inventory'),status:q('pt-cash-status'),window:win,motion,low:display.low})]);q('pt-property-select').dispatchEvent(new win.Event('change'));ready=true;resumeButton();renderStats();status('Ready — choose a local match.');}catch(e){status('Cannot load approved game artwork: '+e.message);}
  return {get ready(){return ready;}};
 }

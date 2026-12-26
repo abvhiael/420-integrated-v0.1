@@ -1,6 +1,6 @@
 // PT-10 local match orchestration. Canonical rules and public-only AI remain authoritative.
 import {BOARD,RULES,CARDS,newGame,restoreGame,applyCommand} from './potopoly-engine.js';
-import {actingSeat,DIFFICULTIES} from './potopoly-bot.js';
+import {actingSeat,DIFFICULTIES,publicBotView} from './potopoly-bot.js';
 import {createComputerDriver} from './potopoly-computer.js';
 export const LOCAL_KEY='bonggoggles.potopoly.local.v1',QUICK_ROUNDS=20;
 export const MODES=Object.freeze(['Classic','Quick Hit']);
@@ -87,9 +87,17 @@ export function createLocalSession(initial,{rollDice,storage}){
   return install(s,command,applyCommand(s,command));
  }
  function computer(){const s=check();const x=driver.step(s);fail(x.status==='committed','LOCAL_ACTOR');return install(s,x.command,x.state);}
+ // Worker receives the public projection only. The session retains command/dice authority.
+ function computerObservation(){const s=check(),actor=actingSeat(s),level=envelope.seats[actor]?.level;fail(DIFFICULTIES.includes(level),'LOCAL_ACTOR');return {actor,seq:s.seq,level,view:publicBotView(s,actor)};}
+ function computerFromIntent(observation,intent){
+  const s=check(),actor=actingSeat(s);fail(observation.seq===s.seq&&observation.actor===actor&&observation.level===envelope.seats[actor]?.level&&DIFFICULTIES.includes(observation.level),'LOCAL_STALE');
+  fail(intent&&typeof intent.kind==='string','LOCAL_INTENT');const command={...clone(intent),actor,matchId:s.matchId,seq:s.seq};
+  if(intent.kind==='roll'){const dice=rollDice();fail(Array.isArray(dice)&&dice.length===2&&dice.every(n=>int(n,1,6)),'LOCAL_DICE');[command.d1,command.d2]=dice;}
+  return install(s,command,applyCommand(s,command));
+ }
  function acknowledge(){if(envelope.reveal){envelope={...envelope,reveal:0};save();}}
  function setPreferences(p){envelope={...envelope,preferences:settings(p)};save();}
- return Object.freeze({human,computer,acknowledge,setPreferences,save,get value(){return clone(envelope);},get saved(){return saved;}});
+ return Object.freeze({human,computer,computerObservation,computerFromIntent,acknowledge,setPreferences,save,get value(){return clone(envelope);},get saved(){return saved;}});
 }
 export function cardDescription(id){
  const c=CARDS[id-1];if(!c)throw Error('LOCAL_CARD');const n=c.amount;

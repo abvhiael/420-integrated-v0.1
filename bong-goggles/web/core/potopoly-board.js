@@ -1,4 +1,5 @@
 // PT-08: snapshot-driven tabletop presentation, not a second game authority.
+import {setCanvasResolution,boundedTexture} from './potopoly-display.js';
 import {BOARD,RULES,CARDS,restoreGame,applyCommand} from './potopoly-engine.js';
 import {PT_TOKENS,potopolyAsset} from './potopoly-art.js';
 export const COLORS=Object.freeze(['#ffde59','#53d9f4','#ed86ef','#85ed73','#ff925c','#c1b0ff']);
@@ -62,9 +63,9 @@ export function boardView(snapshot,choices){
  if(!Array.isArray(choices)||choices.length!==s.players.length||new Set(choices.map(x=>x.token)).size!==choices.length||choices.some(x=>!Number.isInteger(x.token)||!PT_TOKENS[x.token]))throw Error('TOKEN_CHOICES');
  return {matchId:s.matchId,seq:s.seq,players:s.players.map((p,i)=>({seat:i,name:String(choices[i].name||'Player '+(i+1)).slice(0,24),token:choices[i].token,color:COLORS[i],space:p.position,locked:p.locked,bankrupt:p.bankrupt,...tokenSlot(p.position,i)})),properties:BOARD.filter(b=>b.id).map(b=>({space:b.index,name:b.name,price:b.price,kind:b.kind,...s.assets[b.index],...propertySlot(b.index)}))};
 }
-const load=(win,src)=>new Promise((resolve,reject)=>{const i=new win.Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('BOARD_ART '+src));i.src=src;});
-export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,status,window:win,motion}){
- const ctx=canvas.getContext('2d');if(!ctx)throw Error('BOARD_CANVAS');
+const load=(win,src)=>new Promise((resolve,reject)=>{const i=new win.Image();i.onload=()=>{try{resolve(boundedTexture(win,i));}catch(e){reject(e);}};i.onerror=()=>reject(Error('BOARD_ART '+src));i.src=src;});
+export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,status,window:win,motion,low=false}){
+ const ctx=setCanvasResolution(canvas,SIZE,SIZE,low);if(!ctx)throw Error('BOARD_CANVAS');canvas.dataset.texturePixels=String(18*128*128);
  const [tokens,grow,complex]=await Promise.all([Promise.all(PT_TOKENS.map(src=>load(win,src))),load(win,potopolyAsset('buildings/grow-room.png')),load(win,potopolyAsset('buildings/cannabis-complex.png'))]);
  let state,choices,view,frame=0,playing=false,trace=[],lastTime=0,move;
  const label=(text,x,y,color='#fff',size=13)=>{ctx.font='bold '+size+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='#10150d';ctx.strokeText(text,x,y);ctx.fillStyle=color;ctx.fillText(text,x,y);};
@@ -111,5 +112,5 @@ export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,st
   }
   frame=win.requestAnimationFrame(tick);
  }
- return {restore,choose,present,finish,get snapshot(){return structuredClone(state);}};
+ return {restore,choose,present,finish,setQuality(low){setCanvasResolution(canvas,SIZE,SIZE,low);finish();},get snapshot(){return structuredClone(state);}};
 }

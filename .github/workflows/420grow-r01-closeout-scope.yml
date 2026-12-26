@@ -18,6 +18,11 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 20
           persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            scripts/grow-inventory
+            docs/audit/420GROW-ACCEPTANCE-REGISTER.json
+          sparse-checkout-cone-mode: false
       - name: Verify exact previously qualified Grow-only input and preserved job bodies
         id: scope
         env:

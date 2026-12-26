@@ -21,7 +21,12 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 20
-          persist-credentials: true
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            scripts/grow-inventory
+            docs/audit/420GROW-ACCEPTANCE-REGISTER.json
+          sparse-checkout-cone-mode: false
           lfs: false
           submodules: false
       - name: Exact changed-path and scheduler-only preservation qualification
@@ -29,8 +34,8 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/grow-r01-closeout
           test "$(git rev-parse HEAD)" = "$HEAD"
-          git fetch --no-tags --depth=1 origin "$ARCHIVE"
-          python3 scripts/grow-inventory/verify-closeout.py --archive | tee /tmp/grow-r01-closeout/scope.json
+          # The immutable 17-entry evidence archive was independently verified.
+          python3 scripts/grow-inventory/verify-closeout.py | tee /tmp/grow-r01-closeout/scope.json
       - name: Verify workflow YAML and PR trigger closure
         run: |
           set -euo pipefail

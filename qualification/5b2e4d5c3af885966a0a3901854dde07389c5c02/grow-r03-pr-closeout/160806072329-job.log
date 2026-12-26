@@ -1,0 +1,254 @@
+﻿2026-12-26T21:07:39.2445654Z Current runner version: '2.338.2'
+2026-12-26T21:07:39.2470590Z ##[group]Runner Image Provisioner
+2026-12-26T21:07:39.2471416Z Hosted Compute Agent
+2026-12-26T21:07:39.2472019Z Version: 20261111.635
+2026-12-26T21:07:39.2472615Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-26T21:07:39.2473381Z Build Date: 2026-11-11T01:49:01Z
+2026-12-26T21:07:39.2474026Z Worker ID: {2ad01cec-9fc8-4f4e-9c64-33105828150e}
+2026-12-26T21:07:39.2474728Z Region: us-east-1
+2026-12-26T21:07:39.2475276Z Cloud: AWS
+2026-12-26T21:07:39.2475766Z ##[endgroup]
+2026-12-26T21:07:39.2477638Z ##[group]Operating System
+2026-12-26T21:07:39.2478251Z Ubuntu
+2026-12-26T21:07:39.2478724Z 24.04.5
+2026-12-26T21:07:39.2479248Z LTS
+2026-12-26T21:07:39.2479723Z ##[endgroup]
+2026-12-26T21:07:39.2480393Z ##[group]Runner Image
+2026-12-26T21:07:39.2480994Z Image: ubuntu-24.04
+2026-12-26T21:07:39.2481556Z Version: 20261129.29.1
+2026-12-26T21:07:39.2482817Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-26T21:07:39.2484358Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-26T21:07:39.2485269Z ##[endgroup]
+2026-12-26T21:07:39.2486270Z ##[group]GITHUB_TOKEN Permissions
+2026-12-26T21:07:39.2488759Z Contents: read
+2026-12-26T21:07:39.2489354Z Metadata: read
+2026-12-26T21:07:39.2489875Z ##[endgroup]
+2026-12-26T21:07:39.2492199Z Secret source: Actions
+2026-12-26T21:07:39.2493164Z Cache mode: write
+2026-12-26T21:07:39.2493963Z Prepare workflow directory
+2026-12-26T21:07:39.2817306Z Prepare all required actions
+2026-12-26T21:07:39.2890644Z Getting action download info
+2026-12-26T21:07:39.5195224Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-26T21:07:40.5276230Z Uses: abvhiael/420-integrated-v0.1/.github/workflows/420grow-r03-closeout-scope.yml@refs/pull/1831/merge (77bbd681e65f5f245e32fc8722fb18624c1283fa)
+2026-12-26T21:07:40.5280182Z Complete job name: grow-r03-scope / scope
+2026-12-26T21:07:40.5901217Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-26T21:07:40.5902042Z with:
+2026-12-26T21:07:40.5902522Z   ref: 5b2e4d5c3af885966a0a3901854dde07389c5c02
+2026-12-26T21:07:40.5903066Z   fetch-depth: 50
+2026-12-26T21:07:40.5903536Z   persist-credentials: false
+2026-12-26T21:07:40.5904145Z   sparse-checkout: /.github/workflows/
+/scripts/grow-identity/
+
+2026-12-26T21:07:40.5904793Z   sparse-checkout-cone-mode: false
+2026-12-26T21:07:40.5905312Z   repository: abvhiael/420-integrated-v0.1
+2026-12-26T21:07:40.5908840Z   token: ***
+2026-12-26T21:07:40.5909299Z   ssh-strict: true
+2026-12-26T21:07:40.5909738Z   ssh-user: git
+2026-12-26T21:07:40.5910140Z   clean: true
+2026-12-26T21:07:40.5910547Z   fetch-tags: false
+2026-12-26T21:07:40.5910988Z   show-progress: true
+2026-12-26T21:07:40.5911430Z   lfs: false
+2026-12-26T21:07:40.5911829Z   submodules: false
+2026-12-26T21:07:40.5912246Z   set-safe-directory: true
+2026-12-26T21:07:40.5912847Z   allow-unsafe-pr-checkout: false
+2026-12-26T21:07:40.5913583Z ##[endgroup]
+2026-12-26T21:07:43.1528938Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-26T21:07:43.1530285Z ##[group]Getting Git version info
+2026-12-26T21:07:43.1530752Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T21:07:43.1531425Z [command]/usr/bin/git version
+2026-12-26T21:07:43.4446469Z git version 2.56.1
+2026-12-26T21:07:43.4461567Z ##[endgroup]
+2026-12-26T21:07:43.4470995Z Temporarily overriding HOME='/home/runner/work/_temp/5c4848e6-f6f6-487e-a768-aaa426dc87f2' before making global git config changes
+2026-12-26T21:07:43.4471940Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T21:07:43.4475620Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T21:07:43.4884413Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T21:07:43.4889163Z ##[group]Determining repository object format
+2026-12-26T21:07:43.4890414Z ##[endgroup]
+2026-12-26T21:07:43.4891105Z ##[group]Initializing the repository
+2026-12-26T21:07:43.4894202Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T21:07:43.6035083Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-26T21:07:43.6035688Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-26T21:07:43.6036302Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-26T21:07:43.6036684Z hint: call:
+2026-12-26T21:07:43.6036898Z hint:
+2026-12-26T21:07:43.6037434Z hint: 	git config --global init.defaultBranch <name>
+2026-12-26T21:07:43.6037851Z hint:
+2026-12-26T21:07:43.6038200Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-26T21:07:43.6038618Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-26T21:07:43.6039006Z hint:
+2026-12-26T21:07:43.6039266Z hint: 	git branch -m <name>
+2026-12-26T21:07:43.6039494Z hint:
+2026-12-26T21:07:43.6039802Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-26T21:07:43.6043329Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-26T21:07:43.6051335Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T21:07:43.6106755Z ##[endgroup]
+2026-12-26T21:07:43.6107548Z ##[group]Disabling automatic garbage collection
+2026-12-26T21:07:43.6110164Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-26T21:07:43.6133703Z ##[endgroup]
+2026-12-26T21:07:43.6134304Z ##[group]Setting up auth
+2026-12-26T21:07:43.6134677Z Removing SSH command configuration
+2026-12-26T21:07:43.6139038Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T21:07:43.6166979Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T21:07:43.9321900Z Removing HTTP extra header
+2026-12-26T21:07:43.9326438Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T21:07:43.9355379Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T21:07:43.9499420Z Removing includeIf entries pointing to credentials config files
+2026-12-26T21:07:43.9504003Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T21:07:43.9530104Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T21:07:43.9679120Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9c7b0c1b-fb21-40f4-b880-bf67f4ada1bd.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-26T21:07:43.9706364Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path /home/runner/work/_temp/git-credentials-9c7b0c1b-fb21-40f4-b880-bf67f4ada1bd.config
+2026-12-26T21:07:43.9729168Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9c7b0c1b-fb21-40f4-b880-bf67f4ada1bd.config
+2026-12-26T21:07:43.9751290Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9c7b0c1b-fb21-40f4-b880-bf67f4ada1bd.config
+2026-12-26T21:07:43.9774546Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9c7b0c1b-fb21-40f4-b880-bf67f4ada1bd.config
+2026-12-26T21:07:43.9793460Z ##[endgroup]
+2026-12-26T21:07:43.9794093Z ##[group]Fetching the repository
+2026-12-26T21:07:43.9798701Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=50 origin 5b2e4d5c3af885966a0a3901854dde07389c5c02
+2026-12-26T21:07:44.2421578Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T21:07:44.2422005Z  * branch            5b2e4d5c3af885966a0a3901854dde07389c5c02 -> FETCH_HEAD
+2026-12-26T21:07:44.2430897Z [command]/usr/bin/git rev-parse --verify --quiet 5b2e4d5c3af885966a0a3901854dde07389c5c02^{object}
+2026-12-26T21:07:44.2452311Z 5b2e4d5c3af885966a0a3901854dde07389c5c02
+2026-12-26T21:07:44.2454654Z ##[endgroup]
+2026-12-26T21:07:44.2455080Z ##[group]Determining the checkout info
+2026-12-26T21:07:44.2455701Z ##[endgroup]
+2026-12-26T21:07:44.2456126Z ##[group]Setting up sparse checkout
+2026-12-26T21:07:44.2458786Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-26T21:07:44.2482469Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-26T21:07:44.2500155Z .git/info/sparse-checkout
+2026-12-26T21:07:44.2504481Z ##[endgroup]
+2026-12-26T21:07:44.2504970Z ##[group]Checking out the ref
+2026-12-26T21:07:44.2507717Z [command]/usr/bin/git checkout --progress --force 5b2e4d5c3af885966a0a3901854dde07389c5c02
+2026-12-26T21:07:44.9120985Z Note: switching to '5b2e4d5c3af885966a0a3901854dde07389c5c02'.
+2026-12-26T21:07:44.9121330Z 
+2026-12-26T21:07:44.9121543Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-26T21:07:44.9122177Z changes and commit them, and you can discard any commits you make in this
+2026-12-26T21:07:44.9122798Z state without impacting any branches by switching back to a branch.
+2026-12-26T21:07:44.9123166Z 
+2026-12-26T21:07:44.9123389Z If you want to create a new branch to retain commits you create, you may
+2026-12-26T21:07:44.9123940Z do so (now or later) by using -c with the switch command. Example:
+2026-12-26T21:07:44.9124200Z 
+2026-12-26T21:07:44.9124377Z   git switch -c <new-branch-name>
+2026-12-26T21:07:44.9124824Z 
+2026-12-26T21:07:44.9124997Z Or undo this operation with:
+2026-12-26T21:07:44.9125243Z 
+2026-12-26T21:07:44.9125355Z   git switch -
+2026-12-26T21:07:44.9125558Z 
+2026-12-26T21:07:44.9125784Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-26T21:07:44.9126100Z 
+2026-12-26T21:07:44.9126401Z HEAD is now at 5b2e4d5 [CF-Pages-Skip] GROW-R03: activate exact-source PR scope verification
+2026-12-26T21:07:44.9133691Z ##[endgroup]
+2026-12-26T21:07:44.9179297Z [command]/usr/bin/git log -1 --format=%H
+2026-12-26T21:07:44.9202469Z 5b2e4d5c3af885966a0a3901854dde07389c5c02
+2026-12-26T21:07:44.9210302Z ##[group]Removing auth
+2026-12-26T21:07:44.9210651Z Removing SSH command configuration
+2026-12-26T21:07:44.9213789Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T21:07:44.9240967Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T21:07:44.9424894Z Removing HTTP extra header
+2026-12-26T21:07:44.9428527Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T21:07:44.9450987Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T21:07:44.9619712Z Removing includeIf entries pointing to credentials config files
+2026-12-26T21:07:44.9622478Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T21:07:44.9645846Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-26T21:07:44.9646645Z includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-26T21:07:44.9653015Z includeif.gitdir:/github/workspace/.git.path
+2026-12-26T21:07:44.9653702Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-26T21:07:44.9654993Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path
+2026-12-26T21:07:44.9669627Z /home/runner/work/_temp/git-credentials-9c7b0c1b-fb21-40f4-b880-bf67f4ada1bd.config
+2026-12-26T21:07:44.9681077Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9c7b0c1b\-fb21\-40f4\-b880\-bf67f4ada1bd\.config
+2026-12-26T21:07:44.9705565Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path
+2026-12-26T21:07:44.9723472Z /home/runner/work/_temp/git-credentials-9c7b0c1b-fb21-40f4-b880-bf67f4ada1bd.config
+2026-12-26T21:07:44.9734362Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9c7b0c1b\-fb21\-40f4\-b880\-bf67f4ada1bd\.config
+2026-12-26T21:07:44.9753634Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-26T21:07:44.9769580Z /github/runner_temp/git-credentials-9c7b0c1b-fb21-40f4-b880-bf67f4ada1bd.config
+2026-12-26T21:07:44.9774194Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9c7b0c1b\-fb21\-40f4\-b880\-bf67f4ada1bd\.config
+2026-12-26T21:07:44.9798851Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-26T21:07:44.9816536Z /github/runner_temp/git-credentials-9c7b0c1b-fb21-40f4-b880-bf67f4ada1bd.config
+2026-12-26T21:07:44.9821701Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9c7b0c1b\-fb21\-40f4\-b880\-bf67f4ada1bd\.config
+2026-12-26T21:07:44.9845626Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T21:07:45.0008824Z Removing credentials config '/home/runner/work/_temp/git-credentials-9c7b0c1b-fb21-40f4-b880-bf67f4ada1bd.config'
+2026-12-26T21:07:45.0014582Z ##[endgroup]
+2026-12-26T21:07:45.0174337Z ##[group]Run python3 scripts/grow-identity/verify-closeout.py
+2026-12-26T21:07:45.0174843Z [36;1mpython3 scripts/grow-identity/verify-closeout.py[0m
+2026-12-26T21:07:45.3502353Z shell: /usr/bin/bash -e {0}
+2026-12-26T21:07:45.3502702Z env:
+2026-12-26T21:07:45.3502969Z   HEAD: 5b2e4d5c3af885966a0a3901854dde07389c5c02
+2026-12-26T21:07:45.3503279Z   BASE: 00d95a97c6ad55747a5a00b39631c641151876ef
+2026-12-26T21:07:45.3503575Z ##[endgroup]
+2026-12-26T21:07:47.9995210Z {
+2026-12-26T21:07:47.9995666Z   "scope": "PASS",
+2026-12-26T21:07:47.9996047Z   "head": "5b2e4d5c3af885966a0a3901854dde07389c5c02",
+2026-12-26T21:07:47.9996419Z   "base": "00d95a97c6ad55747a5a00b39631c641151876ef",
+2026-12-26T21:07:47.9996756Z   "qualified_source": "6ed6ccf79bcda544918aea3f5753c5bdcec212d2",
+2026-12-26T21:07:47.9997218Z   "exact_paths": [
+2026-12-26T21:07:47.9997528Z     ".github/workflows/420grow-fast.yml",
+2026-12-26T21:07:47.9997821Z     ".github/workflows/420grow-r03-closeout-scope.yml",
+2026-12-26T21:07:47.9998301Z     ".github/workflows/420grow-r03-identity.yml",
+2026-12-26T21:07:47.9998581Z     ".github/workflows/420grow-v2-fast.yml",
+2026-12-26T21:07:47.9998873Z     ".github/workflows/420indexer.yml",
+2026-12-26T21:07:47.9999192Z     ".github/workflows/auth-13-ecosystem.yml",
+2026-12-26T21:07:47.9999484Z     ".github/workflows/docs-qualify.yml",
+2026-12-26T21:07:47.9999765Z     ".github/workflows/explorer-exp-2-1.yml",
+2026-12-26T21:07:48.0000075Z     ".github/workflows/resource-8a8-capacity-manifest.yml",
+2026-12-26T21:07:48.0000527Z     ".github/workflows/resource-protocol-audit.yml",
+2026-12-26T21:07:48.0000909Z     "docs/audit/420GROW-ACCEPTANCE-REGISTER.json",
+2026-12-26T21:07:48.0001473Z     "docs/audit/420GROW-PRE-TESTNET-ROADMAP.md",
+2026-12-26T21:07:48.0001787Z     "docs/audit/420GROW-R03-IDENTITY-SECURITY.md",
+2026-12-26T21:07:48.0002199Z     "docs/audit/420GROW-V2-16-SECURE-TESTNET-ACCEPTANCE.md",
+2026-12-26T21:07:48.0002652Z     "grow/cmd/private-server/identity_r03_test.go",
+2026-12-26T21:07:48.0002959Z     "grow/cmd/private-server/main.go",
+2026-12-26T21:07:48.0003274Z     "grow/dashboard/actions.go",
+2026-12-26T21:07:48.0003568Z     "grow/dashboard/auth.go",
+2026-12-26T21:07:48.0003823Z     "grow/dashboard/auth_test.go",
+2026-12-26T21:07:48.0004136Z     "grow/dashboard/authority_r02_integration_test.go",
+2026-12-26T21:07:48.0004423Z     "grow/dashboard/certificate.go",
+2026-12-26T21:07:48.0004690Z     "grow/dashboard/certificate_integration_test.go",
+2026-12-26T21:07:48.0005044Z     "grow/dashboard/identity_r03_integration_test.go",
+2026-12-26T21:07:48.0005332Z     "grow/dashboard/identity_r03_test.go",
+2026-12-26T21:07:48.0005980Z     "grow/dashboard/identity_ready.go",
+2026-12-26T21:07:48.0006245Z     "grow/dashboard/integration_test.go",
+2026-12-26T21:07:48.0006497Z     "grow/dashboard/mount.go",
+2026-12-26T21:07:48.0006765Z     "grow/dashboard/private_server.go",
+2026-12-26T21:07:48.0007017Z     "grow/dashboard/qualify.sql",
+2026-12-26T21:07:48.0007500Z     "grow/storage/migrations/0014_dashboard_dual_identity.up.sql",
+2026-12-26T21:07:48.0007827Z     "grow/storage/test/qualify.sh",
+2026-12-26T21:07:48.0008092Z     "grow/web/test/workspace.test.js",
+2026-12-26T21:07:48.0008364Z     "grow/web/workspace.html",
+2026-12-26T21:07:48.0008601Z     "grow/web/workspace.js",
+2026-12-26T21:07:48.0008877Z     "scripts/grow-identity/account-grants.sql",
+2026-12-26T21:07:48.0009174Z     "scripts/grow-identity/fixture.sql",
+2026-12-26T21:07:48.0009443Z     "scripts/grow-identity/legacy.sql",
+2026-12-26T21:07:48.0009727Z     "scripts/grow-identity/verify-closeout.py",
+2026-12-26T21:07:48.0010014Z     "scripts/grow-identity/verify-upgrade.sql",
+2026-12-26T21:07:48.0010299Z     "scripts/grow-v2-migrate.py"
+2026-12-26T21:07:48.0010582Z   ],
+2026-12-26T21:07:48.0010788Z   "unchanged_executable_jobs": 102,
+2026-12-26T21:07:48.0011043Z   "workflow_owners": [
+2026-12-26T21:07:48.0011294Z     ".github/workflows/resource-protocol-audit.yml",
+2026-12-26T21:07:48.0011753Z     ".github/workflows/resource-8a8-capacity-manifest.yml",
+2026-12-26T21:07:48.0012086Z     ".github/workflows/docs-qualify.yml",
+2026-12-26T21:07:48.0012354Z     ".github/workflows/420indexer.yml",
+2026-12-26T21:07:48.0012631Z     ".github/workflows/explorer-exp-2-1.yml",
+2026-12-26T21:07:48.0012921Z     ".github/workflows/420grow-fast.yml",
+2026-12-26T21:07:48.0013207Z     ".github/workflows/420grow-v2-fast.yml",
+2026-12-26T21:07:48.0013529Z     ".github/workflows/auth-13-ecosystem.yml"
+2026-12-26T21:07:48.0013787Z   ],
+2026-12-26T21:07:48.0014027Z   "retained_tests": 73,
+2026-12-26T21:07:48.0014259Z   "retained_evidence": 49
+2026-12-26T21:07:48.0014495Z }
+2026-12-26T21:07:48.0149813Z Post job cleanup.
+2026-12-26T21:07:48.0769322Z [command]/usr/bin/git version
+2026-12-26T21:07:48.0799408Z git version 2.56.1
+2026-12-26T21:07:48.0826376Z Temporarily overriding HOME='/home/runner/work/_temp/edbd4cf1-b510-4509-b0aa-27e291c157e3' before making global git config changes
+2026-12-26T21:07:48.0827390Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T21:07:48.0832319Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T21:07:48.0855079Z Removing SSH command configuration
+2026-12-26T21:07:48.0860790Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T21:07:48.0884965Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T21:07:48.1074261Z Removing HTTP extra header
+2026-12-26T21:07:48.1078797Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T21:07:48.1099367Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T21:07:48.1281409Z Removing includeIf entries pointing to credentials config files
+2026-12-26T21:07:48.1286208Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T21:07:48.1305563Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T21:07:48.1600220Z Evaluate and set job outputs
+2026-12-26T21:07:48.1606018Z Set output 'isolated'
+2026-12-26T21:07:48.1608510Z Cleaning up orphan processes

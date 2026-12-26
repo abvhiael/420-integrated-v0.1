@@ -139,6 +139,7 @@ func (p *PotopolyService) transition(ctx context.Context,r *potopolyRoom,op stri
 func (p *PotopolyService) Change(ctx context.Context,viewer,id string,x PotopolyChange)(map[string]any,error){
  if !uuid.MatchString(id)||!uuid.MatchString(x.RequestID)||x.ExpectedRevision<1{return nil,ErrInvalid}
  if x.ExpectedSubject!=""&&x.ExpectedSubject!=viewer{return nil,ErrForbidden}
+ if x.Action=="act"&&!pt15ValidIntent(x.Intent){return nil,ErrInvalid}
  req,_:=json.Marshal(x);digest:=ptDigest(req);tx,e:=p.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback()
  r,prior,e:=ptRead(ctx,tx,id,true);if e!=nil{return nil,e};if e=ptAllowed(ctx,tx,&r,viewer,true);e!=nil{return nil,e}
  var existing []byte;var subject sql.NullString

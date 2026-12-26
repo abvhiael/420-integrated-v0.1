@@ -12,7 +12,6 @@ import (
 
 	"github.com/420integrated/420-integrated/grow/assistance"
 	"github.com/420integrated/420-integrated/grow/cultivation"
-	"github.com/420integrated/420-integrated/grow/facility"
 	"github.com/420integrated/420-integrated/grow/harvest"
 	"github.com/420integrated/420-integrated/grow/inventory"
 	"github.com/420integrated/420-integrated/grow/plants"
@@ -36,6 +35,8 @@ type ActionInput struct {
 	Revision     int64   `json:"revision"`
 	Jurisdiction string  `json:"jurisdiction"`
 	RequestID    string  `json:"requestId"`
+	SubjectID    string  `json:"subjectId"`
+	Role         string  `json:"role"`
 }
 
 type SQLActions struct{ DB *sql.DB }
@@ -111,6 +112,9 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 	if in.Operation == "" || len(in.Label) > 160 || len(in.Reason) > 1000 || !tenantUUID.MatchString(in.RequestID) {
 		return ActionResult{}, errors.New("invalid private action")
 	}
+	if section == "administration" || section == "facilities" {
+		return ActionResult{}, a.administrative(r, session, section, in)
+	}
 	grant, err := a.grant(r, session)
 	if err != nil {
 		return ActionResult{}, err
@@ -137,25 +141,6 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 	now := time.Now().UTC()
 	id := in.RequestID
 	switch section {
-	case "facilities":
-		svc := facility.New(facility.SQLStore{DB: a.DB})
-		s := facility.Scope{TenantID: session.TenantID, Principal: scope, Membership: grant}
-		switch in.Operation {
-		case "create":
-			kind := facility.Kind(in.Kind)
-			parentID := in.ParentID
-			fid := in.FacilityID
-			if kind == facility.Facility {
-				parentID = ""
-				fid = ""
-			}
-			_, err = svc.Create(ctx, s, facility.Record{TenantID: session.TenantID, ID: id, ParentID: parentID,
-				FacilityID: fid, Kind: kind, Name: in.Label})
-		case "rename":
-			_, err = svc.Rename(ctx, s, facility.Kind(in.Kind), in.ID, in.Label, in.Revision)
-		default:
-			err = errors.New("unsupported facility action")
-		}
 	case "plants":
 		svc := plants.New(plants.SQLStore{DB: a.DB})
 		s := plants.Scope{TenantID: session.TenantID, Principal: scope, Membership: grant}

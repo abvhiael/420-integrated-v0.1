@@ -1,0 +1,213 @@
+name: CA-04 isolated capture correction and remaining browser qualification
+on:
+  push:
+    branches: [implementation/ca-04-ai]
+    paths: ['.github/workflows/ca04-corrective.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ca04-corrective
+  cancel-in-progress: false
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Exact corrective scope and two-engine regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/ca04-parity"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE"
+          test "$(cat "$dest/SOURCE")" = "$GITHUB_SHA"
+          git diff --name-only 16258c54b57ca44bae329f945f24548645f3f2de HEAD | sort > "$dest/CHANGED-PATHS"
+          printf '%s\n' .github/workflows/ca04-corrective.yml bong-goggles/web/core/canasta-engine.js bong-goggles/web/scripts/qualify-ca04-replay.mjs bong-goggles/web/scripts/qualify-ca04-simulation.mjs docs/games/classics/CA-04-AI.md packages/canasta/discard.go packages/canasta/testdata/discard-pile-vectors.json | sort | diff - "$dest/CHANGED-PATHS"
+          git ls-files -z packages/canasta bong-goggles/web/core/canasta-engine.js bong-goggles/web/core/canasta-rules.js bong-goggles/web/test/canasta-engine.test.js go.mod go.sum | sort -z | xargs -0 sha256sum > "$dest/SOURCE-CHECKSUMS"
+          CA02_OUTPUT="$dest/javascript.json" node --test bong-goggles/web/test/canasta-engine.test.js | tee "$dest/javascript.log"
+          CA02_OUTPUT="$dest/go.json" go test -count=1 -v ./packages/canasta | tee "$dest/go.log"
+          node packages/canasta/compare-parity.mjs "$dest/javascript.json" "$dest/go.json" "$dest/PARITY.json" | tee "$dest/parity.log"
+      - name: Seal corrective parity evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ca04-parity"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ca04-corrective-parity
+          path: ${{ runner.temp }}/ca04-parity/
+          if-no-files-found: error
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            bong-goggles/web/core
+            bong-goggles/web/scripts
+            qualification/ca04/run-51986655289
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay retained matches and resimulate only failed seed
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/ca04-recovery"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE"
+          test "$(cat "$dest/SOURCE")" = "$GITHUB_SHA"
+          sha256sum bong-goggles/web/core/canasta-{ai.js,ai-authority.js,engine.js,rules.js} bong-goggles/web/scripts/qualify-ca04-{replay,simulation}.mjs > "$dest/SOURCE-CHECKSUMS"
+          (cd qualification/ca04/run-51986655289 && sha256sum -c ARCHIVE-SHA256SUMS) > "$dest/retained-integrity.log"
+          node bong-goggles/web/scripts/qualify-ca04-replay.mjs qualification/ca04/run-51986655289 "$dest/REPLAY.json" | tee "$dest/replay.log"
+          CA04_EVIDENCE="$dest" node bong-goggles/web/scripts/qualify-ca04-simulation.mjs 4 8 1 832 2>&1 | tee "$dest/recovery.log"
+      - name: Seal recovery evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ca04-recovery"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ca04-corrective-recovery
+          path: ${{ runner.temp }}/ca04-recovery/
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify changed AI publication
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/ca04-browser"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/SOURCE"
+          test "$(cat "$dest/SOURCE")" = "$GITHUB_SHA"
+          npm ci --no-audit --no-fund
+          npm run build | tee "$dest/build.log"
+          node scripts/qualify-web.mjs | tee "$dest/publication.log"
+          for f in canasta-engine.js canasta-ai.js canasta-ai-authority.js canasta-local.js canasta-table.js canasta-table.html; do cmp "core/$f" "dist/core/$f"; done
+          grep -F 'CA-04 bounded AI publication:' "$dest/publication.log"
+      - name: Install Chromium only
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Qualify per-seat difficulty selection and actual computer actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          CA04_EVIDENCE="$RUNNER_TEMP/ca04-browser" node bong-goggles/web/scripts/qualify-ca04-browser.mjs 2>&1 | tee "$RUNNER_TEMP/ca04-browser/browser.log"
+      - name: Seal browser evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ca04-browser"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ca04-corrective-browser
+          path: ${{ runner.temp }}/ca04-browser/
+          if-no-files-found: error
+  archive:
+    needs: [parity, recovery, browser]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/ca04
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ca04-corrective-*
+          path: ${{ runner.temp }}/ca04-corrective
+      - name: Verify, aggregate and permanently archive corrective evidence
+        shell: bash
+        env:
+          PARITY: ${{ needs.parity.result }}
+          RECOVERY: ${{ needs.recovery.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          set -euo pipefail
+          dest="qualification/ca04/corrective-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          cp -a "$RUNNER_TEMP/ca04-corrective/." "$dest/"
+          python3 - "$dest" <<'PY'
+          import gzip,hashlib,json,os,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]);checks=0
+          for folder in sorted(d.iterdir()):
+              assert folder.is_dir()
+              assert (folder/'SOURCE').read_text().strip()==os.environ['GITHUB_SHA']
+              for line in (folder/'SHA256SUMS').read_text().splitlines():
+                  digest,name=line.split(maxsplit=1)
+                  assert hashlib.sha256((folder/name).read_bytes()).hexdigest()==digest,(folder,name)
+                  checks+=1
+          results={k:os.environ[k] for k in ('PARITY','RECOVERY','BROWSER')}
+          ok=all(v=='success' for v in results.values())
+          report={'source':os.environ['GITHUB_SHA'],'originalRun':51986655289,'run':int(os.environ['GITHUB_RUN_ID']),'qualificationResult':'success' if ok else 'incomplete','results':results,'archiveChecksums':checks}
+          if ok:
+              p=json.loads((d/'ca04-corrective-parity/PARITY.json').read_text());assert p['exact'] and p['vectors']==51
+              r=json.loads((d/'ca04-corrective-recovery/REPLAY.json').read_text());assert r['unchangedTerminalHashes']==2999 and r['blockedOriginalDeadlock']==1
+              s=json.loads((d/'ca04-corrective-recovery/SUMMARY.json').read_text());assert s['completed']==1 and s['illegalActions']==s['privateViolations']==s['deadlocks']==0
+              with gzip.open(d/'ca04-corrective-recovery/matches.jsonl.gz','rt') as f: rows=[json.loads(l) for l in f]
+              assert len(rows)==1 and rows[0]['seed']==3389300608 and not rows[0]['error'] and rows[0]['terminal']['phase']=='match'
+              assert len(json.loads((d/'ca04-corrective-browser/BROWSER.json').read_text()))==3
+              report.update({'completed':{'2':1000,'3':1000,'4':1000},'uniqueSeeds':3000,'retainedMatches':2999,'resimulatedMatches':1,'illegalActions':0,'privateViolations':0,'deadlocks':0,'parity':p,'replay':r,'correctedSeed':s})
+          (d/'AGGREGATE.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+          (cd "$dest" && find . -type f ! -name ARCHIVE-SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > ARCHIVE-SHA256SUMS && sha256sum -c ARCHIVE-SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$dest"
+          git commit -m "CA-04 evidence: archive corrective run $GITHUB_RUN_ID"
+          readback=$(mktemp -d)
+          git archive HEAD "$dest" | tar -xf - -C "$readback"
+          (cd "$readback/$dest" && sha256sum -c ARCHIVE-SHA256SUMS)
+          git push origin HEAD:refs/heads/implementation/ca-04-ai

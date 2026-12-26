@@ -1,11 +1,11 @@
 # 420Grow pre-testnet remediation programme
 
-Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01 is authorized; subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
+Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01 and GROW-R02 are authorized; subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
 
 | Step | Scope | State |
 | --- | --- | --- |
 | GROW-R01 | Canonical inventory and exact-source reconciliation | CLOSED |
-| GROW-R02 | Protocol contracts and authority isolation | IN PROGRESS |
+| GROW-R02 | Protocol contracts and authority isolation | QUALIFIED — INTEGRATION PENDING |
 | GROW-R03 | Identity, authentication and session security | PROPOSED |
 | GROW-R04 | Database architecture, migrations and isolation | PROPOSED |
 | GROW-R05 | Tenant, membership and facility administration | PROPOSED |
@@ -40,3 +40,9 @@ GROW-R01-Q01–Q06 qualification executed against baseline `915e829f3932f8e0a1c3
 Seven actual exact-head PR workflows completed successfully. Five scope-only gates validated the 20-path integration diff and unchanged executable bodies of 83 existing jobs; the two Grow scope jobs passed and the application suites were skipped. In total, 85 jobs were skipped, not passed. No application, ResourceProtocol, Resource 8A8, database, browser or contract suite was executed for integration. The PR results supersede the preliminary branch preflights; no qualification credit is attributed to incomplete preflights. Branch API confirmed main unprotected, no required status checks and no active ruleset; exact merge requirements were verified. Five unrelated non-required Cloudflare preview checks failed and were not rerun; no deployment or preview success is asserted.
 
 [Permanent exact PR receipts and job logs](https://github.com/abvhiael/420-integrated-v0.1/tree/62a858a99f04c886016a2f9ee2131b9d58d3fdfa/qualification/cc28d26b849ed9e805512fafc1b472788a7a6a9d/grow-r01-pr-closeout) — 12/12 manifest entries independently verified, in addition to 17/17 original AST and qualification entries. Total 29/29. The qualified source is preserved, the milestone is formally closed, and GROW-R02 is the next proposed milestone. No additional milestone is authorized by this closeout. GROW-V2-16 and live testnet/production acceptance remain blocked; release disposition NO_GO.
+
+## GROW-R02 qualification result — December 26, 2026
+
+**PASS — integration pending.** Exact candidate `eae5c3b7ed414789886a8f8e056efbe9cc076cf3` passed [run 51996675276](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51996675276): 76 Go tests/subtests across seven packages, one real PostgreSQL private HTTP/SQL integration test (13 migrations), 16 browser-interface tests; zero failures or skips in these test counts. Consumer-only architecture retained: 22 Genesis apps, 14 consumer services, 44 canonical service IDs, 29 fixed namespace assignments, 18 pinned authority artifacts, 15 Grow production packages, zero Grow-owned contracts and zero unauthorized production dependencies. The initial verifier-only failure (Go cgo pseudo-import C) was corrected; both historical guards from the initial run passed and are retained with verified unchanged inputs.
+
+[Exact qualification evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/2ff11be745dc4c52ad3d09d162f02aeb1f1be0d3/qualification/eae5c3b7ed414789886a8f8e056efbe9cc076cf3/grow-r02-authority) (14/14), [original receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/66d062632dea0f6ba140842e9c3d4e70e30c33f5/qualification/eae5c3b7ed414789886a8f8e056efbe9cc076cf3/grow-r02-receipts) (6/6), [first-attempt evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/a5e26f32f2fe2b9c1daa9bf4c18256a5b09bc5de/qualification/0583d92c381641668e721cdf72b7e4c1102e44a3/grow-r02-first-attempt) (5/5): 25/25 manifest entries independently verified. Main reconciliation to `2c6a3287412458ae10e22c0a0665337200e5943d` compared complete trees: 303 concurrent changed paths, zero overlap and zero changes to Grow, canonical authority or relevant dependency paths. Qualified candidate retained. PR scheduler isolation and merge remain outstanding. No live adapter or deployment qualification is claimed; release remains NO_GO.

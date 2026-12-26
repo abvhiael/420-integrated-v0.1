@@ -1,0 +1,30 @@
+{"players":4,"shard":8,"processed":10,"completed":10,"commands":4836,"failures":0}
+{"players":4,"shard":8,"processed":20,"completed":20,"commands":10129,"failures":0}
+{"players":4,"shard":8,"processed":30,"completed":30,"commands":15088,"failures":0}
+seed 3389300608 version 172 no legal AI command at version 172
+{"players":4,"shard":8,"processed":40,"completed":39,"commands":19228,"failures":1}
+{"players":4,"shard":8,"processed":50,"completed":49,"commands":23776,"failures":1}
+{"players":4,"shard":8,"processed":60,"completed":59,"commands":28002,"failures":1}
+{"players":4,"shard":8,"processed":70,"completed":69,"commands":32981,"failures":1}
+{"players":4,"shard":8,"processed":80,"completed":79,"commands":37636,"failures":1}
+{"players":4,"shard":8,"processed":90,"completed":89,"commands":41827,"failures":1}
+{"players":4,"shard":8,"processed":100,"completed":99,"commands":46362,"failures":1}
+{"players":4,"shard":8,"requested":100,"completed":99,"commands":46362,"hands":647,"illegalActions":0,"privateViolations":0,"deadlocks":1,"failures":1,"fallbacks":0,"rejectedProposals":580,"maxEvaluated":45,"maxDecisionMs":174.084531,"maxCommands":701,"levels":{"Easy":{"decisions":15065,"winners":60,"seats":133,"scoreTotal":585375,"actions":{"capture":1134,"discard":6284,"draw":5362,"meld":1897,"out":208,"next":180}},"Medium":{"decisions":15546,"winners":68,"seats":133,"scoreTotal":617435,"actions":{"draw":5457,"meld":2133,"discard":6408,"capture":1163,"out":209,"next":176}},"Hard":{"decisions":15751,"winners":70,"seats":134,"scoreTotal":637940,"actions":{"draw":5482,"meld":2287,"discard":6408,"capture":1153,"out":226,"next":195}}},"mixedMatches":25}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+99 !== 100
+
+    at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-ca04-simulation.mjs:37:43 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 99,
+  expected: 100,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

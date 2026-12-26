@@ -151,7 +151,7 @@ function drawCard(s){
 // Only authoritative persisted snapshots may be restored; this validates card/debt invariants,
 // not identity or authorization. The exact deck order, held cards and unpaid queue are durable.
 export function validateCardState(s){
- require(s&&s.version===RULES.version&&Array.isArray(s.players)&&integer(s.players.length,RULES.minPlayers,RULES.maxPlayers)&&seat(s,s.turn)&&Array.isArray(s.decks)&&s.decks.length===2&&Array.isArray(s.releaseOwners)&&s.releaseOwners.length===2&&Array.isArray(s.payments)&&s.payments.length<=5,'CARD_STATE');
+ require(s&&s.version===RULES.version&&Array.isArray(s.players)&&integer(s.players.length,RULES.minPlayers,RULES.maxPlayers)&&seat(s,s.turn)&&Array.isArray(s.decks)&&s.decks.length===2&&Array.isArray(s.releaseOwners)&&s.releaseOwners.length===2&&Array.isArray(s.payments)&&s.payments.length<=s.players.length-1,'CARD_STATE');
  const seen=new Set();for(let d=0;d<2;d++){require(Array.isArray(s.decks[d]),'CARD_STATE');for(const id of s.decks[d]){require(integer(id,d*32+1,d*32+32)&&!seen.has(id),'CARD_STATE');seen.add(id);}}
  for(const id of [5,22]){const owner=s.releaseOwners[releaseSlot(id)];require(owner===-1||seat(s,owner),'CARD_STATE');if(owner>=0){require(!seen.has(id),'CARD_STATE');seen.add(id);}}require(seen.size===64,'CARD_STATE');
  require(integer(s.lastCard,0,64)&&integer(s.cardExtra,0,1000000)&&Array.isArray(s.draws)&&s.draws.length===2&&s.draws.every(n=>integer(n,0,Number.MAX_SAFE_INTEGER))&&s.players.every(p=>integer(p.skip,0,1000000)&&(!p.bankrupt||p.skip===0)),'CARD_STATE');

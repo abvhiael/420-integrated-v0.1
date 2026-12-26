@@ -19,7 +19,20 @@
       "id": "GROW-R02",
       "title": "Protocol contracts and authority isolation",
       "status": "IN_PROGRESS",
-      "qualification_status": "PENDING"
+      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "qualified_sha": "eae5c3b7ed414789886a8f8e056efbe9cc076cf3",
+      "qualification_run": 51996675276,
+      "qualified_on": "2026-12-26",
+      "go_packages_passed": 7,
+      "go_tests_and_subtests_passed": 76,
+      "postgres_integration_passed": 1,
+      "browser_interface_tests_passed": 16,
+      "manifest_entries_verified": 25,
+      "evidence_archive": "2ff11be745dc4c52ad3d09d162f02aeb1f1be0d3",
+      "receipts_archive": "66d062632dea0f6ba140842e9c3d4e70e30c33f5",
+      "first_attempt_archive": "a5e26f32f2fe2b9c1daa9bf4c18256a5b09bc5de",
+      "reconciled_main": "2c6a3287412458ae10e22c0a0665337200e5943d",
+      "disjoint_main_paths": 303
     },
     {
       "id": "GROW-R03",

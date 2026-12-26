@@ -28,7 +28,7 @@ test('PT-03.1–.3 canonical board, player state, dice and sequencing',()=>{
  assert.equal(BOARD.length,40);assert.equal(new Set(BOARD.filter(b=>b.id).map(b=>b.id)).size,29);assert.equal(BOARD.filter(b=>b.kind==='property').length,23);assert.equal(BOARD.filter(b=>b.kind==='network').length,4);assert.equal(BOARD.filter(b=>b.kind==='utility').length,2);
  assert.equal(BOARD.filter(b=>b.kind==='tax').length,3);assert.equal(BOARD.filter(b=>b.kind==='good-karma').length,2);assert.equal(BOARD.filter(b=>b.kind==='high-risk').length,2);
  assert.deepEqual([0,10,20,30].map(i=>BOARD[i].kind),['chill','busted','harvest','lockup']);assert.ok(BOARD.every((b,i)=>b.index===i&&b.x>0&&b.y>0&&b.x<1254&&b.y<1254));assert.equal(new Set(BOARD.map(b=>b.x+','+b.y)).size,40);
- for(const n of [1,7,2.5,0])assert.throws(()=>newGame(n),/PLAYER_COUNT/);
+ for(const n of [1,9,2.5,0])assert.throws(()=>newGame(n),/PLAYER_COUNT/);
  for(let n=2;n<=6;n++){let t=scenario('initial-'+n,n);assert.equal(t.s.players.length,n);assert.ok(t.s.players.every(p=>p.cash===1500&&p.position===0));}
  const t=scenario('turn-and-dice',3);
  t.do('roll',{actor:1,d1:1,d2:2},'ACTOR');t.do('roll',{seq:1,d1:1,d2:2},'STALE');t.do('roll',{d1:0,d2:7},'DICE');t.do('end',{},'PHASE');
@@ -235,3 +235,12 @@ test('PT-04 full-match replay with actual cards and invariant coverage',()=>{
  assert.equal(counts.completedMatches,3,'all three full-card matches must complete');console.log(JSON.stringify({outcomes,...counts}));
 });
 test.after(()=>{if(process.env.PT05_TRACE)writeFileSync(process.env.PT05_TRACE,trace.map(x=>JSON.stringify(x)).join('\n')+'\n');if(process.env.PT05_SUMMARY)writeFileSync(process.env.PT05_SUMMARY,JSON.stringify(counts,null,2)+'\n');});
+
+test('PT-11 eight seats and queued card debt preserve canonical financial authority',()=>{
+ for(let n=2;n<=8;n++){const s=newGame(n,197,'eight-seat-'+n);assert.equal(s.players.length,n);assert.equal(s.auction.passed.length,n);assert.deepEqual(restoreGame(s),s);}
+ const s=newGame(8,197,'eight-seat-obligations'),c=CARDS.find(c=>c.effect==='pay-each');assert.ok(c);
+ s.players[0].position=c.deck==='good-karma'?16:11;s.phase='card';s.deck=c.deck;const d=c.deck==='good-karma'?0:1;
+ s.decks[d]=[c.id,...s.decks[d].filter(x=>x!==c.id)];s.players[0].cash=0;s.assets[1].owner=0;
+ const next=applyCommand(s,{kind:'draw-card',actor:0,matchId:s.matchId,seq:s.seq});
+ assert.equal(next.phase,'debt');assert.equal(next.payments.length,6);assert.deepEqual(restoreGame(next),next);
+});

@@ -9,9 +9,11 @@ on:
       - 'implementation/pt-08-board'
       - 'implementation/pt-09-ai'
       - 'implementation/pt-10-local'
+      - 'implementation/pt-11-multiplayer'
       - 'implementation/ca-01-foundation'
       - 'implementation/ca-02-engine' # dedicated engine and integration qualification
       - 'implementation/ca-03-tabletop' # dedicated local tabletop qualification
+      - 'implementation/ca-04-ai' # dedicated Canasta AI qualification
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"

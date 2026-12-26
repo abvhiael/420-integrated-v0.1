@@ -10,7 +10,7 @@ import {canastaDeck} from '../core/canasta-rules.js';
 import {newCanasta,applyCanasta,validateCanasta,canonicalCanasta} from '../core/canasta-engine.js';
 import {chooseCanastaAI,aiActingSeat} from '../core/canasta-ai-authority.js';
 import {rankedCanastaActions,AI_BUDGETS,DIFFICULTIES} from '../core/canasta-ai.js';
-const players=Number(process.argv[2]),shard=Number(process.argv[3]),count=Number(process.argv[4]??100);assert.ok([2,3,4].includes(players)&&Number.isInteger(shard)&&shard>=0&&shard<10&&count===100);
+const players=Number(process.argv[2]),shard=Number(process.argv[3]),count=Number(process.argv[4]??100),only=process.argv[5]===undefined?null:Number(process.argv[5]);assert.ok([2,3,4].includes(players)&&Number.isInteger(shard)&&shard>=0&&shard<10&&(only===null?count===100:count===1&&Number.isInteger(only)&&only>=shard*100&&only<(shard+1)*100));
 const dest=process.env.CA04_EVIDENCE??'.',deck=canastaDeck().map(c=>c.id);
 const gz=createGzip({level:6}),stream=createWriteStream(resolve(dest,'matches.jsonl.gz')),done=pipeline(gz,stream);
 function rng(seed){let x=seed>>>0||1;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return x>>>0}}
@@ -21,7 +21,7 @@ const keys=['seat','players','version','hand','turn','phase','solo','scores','ha
 function guard(p,state,seat,level){if(Object.keys(p).sort().join(',')!==keys||p.seat!==seat||p.handCards.length!==state.hands[seat].length||p.handCards.some((id,i)=>id!==state.hands[seat][i])||p.stockCount!==state.stock.length||p.witnesses.some(c=>c.seat!==seat||c.version!==state.version||[...(c.melds??[]).flatMap(m=>m.cards),...(c.card?[c.card]:[]),...(c.discard?[c.discard]:[])].some(id=>!p.handCards.includes(id)))){stats.privateViolations++;throw Error('privacy')};return rankedCanastaActions(p,level)}
 async function emit(x){if(!gz.write(JSON.stringify(x)+'\n'))await once(gz,'drain')}
 try{
-for(let k=0;k<count;k++){const index=shard*100+k,seed=(0xca040000+players*10000+index)>>>0,random=rng(seed),levels=Array.from({length:players},(_,i)=>DIFFICULTIES[index%4===3?(Math.floor(index/4)+i)%3:index%4]);if(new Set(levels).size>1)stats.mixedMatches++;for(const l of levels)stats.levels[l].seats++;
+for(let k=0;k<count;k++){const index=only??shard*100+k,seed=(0xca040000+players*10000+index)>>>0,random=rng(seed),levels=Array.from({length:players},(_,i)=>DIFFICULTIES[index%4===3?(Math.floor(index/4)+i)%3:index%4]);if(new Set(levels).size>1)stats.mixedMatches++;for(const l of levels)stats.levels[l].seats++;
 const dealer=uniform(random,players),initialDeck=shuffle(random);let state=newCanasta(players,{dealer,deck:initialDeck}),observed=[],observedTop='',journal=[],maxDecision=0,error='';const hands=[initialDeck];state.events=[];
 try{while(state.phase!=='match'){
  if(journal.length>=12000||state.hand>200)throw Error('bounded-match-command-limit');const seat=aiActingSeat(state),level=levels[seat],start=performance.now();let violation=false;const d=chooseCanastaAI(state,level,{observed,decider:(p,l)=>{try{return guard(p,state,seat,l)}catch(e){violation=true;throw e}}});if(violation)throw Error('private-information violation');const ms=performance.now()-start;maxDecision=Math.max(maxDecision,ms);stats.maxDecisionMs=Math.max(stats.maxDecisionMs,ms);if(!d){stats.deadlocks++;throw Error('no legal AI command at version '+state.version)}assert.ok(d.evaluated<=AI_BUDGETS[level]);stats.maxEvaluated=Math.max(stats.maxEvaluated,d.evaluated);stats.fallbacks+=Number(d.fallback);stats.rejectedProposals+=d.rejected;const c=d.command;

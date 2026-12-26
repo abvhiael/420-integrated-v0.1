@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: ca07-responsive
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   qualify:
     runs-on: ubuntu-24.04
@@ -49,7 +49,7 @@ jobs:
           python3 - <<'PY' | tee "$dest/scope.log"
           import json,os,subprocess,pathlib
           base='c9ac8d6671537c9aad1a38f7d488d571978e5b91'
-          pins=json.loads('{"bong-goggles/web/core/canasta-accessibility.js":"007182d1f192b6cdb26a7566335eff7e46238efa","bong-goggles/web/core/canasta-online.css":"2b556d08eb6582aeec8cbee8fdc57a769951c0b5","bong-goggles/web/core/canasta-online.html":"d2dfde44d77d595511db4b228b34516bf1589d35","bong-goggles/web/core/canasta-online.js":"c9092a2bb8e7c30554ec72c41637ea443af0e9b6","bong-goggles/web/core/canasta-table.css":"f000df2fc0613418f184d781cbf5632b57354a06","bong-goggles/web/core/canasta-table.html":"034b12d56e5205cc244f13f505b2b8194640c489","bong-goggles/web/core/canasta-table.js":"5afa62e3cbb0001046d2c3c1fb8c829ab224d9c3","bong-goggles/web/scripts/qualify-ca07-browser.mjs":"dc711ad4c597ec0ec7461e1b86a4223301d9df03","bong-goggles/web/scripts/qualify-ca07-online.mjs":"86f51d0bbefa43b3465b9e51cf866677084bb9b4","bong-goggles/web/scripts/qualify-web.mjs":"f0631009b693a772b06a644a14fb48ce9748eb48","services/bong-goggles-account-social/ca07_browser_integration_test.go":"04c980b177e64ba98cf5639c3c71e98e121f9339"}')
+          pins=json.loads('{"bong-goggles/web/core/canasta-accessibility.js":"f783f20974bfc036d66b8e6e52b547cd31b37f12","bong-goggles/web/core/canasta-online.css":"2b556d08eb6582aeec8cbee8fdc57a769951c0b5","bong-goggles/web/core/canasta-online.html":"d2dfde44d77d595511db4b228b34516bf1589d35","bong-goggles/web/core/canasta-online.js":"c9092a2bb8e7c30554ec72c41637ea443af0e9b6","bong-goggles/web/core/canasta-table.css":"f000df2fc0613418f184d781cbf5632b57354a06","bong-goggles/web/core/canasta-table.html":"034b12d56e5205cc244f13f505b2b8194640c489","bong-goggles/web/core/canasta-table.js":"5afa62e3cbb0001046d2c3c1fb8c829ab224d9c3","bong-goggles/web/scripts/qualify-ca07-browser.mjs":"33e4013be6b957142ef565a3be0addf9c1e3275f","bong-goggles/web/scripts/qualify-ca07-online.mjs":"86f51d0bbefa43b3465b9e51cf866677084bb9b4","bong-goggles/web/scripts/qualify-web.mjs":"f0631009b693a772b06a644a14fb48ce9748eb48","services/bong-goggles-account-social/ca07_browser_integration_test.go":"04c980b177e64ba98cf5639c3c71e98e121f9339"}')
           actual=set(subprocess.check_output(['git','diff','--no-renames','--name-only',base,'HEAD'],text=True).splitlines())
           assert actual==set(pins)|{'.github/workflows/ca07-responsive.yml'},actual
           for p,sha in pins.items():

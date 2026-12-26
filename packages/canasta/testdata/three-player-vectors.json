@@ -1,0 +1,789 @@
+[
+  {
+    "name": "first-capture-forms-partners",
+    "state": {
+      "rules": "1.0.0",
+      "players": 3,
+      "version": 0,
+      "hand": 1,
+      "dealer": 2,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "history": [],
+      "events": [],
+      "stock": [
+        "0:clubs:2",
+        "0:clubs:3",
+        "0:clubs:5",
+        "0:clubs:6",
+        "0:clubs:7",
+        "0:clubs:8",
+        "0:clubs:9",
+        "0:clubs:10",
+        "0:clubs:j",
+        "0:diamonds:2",
+        "0:diamonds:3",
+        "0:diamonds:4",
+        "0:diamonds:5",
+        "0:diamonds:6",
+        "0:diamonds:7",
+        "0:diamonds:8",
+        "0:diamonds:9",
+        "0:diamonds:10",
+        "0:diamonds:j",
+        "0:hearts:2",
+        "0:hearts:3",
+        "0:hearts:4",
+        "0:hearts:5",
+        "0:hearts:6",
+        "0:hearts:7",
+        "0:hearts:8",
+        "0:hearts:9",
+        "0:hearts:10",
+        "0:hearts:j",
+        "0:spades:a",
+        "0:spades:2",
+        "0:spades:3",
+        "0:spades:4",
+        "0:spades:5",
+        "0:spades:6",
+        "0:spades:7",
+        "0:spades:8",
+        "0:spades:9",
+        "0:spades:10",
+        "0:spades:j",
+        "0:spades:k",
+        "0:joker:0",
+        "0:joker:1",
+        "1:clubs:a",
+        "1:clubs:2",
+        "1:clubs:3",
+        "1:clubs:4",
+        "1:clubs:5",
+        "1:clubs:6",
+        "1:clubs:7",
+        "1:clubs:8",
+        "1:clubs:9",
+        "1:clubs:10",
+        "1:clubs:j",
+        "1:clubs:k",
+        "1:diamonds:a",
+        "1:diamonds:2",
+        "1:diamonds:3",
+        "1:diamonds:4",
+        "1:diamonds:5",
+        "1:diamonds:6",
+        "1:diamonds:7",
+        "1:diamonds:8",
+        "1:diamonds:9",
+        "1:diamonds:10",
+        "1:diamonds:j",
+        "1:diamonds:k",
+        "1:hearts:a",
+        "1:hearts:2",
+        "1:hearts:3",
+        "1:hearts:4",
+        "1:hearts:5",
+        "1:hearts:6",
+        "1:hearts:7",
+        "1:hearts:8",
+        "1:hearts:9",
+        "1:hearts:10",
+        "1:hearts:j",
+        "1:hearts:k",
+        "1:spades:a",
+        "1:spades:2",
+        "1:spades:3",
+        "1:spades:4",
+        "1:spades:5",
+        "1:spades:6",
+        "1:spades:7",
+        "1:spades:8",
+        "1:spades:9",
+        "1:spades:10",
+        "1:spades:j",
+        "1:spades:q",
+        "1:spades:k",
+        "1:joker:0",
+        "1:joker:1"
+      ],
+      "hands": [
+        [
+          "0:clubs:k",
+          "0:diamonds:k",
+          "0:clubs:a",
+          "0:diamonds:a",
+          "0:hearts:a",
+          "0:clubs:q"
+        ],
+        [],
+        []
+      ],
+      "reds": [
+        [],
+        [],
+        []
+      ],
+      "melds": [
+        [],
+        [
+          {
+            "rank": "q",
+            "cards": [
+              "0:diamonds:q",
+              "0:hearts:q",
+              "0:spades:q"
+            ]
+          }
+        ],
+        [
+          {
+            "rank": "q",
+            "cards": [
+              "1:clubs:q",
+              "1:diamonds:q",
+              "1:hearts:q"
+            ]
+          }
+        ]
+      ],
+      "discard": [
+        "0:clubs:4",
+        "0:hearts:k"
+      ],
+      "solo": -1,
+      "ever": [
+        false,
+        false,
+        false
+      ],
+      "turn": 0,
+      "phase": "draw",
+      "permission": "none",
+      "drawn": "stock",
+      "prior": false,
+      "usedExisting": false,
+      "created": [],
+      "additional": false,
+      "out": -1,
+      "concealed": false,
+      "reason": "",
+      "winners": []
+    },
+    "steps": [
+      {
+        "command": {
+          "type": "capture",
+          "seat": 0,
+          "version": 0,
+          "melds": [
+            {
+              "rank": "k",
+              "cards": [
+                "0:clubs:k",
+                "0:diamonds:k"
+              ]
+            },
+            {
+              "rank": "a",
+              "cards": [
+                "0:clubs:a",
+                "0:diamonds:a",
+                "0:hearts:a"
+              ]
+            }
+          ]
+        },
+        "expect": {
+          "ok": true,
+          "solo": 0,
+          "phase": "meld",
+          "partnerMeldSize": 6
+        }
+      }
+    ]
+  },
+  {
+    "name": "stock-end-before-partnership",
+    "state": {
+      "rules": "1.0.0",
+      "players": 3,
+      "version": 0,
+      "hand": 1,
+      "dealer": 2,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "history": [],
+      "events": [],
+      "stock": [],
+      "hands": [
+        [
+          "0:clubs:q"
+        ],
+        [
+          "0:diamonds:q"
+        ],
+        [
+          "0:clubs:a"
+        ]
+      ],
+      "reds": [
+        [],
+        [],
+        []
+      ],
+      "melds": [
+        [],
+        [],
+        []
+      ],
+      "discard": [
+        "0:clubs:2",
+        "0:clubs:4",
+        "0:clubs:5",
+        "0:clubs:6",
+        "0:clubs:7",
+        "0:clubs:8",
+        "0:clubs:9",
+        "0:clubs:10",
+        "0:clubs:j",
+        "0:clubs:k",
+        "0:diamonds:a",
+        "0:diamonds:2",
+        "0:diamonds:3",
+        "0:diamonds:4",
+        "0:diamonds:5",
+        "0:diamonds:6",
+        "0:diamonds:7",
+        "0:diamonds:8",
+        "0:diamonds:9",
+        "0:diamonds:10",
+        "0:diamonds:j",
+        "0:diamonds:k",
+        "0:hearts:a",
+        "0:hearts:2",
+        "0:hearts:3",
+        "0:hearts:4",
+        "0:hearts:5",
+        "0:hearts:6",
+        "0:hearts:7",
+        "0:hearts:8",
+        "0:hearts:9",
+        "0:hearts:10",
+        "0:hearts:j",
+        "0:hearts:q",
+        "0:hearts:k",
+        "0:spades:a",
+        "0:spades:2",
+        "0:spades:3",
+        "0:spades:4",
+        "0:spades:5",
+        "0:spades:6",
+        "0:spades:7",
+        "0:spades:8",
+        "0:spades:9",
+        "0:spades:10",
+        "0:spades:j",
+        "0:spades:q",
+        "0:spades:k",
+        "0:joker:0",
+        "0:joker:1",
+        "1:clubs:a",
+        "1:clubs:2",
+        "1:clubs:3",
+        "1:clubs:4",
+        "1:clubs:5",
+        "1:clubs:6",
+        "1:clubs:7",
+        "1:clubs:8",
+        "1:clubs:9",
+        "1:clubs:10",
+        "1:clubs:j",
+        "1:clubs:q",
+        "1:clubs:k",
+        "1:diamonds:a",
+        "1:diamonds:2",
+        "1:diamonds:3",
+        "1:diamonds:4",
+        "1:diamonds:5",
+        "1:diamonds:6",
+        "1:diamonds:7",
+        "1:diamonds:8",
+        "1:diamonds:9",
+        "1:diamonds:10",
+        "1:diamonds:j",
+        "1:diamonds:q",
+        "1:diamonds:k",
+        "1:hearts:a",
+        "1:hearts:2",
+        "1:hearts:3",
+        "1:hearts:4",
+        "1:hearts:5",
+        "1:hearts:6",
+        "1:hearts:7",
+        "1:hearts:8",
+        "1:hearts:9",
+        "1:hearts:10",
+        "1:hearts:j",
+        "1:hearts:q",
+        "1:hearts:k",
+        "1:spades:a",
+        "1:spades:2",
+        "1:spades:3",
+        "1:spades:4",
+        "1:spades:5",
+        "1:spades:6",
+        "1:spades:7",
+        "1:spades:8",
+        "1:spades:9",
+        "1:spades:10",
+        "1:spades:j",
+        "1:spades:q",
+        "1:spades:k",
+        "1:joker:0",
+        "1:joker:1",
+        "0:clubs:3"
+      ],
+      "solo": -1,
+      "ever": [
+        false,
+        false,
+        false
+      ],
+      "turn": 0,
+      "phase": "draw",
+      "permission": "none",
+      "drawn": "stock",
+      "prior": false,
+      "usedExisting": false,
+      "created": [],
+      "additional": false,
+      "out": -1,
+      "concealed": false,
+      "reason": "",
+      "winners": []
+    },
+    "steps": [
+      {
+        "command": {
+          "type": "draw",
+          "seat": 0,
+          "version": 0
+        },
+        "expect": {
+          "ok": true,
+          "phase": "hand",
+          "solo": -1,
+          "delta": -10
+        }
+      }
+    ]
+  },
+  {
+    "name": "partnership-wild-cap-collision",
+    "state": {
+      "rules": "1.0.0",
+      "players": 3,
+      "version": 0,
+      "hand": 1,
+      "dealer": 2,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "history": [],
+      "events": [],
+      "stock": [
+        "0:clubs:3",
+        "0:clubs:5",
+        "0:clubs:6",
+        "0:clubs:7",
+        "0:clubs:8",
+        "0:clubs:9",
+        "0:clubs:10",
+        "0:clubs:j",
+        "0:diamonds:3",
+        "0:diamonds:4",
+        "0:diamonds:5",
+        "0:diamonds:6",
+        "0:diamonds:7",
+        "0:diamonds:8",
+        "0:diamonds:9",
+        "0:diamonds:10",
+        "0:diamonds:j",
+        "0:hearts:3",
+        "0:hearts:4",
+        "0:hearts:5",
+        "0:hearts:6",
+        "0:hearts:7",
+        "0:hearts:8",
+        "0:hearts:9",
+        "0:hearts:10",
+        "0:hearts:j",
+        "0:spades:a",
+        "0:spades:3",
+        "0:spades:4",
+        "0:spades:5",
+        "0:spades:6",
+        "0:spades:7",
+        "0:spades:8",
+        "0:spades:9",
+        "0:spades:10",
+        "0:spades:j",
+        "0:spades:k",
+        "0:joker:0",
+        "0:joker:1",
+        "1:clubs:a",
+        "1:clubs:2",
+        "1:clubs:3",
+        "1:clubs:4",
+        "1:clubs:5",
+        "1:clubs:6",
+        "1:clubs:7",
+        "1:clubs:8",
+        "1:clubs:9",
+        "1:clubs:10",
+        "1:clubs:j",
+        "1:clubs:k",
+        "1:diamonds:a",
+        "1:diamonds:2",
+        "1:diamonds:3",
+        "1:diamonds:4",
+        "1:diamonds:5",
+        "1:diamonds:6",
+        "1:diamonds:7",
+        "1:diamonds:8",
+        "1:diamonds:9",
+        "1:diamonds:10",
+        "1:diamonds:j",
+        "1:diamonds:q",
+        "1:diamonds:k",
+        "1:hearts:a",
+        "1:hearts:2",
+        "1:hearts:3",
+        "1:hearts:4",
+        "1:hearts:5",
+        "1:hearts:6",
+        "1:hearts:7",
+        "1:hearts:8",
+        "1:hearts:9",
+        "1:hearts:10",
+        "1:hearts:j",
+        "1:hearts:q",
+        "1:hearts:k",
+        "1:spades:a",
+        "1:spades:2",
+        "1:spades:3",
+        "1:spades:4",
+        "1:spades:5",
+        "1:spades:6",
+        "1:spades:7",
+        "1:spades:8",
+        "1:spades:9",
+        "1:spades:10",
+        "1:spades:j",
+        "1:spades:q",
+        "1:spades:k",
+        "1:joker:0",
+        "1:joker:1"
+      ],
+      "hands": [
+        [
+          "0:clubs:k",
+          "0:diamonds:k",
+          "0:clubs:a",
+          "0:diamonds:a",
+          "0:hearts:a",
+          "1:clubs:q"
+        ],
+        [],
+        []
+      ],
+      "reds": [
+        [],
+        [],
+        []
+      ],
+      "melds": [
+        [],
+        [
+          {
+            "rank": "q",
+            "cards": [
+              "0:clubs:q",
+              "0:diamonds:q",
+              "0:clubs:2",
+              "0:diamonds:2"
+            ]
+          }
+        ],
+        [
+          {
+            "rank": "q",
+            "cards": [
+              "0:hearts:q",
+              "0:spades:q",
+              "0:hearts:2",
+              "0:spades:2"
+            ]
+          }
+        ]
+      ],
+      "discard": [
+        "0:clubs:4",
+        "0:hearts:k"
+      ],
+      "solo": -1,
+      "ever": [
+        false,
+        false,
+        false
+      ],
+      "turn": 0,
+      "phase": "draw",
+      "permission": "none",
+      "drawn": "stock",
+      "prior": false,
+      "usedExisting": false,
+      "created": [],
+      "additional": false,
+      "out": -1,
+      "concealed": false,
+      "reason": "",
+      "winners": []
+    },
+    "steps": [
+      {
+        "command": {
+          "type": "capture",
+          "seat": 0,
+          "version": 0,
+          "melds": [
+            {
+              "rank": "k",
+              "cards": [
+                "0:clubs:k",
+                "0:diamonds:k"
+              ]
+            },
+            {
+              "rank": "a",
+              "cards": [
+                "0:clubs:a",
+                "0:diamonds:a",
+                "0:hearts:a"
+              ]
+            }
+          ]
+        },
+        "expect": {
+          "ok": false,
+          "error": "action"
+        }
+      }
+    ]
+  },
+  {
+    "name": "individual-red-three-settlement",
+    "state": {
+      "rules": "1.0.0",
+      "players": 3,
+      "version": 0,
+      "hand": 1,
+      "dealer": 2,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "history": [],
+      "events": [],
+      "stock": [],
+      "hands": [
+        [
+          "0:clubs:a"
+        ],
+        [
+          "0:diamonds:a"
+        ],
+        [
+          "0:hearts:a"
+        ]
+      ],
+      "reds": [
+        [],
+        [
+          "0:diamonds:3",
+          "0:hearts:3"
+        ],
+        [
+          "1:diamonds:3"
+        ]
+      ],
+      "melds": [
+        [
+          {
+            "rank": "k",
+            "cards": [
+              "0:clubs:k",
+              "0:diamonds:k",
+              "0:hearts:k"
+            ]
+          }
+        ],
+        [
+          {
+            "rank": "q",
+            "cards": [
+              "0:clubs:q",
+              "0:diamonds:q",
+              "0:hearts:q"
+            ]
+          }
+        ],
+        []
+      ],
+      "discard": [
+        "0:clubs:2",
+        "0:clubs:4",
+        "0:clubs:5",
+        "0:clubs:6",
+        "0:clubs:7",
+        "0:clubs:8",
+        "0:clubs:9",
+        "0:clubs:10",
+        "0:clubs:j",
+        "0:diamonds:2",
+        "0:diamonds:4",
+        "0:diamonds:5",
+        "0:diamonds:6",
+        "0:diamonds:7",
+        "0:diamonds:8",
+        "0:diamonds:9",
+        "0:diamonds:10",
+        "0:diamonds:j",
+        "0:hearts:2",
+        "0:hearts:4",
+        "0:hearts:5",
+        "0:hearts:6",
+        "0:hearts:7",
+        "0:hearts:8",
+        "0:hearts:9",
+        "0:hearts:10",
+        "0:hearts:j",
+        "0:spades:a",
+        "0:spades:2",
+        "0:spades:3",
+        "0:spades:4",
+        "0:spades:5",
+        "0:spades:6",
+        "0:spades:7",
+        "0:spades:8",
+        "0:spades:9",
+        "0:spades:10",
+        "0:spades:j",
+        "0:spades:q",
+        "0:spades:k",
+        "0:joker:0",
+        "0:joker:1",
+        "1:clubs:a",
+        "1:clubs:2",
+        "1:clubs:3",
+        "1:clubs:4",
+        "1:clubs:5",
+        "1:clubs:6",
+        "1:clubs:7",
+        "1:clubs:8",
+        "1:clubs:9",
+        "1:clubs:10",
+        "1:clubs:j",
+        "1:clubs:q",
+        "1:clubs:k",
+        "1:diamonds:a",
+        "1:diamonds:2",
+        "1:diamonds:4",
+        "1:diamonds:5",
+        "1:diamonds:6",
+        "1:diamonds:7",
+        "1:diamonds:8",
+        "1:diamonds:9",
+        "1:diamonds:10",
+        "1:diamonds:j",
+        "1:diamonds:q",
+        "1:diamonds:k",
+        "1:hearts:a",
+        "1:hearts:2",
+        "1:hearts:3",
+        "1:hearts:4",
+        "1:hearts:5",
+        "1:hearts:6",
+        "1:hearts:7",
+        "1:hearts:8",
+        "1:hearts:9",
+        "1:hearts:10",
+        "1:hearts:j",
+        "1:hearts:q",
+        "1:hearts:k",
+        "1:spades:a",
+        "1:spades:2",
+        "1:spades:3",
+        "1:spades:4",
+        "1:spades:5",
+        "1:spades:6",
+        "1:spades:7",
+        "1:spades:8",
+        "1:spades:9",
+        "1:spades:10",
+        "1:spades:j",
+        "1:spades:q",
+        "1:spades:k",
+        "1:joker:0",
+        "1:joker:1",
+        "0:clubs:3"
+      ],
+      "solo": 0,
+      "ever": [
+        false,
+        false,
+        false
+      ],
+      "turn": 0,
+      "phase": "draw",
+      "permission": "none",
+      "drawn": "stock",
+      "prior": false,
+      "usedExisting": false,
+      "created": [],
+      "additional": false,
+      "out": -1,
+      "concealed": false,
+      "reason": "",
+      "winners": []
+    },
+    "steps": [
+      {
+        "command": {
+          "type": "draw",
+          "seat": 0,
+          "version": 0
+        },
+        "expect": {
+          "ok": true,
+          "phase": "hand",
+          "scores": [
+            10,
+            190,
+            90
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -128,18 +128,28 @@ const ptArt=await verifyPublishedPotopolyArt(resolve(root,'..'),root);
 const caArt=await verifyPublishedCanastaArt(resolve(root,'..'),root);
 const caFiles=new Set(['core/canasta-rules.js',caPrintPath]);
 let caBytes=0;for(const name of caFiles){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>16384)throw Error('CA-01 module budget '+name);caBytes+=f.size;}
+// CA-02 independent engine allocation. Preserve CA-01 and all existing release budgets.
+const ca02EnginePath='core/canasta-engine.js';
+const ca02Engine=files.find(x=>normalize(x.path)===ca02EnginePath);
+if(!ca02Engine||ca02Engine.size<1||ca02Engine.size>32*1024||!(await readFile(ca02Engine.path)).equals(await readFile(resolve(root,'..',ca02EnginePath))))throw Error('CA-02 published engine identity/budget');
+caFiles.add(ca02EnginePath);caBytes+=ca02Engine.size;
+console.log('CA-02 bounded engine publication:',JSON.stringify({bytes:ca02Engine.size,limit:32*1024,identity:true}));
 const caShared=files.find(x=>normalize(x.path)==='core/games-ui.js');if(!caShared||caShared.size<=163)throw Error('CA-01 shared module budget');caShared.size-=163;
 const ptModule=files.find(f=>normalize(f.path)==='core/potopoly-art.js');
 if(!ptModule||ptModule.size<1||ptModule.size>16*1024||!(await readFile(ptModule.path)).equals(await readFile(resolve(root,'../core/potopoly-art.js'))))throw Error('PT-01 independent artwork module budget or identity');
 console.log('PT-01 published art:',ptArt.count,ptArt.total);
 // PT-02 independent shell allocation; preserve existing game and shared budgets.
-const pt02Modules=new Map([['core/potopoly-bot.js',16*1024],['core/potopoly-computer.js',4*1024],['core/potopoly-board.js',16*1024],['core/potopoly-board-preview.js',4*1024],['core/potopoly-currency.js',16*1024],['core/potopoly-currency-preview.js',4*1024],['core/potopoly-dice.js',16*1024],['core/potopoly-engine.js',32*1024],['core/potopoly-rules.json',32*1024],['core/potopoly-cards.json',32*1024],['core/potopoly-table.js',16*1024],['core/potopoly-table.css',12*1024],['core/potopoly-table.html',8*1024],['games/potopoly/index.html',8*1024],['games/potopoly/table/index.html',8*1024]]);
+const pt02Modules=new Map([['core/potopoly-local.js',16*1024],['core/potopoly-local-ui.js',32*1024],['core/potopoly-bot.js',16*1024],['core/potopoly-computer.js',4*1024],['core/potopoly-board.js',16*1024],['core/potopoly-board-preview.js',4*1024],['core/potopoly-currency.js',16*1024],['core/potopoly-currency-preview.js',4*1024],['core/potopoly-dice.js',16*1024],['core/potopoly-engine.js',32*1024],['core/potopoly-rules.json',32*1024],['core/potopoly-cards.json',32*1024],['core/potopoly-table.js',16*1024],['core/potopoly-table.css',12*1024],['core/potopoly-table.html',8*1024],['games/potopoly/index.html',8*1024],['games/potopoly/table/index.html',8*1024]]);
 let pt02Bytes=0;
 for(const [name,cap] of pt02Modules){const f=files.find(x=>normalize(x.path)===name);const source=name.startsWith('games/')?'core/potopoly-table.html':name;if(!f||f.size<1||f.size>cap||!(await readFile(f.path)).equals(await readFile(resolve(root,'..',source))))throw Error('PT-02 published shell identity/budget '+name);pt02Bytes+=f.size;}
 const pt02Catalogue=files.find(f=>normalize(f.path)==='core/games-ui.js');
-const pt02Growth=463;
+const pt02Growth=518;
 if(!pt02Catalogue||pt02Catalogue.size<=pt02Growth||pt02Growth>1024)throw Error('PT-02 catalogue allocation');
 pt02Catalogue.size-=pt02Growth;pt02Bytes+=pt02Growth;
+const pt10LegacyCatalogue=files.find(f=>normalize(f.path)==='core/classics-ui.js');
+const pt10LegacyGrowth=11;
+if(!pt10LegacyCatalogue||pt10LegacyCatalogue.size<=pt10LegacyGrowth||pt10LegacyGrowth>64)throw Error('PT-10 legacy catalogue allocation');
+pt10LegacyCatalogue.size-=pt10LegacyGrowth;pt02Bytes+=pt10LegacyGrowth;
  const fhModules=new Map([['core/five-hundred-art.js',8192],['core/five-hundred-art.json',65536],['core/five-hundred-rules.json',4096],['core/five-hundred-engine.js',16*1024],['core/five-hundred-table.js',48*1024],['core/five-hundred-table.css',24*1024],['core/five-hundred-table.html',2048],['core/five-hundred-entry.js',2048],['core/five-hundred-ai.js',24*1024],['core/five-hundred-online.js',32*1024],['core/five-hundred-online.css',4096],['core/five-hundred-online.html',2048],['core/five-hundred-social.js',8192]]);
  let fhCodeBytes=0;
  for(const [name,cap] of fhModules){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>cap)throw Error('FH foundation/engine module budget '+name);fhCodeBytes+=f.size;}

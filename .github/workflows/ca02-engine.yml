@@ -1,0 +1,85 @@
+name: CA-02 Canasta deterministic engine qualification
+on:
+  push:
+    branches: [implementation/ca-02-engine]
+    paths: ['.github/workflows/ca02-engine.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ca02-engine
+  cancel-in-progress: false
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact isolated source and frozen rules
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$RUNNER_TEMP/ca02"
+          git rev-parse HEAD > "$RUNNER_TEMP/ca02/SOURCE"
+          python3 - <<'PY'
+          import json, subprocess, os
+          base='58a5343fa088e74c7e3711000478352c2c19a17a'
+          expected=set(json.loads('[".github/workflows/bong-goggles-web.yml",".github/workflows/ca02-engine.yml","bong-goggles/web/core/canasta-engine.js","bong-goggles/web/test/canasta-engine.test.js","docs/games/classics/CA-02-ENGINE.md","packages/canasta/compare-parity.mjs","packages/canasta/deck.go","packages/canasta/discard.go","packages/canasta/engine.go","packages/canasta/engine_test.go","packages/canasta/legal.go","packages/canasta/melds.go","packages/canasta/partnerships.go","packages/canasta/scoring.go","packages/canasta/testdata/canasta-vectors.json","packages/canasta/testdata/deck-vectors.json","packages/canasta/testdata/discard-pile-vectors.json","packages/canasta/testdata/going-out-vectors.json","packages/canasta/testdata/match-lifecycle-vectors.json","packages/canasta/testdata/meld-vectors.json","packages/canasta/testdata/opening-meld-vectors.json","packages/canasta/testdata/scoring-vectors.json","packages/canasta/testdata/special-card-vectors.json","packages/canasta/testdata/stock-exhaustion-vectors.json","packages/canasta/testdata/three-player-vectors.json","packages/canasta/validation.go"]'))
+          pins=json.loads('{"bong-goggles/web/core/canasta-engine.js":"71f0453efb74cfec41ff17583affbacae640a3f4","bong-goggles/web/test/canasta-engine.test.js":"7ff6e6543ffd1d9f7a550fa7359664949cbb9864","docs/games/classics/CA-02-ENGINE.md":"1fea4d6f9e96cae9318ac6bb304f412c05271d6d","packages/canasta/compare-parity.mjs":"b6ced08b848dbdde34f2bbb5d4c6fa30c1e4cf77","packages/canasta/deck.go":"c321009f2c95a26ac0b8de49c7c12823af2376c8","packages/canasta/discard.go":"560471b129986d767a7e504f33953b7dbebf2cbc","packages/canasta/engine.go":"846499215e81d0256eba5c78ec01c3ee1db60e09","packages/canasta/engine_test.go":"4ded19179c91440780f4a8e7b792ccba873dd267","packages/canasta/legal.go":"41e3b0d4377e6e1d2c438e26e176501136c62cbb","packages/canasta/melds.go":"aa27b65a04984e0d023e5fb4daf82ee0536ee4b2","packages/canasta/partnerships.go":"e7ad79c16336ab8d399bafa870885b2c00fbde3a","packages/canasta/scoring.go":"72bc040c0e5756e2bad3b2aaa2818e213449ecd2","packages/canasta/testdata/canasta-vectors.json":"2acf0af5b026e3b93e7a6eda50c9600a839e11af","packages/canasta/testdata/deck-vectors.json":"a3e17b7998ea516cde18f420cc9045508dd88e1c","packages/canasta/testdata/discard-pile-vectors.json":"7e5a02dba4309a2ff394f960cc0338301f766cd0","packages/canasta/testdata/going-out-vectors.json":"298adbf4d334ef18f96eb6ab62a1a42ceba56980","packages/canasta/testdata/match-lifecycle-vectors.json":"130201698043f130f2b395274f6d778976093643","packages/canasta/testdata/meld-vectors.json":"1f06619d40ac691fe514ca689ef4cc0478ab83f1","packages/canasta/testdata/opening-meld-vectors.json":"2f3b6b92ea2a0db78ba51352d96db2a0a96810a9","packages/canasta/testdata/scoring-vectors.json":"84a3582132ffef3fb61a6f2e41f41a1b5557abb2","packages/canasta/testdata/special-card-vectors.json":"1e724eede675d82556638cef208962f599b3fe98","packages/canasta/testdata/stock-exhaustion-vectors.json":"b67ca4bc8cadafb9555a115e8c22ea5f20d1e9ec","packages/canasta/testdata/three-player-vectors.json":"762f935f41c94d3c3733e5826f842417df0ff33c","packages/canasta/validation.go":"c35bf26503201bea14d123ebc373d6a28f78ab24"}')
+          actual=set(subprocess.check_output(['git','diff','--no-renames','--name-only',base,'HEAD'],text=True).splitlines())
+          assert actual==expected,(actual-expected,expected-actual)
+          for path,sha in pins.items():
+              assert subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()==sha,path
+          assert subprocess.check_output(['git','rev-parse','HEAD:bong-goggles/web/core/canasta-rules.js'],text=True).strip()=='dec7dea4f69eeacccfb1b53856e24f2955918bf7'
+          assert subprocess.check_output(['git','rev-parse','HEAD:go.mod'],text=True).strip()=='e25640c23d70ab0ec75fda818b64cd799b26f8db'
+          print('Exact CA-02 source; all unrelated files unchanged:',len(actual),'paths')
+          with open(os.environ['RUNNER_TEMP']+'/ca02/SCOPE.json','w') as f:json.dump({'baseline':base,'paths':sorted(actual),'sourcePins':pins,'rules':'dec7dea4f69eeacccfb1b53856e24f2955918bf7'},f,indent=2)
+          PY
+          git ls-files -z packages/canasta bong-goggles/web/core/canasta-engine.js bong-goggles/web/core/canasta-rules.js bong-goggles/web/test/canasta-engine.test.js go.mod go.sum | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/ca02/SOURCE-CHECKSUMS"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: JavaScript engine and independent rules vectors
+        id: js
+        shell: bash
+        run: |
+          set -euo pipefail
+          CA02_OUTPUT="$RUNNER_TEMP/ca02/javascript.json" node --test bong-goggles/web/test/canasta-engine.test.js | tee "$RUNNER_TEMP/ca02/javascript.log"
+      - name: Go engine and independent rules vectors
+        id: go
+        if: always() && !cancelled() && (steps.js.outcome == 'success' || steps.js.outcome == 'failure')
+        shell: bash
+        run: |
+          set -euo pipefail
+          CA02_OUTPUT="$RUNNER_TEMP/ca02/go.json" go test -count=1 -v ./packages/canasta | tee "$RUNNER_TEMP/ca02/go.log"
+      - name: Strict actual-output parity, hashes, projections and complete matches
+        if: steps.js.outcome == 'success' && steps.go.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node packages/canasta/compare-parity.mjs "$RUNNER_TEMP/ca02/javascript.json" "$RUNNER_TEMP/ca02/go.json" "$RUNNER_TEMP/ca02/PARITY.json" | tee "$RUNNER_TEMP/ca02/parity.log"
+      - name: Seal available qualification evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ca02"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: ca02-engine-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/ca02/
+          if-no-files-found: error

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "programme": "GROW-R01–GROW-R18",
-  "baseline": "df33444f6755b32fc1f38735eba42f1a20a0f787",
+  "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
   "scope_authorization": "GROW-R01 assigned; subsequent milestones proposed pending implementation authorization",
@@ -275,7 +275,7 @@
   ],
   "r01_acceptance": {
     "source_inventory": "PASS_COMPLETE_GROW_SUBTREE",
-    "baseline_sha": "PASS_VERIFIED_MAIN_REF",
+    "baseline_sha": "PASS_RECONCILED_MAIN_REF_97_GROW_AND_112_SHARED_BLOBS_IDENTICAL",
     "forward_import_inventory": "SOURCE_INSPECTED_NONSTDLIB",
     "reverse_closure": "PARTIAL_SHARED_REVERSE_INDEXED_RESULTS_VERIFIED_AGAINST_TREE_AST_SCANNER_IMPLEMENTED_FIXTURE_PASS_FULL_SCAN_NOT_RUN",
     "historical_disposition": "RECORDED_PASS_RUNS_HTTP_404_ARCHIVE_BRANCH_EXACT_PATH_HTTP_404_NO_MATCHING_ARCHIVE_PATHS",
@@ -283,6 +283,14 @@
     "ci_restrictions": "OPEN_NO_PR_OR_MERGE_UNTIL_SAFE_SCOPE_AND_REQUIRED_CHECKS",
     "release_qualification": "NOT_ESTABLISHED",
     "local_inventory_verifier": "PASS_SYNTHETIC_GIT_FIXTURE_EXACT_BLOB_BYTES",
-    "ci_observation": "FIRST_INVENTORY_COMMIT_ZERO_ACTIONS_RUNS_FIVE_CLOUDFLARE_CHECKS_SKIPPED"
-  }
+    "ci_observation": "FIRST_INVENTORY_COMMIT_ZERO_ACTIONS_RUNS_FIVE_CLOUDFLARE_CHECKS_SKIPPED",
+    "partial_evidence_archive": {
+      "implementation_before_reconciliation": "4027380555b06d8d3212514247cc3b871a444e4f",
+      "archive_commit": "e39e914c801b5796b3b947195133154cec7e716e",
+      "archive_path": "qualification/4027380555b06d8d3212514247cc3b871a444e4f/grow-r01-partial",
+      "manifest_entries_verified": 2,
+      "all_three_archive_files_byte_matched": true
+    }
+  },
+  "initial_baseline": "df33444f6755b32fc1f38735eba42f1a20a0f787"
 }

@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–GROW-R03 closed; GROW-R04 assigned; subsequent milestones proposed pending implementation authorization",
+  "scope_authorization": "GROW-R01–GROW-R04 closed; GROW-R05 and subsequent milestones proposed pending implementation authorization",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -220,8 +220,8 @@
     {
       "id": "GROW-R04",
       "title": "Database architecture, migrations and isolation",
-      "status": "IN_PROGRESS",
-      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "status": "CLOSED",
+      "qualification_status": "PASS",
       "qualified_sha": "82720902d7bfb0356d4df9da5e9e92a48640595e",
       "qualification_run": 52011599475,
       "qualified_on": "2026-12-26",
@@ -230,10 +230,10 @@
       "migration_assertions_passed": 11,
       "legacy_sql_suites_passed": 6,
       "evidence_archive": "c3314ccd5ab27cfb2bfb8ac54f15467cec83b3ea",
-      "manifest_entries_verified": 36,
+      "manifest_entries_verified": 44,
       "release": "NO_GO",
       "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_GROW_R16_REQUIRED",
-      "integration": "PENDING_EXACT_PR_SCOPE",
+      "integration": "MERGED_AND_CLOSED",
       "evidence": {
         "qualified_entries": 30,
         "first_attempt_entries": 6,
@@ -267,6 +267,66 @@
             52012150815
           ]
         }
+      },
+      "closed_on": "2026-12-26",
+      "merge_sha": "02de0d7dbf498ef98360d2a662446d3fda590afb",
+      "pull_request": 1834,
+      "original_manifest_entries_verified": 36,
+      "pr_manifest_entries_verified": 8,
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-26",
+        "pull_request": 1834,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1834",
+        "merge_sha": "02de0d7dbf498ef98360d2a662446d3fda590afb",
+        "merged_at": "2026-12-26T21:39:45Z",
+        "exact_pr_head": "d0d20b910796a5b95a859b8267ea8f4ddcd705c7",
+        "qualification_base": "d70dc2572b464c86347cb223c8ba4525aa399a4e",
+        "integration_base": "c082540e5a0bb1dab7968b3f8ccbaf5b7e66da13",
+        "qualified_source": "82720902d7bfb0356d4df9da5e9e92a48640595e",
+        "qualification_run": 52011599475,
+        "merged_tree": "0ca88f926cd9cb63d19104f21caee874c858cfea",
+        "merged_tree_exact_combination": true,
+        "concurrent_reconciliation": {
+          "paths": 47,
+          "overlapping_pr_paths": 0,
+          "qualified_dependency_changes": 0,
+          "tree_mismatches": 0,
+          "programme": "PT-13"
+        },
+        "ci": {
+          "exact_pr_changed_paths": 21,
+          "workflow_owners": 7,
+          "scope_jobs_passed": 7,
+          "existing_job_bodies_preserved": 106,
+          "existing_jobs_skipped": 106,
+          "successful_application_tests_repeated": 0,
+          "pr_runs": [
+            52012288838,
+            52012288842,
+            52012288902,
+            52012289003,
+            52012289033,
+            52012288930,
+            52012289101
+          ]
+        },
+        "merge_requirements": {
+          "protected": false,
+          "required_status_checks": 0,
+          "active_rulesets": 0,
+          "mergeable": true,
+          "external_disposition": "Combined legacy commit status pending with no status entries; no enforced checks or ruleset; seven exact scope workflows passed. No live preview or deployment claim."
+        },
+        "evidence": {
+          "original_manifest_entries_verified": 36,
+          "pr_manifest_entries_verified": 8,
+          "total_manifest_entries_verified": 44,
+          "pr_archive_commit": "2692609a571e01bb12359a1a9e9761f391f2c6b1",
+          "pr_archive_path": "qualification/d0d20b910796a5b95a859b8267ea8f4ddcd705c7/grow-r04-pr-closeout",
+          "pr_manifest_sha256": "5540395c469ada8d33bceabc5358110286feb2e024a00e8d432c00f9d9abc24b"
+        },
+        "release": "NO_GO"
       }
     },
     {
@@ -390,7 +450,7 @@
         "GROW-R16"
       ],
       "status": "OPEN",
-      "r04_disposition": "LOCAL_POSTGRESQL_QUALIFIED_INTEGRATION_PENDING; live provider provisioning and recovery remain GROW-R16"
+      "r04_disposition": "LOCAL_POSTGRESQL_QUALIFIED_MERGED_AND_CLOSED; live provider provisioning and recovery remain GROW-R16"
     },
     {
       "id": "GROW-AUD-006",

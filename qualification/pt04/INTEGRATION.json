@@ -1,0 +1,300 @@
+{
+  "phase": "PT-04",
+  "status": "PASS",
+  "base": "8e776fd10e965f1dc9c8a654fa3c6829c9cb4f42",
+  "qualifiedSource": "15b92af9390c9428fc21b4cf5449ee40b688d30c",
+  "archiveCommit": "82c0aa33edc4c3823e36a0a4e0f1a560ba24d177",
+  "successfulRun": 51878635809,
+  "independentReadback": {
+    "archiveMembers": 11,
+    "archiveMatched": 11,
+    "sourceMembers": 10,
+    "sourceMatched": 10,
+    "method": "SHA-256 independently recomputed from repository bytes and matched against sealed evidence manifests."
+  },
+  "goodKarma": 32,
+  "highRisk": 32,
+  "cardFixtures": 64,
+  "accepted": 1945,
+  "rejected": 159,
+  "scenarios": 123,
+  "completedMatches": [
+    {
+      "seats": 2,
+      "commands": 320
+    },
+    {
+      "seats": 4,
+      "commands": 573
+    },
+    {
+      "seats": 6,
+      "commands": 848
+    }
+  ],
+  "cardsSHA256": "22615610a472a94296eaf7d82450b382adc1625bccf8904c41ef83265a1e5123",
+  "rulesSHA256": "37a4aa754beffd6b72c8b93533324ad81d9647e564e55eba0a1fd0f00ad829c7",
+  "retainedQualifiedPaths": [
+    ".github/workflows/pt04-cards.yml",
+    "bong-goggles/web/core/potopoly-cards.json",
+    "bong-goggles/web/core/potopoly-engine.js",
+    "bong-goggles/web/core/potopoly-rules.json",
+    "bong-goggles/web/scripts/qualify-web.mjs",
+    "bong-goggles/web/test/potopoly-engine.test.js",
+    "packages/potopoly/cards.go",
+    "packages/potopoly/cards.json",
+    "packages/potopoly/engine.go",
+    "packages/potopoly/engine_test.go",
+    "packages/potopoly/rules.json"
+  ],
+  "preservedPriorObjects": 297,
+  "archivePaths": 12,
+  "policy": "One-time exact-source integration after archive completion, unchanged qualified blobs, independent archive and source SHA-256 verification and confirmed main/head. No required check bypass, no global workflow disabling, no repeat build or unrelated qualifications. No live deployment claimed.",
+  "changes": [
+    {
+      "path": ".github/workflows/pt04-cards.yml",
+      "before": null,
+      "after": [
+        "100644",
+        "391c6cdaff75be5cdc39e4244c1c361c2d4ec3ac"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-cards.json",
+      "before": null,
+      "after": [
+        "100644",
+        "c74d6dee13813308a4c29cefeb0c2f01b20419d4"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-engine.js",
+      "before": [
+        "100644",
+        "731653bdb964d6dab01cee6181f1e7dff5e368d6"
+      ],
+      "after": [
+        "100644",
+        "1f8483e94ca259f6820ce11db1b8782c41aba7f4"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-rules.json",
+      "before": [
+        "100644",
+        "a87e2c409785ea8d33e1f712ba69c8bb184b72ad"
+      ],
+      "after": [
+        "100644",
+        "86ab12d9df3914b2e1b4286f2619e5ddb49b012b"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-web.mjs",
+      "before": [
+        "100644",
+        "e009dafbf62863752cb507597ac8922e6996edc7"
+      ],
+      "after": [
+        "100644",
+        "847d75c2b74ff7044a94ee5b210faf2e571a5d0e"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/test/potopoly-engine.test.js",
+      "before": [
+        "100644",
+        "20acae4653b1637977b9ddfc3e610ce16998565c"
+      ],
+      "after": [
+        "100644",
+        "acf56875600463be4e7c5f9a3060a4123c75f2e5"
+      ]
+    },
+    {
+      "path": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "before": [
+        "100644",
+        "712969119c8c10dae06b9f1a66811aee56b93b24"
+      ],
+      "after": [
+        "100644",
+        "0b6896e969147081b1336e6f44695a51d2b7e2c3"
+      ]
+    },
+    {
+      "path": "docs/BONG-GOGGLES-ROADMAP.md",
+      "before": [
+        "100644",
+        "41ff871a02b9aaa27c1a51754d1c0850ad5fb95a"
+      ],
+      "after": [
+        "100644",
+        "2b4a896033be5efee48382bd6ffdc6a98c79176a"
+      ]
+    },
+    {
+      "path": "docs/games/PT-04-CARDS.md",
+      "before": null,
+      "after": [
+        "100644",
+        "449b7c6ed48536ff7549f02b30fee962f528abce"
+      ]
+    },
+    {
+      "path": "packages/potopoly/cards.go",
+      "before": null,
+      "after": [
+        "100644",
+        "5ed4ac33d1a18cce5b3e2115cb402b1cc54d6216"
+      ]
+    },
+    {
+      "path": "packages/potopoly/cards.json",
+      "before": null,
+      "after": [
+        "100644",
+        "c74d6dee13813308a4c29cefeb0c2f01b20419d4"
+      ]
+    },
+    {
+      "path": "packages/potopoly/engine.go",
+      "before": [
+        "100644",
+        "d03c2e703ab4e010c57ba3b5168d789bd5cb774f"
+      ],
+      "after": [
+        "100644",
+        "83381b3b8a0f8350a848eb04eb9bd595f9fd3eac"
+      ]
+    },
+    {
+      "path": "packages/potopoly/engine_test.go",
+      "before": [
+        "100644",
+        "a20f6b7d3135ed79b818fbae10895a3aa34aad4f"
+      ],
+      "after": [
+        "100644",
+        "6ee4a8943ef727a56623371b326b7dcf2061c7d9"
+      ]
+    },
+    {
+      "path": "packages/potopoly/rules.json",
+      "before": [
+        "100644",
+        "a87e2c409785ea8d33e1f712ba69c8bb184b72ad"
+      ],
+      "after": [
+        "100644",
+        "86ab12d9df3914b2e1b4286f2619e5ddb49b012b"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/GO.json",
+      "before": null,
+      "after": [
+        "100644",
+        "a4862fbcdaa470c2d02af78383fbe620a97c3239"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/JS.json",
+      "before": null,
+      "after": [
+        "100644",
+        "31ed42cb5d205358f8fc82bbb1fbc03091a6edea"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/PARITY.json",
+      "before": null,
+      "after": [
+        "100644",
+        "c5ec379118354b9f8bef0189146bed5347193a45"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/RECEIPT.json",
+      "before": null,
+      "after": [
+        "100644",
+        "f7685650120c443285253922f912a5bc74b73b96"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/RUN-ID",
+      "before": null,
+      "after": [
+        "100644",
+        "d21975581964aa9dc658f749afd3fdef11757589"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/SCOPE.json",
+      "before": null,
+      "after": [
+        "100644",
+        "df3c48e2b5580cdaacad439d6b0a5de0c6326a7c"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/SHA256SUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "daed08deae400387cbe3e21d6a0df06bba8a96c6"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/SOURCE-CHECKSUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "854aa487392b02526e31105646694f38c7476e9f"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/SOURCE-SHA",
+      "before": null,
+      "after": [
+        "100644",
+        "712da3a8c6a51fe8db1d026b75815994024e9162"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/go.log",
+      "before": null,
+      "after": [
+        "100644",
+        "a87d76aa543d7b0f30795d2780ce5063842da0e3"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/javascript.log",
+      "before": null,
+      "after": [
+        "100644",
+        "5fedd48001cc0c16498b2df1f1cf3230049ba5bd"
+      ]
+    },
+    {
+      "path": "qualification/pt04/run-51878635809/trace.jsonl",
+      "before": null,
+      "after": [
+        "100644",
+        "6efa32e64995467f987f0c773dbeb33cc5c44bb3"
+      ]
+    }
+  ],
+  "previousPreparedCloseout": "8c57fb3a36772de2ba3658ea75ee5827dec87ef3",
+  "concurrentMainChangesPreserved": [
+    ".github/workflows/fh-local-hand-pacing-recovery.yml",
+    ".github/workflows/fh-local-hand-pacing.yml",
+    "bong-goggles/web/core/five-hundred-table.css",
+    "bong-goggles/web/core/five-hundred-table.js",
+    "bong-goggles/web/test/five-hundred-hand-pacing.mjs",
+    "qualification/fh-local-pacing/run-51876204400/PROVENANCE.json",
+    "qualification/fh-local-pacing/run-51876204400/qualification.zip"
+  ]
+}

@@ -103,7 +103,7 @@ func (p *PotopolyService) Create(ctx context.Context,viewer,visibility,mode stri
  id,e:=newID();if e!=nil{return nil,e};request,e:=newID();if e!=nil{return nil,e}
  tx,e:=p.Store.DB.BeginTx(ctx,nil);if e!=nil{return nil,e};defer tx.Rollback()
  // Serialize host creation and enforce bounded open/active rooms.
- var ignored string;if e=tx.QueryRowContext(ctx,`SELECT subject FROM bg_account_social.members WHERE subject=$1 FOR UPDATE`,viewer).Scan(&ignored);e!=nil{return nil,e}
+ if _,e=tx.ExecContext(ctx,`SELECT pg_advisory_xact_lock(hashtextextended($1,420011))`,viewer);e!=nil{return nil,e}
  var n int;if e=tx.QueryRowContext(ctx,`SELECT count(*) FROM bg_account_social.potopoly_rooms WHERE host=$1 AND status IN ('open','active')`,viewer).Scan(&n);e!=nil{return nil,e};if n>=5{return nil,ErrConflict}
  r:=potopolyRoom{ID:id,Host:viewer,Visibility:visibility,Revision:1,Status:"open",Mode:mode,Seats:make([]PotopolySeat,count)}
  for i:=range r.Seats{r.Seats[i].Token=i};r.Seats[0].Subject=viewer
@@ -142,7 +142,7 @@ func (p *PotopolyService) Change(ctx context.Context,viewer,id string,x Potopoly
  seat:=ptSeat(&r,viewer);host:=r.Host==viewer
  var command json.RawMessage
  if x.Action=="act"{
-  if r.Status!="active"||seat<0||r.View.Actor!=seat||r.Deadline==nil||!time.Now().Before(*r.Deadline){return nil,ErrConflict}
+  if r.Status!="active"||seat<0||r.View==nil||r.View.Actor!=seat||r.Deadline==nil||!time.Now().Before(*r.Deadline){return nil,ErrConflict}
   command,e=p.transition(ctx,&r,"human",x.Intent);if e!=nil{return nil,e}
  }else if x.Action=="start"||x.Action=="rematch"{
   if !host||x.Action=="start"&&r.Status!="open"||x.Action=="rematch"&&r.Status!="complete"{return nil,ErrForbidden}

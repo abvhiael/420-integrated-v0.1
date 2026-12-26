@@ -1,9 +1,9 @@
 // Trusted server bridge; deploy with the exact canonical engine and rules, never client-supplied source.
 import {readFileSync} from 'node:fs';
 import {randomInt} from 'node:crypto';
-import {newGame,restoreGame,applyCommand} from './potopoly-engine.js';
-import {actingSeat,publicBotView,createPotopolyPolicy} from './potopoly-bot.js';
-import {outcome,roundsAfter,availableActions,managementOptions,tradeOptions} from './potopoly-local.js';
+import {newGame,restoreGame,applyCommand} from '../../bong-goggles/web/core/potopoly-engine.js';
+import {actingSeat,publicBotView,createPotopolyPolicy} from '../../bong-goggles/web/core/potopoly-bot.js';
+import {outcome,roundsAfter,availableActions,managementOptions,tradeOptions} from '../../bong-goggles/web/core/potopoly-local.js';
 const fields={bid:['amount'],mortgage:['space'],unmortgage:['space'],develop:['space'],'sell-development':['space'],'use-release':['card'],'offer-trade':['other','give','take','giveCash','takeCash','giveCards','takeCards']};
 function project(s,mode,rounds){
  const result=outcome(s,mode,rounds),actor=result?-1:actingSeat(s);

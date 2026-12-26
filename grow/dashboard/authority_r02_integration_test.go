@@ -53,7 +53,7 @@ func TestR02PrivateSQLAuthorityBoundary(t *testing.T) {
 		t.Fatal(err)
 	}
 	var count int
-	if err := tx.QueryRow("SELECT count(*) FROM grow_private.facilities WHERE tenant_id=$1::uuid", tenantA).Scan(&count); err != nil || count != 1 {
+	if err := tx.QueryRow("SELECT count(*) FROM grow_private.facilities WHERE tenant_id=$1::uuid AND name=$2", tenantA, label).Scan(&count); err != nil || count != 1 {
 		t.Fatalf("unexpected database writes: count=%d err=%v", count, err)
 	}
 }

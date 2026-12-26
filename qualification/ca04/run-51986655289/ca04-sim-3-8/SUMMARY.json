@@ -1,0 +1,62 @@
+{
+  "players": 3,
+  "shard": 8,
+  "requested": 100,
+  "completed": 100,
+  "commands": 40047,
+  "hands": 728,
+  "illegalActions": 0,
+  "privateViolations": 0,
+  "deadlocks": 0,
+  "failures": 0,
+  "fallbacks": 0,
+  "rejectedProposals": 484,
+  "maxEvaluated": 37,
+  "maxDecisionMs": 108.79380599999999,
+  "maxCommands": 506,
+  "levels": {
+    "Easy": {
+      "decisions": 13531,
+      "winners": 36,
+      "seats": 100,
+      "scoreTotal": 711680,
+      "actions": {
+        "draw": 4224,
+        "meld": 2930,
+        "discard": 4929,
+        "capture": 967,
+        "out": 258,
+        "next": 223
+      }
+    },
+    "Medium": {
+      "decisions": 13066,
+      "winners": 28,
+      "seats": 100,
+      "scoreTotal": 697375,
+      "actions": {
+        "draw": 4055,
+        "meld": 2931,
+        "discard": 4749,
+        "capture": 916,
+        "out": 219,
+        "next": 196
+      }
+    },
+    "Hard": {
+      "decisions": 13450,
+      "winners": 37,
+      "seats": 100,
+      "scoreTotal": 704800,
+      "actions": {
+        "draw": 4227,
+        "meld": 2984,
+        "discard": 4888,
+        "capture": 905,
+        "out": 237,
+        "next": 209
+      }
+    }
+  },
+  "mixedMatches": 25
+}

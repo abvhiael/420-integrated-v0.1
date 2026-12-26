@@ -17,5 +17,5 @@ Canonical rules: [machine-readable immutable profile](../../../bong-goggles/web/
 - Foundation rules and gated route rendering tested in Node; interactive browser gameplay is outside this milestone and remains gated for CA-03/CA-07.
 - Integration preserves the separately qualified PT-06/PT-07 module allocations and CI branch exclusions. No repeated application testing; this integration is subject to exact-source evidence and diff verification.
 
-CA-02–CA-10 remain planned. BC-17 is not fully closed.
+CA-02 is tracked in the [engine acceptance register](CA-02-ENGINE.md); CA-03–CA-10 remain planned. BC-17 is not fully closed.
 

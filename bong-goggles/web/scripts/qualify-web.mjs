@@ -128,6 +128,12 @@ const ptArt=await verifyPublishedPotopolyArt(resolve(root,'..'),root);
 const caArt=await verifyPublishedCanastaArt(resolve(root,'..'),root);
 const caFiles=new Set(['core/canasta-rules.js',caPrintPath]);
 let caBytes=0;for(const name of caFiles){const f=files.find(x=>normalize(x.path)===name);if(!f||f.size<1||f.size>16384)throw Error('CA-01 module budget '+name);caBytes+=f.size;}
+// CA-02 independent engine allocation. Preserve CA-01 and all existing release budgets.
+const ca02EnginePath='core/canasta-engine.js';
+const ca02Engine=files.find(x=>normalize(x.path)===ca02EnginePath);
+if(!ca02Engine||ca02Engine.size<1||ca02Engine.size>32*1024||!(await readFile(ca02Engine.path)).equals(await readFile(resolve(root,'..',ca02EnginePath))))throw Error('CA-02 published engine identity/budget');
+caFiles.add(ca02EnginePath);caBytes+=ca02Engine.size;
+console.log('CA-02 bounded engine publication:',JSON.stringify({bytes:ca02Engine.size,limit:32*1024,identity:true}));
 const caShared=files.find(x=>normalize(x.path)==='core/games-ui.js');if(!caShared||caShared.size<=163)throw Error('CA-01 shared module budget');caShared.size-=163;
 const ptModule=files.find(f=>normalize(f.path)==='core/potopoly-art.js');
 if(!ptModule||ptModule.size<1||ptModule.size>16*1024||!(await readFile(ptModule.path)).equals(await readFile(resolve(root,'../core/potopoly-art.js'))))throw Error('PT-01 independent artwork module budget or identity');

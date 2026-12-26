@@ -191,7 +191,7 @@ func (p *PotopolyService) Change(ctx context.Context,viewer,id string,x Potopoly
 // conservative legal timeout actions; bots use the public-state policy.
 func (p *PotopolyService) Work(ctx context.Context)error{
  tx,e:=p.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
- var id string;e=tx.QueryRowContext(ctx,`SELECT id FROM bg_account_social.potopoly_rooms WHERE status='active' AND work_at<=clock_timestamp() ORDER BY work_at,id LIMIT 1 FOR UPDATE SKIP LOCKED`).Scan(&id,&scheduled);if errors.Is(e,sql.ErrNoRows){return nil};if e!=nil{return e}
+ var id string;var scheduled time.Time;e=tx.QueryRowContext(ctx,`SELECT id,work_at FROM bg_account_social.potopoly_rooms WHERE status='active' AND work_at<=clock_timestamp() ORDER BY work_at,id LIMIT 1 FOR UPDATE SKIP LOCKED`).Scan(&id,&scheduled);if errors.Is(e,sql.ErrNoRows){return nil};if e!=nil{return e}
  r,prior,e:=ptRead(ctx,tx,id,true);if e!=nil{return e};previousState:=r.State
  var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return e}
  var command json.RawMessage

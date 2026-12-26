@@ -99,7 +99,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          go test -race -json -tags 'grow_integration grow_identity_integration' -count=1 -run '^TestR06LifecycleProvenance
+          go test -race -json -tags 'grow_integration grow_identity_integration' -count=1 -run '^TestR06LifecycleProvenance$' ./grow/dashboard | tee /tmp/grow-r06/lifecycle.jsonl
+      - name: Requalify affected real dashboard and gateway authorization matrix
         shell: bash
         run: |
           set -euo pipefail
@@ -110,26 +111,6 @@ jobs:
           set -euo pipefail
           gofmt -d grow/plants/service.go grow/plants/postgres.go grow/plants/service_test.go grow/cultivation/service.go grow/cultivation/postgres.go grow/dashboard/actions.go grow/dashboard/auth.go grow/dashboard/handler.go grow/dashboard/private_server.go grow/dashboard/projection.go grow/dashboard/projection_test.go grow/dashboard/identity_r03_integration_test.go grow/dashboard/lifecycle_r06_integration_test.go grow/storage/runtime.go | tee /tmp/grow-r06/format.log
           test ! -s /tmp/grow-r06/format.log
-      - name: Seal exact job evidence
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd /tmp/grow-r06
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-          sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: grow-r06-backend-${{ github.sha }}
-          path: /tmp/grow-r06/
-          if-no-files-found: error
-          retention-days: 7 ./grow/dashboard | tee /tmp/grow-r06/lifecycle.jsonl
-      - name: Requalify affected real dashboard and gateway authorization matrix
-        shell: bash
-        run: |
-          set -euo pipefail
-          go test -race -json -tags 'grow_integration grow_identity_integration' -count=1 -run '^(TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation|TestR03RealGatewayTLSRoleAndRevocationMatrix)$' ./grow/dashboard | tee /tmp/grow-r06/dashboard-regression.jsonl
       - name: Seal exact job evidence
         if: always()
         shell: bash

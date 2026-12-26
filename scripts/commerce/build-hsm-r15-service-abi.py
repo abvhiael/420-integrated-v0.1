@@ -19,7 +19,7 @@ def include(rel):
  p=(CONTRACTS/rel).resolve();p.relative_to(CONTRACTS)
  if p in seen:return
  seen[p]=rel
- for imported in re.findall(r"""import\\s+(?:[^;]*?from\\s+)?[\"']([^\"']+)[\"']\\s*;""",p.read_text()):
+ for imported in re.findall(r"""import\s+(?:[^;]*?from\s+)?["']([^"']+)["']\s*;""",p.read_text()):
   include(pathlib.Path(rel).parent/imported)
 for rel,_ in NAMES:include(pathlib.Path(rel))
 with tempfile.TemporaryDirectory(prefix='hsm-r15-service-abi-') as tmp:

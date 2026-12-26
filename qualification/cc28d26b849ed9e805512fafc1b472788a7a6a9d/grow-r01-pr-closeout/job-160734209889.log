@@ -1,0 +1,537 @@
+﻿2026-12-26T17:59:35.2072942Z Current runner version: '2.338.2'
+2026-12-26T17:59:35.2107317Z ##[group]Runner Image Provisioner
+2026-12-26T17:59:35.2108627Z Hosted Compute Agent
+2026-12-26T17:59:35.2109699Z Version: 20261111.635
+2026-12-26T17:59:35.2110774Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-26T17:59:35.2112036Z Build Date: 2026-11-11T01:49:01Z
+2026-12-26T17:59:35.2113155Z Worker ID: {5518b1c8-df33-40d3-8306-3561220fa14b}
+2026-12-26T17:59:35.2114375Z Region: eastus
+2026-12-26T17:59:35.2115598Z Cloud: Azure
+2026-12-26T17:59:35.2116441Z ##[endgroup]
+2026-12-26T17:59:35.2119279Z ##[group]Operating System
+2026-12-26T17:59:35.2120347Z Ubuntu
+2026-12-26T17:59:35.2121400Z 24.04.5
+2026-12-26T17:59:35.2122256Z LTS
+2026-12-26T17:59:35.2123044Z ##[endgroup]
+2026-12-26T17:59:35.2124052Z ##[group]Runner Image
+2026-12-26T17:59:35.2125359Z Image: ubuntu-24.04
+2026-12-26T17:59:35.2126387Z Version: 20261129.29.1
+2026-12-26T17:59:35.2128576Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-26T17:59:35.2131224Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-26T17:59:35.2132857Z ##[endgroup]
+2026-12-26T17:59:35.2134823Z ##[group]GITHUB_TOKEN Permissions
+2026-12-26T17:59:35.2138312Z Contents: read
+2026-12-26T17:59:35.2139357Z Metadata: read
+2026-12-26T17:59:35.2140225Z ##[endgroup]
+2026-12-26T17:59:35.2143217Z Secret source: Actions
+2026-12-26T17:59:35.2144813Z Cache mode: write
+2026-12-26T17:59:35.2146432Z Prepare workflow directory
+2026-12-26T17:59:35.2620521Z Prepare all required actions
+2026-12-26T17:59:35.2723061Z Getting action download info
+2026-12-26T17:59:35.5600189Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-26T17:59:35.8162849Z Uses: abvhiael/420-integrated-v0.1/.github/workflows/420grow-r01-closeout-scope.yml@refs/pull/1826/merge (deb783198b5002efdae0aa20d88d7cdbab4386a9)
+2026-12-26T17:59:35.8168293Z Complete job name: grow-r01-scope / scope
+2026-12-26T17:59:35.9040718Z ##[group]Run actions/checkout@v4
+2026-12-26T17:59:35.9041605Z with:
+2026-12-26T17:59:35.9042102Z   ref: cc28d26b849ed9e805512fafc1b472788a7a6a9d
+2026-12-26T17:59:35.9042707Z   fetch-depth: 20
+2026-12-26T17:59:35.9043190Z   persist-credentials: false
+2026-12-26T17:59:35.9044100Z   sparse-checkout: .github/workflows
+scripts/grow-inventory
+docs/audit/420GROW-ACCEPTANCE-REGISTER.json
+
+2026-12-26T17:59:35.9045249Z   sparse-checkout-cone-mode: false
+2026-12-26T17:59:35.9045936Z   repository: abvhiael/420-integrated-v0.1
+2026-12-26T17:59:35.9049546Z   token: ***
+2026-12-26T17:59:35.9049990Z   ssh-strict: true
+2026-12-26T17:59:35.9050444Z   ssh-user: git
+2026-12-26T17:59:35.9050881Z   clean: true
+2026-12-26T17:59:35.9051300Z   fetch-tags: false
+2026-12-26T17:59:35.9051760Z   show-progress: true
+2026-12-26T17:59:35.9052213Z   lfs: false
+2026-12-26T17:59:35.9052633Z   submodules: false
+2026-12-26T17:59:35.9053090Z   set-safe-directory: true
+2026-12-26T17:59:35.9053717Z   allow-unsafe-pr-checkout: false
+2026-12-26T17:59:35.9054542Z ##[endgroup]
+2026-12-26T17:59:36.2238230Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-26T17:59:36.2241094Z ##[group]Getting Git version info
+2026-12-26T17:59:36.2242053Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T17:59:36.2243952Z [command]/usr/bin/git version
+2026-12-26T17:59:36.2449797Z git version 2.56.1
+2026-12-26T17:59:36.2489055Z ##[endgroup]
+2026-12-26T17:59:36.2507244Z Temporarily overriding HOME='/home/runner/work/_temp/d9a77fe3-373b-4c86-8040-28d3a2faedf8' before making global git config changes
+2026-12-26T17:59:36.2510739Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T17:59:36.2514239Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T17:59:36.2575997Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T17:59:36.2581786Z ##[group]Initializing the repository
+2026-12-26T17:59:36.2586491Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T17:59:36.2721698Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-26T17:59:36.2723546Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-26T17:59:36.2738669Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-26T17:59:36.2741195Z hint: call:
+2026-12-26T17:59:36.2742364Z hint:
+2026-12-26T17:59:36.2743398Z hint: 	git config --global init.defaultBranch <name>
+2026-12-26T17:59:36.2744353Z hint:
+2026-12-26T17:59:36.2745430Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-26T17:59:36.2747239Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-26T17:59:36.2748709Z hint:
+2026-12-26T17:59:36.2749619Z hint: 	git branch -m <name>
+2026-12-26T17:59:36.2750656Z hint:
+2026-12-26T17:59:36.2751818Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-26T17:59:36.2753330Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-26T17:59:36.2769040Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T17:59:36.2829819Z ##[endgroup]
+2026-12-26T17:59:36.2831593Z ##[group]Disabling automatic garbage collection
+2026-12-26T17:59:36.2833734Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-26T17:59:36.2871645Z ##[endgroup]
+2026-12-26T17:59:36.2873290Z ##[group]Setting up auth
+2026-12-26T17:59:36.2881182Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T17:59:36.2951962Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T17:59:36.3436731Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T17:59:36.3485630Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T17:59:36.3730287Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T17:59:36.3774420Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T17:59:36.4014719Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-26T17:59:36.4062541Z ##[endgroup]
+2026-12-26T17:59:36.4063491Z ##[group]Fetching the repository
+2026-12-26T17:59:36.4075806Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=20 origin cc28d26b849ed9e805512fafc1b472788a7a6a9d
+2026-12-26T17:59:36.7311652Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T17:59:36.7313650Z  * branch            cc28d26b849ed9e805512fafc1b472788a7a6a9d -> FETCH_HEAD
+2026-12-26T17:59:36.7319130Z ##[endgroup]
+2026-12-26T17:59:36.7320469Z ##[group]Determining the checkout info
+2026-12-26T17:59:36.7322002Z ##[endgroup]
+2026-12-26T17:59:36.7323861Z ##[group]Setting up sparse checkout
+2026-12-26T17:59:36.7325628Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-26T17:59:36.7373686Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-26T17:59:36.7405406Z .git/info/sparse-checkout
+2026-12-26T17:59:36.7413823Z ##[endgroup]
+2026-12-26T17:59:36.7415460Z ##[group]Checking out the ref
+2026-12-26T17:59:36.7418895Z [command]/usr/bin/git checkout --progress --force cc28d26b849ed9e805512fafc1b472788a7a6a9d
+2026-12-26T17:59:37.4366843Z Note: switching to 'cc28d26b849ed9e805512fafc1b472788a7a6a9d'.
+2026-12-26T17:59:37.4368304Z 
+2026-12-26T17:59:37.4368813Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-26T17:59:37.4370216Z changes and commit them, and you can discard any commits you make in this
+2026-12-26T17:59:37.4371165Z state without impacting any branches by switching back to a branch.
+2026-12-26T17:59:37.4371690Z 
+2026-12-26T17:59:37.4372043Z If you want to create a new branch to retain commits you create, you may
+2026-12-26T17:59:37.4372882Z do so (now or later) by using -c with the switch command. Example:
+2026-12-26T17:59:37.4373363Z 
+2026-12-26T17:59:37.4373571Z   git switch -c <new-branch-name>
+2026-12-26T17:59:37.4373918Z 
+2026-12-26T17:59:37.4374128Z Or undo this operation with:
+2026-12-26T17:59:37.4374446Z 
+2026-12-26T17:59:37.4374638Z   git switch -
+2026-12-26T17:59:37.4375101Z 
+2026-12-26T17:59:37.4375578Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-26T17:59:37.4376145Z 
+2026-12-26T17:59:37.4376625Z HEAD is now at cc28d26 GROW-R01: qualify reconciled HSM scheduler scope with sparse checkout
+2026-12-26T17:59:37.4385628Z ##[endgroup]
+2026-12-26T17:59:37.4440278Z [command]/usr/bin/git log -1 --format=%H
+2026-12-26T17:59:37.4474858Z cc28d26b849ed9e805512fafc1b472788a7a6a9d
+2026-12-26T17:59:37.4486047Z ##[group]Removing auth
+2026-12-26T17:59:37.4490458Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T17:59:37.4531564Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T17:59:37.4805460Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T17:59:37.4842684Z http.https://github.com/.extraheader
+2026-12-26T17:59:37.4851291Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-26T17:59:37.4893290Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T17:59:37.5160620Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T17:59:37.5202261Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T17:59:37.5468575Z ##[endgroup]
+2026-12-26T17:59:37.5697952Z ##[group]Run python3 scripts/grow-inventory/verify-closeout.py
+2026-12-26T17:59:37.5698566Z [36;1mpython3 scripts/grow-inventory/verify-closeout.py[0m
+2026-12-26T17:59:37.5745514Z shell: /usr/bin/bash -e {0}
+2026-12-26T17:59:37.5745842Z env:
+2026-12-26T17:59:37.5746130Z   HEAD: cc28d26b849ed9e805512fafc1b472788a7a6a9d
+2026-12-26T17:59:37.5746519Z   BASE: 2141cdf4ed1ed1b41d6df0e39880603f085baa49
+2026-12-26T17:59:37.5746891Z ##[endgroup]
+2026-12-26T17:59:38.1737164Z {
+2026-12-26T17:59:38.1737686Z   "archive_reference": "ae5b09d442d5f1e459b3b6bdc977a37e2f75a3b3",
+2026-12-26T17:59:38.1738436Z   "audited_baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
+2026-12-26T17:59:38.1739089Z   "base": "2141cdf4ed1ed1b41d6df0e39880603f085baa49",
+2026-12-26T17:59:38.1739554Z   "concurrent_disjoint_paths": [
+2026-12-26T17:59:38.1739850Z     ".github/workflows/bong-goggles-web.yml",
+2026-12-26T17:59:38.1740164Z     ".github/workflows/ca03-tabletop.yml",
+2026-12-26T17:59:38.1740571Z     ".github/workflows/commerce-security-readiness.yml",
+2026-12-26T17:59:38.1740911Z     ".github/workflows/hsm-ux01-archive.yml",
+2026-12-26T17:59:38.1741233Z     ".github/workflows/hsm-ux01-closeout-scope.yml",
+2026-12-26T17:59:38.1741576Z     ".github/workflows/hsm-ux01-showcase.yml",
+2026-12-26T17:59:38.1741924Z     ".github/workflows/resource-8a8-capacity-manifest.yml",
+2026-12-26T17:59:38.1742296Z     ".github/workflows/resource-protocol-audit.yml",
+2026-12-26T17:59:38.1742635Z     "bong-goggles/web/core/canasta-local.js",
+2026-12-26T17:59:38.1742937Z     "bong-goggles/web/core/canasta-table.css",
+2026-12-26T17:59:38.1743492Z     "bong-goggles/web/core/canasta-table.html",
+2026-12-26T17:59:38.1743802Z     "bong-goggles/web/core/canasta-table.js",
+2026-12-26T17:59:38.1744132Z     "bong-goggles/web/scripts/qualify-ca03-browser.mjs",
+2026-12-26T17:59:38.1744466Z     "bong-goggles/web/scripts/qualify-web.mjs",
+2026-12-26T17:59:38.1744792Z     "bong-goggles/web/test/canasta-local-fixtures.js",
+2026-12-26T17:59:38.1745442Z     "bong-goggles/web/test/canasta-local.test.js",
+2026-12-26T17:59:38.1745746Z     "commerce/web/scripts/build.mjs",
+2026-12-26T17:59:38.1746012Z     "commerce/web/showcase/README.md",
+2026-12-26T17:59:38.1746351Z     "commerce/web/showcase/assets/hero.png",
+2026-12-26T17:59:38.1746657Z     "commerce/web/showcase/assets/manifest.json",
+2026-12-26T17:59:38.1746971Z     "commerce/web/showcase/assets/merchants/a",
+2026-12-26T17:59:38.1747327Z     "commerce/web/showcase/assets/merchants/cedar-hollow.png",
+2026-12-26T17:59:38.1747743Z     "commerce/web/showcase/assets/merchants/ember-and-oak.png",
+2026-12-26T17:59:38.1748201Z     "commerce/web/showcase/assets/merchants/high-street-general-store.png",
+2026-12-26T17:59:38.1748677Z     "commerce/web/showcase/assets/merchants/higher-art.png",
+2026-12-26T17:59:38.1749073Z     "commerce/web/showcase/assets/merchants/loom-and-leaf.png",
+2026-12-26T17:59:38.1749610Z     "commerce/web/showcase/assets/merchants/northlight-studio.png",
+2026-12-26T17:59:38.1750057Z     "commerce/web/showcase/assets/merchants/paper-and-pine.png",
+2026-12-26T17:59:38.1750476Z     "commerce/web/showcase/assets/merchants/root-and-ritual.png",
+2026-12-26T17:59:38.1750899Z     "commerce/web/showcase/assets/merchants/the-420-collective.png",
+2026-12-26T17:59:38.1751336Z     "commerce/web/showcase/assets/merchants/the-stoned-potter.png",
+2026-12-26T17:59:38.1751763Z     "commerce/web/showcase/assets/merchants/trailside-supply.png",
+2026-12-26T17:59:38.1752197Z     "commerce/web/showcase/assets/merchants/underground-records.png",
+2026-12-26T17:59:38.1752585Z     "commerce/web/showcase/assets/products/a",
+2026-12-26T17:59:38.1752937Z     "commerce/web/showcase/assets/products/alternates/a",
+2026-12-26T17:59:38.1753371Z     "commerce/web/showcase/assets/products/alternates/music-accessories/a",
+2026-12-26T17:59:38.1753968Z     "commerce/web/showcase/assets/products/alternates/music-accessories/botanical-sticker-pack.png",
+2026-12-26T17:59:38.1754853Z     "commerce/web/showcase/assets/products/alternates/music-accessories/canvas-field-pouch.png",
+2026-12-26T17:59:38.1755836Z     "commerce/web/showcase/assets/products/alternates/music-accessories/canvas-market-bag.png",
+2026-12-26T17:59:38.1756523Z     "commerce/web/showcase/assets/products/alternates/music-accessories/dive-bar-cassette.png",
+2026-12-26T17:59:38.1757178Z     "commerce/web/showcase/assets/products/alternates/music-accessories/embroidered-leaf-cap.png",
+2026-12-26T17:59:38.1757823Z     "commerce/web/showcase/assets/products/alternates/music-accessories/enamel-leaf-pin.png",
+2026-12-26T17:59:38.1758454Z     "commerce/web/showcase/assets/products/alternates/music-accessories/forest-mornings-lp.png",
+2026-12-26T17:59:38.1759102Z     "commerce/web/showcase/assets/products/alternates/music-accessories/higher-ground-lp.png",
+2026-12-26T17:59:38.1759738Z     "commerce/web/showcase/assets/products/alternates/music-accessories/insulated-travel-mug.png",
+2026-12-26T17:59:38.1760388Z     "commerce/web/showcase/assets/products/alternates/music-accessories/midnight-static-lp.png",
+2026-12-26T17:59:38.1761017Z     "commerce/web/showcase/assets/products/alternates/music-accessories/record-slipmat.png",
+2026-12-26T17:59:38.1761680Z     "commerce/web/showcase/assets/products/alternates/music-accessories/woodland-gift-box-concept.png",
+2026-12-26T17:59:38.1762254Z     "commerce/web/showcase/assets/products/amber-candle-duo.png",
+2026-12-26T17:59:38.1762682Z     "commerce/web/showcase/assets/products/artisan-ceramic-mug.png",
+2026-12-26T17:59:38.1763112Z     "commerce/web/showcase/assets/products/bookend-pair.png",
+2026-12-26T17:59:38.1763523Z     "commerce/web/showcase/assets/products/botanical-cushion.png",
+2026-12-26T17:59:38.1764115Z     "commerce/web/showcase/assets/products/botanical-greeting-cards.png",
+2026-12-26T17:59:38.1764576Z     "commerce/web/showcase/assets/products/botanical-key-rack.png",
+2026-12-26T17:59:38.1765355Z     "commerce/web/showcase/assets/products/botanical-notebook.png",
+2026-12-26T17:59:38.1765820Z     "commerce/web/showcase/assets/products/botanical-sticker-pack.png",
+2026-12-26T17:59:38.1766253Z     "commerce/web/showcase/assets/products/botanical-tee.png",
+2026-12-26T17:59:38.1766649Z     "commerce/web/showcase/assets/products/botanical-tote.png",
+2026-12-26T17:59:38.1767069Z     "commerce/web/showcase/assets/products/botanical-wall-tile.png",
+2026-12-26T17:59:38.1767479Z     "commerce/web/showcase/assets/products/candle-snuffer.png",
+2026-12-26T17:59:38.1767881Z     "commerce/web/showcase/assets/products/canvas-daypack.png",
+2026-12-26T17:59:38.1768322Z     "commerce/web/showcase/assets/products/canvas-field-pouch.png",
+2026-12-26T17:59:38.1768749Z     "commerce/web/showcase/assets/products/canvas-market-bag.png",
+2026-12-26T17:59:38.1769146Z     "commerce/web/showcase/assets/products/cedar-candle.png",
+2026-12-26T17:59:38.1769538Z     "commerce/web/showcase/assets/products/ceramic-gift-set.png",
+2026-12-26T17:59:38.1769956Z     "commerce/web/showcase/assets/products/charcoal-crewneck.png",
+2026-12-26T17:59:38.1770387Z     "commerce/web/showcase/assets/products/cotton-tea-towel-duo.png",
+2026-12-26T17:59:38.1770812Z     "commerce/web/showcase/assets/products/cotton-tea-towels.png",
+2026-12-26T17:59:38.1771224Z     "commerce/web/showcase/assets/products/cream-long-sleeve.png",
+2026-12-26T17:59:38.1771648Z     "commerce/web/showcase/assets/products/desk-planner.png",
+2026-12-26T17:59:38.1772019Z     "commerce/web/showcase/assets/products/desk-tray.png",
+2026-12-26T17:59:38.1772417Z     "commerce/web/showcase/assets/products/dive-bar-cassette.png",
+2026-12-26T17:59:38.1772833Z     "commerce/web/showcase/assets/products/embroidered-beanie.png",
+2026-12-26T17:59:38.1773288Z     "commerce/web/showcase/assets/products/embroidered-leaf-cap.png",
+2026-12-26T17:59:38.1773713Z     "commerce/web/showcase/assets/products/enamel-leaf-pin.png",
+2026-12-26T17:59:38.1774105Z     "commerce/web/showcase/assets/products/fern-study.png",
+2026-12-26T17:59:38.1774486Z     "commerce/web/showcase/assets/products/forest-hoodie.png",
+2026-12-26T17:59:38.1775517Z     "commerce/web/showcase/assets/products/forest-journal.png",
+2026-12-26T17:59:38.1776182Z     "commerce/web/showcase/assets/products/forest-mornings-lp.png",
+2026-12-26T17:59:38.1850160Z     "commerce/web/showcase/assets/products/forest-sage-candle.png",
+2026-12-26T17:59:38.1850962Z     "commerce/web/showcase/assets/products/forest-sunset-tote.png",
+2026-12-26T17:59:38.1851752Z     "commerce/web/showcase/assets/products/garden-starter-kit.png",
+2026-12-26T17:59:38.1852587Z     "commerce/web/showcase/assets/products/garden-tool-duo.png",
+2026-12-26T17:59:38.1853427Z     "commerce/web/showcase/assets/products/growers-planter.png",
+2026-12-26T17:59:38.1854296Z     "commerce/web/showcase/assets/products/herbarium-print.png",
+2026-12-26T17:59:38.1855306Z     "commerce/web/showcase/assets/products/higher-ground-lp.png",
+2026-12-26T17:59:38.1856041Z     "commerce/web/showcase/assets/products/incense-dish.png",
+2026-12-26T17:59:38.1856626Z     "commerce/web/showcase/assets/products/insulated-travel-mug.png",
+2026-12-26T17:59:38.1857101Z     "commerce/web/showcase/assets/products/leaf-luminary.png",
+2026-12-26T17:59:38.1857532Z     "commerce/web/showcase/assets/products/lidded-ceramic-jar.png",
+2026-12-26T17:59:38.1857965Z     "commerce/web/showcase/assets/products/linen-table-runner.png",
+2026-12-26T17:59:38.1858368Z     "commerce/web/showcase/assets/products/matches-jar.png",
+2026-12-26T17:59:38.1858773Z     "commerce/web/showcase/assets/products/midnight-static-lp.png",
+2026-12-26T17:59:38.1859309Z     "commerce/web/showcase/assets/products/mini-woodland-print.png",
+2026-12-26T17:59:38.1859770Z     "commerce/web/showcase/assets/products/moonlit-mountain-print.png",
+2026-12-26T17:59:38.1860417Z     "commerce/web/showcase/assets/products/mountain-desk-art.png",
+2026-12-26T17:59:38.1860827Z     "commerce/web/showcase/assets/products/note-card-box.png",
+2026-12-26T17:59:38.1861232Z     "commerce/web/showcase/assets/products/oak-serving-board.png",
+2026-12-26T17:59:38.1861659Z     "commerce/web/showcase/assets/products/outdoor-enamel-mug.png",
+2026-12-26T17:59:38.1862081Z     "commerce/web/showcase/assets/products/pressed-leaf-frame.png",
+2026-12-26T17:59:38.1862488Z     "commerce/web/showcase/assets/products/pruning-shears.png",
+2026-12-26T17:59:38.1862886Z     "commerce/web/showcase/assets/products/record-slipmat.png",
+2026-12-26T17:59:38.1863265Z     "commerce/web/showcase/assets/products/review-only/a",
+2026-12-26T17:59:38.1863685Z     "commerce/web/showcase/assets/products/review-only/matches-jar.png",
+2026-12-26T17:59:38.1864157Z     "commerce/web/showcase/assets/products/review-only/note-card-box.png",
+2026-12-26T17:59:38.1864680Z     "commerce/web/showcase/assets/products/review-only/woodland-gift-box-concept.png",
+2026-12-26T17:59:38.1865656Z     "commerce/web/showcase/assets/products/ritual-bowl.png",
+2026-12-26T17:59:38.1866217Z     "commerce/web/showcase/assets/products/stationery-set.png",
+2026-12-26T17:59:38.1866671Z     "commerce/web/showcase/assets/products/sunset-landscape-poster.png",
+2026-12-26T17:59:38.1867126Z     "commerce/web/showcase/assets/products/terracotta-pot-set.png",
+2026-12-26T17:59:38.1867531Z     "commerce/web/showcase/assets/products/trail-thermos.png",
+2026-12-26T17:59:38.1867954Z     "commerce/web/showcase/assets/products/trail-water-bottle.png",
+2026-12-26T17:59:38.1868386Z     "commerce/web/showcase/assets/products/utility-roll.png",
+2026-12-26T17:59:38.1868776Z     "commerce/web/showcase/assets/products/wall-hanging.png",
+2026-12-26T17:59:38.1869140Z     "commerce/web/showcase/assets/products/wall-shelf.png",
+2026-12-26T17:59:38.1869510Z     "commerce/web/showcase/assets/products/watering-can.png",
+2026-12-26T17:59:38.1869880Z     "commerce/web/showcase/assets/products/wax-melt-set.png",
+2026-12-26T17:59:38.1870272Z     "commerce/web/showcase/assets/products/wooden-coaster-set.png",
+2026-12-26T17:59:38.1870711Z     "commerce/web/showcase/assets/products/wooden-moon-sculpture.png",
+2026-12-26T17:59:38.1871158Z     "commerce/web/showcase/assets/products/wooden-plant-markers.png",
+2026-12-26T17:59:38.1871740Z     "commerce/web/showcase/assets/products/woodland-bookmarks.png",
+2026-12-26T17:59:38.1872218Z     "commerce/web/showcase/assets/products/woodland-lifestyle-gift-set.png",
+2026-12-26T17:59:38.1872707Z     "commerce/web/showcase/assets/products/woodland-photo-print.png",
+2026-12-26T17:59:38.1873136Z     "commerce/web/showcase/assets/products/wool-trail-socks.png",
+2026-12-26T17:59:38.1873537Z     "commerce/web/showcase/assets/products/woven-coasters.png",
+2026-12-26T17:59:38.1873940Z     "commerce/web/showcase/assets/products/woven-throw.png",
+2026-12-26T17:59:38.1874293Z     "commerce/web/showcase/assets/ui/book.png",
+2026-12-26T17:59:38.1874633Z     "commerce/web/showcase/assets/ui/cannabis-leaf.png",
+2026-12-26T17:59:38.1875221Z     "commerce/web/showcase/assets/ui/heart-filled.png",
+2026-12-26T17:59:38.1875580Z     "commerce/web/showcase/assets/ui/heart-outline.png",
+2026-12-26T17:59:38.1875906Z     "commerce/web/showcase/assets/ui/home.png",
+2026-12-26T17:59:38.1876229Z     "commerce/web/showcase/assets/ui/mountains.png",
+2026-12-26T17:59:38.1876548Z     "commerce/web/showcase/assets/ui/music.png",
+2026-12-26T17:59:38.1876855Z     "commerce/web/showcase/assets/ui/search.png",
+2026-12-26T17:59:38.1877179Z     "commerce/web/showcase/assets/ui/shield-check.png",
+2026-12-26T17:59:38.1877519Z     "commerce/web/showcase/assets/ui/shopping-bag.png",
+2026-12-26T17:59:38.1877844Z     "commerce/web/showcase/assets/ui/sprout.png",
+2026-12-26T17:59:38.1878165Z     "commerce/web/showcase/assets/ui/storefront.png",
+2026-12-26T17:59:38.1878479Z     "commerce/web/showcase/browser.mjs",
+2026-12-26T17:59:38.1878761Z     "commerce/web/showcase/catalog.js",
+2026-12-26T17:59:38.1879177Z     "commerce/web/showcase/catalog.test.js",
+2026-12-26T17:59:38.1879522Z     "commerce/web/showcase/design-reference/master-sheet-01/a",
+2026-12-26T17:59:38.1879937Z     "commerce/web/showcase/design-reference/master-sheet-01/badges/a",
+2026-12-26T17:59:38.1880439Z     "commerce/web/showcase/design-reference/master-sheet-01/badges/canadian-made.png",
+2026-12-26T17:59:38.1880994Z     "commerce/web/showcase/design-reference/master-sheet-01/badges/eco-friendly.png",
+2026-12-26T17:59:38.1881546Z     "commerce/web/showcase/design-reference/master-sheet-01/badges/featured.png",
+2026-12-26T17:59:38.1882096Z     "commerce/web/showcase/design-reference/master-sheet-01/badges/handmade.png",
+2026-12-26T17:59:38.1882643Z     "commerce/web/showcase/design-reference/master-sheet-01/badges/limited-edition.png",
+2026-12-26T17:59:38.1883185Z     "commerce/web/showcase/design-reference/master-sheet-01/badges/local.png",
+2026-12-26T17:59:38.1883704Z     "commerce/web/showcase/design-reference/master-sheet-01/badges/new-arrival.png",
+2026-12-26T17:59:38.1884241Z     "commerce/web/showcase/design-reference/master-sheet-01/badges/on-sale.png",
+2026-12-26T17:59:38.1884753Z     "commerce/web/showcase/design-reference/master-sheet-01/badges/popular.png",
+2026-12-26T17:59:38.1885553Z     "commerce/web/showcase/design-reference/master-sheet-01/branding/a",
+2026-12-26T17:59:38.1886145Z     "commerce/web/showcase/design-reference/master-sheet-01/branding/high-street-botanical-seal.png",
+2026-12-26T17:59:38.1886815Z     "commerce/web/showcase/design-reference/master-sheet-01/branding/high-street-leaf-emblem.png",
+2026-12-26T17:59:38.1887490Z     "commerce/web/showcase/design-reference/master-sheet-01/branding/high-street-mountain-lockup.png",
+2026-12-26T17:59:38.1888186Z     "commerce/web/showcase/design-reference/master-sheet-01/branding/high-street-primary-dark.png",
+2026-12-26T17:59:38.1888848Z     "commerce/web/showcase/design-reference/master-sheet-01/branding/high-street-round-seal.png",
+2026-12-26T17:59:38.1889498Z     "commerce/web/showcase/design-reference/master-sheet-01/branding/high-street-wooden-sign.png",
+2026-12-26T17:59:38.1890048Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/a",
+2026-12-26T17:59:38.1890586Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/add-to-cart-default.png",
+2026-12-26T17:59:38.1891331Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/add-to-cart-disabled.png",
+2026-12-26T17:59:38.1891941Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/add-to-cart-hover.png",
+2026-12-26T17:59:38.1892578Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/explore-marketplace-default.png",
+2026-12-26T17:59:38.1893253Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/explore-marketplace-hover.png",
+2026-12-26T17:59:38.1893874Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/follow-merchant.png",
+2026-12-26T17:59:38.1894437Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/following.png",
+2026-12-26T17:59:38.1895210Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/save-outline.png",
+2026-12-26T17:59:38.1895776Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/saved-active.png",
+2026-12-26T17:59:38.1896322Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/shop-garden.png",
+2026-12-26T17:59:38.1896856Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/shop-music.png",
+2026-12-26T17:59:38.1897426Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/visit-store-filled.png",
+2026-12-26T17:59:38.1898040Z     "commerce/web/showcase/design-reference/master-sheet-01/buttons/visit-store-outline.png",
+2026-12-26T17:59:38.1898595Z     "commerce/web/showcase/design-reference/master-sheet-01/card-templates/a",
+2026-12-26T17:59:38.1899223Z     "commerce/web/showcase/design-reference/master-sheet-01/card-templates/merchant-card-root-and-ritual.png",
+2026-12-26T17:59:38.1900091Z     "commerce/web/showcase/design-reference/master-sheet-01/card-templates/product-card-artisan-mug.png",
+2026-12-26T17:59:38.1900790Z     "commerce/web/showcase/design-reference/master-sheet-01/card-templates/product-card-leaf-cap.png",
+2026-12-26T17:59:38.1901377Z     "commerce/web/showcase/design-reference/master-sheet-01/category-tiles/a",
+2026-12-26T17:59:38.1901924Z     "commerce/web/showcase/design-reference/master-sheet-01/category-tiles/accessories.png",
+2026-12-26T17:59:38.1902526Z     "commerce/web/showcase/design-reference/master-sheet-01/category-tiles/apparel.png",
+2026-12-26T17:59:38.1903121Z     "commerce/web/showcase/design-reference/master-sheet-01/category-tiles/art.png",
+2026-12-26T17:59:38.1903677Z     "commerce/web/showcase/design-reference/master-sheet-01/category-tiles/garden.png",
+2026-12-26T17:59:38.1904230Z     "commerce/web/showcase/design-reference/master-sheet-01/category-tiles/gifts.png",
+2026-12-26T17:59:38.1904769Z     "commerce/web/showcase/design-reference/master-sheet-01/category-tiles/home.png",
+2026-12-26T17:59:38.1905560Z     "commerce/web/showcase/design-reference/master-sheet-01/category-tiles/music.png",
+2026-12-26T17:59:38.1906052Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/a",
+2026-12-26T17:59:38.1906555Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/checkbox-checked.png",
+2026-12-26T17:59:38.1907119Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/checkbox-group.png",
+2026-12-26T17:59:38.1907708Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/checkbox-unchecked.png",
+2026-12-26T17:59:38.1908330Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/price-range-slider.png",
+2026-12-26T17:59:38.1908919Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/quantity-stepper.png",
+2026-12-26T17:59:38.1909473Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/search-field.png",
+2026-12-26T17:59:38.1910039Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/size-large-selected.png",
+2026-12-26T17:59:38.1910616Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/size-medium.png",
+2026-12-26T17:59:38.1911142Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/size-small.png",
+2026-12-26T17:59:38.1911784Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/size-xl.png",
+2026-12-26T17:59:38.1912308Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/size-xxl.png",
+2026-12-26T17:59:38.1912837Z     "commerce/web/showcase/design-reference/master-sheet-01/forms/sort-dropdown.png",
+2026-12-26T17:59:38.1913333Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/a",
+2026-12-26T17:59:38.1913793Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/book.png",
+2026-12-26T17:59:38.1914301Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/cannabis-leaf.png",
+2026-12-26T17:59:38.1914815Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/cart.png",
+2026-12-26T17:59:38.1915579Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/delivery-truck.png",
+2026-12-26T17:59:38.1916093Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/grid.png",
+2026-12-26T17:59:38.1916596Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/heart-filled.png",
+2026-12-26T17:59:38.1917134Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/heart-outline.png",
+2026-12-26T17:59:38.1917642Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/help.png",
+2026-12-26T17:59:38.1918110Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/home.png",
+2026-12-26T17:59:38.1918575Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/list.png",
+2026-12-26T17:59:38.1919072Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/location-pin.png",
+2026-12-26T17:59:38.1919601Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/mountains.png",
+2026-12-26T17:59:38.1920247Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/music.png",
+2026-12-26T17:59:38.1920744Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/pine-tree.png",
+2026-12-26T17:59:38.1921251Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/search.png",
+2026-12-26T17:59:38.1921764Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/settings.png",
+2026-12-26T17:59:38.1922281Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/shield-check.png",
+2026-12-26T17:59:38.1922809Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/shopping-bag.png",
+2026-12-26T17:59:38.1923327Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/sliders.png",
+2026-12-26T17:59:38.1923823Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/sprout.png",
+2026-12-26T17:59:38.1924331Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/star-filled.png",
+2026-12-26T17:59:38.1924861Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/star-outline.png",
+2026-12-26T17:59:38.1925610Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/storefront.png",
+2026-12-26T17:59:38.1926108Z     "commerce/web/showcase/design-reference/master-sheet-01/icons/user.png",
+2026-12-26T17:59:38.1926661Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding-alternates/a",
+2026-12-26T17:59:38.1927341Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding-alternates/buds-and-brews.png",
+2026-12-26T17:59:38.1928094Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding-alternates/canuck-botanicals.png",
+2026-12-26T17:59:38.1928843Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding-alternates/green-goddess.png",
+2026-12-26T17:59:38.1929575Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding-alternates/leaf-and-lore.png",
+2026-12-26T17:59:38.1930358Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding-alternates/northern-lights-candle-co.png",
+2026-12-26T17:59:38.1931159Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding-alternates/prairie-and-pine.png",
+2026-12-26T17:59:38.1931800Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding/a",
+2026-12-26T17:59:38.1932625Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding/high-street-general-store.png",
+2026-12-26T17:59:38.1933318Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding/higher-art.png",
+2026-12-26T17:59:38.1933964Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding/root-and-ritual.png",
+2026-12-26T17:59:38.1934635Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding/the-420-collective.png",
+2026-12-26T17:59:38.1935451Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding/the-stoned-potter.png",
+2026-12-26T17:59:38.1936162Z     "commerce/web/showcase/design-reference/master-sheet-01/merchant-branding/underground-records.png",
+2026-12-26T17:59:38.1936743Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/a",
+2026-12-26T17:59:38.1937241Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/breadcrumb.png",
+2026-12-26T17:59:38.1937824Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/grid-list-toggle.png",
+2026-12-26T17:59:38.1938416Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/grid-view-active.png",
+2026-12-26T17:59:38.1938977Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/list-view.png",
+2026-12-26T17:59:38.1939537Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/newsletter-icon.png",
+2026-12-26T17:59:38.1940124Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/newsletter-input.png",
+2026-12-26T17:59:38.1940712Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/newsletter-panel.png",
+2026-12-26T17:59:38.1941435Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/newsletter-submit.png",
+2026-12-26T17:59:38.1942007Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/pagination.png",
+2026-12-26T17:59:38.1942568Z     "commerce/web/showcase/design-reference/master-sheet-01/misc-ui/secondary-search.png",
+2026-12-26T17:59:38.1943105Z     "commerce/web/showcase/design-reference/master-sheet-01/navigation/a",
+2026-12-26T17:59:38.1943628Z     "commerce/web/showcase/design-reference/master-sheet-01/navigation/header-dark.png",
+2026-12-26T17:59:38.1944206Z     "commerce/web/showcase/design-reference/master-sheet-01/navigation/header-light.png",
+2026-12-26T17:59:38.1944730Z     "commerce/web/showcase/design-reference/master-sheet-01/palette/a",
+2026-12-26T17:59:38.1945504Z     "commerce/web/showcase/design-reference/master-sheet-01/palette/accent-sage.png",
+2026-12-26T17:59:38.1946071Z     "commerce/web/showcase/design-reference/master-sheet-01/palette/background-cream.png",
+2026-12-26T17:59:38.1946657Z     "commerce/web/showcase/design-reference/master-sheet-01/palette/highlight-gold.png",
+2026-12-26T17:59:38.1947225Z     "commerce/web/showcase/design-reference/master-sheet-01/palette/primary-forest.png",
+2026-12-26T17:59:38.1947795Z     "commerce/web/showcase/design-reference/master-sheet-01/palette/secondary-green.png",
+2026-12-26T17:59:38.1948353Z     "commerce/web/showcase/design-reference/master-sheet-01/palette/surface-tan.png",
+2026-12-26T17:59:38.1948906Z     "commerce/web/showcase/design-reference/master-sheet-01/palette/text-dark.png",
+2026-12-26T17:59:38.1949439Z     "commerce/web/showcase/design-reference/master-sheet-01/palette/wood-brown.png",
+2026-12-26T17:59:38.1949959Z     "commerce/web/showcase/design-reference/master-sheet-01/promo-banners/a",
+2026-12-26T17:59:38.1950591Z     "commerce/web/showcase/design-reference/master-sheet-01/promo-banners/growers-corner-promo-composite.png",
+2026-12-26T17:59:38.1951313Z     "commerce/web/showcase/design-reference/master-sheet-01/promo-banners/homepage-hero-composite.png",
+2026-12-26T17:59:38.1952059Z     "commerce/web/showcase/design-reference/master-sheet-01/promo-banners/independent-music-promo-composite.png",
+2026-12-26T17:59:38.1952717Z     "commerce/web/showcase/design-reference/master-sheet-01/promo-banners/ratings/a",
+2026-12-26T17:59:38.1953502Z     "commerce/web/showcase/design-reference/master-sheet-01/promo-banners/ratings/example-rating-with-count.png",
+2026-12-26T17:59:38.1954246Z     "commerce/web/showcase/design-reference/master-sheet-01/promo-banners/ratings/example-star-rating.png",
+2026-12-26T17:59:38.1954862Z     "commerce/web/showcase/design-reference/master-sheet-01/section-banners/a",
+2026-12-26T17:59:38.1955716Z     "commerce/web/showcase/design-reference/master-sheet-01/section-banners/featured-products.png",
+2026-12-26T17:59:38.1956386Z     "commerce/web/showcase/design-reference/master-sheet-01/section-banners/merchant-spotlight.png",
+2026-12-26T17:59:38.1957036Z     "commerce/web/showcase/design-reference/master-sheet-01/section-banners/new-arrivals.png",
+2026-12-26T17:59:38.1957576Z     "commerce/web/showcase/design-reference/master-sheet-01/textures/a",
+2026-12-26T17:59:38.1958121Z     "commerce/web/showcase/design-reference/master-sheet-01/textures/autumn-leaf-pattern.png",
+2026-12-26T17:59:38.1958759Z     "commerce/web/showcase/design-reference/master-sheet-01/textures/botanical-leaf-pattern.png",
+2026-12-26T17:59:38.1959361Z     "commerce/web/showcase/design-reference/master-sheet-01/textures/cream-paper.png",
+2026-12-26T17:59:38.1959957Z     "commerce/web/showcase/design-reference/master-sheet-01/textures/forest-green-texture.png",
+2026-12-26T17:59:38.1960608Z     "commerce/web/showcase/design-reference/master-sheet-01/textures/mountain-forest-landscape.png",
+2026-12-26T17:59:38.1961234Z     "commerce/web/showcase/design-reference/master-sheet-01/textures/natural-burlap.png",
+2026-12-26T17:59:38.1961796Z     "commerce/web/showcase/design-reference/master-sheet-01/textures/rustic-wood.png",
+2026-12-26T17:59:38.1962563Z     "commerce/web/showcase/design-reference/master-sheet-01/textures/sunset-mountain-landscape.png",
+2026-12-26T17:59:38.1963055Z     "commerce/web/showcase/index.html",
+2026-12-26T17:59:38.1963498Z     "commerce/web/showcase/qualification/browser-corrective-01/BROWSER-CORRECTIVE-01.json",
+2026-12-26T17:59:38.1964121Z     "commerce/web/showcase/qualification/browser-corrective-01/browser-notice-failure.log",
+2026-12-26T17:59:38.1964701Z     "commerce/web/showcase/qualification/browser-original/BROWSER-ORIGINAL.json",
+2026-12-26T17:59:38.1965369Z     "commerce/web/showcase/qualification/browser-original/browser-failure.log",
+2026-12-26T17:59:38.1965876Z     "commerce/web/showcase/qualification/build-pass/BUILD-PASS.json",
+2026-12-26T17:59:38.1966382Z     "commerce/web/showcase/qualification/build-pass/retained-build-and-runner.log",
+2026-12-26T17:59:38.1966961Z     "commerce/web/showcase/qualification/build-pass/retained-publication-inventory.json",
+2026-12-26T17:59:38.1967495Z     "commerce/web/showcase/qualification/final/QUALIFICATION.json",
+2026-12-26T17:59:38.1967980Z     "commerce/web/showcase/qualification/final/members/BROWSER-CORRECTIVE-01.json",
+2026-12-26T17:59:38.1968509Z     "commerce/web/showcase/qualification/final/members/BROWSER-ORIGINAL.json",
+2026-12-26T17:59:38.1969001Z     "commerce/web/showcase/qualification/final/members/BUILD-PASS.json",
+2026-12-26T17:59:38.1969461Z     "commerce/web/showcase/qualification/final/members/CHANGED-PATHS",
+2026-12-26T17:59:38.1969903Z     "commerce/web/showcase/qualification/final/members/ORIGINAL.json",
+2026-12-26T17:59:38.1970332Z     "commerce/web/showcase/qualification/final/members/SHA256SUMS",
+2026-12-26T17:59:38.1970750Z     "commerce/web/showcase/qualification/final/members/SOURCE-SHA",
+2026-12-26T17:59:38.1971216Z     "commerce/web/showcase/qualification/final/members/browser-failure.log",
+2026-12-26T17:59:38.1971735Z     "commerce/web/showcase/qualification/final/members/browser-notice-failure.log",
+2026-12-26T17:59:38.1972225Z     "commerce/web/showcase/qualification/final/members/browser.log",
+2026-12-26T17:59:38.1972726Z     "commerce/web/showcase/qualification/final/members/original-catalogue-build.log",
+2026-12-26T17:59:38.1973242Z     "commerce/web/showcase/qualification/final/members/publication.log",
+2026-12-26T17:59:38.1973879Z     "commerce/web/showcase/qualification/final/members/retained-build-and-runner.log",
+2026-12-26T17:59:38.1974499Z     "commerce/web/showcase/qualification/final/members/retained-publication-inventory.json",
+2026-12-26T17:59:38.1975191Z     "commerce/web/showcase/qualification/final/members/retained/CHANGED-PATHS",
+2026-12-26T17:59:38.1975712Z     "commerce/web/showcase/qualification/final/members/retained/ORIGINAL.json",
+2026-12-26T17:59:38.1976209Z     "commerce/web/showcase/qualification/final/members/retained/SHA256SUMS",
+2026-12-26T17:59:38.1976692Z     "commerce/web/showcase/qualification/final/members/retained/SOURCE-SHA",
+2026-12-26T17:59:38.1977256Z     "commerce/web/showcase/qualification/final/members/retained/original-catalogue-build.log",
+2026-12-26T17:59:38.1977878Z     "commerce/web/showcase/qualification/final/members/retained/publication-inventory.json",
+2026-12-26T17:59:38.1978451Z     "commerce/web/showcase/qualification/final/members/retained/publication.log",
+2026-12-26T17:59:38.1978970Z     "commerce/web/showcase/qualification/final/members/retained/sdk-build.log",
+2026-12-26T17:59:38.1979453Z     "commerce/web/showcase/qualification/final/members/sdk-build.log",
+2026-12-26T17:59:38.1979887Z     "commerce/web/showcase/qualification/final/run-51981557765.zip",
+2026-12-26T17:59:38.1980303Z     "commerce/web/showcase/qualification/original/ORIGINAL.json",
+2026-12-26T17:59:38.1980771Z     "commerce/web/showcase/qualification/original/original-catalogue-build.log",
+2026-12-26T17:59:38.1981243Z     "commerce/web/showcase/qualification/verify-integration.py",
+2026-12-26T17:59:38.1981590Z     "commerce/web/showcase/showcase.css",
+2026-12-26T17:59:38.1982085Z     "commerce/web/showcase/showcase.js",
+2026-12-26T17:59:38.1982374Z     "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+2026-12-26T17:59:38.1982663Z     "docs/BONG-GOGGLES-ROADMAP.md",
+2026-12-26T17:59:38.1982936Z     "docs/games/classics/CA-02-ENGINE.md",
+2026-12-26T17:59:38.1983217Z     "docs/games/classics/CA-03-TABLETOP.md",
+2026-12-26T17:59:38.1983501Z     "qualification/ca03/INTEGRATION.json",
+2026-12-26T17:59:38.1983811Z     "qualification/ca03/run-51983070270/BROWSER.json",
+2026-12-26T17:59:38.1984139Z     "qualification/ca03/run-51983070270/RECEIPT.json",
+2026-12-26T17:59:38.1984462Z     "qualification/ca03/run-51983070270/SCOPE.json",
+2026-12-26T17:59:38.1984772Z     "qualification/ca03/run-51983070270/SHA256SUMS",
+2026-12-26T17:59:38.1985303Z     "qualification/ca03/run-51983070270/SOURCE",
+2026-12-26T17:59:38.1985636Z     "qualification/ca03/run-51983070270/SOURCE-CHECKSUMS",
+2026-12-26T17:59:38.1985997Z     "qualification/ca03/run-51983070270/ZIP-SHA256SUMS",
+2026-12-26T17:59:38.1986334Z     "qualification/ca03/run-51983070270/browser.log",
+2026-12-26T17:59:38.1986650Z     "qualification/ca03/run-51983070270/build.log",
+2026-12-26T17:59:38.1986958Z     "qualification/ca03/run-51983070270/local.log",
+2026-12-26T17:59:38.1987268Z     "qualification/ca03/run-51983070270/original.zip",
+2026-12-26T17:59:38.1987601Z     "qualification/ca03/run-51983070270/publication.log"
+2026-12-26T17:59:38.1987889Z   ],
+2026-12-26T17:59:38.1988064Z   "exact_paths": [
+2026-12-26T17:59:38.1988277Z     ".github/workflows/420grow-fast.yml",
+2026-12-26T17:59:38.1988603Z     ".github/workflows/420grow-r01-closeout-preflight.yml",
+2026-12-26T17:59:38.1988974Z     ".github/workflows/420grow-r01-closeout-scope.yml",
+2026-12-26T17:59:38.1989303Z     ".github/workflows/420grow-r01-inventory.yml",
+2026-12-26T17:59:38.1989611Z     ".github/workflows/420grow-v2-fast.yml",
+2026-12-26T17:59:38.1989890Z     ".github/workflows/420indexer.yml",
+2026-12-26T17:59:38.1990157Z     ".github/workflows/docs-qualify.yml",
+2026-12-26T17:59:38.1990450Z     ".github/workflows/explorer-exp-2-1.yml",
+2026-12-26T17:59:38.1990790Z     ".github/workflows/resource-8a8-capacity-manifest.yml",
+2026-12-26T17:59:38.1991148Z     ".github/workflows/resource-protocol-audit.yml",
+2026-12-26T17:59:38.1991479Z     "docs/audit/420GROW-ACCEPTANCE-REGISTER.json",
+2026-12-26T17:59:38.1991812Z     "docs/audit/420GROW-DEPENDENCY-INVENTORY.json",
+2026-12-26T17:59:38.1992269Z     "docs/audit/420GROW-PRE-TESTNET-AUDIT.md",
+2026-12-26T17:59:38.1992598Z     "docs/audit/420GROW-PRE-TESTNET-ROADMAP.md",
+2026-12-26T17:59:38.1993231Z     "docs/audit/420GROW-TESTNET-AND-DEFERRED-QUALIFICATION-ROADMAP.md",
+2026-12-26T17:59:38.1993903Z     "docs/audit/420GROW-V2-ROADMAP.md",
+2026-12-26T17:59:38.1994178Z     "scripts/grow-inventory/main.go",
+2026-12-26T17:59:38.1994445Z     "scripts/grow-inventory/main_test.go",
+2026-12-26T17:59:38.1994760Z     "scripts/grow-inventory/qualify.py",
+2026-12-26T17:59:38.1995445Z     "scripts/grow-inventory/verify-closeout.py"
+2026-12-26T17:59:38.1995776Z   ],
+2026-12-26T17:59:38.1995988Z   "head": "cc28d26b849ed9e805512fafc1b472788a7a6a9d",
+2026-12-26T17:59:38.1996357Z   "qualified_source": "ad53ed493e5d5d59277df166822eaebeb26ea1ee",
+2026-12-26T17:59:38.1996692Z   "scheduler_owners": [
+2026-12-26T17:59:38.1996953Z     ".github/workflows/resource-protocol-audit.yml",
+2026-12-26T17:59:38.1997319Z     ".github/workflows/resource-8a8-capacity-manifest.yml",
+2026-12-26T17:59:38.1997650Z     ".github/workflows/docs-qualify.yml",
+2026-12-26T17:59:38.1997918Z     ".github/workflows/420indexer.yml",
+2026-12-26T17:59:38.1998193Z     ".github/workflows/explorer-exp-2-1.yml"
+2026-12-26T17:59:38.1998450Z   ],
+2026-12-26T17:59:38.1998626Z   "scope": "PASS"
+2026-12-26T17:59:38.1998818Z }
+2026-12-26T17:59:38.2142714Z Post job cleanup.
+2026-12-26T17:59:38.3026602Z [command]/usr/bin/git version
+2026-12-26T17:59:38.3108494Z git version 2.56.1
+2026-12-26T17:59:38.3154721Z Temporarily overriding HOME='/home/runner/work/_temp/fcff044c-df3b-4b8c-99f1-299eb7984f18' before making global git config changes
+2026-12-26T17:59:38.3156855Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T17:59:38.3159146Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T17:59:38.3202333Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T17:59:38.3246356Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T17:59:38.3575337Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T17:59:38.3616407Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T17:59:38.3921343Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T17:59:38.3975631Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T17:59:38.4401212Z Evaluate and set job outputs
+2026-12-26T17:59:38.4407139Z Set output 'isolated'
+2026-12-26T17:59:38.4409024Z Cleaning up orphan processes
+2026-12-26T17:59:38.4804701Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

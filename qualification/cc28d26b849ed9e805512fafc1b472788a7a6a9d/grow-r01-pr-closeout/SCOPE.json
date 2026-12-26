@@ -1,0 +1,103 @@
+{
+  "pr": 1826,
+  "head": "cc28d26b849ed9e805512fafc1b472788a7a6a9d",
+  "base": "2141cdf4ed1ed1b41d6df0e39880603f085baa49",
+  "qualified_source": "ad53ed493e5d5d59277df166822eaebeb26ea1ee",
+  "successful_scope_jobs": [
+    {
+      "id": 160734209902,
+      "name": "grow-r01-scope / scope"
+    },
+    {
+      "id": 160734210151,
+      "name": "grow-r01-scope / scope"
+    },
+    {
+      "id": 160734210861,
+      "name": "grow-r01-scope / scope"
+    },
+    {
+      "id": 160734209889,
+      "name": "grow-r01-scope / scope"
+    },
+    {
+      "id": 160734210988,
+      "name": "grow-r01-scope / scope"
+    },
+    {
+      "id": 160734208788,
+      "name": "scope"
+    },
+    {
+      "id": 160734208928,
+      "name": "scope"
+    }
+  ],
+  "skipped_jobs": 85,
+  "pr_runs": [
+    {
+      "id": 51986343316,
+      "name": "420Docs Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 51986343292,
+      "name": "420Explorer EXP-2.1",
+      "conclusion": "success"
+    },
+    {
+      "id": 51986343468,
+      "name": "420Indexer",
+      "conclusion": "success"
+    },
+    {
+      "id": 51986343369,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 51986343403,
+      "name": "420ResourceProtocol Audit Qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 51986343093,
+      "name": "420Grow fast qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 51986343158,
+      "name": "420Grow V2 fast qualification",
+      "conclusion": "success"
+    }
+  ],
+  "external_checks": [
+    {
+      "name": "Workers Builds: 420-integrated-explorer",
+      "conclusion": "failure",
+      "id": 160733147040
+    },
+    {
+      "name": "Workers Builds: doobtube",
+      "conclusion": "failure",
+      "id": 160733146282
+    },
+    {
+      "name": "Workers Builds: reeferreview",
+      "conclusion": "failure",
+      "id": 160733145614
+    },
+    {
+      "name": "Workers Builds: 420-integrated-status",
+      "conclusion": "failure",
+      "id": 160733145576
+    },
+    {
+      "name": "Workers Builds: shutterbud",
+      "conclusion": "failure",
+      "id": 160733145027
+    }
+  ],
+  "preflight_disposition": "Actual exact-head PR gate results supersede preliminary branch preflight; no credit for incomplete preflights. Prior AST and 17 verified evidence entries remain applicable.",
+  "merge_requirements": "main branch API protected=false, no required status checks; ruleset disabled; exact head and base checked; actual PR mergeable=true."
+}

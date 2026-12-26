@@ -1,6 +1,6 @@
 # GROW-R06 — Plant lifecycle, genetics and cultivation records
 
-Local functional qualification passed; exact integration pending; overall release remains NO_GO.
+Local qualification passed; merged and formally closed; overall release remains NO_GO.
 
 - Plant registration begins in SEED or CLONE; lifecycle transitions retain the approved state graph and optimistic revision.
 - Tenant-wide authorized plant writers may register reported cultivar metadata. Catalog metadata is shared within the tenant; scoped plant records, lineage endpoints and history remain facility/zone restricted. Genetics registration is not independent genetic verification.
@@ -13,3 +13,7 @@ Local functional qualification passed; exact integration pending; overall releas
 ## Qualification evidence
 
 Initial run 52018735663 passed 52 Go unit tests/subtests, nine migration assertions, real lifecycle and private dashboard regression. Corrective run 52019015584 passed the isolated gateway matrix, corrected browser contract, build and Chromium. Two formatting-only changes are independently checked against gofmt during integration. Permanent archives: `63164d1076452552132fdca0521d05cfb4d22b35` (24 entries) and `603aff8160bcde07eaa60ecb2f04843898851221` (23 entries). Initial failures and corrective evidence retained; no successful application suite rerun. Release remains NO_GO pending live R16 and subsequent acceptance.
+
+## GROW-R06 formal closeout — December 26, 2026
+
+[PR #1838](https://github.com/abvhiael/420-integrated-v0.1/pull/1838) merged at `c6daff0caed6d4a4fa0bd6917d3e39550667a217`; verified merge tree exactly matches the 36-path PR head `d5a720e7996cf580e7ecefc5986b013d4792c343`. All eight scope checks passed, preserving and skipping 125 existing jobs; no successful application suite repeated and no unrelated application jobs executed. [Permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/d6791dbcf2d3dceba996c2f5ce1e3881400e30f2/qualification/d5a720e7996cf580e7ecefc5986b013d4792c343/grow-r06-pr-closeout) — 9/9 checksum entries independently verified, plus 47/47 original and corrective qualification entries (**56/56 total**). R06 is CLOSED. GROW-AUD-008 remains OPEN for R09 pagination and remaining service/API/UI coverage. R07 is proposed, not initiated. No live deployment, genetic verification, equipment actuation or release authorization; release remains NO_GO.

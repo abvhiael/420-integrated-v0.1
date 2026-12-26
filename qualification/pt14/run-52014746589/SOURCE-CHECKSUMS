@@ -1,0 +1,6 @@
+14497b449297380a5dfe85dd3d444a01dcbddc26f9349fc6453d97ce235a300c  .github/workflows/pt14-compatibility.yml
+d9dbab3dcb00f58fa7fda72bd43e53ee9c77cf4b2622d8395c15ff2c8418ff2f  bong-goggles/web/core/potopoly-policy-classic.js
+78f6240f3948678b7d0d9f094e91ce23465877407d7a46eb1172871868891258  bong-goggles/web/core/potopoly-worker-client.js
+356fde90e68068e64262482f444dc98223d2a5a4c6e99c6e743988d048f5c9ef  bong-goggles/web/scripts/potopoly-worker-bundle.mjs
+f12817ed24e7576e57ec0876b30f9576d5da77ab9541df8ef570be36f67c6615  bong-goggles/web/scripts/qualify-pt14-compatibility.mjs
+2242b2a34937cdffbaf0f24925dca0d5b3e85ce72eed4171ed7dfb71108203d7  bong-goggles/web/scripts/qualify-web.mjs

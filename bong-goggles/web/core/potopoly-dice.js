@@ -84,7 +84,7 @@ export function createDicePresenter(canvas,status,{sound=()=>{},motion=()=>false
  function play(state,seed){
   const roll=committedDice(state);if(last&&last.matchId===roll.matchId&&roll.seq<=last.seq)return false;
   if(!ctx)return false;
-  finish();last=roll;const frames=makeTrajectory(state,seed);active={frames,roll,start:null};lastFrame=0;canvas.dataset.rolling='true';delete canvas.dataset.faces;status.textContent='Dice rolling';
+  finish();last=roll;const frames=motion()?[roll.values.map((value,i)=>({x:i?208:112,y:128,z:HALF,q:settledOrientation(value),hit:false}))]:makeTrajectory(state,seed);active={frames,roll,start:null};lastFrame=0;canvas.dataset.rolling='true';delete canvas.dataset.faces;status.textContent='Dice rolling';
   if(motion()){finish();return true;}
   function tick(now){if(!active)return;if(active.start===null)active.start=now;const i=Math.min(STEPS,Math.floor((now-active.start)/STEP_MS));if(motion()||i===STEPS){finish();return;}drawDice(ctx,frames[i]);if(i!==lastFrame&&frames[i].some(d=>d.hit)){try{sound();}catch{}}lastFrame=i;raf=window.requestAnimationFrame(tick);}
   raf=window.requestAnimationFrame(tick);return true;

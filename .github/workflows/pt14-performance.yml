@@ -1,0 +1,173 @@
+name: PT-14 Potopoly browser device and performance qualification
+on:
+  push:
+    branches: [implementation/pt-14-performance]
+    paths: ['.github/workflows/pt14-performance.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt14-performance
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: account420_test
+          POSTGRES_USER: account420_test
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U account420_test -d account420_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ACCOUNT420_TEST_DSN: postgres://account420_test:local_test_only@127.0.0.1:5432/account420_test?sslmode=disable
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 10
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact scope and retained rules and recovery evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PT14_EVIDENCE="$RUNNER_TEMP/pt14"
+          echo "PT14_EVIDENCE=$PT14_EVIDENCE" >> "$GITHUB_ENV"
+          mkdir -p "$PT14_EVIDENCE"
+          git rev-parse HEAD > "$PT14_EVIDENCE/SOURCE-SHA"
+          test "$(cat "$PT14_EVIDENCE/SOURCE-SHA")" = "$GITHUB_SHA"
+          python3 - <<'PY' | tee "$PT14_EVIDENCE/scope.log"
+          import subprocess,json
+          base='c082540e5a0bb1dab7968b3f8ccbaf5b7e66da13'
+          allowed=set(json.loads('[".github/workflows/bong-goggles-web.yml",".github/workflows/pt14-performance.yml","bong-goggles/web/core/potopoly-board.js","bong-goggles/web/core/potopoly-currency.js","bong-goggles/web/core/potopoly-dice.js","bong-goggles/web/core/potopoly-display.js","bong-goggles/web/core/potopoly-local-ui.js","bong-goggles/web/core/potopoly-local.js","bong-goggles/web/core/potopoly-online.html","bong-goggles/web/core/potopoly-online.js","bong-goggles/web/core/potopoly-policy-worker.js","bong-goggles/web/core/potopoly-table.css","bong-goggles/web/core/potopoly-table.html","bong-goggles/web/core/potopoly-worker-client.js","bong-goggles/web/scripts/qualify-pt14-browser.mjs","bong-goggles/web/scripts/qualify-pt14-online.mjs","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/potopoly-pt14.test.js","docs/games/PT-14-PERFORMANCE.md","services/bong-goggles-account-social/potopoly_display_integration_test.go"]'))
+          actual=set(subprocess.check_output(['git','diff','--no-renames','--name-only',base,'HEAD'],text=True).splitlines())
+          assert actual==allowed,(actual-allowed,allowed-actual)
+          for p in ['bong-goggles/web/core/potopoly-engine.js','bong-goggles/web/core/potopoly-bot.js','bong-goggles/web/core/potopoly-computer.js','bong-goggles/web/core/potopoly-rules.json','bong-goggles/web/core/potopoly-cards.json','bong-goggles/web/core/potopoly-art.js','bong-goggles/web/scripts/potopoly-art-publish.mjs','bong-goggles/web/scripts/build.mjs','bong-goggles/web/_headers','services/bong-goggles-account-social/potopoly.go','services/bong-goggles-account-social/potopoly_recovery.go','services/bong-goggles-account-social/migrations/029_potopoly_recovery.sql','services/bong-goggles-account-social/store.go']:
+              assert subprocess.check_output(['git','rev-parse',base+':'+p])==subprocess.check_output(['git','rev-parse','HEAD:'+p]),p
+          print('PT14 EXACT SCOPE PASS:',len(actual),'paths; engine, policy, artwork publisher, authenticated recovery and migration unchanged')
+          PY
+          for run in 52004509208 52008553391 52009992197; do
+            (cd "qualification/pt13/run-$run" && sha256sum -c SHA256SUMS)
+          done | tee "$PT14_EVIDENCE/retained-pt13.log"
+          git diff --name-only c082540e5a0bb1dab7968b3f8ccbaf5b7e66da13 HEAD > "$PT14_EVIDENCE/SCOPE.txt"
+          xargs sha256sum < "$PT14_EVIDENCE/SCOPE.txt" > "$PT14_EVIDENCE/SOURCE-CHECKSUMS"
+          while read -r p; do case "$p" in *.js|*.mjs) node --check "$p";; esac; done < "$PT14_EVIDENCE/SCOPE.txt"
+      - name: Focused worker parity and rendering bounds unit qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test bong-goggles/web/test/potopoly-pt14.test.js 2>&1 | tee "$PT14_EVIDENCE/unit.log"
+      - name: Install exact browser tooling and artwork publisher dependency
+        id: browsers
+        working-directory: bong-goggles/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Potopoly publication, Chromium devices and endurance, narrow final browser compatibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          node bong-goggles/web/scripts/qualify-pt14-browser.mjs 2>&1 | tee "$PT14_EVIDENCE/browser.log"
+      - name: Actual authenticated Chromium desktop tablet mobile display
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test -tags account420_integration -count=1 -timeout=8m -v -run '^TestPT14ChromiumDisplay$' ./services/bong-goggles-account-social 2>&1 | tee "$PT14_EVIDENCE/online.log"
+          grep -F 'PT14 AUTHENTICATED DISPLAY PASS' "$PT14_EVIDENCE/online.log"
+      - name: Seal evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          PT14_EVIDENCE="$RUNNER_TEMP/pt14"
+          mkdir -p "$PT14_EVIDENCE"
+          cd "$PT14_EVIDENCE"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          if test -f SOURCE-CHECKSUMS; then (cd "$GITHUB_WORKSPACE"; sha256sum -c "$PT14_EVIDENCE/SOURCE-CHECKSUMS") > "$PT14_EVIDENCE/source-readback.log"; fi
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always() && !cancelled()
+        with:
+          name: pt14-performance-${{ github.sha }}
+          path: ${{ runner.temp }}/pt14/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/pt14
+          sparse-checkout-cone-mode: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt14-performance-${{ github.sha }}
+          path: ${{ runner.temp }}/pt14-readback
+      - name: Permanently archive and verify qualification evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-14-performance
+          src="$RUNNER_TEMP/pt14-readback"
+          dest="qualification/pt14/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-14 archive integration run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt14-permanent"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt14-permanent"
+          (cd "$RUNNER_TEMP/pt14-permanent/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          printf 'PT-14 permanent readback: %s\n' "$archived"

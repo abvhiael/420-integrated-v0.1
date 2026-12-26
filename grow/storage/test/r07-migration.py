@@ -34,7 +34,7 @@ observation = "eeeeeeee-6666-4666-8666-666666666666"
 equipment = "eeeeeeee-7777-4777-8777-777777777777"
 psql(f"""BEGIN; SET LOCAL grow.tenant_id='{tenant}';
 INSERT INTO grow_private.facilities(tenant_id,facility_id,name) VALUES('{tenant}','{facility}','Preserved facility');
-INSERT INTO grow_private.zones(tenant_id,facility_id,zone_id,name) VALUES('{tenant}','{facility}','Preserved zone');
+INSERT INTO grow_private.zones(tenant_id,facility_id,zone_id,name) VALUES('{tenant}','{facility}','{zone}','Preserved zone');
 INSERT INTO grow_private.observations(tenant_id,observation_id,facility_id,zone_id,kind,reading,unit,measured_at,source,sensor_id)
  VALUES('{tenant}','{observation}','{facility}','{zone}','temperature',20,'C',now(),'historical','legacy:unknown');
 INSERT INTO grow_private.equipment(tenant_id,facility_id,zone_id,device_id,device_type,safe_minimum,safe_maximum,online)

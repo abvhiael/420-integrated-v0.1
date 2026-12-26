@@ -26,7 +26,7 @@ Canonical output SHA-256 (both engines): `77586e6b3d08f17cfd63c633224934f2fbd07a
 - Integrated source `f5b98f0654a50f0d0f878377efa0aed05bac43af` on PT-09 baseline `df33444f6755b32fc1f38735eba42f1a20a0f787`; [integration-only qualification](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51979142432), [permanent integration evidence](../../../qualification/ca02/integration/).
 - No repeated engine tests, no unrelated application qualification, and no production deployment.
 
-CA-03–CA-10 remain gated. CA-05 remains responsible for authenticated seat binding, persistence and scheduling trusted permission deadlines; the CA-02 engine is not a deployed multiplayer service. BC-17 remains open.
+CA-03 is tracked in the [tabletop acceptance register](CA-03-TABLETOP.md); CA-04–CA-10 remain gated. CA-05 remains responsible for authenticated seat binding, persistence and scheduling trusted permission deadlines; the CA-02 engine is not a deployed multiplayer service. BC-17 remains open.
 
 ## Final concurrent-main reconciliation
 

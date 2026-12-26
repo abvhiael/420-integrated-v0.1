@@ -1,0 +1,150 @@
+{
+  "milestone": "CA-03",
+  "status": "qualified; closure effective on verified main merge",
+  "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
+  "qualifiedSource": "2dd2e0842f9c28bbc7bd8a65bd89854836644b59",
+  "archiveHead": "5d3063cc71476f02785e6708212e1b2082b1b567",
+  "qualification": {
+    "run": 51983070270,
+    "artifact": 17925744745,
+    "artifactSha256": "1f80ffa9e4c26df28b956bffca0ebbf7fe681d51acdd2f32ea3e90e8c20eb733",
+    "controllerTests": 7,
+    "browserScenarios": [
+      {
+        "name": "complete-2-player-match",
+        "errors": 0,
+        "externalRequests": 0,
+        "commands": 20,
+        "terminalScores": [
+          5370,
+          3800
+        ],
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      {
+        "name": "complete-3-player-match",
+        "errors": 0,
+        "externalRequests": 0,
+        "commands": 65,
+        "terminalScores": [
+          8060,
+          6420,
+          6420
+        ],
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        }
+      },
+      {
+        "name": "complete-4-player-match",
+        "errors": 0,
+        "externalRequests": 0,
+        "commands": 50,
+        "terminalScores": [
+          5155,
+          4280,
+          5155,
+          4280
+        ],
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "name": "large-frozen-pile-and-resume",
+        "errors": 0,
+        "externalRequests": 0,
+        "pileCards": 31,
+        "handCards": 55,
+        "animated": true,
+        "manualOrderRetained": true
+      },
+      {
+        "name": "mixed-canasta-small-screen",
+        "errors": 0,
+        "externalRequests": 0,
+        "wildAssignments": 2,
+        "expandedCards": 7,
+        "viewport": {
+          "width": 320,
+          "height": 640
+        }
+      },
+      {
+        "name": "partner-decline",
+        "errors": 0,
+        "externalRequests": 0,
+        "canonicalResponse": true
+      },
+      {
+        "name": "partner-accept",
+        "errors": 0,
+        "externalRequests": 0,
+        "canonicalResponse": true
+      },
+      {
+        "name": "computer-local-setup-and-corrupt-recovery",
+        "errors": 0,
+        "externalRequests": 0,
+        "walletRequests": 0,
+        "quarantine": true
+      }
+    ],
+    "completeMatchCommands": 135,
+    "publishedFiles": 2112,
+    "tabletopBytes": 50196,
+    "tabletopLimit": 81920,
+    "exactPublishedModules": 4
+  },
+  "verification": {
+    "evidenceChecksums": 8,
+    "sourceChecksums": 16,
+    "retainedCA02Checksums": 26,
+    "zipIntegrity": "pass",
+    "committedGitReadback": "pass",
+    "scopePins": {
+      "bong-goggles/web/core/canasta-local.js": "c6724e1cde60bd2756992c4c43dffdafa01ff161",
+      "bong-goggles/web/core/canasta-table.css": "13df19e208c5f8cf4873dcbd173b7da485a3c191",
+      "bong-goggles/web/core/canasta-table.html": "11384ac688e874f482325dc258693b9cbc1eff5b",
+      "bong-goggles/web/core/canasta-table.js": "580fe8973c835523055ef00b67e5e6f937918e74",
+      "bong-goggles/web/scripts/qualify-ca03-browser.mjs": "7b397ce871c3169e3028d1f861f651951333fd7c",
+      "bong-goggles/web/test/canasta-local-fixtures.js": "2a5afc2cc3dec8ea5c5b2d304ab846b89cc046e2",
+      "bong-goggles/web/test/canasta-local.test.js": "45e31a69b015505567fb49f073fcda7a2fbcf502",
+      "docs/games/classics/CA-03-TABLETOP.md": "d6a9edc60b5bdaf6fb1fbb540029f0289508c2f5",
+      ".github/workflows/bong-goggles-web.yml": "2e95ed991bae7818478dfb3edc20e1cdf75285c1",
+      "bong-goggles/web/scripts/qualify-web.mjs": "e01dfa1ce5a7b08f89edab11e69c740519c1c64d"
+    },
+    "qualifiedRuntimeUnchanged": true,
+    "archiveOnlyPaths": [
+      "qualification/ca03/run-51983070270/BROWSER.json",
+      "qualification/ca03/run-51983070270/RECEIPT.json",
+      "qualification/ca03/run-51983070270/SCOPE.json",
+      "qualification/ca03/run-51983070270/SHA256SUMS",
+      "qualification/ca03/run-51983070270/SOURCE",
+      "qualification/ca03/run-51983070270/SOURCE-CHECKSUMS",
+      "qualification/ca03/run-51983070270/ZIP-SHA256SUMS",
+      "qualification/ca03/run-51983070270/browser.log",
+      "qualification/ca03/run-51983070270/build.log",
+      "qualification/ca03/run-51983070270/local.log",
+      "qualification/ca03/run-51983070270/original.zip",
+      "qualification/ca03/run-51983070270/publication.log"
+    ]
+  },
+  "activation": {
+    "localPreview": true,
+    "publicCatalogue": false,
+    "productionDeployment": false
+  },
+  "ci": {
+    "qualificationWorkflows": 1,
+    "unrelatedObserved": 0,
+    "repeatedCA02Tests": 0,
+    "administrativeConvention": "Established exact qualified-source evidence-only closeout; no protection changes",
+    "remaining": "CA-04–CA-10"
+  }
+}

@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01 and GROW-R02 closed; GROW-R03 and subsequent milestones proposed pending implementation authorization",
+  "scope_authorization": "GROW-R01 and GROW-R02 closed; GROW-R03 assigned; subsequent milestones proposed pending implementation authorization",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -101,7 +101,8 @@
     {
       "id": "GROW-R03",
       "title": "Identity, authentication and session security",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PENDING"
     },
     {
       "id": "GROW-R04",

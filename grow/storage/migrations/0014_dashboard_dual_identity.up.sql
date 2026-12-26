@@ -24,6 +24,16 @@ UPDATE grow_private.dashboard_sessions SET revoked_at=clock_timestamp() WHERE re
 ALTER TABLE grow_private.dashboard_sessions FORCE ROW LEVEL SECURITY;
 ALTER TABLE grow_private.dashboard_sessions ADD CONSTRAINT dashboard_dual_session_required
  CHECK(revoked_at IS NOT NULL OR (identity_fingerprint IS NOT NULL AND account_subject IS NOT NULL AND account_session_hash IS NOT NULL));
+CREATE FUNCTION grow_private.prevent_dashboard_unrevocation() RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+ IF OLD.revoked_at IS NOT NULL AND NEW.revoked_at IS DISTINCT FROM OLD.revoked_at THEN
+  RAISE EXCEPTION 'retired Grow session cannot be revived' USING ERRCODE='23514';
+ END IF;
+ RETURN NEW;
+END $;
+REVOKE ALL ON FUNCTION grow_private.prevent_dashboard_unrevocation() FROM PUBLIC;
+CREATE TRIGGER dashboard_session_irrevocable BEFORE UPDATE OF revoked_at ON grow_private.dashboard_sessions
+ FOR EACH ROW EXECUTE FUNCTION grow_private.prevent_dashboard_unrevocation();
 CREATE TABLE grow_private.dashboard_action_requests (
  tenant_id uuid NOT NULL,
  subject_id text NOT NULL,

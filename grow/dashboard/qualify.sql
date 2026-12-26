@@ -26,7 +26,7 @@ UPDATE grow_private.dashboard_sessions SET revoked_at=now()
 WHERE tenant_id='aaaaaaaa-1111-4111-8111-111111111111'
 AND session_id='aaaaaaaa-0000-4000-8000-000000000301';
 DO $$ BEGIN
- IF (SELECT count(*) FROM grow_private.dashboard_sessions WHERE revoked_at IS NOT NULL)<>1 THEN
+ IF (SELECT count(*) FROM grow_private.dashboard_sessions WHERE session_id='aaaaaaaa-0000-4000-8000-000000000301' AND revoked_at IS NOT NULL)<>1 THEN
  RAISE EXCEPTION 'session revocation not durable';
  END IF;
 END $$;

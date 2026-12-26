@@ -331,7 +331,25 @@ func TestR03RealGatewayTLSRoleAndRevocationMatrix(t *testing.T) {
 			if json.Unmarshal([]byte(body), &session) != nil || session.TenantID != m.tenant || session.SubjectID != m.local || session.CSRF != csrfToken(m.grow.Value) {
 				t.Fatal("tenant identity projection mismatch")
 			}
-			wantActions := map[string]int{"OWNER": 10, "MANAGER": 10, "TECHNICIAN": 5, "REVIEWER": 1, "MAINTAINER": 0}[m.role]
+			wantActionSet := map[string][]string{
+				"OWNER": {"facilities.create", "facilities.rename", "plants.create", "plants.transition", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust", "inventory.export", "advice.review"},
+				"MANAGER": {"facilities.create", "facilities.rename", "plants.create", "plants.transition", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust", "inventory.export", "advice.review"},
+				"TECHNICIAN": {"plants.create", "plants.transition", "cultivation.record", "harvests.record", "advice.review"},
+				"REVIEWER": {"inventory.export"},
+				"MAINTAINER": {},
+			}[m.role]
+			wantActions := len(wantActionSet)
+			for _, allowed := range wantActionSet {
+				found := false
+				for _, actual := range session.Actions {
+					if actual == allowed {
+						found = true
+					}
+				}
+				if !found {
+					t.Fatalf("role missing action %s", allowed)
+				}
+			}
 			wantSections := map[string]int{"OWNER": 10, "MANAGER": 10, "TECHNICIAN": 10, "REVIEWER": 9, "MAINTAINER": 1}[m.role]
 			if len(session.Actions) != wantActions || len(session.Sections) != wantSections {
 				t.Fatalf("role matrix mismatch: %v %v", session.Actions, session.Sections)
@@ -343,6 +361,16 @@ func TestR03RealGatewayTLSRoleAndRevocationMatrix(t *testing.T) {
 				}
 				if status, _, _, _ := m.browser.request(t, "GET", "/v1/private/dashboard/"+section, "", "", m.app, m.grow); status != want {
 					t.Fatalf("%s: %d want %d", section, status, want)
+				}
+			}
+			if m.role == "MANAGER" || m.role == "TECHNICIAN" || m.role == "REVIEWER" || m.role == "MAINTAINER" {
+				body := fmt.Sprintf(`{"operation":"create","kind":"FACILITY","label":"R03 role test","requestId":"aaaaaaaa-0000-4000-8000-%012d"}`, len(m.local)+int(m.local[len(m.local)-1]))
+				want := 403
+				if m.role == "MANAGER" {
+					want = 204
+				}
+				if status, _, _, _ := m.browser.request(t, "POST", "/v1/private/action/facilities", body, session.CSRF, m.app, m.grow); status != want {
+					t.Fatalf("role-specific facility action %d want %d", status, want)
 				}
 			}
 			if status, _, _, _ := m.browser.request(t, "POST", "/v1/private/action/equipment", `{"operation":"execute"}`, session.CSRF, m.app, m.grow); status != 403 {

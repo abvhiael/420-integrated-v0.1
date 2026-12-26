@@ -61,6 +61,7 @@ RESET ROLE;
 
 -- Production-shaped application role: no superuser, no BYPASSRLS, no table ownership.
 CREATE ROLE grow_v2_dashboard_ci LOGIN PASSWORD 'ci-private-only' NOBYPASSRLS INHERIT IN ROLE grow_v2_test_runtime;
+GRANT EXECUTE ON FUNCTION grow_private.admin_change(text,uuid,text,text,text,uuid,uuid,uuid,text,bigint,uuid) TO grow_v2_dashboard_ci;
 GRANT UPDATE(revoked_at) ON grow_private.dashboard_sessions TO grow_v2_dashboard_ci;
 GRANT UPDATE(name,revision) ON grow_private.facilities TO grow_v2_dashboard_ci;
 GRANT UPDATE(state,revision) ON grow_private.plants TO grow_v2_dashboard_ci;

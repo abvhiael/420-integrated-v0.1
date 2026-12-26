@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01 and GROW-R02 closed; GROW-R03 assigned; subsequent milestones proposed pending implementation authorization",
+  "scope_authorization": "GROW-R01–GROW-R03 closed; GROW-R04 and subsequent milestones proposed pending implementation authorization",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -101,8 +101,8 @@
     {
       "id": "GROW-R03",
       "title": "Identity, authentication and session security",
-      "status": "IN_PROGRESS",
-      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "status": "CLOSED",
+      "qualification_status": "PASS",
       "qualified_sha": "6ed6ccf79bcda544918aea3f5753c5bdcec212d2",
       "qualification_run": 52006893496,
       "qualified_on": "2026-12-26",
@@ -122,7 +122,7 @@
       "evidence_archive": "e561f1f310fa3ac8002edb5d0fe629a8d6849f51",
       "receipts_archive": "3da8a4147d0286a061b3b39bcf4b32f225b58928",
       "first_attempt_archive": "954a147e463d9e11c2e6db6a4434d67de9037cbd",
-      "manifest_entries_verified": 49,
+      "manifest_entries_verified": 61,
       "evidence": {
         "qualified_manifest_sha256": "ad03ef97e383c5be1579ac3fdbdcb46a1113191f6c70e5c6bbdbd7585f9de8fa",
         "qualified_entries": 22,
@@ -149,8 +149,73 @@
         "external_disposition": "Five external non-required preview checks per qualification-trigger commit; [CF-Pages-Skip] did not suppress these checks; no available authorized cancellation connector; no preview or deployment claimed; not rerun separately"
       },
       "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_CENTRAL_PROVIDER_FIXTURE_ONLY",
-      "integration": "PENDING_PR_AND_MERGE_AUTHORIZATION",
-      "release": "NO_GO"
+      "integration": "MERGED_AND_CLOSED",
+      "release": "NO_GO",
+      "closed_on": "2026-12-26",
+      "merge_sha": "e2f481415cf6bcd9840d52e5565d05a3679a73d8",
+      "pull_request": 1831,
+      "original_manifest_entries_verified": 49,
+      "pr_manifest_entries_verified": 12,
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-26",
+        "pull_request": 1831,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1831",
+        "merge_sha": "e2f481415cf6bcd9840d52e5565d05a3679a73d8",
+        "merged_at": "2026-12-26T21:10:25Z",
+        "exact_pr_head": "5b2e4d5c3af885966a0a3901854dde07389c5c02",
+        "qualification_base": "00d95a97c6ad55747a5a00b39631c641151876ef",
+        "integration_base": "19d7be68e6db9aa12f9490729af6c41d2985b744",
+        "qualified_source": "6ed6ccf79bcda544918aea3f5753c5bdcec212d2",
+        "qualification_run": 52006893496,
+        "merged_tree": "5ea0196029c444f81b070d4c345dbf91ac9a23eb",
+        "merged_tree_exact_combination": true,
+        "concurrent_reconciliation": {
+          "paths": 72,
+          "overlapping_pr_paths": 0,
+          "qualified_dependency_changes": 0,
+          "tree_mismatches": 0,
+          "programme": "CA-05"
+        },
+        "ci": {
+          "exact_pr_changed_paths": 40,
+          "workflow_owners": 8,
+          "scope_jobs_passed": 8,
+          "existing_job_bodies_preserved": 102,
+          "existing_jobs_skipped": 102,
+          "successful_application_tests_repeated": 0,
+          "pr_runs": [
+            52008807732,
+            52008807788,
+            52008807830,
+            52008807715,
+            52008807718,
+            52008807764,
+            52008807793,
+            52008807776
+          ]
+        },
+        "merge_requirements": {
+          "protected": false,
+          "required_status_checks": 0,
+          "active_rulesets": 0,
+          "mergeable": true,
+          "observed_nonrequired_external_checks_at_merge": {
+            "failure": 1,
+            "in_progress": 3
+          },
+          "external_disposition": "Nonrequired unrelated Cloudflare Workers previews; not credited as pass or deployment; no independent reruns."
+        },
+        "evidence": {
+          "original_manifest_entries_verified": 49,
+          "pr_manifest_entries_verified": 12,
+          "total_manifest_entries_verified": 61,
+          "pr_archive_commit": "50947c958310ef18a22285aa1025e05167d3b5ac",
+          "pr_archive_path": "qualification/5b2e4d5c3af885966a0a3901854dde07389c5c02/grow-r03-pr-closeout",
+          "pr_manifest_sha256": "6073b3c825d02b234f4ee7dfd9d8eef2667b7eff87d636d1c2ee35c151cc5aae"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R04",

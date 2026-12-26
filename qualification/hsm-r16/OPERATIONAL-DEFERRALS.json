@@ -1,0 +1,126 @@
+{
+  "genesis_release_enabled": false,
+  "limits": [
+    {
+      "id": "HSM-AUD-005",
+      "owner": "HSM-T12",
+      "restriction": "Native payment baseline only; no Swap without approved live authority.",
+      "status": "DISABLED_UNTIL_APPROVED"
+    },
+    {
+      "id": "HSM-AUD-006",
+      "owner": "HSM-T03/HSM-T13/HSM-T14",
+      "restriction": "One process per persistent SQLite database; no distributed writers or exactly-once external delivery claim.",
+      "status": "ACCEPTED_TOPOLOGY_LIMIT"
+    },
+    {
+      "id": "HSM-AUD-007",
+      "owner": "HSM-T11",
+      "restriction": "External Notifications, Search, Analytics and conditional Identity, Names, Arbitration bindings require actual approved authority and operational verification.",
+      "status": "CONDITIONAL_EXTERNAL_BINDINGS"
+    },
+    {
+      "id": "HSM-AUD-013",
+      "owner": "HSM-T06/HSM-T15",
+      "restriction": "Synthetic nonregulated merchandise only; regulated commerce requires separate compliance approval and qualification.",
+      "status": "REGULATED_MERCHANDISE_NOT_AUTHORIZED"
+    },
+    {
+      "id": "HSM-AUD-014",
+      "owner": "HSM-T01\u2013HSM-T04/HSM-T14",
+      "restriction": "Actual chain, finalized Registry/code identities, provider deployment, persistent disk, DNS/TLS, backup, monitoring and alert delivery unverified.",
+      "status": "OPERATIONAL_UNVERIFIED"
+    },
+    {
+      "id": "PACKAGE-STAGING",
+      "owner": "HSM-T03/HSM-T04",
+      "restriction": "R14 reproducible package hashes refer to R14 source; R15 changed manifest validator and Indexer lockfile. Generate and verify fresh exact-candidate packages at operational staging; never reuse R14 binary hashes as R15 release package hashes.",
+      "status": "SOURCE_FREEZE_ONLY"
+    },
+    {
+      "id": "COM-9",
+      "owner": "COM-9",
+      "restriction": "No production authorization, live settlement, external penetration-test signoff or operator go/no-go granted.",
+      "status": "EXTERNAL_REVIEW_AND_PRODUCTION_ACCEPTANCE_GATED"
+    }
+  ],
+  "live_deployment_authorized": false,
+  "operational_tasks": [
+    {
+      "id": "HSM-T01",
+      "scope": "Approve actual chain, RPC, Genesis and Registry identities; reconcile PAY-AUDIT-6 freeze.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T02",
+      "scope": "Deploy/verify approved Market/Pay/Arbitration graph and runtime code hashes.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T03",
+      "scope": "Deploy backend and durable datastore under approved single-writer topology.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T04",
+      "scope": "Deploy Cloudflare frontend, same-origin proxy, DNS/TLS/CSP.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T05",
+      "scope": "Verify real Wallet discovery, signed authorization and network binding.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T06",
+      "scope": "Register test merchants and publish synthetic nonregulated merchandise.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T07",
+      "scope": "Execute actual test-$420 order, invoice, payment, settlement and reporter proof.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T08",
+      "scope": "Execute fulfilment, completion, cancellation and stock reconciliation.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T09",
+      "scope": "Execute funded partial/full refunds, actual balance and Market proof.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T10",
+      "scope": "Execute real Arbitration cases, evidence, appeal, finalized ruling and authorized remedy.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T11",
+      "scope": "Bind approved operational shared services and verify consent/outages.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T12",
+      "scope": "Qualify supported Swap only if approved live route exists; otherwise explicitly disabled.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T13",
+      "scope": "Execute deployed security, concurrency and operator-approved capacity tests.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T14",
+      "scope": "Operational outage, backup restore, key rotation, alerts and disaster recovery.",
+      "status": "TESTNET_GATED"
+    },
+    {
+      "id": "HSM-T15",
+      "scope": "Archive live transaction/deploy evidence and obtain explicit operator go/no-go.",
+      "status": "TESTNET_GATED"
+    }
+  ],
+  "production_authorized": false
+}

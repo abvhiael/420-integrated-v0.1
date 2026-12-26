@@ -100,6 +100,15 @@ class WorkflowIsolationTests(unittest.TestCase):
         for altered in (old,new.replace("echo retained","echo omitted"),new.replace("needs.hsm-r15-scope.outputs.isolated != 'true'","needs.hsm-r15-scope.outputs.isolated != 'false'"),new.replace("needs.hsm-r14-scope.outputs.isolated != 'true'","needs.hsm-r14-scope.outputs.isolated != 'false'"),new.replace("implementation/hsm-r15-unified-qualification","implementation/anything")):
             with self.assertRaises(ValueError):
                 module.check(new,altered,"explorer-exp-1-9.yml")
+    def test_exp19_exact_r16_gate_retains_all_previous_gates(self):
+        old = "name: Explorer\non:\n  workflow_dispatch:\n" + module.EXP19_PUSH + "\njobs:\n" + module.EXP19_HSM_R15_GATE + "    runs-on: ubuntu-latest\n    steps:\n      - run: echo retained\n"
+        new = old.replace(module.EXP19_HSM_R15_GATE, module.EXP19_HSM_R16_GATE)
+        self.assertNotEqual(old,new)
+        self.assertTrue(module.check(old,new,"explorer-exp-1-9.yml"))
+        self.assertTrue(module.check(new,new,"explorer-exp-1-9.yml"))
+        for altered in (old,new.replace("echo retained","echo omitted"),new.replace("needs.hsm-r16-scope.outputs.isolated != 'true'","needs.hsm-r16-scope.outputs.isolated != 'false'"),new.replace("needs.hsm-r15-scope.outputs.isolated != 'true'","needs.hsm-r15-scope.outputs.isolated != 'false'"),new.replace("implementation/hsm-r16-final-freeze","implementation/anything")):
+            with self.assertRaises(ValueError):
+                module.check(new,altered,"explorer-exp-1-9.yml")
     def test_header_change_fails(self):
         with self.assertRaisesRegex(ValueError,"header"):
             module.check(BASE,GOOD.replace("name: expensive","name: unrelated"),"synthetic")

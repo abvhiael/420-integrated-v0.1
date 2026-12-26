@@ -347,7 +347,8 @@ def run_contracts(plan):
             d=pathlib.Path(tmp);shutil.copy2('contracts/foundry.toml',d/'foundry.toml')
             for r,src in files.items():
                 target=d/r;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,target)
-            pattern='^('+'|'.join(map(re.escape,group['tests']))+')$'
+            # Foundry's test matcher sees parameterized fuzz signatures as well as the bare function name.
+            pattern='('+'|'.join(map(re.escape,group['tests']))+')'
             profile='hardening' if any(x.startswith(('testFuzz','invariant')) for x in group['tests']) and p.stem.startswith(('HSMR05','MarketHSMR03','RefundManager420Fuzz')) else 'ci'
             cmd=['forge','test','-vv','--match-path',str(rel),'--match-test',pattern]
             result=subprocess.run(cmd,cwd=d,env=dict(os.environ,FOUNDRY_PROFILE=profile),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)

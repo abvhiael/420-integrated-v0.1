@@ -38,6 +38,7 @@ jobs:
           cp commerce/web/showcase/qualification/original/* "$RUNNER_TEMP/hsm-ux01/"
           cp commerce/web/showcase/qualification/build-pass/* "$RUNNER_TEMP/hsm-ux01/"
           cp commerce/web/showcase/qualification/browser-original/* "$RUNNER_TEMP/hsm-ux01/"
+          cp commerce/web/showcase/qualification/browser-corrective-01/* "$RUNNER_TEMP/hsm-ux01/"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

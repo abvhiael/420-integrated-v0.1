@@ -1,0 +1,164 @@
+{
+  "status": "PASS",
+  "live": true,
+  "scenarios": [
+    {
+      "width": 1440,
+      "height": 900,
+      "humanCommands": 12,
+      "version": 45,
+      "botTurns": 33,
+      "minBotMs": 532,
+      "holds": 10,
+      "minHoldMs": 1051.5,
+      "visibleDuringBot": 32,
+      "visibleDuringHold": 9,
+      "observations": 73,
+      "privacyViolations": [],
+      "errors": [],
+      "backendRequests": 0,
+      "winnerAnnouncements": [
+        {
+          "winner": "3",
+          "text": "Computer 3 wins the trick",
+          "played": 4,
+          "ms": 1052.3999999999069
+        },
+        {
+          "winner": "3",
+          "text": "Computer 3 wins the trick",
+          "played": 4,
+          "ms": 1052.2999999999302
+        },
+        {
+          "winner": "2",
+          "text": "Computer 2 wins the trick",
+          "played": 4,
+          "ms": 1052.2000000000698
+        },
+        {
+          "winner": "1",
+          "text": "Computer 1 wins the trick",
+          "played": 4,
+          "ms": 1052
+        },
+        {
+          "winner": "1",
+          "text": "Computer 1 wins the trick",
+          "played": 4,
+          "ms": 1052
+        },
+        {
+          "winner": "1",
+          "text": "Computer 1 wins the trick",
+          "played": 4,
+          "ms": 1052
+        },
+        {
+          "winner": "2",
+          "text": "Computer 2 wins the trick",
+          "played": 4,
+          "ms": 1052
+        },
+        {
+          "winner": "2",
+          "text": "Computer 2 wins the trick",
+          "played": 4,
+          "ms": 1051.5999999999767
+        },
+        {
+          "winner": "2",
+          "text": "Computer 2 wins the trick",
+          "played": 4,
+          "ms": 1051.6000000000931
+        },
+        {
+          "winner": "2",
+          "text": "Computer 2 wins the trick",
+          "played": 4,
+          "ms": 1051.5
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "humanCommands": 11,
+      "version": 45,
+      "botTurns": 34,
+      "minBotMs": 531.8999999999069,
+      "holds": 10,
+      "minHoldMs": 1051.5999999999767,
+      "visibleDuringBot": 33,
+      "visibleDuringHold": 9,
+      "observations": 67,
+      "privacyViolations": [],
+      "errors": [],
+      "backendRequests": 0,
+      "winnerAnnouncements": [
+        {
+          "winner": "3",
+          "text": "Computer 3 wins the trick",
+          "played": 4,
+          "ms": 1052.5999999999767
+        },
+        {
+          "winner": "3",
+          "text": "Computer 3 wins the trick",
+          "played": 4,
+          "ms": 1052.2999999999302
+        },
+        {
+          "winner": "3",
+          "text": "Computer 3 wins the trick",
+          "played": 4,
+          "ms": 1052.1999999999534
+        },
+        {
+          "winner": "3",
+          "text": "Computer 3 wins the trick",
+          "played": 4,
+          "ms": 1052
+        },
+        {
+          "winner": "3",
+          "text": "Computer 3 wins the trick",
+          "played": 4,
+          "ms": 1051.9000000000233
+        },
+        {
+          "winner": "3",
+          "text": "Computer 3 wins the trick",
+          "played": 4,
+          "ms": 1051.7999999999302
+        },
+        {
+          "winner": "3",
+          "text": "Computer 3 wins the trick",
+          "played": 4,
+          "ms": 1052.0999999999767
+        },
+        {
+          "winner": "3",
+          "text": "Computer 3 wins the trick",
+          "played": 4,
+          "ms": 1051.8000000000466
+        },
+        {
+          "winner": "2",
+          "text": "Computer 2 wins the trick",
+          "played": 4,
+          "ms": 1051.7000000000698
+        },
+        {
+          "winner": "2",
+          "text": "Computer 2 wins the trick",
+          "played": 4,
+          "ms": 1051.5999999999767
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passAndPlayPrivacy": true
+}

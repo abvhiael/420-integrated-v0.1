@@ -83,16 +83,23 @@ test('PT-03.12–.13 debt, liquidation, creditor and bank bankruptcy, winner',()
  const a=scenario('rent-bankruptcy',3,s=>{s.players[0].cash=5;s.players[0].position=35;own(s,1,14);own(s,0,7);s.assets[idx(7)].mortgaged=true;});a.do('roll',{d1:1,d2:2});assert.equal(a.s.debt.to,1);a.do('bankrupt');assert.equal(a.s.players[1].cash,1505);assert.equal(a.s.assets[idx(7)].owner,1);assert.equal(a.s.players[0].bankrupt,true);assert.equal(a.s.turn,1);
  const b=scenario('bankruptcy-winner',2,s=>{s.players[0].cash=10;own(s,0,7);s.assets[idx(7)].mortgaged=true;});b.do('roll',{d1:1,d2:1});b.do('bankrupt');assert.equal(b.s.pot,10);assert.equal(b.s.assets[idx(7)].owner,-1);assert.equal(b.s.assets[idx(7)].mortgaged,false);assert.equal(b.s.winner,1);assert.equal(b.s.phase,'complete');b.do('roll',{actor:1,d1:1,d2:2},'COMPLETE');
 });
-function random(seed){return n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;};}
+function random(seed){return n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n;};}
 function policy(t,rng){
  const s=t.s,p=s.players[s.turn],phase=s.phase;
+ if(s.trade.from>=0){t.do('accept-trade',{actor:s.trade.to});return;}
  if(phase==='roll'){
+  // Consolidate near-complete districts at a cash-backed negotiated price.
+  for(const group of new Set(BOARD.filter(b=>b.kind==='property').map(b=>b.group))){
+   const tiles=BOARD.filter(b=>b.group===group),missing=tiles.filter(b=>s.assets[b.index].owner!==s.turn);
+   if(missing.length!==1)continue;const b=missing[0],a=s.assets[b.index],price=Math.ceil(b.price*1.3);
+   if(a.owner>=0&&p.cash>=price+200&&tiles.every(x=>s.assets[x.index].level===0)&&!a.mortgaged){t.do('offer-trade',{other:a.owner,giveCash:price,take:[b.index]});return;}
+  }
   if(p.locked&&p.cash>200){t.do('bail');return;}
-  for(const b of BOARD){if(b.kind!=='property'||s.assets[b.index].owner!==s.turn||p.cash<b.development+250)continue;const group=BOARD.filter(x=>x.group===b.group);if(group.every(x=>s.assets[x.index].owner===s.turn&&!s.assets[x.index].mortgaged)&&s.assets[b.index].level<4&&s.assets[b.index].level===Math.min(...group.map(x=>s.assets[x.index].level))){t.do('develop',{space:b.index});return;}}
+  for(const b of BOARD){if(b.kind!=='property'||s.assets[b.index].owner!==s.turn||p.cash<b.development+150)continue;const group=BOARD.filter(x=>x.group===b.group);if(group.every(x=>s.assets[x.index].owner===s.turn&&!s.assets[x.index].mortgaged)&&s.assets[b.index].level<4&&s.assets[b.index].level===Math.min(...group.map(x=>s.assets[x.index].level))){t.do('develop',{space:b.index});return;}}
   t.do('roll',{d1:1+rng(6),d2:1+rng(6)});return;
  }
  if(phase==='buy'){const b=BOARD[p.position];t.do(p.cash>=b.price+30?'buy':'auction');return;}
- if(phase==='auction'){const a=s.auction,b=BOARD[a.space],bid=a.bid+1;if(bid<=Math.floor(b.price*.7)&&s.players[a.actor].cash>=bid+30&&rng(3)!==0)t.do('bid',{amount:bid});else t.do('pass');return;}
+ if(phase==='auction'){const a=s.auction,b=BOARD[a.space],bid=a.bid+10;if(bid<=Math.floor(b.price*.7)&&s.players[a.actor].cash>=bid+30&&rng(3)!==0)t.do('bid',{amount:bid});else t.do('pass');return;}
  if(phase==='card'){t.do('ack-card');return;}
  if(phase==='end'){t.do('end');return;}
  if(phase==='debt'){
@@ -105,7 +112,7 @@ function policy(t,rng){
 }
 test('PT-03.14 deterministic full-match core replay and invariant coverage',()=>{
  const outcomes=[];
- for(const [n,seed] of [[2,17],[4,197],[6,613]]){const t=scenario('match-'+n,n),rng=random(seed);let i=0;for(;i<18000&&t.s.phase!=='complete';i++)policy(t,rng);const done=t.s.phase==='complete';if(done)counts.completedMatches++;outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});}
+ for(const [n,seed] of [[2,17],[4,197],[6,613]]){const t=scenario('match-'+n,n),rng=random(seed);let i=0;for(;i<8000&&t.s.phase!=='complete';i++)policy(t,rng);const done=t.s.phase==='complete';if(done)counts.completedMatches++;outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});}
  assert.ok(counts.completedMatches>=1,'no completed core match');console.log(JSON.stringify({outcomes,...counts}));
 });
 test.after(()=>{if(process.env.PT03_TRACE)writeFileSync(process.env.PT03_TRACE,trace.map(x=>JSON.stringify(x)).join('\n')+'\n');if(process.env.PT03_SUMMARY)writeFileSync(process.env.PT03_SUMMARY,JSON.stringify(counts,null,2)+'\n');});

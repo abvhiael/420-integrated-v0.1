@@ -200,3 +200,7 @@ test('Catalogue housekeeping: three groups, additions planned, retired routes re
  assert.equal(CLASSIC_ROADMAP.find(x=>x.id==='hola').milestone,'BC-22');
  assert.match(renderClassicGamePage('rollin-stoned'),/1, 2, 3 or 6 rows/);
  });
+
+test('PT-10 legacy Classics catalogue identifies Potopoly local play',()=>{
+ const tile=renderClassicsCatalogue().match(/<article class="ccc-game-tile"><h3>Potopoly<\/h3>[\s\S]*?<\/article>/)?.[0];assert.ok(tile);assert.match(tile,/Local play · no wallet/);assert.match(tile,/href="\/games\/potopoly"/);assert.doesNotMatch(tile,/Planned — not yet playable|Playable · 420ID/);
+});

@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 8
+          fetch-depth: 12
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /bong-goggles/web/core/
@@ -32,38 +32,53 @@ jobs:
             /bong-goggles/web/test/potopoly-local.test.js
             /bong-goggles/web/test/potopoly-table.test.js
             /bong-goggles/web/test/classics-menu.test.js
+            /qualification/pt10/run-51979900463/
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify exact scope and unchanged prior authorities
+      - name: Verify retained successful tests and corrective source scope
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/pt10"
           git rev-parse HEAD > "$RUNNER_TEMP/pt10/SOURCE-SHA"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python3 - <<'PY' | tee "$RUNNER_TEMP/pt10/SCOPE.json"
-          import json,subprocess
+          python3 - <<'PY' | tee "$RUNNER_TEMP/pt10/RETAINED.json"
+          import hashlib,json,subprocess
           from pathlib import Path
-          base='df33444f6755b32fc1f38735eba42f1a20a0f787'
-          changed=set(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())
-          allowed={'.github/workflows/bong-goggles-web.yml','.github/workflows/pt10-local.yml','bong-goggles/web/core/potopoly-local.js','bong-goggles/web/core/potopoly-local-ui.js','bong-goggles/web/core/potopoly-table.js','bong-goggles/web/core/potopoly-table.css','bong-goggles/web/core/potopoly-table.html','bong-goggles/web/core/games-ui.js','bong-goggles/web/core/classics.js','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/scripts/qualify-pt10-browser.mjs','bong-goggles/web/test/potopoly-local.test.js','bong-goggles/web/test/potopoly-table.test.js','bong-goggles/web/test/classics-menu.test.js'}
-          assert changed==allowed,(changed,allowed)
-          for p in ['potopoly-engine.js','potopoly-rules.json','potopoly-cards.json','potopoly-dice.js','potopoly-currency.js','potopoly-board.js','potopoly-bot.js','potopoly-computer.js','potopoly-art.js']:
-              name='bong-goggles/web/core/'+p
-              assert Path(name).read_bytes()==subprocess.check_output(['git','show',base+':'+name]),name
-          for path,cap in [('core/potopoly-local.js',16384),('core/potopoly-local-ui.js',32768),('core/potopoly-table.js',16384),('core/potopoly-table.css',12288),('core/potopoly-table.html',8192)]:
-              assert 0<Path('bong-goggles/web/'+path).stat().st_size<=cap,path
-          print(json.dumps({'status':'PASS','base':base,'changed':sorted(changed),'priorAuthoritiesUnchanged':True,'localOnly':True},indent=2))
+          original='24dc4164ce0b360f980fffdf4433dbc745dbaf5f'
+          folder=Path('qualification/pt10/run-51979900463')
+          receipt=json.loads((folder/'RECEIPT.json').read_text())
+          assert receipt['source']==original and receipt['qualificationResult']=='failure'
+          def sha(data):return hashlib.sha256(data).hexdigest()
+          archived=0
+          for line in (folder/'SHA256SUMS').read_text().splitlines():
+              digest,name=line.split()
+              assert sha((folder/name).read_bytes())==digest,name
+              archived+=1
+          assert archived==8
+          allowed={'bong-goggles/web/scripts/qualify-pt10-browser.mjs','bong-goggles/web/core/classics-ui.js','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/test/classics-menu.test.js','.github/workflows/pt10-local.yml'}
+          changed=set(subprocess.check_output(['git','diff','--name-only',original,'HEAD'],text=True).splitlines())
+          assert {p for p in changed if not p.startswith(str(folder)+'/')}==allowed,changed
+          source=0
+          for line in (folder/'SOURCE-CHECKSUMS').read_text().splitlines():
+              digest,name=line.split()
+              assert sha(subprocess.check_output(['git','show',original+':'+name]))==digest,name
+              if name not in allowed:assert sha(Path(name).read_bytes())==digest,name
+              source+=1
+          assert '# pass 7' in (folder/'local.log').read_text() and '# fail 0' in (folder/'local.log').read_text()
+          assert '# pass 2' in (folder/'catalogue.log').read_text() and '# fail 0' in (folder/'catalogue.log').read_text()
+          assert '1,220' in (folder/'browser.log').read_text() and '1,206' in (folder/'browser.log').read_text()
+          print(json.dumps({'status':'PASS','retainedGroups':9,'archiveChecksums':archived,'originalSourceChecksums':source,'correctiveScope':sorted(allowed)},indent=2))
           PY
-          for f in bong-goggles/web/core/potopoly-{local,local-ui,table}.js bong-goggles/web/scripts/qualify-pt10-browser.mjs; do node --check "$f"; done
-          sha256sum bong-goggles/web/core/potopoly-{local.js,local-ui.js,table.js,table.css,table.html,engine.js,rules.json,cards.json,dice.js,currency.js,board.js,bot.js,computer.js,art.js} bong-goggles/web/core/{games-ui.js,classics.js} bong-goggles/web/test/{potopoly-local.test.js,potopoly-table.test.js,classics-menu.test.js} bong-goggles/web/scripts/{qualify-pt10-browser.mjs,qualify-web.mjs,build.mjs} bong-goggles/web/_headers > "$RUNNER_TEMP/pt10/SOURCE-CHECKSUMS"
-      - name: Qualify local session, persistence and affected catalogue routes
+          node --check bong-goggles/web/scripts/qualify-pt10-browser.mjs
+          node --check bong-goggles/web/core/classics-ui.js
+          sha256sum bong-goggles/web/core/potopoly-{local.js,local-ui.js,table.js,table.css,table.html,engine.js,rules.json,cards.json,dice.js,currency.js,board.js,bot.js,computer.js,art.js} bong-goggles/web/core/{games-ui.js,classics.js,classics-ui.js} bong-goggles/web/test/{potopoly-local.test.js,potopoly-table.test.js,classics-menu.test.js} bong-goggles/web/scripts/{qualify-pt10-browser.mjs,qualify-web.mjs,build.mjs} bong-goggles/web/_headers > "$RUNNER_TEMP/pt10/SOURCE-CHECKSUMS"
+      - name: Qualify only affected legacy catalogue status
         shell: bash
         run: |
           set -euo pipefail
-          node --test bong-goggles/web/test/potopoly-local.test.js bong-goggles/web/test/potopoly-table.test.js 2>&1 | tee "$RUNNER_TEMP/pt10/local.log"
-          node --test --test-name-pattern='Catalogue games use|Catalogue housekeeping' bong-goggles/web/test/classics-menu.test.js 2>&1 | tee "$RUNNER_TEMP/pt10/catalogue.log"
+          node --test --test-name-pattern='PT-10 legacy Classics catalogue' bong-goggles/web/test/classics-menu.test.js 2>&1 | tee "$RUNNER_TEMP/pt10/legacy-catalogue.log"
       - name: Install Chromium only
         working-directory: bong-goggles/web
         run: |

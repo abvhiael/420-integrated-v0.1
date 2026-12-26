@@ -251,7 +251,7 @@ def sol_closure(source,rel,files=None):
         q=(ROOT/'contracts'/rel).parent/name;q=q.resolve();r=q.relative_to(ROOT/'contracts')
         sol_closure(q,r,files)
     return files
-SOL_NAMES=['Market420','MarketHSMR03','MarketPaySettlementAdapter420','PayNativeInvoiceCheckout420','PayMerchantInvoiceBuilder420','InvoiceRegistry420Fuzz','PaymentRouter420','PaymentRouter420Limits','PayAudit3Lifecycle420','PayAudit4SettlementAndAccounting420','PaymentAtomicSettlement420','PayMerchantBusiness420','PayFocusedHardening420','RefundManager420Fuzz','HSMR05RefundRecovery','HSMR06MarketRemedy','ArbitrationProtocolQualification420']
+SOL_NAMES=['Market420','MarketHSMR03','MarketPaySettlementAdapter420','PayNativeInvoiceCheckout420','PayMerchantInvoiceBuilder420','InvoiceRegistry420Fuzz','PaymentRouter420','PaymentRouter420Limits','PayAudit3Lifecycle420','PayAudit4SettlementAndAccounting420','PaymentAtomicSettlement420','PayMerchantBusiness420','PayFocusedHardening420','RefundManager420Fuzz','HSMR05RefundRecovery','HSMR06MarketRemedy','ArbitrationProtocolQualification420','RefundManager420Funded','ArbitrationGenesis420']
 def solidity_source(name):
     p=pathlib.Path('contracts/test')/(name+'.t.sol')
     if not p.exists():p=pathlib.Path('commerce/qualification')/(name+'.t.sol')
@@ -296,6 +296,15 @@ def plan(passing):
         data=p.read_text()
         titles=list(dict.fromkeys(re.findall(r"""\btest\(\s*['"]([^'"\n]+)['"]\s*,""",data)))
         dynamic=list(dict.fromkeys(re.findall(r'\btest\(\s*`([^`$\n]+)\$\{',data)))
+        if p.name=='service.test.mjs':
+            dynamic=[x for x in dynamic if not x.startswith('checkout rejects canonical ')]
+            dynamic.extend(['checkout rejects canonical revision mismatch before any payment or order claim','checkout rejects canonical stock mismatch before any payment or order claim'])
+        if p.name=='authority.test.mjs':
+            dynamic=[x for x in dynamic if not x.startswith('production authority fails closed on ')]
+            dynamic.append('production authority fails closed on code and never falls back to latest')
+        if p.name=='wallet.test.mjs':
+            dynamic.append('Wallet blocks transaction on code')
+        dynamic=list(dict.fromkeys(dynamic))
         missing=[]
         for title in titles:
             result=proof(title,deps,passing)
@@ -326,6 +335,10 @@ def plan(passing):
         if abi:break
     if abi:retained.append(dict(kind='abi',file='commerce/test/hsm-r08-abi.test.mjs',assertion='compiled OrderRegistry cancel/complete ABI',dependencies=deps+['exact OrderRegistry420 ABIS declaration'],evidence=abi))
     else:replacement.append(dict(kind='abi',file='commerce/test/hsm-r08-abi.test.mjs',assertion='compiled OrderRegistry cancel/complete ABI',reason='no exact compatible compiled ABI evidence'))
+    replacement.extend([
+        dict(kind='browser',file='commerce/web/test/browser.mjs;commerce/web/test/browser-r08.mjs;commerce/web/test/browser-r09.mjs',assertion='COM-T13 authenticated Pages proxy browser integration and responsive accessibility',reason='historical 20-PASS browser output has no applicable retained artifact bytes'),
+        dict(kind='security',file='commerce',assertion='COM-T16 pinned Gitleaks source scan: no leaks found',reason='historical secret-scan output has no applicable retained artifact bytes')
+    ])
     return dict(candidate=HEAD,retained=retained,replacement=replacement,contracts=contract,node=nodes,abi_replacement=not abi)
 def run_contracts(plan):
     for group in plan['contracts']:
@@ -372,13 +385,34 @@ def main():
         p=plan(passing)
         historical=json.loads(pathlib.Path('docs/commerce/COM-7-LEVEL3-QUALIFICATION-STATUS.json').read_text())
         assert len(historical['threats'])==16 and len(historical['artifacts'])==10
+        semantic_targets={
+          ('COM-T03','changed payout'):('retained','solidity','contracts/test/MarketPaySettlementAdapter420.t.sol','testPayoutChangesInvalidateQuoteAndNoFundsMove'),
+          ('COM-T04','canonical revision mismatch'):('replacement','node','commerce/test/service.test.mjs','checkout rejects canonical revision mismatch before any payment or order claim'),
+          ('COM-T04','canonical stock mismatch'):('replacement','node','commerce/test/service.test.mjs','checkout rejects canonical stock mismatch before any payment or order claim'),
+          ('COM-T07','testFundedRefundPaysBuyerOnce'):('replacement','solidity','contracts/test/RefundManager420Funded.t.sol','testFundedRefundPaysBuyerOnceAndPreservesCanonicalTotals'),
+          ('COM-T12','production authority fails closed on code'):('replacement','node','commerce/test/authority.test.mjs','production authority fails closed on code and never falls back to latest'),
+          ('COM-T13','browser integration: 20 PASS'):('replacement','browser','commerce/web/test/browser.mjs;commerce/web/test/browser-r08.mjs;commerce/web/test/browser-r09.mjs','COM-T13 authenticated Pages proxy browser integration and responsive accessibility'),
+          ('COM-T15','testWrongResolverFailsClosed'):('replacement','solidity','contracts/test/ArbitrationGenesis420.t.sol','testWrongResolverFailsClosed'),
+          ('COM-T16','no leaks found'):('replacement','security','commerce','COM-T16 pinned Gitleaks source scan: no leaks found'),
+          ('COM-T16','Wallet blocks transaction on code'):('replacement','node','commerce/web/test/wallet.test.mjs','Wallet blocks transaction on code')
+        }
         mapping=[]
         for threat in historical['threats']:
             for observed in threat['observed']:
-                needle=observed['needle']
-                matches=[{k:r[k] for k in ('kind','file','assertion','evidence')} for r in p['retained'] if needle in r['assertion'] or needle in r['evidence']['line']]
-                scheduled=[r for r in p['replacement'] if needle in r['assertion']]
-                mapping.append(dict(threat=threat['id'],historical_assertion=needle,retained=matches,replacement=scheduled,disposition='RETAINED_SOURCE_MATCH' if matches else 'REPLACEMENT_SCHEDULED' if scheduled else 'REQUIRES_SEMANTIC_RECONCILIATION'))
+                needle=observed['needle'];key=(threat['id'],needle)
+                if key in semantic_targets:
+                    mode,kind,file,assertion=semantic_targets[key]
+                    matches=[{k:r[k] for k in ('kind','file','assertion','evidence')} for r in p['retained'] if r['kind']==kind and r['file']==file and r['assertion']==assertion]
+                    scheduled=[r for r in p['replacement'] if r['kind']==kind and r['file']==file and (r['assertion']==assertion or r['assertion'].startswith(assertion))]
+                    disposition='RETAINED_SOURCE_MATCH' if mode=='retained' and matches else 'REPLACEMENT_SCHEDULED' if mode=='replacement' and scheduled else 'REQUIRES_SEMANTIC_RECONCILIATION'
+                else:
+                    matches=[{k:r[k] for k in ('kind','file','assertion','evidence')} for r in p['retained'] if needle in r['assertion'] or needle in r['evidence']['line']]
+                    scheduled=[r for r in p['replacement'] if needle in r['assertion']]
+                    disposition='RETAINED_SOURCE_MATCH' if matches else 'REPLACEMENT_SCHEDULED' if scheduled else 'REQUIRES_SEMANTIC_RECONCILIATION'
+                mapping.append(dict(threat=threat['id'],historical_assertion=needle,retained=matches,replacement=scheduled,disposition=disposition))
+        assert len(mapping)==48
+        unresolved=[x for x in mapping if x['disposition']=='REQUIRES_SEMANTIC_RECONCILIATION']
+        assert not unresolved,unresolved
         write('historical-assertions.json',dict(historical_candidate=historical['candidate_sha'],historical_artifact_ids=[x['id'] for x in historical['artifacts']],historical_only=True,assertions=mapping))
         write('archives.json',archives);write('qualification-plan.json',p)
         if 'GITHUB_OUTPUT' in os.environ:

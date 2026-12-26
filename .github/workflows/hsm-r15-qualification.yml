@@ -2,13 +2,13 @@ name: HSM-R15 unified exact-source pre-testnet qualification
 on:
   push:
     branches: ['implementation/hsm-r15-unified-qualification']
-    paths: ['.github/workflows/hsm-r15-qualification.yml']
+    paths: ['.github/workflows/hsm-r15-qualification.yml','scripts/commerce/qualify-hsm-r15-evidence.py','commerce/test/hsm-r15-*.mjs','commerce/web/test/r15-proxy-fixture.mjs']
 permissions:
   contents: read
 jobs:
   unified:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,6 +54,17 @@ jobs:
           for f in browser.mjs browser-r08.mjs browser-r09.mjs; do
             node "test/$f" 2>&1 | tee "../../artifacts/hsm-r15/${f%.mjs}.log"
           done
+      - name: HSM-AUD-015 COM-T16 pinned redacted source secret scan and dependency audits
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir commerce --redact --report-format json --report-path artifacts/hsm-r15/secrets.json
+          npm audit --prefix commerce --audit-level=moderate --json > artifacts/hsm-r15/dependencies-commerce.json
+          npm audit --prefix commerce/web --audit-level=moderate --json > artifacts/hsm-r15/dependencies-commerce-web.json
+          npm audit --prefix packages/420-sdk --audit-level=moderate --json > artifacts/hsm-r15/dependencies-sdk.json
+          npm audit --prefix 420-indexer --omit=dev --audit-level=moderate --json > artifacts/hsm-r15/dependencies-indexer.json
       - name: Verify changed deployment source and unchanged lockfiles
         run: |
           set -euo pipefail

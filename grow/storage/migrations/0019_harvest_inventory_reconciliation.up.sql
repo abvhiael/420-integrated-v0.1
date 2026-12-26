@@ -33,9 +33,14 @@ WITH added AS (
 INSERT INTO grow_private.inventory_ledger_v2(tenant_id,event_id,lot_id,facility_id,zone_id,kind,quantity,reason,actor_subject,source,idempotency_key,reference_id,occurred_at)
  SELECT a.tenant_id,gen_random_uuid(),a.lot_id,a.facility_id,a.zone_id,'OPENING',h.weight_grams,'Reconciled immutable historical harvest','R08_MIGRATION_RECONCILIATION','r08-migration','open:'||a.lot_id::text,h.harvest_id::text,clock_timestamp()
  FROM added a JOIN grow_private.harvest_records h ON h.tenant_id=a.tenant_id AND h.harvest_id=a.harvest_id;
+SET CONSTRAINTS ALL IMMEDIATE;
 ALTER TABLE grow_private.harvest_records FORCE ROW LEVEL SECURITY;
 ALTER TABLE grow_private.inventory_lots_v2 FORCE ROW LEVEL SECURITY;
 ALTER TABLE grow_private.inventory_ledger_v2 FORCE ROW LEVEL SECURITY;
+
+-- Preserve a single paired transfer reference across concurrent transactions.
+CREATE UNIQUE INDEX inventory_transfer_side_unique ON grow_private.inventory_ledger_v2(tenant_id,reference_id,kind) WHERE kind IN ('TRANSFER_IN','TRANSFER_OUT');
+CREATE UNIQUE INDEX inventory_opening_unique ON grow_private.inventory_ledger_v2(tenant_id,lot_id) WHERE kind='OPENING';
 
 -- No relabelling, scope changes or deletion of origin lots. Balance remains
 -- mutable only through the existing guarded ledger trigger.
@@ -133,13 +138,13 @@ BEGIN
  RETURN true;
 END $fn$;
 CREATE FUNCTION grow_private.inventory_transfer(actor text,rid uuid,source_lot uuid,source_facility uuid,source_zone uuid,
- destination_lot uuid,destination_facility uuid,destination_zone uuid,amount double precision,why text,origin text,source_key text,dest_key text,occurred timestamptz)
+ destination_lot uuid,destination_facility uuid,destination_zone uuid,dest_event uuid,amount double precision,why text,origin text,source_key text,dest_key text,transfer_ref text,occurred timestamptz)
  RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $fn$
 DECLARE tenant uuid; a grow_private.inventory_lots_v2%ROWTYPE; b grow_private.inventory_lots_v2%ROWTYPE; stamp timestamptz:=clock_timestamp();
 BEGIN
  tenant:=grow_private.inventory_authorize(actor,source_facility,source_zone,false);
  PERFORM grow_private.inventory_authorize(actor,destination_facility,destination_zone,false);
- IF source_lot=destination_lot OR amount IS NULL OR NOT(amount>0 AND amount<=1000000) OR occurred IS NULL
+ IF source_lot=destination_lot OR rid=dest_event OR transfer_ref IS NULL OR length(transfer_ref) NOT BETWEEN 1 AND 128 OR amount IS NULL OR NOT(amount>0 AND amount<=1000000) OR occurred IS NULL
  OR occurred>stamp+interval '5 minutes' OR occurred<stamp-interval '2 years' THEN RAISE EXCEPTION 'invalid transfer' USING ERRCODE='23514'; END IF;
  PERFORM 1 FROM grow_private.inventory_lots_v2 WHERE tenant_id=tenant AND lot_id IN (source_lot,destination_lot) ORDER BY lot_id FOR UPDATE;
  SELECT * INTO a FROM grow_private.inventory_lots_v2 WHERE tenant_id=tenant AND lot_id=source_lot AND facility_id=source_facility AND zone_id=source_zone;
@@ -147,14 +152,30 @@ BEGIN
  IF a.lot_id IS NULL OR b.lot_id IS NULL OR a.kind<>b.kind OR a.unit<>b.unit OR a.kind='HARVEST' THEN RAISE EXCEPTION 'transfer provenance denied' USING ERRCODE='42501'; END IF;
  INSERT INTO grow_private.dashboard_action_requests(tenant_id,subject_id,request_id) VALUES(tenant,actor,rid);
  INSERT INTO grow_private.inventory_ledger_v2(tenant_id,event_id,lot_id,facility_id,zone_id,kind,quantity,reason,actor_subject,source,idempotency_key,reference_id,occurred_at)
- VALUES(tenant,rid,source_lot,source_facility,source_zone,'TRANSFER_OUT',amount,why,actor,origin,source_key,rid::text,occurred),
- (tenant,gen_random_uuid(),destination_lot,destination_facility,destination_zone,'TRANSFER_IN',amount,why,actor,origin,dest_key,rid::text,occurred);
+ VALUES(tenant,rid,source_lot,source_facility,source_zone,'TRANSFER_OUT',amount,why,actor,origin,source_key,transfer_ref,occurred),
+ (tenant,dest_event,destination_lot,destination_facility,destination_zone,'TRANSFER_IN',amount,why,actor,origin,dest_key,transfer_ref,occurred);
  RETURN true;
 END $fn$;
+CREATE FUNCTION grow_private.save_harvest_plan(actor text,rid uuid,pid uuid,fid uuid,zid uuid,start_time timestamptz,end_time timestamptz,origin text)
+ RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $fn$
+DECLARE tenant uuid; stamp timestamptz:=clock_timestamp();
+BEGIN
+ tenant:=grow_private.inventory_authorize(actor,fid,zid,true);
+ IF start_time IS NULL OR end_time IS NULL OR start_time>=end_time OR end_time-start_time>interval '180 days'
+ OR start_time<stamp-interval '366 days' OR end_time>stamp+interval '3 years' THEN RAISE EXCEPTION 'invalid harvest plan' USING ERRCODE='23514'; END IF;
+ PERFORM 1 FROM grow_private.plants WHERE tenant_id=tenant AND plant_id=pid AND facility_id=fid AND zone_id=zid AND state IN ('SEED','CLONE','VEGETATIVE','FLOWERING') FOR SHARE;
+ IF NOT FOUND THEN RAISE EXCEPTION 'plant unavailable for planning' USING ERRCODE='42501'; END IF;
+ INSERT INTO grow_private.dashboard_action_requests(tenant_id,subject_id,request_id) VALUES(tenant,actor,rid);
+ INSERT INTO grow_private.harvest_plans(tenant_id,facility_id,zone_id,plant_id,start_at,end_at,actor_subject,source)
+ VALUES(tenant,fid,zid,pid,start_time,end_time,actor,origin)
+ ON CONFLICT(tenant_id,plant_id) DO UPDATE SET start_at=EXCLUDED.start_at,end_at=EXCLUDED.end_at,actor_subject=EXCLUDED.actor_subject,source=EXCLUDED.source,updated_at=stamp;
+ RETURN true;
+END $fn$;
+REVOKE ALL ON FUNCTION grow_private.save_harvest_plan(text,uuid,uuid,uuid,uuid,timestamptz,timestamptz,text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION grow_private.guard_inventory_origin(),grow_private.guard_harvest_stock(),grow_private.inventory_authorize(text,uuid,uuid,boolean),
  grow_private.record_harvest(text,uuid,uuid,uuid,uuid,double precision,timestamptz,text,text),
  grow_private.inventory_change(text,text,uuid,uuid,uuid,uuid,text,text,text,double precision,text,text,text,text,timestamptz),
- grow_private.inventory_transfer(text,uuid,uuid,uuid,uuid,uuid,uuid,uuid,double precision,text,text,text,text,timestamptz) FROM PUBLIC;
+ grow_private.inventory_transfer(text,uuid,uuid,uuid,uuid,uuid,uuid,uuid,uuid,double precision,text,text,text,text,text,timestamptz) FROM PUBLIC;
 ALTER TABLE grow_private.schema_attestation DROP CONSTRAINT schema_attestation_version_check;
 DELETE FROM grow_private.schema_attestation WHERE version=18;
 ALTER TABLE grow_private.schema_attestation ADD CONSTRAINT schema_attestation_version_check CHECK(version=19);

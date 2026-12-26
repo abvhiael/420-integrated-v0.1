@@ -49,7 +49,10 @@ SELECT format('GRANT SELECT ON grow_private.equipment TO %I', :'runtime_role') \
 SELECT format('GRANT SELECT ON grow_private.cultivation_events TO %I', :'runtime_role') \gexec
 SELECT format('GRANT EXECUTE ON FUNCTION grow_private.record_harvest(text,uuid,uuid,uuid,uuid,double precision,timestamptz,text,text) TO %I', :'runtime_role') \gexec
 SELECT format('GRANT EXECUTE ON FUNCTION grow_private.inventory_change(text,text,uuid,uuid,uuid,uuid,text,text,text,double precision,text,text,text,text,timestamptz) TO %I', :'runtime_role') \gexec
-SELECT format('GRANT EXECUTE ON FUNCTION grow_private.inventory_transfer(text,uuid,uuid,uuid,uuid,uuid,uuid,uuid,double precision,text,text,text,text,timestamptz) TO %I', :'runtime_role') \gexec
+SELECT format('GRANT EXECUTE ON FUNCTION grow_private.inventory_transfer(text,uuid,uuid,uuid,uuid,uuid,uuid,uuid,uuid,double precision,text,text,text,text,text,timestamptz) TO %I', :'runtime_role') \gexec
+SELECT format('GRANT EXECUTE ON FUNCTION grow_private.save_harvest_plan(text,uuid,uuid,uuid,uuid,timestamptz,timestamptz,text) TO %I', :'runtime_role') \gexec
+SELECT format('GRANT SELECT ON grow_private.harvest_plans TO %I', :'runtime_role') \gexec
+SELECT format('GRANT SELECT ON grow_private.harvest_plan_events TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.harvest_records TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.inventory_lots_v2 TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.inventory_ledger_v2 TO %I', :'runtime_role') \gexec

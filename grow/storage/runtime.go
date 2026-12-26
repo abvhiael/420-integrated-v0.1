@@ -27,7 +27,7 @@ var migrationNames = []string{
 }
 
 var tablePattern = regexp.MustCompile(`(?i)CREATE TABLE (?:IF NOT EXISTS )?grow_private\.([a-z0-9_]+)`)
-var selectTables = []string{"schema_attestation", "tenants", "memberships", "facilities", "rooms", "zones", "plants", "cultivars", "plant_lineage", "plant_events", "observations", "sensor_registry", "equipment", "cultivation_events", "harvest_records", "inventory_lots_v2", "inventory_ledger_v2", "ai_recommendations", "ai_reviews", "integration_outbox", "dashboard_sessions", "dashboard_identities", "dashboard_account_bindings", "dashboard_action_requests"}
+var selectTables = []string{"schema_attestation", "tenants", "memberships", "facilities", "rooms", "zones", "plants", "cultivars", "plant_lineage", "plant_events", "observations", "sensor_registry", "equipment", "cultivation_events", "harvest_records", "harvest_plans", "harvest_plan_events", "inventory_lots_v2", "inventory_ledger_v2", "ai_recommendations", "ai_reviews", "integration_outbox", "dashboard_sessions", "dashboard_identities", "dashboard_account_bindings", "dashboard_action_requests"}
 var insertTables = []string{"facilities", "rooms", "zones", "ai_reviews", "dashboard_sessions", "dashboard_action_requests"}
 var insertColumns = map[string][]string{
 }
@@ -203,7 +203,7 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 	// are available to the runtime.
 	err = tx.QueryRowContext(ctx, `SELECT coalesce(bool_and(
  p.proowner=n.nspowner AND NOT(o.rolsuper OR o.rolbypassrls OR o.rolcreaterole OR o.rolcreatedb OR o.rolreplication)
- AND has_function_privilege(current_user,p.oid,'EXECUTE')=(p.proname IN ('current_tenant','schema_snapshot','admin_change','plant_write','record_cultivation','sensor_change','record_signed_observation','record_manual_observation','record_harvest','inventory_change','inventory_transfer'))
+ AND has_function_privilege(current_user,p.oid,'EXECUTE')=(p.proname IN ('current_tenant','schema_snapshot','admin_change','plant_write','record_cultivation','sensor_change','record_signed_observation','record_manual_observation','record_harvest','inventory_change','inventory_transfer','save_harvest_plan'))
  AND NOT EXISTS (SELECT 1 FROM aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE')),false)
  FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace JOIN pg_roles o ON o.oid=p.proowner
  WHERE n.nspname='grow_private'`).Scan(&safe)

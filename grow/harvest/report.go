@@ -16,7 +16,7 @@ import (
 
 // Plan is a human-entered harvest window, never a recorded harvest.
 type Plan struct {
-	TenantID, FacilityID, ZoneID, PlantID, Actor, Source string
+	TenantID, FacilityID, ZoneID, PlantID, Actor, Source, RequestID string
 	Start, End                                           time.Time
 }
 type PlanStore interface {
@@ -68,6 +68,7 @@ func (s Service) Calendar(ctx context.Context, scope Scope, facility, zone strin
 
 // csvCell neutralizes spreadsheet formula execution in otherwise valid CSV fields.
 func csvCell(v string) string {
+	v = strings.TrimSpace(v)
 	if strings.HasPrefix(v, "=") || strings.HasPrefix(v, "+") || strings.HasPrefix(v, "-") || strings.HasPrefix(v, "@") ||
 		strings.HasPrefix(v, "\t") || strings.HasPrefix(v, "\r") {
 		return "'" + v
@@ -123,19 +124,19 @@ func (s Service) Production(ctx context.Context, scope Scope, facility, zone str
 	periods := map[string]*Period{}
 	plants := map[string]*Dimension{}
 	cultivars := map[string]*Dimension{}
-	seen := map[string]bool{}
+	seen, seenPlants := map[string]bool{}, map[string]bool{}
 	var out bytes.Buffer
 	writer := csv.NewWriter(&out)
-	if err = writer.Write([]string{"record_type", "harvest_id", "plant_id", "facility_id", "zone_id", "harvested_at_utc", "weight_grams", "source", "actor", "cultivar_id"}); err != nil {
+	if err = writer.Write([]string{"record_type", "harvest_id", "plant_id", "facility_id", "zone_id", "harvested_at_utc", "weight_grams", "source", "actor", "cultivar_id", "inventory_lot_id", "recorded_at_utc", "audit_status"}); err != nil {
 		return Report{}, err
 	}
 	for _, r := range rows {
 		if r.TenantID != scope.TenantID || r.FacilityID != facility || r.ZoneID != zone ||
-			r.ID == "" || r.PlantID == "" || seen[r.ID] || r.HarvestedAt.Before(from) || !r.HarvestedAt.Before(to) ||
+			r.ID == "" || r.PlantID == "" || seen[r.ID] || seenPlants[r.PlantID] || r.HarvestedAt.Before(from) || !r.HarvestedAt.Before(to) ||
 			math.IsNaN(r.WeightGrams) || math.IsInf(r.WeightGrams, 0) || r.WeightGrams <= 0 || r.WeightGrams > 1000000 {
 			return Report{}, ErrDenied
 		}
-		seen[r.ID] = true
+		seen[r.ID], seenPlants[r.PlantID] = true, true
 		month := r.HarvestedAt.UTC().Format("2006-01")
 		if plants[r.PlantID] == nil {
 			plants[r.PlantID] = &Dimension{ID: r.PlantID}
@@ -160,7 +161,15 @@ func (s Service) Production(ctx context.Context, scope Scope, facility, zone str
 		periods[month].Grams += r.WeightGrams
 		report.Count++
 		report.TotalGrams += r.WeightGrams
-		if err = writer.Write([]string{"OBSERVED", r.ID, r.PlantID, r.FacilityID, r.ZoneID, r.HarvestedAt.UTC().Format(time.RFC3339Nano), strconv.FormatFloat(r.WeightGrams, 'f', -1, 64), csvCell(r.Source), csvCell(r.Actor), csvCell(r.CultivarID)}); err != nil {
+		weight := r.WeightText
+		if weight == "" {
+			weight = strconv.FormatFloat(r.WeightGrams, 'f', -1, 64)
+		}
+		recorded := ""
+		if !r.RecordedAt.IsZero() {
+			recorded = r.RecordedAt.UTC().Format(time.RFC3339Nano)
+		}
+		if err = writer.Write([]string{"OBSERVED", r.ID, r.PlantID, r.FacilityID, r.ZoneID, r.HarvestedAt.UTC().Format(time.RFC3339Nano), weight, csvCell(r.Source), csvCell(r.Actor), csvCell(r.CultivarID), csvCell(r.LotID), recorded, "INTERNAL_UNVERIFIED"}); err != nil {
 			return Report{}, err
 		}
 	}
@@ -182,4 +191,13 @@ func (s Service) Production(ctx context.Context, scope Scope, facility, zone str
 	}
 	report.CSV = out.Bytes()
 	return report, nil
+}
+
+// ExportProduction requires the separate audit-export capability. A VIEW-only
+// caller may obtain bounded analytics but not download the provenance export.
+func (s Service) ExportProduction(ctx context.Context, scope Scope, facility, zone string, from, to time.Time, limit int) (Report, error) {
+	if !allowed(scope, facility, zone, security.AuditExport) {
+		return Report{}, ErrDenied
+	}
+	return s.Production(ctx, scope, facility, zone, from, to, limit)
 }

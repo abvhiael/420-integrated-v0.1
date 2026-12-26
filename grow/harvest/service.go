@@ -18,7 +18,8 @@ type Record struct {
 	TenantID, FacilityID, ZoneID, PlantID, ID, Actor, IdempotencyKey, Source string
 	WeightGrams                                                              float64
 	HarvestedAt                                                              time.Time
-	CultivarID                                                               string
+	CultivarID, LotID, WeightText                                             string
+	RecordedAt                                                              time.Time
 }
 type Scope struct {
 	Principal security.Principal
@@ -84,12 +85,14 @@ func (s Service) Analytics(ctx context.Context, scope Scope, facility, zone stri
 	}
 	sum := Summary{Kind: "OBSERVED", From: from, To: to}
 	mean, m2 := 0.0, 0.0
+	seen, plants := map[string]bool{}, map[string]bool{}
 	for _, r := range rows {
 		if r.TenantID != scope.TenantID || r.FacilityID != facility || r.ZoneID != zone ||
-			r.HarvestedAt.Before(from) || !r.HarvestedAt.Before(to) ||
+			r.ID == "" || r.PlantID == "" || seen[r.ID] || plants[r.PlantID] || r.HarvestedAt.Before(from) || !r.HarvestedAt.Before(to) ||
 			math.IsNaN(r.WeightGrams) || math.IsInf(r.WeightGrams, 0) || r.WeightGrams <= 0 || r.WeightGrams > 1000000 {
 			return Summary{}, Forecast{}, ErrDenied
 		}
+		seen[r.ID], plants[r.PlantID] = true, true
 		sum.Count++
 		delta := r.WeightGrams - mean
 		mean += delta / float64(sum.Count)

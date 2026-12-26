@@ -29,7 +29,7 @@ export function mountPotopoly(root){
    const panel=make('section',{className:'pt-player'});panel.dataset.seat=String(i+1);panel.dataset.color=String(i);panel.setAttribute('aria-label','Preview player '+(i+1));
    const head=make('div',{className:'pt-player-head'}),img=make('img',{className:'pt-token',src:PT_TOKENS[s.token],alt:''}),name=make('strong',{},s.name||'Player '+(i+1));head.append(img,name);
    const nameLabel=make('label',{},'Preview name'),input=make('input',{type:'text',maxLength:24,value:s.name,autocomplete:'off'});input.setAttribute('aria-label','Player '+(i+1)+' name');nameLabel.append(input);
-   input.addEventListener('input',()=>{s.name=input.value.slice(0,24);name.textContent=s.name||'Player '+(i+1);boardPresenter?.choose(activeChoices());});
+   input.addEventListener('input',()=>{s.name=input.value.slice(0,24);name.textContent=s.name||'Player '+(i+1);boardPresenter?.choose(activeChoices());const opt=q('pt-board-seat').options[i];if(opt)opt.textContent='P'+(i+1)+' · '+(s.name||'Player '+(i+1));});
    const tokenLabel=make('label',{},'Token'),select=make('select');select.setAttribute('aria-label','Player '+(i+1)+' token');
    PT_TOKENS.forEach((_,j)=>select.append(make('option',{value:String(j)},tokenName(j))));
    select.value=String(s.token);selects.push(select);tokenLabel.append(select);

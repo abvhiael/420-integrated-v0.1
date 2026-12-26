@@ -80,7 +80,7 @@ export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,st
    ctx.restore();
   }
   for(const p of view.players){if(p.bankrupt)continue;const pos=override?.seat===p.seat?override:p;
-   ctx.beginPath();ctx.arc(pos.x,pos.y,11.5,0,Math.PI*2);ctx.fillStyle='#121912';ctx.fill();ctx.strokeStyle=p.color;ctx.lineWidth=3;ctx.stroke();
+   ctx.beginPath();ctx.arc(pos.x,pos.y,10.5,0,Math.PI*2);ctx.fillStyle='#121912';ctx.fill();ctx.strokeStyle=p.color;ctx.lineWidth=2;ctx.stroke();
    ctx.drawImage(tokens[p.token],pos.x-9,pos.y-9,18,18);
    label(String(p.seat+1),pos.x,pos.y+8,p.color,10);
    if(pos.locked){ctx.fillStyle='#161b15';ctx.fillRect(pos.x+5,pos.y-12,10,10);label('L',pos.x+10,pos.y-7,'#fff',9);}

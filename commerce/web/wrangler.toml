@@ -1,0 +1,5 @@
+name = "high-street-market-testnet"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+# Set runtime environment, public/backend HTTPS origins and proxy secret in the
+# dedicated Pages project's environment-specific settings. No production secrets here.

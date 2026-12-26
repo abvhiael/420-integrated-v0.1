@@ -1,6 +1,6 @@
 # GROW-R06 — Plant lifecycle, genetics and cultivation records
 
-Local implementation in progress; overall release remains NO_GO.
+Local functional qualification passed; exact integration pending; overall release remains NO_GO.
 
 - Plant registration begins in SEED or CLONE; lifecycle transitions retain the approved state graph and optimistic revision.
 - Tenant-wide authorized plant writers may register reported cultivar metadata. Catalog metadata is shared within the tenant; scoped plant records, lineage endpoints and history remain facility/zone restricted. Genetics registration is not independent genetic verification.
@@ -9,3 +9,7 @@ Local implementation in progress; overall release remains NO_GO.
 - The private workspace exposes plant identity, current revision, cultivar registry, both lineage endpoints, transition history, observed cultivation records and bounded filter queries. Nutrient/irrigation/environment entries retain approved metric and unit validation, actor and source, event occurrence and database recording timestamps, idempotency and notes.
 - Occurrence accepts explicit RFC3339 offsets; UTC is displayed. Blank occurrence uses server time. Browser local datetime inputs convert to UTC. Five-minute future tolerance and two-year historical bound are preserved. No autonomous dosing, equipment actuation, or independently verified physical delivery is introduced.
 - Default projections are bounded to 100 records; history queries are bounded to 500 records and a 366-day interval. Full pagination remains R09. No live deployment or physical qualification is claimed.
+
+## Qualification evidence
+
+Initial run 52018735663 passed 52 Go unit tests/subtests, nine migration assertions, real lifecycle and private dashboard regression. Corrective run 52019015584 passed the isolated gateway matrix, corrected browser contract, build and Chromium. Two formatting-only changes are independently checked against gofmt during integration. Permanent archives: `63164d1076452552132fdca0521d05cfb4d22b35` (24 entries) and `603aff8160bcde07eaa60ecb2f04843898851221` (23 entries). Initial failures and corrective evidence retained; no successful application suite rerun. Release remains NO_GO pending live R16 and subsequent acceptance.

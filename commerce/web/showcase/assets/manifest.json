@@ -1,0 +1,415 @@
+{
+  "hero": "assets/hero.png",
+  "merchants": [
+    {
+      "id": "the-420-collective",
+      "path": "assets/merchants/the-420-collective.png"
+    },
+    {
+      "id": "the-stoned-potter",
+      "path": "assets/merchants/the-stoned-potter.png"
+    },
+    {
+      "id": "higher-art",
+      "path": "assets/merchants/higher-art.png"
+    },
+    {
+      "id": "root-and-ritual",
+      "path": "assets/merchants/root-and-ritual.png"
+    },
+    {
+      "id": "underground-records",
+      "path": "assets/merchants/underground-records.png"
+    },
+    {
+      "id": "high-street-general-store",
+      "path": "assets/merchants/high-street-general-store.png"
+    },
+    {
+      "id": "cedar-hollow",
+      "path": "assets/merchants/cedar-hollow.png"
+    },
+    {
+      "id": "paper-and-pine",
+      "path": "assets/merchants/paper-and-pine.png"
+    },
+    {
+      "id": "loom-and-leaf",
+      "path": "assets/merchants/loom-and-leaf.png"
+    },
+    {
+      "id": "northlight-studio",
+      "path": "assets/merchants/northlight-studio.png"
+    },
+    {
+      "id": "trailside-supply",
+      "path": "assets/merchants/trailside-supply.png"
+    },
+    {
+      "id": "ember-and-oak",
+      "path": "assets/merchants/ember-and-oak.png"
+    }
+  ],
+  "products": [
+    {
+      "id": "botanical-tee",
+      "merchantId": "the-420-collective",
+      "path": "assets/products/botanical-tee.png"
+    },
+    {
+      "id": "forest-hoodie",
+      "merchantId": "the-420-collective",
+      "path": "assets/products/forest-hoodie.png"
+    },
+    {
+      "id": "cream-long-sleeve",
+      "merchantId": "the-420-collective",
+      "path": "assets/products/cream-long-sleeve.png"
+    },
+    {
+      "id": "charcoal-crewneck",
+      "merchantId": "the-420-collective",
+      "path": "assets/products/charcoal-crewneck.png"
+    },
+    {
+      "id": "embroidered-beanie",
+      "merchantId": "the-420-collective",
+      "path": "assets/products/embroidered-beanie.png"
+    },
+    {
+      "id": "botanical-tote",
+      "merchantId": "the-420-collective",
+      "path": "assets/products/botanical-tote.png"
+    },
+    {
+      "id": "artisan-ceramic-mug",
+      "merchantId": "the-stoned-potter",
+      "path": "assets/products/artisan-ceramic-mug.png"
+    },
+    {
+      "id": "ritual-bowl",
+      "merchantId": "the-stoned-potter",
+      "path": "assets/products/ritual-bowl.png"
+    },
+    {
+      "id": "growers-planter",
+      "merchantId": "the-stoned-potter",
+      "path": "assets/products/growers-planter.png"
+    },
+    {
+      "id": "lidded-ceramic-jar",
+      "merchantId": "the-stoned-potter",
+      "path": "assets/products/lidded-ceramic-jar.png"
+    },
+    {
+      "id": "leaf-luminary",
+      "merchantId": "the-stoned-potter",
+      "path": "assets/products/leaf-luminary.png"
+    },
+    {
+      "id": "ceramic-gift-set",
+      "merchantId": "the-stoned-potter",
+      "path": "assets/products/ceramic-gift-set.png"
+    },
+    {
+      "id": "herbarium-print",
+      "merchantId": "higher-art",
+      "path": "assets/products/herbarium-print.png"
+    },
+    {
+      "id": "moonlit-mountain-print",
+      "merchantId": "higher-art",
+      "path": "assets/products/moonlit-mountain-print.png"
+    },
+    {
+      "id": "fern-study",
+      "merchantId": "higher-art",
+      "path": "assets/products/fern-study.png"
+    },
+    {
+      "id": "sunset-landscape-poster",
+      "merchantId": "higher-art",
+      "path": "assets/products/sunset-landscape-poster.png"
+    },
+    {
+      "id": "botanical-greeting-cards",
+      "merchantId": "higher-art",
+      "path": "assets/products/botanical-greeting-cards.png"
+    },
+    {
+      "id": "mini-woodland-print",
+      "merchantId": "higher-art",
+      "path": "assets/products/mini-woodland-print.png"
+    },
+    {
+      "id": "garden-starter-kit",
+      "merchantId": "root-and-ritual",
+      "path": "assets/products/garden-starter-kit.png"
+    },
+    {
+      "id": "pruning-shears",
+      "merchantId": "root-and-ritual",
+      "path": "assets/products/pruning-shears.png"
+    },
+    {
+      "id": "terracotta-pot-set",
+      "merchantId": "root-and-ritual",
+      "path": "assets/products/terracotta-pot-set.png"
+    },
+    {
+      "id": "watering-can",
+      "merchantId": "root-and-ritual",
+      "path": "assets/products/watering-can.png"
+    },
+    {
+      "id": "garden-tool-duo",
+      "merchantId": "root-and-ritual",
+      "path": "assets/products/garden-tool-duo.png"
+    },
+    {
+      "id": "wooden-plant-markers",
+      "merchantId": "root-and-ritual",
+      "path": "assets/products/wooden-plant-markers.png"
+    },
+    {
+      "id": "higher-ground-lp",
+      "merchantId": "underground-records",
+      "path": "assets/products/higher-ground-lp.png"
+    },
+    {
+      "id": "midnight-static-lp",
+      "merchantId": "underground-records",
+      "path": "assets/products/midnight-static-lp.png"
+    },
+    {
+      "id": "forest-mornings-lp",
+      "merchantId": "underground-records",
+      "path": "assets/products/forest-mornings-lp.png"
+    },
+    {
+      "id": "dive-bar-cassette",
+      "merchantId": "underground-records",
+      "path": "assets/products/dive-bar-cassette.png"
+    },
+    {
+      "id": "record-slipmat",
+      "merchantId": "underground-records",
+      "path": "assets/products/record-slipmat.png"
+    },
+    {
+      "id": "independent-music-zine",
+      "merchantId": "underground-records",
+      "path": "assets/products/independent-music-zine.png"
+    },
+    {
+      "id": "embroidered-leaf-cap",
+      "merchantId": "high-street-general-store",
+      "path": "assets/products/embroidered-leaf-cap.png"
+    },
+    {
+      "id": "canvas-field-pouch",
+      "merchantId": "high-street-general-store",
+      "path": "assets/products/canvas-field-pouch.png"
+    },
+    {
+      "id": "botanical-sticker-pack",
+      "merchantId": "high-street-general-store",
+      "path": "assets/products/botanical-sticker-pack.png"
+    },
+    {
+      "id": "enamel-leaf-pin",
+      "merchantId": "high-street-general-store",
+      "path": "assets/products/enamel-leaf-pin.png"
+    },
+    {
+      "id": "insulated-travel-mug",
+      "merchantId": "high-street-general-store",
+      "path": "assets/products/insulated-travel-mug.png"
+    },
+    {
+      "id": "canvas-market-bag",
+      "merchantId": "high-street-general-store",
+      "path": "assets/products/canvas-market-bag.png"
+    },
+    {
+      "id": "cedar-candle",
+      "merchantId": "cedar-hollow",
+      "path": "assets/products/cedar-candle.png"
+    },
+    {
+      "id": "forest-sage-candle",
+      "merchantId": "cedar-hollow",
+      "path": "assets/products/forest-sage-candle.png"
+    },
+    {
+      "id": "amber-candle-duo",
+      "merchantId": "cedar-hollow",
+      "path": "assets/products/amber-candle-duo.png"
+    },
+    {
+      "id": "wax-melt-set",
+      "merchantId": "cedar-hollow",
+      "path": "assets/products/wax-melt-set.png"
+    },
+    {
+      "id": "candle-snuffer",
+      "merchantId": "cedar-hollow",
+      "path": "assets/products/candle-snuffer.png"
+    },
+    {
+      "id": "woodland-gift-box",
+      "merchantId": "cedar-hollow",
+      "path": "assets/products/woodland-gift-box.png"
+    },
+    {
+      "id": "botanical-notebook",
+      "merchantId": "paper-and-pine",
+      "path": "assets/products/botanical-notebook.png"
+    },
+    {
+      "id": "forest-journal",
+      "merchantId": "paper-and-pine",
+      "path": "assets/products/forest-journal.png"
+    },
+    {
+      "id": "desk-planner",
+      "merchantId": "paper-and-pine",
+      "path": "assets/products/desk-planner.png"
+    },
+    {
+      "id": "woodland-bookmarks",
+      "merchantId": "paper-and-pine",
+      "path": "assets/products/woodland-bookmarks.png"
+    },
+    {
+      "id": "stationery-set",
+      "merchantId": "paper-and-pine",
+      "path": "assets/products/stationery-set.png"
+    },
+    {
+      "id": "field-sketchbook",
+      "merchantId": "paper-and-pine",
+      "path": "assets/products/field-sketchbook.png"
+    },
+    {
+      "id": "woven-throw",
+      "merchantId": "loom-and-leaf",
+      "path": "assets/products/woven-throw.png"
+    },
+    {
+      "id": "botanical-cushion",
+      "merchantId": "loom-and-leaf",
+      "path": "assets/products/botanical-cushion.png"
+    },
+    {
+      "id": "linen-table-runner",
+      "merchantId": "loom-and-leaf",
+      "path": "assets/products/linen-table-runner.png"
+    },
+    {
+      "id": "woven-coasters",
+      "merchantId": "loom-and-leaf",
+      "path": "assets/products/woven-coasters.png"
+    },
+    {
+      "id": "cotton-tea-towels",
+      "merchantId": "loom-and-leaf",
+      "path": "assets/products/cotton-tea-towels.png"
+    },
+    {
+      "id": "macrame-wall-hanging",
+      "merchantId": "loom-and-leaf",
+      "path": "assets/products/macrame-wall-hanging.png"
+    },
+    {
+      "id": "woodland-photo-print",
+      "merchantId": "northlight-studio",
+      "path": "assets/products/woodland-photo-print.png"
+    },
+    {
+      "id": "pressed-leaf-frame",
+      "merchantId": "northlight-studio",
+      "path": "assets/products/pressed-leaf-frame.png"
+    },
+    {
+      "id": "wooden-moon-sculpture",
+      "merchantId": "northlight-studio",
+      "path": "assets/products/wooden-moon-sculpture.png"
+    },
+    {
+      "id": "mountain-desk-art",
+      "merchantId": "northlight-studio",
+      "path": "assets/products/mountain-desk-art.png"
+    },
+    {
+      "id": "botanical-wall-tile",
+      "merchantId": "northlight-studio",
+      "path": "assets/products/botanical-wall-tile.png"
+    },
+    {
+      "id": "mini-gallery-set",
+      "merchantId": "northlight-studio",
+      "path": "assets/products/mini-gallery-set.png"
+    },
+    {
+      "id": "canvas-daypack",
+      "merchantId": "trailside-supply",
+      "path": "assets/products/canvas-daypack.png"
+    },
+    {
+      "id": "trail-water-bottle",
+      "merchantId": "trailside-supply",
+      "path": "assets/products/trail-water-bottle.png"
+    },
+    {
+      "id": "outdoor-enamel-mug",
+      "merchantId": "trailside-supply",
+      "path": "assets/products/outdoor-enamel-mug.png"
+    },
+    {
+      "id": "wool-trail-socks",
+      "merchantId": "trailside-supply",
+      "path": "assets/products/wool-trail-socks.png"
+    },
+    {
+      "id": "utility-roll",
+      "merchantId": "trailside-supply",
+      "path": "assets/products/utility-roll.png"
+    },
+    {
+      "id": "trail-cap",
+      "merchantId": "trailside-supply",
+      "path": "assets/products/trail-cap.png"
+    },
+    {
+      "id": "oak-serving-board",
+      "merchantId": "ember-and-oak",
+      "path": "assets/products/oak-serving-board.png"
+    },
+    {
+      "id": "wooden-coaster-set",
+      "merchantId": "ember-and-oak",
+      "path": "assets/products/wooden-coaster-set.png"
+    },
+    {
+      "id": "desk-tray",
+      "merchantId": "ember-and-oak",
+      "path": "assets/products/desk-tray.png"
+    },
+    {
+      "id": "bookend-pair",
+      "merchantId": "ember-and-oak",
+      "path": "assets/products/bookend-pair.png"
+    },
+    {
+      "id": "botanical-key-rack",
+      "merchantId": "ember-and-oak",
+      "path": "assets/products/botanical-key-rack.png"
+    },
+    {
+      "id": "oak-keepsake-box",
+      "merchantId": "ember-and-oak",
+      "path": "assets/products/oak-keepsake-box.png"
+    }
+  ]
+}

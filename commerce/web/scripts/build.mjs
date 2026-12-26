@@ -1,5 +1,5 @@
 import {build} from 'esbuild';
-import {readFileSync,mkdirSync,copyFileSync,writeFileSync,rmSync,cpSync} from 'node:fs';
+import {readFileSync,mkdirSync,copyFileSync,writeFileSync,rmSync } from 'node:fs';
 import {resolve,basename} from 'node:path';
 import {createHash} from 'node:crypto';
 import {validateConfig} from '../core/wallet.js';
@@ -18,7 +18,17 @@ for(const [source,destination] of [['public.html','index.html'],['public.html','
 const showcaseSource=new URL('../showcase/',import.meta.url);
 mkdirSync(resolve(output,'showcase'),{recursive:true});
 for(const file of ['catalog.js','showcase.js','showcase.css'])copyFileSync(new URL(file,showcaseSource),resolve(output,'showcase',file));
-cpSync(new URL('assets/',showcaseSource),resolve(output,'showcase/assets'),{recursive:true});
+const inventory=JSON.parse(readFileSync(new URL('assets/manifest.json',showcaseSource),'utf8'));
+const published=[inventory.hero,...inventory.products.map(p=>p.path),...inventory.merchants.map(m=>m.path),...inventory.ui];
+if(new Set(published).size!==published.length||inventory.products.length!==72||inventory.merchants.length!==12)throw new Error('Invalid showcase inventory');
+for(const file of published){
+  if(!/^assets\/(?:products\/|merchants\/|ui\/)?[a-z0-9-]+\.png$/.test(file))throw new Error('Invalid showcase path '+file);
+  const bytes=readFileSync(new URL(file,showcaseSource));
+  if(bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw new Error('Invalid showcase PNG '+file);
+  mkdirSync(resolve(output,'showcase',file,'..'),{recursive:true});
+  writeFileSync(resolve(output,'showcase',file),bytes);
+}
+writeFileSync(resolve(output,'showcase/assets/manifest.json'),JSON.stringify(inventory));
 const showcaseHTML=readFileSync(new URL('index.html',showcaseSource),'utf8');
 writeFileSync(resolve(output,'demo.html'),showcaseHTML);
 if(!config)writeFileSync(resolve(output,'index.html'),showcaseHTML);

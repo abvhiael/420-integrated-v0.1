@@ -81,7 +81,7 @@ export const merchants = [
       "forest-mornings-lp",
       "dive-bar-cassette",
       "record-slipmat",
-      "independent-music-zine"
+      "forest-sunset-tote"
     ]
   },
   {
@@ -98,7 +98,7 @@ export const merchants = [
       "botanical-sticker-pack",
       "enamel-leaf-pin",
       "insulated-travel-mug",
-      "canvas-market-bag"
+      "woodland-lifestyle-gift-set"
     ]
   },
   {
@@ -115,7 +115,7 @@ export const merchants = [
       "amber-candle-duo",
       "wax-melt-set",
       "candle-snuffer",
-      "woodland-gift-box"
+      "matches-jar"
     ]
   },
   {
@@ -132,7 +132,7 @@ export const merchants = [
       "desk-planner",
       "woodland-bookmarks",
       "stationery-set",
-      "field-sketchbook"
+      "note-card-box"
     ]
   },
   {
@@ -149,7 +149,7 @@ export const merchants = [
       "linen-table-runner",
       "woven-coasters",
       "cotton-tea-towels",
-      "macrame-wall-hanging"
+      "wall-hanging"
     ]
   },
   {
@@ -166,7 +166,7 @@ export const merchants = [
       "wooden-moon-sculpture",
       "mountain-desk-art",
       "botanical-wall-tile",
-      "mini-gallery-set"
+      "incense-dish"
     ]
   },
   {
@@ -183,7 +183,7 @@ export const merchants = [
       "outdoor-enamel-mug",
       "wool-trail-socks",
       "utility-roll",
-      "trail-cap"
+      "trail-thermos"
     ]
   },
   {
@@ -200,7 +200,7 @@ export const merchants = [
       "desk-tray",
       "bookend-pair",
       "botanical-key-rack",
-      "oak-keepsake-box"
+      "wall-shelf"
     ]
   }
 ];
@@ -367,7 +367,7 @@ export const products = [
     "category": "Art",
     "name": "Moonlit Mountain Print",
     "priceCents": 3995,
-    "description": "Deep green mountain landscape beneath a golden crescent moon.",
+    "description": "Mountain landscape beneath a golden full moon, with dark pine silhouettes.",
     "image": "assets/products/moonlit-mountain-print.png",
     "featured": false,
     "newArrival": false,
@@ -511,7 +511,7 @@ export const products = [
     "category": "Music",
     "name": "Midnight Static (LP)",
     "priceCents": 3695,
-    "description": "Fictional underground rock release with a black-and-purple abstract cover.",
+    "description": "Fictional underground rock release with a dark abstract cover and gold wave design.",
     "image": "assets/products/midnight-static-lp.png",
     "featured": false,
     "newArrival": false,
@@ -547,20 +547,20 @@ export const products = [
     "category": "Music",
     "name": "Botanical Record Slipmat",
     "priceCents": 1995,
-    "description": "Black turntable mat with a circular golden botanical illustration.",
+    "description": "Cream circular turntable mat with a green botanical illustration.",
     "image": "assets/products/record-slipmat.png",
     "featured": false,
     "newArrival": false,
     "sequence": 28
   },
   {
-    "id": "independent-music-zine",
+    "id": "forest-sunset-tote",
     "merchantId": "underground-records",
     "category": "Music",
-    "name": "Independent Music Zine",
+    "name": "Forest Sunset Record Tote",
     "priceCents": 1495,
-    "description": "Sample printed music zine with monochrome artwork and fictional features.",
-    "image": "assets/products/independent-music-zine.png",
+    "description": "Natural canvas tote with an amber arc and pine silhouettes, suitable for carrying record sleeves.",
+    "image": "assets/products/forest-sunset-tote.png",
     "featured": false,
     "newArrival": true,
     "sequence": 29
@@ -626,13 +626,13 @@ export const products = [
     "sequence": 34
   },
   {
-    "id": "canvas-market-bag",
+    "id": "woodland-lifestyle-gift-set",
     "merchantId": "high-street-general-store",
     "category": "Accessories",
-    "name": "Canvas Market Bag",
-    "priceCents": 2695,
-    "description": "Roomy heavy canvas shopping bag with wide handles.",
-    "image": "assets/products/canvas-market-bag.png",
+    "name": "Woodland Lifestyle Gift Set",
+    "priceCents": 5495,
+    "description": "Illustrative gift box containing a ceramic mug, small candle, folded textile and dried botanical accents.",
+    "image": "assets/products/woodland-lifestyle-gift-set.png",
     "featured": false,
     "newArrival": true,
     "sequence": 35
@@ -698,13 +698,13 @@ export const products = [
     "sequence": 40
   },
   {
-    "id": "woodland-gift-box",
+    "id": "matches-jar",
     "merchantId": "cedar-hollow",
     "category": "Home",
-    "name": "Woodland Gift Box",
-    "priceCents": 5495,
-    "description": "Curated fictional gift set of a candle, matches and a ceramic coaster.",
-    "image": "assets/products/woodland-gift-box.png",
+    "name": "Botanical Matches Jar",
+    "priceCents": 1695,
+    "description": "Clear glass match jar with a brass-toned lid and botanical illustration.",
+    "image": "assets/products/matches-jar.png",
     "featured": false,
     "newArrival": true,
     "sequence": 41
@@ -727,7 +727,7 @@ export const products = [
     "category": "Art",
     "name": "Forest Journal",
     "priceCents": 2495,
-    "description": "Hardcover journal with a pine silhouette and blank cream pages.",
+    "description": "Dark green hardcover journal with a gold leaf emblem and blank cream pages.",
     "image": "assets/products/forest-journal.png",
     "featured": false,
     "newArrival": false,
@@ -770,13 +770,13 @@ export const products = [
     "sequence": 46
   },
   {
-    "id": "field-sketchbook",
+    "id": "note-card-box",
     "merchantId": "paper-and-pine",
     "category": "Art",
-    "name": "Field Sketchbook",
+    "name": "Woodland Note Card Box",
     "priceCents": 2195,
-    "description": "Cream sketchbook with a textured cover and elastic closure.",
-    "image": "assets/products/field-sketchbook.png",
+    "description": "Boxed selection of landscape-illustrated note cards in warm woodland colours.",
+    "image": "assets/products/note-card-box.png",
     "featured": false,
     "newArrival": true,
     "sequence": 47
@@ -835,20 +835,20 @@ export const products = [
     "category": "Home",
     "name": "Cotton Tea Towel Duo",
     "priceCents": 2295,
-    "description": "Two cotton kitchen towels with coordinating botanical prints.",
+    "description": "Two cream kitchen towels, one with botanical artwork and one with green stripes.",
     "image": "assets/products/cotton-tea-towels.png",
     "featured": false,
     "newArrival": false,
     "sequence": 52
   },
   {
-    "id": "macrame-wall-hanging",
+    "id": "wall-hanging",
     "merchantId": "loom-and-leaf",
     "category": "Home",
-    "name": "Macramé Wall Hanging",
+    "name": "Botanical Textile Wall Hanging",
     "priceCents": 4295,
-    "description": "Knotted cream cord wall hanging suspended from a wooden dowel.",
-    "image": "assets/products/macrame-wall-hanging.png",
+    "description": "Printed cream fabric hanging suspended from a wooden dowel, with knotted fringe.",
+    "image": "assets/products/wall-hanging.png",
     "featured": false,
     "newArrival": true,
     "sequence": 53
@@ -859,7 +859,7 @@ export const products = [
     "category": "Art",
     "name": "Woodland Photo Print",
     "priceCents": 3495,
-    "description": "Framed misty forest photography concept with a soft monochrome palette.",
+    "description": "Framed sunlit woodland photography concept.",
     "image": "assets/products/woodland-photo-print.png",
     "featured": false,
     "newArrival": false,
@@ -871,7 +871,7 @@ export const products = [
     "category": "Art",
     "name": "Pressed Leaf Frame",
     "priceCents": 2895,
-    "description": "Decorative framed arrangement of dried leaf shapes.",
+    "description": "Decorative framed fern arrangement on cream backing.",
     "image": "assets/products/pressed-leaf-frame.png",
     "featured": false,
     "newArrival": false,
@@ -895,7 +895,7 @@ export const products = [
     "category": "Art",
     "name": "Mountain Desk Art",
     "priceCents": 2695,
-    "description": "Layered wooden mountain silhouettes for a desk or shelf.",
+    "description": "Arched layered mountain artwork displayed on a wooden base.",
     "image": "assets/products/mountain-desk-art.png",
     "featured": false,
     "newArrival": false,
@@ -914,13 +914,13 @@ export const products = [
     "sequence": 58
   },
   {
-    "id": "mini-gallery-set",
+    "id": "incense-dish",
     "merchantId": "northlight-studio",
     "category": "Art",
-    "name": "Mini Gallery Set",
-    "priceCents": 5995,
-    "description": "Three coordinating small nature-inspired framed prints.",
-    "image": "assets/products/mini-gallery-set.png",
+    "name": "Botanical Incense Dish",
+    "priceCents": 2695,
+    "description": "Decorative shallow ceramic incense dish with a botanical design and green rim.",
+    "image": "assets/products/incense-dish.png",
     "featured": false,
     "newArrival": true,
     "sequence": 59
@@ -986,13 +986,13 @@ export const products = [
     "sequence": 64
   },
   {
-    "id": "trail-cap",
+    "id": "trail-thermos",
     "merchantId": "trailside-supply",
     "category": "Accessories",
-    "name": "Trail Cap",
-    "priceCents": 2695,
-    "description": "Weathered olive cap with a stitched mountain silhouette.",
-    "image": "assets/products/trail-cap.png",
+    "name": "Woodland Trail Thermos",
+    "priceCents": 3495,
+    "description": "Tall insulated-style forest-green flask with metal cap, handle and woodland graphic.",
+    "image": "assets/products/trail-thermos.png",
     "featured": false,
     "newArrival": true,
     "sequence": 65
@@ -1015,7 +1015,7 @@ export const products = [
     "category": "Home",
     "name": "Wooden Coaster Set",
     "priceCents": 2295,
-    "description": "Four square wood coasters with engraved botanical accents.",
+    "description": "Round wooden coasters with engraved mountain scenery and a wood holder.",
     "image": "assets/products/wooden-coaster-set.png",
     "featured": false,
     "newArrival": false,
@@ -1027,7 +1027,7 @@ export const products = [
     "category": "Home",
     "name": "Wooden Desk Tray",
     "priceCents": 3295,
-    "description": "Shallow wooden organizer tray with rounded compartments.",
+    "description": "Wooden desk organizer tray with raised edges and handles.",
     "image": "assets/products/desk-tray.png",
     "featured": false,
     "newArrival": false,
@@ -1058,13 +1058,13 @@ export const products = [
     "sequence": 70
   },
   {
-    "id": "oak-keepsake-box",
+    "id": "wall-shelf",
     "merchantId": "ember-and-oak",
     "category": "Home",
-    "name": "Oak Keepsake Box",
+    "name": "Woodland Wall Shelf",
     "priceCents": 4895,
-    "description": "Hinged wooden box with a subtle engraved botanical design.",
-    "image": "assets/products/oak-keepsake-box.png",
+    "description": "Two-tier wooden wall shelf for small decorative objects and plants.",
+    "image": "assets/products/wall-shelf.png",
     "featured": false,
     "newArrival": true,
     "sequence": 71

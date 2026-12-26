@@ -1,0 +1,205 @@
+name: 500 local hand visibility and trick pacing qualification
+on:
+  push:
+    branches: [implementation/fh-local-hand-pacing]
+    paths: ['.github/workflows/fh-local-hand-pacing.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 8
+        with:
+          fetch-depth: 4
+      - name: Verify exact patch scope and original qualified publication package
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/fh09-live qualification/fh08-live
+          git rev-parse HEAD > qualification/fh09-live/SOURCE-SHA
+          printf '%s\n' "$GITHUB_RUN_ID" > qualification/fh09-live/RUN-ID
+          git fetch origin main --depth=1
+          git show origin/main:qualification/fh08/run-51872758912/qualification.zip > "$RUNNER_TEMP/fh08-publication.zip"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess,zipfile,os
+          base='c01ed4f10dfec642712593b3404ab1b39a58075b'
+          allowed={'.github/workflows/fh-local-hand-pacing.yml','bong-goggles/web/core/five-hundred-table.js','bong-goggles/web/core/five-hundred-table.css','bong-goggles/web/test/five-hundred-hand-pacing.mjs'}
+          def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
+          changed=set(git('diff','--name-only',base,'HEAD').splitlines());assert changed==allowed,changed
+          for p in ['bong-goggles/web/core/five-hundred-table.js','bong-goggles/web/core/five-hundred-table.css']:
+              assert git('rev-parse',base+':'+p)==git('rev-parse','origin/main:'+p),p
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'fh08-publication.zip';raw=p.read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='de4c8d21b16f3d5364615c38809ab0a6ee898ac0e29d0d471bbabe033bfda902'
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              for l in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=l.split(maxsplit=1);assert hashlib.sha256(z.read(n.removeprefix('./'))).hexdigest()==h
+              assert z.read('production-source.txt').decode().strip()==base
+              pathlib.Path('qualification/fh09-live/PRIOR-PACKAGE.sha256').write_bytes(z.read('package.sha256'))
+          pathlib.Path('qualification/fh09-live/SCOPE.json').write_text(json.dumps({'base':base,'source':git('rev-parse','HEAD'),'paths':sorted(changed),'priorPublicationRetained':True,'runtimePaths':['core/five-hundred-table.js','core/five-hundred-table.css']},indent=2)+'\n')
+          print('500 exact patch scope PASS')
+          PY
+          git diff --check c01ed4f10dfec642712593b3404ab1b39a58075b HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve existing Pages production configuration
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node scripts/fh08-pages.mjs prepare
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const p=JSON.parse(await readFile("../../qualification/fh08-live/pages-before.json"));assert.equal(p.previousDeployment,"b92d3be3-ec0b-4930-9815-0754a4f3b2be","canonical deployment changed; stop rather than overwrite unrelated publication");'
+          cp ../../qualification/fh08-live/{pages-before.json,previous-runtime.json} ../../qualification/fh09-live/
+      - name: Build exact release and compare package to prior production
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node --check core/five-hundred-table.js
+          node --check test/five-hundred-hand-pacing.mjs
+          npm run build | tee ../../qualification/fh09-live/build.log
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > ../../qualification/fh09-live/package.sha256
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('../../qualification/fh09-live')
+          def pins(p):return {n.removeprefix('./'):h for h,n in (l.split(maxsplit=1) for l in p.read_text().splitlines())}
+          a,b=pins(root/'PRIOR-PACKAGE.sha256'),pins(root/'package.sha256')
+          assert a.keys()==b.keys(),(set(a)-set(b),set(b)-set(a))
+          changes={p for p in a if a[p]!=b[p]};assert changes=={'core/five-hundred-table.js','core/five-hundred-table.css'},changes
+          (root/'PACKAGE-DIFF.json').write_text(json.dumps({p:{'previous':a[p],'current':b[p]} for p in sorted(changes)},indent=2)+'\n')
+          print('500 production package changed exactly two runtime files')
+          PY
+      - name: Qualify affected local hand visibility, timing and pass-and-play privacy
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node test/five-hundred-hand-pacing.mjs 2>&1 | tee ../../qualification/fh09-live/local.log
+      - name: Integrate only the qualified patch into current main
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --unshallow origin || git fetch origin
+          git fetch origin main
+          git switch -c fh-local-hand-pacing-main origin/main
+          git merge --no-ff --no-commit "$GITHUB_SHA"
+          git diff --cached --exit-code "$GITHUB_SHA" -- bong-goggles/web/core/five-hundred-table.js bong-goggles/web/core/five-hundred-table.css bong-goggles/web/test/five-hundred-hand-pacing.mjs .github/workflows/fh-local-hand-pacing.yml
+          python3 - <<'PY'
+          import subprocess
+          changed=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())
+          assert changed=={'.github/workflows/fh-local-hand-pacing.yml','bong-goggles/web/core/five-hundred-table.js','bong-goggles/web/core/five-hundred-table.css','bong-goggles/web/test/five-hundred-hand-pacing.mjs'},changed
+          PY
+          git commit -m '[skip ci] [CF-Pages-Skip] Merge qualified 500 local hand visibility and trick pacing patch'
+          git push origin HEAD:refs/heads/main
+          git rev-parse HEAD > qualification/fh09-live/integration-commit.txt
+          printf '%s\n' "$GITHUB_SHA" > qualification/fh09-live/production-source.txt
+          echo "FH08_DEPLOY_SHA=$GITHUB_SHA" >> "$GITHUB_ENV"
+      - name: Publish only the two-file qualified runtime change
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c ../../../qualification/fh09-live/package.sha256) >/dev/null
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 pages deploy ./dist --project-name=bonggoggles --branch=main --commit-hash="$FH08_DEPLOY_SHA" --commit-message="500 local hand visibility and trick pacing" | tee ../../qualification/fh09-live/deploy.log
+      - name: Verify canonical Pages publication and exact changed bytes
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          node scripts/fh08-pages.mjs verify
+          cp ../../qualification/fh08-live/pages-after.json ../../qualification/fh09-live/
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';
+          const root='../../qualification/fh09-live',pins=JSON.parse(await readFile(root+'/PACKAGE-DIFF.json')),result={};
+          for(const [p,pin] of Object.entries(pins)){const r=await fetch('https://bonggoggles.420integrated.org/'+p,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(30000)});assert.equal(r.status,200);const hash=createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex');assert.equal(hash,pin.current,p);result[p]=hash;}
+          await writeFile(root+'/PUBLIC-BYTES.json',JSON.stringify(result,null,2)+'\n');
+          JS
+      - name: Verify live desktop and mobile hand visibility and pacing
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          node test/five-hundred-hand-pacing.mjs --live 2>&1 | tee ../../qualification/fh09-live/live.log
+      - name: Seal qualification evidence
+        if: always()
+        run: |
+          mkdir -p qualification/fh09-live
+          cd qualification/fh09-live
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: fh-local-hand-pacing
+          path: qualification/fh09-live/
+          if-no-files-found: error
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+  archive:
+    needs: publication
+    if: always() && needs.publication.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh-local-pacing
+          sparse-checkout-cone-mode: true
+      - name: Permanently archive exact original evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.publication.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.publication.outputs.artifact_digest }}
+          RESULT: ${{ needs.publication.result }}
+        run: |
+          set -euo pipefail
+          dest="qualification/fh-local-pacing/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$dest/qualification.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          run=os.environ['GITHUB_RUN_ID'];p=pathlib.Path('qualification/fh-local-pacing/run-'+run)
+          raw=(p/'qualification.zip').read_bytes();digest=hashlib.sha256(raw).hexdigest();assert digest==os.environ['ARTIFACT_DIGEST'].removeprefix('sha256:')
+          with zipfile.ZipFile(p/'qualification.zip') as z:
+              assert z.testzip() is None
+              names=set(z.namelist());checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./');assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h;checks[n]=h
+              assert set(checks)==names-{'SHA256SUMS'}
+              if 'SOURCE-SHA' in names:assert z.read('SOURCE-SHA').decode().strip()==os.environ['GITHUB_SHA']
+              if 'RUN-ID' in names:assert z.read('RUN-ID').decode().strip()==run
+              if os.environ['RESULT']=='success':
+                  local=json.loads(z.read('LOCAL.json'));live=json.loads(z.read('LIVE.json'));pages=json.loads(z.read('pages-after.json'))
+                  for report in [local,live]:
+                      assert report['status']=='PASS' and len(report['scenarios'])==2 and report['passAndPlayPrivacy'] and not report['errors']
+                      assert all(x['minBotMs']>=500 and x['minHoldMs']>=1000 and x['visibleDuringBot']>0 and x['visibleDuringHold']>0 and not x['privacyViolations'] and not x['errors'] and x['backendRequests']==0 for x in report['scenarios'])
+                  assert pages['commit']==z.read('production-source.txt').decode().strip()
+                  (p/'LOCAL.json').write_bytes(z.read('LOCAL.json'))
+                  (p/'LIVE.json').write_bytes(z.read('LIVE.json'))
+              (p/'PROVENANCE.json').write_text(json.dumps({'run':int(run),'artifact':int(os.environ['ARTIFACT_ID']),'source':os.environ['GITHUB_SHA'],'result':os.environ['RESULT'],'sha256':digest,'bytes':len(raw),'gitBlob':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),'members':sorted(names),'checksums':checks},indent=2)+'\n')
+          print('FH08 archive checksums',len(checks),'result',os.environ['RESULT'])
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] 500 permanently archive scoped hand visibility and trick pacing evidence"
+          git push origin HEAD:implementation/fh-local-hand-pacing

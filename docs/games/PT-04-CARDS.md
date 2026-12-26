@@ -1,5 +1,5 @@
 # PT-04 — High Risk and Good Karma card engines
-Status: implemented; exact-source qualification and closeout pending.
+Status: QUALIFIED AND CLOSED (2026-12-25, effective on main merge) — PT-04 card engine and cross-engine recovery scope.
 
 ## Canonical source and scope
 All 64 effects are transcribed from the original user-supplied card specification tables used to produce the High Risk and Good Karma master artwork (2026-12-25). The canonical cards JSON pins each approved individual PNG by asset path and Git blob identity; JS and Go copies must be byte-identical. The original effect text is the rules authority where generated lettering differs. PT-03 board/economic definitions unchanged except state schema version 1→2. PT-03 snapshots had no release or deck state and are not silently migrated; no live PT-03 match was activated.
@@ -12,5 +12,24 @@ Fixed High Risk charges and asset-based penalties route to the central pot; the 
 
 Recovery validates full deck/held-card uniqueness and conservation, pending debt continuation, card-queue creditor/debtor/order/amount, and core snapshot shape. Authentication, private deck projection, server RNG and durable storage are future integration boundaries; state passed to the engine is authoritative, not an untrusted client snapshot. PT-02 public preview remains gated.
 
-## Acceptance
-Individual 64-card expected outcomes, exact artwork identities, seeded shuffle and deck conservation, release retention/use/transfer, movement destination chains, zero/insufficient funds, multiple opponents, debt recovery, replay and unauthorized action rejection, full-match actual effects, independent JS/Go state parity and restored state digests. Qualification pending.
+## Acceptance register
+
+| Requirement | Evidence | Result |
+|---|---|---|
+| Canonical 32 Good Karma and 32 High Risk effects | 64 individually exercised card fixtures, exact approved artwork blob pins | PASS |
+| Construction, shuffle, draw and cycling | Seeded JS/Go parity, conservation, rejection of card selection | PASS |
+| Retained release cards | Hold, use, transfer by trade, return or transfer on bankruptcy | PASS |
+| Movement chains | Destination purchase/auction, rent/debt, tax/debt and Harvest/Chill Zone | PASS |
+| Monetary penalties | Fixed, property-based and development-based penalties, central pot routing and opponent-payment exception | PASS |
+| Insufficient funds and continuation | Debt actor, ordered opponent payment queue, liquidation and bankruptcy | PASS |
+| Turn control | Additional turns, missed turns, doubles and Lockup interactions | PASS |
+| Recovery | Serialized state roundtrip digest parity and corrupt inventory rejection | PASS |
+| Core regression and complete matches | 2-, 4- and 6-seat games with actual card effects | PASS |
+| Independent Go parity | 1,945 accepted and 159 rejected command outcomes, full-state SHA-256 match | PASS |
+
+## Evidence and integration
+
+- [Qualification run #51878635809](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51878635809), exact qualified source `15b92af9390c9428fc21b4cf5449ee40b688d30c`, archive `82c0aa33edc4c3823e36a0a4e0f1a560ba24d177`. 12/12 JavaScript and 3/3 Go test groups, 123 scenarios, 64 individually exercised cards, 2,104 matching command outcomes and three complete matches. Match lengths: 320, 573 and 848 commands for 2, 4 and 6 seats.
+- [Permanent evidence](../../qualification/pt04/run-51878635809/), [parity summary](../../qualification/pt04/run-51878635809/PARITY.json). All 11 archived evidence members and all 10 source SHA-256 checksums independently recomputed and matched.
+- Canonical card data SHA-256 `22615610a472a94296eaf7d82450b382adc1625bccf8904c41ef83265a1e5123`; rule data SHA-256 `37a4aa754beffd6b72c8b93533324ad81d9647e564e55eba0a1fd0f00ad829c7`. Card data copies byte-identical; PT-03 board/economic data unchanged apart from schema version 2. No prior artwork, shell or build source modified.
+- [Exact integration receipt](../../qualification/pt04/INTEGRATION.json). Only dedicated engine qualification and bounded publication allocation verification executed; no full frontend build, browser rerun, unrelated service or deployment qualification. No public match activation or production randomness/storage/authentication claim.

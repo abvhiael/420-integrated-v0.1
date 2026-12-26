@@ -1,0 +1,35 @@
+{
+  "archive_run": 51877608911,
+  "qualified_sha": "1df55604fff130827d075d9ab3cce3d5caebd026",
+  "records": [
+    {
+      "artifact": 17882879287,
+      "job": 160382862894,
+      "member_count": 7,
+      "name": "original",
+      "package_sha256": {
+        "backend.tar.gz": "57bac487054d6569bfccc59960344244e11f318152b904888f3db0962f55d4fb",
+        "pages.tar.gz": "220d71c8fe60f59040f4d776ad2e89d170494793a57d6ec15f8bd463e5f52409"
+      },
+      "qualified_sha": "02db79b2dfb05beb4afdd35d46e417598146e123",
+      "run": 51875652965,
+      "sha256": "9cde2f397831549bc01b42c227c92a9c534b6421139033ba16a5a6f106e3ecc4",
+      "tests": 3
+    },
+    {
+      "artifact": 17884145780,
+      "job": 160383863470,
+      "member_count": 7,
+      "name": "corrective",
+      "package_sha256": {
+        "backend.tar.gz": "199a5f68092bd55f05f93231305df08007b786b7647810fedacbeaa144231fbe",
+        "pages.tar.gz": "8467d44d44e0fdc7f3a7daac82363ba0d62f3b27e6e7bab29b984297ecbf44bc"
+      },
+      "qualified_sha": "1df55604fff130827d075d9ab3cce3d5caebd026",
+      "run": 51875965440,
+      "sha256": "c939337cfdf0323fd249691f568aa5117c32ccf6ffd008d25a8153e4f5078462",
+      "tests": 5
+    }
+  ],
+  "scope": "Exact Node24 reproducible local deployment packages; original and final affected qualification retained; no live provider activation, external alert delivery or deployment claim."
+}

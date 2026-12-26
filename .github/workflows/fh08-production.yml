@@ -1,0 +1,193 @@
+name: FH-08 exact wallet-free release and canonical Pages publication
+on:
+  push:
+    branches: [implementation/fh-08-production]
+    paths: ['.github/workflows/fh08-production.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GOTOOLCHAIN: go1.26.12
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 8
+        with:
+          fetch-depth: 10
+      - name: Freeze FH-07 baseline, release diff and immutable evidence
+        run: |
+          set -euo pipefail
+          mkdir -p qualification/fh08-live
+          git rev-parse HEAD > qualification/fh08-live/SOURCE-SHA
+          printf '%s\n' "$GITHUB_RUN_ID" > qualification/fh08-live/RUN-ID
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess,zipfile
+          base='cb65a474cea800eb3450b374355c012d22cbb079'
+          root=pathlib.Path('qualification/fh08-live')
+          def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD')==git('rev-parse','3ff6add2f22cbf36b558d172993a4e7378b68576^{}') or git('rev-parse','HEAD^')=='3ff6add2f22cbf36b558d172993a4e7378b68576'
+          allowed={'.github/workflows/fh08-production.yml','cmd/bong-goggles-social/five_hundred_activation.go','cmd/bong-goggles-social/five_hundred_activation_test.go','cmd/bong-goggles-social/main.go','bong-goggles/web/core/classics.js','bong-goggles/web/core/games-ui.js','bong-goggles/web/core/five-hundred-table.js','bong-goggles/web/core/five-hundred-entry.js','bong-goggles/web/core/five-hundred-online.js','bong-goggles/web/scripts/qualify-web.mjs','bong-goggles/web/scripts/fh08-pages.mjs','bong-goggles/web/test/five-hundred-social.test.js','bong-goggles/web/test/five-hundred-foundation.test.js','bong-goggles/web/test/five-hundred-release.test.js','bong-goggles/web/test/five-hundred-fh08-live.mjs','docs/games/classics/FH-08-PRODUCTION.md'}
+          changed=set(git('diff','--name-only',base,'HEAD').splitlines());assert changed==allowed,changed
+          frozen=['packages/fivehundred','services/bong-goggles-account-social','bong-goggles/web/assets/games/500','bong-goggles/web/core/five-hundred-engine.js','bong-goggles/web/core/five-hundred-ai.js','bong-goggles/web/core/five-hundred-rules.json','bong-goggles/web/core/five-hundred-art.json','bong-goggles/web/core/five-hundred-art.js','qualification/fh07','go.mod','go.sum']
+          pins={p:git('rev-parse','HEAD:'+p) for p in frozen}
+          for p,h in pins.items():assert git('rev-parse',base+':'+p)==h,p
+          evidence=[]
+          for p in sorted(pathlib.Path('qualification/fh07').glob('run-*/*.zip')):
+              raw=p.read_bytes()
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  checks={}
+                  for line in z.read('SHA256SUMS').decode().splitlines():
+                      h,n=line.split(maxsplit=1);n=n.removeprefix('./');assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h;checks[n]=h
+                  assert set(checks)==set(z.namelist())-{'SHA256SUMS'}
+                  evidence.append({'path':str(p),'sha256':hashlib.sha256(raw).hexdigest(),'checksums':len(checks)})
+          assert len(evidence)==9 and sum(x['checksums'] for x in evidence)==40
+          (root/'RELEASE.json').write_text(json.dumps({'frozen':base,'candidate':git('rev-parse','HEAD'),'pins':pins,'changed':sorted(changed),'retained':evidence,'localOnly':True,'authenticatedActivation':False},indent=2)+'\n')
+          (root/'SOURCE-CHECKSUMS').write_text(''.join(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()+'  '+p+'\n' for p in sorted(changed)))
+          print('FH08 FREEZE PASS nine archives, 40 checksums, exact source and unchanged canonical engine, AI, artwork and backend rules')
+          PY
+          git diff --check cb65a474cea800eb3450b374355c012d22cbb079 HEAD
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify affected backend activation and build
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.26.12
+          go test ./cmd/bong-goggles-social -run '^Test(FH05ActivationFailClosed|FH08ReleaseAuthorization)$' -count=1 -v | tee qualification/fh08-live/backend.log
+          bash cmd/bong-goggles-social/build.sh "$RUNNER_TEMP/fh08-social"
+          go version -m "$RUNNER_TEMP/fh08-social" > qualification/fh08-live/backend-build.txt
+      - name: Inspect actual production Pages configuration and rollback target
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/fh08-pages.mjs prepare
+      - name: Affected frontend release tests and exact publication package
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node --test test/five-hundred-foundation.test.js test/five-hundred-social.test.js test/five-hundred-release.test.js | tee ../../qualification/fh08-live/frontend.log
+          node --check test/five-hundred-fh08-live.mjs
+          npm run build | tee ../../qualification/fh08-live/build.log
+          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const prior=JSON.parse(await readFile("../../qualification/fh08-live/previous-runtime.json")),next=JSON.parse(await readFile("dist/runtime-config.json"));assert.deepEqual(next,prior,"Production runtime configuration must remain unchanged");'
+          node --input-type=module -e 'import {verifyPublishedFiveHundredArt} from "./scripts/five-hundred-art-publish.mjs";import {writeFile} from "node:fs/promises";const r=await verifyPublishedFiveHundredArt(".","dist");if(r.count!==127||r.total!==12962888)throw Error("artwork inventory");await writeFile("../../qualification/fh08-live/ARTWORK.json",JSON.stringify(r,null,2));'
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > ../../qualification/fh08-live/package.sha256
+      - name: Merge exact qualified release into main, preserve newer unrelated work
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          main="$(git rev-parse origin/main)"
+          git switch -c fh08-local-production "$main"
+          git merge --no-ff --no-commit "$GITHUB_SHA"
+          git diff --cached --exit-code "$GITHUB_SHA" -- bong-goggles/web cmd/bong-goggles-social services/bong-goggles-account-social packages/fivehundred go.mod go.sum
+          git commit -m '[skip ci] [CF-Pages-Skip] Merge qualified FH-08 wallet-free local publication; authenticated operational qualification remains open'
+          git push origin HEAD:refs/heads/main
+          git rev-parse HEAD > qualification/fh08-live/production-source.txt
+          echo "FH08_DEPLOY_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Publish exact wallet-free local package to Cloudflare Pages
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c ../../../qualification/fh08-live/package.sha256) >/dev/null
+          CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
+          CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
+          export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 pages deploy ./dist --project-name=bonggoggles --branch=main --commit-hash="$FH08_DEPLOY_SHA" --commit-message="FH-08 qualified wallet-free Canadian 500 publication" | tee ../../qualification/fh08-live/deploy.log
+      - name: Confirm actual canonical production deployment and rollback target
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            if node scripts/fh08-pages.mjs verify; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - name: Live public artwork, exact runtime, wallet-free gameplay and online fail-closed
+        working-directory: bong-goggles/web
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node test/five-hundred-fh08-live.mjs | tee ../../qualification/fh08-live/public.log
+      - name: Seal original release evidence
+        if: always()
+        run: |
+          mkdir -p qualification/fh08-live
+          cd qualification/fh08-live
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: fh08-production-publication
+          path: qualification/fh08-live/
+          if-no-files-found: error
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+  archive:
+    needs: publication
+    if: always() && needs.publication.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qualification/fh08
+          sparse-checkout-cone-mode: true
+      - name: Permanently archive exact original evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.publication.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.publication.outputs.artifact_digest }}
+          RESULT: ${{ needs.publication.result }}
+        run: |
+          set -euo pipefail
+          dest="qualification/fh08/run-$GITHUB_RUN_ID"
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$dest/qualification.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          run=os.environ['GITHUB_RUN_ID'];p=pathlib.Path('qualification/fh08/run-'+run)
+          raw=(p/'qualification.zip').read_bytes();digest=hashlib.sha256(raw).hexdigest();assert digest==os.environ['ARTIFACT_DIGEST'].removeprefix('sha256:')
+          with zipfile.ZipFile(p/'qualification.zip') as z:
+              assert z.testzip() is None
+              names=set(z.namelist());checks={}
+              for line in z.read('SHA256SUMS').decode().splitlines():
+                  h,n=line.split(maxsplit=1);n=n.removeprefix('./');assert n not in checks and hashlib.sha256(z.read(n)).hexdigest()==h;checks[n]=h
+              assert set(checks)==names-{'SHA256SUMS'}
+              if 'SOURCE-SHA' in names:assert z.read('SOURCE-SHA').decode().strip()==os.environ['GITHUB_SHA']
+              if 'RUN-ID' in names:assert z.read('RUN-ID').decode().strip()==run
+              if os.environ['RESULT']=='success':
+                  pub=json.loads(z.read('PUBLIC.json'));pages=json.loads(z.read('pages-after.json'))
+                  assert pub['status']=='PASS' and len(pub['assets'])==127 and len(pub['runtime'])==16 and len(pub['scenarios'])==2 and pub['onlineFailClosed'] and not pub['errors']
+                  assert pages['commit']==z.read('production-source.txt').decode().strip()
+                  (p/'PUBLIC.json').write_bytes(z.read('PUBLIC.json'))
+              (p/'PROVENANCE.json').write_text(json.dumps({'run':int(run),'artifact':int(os.environ['ARTIFACT_ID']),'source':os.environ['GITHUB_SHA'],'result':os.environ['RESULT'],'sha256':digest,'bytes':len(raw),'gitBlob':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),'members':sorted(names),'checksums':checks},indent=2)+'\n')
+          print('FH08 archive checksums',len(checks),'result',os.environ['RESULT'])
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] FH-08 permanently archive exact production publication evidence"
+          git push origin HEAD:implementation/fh-08-production

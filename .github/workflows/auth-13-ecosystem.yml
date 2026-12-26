@@ -19,14 +19,20 @@ concurrency:
   group: auth-13-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  grow-r03-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/grow-r03-identity-security'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/420grow-r03-closeout-scope.yml
   grow-r02-scope:
-    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/grow-r02-authority-isolation'
+    needs: [grow-r03-scope]
+    if: always() && !cancelled() && (needs.grow-r03-scope.result == 'skipped' || (needs.grow-r03-scope.result == 'success' && needs.grow-r03-scope.outputs.isolated != 'true')) && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/grow-r02-authority-isolation'))
     permissions:
       contents: read
     uses: ./.github/workflows/420grow-r02-closeout-scope.yml
   confidential-gateway:
-    if: always() && !cancelled() && (needs.grow-r02-scope.result == 'skipped' || (needs.grow-r02-scope.result == 'success' && needs.grow-r02-scope.outputs.isolated != 'true')) && ((true))
-    needs: [grow-r02-scope]
+    if: always() && !cancelled() && (needs.grow-r03-scope.result == 'skipped' || (needs.grow-r03-scope.result == 'success' && needs.grow-r03-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.grow-r02-scope.result == 'skipped' || (needs.grow-r02-scope.result == 'success' && needs.grow-r02-scope.outputs.isolated != 'true')) && ((true)))
+    needs: [grow-r02-scope, grow-r03-scope]
     runs-on: ubuntu-latest
     timeout-minutes: 14
     services:
@@ -74,8 +80,8 @@ jobs:
             exit 1
           fi
   app-browser:
-    if: always() && !cancelled() && (needs.grow-r02-scope.result == 'skipped' || (needs.grow-r02-scope.result == 'success' && needs.grow-r02-scope.outputs.isolated != 'true')) && ((true))
-    needs: [grow-r02-scope]
+    if: always() && !cancelled() && (needs.grow-r03-scope.result == 'skipped' || (needs.grow-r03-scope.result == 'success' && needs.grow-r03-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.grow-r02-scope.result == 'skipped' || (needs.grow-r02-scope.result == 'success' && needs.grow-r02-scope.outputs.isolated != 'true')) && ((true)))
+    needs: [grow-r02-scope, grow-r03-scope]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

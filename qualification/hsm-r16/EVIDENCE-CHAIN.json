@@ -1,0 +1,871 @@
+[
+  {
+    "evidence": {
+      "baseline_sha": "98ac0609a7e8a5968e36235c03f5b8481fcfd45f",
+      "baseline_tree": "686a192e6a526823af39bb0ff681f3ba054896c6",
+      "disposition": "Historical metadata and source inventory verified; no release credit from unavailable original bytes.",
+      "historical_artifact_count": 10,
+      "historical_bytes_verified": false,
+      "historical_record_blob": "f7a85c17cad1ed7ea881b7ab982ebc743befc022",
+      "historical_sha": "2648c0b6df52a375c2d6bdbd2839cdbc607ff113",
+      "historical_tree": "f8368ce6462db0449256c34e65a5a57407f44b78",
+      "historical_workflow_records": 34,
+      "inventory_dispositions": {
+        "ADDED_REVIEW_REQUIRED": 11,
+        "CHANGED_REVIEW_REQUIRED": 28,
+        "UNCHANGED_BLOB": 84
+      },
+      "inventory_entries": 123
+    },
+    "id": "HSM-R01",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 2,
+      "layouts": [
+        "corrective",
+        "original",
+        "shared-consumer/bnb",
+        "shared-consumer/commerce",
+        "shared-consumer/focused",
+        "shared-consumer/security"
+      ],
+      "manifest_count": 7,
+      "milestone": "HSM-R02",
+      "verified_checksums": 45,
+      "zip_digests": [
+        "022ccd3434f1449297eb82ff2461fcc13983364130a5d39c39508ec54b43359c",
+        "397f9dc24623f839175b29c153522e3aae88eaee79a74411aff42f7fdf0bd500",
+        "4abbef9ac4ca1eba92c7ab63a020bce2d39327b2db05cdc4d6e2df672f696f4b",
+        "9a68d25020cd0b69fdf4e45bbe6a1640b414e12bebfe1601481e9d52d5b133fb",
+        "f8e0dd6720209f079fda74574f781f9a244674ddcc1d43fcdb665ea652e59e39"
+      ],
+      "zip_files": 5,
+      "zip_inventory": [
+        {
+          "artifact": 17779758211,
+          "head_sha": "26611f10778f0ecf087786e73a9d3ec0271afb4b",
+          "members": 2,
+          "path": "qualification/hsm-r02/corrective/original.zip",
+          "run": 51616600785,
+          "sha256": "9a68d25020cd0b69fdf4e45bbe6a1640b414e12bebfe1601481e9d52d5b133fb"
+        },
+        {
+          "artifact": 17780089885,
+          "head_sha": "ae17a6f6425c6fbf42a9e74dbed6b7756efbc441",
+          "members": 2,
+          "path": "qualification/hsm-r02/original/original.zip",
+          "run": 51616227857,
+          "sha256": "022ccd3434f1449297eb82ff2461fcc13983364130a5d39c39508ec54b43359c"
+        },
+        {
+          "artifact": 17782452367,
+          "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+          "members": 513,
+          "path": "qualification/hsm-r02/shared-consumer/bnb/original.zip",
+          "run": 51620334278,
+          "sha256": "f8e0dd6720209f079fda74574f781f9a244674ddcc1d43fcdb665ea652e59e39"
+        },
+        {
+          "artifact": 17782272929,
+          "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+          "members": 3,
+          "path": "qualification/hsm-r02/shared-consumer/focused/original.zip",
+          "run": 51620321824,
+          "sha256": "4abbef9ac4ca1eba92c7ab63a020bce2d39327b2db05cdc4d6e2df672f696f4b"
+        },
+        {
+          "artifact": 17782582240,
+          "head_sha": "d802a685bce98616fde7d8b1a8b75593dc1fac43",
+          "members": 5,
+          "path": "qualification/hsm-r02/shared-consumer/security/original.zip",
+          "run": 51620334296,
+          "sha256": "397f9dc24623f839175b29c153522e3aae88eaee79a74411aff42f7fdf0bd500"
+        }
+      ]
+    },
+    "id": "HSM-R02",
+    "qualified_sha": "26611f10778f0ecf087786e73a9d3ec0271afb4b",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 3,
+      "layouts": [],
+      "manifest_count": 4,
+      "milestone": "HSM-R03",
+      "verified_checksums": 31,
+      "zip_digests": [
+        "bdd6645a62e48521c1066aac5504ff10690e8c70de8cccebee90cfa9012860f2",
+        "e4427f14a302375409c27dbe9e744c5e43070b4bedd260a1a0d34e83c16cd041",
+        "e7844e2f3b0388f77ccb88ad3a34d9aa0c73b21b5983a60d31102d630d85ad13"
+      ],
+      "zip_files": 3,
+      "zip_inventory": [
+        {
+          "artifact": 17785520641,
+          "head_sha": "dc6e79e4a157cb0c27caade68ca92c5bd36bea69",
+          "members": 4,
+          "path": "qualification/hsm-r03/hardening/original.zip",
+          "run": 51627560975,
+          "sha256": "bdd6645a62e48521c1066aac5504ff10690e8c70de8cccebee90cfa9012860f2"
+        },
+        {
+          "artifact": 17786195617,
+          "head_sha": "893416b07967e30b90e1c33d82ffd8d398c7a0be",
+          "members": 3,
+          "path": "qualification/hsm-r03/hardening-fuzz/original.zip",
+          "run": 51628210238,
+          "sha256": "e7844e2f3b0388f77ccb88ad3a34d9aa0c73b21b5983a60d31102d630d85ad13"
+        },
+        {
+          "artifact": 17784952749,
+          "head_sha": "f04c37a7f1f52ee0a12495325470599a4c57028d",
+          "members": 2,
+          "path": "qualification/hsm-r03/market/original.zip",
+          "run": 51626782979,
+          "sha256": "e4427f14a302375409c27dbe9e744c5e43070b4bedd260a1a0d34e83c16cd041"
+        }
+      ]
+    },
+    "id": "HSM-R03",
+    "qualified_sha": "f04c37a7f1f52ee0a12495325470599a4c57028d",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 7,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R04",
+      "verified_checksums": 103,
+      "zip_digests": [
+        "0da10f66bc3f050ef1f65935901f11891981aa5208e8b5821145ee5168139b22",
+        "15974e79a8a1e3992f367084e09757a08d26cdd3f6b415dc95210646e95a580d",
+        "244ac68b1e631ed40996cd27318c5f92b371a8cb3e2976f9d52f8679650c0626",
+        "29a3d03a984b755acda765a73cdb2e050cf1c0de86e727e44b56829162f077ff",
+        "d2cbe6848c5f98deb361367228259f40411149934e112fb96dd7b4ddb8ce5313",
+        "de288aa025631956c5490dcc88a95275cf119a7616faa349069bd538623dbeb5",
+        "e525feded854f5eddf2902b1805e2e6221558c4937e130748314e39a0f83895e",
+        "eb17088d762dddee716fbe3149a84a80af6b32073f2ebe0b99411869e1e8c52c",
+        "fb5a3671f2a998f170d971902e7bec5e093ad47e42c4fdcea53ab0581db3ba7c"
+      ],
+      "zip_files": 9,
+      "zip_inventory": [
+        {
+          "artifact": 17797748424,
+          "head_sha": "339a261c0b754393624ea2d09eaeffe216b7d0da",
+          "members": 5,
+          "path": "qualification/hsm-r04/commerce-corrective/original.zip",
+          "run": 51660021529,
+          "sha256": "de288aa025631956c5490dcc88a95275cf119a7616faa349069bd538623dbeb5"
+        },
+        {
+          "artifact": 17796419362,
+          "head_sha": "c632e6600926064561e7894909ed6806c52c5e15",
+          "members": 2,
+          "path": "qualification/hsm-r04/commerce-original/original.zip",
+          "run": 51658722413,
+          "sha256": "29a3d03a984b755acda765a73cdb2e050cf1c0de86e727e44b56829162f077ff"
+        },
+        {
+          "artifact": 17800151067,
+          "head_sha": "0c140871e90b34109c8d1273a5f2a14a1bf33b7a",
+          "members": 6,
+          "path": "qualification/hsm-r04/commerce-security/original.zip",
+          "run": 51662887842,
+          "sha256": "d2cbe6848c5f98deb361367228259f40411149934e112fb96dd7b4ddb8ce5313"
+        },
+        {
+          "artifact": 17797527210,
+          "head_sha": "c632e6600926064561e7894909ed6806c52c5e15",
+          "members": 2,
+          "path": "qualification/hsm-r04/contract/original.zip",
+          "run": 51658722413,
+          "sha256": "eb17088d762dddee716fbe3149a84a80af6b32073f2ebe0b99411869e1e8c52c"
+        },
+        {
+          "artifact": 17797674304,
+          "head_sha": "339a261c0b754393624ea2d09eaeffe216b7d0da",
+          "members": 4,
+          "path": "qualification/hsm-r04/hardening-original/original.zip",
+          "run": 51660021529,
+          "sha256": "fb5a3671f2a998f170d971902e7bec5e093ad47e42c4fdcea53ab0581db3ba7c"
+        },
+        {
+          "artifact": 17800746091,
+          "head_sha": "2ca78e0a2dee0eaa14be49532b3be7dce1f5500a",
+          "members": 3,
+          "path": "qualification/hsm-r04/pr-closeout/policy-consumer-corrective/original.zip",
+          "run": 51665065651,
+          "sha256": "e525feded854f5eddf2902b1805e2e6221558c4937e130748314e39a0f83895e"
+        },
+        {
+          "artifact": 17799818052,
+          "head_sha": "a99171b42bafd2b00aedead3932b1664d6c6d5ad",
+          "members": 4,
+          "path": "qualification/hsm-r04/pr-closeout/swap-binding/original.zip",
+          "run": 51664392443,
+          "sha256": "244ac68b1e631ed40996cd27318c5f92b371a8cb3e2976f9d52f8679650c0626"
+        },
+        {
+          "artifact": 17800135552,
+          "head_sha": "f824d00a34efda7139e87a9d6dc6658c05968463",
+          "members": 5,
+          "path": "qualification/hsm-r04/security-review/original.zip",
+          "run": 51662342506,
+          "sha256": "15974e79a8a1e3992f367084e09757a08d26cdd3f6b415dc95210646e95a580d"
+        },
+        {
+          "artifact": 17800340556,
+          "head_sha": "ca1f05e9f7f57aa3c5b8b635225f4ac0705816c1",
+          "members": 19,
+          "path": "qualification/hsm-r04/v4-local/original.zip",
+          "run": 51662489519,
+          "sha256": "0da10f66bc3f050ef1f65935901f11891981aa5208e8b5821145ee5168139b22"
+        }
+      ]
+    },
+    "id": "HSM-R04",
+    "qualified_sha": "c632e6600926064561e7894909ed6806c52c5e15",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 5,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R05",
+      "verified_checksums": 70,
+      "zip_digests": [
+        "02b150baf859ff0480a1746997dac3fa5409a3f7d49a83651f17c59648d28a5e",
+        "12ce6e3883fc68b70529d95e2eb91946b8f32394728701ab28fdc42b0ba7bc51",
+        "2f03e9973b1ad16ea088358db09980d1c6fcb535b4648047d9a95698ba94e248",
+        "32e1c85392a68ad3ef07570d7b2cdf7aede2dbc42efa9990e38c8e2e1630f2ce",
+        "36a25b16e73682354b1e6a6c3c1e256202e718179a993b51c932196a3803d131",
+        "5099b7e2174db4610bf22c29d3985b119f923cb90ceb2505dc14b3586a90f14e",
+        "76ec9c23b344b0544e631b7aa57e82dfd9013142262473b187722315c11243ce",
+        "89cb56937227e5f0ac00d83993c5152762e5a9dd8b7de9397189020ed662de56",
+        "965ce50dc83cd169b8e60a254dfb4a227cdf3b049c58c1cfde094dea5852813f",
+        "97d382dfe9edf700ac6fba665d53b7a926cdd673d5533bc3bdb907ff9a963602",
+        "d15b531e262684515a9c60334ab037cb80dafb4ca3c642c6b186c51ca55ca34e"
+      ],
+      "zip_files": 11,
+      "zip_inventory": [
+        {
+          "artifact": 17802415676,
+          "head_sha": "7fc4ab16cdacda230815ddc71e49de0bc61a6559",
+          "members": 2,
+          "path": "qualification/hsm-r05/51669117318/refund-contract-abi/original.zip",
+          "run": 51669117318,
+          "sha256": "97d382dfe9edf700ac6fba665d53b7a926cdd673d5533bc3bdb907ff9a963602"
+        },
+        {
+          "artifact": 17801553198,
+          "head_sha": "7fc4ab16cdacda230815ddc71e49de0bc61a6559",
+          "members": 2,
+          "path": "qualification/hsm-r05/51669117318/refund-service/original.zip",
+          "run": 51669117318,
+          "sha256": "5099b7e2174db4610bf22c29d3985b119f923cb90ceb2505dc14b3586a90f14e"
+        },
+        {
+          "artifact": 17802121317,
+          "head_sha": "7fc4ab16cdacda230815ddc71e49de0bc61a6559",
+          "members": 2,
+          "path": "qualification/hsm-r05/51669117318/refund-wallet-browser/original.zip",
+          "run": 51669117318,
+          "sha256": "2f03e9973b1ad16ea088358db09980d1c6fcb535b4648047d9a95698ba94e248"
+        },
+        {
+          "artifact": 17811238782,
+          "head_sha": "17a1b0c90b76400770b9f1cc79a703377decc593",
+          "members": 2,
+          "path": "qualification/hsm-r05/51693745060/refund-contract-abi/original.zip",
+          "run": 51693745060,
+          "sha256": "76ec9c23b344b0544e631b7aa57e82dfd9013142262473b187722315c11243ce"
+        },
+        {
+          "artifact": 17812640321,
+          "head_sha": "17a1b0c90b76400770b9f1cc79a703377decc593",
+          "members": 2,
+          "path": "qualification/hsm-r05/51693745060/refund-service/original.zip",
+          "run": 51693745060,
+          "sha256": "02b150baf859ff0480a1746997dac3fa5409a3f7d49a83651f17c59648d28a5e"
+        },
+        {
+          "artifact": 17812635295,
+          "head_sha": "17a1b0c90b76400770b9f1cc79a703377decc593",
+          "members": 2,
+          "path": "qualification/hsm-r05/51693745060/refund-wallet-browser/original.zip",
+          "run": 51693745060,
+          "sha256": "32e1c85392a68ad3ef07570d7b2cdf7aede2dbc42efa9990e38c8e2e1630f2ce"
+        },
+        {
+          "artifact": 17812008433,
+          "head_sha": "1a181c4682e612e66ae0023909320f545ddaab35",
+          "members": 4,
+          "path": "qualification/hsm-r05/51695736931/refund-abi-corrective/original.zip",
+          "run": 51695736931,
+          "sha256": "d15b531e262684515a9c60334ab037cb80dafb4ca3c642c6b186c51ca55ca34e"
+        },
+        {
+          "artifact": 17813355774,
+          "head_sha": "1a181c4682e612e66ae0023909320f545ddaab35",
+          "members": 2,
+          "path": "qualification/hsm-r05/51695736931/refund-wallet-browser/original.zip",
+          "run": 51695736931,
+          "sha256": "89cb56937227e5f0ac00d83993c5152762e5a9dd8b7de9397189020ed662de56"
+        },
+        {
+          "artifact": 17813003034,
+          "head_sha": "1a181c4682e612e66ae0023909320f545ddaab35",
+          "members": 4,
+          "path": "qualification/hsm-r05/51695736931/refund-web-dependency-security/original.zip",
+          "run": 51695736931,
+          "sha256": "965ce50dc83cd169b8e60a254dfb4a227cdf3b049c58c1cfde094dea5852813f"
+        },
+        {
+          "artifact": 17813298943,
+          "head_sha": "2d83bea87b8e18cc0a5b9422bb33e12aa97b036f",
+          "members": 8,
+          "path": "qualification/hsm-r05/51696662967/dependency-corrective/original.zip",
+          "run": 51696662967,
+          "sha256": "36a25b16e73682354b1e6a6c3c1e256202e718179a993b51c932196a3803d131"
+        },
+        {
+          "artifact": 17813182410,
+          "head_sha": "4020840e60bc2ddc513df87b9bcc406d76837c41",
+          "members": 6,
+          "path": "qualification/hsm-r05/51697133011/affected-consumers/original.zip",
+          "run": 51697133011,
+          "sha256": "12ce6e3883fc68b70529d95e2eb91946b8f32394728701ab28fdc42b0ba7bc51"
+        }
+      ]
+    },
+    "id": "HSM-R05",
+    "qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 4,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R06",
+      "verified_checksums": 16,
+      "zip_digests": [
+        "2499638d0b353b7e8c988bc325fa6b83a02d618bb537df73c18cfac11d222833",
+        "277a0683779e4343417ef4aa896371db5fd6630233415c7bf9e29737a4f970f8",
+        "3fe814d1bfd1912225d5bae429536be18b39f0cea7686b288e88f23e9e655828",
+        "798ddfe910e1328295761ce81b4ccaf36eaad30d4166b8f8039df84569972b0d"
+      ],
+      "zip_files": 4,
+      "zip_inventory": [
+        {
+          "artifact": 17826618110,
+          "head_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+          "members": 5,
+          "path": "qualification/hsm-r06/backend-sdk/original.zip",
+          "run": 51730900850,
+          "sha256": "3fe814d1bfd1912225d5bae429536be18b39f0cea7686b288e88f23e9e655828"
+        },
+        {
+          "artifact": 17826804231,
+          "head_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+          "members": 2,
+          "path": "qualification/hsm-r06/contract-composition/original.zip",
+          "run": 51730900850,
+          "sha256": "277a0683779e4343417ef4aa896371db5fd6630233415c7bf9e29737a4f970f8"
+        },
+        {
+          "artifact": 17826738393,
+          "head_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+          "members": 8,
+          "path": "qualification/hsm-r06/scoped-security/original.zip",
+          "run": 51730900850,
+          "sha256": "798ddfe910e1328295761ce81b4ccaf36eaad30d4166b8f8039df84569972b0d"
+        },
+        {
+          "artifact": 17826889605,
+          "head_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+          "members": 2,
+          "path": "qualification/hsm-r06/wallet-chromium/original.zip",
+          "run": 51730900850,
+          "sha256": "2499638d0b353b7e8c988bc325fa6b83a02d618bb537df73c18cfac11d222833"
+        }
+      ]
+    },
+    "id": "HSM-R06",
+    "qualified_sha": "38c746ac5ff393df03b4be52eb980157dbb335be",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 4,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R07",
+      "verified_checksums": 29,
+      "zip_digests": [
+        "3504fb8d9a8b47bc1aa1377232f5b7d807b49db5f1874a88ff5acc22b9e81e81",
+        "493b2b669788f62809c18f6325ac34cd5395744c6980faadec6f85fccbcfc4fa",
+        "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e",
+        "7289f7ab6a9617355a44d3c3ecf52b75b390582f1a6f08cb50a45be85819845f",
+        "779db8f62c355d9ef74f2e21c5deab9210deae8158a98d6717ec59f6d1fa7e84"
+      ],
+      "zip_files": 5,
+      "zip_inventory": [
+        {
+          "artifact": 17836820224,
+          "head_sha": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+          "members": 2,
+          "path": "qualification/hsm-r07/contract/original.zip",
+          "run": 51754438935,
+          "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e"
+        },
+        {
+          "artifact": 17836329313,
+          "head_sha": "f61b770b7727df0edd52ae1ceb5e348f465fbe3e",
+          "members": 6,
+          "path": "qualification/hsm-r07/corrective/original.zip",
+          "run": 51755130212,
+          "sha256": "3504fb8d9a8b47bc1aa1377232f5b7d807b49db5f1874a88ff5acc22b9e81e81"
+        },
+        {
+          "artifact": 17836253468,
+          "head_sha": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+          "members": 3,
+          "path": "qualification/hsm-r07/original-storefront/original.zip",
+          "run": 51754438935,
+          "sha256": "779db8f62c355d9ef74f2e21c5deab9210deae8158a98d6717ec59f6d1fa7e84"
+        },
+        {
+          "artifact": 17836790840,
+          "head_sha": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+          "members": 3,
+          "path": "qualification/hsm-r07/security/original.zip",
+          "run": 51754438935,
+          "sha256": "493b2b669788f62809c18f6325ac34cd5395744c6980faadec6f85fccbcfc4fa"
+        },
+        {
+          "artifact": 17835928715,
+          "head_sha": "38bfac30e53707ee34808cd80fae1c2d27ee99f7",
+          "members": 7,
+          "path": "qualification/hsm-r07/v4/original.zip",
+          "run": 51755320597,
+          "sha256": "7289f7ab6a9617355a44d3c3ecf52b75b390582f1a6f08cb50a45be85819845f"
+        }
+      ]
+    },
+    "id": "HSM-R07",
+    "qualified_sha": "38bfac30e53707ee34808cd80fae1c2d27ee99f7",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 4,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R08",
+      "verified_checksums": 17,
+      "zip_digests": [
+        "47f8fd4c5aa5791981bb4aca7ba1638a0d7179cc5ab8a0fd62144843806dad63",
+        "81421d11887379240695eaae9eea326bff3784eae6007363c2323ed67dbbf8bc",
+        "8f097c3cd6e1f9787904b2a30db0cb48bbbdb3224600ad2bad54d862f7b03f31",
+        "978fc93d8c7270dc6a9c139475c0dd178fdeee038673809144d2f614d8cdbe76"
+      ],
+      "zip_files": 4,
+      "zip_inventory": [
+        {
+          "artifact": 17860912394,
+          "head_sha": "6632e82bd7467e6d825078dd0b63a19fd3af0e0d",
+          "members": 2,
+          "path": "qualification/hsm-r08/abi/original.zip",
+          "run": 51816987570,
+          "sha256": "978fc93d8c7270dc6a9c139475c0dd178fdeee038673809144d2f614d8cdbe76"
+        },
+        {
+          "artifact": 17860559124,
+          "head_sha": "6632e82bd7467e6d825078dd0b63a19fd3af0e0d",
+          "members": 3,
+          "path": "qualification/hsm-r08/browser/original.zip",
+          "run": 51816987570,
+          "sha256": "47f8fd4c5aa5791981bb4aca7ba1638a0d7179cc5ab8a0fd62144843806dad63"
+        },
+        {
+          "artifact": 17860626648,
+          "head_sha": "6632e82bd7467e6d825078dd0b63a19fd3af0e0d",
+          "members": 3,
+          "path": "qualification/hsm-r08/security/original.zip",
+          "run": 51816987570,
+          "sha256": "81421d11887379240695eaae9eea326bff3784eae6007363c2323ed67dbbf8bc"
+        },
+        {
+          "artifact": 17860513987,
+          "head_sha": "6632e82bd7467e6d825078dd0b63a19fd3af0e0d",
+          "members": 3,
+          "path": "qualification/hsm-r08/service/original.zip",
+          "run": 51816987570,
+          "sha256": "8f097c3cd6e1f9787904b2a30db0cb48bbbdb3224600ad2bad54d862f7b03f31"
+        }
+      ]
+    },
+    "id": "HSM-R08",
+    "qualified_sha": "6632e82bd7467e6d825078dd0b63a19fd3af0e0d",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 4,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R09",
+      "verified_checksums": 17,
+      "zip_digests": [
+        "2474f6cfe05405ff3d1b97f373514d28ada943dc26e9aa68c7b002755a289d43",
+        "27d1ccb7849be71a36ee51f76984fd6ae2e0f3d1052351daefe612fbb711e2cb",
+        "90071dafd6f4dd13d108b560c73c38761d686b4e171e894684ac792597ffbbc8",
+        "fe616629d84b78715b44f87578aa537d92f6f8327bbd70c5b25bbc47c3bc5014"
+      ],
+      "zip_files": 4,
+      "zip_inventory": [
+        {
+          "artifact": 17861493539,
+          "head_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+          "members": 2,
+          "path": "qualification/hsm-r09/abi/original.zip",
+          "run": 51820107462,
+          "sha256": "2474f6cfe05405ff3d1b97f373514d28ada943dc26e9aa68c7b002755a289d43"
+        },
+        {
+          "artifact": 17862620829,
+          "head_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+          "members": 3,
+          "path": "qualification/hsm-r09/browser/original.zip",
+          "run": 51820107462,
+          "sha256": "90071dafd6f4dd13d108b560c73c38761d686b4e171e894684ac792597ffbbc8"
+        },
+        {
+          "artifact": 17861788488,
+          "head_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+          "members": 3,
+          "path": "qualification/hsm-r09/security/original.zip",
+          "run": 51820107462,
+          "sha256": "fe616629d84b78715b44f87578aa537d92f6f8327bbd70c5b25bbc47c3bc5014"
+        },
+        {
+          "artifact": 17862431228,
+          "head_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+          "members": 3,
+          "path": "qualification/hsm-r09/service/original.zip",
+          "run": 51820107462,
+          "sha256": "27d1ccb7849be71a36ee51f76984fd6ae2e0f3d1052351daefe612fbb711e2cb"
+        }
+      ]
+    },
+    "id": "HSM-R09",
+    "qualified_sha": "b37feb0993ba65520370c40841ee1dc8619c2a1e",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 4,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R10",
+      "verified_checksums": 23,
+      "zip_digests": [
+        "04312903b40f62cb40d572bede27fd8820c11e1cd4a02689e93a87727b3b4f36",
+        "4587603ad3f4a79fd6d762b5ec2f89965be3e5ec496db88ddba9fe48cce89dcd",
+        "62aaba1904a3aea417b6374f25fb513278d9b05efff50e899e1ffcb54a2545fc",
+        "cb2295fb8218630eb2fbec52fd232ca7848e9ac5003ab4d4e9253cc279df80fe",
+        "dfbf7801e66c8dff1c17c18a7217309a84bcd83b4f51b3cb6de3c69a7a75ffef"
+      ],
+      "zip_files": 5,
+      "zip_inventory": [
+        {
+          "artifact": 17866500251,
+          "head_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+          "members": 2,
+          "path": "qualification/hsm-r10/abi/original.zip",
+          "run": 51830359558,
+          "sha256": "04312903b40f62cb40d572bede27fd8820c11e1cd4a02689e93a87727b3b4f36"
+        },
+        {
+          "artifact": 17873010939,
+          "head_sha": "302a18713da7c94042a7382e28e45055e9bfb46e",
+          "members": 3,
+          "path": "qualification/hsm-r10/browser-corrective/original.zip",
+          "run": 51847528627,
+          "sha256": "62aaba1904a3aea417b6374f25fb513278d9b05efff50e899e1ffcb54a2545fc"
+        },
+        {
+          "artifact": 17866131395,
+          "head_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+          "members": 3,
+          "path": "qualification/hsm-r10/browser-original/original.zip",
+          "run": 51830359558,
+          "sha256": "4587603ad3f4a79fd6d762b5ec2f89965be3e5ec496db88ddba9fe48cce89dcd"
+        },
+        {
+          "artifact": 17865014976,
+          "head_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+          "members": 3,
+          "path": "qualification/hsm-r10/security/original.zip",
+          "run": 51830359558,
+          "sha256": "dfbf7801e66c8dff1c17c18a7217309a84bcd83b4f51b3cb6de3c69a7a75ffef"
+        },
+        {
+          "artifact": 17865339251,
+          "head_sha": "259f00364cb2b29c4bb94ff1a0c0a2d2900bc5d7",
+          "members": 3,
+          "path": "qualification/hsm-r10/service/original.zip",
+          "run": 51830359558,
+          "sha256": "cb2295fb8218630eb2fbec52fd232ca7848e9ac5003ab4d4e9253cc279df80fe"
+        }
+      ]
+    },
+    "id": "HSM-R10",
+    "qualified_sha": "302a18713da7c94042a7382e28e45055e9bfb46e",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 6,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R11",
+      "verified_checksums": 32,
+      "zip_digests": [
+        "227918fca7b6914987b0418145b2a40a6e7c9177ce44c645e5f77c59116d5538",
+        "2cfa32af3f4501c0c90e698f1a2e2cbb4ea0e90565cdfa2d9fb05049fabc1408",
+        "2eda673a9f1f4e1c2dab7e66b5f10e884ebd5e73701cf8206d19bf3bf406f0ac",
+        "5ada112ddb58a7b7c8dbbdef239a00406429a7cd26a85b1ec3584c8716d84e2b",
+        "666d67faf06de377e2a12326d1c30147a8892a9a3d12c9a347beb0547ceda93c",
+        "838297bc824d7a87496c85b452c1845c7785294d9d4674731717e9f4cae6e2c3",
+        "bbb01117478f838c0b40624d37ae88cdbdfad39529a7ce300e6a9cf9a1fc9280"
+      ],
+      "zip_files": 7,
+      "zip_inventory": [
+        {
+          "artifact": 17873854735,
+          "head_sha": "d472bd2dff2845e207ee65886c4656b01847941d",
+          "members": 2,
+          "path": "qualification/hsm-r11/abi-corrective/original.zip",
+          "run": 51852724388,
+          "sha256": "2cfa32af3f4501c0c90e698f1a2e2cbb4ea0e90565cdfa2d9fb05049fabc1408"
+        },
+        {
+          "artifact": 17874881211,
+          "head_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+          "members": 2,
+          "path": "qualification/hsm-r11/abi-original/original.zip",
+          "run": 51852303255,
+          "sha256": "227918fca7b6914987b0418145b2a40a6e7c9177ce44c645e5f77c59116d5538"
+        },
+        {
+          "artifact": 17874274445,
+          "head_sha": "581ceedf49ba89dfcb6ebb54e72a7dfde54374cb",
+          "members": 2,
+          "path": "qualification/hsm-r11/admission/original.zip",
+          "run": 51852622339,
+          "sha256": "838297bc824d7a87496c85b452c1845c7785294d9d4674731717e9f4cae6e2c3"
+        },
+        {
+          "artifact": 17874571753,
+          "head_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+          "members": 3,
+          "path": "qualification/hsm-r11/browser/original.zip",
+          "run": 51852303255,
+          "sha256": "5ada112ddb58a7b7c8dbbdef239a00406429a7cd26a85b1ec3584c8716d84e2b"
+        },
+        {
+          "artifact": 17874860248,
+          "head_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+          "members": 3,
+          "path": "qualification/hsm-r11/native/original.zip",
+          "run": 51852303255,
+          "sha256": "666d67faf06de377e2a12326d1c30147a8892a9a3d12c9a347beb0547ceda93c"
+        },
+        {
+          "artifact": 17873344245,
+          "head_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+          "members": 3,
+          "path": "qualification/hsm-r11/security/original.zip",
+          "run": 51852303255,
+          "sha256": "bbb01117478f838c0b40624d37ae88cdbdfad39529a7ce300e6a9cf9a1fc9280"
+        },
+        {
+          "artifact": 17873847931,
+          "head_sha": "c2c68e19226b6051c5d66b1dee152e76c6c9f983",
+          "members": 3,
+          "path": "qualification/hsm-r11/service/original.zip",
+          "run": 51852303255,
+          "sha256": "2eda673a9f1f4e1c2dab7e66b5f10e884ebd5e73701cf8206d19bf3bf406f0ac"
+        }
+      ]
+    },
+    "id": "HSM-R11",
+    "qualified_sha": "d472bd2dff2845e207ee65886c4656b01847941d",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 1,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R12",
+      "verified_checksums": 8,
+      "zip_digests": [
+        "51c1458c9819f9d0f7c842c74e60e4bd516a8bf61bbb843ebb002bc83c14c0eb"
+      ],
+      "zip_files": 1,
+      "zip_inventory": [
+        {
+          "artifact": 17875819654,
+          "head_sha": "1a83e3f5bac5f327f82d17c692d787bc5b5b445c",
+          "members": 2,
+          "path": "qualification/hsm-r12/original.zip",
+          "run": 51857734177,
+          "sha256": "51c1458c9819f9d0f7c842c74e60e4bd516a8bf61bbb843ebb002bc83c14c0eb"
+        }
+      ]
+    },
+    "id": "HSM-R12",
+    "qualified_sha": "1a83e3f5bac5f327f82d17c692d787bc5b5b445c",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 3,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R13",
+      "verified_checksums": 29,
+      "zip_digests": [
+        "13f27f2fb41f57dd7813743813565aa8d8f94515a94c739d0aa23907059413a9",
+        "3c16b8b69250c560657a74a7c5c4a182cecde787c5f01bd8822049d220b5fe5f",
+        "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+        "6fbb42845fc91489a7358f3415a7621129e52534fbaa300dc1615cfb4bbb47e0",
+        "7cecb9c5db76687c91f9ccc82917f42e1cb6a9ca5f7197dbb6e386a5697cda73"
+      ],
+      "zip_files": 5,
+      "zip_inventory": [
+        {
+          "artifact": 17881712940,
+          "head_sha": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+          "members": 7,
+          "path": "qualification/hsm-r13/adversarial/original.zip",
+          "run": 51870630988,
+          "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2"
+        },
+        {
+          "artifact": 17882945313,
+          "head_sha": "d75fd52b50ad9adc54a923b9a6138d0332cfcbb8",
+          "members": 7,
+          "path": "qualification/hsm-r13/supply-corrective/original.zip",
+          "run": 51872937121,
+          "sha256": "7cecb9c5db76687c91f9ccc82917f42e1cb6a9ca5f7197dbb6e386a5697cda73"
+        },
+        {
+          "artifact": 17882166164,
+          "head_sha": "d220148b939eb0ccff98fae8a82d0a4c54544f6b",
+          "members": 1,
+          "path": "qualification/hsm-r13/supply-first-corrective/original.zip",
+          "run": 51871995067,
+          "sha256": "13f27f2fb41f57dd7813743813565aa8d8f94515a94c739d0aa23907059413a9"
+        },
+        {
+          "artifact": 17881618055,
+          "head_sha": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+          "members": 4,
+          "path": "qualification/hsm-r13/supply-original/original.zip",
+          "run": 51870630988,
+          "sha256": "3c16b8b69250c560657a74a7c5c4a182cecde787c5f01bd8822049d220b5fe5f"
+        },
+        {
+          "artifact": 17882761246,
+          "head_sha": "3b43dd37e44ec46584b485e9cbac7a20b1c88753",
+          "members": 9,
+          "path": "qualification/hsm-r13/supply-second-corrective/original.zip",
+          "run": 51872595635,
+          "sha256": "6fbb42845fc91489a7358f3415a7621129e52534fbaa300dc1615cfb4bbb47e0"
+        }
+      ]
+    },
+    "id": "HSM-R13",
+    "qualified_sha": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "accepted_passing_records": 2,
+      "layouts": [],
+      "manifest_count": 1,
+      "milestone": "HSM-R14",
+      "verified_checksums": 14,
+      "zip_digests": [
+        "9cde2f397831549bc01b42c227c92a9c534b6421139033ba16a5a6f106e3ecc4",
+        "c939337cfdf0323fd249691f568aa5117c32ccf6ffd008d25a8153e4f5078462"
+      ],
+      "zip_files": 2,
+      "zip_inventory": [
+        {
+          "artifact": 17884145780,
+          "head_sha": "1df55604fff130827d075d9ab3cce3d5caebd026",
+          "members": 7,
+          "path": "qualification/hsm-r14/corrective/original.zip",
+          "run": 51875965440,
+          "sha256": "c939337cfdf0323fd249691f568aa5117c32ccf6ffd008d25a8153e4f5078462"
+        },
+        {
+          "artifact": 17882879287,
+          "head_sha": "02db79b2dfb05beb4afdd35d46e417598146e123",
+          "members": 7,
+          "path": "qualification/hsm-r14/original/original.zip",
+          "run": 51875652965,
+          "sha256": "9cde2f397831549bc01b42c227c92a9c534b6421139033ba16a5a6f106e3ecc4"
+        }
+      ]
+    },
+    "id": "HSM-R14",
+    "qualified_sha": "1df55604fff130827d075d9ab3cce3d5caebd026",
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  },
+  {
+    "archive": {
+      "members": 391,
+      "records": 12,
+      "verified_checksums": 75,
+      "zip_files": 11
+    },
+    "id": "HSM-R15",
+    "qualified_sha": "51c2b6a69523179495f4d602facc576b04caf59b",
+    "results": {
+      "browser": 29,
+      "candidate": "51c2b6a69523179495f4d602facc576b04caf59b",
+      "compiled_abi": 1,
+      "dependency_findings": 0,
+      "foundry_candidate": "503d2156640ea90e105f97185c99a891fd527e58",
+      "indexer_requalification": 77,
+      "lockfile_sha256": {
+        "420-indexer/package-lock.json": "cc8171964d9771058ec03e58295246e39795a1ebc345bb481115bf15a8863c36",
+        "commerce/package-lock.json": "de47ff7f9436762f2c397cbb98dffb4e59c8a748feb9c16cddb6fa986af78ec0",
+        "commerce/web/package-lock.json": "b576b4e41851eef1693e925b7f0d2a089d5c79116d873671f129fbf63fdbc446",
+        "packages/420-sdk/package-lock.json": "85d60ce8ebc68b2a96ccfb426e1c08684d0c1e99e370d79fa81e901b30c4b020"
+      },
+      "node": 224,
+      "node_browser_candidate": "31e0cde0d28ab086ab4b3df9dc0f27964b734cdf",
+      "prior_checksums": 434,
+      "prior_milestones": 13,
+      "prior_zip_count": 65,
+      "replaced_historical": 18,
+      "retained_historical": 30,
+      "secret_findings": 0,
+      "solidity": 62,
+      "unresolved_historical": 0
+    },
+    "status": "CLOSED_ON_VERIFIED_MERGE"
+  }
+]

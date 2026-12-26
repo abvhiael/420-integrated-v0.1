@@ -1,6 +1,6 @@
 # High Street Market — pre-testnet remediation roadmap
 
-Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: HSM-R16 upon verified HSM-R15 merge.
+Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: operational HSM-T01 only after explicit operator authorization; COM-9 external acceptance remains separate.
 
 ## HSM-R01 — Baseline and historical evidence reconciliation
 
@@ -36,7 +36,7 @@ Acceptance: evidence-backed implementation, affected qualification only, exact S
 
 ## HSM-R05 — Refunds and cancellation recovery
 
-**Status:** CLOSED ON VERIFIED MERGE — qualified implementation c14b7c3710b60c6f2b28584e9156bb4f6bc08314. Permanent evidence: qualification/hsm-r05/. HSM-R10 analytics remains open.
+**Status:** CLOSED ON VERIFIED MERGE — qualified implementation c14b7c3710b60c6f2b28584e9156bb4f6bc08314. Permanent evidence: qualification/hsm-r05/. HSM-R10 analytics subsequently qualified locally; see R10/R15.
 
 Integrate current merchant and governance funded transfers, request lifecycle, escrow unwind, tips, partial/full delivery, terminal orders, replay and concurrent accounting.
 
@@ -124,7 +124,7 @@ Acceptance: evidence-backed implementation, affected qualification only, exact S
 
 ## HSM-R16 — Final evidence and freeze
 
-**Status:** OPEN.
+**Status:** PRE-TESTNET REMEDIATION CLOSED ON VERIFIED MERGE — frozen qualified source 51c2b6a69523179495f4d602facc576b04caf59b. Permanent freeze evidence: qualification/hsm-r16/. All 15 preceding milestones verified; 76 ZIPs and 509 prior checksums independently checked. Operational HSM-T01–T15 and COM-9 remain gated.
 
 Permanent archive and independent checksum/readback, exact SHA and accepted deferrals, merge when eligible and authorized; close pre-testnet only.
 

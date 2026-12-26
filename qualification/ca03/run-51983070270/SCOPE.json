@@ -1,0 +1,30 @@
+{
+  "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
+  "paths": [
+    ".github/workflows/bong-goggles-web.yml",
+    ".github/workflows/ca03-tabletop.yml",
+    "bong-goggles/web/core/canasta-local.js",
+    "bong-goggles/web/core/canasta-table.css",
+    "bong-goggles/web/core/canasta-table.html",
+    "bong-goggles/web/core/canasta-table.js",
+    "bong-goggles/web/scripts/qualify-ca03-browser.mjs",
+    "bong-goggles/web/scripts/qualify-web.mjs",
+    "bong-goggles/web/test/canasta-local-fixtures.js",
+    "bong-goggles/web/test/canasta-local.test.js",
+    "docs/games/classics/CA-03-TABLETOP.md"
+  ],
+  "pins": {
+    "bong-goggles/web/core/canasta-local.js": "c6724e1cde60bd2756992c4c43dffdafa01ff161",
+    "bong-goggles/web/core/canasta-table.css": "13df19e208c5f8cf4873dcbd173b7da485a3c191",
+    "bong-goggles/web/core/canasta-table.html": "11384ac688e874f482325dc258693b9cbc1eff5b",
+    "bong-goggles/web/core/canasta-table.js": "580fe8973c835523055ef00b67e5e6f937918e74",
+    "bong-goggles/web/scripts/qualify-ca03-browser.mjs": "7b397ce871c3169e3028d1f861f651951333fd7c",
+    "bong-goggles/web/test/canasta-local-fixtures.js": "2a5afc2cc3dec8ea5c5b2d304ab846b89cc046e2",
+    "bong-goggles/web/test/canasta-local.test.js": "45e31a69b015505567fb49f073fcda7a2fbcf502",
+    "docs/games/classics/CA-03-TABLETOP.md": "d6a9edc60b5bdaf6fb1fbb540029f0289508c2f5",
+    ".github/workflows/bong-goggles-web.yml": "2e95ed991bae7818478dfb3edc20e1cdf75285c1",
+    "bong-goggles/web/scripts/qualify-web.mjs": "e01dfa1ce5a7b08f89edab11e69c740519c1c64d"
+  },
+  "retainedEngine": "71f0453efb74cfec41ff17583affbacae640a3f4",
+  "retainedRules": "dec7dea4f69eeacccfb1b53856e24f2955918bf7"
+}

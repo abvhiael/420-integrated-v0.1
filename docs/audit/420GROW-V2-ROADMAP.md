@@ -27,8 +27,10 @@
 
 ## Pre-testnet remediation reconciliation
 
-See [GROW-R01–R18 programme](420GROW-PRE-TESTNET-ROADMAP.md) and [acceptance register](420GROW-ACCEPTANCE-REGISTER.json). GROW-R01 is closed; historical V2-15 qualification is preserved and V2-16 remains blocked.
+See [GROW-R01–R18 programme](420GROW-PRE-TESTNET-ROADMAP.md) and [acceptance register](420GROW-ACCEPTANCE-REGISTER.json). GROW-R01 and GROW-R02 are closed; historical V2-15 qualification is preserved and V2-16 remains blocked.
 
 GROW-R01 exact inventory qualification passed at `ad53ed493e5d5d59277df166822eaebeb26ea1ee`; integration completed through PR #1826. See [pre-testnet remediation programme](420GROW-PRE-TESTNET-ROADMAP.md). V2-16 remains blocked.
 
 GROW-R01 formally closed following exact verified merge `ea0dc269fe662bdc985bc84cc7ff6828bbdae0e2`. The pre-testnet inventory closure is not a release qualification.
+
+GROW-R02 formally closed through [PR #1830](https://github.com/abvhiael/420-integrated-v0.1/pull/1830) at `9875477c1005494b0a577339da7ca207fcb17f26`. Consumer-only authority isolation is qualified; V2-16 live acceptance remains blocked.

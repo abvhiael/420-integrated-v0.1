@@ -16,6 +16,7 @@ import (
 	"github.com/420integrated/420-integrated/grow/inventory"
 	"github.com/420integrated/420-integrated/grow/plants"
 	"github.com/420integrated/420-integrated/grow/security"
+	"github.com/420integrated/420-integrated/grow/telemetry"
 )
 
 type ActionInput struct {
@@ -39,6 +40,10 @@ type ActionInput struct {
 	Role         string  `json:"role"`
 	CultivarID   string  `json:"cultivarId"`
 	OccurredAt   string  `json:"occurredAt"`
+	PublicKey    string  `json:"publicKey"`
+	CalibratedAt string  `json:"calibratedAt"`
+	CalibrationDueAt string `json:"calibrationDueAt"`
+	IntervalSeconds int `json:"intervalSeconds"`
 }
 
 type SQLActions struct{ DB *sql.DB }
@@ -168,6 +173,37 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 		svc := plants.New(plants.SQLStore{DB: a.DB})
 		err = svc.RegisterCultivar(ctx, plants.Scope{TenantID: session.TenantID, Principal: scope, Membership: grant},
 			plants.Cultivar{TenantID: session.TenantID, ID: id, Name: in.Label, Description: in.Reason})
+	case "environment":
+		store := telemetry.SQLStore{DB: a.DB}
+		s := telemetry.Scope{TenantID: session.TenantID, Principal: scope, Membership: grant}
+		switch in.Operation {
+		case "register":
+			key, keyErr := telemetry.DecodePublicKey(in.PublicKey)
+			calibrated, calErr := time.Parse(time.RFC3339Nano, in.CalibratedAt)
+			due, dueErr := time.Parse(time.RFC3339Nano, in.CalibrationDueAt)
+			if keyErr != nil || calErr != nil || dueErr != nil {
+				err = telemetry.ErrInvalid
+				break
+			}
+			err = store.Register(ctx, s, telemetry.Sensor{TenantID: session.TenantID, FacilityID: in.FacilityID, ZoneID: in.ZoneID,
+				ID: id, EquipmentID: in.SourceID, Label: in.Label, Kind: in.Kind, Unit: in.Unit, PublicKey: key,
+				CalibrationReference: in.Reason, CalibratedAt: calibrated, CalibrationDueAt: due, IntervalSeconds: in.IntervalSeconds}, now)
+		case "revoke":
+			err = store.RevokeSensor(ctx, s, in.ID)
+		case "record":
+			occurred := now
+			if in.OccurredAt != "" {
+				occurred, err = time.Parse(time.RFC3339Nano, in.OccurredAt)
+				if err != nil {
+					break
+				}
+			}
+			err = telemetry.New(store).Ingest(ctx, s, telemetry.Reading{TenantID: session.TenantID, FacilityID: in.FacilityID,
+				ZoneID: in.ZoneID, ObservationID: id, SensorID: "manual:" + in.Label, Kind: in.Kind, Unit: in.Unit,
+				Value: in.Amount, MeasuredAt: occurred, Source: "manual"}, now)
+		default:
+			err = telemetry.ErrInvalid
+		}
 	case "cultivation":
 		if in.Operation != "record" {
 			err = errors.New("unsupported cultivation action")

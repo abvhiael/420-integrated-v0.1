@@ -7,6 +7,7 @@ const ACTION_FIELDS=Object.freeze({
  "administration.suspend":["subjectId","revision"],"administration.revoke":["subjectId","revision"],
  "plants.create":["facilityId","zoneId","label","state","cultivarId"],"plants.transition":["id","state","revision"],
  "plants.clone":["facilityId","zoneId","label","parentId"],"plants.link":["id","parentId","kind"],"genetics.register":["label","reason"],
+ "environment.register":["facilityId","zoneId","sourceId","label","kind","unit","publicKey","reason","calibratedAt","calibrationDueAt","intervalSeconds"],"environment.revoke":["id"],"environment.record":["facilityId","zoneId","label","kind","unit","amount","occurredAt"],
  "cultivation.record":["facilityId","zoneId","kind","metric","unit","amount","occurredAt","reason"],
  "harvests.record":["facilityId","zoneId","sourceId","amount"],
  "inventory.create":["facilityId","zoneId","kind","unit","label","amount"],
@@ -18,6 +19,8 @@ const SELECT_VALUES=Object.freeze({
  "facilities.create.kind":["FACILITY","ROOM","ZONE"],"facilities.rename.kind":["FACILITY","ROOM","ZONE"],
  "administration.invite.role":["OWNER","MANAGER","TECHNICIAN","REVIEWER","MAINTAINER"],"administration.delegate.role":["OWNER","MANAGER","TECHNICIAN","REVIEWER","MAINTAINER"],
  "plants.link.kind":["CLONE_PARENT","SEED_PARENT"],"plants.create.state":["SEED","CLONE"],"plants.transition.state":["VEGETATIVE","FLOWERING","HARVESTED","RETIRED"],
+ "environment.register.kind":["temperature","humidity","light","ph","conductivity","water_level"],"environment.record.kind":["temperature","humidity","light","ph","conductivity","water_level"],
+ "environment.register.unit":["C","%","lux","pH","mS/cm","cm"],"environment.record.unit":["C","%","lux","pH","mS/cm","cm"],
  "cultivation.record.kind":["NUTRIENT","IRRIGATION","ENVIRONMENT"],
  "cultivation.record.metric":["NUTRIENT_EC","NUTRIENT_PH","NUTRIENT_VOLUME","IRRIGATION_VOLUME","ENV_TEMPERATURE","ENV_HUMIDITY"],
  "cultivation.record.unit":["mS/cm","pH","L","C","%"],
@@ -112,7 +115,7 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
   const prefix="/v1/private/dashboard/";
   if(typeof path!=="string"||!path.startsWith(prefix))throw Error("Private read denied");
   const url=new URL(path,origin),section=url.pathname.slice(prefix.length);
-  if(url.origin!==origin||url.pathname!==path.split("?")[0]||path.includes("#")||!session.sections.includes(section)||url.search&&!["cultivation","lineage","plant_history"].includes(section))throw Error("Private read denied");
+  if(url.origin!==origin||url.pathname!==path.split("?")[0]||path.includes("#")||!session.sections.includes(section)||url.search&&!["cultivation","lineage","plant_history","environment","equipment"].includes(section))throw Error("Private read denied");
   return request(path);
  };
  return {session,request:read,post,logout};
@@ -136,6 +139,9 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   if(!allowed.length)return;
   const group=doc.createElement("section");group.className="workspace-forms";
   const title=doc.createElement("h3");title.textContent="Authorized workflows";group.append(title);
+  if(section==="environment"){
+   const help=doc.createElement("p");help.textContent="Register a sensor with its public Ed25519 key and declared calibration reference. Source ID is an optional existing equipment ID. Record manual readings separately. Revocation is permanent; key replacement requires a new registration. No commands or physical controls are available.";group.append(help);
+  }
   if(section==="plants"||section==="genetics"||section==="cultivation"){
    const help=doc.createElement("p");help.textContent=section==="plants"?"Register an initial record, link existing parent records, or register a clone with its inherited cultivar. Use the plant IDs and revisions displayed above.":section==="genetics"?"Register reported cultivar identity, not independently verified genetic traits. Catalogue entries are immutable.":"Record observed or manually reported values only. Optional occurrence time is interpreted in your browser’s local timezone and stored in UTC. Blank uses server time. No equipment commands are issued.";group.append(help);
   }
@@ -156,13 +162,13 @@ export function boot(doc=globalThis.document,win=globalThis.window){
      for(const value of values){const opt=doc.createElement("option");opt.value=value;opt.textContent=value;input.append(opt);}
     }else{
      input=doc.createElement("input");
-     input.type=field==="amount"||field==="revision"?"number":field==="occurredAt"?"datetime-local":"text";
-     if(field==="amount"){if(section!=="cultivation")input.min="0";input.step="any";}
+     input.type=["amount","revision","intervalSeconds"].includes(field)?"number":["occurredAt","calibratedAt","calibrationDueAt"].includes(field)?"datetime-local":"text";
+     if(field==="amount"){if(section!=="cultivation"&&section!=="environment")input.min="0";input.step="any";}
      if(field==="revision"){input.min="1";input.step="1";}
      input.maxLength=field==="reason"?1000:field==="subjectId"?180:160;
     }
     input.id=id;input.name=field;
-    input.required=!(field==="reason"||field==="cultivarId"||field==="occurredAt"||field==="parentId"&&section==="facilities"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
+    input.required=!(field==="reason"&&action!=="environment.register"||field==="sourceId"&&action==="environment.register"||field==="cultivarId"||field==="occurredAt"||field==="parentId"&&section==="facilities"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
     wrapper.append(input);form.append(wrapper);
    }
    const button=doc.createElement("button");button.type="submit";
@@ -175,7 +181,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
     const data={operation:action.split(".")[1],requestId:win.crypto?.randomUUID?.()};
     for(const field of fields){
      const value=form.elements.namedItem(field)?.value??"";
-     if(value!=="")data[field]=field==="amount"||field==="revision"?Number(value):field==="occurredAt"?new Date(value).toISOString():value;
+     if(value!=="")data[field]=["amount","revision","intervalSeconds"].includes(field)?Number(value):["occurredAt","calibratedAt","calibrationDueAt"].includes(field)?new Date(value).toISOString():value;
     }
     try{
      if(!data.requestId)throw Error("Secure request identifier unavailable");
@@ -200,18 +206,18 @@ export function boot(doc=globalThis.document,win=globalThis.window){
  }
 
  function historyFilter(section,query){
-  if(!["cultivation","lineage","plant_history"].includes(section))return;
+  if(!["cultivation","lineage","plant_history","environment","equipment"].includes(section))return;
   const group=doc.createElement("section");group.className="workspace-forms";
   const form=doc.createElement("form");form.className="workspace-action";
-  const title=doc.createElement("h3");title.textContent=section==="cultivation"?"Filter recorded history":"Filter by plant ID";form.append(title);
+  const title=doc.createElement("h3");title.textContent=["cultivation","environment"].includes(section)?"Filter recorded history":section==="equipment"?"Observe equipment by device ID":"Filter by plant ID";form.append(title);
   const prior=new URLSearchParams(query);
-  const fields=section==="cultivation"?["facilityId","zoneId","kind","from","to"]:["plantId"];
+  const fields=["cultivation","environment"].includes(section)?["facilityId","zoneId","kind","from","to"]:section==="equipment"?["deviceId"]:["plantId"];
   for(const field of fields){
    const label=doc.createElement("label");label.textContent=field.replace(/([A-Z])/g," $1");
    let input;
    if(field==="kind"){
     input=doc.createElement("select");
-    for(const value of ["NUTRIENT","IRRIGATION","ENVIRONMENT"]){const option=doc.createElement("option");option.value=value;option.textContent=value;input.append(option);}
+    for(const value of section==="environment"?["temperature","humidity","light","ph","conductivity","water_level"]:["NUTRIENT","IRRIGATION","ENVIRONMENT"]){const option=doc.createElement("option");option.value=value;option.textContent=value;input.append(option);}
    }else{input=doc.createElement("input");input.type=field==="from"||field==="to"?"datetime-local":"text";}
    input.name=field;input.required=true;
    if(prior.has(field)){

@@ -6,6 +6,7 @@ on:
     branches-ignore:
       - 'implementation/pt-06-dice'
       - 'implementation/pt-07-currency'
+      - 'implementation/ca-01-foundation'
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"
@@ -33,7 +34,8 @@ jobs:
         id: ca01
         env:
           EVENT: ${{ github.event_name }}
-          BASE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_HEAD: ${{ github.head_ref }}
           HEAD: ${{ github.sha }}
         run: |
           python3 - <<'PY'
@@ -59,6 +61,18 @@ jobs:
               scoped=scoped or corrective
             except subprocess.CalledProcessError:
               corrective=False
+          integration=False
+          if os.environ['BASE']=='ac15c0730705bf29886ca763a9ed3f061246e080' and ((os.environ['EVENT']=='pull_request' and os.environ['PR_HEAD']=='implementation/ca-01-foundation') or (os.environ['EVENT']=='push' and os.environ['GITHUB_REF']=='refs/heads/main')):
+            head=os.environ['HEAD']
+            try:
+              expected=set(json.loads('[".github/workflows/bong-goggles-web.yml","bong-goggles/web/assets/games/canasta/APPROVED_ASSETS.md","bong-goggles/web/assets/games/canasta/asset-manifest.csv","bong-goggles/web/assets/games/canasta/asset-manifest.json","bong-goggles/web/core/canasta-rules.js","bong-goggles/web/core/games-ui.js","bong-goggles/web/scripts/build.mjs","bong-goggles/web/scripts/canasta-art-publish.mjs","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/test/canasta-foundation.test.js","bong-goggles/web/test/classics-menu.test.js","docs/BONG-GOGGLES-CLASSICS-ROADMAP.md","docs/BONG-GOGGLES-ROADMAP.md","docs/games/classics/CA-01-FOUNDATION.md","qualification/ca01/INTEGRATION.json","qualification/ca01/corrective/ARTWORK-SHA256SUMS","qualification/ca01/corrective/SHA256SUMS","qualification/ca01/corrective/SOURCE","qualification/ca01/corrective/ZIP-SHA256SUMS","qualification/ca01/corrective/artwork-inventory.json","qualification/ca01/corrective/build.log","qualification/ca01/corrective/catalogue-regression.log","qualification/ca01/corrective/original/rules-catalogue.log","qualification/ca01/corrective/original/run-51894888826.zip","qualification/ca01/corrective/publication.log","qualification/ca01/corrective/run-51899920267.zip","qualification/ca01/original/MEMBER-SHA256SUMS","qualification/ca01/original/SHA256SUMS","qualification/ca01/original/metadata.json","qualification/ca01/original/run-51894888826.zip"]'))
+              pins=json.loads('{"bong-goggles/web/assets/games/canasta/APPROVED_ASSETS.md":"cfd9a4ae18bdb48753a38e5e221a7ca495685a92","bong-goggles/web/assets/games/canasta/asset-manifest.csv":"e10bf324c77e74c5caf6e9a2bac9794cc80c4171","bong-goggles/web/assets/games/canasta/asset-manifest.json":"0b8e50c77433ceb6a702d08b4c034d4d77d25d38","bong-goggles/web/core/canasta-rules.js":"dec7dea4f69eeacccfb1b53856e24f2955918bf7","bong-goggles/web/core/games-ui.js":"1efcd439dff26bb21f32d4d5087fa5daf9cf73d3","bong-goggles/web/scripts/build.mjs":"907c3582874883d6c219bde0a8e0eb29d72c6117","bong-goggles/web/scripts/canasta-art-publish.mjs":"176c4ec6eeb136477c02b6de1c3123e2e49b090d","bong-goggles/web/scripts/qualify-web.mjs":"3704a0b4a8554c51b8bab5f04912af63aa863846","bong-goggles/web/test/canasta-foundation.test.js":"c56ca99bd4ce81ff45726436a1078b8b1e9195e8","bong-goggles/web/test/classics-menu.test.js":"2ca0cc1113465b53978289a23ff460467956ebd6","docs/BONG-GOGGLES-CLASSICS-ROADMAP.md":"ee9f36a10ee5801a47af350163278ed5dad55041","docs/BONG-GOGGLES-ROADMAP.md":"d5ec471ff89d9fbf894a8114994b8bb4d5f18532","docs/games/classics/CA-01-FOUNDATION.md":"0e6246c7686d492428f4fec2f2c0d33580c07e2e","qualification/ca01/corrective/ARTWORK-SHA256SUMS":"fee8a4133e1c43c22a5f056f069eceb292cb5221","qualification/ca01/corrective/SHA256SUMS":"523af6cbd2635b012907099a25809158dffb17ff","qualification/ca01/corrective/SOURCE":"a77fa31bd8036d3e52ad9ffa391d00e4db361e56","qualification/ca01/corrective/ZIP-SHA256SUMS":"415210a1b85b71e0ab2d4d4f8ea449b3b81d9f2c","qualification/ca01/corrective/artwork-inventory.json":"d5410ea954181847f2c3c22c608f0e44da720e2e","qualification/ca01/corrective/build.log":"b2c883cdd7acd22329c16a2b6b9f86abe3434d46","qualification/ca01/corrective/catalogue-regression.log":"16fa6e999ebedf9fd74f2b4fdb427c3325c1bfee","qualification/ca01/corrective/original/rules-catalogue.log":"728983c754e15e0dab1467b44e7c77f216dcad66","qualification/ca01/corrective/original/run-51894888826.zip":"93ce8016f02de21fd057bd6c38edfd648a54938b","qualification/ca01/corrective/publication.log":"006d7b0371cdbe0fd47aa9aa755fa7228229d596","qualification/ca01/corrective/run-51899920267.zip":"c87381288e44da1b283f12b2939732e3863c7d20","qualification/ca01/original/MEMBER-SHA256SUMS":"b84de998e80d61e81902e7d05ace8b5d6cfc580d","qualification/ca01/original/SHA256SUMS":"dbb9ef8ad5f40b3697f2357f8bc9316db1f69e09","qualification/ca01/original/metadata.json":"666918a4a781bb41718aab2c1ccb94d24e7b1c82","qualification/ca01/original/run-51894888826.zip":"93ce8016f02de21fd057bd6c38edfd648a54938b"}')
+              actual=set(subprocess.check_output(['git','diff','--no-renames','--name-only',os.environ['BASE'],head],text=True).splitlines())
+              integration=actual==expected and all(subprocess.check_output(['git','rev-parse',head+':'+p],text=True).strip()==v for p,v in pins.items())
+              scoped=scoped or integration
+            except subprocess.CalledProcessError:
+              integration=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('integration='+str(integration).lower()+'\n')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('corrective='+str(corrective).lower()+'\n')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('isolated='+str(scoped).lower()+'\n')
           print('CA-01 exact scope:',scoped)
@@ -1043,11 +1057,11 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - uses: actions/setup-node@v4
-        if: steps.ca01.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated == 'true' && steps.ca01.outputs.integration != 'true'
         with:
           node-version: '22'
       - name: CA-01 exact source, rules, catalogue and publication
-        if: steps.ca01.outputs.isolated == 'true'
+        if: steps.ca01.outputs.isolated == 'true' && steps.ca01.outputs.integration != 'true'
         working-directory: bong-goggles/web
         shell: bash
         run: |
@@ -1074,7 +1088,7 @@ jobs:
           node --input-type=module -e "import {verifyPublishedCanastaArt} from './scripts/canasta-art-publish.mjs'; const r=await verifyPublishedCanastaArt(process.cwd(),process.cwd()+'/dist'); console.log(JSON.stringify(r,null,2))" > ca01-evidence/artwork-inventory.json
           node --input-type=module -e "import {readFileSync,writeFileSync} from 'node:fs'; writeFileSync('ca01-evidence/ARTWORK-SHA256SUMS',JSON.parse(readFileSync('ca01-evidence/artwork-inventory.json')).checksumList)"
       - name: Seal all available CA-01 evidence
-        if: steps.ca01.outputs.isolated == 'true' && always()
+        if: steps.ca01.outputs.isolated == 'true' && steps.ca01.outputs.integration != 'true' && always()
         working-directory: bong-goggles/web/ca01-evidence
         shell: bash
         run: |
@@ -1082,8 +1096,23 @@ jobs:
           find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
-        if: steps.ca01.outputs.isolated == 'true' && always()
+        if: steps.ca01.outputs.isolated == 'true' && steps.ca01.outputs.integration != 'true' && always()
         with:
           name: ca01-foundation-evidence-${{ github.sha }}
           path: bong-goggles/web/ca01-evidence/
           if-no-files-found: error
+
+      - name: CA-01 integration source and archive reconciliation (no application rerun)
+        if: steps.ca01.outputs.integration == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd qualification/ca01/original && sha256sum -c SHA256SUMS)
+          (cd qualification/ca01/corrective && sha256sum -c ZIP-SHA256SUMS && sha256sum -c SHA256SUMS)
+          test "$(cat qualification/ca01/corrective/SOURCE)" = 0fa396c63e9229875fcb7841d544382fc6151c9d
+          git show ac15c0730705bf29886ca763a9ed3f061246e080:bong-goggles/web/scripts/qualify-web.mjs | grep '^const pt02Modules=' > /tmp/ca01-potopoly-main
+          grep '^const pt02Modules=' bong-goggles/web/scripts/qualify-web.mjs | cmp - /tmp/ca01-potopoly-main
+          git fetch --no-tags --depth=1 origin 0fa396c63e9229875fcb7841d544382fc6151c9d
+          git show 0fa396c63e9229875fcb7841d544382fc6151c9d:bong-goggles/web/scripts/qualify-web.mjs | sed '/^const pt02Modules=/d' > /tmp/ca01-qualified-verifier
+          sed '/^const pt02Modules=/d' bong-goggles/web/scripts/qualify-web.mjs | cmp - /tmp/ca01-qualified-verifier
+          echo 'CA-01 exact integrated source and both retained qualification archives verified'

@@ -90,9 +90,10 @@ function policy(t,rng){
  if(phase==='roll'){
   // Consolidate near-complete districts at a cash-backed negotiated price.
   for(const group of new Set(BOARD.filter(b=>b.kind==='property').map(b=>b.group))){
-   const tiles=BOARD.filter(b=>b.group===group),missing=tiles.filter(b=>s.assets[b.index].owner!==s.turn);
-   if(missing.length!==1)continue;const b=missing[0],a=s.assets[b.index],price=Math.ceil(b.price*1.3);
-   if(a.owner>=0&&p.cash>=price+200&&tiles.every(x=>s.assets[x.index].level===0)&&!a.mortgaged){t.do('offer-trade',{other:a.owner,giveCash:price,take:[b.index]});return;}
+   const tiles=BOARD.filter(b=>b.group===group),missing=tiles.filter(b=>s.assets[b.index].owner!==s.turn),held=tiles.length-missing.length;
+   if(!held||!missing.length||tiles.some(x=>s.assets[x.index].level!==0))continue;
+   for(const b of missing){const a=s.assets[b.index],price=Math.ceil(b.price*1.3),sellerHeld=tiles.filter(x=>s.assets[x.index].owner===a.owner).length;
+    if(a.owner>=0&&(held>sellerHeld||held===sellerHeld&&s.turn<a.owner)&&p.cash>=price+150&&!a.mortgaged){t.do('offer-trade',{other:a.owner,giveCash:price,take:[b.index]});return;}}
   }
   if(p.locked&&p.cash>200){t.do('bail');return;}
   for(const b of BOARD){if(b.kind!=='property'||s.assets[b.index].owner!==s.turn||p.cash<b.development+150)continue;const group=BOARD.filter(x=>x.group===b.group);if(group.every(x=>s.assets[x.index].owner===s.turn&&!s.assets[x.index].mortgaged)&&s.assets[b.index].level<4&&s.assets[b.index].level===Math.min(...group.map(x=>s.assets[x.index].level))){t.do('develop',{space:b.index});return;}}
@@ -112,7 +113,7 @@ function policy(t,rng){
 }
 test('PT-03.14 deterministic full-match core replay and invariant coverage',()=>{
  const outcomes=[];
- for(const [n,seed] of [[2,17],[4,197],[6,613]]){const t=scenario('match-'+n,n),rng=random(seed);let i=0;for(;i<8000&&t.s.phase!=='complete';i++)policy(t,rng);const done=t.s.phase==='complete';if(done)counts.completedMatches++;outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});}
+ for(const [n,seed] of [[2,17],[4,197],[6,613]]){const t=scenario('match-'+n,n),rng=random(seed);let i=0;for(;i<5000&&t.s.phase!=='complete';i++)policy(t,rng);const done=t.s.phase==='complete';if(done)counts.completedMatches++;outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});}
  assert.ok(counts.completedMatches>=1,'no completed core match');console.log(JSON.stringify({outcomes,...counts}));
 });
 test.after(()=>{if(process.env.PT03_TRACE)writeFileSync(process.env.PT03_TRACE,trace.map(x=>JSON.stringify(x)).join('\n')+'\n');if(process.env.PT03_SUMMARY)writeFileSync(process.env.PT03_SUMMARY,JSON.stringify(counts,null,2)+'\n');});

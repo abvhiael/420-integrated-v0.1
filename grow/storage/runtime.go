@@ -222,10 +222,10 @@ func GrantInventory() []string {
 		result = append(result, "INSERT:"+table)
 	}
 	for table, cols := range insertColumns {
-		result = append(result, "INSERT:"+table+"("+strings.Join(cols,",")+")")
+		result = append(result, "INSERT:"+table+"("+strings.Join(cols, ",")+")")
 	}
 	for table, cols := range updateColumns {
-		result = append(result, "UPDATE:"+table+"("+strings.Join(cols,",")+")")
+		result = append(result, "UPDATE:"+table+"("+strings.Join(cols, ",")+")")
 	}
 	sort.Strings(result)
 	return result

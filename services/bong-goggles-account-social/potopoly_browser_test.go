@@ -24,6 +24,7 @@ import (
 // changes; no production host/authentication checks are weakened.
 func TestPT11ChromiumMultiClient(t *testing.T){ptBrowser(t,"qualify-pt11-browser.mjs")}
 func TestPT12ChromiumSocial(t *testing.T){ptBrowser(t,"qualify-pt12-browser.mjs")}
+func TestPT13ChromiumRecovery(t *testing.T){ptBrowser(t,"qualify-pt13-browser.mjs")}
 func ptBrowser(t *testing.T,script string){
  store,h,ids,cookies:=pt11Fixture(t)
  if e:=store.Relationship(context.Background(),ids[0],ids[1],"follow",true);e!=nil{t.Fatal(e)}

@@ -65,8 +65,8 @@ func pt13Financial(prior,current json.RawMessage)([]byte,error){
 }
 func pt13Write(ctx context.Context,tx *sql.Tx,r potopolyRoom,raw,digest []byte,previous json.RawMessage)error{
  blob,e:=pt13Pack(raw);if e!=nil{return e};financial,e:=pt13Financial(previous,r.State);if e!=nil{return e}
- var match any;if r.MatchID!=""{match=r.MatchID}
- _,e=tx.ExecContext(ctx,`INSERT INTO bg_account_social.potopoly_checkpoints(room_id,revision,match_id,digest,encoding,snapshot,financial) VALUES($1,$2,$3,$4,'gzip',$5,$6::jsonb)`,r.ID,r.Revision,match,digest,blob,string(financial));return e
+ roster,e:=json.Marshal(r.Seats);if e!=nil{return e};var match any;if r.MatchID!=""{match=r.MatchID}
+ _,e=tx.ExecContext(ctx,`INSERT INTO bg_account_social.potopoly_checkpoints(room_id,revision,match_id,digest,encoding,snapshot,roster,financial) VALUES($1,$2,$3,$4,'gzip',$5,$6::jsonb,$7::jsonb)`,r.ID,r.Revision,match,digest,blob,string(roster),string(financial));return e
 }
 func(s *Store) ReadyPotopolyRecovery(ctx context.Context)error{
  var ok bool;e:=s.DB.QueryRowContext(ctx,`SELECT has_table_privilege(current_user,'bg_account_social.potopoly_checkpoints','SELECT') AND has_table_privilege(current_user,'bg_account_social.potopoly_checkpoints','INSERT') AND NOT has_any_column_privilege(current_user,'bg_account_social.potopoly_checkpoints','UPDATE') AND NOT has_table_privilege(current_user,'bg_account_social.potopoly_checkpoints','DELETE,TRUNCATE')`).Scan(&ok);if e!=nil{return e};if !ok{return ErrUnavailable};return nil

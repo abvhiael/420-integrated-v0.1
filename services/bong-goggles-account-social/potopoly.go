@@ -120,7 +120,7 @@ func (p *PotopolyService) Get(ctx context.Context,viewer,id string)(map[string]a
 }
 func (p *PotopolyService) List(ctx context.Context,viewer string)([]map[string]any,error){
  tx,e:=p.Store.DB.BeginTx(ctx,&sql.TxOptions{Isolation:sql.LevelRepeatableRead,ReadOnly:true});if e!=nil{return nil,e};defer tx.Rollback()
- rows,e:=tx.QueryContext(ctx,`SELECT id FROM bg_account_social.potopoly_rooms WHERE (status='open' AND visibility='public') OR host=$1 OR convert_from(document,'UTF8')::jsonb->'seats' @> jsonb_build_array(jsonb_build_object('subject',$1::text)) OR (status='open' AND convert_from(document,'UTF8')::jsonb->'seats' @> jsonb_build_array(jsonb_build_object('invite',$1::text))) ORDER BY updated_at DESC LIMIT 100`,viewer);if e!=nil{return nil,e}
+ rows,e:=tx.QueryContext(ctx,`SELECT r.id FROM bg_account_social.potopoly_rooms r JOIN bg_account_social.potopoly_checkpoints c ON c.room_id=r.id AND c.revision=r.revision WHERE (r.status='open' AND r.visibility='public') OR r.host=$1 OR c.roster @> jsonb_build_array(jsonb_build_object('subject',$1::text)) OR (r.status='open' AND c.roster @> jsonb_build_array(jsonb_build_object('invite',$1::text))) ORDER BY CASE WHEN r.status='active' AND c.roster @> jsonb_build_array(jsonb_build_object('subject',$1::text)) THEN 0 ELSE 1 END,r.updated_at DESC LIMIT 100`,viewer);if e!=nil{return nil,e}
  ids:=[]string{};for rows.Next(){var id string;if e=rows.Scan(&id);e!=nil{rows.Close();return nil,e};ids=append(ids,id)};e=rows.Err();rows.Close();if e!=nil{return nil,e}
  out:=[]map[string]any{};for _,id:=range ids{r,_,e:=ptRead(ctx,tx,id,false);if e!=nil{return nil,e};if e=ptAllowed(ctx,tx,&r,viewer,false);e==nil{out=append(out,ptView(r,viewer))}else if !errors.Is(e,ErrNotFound){return nil,e}}
  return out,tx.Commit()
@@ -191,13 +191,13 @@ func (p *PotopolyService) Change(ctx context.Context,viewer,id string,x Potopoly
 // conservative legal timeout actions; bots use the public-state policy.
 func (p *PotopolyService) Work(ctx context.Context)error{
  tx,e:=p.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
- var id string;e=tx.QueryRowContext(ctx,`SELECT id FROM bg_account_social.potopoly_rooms WHERE status='active' AND work_at<=clock_timestamp() ORDER BY work_at,id LIMIT 1 FOR UPDATE SKIP LOCKED`).Scan(&id);if errors.Is(e,sql.ErrNoRows){return nil};if e!=nil{return e}
+ var id string;e=tx.QueryRowContext(ctx,`SELECT id FROM bg_account_social.potopoly_rooms WHERE status='active' AND work_at<=clock_timestamp() ORDER BY work_at,id LIMIT 1 FOR UPDATE SKIP LOCKED`).Scan(&id,&scheduled);if errors.Is(e,sql.ErrNoRows){return nil};if e!=nil{return e}
  r,prior,e:=ptRead(ctx,tx,id,true);if e!=nil{return e};previousState:=r.State
  var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return e}
  var command json.RawMessage
  action:="worker"
  // A substantially overdue human deadline gets a recovery window, not an immediate timeout action.
- if r.Deadline!=nil&&r.View!=nil&&r.View.Actor>=0&&r.View.Actor<len(r.Seats)&&r.Seats[r.View.Actor].Subject!=""&&now.Sub(*r.Deadline)>15*time.Second{ptSchedule(&r,now);action="recovery-grace"}else{command,e=p.transition(ctx,&r,"worker",nil);if e!=nil{return e}};r.Revision++
+ if r.Deadline!=nil&&r.View!=nil&&r.View.Actor>=0&&r.View.Actor<len(r.Seats)&&r.Seats[r.View.Actor].Subject!=""&&now.Sub(scheduled)>15*time.Second{ptSchedule(&r,now);action="recovery-grace"}else{command,e=p.transition(ctx,&r,"worker",nil);if e!=nil{return e}};r.Revision++
  request,e:=newID();if e!=nil{return e};event,_:=json.Marshal(map[string]any{"action":action,"command":command})
  if e=ptWrite(ctx,tx,r,prior,request,"",ptDigest(event),event,previousState);e!=nil{return e};if action=="worker"{if e=pt12Record(ctx,tx,r,previousState,command);e!=nil{return e}};return tx.Commit()
 }

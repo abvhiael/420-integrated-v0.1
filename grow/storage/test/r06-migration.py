@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parents[3]
 m = runpy.run_path(str(root / "scripts/grow-v2-migrate.py"))
 records = m["manifest"]()
 env = m["connection_environment"](os.environ["GROW_MIGRATION_DATABASE_URL"])
-tenant = "cccccccc-1111-4111-8111-111111111111"
+tenant = "eeeeeeee-1111-4111-8111-111111111111"
 
 def psql(sql, success=True):
     result = subprocess.run(["psql","-X","-Atq","-v","ON_ERROR_STOP=1"], input=sql,
@@ -28,10 +28,10 @@ check(len(records)==17 and records[-1][0]=="0017_lifecycle_provenance","ordered 
 psql(m["script"](records[:-1]))
 check(psql("SELECT count(*) FROM grow_private.schema_migrations")=="16","real R05 prefix")
 psql("BEGIN; SELECT set_config('grow.tenant_id','"+tenant+"',true); INSERT INTO grow_private.tenants(tenant_id,name,jurisdiction) VALUES('"+tenant+"','Preserved upgrade tenant','CA-SK'); COMMIT;")
-facility = "cccccccc-3333-4333-8333-333333333333"
-zone = "cccccccc-4444-4444-8444-444444444444"
-parent = "cccccccc-6666-4666-8666-666666666666"
-child = "cccccccc-7777-4777-8777-777777777777"
+facility = "eeeeeeee-3333-4333-8333-333333333333"
+zone = "eeeeeeee-4444-4444-8444-444444444444"
+parent = "eeeeeeee-6666-4666-8666-666666666666"
+child = "eeeeeeee-7777-4777-8777-777777777777"
 psql(f"""BEGIN; SET LOCAL grow.tenant_id='{tenant}';
 INSERT INTO grow_private.facilities(tenant_id,facility_id,name) VALUES('{tenant}','{facility}','Preserved facility');
 INSERT INTO grow_private.zones(tenant_id,facility_id,zone_id,name) VALUES('{tenant}','{facility}','{zone}','Preserved zone');

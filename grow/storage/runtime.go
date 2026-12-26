@@ -209,7 +209,7 @@ func VerifyRuntime(ctx context.Context, db *sql.DB) error {
 // GrantInventory exposes no credentials; used by the test to reconcile the
 // explicit operator grant manifest with the compiled startup contract.
 func GrantInventory() []string {
-	var result []string
+	result := []string{"SELECT:migration_readiness"}
 	for _, table := range selectTables {
 		result = append(result, "SELECT:"+table)
 	}

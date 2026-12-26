@@ -1,13 +1,13 @@
 # 420Grow pre-testnet remediation programme
 
-Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01, GROW-R02 and GROW-R03 are authorized; subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
+Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01–GROW-R04 are authorized; subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
 
 | Step | Scope | State |
 | --- | --- | --- |
 | GROW-R01 | Canonical inventory and exact-source reconciliation | CLOSED |
 | GROW-R02 | Protocol contracts and authority isolation | CLOSED |
 | GROW-R03 | Identity, authentication and session security | CLOSED |
-| GROW-R04 | Database architecture, migrations and isolation | PROPOSED |
+| GROW-R04 | Database architecture, migrations and isolation | IN PROGRESS |
 | GROW-R05 | Tenant, membership and facility administration | PROPOSED |
 | GROW-R06 | Plant lifecycle, genetics and cultivation records | PROPOSED |
 | GROW-R07 | Environmental telemetry and equipment observation | PROPOSED |

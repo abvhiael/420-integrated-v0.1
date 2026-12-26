@@ -55,7 +55,7 @@ export async function mountLocalPotopoly(root){
   q('pt-current').textContent=e.result?'Match complete':label+' · '+s.phase+(s.phase==='debt'?' · debt '+money(s.debt.amount):s.phase==='auction'?' · '+BOARD[s.auction.space].name+' · high bid '+money(s.auction.bid):s.trade.from>=0?' · trade response':'');
   q('pt-pause').textContent=paused?'Continue':'Pause';q('pt-pause').disabled=!!e.result||conflicted;q('pt-step').disabled=busy||paused||conflicted||!!e.result||!!e.reveal||actor<0||e.seats[actor].level===null;
   const actions=q('pt-actions');actions.replaceChildren();q('pt-management').replaceChildren();q('pt-bid-tools').hidden=true;q('pt-trade-tools').hidden=true;q('pt-trade-summary').textContent='';
-  if(e.result){if(!busy&&!e.reveal)showVictory(e);return;}
+  if(e.result){if(!busy&&!e.reveal&&!conflicted)showVictory(e);return;}
   if(s.trade.from>=0){const t=s.trade,describe=(cash,spaces,cards)=>[money(cash),...spaces.map(k=>BOARD[k].name),...cards.map(k=>CARDS[k-1].title)].join(' + ');q('pt-trade-summary').textContent=e.seats[t.from].name+' offers '+describe(t.giveCash,t.give,t.giveCards)+' for '+describe(t.takeCash,t.take,t.takeCards)+' from '+e.seats[t.to].name;}
   for(const x of availableActions(s)){if(x.kind==='bid'){q('pt-bid-tools').hidden=false;const b=q('pt-bid');b.min=String(x.amount);b.max=String(s.players[actor].cash);b.value=String(x.amount);b.disabled=!human;q('pt-bid-submit').disabled=!human;continue;}const b=button(x.label,x.kind,x);b.disabled=!human;actions.append(b);}
   for(const x of managementOptions(s,actor)){const b=button(x.label,x.kind,{space:x.space});b.disabled=!human;q('pt-management').append(b);}
@@ -86,7 +86,7 @@ export async function mountLocalPotopoly(root){
    if(token!==generation)return;
    jackpot.update(x.state);await waitUntil(()=>q('pt-cash-canvas').dataset.animating!=='true',1600);jackpot.finish();
   }catch(err){if(token!==generation)return;board.restore(x.state,session.value.seats);jackpot.restore(x.state);status('Committed match saved; presentation recovered: '+String(err.message).slice(0,100));}
-  if(token!==generation)return;busy=false;if(x.reveal){showCard(x.reveal);}render();
+  if(token!==generation)return;busy=false;if(x.reveal&&!conflicted){showCard(x.reveal);}render();
  }
  function act(kind,fields){if(!session||busy||paused||conflicted)return;stop();try{const x=session.human(kind,fields);busy=true;status(session.value.seats[x.command.actor].name+' · '+kind.replaceAll('-',' '));render();void present(x);}catch(e){status('Action rejected: '+e.message);render();}}
  function computer(){if(!session||busy||paused||conflicted||session.value.result||session.value.reveal)return;stop();try{const x=session.computer();busy=true;status(session.value.seats[x.command.actor].name+' · '+x.command.kind.replaceAll('-',' '));render();void present(x);}catch(e){paused=true;status('Computer stopped: '+e.message);render();}}
@@ -101,7 +101,7 @@ export async function mountLocalPotopoly(root){
  function changeSettings(){preferences={sound:q('pt-sound').checked,motion:q('pt-motion').value,speed:q('pt-speed').value};if(preferences.sound)audio.enable();stop();if(motion())finish();if(session&&!conflicted){session.setPreferences(preferences);render();if(session.value.reveal)showCard(session.value.reveal);}else if(!session&&stored.value){stored.value={...stored.value,preferences};try{storage.setItem(LOCAL_KEY,JSON.stringify(stored.value));}catch{stored.error='Browser storage unavailable.';}resumeButton();}}
  for(const id of ['pt-sound','pt-motion','pt-speed'])q(id).addEventListener('change',changeSettings);
  media.addEventListener('change',()=>{if(motion())finish();});doc.addEventListener('visibilitychange',()=>{if(doc.hidden){stop();paused=true;finish();if(session)render();}});win.addEventListener('pagehide',()=>{stop();finish();audio.close();});
- win.addEventListener('storage',e=>{if(e.key===LOCAL_KEY&&session){conflicted=true;paused=true;stop();finish();render();status('Another tab updated the save. Return to setup and reload before continuing.');q('pt-pause').disabled=true;q('pt-step').disabled=true;}});
+ win.addEventListener('storage',e=>{if(e.key===LOCAL_KEY&&session){conflicted=true;paused=true;stop();finish();if(q('pt-card-dialog').open)q('pt-card-dialog').close();if(q('pt-victory').open)q('pt-victory').close();render();status('Another tab updated the save. Return to setup and reload before continuing.');q('pt-pause').disabled=true;q('pt-step').disabled=true;}});
  q('pt-property-select').addEventListener('change',()=>{const b=BOARD[Number(q('pt-property-select').value)];if(b?.id){q('pt-deed').src=potopolyDeed(b.id);q('pt-deed').alt=b.name+' deed';}});
  const rules=q('pt-rule-dialog');q('pt-rules').addEventListener('click',()=>rules.showModal());q('pt-close').addEventListener('click',()=>rules.close());q('pt-print').addEventListener('click',()=>win.print());if(win.location.hash==='#rules')rules.showModal();
  q('pt-fullscreen').addEventListener('click',async()=>{try{if(doc.fullscreenElement===root)await doc.exitFullscreen();else if(root.classList.contains('pt-expanded'))root.classList.remove('pt-expanded');else if(root.requestFullscreen)await root.requestFullscreen();else root.classList.add('pt-expanded');}catch{root.classList.toggle('pt-expanded');}});

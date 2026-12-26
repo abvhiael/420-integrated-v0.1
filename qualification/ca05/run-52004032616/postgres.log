@@ -1,0 +1,8 @@
+=== RUN   TestCA05PrivateRoomConsent
+    classic_canasta_integration_test.go:119: CA05 PRIVATE ROOM CONSENT PASS
+--- PASS: TestCA05PrivateRoomConsent (0.33s)
+=== RUN   TestCA05RestrictedGrants
+    classic_canasta_integration_test.go:205: CA05 RESTRICTED GRANTS FAIL-CLOSED PASS
+--- PASS: TestCA05RestrictedGrants (0.04s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	0.373s

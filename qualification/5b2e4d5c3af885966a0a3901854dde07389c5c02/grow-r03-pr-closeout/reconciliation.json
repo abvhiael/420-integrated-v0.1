@@ -1,0 +1,375 @@
+{
+  "qualified": "6ed6ccf79bcda544918aea3f5753c5bdcec212d2",
+  "head": "5b2e4d5c3af885966a0a3901854dde07389c5c02",
+  "base": "00d95a97c6ad55747a5a00b39631c641151876ef",
+  "current_main": "19d7be68e6db9aa12f9490729af6c41d2985b744",
+  "base_tree": "9eddb7354479b217d86cd73428c299bf1f46ea18",
+  "current_main_tree": "cf73fa5be1fe1a65b96a6a447120e43e4713e741",
+  "main_changes": [
+    {
+      "path": ".github/workflows/bong-goggles-web.yml",
+      "before": "09a076471ece7d28ba7e71310b8b3522e7fcd401",
+      "after": "a33ea3a9ece3a1b8614d519174e81830e7e567e5"
+    },
+    {
+      "path": ".github/workflows/bonggoggles-live-auth-smoke.yml",
+      "before": "d2d3cfdd143d0817e096058ab37c8addeff69093",
+      "after": "2749ab31908ee64bb2176e93014ccf2f10a4ec5e"
+    },
+    {
+      "path": ".github/workflows/ca05-integration.yml",
+      "before": null,
+      "after": "a76cf0f561ff8792ce86b76eb868ae6a1f37b478"
+    },
+    {
+      "path": ".github/workflows/ca05-multiplayer.yml",
+      "before": null,
+      "after": "c7f01f620c39577c882a2c2e922d2ab5e62c3b8c"
+    },
+    {
+      "path": ".github/workflows/ccc-account-multiplayer.yml",
+      "before": "d62f93aaba32540f892f40dba8dc5307fffcc1a6",
+      "after": "eeeca8798ef9dd67770f7a0223a1d03cc4a92419"
+    },
+    {
+      "path": "bong-goggles/web/core/canasta-online.css",
+      "before": null,
+      "after": "bd7d6b43bdba9747369958ab474531fa21b3cbc5"
+    },
+    {
+      "path": "bong-goggles/web/core/canasta-online.html",
+      "before": null,
+      "after": "d9865fd9797c6d965f0b510b630f5b2c54efd1c4"
+    },
+    {
+      "path": "bong-goggles/web/core/canasta-online.js",
+      "before": null,
+      "after": "13371af8d6fba5b51a7d14c236deb31df27c60a0"
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-ca05-browser.mjs",
+      "before": null,
+      "after": "03f77ab6e345c7f702bac8b6c673aee57d59a35d"
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-web.mjs",
+      "before": "64f1130743891bcb57b37e9766689d72825fd93d",
+      "after": "ea644d815019b3ace4bbfdc488b7bbde1cb86040"
+    },
+    {
+      "path": "cmd/bong-goggles-social/canasta_activation.go",
+      "before": null,
+      "after": "9cb184eef7f4ad4815478773ffbfc61433b98bc7"
+    },
+    {
+      "path": "cmd/bong-goggles-social/canasta_activation_test.go",
+      "before": null,
+      "after": "5a0fb1ec436dd160699937192f30c265fb53a26b"
+    },
+    {
+      "path": "cmd/bong-goggles-social/main.go",
+      "before": "42b8d56ecdeee7f824f796f9994b22ab15174719",
+      "after": "cedd1934c1002bbfbf998f97d73cb709fdcbed9d"
+    },
+    {
+      "path": "deployments/bong-goggles-canasta/runtime-grants.sql",
+      "before": null,
+      "after": "6ead723fe69f0a1e2e35beca764c3d9f89328751"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "before": "4343f3875805732387359cdc08cf958b584e997d",
+      "after": "0bd4749f43b192e4d5b25d2508321b8711c96e5b"
+    },
+    {
+      "path": "docs/BONG-GOGGLES-ROADMAP.md",
+      "before": "b90906fce7e28a7ba37df6eb5ad15af9a2a92a0e",
+      "after": "0432e89293b83a2136d8da5e2e67b6f71b8bf85c"
+    },
+    {
+      "path": "docs/games/classics/CA-04-AI.md",
+      "before": "1253ff3e098acf7f22f59d215c8df7c334d8bb1b",
+      "after": "de0802748ff5900ae33c342c02507dab8f677168"
+    },
+    {
+      "path": "docs/games/classics/CA-05-MULTIPLAYER.md",
+      "before": null,
+      "after": "173a664cca94efa77a8909f3260fd1409d4c9508"
+    },
+    {
+      "path": "qualification/ca05/INTEGRATION.json",
+      "before": null,
+      "after": "06d8735d75aa3a7871aee4e4ffc13d28bbe48fe4"
+    },
+    {
+      "path": "qualification/ca05/run-52000069118/RECEIPT.json",
+      "before": null,
+      "after": "f517856ebc2cde151dfb1744e9891e10315d6683"
+    },
+    {
+      "path": "qualification/ca05/run-52000069118/SCOPE.json",
+      "before": null,
+      "after": "370f0c1a89808a9007a91f0e9ab27495112d329b"
+    },
+    {
+      "path": "qualification/ca05/run-52000069118/SHA256SUMS",
+      "before": null,
+      "after": "60101f2cb93e06b8fcc7a102924fe1b780108fbb"
+    },
+    {
+      "path": "qualification/ca05/run-52000069118/SOURCE",
+      "before": null,
+      "after": "7ef0b6106a7c6fac1cbcd796c37479dc662bd989"
+    },
+    {
+      "path": "qualification/ca05/run-52000069118/SOURCE-CHECKSUMS",
+      "before": null,
+      "after": "ce0ef3f1adc3691fdb241407512c2db15c597856"
+    },
+    {
+      "path": "qualification/ca05/run-52000069118/ZIP-SHA256SUMS",
+      "before": null,
+      "after": "46206b92a3a3aec20869d0f12c7d2a47b4d02052"
+    },
+    {
+      "path": "qualification/ca05/run-52000069118/original.zip",
+      "before": null,
+      "after": "88a17d1896323992b948609b4daf611ca056fd37"
+    },
+    {
+      "path": "qualification/ca05/run-52000069118/retained-ai-source.log",
+      "before": null,
+      "after": "d66e5050455456758fb9083ca36179cb81a3113b"
+    },
+    {
+      "path": "qualification/ca05/run-52000069118/retained-parity-source.log",
+      "before": null,
+      "after": "21cf594e3b3ba836bcc2e54d7f79eeb7e1783c93"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/RECEIPT.json",
+      "before": null,
+      "after": "06581d0c8e36c368e642b92eb25d3d7fcfc4ae32"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/SCOPE.json",
+      "before": null,
+      "after": "e18682759b133b2d2f3400cd7eb2a0297141676b"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/SHA256SUMS",
+      "before": null,
+      "after": "c42cd0453285b70f17e398cd2a211ae84ace2a6a"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/SOURCE",
+      "before": null,
+      "after": "777aed152e447509e96c1002aba6d5098f514072"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/SOURCE-CHECKSUMS",
+      "before": null,
+      "after": "16836826507736b4b559352974b0a1b4aa3ea484"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/ZIP-SHA256SUMS",
+      "before": null,
+      "after": "6038385eb0490ba79963f4198e983457aacb91b8"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/activation.log",
+      "before": null,
+      "after": "c69a3297e261826e5a1957cfc446e9ecd89c330c"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/authority.log",
+      "before": null,
+      "after": "b2c094c8f9a3205adccf913657cc84a4063a9ad2"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/browser.log",
+      "before": null,
+      "after": "15853ad0565a7c52baa5cff70b3e0c388e73b726"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/build.log",
+      "before": null,
+      "after": "b2c883cdd7acd22329c16a2b6b9f86abe3434d46"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/original.zip",
+      "before": null,
+      "after": "27057898ba3cb8ce3d9528810e4cc5f728a74162"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/postgres.log",
+      "before": null,
+      "after": "545372292755e35b08609a2e5baad950da413d1b"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/publication.log",
+      "before": null,
+      "after": "3669230d0d4094705a657a5d2ebb9c2a69642bda"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/retained-ai-source.log",
+      "before": null,
+      "after": "d66e5050455456758fb9083ca36179cb81a3113b"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/retained-archive.log",
+      "before": null,
+      "after": "3cae169938ab6b86ef9b99f2f712fa841517aec0"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/retained-ca05-source.log",
+      "before": null,
+      "after": "10e677e0bc73753391501a53877d584fc00a5fd7"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/retained-parity-source.log",
+      "before": null,
+      "after": "21cf594e3b3ba836bcc2e54d7f79eeb7e1783c93"
+    },
+    {
+      "path": "qualification/ca05/run-52001622111/syntax.log",
+      "before": null,
+      "after": "aedca2d432643839f858adbd6d8b6004c8d19a36"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/RECEIPT.json",
+      "before": null,
+      "after": "b2e51836ae521bb3ea7e1cb83ffa3140d58b3206"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/SCOPE.json",
+      "before": null,
+      "after": "0c5645ce9429a0a85baf4367f603f1ef0074839e"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/SHA256SUMS",
+      "before": null,
+      "after": "2ce39c9b367c69c532d8ab36886a55b64dfa5bcf"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/SOURCE",
+      "before": null,
+      "after": "aec34a160febb0676354127356b093caf0747553"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/SOURCE-CHECKSUMS",
+      "before": null,
+      "after": "8ac4920c761d0e41bb5951a2af165fb288f0c19b"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/ZIP-SHA256SUMS",
+      "before": null,
+      "after": "8d8c7c89ae25ff541d65c28a7a3796656dc96e55"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/activation.log",
+      "before": null,
+      "after": "c69a3297e261826e5a1957cfc446e9ecd89c330c"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/browser.log",
+      "before": null,
+      "after": "f28deaea7cfc2b87f967eec50667fed178d88f0e"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/build.log",
+      "before": null,
+      "after": "b2c883cdd7acd22329c16a2b6b9f86abe3434d46"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/original.zip",
+      "before": null,
+      "after": "f69ef4133c5c49213b8ee2843739c74718f08234"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/postgres.log",
+      "before": null,
+      "after": "8c67f0e054f34b8880c403ab787900fc696b979e"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/publication.log",
+      "before": null,
+      "after": "8189fb5eb133ac93b8adeb7dfa4b5a474d66a613"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/retained-ai-source.log",
+      "before": null,
+      "after": "d66e5050455456758fb9083ca36179cb81a3113b"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/retained-archive.log",
+      "before": null,
+      "after": "749a52fdc211f2f2d47ffe8b1154b972d7f2c579"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/retained-parity-source.log",
+      "before": null,
+      "after": "21cf594e3b3ba836bcc2e54d7f79eeb7e1783c93"
+    },
+    {
+      "path": "qualification/ca05/run-52004032616/retained-source.log",
+      "before": null,
+      "after": "568cfa4cb523dde1eb624c23b1d09d1d776fc825"
+    },
+    {
+      "path": "services/bong-goggles-account-social/canasta_http.go",
+      "before": null,
+      "after": "38802fee8f08c9787d5b7898a3dbe1e503043b79"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_canasta_bots.go",
+      "before": null,
+      "after": "156bf486fd06be0965f9b1cc9f9dd478301c2db9"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_canasta_integration_test.go",
+      "before": null,
+      "after": "314c203541ee24abecd9099bb4ef7b2adccfbe67"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_canasta_matches.go",
+      "before": null,
+      "after": "6a944198182c4f3e2962691e4332cbc95f80ef3e"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_canasta_test.go",
+      "before": null,
+      "after": "a2d3406aee8fec8f6956b750925c89dc8704e30c"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_rooms.go",
+      "before": "1eaadf01fff02a26786a4ddc61bfcf7f4f3b41af",
+      "after": "efd06438b044e7cc1f722165f765ffed6885e1d9"
+    },
+    {
+      "path": "services/bong-goggles-account-social/classic_rooms_actions.go",
+      "before": "5e2fe16d8eaa2a6c88cea5ed3f9b42292d9c7d5f",
+      "after": "5ff9217903cb36d692e209d9a774d9b47283012f"
+    },
+    {
+      "path": "services/bong-goggles-account-social/http.go",
+      "before": "3957b9d8e93eb2060442b51476d8edc9185b7ec7",
+      "after": "3942f80f149bd825744ecc6ff0d731f6121840f9"
+    },
+    {
+      "path": "services/bong-goggles-account-social/migrations/028_canasta_matches.sql",
+      "before": null,
+      "after": "79231f60bbd546759cc68382f35ee7bf79668fae"
+    },
+    {
+      "path": "services/bong-goggles-account-social/store.go",
+      "before": "7ff1dc715d1c7c15918f0a20f263c9713f75310e",
+      "after": "1f417df20aef724597ea16e487d4166bc2e41882"
+    }
+  ],
+  "scope_jobs_passed": 8,
+  "existing_jobs_skipped": 102,
+  "unchanged_qualified_tests": 73,
+  "previous_evidence": 49,
+  "release": "NO_GO"
+}

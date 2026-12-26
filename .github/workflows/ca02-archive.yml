@@ -1,0 +1,54 @@
+name: CA-02 archive-only evidence custody
+on:
+  push:
+    branches: [implementation/ca-02-engine]
+    paths: ['.github/workflows/ca02-archive.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ca02-evidence-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - name: Retrieve and independently verify successful CA-02 archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 82a743995679f11e6e715f191f7bea681f9d4a88
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/ca02-archive.yml
+          dest=qualification/ca02/run-51910582810
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17897566214/zip" > "$dest/run-51910582810.zip"
+          echo '6b5ecdbbf3e6897ed90602375c24fb814b0353d2e98ce0b130b0692b03e98bd0  run-51910582810.zip' > "$dest/ZIP-SHA256SUMS"
+          (cd "$dest" && sha256sum -c ZIP-SHA256SUMS && unzip -q run-51910582810.zip && sha256sum -c SHA256SUMS && test "$(wc -l < SHA256SUMS)" -eq 9)
+          test "$(cat "$dest/SOURCE")" = 82a743995679f11e6e715f191f7bea681f9d4a88
+          sha256sum -c "$dest/SOURCE-CHECKSUMS"
+          cmp "$dest/javascript.json" "$dest/go.json"
+          python3 - "$dest" <<'PY'
+          import json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          p=json.loads((d/'PARITY.json').read_text())
+          assert p['exact'] and p['vectors']==49 and p['transitions']==199 and p['accepted']==168 and p['rejected']==31 and p['projections']==802 and p['completeMatches']==3
+          assert p['jsSha256']==p['goSha256']=='77586e6b3d08f17cfd63c633224934f2fbd07a9f05e4437674230b52aa22f8cb'
+          (d/'RECEIPT.json').write_text(json.dumps({'source': '82a743995679f11e6e715f191f7bea681f9d4a88','run':51910582810,'artifact':17897566214,'checksums':9,'parity':p},indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$dest"
+          git commit -m 'CA-02 evidence: permanently archive qualified independent engine results'
+          readback=$(mktemp -d)
+          git archive HEAD "$dest" | tar -xf - -C "$readback"
+          (cd "$readback/$dest" && sha256sum -c ZIP-SHA256SUMS && sha256sum -c SHA256SUMS)
+          git push origin HEAD:refs/heads/implementation/ca-02-engine
+          echo "Archived and verified commit $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

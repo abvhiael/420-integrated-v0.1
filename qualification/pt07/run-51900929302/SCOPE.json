@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "base": "b5034aa7c7d7a9247bb01b6c176dae6d51a09caf",
+  "changed": [
+    ".github/workflows/bong-goggles-web.yml",
+    ".github/workflows/pt07-currency.yml",
+    "bong-goggles/web/core/potopoly-currency-preview.js",
+    "bong-goggles/web/core/potopoly-currency.js",
+    "bong-goggles/web/core/potopoly-table.css",
+    "bong-goggles/web/core/potopoly-table.html",
+    "bong-goggles/web/core/potopoly-table.js",
+    "bong-goggles/web/scripts/qualify-pt07-browser.mjs",
+    "bong-goggles/web/scripts/qualify-web.mjs",
+    "bong-goggles/web/test/potopoly-currency.test.js"
+  ],
+  "assetIdentities": {
+    "1": "47dc0538c05d2704d26be7ce34baedd359523507",
+    "5": "2db36a6e4a42a4f2d587e010131d254b687dc93a",
+    "10": "7baf1ee3261d41c9c573f8ef4cc758ebc5b7aace",
+    "25": "0a731365a848b2113b91591e6c1fb3a1e941c123",
+    "100": "5f6210f8cce8ca09852f375bbf9a9e18e593cdf3",
+    "500": "a95eb1b3ee160bff145c2caad76d7308552d1e50"
+  },
+  "engineUnchanged": true,
+  "diceUnchanged": true,
+  "priorTrajectoriesRetained": 3600
+}

@@ -1,0 +1,41 @@
+TAP version 13
+# {"inventories":2000,"notes":595443000,"maximumStacks":48}
+# Subtest: empty jackpot, actual $1 bankruptcy, mixed deposits, collection and write-off
+ok 1 - empty jackpot, actual $1 bankruptcy, mixed deposits, collection and write-off
+  ---
+  duration_ms: 6.400965
+  type: 'test'
+  ...
+# Subtest: restored hundreds and exceptionally large valid journals; exact bounded deterministic layout
+ok 2 - restored hundreds and exceptionally large valid journals; exact bounded deterministic layout
+  ---
+  duration_ms: 176.123039
+  type: 'test'
+  ...
+# Subtest: adjacent events animate once, duplicates/gaps/restoration do not replay, stale and corrupt snapshots rejected
+ok 3 - adjacent events animate once, duplicates/gaps/restoration do not replay, stale and corrupt snapshots rejected
+  ---
+  duration_ms: 3.075062
+  type: 'test'
+  ...
+# Subtest: same-command bail then collection, empty collection and zero write-off preserve exact inventory
+ok 4 - same-command bail then collection, empty collection and zero write-off preserve exact inventory
+  ---
+  duration_ms: 1.590029
+  type: 'test'
+  ...
+# Subtest: layout stress: 2000 inventories, six denominational counts, stable scatter
+ok 5 - layout stress: 2000 inventories, six denominational counts, stable scatter
+  ---
+  duration_ms: 41.58214
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 303.087837

@@ -10,7 +10,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R04 | Database architecture, migrations and isolation | CLOSED |
 | GROW-R05 | Tenant, membership and facility administration | CLOSED |
 | GROW-R06 | Plant lifecycle, genetics and cultivation records | CLOSED |
-| GROW-R07 | Environmental telemetry and equipment observation | PROPOSED |
+| GROW-R07 | Environmental telemetry and equipment observation | IN PROGRESS |
 | GROW-R08 | Harvest, inventory, traceability and analytics | PROPOSED |
 | GROW-R09 | Dashboard completeness, accessibility and scaling | PROPOSED |
 | GROW-R10 | 420Location, Registry and public discovery | PROPOSED |

@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–GROW-R05 closed; GROW-R06 assigned; subsequent milestones proposed pending implementation authorization",
+  "scope_authorization": "GROW-R01–GROW-R06 closed; GROW-R07 assigned; later milestones proposed pending authorization",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -543,7 +543,8 @@
     {
       "id": "GROW-R07",
       "title": "Environmental telemetry and equipment observation",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PENDING"
     },
     {
       "id": "GROW-R08",

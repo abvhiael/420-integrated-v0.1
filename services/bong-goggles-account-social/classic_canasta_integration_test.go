@@ -14,6 +14,7 @@ import(
  "net"
  "net/http"
  "net/http/httptest"
+ "net/url"
  "os"
  "os/exec"
  "path/filepath"
@@ -187,4 +188,19 @@ func TestCA05AuthenticatedBrowserRecovery(t *testing.T){
  if raw:=ca05Read(t,store.DB,capture.ID);int64(raw.Version)+1!=capture.Revision+1{t.Fatal("capture duplicated")}
  if raw:=ca05Read(t,store.DB,permission.ID);raw.Permission!="yes"||int64(raw.Version)+1!=permission.Revision+1{t.Fatal("permission duplicated")}
  for _,id:=range []string{capture.ID,permission.ID}{if e=h.Canasta.Verify(context.Background(),id);e!=nil{t.Fatal("browser journal",e)}}
+}
+
+func TestCA05RestrictedGrants(t *testing.T){
+ store,_,_,_,_:=ca05Fixture(t);ctx:=context.Background();id,e:=newID();if e!=nil{t.Fatal(e)};role:="ca05_"+strings.ReplaceAll(id,"-","")
+ if _,e=store.DB.Exec("CREATE ROLE "+role+" NOLOGIN");e!=nil{t.Fatal(e)}
+ defer func(){_,_=store.DB.Exec("DROP OWNED BY "+role);_,_=store.DB.Exec("DROP ROLE "+role)}()
+ if _,e=store.DB.Exec("GRANT USAGE ON SCHEMA bg_account_social TO "+role);e!=nil{t.Fatal(e)}
+ grants,e:=os.ReadFile("../../deployments/bong-goggles-canasta/runtime-grants.sql");if e!=nil{t.Fatal(e)}
+ if _,e=store.DB.Exec(strings.ReplaceAll(string(grants),":\"runtime_role\"",role));e!=nil{t.Fatal(e)}
+ dsn,e:=url.Parse(os.Getenv("ACCOUNT420_TEST_DSN"));if e!=nil{t.Fatal(e)};q:=dsn.Query();q.Set("options","-c role="+role);dsn.RawQuery=q.Encode()
+ db,e:=sql.Open("postgres",dsn.String());if e!=nil{t.Fatal(e)};defer db.Close();restricted,e:=NewStore(db);if e!=nil{t.Fatal(e)}
+ if e=restricted.ReadyCanasta(ctx);e!=nil{t.Fatal("restricted grants rejected",e)}
+ if _,e=store.DB.Exec("GRANT UPDATE ON bg_account_social.canasta_events TO "+role);e!=nil{t.Fatal(e)}
+ if e=restricted.ReadyCanasta(ctx);!errors.Is(e,ErrUnavailable){t.Fatal("mutable journal role accepted",e)}
+ t.Log("CA05 RESTRICTED GRANTS FAIL-CLOSED PASS")
 }

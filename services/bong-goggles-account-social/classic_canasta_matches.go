@@ -104,7 +104,7 @@ func canastaAvatar(n int)string{return fmt.Sprintf("avatar-%02d.png",n)}
 func validCanastaAvatar(s string)bool{for i:=1;i<=12;i++{if s==canastaAvatar(i){return true}};return false}
 func validCanastaAction(a CanastaAction)bool{return uuid.MatchString(a.RequestID)&&a.ExpectedRevision>=1&&a.ExpectedRevision<=12001&&len(a.Command)>0&&len(a.Command)<=3500&&noDuplicateJSON(a.Command)}
 func canastaCommand(raw []byte)(ca.Command,error){
- c,e:=ca.DecodeCommand(raw);if e!=nil{return c,ErrInvalid};var fields map[string]json.RawMessage;if json.Unmarshal(raw,&fields)!=nil{return c,ErrInvalid}
+ if !noDuplicateJSON(raw){return ca.Command{},ErrInvalid};c,e:=ca.DecodeCommand(raw);if e!=nil{return c,ErrInvalid};var fields map[string]json.RawMessage;if json.Unmarshal(raw,&fields)!=nil{return c,ErrInvalid}
  allowed:=map[string]bool{"type":true,"seat":true,"version":true}
  switch c.Type{case "draw","next":case "discard":allowed["card"]=true;if c.Card==""{return c,ErrInvalid}
  case "capture","meld":allowed["melds"]=true

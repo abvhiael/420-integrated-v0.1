@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: Catalogue games use their own approved catalogue artwork without changing links or availability
+ok 1 - Catalogue games use their own approved catalogue artwork without changing links or availability
+  ---
+  duration_ms: 2.883345
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.839916

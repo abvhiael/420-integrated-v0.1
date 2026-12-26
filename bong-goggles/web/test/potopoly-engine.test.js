@@ -162,7 +162,7 @@ test('PT-04 recoverable card obligations, bankruptcy and turn control',()=>{
  // Preloaded pots in existing isolated fixtures represent already-posted historical
  // entries, not a production setter. New live matches always start with zero.
 function seedPot(s,amounts){for(const amount of amounts){const reason=amount===75?'high-risk':amount===150?'licensing':'tax',source=amount===75?41:amount===150?2:17;const seq=++s.seq,bills=denominations(amount);s.pot+=amount;s.potBills=s.potBills.map((n,i)=>n+bills[i]);s.ledger.push({id:s.matchId+':'+seq+':'+reason+':'+source,seq,origin:seq,actor:0,reason,source,amount,due:amount,writeOff:0,balance:s.pot,bills,status:'paid'});}}
-const last=s=>s.ledger.at(-1);
+function last(s){return s.ledger.at(-1);}
 test('PT-05.1–.6 exact denomination and contribution ledger',()=>{
  assert.deepEqual(DENOMINATIONS,[500,100,25,10,5,1]);assert.deepEqual(denominations(42),[0,0,1,1,1,2]);assert.deepEqual(denominations(550),[1,0,2,0,0,0]);
  for(const n of [...Array.from({length:5001},(_,i)=>i),999999,Number.MAX_SAFE_INTEGER]){

@@ -4,7 +4,7 @@ Status: QUALIFIED AND CLOSED, effective upon verified integration into main (202
 
 The standalone local preview is `/core/canasta-table.html`. CA-01 catalogue/online routes remain gated; production publication is CA-09. The existing CA-02 JavaScript engine is the sole rules authority. No API calls, account, wallet, wagers or authenticated storage are used.
 
-Features: two/three/four real seats, per-seat avatar and username, turn/partnership/score/card-count panels, local hot-seat privacy, a continuously visible single-human hand, horizontal scroll and expansion, rank/suit/manual arrangement, multi-selection and wild allocation, legal capture/meld/discard/exit/permission controls, score journal, history, integrated rules, options and fullscreen. Basic computer turns consume legal witnesses; differentiated AI is CA-04. Presentation effects use committed transitions, adjustable speed, reduced motion, optional local sound, natural/mixed stack inspection, and frozen-pile marking. Local save schema v1 retains an exact canonical replay journal, manual hand order, distinct storage namespace, import/export, corrupt quarantine and confirmed restart/rematch.
+Features: two/three/four real seats, per-seat avatar and username, turn/partnership/score/card-count panels, local hot-seat privacy, a continuously visible single-human hand, horizontal scroll and expansion, rank/suit/manual arrangement, multi-selection and wild allocation, legal capture/meld/discard/exit/permission controls, score journal, history, integrated rules, options and fullscreen. Computer turns now consume the qualified CA-04 per-seat strategy; the CA-03 results below describe the original qualified baseline. Presentation effects use committed transitions, adjustable speed, reduced motion, optional local sound, natural/mixed stack inspection, and frozen-pile marking. Local save schema v1 retains an exact canonical replay journal, manual hand order, distinct storage namespace, import/export, corrupt quarantine and confirmed restart/rematch.
 
 ## Acceptance register
 
@@ -28,4 +28,4 @@ Features: two/three/four real seats, per-seat avatar and username, turn/partners
 - Full-match terminal scores: two seats 5370/3800, three seats 8060/6420/6420, four seats 5155/4280/5155/4280.
 - Exact source integration verified by unchanged baseline and archive-only descendant; no additional application qualification needed.
 
-CA-04–CA-10 remain planned. CA-04 differentiates computer strategy; CA-05–CA-06 implement authenticated multiplayer/social functionality; CA-07 expands responsive and accessibility qualification; CA-09–CA-10 govern production activation. BC-17 remains open.
+CA-04 is qualified in the [AI acceptance register](CA-04-AI.md); CA-05–CA-10 remain planned. CA-05–CA-06 implement authenticated multiplayer/social functionality; CA-07 expands responsive and accessibility qualification; CA-09–CA-10 govern production activation. BC-17 remains open.

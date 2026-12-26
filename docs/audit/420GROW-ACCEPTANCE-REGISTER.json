@@ -659,7 +659,39 @@
       "id": "GROW-R08",
       "title": "Harvest, inventory, traceability and analytics",
       "status": "IN_PROGRESS",
-      "qualification_status": "PENDING"
+      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "qualified_sha": "54287a52501b9497af0407cef6b3f28973678bf8",
+      "qualified_on": "2026-12-26",
+      "qualification_run": 52027116022,
+      "initial_qualification_sha": "fb3b6142b376ad24be2e7eaa57ad1eb0613b56f3",
+      "initial_qualification_run": 52026837543,
+      "qualification": {
+        "migration_assertions_passed": 12,
+        "go_unit_tests_and_subtests_passed": 57,
+        "real_postgres_stock_integration_tests_passed": 1,
+        "dashboard_gateway_tests_and_subtests_passed": 12,
+        "web_tests_passed": 12,
+        "chromium": "PASS",
+        "format_equivalence": "PR_GATE_REQUIRED",
+        "conservation": "PASS",
+        "transaction_recovery": "PASS",
+        "forecasts_separate_from_stock": "PASS"
+      },
+      "evidence": {
+        "initial_archive": "06958f2ee48592b0efd1f29b4c40bdb5490e6a0f",
+        "initial_entries": 27,
+        "corrective_archive": "1f7d96b4600d949d4de62922c98bd3d6f0963721",
+        "corrective_entries": 8,
+        "manifest_entries_verified": 35
+      },
+      "integration": "PENDING",
+      "release": "NO_GO",
+      "ci": {
+        "initial_backend_failure": "one gofmt-only fixture discrepancy after functional success",
+        "initial_browser_failure": "test accessed trace form during page refresh",
+        "successful_application_suites_repeated": 0,
+        "unrelated_application_jobs_executed": 0
+      }
     },
     {
       "id": "GROW-R09",

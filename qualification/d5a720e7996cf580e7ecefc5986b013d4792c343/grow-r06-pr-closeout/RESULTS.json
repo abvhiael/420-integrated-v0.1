@@ -1,0 +1,12 @@
+{
+  "pr": 1838,
+  "head": "d5a720e7996cf580e7ecefc5986b013d4792c343",
+  "base": "9e704eff4d97faeb2ac275df2480d68d8d8403b2",
+  "scope_jobs_passed": 8,
+  "existing_jobs_skipped": 125,
+  "qualified_source": "1ff2a2b6e6daf841864f86dfb277f050a0854064",
+  "qualification_manifest_entries": 47,
+  "unrelated_application_workflows_executed": 0,
+  "successful_application_suites_repeated": 0,
+  "release": "NO_GO"
+}

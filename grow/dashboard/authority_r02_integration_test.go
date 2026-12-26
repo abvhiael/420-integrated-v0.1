@@ -18,8 +18,8 @@ func TestR02PrivateSQLAuthorityBoundary(t *testing.T) {
 	action(t, mux, cookie, "facilities", map[string]any{"operation": "create", "kind": "FACILITY", "label": label}, http.StatusNoContent)
 	for _, attempt := range []struct {
 		section string
-		input map[string]any
-		want int
+		input   map[string]any
+		want    int
 	}{
 		{"facilities", map[string]any{"operation": "claim", "kind": "FACILITY", "label": "unauthorized"}, 403},
 		{"inventory", map[string]any{"operation": "settle"}, 403},
@@ -40,16 +40,20 @@ func TestR02PrivateSQLAuthorityBoundary(t *testing.T) {
 			t.Fatalf("public/authority path reached private data: %s %d", path, w.Code)
 		}
 	}
-	anon := api(t, mux, &http.Cookie{Name:CookieName,Value:"invalid"}, "GET", "/v1/private/dashboard/facilities", nil, false)
+	anon := api(t, mux, &http.Cookie{Name: CookieName, Value: "invalid"}, "GET", "/v1/private/dashboard/facilities", nil, false)
 	if anon.Code != http.StatusUnauthorized || strings.Contains(anon.Body.String(), label) {
 		t.Fatalf("anonymous private disclosure: %d %s", anon.Code, anon.Body.String())
 	}
 	tx, err := db.BeginTx(context.Background(), nil)
-	if err != nil { t.Fatal(err) }
+	if err != nil {
+		t.Fatal(err)
+	}
 	defer tx.Rollback()
-	if _, err := tx.Exec("SELECT set_config('grow.tenant_id',$1,true)", tenantA); err != nil { t.Fatal(err) }
+	if _, err := tx.Exec("SELECT set_config('grow.tenant_id',$1,true)", tenantA); err != nil {
+		t.Fatal(err)
+	}
 	var count int
-	if err := tx.QueryRow("SELECT count(*) FROM grow_private.facilities WHERE tenant_id=$1::uuid",tenantA).Scan(&count); err != nil || count != 1 {
-		t.Fatalf("unexpected database writes: count=%d err=%v",count,err)
+	if err := tx.QueryRow("SELECT count(*) FROM grow_private.facilities WHERE tenant_id=$1::uuid", tenantA).Scan(&count); err != nil || count != 1 {
+		t.Fatalf("unexpected database writes: count=%d err=%v", count, err)
 	}
 }

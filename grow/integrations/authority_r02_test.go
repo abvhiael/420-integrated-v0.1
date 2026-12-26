@@ -3,9 +3,9 @@ package integrations
 import (
 	"context"
 	"errors"
+	"github.com/420integrated/420-integrated/grow/security"
 	"testing"
 	"time"
-	"github.com/420integrated/420-integrated/grow/security"
 )
 
 type r02NotificationSpy struct{ calls int }
@@ -20,7 +20,9 @@ func TestR02DispatchRejectsAuthorityBearingStoredEvents(t *testing.T) {
 			store := &fakeStore{enabled: true, queued: map[string]Event{"event": e}}
 			spy := &r02NotificationSpy{}
 			svc := Service{Store: store, Worker: fakeWorker{}, Notifier: spy}
-			if err := svc.Queue(context.Background(), owner("a", security.Owner), e, now); !errors.Is(err, ErrInvalid) { t.Fatalf("queue: %v", err) }
+			if err := svc.Queue(context.Background(), owner("a", security.Owner), e, now); !errors.Is(err, ErrInvalid) {
+				t.Fatalf("queue: %v", err)
+			}
 			if err := svc.Dispatch(context.Background(), "a", "worker", now); !errors.Is(err, ErrDenied) || spy.calls != 0 || store.sent {
 				t.Fatalf("unsafe dispatch: err=%v calls=%d accepted=%v", err, spy.calls, store.sent)
 			}

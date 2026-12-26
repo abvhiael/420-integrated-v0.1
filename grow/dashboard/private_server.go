@@ -48,6 +48,7 @@ func verifyCSRF(r *http.Request) bool {
 	want, _ := hex.DecodeString(csrfToken(cookie.Value))
 	return subtle.ConstantTimeCompare(header, want) == 1
 }
+
 // Only these application-local operations may be delegated to an Actions adapter.
 // A session assertion is a restriction on this set, never a new authority.
 func localAction(section, operation string) bool {

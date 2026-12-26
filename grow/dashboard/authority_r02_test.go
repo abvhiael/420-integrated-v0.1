@@ -20,7 +20,7 @@ func TestR02PrivateAuthorityBoundary(t *testing.T) {
 	active := Session{TenantID: "tenant", SubjectID: "owner", Sections: []string{"plants", "inventory", "advice", "notifications"}, Actions: []string{"plants.create", "inventory.adjust", "advice.review"}, ExpiresAt: time.Now().Add(time.Hour)}
 	for _, tc := range []struct {
 		name, section, body, injected string
-		status int
+		status                        int
 	}{
 		{"valid local action", "plants", `{"operation":"create","label":"seed"}`, "", 204},
 		{"claim", "plants", `{"operation":"claim"}`, "plants.claim", 403},
@@ -39,7 +39,9 @@ func TestR02PrivateAuthorityBoundary(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			session := active
 			session.Actions = append([]string(nil), active.Actions...)
-			if tc.injected != "" { session.Actions = append(session.Actions, tc.injected) }
+			if tc.injected != "" {
+				session.Actions = append(session.Actions, tc.injected)
+			}
 			spy := &r02ActionSpy{}
 			srv := PrivateServer{Handler: Handler{Auth: fakeAuth{session: session}}, Actions: spy}
 			req := httptest.NewRequest("POST", "https://grow.example/v1/private/action/"+tc.section, strings.NewReader(tc.body))
@@ -52,7 +54,9 @@ func TestR02PrivateAuthorityBoundary(t *testing.T) {
 			if w.Code != tc.status || (spy.calls == 1) != (tc.status == 204) {
 				t.Fatalf("status %d, adapter calls %d; want status %d", w.Code, spy.calls, tc.status)
 			}
-			if w.Header().Get("Cache-Control") != "no-store, private" { t.Fatal("private response cacheable") }
+			if w.Header().Get("Cache-Control") != "no-store, private" {
+				t.Fatal("private response cacheable")
+			}
 		})
 	}
 }
@@ -64,5 +68,7 @@ func TestR02SessionDoesNotAdvertiseProtocolAuthority(t *testing.T) {
 	req.AddCookie(&http.Cookie{Name: CookieName, Value: "tenant.session.secret"})
 	w := httptest.NewRecorder()
 	srv.ServeHTTP(w, req)
-	if w.Code != 403 || strings.Contains(w.Body.String(), "inventory.settle") { t.Fatalf("advertised authority: %d %s", w.Code, w.Body.String()) }
+	if w.Code != 403 || strings.Contains(w.Body.String(), "inventory.settle") {
+		t.Fatalf("advertised authority: %d %s", w.Code, w.Body.String())
+	}
 }

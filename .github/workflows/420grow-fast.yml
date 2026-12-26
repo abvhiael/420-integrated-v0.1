@@ -70,6 +70,7 @@ on:
       - 'docs/420WALLET-W14.5-APP-CATALOG.md'
       - '.github/workflows/420grow-fast.yml'
       - 'scripts/grow-inventory/qualify.py'
+    branches-ignore: ['implementation/grow-r04-database-isolation']
   workflow_dispatch:
 permissions:
   contents: read

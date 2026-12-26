@@ -112,7 +112,7 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
   const prefix="/v1/private/dashboard/";
   if(typeof path!=="string"||!path.startsWith(prefix))throw Error("Private read denied");
   const url=new URL(path,origin),section=url.pathname.slice(prefix.length);
-  if(url.origin!==origin||url.hash||!session.sections.includes(section)||url.search&&!["cultivation","lineage","plant_history"].includes(section))throw Error("Private read denied");
+  if(url.origin!==origin||url.pathname!==path.split("?")[0]||path.includes("#")||!session.sections.includes(section)||url.search&&!["cultivation","lineage","plant_history"].includes(section))throw Error("Private read denied");
   return request(path);
  };
  return {session,request:read,post,logout};

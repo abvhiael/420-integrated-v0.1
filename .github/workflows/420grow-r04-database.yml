@@ -144,14 +144,8 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 "$GROW_DATABASE_DASHBOARD_ADMIN_DSN" -f scripts/grow-identity/fixture.sql -f grow/dashboard/qualify.sql | tee /tmp/grow-r04-evidence/dashboard-fixture.log
           psql -X -v ON_ERROR_STOP=1 "$GROW_DATABASE_DASHBOARD_ADMIN_DSN" -c 'REVOKE grow_v2_test_runtime FROM grow_v2_dashboard_ci'
           psql -X -v ON_ERROR_STOP=1 "$GROW_DATABASE_DASHBOARD_OWNER_DSN" -v runtime_role=grow_v2_dashboard_ci -f grow/storage/runtime-grants.sql | tee /tmp/grow-r04-evidence/dashboard-grants.log
-          GROW_DASHBOARD_TEST_DSN=postgresql://grow_v2_dashboard_ci:ci-private-only@127.0.0.1:5432/growdashboard?sslmode=disable GROW_MIGRATION_DATABASE_URL="$GROW_DATABASE_DASHBOARD_ADMIN_DSN" go test -race -json -tags grow_integration -count=1 -run '^TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd /tmp/grow-r04-evidence
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-          sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+          GROW_DASHBOARD_TEST_DSN=postgresql://grow_v2_dashboard_ci:ci-private-only@127.0.0.1:5432/growdashboard?sslmode=disable GROW_MIGRATION_DATABASE_URL="$GROW_DATABASE_DASHBOARD_ADMIN_DSN" go test -race -json -tags grow_integration -count=1 -run '^TestPrivatePostgresRealSessionsScopedReadsWritesAndRevocation$' ./grow/dashboard | tee /tmp/grow-r04-evidence/dashboard.jsonl
+      - name: Seal qualification evidence
         if: always()
         with:
           name: grow-r04-database-${{ github.sha }}
@@ -221,63 +215,3 @@ jobs:
             test "$actual" = "$digest"
           done < /tmp/grow-r04-retain/SHA256SUMS
           echo "GROW-R04_ARCHIVE=$archive"
- ./grow/dashboard | tee /tmp/grow-r04-evidence/dashboard.jsonl
-      - name: Seal qualification evidence
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd /tmp/grow-r04-evidence
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-          sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: grow-r04-database-${{ github.sha }}
-          path: /tmp/grow-r04-evidence/
-          if-no-files-found: error
-          retention-days: 30
-  archive:
-    needs: database
-    if: needs.database.result == 'success' && github.ref == 'refs/heads/implementation/grow-r04-database-isolation'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: qualification-evidence
-          fetch-depth: 1
-          persist-credentials: true
-          lfs: false
-          submodules: false
-          sparse-checkout: |
-            /qualification/${{ github.sha }}/
-          sparse-checkout-cone-mode: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: grow-r04-database-${{ github.sha }}
-          path: /tmp/grow-r04-retain
-      - name: Verify and permanently retain exact-source evidence
-        shell: bash
-        run: |
-          set -euo pipefail
-          (cd /tmp/grow-r04-retain && sha256sum -c SHA256SUMS && test "$(cat SOURCE)" = "$GITHUB_SHA" && test "$(cat RUN-ID)" = "$GITHUB_RUN_ID")
-          dest="qualification/$GITHUB_SHA/grow-r04-database"
-          test ! -e "$dest"
-          mkdir -p "$dest"
-          cp -a /tmp/grow-r04-retain/. "$dest/"
-          git add -f "$dest"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "[skip ci] [CF-Pages-Skip] Archive GROW-R04 exact PostgreSQL evidence $GITHUB_SHA"
-          git push origin HEAD:qualification-evidence || {
-            git fetch --depth=1 origin qualification-evidence
-            git rebase FETCH_HEAD
-            git push origin HEAD:qualification-evidence
-          }
-          git rev-parse HEAD
-          (cd "$dest" && sha256sum -c SHA256SUMS)
-          (cd "$first" && sha256sum -c SHA256SUMS)

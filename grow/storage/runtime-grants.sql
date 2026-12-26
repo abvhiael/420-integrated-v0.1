@@ -47,6 +47,9 @@ SELECT format('GRANT SELECT ON grow_private.sensor_registry TO %I', :'runtime_ro
 SELECT format('GRANT SELECT ON grow_private.observations TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.equipment TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.cultivation_events TO %I', :'runtime_role') \gexec
+SELECT format('GRANT EXECUTE ON FUNCTION grow_private.record_harvest(text,uuid,uuid,uuid,uuid,double precision,timestamptz,text,text) TO %I', :'runtime_role') \gexec
+SELECT format('GRANT EXECUTE ON FUNCTION grow_private.inventory_change(text,text,uuid,uuid,uuid,uuid,text,text,text,double precision,text,text,text,text,timestamptz) TO %I', :'runtime_role') \gexec
+SELECT format('GRANT EXECUTE ON FUNCTION grow_private.inventory_transfer(text,uuid,uuid,uuid,uuid,uuid,uuid,uuid,double precision,text,text,text,text,timestamptz) TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.harvest_records TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.inventory_lots_v2 TO %I', :'runtime_role') \gexec
 SELECT format('GRANT SELECT ON grow_private.inventory_ledger_v2 TO %I', :'runtime_role') \gexec
@@ -60,12 +63,9 @@ SELECT format('GRANT SELECT ON grow_private.dashboard_action_requests TO %I', :'
 SELECT format('GRANT INSERT ON grow_private.facilities TO %I', :'runtime_role') \gexec
 SELECT format('GRANT INSERT ON grow_private.rooms TO %I', :'runtime_role') \gexec
 SELECT format('GRANT INSERT ON grow_private.zones TO %I', :'runtime_role') \gexec
-SELECT format('GRANT INSERT ON grow_private.harvest_records TO %I', :'runtime_role') \gexec
-SELECT format('GRANT INSERT ON grow_private.inventory_ledger_v2 TO %I', :'runtime_role') \gexec
 SELECT format('GRANT INSERT ON grow_private.ai_reviews TO %I', :'runtime_role') \gexec
 SELECT format('GRANT INSERT ON grow_private.dashboard_sessions TO %I', :'runtime_role') \gexec
 SELECT format('GRANT INSERT ON grow_private.dashboard_action_requests TO %I', :'runtime_role') \gexec
-SELECT format('GRANT INSERT (tenant_id,lot_id,facility_id,zone_id,kind,unit,label,harvest_id,created_by) ON grow_private.inventory_lots_v2 TO %I', :'runtime_role') \gexec
 SELECT format('GRANT UPDATE (name,revision) ON grow_private.facilities TO %I', :'runtime_role') \gexec
 SELECT format('GRANT UPDATE (name,revision) ON grow_private.rooms TO %I', :'runtime_role') \gexec
 SELECT format('GRANT UPDATE (name,revision) ON grow_private.zones TO %I', :'runtime_role') \gexec

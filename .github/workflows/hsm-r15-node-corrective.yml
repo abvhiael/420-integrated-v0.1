@@ -30,6 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts/hsm-r15
+          cp artifacts/hsm-r15-prior/qualified-candidate.txt artifacts/hsm-r15/foundry-qualified-candidate.txt
           cp artifacts/hsm-r15-prior/contract-replacement.log artifacts/hsm-r15/
           cp artifacts/hsm-r15-prior/sol-*.log artifacts/hsm-r15/
           cp artifacts/hsm-r15-prior/abi-replacement.log artifacts/hsm-r15/

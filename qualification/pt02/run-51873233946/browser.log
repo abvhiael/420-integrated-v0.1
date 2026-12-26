@@ -1,0 +1,11 @@
+{"viewport":1440,"checkpoint":"token exclusion","native":{"disabled":true,"attribute":true,"native":true},"duplicateRejected":true,"released":true}
+{"width":1440,"height":900,"route":true,"artwork":true,"seatCounts":[2,4,6],"uniqueTokens":true,"nativeDisabled":true,"duplicateRejected":true,"tokenRelease":true,"fullscreen":true,"rules":true,"print":true,"gated":true,"overflow":false,"errors":[]}
+{"viewport":1024,"checkpoint":"token exclusion","native":{"disabled":true,"attribute":true,"native":true},"duplicateRejected":true,"released":true}
+{"width":1024,"height":768,"route":true,"artwork":true,"seatCounts":[2,4,6],"uniqueTokens":true,"nativeDisabled":true,"duplicateRejected":true,"tokenRelease":true,"fullscreen":true,"rules":true,"print":true,"gated":true,"overflow":false,"errors":[]}
+{"viewport":768,"checkpoint":"token exclusion","native":{"disabled":true,"attribute":true,"native":true},"duplicateRejected":true,"released":true}
+{"width":768,"height":1024,"route":true,"artwork":true,"seatCounts":[2,4,6],"uniqueTokens":true,"nativeDisabled":true,"duplicateRejected":true,"tokenRelease":true,"fullscreen":true,"rules":true,"print":true,"gated":true,"overflow":false,"errors":[]}
+{"viewport":390,"checkpoint":"token exclusion","native":{"disabled":true,"attribute":true,"native":true},"duplicateRejected":true,"released":true}
+{"width":390,"height":844,"route":true,"artwork":true,"seatCounts":[2,4,6],"uniqueTokens":true,"nativeDisabled":true,"duplicateRejected":true,"tokenRelease":true,"fullscreen":true,"rules":true,"print":true,"gated":true,"overflow":false,"errors":[]}
+{"viewport":320,"checkpoint":"token exclusion","native":{"disabled":true,"attribute":true,"native":true},"duplicateRejected":true,"released":true}
+{"width":320,"height":640,"route":true,"artwork":true,"seatCounts":[2,4,6],"uniqueTokens":true,"nativeDisabled":true,"duplicateRejected":true,"tokenRelease":true,"fullscreen":true,"rules":true,"print":true,"gated":true,"overflow":false,"errors":[]}
+PT-02 Chromium: 5 responsive configurations passed

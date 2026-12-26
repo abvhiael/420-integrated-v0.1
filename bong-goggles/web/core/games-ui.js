@@ -35,12 +35,13 @@ const catalogueLogos=Object.freeze({
  "rollin-stoned": "rollin-stoned/logos/rollin-stoned-logo.png",
  "spades": "spades/spades-logo.png",
  "500": "500/500-logo.png",
+ "potopoly": "potopoly/potopoly-logo.png",
  "cross-country-chaos": "cross-country-chaos/cross-country-chaos-logo.png"
 });
 const catalogueLogo=game=>Object.hasOwn(catalogueLogos,game.id)?'<img class="gf-catalogue-logo" src="/assets/games/'+catalogueLogos[game.id]+'" alt="" decoding="async">':gameLogo(game);
 const gameTile=game=>{
-const url='/games/'+game.id;
-return '<article class="games-catalogue__tile"><div>'+catalogueLogo(game)+'<small class="games-catalogue__phase">'+escapeHtml(game.milestone??(game.status==='planned'?'Planned':'BongGoggles'))+'</small><h3><a href="'+escapeHtml(url)+'" data-route="classic-game">'+escapeHtml(game.title)+'</a></h3><p>'+escapeHtml(game.description||'Traditional tabletop game.')+'</p></div><p class="games-catalogue__meta">'+escapeHtml(game.players)+' players · '+escapeHtml(statusText(game))+'</p>'+(['go','hearts','go-fish','crazy-eights'].includes(game.id)?'<a href="'+url+'/play" data-route="classic-game">Play '+escapeHtml(game.title)+'</a>':game.id==='mahjong'?'<a href="'+url+'/play" data-route="classic-game">Play local Mahjong</a>':game.id==='spades'?'<a href="'+url+'/play/">Play local Spades</a>':game.id==='500'?fhLinks:'')+'</article>';
+const url='/games/'+game.id+(game.id==='potopoly'?'/':'');
+return '<article class="games-catalogue__tile"><div>'+catalogueLogo(game)+'<small class="games-catalogue__phase">'+escapeHtml(game.milestone??(game.status==='planned'?'Planned':'BongGoggles'))+'</small><h3><a href="'+escapeHtml(url)+'"'+(game.id==='potopoly'?'':' data-route="classic-game"')+'>'+escapeHtml(game.title)+'</a></h3><p>'+escapeHtml(game.description||'Traditional tabletop game.')+'</p></div><p class="games-catalogue__meta">'+escapeHtml(game.players)+' players · '+escapeHtml(statusText(game))+'</p>'+(['go','hearts','go-fish','crazy-eights'].includes(game.id)?'<a href="'+url+'/play" data-route="classic-game">Play '+escapeHtml(game.title)+'</a>':game.id==='mahjong'?'<a href="'+url+'/play" data-route="classic-game">Play local Mahjong</a>':game.id==='spades'?'<a href="'+url+'/play/">Play local Spades</a>':game.id==='500'?fhLinks:'')+'</article>';
 };
 export function renderGameCatalogue({accountIdentityState=null,accountIdentityEnabled=false,backgammonEnabled=false}={}){
 const roadmapById=new Map(CLASSIC_ROADMAP.map(game=>[game.id,game]));
@@ -57,6 +58,7 @@ renderGameAccountPanel(accountIdentityState,{enabled:accountIdentityEnabled})+
 export function renderClassicGamePage(gameId,{screen='intro',view=null,cribbageState=null,labyrinthState=null,chessState=null,checkersEnabled=false,accountIdentityState=null,accountIdentityEnabled=false,backgammonEnabled=false,dominoesEnabled=false,crazyEightsEnabled=false,euchreEnabled=false,goFishEnabled=false,heartsEnabled=false,goEnabled=false}={}){
 const game=classicGameById(gameId);
 if(!game)return card({title:'Game unavailable',body:emptyState({title:'Game not found',message:'Choose a title from the Games catalogue.'})});
+if(game.id==='potopoly')return '<section data-game-screen="'+escapeHtml(screen)+'"><h1>Potopoly</h1><p role="status">Tabletop preview only — gameplay and multiplayer not yet released.</p><a href="/games/potopoly/">Open Potopoly tabletop</a> · <a href="/games/potopoly/#rules">Preview rules</a> · <a href="/games" data-route="games">All Games</a></section>';
 if(game.id==='mahjong'&&['table','play'].includes(screen))return renderMahjongTabletop();
 if(game.id==='mahjong'&&screen==='rules')return '<section><nav><a href="/games/mahjong" data-route="classic-game">Mahjong overview</a> · <a href="/games/mahjong/play" data-route="classic-game">Play local Mahjong</a></nav>'+renderMahjongRules()+'</section>';
 if(game.id==='mahjong'&&screen==='intro')return '<section class="mj-rule-content"><img class="gf-catalogue-logo" src="'+MAHJONG_LOGO+'" alt="Bonggoggles Mahjong"><h1>Four-Player Mahjong</h1><p>Hong Kong Mahjong with four exclusive Bonggoggles cannabis bonus tiles. Play against three computer opponents or share a device with three other players. Local gameplay requires no wallet or account.</p><nav><a href="/games/mahjong/play" data-route="classic-game">Play local Mahjong</a> · <a href="/games/mahjong/rules" data-route="classic-game">Illustrated rules</a> · <a href="/games" data-route="games">All games</a></nav></section>';

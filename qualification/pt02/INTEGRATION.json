@@ -1,0 +1,499 @@
+{
+  "phase": "PT-02",
+  "status": "PASS",
+  "base": "c01ed4f10dfec642712593b3404ab1b39a58075b",
+  "qualifiedSource": "489adf1e76892e2b4250c782a21a23361f541824",
+  "originalPublicationSource": "1851e5b4c0ba4607d4bc70ed2c243df39633bedd",
+  "archiveCommit": "ac8abec95e5beb9479dfe3b9abd14fa46dc6069c",
+  "successfulRun": 51873233946,
+  "originalPublicationRun": 51858855956,
+  "archives": [
+    {
+      "id": 51858855956,
+      "members": 10
+    },
+    {
+      "id": 51867361504,
+      "members": 4
+    },
+    {
+      "id": 51871951197,
+      "members": 6
+    },
+    {
+      "id": 51873233946,
+      "members": 17
+    }
+  ],
+  "independentReadback": {
+    "total": 37,
+    "matched": 37,
+    "archiveCommit": "ac8abec95e5beb9479dfe3b9abd14fa46dc6069c",
+    "method": "Recomputed SHA-256 from independently fetched repository file bytes; all manifest entries matched."
+  },
+  "retainedUnitTests": 2,
+  "retainedPublicationFiles": 1916,
+  "chromiumViewports": 5,
+  "retainedImplementationPaths": [
+    "bong-goggles/web/core/potopoly-table.css",
+    "bong-goggles/web/core/potopoly-table.html",
+    "bong-goggles/web/core/potopoly-table.js",
+    "bong-goggles/web/scripts/build.mjs",
+    "bong-goggles/web/scripts/qualify-pt02-browser.mjs",
+    "bong-goggles/web/test/potopoly-table.test.js"
+  ],
+  "unchangedOriginalProductionPaths": [
+    "bong-goggles/web/core/potopoly-table.js",
+    "bong-goggles/web/core/potopoly-table.css",
+    "bong-goggles/web/core/potopoly-table.html",
+    "bong-goggles/web/scripts/build.mjs",
+    "bong-goggles/web/test/potopoly-table.test.js"
+  ],
+  "artworkObjects": 201,
+  "sharedComposition": {
+    "catalogue": "Exact qualified PT-02 substitutions applied to newer main; reproduces original qualified catalogue when applied to original base; 463-byte growth retained.",
+    "verifier": "FH-08 changes only FH allocation line: classics 103 to 106 and games-ui 710 to 783. PT-02 independent 463-byte growth unchanged."
+  },
+  "policy": "Exact-source one-time integration only. Verify base, all before/after Git blob identities, unchanged implementation, archived evidence and normal merge eligibility before using [skip ci] [CF-Pages-Skip]. No required protection bypass or global CI disable. No reuse on a different base or modified content. No combined full build or live deployment claimed.",
+  "changes": [
+    {
+      "path": ".github/workflows/pt02-tabletop.yml",
+      "before": null,
+      "after": [
+        "100644",
+        "b1570369956aba7b158990c9b03fdfebfd7944aa"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/games-ui.js",
+      "before": [
+        "100644",
+        "e854feb0152c9e2d8a9eae9eb8b62762a54f50a2"
+      ],
+      "after": [
+        "100644",
+        "d0c10dbcfc057bb166fe0a8dd5cb0814f37beb87"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-table.css",
+      "before": null,
+      "after": [
+        "100644",
+        "ea6b56354badb28c5db509053c4e6bef18a5d97f"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-table.html",
+      "before": null,
+      "after": [
+        "100644",
+        "6f98b022f57ad1501f65b6f8efcddf136b71cd9f"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-table.js",
+      "before": null,
+      "after": [
+        "100644",
+        "5915c6fd8260638f8fda17eedf31f8bc66b287a2"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/build.mjs",
+      "before": [
+        "100644",
+        "be1693b72e5ba47face528b20aed22bb61f92c73"
+      ],
+      "after": [
+        "100644",
+        "9c0f974ec8d867eab64705dc475e1f831f17b758"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-pt02-browser.mjs",
+      "before": null,
+      "after": [
+        "100644",
+        "99a2748f315351a3c0059bf9da88573fa24443bf"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-web.mjs",
+      "before": [
+        "100644",
+        "aa04bd5bc4978e1e7816968b94da9eef5dd7ca25"
+      ],
+      "after": [
+        "100644",
+        "ddf233218349d54551bd9114bc718a99fde04a75"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/test/potopoly-table.test.js",
+      "before": null,
+      "after": [
+        "100644",
+        "bd365a66370700dfa0dac374b1104833d50d29ef"
+      ]
+    },
+    {
+      "path": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "before": [
+        "100644",
+        "bb6aadaa43ecbed39ba5b8a65e463d8b5c4ffa7e"
+      ],
+      "after": [
+        "100644",
+        "35bd08b415714a334c62ba82c32c0e2e09572e23"
+      ]
+    },
+    {
+      "path": "docs/BONG-GOGGLES-ROADMAP.md",
+      "before": [
+        "100644",
+        "050cff9d27e3ab7b98a7e0c224aac563d429b246"
+      ],
+      "after": [
+        "100644",
+        "21b406aa7c9238954e106a8f4903c18cbe4d0f4c"
+      ]
+    },
+    {
+      "path": "docs/games/PT-02-TABLETOP.md",
+      "before": null,
+      "after": [
+        "100644",
+        "bb236cda0c5d779a8caf905d6e0bf1b97f8619fb"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/RECEIPT.json",
+      "before": null,
+      "after": [
+        "100644",
+        "238fd75bc7a784b69c0c620b2ac519a86060bf5c"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/RUN-ID",
+      "before": null,
+      "after": [
+        "100644",
+        "23a19665d5bb2729a8d9736c0a592721225fb3b1"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/SCOPE.json",
+      "before": null,
+      "after": [
+        "100644",
+        "f80e34e8e0862c183687ab3ad118b30cae5a1c90"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/SHA256SUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "051b6b39c11eabefcba421baa3e9a21f324cd043"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/SOURCE-CHECKSUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "55e43831ff5eefbbf268e37ca2aa90467d7d9fc5"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/SOURCE-SHA",
+      "before": null,
+      "after": [
+        "100644",
+        "363803b65b147dd4d4621bc5c0c9360cbc9b9a79"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/browser.log",
+      "before": null,
+      "after": [
+        "100644",
+        "cdc34dfb35275610e01d51b0e36a0144970ae955"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/build.log",
+      "before": null,
+      "after": [
+        "100644",
+        "b2c883cdd7acd22329c16a2b6b9f86abe3434d46"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/install.log",
+      "before": null,
+      "after": [
+        "100644",
+        "6a81d5849637c17bf34127b6b97860f2421840c4"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/publication.log",
+      "before": null,
+      "after": [
+        "100644",
+        "0dc9e3f9b72758cf469a1a0ea55ac21300ac1901"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51858855956/unit.log",
+      "before": null,
+      "after": [
+        "100644",
+        "d1627711d90e7166c263135075f144829c3cfee3"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51867361504/RECEIPT.json",
+      "before": null,
+      "after": [
+        "100644",
+        "a4b9f14affb51038bbb88b6d361d42d80375e23a"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51867361504/RETAINED.json",
+      "before": null,
+      "after": [
+        "100644",
+        "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51867361504/RUN-ID",
+      "before": null,
+      "after": [
+        "100644",
+        "09cb2017403a4ce5aec3c86cca3bcaa02bea2d64"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51867361504/SHA256SUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "90e6d847b4c868822a9f29492bf577ce4c8002c3"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51867361504/SOURCE-SHA",
+      "before": null,
+      "after": [
+        "100644",
+        "4fa94f7c4f33fd68bb50c73be1f72c4d0d746cb4"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51871951197/CORRECTIVE-SOURCE-CHECKSUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "415d5764bed293b884594b43a240e4bd5317c708"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51871951197/RECEIPT.json",
+      "before": null,
+      "after": [
+        "100644",
+        "35d7ee369a7fc754b413f05f5cb53cc779ab4ce3"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51871951197/RETAINED.json",
+      "before": null,
+      "after": [
+        "100644",
+        "839bb8738014ba7b2ec8fea79c5a4f37733e0bed"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51871951197/RUN-ID",
+      "before": null,
+      "after": [
+        "100644",
+        "da4a3d4aa61e987e222f0e49a5c1bd4ae7591118"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51871951197/SHA256SUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "dbbeb23a277c2886cb262465ee4871798b26679b"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51871951197/SOURCE-SHA",
+      "before": null,
+      "after": [
+        "100644",
+        "2e24a703bc24f851307c21b3dcea329afa66108c"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51871951197/browser.log",
+      "before": null,
+      "after": [
+        "100644",
+        "eecc37fa1f92cd9c7eb7bdf92b6fce3632a77642"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/1024-rules.pdf",
+      "before": null,
+      "after": [
+        "100644",
+        "7bb60d4079786c00ffcc258d7924a0fe919b9856"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/1024-table.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "c5fdda1e8414acc0136687755c887b6d3be641d4"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/1440-rules.pdf",
+      "before": null,
+      "after": [
+        "100644",
+        "b5291fcc04fec806e7eff81a799f9c6ce8aa0c1f"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/1440-table.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "5f3c62ecbc8ad6c85f29c8253b01bf39814bc975"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/320-rules.pdf",
+      "before": null,
+      "after": [
+        "100644",
+        "7d1e1208c01ed82a6e214299942d2136ac4dd07a"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/320-table.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "9ca71864aa6e0e5555984c977680018865ab007e"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/390-rules.pdf",
+      "before": null,
+      "after": [
+        "100644",
+        "b8a3ae3bdcdf0176b7482dc3368935b49c6f7d23"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/390-table.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "666bd89cfe3ffae66f56291564525319e46a2bf9"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/768-rules.pdf",
+      "before": null,
+      "after": [
+        "100644",
+        "7bb60d4079786c00ffcc258d7924a0fe919b9856"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/768-table.jpg",
+      "before": null,
+      "after": [
+        "100644",
+        "5bfdd6ebef3143e8d49d000fa44ff07104389e44"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/BROWSER.json",
+      "before": null,
+      "after": [
+        "100644",
+        "bceb44cf6dd5bbee46248af1295bfd1df5602f17"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/CORRECTIVE-SOURCE-CHECKSUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "73a8acf268813928466704ecd26b45a75cb652f5"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/RECEIPT.json",
+      "before": null,
+      "after": [
+        "100644",
+        "65617bee6cf75e922c2137685c27fec2d7d0fb1f"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/RETAINED.json",
+      "before": null,
+      "after": [
+        "100644",
+        "c77e71ccc96805e58b8408063d8f24b1f1ebe827"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/RUN-ID",
+      "before": null,
+      "after": [
+        "100644",
+        "e78a9257ac0c5ecade92b8b2ebae99f3c849566c"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/SHA256SUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "7e314d6837700a08a665995fa46d7bef741fe17e"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/SOURCE-SHA",
+      "before": null,
+      "after": [
+        "100644",
+        "8a64d1fb4e094157dce4bc73cedb5f7c02cccadf"
+      ]
+    },
+    {
+      "path": "qualification/pt02/run-51873233946/browser.log",
+      "before": null,
+      "after": [
+        "100644",
+        "fb8f57bf203f2a2e68279086d091c749369caf4c"
+      ]
+    }
+  ]
+}

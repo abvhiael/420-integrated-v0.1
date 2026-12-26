@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: Potopoly catalogue and direct navigation remain presentation-only
+ok 1 - Potopoly catalogue and direct navigation remain presentation-only
+  ---
+  duration_ms: 1.676731
+  type: 'test'
+  ...
+# Subtest: Preview seat and action inventories are bounded and allowlisted
+ok 2 - Preview seat and action inventories are bounded and allowlisted
+  ---
+  duration_ms: 0.342301
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101.847734

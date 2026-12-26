@@ -9,10 +9,12 @@ import (
  "errors"
  "fmt"
  "sort"
+ "sync"
  "time"
  ca "github.com/420integrated/420-integrated/packages/canasta"
 )
-type CanastaMatches struct{Store *Store}
+type CanastaMatches struct{Store *Store;verifiedMu sync.Mutex;verified map[string]canastaVerified}
+type canastaVerified struct{revision int64;digest string}
 type CanastaSeat struct{Seat int `json:"seat"`;Subject string `json:"subject,omitempty"`;Difficulty string `json:"difficulty,omitempty"`;Avatar string `json:"avatar"`}
 type CanastaView struct{ID string `json:"id"`;RoomID string `json:"roomId"`;Revision int64 `json:"revision"`;Seat int `json:"seat"`;Seats []CanastaSeat `json:"seats"`;State map[string]any `json:"state"`; Deadline *time.Time `json:"deadline,omitempty"`}
 type CanastaAction struct{RequestID string `json:"requestId"`;ExpectedRevision int64 `json:"expectedRevision"`;Command json.RawMessage `json:"command"`}
@@ -20,7 +22,7 @@ type canastaRecord struct{id,room,phase string;rev int64;state *ca.State;digest 
 
 func(h *Handler) EnableCanasta(ctx context.Context)error{
  if h==nil||h.Store==nil||h.Rooms==nil||h.Rooms.Store!=h.Store||h.Canasta!=nil{return ErrInvalid}
- if e:=h.Store.ReadyCanasta(ctx);e!=nil{return e};h.Canasta=&CanastaMatches{h.Store};return nil
+ if e:=h.Store.ReadyCanasta(ctx);e!=nil{return e};h.Canasta=&CanastaMatches{Store:h.Store};return nil
 }
 func(s *Store)ReadyCanasta(ctx context.Context)error{
  var ok bool
@@ -66,7 +68,9 @@ func canastaMember(ctx context.Context,tx *sql.Tx,id,viewer string)error{var mem
 func canastaEvent(ctx context.Context,tx *sql.Tx,r canastaRecord,request,kind string,seat int,command []byte,hash,before []byte)error{
  _,e:=tx.ExecContext(ctx,`INSERT INTO bg_account_social.canasta_events(match_id,revision,request_id,actor_seat,kind,command,request_digest,before_digest,after_digest) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`,r.id,r.rev,request,seat,kind,string(command),hash,before,r.digest);return e
 }
-func(s *CanastaMatches) Start(ctx context.Context,viewer,roomID string)(CanastaView,error){
+func(s *CanastaMatches) Start(ctx context.Context,viewer,roomID string)(CanastaView,error){return s.startWithFactory(ctx,viewer,roomID,ca.New)}
+// The production factory is crypto-random. Tests may supply deterministic decks through this unexported seam.
+func(s *CanastaMatches) startWithFactory(ctx context.Context,viewer,roomID string,factory func(int)(*ca.State,error))(CanastaView,error){
  var empty CanastaView;if !uuid.MatchString(viewer)||!uuid.MatchString(roomID){return empty,ErrInvalid}
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return empty,e};defer tx.Rollback()
  room,e:=scanClassicRoom(tx.QueryRowContext(ctx,"SELECT "+classicRoomColumns+" FROM bg_account_social.classic_rooms WHERE id=$1 FOR UPDATE",roomID))
@@ -79,17 +83,17 @@ func(s *CanastaMatches) Start(ctx context.Context,viewer,roomID string)(CanastaV
  var consent int;if e=tx.QueryRowContext(ctx,`SELECT count(*) FROM bg_account_social.classic_room_seats s JOIN bg_account_social.canasta_ready a ON a.room_id=s.room_id AND a.subject=s.subject WHERE s.room_id=$1 AND s.controller='human' AND a.revision=$2 AND a.ready`,roomID,room.Revision).Scan(&consent);e!=nil{return empty,e}
  peers:=[]string{};for _,a:=range r.seats{if a.Subject!=""{peers=append(peers,a.Subject)}};sort.Strings(peers);if consent!=len(peers){return empty,ErrConflict}
  for i,a:=range peers{for _,b:=range peers[i+1:]{if e=lockPeerPair(ctx,tx,a,b);e!=nil{return empty,e};blocked,e:=blockedBetween(ctx,tx,a,b);if e!=nil{return empty,e};if blocked{return empty,ErrForbidden}}}
- r.id,e=newID();if e!=nil{return empty,e};r.state,e=ca.New(room.SeatCount);if e!=nil{return empty,e};r.phase=r.state.Phase
+ r.id,e=newID();if e!=nil{return empty,e};r.state,e=factory(room.SeatCount);if e!=nil{return empty,e};if r.state==nil||r.state.Players!=room.SeatCount||r.state.Version!=0||len(r.state.Events)!=1||ca.Validate(r.state)!=nil{return empty,ErrUnavailable};r.phase=r.state.Phase
  raw,digest,e:=canastaEncode(r.state);if e!=nil{return empty,e};r.digest=digest;var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return empty,e};if e=canastaSchedule(&r,now);e!=nil{return empty,e}
  if _,e=tx.ExecContext(ctx,`INSERT INTO bg_account_social.canasta_matches(id,room_id,revision,phase,state,digest,work_at) VALUES($1,$2,1,$3,$4,$5,$6)`,r.id,r.room,r.phase,string(raw),r.digest,r.work);e!=nil{return empty,e}
  for i,a:=range r.seats{var sub,diff any;if a.Subject!=""{sub=a.Subject;if e=tx.QueryRowContext(ctx,`SELECT avatar FROM bg_account_social.canasta_ready WHERE room_id=$1 AND subject=$2 AND revision=$3`,roomID,a.Subject,room.Revision).Scan(&a.Avatar);e!=nil{return empty,e}}else{diff=a.Difficulty};r.seats[i]=a;if _,e=tx.ExecContext(ctx,`INSERT INTO bg_account_social.canasta_seats(match_id,seat,subject,difficulty,avatar) VALUES($1,$2,$3,$4,$5)`,r.id,a.Seat,sub,diff,a.Avatar);e!=nil{return empty,e}}
  rid,e:=newID();if e!=nil{return empty,e};hash:=sha256.Sum256([]byte("start"));genesis,e:=json.Marshal(r.state.Events[0]);if e!=nil{return empty,e};if e=canastaEvent(ctx,tx,r,rid,"start",canastaSeat(r,viewer),genesis,hash[:],nil);e!=nil{return empty,e}
  if _,e=tx.ExecContext(ctx,`UPDATE bg_account_social.classic_rooms SET status='in_game',revision=revision+1,updated_at=clock_timestamp() WHERE id=$1`,r.room);e!=nil{return empty,e}
- v,e:=canastaProject(r,viewer);if e!=nil{return empty,e};if e=tx.Commit();e!=nil{return empty,e};return v,nil
+ v,e:=canastaProject(r,viewer);if e!=nil{return empty,e};if e=tx.Commit();e!=nil{return empty,e};s.remember(r);return v,nil
 }
 func(s *CanastaMatches)Get(ctx context.Context,viewer,id string)(CanastaView,error){
  var empty CanastaView;if !uuid.MatchString(viewer)||!uuid.MatchString(id){return empty,ErrInvalid}
- tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return empty,e};defer tx.Rollback();if e=canastaMember(ctx,tx,id,viewer);e!=nil{return empty,e};r,e:=canastaRead(ctx,tx,id);if e!=nil{return empty,e};return canastaProject(r,viewer)
+ tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return empty,e};defer tx.Rollback();if e=canastaMember(ctx,tx,id,viewer);e!=nil{return empty,e};r,e:=canastaRead(ctx,tx,id);if e!=nil{return empty,e};if e=s.ensureVerified(ctx,tx,r);e!=nil{return empty,e};return canastaProject(r,viewer)
 }
 func(s *CanastaMatches)List(ctx context.Context,viewer string)([]map[string]any,error){
  if !uuid.MatchString(viewer){return nil,ErrInvalid}
@@ -130,10 +134,10 @@ func(s *CanastaMatches)Act(ctx context.Context,viewer,id string,a CanastaAction)
  var empty CanastaView;if !uuid.MatchString(viewer)||!uuid.MatchString(id)||!validCanastaAction(a){return empty,ErrInvalid}
  if _,e:=canastaCommand(a.Command);e!=nil{return empty,e};envelope,e:=json.Marshal(struct{Viewer string;Action CanastaAction}{viewer,a});if e!=nil{return empty,e};hash:=sha256.Sum256(envelope)
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return empty,e};defer tx.Rollback();if e=canastaMember(ctx,tx,id,viewer);e!=nil{return empty,e}
- r,e:=canastaRead(ctx,tx,id);if e!=nil{return empty,e};seat:=canastaSeat(r,viewer)
+ r,e:=canastaRead(ctx,tx,id);if e!=nil{return empty,e};if e=s.ensureVerified(ctx,tx,r);e!=nil{return empty,e};seat:=canastaSeat(r,viewer)
  var old []byte;var actor int;e=tx.QueryRowContext(ctx,`SELECT request_digest,actor_seat FROM bg_account_social.canasta_events WHERE match_id=$1 AND request_id=$2`,id,a.RequestID).Scan(&old,&actor)
  if e==nil{if actor!=seat||!bytes.Equal(old,hash[:]){return empty,ErrConflict};return canastaProject(r,viewer)};if !errors.Is(e,sql.ErrNoRows){return empty,e}
- if e=canastaAdvance(ctx,tx,&r,a,seat,"human",hash[:]);e!=nil{return empty,e};v,e:=canastaProject(r,viewer);if e!=nil{return empty,e};if e=tx.Commit();e!=nil{return empty,e};return v,nil
+ if e=canastaAdvance(ctx,tx,&r,a,seat,"human",hash[:]);e!=nil{return empty,e};v,e:=canastaProject(r,viewer);if e!=nil{return empty,e};if e=tx.Commit();e!=nil{return empty,e};s.remember(r);return v,nil
 }
 func(s *CanastaMatches)Sweep(ctx context.Context)error{
  rows,e:=s.Store.DB.QueryContext(ctx,`SELECT id FROM bg_account_social.canasta_matches WHERE work_at<=clock_timestamp() ORDER BY work_at,id LIMIT 32`);if e!=nil{return e}
@@ -142,10 +146,10 @@ func(s *CanastaMatches)Sweep(ctx context.Context)error{
 }
 func(s *CanastaMatches)sweepOne(ctx context.Context,id string)error{
  tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback()
- r,e:=canastaReadMode(ctx,tx,id,true);if errors.Is(e,ErrNotFound){return nil};if e!=nil{return e};var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return e};if r.work==nil||now.Before(*r.work){return nil}
+ r,e:=canastaReadMode(ctx,tx,id,true);if errors.Is(e,ErrNotFound){return nil};if e!=nil{return e};var now time.Time;if e=tx.QueryRowContext(ctx,"SELECT clock_timestamp()").Scan(&now);e!=nil{return e};if r.work==nil||now.Before(*r.work){return nil};if e=s.ensureVerified(ctx,tx,r);e!=nil{return e}
  seat:=canastaTurn(r.state);if seat<0{return ErrUnavailable};kind:="computer";var c ca.Command
  if r.seats[seat].Difficulty==""{if r.state.Phase!="permission"{return ErrUnavailable};no:=false;c=ca.Command{Type:"respond",Seat:seat,Version:r.state.Version,Accept:&no};kind="timeout"}else{c,e=canastaComputer(r.state,seat,r.seats[seat].Difficulty);if e!=nil{return e}}
- rid,e:=newID();if e!=nil{return e};raw,e:=json.Marshal(c);if e!=nil{return e};a:=CanastaAction{RequestID:rid,ExpectedRevision:r.rev,Command:raw};hash:=sha256.Sum256(raw);if e=canastaAdvance(ctx,tx,&r,a,seat,kind,hash[:]);e!=nil{return e};return tx.Commit()
+ rid,e:=newID();if e!=nil{return e};raw,e:=json.Marshal(c);if e!=nil{return e};a:=CanastaAction{RequestID:rid,ExpectedRevision:r.rev,Command:raw};hash:=sha256.Sum256(raw);if e=canastaAdvance(ctx,tx,&r,a,seat,kind,hash[:]);e!=nil{return e};if e=tx.Commit();e!=nil{return e};s.remember(r);return nil
 }
 
 func canastaReadyRoom(ctx context.Context,tx *sql.Tx,viewer,id string)(ClassicRoom,error){
@@ -166,11 +170,37 @@ func(s *CanastaMatches)SetReady(ctx context.Context,viewer,id string,rev int64,r
  out,e:=canastaReadyList(ctx,tx,r);if e!=nil{return nil,e};if e=tx.Commit();e!=nil{return nil,e};return out,nil
 }
 
-// Verify the full immutable command journal and deterministic replay, independently of the snapshot.
+// A bounded per-process verified-tip cache is an optimization only. Cold
+// recovery and externally changed tips validate the immutable journal.
+func(s *CanastaMatches) remember(r canastaRecord){
+ s.verifiedMu.Lock();defer s.verifiedMu.Unlock()
+ if s.verified==nil||len(s.verified)>=128{s.verified=make(map[string]canastaVerified)}
+ if s.verified[r.id].revision<=r.rev{s.verified[r.id]=canastaVerified{r.rev,string(r.digest)}}
+}
+func(s *CanastaMatches) ensureVerified(ctx context.Context,tx *sql.Tx,r canastaRecord)error{
+ s.verifiedMu.Lock();v:=s.verified[r.id];s.verifiedMu.Unlock()
+ if v.revision==r.rev&&v.digest==string(r.digest){return nil}
+ if e:=verifyCanastaJournal(ctx,tx,r);e!=nil{return e};s.remember(r);return nil
+}
+// Verify every event's before/after digest against its replayed canonical
+// state, not merely the final digest chain. Never expose the journal.
+func verifyCanastaJournal(ctx context.Context,tx *sql.Tx,r canastaRecord)error{
+ rows,e:=tx.QueryContext(ctx,`SELECT revision,command,before_digest,after_digest,actor_seat,kind FROM bg_account_social.canasta_events WHERE match_id=$1 ORDER BY revision`,r.id);if e!=nil{return e};defer rows.Close()
+ var prev []byte;var replay *ca.State;var n int64
+ for rows.Next(){if e=ctx.Err();e!=nil{return e};var rev int64;var raw,before,after []byte;var actor int;var kind string
+  if e=rows.Scan(&rev,&raw,&before,&after,&actor,&kind);e!=nil{return e};n++;if rev!=n||!bytes.Equal(before,prev)||len(after)!=32||actor<0||actor>=r.state.Players||n>r.rev{return ErrUnavailable}
+  var event map[string]any;if json.Unmarshal(raw,&event)!=nil||!bytes.Equal(ca.Canonical(event),ca.Canonical(r.state.Events[n-1])){return ErrUnavailable}
+  var deal struct{Dealer int `json:"dealer"`;Deck []string `json:"deck"`};if json.Unmarshal(raw,&deal)!=nil{return ErrUnavailable}
+  if n==1{if kind!="start"||event["type"]!="start"||r.seats[actor].Subject==""{return ErrUnavailable};replay,e=ca.NewFixture(r.state.Players,deal.Dealer,deal.Deck);if e!=nil{return ErrUnavailable}
+  }else{var c ca.Command;if json.Unmarshal(raw,&c)!=nil||c.Seat!=actor{return ErrUnavailable}
+   if kind=="human"&&r.seats[actor].Subject==""||kind=="computer"&&r.seats[actor].Difficulty==""||kind=="timeout"&&(c.Type!="respond"||c.Accept==nil||*c.Accept||r.seats[actor].Subject=="")||kind=="start"{return ErrUnavailable}
+   if c.Type=="next"&&len(deal.Deck)!=108{return ErrUnavailable}
+   result:=ca.Apply(replay,c,deal.Deck);if !result.OK{return ErrUnavailable};replay=result.State
+  }
+  _,digest,e:=canastaEncode(replay);if e!=nil||!bytes.Equal(after,digest){return ErrUnavailable};prev=after
+ }
+ if e=rows.Err();e!=nil{return e};if n!=r.rev||!bytes.Equal(prev,r.digest)||replay==nil||!bytes.Equal(ca.Canonical(replay),ca.Canonical(r.state)){return ErrUnavailable};return nil
+}
 func(s *CanastaMatches) Verify(ctx context.Context,id string)error{
- tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback();r,e:=canastaRead(ctx,tx,id);if e!=nil{return e}
- rows,e:=tx.QueryContext(ctx,`SELECT revision,command,before_digest,after_digest FROM bg_account_social.canasta_events WHERE match_id=$1 ORDER BY revision`,id);if e!=nil{return e};defer rows.Close()
- var prev []byte;events:=[]map[string]any{};for rows.Next(){var rev int64;var raw,before,after []byte;if e=rows.Scan(&rev,&raw,&before,&after);e!=nil{return e};if rev!=int64(len(events))+1||!bytes.Equal(before,prev)||len(after)!=32{return ErrUnavailable};var event map[string]any;if json.Unmarshal(raw,&event)!=nil{return ErrUnavailable};events=append(events,event);prev=after}
- if e=rows.Err();e!=nil{return e};if len(events)!=int(r.rev)||!bytes.Equal(prev,r.digest)||!bytes.Equal(ca.Canonical(events),ca.Canonical(r.state.Events)){return ErrUnavailable}
- replay,e:=ca.Replay(r.state.Players,events);if e!=nil||!bytes.Equal(ca.Canonical(replay),ca.Canonical(r.state)){return ErrUnavailable};return nil
+ tx,e:=s.Store.DB.BeginTx(ctx,nil);if e!=nil{return e};defer tx.Rollback();r,e:=canastaRead(ctx,tx,id);if e!=nil{return e};return verifyCanastaJournal(ctx,tx,r)
 }

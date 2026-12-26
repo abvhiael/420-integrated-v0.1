@@ -129,9 +129,8 @@ func main(){
   log.Fatal("Unrecognized BC-0.5 room activation mode")
  }
  canastaMode:=os.Getenv("SOCIAL420_CANASTA_MODE")
- if canastaMode!=""&&canastaMode!="restricted-acceptance"{log.Fatal("CA-05 Canasta mode is not authorized")}
+ if e=authorizeCanastaMode(canastaMode,os.Getenv("SOCIAL420_CLASSIC_ROOMS")=="restricted-acceptance");e!=nil{log.Fatal(e)}
  if canastaMode=="restricted-acceptance"{
-  if os.Getenv("SOCIAL420_CLASSIC_ROOMS")!="restricted-acceptance"{log.Fatal("CA-05 requires authenticated classic room authority")}
   ctx,done:=context.WithTimeout(context.Background(),10*time.Second);if e=handler.EnableCanasta(ctx);e!=nil{done();log.Fatal("CA-05 schema/grants or room authority unavailable")};done()
  }
  spadesMode:=os.Getenv("SOCIAL420_SPADES_MODE")

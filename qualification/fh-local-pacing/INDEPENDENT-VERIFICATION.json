@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "scope": "500 wallet-free hand visibility and trick pacing corrective implementation",
+  "originalRun": 51876204400,
+  "successfulRun": 51878079344,
+  "canonicalBaseline": {
+    "id": "2d7e2421-3455-43e7-9efb-b73abe2ddbe1",
+    "source": "2df510d3360c40b215d38c413d0b9ed83a148cd2",
+    "publicRuntimeFiles": 270
+  },
+  "release": {
+    "id": "2007da51-ee1d-4847-b4e3-c059be27f8f1",
+    "source": "a13e1fa9bd7f5ca0a4120092be90fd038355bca0",
+    "integrationCommit": "8e776fd10e965f1dc9c8a654fa3c6829c9cb4f42",
+    "packageFiles": 1916,
+    "changedFiles": [
+      "core/five-hundred-table.js",
+      "core/five-hundred-table.css"
+    ],
+    "unchangedFiles": 1914
+  },
+  "archives": [
+    {
+      "run": 51876204400,
+      "artifact": 17882938665,
+      "source": "82ffcb1bedb7225ccc05471964e64dc758440247",
+      "bytes": 88643,
+      "sha256": "de734313d4d6e9b3abeb449ac432e369f6966d27d8414319a8b19e300fddc840",
+      "gitBlob": "f1adff7a22487ce1285c14608d93964fe953a349",
+      "checksums": 4
+    },
+    {
+      "run": 51878079344,
+      "artifact": 17883739573,
+      "source": "27072bc5c45db9a6a8d0f403c268d7c65fda7f60",
+      "bytes": 728002,
+      "sha256": "85b49ffca1597d747981334f23a8a6d22e8fe3d0f334bad9d017b6c446f451b5",
+      "gitBlob": "0de72e25272dcffb90fa8b137fd26233c5268922",
+      "checksums": 25
+    }
+  ],
+  "totalChecksums": 29,
+  "verification": [
+    "independent artifact download",
+    "ZIP CRC and all member SHA-256 checksums",
+    "archive SHA-256, size and Git blob verified against repository tree",
+    "run and source identity",
+    "local and live report Git blob identity",
+    "package manifest exact two-file difference and public byte correspondence",
+    "release commit two-file source delta",
+    "runtime Git blob identity between release, qualified source and main"
+  ],
+  "browser": {
+    "completeHands": 4,
+    "computerActions": 133,
+    "minimumComputerMs": 531.9,
+    "winnerAnnouncements": 40,
+    "minimumHoldMs": 1051.5,
+    "privacyViolations": 0,
+    "errors": 0,
+    "backendRequests": 0,
+    "passAndPlayPrivacy": true
+  },
+  "authenticatedProduction": "deferred",
+  "fullFH08": "open"
+}

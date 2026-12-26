@@ -2,6 +2,10 @@ name: Bong Goggles Web Verification
 
 on:
   push:
+    # PT-06 has an exact-source dedicated workflow, including browser and publication scope.
+    # The dedicated branch is not an integration or production deployment branch.
+    branches-ignore:
+      - 'implementation/pt-06-dice'
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"

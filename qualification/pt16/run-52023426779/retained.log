@@ -1,0 +1,19 @@
+./PACKAGE-RECEIPT.json: OK
+./PACKAGE.json: OK
+./RUN-ID: OK
+./SCOPE.txt: OK
+./SOURCE-CHECKSUMS: OK
+./SOURCE-SHA: OK
+./backend-activation.log: OK
+./backend-build.txt: OK
+./build.log: OK
+./frontend.log: OK
+./migration.log: OK
+./package.sha256: OK
+./pages-before.json: OK
+./previous-runtime.json: OK
+./retained.log: OK
+./scope.log: OK
+./staged-browser.log: OK
+RECEIPT.json: OK
+PT16 retained backend, migration, catalogue, 181 artwork and 28 runtime checks; only browser and package recovery authorized

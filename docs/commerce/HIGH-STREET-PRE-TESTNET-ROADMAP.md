@@ -1,6 +1,6 @@
 # High Street Market — pre-testnet remediation roadmap
 
-Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: HSM-R15 upon verified HSM-R14 merge.
+Baseline `98ac0609a7e8a5968e36235c03f5b8481fcfd45f`. Preserve COM-1–COM-7 historical repository acceptance and COM-8/COM-9 numbering. Genesis application remains release-disabled. HSM-R01 closes upon verified merge with formal historical-only evidence disposition; no current release qualification asserted. Next: HSM-R16 upon verified HSM-R15 merge.
 
 ## HSM-R01 — Baseline and historical evidence reconciliation
 
@@ -116,7 +116,7 @@ Acceptance: evidence-backed implementation, affected qualification only, exact S
 
 ## HSM-R15 — Unified pre-testnet qualification
 
-**Status:** OPEN.
+**Status:** CLOSED ON VERIFIED MERGE — qualified implementation 51c2b6a69523179495f4d602facc576b04caf59b. Permanent evidence: qualification/hsm-r15/. HSM-AUD-015: 30 retained and 18 verified replacement assertions. Local qualification only; R16 freeze remains open.
 
 Exact candidate local contract/service/SDK/Indexer/EVM/browser/security/capacity/recovery/deployment scope; reuse independently applicable evidence; run only necessary replacement coverage. HSM-AUD-015 requires assertion-level verification or narrowly scoped replacement for unavailable original artifacts.
 

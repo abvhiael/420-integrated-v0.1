@@ -1,5 +1,5 @@
 # HSM-R15 — exact candidate unified qualification
-Priority P0; baseline 0b3803a73eb67e8cc1eadffe29426e7c311f2585. Status: execution pending; no PASS asserted before results are reconciled.
+Priority P0; baseline 0b3803a73eb67e8cc1eadffe29426e7c311f2585. Status: qualification reconciled; effective closure on verified authorized merge.
 
 Historical COM-7 counts remain historical only. The R01 disposition is not a waiver of HSM-AUD-015. Re-read the R02–R14 tracked manifests and actual ZIP bytes, validate SHA256/CRC, bind accepted execution records to their actual source commit, and reuse individual positive assertions only after a selected source/dependency comparison. Preserve failures and narrowly scoped dispositions. The qualification plan lists every selected source assertion, retained execution line or required replacement group, with exact dependency path inventory. The historical assertion map separately tracks every COM-T01–T16 observed needle and leaves semantic replacements unresolved until independently reviewed. No repository-wide Foundry or unrelated SDK/Indexer tests.
 
@@ -15,3 +15,7 @@ Historical COM-7 counts remain historical only. The R01 disposition is not a wai
 | Security | R13 actual adversarial and dependency results subject to source/lockfile applicability; scoped replacement for changed deployment validator and new proxy test. No external security signoff. |
 
 The unified campaign runs on an exact branch and workflow path, with no pull request until accepted evidence is archived. Only necessary replacement work is selected. A nonzero test/compile result is a failure, never a historical PASS. Local fixture chain/RPC is not a live deployment claim. HSM-R16 freeze remains separate.
+
+## Final reconciliation
+
+Exact candidate 51c2b6a69523179495f4d602facc576b04caf59b. 62 targeted Foundry tests plus one compiled ABI test, 224 Node tests, 29 browser scenarios, 77 post-remediation Indexer tests; zero remaining dependency or secret findings. All 48 historical assertions verified (30 retained, 18 replaced). Original failed workflow conclusions are preserved. See qualification/hsm-r15/FINAL-RECONCILIATION.json and HSM-AUD-015.json. No live-chain, deployment or external-review claim.

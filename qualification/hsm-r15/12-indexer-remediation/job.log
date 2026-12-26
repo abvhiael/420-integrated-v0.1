@@ -1,0 +1,524 @@
+﻿2026-12-26T02:58:16.5155033Z Current runner version: '2.338.2'
+2026-12-26T02:58:16.5182187Z ##[group]Runner Image Provisioner
+2026-12-26T02:58:16.5183080Z Hosted Compute Agent
+2026-12-26T02:58:16.5183670Z Version: 20261111.635
+2026-12-26T02:58:16.5184252Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-26T02:58:16.5184906Z Build Date: 2026-11-11T01:49:01Z
+2026-12-26T02:58:16.5185704Z Worker ID: {34dfb6b4-96cf-4143-a1d1-b6ad729fa633}
+2026-12-26T02:58:16.5186349Z Region: westus3
+2026-12-26T02:58:16.5186824Z Cloud: Azure
+2026-12-26T02:58:16.5187386Z ##[endgroup]
+2026-12-26T02:58:16.5189080Z ##[group]Operating System
+2026-12-26T02:58:16.5189825Z Ubuntu
+2026-12-26T02:58:16.5190302Z 24.04.5
+2026-12-26T02:58:16.5190969Z LTS
+2026-12-26T02:58:16.5191521Z ##[endgroup]
+2026-12-26T02:58:16.5192043Z ##[group]Runner Image
+2026-12-26T02:58:16.5192686Z Image: ubuntu-24.04
+2026-12-26T02:58:16.5193223Z Version: 20261129.29.1
+2026-12-26T02:58:16.5194925Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-26T02:58:16.5196369Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-26T02:58:16.5197402Z ##[endgroup]
+2026-12-26T02:58:16.5198403Z ##[group]GITHUB_TOKEN Permissions
+2026-12-26T02:58:16.5200850Z Contents: write
+2026-12-26T02:58:16.5201390Z Metadata: read
+2026-12-26T02:58:16.5201916Z ##[endgroup]
+2026-12-26T02:58:16.5204188Z Secret source: Actions
+2026-12-26T02:58:16.5205035Z Cache mode: write
+2026-12-26T02:58:16.5205791Z Prepare workflow directory
+2026-12-26T02:58:16.5456588Z Prepare all required actions
+2026-12-26T02:58:16.5503313Z Getting action download info
+2026-12-26T02:58:16.9595662Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-26T02:58:17.0948001Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-26T02:58:17.1972226Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-26T02:58:17.4089645Z Complete job name: fix
+2026-12-26T02:58:17.4657875Z ##[group]Run actions/checkout@v4
+2026-12-26T02:58:17.4658351Z with:
+2026-12-26T02:58:17.4658649Z   ref: a57a2423aa379311f8b2512f7dba02237931db2f
+2026-12-26T02:58:17.4659014Z   fetch-depth: 1
+2026-12-26T02:58:17.4659307Z   repository: abvhiael/420-integrated-v0.1
+2026-12-26T02:58:17.4661915Z   token: ***
+2026-12-26T02:58:17.4662181Z   ssh-strict: true
+2026-12-26T02:58:17.4662450Z   ssh-user: git
+2026-12-26T02:58:17.4662741Z   persist-credentials: true
+2026-12-26T02:58:17.4663043Z   clean: true
+2026-12-26T02:58:17.4663330Z   sparse-checkout-cone-mode: true
+2026-12-26T02:58:17.4663663Z   fetch-tags: false
+2026-12-26T02:58:17.4663936Z   show-progress: true
+2026-12-26T02:58:17.4664212Z   lfs: false
+2026-12-26T02:58:17.4664481Z   submodules: false
+2026-12-26T02:58:17.4664760Z   set-safe-directory: true
+2026-12-26T02:58:17.4665072Z   allow-unsafe-pr-checkout: false
+2026-12-26T02:58:17.4665477Z ##[endgroup]
+2026-12-26T02:58:17.7044063Z Syncing repository: abvhiael/420-integrated-v0.1
+2026-12-26T02:58:17.7045489Z ##[group]Getting Git version info
+2026-12-26T02:58:17.7045987Z Working directory is '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T02:58:17.7046663Z [command]/usr/bin/git version
+2026-12-26T02:58:17.7137614Z git version 2.56.1
+2026-12-26T02:58:17.7160613Z ##[endgroup]
+2026-12-26T02:58:17.7191128Z Temporarily overriding HOME='/home/runner/work/_temp/39b06d2d-3ad5-4b3c-9c89-992aeb70204f' before making global git config changes
+2026-12-26T02:58:17.7192596Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T02:58:17.7195970Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T02:58:17.7248964Z Deleting the contents of '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1'
+2026-12-26T02:58:17.7254891Z ##[group]Initializing the repository
+2026-12-26T02:58:17.7258946Z [command]/usr/bin/git init /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T02:58:17.7366183Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-26T02:58:17.7367794Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-26T02:58:17.7368867Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-26T02:58:17.7369342Z hint: call:
+2026-12-26T02:58:17.7369595Z hint:
+2026-12-26T02:58:17.7369982Z hint: 	git config --global init.defaultBranch <name>
+2026-12-26T02:58:17.7370560Z hint:
+2026-12-26T02:58:17.7371074Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-26T02:58:17.7371960Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-26T02:58:17.7372657Z hint:
+2026-12-26T02:58:17.7373036Z hint: 	git branch -m <name>
+2026-12-26T02:58:17.7373485Z hint:
+2026-12-26T02:58:17.7374065Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-26T02:58:17.7375231Z Initialized empty Git repository in /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/.git/
+2026-12-26T02:58:17.7386436Z [command]/usr/bin/git remote add origin https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T02:58:17.7449188Z ##[endgroup]
+2026-12-26T02:58:17.7449701Z ##[group]Disabling automatic garbage collection
+2026-12-26T02:58:17.7459670Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-26T02:58:17.7504327Z ##[endgroup]
+2026-12-26T02:58:17.7505040Z ##[group]Setting up auth
+2026-12-26T02:58:17.7511150Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T02:58:17.7547893Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T02:58:17.7930285Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T02:58:17.7971958Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T02:58:17.8176544Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T02:58:17.8217415Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T02:58:17.8425378Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-26T02:58:17.8481962Z ##[endgroup]
+2026-12-26T02:58:17.8483372Z ##[group]Fetching the repository
+2026-12-26T02:58:17.8493537Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin a57a2423aa379311f8b2512f7dba02237931db2f
+2026-12-26T02:59:22.5053647Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T02:59:22.5054142Z  * branch              a57a2423aa379311f8b2512f7dba02237931db2f -> FETCH_HEAD
+2026-12-26T02:59:22.5056446Z ##[endgroup]
+2026-12-26T02:59:22.5057086Z ##[group]Determining the checkout info
+2026-12-26T02:59:22.5058424Z ##[endgroup]
+2026-12-26T02:59:22.5063888Z [command]/usr/bin/git sparse-checkout disable
+2026-12-26T02:59:22.5113557Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-26T02:59:22.5155884Z ##[group]Checking out the ref
+2026-12-26T02:59:22.5161256Z [command]/usr/bin/git checkout --progress --force a57a2423aa379311f8b2512f7dba02237931db2f
+2026-12-26T02:59:23.5653810Z Updating files:  15% (3582/23716)
+2026-12-26T02:59:23.6001702Z Updating files:  16% (3795/23716)
+2026-12-26T02:59:23.6329609Z Updating files:  17% (4032/23716)
+2026-12-26T02:59:23.6438385Z Updating files:  18% (4269/23716)
+2026-12-26T02:59:23.6540773Z Updating files:  19% (4507/23716)
+2026-12-26T02:59:23.7354252Z Updating files:  20% (4744/23716)
+2026-12-26T02:59:24.1301723Z Updating files:  21% (4981/23716)
+2026-12-26T02:59:24.3456817Z Updating files:  22% (5218/23716)
+2026-12-26T02:59:24.4836494Z Updating files:  23% (5455/23716)
+2026-12-26T02:59:24.5347610Z Updating files:  24% (5692/23716)
+2026-12-26T02:59:24.5377617Z Updating files:  24% (5820/23716)
+2026-12-26T02:59:24.5444968Z Updating files:  25% (5929/23716)
+2026-12-26T02:59:24.5533883Z Updating files:  26% (6167/23716)
+2026-12-26T02:59:24.5763063Z Updating files:  27% (6404/23716)
+2026-12-26T02:59:24.5872117Z Updating files:  28% (6641/23716)
+2026-12-26T02:59:24.5974523Z Updating files:  29% (6878/23716)
+2026-12-26T02:59:24.6075626Z Updating files:  30% (7115/23716)
+2026-12-26T02:59:24.6177179Z Updating files:  31% (7352/23716)
+2026-12-26T02:59:24.6259376Z Updating files:  32% (7590/23716)
+2026-12-26T02:59:24.6357404Z Updating files:  33% (7827/23716)
+2026-12-26T02:59:24.6473936Z Updating files:  34% (8064/23716)
+2026-12-26T02:59:24.6601305Z Updating files:  35% (8301/23716)
+2026-12-26T02:59:24.6989505Z Updating files:  36% (8538/23716)
+2026-12-26T02:59:24.7092979Z Updating files:  37% (8775/23716)
+2026-12-26T02:59:24.7499921Z Updating files:  38% (9013/23716)
+2026-12-26T02:59:24.7636591Z Updating files:  39% (9250/23716)
+2026-12-26T02:59:24.7744216Z Updating files:  40% (9487/23716)
+2026-12-26T02:59:24.7852423Z Updating files:  41% (9724/23716)
+2026-12-26T02:59:24.7925454Z Updating files:  42% (9961/23716)
+2026-12-26T02:59:24.8028728Z Updating files:  43% (10198/23716)
+2026-12-26T02:59:24.8162125Z Updating files:  44% (10436/23716)
+2026-12-26T02:59:25.2015576Z Updating files:  45% (10673/23716)
+2026-12-26T02:59:25.5497417Z Updating files:  46% (10910/23716)
+2026-12-26T02:59:25.5672177Z Updating files:  46% (11014/23716)
+2026-12-26T02:59:25.5801755Z Updating files:  47% (11147/23716)
+2026-12-26T02:59:25.5905383Z Updating files:  48% (11384/23716)
+2026-12-26T02:59:25.6047014Z Updating files:  49% (11621/23716)
+2026-12-26T02:59:25.6654383Z Updating files:  50% (11858/23716)
+2026-12-26T02:59:25.6727679Z Updating files:  51% (12096/23716)
+2026-12-26T02:59:25.6846959Z Updating files:  52% (12333/23716)
+2026-12-26T02:59:25.6969111Z Updating files:  53% (12570/23716)
+2026-12-26T02:59:25.7094797Z Updating files:  54% (12807/23716)
+2026-12-26T02:59:25.7190870Z Updating files:  55% (13044/23716)
+2026-12-26T02:59:25.7321392Z Updating files:  56% (13281/23716)
+2026-12-26T02:59:25.7465684Z Updating files:  57% (13519/23716)
+2026-12-26T02:59:25.7595284Z Updating files:  58% (13756/23716)
+2026-12-26T02:59:25.7721465Z Updating files:  59% (13993/23716)
+2026-12-26T02:59:26.2439967Z Updating files:  60% (14230/23716)
+2026-12-26T02:59:26.2536590Z Updating files:  61% (14467/23716)
+2026-12-26T02:59:26.2906973Z Updating files:  62% (14704/23716)
+2026-12-26T02:59:26.3124620Z Updating files:  63% (14942/23716)
+2026-12-26T02:59:26.3448639Z Updating files:  64% (15179/23716)
+2026-12-26T02:59:26.3535879Z Updating files:  65% (15416/23716)
+2026-12-26T02:59:26.3622576Z Updating files:  66% (15653/23716)
+2026-12-26T02:59:26.3717411Z Updating files:  67% (15890/23716)
+2026-12-26T02:59:26.3869309Z Updating files:  68% (16127/23716)
+2026-12-26T02:59:26.3972674Z Updating files:  69% (16365/23716)
+2026-12-26T02:59:26.4105105Z Updating files:  70% (16602/23716)
+2026-12-26T02:59:26.4769647Z Updating files:  71% (16839/23716)
+2026-12-26T02:59:26.5039258Z Updating files:  72% (17076/23716)
+2026-12-26T02:59:26.5328842Z Updating files:  73% (17313/23716)
+2026-12-26T02:59:26.5345773Z Updating files:  74% (17550/23716)
+2026-12-26T02:59:26.5868202Z Updating files:  74% (17597/23716)
+2026-12-26T02:59:26.6103113Z Updating files:  75% (17787/23716)
+2026-12-26T02:59:26.6340768Z Updating files:  76% (18025/23716)
+2026-12-26T02:59:26.7202372Z Updating files:  77% (18262/23716)
+2026-12-26T02:59:26.7702424Z Updating files:  78% (18499/23716)
+2026-12-26T02:59:27.3034750Z Updating files:  79% (18736/23716)
+2026-12-26T02:59:27.3118335Z Updating files:  80% (18973/23716)
+2026-12-26T02:59:27.3211438Z Updating files:  81% (19210/23716)
+2026-12-26T02:59:27.3933351Z Updating files:  82% (19448/23716)
+2026-12-26T02:59:27.4033159Z Updating files:  83% (19685/23716)
+2026-12-26T02:59:27.4133020Z Updating files:  84% (19922/23716)
+2026-12-26T02:59:27.4239306Z Updating files:  85% (20159/23716)
+2026-12-26T02:59:27.4338379Z Updating files:  86% (20396/23716)
+2026-12-26T02:59:27.4436511Z Updating files:  87% (20633/23716)
+2026-12-26T02:59:27.4533036Z Updating files:  88% (20871/23716)
+2026-12-26T02:59:27.4642309Z Updating files:  89% (21108/23716)
+2026-12-26T02:59:27.4802825Z Updating files:  90% (21345/23716)
+2026-12-26T02:59:27.4897100Z Updating files:  91% (21582/23716)
+2026-12-26T02:59:27.5003389Z Updating files:  92% (21819/23716)
+2026-12-26T02:59:27.5384815Z Updating files:  93% (22056/23716)
+2026-12-26T02:59:27.5385415Z Updating files:  93% (22290/23716)
+2026-12-26T02:59:27.5703726Z Updating files:  94% (22294/23716)
+2026-12-26T02:59:27.5807581Z Updating files:  95% (22531/23716)
+2026-12-26T02:59:27.5921600Z Updating files:  96% (22768/23716)
+2026-12-26T02:59:27.6026480Z Updating files:  97% (23005/23716)
+2026-12-26T02:59:27.6373252Z Updating files:  98% (23242/23716)
+2026-12-26T02:59:27.6917291Z Updating files:  99% (23479/23716)
+2026-12-26T02:59:27.6918092Z Updating files: 100% (23716/23716)
+2026-12-26T02:59:27.6918544Z Updating files: 100% (23716/23716), done.
+2026-12-26T02:59:27.7496416Z Note: switching to 'a57a2423aa379311f8b2512f7dba02237931db2f'.
+2026-12-26T02:59:27.7496621Z 
+2026-12-26T02:59:27.7496770Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-26T02:59:27.7497054Z changes and commit them, and you can discard any commits you make in this
+2026-12-26T02:59:27.7497340Z state without impacting any branches by switching back to a branch.
+2026-12-26T02:59:27.7497505Z 
+2026-12-26T02:59:27.7497619Z If you want to create a new branch to retain commits you create, you may
+2026-12-26T02:59:27.7497887Z do so (now or later) by using -c with the switch command. Example:
+2026-12-26T02:59:27.7498046Z 
+2026-12-26T02:59:27.7498121Z   git switch -c <new-branch-name>
+2026-12-26T02:59:27.7498227Z 
+2026-12-26T02:59:27.7498328Z Or undo this operation with:
+2026-12-26T02:59:27.7498663Z 
+2026-12-26T02:59:27.7498723Z   git switch -
+2026-12-26T02:59:27.7498796Z 
+2026-12-26T02:59:27.7498924Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-26T02:59:27.7499104Z 
+2026-12-26T02:59:27.7499291Z HEAD is now at a57a2423 HSM-R15: add isolated Indexer ethers websocket remediation and focused requalification
+2026-12-26T02:59:27.7908961Z ##[endgroup]
+2026-12-26T02:59:27.7965808Z [command]/usr/bin/git log -1 --format=%H
+2026-12-26T02:59:27.8004422Z a57a2423aa379311f8b2512f7dba02237931db2f
+2026-12-26T02:59:27.8564838Z ##[group]Run actions/setup-node@v4
+2026-12-26T02:59:27.8565012Z with:
+2026-12-26T02:59:27.8565143Z   node-version: 24.22.3
+2026-12-26T02:59:27.8565296Z   always-auth: false
+2026-12-26T02:59:27.8565431Z   check-latest: false
+2026-12-26T02:59:27.8566896Z   token: ***
+2026-12-26T02:59:27.8567021Z ##[endgroup]
+2026-12-26T02:59:27.9568750Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-26T02:59:27.9572418Z (node:2076) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T02:59:27.9572856Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T02:59:27.9574577Z ##[group]Environment details
+2026-12-26T02:59:28.3281889Z node: v24.22.3
+2026-12-26T02:59:28.3282181Z npm: 11.19.1
+2026-12-26T02:59:28.3282421Z yarn: 1.22.22
+2026-12-26T02:59:28.3283074Z ##[endgroup]
+2026-12-26T02:59:28.3547685Z ##[group]Run set -euo pipefail
+2026-12-26T02:59:28.3547969Z [36;1mset -euo pipefail[0m
+2026-12-26T02:59:28.3548164Z [36;1mmkdir -p artifacts/hsm-r15-dependency-fix[0m
+2026-12-26T02:59:28.3548414Z [36;1mnpm ci --prefix 420-indexer --ignore-scripts --no-audit[0m
+2026-12-26T02:59:28.3548640Z [36;1mnpm update ethers --prefix 420-indexer[0m
+2026-12-26T02:59:28.3548856Z [36;1mnpm ci --prefix 420-indexer --ignore-scripts --no-audit[0m
+2026-12-26T02:59:28.3549186Z [36;1mnode --input-type=module - <<'NODE' | tee artifacts/hsm-r15-dependency-fix/resolved-dependencies.txt[0m
+2026-12-26T02:59:28.3549656Z [36;1mimport fs from 'node:fs';[0m
+2026-12-26T02:59:28.3549903Z [36;1mconst lock=JSON.parse(fs.readFileSync('420-indexer/package-lock.json','utf8'));[0m
+2026-12-26T02:59:28.3550209Z [36;1mconst ethers=lock.packages['node_modules/ethers']?.version;[0m
+2026-12-26T02:59:28.3550604Z [36;1mconst ws=lock.packages['node_modules/ws']?.version;[0m
+2026-12-26T02:59:28.3550862Z [36;1mconsole.log(JSON.stringify({ethers,ws},null,2));[0m
+2026-12-26T02:59:28.3551083Z [36;1mconst parts=String(ws).split('.').map(Number);[0m
+2026-12-26T02:59:28.3551332Z [36;1mif(!ethers||!ws||parts[0]<8||(parts[0]===8&&parts[1]<23))process.exit(1);[0m
+2026-12-26T02:59:28.3551554Z [36;1mNODE[0m
+2026-12-26T02:59:28.3599080Z shell: /usr/bin/bash -e {0}
+2026-12-26T02:59:28.3599270Z ##[endgroup]
+2026-12-26T02:59:29.6642193Z 
+2026-12-26T02:59:29.6647278Z added 27 packages in 1s
+2026-12-26T02:59:29.6647470Z 
+2026-12-26T02:59:29.6647634Z 3 packages are looking for funding
+2026-12-26T02:59:29.6647834Z   run `npm fund` for details
+2026-12-26T02:59:30.6333564Z 
+2026-12-26T02:59:30.6334480Z changed 2 packages, and audited 28 packages in 897ms
+2026-12-26T02:59:30.6335182Z 
+2026-12-26T02:59:30.6335426Z 3 packages are looking for funding
+2026-12-26T02:59:30.6340991Z   run `npm fund` for details
+2026-12-26T02:59:30.6341094Z 
+2026-12-26T02:59:30.6341166Z found 0 vulnerabilities
+2026-12-26T02:59:31.2786511Z 
+2026-12-26T02:59:31.2787405Z added 27 packages in 598ms
+2026-12-26T02:59:31.2790008Z 
+2026-12-26T02:59:31.2790451Z 3 packages are looking for funding
+2026-12-26T02:59:31.2790744Z   run `npm fund` for details
+2026-12-26T02:59:31.3166113Z {
+2026-12-26T02:59:31.3166389Z   "ethers": "6.18.0",
+2026-12-26T02:59:31.3166714Z   "ws": "8.23.1"
+2026-12-26T02:59:31.3166914Z }
+2026-12-26T02:59:31.3796063Z ##[group]Run set -euo pipefail
+2026-12-26T02:59:31.3796282Z [36;1mset -euo pipefail[0m
+2026-12-26T02:59:31.3796625Z [36;1mnpm audit --prefix 420-indexer --omit=dev --audit-level=moderate --json > artifacts/hsm-r15-dependency-fix/dependencies-indexer.json[0m
+2026-12-26T02:59:31.3797002Z [36;1mnpm run build --prefix 420-indexer[0m
+2026-12-26T02:59:31.3832056Z shell: /usr/bin/bash -e {0}
+2026-12-26T02:59:31.3832204Z ##[endgroup]
+2026-12-26T02:59:31.7811244Z 
+2026-12-26T02:59:31.7811881Z > @420/indexer@0.1.0 build
+2026-12-26T02:59:31.7812625Z > tsc -p tsconfig.json && mkdir -p dist/sql dist/descriptors && cp sql/*.sql dist/sql/ && cp descriptors/*.json dist/descriptors/
+2026-12-26T02:59:31.7813046Z 
+2026-12-26T02:59:33.9531511Z ##[group]Run set -euo pipefail
+2026-12-26T02:59:33.9531739Z [36;1mset -euo pipefail[0m
+2026-12-26T02:59:33.9532220Z [36;1mfor f in abi-manifest api-surface commerce event-canonicality event-delivery event-stream http-transport lifecycle-reducer protocol-dto protocol-object-service protocol-projections query-layer; do[0m
+2026-12-26T02:59:33.9532848Z [36;1m  node --test "420-indexer/dist/test/$f.test.js" 2>&1 | tee -a artifacts/hsm-r15-dependency-fix/indexer-tests.log[0m
+2026-12-26T02:59:33.9533160Z [36;1mdone[0m
+2026-12-26T02:59:33.9569056Z shell: /usr/bin/bash -e {0}
+2026-12-26T02:59:33.9569213Z ##[endgroup]
+2026-12-26T02:59:34.1012110Z ✔ builds deterministic descriptors from genesis ABI events (2.097844ms)
+2026-12-26T02:59:34.1012882Z ✔ fails closed when a required genesis artifact is missing (0.29483ms)
+2026-12-26T02:59:34.1013478Z ✔ fails closed on ABI event types outside the frozen decoder surface (0.099101ms)
+2026-12-26T02:59:34.1014212Z ✔ retained Identity420 artifact produces canonical Identity event descriptors (2.273392ms)
+2026-12-26T02:59:34.1014764Z ✔ maps every canonical Civic governance contract into the 420Governance protocol (0.10497ms)
+2026-12-26T02:59:34.1108562Z ℹ tests 5
+2026-12-26T02:59:34.1108801Z ℹ suites 0
+2026-12-26T02:59:34.1109003Z ℹ pass 5
+2026-12-26T02:59:34.1109195Z ℹ fail 0
+2026-12-26T02:59:34.1109400Z ℹ cancelled 0
+2026-12-26T02:59:34.1109685Z ℹ skipped 0
+2026-12-26T02:59:34.1109884Z ℹ todo 0
+2026-12-26T02:59:34.1110594Z ℹ duration_ms 123.758998
+2026-12-26T02:59:34.2567315Z ✔ public API exposes a stable v1 adapter over typed query services (1.110496ms)
+2026-12-26T02:59:34.2568044Z ✔ public API maps search rows into transport-safe result objects (0.24225ms)
+2026-12-26T02:59:34.2569493Z ✔ AI read adapter enforces configured network identity before querying projections (0.445621ms)
+2026-12-26T02:59:34.2668316Z ℹ tests 3
+2026-12-26T02:59:34.2668578Z ℹ suites 0
+2026-12-26T02:59:34.2668836Z ℹ pass 3
+2026-12-26T02:59:34.2669338Z ℹ fail 0
+2026-12-26T02:59:34.2670047Z ℹ cancelled 0
+2026-12-26T02:59:34.2670898Z ℹ skipped 0
+2026-12-26T02:59:34.2671115Z ℹ todo 0
+2026-12-26T02:59:34.2671366Z ℹ duration_ms 128.624969
+2026-12-26T02:59:34.4130111Z ✔ Market keys bind order before listing or payment; no secondary identity collision (0.560426ms)
+2026-12-26T02:59:34.4133283Z ✔ Market frozen lifecycle and partial Pay refund separation; sorted replay converges (4.721552ms)
+2026-12-26T02:59:34.4135458Z ✔ cancelled listing can revise/reopen; terminal order cannot reopen (0.162578ms)
+2026-12-26T02:59:34.4136282Z ✔ actual ABI-generated order descriptor decodes provenance and rejects wrong emitter (5.368048ms)
+2026-12-26T02:59:34.4228599Z ℹ tests 4
+2026-12-26T02:59:34.4228964Z ℹ suites 0
+2026-12-26T02:59:34.4229172Z ℹ pass 4
+2026-12-26T02:59:34.4229371Z ℹ fail 0
+2026-12-26T02:59:34.4229561Z ℹ cancelled 0
+2026-12-26T02:59:34.4231063Z ℹ skipped 0
+2026-12-26T02:59:34.4231256Z ℹ todo 0
+2026-12-26T02:59:34.4231500Z ℹ duration_ms 127.336592
+2026-12-26T02:59:34.4896645Z ✔ finalized event history is immutable (0.875758ms)
+2026-12-26T02:59:34.4897311Z ✔ non-finalized event can be retracted idempotently (0.658025ms)
+2026-12-26T02:59:34.4898016Z ✔ supersession links the replaced event to a distinct fork-sensitive replacement (0.210622ms)
+2026-12-26T02:59:34.4898747Z ✔ supersession fails closed for cross-chain or conflicting replacements (0.171362ms)
+2026-12-26T02:59:34.4899472Z ✔ canonicality operations fail closed for unknown events and identity collisions (0.126043ms)
+2026-12-26T02:59:34.4973957Z ℹ tests 5
+2026-12-26T02:59:34.4974435Z ℹ suites 0
+2026-12-26T02:59:34.4974646Z ℹ pass 5
+2026-12-26T02:59:34.4991961Z ℹ fail 0
+2026-12-26T02:59:34.4992154Z ℹ cancelled 0
+2026-12-26T02:59:34.4992315Z ℹ skipped 0
+2026-12-26T02:59:34.4992463Z ℹ todo 0
+2026-12-26T02:59:34.4992629Z ℹ duration_ms 48.222531
+2026-12-26T02:59:34.5659329Z ✔ delivery queue deduplicates equivalent handoffs (0.709073ms)
+2026-12-26T02:59:34.5668901Z ✔ delivery queue produces provider-neutral handoff and acknowledges success (0.195989ms)
+2026-12-26T02:59:34.5669725Z ✔ delivery failures back off deterministically then dead-letter at bounded attempts (0.217662ms)
+2026-12-26T02:59:34.5670465Z ✔ retry delay is exponential and capped (0.072461ms)
+2026-12-26T02:59:34.5671096Z ✔ rate limiter produces deterministic allow/deny decisions (0.547747ms)
+2026-12-26T02:59:34.5671594Z ✔ delivery identity mismatch fails closed (0.267758ms)
+2026-12-26T02:59:34.5746840Z ℹ tests 6
+2026-12-26T02:59:34.5747203Z ℹ suites 0
+2026-12-26T02:59:34.5751317Z ℹ pass 6
+2026-12-26T02:59:34.5751535Z ℹ fail 0
+2026-12-26T02:59:34.5751755Z ℹ cancelled 0
+2026-12-26T02:59:34.5751976Z ℹ skipped 0
+2026-12-26T02:59:34.5752179Z ℹ todo 0
+2026-12-26T02:59:34.5752417Z ℹ duration_ms 49.198942
+2026-12-26T02:59:34.6432189Z ✔ event stream identity is deterministic and fork-sensitive (0.62177ms)
+2026-12-26T02:59:34.6433156Z ✔ event envelope preserves provenance without claiming protocol authority (0.502797ms)
+2026-12-26T02:59:34.6434204Z ✔ event stream replays through the stable public API and preserves opaque cursors (3.681042ms)
+2026-12-26T02:59:34.6434925Z ✔ event identity fails closed on malformed source identity (0.29477ms)
+2026-12-26T02:59:34.6435481Z ✔ Governance event subscriptions stay explicitly non-authoritative with canonical Civic topics (0.153625ms)
+2026-12-26T02:59:34.6505792Z ℹ tests 5
+2026-12-26T02:59:34.6506033Z ℹ suites 0
+2026-12-26T02:59:34.6506248Z ℹ pass 5
+2026-12-26T02:59:34.6506435Z ℹ fail 0
+2026-12-26T02:59:34.6506976Z ℹ cancelled 0
+2026-12-26T02:59:34.6507194Z ℹ skipped 0
+2026-12-26T02:59:34.6507392Z ℹ todo 0
+2026-12-26T02:59:34.6507622Z ℹ duration_ms 48.076698
+2026-12-26T02:59:34.7941712Z ✔ HTTP transport exposes health readiness and indexer status metadata (1.745366ms)
+2026-12-26T02:59:34.7948366Z ✔ HTTP transport routes paged block requests through the stable public API (0.522678ms)
+2026-12-26T02:59:34.7952902Z ✔ HTTP transport routes direct block, transaction, receipts, logs and address resources (0.560816ms)
+2026-12-26T02:59:34.7954095Z ✔ HTTP transport routes direct protocol object state with encoded keys (0.168728ms)
+2026-12-26T02:59:34.7955013Z ✔ HTTP transport exposes non-authoritative Treasury budget and disbursement state (0.328672ms)
+2026-12-26T02:59:34.7955906Z ✔ HTTP transport returns stable 404 envelopes for missing direct resources (0.225905ms)
+2026-12-26T02:59:34.7956748Z ✔ HTTP transport parses transaction, asset, protocol and search filters (0.377907ms)
+2026-12-26T02:59:34.7957569Z ✔ HTTP transport exposes version metadata without requiring a chain id (0.101395ms)
+2026-12-26T02:59:34.7958431Z ✔ HTTP transport fails closed on invalid query parameters and unknown routes (0.279076ms)
+2026-12-26T02:59:34.7959358Z ✔ HTTP transport exposes AI read collections and direct resources with stable pagination inputs (0.496919ms)
+2026-12-26T02:59:34.7960033Z ✔ HTTP transport exposes AI policy and reputation read surfaces without authority claims (0.249451ms)
+2026-12-26T02:59:34.7961002Z ✔ HTTP transport exposes optional non-authoritative Compute projections (0.123098ms)
+2026-12-26T02:59:34.7961661Z ✔ HTTP transport fails closed when optional Compute projection support is unavailable (0.080072ms)
+2026-12-26T02:59:34.7962483Z ✔ HTTP transport exposes bounded Compute collections for 420Compute application (0.135046ms)
+2026-12-26T02:59:34.7963074Z ✔ HTTP transport exposes Compute reputation and stake references (0.134095ms)
+2026-12-26T02:59:34.7963643Z ✔ HTTP transport exposes contributor-scoped Compute contribution records (0.131631ms)
+2026-12-26T02:59:34.7964205Z ✔ Treasury asset-policy route exposes a derived result and rejects malformed addresses (0.167386ms)
+2026-12-26T02:59:34.8123494Z ℹ tests 17
+2026-12-26T02:59:34.8123958Z ℹ suites 0
+2026-12-26T02:59:34.8124621Z ℹ pass 17
+2026-12-26T02:59:34.8124869Z ℹ fail 0
+2026-12-26T02:59:34.8125085Z ℹ cancelled 0
+2026-12-26T02:59:34.8125310Z ℹ skipped 0
+2026-12-26T02:59:34.8125515Z ℹ todo 0
+2026-12-26T02:59:34.8125758Z ℹ duration_ms 134.452601
+2026-12-26T02:59:34.8899984Z ✔ extracts canonical object keys from common genesis identifiers (1.333977ms)
+2026-12-26T02:59:34.8913446Z ✔ 420Pay lifecycle uses canonical PaymentSet status and PaymentAuthorized events (0.259246ms)
+2026-12-26T02:59:34.8914141Z ✔ 420Pay partial refund remains nonterminal while full refund is terminal (0.14447ms)
+2026-12-26T02:59:34.8914861Z ✔ obsolete synthetic Pay events do not fabricate payment lifecycle state (0.494335ms)
+2026-12-26T02:59:34.8915531Z ✔ terminal lifecycle states cannot be resurrected by later events (0.187286ms)
+2026-12-26T02:59:34.8916166Z ✔ unknown protocol events do not fabricate lifecycle state (0.090548ms)
+2026-12-26T02:59:34.8916858Z ✔ reconstructs canonical Civic proposal lifecycle from Proposal Registry events (0.134636ms)
+2026-12-26T02:59:34.8917673Z ✔ Governance lifecycle replay is idempotent and replacement-fork rebuild is deterministic (0.11159ms)
+2026-12-26T02:59:34.8918542Z ✔ does not synthesize Civic v1 cancellation from non-canonical or unsupported cancellation state (0.136037ms)
+2026-12-26T02:59:34.8919339Z ✔ 420Stake lifecycle uses canonical ValidatorRegistry events and status fields (0.241118ms)
+2026-12-26T02:59:34.8920060Z ✔ 420Stake slash status remains reconstructable without inventing terminality (0.154576ms)
+2026-12-26T02:59:34.8920930Z ✔ obsolete synthetic Stake events do not fabricate validator lifecycle state (0.086192ms)
+2026-12-26T02:59:34.8921558Z ✔ 420Rights lifecycle uses canonical emitted contract events (0.146734ms)
+2026-12-26T02:59:34.8922024Z ✔ obsolete synthetic 420Rights lifecycle events do not fabricate state (0.075075ms)
+2026-12-26T02:59:34.8990007Z ℹ tests 14
+2026-12-26T02:59:34.8990245Z ℹ suites 0
+2026-12-26T02:59:34.8990551Z ℹ pass 14
+2026-12-26T02:59:34.8990757Z ℹ fail 0
+2026-12-26T02:59:34.8992370Z ℹ cancelled 0
+2026-12-26T02:59:34.8992595Z ℹ skipped 0
+2026-12-26T02:59:34.8992800Z ℹ todo 0
+2026-12-26T02:59:34.8992978Z ℹ duration_ms 54.57367
+2026-12-26T02:59:34.9645399Z ✔ protocol event DTO maps protocol projection rows into transport-safe typed output (1.579832ms)
+2026-12-26T02:59:34.9646763Z ✔ protocol object state DTO requires stable object identity and preserves null lifecycle state (0.187436ms)
+2026-12-26T02:59:34.9647763Z ✔ protocol DTO mapping fails closed on non-JSON field values (0.322903ms)
+2026-12-26T02:59:34.9719391Z ℹ tests 3
+2026-12-26T02:59:34.9719653Z ℹ suites 0
+2026-12-26T02:59:34.9719867Z ℹ pass 3
+2026-12-26T02:59:34.9720070Z ℹ fail 0
+2026-12-26T02:59:34.9720286Z ℹ cancelled 0
+2026-12-26T02:59:34.9720684Z ℹ skipped 0
+2026-12-26T02:59:34.9721209Z ℹ todo 0
+2026-12-26T02:59:34.9731353Z ℹ duration_ms 44.336034
+2026-12-26T02:59:35.0423354Z ✔ protocol object state lookup queries the canonical latest-state projection and maps a stable DTO (1.213003ms)
+2026-12-26T02:59:35.0427021Z ✔ protocol object state lookup returns null when the object is absent and fails closed on empty identifiers (0.377366ms)
+2026-12-26T02:59:35.0427856Z ✔ non-Governance protocol objects continue to use the generic latest-state view (0.108656ms)
+2026-12-26T02:59:35.0502986Z ℹ tests 3
+2026-12-26T02:59:35.0503676Z ℹ suites 0
+2026-12-26T02:59:35.0503914Z ℹ pass 3
+2026-12-26T02:59:35.0504049Z ℹ fail 0
+2026-12-26T02:59:35.0504183Z ℹ cancelled 0
+2026-12-26T02:59:35.0504331Z ℹ skipped 0
+2026-12-26T02:59:35.0504465Z ℹ todo 0
+2026-12-26T02:59:35.0504620Z ℹ duration_ms 50.694586
+2026-12-26T02:59:35.1924991Z ✔ manifest descriptor decodes indexed and data fields deterministically (0.809056ms)
+2026-12-26T02:59:35.1925842Z ✔ projection stores decoded genesis events and ignores unknown topics (0.332057ms)
+2026-12-26T02:59:35.1926915Z ✔ protocol projection rollback is block bounded (0.142998ms)
+2026-12-26T02:59:35.1927696Z ✔ Governance event projection is idempotent and reorg replay replaces fork provenance after rollback (0.662863ms)
+2026-12-26T02:59:35.1928466Z ✔ protocol decoder preserves signed int256 reputation totals (0.149849ms)
+2026-12-26T02:59:35.2023781Z ℹ tests 5
+2026-12-26T02:59:35.2024087Z ℹ suites 0
+2026-12-26T02:59:35.2031277Z ℹ pass 5
+2026-12-26T02:59:35.2031525Z ℹ fail 0
+2026-12-26T02:59:35.2031788Z ℹ cancelled 0
+2026-12-26T02:59:35.2032449Z ℹ skipped 0
+2026-12-26T02:59:35.2032650Z ℹ todo 0
+2026-12-26T02:59:35.2725870Z ℹ duration_ms 123.985614
+2026-12-26T02:59:35.2726442Z ✔ cursor codecs round-trip canonical positions (4.574056ms)
+2026-12-26T02:59:35.2727242Z ✔ limits are bounded and fail closed (0.336063ms)
+2026-12-26T02:59:35.2729137Z ✔ blocks use keyset pagination and fetch one extra row (0.308842ms)
+2026-12-26T02:59:35.2729914Z ✔ address transaction query preserves tuple ordering (0.218944ms)
+2026-12-26T02:59:35.2730870Z ✔ log and protocol queries use canonical block tx log position (0.252616ms)
+2026-12-26T02:59:35.2731681Z ✔ asset transfer query is chain scoped and deterministic (0.135898ms)
+2026-12-26T02:59:35.2754686Z ✔ Names history query supports canonical ascending replay order (0.087113ms)
+2026-12-26T02:59:35.2815371Z ℹ tests 7
+2026-12-26T02:59:35.2816207Z ℹ suites 0
+2026-12-26T02:59:35.2816420Z ℹ pass 7
+2026-12-26T02:59:35.2816556Z ℹ fail 0
+2026-12-26T02:59:35.2816697Z ℹ cancelled 0
+2026-12-26T02:59:35.2816875Z ℹ skipped 0
+2026-12-26T02:59:35.2817011Z ℹ todo 0
+2026-12-26T02:59:35.2817173Z ℹ duration_ms 51.624707
+2026-12-26T02:59:35.2893365Z ##[group]Run set -euo pipefail
+2026-12-26T02:59:35.2893588Z [36;1mset -euo pipefail[0m
+2026-12-26T02:59:35.2893778Z [36;1mgit diff --exit-code -- 420-indexer/package.json[0m
+2026-12-26T02:59:35.2894030Z [36;1mgit diff --exit-code -- contracts commerce packages/420-sdk[0m
+2026-12-26T02:59:35.2894249Z [36;1mgit diff --check[0m
+2026-12-26T02:59:35.2894693Z [36;1msha256sum 420-indexer/package-lock.json > artifacts/hsm-r15-dependency-fix/indexer-lockfile.sha256[0m
+2026-12-26T02:59:35.2895025Z [36;1mgit config user.name "github-actions[bot]"[0m
+2026-12-26T02:59:35.2895298Z [36;1mgit config user.email "41898282+github-actions[bot]@users.noreply.github.com"[0m
+2026-12-26T02:59:35.2895568Z [36;1mgit add 420-indexer/package-lock.json[0m
+2026-12-26T02:59:35.2895838Z [36;1mgit commit -m "HSM-R15: remediate vulnerable Indexer ethers websocket dependency"[0m
+2026-12-26T02:59:35.2896111Z [36;1mgit push origin "HEAD:${GITHUB_REF_NAME}"[0m
+2026-12-26T02:59:35.2896353Z [36;1mgit fetch origin "refs/heads/${GITHUB_REF_NAME}"[0m
+2026-12-26T02:59:35.2896746Z [36;1mgit show "origin/${GITHUB_REF_NAME}:420-indexer/package-lock.json" > artifacts/hsm-r15-dependency-fix/indexer-package-lock.readback.json[0m
+2026-12-26T02:59:35.2897249Z [36;1mcmp 420-indexer/package-lock.json artifacts/hsm-r15-dependency-fix/indexer-package-lock.readback.json[0m
+2026-12-26T02:59:35.2897638Z [36;1msha256sum -c artifacts/hsm-r15-dependency-fix/indexer-lockfile.sha256[0m
+2026-12-26T02:59:35.2935000Z shell: /usr/bin/bash -e {0}
+2026-12-26T02:59:35.2935158Z ##[endgroup]
+2026-12-26T02:59:36.2949917Z [detached HEAD 51c2b6a6] HSM-R15: remediate vulnerable Indexer ethers websocket dependency
+2026-12-26T02:59:36.2950474Z  1 file changed, 7 insertions(+), 7 deletions(-)
+2026-12-26T02:59:38.0438611Z To https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T02:59:38.0439032Z    a57a2423..51c2b6a6  HEAD -> implementation/hsm-r15-unified-qualification
+2026-12-26T02:59:38.3771993Z From https://github.com/abvhiael/420-integrated-v0.1
+2026-12-26T02:59:38.3772657Z  * branch              implementation/hsm-r15-unified-qualification -> FETCH_HEAD
+2026-12-26T02:59:38.3846187Z 420-indexer/package-lock.json: OK
+2026-12-26T02:59:38.3936737Z ##[group]Run actions/upload-artifact@v4
+2026-12-26T02:59:38.3936917Z with:
+2026-12-26T02:59:38.3937127Z   name: hsm-r15-indexer-dependency-fix-a57a2423aa379311f8b2512f7dba02237931db2f
+2026-12-26T02:59:38.3937406Z   path: artifacts/hsm-r15-dependency-fix
+2026-12-26T02:59:38.3937576Z   if-no-files-found: error
+2026-12-26T02:59:38.3937719Z   compression-level: 6
+2026-12-26T02:59:38.3937849Z   overwrite: false
+2026-12-26T02:59:38.3937979Z   include-hidden-files: false
+2026-12-26T02:59:38.3938124Z ##[endgroup]
+2026-12-26T02:59:38.5110845Z (node:2510) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T02:59:38.5111329Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T02:59:38.5162079Z With the provided path, there will be 5 files uploaded
+2026-12-26T02:59:38.5162975Z Artifact name is valid!
+2026-12-26T02:59:38.5163244Z Root directory input is valid!
+2026-12-26T02:59:38.9340500Z Beginning upload of artifact content to blob storage
+2026-12-26T02:59:38.9529813Z (node:2510) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-26T02:59:39.1842801Z Uploaded bytes 7140
+2026-12-26T02:59:39.2465355Z Finished uploading artifact content to blob storage!
+2026-12-26T02:59:39.2466172Z SHA256 digest of uploaded artifact zip is cd496d7b149df1b223f9f3251e16866c4f52fbe4405e5010e2b1d13dc11b5725
+2026-12-26T02:59:39.2469683Z Finalizing artifact upload
+2026-12-26T02:59:39.6591232Z Artifact hsm-r15-indexer-dependency-fix-a57a2423aa379311f8b2512f7dba02237931db2f.zip successfully finalized. Artifact ID 17888765421
+2026-12-26T02:59:39.6592383Z Artifact hsm-r15-indexer-dependency-fix-a57a2423aa379311f8b2512f7dba02237931db2f has been successfully uploaded! Final size is 7140 bytes. Artifact ID is 17888765421
+2026-12-26T02:59:39.6596390Z Artifact download URL: https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51887189379/artifacts/17888765421
+2026-12-26T02:59:39.6760881Z Post job cleanup.
+2026-12-26T02:59:39.7559700Z (node:2522) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-26T02:59:39.7560243Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-26T02:59:39.7677379Z Post job cleanup.
+2026-12-26T02:59:39.8323798Z [command]/usr/bin/git version
+2026-12-26T02:59:39.8357304Z git version 2.56.1
+2026-12-26T02:59:39.8381575Z Temporarily overriding HOME='/home/runner/work/_temp/baff8a7a-c502-4c05-b49a-499008fbd2da' before making global git config changes
+2026-12-26T02:59:39.8382403Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-26T02:59:39.8385437Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/420-integrated-v0.1/420-integrated-v0.1
+2026-12-26T02:59:39.8418669Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-26T02:59:39.8448093Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-26T02:59:39.8704841Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-26T02:59:39.8745882Z http.https://github.com/.extraheader
+2026-12-26T02:59:39.8760985Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-26T02:59:39.8808682Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-26T02:59:39.9062680Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-26T02:59:39.9105254Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-26T02:59:39.9500652Z Cleaning up orphan processes
+2026-12-26T02:59:39.9772369Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -42,6 +42,7 @@ type ClassicRoomView struct {
  Invites []ClassicInvite `json:"invites"`
  GoRematch bool `json:"goRematch,omitempty"`
  MahjongRematch bool `json:"mahjongRematch,omitempty"`
+ CanastaRematch bool `json:"canastaRematch,omitempty"`
 }
 type ClassicFriend struct {
  Subject string `json:"subject"`
@@ -185,6 +186,10 @@ func (c *ClassicRooms) CreateWithFormat(ctx context.Context,viewer,game,visibili
 // Every account caller has a freshly checked 420ID server cookie in ServeHTTP.
 func (c *ClassicRooms) visible(ctx context.Context,viewer string,room ClassicRoom)(bool,error){
  if viewer==room.Host{return true,nil}
+ if room.GameID=="canasta"&&room.Visibility=="private"{
+  var allowed bool
+  e:=c.Store.DB.QueryRowContext(ctx,`SELECT (EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats WHERE room_id=$1 AND subject=$2 AND controller='human') OR EXISTS(SELECT 1 FROM bg_account_social.classic_room_invites WHERE room_id=$1 AND target=$2 AND status='pending' AND expires_at>clock_timestamp())) AND NOT EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats s JOIN bg_account_social.blocks b ON (b.blocker=$2 AND b.blocked=s.subject) OR (b.blocked=$2 AND b.blocker=s.subject) WHERE s.room_id=$1 AND s.subject IS NOT NULL)`,room.ID,viewer).Scan(&allowed);return allowed,e
+ }
  var allowed bool
  e:=c.Store.DB.QueryRowContext(ctx,`SELECT
  ($1='public' OR EXISTS (SELECT 1 FROM bg_account_social.classic_room_seats
@@ -265,6 +270,7 @@ func (c *ClassicRooms) Get(ctx context.Context,viewer,id string)(ClassicRoomView
  if errors.Is(e,sql.ErrNoRows){return out,ErrNotFound};if e!=nil{return out,e}
  allowed,e:=c.visible(ctx,viewer,room);if e!=nil{return out,e};if !allowed{return out,ErrNotFound}
  if room.GameID=="go"{if e=c.Store.DB.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_match_requests WHERE room_id=$1 AND source_session_id IS NOT NULL)",id).Scan(&out.GoRematch);e!=nil{return ClassicRoomView{},e}}
+ if room.GameID=="canasta"{if e=c.Store.DB.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.canasta_rematches WHERE room_id=$1)",id).Scan(&out.CanastaRematch);e!=nil{return ClassicRoomView{},e}}
  if room.GameID=="mahjong"{if e=c.Store.DB.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.mahjong_rematches WHERE room_id=$1)",id).Scan(&out.MahjongRematch);e!=nil{return ClassicRoomView{},e}}
  out.ClassicRoom=room;if room.GameID=="go"||room.GameID=="scrabble"||room.GameID==BackgammonGameID||room.GameID==DominoesGameID||room.GameID==RollinStonedGameID||room.GameID==GoFishGameID{out.VariantID=room.Format};out.Seats=[]ClassicSeat{};out.Invites=[]ClassicInvite{}
  rows,e:=c.Store.DB.QueryContext(ctx,"SELECT seat_index,controller,subject,difficulty,team FROM bg_account_social.classic_room_seats WHERE room_id=$1 ORDER BY seat_index",id)
@@ -299,7 +305,7 @@ func (c *ClassicRooms) ListCanasta(ctx context.Context,viewer string)([]ClassicR
  if !uuid.MatchString(viewer){return nil,ErrInvalid}
  rows,e:=c.Store.DB.QueryContext(ctx,`SELECT `+classicRoomColumns+` FROM bg_account_social.classic_rooms r
  WHERE r.game_id='canasta' AND (r.status<>'cancelled' OR r.host=$1) AND (r.visibility='public' OR r.host=$1
- OR EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats s WHERE s.room_id=r.id AND s.subject=$1)
+ OR EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats s WHERE s.room_id=r.id AND s.subject=$1 AND s.controller='human')
  OR EXISTS(SELECT 1 FROM bg_account_social.classic_room_invites i WHERE i.room_id=r.id AND i.target=$1 AND i.status='pending' AND i.expires_at>clock_timestamp()))
  AND NOT EXISTS (SELECT 1 FROM bg_account_social.classic_room_seats s
  JOIN bg_account_social.blocks b ON

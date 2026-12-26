@@ -1,0 +1,61 @@
+{
+  "milestone": "CA-06",
+  "status": "combined-qualified; closure effective upon verified merge",
+  "originalSource": "369199317c419dbf629d75b8ab9af4fd29cffeb6",
+  "baseline": "9e704eff4d97faeb2ac275df2480d68d8d8403b2",
+  "integrationSource": "b60c20d57364c0740c25675d9ebe65ecd21543e9",
+  "integrationRun": 52018109889,
+  "qualifiedAndArchivePins": {
+    ".github/workflows/ca06-integration.yml": "a1c159a1da192f927799db6bd32cb392f3f6098a",
+    ".github/workflows/ca06-social.yml": "33fbee69e54fa64377c6b5c7d3fc64f38175a37a",
+    "bong-goggles/web/core/canasta-online.css": "b74a100835127d722fd1c55a4ed39fc8f3d3d0ea",
+    "bong-goggles/web/core/canasta-online.html": "0cce952ba786f91768c36667373edd8a7e84afff",
+    "bong-goggles/web/core/canasta-online.js": "0aa6ed4f1ae8c0494a0a89d0a370c7040a9fc99a",
+    "bong-goggles/web/scripts/qualify-ca06-browser.mjs": "f15e3483057f5b85378d3bf83a5a3dd96a11bcce",
+    "deployments/bong-goggles-canasta/runtime-grants.sql": "ef85d50e995290789bc7bbdfd97064e2ea97ff2c",
+    "qualification/ca06/run-52013104572/RECEIPT.json": "29910282ea14c1d90a2b95f666ab204a363fda59",
+    "qualification/ca06/run-52013104572/SHA256SUMS": "194d9aa8d8feef5e7645670a80deb0c46be2e67b",
+    "qualification/ca06/run-52013104572/SOURCE": "67e3810436e4973633e23edf8c6de9c8177838da",
+    "qualification/ca06/run-52013104572/SOURCE-CHECKSUMS": "24348f8ce972e9bf2babab8a573eb2bf2073ed6e",
+    "qualification/ca06/run-52013104572/ZIP-SHA256SUMS": "8837c1783487e3931f466627b5083c47c9480ccb",
+    "qualification/ca06/run-52013104572/original.zip": "41b7c3ad558fc432fa52c5b381dfa947f82792b0",
+    "services/bong-goggles-account-social/ca06_social_integration_test.go": "85f8e633c18e57d8df6c50c76aa61d886da254ca",
+    "services/bong-goggles-account-social/canasta_http.go": "42621cd2034d3e68728313d1c049ba6c72fbb06b",
+    "services/bong-goggles-account-social/classic_canasta_history.go": "c9ff3367e39b99a192acdd3730cfd8dbc707b99d",
+    "services/bong-goggles-account-social/classic_canasta_matches.go": "8a2586907a59b433738b7a5e71a7b397acd1b86c",
+    "services/bong-goggles-account-social/classic_canasta_rematch.go": "e91a4b27d437eb8668692a8f234c8694617e83a7",
+    "services/bong-goggles-account-social/classic_rooms.go": "ed96aca7a2aa02ecb9d6eea87705f346343b95ab",
+    "services/bong-goggles-account-social/classic_rooms_actions.go": "0b4bed64843ca25e706350c3c57484d4306df68c",
+    "services/bong-goggles-account-social/migrations/030_canasta_social.sql": "87b84ac1ca707d8f7b804a8cc7271478977e31ef",
+    "services/bong-goggles-account-social/store.go": "e7b5d8b019bc43a012ac6ef87a91b7dd4d1023be"
+  },
+  "allowedAdministrativePaths": [
+    "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+    "docs/BONG-GOGGLES-ROADMAP.md",
+    "docs/games/classics/CA-06-SOCIAL.md",
+    "qualification/ca06/CLOSEOUT-SCOPE.json"
+  ],
+  "allowedAdditionalEvidencePrefix": "qualification/ca06/run-52018109889/",
+  "policy": "Reconcile exact source and evidence before PR; no repeated application suites if all qualification and archive pins match. No branch protection or ruleset changes.",
+  "productionActivation": false,
+  "integrationEvidence": {
+    "run": 52018109889,
+    "artifact": 17939648885,
+    "source": "b60c20d57364c0740c25675d9ebe65ecd21543e9",
+    "baseline": "9e704eff4d97faeb2ac275df2480d68d8d8403b2",
+    "result": "success",
+    "zipSha256": "100b3e0f700836ba6a6e6e47e846cd80645d2c59dbc378d3f4d472aa945027eb",
+    "zipGitBlob": "d5c7acd1073fd435dba1c038cd574ea5c0bf3f9a",
+    "independentlyVerifiedMembers": 6,
+    "independentDigestComparisons": 7,
+    "originalArchiveReverified": true,
+    "originalSourceDigests": 15,
+    "publishedFiles": 2125,
+    "productionActivation": false
+  },
+  "finalMainBaseline": "c04b7e17737366debafa4b6d61ea9193c98761a5",
+  "latestBaselineOverlaps": [
+    "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+    "docs/BONG-GOGGLES-ROADMAP.md"
+  ]
+}

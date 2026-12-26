@@ -1,0 +1,16 @@
+{
+  "run": 52013104572,
+  "artifact": 17938255046,
+  "qualificationResult": "success",
+  "source": "369199317c419dbf629d75b8ab9af4fd29cffeb6",
+  "originalBaseline": "c082540e5a0bb1dab7968b3f8ccbaf5b7e66da13",
+  "integratedBaseline": "9e704eff4d97faeb2ac275df2480d68d8d8403b2",
+  "archiveSha256": "8ac063e6ec8df70ca42ddd88b6fd8f4b37b701d5381575ca1f4aebfb34ff488a",
+  "archiveGitBlob": "41b7c3ad558fc432fa52c5b381dfa947f82792b0",
+  "independentLocalArchiveChecks": 8,
+  "sourceChecks": 15,
+  "sourceChecksResult": "verified by qualification; retained unchanged",
+  "evidenceMembers": 7,
+  "archiveLayout": "original.zip retains every unmodified member; external checksum manifest mirrors ZIP",
+  "productionActivation": false
+}

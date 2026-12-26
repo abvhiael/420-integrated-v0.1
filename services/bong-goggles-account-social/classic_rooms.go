@@ -294,3 +294,20 @@ func (c *ClassicRooms) Get(ctx context.Context,viewer,id string)(ClassicRoomView
  e=inv.Err();inv.Close();if e!=nil{return ClassicRoomView{},e}
  return out,nil
 }
+
+func (c *ClassicRooms) ListCanasta(ctx context.Context,viewer string)([]ClassicRoom,error){
+ if !uuid.MatchString(viewer){return nil,ErrInvalid}
+ rows,e:=c.Store.DB.QueryContext(ctx,`SELECT `+classicRoomColumns+` FROM bg_account_social.classic_rooms r
+ WHERE r.game_id='canasta' AND (r.status<>'cancelled' OR r.host=$1) AND (r.visibility='public' OR r.host=$1
+ OR EXISTS(SELECT 1 FROM bg_account_social.classic_room_seats s WHERE s.room_id=r.id AND s.subject=$1)
+ OR EXISTS(SELECT 1 FROM bg_account_social.classic_room_invites i WHERE i.room_id=r.id AND i.target=$1 AND i.status='pending' AND i.expires_at>clock_timestamp()))
+ AND NOT EXISTS (SELECT 1 FROM bg_account_social.classic_room_seats s
+ JOIN bg_account_social.blocks b ON
+ (b.blocker=$1 AND b.blocked=s.subject) OR (b.blocked=$1 AND b.blocker=s.subject)
+ WHERE s.room_id=r.id AND s.subject IS NOT NULL)
+ ORDER BY r.updated_at DESC,r.id DESC LIMIT 50`,viewer)
+ if e!=nil{return nil,e};defer rows.Close()
+ out:=[]ClassicRoom{}
+ for rows.Next(){room,e:=scanClassicRoom(rows);if e!=nil{return nil,e};out=append(out,room)}
+ return out,rows.Err()
+}

@@ -1,0 +1,12 @@
+diff grow/dashboard/stock_r08_integration_test.go.orig grow/dashboard/stock_r08_integration_test.go
+--- grow/dashboard/stock_r08_integration_test.go.orig
++++ grow/dashboard/stock_r08_integration_test.go
+@@ -209,7 +209,7 @@
+ 	}
+ 	post(tech, "inventory", stockExport, 403)
+ 	planID := plant("FLOWERING")
+-	plan := map[string]any{"operation": "plan", "facilityId": facilityA, "zoneId": zoneA, "sourceId": planID, "from": now.Add(time.Hour).Format(time.RFC3339Nano), "to": now.Add(24*time.Hour).Format(time.RFC3339Nano)}
++	plan := map[string]any{"operation": "plan", "facilityId": facilityA, "zoneId": zoneA, "sourceId": planID, "from": now.Add(time.Hour).Format(time.RFC3339Nano), "to": now.Add(24 * time.Hour).Format(time.RFC3339Nano)}
+ 	post(tech, "harvests", plan, 204)
+ 	query.Set("kind", "calendar")
+ 	query.Set("to", now.Add(48*time.Hour).Format(time.RFC3339Nano))

@@ -1,0 +1,8 @@
+{"Time":"2026-12-26T23:46:04.561339621Z","Action":"start","Package":"github.com/420integrated/420-integrated/grow/dashboard"}
+{"Time":"2026-12-26T23:46:04.572014773Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR08HarvestStockReconciliation"}
+{"Time":"2026-12-26T23:46:04.57205869Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR08HarvestStockReconciliation","Output":"=== RUN   TestR08HarvestStockReconciliation\n"}
+{"Time":"2026-12-26T23:46:04.846259556Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR08HarvestStockReconciliation","Output":"--- PASS: TestR08HarvestStockReconciliation (0.27s)\n"}
+{"Time":"2026-12-26T23:46:04.84630195Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR08HarvestStockReconciliation","Elapsed":0.27}
+{"Time":"2026-12-26T23:46:04.846313547Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"PASS\n"}
+{"Time":"2026-12-26T23:46:05.850601293Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"ok  \tgithub.com/420integrated/420-integrated/grow/dashboard\t1.289s\n"}
+{"Time":"2026-12-26T23:46:05.850640753Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Elapsed":1.289}

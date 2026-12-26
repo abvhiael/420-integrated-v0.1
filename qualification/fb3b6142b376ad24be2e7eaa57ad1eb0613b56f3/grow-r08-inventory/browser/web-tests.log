@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: private browser boundary rejects authority-bearing paths, fields and actions before transport
+ok 1 - private browser boundary rejects authority-bearing paths, fields and actions before transport
+  ---
+  duration_ms: 3.83449
+  type: 'test'
+  ...
+# Subtest: 420ID display does not convey Grow financial or API authority
+ok 2 - 420ID display does not convey Grow financial or API authority
+  ---
+  duration_ms: 0.326335
+  type: 'test'
+  ...
+# Subtest: public discovery does not carry private credentials or promote registry ownership
+ok 3 - public discovery does not carry private credentials or promote registry ownership
+  ---
+  duration_ms: 0.538241
+  type: 'test'
+  ...
+# Subtest: stock and harvest workflows permit only private scoped endpoints and fields
+ok 4 - stock and harvest workflows permit only private scoped endpoints and fields
+  ---
+  duration_ms: 2.095239
+  type: 'test'
+  ...
+# Subtest: private endpoint is fail closed and never inherits public directory configuration
+ok 5 - private endpoint is fail closed and never inherits public directory configuration
+  ---
+  duration_ms: 1.525571
+  type: 'test'
+  ...
+# Subtest: expired, anonymous, malformed, or duplicate-scope sessions denied
+ok 6 - expired, anonymous, malformed, or duplicate-scope sessions denied
+  ---
+  duration_ms: 0.660023
+  type: 'test'
+  ...
+# Subtest: server-projected scoped items reject cross-tenant records and unsafe shapes
+ok 7 - server-projected scoped items reject cross-tenant records and unsafe shapes
+  ---
+  duration_ms: 0.374517
+  type: 'test'
+  ...
+# Subtest: private session fetch is credentialed but never follows redirects or caches
+ok 8 - private session fetch is credentialed but never follows redirects or caches
+  ---
+  duration_ms: 0.419324
+  type: 'test'
+  ...
+# Subtest: private client fails closed when source is unconfigured or server response is untrusted
+ok 9 - private client fails closed when source is unconfigured or server response is untrusted
+  ---
+  duration_ms: 0.248139
+  type: 'test'
+  ...
+# Subtest: authorized POST requests are CSRF bound and never cached or redirected
+ok 10 - authorized POST requests are CSRF bound and never cached or redirected
+  ---
+  duration_ms: 0.747994
+  type: 'test'
+  ...
+# Subtest: failed mutations never report success
+ok 11 - failed mutations never report success
+  ---
+  duration_ms: 0.306456
+  type: 'test'
+  ...
+# Subtest: R03 attempts account revocation even if the private session has expired
+ok 12 - R03 attempts account revocation even if the private session has expired
+  ---
+  duration_ms: 0.268269
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.981782

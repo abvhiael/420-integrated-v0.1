@@ -1,0 +1,12 @@
+PASS: ordered nineteen-migration manifest
+PASS: real R07 prefix
+PASS: unexplained historical balance blocks upgrade
+PASS: failed migration leaves exact prefix
+PASS: failed migration preserves R07 attestation
+PASS: upgraded attestation matches catalog
+PASS: existing tenant survives upgrade
+PASS: immutable historical harvest preserved
+PASS: missing stock reconciled from observed weight with explicit migration provenance
+PASS: existing audited stock preserved
+PASS: all affected tables restored forced RLS
+PASS: exact replay verifies nineteen checksums

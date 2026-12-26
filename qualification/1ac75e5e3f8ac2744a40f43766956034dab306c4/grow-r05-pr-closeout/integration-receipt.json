@@ -1,0 +1,23 @@
+{
+  "pull_request": 1835,
+  "head": "1ac75e5e3f8ac2744a40f43766956034dab306c4",
+  "base": "0a26427e19e6a295e48ea746c286e7165bb43263",
+  "qualified_source": "61a08501d572c715771e56aa28776441fb173d65",
+  "initial_source": "51f94a6401869920b517aec19c734d147e547bf7",
+  "qualification_runs": [
+    52015748646,
+    52015976465
+  ],
+  "initial_archive": "4edbc35db1ca6071858c983a4db2b500ce6ba595",
+  "corrective_archive": "b99583006bc7bd2c1e2f4bd0865e8710105c77e0",
+  "qualification_manifest_entries": 43,
+  "scope_jobs_passed": 8,
+  "existing_jobs_skipped": 117,
+  "merge_eligibility": {
+    "mergeable": true,
+    "branch_protected": false,
+    "required_status_checks": [],
+    "active_rulesets": 0
+  },
+  "release": "NO_GO"
+}

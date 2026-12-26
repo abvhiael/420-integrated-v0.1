@@ -482,11 +482,13 @@
     {
       "id": "HSM-AUD-015",
       "severity": "HIGH",
-      "status": "DISPOSITIONED_HISTORICAL_ONLY_REPLACEMENT_REQUIRED",
+      "status": "CLOSED_ON_VERIFIED_MERGE",
       "description": "All ten historical artifact metadata records show expiry on 2026-10-17; run/list retrieval 404 and individual artifact endpoint unsupported. Retained original metadata, not original bytes or independently verified digests. Formal disposition closes R01 evidence-recovery obligation; R15 must independently qualify required assertions lacking applicable verifiable evidence. No blanket rerun or historical PASS rewrite.",
       "owners": [
         "HSM-R15"
-      ]
+      ],
+      "evidence": "qualification/hsm-r15/HSM-AUD-015.json",
+      "resolution": "48/48 assertions mapped to independently verified retained or replacement evidence; 30 retained, 18 replaced. Original expired COM-7 artifacts remain historical-only."
     }
   ],
   "milestones": [
@@ -1611,7 +1613,164 @@
       "id": "HSM-R15",
       "title": "Unified pre-testnet qualification",
       "scope": "Exact candidate local contract/service/SDK/Indexer/EVM/browser/security/capacity/recovery/deployment scope; reuse independently applicable evidence; run only necessary replacement coverage. Explicitly map HSM-AUD-015 historical-only assertions to independently verifiable evidence or narrowly scoped replacement qualification; archive and verify actual evidence.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "51c2b6a69523179495f4d602facc576b04caf59b",
+      "archive": "qualification/hsm-r15/",
+      "qualification": {
+        "qualified_sha": "51c2b6a69523179495f4d602facc576b04caf59b",
+        "records": [
+          {
+            "name": "01-original",
+            "run": 51879301354,
+            "job": 160394670333,
+            "artifact": 17885241587,
+            "sha256": "88b7bbed7bb80bcc04c473042a082db516f31b893863799b2f95a60a474684c7",
+            "workflow_head": "cb2847c0419d4b2915f1cf43465cec7f0a227078",
+            "conclusion": "failure",
+            "member_count": 2
+          },
+          {
+            "name": "02-legacy-correction",
+            "run": 51879563418,
+            "job": 160395514628,
+            "artifact": 17883989262,
+            "sha256": "2ce286af42f511b91335ee6c33ab69fb3493d2b52a317bd1b339522145736655",
+            "workflow_head": "152f40fc72bc2d111ce5355902b2bbccfca50117",
+            "conclusion": "failure",
+            "member_count": 2
+          },
+          {
+            "name": "03-inventory",
+            "run": 51883867836,
+            "job": 160409373332,
+            "artifact": 17886293138,
+            "sha256": "1b7d6e66d614626f81b0a8518d407d69162b9e9e20e946afa4dc1ef2d738613f",
+            "workflow_head": "67e29260644663e4909abf187154b257b1cb13d0",
+            "conclusion": "success",
+            "member_count": 6
+          },
+          {
+            "name": "04-fuzz-matcher",
+            "run": 51884679379,
+            "job": 160411964281,
+            "artifact": 17887346245,
+            "sha256": "8019276bb199267c74d4e5a288867db7a5055b67b9c11a81ad8de0c75c555191",
+            "workflow_head": "528e9b34e8c579a77097aec1b44ff3f824bab76f",
+            "conclusion": "failure",
+            "member_count": 9
+          },
+          {
+            "name": "05-foundry",
+            "run": 51885028674,
+            "job": 160413085349,
+            "artifact": 17886374475,
+            "sha256": "2f02344e23c7c92f0d9006b97ec23eb39aca195bd57fb9e7cb25562dc7a062c3",
+            "workflow_head": "503d2156640ea90e105f97185c99a891fd527e58",
+            "conclusion": "failure",
+            "member_count": 22
+          },
+          {
+            "name": "06-abi-parser",
+            "run": 51885664997,
+            "job": 160415141130,
+            "artifact": 17886594630,
+            "sha256": "2592c4171d1fa15b68c78a1e50c10e8bc683457dbb66f2903d34a6b6b46b13a1",
+            "workflow_head": "2e7aa6e0a9207a5eac6616dc9339b8585e74fce2",
+            "conclusion": "failure",
+            "member_count": 22
+          },
+          {
+            "name": "07-abi-import",
+            "run": 51885723087,
+            "job": 160415330405,
+            "artifact": 17888130739,
+            "sha256": "1af2ffa9d83c79c8760104c3bbc72b9648f1a8ebf026670e59adaee14c714d49",
+            "workflow_head": "805b4eb12ea77fef9dd9ba5e47edc0816538fbe0",
+            "conclusion": "failure",
+            "member_count": 23
+          },
+          {
+            "name": "08-builder",
+            "run": 51885776019,
+            "job": 160415503637,
+            "artifact": 17888260023,
+            "sha256": "d1fedf1695c71ad4567229a321a8d15f42f47de8e36a74b9c0dd593eda203b56",
+            "workflow_head": "3479897cd1efc2a2447fadcc51d5afddc18c58f5",
+            "conclusion": "failure",
+            "member_count": 80
+          },
+          {
+            "name": "09-copy-failure",
+            "run": 51886092450,
+            "job": 160416497721,
+            "artifact": null,
+            "sha256": null,
+            "workflow_head": "dc2d4e150f7a7333f6c84b705347e4e12a6875f3",
+            "conclusion": "failure",
+            "member_count": 0
+          },
+          {
+            "name": "10-refund",
+            "run": 51886312429,
+            "job": 160417207999,
+            "artifact": 17887163808,
+            "sha256": "1dd43ff3cd2625afd6745fac8d8459f3ace2c5719802683d8a7da3888f7db78f",
+            "workflow_head": "488c7bb9e3dbad431311ae2ad94479e1f92d0269",
+            "conclusion": "failure",
+            "member_count": 92
+          },
+          {
+            "name": "11-node-browser",
+            "run": 51886613365,
+            "job": 160418166763,
+            "artifact": 17888023304,
+            "sha256": "50267083217d3804524dbf51c98518aab7e730ee88031c48e163e497240afc38",
+            "workflow_head": "31e0cde0d28ab086ab4b3df9dc0f27964b734cdf",
+            "conclusion": "failure",
+            "member_count": 128
+          },
+          {
+            "name": "12-indexer-remediation",
+            "run": 51887189379,
+            "job": 160419994897,
+            "artifact": 17888765421,
+            "sha256": "cd496d7b149df1b223f9f3251e16866c4f52fbe4405e5010e2b1d13dc11b5725",
+            "workflow_head": "a57a2423aa379311f8b2512f7dba02237931db2f",
+            "conclusion": "success",
+            "member_count": 5
+          }
+        ],
+        "archive_run": 51889394898,
+        "scope": "Local exact-source qualification; failed job results preserved; only successful steps accepted; no live provider or chain activation.",
+        "archive_artifacts": 11,
+        "archive_members": 391,
+        "archive_checksums": 75,
+        "results": {
+          "candidate": "51c2b6a69523179495f4d602facc576b04caf59b",
+          "foundry_candidate": "503d2156640ea90e105f97185c99a891fd527e58",
+          "node_browser_candidate": "31e0cde0d28ab086ab4b3df9dc0f27964b734cdf",
+          "solidity": 62,
+          "compiled_abi": 1,
+          "node": 224,
+          "browser": 29,
+          "indexer_requalification": 77,
+          "retained_historical": 30,
+          "replaced_historical": 18,
+          "unresolved_historical": 0,
+          "secret_findings": 0,
+          "dependency_findings": 0,
+          "lockfile_sha256": {
+            "commerce/package-lock.json": "de47ff7f9436762f2c397cbb98dffb4e59c8a748feb9c16cddb6fa986af78ec0",
+            "commerce/web/package-lock.json": "b576b4e41851eef1693e925b7f0d2a089d5c79116d873671f129fbf63fdbc446",
+            "packages/420-sdk/package-lock.json": "85d60ce8ebc68b2a96ccfb426e1c08684d0c1e99e370d79fa81e901b30c4b020",
+            "420-indexer/package-lock.json": "cc8171964d9771058ec03e58295246e39795a1ebc345bb481115bf15a8863c36"
+          },
+          "prior_milestones": 13,
+          "prior_zip_count": 65,
+          "prior_checksums": 434
+        }
+      },
+      "closeout": "Effective on verified authorized merge. Local qualification only; operational testnet and external review remain gated."
     },
     {
       "id": "HSM-R16",

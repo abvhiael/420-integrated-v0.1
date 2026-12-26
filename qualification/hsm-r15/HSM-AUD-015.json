@@ -1,0 +1,1174 @@
+{
+  "assertions": [
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "testRejectUnfinalizedPayment",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "testRejectUnfinalizedPayment",
+          "evidence": {
+            "artifact": 17836820224,
+            "candidate": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "job": 159994645536,
+            "line": "[PASS] testRejectUnfinalizedPayment() (gas: 639750)",
+            "member": "qualification.log",
+            "milestone": "HSM-R07",
+            "scope": "successful archived job",
+            "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e",
+            "zip": "qualification/hsm-r07/contract/original.zip"
+          },
+          "file": "contracts/test/MarketPaySettlementAdapter420.t.sol",
+          "kind": "solidity"
+        }
+      ],
+      "threat": "COM-T01"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "testRejectMissingReceipt",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "testRejectMissingReceipt",
+          "evidence": {
+            "artifact": 17836820224,
+            "candidate": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "job": 159994645536,
+            "line": "[PASS] testRejectMissingReceipt() (gas: 904402)",
+            "member": "qualification.log",
+            "milestone": "HSM-R07",
+            "scope": "successful archived job",
+            "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e",
+            "zip": "qualification/hsm-r07/contract/original.zip"
+          },
+          "file": "contracts/test/MarketPaySettlementAdapter420.t.sol",
+          "kind": "solidity"
+        }
+      ],
+      "threat": "COM-T01"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "testRejectWrongAmount",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "testRejectWrongAmount",
+          "evidence": {
+            "artifact": 17836820224,
+            "candidate": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "job": 159994645536,
+            "line": "[PASS] testRejectWrongAmount() (gas: 1719717)",
+            "member": "qualification.log",
+            "milestone": "HSM-R07",
+            "scope": "successful archived job",
+            "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e",
+            "zip": "qualification/hsm-r07/contract/original.zip"
+          },
+          "file": "contracts/test/MarketPaySettlementAdapter420.t.sol",
+          "kind": "solidity"
+        }
+      ],
+      "threat": "COM-T01"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 canonical receipt references are never fabricated for absent orders (18.527127ms)",
+          "member": "node-commerce_test_native-receipt.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "canonical receipt references",
+      "replacement": [
+        {
+          "assertion": "canonical receipt references are never fabricated for absent orders",
+          "file": "commerce/test/native-receipt.test.mjs",
+          "kind": "node",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T01"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "testRevokedReporterRollsBackReplayState",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "testRevokedReporterRollsBackReplayState",
+          "evidence": {
+            "artifact": 17836820224,
+            "candidate": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "job": 159994645536,
+            "line": "[PASS] testRevokedReporterRollsBackReplayState() (gas: 1998300)",
+            "member": "qualification.log",
+            "milestone": "HSM-R07",
+            "scope": "successful archived job",
+            "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e",
+            "zip": "qualification/hsm-r07/contract/original.zip"
+          },
+          "file": "contracts/test/MarketPaySettlementAdapter420.t.sol",
+          "kind": "solidity"
+        }
+      ],
+      "threat": "COM-T02"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "testSecondPaymentCannotReplaceBinding",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "testSecondPaymentCannotReplaceBinding",
+          "evidence": {
+            "artifact": 17836820224,
+            "candidate": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "job": 159994645536,
+            "line": "[PASS] testSecondPaymentCannotReplaceBinding() (gas: 2092612)",
+            "member": "qualification.log",
+            "milestone": "HSM-R07",
+            "scope": "successful archived job",
+            "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e",
+            "zip": "qualification/hsm-r07/contract/original.zip"
+          },
+          "file": "contracts/test/MarketPaySettlementAdapter420.t.sol",
+          "kind": "solidity"
+        }
+      ],
+      "threat": "COM-T02"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "testRejectWrongInvoice",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "testRejectWrongInvoice",
+          "evidence": {
+            "artifact": 17836820224,
+            "candidate": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "job": 159994645536,
+            "line": "[PASS] testRejectWrongInvoice() (gas: 1619235)",
+            "member": "qualification.log",
+            "milestone": "HSM-R07",
+            "scope": "successful archived job",
+            "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e",
+            "zip": "qualification/hsm-r07/contract/original.zip"
+          },
+          "file": "contracts/test/MarketPaySettlementAdapter420.t.sol",
+          "kind": "solidity"
+        }
+      ],
+      "threat": "COM-T02"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "rotated controller loses",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "COM-7 rotated controller loses read and refund privileges without cached authorization",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 COM-7 rotated controller loses read and refund privileges without cached authorization (667.541053ms)",
+            "member": "http-security.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/com7-security-ops.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T03"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "tenant IDOR",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "tenant IDOR and unknown financial fields cannot cross scope or redirect payout",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 tenant IDOR and unknown financial fields cannot cross scope or redirect payout (18.360533ms)",
+            "member": "service-boundary.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/service.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T03"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "changed payout",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "testPayoutChangesInvalidateQuoteAndNoFundsMove",
+          "evidence": {
+            "artifact": 17836820224,
+            "candidate": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "job": 159994645536,
+            "line": "[PASS] testPayoutChangesInvalidateQuoteAndNoFundsMove() (gas: 947149)",
+            "member": "qualification.log",
+            "milestone": "HSM-R07",
+            "scope": "successful archived job",
+            "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e",
+            "zip": "qualification/hsm-r07/contract/original.zip"
+          },
+          "file": "contracts/test/MarketPaySettlementAdapter420.t.sol",
+          "kind": "solidity"
+        }
+      ],
+      "threat": "COM-T03"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "checkout retry burst",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "COM-7 checkout retry burst is idempotent and cannot reserve SQL stock",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 COM-7 checkout retry burst is idempotent and cannot reserve SQL stock (583.291072ms)",
+            "member": "http-security.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/com7-security-ops.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T04"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 checkout rejects canonical revision mismatch before any payment or order claim (14.940211ms)",
+          "member": "node-commerce_test_service.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "canonical revision mismatch",
+      "replacement": [
+        {
+          "assertion": "checkout rejects canonical revision mismatch before any payment or order claim*",
+          "file": "commerce/test/service.test.mjs",
+          "kind": "node",
+          "reason": "parameterized replacement coverage"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T04"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 checkout rejects canonical stock mismatch before any payment or order claim (15.896487ms)",
+          "member": "node-commerce_test_service.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "canonical stock mismatch",
+      "replacement": [
+        {
+          "assertion": "checkout rejects canonical stock mismatch before any payment or order claim*",
+          "file": "commerce/test/service.test.mjs",
+          "kind": "node",
+          "reason": "parameterized replacement coverage"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T04"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "testInventoryReservationPreventsOversell",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "testInventoryReservationPreventsOversell",
+          "evidence": {
+            "artifact": 17797527210,
+            "candidate": "c632e6600926064561e7894909ed6806c52c5e15",
+            "job": 159682400358,
+            "line": "[PASS] testInventoryReservationPreventsOversell() (gas: 5313721)",
+            "member": "qualification.log",
+            "milestone": "HSM-R04",
+            "scope": "successful archived job",
+            "sha256": "eb17088d762dddee716fbe3149a84a80af6b32073f2ebe0b99411869e1e8c52c",
+            "zip": "qualification/hsm-r04/contract/original.zip"
+          },
+          "file": "contracts/test/Market420.t.sol",
+          "kind": "solidity"
+        }
+      ],
+      "threat": "COM-T04"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 actual shared Indexer envelope ingests atomically and duplicate replay cannot multiply inbox/outbox (20.753267ms)",
+          "member": "node-commerce_test_projection.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "duplicate replay cannot multiply",
+      "replacement": [
+        {
+          "assertion": "actual shared Indexer envelope ingests atomically and duplicate replay cannot multiply inbox/outbox",
+          "file": "commerce/test/projection.test.mjs",
+          "kind": "node",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T05"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 COM-7 persisted nonce consumption is exclusive across connections and survives reopen (23.371777ms)",
+          "member": "node-commerce_test_com7-persistence-load.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "persisted nonce consumption",
+      "replacement": [
+        {
+          "assertion": "COM-7 persisted nonce consumption is exclusive across connections and survives reopen",
+          "file": "commerce/test/com7-persistence-load.test.mjs",
+          "kind": "node",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T05"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 COM-7 persistent replay and failed transaction recovery retain checkpoint and outbox (50.811981ms)",
+          "member": "node-commerce_test_com7-persistence-load.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "persistent replay and failed transaction recovery",
+      "replacement": [
+        {
+          "assertion": "COM-7 persistent replay and failed transaction recovery retain checkpoint and outbox",
+          "file": "commerce/test/com7-persistence-load.test.mjs",
+          "kind": "node",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T05"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "Swap is unavailable",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "Swap is unavailable absent approved executable routing and quote",
+          "evidence": {
+            "artifact": 17882761246,
+            "candidate": "3b43dd37e44ec46584b485e9cbac7a20b1c88753",
+            "job": 160373093245,
+            "line": "\u2714 Swap is unavailable absent approved executable routing and quote (0.204629ms)",
+            "member": "wallet-security.log",
+            "milestone": "HSM-R13",
+            "scope": "verified passing Wallet substep only",
+            "sha256": "6fbb42845fc91489a7358f3415a7621129e52534fbaa300dc1615cfb4bbb47e0",
+            "zip": "qualification/hsm-r13/supply-second-corrective/original.zip"
+          },
+          "file": "commerce/web/test/native-pay.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T06"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "unqualified Swap cannot create",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "COM-7 unqualified Swap cannot create a funded transaction under a forged quote or route",
+          "evidence": {
+            "artifact": 17882761246,
+            "candidate": "3b43dd37e44ec46584b485e9cbac7a20b1c88753",
+            "job": 160373093245,
+            "line": "\u2714 COM-7 unqualified Swap cannot create a funded transaction under a forged quote or route (0.209808ms)",
+            "member": "wallet-security.log",
+            "milestone": "HSM-R13",
+            "scope": "verified passing Wallet substep only",
+            "sha256": "6fbb42845fc91489a7358f3415a7621129e52534fbaa300dc1615cfb4bbb47e0",
+            "zip": "qualification/hsm-r13/supply-second-corrective/original.zip"
+          },
+          "file": "commerce/web/test/native-pay.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T06"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "testPartialRefundNeverReleasesStock",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "testPartialRefundNeverReleasesStock",
+          "evidence": {
+            "artifact": 17836820224,
+            "candidate": "28d4b00f8fb3a825e118c0857dae358332fbed96",
+            "job": 159994645536,
+            "line": "[PASS] testPartialRefundNeverReleasesStock() (gas: 3238419)",
+            "member": "qualification.log",
+            "milestone": "HSM-R07",
+            "scope": "successful archived job",
+            "sha256": "6a340582cb09007b2fb45688abb178dfc06fc2502fd4c1049313c19472ce0a3e",
+            "zip": "qualification/hsm-r07/contract/original.zip"
+          },
+          "file": "contracts/test/MarketPaySettlementAdapter420.t.sol",
+          "kind": "solidity"
+        }
+      ],
+      "threat": "COM-T07"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "[PASS] testFundedRefundPaysBuyerOnceAndPreservesCanonicalTotals() (gas: 9712188)",
+          "member": "sol-RefundManager420Funded.t.log",
+          "run": 51885028674
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "testFundedRefundPaysBuyerOnce",
+      "replacement": [
+        {
+          "assertion": "testFundedRefundPaysBuyerOnceAndPreservesCanonicalTotals",
+          "file": "contracts/test/RefundManager420Funded.t.sol",
+          "kind": "solidity",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T07"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 COM-6A Pay accounting allows exact remaining refund but does not authorize transfer (1.479982ms)",
+          "member": "node-commerce_test_com6a-refund.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "COM-6A Pay accounting",
+      "replacement": [
+        {
+          "assertion": "COM-6A Pay accounting allows exact remaining refund but does not authorize transfer",
+          "file": "commerce/test/com6a-refund.test.mjs",
+          "kind": "node",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T07"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 nonfinal reorg replaces derived rows and invalidates orphan notifications while retaining audit provenance (15.415692ms)",
+          "member": "node-commerce_test_projection.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "nonfinal reorg replaces",
+      "replacement": [
+        {
+          "assertion": "nonfinal reorg replaces derived rows and invalidates orphan notifications while retaining audit provenance",
+          "file": "commerce/test/projection.test.mjs",
+          "kind": "node",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T08"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 restart/rebuild from durable inbox restores identical public state; failed authority cannot clear halt (15.461457ms)",
+          "member": "node-commerce_test_projection.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "restart/rebuild from durable inbox",
+      "replacement": [
+        {
+          "assertion": "restart/rebuild from durable inbox restores identical public state; failed authority cannot clear halt",
+          "file": "commerce/test/projection.test.mjs",
+          "kind": "node",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T08"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 worker refuses finalized fork repair and persists halt rather than substituting a green empty batch (15.924876ms)",
+          "member": "node-commerce_test_worker.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "worker refuses finalized fork repair",
+      "replacement": [
+        {
+          "assertion": "worker refuses finalized fork repair and persists halt rather than substituting a green empty batch",
+          "file": "commerce/test/worker.test.mjs",
+          "kind": "node",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T08"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "tenant IDOR",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "tenant IDOR and unknown financial fields cannot cross scope or redirect payout",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 tenant IDOR and unknown financial fields cannot cross scope or redirect payout (18.360533ms)",
+            "member": "service-boundary.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/service.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T09"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "delegates have narrow",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "delegates have narrow, expiring and controller-bound rights; cannot publish or read PII",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 delegates have narrow, expiring and controller-bound rights; cannot publish or read PII (17.295003ms)",
+            "member": "service-boundary.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/service.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T09"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "rotated controller loses",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "COM-7 rotated controller loses read and refund privileges without cached authorization",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 COM-7 rotated controller loses read and refund privileges without cached authorization (667.541053ms)",
+            "member": "http-security.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/com7-security-ops.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T09"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "JPEG/PNG/WebP safely re-encode",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "JPEG/PNG/WebP safely re-encode, strip metadata and reject SVG/HTML/MIME confusion/truncated bytes",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 JPEG/PNG/WebP safely re-encode, strip metadata and reject SVG/HTML/MIME confusion/truncated bytes (27.390322ms)",
+            "member": "http-security.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/security.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T10"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "dimension bomb and active animated",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "dimension bomb and active animated media cannot pass public upload policy",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 dimension bomb and active animated media cannot pass public upload policy (1.261595ms)",
+            "member": "http-security.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/security.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T10"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "private payload AEAD",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "private payload AEAD fails on tampering, wrong tenant, order or key; nonce randomized",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 private payload AEAD fails on tampering, wrong tenant, order or key; nonce randomized (1.223249ms)",
+            "member": "http-security.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/security.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T11"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "physically purged on retention",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "private delivery encrypted, purpose-scoped, audited and physically purged on retention",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 private delivery encrypted, purpose-scoped, audited and physically purged on retention (20.510439ms)",
+            "member": "service-boundary.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/service.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T11"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "delegates have narrow",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "delegates have narrow, expiring and controller-bound rights; cannot publish or read PII",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 delegates have narrow, expiring and controller-bound rights; cannot publish or read PII (17.295003ms)",
+            "member": "service-boundary.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/service.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T11"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "missing manifests, unknown contracts",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "missing manifests, unknown contracts and malformed configuration are refused before service startup",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 missing manifests, unknown contracts and malformed configuration are refused before service startup (1.239642ms)",
+            "member": "authority.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/authority.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T12"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 production authority fails closed on code and never falls back to latest (4.028808ms)",
+          "member": "node-commerce_test_authority.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "production authority fails closed on code",
+      "replacement": [
+        {
+          "assertion": "production authority fails closed on code and never falls back to latest*",
+          "file": "commerce/test/authority.test.mjs",
+          "kind": "node",
+          "reason": "parameterized replacement coverage"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T12"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "Wallet pins finalized code",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "Wallet pins finalized code, Registry and versions; explicit review sends only exact canonical zero-value transaction",
+          "evidence": {
+            "artifact": 17882761246,
+            "candidate": "3b43dd37e44ec46584b485e9cbac7a20b1c88753",
+            "job": 160373093245,
+            "line": "\u2714 Wallet pins finalized code, Registry and versions; explicit review sends only exact canonical zero-value transaction (50.59699ms)",
+            "member": "wallet-security.log",
+            "milestone": "HSM-R13",
+            "scope": "verified passing Wallet substep only",
+            "sha256": "6fbb42845fc91489a7358f3415a7621129e52534fbaa300dc1615cfb4bbb47e0",
+            "zip": "qualification/hsm-r13/supply-second-corrective/original.zip"
+          },
+          "file": "commerce/web/test/wallet.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T12"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "wallet request signature binds",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "wallet request signature binds origin/chain/wallet/method/path/body/expiry and nonce is one use",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 wallet request signature binds origin/chain/wallet/method/path/body/expiry and nonce is one use (248.347987ms)",
+            "member": "http-security.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/security.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T13"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "HTTP denies unsigned/cross-origin writes",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "HTTP denies unsigned/cross-origin writes, malformed JSON, duplicate/unknown query, oversize and unknown paths",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 HTTP denies unsigned/cross-origin writes, malformed JSON, duplicate/unknown query, oversize and unknown paths (391.946902ms)",
+            "member": "http-security.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/http-sdk.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T13"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "assertions": 22,
+          "member": "browser.log",
+          "run": 51886613365
+        },
+        {
+          "assertions": 4,
+          "member": "browser-r08.log",
+          "run": 51886613365
+        },
+        {
+          "assertions": 3,
+          "member": "browser-r09.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "browser integration: 20 PASS",
+      "replacement": [
+        {
+          "assertion": "COM-T13 authenticated Pages proxy browser integration and responsive accessibility",
+          "file": "commerce/web/test/browser.mjs;commerce/web/test/browser-r08.mjs;commerce/web/test/browser-r09.mjs",
+          "kind": "browser",
+          "reason": "historical 20-PASS browser output has no applicable retained artifact bytes"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T13"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "bounded HTTP load preserves health",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "COM-7 bounded HTTP load preserves health, enforces rate cap and recovers next window",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 COM-7 bounded HTTP load preserves health, enforces rate cap and recovers next window (357.165265ms)",
+            "member": "capacity.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/com7-persistence-load.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T14"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "bounded HTTP burst rejects overload",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "COM-7 bounded HTTP burst rejects overload without leaking internal error bodies",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 COM-7 bounded HTTP burst rejects overload without leaking internal error bodies (126.93471ms)",
+            "member": "http-security.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/http-sdk.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T14"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "HTTP rate limit enforced and resets",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "HTTP rate limit enforced and resets without trusting forwarded headers",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 HTTP rate limit enforced and resets without trusting forwarded headers (27.153897ms)",
+            "member": "http-security.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/http-sdk.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T14"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 COM-6B independently verifies authorized Arbitration case, appeal status and final ruling without executing remedies (26.92821ms)",
+          "member": "node-commerce_test_com6b-dispute.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "COM-6B independently verifies authorized Arbitration",
+      "replacement": [
+        {
+          "assertion": "COM-6B independently verifies authorized Arbitration case, appeal status and final ruling without executing remedies",
+          "file": "commerce/test/com6b-dispute.test.mjs",
+          "kind": "node",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T15"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "[PASS] testWrongResolverFailsClosed() (gas: 335443)",
+          "member": "sol-ArbitrationGenesis420.t.log",
+          "run": 51885028674
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "testWrongResolverFailsClosed",
+      "replacement": [
+        {
+          "assertion": "testWrongResolverFailsClosed",
+          "file": "contracts/test/ArbitrationGenesis420.t.sol",
+          "kind": "solidity",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T15"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 COM-6B Arbitration Wallet rejects inactive service, non-final Market dispute, wrong claim and tampered case address (97.455462ms)",
+          "member": "node-commerce_web_test_arbitration.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "COM-6B Arbitration Wallet rejects",
+      "replacement": [
+        {
+          "assertion": "COM-6B Arbitration Wallet rejects inactive service, non-final Market dispute, wrong claim and tampered case address",
+          "file": "commerce/web/test/arbitration.test.mjs",
+          "kind": "node",
+          "reason": "no source-identical verified passing line"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T15"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "findings": 0,
+          "member": "secrets.json",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "no leaks found",
+      "replacement": [
+        {
+          "assertion": "COM-T16 pinned Gitleaks source scan: no leaks found",
+          "file": "commerce",
+          "kind": "security",
+          "reason": "historical secret-scan output has no applicable retained artifact bytes"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T16"
+    },
+    {
+      "disposition": "RETAINED_SOURCE_MATCH",
+      "final_disposition": "VERIFIED_RETAINED",
+      "historical_assertion": "missing manifests, unknown contracts",
+      "replacement": [],
+      "retained": [
+        {
+          "assertion": "missing manifests, unknown contracts and malformed configuration are refused before service startup",
+          "evidence": {
+            "artifact": 17881712940,
+            "candidate": "c66ac46753fbd95a0624be79784f1d8f8b0f17e2",
+            "job": 160366729106,
+            "line": "\u2714 missing manifests, unknown contracts and malformed configuration are refused before service startup (1.239642ms)",
+            "member": "authority.log",
+            "milestone": "HSM-R13",
+            "scope": "successful archived job",
+            "sha256": "40a13e8f8f334b159b1e6ed330282b114e291192ee29ab8ae659f2f1008b0fd2",
+            "zip": "qualification/hsm-r13/adversarial/original.zip"
+          },
+          "file": "commerce/test/authority.test.mjs",
+          "kind": "node"
+        }
+      ],
+      "threat": "COM-T16"
+    },
+    {
+      "disposition": "REPLACEMENT_SCHEDULED",
+      "execution_evidence": [
+        {
+          "line": "\u2714 Wallet blocks transaction on code (28.998882ms)",
+          "member": "node-commerce_web_test_wallet.test.mjs.log",
+          "run": 51886613365
+        }
+      ],
+      "final_disposition": "VERIFIED_REPLACEMENT",
+      "historical_assertion": "Wallet blocks transaction on code",
+      "replacement": [
+        {
+          "assertion": "Wallet blocks transaction on code*",
+          "file": "commerce/web/test/wallet.test.mjs",
+          "kind": "node",
+          "reason": "parameterized replacement coverage"
+        }
+      ],
+      "retained": [],
+      "threat": "COM-T16"
+    }
+  ],
+  "historical_artifact_ids": [
+    11665912287,
+    11665678483,
+    11666352048,
+    11665578578,
+    11667945247,
+    11667714848,
+    11667397720,
+    11666798786,
+    11666781540,
+    11666617030
+  ],
+  "historical_candidate": "2648c0b6df52a375c2d6bdbd2839cdbc607ff113",
+  "historical_only": true
+}

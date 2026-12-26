@@ -1,0 +1,68 @@
+name: HSM-R15 Indexer dependency remediation and scoped requalification
+on:
+  push:
+    branches: ['implementation/hsm-r15-unified-qualification']
+    paths: ['.github/workflows/hsm-r15-indexer-dependency-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Update only the vulnerable ethers dependency closure
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r15-dependency-fix
+          npm ci --prefix 420-indexer --ignore-scripts --no-audit
+          npm update ethers --prefix 420-indexer
+          npm ci --prefix 420-indexer --ignore-scripts --no-audit
+          node --input-type=module - <<'NODE' | tee artifacts/hsm-r15-dependency-fix/resolved-dependencies.txt
+          import fs from 'node:fs';
+          const lock=JSON.parse(fs.readFileSync('420-indexer/package-lock.json','utf8'));
+          const ethers=lock.packages['node_modules/ethers']?.version;
+          const ws=lock.packages['node_modules/ws']?.version;
+          console.log(JSON.stringify({ethers,ws},null,2));
+          const parts=String(ws).split('.').map(Number);
+          if(!ethers||!ws||parts[0]<8||(parts[0]===8&&parts[1]<23))process.exit(1);
+          NODE
+      - name: Audit production dependencies and build Indexer
+        run: |
+          set -euo pipefail
+          npm audit --prefix 420-indexer --omit=dev --audit-level=moderate --json > artifacts/hsm-r15-dependency-fix/dependencies-indexer.json
+          npm run build --prefix 420-indexer
+      - name: Execute only the Commerce-consumed Indexer replacement suites
+        run: |
+          set -euo pipefail
+          for f in abi-manifest api-surface commerce event-canonicality event-delivery event-stream http-transport lifecycle-reducer protocol-dto protocol-object-service protocol-projections query-layer; do
+            node --test "420-indexer/dist/test/$f.test.js" 2>&1 | tee -a artifacts/hsm-r15-dependency-fix/indexer-tests.log
+          done
+      - name: Verify lockfile-only remediation and commit
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- 420-indexer/package.json
+          git diff --exit-code -- contracts commerce packages/420-sdk
+          git diff --check
+          sha256sum 420-indexer/package-lock.json > artifacts/hsm-r15-dependency-fix/indexer-lockfile.sha256
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 420-indexer/package-lock.json
+          git commit -m "HSM-R15: remediate vulnerable Indexer ethers websocket dependency"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git fetch origin "refs/heads/${GITHUB_REF_NAME}"
+          git show "origin/${GITHUB_REF_NAME}:420-indexer/package-lock.json" > artifacts/hsm-r15-dependency-fix/indexer-package-lock.readback.json
+          cmp 420-indexer/package-lock.json artifacts/hsm-r15-dependency-fix/indexer-package-lock.readback.json
+          sha256sum -c artifacts/hsm-r15-dependency-fix/indexer-lockfile.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r15-indexer-dependency-fix-${{ github.sha }}
+          path: artifacts/hsm-r15-dependency-fix
+          if-no-files-found: error

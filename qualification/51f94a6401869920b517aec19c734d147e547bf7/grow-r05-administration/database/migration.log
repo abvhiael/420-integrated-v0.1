@@ -1,0 +1,7 @@
+PASS: ordered sixteen-migration manifest
+PASS: real R04 prefix
+PASS: failed migration leaves exact prefix
+PASS: failed migration preserves R04 attestation
+PASS: upgraded attestation matches catalog
+PASS: existing tenant survives upgrade
+PASS: exact replay verifies sixteen checksums

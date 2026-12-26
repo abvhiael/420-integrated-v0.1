@@ -1,0 +1,13 @@
+diff grow/dashboard/administration_r05_integration_test.go.orig grow/dashboard/administration_r05_integration_test.go
+--- grow/dashboard/administration_r05_integration_test.go.orig
++++ grow/dashboard/administration_r05_integration_test.go
+@@ -4,8 +4,8 @@
+ 
+ import (
+ 	"context"
+-	"database/sql"
+ 	"crypto/sha256"
++	"database/sql"
+ 	"encoding/hex"
+ 	"fmt"
+ 	"net/http"

@@ -12,7 +12,7 @@ function mount(){
  const $=id=>document.getElementById('online-'+id),el=(tag,t,cls)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;if(cls)n.className=cls;return n},image=(src,alt)=>{const n=el('img');n.src=src;n.alt=alt;return n},button=(t,fn)=>{const n=el('button',t);n.type='button';n.onclick=fn;return n},choice=(items,value)=>{const n=el('select');for(const [v,t] of items){const o=el('option',t);o.value=v;n.append(o)}n.value=value??items[0][0];return n},row=(root,...nodes)=>{const n=el('p');n.append(...nodes);root.append(n);return n},link=(t,q)=>{const a=el('a',t);a.href=ROUTE+q;return a};
  const params=new URLSearchParams(location.search),matchID=params.get('match'),roomID=params.get('room');let viewer='',current=null,busy=false,online=false,stopped=false,signature='',timer,controller,selected=new Set(),assignments={},expanded=false,pending=null;
  const req=(path,data,signal)=>canastaRequest(window,path,data,signal);
- const status=t=>{$('status').textContent=t},note=t=>{$('note').textContent=t};
+ const status=t=>{if($('status').textContent!==t)$('status').textContent=t},note=t=>{if($('note').textContent!==t)$('note').textContent=t};
  const key=()=> 'bonggoggles.canasta.online.pending.'+viewer+'.'+matchID;
  function storePending(p){pending=p;try{if(p)sessionStorage.setItem(key(),JSON.stringify(p));else sessionStorage.removeItem(key())}catch{}}
  function restorePending(){try{const p=JSON.parse(sessionStorage.getItem(key())||'null');if(p&&uid.test(p.requestId)&&Number.isSafeInteger(p.expectedRevision)&&p.command)pending=p}catch{}}

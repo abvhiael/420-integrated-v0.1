@@ -27,12 +27,12 @@ test('FH-08 catalogue and direct screens expose wallet-free local play',()=>{
  const html=renderGameCatalogue();const tile=html.match(/<article[^>]*>(?:(?!<\/article>)[\s\S])*?href="\/games\/500"(?:(?!<\/article>)[\s\S])*?<\/article>/)?.[0];
  assert.ok(tile);assert.ok(tile.includes(FH_LOGO));assert.match(tile,/Local play · no wallet/);assert.doesNotMatch(tile,/\/games\/500\/play/);
  for(const screen of ['intro','table','play','rules','setup','results','history','rematch']){
-  const page=renderClassicGamePage('500',{screen});assert.ok(page.includes('data-game-screen="'+screen+'"'));assert.match(page,/aria-label="420ID game account"/);assert.match(page,/without an account or wallet/i);assert.doesNotMatch(page,/<button[^>]*>Start game|href="\/games\/500\/(?:play|setup|table|results|history|rematch)(?:["/]|$)/);
+  const page=renderClassicGamePage('500',{screen});assert.ok(page.includes('data-game-screen="'+screen+'"'));assert.match(page,/aria-label="420ID game account"/);assert.match(page,/without an account or wallet/i);assert.match(page,/href="\/core\/five-hundred-table.html"/);assert.doesNotMatch(page,/Ruleset not yet published|New game — not yet available/);assert.doesNotMatch(page,/<button[^>]*>Start game|href="\/games\/500\/(?:play|setup|table|results|history|rematch)(?:["/]|$)/);
  }
  for(const screen of ['intro','table','play','rules','setup','results','history','rematch']){
   const path='/games/500'+(screen==='intro'?'':'/'+screen);
   const html=renderApplicationShell({pathname:path,walletView:{connected:false}});
-  assert.ok(html.includes('data-game-screen="'+screen+'"'),path);
+  assert.ok(html.includes('data-game-screen="'+screen+'"'),path);assert.match(html,/href="\/core\/five-hundred-table.html"/);
   assert.doesNotMatch(html,/href="\/games\/500\/(?:play|setup|table|results|history|rematch)(?:["/]|$)/);
  }
  assert.throws(()=>fiveHundredAsset('../other.png'));assert.throws(()=>fiveHundredAsset('reference/score-example.png'));assert.throws(()=>fiveHundredCard('spades','bogus'));assert.throws(()=>fiveHundredJoker('green'));

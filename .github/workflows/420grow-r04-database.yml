@@ -176,11 +176,18 @@ jobs:
           submodules: false
           sparse-checkout: |
             /qualification/${{ github.sha }}/
+            /qualification/1c89e993b02a6e33cdc542a232838d8684709428/
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
           name: grow-r04-database-${{ github.sha }}
           path: /tmp/grow-r04-retain
+      - uses: actions/download-artifact@v4
+        with:
+          name: grow-r04-database-1c89e993b02a6e33cdc542a232838d8684709428
+          run-id: 52011001839
+          github-token: ${{ github.token }}
+          path: /tmp/grow-r04-first
       - name: Verify and permanently retain exact-source evidence
         shell: bash
         run: |
@@ -191,7 +198,11 @@ jobs:
           test ! -e "$dest"
           mkdir -p "$dest"
           cp -a /tmp/grow-r04-retain/. "$dest/"
-          git add -f "$dest"
+          first="qualification/1c89e993b02a6e33cdc542a232838d8684709428/grow-r04-first-attempt"
+          (cd /tmp/grow-r04-first && sha256sum -c SHA256SUMS && test "$(cat SOURCE)" = 1c89e993b02a6e33cdc542a232838d8684709428 && test "$(cat RUN-ID)" = 52011001839)
+          mkdir -p "$first"
+          cp -a /tmp/grow-r04-first/. "$first/"
+          git add -f "$dest" "$first"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "[skip ci] [CF-Pages-Skip] Archive GROW-R04 exact PostgreSQL evidence $GITHUB_SHA"
@@ -269,3 +280,4 @@ jobs:
           }
           git rev-parse HEAD
           (cd "$dest" && sha256sum -c SHA256SUMS)
+          (cd "$first" && sha256sum -c SHA256SUMS)

@@ -75,10 +75,16 @@ func canastaHistoryMetrics(ctx context.Context, final *ca.State, seat int) (Cana
  return out,nil
 }
 
-func(s *CanastaMatches) History(ctx context.Context,viewer string)([]CanastaHistoryEntry,error){
- out:=[]CanastaHistoryEntry{}
+type CanastaHistory struct {
+ History []CanastaHistoryEntry `json:"history"`
+ CompletedMatches int `json:"completedMatches"`
+ Master bool `json:"master"`
+}
+func(s *CanastaMatches) History(ctx context.Context,viewer string)(CanastaHistory,error){
+ out:=CanastaHistory{History:[]CanastaHistoryEntry{}}
  if !uuid.MatchString(viewer){return out,ErrInvalid}
  tx,e:=s.Store.DB.BeginTx(ctx,&sql.TxOptions{Isolation:sql.LevelRepeatableRead});if e!=nil{return out,e};defer tx.Rollback()
+ if e=tx.QueryRowContext(ctx,`SELECT count(*) FROM bg_account_social.canasta_results r JOIN bg_account_social.canasta_matches m ON m.id=r.match_id AND m.revision=r.revision JOIN bg_account_social.canasta_seats p ON p.match_id=m.id AND p.subject=$1 WHERE m.phase='match'`,viewer).Scan(&out.CompletedMatches);e!=nil{return out,e};out.Master=out.CompletedMatches>=100
  rows,e:=tx.QueryContext(ctx,`SELECT m.id FROM bg_account_social.canasta_matches m
  JOIN bg_account_social.canasta_results r ON r.match_id=m.id AND r.revision=m.revision
  JOIN bg_account_social.canasta_seats p ON p.match_id=m.id AND p.subject=$1
@@ -92,7 +98,7 @@ func(s *CanastaMatches) History(ctx context.Context,viewer string)([]CanastaHist
   var started time.Time
   if e=tx.QueryRowContext(ctx,`SELECT min(accepted_at),max(accepted_at) FROM bg_account_social.canasta_events WHERE match_id=$1`,id).Scan(&started,&v.CompletedAt);e!=nil{return out,e}
   v.DurationSeconds=int64(v.CompletedAt.Sub(started)/time.Second);if v.DurationSeconds<0{return out,ErrUnavailable}
-  out=append(out,v)
+  out.History=append(out.History,v)
  }
  if e=tx.Commit();e!=nil{return out,e};return out,nil
 }

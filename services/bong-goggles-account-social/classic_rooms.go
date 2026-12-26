@@ -42,6 +42,7 @@ type ClassicRoomView struct {
  Invites []ClassicInvite `json:"invites"`
  GoRematch bool `json:"goRematch,omitempty"`
  MahjongRematch bool `json:"mahjongRematch,omitempty"`
+ CanastaRematch bool `json:"canastaRematch,omitempty"`
 }
 type ClassicFriend struct {
  Subject string `json:"subject"`
@@ -265,6 +266,7 @@ func (c *ClassicRooms) Get(ctx context.Context,viewer,id string)(ClassicRoomView
  if errors.Is(e,sql.ErrNoRows){return out,ErrNotFound};if e!=nil{return out,e}
  allowed,e:=c.visible(ctx,viewer,room);if e!=nil{return out,e};if !allowed{return out,ErrNotFound}
  if room.GameID=="go"{if e=c.Store.DB.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.classic_match_requests WHERE room_id=$1 AND source_session_id IS NOT NULL)",id).Scan(&out.GoRematch);e!=nil{return ClassicRoomView{},e}}
+ if room.GameID=="canasta"{if e=c.Store.DB.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.canasta_rematches WHERE room_id=$1)",id).Scan(&out.CanastaRematch);e!=nil{return ClassicRoomView{},e}}
  if room.GameID=="mahjong"{if e=c.Store.DB.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM bg_account_social.mahjong_rematches WHERE room_id=$1)",id).Scan(&out.MahjongRematch);e!=nil{return ClassicRoomView{},e}}
  out.ClassicRoom=room;if room.GameID=="go"||room.GameID=="scrabble"||room.GameID==BackgammonGameID||room.GameID==DominoesGameID||room.GameID==RollinStonedGameID||room.GameID==GoFishGameID{out.VariantID=room.Format};out.Seats=[]ClassicSeat{};out.Invites=[]ClassicInvite{}
  rows,e:=c.Store.DB.QueryContext(ctx,"SELECT seat_index,controller,subject,difficulty,team FROM bg_account_social.classic_room_seats WHERE room_id=$1 ORDER BY seat_index",id)

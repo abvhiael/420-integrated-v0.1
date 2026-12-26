@@ -22,6 +22,7 @@ type Reading struct {
 	Kind          string
 	Unit          string
 	Source        string
+	Actor         string
 	Value         float64
 	MeasuredAt    time.Time
 	RecordedAt    time.Time
@@ -87,9 +88,11 @@ func (svc Service) Ingest(ctx context.Context, scope Scope, r Reading, now time.
 		!authorized(scope, r.FacilityID, r.ZoneID, security.PlantWrite) {
 		return ErrDenied
 	}
-	if !validate(r, now) {
+	if !validate(r, now) || r.Source != "manual" {
 		return ErrInvalid
 	}
+	r.Actor = scope.Principal.SubjectID
+	r.MeasuredAt = r.MeasuredAt.UTC()
 	return svc.Store.Insert(ctx, r)
 }
 func (svc Service) History(ctx context.Context, scope Scope, facility, zone, kind string, from, to time.Time, limit int) ([]Reading, error) {

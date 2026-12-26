@@ -230,12 +230,12 @@
       "migration_assertions_passed": 11,
       "legacy_sql_suites_passed": 6,
       "evidence_archive": "c3314ccd5ab27cfb2bfb8ac54f15467cec83b3ea",
-      "manifest_entries_verified": 35,
+      "manifest_entries_verified": 36,
       "release": "NO_GO",
       "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_GROW_R16_REQUIRED",
       "integration": "PENDING_EXACT_PR_SCOPE",
       "evidence": {
-        "qualified_entries": 29,
+        "qualified_entries": 30,
         "first_attempt_entries": 6,
         "qualified_path": "qualification/82720902d7bfb0356d4df9da5e9e92a48640595e/grow-r04-database",
         "first_attempt_path": "qualification/1c89e993b02a6e33cdc542a232838d8684709428/grow-r04-first-attempt"
@@ -254,7 +254,19 @@
           52011339191,
           52011339267
         ],
-        "corrective_scope": "Dedicated branch and path trigger; broad Grow push exclusions; no repeated successful database gates"
+        "corrective_scope": "Dedicated branch and path trigger; broad Grow push exclusions; no repeated successful database gates",
+        "first_pr_scope_failure": {
+          "reason": "Incorrect manifest count in closeout verifier; no application jobs executed",
+          "runs": [
+            52012150858,
+            52012150821,
+            52012150844,
+            52012150607,
+            52012150692,
+            52012150915,
+            52012150815
+          ]
+        }
       }
     },
     {

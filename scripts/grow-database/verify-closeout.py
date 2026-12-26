@@ -71,10 +71,10 @@ def main():
     raw("fetch","--no-tags","origin","refs/heads/qualification-evidence")
     raw("merge-base","--is-ancestor",ARCHIVE,"FETCH_HEAD")
     checked=0
-    for source,run,folder,expected_count in ((QUALIFIED,RUN,"grow-r04-database",29),("1c89e993b02a6e33cdc542a232838d8684709428",52011001839,"grow-r04-first-attempt",6)):
+    for source,run,folder,expected_count in ((QUALIFIED,RUN,"grow-r04-database",30),("1c89e993b02a6e33cdc542a232838d8684709428",52011001839,"grow-r04-first-attempt",6)):
         path=f"qualification/{source}/{folder}"
         manifest=raw("show",ARCHIVE+":"+path+"/SHA256SUMS").decode().splitlines()
-        require(len(manifest)==expected_count,"manifest count")
+        require(len(manifest)==expected_count,f"manifest count: {folder}: {len(manifest)} != {expected_count}")
         names=set()
         for line in manifest:
             digest,name=line.split("  ./",1)
@@ -85,7 +85,7 @@ def main():
         require(raw("show",ARCHIVE+":"+path+"/RUN-ID").decode().strip()==str(run),"evidence run")
         require(raw("show",ARCHIVE+":"+path+"/TREE").decode().strip()==git("rev-parse",source+"^{tree}"),"evidence tree")
         checked+=len(names)
-    require(checked==35 and q["manifest_entries_verified"]==checked,"archive count mismatch")
+    require(checked==36 and q["manifest_entries_verified"]==checked,"archive count mismatch")
     print(json.dumps({"scope":"PASS","head":head,"base":base,"qualified_source":QUALIFIED,"archive":ARCHIVE,"manifest_entries_verified":checked,"exact_paths":sorted(EXPECTED),"unchanged_executable_jobs":count,"workflow_owners":OWNERS,"concurrent_disjoint_paths":len(concurrent)},indent=2))
     with open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write("isolated=true\n")
 if __name__=="__main__": main()

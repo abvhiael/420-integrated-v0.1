@@ -4,7 +4,7 @@ import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {renderGameCatalogue} from '../core/games-ui.js';
-const root=resolve(import.meta.dirname,'..'),dist=resolve(root,'dist'),out=resolve(process.env.PT02_EVIDENCE||resolve(root,'../../qualification/pt02/browser'));
+const root=resolve(import.meta.dirname,'..'),dist=resolve(process.env.PT02_DIST||resolve(root,'dist')),out=resolve(process.env.PT02_EVIDENCE||resolve(root,'../../qualification/pt02/browser'));
 await mkdir(out,{recursive:true});
 const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.png':'image/png','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
 const csp="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";

@@ -52,17 +52,20 @@ def main():
     delta=changes(AUDITED,base)
     require(len(delta)==324 and not (delta & set(ORIGINAL)),"unexpected main drift")
     require(not any(re.match(r"^(grow/|genesis/svc2/|events/|location/|contracts/|config/|go\.(mod|sum)$|wallet/web/|scripts/(grow-authority|verify-grow)|docs/audit/420GROW)",p) for p in delta),"qualified dependency changed")
+    formatting_errors=[]
     for p in ORIGINAL:
         actual=raw("show",head+":"+p)
         if p in GOFILES:
             canonical=subprocess.check_output(["gofmt"],input=raw("show",QUALIFIED+":"+p))
             if actual != canonical:
                 print("".join(difflib.unified_diff(actual.decode().splitlines(True),canonical.decode().splitlines(True),fromfile=p,tofile="gofmt/"+p)),flush=True)
-            require(actual==canonical,"gofmt-only comparison failed: "+p)
-            require(actual==subprocess.check_output(["gofmt"],input=actual),"not gofmt clean: "+p)
+                formatting_errors.append(p)
+            if actual!=subprocess.check_output(["gofmt"],input=actual) and p not in formatting_errors:
+                formatting_errors.append(p)
         else:
             require(actual==raw("show",RECONCILED+":"+p),"qualified/admin input changed: "+p)
             if not p.startswith("docs/"): require(actual==raw("show",QUALIFIED+":"+p),"qualified runtime changed: "+p)
+    require(not formatting_errors,"gofmt-only comparison failed: "+str(formatting_errors))
     count=0
     for p in OWNERS:
         expected,n=transform(raw("show",base+":"+p).decode())

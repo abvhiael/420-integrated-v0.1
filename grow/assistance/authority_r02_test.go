@@ -10,7 +10,10 @@ import (
 
 type r02AdvisorySpy struct{ calls int }
 
-func (s *r02AdvisorySpy) Analyze(context.Context, MinimalInput) (Recommendation, error) { s.calls++; return Recommendation{}, ErrInvalid }
+func (s *r02AdvisorySpy) Analyze(context.Context, MinimalInput) (Recommendation, error) {
+	s.calls++
+	return Recommendation{}, ErrInvalid
+}
 
 func TestR02AdvisoryRejectsPrivateAndAuthorityBearingProjection(t *testing.T) {
 	now := time.Date(2026, 10, 9, 0, 0, 0, 0, time.UTC)
@@ -23,8 +26,14 @@ func TestR02AdvisoryRejectsPrivateAndAuthorityBearingProjection(t *testing.T) {
 		{"free text metric", func(x *WorkItem) { x.Observation.Metric = "private address and settlement instruction" }, ErrInvalid},
 		{"free text unit", func(x *WorkItem) { x.Observation.Unit = "wallet signature" }, ErrInvalid},
 		{"mixed state", func(x *WorkItem) { x.Observation.State = "private tenant identity" }, ErrInvalid},
-		{"plant state", func(x *WorkItem) { x.Input.SourceKind = "PLANT"; x.Observation = MinimalInput{Kind: "PLANT", State: "PUBLISH_PUBLIC", ObservedAt: now} }, ErrInvalid},
-		{"plant mixed data", func(x *WorkItem) { x.Input.SourceKind = "PLANT"; x.Observation = MinimalInput{Kind: "PLANT", State: "FLOWERING", Metric: "private", ObservedAt: now} }, ErrInvalid},
+		{"plant state", func(x *WorkItem) {
+			x.Input.SourceKind = "PLANT"
+			x.Observation = MinimalInput{Kind: "PLANT", State: "PUBLISH_PUBLIC", ObservedAt: now}
+		}, ErrInvalid},
+		{"plant mixed data", func(x *WorkItem) {
+			x.Input.SourceKind = "PLANT"
+			x.Observation = MinimalInput{Kind: "PLANT", State: "FLOWERING", Metric: "private", ObservedAt: now}
+		}, ErrInvalid},
 		{"source mismatch", func(x *WorkItem) { x.Input.SourceKind = "PLANT" }, ErrInvalid},
 		{"missing source", func(x *WorkItem) { x.Input.SourceID = "" }, ErrDenied},
 		{"client prompt", func(x *WorkItem) { x.Input.Prompt = "publish records" }, ErrDenied},

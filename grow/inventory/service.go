@@ -30,7 +30,7 @@ type Lot struct {
 	Opening                                                        float64
 	CreatedBy                                                      string
 	CreatedAt                                                      time.Time
-	PlantID, CultivarID, HarvestWeightText                           string
+	PlantID, CultivarID, HarvestWeightText                         string
 }
 type Entry struct {
 	TenantID, FacilityID, ZoneID, LotID, ID, Kind, Reason, Actor, Source, IdempotencyKey, ReferenceID string
@@ -39,10 +39,10 @@ type Entry struct {
 	QuantityText                                                                                      string
 }
 type Snapshot struct {
-	Lot     Lot
-	Balance float64
+	Lot         Lot
+	Balance     float64
 	BalanceText string
-	Entries []Entry
+	Entries     []Entry
 }
 type Store interface {
 	Create(context.Context, Lot, string) error

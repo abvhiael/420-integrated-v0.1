@@ -62,9 +62,9 @@ VALUES($1,$2,$3,$4,'R08 qualification plant',$5)`, tenantA, facilityA, zoneA, id
 	now := time.Now().UTC()
 	pid := plant("HARVESTED")
 	hid := requestID(t)
-	record := map[string]any{"operation": "record", "facilityId": facilityA, "zoneId": zoneB, "sourceId": pid, "amount": 100, "requestId": hid}
-	post(owner, "harvests", record, 403)
-	record["zoneId"] = zoneA
+	record := map[string]any{"operation": "record", "facilityId": facilityA, "zoneId": zoneA, "sourceId": requestID(t), "amount": 100, "requestId": hid}
+	post(tech, "harvests", record, 403)
+	record["sourceId"] = pid
 	post(tech, "harvests", record, 204)
 	post(tech, "harvests", record, 403)
 	post(owner, "harvests", map[string]any{"operation": "record", "facilityId": facilityA, "zoneId": zoneA, "sourceId": pid, "amount": 99}, 403)
@@ -164,9 +164,30 @@ FROM grow_private.inventory_lots_v2 l WHERE l.tenant_id=$1 AND l.lot_id=$2`, ten
 		t.Fatal("paired stock sum changed", balance, err)
 	}
 	// Three observed weights produce a historical estimate, never stock.
-	for _, amount := range []float64{80, 120} {
-		post(tech, "harvests", map[string]any{"operation": "record", "facilityId": facilityA, "zoneId": zoneA, "sourceId": plant("HARVESTED"), "amount": amount}, 204)
+	concurrentPlant := plant("HARVESTED")
+	harvestCodes := make(chan int, 2)
+	for i := 0; i < 2; i++ {
+		payload := map[string]any{"operation": "record", "facilityId": facilityA, "zoneId": zoneA, "sourceId": concurrentPlant, "amount": 80, "requestId": requestID(t)}
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			harvestCodes <- api(t, mux, tech, "POST", "/v1/private/action/harvests", payload, true).Code
+		}()
 	}
+	wg.Wait()
+	close(harvestCodes)
+	accepted = 0
+	for code := range harvestCodes {
+		if code == 204 {
+			accepted++
+		} else if code != 403 {
+			t.Fatal("unexpected concurrent harvest result", code)
+		}
+	}
+	if accepted != 1 {
+		t.Fatal("concurrent harvest duplicated plant")
+	}
+	post(tech, "harvests", map[string]any{"operation": "record", "facilityId": facilityA, "zoneId": zoneA, "sourceId": plant("HARVESTED"), "amount": 120}, 204)
 	query := url.Values{"facilityId": {facilityA}, "zoneId": {zoneA}, "from": {now.Add(-time.Hour).Format(time.RFC3339Nano)}, "to": {now.Add(time.Hour).Format(time.RFC3339Nano)}, "kind": {"analytics"}}
 	if body := read(reviewer, "harvests?"+query.Encode(), 200); !strings.Contains(body, "300.000000 g") || !strings.Contains(body, "Historical estimate") || !strings.Contains(body, "AVAILABLE") {
 		t.Fatal("forecast or observed total incorrect", body)

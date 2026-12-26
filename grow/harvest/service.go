@@ -18,8 +18,8 @@ type Record struct {
 	TenantID, FacilityID, ZoneID, PlantID, ID, Actor, IdempotencyKey, Source string
 	WeightGrams                                                              float64
 	HarvestedAt                                                              time.Time
-	CultivarID, LotID, WeightText                                             string
-	RecordedAt                                                              time.Time
+	CultivarID, LotID, WeightText                                            string
+	RecordedAt                                                               time.Time
 }
 type Scope struct {
 	Principal security.Principal

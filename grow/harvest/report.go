@@ -17,7 +17,7 @@ import (
 // Plan is a human-entered harvest window, never a recorded harvest.
 type Plan struct {
 	TenantID, FacilityID, ZoneID, PlantID, Actor, Source, RequestID string
-	Start, End                                           time.Time
+	Start, End                                                      time.Time
 }
 type PlanStore interface {
 	SavePlan(context.Context, Plan) error

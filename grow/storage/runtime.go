@@ -29,8 +29,7 @@ var migrationNames = []string{
 var tablePattern = regexp.MustCompile(`(?i)CREATE TABLE (?:IF NOT EXISTS )?grow_private\.([a-z0-9_]+)`)
 var selectTables = []string{"schema_attestation", "tenants", "memberships", "facilities", "rooms", "zones", "plants", "cultivars", "plant_lineage", "plant_events", "observations", "sensor_registry", "equipment", "cultivation_events", "harvest_records", "harvest_plans", "harvest_plan_events", "inventory_lots_v2", "inventory_ledger_v2", "ai_recommendations", "ai_reviews", "integration_outbox", "dashboard_sessions", "dashboard_identities", "dashboard_account_bindings", "dashboard_action_requests"}
 var insertTables = []string{"facilities", "rooms", "zones", "ai_reviews", "dashboard_sessions", "dashboard_action_requests"}
-var insertColumns = map[string][]string{
-}
+var insertColumns = map[string][]string{}
 var updateColumns = map[string][]string{
 	"facilities": {"name", "revision"},
 

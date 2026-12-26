@@ -200,7 +200,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
      if(result.csv){
       const blob=new Blob([result.csv],{type:"text/csv;charset=utf-8"});
       const href=URL.createObjectURL(blob);
-      const link=doc.createElement("a");link.href=href;link.download="grow-inventory-internal.csv";link.click();
+      const link=doc.createElement("a");link.href=href;link.download=section==="harvests"?"grow-harvest-internal.csv":"grow-inventory-internal.csv";link.click();
       URL.revokeObjectURL(href);
      }
      report("Action accepted. Reloading authorized records…");

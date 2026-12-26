@@ -332,9 +332,9 @@ func TestR03RealGatewayTLSRoleAndRevocationMatrix(t *testing.T) {
 				t.Fatal("tenant identity projection mismatch")
 			}
 			wantActionSet := map[string][]string{
-				"OWNER":      {"administration.rename_tenant", "administration.invite", "administration.delegate", "administration.activate", "administration.suspend", "administration.revoke", "facilities.create", "facilities.rename", "plants.create", "plants.transition", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust", "inventory.export", "advice.review"},
-				"MANAGER":    {"facilities.create", "facilities.rename", "plants.create", "plants.transition", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust", "inventory.export", "advice.review"},
-				"TECHNICIAN": {"plants.create", "plants.transition", "cultivation.record", "harvests.record", "advice.review"},
+				"OWNER":      {"administration.rename_tenant", "administration.invite", "administration.delegate", "administration.activate", "administration.suspend", "administration.revoke", "facilities.create", "facilities.rename", "plants.create", "plants.transition", "plants.clone", "plants.link", "genetics.register", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust", "inventory.export", "advice.review"},
+				"MANAGER":    {"facilities.create", "facilities.rename", "plants.create", "plants.transition", "plants.clone", "plants.link", "genetics.register", "cultivation.record", "harvests.record", "inventory.create", "inventory.adjust", "inventory.export", "advice.review"},
+				"TECHNICIAN": {"plants.create", "plants.transition", "plants.clone", "plants.link", "genetics.register", "cultivation.record", "harvests.record", "advice.review"},
 				"REVIEWER":   {"inventory.export"},
 				"MAINTAINER": {},
 			}[m.role]
@@ -350,7 +350,7 @@ func TestR03RealGatewayTLSRoleAndRevocationMatrix(t *testing.T) {
 					t.Fatalf("role missing action %s", allowed)
 				}
 			}
-			wantSections := map[string]int{"OWNER": 11, "MANAGER": 10, "TECHNICIAN": 10, "REVIEWER": 9, "MAINTAINER": 1}[m.role]
+			wantSections := map[string]int{"OWNER": 14, "MANAGER": 13, "TECHNICIAN": 13, "REVIEWER": 12, "MAINTAINER": 1}[m.role]
 			if len(session.Actions) != wantActions || len(session.Sections) != wantSections {
 				t.Fatalf("role matrix mismatch: %v %v", session.Actions, session.Sections)
 			}

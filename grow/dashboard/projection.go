@@ -3,7 +3,11 @@ package dashboard
 import (
 	"database/sql"
 	"errors"
+	"fmt"
 	"net/http"
+	"time"
+
+	"github.com/420integrated/420-integrated/grow/cultivation"
 
 	"github.com/420integrated/420-integrated/grow/security"
 )
@@ -40,13 +44,30 @@ func sectionQuery(section string) (string, error) {
  FROM grow_private.memberships m WHERE m.tenant_id=$1::uuid
  ) administration ORDER BY id LIMIT 501`, nil
 	case "plants":
-		return "SELECT plant_id::text,label,coalesce(cultivar_id::text,'No cultivar assigned'),state FROM grow_private.plants" + where + " ORDER BY plant_id LIMIT 100", nil
+		return "SELECT plant_id::text,label,'Plant ID: '||plant_id::text||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text||' | Cultivar: '||coalesce(cultivar_id::text,'Unassigned')||' | Revision: '||revision::text||' | Recorded UTC: '||to_char(recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')||' | Actor: '||created_by,state FROM grow_private.plants" + where + " ORDER BY plant_id LIMIT 100", nil
+	case "genetics":
+		return `SELECT cultivar_id::text,name,'Cultivar ID: '||cultivar_id::text||' | Actor: '||created_by||' | Recorded UTC: '||to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),'CATALOG',description
+ FROM grow_private.cultivars WHERE tenant_id=$1::uuid ORDER BY cultivar_id LIMIT 100`, nil
+	case "lineage":
+		return `SELECT l.child_id::text||':'||l.parent_id::text,c.label,'Child: '||l.child_id::text||' | Parent: '||l.parent_id::text||' | Parent label: '||p.label||' | Actor: '||l.actor_subject||' | Recorded UTC: '||coalesce(to_char(l.occurred_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),'Unknown legacy timestamp'),l.relation
+ FROM grow_private.plant_lineage l JOIN grow_private.plants c ON c.tenant_id=l.tenant_id AND c.plant_id=l.child_id
+ JOIN grow_private.plants p ON p.tenant_id=l.tenant_id AND p.plant_id=l.parent_id
+ WHERE l.tenant_id=$1::uuid AND ($2='' OR (c.facility_id=NULLIF($2,'')::uuid AND p.facility_id=NULLIF($2,'')::uuid))
+ AND ($3='' OR (c.zone_id=NULLIF($3,'')::uuid AND p.zone_id=NULLIF($3,'')::uuid))
+ AND ($4='' OR l.child_id=NULLIF($4,'')::uuid)
+ ORDER BY l.occurred_at DESC NULLS LAST,l.child_id,l.parent_id LIMIT 100`, nil
+	case "plant_history":
+		return `SELECT e.event_id::text,p.label,'Plant: '||p.plant_id::text||' | From: '||coalesce(e.from_state,'Unknown')||' | To: '||e.to_state||' | Revision: '||(e.expected_revision+1)::text||' | Actor: '||e.actor_subject||' | Recorded UTC: '||to_char(e.occurred_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),e.to_state,e.note
+ FROM grow_private.plant_events e JOIN grow_private.plants p ON p.tenant_id=e.tenant_id AND p.plant_id=e.plant_id
+ WHERE e.tenant_id=$1::uuid AND ($2='' OR p.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR p.zone_id=NULLIF($3,'')::uuid)
+ AND ($4='' OR p.plant_id=NULLIF($4,'')::uuid)
+ ORDER BY e.occurred_at DESC,e.event_id LIMIT 100`, nil
 	case "environment":
 		return "SELECT observation_id::text,kind,reading::text||' '||unit||' at '||measured_at::text,source FROM grow_private.observations" + where + " ORDER BY measured_at DESC,observation_id LIMIT 100", nil
 	case "equipment":
 		return "SELECT device_id::text,device_type,'Monitored equipment; physical override required','REGISTERED' FROM grow_private.equipment" + where + " ORDER BY device_id LIMIT 100", nil
 	case "cultivation":
-		return "SELECT event_id::text,metric,amount::text||' '||unit||' at '||occurred_at::text,kind FROM grow_private.cultivation_events" + where + " ORDER BY occurred_at DESC,event_id LIMIT 100", nil
+		return "SELECT event_id::text,metric,amount::text||' '||unit||' | Occurred UTC: '||to_char(occurred_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')||' | Recorded UTC: '||to_char(recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text||' | Actor: '||actor_subject||' | Source: '||source,kind,notes FROM grow_private.cultivation_events" + where + " ORDER BY occurred_at DESC,event_id LIMIT 100", nil
 	case "harvests":
 		return "SELECT harvest_id::text,'Observed harvest',weight_grams::text||' g dry at '||harvested_at::text,'OBSERVED' FROM grow_private.harvest_records" + where + " ORDER BY harvested_at DESC,harvest_id LIMIT 100", nil
 	case "inventory":
@@ -99,8 +120,48 @@ WHERE tenant_id=$1::uuid AND subject_id=$2 AND state='ACTIVE'`, session.TenantID
 		security.Resource{TenantID: session.TenantID, FacilityID: facility, ZoneID: zone}, action) {
 		return nil, errors.New("dashboard membership denied")
 	}
+	if section == "cultivation" && r.URL.RawQuery != "" {
+		q := r.URL.Query()
+		for key, values := range q {
+			if (key != "facilityId" && key != "zoneId" && key != "kind" && key != "from" && key != "to") || len(values) != 1 {
+				return nil, errors.New("invalid history query")
+			}
+		}
+		from, e1 := time.Parse(time.RFC3339Nano, q.Get("from"))
+		to, e2 := time.Parse(time.RFC3339Nano, q.Get("to"))
+		if e1 != nil || e2 != nil || !tenantUUID.MatchString(q.Get("facilityId")) || !tenantUUID.MatchString(q.Get("zoneId")) {
+			return nil, errors.New("invalid history interval or scope")
+		}
+		if err = tx.Commit(); err != nil {
+			return nil, err
+		}
+		svc := cultivation.New(cultivation.SQLStore{DB: s.DB})
+		events, err := svc.History(r.Context(), cultivation.Scope{TenantID: session.TenantID,
+			Principal: security.Principal{SubjectID: session.SubjectID, Authenticated: true},
+			Grant: security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}},
+			q.Get("facilityId"), q.Get("zoneId"), q.Get("kind"), from, to, 500)
+		if err != nil {
+			return nil, err
+		}
+		items := make([]Item, 0, len(events))
+		for _, event := range events {
+			items = append(items, Item{ID: event.ID, TenantID: event.TenantID, Title: event.Metric, State: event.Kind, Detail: event.Notes,
+				Summary: fmt.Sprintf("%g %s | Occurred UTC: %s | Recorded UTC: %s | Facility: %s | Zone: %s | Actor: %s | Source: %s",
+					event.Amount, event.Unit, event.OccurredAt.Format(time.RFC3339Nano), event.RecordedAt.Format(time.RFC3339Nano), event.FacilityID, event.ZoneID, event.Actor, event.Source)})
+		}
+		return items, nil
+	}
 	args := []any{session.TenantID, facility, zone}
-	if section == "administration" {
+	if section == "lineage" || section == "plant_history" {
+		id := r.URL.Query().Get("plantId")
+		if r.URL.RawQuery != "" && (len(r.URL.Query()) != 1 || len(r.URL.Query()["plantId"]) != 1 || !tenantUUID.MatchString(id)) {
+			return nil, errors.New("invalid plant filter")
+		}
+		args = append(args, id)
+	} else if r.URL.RawQuery != "" {
+		return nil, errors.New("unsupported projection query")
+	}
+	if section == "administration" || section == "genetics" {
 		args = args[:1]
 	} else if section == "overview" {
 		args = args[:2]
@@ -113,7 +174,11 @@ WHERE tenant_id=$1::uuid AND subject_id=$2 AND state='ACTIVE'`, session.TenantID
 	items := make([]Item, 0)
 	for rows.Next() {
 		var item Item
-		if err = rows.Scan(&item.ID, &item.Title, &item.Summary, &item.State); err != nil {
+		columns := []any{&item.ID, &item.Title, &item.Summary, &item.State}
+		if section == "genetics" || section == "plant_history" || section == "cultivation" {
+			columns = append(columns, &item.Detail)
+		}
+		if err = rows.Scan(columns...); err != nil {
 			return nil, err
 		}
 		item.TenantID = session.TenantID

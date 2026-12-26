@@ -21,6 +21,7 @@ type Item struct {
 	Summary  string `json:"summary"`
 	State    string `json:"state,omitempty"`
 	TenantID string `json:"tenantId"`
+	Detail   string `json:"detail,omitempty"`
 }
 
 type Authenticator interface {
@@ -40,7 +41,7 @@ var known = map[string]bool{
 	"overview": true, "facilities": true, "plants": true,
 	"environment": true, "equipment": true, "cultivation": true,
 	"harvests": true, "inventory": true, "advice": true,
-	"notifications": true, "administration": true,
+	"notifications": true, "administration": true, "genetics": true, "lineage": true, "plant_history": true,
 }
 
 func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -116,7 +117,7 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	found := map[string]bool{}
 	for _, item := range records {
-		if item.TenantID != session.TenantID || item.ID == "" || found[item.ID] || len(item.Title) > 160 || len(item.Summary) > 1000 {
+		if item.TenantID != session.TenantID || item.ID == "" || found[item.ID] || len(item.Title) > 160 || len(item.Summary) > 1000 || len(item.Detail) > 2000 {
 			http.Error(w, "private projection rejected", http.StatusServiceUnavailable)
 			return
 		}

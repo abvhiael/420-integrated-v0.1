@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 8
+          fetch-depth: 16
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26.12'
@@ -83,11 +83,20 @@ jobs:
               assert digest(second/name)==expected,name
               secondCount+=1
           assert secondCount==6
-          changes=set(subprocess.check_output(['git','diff','--name-only','da6dee26208fcabc061362818bed71eaa73ada66','HEAD'],text=True).splitlines())
+          third=Path('qualification/pt11/run-51986520022')
+          assert json.loads((third/'RECEIPT.json').read_text())['source']=='79f7bd7c165fa1da19349c1dcc5f0d3ea45832f0'
+          thirdCount=0
+          for line in (third/'SHA256SUMS').read_text().splitlines():
+              expected,name=line.split()
+              assert digest(third/name)==expected,name
+              thirdCount+=1
+          assert thirdCount==6
+          changes=set(subprocess.check_output(['git','diff','--name-only','cbd120d806f3f7fbc16cb9c9b8132363185d8052','HEAD'],text=True).splitlines())
           assert changes=={'.github/workflows/pt11-browser.yml','bong-goggles/web/core/potopoly-online.js','bong-goggles/web/scripts/qualify-pt11-browser.mjs'},changes
           assert 'n.selectedIndex=-1' in Path('bong-goggles/web/core/potopoly-online.js').read_text()
-          print(json.dumps({'status':'PASS','retainedBackendRun':51982453614,'archiveChecksums':7,'sourceChecksums':22,'failedBrowserArchiveChecksums':failedCount+secondCount,'backendTestsRepeated':0,'changes':sorted(changes)},indent=2))
+          print(json.dumps({'status':'PASS','retainedBackendRun':51982453614,'archiveChecksums':7,'sourceChecksums':22,'failedBrowserArchiveChecksums':failedCount+secondCount+thirdCount,'backendTestsRepeated':0,'changes':sorted(changes)},indent=2))
           PY
+          node --check bong-goggles/web/core/potopoly-online.js
           node --check bong-goggles/web/scripts/qualify-pt11-browser.mjs
           sha256sum .github/workflows/pt11-browser.yml services/bong-goggles-account-social/potopoly_browser_test.go bong-goggles/web/scripts/qualify-pt11-browser.mjs bong-goggles/web/core/potopoly-online.{js,html} bong-goggles/web/core/potopoly-{engine.js,rules.json,table.css,art.js} bong-goggles/web/scripts/build.mjs bong-goggles/web/_headers > "$RUNNER_TEMP/pt11/SOURCE-CHECKSUMS"
       - name: Install Chromium only

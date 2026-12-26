@@ -2,8 +2,8 @@ import {BOARD} from './potopoly-engine.js';
 import {PT_BOARD,PT_TOKENS,PT_LOGO} from './potopoly-art.js';
 const base='/social-api/v1/potopoly-rooms',q=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
-const label=(text,control)=>{const n=el('label',text+' ');n.append(control);return n;};
-const select=opts=>{const n=el('select');for(const [v,t] of opts){const o=el('option',t);o.value=String(v);n.append(o);}return n;};
+const label=(text,control,id)=>{const n=el('label',text+' ');control.id=id;control.setAttribute('aria-label',text);n.htmlFor=id;n.append(control);return n;};
+const select=(opts,multiple=false)=>{const n=el('select');if(multiple){n.multiple=true;n.size=3;}for(const [v,t] of opts){const o=el('option',t);o.value=String(v);n.append(o);}return n;};
 const button=(text,fn)=>{const n=el('button',text);n.type='button';n.addEventListener('click',fn);return n;};
 const status=s=>q('pt-online-status').textContent=s;
 let room=null,viewer=null,busy=false,active=true,timer=null,pending=null,signature='';
@@ -32,8 +32,8 @@ function renderRoom(){
   const img=el('img');img.src=PT_TOKENS[s.token];img.alt='Token '+(s.token+1);img.className='pt-token';row.prepend(img);
   if(r.status==='open'){
    if(!s.subject&&!s.level&&(!s.invite||s.invite===viewer))row.append(button('Join',()=>change('join',{seat:i})));
-   if(s.subject===viewer||host&&s.level){const t=select(PT_TOKENS.map((_,j)=>[j,'Token '+(j+1)]));t.value=String(s.token);for(const o of t.options)o.disabled=r.seats.some((v,j)=>j!==i&&v.token===Number(o.value));t.addEventListener('change',()=>change('token',{seat:i,token:Number(t.value)}));row.append(label('Token',t));}
-   if(host&&i>0&&!s.subject&&!s.level&&!s.invite){const difficulty=select(['Easy','Medium','Hard'].map(x=>[x,x]));row.append(difficulty,button('Add computer',()=>change('bot',{seat:i,level:difficulty.value})));const target=el('input');target.placeholder='Friend subject ID';row.append(target,button('Invite friend',()=>change('invite',{seat:i,target:target.value.trim()})));}
+   if(s.subject===viewer||host&&s.level){const t=select(PT_TOKENS.map((_,j)=>[j,'Token '+(j+1)]));t.value=String(s.token);for(const o of t.options)o.disabled=r.seats.some((v,j)=>j!==i&&v.token===Number(o.value));t.addEventListener('change',()=>change('token',{seat:i,token:Number(t.value)}));row.append(label('Token',t,'pt-seat-token-'+i));}
+   if(host&&i>0&&!s.subject&&!s.level&&!s.invite){const difficulty=select(['Easy','Medium','Hard'].map(x=>[x,x]));row.append(label('Computer difficulty',difficulty,'pt-seat-difficulty-'+i),button('Add computer',()=>change('bot',{seat:i,level:difficulty.value})));const target=el('input');target.placeholder='Friend subject ID';row.append(label('Friend subject ID',target,'pt-seat-invite-'+i),button('Invite friend',()=>change('invite',{seat:i,target:target.value.trim()})));}
    if(i>0&&(host||s.subject===viewer||s.invite===viewer))row.append(button('Clear / leave seat',()=>change('clear',{seat:i})));
   }
   roster.append(row);
@@ -49,15 +49,15 @@ function renderRoom(){
  if(r.seat!==r.actor||r.result)return;
  const act=(kind,fields={})=>change('act',{intent:{kind,...fields}});
  for(const a of [...r.actions,...r.management]){
-  if(a.kind==='bid'){const n=el('input');n.type='number';n.min=String(a.amount);n.max=String(s.players[r.seat].cash);n.value=String(a.amount);actions.append(label('Bid',n),button('Place bid',()=>act('bid',{amount:Number(n.value)})));continue;}
+  if(a.kind==='bid'){const n=el('input');n.type='number';n.min=String(a.amount);n.max=String(s.players[r.seat].cash);n.value=String(a.amount);actions.append(label('Bid',n,'pt-online-bid'),button('Place bid',()=>act('bid',{amount:Number(n.value)})));continue;}
   const fields={};for(const k of ['space','card','amount'])if(Object.hasOwn(a,k))fields[k]=a[k];actions.append(button(a.label,()=>act(a.kind,fields)));
  }
  if(['roll','end','debt'].includes(s.phase)&&s.trade.from<0){
-  const other=select(s.players.map((p,i)=>[i,'Player '+(i+1)]).filter(([i])=>i!==r.seat&&!s.players[i].bankrupt)),give=select([]),take=select([]),giveCash=el('input'),takeCash=el('input'),giveCards=select((r.releaseCards??[]).map(k=>[k,'Release card '+k])),takeCards=select([[5,'Request release card 5'],[22,'Request release card 22']]);
+  const other=select(s.players.map((p,i)=>[i,'Player '+(i+1)]).filter(([i])=>i!==r.seat&&!s.players[i].bankrupt)),give=select([],true),take=select([],true),giveCash=el('input'),takeCash=el('input'),giveCards=select((r.releaseCards??[]).map(k=>[k,'Release card '+k]),true),takeCards=select([[5,'Request release card 5'],[22,'Request release card 22']],true);
   for(const n of [give,take,giveCards,takeCards]){n.multiple=true;n.size=3;n.selectedIndex=-1;}for(const n of [giveCash,takeCash]){n.type='number';n.min='0';n.value='0';}
-  const fill=()=>{give.replaceChildren(...r.tradeOptions[r.seat].map(k=>{const o=el('option',BOARD[k].name);o.value=k;return o;}));take.replaceChildren(...r.tradeOptions[Number(other.value)].map(k=>{const o=el('option',BOARD[k].name);o.value=k;return o;}));};other.addEventListener('change',fill);fill();
+  const fill=()=>{give.replaceChildren(...r.tradeOptions[r.seat].map(k=>{const o=el('option',BOARD[k].name);o.value=k;return o;}));take.replaceChildren(...r.tradeOptions[Number(other.value)].map(k=>{const o=el('option',BOARD[k].name);o.value=k;return o;}));give.selectedIndex=-1;take.selectedIndex=-1;takeCards.selectedIndex=-1;};other.addEventListener('change',fill);fill();
   const picked=n=>[...n.selectedOptions].map(o=>Number(o.value));
-  actions.append(el('h3','Trade'),label('Opponent',other),label('Offer cash',giveCash),label('Request cash',takeCash),label('Offer properties',give),label('Request properties',take),label('Offer release cards',giveCards),label('Request release cards (if held)',takeCards),button('Propose trade',()=>act('offer-trade',{other:Number(other.value),giveCash:Number(giveCash.value),takeCash:Number(takeCash.value),give:picked(give),take:picked(take),giveCards:picked(giveCards),takeCards:picked(takeCards)})));
+  actions.append(el('h3','Trade'),label('Opponent',other,'pt-trade-opponent'),label('Offer cash',giveCash,'pt-trade-offer-cash'),label('Request cash',takeCash,'pt-trade-request-cash'),label('Offer properties',give,'pt-trade-offer-properties'),label('Request properties',take,'pt-trade-request-properties'),label('Offer release cards',giveCards,'pt-trade-offer-cards'),label('Request release cards (if held)',takeCards,'pt-trade-request-cards'),button('Propose trade',()=>act('offer-trade',{other:Number(other.value),giveCash:Number(giveCash.value),takeCash:Number(takeCash.value),give:picked(give),take:picked(take),giveCards:picked(giveCards),takeCards:picked(takeCards)})));
  }
 }
 async function refresh(){

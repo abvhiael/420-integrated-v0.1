@@ -1,0 +1,71 @@
+# GROW-R01 — canonical inventory and exact-source reconciliation
+
+**State: IN PROGRESS.** Inspected main `df33444f6755b32fc1f38735eba42f1a20a0f787`, tree `2115524939e9ac0c63334b3be9f9be4b0e3571bd`; previous V2-15 candidate `d949475124c6fa07f11ec47ac8b5604e99cbab56`. Complete recursive Git trees: 26669 current / 7939 historical entries, neither truncated. Grow has 97 tracked files (95 historical), 89 identical; 8 changed/added, no deletions. All 13 ordered SQL migrations and all Grow Go files are unchanged. The eight changed/added paths are:
+
+- `grow/web/420id-client.mjs` — ADDED
+- `grow/web/README.md` — CHANGED
+- `grow/web/brand-logo.svg` — ADDED
+- `grow/web/favicon.svg` — CHANGED
+- `grow/web/index.html` — CHANGED
+- `grow/web/scripts/build.mjs` — CHANGED
+- `grow/web/styles.css` — CHANGED
+- `grow/web/workspace.html` — CHANGED
+
+The shared and integration inventory includes 112 tracked files. Shared Go manifests changed (current module Go 1.23, lib/pq v1.12.0, blst v0.3.16); the Location HTTP/deployment sources and new presence reader changed; public SDK and model/uikit source are included in the comparison. New 420ID browser handoff is not private Grow authorization. Historical V2-15 six mandatory workflows are recorded as passed in the canonical ledger; direct lookup of each original run returned HTTP 404. Preserve historical outcomes without certifying unavailable original receipts or current-source PASS. No current tests were dispatched.
+
+Production non-standard-library imports were inspected across all 33 Grow production Go files and the imported shared packages, with reverse edges computed within that graph. The indexed import query returned 28 Grow-local matches and no external Go import matches; this is not an exhaustive AST-validated reverse inventory. Local checkout is unavailable (GitHub DNS resolution fails in the execution container). Exact repository tree metadata and the source inspection are retained in the inventory. Complete repository-level AST reverse scanning and independent historical evidence recovery/disposition remain open.
+
+## CI and repository operation
+
+Existing Grow path triggers include audit documents; V2 push omits plants, telemetry, equipment and cultivation paths; original Grow lacks explicit exact-SHA verification. ResourceProtocol and Resource 8A8 path filters include scripts/workflows, but exclude docs/audit. This inventory-only commit contains no executable changes or workflow changes; no application qualification is appropriate. Branch-protection GET returned HTTP 403; no PR, merge or deployment is represented as authorized/qualified. Do not treat a non-triggering preservation commit as a substitute for mandatory checks. Further CI correction must preserve required protections and be classified before triggering.
+
+## Finding register
+
+| Finding | Priority | Scope | Remediation |
+| --- | --- | --- | --- |
+| GROW-AUD-001 | P0 | Exact source divergence | R01/R17 |
+| GROW-AUD-002 | P0 | Native TLS ingress incompatibility | R03/R16 |
+| GROW-AUD-003 | P0 | 420ID/private identity reconciliation | R03/R13 |
+| GROW-AUD-004 | P1 | Certificate-bound session enforcement discrepancy | R03/R14 |
+| GROW-AUD-005 | P0 | Live database role/isolation/recovery | R04/R16 |
+| GROW-AUD-006 | P1 | Tenant administration/provisioning | R05 |
+| GROW-AUD-007 | P1 | Public directory live source/scaling | R10 |
+| GROW-AUD-008 | P1 | Service/API/UI coverage | R05/R06/R09 |
+| GROW-AUD-009 | P1 | Sensor and equipment observation integration | R07 |
+| GROW-AUD-010 | P1 | Harvest and inventory reconciliation | R08 |
+| GROW-AUD-011 | P1 | AI provider integration | R11 |
+| GROW-AUD-012 | P1 | Notification delivery adapter | R12 |
+| GROW-AUD-013 | P1 | Notification lease completion time | R12 |
+| GROW-AUD-014 | P2 | Pagination and capacity | R09/R15 |
+| GROW-AUD-015 | P1 | CI exact-source and path triggers | R01/R17 |
+| GROW-AUD-016 | P1 | Current supply-chain and vulnerability scan | R14 |
+| GROW-AUD-017 | P0 | Live operational acceptance | R15/R16/R18 |
+| GROW-AUD-018 | P1 | Historical evidence retention and lineage | R01/R18 |
+
+See [machine-readable inventory](420GROW-DEPENDENCY-INVENTORY.json), [register](420GROW-ACCEPTANCE-REGISTER.json) and [roadmap](420GROW-PRE-TESTNET-ROADMAP.md). This does not alter historical qualification or enable live release.
+
+## Follow-up source verification and preservation
+
+Indexed reverse-import queries for seven shared Go packages identified Travel/Doobr, public-feed, Location, Event, Search, Compliance and SmokeSignals test consumers. Every returned Go path was reconciled against the exact baseline Git tree and is retained with its blob ID in the inventory. This demonstrates why shared changes cannot be treated as Grow-only, but does not replace a complete AST scan.
+
+Implemented a standard-library-only exact-Git-tree Go AST inventory verifier at `scripts/grow-inventory/main.go` with a regression test. Local `GO111MODULE=off go test -v .` passed `TestExactTreeAndClosures` using a real synthetic Git repository, including nested modules, production/test reverse edges, ignored testdata, and working-tree independence. The GitHub blobs exactly match the locally tested Git blob IDs. Full repository invocation remains unexecuted because the local execution environment cannot resolve GitHub and the connector has no checkout or workflow-dispatch operation. Run the verifier against the pinned baseline without dispatching application suites; evaluate its whole-repository graph and retain exact source evidence before closing R01.
+
+Historical evidence recovery also inspected the complete untruncated `qualification-evidence` tree (20,878 entries) at `28bd6e9cb8331bb587da21809501f49fb7cfe690` and the current main tree. No Grow or candidate-named archive path was found in the checked archive namespaces; the policy-standard exact-candidate directory returned HTTP 404. Original receipts remain unavailable from these checked sources. The historical ledger is not overwritten.
+
+The first inventory-only preservation commit `1f72a510b120349d7dcf75d4154a9f80214599a2` produced zero GitHub Actions runs and five skipped Cloudflare checks, not completed builds. The scanner and fixture are the only new executable source in the follow-up; unrelated application tests are not relevant. Do not open or merge a PR until mandatory protections and trigger-safe exact scope are established.
+
+## Concurrent main reconciliation
+
+Main advanced to `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (21 commits). Full untruncated tree comparison returned 83 changed/added blob paths and 0 removals. All 97 Grow and 112 shared/integration blob IDs remained identical; no overlap with the eight R01 paths. Nine changed Canasta Go files had no non-standard-library github.com import. Current baseline tree: `848747da7c7ad8aae696fb914cba558470e63030`. Preserve newer Canasta/Potopoly files; do not repeat unrelated qualifications. The local AST fixture source and test blob IDs are unchanged. The partial evidence archive is [commit e39e914c801b5796b3b947195133154cec7e716e](https://github.com/abvhiael/420-integrated-v0.1/tree/e39e914c801b5796b3b947195133154cec7e716e/qualification/4027380555b06d8d3212514247cc3b871a444e4f/grow-r01-partial); both manifest checksums independently verified after repository readback. Full AST scan remains outstanding.
+
+## Q03 and Q05 corrective implementation
+
+All six historical recorded PASS outcomes are formally retained as historical only. Original run receipts and candidate-specific archive were unavailable from the checked sources; no independent verification or current qualification credit is claimed. The existing historical release gates remain unchanged; no historical global suite is rerun.
+
+Grow workflows now have symmetric push and PR paths, explicit exact-source checkout, narrow canonical-document paths, a fail-closed diff classifier and a static documentation-only lane. The V2 previously omitted plant, telemetry, equipment and cultivation paths are restored. The public workflow includes directly affected shared Location, SDK and Event paths and Go manifests. Original application test commands and manual full qualification are retained. The new scope/record reconciler at `scripts/grow-inventory/qualify.py` checks path parity, exact baseline file IDs, finding and milestone correspondence, and independently recomputes AST dependency closures when supplied the AST report. These changes require focused CI qualification; no application-wide qualification is authorized by this administrative change. The ResourceProtocol and Resource 8A8 PR-only broad trigger risk remains an integration restriction; do not open a PR until safely resolved.
+
+## GROW-R01 qualification result — December 26, 2026
+
+GROW-R01-Q01–Q06 qualification executed against baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` using exact candidate `ad53ed493e5d5d59277df166822eaebeb26ea1ee`. [Run 51983811933](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/51983811933) completed successfully; 2,256 of 2,260 tracked Go files parsed, four testdata probes explicitly excluded, 286 production package identities, 244 test package identities, four modules. All Grow files accounted for; zero manual production import graph discrepancies. Reverse closure contains no external imports of Grow-owned packages; shared reverse consumers are recorded in the exact AST evidence. Canonical inventory and register correspondence and Grow CI scope classifier passed. Historical six recorded passes retained without independent original receipts or current-source credit.
+
+[Exact AST and scope evidence](https://github.com/abvhiael/420-integrated-v0.1/tree/d2390defe1449027a768a26887b6fa72be4554e7/qualification/ad53ed493e5d5d59277df166822eaebeb26ea1ee/grow-r01-exact) (11 manifest entries independently verified) and [original run receipts and job logs](https://github.com/abvhiael/420-integrated-v0.1/tree/ae5b09d442d5f1e459b3b6bdc977a37e2f75a3b3/qualification/ad53ed493e5d5d59277df166822eaebeb26ea1ee/grow-r01-receipts) (six manifest entries independently verified) are permanently retained in the dedicated evidence branch. The qualified source remains immutable. R01 remains **IN PROGRESS — qualification passed; integration pending**; no PR, merge, release or testnet authorization is implied. Broad repository PR-trigger restrictions and mandatory protection checks must be resolved before integration. No unrelated application or global qualification was run.

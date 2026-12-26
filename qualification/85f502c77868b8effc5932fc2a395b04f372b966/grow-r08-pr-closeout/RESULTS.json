@@ -1,0 +1,39 @@
+{
+  "pr": 1843,
+  "head": "85f502c77868b8effc5932fc2a395b04f372b966",
+  "base": "73d61f8015fa1c9748de72a3cf802cf73dc77e2a",
+  "scope_jobs_passed": 8,
+  "existing_jobs_skipped": 139,
+  "qualified_source": "54287a52501b9497af0407cef6b3f28973678bf8",
+  "qualification_manifest_entries": 35,
+  "concurrent_disjoint_paths": 58,
+  "unrelated_application_jobs_executed": 0,
+  "successful_application_suites_repeated": 0,
+  "release": "NO_GO",
+  "integration_recovery": {
+    "initial_definition_failures": [
+      52027457760,
+      52027456560
+    ],
+    "initial_scope_successes": [
+      52027462611,
+      52027462689,
+      52027462800,
+      52027462609,
+      52027462585,
+      52027462694
+    ],
+    "corrective_scope_failures": [
+      52027737525,
+      52027737618,
+      52027737531,
+      52027737664,
+      52027737530,
+      52027737637,
+      52027737715,
+      52027737711
+    ],
+    "corrective_scope_issue": "Verifier escaped newline twice in job counter; fixed; application jobs skipped",
+    "resource_change": "Reused prior top-level gate slot to avoid another layer; historical branch selection preserved"
+  }
+}

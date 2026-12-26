@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: high-street-market-testnet
+    runtime: node
+    plan: starter
+    region: oregon
+    numInstances: 1
+    autoDeployTrigger: off
+    buildCommand: bash commerce/deploy/build.sh backend
+    startCommand: node .hsm-deploy/backend/commerce/src/server.mjs
+    healthCheckPath: /healthz
+    disk:
+      name: high-street-market-testnet-data
+      mountPath: /var/data
+      sizeGB: 10
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.3
+      - key: COMMERCE_DEPLOYMENT_ENV
+        value: testnet
+      - key: COMMERCE_LISTEN_MODE
+        value: render
+      - key: COMMERCE_EXPECTED_CHAIN_ID
+        sync: false
+      - key: COMMERCE_PUBLIC_ORIGIN
+        sync: false
+      - key: COMMERCE_STORAGE_ROOT
+        value: /var/data/commerce-testnet
+      - key: COMMERCE_DB_FILE
+        sync: false
+      - key: COMMERCE_MANIFEST_FILE
+        value: /etc/secrets/commerce-testnet.json
+      - key: COMMERCE_MANIFEST_SHA256
+        sync: false
+      - key: COMMERCE_DELIVERY_KEY_HEX
+        sync: false
+      - key: COMMERCE_PROXY_TOKEN
+        sync: false
+      - key: COMMERCE_COMPLIANCE_TOKEN
+        sync: false
+      - key: COMMERCE_NOTIFICATIONS_TOKEN
+        sync: false

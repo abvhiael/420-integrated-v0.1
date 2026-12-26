@@ -1,0 +1,48 @@
+name: HSM-R14 final deployment package boundary and operational qualification
+on:
+  push:
+    branches: ['implementation/hsm-r14-deployment-packaging']
+    paths: ['.github/workflows/hsm-r14-corrective.yml']
+permissions:
+  contents: read
+jobs:
+  deployment-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Record source and retained qualification boundary
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r14
+          git rev-parse HEAD > artifacts/hsm-r14/qualified-candidate.txt
+          git diff --exit-code 2df510d3360c40b215d38c413d0b9ed83a148cd2 HEAD -- contracts packages/420-sdk 420-indexer commerce/sql commerce/src/security.mjs commerce/src/http.mjs commerce/src/authority.mjs commerce/src/service.mjs commerce/src/recovery.mjs commerce/src/worker.mjs commerce/src/projection.mjs qualification/hsm-r13
+          sha256sum commerce/package-lock.json commerce/web/package-lock.json packages/420-sdk/package-lock.json 420-indexer/package-lock.json > artifacts/hsm-r14/lockfiles.sha256
+      - name: Deterministic backend and Pages packages
+        run: |
+          set -euo pipefail
+          bash commerce/deploy/build.sh qualify 2>&1 | tee artifacts/hsm-r14/build.log
+          cp .hsm-deploy/reproducible.sha256 artifacts/hsm-r14/
+          tar -tzf .hsm-deploy/backend.tar.gz > artifacts/hsm-r14/backend-files.txt
+          tar -tzf .hsm-deploy/pages.tar.gz > artifacts/hsm-r14/pages-files.txt
+          sha256sum -c artifacts/hsm-r14/lockfiles.sha256
+      - name: Local process, proxy, restart and fail-closed configuration qualification
+        run: |
+          set -euo pipefail
+          node --check commerce/src/server.mjs
+          node --check commerce/src/deployment.mjs
+          node --check 'commerce/web/functions/v1/[[path]].js'
+          node --test commerce/test/hsm-r14-deployment.test.mjs 2>&1 | tee artifacts/hsm-r14/operational.log
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r14-deployment-${{ github.sha }}
+          path: artifacts/hsm-r14
+          if-no-files-found: error

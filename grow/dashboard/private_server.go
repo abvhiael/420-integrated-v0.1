@@ -36,7 +36,8 @@ func csrfToken(cookieValue string) string {
 func samePrivateOrigin(r *http.Request) bool {
 	return r.TLS != nil && r.Host != "" && len(r.Header.Values("Origin")) == 1 &&
 		r.Header.Get("Origin") == "https://"+r.Host &&
-		(r.Header.Get("Sec-Fetch-Site") == "" || r.Header.Get("Sec-Fetch-Site") == "same-origin")
+		(len(r.Header.Values("Sec-Fetch-Site")) == 0 ||
+			len(r.Header.Values("Sec-Fetch-Site")) == 1 && r.Header.Get("Sec-Fetch-Site") == "same-origin")
 }
 
 func verifyCSRF(r *http.Request) bool {

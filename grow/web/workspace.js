@@ -116,10 +116,10 @@ export function boot(doc=globalThis.document,win=globalThis.window){
  refresh=doc.getElementById("workspace-refresh"),logoutButton=doc.getElementById("workspace-logout"),
  loginButton=doc.getElementById("workspace-login"),accountLogin=doc.getElementById("workspace-account-login");
  if(!root||!status||!nav||!heading||!refresh)return;
- let api=null,selected="",generation=0;
+ let api=null,selected="",generation=0,signingOut=false,expiryTimer;
  const report=text=>{status.textContent=text;};
  function lock(text){
-  generation++;api=null;selected="";if(logoutButton)logoutButton.hidden=true;if(loginButton)loginButton.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);if(accountLogin)accountLogin.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);nav.replaceChildren();root.replaceChildren();heading.textContent="Private workspace";refresh.disabled=true;report(text);
+  generation++;clearTimeout(expiryTimer);api=null;selected="";if(logoutButton)logoutButton.hidden=true;if(loginButton)loginButton.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);if(accountLogin)accountLogin.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);nav.replaceChildren();root.replaceChildren();heading.textContent="Private workspace";refresh.disabled=true;report(text);
  }
 
  function forms(section){
@@ -208,12 +208,15 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   }
  }
  async function connect(){
+  if(signingOut)return;
   lock("Checking private API and session…");
+  const current=generation;
   try{
-   const current=generation;
    const instance=await fetchPrivate(win.GROW420_PRIVATE_CONFIG,win.location.origin);
    if(current!==generation)return;
-   api=instance;if(logoutButton)logoutButton.hidden=false;if(loginButton)loginButton.hidden=true;if(accountLogin)accountLogin.hidden=true;nav.replaceChildren();
+   api=instance;
+   expiryTimer=setTimeout(()=>lock("Private session expired. Sign in again."),Math.max(0,Date.parse(api.session.expiresAt)-Date.now()));
+   if(logoutButton)logoutButton.hidden=false;if(loginButton)loginButton.hidden=true;if(accountLogin)accountLogin.hidden=true;nav.replaceChildren();
    for(const section of api.session.sections){
     const button=doc.createElement("button");button.type="button";button.textContent=section;
     button.addEventListener("click",()=>display(section));nav.append(button);
@@ -221,7 +224,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
    refresh.disabled=false;
    if(api.session.sections.length)await display(api.session.sections[0]);
    else report("Your account has no authorized dashboard sections.");
-  }catch{lock("Private workspace unavailable. No public directory identity grants access to cultivation data.");}
+  }catch{if(current===generation)lock("Private workspace unavailable. No public directory identity grants access to cultivation data.");}
  }
  refresh.addEventListener("click",()=>selected?display(selected):connect());
  if(loginButton)loginButton.addEventListener("click",async()=>{
@@ -236,10 +239,12 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   finally{loginButton.disabled=false;}
  });
  if(logoutButton)logoutButton.addEventListener("click",async()=>{
-  const current=api;lock("Signing out…");
+  if(signingOut)return;
+  signingOut=true;const current=api;lock("Signing out…");
   try{if(!current)throw Error("No session");const response=await current.logout();
    if(!response.ok)throw Error("Logout not confirmed");report("Signed out. Both Grow sessions revoked.");
   }catch{report("Private workspace locked; one or both server-side revocations could not be confirmed.");}
+  finally{signingOut=false;}
  });
  win.addEventListener?.("pagehide",()=>lock("Private workspace locked."));
  doc.addEventListener?.("visibilitychange",()=>{

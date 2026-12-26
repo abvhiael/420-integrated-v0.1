@@ -1,6 +1,7 @@
 package dashboard
 
 import (
+	"context"
 	"database/sql"
 	"errors"
 	"net/http"
@@ -16,6 +17,11 @@ import (
 func MountPrivate(mux *http.ServeMux, db *sql.DB, account *gateway.Gateway) error {
 	if account == nil || account.App.ID != "420grow" || account.App.Origin != "https://grow.420integrated.org" {
 		return errors.New("Grow-specific confidential 420ID authority required")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+	defer cancel()
+	if err := VerifyIdentityPrivileges(ctx, db); err != nil {
+		return err
 	}
 	return mountPrivate(mux, db, account)
 }

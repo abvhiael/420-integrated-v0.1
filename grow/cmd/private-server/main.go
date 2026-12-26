@@ -28,9 +28,18 @@ import (
 func databaseURL(raw string) (string, error) {
 	u, err := url.Parse(raw)
 	if err != nil || u == nil || u.Scheme != "postgresql" && u.Scheme != "postgres" ||
-		u.Host == "" || u.User == nil || u.Query().Get("sslmode") != "verify-full" ||
-		u.Fragment != "" {
+		u.Hostname() == "" || u.User == nil || u.User.Username() == "" || u.Path == "" || u.Path == "/" ||
+		u.Fragment != "" || u.ForceQuery {
 		return "", errors.New("private PostgreSQL requires authenticated verify-full TLS")
+	}
+	options, err := url.ParseQuery(u.RawQuery)
+	if err != nil || len(options["sslmode"]) != 1 || options.Get("sslmode") != "verify-full" {
+		return "", errors.New("private PostgreSQL requires authenticated verify-full TLS")
+	}
+	for key, values := range options {
+		if len(values) != 1 || (key != "sslmode" && key != "sslrootcert" && key != "connect_timeout" && key != "application_name") {
+			return "", errors.New("unsupported private PostgreSQL option")
+		}
 	}
 	return raw, nil
 }

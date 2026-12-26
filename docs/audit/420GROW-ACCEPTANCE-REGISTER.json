@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–GROW-R05 closed; GROW-R06 and subsequent milestones proposed pending implementation authorization",
+  "scope_authorization": "GROW-R01–GROW-R05 closed; GROW-R06 assigned; subsequent milestones proposed pending implementation authorization",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -437,7 +437,108 @@
     {
       "id": "GROW-R06",
       "title": "Plant lifecycle, genetics and cultivation records",
-      "status": "PROPOSED"
+      "status": "CLOSED",
+      "qualification_status": "PASS",
+      "qualified_sha": "1ff2a2b6e6daf841864f86dfb277f050a0854064",
+      "qualified_on": "2026-12-26",
+      "qualification_run": 52019015584,
+      "initial_qualification_sha": "beb0c3d83dbb690e0a7cee1adb92db36fd25dec8",
+      "initial_qualification_run": 52018735663,
+      "corrective_sha": "46cb2a256b68bc866d33fa2ad5535b7133b0e530",
+      "qualification": {
+        "migration_assertions_passed": 9,
+        "go_unit_tests_and_subtests_passed": 52,
+        "lifecycle_tests_passed": 1,
+        "dashboard_gateway_tests_and_subtests_passed": 12,
+        "web_tests_unique_passed": 13,
+        "chromium": "PASS",
+        "format_equivalence": "PASS"
+      },
+      "evidence": {
+        "initial_archive": "63164d1076452552132fdca0521d05cfb4d22b35",
+        "initial_entries": 24,
+        "corrective_archive": "603aff8160bcde07eaa60ecb2f04843898851221",
+        "corrective_entries": 23,
+        "manifest_entries_verified": 56,
+        "qualification_manifest_entries_verified": 47,
+        "pr_manifest_entries_verified": 9,
+        "pr_archive_commit": "d6791dbcf2d3dceba996c2f5ce1e3881400e30f2",
+        "pr_archive_path": "qualification/d5a720e7996cf580e7ecefc5986b013d4792c343/grow-r06-pr-closeout",
+        "pr_manifest_sha256": "06f1deacd6b44a7f3381d2373a7b94f9d58c2272f9dc1124c4305c1f0babf535"
+      },
+      "integration": "MERGED_AND_CLOSED",
+      "release": "NO_GO",
+      "ci": {
+        "invalid_workflow_run": 52018683785,
+        "initial_failures": "gateway fixture tenant collision and browser canonical-path check",
+        "corrective_failure": "two gofmt-only differences",
+        "successful_application_tests_repeated": 0,
+        "unrelated_workflow_runs": 0
+      },
+      "closed_on": "2026-12-26",
+      "merge_sha": "c6daff0caed6d4a4fa0bd6917d3e39550667a217",
+      "pull_request": 1838,
+      "manifest_entries_verified": 56,
+      "original_manifest_entries_verified": 47,
+      "pr_manifest_entries_verified": 9,
+      "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_GROW_R16_REQUIRED",
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-26",
+        "pull_request": 1838,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1838",
+        "merge_sha": "c6daff0caed6d4a4fa0bd6917d3e39550667a217",
+        "merged_at": "2026-12-26T22:43:02Z",
+        "exact_pr_head": "d5a720e7996cf580e7ecefc5986b013d4792c343",
+        "qualification_base": "9e704eff4d97faeb2ac275df2480d68d8d8403b2",
+        "integration_base": "9e704eff4d97faeb2ac275df2480d68d8d8403b2",
+        "qualified_source": "1ff2a2b6e6daf841864f86dfb277f050a0854064",
+        "qualification_run": 52019015584,
+        "merged_tree": "b4b597cdf1a6b6622d83b381a5f4f651779e0f0a",
+        "merge_tree_matches_pr_head": true,
+        "concurrent_reconciliation": {
+          "paths": 0,
+          "overlapping_pr_paths": 0,
+          "qualified_dependency_changes": 0,
+          "tree_mismatches": 0
+        },
+        "ci": {
+          "exact_pr_changed_paths": 36,
+          "workflow_owners": 8,
+          "scope_jobs_passed": 8,
+          "existing_job_bodies_preserved": 125,
+          "existing_jobs_skipped": 125,
+          "successful_application_suites_repeated": 0,
+          "unrelated_application_workflows_executed": 0,
+          "manual_dispatches": 0,
+          "pr_runs": [
+            52019621772,
+            52019621882,
+            52019621840,
+            52019621903,
+            52019621914,
+            52019621979,
+            52019622002,
+            52019622183
+          ]
+        },
+        "merge_requirements": {
+          "protected": false,
+          "required_status_checks": 0,
+          "active_rulesets": 0,
+          "mergeable": true,
+          "external_disposition": "Legacy combined status pending with zero status entries; no enforced checks or active ruleset; all eight exact-source GitHub Actions scope runs successful. No live deployment claim."
+        },
+        "evidence": {
+          "original_manifest_entries_verified": 47,
+          "pr_manifest_entries_verified": 9,
+          "total_manifest_entries_verified": 56,
+          "pr_archive_commit": "d6791dbcf2d3dceba996c2f5ce1e3881400e30f2",
+          "pr_archive_path": "qualification/d5a720e7996cf580e7ecefc5986b013d4792c343/grow-r06-pr-closeout",
+          "pr_manifest_sha256": "06f1deacd6b44a7f3381d2373a7b94f9d58c2272f9dc1124c4305c1f0babf535"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R07",
@@ -582,7 +683,8 @@
         "GROW-R09"
       ],
       "status": "OPEN",
-      "r05_disposition": "TENANT_AND_HIERARCHY_INTERFACE_QUALIFIED_MERGED_AND_CLOSED; remaining R06 and R09"
+      "r05_disposition": "TENANT_AND_HIERARCHY_INTERFACE_QUALIFIED_MERGED_AND_CLOSED; remaining R06 and R09",
+      "r06_disposition": "LIFECYCLE_GENETICS_CULTIVATION_INTERFACE_QUALIFIED_MERGED_AND_CLOSED; remaining R09"
     },
     {
       "id": "GROW-AUD-009",

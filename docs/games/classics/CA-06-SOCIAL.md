@@ -1,6 +1,6 @@
 # CA-06 — Canasta social features, history and statistics
 
-**Original restricted-acceptance qualification passed; final integration pending.** 2026-12-26. Production activation, public catalogue and live migration remain prohibited by the existing CA-05 restricted acceptance boundary.
+**QUALIFIED AND CLOSED — restricted acceptance, effective upon verified integration into main.** 2026-12-26. Production activation, public catalogue and live migration remain prohibited by the existing CA-05 restricted acceptance boundary.
 
 ## Scope and acceptance register
 
@@ -14,8 +14,8 @@
 | Browser | PASS — authenticated desktop/mobile room chat, reload persistence, literal rendering, collapse, empty history and outsider isolation |
 | Static publication | PASS on original source — 2,121 published files, 23,354/40,960 bytes for three exact online assets |
 | Permanent original evidence | PASS — original ZIP and all seven member digests independently recalculated; committed blob identity independently matched |
-| Final integration | PENDING — combined PT-14 publication verifier changed; no overlapping Canasta source files |
-| PR/merge/closure | PENDING until combined publication and exact-source/evidence reconciliation are successful |
+| Final integration | PASS — combined PT-14 static publication, 2,125 files, unchanged 15 original source digests and eight original archive digests |
+| PR/merge/closure | PASS on qualification and exact-source/evidence reconciliation; closure effective on verified PR #1837 merge |
 
 The retained Canasta journal is the authority. History returns at most 20 recent authorized match records and a lifetime completed count. Comeback uses a provisional 1,000-point deficit. Achievements are not financial rewards and no attention, XP or wallet integration is introduced. Existing CA-05 2/3/4-player gameplay evidence is retained; the CA-06 completed-history fixture is two-player. No claim of exhaustive achievement qualification or production readiness is made.
 
@@ -30,3 +30,7 @@ The retained Canasta journal is the authority. History returns at most 20 recent
 ## Final integration restrictions
 
 The original source and archive pins, final integration baseline and allowable administrative closeout paths are recorded in [CLOSEOUT-SCOPE.json](../../../qualification/ca06/CLOSEOUT-SCOPE.json). Only the qualified source and verified evidence may enter the closeout PR; any additional application or dependency changes require scope reconciliation. No branch-protection or ruleset changes; evidence-only final commit convention is used only after combined qualification has passed. Formal closure is effective only on verified integration into main. CA-07 is next after closure.
+
+## Final combined integration evidence
+
+[Run 52018109889](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52018109889) passed at exact source `b60c20d57364c0740c25675d9ebe65ecd21543e9`; all 15 original source digests and eight original archive checks reconfirmed. Final publication 2,125 files. [Integration archive](../../../qualification/ca06/run-52018109889/) artifact 17939648885. Six member digests and ZIP SHA-256 `100b3e0f700836ba6a6e6e47e846cd80645d2c59dbc378d3f4d472aa945027eb` independently matched. Latest main `c04b7e17737366debafa4b6d61ea9193c98761a5` contains GROW-R06/PT-15; no source overlaps, both roadmaps reconciled against latest, Potopoly package additions retained. PR #1837 closure effective on verified merge. No production activation.

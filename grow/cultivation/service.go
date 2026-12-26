@@ -3,9 +3,10 @@ package cultivation
 import (
 	"context"
 	"errors"
-	"github.com/420integrated/420-integrated/grow/security"
 	"math"
 	"time"
+
+	"github.com/420integrated/420-integrated/grow/security"
 )
 
 var ErrDenied = errors.New("cultivation history unavailable")
@@ -15,7 +16,7 @@ var ErrConflict = errors.New("duplicate cultivation entry")
 type Event struct {
 	TenantID, FacilityID, ZoneID, ID, Kind, Metric, Unit, Actor, Source, IdempotencyKey, Notes string
 	Amount                                                                                     float64
-	OccurredAt                                                                                 time.Time
+	OccurredAt, RecordedAt                                                                     time.Time
 }
 type Scope struct {
 	Principal security.Principal
@@ -64,6 +65,7 @@ func (s Service) Append(ctx context.Context, scope Scope, e Event, now time.Time
 		e.OccurredAt.Before(now.AddDate(-2, 0, 0)) {
 		return ErrInvalid
 	}
+	e.OccurredAt = e.OccurredAt.UTC()
 	return s.store.Append(ctx, e)
 }
 func (s Service) History(ctx context.Context, scope Scope, facility, zone, kind string, from, to time.Time, limit int) ([]Event, error) {

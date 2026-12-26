@@ -1,6 +1,6 @@
 {
   "milestone": "CA-06",
-  "status": "original-qualified; combined-publication-pending",
+  "status": "combined-qualified; closure effective upon verified merge",
   "originalSource": "369199317c419dbf629d75b8ab9af4fd29cffeb6",
   "baseline": "9e704eff4d97faeb2ac275df2480d68d8d8403b2",
   "integrationSource": "b60c20d57364c0740c25675d9ebe65ecd21543e9",
@@ -37,5 +37,25 @@
   ],
   "allowedAdditionalEvidencePrefix": "qualification/ca06/run-52018109889/",
   "policy": "Reconcile exact source and evidence before PR; no repeated application suites if all qualification and archive pins match. No branch protection or ruleset changes.",
-  "productionActivation": false
+  "productionActivation": false,
+  "integrationEvidence": {
+    "run": 52018109889,
+    "artifact": 17939648885,
+    "source": "b60c20d57364c0740c25675d9ebe65ecd21543e9",
+    "baseline": "9e704eff4d97faeb2ac275df2480d68d8d8403b2",
+    "result": "success",
+    "zipSha256": "100b3e0f700836ba6a6e6e47e846cd80645d2c59dbc378d3f4d472aa945027eb",
+    "zipGitBlob": "d5c7acd1073fd435dba1c038cd574ea5c0bf3f9a",
+    "independentlyVerifiedMembers": 6,
+    "independentDigestComparisons": 7,
+    "originalArchiveReverified": true,
+    "originalSourceDigests": 15,
+    "publishedFiles": 2125,
+    "productionActivation": false
+  },
+  "finalMainBaseline": "c04b7e17737366debafa4b6d61ea9193c98761a5",
+  "latestBaselineOverlaps": [
+    "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+    "docs/BONG-GOGGLES-ROADMAP.md"
+  ]
 }

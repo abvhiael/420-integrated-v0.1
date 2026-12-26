@@ -62,7 +62,7 @@ func localAction(section, operation string) bool {
 	switch section + "." + operation {
 	case "administration.rename_tenant", "administration.invite", "administration.delegate",
 		"administration.activate", "administration.suspend", "administration.revoke",
-		"facilities.create", "facilities.rename", "plants.create", "plants.transition",
+		"facilities.create", "facilities.rename", "plants.create", "plants.transition", "plants.clone", "plants.link", "genetics.register",
 		"cultivation.record", "harvests.record", "inventory.create", "inventory.adjust",
 		"inventory.export", "advice.review":
 		return true

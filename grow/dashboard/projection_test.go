@@ -6,7 +6,7 @@ import (
 )
 
 func TestProjectionQueriesAreFixedAllowlistedAndTenantScoped(t *testing.T) {
-	for _, section := range []string{"overview", "facilities", "plants", "environment", "equipment", "cultivation", "harvests", "inventory", "advice", "notifications", "administration"} {
+	for _, section := range []string{"overview", "facilities", "plants", "genetics", "lineage", "plant_history", "environment", "equipment", "cultivation", "harvests", "inventory", "advice", "notifications", "administration"} {
 		query, err := sectionQuery(section)
 		if err != nil || !strings.Contains(query, "tenant_id=$1::uuid") ||
 			!(strings.Contains(query, "LIMIT 100") || (section == "facilities" || section == "administration") && strings.Contains(query, "LIMIT 501")) || !strings.Contains(query, "ORDER BY") {

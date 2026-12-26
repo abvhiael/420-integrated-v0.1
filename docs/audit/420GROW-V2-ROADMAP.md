@@ -28,3 +28,5 @@
 ## Pre-testnet remediation reconciliation
 
 See [GROW-R01–R18 programme](420GROW-PRE-TESTNET-ROADMAP.md) and [acceptance register](420GROW-ACCEPTANCE-REGISTER.json). GROW-R01 is in progress; this preserves historical V2-15 qualification and does not close V2-16.
+
+GROW-R01 exact inventory qualification passed at `ad53ed493e5d5d59277df166822eaebeb26ea1ee`; integration is pending. See [pre-testnet remediation programme](420GROW-PRE-TESTNET-ROADMAP.md). V2-16 remains blocked.

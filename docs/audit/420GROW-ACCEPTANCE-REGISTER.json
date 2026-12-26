@@ -9,7 +9,8 @@
     {
       "id": "GROW-R01",
       "title": "Canonical inventory and exact-source reconciliation",
-      "status": "IN_PROGRESS"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PASS_INTEGRATION_PENDING"
     },
     {
       "id": "GROW-R02",
@@ -276,11 +277,11 @@
   "r01_acceptance": {
     "source_inventory": "PASS_COMPLETE_GROW_SUBTREE",
     "baseline_sha": "PASS_RECONCILED_MAIN_REF_97_GROW_AND_112_SHARED_BLOBS_IDENTICAL",
-    "forward_import_inventory": "SOURCE_INSPECTED_NONSTDLIB",
-    "reverse_closure": "PARTIAL_SHARED_REVERSE_INDEXED_RESULTS_VERIFIED_AGAINST_TREE_AST_SCANNER_IMPLEMENTED_FIXTURE_PASS_FULL_SCAN_NOT_RUN",
+    "forward_import_inventory": "PASS_AST_GRAPH_RECONCILED_NO_MANUAL_GRAPH_DIFFERENCES",
+    "reverse_closure": "PASS_EXACT_BASELINE_AST_ALL_TRACKED_GO_ACCOUNTED_FOR",
     "historical_disposition": "FINAL_DISPOSITION_RETAIN_HISTORICAL_PASS_NO_INDEPENDENT_RECEIPTS_NO_CURRENT_QUALIFICATION_CREDIT",
     "approved_scope": "R01_ONLY",
-    "ci_restrictions": "GROW_SCOPE_CORRECTIONS_IMPLEMENTED_PENDING_FOCUSED_VALIDATION_PR_SCOPE_STILL_OPEN",
+    "ci_restrictions": "PASS_GROW_SCOPE_PATH_PARITY_EXACT_CHECKOUT_ISOLATED_PUSH; PR_WIDE_SCOPE_AND_REQUIRED_CHECKS_PENDING",
     "release_qualification": "NOT_ESTABLISHED",
     "local_inventory_verifier": "PASS_SYNTHETIC_GIT_FIXTURE_EXACT_BLOB_BYTES",
     "ci_observation": "FIRST_INVENTORY_COMMIT_ZERO_ACTIONS_RUNS_FIVE_CLOUDFLARE_CHECKS_SKIPPED",
@@ -290,6 +291,35 @@
       "archive_path": "qualification/4027380555b06d8d3212514247cc3b871a444e4f/grow-r01-partial",
       "manifest_entries_verified": 2,
       "all_three_archive_files_byte_matched": true
+    },
+    "documentation_and_register": "PASS_EXACT_BASELINE_AND_CANONICAL_CORRESPONDENCE",
+    "evidence": "PASS_11_AST_SCOPE_FILES_AND_6_RECEIPT_FILES_INDEPENDENTLY_VERIFIED",
+    "qualification": {
+      "Q01": "PASS",
+      "Q02": "PASS",
+      "Q03": "COMPLETE_HISTORICAL_ONLY",
+      "Q04": "PASS",
+      "Q05": "PASS_GROW_SCOPE_PR_INTEGRATION_RESTRICTIONS_PENDING",
+      "Q06": "PASS",
+      "qualified_source": "ad53ed493e5d5d59277df166822eaebeb26ea1ee",
+      "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
+      "run_id": 51983811933,
+      "run_result": "SUCCESS",
+      "inventory_job": 160726156585,
+      "archive_job": 160726867974,
+      "artifact_id": 17925583248,
+      "artifact_sha256": "6e1d3df5ef91123dec8df095ca80d0238d476965488ba6ede33bc162192605dd",
+      "archive_commit": "d2390defe1449027a768a26887b6fa72be4554e7",
+      "archive_path": "qualification/ad53ed493e5d5d59277df166822eaebeb26ea1ee/grow-r01-exact",
+      "archive_manifest_sha256": "cee773651f2280ac938306b981a1e344ddc69f01d8c9d6231bc4b8f9aab97f94",
+      "archive_entries_verified": 11,
+      "receipt_archive_commit": "ae5b09d442d5f1e459b3b6bdc977a37e2f75a3b3",
+      "receipt_archive_path": "qualification/ad53ed493e5d5d59277df166822eaebeb26ea1ee/grow-r01-receipts",
+      "receipt_manifest_sha256": "bfc92a4ea0e9c7a8999490ec766fb3f9dbb49b8e973167ebe297fa523610699f",
+      "receipt_entries_verified": 6,
+      "scope": "GROW-R01 inventory, exact-baseline AST, canonical-record and Grow-specific CI scope; no application, database, browser or contract qualification",
+      "historical_credit": "No current-source credit for six unavailable original historical receipts",
+      "integration": "PENDING_PR_SCOPE_AND_REQUIRED_CHECKS"
     }
   },
   "initial_baseline": "df33444f6755b32fc1f38735eba42f1a20a0f787"

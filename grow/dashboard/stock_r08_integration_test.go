@@ -209,7 +209,7 @@ FROM grow_private.inventory_lots_v2 l WHERE l.tenant_id=$1 AND l.lot_id=$2`, ten
 	}
 	post(tech, "inventory", stockExport, 403)
 	planID := plant("FLOWERING")
-	plan := map[string]any{"operation": "plan", "facilityId": facilityA, "zoneId": zoneA, "sourceId": planID, "from": now.Add(time.Hour).Format(time.RFC3339Nano), "to": now.Add(24*time.Hour).Format(time.RFC3339Nano)}
+	plan := map[string]any{"operation": "plan", "facilityId": facilityA, "zoneId": zoneA, "sourceId": planID, "from": now.Add(time.Hour).Format(time.RFC3339Nano), "to": now.Add(24 * time.Hour).Format(time.RFC3339Nano)}
 	post(tech, "harvests", plan, 204)
 	query.Set("kind", "calendar")
 	query.Set("to", now.Add(48*time.Hour).Format(time.RFC3339Nano))

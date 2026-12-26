@@ -1,0 +1,93 @@
+name: HSM-R15 corrective Commerce and browser qualification
+on:
+  push:
+    branches: ['implementation/hsm-r15-unified-qualification']
+    paths: ['.github/workflows/hsm-r15-node-corrective.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  corrective:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Retrieve already successful Foundry qualification evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: hsm-r15-unified-503d2156640ea90e105f97185c99a891fd527e58
+          run-id: 51885028674
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: artifacts/hsm-r15-prior
+      - name: Preserve successful contract evidence and disclose prior authority harness defect
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/hsm-r15
+          cp artifacts/hsm-r15-prior/contract-replacement.log artifacts/hsm-r15/
+          cp artifacts/hsm-r15-prior/sol-*.log artifacts/hsm-r15/
+          cp artifacts/hsm-r15-prior/abi-replacement.log artifacts/hsm-r15/
+          cp artifacts/hsm-r15-prior/node-commerce_test_arbitration-adapter.test.mjs.log artifacts/hsm-r15/
+          cp artifacts/hsm-r15-prior/node-commerce_test_authority.test.mjs.log artifacts/hsm-r15/prior-authority-harness-failure.log
+          cp artifacts/hsm-r15-prior/node-replacement.log artifacts/hsm-r15/prior-node-replacement.log
+          python3 -m py_compile scripts/commerce/qualify-hsm-r15-evidence.py
+          python3 scripts/commerce/qualify-hsm-r15-evidence.py plan 2>&1 | tee artifacts/hsm-r15/evidence-plan.log
+      - name: Install locked dependencies and build consumed SDK and Indexer packages
+        run: |
+          set -euo pipefail
+          for p in commerce commerce/web packages/420-sdk 420-indexer; do npm ci --prefix "$p" --ignore-scripts --no-audit; done
+          npm run build --prefix packages/420-sdk
+          npm run build --prefix 420-indexer
+          sha256sum commerce/package-lock.json commerce/web/package-lock.json packages/420-sdk/package-lock.json 420-indexer/package-lock.json > artifacts/hsm-r15/lockfiles.sha256
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Compile only the canonical service ABI closure required by authority tests
+        run: |
+          set -euo pipefail
+          python3 scripts/commerce/build-hsm-r15-service-abi.py 2>&1 | tee artifacts/hsm-r15/service-abi-build.log
+      - name: Execute selected Commerce service, SDK, Indexer and capacity replacement assertions
+        run: |
+          set -euo pipefail
+          export COMMERCE_ARTIFACT_DIR="$GITHUB_WORKSPACE/artifacts/hsm-r15/service-abi-out"
+          python3 scripts/commerce/qualify-hsm-r15-evidence.py nodes 2>&1 | tee artifacts/hsm-r15/node-replacement.log
+      - name: Actual authenticated Pages proxy and Chromium customer/merchant workflows
+        run: |
+          set -euo pipefail
+          cd commerce/web
+          npx playwright install --with-deps chromium
+          export HSM_R15_PROXY=1
+          for f in browser.mjs browser-r08.mjs browser-r09.mjs; do
+            node "test/$f" 2>&1 | tee "../../artifacts/hsm-r15/${f%.mjs}.log"
+          done
+      - name: HSM-AUD-015 COM-T16 pinned redacted source secret scan and dependency audits
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir commerce --redact --report-format json --report-path artifacts/hsm-r15/secrets.json
+          npm audit --prefix commerce --audit-level=moderate --json > artifacts/hsm-r15/dependencies-commerce.json
+          npm audit --prefix commerce/web --audit-level=moderate --json > artifacts/hsm-r15/dependencies-commerce-web.json
+          npm audit --prefix packages/420-sdk --audit-level=moderate --json > artifacts/hsm-r15/dependencies-sdk.json
+          npm audit --prefix 420-indexer --omit=dev --audit-level=moderate --json > artifacts/hsm-r15/dependencies-indexer.json
+      - name: Verify exact application source identity and unchanged lockfiles
+        run: |
+          set -euo pipefail
+          git diff --exit-code 503d2156640ea90e105f97185c99a891fd527e58 HEAD -- contracts commerce packages/420-sdk 420-indexer
+          sha256sum -c artifacts/hsm-r15/lockfiles.sha256
+          node --check commerce/deploy/validate-web-manifest.mjs
+          node --check commerce/deploy/verify-manifest-pair.mjs
+          node --check commerce/web/test/r15-proxy-fixture.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hsm-r15-node-corrective-${{ github.sha }}
+          path: artifacts/hsm-r15
+          if-no-files-found: error

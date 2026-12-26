@@ -1,0 +1,13 @@
+{
+  "source": "8009b780e12ce5071dd3c20dbe484ab37412ffdd",
+  "run": 51978928820,
+  "job": 160710670231,
+  "catalogueTests": 3,
+  "passed": 3,
+  "failed": 0,
+  "runtimeAssets": 97,
+  "publication": "failed: missing compiled SDK",
+  "browser": "not executed",
+  "evidence": "original-catalogue-build.log",
+  "logScope": "verbatim original catalogue and build step excerpt"
+}

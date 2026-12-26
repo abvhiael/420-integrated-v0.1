@@ -1,0 +1,73 @@
+name: HSM-UX01 evidence-only archival
+on:
+  push:
+    branches: ['implementation/hsm-ux01-showcase']
+    paths: ['.github/workflows/hsm-ux01-archive.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: hsm-ux01-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Archive exact sealed qualification without application tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code f09f301a6be5cea5534c3ff735cec2bfbc8b419b HEAD -- commerce/web packages/420-sdk
+          out=commerce/web/showcase/qualification/final
+          mkdir -p "$out"
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/17925416079/zip > "$out/run-51981557765.zip"
+          echo '90f7c477a19a60a73d33577944cdb8206342e661237c7cd86e43e27cbfa10c50  '"$out/run-51981557765.zip" | sha256sum -c -
+          python3 - "$out" <<'PY'
+          import hashlib,json,pathlib,sys,zipfile
+          out=pathlib.Path(sys.argv[1])
+          with zipfile.ZipFile(out/'run-51981557765.zip') as z:
+              assert z.testzip() is None
+              paths=z.namelist()
+              assert len(paths)==len(set(paths))==23
+              for p in paths:
+                  assert not pathlib.PurePosixPath(p).is_absolute() and '..' not in pathlib.PurePosixPath(p).parts
+              assert z.read('SOURCE-SHA').decode().strip()=='f09f301a6be5cea5534c3ff735cec2bfbc8b419b'
+              rows=z.read('SHA256SUMS').decode().splitlines()
+              assert len(rows)==22
+              for row in rows:
+                  digest,p=row.split(maxsplit=1);p=p.removeprefix('./')
+                  assert hashlib.sha256(z.read(p)).hexdigest()==digest,p
+              z.extractall(out/'members')
+          data={'status':'qualified_pending_publication','qualifiedSource':'f09f301a6be5cea5534c3ff735cec2bfbc8b419b','run':51981557765,'artifact':17925416079,'zipSha256':'90f7c477a19a60a73d33577944cdb8206342e661237c7cd86e43e27cbfa10c50','memberChecksums':22,'catalogueTests':3,'viewports':3,'viewportScenarios':30,'runtimeAssets':97,'networkIsolation':'PASS'}
+          (out/'QUALIFICATION.json').write_text(json.dumps(data,indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$out"
+          git commit -m 'HSM-UX01: permanently archive qualified showcase evidence'
+          git push origin HEAD:refs/heads/implementation/hsm-ux01-showcase
+      - name: Independently read back committed archive and verify all 22 checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/implementation/hsm-ux01-showcase
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          tmp="$(mktemp -d)"
+          git archive FETCH_HEAD commerce/web/showcase/qualification/final | tar -xf - -C "$tmp"
+          cd "$tmp/commerce/web/showcase/qualification/final"
+          echo '90f7c477a19a60a73d33577944cdb8206342e661237c7cd86e43e27cbfa10c50  run-51981557765.zip' | sha256sum -c -
+          (cd members && sha256sum -c SHA256SUMS && test "$(wc -l < SHA256SUMS)" -eq 22)
+          python3 - <<'PY'
+          import pathlib,zipfile
+          with zipfile.ZipFile('run-51981557765.zip') as z:
+              assert all(z.read(p)==(pathlib.Path('members')/p).read_bytes() for p in z.namelist())
+          print('Independent repository readback: exact ZIP and all 22 evidence checksums PASS')
+          PY

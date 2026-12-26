@@ -1,0 +1,113 @@
+diff grow/dashboard/actions.go.orig grow/dashboard/actions.go
+--- grow/dashboard/actions.go.orig
++++ grow/dashboard/actions.go
+@@ -20,30 +20,30 @@
+ )
+ 
+ type ActionInput struct {
+-	Operation    string  `json:"operation"`
+-	FacilityID   string  `json:"facilityId"`
+-	ZoneID       string  `json:"zoneId"`
+-	ParentID     string  `json:"parentId"`
+-	ID           string  `json:"id"`
+-	SourceID     string  `json:"sourceId"`
+-	Label        string  `json:"label"`
+-	Kind         string  `json:"kind"`
+-	State        string  `json:"state"`
+-	Metric       string  `json:"metric"`
+-	Unit         string  `json:"unit"`
+-	Amount       float64 `json:"amount"`
+-	Reason       string  `json:"reason"`
+-	Revision     int64   `json:"revision"`
+-	Jurisdiction string  `json:"jurisdiction"`
+-	RequestID    string  `json:"requestId"`
+-	SubjectID    string  `json:"subjectId"`
+-	Role         string  `json:"role"`
+-	CultivarID   string  `json:"cultivarId"`
+-	OccurredAt   string  `json:"occurredAt"`
+-	PublicKey    string  `json:"publicKey"`
+-	CalibratedAt string  `json:"calibratedAt"`
+-	CalibrationDueAt string `json:"calibrationDueAt"`
+-	IntervalSeconds int `json:"intervalSeconds"`
++	Operation        string  `json:"operation"`
++	FacilityID       string  `json:"facilityId"`
++	ZoneID           string  `json:"zoneId"`
++	ParentID         string  `json:"parentId"`
++	ID               string  `json:"id"`
++	SourceID         string  `json:"sourceId"`
++	Label            string  `json:"label"`
++	Kind             string  `json:"kind"`
++	State            string  `json:"state"`
++	Metric           string  `json:"metric"`
++	Unit             string  `json:"unit"`
++	Amount           float64 `json:"amount"`
++	Reason           string  `json:"reason"`
++	Revision         int64   `json:"revision"`
++	Jurisdiction     string  `json:"jurisdiction"`
++	RequestID        string  `json:"requestId"`
++	SubjectID        string  `json:"subjectId"`
++	Role             string  `json:"role"`
++	CultivarID       string  `json:"cultivarId"`
++	OccurredAt       string  `json:"occurredAt"`
++	PublicKey        string  `json:"publicKey"`
++	CalibratedAt     string  `json:"calibratedAt"`
++	CalibrationDueAt string  `json:"calibrationDueAt"`
++	IntervalSeconds  int     `json:"intervalSeconds"`
+ }
+ 
+ type SQLActions struct{ DB *sql.DB }
+diff grow/dashboard/observation_r07_integration_test.go.orig grow/dashboard/observation_r07_integration_test.go
+--- grow/dashboard/observation_r07_integration_test.go.orig
++++ grow/dashboard/observation_r07_integration_test.go
+@@ -230,7 +230,7 @@
+ 	read(owner, "equipment?deviceId="+equipmentID, 503)
+ 	third.Sequence++
+ 	third.ObservationID = requestID(t)
+-	third.MeasuredAt = time.Now().UTC().Truncate(time.Microsecond).Add(2*time.Microsecond).Format(time.RFC3339Nano)
++	third.MeasuredAt = time.Now().UTC().Truncate(time.Microsecond).Add(2 * time.Microsecond).Format(time.RFC3339Nano)
+ 	send(sign(third, priv), 403)
+ 	post(tech, map[string]any{"operation": "revoke", "id": sid}, 403)
+ 	post(owner, map[string]any{"operation": "revoke", "id": sid}, 204)
+diff grow/dashboard/projection.go.orig grow/dashboard/projection.go
+--- grow/dashboard/projection.go.orig
++++ grow/dashboard/projection.go
+@@ -9,8 +9,8 @@
+ 
+ 	"github.com/420integrated/420-integrated/grow/cultivation"
+ 	"github.com/420integrated/420-integrated/grow/equipment"
+-	"github.com/420integrated/420-integrated/grow/telemetry"
+ 	"github.com/420integrated/420-integrated/grow/security"
++	"github.com/420integrated/420-integrated/grow/telemetry"
+ )
+ 
+ // SQLReader is an app-private read projection. Database permissions must be the
+@@ -148,7 +148,7 @@
+ 		svc := equipment.Service{Store: equipment.SQLStore{DB: s.DB}, Adapter: equipment.ObservationAdapter{DB: s.DB}}
+ 		o, err := svc.Monitor(r.Context(), equipment.Scope{TenantID: session.TenantID,
+ 			Principal: security.Principal{SubjectID: session.SubjectID, Authenticated: true},
+-			Grant: security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}}, q.Get("deviceId"))
++			Grant:     security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}}, q.Get("deviceId"))
+ 		if err != nil {
+ 			return nil, err
+ 		}
+@@ -171,7 +171,7 @@
+ 			return nil, err
+ 		}
+ 		records, err := telemetry.New(telemetry.SQLStore{DB: s.DB}).History(r.Context(), telemetry.Scope{TenantID: session.TenantID,
+-			Principal: security.Principal{SubjectID: session.SubjectID, Authenticated: true},
++			Principal:  security.Principal{SubjectID: session.SubjectID, Authenticated: true},
+ 			Membership: security.Grant{SubjectID: session.SubjectID, TenantID: session.TenantID, FacilityID: facility, ZoneID: zone, State: security.Active, Role: security.Role(role)}},
+ 			q.Get("facilityId"), q.Get("zoneId"), q.Get("kind"), from, to, 500)
+ 		if err != nil {
+diff grow/telemetry/device_test.go.orig grow/telemetry/device_test.go
+--- grow/telemetry/device_test.go.orig
++++ grow/telemetry/device_test.go
+@@ -14,7 +14,7 @@
+ )
+ 
+ type signedFixture struct {
+-	key ed25519.PublicKey
++	key   ed25519.PublicKey
+ 	calls int
+ }
+ 

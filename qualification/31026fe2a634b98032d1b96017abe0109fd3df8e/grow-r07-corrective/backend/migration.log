@@ -1,0 +1,10 @@
+PASS: ordered eighteen-migration manifest
+PASS: real R06 prefix
+PASS: failed migration leaves exact prefix
+PASS: failed migration preserves R06 attestation
+PASS: upgraded attestation matches catalog
+PASS: existing tenant survives upgrade
+PASS: historical observations survive without fabricated credentials
+PASS: existing equipment preserved
+PASS: new sensor registry forced RLS
+PASS: exact replay verifies eighteen checksums

@@ -1,0 +1,8 @@
+{"Time":"2026-12-26T23:05:07.112692028Z","Action":"start","Package":"github.com/420integrated/420-integrated/grow/dashboard"}
+{"Time":"2026-12-26T23:05:07.126224637Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR07AuthenticatedObservations"}
+{"Time":"2026-12-26T23:05:07.126250947Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR07AuthenticatedObservations","Output":"=== RUN   TestR07AuthenticatedObservations\n"}
+{"Time":"2026-12-26T23:05:07.593849816Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR07AuthenticatedObservations","Output":"--- PASS: TestR07AuthenticatedObservations (0.47s)\n"}
+{"Time":"2026-12-26T23:05:07.593885433Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR07AuthenticatedObservations","Elapsed":0.47}
+{"Time":"2026-12-26T23:05:07.593898297Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"PASS\n"}
+{"Time":"2026-12-26T23:05:08.597646489Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"ok  \tgithub.com/420integrated/420-integrated/grow/dashboard\t1.485s\n"}
+{"Time":"2026-12-26T23:05:08.597679851Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Elapsed":1.4849999999999999}

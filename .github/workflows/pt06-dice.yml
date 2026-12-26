@@ -1,0 +1,138 @@
+name: PT-06 Potopoly physical dice qualification
+on:
+  push:
+    branches: [implementation/pt-06-dice]
+    paths: ['.github/workflows/pt06-dice.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt06-dice
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /bong-goggles/web/core/
+            /bong-goggles/web/assets/games/potopoly/
+            /bong-goggles/web/package.json
+            /bong-goggles/web/scripts/qualify-pt06-browser.mjs
+            /bong-goggles/web/scripts/qualify-web.mjs
+            /bong-goggles/web/test/potopoly-dice.test.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source and preserve qualified engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt06"
+          git rev-parse HEAD > "$RUNNER_TEMP/pt06/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --name-only HEAD^ HEAD | tee "$RUNNER_TEMP/pt06/SCOPE.txt"
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" = 8
+          for f in potopoly-engine.js potopoly-rules.json potopoly-cards.json potopoly-art.js; do
+            git diff --exit-code HEAD^ HEAD -- "bong-goggles/web/core/$f"
+          done
+          node --check bong-goggles/web/core/potopoly-dice.js
+          node --check bong-goggles/web/core/potopoly-table.js
+          node --check bong-goggles/web/scripts/qualify-pt06-browser.mjs
+          sha256sum bong-goggles/web/core/potopoly-{dice.js,table.js,table.css,table.html,engine.js,rules.json,cards.json} bong-goggles/web/test/potopoly-dice.test.js bong-goggles/web/scripts/{qualify-pt06-browser.mjs,qualify-web.mjs} > "$RUNNER_TEMP/pt06/SOURCE-CHECKSUMS"
+      - name: Qualify geometry and 3600 trajectories
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test bong-goggles/web/test/potopoly-dice.test.js | tee "$RUNNER_TEMP/pt06/trajectories.log"
+      - name: Install only Chromium tooling
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify responsive actual tabletop dice rendering
+        shell: bash
+        run: |
+          set -euo pipefail
+          PT06_EVIDENCE="$RUNNER_TEMP/pt06" node bong-goggles/web/scripts/qualify-pt06-browser.mjs | tee "$RUNNER_TEMP/pt06/browser.log"
+          sha256sum -c "$RUNNER_TEMP/pt06/SOURCE-CHECKSUMS"
+      - name: Seal evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/pt06"
+          cd "$RUNNER_TEMP/pt06"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: pt06-dice-${{ github.sha }}
+          path: ${{ runner.temp }}/pt06/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/pt06
+          sparse-checkout-cone-mode: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt06-dice-${{ github.sha }}
+          path: ${{ runner.temp }}/pt06-readback
+      - name: Permanently archive and verify original qualification evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-06-dice
+          src="$RUNNER_TEMP/pt06-readback"
+          dest="qualification/pt06/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-06 archive qualification run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt06-permanent"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt06-permanent"
+          (cd "$RUNNER_TEMP/pt06-permanent/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          printf 'PT-06 permanent readback: %s\n' "$archived"

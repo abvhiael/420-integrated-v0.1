@@ -22,6 +22,7 @@ jobs:
           sparse-checkout: |
             /.github/workflows/
             /scripts/grow-stock/
+            /scripts/grow-observation/
             /docs/audit/420GROW-ACCEPTANCE-REGISTER.json
           sparse-checkout-cone-mode: false
       - name: Verify exact source, retained qualification and scheduler-only integration
@@ -29,6 +30,12 @@ jobs:
         env:
           HEAD: ${{ github.event.pull_request.head.sha }}
           BASE: ${{ github.event.pull_request.base.sha }}
-        run: python3 scripts/grow-stock/verify-closeout.py
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$HEAD_REF" in
+            implementation/grow-r07-observation) python3 scripts/grow-observation/verify-closeout.py ;;
+            implementation/grow-r08-inventory) python3 scripts/grow-stock/verify-closeout.py ;;
+            *) exit 1 ;;
+          esac
 # PR-only scope and permanent evidence readback; no runtime suite repetition.
 # Activate exact-source pull-request scope; no application tests are repeated.

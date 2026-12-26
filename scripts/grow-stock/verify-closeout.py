@@ -77,11 +77,23 @@ def main():
             require(raw("show",head+":"+p)==raw("show",QUALIFIED+":"+p),"qualified executable changed: "+p)
     count=0
     for p in OWNERS:
-        expected,n=transform(raw("show",QUALIFIED+":"+p).decode())
+        prior=raw("show",QUALIFIED+":"+p).decode()
+        if p in OWNERS[:2]:
+            # Reuse the existing top-level scope slot to keep the large
+            # Resource definitions at their previously accepted depth.
+            old_gate="    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/grow-r07-observation'"
+            new_gate="    if: github.event_name == 'pull_request' && (github.head_ref == 'implementation/grow-r07-observation' || github.head_ref == 'implementation/grow-r08-inventory')"
+            require(old_gate in prior,"historical top-level gate missing")
+            expected=prior.replace("grow-r07-scope","grow-r08-scope").replace("420grow-r07-closeout-scope.yml","420grow-r08-closeout-scope.yml",1).replace(old_gate,new_gate,1)
+            restored=expected.replace(new_gate,old_gate,1).replace("420grow-r08-closeout-scope.yml","420grow-r07-closeout-scope.yml",1).replace("grow-r08-scope","grow-r07-scope")
+            require(restored==prior,"historical scheduler transformation not reversible")
+            n=len(re.findall(r"^  [\\w-]+:\\n",prior.split("\\njobs:\\n")[1],re.M))-1
+        else:
+            expected,n=transform(prior)
         require(raw("show",head+":"+p).decode()==expected,"scheduler-only transform mismatch: "+p)
         require(raw("show",base+":"+p)==raw("show",BASELINE+":"+p),"concurrent workflow changed: "+p)
         count+=n
-    require(count==141,"job count mismatch")
+    require(count==139,"job count mismatch")
     fixture="grow/dashboard/stock_r08_integration_test.go"
     browser="grow/web/test/stock-browser.mjs"
     require(changes(PRIOR,QUALIFIED)=={fixture,browser,".github/workflows/420grow-r08-corrective.yml"},"retained source mismatch")

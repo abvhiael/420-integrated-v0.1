@@ -690,7 +690,10 @@
         "initial_backend_failure": "one gofmt-only fixture discrepancy after functional success",
         "initial_browser_failure": "test accessed trace form during page refresh",
         "successful_application_suites_repeated": 0,
-        "unrelated_application_jobs_executed": 0
+        "unrelated_application_jobs_executed": 0,
+        "integration_initial_definition_failures": 2,
+        "integration_initial_successful_scope_checks": 6,
+        "integration_recovery": "Reuse existing top-level gate slot in two Resource workflows; unchanged prior job bodies and historical branch selection; no application jobs executed."
       }
     },
     {

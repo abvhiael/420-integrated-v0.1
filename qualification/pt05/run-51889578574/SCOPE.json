@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "paths": [
+    ".github/workflows/pt05-jackpot.yml",
+    "bong-goggles/web/core/potopoly-engine.js",
+    "bong-goggles/web/core/potopoly-rules.json",
+    "bong-goggles/web/test/potopoly-engine.test.js",
+    "docs/games/PT-05-JACKPOT.md",
+    "packages/potopoly/cards.go",
+    "packages/potopoly/engine.go",
+    "packages/potopoly/engine_test.go",
+    "packages/potopoly/jackpot.go",
+    "packages/potopoly/jackpot_test.go",
+    "packages/potopoly/rules.json",
+    "packages/potopoly/store.go"
+  ],
+  "denominations": [
+    500,
+    100,
+    25,
+    10,
+    5,
+    1
+  ],
+  "currencyBlobs": 6,
+  "rulesSHA256": "dd73a2b92e969a02a5c61a5c02c4d2b30040e57eadd7ded79da47e28ce4e945d",
+  "cardsSHA256": "22615610a472a94296eaf7d82450b382adc1625bccf8904c41ef83265a1e5123",
+  "identicalJSGoRules": true,
+  "priorBoardEconomyUnchanged": true,
+  "pt01PT02ArtworkShellRetained": true,
+  "pt04CardDefinitionsRetained": true,
+  "existingPublicationAllocationPreserved": true,
+  "fullFrontendBuildRerun": false
+}

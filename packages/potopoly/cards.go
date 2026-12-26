@@ -35,7 +35,7 @@ func shuffleDecks(seed uint32)[2][]int{
 }
 func resolvePayments(s *State){
  s.Phase="end";for len(s.Payments)>0{p:=s.Payments[0];s.Payments=s.Payments[1:];if !seat(s,p.From)||p.To>=0&&!seat(s,p.To){continue}
- if s.Players[p.From].Cash>=p.Amount{cash(s,p.From,p.Amount);credit(s,p.To,p.Amount)}else{s.Debt=Debt{Amount:p.Amount,From:p.From,To:p.To,Resume:"cards",Move:0};s.Phase="debt";return}}
+ d:=makeDebt(s,p.From,p.To,p.Amount,"cards",0,"");if s.Players[p.From].Cash>=p.Amount{settleTransfer(s,d,p.Amount,false)}else{s.Debt=d;s.Phase="debt";return}}
 }
 func drawCard(s *State){
  d:=1;if s.Deck=="good-karma"{d=0};must((s.Deck=="good-karma"||s.Deck=="high-risk")&&len(s.Decks[d])>0,"DECK")

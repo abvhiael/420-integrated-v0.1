@@ -1,0 +1,431 @@
+{
+  "phase": "PT-05",
+  "status": "PASS",
+  "base": "6a0027c34202d5c40d9e1caeb6984effdbd8d00a",
+  "qualifiedSource": "51f16b6143328c71d65204bcfd9c416790edf247",
+  "archiveCommit": "bf92008e2e21f3c932bf4dc4cc3305a2eb7dbef1",
+  "successfulRun": 51889578574,
+  "independentReadback": {
+    "archiveMembers": 11,
+    "archiveMatched": 11,
+    "sourceMembers": 13,
+    "sourceMatched": 13,
+    "method": "SHA-256 independently recomputed from repository bytes against sealed evidence manifests."
+  },
+  "accepted": 1971,
+  "rejected": 170,
+  "scenarios": 140,
+  "cards": 64,
+  "ledgerEntries": 146,
+  "contributions": 123,
+  "collections": 23,
+  "writeOffs": 5,
+  "completedMatches": [
+    {
+      "seats": 2,
+      "commands": 320
+    },
+    {
+      "seats": 4,
+      "commands": 573
+    },
+    {
+      "seats": 6,
+      "commands": 848
+    }
+  ],
+  "denominations": [
+    500,
+    100,
+    25,
+    10,
+    5,
+    1
+  ],
+  "durableConcurrentCAS": true,
+  "durableReplayAudit": true,
+  "rulesSHA256": "dd73a2b92e969a02a5c61a5c02c4d2b30040e57eadd7ded79da47e28ce4e945d",
+  "cardsSHA256": "22615610a472a94296eaf7d82450b382adc1625bccf8904c41ef83265a1e5123",
+  "retainedQualifiedPaths": [
+    ".github/workflows/pt05-jackpot.yml",
+    "bong-goggles/web/core/potopoly-engine.js",
+    "bong-goggles/web/core/potopoly-rules.json",
+    "bong-goggles/web/test/potopoly-engine.test.js",
+    "packages/potopoly/cards.go",
+    "packages/potopoly/engine.go",
+    "packages/potopoly/engine_test.go",
+    "packages/potopoly/jackpot.go",
+    "packages/potopoly/jackpot_test.go",
+    "packages/potopoly/rules.json",
+    "packages/potopoly/store.go"
+  ],
+  "preservedPriorObjects": 313,
+  "concurrentMainChangesPreserved": [
+    ".github/workflows/420appstore-audit.yml",
+    ".github/workflows/420attention-audit-7.yml",
+    ".github/workflows/420indexer.yml",
+    ".github/workflows/420search-audit.yml",
+    ".github/workflows/analytics-audit.yml",
+    ".github/workflows/bg-backgammon-qualification.yml",
+    ".github/workflows/commerce-security-readiness.yml",
+    ".github/workflows/devcomp-indexer-receipts.yml",
+    ".github/workflows/docs-pages.yml",
+    ".github/workflows/docs-qualify.yml",
+    ".github/workflows/explorer-exp-1-9.yml",
+    ".github/workflows/explorer-exp-2-1.yml",
+    ".github/workflows/hsm-r15-archive.yml",
+    ".github/workflows/hsm-r15-closeout-scope.yml",
+    ".github/workflows/hsm-r15-corrective.yml",
+    ".github/workflows/hsm-r15-indexer-dependency-fix.yml",
+    ".github/workflows/hsm-r15-inventory.yml",
+    ".github/workflows/hsm-r15-node-corrective.yml",
+    ".github/workflows/hsm-r15-qualification.yml",
+    ".github/workflows/resource-8a2-indexer.yml",
+    ".github/workflows/resource-8a8-capacity-manifest.yml",
+    ".github/workflows/resource-protocol-audit.yml",
+    "420-indexer/package-lock.json",
+    "bong-goggles/web/assets/games/canasta/a",
+    "bong-goggles/web/assets/games/canasta/canasta-logo.png",
+    "bong-goggles/web/assets/games/canasta/canasta-wallpaper.png",
+    "commerce/deploy/README.md",
+    "commerce/deploy/validate-web-manifest.mjs",
+    "commerce/deploy/verify-manifest-pair.mjs",
+    "commerce/qualification/hsm-r15-ci-impact.py",
+    "commerce/test/builder.test.mjs",
+    "commerce/test/hsm-r05-refund.test.mjs",
+    "commerce/test/hsm-r15-capacity.test.mjs",
+    "commerce/test/hsm-r15-manifest.test.mjs",
+    "commerce/web/test/browser-r08.mjs",
+    "commerce/web/test/browser-r09.mjs",
+    "commerce/web/test/browser.mjs",
+    "commerce/web/test/r15-proxy-fixture.mjs",
+    "docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md",
+    "docs/commerce/HSM-ACCEPTANCE.json",
+    "docs/commerce/HSM-R15-QUALIFICATION.md",
+    "qualification/hsm-r15/01-original/artifacts.json",
+    "qualification/hsm-r15/01-original/job.log",
+    "qualification/hsm-r15/01-original/jobs.json",
+    "qualification/hsm-r15/01-original/member-sha256.json",
+    "qualification/hsm-r15/01-original/original.zip",
+    "qualification/hsm-r15/01-original/run.json",
+    "qualification/hsm-r15/02-legacy-correction/artifacts.json",
+    "qualification/hsm-r15/02-legacy-correction/job.log",
+    "qualification/hsm-r15/02-legacy-correction/jobs.json",
+    "qualification/hsm-r15/02-legacy-correction/member-sha256.json",
+    "qualification/hsm-r15/02-legacy-correction/original.zip",
+    "qualification/hsm-r15/02-legacy-correction/run.json",
+    "qualification/hsm-r15/03-inventory/artifacts.json",
+    "qualification/hsm-r15/03-inventory/job.log",
+    "qualification/hsm-r15/03-inventory/jobs.json",
+    "qualification/hsm-r15/03-inventory/member-sha256.json",
+    "qualification/hsm-r15/03-inventory/original.zip",
+    "qualification/hsm-r15/03-inventory/run.json",
+    "qualification/hsm-r15/04-fuzz-matcher/artifacts.json",
+    "qualification/hsm-r15/04-fuzz-matcher/job.log",
+    "qualification/hsm-r15/04-fuzz-matcher/jobs.json",
+    "qualification/hsm-r15/04-fuzz-matcher/member-sha256.json",
+    "qualification/hsm-r15/04-fuzz-matcher/original.zip",
+    "qualification/hsm-r15/04-fuzz-matcher/run.json",
+    "qualification/hsm-r15/05-foundry/artifacts.json",
+    "qualification/hsm-r15/05-foundry/job.log",
+    "qualification/hsm-r15/05-foundry/jobs.json",
+    "qualification/hsm-r15/05-foundry/member-sha256.json",
+    "qualification/hsm-r15/05-foundry/original.zip",
+    "qualification/hsm-r15/05-foundry/run.json",
+    "qualification/hsm-r15/06-abi-parser/artifacts.json",
+    "qualification/hsm-r15/06-abi-parser/job.log",
+    "qualification/hsm-r15/06-abi-parser/jobs.json",
+    "qualification/hsm-r15/06-abi-parser/member-sha256.json",
+    "qualification/hsm-r15/06-abi-parser/original.zip",
+    "qualification/hsm-r15/06-abi-parser/run.json",
+    "qualification/hsm-r15/07-abi-import/artifacts.json",
+    "qualification/hsm-r15/07-abi-import/job.log",
+    "qualification/hsm-r15/07-abi-import/jobs.json",
+    "qualification/hsm-r15/07-abi-import/member-sha256.json",
+    "qualification/hsm-r15/07-abi-import/original.zip",
+    "qualification/hsm-r15/07-abi-import/run.json",
+    "qualification/hsm-r15/08-builder/artifacts.json",
+    "qualification/hsm-r15/08-builder/job.log",
+    "qualification/hsm-r15/08-builder/jobs.json",
+    "qualification/hsm-r15/08-builder/member-sha256.json",
+    "qualification/hsm-r15/08-builder/original.zip",
+    "qualification/hsm-r15/08-builder/run.json",
+    "qualification/hsm-r15/09-copy-failure/artifacts.json",
+    "qualification/hsm-r15/09-copy-failure/job.log",
+    "qualification/hsm-r15/09-copy-failure/jobs.json",
+    "qualification/hsm-r15/09-copy-failure/member-sha256.json",
+    "qualification/hsm-r15/09-copy-failure/run.json",
+    "qualification/hsm-r15/10-refund/artifacts.json",
+    "qualification/hsm-r15/10-refund/job.log",
+    "qualification/hsm-r15/10-refund/jobs.json",
+    "qualification/hsm-r15/10-refund/member-sha256.json",
+    "qualification/hsm-r15/10-refund/original.zip",
+    "qualification/hsm-r15/10-refund/run.json",
+    "qualification/hsm-r15/11-node-browser/artifacts.json",
+    "qualification/hsm-r15/11-node-browser/job.log",
+    "qualification/hsm-r15/11-node-browser/jobs.json",
+    "qualification/hsm-r15/11-node-browser/member-sha256.json",
+    "qualification/hsm-r15/11-node-browser/original.zip",
+    "qualification/hsm-r15/11-node-browser/run.json",
+    "qualification/hsm-r15/12-indexer-remediation/artifacts.json",
+    "qualification/hsm-r15/12-indexer-remediation/job.log",
+    "qualification/hsm-r15/12-indexer-remediation/jobs.json",
+    "qualification/hsm-r15/12-indexer-remediation/member-sha256.json",
+    "qualification/hsm-r15/12-indexer-remediation/original.zip",
+    "qualification/hsm-r15/12-indexer-remediation/run.json",
+    "qualification/hsm-r15/CI-ACCOUNTABILITY.json",
+    "qualification/hsm-r15/FINAL-RECONCILIATION.json",
+    "qualification/hsm-r15/HSM-AUD-015.json",
+    "qualification/hsm-r15/SHA256SUMS",
+    "qualification/hsm-r15/ci-impact.json",
+    "scripts/commerce/archive-hsm-r15.py",
+    "scripts/commerce/build-hsm-r15-service-abi.py",
+    "scripts/commerce/hsm-r15-archive-spec.json",
+    "scripts/commerce/hsm-r15-scope-owners.json",
+    "scripts/commerce/qualify-hsm-r15-evidence.py",
+    "scripts/commerce/verify-hsm-r15-archive.py",
+    "scripts/commerce/verify-hsm-r15-closeout.py",
+    "scripts/qualification-policy/test_trigger_isolation.py",
+    "scripts/qualification-policy/verify-trigger-isolation.py"
+  ],
+  "archivePaths": 12,
+  "policy": "One-time exact-source integration after archive completion, unchanged qualified blobs, independent archive and source SHA-256 verification and confirmed main/head. No required check bypass, no global workflow disabling, no repeat build or unrelated qualifications. No live deployment claimed.",
+  "changes": [
+    {
+      "path": ".github/workflows/pt05-jackpot.yml",
+      "before": null,
+      "after": [
+        "100644",
+        "990d54e8a706bcd5dcc974d6c13ec5ae4194135c"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-engine.js",
+      "before": [
+        "100644",
+        "1f8483e94ca259f6820ce11db1b8782c41aba7f4"
+      ],
+      "after": [
+        "100644",
+        "4e50d89c3c0c10aa3b2a8e70f0a6c12ae52870ae"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-rules.json",
+      "before": [
+        "100644",
+        "86ab12d9df3914b2e1b4286f2619e5ddb49b012b"
+      ],
+      "after": [
+        "100644",
+        "1c27f211bfc229907a9e191c5855a8986d7e259c"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/test/potopoly-engine.test.js",
+      "before": [
+        "100644",
+        "acf56875600463be4e7c5f9a3060a4123c75f2e5"
+      ],
+      "after": [
+        "100644",
+        "fd94660c16975d49ec1a2a9b765ee5889cd3b724"
+      ]
+    },
+    {
+      "path": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "before": [
+        "100644",
+        "4162ca25cd0ffc2821391056e444fe24f1dc196d"
+      ],
+      "after": [
+        "100644",
+        "952c478dc7165e208564c6928ac3dc0ff828ec82"
+      ]
+    },
+    {
+      "path": "docs/BONG-GOGGLES-ROADMAP.md",
+      "before": [
+        "100644",
+        "19651af2edd9781f4016fcb9b292083aef9a3ee5"
+      ],
+      "after": [
+        "100644",
+        "49f216c60972112b0a8154bdbd6e70db3e9d244d"
+      ]
+    },
+    {
+      "path": "docs/games/PT-05-JACKPOT.md",
+      "before": null,
+      "after": [
+        "100644",
+        "b2f54d67a3e408fdb28c026a7a30d51638d3ed03"
+      ]
+    },
+    {
+      "path": "packages/potopoly/cards.go",
+      "before": [
+        "100644",
+        "5ed4ac33d1a18cce5b3e2115cb402b1cc54d6216"
+      ],
+      "after": [
+        "100644",
+        "d623c8fee0237aa63f525116d2e490757251ae18"
+      ]
+    },
+    {
+      "path": "packages/potopoly/engine.go",
+      "before": [
+        "100644",
+        "83381b3b8a0f8350a848eb04eb9bd595f9fd3eac"
+      ],
+      "after": [
+        "100644",
+        "7691ae74cc06d10bcda82c09c7821506883b2c83"
+      ]
+    },
+    {
+      "path": "packages/potopoly/engine_test.go",
+      "before": [
+        "100644",
+        "6ee4a8943ef727a56623371b326b7dcf2061c7d9"
+      ],
+      "after": [
+        "100644",
+        "ff1ed4644811dd7a4f84a068be1727ced92e5679"
+      ]
+    },
+    {
+      "path": "packages/potopoly/jackpot.go",
+      "before": null,
+      "after": [
+        "100644",
+        "fc2779c123ede2e3fac91113dc52e788542c16e0"
+      ]
+    },
+    {
+      "path": "packages/potopoly/jackpot_test.go",
+      "before": null,
+      "after": [
+        "100644",
+        "4745a493b697cba6b335e60801a4d49950428b4f"
+      ]
+    },
+    {
+      "path": "packages/potopoly/rules.json",
+      "before": [
+        "100644",
+        "86ab12d9df3914b2e1b4286f2619e5ddb49b012b"
+      ],
+      "after": [
+        "100644",
+        "1c27f211bfc229907a9e191c5855a8986d7e259c"
+      ]
+    },
+    {
+      "path": "packages/potopoly/store.go",
+      "before": null,
+      "after": [
+        "100644",
+        "c780f22606e7b160d31f8b76b9bac4eef16e715c"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/GO.json",
+      "before": null,
+      "after": [
+        "100644",
+        "36f2938b20a0b31c1f5fa5b8075a5dbea54e8ea4"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/JS.json",
+      "before": null,
+      "after": [
+        "100644",
+        "cc710d1752af448afcfbeb67eff6a96f1c85e35b"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/PARITY.json",
+      "before": null,
+      "after": [
+        "100644",
+        "4fb2f1900fbedbfaf42778da4be6482eaf2d4417"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/RECEIPT.json",
+      "before": null,
+      "after": [
+        "100644",
+        "e08ae3cfcc3bc95dd7faa1bbd1b96e1061e3552f"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/RUN-ID",
+      "before": null,
+      "after": [
+        "100644",
+        "8c54e8f317ab9a9c2b0b42470ae9cd2d28492699"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/SCOPE.json",
+      "before": null,
+      "after": [
+        "100644",
+        "a0e79aed7a5038581d69eeb81758efeab675c002"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/SHA256SUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "932a71158bd484a9d06e26881dff41981da04689"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/SOURCE-CHECKSUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "6f54106b2b4fa742500b9a1128501c276e0bced7"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/SOURCE-SHA",
+      "before": null,
+      "after": [
+        "100644",
+        "8d7ddf1a016c3067b37b8840426ea349e586ab63"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/go.log",
+      "before": null,
+      "after": [
+        "100644",
+        "f8bfc76235d7c93d6cb1931548476d0d218a425d"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/javascript.log",
+      "before": null,
+      "after": [
+        "100644",
+        "9f188f87aa086ab4767ee16fa0f83611f889eaca"
+      ]
+    },
+    {
+      "path": "qualification/pt05/run-51889578574/trace.jsonl",
+      "before": null,
+      "after": [
+        "100644",
+        "803ecdf23c62f28ad896692c1f065de2a6f06a56"
+      ]
+    }
+  ],
+  "previousPreparedCloseout": "efa3f8f10eb68b2a19280c19478799195c58a258"
+}

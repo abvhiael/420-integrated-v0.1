@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "accepted": 1971,
+  "rejected": 170,
+  "scenarios": 140,
+  "completedMatches": 3,
+  "cards": 64,
+  "ledgerEntries": 146,
+  "contributions": 123,
+  "collections": 23,
+  "writeOffs": 5,
+  "fullStateSHA256Parity": true,
+  "all64CardEffects": true,
+  "serializedStateRecoveryParity": true,
+  "ledgerAppendOnlyParity": true,
+  "durableConcurrentCAS": true,
+  "durableReplayAudit": true,
+  "completedSeatCounts": [
+    2,
+    4,
+    6
+  ]
+}

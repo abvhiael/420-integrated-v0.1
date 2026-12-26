@@ -21,31 +21,32 @@ type traceRow struct {
  Scenario string `json:"scenario"`
  Count int `json:"count"`
  Seed uint32 `json:"seed"`
+ MatchID string `json:"matchId"`
  Initial *State `json:"initial"`
  Digest string `json:"digest"`
  Command *Command `json:"command"`
  Error string `json:"error"`
 }
 func TestJSGoParity(t *testing.T){
- path:=os.Getenv("PT04_TRACE");if path==""{path=os.Getenv("PT03_TRACE")};if path==""{t.Fatal("PT04_TRACE must point to actual JS transition trace")}
+ path:=os.Getenv("PT05_TRACE");if path==""{t.Fatal("PT05_TRACE must point to actual JS transition trace")}
  f,e:=os.Open(path);if e!=nil{t.Fatal(e)};defer f.Close();sc:=bufio.NewScanner(f);sc.Buffer(make([]byte,65536),1024*1024)
- var s State;name:="";accepted,rejected,scenarios,completed:=0,0,0,0;cardCoverage:=map[int]bool{}
+ var s State;name:="";accepted,rejected,scenarios,completed:=0,0,0,0;cardCoverage:=map[int]bool{};entries,contributions,collections,writeOffs:=0,0,0,0
  for sc.Scan(){var r traceRow;if e:=json.Unmarshal(sc.Bytes(),&r);e!=nil{t.Fatal(e)}
-  if r.Scenario!=""{name=r.Scenario;scenarios++;if r.Seed==0{s,e=New(r.Count)}else{s,e=NewSeeded(r.Count,r.Seed)};if e!=nil{t.Fatal(e)};if r.Initial!=nil{s=*r.Initial};if e=Validate(s);e!=nil{t.Fatalf("%s invalid initial: %v",name,e)};if digestState(t,s)!=r.Digest{t.Fatalf("%s initial digest",name)};continue}
+  if r.Scenario!=""{name=r.Scenario;scenarios++;s,e=NewMatch(r.Count,r.Seed,r.MatchID);if e!=nil{t.Fatal(e)};if r.Initial!=nil{s=*r.Initial};if e=Validate(s);e!=nil{t.Fatalf("%s invalid initial: %v",name,e)};if digestState(t,s)!=r.Digest{t.Fatalf("%s initial digest",name)};continue}
   if r.Command==nil||name==""{t.Fatal("malformed trace")};before:=digestState(t,s);n,e:=Apply(s,*r.Command);if digestState(t,s)!=before{t.Fatal("Go input mutation")}
-  if r.Error!=""{rejected++;if e==nil||e.Error()!=r.Error||digestState(t,n)!=before{t.Fatalf("%s seq %d expected rejection %s got %v",name,s.Seq,r.Error,e)}}else{accepted++;if e!=nil{t.Fatalf("%s seq %d %s rejected: %v",name,s.Seq,r.Command.Kind,e)};if err:=Validate(n);err!=nil{t.Fatalf("%s seq %d invalid result: %v",name,n.Seq,err)};if n.Phase=="complete"&&s.Phase!="complete"&&len(name)>=6&&name[:6]=="match-"{completed++};s=n}
+  if r.Error!=""{rejected++;if e==nil||e.Error()!=r.Error||digestState(t,n)!=before{t.Fatalf("%s seq %d expected rejection %s got %v",name,s.Seq,r.Error,e)}}else{accepted++;if e!=nil{t.Fatalf("%s seq %d %s rejected: %v",name,s.Seq,r.Command.Kind,e)};if err:=Validate(n);err!=nil{t.Fatalf("%s seq %d invalid result: %v",name,n.Seq,err)};if len(n.Ledger)<len(s.Ledger){t.Fatal("ledger truncated")};for i,old:=range s.Ledger{if n.Ledger[i]!=old{t.Fatal("ledger modified")}};for _,entry:=range n.Ledger[len(s.Ledger):]{entries++;if entry.Reason=="chill"{collections++}else{contributions++};if entry.WriteOff>0{writeOffs++}};if n.Phase=="complete"&&s.Phase!="complete"&&len(name)>=6&&name[:6]=="match-"{completed++};s=n}
   if r.Error==""&&r.Command.Kind=="draw-card"&&len(name)>5&&name[:5]=="card-"{cardCoverage[n.LastCard]=true};raw,e:=json.Marshal(n);if e!=nil{t.Fatal(e)};restored,e:=Restore(raw);if e!=nil||digestState(t,restored)!=digestState(t,n){t.Fatalf("%s recovery mismatch %v",name,e)}
   if got:=digestState(t,n);got!=r.Digest{t.Fatalf("%s seq %d %s mismatch: got %s expected %s",name,n.Seq,r.Command.Kind,got,r.Digest)}
  }
- if e:=sc.Err();e!=nil{t.Fatal(e)};if accepted<100||rejected<10||scenarios<20||completed!=3||len(cardCoverage)!=64{t.Fatalf("insufficient parity %d %d %d %d",accepted,rejected,scenarios,completed)}
- summary:=map[string]any{"status":"PASS","accepted":accepted,"rejected":rejected,"scenarios":scenarios,"completedMatches":completed,"cards":len(cardCoverage)};t.Logf("%+v",summary)
- p:=os.Getenv("PT04_GO_SUMMARY");if p==""{p=os.Getenv("PT03_GO_SUMMARY")};if p!=""{b,_:=json.MarshalIndent(summary,"","  ");if e:=os.WriteFile(p,append(b,'\n'),0644);e!=nil{t.Fatal(e)}}
+ if e:=sc.Err();e!=nil{t.Fatal(e)};if accepted<100||rejected<10||scenarios<20||completed!=3||len(cardCoverage)!=64||contributions<20||collections<3||writeOffs<2{t.Fatalf("insufficient parity %d %d %d %d",accepted,rejected,scenarios,completed)}
+ summary:=map[string]any{"status":"PASS","accepted":accepted,"rejected":rejected,"scenarios":scenarios,"completedMatches":completed,"cards":len(cardCoverage),"ledgerEntries":entries,"contributions":contributions,"collections":collections,"writeOffs":writeOffs};t.Logf("%+v",summary)
+ p:=os.Getenv("PT05_GO_SUMMARY");if p!=""{b,_:=json.MarshalIndent(summary,"","  ");if e:=os.WriteFile(p,append(b,'\n'),0644);e!=nil{t.Fatal(e)}}
 }
 
 func TestCardRecoveryRejectsCorruptInventory(t *testing.T){
  s,e:=NewSeeded(2,123);if e!=nil{t.Fatal(e)}
  s.Decks[0][0]=s.Decks[0][1];raw,_:=json.Marshal(s);if _,e:=Restore(raw);e==nil{t.Fatal("accepted duplicated/missing card")}
- s,e=New(2);if e!=nil{t.Fatal(e)};s.Version=1;raw,_=json.Marshal(s);if _,e:=Restore(raw);e==nil{t.Fatal("accepted old snapshot")}
+ s,e=New(2);if e!=nil{t.Fatal(e)};s.Version=2;raw,_=json.Marshal(s);if _,e:=Restore(raw);e==nil{t.Fatal("accepted old snapshot")}
  s,e=New(2);if e!=nil{t.Fatal(e)};s.ReleaseOwners[0]=0;raw,_=json.Marshal(s);if _,e:=Restore(raw);e==nil{t.Fatal("accepted duplicate held card")}
  if _,e:=NewSeeded(2,0);e==nil{t.Fatal("accepted zero seed")}
 }

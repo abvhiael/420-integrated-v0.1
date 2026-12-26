@@ -4,6 +4,7 @@ package dashboard
 
 import (
 	"context"
+	"database/sql"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -89,7 +90,34 @@ func TestR05TenantAdministrationLifecycle(t *testing.T) {
 		}
 		return w.Body.String()
 	}
-	post(mux, owner, "administration", map[string]any{"operation": "rename_tenant", "label": "Renamed tenant", "revision": 1}, 204)
+	request := requestID(t)
+	replay := map[string]any{"operation": "rename_tenant", "label": "Renamed tenant", "revision": 1, "requestId": request}
+	if w := api(t, mux, owner, "POST", "/v1/private/action/administration", replay, true); w.Code != 204 {
+		t.Fatalf("initial audited rename: %d", w.Code)
+	}
+	if w := api(t, mux, owner, "POST", "/v1/private/action/administration", replay, true); w.Code != 403 {
+		t.Fatalf("replayed administrative mutation: %d", w.Code)
+	}
+	offlineDB, err := sql.Open("postgres", ownerDSN)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer offlineDB.Close()
+	auditTx, err := offlineDB.Begin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer auditTx.Rollback()
+	if _, err = auditTx.Exec("SELECT set_config('grow.tenant_id',$1,true)", tenantA); err != nil {
+		t.Fatal(err)
+	}
+	var events int
+	if err = auditTx.QueryRow("SELECT count(*) FROM grow_private.audit_events WHERE event_id=$1 AND action='tenant.rename' AND actor_subject='ci-owner' AND revision=2", request).Scan(&events); err != nil || events != 1 {
+		t.Fatalf("atomic audit/replay evidence: %d %v", events, err)
+	}
+	if err = auditTx.Commit(); err != nil {
+		t.Fatal(err)
+	}
 	post(mux, owner, "administration", map[string]any{"operation": "rename_tenant", "label": "Stale tenant", "revision": 1}, 403)
 	fac := create(mux, owner, "FACILITY", "", "", "Facility A", 204)
 	fac2 := create(mux, owner, "FACILITY", "", "", "Facility A2", 204)
@@ -182,22 +210,18 @@ func TestR05TenantAdministrationLifecycle(t *testing.T) {
 	second, secondMux := makeSession(t, db, "ci-second", tenantA)
 	var wg sync.WaitGroup
 	statuses := make(chan int, 2)
-	for _, x := range []struct {
-		m *http.ServeMux
-		c *http.Cookie
-		target string
+	type ownerChange struct {
+		m        *http.ServeMux
+		c        *http.Cookie
+		target   string
 		revision int
-	}{
+	}
+	for _, x := range []ownerChange{
 		{mux, owner, "ci-second", 2},
 		{secondMux, second, "ci-owner", 1},
 	} {
 		wg.Add(1)
-		go func(x struct {
-			m *http.ServeMux
-			c *http.Cookie
-			target string
-			revision int
-		}) {
+		go func(x ownerChange) {
 			defer wg.Done()
 			w := api(t, x.m, x.c, "POST", "/v1/private/action/administration", map[string]any{"operation": "revoke",
 				"subjectId": x.target, "revision": x.revision, "requestId": requestID(t)}, true)

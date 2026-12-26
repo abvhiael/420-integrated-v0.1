@@ -31,59 +31,176 @@ def log_lines(z):
         if n.endswith(('.log','.txt')):
             for line in clean(z.read(n).decode('utf-8','replace')).splitlines():
                 yield n,line
+def read_checked(p,checks):
+    assert checks.get(str(p))==sha(p.read_bytes()),str(p)
+    return json.loads(p.read_text())
+def normalize_meta(d,checks):
+    runs={};jobs={};artifacts={}
+    def add(index,obj):
+        if not isinstance(obj,dict) or 'id' not in obj:return
+        key=obj['id']
+        if key in index:
+            for field in ('head_sha','conclusion','digest','run_id'):
+                if field in obj and field in index[key]:assert obj[field]==index[key][field],(key,field)
+        index[key]=obj
+    for path in sorted(d.rglob('*.json')):
+        if str(path) not in checks:continue
+        n=path.name
+        if n not in ('run.json','job.json','jobs.json','artifact.json','artifacts.json'):continue
+        obj=read_checked(path,checks)
+        if n=='run.json':add(runs,obj)
+        elif n=='job.json':add(jobs,obj)
+        elif n=='artifact.json':add(artifacts,obj)
+        elif n=='jobs.json':
+            for x in obj if isinstance(obj,list) else obj['jobs']:add(jobs,x)
+        else:
+            for x in obj if isinstance(obj,list) else obj['artifacts']:add(artifacts,x)
+    return runs,jobs,artifacts
+def zip_members(p,checks):
+    with zipfile.ZipFile(p) as z:
+        names=[n for n in z.namelist() if not n.endswith('/')]
+        assert len(names)==len(set(names)) and z.testzip() is None,str(p)
+        assert all(not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts for n in names),str(p)
+        actual={n:sha(z.read(n)) for n in names}
+        expected_path=p.parent/'member-sha256.json'
+        receipt=p.parent/'archive-verification.json'
+        expected=None
+        if str(expected_path) in checks:expected=read_checked(expected_path,checks)
+        elif str(receipt) in checks:expected=read_checked(receipt,checks).get('member_sha256')
+        if expected is not None:
+            assert isinstance(expected,dict),str(p)
+            # Some legacy exports include an enclosing directory. Match uniquely
+            # by recorded path and digest, never by a guessed candidate filename.
+            matched=set()
+            for n,h in expected.items():
+                matches=[m for m,v in actual.items() if (m==n or m.endswith('/'+n)) and v==h]
+                assert len(matches)==1,(str(p),n)
+                matched.add(matches[0])
+            assert matched==set(actual),(str(p),'member inventory mismatch')
+        return actual
+def r02_records(m,d,checks,runs,jobs,arts):
+    out=[]
+    expected={'original','corrective','shared-consumer/focused','shared-consumer/bnb','shared-consumer/security','shared-consumer/commerce'}
+    observed={str(p.parent.relative_to(d)) for p in d.rglob('run.json')}
+    assert observed==expected,observed
+    shared=read_checked(d/'shared-consumer/CI-ACCOUNTABILITY.json',checks)
+    supporting=m['shared_consumer_correction']['supporting_runs']
+    assert shared['supporting_runs']==supporting
+    for label in sorted(expected):
+        folder=d/label
+        run=read_checked(folder/'run.json',checks)
+        receipt=read_checked(folder/'archive-verification.json',checks)
+        if label.startswith('shared-consumer/'):
+            rec=next(x for x in supporting if x['run']==run['id'])
+            assert receipt==rec,(label,'supporting receipt')
+            j=jobs[rec['job']]
+            assert run['head_sha']==rec['head_sha'] and j['conclusion']==rec['conclusion']=='success'
+            if 'artifact' not in rec:
+                assert label=='shared-consumer/commerce' and not (folder/'original.zip').exists()
+                assert str(folder/'job.log') in checks
+                out.append(dict(rec,layout=label,log_only=True))
+                continue
+            rec=dict(rec)
+            # BnB is not Commerce. Its checkout differs from the workflow head;
+            # verify both identities as metadata, never reuse its assertions.
+            rec['qualified_sha']=rec.get('tested_checkout',rec['head_sha'])
+            rec['reuse_excluded']=label!='shared-consumer/focused'
+        else:
+            a=read_checked(folder/'artifact.json',checks)
+            j=read_checked(folder/'job.json',checks)
+            candidate=(folder/'qualified-candidate.txt').read_text().strip()
+            assert str(folder/'qualified-candidate.txt') in checks
+            assert receipt['artifact_id']==a['id'] and receipt['qualified_sha']==candidate
+            assert receipt['sha256']==a['digest'].removeprefix('sha256:')
+            assert candidate==run['head_sha'] and j['conclusion']==('success' if label=='corrective' else 'failure')
+            if label=='corrective':assert candidate==m['qualified_sha'] and run['id']==m['qualification']['run'] and j['id']==m['qualification']['job']
+            else:assert run['id']==m['qualification']['original_run']
+            rec=dict(run=run['id'],job=j['id'],head_sha=candidate,qualified_sha=candidate,artifact=a['id'],sha256=receipt['sha256'],conclusion=j['conclusion'])
+        rec['layout']=label
+        assert sha((folder/'original.zip').read_bytes())==rec['sha256'],label
+        if (folder/'qualified-candidate.txt').exists():
+            assert str(folder/'qualified-candidate.txt') in checks
+            assert (folder/'qualified-candidate.txt').read_text().strip()==rec['head_sha']
+        out.append(rec)
+    assert len(out)==6
+    return out
 def records():
     acceptance=json.loads(pathlib.Path('docs/commerce/HSM-ACCEPTANCE.json').read_text())
     completed=acceptance['milestones'][:14]
     assert [m['id'] for m in completed]==[f'HSM-R{i:02d}' for i in range(1,15)]
     assert all(m['status']=='CLOSED_ON_VERIFIED_MERGE' for m in completed)
-    summaries=[];passing=[]
+    summaries=[];passing=[];errors=[]
     for m in completed[1:]:
         mid=m['id'];d=pathlib.Path('qualification')/mid.lower()
-        checks={}
-        for p in sorted(d.rglob('SHA256SUMS')):checks.update(manifest(p))
-        assert checks,mid
-        zips={}
-        for p in sorted(d.rglob('*.zip')):
-            h=sha(p.read_bytes());assert checks.get(str(p))==h,(mid,p)
-            with zipfile.ZipFile(p) as z:
-                assert z.testzip() is None and len(set(z.namelist()))==len(z.namelist())
-            zips.setdefault(h,[]).append(p)
-        assert zips,mid
-        q=m.get('qualification',{})
-        rs=q.get('records',[])
-        if mid=='HSM-R12':rs=[dict(q,conclusion='success')]
-        if mid=='HSM-R02':
-            for p in sorted(d.rglob('original.zip')):
+        try:
+            checks={}
+            for p in sorted(d.rglob('SHA256SUMS')):checks.update(manifest(p))
+            assert checks,mid
+            zips={};zip_inventory=[]
+            runs,jobs,arts=normalize_meta(d,checks)
+            for p in sorted(d.rglob('*.zip')):
+                h=sha(p.read_bytes());assert checks.get(str(p))==h,(mid,p)
+                members=zip_members(p,checks)
+                matches=[a for a in arts.values() if a.get('digest')=='sha256:'+h]
+                assert len(matches)==1,(str(p),'artifact metadata digest match',len(matches))
+                a=matches[0];wf=a['workflow_run'];run=runs[wf['id']]
+                assert wf['head_sha']==run['head_sha'],(str(p),'workflow identity')
+                zips.setdefault(h,[]).append(p)
+                zip_inventory.append(dict(path=str(p),sha256=h,artifact=a['id'],run=run['id'],head_sha=run['head_sha'],members=len(members)))
+            assert zips,mid
+            q=m.get('qualification',{})
+            rs=list(q.get('records',[]))+list(q.get('supplemental',{}).get('records',[]))
+            if mid=='HSM-R12':rs=[dict(q,conclusion='success')]
+            if mid=='HSM-R02':rs=r02_records(m,d,checks,runs,jobs,arts)
+            accounted=set()
+            for rec in rs:
+                digest=rec.get('sha256','').removeprefix('sha256:')
+                if not digest:
+                    # Explicitly retained log-only records are never promoted to
+                    # ZIP-backed evidence. Still validate the actual run/job pair.
+                    if rec.get('run') in runs and rec.get('job') in jobs:
+                        assert jobs[rec['job']]['conclusion']==rec.get('conclusion')
+                    continue
+                assert digest in zips,(mid,rec.get('artifact'),digest)
+                accounted.add(digest)
+                a=arts[rec['artifact']];run=runs[rec['run']];job=jobs[rec['job']]
+                assert a['digest']=='sha256:'+digest and a['workflow_run']['id']==run['id']
+                assert job.get('run_id',run['id'])==run['id']
+                if 'head_sha' in job:assert job['head_sha']==run['head_sha']
+                if 'head_sha' in rec:assert rec['head_sha']==run['head_sha']
+                status=rec.get('original_conclusion') or rec.get('job_conclusion') or rec.get('conclusion') or ('success' if mid=='HSM-R14' else None)
+                assert status==job['conclusion'],(mid,rec['job'],status,job['conclusion'])
+                candidate=rec.get('qualified_sha') or rec.get('qualified_implementation') or rec.get('head_sha')
+                assert isinstance(candidate,str) and re.fullmatch(r'[0-9a-f]{40}',candidate),(mid,rec)
+                p=zips[digest][0]
+                if rec.get('git_blob'):assert git('rev-parse',HEAD+':'+str(p))==rec['git_blob']
+                if rec.get('reuse_excluded'):continue
+                partial=mid=='HSM-R13' and rec.get('name')=='supply-second-corrective'
+                parser_only=mid=='HSM-R06' and rec.get('disposition')=='PASS_RETAINED_EXECUTION_PARSER_ONLY_FAILURE'
+                if status!='success' and not partial and not parser_only:continue
+                # Compare against the actual checkout, not just its implementation
+                # label; preserve both identities and never claim a failed job passed.
+                actual=rec.get('tested_checkout') or run['head_sha']
+                git('cat-file','-e',actual+'^{commit}')
                 with zipfile.ZipFile(p) as z:
-                    h=sha(p.read_bytes())
-                    candidate=(p.parent/'qualified-candidate.txt').read_text().strip()
-                    assert checks[str(p.parent/'qualified-candidate.txt')]==sha((p.parent/'qualified-candidate.txt').read_bytes())
-                    j=json.loads((p.parent/'job.json').read_text())
-                    a=json.loads((p.parent/'artifact.json').read_text())
-                    assert a['workflow_run']['head_sha']==candidate and a['digest']=='sha256:'+h
-                    rs.append(dict(sha256=h,qualified_sha=candidate,artifact=a['id'],job=j['id'],conclusion=j['conclusion'],name=str(p.parent)))
-        for rec in rs:
-            digest=rec.get('sha256','').removeprefix('sha256:')
-            if not digest:continue
-            assert digest in zips,(mid,rec.get('artifact'),digest)
-            candidate=rec.get('qualified_sha') or rec.get('qualified_implementation') or rec.get('head_sha')
-            assert isinstance(candidate,str) and re.fullmatch(r'[0-9a-f]{40}',candidate),(mid,rec)
-            git('cat-file','-e',candidate+'^{commit}')
-            p=zips[digest][0]
-            status=rec.get('original_conclusion') or rec.get('job_conclusion') or rec.get('conclusion')
-            if mid=='HSM-R14':status='success'
-            partial=mid=='HSM-R13' and rec.get('name')=='supply-second-corrective'
-            if status!='success' and not partial:continue
-            with zipfile.ZipFile(p) as z:
-                candidate_files=[n for n in z.namelist() if n.endswith('qualified-candidate.txt')]
-                if candidate_files:assert all(z.read(n).decode().strip()==candidate for n in candidate_files),(mid,p)
-                lines=[]
-                for n,line in log_lines(z):
-                    if partial and not n.endswith('wallet-security.log'):continue
-                    if re.match(r'^\s*(?:✔|✓|\[PASS\]|PASS\s|ok\s+\d+\s+-)',line):
-                        lines.append([n,line.strip()])
-                passing.append(dict(milestone=mid,artifact=rec.get('artifact'),job=rec.get('job'),candidate=candidate,zip=str(p),sha256=digest,lines=lines,scope='verified passing Wallet substep only' if partial else 'successful archived job'))
-        summaries.append(dict(milestone=mid,manifest_count=len(list(d.rglob('SHA256SUMS'))),verified_checksums=len(checks),zip_files=sum(map(len,zips.values())),zip_digests=sorted(zips),accepted_passing_records=sum(x['milestone']==mid for x in passing)))
+                    for n in z.namelist():
+                        if n.rsplit('/',1)[-1] in ('qualified-candidate.txt','qualified-implementation.txt','checkout.txt'):
+                            value=z.read(n).decode().strip()
+                            assert value in (candidate,actual,run['head_sha']),(mid,n,value)
+                    lines=[]
+                    for n,line in log_lines(z):
+                        if partial and not n.endswith('wallet-security.log'):continue
+                        if re.match(r'^\s*(?:✔|✓|\[PASS\]|PASS\s|ok\s+\d+\s+-)',line):lines.append([n,line.strip()])
+                    passing.append(dict(milestone=mid,artifact=rec['artifact'],job=rec['job'],candidate=actual,qualified_implementation=candidate,zip=str(p),sha256=digest,lines=lines,scope='verified passing Wallet substep only' if partial else 'accepted parser-only failure; positive execution lines only' if parser_only else 'successful archived job'))
+            assert accounted==set(zips),(mid,'unreconciled ZIP digest',sorted(set(zips)-accounted))
+            summaries.append(dict(milestone=mid,manifest_count=len(list(d.rglob('SHA256SUMS'))),verified_checksums=len(checks),zip_files=sum(map(len,zips.values())),zip_digests=sorted(zips),zip_inventory=zip_inventory,accepted_passing_records=sum(x['milestone']==mid for x in passing),layouts=[x.get('layout') for x in rs] if mid=='HSM-R02' else []))
+            print(mid+' archive inventory verified: '+str(len(zip_inventory))+' ZIPs, '+str(len(checks))+' checksums',flush=True)
+        except Exception as exc:
+            errors.append(dict(milestone=mid,error=repr(exc)))
+            print(mid+' verification failed: '+repr(exc),flush=True)
+    write('archives.json',summaries)
+    write('archive-validation-errors.json',errors)
+    assert not errors,'archive metadata verification failed; see complete errors report'
     return summaries,passing
 @functools.lru_cache(None)
 def changed(candidate):
@@ -171,7 +288,11 @@ def plan(passing):
     node_files += [pathlib.Path('420-indexer/test')/(x+'.test.ts') for x in ['abi-manifest','protocol-projections','protocol-dto','event-stream','event-canonicality','event-delivery','lifecycle-reducer','api-surface','http-transport','query-layer','protocol-object-service','commerce']]
     for p in node_files:
         assert p.exists(),p
-        deps=node_dependencies(p)
+        try:deps=node_dependencies(p)
+        except (AssertionError,ValueError,OSError) as exc:
+            nodes.append(dict(file=str(p),tests=[],dynamic=[],whole=True))
+            replacement.append(dict(kind='node',file=str(p),assertion='complete scoped test file',reason='unresolved dependency closure: '+str(exc)))
+            continue
         data=p.read_text()
         titles=list(dict.fromkeys(re.findall(r"""\btest\(\s*['"]([^'"\n]+)['"]\s*,""",data)))
         dynamic=list(dict.fromkeys(re.findall(r'\btest\(\s*`([^`$\n]+)\$\{',data)))
@@ -195,7 +316,8 @@ def plan(passing):
     current=order_abi(pathlib.Path('commerce/src/authority.mjs').read_text())
     for rec in reversed(passing):
         if not same(rec['candidate'],deps):continue
-        old=order_abi(git('show',rec['candidate']+':commerce/src/authority.mjs'))
+        try:old=order_abi(git('show',rec['candidate']+':commerce/src/authority.mjs'))
+        except subprocess.CalledProcessError:continue
         if not current or current!=old:continue
         for member,line in rec['lines']:
             if 'cancel and complete ABI exactly match canonical compiled OrderRegistry' in line:

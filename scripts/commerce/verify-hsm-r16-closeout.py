@@ -47,13 +47,13 @@ def verify_scope():
     git('merge-base','--is-ancestor',ARCHIVED,head)
     anchor=git('merge-base',base,head) if event=='pull_request' else base
     owners=set(json.loads(pathlib.Path('scripts/commerce/hsm-r16-scope-owners.json').read_text())['owners'])
-    assert owners==set(["docs-pages","docs-qualify","resource-8a8-capacity-manifest","resource-protocol-audit"])
+    assert owners==set(["docs-pages","docs-qualify","resource-8a8-capacity-manifest","resource-protocol-audit","420indexer","explorer-exp-1-9","explorer-exp-2-1"])
     owner_paths={'.github/workflows/'+n+'.yml' for n in owners}
     protected=['commerce','packages','420-indexer','scripts','docs','contracts','wallet','config','deployments','notifications','go.mod','go.sum','verify','services','qualification','.github']
     git('diff','--exit-code',BASELINE,base,'--',*protected)
     changed=set(git('diff','--name-only',anchor,head).splitlines())
     original=set(git('diff','--name-only',BASELINE,ARCHIVED).splitlines())
-    pins={}
+    pins={"scripts/qualification-policy/verify-trigger-isolation.py":"13e4d22d4e1298fddbd221e06921659a9e52eb39","scripts/qualification-policy/test_trigger_isolation.py":"a655eb998b7e510695b6433770d2216c82401789"}
     admin={'scripts/commerce/hsm-r16-scope-owners.json','scripts/commerce/verify-hsm-r16-closeout.py','.github/workflows/hsm-r16-closeout-scope.yml',*pins}
     assert original<=changed and changed<=original|admin|owner_paths,(changed-original-admin-owner_paths)
     for p in original:git('diff','--exit-code',ARCHIVED,head,'--',p)

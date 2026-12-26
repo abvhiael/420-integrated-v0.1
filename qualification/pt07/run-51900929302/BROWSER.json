@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "motion": "no-preference",
+      "large": {
+        "total": 168000,
+        "bills": [
+          0,
+          1000,
+          2000,
+          1500,
+          0,
+          3000
+        ]
+      },
+      "restoredWithoutReplay": true,
+      "pixelCount": 49778,
+      "controlOverlap": false,
+      "diceOverlap": false,
+      "errors": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "motion": "no-preference",
+      "large": {
+        "total": 168000,
+        "bills": [
+          0,
+          1000,
+          2000,
+          1500,
+          0,
+          3000
+        ]
+      },
+      "restoredWithoutReplay": true,
+      "pixelCount": 49778,
+      "controlOverlap": false,
+      "diceOverlap": false,
+      "errors": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "motion": "no-preference",
+      "large": {
+        "total": 168000,
+        "bills": [
+          0,
+          1000,
+          2000,
+          1500,
+          0,
+          3000
+        ]
+      },
+      "restoredWithoutReplay": true,
+      "pixelCount": 49778,
+      "controlOverlap": false,
+      "diceOverlap": false,
+      "errors": 0
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "motion": "reduce",
+      "large": {
+        "total": 168000,
+        "bills": [
+          0,
+          1000,
+          2000,
+          1500,
+          0,
+          3000
+        ]
+      },
+      "restoredWithoutReplay": true,
+      "pixelCount": 49778,
+      "controlOverlap": false,
+      "diceOverlap": false,
+      "errors": 0
+    }
+  ]
+}

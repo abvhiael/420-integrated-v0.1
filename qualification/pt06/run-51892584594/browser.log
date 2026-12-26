@@ -1,0 +1,13 @@
+file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-pt06-browser.mjs:14
+ try{await page.waitForFunction(()=>document.querySelectorAll('#pt-actions button:disabled').length===10&&document.querySelectorAll('#pt-players .pt-player').length===4,null,{timeout:10000});}catch(e){throw Error('Potopoly initialization failed: '+JSON.stringify({errors,controls:await page.locator('#pt-actions button').count(),players:await page.locator('#pt-players .pt-player').count()}),{cause:e});}
+                                                                                                                                                                                                               ^
+
+Error: Potopoly initialization failed: {"errors":["Refused to connect to 'http://127.0.0.1:43433/core/potopoly-rules.json' because it violates the following Content Security Policy directive: \"connect-src 'none'\".\n","Refused to connect to 'http://127.0.0.1:43433/core/potopoly-cards.json' because it violates the following Content Security Policy directive: \"connect-src 'none'\".\n"],"controls":0,"players":0}
+    at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-pt06-browser.mjs:14:208 {
+  [cause]: page.waitForFunction: Timeout 10000ms exceeded.
+      at /home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/scripts/qualify-pt06-browser.mjs:14:17 {
+    name: 'TimeoutError'
+  }
+}
+
+Node.js v22.23.5

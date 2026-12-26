@@ -1,3 +1,7 @@
+import {mountJackpot} from './potopoly-currency.js';
+import {PREVIEW_CASH_KEY,initialCashPreview,previewCashCommand} from './potopoly-currency-preview.js';
+import {createDicePresenter,createDiceSound} from './potopoly-dice.js';
+import {newGame,applyCommand} from './potopoly-engine.js';
 import {PT_BOARD,PT_LOGO,PT_TOKENS,potopolyAsset,potopolyDeckBack} from './potopoly-art.js';
 // This presentation-only shell owns no match, account, money, network or rules state.
 export const previewActions=Object.freeze([['roll-dice','Roll dice'],['buy-property','Buy property'],['pay-rent','Pay rent'],['draw-good-karma','Draw Good Karma'],['draw-high-risk','Draw High Risk'],['trade','Trade'],['mortgage','Mortgage'],['unmortgage','Unmortgage'],['collect-money','Collect money'],['end-turn','End turn']]);
@@ -34,6 +38,26 @@ export function mountPotopoly(root){
  }
  count.addEventListener('change',()=>{if(!['2','3','4','5','6'].includes(count.value))count.value='4';renderSeats();});renderSeats();
  for(const [id,label] of previewActions){const button=make('button',{type:'button',disabled:true});button.dataset.gameAction=id;button.append(make('img',{src:potopolyAsset('ui/buttons/button-'+id+'.png'),alt:''}),make('span',{},label));q('pt-actions').append(button);}
+ // Separate visual demonstration: no active match, account or economy is created.
+ const win=doc.defaultView,media=win.matchMedia('(prefers-reduced-motion: reduce)'),audio=createDiceSound(win);
+ let audible=false,serial=0;const soundButton=q('pt-dice-sound'),demo=q('pt-dice-demo');
+ const presenter=createDicePresenter(q('pt-dice-canvas'),q('pt-dice-result'),{window:win,motion:()=>media.matches,sound:()=>{if(audible)audio.hit();}});
+ const random32=()=>win.crypto.getRandomValues(new Uint32Array(1))[0];
+ const fairDie=()=>{let n;do{n=random32();}while(n>=4294967292);return n%6+1;};
+ demo.addEventListener('click',()=>{const initial=newGame(2,random32(),'dice-preview-'+(++serial));const committed=applyCommand(initial,{kind:'roll',actor:0,matchId:initial.matchId,seq:initial.seq,d1:fairDie(),d2:fairDie()});presenter.play(committed,random32());});
+ soundButton.addEventListener('click',()=>{audible=!audible&&audio.enable();soundButton.setAttribute('aria-pressed',String(audible));soundButton.textContent='Dice sound: '+(audible?'on':'off');});
+ media.addEventListener('change',()=>{if(media.matches)presenter.finish();});doc.addEventListener('visibilitychange',()=>{if(doc.hidden)presenter.finish();});
+ win.addEventListener('pagehide',()=>{presenter.finish();audio.close();audible=false;soundButton.setAttribute('aria-pressed','false');soundButton.textContent='Dice sound: off';});
+ // PT-07: only committed sandbox snapshots feed the reusable jackpot presentation.
+ const cashReady=mountJackpot({canvas:q('pt-cash-canvas'),total:q('pt-cash-total'),inventory:q('pt-cash-inventory'),status:q('pt-cash-status'),window:win,motion:()=>media.matches}).then(jackpot=>{
+  let state=initialCashPreview();try{const saved=win.sessionStorage.getItem(PREVIEW_CASH_KEY);if(saved){const restored=JSON.parse(saved);if(restored.matchId==='cash-preview')state=jackpot.restore(restored)&&jackpot.snapshot;}}catch{state=initialCashPreview();}
+  jackpot.restore(state);
+  const persist=()=>{try{win.sessionStorage.setItem(PREVIEW_CASH_KEY,JSON.stringify(jackpot.snapshot));}catch{}};
+  for(const [id,kind] of [['pt-cash-pay','payment'],['pt-cash-collect','collection']]){const b=q(id);b.disabled=false;b.addEventListener('click',()=>{try{const next=previewCashCommand(jackpot.snapshot,kind);jackpot.update(next);persist();}catch{q('pt-cash-status').textContent='Preview unavailable; reset to continue.';}});}
+  const reset=q('pt-cash-reset');reset.disabled=false;reset.addEventListener('click',()=>{jackpot.restore(initialCashPreview());persist();});
+  media.addEventListener('change',()=>{if(media.matches)jackpot.finish();});doc.addEventListener('visibilitychange',()=>{if(doc.hidden)jackpot.finish();});win.addEventListener('pagehide',()=>jackpot.finish());
+  return jackpot;
+ }).catch(()=>{q('pt-cash-status').textContent='Currency artwork unavailable; preview disabled.';return null;});
  const dialog=q('pt-rule-dialog'),rules=q('pt-rules'),full=q('pt-fullscreen');
  const openRules=()=>{if(!dialog.open)dialog.showModal();};
  rules.addEventListener('click',openRules);q('pt-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>rules.focus());q('pt-print').addEventListener('click',()=>doc.defaultView.print());
@@ -41,6 +65,6 @@ export function mountPotopoly(root){
  function syncFull(){const active=doc.fullscreenElement===root||root.classList.contains('pt-expanded');full.setAttribute('aria-pressed',String(active));full.textContent=active?'Exit full screen':'Full screen';}
  full.addEventListener('click',async()=>{try{if(doc.fullscreenElement===root)await doc.exitFullscreen();else if(root.classList.contains('pt-expanded'))root.classList.remove('pt-expanded');else if(root.requestFullscreen)await root.requestFullscreen();else root.classList.add('pt-expanded');}catch{root.classList.toggle('pt-expanded');}syncFull();});
  doc.addEventListener('fullscreenchange',syncFull);doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('pt-expanded')&&!dialog.open){root.classList.remove('pt-expanded');syncFull();}});
- return {previewOnly:true};
+ return {previewOnly:true,cashReady};
 }
 if(typeof document!=='undefined'){const root=document.querySelector('#pt-shell');if(root)mountPotopoly(root);}

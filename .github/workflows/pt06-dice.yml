@@ -1,0 +1,184 @@
+name: PT-06 Potopoly CSP and Chromium qualification
+on:
+  push:
+    branches: [implementation/pt-06-dice]
+    paths: ['.github/workflows/pt06-dice.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pt06-dice
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 12
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /bong-goggles/web/core/
+            /bong-goggles/web/assets/games/potopoly/
+            /bong-goggles/web/package.json
+            /bong-goggles/web/scripts/qualify-pt06-browser.mjs
+            /bong-goggles/web/scripts/qualify-web.mjs
+            /bong-goggles/web/test/potopoly-dice.test.js
+            /qualification/pt06/run-51891962303/
+            /qualification/pt06/run-51892584594/
+            /bong-goggles/web/_headers
+            /bong-goggles/web/scripts/build.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Independently verify retained qualification and exact corrective scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pt06"
+          git rev-parse HEAD > "$RUNNER_TEMP/pt06/SOURCE-SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY' | tee "$RUNNER_TEMP/pt06/RETAINED.json"
+          import hashlib,json,re,subprocess
+          from pathlib import Path
+          original='8b23da41434087c2d4a40c3e8afaa1ba06a5762d'
+          prior=Path('qualification/pt06/run-51891962303')
+          assert (prior/'SOURCE-SHA').read_text().strip()==original
+          assert (prior/'RUN-ID').read_text().strip()=='51891962303'
+          receipt=json.loads((prior/'RECEIPT.json').read_text())
+          assert receipt['source']==original and receipt['qualificationResult']=='failure'
+          checks=(prior/'SHA256SUMS').read_text().splitlines()
+          assert len(checks)==7
+          for line in checks:
+              digest,name=line.split(maxsplit=1)
+              assert hashlib.sha256((prior/name).read_bytes()).hexdigest()==digest,name
+          previous=Path('qualification/pt06/run-51892584594')
+          assert (previous/'SOURCE-SHA').read_text().strip()=='d9789e6946f3d20a9141aa1fb8d5560e7f5e7bd0'
+          assert (previous/'RUN-ID').read_text().strip()=='51892584594'
+          prior_receipt=json.loads((previous/'RECEIPT.json').read_text())
+          assert prior_receipt['source']=='d9789e6946f3d20a9141aa1fb8d5560e7f5e7bd0' and prior_receipt['qualificationResult']=='failure'
+          previous_checks=(previous/'SHA256SUMS').read_text().splitlines()
+          assert len(previous_checks)==6
+          for line in previous_checks:
+              digest,name=line.split(maxsplit=1)
+              assert hashlib.sha256((previous/name).read_bytes()).hexdigest()==digest,name
+          retained=json.loads((previous/'RETAINED.json').read_text())
+          assert retained['status']=='PASS' and retained['trajectoryRerun']==False
+          assert "connect-src 'none'" in (previous/'browser.log').read_text()
+          for line in (previous/'SOURCE-CHECKSUMS').read_text().splitlines():
+              digest,name=line.split(maxsplit=1)
+              assert hashlib.sha256(subprocess.check_output(['git','show','d9789e6946f3d20a9141aa1fb8d5560e7f5e7bd0:'+name])).hexdigest()==digest,name
+          paths=set(subprocess.check_output(['git','diff','--name-only',original,'HEAD'],text=True).splitlines())
+          changed={p for p in paths if not p.startswith((str(prior)+'/',str(previous)+'/'))}
+          allowed={'.github/workflows/pt06-dice.yml','.github/workflows/bong-goggles-web.yml','bong-goggles/web/scripts/qualify-pt06-browser.mjs','bong-goggles/web/core/potopoly-table.html'}
+          assert changed==allowed,(changed,allowed)
+          source_checks=(prior/'SOURCE-CHECKSUMS').read_text().splitlines()
+          assert len(source_checks)==10
+          for line in source_checks:
+              digest,name=line.split(maxsplit=1)
+              raw=subprocess.check_output(['git','show',original+':'+name])
+              assert hashlib.sha256(raw).hexdigest()==digest,name
+              if name not in allowed:
+                  assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest,name
+          page='bong-goggles/web/core/potopoly-table.html'
+          old=subprocess.check_output(['git','show',original+':'+page])
+          assert old.count(b"connect-src 'none'")==1
+          assert Path(page).read_bytes()==old.replace(b"connect-src 'none'",b"connect-src 'self'"),'only CSP meta may change'
+          for name in ['bong-goggles/web/_headers','bong-goggles/web/scripts/build.mjs']:
+              assert Path(name).read_bytes()==subprocess.check_output(['git','show',original+':'+name]),name
+          log=(prior/'trajectories.log').read_text()
+          assert '# pass 4' in log and '# fail 0' in log
+          stats=json.loads(re.search(r'# (\{"trajectories".*\})',log).group(1))
+          assert stats=={'trajectories':3600,'frames':738000,'impactEvents':28849,'uniqueStarts':3600,'faceMismatches':0,'escaped':0,'overlaps':0,'unsettled':0},stats
+          print(json.dumps({'status':'PASS','originalSource':original,'originalRun':51891962303,'archiveChecksums':len(checks)+len(previous_checks),'previousRun':51892584594,'sourceChecksums':len(source_checks),'trajectoryRerun':False,'retained':stats,'correctiveScope':sorted(changed)},indent=2))
+          PY
+          node --check bong-goggles/web/scripts/qualify-pt06-browser.mjs
+          sha256sum bong-goggles/web/core/potopoly-{dice.js,table.js,table.css,table.html,engine.js,rules.json,cards.json} bong-goggles/web/test/potopoly-dice.test.js bong-goggles/web/scripts/{qualify-pt06-browser.mjs,qualify-web.mjs,build.mjs} bong-goggles/web/_headers > "$RUNNER_TEMP/pt06/SOURCE-CHECKSUMS"
+      - name: Install only Chromium tooling
+        working-directory: bong-goggles/web
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify responsive actual tabletop dice rendering
+        shell: bash
+        run: |
+          set -euo pipefail
+          PT06_EVIDENCE="$RUNNER_TEMP/pt06" node bong-goggles/web/scripts/qualify-pt06-browser.mjs 2>&1 | tee "$RUNNER_TEMP/pt06/browser.log"
+          sha256sum -c "$RUNNER_TEMP/pt06/SOURCE-CHECKSUMS"
+      - name: Seal evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/pt06"
+          cd "$RUNNER_TEMP/pt06"
+          printf '%s\n' "$GITHUB_RUN_ID" > RUN-ID
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: pt06-dice-${{ github.sha }}
+          path: ${{ runner.temp }}/pt06/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: qualify
+    if: always() && !cancelled() && needs.qualify.outputs.artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: qualification/pt06
+          sparse-checkout-cone-mode: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: pt06-dice-${{ github.sha }}
+          path: ${{ runner.temp }}/pt06-readback
+      - name: Permanently archive and verify corrective qualification evidence
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.qualify.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.qualify.outputs.artifact_digest }}
+          QUALIFICATION_RESULT: ${{ needs.qualify.result }}
+        run: |
+          set -euo pipefail
+          branch=implementation/pt-06-dice
+          src="$RUNNER_TEMP/pt06-readback"
+          dest="qualification/pt06/run-$GITHUB_RUN_ID"
+          (cd "$src"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'artifact':os.environ['ARTIFACT_ID'],'artifactDigest':os.environ['ARTIFACT_DIGEST'],'qualificationResult':os.environ['QUALIFICATION_RESULT']},indent=2)+'\n')
+          PY
+          (cd "$dest"; sha256sum RECEIPT.json >> SHA256SUMS; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged"
+          find "$dest" -type f | sort > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/staged"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-06 archive qualification run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/pt06-permanent"
+          git -C "$(git rev-parse --show-toplevel)" archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/pt06-permanent"
+          (cd "$RUNNER_TEMP/pt06-permanent/$dest"; sha256sum -c SHA256SUMS; test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          printf 'PT-06 permanent readback: %s\n' "$archived"

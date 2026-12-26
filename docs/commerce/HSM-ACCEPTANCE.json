@@ -9,7 +9,7 @@
     "merge_sha": "df186868cb87b04ddda93bf2767a43fd4d1404fe",
     "historical_record_pr_fields": "point-in-time; preserved"
   },
-  "status": "CLOSED_ON_VERIFIED_MERGE_WITH_HISTORICAL_EVIDENCE_LIMITATION",
+  "status": "PRE_TESTNET_CLOSED_ON_VERIFIED_MERGE",
   "history": {
     "com1": "Historical repository acceptance via PR 588; not current requalification",
     "com2": "Historical documented PASS",
@@ -348,10 +348,16 @@
     {
       "id": "HSM-AUD-002",
       "severity": "CRITICAL",
-      "status": "R02_AUTHORITY_ABI_QUALIFIED_REMAINING_BEHAVIOURAL_DRIFT_PER_MILESTONE",
+      "status": "REMEDIATED_QUALIFIED_LOCAL",
       "description": "Contract/service/SDK and dependency drift; blob equality alone is not transitive qualification.",
       "owners": [
         "HSM-R02"
+      ],
+      "previous_status": "R02_AUTHORITY_ABI_QUALIFIED_REMAINING_BEHAVIOURAL_DRIFT_PER_MILESTONE",
+      "resolution": "Local authority/ABI and scoped behavioral drift reconciliation verified; not a live authority claim.",
+      "evidence": [
+        "qualification/hsm-r02/",
+        "qualification/hsm-r15/"
       ]
     },
     {
@@ -384,7 +390,9 @@
       "description": "Swap explicitly unavailable; native checkout baseline, optional approved route only.",
       "owners": [
         "HSM-R11"
-      ]
+      ],
+      "freeze_disposition": "ACCEPTED_LIMIT_OR_OPERATIONAL_DEFERRAL_NO_RELEASE_AUTHORIZATION",
+      "freeze_evidence": "qualification/hsm-r16/OPERATIONAL-DEFERRALS.json"
     },
     {
       "id": "HSM-AUD-006",
@@ -393,7 +401,9 @@
       "description": "One service process per SQLite database; no distributed writers assumed.",
       "owners": [
         "HSM-R12"
-      ]
+      ],
+      "freeze_disposition": "ACCEPTED_LIMIT_OR_OPERATIONAL_DEFERRAL_NO_RELEASE_AUTHORIZATION",
+      "freeze_evidence": "qualification/hsm-r16/OPERATIONAL-DEFERRALS.json"
     },
     {
       "id": "HSM-AUD-007",
@@ -402,7 +412,9 @@
       "description": "External Notifications/Search/Analytics unverified; conditional Identity/Names/Arbitration bindings.",
       "owners": [
         "HSM-R11"
-      ]
+      ],
+      "freeze_disposition": "ACCEPTED_LIMIT_OR_OPERATIONAL_DEFERRAL_NO_RELEASE_AUTHORIZATION",
+      "freeze_evidence": "qualification/hsm-r16/OPERATIONAL-DEFERRALS.json"
     },
     {
       "id": "HSM-AUD-008",
@@ -418,26 +430,40 @@
     {
       "id": "HSM-AUD-009",
       "severity": "HIGH",
-      "status": "CONFIRMED_INTERFACE_GAP",
+      "status": "REMEDIATED_QUALIFIED_LOCAL",
       "description": "Complete merchant invoice/report/fulfilment and buyer cancellation/completion/dispute UI paths.",
       "owners": [
         "HSM-R08",
         "HSM-R09"
+      ],
+      "previous_status": "CONFIRMED_INTERFACE_GAP",
+      "resolution": "Local customer and merchant lifecycle paths qualified; live settlement remains gated.",
+      "evidence": [
+        "qualification/hsm-r08/",
+        "qualification/hsm-r09/",
+        "qualification/hsm-r15/"
       ]
     },
     {
       "id": "HSM-AUD-010",
       "severity": "HIGH",
-      "status": "CONFIRMED_INTERFACE_GAP",
+      "status": "REMEDIATED_QUALIFIED_LOCAL",
       "description": "Browser checkout and payment references in memory; authenticated durable recovery and idempotency.",
       "owners": [
         "HSM-R08"
+      ],
+      "previous_status": "CONFIRMED_INTERFACE_GAP",
+      "resolution": "Signed durable checkout recovery, idempotency, restart and privacy qualified locally.",
+      "evidence": [
+        "qualification/hsm-r08/",
+        "qualification/hsm-r12/",
+        "qualification/hsm-r15/"
       ]
     },
     {
       "id": "HSM-AUD-011",
       "severity": "HIGH",
-      "status": "CONFIRMED_SOURCE_RISK",
+      "status": "REMEDIATED_QUALIFIED_LOCAL",
       "description": "Pending refund reconciliation; unknown delivery treated as zero in analytics; tip-inclusive accounting.",
       "owners": [
         "HSM-R05",
@@ -446,15 +472,28 @@
       "hsm_r05_status": "REMEDIATED_QUALIFIED",
       "hsm_r05_qualified_sha": "c14b7c3710b60c6f2b28584e9156bb4f6bc08314",
       "hsm_r05_evidence": "qualification/hsm-r05/",
-      "remaining_scope": "HSM-R10 analytics remains open; no unknown delivery treated as zero in qualified HSM-R05 refund path."
+      "previous_status": "CONFIRMED_SOURCE_RISK",
+      "resolution": "Funded refund and asset-separated accounting, tip/refund and unknown delivery qualified locally.",
+      "evidence": [
+        "qualification/hsm-r05/",
+        "qualification/hsm-r10/",
+        "qualification/hsm-r15/"
+      ],
+      "previous_remaining_scope": "HSM-R10 analytics remains open; no unknown delivery treated as zero in qualified HSM-R05 refund path."
     },
     {
       "id": "HSM-AUD-012",
       "severity": "HIGH",
-      "status": "CONFIRMED_SOURCE_LIMIT",
+      "status": "REMEDIATED_QUALIFIED_LOCAL",
       "description": "Merchant orders endpoint pagination and unbounded feed rebuild; snapshot and RPC load.",
       "owners": [
         "HSM-R10"
+      ],
+      "previous_status": "CONFIRMED_SOURCE_LIMIT",
+      "resolution": "Signed paging, bounded projection ingestion/rebuild and local capacity qualified; deployed capacity remains gated.",
+      "evidence": [
+        "qualification/hsm-r10/",
+        "qualification/hsm-r15/"
       ]
     },
     {
@@ -464,7 +503,9 @@
       "description": "Regulated merchandise compliance admission not established; synthetic nonregulated test merchandise only until approved.",
       "owners": [
         "HSM-R11"
-      ]
+      ],
+      "freeze_disposition": "ACCEPTED_LIMIT_OR_OPERATIONAL_DEFERRAL_NO_RELEASE_AUTHORIZATION",
+      "freeze_evidence": "qualification/hsm-r16/OPERATIONAL-DEFERRALS.json"
     },
     {
       "id": "HSM-AUD-014",
@@ -477,7 +518,9 @@
         "HSM-T02",
         "HSM-T03",
         "HSM-T04"
-      ]
+      ],
+      "freeze_disposition": "ACCEPTED_LIMIT_OR_OPERATIONAL_DEFERRAL_NO_RELEASE_AUTHORIZATION",
+      "freeze_evidence": "qualification/hsm-r16/OPERATIONAL-DEFERRALS.json"
     },
     {
       "id": "HSM-AUD-015",
@@ -1776,7 +1819,76 @@
       "id": "HSM-R16",
       "title": "Final evidence and freeze",
       "scope": "Permanent archive and independent checksum/readback, exact SHA and accepted deferrals, merge when eligible and authorized; close pre-testnet only.",
-      "status": "OPEN"
+      "status": "CLOSED_ON_VERIFIED_MERGE",
+      "qualified_sha": "51c2b6a69523179495f4d602facc576b04caf59b",
+      "archive": "qualification/hsm-r16/",
+      "qualification": {
+        "schema": "420.high-street.pre-testnet-freeze.v1",
+        "status": "FROZEN_SOURCE_PRE_TESTNET_ONLY_ON_VERIFIED_MERGE",
+        "qualified_release_candidate": "51c2b6a69523179495f4d602facc576b04caf59b",
+        "qualified_tree": "403d46cd79b794f81223e5026ba14c363bd7396d",
+        "r15_integration_merge": "6a0027c34202d5c40d9e1caeb6984effdbd8d00a",
+        "r16_integration_baseline": "0a014b26e2bb0ac691cdf5e464faa041828e1901",
+        "source_tree_ids": {
+          "contracts": "f47358cbac2f47d8d9a178919ed62da8b18ad434",
+          "commerce": "13aa3b0eb839ee258f92e41f07d381d754694e6a",
+          "packages/420-sdk": "3c8dea578ec70d1e87a3311152a3fc3fe0309535",
+          "420-indexer": "490db7dbb2dc02672b79f424b53c21bd16dd2299",
+          "wallet": "e24460c9b070f4daa5d718825ecffce03e135d1d",
+          "config": "5a6045b59c22147dc59cb4fd67bed246cb4b3d10",
+          "deployments": "4de538164fbc5f52a7a1538782e3b1ac334aa413",
+          "notifications": "0965f0748596effebcf3dd07642d0178f32a98f4",
+          "verify": "8121d24bfe5b0e96a30002e75c5e96fdbe869e30",
+          "services/complianceauth": "26a5abf9f5a86f14a9de0ba8e58b26e7fbbf0893",
+          "go.mod": "e25640c23d70ab0ec75fda818b64cd799b26f8db",
+          "go.sum": "a3b1f24572f080c37de0d51cc5950e575dd82c8e"
+        },
+        "allowed_integration_evidence_tool": "commerce/qualification/hsm-r15-ci-impact.py",
+        "lockfile_sha256": {
+          "commerce/package-lock.json": "de47ff7f9436762f2c397cbb98dffb4e59c8a748feb9c16cddb6fa986af78ec0",
+          "commerce/web/package-lock.json": "b576b4e41851eef1693e925b7f0d2a089d5c79116d873671f129fbf63fdbc446",
+          "packages/420-sdk/package-lock.json": "85d60ce8ebc68b2a96ccfb426e1c08684d0c1e99e370d79fa81e901b30c4b020",
+          "420-indexer/package-lock.json": "cc8171964d9771058ec03e58295246e39795a1ebc345bb481115bf15a8863c36"
+        },
+        "prior_checksum_manifests": {
+          "qualification/hsm-r02/corrective/SHA256SUMS": "a40fc02b7cbb85dcf6ce3ad1a7a412a31231b9a040f9f4c302d960d214651109",
+          "qualification/hsm-r02/original/SHA256SUMS": "f906b71038c58ff3423dcbbdbccc0004d71b5bc40b2ed1e8c6ec205086ef1c72",
+          "qualification/hsm-r02/shared-consumer/SHA256SUMS": "5a02588a891ae47d647c76b42a2e96fc005cf9d8909e051c7304170d8a742ab8",
+          "qualification/hsm-r02/shared-consumer/bnb/SHA256SUMS": "494f85141696873436ae70fe89f010cc1f9b1ed91bff2678d25447f6d0bd0440",
+          "qualification/hsm-r02/shared-consumer/commerce/SHA256SUMS": "7d793ebca2221b49bdc41a92ab61b2f9d79f4d9b501c60a3c654d888ccb9d4e6",
+          "qualification/hsm-r02/shared-consumer/focused/SHA256SUMS": "368605914720a2393875834f986b8d5c71867ca62500514cbf79ac5ead498c5f",
+          "qualification/hsm-r02/shared-consumer/security/SHA256SUMS": "43a3380a21db6c91dc8354fbc79790b0d86fc59584a6dc45c13ff98dfd890997",
+          "qualification/hsm-r03/SHA256SUMS": "f08742b4f6557216f0b8a19a2f0925b45f9201da14bb734e2b747b8a6e98cf0a",
+          "qualification/hsm-r03/hardening/SHA256SUMS": "94b545581dc108ec6ff6c6592bbcca3bb46233e6713060ad295dbf54489cb45c",
+          "qualification/hsm-r03/hardening-fuzz/SHA256SUMS": "5fd691176ca078c89a29161edf61d05d9358690d36172163bf5988942243b2ed",
+          "qualification/hsm-r03/market/SHA256SUMS": "94fbd2dc5d382f40dc22551262f0d931a3c50be0cefe8da3fe5e1e7cfba6cf70",
+          "qualification/hsm-r04/SHA256SUMS": "2689f85c49320fb995711bbc48e72a7c38fffc6a8f752bee14ae18a21ba9d512",
+          "qualification/hsm-r05/SHA256SUMS": "27a1b60f57889cdf2b77a5c93590edd111d62334fbc44bc85b953f7077022a73",
+          "qualification/hsm-r06/SHA256SUMS": "b2bb09290ea2d62cc44d766834d3bef0a8e5d46b56b0e1723df7206add07b06c",
+          "qualification/hsm-r07/SHA256SUMS": "57f36d8ba7f931f6c0cafa2cb8dc8e50b119a91e32f693d8101986f5d60b31b6",
+          "qualification/hsm-r08/SHA256SUMS": "b85c4f843619c7bdf58d489c17f1be108847cd2a8bdad35eaa9c1cbc648a1985",
+          "qualification/hsm-r09/SHA256SUMS": "9c16c5603be33f746399bcf95858df416c42d8fd8fc5777f9e27c9d2bdf69b9e",
+          "qualification/hsm-r10/SHA256SUMS": "487817919619b55f41b78280a1fe317f11f9d343de715bb521a61f10963ef9fd",
+          "qualification/hsm-r11/SHA256SUMS": "5eab59d64aae0ecb399ebe7409ab8311fe6b138683c1c559b441b74aeceea296",
+          "qualification/hsm-r12/SHA256SUMS": "0c681c47c749922896bb632b03710050ae94d3b550be0e86dd8101e67bbc9183",
+          "qualification/hsm-r13/SHA256SUMS": "a9d77dfa9516aaed0b6f128265c745defc8ad96c87790b30ee37e515d5750eec",
+          "qualification/hsm-r14/SHA256SUMS": "286462a1a028be2ea14a093a88e6e1b46dfd982882efc8ff089a9ff63177f629",
+          "qualification/hsm-r15/SHA256SUMS": "a36e6c300e8527e78409253fc0bbedc57fbf24fcc7a20e116761cc4f70a8808c"
+        },
+        "verified_milestones": 15,
+        "verified_archive_milestones": 14,
+        "verified_zip_archives": 76,
+        "verified_archive_checksums": 509,
+        "verified_historical_assertions": 48,
+        "qualified_executions": 393,
+        "release_gate": "DISABLED_PENDING_OPERATIONAL_TESTNET_AND_COM9_ACCEPTANCE",
+        "deferrals_file": "qualification/hsm-r16/OPERATIONAL-DEFERRALS.json",
+        "evidence_chain_file": "qualification/hsm-r16/EVIDENCE-CHAIN.json",
+        "no_application_reexecution": true,
+        "archive_checksums": 5,
+        "archive_run": 51891898384
+      },
+      "closeout": "Pre-testnet source freeze only; effective on verified authorized merge. Operational HSM-T01\u2013T15 and COM-9 remain gated."
     }
   ],
   "testnet": [
@@ -1860,6 +1972,9 @@
     "new_runs_dispatched": 0,
     "scope": "R01 documentation and narrow CI scheduler correction only",
     "historical_evidence": "Historical-only; no blanket inheritance",
-    "policy": "Commerce docs-only paths excluded from runtime security trigger. Workflow-only scheduling edits classified separately; Resource guards preserve existing executable job bodies. Actual workflow results recorded at PR closeout, not presumed."
-  }
+    "policy": "Commerce docs-only paths excluded from runtime security trigger. Workflow-only scheduling edits classified separately; Resource guards preserve existing executable job bodies. Actual workflow results recorded at PR closeout, not presumed.",
+    "final_freeze": "Evidence-only; no application reexecution; exact-source gates before PR and merge."
+  },
+  "freeze_manifest": "qualification/hsm-r16/FREEZE-MANIFEST.json",
+  "operational_deferrals": "qualification/hsm-r16/OPERATIONAL-DEFERRALS.json"
 }

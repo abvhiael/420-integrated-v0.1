@@ -1,0 +1,130 @@
+{
+  "base": "0a014b26e2bb0ac691cdf5e464faa041828e1901",
+  "changed": [
+    ".github/workflows/hsm-r16-closeout-scope.yml",
+    ".github/workflows/hsm-r16-freeze.yml",
+    "docs/commerce/HIGH-STREET-PRE-TESTNET-ROADMAP.md",
+    "docs/commerce/HSM-ACCEPTANCE.json",
+    "docs/commerce/HSM-R16-FREEZE.md",
+    "qualification/hsm-r16/CI-ACCOUNTABILITY.json",
+    "qualification/hsm-r16/EVIDENCE-CHAIN.json",
+    "qualification/hsm-r16/FREEZE-MANIFEST.json",
+    "qualification/hsm-r16/OPERATIONAL-DEFERRALS.json",
+    "qualification/hsm-r16/SHA256SUMS",
+    "qualification/hsm-r16/ci-impact.json",
+    "scripts/commerce/archive-hsm-r16.py",
+    "scripts/commerce/hsm-r16-ci-impact.py",
+    "scripts/commerce/hsm-r16-scope-owners.json",
+    "scripts/commerce/verify-hsm-r16-closeout.py",
+    "scripts/commerce/verify-hsm-r16-freeze.py"
+  ],
+  "matching": [
+    {
+      "path": ".github/workflows/docs-pages.yml",
+      "name": "420Docs Pages",
+      "events": [
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "build",
+        "deploy"
+      ]
+    },
+    {
+      "path": ".github/workflows/docs-qualify.yml",
+      "name": "420Docs Qualification",
+      "events": [
+        "pr",
+        "main-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "qualify"
+      ]
+    },
+    {
+      "path": ".github/workflows/hsm-r16-freeze.yml",
+      "name": "HSM-R16 final evidence and source freeze",
+      "events": [
+        "implementation-push"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "archive"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "custody",
+        "runtime"
+      ]
+    },
+    {
+      "path": ".github/workflows/resource-protocol-audit.yml",
+      "name": "420ResourceProtocol Audit Qualification",
+      "events": [
+        "pr"
+      ],
+      "workflow_run": null,
+      "jobs": [
+        "hsm-r15-scope",
+        "hsm-r14-scope",
+        "hsm-r13-scope",
+        "hsm-r12-scope",
+        "hsm-r11-scope",
+        "hsm-r10-scope",
+        "hsm-r09-scope",
+        "hsm-r08-scope",
+        "hsm-r07-scope",
+        "hsm-r06-scope",
+        "hsm-r05-scope",
+        "sb17-scope",
+        "hsm-r04-scope",
+        "hsm-r03-scope",
+        "dependency-scope",
+        "resource-contract-core",
+        "resource-storage",
+        "resource-runtime-sdk",
+        "resource-security"
+      ]
+    }
+  ],
+  "limitations": "Conservative static matching; job conditions, reusable jobs, external checks and branch protection assessed before PR creation."
+}

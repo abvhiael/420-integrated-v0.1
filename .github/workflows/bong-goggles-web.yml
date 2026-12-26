@@ -2,6 +2,10 @@ name: Bong Goggles Web Verification
 
 on:
   push:
+    # Dedicated scoped qualification branches have their own workflow.
+    branches-ignore:
+      - 'implementation/pt-06-dice'
+      - 'implementation/pt-07-currency'
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"

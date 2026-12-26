@@ -1,0 +1,242 @@
+{
+  "phase": "PT-03",
+  "status": "PASS",
+  "base": "0358cae6af257d530e86d30e08bcc1593dbe17aa",
+  "qualifiedSource": "700e8fa3922252337627fb60429c374cd15a3a5c",
+  "archiveCommit": "919796472de563ee303f75cbfa21f1414e770e9c",
+  "successfulRun": 51876360643,
+  "independentReadback": {
+    "archive": 51876360643,
+    "members": 11,
+    "matched": 11,
+    "method": "Independent SHA-256 recomputation of original archived bytes retrieved from GitHub."
+  },
+  "boardSpaces": 40,
+  "approvedDeeds": 29,
+  "accepted": 1647,
+  "rejected": 22,
+  "scenarios": 41,
+  "completedCoreMatches": [
+    {
+      "seats": 2,
+      "commands": 443
+    },
+    {
+      "seats": 4,
+      "commands": 617
+    },
+    {
+      "seats": 6,
+      "commands": 493
+    }
+  ],
+  "rulesSHA256": "753e83334e3e86602f85c17428dbb86e48091d700084108701a262964c1acf26",
+  "retainedQualifiedPaths": [
+    ".github/workflows/pt03-engine.yml",
+    "bong-goggles/web/core/potopoly-engine.js",
+    "bong-goggles/web/core/potopoly-rules.json",
+    "bong-goggles/web/scripts/qualify-web.mjs",
+    "bong-goggles/web/test/potopoly-engine.test.js",
+    "packages/potopoly/engine.go",
+    "packages/potopoly/engine_test.go",
+    "packages/potopoly/rules.json"
+  ],
+  "retainedPT01PT02Objects": 283,
+  "archivePaths": 12,
+  "policy": "Exact-source integration only after confirmed archive success and verification of main and all before/after Git blob identities. One-time skip CI/Cloudflare directives, no required protection bypass, no global workflow disabled, no rerun of unrelated or already qualified suites. Core qualification includes explicit PT-04 card acknowledgement boundary, not live release or full frontend build.",
+  "changes": [
+    {
+      "path": ".github/workflows/pt03-engine.yml",
+      "before": null,
+      "after": [
+        "100644",
+        "f83f0b0cf87ceb4c57f8b6a3d944cc573697d00f"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-engine.js",
+      "before": null,
+      "after": [
+        "100644",
+        "731653bdb964d6dab01cee6181f1e7dff5e368d6"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/core/potopoly-rules.json",
+      "before": null,
+      "after": [
+        "100644",
+        "a87e2c409785ea8d33e1f712ba69c8bb184b72ad"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/scripts/qualify-web.mjs",
+      "before": [
+        "100644",
+        "ddf233218349d54551bd9114bc718a99fde04a75"
+      ],
+      "after": [
+        "100644",
+        "e009dafbf62863752cb507597ac8922e6996edc7"
+      ]
+    },
+    {
+      "path": "bong-goggles/web/test/potopoly-engine.test.js",
+      "before": null,
+      "after": [
+        "100644",
+        "20acae4653b1637977b9ddfc3e610ce16998565c"
+      ]
+    },
+    {
+      "path": "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
+      "before": [
+        "100644",
+        "e8ed9bda10001535f08e5aed85a6b87e32db5bf4"
+      ],
+      "after": [
+        "100644",
+        "712969119c8c10dae06b9f1a66811aee56b93b24"
+      ]
+    },
+    {
+      "path": "docs/BONG-GOGGLES-ROADMAP.md",
+      "before": [
+        "100644",
+        "650dc64f349ae5420ea35650b37fc7e06abdc3c7"
+      ],
+      "after": [
+        "100644",
+        "41ff871a02b9aaa27c1a51754d1c0850ad5fb95a"
+      ]
+    },
+    {
+      "path": "docs/games/PT-03-ENGINE.md",
+      "before": null,
+      "after": [
+        "100644",
+        "1244bc3dbe2b929a3bd584f1cb88182cd54c63b4"
+      ]
+    },
+    {
+      "path": "packages/potopoly/engine.go",
+      "before": null,
+      "after": [
+        "100644",
+        "d03c2e703ab4e010c57ba3b5168d789bd5cb774f"
+      ]
+    },
+    {
+      "path": "packages/potopoly/engine_test.go",
+      "before": null,
+      "after": [
+        "100644",
+        "a20f6b7d3135ed79b818fbae10895a3aa34aad4f"
+      ]
+    },
+    {
+      "path": "packages/potopoly/rules.json",
+      "before": null,
+      "after": [
+        "100644",
+        "a87e2c409785ea8d33e1f712ba69c8bb184b72ad"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/GO.json",
+      "before": null,
+      "after": [
+        "100644",
+        "12fb10b374f2bf62c92392790fb69f5130915c0d"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/JS.json",
+      "before": null,
+      "after": [
+        "100644",
+        "88c156996d8ad29356213b4d3b14df9e8d773e6c"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/PARITY.json",
+      "before": null,
+      "after": [
+        "100644",
+        "1e1fde9dc7246eb5ef02f87542af1480a90abbb8"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/RECEIPT.json",
+      "before": null,
+      "after": [
+        "100644",
+        "0394ddc585af56a57beb8c9c805c5be697d8ac5f"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/RUN-ID",
+      "before": null,
+      "after": [
+        "100644",
+        "02a8cbcf33ce001e3503ffe742fd6b09e7207d61"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/SCOPE.json",
+      "before": null,
+      "after": [
+        "100644",
+        "1f9cf1f7dd4f369f32845351c31027be1375757f"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/SHA256SUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "b07b281d3f9e9fdf17a8f55a9a8e7ffefda47eba"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/SOURCE-CHECKSUMS",
+      "before": null,
+      "after": [
+        "100644",
+        "ee4268b7b9531c98c96326d2423a8fab7af9dd6c"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/SOURCE-SHA",
+      "before": null,
+      "after": [
+        "100644",
+        "02be9280892729c0628d6b36391623f52a360493"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/go.log",
+      "before": null,
+      "after": [
+        "100644",
+        "da630f4869876fc164218d38961e3463ae02363b"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/javascript.log",
+      "before": null,
+      "after": [
+        "100644",
+        "4ff2d1de0c46145e726005f13e73678b3a7be59d"
+      ]
+    },
+    {
+      "path": "qualification/pt03/run-51876360643/trace.jsonl",
+      "before": null,
+      "after": [
+        "100644",
+        "ffc388c9793237dc2aac5410d19fe86ec830f8cf"
+      ]
+    }
+  ]
+}

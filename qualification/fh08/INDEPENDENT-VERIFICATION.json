@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "scope": "wallet-free production publication only",
+  "deployedCommit": "c01ed4f10dfec642712593b3404ab1b39a58075b",
+  "deployment": "b92d3be3-ec0b-4930-9815-0754a4f3b2be",
+  "verifiedArchives": [
+    {
+      "run": 51867815839,
+      "artifact": 17880433472,
+      "source": "91d8fd9fecbaf6a37862fa8763a474d2e85cd79d",
+      "bytes": 7353,
+      "sha256": "f1c422e24168575e9e55094178cdd7be1848de0d94097a289f30e07e158e5e35",
+      "gitBlob": "8ded794ca1a984d2f5ececb999c462adb90ae225",
+      "checksums": 9
+    },
+    {
+      "run": 51872758912,
+      "artifact": 17882616603,
+      "source": "c3c5d753db4cb901d716dfc3570717ce2782a0ef",
+      "bytes": 121033,
+      "sha256": "de4c8d21b16f3d5364615c38809ab0a6ee898ac0e29d0d471bbabe033bfda902",
+      "gitBlob": "4b5e53c924bd1e291b64b2dad680fbde914f6396",
+      "checksums": 19
+    },
+    {
+      "run": 51874382772,
+      "artifact": 17883131979,
+      "source": "9b000021a89ba0059cb72613b27b52e07d51e97d",
+      "bytes": 835601,
+      "sha256": "3ab1fe67db07e11a6bf356c4ae18b6dd5758b20e1f33adb567ac2988016b84c2",
+      "gitBlob": "92066860a5549cfd72ed149c003fc5b9484c836e",
+      "checksums": 17
+    }
+  ],
+  "totalChecksums": 45,
+  "verification": [
+    "independently downloaded artifact bytes",
+    "SHA-256 and Git blob SHA-1 match repository tree",
+    "ZIP CRC and complete member checksum coverage",
+    "run/source identity",
+    "retained report and package byte identity",
+    "all live file hashes match published package",
+    "two full hand scenarios",
+    "exact canonical redirects",
+    "canonical before/after records identical"
+  ],
+  "liveAssets": 127,
+  "liveRuntime": 16,
+  "liveHands": 2,
+  "errors": 0,
+  "gameplayBackendRequests": 0,
+  "onlineFailClosed": true,
+  "authenticatedProduction": "deferred",
+  "fullFH08": "open",
+  "integrationBase": "2df510d3360c40b215d38c413d0b9ed83a148cd2"
+}

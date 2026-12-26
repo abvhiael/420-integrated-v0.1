@@ -1,6 +1,6 @@
 # GROW-R07 — Authenticated environmental telemetry and equipment observation
 
-Local implementation; qualification pending. NO_GO remains.
+Local functional qualification passed; exact integration pending. NO_GO remains.
 
 - Owner/manager register and permanently revoke scoped sensor public keys with declared calibration reference, calibration time/due date, expected cadence (10–3600 seconds) and optional existing equipment ID. Private key is generated and retained exclusively by the device/operator. Rotation or recalibration requires new sensor identity and key; old records remain intact. Equipment association is tenant/facility/zone constrained and limited to one active sensor per equipment record. Equipment catalogue provisioning remains operator-owned.
 - Device observations use native TLS 1.3 POST /v1/private/telemetry/ingest and Ed25519 signatures. No browser session, cookie, user-provided role, control command, or response other than success/failure is supported. Device identity is the registered key scoped to the signed tenant/facility/zone/sensor. Reject malformed, missing, duplicate, unknown or null fields and noncanonical values. Signature verifies at the HTTP boundary and write adapter; the attested SQL function locks and rechecks the same registered key, scope, current calibration and sequence before atomically inserting a durable reading. Strictly increasing sequence and measurement time reject replay, including concurrent duplicate attempts. Device observations require a fresh timestamp (no more than 30 seconds future, no older than three configured reporting intervals), finite valid metric and unit and range. Source and receipt timestamp are server-assigned.
@@ -10,3 +10,7 @@ Local implementation; qualification pending. NO_GO remains.
 - Private workspace exposes registry, revocation, manual readings, bounded history filters and read-only equipment lookup. History retains 366-day / 500-reading limits. Full pagination remains R09. Real hardware is not represented by simulated observations.
 
 See [real-hardware acceptance register](420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md).
+
+## GROW-R07 qualification evidence
+
+Initial run 52021934145 passed 53 Go tests/subtests, vet, backend build, 15 web tests, static build and Chromium; the historical fixture failed before migration 0018 because its zone ID was omitted. Corrective run 52022221835 passed ten migration assertions, signed-device TLS/real PostgreSQL integration and 12 affected dashboard/gateway tests/subtests. Four exact gofmt corrections are independently checked during integration. Permanent archives: `de7cb4e570479d142396ebe702a2bab4cfdeeefc` (21 entries) and `862d606e84b980981eb6848379f24687d47f197d` (15 entries). No successful application suite rerun. Simulated device qualification is distinct from [physical hardware acceptance](420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md); all eight physical criteria remain NOT EXECUTED. No actuation or live deployment is authorized. Release remains NO_GO.

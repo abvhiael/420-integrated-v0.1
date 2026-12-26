@@ -544,7 +544,39 @@
       "id": "GROW-R07",
       "title": "Environmental telemetry and equipment observation",
       "status": "IN_PROGRESS",
-      "qualification_status": "PENDING"
+      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "qualified_sha": "6a684fda5491444da2887d5eeba5c127d6141d14",
+      "qualified_on": "2026-12-26",
+      "qualification_run": 52022221835,
+      "initial_qualification_sha": "ab52b1f5bfc0747bf6208d6371328f9b26f1d659",
+      "initial_qualification_run": 52021934145,
+      "corrective_sha": "31026fe2a634b98032d1b96017abe0109fd3df8e",
+      "qualification": {
+        "migration_assertions_passed": 10,
+        "go_unit_tests_and_subtests_passed": 53,
+        "simulated_device_integration_tests_passed": 1,
+        "dashboard_gateway_tests_and_subtests_passed": 12,
+        "web_tests_passed": 15,
+        "chromium": "PASS",
+        "format_equivalence": "PR_GATE_REQUIRED",
+        "physical_actuation": "PROHIBITED",
+        "real_hardware": "NOT_EXECUTED_SEPARATE_REGISTER"
+      },
+      "evidence": {
+        "initial_archive": "de7cb4e570479d142396ebe702a2bab4cfdeeefc",
+        "initial_entries": 21,
+        "corrective_archive": "862d606e84b980981eb6848379f24687d47f197d",
+        "corrective_entries": 15,
+        "manifest_entries_verified": 36
+      },
+      "integration": "PENDING",
+      "release": "NO_GO",
+      "ci": {
+        "initial_failure": "missing zone ID in legacy migration fixture",
+        "corrective_failure": "four gofmt-only differences",
+        "successful_application_suites_repeated": 0,
+        "unrelated_workflow_runs": 0
+      }
     },
     {
       "id": "GROW-R08",

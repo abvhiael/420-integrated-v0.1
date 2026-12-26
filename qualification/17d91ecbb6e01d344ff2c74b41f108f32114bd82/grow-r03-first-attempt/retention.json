@@ -1,0 +1,10 @@
+{
+  "source": "17d91ecbb6e01d344ff2c74b41f108f32114bd82",
+  "run": 52005996864,
+  "job": 160796999540,
+  "result": "FORMAT_ONLY_FAILURE",
+  "application_tests": "NOT_RUN",
+  "migration": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "corrected_sha": "bb7442b513630c1ad279ba8f0d318484aaad4aab"
+}

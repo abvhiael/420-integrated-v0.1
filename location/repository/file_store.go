@@ -36,12 +36,21 @@ type FileStore struct {
 }
 
 func OpenFileStore(path string) (*FileStore, error) {
+	return openFileStore(path, true)
+}
+
+// OpenExistingFileStore never creates a missing publisher snapshot.
+func OpenExistingFileStore(path string) (*FileStore, error) {
+	return openFileStore(path, false)
+}
+
+func openFileStore(path string, create bool) (*FileStore, error) {
 	path = strings.TrimSpace(path)
 	if path == "" {
 		return nil, errors.New("place repository path is required")
 	}
 	s := &FileStore{path: path, items: map[string]model.Place{}, aliases: map[string]string{}}
-	if err := s.load(); err != nil {
+	if err := s.load(create); err != nil {
 		return nil, err
 	}
 	return s, nil
@@ -174,13 +183,15 @@ func (s *FileStore) Count() int {
 	return len(s.items)
 }
 
-func (s *FileStore) load() error {
+func (s *FileStore) load(create bool) error {
 	parent := filepath.Dir(s.path)
-	if err := os.MkdirAll(parent, 0o700); err != nil {
-		return fmt.Errorf("create place repository directory: %w", err)
+	if create {
+		if err := os.MkdirAll(parent, 0o700); err != nil {
+			return fmt.Errorf("create place repository directory: %w", err)
+		}
 	}
 	payload, err := os.ReadFile(s.path)
-	if errors.Is(err, os.ErrNotExist) {
+	if create && errors.Is(err, os.ErrNotExist) {
 		return s.persistLocked()
 	}
 	if err != nil {

@@ -55,7 +55,7 @@ export function normalizePage(payload,q){
   return item;
  });
  const cards=normalize({version:"v1",data:{items,empty:p.empty}});
- if(cards.length!==items.length||filterPlaces(cards,"ALL",q.query).length!==cards.length)throw Error("Invalid public projection");
+ if(cards.length!==items.length||cards.some(c=>!`${c.name} ${c.city} ${c.region} ${c.country}`.toLowerCase().includes(q.query.trim().toLowerCase())))throw Error("Invalid public projection");
  return {items:cards,total:p.total,revision:p.revision,nextOffset:p.nextOffset};
 }
 // Parse a bounded body, rejecting duplicate JSON object keys before JSON.parse
@@ -103,6 +103,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
  const el=id=>doc.getElementById(id);let items=[],category="ALL",mode="list",selected=null,revision="",offset=0,nextOffset,history=[],generation=0,controller=null,searchTimer,loading=false,available=false,total=0;
  const setStatus=s=>{el("status").textContent=s;};
  function detail(item){
+  if(!available||!items.includes(item))return;
   const dest=el("detail");dest.replaceChildren();dest.hidden=false;
   const h=doc.createElement("h3");h.textContent=item.name;dest.append(h);
   const dl=doc.createElement("dl");
@@ -110,13 +111,13 @@ export function boot(doc=globalThis.document,win=globalThis.window){
    const dt=doc.createElement("dt"),dd=doc.createElement("dd");dt.textContent=label;dd.textContent=value;dl.append(dt,dd);
   }dest.append(dl);
   const url=routeURL(item);if(url){const link=doc.createElement("a");link.href=url;link.rel="noopener noreferrer";link.target="_blank";link.textContent="View public point on OpenStreetMap ↗";dest.append(link);}
-  const close=doc.createElement("button");close.type="button";close.textContent="Close details";close.addEventListener("click",()=>{dest.hidden=true;selected=null;el("results").focus();});dest.append(close);
+  const close=doc.createElement("button");close.type="button";close.textContent="Close details";close.addEventListener("click",()=>{dest.replaceChildren();dest.hidden=true;selected=null;el("results").focus();});dest.append(close);
   dest.scrollIntoView({block:"nearest",behavior:"auto"});
  }
  function render(){
   if(loading||!available)return;
   const shown=items;const root=el("results");root.replaceChildren();root.tabIndex=-1;
-  if(!shown.length){setStatus(items.length?"No matching public places.":"No public farm or business places returned.");return;}
+  if(!shown.length){setStatus(el("search").value.trim()?"No matching public places.":"No public farm or business places returned.");return;}
   setStatus("Showing "+(offset+1)+"–"+(offset+shown.length)+" of "+total+" public places · source: 420Location");
   if(mode==="map"){
    const wrap=doc.createElement("div");wrap.className="map-panel";const note=doc.createElement("p");note.textContent="Public coordinates are plotted schematically, not on map tiles. Approximate regions appear only in the list below.";wrap.append(note);

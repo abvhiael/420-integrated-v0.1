@@ -25,7 +25,7 @@ func (f ReaderFunc) Read(ctx context.Context) (grow.View, error) { return f(ctx)
 
 type Handler struct {
 	reader reader
-	paged grow.PageReader
+	paged  grow.PageReader
 }
 
 // New binds the handler exclusively to the validated 420Location public SDK.
@@ -45,7 +45,7 @@ type page struct {
 	Empty      bool        `json:"empty"`
 	NextOffset *int        `json:"nextOffset,omitempty"`
 	Total      int         `json:"total"`
-	Revision string `json:"revision,omitempty"`
+	Revision   string      `json:"revision,omitempty"`
 }
 
 func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {

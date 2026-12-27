@@ -78,18 +78,31 @@ export function drawDice(ctx,frame){
   }
  }
 }
+const restingFrame=values=>values.map((value,i)=>({x:i?208:112,y:128,z:HALF,q:settledOrientation(value),hit:false}));
 export function createDicePresenter(canvas,status,{sound=()=>{},motion=()=>false,window=globalThis}={}){
  const ctx=canvas.getContext('2d');let raf=0,active=null,last=null,lastFrame=0;
- function finish(){if(!active)return;window.cancelAnimationFrame(raf);const {frames,roll}=active;const frame=frames.at(-1);drawDice(ctx,frame);canvas.dataset.faces=frame.map(d=>topFace(d.q)).join(',');canvas.dataset.rolling='false';status.textContent='Dice: '+roll.values.join(' + ')+' = '+roll.values.reduce((a,b)=>a+b,0);active=null;}
+ function finish(){if(!active)return;window.cancelAnimationFrame(raf);const {frames,roll}=active;const frame=frames.at(-1);drawDice(ctx,frame);canvas.dataset.faces=frame.map(d=>topFace(d.q)).join(',');canvas.dataset.idle='false';canvas.dataset.rolling='false';status.textContent='Dice: '+roll.values.join(' + ')+' = '+roll.values.reduce((a,b)=>a+b,0);active=null;}
+ function reset(){
+  finish();last=null;if(ctx)drawDice(ctx,restingFrame([1,1]));
+  // Ready dice are only a visual placeholder, never a committed result.
+  delete canvas.dataset.faces;canvas.dataset.idle='true';canvas.dataset.rolling='false';status.textContent='Ready to roll';
+ }
+ function restore(state){
+  reset();
+  if(state?.seq>0&&Array.isArray(state.dice)&&state.dice.length===2&&state.dice.every(v=>Number.isInteger(v)&&v>=1&&v<=6)){
+   const roll=committedDice(state);last=roll;if(ctx)drawDice(ctx,restingFrame(roll.values));
+   canvas.dataset.faces=roll.values.join(',');canvas.dataset.idle='false';status.textContent='Dice: '+roll.values.join(' + ')+' = '+roll.values.reduce((a,b)=>a+b,0);
+  }
+ }
  function play(state,seed){
   const roll=committedDice(state);if(last&&last.matchId===roll.matchId&&roll.seq<=last.seq)return false;
   if(!ctx)return false;
-  finish();last=roll;const frames=motion()?[roll.values.map((value,i)=>({x:i?208:112,y:128,z:HALF,q:settledOrientation(value),hit:false}))]:makeTrajectory(state,seed);active={frames,roll,start:null};lastFrame=0;canvas.dataset.rolling='true';delete canvas.dataset.faces;status.textContent='Dice rolling';
+  finish();last=roll;const frames=motion()?[restingFrame(roll.values)]:makeTrajectory(state,seed);active={frames,roll,start:null};lastFrame=0;canvas.dataset.rolling='true';canvas.dataset.idle='false';delete canvas.dataset.faces;status.textContent='Dice rolling';drawDice(ctx,frames[0]);
   if(motion()){finish();return true;}
   function tick(now){if(!active)return;if(active.start===null)active.start=now;const i=Math.min(STEPS,Math.floor((now-active.start)/STEP_MS));if(motion()||i===STEPS){finish();return;}drawDice(ctx,frames[i]);if(i!==lastFrame&&frames[i].some(d=>d.hit)){try{sound();}catch{}}lastFrame=i;raf=window.requestAnimationFrame(tick);}
   raf=window.requestAnimationFrame(tick);return true;
  }
- return {play,finish,destroy(){finish();last=null;},get rolling(){return active!==null;}};
+ reset();return {play,finish,restore,reset,destroy(){finish();last=null;},get rolling(){return active!==null;}};
 }
 export function createDiceSound(win){
  let audio=null,last=0;

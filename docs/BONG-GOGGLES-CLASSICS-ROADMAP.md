@@ -106,6 +106,8 @@ Games are zero-wager and require no blockchain transaction or mandatory 420Walle
 
 **PT-UX02 Potopoly — QUALIFIED, LIVE AND CLOSED.** [Acceptance](games/PT-UX02-VISIBILITY.md), [production evidence](../qualification/ptux02/publication-52048706516/), [live game](https://bonggoggles.420integrated.org/games/potopoly/). Canonical deployment f7ed4eed-1704-4b92-ba81-1e1d5f136476. Two runtime checks and six live Chromium scenarios passed; 56/56 combined independent hashes. Larger visible banknotes and minimum 1,500ms computer card dwell in all three pace modes live; PT-UX03 separately addresses foreground dice and development marker visibility.
 
+**PT-UX03 Potopoly — QUALIFIED; live publication pending.** [Acceptance](games/PT-UX03-TABLETOP.md), [tabletop evidence](../qualification/ptux03/run-52060913166/), [card evidence](../qualification/ptux03/run-52062035141/), [development evidence](../qualification/ptux03/run-52062683572/). Persistent foreground central dice; enlarged counted Grow Room markers and distinct Cannabis Complex; explicit OK for all drawn cards (supersedes automatic 1,500ms dismissal on publication); human colour-set development menu with costs and eligibility. Nine staged browser scenarios, 115 canonical development checks and 61/61 independent evidence hashes passed. Retained artifact 17957660244; four runtime replacements, 2,121 unchanged; no rebuild. Live acceptance pending.
+
 ## Fixed sequence — Main Classics
 
 | Milestone | Game | Seats | Required game-specific scope |

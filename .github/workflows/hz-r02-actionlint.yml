@@ -1,0 +1,33 @@
+name: HZ-R02 Resource actionlint diagnosis only
+on:
+  push:
+    branches: ['qualification/hz-r02-creative-registry']
+    paths: ['.github/workflows/hz-r02-actionlint.yml']
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Diagnose workflow syntax against unchanged baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/hz-r02-actionlint
+          cd /tmp/hz-r02-actionlint
+          for name in resource-protocol-audit resource-8a8-capacity-manifest; do
+            for ref in 03a12d5305bfba5a514754e5da065fe52e0cf9d0 520db05d3573c156e7f980bbf9177499d379f8ab; do
+              gh api "repos/$GITHUB_REPOSITORY/contents/.github/workflows/$name.yml?ref=$ref" --jq .content | base64 -d > "$name-$ref.yml"
+            done
+          done
+          if ! command -v actionlint >/dev/null; then
+            GOBIN=/tmp/hz-r02-actionlint go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+            export PATH="/tmp/hz-r02-actionlint:$PATH"
+          fi
+          for f in *.yml; do
+            echo "===== $f ====="
+            actionlint -no-color -shellcheck= -pyflakes= "$f" || true
+          done

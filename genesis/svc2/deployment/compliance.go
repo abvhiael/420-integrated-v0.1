@@ -26,10 +26,11 @@ func policySensitive(p model.Place)bool{
  switch p.Category{case model.CategoryDispensary,model.CategoryRental,model.CategoryHotel,model.CategoryServiceProvider:return true};return false
 }
 func filterPlaces(ctx context.Context,places []model.Place,tenant string,policy DiscoveryPolicy)(filteredPlaces,error){
- if len(places)>uikit.MaxMapItems{return nil,errors.New("public place bound exceeded")}
  out:=filteredPlaces{};pending:=[]model.Place{}
+ count:=0
  for _,p:=range places{
   if p.Visibility!=model.VisibilityPublic{continue}
+  count++;if count>uikit.MaxPublicDirectoryItems{return nil,errors.New("public place bound exceeded")}
   if p.Validate()!=nil{return nil,errors.New("invalid public place")}
   if policy==nil{if !policySensitive(p){out=append(out,p)};continue}
   pending=append(pending,p)

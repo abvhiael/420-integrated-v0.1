@@ -67,7 +67,7 @@ func TestSecurityStaleDiscoveryDoesNotOverrideCanonicalEvent(t *testing.T) {
  } {
   t.Run(tc.name,func(t *testing.T){
    response:=httptest.NewRecorder()
-   Server{Events:tc.events,Discovery:index}.Handler().ServeHTTP(response,httptest.NewRequest(http.MethodGet,path,nil))
+   Server{Places:placeSource{securityPlace("venue-public",locationmodel.VisibilityPublic,locationmodel.PrecisionApproximate,nil,nil)},Events:tc.events,Discovery:index}.Handler().ServeHTTP(response,httptest.NewRequest(http.MethodGet,path,nil))
    if response.Code!=http.StatusOK {t.Fatalf("status=%d body=%s",response.Code,response.Body.String())}
    found:=strings.Contains(response.Body.String(),"Public community event")
    if found!=tc.visible {t.Fatalf("stale discovery exposure=%t, expected=%t: %s",found,tc.visible,response.Body.String())}

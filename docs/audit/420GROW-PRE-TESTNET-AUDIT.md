@@ -98,3 +98,5 @@ GROW-AUD-009 local sensor/equipment observation integration closed by [GROW-R07]
 GROW-AUD-010 local reconciliation closed by [GROW-R08](420GROW-R08-INVENTORY.md), PR #1843. Live production reconciliation not executed; R16 acceptance remains required.
 
 GROW-AUD-008 local service/API/UI coverage CLOSED by [GROW-R09](420GROW-R09-DASHBOARD.md), PR #1845, after R05 and R06. GROW-AUD-014 remains OPEN: R09 pagination and representative commercial-scale qualification completed; R15 reliability, concurrency, recovery and remaining capacity acceptance outstanding. No live production-scale claim.
+
+GROW-AUD-007 local pagination, Registry-reference provenance, canonical visibility, removal, malformed response and outage behavior qualified and merged in [GROW-R10](420GROW-R10-DISCOVERY.md), PR #1847. The live-source component remains OPEN under R16; no live deployment or source claim.

@@ -1,5 +1,5 @@
 {
-  "status": "qualified-awaiting-live-publication",
+  "status": "qualified-live-closed-effective-on-verified-main-merge",
   "baseline": "d943151e67ab6883b22576e008b8b562d1144d89",
   "originalBase": "6d93a43e5f4496fe89a70c7b4f4c4fa25d67b4ac",
   "qualifiedSource": "5b3b19a41c508aee953d2ee00c274247a4a43e8e",
@@ -117,5 +117,45 @@
     "qualification/ptux01/run-52038226997/tabletop/retained-package.sha256": "ddb613f80bc77064b26991e9f3514d75643fc03b",
     "qualification/ptux01/run-52038226997/tabletop/runtime-config.log": "2e5e2803ad46ce0144359009f5951f30b2335d87"
   },
-  "productionMultiplayer": false
+  "productionMultiplayer": false,
+  "publication": {
+    "run": 52040574624,
+    "archiveCommit": "686701cd0aaecfca075a91009c99a5fd2aa0f3ac",
+    "archivePath": "qualification/ptux01/publication-52040574624/",
+    "checksums": 19,
+    "totalChecksums": 78,
+    "deployment": "e56084b6-427b-46ab-b833-655305ea1eb7",
+    "qualifiedSource": "5b3b19a41c508aee953d2ee00c274247a4a43e8e",
+    "scenarios": 3,
+    "runtime": 10,
+    "productionPins": {
+      "qualification/ptux01/publication-52040574624/BROWSER.json": "9e98f51fdc95e26bf041081449493ac124231cbf",
+      "qualification/ptux01/publication-52040574624/FINAL-STATUS.txt": "65b626c1141bd020690982bec1b698f8cd63017e",
+      "qualification/ptux01/publication-52040574624/LIVE-CONFIG.json": "8f7a1bcb2de089b9bd601e9cdbf963b34103ddac",
+      "qualification/ptux01/publication-52040574624/MERGED-SOURCE": "c4514b6b711af26c0ec778808b9d7cda01b940dd",
+      "qualification/ptux01/publication-52040574624/PACKAGE-RECEIPT.json": "1eff14fd276ed4e73d8170e5211a8fc8c236972a",
+      "qualification/ptux01/publication-52040574624/PATCH.json": "e1c33d350847cb2d56dc68fb691163e7f43d6aa5",
+      "qualification/ptux01/publication-52040574624/RECEIPT.json": "3817fdb0045b7afc7edd380b6017e5f6f71de559",
+      "qualification/ptux01/publication-52040574624/RETAINED-STAGED-BROWSER.json": "edcbe990736dd40e1fa5f8ad6b2453c1810543dc",
+      "qualification/ptux01/publication-52040574624/RUN-ID": "ea4adda1f132997e2b7898d002e7e08be3c3953c",
+      "qualification/ptux01/publication-52040574624/SHA256SUMS": "bffb6bf143ee567308c196bda3467c0b5a2f4121",
+      "qualification/ptux01/publication-52040574624/SOURCE-SHA": "c4514b6b711af26c0ec778808b9d7cda01b940dd",
+      "qualification/ptux01/publication-52040574624/deploy.log": "09916f01b98bb30b5d6806245abff5ae5197960f",
+      "qualification/ptux01/publication-52040574624/downloaded-package.sha256": "7d2dfcb279f3fa3d1853e8ecf8844caed176837f",
+      "qualification/ptux01/publication-52040574624/integration.log": "03bb6d44532fb9aebb369b26d6206fd5300364e2",
+      "qualification/ptux01/publication-52040574624/package.log": "395b75258fa59f0a18ab8138900d20fad8475185",
+      "qualification/ptux01/publication-52040574624/package.sha256": "7d2dfcb279f3fa3d1853e8ecf8844caed176837f",
+      "qualification/ptux01/publication-52040574624/pages-after.json": "a188a78f9994b06e7f601296c1cc9495ae254dd9",
+      "qualification/ptux01/publication-52040574624/pages-before.json": "be5a819587d6ac0a377767614834dfd13c7eb518",
+      "qualification/ptux01/publication-52040574624/previous-runtime.json": "5268b8264516c75b5183787d6fcf5b3172950cfe",
+      "qualification/ptux01/publication-52040574624/public.log": "c8642ac43839c3291a77377e850ed29a438550a0"
+    },
+    "userAccepted": true
+  },
+  "closeout": {
+    "baseline": "1fcff68192ace0afc83c1d69b309bdfe0a6ad333",
+    "concurrentPaths": 41,
+    "overlap": 0,
+    "productionMultiplayer": false
+  }
 }

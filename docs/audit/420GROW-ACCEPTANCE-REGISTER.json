@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–R09 closed; GROW-R10 proposed, not initiated",
+  "scope_authorization": "GROW-R01–R10 closed; GROW-R11 proposed, not initiated",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -886,7 +886,116 @@
     {
       "id": "GROW-R10",
       "title": "420Location, Registry and public discovery",
-      "status": "PROPOSED"
+      "status": "CLOSED",
+      "qualification_status": "PASS",
+      "qualified_sha": "4a3325187436d5de4c9a3f8af4c29e35131e769d",
+      "qualified_on": "2026-12-26",
+      "qualification_run": 52041319538,
+      "initial_qualification_sha": "02d52fffeea55e7f4f00d151cfd34760fb8393bd",
+      "initial_qualification_run": 52041027008,
+      "qualification": {
+        "initial_go_tests_and_subtests_passed": 57,
+        "corrective_go_tests_and_subtests_passed": 8,
+        "web_tests_passed": 9,
+        "chromium": "PASS",
+        "public_listings_traversed": 640,
+        "private_dependency_isolation": "PASS",
+        "build": "PASS",
+        "format": "PASS",
+        "source_lifecycle": "PASS",
+        "distinct_go_tests_and_subtests_passed": 61
+      },
+      "evidence": {
+        "initial_archive": "4aa76b74a5eac446dd81a9692920f9373cee4687",
+        "initial_entries": 19,
+        "corrective_archive": "478ef44a9b6b0c651385ea73fd4df84004168e44",
+        "corrective_entries": 9,
+        "manifest_entries_verified": 39,
+        "original_manifest_entries_verified": 28,
+        "pr_manifest_entries_verified": 11,
+        "total_manifest_entries_verified": 39,
+        "pr_archive_commit": "999e880d7fc0e2a9f490ab493b87b09181366e0e",
+        "pr_archive_path": "qualification/4b17e2f1b90770651973a2c555e5801c90768462/grow-r10-pr-closeout",
+        "pr_manifest_sha256": "ffab1f7dd4c0e36c080c884f32a316cfa6db2d46865bc1876ea811904ac76277",
+        "qualification_manifest_entries_verified": 28
+      },
+      "integration": "MERGED_AND_CLOSED",
+      "release": "NO_GO",
+      "ci": {
+        "initial_failure": "Three existing shared event tests constructed a nil canonical place source despite requiring linked public places; unchanged privacy filter correctly rejected them.",
+        "corrective_disposition": "Supplied canonical public place fixtures; retained production filter; reran only three affected tests and outstanding build/dependency checks.",
+        "successful_application_suites_repeated": 0,
+        "unrelated_workflows_executed": 0,
+        "previously_passed_subtests_reexecuted_inside_failed_parent": 4
+      },
+      "closed_on": "2026-12-26",
+      "merge_sha": "46a0be594a2ec18cfd3da9a8876e12be9cb7db48",
+      "pull_request": 1847,
+      "manifest_entries_verified": 39,
+      "original_manifest_entries_verified": 28,
+      "pr_manifest_entries_verified": 11,
+      "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_GROW_R16_REQUIRED",
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-26",
+        "pull_request": 1847,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1847",
+        "merge_sha": "46a0be594a2ec18cfd3da9a8876e12be9cb7db48",
+        "merged_at": "2026-12-27T02:05:49Z",
+        "exact_pr_head": "4b17e2f1b90770651973a2c555e5801c90768462",
+        "qualification_base": "d943151e67ab6883b22576e008b8b562d1144d89",
+        "integration_base": "5568f80a22d00f95b170da37447c33e68f78dc59",
+        "qualified_source": "4a3325187436d5de4c9a3f8af4c29e35131e769d",
+        "qualification_run": 52041319538,
+        "merged_tree": "4f79754ae523c26c65ff20830430881312ad7c21",
+        "merge_pr_paths_match_exactly": true,
+        "concurrent_reconciliation": {
+          "paths": 90,
+          "overlapping_pr_paths": 0,
+          "qualified_dependency_changes": 0,
+          "tree_mismatches": 0,
+          "concurrent_paths_preserved": 90
+        },
+        "ci": {
+          "exact_pr_changed_paths": 37,
+          "workflow_owners": 10,
+          "scope_jobs_passed": 10,
+          "existing_jobs_skipped": 141,
+          "reused_historical_scope_slots": 8,
+          "new_shared_scope_slots": 2,
+          "successful_application_suites_repeated": 0,
+          "previously_passed_subtests_reexecuted_inside_failed_parent": 4,
+          "unrelated_application_jobs_executed": 0,
+          "manual_dispatches": 0,
+          "pr_runs": [
+            52041766091,
+            52041766410,
+            52041766046,
+            52041766074,
+            52041766295,
+            52041766395,
+            52041766379,
+            52041766112,
+            52041766262,
+            52041766338
+          ]
+        },
+        "merge_requirements": {
+          "protected": false,
+          "active_rulesets": 0,
+          "mergeable": true,
+          "external_disposition": "Legacy combined status pending with zero contexts; no enforced status checks; all ten exact-source Actions scope runs passed."
+        },
+        "evidence": {
+          "original_manifest_entries_verified": 28,
+          "pr_manifest_entries_verified": 11,
+          "total_manifest_entries_verified": 39,
+          "pr_archive_commit": "999e880d7fc0e2a9f490ab493b87b09181366e0e",
+          "pr_archive_path": "qualification/4b17e2f1b90770651973a2c555e5801c90768462/grow-r10-pr-closeout",
+          "pr_manifest_sha256": "ffab1f7dd4c0e36c080c884f32a316cfa6db2d46865bc1876ea811904ac76277"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R11",
@@ -997,9 +1106,12 @@
       "priority": "P1",
       "title": "Public directory live source/scaling",
       "remediation": [
-        "GROW-R10"
+        "GROW-R10",
+        "GROW-R16"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "r10_disposition": "LOCAL_PUBLIC_SOURCE_PAGINATION_PRIVACY_AND_REGISTRY_PROVENANCE_QUALIFIED_MERGED_AND_CLOSED",
+      "remaining_external_acceptance": "R16 configured live canonical publisher endpoint, public deployment and network/policy availability verification; no production source or publication claim"
     },
     {
       "id": "GROW-AUD-008",

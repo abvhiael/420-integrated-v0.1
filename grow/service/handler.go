@@ -4,7 +4,9 @@ package service
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -21,13 +23,17 @@ type ReaderFunc func(context.Context) (grow.View, error)
 
 func (f ReaderFunc) Read(ctx context.Context) (grow.View, error) { return f(ctx) }
 
-type Handler struct{ reader reader }
+type Handler struct {
+	reader reader
+	paged  grow.PageReader
+}
 
 // New binds the handler exclusively to the validated 420Location public SDK.
 func New(source interface {
 	Places(context.Context) (uikit.View, error)
 }) Handler {
-	return Handler{reader: ReaderFunc(func(ctx context.Context) (grow.View, error) { return grow.Read(ctx, source) })}
+	paged, _ := source.(grow.PageReader)
+	return Handler{reader: ReaderFunc(func(ctx context.Context) (grow.View, error) { return grow.Read(ctx, source) }), paged: paged}
 }
 
 type response struct {
@@ -39,6 +45,7 @@ type page struct {
 	Empty      bool        `json:"empty"`
 	NextOffset *int        `json:"nextOffset,omitempty"`
 	Total      int         `json:"total"`
+	Revision   string      `json:"revision,omitempty"`
 }
 
 func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -58,9 +65,13 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		fail(http.StatusMethodNotAllowed)
 		return
 	}
-	q := r.URL.Query()
+	q, queryErr := url.ParseQuery(r.URL.RawQuery)
+	if queryErr != nil {
+		fail(http.StatusBadRequest)
+		return
+	}
 	for key, values := range q {
-		if key != "category" && key != "query" && key != "limit" && key != "offset" || len(values) != 1 {
+		if key != "category" && key != "query" && key != "limit" && key != "offset" && key != "revision" || len(values) != 1 {
 			fail(http.StatusBadRequest)
 			return
 		}
@@ -93,12 +104,33 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		offset = v
 	}
-	if h.reader == nil {
+	if h.reader == nil && h.paged == nil {
 		fail(http.StatusServiceUnavailable)
 		return
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 8*time.Second)
 	defer cancel()
+	if h.paged != nil {
+		if category == "" || category == "ALL" {
+			category = "FARM,BUSINESS"
+		}
+		request := uikit.PlaceQuery{Category: category, Query: query, Limit: limit, Offset: offset, Revision: q.Get("revision")}
+		if request.Validate() != nil {
+			fail(http.StatusBadRequest)
+			return
+		}
+		result, err := grow.ReadPage(ctx, h.paged, request)
+		if errors.Is(err, uikit.ErrPageChanged) {
+			fail(http.StatusConflict)
+			return
+		}
+		if err != nil {
+			fail(http.StatusServiceUnavailable)
+			return
+		}
+		_ = json.NewEncoder(w).Encode(response{Version: "v1", Data: page{Items: result.Items, Empty: result.Empty, Total: result.Total, NextOffset: result.NextOffset, Revision: result.Revision}})
+		return
+	}
 	view, err := h.reader.Read(ctx)
 	if err != nil {
 		fail(http.StatusServiceUnavailable)

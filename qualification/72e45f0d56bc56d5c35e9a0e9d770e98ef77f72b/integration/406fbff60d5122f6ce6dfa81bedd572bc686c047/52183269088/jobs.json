@@ -1,0 +1,81 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161365503336",
+      "completed_at": "2026-12-27T22:46:58Z",
+      "conclusion": "success",
+      "created_at": "2026-12-27T22:45:47Z",
+      "head_branch": "implementation/hz-r03-rights",
+      "head_sha": "406fbff60d5122f6ce6dfa81bedd572bc686c047",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52183269088/job/161365503336",
+      "id": 161365503336,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "trigger-inventory",
+      "node_id": "CR_kwDOUDQ1jc8AAAAlkiItaA",
+      "run_attempt": 1,
+      "run_id": 52183269088,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52183269088",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000220615,
+      "runner_name": "GitHub Actions 1000220615",
+      "started_at": "2026-12-27T22:45:54Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-27T22:45:55Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-27T22:45:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:46:57Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "started_at": "2026-12-27T22:45:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:46:57Z",
+          "conclusion": "success",
+          "name": "Exact candidate SHA",
+          "number": 3,
+          "started_at": "2026-12-27T22:46:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:46:57Z",
+          "conclusion": "success",
+          "name": "Assert eleven complete retained inventories with no implicit triggers",
+          "number": 4,
+          "started_at": "2026-12-27T22:46:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:46:57Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 8,
+          "started_at": "2026-12-27T22:46:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:46:57Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "started_at": "2026-12-27T22:46:57Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161365503336",
+      "workflow_name": "CI-GUARD-02 Expensive Workflow Trigger Isolation"
+    }
+  ],
+  "total_count": 1
+}

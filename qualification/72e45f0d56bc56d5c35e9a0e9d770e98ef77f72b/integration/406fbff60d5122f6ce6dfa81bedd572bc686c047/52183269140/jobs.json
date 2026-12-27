@@ -1,0 +1,213 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161365503520",
+      "completed_at": "2026-12-27T22:45:53Z",
+      "conclusion": "success",
+      "created_at": "2026-12-27T22:45:48Z",
+      "head_branch": "implementation/hz-r03-rights",
+      "head_sha": "406fbff60d5122f6ce6dfa81bedd572bc686c047",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52183269140/job/161365503520",
+      "id": 161365503520,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "hz-r02-scope / scope",
+      "node_id": "CR_kwDOUDQ1jc8AAAAlkiIuIA",
+      "run_attempt": 1,
+      "run_id": 52183269140,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52183269140",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000220616,
+      "runner_name": "GitHub Actions 1000220616",
+      "started_at": "2026-12-27T22:45:49Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-27T22:45:50Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-27T22:45:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:45:51Z",
+          "conclusion": "success",
+          "name": "Verify exact HZ-R03 qualified source and restricted integration diff",
+          "number": 2,
+          "started_at": "2026-12-27T22:45:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:45:51Z",
+          "conclusion": "skipped",
+          "name": "Verify exact qualified source and restricted integration diff",
+          "number": 3,
+          "started_at": "2026-12-27T22:45:51Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:45:51Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 4,
+          "started_at": "2026-12-27T22:45:51Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161365503520",
+      "workflow_name": "Creative Reference Indexer"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161365536850",
+      "completed_at": "2026-12-27T22:47:55Z",
+      "conclusion": "success",
+      "created_at": "2026-12-27T22:45:53Z",
+      "head_branch": "implementation/hz-r03-rights",
+      "head_sha": "406fbff60d5122f6ce6dfa81bedd572bc686c047",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52183269140/job/161365536850",
+      "id": 161365536850,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "rebuild",
+      "node_id": "CR_kwDOUDQ1jc8AAAAlkiKwUg",
+      "run_attempt": 1,
+      "run_id": 52183269140,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52183269140",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000220632,
+      "runner_name": "GitHub Actions 1000220632",
+      "started_at": "2026-12-27T22:45:58Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-27T22:46:00Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-27T22:45:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:46:17Z",
+          "conclusion": "success",
+          "name": "Initialize containers",
+          "number": 2,
+          "started_at": "2026-12-27T22:46:00Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:40Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 3,
+          "started_at": "2026-12-27T22:46:17Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:40Z",
+          "conclusion": "skipped",
+          "name": "Restore exact verified Decision",
+          "number": 4,
+          "started_at": "2026-12-27T22:47:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:41Z",
+          "conclusion": "success",
+          "name": "Restore exact HZ-R03 Decision",
+          "number": 5,
+          "started_at": "2026-12-27T22:47:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:41Z",
+          "conclusion": "skipped",
+          "name": "Install Foundry",
+          "number": 6,
+          "started_at": "2026-12-27T22:47:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:41Z",
+          "conclusion": "skipped",
+          "name": "Generate Decision",
+          "number": 7,
+          "started_at": "2026-12-27T22:47:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:41Z",
+          "conclusion": "success",
+          "name": "Install Node.js",
+          "number": 8,
+          "started_at": "2026-12-27T22:47:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:43Z",
+          "conclusion": "success",
+          "name": "Install indexer dependencies",
+          "number": 9,
+          "started_at": "2026-12-27T22:47:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:44Z",
+          "conclusion": "success",
+          "name": "Build indexer",
+          "number": 10,
+          "started_at": "2026-12-27T22:47:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:53Z",
+          "conclusion": "success",
+          "name": "Rebuild/reference projection tests",
+          "number": 11,
+          "started_at": "2026-12-27T22:47:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:53Z",
+          "conclusion": "success",
+          "name": "Post Install Node.js",
+          "number": 20,
+          "started_at": "2026-12-27T22:47:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:53Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 21,
+          "started_at": "2026-12-27T22:47:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:53Z",
+          "conclusion": "success",
+          "name": "Stop containers",
+          "number": 22,
+          "started_at": "2026-12-27T22:47:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:47:53Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "started_at": "2026-12-27T22:47:53Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161365536850",
+      "workflow_name": "Creative Reference Indexer"
+    }
+  ],
+  "total_count": 2
+}

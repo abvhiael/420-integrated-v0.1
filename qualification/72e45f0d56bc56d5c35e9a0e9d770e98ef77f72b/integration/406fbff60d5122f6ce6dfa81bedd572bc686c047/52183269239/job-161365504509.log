@@ -1,0 +1,86 @@
+﻿2026-12-27T22:45:51.7280339Z Current runner version: '2.338.2'
+2026-12-27T22:45:51.7305149Z ##[group]Runner Image Provisioner
+2026-12-27T22:45:51.7306046Z Hosted Compute Agent
+2026-12-27T22:45:51.7306803Z Version: 20261111.635
+2026-12-27T22:45:51.7307491Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-27T22:45:51.7308254Z Build Date: 2026-11-11T01:49:01Z
+2026-12-27T22:45:51.7309021Z Worker ID: {aed2b9c4-79e7-46c7-91e7-4defbc1f75a6}
+2026-12-27T22:45:51.7310123Z Region: westus2
+2026-12-27T22:45:51.7310759Z Cloud: Azure
+2026-12-27T22:45:51.7311402Z ##[endgroup]
+2026-12-27T22:45:51.7313279Z ##[group]Operating System
+2026-12-27T22:45:51.7314028Z Ubuntu
+2026-12-27T22:45:51.7314612Z 24.04.5
+2026-12-27T22:45:51.7315190Z LTS
+2026-12-27T22:45:51.7315821Z ##[endgroup]
+2026-12-27T22:45:51.7316390Z ##[group]Runner Image
+2026-12-27T22:45:51.7317058Z Image: ubuntu-24.04
+2026-12-27T22:45:51.7317666Z Version: 20261129.29.1
+2026-12-27T22:45:51.7319013Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-27T22:45:51.7320829Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-27T22:45:51.7321893Z ##[endgroup]
+2026-12-27T22:45:51.7323062Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T22:45:51.7325294Z Contents: read
+2026-12-27T22:45:51.7325958Z Metadata: read
+2026-12-27T22:45:51.7326541Z ##[endgroup]
+2026-12-27T22:45:51.7328672Z Secret source: Actions
+2026-12-27T22:45:51.7329943Z Cache mode: write
+2026-12-27T22:45:51.7331002Z Prepare workflow directory
+2026-12-27T22:45:51.7722042Z Prepare all required actions
+2026-12-27T22:45:51.7841178Z Uses: abvhiael/420-integrated-v0.1/.github/workflows/hz-r02-closeout-scope.yml@refs/pull/1865/merge (54c9119f297ec53784907d7ba660005185c6194f)
+2026-12-27T22:45:51.7846546Z Complete job name: hz-r02-scope / scope
+2026-12-27T22:45:51.9408189Z ##[group]Run python3 - <<'PY'
+2026-12-27T22:45:51.9409344Z [36;1mpython3 - <<'PY'[0m
+2026-12-27T22:45:51.9410816Z [36;1mimport base64,hashlib,json,os,subprocess[0m
+2026-12-27T22:45:51.9411986Z [36;1mrepo=os.environ["REPOSITORY"][0m
+2026-12-27T22:45:51.9413034Z [36;1mhead=os.environ["HEAD"][0m
+2026-12-27T22:45:51.9413993Z [36;1mbase=os.environ["BASE"][0m
+2026-12-27T22:45:51.9415108Z [36;1moriginal="c3ed70cfe979e98974b012dbd93199df3cb02801"[0m
+2026-12-27T22:45:51.9416513Z [36;1mcandidate="72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b"[0m
+2026-12-27T22:45:51.9417897Z [36;1marchive="d81054fe6d269afaa5b341564ce6737f15ea0445"[0m
+2026-12-27T22:45:51.9439276Z [36;1mexpected=set([".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420hz-gca-15.yml",".github/workflows/420hz-gca-milestones.yml",".github/workflows/420hz-gca.yml",".github/workflows/420hz-web.yml",".github/workflows/420indexer.yml",".github/workflows/bg-backgammon-qualification.yml",".github/workflows/contracts-hardening.yml",".github/workflows/creative-indexer.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml","contracts/src/creative/catalog/CatalogRegistry420.sol","contracts/src/creative/core/CreatorProfileRegistry420.sol","contracts/src/creative/music/RecordingRegistry420.sol","contracts/src/creative/music/WorkRegistry420.sol","contracts/src/creative/rights/AuthorizationRegistry420.sol","contracts/src/creative/rights/ContributorRegistry420.sol","contracts/src/creative/rights/LicenseRegistry420.sol","contracts/src/creative/rights/RightsRegistry420.sol","contracts/src/creative/shared/CreativeTypes420.sol","contracts/test/CatalogRegistry420.t.sol","contracts/test/CreativeKernelAcceptance420.t.sol","docs/audit/420hz-r01/acceptance-register.json","docs/audit/420hz-r03/README.md","hz/generate/src/jobs.js","hz/generate/src/production-security.js","hz/generate/src/provenance.js","hz/generate/src/register-publish.js","hz/generate/src/schema.js","hz/generate/test/rights-consent.test.js","scripts/qualification-policy/test_trigger_isolation.py","scripts/qualification-policy/verify-trigger-isolation.py"])[0m
+2026-12-27T22:45:51.9471939Z [36;1mallowed=set([".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420hz-gca-15.yml",".github/workflows/420hz-gca-milestones.yml",".github/workflows/420hz-gca.yml",".github/workflows/420hz-web.yml",".github/workflows/420indexer.yml",".github/workflows/bg-backgammon-qualification.yml",".github/workflows/contracts-hardening.yml",".github/workflows/creative-indexer.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml","docs/audit/420hz-r01/acceptance-register.json","scripts/qualification-policy/test_trigger_isolation.py","scripts/qualification-policy/verify-trigger-isolation.py"])[0m
+2026-12-27T22:45:51.9484355Z [36;1mdef api(p):[0m
+2026-12-27T22:45:51.9485632Z [36;1m    return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))[0m
+2026-12-27T22:45:51.9487074Z [36;1mdef compare(a,b):[0m
+2026-12-27T22:45:51.9488015Z [36;1m    r=api("compare/"+a+"..."+b)[0m
+2026-12-27T22:45:51.9489157Z [36;1m    assert len(r["files"])<300,"comparison truncated"[0m
+2026-12-27T22:45:51.9490460Z [36;1m    return r[0m
+2026-12-27T22:45:51.9491599Z [36;1mdef contents(p,ref):[0m
+2026-12-27T22:45:51.9492897Z [36;1m    return base64.b64decode(api("contents/"+p+"?ref="+ref)["content"])[0m
+2026-12-27T22:45:51.9494259Z [36;1mdef decide():[0m
+2026-12-27T22:45:51.9495528Z [36;1m    if os.environ["EVENT"]=="pull_request" or os.environ["REF"]=="refs/heads/main":[0m
+2026-12-27T22:45:51.9496974Z [36;1m        if base!=original:return False[0m
+2026-12-27T22:45:51.9498050Z [36;1m    changes=compare(original,head)[0m
+2026-12-27T22:45:51.9499917Z [36;1m    if changes["merge_base_commit"]["sha"]!=original or {f["filename"] for f in changes["files"]}!=expected:[0m
+2026-12-27T22:45:51.9501548Z [36;1m        return False[0m
+2026-12-27T22:45:51.9502891Z [36;1m    if any(f["status"] not in ("modified","added") for f in changes["files"]):return False[0m
+2026-12-27T22:45:51.9504377Z [36;1m    inherited=compare(candidate,head)[0m
+2026-12-27T22:45:51.9506198Z [36;1m    if inherited["merge_base_commit"]["sha"]!=candidate or {f["filename"] for f in inherited["files"]}!=allowed:return False[0m
+2026-12-27T22:45:51.9508102Z [36;1m    prefix="qualification/"+candidate+"/"[0m
+2026-12-27T22:45:51.9509774Z [36;1m    summary=json.loads(contents(prefix+"qualification-summary.json",archive))[0m
+2026-12-27T22:45:51.9512633Z [36;1m    if summary["qualifiedSource"]!=candidate or summary["creativeUniquePassed"]!=56 or summary["generatePassed"]!=83 or summary["finalAffectedCreativePassed"]!=19:return False[0m
+2026-12-27T22:45:51.9515458Z [36;1m    closure=contents(prefix+"contracts-final/extracted/closure.json",archive)[0m
+2026-12-27T22:45:51.9517833Z [36;1m    if hashlib.sha256(closure).hexdigest()!="04be4d09bced7273909cfdac6d252ffb648c0eee6c821ddb05d557612275cb30":return False[0m
+2026-12-27T22:45:51.9520301Z [36;1m    protected={x["path"] for x in json.loads(closure)["sourceFiles"]}[0m
+2026-12-27T22:45:51.9522165Z [36;1m    if protected & allowed or any(p.startswith("hz/generate/") for p in allowed):return False[0m
+2026-12-27T22:45:51.9523928Z [36;1m    print("Verified exact HZ-R03 integration scope",head)[0m
+2026-12-27T22:45:51.9525142Z [36;1m    return True[0m
+2026-12-27T22:45:51.9525987Z [36;1misolated=decide()[0m
+2026-12-27T22:45:51.9527197Z [36;1mprint("HZ-R03 scope isolated:",isolated)[0m
+2026-12-27T22:45:51.9528830Z [36;1mwith open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated="+str(isolated).lower()+"\n")[0m
+2026-12-27T22:45:51.9530546Z [36;1mPY[0m
+2026-12-27T22:45:52.0512973Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T22:45:52.0514065Z env:
+2026-12-27T22:45:52.0518374Z   GH_TOKEN: ***
+2026-12-27T22:45:52.0518878Z   REPOSITORY: abvhiael/420-integrated-v0.1
+2026-12-27T22:45:52.0519512Z   HEAD: 406fbff60d5122f6ce6dfa81bedd572bc686c047
+2026-12-27T22:45:52.0520354Z   BASE: c3ed70cfe979e98974b012dbd93199df3cb02801
+2026-12-27T22:45:52.0520951Z   EVENT: pull_request
+2026-12-27T22:45:52.0521510Z   REF: refs/pull/1865/merge
+2026-12-27T22:45:52.0522191Z ##[endgroup]
+2026-12-27T22:45:54.0149917Z Verified exact HZ-R03 integration scope 406fbff60d5122f6ce6dfa81bedd572bc686c047
+2026-12-27T22:45:54.0150985Z HZ-R03 scope isolated: True
+2026-12-27T22:45:54.0374807Z Evaluate and set job outputs
+2026-12-27T22:45:54.0381173Z Set output 'isolated'
+2026-12-27T22:45:54.0383197Z Cleaning up orphan processes

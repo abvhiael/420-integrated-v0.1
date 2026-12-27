@@ -1,0 +1,12 @@
+{
+  "creativeIndexerFixtureReuse": true,
+  "integrationHead": "406fbff60d5122f6ce6dfa81bedd572bc686c047",
+  "pr": 1865,
+  "preflightRun": 52183126965,
+  "pushScopeRun": 52183264505,
+  "qualifiedSource": "72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+  "resourceFunctionalJobsExecuted": 0,
+  "scopeReceipts": 16,
+  "skippedOriginalJobs": 186,
+  "successfulPrWorkflows": 17
+}

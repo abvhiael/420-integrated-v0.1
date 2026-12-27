@@ -1,0 +1,11 @@
+{"Time":"2026-12-27T03:20:10.817432089Z","Action":"start","Package":"github.com/420integrated/420-integrated/grow/integrations"}
+{"Time":"2026-12-27T03:20:10.817500836Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/integrations","Output":"FAIL\tgithub.com/420integrated/420-integrated/grow/integrations [build failed]\n"}
+{"Time":"2026-12-27T03:20:10.817507304Z","Action":"fail","Package":"github.com/420integrated/420-integrated/grow/integrations","Elapsed":0}
+{"Time":"2026-12-27T03:20:11.052263362Z","Action":"start","Package":"github.com/420integrated/420-integrated/notifications/grownotice"}
+{"Time":"2026-12-27T03:20:11.060741334Z","Action":"run","Package":"github.com/420integrated/420-integrated/notifications/grownotice","Test":"TestR12OwnerReceiptAndIdempotency"}
+{"Time":"2026-12-27T03:20:11.060770916Z","Action":"output","Package":"github.com/420integrated/420-integrated/notifications/grownotice","Test":"TestR12OwnerReceiptAndIdempotency","Output":"=== RUN   TestR12OwnerReceiptAndIdempotency\n"}
+{"Time":"2026-12-27T03:20:11.10684095Z","Action":"output","Package":"github.com/420integrated/420-integrated/notifications/grownotice","Test":"TestR12OwnerReceiptAndIdempotency","Output":"--- PASS: TestR12OwnerReceiptAndIdempotency (0.05s)\n"}
+{"Time":"2026-12-27T03:20:11.106862451Z","Action":"pass","Package":"github.com/420integrated/420-integrated/notifications/grownotice","Test":"TestR12OwnerReceiptAndIdempotency","Elapsed":0.05}
+{"Time":"2026-12-27T03:20:11.106870506Z","Action":"output","Package":"github.com/420integrated/420-integrated/notifications/grownotice","Output":"PASS\n"}
+{"Time":"2026-12-27T03:20:12.109806466Z","Action":"output","Package":"github.com/420integrated/420-integrated/notifications/grownotice","Output":"ok  \tgithub.com/420integrated/420-integrated/notifications/grownotice\t1.057s\n"}
+{"Time":"2026-12-27T03:20:12.109835162Z","Action":"pass","Package":"github.com/420integrated/420-integrated/notifications/grownotice","Elapsed":1.058}

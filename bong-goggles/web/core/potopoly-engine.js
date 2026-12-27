@@ -223,9 +223,9 @@ function settleTransfer(s,d,paid,insolvent=false){
  s.ledger.push({id,seq:s.seq+1,origin:d.origin,actor:d.from,reason:d.reason,source:d.source,amount:paid,due:d.amount,writeOff:d.amount-paid,balance:s.pot,bills,status:insolvent?'bankrupt':'paid'});
 }
 function collectJackpot(s){
- const i=s.turn,p=s.players[i],amount=s.pot,origin=s.seq+1,id=entryId(s,origin,'chill',RULES.start);
- require(p.position===RULES.start&&integer(p.cash+amount,0,MAX_MONEY)&&!s.ledger.some(e=>e.id===id),'LEDGER');
- p.cash+=amount;s.ledger.push({id,seq:origin,origin,actor:i,reason:'chill',source:RULES.start,amount,due:amount,writeOff:0,balance:0,bills:[...s.potBills],status:'collected'});
+ const i=s.turn,p=s.players[i],amount=s.pot,origin=s.seq+1,id=entryId(s,origin,'chill',RULES.chill);
+ require(p.position===RULES.chill&&integer(p.cash+amount,0,MAX_MONEY)&&!s.ledger.some(e=>e.id===id),'LEDGER');
+ p.cash+=amount;s.ledger.push({id,seq:origin,origin,actor:i,reason:'chill',source:RULES.chill,amount,due:amount,writeOff:0,balance:0,bills:[...s.potBills],status:'collected'});
  s.pot=0;s.potBills=[0,0,0,0,0,0];
 }
 // Reconciliation derives balance and bill inventory from the full append-only journal.
@@ -237,7 +237,7 @@ export function validateLedger(s){
   require(e&&integer(e.seq,1,s.seq)&&e.seq>=last&&integer(e.origin,1,e.seq)&&integer(e.actor,0,s.players.length-1)&&integer(e.amount,0,MAX_MONEY)&&integer(e.due,0,MAX_MONEY)&&e.amount<=e.due&&e.writeOff===e.due-e.amount&&e.id===entryId(s,e.origin,e.reason,e.source)&&!ids.has(e.id),'LEDGER');
   perSeq=e.seq===last?perSeq+1:1;require(perSeq<=2,'LEDGER');last=e.seq;ids.add(e.id);
   if(e.reason==='chill'){
-   require(e.source===RULES.start&&e.seq===e.origin&&e.status==='collected'&&e.amount===balance&&e.due===balance&&sameBills(e.bills,bills),'LEDGER');balance=0;bills=[0,0,0,0,0,0];
+   require(e.source===RULES.chill&&e.seq===e.origin&&e.status==='collected'&&e.amount===balance&&e.due===balance&&sameBills(e.bills,bills),'LEDGER');balance=0;bills=[0,0,0,0,0,0];
   }else{
    require(validCause(e.reason,e.source,e.due)&&e.status===(e.amount===e.due?'paid':'bankrupt')&&sameBills(e.bills,denominations(e.amount))&&integer(balance+e.amount,0,MAX_MONEY),'LEDGER');balance+=e.amount;bills=bills.map((n,i)=>n+e.bills[i]);
   }

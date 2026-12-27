@@ -55,15 +55,17 @@ jobs:
           assert git('rev-parse','HEAD:'+third)==git('rev-parse','12850683b55ea29be4e0a077ad4c6876f6f6dd94:'+third)
           fourth='qualification/ca09/run-52066454364'
           assert git('rev-parse','HEAD:'+fourth)==git('rev-parse','c18f0576f37f844c333fd9c48e58b9fcfe8bfd2b:'+fourth)
+          fifth='qualification/ca09/run-52068028093'
+          assert git('rev-parse','HEAD:'+fifth)==git('rev-parse','8d33a17b236fccf24344ca89dec019561e063f67:'+fifth)
           actual=set(git('diff','--no-renames','--name-only',base,'HEAD').splitlines())
-          expected=set(pins)|{'.github/workflows/ca09-production.yml'}|{str(p) for root in [prior,corrective,third,fourth] for p in pathlib.Path(root).rglob('*') if p.is_file()}
+          expected=set(pins)|{'.github/workflows/ca09-production.yml'}|{str(p) for root in [prior,corrective,third,fourth,fifth] for p in pathlib.Path(root).rglob('*') if p.is_file()}
           assert actual==expected,(actual-expected,expected-actual)
           for p,h in pins.items():assert git('rev-parse','HEAD:'+p)==h,p
           ca=json.loads(pathlib.Path('qualification/ca08/INTEGRATION.json').read_text())
           assert ca['archiveChecksums']==119 and ca['originalRun']==52041230265 and ca['productionActivation'] is False
           retained=['packages/canasta','services/bong-goggles-account-social','bong-goggles/web/assets/games/canasta','bong-goggles/web/core/canasta-rules.js','bong-goggles/web/core/canasta-engine.js','bong-goggles/web/core/canasta-ai.js','bong-goggles/web/core/canasta-ai-authority.js','bong-goggles/web/core/canasta-table.js','bong-goggles/web/core/canasta-table.html','bong-goggles/web/core/canasta-local.js','bong-goggles/web/core/canasta-accessibility.js','bong-goggles/web/package-lock.json','qualification/ca08']
           for p in retained:assert git('rev-parse',base+':'+p)==git('rev-parse','HEAD:'+p),p
-          print('CA09 retained exact-source qualification: 11 unchanged implementation/verification pins; new scoped overlay; reconciled CI wrapper; 13 unchanged dependencies; four prior archives preserved')
+          print('CA09 retained exact-source qualification: 11 unchanged implementation/verification pins; new scoped overlay; reconciled CI wrapper; 13 unchanged dependencies; five prior archives preserved')
           pathlib.Path(os.environ['CA09_EVIDENCE'],'SCOPE.json').write_text(json.dumps({'baseline':base,'source':os.environ['GITHUB_SHA'],'pins':pins,'retained':retained,'productionMultiplayer':False},indent=2)+'\n')
           PY
           git diff --check 92242e9a22cade997bc52f8757ac6be33444beb8 HEAD -- .github/workflows bong-goggles/web
@@ -72,6 +74,8 @@ jobs:
           cp qualification/ca09/run-52066454364/candidate/catalogue.log "$d/retained-catalogue.log"
           cp qualification/ca09/run-52066454364/candidate/build.log "$d/retained-build.log"
           cp qualification/ca09/run-52066454364/candidate/static-publication.log "$d/retained-static-publication.log"
+          cp qualification/ca09/run-52068028093/candidate/CANONICAL-RECONCILIATION.json "$d/retained-canonical-reconciliation.json"
+          cp qualification/ca09/run-52068028093/candidate/retained-package.log "$d/retained-package-verification.log"
           grep -Fx '# pass 1' "$d/retained-catalogue.log"
           grep -Fx '# fail 0' "$d/retained-catalogue.log"
           grep -F 'Bong Goggles web build created dist/' "$d/retained-build.log"
@@ -97,8 +101,12 @@ jobs:
           digest=$(node -p "require(process.env.CA09_EVIDENCE+'/RETAINED-PACKAGE.json').digest")
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/ca09-retained.zip"
           echo "$digest  $RUNNER_TEMP/ca09-retained.zip" | sha256sum -c -
-          mkdir -p dist
-          unzip -q "$RUNNER_TEMP/ca09-retained.zip" -d dist
+          printf '%s\n' "$digest" > "$d/verified-retained-zip.sha256"
+          stage=$(mktemp -d "$RUNNER_TEMP/ca09-candidate.XXXXXXXX")
+          unzip -q "$RUNNER_TEMP/ca09-retained.zip" -d "$stage" < /dev/null
+          test -f "$stage/runtime-config.json"
+          rm -rf -- dist
+          mv -- "$stage" dist
           (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$d/downloaded-package.sha256"
           cmp "$d/retained-package.sha256" "$d/downloaded-package.sha256"
           node scripts/qualify-ca09-overlay.mjs assemble | tee "$d/overlay.log"
@@ -188,7 +196,7 @@ jobs:
           PACKAGE_DIGEST: ${{ needs.candidate.outputs.digest }}
         run: |
           set -euo pipefail
-          mkdir -p "$CA09_EVIDENCE" dist
+          mkdir -p "$CA09_EVIDENCE"
           (cd ../../qualification/ca09-candidate; sha256sum -c SHA256SUMS)
           cp ../../qualification/ca09-candidate/{PACKAGE.json,package.sha256,PACKAGE-RECEIPT.json,RETAINED-PACKAGE.json} "$CA09_EVIDENCE/"
           cp ../../qualification/ca09-candidate/previous-runtime.json "$CA09_EVIDENCE/candidate-runtime.json"
@@ -200,7 +208,11 @@ jobs:
           PY
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$PACKAGE_ID/zip" > "$RUNNER_TEMP/ca09-package.zip"
           echo "$PACKAGE_DIGEST  $RUNNER_TEMP/ca09-package.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/ca09-package.zip" -d dist
+          stage=$(mktemp -d "$RUNNER_TEMP/ca09-publication.XXXXXXXX")
+          unzip -q "$RUNNER_TEMP/ca09-package.zip" -d "$stage" < /dev/null
+          test -f "$stage/runtime-config.json"
+          rm -rf -- dist
+          mv -- "$stage" dist
           (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$CA09_EVIDENCE/recovered-package.sha256"
           cmp "$CA09_EVIDENCE/package.sha256" "$CA09_EVIDENCE/recovered-package.sha256"
           echo 'CA09 retained package ZIP and full manifest PASS; no rebuild' | tee "$CA09_EVIDENCE/package-readback.log"

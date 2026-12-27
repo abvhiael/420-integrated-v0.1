@@ -51,9 +51,26 @@
     {
       "id": "HZ-R03",
       "title": "Rights, licensing, provenance and consent",
-      "status": "OPEN",
-      "qualificationSha": null,
-      "evidence": null
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+      "evidence": {
+        "archiveCommit": "d81054fe6d269afaa5b341564ce6737f15ea0445",
+        "archiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/tree/d81054fe6d269afaa5b341564ce6737f15ea0445/qualification/72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",
+        "archiveReadbackFiles": 49,
+        "archiveRetentionRun": 52182511870,
+        "generateRun": 52181239375,
+        "generatePassed": 83,
+        "creativeRun": 52181521520,
+        "creativeUniquePassed": 56,
+        "finalRun": 52181820427,
+        "finalAffectedCreativePassed": 19,
+        "policyVerifiersPassed": 2,
+        "scope": "Local rights, licensing, distribution admission, provenance and consent authority qualification; effective only when integrated on main. Live canonical authority, playback, service and identity binding remain gated by HZ-R04/R06/R08/R11/R15 and testnet milestones."
+      },
+      "disposition": {
+        "initialCompilerFailure": "Retained; corrected user-defined type zero assignment; subsequent qualification passed.",
+        "scopeRestriction": "Exact qualified source and restricted integration paths only; unrelated workflows use scope receipts, Creative Indexer retains fixture-projection tests."
+      }
     },
     {
       "id": "HZ-R04",

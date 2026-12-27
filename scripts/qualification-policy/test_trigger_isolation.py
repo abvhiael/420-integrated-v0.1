@@ -133,6 +133,14 @@ class WorkflowIsolationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 module.check(new, altered, "explorer-exp-1-9.yml")
 
+    def test_exp19_hz_r03_scope_matches_only_exact_extension(self):
+        old = "\njobs:\n" + module.EXP19_HZ_R02_SCOPE
+        new = "\njobs:\n" + module.EXP19_HZ_R03_SCOPE
+        tail = "  retained:\n    needs: [hz-r02-scope]\n" + module.EXP19_HZ_R02_PREFIX + "true)\n    runs-on: ubuntu-latest\n"
+        self.assertEqual(module.normalize_exp19_hz_r02(new + tail), module.normalize_exp19_hz_r02(old + tail))
+        with self.assertRaises(ValueError):
+            module.normalize_exp19_hz_r02((new + tail).replace("implementation/hz-r03-rights", "implementation/arbitrary", 1))
+
     def test_header_change_fails(self):
         with self.assertRaisesRegex(ValueError,"header"):
             module.check(BASE,GOOD.replace("name: expensive","name: unrelated"),"synthetic")

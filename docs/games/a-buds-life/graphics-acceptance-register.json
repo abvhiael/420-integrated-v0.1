@@ -764,7 +764,7 @@
       "milestoneId": "GFX-02",
       "title": "Brand identity and title artwork",
       "sequence": 2,
-      "status": "planned-ready",
+      "status": "qualified-pending-merge",
       "predecessor": "GFX-01",
       "additionalDependencies": [
         "GFX-01"
@@ -772,87 +772,133 @@
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "Original primary logo and approved variants, title-screen wallpaper, working tagline review, accessible title lockup.",
       "specificAcceptance": "Approved original lettering, transparent PNG logo and native wallpaper, visual identity and scale review; no catalogue activation.",
-      "deliverableRefs": [],
+      "deliverableRefs": [
+        "docs/games/a-buds-life/branding-guide.md",
+        "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-primary.png",
+        "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
+        "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
+        "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png",
+        "bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png",
+        "qualification/abl-gfx02/source-verification.json",
+        "qualification/abl-gfx02/local-master-candidates.json",
+        "qualification/abl-gfx02/ci-path-filter-preflight.json",
+        "qualification/abl-gfx02/final/native-artwork-approval.json",
+        "qualification/abl-gfx02/final/independent-source-readback.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/final/native-artwork-approval.json",
+            "qualification/abl-gfx02/source-verification.json",
+            "qualification/abl-gfx02/final/independent-source-readback.json"
+          ],
+          "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
+          "notes": "GFX-01 closed; five original blobs and canonical names verified."
         },
         {
           "gateId": "GATE-02",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/final/native-artwork-approval.json",
+            "qualification/abl-gfx02/source-verification.json",
+            "qualification/abl-gfx02/final/independent-source-readback.json"
+          ],
+          "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
+          "notes": "Primary, three approved alternates, reviewer-approved wallpaper, tagline and usage guide complete."
         },
         {
           "gateId": "GATE-03",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/final/native-artwork-approval.json",
+            "qualification/abl-gfx02/source-verification.json",
+            "qualification/abl-gfx02/final/independent-source-readback.json"
+          ],
+          "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
+          "notes": "Originals decoded, independently SHA-256 verified and visually reviewed; accepted native dimensions and original encoding/edge characteristics recorded."
         },
         {
           "gateId": "GATE-04",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/final/native-artwork-approval.json",
+            "qualification/abl-gfx02/source-verification.json",
+            "qualification/abl-gfx02/final/independent-source-readback.json"
+          ],
+          "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
+          "notes": "Original, derivative-history, approval and independent evidence archived."
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/final/native-artwork-approval.json",
+            "qualification/abl-gfx02/source-verification.json",
+            "qualification/abl-gfx02/final/independent-source-readback.json"
+          ],
+          "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
+          "notes": "Independent original and archived Git blob identity and retained SHA-256 qualification verified."
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/final/native-artwork-approval.json",
+            "qualification/abl-gfx02/source-verification.json",
+            "qualification/abl-gfx02/final/independent-source-readback.json"
+          ],
+          "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
+          "notes": "Inventory, exceptions, brand guide and roadmap reconciled; no production-art blocker."
         },
         {
           "gateId": "GATE-07",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx02/ci-path-filter-preflight.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Scoped PR integration pending."
         },
         {
           "gateId": "GATE-08",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "PR not yet opened."
         },
         {
           "gateId": "GATE-09",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Merge pending."
         },
         {
           "gateId": "GATE-10",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Formal closure pending."
         }
       ],
-      "qualifiedSourceCommit": null,
-      "archiveRefs": [],
-      "independentVerificationRefs": [],
+      "qualifiedSourceCommit": "f72ce858be18599329fb16af1c12585edaeb3a56",
+      "archiveRefs": [
+        "qualification/abl-gfx02/source-verification.json",
+        "qualification/abl-gfx02/local-master-candidates.json",
+        "qualification/abl-gfx02/ci-path-filter-preflight.json",
+        "qualification/abl-gfx02/final/native-artwork-approval.json",
+        "qualification/abl-gfx02/final/independent-source-readback.json"
+      ],
+      "independentVerificationRefs": [
+        "qualification/abl-gfx02/final/independent-source-readback.json"
+      ],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
-      "acceptedAt": null,
-      "approvalRef": null,
+      "acceptedAt": "2026-12-27",
+      "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
       "openIssues": [],
       "deferredRequirementRefs": []
     },
@@ -4938,7 +4984,15 @@
       "verifiedReferenceCount": 8,
       "status": "pass"
     },
-    "scope": "No new PNG decoding or artistic review required solely to create D14; retain D11 independently verified evidence."
+    "scope": "No new PNG decoding or artistic review required solely to create D14; retain D11 independently verified evidence.",
+    "gfx02": {
+      "source": "qualification/abl-gfx02/source-verification.json",
+      "sourceBlob": "78b2e408c1eb3fece60008d577d8ff17218a6770",
+      "localCandidateEvidence": "qualification/abl-gfx02/local-master-candidates.json",
+      "nativeApproval": "qualification/abl-gfx02/final/native-artwork-approval.json",
+      "independentReadback": "qualification/abl-gfx02/final/independent-source-readback.json",
+      "status": "native originals approved; no derivative required"
+    }
   },
   "baselineMetrics": {
     "foundationDeliverablesTotal": 14,
@@ -4947,20 +5001,20 @@
     "formalDeliverablesAccepted": 14,
     "milestonesTotal": 40,
     "milestonesClosed": 1,
-    "milestonesPlanned": 39,
-    "milestonesInProgress": 0,
-    "physicalArtwork": 8,
-    "technicallyQualifiedArtwork": 8,
-    "sourceOnlyArtwork": 8,
-    "productionMasters": 0,
+    "milestonesPlanned": 38,
+    "milestonesInProgress": 1,
+    "physicalArtwork": 18,
+    "technicallyQualifiedArtwork": 18,
+    "sourceOnlyArtwork": 13,
+    "productionMasters": 5,
     "runtimeApprovedArtwork": 0,
-    "artworkBytes": 32837003,
-    "nonArtworkExcluded": 1,
+    "artworkBytes": 65721195,
+    "nonArtworkExcluded": 3,
     "assetCategories": 33,
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "14 accepted foundation deliverables; GFX-01 formally closed. All later production and artistic acceptance gates retained."
+    "acceptanceBoundary": "GFX-01 closed; five GFX-02 native masters approved pending scoped integration; no runtime approval."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

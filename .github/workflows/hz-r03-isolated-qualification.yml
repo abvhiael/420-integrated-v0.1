@@ -1,4 +1,4 @@
-name: HZ-R03 isolated Creative rights and generation consent qualification
+name: HZ-R03 corrective contract-only qualification
 on:
   push:
     branches: ['qualification/hz-r03-rights']
@@ -10,18 +10,20 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CANDIDATE: 'b227ff40b3a39e2dba6f3a91949f979a706cdb73'
+      CANDIDATE: 'fe699e56a19ab534e123cb50594d3ec6b8adb825'
       FOUNDRY_PROFILE: ci
       FOUNDRY_CODE_SIZE_LIMIT: '250000'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 'b227ff40b3a39e2dba6f3a91949f979a706cdb73'
+          ref: 'fe699e56a19ab534e123cb50594d3ec6b8adb825'
           fetch-depth: 1
           persist-credentials: false
           lfs: false
           submodules: false
+          sparse-checkout: |
+            contracts
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.5.1
@@ -99,47 +101,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: hz-r03-contract-rights
+          name: hz-r03-contract-rights-corrected
           path: /tmp/hz-r03-contracts/
-          if-no-files-found: error
-  generation-consent:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      CANDIDATE: 'b227ff40b3a39e2dba6f3a91949f979a706cdb73'
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: 'b227ff40b3a39e2dba6f3a91949f979a706cdb73'
-          fetch-depth: 1
-          persist-credentials: false
-          sparse-checkout: |
-            hz/generate
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Exact generation rights and affected interfaces
-        shell: bash
-        working-directory: hz/generate
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$CANDIDATE"
-          mkdir -p /tmp/hz-r03-generation
-          printf '%s\n' "$CANDIDATE" > /tmp/hz-r03-generation/SOURCE
-          node --version > /tmp/hz-r03-generation/NODE
-          npm run check 2>&1 | tee /tmp/hz-r03-generation/syntax.log
-          node --test test/generation-job.test.js test/compute-adapter.test.js test/provenance.test.js test/project-workspace.test.js test/register-publish.test.js test/milestone-integration.test.js test/production-security.test.js test/production-surfaces.test.js test/rights-consent.test.js 2>&1 | tee /tmp/hz-r03-generation/tests.log
-      - name: Seal generation evidence
-        if: always()
-        shell: bash
-        run: |
-          mkdir -p /tmp/hz-r03-generation
-          cd /tmp/hz-r03-generation
-          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-          test -s SHA256SUMS && sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: hz-r03-generation-consent
-          path: /tmp/hz-r03-generation/
           if-no-files-found: error

@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -133,7 +134,7 @@ func parsePageQuery(raw string, session Session, section string) (pageQuery, err
 	if (section == "administration" || section == "genetics") && (p.facility != "" || p.zone != "") {
 		return p, ErrPageQuery
 	}
-	if (p.mode == "analytics" || p.mode == "production" || p.mode == "monitor") && (p.search != "" || p.state != "" || q.Has("after")) {
+	if (p.mode == "analytics" || p.mode == "monitor") && (p.search != "" || p.state != "" || q.Has("after")) {
 		return p, ErrPageQuery
 	}
 	token := q.Get("after")
@@ -223,6 +224,14 @@ FROM grow_private.memberships WHERE tenant_id=$1::uuid AND subject_id=$2 AND sta
 		return nil, info, ErrPageScope
 	}
 	if p.mode == "monitor" {
+		var found bool
+		err = tx.QueryRowContext(r.Context(), `SELECT EXISTS(SELECT 1 FROM grow_private.equipment WHERE tenant_id=$1::uuid AND device_id=$2::uuid AND ($3='' OR facility_id=NULLIF($3,'')::uuid) AND ($4='' OR zone_id=NULLIF($4,'')::uuid))`, session.TenantID, p.entity, facility, zone).Scan(&found)
+		if err != nil {
+			return nil, info, err
+		}
+		if !found {
+			return nil, info, ErrPageScope
+		}
 		if err = tx.Commit(); err != nil {
 			return nil, info, err
 		}
@@ -231,11 +240,27 @@ FROM grow_private.memberships WHERE tenant_id=$1::uuid AND subject_id=$2 AND sta
 		items, err := s.List(clone, session, section)
 		return items, info, err
 	}
-	if p.mode == "analytics" || p.mode == "production" {
+	if p.mode == "trace" {
+		var correct bool
+		err = tx.QueryRowContext(r.Context(), `SELECT l.balance=coalesce((SELECT sum(CASE WHEN e.kind IN ('ISSUE','CONSUME','ADJUST_OUT','TRANSFER_OUT') THEN -e.quantity ELSE e.quantity END)
+ FROM grow_private.inventory_ledger_v2 e WHERE e.tenant_id=l.tenant_id AND e.lot_id=l.lot_id),0)
+ FROM grow_private.inventory_lots_v2 l WHERE l.tenant_id=$1::uuid AND l.facility_id=$2::uuid AND l.zone_id=$3::uuid AND l.lot_id=$4::uuid`, session.TenantID, facility, zone, p.entity).Scan(&correct)
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, info, ErrPageScope
+		}
+		if err != nil {
+			return nil, info, err
+		}
+		if !correct {
+			return nil, info, errors.New("inventory reconciliation failed")
+		}
+	}
+	if p.mode == "analytics" {
 		items, err := aggregatePage(r, tx, session, p, facility, zone)
 		if err != nil {
 			return nil, info, err
 		}
+		info.Size = 2
 		return items, info, tx.Commit()
 	}
 	query, args, err := pageProjection(section, session.TenantID, facility, zone, p)
@@ -248,7 +273,7 @@ FROM grow_private.memberships WHERE tenant_id=$1::uuid AND subject_id=$2 AND sta
 	query = fmt.Sprintf(`SELECT id,title,summary,state,detail,stamp FROM (%s) AS records
 WHERE ($%d='' OR strpos(lower(id||' '||title||' '||summary||' '||state||' '||detail),lower($%d))>0)
 AND ($%d='' OR state=$%d)
-AND ($%d='' OR (stamp COLLATE "C",id COLLATE "C")>($%d COLLATE "C",$%d COLLATE "C"))
+AND ($%d='' OR (stamp COLLATE "C",id COLLATE "C")>($%d::text COLLATE "C",$%d::text COLLATE "C"))
 ORDER BY stamp COLLATE "C",id COLLATE "C" LIMIT $%d`, query, n+1, n+1, n+2, n+2, n+3, n+4, n+3, n+5)
 	args = append(args, p.search, p.state, p.afterID, p.afterStamp, p.size+1)
 	rows, err := tx.QueryContext(r.Context(), query, args...)
@@ -269,6 +294,15 @@ ORDER BY stamp COLLATE "C",id COLLATE "C" LIMIT $%d`, query, n+1, n+1, n+2, n+2,
 			break
 		}
 		item.TenantID = session.TenantID
+		if section == "environment" && p.mode == "history" {
+			fields := strings.Fields(item.Summary)
+			if len(fields) >= 2 {
+				value, parseErr := strconv.ParseFloat(fields[0], 64)
+				if parseErr == nil && !math.IsNaN(value) && !math.IsInf(value, 0) {
+					item.Measurement = &Measurement{Value: value, Unit: fields[1], At: stamp}
+				}
+			}
+		}
 		items = append(items, item)
 		lastStamp, lastID = stamp, item.ID
 	}
@@ -303,6 +337,18 @@ func pageProjection(section, tenant, facility, zone string, p pageQuery) (string
 			where += " AND kind=$4 AND occurred_at >= $5 AND occurred_at < $6"
 		}
 		return cols("event_id::text", "metric", "amount::text||' '||unit||' | Occurred UTC: '||"+utc("occurred_at")+"||' | Recorded UTC: '||"+utc("recorded_at")+"||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text||' | Actor: '||actor_subject||' | Source: '||source", "kind", "notes", utc("occurred_at"), "grow_private.cultivation_events", where), args, nil
+	case section == "harvests" && p.mode == "production":
+		args = append(args, p.from, p.to)
+		return `WITH observed AS (
+ SELECT h.weight_grams,h.harvested_at,h.plant_id,p.cultivar_id
+ FROM grow_private.harvest_records h JOIN grow_private.plants p ON p.tenant_id=h.tenant_id AND p.plant_id=h.plant_id
+ WHERE h.tenant_id=$1::uuid AND h.facility_id=$2::uuid AND h.zone_id=$3::uuid AND h.harvested_at >= $4 AND h.harvested_at < $5
+ ), groups AS (
+ SELECT 'total' id,'Observed production total' title,count(*) n,coalesce(sum(weight_grams),0) grams,'0' stamp FROM observed
+ UNION ALL SELECT 'month:'||to_char(harvested_at AT TIME ZONE 'UTC','YYYY-MM'), 'Month: '||to_char(harvested_at AT TIME ZONE 'UTC','YYYY-MM'),count(*),sum(weight_grams),'1' FROM observed GROUP BY 1,2
+ UNION ALL SELECT 'cultivar:'||coalesce(cultivar_id::text,'UNSPECIFIED'),'Cultivar: '||coalesce(cultivar_id::text,'Unspecified'),count(*),sum(weight_grams),'2' FROM observed GROUP BY 1,2
+ UNION ALL SELECT 'plant:'||plant_id::text,'Plant: '||plant_id::text,count(*),sum(weight_grams),'3' FROM observed GROUP BY 1,2
+ ) SELECT id,title,n::text||' records | '||grams::text||' g' summary,'OBSERVED' state,'Observed dry weight, not predicted yield' detail,stamp FROM groups`, args, nil
 	case section == "harvests" && p.mode == "calendar":
 		args = append(args, p.from, p.to)
 		return cols("p.plant_id::text", "'Planned harvest'", "'Plant: '||p.plant_id::text||' | Start UTC: '||"+utc("p.start_at")+"||' | End UTC: '||"+utc("p.end_at")+"||' | Actor: '||p.actor_subject", "'PLAN'", "'Planning only; not observed stock'", utc("p.start_at"), "grow_private.harvest_plans p", "p."+strings.ReplaceAll(scope[1:],"facility_id","p.facility_id")+" AND p.start_at<$5 AND p.end_at>$4 AND EXISTS(SELECT 1 FROM grow_private.plants x WHERE x.tenant_id=p.tenant_id AND x.plant_id=p.plant_id AND x.state IN ('SEED','CLONE','VEGETATIVE','FLOWERING'))"), args, nil
@@ -321,8 +367,8 @@ func pageProjection(section, tenant, facility, zone string, p pageQuery) (string
 		args = append(args, p.entity)
 		return cols("e.event_id::text","p.label","'Plant: '||p.plant_id::text||' | From: '||coalesce(e.from_state,'Unknown')||' | To: '||e.to_state||' | Revision: '||(e.expected_revision+1)::text||' | Actor: '||e.actor_subject||' | Recorded UTC: '||"+utc("e.occurred_at"),"e.to_state","e.note",utc("e.occurred_at"),"grow_private.plant_events e JOIN grow_private.plants p ON p.tenant_id=e.tenant_id AND p.plant_id=e.plant_id","e.tenant_id=$1::uuid AND ($2='' OR p.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR p.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR p.plant_id=NULLIF($4,'')::uuid)"),args,nil
 	case section == "advice":
-		args = append(args,p.entity)
-		return cols("r.recommendation_id::text","'Human review required'","r.text","coalesce(v.decision,r.confidence)","'Provider: '||r.provider||' | Model: '||r.model||' | Confidence: '||r.confidence||' | Explanation: '||r.explanation||' | Limitations: '||r.limitations||coalesce(' | Reviewer: '||v.actor_subject||' | Reason: '||v.reason,'')",utc("r.created_at"),"grow_private.ai_recommendations r LEFT JOIN grow_private.ai_reviews v ON v.tenant_id=r.tenant_id AND v.recommendation_id=r.recommendation_id","r.tenant_id=$1::uuid AND ($2='' OR r.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR r.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR r.recommendation_id=NULLIF($4,'')::uuid)"),args,nil
+		args = append(args, p.entity)
+		return cols("r.recommendation_id::text","'Human review required'","r.text","coalesce(v.decision,r.confidence)","'Provider: '||r.provider||' | Model: '||r.model||' | Confidence: '||r.confidence||' | Facility: '||r.facility_id::text||' | Zone: '||r.zone_id::text||' | Explanation: '||r.explanation||' | Limitations: '||r.limitations||coalesce(' | Reviewer: '||v.actor_subject||' | Reason: '||v.reason,'')",utc("r.created_at"),"grow_private.ai_recommendations r LEFT JOIN grow_private.ai_reviews v ON v.tenant_id=r.tenant_id AND v.recommendation_id=r.recommendation_id","r.tenant_id=$1::uuid AND ($2='' OR r.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR r.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR r.recommendation_id=NULLIF($4,'')::uuid)"),args,nil
 	}
 	query, err := sectionQuery(section)
 	if err != nil {
@@ -335,6 +381,20 @@ func pageProjection(section, tenant, facility, zone string, p pageQuery) (string
 	query = query[:cut]
 	if section == "lineage" {
 		args = append(args, p.entity)
+		query = strings.Replace(query, "l.relation\n FROM", "l.relation,coalesce("+utc("l.occurred_at")+",'')\n FROM", 1)
+		return "SELECT id,title,summary,state,''::text AS detail,stamp FROM (" + query + ") AS original(id,title,summary,state,stamp)", args, nil
+	}
+	if section == "environment" {
+		query = strings.Replace(query, "SELECT id,title,summary,state FROM (", "SELECT id,title,summary,state,"+utc("stamp")+" AS stamp FROM (", 1)
+		return "SELECT id,title,summary,state,''::text AS detail,stamp FROM (" + query + ") AS original(id,title,summary,state,stamp)", args, nil
+	}
+	if section == "harvests" {
+		query = strings.Replace(query, ",'OBSERVED'\n FROM", ",'OBSERVED',"+utc("h.harvested_at")+"\n FROM", 1)
+		return "SELECT id,title,summary,state,''::text AS detail,stamp FROM (" + query + ") AS original(id,title,summary,state,stamp)", args, nil
+	}
+	if section == "notifications" {
+		query = strings.Replace(query, ",state FROM", ",state,"+utc("created_at")+" FROM", 1)
+		return "SELECT id,title,summary,state,''::text AS detail,stamp FROM (" + query + ") AS original(id,title,summary,state,stamp)", args, nil
 	}
 	if section == "administration" || section == "genetics" {
 		args = args[:1]
@@ -343,7 +403,34 @@ func pageProjection(section, tenant, facility, zone string, p pageQuery) (string
 		args = args[:2]
 	}
 	if section == "genetics" {
-		return "SELECT id,title,summary,state,detail,''::text AS stamp FROM ("+query+") AS original(id,title,summary,state,detail)",args,nil
+		return "SELECT id,title,summary,state,detail,''::text AS stamp FROM (" + query + ") AS original(id,title,summary,state,detail)", args, nil
 	}
-	return "SELECT id,title,summary,state,''::text AS detail,''::text AS stamp FROM ("+query+") AS original(id,title,summary,state)",args,nil
+	return "SELECT id,title,summary,state,''::text AS detail,''::text AS stamp FROM (" + query + ") AS original(id,title,summary,state)", args, nil
+}
+
+func aggregatePage(r *http.Request, tx *sql.Tx, session Session, p pageQuery, facility, zone string) ([]Item, error) {
+	var count int64
+	var total string
+	var mean, deviation float64
+	err := tx.QueryRowContext(r.Context(), `SELECT count(*),coalesce(sum(weight_grams),0)::text,
+ coalesce(avg(weight_grams),0)::float8,coalesce(stddev_samp(weight_grams),0)::float8
+ FROM grow_private.harvest_records WHERE tenant_id=$1::uuid AND facility_id=$2::uuid AND zone_id=$3::uuid
+ AND harvested_at >= $4 AND harvested_at < $5`, session.TenantID, facility, zone, p.from, p.to).Scan(&count, &total, &mean, &deviation)
+	if err != nil {
+		return nil, err
+	}
+	state, detail := "INSUFFICIENT_DATA", "Insufficient data (minimum three recorded harvests); no forecast."
+	if count >= 3 {
+		if mean <= 0 || deviation/mean > 1 {
+			state, detail = "HIGH_VARIANCE", "Historical variance too high for an informative forecast."
+		} else {
+			state = "AVAILABLE"
+			margin := 1.96 * deviation / math.Sqrt(float64(count))
+			detail = fmt.Sprintf("Estimate: %.6f g | Range: %.6f–%.6f g | Historical per-record mean and heuristic standard-error range", mean, math.Max(0, mean-margin), mean+margin)
+		}
+	}
+	return []Item{
+		{ID: "observed", Title: "Observed dry harvest", Summary: fmt.Sprintf("%d records | Total: %s g | Mean: %.6f g", count, total, mean), State: "OBSERVED", TenantID: session.TenantID},
+		{ID: "estimate", Title: "Historical estimate — not inventory", Summary: fmt.Sprintf("%d samples | %s", count, detail), State: state, Detail: "Estimate only; no stock credit or guaranteed yield.", TenantID: session.TenantID},
+	}, nil
 }

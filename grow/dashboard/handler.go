@@ -16,6 +16,12 @@ type Session struct {
 	ExpiresAt time.Time
 }
 
+type Measurement struct {
+	Value float64 `json:"value"`
+	Unit  string  `json:"unit"`
+	At    string  `json:"at"`
+}
+
 type Item struct {
 	ID       string `json:"id"`
 	Title    string `json:"title"`
@@ -23,6 +29,7 @@ type Item struct {
 	State    string `json:"state,omitempty"`
 	TenantID string `json:"tenantId"`
 	Detail   string `json:"detail,omitempty"`
+	Measurement *Measurement `json:"measurement,omitempty"`
 }
 
 type Authenticator interface {

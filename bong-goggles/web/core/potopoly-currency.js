@@ -3,6 +3,7 @@ import {setCanvasResolution,boundedTexture} from './potopoly-display.js';
 import {BOARD,RULES,DENOMINATIONS,restoreGame} from './potopoly-engine.js';
 import {potopolyMoney} from './potopoly-art.js';
 export const CASH_WIDTH=640,CASH_HEIGHT=180,STACKS_PER_VALUE=8,MAX_STACKS=48,MAX_FLIGHTS=12;
+export const PILE_NOTE_WIDTH=160,PILE_NOTE_HEIGHT=60,FLIGHT_NOTE_WIDTH=240,FLIGHT_NOTE_HEIGHT=104;
 const sum=b=>b.reduce((s,n,i)=>s+n*DENOMINATIONS[i],0);
 const equal=(a,b)=>a.length===b.length&&a.every((n,i)=>n===b[i]);
 function seed(text){let h=2166136261;for(const c of text){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0||1;}
@@ -13,7 +14,7 @@ export function layoutCash(matchId,bills){
  // a labeled denomination stack, not a rounded amount. Work is bounded independently of money.
  const rand=random(seed(matchId)),slots=Array.from({length:MAX_STACKS},(_,i)=>i);
  for(let i=slots.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[slots[i],slots[j]]=[slots[j],slots[i]];}
- const positions=slots.map((slot,z)=>({x:42+(slot%8)*79+(rand()-.5)*10,y:18+Math.floor(slot/8)*28+(rand()-.5)*5,angle:(rand()-.5)*.48,z}));
+ const positions=slots.map((slot,z)=>({x:100+(slot%8)*(440/7)+(rand()-.5)*8,y:52+Math.floor(slot/8)*15+(rand()-.5)*4,angle:(rand()-.5)*.48,z}));
  const stacks=[];
  bills.forEach((count,i)=>{const n=Math.min(count,STACKS_PER_VALUE);if(!n)return;const q=Math.floor(count/n),rem=count%n;
   for(let j=0;j<n;j++)stacks.push({value:DENOMINATIONS[i],count:q+(j<rem?1:0),...positions[i*STACKS_PER_VALUE+j]});
@@ -52,12 +53,12 @@ export async function mountJackpot({canvas,total,inventory,status,window:win=glo
  const ctx=setCanvasResolution(canvas,CASH_WIDTH,CASH_HEIGHT,low);if(!ctx)throw Error('CASH_CANVAS');
  const size=RULES.boardSize,flight=flightCanvas?setCanvasResolution(flightCanvas,size,size,low):null;
  const clearFlights=()=>{if(flight)flight.clearRect(0,0,size,size);if(flightCanvas)flightCanvas.dataset.active='false';};
- const sprites=new Map(await Promise.all(DENOMINATIONS.map(async value=>{const img=new win.Image();img.src=potopolyMoney(value);await img.decode();return [value,boundedTexture(win,img)];})));
+ const sprites=new Map(await Promise.all(DENOMINATIONS.map(async value=>{const img=new win.Image();img.src=potopolyMoney(value);await img.decode();return [value,boundedTexture(win,img,256)];})));
  canvas.dataset.texturePixels=String([...sprites.values()].reduce((n,i)=>n+i.width*i.height,0));
  let view=null,raf=0,serial=0,active=false;
- function sprite(s,alpha=1){const img=sprites.get(s.value);ctx.save();ctx.globalAlpha=alpha;ctx.translate(s.x,s.y);ctx.rotate(s.angle);const scale=Math.min(68/img.width,23/img.height),w=img.width*scale,h=img.height*scale;
+ function sprite(s,alpha=1){const img=sprites.get(s.value);ctx.save();ctx.globalAlpha=alpha;ctx.translate(s.x,s.y);ctx.rotate(s.angle);const scale=Math.min(PILE_NOTE_WIDTH/img.width,PILE_NOTE_HEIGHT/img.height),w=img.width*scale,h=img.height*scale;
   for(let i=Math.min(3,s.count-1);i>=0;i--)ctx.drawImage(img,-w/2+i*1.5,-h/2-i*1.5,w,h);
-  if(s.count>1){const label='×'+fmt(s.count);ctx.font='bold 10px system-ui';const tw=ctx.measureText(label).width;ctx.fillStyle='#172117';ctx.fillRect(-tw/2-2,h/2-4,tw+4,13);ctx.fillStyle='#fff5d5';ctx.textAlign='center';ctx.fillText(label,0,h/2+6);}
+  if(s.count>1){const label='×'+fmt(s.count);ctx.font='bold 15px system-ui';const tw=ctx.measureText(label).width;ctx.fillStyle='#172117';ctx.fillRect(-tw/2-2,h/2-4,tw+4,13);ctx.fillStyle='#fff5d5';ctx.textAlign='center';ctx.fillText(label,0,h/2+6);}
   ctx.restore();
  }
  function paint(){ctx.clearRect(0,0,CASH_WIDTH,CASH_HEIGHT);if(view)for(const s of view.stacks)sprite(s);}
@@ -81,8 +82,8 @@ export async function mountJackpot({canvas,total,inventory,status,window:win=glo
     for(const [j,n] of f.notes.entries()){
      const destination={x:center.x+(n.x-CASH_WIDTH/2)*size*.54/CASH_WIDTH,y:center.y+(n.y-CASH_HEIGHT/2)*size*.54/CASH_WIDTH};
      const a=out?destination:origin,b=out?origin:destination,x=a.x+(b.x-a.x)*ease,y=a.y+(b.y-a.y)*ease-Math.sin(t*Math.PI)*(22+j*3);
-     const img=sprites.get(n.value),scale=Math.min(112/img.width,48/img.height),w=img.width*scale,h=img.height*scale;
-     flight.save();flight.translate(x,y);flight.rotate(n.angle+(1-t)*.8);flight.globalAlpha=Math.min(1,5*(out?1-t:t+.15));flight.shadowColor='#000a';flight.shadowBlur=8;flight.drawImage(img,-w/2,-h/2,w,h);
+     const img=sprites.get(n.value),scale=Math.min(FLIGHT_NOTE_WIDTH/img.width,FLIGHT_NOTE_HEIGHT/img.height),w=img.width*scale,h=img.height*scale;
+     flight.save();flight.translate(Math.max(w/2+4,Math.min(size-w/2-4,x)),Math.max(h/2+4,Math.min(size-h/2-4,y)));flight.rotate(n.angle+(1-t)*.8);flight.globalAlpha=Math.min(1,5*(out?1-t:t+.15));flight.shadowColor='#000a';flight.shadowBlur=8;flight.drawImage(img,-w/2,-h/2,w,h);
      if(n.count>1){flight.font='bold 17px system-ui';flight.textAlign='center';flight.fillStyle='#fff5d5';flight.strokeStyle='#172117';flight.lineWidth=3;flight.strokeText('×'+fmt(n.count),0,h/2);flight.fillText('×'+fmt(n.count),0,h/2);}flight.restore();
     }
     // A readable confirmation accompanies the physical notes during the flight.

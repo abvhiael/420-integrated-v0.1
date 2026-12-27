@@ -7,11 +7,12 @@ import {mountJackpot} from './potopoly-currency.js';
 import {createDicePresenter,createDiceSound} from './potopoly-dice.js';
 import {PT_BOARD,PT_LOGO,PT_TOKENS,potopolyAsset,potopolyDeckBack,potopolyDeed} from './potopoly-art.js';
 import {LOCAL_KEY,QUICK_ROUNDS,DEFAULT_SETTINGS,newEnvelope,readLocal,createLocalSession,availableActions,managementOptions,tradeOptions,netWorth,cardDescription} from './potopoly-local.js';
+export const COMPUTER_CARD_REVEAL_MS=1500;
 export async function mountLocalPotopoly(root){
  const doc=root.ownerDocument,win=doc.defaultView,q=id=>root.querySelector('#'+id),make=(tag,props={},text)=>{const e=doc.createElement(tag);Object.assign(e,props);if(text!==undefined)e.textContent=text;return e;};
  const money=n=>'$'+n.toLocaleString('en-CA'),media=win.matchMedia('(prefers-reduced-motion: reduce)');
  const storage={getItem:k=>win.localStorage.getItem(k),setItem:(k,v)=>win.localStorage.setItem(k,v)};
- let stored=readLocal(storage),conflicted=false,session=null,preferences=stored.value?.preferences??{...DEFAULT_SETTINGS},paused=false,busy=false,timer=0,generation=0,cardTimer=0,board,jackpot,ready=false,worker=null,thinking=false;
+ let stored=readLocal(storage),conflicted=false,session=null,preferences=stored.value?.preferences??{...DEFAULT_SETTINGS},paused=false,busy=false,timer=0,generation=0,cardTimer=0,cardGeneration=0,cardActor=null,board,jackpot,ready=false,worker=null,thinking=false;
  const display=mountDisplay(root,low=>{if(low)finish();board?.setQuality(low);jackpot?.setQuality(low);});
  function closeWorker(){worker?.close();worker=null;root.dataset.aiWorker='idle';}
  const motion=()=>media.matches||preferences.motion==='reduce'||preferences.speed==='fast';
@@ -42,7 +43,8 @@ export async function mountLocalPotopoly(root){
  function syncSettings(){q('pt-sound').checked=preferences.sound;q('pt-motion').value=preferences.motion;q('pt-speed').value=preferences.speed;}
  syncSettings();
  function finish(){dice.finish();board?.finish();jackpot?.finish();}
- function stop(){win.clearTimeout(timer);win.clearTimeout(cardTimer);timer=0;cardTimer=0;}
+ function stopCardTimer(){win.clearTimeout(cardTimer);cardTimer=0;cardGeneration++;}
+ function stop(){win.clearTimeout(timer);timer=0;stopCardTimer();}
  function waitUntil(done,ms,token){return new Promise(resolve=>{const start=Date.now();function poll(){if(token!==generation||done()||Date.now()-start>=ms){resolve();return;}win.setTimeout(poll,25);}poll();});}
  function resumeButton(){q('pt-resume').disabled=!ready||!stored.value;q('pt-start').disabled=!ready;q('pt-save-note').textContent=stored.error|| (stored.value?'Saved '+stored.value.mode+' match · '+stored.value.state.seq+' commands'+(stored.value.result?' · completed':''):'No saved match.');}
  function statText(stats){return stats.completed+' completed · '+stats.classic+' Classic · '+stats.quick+' Quick Hit · '+stats.commands+' commands · '+stats.humanWins+' human wins · '+stats.computerWins+' computer wins';}
@@ -77,11 +79,32 @@ export async function mountLocalPotopoly(root){
  q('pt-offer').addEventListener('click',()=>act('offer-trade',{other:Number(q('pt-other').value),give:selected('pt-give'),take:selected('pt-take'),giveCards:selected('pt-give-cards'),takeCards:selected('pt-take-cards'),giveCash:Number(q('pt-give-cash').value),takeCash:Number(q('pt-take-cash').value)}));
  q('pt-bid-submit').addEventListener('click',()=>act('bid',{amount:Number(q('pt-bid').value)}));
  function showVictory(e){const d=q('pt-victory');q('pt-victory-title').textContent=e.result.winners.map(i=>e.seats[i].name).join(' & ')+' win'+(e.result.winners.length===1?'s':'')+'!';q('pt-victory-reason').textContent=e.result.reason==='last-solvent'?'Last solvent player.':'Quick Hit: highest net worth after 20 circuits.';q('pt-final-scores').replaceChildren(...e.seats.map((s,i)=>make('li',{},s.name+' · '+money(e.result.worth[i])+(e.result.winners.includes(i)?' · Winner':''))));if(!d.open&&!q('pt-card-dialog').open)d.showModal();}
- function showCard(id){if(conflicted)return;const d=q('pt-card-dialog'),c=CARDS[id-1];q('pt-card-title').textContent=c.title;q('pt-card-art').src=potopolyAsset(c.asset);q('pt-card-art').alt=c.title;q('pt-card-effect').textContent=cardDescription(id);if(!d.open)d.showModal();
-  const e=session.value,actor=e.state.turn;if(e.seats[actor].level!==null&&preferences.speed!=='step'&&!paused&&!conflicted)cardTimer=win.setTimeout(acknowledge,preferences.speed==='fast'?0:900);
+ function showCard(id,actor=cardActor??session.value.state.turn){
+  if(conflicted||!session)return;
+  stopCardTimer();cardActor=actor;
+  const e=session.value,c=CARDS[id-1],d=q('pt-card-dialog'),art=q('pt-card-art'),button=q('pt-card-continue'),computer=e.seats[actor]?.level!=null,token=cardGeneration,current=session;
+  q('pt-card-title').textContent=c.title;art.src=potopolyAsset(c.asset);art.alt=c.title;q('pt-card-effect').textContent=cardDescription(id);
+  button.disabled=computer;d.dataset.controller=computer?'computer':'human';d.dataset.cardId=String(id);d.dataset.revealReady='false';
+  if(!d.open)d.showModal();
+  if(!computer)return;
+  // Wait for decoded artwork and a painted frame before counting visible time.
+  // Fast and step modes must not shorten the card display. A hidden tab restarts
+  // the viewing interval when it returns; no stale timer may acknowledge another card.
+  const valid=()=>token===cardGeneration&&current===session&&!conflicted&&d.open&&session.value.reveal===id;
+  void (async()=>{
+   try{await art.decode();}catch{if(valid()){button.disabled=false;status('Card artwork unavailable; read the card effect and continue.');}return;}
+   if(!valid()||doc.hidden)return;
+   await new Promise(resolve=>win.requestAnimationFrame(()=>win.requestAnimationFrame(resolve)));
+   if(!valid()||doc.hidden)return;
+   d.dataset.revealReady='true';
+   cardTimer=win.setTimeout(()=>{if(valid()&&!doc.hidden)acknowledge(true);},COMPUTER_CARD_REVEAL_MS);
+  })();
  }
- function acknowledge(){win.clearTimeout(cardTimer);if(!session||conflicted)return;session.acknowledge();if(q('pt-card-dialog').open)q('pt-card-dialog').close();render();}
- q('pt-card-continue').addEventListener('click',acknowledge);q('pt-card-dialog').addEventListener('cancel',e=>{e.preventDefault();acknowledge();});
+ function acknowledge(automatic=false){
+  if(!session||conflicted||(!automatic&&q('pt-card-continue').disabled))return;
+  stopCardTimer();cardActor=null;session.acknowledge();if(q('pt-card-dialog').open)q('pt-card-dialog').close();render();
+ }
+ q('pt-card-continue').addEventListener('click',()=>acknowledge());q('pt-card-dialog').addEventListener('cancel',e=>{e.preventDefault();acknowledge();});
  function ensureBoardVisible(){const viewport=root.querySelector('.pt-board-viewport'),rect=viewport.getBoundingClientRect();if(rect.top<0||rect.bottom>win.innerHeight)viewport.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});}
  async function present(x){
   const token=generation;try{
@@ -97,7 +120,7 @@ export async function mountLocalPotopoly(root){
    }
    jackpot.update(x.state);await waitUntil(()=>q('pt-cash-canvas').dataset.animating!=='true',2600,token);if(token!==generation)return;jackpot.finish();
   }catch(err){if(token!==generation)return;board.restore(x.state,session.value.seats);jackpot.restore(x.state);status('Committed match saved; presentation recovered: '+String(err.message).slice(0,100));}
-  if(token!==generation)return;busy=false;if(x.reveal&&!conflicted){showCard(x.reveal);}render();
+  if(token!==generation)return;busy=false;if(x.reveal&&!conflicted){showCard(x.reveal,x.command.actor);}render();
  }
  function act(kind,fields){if(!session||busy||paused||conflicted)return;stop();try{const x=session.human(kind,fields);busy=true;status(session.value.seats[x.command.actor].name+' · '+kind.replaceAll('-',' '));render();void present(x);}catch(e){status('Action rejected: '+e.message);render();}}
  async function computer(){
@@ -112,14 +135,14 @@ export async function mountLocalPotopoly(root){
  function schedule(){if(!timer)timer=win.setTimeout(()=>{timer=0;computer();},preferences.speed==='fast'?0:250);}
  q('pt-step').addEventListener('click',computer);
  q('pt-pause').addEventListener('click',()=>{if(conflicted)return;paused=!paused;stop();if(paused){if(thinking)closeWorker();finish();}render();if(!paused&&session.value.reveal)showCard(session.value.reveal);});
- function activate(e){stop();generation++;closeWorker();thinking=false;busy=false;paused=false;conflicted=false;session=createLocalSession(e,{rollDice,storage});preferences=session.value.preferences;syncSettings();session.save();stored={value:session.value,error:null};q('pt-setup').hidden=true;q('pt-game').hidden=false;finish();dice.destroy();q('pt-dice-canvas').getContext('2d').clearRect(0,0,320,240);q('pt-dice-result').textContent='Ready to roll';if(e.state.dice.every(n=>n>=1&&n<=6)&&e.state.seq>0){dice.play(e.state,1);dice.finish();}board.restore(e.state,e.seats);jackpot.restore(e.state);status('Local '+e.mode+' match — no account or wallet required.');if(e.reveal)showCard(e.reveal);render();}
+ function activate(e){stop();cardActor=null;generation++;closeWorker();thinking=false;busy=false;paused=false;conflicted=false;session=createLocalSession(e,{rollDice,storage});preferences=session.value.preferences;syncSettings();session.save();stored={value:session.value,error:null};q('pt-setup').hidden=true;q('pt-game').hidden=false;finish();dice.destroy();q('pt-dice-canvas').getContext('2d').clearRect(0,0,320,240);q('pt-dice-result').textContent='Ready to roll';if(e.state.dice.every(n=>n>=1&&n<=6)&&e.state.seq>0){dice.play(e.state,1);dice.finish();}board.restore(e.state,e.seats);jackpot.restore(e.state);status('Local '+e.mode+' match — no account or wallet required.');if(e.reveal)showCard(e.reveal);render();}
  q('pt-start').addEventListener('click',()=>{if(!ready)return;try{if(stored.value&&!stored.value.result&&!win.confirm('Replace the saved match?'))return;const config={mode:q('pt-mode').value,seats:draft.slice(0,Number(q('pt-count').value)).map((s,i)=>({...s,name:s.name.trim()||'Player '+(i+1)}))};activate(newEnvelope(config,{seed:random32()||1,matchId:'local-'+win.crypto.randomUUID(),priorStats:stored.value?.stats,preferences}));}catch(e){status('Cannot start: '+e.message);}});
  q('pt-resume').addEventListener('click',()=>{if(stored.value)activate(stored.value);});
- function back(){stop();generation++;closeWorker();thinking=false;finish();if(q('pt-card-dialog').open)q('pt-card-dialog').close();if(q('pt-victory').open)q('pt-victory').close();if(conflicted){stored=readLocal(storage);}else if(session){stored={value:session.value,error:session.saved?null:'Browser storage unavailable.'};}session=null;busy=false;q('pt-game').hidden=true;q('pt-setup').hidden=false;resumeButton();renderStats();status('Start or resume a local match.');}
+ function back(){stop();cardActor=null;generation++;closeWorker();thinking=false;finish();if(q('pt-card-dialog').open)q('pt-card-dialog').close();if(q('pt-victory').open)q('pt-victory').close();if(conflicted){stored=readLocal(storage);}else if(session){stored={value:session.value,error:session.saved?null:'Browser storage unavailable.'};}session=null;busy=false;q('pt-game').hidden=true;q('pt-setup').hidden=false;resumeButton();renderStats();status('Start or resume a local match.');}
  q('pt-back').addEventListener('click',back);q('pt-victory-close').addEventListener('click',back);q('pt-victory').addEventListener('cancel',e=>{e.preventDefault();back();});
  function changeSettings(){preferences={sound:q('pt-sound').checked,motion:q('pt-motion').value,speed:q('pt-speed').value};if(preferences.sound)audio.enable();stop();if(motion())finish();if(session&&!conflicted){session.setPreferences(preferences);render();if(session.value.reveal)showCard(session.value.reveal);}else if(!session&&stored.value){stored.value={...stored.value,preferences};try{storage.setItem(LOCAL_KEY,JSON.stringify(stored.value));}catch{stored.error='Browser storage unavailable.';}resumeButton();}}
  for(const id of ['pt-sound','pt-motion','pt-speed'])q(id).addEventListener('change',changeSettings);
- media.addEventListener('change',()=>{if(motion())finish();});doc.addEventListener('visibilitychange',()=>{if(doc.hidden){stop();paused=true;if(thinking)closeWorker();finish();if(session)render();}});win.addEventListener('pagehide',()=>{stop();generation++;closeWorker();thinking=false;busy=false;paused=true;finish();audio.close();});win.addEventListener('pageshow',e=>{if(e.persisted&&session)render();});
+ media.addEventListener('change',()=>{if(motion())finish();});doc.addEventListener('visibilitychange',()=>{if(doc.hidden){stop();paused=true;if(thinking)closeWorker();finish();if(session)render();}else if(session?.value.reveal&&!conflicted){showCard(session.value.reveal);}});win.addEventListener('pagehide',()=>{stop();generation++;closeWorker();thinking=false;busy=false;paused=true;finish();audio.close();});win.addEventListener('pageshow',e=>{if(e.persisted&&session)render();});
  win.addEventListener('storage',e=>{if(e.key===LOCAL_KEY&&session){conflicted=true;paused=true;stop();if(thinking)closeWorker();finish();if(q('pt-card-dialog').open)q('pt-card-dialog').close();if(q('pt-victory').open)q('pt-victory').close();render();status('Another tab updated the save. Return to setup and reload before continuing.');q('pt-pause').disabled=true;q('pt-step').disabled=true;}});
  q('pt-property-select').addEventListener('change',()=>{const b=BOARD[Number(q('pt-property-select').value)];if(b?.id){q('pt-deed').src=potopolyDeed(b.id);q('pt-deed').alt=b.name+' deed';}});
  const rules=q('pt-rule-dialog');q('pt-rules').addEventListener('click',()=>rules.showModal());q('pt-close').addEventListener('click',()=>rules.close());q('pt-print').addEventListener('click',()=>win.print());if(win.location.hash==='#rules')rules.showModal();

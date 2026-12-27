@@ -1,0 +1,5 @@
+# PT-UX02 — Potopoly currency visibility and computer card dwell
+
+Status: implementation committed; qualification and publication pending.
+
+User-requested refinements after PT-UX01 live acceptance: flying banknotes are rendered within a 240 × 104 logical-pixel bounding box (previously 112 × 48), and central pile notes within 160 × 60 (previously 68 × 23). Retain denomination counts, exact jackpot ledger, bounded stacks, flight path/duration and reduced-motion behavior. Larger currency textures are bounded at 256 pixels per side. Computer-drawn Good Karma and High Risk cards remain visible for a minimum of 1,500ms after decoded artwork is painted, including normal, fast and manual-step pace; step mode does not schedule another action. Human cards remain manually acknowledged. Hidden tabs restart the visible dwell on return; no stale callback advances another card. No rules, card amounts, artwork assets, AI strategy or backend change. Existing saved matches remain compatible. PT-UX01 live evidence remains retained; authenticate multiplayer remains gated.

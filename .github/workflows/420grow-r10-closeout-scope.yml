@@ -27,6 +27,7 @@ jobs:
             /scripts/grow-provider/
             /scripts/grow-notifications/
             /scripts/grow-ecosystem/
+            /scripts/grow-security/
             /scripts/grow-observation/
             /docs/audit/420GROW-ACCEPTANCE-REGISTER.json
           sparse-checkout-cone-mode: false
@@ -45,6 +46,7 @@ jobs:
             implementation/grow-r11-provider-boundaries) python3 scripts/grow-provider/verify-closeout.py ;;
             implementation/grow-r12-notifications) python3 scripts/grow-notifications/verify-closeout.py ;;
             implementation/grow-r13-ecosystem-privacy) python3 scripts/grow-ecosystem/verify-closeout.py ;;
+            implementation/grow-r14-security-supply) python3 scripts/grow-security/verify-closeout.py ;;
             *) exit 1 ;;
           esac
 # PR-only scope and permanent evidence readback; no runtime suite repetition.

@@ -8,7 +8,6 @@ import (
 	"math"
 	"sort"
 	"strconv"
-	"strings"
 	"time"
 
 	"github.com/420integrated/420-integrated/grow/security"
@@ -64,16 +63,6 @@ func (s Service) Calendar(ctx context.Context, scope Scope, facility, zone strin
 		}
 	}
 	return rows, nil
-}
-
-// csvCell neutralizes spreadsheet formula execution in otherwise valid CSV fields.
-func csvCell(v string) string {
-	v = strings.TrimSpace(v)
-	if strings.HasPrefix(v, "=") || strings.HasPrefix(v, "+") || strings.HasPrefix(v, "-") || strings.HasPrefix(v, "@") ||
-		strings.HasPrefix(v, "\t") || strings.HasPrefix(v, "\r") {
-		return "'" + v
-	}
-	return v
 }
 
 // Report provides bounded production-by-period and provenance-bearing CSV export.
@@ -169,7 +158,7 @@ func (s Service) Production(ctx context.Context, scope Scope, facility, zone str
 		if !r.RecordedAt.IsZero() {
 			recorded = r.RecordedAt.UTC().Format(time.RFC3339Nano)
 		}
-		if err = writer.Write([]string{"OBSERVED", r.ID, r.PlantID, r.FacilityID, r.ZoneID, r.HarvestedAt.UTC().Format(time.RFC3339Nano), weight, csvCell(r.Source), csvCell(r.Actor), csvCell(r.CultivarID), csvCell(r.LotID), recorded, "INTERNAL_UNVERIFIED"}); err != nil {
+		if err = writer.Write(security.SafeCSVRow([]string{"OBSERVED", r.ID, r.PlantID, r.FacilityID, r.ZoneID, r.HarvestedAt.UTC().Format(time.RFC3339Nano), weight, r.Source, r.Actor, r.CultivarID, r.LotID, recorded, "INTERNAL_UNVERIFIED"})); err != nil {
 			return Report{}, err
 		}
 	}

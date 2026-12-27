@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "milestone": "GFX-01",
+  "pullRequest": 1861,
+  "head": "dec96bf07bc794d08bd48b38652ce7b4180db1c2",
+  "base": "f34de3d7c8857d25be45f27b281644ce3e21bf62",
+  "runId": 52160088298,
+  "jobId": 161290751625,
+  "runStatus": "completed",
+  "conclusion": "failure",
+  "mergeable": true,
+  "mergeableState": "unstable",
+  "stageResults": [
+    "2026-12-27T19:31:59.0886043Z 420Docs CI: PASS  front-matter",
+    "2026-12-27T19:31:59.2018947Z 420Docs CI: PASS  version-metadata",
+    "2026-12-27T19:31:59.2200247Z 420Docs CI: PASS  version-registry",
+    "2026-12-27T19:31:59.4291228Z 420Docs CI: PASS  version-routing",
+    "2026-12-27T19:31:59.4460626Z 420Docs CI: PASS  historical-retention",
+    "2026-12-27T19:31:59.4669517Z 420Docs CI: PASS  generated-reference-version",
+    "2026-12-27T19:31:59.4838297Z 420Docs CI: PASS  migration-policy",
+    "2026-12-27T19:31:59.5016488Z 420Docs CI: PASS  contextual-registry",
+    "2026-12-27T19:31:59.5196679Z 420Docs CI: PASS  contextual-dapp-materialization",
+    "2026-12-27T19:31:59.5370489Z 420Docs CI: PASS  contextual-version-coupling",
+    "2026-12-27T19:31:59.5550251Z 420Docs CI: PASS  contextual-publication-safety",
+    "2026-12-27T19:31:59.5761278Z 420Docs CI: PASS  assistant-source-registry",
+    "2026-12-27T19:31:59.5939912Z 420Docs CI: PASS  assistant-intents",
+    "2026-12-27T19:31:59.6109724Z 420Docs CI: PASS  assistant-citations",
+    "2026-12-27T19:31:59.6288955Z 420Docs CI: PASS  assistant-network-version",
+    "2026-12-27T19:31:59.6458759Z 420Docs CI: PASS  assistant-troubleshooting",
+    "2026-12-27T19:31:59.6626403Z 420Docs CI: PASS  assistant-privacy",
+    "2026-12-27T19:31:59.6797127Z 420Docs CI: PASS  assistant-420ai",
+    "2026-12-27T19:31:59.6964384Z 420Docs CI: PASS  assistant-publication-safety",
+    "2026-12-27T19:31:59.7142230Z 420Docs CI: PASS  genesis-documentation-matrix",
+    "2026-12-27T19:31:59.7315480Z 420Docs CI: PASS  genesis-contract-documentation-inventory",
+    "2026-12-27T19:31:59.9661517Z 420Docs CI: PASS  internal-links",
+    "2026-12-27T19:31:59.9866264Z 420Docs CI: PASS  troubleshooting-ids",
+    "2026-12-27T19:32:00.1586481Z 420Docs CI: PASS  orphan-navigation",
+    "2026-12-27T19:32:00.1813637Z 420Docs CI: PASS  required-doc-coverage",
+    "2026-12-27T19:32:00.2002473Z 420Docs CI: PASS  generated-reference-integration",
+    "2026-12-27T19:32:00.2206753Z 420Docs CI: PASS  publication-safety",
+    "2026-12-27T19:32:00.2488010Z 420Docs Pages publication FAILED: 1 defect(s)",
+    "2026-12-27T19:32:00.2488320Z - deploy must depend on successful build job",
+    "2026-12-27T19:32:00.2519188Z 420Docs CI: FAIL  pages-publication-contract: command exited 1"
+  ],
+  "preExistingDefect": {
+    "workflow": {
+      "path": ".github/workflows/docs-pages.yml",
+      "mainBlob": "552a4d460f093c2aa501efbd4a2c5b4a6705ec92",
+      "headBlob": "552a4d460f093c2aa501efbd4a2c5b4a6705ec92",
+      "deployNeeds": [
+        "build",
+        "hsm-r12-scope",
+        "hsm-r13-scope",
+        "hsm-r14-scope",
+        "hsm-r15-scope",
+        "hsm-r16-scope"
+      ],
+      "successCondition": "needs.build.result == 'success'"
+    },
+    "validator": {
+      "path": "scripts/validate-doc-pages-publication.py",
+      "mainBlob": "96aba5bb39f62e419f05f3ed75c8f7d849f6a06c",
+      "headBlob": "96aba5bb39f62e419f05f3ed75c8f7d849f6a06c",
+      "assertion": "if deploy.get('needs')!='build': errors.append('deploy must depend on successful build job')"
+    },
+    "disposition": "Outside ABL graphics scope; no modification or bypass. Actual documentation PR check failed; merge and closure not claimed."
+  },
+  "pushRuns": [
+    {
+      "id": 52160037731,
+      "name": "420Grow fast qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52160037755,
+      "name": "420Grow V2 fast qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52160037596,
+      "name": "Bong Goggles Web Verification",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scopeDeviation": "Reconciling advanced main into the feature branch triggered three unrelated push workflows; no cancellation action available. Do not repeat. PR itself triggered only 420Docs Qualification.",
+  "foundationEvidence": {
+    "qualifiedSource": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
+    "report": "qualification/abl-gfx01/final/exact-source.json",
+    "reportSha256": "d74e1ccaa550a1cfc0057ec7ee680b2c7b54335b9e5b21b763721385d97372d7",
+    "independentReadback": "qualification/abl-gfx01/final/independent-readback.json"
+  },
+  "status": "blocked-by-existing-documentation-ci-defect"
+}

@@ -1244,8 +1244,8 @@
     {
       "id": "GROW-R13",
       "title": "Ecosystem-wide interaction and privacy qualification",
-      "status": "IN_PROGRESS",
-      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "status": "CLOSED",
+      "qualification_status": "PASS",
       "qualified_sha": "404929b53edeac41d880d70d39c292255b4c4dc1",
       "qualification_run": 52145949209,
       "qualification": {
@@ -1275,12 +1275,74 @@
           }
         ],
         "manifest_entries_expected": 22,
-        "manifest_entries_verified": 22,
-        "independent_verification": "PASS"
+        "manifest_entries_verified": 23,
+        "independent_verification": "PASS",
+        "qualification_manifest_entries_verified": 22,
+        "pr_manifest_entries_verified": 1,
+        "total_manifest_entries_verified": 23,
+        "pr_scope_receipts_verified": 8,
+        "pr_archive_commit": "699690452ac2af11b7704882e950a24413ee4232",
+        "pr_archive_path": "qualification/ca36c8c07c19fc1f4f0bc146bb6980ab83f7b39b/grow-r13-pr-closeout",
+        "pr_receipts_sha256": "3f5de9a2adadbdcb79f4e9db3780d34bdb14f78227eacaf6f5c99a89f9d30d07"
       },
-      "integration": "PENDING_EXACT_SOURCE_PR",
+      "integration": "MERGED_AND_CLOSED",
       "external_features": "DEFERRED_FAIL_CLOSED",
-      "release": "NO_GO"
+      "release": "NO_GO",
+      "closed_on": "2026-12-27",
+      "pull_request": 1858,
+      "merge_sha": "951997c260c553e1e09c34e45a0ab5fd0f918554",
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-27",
+        "pull_request": 1858,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1858",
+        "merge_sha": "951997c260c553e1e09c34e45a0ab5fd0f918554",
+        "merged_at": "2026-12-27T18:07:25Z",
+        "exact_pr_head": "ca36c8c07c19fc1f4f0bc146bb6980ab83f7b39b",
+        "qualification_base": "7f1733b30f968098cba011a0940b5c688fe1f464",
+        "integration_base": "e9384a48fa6d6266ade10fb12eabfbc0444d7bd9",
+        "actual_merge_base_tip": "c9766b62bc095a334765471436ab32d26879db88",
+        "qualified_source": "404929b53edeac41d880d70d39c292255b4c4dc1",
+        "qualification_run": 52145949209,
+        "merge_pr_path_inventory_matches_exactly": true,
+        "concurrent_reconciliation": {
+          "paths_at_pr": 136,
+          "additional_disjoint_paths": 1,
+          "overlapping_pr_paths": 0,
+          "concurrent_paths_preserved": 137
+        },
+        "ci": {
+          "exact_pr_changed_paths": 22,
+          "scope_jobs_passed": 8,
+          "existing_jobs_skipped": 139,
+          "successful_application_suites_repeated": 0,
+          "pr_runs": [
+            52146412879,
+            52146412678,
+            52146412830,
+            52146412670,
+            52146412858,
+            52146412899,
+            52146412839,
+            52146412686
+          ]
+        },
+        "merge_requirements": {
+          "mergeable": true,
+          "all_applicable_actions_scope_runs_passed": true,
+          "github_merge_succeeded": true
+        },
+        "evidence": {
+          "qualification_manifest_entries_verified": 22,
+          "pr_manifest_entries_verified": 1,
+          "total_manifest_entries_verified": 23,
+          "pr_scope_receipts_verified": 8,
+          "pr_archive_commit": "699690452ac2af11b7704882e950a24413ee4232",
+          "pr_archive_path": "qualification/ca36c8c07c19fc1f4f0bc146bb6980ab83f7b39b/grow-r13-pr-closeout",
+          "pr_receipts_sha256": "3f5de9a2adadbdcb79f4e9db3780d34bdb14f78227eacaf6f5c99a89f9d30d07"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R14",

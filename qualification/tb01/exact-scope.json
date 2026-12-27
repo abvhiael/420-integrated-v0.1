@@ -15,6 +15,7 @@
     "bong-goggles/web/test/tarabish-art.test.js"
   ],
   "paths": [
+    ".github/workflows/420grow-r10-closeout-scope.yml",
     ".github/workflows/auth-8-wallet-independent-social.yml",
     ".github/workflows/bc-0-12-classics-qualification.yml",
     ".github/workflows/bc-0-5-classic-rooms.yml",
@@ -97,6 +98,7 @@
     "qualification/tb01/verify-closeout.py"
   ],
   "schedulerBlobs": {
+    ".github/workflows/420grow-r10-closeout-scope.yml": "cab4ef236222545981ba1a5b27ea6c58347e953f",
     ".github/workflows/auth-8-wallet-independent-social.yml": "c865a82004e68cbee78d8ff01d19fc63ed9155ee",
     ".github/workflows/bc-0-12-classics-qualification.yml": "7b4ec3d166e7f11f3a49bde4ac7e4bf4d8d3822c",
     ".github/workflows/bc-0-5-classic-rooms.yml": "c625351095429240d2ea2786819ecd71eb2aa7a2",
@@ -138,8 +140,8 @@
     ".github/workflows/gf7-lifecycle.yml": "719f9e400e0d3154e5f41e7cf7aff2615648c1d2",
     ".github/workflows/go3-rules.yml": "30fbd370edcc14f160eff62d9d95b5bed2f480a6",
     ".github/workflows/hr10-production.yml": "e659bf501e7999785a560afe969ac8629773efae",
-    ".github/workflows/resource-8a8-capacity-manifest.yml": "9c2ca0260100795c14bcc1df840d6126c6e0abfd",
-    ".github/workflows/resource-protocol-audit.yml": "4731f52d947f877f2497f2a944859920ac0023b5",
+    ".github/workflows/resource-8a8-capacity-manifest.yml": "c1d6f602fefb2a73a9c18ce39fb30ce75e5de0fe",
+    ".github/workflows/resource-protocol-audit.yml": "2835ffaa4439bb8f0dd92519e541f4fa89851acc",
     ".github/workflows/rs10-production-authorization.yml": "d120b469b2a56a9690fc8df5c17564d3d3c7e384",
     ".github/workflows/rs2-rollin-stoned-artwork.yml": "76382bc52209a67142e7dc09d8a17d2c90a39b45",
     ".github/workflows/rs3-rules.yml": "11848b8a46a11f8cc464f5ad64200b8230210336",

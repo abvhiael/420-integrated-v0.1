@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "baselineDeployment": "95017705-2506-4c2f-8919-7fe69dd391b5",
+  "files": 2125,
+  "unchanged": 2115,
+  "changed": [
+    {
+      "path": "core/potopoly-board.js",
+      "source": "core/potopoly-board.js",
+      "before": "4a3029f7c0babf900057707ebf03c74a160644e2aa2380d1fc07b6107691e3bc",
+      "after": "a4be6034cba83a554424fc66193e10ec4147961434c186fff4d1efc5ebfcd660",
+      "bytes": 10463
+    },
+    {
+      "path": "core/potopoly-currency.js",
+      "source": "core/potopoly-currency.js",
+      "before": "7e03441fc79965b6e96e582b5340360569928aad0027ca666b8e6a2919c1d9cd",
+      "after": "917b016e9157b1816463dd8941aa8070ad55eb01819b51380b05c635fc1c2468",
+      "bytes": 9931
+    },
+    {
+      "path": "core/potopoly-engine.js",
+      "source": "core/potopoly-engine.js",
+      "before": "26dd05967595aa35fd64b873ffff47b9d44ef7d2ab7c1582d288606f7c9cb758",
+      "after": "de6ad1d0d5d14aefb8e94f821e122dbc58b2d0a1dfe3ac340b68eef5b6c2e23d",
+      "bytes": 23684
+    },
+    {
+      "path": "core/potopoly-local-ui.js",
+      "source": "core/potopoly-local-ui.js",
+      "before": "4c74508237df6fdbdf0f72a7f1cb120afbe1bd07c1e68cde52b49c36acd88e48",
+      "after": "1cffb6e8905f40e40dbf4c9fc02400b666116d820517cf8c1ee93eb3fab8131e",
+      "bytes": 19882
+    },
+    {
+      "path": "core/potopoly-policy-classic.js",
+      "source": "core/potopoly-policy-classic.js",
+      "before": "d9dbab3dcb00f58fa7fda72bd43e53ee9c77cf4b2622d8395c15ff2c8418ff2f",
+      "after": "ef6062d909dc5e748c5ad0a474bc69ba519d0715871dfaef36f6678f8a5cfa71",
+      "bytes": 56095
+    },
+    {
+      "path": "core/potopoly-rules.json",
+      "source": "core/potopoly-rules.json",
+      "before": "4b2645b53d394549a7c484c8d28b02f9e0d5f9ab1591a38b741c3c76716e94bd",
+      "after": "4be89972b96762f807858e03c5f1c341fcd4757fafe441995dffe5029b4792c9",
+      "bytes": 14380
+    },
+    {
+      "path": "core/potopoly-table.css",
+      "source": "core/potopoly-table.css",
+      "before": "91664b04ea10e425c388e34bfaffb76b12bac7c0e9d16634ccfcb492cba33f40",
+      "after": "fe128443c5ff62cce53f4f2d80f19ee159bd9195a3d171d1ad19899114c8ba0d",
+      "bytes": 11589
+    },
+    {
+      "path": "core/potopoly-table.html",
+      "source": "core/potopoly-table.html",
+      "before": "c6f622542287a627104d81cfc6fbc65cb914e0302c59630b0474af8c1cc30e6a",
+      "after": "0c01b9be1d6ff9c31aa13a362fc3a21965e06d8e3da37fc586cd6636b01afb0b",
+      "bytes": 8495
+    },
+    {
+      "path": "games/potopoly/index.html",
+      "source": "core/potopoly-table.html",
+      "before": "c6f622542287a627104d81cfc6fbc65cb914e0302c59630b0474af8c1cc30e6a",
+      "after": "0c01b9be1d6ff9c31aa13a362fc3a21965e06d8e3da37fc586cd6636b01afb0b",
+      "bytes": 8495
+    },
+    {
+      "path": "games/potopoly/table/index.html",
+      "source": "core/potopoly-table.html",
+      "before": "c6f622542287a627104d81cfc6fbc65cb914e0302c59630b0474af8c1cc30e6a",
+      "after": "0c01b9be1d6ff9c31aa13a362fc3a21965e06d8e3da37fc586cd6636b01afb0b",
+      "bytes": 8495
+    }
+  ]
+}

@@ -195,10 +195,8 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		// Validate the complete request before an adapter sees it. Unknown fields
 		// (such as wallet, signature, public visibility or settlement payloads)
 		// cannot be smuggled through an otherwise permitted local operation.
-		var request ActionInput
-		input := json.NewDecoder(strings.NewReader(string(body)))
-		input.DisallowUnknownFields()
-		if input.Decode(&request) != nil || request.Operation == "" {
+		request, err := decodeAction(body)
+		if err != nil || request.Operation == "" {
 			http.Error(w, "invalid request", http.StatusBadRequest)
 			return
 		}

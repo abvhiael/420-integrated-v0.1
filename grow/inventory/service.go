@@ -150,13 +150,7 @@ type Export struct {
 	CSV           []byte
 }
 
-func cell(v string) string {
-	v = strings.TrimSpace(v)
-	if strings.HasPrefix(v, "=") || strings.HasPrefix(v, "+") || strings.HasPrefix(v, "-") || strings.HasPrefix(v, "@") {
-		return "'" + v
-	}
-	return v
-}
+func cell(v string) string { return security.SafeCSVCell(v) }
 func (s Service) Export(ctx context.Context, scope Scope, facility, zone, lot, jurisdiction string, limit int) (Export, error) {
 	if !allow(scope, facility, zone, security.AuditExport) {
 		return Export{}, ErrDenied
@@ -182,9 +176,9 @@ func (s Service) Export(ctx context.Context, scope Scope, facility, zone, lot, j
 	}
 	for _, row := range [][]string{
 		{"record_type", "jurisdiction_template", "lot_id", "kind", "unit", "balance", "event_id", "event_type", "quantity", "reason", "actor", "source", "occurred_at_utc", "reference_id", "harvest_id", "audit_status", "schema_version", "lot_created_at_utc", "lot_created_by", "plant_id", "cultivar_id", "observed_harvest_grams", "recorded_at_utc"},
-		{"BALANCE", jurisdiction, snap.Lot.ID, snap.Lot.Kind, snap.Lot.Unit, balance, "", "", "", "", "", "", "", "", snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-R08-1", createdAt, cell(snap.Lot.CreatedBy), cell(snap.Lot.PlantID), cell(snap.Lot.CultivarID), snap.Lot.HarvestWeightText, ""},
+		{"BALANCE", jurisdiction, snap.Lot.ID, snap.Lot.Kind, snap.Lot.Unit, balance, "", "", "", "", "", "", "", "", snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-R08-1", createdAt, snap.Lot.CreatedBy, snap.Lot.PlantID, snap.Lot.CultivarID, snap.Lot.HarvestWeightText, ""},
 	} {
-		if err = w.Write(row); err != nil {
+		if err = w.Write(security.SafeCSVRow(row)); err != nil {
 			return Export{}, err
 		}
 	}
@@ -198,9 +192,9 @@ func (s Service) Export(ctx context.Context, scope Scope, facility, zone, lot, j
 			recorded = e.RecordedAt.UTC().Format(time.RFC3339Nano)
 		}
 		row := []string{"LEDGER", jurisdiction, lot, snap.Lot.Kind, snap.Lot.Unit, "", e.ID, e.Kind,
-			quantity, cell(e.Reason), cell(e.Actor), cell(e.Source),
-			e.OccurredAt.UTC().Format(time.RFC3339Nano), cell(e.ReferenceID), snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-R08-1", createdAt, cell(snap.Lot.CreatedBy), cell(snap.Lot.PlantID), cell(snap.Lot.CultivarID), snap.Lot.HarvestWeightText, recorded}
-		if err = w.Write(row); err != nil {
+			quantity, e.Reason, e.Actor, e.Source,
+			e.OccurredAt.UTC().Format(time.RFC3339Nano), e.ReferenceID, snap.Lot.HarvestID, "INTERNAL_UNVERIFIED", "GROW-R08-1", createdAt, snap.Lot.CreatedBy, snap.Lot.PlantID, snap.Lot.CultivarID, snap.Lot.HarvestWeightText, recorded}
+		if err = w.Write(security.SafeCSVRow(row)); err != nil {
 			return Export{}, err
 		}
 	}

@@ -5,9 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
-	"io"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/420integrated/420-integrated/grow/assistance"
@@ -112,14 +110,9 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 	if a.DB == nil || len(body) > 8192 {
 		return ActionResult{}, errors.New("private actions unavailable")
 	}
-	decoder := json.NewDecoder(strings.NewReader(string(body)))
-	decoder.DisallowUnknownFields()
-	var in ActionInput
-	if err := decoder.Decode(&in); err != nil {
+	in, err := decodeAction(body)
+	if err != nil {
 		return ActionResult{}, err
-	}
-	if err := decoder.Decode(new(any)); err != io.EOF {
-		return ActionResult{}, errors.New("trailing JSON")
 	}
 	if in.Operation == "" || len(in.Label) > 160 || len(in.Reason) > 1000 || !tenantUUID.MatchString(in.RequestID) {
 		return ActionResult{}, errors.New("invalid private action")

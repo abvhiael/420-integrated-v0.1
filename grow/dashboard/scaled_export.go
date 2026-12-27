@@ -6,7 +6,6 @@ import (
 	"encoding/csv"
 	"errors"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/420integrated/420-integrated/grow/security"
@@ -46,12 +45,7 @@ func (a SQLActions) scaledExport(r *http.Request, session Session, section strin
 	var buf bytes.Buffer
 	writer := csv.NewWriter(&buf)
 	write := func(row []string) error {
-		for i, v := range row {
-			trim := strings.TrimSpace(v)
-			if trim != "" && strings.ContainsRune("=+-@", rune(trim[0])) {
-				row[i] = "'" + v
-			}
-		}
+		row = security.SafeCSVRow(row)
 		if err := writer.Write(row); err != nil {
 			return err
 		}

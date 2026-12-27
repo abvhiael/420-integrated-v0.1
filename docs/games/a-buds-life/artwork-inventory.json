@@ -1,0 +1,2169 @@
+{
+  "schemaVersion": 1,
+  "deliverable": "GFX-01-D12",
+  "programme": "ABL-GFX-01",
+  "status": "foundation-inventory-qualified-pending-integration",
+  "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
+  "inventoryScope": {
+    "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",
+    "referenceTree": "7eb92a0563423074619215eaa0e05cf9eb11e2e3",
+    "policy": "Enumerated full current artwork root and its sole reference subdirectory. Eight actual PNGs registered, one pre-existing non-artwork file excluded and preserved. No placeholder records for future physical assets.",
+    "rootEntries": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/reference",
+        "type": "dir",
+        "sha": "7eb92a0563423074619215eaa0e05cf9eb11e2e3"
+      }
+    ],
+    "referenceDirectoryEntryCount": 9
+  },
+  "authority": {
+    "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
+    "namingConventions": "docs/games/a-buds-life/asset-naming-conventions.md",
+    "environmentalRegistry": "docs/games/a-buds-life/environmental-storytelling-registry.json",
+    "qualificationReport": "qualification/abl-gfx01/d11/reference-plates.json",
+    "independentReadback": "qualification/abl-gfx01/d11/independent-readback.json",
+    "sourceBlobs": {
+      "docs/games/a-buds-life/asset-specifications.json": "5c275ba6a7a9e02ce972000f47807cb212b03a0e",
+      "docs/games/a-buds-life/asset-naming-conventions.md": "010bc25107dce74a90150e272b64477840e93b96",
+      "qualification/abl-gfx01/d11/reference-plates.json": "490f07fb947c51e36ec4f06eb804aea8a1b886e9",
+      "qualification/abl-gfx01/d11/independent-readback.json": "4d77154e93c288cae25d68f70fa05a9595dd8c24",
+      "docs/games/a-buds-life/environmental-storytelling-registry.json": "6a8eb3d0f327ec8b8b7803f6d5f83bcc9569bed1"
+    },
+    "qualificationArchiveSha256": "a988dc36b1791ec1ef7d9cda78ea74a3d35bdd07551a8c60c2307ee8ee2bdfcc"
+  },
+  "assets": [
+    {
+      "assetId": "abl-reference-01-little-critters-group-portrait",
+      "category": "reference-plate",
+      "referenceId": "ART-01",
+      "title": "Little Critters group portrait",
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-01-little-critters-group-portrait.png",
+      "milestone": "GFX-01",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Retained as artistic reference; D11 technical qualification passed. Final milestone acceptance pending; not approved production or runtime artwork.",
+      "provenance": {
+        "origin": "Generated artistic reference in A Bud's Life art-direction workshop; original PNG uploaded by user to main.",
+        "referenceIds": [
+          "ART-01"
+        ],
+        "sourceCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
+        "independentMainReadbackCommit": "c9766b62bc095a334765471436ab32d26879db88",
+        "sourceBlob": "d3cc93ec5e7313af9e6d4de5335368c413e8ab36",
+        "roleAndLimitations": "Cast and community aesthetic; individual identities defer to approved model sheets."
+      },
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 4722814,
+      "sha256": "b17a11236093e7df44a000e62a587bbcb33b9ee39f06220e322a50be92a0fd17",
+      "gitBlob": "d3cc93ec5e7313af9e6d4de5335368c413e8ab36",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false,
+        "colourMetadata": {
+          "sRGB": null,
+          "gAMA": null,
+          "cHRM": null,
+          "iCCP": null,
+          "cICP": null
+        },
+        "preservedAncillaryChunks": [
+          "caBX"
+        ]
+      },
+      "technicalQualification": {
+        "status": "pass",
+        "reportRef": "qualification/abl-gfx01/d11/reference-plates.json",
+        "independentReadbackRef": "qualification/abl-gfx01/d11/independent-readback.json",
+        "referenceRecord": "ART-01",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-reference-02-racket-raccoon-character-study",
+      "category": "reference-plate",
+      "referenceId": "ART-02",
+      "title": "Racket Raccoon character study",
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-02-racket-raccoon-character-study.png",
+      "milestone": "GFX-01",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Retained as artistic reference; D11 technical qualification passed. Final milestone acceptance pending; not approved production or runtime artwork.",
+      "provenance": {
+        "origin": "Generated artistic reference in A Bud's Life art-direction workshop; original PNG uploaded by user to main.",
+        "referenceIds": [
+          "ART-02"
+        ],
+        "sourceCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
+        "independentMainReadbackCommit": "c9766b62bc095a334765471436ab32d26879db88",
+        "sourceBlob": "5060ffa044e6abca3eba0aa79c121b864862e001",
+        "roleAndLimitations": "Character turnaround, expressions, pose and ageing reference; not final character sprites."
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 4125249,
+      "sha256": "5a58ff74c762c1467bf2bcd767fecb67cc5e73ff1f6612a9d57d3b5624978c57",
+      "gitBlob": "5060ffa044e6abca3eba0aa79c121b864862e001",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false,
+        "colourMetadata": {
+          "sRGB": null,
+          "gAMA": null,
+          "cHRM": null,
+          "iCCP": null,
+          "cICP": null
+        },
+        "preservedAncillaryChunks": [
+          "caBX"
+        ]
+      },
+      "technicalQualification": {
+        "status": "pass",
+        "reportRef": "qualification/abl-gfx01/d11/reference-plates.json",
+        "independentReadbackRef": "qualification/abl-gfx01/d11/independent-readback.json",
+        "referenceRecord": "ART-02",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-reference-03-counterculture-city-neighbourhood",
+      "category": "reference-plate",
+      "referenceId": "ART-03",
+      "title": "Counterculture city neighbourhood",
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-03-counterculture-city-neighbourhood.png",
+      "milestone": "GFX-01",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Retained as artistic reference; D11 technical qualification passed. Final milestone acceptance pending; not approved production or runtime artwork.",
+      "provenance": {
+        "origin": "Generated artistic reference in A Bud's Life art-direction workshop; original PNG uploaded by user to main.",
+        "referenceIds": [
+          "ART-03"
+        ],
+        "sourceCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
+        "independentMainReadbackCommit": "c9766b62bc095a334765471436ab32d26879db88",
+        "sourceBlob": "9b755310b81931d4f04194776e083f8b525171e6",
+        "roleAndLimitations": "Storefronts, humour, material detailing and environmental atmosphere; not final board projection."
+      },
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3904621,
+      "sha256": "5989eb8ef5dff622e341a5584f8ed72582c2f592f121eb385b88dcb2c78791f7",
+      "gitBlob": "9b755310b81931d4f04194776e083f8b525171e6",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false,
+        "colourMetadata": {
+          "sRGB": null,
+          "gAMA": null,
+          "cHRM": null,
+          "iCCP": null,
+          "cICP": null
+        },
+        "preservedAncillaryChunks": [
+          "caBX"
+        ]
+      },
+      "technicalQualification": {
+        "status": "pass",
+        "reportRef": "qualification/abl-gfx01/d11/reference-plates.json",
+        "independentReadbackRef": "qualification/abl-gfx01/d11/independent-readback.json",
+        "referenceRecord": "ART-03",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-reference-04-branching-rural-road-network",
+      "category": "reference-plate",
+      "referenceId": "ART-04",
+      "title": "Branching rural road network",
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-04-branching-rural-road-network.png",
+      "milestone": "GFX-01",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Retained as artistic reference; D11 technical qualification passed. Final milestone acceptance pending; not approved production or runtime artwork.",
+      "provenance": {
+        "origin": "Generated artistic reference in A Bud's Life art-direction workshop; original PNG uploaded by user to main.",
+        "referenceIds": [
+          "ART-04"
+        ],
+        "sourceCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
+        "independentMainReadbackCommit": "c9766b62bc095a334765471436ab32d26879db88",
+        "sourceBlob": "1a98aed9c3679cb772a82d07b01537f3759125ee",
+        "roleAndLimitations": "Segmented roads and screen connectors; topology not authoritative."
+      },
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 4222203,
+      "sha256": "216c51c41839f72eb5ad0edd139fd14da71c6462089e39c1222997cb2630c687",
+      "gitBlob": "1a98aed9c3679cb772a82d07b01537f3759125ee",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false,
+        "colourMetadata": {
+          "sRGB": null,
+          "gAMA": null,
+          "cHRM": null,
+          "iCCP": null,
+          "cICP": null
+        },
+        "preservedAncillaryChunks": [
+          "caBX"
+        ]
+      },
+      "technicalQualification": {
+        "status": "pass",
+        "reportRef": "qualification/abl-gfx01/d11/reference-plates.json",
+        "independentReadbackRef": "qualification/abl-gfx01/d11/independent-readback.json",
+        "referenceRecord": "ART-04",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-reference-05-hippie-van-vehicle-study",
+      "category": "reference-plate",
+      "referenceId": "ART-05",
+      "title": "Hippie Van vehicle study",
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-05-hippie-van-vehicle-study.png",
+      "milestone": "GFX-01",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Retained as artistic reference; D11 technical qualification passed. Final milestone acceptance pending; not approved production or runtime artwork.",
+      "provenance": {
+        "origin": "Generated artistic reference in A Bud's Life art-direction workshop; original PNG uploaded by user to main.",
+        "referenceIds": [
+          "ART-05"
+        ],
+        "sourceCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
+        "independentMainReadbackCommit": "c9766b62bc095a334765471436ab32d26879db88",
+        "sourceBlob": "71598d2eb488c5e3727997982ba2027757ee9594",
+        "roleAndLimitations": "Vehicle construction and illustrative proportions; variants not final sprite inventory."
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 4047848,
+      "sha256": "77a3f8dae39f1a755aec4e67dace097ecdc8f669a038c2529fe9b50195438a06",
+      "gitBlob": "71598d2eb488c5e3727997982ba2027757ee9594",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false,
+        "colourMetadata": {
+          "sRGB": null,
+          "gAMA": null,
+          "cHRM": null,
+          "iCCP": null,
+          "cICP": null
+        },
+        "preservedAncillaryChunks": [
+          "caBX"
+        ]
+      },
+      "technicalQualification": {
+        "status": "pass",
+        "reportRef": "qualification/abl-gfx01/d11/reference-plates.json",
+        "independentReadbackRef": "qualification/abl-gfx01/d11/independent-readback.json",
+        "referenceRecord": "ART-05",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-reference-06-illustrated-event-card-study",
+      "category": "reference-plate",
+      "referenceId": "ART-06",
+      "title": "Illustrated event card study",
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-06-illustrated-event-card-study.png",
+      "milestone": "GFX-01",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Retained as artistic reference; D11 technical qualification passed. Final milestone acceptance pending; not approved production or runtime artwork.",
+      "provenance": {
+        "origin": "Generated artistic reference in A Bud's Life art-direction workshop; original PNG uploaded by user to main.",
+        "referenceIds": [
+          "ART-06"
+        ],
+        "sourceCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
+        "independentMainReadbackCommit": "c9766b62bc095a334765471436ab32d26879db88",
+        "sourceBlob": "30588a21faaa8e67b37fa406748adc0bef52b392",
+        "roleAndLimitations": "Layout and illustration; sample deck labels and effects noncanonical."
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3811017,
+      "sha256": "83cfed96e138e9098ea1745e0dfef53d96356469bac9357bd2835ed82846d2e8",
+      "gitBlob": "30588a21faaa8e67b37fa406748adc0bef52b392",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false,
+        "colourMetadata": {
+          "sRGB": null,
+          "gAMA": null,
+          "cHRM": null,
+          "iCCP": null,
+          "cICP": null
+        },
+        "preservedAncillaryChunks": [
+          "caBX"
+        ]
+      },
+      "technicalQualification": {
+        "status": "pass",
+        "reportRef": "qualification/abl-gfx01/d11/reference-plates.json",
+        "independentReadbackRef": "qualification/abl-gfx01/d11/independent-readback.json",
+        "referenceRecord": "ART-06",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-reference-07-lifetime-history-composition",
+      "category": "reference-plate",
+      "referenceId": "ART-07",
+      "title": "Lifetime-history composition",
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-07-lifetime-history-composition.png",
+      "milestone": "GFX-01",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Retained as artistic reference; D11 technical qualification passed. Final milestone acceptance pending; not approved production or runtime artwork.",
+      "provenance": {
+        "origin": "Generated artistic reference in A Bud's Life art-direction workshop; original PNG uploaded by user to main.",
+        "referenceIds": [
+          "ART-07"
+        ],
+        "sourceCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
+        "independentMainReadbackCommit": "c9766b62bc095a334765471436ab32d26879db88",
+        "sourceBlob": "152645fc676199f9ce0c2692f108233cd12095ad",
+        "roleAndLimitations": "Narrative panel composition; sample stage labels, ages and measures noncanonical."
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 4141881,
+      "sha256": "72ebc801c3d93fca4b0fa9e94054c13b0dc08fe7ba7beed255f07bbb25e65bb1",
+      "gitBlob": "152645fc676199f9ce0c2692f108233cd12095ad",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false,
+        "colourMetadata": {
+          "sRGB": null,
+          "gAMA": null,
+          "cHRM": null,
+          "iCCP": null,
+          "cICP": null
+        },
+        "preservedAncillaryChunks": [
+          "caBX"
+        ]
+      },
+      "technicalQualification": {
+        "status": "pass",
+        "reportRef": "qualification/abl-gfx01/d11/reference-plates.json",
+        "independentReadbackRef": "qualification/abl-gfx01/d11/independent-readback.json",
+        "referenceRecord": "ART-07",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-reference-08-master-visual-identity",
+      "category": "reference-plate",
+      "referenceId": "ART-08",
+      "title": "Master visual identity",
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-08-master-visual-identity.png",
+      "milestone": "GFX-01",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Retained as artistic reference; D11 technical qualification passed. Final milestone acceptance pending; not approved production or runtime artwork.",
+      "provenance": {
+        "origin": "Generated artistic reference in A Bud's Life art-direction workshop; original PNG uploaded by user to main.",
+        "referenceIds": [
+          "ART-08"
+        ],
+        "sourceCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
+        "independentMainReadbackCommit": "c9766b62bc095a334765471436ab32d26879db88",
+        "sourceBlob": "c73eb4568d19be4dadbeda079051d42a32a33cb4",
+        "roleAndLimitations": "Style synthesis; printed colour codes, typography samples, dice, tokens, currency and example effects noncanonical."
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "preserve-original",
+      "byteLength": 3861370,
+      "sha256": "24bee53cf5b25be53cf69c097ec3ccb23a319adf3877a7af589e64e47a055c97",
+      "gitBlob": "c73eb4568d19be4dadbeda079051d42a32a33cb4",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false,
+        "colourMetadata": {
+          "sRGB": null,
+          "gAMA": null,
+          "cHRM": null,
+          "iCCP": null,
+          "cICP": null
+        },
+        "preservedAncillaryChunks": [
+          "caBX"
+        ]
+      },
+      "technicalQualification": {
+        "status": "pass",
+        "reportRef": "qualification/abl-gfx01/d11/reference-plates.json",
+        "independentReadbackRef": "qualification/abl-gfx01/d11/independent-readback.json",
+        "referenceRecord": "ART-08",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    }
+  ],
+  "excludedNonArtwork": [
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline (base64 Cg==); no image content.",
+      "disposition": "Retain existing file unchanged, exclude from artwork manifest and future publication allowlist; no deletion authorized."
+    }
+  ],
+  "categoryCoverage": [
+    {
+      "category": "logo",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-02"
+      ],
+      "planRefs": [
+        "branding-logo"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "character-reference-sheet",
+      "defaultClassification": "source-only",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-03"
+      ],
+      "planRefs": [
+        "character-model-sheets"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "character-ageing-sheet",
+      "defaultClassification": "source-only",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-04"
+      ],
+      "planRefs": [
+        "character-ageing-sheets"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "character-body",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-03"
+      ],
+      "planRefs": [
+        "character-base-bodies"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "character-pose",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-04",
+        "GFX-05"
+      ],
+      "planRefs": [
+        "character-age-pose-coverage"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "character-portrait",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-03",
+        "GFX-04"
+      ],
+      "planRefs": [
+        "character-age-portraits"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "supporting-character",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-06"
+      ],
+      "planRefs": [
+        "supporting-character-assets"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "vehicle-sprite",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-07"
+      ],
+      "planRefs": [
+        "vehicle-identities"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "vehicle-accessory",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-08"
+      ],
+      "planRefs": [
+        "vehicle-accessories"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "card-face",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-09–20"
+      ],
+      "planRefs": [
+        "event-card-faces",
+        "career-artwork",
+        "housing-artwork",
+        "business-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "card-back",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-09–20"
+      ],
+      "planRefs": [
+        "event-deck-backs",
+        "career-artwork",
+        "housing-artwork",
+        "business-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "history-background",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-10–17",
+        "GFX-31"
+      ],
+      "planRefs": [
+        "card-history-background-coverage",
+        "non-card-history-background-coverage"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "history-foreground",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-31",
+        "GFX-32"
+      ],
+      "planRefs": [
+        "history-presentation"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "history-export-template",
+      "defaultClassification": "source-only",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-32"
+      ],
+      "planRefs": [
+        "history-presentation"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "building-landmark",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-19",
+        "GFX-20",
+        "GFX-24–29"
+      ],
+      "planRefs": [
+        "housing-artwork",
+        "business-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "prop-accessory",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-05",
+        "GFX-06",
+        "GFX-08",
+        "GFX-24–32"
+      ],
+      "planRefs": [
+        "career-artwork",
+        "shared-props-shadows"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "board-tile",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-23–30"
+      ],
+      "planRefs": [
+        "board-logical-tiles"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "board-overlay",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-23–30",
+        "GFX-34"
+      ],
+      "planRefs": [
+        "board-overlay-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "cast-shadow",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-04–08",
+        "GFX-23–32"
+      ],
+      "planRefs": [
+        "shared-props-shadows"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "currency-note",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-21"
+      ],
+      "planRefs": [
+        "currency-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "achievement-badge",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-37"
+      ],
+      "planRefs": [
+        "achievement-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "stat-icon",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-33"
+      ],
+      "planRefs": [
+        "lifetime-measure-icons"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "navigation-marker",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-34"
+      ],
+      "planRefs": [
+        "navigation-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "ui-button",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-36"
+      ],
+      "planRefs": [
+        "interface-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "ui-icon",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-36"
+      ],
+      "planRefs": [
+        "interface-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "ui-panel-frame",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-36"
+      ],
+      "planRefs": [
+        "interface-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "spinner-assembly",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-35"
+      ],
+      "planRefs": [
+        "spinner-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "spinner-component",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-35"
+      ],
+      "planRefs": [
+        "spinner-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "title-wallpaper",
+      "defaultClassification": "runtime-candidate",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-02",
+        "GFX-38"
+      ],
+      "planRefs": [
+        "title-wallpaper"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "promotional-art",
+      "defaultClassification": "source-only",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-38"
+      ],
+      "planRefs": [
+        "promotional-artwork"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "reference-plate",
+      "defaultClassification": "source-only",
+      "registeredAssetCount": 8,
+      "technicallyQualifiedCount": 8,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-01"
+      ],
+      "planRefs": [],
+      "status": "native-references-technically-qualified"
+    },
+    {
+      "category": "contact-sheet",
+      "defaultClassification": "source-only",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-01–40"
+      ],
+      "planRefs": [
+        "production-review-evidence"
+      ],
+      "status": "not-yet-produced"
+    },
+    {
+      "category": "evidence-preview",
+      "defaultClassification": "source-only",
+      "registeredAssetCount": 0,
+      "technicallyQualifiedCount": 0,
+      "runtimeApprovedCount": 0,
+      "owningMilestones": [
+        "GFX-01–40"
+      ],
+      "planRefs": [
+        "production-review-evidence"
+      ],
+      "status": "not-yet-produced"
+    }
+  ],
+  "plannedProduction": {
+    "countingPolicy": "Logical targets, coverage and physical assets are separate. Plans overlap by milestone and category and must not be summed into a fictitious total asset count. Null targets are pending, not zero or complete. Proposed counts are not individually approved.",
+    "plans": [
+      {
+        "planId": "branding-logo",
+        "target": 1,
+        "unit": "primary logo identity",
+        "owningMilestones": [
+          "GFX-02"
+        ],
+        "categoryIds": [
+          "logo"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Additional variants to be approved."
+      },
+      {
+        "planId": "title-wallpaper",
+        "target": 1,
+        "unit": "primary wallpaper identity",
+        "owningMilestones": [
+          "GFX-02",
+          "GFX-38"
+        ],
+        "categoryIds": [
+          "title-wallpaper"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Additional variants to be approved."
+      },
+      {
+        "planId": "character-model-sheets",
+        "target": 12,
+        "unit": "character reference sheets",
+        "owningMilestones": [
+          "GFX-03"
+        ],
+        "categoryIds": [
+          "character-reference-sheet"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "One per playable character."
+      },
+      {
+        "planId": "character-base-bodies",
+        "target": 12,
+        "unit": "base character identities",
+        "owningMilestones": [
+          "GFX-03"
+        ],
+        "categoryIds": [
+          "character-body"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Views and individual file count to be approved; explicit alias to neutral age sprite if same art."
+      },
+      {
+        "planId": "character-ageing-sheets",
+        "target": 12,
+        "unit": "age progression sheets",
+        "owningMilestones": [
+          "GFX-04"
+        ],
+        "categoryIds": [
+          "character-ageing-sheet"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "One per character."
+      },
+      {
+        "planId": "character-age-pose-coverage",
+        "target": 576,
+        "unit": "unique character-stage-pose combinations",
+        "owningMilestones": [
+          "GFX-04",
+          "GFX-05"
+        ],
+        "categoryIds": [
+          "character-pose"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "72 neutral age sprites plus 504 additional non-neutral combinations; not additive with subtargets."
+      },
+      {
+        "planId": "character-age-portraits",
+        "target": 72,
+        "unit": "age-specific portraits",
+        "owningMilestones": [
+          "GFX-04"
+        ],
+        "categoryIds": [
+          "character-portrait"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "12 × 6; excludes optional base portraits."
+      },
+      {
+        "planId": "supporting-character-assets",
+        "target": 96,
+        "unit": "proposed supporting-character assets",
+        "owningMilestones": [
+          "GFX-06"
+        ],
+        "categoryIds": [
+          "supporting-character"
+        ],
+        "status": "proposed",
+        "registeredPhysicalAssets": 0,
+        "notes": "Proposed in D04; final count and individual identities pending."
+      },
+      {
+        "planId": "vehicle-identities",
+        "target": 16,
+        "unit": "vehicle identities",
+        "owningMilestones": [
+          "GFX-07"
+        ],
+        "categoryIds": [
+          "vehicle-sprite"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Directional view file count pending."
+      },
+      {
+        "planId": "vehicle-accessories",
+        "target": null,
+        "unit": "approved modular accessory assets",
+        "owningMilestones": [
+          "GFX-08"
+        ],
+        "categoryIds": [
+          "vehicle-accessory"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Count to be established."
+      },
+      {
+        "planId": "event-card-faces",
+        "target": 512,
+        "unit": "event card faces",
+        "owningMilestones": [
+          "GFX-10–17"
+        ],
+        "categoryIds": [
+          "card-face"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Eight decks of 64; no career, housing or business cards counted here."
+      },
+      {
+        "planId": "event-deck-backs",
+        "target": 8,
+        "unit": "event deck backs",
+        "owningMilestones": [
+          "GFX-10–17"
+        ],
+        "categoryIds": [
+          "card-back"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "One per canonical event deck."
+      },
+      {
+        "planId": "career-artwork",
+        "target": 20,
+        "unit": "proposed career identities",
+        "owningMilestones": [
+          "GFX-18"
+        ],
+        "categoryIds": [
+          "card-face",
+          "card-back",
+          "prop-accessory"
+        ],
+        "status": "proposed",
+        "registeredPhysicalAssets": 0,
+        "notes": "Earlier design proposal; exact card types and physical count to be approved."
+      },
+      {
+        "planId": "housing-artwork",
+        "target": null,
+        "unit": "approved housing identities and assets",
+        "owningMilestones": [
+          "GFX-19"
+        ],
+        "categoryIds": [
+          "card-face",
+          "card-back",
+          "building-landmark"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Final content registry pending."
+      },
+      {
+        "planId": "business-artwork",
+        "target": null,
+        "unit": "approved gameplay business identities and assets",
+        "owningMilestones": [
+          "GFX-20"
+        ],
+        "categoryIds": [
+          "card-face",
+          "card-back",
+          "building-landmark"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Distinct from fictional environmental establishment coverage."
+      },
+      {
+        "planId": "currency-artwork",
+        "target": null,
+        "unit": "approved denomination and side artwork",
+        "owningMilestones": [
+          "GFX-21"
+        ],
+        "categoryIds": [
+          "currency-note"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Do not infer denominations from references."
+      },
+      {
+        "planId": "board-logical-tiles",
+        "target": 48,
+        "unit": "logical tiles",
+        "owningMilestones": [
+          "GFX-22",
+          "GFX-23",
+          "GFX-24–29",
+          "GFX-30"
+        ],
+        "categoryIds": [
+          "board-tile"
+        ],
+        "status": "proposed",
+        "registeredPhysicalAssets": 0,
+        "notes": "24 × 2 provisional; actual tile count and overlay file counts subject to topology and rendering qualification."
+      },
+      {
+        "planId": "board-overlay-artwork",
+        "target": null,
+        "unit": "tile-aligned and other approved overlays",
+        "owningMilestones": [
+          "GFX-23–30",
+          "GFX-34"
+        ],
+        "categoryIds": [
+          "board-overlay"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Counts and layer ownership pending."
+      },
+      {
+        "planId": "card-history-background-coverage",
+        "target": 512,
+        "unit": "event card to approved background links",
+        "owningMilestones": [
+          "GFX-10–17",
+          "GFX-31"
+        ],
+        "categoryIds": [
+          "history-background"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Coverage links not unique file count; non-card events require additional coverage."
+      },
+      {
+        "planId": "non-card-history-background-coverage",
+        "target": null,
+        "unit": "non-card recorded event background links",
+        "owningMilestones": [
+          "GFX-31"
+        ],
+        "categoryIds": [
+          "history-background"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Count follows approved event registry."
+      },
+      {
+        "planId": "history-presentation",
+        "target": null,
+        "unit": "foreground and export-template artwork",
+        "owningMilestones": [
+          "GFX-31",
+          "GFX-32"
+        ],
+        "categoryIds": [
+          "history-foreground",
+          "history-export-template"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Scene-dependent counts."
+      },
+      {
+        "planId": "lifetime-measure-icons",
+        "target": 5,
+        "unit": "canonical measure icon identities",
+        "owningMilestones": [
+          "GFX-33"
+        ],
+        "categoryIds": [
+          "stat-icon"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Wealth, Happiness, Health, Karma, Freedom."
+      },
+      {
+        "planId": "navigation-artwork",
+        "target": null,
+        "unit": "approved space and route marker identities",
+        "owningMilestones": [
+          "GFX-34"
+        ],
+        "categoryIds": [
+          "navigation-marker"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "840 playable spaces do not imply 840 unique marker files."
+      },
+      {
+        "planId": "spinner-artwork",
+        "target": 1,
+        "unit": "Spin the Leaf assembly",
+        "owningMilestones": [
+          "GFX-35"
+        ],
+        "categoryIds": [
+          "spinner-assembly",
+          "spinner-component"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Values 1–10; separate component count pending."
+      },
+      {
+        "planId": "interface-artwork",
+        "target": null,
+        "unit": "approved interface artwork",
+        "owningMilestones": [
+          "GFX-36"
+        ],
+        "categoryIds": [
+          "ui-button",
+          "ui-icon",
+          "ui-panel-frame"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "States and component inventory pending."
+      },
+      {
+        "planId": "achievement-artwork",
+        "target": null,
+        "unit": "approved achievement badge identities",
+        "owningMilestones": [
+          "GFX-37"
+        ],
+        "categoryIds": [
+          "achievement-badge"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Discovery candidates not approved achievement IDs."
+      },
+      {
+        "planId": "promotional-artwork",
+        "target": null,
+        "unit": "approved promotional artworks",
+        "owningMilestones": [
+          "GFX-38"
+        ],
+        "categoryIds": [
+          "promotional-art"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Distribution targets pending."
+      },
+      {
+        "planId": "shared-props-shadows",
+        "target": null,
+        "unit": "reusable props and cast shadows",
+        "owningMilestones": [
+          "GFX-04–08",
+          "GFX-23–32"
+        ],
+        "categoryIds": [
+          "prop-accessory",
+          "cast-shadow"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Per scene/parent inventory and actual reuse links pending."
+      },
+      {
+        "planId": "production-review-evidence",
+        "target": null,
+        "unit": "review and qualification preview files",
+        "owningMilestones": [
+          "GFX-02–40"
+        ],
+        "categoryIds": [
+          "contact-sheet",
+          "evidence-preview"
+        ],
+        "status": "planned",
+        "registeredPhysicalAssets": 0,
+        "notes": "Source-only; not runtime."
+      }
+    ],
+    "agePoseBreakdown": {
+      "total": 576,
+      "neutral": 72,
+      "additionalNonNeutral": 504,
+      "registered": 0
+    },
+    "board": {
+      "uniqueSpaces": 840,
+      "typicalJourneyTarget": 376,
+      "plannedRoads": 27,
+      "harvestDestinations": 5,
+      "provisionalLogicalTiles": 48,
+      "registeredTiles": 0
+    },
+    "environmentalStorytelling": {
+      "registryRef": "docs/games/a-buds-life/environmental-storytelling-registry.json",
+      "narrativeParents": 24,
+      "primaryDetails": 566,
+      "discoveryCandidates": 102,
+      "regions": [
+        {
+          "stageId": "germination",
+          "owningMilestone": "GFX-24",
+          "plannedDetailCount": 102,
+          "counts": {
+            "narrative-beat": 24,
+            "joke": 22,
+            "establishment": 18,
+            "easter-egg": 8,
+            "hidden-appearance": 12,
+            "advertisement": 18
+          },
+          "detailRefs": [
+            "story-001-beat-01",
+            "story-002-beat-01",
+            "story-003-beat-01",
+            "story-004-beat-01",
+            "story-005-beat-01",
+            "story-006-beat-01",
+            "story-007-beat-01",
+            "story-008-beat-01",
+            "story-009-beat-01",
+            "story-010-beat-01",
+            "story-011-beat-01",
+            "story-012-beat-01",
+            "story-013-beat-01",
+            "story-014-beat-01",
+            "story-015-beat-01",
+            "story-016-beat-01",
+            "story-017-beat-01",
+            "story-018-beat-01",
+            "story-019-beat-01",
+            "story-020-beat-01",
+            "story-021-beat-01",
+            "story-022-beat-01",
+            "story-023-beat-01",
+            "story-024-beat-01",
+            "joke-001",
+            "joke-002",
+            "joke-003",
+            "joke-004",
+            "joke-005",
+            "joke-006",
+            "joke-007",
+            "joke-008",
+            "joke-009",
+            "joke-010",
+            "joke-011",
+            "joke-012",
+            "joke-013",
+            "joke-014",
+            "joke-015",
+            "joke-016",
+            "joke-017",
+            "joke-018",
+            "joke-019",
+            "joke-020",
+            "joke-021",
+            "joke-022",
+            "establishment-001",
+            "establishment-002",
+            "establishment-003",
+            "establishment-004",
+            "establishment-005",
+            "establishment-006",
+            "establishment-007",
+            "establishment-008",
+            "establishment-009",
+            "establishment-010",
+            "establishment-011",
+            "establishment-012",
+            "establishment-013",
+            "establishment-014",
+            "establishment-015",
+            "establishment-016",
+            "establishment-017",
+            "establishment-018",
+            "egg-001",
+            "egg-002",
+            "egg-003",
+            "egg-004",
+            "egg-005",
+            "egg-006",
+            "egg-007",
+            "egg-008",
+            "hidden-001",
+            "hidden-002",
+            "hidden-003",
+            "hidden-004",
+            "hidden-005",
+            "hidden-006",
+            "hidden-007",
+            "hidden-008",
+            "hidden-009",
+            "hidden-010",
+            "hidden-011",
+            "hidden-012",
+            "ad-001",
+            "ad-002",
+            "ad-003",
+            "ad-004",
+            "ad-005",
+            "ad-006",
+            "ad-007",
+            "ad-008",
+            "ad-009",
+            "ad-010",
+            "ad-011",
+            "ad-012",
+            "ad-013",
+            "ad-014",
+            "ad-015",
+            "ad-016",
+            "ad-017",
+            "ad-018"
+          ],
+          "placedCount": 0,
+          "illustratedCount": 0,
+          "acceptedCount": 0,
+          "assetRefs": [],
+          "status": "proposed",
+          "notes": "Produce dedicated vignettes, jokes, establishments, Easter eggs, hidden appearances and posters as individual assets wherever practical; approved composite/reuse links may satisfy multiple distinct logical placements without double-counting physical files."
+        },
+        {
+          "stageId": "taking-root",
+          "owningMilestone": "GFX-25",
+          "plannedDetailCount": 112,
+          "counts": {
+            "narrative-beat": 24,
+            "joke": 24,
+            "establishment": 22,
+            "easter-egg": 8,
+            "hidden-appearance": 12,
+            "advertisement": 22
+          },
+          "detailRefs": [
+            "story-001-beat-02",
+            "story-002-beat-02",
+            "story-003-beat-02",
+            "story-004-beat-02",
+            "story-005-beat-02",
+            "story-006-beat-02",
+            "story-007-beat-02",
+            "story-008-beat-02",
+            "story-009-beat-02",
+            "story-010-beat-02",
+            "story-011-beat-02",
+            "story-012-beat-02",
+            "story-013-beat-02",
+            "story-014-beat-02",
+            "story-015-beat-02",
+            "story-016-beat-02",
+            "story-017-beat-02",
+            "story-018-beat-02",
+            "story-019-beat-02",
+            "story-020-beat-02",
+            "story-021-beat-02",
+            "story-022-beat-02",
+            "story-023-beat-02",
+            "story-024-beat-02",
+            "joke-023",
+            "joke-024",
+            "joke-025",
+            "joke-026",
+            "joke-027",
+            "joke-028",
+            "joke-029",
+            "joke-030",
+            "joke-031",
+            "joke-032",
+            "joke-033",
+            "joke-034",
+            "joke-035",
+            "joke-036",
+            "joke-037",
+            "joke-038",
+            "joke-039",
+            "joke-040",
+            "joke-041",
+            "joke-042",
+            "joke-043",
+            "joke-044",
+            "joke-045",
+            "joke-046",
+            "establishment-019",
+            "establishment-020",
+            "establishment-021",
+            "establishment-022",
+            "establishment-023",
+            "establishment-024",
+            "establishment-025",
+            "establishment-026",
+            "establishment-027",
+            "establishment-028",
+            "establishment-029",
+            "establishment-030",
+            "establishment-031",
+            "establishment-032",
+            "establishment-033",
+            "establishment-034",
+            "establishment-035",
+            "establishment-036",
+            "establishment-037",
+            "establishment-038",
+            "establishment-039",
+            "establishment-040",
+            "egg-009",
+            "egg-010",
+            "egg-011",
+            "egg-012",
+            "egg-013",
+            "egg-014",
+            "egg-015",
+            "egg-016",
+            "hidden-013",
+            "hidden-014",
+            "hidden-015",
+            "hidden-016",
+            "hidden-017",
+            "hidden-018",
+            "hidden-019",
+            "hidden-020",
+            "hidden-021",
+            "hidden-022",
+            "hidden-023",
+            "hidden-024",
+            "ad-019",
+            "ad-020",
+            "ad-021",
+            "ad-022",
+            "ad-023",
+            "ad-024",
+            "ad-025",
+            "ad-026",
+            "ad-027",
+            "ad-028",
+            "ad-029",
+            "ad-030",
+            "ad-031",
+            "ad-032",
+            "ad-033",
+            "ad-034",
+            "ad-035",
+            "ad-036",
+            "ad-037",
+            "ad-038",
+            "ad-039",
+            "ad-040"
+          ],
+          "placedCount": 0,
+          "illustratedCount": 0,
+          "acceptedCount": 0,
+          "assetRefs": [],
+          "status": "proposed",
+          "notes": "Produce dedicated vignettes, jokes, establishments, Easter eggs, hidden appearances and posters as individual assets wherever practical; approved composite/reuse links may satisfy multiple distinct logical placements without double-counting physical files."
+        },
+        {
+          "stageId": "vegetative-growth",
+          "owningMilestone": "GFX-26",
+          "plannedDetailCount": 116,
+          "counts": {
+            "narrative-beat": 24,
+            "joke": 26,
+            "establishment": 24,
+            "easter-egg": 8,
+            "hidden-appearance": 12,
+            "advertisement": 22
+          },
+          "detailRefs": [
+            "story-001-beat-03",
+            "story-002-beat-03",
+            "story-003-beat-03",
+            "story-004-beat-03",
+            "story-005-beat-03",
+            "story-006-beat-03",
+            "story-007-beat-03",
+            "story-008-beat-03",
+            "story-009-beat-03",
+            "story-010-beat-03",
+            "story-011-beat-03",
+            "story-012-beat-03",
+            "story-013-beat-03",
+            "story-014-beat-03",
+            "story-015-beat-03",
+            "story-016-beat-03",
+            "story-017-beat-03",
+            "story-018-beat-03",
+            "story-019-beat-03",
+            "story-020-beat-03",
+            "story-021-beat-03",
+            "story-022-beat-03",
+            "story-023-beat-03",
+            "story-024-beat-03",
+            "joke-047",
+            "joke-048",
+            "joke-049",
+            "joke-050",
+            "joke-051",
+            "joke-052",
+            "joke-053",
+            "joke-054",
+            "joke-055",
+            "joke-056",
+            "joke-057",
+            "joke-058",
+            "joke-059",
+            "joke-060",
+            "joke-061",
+            "joke-062",
+            "joke-063",
+            "joke-064",
+            "joke-065",
+            "joke-066",
+            "joke-067",
+            "joke-068",
+            "joke-069",
+            "joke-070",
+            "joke-071",
+            "joke-072",
+            "establishment-041",
+            "establishment-042",
+            "establishment-043",
+            "establishment-044",
+            "establishment-045",
+            "establishment-046",
+            "establishment-047",
+            "establishment-048",
+            "establishment-049",
+            "establishment-050",
+            "establishment-051",
+            "establishment-052",
+            "establishment-053",
+            "establishment-054",
+            "establishment-055",
+            "establishment-056",
+            "establishment-057",
+            "establishment-058",
+            "establishment-059",
+            "establishment-060",
+            "establishment-061",
+            "establishment-062",
+            "establishment-063",
+            "establishment-064",
+            "egg-017",
+            "egg-018",
+            "egg-019",
+            "egg-020",
+            "egg-021",
+            "egg-022",
+            "egg-023",
+            "egg-024",
+            "hidden-025",
+            "hidden-026",
+            "hidden-027",
+            "hidden-028",
+            "hidden-029",
+            "hidden-030",
+            "hidden-031",
+            "hidden-032",
+            "hidden-033",
+            "hidden-034",
+            "hidden-035",
+            "hidden-036",
+            "ad-041",
+            "ad-042",
+            "ad-043",
+            "ad-044",
+            "ad-045",
+            "ad-046",
+            "ad-047",
+            "ad-048",
+            "ad-049",
+            "ad-050",
+            "ad-051",
+            "ad-052",
+            "ad-053",
+            "ad-054",
+            "ad-055",
+            "ad-056",
+            "ad-057",
+            "ad-058",
+            "ad-059",
+            "ad-060",
+            "ad-061",
+            "ad-062"
+          ],
+          "placedCount": 0,
+          "illustratedCount": 0,
+          "acceptedCount": 0,
+          "assetRefs": [],
+          "status": "proposed",
+          "notes": "Produce dedicated vignettes, jokes, establishments, Easter eggs, hidden appearances and posters as individual assets wherever practical; approved composite/reuse links may satisfy multiple distinct logical placements without double-counting physical files."
+        },
+        {
+          "stageId": "flowering",
+          "owningMilestone": "GFX-27",
+          "plannedDetailCount": 108,
+          "counts": {
+            "narrative-beat": 24,
+            "joke": 24,
+            "establishment": 20,
+            "easter-egg": 8,
+            "hidden-appearance": 12,
+            "advertisement": 20
+          },
+          "detailRefs": [
+            "story-001-beat-04",
+            "story-002-beat-04",
+            "story-003-beat-04",
+            "story-004-beat-04",
+            "story-005-beat-04",
+            "story-006-beat-04",
+            "story-007-beat-04",
+            "story-008-beat-04",
+            "story-009-beat-04",
+            "story-010-beat-04",
+            "story-011-beat-04",
+            "story-012-beat-04",
+            "story-013-beat-04",
+            "story-014-beat-04",
+            "story-015-beat-04",
+            "story-016-beat-04",
+            "story-017-beat-04",
+            "story-018-beat-04",
+            "story-019-beat-04",
+            "story-020-beat-04",
+            "story-021-beat-04",
+            "story-022-beat-04",
+            "story-023-beat-04",
+            "story-024-beat-04",
+            "joke-073",
+            "joke-074",
+            "joke-075",
+            "joke-076",
+            "joke-077",
+            "joke-078",
+            "joke-079",
+            "joke-080",
+            "joke-081",
+            "joke-082",
+            "joke-083",
+            "joke-084",
+            "joke-085",
+            "joke-086",
+            "joke-087",
+            "joke-088",
+            "joke-089",
+            "joke-090",
+            "joke-091",
+            "joke-092",
+            "joke-093",
+            "joke-094",
+            "joke-095",
+            "joke-096",
+            "establishment-065",
+            "establishment-066",
+            "establishment-067",
+            "establishment-068",
+            "establishment-069",
+            "establishment-070",
+            "establishment-071",
+            "establishment-072",
+            "establishment-073",
+            "establishment-074",
+            "establishment-075",
+            "establishment-076",
+            "establishment-077",
+            "establishment-078",
+            "establishment-079",
+            "establishment-080",
+            "establishment-081",
+            "establishment-082",
+            "establishment-083",
+            "establishment-084",
+            "egg-025",
+            "egg-026",
+            "egg-027",
+            "egg-028",
+            "egg-029",
+            "egg-030",
+            "egg-031",
+            "egg-032",
+            "hidden-037",
+            "hidden-038",
+            "hidden-039",
+            "hidden-040",
+            "hidden-041",
+            "hidden-042",
+            "hidden-043",
+            "hidden-044",
+            "hidden-045",
+            "hidden-046",
+            "hidden-047",
+            "hidden-048",
+            "ad-065",
+            "ad-066",
+            "ad-067",
+            "ad-068",
+            "ad-069",
+            "ad-070",
+            "ad-071",
+            "ad-072",
+            "ad-073",
+            "ad-074",
+            "ad-075",
+            "ad-076",
+            "ad-077",
+            "ad-078",
+            "ad-079",
+            "ad-080",
+            "ad-081",
+            "ad-082",
+            "ad-083",
+            "ad-084"
+          ],
+          "placedCount": 0,
+          "illustratedCount": 0,
+          "acceptedCount": 0,
+          "assetRefs": [],
+          "status": "proposed",
+          "notes": "Produce dedicated vignettes, jokes, establishments, Easter eggs, hidden appearances and posters as individual assets wherever practical; approved composite/reuse links may satisfy multiple distinct logical placements without double-counting physical files."
+        },
+        {
+          "stageId": "ripening",
+          "owningMilestone": "GFX-28",
+          "plannedDetailCount": 83,
+          "counts": {
+            "narrative-beat": 24,
+            "joke": 18,
+            "establishment": 12,
+            "easter-egg": 7,
+            "hidden-appearance": 8,
+            "advertisement": 14
+          },
+          "detailRefs": [
+            "story-001-beat-05",
+            "story-002-beat-05",
+            "story-003-beat-05",
+            "story-004-beat-05",
+            "story-005-beat-05",
+            "story-006-beat-05",
+            "story-007-beat-05",
+            "story-008-beat-05",
+            "story-009-beat-05",
+            "story-010-beat-05",
+            "story-011-beat-05",
+            "story-012-beat-05",
+            "story-013-beat-05",
+            "story-014-beat-05",
+            "story-015-beat-05",
+            "story-016-beat-05",
+            "story-017-beat-05",
+            "story-018-beat-05",
+            "story-019-beat-05",
+            "story-020-beat-05",
+            "story-021-beat-05",
+            "story-022-beat-05",
+            "story-023-beat-05",
+            "story-024-beat-05",
+            "joke-097",
+            "joke-098",
+            "joke-099",
+            "joke-100",
+            "joke-101",
+            "joke-102",
+            "joke-103",
+            "joke-104",
+            "joke-105",
+            "joke-106",
+            "joke-107",
+            "joke-108",
+            "joke-109",
+            "joke-110",
+            "joke-111",
+            "joke-112",
+            "joke-113",
+            "joke-114",
+            "establishment-085",
+            "establishment-086",
+            "establishment-087",
+            "establishment-088",
+            "establishment-089",
+            "establishment-090",
+            "establishment-091",
+            "establishment-092",
+            "establishment-093",
+            "establishment-094",
+            "establishment-095",
+            "establishment-096",
+            "egg-033",
+            "egg-034",
+            "egg-035",
+            "egg-036",
+            "egg-037",
+            "egg-038",
+            "egg-039",
+            "hidden-049",
+            "hidden-050",
+            "hidden-051",
+            "hidden-052",
+            "hidden-053",
+            "hidden-054",
+            "hidden-055",
+            "hidden-056",
+            "ad-063",
+            "ad-064",
+            "ad-085",
+            "ad-086",
+            "ad-087",
+            "ad-088",
+            "ad-089",
+            "ad-090",
+            "ad-091",
+            "ad-092",
+            "ad-093",
+            "ad-094",
+            "ad-095",
+            "ad-096"
+          ],
+          "placedCount": 0,
+          "illustratedCount": 0,
+          "acceptedCount": 0,
+          "assetRefs": [],
+          "status": "proposed",
+          "notes": "Produce dedicated vignettes, jokes, establishments, Easter eggs, hidden appearances and posters as individual assets wherever practical; approved composite/reuse links may satisfy multiple distinct logical placements without double-counting physical files."
+        },
+        {
+          "stageId": "harvest",
+          "owningMilestone": "GFX-29",
+          "plannedDetailCount": 45,
+          "counts": {
+            "narrative-beat": 24,
+            "joke": 6,
+            "establishment": 4,
+            "easter-egg": 3,
+            "hidden-appearance": 4,
+            "advertisement": 4
+          },
+          "detailRefs": [
+            "story-001-beat-06",
+            "story-002-beat-06",
+            "story-003-beat-06",
+            "story-004-beat-06",
+            "story-005-beat-06",
+            "story-006-beat-06",
+            "story-007-beat-06",
+            "story-008-beat-06",
+            "story-009-beat-06",
+            "story-010-beat-06",
+            "story-011-beat-06",
+            "story-012-beat-06",
+            "story-013-beat-06",
+            "story-014-beat-06",
+            "story-015-beat-06",
+            "story-016-beat-06",
+            "story-017-beat-06",
+            "story-018-beat-06",
+            "story-019-beat-06",
+            "story-020-beat-06",
+            "story-021-beat-06",
+            "story-022-beat-06",
+            "story-023-beat-06",
+            "story-024-beat-06",
+            "joke-115",
+            "joke-116",
+            "joke-117",
+            "joke-118",
+            "joke-119",
+            "joke-120",
+            "establishment-097",
+            "establishment-098",
+            "establishment-099",
+            "establishment-100",
+            "egg-040",
+            "egg-041",
+            "egg-042",
+            "hidden-057",
+            "hidden-058",
+            "hidden-059",
+            "hidden-060",
+            "ad-097",
+            "ad-098",
+            "ad-099",
+            "ad-100"
+          ],
+          "placedCount": 0,
+          "illustratedCount": 0,
+          "acceptedCount": 0,
+          "assetRefs": [],
+          "status": "proposed",
+          "notes": "Produce dedicated vignettes, jokes, establishments, Easter eggs, hidden appearances and posters as individual assets wherever practical; approved composite/reuse links may satisfy multiple distinct logical placements without double-counting physical files."
+        }
+      ],
+      "physicalFileTarget": null,
+      "policy": "Mandatory regional artwork work packages in GFX-24–29; GFX-22/23 placement and GFX-30 continuity review. Each detail must link to approved assets or composite placement with evidence; no new playable spaces. No final geometry or art assigned yet."
+    }
+  },
+  "publication": {
+    "allowlist": [],
+    "runtimeApprovedAssets": 0,
+    "runtimeCandidateAssets": 0,
+    "sourceOnlyAssets": 8,
+    "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
+  },
+  "summary": {
+    "physicalAssets": 8,
+    "technicallyQualified": 8,
+    "sourceOnly": 8,
+    "actualProductionMasters": 0,
+    "runtimeApproved": 0,
+    "totalArtworkBytes": 32837003,
+    "excludedNonArtwork": 1,
+    "categoryCount": 33
+  },
+  "maintenance": {
+    "policy": "Create physical entries only after actual file retrieval and qualification evidence. Record revisions, aliases and derivatives under D07/D08; never count planned records as files. Re-enumerate root, check unregistered files and compare bytes/hash/manifest before each milestone acceptance.",
+    "aliasRecords": [],
+    "runtimeProfiles": [],
+    "exceptions": [],
+    "pending": [
+      "Formal GFX-01 PR integration and closure",
+      "Production artwork, specialized asset counts, exact topology and actual rendering budgets",
+      "Actual build/publication exclusion qualification at applicable integration milestones"
+    ]
+  },
+  "foundationQualification": {
+    "qualifiedSourceCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
+    "reportRef": "qualification/abl-gfx01/final/exact-source.json",
+    "independentVerificationRef": "qualification/abl-gfx01/final/independent-readback.json",
+    "status": "pass; formal integration pending",
+    "policy": "Only eight original reference PNGs technically qualified; planned assets and individual concepts unchanged."
+  }
+}

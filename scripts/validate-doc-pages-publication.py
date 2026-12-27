@@ -11,6 +11,59 @@ HEALTH = ROOT / "scripts" / "validate-doc-publication-health.py"
 CONTRACT = ROOT / "docs" / "publication" / "publication-health.json"
 
 
+def _requires_build_success(expression: str) -> bool:
+    """Conservatively prove that every boolean alternative requires build success."""
+    import re
+
+    tokens = re.findall(r"'(?:[^']|'')*'|&&|\|\||[()]|[^&|()'\s]+", expression)
+    def prove(parts):
+        # Remove parentheses only when they enclose the complete expression.
+        while parts and parts[0] == '(' and parts[-1] == ')':
+            depth = 0
+            for i, token in enumerate(parts):
+                depth += (token == '(') - (token == ')')
+                if depth == 0:
+                    break
+            if i != len(parts) - 1:
+                break
+            parts = parts[1:-1]
+        for operator in ('||', '&&'):
+            depth = 0
+            groups = []
+            start = 0
+            for i, token in enumerate(parts):
+                depth += (token == '(') - (token == ')')
+                if depth == 0 and token == operator:
+                    groups.append(parts[start:i])
+                    start = i + 1
+            if groups:
+                groups.append(parts[start:])
+                answers = [prove(group) for group in groups]
+                return all(answers) if operator == '||' else any(answers)
+        return parts == ['needs.build.result', '==', "'success'"]
+    return prove(tokens)
+
+
+def deploy_requires_successful_build(deploy: dict) -> bool:
+    import re
+
+    needs = deploy.get('needs')
+    if not (needs == 'build' or (
+        isinstance(needs, list) and all(isinstance(item, str) for item in needs)
+        and 'build' in needs
+    )):
+        return False
+    condition = deploy.get('if', '')
+    if not isinstance(condition, str):
+        return False
+    # Actions implicitly requires success() unless a status-check function is used.
+    if not re.search(r'\b(?:always|cancelled|failure|success)\s*\(', condition):
+        return True
+    if condition.strip().startswith('\x24{{') and condition.strip().endswith('}}'):
+        condition = condition.strip()[3:-2]
+    return _requires_build_success(condition.strip())
+
+
 def main() -> int:
     errors=[]
     try: data=yaml.safe_load(WORKFLOW.read_text(encoding='utf-8'))
@@ -33,7 +86,7 @@ def main() -> int:
     elif upload_idx is not None and smoke_idx>upload_idx: errors.append('artifact smoke must run before upload')
     deploy_steps=deploy.get('steps',[]) if isinstance(deploy,dict) else []
     if not any(isinstance(s,dict) and s.get('run')=='python scripts/validate-doc-publication-health.py --base-url "$PAGE_URL"' for s in deploy_steps): errors.append('deploy must smoke-test live Pages URL')
-    if deploy.get('needs')!='build': errors.append('deploy must depend on successful build job')
+    if not deploy_requires_successful_build(deploy): errors.append('deploy must depend on successful build job')
     env=deploy.get('environment',{}) if isinstance(deploy,dict) else {}
     if not isinstance(env,dict) or env.get('name')!='github-pages': errors.append('deploy environment must be github-pages')
     perms=data.get('permissions',{}) if isinstance(data,dict) else {}

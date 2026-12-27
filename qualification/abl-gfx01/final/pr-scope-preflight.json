@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "milestone": "GFX-01",
+  "qualifiedSourceCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
+  "mainInspected": "f34de3d7c8857d25be45f27b281644ce3e21bf62",
+  "originalHead": "b8b2378c159c020cc5438465140656c736b1605a",
+  "changedPaths": [
+    "docs/games/a-buds-life/art-direction.md",
+    "docs/games/a-buds-life/artwork-inventory.json",
+    "docs/games/a-buds-life/asset-naming-conventions.md",
+    "docs/games/a-buds-life/asset-specifications.json",
+    "docs/games/a-buds-life/character-style-guide.md",
+    "docs/games/a-buds-life/colour-palette.json",
+    "docs/games/a-buds-life/environment-style-guide.md",
+    "docs/games/a-buds-life/environmental-storytelling-registry.json",
+    "docs/games/a-buds-life/environmental-storytelling-standard.md",
+    "docs/games/a-buds-life/graphics-acceptance-register.json",
+    "docs/games/a-buds-life/graphics-roadmap.md",
+    "docs/games/a-buds-life/illustration-standards.md",
+    "docs/games/a-buds-life/typography-guide.md",
+    "qualification/abl-gfx01/d11/independent-readback.json",
+    "qualification/abl-gfx01/d11/reference-plates.json",
+    "qualification/abl-gfx01/final/exact-source.json",
+    "qualification/abl-gfx01/final/independent-readback.json",
+    "qualification/abl-gfx01/final/pr-scope-preflight.json"
+  ],
+  "allowedPrefixes": [
+    "docs/games/a-buds-life/",
+    "qualification/abl-gfx01/"
+  ],
+  "scopeChecks": {
+    "allPathsInMilestone": true,
+    "noAppOrWorkflowChanges": true,
+    "noNewRuntimeAssets": true,
+    "priorEvidenceRetained": true,
+    "mainArtworkTreeUnchanged": true
+  },
+  "policy": "Existing path-filtered integration: retain all workflow definitions and required checks. Scope limited to artwork design documents and qualification evidence. Inspected ResourceProtocol, Resource 8A8, AUTH-8, BongGoggles Web and Games path filters; none match these paths. Integrated Qualification is manual-only. 420Docs Qualification matches docs/** and includes historical documentation validators; 420Docs Pages matches main-push docs changes. Verify actual PR checks before merge.",
+  "limitations": [
+    "Branch-protection API returned 403; do not override protection; verify actual checks and GitHub merge enforcement.",
+    "Static preflight is not exhaustive across 1126 workflows. Repository-wide documentation checks may include historical documentation validators."
+  ],
+  "status": "scope-preflight-pass-pr-observation-pending"
+}

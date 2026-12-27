@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "origin": "http://127.0.0.1:18765",
+  "runtime": [
+    {
+      "path": "core/potopoly-local-ui.js",
+      "sha256": "a3da50825558f81eee96a8678963e711a76c2aeea62f8d679fb9889fe37d9fbe"
+    },
+    {
+      "path": "core/potopoly-table.css",
+      "sha256": "d81568360fe99484a2edeff67e5bf464d26b720fe7161cf5dd7e9578f305360b"
+    }
+  ],
+  "canonicalChecks": 115,
+  "scenarios": [
+    {
+      "cfg": {
+        "width": 1440,
+        "height": 900
+      },
+      "completeSetUnlocked": true,
+      "counts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "saleRestoredLevel": 3,
+      "exactCosts": true,
+      "reloadPreserved": true,
+      "disabledIncomplete": true,
+      "evenBuildEnforced": true
+    },
+    {
+      "cfg": {
+        "width": 390,
+        "height": 844
+      },
+      "completeSetUnlocked": true,
+      "counts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "saleRestoredLevel": 3,
+      "exactCosts": true,
+      "reloadPreserved": true,
+      "disabledIncomplete": true,
+      "evenBuildEnforced": true
+    }
+  ],
+  "productionMultiplayer": false
+}

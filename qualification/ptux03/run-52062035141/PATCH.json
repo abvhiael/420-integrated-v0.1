@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "baselineDeployment": "f7ed4eed-1704-4b92-ba81-1e1d5f136476",
+  "files": 2125,
+  "unchanged": 2121,
+  "changed": [
+    {
+      "path": "core/potopoly-board.js",
+      "source": "core/potopoly-board.js",
+      "before": "a4be6034cba83a554424fc66193e10ec4147961434c186fff4d1efc5ebfcd660",
+      "after": "9929c31a15e3b2dae3732a52ac8f5543aa4f0cf693854ea3761d092be9f4fc14",
+      "bytes": 12782
+    },
+    {
+      "path": "core/potopoly-dice.js",
+      "source": "core/potopoly-dice.js",
+      "before": "415d7720f2f63b7ecc6eb86de31a96f94d416a61c36bca706675683b91492b9b",
+      "after": "a1c7a813eb61a6d512c0d20124ab21e658d6ce8807cca1835490b528412dbd30",
+      "bytes": 9391
+    },
+    {
+      "path": "core/potopoly-local-ui.js",
+      "source": "core/potopoly-local-ui.js",
+      "before": "35dbf48fca5fa4b27c407ceaf92fe20325ca0ada326fe424634c35eec61c3e27",
+      "after": "6559f5335a9070dd218c3470d7801c0139df97392d0dd3bad40edb845a2476b1",
+      "bytes": 20174
+    },
+    {
+      "path": "core/potopoly-table.css",
+      "source": "core/potopoly-table.css",
+      "before": "fe128443c5ff62cce53f4f2d80f19ee159bd9195a3d171d1ad19899114c8ba0d",
+      "after": "9a18aa8d5ed67e9781232d47f7437f26b97bfb1905414e5fcc89836b74b1f9d2",
+      "bytes": 11640
+    }
+  ],
+  "retainedCandidate": 17956471495,
+  "manualAcknowledgement": true,
+  "correctiveFiles": 1,
+  "retainedCandidateFiles": 2124
+}

@@ -1,6 +1,6 @@
 # TB-01 — Tarabish artwork foundation
 
-Status: implementation candidate; repository CI and full shared publication qualification pending. No gameplay activation.
+Status: QUALIFIED AND CLOSED, effective upon verified integration into main. No gameplay activation.
 
 Source baseline: 34965d3b184cc9141a09523bec82f36c2ea67b1d. The approved Celtic logo and Cape Breton tavern wallpaper are unchanged. The 94 source PNGs total 9,837,229 bytes. The authoritative manifest pins their Git blob identities, dimensions, sizes and SHA-256 values. Eleven one-byte directory markers are not artwork.
 
@@ -8,4 +8,19 @@ Publication uses the existing build and static qualification pipeline. Ninety PN
 
 The approved catalogue logo is registered, with the existing planned/non-playable state unchanged. The independent Tarabish asset/module budgets do not expand prior game allowances. No gameplay engine or backend changes are in scope.
 
-Local isolated publication and readback succeeded against the original uploaded assets (94 source PNGs, 90 runtime PNGs). Full repository build and catalogue regression require the exact candidate checkout. The local Sharp version was 0.34.1; the repository's pinned Sharp version is 0.35.6, so local output byte counts are diagnostic only. Do not treat this candidate as qualified or closed until the repository checks pass.
+Final GitHub qualification #52173495514 passed on 2026-12-27 at implementation commit 581819aa19d335d4255f57d4afc48a431c5f2c6a. The pinned Sharp 0.35.6 runner verified 94 source PNGs, 90 runtime PNGs, 36 card faces, artwork registration, the catalogue logo and disabled Tarabish launch controls. Shared static publication passed for 2,221 files (325,574,124 bytes). Original run #52170740898 retained two passing artwork tests and the catalogue-logo test; the unrelated legacy Go detail-page assertion remains outside TB-01. Corrective run #52171892123 passed Tarabish launch-lock and build, and exposed the inherited Potopoly CSS budget discrepancy. The final correction reconciles exactly 651 bytes of existing CSS without altering the stylesheet. All three ZIP digests, 28 archive member hashes and 91 publication-manifest entries were independently verified. Permanent evidence: [TB-01 qualification](../../../qualification/tb01/run-52173495514/RECEIPT.json). No gameplay or online activation is authorized.
+
+## Remaining Tarabish implementation roadmap
+
+| Milestone | Scope | Status |
+| --- | --- | --- |
+| TB-02 | Canonical rules specification and architecture | Pending |
+| TB-03 | Deterministic rules and scoring engine | Pending |
+| TB-04 | Easy, Medium and Hard computer opponents | Pending |
+| TB-05 | Cape Breton tabletop and interface | Pending |
+| TB-06 | Wallet-free single-player integration | Pending |
+| TB-07 | Authoritative multiplayer and PostgreSQL persistence | Pending |
+| TB-08 | Social and catalogue integration | Pending |
+| TB-09 | Browser, mobile and accessibility qualification | Pending |
+| TB-10 | Security, JavaScript/Go parity and endurance | Pending |
+| TB-11 | Production activation and final acceptance | Pending |

@@ -82,7 +82,7 @@ FOR UPDATE OF c`, r.TenantID, r.JobID, r.FacilityID, r.ZoneID).Scan(&consent)
 		var job string
 		err = tx.QueryRowContext(ctx, `SELECT job_id::text FROM grow_private.ai_advice_jobs
 WHERE tenant_id=$1::uuid AND job_id=$2::uuid AND facility_id=$3::uuid AND zone_id=$4::uuid
-AND consent_id=$5::uuid AND status='QUEUED' FOR UPDATE`, r.TenantID, r.JobID, r.FacilityID, r.ZoneID, consent).Scan(&job)
+AND consent_id=$5::uuid AND status='QUEUED' AND requested_at<=$6 FOR UPDATE`, r.TenantID, r.JobID, r.FacilityID, r.ZoneID, consent, r.CreatedAt).Scan(&job)
 		if errors.Is(err, sql.ErrNoRows) {
 			return ErrConflict
 		}
@@ -132,7 +132,7 @@ func (s SQLStore) Review(ctx context.Context, review Review) error {
 SELECT r.tenant_id,$2::uuid,r.recommendation_id,r.facility_id,r.zone_id,$6,$7,$8,$9
 FROM grow_private.ai_recommendations r
 WHERE r.tenant_id=$1::uuid AND r.recommendation_id=$3::uuid
-AND r.facility_id=$4::uuid AND r.zone_id=$5::uuid
+AND r.facility_id=$4::uuid AND r.zone_id=$5::uuid AND r.created_at<=$9
 ON CONFLICT DO NOTHING`, review.TenantID, review.ID, review.RecommendationID,
 			review.FacilityID, review.ZoneID, review.Actor, review.Decision, review.Reason, review.ReviewedAt)
 		if err != nil {
@@ -197,14 +197,16 @@ func (s SQLStore) Resolve(ctx context.Context, tenant, facility, zone, jobID str
 	err := s.transact(ctx, tenant, func(tx *sql.Tx) error {
 		var consentID, sourceID string
 		err := tx.QueryRowContext(ctx, `SELECT j.tenant_id::text,j.job_id::text,j.facility_id::text,
-j.zone_id::text,j.source_kind,j.source_id::text,j.consent_id::text
+j.zone_id::text,j.source_kind,j.source_id::text,j.consent_id::text,j.requested_by,j.requested_at
 FROM grow_private.ai_advice_jobs j
 JOIN grow_private.ai_consents c ON c.tenant_id=j.tenant_id AND c.consent_id=j.consent_id
 WHERE j.tenant_id=$1::uuid AND j.facility_id=$2::uuid AND j.zone_id=$3::uuid
-AND j.job_id=$4::uuid AND j.status='QUEUED' AND c.granted=true`,
+AND j.job_id=$4::uuid AND j.status='QUEUED' AND c.granted=true
+AND c.facility_id=j.facility_id AND c.zone_id=j.zone_id AND c.actor_subject=j.requested_by
+AND c.purpose='CULTIVATION_ADVICE'`,
 			tenant, facility, zone, jobID).Scan(&item.Input.TenantID, &item.Input.JobID,
 			&item.Input.FacilityID, &item.Input.ZoneID, &item.Input.SourceKind,
-			&sourceID, &consentID)
+			&sourceID, &consentID, &item.RequestedBy, &item.Input.RequestedAt)
 		if errors.Is(err, sql.ErrNoRows) {
 			return ErrDenied
 		}

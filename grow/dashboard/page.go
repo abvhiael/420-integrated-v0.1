@@ -383,14 +383,14 @@ func pageProjection(section, tenant, subject, facility, zone string, p pageQuery
 		args = append(args, p.entity, subject)
 		return `SELECT id,title,summary,state,detail,stamp FROM (
  SELECT r.recommendation_id::text id,'Human review required' title,r.text summary,coalesce(v.decision,r.confidence) state,
- 'Provider: '||r.provider||' | Model: '||r.model||' | Confidence: '||r.confidence||' | Job ID: '||r.job_id::text||' | Facility: '||r.facility_id::text||' | Zone: '||r.zone_id::text||' | Explanation: '||r.explanation||' | Limitations: '||r.limitations||coalesce(' | Review ID: '||v.review_id::text||' | Reviewer: '||v.actor_subject||' | Reason: '||v.reason,'') detail,` + utc("r.created_at") + ` stamp
+ 'Recorded provider (not a live verification): '||r.provider||' | Model: '||r.model||' | Confidence: '||r.confidence||' | Job ID: '||r.job_id::text||' | Facility: '||r.facility_id::text||' | Zone: '||r.zone_id::text||' | Explanation: '||r.explanation||' | Limitations: '||r.limitations||coalesce(' | Review ID: '||v.review_id::text||' | Reviewer: '||v.actor_subject||' | Reason: '||v.reason,'') detail,` + utc("r.created_at") + ` stamp
  FROM grow_private.ai_recommendations r LEFT JOIN grow_private.ai_reviews v ON v.tenant_id=r.tenant_id AND v.recommendation_id=r.recommendation_id
  WHERE r.tenant_id=$1::uuid AND ($2='' OR r.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR r.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR r.recommendation_id=NULLIF($4,'')::uuid)
  UNION ALL
  SELECT 'consent:'||consent_id::text,'My data-use consent','Consent ID: '||consent_id::text||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text,CASE WHEN granted THEN 'CONSENT_GRANTED' ELSE 'CONSENT_WITHDRAWN' END,'Local consent only; external AI, Compute, Media and Storage deferred',` + utc("updated_at") + `
  FROM grow_private.ai_consents WHERE ` + scope + ` AND $4='' AND actor_subject=$5
  UNION ALL
- SELECT 'job:'||job_id::text,'My advice request','Job ID: '||job_id::text||' | Source: '||source_kind||' '||source_id::text||' | Consent: '||consent_id::text,status,'Local reference only; provider dispatch disabled; no external analysis performed',` + utc("requested_at") + `
+ SELECT 'job:'||job_id::text,'My advice request','Job ID: '||job_id::text||' | Source: '||source_kind||' '||source_id::text||' | Consent: '||consent_id::text,status,CASE WHEN status='COMPLETED' THEN 'Historical result recorded; live provider receipt not attested by this deployment' ELSE 'Local reference only; provider dispatch disabled; no external analysis performed' END,` + utc("requested_at") + `
  FROM grow_private.ai_advice_jobs WHERE ` + scope + ` AND $4='' AND requested_by=$5
  UNION ALL
  SELECT 'consent-event:'||e.event_id::text,'My consent history','Consent ID: '||e.consent_id::text||' | Changed UTC: '||` + utc("e.changed_at") + `,CASE WHEN e.new_granted THEN 'CONSENT_GRANTED' ELSE 'CONSENT_WITHDRAWN' END,'Immutable consent change',` + utc("e.changed_at") + `

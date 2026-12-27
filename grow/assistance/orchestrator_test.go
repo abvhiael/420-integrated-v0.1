@@ -12,34 +12,51 @@ import (
 
 type projectionFake struct {
 	fakeStore
-	item WorkItem
+	item  WorkItem
+	reads int
 }
 
 func (f *projectionFake) Resolve(_ context.Context, _, _, _, _ string) (WorkItem, error) {
+	f.reads++
 	return f.item, nil
 }
 
 type adviceFake struct {
 	verifiedProvider
-	output Recommendation
-	called bool
+	output    Recommendation
+	called    bool
+	authErr   error
+	proofErr  error
+	badDigest bool
+	request   AdvisoryRequest
 }
 
-func (f *adviceFake) Analyze(_ context.Context, input MinimalInput) (Recommendation, error) {
+func (f *adviceFake) Authenticate(context.Context) error { return f.authErr }
+
+func (f *adviceFake) VerifyExchange(_ context.Context, _ AdvisoryRequest, _ AdvisoryResponse) error { return f.proofErr }
+
+func (f *adviceFake) Analyze(_ context.Context, request AdvisoryRequest) (AdvisoryResponse, error) {
+	input := request.Data
+	f.request = request
 	if input.Kind != "OBSERVATION" || input.Metric != "temperature" || input.Unit != "C" {
-		return Recommendation{}, ErrInvalid
+		return AdvisoryResponse{}, ErrInvalid
 	}
 	f.called = true
-	return f.output, nil
+	digest := request.Digest()
+	if f.badDigest {
+		digest = "wrong"
+	}
+	return AdvisoryResponse{RequestDigest: digest, Output: f.output}, nil
 }
 
 func TestMinimalAdvisoryGenerationNeverControlsEquipment(t *testing.T) {
 	now := time.Date(2026, 10, 9, 0, 0, 0, 0, time.UTC)
 	ctx := context.Background()
 	item := WorkItem{
+		RequestedBy: "operator",
 		Input: Input{TenantID: "a", FacilityID: "f", ZoneID: "z", JobID: "j",
 			Purpose: "CULTIVATION_ADVICE", ConsentID: "consent", SourceKind: "OBSERVATION",
-			SourceID: "reading"},
+			SourceID: "reading", RequestedAt: now.Add(-time.Minute)},
 		Observation: MinimalInput{Kind: "OBSERVATION", Metric: "temperature", Unit: "C",
 			Value: 24.5, ObservedAt: now.Add(-time.Minute)},
 	}
@@ -76,7 +93,7 @@ func TestProviderNeedsExplicitWorkerConfiguration(t *testing.T) {
 	if _, err := s.Generate(context.Background(), scope("a", security.Owner), "f", "z", "j", now); !errors.Is(err, ErrDenied) {
 		t.Fatalf("unverified worker accepted: %v", err)
 	}
-	if _, err := NewWithProvider(f, &adviceFake{}).Generate(context.Background(), scope("a", security.Reviewer), "f", "z", "j", now, &adviceFake{}); !errors.Is(err, ErrDenied) {
+	if _, err := NewWithProvider(f, &adviceFake{}).Generate(context.Background(), scope("a", security.Reviewer), "f", "z", "j", now; !errors.Is(err, ErrDenied) {
 		t.Fatalf("read-only user initiated AI inference: %v", err)
 	}
 }

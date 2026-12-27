@@ -1,8 +1,6 @@
 package assistance
 
-import (
-	"errors"
-)
+import "errors"
 
 // ExternalFeaturePolicy describes deployment capabilities, not tenant consent.
 // Until canonical AI/Compute approval, encrypted provider transport and

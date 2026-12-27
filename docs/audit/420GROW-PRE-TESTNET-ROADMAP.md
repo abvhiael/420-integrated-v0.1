@@ -13,7 +13,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R07 | Environmental telemetry and equipment observation | CLOSED |
 | GROW-R08 | Harvest, inventory, traceability and analytics | CLOSED |
 | GROW-R09 | Dashboard completeness, accessibility and scaling | CLOSED |
-| GROW-R10 | 420Location, Registry and public discovery | PROPOSED |
+| GROW-R10 | 420Location, Registry and public discovery | IN PROGRESS |
 | GROW-R11 | 420AI, 420Compute and private media | PROPOSED |
 | GROW-R12 | 420Notifications and durable event delivery | PROPOSED |
 | GROW-R13 | Ecosystem-wide interaction and privacy qualification | PROPOSED |

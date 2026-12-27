@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–R09 closed; GROW-R10 proposed, not initiated",
+  "scope_authorization": "GROW-R01–R09 closed; GROW-R10 assigned",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -886,7 +886,8 @@
     {
       "id": "GROW-R10",
       "title": "420Location, Registry and public discovery",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PENDING"
     },
     {
       "id": "GROW-R11",

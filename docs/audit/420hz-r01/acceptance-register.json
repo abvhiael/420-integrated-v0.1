@@ -1,0 +1,251 @@
+{
+  "schema": "420hz-acceptance-register-v1",
+  "baseline": "a071c4a301e40c8a0506c4b7e7d4d675aa18c842",
+  "programme": "HZ-R01–HZ-R18",
+  "milestones": [
+    {
+      "id": "HZ-R01",
+      "title": "Canonical inventory, dependency closure and audit reconciliation",
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "d8959f29decf89a79247f170c4f04c85e489a406",
+      "evidence": {
+        "run": 52170240936,
+        "job": 161323424851,
+        "artifact": 17999854668,
+        "archiveCommit": "26f91596e49ad3057085c8793f6deaec367982a7",
+        "archiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/tree/26f91596e49ad3057085c8793f6deaec367982a7/qualification/d8959f29decf89a79247f170c4f04c85e489a406",
+        "archiveReadbackFiles": 18,
+        "internalManifestChecks": 10,
+        "archiveRetentionRun": 52172374062,
+        "artifactSha256": "e785e3723fd350c40667523132c20b6b047d3578e4ead2f6671ef40190ab90a7",
+        "scope": "Static inventory and audit reconciliation. Status effective only when reconciliation commit is integrated into main; no runtime or testnet readiness implied."
+      }
+    },
+    {
+      "id": "HZ-R02",
+      "title": "Creative contract and registry qualification",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R03",
+      "title": "Rights, licensing, provenance and consent",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R04",
+      "title": "Catalogue, media, streaming and playback authority",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R05",
+      "title": "Royalty accounting and economic settlement",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R06",
+      "title": "Production service architecture and deployment package",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R07",
+      "title": "Database schema, persistence and distributed consistency",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R08",
+      "title": "Wallet, Identity and production authorization",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R09",
+      "title": "420AI and Compute Market integration",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R10",
+      "title": "Generate Studio and private workspace",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R11",
+      "title": "Canonical Register & Publish integration",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R12",
+      "title": "Community, social graph and moderation",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R13",
+      "title": "Charts, music discovery and anti-manipulation",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R14",
+      "title": "Awards, nominations, voting and prize settlement",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R15",
+      "title": "Indexer and cross-service integration",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R16",
+      "title": "Complete website and responsive application qualification",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R17",
+      "title": "Security, privacy, resilience and supply-chain qualification",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R18",
+      "title": "Pre-testnet freeze, final qualification and programme closeout",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    }
+  ],
+  "historical": {
+    "mergedPR": 565,
+    "mergedSha": "7668fb5f43ae9f6e4d32c27861520c9bceda1b6e",
+    "level3Candidate": "afb34ae4417a3f527e0c6e69dbdde474ebd41f86",
+    "level3Run": 37960659496,
+    "earlierLevel3Run": 37960449378,
+    "localGca14Run": 37869728517,
+    "source": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
+    "status": "Historical repository qualification retained; current source and live testnet unqualified",
+    "integrityReview": {
+      "mergeVerified": {
+        "pr": 565,
+        "head": "afb34ae4417a3f527e0c6e69dbdde474ebd41f86",
+        "mergeCommit": "7668fb5f43ae9f6e4d32c27861520c9bceda1b6e",
+        "source": "GitHub pull request API"
+      },
+      "originalRunReceipts": [
+        {
+          "run": 37960659496,
+          "availability": "GitHub API HTTP 404; not independently verified"
+        },
+        {
+          "run": 37960449378,
+          "availability": "GitHub API HTTP 404; not independently verified"
+        },
+        {
+          "run": 37869728517,
+          "availability": "GitHub API HTTP 404; not independently verified"
+        }
+      ],
+      "exactShaArchiveLookup": {
+        "ref": "5c41a15bb9ad60abd1e45f95dfe807293c7a99c5",
+        "paths": [
+          {
+            "path": "qualification/afb34ae4417a3f527e0c6e69dbdde474ebd41f86",
+            "availability": "HTTP 404; absent from examined archive tree"
+          },
+          {
+            "path": "qualification/d5f1e9b1a3999563df4824e63b7773cc47965473",
+            "availability": "HTTP 404; absent from examined archive tree"
+          },
+          {
+            "path": "qualification/f5ece3ceb5791d451cab5faf70bbb2b2f8ea2366",
+            "availability": "HTTP 404; absent from examined archive tree"
+          }
+        ]
+      },
+      "disposition": "Historical documentary records retained and PR merge independently verified. Three original workflow receipts and archive paths unavailable; no original historical artifact integrity pass or current qualification credit. HZ-R18 must qualify current applicable source without relying on these unavailable artifacts."
+    }
+  },
+  "liveGate": {
+    "id": "HZ-GCA-18",
+    "steps": [
+      "HZ-TN-01",
+      "HZ-TN-02",
+      "HZ-TN-03",
+      "HZ-TN-04",
+      "HZ-TN-05",
+      "HZ-TN-06",
+      "HZ-TN-07",
+      "HZ-TN-08",
+      "HZ-TN-09",
+      "HZ-TN-10",
+      "HZ-TN-11",
+      "HZ-TN-12"
+    ],
+    "status": "OPEN_TESTNET_GATED",
+    "legacyReference": "HZ-AUDIT-7 is historical website activation wording; no independent completed gate inferred"
+  },
+  "productionGate": {
+    "id": "HZ-GCA-19",
+    "status": "DEFERRED"
+  },
+  "readiness": {
+    "pretestnetRemediationComplete": false,
+    "testnetReady": false,
+    "productionReady": false
+  },
+  "r01Outstanding": [],
+  "r01ScopeDisposition": {
+    "static": "PASS — full-checkout literal scanner, inventory/graph/logical interface correspondence and explicit known-reference dispositions",
+    "semantic": "Runtime, ABI, actual API/schema and dynamic deployment compatibility not qualified; responsible milestones remain OPEN. Keyword discovery is not exhaustive semantic language analysis.",
+    "historical": "Dispositioned unavailable originals; no integrity claim.",
+    "prScope": {
+      "baselineTarget": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "reconciledTarget": "d3ccf29d0986788b21e12d218c486442d54b61d5",
+      "scope": "seven audit-directory files only",
+      "possiblePRWorkflow": "420Docs Qualification",
+      "jobGate": "audit/ branch excludes qualify job; other app-specific jobs have unrelated branch predicates",
+      "expectedMergeWorkflows": [
+        "420Docs Qualification",
+        "420Docs Pages"
+      ],
+      "excluded": [
+        "ResourceProtocol Audit",
+        "Resource 8A8",
+        "unrelated application/runtime qualification"
+      ],
+      "note": "Observe actual PR and merge checks before closure."
+    }
+  },
+  "roadmapReconciliation": {
+    "preTestnet": "HZ-R01–HZ-R18 (this canonical register and findings ownership)",
+    "historical": "docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md",
+    "live": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
+    "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion."
+  }
+}

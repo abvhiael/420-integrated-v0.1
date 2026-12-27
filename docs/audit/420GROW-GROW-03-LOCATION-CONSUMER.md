@@ -44,3 +44,7 @@ The app-local fast workflow owns these checks. No phase-wide Solidity or Genesis
 - App Level 2 convergence: after GROW-03 through GROW-07; Level 3 after phase completion.
 
 **Next canonical roadmap step:** GROW-04 — UX.
+
+## Subsequent GROW-R10 reconciliation (December 26, 2026)
+
+[PR #1847](https://github.com/abvhiael/420-integrated-v0.1/pull/1847) introduced and qualified the additive `/v1/places/page` public route, strict SDK and Grow clients. The original map route and its 500-item limit remain compatible; the new route supports revision-bound filtered pages of up to 100 records, with a bounded public directory of 10,000. Real local deployed snapshot loader and HTTP/SDK/Grow qualification traversed 640 eligible listings; visibility changes and withdrawals invalidate stale revisions. Private records and coordinates are excluded; Registry reference does not imply verification. See [GROW-R10](420GROW-R10-DISCOVERY.md). Live deployment is R16-gated.

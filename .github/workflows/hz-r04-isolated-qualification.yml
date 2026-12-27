@@ -1,4 +1,4 @@
-name: HZ-R04 local chain streaming integration only
+name: HZ-R04 final delivery and expiration integration
 on:
   push:
     branches: ['qualification/hz-r04-media']
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      CANDIDATE: '4d3d1a0336c793ed4232e7354309b8bf0d15603b'
+      CANDIDATE: 'e03bab6745407ad176b83a43513d2a786b2cf1dc'
       FOUNDRY_PROFILE: ci
       FOUNDRY_CODE_SIZE_LIMIT: '250000'
       HZ_R04_OPERATOR: '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266'
@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: '4d3d1a0336c793ed4232e7354309b8bf0d15603b'
+          ref: 'e03bab6745407ad176b83a43513d2a786b2cf1dc'
           persist-credentials: false
           sparse-checkout: |
             contracts
@@ -68,6 +68,7 @@ jobs:
       - name: Deploy canonical Creative contracts on isolated Anvil and stream real WAV
         run: |
           set -euo pipefail
+          node --test hz/playback/test/server.test.mjs 2>&1 | tee /tmp/hz-r04-evidence/delivery-tests.log
           export HZ_R04_MASTER="$(python3 hz/playback/test/make-local-wav.py "$HZ_R04_AUDIO")"
           printf '%s\n' "$HZ_R04_MASTER" > /tmp/hz-r04-evidence/MASTER
           anvil --host 127.0.0.1 --port 8545 --chain-id 31337 > /tmp/anvil.log 2>&1 &
@@ -90,6 +91,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: hz-r04-local-chain
+          name: hz-r04-final-delivery
           path: /tmp/hz-r04-evidence/
           if-no-files-found: error

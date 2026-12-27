@@ -11,7 +11,7 @@ jobs:
       cancel-in-progress: false
     if: github.event.issue.pull_request && github.event.comment.user.id == 15491889 && github.event.comment.author_association == 'OWNER' && github.event.comment.body == 'PT-UX03 PUBLISH VERIFIED ARTIFACT 17957660244 0e56d8703a18d61c8d0f9cbf18845e08c751bf155494e0f8494a94dbc87d7b4a'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 35
     permissions:
       contents: write
       actions: read
@@ -20,7 +20,14 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PR_NUMBER: ${{ github.event.issue.number }}
       PTUX_EVIDENCE: ${{ github.workspace }}/qualification/ptux03-live
-      PT16_DEPLOY_SHA: 'dd3b7c4fb2ae0ca25d8b3735f3c4ce0ac80eaf42'
+      PT16_DEPLOY_SHA: ${{ github.sha }}
+      CA09_SOURCE: '2a9c154e25a6048a432cff2c8aa3e174b0262292'
+      CA09_DEPLOYMENT: '8c839c99-bd23-47db-8405-1ca354312b09'
+      CA09_ARTIFACT: '17988801965'
+      CA09_DIGEST: 'bb04b6347fedeb4f13ba456c2bb742e43a49159e6052e06cd39efed99145a56a'
+      PTUX_ARTIFACT: '17957660244'
+      PTUX_DIGEST: '0e56d8703a18d61c8d0f9cbf18845e08c751bf155494e0f8494a94dbc87d7b4a'
+      OVERLAY_MANIFEST_DIGEST: 'd44c2502a5ae2bd79b5811e8b69715977dda80bdb26d97596ff7e19439e02383'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,8 +35,8 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Verify exact merged source and independently verified evidence
+          node-version: '22.23.5'
+      - name: Verify merged authorization and retained qualification
         shell: bash
         run: |
           set -euo pipefail
@@ -40,54 +47,87 @@ jobs:
           python3 - <<'PY' | tee "$d/integration.log"
           import json,os,subprocess
           from pathlib import Path
-          p=json.loads(Path(os.environ['RUNNER_TEMP']+'/ptux-pr.json').read_text())
+          p=json.loads(Path(os.environ['RUNNER_TEMP'],'ptux-pr.json').read_text())
           assert p['merged'] is True and p['base']['ref']=='main' and p['head']['ref']=='implementation/pt-ux03-tabletop'
-          assert p['head']['repo']['full_name']==os.environ['GITHUB_REPOSITORY']
+          assert p['number']==1853 and p['head']['repo']['full_name']==os.environ['GITHUB_REPOSITORY']
           subprocess.run(['git','merge-base','--is-ancestor',p['merge_commit_sha'],'HEAD'],check=True)
-          j=json.loads(Path('qualification/ptux03/INTEGRATION.json').read_text())
-          assert j['qualifiedSource']=='dd3b7c4fb2ae0ca25d8b3735f3c4ce0ac80eaf42' and j['correctiveArchive']=='5d4c3d212d2175da4028726c5fd2543314729de2' and j['artifact']==17957660244
-          assert j['stagedCanastaProductionActivation'] is False
-          for step in ['ca07','ca08']:
-              ca=json.loads(Path('qualification/'+step+'/INTEGRATION.json').read_text());assert ca['productionActivation'] is False
-          for path,blob in j['pins'].items():
-              assert subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()==blob,path
-          changes=set(subprocess.check_output(['git','diff','--name-only','dd3b7c4fb2ae0ca25d8b3735f3c4ce0ac80eaf42','HEAD','--','bong-goggles/web'],text=True).splitlines())
-          assert changes==set(j['stagedUnpublishedWebPaths']),changes
+          pt=json.loads(Path('qualification/ptux03/INTEGRATION.json').read_text())
+          ca=json.loads(Path('qualification/ca09/INTEGRATION.json').read_text())
+          assert str(pt['artifact'])==os.environ['PTUX_ARTIFACT'] and pt['artifactSHA256']==os.environ['PTUX_DIGEST'] and pt['totalChecksums']==61
+          assert str(ca['artifact'])==os.environ['CA09_ARTIFACT'] and ca['artifactSHA256']==os.environ['CA09_DIGEST']
+          assert ca['qualifiedSource']==os.environ['CA09_SOURCE'] and ca['deployment']==os.environ['CA09_DEPLOYMENT']
+          assert ca['publishedFiles']==2129 and ca['independentArchiveReadback'] and ca['productionLocal'] and not ca['productionMultiplayer']
+          assert not pt['productionMultiplayer']
+          for path,blob in pt['pins'].items():
+              # CA-09 intentionally supersedes the shared web CI wrapper only.
+              if path=='.github/workflows/bong-goggles-web.yml':
+                  assert subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()==ca['pins'][path]
+              else:
+                  assert subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()==blob,path
+          subprocess.run(['git','merge-base','--is-ancestor',ca['qualifiedSource'],'HEAD'],check=True)
           Path(os.environ['PTUX_EVIDENCE'],'MERGED-SOURCE').write_text(p['merge_commit_sha']+'\n')
-          print('PTUX03 exact qualified source and staged Canasta/ABL reference assets retained; deploy only qualified Potopoly package')
+          print('PT-UX03 and CA-09 qualified sources preserved; no staged tests repeated')
           PY
           git fetch origin main
           git diff --exit-code HEAD origin/main -- bong-goggles/web
-          (cd qualification/ptux03/run-52060913166; sha256sum -c SHA256SUMS; test "$(wc -l < SHA256SUMS)" -eq 19)
-          (cd qualification/ptux03/run-52062035141; sha256sum -c SHA256SUMS; test "$(wc -l < SHA256SUMS)" -eq 20)
-          (cd qualification/ptux03/run-52062683572; sha256sum -c SHA256SUMS; test "$(wc -l < SHA256SUMS)" -eq 22)
-          cp qualification/ptux03/run-52062683572/{package.sha256,PATCH.json,PACKAGE-RECEIPT.json,RETAINED-TABLETOP-BROWSER.json,RETAINED-CARD-BROWSER.json} "$d/"
-          cp qualification/ptux03/run-52062683572/DEVELOPMENT-BROWSER.json "$d/RETAINED-DEVELOPMENT-BROWSER.json"
-      - name: Retrieve and verify retained package without rebuilding
+          git diff --exit-code "$CA09_SOURCE" HEAD -- bong-goggles/web
+      - name: Assemble exact four-file overlay without rebuilding
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/ptux-package"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17957660244/zip" > "$RUNNER_TEMP/ptux-package.zip"
-          echo "0e56d8703a18d61c8d0f9cbf18845e08c751bf155494e0f8494a94dbc87d7b4a  $RUNNER_TEMP/ptux-package.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/ptux-package.zip" -d "$RUNNER_TEMP/ptux-package"
-          (cd "$RUNNER_TEMP/ptux-package"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$PTUX_EVIDENCE/downloaded-package.sha256"
-          cmp "$PTUX_EVIDENCE/package.sha256" "$PTUX_EVIDENCE/downloaded-package.sha256"
-          python3 - <<'PY' | tee "$PTUX_EVIDENCE/package.log"
-          import os,json,hashlib
+          d="$PTUX_EVIDENCE"
+          ca=qualification/ca09/run-52141887650/publication
+          pt=qualification/ptux03/run-52062683572
+          cp "$ca/package.sha256" "$d/CA09-PACKAGE.sha256"
+          cp "$pt/package.sha256" "$d/PTUX03-PACKAGE.sha256"
+          cp "$pt/PATCH.json" "$d/PATCH.json"
+          cp "$ca/pages-after.json" "$d/CA09-PAGES.json"
+          mkdir -p "$RUNNER_TEMP/ptux-package" "$RUNNER_TEMP/ptux-qualified"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$CA09_ARTIFACT/zip" > "$RUNNER_TEMP/ca09.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$PTUX_ARTIFACT/zip" > "$RUNNER_TEMP/ptux.zip"
+          echo "$CA09_DIGEST  $RUNNER_TEMP/ca09.zip" | sha256sum -c -
+          echo "$PTUX_DIGEST  $RUNNER_TEMP/ptux.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/ca09.zip" -d "$RUNNER_TEMP/ptux-package" < /dev/null
+          unzip -q "$RUNNER_TEMP/ptux.zip" -d "$RUNNER_TEMP/ptux-qualified" < /dev/null
+          (cd "$RUNNER_TEMP/ptux-package"; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$d/CA09-DOWNLOADED.sha256"
+          (cd "$RUNNER_TEMP/ptux-qualified"; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$d/PTUX03-DOWNLOADED.sha256"
+          cmp "$d/CA09-PACKAGE.sha256" "$d/CA09-DOWNLOADED.sha256"
+          cmp "$d/PTUX03-PACKAGE.sha256" "$d/PTUX03-DOWNLOADED.sha256"
+          python3 - <<'PY' | tee "$d/package.log"
+          import hashlib,json,os,shutil
           from pathlib import Path
-          d=Path(os.environ['PTUX_EVIDENCE']);p=Path(os.environ['RUNNER_TEMP'])/'ptux-package'
-          patch=json.loads((d/'PATCH.json').read_text())
-          old={n.removeprefix('./'):h for h,n in (l.split('  ',1) for l in Path('qualification/ptux02/publication-52048706516/package.sha256').read_text().splitlines())}
-          now={n.removeprefix('./'):h for h,n in (l.split('  ',1) for l in (d/'package.sha256').read_text().splitlines())}
-          assert len(old)==len(now)==2125 and set(old)==set(now)
-          assert {n for n in now if old[n]!=now[n]}=={x['path'] for x in patch['changed']}
-          assert len(patch['changed'])==4
-          for x in patch['changed']:
-              assert hashlib.sha256((Path('bong-goggles/web')/x['source']).read_bytes()).hexdigest()==now[x['path']]==x['after']
-          print('Retained 2125-file package verified, only 4 Potopoly paths differ from live PTUX02; no build')
+          d=Path(os.environ['PTUX_EVIDENCE']); tmp=Path(os.environ['RUNNER_TEMP'])
+          ca=tmp/'ptux-package'; pt=tmp/'ptux-qualified'
+          def manifest(path):
+              rows=[l.split('  ./',1) for l in path.read_text().splitlines()]
+              result={name:h for h,name in rows}
+              assert len(result)==len(rows)
+              return result
+          old=manifest(d/'CA09-PACKAGE.sha256'); new=manifest(d/'PTUX03-PACKAGE.sha256')
+          patch=json.loads((d/'PATCH.json').read_text())['changed']
+          expected={'core/potopoly-board.js','core/potopoly-dice.js','core/potopoly-local-ui.js','core/potopoly-table.css'}
+          assert len(old)==2129 and len(new)==2125 and len(patch)==4
+          assert {x['path'] for x in patch}==expected
+          assert old['runtime-config.json']==new['runtime-config.json']
+          digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          combined=old.copy()
+          for x in patch:
+              name=x['path']
+              assert old[name]==x['before']==digest(ca/name),name
+              assert new[name]==x['after']==digest(pt/name),name
+              assert digest(Path('bong-goggles/web')/x['source'])==x['after'],name
+              shutil.copyfile(pt/name,ca/name)
+              combined[name]=x['after']
+          assert {k for k in old if old[k]!=combined[k]}==expected
+          (d/'EXPECTED-OVERLAY.sha256').write_text(''.join(f'{combined[k]}  ./{k}\n' for k in sorted(combined)))
+          assert digest(d/'EXPECTED-OVERLAY.sha256')==os.environ['OVERLAY_MANIFEST_DIGEST']
+          (d/'OVERLAY.json').write_text(json.dumps({'baselineArtifact':os.environ['CA09_ARTIFACT'],'potopolyArtifact':os.environ['PTUX_ARTIFACT'],'files':len(combined),'unchanged':2125,'changed':sorted(expected),'runtimeConfigUnchanged':True},indent=2)+'\n')
+          print('PASS: 2129 files; 2125 unchanged, four qualified Potopoly replacements; no rebuild')
           PY
-      - name: Verify canonical production baseline before publication
+          (cd "$RUNNER_TEMP/ptux-package"; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$d/package.sha256"
+          cmp "$d/EXPECTED-OVERLAY.sha256" "$d/package.sha256"
+          echo "$OVERLAY_MANIFEST_DIGEST  $d/package.sha256" | sha256sum -c -
+      - name: Verify current canonical production before deployment
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -98,10 +138,19 @@ jobs:
           mkdir -p ../../qualification/pt16-live
           node scripts/pt16-pages.mjs prepare
           cp ../../qualification/pt16-live/{pages-before.json,previous-runtime.json} "$PTUX_EVIDENCE/"
-          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const before=JSON.parse(await readFile(process.env.PTUX_EVIDENCE+"/pages-before.json"));const prior=JSON.parse(await readFile("../../qualification/ptux02/publication-52048706516/pages-after.json"));assert.equal(before.previousDeployment,prior.deployment);assert.equal(before.previousURL,prior.url);assert.deepEqual(before.domains,prior.domains);'
-          cmp "$PTUX_EVIDENCE/previous-runtime.json" ../../qualification/ptux03/run-52062683572/previous-runtime.json
-          node --input-type=module -e 'import assert from "node:assert/strict";import {readFile} from "node:fs/promises";const p=JSON.parse(await readFile(process.env.PTUX_EVIDENCE+"/pages-before.json"));assert.equal(p.previousDeployment,"f7ed4eed-1704-4b92-ba81-1e1d5f136476");assert.deepEqual(JSON.parse(await readFile(process.env.RUNNER_TEMP+"/ptux-package/runtime-config.json")),JSON.parse(await readFile(process.env.PTUX_EVIDENCE+"/previous-runtime.json")));'
-      - name: Publish exact corrected Potopoly package to Pages
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          const d=process.env.PTUX_EVIDENCE,load=async p=>JSON.parse(await readFile(p));
+          const b=await load(d+'/pages-before.json'),p=await load(d+'/CA09-PAGES.json');
+          assert.equal(p.deployment,process.env.CA09_DEPLOYMENT);
+          assert.equal(p.commit,process.env.CA09_SOURCE);
+          assert.equal(b.previousDeployment,p.deployment);
+          assert.equal(b.previousURL,p.url);
+          assert.deepEqual(b.domains,p.domains);
+          assert.deepEqual(await load(d+'/previous-runtime.json'),await load(process.env.RUNNER_TEMP+'/ptux-package/runtime-config.json'));
+          JS
+      - name: Publish verified combined package without rebuilding
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -114,13 +163,14 @@ jobs:
           node scripts/pt16-pages.mjs prepare
           cmp ../../qualification/pt16-live/pages-before.json "$PTUX_EVIDENCE/pages-before.json"
           cmp ../../qualification/pt16-live/previous-runtime.json "$PTUX_EVIDENCE/previous-runtime.json"
+          (cd "$RUNNER_TEMP/ptux-package"; sha256sum -c "$PTUX_EVIDENCE/package.sha256" >/dev/null)
           CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
           CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
           export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
-          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/ptux-package" --project-name=bonggoggles --branch=main --commit-hash="$PT16_DEPLOY_SHA" --commit-message="PT-UX03 exact qualified Potopoly corrections only" 2>&1 | tee "$PTUX_EVIDENCE/deploy.log"
+          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/ptux-package" --project-name=bonggoggles --branch=main --commit-hash="$PT16_DEPLOY_SHA" --commit-message="PT-UX03 qualified Potopoly overlay preserving CA-09" 2>&1 | tee "$PTUX_EVIDENCE/deploy.log"
           node scripts/pt16-pages.mjs verify
           cp ../../qualification/pt16-live/pages-after.json "$PTUX_EVIDENCE/"
-      - name: Verify all four refinements on canonical live desktop and mobile
+      - name: Verify four refinements on live desktop and mobile
         working-directory: bong-goggles/web
         shell: bash
         run: |
@@ -144,7 +194,7 @@ jobs:
           const r=await fetch('https://bonggoggles.420integrated.org/runtime-config.json',{cache:'no-store',signal:AbortSignal.timeout(30000)});assert.equal(r.status,200);assert.deepEqual(await r.json(),await load('previous-runtime.json'));
           await writeFile(d+'/LIVE-CONFIG.json',JSON.stringify({unchanged:true,productionMultiplayer:false,tabletopScenarios:3,cardScenarios:4,developmentScenarios:2,canonicalDevelopmentChecks:115},null,2)+'\n');
           JS
-      - name: Verify canonical deployment after live gameplay
+      - name: Confirm canonical deployment after live gameplay
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -154,27 +204,27 @@ jobs:
           set -euo pipefail
           node scripts/pt16-pages.mjs verify
           cmp ../../qualification/pt16-live/pages-after.json "$PTUX_EVIDENCE/pages-after.json"
-          echo "PASS: foreground dice, enlarged counted improvements, explicit OK, human development menu; unchanged config" > "$PTUX_EVIDENCE/FINAL-STATUS.txt"
-      - name: Permanently archive available live evidence and verify readback
+          echo 'PASS: four qualified Potopoly refinements; CA-09 package and runtime config retained' > "$PTUX_EVIDENCE/FINAL-STATUS.txt"
+      - name: Permanently archive evidence and independently verify readback
         if: always() && !cancelled()
         shell: bash
         env:
           RESULT: ${{ job.status }}
         run: |
           set -euo pipefail
-          src="$PTUX_EVIDENCE"; dest="qualification/ptux03/publication-$GITHUB_RUN_ID"
+          src="$PTUX_EVIDENCE"; dest="qualification/ptux03/publication-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           mkdir -p "$src" "$dest"
           python3 - <<'PY'
           import json,os
           from pathlib import Path
-          Path(os.environ['PTUX_EVIDENCE'],'RECEIPT.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'qualifiedPackage':'dd3b7c4fb2ae0ca25d8b3735f3c4ce0ac80eaf42','run':os.environ['GITHUB_RUN_ID'],'publication':os.environ['RESULT'],'productionMultiplayer':False},indent=2)+'\n')
+          Path(os.environ['PTUX_EVIDENCE'],'RECEIPT.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'baselineArtifact':os.environ['CA09_ARTIFACT'],'potopolyArtifact':os.environ['PTUX_ARTIFACT'],'run':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'publication':os.environ['RESULT'],'productionMultiplayer':False},indent=2)+'\n')
           PY
           cp -a "$src/." "$dest/"
-          (cd "$dest"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+          (cd "$dest"; find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f "$dest"
-          git commit -m "[skip ci] [CF-Pages-Skip] PT-UX03 archive production publication $GITHUB_RUN_ID"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-UX03 archive production publication $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
           branch=implementation/pt-ux03-publication-evidence-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
           test -z "$(git ls-remote origin "refs/heads/$branch")"
           git push origin "HEAD:refs/heads/$branch"

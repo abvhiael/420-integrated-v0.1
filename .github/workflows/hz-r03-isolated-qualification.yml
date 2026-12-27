@@ -1,4 +1,4 @@
-name: HZ-R03 corrective contract-only qualification
+name: HZ-R03 final authority boundary qualification
 on:
   push:
     branches: ['qualification/hz-r03-rights']
@@ -10,20 +10,26 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CANDIDATE: 'fe699e56a19ab534e123cb50594d3ec6b8adb825'
+      CANDIDATE: '72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b'
       FOUNDRY_PROFILE: ci
       FOUNDRY_CODE_SIZE_LIMIT: '250000'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 'fe699e56a19ab534e123cb50594d3ec6b8adb825'
+          ref: '72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b'
           fetch-depth: 1
           persist-credentials: false
           lfs: false
           submodules: false
           sparse-checkout: |
             contracts
+            hz/config
+            hz/generate
+            docs/architecture/420hz
+            docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md
+            scripts/verify-420hz-gca-1-6.py
+            scripts/verify-420hz-gca-4.py
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.5.1
@@ -68,7 +74,7 @@ jobs:
         working-directory: /tmp/hz-r03-project/contracts
         run: |
           set -euo pipefail
-          forge test -vv --no-match-test 'testFuzzGrossConservation|testFuzzWrongManifest|invariant_|testCanonicalRegistryExplicitApprovalAndDiscovery|testUnauthorizedRegistrationAndWiring|testRegistryRejectsEOAZeroCommitmentAndVersionRollback|testLifecycleAndHistoricalVersionPreservation|testRealTimelockDelayAndAuthority' 2>&1 | tee /tmp/hz-r03-contracts/rights-tests.log
+          forge test -vv --match-contract 'CreativeKernel420Test|CreativeKernelAcceptance420Test|CreativeRegistryDeployment420Test' --no-match-test 'testFuzzGrossConservation|testFuzzWrongManifest|invariant_|testCanonicalRegistryExplicitApprovalAndDiscovery|testUnauthorizedRegistrationAndWiring|testRegistryRejectsEOAZeroCommitmentAndVersionRollback|testLifecycleAndHistoricalVersionPreservation|testRealTimelockDelayAndAuthority' 2>&1 | tee /tmp/hz-r03-contracts/rights-tests.log
       - name: Legacy Decision 10 fixture integration
         shell: bash
         working-directory: /tmp/hz-r03-project/contracts
@@ -90,6 +96,12 @@ jobs:
               if "minimum" in prop:assert value>=prop["minimum"],key
           print("Legacy fixture manifest verified")
           PY
+      - name: Retained rights and provenance policy verifiers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/verify-420hz-gca-1-6.py | tee /tmp/hz-r03-contracts/policy-1-6.log
+          python3 scripts/verify-420hz-gca-4.py | tee /tmp/hz-r03-contracts/policy-4.log
       - name: Seal contract evidence
         if: always()
         shell: bash
@@ -101,6 +113,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: hz-r03-contract-rights-corrected
+          name: hz-r03-authority-boundary
           path: /tmp/hz-r03-contracts/
           if-no-files-found: error

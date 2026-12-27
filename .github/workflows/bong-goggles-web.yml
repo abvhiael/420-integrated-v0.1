@@ -22,6 +22,8 @@ on:
       - 'implementation/ca-04-ai' # dedicated Canasta AI qualification
       - 'implementation/ca-05-multiplayer' # dedicated Canasta multiplayer qualification
       - 'implementation/ca-05-integration' # combined migration and publication qualification
+      - 'implementation/ca-07-responsive' # dedicated CA-07 browser qualification
+      - 'implementation/ca-07-integration' # combined static qualification
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"
@@ -36,7 +38,14 @@ on:
   workflow_dispatch:
 
 jobs:
+  ca07-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-07-responsive'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ca07-closeout-scope.yml
   verify-bong-goggles-web:
+    needs: [ca07-scope]
+    if: always() && !cancelled() && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true'))
     runs-on: ubuntu-24.04
     permissions:
       contents: read

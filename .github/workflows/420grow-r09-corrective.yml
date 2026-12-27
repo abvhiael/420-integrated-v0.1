@@ -77,7 +77,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/grow-v2-migrate.py migrate | tee /tmp/grow-r09/migration.log
+          python3 scripts/grow-v2-migrate.py | tee /tmp/grow-r09/migration.log
           admin="postgresql://growci:growci@127.0.0.1:5432/growr09?sslmode=disable"
           psql -X -v ON_ERROR_STOP=1 "$admin" -f scripts/grow-identity/fixture.sql -f grow/dashboard/qualify.sql | tee /tmp/grow-r09/fixture.log
           psql -X -v ON_ERROR_STOP=1 "$admin" -c 'REVOKE grow_v2_test_runtime FROM grow_v2_dashboard_ci'
@@ -178,3 +178,5 @@ jobs:
           echo "GROW-R09_ARCHIVE=$archive"
 
 # Activate exact R09 qualification after implementation commit.
+
+# Only unfinished database qualification and formatting; retain successful initial evidence.

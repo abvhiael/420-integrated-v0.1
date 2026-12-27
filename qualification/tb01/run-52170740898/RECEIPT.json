@@ -1,0 +1,15 @@
+{
+  "run": 52170740898,
+  "artifact": 18000566327,
+  "source": "fa4912e7c832a613e5a53f84f67985af7c66dfcf",
+  "zipSha256": "ceec98d2b8bbadba9f3b9293a1961c355cf34baf96c50eca1ba0e804a35fca21",
+  "archiveBlob": "56236a99055dbb4ca7add5f3f64be2a82ac6a6fe",
+  "archiveMembersVerified": 3,
+  "workflowConclusion": "failure",
+  "retained": {
+    "artworkTests": "2/2 passed",
+    "catalogueLogoRegression": "passed"
+  },
+  "failed": "Legacy all-games detail-page test failed on Go landing-page markup; not a Tarabish regression.",
+  "fullPublication": "not reached"
+}

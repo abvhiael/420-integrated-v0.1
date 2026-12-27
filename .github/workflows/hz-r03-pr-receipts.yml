@@ -1,0 +1,88 @@
+name: HZ-R03 retain exact PR receipts only
+on:
+  push:
+    branches: ['qualification/hz-r03-rights']
+    paths: ['.github/workflows/hz-r03-pr-receipts.yml']
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Seal and independently verify integration receipt archive
+        run: |
+          python3 - <<'PY'
+          import os,json,subprocess,base64,hashlib
+          root="repos/"+os.environ["GITHUB_REPOSITORY"]
+          candidate="72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b"
+          head="406fbff60d5122f6ce6dfa81bedd572bc686c047"
+          prefix="qualification/"+candidate+"/integration/"+head+"/"
+          ids=[52183269140,52183269399,52183269242,52183269191,52183269238,52183269239,52183269155,52183269357,52183269240,52183269310,52183269088,52183269216,52183269208,52183269164,52183269467,52183269290,52183269374]
+          extra=[52183126965,52183264505]
+          def api(path,method="GET",data=None,raw=False):
+              args=["gh","api","--method",method,root+"/"+path]
+              if raw:args+=["--allow-escape-sequences"]
+              if data is not None:args+=["--input","-"]
+              out=subprocess.check_output(args,input=json.dumps(data).encode() if data is not None else None)
+              return out if raw else json.loads(out)
+          def jb(v):return (json.dumps(v,indent=2,sort_keys=True)+"\n").encode()
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          pr=api("pulls/1865")
+          assert pr["head"]["sha"]==head and pr["base"]["sha"]=="c3ed70cfe979e98974b012dbd93199df3cb02801"
+          payload={"pull-request.json":jb(pr)}
+          skips=scope=0
+          for rid in ids+extra:
+              r=api("actions/runs/"+str(rid))
+              assert r["status"]=="completed" and r["conclusion"]=="success",rid
+              if rid in ids:assert r["head_sha"]==head and r["event"]=="pull_request",rid
+              jobs=api("actions/runs/"+str(rid)+"/jobs?per_page=100")
+              assert jobs["total_count"]==len(jobs["jobs"])
+              payload[f"{rid}/run.json"]=jb(r)
+              payload[f"{rid}/jobs.json"]=jb(jobs)
+              for j in jobs["jobs"]:
+                  assert j["conclusion"] in ("success","skipped"),j["name"]
+                  if j["conclusion"]=="skipped":
+                      if rid in ids:skips+=1
+                      continue
+                  log=api("actions/jobs/"+str(j["id"])+"/logs",raw=True)
+                  assert log
+                  payload[f"{rid}/job-{j['id']}.log"]=log
+                  if rid in ids and (j["name"].startswith("hz-r02-scope") or j["name"].startswith("grow-r10-scope")):
+                      assert ("Verified exact HZ-R03 integration scope "+head).encode() in log
+                      scope+=1
+                  if rid==52183269140 and j["name"]=="rebuild":
+                      assert any(s["name"]=="Install Foundry" and s["conclusion"]=="skipped" for s in j["steps"])
+                      assert any("Restore exact HZ-R03" in s["name"] and s["conclusion"]=="success" for s in j["steps"])
+                      assert any("Rebuild/reference projection tests" in s["name"] and s["conclusion"]=="success" for s in j["steps"])
+                  if rid==52183269242 and j["name"]=="hz-r03-interface-receipt":
+                      assert any("Studio rights and publication state interface" in s["name"] and s["conclusion"]=="success" for s in j["steps"])
+          assert scope==16 and skips==186,(scope,skips)
+          payload["integration-summary.json"]=jb({"qualifiedSource":candidate,"integrationHead":head,"pr":1865,"scopeReceipts":scope,"skippedOriginalJobs":skips,"successfulPrWorkflows":len(ids),"creativeIndexerFixtureReuse":True,"resourceFunctionalJobsExecuted":0,"preflightRun":extra[0],"pushScopeRun":extra[1]})
+          payload["SHA256SUMS"]="".join(digest(v)+"  "+k+"\n" for k,v in sorted(payload.items())).encode()
+          blobs={k:api("git/blobs","POST",{"content":base64.b64encode(v).decode(),"encoding":"base64"})["sha"] for k,v in payload.items()}
+          parent=api("git/ref/heads/qualification-evidence")["object"]["sha"]
+          base=api("git/commits/"+parent)["tree"]["sha"]
+          tree=api("git/trees","POST",{"base_tree":base,"tree":[{"path":prefix+k,"mode":"100644","type":"blob","sha":s} for k,s in blobs.items()]})["sha"]
+          commit=api("git/commits","POST",{"message":"Retain exact HZ-R03 integration receipts "+head,"tree":tree,"parents":[parent]})["sha"]
+          current=tree
+          for component in ("qualification",candidate,"integration",head):
+              current=next(e["sha"] for e in api("git/trees/"+current)["tree"] if e["path"]==component and e["type"]=="tree")
+          def walk(tree,prefix=""):
+              for e in api("git/trees/"+tree)["tree"]:
+                  name=prefix+e["path"]
+                  if e["type"]=="tree":yield from walk(e["sha"],name+"/")
+                  elif e["type"]=="blob":yield name,e["sha"]
+          returned=dict(walk(current))
+          assert set(returned)==set(payload)
+          for k,s in returned.items():assert digest(base64.b64decode(api("git/blobs/"+s)["content"]))==digest(payload[k]),k
+          print("ARCHIVE_PARENT="+parent)
+          print("ARCHIVE_COMMIT="+commit)
+          print("INDEPENDENT_READBACK_FILES="+str(len(payload)))
+          print("SCOPE_RECEIPTS="+str(scope))
+          print("SKIPPED_ORIGINAL_JOBS="+str(skips))
+          PY

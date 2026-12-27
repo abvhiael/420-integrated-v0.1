@@ -11,7 +11,8 @@ import {once} from "node:events";
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const temp=mkdtempSync(join(tmpdir(),"grow-chrome-"));
 const validForMs=300000;
-let revoked=false, owner=true, submitted=null, historyQuery=null, failRead=false, forged=false;
+const reviewerOnly=process.env.GROW_R11_REVIEWER_ONLY==='1';
+let revoked=false, owner=!reviewerOnly, submitted=null, historyQuery=null, failRead=false, forged=false;
 const deferred=Object.fromEntries(['ai','compute','privateMedia','storage'].map(k=>[k,'DEFERRED_FAIL_CLOSED']));
 const facility='aaaaaaaa-3333-4333-8333-333333333333',zone='aaaaaaaa-4444-4444-8444-444444444444';
 const plantId=i=>'aaaaaaaa-6666-4666-8666-'+String(i).padStart(12,'0');
@@ -127,6 +128,7 @@ try{
  const nav=section=>evaluate('[...document.querySelectorAll("#workspace-nav button")].find(x=>x.textContent==='+JSON.stringify(section)+').click()');
  const click=text=>evaluate('[...document.querySelectorAll("#workspace button")].find(x=>x.textContent==='+JSON.stringify(text)+').click()');
  await ready();
+ if(!reviewerOnly){
  assert.equal(await evaluate('document.querySelector("#workspace-nav [aria-current=page]").textContent'),"advice");
  for(const [width,height,mobile] of [[390,844,true],[1280,800,false]]){
   await command("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile});await pause(200);
@@ -140,8 +142,12 @@ try{
  assert.ok(await evaluate('document.getElementById("grow-advice-submit-parentId")!==null'));
  assert.equal(await evaluate('document.querySelector("#workspace").textContent.includes("a queued reference is not a submitted provider job")'),true);
  owner=false;await command("Page.reload");await ready();
+ }
  assert.ok(await evaluate('document.querySelector(".workspace-provider-state").textContent.includes("deferred (fail closed)")'));
- assert.equal(await evaluate('document.querySelectorAll("form.workspace-action").length'),0);
+ // A reviewer may search existing recommendations but must have no mutation forms.
+ assert.deepEqual(await evaluate('[...document.querySelectorAll("form.workspace-action")].map(f=>f.querySelector("h3,h4").textContent)'),["Find recommendation by ID"]);
+ assert.equal(await evaluate('document.querySelectorAll("form.workspace-action h4").length'),0);
+ assert.equal(await evaluate('document.querySelectorAll("form.workspace-action input[name=recommendationId]").length'),1);
  forged=true;await command("Page.reload");
  await awaitValue(async()=>await evaluate('document.querySelector("#workspace-nav").childNodes.length===0&&!document.querySelector("#workspace").hasAttribute("aria-busy")&&document.querySelector("#workspace-status").textContent!=="Loading authorized records…"'));
  assert.equal(await evaluate('document.querySelectorAll(".workspace-card,input[type=file]").length'),0);

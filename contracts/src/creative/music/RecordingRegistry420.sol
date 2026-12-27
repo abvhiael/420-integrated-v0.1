@@ -12,23 +12,6 @@ interface IRecordingCreatorProfiles420 {
 
 interface IRecordingWorkRegistry420 {
     function statusOf(WorkId workId) external view returns (AssetStatus);
-    /// @notice Distribution checks the active recording, original entitlement and live source license.
-    function canDistribute(RecordingId recordingId, CreatorId actor, LicenseId distributionLicense) external view returns (bool) {
-        uint256 id = RecordingId.unwrap(recordingId);
-        Recording420 storage r = _requireRecording(id);
-        if (r.status != AssetStatus.ACTIVE || !creatorProfiles.isActive(actor) ||
-            !creatorProfiles.isActive(r.registrantProfileId) || works.statusOf(r.workId) != AssetStatus.ACTIVE ||
-            rightsRegistry == address(0) || authorizationRegistry == address(0)) return false;
-        bytes32 key = CreativeAssetKeys420.key(CreativeAssetType.RECORDING, id);
-        if (!IRecordingRights420(rightsRegistry).isFinalized(key)) return false;
-        if (_requiresAuthorization(r.recordingClass) && !IAuthorizationResolver420(authorizationRegistry).canCreateDerivative(
-            r.registrantProfileId, r.workId, r.parentRecordingId, r.recordingClass, activationLicense[id])) return false;
-        if (CreatorId.unwrap(actor) == CreatorId.unwrap(r.registrantProfileId) &&
-            IRecordingRights420(rightsRegistry).currentShare(key, CreatorId.unwrap(actor)) != 0 &&
-            LicenseId.unwrap(distributionLicense) == 0) return true;
-        return IAuthorizationResolver420(authorizationRegistry).canDistributeLicensed(actor, recordingId, distributionLicense);
-    }
-
     function registrantProfileOf(WorkId workId) external view returns (CreatorId);
 }
 
@@ -140,6 +123,23 @@ contract RecordingRegistry420 is CreativeEvents420 {
         recording_.status = AssetStatus.ACTIVE;
         recording_.updatedAt = uint64(block.timestamp);
         emit RecordingActivated(id, recording_.royaltyScheduleVersion, recording_.authorizationPolicyVersion);
+    }
+
+    /// @notice Distribution checks the active recording, original entitlement and live source license.
+    function canDistribute(RecordingId recordingId, CreatorId actor, LicenseId distributionLicense) external view returns (bool) {
+        uint256 id = RecordingId.unwrap(recordingId);
+        Recording420 storage r = _requireRecording(id);
+        if (r.status != AssetStatus.ACTIVE || !creatorProfiles.isActive(actor) ||
+            !creatorProfiles.isActive(r.registrantProfileId) || works.statusOf(r.workId) != AssetStatus.ACTIVE ||
+            rightsRegistry == address(0) || authorizationRegistry == address(0)) return false;
+        bytes32 key = CreativeAssetKeys420.key(CreativeAssetType.RECORDING, id);
+        if (!IRecordingRights420(rightsRegistry).isFinalized(key)) return false;
+        if (_requiresAuthorization(r.recordingClass) && !IAuthorizationResolver420(authorizationRegistry).canCreateDerivative(
+            r.registrantProfileId, r.workId, r.parentRecordingId, r.recordingClass, activationLicense[id])) return false;
+        if (CreatorId.unwrap(actor) == CreatorId.unwrap(r.registrantProfileId) &&
+            IRecordingRights420(rightsRegistry).currentShare(key, CreatorId.unwrap(actor)) != 0 &&
+            LicenseId.unwrap(distributionLicense) == 0) return true;
+        return IAuthorizationResolver420(authorizationRegistry).canDistributeLicensed(actor, recordingId, distributionLicense);
     }
 
     function registrantProfileOf(RecordingId recordingId) external view returns (CreatorId) {

@@ -1,10 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {buildGenerationProvenance420} from "../src/provenance.js";
 import {buildGenerationRequest420} from "../src/schema.js";
 import {createProductionSecurity420} from "../src/production-security.js";
 import {RegisterPublishCoordinator420} from "../src/register-publish.js";
-import {GenerationProvider420} from "../src/provider.js";
+import {DeterministicMockGenerationProvider420} from "../src/provider.js";
 const request={prompt:"a song",referenceAudio:{path:"AUTHORIZED_STORAGE_REF",storageRef:"storage:reference",authorizationRef:"consent:1",sourceRecordingId:"recording:1"}};
 test("reference purpose and source must be bound",()=>{
  assert.throws(()=>buildGenerationRequest420({...request,referenceAudio:{...request.referenceAudio,purpose:"TRAINING"}}),/training authorization/);
@@ -17,7 +16,7 @@ test("production reference requires actor, proof and a live canonical grant",asy
  assert.throws(()=>mgr.create(request),/actor-bound reference consent/);
  const job=mgr.create(request,{actor:"alice",rightsProof:"grant"});
  assert.throws(()=>mgr.create(request,{actor:"bob",rightsProof:"grant"}),/different material/);
- const provider=new GenerationProvider420();
+ const provider=new DeterministicMockGenerationProvider420();
  await mgr.quote(job.jobId,provider,{modelId:"mock:music",modelVersion:"1.0.0"});
  allowed=false;
  await assert.rejects(mgr.submit(job.jobId,provider),/reference consent/);

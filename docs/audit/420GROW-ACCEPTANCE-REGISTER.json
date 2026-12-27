@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–R10 closed; GROW-R11 proposed, not initiated",
+  "scope_authorization": "GROW-R01–R11 closed; GROW-R12 proposed, not initiated",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -1000,7 +1000,128 @@
     {
       "id": "GROW-R11",
       "title": "420AI, 420Compute and private media",
-      "status": "PROPOSED"
+      "status": "CLOSED",
+      "qualification_status": "PASS",
+      "qualified_sha": "0437a749a36a52de3d4af662e262a7ca3aadee57",
+      "qualification_run": 52047138930,
+      "qualification": {
+        "go_tests_and_subtests_passed": 49,
+        "go_failures": 0,
+        "go_skips": 0,
+        "postgresql": "PASS",
+        "provider_authentication": "PASS",
+        "runtime_permissions": "PASS",
+        "javascript_tests_passed": 16,
+        "static_build": "PASS",
+        "chromium_owner_mobile_desktop": "PASS",
+        "chromium_reviewer": "PASS_RETAINED_EXECUTION_RECEIPT",
+        "chromium_invalid_capability": "PASS",
+        "format": "PASS"
+      },
+      "evidence": {
+        "archives": [
+          {
+            "source": "3683251cc887fb520b8ec5e69d13fd6e26ab4fe0",
+            "run": 52045678539,
+            "archive": "8f90e1d744e209f5caeba655b320f44d2bf2c9e2",
+            "entries": 25,
+            "disposition": "Retained 49 passing Go tests/subtests; 15 passing JavaScript tests; formatting and obsolete public fixture initially failed."
+          },
+          {
+            "source": "c1864fa06312efbfef922814483090fd87d30b33",
+            "run": 52045818208,
+            "archive": "3a80eb08cfd4928b22483f0fe477d77b54ade8f5",
+            "entries": 10,
+            "disposition": "Corrected public fixture, static build and owner mobile/desktop Chromium passed; reviewer assertion initially failed."
+          },
+          {
+            "source": "9631e9411f42286ad1b47592783cb76731fe2321",
+            "run": 52047026889,
+            "archive": "2e0bd52ae7510fdbd697d0f387dc1777b4f4fc8c",
+            "entries": 8,
+            "disposition": "Reviewer assertions completed; reload polling failed subsequently; formatting passed; separate original execution receipt retained."
+          },
+          {
+            "source": "0437a749a36a52de3d4af662e262a7ca3aadee57",
+            "run": 52047138930,
+            "archive": "473e9554f62e3ee8218d97ed63f6b06dc85ddfd2",
+            "entries": 7,
+            "disposition": "Outstanding invalid-capability rejection passed; no repeated successful qualification."
+          }
+        ],
+        "manifest_entries_expected": 50,
+        "independent_verification": "PASS",
+        "reviewer_receipt": "799641954809160c1c13c1a573b75f967e920670",
+        "manifest_entries_verified": 51,
+        "qualification_manifest_entries_verified": 50,
+        "pr_manifest_entries_verified": 1,
+        "pr_archive_commit": "12340e7c4b53dfd63b4eee6431eecbe2327fcbcb",
+        "pr_archive_path": "qualification/294d3f64842265a67d4385c7a865f124e3db8737/grow-r11-pr-closeout",
+        "pr_scope_receipts_verified": 8,
+        "pr_receipts_sha256": "a30964d08b5c2fc4e55285b3288199876f4a9a1593166900cd7ef0d47b841a0b",
+        "reviewer_receipt_sha256": "0bb823b04f5b4a233310b1b4a751158cfc004beccd806afffcc41ff427caf96c"
+      },
+      "external_features": "DEFERRED_FAIL_CLOSED",
+      "integration": "MERGED_AND_CLOSED",
+      "release": "NO_GO",
+      "closed_on": "2026-12-26",
+      "pull_request": 1850,
+      "merge_sha": "7aae349ef003c24080db190f15f89099d62a8a7c",
+      "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_GROW_R16_AND_PROVIDER_ACTIVATION_REQUIRED",
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-26",
+        "pull_request": 1850,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1850",
+        "merge_sha": "7aae349ef003c24080db190f15f89099d62a8a7c",
+        "merged_at": "2026-12-27T03:03:44Z",
+        "exact_pr_head": "294d3f64842265a67d4385c7a865f124e3db8737",
+        "qualification_base": "625ff65fa9aa12d47556e04723e20519cfd9a2d9",
+        "integration_base": "3bdfe581527170906e9034ef0937d206e60d1d97",
+        "qualified_source": "0437a749a36a52de3d4af662e262a7ca3aadee57",
+        "qualification_run": 52047138930,
+        "merge_pr_path_inventory_matches_exactly": true,
+        "concurrent_reconciliation": {
+          "paths": 137,
+          "overlapping_pr_paths": 0,
+          "concurrent_paths_preserved": 137
+        },
+        "ci": {
+          "exact_pr_changed_paths": 35,
+          "scope_jobs_passed": 8,
+          "existing_jobs_skipped": 139,
+          "successful_application_suites_repeated": 0,
+          "manual_dispatches": 0,
+          "pr_runs": [
+            52047891322,
+            52047891333,
+            52047891351,
+            52047891313,
+            52047891196,
+            52047891258,
+            52047891126,
+            52047891069
+          ],
+          "prior_attempt": "Scope verifier rejected the harmless exact dependency-download line in vet output; Indexer content scope also triggered through docs-qualify workflow path. Indexer scope and runtime jobs on the superseded run were cancelled; Indexer and Explorer gates added. Final 8 scope-only checks passed."
+        },
+        "merge_requirements": {
+          "mergeable": true,
+          "combined_status_contexts": 0,
+          "all_applicable_actions_scope_runs_passed": true,
+          "github_merge_succeeded": true
+        },
+        "evidence": {
+          "qualification_manifest_entries_verified": 50,
+          "pr_manifest_entries_verified": 1,
+          "total_manifest_entries_verified": 51,
+          "pr_scope_receipts_verified": 8,
+          "pr_archive_commit": "12340e7c4b53dfd63b4eee6431eecbe2327fcbcb",
+          "pr_archive_path": "qualification/294d3f64842265a67d4385c7a865f124e3db8737/grow-r11-pr-closeout",
+          "pr_receipts_sha256": "a30964d08b5c2fc4e55285b3288199876f4a9a1593166900cd7ef0d47b841a0b",
+          "reviewer_receipt_sha256": "0bb823b04f5b4a233310b1b4a751158cfc004beccd806afffcc41ff427caf96c"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R12",
@@ -1157,7 +1278,9 @@
       "remediation": [
         "GROW-R11"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "local_disposition": "CLOSED_QUALIFIED_MERGED",
+      "remaining": "Live canonical AI/Compute and private Media/Storage ingress, identity, encryption, privacy and retention acceptance not provisioned; R16 and applicable provider activation acceptance required."
     },
     {
       "id": "GROW-AUD-012",

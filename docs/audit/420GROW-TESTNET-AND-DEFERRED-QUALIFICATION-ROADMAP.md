@@ -45,3 +45,8 @@ The [local GROW-R07 qualification](420GROW-R07-OBSERVATION.md) is CLOSED. The [s
 [Local GROW-R09](420GROW-R09-DASHBOARD.md) is CLOSED. Commercial fixture and three viewport qualification do not certify production capacity, external delivery, live providers or deployment. R15 and R16 retain their respective reliability/capacity and live acceptance gates. Release NO_GO.
 
 [Local GROW-R10](420GROW-R10-DISCOVERY.md) CLOSED. The additive public source route requires configured live approved 420Location publisher endpoint or same-origin public proxy, TLS, deployment, and live policy/source acceptance under R16. Local fixture qualification is not live publication or verification; GROW-AUD-007 remains open solely for this external acceptance. Release NO_GO.
+
+
+## R11 provider and private-media activation
+
+[GROW-R11](420GROW-R11-PROVIDER-BOUNDARIES.md) local qualification passed and integration merged (PR #1850); GROW-R11 closed. Future external activation requires canonical approved request, encrypted input/result receipt, Compute assignment and settlement proof; authorized Media/Storage ingress, metadata re-encoding and stripping, scoped private access, retention/deletion and fresh affirmative consent. No provider/Storage traffic, image upload or autonomous operation is authorized. R16 and applicable activation acceptance remain outstanding; release NO_GO.

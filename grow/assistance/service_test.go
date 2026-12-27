@@ -11,6 +11,8 @@ import (
 
 type verifiedProvider struct{}
 
+func (verifiedProvider) Authenticate(context.Context) error { return nil }
+
 func (verifiedProvider) Verify(_ context.Context, output Recommendation) error {
 	if output.Provider != "internal" {
 		return ErrDenied

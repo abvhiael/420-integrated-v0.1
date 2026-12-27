@@ -100,3 +100,6 @@ GROW-AUD-010 local reconciliation closed by [GROW-R08](420GROW-R08-INVENTORY.md)
 GROW-AUD-008 local service/API/UI coverage CLOSED by [GROW-R09](420GROW-R09-DASHBOARD.md), PR #1845, after R05 and R06. GROW-AUD-014 remains OPEN: R09 pagination and representative commercial-scale qualification completed; R15 reliability, concurrency, recovery and remaining capacity acceptance outstanding. No live production-scale claim.
 
 GROW-AUD-007 local pagination, Registry-reference provenance, canonical visibility, removal, malformed response and outage behavior qualified and merged in [GROW-R10](420GROW-R10-DISCOVERY.md), PR #1847. The live-source component remains OPEN under R16; no live deployment or source claim.
+
+
+GROW-AUD-011: [GROW-R11](420GROW-R11-PROVIDER-BOUNDARIES.md) local qualification passed and PR #1850 merged; GROW-R11 closed. Canonical live AI/Compute and private Media/Storage activation remain unprovisioned and fail closed. The finding remains OPEN for live authorization/privacy acceptance; no release authorization.

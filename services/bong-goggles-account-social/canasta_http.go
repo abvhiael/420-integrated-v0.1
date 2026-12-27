@@ -1,6 +1,6 @@
 package social
 
-import("context";"net/http";"strings")
+import("bytes";"context";"encoding/json";"net/http";"strings")
 
 // Invoked only after the established same-origin 420ID session and CSRF checks.
 func(h *Handler)canastaHTTP(ctx context.Context,w http.ResponseWriter,r *http.Request,viewer string){
@@ -20,6 +20,23 @@ func(h *Handler)canastaHTTP(ctx context.Context,w http.ResponseWriter,r *http.Re
  if len(p)<1||!uuid.MatchString(p[0]){deny(w,404);return}
  if len(p)==1&&r.Method=="GET"{v,e:=s.Get(ctx,viewer,p[0]);if e!=nil{classicRoomError(w,e);return};writeJSON(w,200,map[string]any{"match":v});return}
  if len(p)==2&&p[1]=="rematch"&&r.Method=="POST"{var a struct{RequestID string `json:"requestId"`};if strictJSON(r,&a)!=nil{deny(w,400);return};v,e:=s.Rematch(ctx,viewer,p[0],a.RequestID);if e!=nil{classicRoomError(w,e);return};writeJSON(w,201,map[string]any{"room":v});return}
- if len(p)==2&&p[1]=="action"&&r.Method=="POST"{var a CanastaAction;if strictJSON(r,&a)!=nil{deny(w,400);return};v,e:=s.Act(ctx,viewer,p[0],a);if e!=nil{classicRoomError(w,e);return};writeJSON(w,200,map[string]any{"match":v});return}
+ if len(p)==2&&p[1]=="action"&&r.Method=="POST"{a,e:=decodeCanastaAction(r);if e!=nil{deny(w,400);return};v,e:=s.Act(ctx,viewer,p[0],a);if e!=nil{classicRoomError(w,e);return};writeJSON(w,200,map[string]any{"match":v});return}
  deny(w,404)
+}
+
+// The generic strict decoder rejects duplicate and unknown struct fields, but
+// Go's struct decoder also accepts case-insensitive aliases. Canasta commands
+// have one canonical wire envelope: bind exactly these three non-null fields.
+func decodeCanastaAction(r *http.Request)(CanastaAction,error){
+ var a CanastaAction
+ var fields map[string]json.RawMessage
+ if strictJSON(r,&fields)!=nil||len(fields)!=3{return a,ErrInvalid}
+ for _,k:=range []string{"requestId","expectedRevision","command"}{
+  v,ok:=fields[k];if !ok||bytes.Equal(bytes.TrimSpace(v),[]byte("null")){return a,ErrInvalid}
+ }
+ if json.Unmarshal(fields["requestId"],&a.RequestID)!=nil||json.Unmarshal(fields["expectedRevision"],&a.ExpectedRevision)!=nil{return a,ErrInvalid}
+ a.Command=fields["command"]
+ if !validCanastaAction(a){return a,ErrInvalid}
+ if _,e:=canastaCommand(a.Command);e!=nil{return a,e}
+ return a,nil
 }

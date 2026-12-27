@@ -1,0 +1,1873 @@
+{
+  "retained": {
+    "2": 1000,
+    "3": 1000,
+    "4": 1000
+  },
+  "added": {
+    "2": 2000,
+    "3": 2000,
+    "4": 3000
+  },
+  "total": {
+    "2": 3000,
+    "3": 3000,
+    "4": 4000
+  },
+  "uniqueSeeds": 10000,
+  "commands": {
+    "retained": 1226157,
+    "added": 2909205
+  },
+  "coverage": {
+    "opening15": 54,
+    "opening50": 33827,
+    "opening90": 22929,
+    "opening120": 29474,
+    "concealedOpeningWaiver": 18,
+    "naturalCanasta": 28878,
+    "mixedCanasta": 133065,
+    "redBonus": 96494,
+    "redPenalty": 5618,
+    "allRedBonus": 1917,
+    "allRedPenalty": 148,
+    "ordinaryOut": 40478,
+    "concealedOut": 28,
+    "stockExhaustion": 879,
+    "stockEmptyCapture": 219,
+    "stockLastCardDraw": 391,
+    "stockRedOnlyExhaustion": 16,
+    "threePlayerCapturePartnership": 13852,
+    "threePlayerOutPartnership": 200,
+    "threePlayerUnformedStock": 309,
+    "terminalScoring": 7000,
+    "pileUnopened": 233337,
+    "pileFrozenWild": 147159,
+    "pileFrozenRed": 19524,
+    "pileBlockedBlack": 392570,
+    "pileBlockedWild": 15130,
+    "pileUnfrozen": 523407,
+    "pileSingleCardRestriction": 18175,
+    "captureFrozenPair": 22287,
+    "captureUnfrozenPair": 59837,
+    "captureNaturalWild": 7617,
+    "captureExisting": 160872,
+    "captureRedThree": 1518,
+    "captureWildPile": 7548
+  },
+  "byProfile": {
+    "2": {
+      "opening15": 0,
+      "opening50": 6843,
+      "opening90": 4211,
+      "opening120": 4338,
+      "concealedOpeningWaiver": 0,
+      "naturalCanasta": 8960,
+      "mixedCanasta": 22653,
+      "redBonus": 12925,
+      "redPenalty": 1,
+      "allRedBonus": 622,
+      "allRedPenalty": 0,
+      "ordinaryOut": 7372,
+      "concealedOut": 0,
+      "stockExhaustion": 325,
+      "stockEmptyCapture": 170,
+      "stockLastCardDraw": 286,
+      "stockRedOnlyExhaustion": 2,
+      "threePlayerCapturePartnership": 0,
+      "threePlayerOutPartnership": 0,
+      "threePlayerUnformedStock": 0,
+      "terminalScoring": 2000,
+      "pileUnopened": 21153,
+      "pileFrozenWild": 13689,
+      "pileFrozenRed": 3216,
+      "pileBlockedBlack": 120574,
+      "pileBlockedWild": 694,
+      "pileUnfrozen": 141636,
+      "pileSingleCardRestriction": 6552,
+      "captureFrozenPair": 3999,
+      "captureUnfrozenPair": 14853,
+      "captureNaturalWild": 564,
+      "captureExisting": 69479,
+      "captureRedThree": 300,
+      "captureWildPile": 919
+    },
+    "3": {
+      "opening15": 11,
+      "opening50": 11910,
+      "opening90": 7707,
+      "opening120": 16116,
+      "concealedOpeningWaiver": 1,
+      "naturalCanasta": 9054,
+      "mixedCanasta": 49346,
+      "redBonus": 28017,
+      "redPenalty": 23,
+      "allRedBonus": 203,
+      "allRedPenalty": 0,
+      "ordinaryOut": 13957,
+      "concealedOut": 4,
+      "stockExhaustion": 400,
+      "stockEmptyCapture": 48,
+      "stockLastCardDraw": 105,
+      "stockRedOnlyExhaustion": 7,
+      "threePlayerCapturePartnership": 13852,
+      "threePlayerOutPartnership": 200,
+      "threePlayerUnformedStock": 309,
+      "terminalScoring": 2000,
+      "pileUnopened": 69137,
+      "pileFrozenWild": 28225,
+      "pileFrozenRed": 6876,
+      "pileBlockedBlack": 100372,
+      "pileBlockedWild": 1631,
+      "pileUnfrozen": 134693,
+      "pileSingleCardRestriction": 2749,
+      "captureFrozenPair": 7951,
+      "captureUnfrozenPair": 18822,
+      "captureNaturalWild": 1473,
+      "captureExisting": 26270,
+      "captureRedThree": 559,
+      "captureWildPile": 2134
+    },
+    "4": {
+      "opening15": 43,
+      "opening50": 15074,
+      "opening90": 11011,
+      "opening120": 9020,
+      "concealedOpeningWaiver": 17,
+      "naturalCanasta": 10864,
+      "mixedCanasta": 61066,
+      "redBonus": 55552,
+      "redPenalty": 5594,
+      "allRedBonus": 1092,
+      "allRedPenalty": 148,
+      "ordinaryOut": 19149,
+      "concealedOut": 24,
+      "stockExhaustion": 154,
+      "stockEmptyCapture": 1,
+      "stockLastCardDraw": 0,
+      "stockRedOnlyExhaustion": 7,
+      "threePlayerCapturePartnership": 0,
+      "threePlayerOutPartnership": 0,
+      "threePlayerUnformedStock": 0,
+      "terminalScoring": 3000,
+      "pileUnopened": 143047,
+      "pileFrozenWild": 105245,
+      "pileFrozenRed": 9432,
+      "pileBlockedBlack": 171624,
+      "pileBlockedWild": 12805,
+      "pileUnfrozen": 247078,
+      "pileSingleCardRestriction": 8874,
+      "captureFrozenPair": 10337,
+      "captureUnfrozenPair": 26162,
+      "captureNaturalWild": 5580,
+      "captureExisting": 65123,
+      "captureRedThree": 659,
+      "captureWildPile": 4495
+    }
+  },
+  "requiredUnobserved": [],
+  "retainedParity": {
+    "vectors": 51,
+    "transitions": 204,
+    "accepted": 172,
+    "rejected": 32,
+    "projections": 830,
+    "completeMatches": 3,
+    "exact": true,
+    "jsSha256": "f88de70665a473d8d180098596a997beee43b60a034f9c58f708050a127d8661",
+    "goSha256": "f88de70665a473d8d180098596a997beee43b60a034f9c58f708050a127d8661"
+  },
+  "retainedReplay": {
+    "retained": {
+      "2": 1000,
+      "3": 1000,
+      "4": 999
+    },
+    "uniqueSeeds": 3000,
+    "commands": 1225906,
+    "blockedOriginalDeadlock": 1,
+    "unchangedTerminalHashes": 2999,
+    "mode": "authoritative journal replay; no repeated AI decisions"
+  },
+  "canonicalVectorCoverage": {
+    "canasta-vectors.json": [
+      {
+        "name": "extend-clean-to-mixed",
+        "expect": [
+          {
+            "ok": true,
+            "handCount": 2,
+            "meldCount": 1,
+            "canasta": "mixed"
+          },
+          {
+            "ok": false,
+            "error": "go-out"
+          }
+        ]
+      }
+    ],
+    "deck-vectors.json": [
+      {
+        "name": "ordered-deck-2",
+        "expect": []
+      },
+      {
+        "name": "ordered-deck-3",
+        "expect": []
+      },
+      {
+        "name": "ordered-deck-4",
+        "expect": []
+      }
+    ],
+    "discard-pile-vectors.json": [
+      {
+        "name": "frozen-natural-pair-capture",
+        "expect": [
+          {
+            "ok": false,
+            "error": "frozen-pair"
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 2,
+            "redCount": 1,
+            "discardCount": 0
+          }
+        ]
+      },
+      {
+        "name": "unfrozen-existing-capture",
+        "expect": [
+          {
+            "ok": true,
+            "handCount": 3,
+            "discardCount": 0,
+            "meldCount": 1
+          }
+        ]
+      },
+      {
+        "name": "blocked-wild",
+        "expect": [
+          {
+            "ok": false,
+            "error": "action"
+          }
+        ]
+      },
+      {
+        "name": "blocked-black-three",
+        "expect": [
+          {
+            "ok": false,
+            "error": "action"
+          }
+        ]
+      },
+      {
+        "name": "single-card-restriction",
+        "expect": [
+          {
+            "ok": false,
+            "error": "action"
+          }
+        ]
+      },
+      {
+        "name": "black-three-covered-unfrozen",
+        "expect": [
+          {
+            "ok": true,
+            "handCount": 3,
+            "discardCount": 0
+          }
+        ]
+      },
+      {
+        "name": "buried-wild-preserves-freeze",
+        "expect": [
+          {
+            "ok": false,
+            "error": "action"
+          }
+        ]
+      },
+      {
+        "name": "buried-cards-cannot-fund-opening",
+        "expect": [
+          {
+            "ok": false,
+            "error": "action"
+          }
+        ]
+      },
+      {
+        "name": "capture-must-not-strand-one-card",
+        "expect": [
+          {
+            "ok": false,
+            "error": "no-legal-exit",
+            "phase": "draw",
+            "handCount": 4,
+            "discardCount": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 2,
+            "redCount": 1,
+            "discardCount": 0
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "turn": 1,
+            "handCount": 1
+          }
+        ]
+      },
+      {
+        "name": "capture-one-card-can-complete-canasta",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 1,
+            "redCount": 1,
+            "discardCount": 0
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "handCount": 0,
+            "canasta": "clean",
+            "out": 0
+          }
+        ]
+      }
+    ],
+    "going-out-vectors.json": [
+      {
+        "name": "concealed-stock-opening-waiver",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "delta": 735
+          }
+        ]
+      },
+      {
+        "name": "partner-refusal",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "permission"
+          },
+          {
+            "ok": false,
+            "error": "action"
+          },
+          {
+            "ok": true,
+            "phase": "meld"
+          },
+          {
+            "ok": false,
+            "error": "action"
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "turn": 1
+          }
+        ]
+      },
+      {
+        "name": "partner-acceptance",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "permission"
+          },
+          {
+            "ok": true,
+            "phase": "meld"
+          },
+          {
+            "ok": false,
+            "error": "action"
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0
+          }
+        ]
+      },
+      {
+        "name": "two-player-requires-two-canastas",
+        "expect": [
+          {
+            "ok": false,
+            "error": "go-out"
+          }
+        ]
+      },
+      {
+        "name": "concealed-capture-cannot-waive",
+        "expect": [
+          {
+            "ok": false,
+            "error": "opening-minimum"
+          }
+        ]
+      }
+    ],
+    "match-lifecycle-vectors.json": [
+      {
+        "name": "complete-2",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "match",
+            "out": 0,
+            "winners": [
+              0
+            ]
+          },
+          {
+            "ok": false,
+            "error": "action"
+          }
+        ]
+      },
+      {
+        "name": "complete-3",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "match",
+            "out": 0,
+            "winners": [
+              0
+            ]
+          },
+          {
+            "ok": false,
+            "error": "action"
+          }
+        ]
+      },
+      {
+        "name": "complete-4",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "match",
+            "out": 0,
+            "winners": [
+              0,
+              2
+            ]
+          },
+          {
+            "ok": false,
+            "error": "action"
+          }
+        ]
+      },
+      {
+        "name": "next-hand-rotation",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "hand"
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 2,
+            "dealer": 0,
+            "turn": 1
+          }
+        ]
+      },
+      {
+        "name": "complete-from-zero-2",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 17
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              1440,
+              -130
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 2,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 17
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              1310,
+              1310
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 3,
+            "dealer": 1,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 17
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              2750,
+              1180
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 4,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 17
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              2620,
+              2620
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 5,
+            "dealer": 1,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 17
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              4060,
+              2490
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 6,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 17
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              3930,
+              3930
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 7,
+            "dealer": 1,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 17
+          },
+          {
+            "ok": true,
+            "phase": "match",
+            "out": 0,
+            "scores": [
+              5370,
+              3800
+            ],
+            "winners": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "complete-from-zero-3",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              1410,
+              -230,
+              -230
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 2,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              1180,
+              1180,
+              -460
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 3,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              950,
+              950,
+              950
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 4,
+            "dealer": 2,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              2360,
+              720,
+              720
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 5,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              2130,
+              2130,
+              490
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 6,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              1900,
+              1900,
+              1900
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 7,
+            "dealer": 2,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              3310,
+              1670,
+              1670
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 8,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              3080,
+              3080,
+              1440
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 9,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              2850,
+              2850,
+              2850
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 10,
+            "dealer": 2,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              4260,
+              2620,
+              2620
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 11,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              4030,
+              4030,
+              2390
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 12,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              3800,
+              3800,
+              3800
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 13,
+            "dealer": 2,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              5210,
+              3570,
+              3570
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 14,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              4980,
+              4980,
+              3340
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 15,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              4750,
+              4750,
+              4750
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 16,
+            "dealer": 2,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              6160,
+              4520,
+              4520
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 17,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              5930,
+              5930,
+              4290
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 18,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              5700,
+              5700,
+              5700
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 19,
+            "dealer": 2,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              7110,
+              5470,
+              5470
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 20,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              6880,
+              6880,
+              5240
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 21,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              6650,
+              6650,
+              6650
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 22,
+            "dealer": 2,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 15
+          },
+          {
+            "ok": true,
+            "phase": "match",
+            "out": 0,
+            "scores": [
+              8060,
+              6420,
+              6420
+            ],
+            "winners": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "name": "complete-from-zero-4",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              755,
+              -200,
+              755,
+              -200
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 2,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              555,
+              555,
+              555,
+              555
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 3,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              1300,
+              365,
+              1300,
+              365
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 4,
+            "dealer": 2,
+            "turn": 3
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 3,
+            "scores": [
+              1100,
+              1120,
+              1100,
+              1120
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 5,
+            "dealer": 3,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              1855,
+              920,
+              1855,
+              920
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 6,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              1655,
+              1675,
+              1655,
+              1675
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 7,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              2400,
+              1485,
+              2400,
+              1485
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 8,
+            "dealer": 2,
+            "turn": 3
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 3,
+            "scores": [
+              2200,
+              2240,
+              2200,
+              2240
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 9,
+            "dealer": 3,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              2955,
+              2040,
+              2955,
+              2040
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 10,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              2755,
+              2795,
+              2755,
+              2795
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 11,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              3500,
+              2605,
+              3500,
+              2605
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 12,
+            "dealer": 2,
+            "turn": 3
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 3,
+            "scores": [
+              3300,
+              3360,
+              3300,
+              3360
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 13,
+            "dealer": 3,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "scores": [
+              4055,
+              3160,
+              4055,
+              3160
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 14,
+            "dealer": 0,
+            "turn": 1
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 1,
+            "scores": [
+              3855,
+              3915,
+              3855,
+              3915
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 15,
+            "dealer": 1,
+            "turn": 2
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 2,
+            "scores": [
+              4600,
+              3725,
+              4600,
+              3725
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 16,
+            "dealer": 2,
+            "turn": 3
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 3,
+            "scores": [
+              4400,
+              4480,
+              4400,
+              4480
+            ],
+            "winners": []
+          },
+          {
+            "ok": true,
+            "phase": "draw",
+            "hand": 17,
+            "dealer": 3,
+            "turn": 0
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 12
+          },
+          {
+            "ok": true,
+            "phase": "match",
+            "out": 0,
+            "scores": [
+              5155,
+              4280,
+              5155,
+              4280
+            ],
+            "winners": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "name": "joint-winners-terminal-tie",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "match",
+            "scores": [
+              5000,
+              5000
+            ],
+            "winners": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "meld-vectors.json": [
+      {
+        "name": "all-ranks-valid",
+        "expect": [
+          {
+            "ok": true,
+            "meldCount": 11,
+            "handCount": 2
+          }
+        ]
+      },
+      {
+        "name": "illegal-melds",
+        "expect": [
+          {
+            "ok": false,
+            "error": "ownership"
+          },
+          {
+            "ok": false,
+            "error": "invalid-meld"
+          },
+          {
+            "ok": false,
+            "error": "black-three"
+          },
+          {
+            "ok": false,
+            "error": "invalid-meld"
+          },
+          {
+            "ok": false,
+            "error": "action"
+          },
+          {
+            "ok": false,
+            "error": "command-version-seat"
+          }
+        ]
+      }
+    ],
+    "opening-meld-vectors.json": [
+      {
+        "name": "atomic-50-opening",
+        "expect": [
+          {
+            "ok": false,
+            "error": "opening-minimum"
+          },
+          {
+            "ok": false,
+            "error": "opening-minimum"
+          }
+        ]
+      },
+      {
+        "name": "multiple-meld-opening",
+        "expect": [
+          {
+            "ok": true,
+            "handCount": 2,
+            "meldCount": 2
+          }
+        ]
+      },
+      {
+        "name": "threshold--5",
+        "expect": [
+          {
+            "ok": true,
+            "handCount": 8
+          }
+        ]
+      },
+      {
+        "name": "threshold-0",
+        "expect": [
+          {
+            "ok": false,
+            "error": "opening-minimum"
+          }
+        ]
+      },
+      {
+        "name": "threshold-1495",
+        "expect": [
+          {
+            "ok": false,
+            "error": "opening-minimum"
+          }
+        ]
+      },
+      {
+        "name": "threshold-1500",
+        "expect": [
+          {
+            "ok": false,
+            "error": "opening-minimum"
+          }
+        ]
+      },
+      {
+        "name": "threshold-2995",
+        "expect": [
+          {
+            "ok": false,
+            "error": "opening-minimum"
+          }
+        ]
+      },
+      {
+        "name": "threshold-3000",
+        "expect": [
+          {
+            "ok": false,
+            "error": "opening-minimum"
+          }
+        ]
+      },
+      {
+        "name": "opening-90-exact",
+        "expect": [
+          {
+            "ok": true,
+            "handCount": 2
+          }
+        ]
+      },
+      {
+        "name": "opening-120-exact",
+        "expect": [
+          {
+            "ok": false,
+            "error": "opening-minimum"
+          },
+          {
+            "ok": true,
+            "handCount": 2
+          }
+        ]
+      }
+    ],
+    "scoring-vectors.json": [
+      {
+        "name": "four-red-three-bonus",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "hand",
+            "delta": 1460
+          }
+        ]
+      },
+      {
+        "name": "unopened-red-three-penalty",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "hand",
+            "delta": -810
+          }
+        ]
+      }
+    ],
+    "special-card-vectors.json": [
+      {
+        "name": "red-three-replacement",
+        "expect": [
+          {
+            "ok": true,
+            "handCount": 4,
+            "redCount": 2,
+            "phase": "meld"
+          }
+        ]
+      },
+      {
+        "name": "black-threes-exit",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": 0,
+            "delta": 685
+          }
+        ]
+      }
+    ],
+    "stock-exhaustion-vectors.json": [
+      {
+        "name": "mandatory-unfrozen-capture",
+        "expect": [
+          {
+            "ok": false,
+            "error": "action"
+          },
+          {
+            "ok": true,
+            "phase": "meld",
+            "discardCount": 0
+          }
+        ]
+      },
+      {
+        "name": "one-card-two-draw",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "meld",
+            "handCount": 3,
+            "stockCount": 0
+          }
+        ]
+      },
+      {
+        "name": "last-red-three",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "hand",
+            "redCount": 1,
+            "delta": -110
+          }
+        ]
+      },
+      {
+        "name": "optional-capture-declined",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "hand",
+            "out": -1,
+            "delta": -90
+          }
+        ]
+      }
+    ],
+    "three-player-vectors.json": [
+      {
+        "name": "first-capture-forms-partners",
+        "expect": [
+          {
+            "ok": true,
+            "solo": 0,
+            "phase": "meld",
+            "partnerMeldSize": 6
+          }
+        ]
+      },
+      {
+        "name": "stock-end-before-partnership",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "hand",
+            "solo": -1,
+            "delta": -10
+          }
+        ]
+      },
+      {
+        "name": "partnership-wild-cap-collision",
+        "expect": [
+          {
+            "ok": false,
+            "error": "action"
+          }
+        ]
+      },
+      {
+        "name": "individual-red-three-settlement",
+        "expect": [
+          {
+            "ok": true,
+            "phase": "hand",
+            "scores": [
+              10,
+              190,
+              90
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "interpretation": "Counters describe only new actual transitions and observed pile conditions. Rare/rejection conditions are separately evidenced by unchanged CA-04 canonical vectors and parity; no retained AI decisions rerun."
+}

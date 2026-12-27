@@ -48,6 +48,12 @@ export function endpoint(config,pageOrigin){
   return url.origin;
  }catch{return null;}
 }
+export const EXTERNAL_DEFERRED="DEFERRED_FAIL_CLOSED";
+export function validateExternalFeatures(value){
+ const keys=["ai","compute","privateMedia","storage"];
+ if(value!==undefined&&(!value||typeof value!=="object"||Array.isArray(value)||Object.keys(value).length!==keys.length||!keys.every(k=>value[k]===EXTERNAL_DEFERRED)))throw Error("Unqualified external capability");
+ return Object.freeze(Object.fromEntries(keys.map(k=>[k,EXTERNAL_DEFERRED])));
+}
 export function validateSession(session){
  if(!session||session.version!=="grow-private-v1"||session.authenticated!==true||
  typeof session.tenantId!=="string"||!session.tenantId||
@@ -61,7 +67,7 @@ export function validateSession(session){
  (session.role!==undefined&&session.role!==""&&!ROLES.includes(session.role))||
  (session.facilityId!==undefined&&session.facilityId!==""&&!UUID.test(session.facilityId))||
  (session.zoneId!==undefined&&session.zoneId!==""&&(!UUID.test(session.zoneId)||!UUID.test(session.facilityId))))throw Error("Session unavailable");
- return Object.freeze({tenantId:session.tenantId,subjectId:session.subjectId,sections:[...session.sections],actions:[...session.actions],csrf:session.csrf,expiresAt:session.expiresAt,role:session.role||"",facilityId:session.facilityId||"",zoneId:session.zoneId||""});
+ return Object.freeze({tenantId:session.tenantId,subjectId:session.subjectId,sections:[...session.sections],actions:[...session.actions],csrf:session.csrf,expiresAt:session.expiresAt,role:session.role||"",facilityId:session.facilityId||"",zoneId:session.zoneId||"",externalFeatures:validateExternalFeatures(session.externalFeatures)});
 }
 export function validatePage(payload,section,session){
  if(!session?.sections.includes(section)||!payload||payload.version!=="grow-private-v1"||
@@ -176,11 +182,14 @@ export function boot(doc=globalThis.document,win=globalThis.window){
  function forms(section){
   if(!api)return;
   const allowed=api.session.actions.filter(v=>v.startsWith(section+"."));
+  if(section==="advice"){
+   const notice=doc.createElement("p");notice.className="workspace-provider-state";notice.setAttribute("role","status");notice.textContent="External 420AI, 420Compute, private photographic processing and Storage: deferred (fail closed). No data or photos are sent. Local consent, queued references and human review remain available according to your role.";root.append(notice);
+  }
   if(!allowed.length)return;
   const group=doc.createElement("section");group.className="workspace-forms";
   const title=doc.createElement("h3");title.textContent="Authorized workflows";group.append(title);
   if(section==="advice"||section==="notifications"){
-   const help=doc.createElement("p");help.textContent=section==="advice"?"Grant explicit consent for a scoped plant or observation reference. Submit a local request with that consent ID; withdrawal cancels queued jobs. No live AI provider or media upload is configured by this action. Review suggestions as advice only.":"Choose opt-in or opt-out for your own facility/zone. Queue only an existing authorized harvest, equipment or AI review reference. Accepted outbox state is not proof of delivery.";group.append(help);
+   const help=doc.createElement("p");help.textContent=section==="advice"?"Grant explicit consent for a scoped plant or observation reference. Submit a local request with that consent ID; withdrawal cancels queued jobs. External dispatch is disabled; a queued reference is not a submitted provider job. Review suggestions as advice only.":"Choose opt-in or opt-out for your own facility/zone. Queue only an existing authorized harvest, equipment or AI review reference. Accepted outbox state is not proof of delivery.";group.append(help);
   }
   if(section==="harvests"||section==="inventory"){
    const help=doc.createElement("p");help.textContent=section==="harvests"?"Record observed dry weight from a harvested plant; an origin inventory lot is created atomically. Plans and forecasts are estimates, never stock. Reports are internal and unverified.":"Use exact lot and scope IDs. Harvest stock cannot be manually created or mixed with other origins. A positive harvest correction requires the original adjustment-out event ID (parent ID). Paired transfers are for compatible non-harvest lots. Exports are complete for the selected interval; if the limit is exceeded, choose a narrower UTC date range.";group.append(help);
@@ -234,7 +243,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
     event.preventDefault();
     if(action==="administration.revoke"&&!win.confirm("Permanently revoke this membership? This cannot be reversed."))return;
     if(action==="environment.revoke"&&!win.confirm("Permanently revoke this sensor registration? This cannot be reversed."))return;
-    if(action==="advice.consent"&&!win.confirm("Grant consent for minimal cultivation-advice data in this zone?"))return;
+    if(action==="advice.consent"&&!win.confirm("Record local consent for minimal cultivation-advice data in this zone? External transmission is disabled."))return;
     if(action==="advice.withdraw"&&!win.confirm("Withdraw consent and revoke pending advice requests?"))return;
     button.disabled=true;
     try{

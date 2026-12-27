@@ -1,0 +1,98 @@
+{
+  "players": 3,
+  "shard": 0,
+  "requested": 500,
+  "completed": 500,
+  "commands": 198059,
+  "hands": 3565,
+  "illegalActions": 0,
+  "privateViolations": 0,
+  "deadlocks": 0,
+  "failures": 0,
+  "fallbacks": 0,
+  "rejectedProposals": 2399,
+  "maxEvaluated": 42,
+  "maxDecisionMs": 16.075596000000004,
+  "maxCommands": 570,
+  "levels": {
+    "Easy": {
+      "decisions": 66009,
+      "winners": 166,
+      "seats": 500,
+      "scoreTotal": 3508530,
+      "actions": {
+        "draw": 20453,
+        "meld": 14256,
+        "discard": 24154,
+        "capture": 4915,
+        "out": 1182,
+        "next": 1049
+      }
+    },
+    "Medium": {
+      "decisions": 65286,
+      "winners": 156,
+      "seats": 500,
+      "scoreTotal": 3484805,
+      "actions": {
+        "draw": 20371,
+        "meld": 14628,
+        "discard": 23723,
+        "capture": 4487,
+        "out": 1108,
+        "next": 969
+      }
+    },
+    "Hard": {
+      "decisions": 66764,
+      "winners": 179,
+      "seats": 500,
+      "scoreTotal": 3529405,
+      "actions": {
+        "draw": 21304,
+        "meld": 15035,
+        "discard": 24152,
+        "capture": 4064,
+        "out": 1162,
+        "next": 1047
+      }
+    }
+  },
+  "mixedMatches": 125,
+  "coverage": {
+    "opening15": 5,
+    "opening50": 3009,
+    "opening90": 1874,
+    "opening120": 4027,
+    "concealedOpeningWaiver": 0,
+    "naturalCanasta": 2337,
+    "mixedCanasta": 12393,
+    "redBonus": 6955,
+    "redPenalty": 4,
+    "allRedBonus": 49,
+    "allRedPenalty": 0,
+    "ordinaryOut": 3451,
+    "concealedOut": 1,
+    "stockExhaustion": 113,
+    "stockEmptyCapture": 13,
+    "stockLastCardDraw": 32,
+    "stockRedOnlyExhaustion": 2,
+    "threePlayerCapturePartnership": 3442,
+    "threePlayerOutPartnership": 37,
+    "threePlayerUnformedStock": 86,
+    "terminalScoring": 500,
+    "pileUnopened": 17111,
+    "pileFrozenWild": 7047,
+    "pileFrozenRed": 1691,
+    "pileBlockedBlack": 24976,
+    "pileBlockedWild": 377,
+    "pileUnfrozen": 33718,
+    "pileSingleCardRestriction": 685,
+    "captureFrozenPair": 1968,
+    "captureUnfrozenPair": 4684,
+    "captureNaturalWild": 344,
+    "captureExisting": 6470,
+    "captureRedThree": 128,
+    "captureWildPile": 502
+  }
+}

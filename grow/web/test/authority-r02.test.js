@@ -43,10 +43,19 @@ test("public discovery does not carry private credentials or promote registry ow
  assert.equal(cards[0].registryRecordId,"ref");
  for(const k of ["owner","verified","settlement"])assert.equal(Object.hasOwn(cards[0],k),false);
  const calls=[];
- await loadPlaces({enabled:true,locationBaseUrl:origin+"/"},origin,async(url,opts)=>{
-  calls.push({url,opts});return {ok:true,headers:{get:()=>"application/json"},text:async()=>JSON.stringify(data)};
- });
- assert.equal(calls[0].url,origin+"/v1/places");
+ const request={enabled:true,locationBaseUrl:origin+"/"};
+ const page={version:"v1",data:{empty:false,total:1,revision:"a".repeat(64),items:[{id:"public",name:"Farm",source:"registry",registryRecordId:"ref",category:"FARM",kind:"area",region:"SK"}]}};
+ const fetchPage=payload=>async(url,opts)=>{
+  calls.push({url,opts});return {ok:true,headers:new Map([["content-type","application/json"]]),text:async()=>JSON.stringify(payload)};
+ };
+ const current=await loadPlaces(request,origin,fetchPage(page));
+ assert.equal(current[0].registryRecordId,"ref");
+ for(const k of ["owner","verified","settlement"])assert.equal(Object.hasOwn(current[0],k),false);
+ const url=new URL(calls[0].url);
+ assert.equal(url.origin+url.pathname,origin+"/v1/places/page");
+ assert.equal(url.searchParams.get("offset"),"0");
+ assert.equal(url.searchParams.get("category"),"FARM,BUSINESS");
+ await assert.rejects(loadPlaces(request,origin,fetchPage({...page,data:{...page.data,items:data.data.items}})),/Invalid public item/);
  assert.equal(calls[0].opts.method,"GET");
  assert.equal(calls[0].opts.credentials,"omit");
  assert.equal(calls[0].opts.redirect,"error");

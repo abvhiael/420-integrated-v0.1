@@ -42,7 +42,7 @@ func TestR13PublicLocationProjectionAndNonInterference(t *testing.T) {
 	public := model.Place{
 		ID: "public-farm", Name: "Public farm", Category: model.CategoryFarm,
 		Visibility: model.VisibilityPublic, Precision: model.PrecisionApproximate,
-		Owner: model.SubjectRef{Type: "account", ID: canary + "-owner"},
+		Owner:  model.SubjectRef{Type: "account", ID: canary + "-owner"},
 		Source: "420Location", RegistryRecordID: "registry-reference", Region: "SK",
 		Latitude: &lat, Longitude: &lon, Address: canary + "-address",
 		ContactRef: canary + "-contact", MetadataURI: canary + "-metadata",

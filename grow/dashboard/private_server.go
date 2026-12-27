@@ -42,6 +42,18 @@ func samePrivateOrigin(r *http.Request) bool {
 			len(r.Header.Values("Sec-Fetch-Site")) == 1 && r.Header.Get("Sec-Fetch-Site") == "same-origin")
 }
 
+// Private read requests may be direct native clients or same-origin browser
+// requests. Same-site sibling apps are not the Grow origin and cannot use
+// browser ambient credentials to request private records.
+func privateReadOrigin(r *http.Request) bool {
+	origins := r.Header.Values("Origin")
+	if len(origins) > 1 || len(origins) == 1 && (r.TLS == nil || origins[0] != "https://"+r.Host) {
+		return false
+	}
+	sites := r.Header.Values("Sec-Fetch-Site")
+	return len(sites) == 0 || len(sites) == 1 && (sites[0] == "same-origin" || sites[0] == "none")
+}
+
 func verifyCSRF(r *http.Request) bool {
 	if !samePrivateOrigin(r) || len(r.Header.Values("X-CSRF-Token")) != 1 {
 		return false
@@ -99,6 +111,11 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store, private")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Referrer-Policy", "no-referrer")
+	w.Header().Set("Cross-Origin-Resource-Policy", "same-origin")
+	if (r.Method == http.MethodGet || r.Method == http.MethodHead) && !privateReadOrigin(r) {
+		http.Error(w, "private origin forbidden", http.StatusForbidden)
+		return
+	}
 	if r.URL.Path == "/v1/private/login" {
 		if r.Method != "POST" || !samePrivateOrigin(r) {
 			http.Error(w, "private login forbidden", http.StatusForbidden)

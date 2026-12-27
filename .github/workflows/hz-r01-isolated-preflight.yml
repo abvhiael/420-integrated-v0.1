@@ -1,0 +1,147 @@
+name: HZ-R01 isolated inventory and PR scope preflight
+on:
+  push:
+    branches: ['qualification/hz-r01-isolated-preflight']
+    paths: ['.github/workflows/hz-r01-isolated-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CANDIDATE: 'd8959f29decf89a79247f170c4f04c85e489a406'
+      BASELINE: 'a071c4a301e40c8a0506c4b7e7d4d675aa18c842'
+      TARGET_MAIN: '83dd2ad37d4f50ea96f6ff55ad533e7f275871e0'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - name: Validate exact candidate and baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE"
+          git merge-base --is-ancestor "$BASELINE" "$CANDIDATE"
+          git checkout --detach "$CANDIDATE"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          mkdir -p /tmp/hz-r01
+          printf '%s\n' "$CANDIDATE" > /tmp/hz-r01/SOURCE
+          printf '%s\n' "$GITHUB_SHA" > /tmp/hz-r01/ORCHESTRATOR
+          printf '%s\n' "$BASELINE" > /tmp/hz-r01/BASELINE
+          printf '%s\n' "$TARGET_MAIN" > /tmp/hz-r01/TARGET-MAIN
+      - name: Verify exact inventory, graph and logical interface correspondence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > /tmp/hz-r01/records.json
+          import json, pathlib, subprocess, os
+          p=pathlib.Path("docs/audit/420hz-r01")
+          def load(n): return json.loads((p/n).read_text())
+          i,g,m,f,a=[load(n) for n in ("inventory.json","dependency-graph.json","interface-matrix.json","findings.json","acceptance-register.json")]
+          base=os.environ["BASELINE"]
+          assert all(x["baseline"]==base for x in (i,g,m,f,a))
+          assert subprocess.check_output(["git","rev-parse",base+"^{tree}"],text=True).strip()==i["baselineTree"]
+          files={x["path"]:x["blob"] for x in i["files"]+i["sharedFiles"]}
+          tree={}
+          for row in subprocess.check_output(["git","ls-tree","-rz",base]).split(b"\0"):
+              if row:
+                  meta,name=row.split(b"\t",1)
+                  mode,kind,sha=meta.decode().split()
+                  if kind=="blob":tree[name.decode()]=sha
+          assert len(files)==i["directFileCount"]+len(i["sharedFiles"])
+          assert all(tree.get(k)==v for k,v in files.items())
+          assert all(tree.get(e["to"])==e["targetBlob"] and e["from"] in tree for e in g["edges"])
+          logical=json.loads(subprocess.check_output(["git","show",base+":hz/config/gca-api-interface-contracts-v1.json"]))
+          assert m["canonicalDependencyIds"]==logical["canonicalDependencyIds"]
+          assert {x["name"]:x["operations"] for x in m["interfaces"]}=={x["name"]:x["operations"] for x in logical["logicalInterfaces"]}
+          assert all(tree.get(x["path"])==x["blob"] for v in m["interfaces"] for x in v["repositoryCandidates"])
+          assert len(a["milestones"])==18
+          print(json.dumps({"baseline":base,"verifiedBlobs":len(files),"verifiedEdges":len(g["edges"]),"logicalInterfaces":len(m["interfaces"]),"scope":"static correspondence; runtime/ABI compatibility not established"},indent=2))
+          PY
+      - name: Traverse literal dependency closure from full Git checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/audit/420hz-r01/scan_literal_closure.py --baseline "$BASELINE" --inventory docs/audit/420hz-r01/inventory.json > /tmp/hz-r01/literal-closure.json
+      - name: Identify dynamic and semantic reference candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          git grep -n -I -i -E '420hz|420/service/hz/v1|CreativeProtocolRegistry420|CreatorProfileRegistry420|RecordingRegistry420|WorkRegistry420|PlaybackAccounting420|RoyaltyRouter420|creative-indexer|RegisterPublishCoordinator420' "$BASELINE" -- '*.go' '*.js' '*.mjs' '*.ts' '*.sol' '*.json' '*.sql' '*.yaml' '*.yml' '*.md' '*.html' '*.py' > /tmp/hz-r01/references.txt || test "$?" = 1
+      - name: Enumerate candidate PR scheduling owners against current target
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --name-only --no-renames "$TARGET_MAIN...$CANDIDATE" > /tmp/hz-r01/pr-paths.txt
+          ruby -ryaml -rjson -e '
+            files=Dir.glob(".github/workflows/*.{yml,yaml}")
+            result={}
+            files.each do |p|
+              begin
+                doc=YAML.load_file(p, aliases:true)
+                next unless doc.is_a?(Hash)
+                result[p]={"on"=>doc["on"]||doc[true],"name"=>doc["name"]}
+              rescue Psych::Exception => e
+                result[p]={"parse_error"=>e.message}
+              end
+            end
+            puts JSON.pretty_generate(result)
+          ' > /tmp/hz-r01/workflow-triggers.json
+          python3 - <<'PY' > /tmp/hz-r01/pr-scope.json
+          import re,json,pathlib
+          p=pathlib.Path("/tmp/hz-r01")
+          paths=(p/"pr-paths.txt").read_text().splitlines()
+          assert paths and all(x.startswith("docs/audit/420hz-r01/") for x in paths),paths
+          def match(pattern,path):
+              s=""; i=0
+              while i<len(pattern):
+                  if pattern[i:i+3]=="**/":s+="(?:.*/)?";i+=3
+                  elif pattern[i:i+2]=="**":s+=".*";i+=2
+                  elif pattern[i]=="*":s+="[^/]*";i+=1
+                  elif pattern[i]=="?":s+="[^/]";i+=1
+                  else:s+=re.escape(pattern[i]);i+=1
+              return re.fullmatch(s,path) is not None
+          def include(patterns,path):
+              result=False
+              for pattern in patterns:
+                  if match(pattern.lstrip("!"),path):result=not pattern.startswith("!")
+              return result
+          owners=[]; unknown=[]
+          for name,w in json.loads((p/"workflow-triggers.json").read_text()).items():
+              if "parse_error" in w:unknown.append(name);continue
+              on=w["on"]
+              if isinstance(on,str):on={on:{}}
+              if isinstance(on,list):on={x:{} for x in on}
+              if not isinstance(on,dict):continue
+              for ev in ("pull_request","pull_request_target"):
+                  if ev not in on:continue
+                  rule=on[ev] or {}
+                  if not isinstance(rule,dict):unknown.append(name);continue
+                  if "branches" in rule and not include(rule["branches"],"main"):continue
+                  if "branches-ignore" in rule and include(rule["branches-ignore"],"main"):continue
+                  if "paths" in rule and not any(include(rule["paths"],x) for x in paths):continue
+                  if "paths-ignore" in rule and all(include(rule["paths-ignore"],x) for x in paths):continue
+                  owners.append({"workflow":name,"event":ev,"name":w["name"]})
+          print(json.dumps({"paths":paths,"possibleOwners":owners,"unknown":unknown,"qualification":"trigger inventory only; job-level and required-check decisions remain separate"},indent=2))
+          PY
+      - name: Hash retained static evidence
+        if: always()
+        shell: bash
+        run: |
+          cd /tmp/hz-r01
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: hz-r01-isolated-preflight
+          path: /tmp/hz-r01/
+          if-no-files-found: error
+          retention-days: 30

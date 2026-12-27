@@ -30,58 +30,58 @@ var hex64 = regexp.MustCompile(`^[0-9a-f]{64}$`)
 var errUnavailable = errors.New("Grow notification authority unavailable")
 
 type Event struct {
-	Tenant string `json:"tenant"`
+	Tenant   string `json:"tenant"`
 	Facility string `json:"facility"`
-	Zone string `json:"zone"`
-	EventID string `json:"eventId"`
-	Kind string `json:"kind"`
+	Zone     string `json:"zone"`
+	EventID  string `json:"eventId"`
+	Kind     string `json:"kind"`
 	SourceID string `json:"sourceId"`
-	Subject string `json:"subject"`
+	Subject  string `json:"subject"`
 }
 
 type Request struct {
 	Schema string `json:"schema"`
-	Nonce string `json:"nonce"`
-	Key string `json:"idempotencyKey"`
-	Event Event `json:"event"`
+	Nonce  string `json:"nonce"`
+	Key    string `json:"idempotencyKey"`
+	Event  Event  `json:"event"`
 }
 
 type ProviderRequest struct {
-	Key string `json:"idempotencyKey"`
+	Key         string `json:"idempotencyKey"`
 	Destination string `json:"destination"`
-	Template string `json:"template"`
+	Template    string `json:"template"`
 }
 
 type ProviderReceipt struct {
-	Key string `json:"idempotencyKey"`
+	Key     string `json:"idempotencyKey"`
 	Binding string `json:"binding"`
-	ID string `json:"deliveryId"`
-	Status string `json:"status"`
+	ID      string `json:"deliveryId"`
+	Status  string `json:"status"`
 }
 
 type Receipt struct {
-	Schema string `json:"schema"`
-	Owner string `json:"owner"`
-	Key string `json:"idempotencyKey"`
-	Nonce string `json:"nonce"`
-	RequestDigest string `json:"requestDigest"`
-	IssuedAt int64 `json:"issuedAt"`
-	ExpiresAt int64 `json:"expiresAt"`
-	ID string `json:"deliveryId"`
-	Status string `json:"status"`
-	ProviderDigest string `json:"providerDigest"`
-	ProviderProof string `json:"providerProof"`
+	Schema            string `json:"schema"`
+	Owner             string `json:"owner"`
+	Key               string `json:"idempotencyKey"`
+	Nonce             string `json:"nonce"`
+	RequestDigest     string `json:"requestDigest"`
+	IssuedAt          int64  `json:"issuedAt"`
+	ExpiresAt         int64  `json:"expiresAt"`
+	ID                string `json:"deliveryId"`
+	Status            string `json:"status"`
+	ProviderDigest    string `json:"providerDigest"`
+	ProviderProof     string `json:"providerProof"`
 	ProviderSignature string `json:"providerSignature"`
 }
 
 type Signed struct {
-	Payload string `json:"payload"`
+	Payload   string `json:"payload"`
 	Signature string `json:"signature"`
 }
 
 type Approval struct {
-	Binding string `json:"binding"`
-	Approved bool `json:"approved"`
+	Binding     string `json:"binding"`
+	Approved    bool   `json:"approved"`
 	Destination string `json:"destination"`
 }
 
@@ -165,9 +165,9 @@ func validStatus(s string) bool {
 
 type Client struct {
 	endpoint string
-	secret string
+	secret   string
 	ownerKey ed25519.PublicKey
-	http *http.Client
+	http     *http.Client
 }
 
 func NewClient(address, secret string, key []byte, c *http.Client) (*Client, error) {
@@ -227,13 +227,13 @@ func (c *Client) Send(ctx context.Context, e Event) (Receipt, Signed, error) {
 }
 
 type Config struct {
-	Credential string
-	AuthorityURL string
+	Credential          string
+	AuthorityURL        string
 	AuthorityCredential string
-	ProviderURL string
-	ProviderCredential string
-	SigningSeed []byte
-	ProviderReceiptKey []byte
+	ProviderURL         string
+	ProviderCredential  string
+	SigningSeed         []byte
+	ProviderReceiptKey  []byte
 }
 
 // NewHandler is the canonical Notifications owner boundary. An independent

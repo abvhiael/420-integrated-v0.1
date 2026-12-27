@@ -911,13 +911,12 @@
       ],
       "pullRequest": 1866,
       "mergeCommit": "4df3fdb94c336f62d13193adf0e2b01df6aafb73",
-      "closureReceipt": null,
+      "closureReceipt": "https://github.com/abvhiael/420-integrated-v0.1/blob/65bd1ae6e53ef1f7f01aefb470b6a74ea16ef18c/qualification/abl-gfx02/final/merge-and-closure.json",
       "acceptedAt": "2026-12-27",
       "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
       "openIssues": [],
       "deferredRequirementRefs": [],
-      "closedAt": "2026-12-27",
-      "closureRef": "qualification/abl-gfx02/final/merge-and-closure.json"
+      "closedAt": "2026-12-27"
     },
     {
       "milestoneId": "GFX-03",

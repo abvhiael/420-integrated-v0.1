@@ -164,6 +164,43 @@ def normalize_exp19_jobs(jobs):
         fail("Explorer HSM-R04 gate differs from exact evidence scope")
     return jobs, False
 
+# HZ-R02 adds an exact-source, one-integration scope wrapper to the retained
+# EXP-1.9 jobs. Strip only the exact wrapper, then run every earlier inventory check.
+EXP19_HZ_R02_SCOPE = "  hz-r02-scope:\n    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r02-creative-registry') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r02-creative-registry' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R02:'))))\n    permissions:\n      contents: read\n    uses: ./.github/workflows/hz-r02-closeout-scope.yml\n"
+EXP19_HZ_R02_PREFIX = "    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true')) && ("
+EXP19_HZ_R03_SCOPE = EXP19_HZ_R02_SCOPE.replace("\n    permissions:", " || (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r03-rights') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r03-rights' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R03:'))))\n    permissions:", 1)
+def normalize_exp19_hz_r02(jobs):
+    if jobs.startswith("\njobs:\n" + EXP19_HZ_R03_SCOPE):
+        jobs = jobs.replace(EXP19_HZ_R03_SCOPE, EXP19_HZ_R02_SCOPE, 1)
+    marker = "\njobs:\n"
+    start = marker + EXP19_HZ_R02_SCOPE
+    if not jobs.startswith(start):
+        if "hz-r02-scope" in jobs:
+            fail("Explorer HZ-R02 scope differs from exact evidence scope")
+        return jobs, False
+    rest = jobs[len(start):]
+    lines = rest.splitlines(keepends=True)
+    needs = conditions = count = 0
+    for i, line in enumerate(lines):
+        if line.startswith("  ") and not line.startswith("    ") and line.rstrip().endswith(":"):
+            count += 1
+        if line.startswith("    needs: [hz-r02-scope"):
+            needs += 1
+            if line == "    needs: [hz-r02-scope]\n":
+                lines[i] = ""
+            elif line.startswith("    needs: [hz-r02-scope, "):
+                lines[i] = line.replace("    needs: [hz-r02-scope, ", "    needs: [", 1)
+            else:
+                fail("Explorer HZ-R02 needs differs from exact scope")
+        elif line.startswith(EXP19_HZ_R02_PREFIX) and line.endswith(")\n"):
+            conditions += 1
+            lines[i] = "    if: " + line[len(EXP19_HZ_R02_PREFIX):-2] + "\n"
+        elif "hz-r02-scope" in line:
+            fail("Explorer HZ-R02 unexpected reference")
+    if count == 0 or needs != count or conditions != count:
+        fail("Explorer HZ-R02 incomplete job scope")
+    return marker + "".join(lines), True
+
 def check(before, after, name):
     def split(source):
         marker = "\njobs:"
@@ -174,6 +211,10 @@ def check(before, after, name):
     old_top, old_jobs = split(before)
     new_top, new_jobs = split(after)
     if name == 'explorer-exp-1-9.yml':
+        old_jobs, old_hz = normalize_exp19_hz_r02(old_jobs)
+        new_jobs, new_hz = normalize_exp19_hz_r02(new_jobs)
+        if old_hz and not new_hz:
+            fail(name + ': exact HZ-R02 gate removed')
         if EXP19_PUSH not in new_top:
             fail(name + ': missing exact scoped main trigger')
         new_top = new_top.replace(EXP19_PUSH, '', 1)

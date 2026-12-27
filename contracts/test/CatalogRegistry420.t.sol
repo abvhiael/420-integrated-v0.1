@@ -27,6 +27,12 @@ contract MockCatalogRecordings420 {
         status[RecordingId.unwrap(recordingId)] = status_;
     }
 
+    mapping(uint256 => bool) public denied;
+    function setDenied(RecordingId id, bool value) external { denied[RecordingId.unwrap(id)] = value; }
+    function canDistribute(RecordingId id, CreatorId actor, LicenseId) external view returns (bool) {
+        return CreatorId.unwrap(actor) == 1 && !denied[RecordingId.unwrap(id)] && status[RecordingId.unwrap(id)] == AssetStatus.ACTIVE;
+    }
+
     function statusOf(RecordingId recordingId) external view returns (AssetStatus) {
         return status[RecordingId.unwrap(recordingId)];
     }
@@ -153,6 +159,27 @@ contract CatalogRegistry420Test {
         require(catalog.trackCount(releaseId) == 1, "bad count");
         require(RecordingId.unwrap(catalog.trackAt(releaseId, 0)) == RecordingId.unwrap(TRACK_TWO), "bad remaining order");
         require(!catalog.containsTrack(releaseId, TRACK_ONE), "removed track retained");
+    }
+
+    function testDistributionAuthorizationRecheckedAtPublicationAndRead() public {
+        uint256 releaseId = _createAlbum();
+        recordings.setDenied(TRACK_ONE, true);
+        vm.expectRevert(CreativeErrors420.MissingAuthorization.selector);
+        vm.prank(ARTIST);
+        catalog.addTrack(releaseId, TRACK_ONE);
+        recordings.setDenied(TRACK_ONE, false);
+        vm.prank(ARTIST);
+        catalog.addTrack(releaseId, TRACK_ONE);
+        recordings.setDenied(TRACK_ONE, true);
+        vm.expectRevert(CreativeErrors420.MissingAuthorization.selector);
+        vm.prank(ARTIST);
+        catalog.publishRelease(releaseId);
+        recordings.setDenied(TRACK_ONE, false);
+        vm.prank(ARTIST);
+        catalog.publishRelease(releaseId);
+        require(catalog.isTrackDistributionAuthorized(releaseId, TRACK_ONE), "authorized publication");
+        recordings.setDenied(TRACK_ONE, true);
+        require(!catalog.isTrackDistributionAuthorized(releaseId, TRACK_ONE), "revoked publication");
     }
 
     function _createAlbum() private returns (uint256 releaseId) {

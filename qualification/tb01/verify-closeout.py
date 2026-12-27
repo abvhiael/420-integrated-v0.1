@@ -5,6 +5,9 @@ ORIGINAL='34965d3b184cc9141a09523bec82f36c2ea67b1d'
 ARCHIVED='0fb335b9d5cf50bc345f354f7f0a0a763983510c'
 ANCHOR='03a12d5305bfba5a514754e5da065fe52e0cf9d0'
 ROOT='qualification/tb01/'
+MERGE_BASE='1929a7b4e8f2cd72e05a521a7122f46fb129f708'
+PASSED='92bd64a8e7637943345482e20c508b56dde29266'
+RECONCILED=set([".github/workflows/bg-backgammon-qualification.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml"])
 def git(*args): return subprocess.check_output(['git',*args])
 def read(ref,path): return git('show',ref+':'+path)
 def changes(a,b): return {os.fsdecode(x) for x in git('diff','--no-renames','--name-only','-z',a,b).split(b'\0') if x}
@@ -31,6 +34,7 @@ def verify(base,head,event):
     assert git('rev-parse','HEAD').decode().strip()==head
     assert event in ('pull_request','push')
     actual_base=git('merge-base',base,head).decode().strip() if event=='pull_request' else base
+    assert actual_base==MERGE_BASE,('integration base changed',actual_base)
     git('merge-base','--is-ancestor',ANCHOR,actual_base)
     m=json.loads(read(head,ROOT+'exact-scope.json'))
     assert m['qualifiedSource']==Q and m['archiveCommit']==ARCHIVED and m['integrationBase']==ANCHOR
@@ -45,7 +49,16 @@ def verify(base,head,event):
     actual=changes(actual_base,head)
     expected=set(m['paths'])
     assert actual==expected,('scope delta',sorted(actual^expected))
-    assert not changes(ANCHOR,actual_base)&expected,'concurrent overlap'
+    assert m['mainReconciliation']=={'base':MERGE_BASE,'passedHead':PASSED,'schedulerPaths':sorted(RECONCILED)}
+    git('merge-base','--is-ancestor',PASSED,head)
+    advanced=changes(ANCHOR,MERGE_BASE)
+    assert advanced & expected == RECONCILED,'unexpected concurrent overlap'
+    assert changes(PASSED,head)==advanced|{ROOT+'exact-scope.json',ROOT+'verify-closeout.py'},'unexpected merge reconciliation changes'
+    assert all(read(head,p)==read(MERGE_BASE,p) for p in advanced-RECONCILED),'concurrent main work changed'
+    passed=json.loads(read(PASSED,ROOT+'exact-scope.json'))
+    assert expected==set(passed['paths'])|RECONCILED
+    assert all(read(head,p)==read(PASSED,p) for p in set(passed['paths'])-RECONCILED-{ROOT+'exact-scope.json',ROOT+'verify-closeout.py'}),'previously qualified PR content changed'
+    assert all(m['schedulerBlobs'][p]==h for p,h in passed['schedulerBlobs'].items() if p not in RECONCILED|{ROOT+'verify-closeout.py'}),'unrelated scheduler changed'
     assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/branding/') for p in changes(ANCHOR,actual_base) if p.startswith('bong-goggles/web/')),'new concurrent web code'
     prescope=changes(ANCHOR,pre)
     pins=m['schedulerBlobs']
@@ -58,9 +71,9 @@ def verify(base,head,event):
     git('merge-base','--is-ancestor',repair_base,head)
     repairs=corrections['documents']
     assert len(repairs)==25
-    assert changes(repair_base,head)==set(repairs)|{ROOT+'verify-closeout.py',ROOT+'exact-scope.json'}
+    assert changes(repair_base,PASSED)==set(repairs)|{ROOT+'verify-closeout.py',ROOT+'exact-scope.json'}
     prior=json.loads(read(repair_base,ROOT+'exact-scope.json'))
-    assert set(prior['paths'])==prescope|set(pins)|{ROOT+'exact-scope.json'}
+    assert set(prior['paths'])==prescope|set(passed['schedulerBlobs'])|{ROOT+'exact-scope.json'}
     assert expected==prescope|set(pins)|{ROOT+'exact-scope.json'}|set(repairs)
     assert all(read(head,p)==read(pre,p) for p in prescope-set(pins)-set(repairs)),'closeout or evidence changed'
     assert all(read(repair_base,p)==read(pre,p) for p in prescope-set(pins)),'prior acceptance changed'
@@ -81,6 +94,7 @@ def verify(base,head,event):
         assert raw.encode()==read(head,p),('non-link documentation modification',p)
     assert count==49
     print('TB-01: 49 exact documentation link corrections; all original targets verified')
+    print('TB-01: concurrent main changes preserved; three scheduler conflicts and existing dispatcher reconciled')
     assert all(blob(head,p)==h for p,h in pins.items()),'scheduler source changed'
     assert all(p.startswith('.github/workflows/') or p==ROOT+'verify-closeout.py' for p in pins)
     assert m['qualifiedSourcePaths']==sorted(webpaths)

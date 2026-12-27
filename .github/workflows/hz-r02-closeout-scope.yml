@@ -1,0 +1,129 @@
+name: HZ-R02 exact qualified source reuse scope
+on:
+  workflow_call:
+    outputs:
+      isolated:
+        value: ${{ jobs.scope.outputs.isolated }}
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      isolated: ${{ steps.r03.outputs.isolated || steps.scope.outputs.isolated }}
+    steps:
+      - id: r03
+        if: (github.head_ref == 'implementation/hz-r03-rights' || github.ref == 'refs/heads/implementation/hz-r03-rights' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R03:')))
+        name: Verify exact HZ-R03 qualified source and restricted integration diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,json,os,subprocess
+          repo=os.environ["REPOSITORY"]
+          head=os.environ["HEAD"]
+          base=os.environ["BASE"]
+          original="c3ed70cfe979e98974b012dbd93199df3cb02801"
+          candidate="72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b"
+          archive="d81054fe6d269afaa5b341564ce6737f15ea0445"
+          expected=set([".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420hz-gca-15.yml",".github/workflows/420hz-gca-milestones.yml",".github/workflows/420hz-gca.yml",".github/workflows/420hz-web.yml",".github/workflows/420indexer.yml",".github/workflows/bg-backgammon-qualification.yml",".github/workflows/contracts-hardening.yml",".github/workflows/creative-indexer.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml","contracts/src/creative/catalog/CatalogRegistry420.sol","contracts/src/creative/core/CreatorProfileRegistry420.sol","contracts/src/creative/music/RecordingRegistry420.sol","contracts/src/creative/music/WorkRegistry420.sol","contracts/src/creative/rights/AuthorizationRegistry420.sol","contracts/src/creative/rights/ContributorRegistry420.sol","contracts/src/creative/rights/LicenseRegistry420.sol","contracts/src/creative/rights/RightsRegistry420.sol","contracts/src/creative/shared/CreativeTypes420.sol","contracts/test/CatalogRegistry420.t.sol","contracts/test/CreativeKernelAcceptance420.t.sol","docs/audit/420hz-r01/acceptance-register.json","docs/audit/420hz-r03/README.md","hz/generate/src/jobs.js","hz/generate/src/production-security.js","hz/generate/src/provenance.js","hz/generate/src/register-publish.js","hz/generate/src/schema.js","hz/generate/test/rights-consent.test.js","scripts/qualification-policy/test_trigger_isolation.py","scripts/qualification-policy/verify-trigger-isolation.py"])
+          allowed=set([".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420hz-gca-15.yml",".github/workflows/420hz-gca-milestones.yml",".github/workflows/420hz-gca.yml",".github/workflows/420hz-web.yml",".github/workflows/420indexer.yml",".github/workflows/bg-backgammon-qualification.yml",".github/workflows/contracts-hardening.yml",".github/workflows/creative-indexer.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml","docs/audit/420hz-r01/acceptance-register.json","scripts/qualification-policy/test_trigger_isolation.py","scripts/qualification-policy/verify-trigger-isolation.py"])
+          def api(p):
+              return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))
+          def compare(a,b):
+              r=api("compare/"+a+"..."+b)
+              assert len(r["files"])<300,"comparison truncated"
+              return r
+          def contents(p,ref):
+              return base64.b64decode(api("contents/"+p+"?ref="+ref)["content"])
+          def decide():
+              if os.environ["EVENT"]=="pull_request" or os.environ["REF"]=="refs/heads/main":
+                  if base!=original:return False
+              changes=compare(original,head)
+              if changes["merge_base_commit"]["sha"]!=original or {f["filename"] for f in changes["files"]}!=expected:
+                  return False
+              if any(f["status"] not in ("modified","added") for f in changes["files"]):return False
+              inherited=compare(candidate,head)
+              if inherited["merge_base_commit"]["sha"]!=candidate or {f["filename"] for f in inherited["files"]}!=allowed:return False
+              prefix="qualification/"+candidate+"/"
+              summary=json.loads(contents(prefix+"qualification-summary.json",archive))
+              if summary["qualifiedSource"]!=candidate or summary["creativeUniquePassed"]!=56 or summary["generatePassed"]!=83 or summary["finalAffectedCreativePassed"]!=19:return False
+              closure=contents(prefix+"contracts-final/extracted/closure.json",archive)
+              if hashlib.sha256(closure).hexdigest()!="04be4d09bced7273909cfdac6d252ffb648c0eee6c821ddb05d557612275cb30":return False
+              protected={x["path"] for x in json.loads(closure)["sourceFiles"]}
+              if protected & allowed or any(p.startswith("hz/generate/") for p in allowed):return False
+              print("Verified exact HZ-R03 integration scope",head)
+              return True
+          isolated=decide()
+          print("HZ-R03 scope isolated:",isolated)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated="+str(isolated).lower()+"\n")
+          PY
+      - id: scope
+        if: ${{ !(github.head_ref == 'implementation/hz-r03-rights' || github.ref == 'refs/heads/implementation/hz-r03-rights' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R03:'))) }}
+        name: Verify exact qualified source and restricted integration diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, subprocess
+          repo=os.environ["REPOSITORY"]
+          head=os.environ["HEAD"]
+          base=os.environ["BASE"]
+          original="74875e478ea5d4bbeb5cc511f3b5da651a2ef1e5"
+          candidate="11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635"
+          archive="db5b4648379b8b5efc89831df40da8b5132f74d0"
+          prefix="qualification/"+candidate+"/extracted/"
+          expected=set(["contracts/src/creative/core/CreativeProtocolRegistry420.sol","contracts/script/CreativeDeployment420.s.sol","contracts/test/CreativeRegistryDeployment420.t.sol","contracts/config/creative-deployment-v1.json","docs/audit/420hz-r02/README.md","docs/audit/420hz-r01/acceptance-register.json",".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420indexer.yml",".github/workflows/registry-reg-audit-4.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/contracts-hardening.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/creative-indexer.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/bg-backgammon-qualification.yml","scripts/qualification-policy/verify-trigger-isolation.py","scripts/qualification-policy/test_trigger_isolation.py",".github/workflows/hz-r02-resource-scope.yml"])
+          def api(endpoint):
+              return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+endpoint]))
+          def compare(a,b):
+              x=api("compare/"+a+"..."+b)
+              assert x["status"] in ("ahead","identical","diverged")
+              assert len(x["files"])<300, "comparison truncated"
+              return x
+          def contents(path,ref):
+              r=api("contents/"+path+"?ref="+ref)
+              return base64.b64decode(r["content"])
+          def decide():
+              if os.environ["EVENT"]=="push" and os.environ["REF"]=="refs/heads/implementation/hz-r02-creative-registry":
+                  base_for_diff=original
+              else:
+                  base_for_diff=base
+              changes=compare(base_for_diff,head)
+              paths={f["filename"] for f in changes["files"]}
+              if paths!=expected or any(f["status"] not in ("added","modified") for f in changes["files"]):
+                  print("Different integration scope; normal qualification remains required",sorted(paths^expected))
+                  return False
+              inherited=compare(candidate,head)
+              if inherited["merge_base_commit"]["sha"]!=candidate:
+                  return False
+              closure=contents(prefix+"closure.json",archive)
+              assert hashlib.sha256(closure).hexdigest()=="6d185d41f862036186cf02d98da8684c2ad2faba85b4e166bad14a905a7bfa51"
+              protected={x["path"] for x in json.loads(closure)["sourceFiles"]}
+              protected.update(["contracts/foundry.toml","contracts/config/creative-deployment-v1.json","contracts/config/creative-kernel-v1.fixture.schema.json","contracts/config/deployment-manifest.json","contracts/config/genesis-canonical-addresses.json"])
+              if any(f["filename"] in protected for f in inherited["files"]):
+                  print("Qualified source changed; normal qualification required")
+                  return False
+              if os.environ["EVENT"]=="pull_request":
+                  if any(f["filename"] in protected for f in compare(original,base)["files"]):
+                      return False
+              for p,h in {"contracts/config/creative-deployment-v1.json":"15d5101d13407d00ff1d3f33b07e33f7cdc98360","contracts/script/CreativeDeployment420.s.sol":"55a9c6b158e3c263e225b99e3e33ea8018d99114","contracts/src/creative/core/CreativeProtocolRegistry420.sol":"6e0a70094e28d6f40e23c145f28066537b064382","contracts/test/CreativeRegistryDeployment420.t.sol":"7eba214e9d768d3cad86d7deb0f4ceefcb20c413"}.items():
+                  if api("contents/"+p+"?ref="+head)["sha"]!=h:return False
+              print("Verified exact HZ-R02 integration scope",head)
+              return True
+          isolated=decide()
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated="+str(isolated).lower()+"\n")
+          PY

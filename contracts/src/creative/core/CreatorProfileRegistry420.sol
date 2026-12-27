@@ -29,7 +29,7 @@ contract CreatorProfileRegistry420 is SystemAccess, CreativeEvents420 {
     function updateMetadata(CreatorId creatorId, bytes32 metadataHash) external {
         uint256 id = CreatorId.unwrap(creatorId);
         CreatorProfile420 storage profile = _requireProfile(id);
-        if (msg.sender != profile.primaryAccount) revert CreativeErrors420.Unauthorized();
+        if (profile.status != ProfileStatus.ACTIVE || msg.sender != profile.primaryAccount) revert CreativeErrors420.Unauthorized();
         profile.metadataHash = metadataHash;
         profile.updatedAt = uint64(block.timestamp);
         emit CreatorProfileUpdated(id, metadataHash);
@@ -39,7 +39,7 @@ contract CreatorProfileRegistry420 is SystemAccess, CreativeEvents420 {
         if (newAccount == address(0)) revert CreativeErrors420.ZeroAddress();
         uint256 id = CreatorId.unwrap(creatorId);
         CreatorProfile420 storage profile = _requireProfile(id);
-        if (msg.sender != profile.primaryAccount) revert CreativeErrors420.Unauthorized();
+        if (profile.status != ProfileStatus.ACTIVE || msg.sender != profile.primaryAccount) revert CreativeErrors420.Unauthorized();
         profile.primaryAccount = newAccount;
         profile.updatedAt = uint64(block.timestamp);
     }
@@ -48,6 +48,11 @@ contract CreatorProfileRegistry420 is SystemAccess, CreativeEvents420 {
         CreatorProfile420 storage profile = _requireProfile(CreatorId.unwrap(creatorId));
         profile.status = status;
         profile.updatedAt = uint64(block.timestamp);
+    }
+
+    function isActive(CreatorId creatorId) external view returns (bool) {
+        CreatorProfile420 storage p = _profiles[CreatorId.unwrap(creatorId)];
+        return p.primaryAccount != address(0) && p.status == ProfileStatus.ACTIVE;
     }
 
     function isAuthorized(CreatorId creatorId, address account) external view returns (bool) {

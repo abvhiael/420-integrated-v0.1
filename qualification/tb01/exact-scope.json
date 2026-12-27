@@ -57,6 +57,7 @@
     ".github/workflows/gf7-lifecycle.yml",
     ".github/workflows/go3-rules.yml",
     ".github/workflows/hr10-production.yml",
+    ".github/workflows/hz-r02-resource-scope.yml",
     ".github/workflows/resource-8a8-capacity-manifest.yml",
     ".github/workflows/resource-protocol-audit.yml",
     ".github/workflows/rs10-production-authorization.yml",
@@ -142,7 +143,7 @@
     ".github/workflows/bc-3-7-chess-adversarial.yml": "de02e28ba14f1c642abdbafef785329777759ef9",
     ".github/workflows/bc-4-2-word-salad.yml": "a4c62e5b3a4bd2410cf70d16687d5292c849e65f",
     ".github/workflows/bc-4-4-2-browser.yml": "189fbefc80966c6e7a96f60d061538d0ed640e90",
-    ".github/workflows/bg-backgammon-qualification.yml": "914e633df4d66cb9a7fdbf82ccb73fdd497f2798",
+    ".github/workflows/bg-backgammon-qualification.yml": "cacb218c2e7f3ebaffe2b2537dd397607350fc37",
     ".github/workflows/bg-cribbage-catalogue-logos.yml": "4b4a5fbf151eac926319bd2a768a9942cff8755a",
     ".github/workflows/bong-goggles-games.yml": "d1a251cba7367220f5c41a58379a4a1e10796512",
     ".github/workflows/bong-goggles-media.yml": "d79967019555f20cd2e02ca80977279233ac0b7e",
@@ -162,15 +163,16 @@
     ".github/workflows/gf7-lifecycle.yml": "719f9e400e0d3154e5f41e7cf7aff2615648c1d2",
     ".github/workflows/go3-rules.yml": "30fbd370edcc14f160eff62d9d95b5bed2f480a6",
     ".github/workflows/hr10-production.yml": "e659bf501e7999785a560afe969ac8629773efae",
-    ".github/workflows/resource-8a8-capacity-manifest.yml": "c1d6f602fefb2a73a9c18ce39fb30ce75e5de0fe",
-    ".github/workflows/resource-protocol-audit.yml": "2835ffaa4439bb8f0dd92519e541f4fa89851acc",
+    ".github/workflows/hz-r02-resource-scope.yml": "c6f09d2fe183ac7280ab86993f49d3244adf768c",
+    ".github/workflows/resource-8a8-capacity-manifest.yml": "c9c85316d8e66622c098c57459665bc7079cd16e",
+    ".github/workflows/resource-protocol-audit.yml": "762beb148e9ab80066fff6656fd390a63e4701fd",
     ".github/workflows/rs10-production-authorization.yml": "d120b469b2a56a9690fc8df5c17564d3d3c7e384",
     ".github/workflows/rs2-rollin-stoned-artwork.yml": "76382bc52209a67142e7dc09d8a17d2c90a39b45",
     ".github/workflows/rs3-rules.yml": "11848b8a46a11f8cc464f5ad64200b8230210336",
     ".github/workflows/rs4-bots.yml": "8fd5454d82d6769512f8ea9d40d443fb1f4cdd05",
     ".github/workflows/rs7-lifecycle.yml": "e4d3cd6d8acf702ad6afbb1da36ee6d34eab4975",
     ".github/workflows/tb01-closeout-scope.yml": "a537f6f287c46d61f3b1236d0410f172b31d1e60",
-    "qualification/tb01/verify-closeout.py": "219ccdaa3241c29c840c6e6db5aefdbf45f78082"
+    "qualification/tb01/verify-closeout.py": "9a3d52496ad429b186b812fe11d35183d954319a"
   },
   "unmodifiedMatchingWorkflows": [
     ".github/workflows/docs-pages.yml",
@@ -279,5 +281,15 @@
         "../../qualification/sb20/corrective/sb20-package-corrective/release-candidate.json"
       ]
     }
+  },
+  "mainReconciliation": {
+    "base": "1929a7b4e8f2cd72e05a521a7122f46fb129f708",
+    "passedHead": "92bd64a8e7637943345482e20c508b56dde29266",
+    "schedulerPaths": [
+      ".github/workflows/bg-backgammon-qualification.yml",
+      ".github/workflows/hz-r02-resource-scope.yml",
+      ".github/workflows/resource-8a8-capacity-manifest.yml",
+      ".github/workflows/resource-protocol-audit.yml"
+    ]
   }
 }

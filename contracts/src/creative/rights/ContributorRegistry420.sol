@@ -7,6 +7,7 @@ import "../shared/CreativeEvents420.sol";
 
 interface IContributorProfiles420 {
     function isAuthorized(CreatorId creatorId, address account) external view returns (bool);
+    function isActive(CreatorId creatorId) external view returns (bool);
 }
 
 interface IWorkController420 {
@@ -18,6 +19,7 @@ interface IRecordingController420 {
 }
 
 contract ContributorRegistry420 is CreativeEvents420 {
+    event CreditConsentChanged(bytes32 indexed creditId, uint8 status);
     struct Credit {
         CreativeAssetType assetType;
         uint256 assetId;
@@ -54,7 +56,7 @@ contract ContributorRegistry420 is CreativeEvents420 {
     ) external returns (bytes32 creditId) {
         CreatorId controller = _controller(assetType, assetId);
         if (!creatorProfiles.isAuthorized(controller, msg.sender)) revert CreativeErrors420.Unauthorized();
-        if (CreatorId.unwrap(contributorProfileId) == 0 || roleSchemaVersion == 0) revert CreativeErrors420.InvalidId();
+        if (!creatorProfiles.isActive(contributorProfileId) || roleSchemaVersion == 0) revert CreativeErrors420.InvalidId();
         bytes32 assetKey = CreativeAssetKeys420.key(assetType, assetId);
         uint256 nonce = ++_creditNonces[assetKey];
         creditId = keccak256(abi.encode(assetKey, contributorProfileId, roleSchemaVersion, roleCode, nonce));
@@ -79,6 +81,16 @@ contract ContributorRegistry420 is CreativeEvents420 {
         credit.status = CreditStatus.ACCEPTED;
         credit.acceptedAt = uint64(block.timestamp);
         emit CreditAccepted(creditId, CreatorId.unwrap(credit.contributorProfileId));
+    }
+
+    function rejectOrRevokeCredit(bytes32 creditId) external {
+        Credit storage c = _credits[creditId];
+        if (c.proposedAt == 0) revert CreativeErrors420.NotFound();
+        if (!creatorProfiles.isAuthorized(c.contributorProfileId, msg.sender)) revert CreativeErrors420.Unauthorized();
+        if (c.status == CreditStatus.PROPOSED) c.status = CreditStatus.REJECTED;
+        else if (c.status == CreditStatus.ACCEPTED) c.status = CreditStatus.REVOKED_BY_CONTRIBUTOR;
+        else revert CreativeErrors420.InvalidState();
+        emit CreditConsentChanged(creditId, uint8(c.status));
     }
 
     function credit(bytes32 creditId) external view returns (Credit memory) {

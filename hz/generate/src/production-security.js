@@ -21,6 +21,7 @@ export function createProductionSecurity420({wallet,creative,provider,identity,r
   return Object.freeze({actor,scope,resource,authorized:true});
  };
  const createJobManager=(options={})=>new GenerationJobManager420({...options,requireCanonicalResult:true,
+  verifyReferenceRights:request=>verifyRights({...request,audience:"420hz",at:clock()})===true,
   verifyProviderResult:e=>verifyProvider({...e,audience:"420hz",at:clock()})===true});
  return Object.freeze({guard,createJobManager,
   verifyIdentity:request=>identity.verifyEligibility({...request,audience:"420hz-awards",at:clock()}),

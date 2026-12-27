@@ -10,6 +10,7 @@ interface ICatalogCreatorProfiles420 {
 
 interface ICatalogRecordingRegistry420 {
     function statusOf(RecordingId recordingId) external view returns (AssetStatus);
+    function canDistribute(RecordingId recordingId, CreatorId actor, LicenseId licenseId) external view returns (bool);
 }
 
 contract CatalogRegistry420 {
@@ -36,6 +37,7 @@ contract CatalogRegistry420 {
     mapping(uint256 => Release420) private _releases;
     mapping(uint256 => RecordingId[]) private _tracks;
     mapping(uint256 => mapping(uint256 => bool)) private _trackPresent;
+    mapping(uint256 => mapping(uint256 => LicenseId)) public distributionLicense;
 
     event ReleaseCreated(
         uint256 indexed releaseId,
@@ -100,6 +102,15 @@ contract CatalogRegistry420 {
     }
 
     function addTrack(uint256 releaseId, RecordingId recordingId) external {
+        _addTrack(releaseId, recordingId, LicenseId.wrap(0));
+    }
+
+    function addLicensedTrack(uint256 releaseId, RecordingId recordingId, LicenseId licenseId) external {
+        if (LicenseId.unwrap(licenseId) == 0) revert CreativeErrors420.InvalidId();
+        _addTrack(releaseId, recordingId, licenseId);
+    }
+
+    function _addTrack(uint256 releaseId, RecordingId recordingId, LicenseId licenseId) internal {
         Release420 storage release_ = _requireRelease(releaseId);
         _requireAuthorized(release_.creatorId);
         if (release_.status != ReleaseStatus.DRAFT) revert CreativeErrors420.InvalidTransition();
@@ -109,6 +120,8 @@ contract CatalogRegistry420 {
         if (_tracks[releaseId].length >= MAX_TRACKS_PER_RELEASE) revert CreativeErrors420.InvalidState();
         if (recordings.statusOf(recordingId) != AssetStatus.ACTIVE) revert CreativeErrors420.InvalidState();
 
+        if (!recordings.canDistribute(recordingId, release_.creatorId, licenseId)) revert CreativeErrors420.MissingAuthorization();
+        distributionLicense[releaseId][recordingRaw] = licenseId;
         _trackPresent[releaseId][recordingRaw] = true;
         _tracks[releaseId].push(recordingId);
         release_.updatedAt = uint64(block.timestamp);
@@ -132,6 +145,7 @@ contract CatalogRegistry420 {
             }
         }
         delete _trackPresent[releaseId][recordingRaw];
+        distributionLicense[releaseId][recordingRaw] = LicenseId.wrap(0);
         release_.updatedAt = uint64(block.timestamp);
         emit ReleaseTrackRemoved(releaseId, recordingRaw);
     }
@@ -144,6 +158,7 @@ contract CatalogRegistry420 {
         if (list.length == 0) revert CreativeErrors420.InvalidState();
         for (uint256 i = 0; i < list.length; ++i) {
             if (recordings.statusOf(list[i]) != AssetStatus.ACTIVE) revert CreativeErrors420.InvalidState();
+            if (!recordings.canDistribute(list[i], release_.creatorId, distributionLicense[releaseId][RecordingId.unwrap(list[i])])) revert CreativeErrors420.MissingAuthorization();
         }
         release_.status = ReleaseStatus.PUBLISHED;
         release_.publishedAt = uint64(block.timestamp);
@@ -158,6 +173,12 @@ contract CatalogRegistry420 {
         release_.status = ReleaseStatus.WITHDRAWN;
         release_.updatedAt = uint64(block.timestamp);
         emit ReleaseWithdrawn(releaseId);
+    }
+
+    function isTrackDistributionAuthorized(uint256 releaseId, RecordingId recordingId) external view returns (bool) {
+        Release420 storage r = _requireRelease(releaseId);
+        return r.status == ReleaseStatus.PUBLISHED && _trackPresent[releaseId][RecordingId.unwrap(recordingId)] &&
+            recordings.canDistribute(recordingId, r.creatorId, distributionLicense[releaseId][RecordingId.unwrap(recordingId)]);
     }
 
     function release(uint256 releaseId) external view returns (Release420 memory) {

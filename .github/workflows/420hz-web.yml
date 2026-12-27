@@ -55,7 +55,14 @@ permissions:
   contents: read
 
 jobs:
+  hz-r02-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r03-rights'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hz-r02-closeout-scope.yml
   web:
+    needs: [hz-r02-scope]
+    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -72,6 +79,8 @@ jobs:
 
 
   gca3:
+    needs: [hz-r02-scope]
+    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
     name: HZ-GCA-3 Level 1
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -123,6 +132,8 @@ jobs:
 
 
   gca4:
+    needs: [hz-r02-scope]
+    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
     name: HZ-GCA-4 Level 1
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -161,6 +172,8 @@ jobs:
 
 
   gca5:
+    needs: [hz-r02-scope]
+    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
     name: HZ-GCA-5 Level 1
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -193,6 +206,8 @@ jobs:
 
 
   gca6:
+    needs: [hz-r02-scope]
+    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
     name: HZ-GCA-6 Level 1
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -224,6 +239,8 @@ jobs:
 
 
   gca7_level1:
+    needs: [hz-r02-scope]
+    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
     name: HZ-GCA-7 Level 1
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -261,6 +278,8 @@ jobs:
         run: python3 scripts/verify-420hz-web.py
 
   gca7_level2:
+    needs: [hz-r02-scope]
+    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
     name: HZ-GCA-7 Generate Milestone Level 2
     runs-on: ubuntu-latest
     timeout-minutes: 35

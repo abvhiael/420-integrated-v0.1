@@ -69,24 +69,26 @@ export class GenerationJobStore420 {
 }
 
 export class GenerationJobManager420 {
-  constructor({ store = new GenerationJobStore420(), now = () => Date.now(), verifyProviderResult = null, requireCanonicalResult = false } = {}) {
+  constructor({ store = new GenerationJobStore420(), now = () => Date.now(), verifyProviderResult = null, requireCanonicalResult = false, verifyReferenceRights = null } = {}) {
     this.store = store;
     this.now = now;
     if (requireCanonicalResult && typeof verifyProviderResult !== "function") throw new GenerationError420("INVALID_REQUEST", "canonical provider verifier required");
     this.verifyProviderResult = verifyProviderResult;
     this.requireCanonicalResult = requireCanonicalResult;
+    this.verifyReferenceRights = verifyReferenceRights;
   }
 
-  create(input, { clientRequestId = null, timeoutMs = 10 * 60_000 } = {}) {
+  create(input, { clientRequestId = null, timeoutMs = 10 * 60_000, actor = null, rightsProof = null } = {}) {
     if (!Number.isInteger(timeoutMs) || timeoutMs <= 0 || timeoutMs > 60 * 60_000) {
       throw new GenerationError420("INVALID_REQUEST", "timeoutMs must be a positive integer no greater than one hour");
     }
 
     const request = buildGenerationRequest420(input, { expectedClientRequestId: clientRequestId });
     const requestDigest = digest420(request);
+    if (this.requireCanonicalResult && request.referenceAudio && (typeof actor !== "string" || !actor || typeof rightsProof !== "string" || !rightsProof || typeof this.verifyReferenceRights !== "function")) throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED", "canonical actor-bound reference consent required");
     const existing = this.store.getByClientRequestId(request.clientRequestId);
     if (existing) {
-      if (existing.requestDigest !== requestDigest) {
+      if (existing.requestDigest !== requestDigest || (this.requireCanonicalResult && existing.actor !== actor)) {
         throw new GenerationError420("REPLAY_CONFLICT", "client request id is already bound to different material");
       }
       return existing;
@@ -99,6 +101,8 @@ export class GenerationJobManager420 {
       clientRequestId: request.clientRequestId,
       requestDigest,
       request,
+      actor,
+      rightsProof: typeof rightsProof === "string" ? rightsProof : null,
       state: "DRAFT",
       quote: null,
       provider: null,
@@ -122,6 +126,7 @@ export class GenerationJobManager420 {
 
     let descriptor;
     try {
+      this.#assertReferenceRights(job, "QUOTE");
       descriptor = await provider.descriptor();
       const supported = assertProviderSupportsRequest420(descriptor, job.request, { modelId, modelVersion });
       const quote = await provider.quote({
@@ -168,6 +173,7 @@ export class GenerationJobManager420 {
     try {
       const descriptor = await provider.descriptor();
       this.#assertProviderBinding(job, descriptor);
+      this.#assertReferenceRights(job, "SUBMIT");
       job.submitAttempts += 1;
       const idempotencyKey = `hzgen-submit:${digest420({
         clientRequestId: job.clientRequestId,
@@ -248,6 +254,7 @@ export class GenerationJobManager420 {
         throw new GenerationError420("MALFORMED_RESULT", "provider returned unknown lifecycle status");
       }
 
+      this.#assertReferenceRights(job, "RESULT");
       job.outputManifest = validateOutputManifest420(status.outputManifest, {
         providerId: job.provider.providerId,
         providerRevision: job.provider.providerRevision,
@@ -322,6 +329,16 @@ export class GenerationJobManager420 {
 
   get(jobId) {
     return this.#get(jobId);
+  }
+
+  #assertReferenceRights(job, action) {
+    if (!this.requireCanonicalResult || !job.request.referenceAudio) return;
+    const reference = job.request.referenceAudio;
+    if (typeof this.verifyReferenceRights !== "function" || this.verifyReferenceRights({
+      actor: job.actor, proof: job.rightsProof, scope: "GENERATION_REFERENCE", action,
+      resource: reference.sourceRecordingId, storageRef: reference.storageRef, authorizationRef: reference.authorizationRef,
+      requestDigest: job.requestDigest, jobId: job.jobId, at: this.now()
+    }) !== true) throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED", "reference consent is revoked, expired or not bound to this actor and request");
   }
 
   #get(jobId) {

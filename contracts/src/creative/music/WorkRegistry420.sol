@@ -51,6 +51,11 @@ contract WorkRegistry420 is CreativeEvents420 {
         uint32 version = 1;
         if (previous != 0) {
             Work420 storage prior = _requireWork(previous);
+            if (prior.status != AssetStatus.ACTIVE ||
+                !creatorProfiles.isAuthorized(prior.registrantProfileId, msg.sender) ||
+                CreatorId.unwrap(prior.registrantProfileId) != CreatorId.unwrap(registrantProfileId)) {
+                revert CreativeErrors420.Unauthorized();
+            }
             family = WorkId.unwrap(prior.familyId);
             version = prior.version + 1;
         }
@@ -90,6 +95,7 @@ contract WorkRegistry420 is CreativeEvents420 {
     function setAuthorizationPolicyVersion(WorkId workId, uint32 policyVersion) external {
         Work420 storage work = _requireWork(WorkId.unwrap(workId));
         if (!creatorProfiles.isAuthorized(work.registrantProfileId, msg.sender)) revert CreativeErrors420.Unauthorized();
+        if (policyVersion == 0 || policyVersion <= work.authorizationPolicyVersion) revert CreativeErrors420.InvalidTransition();
         work.authorizationPolicyVersion = policyVersion;
         work.updatedAt = uint64(block.timestamp);
     }

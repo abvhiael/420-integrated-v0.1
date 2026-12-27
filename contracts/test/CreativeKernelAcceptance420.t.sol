@@ -278,6 +278,125 @@ contract CreativeKernelAcceptance420Test {
         require(vault.pool(recordingKey).totalReceived == 1, "current did not receive remainder");
     }
 
+    function testForeignWorkVersionCannotBeRegistered() public {
+        WorkId workId = _createActiveWorkWithContributors();
+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);
+        vm.prank(REMIXER);
+        works.registerWork(remixerId, workId, keccak256("stolen"), keccak256("meta"), keccak256("prov"),
+            ProvenanceClass.EXTERNAL_DECLARED, RightsStatus.RIGHTS_DECLARED);
+    }
+
+    function testOfferWithdrawalAndLicenseTerminationFailClosed() public {
+        WorkId workId = _createActiveWorkWithContributors();
+        RecordingId original = _createActiveOriginalWithContributors(workId);
+        uint256 mask = CreativePermissions420.CREATE_REMIX | CreativePermissions420.USE_MASTER | CreativePermissions420.COMMERCIALIZE;
+        vm.prank(ALICE);
+        uint256 offerId = licenses.createRecordingOffer(original, mask, 0, 0, 0, 0, keccak256("terms"));
+        vm.prank(REMIXER);
+        LicenseId l = licenses.acceptOffer(offerId, remixerId);
+        require(auth.canCreateDerivative(remixerId, workId, original, RecordingClass.REMIX, l), "valid grant rejected");
+        require(!auth.canCreateDerivative(carolId, workId, original, RecordingClass.REMIX, l), "cross-actor reuse");
+        vm.prank(ALICE);
+        licenses.withdrawOffer(offerId);
+        require(auth.canCreateDerivative(remixerId, workId, original, RecordingClass.REMIX, l), "withdrawal terminated existing grant");
+        vm.expectRevert(CreativeErrors420.NotFound.selector);
+        vm.prank(CAROL);
+        licenses.acceptOffer(offerId, carolId);
+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);
+        vm.prank(CAROL);
+        licenses.terminateLicense(l, keccak256("unauthorized"));
+        vm.prank(REMIXER);
+        licenses.terminateLicense(l, keccak256("surrender"));
+        require(!auth.canCreateDerivative(remixerId, workId, original, RecordingClass.REMIX, l), "revoked grant reused");
+        require(!licenses.hasPermissions(LicenseId.wrap(0), remixerId, CreativeAssetType.RECORDING, RecordingId.unwrap(original), 0), "empty grant");
+    }
+
+    function testExpiredTransferReservationCanBeReleased() public {
+        WorkId workId = _createActiveWorkWithContributors();
+        uint64 expiry = uint64(block.timestamp + 1);
+        vm.prank(ALICE);
+        uint256 id = rights.proposeTransfer(CreativeAssetType.WORK, WorkId.unwrap(workId), CreatorId.unwrap(aliceId), CreatorId.unwrap(carolId), 6000, expiry);
+        vm.warp(expiry);
+        vm.expectRevert(CreativeErrors420.TransferNotPending.selector);
+        vm.prank(CAROL);
+        rights.acceptTransfer(id);
+        rights.cancelTransfer(id);
+        vm.prank(ALICE);
+        rights.proposeTransfer(CreativeAssetType.WORK, WorkId.unwrap(workId), CreatorId.unwrap(aliceId), CreatorId.unwrap(carolId), 6000, 0);
+    }
+
+    function testTrainingPermissionCannotAuthorizeTransformation() public {
+        WorkId workId = _createActiveWorkWithContributors();
+        RecordingId original = _createActiveOriginalWithContributors(workId);
+        vm.prank(ALICE);
+        auth.setPolicy(CreativeAssetType.WORK, WorkId.unwrap(workId), PolicyPreset.CUSTOM,
+            CreativePermissions420.AI_TRANSFORM | CreativePermissions420.COMMERCIALIZE, 0, 0, 0, keccak256("work-transform"));
+        vm.prank(ALICE);
+        auth.setPolicy(CreativeAssetType.RECORDING, RecordingId.unwrap(original), PolicyPreset.CUSTOM,
+            CreativePermissions420.USE_MASTER | CreativePermissions420.COMMERCIALIZE, CreativePermissions420.AI_TRANSFORM, 0, 0, keccak256("training-only"));
+        require(auth.hasCreativeTrainingDeclaration(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), "training not available");
+        require(!auth.canCreateDerivative(remixerId, workId, original, RecordingClass.AI_DERIVATIVE, LicenseId.wrap(0)), "training reused as transformation");
+        vm.prank(ALICE);
+        auth.revokePolicy(CreativeAssetType.RECORDING, RecordingId.unwrap(original));
+        require(!auth.hasCreativeTrainingDeclaration(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), "revoked training");
+    }
+
+    function testDistributionRequiresOwnerOrSpecificLiveLicense() public {
+        WorkId workId = _createActiveWorkWithContributors();
+        RecordingId original = _createActiveOriginalWithContributors(workId);
+        require(recordings.canDistribute(original, aliceId, LicenseId.wrap(0)), "owner denied");
+        require(!recordings.canDistribute(original, remixerId, LicenseId.wrap(0)), "unlicensed distribution");
+        vm.prank(ALICE);
+        uint256 offerId = licenses.createRecordingOffer(original, CreativePermissions420.DISTRIBUTE | CreativePermissions420.COMMERCIALIZE, 0, 0, 0, 0, keccak256("distribution"));
+        vm.prank(REMIXER);
+        LicenseId l = licenses.acceptOffer(offerId, remixerId);
+        require(recordings.canDistribute(original, remixerId, l), "license denied");
+        require(!recordings.canDistribute(original, carolId, l), "cross-actor distribution");
+        vm.prank(REMIXER);
+        licenses.terminateLicense(l, keccak256("revoked"));
+        require(!recordings.canDistribute(original, remixerId, l), "revocation bypass");
+    }
+
+    function testScopedVoiceConsentCannotBeReusedForDifferentActorPurposeOrRequest() public {
+        bytes32 scope = keccak256("canonical-request-A");
+        uint64 expiry = uint64(block.timestamp + 100);
+        vm.expectRevert(CreativeErrors420.MissingAuthorization.selector);
+        vm.prank(ALICE);
+        auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,
+            scope, keccak256("consent-terms"), 0, expiry);
+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);
+        vm.prank(ALICE);
+        auth.bindConsentSubject(aliceId, keccak256("verified-performer"));
+        auth.bindConsentSubject(aliceId, keccak256("verified-performer"));
+        vm.expectRevert(CreativeErrors420.InvalidPermissionMask.selector);
+        vm.prank(ALICE);
+        auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.AI_TRAINING,
+            scope, keccak256("training"), 0, expiry);
+        vm.prank(ALICE);
+        uint256 id = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,
+            scope, keccak256("consent-terms"), 0, expiry);
+        require(auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), "valid consent denied");
+        require(!auth.hasScopedConsent(id, aliceId, carolId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), "actor replay");
+        require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.AI_TRAINING, scope), "purpose replay");
+        require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, keccak256("request-B")), "scope replay");
+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);
+        vm.prank(CAROL);
+        auth.revokeScopedConsent(id);
+        vm.prank(ALICE);
+        auth.revokeScopedConsent(id);
+        require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), "revoked consent");
+        vm.prank(ALICE);
+        uint256 second = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,
+            scope, keccak256("consent-terms-2"), 0, expiry);
+        auth.unbindConsentSubject(aliceId);
+        require(!auth.hasScopedConsent(second, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), "identity revocation bypass");
+        vm.prank(ALICE);
+        id = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.REFERENCE_AUDIO,
+            scope, keccak256("reference-terms"), 0, expiry);
+        vm.warp(expiry);
+        require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.REFERENCE_AUDIO, scope), "expired consent");
+    }
+
     function _registerWorkOnly() internal returns (WorkId workId) {
         vm.prank(ALICE);
         workId = works.registerWork(

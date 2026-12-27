@@ -1,0 +1,38 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestCA08AuthenticatedAdversarial
+    ca08_security_integration_test.go:77: CA08 ATOMIC DENIAL PASS anonymous
+    ca08_security_integration_test.go:78: CA08 ATOMIC DENIAL PASS outsider
+    ca08_security_integration_test.go:83: CA08 OPPONENT PARTNER STOCK AND BURIED DISCARD PRIVACY PASS
+    ca08_security_integration_test.go:85: CA08 ATOMIC DENIAL PASS seat impersonation
+    ca08_security_integration_test.go:86: CA08 ATOMIC DENIAL PASS out of turn
+    ca08_security_integration_test.go:87: CA08 ATOMIC DENIAL PASS invalid pile capture
+    ca08_security_integration_test.go:92: CA08 ATOMIC DENIAL PASS injection score
+    ca08_security_integration_test.go:92: CA08 ATOMIC DENIAL PASS injection bonus
+    ca08_security_integration_test.go:92: CA08 ATOMIC DENIAL PASS injection wager
+    ca08_security_integration_test.go:92: CA08 ATOMIC DENIAL PASS injection wallet
+    ca08_security_integration_test.go:92: CA08 ATOMIC DENIAL PASS injection deck
+    ca08_security_integration_test.go:92: CA08 ATOMIC DENIAL PASS injection stock
+    ca08_security_integration_test.go:97: CA08 ATOMIC DENIAL PASS oversized payload
+    ca08_security_integration_test.go:102: CA08 IDENTICAL REPLAY PASS
+    ca08_security_integration_test.go:104: CA08 ATOMIC DENIAL PASS forged card identity
+    ca08_security_integration_test.go:105: CA08 ATOMIC DENIAL PASS opponent card identity
+    ca08_security_integration_test.go:106: CA08 ATOMIC DENIAL PASS stock card identity
+    ca08_security_integration_test.go:109: CA08 ATOMIC DENIAL PASS duplicate card references
+    ca08_security_integration_test.go:110: CA08 ATOMIC DENIAL PASS below opening minimum
+    ca08_security_integration_test.go:118: CA08 ATOMIC DENIAL PASS unauthorized permission response
+    ca08_security_integration_test.go:120: CA08 ATOMIC DENIAL PASS requester answering own permission
+    ca08_security_integration_test.go:125: CA08 PRIVATE ROOM DENIAL PASS
+--- PASS: TestCA08AuthenticatedAdversarial (0.36s)
+=== RUN   TestCA08SharedPostgresConcurrency
+    ca08_security_integration_test.go:151: CA08 TWO ROOMS TWO DATABASE POOLS DUPLICATE AND COMPETING COMMANDS PASS
+    ca08_security_integration_test.go:163: CA08 RECONNECT PROJECTION RACE PASS
+    ca08_security_integration_test.go:177: CA08 SIMULTANEOUS INVITATION ACCEPTANCE PASS
+--- PASS: TestCA08SharedPostgresConcurrency (0.18s)
+=== RUN   TestCA08TerminalPersistenceAndHistory
+    ca08_security_integration_test.go:227: CA08 TERMINAL RACE IMMUTABLE HISTORY AND POST-TERMINAL DENIAL PASS commands=523 hands=5
+--- PASS: TestCA08TerminalPersistenceAndHistory (44.47s)
+=== RUN   TestCA08CanonicalWireBoundary
+    ca08_wire_test.go:63: CA08 CANONICAL WIRE BOUNDARY PASS
+--- PASS: TestCA08CanonicalWireBoundary (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/services/bong-goggles-account-social	46.046s

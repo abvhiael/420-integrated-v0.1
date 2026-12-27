@@ -1,0 +1,94 @@
+{
+  "milestone": "GFX-02",
+  "sourceCommit": "f72ce858be18599329fb16af1c12585edaeb3a56",
+  "checks": [
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-primary.png",
+      "archivePath": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-primary--rev-0001.png",
+      "canonicalBlob": "635d94b5366dbed01057f78f8dba2a076e43bf23",
+      "archivedBlob": "635d94b5366dbed01057f78f8dba2a076e43bf23",
+      "byteLength": 3596136,
+      "sha256": "46e3104d575874b7f04bfde4e7b4ca5d6dcbf41a621a490ace56dd11850b6493",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
+      "archivePath": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-02--rev-0001.png",
+      "canonicalBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+      "archivedBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+      "byteLength": 3331980,
+      "sha256": "88a9416c0255499ecad39af325e192ed7dc3b1d246ab1f1fcf767caf4cbc965b",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
+      "archivePath": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-07--rev-0001.png",
+      "canonicalBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+      "archivedBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+      "byteLength": 3024933,
+      "sha256": "9b6c3253d5f47ba355c8f8789ea911aff7de536cc03b0978b3757b5178491ee9",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png",
+      "archivePath": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-20--rev-0001.png",
+      "canonicalBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+      "archivedBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+      "byteLength": 3094497,
+      "sha256": "a0bf040e56e8ebf180eb921db5029a63234a31ea3c1db2de4ebd4129fd51d955",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png",
+      "archivePath": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/wallpapers/abl-wallpaper-title-screen--rev-0001.png",
+      "canonicalBlob": "f79b1d8a7334ed63a2413a93b055fa3a04987916",
+      "archivedBlob": "f79b1d8a7334ed63a2413a93b055fa3a04987916",
+      "byteLength": 3394550,
+      "sha256": "b3f63a2b32d072fb913c030a8105e4b9601cf11b5dd3bdc730f136ed5f7df70c",
+      "match": true
+    }
+  ],
+  "sourceEvidence": {
+    "path": "qualification/abl-gfx02/source-verification.json",
+    "blob": "78b2e408c1eb3fece60008d577d8ff17218a6770",
+    "independentOriginalSHA256Results": [
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-primary.png",
+        "sha256": "46e3104d575874b7f04bfde4e7b4ca5d6dcbf41a621a490ace56dd11850b6493",
+        "match": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
+        "sha256": "88a9416c0255499ecad39af325e192ed7dc3b1d246ab1f1fcf767caf4cbc965b",
+        "match": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
+        "sha256": "9b6c3253d5f47ba355c8f8789ea911aff7de536cc03b0978b3757b5178491ee9",
+        "match": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png",
+        "sha256": "a0bf040e56e8ebf180eb921db5029a63234a31ea3c1db2de4ebd4129fd51d955",
+        "match": true
+      },
+      {
+        "path": "bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png",
+        "sha256": "b3f63a2b32d072fb913c030a8105e4b9601cf11b5dd3bdc730f136ed5f7df70c",
+        "match": true
+      }
+    ]
+  },
+  "historicalEvidence": [
+    {
+      "path": "qualification/abl-gfx02/local-master-candidates.json",
+      "blob": "cfabacf57b7ef1f31d30bca562eb483ae7deac04"
+    },
+    {
+      "path": "qualification/abl-gfx02/ci-path-filter-preflight.json",
+      "blob": "c0fd7e6dca312a7b30239281a4bed12c0a3b8ad8"
+    }
+  ],
+  "method": "Retained independently observed exact branch readback of all five canonical and archived original blobs (f72ce858 and preceding 0389e912), byte lengths and inventory hashes. The retained source verification independently matched actual GitHub byte SHA-256. No unchanged artwork requalified.",
+  "allMatched": true
+}

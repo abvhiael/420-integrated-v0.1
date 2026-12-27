@@ -31,77 +31,39 @@ def check_archive(ref,run,source,digest,count):
         assert paths=={n for n in z.namelist() if not n.endswith('/')}-{'SHA256SUMS'}
         return {n:z.read(n) for n in paths}
 def verify(base,head,event):
+    # Preserve the complete previously successful 50-workflow candidate.
+    previous='7114c3604866d3e9f631cb42715a355d6e76ebaa'
+    previous_base='1929a7b4e8f2cd72e05a521a7122f46fb129f708'
+    current_base='32cffd30a264d657cefae072cce13e539b7a7f51'
+    reconciled=set([".github/workflows/bc-4-2-word-salad.yml",".github/workflows/bc-4-4-2-browser.yml",".github/workflows/bg-backgammon-qualification.yml",".github/workflows/bong-goggles-web.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml"])
+    metadata={ROOT+'exact-scope.json',ROOT+'verify-closeout.py'}
     assert git('rev-parse','HEAD').decode().strip()==head
     assert event in ('pull_request','push')
     actual_base=git('merge-base',base,head).decode().strip() if event=='pull_request' else base
-    assert actual_base==MERGE_BASE,('integration base changed',actual_base)
-    git('merge-base','--is-ancestor',ANCHOR,actual_base)
+    assert actual_base==current_base,('integration base advanced',actual_base)
+    git('merge-base','--is-ancestor',previous,head)
+    git('merge-base','--is-ancestor',current_base,head)
+    prior=json.loads(read(previous,ROOT+'exact-scope.json'))
     m=json.loads(read(head,ROOT+'exact-scope.json'))
-    assert m['qualifiedSource']==Q and m['archiveCommit']==ARCHIVED and m['integrationBase']==ANCHOR
-    pre=m['preScopeCommit']
-    git('merge-base','--is-ancestor',pre,head)
-    sourcepaths=changes(ORIGINAL,Q)
-    webpaths={p for p in sourcepaths if p.startswith('bong-goggles/web/')}
-    assert len(webpaths)==9
-    assert all(read(head,p)==read(Q,p) for p in webpaths),'qualified implementation changed'
-    concurrent=changes(Q,head)
-    assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/branding/') for p in concurrent if p.startswith('bong-goggles/web/')),'unexpected web change since qualification'
-    actual=changes(actual_base,head)
-    expected=set(m['paths'])
-    assert actual==expected,('scope delta',sorted(actual^expected))
-    assert m['mainReconciliation']=={'base':MERGE_BASE,'passedHead':PASSED,'schedulerPaths':sorted(RECONCILED)}
-    git('merge-base','--is-ancestor',PASSED,head)
-    advanced=changes(ANCHOR,MERGE_BASE)
-    assert advanced & expected == RECONCILED,'unexpected concurrent overlap'
-    assert changes(PASSED,head)==advanced|{ROOT+'exact-scope.json',ROOT+'verify-closeout.py'},'unexpected merge reconciliation changes'
-    assert all(read(head,p)==read(MERGE_BASE,p) for p in advanced-RECONCILED),'concurrent main work changed'
-    passed=json.loads(read(PASSED,ROOT+'exact-scope.json'))
-    assert expected==set(passed['paths'])|RECONCILED
-    assert all(read(head,p)==read(PASSED,p) for p in set(passed['paths'])-RECONCILED-{ROOT+'exact-scope.json',ROOT+'verify-closeout.py'}),'previously qualified PR content changed'
-    assert all(m['schedulerBlobs'][p]==h for p,h in passed['schedulerBlobs'].items() if p not in RECONCILED|{ROOT+'verify-closeout.py'}),'unrelated scheduler changed'
-    assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/branding/') for p in changes(ANCHOR,actual_base) if p.startswith('bong-goggles/web/')),'new concurrent web code'
-    prescope=changes(ANCHOR,pre)
-    pins=m['schedulerBlobs']
-    # The only post-qualified document changes are exact repository-link repairs.
-    # Preserve the previous successfully scoped candidate and all substantive text.
-    import posixpath
-    repair_base='5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6'
-    corrections=m['documentationLinkCorrections']
-    assert corrections['base']==repair_base
-    git('merge-base','--is-ancestor',repair_base,head)
-    repairs=corrections['documents']
-    assert len(repairs)==25
-    assert changes(repair_base,PASSED)==set(repairs)|{ROOT+'verify-closeout.py',ROOT+'exact-scope.json'}
-    prior=json.loads(read(repair_base,ROOT+'exact-scope.json'))
-    assert set(prior['paths'])==prescope|set(passed['schedulerBlobs'])|{ROOT+'exact-scope.json'}
-    assert expected==prescope|set(pins)|{ROOT+'exact-scope.json'}|set(repairs)
-    assert all(read(head,p)==read(pre,p) for p in prescope-set(pins)-set(repairs)),'closeout or evidence changed'
-    assert all(read(repair_base,p)==read(pre,p) for p in prescope-set(pins)),'prior acceptance changed'
-    prefix='https://github.com/abvhiael/420-integrated-v0.1/blob/'+repair_base+'/'
-    count=0
-    for p,links in repairs.items():
-        assert p.startswith('docs/') and p.endswith('.md')
-        raw=read(repair_base,p).decode()
-        for link in links:
-            target=posixpath.normpath(posixpath.join(posixpath.dirname(p),link))
-            assert not target.startswith(('docs/','../','/')) and link.startswith('../')
-            git('cat-file','-e',repair_base+':'+target)
-            anchor=']('+link+')'
-            n=raw.count(anchor)
-            assert n>0,(p,link)
-            count+=n
-            raw=raw.replace(anchor,']('+prefix+target+')')
-        assert raw.encode()==read(head,p),('non-link documentation modification',p)
-    assert count==49
-    print('TB-01: 49 exact documentation link corrections; all original targets verified')
-    print('TB-01: concurrent main changes preserved; three scheduler conflicts and existing dispatcher reconciled')
-    assert all(blob(head,p)==h for p,h in pins.items()),'scheduler source changed'
-    assert all(p.startswith('.github/workflows/') or p==ROOT+'verify-closeout.py' for p in pins)
-    assert m['qualifiedSourcePaths']==sorted(webpaths)
-    for p in expected:
-        assert p.startswith(('bong-goggles/web/','docs/','qualification/tb01/','.github/workflows/')),p
-    archived_paths={p for p in changes(ORIGINAL,ARCHIVED) if p.startswith(ROOT)}
-    assert all(read(head,p)==read(ARCHIVED,p) for p in archived_paths),'archive changed'
+    assert m['qualifiedSource']==prior['qualifiedSource']==Q
+    assert m['archiveCommit']==prior['archiveCommit']==ARCHIVED
+    assert m['latestReconciliation']=={'base':current_base,'passedHead':previous,'schedulerPaths':sorted(reconciled)}
+    expected=set(prior['paths'])
+    assert expected==set(m['paths'])==changes(current_base,head)
+    advanced=changes(previous_base,current_base)
+    assert advanced & expected==reconciled
+    assert changes(previous,head)==advanced|metadata
+    git('diff','--exit-code',current_base,head,'--',*sorted(advanced-reconciled))
+    assert all(read(head,p)==read(previous,p) for p in expected-reconciled-metadata),'qualified PR content changed'
+    assert set(m['schedulerBlobs'])==set(prior['schedulerBlobs'])
+    assert all(blob(head,p)==h for p,h in m['schedulerBlobs'].items())
+    assert all(m['schedulerBlobs'][p]==h for p,h in prior['schedulerBlobs'].items() if p not in reconciled|metadata)
+    sourcepaths={p for p in changes(ORIGINAL,Q) if p.startswith('bong-goggles/web/')}
+    assert len(sourcepaths)==9 and m['qualifiedSourcePaths']==sorted(sourcepaths)
+    assert all(read(head,p)==read(Q,p) for p in sourcepaths)
+    assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/') for p in advanced if p.startswith('bong-goggles/web/'))
+    assert m['documentationLinkCorrections']==prior['documentationLinkCorrections']
+    print('TB-01: 50 successful workflow results retained; exact concurrent main reconciliation verified')
     a=check_archive(head,52170740898,'fa4912e7c832a613e5a53f84f67985af7c66dfcf','ceec98d2b8bbadba9f3b9293a1961c355cf34baf96c50eca1ba0e804a35fca21',3)
     b=check_archive(head,52171892123,'4b846d1f7bc2b0cb5ac90aa4fcb8d8a8d6c25df3','2fbf661d7a377eda4c184ec27e6ae460fa354bb4067c0639234520d837da2f2f',9)
     c=check_archive(head,52173495514,Q,'e05f6d5d34561020643c55dd0550a4ccfac25c761df2c7daf02ba244002cac1d',16)
@@ -114,7 +76,7 @@ def verify(base,head,event):
     assert len(r['sourceAssets'])==94 and len(r['publishedAssets'])==90 and len(h)==91
     assert all(h[x['path']]==x['sha256'] for x in r['publishedAssets'])
     assert h['asset-manifest.json']==sha(c['runtime-asset-manifest.json'])
-    print('TB-01 exact source, 28 archive member hashes, 91 manifest entries, canonical roadmap and '+str(len(pins))+' scheduler pins PASS')
+    print('TB-01 exact source, 28 archive member hashes, 91 manifest entries, canonical roadmap and '+str(len(m['schedulerBlobs']))+' scheduler pins PASS')
 if __name__=='__main__':
     verify(os.environ['BASE'],os.environ['HEAD'],os.environ['EVENT'])
     with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('isolated=true\n')

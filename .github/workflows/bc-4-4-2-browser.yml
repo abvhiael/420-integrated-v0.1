@@ -3,11 +3,37 @@ on:
   pull_request:
     paths:
       - 'bong-goggles/web/**'
+      - '!bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-02--rev-0001.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-07--rev-0001.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-20--rev-0001.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-primary--rev-0001.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/wallpapers/abl-wallpaper-title-screen--rev-0001.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/88412108-f7cf-4884-b5ad-ebbca838ed55.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/a'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-primary.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/a'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png'
       - '.github/workflows/bc-4-4-2-browser.yml'
   push:
     branches: [main]
     paths:
       - 'bong-goggles/web/**'
+      - '!bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-02--rev-0001.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-07--rev-0001.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-20--rev-0001.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-primary--rev-0001.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/wallpapers/abl-wallpaper-title-screen--rev-0001.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/88412108-f7cf-4884-b5ad-ebbca838ed55.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/a'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-primary.png'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/a'
+      - '!bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png'
       - '.github/workflows/bc-4-4-2-browser.yml'
   workflow_dispatch:
 permissions:
@@ -64,6 +90,8 @@ jobs:
   live-authenticated:
     needs: [tb01-scope, dependency-scope]
     if: ${{ always() && (needs.tb01-scope.result != 'success' || needs.tb01-scope.outputs.isolated != 'true') && (!cancelled() && (needs.dependency-scope.result == 'success') && (needs.dependency-scope.outputs.required == 'true' && (vars.BC442_LIVE_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')))) }}
+    # Never expose secrets to fork code. Require opt-in and a protected environment
+    # with reviewers before supplying dedicated, short-lived test credentials.
     environment: bc442-live-acceptance
     runs-on: ubuntu-latest
     timeout-minutes: 15

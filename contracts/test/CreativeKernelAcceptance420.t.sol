@@ -11,6 +11,10 @@ import "../src/creative/rights/LicenseRegistry420.sol";
 import "../src/creative/economics/RoyaltyScheduleRegistry420.sol";
 import "../src/creative/economics/RoyaltyVault420.sol";
 import "../src/creative/economics/RoyaltyRouter420.sol";
+import "../src/creative/catalog/CatalogRegistry420.sol";
+import "../src/creative/media/MediaManifestRegistry420.sol";
+import "../src/creative/media/StorageSourceRegistry420.sol";
+import "../src/creative/media/PlaybackAccounting420.sol";
 
 interface VmAcceptance420 {
     function deal(address who, uint256 newBalance) external;
@@ -395,6 +399,38 @@ contract CreativeKernelAcceptance420Test {
             scope, keccak256("reference-terms"), 0, expiry);
         vm.warp(expiry);
         require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.REFERENCE_AUDIO, scope), "expired consent");
+    }
+
+    function testPublishedRecordingPlaybackLifecycle() public {
+        RecordingId id = _createActiveOriginalWithContributors(_createActiveWorkWithContributors());
+        CatalogRegistry420 catalog = new CatalogRegistry420(address(profiles), address(recordings));
+        MediaManifestRegistry420 media = new MediaManifestRegistry420(address(recordings), address(profiles));
+        StorageSourceRegistry420 sources = new StorageSourceRegistry420(address(recordings), address(profiles));
+        PlaybackResolver420 resolver = new PlaybackResolver420(address(media), address(sources), address(catalog));
+        PlaybackAccounting420 accounting = new PlaybackAccounting420(address(this), address(recordings), address(resolver));
+        accounting.setAttestor(address(this), true);
+        accounting.setSubmitter(address(this), true);
+        vm.prank(ALICE);
+        uint256 releaseId = catalog.createRelease(aliceId, CatalogRegistry420.ReleaseType.SINGLE, keccak256("metadata"), keccak256("art"));
+        vm.prank(ALICE); catalog.addTrack(releaseId, id);
+        vm.prank(ALICE); media.publishMediaManifest(id, keccak256("media-manifest"), keccak256("master-original"), keccak256("tech"),
+            keccak256("locator"), keccak256("recording-prov"), 60000);
+        vm.prank(ALICE); uint64 sourceId = sources.addSource(id, keccak256("storage"), keccak256("locator"), keccak256("master-original"), keccak256("proof"), 1);
+        vm.expectRevert(CreativeErrors420.MissingAuthorization.selector);
+        resolver.resolvePublished(releaseId, id);
+        vm.prank(ALICE); catalog.publishRelease(releaseId);
+        require(resolver.resolvePublished(releaseId, id).sourceId == sourceId, "published source");
+        bytes32 session = keccak256("real session");
+        accounting.openSession(session, keccak256("listener"), releaseId, id);
+        vm.warp(block.timestamp + 30);
+        accounting.closeSession(session, 30000);
+        bytes32[] memory ids = new bytes32[](1); ids[0] = session;
+        accounting.submitQualifiedEvents(keccak256("batch"), uint64(block.timestamp / 1 days + 1), keccak256(abi.encode(ids)), ids);
+        require(accounting.lifetimeAggregate(id).playCount == 1, "qualified play");
+        vm.prank(ALICE); sources.updateSourceState(id, sourceId, StorageSourceRegistry420.SourceState.UNAVAILABLE, keccak256("offline"));
+        vm.expectRevert(CreativeErrors420.NotFound.selector); resolver.resolvePublished(releaseId, id);
+        vm.prank(ALICE); catalog.withdrawRelease(releaseId);
+        vm.expectRevert(CreativeErrors420.MissingAuthorization.selector); resolver.resolvePublished(releaseId, id);
     }
 
     function _registerWorkOnly() internal returns (WorkId workId) {

@@ -1,0 +1,235 @@
+{
+  "milestone": "GFX-02",
+  "status": "merged-and-qualified-for-formal-closure",
+  "closedOn": "2026-12-27",
+  "pullRequest": 1866,
+  "pullRequestUrl": "https://github.com/abvhiael/420-integrated-v0.1/pull/1866",
+  "qualifiedSourceCommit": "699526ba6cd11c5728902cce815f4a958a41821c",
+  "preMergeMain": "1929a7b4e8f2cd72e05a521a7122f46fb129f708",
+  "mergeCommit": "4df3fdb94c336f62d13193adf0e2b01df6aafb73",
+  "mergeParents": [
+    "1929a7b4e8f2cd72e05a521a7122f46fb129f708",
+    "699526ba6cd11c5728902cce815f4a958a41821c"
+  ],
+  "verifiedMergedFileEntries": 22,
+  "verifiedChangedPathsIncludingRenameSource": 23,
+  "mergedFiles": [
+    {
+      "path": ".github/workflows/bc-4-2-word-salad.yml",
+      "previousPath": null,
+      "expectedBlob": "4d2620f625663d0557c28ce44bd9163d21feff13",
+      "mergedBlob": "4d2620f625663d0557c28ce44bd9163d21feff13",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/bc-4-4-2-browser.yml",
+      "previousPath": null,
+      "expectedBlob": "f6408c1fee6785c3e244973698d3f132c9fa4469",
+      "mergedBlob": "f6408c1fee6785c3e244973698d3f132c9fa4469",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/bong-goggles-web.yml",
+      "previousPath": null,
+      "expectedBlob": "ddc6e57027824da350e8f04a94b145bccb3ec825",
+      "mergedBlob": "ddc6e57027824da350e8f04a94b145bccb3ec825",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-02--rev-0001.png",
+      "previousPath": "bong-goggles/web/assets/games/a-buds-life/branding/88412108-f7cf-4884-b5ad-ebbca838ed55.png",
+      "expectedBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+      "mergedBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-07--rev-0001.png",
+      "previousPath": null,
+      "expectedBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+      "mergedBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-20--rev-0001.png",
+      "previousPath": null,
+      "expectedBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+      "mergedBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-primary--rev-0001.png",
+      "previousPath": null,
+      "expectedBlob": "635d94b5366dbed01057f78f8dba2a076e43bf23",
+      "mergedBlob": "635d94b5366dbed01057f78f8dba2a076e43bf23",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/wallpapers/abl-wallpaper-title-screen--rev-0001.png",
+      "previousPath": null,
+      "expectedBlob": "f79b1d8a7334ed63a2413a93b055fa3a04987916",
+      "mergedBlob": "f79b1d8a7334ed63a2413a93b055fa3a04987916",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
+      "previousPath": null,
+      "expectedBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+      "mergedBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
+      "previousPath": null,
+      "expectedBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+      "mergedBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png",
+      "previousPath": null,
+      "expectedBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+      "mergedBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/art-direction.md",
+      "previousPath": null,
+      "expectedBlob": "ae4546f855eb3ac72937df0d32c4852e04805593",
+      "mergedBlob": "ae4546f855eb3ac72937df0d32c4852e04805593",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/artwork-inventory.json",
+      "previousPath": null,
+      "expectedBlob": "5c061f45b5f1824c653d21435be8b586bc6fe96c",
+      "mergedBlob": "5c061f45b5f1824c653d21435be8b586bc6fe96c",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/branding-guide.md",
+      "previousPath": null,
+      "expectedBlob": "6c1dac9ff871a8924d789294d3fb628aba60033a",
+      "mergedBlob": "6c1dac9ff871a8924d789294d3fb628aba60033a",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/graphics-acceptance-register.json",
+      "previousPath": null,
+      "expectedBlob": "ee01380e946801b2b6ef8f9468cea63f1981d6b1",
+      "mergedBlob": "ee01380e946801b2b6ef8f9468cea63f1981d6b1",
+      "match": true
+    },
+    {
+      "path": "docs/games/a-buds-life/graphics-roadmap.md",
+      "previousPath": null,
+      "expectedBlob": "9573b13d25edaa426177b5bdad7aa7698c546182",
+      "mergedBlob": "9573b13d25edaa426177b5bdad7aa7698c546182",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx02/ci-path-filter-preflight.json",
+      "previousPath": null,
+      "expectedBlob": "c0fd7e6dca312a7b30239281a4bed12c0a3b8ad8",
+      "mergedBlob": "c0fd7e6dca312a7b30239281a4bed12c0a3b8ad8",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx02/final/independent-source-readback.json",
+      "previousPath": null,
+      "expectedBlob": "7ae8c44a4251f18f87fb85537d0e051a254f193b",
+      "mergedBlob": "7ae8c44a4251f18f87fb85537d0e051a254f193b",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx02/final/native-artwork-approval.json",
+      "previousPath": null,
+      "expectedBlob": "80bad5f952b3562674c29c29017da0abeefb9a00",
+      "mergedBlob": "80bad5f952b3562674c29c29017da0abeefb9a00",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx02/final/pr-scope-preflight.json",
+      "previousPath": null,
+      "expectedBlob": "b0c340c9fd004805cb104727be7c346617b31194",
+      "mergedBlob": "b0c340c9fd004805cb104727be7c346617b31194",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx02/local-master-candidates.json",
+      "previousPath": null,
+      "expectedBlob": "cfabacf57b7ef1f31d30bca562eb483ae7deac04",
+      "mergedBlob": "cfabacf57b7ef1f31d30bca562eb483ae7deac04",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx02/source-verification.json",
+      "previousPath": null,
+      "expectedBlob": "78b2e408c1eb3fece60008d577d8ff17218a6770",
+      "mergedBlob": "78b2e408c1eb3fece60008d577d8ff17218a6770",
+      "match": true
+    }
+  ],
+  "approvedNativeAssets": [
+    {
+      "assetId": "abl-logo-primary",
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-primary.png",
+      "archivePath": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-primary--rev-0001.png",
+      "gitBlob": "635d94b5366dbed01057f78f8dba2a076e43bf23",
+      "sha256": "46e3104d575874b7f04bfde4e7b4ca5d6dcbf41a621a490ace56dd11850b6493",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "assetId": "abl-logo-alternate-02",
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
+      "archivePath": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-02--rev-0001.png",
+      "gitBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+      "sha256": "88a9416c0255499ecad39af325e192ed7dc3b1d246ab1f1fcf767caf4cbc965b",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "assetId": "abl-logo-alternate-07",
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
+      "archivePath": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-07--rev-0001.png",
+      "gitBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+      "sha256": "9b6c3253d5f47ba355c8f8789ea911aff7de536cc03b0978b3757b5178491ee9",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "assetId": "abl-logo-alternate-20",
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png",
+      "archivePath": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/abl-logo-alternate-20--rev-0001.png",
+      "gitBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+      "sha256": "a0bf040e56e8ebf180eb921db5029a63234a31ea3c1db2de4ebd4129fd51d955",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "assetId": "abl-wallpaper-title-screen",
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png",
+      "archivePath": "bong-goggles/web/assets/games/a-buds-life/archive/revisions/branding/wallpapers/abl-wallpaper-title-screen--rev-0001.png",
+      "gitBlob": "f79b1d8a7334ed63a2413a93b055fa3a04987916",
+      "sha256": "b3f63a2b32d072fb913c030a8105e4b9601cf11b5dd3bdc730f136ed5f7df70c",
+      "width": 1672,
+      "height": 941
+    }
+  ],
+  "approvalReceipt": {
+    "path": "qualification/abl-gfx02/final/native-artwork-approval.json",
+    "blob": "80bad5f952b3562674c29c29017da0abeefb9a00"
+  },
+  "ci": {
+    "prGitHubActionsRuns": 0,
+    "mergePushGitHubActionsRuns": 0,
+    "requiredStatusChecks": "none; main protection disabled",
+    "externalChecks": "PR head five Workers checks skipped; merge two Workers checks skipped, as observed. No external deployment claimed.",
+    "disposition": "Exact scoped preflight and retained artwork-specific verification support this integration; skip CI prevented unrelated workflows and no skipped test is claimed as a pass."
+  },
+  "concurrentChangesPreserved": true,
+  "noRuntimeActivation": true,
+  "scope": "Artwork and documentation only, 3 exact-path scheduling changes; no new gameplay or deployment",
+  "independentVerification": "PR head diff compared to exact merge commit against its actual pre-merge main parent; all 22 GitHub file entries (23 paths counting rename source) match including blob IDs and change types. Existing primary and wallpaper unchanged; retained original evidence binds their exact checksums. All approved master and archive identities are registered.",
+  "nextMilestone": "GFX-03"
+}

@@ -5,6 +5,7 @@ import "../shared/CreativeTypes420.sol";
 import "../shared/CreativeErrors420.sol";
 
 interface IMediaManifestRecordingRegistry420 {
+    function recording(RecordingId id) external view returns (Recording420 memory);
     function statusOf(RecordingId recordingId) external view returns (AssetStatus);
     function registrantProfileOf(RecordingId recordingId) external view returns (CreatorId);
 }
@@ -70,6 +71,11 @@ contract MediaManifestRegistry420 {
         ) revert CreativeErrors420.InvalidId();
 
         uint256 rawRecordingId = RecordingId.unwrap(recordingId);
+        Recording420 memory canonical = recordings.recording(recordingId);
+        if (masterContentHash != canonical.masterHash || provenanceHash != canonical.provenanceHash ||
+            (_current[rawRecordingId].revision == 0 && manifestHash != canonical.mediaManifestHash)) {
+            revert CreativeErrors420.InvalidSource();
+        }
         uint64 revision = _current[rawRecordingId].revision + 1;
         MediaManifest420 memory next = MediaManifest420({
             manifestHash: manifestHash,

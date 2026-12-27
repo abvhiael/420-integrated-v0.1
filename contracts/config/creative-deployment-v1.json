@@ -257,7 +257,8 @@
       "moduleKeyPreimage": "PLAYBACK_RESOLVER",
       "constructor": [
         "manifests",
-        "sources"
+        "sources",
+        "catalog"
       ],
       "version": 1,
       "address": null,
@@ -272,7 +273,8 @@
       "moduleKeyPreimage": "PLAYBACK_ACCOUNTING",
       "constructor": [
         "governance",
-        "recordings"
+        "recordings",
+        "resolver"
       ],
       "version": 1,
       "address": null,

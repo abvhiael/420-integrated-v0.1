@@ -75,9 +75,25 @@
     {
       "id": "HZ-R04",
       "title": "Catalogue, media, streaming and playback authority",
-      "status": "OPEN",
-      "qualificationSha": null,
-      "evidence": null
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "e03bab6745407ad176b83a43513d2a786b2cf1dc",
+      "evidence": {
+        "archiveCommit": "135689b21234b3d310cd889c380efefe129b7181",
+        "archiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/tree/135689b21234b3d310cd889c380efefe129b7181/qualification/e03bab6745407ad176b83a43513d2a786b2cf1dc",
+        "archiveReadbackFiles": 52,
+        "archiveRetentionRun": 52185367507,
+        "creativeRun": 52184509801,
+        "creativePassed": 45,
+        "initialLocalChainRun": 52184825032,
+        "finalDeliveryRun": 52185136850,
+        "finalHttpPassed": 2,
+        "finalLocalChainPassed": 1,
+        "scope": "Local catalogue, media, playback resolution, authenticated WAV range delivery, on-chain attestation, unique-event accounting and withdrawal qualified. Effective only when integrated on main. No live service deployment, production identity signer/storage binding or royalty/chart methodology activation claimed."
+      },
+      "disposition": {
+        "localPolicy": "30-second qualification floor (or entire shorter recording); local HTTP requires entire sequential delivery and duration. Eight concurrent/opening sessions, two-hour expiration. Human listening cannot be proven from bytes alone.",
+        "scopeRestriction": "Retain exact source and unchanged Decision #10/indexer inputs; unrelated suites use exact-source scope receipts."
+      }
     },
     {
       "id": "HZ-R05",

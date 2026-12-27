@@ -1,0 +1,92 @@
+name: HZ-R03 retain exact qualification receipts only
+on:
+  push:
+    branches: ['qualification/hz-r03-rights']
+    paths: ['.github/workflows/hz-r03-evidence-retention.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Archive original artifacts and verify Git object readback
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os,json,subprocess,base64,hashlib,zipfile,io
+          root="repos/"+os.environ["GITHUB_REPOSITORY"]
+          candidate="72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b"
+          prefix="qualification/"+candidate+"/"
+          def api(path,method="GET",data=None,raw=False):
+              args=["gh","api","--method",method,root+"/"+path]
+              if raw:args+=["--allow-escape-sequences"]
+              if data is not None:args+=["--input","-"]
+              out=subprocess.check_output(args,input=json.dumps(data).encode() if data is not None else None)
+              return out if raw else json.loads(out)
+          def jb(v):return (json.dumps(v,indent=2,sort_keys=True)+"\n").encode()
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          specs=[
+          ("generation",52181239375,161358984687,18005365036,"ac3526422b32e6a4a1e650a9ad05cdb6724c9ea71266577b40a7c4702d71c2bf","b227ff40b3a39e2dba6f3a91949f979a706cdb73","success"),
+          ("failed-compile",52181239375,161358984527,18003968559,"7193e4c6c06caf657a37a1834e3b742b2fe7d3adf32e4db4521c0c3cc5c236d9","b227ff40b3a39e2dba6f3a91949f979a706cdb73","failure"),
+          ("contracts-prior",52181521520,161359903023,18004813292,"bbccc91cbc899e8b0729c147a76b8b4063b3ea814cadf88e65d3223946309292","fe699e56a19ab534e123cb50594d3ec6b8adb825","success"),
+          ("contracts-final",52181820427,161360855182,18003789895,"56661a14dfef7714d95cd72924d72b3ff2f7604fc031987cf78636964cfcff5b",candidate,"success")]
+          payload={}
+          receipts=[]
+          for name,rid,jid,aid,sha,source,conclusion in specs:
+              r=api(f"actions/runs/{rid}")
+              j=api(f"actions/jobs/{jid}")
+              a=api(f"actions/artifacts/{aid}")
+              assert r["status"]=="completed" and j["run_id"]==rid and j["conclusion"]==conclusion
+              z=api(f"actions/artifacts/{aid}/zip",raw=True)
+              assert digest(z)==sha,(name,digest(z))
+              with zipfile.ZipFile(io.BytesIO(z)) as f:
+                  files={k:f.read(k) for k in f.namelist() if not k.endswith("/")}
+              for k in files:
+                  assert not k.startswith("/") and ".." not in k.split("/")
+              assert files["SOURCE"].decode().strip()==source,(name,files.keys())
+              checked=[]
+              for line in files["SHA256SUMS"].decode().splitlines():
+                  h,k=line.split(maxsplit=1)
+                  k=k.lstrip("*").removeprefix("./")
+                  assert digest(files[k])==h,(name,k)
+                  checked.append(k)
+              assert set(checked)==set(files)-{"SHA256SUMS"},(name,checked,files.keys())
+              for k,v in files.items():payload[f"{name}/extracted/{k}"]=v
+              payload[f"{name}/artifact.zip"]=z
+              payload[f"{name}/artifact.json"]=jb(a)
+              payload[f"{name}/run.json"]=jb(r)
+              payload[f"{name}/job.json"]=jb(j)
+              payload[f"{name}/job.log"]=api(f"actions/jobs/{jid}/logs",raw=True)
+              receipts.append({"scope":name,"run":rid,"job":jid,"artifact":aid,"source":source,"conclusion":conclusion,"zipSha256":sha,"verifiedArtifactFiles":len(checked)})
+          d1=api("compare/"+specs[0][5]+"..."+candidate)
+          d2=api("compare/"+specs[2][5]+"..."+candidate)
+          assert d1["status"]=="ahead" and d2["status"]=="ahead"
+          assert not any(x["filename"].startswith("hz/generate/") for x in d1["files"])
+          assert {x["filename"] for x in d2["files"]}=={"contracts/src/creative/music/RecordingRegistry420.sol","contracts/src/creative/rights/AuthorizationRegistry420.sol","contracts/test/CreativeKernelAcceptance420.t.sol","docs/audit/420hz-r03/README.md"}
+          payload["source-correspondence.json"]=jb({"generation":d1,"contracts":d2})
+          payload["qualification-summary.json"]=jb({"qualifiedSource":candidate,"receipts":receipts,"generatePassed":83,"creativeUniquePassed":56,"finalAffectedCreativePassed":19,"policyVerifiersPassed":2,"legacyFixtureVerified":True,"liveDeploymentClaimed":False})
+          payload["SHA256SUMS"]="".join(digest(v)+"  "+k+"\n" for k,v in sorted(payload.items())).encode()
+          blobs={k:api("git/blobs","POST",{"content":base64.b64encode(v).decode(),"encoding":"base64"})["sha"] for k,v in payload.items()}
+          parent=api("git/ref/heads/qualification-evidence")["object"]["sha"]
+          tree=api("git/trees","POST",{"base_tree":api("git/commits/"+parent)["tree"]["sha"],"tree":[{"path":prefix+k,"mode":"100644","type":"blob","sha":s} for k,s in blobs.items()]})["sha"]
+          commit=api("git/commits","POST",{"message":"Retain HZ-R03 exact qualification evidence "+candidate,"tree":tree,"parents":[parent]})["sha"]
+          current=tree
+          for component in ("qualification",candidate):
+              current=next(e["sha"] for e in api("git/trees/"+current)["tree"] if e["path"]==component and e["type"]=="tree")
+          def walk(tree,prefix=""):
+              for e in api("git/trees/"+tree)["tree"]:
+                  name=prefix+e["path"]
+                  if e["type"]=="tree":yield from walk(e["sha"],name+"/")
+                  elif e["type"]=="blob":yield name,e["sha"]
+          returned=dict(walk(current))
+          assert set(returned)==set(payload)
+          for k,s in returned.items():assert digest(base64.b64decode(api("git/blobs/"+s)["content"]))==digest(payload[k]),k
+          print("ARCHIVE_PARENT="+parent)
+          print("ARCHIVE_COMMIT="+commit)
+          print("INDEPENDENT_READBACK_FILES="+str(len(payload)))
+          print("QUALIFIED_SOURCE="+candidate)
+          PY

@@ -1,0 +1,308 @@
+{
+  "status": "PASS",
+  "origin": "http://127.0.0.1:18765",
+  "runtime": [
+    {
+      "path": "core/potopoly-board.js",
+      "sha256": "a4be6034cba83a554424fc66193e10ec4147961434c186fff4d1efc5ebfcd660"
+    },
+    {
+      "path": "core/potopoly-currency.js",
+      "sha256": "04e83cd4f0f32f934b450eb8f924f73b93707df298ec0f7ea06db7f69be30261"
+    },
+    {
+      "path": "core/potopoly-engine.js",
+      "sha256": "de6ad1d0d5d14aefb8e94f821e122dbc58b2d0a1dfe3ac340b68eef5b6c2e23d"
+    },
+    {
+      "path": "core/potopoly-local-ui.js",
+      "sha256": "1cffb6e8905f40e40dbf4c9fc02400b666116d820517cf8c1ee93eb3fab8131e"
+    },
+    {
+      "path": "core/potopoly-policy-classic.js",
+      "sha256": "ef6062d909dc5e748c5ad0a474bc69ba519d0715871dfaef36f6678f8a5cfa71"
+    },
+    {
+      "path": "core/potopoly-rules.json",
+      "sha256": "4be89972b96762f807858e03c5f1c341fcd4757fafe441995dffe5029b4792c9"
+    },
+    {
+      "path": "core/potopoly-table.css",
+      "sha256": "fe128443c5ff62cce53f4f2d80f19ee159bd9195a3d171d1ad19899114c8ba0d"
+    },
+    {
+      "path": "core/potopoly-table.html",
+      "sha256": "0c01b9be1d6ff9c31aa13a362fc3a21965e06d8e3da37fc586cd6636b01afb0b"
+    },
+    {
+      "path": "games/potopoly/index.html",
+      "sha256": "0c01b9be1d6ff9c31aa13a362fc3a21965e06d8e3da37fc586cd6636b01afb0b"
+    },
+    {
+      "path": "games/potopoly/table/index.html",
+      "sha256": "0c01b9be1d6ff9c31aa13a362fc3a21965e06d8e3da37fc586cd6636b01afb0b"
+    }
+  ],
+  "scenarios": [
+    {
+      "config": {
+        "width": 1440,
+        "height": 900,
+        "quality": "full",
+        "seats": 6,
+        "mode": "Classic",
+        "reduced": false
+      },
+      "initialRender": {
+        "size": 96,
+        "positions": "20,20,20,20,20,20",
+        "layout": [
+          {
+            "seat": 0,
+            "token": 0,
+            "x": 94,
+            "y": 94,
+            "space": 20,
+            "size": 96
+          },
+          {
+            "seat": 1,
+            "token": 1,
+            "x": 158,
+            "y": 94,
+            "space": 20,
+            "size": 96
+          },
+          {
+            "seat": 2,
+            "token": 2,
+            "x": 222,
+            "y": 94,
+            "space": 20,
+            "size": 96
+          },
+          {
+            "seat": 3,
+            "token": 3,
+            "x": 94,
+            "y": 158,
+            "space": 20,
+            "size": 96
+          },
+          {
+            "seat": 4,
+            "token": 4,
+            "x": 158,
+            "y": 158,
+            "space": 20,
+            "size": 96
+          },
+          {
+            "seat": 5,
+            "token": 5,
+            "x": 222,
+            "y": 158,
+            "space": 20,
+            "size": 96
+          }
+        ],
+        "boardWidth": 738,
+        "canvasWidth": 1254,
+        "draws": 12
+      },
+      "trace": "21,22,23,24",
+      "midflight": {
+        "active": "true",
+        "event": "high-risk",
+        "amount": 50,
+        "from": 24,
+        "target": "center",
+        "direction": "in",
+        "progress": 0.21660000000000038,
+        "width": 738,
+        "backing": 1254,
+        "visible": true,
+        "draws": 28,
+        "pixels": true
+      },
+      "flightDraws": 120,
+      "paid": 50,
+      "paymentLedger": [
+        {
+          "id": "local-cac78f85-d63a-4535-958f-cc42b49a6bcd:2:high-risk:33",
+          "seq": 2,
+          "origin": 2,
+          "actor": 0,
+          "reason": "high-risk",
+          "source": 33,
+          "amount": 50,
+          "due": 50,
+          "writeOff": 0,
+          "balance": 50,
+          "bills": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "status": "paid"
+        }
+      ],
+      "restored": true,
+      "missing": [],
+      "errors": [],
+      "socialRequests": [],
+      "cancelled": 12
+    },
+    {
+      "config": {
+        "width": 390,
+        "height": 844,
+        "quality": "low",
+        "seats": 2,
+        "mode": "Quick Hit",
+        "reduced": false
+      },
+      "initialRender": {
+        "size": 96,
+        "positions": "20,20",
+        "layout": [
+          {
+            "seat": 0,
+            "token": 0,
+            "x": 94,
+            "y": 94,
+            "space": 20,
+            "size": 96
+          },
+          {
+            "seat": 1,
+            "token": 1,
+            "x": 158,
+            "y": 94,
+            "space": 20,
+            "size": 96
+          }
+        ],
+        "boardWidth": 372,
+        "canvasWidth": 627,
+        "draws": 6
+      },
+      "trace": "21,22,23,24",
+      "midflight": {
+        "active": "true",
+        "event": "high-risk",
+        "amount": 50,
+        "from": 24,
+        "target": "center",
+        "direction": "in",
+        "progress": 0.21670000000000006,
+        "width": 372,
+        "backing": 627,
+        "visible": true,
+        "draws": 28,
+        "pixels": true
+      },
+      "flightDraws": 120,
+      "paid": 50,
+      "paymentLedger": [
+        {
+          "id": "local-4897ad17-7d27-431e-823f-9f92027d177c:2:high-risk:33",
+          "seq": 2,
+          "origin": 2,
+          "actor": 0,
+          "reason": "high-risk",
+          "source": 33,
+          "amount": 50,
+          "due": 50,
+          "writeOff": 0,
+          "balance": 50,
+          "bills": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "status": "paid"
+        }
+      ],
+      "restored": true,
+      "missing": [],
+      "errors": [],
+      "socialRequests": [],
+      "cancelled": 4
+    },
+    {
+      "config": {
+        "width": 390,
+        "height": 844,
+        "quality": "low",
+        "seats": 2,
+        "mode": "Classic",
+        "reduced": true
+      },
+      "initialRender": {
+        "size": 96,
+        "positions": "20,20",
+        "layout": [
+          {
+            "seat": 0,
+            "token": 0,
+            "x": 94,
+            "y": 94,
+            "space": 20,
+            "size": 96
+          },
+          {
+            "seat": 1,
+            "token": 1,
+            "x": 158,
+            "y": 94,
+            "space": 20,
+            "size": 96
+          }
+        ],
+        "boardWidth": 372,
+        "canvasWidth": 627,
+        "draws": 6
+      },
+      "trace": "",
+      "midflight": null,
+      "flightDraws": 0,
+      "paid": 50,
+      "paymentLedger": [
+        {
+          "id": "local-5866896c-d8b0-4ae8-991d-bc06cfe379ec:2:high-risk:33",
+          "seq": 2,
+          "origin": 2,
+          "actor": 0,
+          "reason": "high-risk",
+          "source": 33,
+          "amount": 50,
+          "due": 50,
+          "writeOff": 0,
+          "balance": 50,
+          "bills": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "status": "paid"
+        }
+      ],
+      "restored": true,
+      "missing": [],
+      "errors": [],
+      "socialRequests": [],
+      "cancelled": 4
+    }
+  ],
+  "productionMultiplayer": false
+}

@@ -37,18 +37,20 @@ export function movementPath(previous,command,committed){
  }
  return {actor,from,to,path,locked:after.players[actor].locked};
 }
-// Outer token band and separate inner ownership band leave the printed property centre free.
-export function tokenSlot(space,seat){
- if(!validIndex(space)||!Number.isInteger(seat)||seat<0||seat>5)throw RangeError('TOKEN_SLOT');
- const b=BOARD[space],col=seat%3,row=Math.floor(seat/3),t=(col-1)*25,edge=24+row*26;
- if(space%10===0){
-  const left=space===10||space===20,top=space===20||space===30;
-  return {x:left?24+col*25:SIZE-24-col*25,y:top?edge:SIZE-edge};
- }
- if(space<10)return {x:b.x+t,y:SIZE-edge};
- if(space<20)return {x:edge,y:b.y+t};
- if(space<30)return {x:b.x+t,y:edge};
- return {x:SIZE-edge,y:b.y+t};
+// Board-space units: a full-width illustrated piece, not a miniature counter.
+export const TOKEN_SIZE=96;
+export function tokenSlot(space,seat,occupants=[seat]){
+ if(!validIndex(space)||!Number.isInteger(seat)||seat<0||seat>7||!Array.isArray(occupants)||!occupants.includes(seat)||occupants.length>8)throw RangeError('TOKEN_SLOT');
+ const b=BOARD[space],i=occupants.indexOf(seat),count=occupants.length;
+ if(count===1)return {x:b.x,y:b.y};
+ // A crowded tile fans toward the interior, never outside the board. Every piece
+ // retains its full size and seat ring; offsets are only for actual co-location.
+ const col=i%Math.min(count,3),row=Math.floor(i/3),cols=Math.min(3,count-row*3),t=(col-(cols-1)/2)*64,depth=row*64;
+ if(space%10===0){const sx=space===0||space===30?-1:1,sy=space===0||space===10?-1:1;return {x:b.x+sx*(col*64),y:b.y+sy*depth};}
+ if(space<10)return {x:b.x+t,y:b.y-depth};
+ if(space<20)return {x:b.x+depth,y:b.y+t};
+ if(space<30)return {x:b.x+t,y:b.y+depth};
+ return {x:b.x-depth,y:b.y+t};
 }
 export function propertySlot(space){
  if(!validIndex(space)||!BOARD[space].id)throw RangeError('PROPERTY_SLOT');
@@ -61,7 +63,8 @@ export function propertySlot(space){
 export function boardView(snapshot,choices){
  const s=restoreGame(snapshot);
  if(!Array.isArray(choices)||choices.length!==s.players.length||new Set(choices.map(x=>x.token)).size!==choices.length||choices.some(x=>!Number.isInteger(x.token)||!PT_TOKENS[x.token]))throw Error('TOKEN_CHOICES');
- return {matchId:s.matchId,seq:s.seq,players:s.players.map((p,i)=>({seat:i,name:String(choices[i].name||'Player '+(i+1)).slice(0,24),token:choices[i].token,color:COLORS[i],space:p.position,locked:p.locked,bankrupt:p.bankrupt,...tokenSlot(p.position,i)})),properties:BOARD.filter(b=>b.id).map(b=>({space:b.index,name:b.name,price:b.price,kind:b.kind,...s.assets[b.index],...propertySlot(b.index)}))};
+ const occupants=new Map();for(const [i,p] of s.players.entries())if(!p.bankrupt){if(!occupants.has(p.position))occupants.set(p.position,[]);occupants.get(p.position).push(i);}
+ return {matchId:s.matchId,seq:s.seq,players:s.players.map((p,i)=>({seat:i,name:String(choices[i].name||'Player '+(i+1)).slice(0,24),token:choices[i].token,color:COLORS[i],space:p.position,locked:p.locked,bankrupt:p.bankrupt,...tokenSlot(p.position,i,p.bankrupt?[i]:occupants.get(p.position))})),properties:BOARD.filter(b=>b.id).map(b=>({space:b.index,name:b.name,price:b.price,kind:b.kind,...s.assets[b.index],...propertySlot(b.index)}))};
 }
 const load=(win,src)=>new Promise((resolve,reject)=>{const i=new win.Image();i.onload=()=>{try{resolve(boundedTexture(win,i));}catch(e){reject(e);}};i.onerror=()=>reject(Error('BOARD_ART '+src));i.src=src;});
 export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,status,window:win,motion,low=false}){
@@ -81,17 +84,18 @@ export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,st
    else for(let n=0;n<p.level;n++)ctx.drawImage(grow,-10+n*14,-9,14,18);
    ctx.restore();
   }
-  for(const p of view.players){if(p.bankrupt)continue;const pos=override?.seat===p.seat?override:p;
-   ctx.beginPath();ctx.arc(pos.x,pos.y,10.5,0,Math.PI*2);ctx.fillStyle='#121912';ctx.fill();ctx.strokeStyle=p.color;ctx.lineWidth=2;ctx.stroke();
-   ctx.drawImage(tokens[p.token],pos.x-9,pos.y-9,18,18);
-   label(String(p.seat+1),pos.x,pos.y+8,p.color,10);
-   if(pos.locked){ctx.fillStyle='#161b15';ctx.fillRect(pos.x+5,pos.y-12,10,10);label('L',pos.x+10,pos.y-7,'#fff',9);}
+  const active=override?.seat??state.turn;
+  for(const p of [...view.players].sort((a,b)=>Number(a.seat===active)-Number(b.seat===active))){if(p.bankrupt)continue;const pos=override?.seat===p.seat?override:p;
+   ctx.beginPath();ctx.arc(pos.x,pos.y,TOKEN_SIZE/2,0,Math.PI*2);ctx.fillStyle='#121912cc';ctx.fill();ctx.strokeStyle=p.color;ctx.lineWidth=5;ctx.stroke();
+   ctx.drawImage(tokens[p.token],pos.x-TOKEN_SIZE/2,pos.y-TOKEN_SIZE/2,TOKEN_SIZE,TOKEN_SIZE);
+   label('P'+(p.seat+1),pos.x,pos.y+TOKEN_SIZE/2-4,p.color,19);
+   if(pos.locked){ctx.fillStyle='#161b15';ctx.fillRect(pos.x+24,pos.y-45,22,22);label('L',pos.x+35,pos.y-34,'#fff',16);}
   }
  }
  function details(){
   seatList.replaceChildren(...view.players.map(p=>{const e=seatList.ownerDocument.createElement('li');e.dataset.seat=String(p.seat);e.dataset.space=String(p.space);e.textContent='P'+(p.seat+1)+' · '+p.name+' · '+(p.bankrupt?'Bankrupt':BOARD[p.space].name+(p.locked?' (in Lockup)':p.space===RULES.lockup?' (visiting)':''));return e;}));
   const p=view.properties.find(p=>p.space===Number(propertySelect.value));if(p){propertyInfo.textContent=p.name+' · $'+p.price+' · '+(p.owner<0?'Unowned':'P'+(p.owner+1)+' '+view.players[p.owner].name)+(p.mortgaged?' · Mortgaged':p.level===4?' · Cannabis Complex':p.level?' · '+p.level+' Grow Room'+(p.level===1?'':'s'):'');}
-  canvas.dataset.positions=view.players.map(p=>p.space).join(',');canvas.dataset.locked=view.players.map(p=>Number(p.locked)).join(',');canvas.dataset.properties=JSON.stringify(view.properties.filter(p=>p.owner>=0).map(({space,owner,level,mortgaged})=>({space,owner,level,mortgaged})));
+  canvas.dataset.tokenSize=String(TOKEN_SIZE);canvas.dataset.tokenLayout=JSON.stringify(view.players.filter(p=>!p.bankrupt).map(({seat,token,x,y,space})=>({seat,token,x,y,space,size:TOKEN_SIZE})));canvas.dataset.positions=view.players.map(p=>p.space).join(',');canvas.dataset.locked=view.players.map(p=>Number(p.locked)).join(',');canvas.dataset.properties=JSON.stringify(view.properties.filter(p=>p.owner>=0).map(({space,owner,level,mortgaged})=>({space,owner,level,mortgaged})));
  }
  for(const b of BOARD.filter(b=>b.id)){const o=propertySelect.ownerDocument.createElement('option');o.value=String(b.index);o.textContent=b.name;propertySelect.append(o);}
  propertySelect.addEventListener('change',()=>{if(view)details();});
@@ -101,14 +105,14 @@ export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,st
  function present(previous,command,committed){
   const m=movementPath(previous,command,committed);
   if(!state||state.matchId!==previous.matchId||state.seq!==previous.seq||JSON.stringify(state)!==JSON.stringify(previous))throw Error('STALE_BOARD');
-  finish();state=restoreGame(committed);view=boardView(state,choices);move=m;trace=[];canvas.dataset.trace='';details();
+  finish();const prior=view.players[m.actor];state=restoreGame(committed);view=boardView(state,choices);move=m;trace=[];canvas.dataset.trace='';details();
   if(!m.path.length||motion()){finish();return;}
-  let index=0,start=tokenSlot(m.from,m.actor),target=m.path[0],end=tokenSlot(target.space,m.actor);lastTime=0;playing=true;canvas.dataset.moving='true';
+  const destination=space=>space===m.to?view.players[m.actor]:tokenSlot(space,m.actor);let index=0,start=prior,target=m.path[0],end=destination(target.space);lastTime=0;playing=true;canvas.dataset.moving='true';
   function tick(now){if(!playing)return;if(!lastTime)lastTime=now;const duration=target.kind==='transfer'?180:110,t=Math.min(1,(now-lastTime)/duration);
    // A rules-directed transfer is not falsely presented as traversing intervening spaces.
    const pos=target.kind==='transfer'?(t<.5?start:end):{x:start.x+(end.x-start.x)*t,y:start.y+(end.y-start.y)*t};
    draw({seat:m.actor,...pos,locked:false});
-   if(t===1){trace.push(target.space);canvas.dataset.trace=trace.join(',');index++;if(index===m.path.length){finish();return;}start=end;target=m.path[index];end=tokenSlot(target.space,m.actor);lastTime=now;}
+   if(t===1){trace.push(target.space);canvas.dataset.trace=trace.join(',');index++;if(index===m.path.length){finish();return;}start=end;target=m.path[index];end=destination(target.space);lastTime=now;}
    frame=win.requestAnimationFrame(tick);
   }
   frame=win.requestAnimationFrame(tick);

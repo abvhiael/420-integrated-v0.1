@@ -1,6 +1,6 @@
 # 420Grow pre-testnet remediation programme
 
-Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01–GROW-R09 are closed; GROW-R10 and subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
+Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01–GROW-R10 are closed; GROW-R11 and subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
 
 | Step | Scope | State |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R07 | Environmental telemetry and equipment observation | CLOSED |
 | GROW-R08 | Harvest, inventory, traceability and analytics | CLOSED |
 | GROW-R09 | Dashboard completeness, accessibility and scaling | CLOSED |
-| GROW-R10 | 420Location, Registry and public discovery | PROPOSED |
+| GROW-R10 | 420Location, Registry and public discovery | CLOSED |
 | GROW-R11 | 420AI, 420Compute and private media | PROPOSED |
 | GROW-R12 | 420Notifications and durable event delivery | PROPOSED |
 | GROW-R13 | Ecosystem-wide interaction and privacy qualification | PROPOSED |
@@ -121,3 +121,11 @@ Local qualification passed: 74 Go unit tests/subtests, nine migration assertions
 ## GROW-R09 formal closeout — December 26, 2026
 
 [PR #1845](https://github.com/abvhiael/420-integrated-v0.1/pull/1845) merged at `845064fdcda2e85ced38bf2c0e43dc79540dda78`. Exact head `17ab354af7a5ac71e269490791c3cc4a6708d020`, qualified source `6eedc9e0f567018b8ace779d340ac3098dd2538d`, merged tree `fc17d9f28425de17c9b15eda5eb86847a846211b`: 34/34 PR paths match and all 25 concurrent main changes are preserved; zero mismatches. Eight exact-source scope checks passed, all 139 existing jobs skipped, eight existing scope slots reused. No unrelated application jobs executed or successful application suites repeated. The first qualification had a fixture-only missing tenant transaction context and two Go formatting discrepancies; corrective commercial and gateway tests passed. All 40 original and corrective qualification manifest entries and nine [permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/c4d9faba1cd190a4e39e808456d1c6464506d04b/qualification/17ab354af7a5ac71e269490791c3cc4a6708d020/grow-r09-pr-closeout) independently verified (**49/49**). GROW-R09 and local coverage finding GROW-AUD-008 CLOSED; GROW-AUD-014 remains OPEN for R15 reliability/capacity. GROW-R10 proposed, not initiated. Live provider execution, external delivery and testnet acceptance remain separately gated; no production capacity or deployment claim. Release NO_GO.
+
+## GROW-R10 qualification evidence
+
+The original run 52041027008 passed 57 Go tests/subtests, including the actual 640-listing lifecycle, nine JavaScript tests, static build and desktop/mobile Chromium. Three shared Event fixtures lacked a canonical public Places source and failed under the unchanged pre-existing visibility filter. The corrective run 52041319538 supplied canonical public places and passed eight test/subtest results, the outstanding Grow public server build, and private dependency isolation. Production source remained unchanged. All 28 archived evidence entries are retained; integration completed. Live endpoint remains R16-gated. Release NO_GO.
+
+## GROW-R10 formal closeout — December 26, 2026
+
+[PR #1847](https://github.com/abvhiael/420-integrated-v0.1/pull/1847) merged at `46a0be594a2ec18cfd3da9a8876e12be9cb7db48`. Exact head `4b17e2f1b90770651973a2c555e5801c90768462`, qualified source `4a3325187436d5de4c9a3f8af4c29e35131e769d`, merged tree `4f79754ae523c26c65ff20830430881312ad7c21`: 37/37 PR paths match and all 90 concurrent main changes are preserved; zero mismatches. Ten exact-source scope checks passed, all 141 existing jobs skipped, eight existing scope slots reused and two shared Location slots added. No unrelated application jobs executed or successful application suites repeated. Three initial shared Event tests supplied no canonical place source and failed under the existing linked-place privacy filter. Corrected the fixtures to supply legitimate public canonical places; production filter unchanged. Four previously passing subtests of the failed parent were necessarily re-executed. All 28 original and corrective qualification manifest entries and eleven [permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/999e880d7fc0e2a9f490ab493b87b09181366e0e/qualification/4b17e2f1b90770651973a2c555e5801c90768462/grow-r10-pr-closeout) independently verified (**39/39**). GROW-R10 local scope CLOSED. GROW-AUD-007 local scaling/provenance/privacy remediation is complete; its live source and publication acceptance remains OPEN under R16. GROW-R11 proposed, not initiated. No deployment or live data claim; release NO_GO.

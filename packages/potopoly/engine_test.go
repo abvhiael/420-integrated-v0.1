@@ -11,10 +11,10 @@ import (
 
 func digestState(t *testing.T,s State)string{t.Helper();b,e:=json.Marshal(s);if e!=nil{t.Fatal(e)};var obj any;if e=json.Unmarshal(b,&obj);e!=nil{t.Fatal(e)};b,e=json.Marshal(obj);if e!=nil{t.Fatal(e)};h:=sha256.Sum256(b);return hex.EncodeToString(h[:])}
 func TestDefinitions(t *testing.T){
- r:=Rules();if len(r.Board)!=40||r.Board[r.Start].Kind!="chill"||r.Board[r.Harvest].Kind!="harvest"||r.Board[r.Lockup].Kind!="lockup"{t.Fatal("board corners")}
+ r:=Rules();if len(r.Board)!=40||r.Start!=r.Harvest||r.Board[r.Chill].Kind!="chill"||r.Board[r.Harvest].Kind!="harvest"||r.Board[r.Lockup].Kind!="lockup"{t.Fatal("board corners")}
  kinds:=map[string]int{};seen:=map[int]bool{};for i,b:=range r.Board{if b.Index!=i{t.Fatal("position")};kinds[b.Kind]++;if b.ID>0{if seen[b.ID]{t.Fatal("duplicate deed")};seen[b.ID]=true}}
  if len(seen)!=29||kinds["property"]!=23||kinds["network"]!=4||kinds["utility"]!=2{t.Fatal("board inventory")}
- for i:=2;i<=6;i++{s,e:=New(i);if e!=nil||Validate(s)!=nil{t.Fatal("new state",i,e)}}
+ for i:=2;i<=6;i++{s,e:=New(i);if e!=nil||Validate(s)!=nil{t.Fatal("new state",i,e)};for _,p:=range s.Players{if p.Position!=r.Harvest||p.Cash!=r.StartingCash{t.Fatal("Harvest Day setup",p)}}}
  if _,e:=New(7);e==nil{t.Fatal("accepted invalid seat count")}
 }
 type traceRow struct {

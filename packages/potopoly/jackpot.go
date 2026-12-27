@@ -47,9 +47,9 @@ func settleTransfer(s *State,d Debt,paid int,insolvent bool){
  s.Ledger=append(s.Ledger,JackpotEntry{ID:id,Seq:s.Seq+1,Origin:d.Origin,Actor:d.From,Reason:d.Reason,Source:d.Source,Amount:paid,Due:d.Amount,WriteOff:d.Amount-paid,Balance:s.Pot,Bills:bills,Status:status})
 }
 func collectJackpot(s *State){
- i:=s.Turn;p:=&s.Players[i];amount,origin:=s.Pot,s.Seq+1;id:=entryID(s,origin,"chill",rules.Start)
- must(p.Position==rules.Start&&amount<=maxMoney-p.Cash&&!hasEntry(s,id),"LEDGER")
- p.Cash+=amount;s.Ledger=append(s.Ledger,JackpotEntry{ID:id,Seq:origin,Origin:origin,Actor:i,Reason:"chill",Source:rules.Start,Amount:amount,Due:amount,Balance:0,Bills:s.PotBills,Status:"collected"});s.Pot=0;s.PotBills=[6]int{}
+ i:=s.Turn;p:=&s.Players[i];amount,origin:=s.Pot,s.Seq+1;id:=entryID(s,origin,"chill",rules.Chill)
+ must(p.Position==rules.Chill&&amount<=maxMoney-p.Cash&&!hasEntry(s,id),"LEDGER")
+ p.Cash+=amount;s.Ledger=append(s.Ledger,JackpotEntry{ID:id,Seq:origin,Origin:origin,Actor:i,Reason:"chill",Source:rules.Chill,Amount:amount,Due:amount,Balance:0,Bills:s.PotBills,Status:"collected"});s.Pot=0;s.PotBills=[6]int{}
 }
 // ValidateLedger independently reconciles the full immutable-by-transition journal.
 func ValidateLedger(s State)error{
@@ -58,7 +58,7 @@ func ValidateLedger(s State)error{
  for _,e:=range s.Ledger{
   if !between(e.Seq,1,s.Seq)||e.Seq<last||!between(e.Origin,1,e.Seq)||!between(e.Actor,0,len(s.Players)-1)||!between(e.Amount,0,maxMoney)||!between(e.Due,0,maxMoney)||e.Amount>e.Due||e.WriteOff!=e.Due-e.Amount||e.ID!=entryID(&s,e.Origin,e.Reason,e.Source)||ids[e.ID]{return invalid}
   if e.Seq==last{perSeq++}else{perSeq=1};if perSeq>2{return invalid};last=e.Seq;ids[e.ID]=true
-  if e.Reason=="chill"{if e.Source!=rules.Start||e.Seq!=e.Origin||e.Status!="collected"||e.Amount!=balance||e.Due!=balance||e.Bills!=bills{return invalid};balance=0;bills=[6]int{}}else{
+  if e.Reason=="chill"{if e.Source!=rules.Chill||e.Seq!=e.Origin||e.Status!="collected"||e.Amount!=balance||e.Due!=balance||e.Bills!=bills{return invalid};balance=0;bills=[6]int{}}else{
    expected,_:=BillCounts(e.Amount);status:="paid";if e.Amount<e.Due{status="bankrupt"};if !validCause(e.Reason,e.Source,e.Due)||e.Status!=status||e.Bills!=expected||e.Amount>maxMoney-balance{return invalid};balance+=e.Amount;for i,n:=range e.Bills{bills[i]+=n}
   };if e.Balance!=balance||billValue(bills)!=balance{return invalid}
  };if s.Pot!=balance||s.PotBills!=bills{return invalid}

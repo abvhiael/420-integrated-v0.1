@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {writeFileSync} from 'node:fs';
+import {actingSeat,publicBotView,createPotopolyPolicy} from '../core/potopoly-bot.js';
 import {RULES,BOARD,CARDS,newGame,applyCommand,rentDue,shuffleDecks,restoreGame,validateCardState,validateLedger,denominations,DENOMINATIONS} from '../core/potopoly-engine.js';
 
 const trace=[],counts={accepted:0,rejected:0,scenarios:0,completedMatches:0,cards:0,ledgerEntries:0,contributions:0,collections:0,writeOffs:0};
@@ -17,8 +18,8 @@ const stateCheck=s=>{
  if(s.phase==='complete'){assert.equal(s.players.filter(p=>!p.bankrupt).length,1);assert.equal(s.winner,s.turn);}else assert.equal(s.winner,-1);
 };
 function scenario(name,count=2,fixture=null,seed=0x4202026){
- let s=newGame(count,seed,name);if(fixture)fixture(s);stateCheck(s);
- trace.push({scenario:name,count,seed,matchId:s.matchId,initial:fixture?s:null,digest:digest(s)});counts.scenarios++;
+ let s=newGame(count,seed,name);const legacyFixture=!name.startsWith('initial-')&&!name.startsWith('match-');if(legacyFixture)for(const p of s.players)p.position=RULES.chill;if(fixture)fixture(s);stateCheck(s);
+ trace.push({scenario:name,count,seed,matchId:s.matchId,initial:fixture||legacyFixture?s:null,digest:digest(s)});counts.scenarios++;
  return {get s(){return s},do(kind,args={},expected=null){const c={matchId:s.matchId,seq:s.seq,actor:s.phase==='auction'?s.auction.actor:s.phase==='debt'?s.debt.from:s.turn,kind,...args};const before=digest(s);
   if(expected){assert.throws(()=>applyCommand(s,c),e=>e.message===expected,name+' '+kind);assert.equal(digest(s),before);counts.rejected++;trace.push({command:c,error:expected,digest:before});return s;}
   const n=applyCommand(s,c);assert.equal(digest(s),before,name+' mutated input');assert.equal(n.seq,s.seq+1);stateCheck(n);assert.deepEqual(n.ledger.slice(0,s.ledger.length),s.ledger);for(const e of n.ledger.slice(s.ledger.length)){counts.ledgerEntries++;if(e.reason==='chill')counts.collections++;else counts.contributions++;if(e.writeOff>0)counts.writeOffs++;}s=n;counts.accepted++;trace.push({command:c,error:'',digest:digest(s)});return s;
@@ -29,7 +30,8 @@ test('PT-03.1–.3 canonical board, player state, dice and sequencing',()=>{
  assert.equal(BOARD.filter(b=>b.kind==='tax').length,3);assert.equal(BOARD.filter(b=>b.kind==='good-karma').length,2);assert.equal(BOARD.filter(b=>b.kind==='high-risk').length,2);
  assert.deepEqual([0,10,20,30].map(i=>BOARD[i].kind),['chill','busted','harvest','lockup']);assert.ok(BOARD.every((b,i)=>b.index===i&&b.x>0&&b.y>0&&b.x<1254&&b.y<1254));assert.equal(new Set(BOARD.map(b=>b.x+','+b.y)).size,40);
  for(const n of [1,9,2.5,0])assert.throws(()=>newGame(n),/PLAYER_COUNT/);
- for(let n=2;n<=6;n++){let t=scenario('initial-'+n,n);assert.equal(t.s.players.length,n);assert.ok(t.s.players.every(p=>p.cash===1500&&p.position===0));}
+ assert.equal(RULES.start,RULES.harvest);assert.equal(RULES.chill,0);
+ for(let n=2;n<=6;n++){let t=scenario('initial-'+n,n);assert.equal(t.s.players.length,n);assert.ok(t.s.players.every(p=>p.cash===1500&&p.position===RULES.harvest));}
  const t=scenario('turn-and-dice',3);
  t.do('roll',{actor:1,d1:1,d2:2},'ACTOR');t.do('roll',{seq:1,d1:1,d2:2},'STALE');t.do('roll',{d1:0,d2:7},'DICE');t.do('end',{},'PHASE');
  t.do('roll',{d1:1,d2:1});assert.equal(t.s.players[0].position,2);assert.equal(t.s.pot,150);assert.equal(t.s.players[0].cash,1350);t.do('end');assert.equal(t.s.turn,0);t.do('roll',{d1:1,d2:2});assert.equal(t.s.players[0].position,5);t.do('buy');assert.equal(t.s.assets[5].owner,0);t.do('end');assert.equal(t.s.turn,1);
@@ -229,10 +231,26 @@ function policy(t,rng){
  }
  assert.fail('unknown phase '+phase);
 }
-test('PT-04 full-match replay with actual cards and invariant coverage',()=>{
+test('PT-04 historical Chill Zone full-match replay with original synthetic policy',()=>{
  const outcomes=[];
- for(const [n,seed] of [[2,17],[4,197],[6,613]]){const t=scenario('match-'+n,n),rng=random(seed);let i=0;for(;i<12000&&t.s.phase!=='complete';i++)policy(t,rng);const done=t.s.phase==='complete';if(done)counts.completedMatches++;outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});}
- assert.equal(counts.completedMatches,3,'all three full-card matches must complete');console.log(JSON.stringify({outcomes,...counts}));
+ for(const [n,seed] of [[2,17],[4,197],[6,613]]){const t=scenario('legacy-match-'+n,n),rng=random(seed);let i=0;for(;i<12000&&t.s.phase!=='complete';i++)policy(t,rng);outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});}
+ console.log(JSON.stringify({historicalSynthetic:outcomes}));
+ assert.ok(outcomes.every(x=>x.phase==='complete'),'all historical synthetic replay fixtures must complete');
+});
+test('PT-UX01 Harvest Day full matches with unmodified production AI and exact state parity',()=>{
+ const outcomes=[];
+ for(const [n,seed] of [[2,17],[4,197],[6,613]]){
+  const t=scenario('match-'+n,n,null,seed),policies=Array.from({length:n},(_,i)=>createPotopolyPolicy(['Easy','Medium','Hard'][i%3])),rng=random(seed^0x9e3779b9);
+  assert.ok(t.s.players.every(p=>p.position===20&&p.cash===1500));assert.equal(t.s.pot,0);
+  let i=0;for(;i<6000&&t.s.phase!=='complete';i++){
+   const actor=actingSeat(t.s),intent=policies[actor].decide(publicBotView(t.s,actor)),{kind,...args}=intent;
+   if(kind==='roll'){args.d1=1+rng(6);args.d2=1+rng(6);}t.do(kind,{...args,actor});
+  }
+  if(t.s.phase==='complete')counts.completedMatches++;
+  outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});
+ }
+ console.log(JSON.stringify({harvestProductionPolicy:outcomes,...counts}));
+ assert.equal(counts.completedMatches,3,'all three Harvest Day production-policy matches must complete');
 });
 test.after(()=>{if(process.env.PT05_TRACE)writeFileSync(process.env.PT05_TRACE,trace.map(x=>JSON.stringify(x)).join('\n')+'\n');if(process.env.PT05_SUMMARY)writeFileSync(process.env.PT05_SUMMARY,JSON.stringify(counts,null,2)+'\n');});
 

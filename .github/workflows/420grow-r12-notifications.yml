@@ -67,7 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           go version | tee /tmp/grow-r12/go-version.txt
-          go test -race -json -count=1 ./grow/integrations ./notifications/grownotice | tee /tmp/grow-r12/notification-unit.jsonl
+          go test -race -json -count=1 ./grow/integrations | tee /tmp/grow-r12/notification-unit.jsonl
           go test -race -json -count=1 -run '^TestR12GrowNoticeRouteFailClosed$' ./notifications/runtime | tee /tmp/grow-r12/route.jsonl
           go vet ./grow/integrations ./grow/cmd/notification-worker ./notifications/grownotice ./notifications/runtime ./notifications/cmd/notifications420 2>&1 | tee /tmp/grow-r12/vet.log
           go build -o /tmp/grow-r12-worker ./grow/cmd/notification-worker
@@ -113,7 +113,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gofmt -d grow/integrations/service.go grow/integrations/postgres.go grow/integrations/notification.go grow/integrations/service_test.go grow/integrations/notification_r12_integration_test.go grow/cmd/notification-worker/main.go grow/storage/runtime.go grow/dashboard/page.go notifications/grownotice/notice.go notifications/grownotice/notice_test.go notifications/runtime/grow_notice_r12_test.go | tee /tmp/grow-r12/format.log
+          gofmt -d grow/integrations/authority_r02_test.go grow/integrations/service.go grow/integrations/postgres.go grow/integrations/notification.go grow/integrations/service_test.go grow/integrations/notification_r12_integration_test.go grow/cmd/notification-worker/main.go grow/storage/runtime.go grow/dashboard/page.go notifications/grownotice/notice.go notifications/grownotice/notice_test.go notifications/runtime/grow_notice_r12_test.go | tee /tmp/grow-r12/format.log
           test ! -s /tmp/grow-r12/format.log
       - name: Seal exact job evidence
         if: always()

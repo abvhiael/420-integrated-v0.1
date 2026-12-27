@@ -1,0 +1,65 @@
+{
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/check-runs/161350338978",
+      "completed_at": "2026-12-27T22:06:19Z",
+      "conclusion": "success",
+      "created_at": "2026-12-27T22:06:00Z",
+      "head_branch": "qualification/hz-r02-creative-registry",
+      "head_sha": "4dcd8aee94f5418a0300b72899f039a02125739b",
+      "html_url": "https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52178576708/job/161350338978",
+      "id": 161350338978,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "preflight",
+      "node_id": "CR_kwDOUDQ1jc8AAAAlkTrJog",
+      "run_attempt": 1,
+      "run_id": 52178576708,
+      "run_url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/runs/52178576708",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000220531,
+      "runner_name": "GitHub Actions 1000220531",
+      "started_at": "2026-12-27T22:06:02Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-27T22:06:03Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-27T22:06:02Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:06:16Z",
+          "conclusion": "success",
+          "name": "Validate workflow YAML, unchanged qualification source, scope control and fallback",
+          "number": 2,
+          "started_at": "2026-12-27T22:06:03Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:06:17Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 3,
+          "started_at": "2026-12-27T22:06:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-27T22:06:17Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 4,
+          "started_at": "2026-12-27T22:06:17Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/abvhiael/420-integrated-v0.1/actions/jobs/161350338978",
+      "workflow_name": "HZ-R02 exact integration scope preflight"
+    }
+  ],
+  "total_count": 1
+}

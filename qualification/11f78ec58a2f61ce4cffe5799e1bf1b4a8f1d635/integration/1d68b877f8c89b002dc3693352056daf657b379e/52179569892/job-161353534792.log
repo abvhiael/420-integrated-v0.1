@@ -1,0 +1,91 @@
+﻿2026-12-27T22:14:11.9079836Z Current runner version: '2.338.2'
+2026-12-27T22:14:11.9100469Z ##[group]Runner Image Provisioner
+2026-12-27T22:14:11.9101315Z Hosted Compute Agent
+2026-12-27T22:14:11.9101816Z Version: 20261111.635
+2026-12-27T22:14:11.9102346Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-27T22:14:11.9103048Z Build Date: 2026-11-11T01:49:01Z
+2026-12-27T22:14:11.9103648Z Worker ID: {ce6767d8-afbb-4934-ba47-c74f1578b1bb}
+2026-12-27T22:14:11.9104272Z Region: southcentralus
+2026-12-27T22:14:11.9104780Z Cloud: Azure
+2026-12-27T22:14:11.9105243Z ##[endgroup]
+2026-12-27T22:14:11.9106700Z ##[group]Operating System
+2026-12-27T22:14:11.9107687Z Ubuntu
+2026-12-27T22:14:11.9108197Z 24.04.5
+2026-12-27T22:14:11.9108640Z LTS
+2026-12-27T22:14:11.9109071Z ##[endgroup]
+2026-12-27T22:14:11.9109564Z ##[group]Runner Image
+2026-12-27T22:14:11.9110066Z Image: ubuntu-24.04
+2026-12-27T22:14:11.9110520Z Version: 20261129.29.1
+2026-12-27T22:14:11.9111609Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-27T22:14:11.9112910Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-27T22:14:11.9113709Z ##[endgroup]
+2026-12-27T22:14:11.9114656Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T22:14:11.9116418Z Contents: read
+2026-12-27T22:14:11.9117061Z Metadata: read
+2026-12-27T22:14:11.9117601Z ##[endgroup]
+2026-12-27T22:14:11.9119332Z Secret source: Actions
+2026-12-27T22:14:11.9120556Z Cache mode: write
+2026-12-27T22:14:11.9121347Z Prepare workflow directory
+2026-12-27T22:14:11.9605862Z Prepare all required actions
+2026-12-27T22:14:11.9679991Z Complete job name: syntax
+2026-12-27T22:14:12.0753526Z ##[group]Run set -euo pipefail
+2026-12-27T22:14:12.0754568Z [36;1mset -euo pipefail[0m
+2026-12-27T22:14:12.0755332Z [36;1mmkdir -p /tmp/hz-r02-slot[0m
+2026-12-27T22:14:12.0756339Z [36;1mpython3 - <<'PY'[0m
+2026-12-27T22:14:12.0757462Z [36;1mimport os,json,base64,pathlib,subprocess[0m
+2026-12-27T22:14:12.0758394Z [36;1mp=pathlib.Path("/tmp/hz-r02-slot")[0m
+2026-12-27T22:14:12.0759553Z [36;1mrepo=os.environ["REPOSITORY"];head=os.environ["HEAD"];base=os.environ["BASE"][0m
+2026-12-27T22:14:12.0761014Z [36;1mdef api(x):return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+x]))[0m
+2026-12-27T22:14:12.0762694Z [36;1mdef file(n,ref):return base64.b64decode(api("contents/.github/workflows/"+n+"?ref="+ref)["content"])[0m
+2026-12-27T22:14:12.0764337Z [36;1mfor n in ("resource-protocol-audit.yml","resource-8a8-capacity-manifest.yml"):[0m
+2026-12-27T22:14:12.0765882Z [36;1m    (p/("old-"+n)).write_bytes(file(n,base));(p/("new-"+n)).write_bytes(file(n,head))[0m
+2026-12-27T22:14:12.0767398Z [36;1m(p/"grow.yml").write_bytes(file("420grow-r10-closeout-scope.yml",base))[0m
+2026-12-27T22:14:12.0768649Z [36;1m(p/"wrapper.yml").write_bytes(file("hz-r02-resource-scope.yml",head))[0m
+2026-12-27T22:14:12.0769923Z [36;1m(p/"guard.yml").write_bytes(file("hz-r02-closeout-scope.yml",head))[0m
+2026-12-27T22:14:12.0770943Z [36;1md=api("compare/"+base+"..."+head)[0m
+2026-12-27T22:14:12.0771823Z [36;1massert len(d["files"])==24[0m
+2026-12-27T22:14:12.0772644Z [36;1mPY[0m
+2026-12-27T22:14:12.0773304Z [36;1mruby -ryaml - <<'RB'[0m
+2026-12-27T22:14:12.0774094Z [36;1mp="/tmp/hz-r02-slot"[0m
+2026-12-27T22:14:12.0774950Z [36;1mgrow=YAML.load_file("#{p}/grow.yml")["jobs"]["scope"][0m
+2026-12-27T22:14:12.0776010Z [36;1mguard=YAML.load_file("#{p}/guard.yml")["jobs"]["scope"][0m
+2026-12-27T22:14:12.0777290Z [36;1mwrap=YAML.load_file("#{p}/wrapper.yml")["jobs"]["scope"][0m
+2026-12-27T22:14:12.0778672Z [36;1mraise "GROW steps changed" unless wrap["steps"][1..].map{|s|s.reject{|k,_|k=="if"}}==grow["steps"][0m
+2026-12-27T22:14:12.0780424Z [36;1mraise "HZ step changed" unless wrap["steps"][0].reject{|k,_|["if","id"].include?(k)}==guard["steps"][0].reject{|k,_|k=="id"}[0m
+2026-12-27T22:14:12.0781861Z [36;1mDir.glob("#{p}/new-*.yml").each do |f|[0m
+2026-12-27T22:14:12.0782731Z [36;1m  y=YAML.load_file(f)[0m
+2026-12-27T22:14:12.0783788Z [36;1m  old=YAML.load_file(f.sub("/new-","/old-"))[0m
+2026-12-27T22:14:12.0784945Z [36;1m  raise "trigger changed" unless (y["on"]||y[true])==(old["on"]||old[true])[0m
+2026-12-27T22:14:12.0785973Z [36;1m  a=y["jobs"]; b=old["jobs"][0m
+2026-12-27T22:14:12.0786832Z [36;1m  raise "job topology changed" unless a.keys==b.keys[0m
+2026-12-27T22:14:12.0788426Z [36;1m  raise "downstream jobs altered" unless a.reject{|k,_|k=="grow-r10-scope"}==b.reject{|k,_|k=="grow-r10-scope"}[0m
+2026-12-27T22:14:12.0790187Z [36;1m  raise "GROW predicate removed" unless a["grow-r10-scope"]["if"].include?(b["grow-r10-scope"]["if"])[0m
+2026-12-27T22:14:12.0792010Z [36;1m  raise "scope path wrong" unless a["grow-r10-scope"]["uses"]=="./.github/workflows/hz-r02-resource-scope.yml"[0m
+2026-12-27T22:14:12.0793794Z [36;1m  puts "PASS: #{File.basename(f)} all original downstream jobs byte-equivalent in structure"[0m
+2026-12-27T22:14:12.0795001Z [36;1mend[0m
+2026-12-27T22:14:12.0795656Z [36;1mRB[0m
+2026-12-27T22:14:12.0796309Z [36;1mpython3 - <<'PY'[0m
+2026-12-27T22:14:12.0797282Z [36;1mimport pathlib[0m
+2026-12-27T22:14:12.0798122Z [36;1mp=pathlib.Path("/tmp/hz-r02-slot")[0m
+2026-12-27T22:14:12.0799073Z [36;1mg=(p/"guard.yml").read_text()[0m
+2026-12-27T22:14:12.0800178Z [36;1ms=g.split("          python3 - <<'PY'\n",1)[1].rsplit("          PY",1)[0][0m
+2026-12-27T22:14:12.0801563Z [36;1m(p/"scope.py").write_text("\n".join(l[10:] for l in s.splitlines())+"\n")[0m
+2026-12-27T22:14:12.0802779Z [36;1mPY[0m
+2026-12-27T22:14:12.0803531Z [36;1mexport GITHUB_OUTPUT=/tmp/hz-r02-slot/guard-output[0m
+2026-12-27T22:14:12.0805039Z [36;1mpython3 /tmp/hz-r02-slot/scope.py[0m
+2026-12-27T22:14:12.0805949Z [36;1mgrep -qx 'isolated=true' "$GITHUB_OUTPUT"[0m
+2026-12-27T22:14:12.0807333Z [36;1mecho "PASS existing slot topology and exact 24-path integration scope"[0m
+2026-12-27T22:14:12.1556620Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T22:14:12.1558102Z env:
+2026-12-27T22:14:12.1561785Z   GH_TOKEN: ***
+2026-12-27T22:14:12.1562360Z   REPOSITORY: abvhiael/420-integrated-v0.1
+2026-12-27T22:14:12.1562979Z   HEAD: 1d68b877f8c89b002dc3693352056daf657b379e
+2026-12-27T22:14:12.1564212Z   BASE: 03a12d5305bfba5a514754e5da065fe52e0cf9d0
+2026-12-27T22:14:12.1564850Z   EVENT: pull_request
+2026-12-27T22:14:12.1565389Z   REF: refs/pull/preflight/merge
+2026-12-27T22:14:12.1565978Z ##[endgroup]
+2026-12-27T22:14:15.8118740Z PASS: new-resource-8a8-capacity-manifest.yml all original downstream jobs byte-equivalent in structure
+2026-12-27T22:14:15.8119924Z PASS: new-resource-protocol-audit.yml all original downstream jobs byte-equivalent in structure
+2026-12-27T22:14:18.9792771Z Verified exact HZ-R02 integration scope 1d68b877f8c89b002dc3693352056daf657b379e
+2026-12-27T22:14:18.9852056Z PASS existing slot topology and exact 24-path integration scope
+2026-12-27T22:14:18.9997553Z Cleaning up orphan processes

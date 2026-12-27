@@ -204,7 +204,7 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if len(result.CSV) > 0 {
-			if len(result.CSV) > 1048576 || !strings.HasSuffix(result.Filename, ".csv") {
+			if len(result.CSV) > maxDashboardCSV || !strings.HasSuffix(result.Filename, ".csv") {
 				http.Error(w, "invalid export", http.StatusServiceUnavailable)
 				return
 			}

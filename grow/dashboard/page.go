@@ -362,7 +362,7 @@ func pageProjection(section, tenant, subject, facility, zone string, p pageQuery
  SELECT e.event_id::text,e.kind,e.quantity::text||' '||l.unit||' | Actor: '||e.actor_subject||' | Source: '||e.source||' | Occurred UTC: '||`+utc("e.occurred_at")+`,'LEDGER','Reference: '||e.reference_id||' | Reason: '||e.reason||' | Recorded UTC: '||`+utc("e.recorded_at")+"," +utc("e.occurred_at")+`
  FROM grow_private.inventory_ledger_v2 e JOIN grow_private.inventory_lots_v2 l ON l.tenant_id=e.tenant_id AND l.lot_id=e.lot_id
  WHERE e.tenant_id=$1::uuid AND e.facility_id=$2::uuid AND e.zone_id=$3::uuid AND e.lot_id=$4::uuid
- ) trace WHERE EXISTS(SELECT 1 FROM grow_private.inventory_lots_v2 l WHERE l.tenant_id=$1::uuid AND l.lot_id=$4::uuid AND l.facility_id=$2::uuid AND l.zone_id=$3::uuid AND l.balance=coalesce((SELECT sum(CASE WHEN e.kind IN ('ISSUE','CONSUME','ADJUST_OUT','TRANSFER_OUT') THEN -e.quantity ELSE e.quantity END) FROM grow_private.inventory_ledger_v2 e WHERE e.tenant_id=l.tenant_id AND e.lot_id=l.lot_id),0))`, args, nil
+ ) trace`, args, nil
 	case section == "plant_history":
 		args = append(args, p.entity)
 		return cols("e.event_id::text","p.label","'Plant: '||p.plant_id::text||' | From: '||coalesce(e.from_state,'Unknown')||' | To: '||e.to_state||' | Revision: '||(e.expected_revision+1)::text||' | Actor: '||e.actor_subject||' | Recorded UTC: '||"+utc("e.occurred_at"),"e.to_state","e.note",utc("e.occurred_at"),"grow_private.plant_events e JOIN grow_private.plants p ON p.tenant_id=e.tenant_id AND p.plant_id=e.plant_id","e.tenant_id=$1::uuid AND ($2='' OR p.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR p.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR p.plant_id=NULLIF($4,'')::uuid)"), args, nil

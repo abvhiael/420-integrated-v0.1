@@ -143,7 +143,7 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "private data unavailable", http.StatusServiceUnavailable)
 		return
 	}
-	if len(records) > 500 {
+	if len(records) > 500 || page != nil && (page.Size < 1 || page.Size > 100 || len(records) > page.Size || len(page.Next) > 2048 || page.Next != "" && len(records) != page.Size) {
 		http.Error(w, "private result too large", http.StatusServiceUnavailable)
 		return
 	}

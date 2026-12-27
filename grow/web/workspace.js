@@ -17,7 +17,7 @@ const ACTION_FIELDS=Object.freeze({
  "inventory.create":["facilityId","zoneId","kind","unit","label","amount"],
  "inventory.adjust":["facilityId","zoneId","sourceId","kind","amount","reason","parentId"],
  "inventory.transfer":["facilityId","zoneId","sourceId","destinationFacilityId","destinationZoneId","destinationId","amount","reason"],
- "inventory.export":["facilityId","zoneId","sourceId","jurisdiction"],
+ "inventory.export":["facilityId","zoneId","sourceId","jurisdiction","from","to"],
  "advice.review":["facilityId","zoneId","sourceId","state","reason"],
  "advice.consent":["facilityId","zoneId"],"advice.withdraw":["facilityId","zoneId","sourceId"],"advice.submit":["facilityId","zoneId","kind","sourceId","parentId"],
  "notifications.opt_in":["facilityId","zoneId"],"notifications.opt_out":["facilityId","zoneId"],"notifications.queue":["facilityId","zoneId","kind","sourceId"]
@@ -128,7 +128,7 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
   if(response.status===204)return {success:true};
   if(response.headers.get("content-type")?.toLowerCase().startsWith("text/csv")){
    const csv=await response.text();
-   if(csv.length>1048576)throw Error("Export exceeds limit");
+   if(csv.length>16777216)throw Error("Export exceeds limit");
    return {csv};
   }
   throw Error("Unexpected action result");
@@ -183,7 +183,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
    const help=doc.createElement("p");help.textContent=section==="advice"?"Grant explicit consent for a scoped plant or observation reference. Submit a local request with that consent ID; withdrawal cancels queued jobs. No live AI provider or media upload is configured by this action. Review suggestions as advice only.":"Choose opt-in or opt-out for your own facility/zone. Queue only an existing authorized harvest, equipment or AI review reference. Accepted outbox state is not proof of delivery.";group.append(help);
   }
   if(section==="harvests"||section==="inventory"){
-   const help=doc.createElement("p");help.textContent=section==="harvests"?"Record observed dry weight from a harvested plant; an origin inventory lot is created atomically. Plans and forecasts are estimates, never stock. Reports are internal and unverified.":"Use exact lot and scope IDs. Harvest stock cannot be manually created or mixed with other origins. A positive harvest correction requires the original adjustment-out event ID (parent ID). Paired transfers are for compatible non-harvest lots.";group.append(help);
+   const help=doc.createElement("p");help.textContent=section==="harvests"?"Record observed dry weight from a harvested plant; an origin inventory lot is created atomically. Plans and forecasts are estimates, never stock. Reports are internal and unverified.":"Use exact lot and scope IDs. Harvest stock cannot be manually created or mixed with other origins. A positive harvest correction requires the original adjustment-out event ID (parent ID). Paired transfers are for compatible non-harvest lots. Exports are complete for the selected interval; if the limit is exceeded, choose a narrower UTC date range.";group.append(help);
   }
   if(section==="environment"){
    const help=doc.createElement("p");help.textContent="Register a sensor with its public Ed25519 key and declared calibration reference. Source ID is an optional existing equipment ID. Record manual readings separately. Revocation is permanent; key replacement requires a new registration. No commands or physical controls are available.";group.append(help);
@@ -219,7 +219,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
     input.id=id;input.name=field;
     const bound=field==="facilityId"||field==="destinationFacilityId"?api.session.facilityId:field==="zoneId"||field==="destinationZoneId"?api.session.zoneId:"";
     if(bound){input.value=bound;input.readOnly=true;}
-    input.required=!(field==="reason"&&action!=="environment.register"&&section!=="inventory"&&section!=="advice"||field==="parentId"&&section==="inventory"||field==="sourceId"&&action==="environment.register"||field==="cultivarId"||field==="occurredAt"||field==="parentId"&&section==="facilities"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
+    input.required=!(field==="reason"&&action!=="environment.register"&&section!=="inventory"&&section!=="advice"||field==="parentId"&&section==="inventory"||field==="sourceId"&&action==="environment.register"||field==="cultivarId"||field==="occurredAt"||action==="inventory.export"&&(field==="from"||field==="to")||field==="parentId"&&section==="facilities"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
     wrapper.append(input);form.append(wrapper);
    }
    if(section==="facilities"){
@@ -346,13 +346,28 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   const plant=(record.summary+" "+record.detail).match(/Plant: ([0-9a-f-]{36})/i)?.[1];
   const lot=(record.summary+" "+record.detail).match(/Lot: ([0-9a-f-]{36})/i)?.[1];
   const jump=(target,params)=>{if(api.session.sections.includes(target))void navigate(target,"?"+new URLSearchParams(params).toString());};
+   const fill=(action,values)=>{
+   if(!api.session.actions.includes(action))return;
+   for(const [field,value] of Object.entries(values)){
+    if(value===undefined||value===null||value==="")continue;
+    const input=doc.getElementById("grow-"+action.replace(".","-")+"-"+field);if(input&&!input.readOnly)input.value=String(value);
+   }
+   const first=doc.querySelector('[id^="grow-'+action.replace(".","-")+'-"]');first?.focus();first?.scrollIntoView({block:"center",behavior:"auto"});
+  };
+  const shortcut=(label,action,values)=>{if(api.session.actions.includes(action))add(label,()=>fill(action,values));};
   if(section==="plants"&&UUID.test(record.id)){
    if(api.session.sections.includes("plant_history"))add("Plant history",()=>jump("plant_history",{plantId:record.id}));
    if(api.session.sections.includes("lineage"))add("Plant lineage",()=>jump("lineage",{plantId:record.id}));
+   const revision=record.summary.match(/Revision: (\d+)/)?.[1];
+   if(record.state!=="RETIRED")shortcut("Prepare lifecycle change","plants.transition",{id:record.id,revision});
+   shortcut("Prepare lineage link","plants.link",{id:record.id});
   }
   if(section==="harvests"&&UUID.test(plant||"")&&api.session.sections.includes("plant_history"))add("Plant history",()=>jump("plant_history",{plantId:plant}));
   if((section==="harvests"||section==="inventory")&&UUID.test(facility||"")&&UUID.test(zone||"")&&UUID.test(lot||"")&&api.session.sections.includes("inventory"))add("Trace lot",()=>jump("inventory",{facilityId:facility,zoneId:zone,lotId:lot}));
   if(section==="equipment"&&UUID.test(record.id))add("Observe device",()=>jump("equipment",{deviceId:record.id}));
+  if(section==="inventory"&&UUID.test(record.id)&&record.state!=="LEDGER"){shortcut("Prepare adjustment","inventory.adjust",{facilityId:facility,zoneId:zone,sourceId:record.id});shortcut("Prepare export","inventory.export",{facilityId:facility,zoneId:zone,sourceId:record.id});}
+  if(section==="advice"&&UUID.test(record.id)&&!["ACCEPTED_FOR_REVIEW","REJECTED"].includes(record.state))shortcut("Prepare review","advice.review",{facilityId:facility,zoneId:zone,sourceId:record.id});
+  if(section==="advice"&&record.id.startsWith("consent:")&&record.state==="CONSENT_GRANTED"){shortcut("Prepare advice request","advice.submit",{facilityId:facility,zoneId:zone,parentId:record.id.slice(8)});shortcut("Prepare withdrawal","advice.withdraw",{facilityId:facility,zoneId:zone,sourceId:record.id.slice(8)});}
   if(win.navigator?.clipboard?.writeText)add("Copy record ID",async()=>{try{await win.navigator.clipboard.writeText(record.id);report("Record ID copied.");}catch{report("Copy unavailable; select the displayed ID.");}});
   card.append(row);
  }

@@ -1,0 +1,9 @@
+PASS: ordered twenty-migration manifest
+PASS: real R08 prefix
+PASS: failed migration retains exact prefix
+PASS: failed migration retains R08 attestation
+PASS: R09 schema attestation matches catalog
+PASS: existing AI consent preserved
+PASS: existing notification opt-in preserved
+PASS: affected relations retain forced RLS
+PASS: exact replay verifies all twenty migration checksums

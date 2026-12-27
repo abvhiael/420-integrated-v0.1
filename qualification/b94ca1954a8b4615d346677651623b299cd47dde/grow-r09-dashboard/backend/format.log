@@ -1,0 +1,143 @@
+diff grow/dashboard/handler.go.orig grow/dashboard/handler.go
+--- grow/dashboard/handler.go.orig
++++ grow/dashboard/handler.go
+@@ -9,11 +9,11 @@
+ )
+ 
+ type Session struct {
+-	TenantID  string
+-	SubjectID string
+-	Sections  []string
+-	Actions   []string
+-	ExpiresAt time.Time
++	TenantID   string
++	SubjectID  string
++	Sections   []string
++	Actions    []string
++	ExpiresAt  time.Time
+ 	Role       string
+ 	FacilityID string
+ 	ZoneID     string
+@@ -164,9 +164,9 @@
+ 	}
+ 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+ 	_ = json.NewEncoder(w).Encode(struct {
+-		Version  string `json:"version"`
+-		TenantID string `json:"tenantId"`
+-		Section  string `json:"section"`
++		Version  string    `json:"version"`
++		TenantID string    `json:"tenantId"`
++		Section  string    `json:"section"`
+ 		Items    []Item    `json:"items"`
+ 		Page     *PageInfo `json:"page,omitempty"`
+ 	}{"grow-private-v1", session.TenantID, section, records, page})
+diff grow/dashboard/page.go.orig grow/dashboard/page.go
+--- grow/dashboard/page.go.orig
++++ grow/dashboard/page.go
+@@ -31,12 +31,12 @@
+ }
+ 
+ type pageQuery struct {
+-	size             int
+-	search, state    string
+-	facility, zone   string
+-	kind, entity     string
+-	from, to         time.Time
+-	mode             string
++	size                         int
++	search, state                string
++	facility, zone               string
++	kind, entity                 string
++	from, to                     time.Time
++	mode                         string
+ 	afterStamp, afterID, binding string
+ }
+ 
+@@ -324,7 +324,7 @@
+ 	const stamp = `to_char(%s AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
+ 	utc := func(col string) string { return fmt.Sprintf(stamp, col) }
+ 	cols := func(id, title, summary, state, detail, timecol, table, where string) string {
+-		return "SELECT "+id+" AS id,"+title+" AS title,"+summary+" AS summary,"+state+" AS state,"+detail+" AS detail,"+timecol+" AS stamp FROM "+table+" WHERE "+where
++		return "SELECT " + id + " AS id," + title + " AS title," + summary + " AS summary," + state + " AS state," + detail + " AS detail," + timecol + " AS stamp FROM " + table + " WHERE " + where
+ 	}
+ 	switch {
+ 	case section == "environment" && p.mode == "history":
+@@ -354,7 +354,7 @@
+ 		return cols("event_id::text", "'Harvest plan revision'", "'Plant: '||plant_id::text||' | Actor: '||actor_subject||' | Changed UTC: '||"+utc("changed_at"), "'PLAN_HISTORY'", "'Previous: '||coalesce("+utc("old_start_at")+",'None')||' – '||coalesce("+utc("old_end_at")+",'None')||' | New: '||"+utc("new_start_at")+"||' – '||"+utc("new_end_at")+"||' | Source: '||source", utc("changed_at"), "grow_private.harvest_plan_events", scope+" AND changed_at >= $4 AND changed_at < $5"), args, nil
+ 	case section == "harvests" && p.mode == "calendar":
+ 		args = append(args, p.from, p.to)
+-		return cols("p.plant_id::text", "'Planned harvest'", "'Plant: '||p.plant_id::text||' | Start UTC: '||"+utc("p.start_at")+"||' | End UTC: '||"+utc("p.end_at")+"||' | Actor: '||p.actor_subject", "'PLAN'", "'Planning only; not observed stock'", utc("p.start_at"), "grow_private.harvest_plans p", "p."+strings.ReplaceAll(scope[1:],"facility_id","p.facility_id")+" AND p.start_at<$5 AND p.end_at>$4 AND EXISTS(SELECT 1 FROM grow_private.plants x WHERE x.tenant_id=p.tenant_id AND x.plant_id=p.plant_id AND x.state IN ('SEED','CLONE','VEGETATIVE','FLOWERING'))"), args, nil
++		return cols("p.plant_id::text", "'Planned harvest'", "'Plant: '||p.plant_id::text||' | Start UTC: '||"+utc("p.start_at")+"||' | End UTC: '||"+utc("p.end_at")+"||' | Actor: '||p.actor_subject", "'PLAN'", "'Planning only; not observed stock'", utc("p.start_at"), "grow_private.harvest_plans p", "p."+strings.ReplaceAll(scope[1:], "facility_id", "p.facility_id")+" AND p.start_at<$5 AND p.end_at>$4 AND EXISTS(SELECT 1 FROM grow_private.plants x WHERE x.tenant_id=p.tenant_id AND x.plant_id=p.plant_id AND x.state IN ('SEED','CLONE','VEGETATIVE','FLOWERING'))"), args, nil
+ 	case section == "inventory" && p.mode == "trace":
+ 		args = append(args, p.entity)
+ 		return `SELECT id,title,summary,state,detail,stamp FROM (
+@@ -362,13 +362,13 @@
+  FROM grow_private.inventory_lots_v2 l LEFT JOIN grow_private.harvest_records h ON h.tenant_id=l.tenant_id AND h.harvest_id=l.harvest_id LEFT JOIN grow_private.plants p ON p.tenant_id=h.tenant_id AND p.plant_id=h.plant_id
+  WHERE l.tenant_id=$1::uuid AND l.facility_id=$2::uuid AND l.zone_id=$3::uuid AND l.lot_id=$4::uuid
+  UNION ALL
+- SELECT e.event_id::text,e.kind,e.quantity::text||' '||l.unit||' | Actor: '||e.actor_subject||' | Source: '||e.source||' | Occurred UTC: '||`+utc("e.occurred_at")+`,'LEDGER','Reference: '||e.reference_id||' | Reason: '||e.reason||' | Recorded UTC: '||`+utc("e.recorded_at")+"," +utc("e.occurred_at")+`
++ SELECT e.event_id::text,e.kind,e.quantity::text||' '||l.unit||' | Actor: '||e.actor_subject||' | Source: '||e.source||' | Occurred UTC: '||` + utc("e.occurred_at") + `,'LEDGER','Reference: '||e.reference_id||' | Reason: '||e.reason||' | Recorded UTC: '||` + utc("e.recorded_at") + "," + utc("e.occurred_at") + `
+  FROM grow_private.inventory_ledger_v2 e JOIN grow_private.inventory_lots_v2 l ON l.tenant_id=e.tenant_id AND l.lot_id=e.lot_id
+  WHERE e.tenant_id=$1::uuid AND e.facility_id=$2::uuid AND e.zone_id=$3::uuid AND e.lot_id=$4::uuid
+  ) trace`, args, nil
+ 	case section == "plant_history":
+ 		args = append(args, p.entity)
+-		return cols("e.event_id::text","p.label","'Plant: '||p.plant_id::text||' | From: '||coalesce(e.from_state,'Unknown')||' | To: '||e.to_state||' | Revision: '||(e.expected_revision+1)::text||' | Actor: '||e.actor_subject||' | Recorded UTC: '||"+utc("e.occurred_at"),"e.to_state","e.note",utc("e.occurred_at"),"grow_private.plant_events e JOIN grow_private.plants p ON p.tenant_id=e.tenant_id AND p.plant_id=e.plant_id","e.tenant_id=$1::uuid AND ($2='' OR p.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR p.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR p.plant_id=NULLIF($4,'')::uuid)"), args, nil
++		return cols("e.event_id::text", "p.label", "'Plant: '||p.plant_id::text||' | From: '||coalesce(e.from_state,'Unknown')||' | To: '||e.to_state||' | Revision: '||(e.expected_revision+1)::text||' | Actor: '||e.actor_subject||' | Recorded UTC: '||"+utc("e.occurred_at"), "e.to_state", "e.note", utc("e.occurred_at"), "grow_private.plant_events e JOIN grow_private.plants p ON p.tenant_id=e.tenant_id AND p.plant_id=e.plant_id", "e.tenant_id=$1::uuid AND ($2='' OR p.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR p.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR p.plant_id=NULLIF($4,'')::uuid)"), args, nil
+ 	case section == "administration":
+ 		base, err := sectionQuery(section)
+ 		if err != nil {
+@@ -375,25 +375,25 @@
+ 			return "", nil, err
+ 		}
+ 		base = base[:strings.LastIndex(base, " ORDER BY ")]
+-		return `SELECT id,title,summary,state,''::text detail,''::text stamp FROM (`+base+`) AS hierarchy(id,title,summary,state)
+- UNION ALL
+- SELECT 'audit:'||event_id::text,'Administrative audit event','Actor: '||actor_subject||' | Action: '||action||' | Resource: '||resource_id||' | Revision: '||revision::text,outcome,'Recorded UTC: '||`+utc("event_at")+","+utc("event_at")+`
++		return `SELECT id,title,summary,state,''::text detail,''::text stamp FROM (` + base + `) AS hierarchy(id,title,summary,state)
++ UNION ALL
++ SELECT 'audit:'||event_id::text,'Administrative audit event','Actor: '||actor_subject||' | Action: '||action||' | Resource: '||resource_id||' | Revision: '||revision::text,outcome,'Recorded UTC: '||` + utc("event_at") + "," + utc("event_at") + `
+  FROM grow_private.audit_events WHERE tenant_id=$1::uuid`, args[:1], nil
+ 	case section == "advice":
+ 		args = append(args, p.entity, subject)
+ 		return `SELECT id,title,summary,state,detail,stamp FROM (
+  SELECT r.recommendation_id::text id,'Human review required' title,r.text summary,coalesce(v.decision,r.confidence) state,
+- 'Provider: '||r.provider||' | Model: '||r.model||' | Confidence: '||r.confidence||' | Facility: '||r.facility_id::text||' | Zone: '||r.zone_id::text||' | Explanation: '||r.explanation||' | Limitations: '||r.limitations||coalesce(' | Review ID: '||v.review_id::text||' | Reviewer: '||v.actor_subject||' | Reason: '||v.reason,'') detail,`+utc("r.created_at")+` stamp
++ 'Provider: '||r.provider||' | Model: '||r.model||' | Confidence: '||r.confidence||' | Facility: '||r.facility_id::text||' | Zone: '||r.zone_id::text||' | Explanation: '||r.explanation||' | Limitations: '||r.limitations||coalesce(' | Review ID: '||v.review_id::text||' | Reviewer: '||v.actor_subject||' | Reason: '||v.reason,'') detail,` + utc("r.created_at") + ` stamp
+  FROM grow_private.ai_recommendations r LEFT JOIN grow_private.ai_reviews v ON v.tenant_id=r.tenant_id AND v.recommendation_id=r.recommendation_id
+  WHERE r.tenant_id=$1::uuid AND ($2='' OR r.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR r.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR r.recommendation_id=NULLIF($4,'')::uuid)
+  UNION ALL
+- SELECT 'consent:'||consent_id::text,'My data-use consent','Consent ID: '||consent_id::text||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text,CASE WHEN granted THEN 'CONSENT_GRANTED' ELSE 'CONSENT_WITHDRAWN' END,'Cultivation advice only; no provider configured by this action',`+utc("updated_at")+`
+- FROM grow_private.ai_consents WHERE `+scope+` AND $4='' AND actor_subject=$5
+- UNION ALL
+- SELECT 'job:'||job_id::text,'My advice request','Job ID: '||job_id::text||' | Source: '||source_kind||' '||source_id::text||' | Consent: '||consent_id::text,status,'Local reference only; no external analysis implied',`+utc("requested_at")+`
+- FROM grow_private.ai_advice_jobs WHERE `+scope+` AND $4='' AND requested_by=$5
+- UNION ALL
+- SELECT 'consent-event:'||e.event_id::text,'My consent history','Consent ID: '||e.consent_id::text||' | Changed UTC: '||`+utc("e.changed_at")+`,CASE WHEN e.new_granted THEN 'CONSENT_GRANTED' ELSE 'CONSENT_WITHDRAWN' END,'Immutable consent change',`+utc("e.changed_at")+`
++ SELECT 'consent:'||consent_id::text,'My data-use consent','Consent ID: '||consent_id::text||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text,CASE WHEN granted THEN 'CONSENT_GRANTED' ELSE 'CONSENT_WITHDRAWN' END,'Cultivation advice only; no provider configured by this action',` + utc("updated_at") + `
++ FROM grow_private.ai_consents WHERE ` + scope + ` AND $4='' AND actor_subject=$5
++ UNION ALL
++ SELECT 'job:'||job_id::text,'My advice request','Job ID: '||job_id::text||' | Source: '||source_kind||' '||source_id::text||' | Consent: '||consent_id::text,status,'Local reference only; no external analysis implied',` + utc("requested_at") + `
++ FROM grow_private.ai_advice_jobs WHERE ` + scope + ` AND $4='' AND requested_by=$5
++ UNION ALL
++ SELECT 'consent-event:'||e.event_id::text,'My consent history','Consent ID: '||e.consent_id::text||' | Changed UTC: '||` + utc("e.changed_at") + `,CASE WHEN e.new_granted THEN 'CONSENT_GRANTED' ELSE 'CONSENT_WITHDRAWN' END,'Immutable consent change',` + utc("e.changed_at") + `
+  FROM grow_private.ai_consent_events e JOIN grow_private.ai_consents c ON c.tenant_id=e.tenant_id AND c.consent_id=e.consent_id
+  WHERE e.tenant_id=$1::uuid AND ($2='' OR c.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR c.zone_id=NULLIF($3,'')::uuid) AND $4='' AND e.actor_subject=$5
+  ) advice`, args, nil
+@@ -401,11 +401,11 @@
+ 		args = append(args, subject)
+ 		return `SELECT id,title,summary,state,detail,stamp FROM (
+  SELECT event_id::text id,kind title,'Event ID: '||event_id::text||' | Source: '||source_id::text||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text||' | Attempts: '||attempts::text summary,state,
+- 'Requested by: '||requested_by||' | Provider acceptance is not delivery' detail,`+utc("created_at")+` stamp
+- FROM grow_private.integration_outbox WHERE `+scope+`
+- UNION ALL
+- SELECT 'opt:'||facility_id::text||':'||zone_id::text,'My notification preference','Facility: '||facility_id::text||' | Zone: '||zone_id::text,CASE WHEN enabled THEN 'OPTED_IN' ELSE 'OPTED_OUT' END,'Local opt-in only; no live provider delivery implied',`+utc("updated_at")+`
+- FROM grow_private.integration_opt_ins WHERE `+scope+` AND actor_subject=$4
++ 'Requested by: '||requested_by||' | Provider acceptance is not delivery' detail,` + utc("created_at") + ` stamp
++ FROM grow_private.integration_outbox WHERE ` + scope + `
++ UNION ALL
++ SELECT 'opt:'||facility_id::text||':'||zone_id::text,'My notification preference','Facility: '||facility_id::text||' | Zone: '||zone_id::text,CASE WHEN enabled THEN 'OPTED_IN' ELSE 'OPTED_OUT' END,'Local opt-in only; no live provider delivery implied',` + utc("updated_at") + `
++ FROM grow_private.integration_opt_ins WHERE ` + scope + ` AND actor_subject=$4
+  ) notifications`, args, nil
+ 	}
+ 	query, err := sectionQuery(section)

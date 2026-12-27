@@ -1,0 +1,4 @@
+PASS viewport 390x844
+PASS viewport 768x1024
+PASS viewport 1280x800
+PASS GROW-R09 paging, search, keyboard focus, history, chart, permission controls, recovery and session lock

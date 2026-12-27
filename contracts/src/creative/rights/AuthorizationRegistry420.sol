@@ -48,9 +48,14 @@ contract AuthorizationRegistry420 is CreativeEvents420 {
         uint64 effectiveAt;
         uint64 expiresAt;
         bool revoked;
+        bytes32 subjectIdentityCommitment;
     }
     uint256 private _nextConsentId = 1;
     mapping(uint256 => ScopedConsent) private _consents;
+    mapping(uint256 => bytes32) public consentSubjectIdentity;
+    mapping(bytes32 => uint256) public consentSubjectProfile;
+    event ConsentSubjectBound(uint256 indexed subject, bytes32 indexed identityCommitment);
+    event ConsentSubjectUnbound(uint256 indexed subject, bytes32 indexed identityCommitment);
     event ScopedConsentGranted(uint256 indexed consentId, uint256 indexed subject, uint256 indexed grantee, ConsentPurpose purpose, bytes32 scopeCommitment);
     event ScopedConsentRevoked(uint256 indexed consentId);
     struct AuthorizationPolicy {
@@ -171,7 +176,9 @@ contract AuthorizationRegistry420 is CreativeEvents420 {
     }
 
     // Training and transformation are independent authority namespaces.
-    function permitsTraining(CreativeAssetType assetType, uint256 assetId, uint256 requiredTrainingMask) external view returns (bool) {
+    // Informational Creative declaration only; AIModelRegistry remains the independent
+    // authority for training grants, model versions and actual training authorization.
+    function hasCreativeTrainingDeclaration(CreativeAssetType assetType, uint256 assetId, uint256 requiredTrainingMask) external view returns (bool) {
         CreatorId controller = _controller(assetType, assetId);
         if (requiredTrainingMask == 0 || !creatorProfiles.isActive(controller) || !_controllerHasRights(assetType, assetId, controller)) return false;
         bytes32 key = CreativeAssetKeys420.key(assetType, assetId);
@@ -181,17 +188,43 @@ contract AuthorizationRegistry420 is CreativeEvents420 {
             (p.trainingPermissionMask & requiredTrainingMask) == requiredTrainingMask;
     }
 
+    /// @notice Bind a verified subject to a Creator profile under the existing governed authority.
+    /// @dev The commitment refers to independently verified canonical identity/consent evidence;
+    /// self-created Creator profile metadata alone cannot establish performer/persona identity.
+    function bindConsentSubject(CreatorId subject, bytes32 identityCommitment) external {
+        if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();
+        uint256 id = CreatorId.unwrap(subject);
+        if (!creatorProfiles.isActive(subject) || identityCommitment == bytes32(0)) revert CreativeErrors420.InvalidId();
+        if (consentSubjectIdentity[id] != bytes32(0) || consentSubjectProfile[identityCommitment] != 0) revert CreativeErrors420.AlreadyExists();
+        consentSubjectIdentity[id] = identityCommitment;
+        consentSubjectProfile[identityCommitment] = id;
+        emit ConsentSubjectBound(id, identityCommitment);
+    }
+
+    function unbindConsentSubject(CreatorId subject) external {
+        if (msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();
+        uint256 id = CreatorId.unwrap(subject);
+        bytes32 commitment = consentSubjectIdentity[id];
+        if (commitment == bytes32(0)) revert CreativeErrors420.NotFound();
+        // Keep the historical commitment reserved. A revoked identity binding cannot resurrect prior consent.
+        delete consentSubjectIdentity[id];
+        emit ConsentSubjectUnbound(id, commitment);
+    }
+
     /// @notice A subject grants a single exact scope, to an exact creator, for one purpose.
     /// @dev Scope commitments must include the canonical request/resource/provider identity;
     /// public data is a commitment only, never audio, private identity data or credentials.
     function grantScopedConsent(CreatorId subject, CreatorId grantee, ConsentPurpose purpose, bytes32 scopeCommitment,
         bytes32 termsHash, uint64 effectiveAt, uint64 expiresAt) external returns (uint256 consentId) {
         if (!creatorProfiles.isAuthorized(subject, msg.sender)) revert CreativeErrors420.Unauthorized();
+        if (purpose == ConsentPurpose.AI_TRAINING) revert CreativeErrors420.InvalidPermissionMask();
+        bytes32 identity = consentSubjectIdentity[CreatorId.unwrap(subject)];
+        if (purpose == ConsentPurpose.VOICE_PERSONA && identity == bytes32(0)) revert CreativeErrors420.MissingAuthorization();
         uint64 start = effectiveAt == 0 ? uint64(block.timestamp) : effectiveAt;
         if (!creatorProfiles.isActive(grantee) || scopeCommitment == bytes32(0) || termsHash == bytes32(0) ||
             expiresAt <= start || expiresAt <= block.timestamp) revert CreativeErrors420.InvalidId();
         consentId = _nextConsentId++;
-        _consents[consentId] = ScopedConsent(subject, grantee, purpose, scopeCommitment, termsHash, start, expiresAt, false);
+        _consents[consentId] = ScopedConsent(subject, grantee, purpose, scopeCommitment, termsHash, start, expiresAt, false, identity);
         emit ScopedConsentGranted(consentId, CreatorId.unwrap(subject), CreatorId.unwrap(grantee), purpose, scopeCommitment);
     }
 
@@ -210,7 +243,8 @@ contract AuthorizationRegistry420 is CreativeEvents420 {
     function hasScopedConsent(uint256 consentId, CreatorId subject, CreatorId grantee, ConsentPurpose purpose,
         bytes32 scopeCommitment) external view returns (bool) {
         ScopedConsent storage c = _consents[consentId];
-        return consentId != 0 && CreatorId.unwrap(c.subject) != 0 && !c.revoked &&
+        return purpose != ConsentPurpose.AI_TRAINING && consentId != 0 && CreatorId.unwrap(c.subject) != 0 && !c.revoked &&
+            (purpose != ConsentPurpose.VOICE_PERSONA || (c.subjectIdentityCommitment != bytes32(0) && c.subjectIdentityCommitment == consentSubjectIdentity[CreatorId.unwrap(subject)])) &&
             CreatorId.unwrap(c.subject) == CreatorId.unwrap(subject) && CreatorId.unwrap(c.grantee) == CreatorId.unwrap(grantee) &&
             c.purpose == purpose && c.scopeCommitment == scopeCommitment &&
             block.timestamp >= c.effectiveAt && block.timestamp < c.expiresAt &&
@@ -268,13 +302,13 @@ contract AuthorizationRegistry420 is CreativeEvents420 {
         }
         if (derivativeClass == RecordingClass.SAMPLE_DERIVATIVE) {
             return (
-                CreativePermissions420.USE_SAMPLE | CreativePermissions420.COMMERCIALIZE,
+                CreativePermissions420.COMMERCIALIZE,
                 CreativePermissions420.USE_SAMPLE | CreativePermissions420.COMMERCIALIZE
             );
         }
         if (derivativeClass == RecordingClass.AI_DERIVATIVE) {
             return (
-                CreativePermissions420.AI_TRANSFORM | CreativePermissions420.COMMERCIALIZE,
+                CreativePermissions420.COMMERCIALIZE,
                 CreativePermissions420.AI_TRANSFORM | CreativePermissions420.USE_MASTER | CreativePermissions420.COMMERCIALIZE
             );
         }

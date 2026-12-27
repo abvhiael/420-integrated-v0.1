@@ -115,8 +115,11 @@ contract RecordingRegistry420 is CreativeEvents420 {
             if (!allowed) revert CreativeErrors420.MissingAuthorization();
         }
 
-        if (!_requiresAuthorization(recording_.recordingClass) && LicenseId.unwrap(sourceLicenseId) != 0) {
-            revert CreativeErrors420.InvalidSource();
+        if (!_requiresAuthorization(recording_.recordingClass)) {
+            if (LicenseId.unwrap(sourceLicenseId) != 0) revert CreativeErrors420.InvalidSource();
+            if (CreatorId.unwrap(works.registrantProfileOf(recording_.workId)) != CreatorId.unwrap(recording_.registrantProfileId) ||
+                IRecordingRights420(rightsRegistry).currentShare(CreativeAssetKeys420.key(CreativeAssetType.WORK, WorkId.unwrap(recording_.workId)),
+                    CreatorId.unwrap(recording_.registrantProfileId)) == 0) revert CreativeErrors420.MissingAuthorization();
         }
         activationLicense[id] = sourceLicenseId;
         emit RecordingAuthorizationBound(id, LicenseId.unwrap(sourceLicenseId), recording_.authorizationManifestHash);

@@ -334,11 +334,11 @@ contract CreativeKernelAcceptance420Test {
         vm.prank(ALICE);
         auth.setPolicy(CreativeAssetType.RECORDING, RecordingId.unwrap(original), PolicyPreset.CUSTOM,
             CreativePermissions420.USE_MASTER | CreativePermissions420.COMMERCIALIZE, CreativePermissions420.AI_TRANSFORM, 0, 0, keccak256("training-only"));
-        require(auth.permitsTraining(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), "training not available");
+        require(auth.hasCreativeTrainingDeclaration(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), "training not available");
         require(!auth.canCreateDerivative(remixerId, workId, original, RecordingClass.AI_DERIVATIVE, LicenseId.wrap(0)), "training reused as transformation");
         vm.prank(ALICE);
         auth.revokePolicy(CreativeAssetType.RECORDING, RecordingId.unwrap(original));
-        require(!auth.permitsTraining(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), "revoked training");
+        require(!auth.hasCreativeTrainingDeclaration(CreativeAssetType.RECORDING, RecordingId.unwrap(original), CreativePermissions420.AI_TRANSFORM), "revoked training");
     }
 
     function testDistributionRequiresOwnerOrSpecificLiveLicense() public {
@@ -360,6 +360,18 @@ contract CreativeKernelAcceptance420Test {
     function testScopedVoiceConsentCannotBeReusedForDifferentActorPurposeOrRequest() public {
         bytes32 scope = keccak256("canonical-request-A");
         uint64 expiry = uint64(block.timestamp + 100);
+        vm.expectRevert(CreativeErrors420.MissingAuthorization.selector);
+        vm.prank(ALICE);
+        auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,
+            scope, keccak256("consent-terms"), 0, expiry);
+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);
+        vm.prank(ALICE);
+        auth.bindConsentSubject(aliceId, keccak256("verified-performer"));
+        auth.bindConsentSubject(aliceId, keccak256("verified-performer"));
+        vm.expectRevert(CreativeErrors420.InvalidPermissionMask.selector);
+        vm.prank(ALICE);
+        auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.AI_TRAINING,
+            scope, keccak256("training"), 0, expiry);
         vm.prank(ALICE);
         uint256 id = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,
             scope, keccak256("consent-terms"), 0, expiry);
@@ -373,6 +385,11 @@ contract CreativeKernelAcceptance420Test {
         vm.prank(ALICE);
         auth.revokeScopedConsent(id);
         require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), "revoked consent");
+        vm.prank(ALICE);
+        uint256 second = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,
+            scope, keccak256("consent-terms-2"), 0, expiry);
+        auth.unbindConsentSubject(aliceId);
+        require(!auth.hasScopedConsent(second, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), "identity revocation bypass");
         vm.prank(ALICE);
         id = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.REFERENCE_AUDIO,
             scope, keccak256("reference-terms"), 0, expiry);

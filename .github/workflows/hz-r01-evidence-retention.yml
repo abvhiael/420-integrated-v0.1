@@ -1,0 +1,98 @@
+name: HZ-R01 original evidence retention only
+on:
+  push:
+    branches: ['qualification/hz-r01-isolated-preflight']
+    paths: ['.github/workflows/hz-r01-evidence-retention.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: hz-r01-original-evidence-retention
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CANDIDATE: 'd8959f29decf89a79247f170c4f04c85e489a406'
+      ORIGINAL_RUN: '52170240936'
+      ORIGINAL_JOB: '161323424851'
+      ORIGINAL_ARTIFACT: '17999854668'
+      EXPECTED_DIGEST: 'e785e3723fd350c40667523132c20b6b047d3578e4ead2f6671ef40190ab90a7'
+      EXPECTED_ORCHESTRATOR: 'c599a1a032795dae58d37893141c3865f03d0f23'
+    steps:
+      - name: Retain original artifact and log; independently verify permanent Git readback
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, json, subprocess, base64, hashlib, io, zipfile, posixpath
+          repo=os.environ["GITHUB_REPOSITORY"]
+          root="repos/"+repo
+          candidate=os.environ["CANDIDATE"]
+          run=os.environ["ORIGINAL_RUN"]
+          job=os.environ["ORIGINAL_JOB"]
+          artifact=os.environ["ORIGINAL_ARTIFACT"]
+          def api(path, method="GET", data=None, raw=False):
+              args=["gh","api","--method",method,path]
+              if data is not None: args+=["--input","-"]
+              out=subprocess.check_output(args,input=json.dumps(data).encode() if data is not None else None)
+              return out if raw else json.loads(out)
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          r=api(root+"/actions/runs/"+run)
+          assert r["conclusion"]=="success" and r["head_sha"]==os.environ["EXPECTED_ORCHESTRATOR"]
+          j=api(root+"/actions/jobs/"+job)
+          assert j["conclusion"]=="success" and str(j["run_id"])==run
+          a=api(root+"/actions/artifacts/"+artifact)
+          assert not a["expired"] and a["digest"]=="sha256:"+os.environ["EXPECTED_DIGEST"]
+          z=api(root+"/actions/artifacts/"+artifact+"/zip",raw=True)
+          assert digest(z)==os.environ["EXPECTED_DIGEST"]
+          def jb(x): return (json.dumps(x,indent=2,sort_keys=True)+"\n").encode()
+          with zipfile.ZipFile(io.BytesIO(z)) as f:
+              names=f.namelist()
+              assert len(names)==11 and len(set(names))==11
+              contents={n:f.read(n) for n in names}
+          assert contents["SOURCE"].decode().strip()==candidate
+          for line in contents["SHA256SUMS"].decode().splitlines():
+              h,n=line.split(maxsplit=1)
+              assert n.startswith("./") and digest(contents[n[2:]])==h
+          assert len(contents["SHA256SUMS"].decode().splitlines())==10
+          logs=api(root+"/actions/jobs/"+job+"/logs",raw=True)
+          assert logs
+          payload={"hz-r01-isolated-preflight.zip":z,"original-job.log":logs,"original-run.json":jb(r),"original-job.json":jb(j),"original-artifact.json":jb(a)}
+          payload.update({"extracted/"+n:b for n,b in contents.items()})
+          payload["archive-reconciliation.json"]=jb({"candidate":candidate,"orchestrator":r["head_sha"],"original_run":int(run),"original_job":int(job),"original_artifact":int(artifact),"original_artifact_sha256":digest(z),"internal_manifest_checks":10,"historical_original_runs":[37960659496,37960449378,37869728517],"historical_disposition":"Original runs and exact-SHA archive directories unavailable (HTTP 404); retain documentary history, no current qualification credit.","retention_only":True})
+          payload["SHA256SUMS"]=("".join(digest(v)+"  "+k+"\n" for k,v in sorted(payload.items()))).encode()
+          prefix="qualification/"+candidate+"/"
+          blobs={k:api(root+"/git/blobs","POST",{"content":base64.b64encode(v).decode(),"encoding":"base64"})["sha"] for k,v in payload.items()}
+          for attempt in range(3):
+              old=api(root+"/git/ref/heads/qualification-evidence")["object"]["sha"]
+              oldtree=api(root+"/git/commits/"+old)["tree"]["sha"]
+              tree=api(root+"/git/trees","POST",{"base_tree":oldtree,"tree":[{"path":prefix+k,"mode":"100644","type":"blob","sha":s} for k,s in blobs.items()]})["sha"]
+              commit=api(root+"/git/commits","POST",{"message":"Retain original HZ-R01 qualification evidence for "+candidate,"tree":tree,"parents":[old]})["sha"]
+              try:
+                  api(root+"/git/refs/heads/qualification-evidence","PATCH",{"sha":commit,"force":False})
+                  break
+              except subprocess.CalledProcessError:
+                  if attempt==2:raise
+          newtree=api(root+"/git/commits/"+commit)["tree"]["sha"]
+          # Navigate tree components, not recursive listing that may truncate.
+          for component in ("qualification",candidate):
+              entries=api(root+"/git/trees/"+newtree)["tree"]
+              newtree=next(e["sha"] for e in entries if e["path"]==component and e["type"]=="tree")
+          def walk(tree,prefix=""):
+              for e in api(root+"/git/trees/"+tree)["tree"]:
+                  name=prefix+e["path"]
+                  if e["type"]=="tree": yield from walk(e["sha"],name+"/")
+                  elif e["type"]=="blob": yield name,e["sha"]
+          returned=dict(walk(newtree))
+          assert set(returned)==set(payload)
+          for k,s in returned.items():
+              read=api(root+"/git/blobs/"+s)
+              b=base64.b64decode(read["content"])
+              assert digest(b)==digest(payload[k]),k
+          print("ARCHIVE_COMMIT="+commit)
+          print("ARCHIVE_PATH="+prefix)
+          print("INDEPENDENT_READBACK_FILES="+str(len(payload)))
+          print("ORIGINAL_ARTIFACT_SHA256="+digest(z))
+          PY

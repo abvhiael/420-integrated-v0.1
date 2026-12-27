@@ -1,0 +1,65 @@
+{
+  "source": "9631e9411f42286ad1b47592783cb76731fe2321",
+  "run_id": 52047026889,
+  "job_id": 160928954043,
+  "original_archive": "2e0bd52ae7510fdbd697d0f387dc1777b4f4fc8c",
+  "log_excerpt": [
+    "2026-12-27T02:53:12.7898912Z \u001b[36;1mGROW_R11_REVIEWER_ONLY=1 node grow/web/test/provider-browser.mjs | tee /tmp/grow-r11/chromium.log\u001b[0m",
+    "2026-12-27T02:53:22.2511972Z Error: {\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":40,\"scriptId\":\"12\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"12\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":40}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Cannot read properties of null (reading 'childNodes')\\n    at <anonymous>:1:41\",\"objectId\":\"-4552494436828982373.3.2\"}}",
+    "2026-12-27T02:53:22.2516958Z     at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/grow/web/test/provider-browser.mjs:152:28",
+    "2026-12-27T02:53:22.2519661Z     at async file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/grow/web/test/provider-browser.mjs:152:2",
+    "2026-12-27T02:53:22.2566957Z ##[error]Process completed with exit code 1.",
+    "2026-12-27T02:53:22.2621853Z \u001b[36;1mtest ! -s /tmp/grow-r11/format.log\u001b[0m"
+  ],
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exact source and evidence identity",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Outstanding reviewer and invalid capability qualification",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Run actions/setup-go@v5",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Exact changed Go formatting",
+      "conclusion": "success"
+    },
+    {
+      "name": "Seal exact job evidence",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "interpretation": "Execution reached the invalid-capability reload wait on line 152, after all reviewer assertions. The browser job failed only during that wait. Formatting completed successfully. This receipt supplements the original archived empty Chromium stdout; it does not represent a successful job conclusion."
+}

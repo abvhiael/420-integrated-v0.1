@@ -357,6 +357,29 @@ contract CreativeKernelAcceptance420Test {
         require(!recordings.canDistribute(original, remixerId, l), "revocation bypass");
     }
 
+    function testScopedVoiceConsentCannotBeReusedForDifferentActorPurposeOrRequest() public {
+        bytes32 scope = keccak256("canonical-request-A");
+        uint64 expiry = uint64(block.timestamp + 100);
+        vm.prank(ALICE);
+        uint256 id = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA,
+            scope, keccak256("consent-terms"), 0, expiry);
+        require(auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), "valid consent denied");
+        require(!auth.hasScopedConsent(id, aliceId, carolId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), "actor replay");
+        require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.AI_TRAINING, scope), "purpose replay");
+        require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, keccak256("request-B")), "scope replay");
+        vm.expectRevert(CreativeErrors420.Unauthorized.selector);
+        vm.prank(CAROL);
+        auth.revokeScopedConsent(id);
+        vm.prank(ALICE);
+        auth.revokeScopedConsent(id);
+        require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.VOICE_PERSONA, scope), "revoked consent");
+        vm.prank(ALICE);
+        id = auth.grantScopedConsent(aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.REFERENCE_AUDIO,
+            scope, keccak256("reference-terms"), 0, expiry);
+        vm.warp(expiry);
+        require(!auth.hasScopedConsent(id, aliceId, remixerId, AuthorizationRegistry420.ConsentPurpose.REFERENCE_AUDIO, scope), "expired consent");
+    }
+
     function _registerWorkOnly() internal returns (WorkId workId) {
         vm.prank(ALICE);
         workId = works.registerWork(

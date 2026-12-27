@@ -85,7 +85,7 @@ export class GenerationJobManager420 {
 
     const request = buildGenerationRequest420(input, { expectedClientRequestId: clientRequestId });
     const requestDigest = digest420(request);
-    if (this.requireCanonicalResult && request.referenceAudio && (!actor || !rightsProof || typeof this.verifyReferenceRights !== "function")) throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED", "canonical actor-bound reference consent required");
+    if (this.requireCanonicalResult && request.referenceAudio && (typeof actor !== "string" || !actor || typeof rightsProof !== "string" || !rightsProof || typeof this.verifyReferenceRights !== "function")) throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED", "canonical actor-bound reference consent required");
     const existing = this.store.getByClientRequestId(request.clientRequestId);
     if (existing) {
       if (existing.requestDigest !== requestDigest || (this.requireCanonicalResult && existing.actor !== actor)) {
@@ -102,7 +102,7 @@ export class GenerationJobManager420 {
       requestDigest,
       request,
       actor,
-      rightsProof,
+      rightsProof: typeof rightsProof === "string" ? rightsProof : null,
       state: "DRAFT",
       quote: null,
       provider: null,

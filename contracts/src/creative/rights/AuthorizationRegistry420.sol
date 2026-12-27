@@ -13,11 +13,13 @@ interface IAuthorizationProfiles420 {
 interface IAuthorizationWorkController420 {
     function registrantProfileOf(WorkId workId) external view returns (CreatorId);
     function statusOf(WorkId workId) external view returns (AssetStatus);
+    function rightsRegistry() external view returns (address);
 }
 
 interface IAuthorizationRecordingController420 {
     function registrantProfileOf(RecordingId recordingId) external view returns (CreatorId);
     function recording(RecordingId recordingId) external view returns (Recording420 memory);
+    function rightsRegistry() external view returns (address);
 }
 
 interface ILicensePermissionResolver420 {
@@ -30,7 +32,27 @@ interface ILicensePermissionResolver420 {
     ) external view returns (bool);
 }
 
+interface IAuthorizationRights420 {
+    function currentShare(bytes32 assetKey, uint256 profileId) external view returns (uint16);
+    function isFinalized(bytes32 assetKey) external view returns (bool);
+}
+
 contract AuthorizationRegistry420 is CreativeEvents420 {
+    enum ConsentPurpose { REFERENCE_AUDIO, VOICE_PERSONA, AI_TRANSFORMATION, AI_TRAINING }
+    struct ScopedConsent {
+        CreatorId subject;
+        CreatorId grantee;
+        ConsentPurpose purpose;
+        bytes32 scopeCommitment;
+        bytes32 termsHash;
+        uint64 effectiveAt;
+        uint64 expiresAt;
+        bool revoked;
+    }
+    uint256 private _nextConsentId = 1;
+    mapping(uint256 => ScopedConsent) private _consents;
+    event ScopedConsentGranted(uint256 indexed consentId, uint256 indexed subject, uint256 indexed grantee, ConsentPurpose purpose, bytes32 scopeCommitment);
+    event ScopedConsentRevoked(uint256 indexed consentId);
     struct AuthorizationPolicy {
         PolicyPreset preset;
         uint256 permissionMask;
@@ -79,7 +101,7 @@ contract AuthorizationRegistry420 is CreativeEvents420 {
         bytes32 termsHash
     ) external returns (uint32 policyVersion) {
         CreatorId controller = _controller(assetType, assetId);
-        if (!creatorProfiles.isAuthorized(controller, msg.sender)) revert CreativeErrors420.Unauthorized();
+        if (!creatorProfiles.isAuthorized(controller, msg.sender) || !_controllerHasRights(assetType, assetId, controller)) revert CreativeErrors420.Unauthorized();
         uint64 start = effectiveAt == 0 ? uint64(block.timestamp) : effectiveAt;
         if (termsHash == bytes32(0) || (expiresAt != 0 && (expiresAt <= start || expiresAt <= block.timestamp))) {
             revert CreativeErrors420.InvalidId();
@@ -150,12 +172,58 @@ contract AuthorizationRegistry420 is CreativeEvents420 {
 
     // Training and transformation are independent authority namespaces.
     function permitsTraining(CreativeAssetType assetType, uint256 assetId, uint256 requiredTrainingMask) external view returns (bool) {
-        if (requiredTrainingMask == 0 || !creatorProfiles.isActive(_controller(assetType, assetId))) return false;
+        CreatorId controller = _controller(assetType, assetId);
+        if (requiredTrainingMask == 0 || !creatorProfiles.isActive(controller) || !_controllerHasRights(assetType, assetId, controller)) return false;
         bytes32 key = CreativeAssetKeys420.key(assetType, assetId);
         AuthorizationPolicy storage p = _policies[key][_latestVersion[key]];
         return p.active && p.version != 0 && p.preset != PolicyPreset.CLOSED && p.preset != PolicyPreset.APPROVAL_REQUIRED &&
             block.timestamp >= p.effectiveAt && (p.expiresAt == 0 || block.timestamp < p.expiresAt) &&
             (p.trainingPermissionMask & requiredTrainingMask) == requiredTrainingMask;
+    }
+
+    /// @notice A subject grants a single exact scope, to an exact creator, for one purpose.
+    /// @dev Scope commitments must include the canonical request/resource/provider identity;
+    /// public data is a commitment only, never audio, private identity data or credentials.
+    function grantScopedConsent(CreatorId subject, CreatorId grantee, ConsentPurpose purpose, bytes32 scopeCommitment,
+        bytes32 termsHash, uint64 effectiveAt, uint64 expiresAt) external returns (uint256 consentId) {
+        if (!creatorProfiles.isAuthorized(subject, msg.sender)) revert CreativeErrors420.Unauthorized();
+        uint64 start = effectiveAt == 0 ? uint64(block.timestamp) : effectiveAt;
+        if (!creatorProfiles.isActive(grantee) || scopeCommitment == bytes32(0) || termsHash == bytes32(0) ||
+            expiresAt <= start || expiresAt <= block.timestamp) revert CreativeErrors420.InvalidId();
+        consentId = _nextConsentId++;
+        _consents[consentId] = ScopedConsent(subject, grantee, purpose, scopeCommitment, termsHash, start, expiresAt, false);
+        emit ScopedConsentGranted(consentId, CreatorId.unwrap(subject), CreatorId.unwrap(grantee), purpose, scopeCommitment);
+    }
+
+    function revokeScopedConsent(uint256 consentId) external {
+        ScopedConsent storage c = _consents[consentId];
+        if (CreatorId.unwrap(c.subject) == 0 || c.revoked) revert CreativeErrors420.InvalidState();
+        if (!creatorProfiles.isAuthorized(c.subject, msg.sender) && msg.sender != governanceTimelock) revert CreativeErrors420.Unauthorized();
+        c.revoked = true;
+        emit ScopedConsentRevoked(consentId);
+    }
+
+    function scopedConsent(uint256 consentId) external view returns (ScopedConsent memory) {
+        return _consents[consentId];
+    }
+
+    function hasScopedConsent(uint256 consentId, CreatorId subject, CreatorId grantee, ConsentPurpose purpose,
+        bytes32 scopeCommitment) external view returns (bool) {
+        ScopedConsent storage c = _consents[consentId];
+        return consentId != 0 && CreatorId.unwrap(c.subject) != 0 && !c.revoked &&
+            CreatorId.unwrap(c.subject) == CreatorId.unwrap(subject) && CreatorId.unwrap(c.grantee) == CreatorId.unwrap(grantee) &&
+            c.purpose == purpose && c.scopeCommitment == scopeCommitment &&
+            block.timestamp >= c.effectiveAt && block.timestamp < c.expiresAt &&
+            creatorProfiles.isActive(subject) && creatorProfiles.isActive(grantee);
+    }
+
+    function _controllerHasRights(CreativeAssetType assetType, uint256 assetId, CreatorId controller) internal view returns (bool) {
+        address rights = assetType == CreativeAssetType.WORK ? works.rightsRegistry() : recordings.rightsRegistry();
+        if (rights == address(0)) return false;
+        bytes32 key = CreativeAssetKeys420.key(assetType, assetId);
+        // Initial policy configuration on a provisional asset is allowed; active assets have finalized rights.
+        return !IAuthorizationRights420(rights).isFinalized(key) ||
+            IAuthorizationRights420(rights).currentShare(key, CreatorId.unwrap(controller)) != 0;
     }
 
     function currentPolicy(CreativeAssetType assetType, uint256 assetId) external view returns (AuthorizationPolicy memory) {
@@ -174,6 +242,7 @@ contract AuthorizationRegistry420 is CreativeEvents420 {
     function _policyAllows(CreativeAssetType assetType, uint256 assetId, uint256 requiredMask) internal view returns (bool) {
         bytes32 key = CreativeAssetKeys420.key(assetType, assetId);
         AuthorizationPolicy storage policy = _policies[key][_latestVersion[key]];
+        if (!_controllerHasRights(assetType, assetId, _controller(assetType, assetId))) return false;
         if (!policy.active || policy.version == 0 || policy.preset == PolicyPreset.CLOSED ||
             policy.preset == PolicyPreset.APPROVAL_REQUIRED || !creatorProfiles.isActive(_controller(assetType, assetId))) return false;
         if (block.timestamp < policy.effectiveAt) return false;

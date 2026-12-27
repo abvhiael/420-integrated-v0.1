@@ -11,3 +11,7 @@ The five JSON registers pin 234 directly inventoried files and 2 shared entries,
 - acceptance-register.json: HZ-R01–18, existing HZ-GCA-18/HZ-TN-01–12 live gates, historical PR #565 and qualification lineage. No historical evidence was modified.
 
 The included scanner is an executable standard-library static closure helper for a full checkout: `python3 docs/audit/420hz-r01/scan_literal_closure.py --baseline a071c4a301e40c8a0506c4b7e7d4d675aa18c842 --inventory docs/audit/420hz-r01/inventory.json`. It has not been executed on the repository. The current environment could not resolve github.com for a local Git checkout; bounded connector searches cannot establish exhaustive reverse closure. Do not close HZ-R01 until the remaining obligations in acceptance-register.json are evidenced. No runtime, test, deployment or workflow files were changed.
+
+## Historical evidence recovery
+
+PR #565 merge and head were independently confirmed. Original workflow runs 37960659496, 37960449378 and 37869728517 returned HTTP 404; exact-SHA directories were absent in the inspected qualification-evidence tree. The acceptance register records the recovery attempts. The historical documentary PASS is retained, not promoted to independently verified original evidence. The interface matrix now pins candidate owner paths and corrects Wallet/SmartAccounts responsibility to HZ-R08; candidate presence is not interface compatibility.

@@ -138,7 +138,47 @@
     "earlierLevel3Run": 37960449378,
     "localGca14Run": 37869728517,
     "source": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
-    "status": "Historical repository qualification retained; current source and live testnet unqualified"
+    "status": "Historical repository qualification retained; current source and live testnet unqualified",
+    "integrityReview": {
+      "mergeVerified": {
+        "pr": 565,
+        "head": "afb34ae4417a3f527e0c6e69dbdde474ebd41f86",
+        "mergeCommit": "7668fb5f43ae9f6e4d32c27861520c9bceda1b6e",
+        "source": "GitHub pull request API"
+      },
+      "originalRunReceipts": [
+        {
+          "run": 37960659496,
+          "availability": "GitHub API HTTP 404; not independently verified"
+        },
+        {
+          "run": 37960449378,
+          "availability": "GitHub API HTTP 404; not independently verified"
+        },
+        {
+          "run": 37869728517,
+          "availability": "GitHub API HTTP 404; not independently verified"
+        }
+      ],
+      "exactShaArchiveLookup": {
+        "ref": "5c41a15bb9ad60abd1e45f95dfe807293c7a99c5",
+        "paths": [
+          {
+            "path": "qualification/afb34ae4417a3f527e0c6e69dbdde474ebd41f86",
+            "availability": "HTTP 404; absent from examined archive tree"
+          },
+          {
+            "path": "qualification/d5f1e9b1a3999563df4824e63b7773cc47965473",
+            "availability": "HTTP 404; absent from examined archive tree"
+          },
+          {
+            "path": "qualification/f5ece3ceb5791d451cab5faf70bbb2b2f8ea2366",
+            "availability": "HTTP 404; absent from examined archive tree"
+          }
+        ]
+      },
+      "disposition": "Preserve historical documentary evidence and original source SHAs; no original artifact or SHA256 integrity pass claimed. Recovery of original artifacts remains open."
+    }
   },
   "liveGate": {
     "id": "HZ-GCA-18",

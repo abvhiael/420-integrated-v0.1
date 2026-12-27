@@ -44,7 +44,24 @@
         "grant app authority from registration alone"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R02"
+      "remediation": "HZ-R02",
+      "repositoryCandidates": [
+        {
+          "path": "contracts/src/libraries/ServiceIds420.sol",
+          "blob": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "config/genesis-consumer-services.json",
+          "blob": "c7a2041908e8acf11ea63f80169ae44aef50b45b",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/web/runtime-config.js",
+          "blob": "474c42ebe3f7837cb19325771f78df7b0a18624b",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "WalletAuthorization420Hz",
@@ -71,7 +88,24 @@
         "broaden capability scope"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R06/HZ-R15"
+      "remediation": "HZ-R08",
+      "repositoryCandidates": [
+        {
+          "path": "wallet/mobile/core/dapp-session.js",
+          "blob": "15800f5fe0ac97da6a3bf7fe888a057fd643f9f1",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "wallet/mobile/core/session-capabilities.js",
+          "blob": "416ea4162bfebb386925f0c2b538209564999c82",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/production-security.js",
+          "blob": "4ca16867d50f1ec1cc2469963e1a677627002524",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "AIGeneration420Hz",
@@ -103,7 +137,24 @@
         "broaden payer/provider/privacy constraints"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R09"
+      "remediation": "HZ-R09",
+      "repositoryCandidates": [
+        {
+          "path": "services/420ai-provider/src/runtime.js",
+          "blob": "6f87643439e49dd01b6adbe708349acda465782c",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "services/420ai-provider/src/index.js",
+          "blob": "ad87f1acd7b66dcdcf514eb576af8c9c668aae5a",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/provider.js",
+          "blob": "83fac447bf10a8deb13b1d7f4ceb97d7966e4b4f",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "ComputeExecution420Hz",
@@ -131,7 +182,19 @@
         "duplicate settlement"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R09"
+      "remediation": "HZ-R09",
+      "repositoryCandidates": [
+        {
+          "path": "services/compute-api/src/job-api.ts",
+          "blob": "a2cf475d5755b0f3696c6d99d506162d0814d57a",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/compute-adapter.js",
+          "blob": "61cb51ebf82b24be1d2c2aaaf7192ccb1560e956",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "CreativeRights420Hz",
@@ -161,7 +224,24 @@
         "rewrite Rights from moderation/UI state"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R03"
+      "remediation": "HZ-R03/HZ-R11",
+      "repositoryCandidates": [
+        {
+          "path": "contracts/src/creative/rights/AuthorizationRegistry420.sol",
+          "blob": "0714fc73fc3ec97aed32acc006ec08f067a56e94",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "contracts/src/creative/rights/RightsRegistry420.sol",
+          "blob": "c5425f0dfa28fae25f9de08a694c34e864b4a9b1",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/register-publish.js",
+          "blob": "b31b8ee76470aae81ff9200342a3d1f038db7658",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "Storage420Hz",
@@ -192,7 +272,24 @@
         "store secrets in public metadata"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R10"
+      "remediation": "HZ-R10",
+      "repositoryCandidates": [
+        {
+          "path": "sdk/storage420/client.go",
+          "blob": "9de616441a4859c8b4a2b8c99147245bb82c8e8b",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "sdk/storage420/http.go",
+          "blob": "5ec36555e0787ef6b1adc662b6e3b233016cdb19",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/project-workspace.js",
+          "blob": "3b40d5857d9d2ebd418f3f72b1fc15c79428c01c",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "IdentityEligibility420Hz",
@@ -219,7 +316,19 @@
         "claim unique-human without qualified proof"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R08/HZ-R14"
+      "remediation": "HZ-R08/HZ-R14",
+      "repositoryCandidates": [
+        {
+          "path": "hz/generate/src/award-voting.js",
+          "blob": "732a86adbfa771c0338eb4c1a755bf9331136de7",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/production-security.js",
+          "blob": "4ca16867d50f1ec1cc2469963e1a677627002524",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "PaymentHandoff420Hz",
@@ -243,7 +352,19 @@
         "fabricate settlement from intent"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R05/HZ-R14"
+      "remediation": "HZ-R05/HZ-R14",
+      "repositoryCandidates": [
+        {
+          "path": "hz/generate/src/award-prizes.js",
+          "blob": "c864ed8a2d6fe55b2fdc373527627f0e2f35ce13",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "contracts/src/creative/economics/RoyaltyRouter420.sol",
+          "blob": "3d905722ddc327178dd9d0d56f3d19e16e5cbd6d",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "IndexerSearchRead420Hz",
@@ -273,7 +394,24 @@
         "hide stale/degraded context on security-sensitive reads"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R15"
+      "remediation": "HZ-R15",
+      "repositoryCandidates": [
+        {
+          "path": "search/httpapi/handler.go",
+          "blob": "5218ca3b6ac1112cc3adb4ebba98570216294404",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "search/indexerclient/client.go",
+          "blob": "d8c17290bbbc2616c465e22ed36dbfb24de1b965",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "creative-indexer/src/discovery-store.ts",
+          "blob": "61d8d5455615bcc828e1dad39a84313bd6fa8589",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "Notifications420Hz",
@@ -296,7 +434,24 @@
         "treat delivery success/failure as source authorization"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R15"
+      "remediation": "HZ-R15",
+      "repositoryCandidates": [
+        {
+          "path": "notifications/runtime/delivery_api.go",
+          "blob": "9f4762dc8bf814a26be60dadafb0759ab684d7fd",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "notifications/api/service.go",
+          "blob": "99f0ef27db60dddd66cb0144047dbb8b7956d8b3",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/cross-service.js",
+          "blob": "cba2fa4a7f34be0938244e6d82ebcb71a9f6ceae",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "Analytics420Hz",
@@ -317,7 +472,24 @@
         "become Chart/Awards/rights/payment authority"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R15"
+      "remediation": "HZ-R15",
+      "repositoryCandidates": [
+        {
+          "path": "analytics/httpapi/server.go",
+          "blob": "9811f90fd6774d7c0b89b7f400b8fc6e088c2012",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "analytics/indexerclient/client.go",
+          "blob": "94255eaf90e00178cfffd0f3010f7d77cd09493a",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/cross-service.js",
+          "blob": "cba2fa4a7f34be0938244e6d82ebcb71a9f6ceae",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     },
     {
       "name": "Arbitration420Hz",
@@ -341,7 +513,19 @@
         "direct fund/rights/Identity/Wallet/Governance/AwardResult mutation"
       ],
       "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
-      "remediation": "HZ-R12"
+      "remediation": "HZ-R12",
+      "repositoryCandidates": [
+        {
+          "path": "wallet/web/core/arbitration-storage-bridge.js",
+          "blob": "91e58305e9de3b26f2a6c94614eb48bdc55956ec",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/config/gca-moderation-dispute-v1.json",
+          "blob": "5a72ae9e14f7fe341e6092d293fe2ed68608a892",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
     }
   ],
   "authoritySystems": [
@@ -443,5 +627,6 @@
       "hzRole": "resolve approved deployed dependencies",
       "forbidden": "Registry discovery does not grant runtime mutation, payment, governance, rights or execution authority"
     }
-  ]
+  ],
+  "compatibilityStatus": "Logical interface operation inventory and repository candidate paths checked; no deployed or semantic compatibility pass inferred."
 }

@@ -31,7 +31,8 @@ jobs:
           repo=os.environ["REPOSITORY"]
           head=os.environ["HEAD"]
           base=os.environ["BASE"]
-          original="1929a7b4e8f2cd72e05a521a7122f46fb129f708"
+          original="0b12e65f59410b4acb1f0afaa2d21a8b2ababa98"
+          qualifiedBaseline="1929a7b4e8f2cd72e05a521a7122f46fb129f708"
           candidate="e03bab6745407ad176b83a43513d2a786b2cf1dc"
           archive="135689b21234b3d310cd889c380efefe129b7181"
           expected=set([".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420indexer.yml",".github/workflows/bg-backgammon-qualification.yml",".github/workflows/contracts-hardening.yml",".github/workflows/creative-indexer.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/registry-reg-audit-4.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-a12-authorization.yml",".github/workflows/resource-protocol-audit.yml","contracts/config/creative-deployment-v1.json","contracts/script/CreativeDeployment420.s.sol","contracts/script/HZR04LocalPlayback420.s.sol","contracts/src/creative/media/MediaManifestRegistry420.sol","contracts/src/creative/media/PlaybackAccounting420.sol","contracts/src/creative/media/PlaybackResolver420.sol","contracts/src/creative/media/StorageSourceRegistry420.sol","contracts/test/CreativeKernelAcceptance420.t.sol","contracts/test/MediaManifestRegistry420.t.sol","contracts/test/PlaybackAccounting420.t.sol","contracts/test/PlaybackResolver420.t.sol","contracts/test/StorageSourceRegistry420.t.sol","docs/audit/420hz-r01/acceptance-register.json","docs/audit/420hz-r04/README.md","hz/playback/README.md","hz/playback/package.json","hz/playback/src/server.mjs","hz/playback/test/local-chain.integration.mjs","hz/playback/test/make-local-wav.py","hz/playback/test/server.test.mjs","scripts/qualification-policy/test_trigger_isolation.py","scripts/qualification-policy/verify-trigger-isolation.py"])
@@ -52,7 +53,10 @@ jobs:
                   return False
               if any(f["status"] not in ("modified","added") for f in changes["files"]):return False
               inherited=compare(candidate,head)
-              if inherited["merge_base_commit"]["sha"]!=candidate or {f["filename"] for f in inherited["files"]}!=allowed:return False
+              advance=compare(qualifiedBaseline,original)
+              advanced={f["filename"] for f in advance["files"]}
+              if advanced & expected:return False
+              if inherited["merge_base_commit"]["sha"]!=candidate or {f["filename"] for f in inherited["files"]}!=allowed|advanced:return False
               prefix="qualification/"+candidate+"/"
               summary=json.loads(contents(prefix+"qualification-summary.json",archive))
               if summary["qualifiedSource"]!=candidate or summary["creativePassed"]!=45 or summary["finalHttpPassed"]!=2 or summary["finalLocalChainPassed"]!=1:return False

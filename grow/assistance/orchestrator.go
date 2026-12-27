@@ -35,8 +35,6 @@ type ProjectionStore interface {
 	Resolve(context.Context, string, string, string, string) (WorkItem, error)
 }
 
-// AdvisoryProvider receives only this bounded server-projected data.
-// It has no methods to control equipment, modify plant history, or publish private data.
 // The request nonce and digest bind a result to this exact invocation without
 // exposing tenant, subject, job, consent or source identifiers to the provider.
 // This is an in-process adapter contract, not a deployed provider protocol.
@@ -59,6 +57,8 @@ type AdvisoryResponse struct {
 	Output        Recommendation
 }
 
+// AdvisoryProvider receives only bounded server-projected data. It has no
+// methods to control equipment, modify plant history, or publish private data.
 type AdvisoryProvider interface {
 	ProviderVerifier
 	Analyze(context.Context, AdvisoryRequest) (AdvisoryResponse, error)

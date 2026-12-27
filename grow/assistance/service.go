@@ -69,6 +69,8 @@ type Store interface {
 }
 
 type ProviderVerifier interface {
+	// Authenticate must establish approved, current provider execution authority
+	// before any tenant-derived input can be resolved or result admitted.
 	Authenticate(context.Context) error
 	Verify(context.Context, Recommendation) error
 }

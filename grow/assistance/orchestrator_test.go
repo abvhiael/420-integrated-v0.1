@@ -93,7 +93,7 @@ func TestProviderNeedsExplicitWorkerConfiguration(t *testing.T) {
 	if _, err := s.Generate(context.Background(), scope("a", security.Owner), "f", "z", "j", now); !errors.Is(err, ErrDenied) {
 		t.Fatalf("unverified worker accepted: %v", err)
 	}
-	if _, err := NewWithProvider(f, &adviceFake{}).Generate(context.Background(), scope("a", security.Reviewer), "f", "z", "j", now; !errors.Is(err, ErrDenied) {
+	if _, err := NewWithProvider(f, &adviceFake{}).Generate(context.Background(), scope("a", security.Reviewer), "f", "z", "j", now); !errors.Is(err, ErrDenied) {
 		t.Fatalf("read-only user initiated AI inference: %v", err)
 	}
 }

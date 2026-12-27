@@ -764,7 +764,7 @@
       "milestoneId": "GFX-02",
       "title": "Brand identity and title artwork",
       "sequence": 2,
-      "status": "planned-ready",
+      "status": "in-progress",
       "predecessor": "GFX-01",
       "additionalDependencies": [
         "GFX-01"
@@ -772,56 +772,68 @@
       "allPriorMilestonesMustBeClosed": true,
       "requiredDeliverables": "Original primary logo and approved variants, title-screen wallpaper, working tagline review, accessible title lockup.",
       "specificAcceptance": "Approved original lettering, transparent PNG logo and native wallpaper, visual identity and scale review; no catalogue activation.",
-      "deliverableRefs": [],
+      "deliverableRefs": [
+        "docs/games/a-buds-life/branding-guide.md",
+        "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-primary.png",
+        "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
+        "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
+        "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png",
+        "bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png",
+        "qualification/abl-gfx02/source-verification.json"
+      ],
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "partial-scope-known-exact-source-pending",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/source-verification.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "GFX-01 closed; five exact source blobs verified; final master and PR exact checkout pending."
         },
         {
           "gateId": "GATE-02",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Five original branding sources registered and names reconciled; production exports and visual acceptance pending."
         },
         {
           "gateId": "GATE-03",
-          "status": "pending",
-          "evidenceRefs": [],
+          "status": "fail",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/source-verification.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "All five original bytes decode and independently hash-match. Production dimensions, explicit sRGB, clear space and final artistic/title reconciliation do not meet criteria."
         },
         {
           "gateId": "GATE-04",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Source verification evidence archived; final production and CI evidence not yet available."
         },
         {
           "gateId": "GATE-05",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Independent source byte SHA-256 check passed; archive readback and final evidence remain outstanding."
         },
         {
           "gateId": "GATE-06",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Inventory, branding guide, roadmap and register reflect actual source state; final acceptance pending."
         },
         {
           "gateId": "GATE-07",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Unrelated Word Salad and Potopoly failures excluded; no PR until exact source scope and production artwork qualification established."
         },
         {
           "gateId": "GATE-08",
@@ -846,14 +858,21 @@
         }
       ],
       "qualifiedSourceCommit": null,
-      "archiveRefs": [],
+      "archiveRefs": [
+        "qualification/abl-gfx02/source-verification.json"
+      ],
       "independentVerificationRefs": [],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
       "approvalRef": null,
-      "openIssues": [],
+      "openIssues": [
+        "Native production master dimensions and explicit sRGB encoding not satisfied by original files",
+        "Alternate artwork needs explicit acceptance or concept-faithful replacement",
+        "Wallpaper needs exact primary title artwork; spinner rendering is illustrative only",
+        "Exact-source PR scheduling and final master qualification outstanding"
+      ],
       "deferredRequirementRefs": []
     },
     {

@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D12",
   "programme": "ABL-GFX-01",
-  "status": "foundation-inventory-qualified-closed",
+  "status": "foundation-closed-gfx02-source-inventory-in-progress",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
   "inventoryScope": {
     "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",
     "referenceTree": "7eb92a0563423074619215eaa0e05cf9eb11e2e3",
-    "policy": "Enumerated full current artwork root and its sole reference subdirectory. Eight actual PNGs registered, one pre-existing non-artwork file excluded and preserved. No placeholder records for future physical assets.",
+    "policy": "Enumerated full current artwork root and its sole reference subdirectory. Eight actual PNGs registered, one pre-existing non-artwork file excluded and preserved. No placeholder records for future physical assets. GFX-02 source inventory extends this baseline with five verified branding originals; canonical variant names reconciled by exact source identity.",
     "rootEntries": [
       {
         "path": "bong-goggles/web/assets/games/a-buds-life/reference",
@@ -15,7 +15,8 @@
         "sha": "7eb92a0563423074619215eaa0e05cf9eb11e2e3"
       }
     ],
-    "referenceDirectoryEntryCount": 9
+    "referenceDirectoryEntryCount": 9,
+    "brandingSourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801"
   },
   "authority": {
     "assetSpecifications": "docs/games/a-buds-life/asset-specifications.json",
@@ -488,6 +489,256 @@
         "independentSha256Match": true
       },
       "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-logo-primary",
+      "category": "logo",
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-primary.png",
+      "milestone": "GFX-02",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Source integrity qualified; production master acceptance pending.",
+      "provenance": {
+        "origin": "Generated during GFX-02; user uploaded original PNG",
+        "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
+        "sourceBlob": "635d94b5366dbed01057f78f8dba2a076e43bf23",
+        "originalPath": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-primary.png",
+        "concept": 16
+      },
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "transparent",
+      "byteLength": 3596136,
+      "sha256": "46e3104d575874b7f04bfde4e7b4ca5d6dcbf41a621a490ace56dd11850b6493",
+      "gitBlob": "635d94b5366dbed01057f78f8dba2a076e43bf23",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "alpha": {
+        "zeroAlpha": 321166,
+        "opaqueAlpha": 574,
+        "alphaBounds": [
+          0,
+          0,
+          1254,
+          1224
+        ],
+        "maxAlpha": 255
+      },
+      "technicalQualification": {
+        "status": "source-integrity-pass; production-master-fail",
+        "reportRef": "qualification/abl-gfx02/source-verification.json",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-logo-alternate-02",
+      "category": "logo",
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
+      "milestone": "GFX-02",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Source integrity qualified; production master acceptance pending.",
+      "provenance": {
+        "origin": "Generated during GFX-02; user uploaded original PNG",
+        "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
+        "sourceBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+        "originalPath": "bong-goggles/web/assets/games/a-buds-life/branding/88412108-f7cf-4884-b5ad-ebbca838ed55.png",
+        "concept": 2
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "transparent",
+      "byteLength": 3331980,
+      "sha256": "88a9416c0255499ecad39af325e192ed7dc3b1d246ab1f1fcf767caf4cbc965b",
+      "gitBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "alpha": {
+        "zeroAlpha": 293252,
+        "opaqueAlpha": 0,
+        "alphaBounds": [
+          0,
+          0,
+          1536,
+          1024
+        ],
+        "maxAlpha": 254
+      },
+      "technicalQualification": {
+        "status": "source-integrity-pass; production-master-fail",
+        "reportRef": "qualification/abl-gfx02/source-verification.json",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-logo-alternate-07",
+      "category": "logo",
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
+      "milestone": "GFX-02",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Source integrity qualified; production master acceptance pending.",
+      "provenance": {
+        "origin": "Generated during GFX-02; user uploaded original PNG",
+        "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
+        "sourceBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+        "originalPath": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
+        "concept": 7
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "transparent",
+      "byteLength": 3024933,
+      "sha256": "9b6c3253d5f47ba355c8f8789ea911aff7de536cc03b0978b3757b5178491ee9",
+      "gitBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "alpha": {
+        "zeroAlpha": 457373,
+        "opaqueAlpha": 0,
+        "alphaBounds": [
+          0,
+          4,
+          1536,
+          1024
+        ],
+        "maxAlpha": 254
+      },
+      "technicalQualification": {
+        "status": "source-integrity-pass; production-master-fail",
+        "reportRef": "qualification/abl-gfx02/source-verification.json",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-logo-alternate-20",
+      "category": "logo",
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png",
+      "milestone": "GFX-02",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Source integrity qualified; production master acceptance pending.",
+      "provenance": {
+        "origin": "Generated during GFX-02; user uploaded original PNG",
+        "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
+        "sourceBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+        "originalPath": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
+        "concept": 20
+      },
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "transparent",
+      "byteLength": 3094497,
+      "sha256": "a0bf040e56e8ebf180eb921db5029a63234a31ea3c1db2de4ebd4129fd51d955",
+      "gitBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 6,
+        "channels": "RGBA",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": true
+      },
+      "alpha": {
+        "zeroAlpha": 480106,
+        "opaqueAlpha": 0,
+        "alphaBounds": [
+          0,
+          1,
+          1508,
+          1024
+        ],
+        "maxAlpha": 254
+      },
+      "technicalQualification": {
+        "status": "source-integrity-pass; production-master-fail",
+        "reportRef": "qualification/abl-gfx02/source-verification.json",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
+    },
+    {
+      "assetId": "abl-wallpaper-title-screen",
+      "category": "title-wallpaper",
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png",
+      "milestone": "GFX-02",
+      "revision": 1,
+      "classification": "source-only",
+      "approvalState": "review",
+      "approvalScope": "Source integrity qualified; production master acceptance pending.",
+      "provenance": {
+        "origin": "Generated during GFX-02; user uploaded original PNG",
+        "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
+        "sourceBlob": "f79b1d8a7334ed63a2413a93b055fa3a04987916",
+        "originalPath": "bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png",
+        "concept": null
+      },
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "colourSpace": "untagged PNG; explicit sRGB not established",
+      "alphaRequirement": "illustrated",
+      "byteLength": 3394550,
+      "sha256": "b3f63a2b32d072fb913c030a8105e4b9601cf11b5dd3bdc730f136ed5f7df70c",
+      "gitBlob": "f79b1d8a7334ed63a2413a93b055fa3a04987916",
+      "encoding": {
+        "bitDepth": 8,
+        "colourType": 2,
+        "channels": "RGB",
+        "interlaced": false,
+        "animated": false,
+        "alphaChannel": false
+      },
+      "alpha": {
+        "zeroAlpha": null,
+        "opaqueAlpha": null,
+        "alphaBounds": null,
+        "maxAlpha": null
+      },
+      "technicalQualification": {
+        "status": "source-integrity-pass; production-master-fail",
+        "reportRef": "qualification/abl-gfx02/source-verification.json",
+        "fullPixelDecode": true,
+        "independentSha256Match": true
+      },
+      "runtimeEligibility": false
     }
   ],
   "excludedNonArtwork": [
@@ -498,13 +749,29 @@
       "type": "non-artwork",
       "observedContent": "Single newline (base64 Cg==); no image content.",
       "disposition": "Retain existing file unchanged, exclude from artwork manifest and future publication allowlist; no deletion authorized."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline; not PNG",
+      "disposition": "Preserve and exclude from runtime."
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/a",
+      "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "byteLength": 1,
+      "type": "non-artwork",
+      "observedContent": "Single newline; not PNG",
+      "disposition": "Preserve and exclude from runtime."
     }
   ],
   "categoryCoverage": [
     {
       "category": "logo",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 0,
+      "registeredAssetCount": 4,
       "technicallyQualifiedCount": 0,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
@@ -513,7 +780,7 @@
       "planRefs": [
         "branding-logo"
       ],
-      "status": "not-yet-produced"
+      "status": "source-candidates-registered-production-pending"
     },
     {
       "category": "character-reference-sheet",
@@ -916,7 +1183,7 @@
     {
       "category": "title-wallpaper",
       "defaultClassification": "runtime-candidate",
-      "registeredAssetCount": 0,
+      "registeredAssetCount": 1,
       "technicallyQualifiedCount": 0,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
@@ -926,7 +1193,7 @@
       "planRefs": [
         "title-wallpaper"
       ],
-      "status": "not-yet-produced"
+      "status": "source-candidates-registered-production-pending"
     },
     {
       "category": "promotional-art",
@@ -996,9 +1263,9 @@
         "categoryIds": [
           "logo"
         ],
-        "status": "planned",
-        "registeredPhysicalAssets": 0,
-        "notes": "Additional variants to be approved."
+        "status": "source-candidates-registered",
+        "registeredPhysicalAssets": 4,
+        "notes": "One primary and three alternate concept candidates; final master approval pending."
       },
       {
         "planId": "title-wallpaper",
@@ -1011,9 +1278,9 @@
         "categoryIds": [
           "title-wallpaper"
         ],
-        "status": "planned",
-        "registeredPhysicalAssets": 0,
-        "notes": "Additional variants to be approved."
+        "status": "source-candidates-registered",
+        "registeredPhysicalAssets": 1,
+        "notes": "Spinner illustration present; primary logo mismatch and master normalization pending."
       },
       {
         "planId": "character-model-sheets",
@@ -2135,22 +2402,44 @@
     "allowlist": [],
     "runtimeApprovedAssets": 0,
     "runtimeCandidateAssets": 0,
-    "sourceOnlyAssets": 8,
+    "sourceOnlyAssets": 13,
     "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
   },
   "summary": {
-    "physicalAssets": 8,
+    "physicalAssets": 13,
     "technicallyQualified": 8,
-    "sourceOnly": 8,
+    "sourceOnly": 13,
     "actualProductionMasters": 0,
     "runtimeApproved": 0,
-    "totalArtworkBytes": 32837003,
-    "excludedNonArtwork": 1,
+    "totalArtworkBytes": 49279099,
+    "excludedNonArtwork": 3,
     "categoryCount": 33
   },
   "maintenance": {
     "policy": "Create physical entries only after actual file retrieval and qualification evidence. Record revisions, aliases and derivatives under D07/D08; never count planned records as files. Re-enumerate root, check unregistered files and compare bytes/hash/manifest before each milestone acceptance.",
-    "aliasRecords": [],
+    "aliasRecords": [
+      {
+        "milestone": "GFX-02",
+        "oldPath": "bong-goggles/web/assets/games/a-buds-life/branding/88412108-f7cf-4884-b5ad-ebbca838ed55.png",
+        "newPath": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
+        "gitBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+        "disposition": "Generation-order filename reconciliation; original bytes preserved."
+      },
+      {
+        "milestone": "GFX-02",
+        "oldPath": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
+        "newPath": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
+        "gitBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+        "disposition": "Generation-order filename reconciliation; original bytes preserved."
+      },
+      {
+        "milestone": "GFX-02",
+        "oldPath": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
+        "newPath": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png",
+        "gitBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+        "disposition": "Generation-order filename reconciliation; original bytes preserved."
+      }
+    ],
     "runtimeProfiles": [],
     "exceptions": [],
     "pending": [

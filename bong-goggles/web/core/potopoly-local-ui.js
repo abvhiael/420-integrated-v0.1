@@ -8,6 +8,29 @@ import {createDicePresenter,createDiceSound} from './potopoly-dice.js';
 import {PT_BOARD,PT_LOGO,PT_TOKENS,potopolyAsset,potopolyDeckBack,potopolyDeed} from './potopoly-art.js';
 import {LOCAL_KEY,QUICK_ROUNDS,DEFAULT_SETTINGS,newEnvelope,readLocal,createLocalSession,availableActions,managementOptions,tradeOptions,netWorth,cardDescription} from './potopoly-local.js';
 export const CARD_ACKNOWLEDGEMENT='manual';
+// Presentation only. Legal commands come from the existing managementOptions;
+// the canonical engine still validates every purchase, build and sale.
+export function developmentMenu(s,seat){
+ if(!s.players[seat]||s.players[seat].bankrupt)return [];
+ const groups=new Map();
+ for(const b of BOARD)if(b.kind==='property'){if(!groups.has(b.group))groups.set(b.group,[]);groups.get(b.group).push(b);}
+ const options=managementOptions(s,seat);
+ const active=actingSeat(s)===seat,phaseOK=['roll','end','debt'].includes(s.phase),trade=s.trade.from>=0;
+ return [...groups].flatMap(([group,properties])=>{
+  const owned=properties.filter(b=>s.assets[b.index].owner===seat);
+  if(!owned.length)return [];
+  const full=owned.length===properties.length,mortgaged=properties.filter(b=>s.assets[b.index].mortgaged),minimum=Math.min(...properties.map(b=>s.assets[b.index].level)),maximum=Math.max(...properties.map(b=>s.assets[b.index].level));
+  const missing=properties.filter(b=>s.assets[b.index].owner!==seat).map(b=>b.name);
+  const baseReason=!full?'Own the complete colour set first.':mortgaged.length?'Redeem all mortgages in this colour set.':!active?'Available on your turn.':trade?'Resolve the pending trade first.':!phaseOK?'Available before rolling or before ending your turn.':'';
+  return [{group,owned:owned.length,total:properties.length,full,missing,mortgaged:mortgaged.map(b=>b.name),properties:owned.map(b=>{
+   const level=s.assets[b.index].level,cost=b.development;
+   const build=active&&options.some(o=>o.kind==='develop'&&o.space===b.index),sell=active&&options.some(o=>o.kind==='sell-development'&&o.space===b.index);
+   const buildReason=baseReason|| (level===RULES.maxDevelopment?'Cannabis Complex already built.':s.phase==='debt'?'Settle your debt first.':level!==minimum?'Build evenly: upgrade the least-developed properties first.':s.players[seat].cash<cost?'Insufficient cash.':'');
+   const sellReason=baseReason||(level===0?'No improvements to sell.':level!==maximum?'Sell evenly: reduce the most-developed properties first.':'');
+   return {space:b.index,name:b.name,level,cost,sellValue:Math.floor(cost/2),build,sell,buildReason,sellReason};
+  })}];
+ });
+}
 export async function mountLocalPotopoly(root){
  const doc=root.ownerDocument,win=doc.defaultView,q=id=>root.querySelector('#'+id),make=(tag,props={},text)=>{const e=doc.createElement(tag);Object.assign(e,props);if(text!==undefined)e.textContent=text;return e;};
  const money=n=>'$'+n.toLocaleString('en-CA'),media=win.matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,9 +86,46 @@ export async function mountLocalPotopoly(root){
   if(e.result){if(!thinking)closeWorker();if(!busy&&!e.reveal&&!conflicted)showVictory(e);return;}
   if(s.trade.from>=0){const t=s.trade,describe=(cash,spaces,cards)=>[money(cash),...spaces.map(k=>BOARD[k].name),...cards.map(k=>CARDS[k-1].title)].join(' + ');q('pt-trade-summary').textContent=e.seats[t.from].name+' offers '+describe(t.giveCash,t.give,t.giveCards)+' for '+describe(t.takeCash,t.take,t.takeCards)+' from '+e.seats[t.to].name;}
   for(const x of availableActions(s)){if(x.kind==='bid'){q('pt-bid-tools').hidden=false;const b=q('pt-bid');b.min=String(x.amount);b.max=String(s.players[actor].cash);b.value=String(x.amount);b.disabled=!human;q('pt-bid-submit').disabled=!human;continue;}const b=button(x.label,x.kind,x);b.disabled=!human;actions.append(b);}
-  for(const x of managementOptions(s,actor)){const b=button(x.label,x.kind,{space:x.space});b.disabled=!human;q('pt-management').append(b);}
+  renderDevelopment(e,actor,human);
+  for(const x of managementOptions(s,actor)){if(['develop','sell-development'].includes(x.kind))continue;const b=button(x.label,x.kind,{space:x.space});b.disabled=!human;q('pt-management').append(b);}
   if(human&&['roll','end','debt'].includes(s.phase)&&s.trade.from<0){q('pt-trade-tools').hidden=false;const others=e.seats.map((x,i)=>[i,x.name]).filter(([i])=>i!==actor&&!s.players[i].bankrupt);const current=q('pt-other').value;options(q('pt-other'),others);if(others.some(([i])=>String(i)===current))q('pt-other').value=current;tradeFields();}
   if(!busy&&!paused&&!e.reveal&&!e.result&&e.seats[actor].level!==null&&preferences.speed!=='step')schedule();
+ }
+ function renderDevelopment(e,actor,human){
+  const host=q('pt-management'),s=e.state,panel=make('section',{id:'pt-development',className:'pt-development'}),heading=make('h4',{},'Build Grow Rooms & Cannabis Complexes');
+  panel.setAttribute('aria-labelledby','pt-development-title');heading.id='pt-development-title';panel.append(heading,make('p',{className:'pt-development-help'},'Own a complete colour set, then build evenly across its properties. Three Grow Rooms upgrade to one Cannabis Complex.'));
+  const seats=e.seats.flatMap((seat,i)=>seat.level===null&&!s.players[i].bankrupt?[i]:[]);
+  const visible=seats.includes(actor)?[actor]:seats;
+  let groups=0;
+  const groupColors={'brown':'#b98960','light-blue':'#83d5f7','pink':'#e58abc','orange':'#ffac58','red':'#e87570','yellow':'#eedc70','green':'#80ca7e','dark-blue':'#7c9cef'};
+  const groupTitle=g=>g.split('-').map(x=>x[0].toUpperCase()+x.slice(1)).join(' ');
+  for(const seat of visible){
+   const models=developmentMenu(s,seat);
+   if(!models.length)continue;
+   if(visible.length>1||seat!==actor)panel.append(make('p',{className:'pt-development-owner'},e.seats[seat].name+' · '+money(s.players[seat].cash)));
+   for(const g of models){groups++;const block=make('section',{className:'pt-development-group'});block.dataset.group=g.group;block.dataset.seat=String(seat);block.dataset.complete=String(g.full);block.style.setProperty('--pt-group-color',groupColors[g.group]||'#b5b68d');
+    const title=make('h5',{},groupTitle(g.group)+' · '+g.owned+'/'+g.total+(g.full?' · Complete set':''));block.append(title);
+    if(!g.full)block.append(make('p',{className:'pt-development-reason'},'Missing: '+g.missing.join(', ')));
+    else if(g.mortgaged.length)block.append(make('p',{className:'pt-development-reason'},'Redeem: '+g.mortgaged.join(', ')));
+    for(const p of g.properties){
+     const row=make('div',{className:'pt-development-property'});row.dataset.space=String(p.space);row.dataset.level=String(p.level);
+     const level=p.level===RULES.maxDevelopment?'Cannabis Complex':p.level===0?'No Grow Rooms':p.level+' Grow Room'+(p.level===1?'':'s');
+     row.append(make('strong',{},p.name),make('span',{className:'pt-development-level'},level));
+     const controls=make('div',{className:'pt-development-controls'});
+     const buildLabel=p.level===RULES.maxDevelopment?'Cannabis Complex built':p.level===RULES.maxDevelopment-1?'Upgrade to Cannabis Complex — '+money(p.cost):'Build Grow Room '+(p.level+1)+' — '+money(p.cost);
+     const b=button(buildLabel,'develop',{space:p.space});b.dataset.space=String(p.space);b.disabled=!(human&&seat===actor&&p.build&&!conflicted);b.setAttribute('aria-label',buildLabel+' at '+p.name);
+     const sellLabel='Sell '+(p.level===RULES.maxDevelopment?'Cannabis Complex upgrade':'Grow Room')+' — '+money(p.sellValue);
+     controls.append(b);
+     if(p.level>0){const sale=button(sellLabel,'sell-development',{space:p.space});sale.dataset.space=String(p.space);sale.disabled=!(human&&seat===actor&&p.sell&&!conflicted);sale.setAttribute('aria-label',sellLabel+' at '+p.name);controls.append(sale);if(sale.disabled&&p.sellReason)sale.title=p.sellReason;}
+     row.append(controls);
+     if(b.disabled){const why=p.buildReason|| (conflicted?'Reload the saved match.':e.reveal?'Acknowledge the card first.':paused?'Resume play first.':busy?'Wait for the current action to finish.':'Available on your turn.');row.append(make('p',{className:'pt-development-reason'},why));b.title=why;}
+     block.append(row);
+    }
+    panel.append(block);
+   }
+  }
+  if(!groups)panel.append(make('p',{className:'pt-development-reason'},'No colour-set properties owned yet. Buy properties to unlock development.'));
+  host.append(panel);
  }
  function tradeFields(){
   if(!session)return;const s=session.value.state,i=actingSeat(s),other=Number(q('pt-other').value);

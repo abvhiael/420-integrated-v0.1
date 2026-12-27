@@ -151,3 +151,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Activate the exact-source PR evidence verification; no application tests are repeated.

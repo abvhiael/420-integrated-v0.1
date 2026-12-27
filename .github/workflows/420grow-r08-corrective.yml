@@ -1,0 +1,152 @@
+name: GROW-R08 outstanding Chromium qualification
+# Only harvest inventory, affected dashboard authority, migration and browser qualification.
+on:
+  push:
+    branches: ['implementation/grow-r08-inventory']
+    paths: ['.github/workflows/420grow-r08-corrective.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: grow-r08-inventory-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            /go.mod
+            /go.sum
+            /grow/
+            /scripts/grow-v2-migrate.py
+            /scripts/grow-admin/
+            /scripts/grow-identity/
+            /services/420id/app-gateway/
+            /services/420id/internal/browserorigin/
+          sparse-checkout-cone-mode: false
+      - name: Exact source and evidence identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p /tmp/grow-r08
+          printf '%s\n' "$GITHUB_SHA" > /tmp/grow-r08/SOURCE
+          printf '%s\n' "$GITHUB_RUN_ID" > /tmp/grow-r08/RUN-ID
+          git rev-parse HEAD^{tree} > /tmp/grow-r08/TREE
+          git ls-tree -r HEAD -- grow scripts/grow-admin scripts/grow-v2-migrate.py scripts/grow-identity go.mod go.sum services/420id/app-gateway services/420id/internal/browserorigin > /tmp/grow-r08/source-blobs.txt
+      - name: Verify retained successful backend and web evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          prior=fb3b6142b376ad24be2e7eaa57ad1eb0613b56f3
+          python3 - <<'PY'
+          import subprocess
+          prior="fb3b6142b376ad24be2e7eaa57ad1eb0613b56f3"
+          paths=subprocess.check_output(["git","diff","--name-only",prior,"HEAD"],text=True).splitlines()
+          assert set(paths)=={"grow/web/test/stock-browser.mjs","grow/dashboard/stock_r08_integration_test.go",".github/workflows/420grow-r08-corrective.yml"},paths
+          old=subprocess.check_output(["git","show",prior+":grow/dashboard/stock_r08_integration_test.go"])
+          new=subprocess.check_output(["git","show","HEAD:grow/dashboard/stock_r08_integration_test.go"])
+          assert old.replace(b"now.Add(24*time.Hour)",b"now.Add(24 * time.Hour)")==new
+          print("Only browser test synchronization, Go test whitespace and isolated workflow changed.")
+          PY
+          git fetch --no-tags origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor 06958f2ee48592b0efd1f29b4c40bdb5490e6a0f FETCH_HEAD
+          path="qualification/$prior/grow-r08-inventory"
+          for folder in "$path" "$path/backend" "$path/browser"; do
+            git show "06958f2ee48592b0efd1f29b4c40bdb5490e6a0f:$folder/SHA256SUMS" | while read -r digest name; do
+              name="${name#./}"
+              actual="$(git show "06958f2ee48592b0efd1f29b4c40bdb5490e6a0f:$folder/$name" | sha256sum | cut -d' ' -f1)"
+              test "$actual" = "$digest"
+            done
+          done
+          printf '%s\n' "Initial archive 06958f2ee48592b0efd1f29b4c40bdb5490e6a0f; source $prior. Passing backend, PostgreSQL, web unit and static build retained." > /tmp/grow-r08/retained-source.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Chromium harvest inventory reports and trace
+        shell: bash
+        run: |
+          set -euo pipefail
+          node grow/web/test/stock-browser.mjs | tee /tmp/grow-r08/chromium.log
+      - name: Seal exact job evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/grow-r08
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: grow-r08-corrective-browser-${{ github.sha }}
+          path: /tmp/grow-r08/
+          if-no-files-found: error
+          retention-days: 7
+  archive:
+    needs: [browser]
+    if: always() && !cancelled() && github.ref == 'refs/heads/implementation/grow-r08-inventory'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: qualification-evidence
+          fetch-depth: 1
+          persist-credentials: true
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            /qualification/${{ github.sha }}/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grow-r08-corrective-*-${{ github.sha }}
+          path: /tmp/grow-r08-retain
+          merge-multiple: false
+      - name: Permanently archive and verify exact-source job evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="qualification/$GITHUB_SHA/grow-r08-corrective"
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          for job in browser; do
+            src="/tmp/grow-r08-retain/grow-r08-corrective-$job-$GITHUB_SHA"
+            (cd "$src" && sha256sum -c SHA256SUMS && test "$(cat SOURCE)" = "$GITHUB_SHA" && test "$(cat RUN-ID)" = "$GITHUB_RUN_ID")
+            cp -a "$src" "$dest/$job"
+          done
+          printf '%s\n' '{"browser":"${{ needs.browser.result }}"}' > "$dest/RESULTS.json"
+          (cd "$dest" && sha256sum RESULTS.json */SHA256SUMS > SHA256SUMS)
+          git add -f "$dest"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "[skip ci] [CF-Pages-Skip] Archive GROW-R08 corrective browser evidence $GITHUB_SHA"
+          git push origin HEAD:qualification-evidence || {
+            git fetch --depth=1 origin qualification-evidence
+            git rebase FETCH_HEAD
+            git push origin HEAD:qualification-evidence
+          }
+          archive="$(git rev-parse HEAD)"
+          git fetch origin refs/heads/qualification-evidence
+          git merge-base --is-ancestor "$archive" FETCH_HEAD
+          for directory in "$dest" "$dest/browser"; do
+            while read -r digest name; do
+              name="${name#./}"
+              actual="$(git show "$archive:$directory/$name" | sha256sum | cut -d' ' -f1)"
+              test "$actual" = "$digest"
+            done < "$directory/SHA256SUMS"
+          done
+          echo "GROW-R08_ARCHIVE=$archive"
+# Run only outstanding Chromium; preserve all successful backend and client qualification.

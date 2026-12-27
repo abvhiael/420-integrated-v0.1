@@ -1,0 +1,5 @@
+go: downloading github.com/lib/pq v1.12.0
+=== RUN   TestPT16ReleaseAuthorization
+--- PASS: TestPT16ReleaseAuthorization (0.00s)
+PASS
+ok  	github.com/420integrated/420-integrated/cmd/bong-goggles-social	0.004s

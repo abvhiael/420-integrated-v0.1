@@ -92,9 +92,11 @@ func main(){
  sso,e:=social.NewSignOn(store,broker,key);if e!=nil{log.Fatal(e)}
  handler,e:=social.NewHandler(store,sso,required("SOCIAL420_ORIGIN"));if e!=nil{log.Fatal(e)}
  // PT-11 remains opt-in and fails closed if the dedicated authority is unavailable.
- switch os.Getenv("SOCIAL420_POTOPOLY_MODE"){
+ potopolyMode:=os.Getenv("SOCIAL420_POTOPOLY_MODE")
+ if e=authorizePotopolyMode(potopolyMode,os.Getenv("SOCIAL420_POTOPOLY_RELEASE_AUTHORIZATION"),runtime.Version());e!=nil{log.Fatal(e)}
+ switch potopolyMode{
  case "","disabled":
- case "restricted-acceptance":
+ case "restricted-acceptance","production":
   ctx,done:=context.WithTimeout(context.Background(),10*time.Second)
   e=handler.EnablePotopoly(ctx,required("SOCIAL420_POTOPOLY_NODE"),required("SOCIAL420_POTOPOLY_RUNNER"));done()
   if e!=nil{log.Fatal("PT-11 Potopoly runtime unavailable")}

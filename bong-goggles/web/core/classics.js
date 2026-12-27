@@ -38,7 +38,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
  Object.freeze({id:'originals',title:'BongGoggles Games',games:Object.freeze([
   item('cross-country-chaos','Cross-Country Chaos','2–4','account','Three regional races, one champion. Separate 420ID accounts.'),
   item('asshole','Asshole','4','planned','Four-player climbing/shedding game with President and Asshole exchanges.'),
-  item('potopoly','Potopoly','2–6','local','An original cannabis-themed property and trading board game.'),
+  item('potopoly','Potopoly','2–6','local','Original property and trading board game. Classic or Quick Hit, two to six local seats, computer opponents and saved matches; no account or wallet.'),
   item('a-buds-life',"A Bud's Life",'2–6','planned','An original cannabis-themed life journey board game.')
  ])})
 ]);

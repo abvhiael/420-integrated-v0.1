@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "milestone": "GFX-01",
+  "sourceCommit": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+  "scope": "Affected documentation link targets only; exact GitHub blob readback for ten canonical pinned links, replacement and local link scope checks; no global MkDocs rebuild or application retest.",
+  "checks": {
+    "tenLinks": true,
+    "noOutsideRelativeLinks": true,
+    "artOnlyLinks": true,
+    "inventoryReferenceIdentities": true,
+    "unrelatedWarningDisposition": true
+  },
+  "links": [
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-01-little-critters-group-portrait.png",
+      "ref": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-01-little-critters-group-portrait.png",
+      "gitBlob": "d3cc93ec5e7313af9e6d4de5335368c413e8ab36",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-02-racket-raccoon-character-study.png",
+      "ref": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-02-racket-raccoon-character-study.png",
+      "gitBlob": "5060ffa044e6abca3eba0aa79c121b864862e001",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-03-counterculture-city-neighbourhood.png",
+      "ref": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-03-counterculture-city-neighbourhood.png",
+      "gitBlob": "9b755310b81931d4f04194776e083f8b525171e6",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-04-branching-rural-road-network.png",
+      "ref": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-04-branching-rural-road-network.png",
+      "gitBlob": "1a98aed9c3679cb772a82d07b01537f3759125ee",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-05-hippie-van-vehicle-study.png",
+      "ref": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-05-hippie-van-vehicle-study.png",
+      "gitBlob": "71598d2eb488c5e3727997982ba2027757ee9594",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-06-illustrated-event-card-study.png",
+      "ref": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-06-illustrated-event-card-study.png",
+      "gitBlob": "30588a21faaa8e67b37fa406748adc0bef52b392",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-07-lifetime-history-composition.png",
+      "ref": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-07-lifetime-history-composition.png",
+      "gitBlob": "152645fc676199f9ce0c2692f108233cd12095ad",
+      "match": true
+    },
+    {
+      "path": "bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-08-master-visual-identity.png",
+      "ref": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/bong-goggles/web/assets/games/a-buds-life/reference/abl-reference-08-master-visual-identity.png",
+      "gitBlob": "c73eb4568d19be4dadbeda079051d42a32a33cb4",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx01/final/exact-source.json",
+      "ref": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/qualification/abl-gfx01/final/exact-source.json",
+      "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+      "match": true
+    },
+    {
+      "path": "qualification/abl-gfx01/final/independent-readback.json",
+      "ref": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "url": "https://github.com/abvhiael/420-integrated-v0.1/blob/83dd2ad37d4f50ea96f6ff55ad533e7f275871e0/qualification/abl-gfx01/final/independent-readback.json",
+      "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+      "match": true
+    }
+  ],
+  "warningArchive": {
+    "commit": "41f03667789c844d00ba9c1f49c714ebe1965601",
+    "path": "qualification/abl-gfx01/final/post-merge-mkdocs-warnings.json",
+    "unrelatedCount": 45
+  },
+  "status": "PASS targeted link qualification; global MkDocs remains failing on unrelated warnings at last observed run"
+}

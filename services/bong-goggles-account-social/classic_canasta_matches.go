@@ -11,6 +11,7 @@ import (
  "sort"
  "sync"
  "time"
+ "unicode/utf8"
  ca "github.com/420integrated/420-integrated/packages/canasta"
 )
 type CanastaMatches struct{Store *Store;verifiedMu sync.Mutex;verified map[string]canastaVerified}
@@ -102,18 +103,22 @@ func(s *CanastaMatches)List(ctx context.Context,viewer string)([]map[string]any,
 }
 func canastaAvatar(n int)string{return fmt.Sprintf("avatar-%02d.png",n)}
 func validCanastaAvatar(s string)bool{for i:=1;i<=12;i++{if s==canastaAvatar(i){return true}};return false}
-func validCanastaAction(a CanastaAction)bool{return uuid.MatchString(a.RequestID)&&a.ExpectedRevision>=1&&a.ExpectedRevision<=12001&&len(a.Command)>0&&len(a.Command)<=3500&&noDuplicateJSON(a.Command)}
+func validCanastaAction(a CanastaAction)bool{return uuid.MatchString(a.RequestID)&&a.ExpectedRevision>=1&&a.ExpectedRevision<=12001&&len(a.Command)>0&&len(a.Command)<=3500&&utf8.Valid(a.Command)&&noDuplicateJSON(a.Command)}
 func canastaCommand(raw []byte)(ca.Command,error){
- if !noDuplicateJSON(raw){return ca.Command{},ErrInvalid};c,e:=ca.DecodeCommand(raw);if e!=nil{return c,ErrInvalid};var fields map[string]json.RawMessage;if json.Unmarshal(raw,&fields)!=nil{return c,ErrInvalid}
+ if len(raw)==0||len(raw)>3500||!utf8.Valid(raw)||!noDuplicateJSON(raw){return ca.Command{},ErrInvalid};c,e:=ca.DecodeCommand(raw);if e!=nil{return c,ErrInvalid};var fields map[string]json.RawMessage;if json.Unmarshal(raw,&fields)!=nil{return c,ErrInvalid}
  allowed:=map[string]bool{"type":true,"seat":true,"version":true}
  switch c.Type{case "draw","next":case "discard":allowed["card"]=true;if c.Card==""{return c,ErrInvalid}
  case "capture","meld":allowed["melds"]=true
  case "out","ask":allowed["melds"]=true;allowed["discard"]=true;allowed["concealed"]=true
  case "respond":allowed["accept"]=true;if c.Accept==nil{return c,ErrInvalid}
  default:return c,ErrInvalid}
- for k,v:=range fields{if !allowed[k]||bytes.Equal(bytes.TrimSpace(v),[]byte("null")){return c,ErrInvalid}};if rawMelds,ok:=fields["melds"];ok{var groups []map[string]json.RawMessage;if json.Unmarshal(rawMelds,&groups)!=nil{return c,ErrInvalid};for _,g:=range groups{if len(g)!=2||g["rank"]==nil||g["cards"]==nil{return c,ErrInvalid}}}
+ for k,v:=range fields{if !allowed[k]||bytes.Equal(bytes.TrimSpace(v),[]byte("null")){return c,ErrInvalid}};if rawMelds,ok:=fields["melds"];ok{var groups []map[string]json.RawMessage;if json.Unmarshal(rawMelds,&groups)!=nil{return c,ErrInvalid};for _,g:=range groups{if len(g)!=2||g["rank"]==nil||g["cards"]==nil||bytes.Equal(bytes.TrimSpace(g["rank"]),[]byte("null"))||bytes.Equal(bytes.TrimSpace(g["cards"]),[]byte("null")){return c,ErrInvalid};var ids []json.RawMessage;if json.Unmarshal(g["cards"],&ids)!=nil{return c,ErrInvalid};for _,id:=range ids{if bytes.Equal(bytes.TrimSpace(id),[]byte("null")){return c,ErrInvalid}}}}
+ // Reject forged identities and repeated references before acquiring a database lock.
+ seen:=map[string]bool{};add:=func(id string)bool{if !canastaWireCards[id]||seen[id]{return false};seen[id]=true;return true}
+ for _,m:=range c.Melds{for _,id:=range m.Cards{if !add(id){return c,ErrInvalid}}};for _,id:=range []string{c.Card,c.Discard}{if id!=""&&!add(id){return c,ErrInvalid}}
  return c,nil
 }
+var canastaWireCards=func()map[string]bool{out:=map[string]bool{};for _,id:=range ca.IDs(){out[id]=true};return out}()
 func canastaAdvance(ctx context.Context,tx *sql.Tx,r *canastaRecord,a CanastaAction,seat int,kind string,hash []byte)error{
  if r.rev!=a.ExpectedRevision||r.rev>=12001||r.state.Hand>200{return ErrConflict}
  c,e:=canastaCommand(a.Command);if e!=nil{return e};if c.Seat!=seat{return ErrForbidden};if c.Version!=r.state.Version||canastaTurn(r.state)!=seat||c.Type=="next"&&r.state.Hand>=200{return ErrConflict}

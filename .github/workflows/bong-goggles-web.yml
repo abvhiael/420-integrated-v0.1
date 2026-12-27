@@ -24,6 +24,7 @@ on:
       - 'implementation/ca-05-integration' # combined migration and publication qualification
       - 'implementation/ca-07-responsive' # dedicated CA-07 browser qualification
       - 'implementation/ca-07-integration' # combined static qualification
+      - 'implementation/ca-08-security-endurance' # dedicated Canasta security and endurance qualification
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"

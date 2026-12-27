@@ -21,6 +21,7 @@ import (
 
 	_ "github.com/lib/pq"
 
+	"github.com/420integrated/420-integrated/grow/assistance"
 	"github.com/420integrated/420-integrated/grow/dashboard"
 	"github.com/420integrated/420-integrated/grow/storage"
 	gateway "github.com/420integrated/420-integrated/services/420id/app-gateway"
@@ -68,6 +69,9 @@ func nativeGrowOrigin(next http.Handler) http.Handler {
 }
 
 func main() {
+	if err := assistance.ValidateExternalModes(os.Getenv); err != nil {
+		log.Fatal(err)
+	}
 	if os.Getenv("GROW_420ID_MODE") != "dual-native-tls" {
 		log.Fatal("private Grow requires explicitly enabled dual-native-tls 420ID authority")
 	}

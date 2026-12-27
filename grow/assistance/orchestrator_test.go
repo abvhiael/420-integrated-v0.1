@@ -20,6 +20,7 @@ func (f *projectionFake) Resolve(_ context.Context, _, _, _, _ string) (WorkItem
 }
 
 type adviceFake struct {
+	verifiedProvider
 	output Recommendation
 	called bool
 }
@@ -49,19 +50,19 @@ func TestMinimalAdvisoryGenerationNeverControlsEquipment(t *testing.T) {
 		Limitations: "Verify sensor calibration and inspect environment manually",
 		Confidence:  "LOW", CreatedAt: now}
 	provider := &adviceFake{output: out}
-	s := NewWithProvider(f, verifiedProvider{})
-	got, err := s.Generate(ctx, scope("a", security.Owner), "f", "z", "j", now, provider)
+	s := NewWithProvider(f, provider)
+	got, err := s.Generate(ctx, scope("a", security.Owner), "f", "z", "j", now)
 	if err != nil || !provider.called || got.ID != "r" || len(f.outputs) != 1 {
 		t.Fatalf("advisory-only generation: %+v %v", got, err)
 	}
 	f.item.Input.TenantID = "b"
 	provider.called = false
-	if _, err := s.Generate(ctx, scope("a", security.Owner), "f", "z", "j", now, provider); !errors.Is(err, ErrDenied) || provider.called {
+	if _, err := s.Generate(ctx, scope("a", security.Owner), "f", "z", "j", now); !errors.Is(err, ErrDenied) || provider.called {
 		t.Fatalf("cross tenant projection reached provider: %v", err)
 	}
 	f.item.Input.TenantID = "a"
 	f.item.Observation.Value = math.NaN()
-	if _, err := s.Generate(ctx, scope("a", security.Owner), "f", "z", "j", now, provider); !errors.Is(err, ErrInvalid) {
+	if _, err := s.Generate(ctx, scope("a", security.Owner), "f", "z", "j", now); !errors.Is(err, ErrInvalid) {
 		t.Fatalf("nonfinite observation reached provider: %v", err)
 	}
 }
@@ -72,10 +73,10 @@ func TestProviderNeedsExplicitWorkerConfiguration(t *testing.T) {
 		ZoneID: "z", JobID: "j", Purpose: "CULTIVATION_ADVICE", ConsentID: "consent"},
 		Observation: MinimalInput{Kind: "PLANT", State: "FLOWERING", ObservedAt: now}}}
 	s := New(f)
-	if _, err := s.Generate(context.Background(), scope("a", security.Owner), "f", "z", "j", now, &adviceFake{}); !errors.Is(err, ErrDenied) {
+	if _, err := s.Generate(context.Background(), scope("a", security.Owner), "f", "z", "j", now); !errors.Is(err, ErrDenied) {
 		t.Fatalf("unverified worker accepted: %v", err)
 	}
-	if _, err := NewWithProvider(f, verifiedProvider{}).Generate(context.Background(), scope("a", security.Reviewer), "f", "z", "j", now, &adviceFake{}); !errors.Is(err, ErrDenied) {
+	if _, err := NewWithProvider(f, &adviceFake{}).Generate(context.Background(), scope("a", security.Reviewer), "f", "z", "j", now, &adviceFake{}); !errors.Is(err, ErrDenied) {
 		t.Fatalf("read-only user initiated AI inference: %v", err)
 	}
 }

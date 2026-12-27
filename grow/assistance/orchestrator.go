@@ -33,6 +33,10 @@ type ProjectionStore interface {
 // AdvisoryProvider receives only this bounded server-projected data.
 // It has no methods to control equipment, modify plant history, or publish private data.
 type AdvisoryProvider interface {
+	ProviderVerifier
+	// Authenticate must establish the approved provider and current canonical
+	// execution authority before any tenant-derived projection is resolved.
+	Authenticate(context.Context) error
 	Analyze(context.Context, MinimalInput) (Recommendation, error)
 }
 
@@ -72,9 +76,13 @@ func validMinimalInput(data MinimalInput) bool {
 
 // Generate is fail-closed until a trusted provider and consent-verifying projection
 // store are explicitly configured. A recommendation is never an executable command.
-func (s Service) Generate(ctx context.Context, scope Scope, facility, zone, jobID string, now time.Time, provider AdvisoryProvider) (Recommendation, error) {
-	if s.Store == nil || s.Provider == nil || provider == nil || jobID == "" ||
+func (s Service) Generate(ctx context.Context, scope Scope, facility, zone, jobID string, now time.Time) (Recommendation, error) {
+	if s.Store == nil || s.Provider == nil || jobID == "" ||
 		!allowed(scope, facility, zone, security.PlantWrite) {
+		return Recommendation{}, ErrDenied
+	}
+	provider, ok := s.Provider.(AdvisoryProvider)
+	if !ok || provider.Authenticate(ctx) != nil {
 		return Recommendation{}, ErrDenied
 	}
 	source, ok := s.Store.(ProjectionStore)
@@ -99,7 +107,7 @@ func (s Service) Generate(ctx context.Context, scope Scope, facility, zone, jobI
 	}
 	output, err := provider.Analyze(ctx, data)
 	if err != nil {
-		return Recommendation{}, err
+		return Recommendation{}, ErrDenied
 	}
 	if output.TenantID != scope.TenantID || output.FacilityID != facility ||
 		output.ZoneID != zone || output.JobID != jobID {

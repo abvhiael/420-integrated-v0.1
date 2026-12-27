@@ -8,7 +8,10 @@ import (
 	"time"
 )
 
-type r02AdvisorySpy struct{ calls int }
+type r02AdvisorySpy struct {
+	verifiedProvider
+	calls int
+}
 
 func (s *r02AdvisorySpy) Analyze(context.Context, MinimalInput) (Recommendation, error) {
 	s.calls++
@@ -43,8 +46,8 @@ func TestR02AdvisoryRejectsPrivateAndAuthorityBearingProjection(t *testing.T) {
 			tc.mutate(&item)
 			store := &projectionFake{item: item}
 			spy := &r02AdvisorySpy{}
-			s := NewWithProvider(store, verifiedProvider{})
-			if _, err := s.Generate(context.Background(), scope("a", security.Owner), "f", "z", "j", now, spy); !errors.Is(err, tc.expected) || spy.calls != 0 {
+			s := NewWithProvider(store, spy)
+			if _, err := s.Generate(context.Background(), scope("a", security.Owner), "f", "z", "j", now); !errors.Is(err, tc.expected) || spy.calls != 0 {
 				t.Fatalf("provider reached: %v, %d calls", err, spy.calls)
 			}
 		})

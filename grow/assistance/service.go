@@ -69,6 +69,7 @@ type Store interface {
 }
 
 type ProviderVerifier interface {
+	Authenticate(context.Context) error
 	Verify(context.Context, Recommendation) error
 }
 
@@ -136,16 +137,17 @@ func (s Service) Record(ctx context.Context, scope Scope, output Recommendation,
 		return ErrDenied
 	}
 	if output.ID == "" || output.JobID == "" || output.Provider == "" ||
-		output.Model == "" || strings.TrimSpace(output.Text) == "" ||
+		output.Model == "" || len(output.Provider) > 128 || len(output.Model) > 128 ||
+		strings.TrimSpace(output.Provider) == "" || strings.TrimSpace(output.Model) == "" || strings.TrimSpace(output.Text) == "" ||
 		strings.TrimSpace(output.Explanation) == "" ||
 		strings.TrimSpace(output.Limitations) == "" ||
 		len(output.Text) > 3000 || len(output.Explanation) > 3000 ||
 		len(output.Limitations) > 1500 || output.CreatedAt.IsZero() ||
-		output.CreatedAt.After(now.Add(5*time.Minute)) ||
+		output.CreatedAt.After(now.Add(5*time.Minute)) || output.CreatedAt.Before(now.Add(-24*time.Hour)) ||
 		(output.Confidence != "LOW" && output.Confidence != "MEDIUM" && output.Confidence != "HIGH") {
 		return ErrInvalid
 	}
-	if err := s.Provider.Verify(ctx, output); err != nil {
+	if s.Provider.Authenticate(ctx) != nil || s.Provider.Verify(ctx, output) != nil {
 		return ErrDenied
 	}
 	return s.Store.SaveRecommendation(ctx, output)
@@ -160,7 +162,7 @@ func (s Service) Decide(ctx context.Context, scope Scope, review Review, now tim
 		review.Actor != scope.Principal.SubjectID ||
 		(review.Decision != "ACCEPTED_FOR_REVIEW" && review.Decision != "REJECTED") ||
 		strings.TrimSpace(review.Reason) == "" || len(review.Reason) > 1000 ||
-		review.ReviewedAt.IsZero() || review.ReviewedAt.After(now.Add(5*time.Minute)) {
+		review.ReviewedAt.IsZero() || review.ReviewedAt.After(now.Add(5*time.Minute)) || review.ReviewedAt.Before(now.Add(-24*time.Hour)) {
 		return ErrInvalid
 	}
 	return s.Store.Review(ctx, review)

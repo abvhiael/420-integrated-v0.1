@@ -191,5 +191,35 @@ func TestR11RealResultAdmissionSerializesConsentWithdrawal(t *testing.T) {
 	if err := admin.QueryRow("SELECT status,(SELECT count(*) FROM grow_private.ai_recommendations WHERE tenant_id=$1 AND job_id=$2) FROM grow_private.ai_advice_jobs WHERE tenant_id=$1 AND job_id=$2", tenantA, job).Scan(&status, &n); err != nil || status != "REVOKED" || n != 0 {
 		t.Fatal("withdrawal/result state not atomic", err, status, n)
 	}
-	t.Log("PASS: real PostgreSQL result admission serialized behind consent withdrawal")
+	// A fresh separately consented request verifies the successful persistence
+	// path using a disposable fixture writer, not a deployed provider.
+	consent, job = requestID(t), requestID(t)
+	for _, body := range []map[string]any{
+		{"operation": "consent", "requestId": consent, "facilityId": facilityA, "zoneId": zoneA},
+		{"operation": "submit", "requestId": job, "facilityId": facilityA, "zoneId": zoneA, "kind": "PLANT", "sourceId": "aaaaaaaa-6666-4666-8666-666666666668", "parentId": consent},
+	} {
+		if w := api(t, mux, cookie, "POST", "/v1/private/action/advice", body, true); w.Code != 204 {
+			t.Fatal("fixture setup", w.Code, w.Body.String())
+		}
+	}
+	writer := assistance.SQLStore{DB: admin}
+	r.JobID, r.ID, r.CreatedAt = job, requestID(t), time.Now().Add(-time.Hour)
+	if err := writer.SaveRecommendation(ctx, r); err == nil {
+		t.Fatal("result predating request accepted")
+	}
+	r.CreatedAt = time.Now().UTC()
+	if err := writer.SaveRecommendation(ctx, r); err != nil {
+		t.Fatal("test-only result persistence failed", err)
+	}
+	if err := writer.SaveRecommendation(ctx, r); err == nil {
+		t.Fatal("result replay accepted")
+	}
+	read, err := (assistance.SQLStore{DB: db}).Read(ctx, tenantA, facilityA, zoneA, r.ID)
+	if err != nil || read.JobID != job || read.Provider != "fixture-only" || read.Limitations != r.Limitations {
+		t.Fatalf("immutable scoped result provenance lost: %+v %v", read, err)
+	}
+	if err := admin.QueryRow("SELECT status,(SELECT count(*) FROM grow_private.ai_recommendations WHERE tenant_id=$1 AND job_id=$2) FROM grow_private.ai_advice_jobs WHERE tenant_id=$1 AND job_id=$2", tenantA, job).Scan(&status, &n); err != nil || status != "COMPLETED" || n != 1 {
+		t.Fatal("result completion not atomic", err, status, n)
+	}
+	t.Log("PASS: real PostgreSQL result admission serialized behind consent withdrawal; fixture-only successful result and replay qualified")
 }

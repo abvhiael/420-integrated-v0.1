@@ -14,7 +14,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R08 | Harvest, inventory, traceability and analytics | CLOSED |
 | GROW-R09 | Dashboard completeness, accessibility and scaling | CLOSED |
 | GROW-R10 | 420Location, Registry and public discovery | CLOSED |
-| GROW-R11 | 420AI, 420Compute and private media | PROPOSED |
+| GROW-R11 | 420AI, 420Compute and private media | IN PROGRESS |
 | GROW-R12 | 420Notifications and durable event delivery | PROPOSED |
 | GROW-R13 | Ecosystem-wide interaction and privacy qualification | PROPOSED |
 | GROW-R14 | Security hardening and supply-chain qualification | PROPOSED |

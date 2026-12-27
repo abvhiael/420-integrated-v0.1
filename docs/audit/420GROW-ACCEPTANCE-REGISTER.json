@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–R10 closed; GROW-R11 proposed, not initiated",
+  "scope_authorization": "GROW-R01–R10 closed; GROW-R11 assigned",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -1000,7 +1000,8 @@
     {
       "id": "GROW-R11",
       "title": "420AI, 420Compute and private media",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PENDING"
     },
     {
       "id": "GROW-R12",

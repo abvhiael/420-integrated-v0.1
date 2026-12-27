@@ -12,8 +12,8 @@ var (
 	ErrDenied   = errors.New("integration permission denied")
 	ErrInvalid  = errors.New("invalid integration request")
 	ErrConflict = errors.New("integration replay or state conflict")
-	ErrIdle = errors.New("no eligible notification")
-	ErrRetry = errors.New("notification delivery not confirmed")
+	ErrIdle     = errors.New("no eligible notification")
+	ErrRetry    = errors.New("notification delivery not confirmed")
 )
 
 type Scope struct {
@@ -34,14 +34,14 @@ type Event struct {
 
 type Delivery struct {
 	RequestedBy string
-	ClaimToken string
-	LeaseUntil time.Time
-	TenantID   string
-	FacilityID string
-	ZoneID     string
-	EventID    string
-	Kind       string
-	SourceID   string
+	ClaimToken  string
+	LeaseUntil  time.Time
+	TenantID    string
+	FacilityID  string
+	ZoneID      string
+	EventID     string
+	Kind        string
+	SourceID    string
 }
 
 type Store interface {
@@ -49,9 +49,9 @@ type Store interface {
 }
 
 type Receipt struct {
-	Status string
-	ID string
-	Proof string
+	Status    string
+	ID        string
+	Proof     string
 	Signature string
 }
 

@@ -68,7 +68,9 @@ func (s Service) Run(ctx context.Context, tenant, worker string, interval time.D
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
-		err := s.Dispatch(ctx, tenant, worker, time.Time{})
+		attempt, cancel := context.WithTimeout(ctx, 30*time.Second)
+		err := s.Dispatch(attempt, tenant, worker, time.Time{})
+		cancel()
 		if observe != nil {
 			observe(err)
 		}

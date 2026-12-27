@@ -24,7 +24,60 @@ import (
 const Route = "/v1/grow/notifications"
 
 var uuid = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
-var token = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,128}$`)
+var token = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,128}// Package grownotice defines the private, versioned 420Grow notification contract.
+package grownotice
+
+import (
+	"bytes"
+	"context"
+	"crypto/ed25519"
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
+	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"io"
+	"mime"
+	"net/http"
+	"net/url"
+	"regexp"
+	"strings"
+	"time"
+)
+
+const Route = "/v1/grow/notifications"
+
+var uuid = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
+)
+var subject = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,180}// Package grownotice defines the private, versioned 420Grow notification contract.
+package grownotice
+
+import (
+	"bytes"
+	"context"
+	"crypto/ed25519"
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
+	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"io"
+	"mime"
+	"net/http"
+	"net/url"
+	"regexp"
+	"strings"
+	"time"
+)
+
+const Route = "/v1/grow/notifications"
+
+var uuid = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
+)
 var hex64 = regexp.MustCompile(`^[0-9a-f]{64}$`)
 var errUnavailable = errors.New("Grow notification authority unavailable")
 
@@ -95,7 +148,7 @@ func Key(e Event) string {
 
 func validEvent(e Event) bool {
 	return uuid.MatchString(e.Tenant) && uuid.MatchString(e.Facility) && uuid.MatchString(e.Zone) &&
-		uuid.MatchString(e.EventID) && uuid.MatchString(e.SourceID) && token.MatchString(e.Subject) &&
+		uuid.MatchString(e.EventID) && uuid.MatchString(e.SourceID) && subject.MatchString(e.Subject) &&
 		(e.Kind == "HARVEST_RECORDED" || e.Kind == "EQUIPMENT_ALERT" || e.Kind == "AI_REVIEW_READY")
 }
 
@@ -174,7 +227,9 @@ func NewClient(address, secret string, key []byte, c *http.Client) (*Client, err
 	if err != nil || !endpoint(address) || u.Path != Route || u.RawPath != "" || !credential(secret) || len(key) != ed25519.PublicKeySize {
 		return nil, errUnavailable
 	}
-	return &Client{address, secret, append(ed25519.PublicKey(nil), key...), client(c)}, nil
+	transport := client(c)
+	transport.Timeout = 18 * time.Second
+	return &Client{address, secret, append(ed25519.PublicKey(nil), key...), transport}, nil
 }
 
 // Send verifies a fresh owner-signed receipt for the exact request; an HTTP
@@ -210,8 +265,15 @@ func (c *Client) Send(ctx context.Context, e Event) (Receipt, Signed, error) {
 		if receipt.ID != req.Key || receipt.ProviderDigest != "" || receipt.ProviderProof != "" || receipt.ProviderSignature != "" {
 			return Receipt{}, Signed{}, errUnavailable
 		}
-	} else if !validStatus(receipt.Status) || !hex64.MatchString(receipt.ProviderDigest) || receipt.ProviderProof == "" || receipt.ProviderSignature == "" {
-		return Receipt{}, Signed{}, errUnavailable
+	} else {
+		p, pe := base64.RawURLEncoding.Strict().DecodeString(receipt.ProviderProof)
+		s, se := base64.RawURLEncoding.Strict().DecodeString(receipt.ProviderSignature)
+		var provider ProviderReceipt
+		if pe != nil || se != nil || len(s) != ed25519.SignatureSize || !validStatus(receipt.Status) ||
+			Hash(p) != receipt.ProviderDigest || !canonical(p, &provider) || provider.Key != req.Key ||
+			provider.ID != receipt.ID || provider.Status != receipt.Status || !hex64.MatchString(provider.Binding) {
+			return Receipt{}, Signed{}, errUnavailable
+		}
 	}
 	return receipt, signed, nil
 }

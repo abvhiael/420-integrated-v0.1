@@ -1,0 +1,49 @@
+{
+  "creativePassed": 45,
+  "finalHttpPassed": 2,
+  "finalLocalChainPassed": 1,
+  "liveDeploymentClaimed": false,
+  "qualifiedSource": "e03bab6745407ad176b83a43513d2a786b2cf1dc",
+  "receipts": [
+    {
+      "artifact": 18006620278,
+      "conclusion": "success",
+      "job": 161369523932,
+      "run": 52184509801,
+      "scope": "contracts",
+      "source": "984f31359f4d8149e9b99b94c331b06c3c85a5e6",
+      "verifiedArtifactFiles": 5,
+      "zipSha256": "4cf62419f01c99181a7789c33657758b03a256ec8283b5cad3e995a75fe024de"
+    },
+    {
+      "artifact": 18006185710,
+      "conclusion": "success",
+      "job": 161369524158,
+      "run": 52184509801,
+      "scope": "delivery-initial",
+      "source": "984f31359f4d8149e9b99b94c331b06c3c85a5e6",
+      "verifiedArtifactFiles": 3,
+      "zipSha256": "bda66e38559e1aede7667474d06c7e8af1f75be0242e2241f320753dcf09948f"
+    },
+    {
+      "artifact": 18006531472,
+      "conclusion": "success",
+      "job": 161370594432,
+      "run": 52184825032,
+      "scope": "local-chain-initial",
+      "source": "4d3d1a0336c793ed4232e7354309b8bf0d15603b",
+      "verifiedArtifactFiles": 8,
+      "zipSha256": "bb903f43919ed194d6b2cc0c4433b90518a54110260ce7b0791bdfefed130841"
+    },
+    {
+      "artifact": 18004184755,
+      "conclusion": "success",
+      "job": 161371571935,
+      "run": 52185136850,
+      "scope": "delivery-final",
+      "source": "e03bab6745407ad176b83a43513d2a786b2cf1dc",
+      "verifiedArtifactFiles": 9,
+      "zipSha256": "6d8b551758b8506c17ad7bee14aaaa9753409ada1183ed2e4adea38991c8f85f"
+    }
+  ]
+}

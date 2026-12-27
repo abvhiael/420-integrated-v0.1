@@ -1,0 +1,93 @@
+name: HZ-R04 retain original evidence only
+on:
+  push:
+    branches: ['qualification/hz-r04-media']
+    paths: ['.github/workflows/hz-r04-evidence-retention.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Archive original artifacts and independently verify every file
+        run: |
+          python3 - <<'PY'
+          import os,json,subprocess,base64,hashlib,zipfile,io
+          root="repos/"+os.environ["GITHUB_REPOSITORY"]
+          candidate="e03bab6745407ad176b83a43513d2a786b2cf1dc"
+          prefix="qualification/"+candidate+"/"
+          def api(path,method="GET",data=None,raw=False):
+              args=["gh","api","--method",method,root+"/"+path]
+              if raw:args+=["--allow-escape-sequences"]
+              if data is not None:args+=["--input","-"]
+              out=subprocess.check_output(args,input=json.dumps(data).encode() if data is not None else None)
+              return out if raw else json.loads(out)
+          def jb(v):return (json.dumps(v,indent=2,sort_keys=True)+"\n").encode()
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          specs=[
+          ("contracts",52184509801,161369523932,18006620278,"4cf62419f01c99181a7789c33657758b03a256ec8283b5cad3e995a75fe024de","984f31359f4d8149e9b99b94c331b06c3c85a5e6"),
+          ("delivery-initial",52184509801,161369524158,18006185710,"bda66e38559e1aede7667474d06c7e8af1f75be0242e2241f320753dcf09948f","984f31359f4d8149e9b99b94c331b06c3c85a5e6"),
+          ("local-chain-initial",52184825032,161370594432,18006531472,"bb903f43919ed194d6b2cc0c4433b90518a54110260ce7b0791bdfefed130841","4d3d1a0336c793ed4232e7354309b8bf0d15603b"),
+          ("delivery-final",52185136850,161371571935,18004184755,"6d8b551758b8506c17ad7bee14aaaa9753409ada1183ed2e4adea38991c8f85f",candidate)]
+          payload={}
+          receipts=[]
+          for name,rid,jid,aid,sha,source in specs:
+              r=api(f"actions/runs/{rid}")
+              j=api(f"actions/jobs/{jid}")
+              a=api(f"actions/artifacts/{aid}")
+              assert r["status"]=="completed" and r["conclusion"]=="success" and j["run_id"]==rid and j["conclusion"]=="success"
+              z=api(f"actions/artifacts/{aid}/zip",raw=True)
+              assert digest(z)==sha,(name,digest(z))
+              with zipfile.ZipFile(io.BytesIO(z)) as f:
+                  files={k:f.read(k) for k in f.namelist() if not k.endswith("/")}
+              for k in files:
+                  assert not k.startswith("/") and ".." not in k.split("/")
+              assert files["SOURCE"].decode().strip()==source,(name,files.keys())
+              checked=[]
+              for line in files["SHA256SUMS"].decode().splitlines():
+                  h,k=line.split(maxsplit=1)
+                  k=k.lstrip("*").removeprefix("./")
+                  assert digest(files[k])==h,(name,k)
+                  checked.append(k)
+              assert set(checked)==set(files)-{"SHA256SUMS"},(name,checked,files.keys())
+              for k,v in files.items():payload[f"{name}/extracted/{k}"]=v
+              payload[f"{name}/artifact.zip"]=z
+              payload[f"{name}/artifact.json"]=jb(a)
+              payload[f"{name}/run.json"]=jb(r)
+              payload[f"{name}/job.json"]=jb(j)
+              payload[f"{name}/job.log"]=api(f"actions/jobs/{jid}/logs",raw=True)
+              receipts.append({"scope":name,"run":rid,"job":jid,"artifact":aid,"source":source,"conclusion":"success","zipSha256":sha,"verifiedArtifactFiles":len(checked)})
+          d=api("compare/"+specs[0][5]+"..."+candidate)
+          assert d["merge_base_commit"]["sha"]==specs[0][5]
+          assert {x["filename"] for x in d["files"]}=={"contracts/script/HZR04LocalPlayback420.s.sol","hz/playback/README.md","hz/playback/src/server.mjs","hz/playback/test/server.test.mjs","hz/playback/test/local-chain.integration.mjs","hz/playback/test/make-local-wav.py"}
+          assert b"42 tests passed, 0 failed" in payload["contracts/extracted/media-tests.log"]
+          assert b"3 tests passed, 0 failed" in payload["contracts/extracted/integration-tests.log"]
+          assert b"# pass 2" in payload["delivery-final/extracted/delivery-tests.log"]
+          assert b"# pass 1" in payload["delivery-final/extracted/integration.log"]
+          payload["source-correspondence.json"]=jb(d)
+          payload["qualification-summary.json"]=jb({"qualifiedSource":candidate,"receipts":receipts,"creativePassed":45,"finalHttpPassed":2,"finalLocalChainPassed":1,"liveDeploymentClaimed":False})
+          payload["SHA256SUMS"]="".join(digest(v)+"  "+k+"\n" for k,v in sorted(payload.items())).encode()
+          blobs={k:api("git/blobs","POST",{"content":base64.b64encode(v).decode(),"encoding":"base64"})["sha"] for k,v in payload.items()}
+          parent=api("git/ref/heads/qualification-evidence")["object"]["sha"]
+          tree=api("git/trees","POST",{"base_tree":api("git/commits/"+parent)["tree"]["sha"],"tree":[{"path":prefix+k,"mode":"100644","type":"blob","sha":s} for k,s in blobs.items()]})["sha"]
+          commit=api("git/commits","POST",{"message":"Retain HZ-R04 exact qualification evidence "+candidate,"tree":tree,"parents":[parent]})["sha"]
+          current=tree
+          for component in ("qualification",candidate):
+              current=next(e["sha"] for e in api("git/trees/"+current)["tree"] if e["path"]==component and e["type"]=="tree")
+          def walk(tree,prefix=""):
+              for e in api("git/trees/"+tree)["tree"]:
+                  name=prefix+e["path"]
+                  if e["type"]=="tree":yield from walk(e["sha"],name+"/")
+                  elif e["type"]=="blob":yield name,e["sha"]
+          returned=dict(walk(current))
+          assert set(returned)==set(payload)
+          for k,s in returned.items():assert digest(base64.b64decode(api("git/blobs/"+s)["content"]))==digest(payload[k]),k
+          print("ARCHIVE_PARENT="+parent)
+          print("ARCHIVE_COMMIT="+commit)
+          print("INDEPENDENT_READBACK_FILES="+str(len(payload)))
+          print("QUALIFIED_SOURCE="+candidate)
+          PY

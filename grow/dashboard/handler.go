@@ -2,6 +2,7 @@ package dashboard
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"strings"
 	"time"
@@ -106,7 +107,28 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "forbidden", http.StatusForbidden)
 		return
 	}
-	records, err := h.Reader.List(r, session, section)
+	var records []Item
+	var page *PageInfo
+	if r.URL.Query().Has("pageSize") || r.URL.Query().Has("after") || r.URL.Query().Has("search") || r.URL.Query().Has("state") {
+		reader, ok := h.Reader.(PageReader)
+		if !ok {
+			http.Error(w, "private pagination unavailable", http.StatusServiceUnavailable)
+			return
+		}
+		var info PageInfo
+		records, info, err = reader.Page(r, session, section)
+		page = &info
+	} else {
+		records, err = h.Reader.List(r, session, section)
+	}
+	if errors.Is(err, ErrPageQuery) {
+		http.Error(w, "invalid private page query", http.StatusBadRequest)
+		return
+	}
+	if errors.Is(err, ErrPageScope) {
+		http.Error(w, "forbidden", http.StatusForbidden)
+		return
+	}
 	if err != nil {
 		http.Error(w, "private data unavailable", http.StatusServiceUnavailable)
 		return
@@ -117,7 +139,7 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	found := map[string]bool{}
 	for _, item := range records {
-		if item.TenantID != session.TenantID || item.ID == "" || found[item.ID] || len(item.Title) > 160 || len(item.Summary) > 1000 || len(item.Detail) > 2000 {
+		if item.TenantID != session.TenantID || item.ID == "" || found[item.ID] || len(item.Title) > 160 || len(item.Summary) > 3500 || len(item.Detail) > 8000 {
 			http.Error(w, "private projection rejected", http.StatusServiceUnavailable)
 			return
 		}
@@ -131,6 +153,7 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		Version  string `json:"version"`
 		TenantID string `json:"tenantId"`
 		Section  string `json:"section"`
-		Items    []Item `json:"items"`
-	}{"grow-private-v1", session.TenantID, section, records})
+		Items    []Item    `json:"items"`
+		Page     *PageInfo `json:"page,omitempty"`
+	}{"grow-private-v1", session.TenantID, section, records, page})
 }

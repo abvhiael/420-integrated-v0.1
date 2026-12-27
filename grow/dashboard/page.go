@@ -139,7 +139,7 @@ func parsePageQuery(raw string, session Session, section string) (pageQuery, err
 	}
 	token := q.Get("after")
 	q.Del("after")
-	digest := sha256.Sum256([]byte(session.TenantID + "\x00" + session.SubjectID + "\x00" + section + "\x00" + q.Encode()))
+	digest := sha256.Sum256([]byte(session.TenantID + "\x00" + session.SubjectID + "\x00" + session.Role + "\x00" + session.FacilityID + "\x00" + session.ZoneID + "\x00" + section + "\x00" + q.Encode()))
 	p.binding = fmt.Sprintf("%x", digest)
 	if token != "" {
 		data, err := base64.RawURLEncoding.DecodeString(token)
@@ -263,7 +263,7 @@ FROM grow_private.memberships WHERE tenant_id=$1::uuid AND subject_id=$2 AND sta
 		info.Size = 2
 		return items, info, tx.Commit()
 	}
-	query, args, err := pageProjection(section, session.TenantID, facility, zone, p)
+	query, args, err := pageProjection(section, session.TenantID, session.SubjectID, facility, zone, p)
 	if err != nil {
 		return nil, info, err
 	}
@@ -318,7 +318,7 @@ ORDER BY stamp COLLATE "C",id COLLATE "C" LIMIT $%d`, query, n+1, n+1, n+2, n+2,
 // pageProjection preserves the pre-existing scope clauses and uses a separate
 // chronological query for large histories. The timestamp key is ISO UTC and
 // ascending, with stable UUID tie-breaking.
-func pageProjection(section, tenant, facility, zone string, p pageQuery) (string, []any, error) {
+func pageProjection(section, tenant, subject, facility, zone string, p pageQuery) (string, []any, error) {
 	args := []any{tenant, facility, zone}
 	const scope = " tenant_id=$1::uuid AND ($2='' OR facility_id=NULLIF($2,'')::uuid) AND ($3='' OR zone_id=NULLIF($3,'')::uuid)"
 	const stamp = `to_char(%s AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
@@ -365,10 +365,31 @@ func pageProjection(section, tenant, facility, zone string, p pageQuery) (string
  ) trace WHERE EXISTS(SELECT 1 FROM grow_private.inventory_lots_v2 l WHERE l.tenant_id=$1::uuid AND l.lot_id=$4::uuid AND l.facility_id=$2::uuid AND l.zone_id=$3::uuid AND l.balance=coalesce((SELECT sum(CASE WHEN e.kind IN ('ISSUE','CONSUME','ADJUST_OUT','TRANSFER_OUT') THEN -e.quantity ELSE e.quantity END) FROM grow_private.inventory_ledger_v2 e WHERE e.tenant_id=l.tenant_id AND e.lot_id=l.lot_id),0))`, args, nil
 	case section == "plant_history":
 		args = append(args, p.entity)
-		return cols("e.event_id::text","p.label","'Plant: '||p.plant_id::text||' | From: '||coalesce(e.from_state,'Unknown')||' | To: '||e.to_state||' | Revision: '||(e.expected_revision+1)::text||' | Actor: '||e.actor_subject||' | Recorded UTC: '||"+utc("e.occurred_at"),"e.to_state","e.note",utc("e.occurred_at"),"grow_private.plant_events e JOIN grow_private.plants p ON p.tenant_id=e.tenant_id AND p.plant_id=e.plant_id","e.tenant_id=$1::uuid AND ($2='' OR p.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR p.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR p.plant_id=NULLIF($4,'')::uuid)"),args,nil
+		return cols("e.event_id::text","p.label","'Plant: '||p.plant_id::text||' | From: '||coalesce(e.from_state,'Unknown')||' | To: '||e.to_state||' | Revision: '||(e.expected_revision+1)::text||' | Actor: '||e.actor_subject||' | Recorded UTC: '||"+utc("e.occurred_at"),"e.to_state","e.note",utc("e.occurred_at"),"grow_private.plant_events e JOIN grow_private.plants p ON p.tenant_id=e.tenant_id AND p.plant_id=e.plant_id","e.tenant_id=$1::uuid AND ($2='' OR p.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR p.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR p.plant_id=NULLIF($4,'')::uuid)"), args, nil
 	case section == "advice":
-		args = append(args, p.entity)
-		return cols("r.recommendation_id::text","'Human review required'","r.text","coalesce(v.decision,r.confidence)","'Provider: '||r.provider||' | Model: '||r.model||' | Confidence: '||r.confidence||' | Facility: '||r.facility_id::text||' | Zone: '||r.zone_id::text||' | Explanation: '||r.explanation||' | Limitations: '||r.limitations||coalesce(' | Reviewer: '||v.actor_subject||' | Reason: '||v.reason,'')",utc("r.created_at"),"grow_private.ai_recommendations r LEFT JOIN grow_private.ai_reviews v ON v.tenant_id=r.tenant_id AND v.recommendation_id=r.recommendation_id","r.tenant_id=$1::uuid AND ($2='' OR r.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR r.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR r.recommendation_id=NULLIF($4,'')::uuid)"),args,nil
+		args = append(args, p.entity, subject)
+		return `SELECT id,title,summary,state,detail,stamp FROM (
+ SELECT r.recommendation_id::text id,'Human review required' title,r.text summary,coalesce(v.decision,r.confidence) state,
+ 'Provider: '||r.provider||' | Model: '||r.model||' | Confidence: '||r.confidence||' | Facility: '||r.facility_id::text||' | Zone: '||r.zone_id::text||' | Explanation: '||r.explanation||' | Limitations: '||r.limitations||coalesce(' | Review ID: '||v.review_id::text||' | Reviewer: '||v.actor_subject||' | Reason: '||v.reason,'') detail,`+utc("r.created_at")+` stamp
+ FROM grow_private.ai_recommendations r LEFT JOIN grow_private.ai_reviews v ON v.tenant_id=r.tenant_id AND v.recommendation_id=r.recommendation_id
+ WHERE r.tenant_id=$1::uuid AND ($2='' OR r.facility_id=NULLIF($2,'')::uuid) AND ($3='' OR r.zone_id=NULLIF($3,'')::uuid) AND ($4='' OR r.recommendation_id=NULLIF($4,'')::uuid)
+ UNION ALL
+ SELECT 'consent:'||consent_id::text,'My data-use consent','Consent ID: '||consent_id::text||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text,CASE WHEN granted THEN 'CONSENT_GRANTED' ELSE 'CONSENT_WITHDRAWN' END,'Cultivation advice only; no provider configured by this action',`+utc("updated_at")+`
+ FROM grow_private.ai_consents WHERE `+scope+` AND $4='' AND actor_subject=$5
+ UNION ALL
+ SELECT 'job:'||job_id::text,'My advice request','Job ID: '||job_id::text||' | Source: '||source_kind||' '||source_id::text||' | Consent: '||consent_id::text,status,'Local reference only; no external analysis implied',`+utc("requested_at")+`
+ FROM grow_private.ai_advice_jobs WHERE `+scope+` AND $4='' AND requested_by=$5
+ ) advice`, args, nil
+	case section == "notifications":
+		args = append(args, subject)
+		return `SELECT id,title,summary,state,detail,stamp FROM (
+ SELECT event_id::text id,kind title,'Event ID: '||event_id::text||' | Source: '||source_id::text||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text||' | Attempts: '||attempts::text summary,state,
+ 'Requested by: '||requested_by||' | Provider acceptance is not delivery' detail,`+utc("created_at")+` stamp
+ FROM grow_private.integration_outbox WHERE `+scope+`
+ UNION ALL
+ SELECT 'opt:'||facility_id::text||':'||zone_id::text,'My notification preference','Facility: '||facility_id::text||' | Zone: '||zone_id::text,CASE WHEN enabled THEN 'OPTED_IN' ELSE 'OPTED_OUT' END,'Local opt-in only; no live provider delivery implied',`+utc("updated_at")+`
+ FROM grow_private.integration_opt_ins WHERE `+scope+` AND actor_subject=$4
+ ) notifications`, args, nil
 	}
 	query, err := sectionQuery(section)
 	if err != nil {

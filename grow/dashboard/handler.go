@@ -14,9 +14,9 @@ type Session struct {
 	Sections  []string
 	Actions   []string
 	ExpiresAt time.Time
-	Role string
+	Role       string
 	FacilityID string
-	ZoneID string
+	ZoneID     string
 }
 
 type Measurement struct {
@@ -26,12 +26,12 @@ type Measurement struct {
 }
 
 type Item struct {
-	ID       string `json:"id"`
-	Title    string `json:"title"`
-	Summary  string `json:"summary"`
-	State    string `json:"state,omitempty"`
-	TenantID string `json:"tenantId"`
-	Detail   string `json:"detail,omitempty"`
+	ID          string       `json:"id"`
+	Title       string       `json:"title"`
+	Summary     string       `json:"summary"`
+	State       string       `json:"state,omitempty"`
+	TenantID    string       `json:"tenantId"`
+	Detail      string       `json:"detail,omitempty"`
 	Measurement *Measurement `json:"measurement,omitempty"`
 }
 

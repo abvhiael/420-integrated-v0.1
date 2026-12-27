@@ -1,5 +1,8 @@
 const SECTIONS=Object.freeze(["overview","facilities","plants","genetics","lineage","plant_history","environment","equipment","cultivation","harvests","inventory","advice","notifications","administration"]);
 const MAX=500;
+const PAGE_SIZE=50;
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ROLES=["OWNER","MANAGER","TECHNICIAN","REVIEWER","MAINTAINER"];
 const ACTION_FIELDS=Object.freeze({
  "facilities.create":["kind","label","parentId","facilityId"],"facilities.rename":["kind","id","label","revision","facilityId"],
  "administration.rename_tenant":["label","revision"],"administration.invite":["subjectId","role","facilityId","zoneId"],
@@ -15,7 +18,9 @@ const ACTION_FIELDS=Object.freeze({
  "inventory.adjust":["facilityId","zoneId","sourceId","kind","amount","reason","parentId"],
  "inventory.transfer":["facilityId","zoneId","sourceId","destinationFacilityId","destinationZoneId","destinationId","amount","reason"],
  "inventory.export":["facilityId","zoneId","sourceId","jurisdiction"],
- "advice.review":["facilityId","zoneId","sourceId","state","reason"]
+ "advice.review":["facilityId","zoneId","sourceId","state","reason"],
+ "advice.consent":["facilityId","zoneId"],"advice.withdraw":["facilityId","zoneId","sourceId"],"advice.submit":["facilityId","zoneId","kind","sourceId","parentId"],
+ "notifications.opt_in":["facilityId","zoneId"],"notifications.opt_out":["facilityId","zoneId"],"notifications.queue":["facilityId","zoneId","kind","sourceId"]
 });
 const SELECT_VALUES=Object.freeze({
  "facilities.create.kind":["FACILITY","ROOM","ZONE"],"facilities.rename.kind":["FACILITY","ROOM","ZONE"],
@@ -30,7 +35,8 @@ const SELECT_VALUES=Object.freeze({
  "inventory.create.unit":["each","g","kg","L","mL"],
  "inventory.adjust.kind":["RECEIVE","ADJUST_IN","ISSUE","CONSUME","ADJUST_OUT"],
  "inventory.export.jurisdiction":["GENERIC","CA-SK","CA-AB","CA-NS","CA-ON"],
- "advice.review.state":["ACCEPTED_FOR_REVIEW","REJECTED"]
+ "advice.review.state":["ACCEPTED_FOR_REVIEW","REJECTED"],
+ "advice.submit.kind":["PLANT","OBSERVATION"],"notifications.queue.kind":["HARVEST_RECORDED","EQUIPMENT_ALERT","AI_REVIEW_READY"]
 });
 
 export function endpoint(config,pageOrigin){
@@ -51,19 +57,49 @@ export function validateSession(session){
  !session.expiresAt||!Number.isFinite(Date.parse(session.expiresAt))||Date.parse(session.expiresAt)<=Date.now()||
  typeof session.csrf!=="string"||!/^[a-f0-9]{64}$/.test(session.csrf)||
  !Array.isArray(session.actions)||!session.actions.every(v=>typeof v==="string"&&Object.hasOwn(ACTION_FIELDS,v)&&session.sections.includes(v.split(".")[0]))||
- new Set(session.actions).size!==session.actions.length)throw Error("Session unavailable");
- return Object.freeze({tenantId:session.tenantId,subjectId:session.subjectId,sections:[...session.sections],actions:[...session.actions],csrf:session.csrf,expiresAt:session.expiresAt});
+ new Set(session.actions).size!==session.actions.length||
+ (session.role!==undefined&&session.role!==""&&!ROLES.includes(session.role))||
+ (session.facilityId!==undefined&&session.facilityId!==""&&!UUID.test(session.facilityId))||
+ (session.zoneId!==undefined&&session.zoneId!==""&&(!UUID.test(session.zoneId)||!UUID.test(session.facilityId))))throw Error("Session unavailable");
+ return Object.freeze({tenantId:session.tenantId,subjectId:session.subjectId,sections:[...session.sections],actions:[...session.actions],csrf:session.csrf,expiresAt:session.expiresAt,role:session.role||"",facilityId:session.facilityId||"",zoneId:session.zoneId||""});
 }
 export function validatePage(payload,section,session){
  if(!session?.sections.includes(section)||!payload||payload.version!=="grow-private-v1"||
  payload.tenantId!==session.tenantId||payload.section!==section||
  !Array.isArray(payload.items)||payload.items.length>MAX||
  !payload.items.every(x=>x&&typeof x.id==="string"&&x.id&&typeof x.title==="string"&&x.title.length<=160&&
- typeof x.summary==="string"&&x.summary.length<=1000&&x.tenantId===session.tenantId&&
+ typeof x.summary==="string"&&x.summary.length<=3500&&x.tenantId===session.tenantId&&
  (x.state===undefined||typeof x.state==="string"&&x.state.length<=60)&&
- (x.detail===undefined||typeof x.detail==="string"&&x.detail.length<=2000)))throw Error("Private response rejected");
+ (x.detail===undefined||typeof x.detail==="string"&&x.detail.length<=8000)&&
+ (x.measurement===undefined||x.measurement&&Number.isFinite(x.measurement.value)&&typeof x.measurement.unit==="string"&&x.measurement.unit.length<=20&&Number.isFinite(Date.parse(x.measurement.at)))))throw Error("Private response rejected");
  if(new Set(payload.items.map(x=>x.id)).size!==payload.items.length)throw Error("Duplicate private records");
- return payload.items.map(x=>({id:x.id,title:x.title,summary:x.summary,state:x.state||"",detail:x.detail||""}));
+ return payload.items.map(x=>({id:x.id,title:x.title,summary:x.summary,state:x.state||"",detail:x.detail||"",measurement:x.measurement||null}));
+}
+export function validatePaged(payload,section,session){
+ const items=validatePage(payload,section,session);
+ const page=payload.page;
+ if(!page||!Number.isInteger(page.size)||page.size<1||page.size>100||items.length>page.size||
+    !["list","history","trace","monitor","analytics","production","calendar"].includes(page.mode)||
+    typeof page.next!=="string"||page.next.length>2048||page.next&&!/^[A-Za-z0-9_-]+$/.test(page.next)||
+    page.next&&items.length!==page.size)throw Error("Private page metadata rejected");
+ return {items,page};
+}
+function queryKeys(section){
+ const keys=["pageSize","after","search","state"];
+ if(!["administration","genetics"].includes(section))keys.push("facilityId","zoneId");
+ if(["cultivation","environment","harvests"].includes(section))keys.push("kind","from","to");
+ if(["lineage","plant_history"].includes(section))keys.push("plantId");
+ if(section==="inventory")keys.push("lotId");
+ if(section==="equipment")keys.push("deviceId");
+ if(section==="advice")keys.push("recommendationId");
+ return keys;
+}
+export function privatePageQuery(section,query="",after=""){
+ const params=new URLSearchParams(query);
+ params.delete("after");params.set("pageSize",String(PAGE_SIZE));
+ if(after)params.set("after",after);
+ if([...params].some(([key])=>!queryKeys(section).includes(key))||[...params.keys()].some(key=>params.getAll(key).length!==1))throw Error("Private query denied");
+ return "?"+params.toString();
 }
 export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
  const origin=endpoint(config,pageOrigin);
@@ -71,7 +107,9 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
  const request=async path=>{
   const r=await fetcher(origin+path,{method:"GET",credentials:"same-origin",mode:"same-origin",redirect:"error",cache:"no-store",
    headers:{Accept:"application/json"},signal:AbortSignal.timeout(10000)});
-  if(!r.ok||!r.headers.get("content-type")?.toLowerCase().startsWith("application/json"))throw Error("Private API unavailable");
+  if(!r.ok||!r.headers.get("content-type")?.toLowerCase().startsWith("application/json")){
+   const err=Error("Private API unavailable");err.status=r.status;throw err;
+  }
   const text=await r.text();
   if(text.length>1048576)throw Error("Private response too large");
   return JSON.parse(text);
@@ -117,7 +155,7 @@ export async function fetchPrivate(config,pageOrigin,fetcher=fetch){
   const prefix="/v1/private/dashboard/";
   if(typeof path!=="string"||!path.startsWith(prefix))throw Error("Private read denied");
   const url=new URL(path,origin),section=url.pathname.slice(prefix.length);
-  if(url.origin!==origin||url.pathname!==path.split("?")[0]||path.includes("#")||!session.sections.includes(section)||url.search&&!["cultivation","lineage","plant_history","environment","equipment","harvests","inventory"].includes(section))throw Error("Private read denied");
+  if(url.origin!==origin||url.pathname!==path.split("?")[0]||path.includes("#")||!session.sections.includes(section)||[...url.searchParams].some(([key])=>!queryKeys(section).includes(key))||[...url.searchParams.keys()].some(key=>url.searchParams.getAll(key).length!==1))throw Error("Private read denied");
   return request(path);
  };
  return {session,request:read,post,logout};
@@ -129,10 +167,10 @@ export function boot(doc=globalThis.document,win=globalThis.window){
  refresh=doc.getElementById("workspace-refresh"),logoutButton=doc.getElementById("workspace-logout"),
  loginButton=doc.getElementById("workspace-login"),accountLogin=doc.getElementById("workspace-account-login");
  if(!root||!status||!nav||!heading||!refresh)return;
- let api=null,selected="",generation=0,signingOut=false,expiryTimer,selectedQuery="";
+ let api=null,selected="",generation=0,signingOut=false,expiryTimer,selectedQuery="",selectedAfter="",previousPages=[];
  const report=text=>{status.textContent=text;};
  function lock(text){
-  generation++;clearTimeout(expiryTimer);api=null;selected="";if(logoutButton)logoutButton.hidden=true;if(loginButton)loginButton.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);if(accountLogin)accountLogin.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);nav.replaceChildren();root.replaceChildren();heading.textContent="Private workspace";refresh.disabled=true;report(text);
+  generation++;clearTimeout(expiryTimer);api=null;selected="";selectedQuery="";selectedAfter="";previousPages=[];root.removeAttribute("aria-busy");if(logoutButton)logoutButton.hidden=true;if(loginButton)loginButton.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);if(accountLogin)accountLogin.hidden=!endpoint(win.GROW420_PRIVATE_CONFIG,win.location.origin);nav.replaceChildren();root.replaceChildren();heading.textContent="Private workspace";refresh.disabled=true;report(text);
  }
 
  function forms(section){
@@ -141,6 +179,9 @@ export function boot(doc=globalThis.document,win=globalThis.window){
   if(!allowed.length)return;
   const group=doc.createElement("section");group.className="workspace-forms";
   const title=doc.createElement("h3");title.textContent="Authorized workflows";group.append(title);
+  if(section==="advice"||section==="notifications"){
+   const help=doc.createElement("p");help.textContent=section==="advice"?"Grant explicit consent for a scoped plant or observation reference. Submit a local request with that consent ID; withdrawal cancels queued jobs. No live AI provider or media upload is configured by this action. Review suggestions as advice only.":"Choose opt-in or opt-out for your own facility/zone. Queue only an existing authorized harvest, equipment or AI review reference. Accepted outbox state is not proof of delivery.";group.append(help);
+  }
   if(section==="harvests"||section==="inventory"){
    const help=doc.createElement("p");help.textContent=section==="harvests"?"Record observed dry weight from a harvested plant; an origin inventory lot is created atomically. Plans and forecasts are estimates, never stock. Reports are internal and unverified.":"Use exact lot and scope IDs. Harvest stock cannot be manually created or mixed with other origins. A positive harvest correction requires the original adjustment-out event ID (parent ID). Paired transfers are for compatible non-harvest lots.";group.append(help);
   }
@@ -160,7 +201,8 @@ export function boot(doc=globalThis.document,win=globalThis.window){
    for(const field of fields){
     const id="grow-"+action.replace(".","-")+"-"+field;
     const wrapper=doc.createElement("label");wrapper.textContent=field.replace(/([A-Z])/g," $1");
-    let input;const values=SELECT_VALUES[action+"."+field];
+    let input;let values=SELECT_VALUES[action+"."+field];
+    if(section==="facilities"&&field==="kind"&&api.session.facilityId){values=api.session.zoneId?["ZONE"]:action==="facilities.create"?["ROOM","ZONE"]:values;}
     if(values){
      input=doc.createElement("select");
      const placeholder=doc.createElement("option");placeholder.value="";placeholder.textContent="Select…";input.append(placeholder);
@@ -175,8 +217,15 @@ export function boot(doc=globalThis.document,win=globalThis.window){
      input.maxLength=field==="reason"?1000:field==="subjectId"?180:160;
     }
     input.id=id;input.name=field;
-    input.required=!(field==="reason"&&action!=="environment.register"&&section!=="inventory"||field==="parentId"&&section==="inventory"||field==="sourceId"&&action==="environment.register"||field==="cultivarId"||field==="occurredAt"||field==="parentId"&&section==="facilities"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
+    const bound=field==="facilityId"||field==="destinationFacilityId"?api.session.facilityId:field==="zoneId"||field==="destinationZoneId"?api.session.zoneId:"";
+    if(bound){input.value=bound;input.readOnly=true;}
+    input.required=!(field==="reason"&&action!=="environment.register"&&section!=="inventory"&&section!=="advice"||field==="parentId"&&section==="inventory"||field==="sourceId"&&action==="environment.register"||field==="cultivarId"||field==="occurredAt"||field==="parentId"&&section==="facilities"||field==="facilityId"&&(section==="facilities"||section==="administration")||field==="zoneId"&&section==="administration");
     wrapper.append(input);form.append(wrapper);
+   }
+   if(section==="facilities"){
+    const kind=form.elements.namedItem("kind"),parent=form.elements.namedItem("parentId"),facility=form.elements.namedItem("facilityId");
+    const adjust=()=>{if(parent)parent.required=kind.value==="ROOM"||kind.value==="ZONE";if(facility)facility.required=kind.value==="ZONE";if(parent&&kind.value==="ROOM"&&api.session.facilityId){parent.value=api.session.facilityId;parent.readOnly=true;}else if(parent)parent.readOnly=false;};
+    kind.addEventListener("change",adjust);adjust();
    }
    const button=doc.createElement("button");button.type="submit";
    button.textContent=action.endsWith(".export")?"Generate internal CSV":"Submit "+action.split(".")[1];
@@ -185,13 +234,15 @@ export function boot(doc=globalThis.document,win=globalThis.window){
     event.preventDefault();
     if(action==="administration.revoke"&&!win.confirm("Permanently revoke this membership? This cannot be reversed."))return;
     if(action==="environment.revoke"&&!win.confirm("Permanently revoke this sensor registration? This cannot be reversed."))return;
+    if(action==="advice.consent"&&!win.confirm("Grant consent for minimal cultivation-advice data in this zone?"))return;
+    if(action==="advice.withdraw"&&!win.confirm("Withdraw consent and revoke pending advice requests?"))return;
     button.disabled=true;
+    try{
     const data={operation:action.split(".")[1],requestId:win.crypto?.randomUUID?.()};
     for(const field of fields){
      const value=form.elements.namedItem(field)?.value??"";
      if(value!=="")data[field]=["amount","revision","intervalSeconds"].includes(field)?Number(value):["occurredAt","calibratedAt","calibrationDueAt","from","to"].includes(field)?new Date(value).toISOString():value;
     }
-    try{
      if(!data.requestId)throw Error("Secure request identifier unavailable");
      const instance=api, current=generation;
      if(!instance)throw Error("Session unavailable");
@@ -204,7 +255,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
       URL.revokeObjectURL(href);
      }
      report("Action accepted. Reloading authorized records…");
-     await display(section,selectedQuery);
+     await navigate(section,selectedQuery);
     }catch{report("Action denied or unavailable. No mutation was confirmed.");}
     finally{button.disabled=false;}
    });
@@ -214,12 +265,12 @@ export function boot(doc=globalThis.document,win=globalThis.window){
  }
 
  function historyFilter(section,query){
-  if(!["cultivation","lineage","plant_history","environment","equipment","harvests","inventory"].includes(section))return;
+  if(!["cultivation","lineage","plant_history","environment","equipment","harvests","inventory","advice"].includes(section))return;
   const group=doc.createElement("section");group.className="workspace-forms";
   const form=doc.createElement("form");form.className="workspace-action";
-  const title=doc.createElement("h3");title.textContent=["cultivation","environment"].includes(section)?"Filter recorded history":section==="equipment"?"Observe equipment by device ID":section==="harvests"?"Harvest analytics, production or calendar":section==="inventory"?"Trace inventory lot":"Filter by plant ID";form.append(title);
+  const title=doc.createElement("h3");title.textContent=["cultivation","environment"].includes(section)?"Filter recorded history":section==="equipment"?"Observe equipment by device ID":section==="harvests"?"Harvest analytics, production or calendar":section==="inventory"?"Trace inventory lot":section==="advice"?"Find recommendation by ID":"Filter by plant ID";form.append(title);
   const prior=new URLSearchParams(query);
-  const fields=["cultivation","environment","harvests"].includes(section)?["facilityId","zoneId","kind","from","to"]:section==="equipment"?["deviceId"]:section==="inventory"?["facilityId","zoneId","lotId"]:["plantId"];
+  const fields=["cultivation","environment","harvests"].includes(section)?["facilityId","zoneId","kind","from","to"]:section==="equipment"?["deviceId"]:section==="inventory"?["facilityId","zoneId","lotId"]:section==="advice"?["recommendationId"]:["plantId"];
   for(const field of fields){
    const label=doc.createElement("label");label.textContent=field.replace(/([A-Z])/g," $1");
    let input;
@@ -228,6 +279,7 @@ export function boot(doc=globalThis.document,win=globalThis.window){
     for(const value of section==="environment"?["temperature","humidity","light","ph","conductivity","water_level"]:section==="harvests"?["analytics","production","calendar"]:["NUTRIENT","IRRIGATION","ENVIRONMENT"]){const option=doc.createElement("option");option.value=value;option.textContent=value;input.append(option);}
    }else{input=doc.createElement("input");input.type=field==="from"||field==="to"?"datetime-local":"text";}
    input.name=field;input.required=true;
+   const bound=field==="facilityId"?api.session.facilityId:field==="zoneId"?api.session.zoneId:"";if(bound){input.value=bound;input.readOnly=true;}
    if(prior.has(field)){
     if(input.type==="datetime-local"){const date=new Date(prior.get(field));if(Number.isFinite(date.getTime()))input.value=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);}
     else input.value=prior.get(field);
@@ -235,39 +287,112 @@ export function boot(doc=globalThis.document,win=globalThis.window){
    label.append(input);form.append(label);
   }
   const apply=doc.createElement("button");apply.type="submit";apply.textContent="Apply filter";form.append(apply);
-  const clear=doc.createElement("button");clear.type="button";clear.textContent="Clear filter";clear.addEventListener("click",()=>display(section));form.append(clear);
+  const clear=doc.createElement("button");clear.type="button";clear.textContent="Clear filter";clear.addEventListener("click",()=>navigate(section));form.append(clear);
   form.addEventListener("submit",event=>{
    event.preventDefault();const params=new URLSearchParams();
    try{for(const field of fields){let value=form.elements.namedItem(field).value;if(field==="from"||field==="to")value=new Date(value).toISOString();params.set(field,value);}
-    void display(section,"?"+params.toString());
+    void navigate(section,"?"+params.toString());
    }catch{report("Invalid history date or scope.");}
   });
   group.append(form);root.append(group);
  }
- async function display(section,query=""){
-  const current=++generation;selected=section;selectedQuery=query;
-  root.replaceChildren();heading.textContent=section[0].toUpperCase()+section.slice(1);report("Loading authorized records…");
+ function navigate(section,query=""){
+  previousPages=[];return display(section,query,"");
+ }
+ function searchForm(section,query,mode){
+  if(["analytics","monitor"].includes(mode))return;
+  const prior=new URLSearchParams(query),form=doc.createElement("form");form.className="workspace-search";
+  const title=doc.createElement("h3");title.textContent="Search and filter records";form.append(title);
+  const fields=["search","state"];
+  if(!["administration","genetics"].includes(section)&&!["history","trace","calendar","production"].includes(mode))fields.push("facilityId","zoneId");
+  for(const field of fields){
+   const label=doc.createElement("label");label.textContent=field==="search"?"Search ID, name or record text":field==="state"?"Exact status or type":field==="facilityId"?"Facility ID":"Zone ID";
+   const input=doc.createElement("input");input.name=field;input.type=field==="search"?"search":"text";input.maxLength=field==="search"?120:field==="state"?60:36;
+   const bound=field==="facilityId"?api.session.facilityId:field==="zoneId"?api.session.zoneId:"";
+   input.value=bound||prior.get(field)||"";if(bound)input.readOnly=true;
+   label.append(input);form.append(label);
+  }
+  const apply=doc.createElement("button");apply.type="submit";apply.textContent="Search records";form.append(apply);
+  const clear=doc.createElement("button");clear.type="button";clear.textContent="Clear search";clear.addEventListener("click",()=>{for(const field of fields)prior.delete(field);void navigate(section,"?"+prior.toString());});form.append(clear);
+  form.addEventListener("submit",event=>{event.preventDefault();for(const field of fields){const v=form.elements.namedItem(field).value.trim();if(v)prior.set(field,v);else prior.delete(field);}void navigate(section,"?"+prior.toString());});
+  root.append(form);
+ }
+ function pagination(section,query,page){
+  const controls=doc.createElement("nav");controls.className="workspace-pagination";controls.setAttribute("aria-label","Record page navigation");
+  const prev=doc.createElement("button");prev.type="button";prev.textContent="Previous page";prev.disabled=previousPages.length===0;
+  prev.addEventListener("click",()=>{const token=previousPages.pop()??"";void display(section,query,token,true);});
+  const count=doc.createElement("span");count.textContent="Page "+(previousPages.length+1);
+  const next=doc.createElement("button");next.type="button";next.textContent="Next page";next.disabled=!page.next;
+  next.addEventListener("click",()=>{previousPages.push(selectedAfter);void display(section,query,page.next,true);});
+  controls.append(prev,count,next);root.append(controls);
+ }
+ function chart(records,page){
+  const points=records.filter(r=>r.measurement).map(r=>r.measurement);
+  if(!points.length||points.some(p=>p.unit!==points[0].unit))return;
+  const figure=doc.createElement("figure");figure.className="workspace-chart";
+  const caption=doc.createElement("figcaption");caption.textContent="Environmental observations on this page ("+points[0].unit+", UTC)"+(page.next?" — more readings available on the next page":"");
+  const ns="http://www.w3.org/2000/svg",svg=doc.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 640 180");svg.setAttribute("role","img");svg.setAttribute("aria-label","Page-only observation trend, from "+points[0].at+" to "+points.at(-1).at+". Individual readings listed below.");
+  const low=Math.min(...points.map(p=>p.value)),high=Math.max(...points.map(p=>p.value));const start=Date.parse(points[0].at),end=Date.parse(points.at(-1).at);
+  const path=doc.createElementNS(ns,"polyline");path.setAttribute("points",points.map(p=>(20+600*(Date.parse(p.at)-start)/(end-start||1))+","+(160-140*(p.value-low)/(high-low||1))).join(" "));path.setAttribute("fill","none");path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","3");svg.append(path);
+  const stats=doc.createElement("p");stats.textContent="Page minimum "+low+" "+points[0].unit+"; maximum "+high+" "+points[0].unit+"; "+points.length+" readings.";
+  figure.append(caption,svg,stats);root.append(figure);
+ }
+ function recordActions(card,section,record){
+  const row=doc.createElement("div");row.className="workspace-record-actions";
+  const id=doc.createElement("code");id.textContent=record.id;row.append(id);
+  const add=(label,fn)=>{const b=doc.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",fn);row.append(b);};
+  const facility=(record.summary+" "+record.detail).match(/Facility: ([0-9a-f-]{36})/i)?.[1]||api.session.facilityId;
+  const zone=(record.summary+" "+record.detail).match(/Zone: ([0-9a-f-]{36})/i)?.[1]||api.session.zoneId;
+  const plant=(record.summary+" "+record.detail).match(/Plant: ([0-9a-f-]{36})/i)?.[1];
+  const lot=(record.summary+" "+record.detail).match(/Lot: ([0-9a-f-]{36})/i)?.[1];
+  const jump=(target,params)=>{if(api.session.sections.includes(target))void navigate(target,"?"+new URLSearchParams(params).toString());};
+  if(section==="plants"&&UUID.test(record.id)){
+   if(api.session.sections.includes("plant_history"))add("Plant history",()=>jump("plant_history",{plantId:record.id}));
+   if(api.session.sections.includes("lineage"))add("Plant lineage",()=>jump("lineage",{plantId:record.id}));
+  }
+  if(section==="harvests"&&UUID.test(plant||"")&&api.session.sections.includes("plant_history"))add("Plant history",()=>jump("plant_history",{plantId:plant}));
+  if((section==="harvests"||section==="inventory")&&UUID.test(facility||"")&&UUID.test(zone||"")&&UUID.test(lot||"")&&api.session.sections.includes("inventory"))add("Trace lot",()=>jump("inventory",{facilityId:facility,zoneId:zone,lotId:lot}));
+  if(section==="equipment"&&UUID.test(record.id))add("Observe device",()=>jump("equipment",{deviceId:record.id}));
+  if(win.navigator?.clipboard?.writeText)add("Copy record ID",async()=>{try{await win.navigator.clipboard.writeText(record.id);report("Record ID copied.");}catch{report("Copy unavailable; select the displayed ID.");}});
+  card.append(row);
+ }
+ async function display(section,query="",after="",moveFocus=false){
+  const current=++generation;selected=section;selectedQuery=query;selectedAfter=after;
+  root.replaceChildren();root.setAttribute("aria-busy","true");heading.textContent=section.replaceAll("_"," ");report("Loading authorized records…");
+  for(const button of nav.querySelectorAll("button"))button.setAttribute("aria-current",button.textContent===section?"page":"false");
   try{
    if(!api||!api.session.sections.includes(section))throw Error("Section not authorized");
    const instance=api;
-   const records=validatePage(await instance.request("/v1/private/dashboard/"+encodeURIComponent(section)+query),section,instance.session);
+   const payload=await instance.request("/v1/private/dashboard/"+encodeURIComponent(section)+privatePageQuery(section,query,after));
+   const {items:records,page}=validatePaged(payload,section,instance.session);
    if(current!==generation)return;
-   historyFilter(section,query);
-   if(!records.length){report("No records available for this section.");forms(section);return;}
+   root.removeAttribute("aria-busy");
+   searchForm(section,query,page.mode);historyFilter(section,query);chart(records,page);
+   if(!records.length){const empty=doc.createElement("p");empty.className="workspace-empty";empty.textContent="No authorized records match this page and filter.";root.append(empty);}
    for(const record of records){
     const card=doc.createElement("article");card.className="workspace-card";
     const h=doc.createElement("h3");h.textContent=record.title;
-    const p=doc.createElement("p");p.textContent=record.summary;
-    card.append(h,p);
+    const p=doc.createElement("p");p.textContent=record.summary;card.append(h,p);
     if(record.detail){const detail=doc.createElement("p");detail.textContent=record.detail;card.append(detail);}
     if(record.state){const small=doc.createElement("small");small.textContent=record.state;card.append(small);}
-    root.append(card);
+    recordActions(card,section,record);root.append(card);
    }
+   if(!["analytics","monitor"].includes(page.mode))pagination(section,query,page);
    forms(section);
-   report(records.length+" authorized records. No autonomous equipment commands are available.");
-  }catch{
+   report(records.length+" authorized records on this page."+(page.next?" More records are available.":" End of results."));
+   if(moveFocus)root.focus();
+  }catch(err){
    if(current!==generation)return;
-   lock("Private data unavailable or session expired. Sign in again through the authorized cultivation service.");
+   root.removeAttribute("aria-busy");
+   if(err.status===401){lock("Private session expired. Sign in again.");return;}
+   // Do not retain stale records after a denied read. A 400/503/network error
+   // is recoverable without asking the user to authenticate again.
+   if(err.status===403){void connect();return;}
+   root.replaceChildren();
+   const message=doc.createElement("p");message.className="workspace-empty";message.setAttribute("role","alert");message.textContent=err.status===400?"The filter is invalid. Clear or correct the selected filters.":"Private records could not be loaded. No stale data is displayed.";
+   const retry=doc.createElement("button");retry.type="button";retry.textContent="Retry this page";retry.addEventListener("click",()=>display(section,query,after,true));
+   const clear=doc.createElement("button");clear.type="button";clear.textContent="Clear filters";clear.addEventListener("click",()=>navigate(section));
+   root.append(message,retry,clear);report("Unable to load authorized records.");
   }
  }
  async function connect(){
@@ -282,14 +407,14 @@ export function boot(doc=globalThis.document,win=globalThis.window){
    if(logoutButton)logoutButton.hidden=false;if(loginButton)loginButton.hidden=true;if(accountLogin)accountLogin.hidden=true;nav.replaceChildren();
    for(const section of api.session.sections){
     const button=doc.createElement("button");button.type="button";button.textContent=section;
-    button.addEventListener("click",()=>display(section));nav.append(button);
+    button.addEventListener("click",()=>navigate(section));nav.append(button);
    }
    refresh.disabled=false;
-   if(api.session.sections.length)await display(api.session.sections[0]);
+   if(api.session.sections.length)await navigate(api.session.sections[0]);
    else report("Your account has no authorized dashboard sections.");
   }catch{if(current===generation)lock("Private workspace unavailable. No public directory identity grants access to cultivation data.");}
  }
- refresh.addEventListener("click",()=>selected?display(selected,selectedQuery):connect());
+ refresh.addEventListener("click",()=>selected?display(selected,selectedQuery,selectedAfter):connect());
  if(loginButton)loginButton.addEventListener("click",async()=>{
   loginButton.disabled=true;
   try{

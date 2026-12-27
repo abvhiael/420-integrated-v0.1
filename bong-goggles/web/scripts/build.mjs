@@ -181,6 +181,13 @@ await publishPotopolyArt(root,out);
 await publishCanastaArt(root,out);
 await mkdir(dirname(resolve(out,caPrintPath)),{recursive:true});
 await writeFile(resolve(out,caPrintPath),'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Classic Canasta printable rules</title><body>'+canastaRulesHTML()+'</body></html>');
+// CA-09: real wallet-free production route; preserve restricted preview for qualification.
+for(const dir of ['games/canasta/play','games/canasta/online'])await mkdir(resolve(out,dir),{recursive:true});
+await cp(resolve(root,'core/canasta-table.html'),resolve(out,'games/canasta/play/index.html'));
+await cp(resolve(root,'scripts/canasta-online-locked.html'),resolve(out,'games/canasta/online/index.html'));
+if(process.env.CF_PAGES==='1'&&process.env.CF_PAGES_BRANCH==='main'||runtimeConfig.environment==='production'){
+ await cp(resolve(root,'scripts/canasta-online-locked.html'),resolve(out,'core/canasta-online.html'));
+}
 // PT-02: public, wallet-free, presentation-only shell; no play or room route.
 for(const dir of ['games/potopoly','games/potopoly/table']){
  await mkdir(resolve(out,dir),{recursive:true});

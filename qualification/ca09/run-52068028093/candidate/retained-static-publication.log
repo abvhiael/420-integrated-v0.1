@@ -1,0 +1,10 @@
+BC-4.4.2 verified artwork: 71 14512134
+DM-2 Dominoes exact artwork budget: 2124771 / 2124771
+CK-1.1 verified optimized artwork: 62 1362084
+CA-02 bounded engine publication: {"bytes":19012,"limit":32768,"identity":true}
+CA-03 bounded tabletop publication: {"bytes":57269,"limit":81920,"files":4,"identity":true}
+CA-04 bounded AI publication: {"bytes":15784,"limit":36864,"files":2,"identity":true}
+CA-05 bounded multiplayer publication: {"bytes":23778,"limit":40960,"files":3,"identity":true}
+CA-07 bounded accessibility module: {"bytes":3515,"limit":8192,"identity":true}
+PT-01 published art: 181 104869902
+PT14 canonical classic worker bundle verified: 56095 bytes

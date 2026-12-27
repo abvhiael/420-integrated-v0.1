@@ -1,0 +1,8 @@
+{"Time":"2026-12-27T18:37:24.182498585Z","Action":"start","Package":"github.com/420integrated/420-integrated/grow/dashboard"}
+{"Time":"2026-12-27T18:37:24.198833464Z","Action":"run","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR14RealPostgresInjectionAndExport"}
+{"Time":"2026-12-27T18:37:24.198868206Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR14RealPostgresInjectionAndExport","Output":"=== RUN   TestR14RealPostgresInjectionAndExport\n"}
+{"Time":"2026-12-27T18:37:24.406691054Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR14RealPostgresInjectionAndExport","Output":"--- PASS: TestR14RealPostgresInjectionAndExport (0.21s)\n"}
+{"Time":"2026-12-27T18:37:24.40672861Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Test":"TestR14RealPostgresInjectionAndExport","Elapsed":0.21}
+{"Time":"2026-12-27T18:37:24.406752816Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"PASS\n"}
+{"Time":"2026-12-27T18:37:25.409496563Z","Action":"output","Package":"github.com/420integrated/420-integrated/grow/dashboard","Output":"ok  \tgithub.com/420integrated/420-integrated/grow/dashboard\t1.227s\n"}
+{"Time":"2026-12-27T18:37:25.409530704Z","Action":"pass","Package":"github.com/420integrated/420-integrated/grow/dashboard","Elapsed":1.227}

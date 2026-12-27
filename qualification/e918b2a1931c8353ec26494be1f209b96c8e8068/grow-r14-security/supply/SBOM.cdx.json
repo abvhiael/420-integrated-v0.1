@@ -1,0 +1,306 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "420Grow@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "420Grow",
+      "version": "e918b2a1931c8353ec26494be1f209b96c8e8068"
+    }
+  },
+  "components": [
+    {
+      "type": "framework",
+      "bom-ref": "go-toolchain@go1.26.12",
+      "name": "Go toolchain and standard library",
+      "version": "go1.26.12"
+    },
+    {
+      "type": "application",
+      "bom-ref": "grow-notification-worker@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "grow-notification-worker",
+      "version": "e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6f686722fa7d7c1790209b5ef77631e28100870f8c2f89d30fbf0d0ac93e4522"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "grow-private@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "grow-private",
+      "version": "e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2623b128447c63735f64804de2c1f3bc06071e442c270da1f394dd0a51764e7"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "grow-public@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "grow-public",
+      "version": "e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "35a74c04f98c0112616e54d146263b311e71949274200ce2266ba7cb7924c55d"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "grow-web@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "@420integrated/grow-web",
+      "version": "0.1.0",
+      "properties": [
+        {
+          "name": "build:node-version",
+          "value": "v22.22.0"
+        },
+        {
+          "name": "build:lock-sha256",
+          "value": "10b539604d2a05af1dd643bbcddc504f4775e3f1b1610782505c3099d46f4cb8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/lib/pq@v1.12.0",
+      "name": "github.com/lib/pq",
+      "version": "v1.12.0",
+      "purl": "pkg:golang/github.com/lib/pq@v1.12.0",
+      "properties": [
+        {
+          "name": "go:module-checksum",
+          "value": "h1:mC1zeiNamwKBecjHarAr26c/+d8V5w/u4J0I/yASbJo="
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/420id-client.mjs@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/420id-client.mjs",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "296c49bd7e8504710cf60cae472105aeed4311593ffa385a3a1bc9d5b5fc4aeb"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/_headers@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/_headers",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f2f113c61191e3d7c38d2a314ff6d2f4d5d39af61cdd4f045767e2d12d3fb22a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/app.js@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/app.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6ba93332cfab388dfa8633173d49260756f737491a04f7473fa11c71a3469ce9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/brand-logo.svg@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/brand-logo.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5c9e480c90a66e7d9942e98f53554932841f66a3c13fe8aa72ca70133e9046ed"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/favicon.svg@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/favicon.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "feb5cea234e335b176bb45ad51a37c20982434f62518f6342a30d731741118c6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/index.html@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/index.html",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a014596e51ff5058dff2d891ece181099ca16b28d95ec8ba9d337901459b6954"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/runtime-config.js@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/runtime-config.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7d414fd7b7d9237459c46a0a4c644548750804239a151f96a6cf95cb326fc77f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/styles.css@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/styles.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aba80994cbb40477ba73668a06b822ccdf3afaaaf3d0fca34852778ca05b285e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/workspace.css@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/workspace.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c339ae98535994560f6db8d2dbc4d3a5e9893ad36712fa086f6d78f1902e7f9e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/workspace.html@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/workspace.html",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c45f1174e455c8631c944ddc7f43534450fca555ae71a12bbe91492ec3c809c0"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "web/workspace.js@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "name": "web/workspace.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "24c741261c5905f08cfd1dc7db290eb44daa5e5b0a580df4ed9d0cc4cf4b47f5"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "420Grow@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": [
+        "grow-notification-worker@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "grow-private@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "grow-public@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "grow-web@e918b2a1931c8353ec26494be1f209b96c8e8068"
+      ]
+    },
+    {
+      "ref": "go-toolchain@go1.26.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "grow-notification-worker@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": [
+        "go-toolchain@go1.26.12",
+        "pkg:golang/github.com/lib/pq@v1.12.0"
+      ]
+    },
+    {
+      "ref": "grow-private@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": [
+        "go-toolchain@go1.26.12",
+        "pkg:golang/github.com/lib/pq@v1.12.0"
+      ]
+    },
+    {
+      "ref": "grow-public@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": [
+        "go-toolchain@go1.26.12"
+      ]
+    },
+    {
+      "ref": "grow-web@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": [
+        "web/420id-client.mjs@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "web/_headers@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "web/app.js@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "web/brand-logo.svg@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "web/favicon.svg@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "web/index.html@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "web/runtime-config.js@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "web/styles.css@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "web/workspace.css@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "web/workspace.html@e918b2a1931c8353ec26494be1f209b96c8e8068",
+        "web/workspace.js@e918b2a1931c8353ec26494be1f209b96c8e8068"
+      ]
+    },
+    {
+      "ref": "pkg:golang/github.com/lib/pq@v1.12.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/420id-client.mjs@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/_headers@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/app.js@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/brand-logo.svg@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/favicon.svg@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/index.html@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/runtime-config.js@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/styles.css@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/workspace.css@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/workspace.html@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    },
+    {
+      "ref": "web/workspace.js@e918b2a1931c8353ec26494be1f209b96c8e8068",
+      "dependsOn": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+	"Path": "github.com/420integrated/420-integrated",
+	"Main": true,
+	"Dir": "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1",
+	"GoMod": "/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/go.mod",
+	"GoVersion": "1.23"
+}
+{
+	"Path": "github.com/lib/pq",
+	"Version": "v1.12.0",
+	"Time": "2026-03-18T14:15:20Z",
+	"Dir": "/home/runner/go/pkg/mod/github.com/lib/pq@v1.12.0",
+	"GoMod": "/home/runner/go/pkg/mod/cache/download/github.com/lib/pq/@v/v1.12.0.mod",
+	"GoVersion": "1.21",
+	"Sum": "h1:mC1zeiNamwKBecjHarAr26c/+d8V5w/u4J0I/yASbJo=",
+	"GoModSum": "h1:/p+8NSbOcwzAEI7wiMXFlgydTwcgTr3OSKMsD2BitpA="
+}
+{
+	"Path": "github.com/supranational/blst",
+	"Version": "v0.3.16",
+	"Time": "2025-09-19T17:50:05Z",
+	"GoMod": "/home/runner/go/pkg/mod/cache/download/github.com/supranational/blst/@v/v0.3.16.mod",
+	"GoVersion": "1.11",
+	"Sum": "h1:bTDadT+3fK497EvLdWRQEjiGnUtzJ7jjIUMF0jqwYhE=",
+	"GoModSum": "h1:jZJtfjgudtNl4en1tzwPIV3KjUnQUvG3/j+w+fVonLw="
+}

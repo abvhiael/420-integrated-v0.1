@@ -1,0 +1,31 @@
+Fetching vulnerabilities from the database...
+
+Checking the code against the vulnerabilities...
+
+The package pattern matched the following 21 root packages:
+  github.com/420integrated/420-integrated/grow/security
+  github.com/420integrated/420-integrated/grow/assistance
+  github.com/420integrated/420-integrated/notifications/grownotice
+  github.com/420integrated/420-integrated/grow/integrations
+  github.com/420integrated/420-integrated/grow/cmd/notification-worker
+  github.com/420integrated/420-integrated/grow/cultivation
+  github.com/420integrated/420-integrated/grow/equipment
+  github.com/420integrated/420-integrated/grow/harvest
+  github.com/420integrated/420-integrated/grow/inventory
+  github.com/420integrated/420-integrated/grow/plants
+  github.com/420integrated/420-integrated/grow/telemetry
+  github.com/420integrated/420-integrated/grow/dashboard
+  github.com/420integrated/420-integrated/grow/storage
+  github.com/420integrated/420-integrated/grow/cmd/private-server
+  github.com/420integrated/420-integrated/grow/location
+  github.com/420integrated/420-integrated/grow/service
+  github.com/420integrated/420-integrated/grow/cmd/server
+  github.com/420integrated/420-integrated/grow/ecosystem
+  github.com/420integrated/420-integrated/grow/facility
+  github.com/420integrated/420-integrated/notifications/runtime
+  github.com/420integrated/420-integrated/notifications/cmd/notifications420
+Govulncheck scanned the following 2 modules and the go1.26.12 standard library:
+  github.com/420integrated/420-integrated
+  github.com/lib/pq@v1.12.0
+
+No vulnerabilities found.

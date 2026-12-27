@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "milestone": "GFX-01",
+  "pullRequest": 1861,
+  "head": "dec96bf07bc794d08bd48b38652ce7b4180db1c2",
+  "base": "f34de3d7c8857d25be45f27b281644ce3e21bf62",
+  "mergeable": true,
+  "mergeableState": "unstable",
+  "prRuns": [
+    {
+      "runId": 52160088298,
+      "name": "420Docs Qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "pushRuns": [
+    {
+      "runId": 52160037596,
+      "name": "Bong Goggles Web Verification",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "runId": 52160037731,
+      "name": "420Grow fast qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "runId": 52160037755,
+      "name": "420Grow V2 fast qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 161290744977,
+      "name": "grow-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290746237,
+      "name": "grow-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290746263,
+      "name": "grow-r05-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290746292,
+      "name": "grow-r07-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290746341,
+      "name": "grow-r06-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290747492,
+      "name": "grow-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290748357,
+      "name": "grow-r01-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290748641,
+      "name": "grow-r02-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290748941,
+      "name": "hsm-r16-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290749276,
+      "name": "hsm-r15-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290750137,
+      "name": "hsm-r14-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290750617,
+      "name": "hsm-r13-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290750732,
+      "name": "hsm-r12-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290751044,
+      "name": "hsm-r10-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290751046,
+      "name": "hsm-r11-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290751625,
+      "name": "qualify",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 161290752033,
+      "name": "hsm-r09-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290752666,
+      "name": "hsm-r03-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290752780,
+      "name": "hsm-r08-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290752858,
+      "name": "hsm-r04-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161290753442,
+      "name": "hsm-r07-scope",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "scope": "PR trigger restricted to repository documentation workflow; 20 unrelated scope jobs skipped. Main reconciliation push separately triggered unrelated Grow and BongGoggles checks; no cancellation action available. No claim of completed or strictly isolated push CI. Existing docs workflow includes historical validators.",
+  "status": "PR qualification pending; do not merge while required checks or eligibility are unresolved"
+}

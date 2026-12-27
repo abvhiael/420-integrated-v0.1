@@ -5,20 +5,19 @@ on:
     paths: ['.github/workflows/ca09-production.yml']
 permissions:
   contents: read
-concurrency:
-  group: bonggoggles-pages-production
-  cancel-in-progress: false
 jobs:
-  publish:
+  candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 35
     permissions:
-      contents: write
-      actions: read
+      contents: read
     env:
-      GH_TOKEN: ${{ github.token }}
       CA09_EVIDENCE: ${{ github.workspace }}/qualification/ca09-live
       CA09_DEPLOY_SHA: ${{ github.sha }}
+    outputs:
+      artifact_id: ${{ steps.package.outputs.artifact-id }}
+      digest: ${{ steps.package.outputs.artifact-digest }}
+      evidence_id: ${{ steps.evidence.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,36 +34,41 @@ jobs:
           printf '%s\n' "$GITHUB_RUN_ID" > "$d/RUN-ID"
           python3 - <<'PY' | tee "$d/scope.log"
           import json,subprocess,pathlib,os
-          base='53ce036a0aa3a72664c8ce8d5223f0a62936714e'
-          pins=json.loads('{".github/workflows/bong-goggles-web.yml":"a436da0ce5c65188c300df0a11038fb92b1ee88b","bong-goggles/web/core/canasta-release.js":"6c6909be6693d49681d88485ab0d86f21459858c","bong-goggles/web/core/classics-ui.js":"8476dd423322ec4015c94ae5f427104f75e29d6e","bong-goggles/web/core/classics.js":"9a3c79cf1652733044959fd7417fbcd6b8c012f9","bong-goggles/web/core/games-ui.js":"ed1bf034020f7ce5e6c28f438695d5d29d0c1836","bong-goggles/web/scripts/build.mjs":"477879cc798459ca9bab02326e4e14c8b4bbd4aa","bong-goggles/web/scripts/ca09-pages.mjs":"cee7a00a6a23ba7db93ecda2851fbbd11a332a0c","bong-goggles/web/scripts/canasta-online-locked.html":"912daa75395a988c9abab09ac54ef1cfe7e9fae6","bong-goggles/web/scripts/qualify-ca09-browser.mjs":"0fb80f90088674d570b50a0087ca6a456f56bbdf","bong-goggles/web/scripts/qualify-ca09-package.mjs":"8d6eedec4e961568c3643dd9fa21f87b752d296c","bong-goggles/web/scripts/qualify-web.mjs":"13462d6b40ced3d6be23291e68eea31940b66919","bong-goggles/web/test/canasta-foundation.test.js":"854a38a54cdec0f05d8c1acde3c043e87c63ffc0"}')
+          base='92242e9a22cade997bc52f8757ac6be33444beb8'
+          pins=json.loads('{".github/workflows/bong-goggles-web.yml":"334f1a21e3a966b931fa31dce7a8fceefed3ef8c","bong-goggles/web/core/canasta-release.js":"6c6909be6693d49681d88485ab0d86f21459858c","bong-goggles/web/core/classics-ui.js":"8476dd423322ec4015c94ae5f427104f75e29d6e","bong-goggles/web/core/classics.js":"9a3c79cf1652733044959fd7417fbcd6b8c012f9","bong-goggles/web/core/games-ui.js":"ed1bf034020f7ce5e6c28f438695d5d29d0c1836","bong-goggles/web/scripts/build.mjs":"477879cc798459ca9bab02326e4e14c8b4bbd4aa","bong-goggles/web/scripts/ca09-pages.mjs":"cee7a00a6a23ba7db93ecda2851fbbd11a332a0c","bong-goggles/web/scripts/canasta-online-locked.html":"912daa75395a988c9abab09ac54ef1cfe7e9fae6","bong-goggles/web/scripts/qualify-ca09-browser.mjs":"0fb80f90088674d570b50a0087ca6a456f56bbdf","bong-goggles/web/scripts/qualify-ca09-package.mjs":"8d6eedec4e961568c3643dd9fa21f87b752d296c","bong-goggles/web/scripts/qualify-web.mjs":"13462d6b40ced3d6be23291e68eea31940b66919","bong-goggles/web/test/canasta-foundation.test.js":"854a38a54cdec0f05d8c1acde3c043e87c63ffc0"}')
           def git(*a):return subprocess.check_output(['git',*a],text=True).strip()
           assert git('rev-parse','HEAD')==os.environ['GITHUB_SHA']
           prior='qualification/ca09/run-52049249097'
           old=json.loads(pathlib.Path(prior+'/SCOPE.json').read_text())
-          assert old['source']=='b95b1c31bf475b3a1ab2d73d331d1027031648a9' and old['pins']==pins
+          assert old['source']=='b95b1c31bf475b3a1ab2d73d331d1027031648a9'
+          wrapper='.github/workflows/bong-goggles-web.yml'
+          assert {k:v for k,v in old['pins'].items() if k!=wrapper}=={k:v for k,v in pins.items() if k!=wrapper}
+          assert "'implementation/ca-09-production'" in pathlib.Path(wrapper).read_text()
           assert git('rev-parse','HEAD:'+prior)==git('rev-parse','eefb9ea7d193e374e64707a3a98051ad216f2802:'+prior)
           corrective='qualification/ca09/run-52064321802'
           assert git('rev-parse','HEAD:'+corrective)==git('rev-parse','3be491a581dac857dc1998de66b81a9f62fc6e79:'+corrective)
+          third='qualification/ca09/run-52065897949'
+          assert git('rev-parse','HEAD:'+third)==git('rev-parse','12850683b55ea29be4e0a077ad4c6876f6f6dd94:'+third)
           actual=set(git('diff','--no-renames','--name-only',base,'HEAD').splitlines())
-          expected=set(pins)|{'.github/workflows/ca09-production.yml'}|{str(p) for root in [prior,corrective] for p in pathlib.Path(root).iterdir() if p.is_file()}
+          expected=set(pins)|{'.github/workflows/ca09-production.yml'}|{str(p) for root in [prior,corrective,third] for p in pathlib.Path(root).iterdir() if p.is_file()}
           assert actual==expected,(actual-expected,expected-actual)
           for p,h in pins.items():assert git('rev-parse','HEAD:'+p)==h,p
           ca=json.loads(pathlib.Path('qualification/ca08/INTEGRATION.json').read_text())
           assert ca['archiveChecksums']==119 and ca['originalRun']==52041230265 and ca['productionActivation'] is False
           retained=['packages/canasta','services/bong-goggles-account-social','bong-goggles/web/assets/games/canasta','bong-goggles/web/core/canasta-rules.js','bong-goggles/web/core/canasta-engine.js','bong-goggles/web/core/canasta-ai.js','bong-goggles/web/core/canasta-ai-authority.js','bong-goggles/web/core/canasta-table.js','bong-goggles/web/core/canasta-table.html','bong-goggles/web/core/canasta-local.js','bong-goggles/web/core/canasta-accessibility.js','bong-goggles/web/package-lock.json','qualification/ca08']
           for p in retained:assert git('rev-parse',base+':'+p)==git('rev-parse','HEAD:'+p),p
-          print('CA09 retained exact-source qualification: 12 unchanged implementation/verification pins; 13 unchanged dependencies; original archive preserved')
+          print('CA09 retained exact-source qualification: 11 unchanged implementation/verification pins; reconciled shared CI wrapper; 13 unchanged dependencies; all three prior archives preserved')
           pathlib.Path(os.environ['CA09_EVIDENCE'],'SCOPE.json').write_text(json.dumps({'baseline':base,'source':os.environ['GITHUB_SHA'],'pins':pins,'retained':retained,'productionMultiplayer':False},indent=2)+'\n')
           PY
-          git diff --check 53ce036a0aa3a72664c8ce8d5223f0a62936714e HEAD
-          git diff --name-only -z 53ce036a0aa3a72664c8ce8d5223f0a62936714e HEAD -- .github/workflows bong-goggles/web | sort -z | xargs -0 sha256sum > "$d/SOURCE-CHECKSUMS"
+          git diff --check 92242e9a22cade997bc52f8757ac6be33444beb8 HEAD -- .github/workflows bong-goggles/web
+          git diff --name-only -z 92242e9a22cade997bc52f8757ac6be33444beb8 HEAD -- .github/workflows bong-goggles/web | sort -z | xargs -0 sha256sum > "$d/SOURCE-CHECKSUMS"
           # Both prior archive trees were verified at their permanent readback.
           # Their exact Git identities above preserve that evidence without replay.
-          printf '%s\n' 'Retained original and corrective CA-09 archive identities; 8 and 11 member checksums previously verified.' > "$d/retained-source.log"
+          printf '%s\n' 'Retained all three CA-09 archive identities; original and corrective checksum readbacks preserved.' > "$d/retained-source.log"
           for f in bong-goggles/web/scripts/*ca09*.mjs bong-goggles/web/core/canasta-release.js bong-goggles/web/test/canasta-foundation.test.js; do node --check "$f"; done
           git fetch origin main
-          git diff --exit-code 53ce036a0aa3a72664c8ce8d5223f0a62936714e origin/main -- bong-goggles/web ':(exclude)bong-goggles/web/assets/games/a-buds-life/reference/**'
-      - name: Verify existing canonical Pages deployment and permanent publication manifest
+          git diff --name-only --exit-code 92242e9a22cade997bc52f8757ac6be33444beb8 origin/main -- bong-goggles/web ':(exclude)bong-goggles/web/assets/games/a-buds-life/reference/**'
+      - name: Verify current production configuration and retained shared package identity
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -72,63 +76,20 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/ca09-pages.mjs prepare
-          # The preceding run already independently verified all 19 archive members.
-          # Retain the exact archive tree; do not download or retest another game.
-          test "$(git rev-parse HEAD:qualification/ptux02/publication-52048706516)" = "$(git rev-parse d5ec50f2c2198ee3e0097ee08751a98529111dc5:qualification/ptux02/publication-52048706516)"
-          cat > "$RUNNER_TEMP/ca09-reconcile-pages.mjs" <<'JS'
-          import assert from 'node:assert/strict';
-          import {readFile,writeFile} from 'node:fs/promises';
-          import {createHash} from 'node:crypto';
-          import {execFileSync} from 'node:child_process';
-          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
-          const root=process.env.CA09_EVIDENCE, prior='../../qualification/ptux02/publication-52048706516';
-          const load=async p=>JSON.parse(await readFile(p,'utf8'));
-          const save=async(p,x)=>writeFile(p,JSON.stringify(x,null,2)+'\n');
-          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
-          const origin='https://bonggoggles.420integrated.org';
-          const {token,account}=cloudflareCredentials();
-          const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token,Accept:'application/json'},signal:AbortSignal.timeout(30000)});
-          const j=await r.json();assert.ok(r.ok&&j.success,'Pages metadata unavailable');
-          const project=j.result,c=project.canonical_deployment;
-          assert.equal(project.name,'bonggoggles');assert.equal(project.production_branch,'main');assert.ok(project.domains.includes('bonggoggles.420integrated.org'));
-          assert.ok(c?.id&&c?.url);assert.equal(c.latest_stage?.status,'success');
-          const commit=c.deployment_trigger?.metadata?.commit_hash;
-          assert.match(commit??'',/^[0-9a-f]{40}$/i,'Canonical deployment lacks a full source commit');
-          const url=new URL(c.url);assert.equal(url.protocol,'https:');assert.match(url.hostname,/^[a-z0-9-]+\.bonggoggles\.pages\.dev$/);
-          const known=await load(prior+'/pages-after.json'),receipt=await load(prior+'/RECEIPT.json');
-          assert.equal(receipt.publication,'success');assert.equal(known.production,true);assert.equal(known.commit,receipt.qualifiedPackage);
-          git('cat-file','-e',commit+'^{commit}');
-          if(commit!==known.commit)git('merge-base','--is-ancestor',commit,'origin/main');
-          // Compare the actual production source to the retained qualified package.
-          // Only previously retained qualification scripts and non-published reference art may differ.
-          const allowed=p=>p.startsWith('bong-goggles/web/assets/games/a-buds-life/reference/')||['bong-goggles/web/scripts/qualify-ca08-release.mjs','bong-goggles/web/scripts/qualify-ca08-simulation.mjs','bong-goggles/web/scripts/qualify-ca08-summary.mjs'].includes(p);
-          const differences=git('diff','--no-renames','--name-only',known.commit,commit,'--','bong-goggles/web').split('\n').filter(Boolean);
-          assert.ok(differences.every(allowed),'Canonical source has unqualified runtime changes: '+JSON.stringify(differences.filter(p=>!allowed(p))));
-          const mainDifferences=git('diff','--no-renames','--name-only',known.commit,'origin/main','--','bong-goggles/web').split('\n').filter(Boolean);
-          assert.ok(mainDifferences.every(allowed),'Current main has unqualified runtime changes: '+JSON.stringify(mainDifferences.filter(p=>!allowed(p))));
-          const previous=await load(root+'/previous-runtime.json'),cfg=await load(prior+'/previous-runtime.json');
-          assert.deepEqual(previous,cfg,'Production configuration drift from retained package');
-          const live=await fetch(origin+'/runtime-config.json',{cache:'no-store',signal:AbortSignal.timeout(30000)});assert.equal(live.status,200);assert.deepEqual(await live.json(),previous);
-          const immutable=await fetch(url.origin+'/runtime-config.json',{cache:'no-store',signal:AbortSignal.timeout(30000)});assert.equal(immutable.status,200);assert.deepEqual(await immutable.json(),previous);
-          const vars=project.deployment_configs?.production?.env_vars;assert.ok(vars);
-          const before=await load(root+'/pages-before.json');assert.deepEqual(Object.keys(vars).sort(),before.variableNames,'Production variable names changed');
-          const manifest=new Map((await readFile(prior+'/package.sha256','utf8')).trim().split('\n').map(l=>{const i=l.indexOf('  ');return [l.slice(i+2).replace(/^\.\//,''),l.slice(0,i)]}));
-          const shared=[];
-          for(const path of ['core/classics.js','core/classics-ui.js','core/games-ui.js']){
-            const expected=manifest.get(path);assert.match(expected??'',/^[0-9a-f]{64}$/);
-            const response=await fetch(origin+'/'+path,{cache:'no-store',signal:AbortSignal.timeout(30000)});assert.equal(response.status,200,path);assert.equal(new URL(response.url).origin,origin);
-            const actual=createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex');assert.equal(actual,expected,path+' canonical shared catalogue differs');
-            shared.push({path,sha256:actual});
-          }
-          const record={status:'PASS',deployment:c.id,url:c.url,source:commit,previousQualifiedDeployment:known.deployment,previousQualifiedSource:known.commit,sourceDifferences:differences,mainDifferences,sharedCatalogue:shared,configUnchanged:true,unrelatedRuntimeChanges:0};
-          let history=[];try{history=await load(root+'/CANONICAL-RECONCILIATION.json')}catch(e){if(e.code!=='ENOENT')throw e}
-          history.push(record);await save(root+'/CANONICAL-RECONCILIATION.json',history);
-          // A new deployment of identical qualified runtime is accepted only after all these checks.
-          await save(root+'/pages-before.json',{...before,previousDeployment:c.id,previousURL:c.url,previousCommit:commit});
-          console.log('CA09 canonical deployment reconciled',JSON.stringify(record));
-          JS
-          git fetch origin main
-          node --input-type=module < "$RUNNER_TEMP/ca09-reconcile-pages.mjs" | tee "$CA09_EVIDENCE/prior-publication.log"
+          test "$(git rev-parse HEAD:qualification/ptux03/run-52062683572)" = "$(git rev-parse 5d4c3d212d2175da4028726c5fd2543314729de2:qualification/ptux03/run-52062683572)"
+          python3 - <<'PY' | tee "$CA09_EVIDENCE/retained-package.log"
+          import json,os,pathlib,subprocess
+          p=pathlib.Path('../../qualification/ptux03/run-52062683572');d=pathlib.Path(os.environ['CA09_EVIDENCE'])
+          r=json.loads((p/'RECEIPT.json').read_text());a=json.loads((p/'PACKAGE-RECEIPT.json').read_text())
+          assert r['source']==a['source']=='dd3b7c4fb2ae0ca25d8b3735f3c4ce0ac80eaf42' and r['tabletop']=='success' and a['result']=='success'
+          assert a['artifact']=='17957660244' and a['digest']=='0e56d8703a18d61c8d0f9cbf18845e08c751bf155494e0f8494a94dbc87d7b4a'
+          assert len((p/'package.sha256').read_text().splitlines())==2125
+          assert json.loads((p/'previous-runtime.json').read_text())==json.loads((d/'previous-runtime.json').read_text())
+          diff=subprocess.check_output(['git','diff','--name-only','dd3b7c4fb2ae0ca25d8b3735f3c4ce0ac80eaf42','92242e9a22cade997bc52f8757ac6be33444beb8','--','bong-goggles/web'],text=True).splitlines()
+          assert all(x.startswith('bong-goggles/web/assets/games/a-buds-life/reference/') for x in diff),diff
+          (d/'RETAINED-PACKAGE.json').write_text(json.dumps({'source':a['source'],'archive':'qualification/ptux03/run-52062683572','files':2125,'unpublishedSourcePaths':diff,'artifact':a['artifact'],'digest':a['digest'],'configUnchanged':True},indent=2)+'\n')
+          print('Retained exact shared package and production configuration; no unrelated qualification repeated')
+          PY
       - name: Build exact Canasta release and qualify changed catalogue only
         working-directory: bong-goggles/web
         run: |
@@ -143,7 +104,7 @@ jobs:
           python3 - <<'PY' | tee "$d/package-delta.log"
           import pathlib,json,os
           d=pathlib.Path(os.environ['CA09_EVIDENCE'])
-          prev=pathlib.Path('../../qualification/ptux02/publication-52048706516/package.sha256')
+          prev=pathlib.Path('../../qualification/ptux03/run-52062683572/package.sha256')
           def manifest(p):return {n.removeprefix('./'):h for h,n in (l.split('  ',1) for l in p.read_text().splitlines())}
           old=manifest(prev);new=manifest(d/'package.sha256')
           added=set(new)-set(old);removed=set(old)-set(new);changed={p for p in set(new)&set(old) if old[p]!=new[p]}
@@ -178,26 +139,150 @@ jobs:
           include-hidden-files: true
           compression-level: 0
           if-no-files-found: error
-          retention-days: 7
-      - name: Publish the qualified exact package without rebuilding
+          retention-days: 30
+      - name: Seal candidate receipt and available evidence
+        if: always() && !cancelled()
+        env:
+          PACKAGE_ID: ${{ steps.package.outputs.artifact-id }}
+          PACKAGE_DIGEST: ${{ steps.package.outputs.artifact-digest }}
+          RESULT: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          d="$CA09_EVIDENCE"; mkdir -p "$d"
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['CA09_EVIDENCE'])
+          (p/'PACKAGE-RECEIPT.json').write_text(json.dumps({'artifact':os.environ['PACKAGE_ID'],'digest':os.environ['PACKAGE_DIGEST'],'source':os.environ['GITHUB_SHA'],'run':int(os.environ['GITHUB_RUN_ID']),'candidate':os.environ['RESULT']},indent=2)+'\n')
+          PY
+          (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        id: evidence
+        if: always() && !cancelled()
+        with:
+          name: ca09-candidate-evidence
+          path: qualification/ca09-live/
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    needs: candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    concurrency:
+      group: bonggoggles-pages-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CA09_EVIDENCE: ${{ github.workspace }}/qualification/ca09-live
+      CA09_DEPLOY_SHA: ${{ github.sha }}
+    outputs:
+      evidence_id: ${{ steps.evidence.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ca09-candidate-evidence
+          path: qualification/ca09-candidate
+      - name: Recover immutable qualified package without rebuilding
+        working-directory: bong-goggles/web
+        env:
+          PACKAGE_ID: ${{ needs.candidate.outputs.artifact_id }}
+          PACKAGE_DIGEST: ${{ needs.candidate.outputs.digest }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$CA09_EVIDENCE" dist
+          (cd ../../qualification/ca09-candidate; sha256sum -c SHA256SUMS)
+          cp ../../qualification/ca09-candidate/{PACKAGE.json,package.sha256,PACKAGE-RECEIPT.json,RETAINED-PACKAGE.json} "$CA09_EVIDENCE/"
+          cp ../../qualification/ca09-candidate/previous-runtime.json "$CA09_EVIDENCE/candidate-runtime.json"
+          python3 - <<'PY'
+          import json,os,pathlib
+          r=json.loads(pathlib.Path(os.environ['CA09_EVIDENCE'],'PACKAGE-RECEIPT.json').read_text())
+          assert r['candidate']=='success' and r['source']==os.environ['GITHUB_SHA']
+          assert r['artifact']==os.environ['PACKAGE_ID'] and r['digest']==os.environ['PACKAGE_DIGEST']
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$PACKAGE_ID/zip" > "$RUNNER_TEMP/ca09-package.zip"
+          echo "$PACKAGE_DIGEST  $RUNNER_TEMP/ca09-package.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/ca09-package.zip" -d dist
+          (cd dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$CA09_EVIDENCE/recovered-package.sha256"
+          cmp "$CA09_EVIDENCE/package.sha256" "$CA09_EVIDENCE/recovered-package.sha256"
+          echo 'CA09 retained package ZIP and full manifest PASS; no rebuild' | tee "$CA09_EVIDENCE/package-readback.log"
+      - name: Identify actual canonical deployment and reconcile shared file identities
         working-directory: bong-goggles/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PACKAGE_ID: ${{ steps.package.outputs.artifact-id }}
-          PACKAGE_DIGEST: ${{ steps.package.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          node scripts/ca09-pages.mjs prepare
+          git fetch origin main
+          git diff --name-only --exit-code 92242e9a22cade997bc52f8757ac6be33444beb8 origin/main -- bong-goggles/web ':(exclude)bong-goggles/web/assets/games/a-buds-life/reference/**'
+          cat > "$RUNNER_TEMP/ca09-reconcile-pages.mjs" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs';
+          const root=process.env.CA09_EVIDENCE,prior='../../qualification/ptux03/run-52062683572',known='dd3b7c4fb2ae0ca25d8b3735f3c4ce0ac80eaf42';
+          const load=async p=>JSON.parse(await readFile(p,'utf8')),save=async(p,x)=>writeFile(p,JSON.stringify(x,null,2)+'\n');
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          const origin='https://bonggoggles.420integrated.org',{token,account}=cloudflareCredentials();
+          const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token,Accept:'application/json'},signal:AbortSignal.timeout(30000)});
+          const j=await r.json();assert.ok(r.ok&&j.success,'Pages metadata unavailable');
+          const project=j.result,c=project.canonical_deployment;
+          assert.equal(project.name,'bonggoggles');assert.equal(project.production_branch,'main');assert.ok(project.domains.includes('bonggoggles.420integrated.org'));
+          assert.ok(c?.id&&c?.url);assert.equal(c.latest_stage?.status,'success');
+          const commit=c.deployment_trigger?.metadata?.commit_hash;assert.match(commit??'',/^[0-9a-f]{40}$/i,'Canonical deployment lacks full source identity');
+          const url=new URL(c.url);assert.equal(url.protocol,'https:');assert.match(url.hostname,/^[a-z0-9-]+\.bonggoggles\.pages\.dev$/);
+          git('cat-file','-e',commit+'^{commit}');if(commit!==known)git('merge-base','--is-ancestor',commit,'origin/main');
+          const allowed=p=>p.startsWith('bong-goggles/web/assets/games/a-buds-life/reference/');
+          const diff=git('diff','--no-renames','--name-only',known,commit,'--','bong-goggles/web').split('\n').filter(Boolean);
+          assert.ok(diff.every(allowed),'Canonical deployment does not yet correspond to retained qualified package: '+JSON.stringify(diff.filter(p=>!allowed(p))));
+          const expected=await load(root+'/candidate-runtime.json'),before=await load(root+'/pages-before.json');
+          assert.deepEqual(await load(root+'/previous-runtime.json'),expected);
+          for(const endpoint of [origin,url.origin]){const a=await fetch(endpoint+'/runtime-config.json',{cache:'no-store',signal:AbortSignal.timeout(30000)});assert.equal(a.status,200);assert.deepEqual(await a.json(),expected);}
+          const vars=project.deployment_configs?.production?.env_vars;assert.ok(vars);assert.deepEqual(Object.keys(vars).sort(),before.variableNames);
+          const manifest=new Map((await readFile(prior+'/package.sha256','utf8')).trim().split('\n').map(l=>{const i=l.indexOf('  ');return [l.slice(i+2).replace(/^\.\//,''),l.slice(0,i)]}));
+          const patch=await load(prior+'/PATCH.json');assert.equal(patch.status,'PASS');assert.equal(patch.changed.length,4);
+          const paths=[...patch.changed.map(x=>x.path),'core/classics.js','core/classics-ui.js','core/games-ui.js'];
+          const shared=[];
+          for(const path of paths){const expected=manifest.get(path);assert.match(expected??'',/^[0-9a-f]{64}$/);
+            for(const endpoint of [origin,url.origin]){const a=await fetch(endpoint+'/'+path,{cache:'no-store',signal:AbortSignal.timeout(30000)});assert.equal(a.status,200,path);assert.equal(createHash('sha256').update(Buffer.from(await a.arrayBuffer())).digest('hex'),expected,path+' live package identity');}
+            shared.push({path,sha256:expected});
+          }
+          const result={status:'PASS',deployment:c.id,url:c.url,source:commit,retainedSource:known,unpublishedSourceDifferences:diff,shared,configUnchanged:true};
+          let history=[];try{history=await load(root+'/CANONICAL-RECONCILIATION.json')}catch(e){if(e.code!=='ENOENT')throw e}
+          history.push(result);await save(root+'/CANONICAL-RECONCILIATION.json',history);
+          await save(root+'/pages-before.json',{...before,previousDeployment:c.id,previousURL:c.url,previousCommit:commit});
+          console.log('CA09 CANONICAL RECONCILIATION PASS',JSON.stringify(result));
+          JS
+          node --input-type=module < "$RUNNER_TEMP/ca09-reconcile-pages.mjs" | tee "$CA09_EVIDENCE/prior-publication.log"
+      - name: Prepare only Canasta live browser qualification dependencies
+        working-directory: bong-goggles/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Publish verified candidate bytes to canonical Pages
+        working-directory: bong-goggles/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
           git fetch origin main
-          git diff --exit-code 53ce036a0aa3a72664c8ce8d5223f0a62936714e origin/main -- bong-goggles/web ':(exclude)bong-goggles/web/assets/games/a-buds-life/reference/**'
+          git diff --name-only --exit-code 92242e9a22cade997bc52f8757ac6be33444beb8 origin/main -- bong-goggles/web ':(exclude)bong-goggles/web/assets/games/a-buds-life/reference/**'
           test "$(git ls-remote origin refs/heads/implementation/ca-09-production | cut -f1)" = "$GITHUB_SHA"
           node --input-type=module < "$RUNNER_TEMP/ca09-reconcile-pages.mjs" | tee "$CA09_EVIDENCE/predeploy-reconciliation.log"
           node scripts/ca09-pages.mjs check-before
           (cd dist; sha256sum -c "$CA09_EVIDENCE/package.sha256" >/dev/null)
-          python3 - <<'PY'
-          import json,os,pathlib
-          pathlib.Path(os.environ['CA09_EVIDENCE'],'PACKAGE-RECEIPT.json').write_text(json.dumps({'artifact':os.environ['PACKAGE_ID'],'digest':os.environ['PACKAGE_DIGEST'],'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID']},indent=2)+'\n')
-          PY
           CLOUDFLARE_API_TOKEN="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().token)")"
           CLOUDFLARE_ACCOUNT_ID="$(node --input-type=module -e "import {cloudflareCredentials} from './scripts/hr10-cloudflare-credentials.mjs'; process.stdout.write(cloudflareCredentials().account)")"
           export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
@@ -228,37 +313,73 @@ jobs:
           node scripts/ca09-pages.mjs verify
           cmp "$RUNNER_TEMP/ca09-after.json" "$CA09_EVIDENCE/pages-after.json"
           echo 'PASS: wallet-free production publication and live gameplay; online locked' > "$CA09_EVIDENCE/FINAL-STATUS.txt"
-      - name: Permanently archive all available evidence and verify repository readback
+      - name: Seal available live publication evidence
         if: always() && !cancelled()
         env:
           RESULT: ${{ job.status }}
         run: |
           set -euo pipefail
-          src="$CA09_EVIDENCE"; dest="qualification/ca09/run-$GITHUB_RUN_ID"; mkdir -p "$src" "$dest"
+          mkdir -p "$CA09_EVIDENCE"
           python3 - <<'PY'
           import json,os,pathlib
           pathlib.Path(os.environ['CA09_EVIDENCE'],'RECEIPT.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':int(os.environ['GITHUB_RUN_ID']),'publication':os.environ['RESULT'],'productionMultiplayer':False},indent=2)+'\n')
           PY
-          cp -a "$src/." "$dest/"
-          (cd "$dest"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
-          branch=implementation/ca-09-production
-          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f "$dest"
-          git commit -m "[skip ci] [CF-Pages-Skip] CA-09 archive publication run $GITHUB_RUN_ID"
-          git push origin "HEAD:refs/heads/$branch"
-          archived=$(git rev-parse HEAD)
-          git fetch --depth=1 origin "refs/heads/$branch"
-          test "$(git rev-parse FETCH_HEAD)" = "$archived"
-          mkdir -p "$RUNNER_TEMP/ca09-readback"
-          git archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/ca09-readback"
-          (cd "$RUNNER_TEMP/ca09-readback/$dest"; sha256sum -c SHA256SUMS)
-          printf 'CA09 PERMANENT READBACK PASS %s\n' "$archived"
+          (cd "$CA09_EVIDENCE"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
+        id: evidence
         if: always() && !cancelled()
         with:
           name: ca09-publication-evidence
           path: qualification/ca09-live/
           if-no-files-found: error
           retention-days: 30
+  archive:
+    needs: [candidate,publish]
+    if: always() && !cancelled() && needs.candidate.outputs.evidence_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: ca09-candidate-evidence
+          path: qualification/ca09/run-${{ github.run_id }}/candidate
+      - uses: actions/download-artifact@v4
+        if: needs.publish.outputs.evidence_id != ''
+        with:
+          name: ca09-publication-evidence
+          path: qualification/ca09/run-${{ github.run_id }}/publication
+      - name: Permanently archive both qualification stages and independently rehash readback
+        env:
+          CANDIDATE: ${{ needs.candidate.result }}
+          PUBLICATION: ${{ needs.publish.result }}
+        run: |
+          set -euo pipefail
+          dest="qualification/ca09/run-$GITHUB_RUN_ID"
+          (cd "$dest/candidate"; sha256sum -c SHA256SUMS)
+          if [ -d "$dest/publication" ]; then (cd "$dest/publication"; sha256sum -c SHA256SUMS); fi
+          python3 - "$dest" <<'PY'
+          import os,sys,json,pathlib
+          p=pathlib.Path(sys.argv[1]);(p/'RECEIPT.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':int(os.environ['GITHUB_RUN_ID']),'candidate':os.environ['CANDIDATE'],'publication':os.environ['PUBLICATION'],'productionMultiplayer':False},indent=2)+'\n')
+          PY
+          (cd "$dest"; find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+          branch=implementation/ca-09-production
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] CA-09 archive candidate and publication run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/ca09-readback"
+          git archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/ca09-readback"
+          (cd "$RUNNER_TEMP/ca09-readback/$dest"; sha256sum -c SHA256SUMS; printf 'CA09 PERMANENT READBACK CHECKSUMS %s\n' "$(wc -l < SHA256SUMS)")
+          printf 'CA09 PERMANENT READBACK PASS %s\n' "$archived"

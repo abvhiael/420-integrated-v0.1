@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "origin": "http://127.0.0.1:18765",
+  "runtime": [
+    {
+      "path": "core/potopoly-local-ui.js",
+      "sha256": "6559f5335a9070dd218c3470d7801c0139df97392d0dd3bad40edb845a2476b1"
+    }
+  ],
+  "scenarios": [
+    {
+      "cfg": {
+        "speed": "normal",
+        "id": 33,
+        "width": 1440,
+        "height": 900,
+        "computer": true,
+        "reduced": false,
+        "reload": true
+      },
+      "heldMs": 2203,
+      "artwork": {
+        "width": 768,
+        "height": 1024,
+        "visible": true
+      },
+      "sequenceHeld": true,
+      "escapeBlocked": true,
+      "reloadRestored": true,
+      "explicitOK": true,
+      "resumed": true
+    },
+    {
+      "cfg": {
+        "speed": "fast",
+        "id": 1,
+        "width": 390,
+        "height": 844,
+        "computer": true,
+        "reduced": false
+      },
+      "heldMs": 2202,
+      "artwork": {
+        "width": 768,
+        "height": 1024,
+        "visible": true
+      },
+      "sequenceHeld": true,
+      "escapeBlocked": true,
+      "reloadRestored": false,
+      "explicitOK": true,
+      "resumed": true
+    },
+    {
+      "cfg": {
+        "speed": "step",
+        "id": 33,
+        "width": 390,
+        "height": 844,
+        "computer": true,
+        "reduced": true
+      },
+      "heldMs": 2202,
+      "artwork": {
+        "width": 768,
+        "height": 1024,
+        "visible": true
+      },
+      "sequenceHeld": true,
+      "escapeBlocked": true,
+      "reloadRestored": false,
+      "explicitOK": true,
+      "resumed": true
+    },
+    {
+      "cfg": {
+        "speed": "step",
+        "id": 1,
+        "width": 1440,
+        "height": 900,
+        "computer": false,
+        "reduced": false
+      },
+      "heldMs": 2201,
+      "artwork": {
+        "width": 768,
+        "height": 1024,
+        "visible": true
+      },
+      "sequenceHeld": true,
+      "escapeBlocked": true,
+      "reloadRestored": false,
+      "explicitOK": true,
+      "resumed": true
+    }
+  ],
+  "productionMultiplayer": false
+}

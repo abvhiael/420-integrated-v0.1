@@ -76,7 +76,29 @@
     "bong-goggles/web/test/tarabish-art.test.js",
     "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md",
     "docs/BONG-GOGGLES-ROADMAP.md",
+    "docs/commerce/HSM-R16-FREEZE.md",
+    "docs/games/PT-01-ARTWORK.md",
+    "docs/games/PT-02-TABLETOP.md",
+    "docs/games/PT-03-ENGINE.md",
+    "docs/games/PT-04-CARDS.md",
+    "docs/games/PT-05-JACKPOT.md",
+    "docs/games/PT-06-DICE.md",
+    "docs/games/PT-08-BOARD.md",
+    "docs/games/PT-10-LOCAL.md",
+    "docs/games/PT-11-MULTIPLAYER.md",
+    "docs/games/PT-12-SOCIAL.md",
+    "docs/games/PT-15-SECURITY-ECONOMICS.md",
+    "docs/games/classics/CA-01-FOUNDATION.md",
+    "docs/games/classics/CA-06-SOCIAL.md",
+    "docs/games/classics/CA-08-SECURITY-ENDURANCE.md",
+    "docs/games/classics/CA-09-PRODUCTION.md",
+    "docs/games/classics/CA-10-PRODUCTION.md",
+    "docs/games/classics/FH-01-FOUNDATION.md",
+    "docs/games/classics/FH-02-ENGINE.md",
+    "docs/games/classics/FH-08-PRODUCTION.md",
     "docs/games/classics/TB-01-ARTWORK.md",
+    "docs/shutterbud/SHUTTERBUD-ACCEPTANCE-REGISTER.md",
+    "docs/shutterbud/SHUTTERBUD-ROADMAP.md",
     "qualification/tb01/exact-scope.json",
     "qualification/tb01/run-52170740898/RECEIPT.json",
     "qualification/tb01/run-52170740898/SHA256SUMS",
@@ -148,10 +170,114 @@
     ".github/workflows/rs4-bots.yml": "8fd5454d82d6769512f8ea9d40d443fb1f4cdd05",
     ".github/workflows/rs7-lifecycle.yml": "e4d3cd6d8acf702ad6afbb1da36ee6d34eab4975",
     ".github/workflows/tb01-closeout-scope.yml": "a537f6f287c46d61f3b1236d0410f172b31d1e60",
-    "qualification/tb01/verify-closeout.py": "418f43abb950002153472672298e7874b87df6d3"
+    "qualification/tb01/verify-closeout.py": "219ccdaa3241c29c840c6e6db5aefdbf45f78082"
   },
   "unmodifiedMatchingWorkflows": [
     ".github/workflows/docs-pages.yml",
     ".github/workflows/docs-qualify.yml"
-  ]
+  ],
+  "documentationLinkCorrections": {
+    "base": "5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6",
+    "failedRun": 52177863481,
+    "warningCount": 49,
+    "documents": {
+      "docs/BONG-GOGGLES-CLASSICS-ROADMAP.md": [
+        "../qualification/pt15/run-52018137729/ECONOMICS.json",
+        "../qualification/ca10/DEFERRAL.json",
+        "../qualification/tb01/run-52173495514/RECEIPT.json"
+      ],
+      "docs/BONG-GOGGLES-ROADMAP.md": [
+        "../qualification/pt15/run-52018137729/ECONOMICS.json",
+        "../qualification/ca10/DEFERRAL.json",
+        "../qualification/tb01/run-52173495514/RECEIPT.json"
+      ],
+      "docs/commerce/HSM-R16-FREEZE.md": [
+        "../../qualification/hsm-r16/FREEZE-MANIFEST.json",
+        "../../qualification/hsm-r16/EVIDENCE-CHAIN.json",
+        "../../qualification/hsm-r16/OPERATIONAL-DEFERRALS.json"
+      ],
+      "docs/games/PT-01-ARTWORK.md": [
+        "../../qualification/pt01/repository-inventory.json",
+        "../../qualification/pt01/visual-token-currency-review.json",
+        "../../qualification/pt01/INTEGRATION.json"
+      ],
+      "docs/games/PT-02-TABLETOP.md": [
+        "../../qualification/pt02/INTEGRATION.json"
+      ],
+      "docs/games/PT-03-ENGINE.md": [
+        "../../qualification/pt03/run-51876360643/PARITY.json",
+        "../../qualification/pt03/INTEGRATION.json"
+      ],
+      "docs/games/PT-04-CARDS.md": [
+        "../../qualification/pt04/run-51878635809/PARITY.json",
+        "../../qualification/pt04/INTEGRATION.json"
+      ],
+      "docs/games/PT-05-JACKPOT.md": [
+        "../../qualification/pt05/run-51889578574/PARITY.json",
+        "../../qualification/pt05/INTEGRATION.json"
+      ],
+      "docs/games/PT-06-DICE.md": [
+        "../../qualification/pt06/INTEGRATION.json"
+      ],
+      "docs/games/PT-08-BOARD.md": [
+        "../../qualification/pt08/INTEGRATION.json"
+      ],
+      "docs/games/PT-10-LOCAL.md": [
+        "../../qualification/pt10/INTEGRATION.json"
+      ],
+      "docs/games/PT-11-MULTIPLAYER.md": [
+        "../../qualification/pt11/INTEGRATION.json",
+        "../../deployments/bong-goggles-potopoly/README.md"
+      ],
+      "docs/games/PT-12-SOCIAL.md": [
+        "../../qualification/pt12/INTEGRATION.json"
+      ],
+      "docs/games/PT-15-SECURITY-ECONOMICS.md": [
+        "../../qualification/pt15/run-52018137729/ECONOMICS.json"
+      ],
+      "docs/games/classics/CA-01-FOUNDATION.md": [
+        "../../../bong-goggles/web/core/canasta-rules.js"
+      ],
+      "docs/games/classics/CA-06-SOCIAL.md": [
+        "../../../qualification/ca06/CLOSEOUT-SCOPE.json"
+      ],
+      "docs/games/classics/CA-08-SECURITY-ENDURANCE.md": [
+        "../../../qualification/ca08/INTEGRATION.json",
+        "../../../qualification/ca08/closeout/RECEIPT.json"
+      ],
+      "docs/games/classics/CA-09-PRODUCTION.md": [
+        "../../../qualification/ca09/INTEGRATION.json"
+      ],
+      "docs/games/classics/CA-10-PRODUCTION.md": [
+        "../../../qualification/ca10/DEFERRAL.json"
+      ],
+      "docs/games/classics/FH-01-FOUNDATION.md": [
+        "../../../bong-goggles/web/core/five-hundred-art.json"
+      ],
+      "docs/games/classics/FH-02-ENGINE.md": [
+        "../../../bong-goggles/web/core/five-hundred-engine.js",
+        "../../../packages/fivehundred/engine.go",
+        "../../../packages/fivehundred/testdata/fh02-vectors.json"
+      ],
+      "docs/games/classics/FH-08-PRODUCTION.md": [
+        "../../../qualification/fh-local-pacing/INDEPENDENT-VERIFICATION.json"
+      ],
+      "docs/games/classics/TB-01-ARTWORK.md": [
+        "../../../qualification/tb01/run-52173495514/RECEIPT.json"
+      ],
+      "docs/shutterbud/SHUTTERBUD-ACCEPTANCE-REGISTER.md": [
+        "../../shutterbud/mobile/README.md",
+        "../../qualification/sb19/static-dispositions.json",
+        "../../qualification/sb19/security-inventory.json",
+        "../../qualification/sb19/corrective-inventory.json",
+        "../../qualification/sb19/android-final-inventory.json",
+        "../../qualification/sb19/android-retry-inventory.json",
+        "../../qualification/sb20/corrective/sb20-package-corrective/release-candidate.json",
+        "../../qualification/sb20/recovery-inventory.json"
+      ],
+      "docs/shutterbud/SHUTTERBUD-ROADMAP.md": [
+        "../../qualification/sb20/corrective/sb20-package-corrective/release-candidate.json"
+      ]
+    }
+  }
 }

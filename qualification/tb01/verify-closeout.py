@@ -49,8 +49,38 @@ def verify(base,head,event):
     assert all(p.startswith('bong-goggles/web/assets/games/a-buds-life/branding/') for p in changes(ANCHOR,actual_base) if p.startswith('bong-goggles/web/')),'new concurrent web code'
     prescope=changes(ANCHOR,pre)
     pins=m['schedulerBlobs']
-    assert expected==prescope|set(pins)|{ROOT+'exact-scope.json'}
-    assert all(read(head,p)==read(pre,p) for p in prescope-set(pins)),'closeout or evidence changed'
+    # The only post-qualified document changes are exact repository-link repairs.
+    # Preserve the previous successfully scoped candidate and all substantive text.
+    import posixpath
+    repair_base='5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6'
+    corrections=m['documentationLinkCorrections']
+    assert corrections['base']==repair_base
+    git('merge-base','--is-ancestor',repair_base,head)
+    repairs=corrections['documents']
+    assert len(repairs)==25
+    assert changes(repair_base,head)==set(repairs)|{ROOT+'verify-closeout.py',ROOT+'exact-scope.json'}
+    prior=json.loads(read(repair_base,ROOT+'exact-scope.json'))
+    assert set(prior['paths'])==prescope|set(pins)|{ROOT+'exact-scope.json'}
+    assert expected==prescope|set(pins)|{ROOT+'exact-scope.json'}|set(repairs)
+    assert all(read(head,p)==read(pre,p) for p in prescope-set(pins)-set(repairs)),'closeout or evidence changed'
+    assert all(read(repair_base,p)==read(pre,p) for p in prescope-set(pins)),'prior acceptance changed'
+    prefix='https://github.com/abvhiael/420-integrated-v0.1/blob/'+repair_base+'/'
+    count=0
+    for p,links in repairs.items():
+        assert p.startswith('docs/') and p.endswith('.md')
+        raw=read(repair_base,p).decode()
+        for link in links:
+            target=posixpath.normpath(posixpath.join(posixpath.dirname(p),link))
+            assert not target.startswith(('docs/','../','/')) and link.startswith('../')
+            git('cat-file','-e',repair_base+':'+target)
+            anchor=']('+link+')'
+            n=raw.count(anchor)
+            assert n>0,(p,link)
+            count+=n
+            raw=raw.replace(anchor,']('+prefix+target+')')
+        assert raw.encode()==read(head,p),('non-link documentation modification',p)
+    assert count==49
+    print('TB-01: 49 exact documentation link corrections; all original targets verified')
     assert all(blob(head,p)==h for p,h in pins.items()),'scheduler source changed'
     assert all(p.startswith('.github/workflows/') or p==ROOT+'verify-closeout.py' for p in pins)
     assert m['qualifiedSourcePaths']==sorted(webpaths)

@@ -29,7 +29,7 @@ The retained Canasta journal is the authority. History returns at most 20 recent
 
 ## Final integration restrictions
 
-The original source and archive pins, final integration baseline and allowable administrative closeout paths are recorded in [CLOSEOUT-SCOPE.json](../../../qualification/ca06/CLOSEOUT-SCOPE.json). Only the qualified source and verified evidence may enter the closeout PR; any additional application or dependency changes require scope reconciliation. No branch-protection or ruleset changes; evidence-only final commit convention is used only after combined qualification has passed. Formal closure is effective only on verified integration into main. CA-07 is next after closure.
+The original source and archive pins, final integration baseline and allowable administrative closeout paths are recorded in [CLOSEOUT-SCOPE.json](https://github.com/abvhiael/420-integrated-v0.1/blob/5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6/qualification/ca06/CLOSEOUT-SCOPE.json). Only the qualified source and verified evidence may enter the closeout PR; any additional application or dependency changes require scope reconciliation. No branch-protection or ruleset changes; evidence-only final commit convention is used only after combined qualification has passed. Formal closure is effective only on verified integration into main. CA-07 is next after closure.
 
 ## Final combined integration evidence
 

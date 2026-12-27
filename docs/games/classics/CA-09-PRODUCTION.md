@@ -9,7 +9,7 @@
 - Candidate artifact: `17988801965`; SHA-256 `bb04b6347fedeb4f13ba456c2bb742e43a49159e6052e06cd39efed99145a56a`.
 - Permanent archive: [run-52141887650](../../../qualification/ca09/run-52141887650/); archive commit `2aa06dc5a805f1ced89b2680090076b03228d100`. Separate archive job 161234890462 independently rehashed all 50 archived members after fetching the committed repository readback.
 - Canonical deployment: `8c839c99-bd23-47db-8405-1ca354312b09`; previous deployment `fd4da00b-525e-4ef1-9492-d00fbea277b8`. [Canonical play route](https://bonggoggles.420integrated.org/games/canasta/play/).
-- Exact integration baseline: `7f1733b30f968098cba011a0940b5c688fe1f464`. All 130 previously archived/qualified changed paths retained with identical Git blobs; 39 concurrent paths preserved, zero overlap. [Integration manifest](../../../qualification/ca09/INTEGRATION.json).
+- Exact integration baseline: `7f1733b30f968098cba011a0940b5c688fe1f464`. All 130 previously archived/qualified changed paths retained with identical Git blobs; 39 concurrent paths preserved, zero overlap. [Integration manifest](https://github.com/abvhiael/420-integrated-v0.1/blob/5727f7b6a44e61b3af3d7ae07b2dc84b47cb36f6/qualification/ca09/INTEGRATION.json).
 
 ## Acceptance register
 

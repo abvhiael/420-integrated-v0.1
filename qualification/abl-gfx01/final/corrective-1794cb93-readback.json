@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "milestone": "GFX-01",
+  "archiveCommit": "9e9006b4826bd3fab6aee863ba0a8f9ed9817a7d",
+  "archivePath": "qualification/abl-gfx01/final/corrective-1794cb93.json",
+  "archiveSha256": "b8db05c230071ceed2dda5f007c3a4a32bb161a81328a69c5b037972b6ff2324",
+  "archiveBlob": "9f551f6b20d0163e9d43b3737eeb942b22f447c0",
+  "qualifiedCorrectiveHead": "1794cb93715b1b42fa961cb4bb2bdd0366dd3948",
+  "method": "Fresh archive readback, independent SHA-256 implementation with known-answer vector, five individual workflow API run identities and 116 skipped jobs reconciled",
+  "checks": {
+    "archive": true,
+    "counts": true,
+    "runIdentities": true
+  },
+  "identities": [
+    {
+      "id": 52168341821,
+      "head": "1794cb93715b1b42fa961cb4bb2bdd0366dd3948",
+      "conclusion": "success",
+      "event": "pull_request",
+      "status": "completed"
+    },
+    {
+      "id": 52168341890,
+      "head": "1794cb93715b1b42fa961cb4bb2bdd0366dd3948",
+      "conclusion": "success",
+      "event": "pull_request",
+      "status": "completed"
+    },
+    {
+      "id": 52168341866,
+      "head": "1794cb93715b1b42fa961cb4bb2bdd0366dd3948",
+      "conclusion": "success",
+      "event": "pull_request",
+      "status": "completed"
+    },
+    {
+      "id": 52168341840,
+      "head": "1794cb93715b1b42fa961cb4bb2bdd0366dd3948",
+      "conclusion": "success",
+      "event": "pull_request",
+      "status": "completed"
+    },
+    {
+      "id": 52168341837,
+      "head": "1794cb93715b1b42fa961cb4bb2bdd0366dd3948",
+      "conclusion": "success",
+      "event": "pull_request",
+      "status": "completed"
+    }
+  ],
+  "status": "PASS",
+  "mergePreflight": {
+    "head": "1794cb93715b1b42fa961cb4bb2bdd0366dd3948",
+    "base": "f34de3d7c8857d25be45f27b281644ce3e21bf62",
+    "mergeable": true,
+    "mergeableState": "unstable",
+    "policy": "Normal GitHub merge enforcement; unrelated external checks not asserted successful."
+  }
+}

@@ -13,7 +13,7 @@ import (
 func TestR14InventoryExportAllFields(t *testing.T) {
 	now := time.Now().UTC()
 	db := &fakeStore{
-		lot: Lot{TenantID: "t", FacilityID: "f", ZoneID: "z", ID: "=LOT", Kind: "INPUT", Unit: "g", HarvestID: "\ufeff=HARVEST", CreatedBy: "@ACTOR"},
+		lot:     Lot{TenantID: "t", FacilityID: "f", ZoneID: "z", ID: "=LOT", Kind: "INPUT", Unit: "g", HarvestID: "\ufeff=HARVEST", CreatedBy: "@ACTOR"},
 		balance: 10,
 		entries: []Entry{{TenantID: "t", FacilityID: "f", ZoneID: "z", LotID: "=LOT", ID: "＋EVENT", Kind: "RECEIVE", Quantity: 10, Reason: "\t=REASON", Actor: "u", Source: "manual", OccurredAt: now}},
 	}

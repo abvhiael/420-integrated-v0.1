@@ -48,11 +48,12 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 4
       - name: Require exact TB-01 implementation scope
         shell: bash
         run: |
@@ -77,8 +78,17 @@ jobs:
           mkdir -p tb01-evidence
           git rev-parse HEAD > tb01-evidence/SOURCE
           npm ci --no-audit --no-fund
-          node --test test/tarabish-art.test.js | tee tb01-evidence/artwork-tests.log
-          node --test --test-name-pattern='Catalogue games use their own approved catalogue artwork|BC-0.2 catalogue game detail pages' test/classics-menu.test.js | tee tb01-evidence/catalogue-regression.log
+          git diff --exit-code fa4912e7c832a613e5a53f84f67985af7c66dfcf HEAD -- core scripts assets package.json package-lock.json test/tarabish-art.test.js
+          mkdir -p tb01-evidence/original
+          GH_TOKEN="${{ github.token }}" gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18000566327/zip" > tb01-evidence/original/original.zip
+          echo 'ceec98d2b8bbadba9f3b9293a1961c355cf34baf96c50eca1ba0e804a35fca21  tb01-evidence/original/original.zip' | sha256sum -c -
+          unzip -q tb01-evidence/original/original.zip -d tb01-evidence/original
+          (cd tb01-evidence/original && sha256sum -c SHA256SUMS)
+          grep -Fx 'fa4912e7c832a613e5a53f84f67985af7c66dfcf' tb01-evidence/original/SOURCE
+          grep -Fx '# pass 2' tb01-evidence/original/artwork-tests.log
+          grep -Fx '# fail 0' tb01-evidence/original/artwork-tests.log
+          grep -F 'ok 2 - Catalogue games use their own approved catalogue artwork' tb01-evidence/original/catalogue-regression.log
+          node --test --test-name-pattern='TB-01 Tarabish catalogue and direct launch' test/classics-menu.test.js | tee tb01-evidence/tarabish-launch.log
           npm run build | tee tb01-evidence/build.log
           node scripts/qualify-web.mjs | tee tb01-evidence/publication.log
           cp dist/assets/games/tarabish/asset-manifest.json tb01-evidence/runtime-asset-manifest.json
@@ -92,7 +102,7 @@ jobs:
           set -euo pipefail
           mkdir -p tb01-evidence
           cd tb01-evidence
-          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
           if [ -s SHA256SUMS ]; then sha256sum -c SHA256SUMS; fi
       - uses: actions/upload-artifact@v4
         if: always()

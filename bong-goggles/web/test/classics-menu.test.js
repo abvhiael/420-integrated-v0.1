@@ -205,3 +205,19 @@ test('Catalogue housekeeping: three groups, additions planned, retired routes re
 test('PT-10 legacy Classics catalogue identifies Potopoly local play',()=>{
  const tile=renderClassicsCatalogue().match(/<article class="ccc-game-tile"><h3>Potopoly<\/h3>[\s\S]*?<\/article>/)?.[0];assert.ok(tile);assert.match(tile,/Local play · no wallet/);assert.match(tile,/href="\/games\/potopoly"/);assert.doesNotMatch(tile,/Planned — not yet playable|Playable · 420ID/);
 });
+
+test('TB-01 Tarabish catalogue and direct launch remain planned and disabled',()=>{
+ const game=classicGameById('tarabish');
+ assert.equal(game.status,'planned');
+ assert.equal(CLASSIC_ROADMAP.find(x=>x.id==='tarabish').collection,'canadian');
+ const tile=renderGameCatalogue().match(/<article class="games-catalogue__tile">[\s\S]*?<\/article>/g).find(x=>x.includes('href="/games/tarabish"'));
+ assert.ok(tile);
+ assert.match(tile,/\/assets\/games\/tarabish\/tarabish-logo\.png/);
+ assert.match(tile,/Planned — not yet playable/);
+ assert.doesNotMatch(tile,/href="\/games\/tarabish\/(?:play|online)/);
+ const html=renderClassicGamePage('tarabish',{screen:'play'});
+ assert.match(html,/rules engine, computer opponents and online multiplayer are not released/);
+ assert.match(html,/<button type="button" disabled aria-disabled="true"[^>]*>Play<\/button>/);
+ assert.match(html,/<button type="button" disabled aria-disabled="true"[^>]*>Resume game<\/button>/);
+ assert.doesNotMatch(html,/data-action="game-invite"/);
+});

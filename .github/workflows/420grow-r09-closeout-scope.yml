@@ -43,3 +43,5 @@ jobs:
 # Activate exact-source pull-request scope; no application tests are repeated.
 # Verify the corrected bounded gate topology on the exact pull-request head.
 # Activate the corrected deterministic job-count verification.
+
+# Reuse eight existing gate slots; preserve every application job.

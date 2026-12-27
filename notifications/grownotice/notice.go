@@ -24,60 +24,8 @@ import (
 const Route = "/v1/grow/notifications"
 
 var uuid = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
-var token = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,128}// Package grownotice defines the private, versioned 420Grow notification contract.
-package grownotice
-
-import (
-	"bytes"
-	"context"
-	"crypto/ed25519"
-	"crypto/rand"
-	"crypto/sha256"
-	"crypto/subtle"
-	"encoding/base64"
-	"encoding/hex"
-	"encoding/json"
-	"errors"
-	"io"
-	"mime"
-	"net/http"
-	"net/url"
-	"regexp"
-	"strings"
-	"time"
-)
-
-const Route = "/v1/grow/notifications"
-
-var uuid = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
-)
-var subject = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,180}// Package grownotice defines the private, versioned 420Grow notification contract.
-package grownotice
-
-import (
-	"bytes"
-	"context"
-	"crypto/ed25519"
-	"crypto/rand"
-	"crypto/sha256"
-	"crypto/subtle"
-	"encoding/base64"
-	"encoding/hex"
-	"encoding/json"
-	"errors"
-	"io"
-	"mime"
-	"net/http"
-	"net/url"
-	"regexp"
-	"strings"
-	"time"
-)
-
-const Route = "/v1/grow/notifications"
-
-var uuid = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
-)
+var token = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,128}$`)
+var subject = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,180}$`)
 var hex64 = regexp.MustCompile(`^[0-9a-f]{64}$`)
 var errUnavailable = errors.New("Grow notification authority unavailable")
 

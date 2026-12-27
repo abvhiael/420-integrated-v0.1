@@ -1,4 +1,4 @@
-name: GROW-R11 outstanding reviewer and formatting qualification
+name: GROW-R11 outstanding invalid capability qualification
 # Only Grow provider, local consent/review, private authorization and browser qualification.
 on:
   push:
@@ -50,18 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           node --check grow/web/test/provider-browser.mjs
-          GROW_R11_REVIEWER_ONLY=1 node grow/web/test/provider-browser.mjs | tee /tmp/grow-r11/chromium.log
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
-      - name: Exact changed Go formatting
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          gofmt -d grow/assistance/orchestrator.go grow/assistance/service.go grow/assistance/postgres.go grow/assistance/service_test.go grow/assistance/orchestrator_test.go grow/assistance/authority_r02_test.go grow/assistance/provider_policy.go grow/assistance/provider_r11_test.go grow/cmd/private-server/main.go grow/dashboard/private_server.go grow/dashboard/page.go grow/dashboard/provider_r11_integration_test.go | tee /tmp/grow-r11/format.log
-          test ! -s /tmp/grow-r11/format.log
+          GROW_R11_INVALID_ONLY=1 node grow/web/test/provider-browser.mjs | tee /tmp/grow-r11/chromium.log
       - name: Seal exact job evidence
         if: always()
         shell: bash

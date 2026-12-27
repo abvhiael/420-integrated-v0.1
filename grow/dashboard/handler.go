@@ -2,26 +2,37 @@ package dashboard
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"strings"
 	"time"
 )
 
 type Session struct {
-	TenantID  string
-	SubjectID string
-	Sections  []string
-	Actions   []string
-	ExpiresAt time.Time
+	TenantID   string
+	SubjectID  string
+	Sections   []string
+	Actions    []string
+	ExpiresAt  time.Time
+	Role       string
+	FacilityID string
+	ZoneID     string
+}
+
+type Measurement struct {
+	Value float64 `json:"value"`
+	Unit  string  `json:"unit"`
+	At    string  `json:"at"`
 }
 
 type Item struct {
-	ID       string `json:"id"`
-	Title    string `json:"title"`
-	Summary  string `json:"summary"`
-	State    string `json:"state,omitempty"`
-	TenantID string `json:"tenantId"`
-	Detail   string `json:"detail,omitempty"`
+	ID          string       `json:"id"`
+	Title       string       `json:"title"`
+	Summary     string       `json:"summary"`
+	State       string       `json:"state,omitempty"`
+	TenantID    string       `json:"tenantId"`
+	Detail      string       `json:"detail,omitempty"`
+	Measurement *Measurement `json:"measurement,omitempty"`
 }
 
 type Authenticator interface {
@@ -106,18 +117,43 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "forbidden", http.StatusForbidden)
 		return
 	}
-	records, err := h.Reader.List(r, session, section)
+	var records []Item
+	var page *PageInfo
+	if r.URL.Query().Has("pageSize") || r.URL.Query().Has("after") || r.URL.Query().Has("search") || r.URL.Query().Has("state") {
+		reader, ok := h.Reader.(PageReader)
+		if !ok {
+			http.Error(w, "private pagination unavailable", http.StatusServiceUnavailable)
+			return
+		}
+		var info PageInfo
+		records, info, err = reader.Page(r, session, section)
+		page = &info
+	} else {
+		records, err = h.Reader.List(r, session, section)
+	}
+	if errors.Is(err, ErrPageQuery) {
+		http.Error(w, "invalid private page query", http.StatusBadRequest)
+		return
+	}
+	if errors.Is(err, ErrPageScope) {
+		http.Error(w, "forbidden", http.StatusForbidden)
+		return
+	}
 	if err != nil {
 		http.Error(w, "private data unavailable", http.StatusServiceUnavailable)
 		return
 	}
-	if len(records) > 500 {
+	if len(records) > 500 || page != nil && (page.Size < 1 || page.Size > 100 || len(records) > page.Size || len(page.Next) > 2048 || page.Next != "" && len(records) != page.Size) {
 		http.Error(w, "private result too large", http.StatusServiceUnavailable)
 		return
 	}
+	summaryLimit, detailLimit := 1000, 2000
+	if section == "advice" {
+		summaryLimit, detailLimit = 3500, 8000
+	}
 	found := map[string]bool{}
 	for _, item := range records {
-		if item.TenantID != session.TenantID || item.ID == "" || found[item.ID] || len(item.Title) > 160 || len(item.Summary) > 1000 || len(item.Detail) > 2000 {
+		if item.TenantID != session.TenantID || item.ID == "" || found[item.ID] || len(item.Title) > 160 || len(item.Summary) > summaryLimit || len(item.Detail) > detailLimit {
 			http.Error(w, "private projection rejected", http.StatusServiceUnavailable)
 			return
 		}
@@ -128,9 +164,10 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	_ = json.NewEncoder(w).Encode(struct {
-		Version  string `json:"version"`
-		TenantID string `json:"tenantId"`
-		Section  string `json:"section"`
-		Items    []Item `json:"items"`
-	}{"grow-private-v1", session.TenantID, section, records})
+		Version  string    `json:"version"`
+		TenantID string    `json:"tenantId"`
+		Section  string    `json:"section"`
+		Items    []Item    `json:"items"`
+		Page     *PageInfo `json:"page,omitempty"`
+	}{"grow-private-v1", session.TenantID, section, records, page})
 }

@@ -3,3 +3,19 @@
 
 /* Keep the private header and grid within actual 320–390px mobile viewports. */
 .workspace-shell,.workspace-layout,.workspace-layout>section,.workspace-grid,.workspace-forms{min-width:0;max-width:100%}.workspace-card{min-width:0}@media(max-width:640px){.header{flex-wrap:wrap;gap:12px;padding:16px}.header .brand{min-width:0;font-size:23px}.header nav{display:flex;order:3;width:100%;gap:12px}.header .state{margin-left:auto}.workspace-shell{padding:18px}.workspace-actions{align-items:stretch}.workspace-action{padding:16px}.workspace-action input,.workspace-action select{min-width:0}}
+
+/* R09: page/search controls and private result focus, responsive to 320px. */
+.workspace-search,.workspace-pagination,.workspace-chart,.workspace-empty{grid-column:1/-1;min-width:0}
+.workspace-search{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;border:1px solid #66896e;padding:16px;border-radius:8px}
+.workspace-search h3{grid-column:1/-1;margin:0 0 4px}.workspace-search label{display:flex;flex-direction:column;gap:6px;color:#edf5ed}
+.workspace-search input{width:100%;min-width:0;min-height:44px;padding:10px;background:#0e271e;color:#fff;border:1px solid #66896e;border-radius:4px}
+.workspace-search button,.workspace-pagination button,.workspace-record-actions button,.workspace-grid>button{min-height:44px;padding:10px 14px;background:#c2e68f;color:#133123;border:0;border-radius:4px;font-weight:700}
+.workspace-pagination{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:12px 0}
+.workspace-pagination button:disabled{opacity:.55;cursor:not-allowed}
+.workspace-nav button[aria-current=page]{background:#c2e68f;color:#133123;font-weight:700}
+.workspace-record-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.workspace-record-actions code{display:block;flex-basis:100%;overflow-wrap:anywhere;font-size:12px;color:#dceadf;user-select:all}
+.workspace-chart{margin:0;background:#17372b;border:1px solid #66896e;border-radius:8px;padding:16px;color:#c2e68f}
+.workspace-chart svg{width:100%;height:auto}.workspace-chart figcaption,.workspace-chart p{color:#edf5ed}
+.workspace-empty{color:#edf5ed;padding:12px;background:#17372b;border-radius:6px}
+.workspace-layout button:focus-visible,.workspace-layout input:focus-visible,.workspace-layout select:focus-visible,#workspace:focus-visible{outline:3px solid #f9dd87;outline-offset:3px}
+@media(max-width:640px){.workspace-search{grid-template-columns:1fr}.workspace-pagination button{flex:1 1 100px}.workspace-record-actions button{flex:1 1 130px}}

@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–GROW-R08 closed; GROW-R09 proposed, not initiated; subsequent milestones proposed pending authorization",
+  "scope_authorization": "GROW-R01–R08 closed; GROW-R09 assigned",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -770,7 +770,42 @@
     {
       "id": "GROW-R09",
       "title": "Dashboard completeness, accessibility and scaling",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "qualified_sha": "6eedc9e0f567018b8ace779d340ac3098dd2538d",
+      "qualified_on": "2026-12-26",
+      "qualification_run": 52034059172,
+      "initial_qualification_sha": "b94ca1954a8b4615d346677651623b299cd47dde",
+      "initial_qualification_run": 52033747426,
+      "qualification": {
+        "migration_assertions_passed": 9,
+        "go_unit_tests_and_subtests_passed": 74,
+        "commercial_dashboard_tests_passed": 1,
+        "dashboard_gateway_tests_and_subtests_passed": 11,
+        "web_tests_passed": 21,
+        "chromium": "PASS",
+        "viewports": [
+          "390x844",
+          "768x1024",
+          "1280x800"
+        ],
+        "plant_records": 12000,
+        "observation_records": 20000,
+        "authorized_observations_traversed": 12000,
+        "harvests": 650,
+        "ledger_events": 701,
+        "sections": 14,
+        "format_equivalence": "PASS"
+      },
+      "evidence": {
+        "initial_archive": "aa924d2668d57f9f316a8f782853451c6e5fb928",
+        "initial_entries": 26,
+        "corrective_archive": "bd1924a63bec0eb13a7022815bf0136e31ed713d",
+        "corrective_entries": 14,
+        "manifest_entries_verified": 40
+      },
+      "integration": "PENDING",
+      "release": "NO_GO"
     },
     {
       "id": "GROW-R10",

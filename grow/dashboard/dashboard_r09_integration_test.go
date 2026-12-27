@@ -180,9 +180,23 @@ func TestR09CommercialDashboardAndLocalWorkflows(t *testing.T) {
 	// Complete ledger navigation and export above the former 500-row cap.
 	lid := requestID(t)
 	post(owner, "inventory", map[string]any{"operation": "create", "requestId": lid, "facilityId": facilityA, "zoneId": zoneA, "kind": "INPUT", "unit": "g", "label": "R09 commercial lot", "amount": 10}, 204)
-	exec(`INSERT INTO grow_private.inventory_ledger_v2(tenant_id,event_id,lot_id,facility_id,zone_id,kind,quantity,reason,actor_subject,source,idempotency_key,occurred_at)
+	tx, err = admin.Begin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = tx.Exec("SELECT set_config('grow.tenant_id',$1,true)", tenantA); err != nil {
+		tx.Rollback()
+		t.Fatal(err)
+	}
+	if _, err = tx.Exec(`INSERT INTO grow_private.inventory_ledger_v2(tenant_id,event_id,lot_id,facility_id,zone_id,kind,quantity,reason,actor_subject,source,idempotency_key,occurred_at)
  SELECT $1::uuid,gen_random_uuid(),$2::uuid,$3::uuid,$4::uuid,'RECEIVE',1,'R09 counted receipt','ci-owner','r09-fixture','r09-receipt:'||i,$5::timestamptz
- FROM generate_series(1,700) i`, tenantA, lid, facilityA, zoneA, now)
+ FROM generate_series(1,700) i`, tenantA, lid, facilityA, zoneA, now); err != nil {
+		tx.Rollback()
+		t.Fatal(err)
+	}
+	if err = tx.Commit(); err != nil {
+		t.Fatal(err)
+	}
 	trace := url.Values{"pageSize": {"100"}, "facilityId": {facilityA}, "zoneId": {zoneA}, "lotId": {lid}}
 	entries := walk(reviewer, "inventory", trace, 702)
 	if entries[0].State != "RECONCILED" || !strings.Contains(entries[0].Summary, "710") {

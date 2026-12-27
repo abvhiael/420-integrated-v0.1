@@ -9,11 +9,11 @@ import (
 )
 
 type Session struct {
-	TenantID  string
-	SubjectID string
-	Sections  []string
-	Actions   []string
-	ExpiresAt time.Time
+	TenantID   string
+	SubjectID  string
+	Sections   []string
+	Actions    []string
+	ExpiresAt  time.Time
 	Role       string
 	FacilityID string
 	ZoneID     string
@@ -164,9 +164,9 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	_ = json.NewEncoder(w).Encode(struct {
-		Version  string `json:"version"`
-		TenantID string `json:"tenantId"`
-		Section  string `json:"section"`
+		Version  string    `json:"version"`
+		TenantID string    `json:"tenantId"`
+		Section  string    `json:"section"`
 		Items    []Item    `json:"items"`
 		Page     *PageInfo `json:"page,omitempty"`
 	}{"grow-private-v1", session.TenantID, section, records, page})

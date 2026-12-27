@@ -45,8 +45,8 @@ export function tokenSlot(space,seat,occupants=[seat]){
  if(count===1)return {x:b.x,y:b.y};
  // A crowded tile fans toward the interior, never outside the board. Every piece
  // retains its full size and seat ring; offsets are only for actual co-location.
- const col=i%Math.min(count,3),row=Math.floor(i/3),cols=Math.min(3,count-row*3),t=(col-(cols-1)/2)*52,depth=row*48;
- if(space%10===0){const sx=space===0||space===30?-1:1,sy=space===0||space===10?-1:1;return {x:b.x+sx*(col*48),y:b.y+sy*depth};}
+ const col=i%Math.min(count,3),row=Math.floor(i/3),cols=Math.min(3,count-row*3),t=(col-(cols-1)/2)*64,depth=row*64;
+ if(space%10===0){const sx=space===0||space===30?-1:1,sy=space===0||space===10?-1:1;return {x:b.x+sx*(col*64),y:b.y+sy*depth};}
  if(space<10)return {x:b.x+t,y:b.y-depth};
  if(space<20)return {x:b.x+depth,y:b.y+t};
  if(space<30)return {x:b.x+t,y:b.y+depth};
@@ -63,7 +63,8 @@ export function propertySlot(space){
 export function boardView(snapshot,choices){
  const s=restoreGame(snapshot);
  if(!Array.isArray(choices)||choices.length!==s.players.length||new Set(choices.map(x=>x.token)).size!==choices.length||choices.some(x=>!Number.isInteger(x.token)||!PT_TOKENS[x.token]))throw Error('TOKEN_CHOICES');
- return {matchId:s.matchId,seq:s.seq,players:s.players.map((p,i)=>({seat:i,name:String(choices[i].name||'Player '+(i+1)).slice(0,24),token:choices[i].token,color:COLORS[i],space:p.position,locked:p.locked,bankrupt:p.bankrupt,...tokenSlot(p.position,i,s.players.flatMap((q,j)=>!q.bankrupt&&q.position===p.position?[j]:[]).includes(i)?s.players.flatMap((q,j)=>!q.bankrupt&&q.position===p.position?[j]:[]):[i])})),properties:BOARD.filter(b=>b.id).map(b=>({space:b.index,name:b.name,price:b.price,kind:b.kind,...s.assets[b.index],...propertySlot(b.index)}))};
+ const occupants=new Map();for(const [i,p] of s.players.entries())if(!p.bankrupt){if(!occupants.has(p.position))occupants.set(p.position,[]);occupants.get(p.position).push(i);}
+ return {matchId:s.matchId,seq:s.seq,players:s.players.map((p,i)=>({seat:i,name:String(choices[i].name||'Player '+(i+1)).slice(0,24),token:choices[i].token,color:COLORS[i],space:p.position,locked:p.locked,bankrupt:p.bankrupt,...tokenSlot(p.position,i,p.bankrupt?[i]:occupants.get(p.position))})),properties:BOARD.filter(b=>b.id).map(b=>({space:b.index,name:b.name,price:b.price,kind:b.kind,...s.assets[b.index],...propertySlot(b.index)}))};
 }
 const load=(win,src)=>new Promise((resolve,reject)=>{const i=new win.Image();i.onload=()=>{try{resolve(boundedTexture(win,i));}catch(e){reject(e);}};i.onerror=()=>reject(Error('BOARD_ART '+src));i.src=src;});
 export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,status,window:win,motion,low=false}){
@@ -83,7 +84,8 @@ export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,st
    else for(let n=0;n<p.level;n++)ctx.drawImage(grow,-10+n*14,-9,14,18);
    ctx.restore();
   }
-  for(const p of [...view.players].sort((a,b)=>Number(a.seat===override?.seat)-Number(b.seat===override?.seat))){if(p.bankrupt)continue;const pos=override?.seat===p.seat?override:p;
+  const active=override?.seat??state.turn;
+  for(const p of [...view.players].sort((a,b)=>Number(a.seat===active)-Number(b.seat===active))){if(p.bankrupt)continue;const pos=override?.seat===p.seat?override:p;
    ctx.beginPath();ctx.arc(pos.x,pos.y,TOKEN_SIZE/2,0,Math.PI*2);ctx.fillStyle='#121912cc';ctx.fill();ctx.strokeStyle=p.color;ctx.lineWidth=5;ctx.stroke();
    ctx.drawImage(tokens[p.token],pos.x-TOKEN_SIZE/2,pos.y-TOKEN_SIZE/2,TOKEN_SIZE,TOKEN_SIZE);
    label('P'+(p.seat+1),pos.x,pos.y+TOKEN_SIZE/2-4,p.color,19);

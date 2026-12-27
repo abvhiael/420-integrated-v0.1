@@ -88,7 +88,13 @@ export async function mountLocalPotopoly(root){
    if(token!==generation)return;
    board.present(x.before,x.command,x.state);await waitUntil(()=>q('pt-token-canvas').dataset.moving!=='true',5500,token);if(token!==generation)return;board.finish();
    if(token!==generation)return;
-   jackpot.update(x.state);await waitUntil(()=>q('pt-cash-canvas').dataset.animating!=='true',2200,token);if(token!==generation)return;jackpot.finish();
+   const paid=x.state.ledger.slice(x.before.ledger.length).filter(e=>e.amount>0);
+   if(paid.length&&!motion()){
+    const viewport=root.querySelector('.pt-board-viewport'),rect=viewport.getBoundingClientRect();
+    if(rect.top<0||rect.bottom>win.innerHeight)viewport.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+    if(paid.some(e=>e.reason==='high-risk'))status(session.value.seats[x.command.actor].name+' · High Risk · '+money(paid.filter(e=>e.reason==='high-risk').reduce((n,e)=>n+e.amount,0))+' to Chill Zone jackpot');
+   }
+   jackpot.update(x.state);await waitUntil(()=>q('pt-cash-canvas').dataset.animating!=='true',2600,token);if(token!==generation)return;jackpot.finish();
   }catch(err){if(token!==generation)return;board.restore(x.state,session.value.seats);jackpot.restore(x.state);status('Committed match saved; presentation recovered: '+String(err.message).slice(0,100));}
   if(token!==generation)return;busy=false;if(x.reveal&&!conflicted){showCard(x.reveal);}render();
  }

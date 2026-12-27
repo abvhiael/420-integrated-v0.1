@@ -38,7 +38,7 @@ func TestDurableJackpotCASAndReplay(t *testing.T){
 func TestJackpotRecoveryRejectsCorruption(t *testing.T){
  s,e:=NewMatch(2,123,"recovery");if e!=nil{t.Fatal(e)}
  s,e=Apply(s,Command{MatchID:s.MatchID,Seq:0,Actor:0,Kind:"roll",D1:4,D2:5});if e!=nil{t.Fatal(e)}
- for _,mutate:=range []func(*State){func(s *State){s.Pot++},func(s *State){s.PotBills[5]++},func(s *State){s.Ledger[0].Balance++},func(s *State){s.Ledger[0].ID+="x"},func(s *State){s.Ledger=append(s.Ledger,s.Ledger[0])},func(s *State){s.MatchID="other"},func(s *State){s.Ledger[0].Source=29}}{
+ for _,mutate:=range []func(*State){func(s *State){s.Pot++},func(s *State){s.PotBills[5]++},func(s *State){s.Ledger[0].Balance++},func(s *State){s.Ledger[0].ID+="x"},func(s *State){s.Ledger=append(s.Ledger,s.Ledger[0])},func(s *State){s.MatchID="other"},func(s *State){s.Ledger[0].Source=2}}{
   bad:=clone(s);mutate(&bad);raw,_:=json.Marshal(bad);if _,e=Restore(raw);e==nil{t.Fatal("corrupt jackpot accepted")}
  }
 }

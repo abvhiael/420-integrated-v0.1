@@ -68,7 +68,7 @@ export async function mountJackpot({canvas,total,inventory,status,window:win=glo
   const flights=events.map(e=>({entry:e,notes:layoutCash(v.matchId,e.bills).slice(0,MAX_FLIGHTS)}));
   if(!flights.some(f=>f.notes.length))return;
   let start=null;active=true;canvas.dataset.animating='true';canvas.dataset.animations=String(++serial);
-  const duration=720;
+  const duration=1000;
   function tick(now){if(!active)return;if(start===null)start=now;const elapsed=now-start,i=Math.floor(elapsed/duration);if(motion()||i>=flights.length){finish();return;}
    paint();const f=flights[i],t=Math.min(1,(elapsed-i*duration)/duration),ease=t*t*(3-2*t),out=f.entry.reason==='chill',edge=f.entry.actor%2===0?8:CASH_WIDTH-8;
    if(flight){
@@ -77,7 +77,7 @@ export async function mountJackpot({canvas,total,inventory,status,window:win=glo
     // Tax is assessed on the landed square, including movement-card tax.
     const origin=entry.reason==='tax'||entry.reason==='licensing'?BOARD[entry.source]:from;
     const center={x:size/2,y:size/2};
-    flightCanvas.dataset.event=entry.reason;flightCanvas.dataset.amount=String(entry.amount);flightCanvas.dataset.from=String(origin.index);flightCanvas.dataset.target='center';flightCanvas.dataset.progress=String(t);
+    flightCanvas.dataset.event=entry.reason;flightCanvas.dataset.amount=String(entry.amount);flightCanvas.dataset.from=String(origin.index);flightCanvas.dataset.target='center';flightCanvas.dataset.progress=String(t);flightCanvas.dataset.direction=out?'out':'in';
     for(const [j,n] of f.notes.entries()){
      const destination={x:center.x+(n.x-CASH_WIDTH/2)*size*.54/CASH_WIDTH,y:center.y+(n.y-CASH_HEIGHT/2)*size*.54/CASH_WIDTH};
      const a=out?destination:origin,b=out?origin:destination,x=a.x+(b.x-a.x)*ease,y=a.y+(b.y-a.y)*ease-Math.sin(t*Math.PI)*(22+j*3);
@@ -85,6 +85,17 @@ export async function mountJackpot({canvas,total,inventory,status,window:win=glo
      flight.save();flight.translate(x,y);flight.rotate(n.angle+(1-t)*.8);flight.globalAlpha=Math.min(1,5*(out?1-t:t+.15));flight.shadowColor='#000a';flight.shadowBlur=8;flight.drawImage(img,-w/2,-h/2,w,h);
      if(n.count>1){flight.font='bold 17px system-ui';flight.textAlign='center';flight.fillStyle='#fff5d5';flight.strokeStyle='#172117';flight.lineWidth=3;flight.strokeText('×'+fmt(n.count),0,h/2);flight.fillText('×'+fmt(n.count),0,h/2);}flight.restore();
     }
+    // A readable confirmation accompanies the physical notes during the flight.
+    const text=(entry.reason==='high-risk'?'HIGH RISK':entry.reason==='chill'?'JACKPOT':entry.reason.toUpperCase())+' · {const a=out?s.x:edge,b=out?edge:s.x;sprite({...s,x:a+(b-a)*ease,y:out?s.y+(CASH_HEIGHT/2-s.y)*ease:CASH_HEIGHT/2+(s.y-CASH_HEIGHT/2)*ease,angle:s.angle+(out?ease:1-ease)*.6},Math.min(1,4*(out?1-t:t+.1)));}
+   raf=win.requestAnimationFrame(tick);
+  }
+  raf=win.requestAnimationFrame(tick);
+ }
+ canvas.dataset.animations='0';canvas.dataset.animating='false';
+ return Object.assign(createJackpotController({render,animate,finish}),{setQuality(low){setCanvasResolution(canvas,CASH_WIDTH,CASH_HEIGHT,low);if(flightCanvas)setCanvasResolution(flightCanvas,size,size,low);finish();}});
+}
++fmt(entry.amount)+(out?' FROM CHILL ZONE':' TO CHILL ZONE');
+    flight.save();flight.font='bold 24px system-ui';flight.textAlign='center';flight.textBaseline='middle';const tw=flight.measureText(text).width;flight.fillStyle='#172117ee';flight.fillRect(center.x-tw/2-13,center.y-132,tw+26,38);flight.fillStyle='#fff5d5';flight.fillText(text,center.x,center.y-113);flight.restore();
    }else for(const s of f.notes){const a=out?s.x:edge,b=out?edge:s.x;sprite({...s,x:a+(b-a)*ease,y:out?s.y+(CASH_HEIGHT/2-s.y)*ease:CASH_HEIGHT/2+(s.y-CASH_HEIGHT/2)*ease,angle:s.angle+(out?ease:1-ease)*.6},Math.min(1,4*(out?1-t:t+.1)));}
    raf=win.requestAnimationFrame(tick);
   }

@@ -58,7 +58,7 @@ try{
   await p.waitForFunction(()=>document.querySelector('#pt-dice-canvas').dataset.faces==='1,2'&&document.querySelector('#pt-dice-canvas').dataset.rolling==='false');
   const buy=p.locator('#pt-actions button[data-kind="buy"]');phase='buy';await buy.click();
   const before=await p.evaluate(()=>JSON.parse(localStorage.getItem('bonggoggles.potopoly.local.v1')).state);
-  assert.equal(before.seq,2);assert.equal(before.assets[3].owner,0);
+  assert.equal(before.seq,2);assert.equal(before.assets[23].owner,0);
   await settleImages('#pt-players img');
   phase='reload';await p.reload();await p.waitForFunction(()=>!document.querySelector('#pt-resume').disabled,null,{timeout:60000});
   await settleImages('#pt-setup-seats img');phase='resume';await p.locator('#pt-resume').click();await settleImages('#pt-players img');
@@ -78,7 +78,7 @@ try{
   assert.deepEqual(errors,[]);assert.deepEqual(httpFailures,[]);assert.deepEqual(missing,[]);assert.deepEqual(socialRequests,[]);
   console.log('PT16 image lifecycle',JSON.stringify({viewport,cancelled,recovered,httpFailures,missing}));
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-  scenarios.push({viewport,commands:before.seq,property:3,recovery:true,rules:true,walletFree:true,errors,missing,socialRequests,cancelled,recovered,httpFailures});await p.close();
+  scenarios.push({viewport,commands:before.seq,property:23,recovery:true,rules:true,walletFree:true,errors,missing,socialRequests,cancelled,recovered,httpFailures});await p.close();
  }
  const result={status:'PASS',origin,assets,runtime,scenarios,productionMultiplayer:false};
  await writeFile(new URL(process.env.PT16_ORIGIN?'STAGED-BROWSER.json':'PUBLIC.json',evidence),JSON.stringify(result,null,2)+'\n');

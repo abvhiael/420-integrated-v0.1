@@ -1,0 +1,15 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: recognizable larger accumulated note
+    at file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/bong-goggles/web/test/potopoly-ptux02-live.mjs:80:67 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

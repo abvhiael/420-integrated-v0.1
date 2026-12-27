@@ -1,0 +1,183 @@
+name: PT-UX02 correct actual banknote size and outstanding browser dwell
+on:
+  push:
+    branches: [implementation/pt-ux02-visibility]
+    paths: ['.github/workflows/pt-ux02-corrective.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: bonggoggles-pages-production
+  cancel-in-progress: false
+jobs:
+  tabletop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PTUX_EVIDENCE: ${{ github.workspace }}/qualification/ptux02-tabletop
+    outputs:
+      evidence: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 20
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve original successful evidence and verify exact correction
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$PTUX_EVIDENCE"; mkdir -p "$d"
+          git rev-parse HEAD > "$d/SOURCE-SHA"
+          git diff --check 585b8d8267643c1d0dc646917b65d1535505affe HEAD
+          git diff --name-only 585b8d8267643c1d0dc646917b65d1535505affe HEAD > "$d/SCOPE.txt"
+          python3 - <<'PY'
+          import subprocess
+          expected={'.github/workflows/pt-ux02-corrective.yml','bong-goggles/web/core/potopoly-currency.js','bong-goggles/web/test/potopoly-ptux02-live.mjs','docs/games/PT-UX02-VISIBILITY.md'}
+          actual=set(subprocess.check_output(['git','diff','--name-only','585b8d8267643c1d0dc646917b65d1535505affe','HEAD'],text=True).splitlines())
+          assert actual==expected,(actual-expected,expected-actual)
+          PY
+          xargs sha256sum < "$d/SCOPE.txt" > "$d/SOURCE-CHECKSUMS"
+          (cd qualification/ptux02/run-52042811344; test "$(wc -l < SHA256SUMS)" -eq 17; sha256sum -c SHA256SUMS) | tee "$d/retained-original.log"
+          grep -F '# pass 5' qualification/ptux02/run-52042811344/currency-regression.log
+          grep -F '# fail 0' qualification/ptux02/run-52042811344/currency-regression.log
+          node --check bong-goggles/web/core/potopoly-currency.js
+          node --check bong-goggles/web/test/potopoly-ptux02-live.mjs
+          node --input-type=module -e "await import('./bong-goggles/web/core/potopoly-table.js');console.log('Tabletop module import PASS')" | tee "$d/import.log"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptux02-exact-pages-package
+          run-id: 52042811344
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ptux-package
+      - name: Reuse exact retained candidate and replace only corrected currency renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$PTUX_EVIDENCE"; a=qualification/ptux02/run-52042811344
+          (cd "$RUNNER_TEMP/ptux-package"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$d/retained-package.sha256"
+          cmp "$d/retained-package.sha256" "$a/package.sha256"
+          cp "$a"/{original-package.sha256,pages-after.json,previous-runtime.json,currency-regression.log} "$d/"
+          python3 - <<'PY' | tee "$d/package.log"
+          import os,json,hashlib
+          from pathlib import Path
+          d=Path(os.environ['PTUX_EVIDENCE']);pkg=Path(os.environ['RUNNER_TEMP'])/'ptux-package'
+          a=Path('qualification/ptux02/run-52042811344')
+          patch=json.loads((a/'PATCH.json').read_text())
+          def manifest(p):return {n.removeprefix('./'):h for h,n in (l.split('  ',1) for l in p.read_text().splitlines())}
+          old=manifest(d/'retained-package.sha256');original=manifest(d/'original-package.sha256')
+          assert len(old)==len(original)==2125 and len(patch['changed'])==2
+          def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          p='core/potopoly-currency.js';data=(Path('bong-goggles/web')/p).read_bytes()
+          assert 0<len(data)<=16384 and digest(pkg/p)==old[p]
+          (pkg/p).write_bytes(data)
+          now={str(f.relative_to(pkg)):digest(f) for f in pkg.rglob('*') if f.is_file()}
+          assert set(now)==set(old)==set(original)
+          assert {n for n in now if now[n]!=old[n]}=={p}
+          assert {n for n in now if now[n]!=original[n]}=={x['path'] for x in patch['changed']}
+          for x in patch['changed']:
+              assert now[x['path']]==digest(Path('bong-goggles/web')/x['source']),x['path']
+              if x['path']==p:x.update(after=now[p],bytes=len(data))
+          patch.update(retainedCandidate=17948334782,correctiveFiles=1,retainedCandidateFiles=2124)
+          (d/'PATCH.json').write_text(json.dumps(patch,indent=2)+'\n')
+          print('Corrected one module in retained 2125-file candidate; 2123 unchanged vs canonical live release; no rebuild')
+          PY
+          (cd "$RUNNER_TEMP/ptux-package"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$d/package.sha256"
+          node --test --test-name-pattern='restored hundreds|layout stress' bong-goggles/web/test/potopoly-currency.test.js | tee "$d/affected-layout-regression.log"
+      - uses: actions/upload-artifact@v4
+        id: package
+        with:
+          name: ptux02-corrective-exact-pages-package
+          path: ${{ runner.temp }}/ptux-package/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Actual enlarged banknotes and 1500ms computer card dwell on desktop/mobile
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 18765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/ptux-package" > "$RUNNER_TEMP/ptux-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do if curl -fsS http://127.0.0.1:18765/games/potopoly/ >/dev/null; then break; fi; sleep 1; done
+          PTUX_ORIGIN=http://127.0.0.1:18765 node test/potopoly-ptux02-live.mjs 2>&1 | tee "$PTUX_EVIDENCE/browser.log"
+      - name: Seal tabletop evidence and package receipt
+        if: always() && !cancelled()
+        shell: bash
+        env:
+          PACKAGE_ID: ${{ steps.package.outputs.artifact-id }}
+          PACKAGE_DIGEST: ${{ steps.package.outputs.artifact-digest }}
+          RESULT: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          d="$PTUX_EVIDENCE";mkdir -p "$d"
+          printf '%s\n' "$GITHUB_SHA" > "$d/SOURCE-SHA"; printf '%s\n' "$GITHUB_RUN_ID" > "$d/RUN-ID"; printf '%s\n' "$RESULT" > "$d/RESULT"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          Path(os.environ['PTUX_EVIDENCE'],'PACKAGE-RECEIPT.json').write_text(json.dumps({'artifact':os.environ['PACKAGE_ID'],'digest':os.environ['PACKAGE_DIGEST'],'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'result':os.environ['RESULT']},indent=2)+'\n')
+          PY
+          (cd "$d";find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        id: upload
+        with:
+          name: ptux02-corrective-tabletop-evidence
+          path: qualification/ptux02-tabletop/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: tabletop
+    if: always() && !cancelled() && needs.tabletop.outputs.evidence != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qualification/ptux02/
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptux02-corrective-tabletop-evidence
+          path: ${{ runner.temp }}/ptux-evidence
+      - name: Permanently archive and verify available qualification evidence
+        shell: bash
+        env:
+          RESULT: ${{ needs.tabletop.result }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/ptux-evidence";dest="qualification/ptux02/run-$GITHUB_RUN_ID"
+          (cd "$src";sha256sum -c SHA256SUMS;test "$(cat SOURCE-SHA)" = "$GITHUB_SHA")
+          mkdir -p "$dest";cp -a "$src/." "$dest/"
+          python3 - "$dest/RECEIPT.json" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1]).write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],'tabletop':os.environ['RESULT'],'productionMultiplayer':False},indent=2)+'\n')
+          PY
+          (cd "$dest";sha256sum RECEIPT.json >> SHA256SUMS;sha256sum -c SHA256SUMS)
+          branch=implementation/pt-ux02-visibility
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$dest"
+          git commit -m "[skip ci] [CF-Pages-Skip] PT-UX02 archive corrective qualification $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          archived=$(git rev-parse HEAD)
+          git fetch --depth=1 origin "refs/heads/$branch";test "$(git rev-parse FETCH_HEAD)" = "$archived"
+          mkdir -p "$RUNNER_TEMP/ptux-readback";git archive FETCH_HEAD "$dest" | tar -x -C "$RUNNER_TEMP/ptux-readback"
+          (cd "$RUNNER_TEMP/ptux-readback/$dest";sha256sum -c SHA256SUMS)
+          printf 'PTUX02 permanent qualification readback: %s\n' "$archived"

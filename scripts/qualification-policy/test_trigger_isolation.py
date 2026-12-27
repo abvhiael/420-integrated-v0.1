@@ -109,6 +109,30 @@ class WorkflowIsolationTests(unittest.TestCase):
         for altered in (old,new.replace("echo retained","echo omitted"),new.replace("needs.hsm-r16-scope.outputs.isolated != 'true'","needs.hsm-r16-scope.outputs.isolated != 'false'"),new.replace("needs.hsm-r15-scope.outputs.isolated != 'true'","needs.hsm-r15-scope.outputs.isolated != 'false'"),new.replace("implementation/hsm-r16-final-freeze","implementation/anything")):
             with self.assertRaises(ValueError):
                 module.check(new,altered,"explorer-exp-1-9.yml")
+    def test_exp19_hz_r02_exact_wrapper_preserves_all_jobs(self):
+        old = "name: Explorer\non:\n  workflow_dispatch:\n" + module.EXP19_PUSH + "\njobs:\n" + module.EXP19_HSM_R16_GATE + "    runs-on: ubuntu-latest\n    steps:\n      - run: echo retained\n"
+        top, jobs = old.split("\njobs:\n", 1)
+        result = []
+        for line in jobs.splitlines(keepends=True):
+            if line.startswith("  ") and not line.startswith("    ") and line.rstrip().endswith(":"):
+                result.append(line)
+                if line == "  hsm-r16-scope:\n":
+                    result.append("    needs: [hz-r02-scope]\n")
+                continue
+            if line.startswith("    needs: ["):
+                line = line.replace("    needs: [", "    needs: [hz-r02-scope, ", 1)
+            elif line.startswith("    if: "):
+                line = module.EXP19_HZ_R02_PREFIX + line[8:].rstrip("\n") + ")\n"
+            result.append(line)
+        new = top + "\njobs:\n" + module.EXP19_HZ_R02_SCOPE + "".join(result)
+        self.assertTrue(module.check(old, new, "explorer-exp-1-9.yml"))
+        self.assertTrue(module.check(new, new, "explorer-exp-1-9.yml"))
+        for altered in (old, new.replace("echo retained", "echo omitted"),
+                        new.replace("needs.hz-r02-scope.outputs.isolated != 'true'", "needs.hz-r02-scope.outputs.isolated != 'false'", 1),
+                        new.replace("implementation/hz-r02-creative-registry", "implementation/anything", 1)):
+            with self.assertRaises(ValueError):
+                module.check(new, altered, "explorer-exp-1-9.yml")
+
     def test_header_change_fails(self):
         with self.assertRaisesRegex(ValueError,"header"):
             module.check(BASE,GOOD.replace("name: expensive","name: unrelated"),"synthetic")

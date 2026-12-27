@@ -33,7 +33,7 @@ jobs:
           candidate="11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635"
           archive="db5b4648379b8b5efc89831df40da8b5132f74d0"
           prefix="qualification/"+candidate+"/extracted/"
-          expected=set(["contracts/src/creative/core/CreativeProtocolRegistry420.sol","contracts/script/CreativeDeployment420.s.sol","contracts/test/CreativeRegistryDeployment420.t.sol","contracts/config/creative-deployment-v1.json","docs/audit/420hz-r02/README.md","docs/audit/420hz-r01/acceptance-register.json",".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420indexer.yml",".github/workflows/registry-reg-audit-4.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/contracts-hardening.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/creative-indexer.yml",".github/workflows/hz-r02-closeout-scope.yml"])
+          expected=set(["contracts/src/creative/core/CreativeProtocolRegistry420.sol","contracts/script/CreativeDeployment420.s.sol","contracts/test/CreativeRegistryDeployment420.t.sol","contracts/config/creative-deployment-v1.json","docs/audit/420hz-r02/README.md","docs/audit/420hz-r01/acceptance-register.json",".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420indexer.yml",".github/workflows/registry-reg-audit-4.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/contracts-hardening.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/creative-indexer.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/bg-backgammon-qualification.yml","scripts/qualification-policy/verify-trigger-isolation.py","scripts/qualification-policy/test_trigger_isolation.py"])
           def api(endpoint):
               return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+endpoint]))
           def compare(a,b):
@@ -58,7 +58,7 @@ jobs:
               if inherited["merge_base_commit"]["sha"]!=candidate:
                   return False
               closure=contents(prefix+"closure.json",archive)
-              assert hashlib.sha256(closure).hexdigest()=="6d185d41f862036186cf02d98da8684c2ad2faba85b4e166bad14a905a7"
+              assert hashlib.sha256(closure).hexdigest()=="6d185d41f862036186cf02d98da8684c2ad2faba85b4e166bad14a905a7bfa51"
               protected={x["path"] for x in json.loads(closure)["sourceFiles"]}
               protected.update(["contracts/foundry.toml","contracts/config/creative-deployment-v1.json","contracts/config/creative-kernel-v1.fixture.schema.json","contracts/config/deployment-manifest.json","contracts/config/genesis-canonical-addresses.json"])
               if any(f["filename"] in protected for f in inherited["files"]):

@@ -1,0 +1,145 @@
+name: HZ-R03 isolated Creative rights and generation consent qualification
+on:
+  push:
+    branches: ['qualification/hz-r03-rights']
+    paths: ['.github/workflows/hz-r03-isolated-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  rights-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CANDIDATE: 'b227ff40b3a39e2dba6f3a91949f979a706cdb73'
+      FOUNDRY_PROFILE: ci
+      FOUNDRY_CODE_SIZE_LIMIT: '250000'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 'b227ff40b3a39e2dba6f3a91949f979a706cdb73'
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.1
+      - name: Assemble exact Creative import closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          mkdir -p /tmp/hz-r03-contracts /tmp/hz-r03-project/artifacts/contracts
+          printf '%s\n' "$CANDIDATE" > /tmp/hz-r03-contracts/SOURCE
+          forge --version > /tmp/hz-r03-contracts/FOUNDRY
+          python3 - <<'PY'
+          import pathlib, shutil, re, json, hashlib
+          root=pathlib.Path.cwd()
+          dest=pathlib.Path("/tmp/hz-r03-project/contracts")
+          dest.mkdir(parents=True,exist_ok=True)
+          base=root/"contracts"
+          tests=["CreativeKernel420","CreativeKernelAcceptance420","CatalogMetadataRegistry420","CatalogRegistry420","MediaManifestRegistry420","PlaybackAccounting420","PlaybackResolver420","StorageSourceRegistry420","CreativeRegistryDeployment420"]
+          visited=set()
+          def visit(p):
+              p=p.resolve()
+              if p in visited:return
+              assert p.is_relative_to(base) and p.is_file(),p
+              visited.add(p)
+              out=dest/p.relative_to(base)
+              out.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,out)
+              for spec in re.findall(r'\bimport\s+(?:[^;]*?\bfrom\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  assert spec.startswith("."),(p,spec)
+                  visit(p.parent/spec)
+          for name in tests:visit(base/"test"/(name+".t.sol"))
+          for name in ("Decision10DeploySeed420","CreativeDeployment420"):visit(base/"script"/(name+".s.sol"))
+          shutil.copyfile(base/"foundry.toml",dest/"foundry.toml")
+          (dest/"config").mkdir()
+          for name in ("creative-deployment-v1.json","creative-kernel-v1.fixture.schema.json"):
+              shutil.copyfile(base/"config"/name,dest/"config"/name)
+          evidence={"sourceFiles":[{"path":str(p.relative_to(root)),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(visited)],"testFiles":tests,"localOnly":True,"excludedRetainedTests":"Unchanged protocol registry lifecycle/timelock and pure royalty arithmetic fuzz; HZ-R02 retained qualification"}
+          pathlib.Path("/tmp/hz-r03-contracts/closure.json").write_text(json.dumps(evidence,indent=2)+"\n")
+          PY
+      - name: Creative rights, distribution, consent and affected deployment tests
+        shell: bash
+        working-directory: /tmp/hz-r03-project/contracts
+        run: |
+          set -euo pipefail
+          forge test -vv --no-match-test 'testFuzzGrossConservation|testFuzzWrongManifest|invariant_|testCanonicalRegistryExplicitApprovalAndDiscovery|testUnauthorizedRegistrationAndWiring|testRegistryRejectsEOAZeroCommitmentAndVersionRollback|testLifecycleAndHistoricalVersionPreservation|testRealTimelockDelayAndAuthority' 2>&1 | tee /tmp/hz-r03-contracts/rights-tests.log
+      - name: Legacy Decision 10 fixture integration
+        shell: bash
+        working-directory: /tmp/hz-r03-project/contracts
+        run: |
+          set -euo pipefail
+          forge script script/Decision10DeploySeed420.s.sol:Decision10DeploySeed420 --sig "run()" -vvv 2>&1 | tee /tmp/hz-r03-contracts/legacy-seed.log
+          cp ../artifacts/contracts/creative-kernel-v1.fixture.json /tmp/hz-r03-contracts/
+          python3 - <<'PY'
+          import json,pathlib,re
+          p=pathlib.Path
+          fixture=json.loads(p("../artifacts/contracts/creative-kernel-v1.fixture.json").read_text())
+          schema=json.loads(p("config/creative-kernel-v1.fixture.schema.json").read_text())
+          assert set(fixture)==set(schema["required"])
+          for key,value in fixture.items():
+              prop=schema["properties"][key]
+              if "$ref" in prop:prop=schema["$defs"][prop["$ref"].split("/")[-1]]
+              if "const" in prop:assert value==prop["const"],key
+              if "pattern" in prop:assert re.fullmatch(prop["pattern"],value),key
+              if "minimum" in prop:assert value>=prop["minimum"],key
+          print("Legacy fixture manifest verified")
+          PY
+      - name: Seal contract evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/hz-r03-contracts
+          cd /tmp/hz-r03-contracts
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          test -s SHA256SUMS && sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: hz-r03-contract-rights
+          path: /tmp/hz-r03-contracts/
+          if-no-files-found: error
+  generation-consent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CANDIDATE: 'b227ff40b3a39e2dba6f3a91949f979a706cdb73'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 'b227ff40b3a39e2dba6f3a91949f979a706cdb73'
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hz/generate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact generation rights and affected interfaces
+        shell: bash
+        working-directory: hz/generate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          mkdir -p /tmp/hz-r03-generation
+          printf '%s\n' "$CANDIDATE" > /tmp/hz-r03-generation/SOURCE
+          node --version > /tmp/hz-r03-generation/NODE
+          npm run check 2>&1 | tee /tmp/hz-r03-generation/syntax.log
+          node --test test/generation-job.test.js test/compute-adapter.test.js test/provenance.test.js test/project-workspace.test.js test/register-publish.test.js test/milestone-integration.test.js test/production-security.test.js test/production-surfaces.test.js test/rights-consent.test.js 2>&1 | tee /tmp/hz-r03-generation/tests.log
+      - name: Seal generation evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/hz-r03-generation
+          cd /tmp/hz-r03-generation
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          test -s SHA256SUMS && sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: hz-r03-generation-consent
+          path: /tmp/hz-r03-generation/
+          if-no-files-found: error

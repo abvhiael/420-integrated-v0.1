@@ -1,0 +1,640 @@
+{
+  "schema": "420hz-r01-interface-matrix-v1",
+  "baseline": "a071c4a301e40c8a0506c4b7e7d4d675aa18c842",
+  "source": "hz/config/gca-api-interface-contracts-v1.json",
+  "canonicalDependencyIds": {
+    "protocolRegistry": "420/service/protocol-registry/v1",
+    "wallet": "420/service/wallet/v1",
+    "smartAccounts": "420/service/smart-accounts/v1",
+    "identity": "420/service/identity/v1",
+    "rights": "420/service/rights/v1",
+    "resourceProtocol": "420/service/resource-protocol/v1",
+    "pay": "420/service/pay/v1",
+    "ai": "420/service/ai/v1",
+    "computeMarket": "420/service/compute-market/v1",
+    "search": "420/service/search/v1",
+    "notifications": "420/service/notifications/v1",
+    "analytics": "420/service/analytics/v1",
+    "arbitration": "420/service/arbitration/v1"
+  },
+  "interfaces": [
+    {
+      "name": "RegistryDiscovery420Hz",
+      "owner": "ProtocolRegistry",
+      "dependency": "protocolRegistry",
+      "operations": [
+        "ResolveService",
+        "ResolveCompatibleVersion",
+        "CheckActiveState"
+      ],
+      "consumes": [
+        "serviceId",
+        "minimumVersion",
+        "expectedInterfaceCommitment"
+      ],
+      "returns": [
+        "resolvedServiceRef",
+        "version",
+        "active/deprecated state",
+        "interface/manifest commitment"
+      ],
+      "forbidden": [
+        "invent service identity",
+        "treat cached deprecated service as active",
+        "grant app authority from registration alone"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R02",
+      "repositoryCandidates": [
+        {
+          "path": "contracts/src/libraries/ServiceIds420.sol",
+          "blob": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "config/genesis-consumer-services.json",
+          "blob": "c7a2041908e8acf11ea63f80169ae44aef50b45b",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/web/runtime-config.js",
+          "blob": "474c42ebe3f7837cb19325771f78df7b0a18624b",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "WalletAuthorization420Hz",
+      "owner": "Wallet/SmartAccount",
+      "dependency": "wallet+smartAccounts",
+      "operations": [
+        "RequestActorAuthorization",
+        "RequestTypedSignatureOrCapability",
+        "CheckSessionCapability"
+      ],
+      "consumes": [
+        "operation/domain/resource/payload commitment",
+        "chain/network",
+        "expiry"
+      ],
+      "returns": [
+        "actorRef",
+        "authorization/capability reference",
+        "scope/expiry"
+      ],
+      "forbidden": [
+        "receive private keys/mnemonics",
+        "treat wallet connection alone as approval",
+        "broaden capability scope"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R08",
+      "repositoryCandidates": [
+        {
+          "path": "wallet/mobile/core/dapp-session.js",
+          "blob": "15800f5fe0ac97da6a3bf7fe888a057fd643f9f1",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "wallet/mobile/core/session-capabilities.js",
+          "blob": "416ea4162bfebb386925f0c2b538209564999c82",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/production-security.js",
+          "blob": "4ca16867d50f1ec1cc2469963e1a677627002524",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "AIGeneration420Hz",
+      "owner": "420AI",
+      "dependency": "ai",
+      "operations": [
+        "QuoteGeneration",
+        "SubmitGeneration",
+        "GetGenerationStatus",
+        "CancelGeneration",
+        "GetResultManifest"
+      ],
+      "consumes": [
+        "GenerationIntent/request commitment",
+        "model/capability constraints",
+        "privacy/verification profile",
+        "payer max/deadline"
+      ],
+      "returns": [
+        "quote/reference",
+        "AI job/request refs",
+        "lifecycle state",
+        "provider/model/version refs",
+        "result/manifest commitments"
+      ],
+      "forbidden": [
+        "accept provider prose as canonical success",
+        "bypass ComputeMarket/Vault economics",
+        "broaden payer/provider/privacy constraints"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R09",
+      "repositoryCandidates": [
+        {
+          "path": "services/420ai-provider/src/runtime.js",
+          "blob": "6f87643439e49dd01b6adbe708349acda465782c",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "services/420ai-provider/src/index.js",
+          "blob": "ad87f1acd7b66dcdcf514eb576af8c9c668aae5a",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/provider.js",
+          "blob": "83fac447bf10a8deb13b1d7f4ceb97d7966e4b4f",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "ComputeExecution420Hz",
+      "owner": "ComputeMarket",
+      "dependency": "computeMarket",
+      "operations": [
+        "ObserveCapacityOrOffer",
+        "ObserveAcceptedMatch",
+        "ObserveVerification",
+        "ObserveSettlementOrRefund"
+      ],
+      "consumes": [
+        "AI/Compute request/job/provider/resource references"
+      ],
+      "returns": [
+        "capacity/offer observation",
+        "accepted price/match refs",
+        "verification outcome",
+        "settlement/refund state"
+      ],
+      "forbidden": [
+        "420Hz direct arbitrary matching rewrite",
+        "caller-selected beneficiary",
+        "treat observation as authority beyond ComputeMarket",
+        "duplicate settlement"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R09",
+      "repositoryCandidates": [
+        {
+          "path": "services/compute-api/src/job-api.ts",
+          "blob": "a2cf475d5755b0f3696c6d99d506162d0814d57a",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/compute-adapter.js",
+          "blob": "61cb51ebf82b24be1d2c2aaaf7192ccb1560e956",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "CreativeRights420Hz",
+      "owner": "Creative Protocol / 420 Rights",
+      "dependency": "rights",
+      "operations": [
+        "ResolveCreatorWorkRecording",
+        "CheckReferenceAuthorization",
+        "CheckDerivativeAuthorization",
+        "RegisterWorkRecordingIntent",
+        "PublishReleaseIntent",
+        "ResolveRightsOrLicense"
+      ],
+      "consumes": [
+        "native Creator/Work/Recording IDs",
+        "contributor/right/license/provenance refs",
+        "Wallet authorization"
+      ],
+      "returns": [
+        "canonical IDs/state",
+        "authorization/rights result",
+        "registration/publication result refs"
+      ],
+      "forbidden": [
+        "rehash native IDs into competing canonical IDs",
+        "infer rights from upload/provider metadata",
+        "rewrite Rights from moderation/UI state"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R03/HZ-R11",
+      "repositoryCandidates": [
+        {
+          "path": "contracts/src/creative/rights/AuthorizationRegistry420.sol",
+          "blob": "0714fc73fc3ec97aed32acc006ec08f067a56e94",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "contracts/src/creative/rights/RightsRegistry420.sol",
+          "blob": "c5425f0dfa28fae25f9de08a694c34e864b4a9b1",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/register-publish.js",
+          "blob": "b31b8ee76470aae81ff9200342a3d1f038db7658",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "Storage420Hz",
+      "owner": "Resource Protocol / qualified storage",
+      "dependency": "resourceProtocol",
+      "operations": [
+        "PutPrivateArtifact",
+        "PutPublicArtifact",
+        "GetArtifact",
+        "VerifyArtifact",
+        "RequestApplicationDeletion"
+      ],
+      "consumes": [
+        "bytes or upload reference",
+        "content commitment",
+        "privacy/retention class",
+        "owner/controller authorization"
+      ],
+      "returns": [
+        "StorageObjectRef/manifest ref",
+        "integrity result",
+        "availability/proof metadata where supported"
+      ],
+      "forbidden": [
+        "claim universal physical deletion authority",
+        "serve hash-mismatched bytes",
+        "widen visibility",
+        "store secrets in public metadata"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R10",
+      "repositoryCandidates": [
+        {
+          "path": "sdk/storage420/client.go",
+          "blob": "9de616441a4859c8b4a2b8c99147245bb82c8e8b",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "sdk/storage420/http.go",
+          "blob": "5ec36555e0787ef6b1adc662b6e3b233016cdb19",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/project-workspace.js",
+          "blob": "3b40d5857d9d2ebd418f3f72b1fc15c79428c01c",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "IdentityEligibility420Hz",
+      "owner": "420Identity / approved verifier",
+      "dependency": "identity",
+      "operations": [
+        "ResolvePublicProfile",
+        "CheckEligibilityPredicate",
+        "VerifyBallotScopedEligibility"
+      ],
+      "consumes": [
+        "profile/credential reference or privacy-preserving proof reference",
+        "predicate",
+        "audience/domain/ballot/policy context"
+      ],
+      "returns": [
+        "minimum-disclosure eligibility result",
+        "profile presentation fields when public",
+        "ballot-scoped voter/nullifier reference when qualified"
+      ],
+      "forbidden": [
+        "return raw legal identity by default",
+        "treat profile as Wallet authority",
+        "claim unique-human without qualified proof"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R08/HZ-R14",
+      "repositoryCandidates": [
+        {
+          "path": "hz/generate/src/award-voting.js",
+          "blob": "732a86adbfa771c0338eb4c1a755bf9331136de7",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/production-security.js",
+          "blob": "4ca16867d50f1ec1cc2469963e1a677627002524",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "PaymentHandoff420Hz",
+      "owner": "420Pay / canonical payment rails",
+      "dependency": "pay",
+      "operations": [
+        "CreateExplicitPaymentIntent",
+        "ObservePaymentSettlement"
+      ],
+      "consumes": [
+        "payer authorization",
+        "amount/asset/purpose/beneficiary reference"
+      ],
+      "returns": [
+        "payment reference",
+        "settlement status"
+      ],
+      "forbidden": [
+        "replace Compute/Vault job funding authority",
+        "grant interpersonal/community/Awards authority",
+        "fabricate settlement from intent"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R05/HZ-R14",
+      "repositoryCandidates": [
+        {
+          "path": "hz/generate/src/award-prizes.js",
+          "blob": "c864ed8a2d6fe55b2fdc373527627f0e2f35ce13",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "contracts/src/creative/economics/RoyaltyRouter420.sol",
+          "blob": "3d905722ddc327178dd9d0d56f3d19e16e5cbd6d",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "IndexerSearchRead420Hz",
+      "owner": "420Indexer / 420Search",
+      "dependency": "search",
+      "operations": [
+        "QueryPublicCatalog",
+        "QueryPublicCreatorsRecordings",
+        "QueryPublicCommunity",
+        "QueryCharts",
+        "QueryAwardsHistory"
+      ],
+      "consumes": [
+        "public filters/query",
+        "cursor",
+        "requested freshness"
+      ],
+      "returns": [
+        "rebuildable public projections",
+        "cursor",
+        "source/freshness/checkpoint metadata"
+      ],
+      "forbidden": [
+        "expose private/unlisted data",
+        "authorize writes",
+        "override canonical source state",
+        "hide stale/degraded context on security-sensitive reads"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R15",
+      "repositoryCandidates": [
+        {
+          "path": "search/httpapi/handler.go",
+          "blob": "5218ca3b6ac1112cc3adb4ebba98570216294404",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "search/indexerclient/client.go",
+          "blob": "d8c17290bbbc2616c465e22ed36dbfb24de1b965",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "creative-indexer/src/discovery-store.ts",
+          "blob": "61d8d5455615bcc828e1dad39a84313bd6fa8589",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "Notifications420Hz",
+      "owner": "420Notifications",
+      "dependency": "notifications",
+      "operations": [
+        "PublishEligibleNotificationEvent",
+        "ObserveDeliveryStatus"
+      ],
+      "consumes": [
+        "minimum-disclosure event envelope",
+        "recipient/subscription selector owned by Notifications"
+      ],
+      "returns": [
+        "delivery/reference status"
+      ],
+      "forbidden": [
+        "mutate source state",
+        "bypass recipient privacy/opt-in",
+        "treat delivery success/failure as source authorization"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R15",
+      "repositoryCandidates": [
+        {
+          "path": "notifications/runtime/delivery_api.go",
+          "blob": "9f4762dc8bf814a26be60dadafb0759ab684d7fd",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "notifications/api/service.go",
+          "blob": "99f0ef27db60dddd66cb0144047dbb8b7956d8b3",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/cross-service.js",
+          "blob": "cba2fa4a7f34be0938244e6d82ebcb71a9f6ceae",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "Analytics420Hz",
+      "owner": "420Analytics",
+      "dependency": "analytics",
+      "operations": [
+        "PublishPrivacySafeAggregateSignal",
+        "QueryAggregateMetrics"
+      ],
+      "consumes": [
+        "public or privacy-safe aggregate event/snapshot references"
+      ],
+      "returns": [
+        "derived aggregate metrics"
+      ],
+      "forbidden": [
+        "ingest raw private prompts/drafts/Identity proofs/evidence",
+        "become Chart/Awards/rights/payment authority"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R15",
+      "repositoryCandidates": [
+        {
+          "path": "analytics/httpapi/server.go",
+          "blob": "9811f90fd6774d7c0b89b7f400b8fc6e088c2012",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "analytics/indexerclient/client.go",
+          "blob": "94255eaf90e00178cfffd0f3010f7d77cd09493a",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/generate/src/cross-service.js",
+          "blob": "cba2fa4a7f34be0938244e6d82ebcb71a9f6ceae",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    },
+    {
+      "name": "Arbitration420Hz",
+      "owner": "420Arbitration",
+      "dependency": "arbitration",
+      "operations": [
+        "OpenExplicitCase",
+        "ObserveCase",
+        "SubmitAuthorizedEvidenceRef",
+        "ObserveFinalizedRuling"
+      ],
+      "consumes": [
+        "registered domain/origin/parties/policy/evidence/remedy commitments"
+      ],
+      "returns": [
+        "case/ruling/finality/remedy references"
+      ],
+      "forbidden": [
+        "automatic invocation",
+        "ambient remedy execution",
+        "direct fund/rights/Identity/Wallet/Governance/AwardResult mutation"
+      ],
+      "compatibility": "OPEN: logical specification present; current schema/ABI, adapter and deployed compatibility not qualified",
+      "remediation": "HZ-R12",
+      "repositoryCandidates": [
+        {
+          "path": "wallet/web/core/arbitration-storage-bridge.js",
+          "blob": "91e58305e9de3b26f2a6c94614eb48bdc55956ec",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        },
+        {
+          "path": "hz/config/gca-moderation-dispute-v1.json",
+          "blob": "5a72ae9e14f7fe341e6092d293fe2ed68608a892",
+          "status": "PINNED_PATH_PRESENT; semantic adapter compatibility not established"
+        }
+      ]
+    }
+  ],
+  "authoritySystems": [
+    {
+      "id": "wallet",
+      "name": "420 Wallet / SmartAccount",
+      "authority": "canonical user account execution, signing, session/capability and spending authorization",
+      "hzRole": "request reviewed actions and receive explicit authorization results",
+      "forbidden": "420Hz may not treat wallet connection as signing/spending authority"
+    },
+    {
+      "id": "identity",
+      "name": "420Identity",
+      "authority": "optional pseudonymous profiles, issuer/credential state and validity",
+      "hzRole": "consume optional public/profile/credential assertions when product policy requires them",
+      "forbidden": "420Hz may not manufacture identity assurance or make Identity mandatory for ordinary pseudonymous use unless a later policy explicitly requires it"
+    },
+    {
+      "id": "ai",
+      "name": "420AI",
+      "authority": "model/model-version identity, AI workload/request constraints, privacy and verification policy, AI-level result commitment/lifecycle",
+      "hzRole": "translate reviewed 420Hz generation intent into bounded AI requests and consume verified results",
+      "forbidden": "420Hz may not create a second AI provider/model/request/result authority"
+    },
+    {
+      "id": "compute",
+      "name": "420 ComputeMarket",
+      "authority": "compute provider/node/resource/offer/request/match/job/receipt/verification and settlement entitlement state",
+      "hzRole": "consume execution capacity through 420AI or a qualified adapter",
+      "forbidden": "420Hz may not become matcher, worker, verifier, escrow or settlement authority"
+    },
+    {
+      "id": "creative",
+      "name": "420 Creative Protocol / 420Hz kernel",
+      "authority": "CreatorProfile, Work, Recording, contributors, rights, authorization, licenses, royalty schedules and royalty settlement state",
+      "hzRole": "register reviewed generated outputs only after rights/provenance checks and explicit user publication intent",
+      "forbidden": "generation success may not imply Work/Recording registration, publication, ownership, permission or royalty entitlement"
+    },
+    {
+      "id": "pay",
+      "name": "420Pay",
+      "authority": "invoice/payment identity and lifecycle, bounded settlement authorization, refund/accounting state",
+      "hzRole": "use canonical payment rails for user-facing purchases/prizes when required",
+      "forbidden": "420Hz may not create alternate payment finality, refund or arbitrary spending authority"
+    },
+    {
+      "id": "resource",
+      "name": "420ResourceProtocol / 420Store",
+      "authority": "provider/service policy, offers/agreements/commitments, proof receipts and bounded storage/resource settlement control state",
+      "hzRole": "store or reference draft/published artifacts through canonical storage/resource interfaces",
+      "forbidden": "stored bytes, provider credentials or application URLs do not become protocol authority; private bytes remain off-chain"
+    },
+    {
+      "id": "indexer",
+      "name": "420Indexer",
+      "authority": "none over protocol state; rebuildable projection of canonical sources with provenance/finality context",
+      "hzRole": "serve catalog/community/award projections and history",
+      "forbidden": "420Hz may not treat indexer disagreement as override of canonical chain/protocol state"
+    },
+    {
+      "id": "search",
+      "name": "420Search",
+      "authority": "none over protocol state; replaceable discovery/ranking projection over qualified Indexer/public sources",
+      "hzRole": "public discovery, filters, charts/search entry points where appropriate",
+      "forbidden": "ranking, trending or sponsored placement may not rewrite rights, identity, award results or canonical fields"
+    },
+    {
+      "id": "notifications",
+      "name": "420Notifications",
+      "authority": "none over originating events; opt-in presentation/delivery state only",
+      "hzRole": "deliver generation, publication, community and award alerts with source provenance",
+      "forbidden": "notification actions may not sign transactions, transfer assets or mutate underlying state"
+    },
+    {
+      "id": "commons",
+      "name": "420Commons",
+      "authority": "community spaces/channels and their membership/role authority",
+      "hzRole": "integrate only if 420Hz later exposes shared spaces/channels",
+      "forbidden": "420Hz follows/favorites/playlists may not silently become alternate Commons membership/channel authority"
+    },
+    {
+      "id": "governance",
+      "name": "420Governance / 420 Civic",
+      "authority": "canonical governed policy mutation and delayed execution through GovernanceTimelock/Civic",
+      "hzRole": "consume governance only for policies that are explicitly governed",
+      "forbidden": "ordinary generation, social interaction, nomination or voting UX may not inherit protocol-governance authority"
+    },
+    {
+      "id": "arbitration",
+      "name": "420Arbitration",
+      "authority": "domain-scoped policy, case/evidence/resolver/ruling/appeal/finality coordination",
+      "hzRole": "refer disputes to canonical Arbitration domains when later policy requires it and consume finalized rulings through the owning protocol",
+      "forbidden": "420Hz or Arbitration may not bypass the origin protocol's authorization/accounting/remedy execution"
+    },
+    {
+      "id": "registry",
+      "name": "420Registry / ProtocolRegistry",
+      "authority": "canonical service/component publication, versioning and discovery metadata",
+      "hzRole": "resolve approved deployed dependencies",
+      "forbidden": "Registry discovery does not grant runtime mutation, payment, governance, rights or execution authority"
+    }
+  ],
+  "compatibilityStatus": "STATIC LOGICAL CORRESPONDENCE PASS; operation-level runtime, ABI and deployed adapter compatibility remains OPEN per owning milestone.",
+  "staticVerification": {
+    "source": "contracts/src/libraries/ServiceIds420.sol",
+    "sourceBlob": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd",
+    "canonicalDependencyIdsMatched": 13,
+    "logicalInterfacesMatched": 12,
+    "qualificationSha": "d8959f29decf89a79247f170c4f04c85e489a406",
+    "limitations": "All 13 canonical dependency strings occur in ServiceIds420.sol and 12 logical names/operations match the manifest. Runtime-config service ID is a placeholder; service resolution, operation semantics, schemas, ABI and production adapter authentication remain assigned to the owning milestones. No runtime compatibility claim."
+  }
+}

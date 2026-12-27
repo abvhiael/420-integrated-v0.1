@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "deliverable": "GFX-01-D02",
+  "programme": "ABL-GFX-01",
+  "houseStyle": "Little Critters Underground",
+  "colourSpace": "sRGB",
+  "status": "canonical-design-baseline-pending-milestone-acceptance",
+  "authority": {
+    "guide": "art-direction.md",
+    "referencePlate": "ART-08",
+    "rule": "Written values in this registry take precedence over generated swatches, labels and colour codes in reference illustrations. No values changed from GFX-01-D01."
+  },
+  "colours": [
+    {
+      "id": "cannabis-green",
+      "name": "Cannabis Green",
+      "hex": "#547440",
+      "family": "primary"
+    },
+    {
+      "id": "harvest-gold",
+      "name": "Harvest Gold",
+      "hex": "#D5A43C",
+      "family": "primary"
+    },
+    {
+      "id": "burnt-orange",
+      "name": "Burnt Orange",
+      "hex": "#BF6835",
+      "family": "primary"
+    },
+    {
+      "id": "psychedelic-purple",
+      "name": "Psychedelic Purple",
+      "hex": "#80568F",
+      "family": "primary"
+    },
+    {
+      "id": "vintage-turquoise",
+      "name": "Vintage Turquoise",
+      "hex": "#529B95",
+      "family": "primary"
+    },
+    {
+      "id": "brick-red",
+      "name": "Brick Red",
+      "hex": "#AA4A42",
+      "family": "primary"
+    },
+    {
+      "id": "rolling-paper",
+      "name": "Rolling Paper",
+      "hex": "#EFE0B8",
+      "family": "primary"
+    },
+    {
+      "id": "underground-ink",
+      "name": "Underground Ink",
+      "hex": "#292823",
+      "family": "primary"
+    },
+    {
+      "id": "forest-green",
+      "name": "Forest Green",
+      "hex": "#354D38",
+      "family": "environmental"
+    },
+    {
+      "id": "sage",
+      "name": "Sage",
+      "hex": "#A4B18A",
+      "family": "environmental"
+    },
+    {
+      "id": "dusty-olive",
+      "name": "Dusty Olive",
+      "hex": "#85834D",
+      "family": "environmental"
+    },
+    {
+      "id": "sunbaked-earth",
+      "name": "Sunbaked Earth",
+      "hex": "#B88D65",
+      "family": "environmental"
+    },
+    {
+      "id": "tobacco-brown",
+      "name": "Tobacco Brown",
+      "hex": "#79543D",
+      "family": "environmental"
+    },
+    {
+      "id": "faded-denim",
+      "name": "Faded Denim",
+      "hex": "#59758B",
+      "family": "environmental"
+    },
+    {
+      "id": "morning-sky",
+      "name": "Morning Sky",
+      "hex": "#B3CCD0",
+      "family": "environmental"
+    },
+    {
+      "id": "asphalt-grey",
+      "name": "Asphalt Grey",
+      "hex": "#666560",
+      "family": "environmental"
+    },
+    {
+      "id": "acid-lime",
+      "name": "Acid Lime",
+      "hex": "#B9CF49",
+      "family": "accent"
+    },
+    {
+      "id": "cosmic-pink",
+      "name": "Cosmic Pink",
+      "hex": "#CA638A",
+      "family": "accent"
+    },
+    {
+      "id": "electric-violet",
+      "name": "Electric Violet",
+      "hex": "#7655C4",
+      "family": "accent"
+    },
+    {
+      "id": "neon-coral",
+      "name": "Neon Coral",
+      "hex": "#EC795F",
+      "family": "accent"
+    },
+    {
+      "id": "sunflower-yellow",
+      "name": "Sunflower Yellow",
+      "hex": "#EBC952",
+      "family": "accent"
+    },
+    {
+      "id": "midnight-blue",
+      "name": "Midnight Blue",
+      "hex": "#29384D",
+      "family": "accent"
+    },
+    {
+      "id": "lavender-haze",
+      "name": "Lavender Haze",
+      "hex": "#B8A0C5",
+      "family": "accent"
+    },
+    {
+      "id": "vintage-ivory",
+      "name": "Vintage Ivory",
+      "hex": "#F6EDD8",
+      "family": "accent"
+    }
+  ],
+  "lifeStages": [
+    {
+      "id": "germination",
+      "name": "Germination",
+      "age": "18–25",
+      "colours": [
+        "cannabis-green",
+        "acid-lime",
+        "morning-sky",
+        "sunflower-yellow",
+        "burnt-orange"
+      ],
+      "intent": "Youthful optimism, rebellious energy, campus towns, open roads."
+    },
+    {
+      "id": "taking-root",
+      "name": "Taking Root",
+      "age": "25–35",
+      "colours": [
+        "brick-red",
+        "sunbaked-earth",
+        "vintage-turquoise",
+        "faded-denim",
+        "harvest-gold"
+      ],
+      "intent": "Warm urban neighbourhoods, work, relationships and emerging responsibilities."
+    },
+    {
+      "id": "vegetative-growth",
+      "name": "Vegetative Growth",
+      "age": "35–45",
+      "colours": [
+        "forest-green",
+        "cannabis-green",
+        "sage",
+        "tobacco-brown",
+        "harvest-gold"
+      ],
+      "intent": "Agricultural valleys, businesses, creative communities and established lives."
+    },
+    {
+      "id": "flowering",
+      "name": "Flowering",
+      "age": "45–55",
+      "colours": [
+        "psychedelic-purple",
+        "cosmic-pink",
+        "neon-coral",
+        "electric-violet",
+        "midnight-blue"
+      ],
+      "intent": "Psychedelic nightlife, reinvention, adventure and midlife chaos."
+    },
+    {
+      "id": "ripening",
+      "name": "Ripening",
+      "age": "55–65",
+      "colours": [
+        "burnt-orange",
+        "harvest-gold",
+        "dusty-olive",
+        "tobacco-brown",
+        "lavender-haze"
+      ],
+      "intent": "Autumnal warmth, quiet roads, maturity and reflection."
+    },
+    {
+      "id": "harvest",
+      "name": "Harvest",
+      "age": "65+",
+      "colours": [
+        "harvest-gold",
+        "rolling-paper",
+        "sunbaked-earth",
+        "sage",
+        "faded-denim"
+      ],
+      "intent": "Golden light, nostalgia, retirement and tranquillity."
+    }
+  ],
+  "functionalContrast": {
+    "method": "sRGB relative luminance contrast ratio, (lighter + 0.05) / (darker + 0.05). Evaluate unrounded ratios against thresholds.",
+    "normalTextMinimum": 4.5,
+    "largeTextMinimum": 3,
+    "essentialNonTextMinimum": 3,
+    "pairs": [
+      {
+        "id": "paper-body",
+        "foreground": "underground-ink",
+        "background": "rolling-paper",
+        "minimumContrast": 4.5,
+        "measuredContrast": 11.268
+      },
+      {
+        "id": "ivory-body",
+        "foreground": "underground-ink",
+        "background": "vintage-ivory",
+        "minimumContrast": 4.5,
+        "measuredContrast": 12.674
+      },
+      {
+        "id": "dark-panel-body",
+        "foreground": "vintage-ivory",
+        "background": "underground-ink",
+        "minimumContrast": 4.5,
+        "measuredContrast": 12.674
+      },
+      {
+        "id": "dark-panel-finance",
+        "foreground": "harvest-gold",
+        "background": "underground-ink",
+        "minimumContrast": 4.5,
+        "measuredContrast": 6.473
+      },
+      {
+        "id": "gold-action",
+        "foreground": "underground-ink",
+        "background": "harvest-gold",
+        "minimumContrast": 4.5,
+        "measuredContrast": 6.473
+      },
+      {
+        "id": "green-action",
+        "foreground": "vintage-ivory",
+        "background": "forest-green",
+        "minimumContrast": 4.5,
+        "measuredContrast": 7.94
+      },
+      {
+        "id": "purple-action",
+        "foreground": "vintage-ivory",
+        "background": "psychedelic-purple",
+        "minimumContrast": 4.5,
+        "measuredContrast": 4.944
+      },
+      {
+        "id": "red-warning",
+        "foreground": "vintage-ivory",
+        "background": "brick-red",
+        "minimumContrast": 4.5,
+        "measuredContrast": 4.784
+      },
+      {
+        "id": "turquoise-action",
+        "foreground": "underground-ink",
+        "background": "vintage-turquoise",
+        "minimumContrast": 4.5,
+        "measuredContrast": 4.558
+      },
+      {
+        "id": "light-focus",
+        "foreground": "midnight-blue",
+        "background": "vintage-ivory",
+        "minimumContrast": 4.5,
+        "measuredContrast": 10.2
+      },
+      {
+        "id": "dark-focus",
+        "foreground": "sunflower-yellow",
+        "background": "underground-ink",
+        "minimumContrast": 4.5,
+        "measuredContrast": 9.148
+      }
+    ],
+    "limitations": "Flat opaque colour pairs only; rendered text, textures, transparency, imagery, focus boundaries, gradients and actual UI states require separate qualification."
+  },
+  "usageRules": [
+    "Use master colours as identity anchors, not a prohibition on natural pigments and tonal shading.",
+    "Use earth tones and environmental hues for the base world; accents selectively for visual storytelling and emphasis.",
+    "Preserve continuous regional transitions; shared colours and neutral earth tones bridge neighbouring tiles.",
+    "Never rely on colour alone for deck, road, status, marker, ownership, measure or control identification; pair with readable labels, shapes or icons.",
+    "Keep textures and background detail subordinate to essential gameplay information.",
+    "Do not assume any unspecified foreground/background combination meets contrast requirements. Use verified pairs or test the actual combination.",
+    "Keep role assignments and artwork variations subordinate to canonical content; these palette tokens do not alter game rules.",
+    "Use sRGB PNG exports and preserve reference plates unchanged; verify rendered results independently."
+  ],
+  "provenance": {
+    "source": "GFX-01-D01 and previously workshopped six life-stage palettes",
+    "newDesignDecisions": "Functional foreground/background pairs are implementation guidance introduced by D02, not a change to the 24 colours. Stage palettes are environmental art guidance, not exclusive colours or gameplay rules."
+  }
+}

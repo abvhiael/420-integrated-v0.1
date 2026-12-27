@@ -28,6 +28,10 @@ jobs:
             /scripts/grow-notifications/
             /scripts/grow-ecosystem/
             /scripts/grow-security/
+            /scripts/abl-gfx/
+            /scripts/validate-doc-pages-publication.py
+            /scripts/validate-doc-publication-health.py
+            /docs/publication/publication-health.json
             /scripts/grow-observation/
             /docs/audit/420GROW-ACCEPTANCE-REGISTER.json
           sparse-checkout-cone-mode: false
@@ -47,6 +51,11 @@ jobs:
             implementation/grow-r12-notifications) python3 scripts/grow-notifications/verify-closeout.py ;;
             implementation/grow-r13-ecosystem-privacy) python3 scripts/grow-ecosystem/verify-closeout.py ;;
             implementation/grow-r14-security-supply) python3 scripts/grow-security/verify-closeout.py ;;
+            abl-gfx-01-visual-style)
+              python3 -m venv "$RUNNER_TEMP/abl-gfx-venv"
+              "$RUNNER_TEMP/abl-gfx-venv/bin/pip" install --disable-pip-version-check 'PyYAML==6.0.2'
+              "$RUNNER_TEMP/abl-gfx-venv/bin/python" scripts/abl-gfx/verify-gfx01-closeout.py
+              ;;
             *) exit 1 ;;
           esac
 # PR-only scope and permanent evidence readback; no runtime suite repetition.

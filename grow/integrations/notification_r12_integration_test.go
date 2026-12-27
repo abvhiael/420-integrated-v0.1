@@ -121,8 +121,8 @@ VALUES($1,$2,$3,$4,'sensor',0,100)`, r12Tenant, r12Facility, r12Zone, r12Device)
 	preference(true)
 	type row struct {
 		state, receipt, proof, signature string
-		attempts int
-		completed bool
+		attempts                         int
+		completed                        bool
 	}
 	read := func(e string) row {
 		t.Helper()
@@ -246,7 +246,7 @@ VALUES($1,$2,$3,$4,'sensor',0,100)`, r12Tenant, r12Facility, r12Zone, r12Device)
 	}
 	t.Run("concurrent claim and expired fencing", func(t *testing.T) {
 		type result struct {
-			d Delivery
+			d   Delivery
 			err error
 		}
 		ch := make(chan result, 2)

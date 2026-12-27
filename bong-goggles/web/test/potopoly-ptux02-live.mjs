@@ -40,10 +40,12 @@ try{
    const seq=[seed,0,2,123],original=crypto.getRandomValues.bind(crypto);
    crypto.getRandomValues=a=>{if(a instanceof Uint32Array&&a.length===1&&seq.length){a[0]=seq.shift();return a;}return original(a);};
    window.__ptux={tokens:[],flights:[],pile:[]};
+   const alphaBounds=new WeakMap();
+   function visibleBounds(img){if(alphaBounds.has(img))return alphaBounds.get(img);const ctx=img.getContext('2d'),rgba=ctx.getImageData(0,0,img.width,img.height).data;let l=img.width,r=-1,t=img.height,b=-1;for(let y=0;y<img.height;y++)for(let x=0;x<img.width;x++){if(rgba[(y*img.width+x)*4+3]>=32){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}}const v={w:Math.max(0,r-l+1),h:Math.max(0,b-t+1)};alphaBounds.set(img,v);return v;}
    const draw=CanvasRenderingContext2D.prototype.drawImage;
    CanvasRenderingContext2D.prototype.drawImage=function(img,...args){
     const list=this.canvas.id==='pt-token-canvas'?window.__ptux.tokens:this.canvas.id==='pt-flight-canvas'?window.__ptux.flights:this.canvas.id==='pt-cash-canvas'?window.__ptux.pile:null;
-    if(list&&args.length===4){const m=this.getTransform(),scale=this.canvas.width/1254;list.push({x:args[0],y:args[1],w:args[2],h:args[3],tx:m.e/scale,ty:m.f/scale,progress:Number(this.canvas.dataset.progress||0),sourceWidth:img.width,sourceHeight:img.height});if(list.length>2000)list.shift();}
+    if(list&&args.length===4){const m=this.getTransform(),scale=this.canvas.width/(this.canvas.id==='pt-cash-canvas'?640:1254),v=list===window.__ptux.tokens?{w:img.width,h:img.height}:visibleBounds(img);list.push({x:args[0],y:args[1],w:args[2],h:args[3],visibleW:args[2]*v.w/img.width,visibleH:args[3]*v.h/img.height,tx:m.e/scale,ty:m.f/scale,progress:Number(this.canvas.dataset.progress||0),sourceWidth:img.width,sourceHeight:img.height});if(list.length>2000)list.shift();}
     return draw.call(this,img,...args);
    };
   },{seed});
@@ -77,10 +79,10 @@ try{
   await p.waitForFunction(()=>document.querySelector('#pt-card-dialog').open,null,{timeout:15000});
   const paid=await state();assert.equal(paid.seq,2);assert.equal(paid.lastCard,33);assert.equal(paid.players[0].cash,1450);assert.equal(paid.pot,50);assert.deepEqual(paid.potBills,[0,0,2,0,0,0]);assert.equal(paid.ledger.length,1);assert.equal(paid.ledger[0].reason,'high-risk');assert.equal(paid.ledger[0].amount,50);
   const flightDraws=await p.evaluate(()=>window.__ptux.flights);
-  const pileDraws=await p.evaluate(()=>window.__ptux.pile);assert.ok(pileDraws.some(x=>x.w>=130&&x.h>=40),'recognizable larger accumulated note');
+  const pileDraws=await p.evaluate(()=>window.__ptux.pile);const pileCSS=await p.locator('#pt-cash-canvas').evaluate(c=>({width:c.getBoundingClientRect().width,height:c.getBoundingClientRect().height}));const pileMetrics=pileDraws.map(x=>({width:x.w,height:x.h,visibleWidth:x.visibleW,visibleHeight:x.visibleH,screenWidth:x.visibleW*pileCSS.width/640,screenHeight:x.visibleH*pileCSS.height/180}));const largest=pileMetrics.reduce((best,x)=>!best||x.visibleWidth>best.visibleWidth?x:best,null);console.log('PTUX02 actual accumulated banknote',JSON.stringify({config,pileCSS,largest}));assert.ok(largest&&largest.width>=170&&largest.height>=84&&largest.visibleWidth>=165&&largest.visibleHeight>=80&&largest.screenWidth>=48,'recognizable actual accumulated note pixels');
   if(config.reduced){assert.equal(flightDraws.length,0);assert.equal(await p.locator('#pt-cash-canvas').getAttribute('data-animations'),'0');}
   else {
-   assert.ok(flightDraws.length>=8);assert.ok(flightDraws.every(x=>x.w>=190&&x.h>=80),'larger actual flying notes');assert.ok(flightDraws.some(x=>x.progress<.15&&Math.hypot(x.tx-BOARD[24].x,x.ty-BOARD[24].y)<150),'notes depart paying tile');
+   assert.ok(flightDraws.length>=8);assert.ok(flightDraws.every(x=>x.visibleW>=190&&x.visibleH>=80),'larger actual flying note pixels');assert.ok(flightDraws.some(x=>x.visibleW*midflight.width/1254>=55),'recognizable screen-sized flying cash');assert.ok(flightDraws.some(x=>x.progress<.15&&Math.hypot(x.tx-BOARD[24].x,x.ty-BOARD[24].y)<150),'notes depart paying tile');
    assert.ok(flightDraws.some(x=>x.progress>.8&&Math.abs(x.ty-RULES.boardSize/2)<150&&Math.abs(x.tx-RULES.boardSize/2)<350),'notes arrive in central cash pile');
    assert.equal(await p.locator('#pt-cash-canvas').getAttribute('data-animations'),'1');
   }
@@ -92,8 +94,8 @@ try{
   phase='rules';await p.locator('#pt-rules').click();assert.ok((await p.locator('#pt-rule-dialog').textContent()).includes('on Harvest Day'));await p.locator('#pt-close').click();
   for(const item of new Set(cancelled.map(v=>v.url))){const path=new URL(item).pathname.slice(1);assert.ok(manifest.has(path),'unmanifested cancelled asset');await verifyAsset(path);await p.evaluate(async src=>{const image=new Image();image.src=src;await image.decode();if(!image.naturalWidth)throw Error('decode '+src);},item);}
   assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);assert.deepEqual(socialRequests,[]);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-  const summary={config,initialRender,trace,midflight,flightDraws:flightDraws.length,flightWidth:Math.max(0,...flightDraws.map(x=>x.w)),pileWidth:Math.max(...pileDraws.map(x=>x.w)),paid:paid.pot,paymentLedger:paid.ledger,restored:true,missing:failures,errors,socialRequests,cancelled:cancelled.length};
-  scenarios.push(summary);console.log('PT-UX01 scenario PASS',JSON.stringify(summary));await p.close();
+  const summary={config,initialRender,trace,midflight,flightDraws:flightDraws.length,flightWidth:Math.max(0,...flightDraws.map(x=>x.w)),pileWidth:Math.max(...pileDraws.map(x=>x.w)),pileMetrics:largest,flightVisibleWidth:Math.max(0,...flightDraws.map(x=>x.visibleW)),paid:paid.pot,paymentLedger:paid.ledger,restored:true,missing:failures,errors,socialRequests,cancelled:cancelled.length};
+  scenarios.push(summary);console.log('PT-UX02 currency scenario PASS',JSON.stringify(summary));await p.close();
  }
  const cardScenarios=[];
  for(const cfg of [{speed:'normal',deck:'high-risk',width:1440,height:900},{speed:'fast',deck:'good-karma',width:390,height:844},{speed:'step',deck:'high-risk',width:390,height:844}]){
@@ -119,7 +121,7 @@ try{
   },{key:LOCAL_KEY,save:JSON.stringify(e)});
   await p.goto(origin+'/games/potopoly/');await p.waitForFunction(()=>!document.querySelector('#pt-resume')?.disabled&&!!document.querySelector('#pt-resume'),null,{timeout:60000});await p.locator('#pt-resume').click();
   if(cfg.speed==='step')await p.locator('#pt-step').click();
-  await p.waitForFunction(()=>window.__cardDwell.start!==null,null,{timeout:20000});
+  try{await p.waitForFunction(()=>window.__cardDwell.start!==null,null,{timeout:20000});}catch(e){console.error('PTUX02 card startup diagnostics',JSON.stringify({cfg,errors,failures,status:await p.locator('#pt-status').textContent(),state:await p.evaluate(key=>JSON.parse(localStorage.getItem(key)),LOCAL_KEY)}));throw e;}
   assert.equal(await p.locator('#pt-card-title').textContent(),CARDS[id-1].title);
   assert.equal(await p.locator('#pt-card-dialog').getAttribute('data-controller'),'computer');
   assert.equal(await p.locator('#pt-card-continue').isDisabled(),true);

@@ -1,0 +1,6 @@
+complete-2-player-match PASS {"commands":20,"terminalScores":[5370,3800],"viewport":{"width":1440,"height":900}}
+complete-3-player-match PASS {"commands":65,"terminalScores":[8060,6420,6420],"viewport":{"width":768,"height":1024}}
+complete-4-player-match PASS {"commands":50,"terminalScores":[5155,4280,5155,4280],"viewport":{"width":390,"height":844}}
+large-frozen-pile-and-resume PASS {"pileCards":31,"handCards":55,"animated":true,"manualOrderRetained":true}
+computer-local-setup-and-corrupt-recovery PASS {"walletRequests":0,"quarantine":true}
+CA09 BROWSER PASS 5

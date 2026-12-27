@@ -24,3 +24,7 @@ Primary logo for game title and approved game branding; alternate identities onl
 ## Qualification
 
 All five original PNGs were decoded, visually reviewed and SHA-256 matched independently against their exact uploaded Git blobs. See `qualification/abl-gfx02/source-verification.json` for the actual source records and unresolved production requirements. Original PNGs remain source-only until the final approved masters have been produced and qualified. Existing Word Salad, Potopoly and unrelated shared regression failures are excluded from GFX-02.
+
+## Local master export and source retention
+
+The five original PNGs are preserved under `archive/revisions/branding/` using their exact Git blobs. Five technically checked, explicitly sRGB, exact-size local candidate exports exist; the title wallpaper now composites the actual primary PNG over a newly generated clean backdrop. These are derived exports, not native higher-resolution source originals. Their repository binary upload is blocked by the observed connector transport failure; do not list the local exports as published or production-approved. See `qualification/abl-gfx02/local-master-candidates.json` and `qualification/abl-gfx02/ci-path-filter-preflight.json` for precise hashes and scope dispositions.

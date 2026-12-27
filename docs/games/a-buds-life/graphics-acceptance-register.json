@@ -779,7 +779,9 @@
         "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
         "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png",
         "bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png",
-        "qualification/abl-gfx02/source-verification.json"
+        "qualification/abl-gfx02/source-verification.json",
+        "qualification/abl-gfx02/local-master-candidates.json",
+        "qualification/abl-gfx02/ci-path-filter-preflight.json"
       ],
       "gateResults": [
         {
@@ -796,44 +798,47 @@
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "Five original branding sources registered and names reconciled; production exports and visual acceptance pending."
+          "notes": "Original five identities reconciled and immutable revisions retained; five exact-size local technical candidates produced, not yet on repository."
         },
         {
           "gateId": "GATE-03",
           "status": "fail",
           "evidenceRefs": [
-            "qualification/abl-gfx02/source-verification.json"
+            "qualification/abl-gfx02/source-verification.json",
+            "qualification/abl-gfx02/local-master-candidates.json"
           ],
           "approvalRef": null,
-          "notes": "All five original bytes decode and independently hash-match. Production dimensions, explicit sRGB, clear space and final artistic/title reconciliation do not meet criteria."
+          "notes": "Originals technically fail production requirements; local exports pass dimensions, full PNG decode, CRC, sRGB and alpha clear space. Wallpaper exact primary correction verified visually in local output. Alternate concept fidelity unresolved."
         },
         {
           "gateId": "GATE-04",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "Source verification evidence archived; final production and CI evidence not yet available."
+          "notes": "Source verification archived; local candidate checksum evidence and preventive filter preflight archived; binary archive readback and final receipt pending."
         },
         {
           "gateId": "GATE-05",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "Independent source byte SHA-256 check passed; archive readback and final evidence remain outstanding."
+          "notes": "Original five independent SHA-256 results and archive path/blob checks passed. Local five master SHA-256 independent readback passed; new repository binaries absent."
         },
         {
           "gateId": "GATE-06",
           "status": "pending",
           "evidenceRefs": [],
           "approvalRef": null,
-          "notes": "Inventory, branding guide, roadmap and register reflect actual source state; final acceptance pending."
+          "notes": "Tagline finalized, five originals registered, immutable source revisions registered; roadmap reflects incomplete production acceptance."
         },
         {
           "gateId": "GATE-07",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx02/ci-path-filter-preflight.json"
+          ],
           "approvalRef": null,
-          "notes": "Unrelated Word Salad and Potopoly failures excluded; no PR until exact source scope and production artwork qualification established."
+          "notes": "Prepared exact-path trigger exclusions for three identified workflows. Final PR-wide exact-source scope not yet qualified."
         },
         {
           "gateId": "GATE-08",
@@ -859,7 +864,9 @@
       ],
       "qualifiedSourceCommit": null,
       "archiveRefs": [
-        "qualification/abl-gfx02/source-verification.json"
+        "qualification/abl-gfx02/source-verification.json",
+        "qualification/abl-gfx02/local-master-candidates.json",
+        "qualification/abl-gfx02/ci-path-filter-preflight.json"
       ],
       "independentVerificationRefs": [],
       "pullRequest": null,
@@ -868,10 +875,9 @@
       "acceptedAt": null,
       "approvalRef": null,
       "openIssues": [
-        "Native production master dimensions and explicit sRGB encoding not satisfied by original files",
-        "Alternate artwork needs explicit acceptance or concept-faithful replacement",
-        "Wallpaper needs exact primary title artwork; spinner rendering is illustrative only",
-        "Exact-source PR scheduling and final master qualification outstanding"
+        "New master candidates exist locally, but binary GitHub write rejected twice; exact repository readback outstanding.",
+        "Three alternate compositions differ from selected numbered moodboard concepts; final artistic acceptance outstanding.",
+        "Final master registration, archive verification, exact-source PR scheduling, merge eligibility and closure pending."
       ],
       "deferredRequirementRefs": []
     },

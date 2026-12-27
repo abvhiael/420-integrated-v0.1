@@ -185,6 +185,7 @@ AND s.revoked_at IS NULL AND s.expires_at>clock_timestamp() AND m.state='ACTIVE'
 	if role != "OWNER" && role != "MANAGER" && role != "TECHNICIAN" && role != "REVIEWER" && role != "MAINTAINER" {
 		return Session{}, errors.New("unknown membership role")
 	}
+	s.Role, s.FacilityID, s.ZoneID = role, facility.String, zone.String
 	s.Sections = []string{"overview", "facilities", "plants", "genetics", "lineage", "plant_history", "environment", "cultivation", "harvests", "inventory", "advice", "notifications"}
 	if role == "MAINTAINER" {
 		s.Sections = []string{"equipment"}
@@ -202,6 +203,20 @@ AND s.revoked_at IS NULL AND s.expires_at>clock_timestamp() AND m.state='ACTIVE'
 		case "REVIEWER":
 			s.Actions = []string{"inventory.export", "harvests.export"}
 		}
+	}
+	if role == "OWNER" || role == "MANAGER" || role == "TECHNICIAN" {
+		s.Actions = append(s.Actions, "advice.consent", "advice.withdraw", "advice.submit", "notifications.opt_in", "notifications.opt_out", "notifications.queue")
+	}
+	if zone.Valid {
+		// A zone-scoped administrator may rename that zone, not create
+		// another hierarchy node.
+		actions := s.Actions[:0]
+		for _, action := range s.Actions {
+			if action != "facilities.create" {
+				actions = append(actions, action)
+			}
+		}
+		s.Actions = actions
 	}
 	if (role == "OWNER" || role == "MANAGER" || role == "TECHNICIAN") && !facility.Valid && !zone.Valid {
 		s.Actions = append(s.Actions, "genetics.register")

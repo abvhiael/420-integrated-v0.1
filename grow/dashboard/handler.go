@@ -14,6 +14,9 @@ type Session struct {
 	Sections  []string
 	Actions   []string
 	ExpiresAt time.Time
+	Role string
+	FacilityID string
+	ZoneID string
 }
 
 type Measurement struct {

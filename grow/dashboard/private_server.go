@@ -64,7 +64,7 @@ func localAction(section, operation string) bool {
 		"administration.activate", "administration.suspend", "administration.revoke",
 		"facilities.create", "facilities.rename", "plants.create", "plants.transition", "plants.clone", "plants.link", "genetics.register",
 		"environment.register", "environment.revoke", "environment.record", "cultivation.record", "harvests.record", "harvests.plan", "harvests.export", "inventory.create", "inventory.adjust", "inventory.transfer",
-		"inventory.export", "advice.review":
+		"inventory.export", "advice.review", "advice.consent", "advice.withdraw", "advice.submit", "notifications.opt_in", "notifications.opt_out", "notifications.queue":
 		return true
 	default:
 		return false
@@ -252,7 +252,7 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			sections = append(sections, v)
 		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
-		_ = json.NewEncoder(w).Encode(map[string]any{"version": "grow-private-v1", "authenticated": true, "tenantId": session.TenantID, "subjectId": session.SubjectID, "sections": sections, "expiresAt": session.ExpiresAt.UTC().Format(time.RFC3339Nano), "csrf": csrfToken(cookie.Value), "actions": append([]string{}, session.Actions...)})
+		_ = json.NewEncoder(w).Encode(map[string]any{"version": "grow-private-v1", "authenticated": true, "tenantId": session.TenantID, "subjectId": session.SubjectID, "sections": sections, "expiresAt": session.ExpiresAt.UTC().Format(time.RFC3339Nano), "csrf": csrfToken(cookie.Value), "actions": append([]string{}, session.Actions...), "role": session.Role, "facilityId": session.FacilityID, "zoneId": session.ZoneID})
 		return
 	}
 	s.Handler.ServeHTTP(w, r)

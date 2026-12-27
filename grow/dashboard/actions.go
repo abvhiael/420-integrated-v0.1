@@ -127,6 +127,9 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 	if section == "administration" || section == "facilities" {
 		return ActionResult{}, a.administrative(r, session, section, in)
 	}
+	if section == "notifications" || section == "advice" && in.Operation != "review" {
+		return ActionResult{}, a.localWorkflow(r, session, section, in)
+	}
 	grant, err := a.grant(r, session)
 	if err != nil {
 		return ActionResult{}, err

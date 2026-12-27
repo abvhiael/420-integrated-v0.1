@@ -1,0 +1,117 @@
+TAP version 13
+# Subtest: private browser boundary rejects authority-bearing paths, fields and actions before transport
+ok 1 - private browser boundary rejects authority-bearing paths, fields and actions before transport
+  ---
+  duration_ms: 3.817947
+  type: 'test'
+  ...
+# Subtest: 420ID display does not convey Grow financial or API authority
+ok 2 - 420ID display does not convey Grow financial or API authority
+  ---
+  duration_ms: 0.354043
+  type: 'test'
+  ...
+# Subtest: public discovery does not carry private credentials or promote registry ownership
+not ok 3 - public discovery does not carry private credentials or promote registry ownership
+  ---
+  duration_ms: 1.615984
+  type: 'test'
+  location: '/home/runner/work/420-integrated-v0.1/420-integrated-v0.1/grow/web/test/authority-r02.test.js:40:1'
+  failureType: 'testCodeFailure'
+  error: 'Invalid public page'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    normalizePage (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/grow/web/app.js:43:42)
+    loadPage (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/grow/web/app.js:95:9)
+    async loadPlaces (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/grow/web/app.js:99:10)
+    async TestContext.<anonymous> (file:///home/runner/work/420-integrated-v0.1/420-integrated-v0.1/grow/web/test/authority-r02.test.js:46:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: paged response metadata, chart readings and identity scopes are validated
+ok 4 - paged response metadata, chart readings and identity scopes are validated
+  ---
+  duration_ms: 2.866702
+  type: 'test'
+  ...
+# Subtest: server-backed filtering preserves literal text, cursors and permitted query keys
+ok 5 - server-backed filtering preserves literal text, cursors and permitted query keys
+  ---
+  duration_ms: 0.75958
+  type: 'test'
+  ...
+# Subtest: only approved local AI and notification operations can be transported
+ok 6 - only approved local AI and notification operations can be transported
+  ---
+  duration_ms: 1.667969
+  type: 'test'
+  ...
+# Subtest: external provider activation cannot be inferred or forged
+ok 7 - external provider activation cannot be inferred or forged
+  ---
+  duration_ms: 2.069035
+  type: 'test'
+  ...
+# Subtest: only local consent, reference and human review cross the browser boundary
+ok 8 - only local consent, reference and human review cross the browser boundary
+  ---
+  duration_ms: 1.394377
+  type: 'test'
+  ...
+# Subtest: private endpoint is fail closed and never inherits public directory configuration
+ok 9 - private endpoint is fail closed and never inherits public directory configuration
+  ---
+  duration_ms: 1.502716
+  type: 'test'
+  ...
+# Subtest: expired, anonymous, malformed, or duplicate-scope sessions denied
+ok 10 - expired, anonymous, malformed, or duplicate-scope sessions denied
+  ---
+  duration_ms: 1.049263
+  type: 'test'
+  ...
+# Subtest: server-projected scoped items reject cross-tenant records and unsafe shapes
+ok 11 - server-projected scoped items reject cross-tenant records and unsafe shapes
+  ---
+  duration_ms: 0.692464
+  type: 'test'
+  ...
+# Subtest: private session fetch is credentialed but never follows redirects or caches
+ok 12 - private session fetch is credentialed but never follows redirects or caches
+  ---
+  duration_ms: 0.519987
+  type: 'test'
+  ...
+# Subtest: private client fails closed when source is unconfigured or server response is untrusted
+ok 13 - private client fails closed when source is unconfigured or server response is untrusted
+  ---
+  duration_ms: 0.343692
+  type: 'test'
+  ...
+# Subtest: authorized POST requests are CSRF bound and never cached or redirected
+ok 14 - authorized POST requests are CSRF bound and never cached or redirected
+  ---
+  duration_ms: 0.944612
+  type: 'test'
+  ...
+# Subtest: failed mutations never report success
+ok 15 - failed mutations never report success
+  ---
+  duration_ms: 0.403472
+  type: 'test'
+  ...
+# Subtest: R03 attempts account revocation even if the private session has expired
+ok 16 - R03 attempts account revocation even if the private session has expired
+  ---
+  duration_ms: 0.391658
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 15
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.470688

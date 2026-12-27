@@ -1,0 +1,132 @@
+name: Resource exact GROW or HZ-R02 PR scope
+on:
+  workflow_call:
+    outputs:
+      isolated:
+        value: ${{ jobs.scope.outputs.isolated }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      isolated: ${{ steps.hz_scope.outputs.isolated || steps.scope.outputs.isolated }}
+    steps:
+      - id: hz_scope
+        if: github.head_ref == 'implementation/hz-r02-creative-registry'
+        name: Verify exact qualified source and restricted integration diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, subprocess
+          repo=os.environ["REPOSITORY"]
+          head=os.environ["HEAD"]
+          base=os.environ["BASE"]
+          original="74875e478ea5d4bbeb5cc511f3b5da651a2ef1e5"
+          candidate="11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635"
+          archive="db5b4648379b8b5efc89831df40da8b5132f74d0"
+          prefix="qualification/"+candidate+"/extracted/"
+          expected=set(["contracts/src/creative/core/CreativeProtocolRegistry420.sol","contracts/script/CreativeDeployment420.s.sol","contracts/test/CreativeRegistryDeployment420.t.sol","contracts/config/creative-deployment-v1.json","docs/audit/420hz-r02/README.md","docs/audit/420hz-r01/acceptance-register.json",".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420indexer.yml",".github/workflows/registry-reg-audit-4.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/contracts-hardening.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/creative-indexer.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/bg-backgammon-qualification.yml","scripts/qualification-policy/verify-trigger-isolation.py","scripts/qualification-policy/test_trigger_isolation.py",".github/workflows/hz-r02-resource-scope.yml"])
+          def api(endpoint):
+              return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+endpoint]))
+          def compare(a,b):
+              x=api("compare/"+a+"..."+b)
+              assert x["status"] in ("ahead","identical","diverged")
+              assert len(x["files"])<300, "comparison truncated"
+              return x
+          def contents(path,ref):
+              r=api("contents/"+path+"?ref="+ref)
+              return base64.b64decode(r["content"])
+          def decide():
+              if os.environ["EVENT"]=="push" and os.environ["REF"]=="refs/heads/implementation/hz-r02-creative-registry":
+                  base_for_diff=original
+              else:
+                  base_for_diff=base
+              changes=compare(base_for_diff,head)
+              paths={f["filename"] for f in changes["files"]}
+              if paths!=expected or any(f["status"] not in ("added","modified") for f in changes["files"]):
+                  print("Different integration scope; normal qualification remains required",sorted(paths^expected))
+                  return False
+              inherited=compare(candidate,head)
+              if inherited["merge_base_commit"]["sha"]!=candidate:
+                  return False
+              closure=contents(prefix+"closure.json",archive)
+              assert hashlib.sha256(closure).hexdigest()=="6d185d41f862036186cf02d98da8684c2ad2faba85b4e166bad14a905a7bfa51"
+              protected={x["path"] for x in json.loads(closure)["sourceFiles"]}
+              protected.update(["contracts/foundry.toml","contracts/config/creative-deployment-v1.json","contracts/config/creative-kernel-v1.fixture.schema.json","contracts/config/deployment-manifest.json","contracts/config/genesis-canonical-addresses.json"])
+              if any(f["filename"] in protected for f in inherited["files"]):
+                  print("Qualified source changed; normal qualification required")
+                  return False
+              if os.environ["EVENT"]=="pull_request":
+                  if any(f["filename"] in protected for f in compare(original,base)["files"]):
+                      return False
+              for p,h in {"contracts/config/creative-deployment-v1.json":"15d5101d13407d00ff1d3f33b07e33f7cdc98360","contracts/script/CreativeDeployment420.s.sol":"55a9c6b158e3c263e225b99e3e33ea8018d99114","contracts/src/creative/core/CreativeProtocolRegistry420.sol":"6e0a70094e28d6f40e23c145f28066537b064382","contracts/test/CreativeRegistryDeployment420.t.sol":"7eba214e9d768d3cad86d7deb0f4ceefcb20c413"}.items():
+                  if api("contents/"+p+"?ref="+head)["sha"]!=h:return False
+              print("Verified exact HZ-R02 integration scope",head)
+              return True
+          isolated=decide()
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated="+str(isolated).lower()+"\n")
+          PY
+      - if: github.head_ref != 'implementation/hz-r02-creative-registry'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/workflows/
+            /scripts/grow-stock/
+            /scripts/grow-dashboard/
+            /scripts/grow-discovery/
+            /scripts/grow-provider/
+            /scripts/grow-notifications/
+            /scripts/grow-ecosystem/
+            /scripts/grow-security/
+            /scripts/abl-gfx/
+            /scripts/validate-doc-pages-publication.py
+            /scripts/validate-doc-publication-health.py
+            /docs/publication/publication-health.json
+            /scripts/grow-observation/
+            /docs/audit/420GROW-ACCEPTANCE-REGISTER.json
+          sparse-checkout-cone-mode: false
+      - name: Verify exact source, retained qualification and scheduler-only integration
+        if: github.head_ref != 'implementation/hz-r02-creative-registry'
+        id: scope
+        env:
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$HEAD_REF" in
+            implementation/grow-r07-observation) python3 scripts/grow-observation/verify-closeout.py ;;
+            implementation/grow-r08-inventory) python3 scripts/grow-stock/verify-closeout.py ;;
+            implementation/grow-r09-dashboard) python3 scripts/grow-dashboard/verify-closeout.py ;;
+            implementation/grow-r10-discovery) python3 scripts/grow-discovery/verify-closeout.py ;;
+            implementation/grow-r11-provider-boundaries) python3 scripts/grow-provider/verify-closeout.py ;;
+            implementation/grow-r12-notifications) python3 scripts/grow-notifications/verify-closeout.py ;;
+            implementation/grow-r13-ecosystem-privacy) python3 scripts/grow-ecosystem/verify-closeout.py ;;
+            implementation/grow-r14-security-supply) python3 scripts/grow-security/verify-closeout.py ;;
+            abl-gfx-01-visual-style)
+              python3 -m venv "$RUNNER_TEMP/abl-gfx-venv"
+              "$RUNNER_TEMP/abl-gfx-venv/bin/pip" install --disable-pip-version-check 'PyYAML==6.0.2'
+              "$RUNNER_TEMP/abl-gfx-venv/bin/python" scripts/abl-gfx/verify-gfx01-closeout.py
+              ;;
+            *) exit 1 ;;
+          esac
+# PR-only scope and permanent evidence readback; no runtime suite repetition.
+# Activate exact-source pull-request scope; no application tests are repeated.
+# Verify the corrected bounded gate topology on the exact pull-request head.
+# Activate the corrected deterministic job-count verification.
+
+# Reuse eight existing gate slots; preserve every application job.
+
+# Activate only exact-source integration verification for R10.

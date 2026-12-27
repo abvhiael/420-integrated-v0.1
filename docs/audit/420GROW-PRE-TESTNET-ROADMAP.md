@@ -1,6 +1,6 @@
 # 420Grow pre-testnet remediation programme
 
-Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01–GROW-R12 are closed. GROW-R13 and subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
+Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01–GROW-R12 are closed. GROW-R13 local qualification passed; exact-source integration pending. GROW-R14 and subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
 
 | Step | Scope | State |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R10 | 420Location, Registry and public discovery | CLOSED |
 | GROW-R11 | 420AI, 420Compute and private media | CLOSED |
 | GROW-R12 | 420Notifications and durable event delivery | CLOSED |
-| GROW-R13 | Ecosystem-wide interaction and privacy qualification | PROPOSED |
+| GROW-R13 | Ecosystem-wide interaction and privacy qualification | PASS — integration pending |
 | GROW-R14 | Security hardening and supply-chain qualification | PROPOSED |
 | GROW-R15 | Reliability, concurrency and recovery | PROPOSED |
 | GROW-R16 | Testnet deployment and infrastructure qualification | PROPOSED |
@@ -148,3 +148,8 @@ The original run 52041027008 passed 57 Go tests/subtests, including the actual 6
 ## GROW-R12 formal closure
 
 [PR #1855](https://github.com/abvhiael/420-integrated-v0.1/pull/1855) merged at `db075b90341186ce7d1a96211f52b430a9edcd99` on 2026-12-27. GROW-R12 CLOSED for qualified local implementation; exact PR head `3cbf36bd9604bac372027708d10a374d6e1db8ed`; 39/39 PR paths match the merge inventory, all 158 concurrent main paths preserved. Ten exact-source PR scope checks passed; all 143 existing jobs skipped; no successful application suites repeated. All 38 qualification manifest entries and one [permanent PR receipt manifest entry](https://github.com/abvhiael/420-integrated-v0.1/tree/d7acf18d00dae74aa6a40aa0f4904f291aab2141/qualification/3cbf36bd9604bac372027708d10a374d6e1db8ed/grow-r12-pr-closeout) independently verified (39/39), covering all ten PR scope receipts. GROW-AUD-013 CLOSED; GROW-AUD-012 locally remediated and OPEN for live canonical owner, independent consent authority, provider delivery/idempotency acceptance. External activation remains DEFERRED_FAIL_CLOSED. GROW-R13 next proposed; R16 live acceptance outstanding; V2-16 blocked; release NO_GO.
+
+
+## GROW-R13 qualification results
+
+[GROW-R13](420GROW-R13-ECOSYSTEM-PRIVACY.md) local qualification passed: 31 passing results, zero functional failures, 14 versioned ecosystem boundaries, public/private AST dependency isolation, retained authority receipts, private runtime vet/build. Original [run 52143653317](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52143653317) at `86972416ed551a0744de4abde623d32a5088fb20` passed all functional qualification; one alignment-space defect corrected in `grow/ecosystem/privacy_r13_test.go`. Formatting-only [run 52145949209](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52145949209) at `404929b53edeac41d880d70d39c292255b4c4dc1` passed; no successful application suites repeated. [Original archive](https://github.com/abvhiael/420-integrated-v0.1/tree/0b0162d093246b2b624c43a893ced7e72e0bd313/qualification/86972416ed551a0744de4abde623d32a5088fb20/grow-r13-ecosystem) (14 entries) and [corrective archive](https://github.com/abvhiael/420-integrated-v0.1/tree/73428f2d81d8d6dc400419a8152f852f3c06ed4a/qualification/404929b53edeac41d880d70d39c292255b4c4dc1/grow-r13-ecosystem) (8 entries) independently verified, 22/22. Exact-source PR integration pending. Live external activation remains DEFERRED_FAIL_CLOSED; optional Compliance and Commerce remain denied; R16 live acceptance outstanding, V2-16 blocked, release NO_GO.

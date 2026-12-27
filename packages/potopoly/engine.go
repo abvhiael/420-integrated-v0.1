@@ -34,6 +34,7 @@ type Definitions struct {
  MinPlayers int `json:"minPlayers"`
  MaxPlayers int `json:"maxPlayers"`
  Start int `json:"start"`
+ Chill int `json:"chill"`
  Harvest int `json:"harvest"`
  Lockup int `json:"lockup"`
  StartingCash int `json:"startingCash"`

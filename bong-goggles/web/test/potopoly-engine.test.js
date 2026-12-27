@@ -17,8 +17,8 @@ const stateCheck=s=>{
  if(s.phase==='complete'){assert.equal(s.players.filter(p=>!p.bankrupt).length,1);assert.equal(s.winner,s.turn);}else assert.equal(s.winner,-1);
 };
 function scenario(name,count=2,fixture=null,seed=0x4202026){
- let s=newGame(count,seed,name);if(fixture)fixture(s);stateCheck(s);
- trace.push({scenario:name,count,seed,matchId:s.matchId,initial:fixture?s:null,digest:digest(s)});counts.scenarios++;
+ let s=newGame(count,seed,name);const legacyFixture=!name.startsWith('initial-')&&!name.startsWith('match-');if(legacyFixture)for(const p of s.players)p.position=RULES.chill;if(fixture)fixture(s);stateCheck(s);
+ trace.push({scenario:name,count,seed,matchId:s.matchId,initial:fixture||legacyFixture?s:null,digest:digest(s)});counts.scenarios++;
  return {get s(){return s},do(kind,args={},expected=null){const c={matchId:s.matchId,seq:s.seq,actor:s.phase==='auction'?s.auction.actor:s.phase==='debt'?s.debt.from:s.turn,kind,...args};const before=digest(s);
   if(expected){assert.throws(()=>applyCommand(s,c),e=>e.message===expected,name+' '+kind);assert.equal(digest(s),before);counts.rejected++;trace.push({command:c,error:expected,digest:before});return s;}
   const n=applyCommand(s,c);assert.equal(digest(s),before,name+' mutated input');assert.equal(n.seq,s.seq+1);stateCheck(n);assert.deepEqual(n.ledger.slice(0,s.ledger.length),s.ledger);for(const e of n.ledger.slice(s.ledger.length)){counts.ledgerEntries++;if(e.reason==='chill')counts.collections++;else counts.contributions++;if(e.writeOff>0)counts.writeOffs++;}s=n;counts.accepted++;trace.push({command:c,error:'',digest:digest(s)});return s;
@@ -29,7 +29,8 @@ test('PT-03.1–.3 canonical board, player state, dice and sequencing',()=>{
  assert.equal(BOARD.filter(b=>b.kind==='tax').length,3);assert.equal(BOARD.filter(b=>b.kind==='good-karma').length,2);assert.equal(BOARD.filter(b=>b.kind==='high-risk').length,2);
  assert.deepEqual([0,10,20,30].map(i=>BOARD[i].kind),['chill','busted','harvest','lockup']);assert.ok(BOARD.every((b,i)=>b.index===i&&b.x>0&&b.y>0&&b.x<1254&&b.y<1254));assert.equal(new Set(BOARD.map(b=>b.x+','+b.y)).size,40);
  for(const n of [1,9,2.5,0])assert.throws(()=>newGame(n),/PLAYER_COUNT/);
- for(let n=2;n<=6;n++){let t=scenario('initial-'+n,n);assert.equal(t.s.players.length,n);assert.ok(t.s.players.every(p=>p.cash===1500&&p.position===0));}
+ assert.equal(RULES.start,RULES.harvest);assert.equal(RULES.chill,0);
+ for(let n=2;n<=6;n++){let t=scenario('initial-'+n,n);assert.equal(t.s.players.length,n);assert.ok(t.s.players.every(p=>p.cash===1500&&p.position===RULES.harvest));}
  const t=scenario('turn-and-dice',3);
  t.do('roll',{actor:1,d1:1,d2:2},'ACTOR');t.do('roll',{seq:1,d1:1,d2:2},'STALE');t.do('roll',{d1:0,d2:7},'DICE');t.do('end',{},'PHASE');
  t.do('roll',{d1:1,d2:1});assert.equal(t.s.players[0].position,2);assert.equal(t.s.pot,150);assert.equal(t.s.players[0].cash,1350);t.do('end');assert.equal(t.s.turn,0);t.do('roll',{d1:1,d2:2});assert.equal(t.s.players[0].position,5);t.do('buy');assert.equal(t.s.assets[5].owner,0);t.do('end');assert.equal(t.s.turn,1);

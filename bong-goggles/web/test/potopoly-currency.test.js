@@ -4,7 +4,7 @@ import {newGame,applyCommand,restoreGame,denominations,DENOMINATIONS} from '../c
 import {cashView,layoutCash,createJackpotController,MAX_STACKS,CASH_WIDTH,CASH_HEIGHT} from '../core/potopoly-currency.js';
 import {initialCashPreview,previewCashCommand} from '../core/potopoly-currency-preview.js';
 const cmd=(s,kind,extra={})=>applyCommand(s,{kind,actor:s.turn,matchId:s.matchId,seq:s.seq,...extra});
-const tax=s=>cmd(s,'roll',{d1:1,d2:1});
+const tax=s=>{s.players[s.turn].position=0;return cmd(s,'roll',{d1:1,d2:1});};
 function restored(amounts,id='cash-preview'){
  const s=newGame(3,420,id);
  for(const amount of amounts){const seq=++s.seq,bills=denominations(amount);s.pot+=amount;s.potBills=s.potBills.map((n,i)=>n+bills[i]);s.ledger.push({id:s.matchId+':'+seq+':licensing:2',seq,origin:seq,actor:0,reason:'licensing',source:2,amount,due:150,writeOff:150-amount,balance:s.pot,bills,status:amount===150?'paid':'bankrupt'});}

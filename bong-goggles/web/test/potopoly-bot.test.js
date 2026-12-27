@@ -37,8 +37,8 @@ test('jackpot-sensitive reserves, lockup release, debt liquidation, bankruptcy a
  for(const level of DIFFICULTIES){
   let s=fresh();s.players[0].position=34;const baseline=reserveFor(publicBotView(s),level);s.pot=10000;assert.ok(reserveFor(publicBotView(s),level)<baseline);
   s=fresh();s.players[0].locked=true;s.players[0].position=30;s.releaseOwners[0]=0;s.decks[0]=s.decks[0].filter(x=>x!==5);assert.equal(pick(s,level).kind,'use-release');
-  s=fresh();s.players[0].cash=1;s.assets[1].owner=0;s=command(s,'roll',{d1:1,d2:1});assert.equal(s.phase,'debt');assert.equal(pick(s,level).kind,'mortgage');s=command(s,'mortgage',{space:1});assert.equal(pick(s,level).kind,'bankrupt');s=command(s,'bankrupt');assert.equal(s.phase,'complete');assert.equal(s.winner,1);assert.deepEqual(createComputerDriver([level,level],()=>assert.fail('victory dice')).step(s),{status:'complete',winner:1});
-  s=fresh();s.players[0].cash=0;for(const k of [21,22,23]){s.assets[k].owner=0;s.assets[k].level=1;}s=command(s,'roll',{d1:1,d2:1});assert.equal(pick(s,level).kind,'sell-development');
-  s=fresh();s.players[0].cash=100;s.assets[1].owner=0;s=command(s,'roll',{d1:1,d2:1});s=command(s,'mortgage',{space:1});assert.equal(pick(s,level).kind,'settle');s=command(s,'settle');assert.equal(s.pot,150);
+  s=fresh();s.players[0].position=RULES.chill;s.players[0].cash=1;s.assets[1].owner=0;s=command(s,'roll',{d1:1,d2:1});assert.equal(s.phase,'debt');assert.equal(pick(s,level).kind,'mortgage');s=command(s,'mortgage',{space:1});assert.equal(pick(s,level).kind,'bankrupt');s=command(s,'bankrupt');assert.equal(s.phase,'complete');assert.equal(s.winner,1);assert.deepEqual(createComputerDriver([level,level],()=>assert.fail('victory dice')).step(s),{status:'complete',winner:1});
+  s=fresh();s.players[0].position=RULES.chill;s.players[0].cash=0;for(const k of [21,22,23]){s.assets[k].owner=0;s.assets[k].level=1;}s=command(s,'roll',{d1:1,d2:1});assert.equal(pick(s,level).kind,'sell-development');
+  s=fresh();s.players[0].position=RULES.chill;s.players[0].cash=100;s.assets[1].owner=0;s=command(s,'roll',{d1:1,d2:1});s=command(s,'mortgage',{space:1});assert.equal(pick(s,level).kind,'settle');s=command(s,'settle');assert.equal(s.pot,150);
  }
 });

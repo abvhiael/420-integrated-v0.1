@@ -57,6 +57,6 @@ func(v *VersionStore)Apply(c Command)(State,error){
 // state, including cash, obligations and exact physical jackpot denomination inventory.
 func(v *VersionStore)Audit(id string)(State,error){
  dir,names,e:=v.versions(id);if e!=nil{return State{},e};var s State
- for i,name:=range names{record,e:=readVersion(dir,name,id,i);if e!=nil{return State{},e};if i==0{s,e=NewMatch(len(record.State.Players),record.Seed,id)}else{s,e=Apply(s,*record.Command)};if e!=nil||!reflect.DeepEqual(s,record.State){return State{},errors.New("STORE_HISTORY")}}
+ for i,name:=range names{record,e:=readVersion(dir,name,id,i);if e!=nil{return State{},e};if i==0{s,e=NewMatch(len(record.State.Players),record.Seed,id);if e==nil{legacy:=true;for _,p:=range record.State.Players{if p.Position!=rules.Chill{legacy=false;break}};if legacy{for j:=range s.Players{s.Players[j].Position=rules.Chill}}}}else{s,e=Apply(s,*record.Command)};if e!=nil||!reflect.DeepEqual(s,record.State){return State{},errors.New("STORE_HISTORY")}}
  return s,nil
 }

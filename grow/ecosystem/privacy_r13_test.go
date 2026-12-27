@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -17,9 +18,22 @@ import (
 	"github.com/420integrated/420-integrated/search/privacy"
 )
 
-type placeSource []model.Place
+type placeSource struct {
+	mu     sync.RWMutex
+	places []model.Place
+}
 
-func (s *placeSource) ListAll() []model.Place { return *s }
+func (s *placeSource) ListAll() []model.Place {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	return append([]model.Place(nil), s.places...)
+}
+
+func (s *placeSource) replace(places ...model.Place) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.places = places
+}
 
 func TestR13PublicLocationProjectionAndNonInterference(t *testing.T) {
 	const canary = "R13_PRIVATE_GROW_CANARY"
@@ -39,8 +53,16 @@ func TestR13PublicLocationProjectionAndNonInterference(t *testing.T) {
 	hidden.Visibility, hidden.Precision = model.VisibilityPrivate, model.PrecisionPrivate
 	unlisted := hidden
 	unlisted.ID, unlisted.Visibility = canary+"-unlisted", model.VisibilityUnlisted
-	source := placeSource{public, hidden, unlisted}
-	owner := httptest.NewTLSServer(httpapi.Server{Places: &source}.Handler())
+	source := &placeSource{places: []model.Place{public, hidden, unlisted}}
+	upstream := httpapi.Server{Places: source}.Handler()
+	owner := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Cookie") != "" || r.Header.Get("Authorization") != "" {
+			t.Error("private credentials forwarded to public Location")
+			http.Error(w, "credential boundary", http.StatusBadRequest)
+			return
+		}
+		upstream.ServeHTTP(w, r)
+	}))
 	defer owner.Close()
 	grow := service.New(sdk.Client{BaseURL: owner.URL, HTTP: owner.Client()})
 	read := func(path string, code int) string {
@@ -72,7 +94,7 @@ func TestR13PublicLocationProjectionAndNonInterference(t *testing.T) {
 	if err := json.Unmarshal([]byte(before), &result); err != nil || result.Version != "v1" || result.Data.Total != 1 || len(result.Data.Revision) != 64 || !strings.Contains(before, "registry-reference") {
 		t.Fatalf("invalid public contract: %s", before)
 	}
-	source = placeSource{public, hidden, unlisted, hidden}
+	source.replace(public, hidden, unlisted, hidden)
 	// Private mutations and counts must not affect the public response or revision.
 	if after := read(path+"&revision="+result.Data.Revision, 200); after != before {
 		t.Fatal("private mutation affected public projection")
@@ -83,14 +105,14 @@ func TestR13PublicLocationProjectionAndNonInterference(t *testing.T) {
 	read("/v1/private/dashboard/plants", 404)
 	read("/v1/grow/places?tenantId="+canary, 400)
 	// Withdrawal changes the public revision; the old snapshot may not persist.
-	source = placeSource{hidden, unlisted}
+	source.replace(hidden, unlisted)
 	read(path+"&revision="+result.Data.Revision, 409)
 	if data := read(path, 200); !strings.Contains(data, `"total":0`) {
 		t.Fatal("withdrawn place retained")
 	}
 	// An invalid publicly marked private-precision record is rejected whole.
 	public.Precision = model.PrecisionPrivate
-	source = placeSource{public}
+	source.replace(public)
 	read(path, 503)
 }
 

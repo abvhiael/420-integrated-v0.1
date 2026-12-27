@@ -24,9 +24,29 @@
     {
       "id": "HZ-R02",
       "title": "Creative contract and registry qualification",
-      "status": "OPEN",
-      "qualificationSha": null,
-      "evidence": null
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635",
+      "evidence": {
+        "run": 52174710136,
+        "job": 161337844893,
+        "artifact": 18001564278,
+        "archiveCommit": "db5b4648379b8b5efc89831df40da8b5132f74d0",
+        "archiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/tree/db5b4648379b8b5efc89831df40da8b5132f74d0/qualification/11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635",
+        "archiveReadbackFiles": 15,
+        "archiveRetentionRun": 52175976746,
+        "artifactSha256": "0a64d2951397d1e73cf99537616e28c866d0a51294a2c477c23ead2dc798f94f",
+        "tests": 58,
+        "failed": 0,
+        "fuzzIterations": 150000,
+        "invariantRuns": 2048,
+        "invariantCalls": 524288,
+        "contracts": 17,
+        "scope": "Local Creative contract registry, deployment plan, constructor/ABI and governance qualification. Effective only upon merge. Approved service identity, real chain addresses and live authority binding remain unbound, HZ-R06 and HZ-GCA-18/HZ-TN live gates."
+      },
+      "disposition": {
+        "compilerWarnings": "Inherited declaration-name warnings and one view mutability suggestion; no source edits to avoid invalidating passing bytecode evidence.",
+        "scopeRestriction": "Exact candidate and restricted diff verification; nonmatching changes retain normal qualification; Creative Indexer retains build/DB tests and reuses exact verified seed."
+      }
     },
     {
       "id": "HZ-R03",

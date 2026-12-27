@@ -7,17 +7,38 @@ import "../shared/CreativeEvents420.sol";
 
 interface IRecordingCreatorProfiles420 {
     function isAuthorized(CreatorId creatorId, address account) external view returns (bool);
+    function isActive(CreatorId creatorId) external view returns (bool);
 }
 
 interface IRecordingWorkRegistry420 {
     function statusOf(WorkId workId) external view returns (AssetStatus);
+    /// @notice Distribution checks the active recording, original entitlement and live source license.
+    function canDistribute(RecordingId recordingId, CreatorId actor, LicenseId distributionLicense) external view returns (bool) {
+        uint256 id = RecordingId.unwrap(recordingId);
+        Recording420 storage r = _requireRecording(id);
+        if (r.status != AssetStatus.ACTIVE || !creatorProfiles.isActive(actor) ||
+            !creatorProfiles.isActive(r.registrantProfileId) || works.statusOf(r.workId) != AssetStatus.ACTIVE ||
+            rightsRegistry == address(0) || authorizationRegistry == address(0)) return false;
+        bytes32 key = CreativeAssetKeys420.key(CreativeAssetType.RECORDING, id);
+        if (!IRecordingRights420(rightsRegistry).isFinalized(key)) return false;
+        if (_requiresAuthorization(r.recordingClass) && !IAuthorizationResolver420(authorizationRegistry).canCreateDerivative(
+            r.registrantProfileId, r.workId, r.parentRecordingId, r.recordingClass, activationLicense[id])) return false;
+        if (CreatorId.unwrap(actor) == CreatorId.unwrap(r.registrantProfileId) &&
+            IRecordingRights420(rightsRegistry).currentShare(key, CreatorId.unwrap(actor)) != 0 &&
+            LicenseId.unwrap(distributionLicense) == 0) return true;
+        return IAuthorizationResolver420(authorizationRegistry).canDistributeLicensed(actor, recordingId, distributionLicense);
+    }
+
+    function registrantProfileOf(WorkId workId) external view returns (CreatorId);
 }
 
 interface IRecordingRights420 {
     function isFinalized(bytes32 assetKey) external view returns (bool);
+    function currentShare(bytes32 assetKey, uint256 profileId) external view returns (uint16);
 }
 
 interface IAuthorizationResolver420 {
+    function canDistributeLicensed(CreatorId actor, RecordingId recordingId, LicenseId licenseId) external view returns (bool);
     function canCreateDerivative(
         CreatorId actorProfileId,
         WorkId workId,
@@ -36,6 +57,8 @@ contract RecordingRegistry420 is CreativeEvents420 {
 
     uint256 private _nextRecordingId = 1;
     mapping(uint256 => Recording420) private _recordings;
+    mapping(uint256 => LicenseId) public activationLicense;
+    event RecordingAuthorizationBound(uint256 indexed recordingId, uint256 indexed licenseId, bytes32 manifestHash);
 
     constructor(address governanceTimelock_, address creatorProfiles_, address workRegistry_) {
         if (governanceTimelock_ == address(0) || creatorProfiles_ == address(0) || workRegistry_ == address(0)) {
@@ -97,6 +120,7 @@ contract RecordingRegistry420 is CreativeEvents420 {
         bytes32 key = CreativeAssetKeys420.key(CreativeAssetType.RECORDING, id);
         if (!IRecordingRights420(rightsRegistry).isFinalized(key)) revert CreativeErrors420.InvalidState();
 
+        if (works.statusOf(recording_.workId) != AssetStatus.ACTIVE) revert CreativeErrors420.InvalidState();
         if (_requiresAuthorization(recording_.recordingClass)) {
             bool allowed = IAuthorizationResolver420(authorizationRegistry).canCreateDerivative(
                 recording_.registrantProfileId,
@@ -108,6 +132,11 @@ contract RecordingRegistry420 is CreativeEvents420 {
             if (!allowed) revert CreativeErrors420.MissingAuthorization();
         }
 
+        if (!_requiresAuthorization(recording_.recordingClass) && LicenseId.unwrap(sourceLicenseId) != 0) {
+            revert CreativeErrors420.InvalidSource();
+        }
+        activationLicense[id] = sourceLicenseId;
+        emit RecordingAuthorizationBound(id, LicenseId.unwrap(sourceLicenseId), recording_.authorizationManifestHash);
         recording_.status = AssetStatus.ACTIVE;
         recording_.updatedAt = uint64(block.timestamp);
         emit RecordingActivated(id, recording_.royaltyScheduleVersion, recording_.authorizationPolicyVersion);
@@ -148,7 +177,23 @@ contract RecordingRegistry420 is CreativeEvents420 {
         uint256 parentId = RecordingId.unwrap(request.parentRecordingId);
         if (request.recordingClass == RecordingClass.ORIGINAL && parentId != 0) revert CreativeErrors420.InvalidSource();
         if (_requiresSourceRecording(request.recordingClass) && parentId == 0) revert CreativeErrors420.InvalidSource();
-        if (parentId != 0) _requireRecording(parentId);
+        if (parentId != 0 && _requireRecording(parentId).status != AssetStatus.ACTIVE) revert CreativeErrors420.InvalidSource();
+        if (!_requiresAuthorization(request.recordingClass)) {
+            if (parentId != 0 || CreatorId.unwrap(works.registrantProfileOf(request.workId)) != CreatorId.unwrap(request.registrantProfileId)) {
+                revert CreativeErrors420.MissingAuthorization();
+            }
+            if (rightsRegistry == address(0) ||
+                IRecordingRights420(rightsRegistry).currentShare(CreativeAssetKeys420.key(CreativeAssetType.WORK, WorkId.unwrap(request.workId)),
+                    CreatorId.unwrap(request.registrantProfileId)) == 0) revert CreativeErrors420.MissingAuthorization();
+        } else if (request.authorizationManifestHash == bytes32(0)) {
+            revert CreativeErrors420.MissingAuthorization();
+        }
+        uint256 supersedes = RecordingId.unwrap(request.supersedesRecordingId);
+        if (supersedes != 0) {
+            Recording420 storage prior = _requireRecording(supersedes);
+            if (CreatorId.unwrap(prior.registrantProfileId) != CreatorId.unwrap(request.registrantProfileId) ||
+                WorkId.unwrap(prior.workId) != WorkId.unwrap(request.workId)) revert CreativeErrors420.Unauthorized();
+        }
     }
 
     function _requiresAuthorization(RecordingClass class_) internal pure returns (bool) {
@@ -157,7 +202,9 @@ contract RecordingRegistry420 is CreativeEvents420 {
 
     function _requiresSourceRecording(RecordingClass class_) internal pure returns (bool) {
         return class_ == RecordingClass.REMIX || class_ == RecordingClass.STEM_REMIX
-            || class_ == RecordingClass.SAMPLE_DERIVATIVE || class_ == RecordingClass.AI_DERIVATIVE;
+            || class_ == RecordingClass.SAMPLE_DERIVATIVE || class_ == RecordingClass.AI_DERIVATIVE
+            || class_ == RecordingClass.REMASTER || class_ == RecordingClass.RADIO_EDIT || class_ == RecordingClass.CLEAN_EDIT
+            || class_ == RecordingClass.SPATIAL || class_ == RecordingClass.RESTORATION;
     }
 
     function _requireRecording(uint256 id) internal view returns (Recording420 storage recording_) {

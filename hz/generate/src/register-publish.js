@@ -135,7 +135,7 @@ export class DeterministicCreativeKernel420 {
 }
 
 export class RegisterPublishCoordinator420 {
-  constructor({kernel=new DeterministicCreativeKernel420(),now=()=>Date.now(),verifyCreativeRights=null,production=false}={}){if(production&&typeof verifyCreativeRights!=="function")throw new GenerationError420("INVALID_REQUEST","Creative rights verifier required");this.kernel=kernel;this.now=now;this.verifyCreativeRights=verifyCreativeRights;this.production=production;this.attempts=new Map();}
+  constructor({kernel=new DeterministicCreativeKernel420(),now=()=>Date.now(),verifyCreativeRights=null,production=false}={}){if(production&&typeof verifyCreativeRights!=="function")throw new GenerationError420("INVALID_REQUEST","Creative rights verifier required");if(production&&kernel instanceof DeterministicCreativeKernel420)throw new GenerationError420("INVALID_REQUEST","canonical Creative kernel required");this.kernel=kernel;this.now=now;this.verifyCreativeRights=verifyCreativeRights;this.production=production;this.attempts=new Map();}
   publish(input,{failAt=null}={}){
     const request=this.#normalize(input),requestId="hzpublish:"+digest420(request);
     if(this.production&&this.verifyCreativeRights({creator:request.creator,recording:request.recording,provenance:request.generationProvenance,at:this.now(),action:"PUBLISH"})!==true)throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED","Creative rights revoked, expired or unverified");
@@ -193,6 +193,9 @@ export class RegisterPublishCoordinator420 {
     const selectedTake=req(input.selectedTake,"selectedTake");
     if(selectedTake.status!=="COMPLETE"||!selectedTake.saved||!selectedTake.artifacts?.some(a=>a.kind==="MIX"))throw new GenerationError420("INVALID_REQUEST","Register & Publish requires a saved COMPLETE take with MIX");
     const recordingClass=String(input.recording?.recordingClass??"ORIGINAL");
+    if(this.production&&provenance.creatorAccountRef!==input.creator?.ownerRef)throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED","provenance creator mismatch");
+    if(this.production&&provenance.voiceConsent?.expiresAt!=null&&provenance.voiceConsent.expiresAt<=this.now())throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED","voice consent expired");
+    if(recordingClass==="AI_DERIVATIVE"&&provenance.aiDisclosureClass!=="AI_DERIVATIVE")throw new GenerationError420("INVALID_REQUEST","AI_DERIVATIVE Recording class requires matching disclosure");
     if(provenance.aiDisclosureClass==="AI_DERIVATIVE"&&recordingClass!=="AI_DERIVATIVE")throw new GenerationError420("INVALID_REQUEST","AI_DERIVATIVE disclosure requires AI_DERIVATIVE Recording class");
     const normalized={
       creator:{ownerRef:String(req(input.creator?.ownerRef,"creator.ownerRef")),existingCreatorId:input.creator?.existingCreatorId??null,identityType:input.creator?.identityType??"ARTIST_PROJECT",metadataHash:String(req(input.creator?.metadataHash,"creator.metadataHash"))},
@@ -208,6 +211,13 @@ export class RegisterPublishCoordinator420 {
       media:{manifestHash:String(req(input.media?.manifestHash,"media.manifestHash")),masterContentHash:String(req(input.media?.masterContentHash,"media.masterContentHash")),technicalMetadataHash:String(req(input.media?.technicalMetadataHash,"media.technicalMetadataHash")),storageLocatorHash:String(req(input.media?.storageLocatorHash,"media.storageLocatorHash")),durationMs:Number(req(input.media?.durationMs,"media.durationMs")),storageSources:arr(input.media?.storageSources,"media.storageSources").map(clone)},
       release:{title:String(req(input.release?.title,"release.title")),releaseType:input.release?.releaseType??"SINGLE",artworkHash:String(req(input.release?.artworkHash,"release.artworkHash"))}
     };
+    if(this.production){
+      const mix=selectedTake.artifacts.find(a=>a.kind==="MIX");
+      if(!provenance.artifactCommitments.includes(mix.integrity)||mix.integrity!==normalized.recording.masterHash||mix.integrity!==normalized.media.masterContentHash)throw new GenerationError420("INTEGRITY_MISMATCH","publication master and provenance do not match selected take");
+      if(authorizationRequired(recordingClass)&&(!normalized.recording.authorizationManifestHash||!provenance.source.authorizationRefs.length))throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED","missing source authorization manifest");
+      if(sourceRequired(recordingClass)&&!provenance.source.recordingIds.includes(normalized.recording.parentRecordingId))throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED","source recording does not match provenance");
+      if(normalized.recording.sourceLicenseRef&&!provenance.source.licenseIds.includes(normalized.recording.sourceLicenseRef))throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED","source license does not match provenance");
+    }
     return normalized;
   }
 }

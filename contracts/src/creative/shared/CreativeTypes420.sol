@@ -113,6 +113,7 @@ library CreativePermissions420 {
     uint256 internal constant SYNC = 1 << 11;
     uint256 internal constant ALLOW_EXTERNAL_PROCESSING = 1 << 12;
     uint256 internal constant ALLOW_EXTERNAL_DISTRIBUTION = 1 << 13;
+    uint256 internal constant KNOWN_PERMISSIONS = (1 << 14) - 1;
 }
 
 library CreativeAssetKeys420 {

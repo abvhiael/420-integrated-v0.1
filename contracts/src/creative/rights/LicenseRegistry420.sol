@@ -7,17 +7,26 @@ import "../shared/CreativeEvents420.sol";
 
 interface ILicenseProfiles420 {
     function isAuthorized(CreatorId creatorId, address account) external view returns (bool);
+    function isActive(CreatorId creatorId) external view returns (bool);
 }
 
 interface ILicenseRecordingController420 {
     function registrantProfileOf(RecordingId recordingId) external view returns (CreatorId);
+    function statusOf(RecordingId recordingId) external view returns (AssetStatus);
+    function rightsRegistry() external view returns (address);
 }
 
 interface ILicenseRoyaltyRouter420 {
     function route(RecordingId recordingId, RevenueType revenueType, bytes32 settlementId) external payable;
 }
 
+interface ILicenseRights420 {
+    function currentShare(bytes32 assetKey, uint256 profileId) external view returns (uint16);
+}
+
 contract LicenseRegistry420 is CreativeEvents420 {
+    event LicenseOfferWithdrawn(uint256 indexed offerId);
+    event LicenseTerminated(uint256 indexed licenseId, bytes32 indexed reasonHash);
     struct LicenseOffer {
         RecordingId recordingId;
         CreatorId licensorProfileId;
@@ -80,7 +89,10 @@ contract LicenseRegistry420 is CreativeEvents420 {
     ) external returns (uint256 offerId) {
         CreatorId licensor = recordings.registrantProfileOf(recordingId);
         if (!creatorProfiles.isAuthorized(licensor, msg.sender)) revert CreativeErrors420.Unauthorized();
-        if (permissionMask == 0) revert CreativeErrors420.InvalidPermissionMask();
+        if (permissionMask == 0 || (permissionMask & ~CreativePermissions420.KNOWN_PERMISSIONS) != 0) revert CreativeErrors420.InvalidPermissionMask();
+        uint64 start = effectiveFrom == 0 ? uint64(block.timestamp) : effectiveFrom;
+        if (termsHash == bytes32(0) || (expiresAt != 0 && (expiresAt <= start || expiresAt <= block.timestamp))) revert CreativeErrors420.InvalidId();
+        if (!_mayIssue(recordingId, licensor)) revert CreativeErrors420.Unauthorized();
         offerId = _nextOfferId++;
         _offers[offerId] = LicenseOffer({
             recordingId: recordingId,
@@ -100,8 +112,8 @@ contract LicenseRegistry420 is CreativeEvents420 {
     function acceptOffer(uint256 offerId, CreatorId licenseeProfileId) external payable returns (LicenseId licenseId) {
         LicenseOffer storage offer = _offers[offerId];
         if (!offer.active || RecordingId.unwrap(offer.recordingId) == 0) revert CreativeErrors420.NotFound();
-        if (!creatorProfiles.isAuthorized(licenseeProfileId, msg.sender)) revert CreativeErrors420.Unauthorized();
-        if (block.timestamp < offer.effectiveFrom || (offer.expiresAt != 0 && block.timestamp > offer.expiresAt)) {
+        if (!creatorProfiles.isAuthorized(licenseeProfileId, msg.sender) || !_mayIssue(offer.recordingId, offer.licensorProfileId)) revert CreativeErrors420.Unauthorized();
+        if (block.timestamp < offer.effectiveFrom || (offer.expiresAt != 0 && block.timestamp >= offer.expiresAt)) {
             revert CreativeErrors420.LicenseExpired();
         }
         if (offer.maxIssuances != 0 && offer.issuedCount >= offer.maxIssuances) revert CreativeErrors420.LicenseExhausted();
@@ -142,14 +154,42 @@ contract LicenseRegistry420 is CreativeEvents420 {
         uint256 assetId,
         uint256 requiredMask
     ) external view returns (bool) {
-        if (assetType != CreativeAssetType.RECORDING) return false;
+        if (assetType != CreativeAssetType.RECORDING || LicenseId.unwrap(licenseId) == 0 || requiredMask == 0 ||
+            (requiredMask & ~CreativePermissions420.KNOWN_PERMISSIONS) != 0 || !creatorProfiles.isActive(licenseeProfileId)) return false;
         IssuedLicense storage license_ = _licenses[LicenseId.unwrap(licenseId)];
-        if (license_.status != LicenseStatus.ACTIVE) return false;
+        if (LicenseId.unwrap(license_.licenseId) == 0 || license_.status != LicenseStatus.ACTIVE) return false;
+        if (recordings.statusOf(license_.recordingId) != AssetStatus.ACTIVE || !creatorProfiles.isActive(license_.licensorProfileId)) return false;
         if (CreatorId.unwrap(license_.licenseeProfileId) != CreatorId.unwrap(licenseeProfileId)) return false;
         if (RecordingId.unwrap(license_.recordingId) != assetId) return false;
         if (block.timestamp < license_.effectiveFrom) return false;
-        if (license_.expiresAt != 0 && block.timestamp > license_.expiresAt) return false;
+        if (license_.expiresAt != 0 && block.timestamp >= license_.expiresAt) return false;
         return (license_.permissionMask & requiredMask) == requiredMask;
+    }
+
+    function withdrawOffer(uint256 offerId) external {
+        LicenseOffer storage o = _offers[offerId];
+        if (!o.active) revert CreativeErrors420.NotFound();
+        if (!creatorProfiles.isAuthorized(o.licensorProfileId, msg.sender)) revert CreativeErrors420.Unauthorized();
+        o.active = false;
+        emit LicenseOfferWithdrawn(offerId);
+    }
+
+    // Existing grants survive offer withdrawal; only the licensee or governed rights-dispute authority can terminate an issued grant.
+    function terminateLicense(LicenseId licenseId, bytes32 reasonHash) external {
+        IssuedLicense storage l = _licenses[LicenseId.unwrap(licenseId)];
+        if (LicenseId.unwrap(l.licenseId) == 0 || l.status != LicenseStatus.ACTIVE) revert CreativeErrors420.InvalidState();
+        if (msg.sender != governanceTimelock && !creatorProfiles.isAuthorized(l.licenseeProfileId, msg.sender)) revert CreativeErrors420.Unauthorized();
+        if (reasonHash == bytes32(0)) revert CreativeErrors420.InvalidId();
+        l.status = LicenseStatus.TERMINATED;
+        emit LicenseTerminated(LicenseId.unwrap(licenseId), reasonHash);
+    }
+
+    function _mayIssue(RecordingId recordingId, CreatorId licensor) internal view returns (bool) {
+        address rights = recordings.rightsRegistry();
+        return rights != address(0) && creatorProfiles.isActive(licensor) &&
+            recordings.statusOf(recordingId) == AssetStatus.ACTIVE &&
+            ILicenseRights420(rights).currentShare(CreativeAssetKeys420.key(CreativeAssetType.RECORDING, RecordingId.unwrap(recordingId)),
+                CreatorId.unwrap(licensor)) != 0;
     }
 
     function offer(uint256 offerId) external view returns (LicenseOffer memory) {

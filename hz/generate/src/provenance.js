@@ -53,6 +53,7 @@ function normalizeVoice(v,createdAt){
   const expiresAt=v.expiresAt===null||v.expiresAt===undefined?null:timestamp(v.expiresAt,"voiceConsent.expiresAt");
   if(effectiveAt>checkedAt)fail("voice consent is not yet effective");
   if(expiresAt!==null&&expiresAt<=checkedAt)fail("voice consent is expired");
+  if(expiresAt!==null&&expiresAt<=createdAt)fail("voice consent is expired at provenance creation");
   if(checkedAt>createdAt)fail("voice consent check cannot be after provenance creation");
   return Object.freeze({
     subjectRef:str(v.subjectRef,"voiceConsent.subjectRef"),
@@ -90,12 +91,14 @@ export function validateGenerationProvenance420(input,{published=false}={}) {
     trainingAuthorizationRefs:Object.freeze(strs(input.source?.trainingAuthorizationRefs,"source.trainingAuthorizationRefs"))
   });
 
+  if(source.transformationAuthorizationRefs.some(ref=>source.trainingAuthorizationRefs.includes(ref)))fail("training authorization cannot also serve as transformation authorization");
   if(disclosure==="AI_DERIVATIVE"){
     if(!source.workIds.length&&!source.recordingIds.length)fail("AI_DERIVATIVE requires source Work/Recording provenance");
     if(!source.authorizationRefs.length)fail("AI_DERIVATIVE requires source authorization references");
     if(!source.transformationAuthorizationRefs.length)fail("AI_DERIVATIVE requires transformation authorization");
   }
 
+  if(input.syntheticVoiceClaim!==undefined&&typeof input.syntheticVoiceClaim!=="boolean")fail("syntheticVoiceClaim must be boolean");
   const syntheticVoiceClaim=Boolean(input.syntheticVoiceClaim);
   const voiceConsent=normalizeVoice(input.voiceConsent,createdAt);
   if(syntheticVoiceClaim&&!voiceConsent)fail("synthetic voice/persona claim requires explicit qualified consent evidence");
@@ -145,6 +148,7 @@ export function validateGenerationProvenance420(input,{published=false}={}) {
       publishedAt:timestamp(input.publication.publishedAt,"publication.publishedAt"),
       publishedProvenanceCommitment:str(input.publication.publishedProvenanceCommitment,"publication.publishedProvenanceCommitment")
     });
+    if(voiceConsent?.expiresAt!=null&&voiceConsent.expiresAt<=normalized.publication.publishedAt)fail("voice consent expired before publication");
     if(normalized.publication.publishedAt<createdAt)fail("publishedAt cannot precede provenance creation");
     const expected=digest420({...normalized,publication:{...normalized.publication,publishedProvenanceCommitment:null}});
     if(normalized.publication.publishedProvenanceCommitment!==expected)fail("published provenance commitment mismatch");
@@ -188,6 +192,10 @@ export function provenanceFromSucceededJob420(job,input={}) {
   const resultCommitment=input.resultCommitment??job.executionEvidence?.resultCommitment;
   const verificationRef=input.verificationRef??job.executionEvidence?.verificationRef??null;
   if(!resultCommitment)fail("canonical resultCommitment is required");
+  if(job.request?.referenceAudio){
+    const ref=job.request.referenceAudio;
+    if(!input.source?.authorizationRefs?.includes(ref.authorizationRef)||!input.source?.recordingIds?.includes(ref.sourceRecordingId))fail("reference audio provenance does not match generation request");
+  }
   return buildGenerationProvenance420({
     provenanceRecordId:input.provenanceRecordId??("hzprov:"+digest420({jobId:job.jobId,requestDigest:job.requestDigest,resultCommitment})),
     provenanceVersion:input.provenanceVersion??1,

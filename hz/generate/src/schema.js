@@ -62,9 +62,10 @@ function normalizeReferenceAudio(referenceAudio) {
 
   const storageRef = cleanString(referenceAudio.storageRef, "referenceAudio.storageRef", { required: true, max: 512 });
   const authorizationRef = cleanString(referenceAudio.authorizationRef, "referenceAudio.authorizationRef", { required: true, max: 512 });
-  const sourceRecordingId = cleanString(referenceAudio.sourceRecordingId, "referenceAudio.sourceRecordingId", { max: 256 });
+  const sourceRecordingId = cleanString(referenceAudio.sourceRecordingId, "referenceAudio.sourceRecordingId", { required: true, max: 256 });
   const purpose = cleanString(referenceAudio.purpose, "referenceAudio.purpose", { max: 128 }) ?? "GENERATION_REFERENCE";
 
+  if (purpose !== "GENERATION_REFERENCE") throw new GenerationError420("REFERENCE_AUDIO_NOT_AUTHORIZED", "reference audio is not a training authorization");
   return Object.freeze({
     path: referenceAudio.path,
     storageRef,

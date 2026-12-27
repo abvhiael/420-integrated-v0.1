@@ -7,6 +7,7 @@ import "../shared/CreativeEvents420.sol";
 
 interface IRightsProfiles420 {
     function isAuthorized(CreatorId creatorId, address account) external view returns (bool);
+    function isActive(CreatorId creatorId) external view returns (bool);
 }
 
 interface IRightsWorkController420 {
@@ -23,6 +24,7 @@ interface IRoyaltyAccounting420 {
 }
 
 contract RightsRegistry420 is CreativeEvents420 {
+    event RightsTransferCancelled(uint256 indexed transferId, bytes32 indexed assetKey);
     struct SplitState {
         bytes32 splitHash;
         uint32 proposalVersion;
@@ -91,7 +93,7 @@ contract RightsRegistry420 is CreativeEvents420 {
 
         uint256 total;
         for (uint256 i = 0; i < holderProfileIds.length; ++i) {
-            if (holderProfileIds[i] == 0 || bps[i] == 0) revert CreativeErrors420.InvalidId();
+            if (!creatorProfiles.isActive(CreatorId.wrap(holderProfileIds[i])) || bps[i] == 0) revert CreativeErrors420.InvalidId();
             total += bps[i];
             for (uint256 j = 0; j < i; ++j) {
                 if (holderProfileIds[j] == holderProfileIds[i]) revert CreativeErrors420.DuplicateHolder(holderProfileIds[i]);
@@ -123,7 +125,7 @@ contract RightsRegistry420 is CreativeEvents420 {
         uint16 share;
         for (uint256 i = 0; i < holders.length; ++i) {
             uint256 profileId = holders[i];
-            if (creatorProfiles.isAuthorized(CreatorId.wrap(profileId), msg.sender)) {
+            if (!_proposalAccepted[state.splitHash][profileId] && creatorProfiles.isAuthorized(CreatorId.wrap(profileId), msg.sender)) {
                 matchedProfile = profileId;
                 share = _proposalBps[state.splitHash][profileId];
                 break;
@@ -133,7 +135,7 @@ contract RightsRegistry420 is CreativeEvents420 {
         if (_proposalAccepted[state.splitHash][matchedProfile]) revert CreativeErrors420.InvalidState();
         _proposalAccepted[state.splitHash][matchedProfile] = true;
         state.acceptedCount += 1;
-        state.status = state.acceptedCount == holders.length ? SplitStatus.PARTIALLY_ACCEPTED : SplitStatus.PARTIALLY_ACCEPTED;
+        state.status = SplitStatus.PARTIALLY_ACCEPTED;
         emit RightsShareAccepted(assetKey, state.splitHash, matchedProfile, share);
     }
 
@@ -167,7 +169,8 @@ contract RightsRegistry420 is CreativeEvents420 {
         uint16 bps,
         uint64 expiresAt
     ) external returns (uint256 transferId) {
-        if (fromProfileId == 0 || toProfileId == 0 || fromProfileId == toProfileId || bps == 0) revert CreativeErrors420.InvalidId();
+        if (fromProfileId == 0 || !creatorProfiles.isActive(CreatorId.wrap(toProfileId)) || fromProfileId == toProfileId || bps == 0 ||
+            (expiresAt != 0 && expiresAt <= block.timestamp)) revert CreativeErrors420.InvalidId();
         if (!creatorProfiles.isAuthorized(CreatorId.wrap(fromProfileId), msg.sender)) revert CreativeErrors420.Unauthorized();
         bytes32 assetKey = CreativeAssetKeys420.key(assetType, assetId);
         if (_splits[assetKey].status != SplitStatus.FINALIZED) revert CreativeErrors420.InvalidState();
@@ -189,12 +192,17 @@ contract RightsRegistry420 is CreativeEvents420 {
     function acceptTransfer(uint256 transferId) external {
         RightsTransfer storage transfer_ = _transfers[transferId];
         if (!transfer_.pending) revert CreativeErrors420.TransferNotPending();
-        if (transfer_.expiresAt != 0 && block.timestamp > transfer_.expiresAt) revert CreativeErrors420.TransferNotPending();
+        if (transfer_.expiresAt != 0 && block.timestamp >= transfer_.expiresAt) revert CreativeErrors420.TransferNotPending();
         if (!creatorProfiles.isAuthorized(CreatorId.wrap(transfer_.toProfileId), msg.sender)) revert CreativeErrors420.Unauthorized();
 
         uint16 fromOld = _currentBps[transfer_.assetKey][transfer_.fromProfileId];
         uint16 toOld = _currentBps[transfer_.assetKey][transfer_.toProfileId];
-        if (royaltyAccounting != address(0)) {
+        if (royaltyAccounting == address(0)) revert CreativeErrors420.AccountingNotConfigured();
+        if (!_isCurrentHolder[transfer_.assetKey][transfer_.toProfileId] &&
+            _currentHolders[transfer_.assetKey].length >= CreativeConstants420.MAX_RIGHTS_HOLDERS) {
+            revert CreativeErrors420.TooManyRightsHolders(_currentHolders[transfer_.assetKey].length + 1);
+        }
+        {
             IRoyaltyAccounting420(royaltyAccounting).checkpointHolder(transfer_.assetKey, transfer_.fromProfileId, fromOld);
             IRoyaltyAccounting420(royaltyAccounting).checkpointHolder(transfer_.assetKey, transfer_.toProfileId, toOld);
         }
@@ -218,6 +226,16 @@ contract RightsRegistry420 is CreativeEvents420 {
         state.splitHash = _currentSplitHash(transfer_.assetKey);
         _snapshot(transfer_.assetKey, state.rightsVersion);
         emit RightsTransferAccepted(transferId, transfer_.assetKey, state.rightsVersion);
+    }
+
+    function cancelTransfer(uint256 transferId) external {
+        RightsTransfer storage t = _transfers[transferId];
+        if (!t.pending) revert CreativeErrors420.TransferNotPending();
+        if (!(t.expiresAt != 0 && block.timestamp >= t.expiresAt) &&
+            !creatorProfiles.isAuthorized(CreatorId.wrap(t.fromProfileId), msg.sender)) revert CreativeErrors420.Unauthorized();
+        t.pending = false;
+        _reservedOutgoingBps[t.assetKey][t.fromProfileId] -= t.bps;
+        emit RightsTransferCancelled(transferId, t.assetKey);
     }
 
     function isFinalized(bytes32 assetKey) external view returns (bool) {
@@ -261,7 +279,7 @@ contract RightsRegistry420 is CreativeEvents420 {
 
     function _currentSplitHash(bytes32 assetKey) internal view returns (bytes32) {
         uint256[] storage holders = _currentHolders[assetKey];
-        bytes32 running = keccak256(abi.encode(assetKey, _splits[assetKey].rightsVersion + 1));
+        bytes32 running = keccak256(abi.encode(assetKey, _splits[assetKey].rightsVersion));
         for (uint256 i = 0; i < holders.length; ++i) {
             running = keccak256(abi.encode(running, holders[i], _currentBps[assetKey][holders[i]]));
         }

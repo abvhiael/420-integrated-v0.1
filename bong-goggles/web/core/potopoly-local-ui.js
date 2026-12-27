@@ -82,16 +82,17 @@ export async function mountLocalPotopoly(root){
  }
  function acknowledge(){win.clearTimeout(cardTimer);if(!session||conflicted)return;session.acknowledge();if(q('pt-card-dialog').open)q('pt-card-dialog').close();render();}
  q('pt-card-continue').addEventListener('click',acknowledge);q('pt-card-dialog').addEventListener('cancel',e=>{e.preventDefault();acknowledge();});
+ function ensureBoardVisible(){const viewport=root.querySelector('.pt-board-viewport'),rect=viewport.getBoundingClientRect();if(rect.top<0||rect.bottom>win.innerHeight)viewport.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});}
  async function present(x){
   const token=generation;try{
+   if(!motion()&&x.before.players[x.command.actor].position!==x.state.players[x.command.actor].position)ensureBoardVisible();
    if(x.command.kind==='roll'){dice.play(x.state,random32());await waitUntil(()=>!dice.rolling,2500,token);if(token!==generation)return;dice.finish();}
    if(token!==generation)return;
    board.present(x.before,x.command,x.state);await waitUntil(()=>q('pt-token-canvas').dataset.moving!=='true',5500,token);if(token!==generation)return;board.finish();
    if(token!==generation)return;
    const paid=x.state.ledger.slice(x.before.ledger.length).filter(e=>e.amount>0);
    if(paid.length&&!motion()){
-    const viewport=root.querySelector('.pt-board-viewport'),rect=viewport.getBoundingClientRect();
-    if(rect.top<0||rect.bottom>win.innerHeight)viewport.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+    ensureBoardVisible();
     if(paid.some(e=>e.reason==='high-risk'))status(session.value.seats[x.command.actor].name+' · High Risk · '+money(paid.filter(e=>e.reason==='high-risk').reduce((n,e)=>n+e.amount,0))+' to Chill Zone jackpot');
    }
    jackpot.update(x.state);await waitUntil(()=>q('pt-cash-canvas').dataset.animating!=='true',2600,token);if(token!==generation)return;jackpot.finish();

@@ -47,7 +47,72 @@ jobs:
     if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r02-creative-registry') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r02-creative-registry' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R02:'))))
     permissions:
       contents: read
-    uses: ./.github/workflows/hz-r02-closeout-scope.yml
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      isolated: ${{ steps.scope.outputs.isolated }}
+    steps:
+      - id: scope
+        name: Verify exact qualified source and restricted integration diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, subprocess
+          repo=os.environ["REPOSITORY"]
+          head=os.environ["HEAD"]
+          base=os.environ["BASE"]
+          original="74875e478ea5d4bbeb5cc511f3b5da651a2ef1e5"
+          candidate="11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635"
+          archive="db5b4648379b8b5efc89831df40da8b5132f74d0"
+          prefix="qualification/"+candidate+"/extracted/"
+          expected=set(["contracts/src/creative/core/CreativeProtocolRegistry420.sol","contracts/script/CreativeDeployment420.s.sol","contracts/test/CreativeRegistryDeployment420.t.sol","contracts/config/creative-deployment-v1.json","docs/audit/420hz-r02/README.md","docs/audit/420hz-r01/acceptance-register.json",".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420indexer.yml",".github/workflows/registry-reg-audit-4.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-protocol-audit.yml",".github/workflows/contracts-hardening.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/creative-indexer.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/bg-backgammon-qualification.yml","scripts/qualification-policy/verify-trigger-isolation.py","scripts/qualification-policy/test_trigger_isolation.py"])
+          def api(endpoint):
+              return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+endpoint]))
+          def compare(a,b):
+              x=api("compare/"+a+"..."+b)
+              assert x["status"] in ("ahead","identical","diverged")
+              assert len(x["files"])<300, "comparison truncated"
+              return x
+          def contents(path,ref):
+              r=api("contents/"+path+"?ref="+ref)
+              return base64.b64decode(r["content"])
+          def decide():
+              if os.environ["EVENT"]=="push" and os.environ["REF"]=="refs/heads/implementation/hz-r02-creative-registry":
+                  base_for_diff=original
+              else:
+                  base_for_diff=base
+              changes=compare(base_for_diff,head)
+              paths={f["filename"] for f in changes["files"]}
+              if paths!=expected or any(f["status"] not in ("added","modified") for f in changes["files"]):
+                  print("Different integration scope; normal qualification remains required",sorted(paths^expected))
+                  return False
+              inherited=compare(candidate,head)
+              if inherited["merge_base_commit"]["sha"]!=candidate:
+                  return False
+              closure=contents(prefix+"closure.json",archive)
+              assert hashlib.sha256(closure).hexdigest()=="6d185d41f862036186cf02d98da8684c2ad2faba85b4e166bad14a905a7bfa51"
+              protected={x["path"] for x in json.loads(closure)["sourceFiles"]}
+              protected.update(["contracts/foundry.toml","contracts/config/creative-deployment-v1.json","contracts/config/creative-kernel-v1.fixture.schema.json","contracts/config/deployment-manifest.json","contracts/config/genesis-canonical-addresses.json"])
+              if any(f["filename"] in protected for f in inherited["files"]):
+                  print("Qualified source changed; normal qualification required")
+                  return False
+              if os.environ["EVENT"]=="pull_request":
+                  if any(f["filename"] in protected for f in compare(original,base)["files"]):
+                      return False
+              for p,h in {"contracts/config/creative-deployment-v1.json":"15d5101d13407d00ff1d3f33b07e33f7cdc98360","contracts/script/CreativeDeployment420.s.sol":"55a9c6b158e3c263e225b99e3e33ea8018d99114","contracts/src/creative/core/CreativeProtocolRegistry420.sol":"6e0a70094e28d6f40e23c145f28066537b064382","contracts/test/CreativeRegistryDeployment420.t.sol":"7eba214e9d768d3cad86d7deb0f4ceefcb20c413"}.items():
+                  if api("contents/"+p+"?ref="+head)["sha"]!=h:return False
+              print("Verified exact HZ-R02 integration scope",head)
+              return True
+          isolated=decide()
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated="+str(isolated).lower()+"\n")
+          PY
   grow-r10-scope:
     needs: [hz-r02-scope]
     if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true')) && (github.event_name == 'pull_request' && (github.head_ref == 'implementation/grow-r07-observation' || github.head_ref == 'implementation/grow-r08-inventory' || github.head_ref == 'implementation/grow-r09-dashboard' || github.head_ref == 'implementation/grow-r10-discovery' || github.head_ref == 'implementation/grow-r11-provider-boundaries' || github.head_ref == 'implementation/grow-r12-notifications' || github.head_ref == 'implementation/grow-r13-ecosystem-privacy' || github.head_ref == 'implementation/grow-r14-security-supply' || github.head_ref == 'abl-gfx-01-visual-style'))

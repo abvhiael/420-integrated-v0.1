@@ -204,3 +204,5 @@ jobs:
           echo "GROW-R10_ARCHIVE=$archive"
 
 # Activate exact R09 qualification after implementation commit.
+
+# Activate only the exact public-source qualification.

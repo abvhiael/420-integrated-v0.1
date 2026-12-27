@@ -1,0 +1,178 @@
+{
+  "schema": "420hz-acceptance-register-v1",
+  "baseline": "a071c4a301e40c8a0506c4b7e7d4d675aa18c842",
+  "programme": "HZ-R01–HZ-R18",
+  "milestones": [
+    {
+      "id": "HZ-R01",
+      "title": "Canonical inventory, dependency closure and audit reconciliation",
+      "status": "IMPLEMENTATION_PARTIAL_QUALIFICATION_OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R02",
+      "title": "Creative contract and registry qualification",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R03",
+      "title": "Rights, licensing, provenance and consent",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R04",
+      "title": "Catalogue, media, streaming and playback authority",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R05",
+      "title": "Royalty accounting and economic settlement",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R06",
+      "title": "Production service architecture and deployment package",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R07",
+      "title": "Database schema, persistence and distributed consistency",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R08",
+      "title": "Wallet, Identity and production authorization",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R09",
+      "title": "420AI and Compute Market integration",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R10",
+      "title": "Generate Studio and private workspace",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R11",
+      "title": "Canonical Register & Publish integration",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R12",
+      "title": "Community, social graph and moderation",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R13",
+      "title": "Charts, music discovery and anti-manipulation",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R14",
+      "title": "Awards, nominations, voting and prize settlement",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R15",
+      "title": "Indexer and cross-service integration",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R16",
+      "title": "Complete website and responsive application qualification",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R17",
+      "title": "Security, privacy, resilience and supply-chain qualification",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    },
+    {
+      "id": "HZ-R18",
+      "title": "Pre-testnet freeze, final qualification and programme closeout",
+      "status": "OPEN",
+      "qualificationSha": null,
+      "evidence": null
+    }
+  ],
+  "historical": {
+    "mergedPR": 565,
+    "mergedSha": "7668fb5f43ae9f6e4d32c27861520c9bceda1b6e",
+    "level3Candidate": "afb34ae4417a3f527e0c6e69dbdde474ebd41f86",
+    "level3Run": 37960659496,
+    "earlierLevel3Run": 37960449378,
+    "localGca14Run": 37869728517,
+    "source": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
+    "status": "Historical repository qualification retained; current source and live testnet unqualified"
+  },
+  "liveGate": {
+    "id": "HZ-GCA-18",
+    "steps": [
+      "HZ-TN-01",
+      "HZ-TN-02",
+      "HZ-TN-03",
+      "HZ-TN-04",
+      "HZ-TN-05",
+      "HZ-TN-06",
+      "HZ-TN-07",
+      "HZ-TN-08",
+      "HZ-TN-09",
+      "HZ-TN-10",
+      "HZ-TN-11",
+      "HZ-TN-12"
+    ],
+    "status": "OPEN_TESTNET_GATED",
+    "legacyReference": "HZ-AUDIT-7 is historical website activation wording; no independent completed gate inferred"
+  },
+  "productionGate": {
+    "id": "HZ-GCA-19",
+    "status": "DEFERRED"
+  },
+  "readiness": {
+    "pretestnetRemediationComplete": false,
+    "testnetReady": false,
+    "productionReady": false
+  },
+  "r01Outstanding": [
+    "Full checkout source-language dependency and cross-service validation; literal source imports are resolved but compiler/runtime compatibility remains unqualified",
+    "Exhaustive reverse dependency closure beyond indexed keyword candidates",
+    "Resolve or explicitly disposition all non-import references, including document, schema, workflow, deployment and dynamic service references",
+    "Exact-head CI scope and required qualification",
+    "Durable qualification evidence and applicable PR integration"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "schema": "420hz-r01-findings-v1",
+  "baseline": "a071c4a301e40c8a0506c4b7e7d4d675aa18c842",
+  "findings": [
+    {
+      "id": "HZ-F01",
+      "priority": "P0",
+      "description": "Creative deployment/registry lineage",
+      "owner": "HZ-R02",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F02",
+      "priority": "P0",
+      "description": "Release distribution authority",
+      "owner": "HZ-R03",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F03",
+      "priority": "P0",
+      "description": "Playback withdrawal/entitlement",
+      "owner": "HZ-R04",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F04",
+      "priority": "P0",
+      "description": "Qualified-play source dedupe",
+      "owner": "HZ-R04",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F05",
+      "priority": "P0",
+      "description": "Streaming royalty settlement",
+      "owner": "HZ-R05",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F06",
+      "priority": "P0",
+      "description": "Test fixture isolation",
+      "owner": "HZ-R02",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F07",
+      "priority": "P0",
+      "description": "Contract administration and dependencies",
+      "owner": "HZ-R02",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F08",
+      "priority": "P0",
+      "description": "Durable job and Compute quote/binding persistence",
+      "owner": "HZ-R07/HZ-R09",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F09",
+      "priority": "P0",
+      "description": "Private workspace persistence",
+      "owner": "HZ-R07/HZ-R10",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F10",
+      "priority": "P0",
+      "description": "Publication recovery and deterministic kernel exclusion",
+      "owner": "HZ-R11",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F11",
+      "priority": "P0",
+      "description": "Community persistence",
+      "owner": "HZ-R12",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F12",
+      "priority": "P1",
+      "description": "Charts persistence and reconstruction",
+      "owner": "HZ-R13",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F13",
+      "priority": "P0",
+      "description": "Awards and voting persistence",
+      "owner": "HZ-R14",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F14",
+      "priority": "P1",
+      "description": "Jury and threshold adapter composition",
+      "owner": "HZ-R14",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F15",
+      "priority": "P0",
+      "description": "Prize settlement persistence",
+      "owner": "HZ-R14",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F16",
+      "priority": "P0",
+      "description": "Production service entry point",
+      "owner": "HZ-R06",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F17",
+      "priority": "P0",
+      "description": "Disabled Wallet/publishing and mock studio",
+      "owner": "HZ-R16/HZ-R10",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F18",
+      "priority": "P0",
+      "description": "Live Creative Indexer ingestion",
+      "owner": "HZ-R15",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F19",
+      "priority": "P0",
+      "description": "Cross-service integration",
+      "owner": "HZ-R15",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F20",
+      "priority": "P0",
+      "description": "Distributed replay and quotas",
+      "owner": "HZ-R07/HZ-R17",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F21",
+      "priority": "P0",
+      "description": "Media upload and integrity",
+      "owner": "HZ-R04/HZ-R17",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F22",
+      "priority": "P0",
+      "description": "Voice consent revocation",
+      "owner": "HZ-R03",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F23",
+      "priority": "P0",
+      "description": "Moderation/privacy propagation",
+      "owner": "HZ-R12/HZ-R15",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F24",
+      "priority": "P1",
+      "description": "Dependency and supply chain",
+      "owner": "HZ-R17",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F25",
+      "priority": "P1",
+      "description": "Historical roadmap/status mismatch",
+      "owner": "HZ-R01",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    },
+    {
+      "id": "HZ-F26",
+      "priority": "P0",
+      "description": "Public-testnet end-to-end",
+      "owner": "HZ-GCA-18",
+      "status": "OPEN",
+      "classification": "audit intake, not a confirmed vulnerability"
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "R01-D01",
+      "description": "Runtime-config placeholder service ID and logical manifest hzCanonicalServiceId null must not be interpreted as canonical binding.",
+      "disposition": "HZ-R02/HZ-R06: verify Registry binding; preserve fail-closed configuration"
+    },
+    {
+      "id": "R01-D02",
+      "description": "Legacy HZ-AUDIT-7 web activation reference and HZ-TN numbering",
+      "disposition": "Reconcile in register; executable web change HZ-R16"
+    },
+    {
+      "id": "R01-D03",
+      "description": "Creative Indexer has no checked-in package lock within its directory",
+      "disposition": "HZ-R17: reproducibility and dependency lock qualification"
+    }
+  ]
+}

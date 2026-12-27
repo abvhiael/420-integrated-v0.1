@@ -104,6 +104,8 @@ Games are zero-wager and require no blockchain transaction or mandatory 420Walle
 
 **PT-UX01 Potopoly — QUALIFIED, LIVE AND CLOSED.** [Acceptance](games/PT-UX01-TABLETOP.md), [production evidence](../qualification/ptux01/publication-52040574624/), [live game](https://bonggoggles.420integrated.org/games/potopoly/). Canonical deployment e56084b6-427b-46ab-b833-655305ea1eb7. All three live scenarios and ten runtime checks passed; 78/78 combined independent hashes. User accepted corrected starting tile, tokens and banknote animation. PT-UX02 separately addresses currency size and computer card reveal timing.
 
+**PT-UX02 Potopoly — QUALIFIED; live publication pending.** [Acceptance](games/PT-UX02-VISIBILITY.md), [original evidence](../qualification/ptux02/run-52042811344/), [corrective evidence](../qualification/ptux02/run-52045794402/). Actual visible flying note widths 120px desktop / 60px mobile; accumulated 107px / 54px. Computer cards 1,500ms minimum after artwork decode and paint, measured 1,501.1–1,501.2ms in all three pace modes. Three currency and three card scenarios passed, 37/37 independent checksums. Retained package 17949254860; two runtime replacements, 2,123 unchanged; no rebuild. Live qualification and closure pending.
+
 ## Fixed sequence — Main Classics
 
 | Milestone | Game | Seats | Required game-specific scope |

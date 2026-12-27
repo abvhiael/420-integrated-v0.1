@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "baselineDeployment": "e56084b6-427b-46ab-b833-655305ea1eb7",
+  "files": 2125,
+  "unchanged": 2123,
+  "changed": [
+    {
+      "path": "core/potopoly-currency.js",
+      "source": "core/potopoly-currency.js",
+      "before": "04e83cd4f0f32f934b450eb8f924f73b93707df298ec0f7ea06db7f69be30261",
+      "after": "1bc8dc6cdb111eedd11bc3abe285afb36129728af6937a88d2fecb85afe47b7d",
+      "bytes": 9591
+    },
+    {
+      "path": "core/potopoly-local-ui.js",
+      "source": "core/potopoly-local-ui.js",
+      "before": "1cffb6e8905f40e40dbf4c9fc02400b666116d820517cf8c1ee93eb3fab8131e",
+      "after": "35dbf48fca5fa4b27c407ceaf92fe20325ca0ada326fe424634c35eec61c3e27",
+      "bytes": 21231
+    }
+  ]
+}

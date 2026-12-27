@@ -12,14 +12,21 @@ permissions:
   contents: read
 
 jobs:
+  grow-r10-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/grow-r12-notifications'
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/420grow-r10-closeout-scope.yml
   hsm-r11-scope:
-    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r11-shared-services') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R11:'))
+    needs: [grow-r10-scope]
+    if: always() && !cancelled() && (needs.grow-r10-scope.result == 'skipped' || (needs.grow-r10-scope.result == 'success' && needs.grow-r10-scope.outputs.isolated != 'true')) && ((github.event_name == 'pull_request' && github.head_ref == 'implementation/hsm-r11-shared-services') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HSM-R11:')))
     permissions:
       contents: read
     uses: ./.github/workflows/hsm-r11-closeout-scope.yml
   native-delivery-api:
-    if: always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && ((true))
-    needs: [hsm-r11-scope]
+    if: always() && !cancelled() && (needs.grow-r10-scope.result == 'skipped' || (needs.grow-r10-scope.result == 'success' && needs.grow-r10-scope.outputs.isolated != 'true')) && (always() && !cancelled() && (needs.hsm-r11-scope.result == 'skipped' || (needs.hsm-r11-scope.result == 'success' && needs.hsm-r11-scope.outputs.isolated != 'true')) && ((true)))
+    needs: [hsm-r11-scope, grow-r10-scope]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

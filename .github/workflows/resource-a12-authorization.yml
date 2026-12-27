@@ -26,7 +26,14 @@ on:
 permissions:
   contents: read
 jobs:
+  hz-r02-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r04-media'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hz-r02-closeout-scope.yml
   authorization:
+    needs: [hz-r02-scope]
+    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true'))
     strategy:
       fail-fast: false
       matrix:

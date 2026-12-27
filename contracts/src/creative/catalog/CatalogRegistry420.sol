@@ -145,7 +145,7 @@ contract CatalogRegistry420 {
             }
         }
         delete _trackPresent[releaseId][recordingRaw];
-        delete distributionLicense[releaseId][recordingRaw];
+        distributionLicense[releaseId][recordingRaw] = LicenseId.wrap(0);
         release_.updatedAt = uint64(block.timestamp);
         emit ReleaseTrackRemoved(releaseId, recordingRaw);
     }

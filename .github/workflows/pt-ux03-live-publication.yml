@@ -4,11 +4,11 @@ on:
     types: [created]
 permissions:
   contents: read
-concurrency:
-  group: bonggoggles-pages-production
-  cancel-in-progress: false
 jobs:
   publish:
+    concurrency:
+      group: bonggoggles-pages-production
+      cancel-in-progress: false
     if: github.event.issue.pull_request && github.event.comment.user.id == 15491889 && github.event.comment.author_association == 'OWNER' && github.event.comment.body == 'PT-UX03 PUBLISH VERIFIED ARTIFACT 17957660244 0e56d8703a18d61c8d0f9cbf18845e08c751bf155494e0f8494a94dbc87d7b4a'
     runs-on: ubuntu-24.04
     timeout-minutes: 30

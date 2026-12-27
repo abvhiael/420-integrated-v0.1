@@ -1,0 +1,29 @@
+name: HZ-R02 cancel unrelated Dice qualification only
+on:
+  push:
+    branches: ['qualification/hz-r02-creative-registry']
+    paths: ['.github/workflows/hz-r02-cancel-unrelated.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify identity and cancel only unauthorized-scope Dice run
+        shell: bash
+        run: |
+          set -euo pipefail
+          data="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52174608047")"
+          test "$(jq -r .name <<<"$data")" = '420Bet Dice Client'
+          test "$(jq -r .head_sha <<<"$data")" = '11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635'
+          test "$(jq -r .head_branch <<<"$data")" = 'implementation/hz-r02-creative-registry'
+          if test "$(jq -r .status <<<"$data")" = completed; then
+            jq '{status,conclusion,id}' <<<"$data"
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/52174608047/cancel"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/52174608047" --jq '{status,conclusion,id}'
+          fi

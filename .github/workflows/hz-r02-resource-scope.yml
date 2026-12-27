@@ -12,8 +12,68 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     outputs:
-      isolated: ${{ steps.r03.outputs.isolated || steps.hz_scope.outputs.isolated || steps.scope.outputs.isolated }}
+      isolated: ${{ steps.r04.outputs.isolated || steps.r03.outputs.isolated || steps.hz_scope.outputs.isolated || steps.scope.outputs.isolated }}
     steps:
+      - id: r04
+        if: (github.head_ref == 'implementation/hz-r04-media' || github.ref == 'refs/heads/implementation/hz-r04-media' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R04:')))
+        name: Verify exact HZ-R04 qualified source and restricted integration diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,json,os,subprocess
+          repo=os.environ["REPOSITORY"]
+          head=os.environ["HEAD"]
+          base=os.environ["BASE"]
+          original="0b12e65f59410b4acb1f0afaa2d21a8b2ababa98"
+          qualifiedBaseline="1929a7b4e8f2cd72e05a521a7122f46fb129f708"
+          candidate="e03bab6745407ad176b83a43513d2a786b2cf1dc"
+          archive="135689b21234b3d310cd889c380efefe129b7181"
+          expected=set([".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420indexer.yml",".github/workflows/bg-backgammon-qualification.yml",".github/workflows/contracts-hardening.yml",".github/workflows/creative-indexer.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/registry-reg-audit-4.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-a12-authorization.yml",".github/workflows/resource-protocol-audit.yml","contracts/config/creative-deployment-v1.json","contracts/script/CreativeDeployment420.s.sol","contracts/script/HZR04LocalPlayback420.s.sol","contracts/src/creative/media/MediaManifestRegistry420.sol","contracts/src/creative/media/PlaybackAccounting420.sol","contracts/src/creative/media/PlaybackResolver420.sol","contracts/src/creative/media/StorageSourceRegistry420.sol","contracts/test/CreativeKernelAcceptance420.t.sol","contracts/test/MediaManifestRegistry420.t.sol","contracts/test/PlaybackAccounting420.t.sol","contracts/test/PlaybackResolver420.t.sol","contracts/test/StorageSourceRegistry420.t.sol","docs/audit/420hz-r01/acceptance-register.json","docs/audit/420hz-r04/README.md","hz/playback/README.md","hz/playback/package.json","hz/playback/src/server.mjs","hz/playback/test/local-chain.integration.mjs","hz/playback/test/make-local-wav.py","hz/playback/test/server.test.mjs","scripts/qualification-policy/test_trigger_isolation.py","scripts/qualification-policy/verify-trigger-isolation.py"])
+          allowed=set([".github/workflows/420bet-dice-client.yml",".github/workflows/420bet-dice-level1.yml",".github/workflows/420bet-poker-ws7-consolidated-adversarial.yml",".github/workflows/420indexer.yml",".github/workflows/bg-backgammon-qualification.yml",".github/workflows/contracts-hardening.yml",".github/workflows/creative-indexer.yml",".github/workflows/docs-qualify.yml",".github/workflows/explorer-exp-1-9.yml",".github/workflows/explorer-exp-2-1.yml",".github/workflows/hz-r02-closeout-scope.yml",".github/workflows/hz-r02-resource-scope.yml",".github/workflows/registry-reg-audit-4.yml",".github/workflows/resource-8a2-artifact-reconciliation.yml",".github/workflows/resource-8a8-capacity-manifest.yml",".github/workflows/resource-a12-authorization.yml",".github/workflows/resource-protocol-audit.yml","docs/audit/420hz-r01/acceptance-register.json","scripts/qualification-policy/test_trigger_isolation.py","scripts/qualification-policy/verify-trigger-isolation.py"])
+          def api(p):
+              return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+p]))
+          def compare(a,b):
+              r=api("compare/"+a+"..."+b)
+              assert len(r["files"])<300,"comparison truncated"
+              return r
+          def contents(p,ref):
+              return base64.b64decode(api("contents/"+p+"?ref="+ref)["content"])
+          def decide():
+              if os.environ["EVENT"]=="pull_request" or os.environ["REF"]=="refs/heads/main":
+                  if base!=original:return False
+              changes=compare(original,head)
+              if changes["merge_base_commit"]["sha"]!=original or {f["filename"] for f in changes["files"]}!=expected:
+                  return False
+              if any(f["status"] not in ("modified","added") for f in changes["files"]):return False
+              inherited=compare(candidate,head)
+              advance=compare(qualifiedBaseline,original)
+              advanced={f["filename"] for f in advance["files"]}
+              if advanced & expected:return False
+              if inherited["merge_base_commit"]["sha"]!=candidate or {f["filename"] for f in inherited["files"]}!=allowed|advanced:return False
+              prefix="qualification/"+candidate+"/"
+              summary=json.loads(contents(prefix+"qualification-summary.json",archive))
+              if summary["qualifiedSource"]!=candidate or summary["creativePassed"]!=45 or summary["finalHttpPassed"]!=2 or summary["finalLocalChainPassed"]!=1:return False
+              for name,expected_hash in [("contracts","61e042c96f029ba1532c71af1466d913ff8c068ecd94191533828bd6bee3b28c"),("delivery-final","c46a72ac9cfea9c60606b16e48f186afa4a1b0048e544cdb8b6620a3394cb85e")]:
+                  closure=contents(prefix+name+"/extracted/closure.json",archive)
+                  if hashlib.sha256(closure).hexdigest()!=expected_hash:return False
+                  protected={x["path"] for x in json.loads(closure)["sourceFiles"]}
+                  if protected & allowed or any(p.startswith(("hz/playback/","creative-indexer/")) for p in allowed):return False
+              # Creative Indexer uses the unchanged legacy Decision 10 fixture and projection inputs.
+              prior=compare("72e45f0d56bc56d5c35e9a0e9d770e98ef77f72b",head)
+              if any(f["filename"].startswith("creative-indexer/") or f["filename"]=="contracts/script/Decision10DeploySeed420.s.sol" or f["filename"].startswith(("contracts/src/creative/core/","contracts/src/creative/music/","contracts/src/creative/rights/","contracts/src/creative/economics/","contracts/src/creative/shared/","contracts/src/creative/catalog/")) for f in prior["files"]):return False
+              print("Verified exact HZ-R04 integration scope",head)
+              return True
+          isolated=decide()
+          print("HZ-R04 scope isolated:",isolated)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated="+str(isolated).lower()+"\n")
+          PY
       - id: r03
         if: (github.head_ref == 'implementation/hz-r03-rights' || github.ref == 'refs/heads/implementation/hz-r03-rights' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R03:')))
         name: Verify exact HZ-R03 qualified source and restricted integration diff
@@ -128,7 +188,7 @@ jobs:
           isolated=decide()
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("isolated="+str(isolated).lower()+"\n")
           PY
-      - if: github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights'
+      - if: github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights' && github.head_ref != 'implementation/hz-r04-media'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
@@ -151,7 +211,7 @@ jobs:
             /docs/audit/420GROW-ACCEPTANCE-REGISTER.json
           sparse-checkout-cone-mode: false
       - name: Verify exact source, retained qualification and scheduler-only integration
-        if: github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights'
+        if: github.head_ref != 'implementation/hz-r02-creative-registry' && github.head_ref != 'implementation/hz-r03-rights' && github.head_ref != 'implementation/hz-r04-media'
         id: scope
         env:
           HEAD: ${{ github.event.pull_request.head.sha }}

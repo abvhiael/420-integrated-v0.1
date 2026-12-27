@@ -5,6 +5,7 @@ import "../shared/CreativeTypes420.sol";
 import "../shared/CreativeErrors420.sol";
 
 interface IStorageSourceRecordingRegistry420 {
+    function recording(RecordingId id) external view returns (Recording420 memory);
     function statusOf(RecordingId recordingId) external view returns (AssetStatus);
     function registrantProfileOf(RecordingId recordingId) external view returns (CreatorId);
 }
@@ -76,7 +77,9 @@ contract StorageSourceRegistry420 {
             revert CreativeErrors420.InvalidId();
         }
 
+        if (contentHash != recordings.recording(recordingId).masterHash) revert CreativeErrors420.InvalidSource();
         uint256 rawId = RecordingId.unwrap(recordingId);
+        if (_sourceIds[rawId].length >= 64) revert CreativeErrors420.InvalidState();
         sourceId = ++_nextSourceId[rawId];
         _sources[rawId][sourceId] = StorageSource420({
             providerKey: providerKey,
@@ -135,7 +138,9 @@ contract StorageSourceRegistry420 {
                 || replacementContentHash == bytes32(0) || replacementIntegrityHash == bytes32(0)
         ) revert CreativeErrors420.InvalidId();
 
+        if (replacementContentHash != recordings.recording(recordingId).masterHash || replacementContentHash != source.contentHash) revert CreativeErrors420.InvalidSource();
         uint256 rawId = RecordingId.unwrap(recordingId);
+        if (_sourceIds[rawId].length >= 64) revert CreativeErrors420.InvalidState();
         replacementSourceId = ++_nextSourceId[rawId];
         _sources[rawId][replacementSourceId] = StorageSource420({
             providerKey: replacementProviderKey,
@@ -177,12 +182,14 @@ contract StorageSourceRegistry420 {
         view
         returns (uint64 sourceId, StorageSource420 memory source_)
     {
+        if (recordings.statusOf(recordingId) != AssetStatus.ACTIVE) revert CreativeErrors420.InvalidState();
+        bytes32 master = recordings.recording(recordingId).masterHash;
         uint64[] storage ids = _sourceIds[RecordingId.unwrap(recordingId)];
         bool found;
         uint32 bestPriority = type(uint32).max;
         for (uint256 i = 0; i < ids.length; ++i) {
             StorageSource420 storage candidate = _sources[RecordingId.unwrap(recordingId)][ids[i]];
-            if ((candidate.state == SourceState.ACTIVE || candidate.state == SourceState.DEGRADED) && (!found || candidate.priority < bestPriority)) {
+            if (candidate.contentHash == master && (candidate.state == SourceState.ACTIVE || candidate.state == SourceState.DEGRADED) && (!found || (candidate.state == SourceState.ACTIVE && source_.state != SourceState.ACTIVE) || (candidate.state == source_.state && candidate.priority < bestPriority))) {
                 found = true;
                 bestPriority = candidate.priority;
                 sourceId = ids[i];

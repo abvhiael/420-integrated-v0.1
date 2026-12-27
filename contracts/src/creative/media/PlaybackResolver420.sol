@@ -45,6 +45,10 @@ interface IPlaybackStorageSource420 {
         returns (uint64 sourceId, StorageSource420 memory source_);
 }
 
+interface IPlaybackCatalog420 {
+    function isTrackDistributionAuthorized(uint256 releaseId, RecordingId recordingId) external view returns (bool);
+}
+
 contract PlaybackResolver420 {
     struct PlaybackResolution420 {
         uint256 recordingId;
@@ -62,13 +66,27 @@ contract PlaybackResolver420 {
     IPlaybackMediaManifest420 public immutable mediaManifests;
     IPlaybackStorageSource420 public immutable storageSources;
 
-    constructor(address mediaManifests_, address storageSources_) {
-        if (mediaManifests_ == address(0) || storageSources_ == address(0)) revert CreativeErrors420.ZeroAddress();
+    IPlaybackCatalog420 public immutable catalog;
+
+    constructor(address mediaManifests_, address storageSources_, address catalog_) {
+        if (mediaManifests_ == address(0) || storageSources_ == address(0) || catalog_ == address(0)) revert CreativeErrors420.ZeroAddress();
         mediaManifests = IPlaybackMediaManifest420(mediaManifests_);
         storageSources = IPlaybackStorageSource420(storageSources_);
+        catalog = IPlaybackCatalog420(catalog_);
     }
 
-    function resolve(RecordingId recordingId) external view returns (PlaybackResolution420 memory resolution) {
+    // Legacy selector deliberately fails closed: a recording alone cannot prove a live release.
+    function resolve(RecordingId) external pure returns (PlaybackResolution420 memory) {
+        revert CreativeErrors420.MissingAuthorization();
+    }
+
+    function resolvePublished(uint256 releaseId, RecordingId recordingId) external view returns (PlaybackResolution420 memory resolution) {
+        if (releaseId == 0 || RecordingId.unwrap(recordingId) == 0) revert CreativeErrors420.InvalidId();
+        if (!catalog.isTrackDistributionAuthorized(releaseId, recordingId)) revert CreativeErrors420.MissingAuthorization();
+        return _resolve(recordingId);
+    }
+
+    function _resolve(RecordingId recordingId) internal view returns (PlaybackResolution420 memory resolution) {
         uint256 rawId = RecordingId.unwrap(recordingId);
         if (rawId == 0) revert CreativeErrors420.InvalidId();
 

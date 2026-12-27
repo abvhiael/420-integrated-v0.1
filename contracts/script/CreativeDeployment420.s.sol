@@ -61,8 +61,8 @@ library CreativeDeployment420 {
         k.metadata = new CatalogMetadataRegistry420(address(k.profiles), address(k.catalog));
         k.manifests = new MediaManifestRegistry420(address(k.recordings), address(k.profiles));
         k.sources = new StorageSourceRegistry420(address(k.recordings), address(k.profiles));
-        k.resolver = new PlaybackResolver420(address(k.manifests), address(k.sources));
-        k.playback = new PlaybackAccounting420(governance, address(k.recordings));
+        k.resolver = new PlaybackResolver420(address(k.manifests), address(k.sources), address(k.catalog));
+        k.playback = new PlaybackAccounting420(governance, address(k.recordings), address(k.resolver));
     }
 
     function modules(Kernel memory k) internal pure returns (bytes32[17] memory keys, address[17] memory implementations) {
@@ -135,8 +135,8 @@ library CreativeDeployment420 {
         require(address(k.metadata.creatorProfiles()) == address(k.profiles) && address(k.metadata.catalog()) == address(k.catalog), "metadata dependencies");
         require(address(k.manifests.creatorProfiles()) == address(k.profiles) && address(k.manifests.recordings()) == address(k.recordings), "manifest dependencies");
         require(address(k.sources.creatorProfiles()) == address(k.profiles) && address(k.sources.recordings()) == address(k.recordings), "storage dependencies");
-        require(address(k.resolver.mediaManifests()) == address(k.manifests) && address(k.resolver.storageSources()) == address(k.sources), "resolver dependencies");
-        require(address(k.playback.recordings()) == address(k.recordings), "playback dependencies");
+        require(address(k.resolver.mediaManifests()) == address(k.manifests) && address(k.resolver.storageSources()) == address(k.sources) && address(k.resolver.catalog()) == address(k.catalog), "resolver dependencies");
+        require(address(k.playback.recordings()) == address(k.recordings) && address(k.playback.resolver()) == address(k.resolver), "playback dependencies");
         require(k.works.rightsRegistry() == address(k.rights) && k.recordings.rightsRegistry() == address(k.rights) && k.recordings.authorizationRegistry() == address(k.authorization), "music wiring");
         require(k.rights.royaltyAccounting() == address(k.vault) && k.authorization.licenseRegistry() == address(k.licenses), "rights wiring");
         require(k.licenses.royaltyRouter() == address(k.router) && k.vault.royaltyRouter() == address(k.router), "royalty wiring");

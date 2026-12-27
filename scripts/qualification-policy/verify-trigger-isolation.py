@@ -169,7 +169,10 @@ def normalize_exp19_jobs(jobs):
 EXP19_HZ_R02_SCOPE = "  hz-r02-scope:\n    if: (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r02-creative-registry') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r02-creative-registry' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R02:'))))\n    permissions:\n      contents: read\n    uses: ./.github/workflows/hz-r02-closeout-scope.yml\n"
 EXP19_HZ_R02_PREFIX = "    if: always() && !cancelled() && (needs.hz-r02-scope.result == 'skipped' || (needs.hz-r02-scope.result == 'success' && needs.hz-r02-scope.outputs.isolated != 'true')) && ("
 EXP19_HZ_R03_SCOPE = EXP19_HZ_R02_SCOPE.replace("\n    permissions:", " || (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r03-rights') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r03-rights' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R03:'))))\n    permissions:", 1)
+EXP19_HZ_R04_SCOPE = EXP19_HZ_R03_SCOPE.replace("\n    permissions:", " || (github.event_name == 'pull_request' && github.head_ref == 'implementation/hz-r04-media') || (github.event_name == 'push' && (github.ref == 'refs/heads/implementation/hz-r04-media' || (github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'HZ-R04:'))))\n    permissions:", 1)
 def normalize_exp19_hz_r02(jobs):
+    if jobs.startswith("\njobs:\n" + EXP19_HZ_R04_SCOPE):
+        jobs = jobs.replace(EXP19_HZ_R04_SCOPE, EXP19_HZ_R03_SCOPE, 1)
     if jobs.startswith("\njobs:\n" + EXP19_HZ_R03_SCOPE):
         jobs = jobs.replace(EXP19_HZ_R03_SCOPE, EXP19_HZ_R02_SCOPE, 1)
     marker = "\njobs:\n"

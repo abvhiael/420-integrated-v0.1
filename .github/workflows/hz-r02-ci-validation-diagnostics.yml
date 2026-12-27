@@ -1,0 +1,27 @@
+name: HZ-R02 CI parser diagnostic only
+on:
+  push:
+    branches: ['qualification/hz-r02-creative-registry']
+    paths: ['.github/workflows/hz-r02-ci-validation-diagnostics.yml']
+permissions:
+  contents: read
+  actions: read
+  checks: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Retrieve exact workflow validation annotations
+        shell: bash
+        run: |
+          for id in 52178667463 52178666370; do
+            gh run view "$id" --repo "$GITHUB_REPOSITORY" || true
+            suite="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq .check_suite_id)"
+            gh api "repos/$GITHUB_REPOSITORY/check-suites/$suite/check-runs" --jq '.check_runs[] | {id,name,conclusion,output}' || true
+            for check in $(gh api "repos/$GITHUB_REPOSITORY/check-suites/$suite/check-runs" --jq '.check_runs[].id'); do
+              gh api "repos/$GITHUB_REPOSITORY/check-runs/$check/annotations" || true
+            done
+          done

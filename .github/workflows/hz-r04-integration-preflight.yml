@@ -12,12 +12,12 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPOSITORY: ${{ github.repository }}
-      HEAD: '305bfac2f265bc882b898b26c07cd94cabe7ff84'
-      BASE: '1929a7b4e8f2cd72e05a521a7122f46fb129f708'
+      HEAD: 'e2034a089a9f4d4300d4554b60b6f9e205c30a9a'
+      BASE: '0b12e65f59410b4acb1f0afaa2d21a8b2ababa98'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: '305bfac2f265bc882b898b26c07cd94cabe7ff84'
+          ref: 'e2034a089a9f4d4300d4554b60b6f9e205c30a9a'
           fetch-depth: 1
           sparse-checkout: |
             .github/workflows

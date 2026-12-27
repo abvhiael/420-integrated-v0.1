@@ -4,6 +4,7 @@ on:
   push:
     # Dedicated scoped qualification branches have their own workflow.
     branches-ignore:
+      - 'implementation/tb-01-artwork' # qualified by dedicated TB-01 workflow and exact-source PR scope
       - 'implementation/pt-06-dice'
       - 'implementation/pt-07-currency'
       - 'implementation/pt-08-board'

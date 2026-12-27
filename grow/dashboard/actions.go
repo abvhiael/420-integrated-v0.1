@@ -127,6 +127,9 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 	if section == "administration" || section == "facilities" {
 		return ActionResult{}, a.administrative(r, session, section, in)
 	}
+	if section == "notifications" || section == "advice" && in.Operation != "review" {
+		return ActionResult{}, a.localWorkflow(r, session, section, in)
+	}
 	grant, err := a.grant(r, session)
 	if err != nil {
 		return ActionResult{}, err
@@ -260,11 +263,7 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 				err = svc.Plan(ctx, s, harvest.Plan{TenantID: session.TenantID, FacilityID: in.FacilityID, ZoneID: in.ZoneID,
 					PlantID: in.SourceID, Actor: session.SubjectID, Source: "dashboard-web", RequestID: id, Start: from, End: to}, now)
 			} else {
-				out, e := svc.ExportProduction(ctx, s, in.FacilityID, in.ZoneID, from, to, 500)
-				if e != nil {
-					return ActionResult{}, e
-				}
-				return ActionResult{CSV: out.CSV, Filename: "grow-harvest.csv"}, nil
+				return a.scaledExport(r, session, section, in, from, to)
 			}
 		default:
 			err = harvest.ErrInvalid
@@ -292,11 +291,18 @@ func (a SQLActions) Execute(r *http.Request, session Session, section string, bo
 			to.FacilityID, to.ZoneID, to.LotID, to.ID, to.Kind, to.IdempotencyKey = in.DestinationFacilityID, in.DestinationZoneID, in.DestinationID, destEvent, "TRANSFER_IN", id+":in"
 			err = svc.Transfer(ctx, s, from, to, now)
 		case "export":
-			out, e := svc.Export(ctx, s, in.FacilityID, in.ZoneID, in.SourceID, in.Jurisdiction, 500)
-			if e != nil {
-				return ActionResult{}, e
+			var from, to time.Time
+			if in.From != "" || in.To != "" {
+				from, err = time.Parse(time.RFC3339Nano, in.From)
+				if err != nil {
+					break
+				}
+				to, err = time.Parse(time.RFC3339Nano, in.To)
+				if err != nil {
+					break
+				}
 			}
-			return ActionResult{CSV: out.CSV, Filename: out.Filename}, nil
+			return a.scaledExport(r, session, section, in, from, to)
 		default:
 			err = errors.New("unsupported inventory action")
 		}

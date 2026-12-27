@@ -1,6 +1,6 @@
 # 420Grow pre-testnet remediation programme
 
-Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01–GROW-R04 are authorized; subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
+Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01–GROW-R09 are closed; GROW-R10 and subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
 
 | Step | Scope | State |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R06 | Plant lifecycle, genetics and cultivation records | CLOSED |
 | GROW-R07 | Environmental telemetry and equipment observation | CLOSED |
 | GROW-R08 | Harvest, inventory, traceability and analytics | CLOSED |
-| GROW-R09 | Dashboard completeness, accessibility and scaling | PROPOSED |
+| GROW-R09 | Dashboard completeness, accessibility and scaling | CLOSED |
 | GROW-R10 | 420Location, Registry and public discovery | PROPOSED |
 | GROW-R11 | 420AI, 420Compute and private media | PROPOSED |
 | GROW-R12 | 420Notifications and durable event delivery | PROPOSED |
@@ -113,3 +113,11 @@ Initial run 52026837543 passed 57 Go tests/subtests, vet, backend build, 12 migr
 ## GROW-R08 formal closeout — December 26, 2026
 
 [PR #1843](https://github.com/abvhiael/420-integrated-v0.1/pull/1843) merged at `8f2c569fb39ac2afb41bcd37ab6fc6527fea5162`; all 36 PR paths match exact head `85f502c77868b8effc5932fc2a395b04f372b966`, and all 58 concurrent main paths are preserved. Eight final scope checks passed, 139 pre-existing jobs skipped, two existing historical scope slots reused. Initial qualification encountered one fixture-only Go formatting discrepancy and a Chromium refresh race; both corrected. Initial integration passed six scope jobs but two workflow definitions were rejected before any jobs executed; gate reuse corrected the definitions. A subsequent eight scope jobs failed on an escaped-newline verifier counter; corrected without repeating passing application tests. No unrelated application jobs executed. [Permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/08d13cb67c22db1e9b2e1b2bfe1df1c4390e0e24/qualification/85f502c77868b8effc5932fc2a395b04f372b966/grow-r08-pr-closeout) — 9/9 checksum entries independently verified, plus 35/35 original and corrective qualification entries (**44/44 total**). R08 and local finding GROW-AUD-010 CLOSED. Local migration, conservation, concurrency, atomic recovery, traceability, reporting and export qualified. No live provider or production inventory reconciliation claimed. GROW-R09 proposed, not initiated. Release remains NO_GO.
+
+## GROW-R09 qualification evidence
+
+Local qualification passed: 74 Go unit tests/subtests, nine migration assertions, 21 browser contract tests, all three Chromium viewports, 14 paged sections, commercial PostgreSQL traversal, complete exports, local consent and notification controls and 11 gateway tests/subtests. Initial ledger fixture lacked transaction-local tenant context; corrected without rerunning successful unit or browser suites. Integration completed; see formal closeout below. Release NO_GO.
+
+## GROW-R09 formal closeout — December 26, 2026
+
+[PR #1845](https://github.com/abvhiael/420-integrated-v0.1/pull/1845) merged at `845064fdcda2e85ced38bf2c0e43dc79540dda78`. Exact head `17ab354af7a5ac71e269490791c3cc4a6708d020`, qualified source `6eedc9e0f567018b8ace779d340ac3098dd2538d`, merged tree `fc17d9f28425de17c9b15eda5eb86847a846211b`: 34/34 PR paths match and all 25 concurrent main changes are preserved; zero mismatches. Eight exact-source scope checks passed, all 139 existing jobs skipped, eight existing scope slots reused. No unrelated application jobs executed or successful application suites repeated. The first qualification had a fixture-only missing tenant transaction context and two Go formatting discrepancies; corrective commercial and gateway tests passed. All 40 original and corrective qualification manifest entries and nine [permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/c4d9faba1cd190a4e39e808456d1c6464506d04b/qualification/17ab354af7a5ac71e269490791c3cc4a6708d020/grow-r09-pr-closeout) independently verified (**49/49**). GROW-R09 and local coverage finding GROW-AUD-008 CLOSED; GROW-AUD-014 remains OPEN for R15 reliability/capacity. GROW-R10 proposed, not initiated. Live provider execution, external delivery and testnet acceptance remain separately gated; no production capacity or deployment claim. Release NO_GO.

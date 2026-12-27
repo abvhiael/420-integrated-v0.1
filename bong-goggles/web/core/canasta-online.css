@@ -1,2 +1,13 @@
 #online-match{min-height:0;display:grid;grid-template-rows:minmax(180px,1fr) auto;flex:1;gap:6px}#online-lobby{overflow:auto;max-height:85vh}#online-lobby p{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#online-lobby select{max-width:100%}#online-lobby .ca-seat-form{margin:5px 0}#online-status{color:var(--gold)}#online-hand .ca-card{flex-shrink:0}#online-match .ca-table{min-height:160px}#online-note{min-height:20px}#online-melds img{max-width:32px}#online-match .ca-hand-panel{position:sticky;bottom:0}#online-piles{align-items:flex-start}.online-disabled{opacity:.65}@media(max-width:759px){#online-match{display:flex;flex-direction:column}#online-lobby{max-height:none}#online-match .ca-table{min-height:200px}}
 #online-chat{margin:6px 0;padding:5px;border:1px solid var(--gold);border-radius:6px}#online-chat summary{cursor:pointer}#online-chat-messages{max-height:130px;overflow:auto;overflow-wrap:anywhere;margin:4px 0;padding-left:24px}#online-chat-input{max-width:100%;box-sizing:border-box}#online-chat-status{margin:2px 0}
+
+/* CA-07: preserve the shared tabletop and keep optional chat outside the hand scroller. */
+#online-match{display:flex;flex-direction:column}
+#online-match .ca-hand-panel{position:relative;bottom:auto}
+#online-match .ca-table{min-height:clamp(180px,35dvh,400px)}
+#online-chat summary{min-height:44px;padding:8px;overflow-wrap:anywhere}
+#online-chat-input{width:min(100%,26rem)}
+#online-chat-messages{max-height:min(160px,25dvh)}
+#online-melds img{max-width:none}
+#online-content{overflow-wrap:anywhere}
+@media(min-width:1000px) and (min-height:720px){#online-match .ca-table{min-height:0}}

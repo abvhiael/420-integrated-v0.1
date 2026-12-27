@@ -83,9 +83,9 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$GROW_DASHBOARD_TEST_DSN"
-          go test -race -json -tags grow_integration -count=1 -run '^TestR14RealPostgresInjectionAndExport      - name: Exact changed Go formatting
+          go test -race -json -tags grow_integration -count=1 -run '^TestR14RealPostgresInjectionAndExport$' ./grow/dashboard | tee /tmp/grow-r14-backend/postgres.jsonl
+      - name: Exact changed Go formatting
         if: always()
-        shell: bash
         run: |
           set -euo pipefail
           git diff --name-only --diff-filter=ACM c8c97df5186a29b7fb81ee182ad9d977a36a130f HEAD -- 'grow/*.go' 'grow/**/*.go' | xargs -r gofmt -d | tee /tmp/grow-r14-backend/format.log
@@ -95,29 +95,6 @@ jobs:
         run: |
           set -euo pipefail
           go vet ./grow/... ./notifications/grownotice 2>&1 | tee /tmp/grow-r14-backend/vet.log
-      - name: Seal exact job evidence
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd /tmp/grow-r14-backend
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-          sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: grow-r14-backend-${{ github.sha }}
-          path: /tmp/grow-r14-backend/
-          if-no-files-found: error
-          retention-days: 7
- ./grow/dashboard | tee /tmp/grow-r14-backend/postgres.jsonl
-      - name: Exact changed Go formatting
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          gofmt -d grow/dashboard/actions.go grow/dashboard/auth.go grow/dashboard/dashboard_r09_integration_test.go grow/dashboard/handler.go grow/dashboard/identity_r03_integration_test.go grow/dashboard/local_workflow.go grow/dashboard/page.go grow/dashboard/page_test.go grow/dashboard/private_server.go grow/dashboard/scaled_export.go grow/storage/runtime.go | tee /tmp/grow-r14-backend/format.log
-          test ! -s /tmp/grow-r14-backend/format.log
       - name: Seal exact job evidence
         if: always()
         shell: bash

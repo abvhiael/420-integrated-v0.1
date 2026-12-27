@@ -193,6 +193,12 @@ func TestR09CommercialDashboardAndLocalWorkflows(t *testing.T) {
 	if err != nil || len(rows) != 703 || !strings.Contains(csvData, "INTERNAL_UNVERIFIED") {
 		t.Fatal("commercial ledger export incomplete", len(rows), err)
 	}
+	csvData = post(reviewer, "inventory", map[string]any{"operation": "export", "facilityId": facilityA, "zoneId": zoneA, "sourceId": lid, "jurisdiction": "CA-SK", "from": now.Add(-time.Second).Format(time.RFC3339Nano), "to": now.Add(time.Millisecond).Format(time.RFC3339Nano)}, 200)
+	rows, err = csv.NewReader(strings.NewReader(csvData)).ReadAll()
+	if err != nil || len(rows) != 702 {
+		t.Fatal("interval ledger export incomplete", len(rows), err)
+	}
+	post(tech, "inventory", map[string]any{"operation": "export", "facilityId": facilityA, "zoneId": zoneA, "sourceId": lid, "jurisdiction": "CA-SK"}, 403)
 	// Local consent, queue, withdrawal and opt-out through existing service
 	// contracts and the constrained SQL function. No external delivery.
 	plant := "aaaaaaaa-6666-4666-8666-666666666668"

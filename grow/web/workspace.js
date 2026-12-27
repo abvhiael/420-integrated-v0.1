@@ -68,9 +68,9 @@ export function validatePage(payload,section,session){
  payload.tenantId!==session.tenantId||payload.section!==section||
  !Array.isArray(payload.items)||payload.items.length>MAX||
  !payload.items.every(x=>x&&typeof x.id==="string"&&x.id&&typeof x.title==="string"&&x.title.length<=160&&
- typeof x.summary==="string"&&x.summary.length<=3500&&x.tenantId===session.tenantId&&
+ typeof x.summary==="string"&&x.summary.length<=(section==="advice"?3500:1000)&&x.tenantId===session.tenantId&&
  (x.state===undefined||typeof x.state==="string"&&x.state.length<=60)&&
- (x.detail===undefined||typeof x.detail==="string"&&x.detail.length<=8000)&&
+ (x.detail===undefined||typeof x.detail==="string"&&x.detail.length<=(section==="advice"?8000:2000))&&
  (x.measurement===undefined||x.measurement&&Number.isFinite(x.measurement.value)&&typeof x.measurement.unit==="string"&&x.measurement.unit.length<=20&&Number.isFinite(Date.parse(x.measurement.at)))))throw Error("Private response rejected");
  if(new Set(payload.items.map(x=>x.id)).size!==payload.items.length)throw Error("Duplicate private records");
  return payload.items.map(x=>({id:x.id,title:x.title,summary:x.summary,state:x.state||"",detail:x.detail||"",measurement:x.measurement||null}));

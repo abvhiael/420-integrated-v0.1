@@ -147,9 +147,13 @@ func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "private result too large", http.StatusServiceUnavailable)
 		return
 	}
+	summaryLimit, detailLimit := 1000, 2000
+	if section == "advice" {
+		summaryLimit, detailLimit = 3500, 8000
+	}
 	found := map[string]bool{}
 	for _, item := range records {
-		if item.TenantID != session.TenantID || item.ID == "" || found[item.ID] || len(item.Title) > 160 || len(item.Summary) > 3500 || len(item.Detail) > 8000 {
+		if item.TenantID != session.TenantID || item.ID == "" || found[item.ID] || len(item.Title) > 160 || len(item.Summary) > summaryLimit || len(item.Detail) > detailLimit {
 			http.Error(w, "private projection rejected", http.StatusServiceUnavailable)
 			return
 		}

@@ -1,0 +1,29 @@
+{
+  "baseline": "d943151e67ab6883b22576e008b8b562d1144d89",
+  "source": "0dc9d47a014764c12696682a6c40baabc3a50d11",
+  "changed": {
+    ".github/workflows/bong-goggles-web.yml": "4d2a752f3f88489f3aa1469322d96041692a71c9",
+    ".github/workflows/ccc-account-multiplayer.yml": "fe9b77ee5c82b8ec86909c60e3899a5046a9522f",
+    "bong-goggles/web/scripts/qualify-ca08-release.mjs": "1a46fe3f4102299f8b41d207a2856dfb2a79fae4",
+    "bong-goggles/web/scripts/qualify-ca08-simulation.mjs": "e58497fd480a350beb586670a512c3376f2e97b8",
+    "bong-goggles/web/scripts/qualify-ca08-summary.mjs": "6c140b41f498bc6fc3bb0b6944b0b6299e8295d8",
+    "services/bong-goggles-account-social/ca08_security_integration_test.go": "568b9b646077f0d22ca5a93d2fd815a7e10867b3",
+    "services/bong-goggles-account-social/ca08_wire_test.go": "d6eb0731ea0a9a7822d3c58d7bfc36bce8a7e9ee",
+    "services/bong-goggles-account-social/canasta_http.go": "e94147f1c1737c8bf724be1764a2ff1d9760f79a",
+    "services/bong-goggles-account-social/classic_canasta_matches.go": "8d37711e93c25f9b3b77179b7e20ae9336e6c977"
+  },
+  "retainedPins": {
+    "bong-goggles/web/core/canasta-ai-authority.js": "d23c1a69faa0d10b00d680f37dcfedc8c9cc74e2",
+    "bong-goggles/web/core/canasta-ai.js": "abc70f3db845adf6a0294603a184389e32ce8e7d",
+    "bong-goggles/web/core/canasta-engine.js": "053ca48a75ebf96ec20e8a7b5fff8106bd687fd5",
+    "bong-goggles/web/core/canasta-rules.js": "dec7dea4f69eeacccfb1b53856e24f2955918bf7",
+    "bong-goggles/web/scripts/qualify-ca04-replay.mjs": "15f823efe59e8c9c9caeaad1239d0802ad42562a",
+    "bong-goggles/web/scripts/qualify-ca04-simulation.mjs": "e120dd1efe4c5893dfb7866dcbd181025f27aed4",
+    "packages/canasta": "74e45f70d354ee683318392311856f93cb08fad7"
+  },
+  "retainedMatches": 3000,
+  "newMatches": 7000,
+  "ca04Source": "6b19cdcaef7aee507c0d63e0e6d06f06cdca93c3",
+  "chatEvidenceRun": 52013104572,
+  "productionActivation": false
+}

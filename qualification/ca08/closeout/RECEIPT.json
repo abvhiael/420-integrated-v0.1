@@ -1,0 +1,20 @@
+{
+  "source": "233ec009627d78df29cc3620048176e4afa11f91",
+  "baseline": "625ff65fa9aa12d47556e04723e20519cfd9a2d9",
+  "archive": "060f8bee6c30eddd7225e46cd64c8a2a92597c04",
+  "qualified": "0dc9d47a014764c12696682a6c40baabc3a50d11",
+  "checksums": 119,
+  "paths": 132,
+  "concurrentPaths": 151,
+  "retainedGoDependencies": 8,
+  "result": "success",
+  "run": 52045292765,
+  "job": 160923331634,
+  "originalRun": 52041230265,
+  "originalJobs": 18,
+  "productionActivation": false,
+  "unrelatedScopeFailures": [
+    52045292713,
+    52045292785
+  ]
+}

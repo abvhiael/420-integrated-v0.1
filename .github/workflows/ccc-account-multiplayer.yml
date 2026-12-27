@@ -2,7 +2,7 @@ name: Bong Goggles CCC Account Multiplayer
 
 on:
   push:
-    branches-ignore: ['implementation/pt-11-multiplayer', 'implementation/pt-12-social', 'implementation/pt-13-recovery', 'implementation/pt-13-integration', 'implementation/pt-15-security-balance', 'implementation/pt-16-production', 'implementation/ca-05-multiplayer', 'implementation/ca-05-integration', 'implementation/ca-07-responsive', 'implementation/ca-07-integration']
+    branches-ignore: ['implementation/pt-11-multiplayer', 'implementation/pt-12-social', 'implementation/pt-13-recovery', 'implementation/pt-13-integration', 'implementation/pt-15-security-balance', 'implementation/pt-16-production', 'implementation/ca-05-multiplayer', 'implementation/ca-05-integration', 'implementation/ca-07-responsive', 'implementation/ca-07-integration', 'implementation/ca-08-security-endurance']
     paths:
       - 'services/bong-goggles-chaos/**'
       - 'services/bong-goggles-account-social/**'
@@ -25,6 +25,11 @@ permissions:
   contents: read
 
 jobs:
+  ca08-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-08-security-endurance'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ca08-closeout-scope.yml
   ca07-scope:
     if: github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-07-responsive'
     permissions:
@@ -36,8 +41,8 @@ jobs:
       contents: read
     uses: ./.github/workflows/sb17-closeout-scope.yml
   node-and-postgres:
-    needs: [sb17-scope, ca07-scope]
-    if: always() && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true')) && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
+    needs: [sb17-scope, ca07-scope, ca08-scope]
+    if: always() && (needs.ca08-scope.result == 'skipped' || (needs.ca08-scope.result == 'success' && needs.ca08-scope.outputs.isolated != 'true')) && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true')) && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     name: CCC authoritative rooms, secrecy and PostgreSQL concurrency
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -74,8 +79,8 @@ jobs:
         working-directory: services/bong-goggles-chaos
         run: npm test
   go-account-gateway:
-    needs: [sb17-scope, ca07-scope]
-    if: always() && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true')) && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
+    needs: [sb17-scope, ca07-scope, ca08-scope]
+    if: always() && (needs.ca08-scope.result == 'skipped' || (needs.ca08-scope.result == 'success' && needs.ca08-scope.outputs.isolated != 'true')) && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true')) && (needs.sb17-scope.result == 'skipped' || (needs.sb17-scope.result == 'success' && needs.sb17-scope.outputs.isolated != 'true')) && !failure() && !cancelled()
     name: 420ID-bound zero-wager game gateway
     runs-on: ubuntu-latest
     timeout-minutes: 12

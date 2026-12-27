@@ -98,7 +98,7 @@ try{
   const initial=await improvements(b,expectedMarkers(fixture));const counts=[];
   for(const space of [21,22,23,21,22,23,21,22,23,21]){
    const before=await snapshots(b),command={kind:'develop',space,actor:0,matchId:before.state.matchId,seq:before.state.seq},expected=applyCommand(before.state,command);
-   const button=b.locator('#pt-management button[data-kind="develop"]').filter({hasText:'Develop '+BOARD[space].name+' ('});
+   const button=b.locator('#pt-development button[data-kind="develop"][data-space="'+space+'"]');
    await button.click();
    await b.waitForFunction(({space,level})=>JSON.parse(document.querySelector('#pt-token-canvas').dataset.properties||'[]').some(x=>x.space===space&&x.level===level),{space,level:expected.assets[space].level});
    const after=await snapshots(b);assert.deepEqual(after.state,expected);
@@ -107,7 +107,7 @@ try{
   }
   assert.deepEqual(counts.map(x=>x.badge),['1','2','3','C']);assert.deepEqual(counts.map(x=>x.kind),['grow','grow','grow','complex']);
   const before=await snapshots(b),sell={kind:'sell-development',space:21,actor:0,matchId:before.state.matchId,seq:before.state.seq},expected=applyCommand(before.state,sell);
-  await b.locator('#pt-management button[data-kind="sell-development"]').filter({hasText:'Sell improvement at '+BOARD[21].name+' ('}).click();
+  await b.locator('#pt-development button[data-kind="sell-development"][data-space="21"]').click();
   await b.waitForFunction(()=>JSON.parse(document.querySelector('#pt-token-canvas').dataset.improvements||'[]').some(x=>x.space===21&&x.badge==='3'));
   assert.deepEqual((await snapshots(b)).state,expected);const sold=await improvements(b,expectedMarkers(await snapshots(b)));
   assert.deepEqual(x.errors,[]);assert.deepEqual(x.failures,[]);assert.deepEqual(x.social,[]);assert.ok(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));

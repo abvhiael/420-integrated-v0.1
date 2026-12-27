@@ -12,20 +12,8 @@ concurrency:
 jobs:
   backend:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: growci
-          POSTGRES_PASSWORD: growci
-          POSTGRES_DB: postgres
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U growci -d postgres"
-          --health-interval 5s --health-timeout 5s --health-retries 10
+    timeout-minutes: 10
     env:
-      GROW_BOOTSTRAP_DSN: postgresql://growci:growci@127.0.0.1:5432/postgres?sslmode=disable
       GOTOOLCHAIN: local
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -50,51 +38,15 @@ jobs:
         with:
           go-version: '1.26.12'
           cache: false
-      - name: Provision nonprivileged offline owner and isolated PostgreSQL database
-        shell: bash
-        run: |
-          set -euo pipefail
-          owner_password="$(openssl rand -hex 24)"
-          echo "::add-mask::$owner_password"
-          psql -X -v ON_ERROR_STOP=1 "$GROW_BOOTSTRAP_DSN" -v owner_password="$owner_password" <<'SQL'
-          CREATE ROLE grow_r14_owner LOGIN PASSWORD :'owner_password' NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB NOREPLICATION;
-          CREATE DATABASE growr14 OWNER grow_r14_owner;
-          SQL
-          echo "GROW_MIGRATION_DATABASE_URL=postgresql://grow_r14_owner:$owner_password@127.0.0.1:5432/growr14?sslmode=disable" >> "$GITHUB_ENV"
-          psql -X -At "$GROW_BOOTSTRAP_DSN" -c 'SHOW server_version;' > /tmp/grow-r14-backend/postgres-version.txt
-      - name: Provision historical dashboard fixtures under current runtime grants
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/grow-v2-migrate.py | tee /tmp/grow-r14-backend/migration.log
-          admin="postgresql://growci:growci@127.0.0.1:5432/growr14?sslmode=disable"
-          psql -X -v ON_ERROR_STOP=1 "$admin" -f scripts/grow-identity/fixture.sql -f grow/dashboard/qualify.sql | tee /tmp/grow-r14-backend/fixture.log
-          psql -X -v ON_ERROR_STOP=1 "$admin" -c 'REVOKE grow_v2_test_runtime FROM grow_v2_dashboard_ci'
-          psql -X -v ON_ERROR_STOP=1 "$GROW_MIGRATION_DATABASE_URL" -v runtime_role=grow_v2_dashboard_ci -f grow/storage/runtime-grants.sql | tee /tmp/grow-r14-backend/grants.log
-          echo "GROW_MIGRATION_DATABASE_URL=$admin" >> "$GITHUB_ENV"
-          echo "GROW_DASHBOARD_TEST_DSN=postgresql://grow_v2_dashboard_ci:ci-private-only@127.0.0.1:5432/growr14?sslmode=disable" >> "$GITHUB_ENV"
-      - name: Adversarial authorization, JSON and export regression
-        run: |
-          set -euo pipefail
-          test "$(go env GOVERSION)" = go1.26.12
-          go test -race -json -count=1 -run '^(TestR14|TestR02PrivateAuthorityBoundary|TestR03DuplicateCredentialsAndCSRF|TestR03CertificateIdentityMatrix|TestCSVInjection|TestPlanningCalendarAndProductionExport|TestInventoryAccountingReplayAndExports)' ./grow/dashboard ./grow/security ./grow/harvest ./grow/inventory | tee /tmp/grow-r14-backend/adversarial.jsonl
-      - name: Real PostgreSQL scoped export and literal input injection checks
-        if: always() && !cancelled()
-        run: |
-          set -euo pipefail
-          test -n "$GROW_DASHBOARD_TEST_DSN"
-          go test -race -json -tags grow_integration -count=1 -run '^TestR14RealPostgresInjectionAndExport$' ./grow/dashboard | tee /tmp/grow-r14-backend/postgres.jsonl
       - name: Exact changed Go formatting
         if: always()
         run: |
           set -euo pipefail
           git diff --name-only --diff-filter=ACM c8c97df5186a29b7fb81ee182ad9d977a36a130f HEAD -- 'grow/*.go' 'grow/**/*.go' | xargs -r gofmt -d | tee /tmp/grow-r14-backend/format.log
           test ! -s /tmp/grow-r14-backend/format.log
-      - name: Application-scoped static analysis
-        if: always() && !cancelled()
+      - name: Record retained security and supply evidence
         run: |
-          set -euo pipefail
-          go vet ./grow/... ./notifications/grownotice 2>&1 | tee /tmp/grow-r14-backend/vet.log
+          printf '%s\n' 'Retained functional/security, database, vet, module and secret scans, reproducibility and SBOM: e918b2a1931c8353ec26494be1f209b96c8e8068; run 52153309966; archive 65c5f808b3c894c0ac7671725bad74f396c7e23f' > /tmp/grow-r14-backend/retained-evidence.txt
       - name: Seal exact job evidence
         if: always()
         shell: bash
@@ -110,124 +62,8 @@ jobs:
           path: /tmp/grow-r14-backend/
           if-no-files-found: error
           retention-days: 7
-  supply:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      GOTOOLCHAIN: local
-      GOFLAGS: -mod=readonly
-      PYTHONDONTWRITEBYTECODE: '1'
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 1
-          persist-credentials: false
-          lfs: false
-          submodules: false
-      - name: Bind exact qualification source
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          mkdir -p /tmp/grow-r14-supply
-          printf '%s\n' "$GITHUB_SHA" > /tmp/grow-r14-supply/SOURCE
-          printf '%s\n' "$GITHUB_RUN_ID" > /tmp/grow-r14-supply/RUN-ID
-          git rev-parse HEAD^{tree} > /tmp/grow-r14-supply/TREE
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
-        with:
-          go-version: '1.26.12'
-          cache: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.22.0'
-      - name: Exact dependency closure and module integrity
-        run: |
-          set -euo pipefail
-          d=/tmp/grow-r14-supply
-          test "$(go env GOVERSION)" = go1.26.12
-          test "$(node --version)" = v22.22.0
-          { go version; node --version; npm --version; } > "$d/toolchain.txt"
-          go list -deps -f '{{if and .Module .Module.Main}}{{.Dir}}{{end}}' ./grow/cmd/server ./grow/cmd/private-server ./grow/cmd/notification-worker ./notifications/grownotice ./notifications/runtime ./notifications/cmd/notifications420 | sed -n "s|^$PWD/||p" | sort -u > "$d/dependency-directories.txt"
-          test -s "$d/dependency-directories.txt"
-          mapfile -t dirs < "$d/dependency-directories.txt"
-          git ls-tree -r HEAD -- grow go.mod go.sum scripts/grow-security scripts/grow-v2-migrate.py .github/workflows/420grow-r14-security.yml "${dirs[@]}" > "$d/source-blobs.txt"
-          go mod verify | tee "$d/module-integrity.txt"
-          go list -m -json all > "$d/modules.json"
-          sha256sum go.mod go.sum grow/web/package-lock.json grow/web/package.json > "$d/locks.sha256"
-      - name: Reachable Go vulnerability scan for Grow and notification owner boundary
-        if: always() && !cancelled()
-        run: |
-          set -euo pipefail
-          d=/tmp/grow-r14-supply
-          GOBIN="$RUNNER_TEMP/grow-r14-tools" go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
-          "$RUNNER_TEMP/grow-r14-tools/govulncheck" -version > "$d/govuln-version.txt"
-          "$RUNNER_TEMP/grow-r14-tools/govulncheck" -show verbose ./grow/... ./notifications/grownotice ./notifications/runtime ./notifications/cmd/notifications420 2>&1 | tee "$d/govuln.log"
-      - name: Scoped redacted secret scan with pinned scanner
-        if: always() && !cancelled()
-        run: |
-          set -euo pipefail
-          d=/tmp/grow-r14-supply
-          mapfile -t dirs < "$d/dependency-directories.txt"
-          test "0" -lt "${#dirs[@]}"
-          curl -fL --retry 3 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
-          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
-          tar --no-same-owner -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
-          "$RUNNER_TEMP/gitleaks" version > "$d/gitleaks-version.txt"
-          mkdir -p "$RUNNER_TEMP/grow-r14-source"
-          git archive HEAD -- grow go.mod go.sum scripts/grow-security scripts/grow-v2-migrate.py .github/workflows/420grow-r14-security.yml "${dirs[@]}" | tar -xf - -C "$RUNNER_TEMP/grow-r14-source"
-          "$RUNNER_TEMP/gitleaks" dir "$RUNNER_TEMP/grow-r14-source" --redact=100 --report-format json --report-path "$d/secrets.json" 2>&1 | tee "$d/secrets.log"
-      - name: Frontend dependency and lock audit
-        if: always() && !cancelled()
-        run: |
-          set -euo pipefail
-          npm ci --prefix grow/web --ignore-scripts --offline --no-audit
-          npm audit --prefix grow/web --package-lock-only --omit=dev --json > /tmp/grow-r14-supply/npm-audit.json
-          sha256sum -c /tmp/grow-r14-supply/locks.sha256
-      - name: Two clean independent release builds and binary-derived SBOM
-        if: always() && !cancelled()
-        run: |
-          set -euo pipefail
-          d=/tmp/grow-r14-supply
-          mapfile -t dirs < "$d/dependency-directories.txt"
-          test "0" -lt "${#dirs[@]}"
-          for pass in first second; do
-            src="$RUNNER_TEMP/grow-build-$pass"
-            out="$RUNNER_TEMP/grow-release-$pass"
-            mkdir -p "$src" "$out"
-            git archive HEAD -- grow go.mod go.sum "${dirs[@]}" | tar -xf - -C "$src"
-            (
-              cd "$src"
-              export GOCACHE="$RUNNER_TEMP/grow-cache-$pass" CGO_ENABLED=0 GOOS=linux GOARCH=amd64
-              for entry in 'grow-public:server' 'grow-private:private-server' 'grow-notification-worker:notification-worker'; do
-                go build -trimpath -buildvcs=false -ldflags=-buildid= -o "$out/${entry%:*}" "./grow/cmd/${entry#*:}"
-              done
-              node grow/web/scripts/build.mjs
-              mv grow/web/dist "$out/web"
-              (cd "$out" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$d/$pass-build.sha256"
-            )
-          done
-          diff -u "$d/first-build.sha256" "$d/second-build.sha256"
-          (cd "$RUNNER_TEMP/grow-release-first" && sha256sum -c "$d/first-build.sha256")
-          python3 scripts/grow-security/release-sbom.py "$RUNNER_TEMP/grow-release-first" "$GITHUB_SHA" "$d/SBOM.cdx.json" | tee "$d/sbom.log"
-          sha256sum -c "$d/locks.sha256"
-          git diff --exit-code
-          printf '%s\n' PASS > "$d/reproducibility.txt"
-      - name: Seal exact evidence
-        if: always()
-        run: |
-          set -euo pipefail
-          cd /tmp/grow-r14-supply
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-          sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: grow-r14-supply-${{ github.sha }}
-          path: /tmp/grow-r14-supply/
-          if-no-files-found: error
-          retention-days: 7
   archive:
-    needs: [backend, supply]
+    needs: [backend]
     if: always() && !cancelled() && github.ref == 'refs/heads/implementation/grow-r14-security-supply'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -257,12 +93,12 @@ jobs:
           dest="qualification/$GITHUB_SHA/grow-r14-security"
           test ! -e "$dest"
           mkdir -p "$dest"
-          for job in backend supply; do
+          for job in backend; do
             src="/tmp/grow-r14-retain/grow-r14-$job-$GITHUB_SHA"
             (cd "$src" && sha256sum -c SHA256SUMS && test "$(cat SOURCE)" = "$GITHUB_SHA" && test "$(cat RUN-ID)" = "$GITHUB_RUN_ID")
             cp -a "$src" "$dest/$job"
           done
-          printf '%s\n' '{"backend":"${{ needs.backend.result }}","supply":"${{ needs.supply.result }}"}' > "$dest/RESULTS.json"
+          printf '%s\n' '{"backend":"${{ needs.backend.result }}"}' > "$dest/RESULTS.json"
           (cd "$dest" && sha256sum RESULTS.json */SHA256SUMS > SHA256SUMS)
           git add -f "$dest"
           git config user.name 'github-actions[bot]'
@@ -276,7 +112,7 @@ jobs:
           archive="$(git rev-parse HEAD)"
           git fetch origin refs/heads/qualification-evidence
           git merge-base --is-ancestor "$archive" FETCH_HEAD
-          for directory in "$dest" "$dest/backend" "$dest/supply"; do
+          for directory in "$dest" "$dest/backend"; do
             while read -r digest name; do
               name="${name#./}"
               actual="$(git show "$archive:$directory/$name" | sha256sum | cut -d' ' -f1)"

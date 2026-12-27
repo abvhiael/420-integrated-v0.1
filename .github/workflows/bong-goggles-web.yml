@@ -43,6 +43,64 @@ on:
   workflow_dispatch:
 
 jobs:
+  tb01-artwork:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/implementation/tb-01-artwork'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+      - name: Require exact TB-01 implementation scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base 34965d3b184cc9141a09523bec82f36c2ea67b1d HEAD)" = "34965d3b184cc9141a09523bec82f36c2ea67b1d"
+          python3 - <<'PY'
+          import subprocess
+          allowed=set([".github/workflows/bong-goggles-web.yml","bong-goggles/web/assets/games/tarabish/asset-manifest.json","bong-goggles/web/core/games-ui.js","bong-goggles/web/core/tarabish-art.js","bong-goggles/web/scripts/build.mjs","bong-goggles/web/scripts/qualify-web.mjs","bong-goggles/web/scripts/tarabish-art-publish.mjs","bong-goggles/web/scripts/tarabish-card-repair.mjs","bong-goggles/web/test/classics-menu.test.js","bong-goggles/web/test/tarabish-art.test.js","docs/games/classics/TB-01-ARTWORK.md"])
+          actual=set(subprocess.check_output(['git','diff','--no-renames','--name-only','34965d3b184cc9141a09523bec82f36c2ea67b1d','HEAD'],text=True).splitlines())
+          if actual != allowed:
+              raise SystemExit('TB-01 unexpected scope: '+repr(sorted(actual ^ allowed)))
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: TB-01 focused artwork and shared publication qualification
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p tb01-evidence
+          git rev-parse HEAD > tb01-evidence/SOURCE
+          npm ci --no-audit --no-fund
+          node --test test/tarabish-art.test.js | tee tb01-evidence/artwork-tests.log
+          node --test --test-name-pattern='Catalogue games use their own approved catalogue artwork|BC-0.2 catalogue game detail pages' test/classics-menu.test.js | tee tb01-evidence/catalogue-regression.log
+          npm run build | tee tb01-evidence/build.log
+          node scripts/qualify-web.mjs | tee tb01-evidence/publication.log
+          cp dist/assets/games/tarabish/asset-manifest.json tb01-evidence/runtime-asset-manifest.json
+          (cd dist/assets/games/tarabish && find . -type f -print0 | sort -z | xargs -0 sha256sum) > tb01-evidence/ARTWORK-SHA256SUMS
+          (cd dist/assets/games/tarabish && sha256sum -c ../../../../tb01-evidence/ARTWORK-SHA256SUMS)
+      - name: Seal available TB-01 evidence
+        if: always()
+        working-directory: bong-goggles/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p tb01-evidence
+          cd tb01-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          if [ -s SHA256SUMS ]; then sha256sum -c SHA256SUMS; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tb01-artwork-evidence-${{ github.sha }}
+          path: bong-goggles/web/tb01-evidence/
+          if-no-files-found: error
+          retention-days: 7
   ca08-scope:
     if: github.event_name == 'pull_request' && github.head_ref == 'implementation/ca-08-security-endurance'
     permissions:
@@ -55,7 +113,7 @@ jobs:
     uses: ./.github/workflows/ca07-closeout-scope.yml
   verify-bong-goggles-web:
     needs: [ca07-scope, ca08-scope]
-    if: always() && !cancelled() && (needs.ca08-scope.result == 'skipped' || (needs.ca08-scope.result == 'success' && needs.ca08-scope.outputs.isolated != 'true')) && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true'))
+    if: always() && !cancelled() && !(github.event_name == 'push' && github.ref == 'refs/heads/implementation/tb-01-artwork') && (needs.ca08-scope.result == 'skipped' || (needs.ca08-scope.result == 'success' && needs.ca08-scope.outputs.isolated != 'true')) && (needs.ca07-scope.result == 'skipped' || (needs.ca07-scope.result == 'success' && needs.ca07-scope.outputs.isolated != 'true'))
     runs-on: ubuntu-24.04
     permissions:
       contents: read

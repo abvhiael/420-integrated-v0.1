@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: strict paged projection, provenance and area precision
+ok 1 - strict paged projection, provenance and area precision
+  ---
+  duration_ms: 2.681735
+  type: 'test'
+  ...
+# Subtest: duplicate JSON keys, nesting, trailing bytes rejected
+ok 2 - duplicate JSON keys, nesting, trailing bytes rejected
+  ---
+  duration_ms: 0.967394
+  type: 'test'
+  ...
+# Subtest: fresh page request is credential-free, bound and no-store
+ok 3 - fresh page request is credential-free, bound and no-store
+  ---
+  duration_ms: 1.278275
+  type: 'test'
+  ...
+# Subtest: filters known public categories, preserves provenance, and omits coarse coordinates
+ok 4 - filters known public categories, preserves provenance, and omits coarse coordinates
+  ---
+  duration_ms: 0.866394
+  type: 'test'
+  ...
+# Subtest: malformed, private-coordinate, duplicate and ambiguous source fail closed
+ok 5 - malformed, private-coordinate, duplicate and ambiguous source fail closed
+  ---
+  duration_ms: 1.335119
+  type: 'test'
+  ...
+# Subtest: unknown verified claims never synthesized
+ok 6 - unknown verified claims never synthesized
+  ---
+  duration_ms: 0.130414
+  type: 'test'
+  ...
+# Subtest: endpoint allowlist fails closed for wrong schemes, missing approval, and unsafe URLs
+ok 7 - endpoint allowlist fails closed for wrong schemes, missing approval, and unsafe URLs
+  ---
+  duration_ms: 0.16845
+  type: 'test'
+  ...
+# Subtest: real fetch path uses v1 public endpoint and no credentials
+ok 8 - real fetch path uses v1 public endpoint and no credentials
+  ---
+  duration_ms: 1.586862
+  type: 'test'
+  ...
+# Subtest: bad API version and response types fail closed
+ok 9 - bad API version and response types fail closed
+  ---
+  duration_ms: 0.776881
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.782062

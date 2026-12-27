@@ -12,7 +12,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPOSITORY: ${{ github.repository }}
-      HEAD: '47d294a6311ea6cda22c48d9b4677dcc5facfc61'
+      HEAD: '3a6f7f68fa0c383488392c010d4e8ede3c904af7'
       BASE: '03a12d5305bfba5a514754e5da065fe52e0cf9d0'
       EVENT: pull_request
       REF: refs/pull/preflight/merge
@@ -32,15 +32,17 @@ jobs:
               return base64.b64decode(api("contents/"+path+"?ref="+ref)["content"])
           diff=api("compare/"+base+"..."+head)
           files=sorted(x["filename"] for x in diff["files"])
-          assert len(files)==20
+          assert len(files)==23
           changes=api("compare/11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635..."+head)
           assert changes["merge_base_commit"]["sha"]=="11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635"
-          assert all(x["filename"].startswith(".github/workflows/") or x["filename"].startswith("docs/audit/") for x in changes["files"])
+          assert all(x["filename"].startswith(".github/workflows/") or x["filename"].startswith("docs/audit/") or x["filename"] in ("scripts/qualification-policy/verify-trigger-isolation.py","scripts/qualification-policy/test_trigger_isolation.py") for x in changes["files"])
           workflows=[x for x in files if x.startswith(".github/workflows/")]
           for path in workflows:
               name=path.rsplit("/",1)[-1]
               (p/("new-"+name)).write_bytes(file(path,head))
               if name!="hz-r02-closeout-scope.yml":(p/("old-"+name)).write_bytes(file(path,base))
+          for path in ("scripts/qualification-policy/verify-trigger-isolation.py","scripts/qualification-policy/test_trigger_isolation.py"):
+              (p/path.rsplit("/",1)[-1]).write_bytes(file(path,head))
           guard=(p/"new-hz-r02-closeout-scope.yml").read_text()
           script=guard.split("          python3 - <<'PY'\n",1)[1].rsplit("          PY",1)[0]
           script="\n".join(x[10:] for x in script.splitlines())+"\n"
@@ -77,13 +79,22 @@ jobs:
             puts "VALIDATED #{File.basename(f)}: #{old['jobs'].size} original jobs preserved"
           end
           RB
+          python3 /tmp/hz-r02-preflight/test_trigger_isolation.py -v
+          python3 - <<'PY'
+          import importlib.util,pathlib
+          p=pathlib.Path("/tmp/hz-r02-preflight")
+          spec=importlib.util.spec_from_file_location("guard",p/"verify-trigger-isolation.py")
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          assert m.check((p/"old-explorer-exp-1-9.yml").read_text(),(p/"new-explorer-exp-1-9.yml").read_text(),"explorer-exp-1-9.yml")
+          print("Existing Explorer exact inventory guard preserved")
+          PY
           export GITHUB_OUTPUT=/tmp/hz-r02-preflight/guard-output
           python3 /tmp/hz-r02-preflight/scope.py
           grep -qx 'isolated=true' "$GITHUB_OUTPUT"
           # Verify a nonmatching diff preserves ordinary qualification, using a different real commit.
           HEAD='11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635' GITHUB_OUTPUT=/tmp/hz-r02-preflight/fallback-output python3 /tmp/hz-r02-preflight/scope.py
           grep -qx 'isolated=false' /tmp/hz-r02-preflight/fallback-output
-          echo "HZ-R02 preflight PASS: 20 exact paths; 13 original workflow configurations preserved; fallback verified; no Foundry rerun"
+          echo "HZ-R02 preflight PASS: 23 exact paths; 14 original workflow configurations preserved; fallback verified; no Foundry rerun"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: hz-r02-closeout-preflight

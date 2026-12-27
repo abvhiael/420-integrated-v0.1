@@ -1,6 +1,6 @@
 # GROW-R11 — 420AI, 420Compute and private media
 
-Local qualification passed; exact-source PR integration and independent evidence readback pending. Overall release NO_GO.
+CLOSED — local qualification passed, exact-source PR integration merged and independent evidence readback completed. Overall release NO_GO.
 
 ## Authority and capability disposition
 
@@ -27,4 +27,8 @@ Qualified source `0437a749a36a52de3d4af662e262a7ca3aadee57`. 49 Go tests and sub
 - [Run 52047026889](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52047026889), [archive 2e0bd52ae751](https://github.com/abvhiael/420-integrated-v0.1/commit/2e0bd52ae7510fdbd697d0f387dc1777b4f4fc8c): 8 manifest entries. Reviewer assertions completed; reload polling failed subsequently; formatting passed; separate original execution receipt retained.
 - [Run 52047138930](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52047138930), [archive 473e9554f62e](https://github.com/abvhiael/420-integrated-v0.1/commit/473e9554f62e3ee8218d97ed63f6b06dc85ddfd2): 7 manifest entries. Outstanding invalid-capability rejection passed; no repeated successful qualification.
 
-[Reviewer execution receipt](https://github.com/abvhiael/420-integrated-v0.1/commit/799641954809160c1c13c1a573b75f967e920670) records the original job's progression past reviewer assertions and subsequent reload failure; the final corrective run qualifies only invalid-capability rejection. Fifty qualification manifest entries require independent readback. No successful tests repeated.
+[Reviewer execution receipt](https://github.com/abvhiael/420-integrated-v0.1/commit/799641954809160c1c13c1a573b75f967e920670) records the original job's progression past reviewer assertions and subsequent reload failure; the final corrective run qualifies only invalid-capability rejection. Fifty qualification manifest entries independently verified by eight PR scope checks. No successful tests repeated.
+
+## Formal closure
+
+[PR #1850](https://github.com/abvhiael/420-integrated-v0.1/pull/1850) merged at `7aae349ef003c24080db190f15f89099d62a8a7c`; exact PR head `294d3f64842265a67d4385c7a865f124e3db8737`, qualified source `0437a749a36a52de3d4af662e262a7ca3aadee57`. All 35 PR paths match the merge path inventory and all 137 concurrent main paths were preserved; no overlap. Eight exact-source scope checks passed and 139 existing unrelated jobs were skipped. [Permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/12340e7c4b53dfd63b4eee6431eecbe2327fcbcb/qualification/294d3f64842265a67d4385c7a865f124e3db8737/grow-r11-pr-closeout) (eight scope receipts in one independently checked manifest entry) and four original/corrective qualification archives (50 independently verified manifest entries) establish 51/51 manifest entries, plus the independently hashed reviewer execution receipt. GROW-R11 is CLOSED. External capabilities remain DEFERRED_FAIL_CLOSED; GROW-AUD-011 remains OPEN for live canonical provider and Media/Storage acceptance under R16/applicable activation. GROW-R12 is proposed, not initiated. Release remains NO_GO.

@@ -23,7 +23,15 @@ permissions:
   contents: read
 
 jobs:
+  grow-r10-scope:
+    if: github.event_name == 'pull_request' && github.head_ref == 'implementation/grow-r10-discovery'
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/420grow-r10-closeout-scope.yml
   location-events:
+    needs: [grow-r10-scope]
+    if: always() && !cancelled() && (needs.grow-r10-scope.result == 'skipped' || (needs.grow-r10-scope.result == 'success' && needs.grow-r10-scope.outputs.isolated != 'true'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

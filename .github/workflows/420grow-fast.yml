@@ -70,13 +70,13 @@ on:
       - 'docs/420WALLET-W14.5-APP-CATALOG.md'
       - '.github/workflows/420grow-fast.yml'
       - 'scripts/grow-inventory/qualify.py'
-    branches-ignore: ['implementation/grow-r04-database-isolation', 'implementation/grow-r05-administration', 'implementation/grow-r06-lifecycle', 'implementation/grow-r07-observation', 'implementation/grow-r08-inventory', 'implementation/grow-r09-dashboard', 'implementation/grow-r10-discovery']
+    branches-ignore: ['implementation/grow-r04-database-isolation', 'implementation/grow-r05-administration', 'implementation/grow-r06-lifecycle', 'implementation/grow-r07-observation', 'implementation/grow-r08-inventory', 'implementation/grow-r09-dashboard', 'implementation/grow-r10-discovery', 'implementation/grow-r11-provider-boundaries']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   grow-r10-scope:
-    if: github.event_name == 'pull_request' && (github.head_ref == 'implementation/grow-r08-inventory' || github.head_ref == 'implementation/grow-r09-dashboard' || github.head_ref == 'implementation/grow-r10-discovery')
+    if: github.event_name == 'pull_request' && (github.head_ref == 'implementation/grow-r08-inventory' || github.head_ref == 'implementation/grow-r09-dashboard' || github.head_ref == 'implementation/grow-r10-discovery' || github.head_ref == 'implementation/grow-r11-provider-boundaries')
     permissions:
       contents: read
       actions: read

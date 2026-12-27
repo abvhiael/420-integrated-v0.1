@@ -9,6 +9,8 @@ import (
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/420integrated/420-integrated/grow/assistance"
 )
 
 type ActionResult struct {
@@ -252,7 +254,7 @@ func (s PrivateServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			sections = append(sections, v)
 		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
-		_ = json.NewEncoder(w).Encode(map[string]any{"version": "grow-private-v1", "authenticated": true, "tenantId": session.TenantID, "subjectId": session.SubjectID, "sections": sections, "expiresAt": session.ExpiresAt.UTC().Format(time.RFC3339Nano), "csrf": csrfToken(cookie.Value), "actions": append([]string{}, session.Actions...), "role": session.Role, "facilityId": session.FacilityID, "zoneId": session.ZoneID})
+		_ = json.NewEncoder(w).Encode(map[string]any{"version": "grow-private-v1", "authenticated": true, "tenantId": session.TenantID, "subjectId": session.SubjectID, "sections": sections, "expiresAt": session.ExpiresAt.UTC().Format(time.RFC3339Nano), "csrf": csrfToken(cookie.Value), "actions": append([]string{}, session.Actions...), "role": session.Role, "facilityId": session.FacilityID, "zoneId": session.ZoneID, "externalFeatures": assistance.ExternalFeatures()})
 		return
 	}
 	s.Handler.ServeHTTP(w, r)

@@ -3,21 +3,29 @@ package assistance
 import (
 	"context"
 	"errors"
-	"github.com/420integrated/420-integrated/grow/security"
 	"testing"
 	"time"
+
+	"github.com/420integrated/420-integrated/grow/security"
 )
 
-type r02AdvisorySpy struct{ calls int }
+type r02AdvisorySpy struct {
+	verifiedProvider
+	calls int
+}
 
-func (s *r02AdvisorySpy) Analyze(context.Context, MinimalInput) (Recommendation, error) {
+func (s *r02AdvisorySpy) VerifyExchange(context.Context, AdvisoryRequest, AdvisoryResponse) error {
+	return ErrDenied
+}
+
+func (s *r02AdvisorySpy) Analyze(context.Context, AdvisoryRequest) (AdvisoryResponse, error) {
 	s.calls++
-	return Recommendation{}, ErrInvalid
+	return AdvisoryResponse{}, ErrInvalid
 }
 
 func TestR02AdvisoryRejectsPrivateAndAuthorityBearingProjection(t *testing.T) {
 	now := time.Date(2026, 10, 9, 0, 0, 0, 0, time.UTC)
-	good := WorkItem{Input: Input{TenantID: "a", FacilityID: "f", ZoneID: "z", JobID: "j", Purpose: "CULTIVATION_ADVICE", ConsentID: "consent", SourceKind: "OBSERVATION", SourceID: "reading"}, Observation: MinimalInput{Kind: "OBSERVATION", Metric: "temperature", Unit: "C", Value: 24, ObservedAt: now}}
+	good := WorkItem{RequestedBy: "operator", Input: Input{TenantID: "a", FacilityID: "f", ZoneID: "z", JobID: "j", Purpose: "CULTIVATION_ADVICE", ConsentID: "consent", SourceKind: "OBSERVATION", SourceID: "reading", RequestedAt: now}, Observation: MinimalInput{Kind: "OBSERVATION", Metric: "temperature", Unit: "C", Value: 24, ObservedAt: now}}
 	for _, tc := range []struct {
 		name     string
 		mutate   func(*WorkItem)
@@ -43,8 +51,8 @@ func TestR02AdvisoryRejectsPrivateAndAuthorityBearingProjection(t *testing.T) {
 			tc.mutate(&item)
 			store := &projectionFake{item: item}
 			spy := &r02AdvisorySpy{}
-			s := NewWithProvider(store, verifiedProvider{})
-			if _, err := s.Generate(context.Background(), scope("a", security.Owner), "f", "z", "j", now, spy); !errors.Is(err, tc.expected) || spy.calls != 0 {
+			s := NewWithProvider(store, spy)
+			if _, err := s.Generate(context.Background(), scope("a", security.Owner), "f", "z", "j", now); !errors.Is(err, tc.expected) || spy.calls != 0 {
 				t.Fatalf("provider reached: %v, %d calls", err, spy.calls)
 			}
 		})

@@ -2,6 +2,10 @@ package assistance
 
 import (
 	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"math"
 	"time"
 
@@ -23,6 +27,7 @@ type MinimalInput struct {
 type WorkItem struct {
 	Input       Input
 	Observation MinimalInput
+	RequestedBy string
 }
 
 // ProjectionStore must recheck source ownership and current consent in its read transaction.
@@ -30,10 +35,36 @@ type ProjectionStore interface {
 	Resolve(context.Context, string, string, string, string) (WorkItem, error)
 }
 
-// AdvisoryProvider receives only this bounded server-projected data.
-// It has no methods to control equipment, modify plant history, or publish private data.
+// The request nonce and digest bind a result to this exact invocation without
+// exposing tenant, subject, job, consent or source identifiers to the provider.
+// This is an in-process adapter contract, not a deployed provider protocol.
+type AdvisoryRequest struct {
+	Nonce string
+	Data  MinimalInput
+}
+
+func (r AdvisoryRequest) Digest() string {
+	raw, err := json.Marshal(r)
+	if err != nil {
+		return ""
+	}
+	sum := sha256.Sum256(raw)
+	return hex.EncodeToString(sum[:])
+}
+
+type AdvisoryResponse struct {
+	RequestDigest string
+	Output        Recommendation
+}
+
+// AdvisoryProvider receives only bounded server-projected data. It has no
+// methods to control equipment, modify plant history, or publish private data.
 type AdvisoryProvider interface {
-	Analyze(context.Context, MinimalInput) (Recommendation, error)
+	ProviderVerifier
+	Analyze(context.Context, AdvisoryRequest) (AdvisoryResponse, error)
+	// VerifyExchange must verify the canonical receipt and its binding to the
+	// precise request and result; an echoed digest alone is not authentication.
+	VerifyExchange(context.Context, AdvisoryRequest, AdvisoryResponse) error
 }
 
 // validMinimalInput prevents free-form strings or mixed projections from being
@@ -72,9 +103,13 @@ func validMinimalInput(data MinimalInput) bool {
 
 // Generate is fail-closed until a trusted provider and consent-verifying projection
 // store are explicitly configured. A recommendation is never an executable command.
-func (s Service) Generate(ctx context.Context, scope Scope, facility, zone, jobID string, now time.Time, provider AdvisoryProvider) (Recommendation, error) {
-	if s.Store == nil || s.Provider == nil || provider == nil || jobID == "" ||
+func (s Service) Generate(ctx context.Context, scope Scope, facility, zone, jobID string, now time.Time) (Recommendation, error) {
+	if s.Store == nil || s.Provider == nil || jobID == "" ||
 		!allowed(scope, facility, zone, security.PlantWrite) {
+		return Recommendation{}, ErrDenied
+	}
+	provider, ok := s.Provider.(AdvisoryProvider)
+	if !ok || provider.Authenticate(ctx) != nil {
 		return Recommendation{}, ErrDenied
 	}
 	source, ok := s.Store.(ProjectionStore)
@@ -87,8 +122,11 @@ func (s Service) Generate(ctx context.Context, scope Scope, facility, zone, jobI
 	}
 	if item.Input.TenantID != scope.TenantID || item.Input.FacilityID != facility ||
 		item.Input.ZoneID != zone || item.Input.JobID != jobID ||
+		item.RequestedBy != scope.Principal.SubjectID ||
 		item.Input.Purpose != "CULTIVATION_ADVICE" ||
-		item.Input.Prompt != "" || item.Input.ConsentID == "" || item.Input.SourceID == "" {
+		item.Input.Prompt != "" || item.Input.ConsentID == "" || item.Input.SourceID == "" ||
+		item.Input.RequestedAt.IsZero() || item.Input.RequestedAt.After(now.Add(5*time.Minute)) ||
+		item.Input.RequestedAt.Before(now.Add(-24*time.Hour)) {
 		return Recommendation{}, ErrDenied
 	}
 	data := item.Observation
@@ -97,12 +135,19 @@ func (s Service) Generate(ctx context.Context, scope Scope, facility, zone, jobI
 		data.ObservedAt.Before(now.AddDate(-2, 0, 0)) {
 		return Recommendation{}, ErrInvalid
 	}
-	output, err := provider.Analyze(ctx, data)
-	if err != nil {
-		return Recommendation{}, err
+	var nonce [32]byte
+	if _, err := rand.Read(nonce[:]); err != nil {
+		return Recommendation{}, ErrDenied
 	}
+	request := AdvisoryRequest{Nonce: hex.EncodeToString(nonce[:]), Data: data}
+	response, err := provider.Analyze(ctx, request)
+	if err != nil || response.RequestDigest == "" || response.RequestDigest != request.Digest() ||
+		provider.VerifyExchange(ctx, request, response) != nil {
+		return Recommendation{}, ErrDenied
+	}
+	output := response.Output
 	if output.TenantID != scope.TenantID || output.FacilityID != facility ||
-		output.ZoneID != zone || output.JobID != jobID {
+		output.ZoneID != zone || output.JobID != jobID || output.CreatedAt.Before(item.Input.RequestedAt) {
 		return Recommendation{}, ErrDenied
 	}
 	if err := s.Record(ctx, scope, output, now); err != nil {

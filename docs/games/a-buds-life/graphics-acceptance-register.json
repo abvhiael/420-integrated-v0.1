@@ -764,7 +764,7 @@
       "milestoneId": "GFX-02",
       "title": "Brand identity and title artwork",
       "sequence": 2,
-      "status": "qualified-pending-merge",
+      "status": "closed",
       "predecessor": "GFX-01",
       "additionalDependencies": [
         "GFX-01"
@@ -783,7 +783,9 @@
         "qualification/abl-gfx02/local-master-candidates.json",
         "qualification/abl-gfx02/ci-path-filter-preflight.json",
         "qualification/abl-gfx02/final/native-artwork-approval.json",
-        "qualification/abl-gfx02/final/independent-source-readback.json"
+        "qualification/abl-gfx02/final/independent-source-readback.json",
+        "qualification/abl-gfx02/final/pr-scope-preflight.json",
+        "qualification/abl-gfx02/final/merge-and-closure.json"
       ],
       "gateResults": [
         {
@@ -854,59 +856,74 @@
         },
         {
           "gateId": "GATE-07",
-          "status": "pending",
+          "status": "pass",
           "evidenceRefs": [
-            "qualification/abl-gfx02/ci-path-filter-preflight.json"
+            "qualification/abl-gfx02/final/pr-scope-preflight.json",
+            "qualification/abl-gfx02/final/merge-and-closure.json"
           ],
-          "approvalRef": null,
-          "notes": "Scoped PR integration pending."
+          "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
+          "notes": "Verified exact approved artwork and documentation scope; main had no enforced required checks; original CI job definitions preserved. Actual PR/push Actions runs zero."
         },
         {
           "gateId": "GATE-08",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "PR not yet opened."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/final/pr-scope-preflight.json",
+            "qualification/abl-gfx02/final/merge-and-closure.json"
+          ],
+          "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
+          "notes": "PR #1866 clean and mergeable; normal merge enforcement applied. All 22 PR file entries independently reconciled."
         },
         {
           "gateId": "GATE-09",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "Merge pending."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/final/pr-scope-preflight.json",
+            "qualification/abl-gfx02/final/merge-and-closure.json"
+          ],
+          "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
+          "notes": "PR #1866 merged into main at exact recorded commit with both parents preserved."
         },
         {
           "gateId": "GATE-10",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "Formal closure pending."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx02/final/pr-scope-preflight.json",
+            "qualification/abl-gfx02/final/merge-and-closure.json"
+          ],
+          "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
+          "notes": "All 22 merged file entries verified against PR, five exact native masters approved and registered, immutable source archives and qualification evidence preserved. Formal closure authorized; no runtime activation."
         }
       ],
-      "qualifiedSourceCommit": "f72ce858be18599329fb16af1c12585edaeb3a56",
+      "qualifiedSourceCommit": "699526ba6cd11c5728902cce815f4a958a41821c",
       "archiveRefs": [
         "qualification/abl-gfx02/source-verification.json",
         "qualification/abl-gfx02/local-master-candidates.json",
         "qualification/abl-gfx02/ci-path-filter-preflight.json",
         "qualification/abl-gfx02/final/native-artwork-approval.json",
-        "qualification/abl-gfx02/final/independent-source-readback.json"
+        "qualification/abl-gfx02/final/independent-source-readback.json",
+        "qualification/abl-gfx02/final/pr-scope-preflight.json",
+        "qualification/abl-gfx02/final/merge-and-closure.json"
       ],
       "independentVerificationRefs": [
-        "qualification/abl-gfx02/final/independent-source-readback.json"
+        "qualification/abl-gfx02/final/independent-source-readback.json",
+        "qualification/abl-gfx02/final/merge-and-closure.json"
       ],
-      "pullRequest": null,
-      "mergeCommit": null,
+      "pullRequest": 1866,
+      "mergeCommit": "4df3fdb94c336f62d13193adf0e2b01df6aafb73",
       "closureReceipt": null,
       "acceptedAt": "2026-12-27",
       "approvalRef": "2026-12-27: user explicitly accepted existing artwork at native resolution, approved asset-specific dimension exceptions and alternate designs as uploaded, authorized acceptance of existing wallpaper at reviewer discretion, and requested merge and closure.",
       "openIssues": [],
-      "deferredRequirementRefs": []
+      "deferredRequirementRefs": [],
+      "closedAt": "2026-12-27",
+      "closureRef": "qualification/abl-gfx02/final/merge-and-closure.json"
     },
     {
       "milestoneId": "GFX-03",
       "title": "Little Critters master character roster",
       "sequence": 3,
-      "status": "planned-blocked-by-predecessor",
+      "status": "planned-ready",
       "predecessor": "GFX-02",
       "additionalDependencies": [
         "GFX-01",
@@ -4991,7 +5008,12 @@
       "localCandidateEvidence": "qualification/abl-gfx02/local-master-candidates.json",
       "nativeApproval": "qualification/abl-gfx02/final/native-artwork-approval.json",
       "independentReadback": "qualification/abl-gfx02/final/independent-source-readback.json",
-      "status": "native originals approved; no derivative required"
+      "status": "closed",
+      "qualifiedSourceCommit": "699526ba6cd11c5728902cce815f4a958a41821c",
+      "mergeCommit": "4df3fdb94c336f62d13193adf0e2b01df6aafb73",
+      "pullRequest": 1866,
+      "closureReceipt": "qualification/abl-gfx02/final/merge-and-closure.json",
+      "prScopePreflight": "qualification/abl-gfx02/final/pr-scope-preflight.json"
     }
   },
   "baselineMetrics": {
@@ -5000,9 +5022,9 @@
     "currentDeliverableAuthored": 0,
     "formalDeliverablesAccepted": 14,
     "milestonesTotal": 40,
-    "milestonesClosed": 1,
+    "milestonesClosed": 2,
     "milestonesPlanned": 38,
-    "milestonesInProgress": 1,
+    "milestonesInProgress": 0,
     "physicalArtwork": 18,
     "technicallyQualifiedArtwork": 18,
     "sourceOnlyArtwork": 13,
@@ -5014,7 +5036,7 @@
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
     "proposedDiscoveryCandidates": 102,
-    "acceptanceBoundary": "GFX-01 closed; five GFX-02 native masters approved pending scoped integration; no runtime approval."
+    "acceptanceBoundary": "GFX-01 and GFX-02 formally closed; five native branding masters accepted; GFX-03 eligible to start. No runtime activation."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,

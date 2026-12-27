@@ -1,6 +1,6 @@
 # A Bud's Life — GFX-02 branding specification and usage guide
 
-**Status:** Five original branding masters approved at native resolution. Scoped integration pending.
+**Status:** GFX-02 formally closed. Five original branding masters approved at native resolution and integrated into main.
 
 **Canonical title:** A Bud's Life. **Tagline:** Life happens. Roll with it.
 

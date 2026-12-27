@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D12",
   "programme": "ABL-GFX-01",
-  "status": "gfx02-native-masters-approved-pending-integration",
+  "status": "gfx02-native-masters-approved-closed",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
   "inventoryScope": {
     "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",
     "referenceTree": "7eb92a0563423074619215eaa0e05cf9eb11e2e3",
-    "policy": "Registered source PNGs, retained revision copies and five approved exact native branding masters; no generated derivative counted or runtime activation.",
+    "policy": "Five exact native GFX-02 branding masters approved and integrated; 13 source-only PNGs including retained revisions, no runtime publication. Further production milestones remain planned.",
     "rootEntries": [
       {
         "path": "bong-goggles/web/assets/games/a-buds-life/reference",

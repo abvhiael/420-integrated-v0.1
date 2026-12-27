@@ -1,5 +1,5 @@
 {
-  "status": "original-qualified-combined-publication-pending",
+  "status": "combined-qualified-closure-effective-on-verified-main-merge",
   "qualifiedSource": "fe76bc8511935568f4b450901b661bb7de5943df",
   "originalBase": "c9ac8d6671537c9aad1a38f7d488d571978e5b91",
   "baseline": "6d93a43e5f4496fe89a70c7b4f4c4fa25d67b4ac",
@@ -65,5 +65,29 @@
     "qualification/ca07/run-52021276647/ZIP-SHA256SUMS": "bee38402cc0a1b821d8f2c0edaca27e4b7562660",
     "qualification/ca07/run-52021276647/original.zip": "04c2634ddf596ecfb1454f319dcc842fafba5cd8"
   },
-  "combinedArchive": "qualification/ca07/combined/"
+  "combinedArchive": "qualification/ca07/combined/",
+  "combinedEvidence": {
+    "run": 52032029343,
+    "artifact": 17945081607,
+    "source": "a84e5e0e8d1c5a86a6e28d79ac6244548ca89731",
+    "baseline": "6d93a43e5f4496fe89a70c7b4f4c4fa25d67b4ac",
+    "result": "success",
+    "zipSha256": "0e062be1be9d81429fab452237d9f40a90ff8b8afc917285da2b4475d6381b6c",
+    "zipGitBlob": "99b350f6a6430f2a4c47389ba98f6659cd99d688",
+    "zipBytes": 7174,
+    "independentlyVerifiedMembers": 6,
+    "independentDigestComparisons": 7,
+    "originalSourceChecks": 12,
+    "originalEvidenceChecks": 14,
+    "unchangedQualifiedFiles": 11,
+    "combinedPaths": 25,
+    "sourcePins": 19,
+    "publicationFiles": 2126,
+    "accessibilityBytes": 3515,
+    "accessibilityBudget": 8192,
+    "productionActivation": false
+  },
+  "finalPathCount": 30,
+  "finalMainBaseline": "1226347313d24cc67ca6929548cc15a6bb08e904",
+  "postQualificationDisjointPaths": 37
 }

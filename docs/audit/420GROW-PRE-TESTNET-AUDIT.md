@@ -96,3 +96,5 @@ GROW-R05 is qualified, merged and formally CLOSED through [PR #1835](https://git
 GROW-AUD-009 local sensor/equipment observation integration closed by [GROW-R07](420GROW-R07-OBSERVATION.md), PR #1840. Separate [physical hardware acceptance](420GROW-R07-REAL-HARDWARE-ACCEPTANCE.md) remains NOT EXECUTED; no actuation is permitted.
 
 GROW-AUD-010 local reconciliation closed by [GROW-R08](420GROW-R08-INVENTORY.md), PR #1843. Live production reconciliation not executed; R16 acceptance remains required.
+
+GROW-AUD-008 local service/API/UI coverage CLOSED by [GROW-R09](420GROW-R09-DASHBOARD.md), PR #1845, after R05 and R06. GROW-AUD-014 remains OPEN: R09 pagination and representative commercial-scale qualification completed; R15 reliability, concurrency, recovery and remaining capacity acceptance outstanding. No live production-scale claim.

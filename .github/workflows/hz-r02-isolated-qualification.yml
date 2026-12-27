@@ -1,0 +1,153 @@
+name: HZ-R02 isolated Creative contract and registry qualification
+on:
+  push:
+    branches: ['qualification/hz-r02-creative-registry']
+    paths: ['.github/workflows/hz-r02-isolated-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  creative:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CANDIDATE: '11f78ec58a2f61ce4cffe5799e1bf1b4a8f1d635'
+      FOUNDRY_PROFILE: ci
+      FOUNDRY_CODE_SIZE_LIMIT: '250000'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.1
+      - name: Exact isolated import closure and deployment plan validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE"
+          git checkout --detach "$CANDIDATE"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          mkdir -p /tmp/hz-r02-evidence /tmp/hz-r02-project/artifacts/contracts
+          printf '%s\n' "$CANDIDATE" > /tmp/hz-r02-evidence/SOURCE
+          forge --version > /tmp/hz-r02-evidence/FOUNDRY
+          python3 - <<'PY'
+          import pathlib, shutil, re, json, hashlib
+          root=pathlib.Path.cwd()
+          dest=pathlib.Path("/tmp/hz-r02-project/contracts")
+          dest.mkdir(parents=True,exist_ok=True)
+          base=root/"contracts"
+          tests=["CreativeKernel420","CreativeKernelAcceptance420","CatalogMetadataRegistry420","CatalogRegistry420","MediaManifestRegistry420","PlaybackAccounting420","PlaybackResolver420","StorageSourceRegistry420","CreativeRegistryDeployment420"]
+          manifest=json.loads((base/"config/creative-deployment-v1.json").read_text())
+          assert len(manifest["modules"])==17 and len({m["moduleKeyPreimage"] for m in manifest["modules"]})==17
+          assert manifest["canonicalAuthority"]["approvedCreativeServiceId"] is None
+          assert manifest["canonicalAuthority"]["chainId"] is None
+          frozen=[json.loads((root/p).read_text()) for p in ("contracts/config/deployment-manifest.json","contracts/config/genesis-canonical-addresses.json")]
+          # No application addresses are asserted by the plan; the frozen Genesis map remains authoritative.
+          assert all(m["address"] is None and m["runtimeCodeHash"] is None and m["abiHash"] is None for m in manifest["modules"])
+          assert all(m["version"]==1 for m in manifest["modules"])
+          visited=set()
+          def visit(p):
+              p=p.resolve()
+              if p in visited:return
+              assert p.is_relative_to(base),p
+              assert p.is_file(),p
+              visited.add(p)
+              out=dest/p.relative_to(base)
+              out.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,out)
+              for spec in re.findall(r'\bimport\s+(?:[^;]*?\bfrom\s+)?["\']([^"\']+)["\']\s*;',p.read_text()):
+                  assert spec.startswith("."),(p,spec)
+                  visit(p.parent/spec)
+          for name in tests:visit(base/"test"/(name+".t.sol"))
+          for name in ("Decision10DeploySeed420","CreativeDeployment420"):visit(base/"script"/(name+".s.sol"))
+          for m in manifest["modules"]:visit(root/m["source"])
+          shutil.copyfile(base/"foundry.toml",dest/"foundry.toml")
+          (dest/"config").mkdir()
+          for name in ("creative-deployment-v1.json","creative-kernel-v1.fixture.schema.json"):
+              shutil.copyfile(base/"config"/name,dest/"config"/name)
+          deploy=(base/"script/CreativeDeployment420.s.sol").read_text()
+          declared=re.findall(r'k\.(\w+) = new (\w+)\(([^;]*)\);',deploy)
+          assert len(declared)==17
+          seen={"governance","treasury"}
+          for m,(field,contract,args) in zip(manifest["modules"],declared):
+              assert field==m["field"] and contract==m["contract"]
+              assert all(x in seen for x in m["constructor"])
+              assert args==", ".join(x if x in ("governance","treasury") else "address(k."+x+")" for x in m["constructor"])
+              assert 'keccak256("'+m["moduleKeyPreimage"]+'")' in deploy
+              seen.add(field)
+          evidence={"modules":17,"sourceFiles":[{"path":str(p.relative_to(root)),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(visited)],"testFiles":tests,"canonicalDeploymentDefinition":manifest["canonicalAuthority"],"localOnly":True}
+          pathlib.Path("/tmp/hz-r02-evidence/closure.json").write_text(json.dumps(evidence,indent=2)+"\n")
+          PY
+      - name: Creative-only compilation and unit, negative, integration, fuzz and invariant tests
+        shell: bash
+        working-directory: /tmp/hz-r02-project/contracts
+        run: |
+          set -euo pipefail
+          forge test -vv 2>&1 | tee /tmp/hz-r02-evidence/creative-tests.log
+      - name: Validate compiler-generated constructor and registry ABI commitments
+        shell: bash
+        working-directory: /tmp/hz-r02-project/contracts
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path
+          plan=json.loads(p("config/creative-deployment-v1.json").read_text())
+          output=[]
+          for m in plan["modules"]:
+              artifact=p("out")/(m["contract"]+".sol")/(m["contract"]+".json")
+              a=json.loads(artifact.read_text())
+              abi=a["abi"]; constructors=[x for x in abi if x["type"]=="constructor"]
+              assert len(constructors)==1 and len(constructors[0]["inputs"])==len(m["constructor"]),(m["contract"],constructors)
+              assert all(x["type"]=="address" for x in constructors[0]["inputs"])
+              code=a["deployedBytecode"]["object"]
+              assert code.startswith("0x") and len(code)>2
+              assert (len(code)-2)//2<=24576,m["contract"]
+              output.append({"contract":m["contract"],"constructor":constructors[0]["inputs"],"abiSha256":hashlib.sha256(json.dumps(abi,sort_keys=True,separators=(",",":")).encode()).hexdigest(),"unlinkedRuntimeBytes":(len(code)-2)//2,"abi":abi})
+          abi=output[0]["abi"]
+          methods={x["name"]:x for x in abi if x["type"]=="function"}
+          for name,inputs in {"module":["bytes32"],"registerModule":["bytes32","address","uint32","bytes32"],"setLifecycle":["bytes32","uint8"],"governanceTimelock":[],"moduleAt":["bytes32","uint32"],"resolveActiveModule":["bytes32","uint32","bytes32"]}.items():
+              assert [x["type"] for x in methods[name]["inputs"]]==inputs,name
+          assert [x["type"] for x in methods["module"]["outputs"][0]["components"]]==["address","uint32","uint8","bytes32","uint64"]
+          p("/tmp/hz-r02-evidence/abi-manifest.json").write_text(json.dumps({"modules":output,"liveAddressesBound":False},indent=2)+"\n")
+          PY
+      - name: Execute retained Decision 10 seed without broadcast
+        shell: bash
+        working-directory: /tmp/hz-r02-project/contracts
+        run: |
+          set -euo pipefail
+          forge script script/Decision10DeploySeed420.s.sol:Decision10DeploySeed420 --sig "run()" -vvv 2>&1 | tee /tmp/hz-r02-evidence/legacy-seed.log
+          cp ../artifacts/contracts/creative-kernel-v1.fixture.json /tmp/hz-r02-evidence/
+          python3 - <<'PY'
+          import json,pathlib,re
+          p=pathlib.Path
+          fixture=json.loads(p("../artifacts/contracts/creative-kernel-v1.fixture.json").read_text())
+          schema=json.loads(p("config/creative-kernel-v1.fixture.schema.json").read_text())
+          assert set(fixture)==set(schema["required"])
+          for key,value in fixture.items():
+              prop=schema["properties"][key]
+              if "$ref" in prop:prop=schema["$defs"][prop["$ref"].split("/")[-1]]
+              if "const" in prop:assert value==prop["const"],key
+              if "pattern" in prop:assert re.fullmatch(prop["pattern"],value),key
+              if "minimum" in prop:assert value>=prop["minimum"],key
+          print("Legacy fixture manifest verified")
+          PY
+      - name: Seal evidence
+        if: always()
+        shell: bash
+        run: |
+          cd /tmp/hz-r02-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: hz-r02-creative-qualification
+          path: /tmp/hz-r02-evidence/
+          if-no-files-found: error
+          retention-days: 30

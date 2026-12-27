@@ -1,0 +1,68 @@
+name: HZ-R02 two Resource workflow syntax corrections only
+on:
+  push:
+    branches: ['qualification/hz-r02-creative-registry']
+    paths: ['.github/workflows/hz-r02-resource-syntax-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPOSITORY: ${{ github.repository }}
+      HEAD: '520db05d3573c156e7f980bbf9177499d379f8ab'
+      BASE: '03a12d5305bfba5a514754e5da065fe52e0cf9d0'
+      EVENT: pull_request
+      REF: refs/pull/preflight/merge
+    steps:
+      - name: Verify corrected inline scope and retained jobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/hz-r02-resource
+          python3 - <<'PY'
+          import os, json, base64, pathlib, subprocess
+          p=pathlib.Path("/tmp/hz-r02-resource")
+          repo=os.environ["REPOSITORY"]
+          head=os.environ["HEAD"]
+          def api(path):
+              return json.loads(subprocess.check_output(["gh","api","repos/"+repo+"/"+path]))
+          def file(path,ref):
+              return base64.b64decode(api("contents/"+path+"?ref="+ref)["content"])
+          names=["resource-protocol-audit.yml","resource-8a8-capacity-manifest.yml"]
+          diff=api("compare/3a6f7f68fa0c383488392c010d4e8ede3c904af7..."+head)
+          assert set(f["filename"] for f in diff["files"])=={".github/workflows/"+n for n in names}
+          for n in names:
+              path=".github/workflows/"+n
+              (p/("old-"+n)).write_bytes(file(path,"3a6f7f68fa0c383488392c010d4e8ede3c904af7"))
+              (p/("new-"+n)).write_bytes(file(path,head))
+          (p/"guard.yml").write_bytes(file(".github/workflows/hz-r02-closeout-scope.yml",head))
+          PY
+          ruby -ryaml - <<'RB'
+          p="/tmp/hz-r02-resource"
+          guard=YAML.load_file("#{p}/guard.yml")["jobs"]["scope"]
+          Dir.glob("#{p}/new-*.yml").each do |f|
+            y=YAML.load_file(f)
+            old=YAML.load_file(f.sub("/new-","/old-"))
+            job=y["jobs"]["hz-r02-scope"]
+            raise "trigger changed" unless (y["on"]||y[true])==(old["on"]||old[true])
+            raise "scope logic changed" unless job.reject{|k,_|["if","permissions"].include?(k)}==guard
+            raise "scope condition changed" unless job["if"]==old["jobs"]["hz-r02-scope"]["if"]
+            raise "qualification changed" unless y["jobs"].reject{|k,_|k=="hz-r02-scope"}==old["jobs"].reject{|k,_|k=="hz-r02-scope"}
+            raise "reusable budget unchanged" unless y["jobs"].values.count{|x|x.key?("uses")}==old["jobs"].values.count{|x|x.key?("uses")}-1
+            puts "PASS inline scope, original jobs unchanged: #{File.basename(f)}"
+          end
+          RB
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path("/tmp/hz-r02-resource")
+          g=(p/"guard.yml").read_text()
+          s=g.split("          python3 - <<'PY'\n",1)[1].rsplit("          PY",1)[0]
+          (p/"scope.py").write_text("\n".join(l[10:] for l in s.splitlines())+"\n")
+          PY
+          export GITHUB_OUTPUT=/tmp/hz-r02-resource/guard-output
+          python3 /tmp/hz-r02-resource/scope.py
+          grep -qx 'isolated=true' "$GITHUB_OUTPUT"
+          echo "PASS exact 23-path integration scope for corrected head"

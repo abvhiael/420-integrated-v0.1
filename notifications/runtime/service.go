@@ -19,6 +19,7 @@ type Service struct {
 	probe IndexerProbe
 	ready atomic.Bool
  deliveryAPI *DeliveryAPI
+ growNotice http.Handler
  liftdNotice http.Handler
  doobrNotice http.Handler
  smokeNotice http.Handler
@@ -62,6 +63,7 @@ func (s *Service) ConfigureDeliveryAPI(api *DeliveryAPI) error {
  s.deliveryAPI=api
  return nil
 }
+func (s *Service) ConfigureGrowNotice(h http.Handler) error {if h==nil||s.growNotice!=nil{return errors.New("invalid Grow notice configuration")};s.growNotice=h;return nil}
 func (s *Service) ConfigureLiftdNotice(h http.Handler) error {if h==nil||s.liftdNotice!=nil{return errors.New("invalid LIFTd notice configuration")};s.liftdNotice=h;return nil}
 func (s *Service) ConfigureDOOBrNotice(h http.Handler) error {if h==nil||s.doobrNotice!=nil{return errors.New("invalid DOOBr notice configuration")};s.doobrNotice=h;return nil}
 func (s *Service) ConfigureSmokeSignalsDevices(h http.Handler)error{if h==nil||s.smokeDevices!=nil{return errors.New("invalid SmokeSignals devices configuration")};s.smokeDevices=h;return nil}
@@ -76,6 +78,7 @@ func (s *Service) Handler() http.Handler {
  if s.shutterBudNotice!=nil{mux.Handle("POST /v1/shutterbud/notifications",http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.shutterBudNotice.ServeHTTP(w,r)}))}
  if s.smokeNotice!=nil{mux.Handle("POST /v1/smoke-signals/notifications",http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.smokeNotice.ServeHTTP(w,r)}))}
  if s.doobrNotice!=nil {mux.Handle("POST /v1/doobr/communications",http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.doobrNotice.ServeHTTP(w,r)}))}
+ if s.growNotice!=nil {mux.Handle("POST /v1/grow/notifications",http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.growNotice.ServeHTTP(w,r)}))}
  if s.liftdNotice!=nil {h:=http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){if !s.ready.Load(){writeJSON(w,503,map[string]string{"error":"not_ready"});return};s.liftdNotice.ServeHTTP(w,r)});mux.Handle("POST /v1/liftd/communications",h);mux.Handle("GET /internal/liftd-ready",h)}
  if s.deliveryAPI!=nil {
   mux.Handle("/v1/deliveries",s.readyDeliveryHandler())

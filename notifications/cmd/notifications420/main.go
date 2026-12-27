@@ -12,6 +12,7 @@ import (
 	"time"
 
 	notifyruntime "github.com/420integrated/420-integrated/notifications/runtime"
+ "github.com/420integrated/420-integrated/notifications/grownotice"
 )
 
 func main() {
@@ -53,6 +54,12 @@ func main() {
 		if e=service.ConfigureDeliveryAPI(api);e!=nil {log.Fatal(e)}
 		log.Print("private Notifications delivery API enabled with approved external authority")
 	}
+ if path:=os.Getenv("NOTIFICATIONS_GROW_CONFIG");path!=""{
+  st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0||st.Size()>65536{log.Fatal("Grow notice config requires an owner-only regular file")}
+  raw,e:=os.ReadFile(path);var c grownotice.Config
+  if e!=nil||json.Unmarshal(raw,&c)!=nil{log.Fatal("invalid Grow notice config")}
+  h,e:=grownotice.NewHandler(c,nil);if e!=nil||service.ConfigureGrowNotice(h)!=nil{log.Fatal("Grow notice configuration rejected")}
+ }
  if path:=os.Getenv("NOTIFICATIONS_LIFTD_CONFIG");path!=""{
   st,e:=os.Lstat(path);if e!=nil||!st.Mode().IsRegular()||st.Mode().Perm()&0077!=0{log.Fatal("LIFTd notice config requires an owner-only regular file")}
   raw,e:=os.ReadFile(path);if e!=nil||len(raw)>65536{log.Fatal("LIFTd notice config unavailable")};var c notifyruntime.LiftdNoticeConfig

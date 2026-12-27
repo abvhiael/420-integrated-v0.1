@@ -401,7 +401,7 @@ func pageProjection(section, tenant, subject, facility, zone string, p pageQuery
 		args = append(args, subject)
 		return `SELECT id,title,summary,state,detail,stamp FROM (
  SELECT event_id::text id,kind title,'Event ID: '||event_id::text||' | Source: '||source_id::text||' | Facility: '||facility_id::text||' | Zone: '||zone_id::text||' | Attempts: '||attempts::text summary,state,
- 'Requested by: '||requested_by||' | Provider acceptance is not delivery' detail,` + utc("created_at") + ` stamp
+ 'Requested by: '||requested_by||' | Receipt: '||CASE WHEN receipt_status='' THEN 'unverified' ELSE receipt_status END||' | Provider acceptance is not delivery' detail,` + utc("created_at") + ` stamp
  FROM grow_private.integration_outbox WHERE ` + scope + `
  UNION ALL
  SELECT 'opt:'||facility_id::text||':'||zone_id::text,'My notification preference','Facility: '||facility_id::text||' | Zone: '||zone_id::text,CASE WHEN enabled THEN 'OPTED_IN' ELSE 'OPTED_OUT' END,'Local opt-in only; no live provider delivery implied',` + utc("updated_at") + `

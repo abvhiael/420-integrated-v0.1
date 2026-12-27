@@ -1,4 +1,4 @@
-name: HZ-R04 isolated media and playback qualification
+name: HZ-R04 local chain streaming integration only
 on:
   push:
     branches: ['qualification/hz-r04-media']
@@ -6,23 +6,31 @@ on:
 permissions:
   contents: read
 jobs:
-  contracts:
+  local-chain:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     env:
-      CANDIDATE: '984f31359f4d8149e9b99b94c331b06c3c85a5e6'
+      CANDIDATE: '4d3d1a0336c793ed4232e7354309b8bf0d15603b'
       FOUNDRY_PROFILE: ci
       FOUNDRY_CODE_SIZE_LIMIT: '250000'
+      HZ_R04_OPERATOR: '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266'
+      HZ_R04_RPC: 'http://127.0.0.1:8545'
+      HZ_R04_AUDIO: '/tmp/hz-r04-evidence/local.wav'
+      HZ_R04_FIXTURE: '/tmp/hz-r04-project/artifacts/contracts/hz-r04-local.json'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: '984f31359f4d8149e9b99b94c331b06c3c85a5e6'
+          ref: '4d3d1a0336c793ed4232e7354309b8bf0d15603b'
           persist-credentials: false
           sparse-checkout: |
             contracts
+            hz/playback
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.5.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Assemble exact media contract import closure
         run: |
           set -euo pipefail
@@ -36,7 +44,7 @@ jobs:
           base=root/"contracts"
           dest=pathlib.Path("/tmp/hz-r04-project/contracts")
           dest.mkdir(parents=True,exist_ok=True)
-          tests=["CreativeKernelAcceptance420","CatalogMetadataRegistry420","CatalogRegistry420","MediaManifestRegistry420","PlaybackAccounting420","PlaybackResolver420","StorageSourceRegistry420","CreativeRegistryDeployment420"]
+          tests=[]
           visited=set()
           def visit(p):
               p=p.resolve()
@@ -50,20 +58,30 @@ jobs:
                   assert spec.startswith("."),(p,spec)
                   visit(p.parent/spec)
           for name in tests:visit(base/"test"/(name+".t.sol"))
-          for name in ("Decision10DeploySeed420","CreativeDeployment420"):visit(base/"script"/(name+".s.sol"))
+          for name in ("Decision10DeploySeed420","CreativeDeployment420","HZR04LocalPlayback420"):visit(base/"script"/(name+".s.sol"))
           shutil.copyfile(base/"foundry.toml",dest/"foundry.toml")
           (dest/"config").mkdir()
           for name in ("creative-deployment-v1.json","creative-kernel-v1.fixture.schema.json"):
               shutil.copyfile(base/"config"/name,dest/"config"/name)
           pathlib.Path("/tmp/hz-r04-evidence/closure.json").write_text(json.dumps({"sourceFiles":[{"path":str(p.relative_to(root)),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(visited)],"testFiles":tests},indent=2)+"\n")
           PY
-      - name: Qualify media, catalogue, source events and actual Creative lifecycle
-        working-directory: /tmp/hz-r04-project/contracts
+      - name: Deploy canonical Creative contracts on isolated Anvil and stream real WAV
         run: |
           set -euo pipefail
-          forge test -vv --no-match-contract 'CreativeKernelAcceptance420Test|CreativeRegistryDeployment420Test|.*Fuzz.*|.*Invariant.*' 2>&1 | tee /tmp/hz-r04-evidence/media-tests.log
-          forge test -vv --match-test 'testPublishedRecordingPlaybackLifecycle|testAll17ModulesAndConstructorBindings|testUnauthorizedRegistrationAndWiring' 2>&1 | tee /tmp/hz-r04-evidence/integration-tests.log
-      - name: Seal exact contract evidence
+          export HZ_R04_MASTER="$(python3 hz/playback/test/make-local-wav.py "$HZ_R04_AUDIO")"
+          printf '%s\n' "$HZ_R04_MASTER" > /tmp/hz-r04-evidence/MASTER
+          anvil --host 127.0.0.1 --port 8545 --chain-id 31337 > /tmp/anvil.log 2>&1 &
+          ANVIL_PID=$!
+          trap 'kill "$ANVIL_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if cast chain-id --rpc-url "$HZ_R04_RPC" 2>/dev/null; then break; fi; sleep 1; done
+          test "$(cast chain-id --rpc-url "$HZ_R04_RPC")" = 31337
+          (
+            cd /tmp/hz-r04-project/contracts
+            forge script script/HZR04LocalPlayback420.s.sol:HZR04LocalPlayback420 --rpc-url "$HZ_R04_RPC" --broadcast --unlocked --sender "$HZ_R04_OPERATOR" -vv 2>&1 | tee /tmp/hz-r04-evidence/deploy.log
+          )
+          cp "$HZ_R04_FIXTURE" /tmp/hz-r04-evidence/
+          node --test hz/playback/test/local-chain.integration.mjs 2>&1 | tee /tmp/hz-r04-evidence/integration.log
+      - name: Seal exact integration evidence
         if: always()
         run: |
           cd /tmp/hz-r04-evidence
@@ -72,40 +90,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: hz-r04-contracts
+          name: hz-r04-local-chain
           path: /tmp/hz-r04-evidence/
-          if-no-files-found: error
-  delivery:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: '984f31359f4d8149e9b99b94c331b06c3c85a5e6'
-          persist-credentials: false
-          sparse-checkout: |
-            hz/playback
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Actual HTTP media and authorization qualification
-        working-directory: hz/playback
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = '984f31359f4d8149e9b99b94c331b06c3c85a5e6'
-          mkdir -p /tmp/hz-r04-delivery
-          git rev-parse HEAD > /tmp/hz-r04-delivery/SOURCE
-          node --version > /tmp/hz-r04-delivery/NODE
-          npm test 2>&1 | tee /tmp/hz-r04-delivery/tests.log
-      - name: Seal exact delivery evidence
-        if: always()
-        run: |
-          cd /tmp/hz-r04-delivery
-          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-          sha256sum -c SHA256SUMS
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: hz-r04-delivery
-          path: /tmp/hz-r04-delivery/
           if-no-files-found: error

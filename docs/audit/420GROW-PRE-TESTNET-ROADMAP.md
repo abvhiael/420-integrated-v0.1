@@ -1,6 +1,6 @@
 # 420Grow pre-testnet remediation programme
 
-Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01–GROW-R11 are closed; GROW-R12 and subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
+Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f6755b32fc1f38735eba42f1a20a0f787`; disjoint main reconciliation verified). GROW-R01–GROW-R14 are closed. GROW-R15 and subsequent milestones are proposed. This programme preserves GROW-01–10, GROW-V2-01–16 and consumer-only authority. GROW-V2-16 remains blocked; this document is not release approval.
 
 | Step | Scope | State |
 | --- | --- | --- |
@@ -15,9 +15,9 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R09 | Dashboard completeness, accessibility and scaling | CLOSED |
 | GROW-R10 | 420Location, Registry and public discovery | CLOSED |
 | GROW-R11 | 420AI, 420Compute and private media | CLOSED |
-| GROW-R12 | 420Notifications and durable event delivery | PROPOSED |
-| GROW-R13 | Ecosystem-wide interaction and privacy qualification | PROPOSED |
-| GROW-R14 | Security hardening and supply-chain qualification | PROPOSED |
+| GROW-R12 | 420Notifications and durable event delivery | CLOSED |
+| GROW-R13 | Ecosystem-wide interaction and privacy qualification | CLOSED |
+| GROW-R14 | Security hardening and supply-chain qualification | CLOSED |
 | GROW-R15 | Reliability, concurrency and recovery | PROPOSED |
 | GROW-R16 | Testnet deployment and infrastructure qualification | PROPOSED |
 | GROW-R17 | Unified exact-source pre-testnet qualification | PROPOSED |
@@ -133,9 +133,38 @@ The original run 52041027008 passed 57 Go tests/subtests, including the actual 6
 
 ## GROW-R11 local qualification
 
-[Provider boundaries](420GROW-R11-PROVIDER-BOUNDARIES.md) qualified local fail-closed provider, consent/result and private media boundaries at `0437a749a36a52de3d4af662e262a7ca3aadee57`. Exact-source PR integration and independent evidence readback completed. External provider/media/Storage capability remains DEFERRED_FAIL_CLOSED; no live provider or release authorization. GROW-R12 remains proposed.
+[Provider boundaries](420GROW-R11-PROVIDER-BOUNDARIES.md) qualified local fail-closed provider, consent/result and private media boundaries at `0437a749a36a52de3d4af662e262a7ca3aadee57`. Exact-source PR integration and independent evidence readback completed. External provider/media/Storage capability remains DEFERRED_FAIL_CLOSED; no live provider or release authorization. GROW-R12 has subsequently closed.
 
 
 ### GROW-R11 formal closure
 
-[PR #1850](https://github.com/abvhiael/420-integrated-v0.1/pull/1850) merged at `7aae349ef003c24080db190f15f89099d62a8a7c`; exact PR head `294d3f64842265a67d4385c7a865f124e3db8737`, qualified source `0437a749a36a52de3d4af662e262a7ca3aadee57`. All 35 PR paths match the merge path inventory and all 137 concurrent main paths were preserved; no overlap. Eight exact-source scope checks passed and 139 existing unrelated jobs were skipped. [Permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/12340e7c4b53dfd63b4eee6431eecbe2327fcbcb/qualification/294d3f64842265a67d4385c7a865f124e3db8737/grow-r11-pr-closeout) (eight scope receipts in one independently checked manifest entry) and four original/corrective qualification archives (50 independently verified manifest entries) establish 51/51 manifest entries, plus the independently hashed reviewer execution receipt. GROW-R11 is CLOSED. External capabilities remain DEFERRED_FAIL_CLOSED; GROW-AUD-011 remains OPEN for live canonical provider and Media/Storage acceptance under R16/applicable activation. GROW-R12 is proposed, not initiated. Release remains NO_GO.
+[PR #1850](https://github.com/abvhiael/420-integrated-v0.1/pull/1850) merged at `7aae349ef003c24080db190f15f89099d62a8a7c`; exact PR head `294d3f64842265a67d4385c7a865f124e3db8737`, qualified source `0437a749a36a52de3d4af662e262a7ca3aadee57`. All 35 PR paths match the merge path inventory and all 137 concurrent main paths were preserved; no overlap. Eight exact-source scope checks passed and 139 existing unrelated jobs were skipped. [Permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/12340e7c4b53dfd63b4eee6431eecbe2327fcbcb/qualification/294d3f64842265a67d4385c7a865f124e3db8737/grow-r11-pr-closeout) (eight scope receipts in one independently checked manifest entry) and four original/corrective qualification archives (50 independently verified manifest entries) establish 51/51 manifest entries, plus the independently hashed reviewer execution receipt. GROW-R11 is CLOSED. External capabilities remain DEFERRED_FAIL_CLOSED; GROW-AUD-011 remains OPEN for live canonical provider and Media/Storage acceptance under R16/applicable activation. GROW-R12 has subsequently closed. Release remains NO_GO.
+
+## GROW-R12 local qualification
+
+[GROW-R12](420GROW-R12-NOTIFICATION-DELIVERY.md) local qualification passed at `d9b207b84cdb870a2dd219bb377b70aa27bda228` (run 52064227095). All 38 original and corrective manifest entries independently verified. Durable lease fencing, consent, crash recovery, bounded retries and authenticated receipts qualified against real PostgreSQL and controlled TLS owner/provider fixtures; no false delivery acknowledgement. External owner/consent authority/provider live activation and durable idempotency acceptance remain DEFERRED_FAIL_CLOSED; no live delivery or release authorization. Exact-source PR integration completed. Release NO_GO.
+
+
+## GROW-R12 formal closure
+
+[PR #1855](https://github.com/abvhiael/420-integrated-v0.1/pull/1855) merged at `db075b90341186ce7d1a96211f52b430a9edcd99` on 2026-12-27. GROW-R12 CLOSED for qualified local implementation; exact PR head `3cbf36bd9604bac372027708d10a374d6e1db8ed`; 39/39 PR paths match the merge inventory, all 158 concurrent main paths preserved. Ten exact-source PR scope checks passed; all 143 existing jobs skipped; no successful application suites repeated. All 38 qualification manifest entries and one [permanent PR receipt manifest entry](https://github.com/abvhiael/420-integrated-v0.1/tree/d7acf18d00dae74aa6a40aa0f4904f291aab2141/qualification/3cbf36bd9604bac372027708d10a374d6e1db8ed/grow-r12-pr-closeout) independently verified (39/39), covering all ten PR scope receipts. GROW-AUD-013 CLOSED; GROW-AUD-012 locally remediated and OPEN for live canonical owner, independent consent authority, provider delivery/idempotency acceptance. External activation remains DEFERRED_FAIL_CLOSED. GROW-R13 next proposed; R16 live acceptance outstanding; V2-16 blocked; release NO_GO.
+
+
+## GROW-R13 qualification results
+
+[GROW-R13](420GROW-R13-ECOSYSTEM-PRIVACY.md) local qualification passed: 31 passing results, zero functional failures, 14 versioned ecosystem boundaries, public/private AST dependency isolation, retained authority receipts, private runtime vet/build. Original [run 52143653317](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52143653317) at `86972416ed551a0744de4abde623d32a5088fb20` passed all functional qualification; one alignment-space defect corrected in `grow/ecosystem/privacy_r13_test.go`. Formatting-only [run 52145949209](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52145949209) at `404929b53edeac41d880d70d39c292255b4c4dc1` passed; no successful application suites repeated. [Original archive](https://github.com/abvhiael/420-integrated-v0.1/tree/0b0162d093246b2b624c43a893ced7e72e0bd313/qualification/86972416ed551a0744de4abde623d32a5088fb20/grow-r13-ecosystem) (14 entries) and [corrective archive](https://github.com/abvhiael/420-integrated-v0.1/tree/73428f2d81d8d6dc400419a8152f852f3c06ed4a/qualification/404929b53edeac41d880d70d39c292255b4c4dc1/grow-r13-ecosystem) (8 entries) independently verified, 22/22. Exact-source PR integration completed. Live external activation remains DEFERRED_FAIL_CLOSED; optional Compliance and Commerce remain denied; R16 live acceptance outstanding, V2-16 blocked, release NO_GO.
+
+
+## GROW-R13 formal closure
+
+[PR #1858](https://github.com/abvhiael/420-integrated-v0.1/pull/1858) merged at `951997c260c553e1e09c34e45a0ab5fd0f918554` on 2026-12-27. GROW-R13 CLOSED for qualified local implementation; exact PR head `ca36c8c07c19fc1f4f0bc146bb6980ab83f7b39b`; 22/22 PR paths match the merge inventory. All 136 concurrent paths at PR qualification and one additional disjoint Potopoly workflow change were preserved. Eight exact-source PR scope checks passed; all 139 existing jobs skipped; no successful application suites repeated. All 22 original/corrective qualification entries and one [permanent PR receipt manifest entry](https://github.com/abvhiael/420-integrated-v0.1/tree/699690452ac2af11b7704882e950a24413ee4232/qualification/ca36c8c07c19fc1f4f0bc146bb6980ab83f7b39b/grow-r13-pr-closeout) independently verified (23/23), covering all eight PR scope receipts. Fourteen versioned ecosystem interaction boundaries locally qualified; optional Compliance and Commerce remain denied, external provider activation remains DEFERRED_FAIL_CLOSED. GROW-R14 next proposed; R16 live acceptance outstanding; V2-16 blocked; release NO_GO.
+
+
+## GROW-R14 qualification results
+
+[GROW-R14](420GROW-R14-SECURITY-SUPPLY-CHAIN.md) local security and supply-chain qualification passed: 56 passing results, zero functional failures, PostgreSQL literal input and export isolation, strict JSON field admission, consistent all-field spreadsheet safety, static analysis, Go reachable-vulnerability scan (21 roots; Go 1.26.12; lib/pq v1.12.0), zero npm advisories at every severity, zero detected secrets, 14 identical clean-build artifact digests, CycloneDX 1.5 SBOM (17 components). [Original run 52153309966](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52153309966), source `e918b2a1931c8353ec26494be1f209b96c8e8068`: all substantive checks passed; single test alignment error. [Formatting-only run 52155210278](https://github.com/abvhiael/420-integrated-v0.1/actions/runs/52155210278), source `1b652762a823ab21cadee5c5125a03ec7044b9f9`: passed without repeating successful suites. Original [archive](https://github.com/abvhiael/420-integrated-v0.1/tree/65c5f808b3c894c0ac7671725bad74f396c7e23f/qualification/e918b2a1931c8353ec26494be1f209b96c8e8068/grow-r14-security) (38 entries), corrective [archive](https://github.com/abvhiael/420-integrated-v0.1/tree/d705f925055e21e34e4e7d2f466e9ff9ce1c7f7d/qualification/1b652762a823ab21cadee5c5125a03ec7044b9f9/grow-r14-security) (8 entries): 46/46 independently verified. Exact-source integration completed. GROW-AUD-004 and GROW-AUD-016 CLOSED for their scoped local findings; no known critical/high findings from scoped checks. Live infrastructure, separate provider activation and operational acceptance remain gated; release NO_GO.
+
+
+## GROW-R14 formal closure
+
+[PR #1860](https://github.com/abvhiael/420-integrated-v0.1/pull/1860) merged at `387bb7fdf2d78380dc1a08c331df581d2638bdf6` on 2026-12-27. GROW-R14 CLOSED for qualified local security and supply-chain remediation; exact PR head `4d4df4427b644113bbc252e2cf5af479df450ec0`; 31/31 PR paths match merge inventory; no concurrent main changes. Eight exact-source PR scope checks passed; 139 existing jobs skipped; no successful application tests, scans or builds repeated during correction or integration. All 46 original/corrective qualification entries and one [permanent PR receipt manifest entry](https://github.com/abvhiael/420-integrated-v0.1/tree/e65ee9f8b560259a00ed7733b39fdc502dcb785c/qualification/4d4df4427b644113bbc252e2cf5af479df450ec0/grow-r14-pr-closeout) independently verified (47/47), covering eight PR scope receipts. GROW-AUD-004 and GROW-AUD-016 CLOSED for their scoped local findings; live native ingress and operational acceptance remain R16 obligations. Zero detected Go/npm vulnerabilities or secret leaks in the qualified scope; 14 matching artifact checksums and 17-component CycloneDX SBOM retained. GROW-R15 next proposed; R16 live acceptance outstanding; V2-16 blocked; release NO_GO.

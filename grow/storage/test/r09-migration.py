@@ -8,7 +8,7 @@ import subprocess
 
 root = Path(__file__).resolve().parents[3]
 m = runpy.run_path(str(root / "scripts/grow-v2-migrate.py"))
-records = m["manifest"]()
+records = m["manifest"]()[:20]  # historical R09 prefix; later migrations are qualified separately
 env = m["connection_environment"](os.environ["GROW_MIGRATION_DATABASE_URL"])
 tenant = "eeeeeeee-1111-4111-8111-111111111111"
 facility = "eeeeeeee-3333-4333-8333-333333333333"

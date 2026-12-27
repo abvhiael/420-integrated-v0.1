@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D12",
   "programme": "ABL-GFX-01",
-  "status": "inventory-baseline-produced-pending-milestone-acceptance",
+  "status": "foundation-inventory-qualified-pending-integration",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
   "inventoryScope": {
     "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",
@@ -2154,9 +2154,16 @@
     "runtimeProfiles": [],
     "exceptions": [],
     "pending": [
-      "Formal GFX-01 acceptance and main integration",
+      "Formal GFX-01 PR integration and closure",
       "Production artwork, specialized asset counts, exact topology and actual rendering budgets",
       "Actual build/publication exclusion qualification at applicable integration milestones"
     ]
+  },
+  "foundationQualification": {
+    "qualifiedSourceCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
+    "reportRef": "qualification/abl-gfx01/final/exact-source.json",
+    "independentVerificationRef": "qualification/abl-gfx01/final/independent-readback.json",
+    "status": "pass; formal integration pending",
+    "policy": "Only eight original reference PNGs technically qualified; planned assets and individual concepts unchanged."
   }
 }

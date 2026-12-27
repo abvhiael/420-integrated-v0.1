@@ -18,6 +18,7 @@ on:
       - 'implementation/pt-16-production'
       - 'implementation/pt-ux01-tabletop'
       - 'implementation/pt-ux02-visibility'
+      - 'implementation/pt-ux03-tabletop'
       - 'implementation/ca-01-foundation'
       - 'implementation/ca-02-engine' # dedicated engine and integration qualification
       - 'implementation/ca-03-tabletop' # dedicated local tabletop qualification
@@ -27,6 +28,7 @@ on:
       - 'implementation/ca-07-responsive' # dedicated CA-07 browser qualification
       - 'implementation/ca-07-integration' # combined static qualification
       - 'implementation/ca-08-security-endurance' # dedicated CA-08 security and endurance qualification
+      - 'implementation/ca-09-production' # dedicated CA-09 production publication
     paths:
       - "bong-goggles/web/**"
       - "services/bong-goggles-indexer-v1/src/publicFeedHttp.js"

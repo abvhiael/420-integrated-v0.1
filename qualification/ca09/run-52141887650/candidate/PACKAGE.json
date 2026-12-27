@@ -1,0 +1,992 @@
+{
+  "status": "PASS",
+  "assets": 177,
+  "files": [
+    {
+      "path": "assets/games/canasta/avatars/avatar-01-nameplate.png",
+      "sha256": "a5485cc5a2d6086a84e6b5fe5c831b753980ad5399b24ace299bfcfdeb8e9809",
+      "bytes": 40742
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-01.png",
+      "sha256": "6ac4e07f4eff6784e136a2a5d46ab2fff12c84302f3a70dc4727799b444cb252",
+      "bytes": 33353
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-02-nameplate.png",
+      "sha256": "9f8e910681bbeac0802794ca1a0637817eed9b3fd62f26a01e9192b8790cfe5c",
+      "bytes": 38223
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-02.png",
+      "sha256": "82f115d3c2002265ba00a221ed90c9aabb1cc9238ffb53ad22e144cf44630da5",
+      "bytes": 31116
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-03-nameplate.png",
+      "sha256": "b67201204ddde7b0c3a8b8902173545c901e237b8bf916bb36c69ed5f8e1ad50",
+      "bytes": 39882
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-03.png",
+      "sha256": "096de01e5a7e1980414527d6a048742652f4ab7df516d4c2ac76643c6d67157f",
+      "bytes": 32466
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-04-nameplate.png",
+      "sha256": "03563eec25b6a9a8d083be0b02b9ffffd77be07f57ebdcec374b861e6e9e1a50",
+      "bytes": 39909
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-04.png",
+      "sha256": "7dab29ddc12d6787c19f7a381e1446c19df05727b15aff6d71997d01641ddeb1",
+      "bytes": 33537
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-05.png",
+      "sha256": "51236a2a5101de50352400596d8fa0e5b9098f48d277307966f77deb55f3f3d1",
+      "bytes": 33130
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-06.png",
+      "sha256": "ec6787fbf23c0fc23400d23e17765339561c270218c7ca7c2cc8bf3d74cd5fe7",
+      "bytes": 31371
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-07.png",
+      "sha256": "93ac78bddb9b5ab166de4b82d45e50b2b9dc0e152617733009a099ba2ba8ccbe",
+      "bytes": 32559
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-08.png",
+      "sha256": "a3d55a3d1ba744ab672ad5504adf4faf69385c96b84291db94612b9d3b4eb348",
+      "bytes": 32591
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-09.png",
+      "sha256": "454eebb0cffed6939ec4566f2fb426f999fa2a26f1ea1a159037ebaa49f8a37e",
+      "bytes": 32539
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-10.png",
+      "sha256": "de782a3a1d5c78d346d81fa58fc0d3ee6f6f62762a6d2ad6cec37bebb337d179",
+      "bytes": 33138
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-11.png",
+      "sha256": "4ed8c10fd1efd0a18c61b360e893973a228b59b2dff9e1ef111d5638799fd08c",
+      "bytes": 32707
+    },
+    {
+      "path": "assets/games/canasta/avatars/avatar-12.png",
+      "sha256": "b4604cdca8e0f5f4b38cbaa54139865f0b8eef66df062be0137b39e75d97e458",
+      "bytes": 32758
+    },
+    {
+      "path": "assets/games/canasta/badges/blocked-square.png",
+      "sha256": "834783adc7ecd099284309c98aa4f1422f6097a1e23795f6a5dc71638e9b27c4",
+      "bytes": 19634
+    },
+    {
+      "path": "assets/games/canasta/badges/blocked.png",
+      "sha256": "e49a34747b5ae84d06f3bb8aa9076aa3d0f97b8e1f2c745e9936f0b26e52c9a1",
+      "bytes": 24169
+    },
+    {
+      "path": "assets/games/canasta/badges/clean-canasta.png",
+      "sha256": "887c343cf076f027bafaeee57053acbb8342649da934902ef90bdf8362c2a390",
+      "bytes": 37984
+    },
+    {
+      "path": "assets/games/canasta/badges/concealed-100.png",
+      "sha256": "1412ae95eb303458c3d1e9138fd1d7748fadb7714d95eaf5c0e64a702608f3f1",
+      "bytes": 21206
+    },
+    {
+      "path": "assets/games/canasta/badges/dirty-canasta.png",
+      "sha256": "0d890f1e4095e2573cdda2dee0b16b409af04d7d714f10b954745ed99c8cf9a5",
+      "bytes": 36027
+    },
+    {
+      "path": "assets/games/canasta/badges/frozen-pile-square.png",
+      "sha256": "5083610b733d1720480250370a3d9f56a313c0906db382f7b8029cadc4d6f5f2",
+      "bytes": 21015
+    },
+    {
+      "path": "assets/games/canasta/badges/frozen-pile.png",
+      "sha256": "717d6b2be702a45e0fb84129ad033b14671bb734b89dd58e17a085f9cc25efec",
+      "bytes": 26593
+    },
+    {
+      "path": "assets/games/canasta/badges/going-out.png",
+      "sha256": "243fda7b13d1b439fb38fe1c47747708507302b46583686c6256af2fc8dc19e8",
+      "bytes": 18995
+    },
+    {
+      "path": "assets/games/canasta/badges/meld.png",
+      "sha256": "583d3db00897ca3d09d87a4d92a2c8ae83d7befb217da9d916d264e03b1e99ab",
+      "bytes": 32864
+    },
+    {
+      "path": "assets/games/canasta/badges/mixed-canasta-300.png",
+      "sha256": "0a2d1d01217bdd9e4dcd9ccf6641cc49dc05347e5480cf081f593cbdc463ea46",
+      "bytes": 33398
+    },
+    {
+      "path": "assets/games/canasta/badges/natural-canasta-500.png",
+      "sha256": "b1f7702f6f12971515ff8dd2657db238d827665b0343d475e41de63df65d7114",
+      "bytes": 37958
+    },
+    {
+      "path": "assets/games/canasta/badges/opening-meld.png",
+      "sha256": "2ec37ab41a7fcce31da255a9534835de1fea5f1cc37e2823ad77f5c0a4479b44",
+      "bytes": 19507
+    },
+    {
+      "path": "assets/games/canasta/badges/red-threes-100.png",
+      "sha256": "2f12c0075c3a5928ae06b23fbac5c099813a0fb7c5d8ee1a3b31cc3694a549d5",
+      "bytes": 27561
+    },
+    {
+      "path": "assets/games/canasta/buttons/discard-icon.png",
+      "sha256": "3ce348d3fb22c86ee93b5c8a02b865b873a9ec9ec176c8292f227cd3c0f23275",
+      "bytes": 14799
+    },
+    {
+      "path": "assets/games/canasta/buttons/discard.png",
+      "sha256": "b6c8bb6de6081f37679dfd53be43a2fb975e56a35cbed0b4e1c2b9790724b25a",
+      "bytes": 16366
+    },
+    {
+      "path": "assets/games/canasta/buttons/draw-icon.png",
+      "sha256": "5d188a9038b314e7fcdf9083998690c65261f33ff249b7c16b43773276f32c45",
+      "bytes": 14938
+    },
+    {
+      "path": "assets/games/canasta/buttons/draw.png",
+      "sha256": "fee6ee8b4e144020955801211eb0fde80550cc86b4cc82fc31043e5f793db44a",
+      "bytes": 15060
+    },
+    {
+      "path": "assets/games/canasta/buttons/go-out.png",
+      "sha256": "43d1ef8f2ff3d5a88d1d486e10019ae82773ecfe0a1d8e2df4557bc8531b8bc9",
+      "bytes": 14908
+    },
+    {
+      "path": "assets/games/canasta/buttons/history.png",
+      "sha256": "f9268b1b3a189d892096c13b362944483079bb79764f5ff38966c56d19911f69",
+      "bytes": 11965
+    },
+    {
+      "path": "assets/games/canasta/buttons/meld-icon.png",
+      "sha256": "aa4e25823ff07beae7f902f2e2e899c3b0441fd5f86fe98d901d36f19dd6b096",
+      "bytes": 12673
+    },
+    {
+      "path": "assets/games/canasta/buttons/meld.png",
+      "sha256": "d22e59f1d6935ec69f768b4aa7da9ca21c780778a13dbedaf0b13a0c46a2d18f",
+      "bytes": 14479
+    },
+    {
+      "path": "assets/games/canasta/buttons/new-game.png",
+      "sha256": "be18551bb0a32b7903a52f591819ce4d44e841e25748c556f7b5f4c8474c8013",
+      "bytes": 12734
+    },
+    {
+      "path": "assets/games/canasta/buttons/options.png",
+      "sha256": "265b9dce00a1d1c51f2ebf185b634ffeb2a4199706b29ad18a12a4a82d2e3417",
+      "bytes": 11498
+    },
+    {
+      "path": "assets/games/canasta/buttons/pass-icon.png",
+      "sha256": "aa50ba7ed4ebea130b4a38512bef27056c02d59165ef7572c8b602cb7b3f900a",
+      "bytes": 14578
+    },
+    {
+      "path": "assets/games/canasta/buttons/rematch.png",
+      "sha256": "fea081c6ae2b68df833df0e2d0c3c1af564cdacb1304e6f89cab9789a6871a87",
+      "bytes": 11750
+    },
+    {
+      "path": "assets/games/canasta/buttons/rules.png",
+      "sha256": "4da86cc043f3fe8d751d5b28535c251f9a64437a077a3c7848fc8f723d8c657f",
+      "bytes": 10602
+    },
+    {
+      "path": "assets/games/canasta/buttons/scores.png",
+      "sha256": "2fb6be46ee4068de3c1f21f2ff24b2522a7db1d502a835d472079bce251d8468",
+      "bytes": 11653
+    },
+    {
+      "path": "assets/games/canasta/buttons/take-pile-icon.png",
+      "sha256": "2e187d9425ca5fede64fa24a4b8391d7cf50bb4df8ca12604ea34604cef9372c",
+      "bytes": 17235
+    },
+    {
+      "path": "assets/games/canasta/buttons/take-pile.png",
+      "sha256": "23ada7c044f3a55076b53b3746563cb5bedbc55103d29abc61d21d443fc3cfd2",
+      "bytes": 15882
+    },
+    {
+      "path": "assets/games/canasta/canasta-logo.png",
+      "sha256": "d68ab51e76933ae94760f4b90b2be47905066737ee35ce5285f7e2bd48a22c08",
+      "bytes": 2056102
+    },
+    {
+      "path": "assets/games/canasta/canasta-wallpaper.png",
+      "sha256": "9029fbaa998ea46b9e14169d3cad14802622f1b2b254db7c279ae705acfdca42",
+      "bytes": 2881060
+    },
+    {
+      "path": "assets/games/canasta/cards/back-emerald.png",
+      "sha256": "0c76c5813bc7461e7802c91d9d73ee883dbfa5234a358d71fcac1b81ce3867ea",
+      "bytes": 108802
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-10.png",
+      "sha256": "e30240f3aa7aed42865d7290e74a82f6ead2d0d1cb8128de78bac7b4a7587ef8",
+      "bytes": 71461
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-2.png",
+      "sha256": "3136b56de517f9eabb426d4d1610f25774febb519055f8f58c14b299947a98bf",
+      "bytes": 77625
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-3.png",
+      "sha256": "32d1f89b4b4f3feb9e17cf727caff9b111aaad99f4780e611036d0b560cd8af2",
+      "bytes": 82647
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-4.png",
+      "sha256": "def352171a6c12c5b70b449d6170f52eead4df6b2243618d1e2e6faa8550d65e",
+      "bytes": 76099
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-5.png",
+      "sha256": "8faa413a808c44becfc65cab31126b8cb6f191409df8713a3b31e2f300da651c",
+      "bytes": 79398
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-6.png",
+      "sha256": "9817f9293d7fe56aeb17b4bfe8b5874149ea3fc99fce0d961e80d716051e8f5f",
+      "bytes": 79846
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-7.png",
+      "sha256": "c7d28b700ae895bbab082e106c64479aeb0105e88df2d8923efc303ae7cfc7d1",
+      "bytes": 77701
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-8.png",
+      "sha256": "09d8f718acc14a4cf062609184598854502917b99afde935b175daa38f67ff85",
+      "bytes": 81766
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-9.png",
+      "sha256": "a6de632719d96fcc08978ee492de2be77af4755cea61ec54a8e46f760c45f9e9",
+      "bytes": 80599
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-a.png",
+      "sha256": "aa28394cb7b74abd4ee2cf915e2e1304a2905b060d7c0acf29b3d34c10624862",
+      "bytes": 70361
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-j.png",
+      "sha256": "097c1b6d17225effdc4292266c965fe7df24e9c67f4a1c85755916f9900d7c87",
+      "bytes": 91854
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-k.png",
+      "sha256": "452ba611f864d1c8bc731ee92e607123fdc51999c3137e6b4885575de9760ad0",
+      "bytes": 96327
+    },
+    {
+      "path": "assets/games/canasta/cards/clubs-q.png",
+      "sha256": "1145aba86e77aefe1f5ec375513ba14b99115bc5547bd8a0ee21736a3867be87",
+      "bytes": 133759
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-10.png",
+      "sha256": "6e1597a663362bf3ea0739bdac9ee776178a063a05c7e05ca07edfe6179be7f5",
+      "bytes": 72997
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-2.png",
+      "sha256": "8b0d6f900c5b91a608096caca548cb152a860508c4e346a5416fef3a2ee2c1f2",
+      "bytes": 78212
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-3.png",
+      "sha256": "f8e62d4ca8911c02360b31f56b6fc51bca096b7325e833fb6ccfa109771a261c",
+      "bytes": 74708
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-4.png",
+      "sha256": "6d4d1fa8e1a0ad49342966373aee01cbf659e6947be16c5887d4a93ab693ab46",
+      "bytes": 75629
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-5.png",
+      "sha256": "fd488efac231da55c847c52fdae5151fe9cfbed9273165748db16e7a2ad959a3",
+      "bytes": 73862
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-6.png",
+      "sha256": "1dcac415d0721788c6bf0302a240cb35384329985ff86592353541a818957ff3",
+      "bytes": 76982
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-7.png",
+      "sha256": "233682a96644e7d73955c91026bfd595afed567f64ddee7bcb96372bc231f1b6",
+      "bytes": 73766
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-8.png",
+      "sha256": "16f2e44d7933f4a24c932f900aa0950dbceff795ef30a6435f53d363b3c53951",
+      "bytes": 74666
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-9.png",
+      "sha256": "0b2ca5da88ddae767ec7530cb6abe372df1277b71ed6e7c0849927cc4dfe77ba",
+      "bytes": 75191
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-a.png",
+      "sha256": "41bf3f83403f20ed0d831fd948d541129712d9084f55a1f90e529fca62f18226",
+      "bytes": 72198
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-j.png",
+      "sha256": "7d8c320dc0fdc22079d2788c948b344598e6b0dde5a1228061d66cd3a32de5e8",
+      "bytes": 91509
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-k.png",
+      "sha256": "913b36f66d608557ee0208a0a02e548f227a820117a624285918fd560cb94471",
+      "bytes": 94140
+    },
+    {
+      "path": "assets/games/canasta/cards/diamonds-q.png",
+      "sha256": "95306f0e7cdf0077030ff6186a6d21631d7763a9d0a962e298429bef8ab52d8c",
+      "bytes": 88365
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-10.png",
+      "sha256": "07df8bdbd3f18f2e80b57c607a96c1663b17558cea1da9c4758c301a4e6562a8",
+      "bytes": 75144
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-2.png",
+      "sha256": "c6bd86c596107fcf93281f79286123af7f4482e4bd4d955733858b60b14ee138",
+      "bytes": 77165
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-3.png",
+      "sha256": "12823b9f452640deb0eab2549f3e9bb46d0c0dc941b32c0d236f364d41d1144f",
+      "bytes": 75130
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-4.png",
+      "sha256": "3034c419151c650f4c2bf90da5aa0fa8e99fd7618496c80ba035e4ddbb7f5f5a",
+      "bytes": 76623
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-5.png",
+      "sha256": "edaeac545fd5364fd534a0cf1114667285a903ce65a3d015dd8fee651cd0185e",
+      "bytes": 75777
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-6.png",
+      "sha256": "483ee21968d3955352501b05758471b89de5f68627ec24a0d78edadc040430fe",
+      "bytes": 76522
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-7.png",
+      "sha256": "62f33340da554a7246157521db14e3eb4c31d1c79081b0056a0be9e9347d0312",
+      "bytes": 75426
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-8.png",
+      "sha256": "db512639a5b2304f407c96d8378d6893d7717e013c878c6a1f84dd7dc4ae9f69",
+      "bytes": 79476
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-9.png",
+      "sha256": "8c3b320bf8119a4fdb77bdccef47ca8caede74b9312ca62d8c4e1363efa284a7",
+      "bytes": 77239
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-a.png",
+      "sha256": "fbc2fe5bd1eb257a81084dc913f4f13d71d1bb81877e1bdb132c4d41fca3c92a",
+      "bytes": 72854
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-j.png",
+      "sha256": "0533fea9d8acbc1e04e93ff989279eb93e6acc395245ec70175ab96aab7a01a9",
+      "bytes": 89551
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-k.png",
+      "sha256": "af8d68e3260af90df323bc4e7d8ec51cf1c6ef23ae6ff56d3246f70c85445964",
+      "bytes": 95860
+    },
+    {
+      "path": "assets/games/canasta/cards/hearts-q.png",
+      "sha256": "75b65c2fa5100188ffa9b7a97e49352aaa28894082c9339f896310e73534f05b",
+      "bytes": 87572
+    },
+    {
+      "path": "assets/games/canasta/cards/joker-botanical.png",
+      "sha256": "e6a4f7b1f7da2a9c4193a6b13b7919b701aa1daef5feb8bcb1ade5a2512fe05a",
+      "bytes": 98821
+    },
+    {
+      "path": "assets/games/canasta/cards/joker-jester.png",
+      "sha256": "1eec5f9749c3bb7d1fea619b990d394c72b855190c3095d41d58757590a6c46c",
+      "bytes": 103839
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-10.png",
+      "sha256": "1c0cbe87b260af6f43e3f8c6b20a8fc4bebde111785a1530d5d4d76f6d33e180",
+      "bytes": 72044
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-2.png",
+      "sha256": "c6b8779a11add3a19b7295edbb0ee6e791265a78c01d98032ecf39c3044898c4",
+      "bytes": 78550
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-3.png",
+      "sha256": "1c6c15a240410aaf52833cef25a5092595aedc90946864a4b30c86ca53ad40bf",
+      "bytes": 80485
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-4.png",
+      "sha256": "2c985321badc92e424b6d2ef01d51f68abcdd05824791cf15db8fde4b5b2beef",
+      "bytes": 78442
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-5.png",
+      "sha256": "c4b1bfceac8515924a4062f71632518992e871d7194a5f5ed8da56fe5531f329",
+      "bytes": 79460
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-6.png",
+      "sha256": "ab584c080fe539f838ca925f2b0c8ae515e5edbf15424219e835c71c87bd78bf",
+      "bytes": 81220
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-7.png",
+      "sha256": "93f263daea3cb9f9d7663f52c699abc20f15e13e17e91550f0d469292fc63b03",
+      "bytes": 78611
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-8.png",
+      "sha256": "c0d79c0dcca293cc44064fda293de6b730298d85d839cb3c50c5d247cc92f992",
+      "bytes": 81535
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-9.png",
+      "sha256": "e17934c59d003d590e2490a242d3c4eef2cd8e654b7042c06c7415b35b538703",
+      "bytes": 80250
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-a.png",
+      "sha256": "f6251ff84e87e53435f5beb295825eac028edaa65a853c58e085cc43789a089b",
+      "bytes": 70599
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-j.png",
+      "sha256": "37a3f6a798139f99bf7fc6440f168c47d543fcc52b96568264df3c076639d602",
+      "bytes": 135820
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-k.png",
+      "sha256": "132bcadb409646b80bbdaf9c9a639d0c34d78d1ff492922743c6e991c1c076b7",
+      "bytes": 97277
+    },
+    {
+      "path": "assets/games/canasta/cards/spades-q.png",
+      "sha256": "cc956815b3c5cc13d2e5ad378ca505ddd556486d74c99a64bff5a51ed3126611",
+      "bytes": 87199
+    },
+    {
+      "path": "assets/games/canasta/decorations/banner-botanical.png",
+      "sha256": "cd4d0b6df9e70940b0753fc967b92400c004ad1da1c33098def91aa78396e164",
+      "bytes": 56446
+    },
+    {
+      "path": "assets/games/canasta/decorations/border-botanical.png",
+      "sha256": "64e0882305d324fcc3a5b9857d45a07d3ef52e9deb7f27218edc998c0b484d6a",
+      "bytes": 196637
+    },
+    {
+      "path": "assets/games/canasta/decorations/corner-botanical.png",
+      "sha256": "fa42506219b48fff411dff5e4d34feaf7b46de7596a7d55ba596575b46de7e67",
+      "bytes": 8809
+    },
+    {
+      "path": "assets/games/canasta/decorations/corner-deco-left.png",
+      "sha256": "b2c215a63e591872f716897210d5abc1ad4d941f18edeee50daf3b59dcbf4359",
+      "bytes": 6531
+    },
+    {
+      "path": "assets/games/canasta/decorations/corner-deco-right.png",
+      "sha256": "b9c4ede1d858e0b2f70d5bf5dc335ea7b4ffe7333ff15745dce44281010f0103",
+      "bytes": 5969
+    },
+    {
+      "path": "assets/games/canasta/decorations/divider-botanical.png",
+      "sha256": "ce835cbfafdb05c15239644403320bdbe44d99cfbb8a95a509b4d06c725bdbf9",
+      "bytes": 33460
+    },
+    {
+      "path": "assets/games/canasta/decorations/divider-diamond-wide-alt.png",
+      "sha256": "56bf5fb492bb35cf9b7968accb8593d05d42d3b56bc7157fd00773ddcbd14c95",
+      "bytes": 11641
+    },
+    {
+      "path": "assets/games/canasta/decorations/divider-diamond-wide.png",
+      "sha256": "bf54e44ed11058cc57462790552d337d8e255f8e0f7af340e52423cbe6a534e7",
+      "bytes": 11751
+    },
+    {
+      "path": "assets/games/canasta/decorations/divider-diamond.png",
+      "sha256": "91ee43a3f729cc71d62682f1b26ab1f78a5c76841643cc44ced5003b84af2fbf",
+      "bytes": 8940
+    },
+    {
+      "path": "assets/games/canasta/decorations/divider-leaf.png",
+      "sha256": "9cb294bbe83a0ac8d001448b5dfba66549be46b16553b1766eda86e4b4e439ad",
+      "bytes": 20827
+    },
+    {
+      "path": "assets/games/canasta/decorations/divider-sunburst.png",
+      "sha256": "d7c7bb5cca613ce50c0f89786b166c7927ab3475eb35968b4e65b896708950b2",
+      "bytes": 15757
+    },
+    {
+      "path": "assets/games/canasta/decorations/fan-corner.png",
+      "sha256": "29806c3bb229b17ecb9f0f692e6adf83cde86de9f1e59ea8bd0ef6a7871f4140",
+      "bytes": 15820
+    },
+    {
+      "path": "assets/games/canasta/decorations/fan-left.png",
+      "sha256": "9e204f9942ef9ea22699c2fdf497f5962bee7c3d6722a05beca5b79c85790377",
+      "bytes": 18014
+    },
+    {
+      "path": "assets/games/canasta/decorations/fan-right.png",
+      "sha256": "885b4c8cad1d2dc0747f24de759e2fe478bc7c0a8a221d2163ea9014b72817fa",
+      "bytes": 17745
+    },
+    {
+      "path": "assets/games/canasta/decorations/ornament-sunburst.png",
+      "sha256": "08c2cd1d05e0220564079ae39c91cde07298cf2096c6b230fb340df19052bbb3",
+      "bytes": 19066
+    },
+    {
+      "path": "assets/games/canasta/decorations/sprig-left.png",
+      "sha256": "cfa15fa6584836b71a9c188e631ad054c4e1cc788a696969a5ed5a7b5b7be96c",
+      "bytes": 7495
+    },
+    {
+      "path": "assets/games/canasta/decorations/sprig-right.png",
+      "sha256": "591aab062b85d2db4cabc69779366e712d5ace2287290bc07dc653b25cf47310",
+      "bytes": 8418
+    },
+    {
+      "path": "assets/games/canasta/icons/add-player.png",
+      "sha256": "cec9d049b9fd58a6259a9c239cf4b3b0fca0c6a05353f4f9c9baf0229df95bb7",
+      "bytes": 6450
+    },
+    {
+      "path": "assets/games/canasta/icons/arrow-right.png",
+      "sha256": "378ad52d147885b999e28a71ddb3975356a3562e7429281e9dfa5f6742404cf2",
+      "bytes": 4630
+    },
+    {
+      "path": "assets/games/canasta/icons/calendar.png",
+      "sha256": "defbded45854c1204145e0a30afaa5dc426710e21a2ced2994347d618c5e3c79",
+      "bytes": 5931
+    },
+    {
+      "path": "assets/games/canasta/icons/cancel.png",
+      "sha256": "6a037b49f476c924488ff9b3ea48c4663c81f3b8f2a9c127ab0d50f93f479ec5",
+      "bytes": 5891
+    },
+    {
+      "path": "assets/games/canasta/icons/chat-round.png",
+      "sha256": "5ecbb399b166e0e556982e5d7193ed88667533ea2911893c138306471dc49213",
+      "bytes": 5159
+    },
+    {
+      "path": "assets/games/canasta/icons/chat-wide.png",
+      "sha256": "89ce9cf0b73af27c2fde12b07cd31d4180f6a00842385998c3806db30a05bc0e",
+      "bytes": 8302
+    },
+    {
+      "path": "assets/games/canasta/icons/close-round.png",
+      "sha256": "68f6a1c535e962afb4f24c3ba746cc1a2489cc63992a0bca36e284cf262993a2",
+      "bytes": 5252
+    },
+    {
+      "path": "assets/games/canasta/icons/confirm.png",
+      "sha256": "f31b62068468979948226caeecbc1e857bef721a37b07a4156c03cfadbf57ee1",
+      "bytes": 5676
+    },
+    {
+      "path": "assets/games/canasta/icons/crown.png",
+      "sha256": "cb38bb880432e86b3c7a3ff9066f054e2db7bf2824c24f7e4aca0f6d2f901582",
+      "bytes": 4798
+    },
+    {
+      "path": "assets/games/canasta/icons/fullscreen.png",
+      "sha256": "baf17b0a8a7ce6a9929b22ebf9459b25921830be446244c881f185678423ad50",
+      "bytes": 5935
+    },
+    {
+      "path": "assets/games/canasta/icons/group.png",
+      "sha256": "be76e0516777ac65e0178b6aeeae916834e8d7a463120fb9397eae73314944d0",
+      "bytes": 7092
+    },
+    {
+      "path": "assets/games/canasta/icons/help-round.png",
+      "sha256": "1429bc220ae4093373a0a97123bcafc5bc2a96db954229075029ea2bbb7ea15f",
+      "bytes": 5020
+    },
+    {
+      "path": "assets/games/canasta/icons/help.png",
+      "sha256": "7e1490e3a446fa8079a3e49aa735f19f01f2bbfa94c78a3695c467d7fcf393d2",
+      "bytes": 4726
+    },
+    {
+      "path": "assets/games/canasta/icons/info.png",
+      "sha256": "2e5be3ccbe8f7e65263f2a158c4fd0cee74ccb91de56dcef494415d63d727725",
+      "bytes": 4424
+    },
+    {
+      "path": "assets/games/canasta/icons/medallion-cannabis.png",
+      "sha256": "44185b836cc6f1e6100d21cf37b007288910168667f3bc75f6c7ba2efae66647",
+      "bytes": 16421
+    },
+    {
+      "path": "assets/games/canasta/icons/medallion-club.png",
+      "sha256": "f843c4b4388ddc2c8649705ede1eaf94ea8c1ebe526c8a98c30187308461620f",
+      "bytes": 11537
+    },
+    {
+      "path": "assets/games/canasta/icons/medallion-crown.png",
+      "sha256": "6c0ac93dfad67f363b0af4e8b03d51a10ecf1d19bcdc8a2012239eb727d3335b",
+      "bytes": 11183
+    },
+    {
+      "path": "assets/games/canasta/icons/medallion-diamond.png",
+      "sha256": "953d0b6dcfae92411505608ca9c520321d27775a5d967bb303d05904d54b3a62",
+      "bytes": 10910
+    },
+    {
+      "path": "assets/games/canasta/icons/medallion-heart.png",
+      "sha256": "b539ba4acddb935905a15499b1e9c9d8ab138186225b39d9ee381cbfdabfcefb",
+      "bytes": 10759
+    },
+    {
+      "path": "assets/games/canasta/icons/medallion-partner.png",
+      "sha256": "899f3fb184cc3731918c558089a6be904443b9be2cd6463c74ba1a20ac124440",
+      "bytes": 11741
+    },
+    {
+      "path": "assets/games/canasta/icons/medallion-spade.png",
+      "sha256": "1bc7b05f800580b705e192cf63dba087b22c46d3d31d3d79f4fc2e303e0ff0ab",
+      "bytes": 11333
+    },
+    {
+      "path": "assets/games/canasta/icons/menu-round.png",
+      "sha256": "ae269822420ae6146f119d05746ee59561db424df200bde37e29280316b2f0c9",
+      "bytes": 4906
+    },
+    {
+      "path": "assets/games/canasta/icons/next.png",
+      "sha256": "53c407e6a87c9ac7f1d9967f4422ab161b6170e9554f50e7a89daa495ac2c9c2",
+      "bytes": 5213
+    },
+    {
+      "path": "assets/games/canasta/icons/pause.png",
+      "sha256": "09ccffe7bc53d8deee7c270417b13432734fe5a1aacff8b8260b6c4086f71a20",
+      "bytes": 5516
+    },
+    {
+      "path": "assets/games/canasta/icons/previous.png",
+      "sha256": "90a81d67da30e8b491442e998d8882782712c72ba4b235f4e1ef463f3ec5fc7d",
+      "bytes": 5150
+    },
+    {
+      "path": "assets/games/canasta/icons/settings-round.png",
+      "sha256": "271788e6b867598ee0d59a222a7bcddf4359b03d8ac529aabf4dc73669ecea19",
+      "bytes": 5291
+    },
+    {
+      "path": "assets/games/canasta/icons/settings.png",
+      "sha256": "cd70f5c3bca8d958b8b0b92b1c1997b73ff09e53845740d00a87667e5543e6eb",
+      "bytes": 6166
+    },
+    {
+      "path": "assets/games/canasta/icons/sound-off.png",
+      "sha256": "959bdf0f69d338db131b42717b3294179944e32c652b0bc1dc57a469eeb2a882",
+      "bytes": 5917
+    },
+    {
+      "path": "assets/games/canasta/icons/sound-on.png",
+      "sha256": "0d8b1de595ff7a7323e24a4d73b6f39d651ea3b4116f52ba909abcdaa2b6f811",
+      "bytes": 5994
+    },
+    {
+      "path": "assets/games/canasta/icons/star.png",
+      "sha256": "b87fdd494ef72b10f13649389c8f462c3bb086be45eba8d1bb050c4b929d8e10",
+      "bytes": 4861
+    },
+    {
+      "path": "assets/games/canasta/icons/statistics-round.png",
+      "sha256": "17bdc831adcce013d83fe672e01d11269b9f1f7112836565d9c5509ca015f553",
+      "bytes": 5065
+    },
+    {
+      "path": "assets/games/canasta/icons/statistics.png",
+      "sha256": "07af16dcdf79a83b1a2e8d37c8926c068cb2a8adf9bf9323b8ad4ac1fe3d6413",
+      "bytes": 5327
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-black-three.png",
+      "sha256": "10dd7f6bca21b06f7615ed8b29ae3d76f87206fc413023539cfac83248a9bc3a",
+      "bytes": 5806
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-cannabis.png",
+      "sha256": "de52f3659ab679837b5bbc94ea4fbf29b37970459d5f5338192cc13b5e3ce6c3",
+      "bytes": 7194
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-cards.png",
+      "sha256": "ade0127f175b797c3f931af4b7a156918acd9ad1490055b8dfadf893470a501f",
+      "bytes": 8484
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-chat.png",
+      "sha256": "fcb23c12cb6a16fab06c43b01a10b1dc7df2adaaa54f2c726e42ad71eb9f8927",
+      "bytes": 5998
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-club.png",
+      "sha256": "c346c79dc13b6196b4228c6e6abe36040aee4f59253d1bb4fab28383492b7799",
+      "bytes": 6623
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-diamond.png",
+      "sha256": "5a983dec353f135cb9932b33f5de3f88aae5e4f3d16c863747b55a438fd991ab",
+      "bytes": 6542
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-fan.png",
+      "sha256": "c5a95e59d674a8a6ceadc2f2bacfb07577954c80d3048c2d6df9ed67f67ca18e",
+      "bytes": 8631
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-heart.png",
+      "sha256": "7f2ab375d04473a28ffba7484c04d3cb482bcca91cf159358a738a874569e3f5",
+      "bytes": 6553
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-partner.png",
+      "sha256": "2d5ba7bf32519a5b7eb143ab8431ad6198a9e72cf4a8c35f5eac37ca9e10d935",
+      "bytes": 7381
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-player.png",
+      "sha256": "21508661029c6c1dd6dc253d3d7d23467156f0033fa1578ee7eb7ab28239e131",
+      "bytes": 7153
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-red-three.png",
+      "sha256": "60b37a263202fa7ae1d543f573e08ee9eab801e892a534a218ffd9cddcd07d00",
+      "bytes": 5451
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-refresh.png",
+      "sha256": "476b0f2efc2b84e6ef3f631a6e40e30bed24fd6cc601c5168a87fbf48332025c",
+      "bytes": 6884
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-spade.png",
+      "sha256": "cd07fdb5077fc8a70b60499b1dab03756d176c949f4158ac96d9433bb6ebd1ef",
+      "bytes": 6545
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-stock.png",
+      "sha256": "2e82cc83a9096d369e24d849d115d679c9311ced2cba784dd0da4a0c652bc712",
+      "bytes": 8579
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-two.png",
+      "sha256": "fb0dc6860f60f57a0a0b33c63de9a785b591739c3eab14c30fb2d842447e244c",
+      "bytes": 5675
+    },
+    {
+      "path": "assets/games/canasta/icons/tile-wild.png",
+      "sha256": "3e4f112212ac5087cbc1f516bdd926364ca5334382f468df5cb8d688b284dd0c",
+      "bytes": 6302
+    },
+    {
+      "path": "assets/games/canasta/icons/trophy.png",
+      "sha256": "7bad4b5058fd821bf89cb23c24313eb83179198e8e35e36efab5ad4d721a3b1f",
+      "bytes": 4885
+    },
+    {
+      "path": "assets/games/canasta/panels/dialog-ivory.png",
+      "sha256": "8c0a010eff930e44c48a12ce0b0169b4f8289426dcdf5096246d4f06b9797af7",
+      "bytes": 95269
+    },
+    {
+      "path": "assets/games/canasta/panels/panel-felt.png",
+      "sha256": "07d421335a6d41038fdf91ea630cde979a591304bda1c77008fb3f99bf22f289",
+      "bytes": 139163
+    },
+    {
+      "path": "assets/games/canasta/panels/target-5000.png",
+      "sha256": "a408d3bef6445e55e171ef9d0e90183477842a42c9819bbb79d9bf7b8f0c1a41",
+      "bytes": 18841
+    },
+    {
+      "path": "assets/games/canasta/tokens/points-10.png",
+      "sha256": "c6c2ed1d0b6edab6df24599c5f5e1345990abecb115ac623c5e09f13415877b4",
+      "bytes": 13235
+    },
+    {
+      "path": "assets/games/canasta/tokens/points-100.png",
+      "sha256": "a0ea5f87a4635d2e72f2d662f72bbdab5fff762a64bf9724b4237d82aa393852",
+      "bytes": 13366
+    },
+    {
+      "path": "assets/games/canasta/tokens/points-20.png",
+      "sha256": "a6bea8893be0f44bfa213fcfdd328ce0c654af5ae93a936f8d676f35f13c58b0",
+      "bytes": 13110
+    },
+    {
+      "path": "assets/games/canasta/tokens/points-5.png",
+      "sha256": "09e5586c27baeae7800790aa0db2a65b55fcc74b1d6742b628073723dab4b8a8",
+      "bytes": 13678
+    },
+    {
+      "path": "assets/games/canasta/tokens/points-50.png",
+      "sha256": "75f0beaf49de3fd1f042993c88e2a5f1998ce2bdf766778cb008d9d5e34998ba",
+      "bytes": 13528
+    },
+    {
+      "path": "assets/games/canasta/tokens/points-500.png",
+      "sha256": "0e881badf329fb0b7721269fd90f1466e5df7decfef29afdbe08251e800eebce",
+      "bytes": 13912
+    },
+    {
+      "path": "core/canasta-accessibility.js",
+      "sha256": "ed7cf38e3062b9ef44afea2a02f24b42c5389a95581541db2eeff79a77363b5b",
+      "bytes": 3515
+    },
+    {
+      "path": "core/canasta-ai-authority.js",
+      "sha256": "666ebf2ae7174ab0496bc3adb2168dc5979bb30ac0531142fefd44b22f125472",
+      "bytes": 3560
+    },
+    {
+      "path": "core/canasta-ai.js",
+      "sha256": "60a2badc586b3efe6d5274b6acd7de4b34835a0c0506e528504ad7196dd66cfc",
+      "bytes": 12224
+    },
+    {
+      "path": "core/canasta-engine.js",
+      "sha256": "1e2d71d7425a6a93a4c8756512d252a3d3416c45cb76586dc158d3e4b7dbd311",
+      "bytes": 19012
+    },
+    {
+      "path": "core/canasta-local.js",
+      "sha256": "8b41f85164f44eaf904cb3900cba01984df468f0dfed83da3ac491fadbec9e1d",
+      "bytes": 10597
+    },
+    {
+      "path": "core/canasta-online.css",
+      "sha256": "94d7617de0c3c56ad66ce3f55c0829000af7329d6bbc78f57ab122e19eb7ba8c",
+      "bytes": 1636
+    },
+    {
+      "path": "core/canasta-online.html",
+      "sha256": "e008d66f4d489065cce527676a65797e44a834f5fce8ee2aabafc6e64cb0c504",
+      "bytes": 704
+    },
+    {
+      "path": "core/canasta-online.js",
+      "sha256": "8a2ab9ca57e3f0fbf01e10bdf82f2d9a6dd397ab4c2b58ccea3477d40f2777eb",
+      "bytes": 21438
+    },
+    {
+      "path": "core/canasta-release.js",
+      "sha256": "30bdb2f9e56f4200af65893a67097d80d96b6bc2585db7d2f0fee337d232ce6d",
+      "bytes": 1260
+    },
+    {
+      "path": "core/canasta-rules.js",
+      "sha256": "72a5a3b071e581839729c9f9e74c17ede531ad45d01649c5fed1d5189a34403a",
+      "bytes": 8563
+    },
+    {
+      "path": "core/canasta-table.css",
+      "sha256": "b4ff252ee0015ab312f7d23b72c328dd6f1df2e8a88e0a97efd8b7c948b89336",
+      "bytes": 13642
+    },
+    {
+      "path": "core/canasta-table.html",
+      "sha256": "5fdf3204931574d26b21923dbcd1be75617fcb3782e0c0c563f274b483cebb7f",
+      "bytes": 4729
+    },
+    {
+      "path": "core/canasta-table.js",
+      "sha256": "13c4ca57698d5391efadb8039dae39b1fb3f6d0cc5396cb2e9749e4165f85f54",
+      "bytes": 28301
+    },
+    {
+      "path": "core/classics-ui.js",
+      "sha256": "1467448e0d9a7c025f8056fc564b15295775183da1ae1905d694b413664b6370",
+      "bytes": 15033
+    },
+    {
+      "path": "core/classics.js",
+      "sha256": "c5e3e87b91fdc46382e85e0367104be23438c8759774dff8a90e74485afc6488",
+      "bytes": 5919
+    },
+    {
+      "path": "core/games-ui.js",
+      "sha256": "d46aa9450e5b9bb98d93c0f7c4b0dad019b078ed681c12fca4e97f48b6e9d0b1",
+      "bytes": 22673
+    },
+    {
+      "path": "games/canasta/online/index.html",
+      "sha256": "e008d66f4d489065cce527676a65797e44a834f5fce8ee2aabafc6e64cb0c504",
+      "bytes": 704
+    },
+    {
+      "path": "games/canasta/play/index.html",
+      "sha256": "5fdf3204931574d26b21923dbcd1be75617fcb3782e0c0c563f274b483cebb7f",
+      "bytes": 4729
+    },
+    {
+      "path": "games/canasta/rules-print.html",
+      "sha256": "1a12568a5378e0974b216053762255d5dfe6caef0e46d99db0228a191e440ce7",
+      "bytes": 4641
+    },
+    {
+      "path": "runtime-config.json",
+      "sha256": "0c909da0fd52ce5762b07892cb8c0fb42a1cc347c13ab26be1c3c7d3d3d17b15",
+      "bytes": 1996
+    }
+  ],
+  "productionMultiplayer": false
+}

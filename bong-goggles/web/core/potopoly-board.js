@@ -60,16 +60,37 @@ export function propertySlot(space){
  if(space<30)return {x,y:161,vertical:false};
  return {x:inner,y,vertical:true};
 }
+// Large upright building marker, anchored to its owned property on the inner edge.
+// Three grow-room levels are represented by one actual artwork plus its count.
+// Level four is the canonical Cannabis Complex, not a fourth grow room.
+export const IMPROVEMENT_WIDTH=88,IMPROVEMENT_HEIGHT=88,IMPROVEMENT_BADGE=40;
+export function improvementSlot(space){
+ const p=propertySlot(space),depth=65;
+ let x=p.x,y=p.y;
+ if(space<10)y-=depth;
+ else if(space<20)x+=depth;
+ else if(space<30)y+=depth;
+ else x-=depth;
+ // At the Harvest corner keep adjacent, perpendicular markers separated.
+ if(space===21)y=181;
+ if(space===19)y=276;
+ return {x,y};
+}
+export function improvementView(p){
+ if(p.owner<0||p.mortgaged||p.kind!=='property'||p.level<1)return null;
+ const complex=p.level===RULES.maxDevelopment;
+ return {space:p.space,owner:p.owner,level:p.level,kind:complex?'complex':'grow',count:complex?null:p.level,badge:complex?'C':String(p.level),...improvementSlot(p.space),width:IMPROVEMENT_WIDTH,height:IMPROVEMENT_HEIGHT};
+}
 export function boardView(snapshot,choices){
  const s=restoreGame(snapshot);
  if(!Array.isArray(choices)||choices.length!==s.players.length||new Set(choices.map(x=>x.token)).size!==choices.length||choices.some(x=>!Number.isInteger(x.token)||!PT_TOKENS[x.token]))throw Error('TOKEN_CHOICES');
  const occupants=new Map();for(const [i,p] of s.players.entries())if(!p.bankrupt){if(!occupants.has(p.position))occupants.set(p.position,[]);occupants.get(p.position).push(i);}
  return {matchId:s.matchId,seq:s.seq,players:s.players.map((p,i)=>({seat:i,name:String(choices[i].name||'Player '+(i+1)).slice(0,24),token:choices[i].token,color:COLORS[i],space:p.position,locked:p.locked,bankrupt:p.bankrupt,...tokenSlot(p.position,i,p.bankrupt?[i]:occupants.get(p.position))})),properties:BOARD.filter(b=>b.id).map(b=>({space:b.index,name:b.name,price:b.price,kind:b.kind,...s.assets[b.index],...propertySlot(b.index)}))};
 }
-const load=(win,src)=>new Promise((resolve,reject)=>{const i=new win.Image();i.onload=()=>{try{resolve(boundedTexture(win,i));}catch(e){reject(e);}};i.onerror=()=>reject(Error('BOARD_ART '+src));i.src=src;});
+const load=(win,src,max=128)=>new Promise((resolve,reject)=>{const i=new win.Image();i.onload=()=>{try{resolve(boundedTexture(win,i,max));}catch(e){reject(e);}};i.onerror=()=>reject(Error('BOARD_ART '+src));i.src=src;});
 export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,status,window:win,motion,low=false}){
  const ctx=setCanvasResolution(canvas,SIZE,SIZE,low);if(!ctx)throw Error('BOARD_CANVAS');
- const [tokens,grow,complex]=await Promise.all([Promise.all(PT_TOKENS.map(src=>load(win,src))),load(win,potopolyAsset('buildings/grow-room.png')),load(win,potopolyAsset('buildings/cannabis-complex.png'))]);
+ const [tokens,grow,complex]=await Promise.all([Promise.all(PT_TOKENS.map(src=>load(win,src))),load(win,potopolyAsset('buildings/grow-room.png'),256),load(win,potopolyAsset('buildings/cannabis-complex.png'),256)]);
  canvas.dataset.texturePixels=String([...tokens,grow,complex].reduce((n,i)=>n+i.width*i.height,0));
  let state,choices,view,frame=0,playing=false,trace=[],lastTime=0,move;
  const label=(text,x,y,color='#fff',size=13)=>{ctx.font='bold '+size+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='#10150d';ctx.strokeText(text,x,y);ctx.fillStyle=color;ctx.fillText(text,x,y);};
@@ -80,8 +101,7 @@ export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,st
    ctx.fillStyle='#172117';ctx.fillRect(-34,-10,68,20);ctx.strokeStyle=COLORS[p.owner];ctx.lineWidth=3;ctx.strokeRect(-34,-10,68,20);
    label('P'+(p.owner+1),-23,0,COLORS[p.owner],12);
    if(p.mortgaged)label('M',6,0,'#ffcc99',14);
-   else if(p.level===4)ctx.drawImage(complex,-4,-9,22,18);
-   else for(let n=0;n<p.level;n++)ctx.drawImage(grow,-10+n*14,-9,14,18);
+   else if(p.level>0)label(p.level===RULES.maxDevelopment?'C':String(p.level),9,0,'#fff5d5',16);
    ctx.restore();
   }
   const active=override?.seat??state.turn;
@@ -91,11 +111,27 @@ export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,st
    label('P'+(p.seat+1),pos.x,pos.y+TOKEN_SIZE/2-4,p.color,19);
    if(pos.locked){ctx.fillStyle='#161b15';ctx.fillRect(pos.x+24,pos.y-45,22,22);label('L',pos.x+35,pos.y-34,'#fff',16);}
   }
+  // Draw improvements after tokens so a crowded tile cannot hide its count.
+  // Each owner strip is connected to the corresponding upright building.
+  for(const p of view.properties){const m=improvementView(p);if(!m)continue;
+   const isComplex=m.kind==='complex',img=isComplex?complex:grow;
+   ctx.save();ctx.strokeStyle=COLORS[m.owner];ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(m.x,m.y);ctx.stroke();
+   ctx.translate(m.x,m.y);
+   ctx.fillStyle=isComplex?'#4a3216':'#142b20';ctx.fillRect(-44,-44,88,88);
+   ctx.strokeStyle=isComplex?'#ffdc76':COLORS[m.owner];ctx.lineWidth=5;ctx.strokeRect(-44,-44,88,88);
+   if(isComplex){ctx.strokeStyle=COLORS[m.owner];ctx.lineWidth=3;ctx.strokeRect(-38,-38,76,76);}
+   const scale=Math.min(84/img.width,68/img.height),w=img.width*scale,h=img.height*scale;
+   ctx.drawImage(img,-w/2,-h/2-6,w,h);
+   const bx=24,by=24;
+   ctx.beginPath();ctx.arc(bx,by,IMPROVEMENT_BADGE/2,0,Math.PI*2);ctx.fillStyle=isComplex?'#ffdc76':'#f4f6db';ctx.fill();ctx.strokeStyle='#142019';ctx.lineWidth=3;ctx.stroke();
+   ctx.fillStyle='#142019';ctx.font='bold 31px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(m.badge,bx,by+1);
+   ctx.restore();
+  }
  }
  function details(){
   seatList.replaceChildren(...view.players.map(p=>{const e=seatList.ownerDocument.createElement('li');e.dataset.seat=String(p.seat);e.dataset.space=String(p.space);e.textContent='P'+(p.seat+1)+' · '+p.name+' · '+(p.bankrupt?'Bankrupt':BOARD[p.space].name+(p.locked?' (in Lockup)':p.space===RULES.lockup?' (visiting)':''));return e;}));
   const p=view.properties.find(p=>p.space===Number(propertySelect.value));if(p){propertyInfo.textContent=p.name+' · $'+p.price+' · '+(p.owner<0?'Unowned':'P'+(p.owner+1)+' '+view.players[p.owner].name)+(p.mortgaged?' · Mortgaged':p.level===4?' · Cannabis Complex':p.level?' · '+p.level+' Grow Room'+(p.level===1?'':'s'):'');}
-  canvas.dataset.tokenSize=String(TOKEN_SIZE);canvas.dataset.tokenLayout=JSON.stringify(view.players.filter(p=>!p.bankrupt).map(({seat,token,x,y,space})=>({seat,token,x,y,space,size:TOKEN_SIZE})));canvas.dataset.positions=view.players.map(p=>p.space).join(',');canvas.dataset.locked=view.players.map(p=>Number(p.locked)).join(',');canvas.dataset.properties=JSON.stringify(view.properties.filter(p=>p.owner>=0).map(({space,owner,level,mortgaged})=>({space,owner,level,mortgaged})));
+  canvas.dataset.tokenSize=String(TOKEN_SIZE);canvas.dataset.tokenLayout=JSON.stringify(view.players.filter(p=>!p.bankrupt).map(({seat,token,x,y,space})=>({seat,token,x,y,space,size:TOKEN_SIZE})));canvas.dataset.positions=view.players.map(p=>p.space).join(',');canvas.dataset.locked=view.players.map(p=>Number(p.locked)).join(',');canvas.dataset.properties=JSON.stringify(view.properties.filter(p=>p.owner>=0).map(({space,owner,level,mortgaged})=>({space,owner,level,mortgaged})));canvas.dataset.improvements=JSON.stringify(view.properties.map(improvementView).filter(Boolean));
  }
  for(const b of BOARD.filter(b=>b.id)){const o=propertySelect.ownerDocument.createElement('option');o.value=String(b.index);o.textContent=b.name;propertySelect.append(o);}
  propertySelect.addEventListener('change',()=>{if(view)details();});

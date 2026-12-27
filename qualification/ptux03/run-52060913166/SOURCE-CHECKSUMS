@@ -1,0 +1,9 @@
+a09c156d2372ca73c195f396fe87f7e5b3c446f8e075289b249338886b1a4cee  .github/workflows/bong-goggles-web.yml
+185c186d8804adfbe68a64660e46cdeb812b6a2ed63f798e6406e091804d3ec3  .github/workflows/pt-ux03-tabletop.yml
+9929c31a15e3b2dae3732a52ac8f5543aa4f0cf693854ea3761d092be9f4fc14  bong-goggles/web/core/potopoly-board.js
+a1c7a813eb61a6d512c0d20124ab21e658d6ce8807cca1835490b528412dbd30  bong-goggles/web/core/potopoly-dice.js
+a94dfefbfd5867f50e6c65f2bc74c03fd9d1439102283f9f0f3de6fbf3b3b692  bong-goggles/web/core/potopoly-local-ui.js
+9a18aa8d5ed67e9781232d47f7437f26b97bfb1905414e5fcc89836b74b1f9d2  bong-goggles/web/core/potopoly-table.css
+94c4b9011c90db64ef707027a0fc07fe752928f2262c154a95a2b0754d3c51cd  bong-goggles/web/test/potopoly-ptux03-live.mjs
+77f0ff99f208144e91d6fc308951ede98a9c69945e4f0f9b986a056eca91e599  bong-goggles/web/test/potopoly-ptux03.test.js
+2160693a695310461aa8fe6118df5cc8b1e07752c6a0f65e1153a170e95584de  docs/games/PT-UX03-TABLETOP.md

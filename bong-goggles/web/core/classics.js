@@ -16,7 +16,7 @@ export const CLASSIC_COLLECTIONS=Object.freeze([
   item('go','Go','2','playable','Traditional 19×19 Japanese Go; wallet-free computer play, authenticated online play when enabled.'),
   item('mahjong','Four-Player Mahjong','4','playable','Three computer opponents (Easy, Medium, Hard) or four human seats; no wallet or account required.'),
   item('spades','Spades','4','playable','Play against three computer opponents (Easy, Medium, Hard). Wallet-free local matches are automatically saved.'),
-  item('canasta','Canasta','2–4'),
+  item('canasta','Canasta','2–4','local','Classic Canasta for two, three or four local seats; computer opponents, saved matches, no account or wallet.'),
   item('rummy','Rummy','2–4'),
   item('baccarat','Baccarat','2–8','planned','Traditional baccarat card comparison; zero-wager play.'),
   item('parcheesi','Parcheesi','2–4','planned','Race pawns around the board and return them home.'),

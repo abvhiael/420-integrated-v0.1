@@ -1126,17 +1126,328 @@
     {
       "id": "GROW-R12",
       "title": "420Notifications and durable event delivery",
-      "status": "PROPOSED"
+      "status": "CLOSED",
+      "qualification_status": "PASS",
+      "qualified_sha": "d9b207b84cdb870a2dd219bb377b70aa27bda228",
+      "qualification_run": 52064227095,
+      "qualification": {
+        "receipt_idempotency": "PASS",
+        "historical_authority_regression": "PASS",
+        "grow_unit": "PASS",
+        "format": "PASS",
+        "runtime_route": "PASS",
+        "dependency_inventory": "PASS",
+        "go_vet_build": "PASS",
+        "postgresql_migration_rollback_replay": "PASS",
+        "restricted_roles": "PASS",
+        "durable_delivery_scenarios_passed": 5,
+        "external_provider_receipts": "PASS_AUTHENTICATED_TLS_FIXTURE",
+        "successful_application_suites_repeated": 0
+      },
+      "evidence": {
+        "archives": [
+          {
+            "source": "6bce613d2b937fad0aabd282e738ba064256659f",
+            "run": 52049765072,
+            "archive": "fa6044ed38ec1af2831d580ee36190d0c2727808",
+            "entries": 9,
+            "disposition": "Owner receipt and idempotency package passed; historical spy interface and format failed."
+          },
+          {
+            "source": "6b39688a36cd3e5d187a25d9cd214c0c71d4b52a",
+            "run": 52060501961,
+            "archive": "ef31e0231ce8caa6e7399c3312e3b5f0c9d048a1",
+            "entries": 10,
+            "disposition": "Grow regression and formatting passed; Notifications runtime checkout dependency missing."
+          },
+          {
+            "source": "d9b207b84cdb870a2dd219bb377b70aa27bda228",
+            "run": 52064227095,
+            "archive": "4ca6c28b1ff586d34097ce5a770434ccd34838ed",
+            "entries": 19,
+            "disposition": "Complete transitive dependency inventory, runtime route, vet/build, PostgreSQL upgrade/rollback/replay, restricted roles and five durable delivery scenarios passed."
+          }
+        ],
+        "manifest_entries_expected": 38,
+        "manifest_entries_verified": 39,
+        "independent_verification": "PASS",
+        "qualification_manifest_entries_verified": 38,
+        "pr_manifest_entries_verified": 1,
+        "total_manifest_entries_verified": 39,
+        "pr_scope_receipts_verified": 10,
+        "pr_archive_commit": "d7acf18d00dae74aa6a40aa0f4904f291aab2141",
+        "pr_archive_path": "qualification/3cbf36bd9604bac372027708d10a374d6e1db8ed/grow-r12-pr-closeout",
+        "pr_receipts_sha256": "d09d9fd2cecc1910f47e29d0948d9e418dd492134e197ef6bbbde1830ab2468b"
+      },
+      "integration": "MERGED_AND_CLOSED",
+      "external_features": "DEFERRED_FAIL_CLOSED",
+      "release": "NO_GO",
+      "live_acceptance": "NOT_PROVISIONED_OR_VERIFIED_R16_AND_PROVIDER_ACTIVATION_REQUIRED",
+      "closed_on": "2026-12-27",
+      "pull_request": 1855,
+      "merge_sha": "db075b90341186ce7d1a96211f52b430a9edcd99",
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-27",
+        "pull_request": 1855,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1855",
+        "merge_sha": "db075b90341186ce7d1a96211f52b430a9edcd99",
+        "merged_at": "2026-12-27T17:03:40Z",
+        "exact_pr_head": "3cbf36bd9604bac372027708d10a374d6e1db8ed",
+        "qualification_base": "f0d4420c3e1f09e7d5959e4ae540fa5dd53e2454",
+        "integration_base": "92242e9a22cade997bc52f8757ac6be33444beb8",
+        "qualified_source": "d9b207b84cdb870a2dd219bb377b70aa27bda228",
+        "qualification_run": 52064227095,
+        "merge_pr_path_inventory_matches_exactly": true,
+        "concurrent_reconciliation": {
+          "paths": 158,
+          "overlapping_pr_paths": 0,
+          "concurrent_paths_preserved": 158
+        },
+        "ci": {
+          "exact_pr_changed_paths": 39,
+          "scope_jobs_passed": 10,
+          "existing_jobs_skipped": 143,
+          "successful_application_suites_repeated": 0,
+          "manual_dispatches": 0,
+          "pr_runs": [
+            52072965875,
+            52072966069,
+            52072965896,
+            52072965891,
+            52072966001,
+            52072965945,
+            52072965985,
+            52072966930,
+            52072966108,
+            52072965979
+          ]
+        },
+        "merge_requirements": {
+          "mergeable": true,
+          "combined_status_contexts": 0,
+          "all_applicable_actions_scope_runs_passed": true,
+          "github_merge_succeeded": true
+        },
+        "evidence": {
+          "qualification_manifest_entries_verified": 38,
+          "pr_manifest_entries_verified": 1,
+          "total_manifest_entries_verified": 39,
+          "pr_scope_receipts_verified": 10,
+          "pr_archive_commit": "d7acf18d00dae74aa6a40aa0f4904f291aab2141",
+          "pr_archive_path": "qualification/3cbf36bd9604bac372027708d10a374d6e1db8ed/grow-r12-pr-closeout",
+          "pr_receipts_sha256": "d09d9fd2cecc1910f47e29d0948d9e418dd492134e197ef6bbbde1830ab2468b"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R13",
       "title": "Ecosystem-wide interaction and privacy qualification",
-      "status": "PROPOSED"
+      "status": "CLOSED",
+      "qualification_status": "PASS",
+      "qualified_sha": "404929b53edeac41d880d70d39c292255b4c4dc1",
+      "qualification_run": 52145949209,
+      "qualification": {
+        "functional_results_passed": 31,
+        "functional_failures": 0,
+        "private_runtime_vet_build": "PASS_RETAINED",
+        "ecosystem_interactions": 14,
+        "ast_public_privacy": "PASS_RETAINED",
+        "format": "PASS",
+        "successful_application_suites_repeated": 0
+      },
+      "evidence": {
+        "archives": [
+          {
+            "source": "86972416ed551a0744de4abde623d32a5088fb20",
+            "run": 52143653317,
+            "archive": "0b0162d093246b2b624c43a893ced7e72e0bd313",
+            "entries": 14,
+            "disposition": "All functional, security, vet/build and matrix qualification passed; single formatting alignment defect."
+          },
+          {
+            "source": "404929b53edeac41d880d70d39c292255b4c4dc1",
+            "run": 52145949209,
+            "archive": "73428f2d81d8d6dc400419a8152f852f3c06ed4a",
+            "entries": 8,
+            "disposition": "Formatting-only correction passed; retained all successful functional evidence."
+          }
+        ],
+        "manifest_entries_expected": 22,
+        "manifest_entries_verified": 23,
+        "independent_verification": "PASS",
+        "qualification_manifest_entries_verified": 22,
+        "pr_manifest_entries_verified": 1,
+        "total_manifest_entries_verified": 23,
+        "pr_scope_receipts_verified": 8,
+        "pr_archive_commit": "699690452ac2af11b7704882e950a24413ee4232",
+        "pr_archive_path": "qualification/ca36c8c07c19fc1f4f0bc146bb6980ab83f7b39b/grow-r13-pr-closeout",
+        "pr_receipts_sha256": "3f5de9a2adadbdcb79f4e9db3780d34bdb14f78227eacaf6f5c99a89f9d30d07"
+      },
+      "integration": "MERGED_AND_CLOSED",
+      "external_features": "DEFERRED_FAIL_CLOSED",
+      "release": "NO_GO",
+      "closed_on": "2026-12-27",
+      "pull_request": 1858,
+      "merge_sha": "951997c260c553e1e09c34e45a0ab5fd0f918554",
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-27",
+        "pull_request": 1858,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1858",
+        "merge_sha": "951997c260c553e1e09c34e45a0ab5fd0f918554",
+        "merged_at": "2026-12-27T18:07:25Z",
+        "exact_pr_head": "ca36c8c07c19fc1f4f0bc146bb6980ab83f7b39b",
+        "qualification_base": "7f1733b30f968098cba011a0940b5c688fe1f464",
+        "integration_base": "e9384a48fa6d6266ade10fb12eabfbc0444d7bd9",
+        "actual_merge_base_tip": "c9766b62bc095a334765471436ab32d26879db88",
+        "qualified_source": "404929b53edeac41d880d70d39c292255b4c4dc1",
+        "qualification_run": 52145949209,
+        "merge_pr_path_inventory_matches_exactly": true,
+        "concurrent_reconciliation": {
+          "paths_at_pr": 136,
+          "additional_disjoint_paths": 1,
+          "overlapping_pr_paths": 0,
+          "concurrent_paths_preserved": 137
+        },
+        "ci": {
+          "exact_pr_changed_paths": 22,
+          "scope_jobs_passed": 8,
+          "existing_jobs_skipped": 139,
+          "successful_application_suites_repeated": 0,
+          "pr_runs": [
+            52146412879,
+            52146412678,
+            52146412830,
+            52146412670,
+            52146412858,
+            52146412899,
+            52146412839,
+            52146412686
+          ]
+        },
+        "merge_requirements": {
+          "mergeable": true,
+          "all_applicable_actions_scope_runs_passed": true,
+          "github_merge_succeeded": true
+        },
+        "evidence": {
+          "qualification_manifest_entries_verified": 22,
+          "pr_manifest_entries_verified": 1,
+          "total_manifest_entries_verified": 23,
+          "pr_scope_receipts_verified": 8,
+          "pr_archive_commit": "699690452ac2af11b7704882e950a24413ee4232",
+          "pr_archive_path": "qualification/ca36c8c07c19fc1f4f0bc146bb6980ab83f7b39b/grow-r13-pr-closeout",
+          "pr_receipts_sha256": "3f5de9a2adadbdcb79f4e9db3780d34bdb14f78227eacaf6f5c99a89f9d30d07"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R14",
       "title": "Security hardening and supply-chain qualification",
-      "status": "PROPOSED"
+      "status": "CLOSED",
+      "qualification_status": "PASS",
+      "qualified_sha": "1b652762a823ab21cadee5c5125a03ec7044b9f9",
+      "qualification_run": 52155210278,
+      "qualification": {
+        "functional_results_passed": 56,
+        "functional_failures": 0,
+        "format": "PASS",
+        "static_analysis": "PASS_RETAINED",
+        "postgres_injection": "PASS_RETAINED",
+        "csv_export": "PASS_RETAINED",
+        "go_vulnerabilities_detected": 0,
+        "npm_vulnerabilities_detected": 0,
+        "secret_leaks_detected": 0,
+        "reproducible_artifacts": 14,
+        "sbom_components": 17,
+        "successful_application_suites_repeated": 0
+      },
+      "evidence": {
+        "archives": [
+          {
+            "source": "e918b2a1931c8353ec26494be1f209b96c8e8068",
+            "run": 52153309966,
+            "archive": "65c5f808b3c894c0ac7671725bad74f396c7e23f",
+            "entries": 38,
+            "disposition": "All substantive security and supply-chain qualification passed; one test alignment defect."
+          },
+          {
+            "source": "1b652762a823ab21cadee5c5125a03ec7044b9f9",
+            "run": 52155210278,
+            "archive": "d705f925055e21e34e4e7d2f466e9ff9ce1c7f7d",
+            "entries": 8,
+            "disposition": "Formatting-only qualification passed."
+          }
+        ],
+        "manifest_entries_expected": 46,
+        "manifest_entries_verified": 47,
+        "independent_verification": "PASS",
+        "qualification_manifest_entries_verified": 46,
+        "pr_manifest_entries_verified": 1,
+        "total_manifest_entries_verified": 47,
+        "pr_scope_receipts_verified": 8,
+        "pr_archive_commit": "e65ee9f8b560259a00ed7733b39fdc502dcb785c",
+        "pr_archive_path": "qualification/4d4df4427b644113bbc252e2cf5af479df450ec0/grow-r14-pr-closeout",
+        "pr_receipts_sha256": "adda31cbf457c9d8d292186b5d1b6e31350182f758ca1afa2e9860245ee44d31"
+      },
+      "integration": "MERGED_AND_CLOSED",
+      "external_features": "DEFERRED_FAIL_CLOSED",
+      "release": "NO_GO",
+      "closed_on": "2026-12-27",
+      "pull_request": 1860,
+      "merge_sha": "387bb7fdf2d78380dc1a08c331df581d2638bdf6",
+      "closeout": {
+        "status": "CLOSED",
+        "closed_on": "2026-12-27",
+        "pull_request": 1860,
+        "pr_url": "https://github.com/abvhiael/420-integrated-v0.1/pull/1860",
+        "merge_sha": "387bb7fdf2d78380dc1a08c331df581d2638bdf6",
+        "merged_at": "2026-12-27T19:12:25Z",
+        "exact_pr_head": "4d4df4427b644113bbc252e2cf5af479df450ec0",
+        "qualification_base": "c8c97df5186a29b7fb81ee182ad9d977a36a130f",
+        "integration_base": "c8c97df5186a29b7fb81ee182ad9d977a36a130f",
+        "qualified_source": "1b652762a823ab21cadee5c5125a03ec7044b9f9",
+        "qualification_run": 52155210278,
+        "merge_pr_path_inventory_matches_exactly": true,
+        "concurrent_reconciliation": {
+          "paths": 0,
+          "overlapping_pr_paths": 0
+        },
+        "ci": {
+          "exact_pr_changed_paths": 31,
+          "scope_jobs_passed": 8,
+          "existing_jobs_skipped": 139,
+          "successful_application_suites_repeated": 0,
+          "pr_runs": [
+            52155833611,
+            52155833913,
+            52155833928,
+            52155833960,
+            52155833906,
+            52155833831,
+            52155833904,
+            52155833743
+          ]
+        },
+        "merge_requirements": {
+          "mergeable": true,
+          "all_applicable_actions_scope_runs_passed": true,
+          "github_merge_succeeded": true
+        },
+        "evidence": {
+          "qualification_manifest_entries_verified": 46,
+          "pr_manifest_entries_verified": 1,
+          "total_manifest_entries_verified": 47,
+          "pr_scope_receipts_verified": 8,
+          "pr_archive_commit": "e65ee9f8b560259a00ed7733b39fdc502dcb785c",
+          "pr_archive_path": "qualification/4d4df4427b644113bbc252e2cf5af479df450ec0/grow-r14-pr-closeout",
+          "pr_receipts_sha256": "adda31cbf457c9d8d292186b5d1b6e31350182f758ca1afa2e9860245ee44d31"
+        },
+        "release": "NO_GO"
+      }
     },
     {
       "id": "GROW-R15",
@@ -1198,7 +1509,11 @@
         "GROW-R03",
         "GROW-R14"
       ],
-      "status": "OPEN"
+      "status": "CLOSED",
+      "local_disposition": "CLOSED_QUALIFIED_MERGED",
+      "remaining": "None for local certificate-bound session enforcement discrepancy; separate live ingress/account enrollment acceptance remains R16 (GROW-AUD-002/003/017).",
+      "closed_on": "2026-12-27",
+      "merge_sha": "387bb7fdf2d78380dc1a08c331df581d2638bdf6"
     },
     {
       "id": "GROW-AUD-005",
@@ -1289,7 +1604,9 @@
       "remediation": [
         "GROW-R12"
       ],
-      "status": "OPEN"
+      "status": "OPEN",
+      "local_disposition": "CLOSED_QUALIFIED_MERGED",
+      "remaining": "Live canonical Notifications owner, independent consent authority, provider delivery and provider durable idempotency qualification remain outstanding; R16 and applicable activation required."
     },
     {
       "id": "GROW-AUD-013",
@@ -1298,7 +1615,11 @@
       "remediation": [
         "GROW-R12"
       ],
-      "status": "OPEN"
+      "status": "CLOSED",
+      "local_disposition": "CLOSED_QUALIFIED_MERGED",
+      "remaining": "None for local lease timing and transaction-bound completion remediation.",
+      "closed_on": "2026-12-27",
+      "merge_sha": "db075b90341186ce7d1a96211f52b430a9edcd99"
     },
     {
       "id": "GROW-AUD-014",
@@ -1328,7 +1649,11 @@
       "remediation": [
         "GROW-R14"
       ],
-      "status": "OPEN"
+      "status": "CLOSED",
+      "local_disposition": "CLOSED_QUALIFIED_MERGED",
+      "remaining": "None for scoped current supply-chain qualification; ongoing vulnerability surveillance and separate live operational acceptance remain necessary.",
+      "closed_on": "2026-12-27",
+      "merge_sha": "387bb7fdf2d78380dc1a08c331df581d2638bdf6"
     },
     {
       "id": "GROW-AUD-017",

@@ -1,6 +1,6 @@
 # A Bud's Life — Canonical graphics roadmap
 **Programme:** ABL-GFX · **Deliverable:** GFX-01-D13 · **House style:** Little Critters Underground  
-**Revision:** 1.0 proposed canonical baseline; pending GFX-01 acceptance and merge.  
+**Revision:** 1.1 foundation baseline qualified; PR integration and formal closure pending.  
 **Scope:** Graphics production, content/visual design and isolated artwork qualification only. No gameplay implementation, runtime activation, unrelated application changes or automatic deployment.
 
 ## 1. Authority and sequencing
@@ -8,7 +8,7 @@ This roadmap consolidates the established 40-milestone graphics programme. [Art 
 
 **Sequential closure is mandatory:** each GFX milestone is produced, qualified, independently archived, reconciled, merged into main and formally closed before the next milestone starts. All predecessor milestones must be closed; the dependency column below identifies additional substantive input relationships, not permission for parallel milestone execution. Future milestones may use accepted design templates and reference files but must not treat proposed downstream assets as produced. No gameplay implementation begins before GFX-40 is merged and formally closed. Isolated visual/layout/calibration prototypes and asset packaging checks may be authorized within graphics scope; they are not a playable game or live deployment. Any proposed application/runtime change must be separately scoped, approved and deferred when unnecessary for artwork qualification.
 
-At D13 authoring: D01–D12 produced (D11 technically qualified; eight original reference PNGs, 32,837,003 bytes; zero production masters and zero runtime-approved assets). D13 is being produced; D14 and milestone closeout remain. All GFX-02–40 are planned, not started or qualified. D14 is the authoritative acceptance state record; no milestone is closed by this roadmap alone.
+D01–D14 produced and foundation-specific exact-source qualification passed at `9a02dfd706be241cfbef78d20ec42da0bd6a4802`. D11 retains eight technically qualified original PNGs (32,837,003 bytes); zero production masters and zero runtime-approved assets. Final [qualification report](../../../qualification/abl-gfx01/final/exact-source.json) and [independent readback](../../../qualification/abl-gfx01/final/independent-readback.json) are archived. GFX-01 is qualified pending PR integration and closure. GFX-02–40 remain planned; D14 controls acceptance.
 
 ## 2. Immutable design scope and planning assumptions
 - Twelve playable Little Critters, six life stages (Germination 18–25; Taking Root 25–35; Vegetative Growth 35–45; Flowering 45–55; Ripening 55–65; Harvest 65+), eight standard poses. Mortimer is a mouse. Prairie Dawn's species confirmation remains GFX-03. No mechanical character restrictions.
@@ -69,20 +69,20 @@ Dependencies in this table are numeric GFX milestone IDs or inclusive ranges. Ea
 ## 4. GFX-01 deliverable checklist
 | Deliverable | Artifact / purpose | D13 authoring status |
 |---|---|---|
-| GFX-01-D01 | Master visual style guide — art-direction.md | Produced; formal acceptance pending |
-| GFX-01-D02 | Master colour palette — colour-palette.json | Produced; formal acceptance pending |
-| GFX-01-D03 | Typography guide — typography-guide.md | Produced; formal acceptance pending |
-| GFX-01-D04 | Character illustration conventions — character-style-guide.md | Produced; formal acceptance pending |
-| GFX-01-D05 | Environmental perspective and lighting — environment-style-guide.md | Produced; formal acceptance pending |
-| GFX-01-D06 | Texture, shading and outline standards — illustration-standards.md | Produced; formal acceptance pending |
-| GFX-01-D07 | Master asset specifications — asset-specifications.json | Produced; formal acceptance pending |
-| GFX-01-D08 | Artwork naming conventions — asset-naming-conventions.md | Produced; formal acceptance pending |
-| GFX-01-D09 | Environmental Storytelling Standard — environmental-storytelling-standard.md | Produced; formal acceptance pending |
-| GFX-01-D10 | Environmental storytelling registry — environmental-storytelling-registry.json | Produced; formal acceptance pending |
+| GFX-01-D01 | Master visual style guide — art-direction.md | Produced; foundation-specific qualification passed |
+| GFX-01-D02 | Master colour palette — colour-palette.json | Produced; foundation-specific qualification passed |
+| GFX-01-D03 | Typography guide — typography-guide.md | Produced; foundation-specific qualification passed |
+| GFX-01-D04 | Character illustration conventions — character-style-guide.md | Produced; foundation-specific qualification passed |
+| GFX-01-D05 | Environmental perspective and lighting — environment-style-guide.md | Produced; foundation-specific qualification passed |
+| GFX-01-D06 | Texture, shading and outline standards — illustration-standards.md | Produced; foundation-specific qualification passed |
+| GFX-01-D07 | Master asset specifications — asset-specifications.json | Produced; foundation-specific qualification passed |
+| GFX-01-D08 | Artwork naming conventions — asset-naming-conventions.md | Produced; foundation-specific qualification passed |
+| GFX-01-D09 | Environmental Storytelling Standard — environmental-storytelling-standard.md | Produced; foundation-specific qualification passed |
+| GFX-01-D10 | Environmental storytelling registry — environmental-storytelling-registry.json | Produced; foundation-specific qualification passed |
 | GFX-01-D11 | Eight master artistic reference plates — qualification/abl-gfx01/d11/reference-plates.json and independent-readback.json | Technical qualification archived and independently verified |
-| GFX-01-D12 | Master artwork inventory — artwork-inventory.json | Produced; formal acceptance pending |
-| GFX-01-D13 | Canonical graphics roadmap — graphics-roadmap.md | Roadmap produced by D13; readback and formal acceptance pending |
-| GFX-01-D14 | Graphics acceptance register — graphics-acceptance-register.json | Pending |
+| GFX-01-D12 | Master artwork inventory — artwork-inventory.json | Produced; foundation-specific qualification passed |
+| GFX-01-D13 | Canonical graphics roadmap — graphics-roadmap.md | Produced; foundation-specific qualification passed |
+| GFX-01-D14 | Graphics acceptance register — graphics-acceptance-register.json | Produced; foundation-specific qualification passed |
 
 The D11 reports are under repository-root qualification/abl-gfx01/d11/. D12 excludes pre-existing one-byte reference/a from artwork and future publication; leave it unchanged unless explicitly authorized. Actual production artwork, exact font binary qualification and artistic calibration specimens remain open at owning milestones. D14 must reflect these boundaries and not report unproduced files or artistic tests as passed.
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D14",
   "programme": "ABL-GFX",
-  "status": "acceptance-register-authored-pending-exact-readback-and-foundation-closeout",
+  "status": "foundation-qualified-pending-pr-integration",
   "baselineSourceCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
   "authority": {
     "roadmap": "docs/games/a-buds-life/graphics-roadmap.md",
@@ -52,8 +52,8 @@
       "deliverableId": "GFX-01-D01",
       "title": "Master visual style guide",
       "primaryArtifact": "docs/games/a-buds-life/art-direction.md",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "Written house style, canonical scope and eight reference identities; resolve conflicts in favour of approved written design.",
       "productionCommit": "846b887c461faa390c51367d1d757da9f5b01cd0",
       "evidence": [
@@ -62,9 +62,21 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "05943ccaa959e965efd3206e679df028d7ea8af1",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-01",
         "DEF-02",
@@ -72,7 +84,7 @@
         "DEF-04",
         "DEF-05"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -80,8 +92,8 @@
       "deliverableId": "GFX-01-D02",
       "title": "Master colour palette",
       "primaryArtifact": "docs/games/a-buds-life/colour-palette.json",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "24 canonical sRGB anchors, six stage palettes, functional contrast pairs; rendered contrast remains downstream.",
       "productionCommit": "cde96ab212f0c810e80875e01f520b1cb3d23d92",
       "evidence": [
@@ -90,14 +102,26 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "d0571d37867fb50a358bf14c438e8bd1965591bc",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-02",
         "DEF-05"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -105,8 +129,8 @@
       "deliverableId": "GFX-01-D03",
       "title": "Typography guide",
       "primaryArtifact": "docs/games/a-buds-life/typography-guide.md",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "Typeface and text-role baseline, readable typography and accessibility requirements; actual licensed binary/glyph and specimen adoption pending.",
       "productionCommit": "343df7cdf5179fbd6528e77775a757a3a0e2ce12",
       "evidence": [
@@ -115,13 +139,25 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "17068ce2042cec313661ea6fb3591ecb5ab57904",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-01"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -129,8 +165,8 @@
       "deliverableId": "GFX-01-D04",
       "title": "Character illustration conventions",
       "primaryArtifact": "docs/games/a-buds-life/character-style-guide.md",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "12 canonical identities, six stages, eight poses, ageing/anchor/scale guidance; Mortimer mouse, Prairie Dawn confirmation and exact model sheets pending.",
       "productionCommit": "6c29eb9ddd8151963f3cd48ee83a730a8c7c595b",
       "evidence": [
@@ -139,13 +175,25 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "4723e849ff3f1ded1fc73977499023b0d88dee18",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-03"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -153,8 +201,8 @@
       "deliverableId": "GFX-01-D05",
       "title": "Environmental perspective and lighting",
       "primaryArtifact": "docs/games/a-buds-life/environment-style-guide.md",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "Projection/lighting, discrete squares, seam and layer contract; exact topology and renderer calibration pending.",
       "productionCommit": "776e238eabec357842a1c44f2fc8639909b0307c",
       "evidence": [
@@ -163,14 +211,26 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "961c4781354fdca0003568a9a249923032c182c3",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-04",
         "DEF-05"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -178,8 +238,8 @@
       "deliverableId": "GFX-01-D06",
       "title": "Texture, shading and outline standards",
       "primaryArtifact": "docs/games/a-buds-life/illustration-standards.md",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "Line-weight, shading, texture and material guidance; visual production specimens not produced.",
       "productionCommit": "f452e8cbb2d56cc7aad7bf6c1ed1b083a0729da2",
       "evidence": [
@@ -188,13 +248,25 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "b748c870823b4f3e8068ff8a31ec164a06a12319",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-02"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -202,8 +274,8 @@
       "deliverableId": "GFX-01-D07",
       "title": "Master asset specifications",
       "primaryArtifact": "docs/games/a-buds-life/asset-specifications.json",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "33-category PNG/dimensions/alpha/encoding/anchor/manifest and source/runtime specification; specialized dimensions and budgets pending.",
       "productionCommit": "491698fbbe2f7758e84f975fa51944d646a5cb2d",
       "evidence": [
@@ -212,15 +284,27 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "5c275ba6a7a9e02ce972000f47807cb212b03a0e",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-04",
         "DEF-05",
         "DEF-06"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -228,8 +312,8 @@
       "deliverableId": "GFX-01-D08",
       "title": "Artwork naming conventions",
       "primaryArtifact": "docs/games/a-buds-life/asset-naming-conventions.md",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "33 category paths, stable IDs, revision and derivative grammar; exact content IDs and runtime profiles pending.",
       "productionCommit": "e56d403ce45f9adc44a615f6b6ef9fd038cb4987",
       "evidence": [
@@ -238,13 +322,25 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "010bc25107dce74a90150e272b64477840e93b96",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-06"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -252,8 +348,8 @@
       "deliverableId": "GFX-01-D09",
       "title": "Environmental Storytelling Standard",
       "primaryArtifact": "docs/games/a-buds-life/environmental-storytelling-standard.md",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "Mandatory storytelling and proposed 566-unit plan, continuity and protected corridor requirements.",
       "productionCommit": "7c6a7885f3791971c918371ca49e90469071cba0",
       "evidence": [
@@ -262,13 +358,25 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "64a48ea4c99d53ae9eb963b716877bcba893c929",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-07"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -276,8 +384,8 @@
       "deliverableId": "GFX-01-D10",
       "title": "Environmental storytelling registry",
       "primaryArtifact": "docs/games/a-buds-life/environmental-storytelling-registry.json",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "24 narratives, 144 beats, 566 distinct proposed details, 566 placements, 102 discovery candidates; no art, geography or individual approvals claimed.",
       "productionCommit": "b538425e759e1f8f50de9bff6cdc23d102b907c3",
       "evidence": [
@@ -286,13 +394,25 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "6a8eb3d0f327ec8b8b7803f6d5f83bcc9569bed1",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-07"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -301,7 +421,7 @@
       "title": "Eight master artistic reference plates qualification",
       "primaryArtifact": "qualification/abl-gfx01/d11/reference-plates.json",
       "productionState": "technically-qualified",
-      "formalAcceptanceState": "pending",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "All eight native PNGs fully decoded, hashes and Git identity matched; independent main readback and archive SHA-256 matched. Untagged RGB preserved; no new artistic approval or deployment test.",
       "productionCommit": "93477bd0ba0385831172b19565507ba7780803f9",
       "evidence": [
@@ -316,13 +436,25 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "4d77154e93c288cae25d68f70fa05a9595dd8c24",
           "kind": "archived-technical-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
       "technicalEvidenceState": "pass-archived-and-independently-verified",
       "deferredRequirementRefs": [
         "DEF-08"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "D11 report and receipt already archived; preserve without repeating successful image tests."
     },
@@ -330,8 +462,8 @@
       "deliverableId": "GFX-01-D12",
       "title": "Master artwork inventory",
       "primaryArtifact": "docs/games/a-buds-life/artwork-inventory.json",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "Complete current artwork directory reconciled, eight actual files and 33 categories; 29 plans and 566 regional links; one non-artwork placeholder excluded.",
       "productionCommit": "53062b12987ff04ea857839bd735f4bc530a2515",
       "evidence": [
@@ -340,13 +472,25 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "0374acbbde2c16992902c1dbeed9a46e1a65920a",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-08"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -354,8 +498,8 @@
       "deliverableId": "GFX-01-D13",
       "title": "Canonical graphics roadmap",
       "primaryArtifact": "docs/games/a-buds-life/graphics-roadmap.md",
-      "productionState": "produced",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "All 40 milestone scopes, prerequisites, deliverables, acceptance criteria and closure gates; 14 foundation deliverables and six storytelling packages reconciled.",
       "productionCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
       "evidence": [
@@ -364,9 +508,21 @@
           "verifiedAtCommit": "f30a793a023cfbc6ee97853620a601045c09089f",
           "gitBlob": "ba74a0b7099bbd5b12b78f53b2fe77c90dac1493",
           "kind": "source-document"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
         }
       ],
-      "technicalEvidenceState": "document-readback-verified-not-milestone-qualified",
+      "technicalEvidenceState": "pass-exact-source-structural-scope",
       "deferredRequirementRefs": [
         "DEF-01",
         "DEF-02",
@@ -377,7 +533,7 @@
         "DEF-07",
         "DEF-08"
       ],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
       "notes": "Formal milestone acceptance remains pending; no artistic or runtime test is implied by document production."
     },
@@ -385,16 +541,36 @@
       "deliverableId": "GFX-01-D14",
       "title": "Graphics acceptance register",
       "primaryArtifact": "docs/games/a-buds-life/graphics-acceptance-register.json",
-      "productionState": "authored-readback-pending",
-      "formalAcceptanceState": "pending",
+      "productionState": "produced-readback-verified",
+      "formalAcceptanceState": "accepted-design-baseline-pending-integration",
       "acceptanceCriteria": "Machine-readable register of 14 deliverables, 40 milestones, common gates, scoped evidence and explicit pending/deferred states. Exact committed readback required before marking production verified.",
-      "productionCommit": null,
-      "evidence": [],
-      "technicalEvidenceState": "pending-exact-readback",
+      "productionCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
+      "evidence": [
+        {
+          "path": "docs/games/a-buds-life/graphics-acceptance-register.json",
+          "verifiedAtCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
+          "gitBlob": "71d27293d84a252b9c14074689c8f3224f93214f",
+          "sha256": "404492b888801dfd599a4490f70eca61b2807f23af75ecb35d27fdf780b00b1e",
+          "kind": "original-D14-exact-source"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/exact-source.json",
+          "verifiedAtCommit": "3a9dcc30cd65ae36c97aaca5a2314872ebf63617",
+          "gitBlob": "4e2d1ee088ad418dc16708d3beeec4d7f419f314",
+          "kind": "final-foundation-qualification"
+        },
+        {
+          "path": "qualification/abl-gfx01/final/independent-readback.json",
+          "verifiedAtCommit": "b8b2378c159c020cc5438465140656c736b1605a",
+          "gitBlob": "2968d1a43a221eb4ae6d6b5ac709b1cd929497be",
+          "kind": "independent-checksum-readback"
+        }
+      ],
+      "technicalEvidenceState": "pass-exact-source-archived",
       "deferredRequirementRefs": [],
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "issues": [],
-      "notes": "Self-referential commit/blob/checksum intentionally omitted. Verify exact committed D14 artifact in subsequent evidence receipt."
+      "notes": "Original D14 exact commit/blob/hash retained; acceptance-only revisions separately verified."
     }
   ],
   "milestones": [
@@ -402,7 +578,7 @@
       "milestoneId": "GFX-01",
       "title": "Master art direction and governance",
       "sequence": 1,
-      "status": "in-progress-closeout-pending",
+      "status": "qualified-pending-merge",
       "predecessor": null,
       "additionalDependencies": [],
       "allPriorMilestonesMustBeClosed": true,
@@ -427,52 +603,72 @@
       "gateResults": [
         {
           "gateId": "GATE-01",
-          "status": "partial-scope-known-exact-source-pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "First milestone: no predecessor; final exact-source qualification still outstanding."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx01/final/exact-source.json",
+            "qualification/abl-gfx01/final/independent-readback.json"
+          ],
+          "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
+          "notes": "Foundation-specific qualification; downstream artistic, font, topology, rendering and runtime gates retained."
         },
         {
           "gateId": "GATE-02",
-          "status": "partial-d14-readback-pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "D01–D13 produced; D11 technical scope qualified; D14 authored in this artifact."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx01/final/exact-source.json",
+            "qualification/abl-gfx01/final/independent-readback.json"
+          ],
+          "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
+          "notes": "Foundation-specific qualification; downstream artistic, font, topology, rendering and runtime gates retained."
         },
         {
           "gateId": "GATE-03",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx01/final/exact-source.json",
+            "qualification/abl-gfx01/final/independent-readback.json"
+          ],
+          "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
+          "notes": "Foundation-specific qualification; downstream artistic, font, topology, rendering and runtime gates retained."
         },
         {
           "gateId": "GATE-04",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx01/final/exact-source.json",
+            "qualification/abl-gfx01/final/independent-readback.json"
+          ],
+          "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
+          "notes": "Foundation-specific qualification; downstream artistic, font, topology, rendering and runtime gates retained."
         },
         {
           "gateId": "GATE-05",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx01/final/exact-source.json",
+            "qualification/abl-gfx01/final/independent-readback.json"
+          ],
+          "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
+          "notes": "Foundation-specific qualification; downstream artistic, font, topology, rendering and runtime gates retained."
         },
         {
           "gateId": "GATE-06",
-          "status": "pending",
-          "evidenceRefs": [],
-          "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "status": "pass",
+          "evidenceRefs": [
+            "qualification/abl-gfx01/final/exact-source.json",
+            "qualification/abl-gfx01/final/independent-readback.json"
+          ],
+          "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
+          "notes": "Foundation-specific qualification; downstream artistic, font, topology, rendering and runtime gates retained."
         },
         {
           "gateId": "GATE-07",
           "status": "pending",
-          "evidenceRefs": [],
+          "evidenceRefs": [
+            "qualification/abl-gfx01/final/pr-scope-preflight.json"
+          ],
           "approvalRef": null,
-          "notes": "No gate completion asserted."
+          "notes": "Exact path scope preflight recorded; actual PR checks outstanding."
         },
         {
           "gateId": "GATE-08",
@@ -496,14 +692,18 @@
           "notes": "No gate completion asserted."
         }
       ],
-      "qualifiedSourceCommit": null,
-      "archiveRefs": [],
-      "independentVerificationRefs": [],
+      "qualifiedSourceCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
+      "archiveRefs": [
+        "qualification/abl-gfx01/final/exact-source.json"
+      ],
+      "independentVerificationRefs": [
+        "qualification/abl-gfx01/final/independent-readback.json"
+      ],
       "pullRequest": null,
       "mergeCommit": null,
       "closureReceipt": null,
       "acceptedAt": null,
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "openIssues": [],
       "deferredRequirementRefs": [
         "DEF-01",
@@ -4511,7 +4711,7 @@
       "ownerMilestone": "GFX-36",
       "criteria": "D03 family choices documented only. Verify actual files before any earlier milestone uses them in production; GFX-36 final adoption gate.",
       "status": "pending-owning-milestone",
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
       "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
     },
@@ -4521,7 +4721,7 @@
       "ownerMilestone": "GFX-23",
       "criteria": "Representative class-specific specimens also required at GFX-03–39; final review GFX-39. No actual specimen qualification claimed.",
       "status": "pending-owning-milestone",
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
       "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
     },
@@ -4531,7 +4731,7 @@
       "ownerMilestone": "GFX-03",
       "criteria": "Mortimer mouse and established Catastrophe Jack markings preserved; age and pose assets follow GFX-04/05.",
       "status": "pending-owning-milestone",
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
       "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
     },
@@ -4541,7 +4741,7 @@
       "ownerMilestone": "GFX-22",
       "criteria": "840 unique spaces, 376 typical target, 27 planned roads, five Harvest destinations and proposed 566 placements. No fabricated coordinates.",
       "status": "pending-owning-milestone",
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
       "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
     },
@@ -4551,7 +4751,7 @@
       "ownerMilestone": "GFX-23",
       "criteria": "Provisional dimensions/angles not qualified; final review GFX-39.",
       "status": "pending-owning-milestone",
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
       "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
     },
@@ -4561,7 +4761,7 @@
       "ownerMilestone": "GFX-06",
       "criteria": "Resolve applicable supporting characters at GFX-06, vehicle/accessory counts GFX-07/08, event registry GFX-09, career/housing/business/currency GFX-18–21, rendering profiles GFX-23, UI/navigation/spinner/badges GFX-34–37.",
       "status": "pending-owning-milestone",
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
       "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
     },
@@ -4571,7 +4771,7 @@
       "ownerMilestone": "GFX-22",
       "criteria": "Approve concepts/rights before relevant production; GFX-24–29 actual art, GFX-30 world continuity. All 566 remain proposed; 102 discovery candidates not activated.",
       "status": "pending-owning-milestone",
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
       "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
     },
@@ -4581,7 +4781,7 @@
       "ownerMilestone": "GFX-39",
       "criteria": "Verify at any earlier authorized packaging/integration milestone as applicable (including GFX-30). Reference images remain untagged RGB by native-preservation rule; no runtime publication authorized.",
       "status": "pending-owning-milestone",
-      "approvalRef": null,
+      "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
       "evidenceRefs": [],
       "policy": "Proposed scope allocation carried from roadmap; confirm at GFX-01 acceptance. Not a waiver of downstream mandatory qualification."
     }
@@ -4590,32 +4790,46 @@
     {
       "id": "CLOSE-01",
       "title": "Verify D14 exact committed readback and register integrity",
-      "status": "pending",
-      "evidenceRefs": []
+      "status": "pass",
+      "evidenceRefs": [
+        "qualification/abl-gfx01/final/exact-source.json",
+        "qualification/abl-gfx01/final/independent-readback.json"
+      ]
     },
     {
       "id": "CLOSE-02",
       "title": "Qualify complete GFX-01 exact-source documentation, registry consistency, inventory, and scoped changed paths; retain D11 evidence",
-      "status": "pending",
-      "evidenceRefs": []
+      "status": "pass",
+      "evidenceRefs": [
+        "qualification/abl-gfx01/final/exact-source.json",
+        "qualification/abl-gfx01/final/independent-readback.json"
+      ]
     },
     {
       "id": "CLOSE-03",
       "title": "Archive final GFX-01 qualification evidence and independently verify checksums",
-      "status": "pending",
-      "evidenceRefs": []
+      "status": "pass",
+      "evidenceRefs": [
+        "qualification/abl-gfx01/final/exact-source.json",
+        "qualification/abl-gfx01/final/independent-readback.json"
+      ]
     },
     {
       "id": "CLOSE-04",
       "title": "Reconcile acceptance register, inventory, roadmap and explicit downstream deferrals; confirm required approvals",
-      "status": "pending",
-      "evidenceRefs": []
+      "status": "pass",
+      "evidenceRefs": [
+        "qualification/abl-gfx01/final/exact-source.json",
+        "qualification/abl-gfx01/final/independent-readback.json"
+      ]
     },
     {
       "id": "CLOSE-05",
       "title": "Establish and verify exact-source PR CI restrictions without unrelated tests",
       "status": "pending",
-      "evidenceRefs": []
+      "evidenceRefs": [
+        "qualification/abl-gfx01/final/pr-scope-preflight.json"
+      ]
     },
     {
       "id": "CLOSE-06",
@@ -4647,9 +4861,9 @@
   },
   "baselineMetrics": {
     "foundationDeliverablesTotal": 14,
-    "foundationDeliverablesPreviouslyProduced": 13,
-    "currentDeliverableAuthored": 1,
-    "formalDeliverablesAccepted": 0,
+    "foundationDeliverablesPreviouslyProduced": 14,
+    "currentDeliverableAuthored": 0,
+    "formalDeliverablesAccepted": 14,
     "milestonesTotal": 40,
     "milestonesClosed": 0,
     "milestonesPlanned": 39,
@@ -4664,7 +4878,8 @@
     "assetCategories": 33,
     "proposedEnvironmentalDetails": 566,
     "acceptedEnvironmentalDetails": 0,
-    "proposedDiscoveryCandidates": 102
+    "proposedDiscoveryCandidates": 102,
+    "acceptanceBoundary": "14 foundation deliverables accepted at baseline qualification scope; integration and closure pending."
   },
   "ciPolicy": {
     "affectedScopeOnly": true,
@@ -4684,9 +4899,24 @@
     "condition": "GFX-01 formally closed and verified on main; gameplay begins only after GFX-40 formally closed and separately authorized."
   },
   "changeControl": {
-    "revision": 1,
-    "approvalRef": null,
-    "history": [],
+    "revision": 2,
+    "approvalRef": "User requested qualification, acceptance reconciliation, merge and formal closure; approval limited to foundational design baseline and recorded downstream requirement allocation.",
+    "history": [
+      {
+        "revision": 1,
+        "sourceCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
+        "disposition": "Original D14 register preserved"
+      },
+      {
+        "revision": 2,
+        "sourceCommit": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
+        "evidenceRefs": [
+          "qualification/abl-gfx01/final/exact-source.json",
+          "qualification/abl-gfx01/final/independent-readback.json"
+        ],
+        "disposition": "Foundation structural and inventory qualification passed; integration pending."
+      }
+    ],
     "policy": "Record exact evidence references, approval, date, revision and issue disposition when status changes. Do not edit historical qualified evidence; archive receipts with independently verified checksums. Reconcile main before merging."
   }
 }

@@ -1,30 +1,29 @@
 # A Bud's Life — GFX-02 branding specification and usage guide
 
-**Status:** Source inventory and identity reconciliation; production acceptance pending.
+**Status:** Five original branding masters approved at native resolution. Scoped integration pending.
 
 **Canonical title:** A Bud's Life. **Tagline:** Life happens. Roll with it.
 
-## Identity
+## Approved identity
 
-Primary identity is selected moodboard design 16: red hand-lettered title, vintage camper van, winding road, purple mountains and sunrise. Do not substitute alternate lettering for the primary title lockup. Use the exact primary PNG as a separately composited layer, not regenerated text.
+Primary design 16: red hand-lettered title, vintage camper van, winding road, purple mountains and sunrise. Use the exact primary PNG as principal branding. Alternates 02, 07 and 20 are the actual uploaded designs explicitly accepted by the user; numbers are stable variant identifiers, not claims of moodboard equivalence. The existing title-screen scene is accepted by delegated reviewer; its embedded alternate 02 lettering is an approved exception. Spin the Leaf is visible, illustrative only.
 
-Alternate identifiers 02, 07 and 20 refer to generation order and intended moodboard references. The uploaded source compositions are not faithful reproductions of the selected concepts; retain their exact bytes as source candidates, not approved concept-faithful masters. Alternate use requires final artistic acceptance. The original UUID was the first generated alternate; the two other files were displaced by one position. The source verification receipt records the corrected identity and original blob for each file.
+## Approved masters
 
-## Technical production requirements
+| Asset | Native dimensions | Format |
+|---|---:|---|
+| `abl-logo-primary.png` | 1254 × 1254 | RGBA PNG |
+| `abl-logo-alternate-02.png` | 1536 × 1024 | RGBA PNG |
+| `abl-logo-alternate-07.png` | 1536 × 1024 | RGBA PNG |
+| `abl-logo-alternate-20.png` | 1536 × 1024 | RGBA PNG |
+| `abl-wallpaper-title-screen.png` | 1672 × 941 | RGB PNG |
 
-- Logo masters: 2048 × 2048, straight-alpha RGBA PNG, explicit sRGB, 8-bit, fully transparent background, visible art with opaque samples, at least 32 px clear canvas margin. Preserve aspect ratio, no stretching, no unintended clipping. Any resampling is a derived export; never represent interpolated pixels as native detail.
-- Wallpaper master: 3840 × 2160, RGB or fully opaque RGBA PNG, explicit sRGB. Preserve aspect ratio and safe zones; record any crop and source provenance. Current corrected scene contains Spin the Leaf in place of dice but uses the wrong title emblem. Replace the embedded title using the exact selected primary identity; final visual review required.
-- Current PNG originals are retained with their actual native dimensions. Do not mislabel untagged or undersized originals as accepted masters. Record original and derivative hashes, transformation version and visual evidence before accepting a derivative.
-- Readability: keep lettering unobstructed; use exact title as accessible text, avoid duplicate spoken labels, preserve visible keyboard focus in later UI implementation. At small display sizes use accessible plain-text fallback rather than an illegible decorative lockup. Do not treat an illustration of the spinner as rules or component specification; GFX-35 owns exact 1–10 values and component geometry.
+The D07 targets (2048 × 2048 logo and 3840 × 2160 wallpaper) remain general targets. Only the five exact original blobs have asset-specific approval to retain native dimensions and original encoding/alpha/edge characteristics. The originals are untagged; no explicit sRGB profile is asserted. Four logos have transparent pixels; three alternates have maximum alpha 254. Preserve native bytes and aspect ratios. Supply clear space in layout or separately qualified derivatives if necessary. No artificial upscaling is required. Retained archive copies are source-only; historical local normalized exports are superseded and not published.
 
-## Usage boundary
+## Usage and accessibility
 
-Primary logo for game title and approved game branding; alternate identities only after approval for promotional/context-specific use. Keep the title-screen wallpaper separate from interactive menu text and controls. No catalogue activation, new gameplay, runtime allowlist entry, deployment or publication rehearsal in this milestone.
+Use the primary identity for the principal game logo, alternate designs for promotional/contextual use including the approved wallpaper. Keep title and controls readable; preserve aspect ratio and avoid clipping. Provide accessible text “A Bud's Life” and “Life happens. Roll with it.” where presented, avoid duplicate spoken labels, provide plain-text fallback for small decorative text. GFX-35 owns mechanical spinner values 1–10 and component geometry; GFX-36 owns interface rendering. No catalogue activation, gameplay, runtime allowlist entry, deployment or publication rehearsal here.
 
 ## Qualification
 
-All five original PNGs were decoded, visually reviewed and SHA-256 matched independently against their exact uploaded Git blobs. See `qualification/abl-gfx02/source-verification.json` for the actual source records and unresolved production requirements. Original PNGs remain source-only until the final approved masters have been produced and qualified. Existing Word Salad, Potopoly and unrelated shared regression failures are excluded from GFX-02.
-
-## Local master export and source retention
-
-The five original PNGs are preserved under `archive/revisions/branding/` using their exact Git blobs. Five technically checked, explicitly sRGB, exact-size local candidate exports exist; the title wallpaper now composites the actual primary PNG over a newly generated clean backdrop. These are derived exports, not native higher-resolution source originals. Their repository binary upload is blocked by the observed connector transport failure; do not list the local exports as published or production-approved. See `qualification/abl-gfx02/local-master-candidates.json` and `qualification/abl-gfx02/ci-path-filter-preflight.json` for precise hashes and scope dispositions.
+The five original PNGs passed full pixel decoding and independent SHA-256 verification against their uploaded Git blobs. Native approval and immutable-source readback are recorded under `qualification/abl-gfx02/final/`; preserve historical source, derivative and CI evidence unchanged. Word Salad, Potopoly, unrelated catalogue, backend, auth, blockchain and deployment suites are out of scope.

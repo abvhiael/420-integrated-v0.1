@@ -54,7 +54,7 @@ Use palette colours as anchors, not a restriction on naturally shaded pigments. 
 - Bold expressive comic lettering for event titles, speech balloons and environmental jokes.
 - Clean highly legible functional typography for finances, controls, rules, statistics, chat and dynamic narrative captions; preserve editable text rather than flattening essential information into images.
 - Candidate fonts only: Oleo Script (decorative), Kalam (comic), Bangers (event headings), Atkinson Hyperlegible (interface), IBM Plex Mono (figures), Comic Neue (narrative). Verify actual font files, licenses, glyphs and accessibility in GFX-01-D03 before adoption.
-- Tagline: “Life happens. Roll with it.” Primary identity is selected moodboard design 16; final production lockup qualification remains open in GFX-02.
+- Tagline: “Life happens. Roll with it.” Primary identity is design 16. GFX-02 approves the existing primary, three alternate logos and wallpaper at native resolution; exact asset-specific exceptions are registered in the artwork inventory. General export targets remain unchanged.
 
 ## 5. Characters
 The Little Critters are expressive upright anthropomorphic animals with distinctive species anatomy, fur, tails, facial expressions, posture and individualized clothing. Heads may be slightly oversized; avoid generic mascot proportions. Clothing reflects counterculture, workwear, creative pursuits, professional occupations and ageing. Character choice must remain independent of career, route and gameplay advantage.

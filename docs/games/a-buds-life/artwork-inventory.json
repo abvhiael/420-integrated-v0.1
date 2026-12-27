@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "deliverable": "GFX-01-D12",
   "programme": "ABL-GFX-01",
-  "status": "foundation-closed-gfx02-source-inventory-in-progress",
+  "status": "gfx02-native-masters-approved-pending-integration",
   "assetRoot": "bong-goggles/web/assets/games/a-buds-life/",
   "inventoryScope": {
     "sourceCommit": "fcb1fc43d807543ae98579c491966e9ffc08b830",
     "referenceTree": "7eb92a0563423074619215eaa0e05cf9eb11e2e3",
-    "policy": "Enumerated full current artwork root and its sole reference subdirectory. Eight actual PNGs registered, one pre-existing non-artwork file excluded and preserved. No placeholder records for future physical assets. GFX-02 source inventory extends this baseline with five verified branding originals; canonical variant names reconciled by exact source identity. Five source revision copies retained by exact original blob before candidate export upload; count as physical archived files, not five additional artwork identities.",
+    "policy": "Registered source PNGs, retained revision copies and five approved exact native branding masters; no generated derivative counted or runtime activation.",
     "rootEntries": [
       {
         "path": "bong-goggles/web/assets/games/a-buds-life/reference",
@@ -496,9 +496,9 @@
       "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-primary.png",
       "milestone": "GFX-02",
       "revision": 1,
-      "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Source integrity qualified; production master acceptance pending.",
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Approved production artwork master at native resolution; no runtime authorization.",
       "provenance": {
         "origin": "Generated during GFX-02; user uploaded original PNG",
         "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
@@ -534,12 +534,15 @@
         "maxAlpha": 255
       },
       "technicalQualification": {
-        "status": "source-integrity-pass; production-master-fail",
+        "status": "pass-with-approved-asset-specific-exceptions",
         "reportRef": "qualification/abl-gfx02/source-verification.json",
         "fullPixelDecode": true,
-        "independentSha256Match": true
+        "independentSha256Match": true,
+        "independentReadbackRef": "qualification/abl-gfx02/final/independent-source-readback.json",
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "productionExceptionRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
     },
     {
       "assetId": "abl-logo-alternate-02",
@@ -547,9 +550,9 @@
       "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-02.png",
       "milestone": "GFX-02",
       "revision": 1,
-      "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Source integrity qualified; production master acceptance pending.",
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Approved production artwork master at native resolution; no runtime authorization.",
       "provenance": {
         "origin": "Generated during GFX-02; user uploaded original PNG",
         "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
@@ -585,12 +588,15 @@
         "maxAlpha": 254
       },
       "technicalQualification": {
-        "status": "source-integrity-pass; production-master-fail",
+        "status": "pass-with-approved-asset-specific-exceptions",
         "reportRef": "qualification/abl-gfx02/source-verification.json",
         "fullPixelDecode": true,
-        "independentSha256Match": true
+        "independentSha256Match": true,
+        "independentReadbackRef": "qualification/abl-gfx02/final/independent-source-readback.json",
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "productionExceptionRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
     },
     {
       "assetId": "abl-logo-alternate-07",
@@ -598,9 +604,9 @@
       "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-07.png",
       "milestone": "GFX-02",
       "revision": 1,
-      "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Source integrity qualified; production master acceptance pending.",
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Approved production artwork master at native resolution; no runtime authorization.",
       "provenance": {
         "origin": "Generated during GFX-02; user uploaded original PNG",
         "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
@@ -636,12 +642,15 @@
         "maxAlpha": 254
       },
       "technicalQualification": {
-        "status": "source-integrity-pass; production-master-fail",
+        "status": "pass-with-approved-asset-specific-exceptions",
         "reportRef": "qualification/abl-gfx02/source-verification.json",
         "fullPixelDecode": true,
-        "independentSha256Match": true
+        "independentSha256Match": true,
+        "independentReadbackRef": "qualification/abl-gfx02/final/independent-source-readback.json",
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "productionExceptionRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
     },
     {
       "assetId": "abl-logo-alternate-20",
@@ -649,9 +658,9 @@
       "path": "bong-goggles/web/assets/games/a-buds-life/branding/abl-logo-alternate-20.png",
       "milestone": "GFX-02",
       "revision": 1,
-      "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Source integrity qualified; production master acceptance pending.",
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Approved production artwork master at native resolution; no runtime authorization.",
       "provenance": {
         "origin": "Generated during GFX-02; user uploaded original PNG",
         "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
@@ -687,12 +696,15 @@
         "maxAlpha": 254
       },
       "technicalQualification": {
-        "status": "source-integrity-pass; production-master-fail",
+        "status": "pass-with-approved-asset-specific-exceptions",
         "reportRef": "qualification/abl-gfx02/source-verification.json",
         "fullPixelDecode": true,
-        "independentSha256Match": true
+        "independentSha256Match": true,
+        "independentReadbackRef": "qualification/abl-gfx02/final/independent-source-readback.json",
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "productionExceptionRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
     },
     {
       "assetId": "abl-wallpaper-title-screen",
@@ -700,9 +712,9 @@
       "path": "bong-goggles/web/assets/games/a-buds-life/branding/wallpapers/abl-wallpaper-title-screen.png",
       "milestone": "GFX-02",
       "revision": 1,
-      "classification": "source-only",
-      "approvalState": "review",
-      "approvalScope": "Source integrity qualified; production master acceptance pending.",
+      "classification": "runtime-candidate",
+      "approvalState": "approved",
+      "approvalScope": "Approved production artwork master at native resolution; no runtime authorization.",
       "provenance": {
         "origin": "Generated during GFX-02; user uploaded original PNG",
         "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
@@ -733,12 +745,15 @@
         "maxAlpha": null
       },
       "technicalQualification": {
-        "status": "source-integrity-pass; production-master-fail",
+        "status": "pass-with-approved-asset-specific-exceptions",
         "reportRef": "qualification/abl-gfx02/source-verification.json",
         "fullPixelDecode": true,
-        "independentSha256Match": true
+        "independentSha256Match": true,
+        "independentReadbackRef": "qualification/abl-gfx02/final/independent-source-readback.json",
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
-      "runtimeEligibility": false
+      "runtimeEligibility": false,
+      "productionExceptionRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
     },
     {
       "assetId": "abl-logo-primary--rev-0001",
@@ -748,7 +763,7 @@
       "revision": 1,
       "classification": "source-only",
       "approvalState": "review",
-      "approvalScope": "Immutable duplicate retained in advance of replacement by normalized master; exact original bytes.",
+      "approvalScope": "Immutable retained original; same bytes as approved master; not separately publishable.",
       "provenance": {
         "origin": "Generated during GFX-02; user uploaded original PNG",
         "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
@@ -785,10 +800,12 @@
         "maxAlpha": 255
       },
       "technicalQualification": {
-        "status": "source-integrity-pass; production-master-fail",
+        "status": "source-integrity-pass",
         "reportRef": "qualification/abl-gfx02/source-verification.json",
         "fullPixelDecode": true,
-        "independentSha256Match": true
+        "independentSha256Match": true,
+        "independentReadbackRef": "qualification/abl-gfx02/final/independent-source-readback.json",
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
       "runtimeEligibility": false
     },
@@ -800,7 +817,7 @@
       "revision": 1,
       "classification": "source-only",
       "approvalState": "review",
-      "approvalScope": "Immutable duplicate retained in advance of replacement by normalized master; exact original bytes.",
+      "approvalScope": "Immutable retained original; same bytes as approved master; not separately publishable.",
       "provenance": {
         "origin": "Generated during GFX-02; user uploaded original PNG",
         "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
@@ -837,10 +854,12 @@
         "maxAlpha": 254
       },
       "technicalQualification": {
-        "status": "source-integrity-pass; production-master-fail",
+        "status": "source-integrity-pass",
         "reportRef": "qualification/abl-gfx02/source-verification.json",
         "fullPixelDecode": true,
-        "independentSha256Match": true
+        "independentSha256Match": true,
+        "independentReadbackRef": "qualification/abl-gfx02/final/independent-source-readback.json",
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
       "runtimeEligibility": false
     },
@@ -852,7 +871,7 @@
       "revision": 1,
       "classification": "source-only",
       "approvalState": "review",
-      "approvalScope": "Immutable duplicate retained in advance of replacement by normalized master; exact original bytes.",
+      "approvalScope": "Immutable retained original; same bytes as approved master; not separately publishable.",
       "provenance": {
         "origin": "Generated during GFX-02; user uploaded original PNG",
         "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
@@ -889,10 +908,12 @@
         "maxAlpha": 254
       },
       "technicalQualification": {
-        "status": "source-integrity-pass; production-master-fail",
+        "status": "source-integrity-pass",
         "reportRef": "qualification/abl-gfx02/source-verification.json",
         "fullPixelDecode": true,
-        "independentSha256Match": true
+        "independentSha256Match": true,
+        "independentReadbackRef": "qualification/abl-gfx02/final/independent-source-readback.json",
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
       "runtimeEligibility": false
     },
@@ -904,7 +925,7 @@
       "revision": 1,
       "classification": "source-only",
       "approvalState": "review",
-      "approvalScope": "Immutable duplicate retained in advance of replacement by normalized master; exact original bytes.",
+      "approvalScope": "Immutable retained original; same bytes as approved master; not separately publishable.",
       "provenance": {
         "origin": "Generated during GFX-02; user uploaded original PNG",
         "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
@@ -941,10 +962,12 @@
         "maxAlpha": 254
       },
       "technicalQualification": {
-        "status": "source-integrity-pass; production-master-fail",
+        "status": "source-integrity-pass",
         "reportRef": "qualification/abl-gfx02/source-verification.json",
         "fullPixelDecode": true,
-        "independentSha256Match": true
+        "independentSha256Match": true,
+        "independentReadbackRef": "qualification/abl-gfx02/final/independent-source-readback.json",
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
       "runtimeEligibility": false
     },
@@ -956,7 +979,7 @@
       "revision": 1,
       "classification": "source-only",
       "approvalState": "review",
-      "approvalScope": "Immutable duplicate retained in advance of replacement by normalized master; exact original bytes.",
+      "approvalScope": "Immutable retained original; same bytes as approved master; not separately publishable.",
       "provenance": {
         "origin": "Generated during GFX-02; user uploaded original PNG",
         "sourceCommit": "c3ed70cfe979e98974b012dbd93199df3cb02801",
@@ -988,10 +1011,12 @@
         "maxAlpha": null
       },
       "technicalQualification": {
-        "status": "source-integrity-pass; production-master-fail",
+        "status": "source-integrity-pass",
         "reportRef": "qualification/abl-gfx02/source-verification.json",
         "fullPixelDecode": true,
-        "independentSha256Match": true
+        "independentSha256Match": true,
+        "independentReadbackRef": "qualification/abl-gfx02/final/independent-source-readback.json",
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json"
       },
       "runtimeEligibility": false
     }
@@ -1027,7 +1052,7 @@
       "category": "logo",
       "defaultClassification": "runtime-candidate",
       "registeredAssetCount": 8,
-      "technicallyQualifiedCount": 0,
+      "technicallyQualifiedCount": 8,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-02"
@@ -1035,7 +1060,7 @@
       "planRefs": [
         "branding-logo"
       ],
-      "status": "source-candidates-registered-production-pending"
+      "status": "qualified-native-masters-and-retained-originals"
     },
     {
       "category": "character-reference-sheet",
@@ -1439,7 +1464,7 @@
       "category": "title-wallpaper",
       "defaultClassification": "runtime-candidate",
       "registeredAssetCount": 2,
-      "technicallyQualifiedCount": 0,
+      "technicallyQualifiedCount": 2,
       "runtimeApprovedCount": 0,
       "owningMilestones": [
         "GFX-02",
@@ -1448,7 +1473,7 @@
       "planRefs": [
         "title-wallpaper"
       ],
-      "status": "source-candidates-registered-production-pending"
+      "status": "qualified-native-masters-and-retained-originals"
     },
     {
       "category": "promotional-art",
@@ -1518,9 +1543,9 @@
         "categoryIds": [
           "logo"
         ],
-        "status": "source-candidates-registered",
+        "status": "approved-native-masters",
         "registeredPhysicalAssets": 4,
-        "notes": "One primary and three alternate concept candidates; final master approval pending."
+        "notes": "Primary and three approved actual alternate artworks; original bytes retained."
       },
       {
         "planId": "title-wallpaper",
@@ -1533,9 +1558,9 @@
         "categoryIds": [
           "title-wallpaper"
         ],
-        "status": "source-candidates-registered",
+        "status": "approved-native-masters",
         "registeredPhysicalAssets": 1,
-        "notes": "Spinner illustration present; primary logo mismatch and master normalization pending."
+        "notes": "Approved existing title-screen wallpaper with embedded alternate 02 and illustrative spinner."
       },
       {
         "planId": "character-model-sheets",
@@ -2656,15 +2681,15 @@
   "publication": {
     "allowlist": [],
     "runtimeApprovedAssets": 0,
-    "runtimeCandidateAssets": 0,
-    "sourceOnlyAssets": 18,
+    "runtimeCandidateAssets": 5,
+    "sourceOnlyAssets": 13,
     "policy": "Empty A Bud's Life allowlist represents this inventory only; no deployment configuration change or live package test. Explicitly exclude references, the non-artwork placeholder, contact sheets and archives. Future runtime additions require approved exact hashes and D07/D08 mapping."
   },
   "summary": {
     "physicalAssets": 18,
-    "technicallyQualified": 8,
-    "sourceOnly": 18,
-    "actualProductionMasters": 0,
+    "technicallyQualified": 18,
+    "sourceOnly": 13,
+    "actualProductionMasters": 5,
     "runtimeApproved": 0,
     "totalArtworkBytes": 65721195,
     "excludedNonArtwork": 3,
@@ -2736,11 +2761,87 @@
       }
     ],
     "runtimeProfiles": [],
-    "exceptions": [],
+    "exceptions": [
+      {
+        "milestone": "GFX-02",
+        "assetId": "abl-logo-primary",
+        "gitBlob": "635d94b5366dbed01057f78f8dba2a076e43bf23",
+        "approvedDimensions": [
+          1254,
+          1254
+        ],
+        "baselineDimensions": [
+          2048,
+          2048
+        ],
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json",
+        "disposition": "Original bytes approved; preserve native untagged PNG and actual alpha/edge extents; no strict export-profile compliance asserted. Future derived runtime exports remain subject to relevant layout and colour-management qualification; no runtime approval granted."
+      },
+      {
+        "milestone": "GFX-02",
+        "assetId": "abl-logo-alternate-02",
+        "gitBlob": "287350d0f02c653429ed24b14bddcf1ab88330f6",
+        "approvedDimensions": [
+          1536,
+          1024
+        ],
+        "baselineDimensions": [
+          2048,
+          2048
+        ],
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json",
+        "disposition": "Original bytes approved; preserve native untagged PNG and actual alpha/edge extents; no strict export-profile compliance asserted. Future derived runtime exports remain subject to relevant layout and colour-management qualification; no runtime approval granted."
+      },
+      {
+        "milestone": "GFX-02",
+        "assetId": "abl-logo-alternate-07",
+        "gitBlob": "28f06197864ed28425eacead3ecfd5fcacdfe1aa",
+        "approvedDimensions": [
+          1536,
+          1024
+        ],
+        "baselineDimensions": [
+          2048,
+          2048
+        ],
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json",
+        "disposition": "Original bytes approved; preserve native untagged PNG and actual alpha/edge extents; no strict export-profile compliance asserted. Future derived runtime exports remain subject to relevant layout and colour-management qualification; no runtime approval granted."
+      },
+      {
+        "milestone": "GFX-02",
+        "assetId": "abl-logo-alternate-20",
+        "gitBlob": "b3c5930c2101e70b3d09ee6205368d68650abc27",
+        "approvedDimensions": [
+          1536,
+          1024
+        ],
+        "baselineDimensions": [
+          2048,
+          2048
+        ],
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json",
+        "disposition": "Original bytes approved; preserve native untagged PNG and actual alpha/edge extents; no strict export-profile compliance asserted. Future derived runtime exports remain subject to relevant layout and colour-management qualification; no runtime approval granted."
+      },
+      {
+        "milestone": "GFX-02",
+        "assetId": "abl-wallpaper-title-screen",
+        "gitBlob": "f79b1d8a7334ed63a2413a93b055fa3a04987916",
+        "approvedDimensions": [
+          1672,
+          941
+        ],
+        "baselineDimensions": [
+          3840,
+          2160
+        ],
+        "approvalRef": "qualification/abl-gfx02/final/native-artwork-approval.json",
+        "disposition": "Original bytes approved; preserve native untagged PNG and actual alpha/edge extents; no strict export-profile compliance asserted. Future derived runtime exports remain subject to relevant layout and colour-management qualification; no runtime approval granted."
+      }
+    ],
     "pending": [
       "Production artwork, specialized asset counts, exact topology and actual rendering budgets",
       "Actual build/publication exclusion qualification at applicable integration milestones",
-      "Local normalized GFX-02 masters have passed technical export checks; not registered as physical repository assets until exact blob readback."
+      "Downstream rendering and publication only: runtime allowlist, layout clear space, colour-managed derived exports if needed, actual runtime integration checks."
     ]
   },
   "foundationQualification": {

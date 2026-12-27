@@ -35,6 +35,7 @@ jobs:
           artifact=os.environ["ORIGINAL_ARTIFACT"]
           def api(path, method="GET", data=None, raw=False):
               args=["gh","api","--method",method,path]
+              if raw: args+=["--allow-escape-sequences"]
               if data is not None: args+=["--input","-"]
               out=subprocess.check_output(args,input=json.dumps(data).encode() if data is not None else None)
               return out if raw else json.loads(out)

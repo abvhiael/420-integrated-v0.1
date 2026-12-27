@@ -16,6 +16,18 @@ import (
  locationmodel "github.com/420integrated/420-integrated/location/model"
 )
 
+// Linked events are only discoverable while their canonical places remain public.
+type eventPlaceFixture []locationmodel.Place
+func(p eventPlaceFixture)ListAll()[]locationmodel.Place{return p}
+func publicEventPlaces() eventPlaceFixture {
+ now:=time.Date(2026,9,20,12,0,0,0,time.UTC)
+ out:=eventPlaceFixture{}
+ for _,id:=range []string{"venue-1","venue-2"} {
+  out=append(out,locationmodel.Place{ID:id,Name:id,Category:locationmodel.CategoryVenue,Visibility:locationmodel.VisibilityPublic,Precision:locationmodel.PrecisionApproximate,Source:"canonical",Owner:locationmodel.SubjectRef{Type:"user",ID:"fixture-owner"},Region:"SK",Version:1,CreatedAt:now,UpdatedAt:now})
+ }
+ return out
+}
+
 func persistedEvent(id, place string, start time.Time) eventmodel.Event {
  return eventmodel.Event{
   ID:id,Organizer:locationmodel.SubjectRef{Type:"user",ID:"organizer"},
@@ -43,7 +55,7 @@ func TestEventsE2ERepositoryDiscoveryHTTPAndSDK(t *testing.T) {
  from,to:=start.Add(-time.Hour),start.Add(72*time.Hour)
  index:=discovery.New()
  if err:=index.Rebuild(store,from,to);err!=nil{t.Fatal(err)}
- server:=httptest.NewServer(httpapi.Server{Events:store,Discovery:index}.Handler());defer server.Close()
+ server:=httptest.NewServer(httpapi.Server{Places:publicEventPlaces(),Events:store,Discovery:index}.Handler());defer server.Close()
  client:=sdk.Client{BaseURL:server.URL,HTTP:server.Client()}
  query:=sdk.EventQuery{From:from,To:to,Limit:10}
  read:=func() []string {
@@ -68,7 +80,7 @@ func TestEventsE2ERepositoryDiscoveryHTTPAndSDK(t *testing.T) {
  // After a restart the public index must still exclude the persisted private event.
  store,err=eventrepo.OpenFileStore(path);if err!=nil{t.Fatal(err)}
  if err:=index.Rebuild(store,from,to);err!=nil{t.Fatal(err)}
- restarted:=httptest.NewServer(httpapi.Server{Events:store,Discovery:index}.Handler());defer restarted.Close()
+ restarted:=httptest.NewServer(httpapi.Server{Places:publicEventPlaces(),Events:store,Discovery:index}.Handler());defer restarted.Close()
  client.BaseURL=restarted.URL;client.HTTP=restarted.Client()
  if ids:=read();len(ids)!=0{t.Fatalf("persisted private event leaked: %v",ids)}
  // Publishing again requires a canonical version change and explicit rebuild.
@@ -96,7 +108,7 @@ func TestEventsE2ERecurrenceCancellationPlaceFilterAndPagination(t *testing.T){
  store,err=eventrepo.OpenFileStore(path);if err!=nil{t.Fatal(err)}
  from,to:=start.Add(-time.Hour),start.Add(4*24*time.Hour)
  index:=discovery.New();if err:=index.Rebuild(store,from,to);err!=nil{t.Fatal(err)}
- server:=httptest.NewServer(httpapi.Server{Events:store,Discovery:index}.Handler());defer server.Close()
+ server:=httptest.NewServer(httpapi.Server{Places:publicEventPlaces(),Events:store,Discovery:index}.Handler());defer server.Close()
  client:=sdk.Client{BaseURL:server.URL,HTTP:server.Client()}
  q:=sdk.EventQuery{From:from,To:to,PlaceID:"venue-1",Limit:10}
  view,err:=client.Events(context.Background(),q);if err!=nil{t.Fatal(err)}

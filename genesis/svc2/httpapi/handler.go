@@ -29,6 +29,7 @@ type Server struct {
 func (s Server) Handler() http.Handler {
  mux:=http.NewServeMux()
  mux.HandleFunc("GET /v1/places",s.places)
+ mux.HandleFunc("GET /v1/places/page",s.placePage)
  mux.HandleFunc("GET /v1/events",s.events)
  return mux
 }

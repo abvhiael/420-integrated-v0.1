@@ -13,7 +13,7 @@ Baseline `915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f` (initial inventory `df33444f
 | GROW-R07 | Environmental telemetry and equipment observation | CLOSED |
 | GROW-R08 | Harvest, inventory, traceability and analytics | CLOSED |
 | GROW-R09 | Dashboard completeness, accessibility and scaling | CLOSED |
-| GROW-R10 | 420Location, Registry and public discovery | PROPOSED |
+| GROW-R10 | 420Location, Registry and public discovery | QUALIFIED — INTEGRATION PENDING |
 | GROW-R11 | 420AI, 420Compute and private media | PROPOSED |
 | GROW-R12 | 420Notifications and durable event delivery | PROPOSED |
 | GROW-R13 | Ecosystem-wide interaction and privacy qualification | PROPOSED |
@@ -121,3 +121,7 @@ Local qualification passed: 74 Go unit tests/subtests, nine migration assertions
 ## GROW-R09 formal closeout — December 26, 2026
 
 [PR #1845](https://github.com/abvhiael/420-integrated-v0.1/pull/1845) merged at `845064fdcda2e85ced38bf2c0e43dc79540dda78`. Exact head `17ab354af7a5ac71e269490791c3cc4a6708d020`, qualified source `6eedc9e0f567018b8ace779d340ac3098dd2538d`, merged tree `fc17d9f28425de17c9b15eda5eb86847a846211b`: 34/34 PR paths match and all 25 concurrent main changes are preserved; zero mismatches. Eight exact-source scope checks passed, all 139 existing jobs skipped, eight existing scope slots reused. No unrelated application jobs executed or successful application suites repeated. The first qualification had a fixture-only missing tenant transaction context and two Go formatting discrepancies; corrective commercial and gateway tests passed. All 40 original and corrective qualification manifest entries and nine [permanent PR receipts](https://github.com/abvhiael/420-integrated-v0.1/tree/c4d9faba1cd190a4e39e808456d1c6464506d04b/qualification/17ab354af7a5ac71e269490791c3cc4a6708d020/grow-r09-pr-closeout) independently verified (**49/49**). GROW-R09 and local coverage finding GROW-AUD-008 CLOSED; GROW-AUD-014 remains OPEN for R15 reliability/capacity. GROW-R10 proposed, not initiated. Live provider execution, external delivery and testnet acceptance remain separately gated; no production capacity or deployment claim. Release NO_GO.
+
+## GROW-R10 qualification evidence
+
+The original run 52041027008 passed 57 Go tests/subtests, including the actual 640-listing lifecycle, nine JavaScript tests, static build and desktop/mobile Chromium. Three shared Event fixtures lacked a canonical public Places source and failed under the unchanged pre-existing visibility filter. The corrective run 52041319538 supplied canonical public places and passed eight test/subtest results, the outstanding Grow public server build, and private dependency isolation. Production source remained unchanged. All 28 archived evidence entries are retained; integration pending. Live endpoint remains R16-gated. Release NO_GO.

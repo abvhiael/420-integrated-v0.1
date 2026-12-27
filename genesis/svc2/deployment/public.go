@@ -48,7 +48,7 @@ func NewHandler(config Config)(http.Handler,error){
  load:=func()(*placerepo.FileStore,*eventrepo.FileStore,error){
   if _,err:=existingSnapshot(placesPath);err!=nil{return nil,nil,err}
   if _,err:=existingSnapshot(eventsPath);err!=nil{return nil,nil,err}
-  places,err:=placerepo.OpenFileStore(placesPath);if err!=nil{return nil,nil,err}
+  places,err:=placerepo.OpenExistingFileStore(placesPath);if err!=nil{return nil,nil,err}
   events,err:=eventrepo.OpenFileStore(eventsPath);if err!=nil{return nil,nil,err}
   return places,events,nil
  }

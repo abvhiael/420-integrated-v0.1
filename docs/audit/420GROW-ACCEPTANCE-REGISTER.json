@@ -4,7 +4,7 @@
   "baseline": "915e829f3932f8e0a1c342cef2f2fb1eee4fbd6f",
   "status": "OPEN",
   "release": "NO_GO",
-  "scope_authorization": "GROW-R01–R09 closed; GROW-R10 proposed, not initiated",
+  "scope_authorization": "GROW-R01–R09 closed; GROW-R10 assigned",
   "milestones": [
     {
       "id": "GROW-R01",
@@ -886,7 +886,39 @@
     {
       "id": "GROW-R10",
       "title": "420Location, Registry and public discovery",
-      "status": "PROPOSED"
+      "status": "IN_PROGRESS",
+      "qualification_status": "PASS_INTEGRATION_PENDING",
+      "qualified_sha": "4a3325187436d5de4c9a3f8af4c29e35131e769d",
+      "qualified_on": "2026-12-26",
+      "qualification_run": 52041319538,
+      "initial_qualification_sha": "02d52fffeea55e7f4f00d151cfd34760fb8393bd",
+      "initial_qualification_run": 52041027008,
+      "qualification": {
+        "initial_go_tests_and_subtests_passed": 57,
+        "corrective_go_tests_and_subtests_passed": 8,
+        "web_tests_passed": 9,
+        "chromium": "PASS",
+        "public_listings_traversed": 640,
+        "private_dependency_isolation": "PASS",
+        "build": "PASS",
+        "format": "PASS",
+        "source_lifecycle": "PASS"
+      },
+      "evidence": {
+        "initial_archive": "4aa76b74a5eac446dd81a9692920f9373cee4687",
+        "initial_entries": 19,
+        "corrective_archive": "478ef44a9b6b0c651385ea73fd4df84004168e44",
+        "corrective_entries": 9,
+        "manifest_entries_verified": 28
+      },
+      "integration": "PENDING",
+      "release": "NO_GO",
+      "ci": {
+        "initial_failure": "Three existing shared event tests constructed a nil canonical place source despite requiring linked public places; unchanged privacy filter correctly rejected them.",
+        "corrective_disposition": "Supplied canonical public place fixtures; retained production filter; reran only three affected tests and outstanding build/dependency checks.",
+        "successful_application_suites_repeated": 0,
+        "unrelated_workflows_executed": 0
+      }
     },
     {
       "id": "GROW-R11",

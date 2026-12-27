@@ -1,0 +1,98 @@
+name: CA-09 current public playability diagnostic
+on:
+  push:
+    branches: [implementation/ca-09-production]
+    paths: ['.github/workflows/ca09-live-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            bong-goggles/web/scripts/hr10-cloudflare-credentials.mjs
+            qualification/ca09/run-52141887650/candidate/PACKAGE.json
+            qualification/ca09/run-52141887650/publication/pages-after.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Read actual canonical deployment and compare live Canasta bytes
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          node --input-type=module - <<'JS' | tee evidence/deployment.log
+          import {cloudflareCredentials} from './bong-goggles/web/scripts/hr10-cloudflare-credentials.mjs';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          const {token,account}=cloudflareCredentials();
+          const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/bonggoggles',{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(30000)});
+          if(!r.ok)throw Error('Pages metadata HTTP '+r.status);const {result:p}=await r.json();const c=p.canonical_deployment;
+          const expected=JSON.parse(await readFile('qualification/ca09/run-52141887650/publication/pages-after.json','utf8'));
+          const pkg=JSON.parse(await readFile('qualification/ca09/run-52141887650/candidate/PACKAGE.json','utf8'));
+          const origin='https://bonggoggles.420integrated.org', paths=['core/classics.js','core/classics-ui.js','core/games-ui.js','core/canasta-release.js','core/canasta-table.js','core/canasta-table.html','games/canasta/play/index.html','core/canasta-online.html','games/canasta/online/index.html'];
+          const state={id:c.id,url:c.url,source:c.deployment_trigger?.metadata?.commit_hash,prior:expected.deployment,domains:p.domains,paths:[]};
+          for(const path of paths)for(const base of [origin,c.url]){
+            try{const res=await fetch(base+'/'+path,{cache:'no-store',signal:AbortSignal.timeout(20000)}),body=Buffer.from(await res.arrayBuffer()),sha=createHash('sha256').update(body).digest('hex'),expectedHash=pkg.files.find(x=>x.path===path)?.sha256;state.paths.push({base,path,status:res.status,url:res.url,sha,expectedHash,exact:sha===expectedHash,hasStart:body.includes(Buffer.from('id="ca-start"')),hasCanastaLocal:body.includes(Buffer.from('Play local Canasta')),locked:body.includes(Buffer.from('Authenticated online multiplayer is not released'))});}
+            catch(e){state.paths.push({base,path,error:String(e)})}
+          }
+          await writeFile('evidence/CURRENT-DEPLOYMENT.json',JSON.stringify(state,null,2)+'\n');console.log(JSON.stringify(state,null,2));
+          JS
+      - name: Install only live diagnostic browser
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test fresh real visitor catalogue and ordinary local start
+        run: |
+          set -euo pipefail
+          node --input-type=module - <<'JS' | tee evidence/browser.log
+          import {chromium} from 'playwright';
+          import {writeFile} from 'node:fs/promises';
+          const origin='https://bonggoggles.420integrated.org',browser=await chromium.launch(),results=[];
+          async function visit(name,start,viewport,entry){
+            const page=await browser.newPage({viewport}),result={name,start,viewport,errors:[],consoleErrors:[],failed:[],responses:[],navigations:[]};
+            page.on('pageerror',e=>result.errors.push(e.message));
+            page.on('console',m=>{if(m.type()==='error')result.consoleErrors.push(m.text())});
+            page.on('requestfailed',r=>result.failed.push({url:r.url(),error:r.failure()?.errorText}));
+            page.on('response',r=>{if(r.status()>=400)result.responses.push({url:r.url(),status:r.status()})});
+            page.on('framenavigated',f=>{if(f===page.mainFrame())result.navigations.push(f.url())});
+            try{
+              const response=await page.goto(origin+start,{waitUntil:'domcontentloaded',timeout:30000});result.initialStatus=response?.status();
+              if(entry==='title'){const link=page.getByRole('link',{name:'Canasta',exact:true}).first();await link.waitFor({timeout:15000});await link.click();const play=page.getByRole('link',{name:'Play local Canasta (no account or wallet)',exact:true}).first();await play.waitFor({timeout:15000});await play.click();}
+              if(entry==='catalogue'){const play=page.getByRole('link',{name:'Play local Canasta (no account or wallet)',exact:true}).first();await play.waitFor({timeout:15000});await play.click();}
+              if(entry==='classics'){const play=page.getByRole('link',{name:'Play local Canasta',exact:true}).first();await play.waitFor({timeout:15000});await play.click();}
+              await page.locator('#ca-start').waitFor({timeout:15000});
+              await page.locator('#ca-count').selectOption('2');
+              await page.locator('#ca-start').click();
+              await page.locator('#ca-game').waitFor({state:'visible',timeout:20000});
+              await page.waitForFunction(()=>document.querySelector('#ca-game')?.dataset.busy==='false',{timeout:30000});
+              result.handCards=await page.locator('#ca-hand [data-card]').count();
+              result.status=await page.locator('#ca-status').textContent();
+              result.passed=result.handCards>0;
+              if(!result.passed)throw Error('No playable hand after fresh start');
+            }catch(e){result.passed=false;result.error=String(e);result.body=(await page.locator('body').innerText().catch(()=>'' )).slice(0,1500);}
+            finally{result.finalUrl=page.url();await page.screenshot({path:'evidence/'+name+'.png',fullPage:true}).catch(()=>{});results.push(result);console.log(JSON.stringify(result,null,2));await page.close();}
+          }
+          try{
+            await visit('games-catalogue','/games',{width:1440,height:900},'catalogue');
+            await visit('games-title','/games',{width:1440,height:900},'title');
+            await visit('classics-catalogue','/classics',{width:1440,height:900},'classics');
+            await visit('mobile-direct','/games/canasta/play/',{width:390,height:844},'direct');
+          }finally{await browser.close();await writeFile('evidence/LIVE-DIAGNOSTIC.json',JSON.stringify({origin,results},null,2)+'\n');}
+          if(results.some(r=>!r.passed))process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ca09-current-live-diagnostic
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14

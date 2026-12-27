@@ -23,6 +23,7 @@ contract MockStorageRecordings420 {
         status[RecordingId.unwrap(recordingId)] = status_;
         creator[RecordingId.unwrap(recordingId)] = creatorId;
     }
+    function recording(RecordingId) external pure returns (Recording420 memory r) { r.masterHash = keccak256("audio"); }
     function statusOf(RecordingId recordingId) external view returns (AssetStatus) { return status[RecordingId.unwrap(recordingId)]; }
     function registrantProfileOf(RecordingId recordingId) external view returns (CreatorId) { return creator[RecordingId.unwrap(recordingId)]; }
 }
@@ -90,6 +91,20 @@ contract StorageSourceRegistry420Test {
         require(oldSource.state == StorageSourceRegistry420.SourceState.RETIRED, "old source not retired");
         require(newSource.state == StorageSourceRegistry420.SourceState.ACTIVE, "replacement not active");
         require(newSource.contentHash == keccak256("audio"), "content identity changed");
+    }
+
+    function testRejectWrongContentAndPreferHealthyReplica() public {
+        vm.expectRevert(CreativeErrors420.InvalidSource.selector);
+        vm.prank(ARTIST);
+        registry.addSource(RECORDING, keccak256("A"), keccak256("a"), keccak256("wrong"), keccak256("proof"), 1);
+        vm.prank(ARTIST);
+        uint64 primary = registry.addSource(RECORDING, keccak256("A"), keccak256("a"), keccak256("audio"), keccak256("proof"), 1);
+        vm.prank(ARTIST);
+        uint64 second = registry.addSource(RECORDING, keccak256("B"), keccak256("b"), keccak256("audio"), keccak256("proof"), 10);
+        vm.prank(ARTIST);
+        registry.updateSourceState(RECORDING, primary, StorageSourceRegistry420.SourceState.DEGRADED, keccak256("degraded"));
+        (uint64 chosen,) = registry.bestAvailableSource(RECORDING);
+        require(chosen == second, "healthy replica preferred");
     }
 
     function testUnauthorizedAccountCannotManageSources() public {

@@ -41,7 +41,14 @@ contract MockPlaybackStorageSource420 is IPlaybackStorageSource420 {
     }
 }
 
+contract MockPlaybackCatalog420 is IPlaybackCatalog420 {
+    bool public allowed = true;
+    function setAllowed(bool value) external { allowed = value; }
+    function isTrackDistributionAuthorized(uint256 releaseId, RecordingId) external view returns (bool) { return allowed && releaseId == 1; }
+}
+
 contract PlaybackResolver420Test {
+    MockPlaybackCatalog420 private catalog;
     RecordingId private constant RECORDING = RecordingId.wrap(7);
     bytes32 private constant MASTER = keccak256("master");
 
@@ -52,7 +59,8 @@ contract PlaybackResolver420Test {
     function setUp() public {
         media = new MockPlaybackMediaManifest420();
         storageSources = new MockPlaybackStorageSource420();
-        resolver = new PlaybackResolver420(address(media), address(storageSources));
+        catalog = new MockPlaybackCatalog420();
+        resolver = new PlaybackResolver420(address(media), address(storageSources), address(catalog));
 
         media.setManifest(
             RECORDING,
@@ -85,7 +93,7 @@ contract PlaybackResolver420Test {
             })
         );
 
-        PlaybackResolver420.PlaybackResolution420 memory resolution = resolver.resolve(RECORDING);
+        PlaybackResolver420.PlaybackResolution420 memory resolution = resolver.resolvePublished(1, RECORDING);
         require(resolution.recordingId == 7, "recording identity");
         require(resolution.mediaRevision == 3, "media revision");
         require(resolution.sourceId == 2, "source id");
@@ -110,7 +118,7 @@ contract PlaybackResolver420Test {
             })
         );
 
-        PlaybackResolver420.PlaybackResolution420 memory resolution = resolver.resolve(RECORDING);
+        PlaybackResolver420.PlaybackResolution420 memory resolution = resolver.resolvePublished(1, RECORDING);
         require(resolution.sourceId == 4, "fallback source");
         require(resolution.sourceState == uint8(IPlaybackStorageSource420.SourceState.DEGRADED), "degraded state");
     }
@@ -131,7 +139,7 @@ contract PlaybackResolver420Test {
             })
         );
 
-        try resolver.resolve(RECORDING) returns (PlaybackResolver420.PlaybackResolution420 memory) {
+        try resolver.resolvePublished(1, RECORDING) returns (PlaybackResolver420.PlaybackResolution420 memory) {
             revert("expected content mismatch revert");
         } catch (bytes memory reason) {
             require(_selector(reason) == CreativeErrors420.InvalidState.selector, "wrong revert");
@@ -154,7 +162,7 @@ contract PlaybackResolver420Test {
             })
         );
 
-        try resolver.resolve(RECORDING) returns (PlaybackResolver420.PlaybackResolution420 memory) {
+        try resolver.resolvePublished(1, RECORDING) returns (PlaybackResolver420.PlaybackResolution420 memory) {
             revert("expected unavailable revert");
         } catch (bytes memory reason) {
             require(_selector(reason) == CreativeErrors420.InvalidState.selector, "wrong revert");
@@ -162,11 +170,19 @@ contract PlaybackResolver420Test {
     }
 
     function testZeroRecordingIdFailsClosed() public {
-        try resolver.resolve(RecordingId.wrap(0)) returns (PlaybackResolver420.PlaybackResolution420 memory) {
+        try resolver.resolvePublished(1, RecordingId.wrap(0)) returns (PlaybackResolver420.PlaybackResolution420 memory) {
             revert("expected zero id revert");
         } catch (bytes memory reason) {
             require(_selector(reason) == CreativeErrors420.InvalidId.selector, "wrong revert");
         }
+    }
+
+    function testLegacyResolutionAndWithdrawnReleaseRejected() public {
+        try resolver.resolve(RECORDING) returns (PlaybackResolver420.PlaybackResolution420 memory) { revert("legacy bypass"); }
+        catch (bytes memory reason) { require(_selector(reason) == CreativeErrors420.MissingAuthorization.selector, "legacy selector"); }
+        catalog.setAllowed(false);
+        try resolver.resolvePublished(1, RECORDING) returns (PlaybackResolver420.PlaybackResolution420 memory) { revert("withdrawal bypass"); }
+        catch (bytes memory reason) { require(_selector(reason) == CreativeErrors420.MissingAuthorization.selector, "withdrawal selector"); }
     }
 
     function _selector(bytes memory reason) private pure returns (bytes4 selector) {

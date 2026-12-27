@@ -23,6 +23,7 @@ contract MockMediaRecordings420 {
         status[RecordingId.unwrap(recordingId)] = status_;
         creator[RecordingId.unwrap(recordingId)] = creatorId;
     }
+    function recording(RecordingId) external pure returns (Recording420 memory r) { r.masterHash = keccak256("master-v1"); r.provenanceHash = keccak256("provenance-v1"); r.mediaManifestHash = keccak256("manifest-v1"); }
     function statusOf(RecordingId recordingId) external view returns (AssetStatus) {
         return status[RecordingId.unwrap(recordingId)];
     }
@@ -60,8 +61,8 @@ contract MediaManifestRegistry420Test {
         vm.prank(ARTIST);
         registry.publishMediaManifest(
             RECORDING,
-            keccak256("manifest-v2"), keccak256("master-v2"), keccak256("tech-v2"),
-            keccak256("storage-v2"), keccak256("provenance-v2"), 241000
+            keccak256("manifest-v2"), keccak256("master-v1"), keccak256("tech-v2"),
+            keccak256("storage-v2"), keccak256("provenance-v1"), 241000
         );
 
         MediaManifestRegistry420.MediaManifest420 memory current_ = registry.current(RECORDING);
@@ -70,6 +71,12 @@ contract MediaManifestRegistry420Test {
         require(current_.durationMs == 241000, "current duration");
         require(first.revision == 1, "history revision");
         require(first.durationMs == 240000, "history mutated");
+    }
+
+    function testWrongMasterRejected() public {
+        vm.expectRevert(CreativeErrors420.InvalidSource.selector);
+        vm.prank(ARTIST);
+        registry.publishMediaManifest(RECORDING, keccak256("manifest-v1"), keccak256("wrong"), keccak256("tech"), keccak256("storage"), keccak256("provenance-v1"), 240000);
     }
 
     function testUnauthorizedAccountCannotPublish() public {

@@ -106,3 +106,5 @@ def main():
     print(json.dumps({"scope":"PASS","head":head,"base":base,"qualified_source":QUALIFIED,"manifest_entries_verified":total,"reviewer_receipt_sha256":hashlib.sha256(receipt).hexdigest(),"go_passes":49,"web_passes":16,"unchanged_executable_jobs":count,"exact_paths":sorted(EXPECTED),"concurrent_disjoint_paths":len(concurrent)},indent=2))
     with open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write("isolated=true\n")
 if __name__=="__main__": main()
+
+# Activate exact-source PR scope and independent readback; no application execution.

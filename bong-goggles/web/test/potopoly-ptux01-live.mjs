@@ -47,7 +47,8 @@ try{
   },{seed});
   p.on('dialog',d=>d.accept());
   await p.goto(origin+'/games/potopoly/');
-  await p.waitForFunction(()=>!document.querySelector('#pt-start')?.disabled&&!!document.querySelector('#pt-start'),null,{timeout:60000});
+  try{await p.waitForFunction(()=>!document.querySelector('#pt-start')?.disabled&&!!document.querySelector('#pt-start'),null,{timeout:60000});}
+  catch(e){console.error('PT-UX01 initialization diagnostics',JSON.stringify({errors,failures,status:await p.locator('#pt-status').textContent(),url:p.url()}));throw e;}
   phase='setup';await p.locator('#pt-count').selectOption(String(config.seats));await p.locator('#pt-mode').selectOption(config.mode);await p.locator('#pt-speed').selectOption('step');
   await p.locator('#pt-motion').selectOption(config.reduced?'reduce':'system');
   phase='start';await p.locator('#pt-start').click();
@@ -85,7 +86,7 @@ try{
   await p.locator('#pt-card-continue').click();phase='reload';await p.reload();await p.waitForFunction(()=>!document.querySelector('#pt-resume')?.disabled&&!!document.querySelector('#pt-resume'),null,{timeout:60000});phase='resume';await p.locator('#pt-resume').click();
   assert.deepEqual(await state(),paid,'resume preserves exact paid state and positions');
   assert.equal(await p.locator('#pt-cash-canvas').getAttribute('data-animations'),'0','no historical payment replay');assert.equal(await p.locator('#pt-token-canvas').getAttribute('data-positions'),[24,...Array(config.seats-1).fill(20)].join(','));
-  phase='rules';await p.locator('#pt-rules').click();assert.ok((await p.locator('#pt-rule-dialog').textContent()).includes('at Harvest Day'));await p.locator('#pt-close').click();
+  phase='rules';await p.locator('#pt-rules').click();assert.ok((await p.locator('#pt-rule-dialog').textContent()).includes('on Harvest Day'));await p.locator('#pt-close').click();
   for(const item of new Set(cancelled.map(v=>v.url))){const path=new URL(item).pathname.slice(1);assert.ok(manifest.has(path),'unmanifested cancelled asset');await verifyAsset(path);await p.evaluate(async src=>{const image=new Image();image.src=src;await image.decode();if(!image.naturalWidth)throw Error('decode '+src);},item);}
   assert.deepEqual(errors,[]);assert.deepEqual(failures,[]);assert.deepEqual(socialRequests,[]);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   const summary={config,initialRender,trace,midflight,flightDraws:flightDraws.length,paid:paid.pot,paymentLedger:paid.ledger,restored:true,missing:failures,errors,socialRequests,cancelled:cancelled.length};

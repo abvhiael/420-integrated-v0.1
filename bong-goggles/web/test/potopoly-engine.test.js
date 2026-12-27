@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {writeFileSync} from 'node:fs';
+import {actingSeat,publicBotView,createPotopolyPolicy} from '../core/potopoly-bot.js';
 import {RULES,BOARD,CARDS,newGame,applyCommand,rentDue,shuffleDecks,restoreGame,validateCardState,validateLedger,denominations,DENOMINATIONS} from '../core/potopoly-engine.js';
 
 const trace=[],counts={accepted:0,rejected:0,scenarios:0,completedMatches:0,cards:0,ledgerEntries:0,contributions:0,collections:0,writeOffs:0};
@@ -230,10 +231,26 @@ function policy(t,rng){
  }
  assert.fail('unknown phase '+phase);
 }
-test('PT-04 full-match replay with actual cards and invariant coverage',()=>{
+test('PT-04 historical Chill Zone full-match replay with original synthetic policy',()=>{
  const outcomes=[];
- for(const [n,seed] of [[2,17],[4,197],[6,613]]){const t=scenario('match-'+n,n),rng=random(seed);let i=0;for(;i<12000&&t.s.phase!=='complete';i++)policy(t,rng);const done=t.s.phase==='complete';if(done)counts.completedMatches++;outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});}
- assert.equal(counts.completedMatches,3,'all three full-card matches must complete');console.log(JSON.stringify({outcomes,...counts}));
+ for(const [n,seed] of [[2,17],[4,197],[6,613]]){const t=scenario('legacy-match-'+n,n),rng=random(seed);let i=0;for(;i<12000&&t.s.phase!=='complete';i++)policy(t,rng);outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});}
+ console.log(JSON.stringify({historicalSynthetic:outcomes}));
+ assert.ok(outcomes.every(x=>x.phase==='complete'),'all historical synthetic replay fixtures must complete');
+});
+test('PT-UX01 Harvest Day full matches with unmodified production AI and exact state parity',()=>{
+ const outcomes=[];
+ for(const [n,seed] of [[2,17],[4,197],[6,613]]){
+  const t=scenario('match-'+n,n,null,seed),policies=Array.from({length:n},(_,i)=>createPotopolyPolicy(['Easy','Medium','Hard'][i%3])),rng=random(seed^0x9e3779b9);
+  assert.ok(t.s.players.every(p=>p.position===20&&p.cash===1500));assert.equal(t.s.pot,0);
+  let i=0;for(;i<6000&&t.s.phase!=='complete';i++){
+   const actor=actingSeat(t.s),intent=policies[actor].decide(publicBotView(t.s,actor)),{kind,...args}=intent;
+   if(kind==='roll'){args.d1=1+rng(6);args.d2=1+rng(6);}t.do(kind,{...args,actor});
+  }
+  if(t.s.phase==='complete')counts.completedMatches++;
+  outcomes.push({seats:n,seed,commands:i,phase:t.s.phase,winner:t.s.winner});
+ }
+ console.log(JSON.stringify({harvestProductionPolicy:outcomes,...counts}));
+ assert.equal(counts.completedMatches,3,'all three Harvest Day production-policy matches must complete');
 });
 test.after(()=>{if(process.env.PT05_TRACE)writeFileSync(process.env.PT05_TRACE,trace.map(x=>JSON.stringify(x)).join('\n')+'\n');if(process.env.PT05_SUMMARY)writeFileSync(process.env.PT05_SUMMARY,JSON.stringify(counts,null,2)+'\n');});
 

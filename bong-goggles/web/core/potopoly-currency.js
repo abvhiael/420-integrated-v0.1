@@ -86,15 +86,7 @@ export async function mountJackpot({canvas,total,inventory,status,window:win=glo
      if(n.count>1){flight.font='bold 17px system-ui';flight.textAlign='center';flight.fillStyle='#fff5d5';flight.strokeStyle='#172117';flight.lineWidth=3;flight.strokeText('×'+fmt(n.count),0,h/2);flight.fillText('×'+fmt(n.count),0,h/2);}flight.restore();
     }
     // A readable confirmation accompanies the physical notes during the flight.
-    const text=(entry.reason==='high-risk'?'HIGH RISK':entry.reason==='chill'?'JACKPOT':entry.reason.toUpperCase())+' · {const a=out?s.x:edge,b=out?edge:s.x;sprite({...s,x:a+(b-a)*ease,y:out?s.y+(CASH_HEIGHT/2-s.y)*ease:CASH_HEIGHT/2+(s.y-CASH_HEIGHT/2)*ease,angle:s.angle+(out?ease:1-ease)*.6},Math.min(1,4*(out?1-t:t+.1)));}
-   raf=win.requestAnimationFrame(tick);
-  }
-  raf=win.requestAnimationFrame(tick);
- }
- canvas.dataset.animations='0';canvas.dataset.animating='false';
- return Object.assign(createJackpotController({render,animate,finish}),{setQuality(low){setCanvasResolution(canvas,CASH_WIDTH,CASH_HEIGHT,low);if(flightCanvas)setCanvasResolution(flightCanvas,size,size,low);finish();}});
-}
-+fmt(entry.amount)+(out?' FROM CHILL ZONE':' TO CHILL ZONE');
+    const text=(entry.reason==='high-risk'?'HIGH RISK':entry.reason==='chill'?'JACKPOT':entry.reason.toUpperCase())+' · $'+fmt(entry.amount)+(out?' FROM CHILL ZONE':' TO CHILL ZONE');
     flight.save();flight.font='bold 24px system-ui';flight.textAlign='center';flight.textBaseline='middle';const tw=flight.measureText(text).width;flight.fillStyle='#172117ee';flight.fillRect(center.x-tw/2-13,center.y-132,tw+26,38);flight.fillStyle='#fff5d5';flight.fillText(text,center.x,center.y-113);flight.restore();
    }else for(const s of f.notes){const a=out?s.x:edge,b=out?edge:s.x;sprite({...s,x:a+(b-a)*ease,y:out?s.y+(CASH_HEIGHT/2-s.y)*ease:CASH_HEIGHT/2+(s.y-CASH_HEIGHT/2)*ease,angle:s.angle+(out?ease:1-ease)*.6},Math.min(1,4*(out?1-t:t+.1)));}
    raf=win.requestAnimationFrame(tick);

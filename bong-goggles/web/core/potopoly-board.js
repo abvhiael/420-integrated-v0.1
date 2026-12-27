@@ -63,7 +63,7 @@ export function propertySlot(space){
 // Large upright building marker, anchored to its owned property on the inner edge.
 // Three grow-room levels are represented by one actual artwork plus its count.
 // Level four is the canonical Cannabis Complex, not a fourth grow room.
-export const IMPROVEMENT_WIDTH=88,IMPROVEMENT_HEIGHT=96,IMPROVEMENT_BADGE=40;
+export const IMPROVEMENT_WIDTH=88,IMPROVEMENT_HEIGHT=88,IMPROVEMENT_BADGE=40;
 export function improvementSlot(space){
  const p=propertySlot(space),depth=65;
  let x=p.x,y=p.y;
@@ -73,7 +73,7 @@ export function improvementSlot(space){
  else x-=depth;
  // At the Harvest corner keep adjacent, perpendicular markers separated.
  if(space===21)y=181;
- if(space===19)y=284;
+ if(space===19)y=276;
  return {x,y};
 }
 export function improvementView(p){
@@ -117,12 +117,12 @@ export async function mountBoard({canvas,seatList,propertySelect,propertyInfo,st
    const isComplex=m.kind==='complex',img=isComplex?complex:grow;
    ctx.save();ctx.strokeStyle=COLORS[m.owner];ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(m.x,m.y);ctx.stroke();
    ctx.translate(m.x,m.y);
-   ctx.fillStyle=isComplex?'#4a3216':'#142b20';ctx.fillRect(-44,-48,88,96);
-   ctx.strokeStyle=isComplex?'#ffdc76':COLORS[m.owner];ctx.lineWidth=5;ctx.strokeRect(-44,-48,88,96);
-   if(isComplex){ctx.strokeStyle=COLORS[m.owner];ctx.lineWidth=3;ctx.strokeRect(-38,-42,76,84);}
-   const scale=Math.min(84/img.width,74/img.height),w=img.width*scale,h=img.height*scale;
-   ctx.drawImage(img,-w/2,-h/2-7,w,h);
-   const bx=24,by=28;
+   ctx.fillStyle=isComplex?'#4a3216':'#142b20';ctx.fillRect(-44,-44,88,88);
+   ctx.strokeStyle=isComplex?'#ffdc76':COLORS[m.owner];ctx.lineWidth=5;ctx.strokeRect(-44,-44,88,88);
+   if(isComplex){ctx.strokeStyle=COLORS[m.owner];ctx.lineWidth=3;ctx.strokeRect(-38,-38,76,76);}
+   const scale=Math.min(84/img.width,68/img.height),w=img.width*scale,h=img.height*scale;
+   ctx.drawImage(img,-w/2,-h/2-6,w,h);
+   const bx=24,by=24;
    ctx.beginPath();ctx.arc(bx,by,IMPROVEMENT_BADGE/2,0,Math.PI*2);ctx.fillStyle=isComplex?'#ffdc76':'#f4f6db';ctx.fill();ctx.strokeStyle='#142019';ctx.lineWidth=3;ctx.stroke();
    ctx.fillStyle='#142019';ctx.font='bold 31px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(m.badge,bx,by+1);
    ctx.restore();

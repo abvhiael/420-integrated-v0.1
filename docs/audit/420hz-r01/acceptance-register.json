@@ -6,9 +6,20 @@
     {
       "id": "HZ-R01",
       "title": "Canonical inventory, dependency closure and audit reconciliation",
-      "status": "IMPLEMENTATION_PARTIAL_QUALIFICATION_OPEN",
-      "qualificationSha": null,
-      "evidence": null
+      "status": "CLOSED_ON_MAIN_INTEGRATION",
+      "qualificationSha": "d8959f29decf89a79247f170c4f04c85e489a406",
+      "evidence": {
+        "run": 52170240936,
+        "job": 161323424851,
+        "artifact": 17999854668,
+        "archiveCommit": "26f91596e49ad3057085c8793f6deaec367982a7",
+        "archiveUrl": "https://github.com/abvhiael/420-integrated-v0.1/tree/26f91596e49ad3057085c8793f6deaec367982a7/qualification/d8959f29decf89a79247f170c4f04c85e489a406",
+        "archiveReadbackFiles": 18,
+        "internalManifestChecks": 10,
+        "archiveRetentionRun": 52172374062,
+        "artifactSha256": "e785e3723fd350c40667523132c20b6b047d3578e4ead2f6671ef40190ab90a7",
+        "scope": "Static inventory and audit reconciliation. Status effective only when reconciliation commit is integrated into main; no runtime or testnet readiness implied."
+      }
     },
     {
       "id": "HZ-R02",
@@ -177,7 +188,7 @@
           }
         ]
       },
-      "disposition": "Preserve historical documentary evidence and original source SHAs; no original artifact or SHA256 integrity pass claimed. Recovery of original artifacts remains open."
+      "disposition": "Historical documentary records retained and PR merge independently verified. Three original workflow receipts and archive paths unavailable; no original historical artifact integrity pass or current qualification credit. HZ-R18 must qualify current applicable source without relying on these unavailable artifacts."
     }
   },
   "liveGate": {
@@ -208,11 +219,33 @@
     "testnetReady": false,
     "productionReady": false
   },
-  "r01Outstanding": [
-    "Full checkout source-language dependency and cross-service validation; literal source imports are resolved but compiler/runtime compatibility remains unqualified",
-    "Exhaustive reverse dependency closure beyond indexed keyword candidates",
-    "Resolve or explicitly disposition all non-import references, including document, schema, workflow, deployment and dynamic service references",
-    "Exact-head CI scope and required qualification",
-    "Durable qualification evidence and applicable PR integration"
-  ]
+  "r01Outstanding": [],
+  "r01ScopeDisposition": {
+    "static": "PASS — full-checkout literal scanner, inventory/graph/logical interface correspondence and explicit known-reference dispositions",
+    "semantic": "Runtime, ABI, actual API/schema and dynamic deployment compatibility not qualified; responsible milestones remain OPEN. Keyword discovery is not exhaustive semantic language analysis.",
+    "historical": "Dispositioned unavailable originals; no integrity claim.",
+    "prScope": {
+      "baselineTarget": "83dd2ad37d4f50ea96f6ff55ad533e7f275871e0",
+      "reconciledTarget": "d3ccf29d0986788b21e12d218c486442d54b61d5",
+      "scope": "seven audit-directory files only",
+      "possiblePRWorkflow": "420Docs Qualification",
+      "jobGate": "audit/ branch excludes qualify job; other app-specific jobs have unrelated branch predicates",
+      "expectedMergeWorkflows": [
+        "420Docs Qualification",
+        "420Docs Pages"
+      ],
+      "excluded": [
+        "ResourceProtocol Audit",
+        "Resource 8A8",
+        "unrelated application/runtime qualification"
+      ],
+      "note": "Observe actual PR and merge checks before closure."
+    }
+  },
+  "roadmapReconciliation": {
+    "preTestnet": "HZ-R01–HZ-R18 (this canonical register and findings ownership)",
+    "historical": "docs/420HZ-GENERATE-COMMUNITY-AWARDS-ROADMAP.md",
+    "live": "docs/audit/420HZ-TESTNET-DEFERRED-INTEGRATION-ROADMAP.md",
+    "rule": "Preserve historical HZ-GCA identifiers; HZ-GCA-18/HZ-TN-01–12 open and HZ-GCA-19 deferred. HZ-AUDIT-7 activation references are legacy wording, not an independent completed gate. No testnet or production promotion."
+  }
 }

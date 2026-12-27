@@ -199,8 +199,9 @@
       "priority": "P1",
       "description": "Historical roadmap/status mismatch",
       "owner": "HZ-R01",
-      "status": "OPEN",
-      "classification": "audit intake, not a confirmed vulnerability"
+      "status": "DISPOSITIONED_HISTORICAL_RECONCILIATION",
+      "classification": "audit intake, not a confirmed vulnerability",
+      "resolution": "Historical merged head verified; original workflow/archive evidence unavailable, retained documentary claims only. HZ-R18 must obtain current evidence and must not rely on unavailable historical artifacts."
     },
     {
       "id": "HZ-F26",
@@ -226,6 +227,310 @@
       "id": "R01-D03",
       "description": "Creative Indexer has no checked-in package lock within its directory",
       "disposition": "HZ-R17: reproducibility and dependency lock qualification"
+    },
+    {
+      "id": "R01-D04",
+      "description": "BongGoggles/Wallet navigation uses 420hz.420integrated.org but HZ web deployment config identifies hz.420integrated.org; no alias or redirect qualification evidence.",
+      "disposition": "HZ-R06/HZ-R16: verify deployment ownership/alias/redirect then reconcile affected navigation links."
+    },
+    {
+      "id": "R01-D05",
+      "description": "420ID PostgreSQL fixture enrolls 420hz subjects; fixture does not establish production enrolment, authentication or canonical Wallet/Identity bindings.",
+      "disposition": "HZ-R08: qualify actual authorized app-scoped identity boundary."
+    },
+    {
+      "id": "R01-D06",
+      "description": "Shared SystemAccess reverse closure includes unrelated contracts and consumers; not an indication of app-to-app dependency.",
+      "disposition": "815 additional reverse consumers through shared infrastructure are excluded from 420Hz-specific test scope unless shared source changes. No direct reverse consumers beyond owned roots were found in scanned literal graph."
+    },
+    {
+      "id": "R01-D07",
+      "description": "Historical workflow receipts 37960659496, 37960449378 and 37869728517 and corresponding exact-SHA archive paths unavailable.",
+      "disposition": "Historical documentary evidence retained; no historical artifact checksum qualification claimed, no reliance for current freeze; HZ-R18 requires new applicable evidence."
     }
-  ]
+  ],
+  "fullCheckoutReview": {
+    "qualificationSha": "d8959f29decf89a79247f170c4f04c85e489a406",
+    "archiveCommit": "26f91596e49ad3057085c8793f6deaec367982a7",
+    "sourceEvidence": "extracted/literal-closure.json and extracted/references.txt",
+    "trackedBlobs": 25889,
+    "candidateSources": 11700,
+    "forwardLiteralFiles": 236,
+    "reverseLiteralFilesIncludingShared": 1049,
+    "directOwnedEdges": 161,
+    "allReportedEdges": 3801,
+    "unresolvedReportedRelativeImports": 0,
+    "externalSpecifiers": 69,
+    "ownedExternalImports": 57,
+    "sharedReverseOnlyExternalImports": 12,
+    "referenceLines": 1670,
+    "referenceFiles": 236,
+    "referenceFilesWithinInventory": 178,
+    "referenceFilesOutsideInventory": 58,
+    "externalReferenceGroups": [
+      {
+        "classification": "Historical documentation, cross-audit records or application roadmap references; not executable import edges. Arbitration references specifically describe disabled/no adopted remedy executor, HZ-R12 owns integration. Preserve all original records.",
+        "files": [
+          {
+            "path": "README.md",
+            "blob": "9afd5c64fc9f6433a4a07feccc8db6d054cb3dce"
+          },
+          {
+            "path": "docs/420-PULSE-V1-MODEL.md",
+            "blob": "443eb9e56ca53f50256490edb836138b197fe9e9"
+          },
+          {
+            "path": "docs/420WALLET-W14.5-APP-CATALOG.md",
+            "blob": "f23afb1fdab3e108701660297a874169662f452b"
+          },
+          {
+            "path": "docs/ROADMAP.md",
+            "blob": "ba28bb9732eb254a5b1ce4c2f794a89b59e79777"
+          },
+          {
+            "path": "docs/architecture/index.md",
+            "blob": "08931b711126186a29b53e26c84dd80932ca7840"
+          },
+          {
+            "path": "docs/audit/420AI-AUDIT-10.1-CURRENT-MAIN-INVENTORY.json",
+            "blob": "a6249db49a0aa991459217491c7d87c5d9697000"
+          },
+          {
+            "path": "docs/audit/420ARBITRATION-ARB-PRE-07-CONSUMER-INTEGRATION.md",
+            "blob": "77012f5c68090a3ad552b8ae401fabcf74e502c2"
+          },
+          {
+            "path": "docs/audit/420ARBITRATION-ARB-PRE-08-SECURITY.md",
+            "blob": "975d2cb64cb666502eb8dfbd50b313ed0be9f0c9"
+          },
+          {
+            "path": "docs/audit/420ARBITRATION-AUDIT-REMEDIATION-ROADMAP.md",
+            "blob": "fec200ede47219cd428d94ed0d1f01f0ea1f5a69"
+          },
+          {
+            "path": "docs/audit/DOOBR-RM01-BASELINE.md",
+            "blob": "876157aa5a9049531d8838cfe6e830264d00f54b"
+          },
+          {
+            "path": "docs/audit/DOOBR-RM15-UNIFIED.md",
+            "blob": "ff7ee3f44df3b29f8d2f420bd98f2e5b7375daa7"
+          },
+          {
+            "path": "docs/audit/DOOBR-TESTNET-DEFERRED-QUALIFICATION-ROADMAP.md",
+            "blob": "3058efc1295735f3f637c4bb8ee876b85ad6ca21"
+          },
+          {
+            "path": "docs/bnb/BNB-2.15-PHASE2-LEVEL3-CLOSEOUT.md",
+            "blob": "beebc2910eea8cd1175c898d7ea0aa800c7b4b45"
+          },
+          {
+            "path": "docs/bnb/BNB-3.1-PHASE2-HANDOFF.md",
+            "blob": "d51895c42733350f650f7114f401c3d75a562215"
+          },
+          {
+            "path": "docs/bnb/BNB-4.11-M4B-LEVEL2.md",
+            "blob": "2c17254437a972e9982b7d473875e58af15229b9"
+          },
+          {
+            "path": "docs/bnb/BNB-4.12-LEVEL3-WIP-RECONCILIATION.md",
+            "blob": "cce1378af2ee9d685b568999b26655468f718b87"
+          },
+          {
+            "path": "docs/bnb/BNB-4.12-PHASE4-LEVEL3-CLOSEOUT.md",
+            "blob": "b041f7d5cba83218add0e99ae244f5c800ed0e05"
+          },
+          {
+            "path": "docs/bnb/BNB-4.6-BOOKING-ECONOMIC-LEVEL1.md",
+            "blob": "b9c7d5596a57d8113747c11410da00a930f031d0"
+          },
+          {
+            "path": "docs/bnb/BNB-4.7-M4A-LEVEL2.md",
+            "blob": "c5d4010333e09f43fcbc721f1bfcbf5c9c137b7f"
+          },
+          {
+            "path": "docs/bnb/BNB-4.8-HOST-CASEWORK-LEVEL1.md",
+            "blob": "4e798449fdec5a3f35f3be3061e687a607de66da"
+          },
+          {
+            "path": "docs/bnb/BNB-4.9-ACCESSIBILITY-LEVEL1.md",
+            "blob": "17e0083372e3d240e981f44ce502501fd3bce0d3"
+          },
+          {
+            "path": "docs/bnb/BNB-5.1-INTEGRATED-BASELINE.md",
+            "blob": "3818bea40164c254b48dce8f3f8ec9d59d3d30df"
+          },
+          {
+            "path": "docs/bnb/BNB-5.1-LEVEL1-CERTIFICATE.md",
+            "blob": "8456079a9b029ae1e919c8884f39cb625ffb6ae6"
+          },
+          {
+            "path": "docs/bnb/BNB-5.2-LEVEL1-CERTIFICATE.md",
+            "blob": "9ca168fd4da0bba6be3c6d88d133d1b6ab2c2210"
+          },
+          {
+            "path": "docs/commerce/COM-7-LEVEL3-QUALIFICATION-STATUS.json",
+            "blob": "f7a85c17cad1ed7ea881b7ab982ebc743befc022"
+          },
+          {
+            "path": "docs/commerce/COM-7-LEVEL3-TEST-INVENTORY.json",
+            "blob": "1aec5f2dc2745ae82870baf72b764ff7c3772d49"
+          },
+          {
+            "path": "docs/commerce/COM-7-SECURITY-OPS-TRACKER.md",
+            "blob": "4d593522f8a9389c5f5b114a3492aac3b248a411"
+          },
+          {
+            "path": "docs/commerce/HSM-ACCEPTANCE.json",
+            "blob": "311e239aa9e9de1508818070fea4d0960939595b"
+          },
+          {
+            "path": "docs/compliance/C01.1-INVENTORY.json",
+            "blob": "b485f61d351f6704f441ab2b387cfebef5d3340b"
+          },
+          {
+            "path": "docs/compliance/qualification/C01.1-level1.json",
+            "blob": "a0c982c1de5b2243801cfb227979738c45256264"
+          },
+          {
+            "path": "docs/compliance/qualification/C01.2-level1.json",
+            "blob": "2a9b0b6a04e0e293118a7cd96c22e38992f17d43"
+          },
+          {
+            "path": "docs/compliance/qualification/C01.3-level1.json",
+            "blob": "4c4e1e023804aa8c4516eadc3a49c70d6cc66b96"
+          },
+          {
+            "path": "docs/compliance/qualification/C06.2-level1.json",
+            "blob": "015a0e35d536cf0a4193f953edd720b169dd9cba"
+          },
+          {
+            "path": "docs/compliance/qualification/C06.3-level1.json",
+            "blob": "3dc9b1ff1a72fd79596a4e9cf9e5dcc5986cab34"
+          },
+          {
+            "path": "docs/compliance/qualification/C06.4-level1.json",
+            "blob": "e619b7a2f11283b87eca4360a2e533a12c661679"
+          },
+          {
+            "path": "docs/compliance/qualification/C07.4-level1.json",
+            "blob": "7802d4dbebd2c7c8fc6bedfb49fcbee3a148712e"
+          },
+          {
+            "path": "docs/compliance/qualification/C07.5-level1.json",
+            "blob": "c033874340906868c83f610b7067deef94078783"
+          },
+          {
+            "path": "docs/compliance/qualification/C08.5-level3.json",
+            "blob": "7c3f95c6c607ef59bc1f0d21b609c1e43758d068"
+          },
+          {
+            "path": "docs/doobr/DOOBR-R05-10-EXACT-621F9BA-GATE-EVIDENCE.md",
+            "blob": "16a2eafc096934c02f49b136993cd2fc69d7bc22"
+          },
+          {
+            "path": "docs/highcountry/HC-WORLD-LOCKED-MASTER-ROADMAP-V1.md",
+            "blob": "161cb693e2869d182cdb0c6273c0cbd37bd887f2"
+          },
+          {
+            "path": "docs/highcountry/R04-LEVEL3-RECONCILIATION.md",
+            "blob": "6625aee65c68373a700c3e9d853b7a92a7cd6fad"
+          },
+          {
+            "path": "docs/highcountry/qualification/R04-LEVEL3-CORRECTED-SHA-QUALIFICATION.json",
+            "blob": "d0cd4d628dd32877d57feb2a53d3e9ae038bd772"
+          },
+          {
+            "path": "docs/highcountry/qualification/R04-LEVEL3-CORRECTED-SHA-QUALIFICATION.md",
+            "blob": "4f6b16a185f79dd1b7d97ce820d3cab9de08fd0f"
+          },
+          {
+            "path": "docs/highcountry/qualification/R04-LEVEL3-EXACT-SHA-CERTIFICATION.json",
+            "blob": "c06c50093406b9a847709237cbc13229b35d5c54"
+          },
+          {
+            "path": "docs/highcountry/qualification/R04-LEVEL3-EXACT-SHA-CERTIFICATION.md",
+            "blob": "69c82138934c1350f915569ec2c029bbde43bdf9"
+          },
+          {
+            "path": "docs/highcountry/qualification/R04-LEVEL3-RECONCILIATION.json",
+            "blob": "b9c4fda93268a47aa3659779e83d3c6899efc9b2"
+          },
+          {
+            "path": "docs/highcountry/qualification/R04-LEVEL3-RECONCILIATION.md",
+            "blob": "bfa087b64db5ab79f5ba49574239d600659adb7e"
+          },
+          {
+            "path": "docs/rideshare/LIFTD-R01-BASELINE-INVENTORY.json",
+            "blob": "a04e7b8a42e586708ba5c95862ac69c39b211bfd"
+          }
+        ]
+      },
+      {
+        "classification": "CI qualification candidate and trigger-isolation verification, not runtime dependencies.",
+        "files": [
+          {
+            "path": ".github/workflows/ci-guard-02-trigger-isolation.yml",
+            "blob": "3e83eb5da348e52459cb762469323ffdb4f2adcb"
+          },
+          {
+            "path": ".qualification/candidates/CI-GUARD-02.json",
+            "blob": "b43579c1a1c1d52aaef63fe1090f47a4f61a1861"
+          },
+          {
+            "path": "scripts/qualification-policy/verify-trigger-isolation.py",
+            "blob": "13e4d22d4e1298fddbd221e06921659a9e52eb39"
+          }
+        ]
+      },
+      {
+        "classification": "Genesis Decision 2 authorized release-gated catalogue inclusion only (release_enabled false); HZ-R02/R06 retain registry/deployment authority checks.",
+        "files": [
+          {
+            "path": "config/genesis-application-decision-2.json",
+            "blob": "914b1d6290f4e0fa42cf79d4d53807ac51e21983"
+          }
+        ]
+      },
+      {
+        "classification": "External navigation consumers/fixture. Alias 420hz.420integrated.org differs from canonical hz.420integrated.org; HZ-R06/R16 verify DNS and correct links without assuming alias resolves.",
+        "files": [
+          {
+            "path": "bong-goggles/web/core/dashboard-ui.js",
+            "blob": "9fcdb3568bbcf8db948e82d08a74fe47314c9b2b"
+          },
+          {
+            "path": "wallet/web/core/ecosystem-websites.js",
+            "blob": "9e8eeb428980c417a9c78460e014e276b8ff1726"
+          },
+          {
+            "path": "wallet/web/test/ecosystem-websites.test.js",
+            "blob": "225f2798ad51426c0c80d7a3603cf8b0455b2b27"
+          }
+        ]
+      },
+      {
+        "classification": "420ID PostgreSQL isolation and concurrent enrollment fixture; no production allowlist or deployed identity integration inferred. HZ-R08 owns canonical authentication integration.",
+        "files": [
+          {
+            "path": "services/420id/postgres_integration_test.go",
+            "blob": "4a626f26fd4e94933dfe4d41e96ed1ee227ce816"
+          }
+        ]
+      },
+      {
+        "classification": "False-positive networkRegistry420 symbol; wallet network functions/tests are not 420Hz-specific runtime imports.",
+        "files": [
+          {
+            "path": "wallet/extension/service-worker.js",
+            "blob": "e3e71be8be1e40e2f7d3bbc250b48b7fd2ba11ab"
+          },
+          {
+            "path": "wallet/web/test/w15-6-m3-networks.test.js",
+            "blob": "a51dc8ab45cbc41ade360565f4182caf6b0658ed"
+          }
+        ]
+      }
+    ],
+    "limits": "Lexical candidate scan, not AST, complete dynamic execution, Solidity ABI or live adapter proof. Nonliteral service and deployment dependencies explicitly assigned to R02-R17; no unsupported production or testnet claims."
+  }
 }

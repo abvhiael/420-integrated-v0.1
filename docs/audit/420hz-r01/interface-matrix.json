@@ -628,5 +628,13 @@
       "forbidden": "Registry discovery does not grant runtime mutation, payment, governance, rights or execution authority"
     }
   ],
-  "compatibilityStatus": "Logical interface operation inventory and repository candidate paths checked; no deployed or semantic compatibility pass inferred."
+  "compatibilityStatus": "STATIC LOGICAL CORRESPONDENCE PASS; operation-level runtime, ABI and deployed adapter compatibility remains OPEN per owning milestone.",
+  "staticVerification": {
+    "source": "contracts/src/libraries/ServiceIds420.sol",
+    "sourceBlob": "dd00c073fe17f7095a0bccb5db2678ff9cc8e8bd",
+    "canonicalDependencyIdsMatched": 13,
+    "logicalInterfacesMatched": 12,
+    "qualificationSha": "d8959f29decf89a79247f170c4f04c85e489a406",
+    "limitations": "All 13 canonical dependency strings occur in ServiceIds420.sol and 12 logical names/operations match the manifest. Runtime-config service ID is a placeholder; service resolution, operation semantics, schemas, ABI and production adapter authentication remain assigned to the owning milestones. No runtime compatibility claim."
+  }
 }

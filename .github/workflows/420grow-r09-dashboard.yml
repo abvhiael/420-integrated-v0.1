@@ -247,3 +247,5 @@ jobs:
             done < "$directory/SHA256SUMS"
           done
           echo "GROW-R09_ARCHIVE=$archive"
+
+# Activate exact R09 qualification after implementation commit.

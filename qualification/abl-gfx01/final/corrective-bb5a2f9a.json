@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "milestone": "GFX-01",
+  "pullRequest": 1861,
+  "head": "bb5a2f9a1fb828a0fa49b2f435b0752ea95e865d",
+  "base": "f34de3d7c8857d25be45f27b281644ce3e21bf62",
+  "scope": "Actual corrective CI: 13 fixtures, actual Pages contract, original path inventory, 15 retained SHA-256 source checks, immutable deployment workflow. Existing unrelated jobs skipped.",
+  "reports": [
+    {
+      "runId": 52168052597,
+      "name": "420Docs Qualification",
+      "head": "bb5a2f9a1fb828a0fa49b2f435b0752ea95e865d",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161316348700,
+          "name": "grow-r10-scope / scope",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161316455637,
+          "name": "grow-r07-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316456450,
+          "name": "grow-r06-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316457422,
+          "name": "grow-r04-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316458046,
+          "name": "grow-r05-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316459006,
+          "name": "grow-r03-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316459063,
+          "name": "grow-r01-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316459067,
+          "name": "grow-r02-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316459804,
+          "name": "hsm-r16-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316460467,
+          "name": "hsm-r15-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316461700,
+          "name": "hsm-r14-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316461767,
+          "name": "hsm-r13-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316462964,
+          "name": "hsm-r12-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316463544,
+          "name": "hsm-r11-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316464183,
+          "name": "hsm-r10-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316465251,
+          "name": "hsm-r08-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316465457,
+          "name": "hsm-r09-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316465808,
+          "name": "hsm-r07-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316466193,
+          "name": "hsm-r04-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316466234,
+          "name": "hsm-r03-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316467242,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "logReceipt": {
+        "jobId": 161316348700,
+        "logSha256": "71e7ad4a8bb245fe4aa3f44c4a66c7f463826554eab73787b804eede2d954124",
+        "matchingLines": [
+          "2026-12-27T20:37:45.4941375Z 420Docs Pages publication PASS: qualification, identity, artifact smoke, deployment and live-route smoke are enforced",
+          "2026-12-27T20:37:45.4942797Z ABL-GFX-01: 13 corrective fixtures, actual Pages contract, 18 original paths, 15 source hashes and retained foundation archive PASS"
+        ]
+      }
+    },
+    {
+      "runId": 52168052722,
+      "name": "420ResourceProtocol Audit Qualification",
+      "head": "bb5a2f9a1fb828a0fa49b2f435b0752ea95e865d",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161316349588,
+          "name": "grow-r10-scope / scope",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161316486668,
+          "name": "grow-r06-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316487852,
+          "name": "grow-r04-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316488058,
+          "name": "grow-r05-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316489457,
+          "name": "grow-r02-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316489502,
+          "name": "grow-r03-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316490331,
+          "name": "grow-r01-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316491418,
+          "name": "hsm-ux01-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316491922,
+          "name": "hsm-r16-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316492912,
+          "name": "hsm-r14-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316493074,
+          "name": "hsm-r15-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316493955,
+          "name": "hsm-r13-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316495677,
+          "name": "hsm-r12-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316496331,
+          "name": "hsm-r11-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316496500,
+          "name": "hsm-r10-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316497260,
+          "name": "hsm-r09-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316497974,
+          "name": "hsm-r07-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316498214,
+          "name": "hsm-r08-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316499293,
+          "name": "hsm-r06-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316499379,
+          "name": "sb17-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316499763,
+          "name": "hsm-r03-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316500048,
+          "name": "hsm-r05-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316500147,
+          "name": "hsm-r04-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316501411,
+          "name": "resource-contract-core",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316501522,
+          "name": "dependency-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316501944,
+          "name": "resource-security",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316502150,
+          "name": "resource-runtime-sdk",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316502518,
+          "name": "resource-storage",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "logReceipt": {
+        "jobId": 161316349588,
+        "logSha256": "7ed83ef59fbe4fc20898c995df774b7a835118d952342850bf979cf2763c6f03",
+        "matchingLines": [
+          "2026-12-27T20:37:49.3908232Z 420Docs Pages publication PASS: qualification, identity, artifact smoke, deployment and live-route smoke are enforced",
+          "2026-12-27T20:37:49.3909454Z ABL-GFX-01: 13 corrective fixtures, actual Pages contract, 18 original paths, 15 source hashes and retained foundation archive PASS"
+        ]
+      }
+    },
+    {
+      "runId": 52168052714,
+      "name": "Resource 8A8 capacity and manifest qualification",
+      "head": "bb5a2f9a1fb828a0fa49b2f435b0752ea95e865d",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161316349082,
+          "name": "grow-r10-scope / scope",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161316475595,
+          "name": "grow-r06-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316475743,
+          "name": "grow-r05-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316476146,
+          "name": "grow-r04-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316476948,
+          "name": "grow-r03-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316477238,
+          "name": "grow-r01-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316477928,
+          "name": "grow-r02-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316478099,
+          "name": "hsm-ux01-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316478991,
+          "name": "hsm-r15-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316479374,
+          "name": "hsm-r16-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316480396,
+          "name": "hsm-r14-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316480795,
+          "name": "hsm-r13-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316480976,
+          "name": "hsm-r11-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316481513,
+          "name": "hsm-r12-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316481539,
+          "name": "hsm-r10-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316482535,
+          "name": "hsm-r08-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316482742,
+          "name": "hsm-r09-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316483386,
+          "name": "hsm-r07-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316483893,
+          "name": "hsm-r05-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316484642,
+          "name": "hsm-r06-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316484657,
+          "name": "sb17-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316484842,
+          "name": "hsm-r04-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316484992,
+          "name": "dependency-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316485306,
+          "name": "hsm-r03-scope",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316485843,
+          "name": "runtime",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 161316486450,
+          "name": "custody",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "logReceipt": {
+        "jobId": 161316349082,
+        "logSha256": "e4fe30868d1774bff572d3c4c655627e42b1f074ff0c8450c59693b09bcb00be",
+        "matchingLines": [
+          "2026-12-27T20:37:48.1834357Z 420Docs Pages publication PASS: qualification, identity, artifact smoke, deployment and live-route smoke are enforced",
+          "2026-12-27T20:37:48.1835494Z ABL-GFX-01: 13 corrective fixtures, actual Pages contract, 18 original paths, 15 source hashes and retained foundation archive PASS"
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "path": ".github/workflows/420grow-r10-closeout-scope.yml",
+      "status": "modified"
+    },
+    {
+      "path": ".github/workflows/docs-qualify.yml",
+      "status": "modified"
+    },
+    {
+      "path": ".github/workflows/resource-8a8-capacity-manifest.yml",
+      "status": "modified"
+    },
+    {
+      "path": ".github/workflows/resource-protocol-audit.yml",
+      "status": "modified"
+    },
+    {
+      "path": "docs/games/a-buds-life/art-direction.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/artwork-inventory.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/asset-naming-conventions.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/asset-specifications.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/character-style-guide.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/colour-palette.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/environment-style-guide.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/environmental-storytelling-registry.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/environmental-storytelling-standard.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/graphics-acceptance-register.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/graphics-roadmap.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/illustration-standards.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/games/a-buds-life/typography-guide.md",
+      "status": "added"
+    },
+    {
+      "path": "qualification/abl-gfx01/d11/independent-readback.json",
+      "status": "added"
+    },
+    {
+      "path": "qualification/abl-gfx01/d11/reference-plates.json",
+      "status": "added"
+    },
+    {
+      "path": "qualification/abl-gfx01/final/exact-source.json",
+      "status": "added"
+    },
+    {
+      "path": "qualification/abl-gfx01/final/independent-readback.json",
+      "status": "added"
+    },
+    {
+      "path": "qualification/abl-gfx01/final/pr-scope-preflight.json",
+      "status": "added"
+    },
+    {
+      "path": "scripts/abl-gfx/verify-gfx01-closeout.py",
+      "status": "added"
+    },
+    {
+      "path": "scripts/validate-doc-pages-publication.py",
+      "status": "modified"
+    }
+  ],
+  "priorFoundation": {
+    "source": "9a02dfd706be241cfbef78d20ec42da0bd6a4802",
+    "archiveSha256": "d74e1ccaa550a1cfc0057ec7ee680b2c7b54335b9e5b21b763721385d97372d7",
+    "independentReadbackCommit": "b8b2378c159c020cc5438465140656c736b1605a"
+  },
+  "otherChecks": "Indexer content-scope and external Worker checks not included in these three successful run receipts; inspect separately.",
+  "status": "PASS corrective scope"
+}

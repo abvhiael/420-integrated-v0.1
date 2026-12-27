@@ -64,3 +64,52 @@ func TestR13PrivateOriginMatrix(t *testing.T) {
 		})
 	}
 }
+
+func TestR13NoUnapprovedEcosystemAuthority(t *testing.T) {
+	session := Session{TenantID: "tenant", SubjectID: "owner", Sections: []string{"plants", "inventory", "advice", "notifications"}, Actions: []string{"plants.create", "inventory.adjust", "advice.review", "notifications.queue"}, ExpiresAt: time.Now().Add(time.Hour)}
+	for _, route := range []string{"identity", "wallet", "registry", "verify", "location", "compute", "media", "storage", "search", "indexer", "compliance", "commerce", "market", "pay"} {
+		t.Run(route, func(t *testing.T) {
+			spy := &r02ActionSpy{}
+			srv := PrivateServer{Handler: Handler{Auth: fakeAuth{session: session}, Reader: fakeReader{}}, Actions: spy}
+			for _, method := range []string{"GET", "POST"} {
+				path := "/v1/private/dashboard/" + route
+				if method == "POST" {
+					path = "/v1/private/action/" + route
+				}
+				req := httptest.NewRequest(method, "https://grow.example"+path, strings.NewReader(`{"operation":"publish"}`))
+				cookie := &http.Cookie{Name: CookieName, Value: "tenant.session.secret"}
+				req.AddCookie(cookie)
+				req.Header.Set("Origin", "https://grow.example")
+				req.Header.Set("X-CSRF-Token", csrfToken(cookie.Value))
+				w := httptest.NewRecorder()
+				srv.ServeHTTP(w, req)
+				if w.Code != 404 || spy.calls != 0 {
+					t.Fatalf("unapproved ecosystem route reached adapter: %s %s %d", method, path, w.Code)
+				}
+			}
+		})
+	}
+	for _, body := range []string{
+		`{"operation":"adjust","complianceReport":"private"}`,
+		`{"operation":"adjust","merchantId":"private"}`,
+		`{"operation":"adjust","orderId":"private"}`,
+		`{"operation":"adjust","marketListingId":"private"}`,
+		`{"operation":"adjust","paymentId":"private"}`,
+		`{"operation":"adjust","indexerPayload":"private"}`,
+		`{"operation":"adjust","storageUrl":"private"}`,
+		`{"operation":"sell"}`, `{"operation":"reserve"}`,
+	} {
+		spy := &r02ActionSpy{}
+		srv := PrivateServer{Handler: Handler{Auth: fakeAuth{session: session}}, Actions: spy}
+		req := httptest.NewRequest("POST", "https://grow.example/v1/private/action/inventory", strings.NewReader(body))
+		cookie := &http.Cookie{Name: CookieName, Value: "tenant.session.secret"}
+		req.AddCookie(cookie)
+		req.Header.Set("Origin", "https://grow.example")
+		req.Header.Set("X-CSRF-Token", csrfToken(cookie.Value))
+		w := httptest.NewRecorder()
+		srv.ServeHTTP(w, req)
+		if (w.Code != 400 && w.Code != 403) || spy.calls != 0 {
+			t.Fatalf("unapproved payload admitted: %d", w.Code)
+		}
+	}
+}

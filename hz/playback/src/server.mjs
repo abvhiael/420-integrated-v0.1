@@ -1,7 +1,7 @@
 import {createServer} from "node:http";
 import {createHash,randomBytes} from "node:crypto";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const MAX_CHUNK=256*1024, MAX_MEDIA=32*1024*1024, MAX_SESSIONS=1024;
+const MAX_CHUNK=256*1024, MAX_MEDIA=32*1024*1024, MAX_SESSIONS=8;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function reject(status,message){throw Object.assign(new Error(message),{status});}
 function range(value,length){
@@ -19,6 +19,13 @@ export function createPlaybackServer420({authenticate,resolvePublished,loadSourc
   const sessions=new Map(),active=new Set();
   const lock=new Set();
   async function terminate(id,s){sessions.delete(id);active.delete(s.listener);await terminateAttestation(id);}
+  async function reapExpired(){
+    for(const [id,s] of sessions){
+      if(lock.has(id)||clock()-s.opened<7200000)continue;
+      lock.add(id);
+      try{await terminate(id,s);}finally{lock.delete(id);}
+    }
+  }
   async function resolve(release,recording,listener){
     const r=await resolvePublished({release,recording,listener});
     if(!r||r.entitled!==true||!["ACTIVE","DEGRADED"].includes(r.state)||!/^([0-9a-f]{64})$/.test(r.sha256)||!Number.isSafeInteger(r.durationMs)||r.durationMs<=0||typeof r.sourceRef!=="string"||!r.sourceRef||!r.revision)reject(403,"playback not authorized");
@@ -35,7 +42,8 @@ export function createPlaybackServer420({authenticate,resolvePublished,loadSourc
       const start=/^\/playback\/([1-9]\d*)\/([1-9]\d*)$/.exec(url.pathname);
       const action=/^\/session\/([0-9a-f]{64})\/(media|finish|terminate)$/.exec(url.pathname);
       if(req.method==="POST"&&start){
-        if(sessions.size>=MAX_SESSIONS||active.has(listener))reject(409,"session limit");
+        await reapExpired();
+        if(active.size>=MAX_SESSIONS||active.has(listener))reject(409,"session limit");
         active.add(listener);
         try{
           const release=ref(start[1]),recording=ref(start[2]),r=await resolve(release,recording,listener);

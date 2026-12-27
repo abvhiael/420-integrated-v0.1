@@ -25,3 +25,17 @@ test("media delivery, entitlement, integrity, replay and withdrawal",async t=>{
  assert.equal((await req(media)).status,403);assert.equal(terminated,1);assert.equal((await req(media)).status,404);
  assert.equal((await req("/playback/1/1","POST")).status,403);
 });
+
+test("abandoned sessions expire and admission includes pending allocations",async t=>{
+ let now=0,terminated=0;
+ const server=createPlaybackServer420({clock:()=>now,authenticate:async token=>({listenerCommitment:createHash("sha256").update(token).digest("hex")}),resolvePublished:async()=>({entitled:true,sourceRef:"fixture",sha256,durationMs:30000,revision:1,state:"ACTIVE"}),loadSource:async()=>audio,openAttestation:async()=>{},closeAttestation:async()=>{},terminateAttestation:async()=>{terminated++;}});
+ await new Promise(r=>server.listen(0,"127.0.0.1",r));t.after(()=>server.close());
+ const base="http://127.0.0.1:"+server.address().port;
+ const start=token=>fetch(base+"/playback/1/1",{method:"POST",headers:{Authorization:"Bearer "+token}});
+ const results=await Promise.all(Array.from({length:12},(_,i)=>start("listener-"+i)));
+ assert.equal(results.filter(r=>r.status===201).length,8);
+ assert.equal(results.filter(r=>r.status===409).length,4);
+ now=7200000;
+ assert.equal((await start("listener-0")).status,201);
+ assert.equal(terminated,8);
+});
